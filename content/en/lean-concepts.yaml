@@ -359,3 +359,159 @@ concepts:
   grh-dirichlet:
     note: |-
       Mathlib has `RiemannHypothesis` but no definition of GRH. The development's three GRH propositions are its own definitions in the archive's `src/Statements.lean`, kept verbatim in this site's `lean/Challenge/Final.lean` ([item](#/item/final-definitions)); they quantify over all `N` and `χ : DirichletCharacter ℂ N`, and (S4) adds `χ.IsPrimitive`. The proofs of the three theorems in the archive have only third-party machine checks ([item](#/item/final-nonvanishing), [item](#/item/final-zeros-all), [item](#/item/final-zeros-primitive)); what this site certifies is `endgame_zeros_on_line_all` and `endgame_zeros_on_line_primitive`, which derive (S3) and (S4) with (S2) as an explicit hypothesis ([item](#/item/endgame-all), [item](#/item/endgame-primitive)).
+  extended-riemann-hypothesis:
+    note: |-
+      Mathlib's Dedekind zeta function is the L-series \(\sum_na_nn^{-s}\), with \(a_n\) the number of integral ideals of norm \(n\). `LSeries` is 0 where the series does not converge, so `NumberField.dedekindZeta K s` is \(\zeta_K(s)\) only on \(\operatorname{Re}s>1\); the same file gives the residue at \(s=1\) (the class number formula, `NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT`), but this site's pinned version has neither its analytic continuation nor its functional equation. So ERH cannot yet be stated directly in Mathlib, whereas RH (`RiemannHypothesis`) and GRH for Dirichlet L-functions (with `DirichletCharacter.LFunction`) can. The development's final statements use only the latter two ([[grh-dirichlet]]).
+
+  von-mangoldt-function:
+    note: |-
+      Mathlib defines \(\Lambda\) as a real-valued arithmetic function: on a prime power \(n\) it is the logarithm of its least prime factor `minFac n`, otherwise 0; the notation `Λ` is opened in the namespace `ArithmeticFunction`. The basic identity \(\sum_{d\mid n}\Lambda(d)=\log n\) is `vonMangoldt_sum`, and as a convolution it is `vonMangoldt_mul_zeta` (here `ζ` is the arithmetic function constantly 1, not the zeta function).
+
+      The archive's smoothed Chebyshev function `Formalism.Gz` writes \(\sum_{n\le x}\Lambda(n)(x/n-1)\) directly with this `Λ`; its definition is in the Lean section of the page [[riemann-zeta-function]] (read by us, not run).
+
+  log-derivative-l:
+    note: |-
+      Both identities are stated only for \(\operatorname{Re}s>1\). In the version for \(\zeta\) the right side is `riemannZeta` itself; in the version for characters it is the logarithmic derivative of the series `L ↗χ`, which equals `DirichletCharacter.LFunction` on \(\operatorname{Re}s>1\) ([[dirichlet-l-function]]). Mathlib's proof goes through convolution: \(\Lambda\chi*\chi=\chi\log\), then multiplication and differentiation of `LSeries`. That the residue at a zero is \(-m\) has no ready-made statement in Mathlib; Part I of this book uses it only in the main-line paper's written proof ([[mellin-transform-chebyshev]]).
+
+  chebyshev-functions:
+    note: |-
+      \(\psi\) and \(\theta\) are `Chebyshev.psi` and `Chebyshev.theta` in Mathlib, with sums over \(0<n\le\lfloor x\rfloor\); the notations `ψ` and `θ` are opened only in the namespace `Chebyshev`. The same file proves Chebyshev's upper bound \(\theta(x)\le x\log4\), the lower bound \(\psi(n)\ge n\log2-\log(n+1)\) (through \(\psi(n)=\log\operatorname{lcm}(1,\dots,n)\)), \(0\le\psi-\theta\le2\sqrt x\log x\), and the conversion between \(\pi\) and \(\theta\), `primeCounting_eq_theta_div_log_add_integral`. The prime number theorem \(\psi(x)\sim x\) is not in this site's pinned version.
+
+  twisted-chebyshev:
+    note: |-
+      Mathlib has no \(\psi(x,\chi)\) as such, but it has the other side of the orthogonality relation: the von Mangoldt function restricted to the residue class \(a\bmod q\), `residueClass a`, and `residueClass_apply`, which writes it as \(\varphi(q)^{-1}\sum_\chi\overline{\chi(a)}\chi(n)\Lambda(n)\). Mathlib uses it to prove Dirichlet's theorem on primes in arithmetic progressions.
+
+      The archive defines \(\psi(u,\chi)\) itself, with the same definition as on this page (`src/Development/AbelianVarietyTheory/Definitions/Foundations/RayPrimes.lean`, read by us, not run):
+
+      ```lean
+      def psiChi {q : ℕ} (χ : DirichletCharacter ℂ q) (u : ℝ) : ℂ :=
+        ∑ n ∈ Icc 1 ⌊u⌋₊, ((Λ n : ℝ) : ℂ) * χ (n : ZMod q)
+      ```
+
+  partial-summation:
+    note: |-
+      This is the page's Abel summation formula: the coefficients `c k` are \(a_k\), \(\sum_{0\le k\le t}c_k\) is \(A(t)\), the interval is \((a,b]\), and \(f\) must be differentiable on \([a,b]\) with an integrable derivative (slightly weaker than continuously differentiable). The same file has the special case \(a=0\) and the limit form for infinite intervals. Mathlib uses it to prove \(\pi(x)=\theta(x)/\log x+\int_2^x\theta(t)/(t\log^2t)\,dt\) ([[chebyshev-functions]]).
+
+  mertens-estimates:
+    note: |-
+      This site's pinned Mathlib version does not have Mertens' three estimates. The closest results are Euler's theorem \(\sum_p1/p=\infty\) (`not_summable_one_div_on_primes`, with Erdős's proof) and Chebyshev's estimate \(\psi(x)\le(\log4+4)x\) (`Chebyshev.psi_le_const_mul_self`), which the elementary proof of (1) needs. With it and `vonMangoldt_sum`, the proof of \(\sum_{n\le x}\Lambda(n)/n=\log x+O(1)\) only lacks the elementary estimate of \(\log N!\) ([[von-mangoldt-function]]).
+
+  explicit-formula:
+    note: |-
+      Mathlib has no explicit formula, and no Hadamard product for \(\zeta\) ([[hadamard-product]]). The archive writes the truncated explicit formulas as propositions, placed in its directory of statements taken from the literature; the version for \(\zeta\) is (`src/Development/AbelianVarietyTheory/PublishedTheorems/AutomorphicForms₂/ExplZeta.lean`, read by us, not run):
+
+      ```lean
+      def ExplZeta : Prop :=
+        ∃ C : ℝ, ∀ x T : ℝ, 2 ≤ x → 2 ≤ T →
+          ‖psiChi (1 : DirichletCharacter ℂ 1) x - (x : ℂ) + zsum (1 : DirichletCharacter ℂ 1) 0 T (fun ρ => (x : ℂ) ^ ρ / ρ) +
+              ((Real.log (2 * Real.pi) + Real.log (1 - 1 / x ^ 2) / 2 : ℝ) : ℂ)‖ ≤
+            C * (Real.log x + x / T * Real.log (x * T) ^ 2)
+      ```
+
+      that is, \(\bigl|\psi(x)-x+\sum_{|\operatorname{Im}\rho|\le T}x^\rho/\rho+\log2\pi+\tfrac12\log(1-x^{-2})\bigr|\le C\bigl(\log x+\tfrac xT\log^2(xT)\bigr)\), where `zsum χ 0 T f` is the finite sum \(\sum m_\rho f(\rho)\) over the zeros with \(0<\operatorname{Re}\rho<1\) and \(|\operatorname{Im}\rho|\le T\), weighted by multiplicity (`analyticOrderNatAt`) (`src/Development/AbelianVarietyTheory/Definitions/Foundations/RayPrimes.lean`). The version for characters, `ExplChi`, is in the same directory. Together with `LogDerOne` they are the hypotheses of `GlobalTheory.T.norm_psi0_add_zsum_le_of_isPrimitive`; how they are discharged in the final theorems belongs to Part X ([[literature-module]]).
+
+  mellin-transform:
+    note: |-
+      Mathlib's `mellin f s` is \(\int_0^\infty t^{s-1}f(t)\,dt\), with values in any complex Banach space \(E\); it is defined for every \(s\) and is 0 where the integral does not converge, so it is used together with `MellinConvergent f s`. The inversion theorem `mellinInv_mellin_eq` asks for convergence on \(\operatorname{Re}s=\sigma\), integrability of the transform on that vertical line, and continuity of \(f\) at \(x\), as on this page; the integration variable of `mellinInv` is the ordinate \(y\) on the line, and the factor \(\tfrac1{2\pi}\) corresponds to \(\tfrac1{2\pi i}\,ds\). The book's \(A(s)=\int_1^\infty H(x)x^{-s-1}\,dx\) is `mellin` at \(-s\) (`mellin_comp_inv` turns \(t\mapsto f(1/t)\) into \(s\mapsto-s\)). `riemannZeta` is constructed from Mellin transforms of Jacobi theta functions ([[riemann-zeta-function]]).
+
+  laplace-transform:
+    note: |-
+      This site's pinned Mathlib version has no separate Laplace transform. `mellin_eq_fourier` writes the Mellin transform at \(s=\sigma+it\) as the Fourier transform of \(u\mapsto e^{-\sigma u}f(e^{-u})\) (at the frequency \(t/2\pi\)), which is the value of a two-sided Laplace transform on a vertical line; Mathlib uses it to reduce Mellin inversion to Fourier inversion.
+
+      The archive states the windowed criterion in the logarithmic variable, and the Laplace transform is written directly into the definition of a pole datum (`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean`, read by us, not run, [[pole-datum]]):
+
+      ```lean
+      structure PoleData (g : ℝ → ℝ) (Φ : ℂ → ℂ) (Z : Set ℂ) : Prop where
+        meas : Measurable g
+        growth : ∃ C : ℝ, ∀ u : ℝ, 0 ≤ u → |g u| ≤ C * Real.exp (2 * u)
+        laplace : ∀ s : ℂ, 2 < s.re → Φ s = ∫ u in Ioi (0 : ℝ), (g u : ℂ) * cexp (-s * u)
+        pos : ∀ ρ ∈ Z, 0 < ρ.re
+        diff : DifferentiableOn ℂ Φ ({s : ℂ | 0 < s.re} \ Z)
+        iso : ∀ z : ℂ, 0 < z.re → ∀ᶠ w in 𝓝[≠] z, w ∉ Z
+        pole : ∀ ρ ∈ Z, ∃ c : ℂ, c ≠ 0 ∧ (ρ.im = 0 → 0 < c.re ∧ c.im = 0) ∧
+          ∃ h : ℂ → ℂ, AnalyticAt ℂ h ρ ∧ ∀ᶠ s in 𝓝[≠] ρ, Φ s = c / (s - ρ) + h s
+      ```
+
+      The field `laplace` says that \(\Phi\) is the Laplace transform of \(g\) on \(\operatorname{Re}s>2\), and `pole` that every point of \(Z\) is a simple pole with a positive residue at real points.
+  perron-formula:
+    note: |-
+      This site did not find Perron's formula in the pinned version of Mathlib. The archive proves the two directions it needs itself (read by this site, not checked with comparator). The forward direction used by the criterion is the Mellin transform of the ramp kernel, \(\int_1^\infty(y/n-1)_+\,y^{-s-1}dy=n^{-s}/(s(s-1))\) (`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/MellinRamp.lean`):
+
+      ```lean
+      theorem mellin_ramp (n : ℕ) (hn : 1 ≤ n) (s : ℂ) (hs : 1 < s.re) :
+          ∫ y in Ioi (1 : ℝ), ((max (y / n - 1) 0 : ℝ) : ℂ) * (y : ℂ) ^ (-s - 1) = (n : ℂ) ^ (-s) / (s * (s - 1)) := by
+      ```
+
+      The truncation estimate for the step kernel is in another directory, with an unspecified constant \(C\) (`src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedPerronKernel.lean`, namespace `GlobalTheory.PerronKernel`):
+
+      ```lean
+      theorem truncated_perron_kernel : ∃ C : ℝ, 0 < C ∧ ∀ y c T : ℝ, 0 < y → y ≠ 1 → 0 < c → 1 ≤ T → ‖(1 / (2 * Real.pi) : ℂ) * (∫ t in (-T)..T, (y : ℂ) ^ ((c : ℂ) + t * I) / ((c : ℂ) + t * I)) - (if 1 < y then 1 else 0)‖ ≤ C * y ^ c * min 1 (1 / (T * |Real.log y|)) := by
+      ```
+
+      The integral runs along the vertical line \(s=c+it\) with \(ds=i\,dt\), hence the factor \(1/(2\pi)\) rather than \(1/(2\pi i)\). Whether it lies in the dependency cone of the final theorems, this site has not traced.
+
+  identity-theorem-isolated-zeros:
+    note: |-
+      `eventually_eq_zero_or_eventually_ne_zero` is the local form of the principle of isolated zeros: an analytic function either vanishes identically on a neighbourhood of \(z_0\) or vanishes nowhere on a punctured neighbourhood; `eqOn_zero_of_preconnected_of_frequently_eq_zero` is the identity theorem. The order `analyticOrderAt` takes values in \(\mathbb N\cup\{\infty\}\), and `analyticOrderAt_eq_natCast` is the factorisation \(f(z)=(z-z_0)^ng(z)\) with \(g(z_0)\neq0\). `meromorphicOrderAt_logDeriv_eq_neg_one` says that \(f'/f\) has a simple pole at zeros and poles; `isDiscrete_riemannZetaZeros` says that the zero set of \(\zeta\) is discrete.
+
+      The step “the residue equals the order” is proved in the archive itself as `Deduction.logDeriv_local` (`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LogDerivLocal.lean`, read by this site), and `Deduction.poleData` uses it to verify the field `pole` of the pole data:
+
+      ```lean
+      theorem logDeriv_local {f : ℂ → ℂ} {ρ : ℂ} (hf : AnalyticAt ℂ f ρ) (hne : ¬ ∀ᶠ s in 𝓝 ρ, f s = 0) :
+          ∃ m : ℕ, (m = 0 ↔ f ρ ≠ 0) ∧ (m : ℕ∞) = analyticOrderAt f ρ ∧ ∃ h : ℂ → ℂ, AnalyticAt ℂ h ρ ∧
+            ∀ᶠ s in 𝓝[≠] ρ, deriv f s / f s = (m : ℂ) / (s - ρ) + h s := by
+      ```
+
+  cauchy-estimates:
+    note: |-
+      In mathematics: if \(f\) is differentiable on the open disc \(|z-c|<R\), continuous on the closed disc, and \(\|f\|\le C\) on the circle, then \(\|f^{(n)}(c)\|\le n!\,C/R^n\). `DiffContOnCl ℂ f (ball c R)` means “differentiable on the open set and continuous on its closure”.
+
+      In the windowed Landau criterion the archive uses the corollary form `Deduction.landau_cauchy` (`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauCauchy.lean`, read by this site), which `Deduction.landau_window` and `Deduction.landau_pole_asym` call:
+
+      ```lean
+      theorem landau_cauchy {Φ : ℂ → ℂ} {z : ℂ} {r r' : ℝ} (hd : DifferentiableOn ℂ Φ (Metric.ball z r))
+          (h0 : 0 < r') (h1 : r' < r) :
+          ∃ M : ℝ, ∀ k : ℕ, ‖iteratedDeriv k Φ z / (k.factorial : ℂ)‖ ≤ M / r' ^ k := by
+      ```
+
+  landau-nonnegative-coefficients:
+    note: |-
+      This site did not find Landau's theorem itself in the pinned version of Mathlib, only two pieces of its proof. `nonneg_of_iteratedDeriv_nonneg` is the positivity argument for Taylor coefficients: if all derivatives at \(c\) are non-negative reals, then \(f\ge0\) on the real segment to the right of \(c\) inside the disc (here \(\le\) is the partial order on \(\mathbb C\): real parts compared and imaginary parts equal). `positive_of_differentiable_of_eqOn` is its corollary for Dirichlet series: if a series with non-negative coefficients and \(a_1>0\) agrees with an entire function \(f\) on a right half-plane, then \(f\) is positive on the whole real axis. Mathlib uses the arithmetic-function version of the latter to prove \(L(1,\chi)\neq0\) for quadratic characters: \(\zeta(s)L(s,\chi)\) has non-negative coefficients, and if \(L(1,\chi)=0\) the product would be entire, yet it vanishes at the trivial zero \(s=-2\).
+
+      The archive's windowed criterion does not use this argument; its classical version (the criterion without windows) is proved in the archive and is not on the main path.
+
+  dependent-type-theory:
+    note: |-
+      `ZMod` is a function from \(\mathbb N\) to the universe `Type`: `ZMod 0` is \(\mathbb Z\), `ZMod (n + 1)` is \(\{0,\dots,n\}\). So `DirichletCharacter ℂ N` is a type depending on \(N\), and the prefix `∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N)` of the final statements is a dependent function type. `ZMod.fintype` gives finiteness only under `NeZero n`, which is why the \(L\)-function (a sum over `ZMod N`) needs `[NeZero N]` ([[mathlib-dirichlet-l-function]]).
+
+  propositions-as-types:
+    note: |-
+      The proof of `endgame_riemannHypothesis` is a function application: the hypothesis `h` is applied in turn to \(N=1\), the trivial character, \(s\), a proof of \(\tfrac12<\operatorname{Re}s\) and `Or.inr hs1`, giving \(L(s,\mathbf 1_1)\neq0\), which is rewritten to \(\zeta(s)\neq0\) and passed to `rh_of_right`. The proof of `endgame_zeta_zeros_on_line` is just `endgame_riemannHypothesis h`: after the kernel unfolds `RiemannHypothesis` the two types are the same. All three were accepted by the kernel in the comparator run ([item](#/item/endgame-rh), [item](#/item/endgame-zeta), [item](#/item/endgame-lemmas)); all take `h` as an argument and do not prove `h`.
+
+  lean-kernel:
+    note: |-
+      The proof of this theorem is `endgame_riemannHypothesis h`, while its type is written out; the kernel unfolds `RiemannHypothesis` by \(\delta\)-reduction, confirms that both sides are the same dependent function type, and accepts. comparator first confirms that the solution's statement is literally that of the challenge file, then has the kernel check the proof ([item](#/item/endgame-zeta)). The kernel does not check whether `RiemannHypothesis` is the Riemann Hypothesis; that requires reading its definition ([[mathlib-riemann-hypothesis]]).
+
+  standard-axioms:
+    note: |-
+      In Lean's core library (toolchain v4.33.1) the three axioms read verbatim
+
+      ```lean
+      axiom propext {a b : Prop} : (a ↔ b) → a = b
+      axiom Classical.choice {α : Sort u} : Nonempty α → α
+      axiom sound : ∀ {α : Sort u} {r : α → α → Prop} {a b : α}, r a b → Quot.mk r a = Quot.mk r b
+      ```
+
+      (the third inside the namespace `Quot`). This site's `lean/comparator/endgame-axioms.txt` records the `#print axioms` of the four endgame theorems, each line reading `depends on axioms: [propext, Classical.choice, Quot.sound]`; comparator's `permitted_axioms` are exactly these three as well ([item](#/item/endgame-rh), [item](#/item/endgame-all)).
+
+  mathlib-junk-values:
+    note: |-
+      The first six are typical of the convention of total functions: \(a/0=0\), so \(a/a=1\) needs the hypothesis \(a\neq0\); \(\log0=0\); \(\sqrt x=0\) for \(x\le0\); \(\Gamma\) is 0 at \(0,-1,-2,\dots\); the derivative is 0 where the function is not differentiable. The last three show how the conventional value of \(\zeta(1)\) arises: `completedRiemannZeta_eq` holds for all \(s\), and at \(s=1\) the term `1 / (1 - s)` is \(1/0=0\); the result is \(\zeta(1)=(\gamma-\log4\pi)/2\neq0\), so `riemannZeta_ne_zero_of_one_le_re` needs no \(s\neq1\), and the \(s\neq1\) in (S1) excludes no zero ([[statement-conventions]]).
+
+  mathlib-riemann-zeta:
+    note: |-
+      The chain of definitions: \(\zeta\) is the even Hurwitz zeta function with parameter \(0\); for \(s\neq0\) it is \(\Lambda(s)/\Gamma_{\mathbb R}(s)\), with \(\Lambda\) built from the Mellin transform of the Jacobi theta function (the functional-equation pair `hurwitzEvenFEPair`); at \(s=0\) the true value \(-\tfrac12\) is written in with `Function.update`. `analyticOn_riemannZeta`, together with the series on \(\operatorname{Re}s>1\) (see the Lean section of [[riemann-zeta-function]]), shows by the identity theorem that the values at \(s\neq1\) do not depend on the construction; at \(s=1\) there is the conventional value \((\gamma-\log4\pi)/2\) ([[mathlib-junk-values]]). This site's certified `endgame_riemannHypothesis` specialises the half-plane non-vanishing to this function via `LFunction_modOne_eq` ([item](#/item/endgame-rh)).
+
+  mathlib-dirichlet-l-function:
+    note: |-
+      `ZMod.LFunction Φ s` is \(N^{-s}\sum_{j\bmod N}\Phi(j)\,\zeta(s,j/N)\), defined for any periodic function \(\Phi\); `DirichletCharacter.LFunction` takes \(\Phi=\chi\), primitive or not. Both sit under `[NeZero N]`, because they sum over `ZMod N`. `differentiableAt_LFunction` says that only the trivial character can fail to be differentiable, at \(s=1\), which is exactly the point the final statements exclude with `χ ≠ 1 ∨ s ≠ 1`; the product relation between the trivial character and \(\zeta\) is stated only for \(s\neq1\); for non-trivial characters the value at \(s=1\) is the true value and non-zero. This site's certified `endgame_zeros_on_line_all` gives the critical line for this function, for all \(N\ge1\) and all characters (trivial and imprimitive included) ([item](#/item/endgame-all)).

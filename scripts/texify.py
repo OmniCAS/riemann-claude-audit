@@ -49,7 +49,7 @@ NAMED = {"lcm", "mod", "conj", "ord", "Gal", "Hom", "End", "Aut", "Spec", "Frob"
          "Ext", "Pic", "covol", "vol", "sgn", "ht", "supp", "id", "Ad", "ad", "Sym", "Lie", "char", "disc", "cond", "Stab"}
 MATH_SIGNAL = re.compile(
     "[" + re.escape("".join(GREEK) + "".join(k for k in SYMBOLS if k not in "·…″") + "".join(SUP) + "".join(SUB)) + "]"
-    r"|[\U0001D400-\U0001D7FF]|[A-Za-z0-9)\]}][_^][A-Za-z0-9{(\-+*]|[A-Za-z0-9)][=<>][-−]?[A-Za-z0-9(]|[̄̅]")
+    r"|[\U0001D400-\U0001D7FF]|[A-Za-z0-9)\]}][_^][A-Za-z0-9{(\-+*]|[A-Za-z0-9)][=<>][-−]?[A-Za-z0-9(]|[A-Za-z0-9)]\+[A-Za-z0-9(]|[̄̅]")
 OP_TOKEN = re.compile(r"^(?:[=<>+−\-/×·*]|[≤≥≠≈≡≍∼≪≫∈∉⊂⊆∪∩→↦⇒⟹⟺⊗⊕⊞∘≅≃]|<=|>=|->)$")
 OP_EDGE_START = re.compile(r"^[=<>+−\-/×·*≤≥≠≈≡≍∼≪≫∈∉⊂⊆∪∩→↦⇒⟹⟺⊗⊕⊞∘^_]")
 OP_EDGE_END = re.compile(r"[=<>+−\-/×·*≤≥≠≈≡≍∼≪≫∈∉⊂⊆∪∩→↦⇒⟹⟺⊗⊕⊞∘^_]$")
@@ -200,6 +200,8 @@ def classify(token, nxt):
     core = balanced_core(token)
     if not core or LABEL.match(token.strip("*")):
         return "word"
+    if core in OPERATORS and core not in ("Re", "Im") and nxt and ATOM.match(balanced_core(nxt) or "-"):
+        return "core"
     if (core in OPERATORS and core not in ("Re", "Im")) or core == "mod":
         return "atom"
     if core.startswith("(mod\u2063"):
@@ -221,6 +223,9 @@ def convert_segment(segment):
     segment = re.sub(r"\(mod\s+([A-Za-z0-9]+)\)", lambda m: "(mod\u2063" + m.group(1) + ")", segment)
     # “ζ-function”, “ℓ-adic”: the suffix is a word, not part of the formula.
     segment = re.sub(r"(\S)-([a-z]{3,})", lambda m: m.group(1) + " \u2064-" + m.group(2) if (m.group(1) in GREEK or m.group(1) in SYMBOLS or m.group(1) in SUP or m.group(1) in SUB or m.group(1) == ")") else m.group(0), segment)
+    marker = re.match(r"^(\s*(?:[-*+]|\d+\.)\s+)", segment)
+    if marker:
+        return marker.group(1) + convert_segment(segment[marker.end():])
     parts, depth, sqrt_depth, current = [], 0, 0, ""
     for index, ch in enumerate(segment):
         if ch == "{":

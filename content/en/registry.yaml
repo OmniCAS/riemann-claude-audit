@@ -223,28 +223,28 @@ concepts:
     summary: The Extended Riemann Hypothesis generalises the same assertion to Dedekind \(\zeta\)-functions and Hecke L-functions of number fields, and even to general automorphic L-functions, none of which lies within the scope of the development's statements.
     plan: State ERH and GRH for automorphic L-functions, and explain that the announcement claims the method “easily extends” while the development states only the Dirichlet case.
   von-mangoldt-function:
-    summary: \(\Lambda(n)\) takes the value log p when \(n=p^k\) and 0 otherwise, satisfies \(\sum_{d|n}\Lambda(d)=\log\) n, and is the natural weight for counting primes.
+    summary: \(\Lambda(n)\) takes the value \(\log p\) when \(n=p^k\) and 0 otherwise, satisfies \(\sum_{d|n}\Lambda(d)=\log n\), and is the natural weight for counting primes.
     plan: Define \(\Lambda\) and prove \(\Lambda\) * \(1 = \log\), and explain why it suits analytic methods better than the indicator of primes.
   log-derivative-l:
     summary: For \(\operatorname{Re} s > 1\) one has \(-\zeta'/\zeta(s)=\sum\Lambda(n)n^{-s}\) and \(-L'/L(s,\chi)=\sum\Lambda(n)\chi(n)n^{-s}\), which connect sums over primes with the zeros of L-functions.
     plan: Take logarithmic derivatives of Euler products, and show that zeros give poles of \(-L'/L\) with residue equal to the order, the core mechanism of the windowed Landau criterion.
   chebyshev-functions:
-    summary: \(\psi(x)=\sum_{n\le x}\Lambda(n)\) and \(\theta(x)=\sum_{p\le x}\log\) p are weighted forms of prime counting, and the prime number theorem is equivalent to \(\psi(x)\sim x\).
+    summary: \(\psi(x)=\sum_{n\le x}\Lambda(n)\) and \(\theta(x)=\sum_{p\le x}\log p\) are weighted forms of prime counting, and the prime number theorem is equivalent to \(\psi(x)\sim x\).
     plan: Define \(\psi\) and \(\theta\), give Chebyshev's upper and lower bounds and the passage to \(\pi(x)\), and state the error-term form of RH.
   twisted-chebyshev:
     summary: \(\psi(x,\chi)=\sum_{n\le x}\Lambda(n)\chi(n)\) is o(x) for non-trivial \(\chi\), and GRH for \(\chi\) is equivalent to \(\psi(x,\chi)=O(x^{1/2+\varepsilon})\).
     plan: Define \(\psi(x,\chi)\), relate it to primes in progressions by orthogonality, and explain the partial-summation relation between \(G_{\chi}\) and \(\psi(u,\chi)\).
   partial-summation:
-    summary: Partial summation turns a weighted sum \(\sum a_n\) f(n) into an integral of \(A(x)=\sum_{n\le x}a_n\), and is the basic tool for converting between different smooth weights.
+    summary: Partial summation turns a weighted sum \(\sum a_nf(n)\) into an integral of \(A(x)=\sum_{n\le x}a_n\), and is the basic tool for converting between different smooth weights.
     plan: Give Abel's summation formula and demonstrate the derivation of identities such as \(G_{\chi}(y) = -y\int_y^{\infty} \psi(u,\chi)u^{-2}\) du.
   smoothed-prime-sums:
     summary: Using smooth functions such as the weight \((x/n-1)_+\) in place of sharp truncation, the corresponding Mellin kernel is \(x^s/(s(s-1))\), which makes the sum over zeros absolutely convergent and the error easy to control.
     plan: Compare sharp sums, Cesàro/Riesz means and the weight \((x/n - 1)_+\), compute its Mellin kernel, and point out that the function written in item 5 of the announcement's timeline is exactly the development's \(G_{\zeta}\).
   mertens-estimates:
-    summary: \(\sum_{p\le x}\log p/p=\log\) x+O(1) and \(\sum_{p\le x}1/p=\log \log\) x+M+o(1) are the elementary upper bounds for sums over primes.
+    summary: \(\sum_{p\le x}\log p/p=\log x+O(1)\) and \(\sum_{p\le x}1/p=\log \log x+M+o(1)\) are the elementary upper bounds for sums over primes.
     plan: State Mertens' three estimates with elementary proofs, and indicate where the development uses them when choosing the auxiliary prime pair.
   explicit-formula:
-    summary: The explicit formula writes \(\psi(x)\) as \(x-\sum_{\rho} x^{\rho}/\rho+(\mathrm{lower}-\mathrm{order}\) terms), that is, a sum over primes equals the main term minus an oscillating sum over the non-trivial zeros.
+    summary: The explicit formula writes \(\psi(x)\) as \(x-\sum_{\rho}x^{\rho}/\rho+(\text{lower-order terms})\), that is, a sum over primes equals the main term minus an oscillating sum over the non-trivial zeros.
     plan: Derive the explicit formula for \(\psi(x)\) and its smoothed version, show the form \(G_{\zeta}(x) = -\sum_{\rho} x^{\rho}/(\rho(\rho-1)) + O(1)\), and point out that the development proves no explicit formula, only the Mellin identity it needs.
   guinand-weil-explicit-formula:
     summary: For a general test function f, \(\sum_{\rho} \hat{f}(\rho)\) equals a sum over primes plus an archimedean term; it is the symmetric form that links positivity questions with the zeros.
@@ -265,7 +265,7 @@ concepts:
     summary: The Laplace transform \(\int_0^{\infty} g(u)e^{-su}du\) is the form taken by the Mellin transform under \(y=e^u\), and its singularities determine the growth of g.
     plan: Define the Laplace transform, its abscissa of convergence and analyticity, and explain how the development writes the window problem as a pole problem for a Laplace transform in the logarithmic variable.
   perron-formula:
-    summary: Perron's formula \((1/2\pi i)\int_{(c)}F(s)x^s\) ds/s writes the partial sums of the coefficients of a Dirichlet series as a vertical-line integral, with an explicit error in its truncated form.
+    summary: Perron's formula \(\frac1{2\pi i}\int_{(c)}F(s)x^s\,\frac{ds}{s}\) writes the partial sums of the coefficients of a Dirichlet series as a vertical-line integral, with an explicit error in its truncated form.
     plan: State the truncated Perron formula, compare the smoothed version with kernel 1/(s(s \(- 1\))), and explain how each is used in the development.
   contour-shift-residues:
     summary: Shifting the vertical-line integral to the left past the poles, the residues give the main terms (such as \(x \log x-(1+\gamma)x\) and the terms from the zeros) and the remaining integral gives the error.
@@ -529,7 +529,7 @@ concepts:
     summary: A sublattice \(N\subset L\) is called saturated if \((N\otimes\mathbb{Q})\cap L=N\), in which case L/N is torsion-free and the quotient lattice is realised by orthogonal projection.
     plan: Define saturation and the realisation of quotients by orthogonal projection, and explain the definition of \(\mu_{\min}\) as an infimum over saturated proper sublattices.
   covolume-gram-determinant:
-    summary: The covolume of a lattice is the square root of the Gram determinant of a basis, and the degree \(\deg L=-\log\) covol(L) and the slope deg L/rk L are the starting point of the Arakelov language.
+    summary: The covolume of a lattice is the square root of the Gram determinant of a basis, and the degree \(\deg L=-\log\operatorname{covol}(L)\) and the slope deg L/rk L are the starting point of the Arakelov language.
     plan: Define the covolume, prove the multiplicativity for sublattices and quotients, and explain the development's definitions of deg, rk and slope (“lattice invariants in the development”).
   minkowski-convex-body:
     summary: A centrally symmetric convex body of volume greater than \(2^n\) covol(L) contains a non-zero lattice point, from which the finiteness of the class number and the unit theorem follow.
@@ -586,7 +586,7 @@ concepts:
     summary: If a non-zero algebraic integer is highly divisible at finite places, its archimedean absolute values cannot all be small (by the product formula); this is the basic inequality shared by Liouville's method, Chebyshev's method and the slope method.
     plan: Derive the inequality from the product formula, give the examples of Liouville and Chebyshev, and explain that its version for maps between lattices is the slope inequality, of which the development's divisibility inequality is a form.
   prime-number-theorem:
-    summary: \(\pi(x)\sim x/\log\) x, or equivalently \(\psi(x)\sim x\); with the de la Vallée Poussin error term, \(\psi(x)=x+O(x e^{-c\sqrt{\log} x})\).
+    summary: \(\pi(x)\sim x/\log x\), or equivalently \(\psi(x)\sim x\); with the de la Vallée Poussin error term, \(\psi(x)=x+O(x e^{-c\sqrt{\log} x})\).
     plan: State the prime number theorem with the classical error term, sketch the complex-analytic proof, and explain how the error term is governed by the zero-free region.
   robin-lagarias-inequalities:
     summary: RH is equivalent to \(\sigma(n)\)<e^γ n log log n holding for n>5040 (Robin), and also to \(\sigma(n)\le H_n+e^{H_n}\log H_n\) (Lagarias); neither involves \(\zeta\).
@@ -595,7 +595,7 @@ concepts:
     summary: For a K-vector space V with basis b, a frame is one complex matrix \(X_v\) for each infinite place, with norm \(\|x\|_v = \|X_v^{-1}\mathrm{vec}_v(x)\|\), and the realisation map \(V \to \oplus_v \mathbb{C}^{\iota}\) turns \(O_K-\mathrm{lattices}\) into Euclidean lattices.
     plan: Give the definition and explain that a frame is the matrix form of a Hermitian metric at each infinite place, the columns of \(X_v\) forming an orthonormal basis.
   lattice-invariants-dev:
-    summary: For a \(\mathbb{Z}\)-submodule of a Euclidean space, the covolume is the square root of the Gram determinant (taken to be 0 when non-discrete), \(\deg = -\log\) covol, the slope is deg/rk, and \(\mu_{\max}, \mu_{\min}\) and the HN steps are defined in the standard way.
+    summary: For a \(\mathbb{Z}\)-submodule of a Euclidean space, the covolume is the square root of the Gram determinant (taken to be 0 when non-discrete), \(\deg=-\log\operatorname{covol}\), the slope is deg/rk, and \(\mu_{\max}, \mu_{\min}\) and the HN steps are defined in the standard way.
     plan: Give the definitions against the standard Arakelov ones, and discuss the effect of the convention “covolume 0 when not discrete”.
   normalised-slopes:
     summary: The development's \(\mu(N) = 2 \mathrm{slope}_{\rho}(N)-\log 2+\log|d_K|/n_K\) is exactly twice Bost's normalised slope, and the height of a map \(h(\varphi) = (1/r)\sum_v \log\|\varphi\|_v^{2}\) is likewise twice Bost's height.
@@ -1756,7 +1756,7 @@ concepts:
     summary: P is a bundle of literature inputs on unitary groups (Siegel–Weil, Siegel Eisenstein series, the functional equation of L-functions, and so on), in which the component named “Siegel Eisenstein series has a single pole” is a trivial proposition.
     plan: List the known components of P, explain the example where name and content disagree (the simple-pole slot is the trivial proposition), and remind readers that names in these lists cannot be taken as descriptions of content.
   zero-counting-riemann-von-mangoldt:
-    summary: The number of non-trivial zeros with imaginary part in (0,T] is (\(T/2\pi)\log(T/2\pi)-T/2\pi+O(\log\) T).
+    summary: The number of non-trivial zeros with imaginary part in (0,T] is \((T/2\pi)\log(T/2\pi)-T/2\pi+O(\log T)\).
     plan: State the Riemann–von Mangoldt formula, sketch the argument principle proof, and explain why the density of zeros is logarithmic.
   dirichlet-theorem-primes-ap:
     summary: If \((a,q)=1\), there are infinitely many primes congruent to a modulo q, and the sum of their reciprocals diverges.
@@ -2323,7 +2323,7 @@ concepts:
     summary: For imaginary quadratic K with \(d_K<-4\), the values of the Weber function at the n-torsion points generate the ray class field of modulus n.
     plan: State the formal content of (L13) next to the classical theorem it models, compare the two (only paraphrased in one line so far, not yet examined), and say which bundle it enters and where the argument uses it.
   lit-log-derivative-at-one:
-    summary: For primitive \(\chi\) of modulus \(q>1, |L'/L(1,\chi)-\sum_{\rho} 1/(1-\rho)|\le C \log\) 3q.
+    summary: For primitive \(\chi\) of modulus \(q>1\), \(|L'/L(1,\chi)-\sum_{\rho}1/(1-\rho)|\le C\log 3q\).
     plan: State the formal content of (L14) next to the classical theorem it models, compare the two (judged faithful in a preliminary reading), and say which bundle it enters and where the argument uses it.
   lit-hecke-tate-functional-equation:
     summary: For a unitary algebraic Hecke character \(\chi\) of CM type over a CM field, \(\Lambda(s,\chi)=\varepsilon_{\infty}\varepsilon_f(\chi,s)\Lambda(1-s,\chi^{-1})\).

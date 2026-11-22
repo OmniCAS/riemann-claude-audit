@@ -650,7 +650,7 @@ concepts:
   layer: part-statement
   kind: definition
   status: mathlib
-  summary: \(\Lambda(n)\) 在 \(n=p^k\) 时取 log p、否则取 0，满足 \(\sum_{d|n}\Lambda(d)=\log\) n，是素数计数的自然权重。
+  summary: \(\Lambda(n)\) 在 \(n=p^k\) 时取 \(\log p\)、否则取 0，满足 \(\sum_{d|n}\Lambda(d)=\log n\)，是素数计数的自然权重。
   deps: []
   sources: [Davenport 2000, Mathlib ArithmeticFunction.vonMangoldt, 文献归属笔记]
   plan: 定义 \(\Lambda\) 并证明恒等式 \(\Lambda*1=\log\)，说明它为何比素数指示函数更适合解析方法。
@@ -672,7 +672,7 @@ concepts:
   layer: part-statement
   kind: definition
   status: classical
-  summary: \(\psi(x)=\sum_{n\le x}\Lambda(n)\) 与 \(\theta(x)=\sum_{p\le x}\log\) p 是素数计数的加权形式，素数定理等价于 \(\psi(x)\sim x\)。
+  summary: \(\psi(x)=\sum_{n\le x}\Lambda(n)\) 与 \(\theta(x)=\sum_{p\le x}\log p\) 是素数计数的加权形式，素数定理等价于 \(\psi(x)\sim x\)。
   deps: [von-mangoldt-function]
   sources: [Davenport 2000]
   plan: 定义 \(\psi\) 与 \(\theta\)，给出 Chebyshev 的上下界与它们和 \(\pi(x)\) 的转换，说明 RH 的误差项形式。
@@ -694,7 +694,7 @@ concepts:
   layer: part-statement
   kind: method
   status: classical
-  summary: 部分求和把加权和 \(\sum a_n\) f(n) 换成 \(A(x)=\sum_{n\le x}a_n\) 的积分，是在不同光滑权重之间转换的基本工具。
+  summary: 部分求和把加权和 \(\sum a_nf(n)\) 换成 \(A(x)=\sum_{n\le x}a_n\) 的积分，是在不同光滑权重之间转换的基本工具。
   deps: []
   sources: [标准教材]
   plan: 给出 Abel 求和公式，演示 \(G_{\chi}(y)=-y\int_y^{\infty}\psi(u,\chi)u^{-2}du\) 一类恒等式的推导。
@@ -716,7 +716,7 @@ concepts:
   layer: part-statement
   kind: theorem
   status: classical
-  summary: \(\sum_{p\le x}\log p/p=\log\) x+O(1) 与 \(\sum_{p\le x}1/p=\log \log\) x+M+o(1)，是素数和的初等上界。
+  summary: \(\sum_{p\le x}\log p/p=\log x+O(1)\) 与 \(\sum_{p\le x}1/p=\log \log x+M+o(1)\)，是素数和的初等上界。
   deps: [chebyshev-functions]
   sources: [标准教材]
   plan: 陈述 Mertens 三个估计并给出初等证明，说明开发在选取辅助素数对时引用它们的位置。
@@ -727,7 +727,7 @@ concepts:
   layer: part-statement
   kind: theorem
   status: classical
-  summary: 显式公式把 \(\psi(x)\) 写成 \(x-\sum_{\rho} x^{\rho}/\rho+(\)低阶项)，即素数和等于主项减去对非平凡零点的振荡和。
+  summary: 显式公式把 \(\psi(x)\) 写成 \(x-\sum_{\rho}x^{\rho}/\rho+(\text{低阶项})\)，即素数和等于主项减去对非平凡零点的振荡和。
   deps: [log-derivative-l, hadamard-product, chebyshev-functions]
   sources: [Davenport 2000, Montgomery–Vaughan 2007, 文献归属笔记]
   plan: 推导 \(\psi(x)\) 与平滑版本的显式公式，说明平滑 \(G_{\zeta}(x)=-\sum_{\rho} x^{\rho}/(\rho(\rho-1))+O(1)\) 的形式，并指出开发本身没有证明显式公式，只证明了所需的 Mellin 恒等式。
@@ -804,7 +804,7 @@ concepts:
   layer: part-statement
   kind: theorem
   status: classical
-  summary: Perron 公式 \((1/2\pi i)\int_{(c)}F(s)x^s\) ds/s 把 Dirichlet 级数的系数部分和写成竖线积分，截断形式带显式误差。
+  summary: Perron 公式 \(\frac1{2\pi i}\int_{(c)}F(s)x^s\,\frac{ds}{s}\) 把 Dirichlet 级数的系数部分和写成竖线积分，截断形式带显式误差。
   deps: [dirichlet-series, mellin-transform]
   sources: [Davenport 2000]
   plan: 陈述截断 Perron 公式，比较带 \(1/(s(s-1))\) 核的光滑版本，说明开发中两者的用途。
@@ -892,7 +892,7 @@ concepts:
   status: classical
   summary: 内核是检查每个声明的证明项是否良类型的小程序，只有内核接受的声明才进入环境，它是形式证明的可信基础。
   deps: [lean-4]
-  sources: [Lean 官方文档, zt-carneiro-impossible]
+  sources: [Lean 官方文档, zt-carneiro-impossible, blog-hales-lean-reliability, blog-demoura-verified-kernels, blog-demoura-postmortem]
   plan: 说明内核检查什么（类型、定义展开、归纳类型的规则）、不检查什么（陈述的含义），以及“内核接受”与“陈述忠实”的区别。
   core: true
 - id: standard-axioms
@@ -1801,7 +1801,7 @@ concepts:
   layer: part-origins
   kind: definition
   status: mathlib
-  summary: 格的协体积是基的 Gram 行列式的平方根，度 \(\deg L=-\log\) covol(L) 与斜率 deg L/rk L 是 Arakelov 语言的起点。
+  summary: 格的协体积是基的 Gram 行列式的平方根，度 \(\deg L=-\log\operatorname{covol}(L)\) 与斜率 deg L/rk L 是 Arakelov 语言的起点。
   deps: [euclidean-lattice]
   sources: [标准教材]
   plan: 定义协体积，证明子格与商格的协体积乘法公式，说明开发中「开发中的格不变量」一节对 deg、rk、slope 的定义。
@@ -2016,7 +2016,7 @@ concepts:
   layer: part-origins
   kind: theorem
   status: classical
-  summary: \(\pi(x)\sim x/\log\) x，等价地 \(\psi(x)\sim x\)；带 de la Vallée Poussin 误差项 \(\psi(x)=x+O(x e^{-c\sqrt{\log} x})\)。
+  summary: \(\pi(x)\sim x/\log x\)，等价地 \(\psi(x)\sim x\)；带 de la Vallée Poussin 误差项 \(\psi(x)=x+O(x e^{-c\sqrt{\log} x})\)。
   deps: [chebyshev-functions, zeta-nonvanishing-re-one]
   sources: [Davenport 2000]
   plan: 陈述素数定理及经典误差项，勾勒复分析证明，说明误差项如何由零点区域决定。
@@ -2049,7 +2049,7 @@ concepts:
   layer: part-origins
   kind: definition
   status: definition
-  summary: 对 Euclid 空间的 \(\mathbb{Z}\) 子模，协体积是 Gram 行列式的平方根（非离散时取 0），\(\deg=-\log\) covol、斜率 deg/rk，\(\mu_{\max}\)、\(\mu_{\min}\) 与 HN 台阶按标准方式定义。
+  summary: 对 Euclid 空间的 \(\mathbb{Z}\) 子模，协体积是 Gram 行列式的平方根（非离散时取 0），\(\deg=-\log\operatorname{covol}\)、斜率 deg/rk，\(\mu_{\max}\)、\(\mu_{\min}\) 与 HN 台阶按标准方式定义。
   deps: [covolume-gram-determinant, saturated-sublattice, hermitian-frames-realisation]
   sources: [src/Formalism/LatticeSlopes/Statement.lean]
   plan: 给出定义并对照标准 Arakelov 定义，说明“非离散时协体积取 0”这一约定的影响。
@@ -6358,7 +6358,7 @@ concepts:
   layer: part-host
   kind: theorem
   status: classical
-  summary: 虚部在 (0,T] 内的非平凡零点个数为 (\(T/2\pi)\log(T/2\pi)-T/2\pi+O(\log\) T)。
+  summary: 虚部在 (0,T] 内的非平凡零点个数为 \((T/2\pi)\log(T/2\pi)-T/2\pi+O(\log T)\)。
   deps: [critical-strip-line]
   sources: [Davenport 2000]
   plan: 陈述 Riemann–von Mangoldt 公式并勾勒辐角原理的证明，说明零点密度为何是对数级的。
@@ -8508,7 +8508,7 @@ concepts:
   layer: part-literature
   kind: literature-input
   status: third-party
-  summary: 对模 \(q>1\) 的本原 \(\chi\)，\(|L'/L(1,\chi)-\sum_{\rho} 1/(1-\rho)|\le C \log\) 3q。
+  summary: 对模 \(q>1\) 的本原 \(\chi\)，\(|L'/L(1,\chi)-\sum_{\rho}1/(1-\rho)|\le C\log 3q\)。
   deps: [hadamard-product, log-derivative-l]
   sources: [Davenport 2000]
   plan: 陈述 (L14) 的形式化内容与它所模仿的经典定理，对照两者的差别（初步判定为忠实），并说明它进入哪个文献束、在论证的哪一步被用到。
