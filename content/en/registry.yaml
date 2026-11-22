@@ -94,7 +94,7 @@ concepts:
     summary: There is at present no complete natural-language proof reviewed by humans, all the guides were drafted or assisted by AI, and the author released only the Lean code, which is the focus of the “checkable but unreadable” dispute in the discussion.
     plan: Explain this situation and what it means for understanding the proof, and that this site uses the main-line paper as its skeleton and status labels to distinguish levels of trust.
   status-by-step:
-    summary: The endgame and the Landau criterion with windows are checked completely, the hosts and character averaging are checked but the host construction is not, the auxiliary prime pairs are checked down to three classical inputs, the slope theory is checked down to the divisibility inequality and the loss bound, the data family is checked down to its logical skeleton, and the Ш bound and Galois representations are checked down to the statements of the deep inputs.
+    summary: "How far each step is checked, part by part: the endgame is certified by our comparator check; the windowed Landau criterion, the Stepanov model and the slope inequality over the integers, the accounting of the chain and the inert-prime identity are proved in the main-line paper; the gain at inert primes, the archimedean side and the geometric core are reconstructed only above several packages not yet read; the Ш bound and the Galois inputs stop at the statements of the deep inputs."
     plan: Tabulate the check status part by part against the boundary table of the main-line paper, and explain the differences between the two.
   argument-architecture:
     summary: 'Read from top to bottom, the formal proof is a five-step reduction: the endgame, the windowed Landau criterion, the arithmetic engine (host, balance identity, character averaging, slope inequality), the existence of the data families (theta correspondence), and the arithmetic inputs (Ш window bound, Galois representations, literature theorems).'
@@ -112,19 +112,19 @@ concepts:
     summary: The purported idea is to use a “naturally automorphic” determinant to realise the multiplicity in Stepanov's method, and to interpret W(1_S) ≥ 0 as a multiplicity-one Stepanov argument followed by bootstrapping; this determinant was not found in the code that has been checked.
     plan: Restate items 1, 4 and 7 of the timeline and the explanation on p. 3, explain the analogy with Stepanov's method and Weil positivity, and record that it was not located in the code.
   iterated-lifts-multiplicity-idea:
-    summary: It is claimed that iterating the theta lift π↦π⊞μ_j[t] between unitary groups of all signatures wins one order of multiplicity at each step, taking m ≈ √X, and that divisibility is proved using Chowla–Selberg, Weyl and Siegel masses; in the development the chain length m ≍ x^{1/2} is confirmed.
+    summary: It is claimed that iterating the theta lift π↦π⊞μ_j[t] between unitary groups of all signatures wins one order of multiplicity at each step, taking m ≈ √X, and that divisibility is proved using Chowla–Selberg, Weyl and Siegel masses; in the development the chain length m ≍ x^{1/2−ε/16} (the rank–scale relation) is confirmed.
     plan: Restate items 8–10, explain that m ≍ x^{1/2−ε/16} in the development's rank–scale relation (RV) is the formal counterpart, and that the mathematical content “each lift wins multiplicity” lies upstream of the divisibility inequality (DIV) and is not checked.
   cost-of-lifts-idea:
     summary: It is claimed that after computing exactly the cost of each lift, a priori only 2/3 can be reached, and that one needs a main term, a transfer to function fields or twist cancellation, and some kind of “division”.
     plan: Restate item 14, explain the meaning of “2/3” (a conclusion of the type “no zeros in Re s > 2/3”), and note that a preliminary reading found no direct counterpart.
   invariant-derivation-cm-idea:
-    summary: It is claimed that at a prime p inert in K the invariant derivation D satisfies D_p ≡ 0 and that D^a·θ(0)/Ω^a is divisible by a high power of p, which is a toy version on a CM curve of the “divisibility” idea.
+    summary: It is claimed that at a prime p inert in K the invariant derivation D satisfies D^p ≡ 0 and that D^a·θ(0)/Ω^a is divisible by a high power of p, which is a toy version on a CM curve of the “divisibility” idea.
     plan: Restate item 2 and explain its theta function, period Ω and p-adic divisibility, and the possible connection with the development's “periods divisible to order sg(u,w)” (not verified).
   bost-slope-idea:
     summary: The idea uses Bost's slope inequality; the development proves a place-averaged form of it together with an image-height inequality, which is one of the correspondences confirmed in the code.
     plan: Restate item 13, compare with the development's “Bost-type slope inequality” and “image height inequality”, and explain that the main chain uses the Bost-type slope inequality and the new frame theorem directly.
   seesaw-bessel-idea:
-    summary: It is claimed that by the seesaw (Rallis) the period of the iterated lift is a Bessel period independent of the Hecke character; no such formal statement was found in the code, only the Bessel identity (BI) as a hypothesis.
+    summary: It is claimed that by the seesaw (Rallis) the period of the iterated lift is a Bessel period independent of the Hecke character; the archive contains `GlobalTheory.Unf.unfoldings_of_chain` and `GlobalTheory.RowChain.iter_colPer`, and the Bessel identity (BI) is the fourth conjunct of the link condition `LinkDIV_at`; whether these lie in the dependency cone of the final theorems is not yet settled.
     plan: Restate item 12, compare with the development's “Bessel identity (BI)”, and explain that it is only one conjunct of the divisibility link condition.
   vandiver-weakening-idea:
     summary: It is claimed that for the classes in H¹(o_E[1/ℓ],ℚ_ℓ/ℤ_ℓ(−e)) that cannot be removed by twist cancellation one needs to prove a significant weakening of the Vandiver conjecture; the development's Ш window bound (V) is exactly the statement that controls these classes.
@@ -134,7 +134,7 @@ concepts:
     plan: Define the abscissae of convergence and absolute convergence, give the examples with coefficients 1, χ(n) and Λ(n), and explain that products of Dirichlet series correspond to Dirichlet convolution.
   gamma-function:
     summary: Γ(s) is the meromorphic continuation of the factorial, with simple poles at the non-positive integers and no zeros anywhere; Γ_ℝ(s)=π^{-s/2}Γ(s/2) is the archimedean factor of ζ.
-    plan: List the poles of Γ, its lack of zeros, the reflection and duplication formulas, and explain how the fact (M4) that Γ_ℝ vanishes exactly at s = −2n is used in the endgame.
+    plan: List the poles of Γ, its lack of zeros, the reflection and duplication formulas, and explain that Γ_ℝ has poles at s = −2n and how Mathlib's convention (M4) of the value 0 at poles is used in the endgame.
   analytic-continuation:
     summary: A holomorphic function has at most one holomorphic continuation to a larger connected region, and the "values" of ζ and of L-functions outside the domain of convergence are always understood via continuation.
     plan: Use the identity theorem to explain uniqueness of continuation, illustrate with ζ what a value outside the series region means, and point to the formal convention of assigning a value at a pole.
@@ -166,7 +166,7 @@ concepts:
     summary: The non-trivial zeros all lie in the critical strip 0 < Re s < 1 and are distributed symmetrically about the critical line Re s=1/2 and about the real axis.
     plan: Explain where the symmetry of zeros comes from (functional equation and conjugation), picture the critical strip, and explain why “no zeros in Re s > 1/2” is already equivalent to RH.
   riemann-hypothesis:
-    summary: The Riemann Hypothesis asserts that every non-trivial zero of ζ satisfies Re s=1/2; the development discussed on this site claims to prove it, but this claim has not yet been reviewed by any human.
+    summary: The Riemann Hypothesis asserts that every non-trivial zero of ζ satisfies Re s=1/2; the development discussed on this site claims to prove it; its final theorem has third-party machine checks only, and there is no human-reviewed complete written proof.
     plan: State RH precisely with several equivalent forms (the half-plane form, the prime error term form), explain that it is an open problem, and point to the formal statement (S1) of Part I.
   hadamard-product:
     summary: The completed zeta function and the completed L-functions are entire functions of order one and can be written as products over their zeros, so that L′/L has a partial-fraction expansion over the zeros.

@@ -326,6 +326,40 @@ for (const [index, step] of (home.mainline ?? []).entries()) {
 for (const id of PART_IDS) if (!home.parts?.[id]) err(`home.yaml: parts.${id} is missing`); else bilingual(`parts.${id}`, home.parts[id]);
 for (const id of Object.keys(home.parts ?? {})) if (!PART_IDS.includes(id)) err(`home.yaml: parts.${id} is not a part`);
 
+// ---------------------------------------------------------------- computations (#/computations)
+// Every entry: the part, the six texts in both languages (renderable, sources only in `sources`,
+// nothing said to be proved), concepts and papers that exist, a script and an output on disk.
+{
+  const zh = yaml.load(fs.readFileSync(path.join(contentDir, "computations.yaml"), "utf8"))?.computations ?? [];
+  const en = yaml.load(fs.readFileSync(path.join(contentDir, "en", "computations.yaml"), "utf8"))?.computations ?? {};
+  const fields = ["title", "claim", "scale", "method", "result", "meaning"];
+  const seenComputations = new Set();
+  for (const entry of zh) {
+    const where = `computations.yaml ${entry.id}`;
+    if (!entry.id || seenComputations.has(entry.id)) err(`${where}: missing or duplicate id`);
+    seenComputations.add(entry.id);
+    if (!PART_IDS.includes(entry.part)) err(`${where}: unknown part ${entry.part}`);
+    for (const [language, texts] of [["zh", entry], ["en", en[entry.id] ?? {}]]) {
+      for (const field of fields) {
+        const text = texts[field];
+        if (typeof text !== "string" || !text.trim()) { err(`${where}: ${field} needs a ${language} text`); continue; }
+        if (/\bTBD\b/.test(text)) err(`${where}: ${field} (${language}) is not filled in`);
+        renderable(`${where} ${field} (${language})`, text);
+        for (const problem of sourceRuleProblems(`${where} ${field} (${language})`, text)) err(problem);
+        for (const [, id] of text.matchAll(/\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g)) if (!byId.has(id)) err(`${where} ${field} (${language}): unknown concept [[${id}]]`);
+      }
+      if (language === "en" && /[一-鿿]/.test(fields.map((f) => texts[f] ?? "").join(" "))) err(`${where}: Chinese in the English text`);
+    }
+    for (const id of entry.concepts ?? []) if (!byId.has(id)) err(`${where}: unknown concept ${id}`);
+    if (!(entry.concepts ?? []).length) err(`${where}: no concepts`);
+    for (const source of entry.sources ?? []) if (!paperIds.has(source.id)) err(`${where}: unknown paper ${source.id}`);
+    const script = /scripts\/computations\/[\w.-]+\.py/.exec(entry.script ?? "")?.[0];
+    if (!script || !fs.existsSync(path.join(root, script))) err(`${where}: script ${script ?? entry.script} does not exist`);
+    if (!entry.output || !fs.existsSync(path.join(root, entry.output))) err(`${where}: output ${entry.output} does not exist`);
+  }
+  for (const id of Object.keys(en)) if (!seenComputations.has(id)) err(`en/computations.yaml: ${id} is not a computation`);
+}
+
 for (const w of warnings) console.log(`warn: ${w}`);
 for (const e of errors) console.log(`error: ${e}`);
 const scope = only ? `${only.size} selected` : `${concepts.length}`;

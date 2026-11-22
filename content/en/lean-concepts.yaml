@@ -71,3 +71,211 @@ concepts:
       ```
 
       `ColumnChain.K` takes `w = C.wt i` (that is \(1/|\mathrm{stab}_i(c)|\)) and `K = C.Kmap i`, and `ColumnChain.col` is `chainOpM C.wt C.Kmap R.m`. The chain length is fixed by `Real.sqrt (s.x * s.delta1) ≤ (R.m : ℝ) ∧ (R.m : ℝ) ≤ 2 * Real.sqrt (s.x * s.delta1)` in `RankVal` (`src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean`). The archive itself constructs an instance `chainEx` with `unf := fun _ _ _ => 0` (`src/Formalism/LocalRingCardinality/RankBoundMonotoneInDimension.lean`), so the type does not require the kernel to be a theta kernel.
+  claimed-theorem:
+    note: |-
+      In Lean the claimed theorem is the five lines of the archive's `src/Main.lean` (we read the source; we did not compile it):
+
+      ```lean
+      theorem riemannHypothesis : RiemannHypothesis := rhOfAll
+      theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine := rhOfAll
+      theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf := allChi
+      theorem LFunction_eq_zero_re : DirichletLZerosOnLine := claimAll.2.1
+      theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine := critAll
+      ```
+
+      The type of the first is Mathlib's `RiemannHypothesis`; the other four types are defined in the archive's `src/Statements.lean`, which imports only Mathlib, and their \(L\) is Mathlib's `DirichletCharacter.LFunction` (defined for every character, primitive or not, and equal to ζ modulo 1 by `LFunction_modOne_eq`). This site's `lean/Challenge/Final.lean` keeps the four definitions verbatim and states the five theorems with `sorry`, as a challenge for the whole development ([item](#/item/final-definitions)); the corresponding comparator configuration is written but has not been run. The proofs of the five theorems in the archive have only third-party machine checks ([item](#/item/final-rh), [item](#/item/final-nonvanishing)); what we have certified is only the endgame that derives the others from the third statement ([[endgame-reduction]]).
+
+  lambda-smoothing-idea:
+    note: |-
+      The function of step 5 of the announcement has two literal definitions in the archive, both written with Mathlib's \(\Lambda\) (`ArithmeticFunction.vonMangoldt`) and \(\gamma\) (`Real.eulerMascheroniConstant`) (we read the source; we did not compile it). `src/Formalism/StatementOC.lean`:
+
+      ```lean
+      def Sz (x : ℝ) : ℝ := ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n * (x / n - 1)
+
+      def Gz (x : ℝ) : ℝ := Sz x - x * Real.log x + (1 + Real.eulerMascheroniConstant) * x
+      ```
+
+      `src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean`, where the ramp \((y/n-1)_+\) is written literally as `max (y / n - 1) 0`:
+
+      ```lean
+      def ramp (f : ℕ → ℂ) (y : ℝ) : ℂ :=
+        ∑ n ∈ Finset.range (⌊y⌋₊ + 1), (Λ n : ℂ) * f n * ((max (y / n - 1) 0 : ℝ) : ℂ)
+
+      def G (y : ℝ) : ℝ :=
+        (ramp (fun _ => 1) y).re - y * Real.log y + (1 + Real.eulerMascheroniConstant) * y
+      ```
+
+      Since \(\Lambda(0)=\Lambda(1)=0\) and \(y/n-1\ge0\) for \(n\le\lfloor y\rfloor\), the two agree for \(x\ge1\). This site's `lean/` does not contain these definitions.
+
+  bost-slope-idea:
+    note: |-
+      Mathlib has no slopes of lattices and no Bost slope inequality, and this site's `lean/` has none either. The archive defines and proves them itself in `src/Formalism/HarderNarasimhan/` (we read the source; we did not compile it; the proofs are covered by the third-party check of the whole). The form for Euclidean lattices, `Formalism.HN.SlopeIneq` (`Statement.lean`, proved by `slope_inequality_general`), reads verbatim:
+
+      ```lean
+      def SlopeIneq : Prop :=
+        ∀ (R V W E F : Type*) [Ring R] [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]
+          [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+          [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+          (ρ : V →+ E) (ρ' : W →+ F) (L : Submodule R V) (M : Submodule R W), IsLat ρ L → IsLat ρ' M →
+          ∀ (φ : L →ₗ[R] M) (C : ℝ), 0 < C → (∀ x : L, ‖ρ' (φ x : W)‖ ≤ C * ‖ρ (x : V)‖) →
+          (φ ≠ 0 → muMin ρ L - Real.log C ≤ muMin ρ' ((LinearMap.range φ).map M.subtype) ∧
+            muMin ρ L ≤ muMax ρ' M + Real.log C) ∧
+          (Function.Injective φ → L ≠ ⊥ → muMax ρ L ≤ muMax ρ' M + Real.log C)
+      ```
+
+      The place-averaged form with frames over a totally complex field, `SlopeIneqMean` (`StatementPl.lean`, proved by `slope_inequality_mean`), uses as height of a map the average over the infinite places of the logarithm of the squared operator norm:
+
+      ```lean
+      def htMap (b : Basis ι K V) (X : InfinitePlace K → Matrix ι ι ℂ) (b' : Basis κ K W)
+          (X' : InfinitePlace K → Matrix κ κ ℂ) (φ : V →ₗ[K] W) : ℝ :=
+        (1 / (nPl K : ℝ)) * ∑ v, Real.log (opNormAt b X b' X' v φ ^ 2)
+      ```
+
+      The normalised slope `muDef` is `2 * slope … - Real.log 2 + logDisc K / (Module.finrank ℚ K : ℝ)`, differing from Bost's \(\hat\mu\) by a factor 2 and a constant. The image height inequality is `HtImage` in the same file ([[image-height]]).
+
+  iterated-lifts-multiplicity-idea:
+    note: |-
+      Mathlib has no theta lifts, and this site's `lean/` has none either. “Take \(m\) about \(\sqrt X\)” is in the archive the rank–scale condition `GlobalTheory.EX.RankVal` (`src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean`; we read the source, we did not compile it), verbatim:
+
+      ```lean
+      def RankVal (s : Scale) (R : Ranks) : Prop :=
+        (s.x ^ (2 + 8 * s.eps) ≤ (R.n : ℝ) ∧ (R.n : ℝ) ≤ 2 * s.x ^ (2 + 8 * s.eps)) ∧
+        (Real.sqrt (s.x * s.delta1) ≤ (R.m : ℝ) ∧ (R.m : ℝ) ≤ 2 * Real.sqrt (s.x * s.delta1)) ∧
+        (s.x ^ (9 / 2 + 10 * s.eps) ≤ (R.k : ℝ) ∧ (R.k : ℝ) ≤ 2 * s.x ^ (9 / 2 + 10 * s.eps)) ∧
+        R.r + R.t = 8 * R.f * R.r + 4 + TOv s * nWv R s
+      ```
+
+      where `Formalism.BasicNotions.Scale.delta1` (`src/Formalism/LocalRingCardinality/DataParams₂.lean`) is
+
+      ```lean
+      def delta1 : ℝ := s.x ^ (-(s.eps / 8))
+      ```
+
+      so the chain length is \(m\asymp x^{1/2-\varepsilon/16}\); the rank of the \(j\)-th space is `Ranks.N j = R.k + j * (R.t + 1)` (`src/Formalism/LocalRingCardinality/Params.lean`). This is only a size condition; the content of “each lift wins multiplicity” is not in this definition ([[rank-scale-relation]], [[load-bearing-b-divisibility]]).
+  seesaw-bessel-idea:
+    note: |-
+      Mathlib has no theta correspondence, seesaw or Bessel periods, and neither does this site's `lean/`. The two archive declarations that correspond to this idea are the following (read by us, not run). The fourth conjunct of the divisibility link condition `LinkDIV_at` is the Bessel identity (`src/Formalism/SharpRestriction/GlobalTheoremInputs.lean`):
+
+      ```lean
+      def BesselId (D : D7) : Prop :=
+        D.BuRational ∧ ∃ V : D.what₂.EE ≃ₗᵢ[ℂ] D.what₂.EE, ∀ u, ∃ a : ℂ, a ≠ 0 ∧
+          ∃ U : D.what₂.Mu u ≃ₗᵢ[ℂ] D.what₂.Mu u, ∀ φ F, D.what₂.Bu u φ F = a * D.besS u (U φ) (V F)
+      ```
+
+      The unfolding along the whole chain is a conjunction of eight propositions, the last of which, `SeeLast`, is supplied by `lastSeeSaw_thetaIdentity` (`src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/UnfoldingsOfChain.lean`):
+
+      ```lean
+      theorem unfoldings_of_chain :
+          ∀ D : D7, UnfBF D ∧ EvalBF D ∧ UnfFB D ∧ DoubleStep D ∧ LastLaw D ∧ IT D ∧ ContrLaw D ∧ SeeLast D := by
+      ```
+
+      `GlobalTheory.RowChain.iter_colPer` (`.../TwistedOperators/QEqColPer.lean`) uses it. Whether these declarations lie in the dependency cone of the final theorems is not yet confirmed ([[seesaw-statement-question]]).
+
+  vandiver-weakening-idea:
+    note: |-
+      Mathlib has no Tate–Shafarevich groups of Tate twists, and neither does this site's `lean/`. The archive's Ш window bound (V) reads verbatim, in `src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean` (read by us, not run):
+
+      ```lean
+      def VAt (ψ : PChar) (eps Ct : ℝ) (q d e : ℕ) (x : ℝ) : Prop :=
+        ∀ (E : Type) [Field E] [NumberField E], IsChiField ψ e q d E → VVle E ⌊x ^ Ct⌋₊ (Real.sqrt (Real.exp (x ^ eps)))
+
+      def VWinAt (ψ : PChar) (Ct : ℝ) : Prop :=
+        ∀ eps : ℝ, 0 < eps → eps < 1 / 52 → ∀ e : ℝ → ℕ, (∀ x ≥ (1 : ℝ), PageN eps x (e x)) →
+          ∃ J : ℝ, 1 ≤ J ∧ ∃ X0 : ℝ, ∀ X ≥ X0, ∀ q d : ℕ, WinPair eps (X ^ (1 / J)) q d →
+            ∃ Y : ℝ, X ^ (1 / J) ≤ Y ∧ Y ^ (2 : ℝ) ≤ X ∧ ∀ x : ℝ, Y ≤ x → x ≤ Y ^ (2 : ℝ) → VAt ψ eps Ct q d (e x) x
+
+      def VWin : Prop := ∀ ψ : PChar, VWinAt ψ 401
+      ```
+
+      `VVle E t B` says: for every algebraic closure of \(E\) and every family of local data, the Ш lengths with \(0<e<t\) are finite, and for every finite set \(S\) of primes, \(\sum_{\ell\in S}\log\ell\sum_{1\le e<t}\operatorname{len}\text{Ш}\le B\); the length is `Module.length ℤ_[l]` (`Formalism.GaloisCohomology.shaLen`). So the right side is \(\sqrt{\exp(x^\varepsilon)}\) and the twists go up to \(\lfloor x^{401}\rfloor\) ([[sha-window-bound-v]]).
+
+  dirichlet-series:
+    note: |-
+      Mathlib's Dirichlet series is `LSeries f s`: the term `LSeries.term f s n` is 0 at \(n=0\) and \(f(n)/n^s\) otherwise, and the sum is a \(\sum'\). In \(\mathbb C\), summable means absolutely summable, and \(\sum'\) is 0 when the family is not summable (`LSeries.eq_zero_of_not_LSeriesSummable`); so `LSeries` is meaningful only where the series converges absolutely, and is 0 even where it converges conditionally. The abscissa of absolute convergence `abscissaOfAbsConv` takes values in `EReal`. Products correspond to Dirichlet convolution `f ⍟ g` (`LSeries_convolution`), and the series of \(-\zeta'/\zeta\) is `LSeries_vonMangoldt_eq_deriv_riemannZeta_div` (the notation `L ↗Λ` is the L-series of \(\Lambda\)).
+
+      The final statements do not use `LSeries` but the continuations `riemannZeta` and `DirichletCharacter.LFunction` ([[dirichlet-l-function]]). The archive uses exactly such series to compute the Mellin transforms of the smoothed Chebyshev functions: `mellin_Gchi_of_ne_one_ramp` (`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/mellinGchiOfNeOne.lean`) writes the Mellin integral of a ramp sum, for \(\operatorname{Re}s>1\), as the series `LSeries` \(\bigl(\sum_nf(n)\Lambda(n)n^{-s}\bigr)\) divided by \(s(s-1)\); read by us, not run.
+
+  gamma-function:
+    note: |-
+      `Complex.Gamma` is a total function \(\mathbb C\to\mathbb C\): on \(\operatorname{Re}s>0\) it equals the integral `GammaIntegral`, and at the poles \(-n\) it takes the conventional value 0 (`Gamma_neg_nat_eq_zero`). So "\(\Gamma_{\mathbb R}(s)=0\) if and only if \(s=-2n\)" in `Gammaℝ_eq_zero_iff` is a statement about conventional values; mathematically these points are poles ([[mathlib-junk-values]]). The reflection and duplication formulas hold for every \(s\) in Mathlib, because at the poles both sides are conventional values.
+
+      This site's endgame uses two of these: `rh_of_right` uses `Gamma_ne_zero_of_re_pos` at \(t=1-s\), and `gamma_ne_zero` uses `Gammaℝ_ne_zero_of_re_pos` to show that the Gamma factor of a Dirichlet character does not vanish on \(\operatorname{Re}s>0\) ([item](#/item/endgame-lemmas)). The archive's second route `Claim.zeta` (`src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`) uses `Gammaℝ_eq_zero_iff` to exclude nontrivial zeros with \(\operatorname{Re}s\le0\).
+
+  analytic-continuation:
+    note: |-
+      Mathlib has the identity theorem in two forms: two analytic functions that agree on a neighbourhood of a point (`eqOn_of_preconnected_of_eventuallyEq`), or "frequently" on a punctured neighbourhood (the one-dimensional `eqOn_of_preconnected_of_frequently_eq`), agree on the whole connected set. `analyticOn_riemannZeta` says that ζ is analytic on the connected set \(\{1\}^c\), so ζ is the unique continuation of the series on \(\operatorname{Re}s>1\). The proof of `riemannZeta_conj` is exactly a continuation argument: check termwise on \(\operatorname{Re}z>1\), extend to \(\{1\}^c\) with `eqOn_of_preconnected_of_eventuallyEq`, and check separately that the conventional value at \(s=1\) is real.
+
+      The archive proves the conjugation relation of L-functions the same way (`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LFunctionConj.lean`, read by us, not run): `hurwitz_conj_real` removes the pole at \(s=1\) and extends to all of \(\mathbb C\) with `AnalyticOnNhd.eq_of_eventuallyEq`, giving
+
+      ```lean
+      theorem LFunction_conj {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ) :
+          DirichletCharacter.LFunction χ⁻¹ ((starRingEnd ℂ) s) = (starRingEnd ℂ) (DirichletCharacter.LFunction χ s) := by
+      ```
+
+  euler-product:
+    note: |-
+      Mathlib writes the Euler product in three ways: as an unconditional product `HasProd` (convergence along the net of finite sets of primes), as the limit of products truncated at \(p<n\) (`riemannZeta_eulerProduct`), and in logarithmic form, \(\exp\bigl(\sum_p-\log(1-p^{-s})\bigr)=\zeta(s)\). The version for characters, `LSeries_eulerProduct_hasProd`, is about the series `L ↗χ`, which equals `LFunction` on \(\operatorname{Re}s>1\). The non-vanishing that follows from the product is `riemannZeta_ne_zero_of_one_lt_re`.
+
+      This site's endgame uses the finite version of the product: `factor_ne_zero` says that each Euler factor \(1-\psi(p)p^{-s}\) is non-zero on \(\operatorname{Re}s>0\), and `prim_zero` uses Mathlib's `LFunction_changeLevel` (primitive and imprimitive L-functions differ by finitely many Euler factors) to move a zero in the critical strip to the primitive character ([item](#/item/endgame-lemmas)).
+
+  euler-mascheroni-constant:
+    note: |-
+      Mathlib defines \(\gamma\) as the limit of the increasing sequence \(H_n-\log(n+1)\) and proves that \(H_n-\log n\) tends to it as well; about its size there are only bounds such as \(\tfrac12<\gamma<\tfrac23\). The expansion of ζ at 1, \(\zeta(s)=\tfrac1{s-1}+\gamma+o(1)\), is `tendsto_riemannZeta_sub_one_div` (in that file `γ` is local notation for `Real.eulerMascheroniConstant`), and \(\Gamma'(1)=-\gamma\) is `Complex.hasDerivAt_Gamma_one`. Note that `riemannZeta 1` is not \(\gamma\) but \((\gamma-\log4\pi)/2\) ([[mathlib-junk-values]]).
+
+      The archive's smoothed Chebyshev function `Formalism.Gz` (`src/Formalism/StatementOC.lean`) writes the term \((1+\gamma)x\) directly with `Real.eulerMascheroniConstant` (read by us, not run); its definition is shown in the Lean section of [[riemann-zeta-function]].
+
+  hurwitz-zeta:
+    note: |-
+      The parameter \(a\) lives on `UnitAddCircle` \(=\mathbb R/\mathbb Z\), so `hurwitzZeta (a + 1) = hurwitzZeta a`; for \(a\in[0,1]\) it is \(\sum_{n\ge0}(n+a)^{-s}\) on \(\operatorname{Re}s>1\) (for \(a=0\) the term \(n=0\) is \(0^{-s}=0\) by convention, hence `hurwitzZeta 0 = riemannZeta`). Dirichlet L-functions are defined by `ZMod.LFunction`, which is exactly \(N^{-s}\sum_j\Phi(j)\zeta(s,j/N)\); `DirichletCharacter.LFunction χ` takes \(\Phi=\chi\) ([[dirichlet-l-function]]).
+
+      We did not find the lemma \(L(\bar s,\bar\chi)=\overline{L(s,\chi)}\) in the Mathlib version pinned here. The archive proves it itself (`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LFunctionConj.lean`, read by us, not run), first for the Hurwitz zeta function (`hurwitz_conj`) and then by unfolding `ZMod.LFunction`:
+
+      ```lean
+      theorem LFunction_conj {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ) :
+          DirichletCharacter.LFunction χ⁻¹ ((starRingEnd ℂ) s) = (starRingEnd ℂ) (DirichletCharacter.LFunction χ s) := by
+      ```
+
+  functional-equation-zeta:
+    note: |-
+      The symmetric form `completedRiemannZeta_one_sub` has no conditions at all: at \(s=0,1\) both sides are conventional values, which agree because of \(\Lambda=\Lambda_0-\tfrac1s-\tfrac1{1-s}\) and \(1/0=0\). The asymmetric form `riemannZeta_one_sub` requires \(s\) not to be a non-positive integer and \(s\neq1\); `riemannZeta_def_of_ne_zero` is \(\zeta=\Lambda/\Gamma_{\mathbb R}\) for \(s\neq0\).
+
+      This site's `rh_of_right` applies `riemannZeta_one_sub` at \(t=1-s\): \(\operatorname{Re}t>\tfrac12\) makes both conditions automatic, the zeros \(t=2k+1\) of the cosine factor come from `Complex.cos_eq_zero_iff`, and the cases \(k<0\), \(k=0\), \(k>0\) are excluded one by one ([item](#/item/endgame-lemmas), [item](#/item/endgame-rh)). The archive's second route `Claim.zeta` uses `completedRiemannZeta_one_sub` and `riemannZeta_def_of_ne_zero` instead (`src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`).
+
+  completed-zeta:
+    note: |-
+      Mathlib's completed zeta function is the completed even Hurwitz zeta function at \(a=0\); the entire function \(\Lambda_0\) (`completedRiemannZeta₀`, `differentiable_completedZeta₀`) differs from \(\Lambda\) by \(\tfrac1s+\tfrac1{1-s}\) (`completedRiemannZeta_eq`). On \(\operatorname{Re}s>1\) it equals \(\pi^{-s/2}\Gamma(s/2)\sum n^{-s}\). Because \(1/0=0\), `completedRiemannZeta` also has values at the poles 0 and 1, both equal to \((\gamma-\log4\pi)/2\) (by `completedRiemannZeta₀_zero` and the symmetry). Mathlib has no Riemann \(\xi\) function and no statement that the zeros of \(\Lambda\) are the nontrivial zeros; when this is needed it follows from `riemannZeta_def_of_ne_zero` and the non-vanishing of the Gamma factor.
+
+      The archive's `Claim.zeta` (`src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`) treats zeros with \(\operatorname{Re}s\le0\) in exactly this way.
+
+  trivial-zeros:
+    note: |-
+      `riemannZeta` is `hurwitzZetaEven 0`, which is defined pointwise as \(\Lambda(s)/\Gamma_{\mathbb R}(s)\), changed to \(-\tfrac12\) at \(s=0\) only, with `Function.update`. The proof of the trivial zeros, `hurwitzZetaEven_neg_two_mul_nat_add_one`, is therefore just "the conventional value of \(\Gamma_{\mathbb R}(-2(n+1))\) is 0, and \(x/0=0\)"; this value is the true value of ζ because Mathlib separately proves that ζ is differentiable at every \(s\neq1\). `riemannZeta_neg_nat_eq_bernoulli` gives the values at all non-positive integers, and \(B_3=B_5=\dots=0\) corresponds to the trivial zeros.
+
+      The `-2 * (n + 1)` excluded by `RiemannHypothesis` is written in the same way ([[mathlib-riemann-hypothesis]]). In this site's `rh_of_right`, the case \(s=-2k\) (\(k>0\)) of a zero of the cosine factor is handled by this exclusion, written with `(k - 1).toNat` ([item](#/item/endgame-lemmas)).
+
+  zeta-nonvanishing-re-one:
+    note: |-
+      The 3–4–1 inequality is `norm_LSeries_product_ge_one` in Mathlib: \(|L(1+x,\chi_0)^3L(1+x+iy,\chi)^4L(1+x+2iy,\chi^2)|\ge1\), with \(\chi_0\) the trivial character of the same modulus. From it comes non-vanishing on the line \(\operatorname{Re}s=1\), `LFunction_ne_zero_of_re_eq_one`, with real quadratic characters at \(s=1\) treated separately; the case of ζ, `riemannZeta_ne_zero_of_one_le_re`, follows from the character modulo 1. It also holds at \(s=1\), but only because the conventional value \(\zeta(1)\) is non-zero.
+
+      The archive uses it in two places (read by us, not run): the second route `Claim.zeta`, and the character families of the windowed criterion (`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/CharFamilyLFunctionNeZeroOfOneLeRe.lean`):
+
+      ```lean
+      theorem charFamily_LFunction_ne_zero_of_one_le_re (F : CharFamily) (i : F.ι) (s : ℂ) (hs : 1 ≤ s.re) :
+          DirichletCharacter.LFunction (F.χ i) s ≠ 0 := by
+      ```
+
+  critical-strip-line:
+    note: |-
+      Mathlib has no definition of "critical strip" or "nontrivial zero". The zero set `riemannZetaZeros` is \(\zeta^{-1}(0)\) and contains the trivial zeros; it is discrete, and every compact set contains only finitely many zeros. The symmetry about the real axis is `riemannZeta_conj`, the symmetry about \(\tfrac12\) is `completedRiemannZeta_one_sub` ([[functional-equation-zeta]]).
+
+      The final statements use conditions instead of definitions: (S1) excludes \(-2(n+1)\) and \(s=1\), and (S3) and (S4) write `0 < s.re → s.re < 1` directly. This site's certified `endgame_zeros_on_line_all` and `endgame_zeros_on_line_primitive` have exactly this form ([item](#/item/endgame-all), [item](#/item/endgame-primitive)).
+
+  riemann-hypothesis:
+    note: |-
+      This is Mathlib's form of RH (equivalent form 2); the term-by-term reading and its equivalence with the classical statement are on [[mathlib-riemann-hypothesis]]. The type of the archive's first final theorem `riemannHypothesis` is this constant, and its proof in the archive is third-party checked only ([item](#/item/final-rh)). This site's certified `endgame_riemannHypothesis` derives it under the explicit hypothesis of half-plane non-vanishing, through `rh_of_right`: first the character modulo 1 gives the right-half-plane form for ζ, then the functional equation reflects ([item](#/item/endgame-rh)).
+
+  hadamard-product:
+    note: |-
+      The Mathlib version pinned here has no Hadamard factorisation of entire functions, no product for \(\xi\) and no partial fraction expansion of \(\zeta'/\zeta\) over the zeros. The file of the same name, `Mathlib/Analysis/Complex/Hadamard.lean`, is Hadamard's three-lines theorem, which is unrelated. Mathlib does have one of the tools of the factorisation, Jensen's formula: the circle average of \(\log|f|\) for a meromorphic \(f\) equals a weighted sum over zeros and poles (`divisor`) plus the logarithm of the leading coefficient. With a growth bound it gives a bound for the number of zeros, the first step of the proof of Hadamard's theorem.
+
+      The argument of Part I of this book does not use this product: it uses only the Mellin identity ([[mellin-transform-chebyshev]]), and the explicit formula serves only to explain the numerical picture.

@@ -516,6 +516,8 @@ select {
 .status-classical { background: #e7ecf3; color: #475569; }
 .status-mathlib { background: #ede9fe; color: #6d28d9; }
 .status-definition { background: #fce7f3; color: #be185d; }
+/* Not a status: the label of the computations (#/computations). */
+.status-computed { background: #f1f5f9; color: #334155; border: 1px dashed #94a3b8; }
 
 :root[data-theme="dark"] .badge.status {
   filter: brightness(0.82) saturate(1.2);
@@ -3287,4 +3289,41 @@ a.wiki.stub { border-bottom-style: dotted; }
 @media (max-width: 640px) {
   .path-steps { padding-left: 20px; }
   .spine-line code { display: block; }
+}
+
+/* ---------- computations (#/computations) ---------- */
+.comp-card {
+  margin: 14px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.comp-card.comp-hit {
+  border-color: #64748b;
+  box-shadow: 0 0 0 2px rgba(100, 116, 139, 0.25);
+}
+.comp-card header h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.comp-card dl {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  gap: 6px 14px;
+  margin: 10px 0 0;
+}
+.comp-card dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+.comp-card dd {
+  margin: 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .comp-card dl { grid-template-columns: 1fr; }
+  .comp-card dt { margin-top: 6px; }
 }

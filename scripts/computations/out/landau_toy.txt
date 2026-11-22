@@ -1,0 +1,7 @@
+x = 37.0: closed form 78.2849140477, defining sum 78.2849140477
+x = 1000.0: closed form 952.4656362585, defining sum 952.4656362585
+x = 1060921.5: closed form 177481.6863274484, defining sum 177481.6863274472
+over one period [2^40, 2^41], 200000 steps in log_2 x:
+min G_f/x^(3/4) = 5.313387, max = 5.373232
+mean = 5.333333; 16/3 = 5.333333
+positive everywhere: True

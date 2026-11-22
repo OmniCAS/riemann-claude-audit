@@ -1,0 +1,7 @@
+1. r_4(n) = 8 sum_(d|n, 4!|d) d for 1 <= n <= 3000: True
+   r_8(n) = 16 sum_(d|n) (-1)^(n+d) d^3 for 1 <= n <= 3000: True
+   r_4(1..10) = [8, 24, 32, 24, 48, 96, 64, 24, 104, 144]
+2. r_Q1 + r_Q2 + r_Q3 = 2 sum_(d|n) (-23/d) for 1 <= n <= 3000: True
+   n <= 3000 where r_Q1(n) differs from the genus average: 748
+   r_Q1(1..12) = [2, 0, 0, 2, 0, 4, 0, 4, 2, 0, 0, 4]; r_Q2(1..12) = [0, 2, 2, 2, 0, 2, 0, 2, 2, 0, 0, 4]
+   example: n = 2, a split prime represented by Q2 but not by Q1: r_Q1 = 0, r_Q2 = 2

@@ -1,0 +1,7 @@
+1. elliptic curves y^2 = x^3 + ax + b over F_p, 5 <= p < 200: 560830 curves, all with a_p^2 <= 4p
+   largest |a_p| / (2 sqrt p): 0.9976; every |t| <= 2 sqrt p occurs for every p: True
+2. genus-2 curves y^2 = f(x), deg f = 5: 480 curves over 24 primes in [100, 2000], all with (#C - p - 1)^2 <= 16p; largest ratio 0.7602
+3. Weil's bound, degrees 3..8: 2880 squarefree polynomials, all with S^2 <= (d-1)^2 p
+   largest |S| / ((d-1) sqrt p) by degree: d=3: 0.9502, d=4: 0.6828, d=5: 0.7602, d=6: 0.5408, d=7: 0.6807, d=8: 0.4559
+   primes: [101, 163, 229, 293, 373, 443, 521, 601, 673, 757, 839, 929, 1013, 1091, 1181, 1277, 1361, 1451, 1531, 1609, 1699, 1789, 1889, 1997]
+time 3.4 s

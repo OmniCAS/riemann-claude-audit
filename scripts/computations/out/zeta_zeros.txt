@@ -1,0 +1,10 @@
+T = 1000.0, grid step h = 0.01, grid points = 100000
+sign changes of Z(t) on (0, T]: 649
+mpmath.nzeros(T) (zeros in the strip up to height T): 649
+equal: True
+theta(T)/pi + 1 = 648.61624; S(T) ~ 0.383758
+first ten zeros 1/2 + i*gamma, gamma = 14.1347251417, 21.0220396388, 25.0108575801, 30.4248761259, 32.9350615877, 37.5861781588, 40.9187190121, 43.3270732809, 48.0051508812, 49.7738324777
+check against mpmath.zetazero(1) = (0.5 + 14.1347251417347j)
+smallest gap between consecutive zeros: 0.310431 between 750.6559504 and 750.9663811
+largest gamma <= T: 999.7915716
+time 358.5 s

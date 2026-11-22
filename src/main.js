@@ -45,6 +45,7 @@ import {
 import { PAPER_ID, matchesQuery, plainTitle, shortName } from "../formalization/model.js";
 import { lang, tr, setLang, applyLang } from "./i18n.js";
 import { CLAIM_KINDS, RESULT_STATUSES, STATUS_DESCRIPTION, STATUS_ORDER } from "./status-info.js";
+import { computationById, computations, computationsByConcept } from "./computations.js";
 
 const home = yaml.load(homeSource) ?? {};
 // The beginner's reading path (#/path, content/reading-path.yaml).
@@ -101,6 +102,7 @@ function siteNav() {
       { route: "provenance", href: "#/provenance", label: tr("来源、版本与哈希", "Sources, versions and hashes"), hint: tr("下载、哈希与固定版本", "Downloads, hashes and pinned versions") },
     ] },
     ...(loadFormalization ? [{ id: "lean", href: "#/lean", label: tr("形式化", "Lean"), route: "lean" }] : []),
+    { id: "computations", href: "#/computations", label: tr("计算", "Computations"), route: "computations" },
     { id: "papers", href: "#/papers", label: tr("文献", "Papers"), route: "papers" },
   ];
 }
@@ -1039,6 +1041,7 @@ function viewConcept(id, params = new URLSearchParams()) {
           <ol class="toc">${headings.map((h) => `<li><button data-scroll="${h.id}">${escapeHTML(h.text)}</button></li>`).join("")}</ol>
         </section>` : ""}
         ${formalizationPanel(id)}
+        ${computationsPanel(id)}
         <section class="panel">
           <h4>${tr("用到的节", "Uses")} <small>${concept.deps.length}</small></h4>
           ${concept.deps.length ? sectionLinks(concept.deps) : `<p class="muted-text">${tr("无", "None")}</p>`}
@@ -1276,6 +1279,58 @@ function paperLicenseHTML(paper) {
         <dt>SHA-256</dt><dd><code>${escapeHTML(paper.sha256 ?? "")}</code>${paper.bytes ? ` · ${paper.bytes.toLocaleString(lang === "en" ? "en-US" : "zh-CN")} B` : ""}</dd>
         ${paper.changesText ? `<dt>${tr("改动", "Changes")}</dt><dd>${escapeHTML(paper.changesText)}</dd>` : ""}
       </dl>`;
+}
+
+/* ---------------------------------------------------------------- computations */
+
+/** The computations about a concept, on its page (none: nothing). */
+function computationsPanel(conceptId) {
+  const list = computationsByConcept.get(conceptId) ?? [];
+  if (!list.length) return "";
+  return `
+        <section class="panel">
+          <h4>${tr("计算（不是证明）", "Computations (not proofs)")} <small>${list.length}</small></h4>
+          <ul class="exp-mini">${list.map((entry) => `<li><a href="#/computations?at=${entry.id}">${renderMathText(entry.title)}</a></li>`).join("")}</ul>
+        </section>`;
+}
+
+/** #/computations: every computation as a card (`#comp-<id>`), grouped by the part of the book. */
+function viewComputations(params) {
+  const highlight = params.get("at");
+  const field = (label, html) => `<dt>${label}</dt><dd>${html}</dd>`;
+  const card = (entry) => `
+        <article class="comp-card${entry.id === highlight ? " comp-hit" : ""}" id="comp-${entry.id}">
+          <header>
+            <h3><span class="badge status status-computed">${tr("计算", "Computation")}</span> ${renderMathText(entry.title)}</h3>
+            ${entry.concepts.length ? `<div class="chips">${sortIds(entry.concepts).filter((id) => byId.has(id)).map((id) => conceptLink(byId.get(id))).join("")}</div>` : ""}
+          </header>
+          <dl>
+            ${field(tr("核对什么", "What it checks"), inlineMath(entry.claim))}
+            ${field(tr("验证了多少", "How far"), inlineMath(entry.scale))}
+            ${field(tr("怎么验证的", "How"), inlineMath(entry.method))}
+            ${field(tr("结果", "Result"), inlineMath(entry.result))}
+            ${field(tr("说明什么", "What it shows"), inlineMath(entry.meaning))}
+            ${field(tr("脚本", "Script"), `<code>${escapeHTML(entry.script)}</code>${entry.output ? ` <span class="muted-text">${tr("输出：", "output: ")}<code>${escapeHTML(entry.output)}</code></span>` : ""}`)}
+            ${entry.sources.length ? field(tr("出处", "Sources"), entry.sources.map((id) => paperById.has(id) ? `<a href="#/paper/${id}">${escapeHTML(paperById.get(id).titleText)}</a>` : escapeHTML(id)).join("；")) : ""}
+          </dl>
+        </article>`;
+  const groups = bookParts.map((part) => ({ part, items: computations.filter((entry) => entry.part === part.id) })).filter((group) => group.items.length);
+  app.innerHTML = `
+    <div class="page">
+      <div class="page-head">
+        <h1>${tr("计算", "Computations")}</h1>
+        <p class="section-note">${tr(
+          `${computations.length} 项计算：在小情形上把书中的数学算出来，看定义、公式和界的大小是否如书中所说。每一项都写明验证了多少、怎么验证的、结果和说明什么。它们是计算，不是证明，也不是对这份 Lean 开发的核验；浮点计算不是区间算术，“验证了多少”之外的情形不能据此下任何结论。脚本都在本仓库的 <code>scripts/computations/</code>，输出在 <code>scripts/computations/out/</code>。`,
+          `${computations.length} computations: the mathematics of the book computed on small cases, to see whether the definitions, formulas and sizes of the bounds are as the book says. Each one says how far it goes, how it was done, its result and what it shows. They are computations, not proofs, and not checks of this Lean development; floating-point computations are not interval arithmetic, and nothing follows for the cases beyond “how far”. The scripts are in <code>scripts/computations/</code> of this repository, their output in <code>scripts/computations/out/</code>.`)}</p>
+      </div>
+      ${groups.map((group) => `
+      <section class="result-group comp-list" id="comp-part-${group.part.id}">
+        <h2 class="group-title">${escapeHTML(group.part.title)} <small>${group.items.length}</small></h2>
+        ${group.items.map(card).join("")}
+      </section>`).join("")}
+    </div>`;
+  // render() scrolls to the top after the view; the highlighted card is scrolled to afterwards.
+  if (highlight) setTimeout(() => app.querySelector(`#comp-${CSS.escape(highlight)}`)?.scrollIntoView({ block: "start" }), 0);
 }
 
 function viewPapers() {
@@ -1699,6 +1754,7 @@ function render() {
     path: () => viewPath(),
     graph: () => viewGraph(route.params),
     papers: () => viewPapers(route.params),
+    computations: () => viewComputations(route.params),
     paper: () => viewPaper(route.arg, route.params),
     ...(loadFormalization ? {
       lean: async () => {
@@ -1735,7 +1791,7 @@ function render() {
       : OVERVIEW_DOCS[name] ? pageOfGuide(name)?.title ?? OVERVIEW_DOCS[name].crumb
       : name === "book" ? (route.arg ? (pageOfChapter(route.arg) ?? pageOfPart(route.arg))?.title : introPage.title) ?? tr("正文", "Text")
       : name === "path" ? tr("阅读路径", "Reading path")
-      : { list: tr("概念检索", "Concepts"), results: tr("结论总表", "Results"), graph: tr("依赖图", "Dependency graph"), papers: tr("文献", "Papers") }[name] ?? null;
+      : { list: tr("概念检索", "Concepts"), results: tr("结论总表", "Results"), graph: tr("依赖图", "Dependency graph"), papers: tr("文献", "Papers"), computations: tr("计算", "Computations") }[name] ?? null;
   document.title = title ? `${title} · ${siteName()}` : tr(`${siteName()} · 概念、证明结构与核验`, `${siteName()} · concepts, proof structure and verification`);
   // An outline page has no discussion thread (scripts/comment-pages.mjs).
   const outline = name === "c" && byId.get(route.arg) && !byId.get(route.arg).written;

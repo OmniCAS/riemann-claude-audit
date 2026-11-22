@@ -1,0 +1,19 @@
+fundamental discriminants -D, 3 <= D <= 2000: 611
+largest relative difference between L(1, chi) and 2 pi h / (w sqrt D): 5.99e-26
+h(-D) odd for every prime D = 3 (mod 4), 3 < D <= 2000: True
+check of L'/L(1) for D = 43: Stieltjes formula 0.249482327072495, central difference 0.249482327072511
+prime D = 3 mod 4, D <= 100: D, h(-D), L'/L(1, chi):
+     7  h =  1  L'/L(1) = 0.01563568999
+    11  h =  1  L'/L(1) = -0.0842183043
+    19  h =  1  L'/L(1) = -0.08491368179
+    23  h =  3  L'/L(1) = -0.422120948
+    31  h =  3  L'/L(1) = -0.4511571521
+    43  h =  1  L'/L(1) = 0.2494823271
+    47  h =  5  L'/L(1) = -0.6411591194
+    59  h =  3  L'/L(1) = -0.5331308979
+    67  h =  1  L'/L(1) = 0.6583637347
+    71  h =  7  L'/L(1) = -0.7825752609
+    79  h =  5  L'/L(1) = -0.6324800089
+    83  h =  3  L'/L(1) = -0.4590032083
+D = 23: digamma formula 1.96520205411, partial sum to 2*10^6 1.96520255411, 2 pi h/(w sqrt D) = 1.96520205411
+largest class number in the range: h(-1991) = 56; h = 1 exactly for D in [3, 4, 7, 8, 11, 19, 43, 67, 163]

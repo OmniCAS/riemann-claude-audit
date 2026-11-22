@@ -136,7 +136,7 @@ concepts:
   status: paper
   summary: 成功的构建加上公理检查能在 Lean 内核可靠的前提下确立五条最终陈述，但不能说明以经典定理命名的中间陈述就是那些定理，不能把论证压缩为人能检查的证明，也不能说明 1,700 万行中哪些是必要的。
   deps: [three-state-summary, statement-faithfulness]
-  sources: [待补出处]
+  sources: [verify-mit-sutherland, repo-community-issue3, data-shore-dependencies, repo-community-issue39]
   plan: 逐条说明构建能与不能确立的内容。
   spine: parts/00-guide/01-introduction.tex
 - id: main-line-paper
@@ -168,9 +168,9 @@ concepts:
   layer: part-guide
   kind: result
   status: paper
-  summary: 末端与带窗口的 Landau 判据完整核对，宿主与特征平均核对但宿主构造未核对，辅助素数对核对到三项经典输入，斜率理论核对到可除性不等式与损失界，数据族核对到逻辑骨架，Ш 界与 Galois 表示核对到深输入的陈述。
+  summary: 按部列出每一步核对到哪里：末端由本站 comparator 认证；带窗口的 Landau 判据、Stepanov 模型与整数格上的斜率不等式、链的簿记与惰性素数恒等式在主线论文中证明；惰性素数处的增益、阿基米德侧与几何核心只重构到若干未读完的包之上；Ш 界与 Galois 输入停在深输入的陈述。
   deps: [argument-architecture, main-line-paper]
-  sources: [Adriazola 2026 §11]
+  sources: [Adriazola 2026 §10, Adriazola 2026 §11]
   plan: 用表格逐部列出核对状态，并与主线论文的边界表对照，说明两者的差异。
   spine: parts/00-guide/01-introduction.tex
 - id: argument-architecture
@@ -216,6 +216,7 @@ concepts:
   summary: 思路中“确定地改用 Σ_{n≤X}Λ(n)(X/n−1)_+−X log X+(1+γ)X”恰好就是开发的平滑 Chebyshev 函数 G_ζ，这是在代码中得到确认的少数对应之一。
   deps: [smoothed-chebyshev-functions, guinand-weil-explicit-formula]
   sources: [公告 item 5]
+  code: [src/Formalism/StatementOC.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean]
   plan: 对照公告公式与开发的 G_ζ 定义，说明这一对应已在代码中确认，而第 5 条其余部分（方差检验函数技巧等）未确认。
   spine: parts/00-guide/02-idea.tex
 - id: stepanov-determinant-idea
@@ -235,9 +236,10 @@ concepts:
   layer: part-guide
   kind: idea
   status: unverified
-  summary: 据称在全定号酉群之间迭代 theta 提升 π↦π⊞μ_j[t]，每一步赢得一阶重数，取 m≈√X，并用 Chowla–Selberg、Weyl 与 Siegel 质量证明可除性；开发中链长 m≍x^{1/2} 已得到确认。
+  summary: 据称在全定号酉群之间迭代 theta 提升 π↦π⊞μ_j[t]，每一步赢得一阶重数，取 m≈√X，并用 Chowla–Selberg、Weyl 与 Siegel 质量证明可除性；开发中链长 m≍x^{1/2−ε/16}（秩–尺度关系）已得到确认。
   deps: [iterated-theta-lifts, stepanov-method, siegel-mass-formula]
   sources: [公告 item 8, 公告 item 9, 公告 item 10, 公告, repo-community-issue5]
+  code: [src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean]
   plan: 复述第 8–10 条，说明开发秩–尺度关系 (RV) 中 m≍x^{1/2−ε/16} 是对应的形式版本，而“每次提升赢得重数”的数学内容在可除性不等式 (DIV) 的上游、尚未核对。
   spine: parts/00-guide/02-idea.tex
   core: true
@@ -249,7 +251,7 @@ concepts:
   status: unverified
   summary: 据称精确计算每次提升的代价后先验只能做到 2/3，需要主项、转移到函数域或用扭消去，以及某种“除法”。
   deps: [iterated-lifts-multiplicity-idea]
-  sources: [公告 item 14, zulip-main]
+  sources: [公告 item 14, zulip-main, Adriazola 2026 §4.1, ζ 情形导读 §I.8, 代码地图导读 Table 3]
   plan: 复述第 14 条，解释“2/3”的含义（零点区域 Re s>2/3 一类的结论），并说明初步审读未找到直接对应。
   spine: parts/00-guide/02-idea.tex
 - id: invariant-derivation-cm-idea
@@ -258,7 +260,7 @@ concepts:
   layer: part-guide
   kind: idea
   status: unverified
-  summary: 据称在 K 中惰性的 p 处不变导数 D 满足 D_p≡0，且 D^a·θ(0)/Ω^a 被 p 的高次幂整除，这是“可除性”思路在 CM 曲线上的玩具版本。
+  summary: 据称在 K 中惰性的 p 处不变导数 D 满足 D^p≡0，且 D^a·θ(0)/Ω^a 被 p 的高次幂整除，这是“可除性”思路在 CM 曲线上的玩具版本。
   deps: [complex-multiplication, chowla-selberg-formula]
   sources: [公告 item 2]
   plan: 复述第 2 条并解释其中的 θ 函数、周期 Ω 与 p 进可除性，说明它与开发中“周期可除到 sg(u,w) 阶”的可能联系（未核验）。
@@ -272,6 +274,7 @@ concepts:
   summary: 思路中用到 Bost 斜率不等式，开发证明了它的一个各位平均形式与像高度不等式，这是在代码中得到确认的对应之一。
   deps: [bost-slope-inequality]
   sources: [公告 item 13]
+  code: [src/Formalism/HarderNarasimhan/Statement.lean, src/Formalism/HarderNarasimhan/StatementPl.lean]
   plan: 复述第 13 条，对照开发中的「Bost 型斜率不等式」与「像高度不等式」，并说明主链直接使用「Bost 型斜率不等式」与新的框架定理。
   spine: parts/00-guide/02-idea.tex
 - id: seesaw-bessel-idea
@@ -280,7 +283,7 @@ concepts:
   layer: part-guide
   kind: idea
   status: unverified
-  summary: 据称由 seesaw（Rallis）可知迭代提升的周期是与 Hecke 特征无关的 Bessel 周期；代码中没有找到这样的形式陈述，只有作为假设的 Bessel 恒等式 (BI)。
+  summary: 据称由 seesaw（Rallis）可知迭代提升的周期是与 Hecke 特征无关的 Bessel 周期；归档中有 `GlobalTheory.Unf.unfoldings_of_chain` 与 `GlobalTheory.RowChain.iter_colPer`，Bessel 恒等式 (BI) 是链接条件 `LinkDIV_at` 的第 4 个合取项；它们是否在最终定理的依赖锥中尚未确定。
   deps: [seesaw-duality, bessel-periods]
   sources: [公告 item 12]
   plan: 复述第 12 条，对照开发中的「Bessel 恒等式 (BI)」，说明它只是可除性链接条件的一个合取项。
@@ -316,7 +319,7 @@ concepts:
   summary: Γ(s) 是阶乘的亚纯延拓，在非正整数处有单极点而处处不为零；Γ_ℝ(s)=π^{-s/2}Γ(s/2) 是 ζ 的阿基米德因子。
   deps: []
   sources: [标准教材]
-  plan: 列出 Γ 的极点、无零点、反射公式与倍元公式，说明 Γ_ℝ 恰在 s=−2n 处为零的事实 (M4) 如何用于末端推导。
+  plan: 列出 Γ 的极点、无零点、反射公式与倍元公式，说明 Γ_ℝ 在 s=−2n 处有极点，以及 Mathlib 在极点处取值 0 的约定 (M4) 如何用于末端推导。
   spine: parts/01-analytic/03-background.tex
 - id: analytic-continuation
   title: 解析延拓
@@ -435,7 +438,7 @@ concepts:
   layer: part-statement
   kind: conjecture
   status: unverified
-  summary: 黎曼猜想断言 ζ 的每个非平凡零点都满足 Re s=1/2；本站讨论的开发声称证明了它，但这一声称尚无人类审阅。
+  summary: 黎曼猜想断言 ζ 的每个非平凡零点都满足 Re s=1/2；本站讨论的开发声称证明了它：它的最终定理只有第三方的机器核验，没有经人审阅的完整书面证明。
   deps: [critical-strip-line, trivial-zeros]
   sources: [Titchmarsh 1986, MIT 记录, 社区仓库 NOTES]
   plan: 精确陈述 RH 与几种等价形式（右半平面形式、素数误差项形式），说明它的地位是公开问题，并指向第一部中开发的形式陈述 (S1)。
@@ -1223,7 +1226,7 @@ concepts:
   en: RH by a second route
   layer: part-statement
   kind: proposition
-  status: certified
+  status: code-review
   summary: (ZF*) 也可经模 1 特征的临界线陈述推出 RH：Re s≤0 的零点由函数方程与 ζ 在 Re s≥1 非零排除。
   deps: [critical-line-all, zeta-nonvanishing-re-one]
   sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean]
@@ -2095,7 +2098,8 @@ concepts:
   status: paper
   summary: 对全复域 K 上带可逆框架的空间之间的 K 线性映射 φ 与 φ(A)≠0，μ_min(A)−h(φ)≤μ_min(φ(A))，且 μ_min(A)≤μ_max(B)+h(φ)（单射时对 μ_max 亦然）。
   deps: [normalised-slopes, hn-theory-dev, bost-slope-inequality]
-  sources: [待补出处]
+  sources: [代码地图导读 §4.1]
+  code: [src/Formalism/HarderNarasimhan/StatementPl.lean]
   plan: 陈述定理并读其证明的顶层结构，说明“各位平均”是因为可以在每个位分别缩放框架，以及一般 Euclid 版本。
   spine: parts/02-ideas/11-slopes.tex
 - id: bost-method-transcendence
@@ -3974,7 +3978,8 @@ concepts:
   status: paper
   summary: A∩ker φ 在 A 中饱和，且 ht(φ(A))≤(∏_v‖φ‖_v^{2 rk φ(A)})·ht_ℚ(A,A∩ker φ)，主链只通过由它导出的大小不等式使用它。
   deps: [bost-type-slope-inequality]
-  sources: [待补出处]
+  sources: [代码地图导读 §4.1]
+  code: [src/Formalism/HarderNarasimhan/StatementPl.lean]
   plan: 陈述并给出证明思路（秩公式、按位分裂、Gram 行列式的分块公式），说明它对应公告第 13 条所说的不等式。
   spine: parts/05-archimedean/20-heights.tex
 - id: period-map-height

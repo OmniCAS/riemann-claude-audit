@@ -1,0 +1,8 @@
+moduli q <= 30: 278 characters, 167 primitive non-trivial ones
+number of primitive characters equals sum_(d|q) mu(q/d) phi(d) for every q: True
+orthogonality, largest error: 4.14e-30
+| |tau(chi)|^2 - q |, largest: 1.89e-29
+functional equation of L(s, chi) at 501 random points, largest relative error: 2.88e-30
+xi(s) = xi(1 - s) at 50 random points, largest relative error: 2.14e-30
+max |zeta(-2n)|, n = 1..30: 0.0; zeta(1-2n) = -B_2n/(2n) for n = 1..30: True; zeta(0) = -0.5
+all within 1e-20: True

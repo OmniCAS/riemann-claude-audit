@@ -1,0 +1,15 @@
+1. (2n+1) C(2n,n) divides lcm(1..2n+1) for all n <= 1000: True
+   n <= 2001 with lcm(1..n) < 2^n: [1, 2, 3, 4, 6]
+   log lcm(1..10) / 10 = psi(n)/n = 0.783201
+   log lcm(1..100) / 100 = psi(n)/n = 0.940453
+   log lcm(1..1000) / 1000 = psi(n)/n = 0.996681
+   log lcm(1..2001) / 2001 = psi(n)/n = 0.996727
+2. det H_n = c_n^4 / c_2n and 1/det H_n is an integer, n = 1..20: True
+   1/det H_5 = 266716800000
+   n =   5: log det H_n / n^2 = -1.05238 (limit -log 4 = -1.38629); slope degree/n = 2.631, slope/n = 0.52619 (limit log 2 = 0.69315)
+   n =  10: log det H_n / n^2 = -1.21265 (limit -log 4 = -1.38629); slope degree/n = 6.063, slope/n = 0.60632 (limit log 2 = 0.69315)
+   n =  20: log det H_n / n^2 = -1.29737 (limit -log 4 = -1.38629); slope degree/n = 12.974, slope/n = 0.64868 (limit log 2 = 0.69315)
+   n =  50: log det H_n / n^2 = -1.35010 (limit -log 4 = -1.38629); slope degree/n = 33.753, slope/n = 0.67505 (limit log 2 = 0.69315)
+   n = 100: log det H_n / n^2 = -1.36807 (limit -log 4 = -1.38629); slope degree/n = 68.404, slope/n = 0.68404 (limit log 2 = 0.69315)
+   n = 200: log det H_n / n^2 = -1.37715 (limit -log 4 = -1.38629); slope degree/n = 137.715, slope/n = 0.68857 (limit log 2 = 0.69315)
+   n = 400: log det H_n / n^2 = -1.38171 (limit -log 4 = -1.38629); slope degree/n = 276.342, slope/n = 0.69086 (limit log 2 = 0.69315)

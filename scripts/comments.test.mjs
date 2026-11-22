@@ -73,7 +73,8 @@ test('disabled configuration and invalid routes never load the widget',async()=>
 test('guides do not fork on reading positions; routes of the other sites are not threads',()=>{
   assert.equal(commentPage('#/timeline?lang=en'),'/timeline');
   assert.equal(commentPage('#/third-party'),'/third-party');
-  assert.equal(commentPage('#/computations'),null);
+  assert.equal(commentPage('#/computations'),'/computations');
+  assert.equal(commentPage('#/experiments'),null);
   assert.equal(commentPage('#/exp/x'),null);
 });
 test('an outline page (no hash) has no thread',async()=>{
