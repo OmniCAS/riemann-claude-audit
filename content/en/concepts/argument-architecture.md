@@ -15,9 +15,9 @@ arithmetic inputs  Ш window bound (V), Galois representations (LG), partial loc
    layer 5
 ```
 
-**Layer 1: the endgame.** Input: the [[deep-statement-every-character|deep statement]] (ZF∗); output: the five final theorems. It uses only the functional equations of ζ and of Dirichlet L-functions, the non-vanishing of Euler factors on \(\operatorname{Re}s>0\), and properties of the gamma factors. Part I, [[endgame-reduction|endgame]] {{status:certified}}.
+**Layer 1: the endgame.** Input: the [[deep-statement-every-character|deep statement]] \((\mathrm{ZF}\ast)\); output: the five final theorems. It uses only the functional equations of \(\zeta\) and of Dirichlet L-functions, the non-vanishing of Euler factors on \(\operatorname{Re}s>0\), and properties of the gamma factors. Part I, [[endgame-reduction|endgame]] {{status:certified}}.
 
-**Layer 2: the windowed Landau criterion.** Input: the [[window-inequality|window inequality]]: for the [[cyclotomic-level|cyclotomic level]] of a primitive character \(\psi\), the weighted function \(G_\Lambda=G+\sum w(\xi)\operatorname{Re}G_\xi\) is at most \(x^{1/2+C\varepsilon}\) on a sequence of windows \([Y,Y^{3/2}]\) arbitrarily far out. Output: the powers of \(\psi\) have no zeros on \(\operatorname{Re}s>\tfrac12+C\varepsilon\); letting \(\varepsilon\to0\) gives (ZF), and the Euler factors then give (ZF∗). This is the only place where zeros enter the argument. Part I, [[windowed-landau-criterion]] {{status:paper}}.
+**Layer 2: the windowed Landau criterion.** Input: the [[window-inequality|window inequality]]: for the [[cyclotomic-level|cyclotomic level]] of a primitive character \(\psi\), the weighted function \(G_\Lambda=G+\sum w(\xi)\operatorname{Re}G_\xi\) is at most \(x^{1/2+C\varepsilon}\) on a sequence of windows \([Y,Y^{3/2}]\) arbitrarily far out. Output: the powers of \(\psi\) have no zeros on \(\operatorname{Re}s>\tfrac12+C\varepsilon\); letting \(\varepsilon\to0\) gives (ZF), and the Euler factors then give \((\mathrm{ZF}\ast)\). This is the only place where zeros enter the argument. Part I, [[windowed-landau-criterion]] {{status:paper}}.
 
 **Layer 3: the arithmetic engine.** Input: two things — a family of lattice data (for each “word” \(u\) a hermitian lattice \(N_u\), a common lattice \(R\) and a period pairing \(B_u\colon N_u\to R^\vee\), whose slopes, heights and local terms satisfy seven inequalities (A1)–(A7)), and square-root bounds for the characters twisted at the auxiliary primes \((q,d)\). Output: the window inequality. There are four mechanisms:
 
@@ -30,7 +30,7 @@ Parts II, III, VIII and IX. The accounting, the inert-prime identity, the passag
 
 **Layer 4: existence of the data families.** Input: the arithmetic statements of layer 5; output: lattice data satisfying the seven inequalities, at every scale of a window. The construction uses a chain of about \(\sqrt x\) theta lifts: successive lifts between definite unitary groups, each bringing divisibility at the inert primes and costing a controlled size at the archimedean places ([[iterated-lifts-multiplicity-idea]]). This layer contains the gain and loss at inert primes (Part IV), the height of the period maps, the CM period and the covolumes of lattices of cusp forms (Part V), the seesaw identities and integral structures along the chain (Part VII), and the existence R5 of the host field and auxiliary data (Part VIII). The main-line paper reconstructs these mechanisms from the Lean text, and seven internal packages have not been read completely {{status:unverified}}.
 
-**Layer 5: arithmetic inputs.** A uniform bound on windows for the Tate–Shafarevich groups of Tate twists, (V) (“a weakening of Vandiver”); Galois representations attached to regular algebraic polarised cuspidal representations over CM fields, with local–global compatibility required only in two restricted cases, (LG); a partial local Langlands statement, (LLC⁻); and a large number of statements named after literature theorems, which the development proves for itself. Parts VI and X {{status:unverified}}.
+**Layer 5: arithmetic inputs.** A uniform bound on windows for the Tate–Shafarevich groups of Tate twists, (V) (“a weakening of Vandiver”); Galois representations attached to regular algebraic polarised cuspidal representations over CM fields, with local–global compatibility required only in two restricted cases, (LG); a partial local Langlands statement, \((\mathrm{LLC}^{-})\); and a large number of statements named after literature theorems, which the development proves for itself. Parts VI and X {{status:unverified}}.
 
 **The four load-bearing points.** The main-line paper and the other reconstructions agree that the following four points carry the weight of the argument:
 
@@ -39,7 +39,7 @@ Parts II, III, VIII and IX. The accounting, the inert-prime identity, the passag
 | (A) [[load-bearing-a-twisted-bounds]] | square-root bounds for the characters twisted by the auxiliary pair of primes | input of layer 3 | VIII |
 | (B) [[load-bearing-b-divisibility]] | the divisibility inequality (DIV) along the chain and the loss bound | layer 4 | IV |
 | (C) [[load-bearing-c-identification]] | the identification hypothesis (Id): the quantity counted by the lattice data equals the arithmetic quantity over inert primes | between layers 3 and 4 | IX |
-| (D) [[load-bearing-d-sha-plus]] | the plus part of the Ш window bound (of Vandiver type) | layer 5 | VI |
+| (D) [[load-bearing-d-sha-plus]] | the plus part of the \(\text{Ш}\) window bound (of Vandiver type) | layer 5 | VI |
 
 The derivation of (A) is proved in the main-line paper {{status:paper}}; (B), (C), (D) are only reconstructed from the Lean text {{status:unverified}}.
 
@@ -47,11 +47,11 @@ The derivation of (A) is proved in the main-line paper {{status:paper}}; (B), (C
 
 | Interface | Content | Connects |
 |---|---|---|
-| R6 | the one-sided inequality on windows | output of layer 3 → input of layer 2 |
-| R1, R2 | slopes and gains of the lattices of the chain; integrality and height bound of the period pairing | output of layer 4 → the seven inequalities of layer 3 |
-| R3 | the sizes of the quantities, among them \(x^{1/2-\varepsilon}\le m\le x^{1/2+\varepsilon/2}\) | parameters of layer 4 → the balance of errors in layer 3 |
-| R4 | the Ш window bound and the local terms at the twisted places | layer 5 → layer 4 |
-| R5 | existence of the host field and auxiliary data at every scale of a window | layer 5 and classical analytic inputs → layers 3 and 4 |
+| R6 | the one-sided inequality on windows | output of layer \(3 \to\) input of layer 2 |
+| R1, R2 | slopes and gains of the lattices of the chain; integrality and height bound of the period pairing | output of layer \(4 \to\) the seven inequalities of layer 3 |
+| R3 | the sizes of the quantities, among them \(x^{1/2-\varepsilon}\le m\le x^{1/2+\varepsilon/2}\) | parameters of layer \(4 \to\) the balance of errors in layer 3 |
+| R4 | the \(\text{Ш}\) window bound and the local terms at the twisted places | layer \(5 \to\) layer 4 |
+| R5 | existence of the host field and auxiliary data at every scale of a window | layer 5 and classical analytic inputs \(\to\) layers 3 and 4 |
 | R7 | the further input needed to pass from the sum over inert primes to a bound for \(G\) itself | inside layer 3 |
 
 R1–R7 are theorems of the archive; the main-line paper only writes out their statements, and their proofs are reconstructed from the Lean text {{status:unverified}}.
@@ -64,11 +64,11 @@ The whole argument is one comparison: **divisibility at most size** ([[divisibil
 
 The analogy over finite fields is [[stepanov-method|Stepanov's method]]: an auxiliary function vanishes to order \(M\) at all rational points, zeros are at most poles, and the two errors balance at \(M=\sqrt q\). In the five layers, layer 2 corresponds to “an upper bound for the number of points implies the Riemann hypothesis”, layer 3 to “zeros at most poles”, and layer 4 to the auxiliary function and its multiplicity.
 
-**The order in the code is different.** In the archive the proof term of the deep statement `everyCharacter` combines the three arithmetic inputs (LG), (LLC⁻), (V) right at the top level, and then passes through a long series of intermediate statements to the window criterion ([[deep-statement-route]], [[top-level-chain]]) {{status:code-review}}. The five layers are a mathematical reading, ordered by “who supplies what to whom”, not by the order of calls in the code.
+**The order in the code is different.** In the archive the proof term of the deep statement `everyCharacter` combines the three arithmetic inputs (LG), \((\mathrm{LLC}^{-})\), (V) right at the top level, and then passes through a long series of intermediate statements to the window criterion ([[deep-statement-route]], [[top-level-chain]]) {{status:code-review}}. The five layers are a mathematical reading, ordered by “who supplies what to whom”, not by the order of calls in the code.
 
 ## Examples
 
-**A hypothetical zero passing through the five layers.** Suppose that ζ had a zero at \(\rho=0.6+10i\) (an assumption, to see what each layer does). By the explicit formula, \(\rho\) and \(\bar\rho\) contribute to \(G(x)\)
+**A hypothetical zero passing through the five layers.** Suppose that \(\zeta\) had a zero at \(\rho=0.6+10i\) (an assumption, to see what each layer does). By the explicit formula, \(\rho\) and \(\bar\rho\) contribute to \(G(x)\)
 \[
 2\operatorname{Re}\frac{x^\rho}{\rho(1-\rho)}=\frac{2x^{0.6}}{|\rho(1-\rho)|}\cos\bigl(10\log x-\alpha\bigr),\qquad |\rho(1-\rho)|=|0.6+10i|\,|0.4-10i|\approx100.26 .
 \]
@@ -78,7 +78,7 @@ The amplitude is about \(0.01995\,x^{0.6}\). With \(\varepsilon=0.01\) and \(C=1
 \[
 G_\Lambda=G+\tfrac1{13}\bigl(\operatorname{Re}G_\psi+G_{\psi^2}+\operatorname{Re}G_{\psi^3}\bigr),
 \]
-where \(\psi^2\) is the quadratic character modulo 5 and \(\psi^3=\bar\psi\). Its Dirichlet coefficients are \(\Lambda(n)\bigl(1+\tfrac1{13}\sum_{\xi\neq1}\operatorname{Re}\xi(n)\bigr)\ge\Lambda(n)\bigl(1-\tfrac3{13}\bigr)>0\). The criterion says: if \(G_\Lambda\) is at most \(x^{1/2+C\varepsilon}\) on windows, then ζ and these three L-functions have no zeros on \(\operatorname{Re}s>\tfrac12+C\varepsilon\). The engine of layer 3 has to prove the upper bound on windows for this particular \(G_\Lambda\); its weight \(\tfrac1{13}\) comes from the character averaging over the host field (main-line paper §7.4) {{status:paper}}.
+where \(\psi^2\) is the quadratic character modulo 5 and \(\psi^3=\bar\psi\). Its Dirichlet coefficients are \(\Lambda(n)\bigl(1+\tfrac1{13}\sum_{\xi\neq1}\operatorname{Re}\xi(n)\bigr)\ge\Lambda(n)\bigl(1-\tfrac3{13}\bigr)>0\). The criterion says: if \(G_\Lambda\) is at most \(x^{1/2+C\varepsilon}\) on windows, then \(\zeta\) and these three L-functions have no zeros on \(\operatorname{Re}s>\tfrac12+C\varepsilon\). The engine of layer 3 has to prove the upper bound on windows for this particular \(G_\Lambda\); its weight \(\tfrac1{13}\) comes from the character averaging over the host field (main-line paper §7.4) {{status:paper}}.
 
 **How large the objects of the engine are there.** At \(x=10^{19}\) the chain length \(m\) is about \(\sqrt x\approx3\times10^9\), and the host field has degree \(4n\) with \(n\) about \(x^{2+8\varepsilon}\approx10^{39.5}\). These quantities exist only in the proof and are never computed; they show that the “construction” here is a pure existence argument {{status:paper}}.
 
@@ -97,7 +97,7 @@ This is the map of the whole book. The order of the parts reads the five layers 
 ## Sources
 
 - Main-line paper (paper-adriazola-route) §1.2 (outline of the argument), §1.1 (Results 1–5), §2.3 Theorem 2.4 and §2.4 Corollary 2.5 (the criterion), §4.1 Proposition 4.1 (seven inequalities and error shapes), §5.1 Proposition 5.1, §6 (R1–R6), §7 Theorem 7.2, §8, §9, §11.
-- Zeta-case guide (paper-rubinstein-zeta) Part I (the whole idea in the case of ζ: divisibility and size, chain length and the exponent \(\tfrac12\)).
+- Zeta-case guide (paper-rubinstein-zeta) Part I (the whole idea in the case of \(\zeta\): divisibility and size, chain length and the exponent \(\tfrac12\)).
 - Code-map guide (paper-jaswal-zenodo) §3–§5 (files and declaration names, step by step).
 - Archive: `src/Main.lean`, `src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean`, `src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean` (top-level dependency chain, read by us).
 - This site's guides: the single deep statement; the endgame.

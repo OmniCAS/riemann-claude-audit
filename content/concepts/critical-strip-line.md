@@ -1,10 +1,10 @@
 ## 定义
 
-**临界带**是开带 \(\{s\in\mathbb C:\ 0<\operatorname{Re}s<1\}\)，**临界线**是直线 \(\operatorname{Re}s=\tfrac12\)。ζ 在临界带中的零点称为**非平凡零点**。
+**临界带**是开带 \(\{s\in\mathbb C:\ 0<\operatorname{Re}s<1\}\)，**临界线**是直线 \(\operatorname{Re}s=\tfrac12\)。\(\zeta\) 在临界带中的零点称为**非平凡零点**。
 
 **为什么零点都在带里。** 把复平面分成五块，每块由一条已知的事实控制：
 
-| 区域 | 控制它的事实 | ζ 的零点 |
+| 区域 | 控制它的事实 | \(\zeta\) 的零点 |
 |---|---|---|
 | \(\operatorname{Re}s>1\) | 绝对收敛的 Euler 乘积（[[euler-product]]） | 无 |
 | \(\operatorname{Re}s=1\) | 3–4–1 不等式（[[zeta-nonvanishing-re-one]]） | 无（\(s=1\) 是极点） |
@@ -15,15 +15,15 @@
 **对称性。** 非平凡零点的集合在两个反射下不变：
 
 - 关于实轴：\(\zeta(\bar s)=\overline{\zeta(s)}\)，所以 \(\rho\mapsto\bar\rho\)；
-- 关于点 \(\tfrac12\)：\(\Lambda(1-s)=\Lambda(s)\)（[[functional-equation-zeta]]），而 \(\Lambda\) 在带中与 ζ 零点相同，所以 \(\rho\mapsto1-\rho\)。
+- 关于点 \(\tfrac12\)：\(\Lambda(1-s)=\Lambda(s)\)（[[functional-equation-zeta]]），而 \(\Lambda\) 在带中与 \(\zeta\) 零点相同，所以 \(\rho\mapsto1-\rho\)。
 
 两者复合得到关于临界线的反射 \(\rho\mapsto1-\bar\rho\)。所以零点成四元组 \(\{\rho,\bar\rho,1-\rho,1-\bar\rho\}\)；在临界线上，\(1-\bar\rho=\rho\)，四元组退化为一对 \(\{\rho,\bar\rho\}\)。零点是离散的，每个紧集里只有有限个，按重数计，虚部在 \((0,T]\) 内的个数约为 \(\tfrac T{2\pi}\log\tfrac T{2\pi}-\tfrac T{2\pi}\)（[[zero-counting-riemann-von-mangoldt]]）。
 
-**右半带形式。** 由 \(\rho\mapsto1-\rho\) 的对称，下面三个命题等价：(a) 所有非平凡零点都在临界线上（[[riemann-hypothesis|黎曼猜想]]）；(b) \(\tfrac12<\operatorname{Re}s<1\) 中没有零点；(c) \(\operatorname{Re}s>\tfrac12\)、\(s\neq1\) 时 \(\zeta(s)\neq0\)。证明 (b)⇒(a)：若 \(\rho\) 是零点且 \(\operatorname{Re}\rho<\tfrac12\)，则 \(1-\rho\) 也是零点，且 \(\operatorname{Re}(1-\rho)>\tfrac12\)，与 (b) 矛盾。
+**右半带形式。** 由 \(\rho\mapsto1-\rho\) 的对称，下面三个命题等价：(a) 所有非平凡零点都在临界线上（[[riemann-hypothesis|黎曼猜想]]）；(b) \(\tfrac12<\operatorname{Re}s<1\) 中没有零点；(c) \(\operatorname{Re}s>\tfrac12\)、\(s\neq1\) 时 \(\zeta(s)\neq0\)。证明 \((b)\Rightarrow(a)\)：若 \(\rho\) 是零点且 \(\operatorname{Re}\rho<\tfrac12\)，则 \(1-\rho\) 也是零点，且 \(\operatorname{Re}(1-\rho)>\tfrac12\)，与 (b) 矛盾。
 
 ## 直观理解
 
-临界带是 ζ 的"未知区"：右边由素数的乘积公式控制，左边是右边的镜像，只有中间这一条带子里零点的位置不受已知结构的约束。临界线是镜像对称的轴，所以是零点"最对称"的位置；黎曼猜想说零点都恰好落在对称轴上。
+临界带是 \(\zeta\) 的"未知区"：右边由素数的乘积公式控制，左边是右边的镜像，只有中间这一条带子里零点的位置不受已知结构的约束。临界线是镜像对称的轴，所以是零点"最对称"的位置；黎曼猜想说零点都恰好落在对称轴上。
 
 对称性的直接后果是：要证明 RH，只需要排除带的右半边 \(\tfrac12<\operatorname{Re}s<1\) 的零点。这正是开发采取的形式：深部陈述只说右半平面不为零，左半边由函数方程反射得到。
 
@@ -46,14 +46,14 @@ Z(14)\approx-0.106,\quad Z(14.5)\approx0.297;\qquad Z(21)\approx0.025,\quad Z(21
 ## 在本问题中的作用
 
 - **深部陈述的形式。** 开发中唯一的深部陈述 (ZF*) 是 \(\operatorname{Re}s>\tfrac12\) 上的非零性（[[deep-statement-every-character]]），它在归档中的 Lean 证明只有第三方核验 {{status:third-party}}。由上面的等价，它推出 RH；这一反射推导本站用 comparator 核验过 {{status:certified}}（[[rh-from-right-half-plane]]）。
-- **(S3)、(S4) 的范围。** Dirichlet L 函数的两条最终陈述只对开带 \(0<\operatorname{Re}s<1\) 中的零点断言 \(\operatorname{Re}s=\tfrac12\)，所以不需要讨论平凡零点与非本原特征在虚轴上的额外零点 {{status:code-review}}。对 L 函数，反射 \(s\mapsto1-s\) 把 \(L(s,\chi)\) 的零点送到 \(L(s,\bar\chi)\) 的零点，所以带内的对称是对一对特征而言的（[[critical-line-primitive]]）。
+- **(S3)、(S4) 的范围。** Dirichlet L 函数的两条最终陈述只对开带 \(0<\operatorname{Re}s<1\) 中的零点断言 \(\operatorname{Re}s=\tfrac12\)，所以不需要讨论平凡零点与非本原特征在虚轴上的额外零点 {{status:code-review}}。对 \(L\) 函数，反射 \(s\mapsto1-s\) 把 \(L(s,\chi)\) 的零点送到 \(L(s,\bar\chi)\) 的零点，所以带内的对称是对一对特征而言的（[[critical-line-primitive]]）。
 - **解析框架中的 \(\tfrac12\)。** 带窗口的 Landau 判据排除 \(\operatorname{Re}s>\theta\) 中的零点；取 \(\theta=\tfrac12+C\varepsilon\)、令 \(\varepsilon\to0\)，得到的正是右半带形式（[[windowed-landau-criterion]]）{{status:paper}}。窗口不等式中的指数 \(x^{1/2+\varepsilon}\) 就是临界线的位置。
 
 ## 常见误区
 
 - **临界带是开带。** 边界直线 \(\operatorname{Re}s=0,1\) 上没有零点是一条定理（与素数定理同级），不是定义的一部分。
 - **非平凡零点不一定是单零点。** 已知的零点在数值上都是单的，但这是另一个猜想；RH 只关心位置。
-- **L 函数的零点关于实轴不一定对称。** 对复特征 \(\chi\)，\(L(s,\chi)\) 的零点 \(\rho\) 对应 \(L(s,\bar\chi)\) 的零点 \(\bar\rho\)，不是 \(L(s,\chi)\) 自己的。
+\(- **L\) 函数的零点关于实轴不一定对称。** 对复特征 \(\chi\)，\(L(s,\chi)\) 的零点 \(\rho\) 对应 \(L(s,\bar\chi)\) 的零点 \(\bar\rho\)，不是 \(L(s,\chi)\) 自己的。
 - **Mathlib 的零点集合包括平凡零点。** `riemannZetaZeros` 是 \(\zeta^{-1}(0)\)，含 \(-2,-4,\dots\)；陈述 RH 时必须把它们排除（[[mathlib-riemann-hypothesis]]）。
 
 ## 出处

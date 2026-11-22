@@ -13,8 +13,8 @@ steps:
     en: What exactly the development claims, and how far each part is checked.
 - id: riemann-zeta-function
   why:
-    zh: 一切从 ζ 开始：它的 Euler 乘积把素数与零点联系起来。
-    en: 'Everything starts from ζ: its Euler product ties the primes to the zeros.'
+    zh: 一切从 \(\zeta\) 开始：它的 Euler 乘积把素数与零点联系起来。
+    en: 'Everything starts from \(\zeta\): its Euler product ties the primes to the zeros.'
 - id: riemann-hypothesis
   why:
     zh: 要证明的陈述本身，以及它的几种等价形式。
@@ -25,8 +25,8 @@ steps:
     en: GRH is about Dirichlet characters; later weights and twists are given by characters.
 - id: dirichlet-l-function
   why:
-    zh: 五条最终陈述中有四条关于 L(s,χ)，而且不要求 χ 本原。
-    en: Four of the five final statements are about L(s,χ), without requiring χ primitive.
+    zh: 五条最终陈述中有四条关于 \(L(s,\chi)\)，而且不要求 \(\chi\) 本原。
+    en: Four of the five final statements are about \(L(s,\chi)\), without requiring \(\chi\) primitive.
 - id: quadratic-character-field
   why:
     zh: 可除性落在虚二次域中惰性的素数上，它们由二次特征刻画。
@@ -45,24 +45,24 @@ steps:
     en: The endgame uses the functional equation to reflect zeros of the left half-plane into the right one.
 - id: zf-statement
   why:
-    zh: 全部深部论证要证明的唯一一条：本原特征在 Re s>1/2 上不为零。
-    en: 'The single statement the whole deep argument proves: primitive characters do not vanish on Re s > 1/2.'
+    zh: 全部深部论证要证明的唯一一条：本原特征在 \(\operatorname{Re} s>1/2\) 上不为零。
+    en: 'The single statement the whole deep argument proves: primitive characters do not vanish on \(\operatorname{Re} s > 1/2\).'
 - id: endgame-reduction
   why:
     zh: 从 (ZF) 推出 RH 与 GRH 的短证明，本站的 comparator 认证过它。
     en: The short proof of RH and GRH from (ZF), certified by our comparator check.
 - id: von-mangoldt-function
   why:
-    zh: 素数和的语言：Λ(n) 是 −ζ′/ζ 的系数。
-    en: 'The language of prime sums: Λ(n) are the coefficients of −ζ′/ζ.'
+    zh: 素数和的语言：\(\Lambda(n)\) 是 \(-\zeta'/\zeta\) 的系数。
+    en: 'The language of prime sums: \(\Lambda(n)\) are the coefficients of \(-\zeta''/\zeta\).'
 - id: explicit-formula
   why:
     zh: 显式公式说明素数和的振荡正是零点的贡献。
     en: The explicit formula shows that the oscillation of prime sums is the contribution of the zeros.
 - id: rh-and-prime-error
   why:
-    zh: RH 等价于 ψ 的平方根误差，而排除零点只需要单侧的界。
-    en: RH is equivalent to a square-root error for ψ, and excluding zeros needs only a one-sided bound.
+    zh: RH 等价于 \(\psi\) 的平方根误差，而排除零点只需要单侧的界。
+    en: RH is equivalent to a square-root error for \(\psi\), and excluding zeros needs only a one-sided bound.
 - id: mellin-transform
   why:
     zh: 判据的证明在 Mellin 变换一侧进行。
@@ -73,16 +73,16 @@ steps:
     en: 'Landau''s theorem: with coefficients of one sign the first singularity is real; the criterion is its windowed form.'
 - id: smoothed-chebyshev-functions
   why:
-    zh: 论证真正估计的量 G_ζ 与 G_χ。
-    en: The quantities the argument actually estimates, G_ζ and G_χ.
+    zh: 论证真正估计的量 \(G_{\zeta}\) 与 \(G_{\chi}\)。
+    en: The quantities the argument actually estimates, \(G_{\zeta}\) and \(G_{\chi}\).
 - id: windowed-landau-criterion
   why:
     zh: 只在稀疏窗口上成立的单侧界已足以排除零点。
     en: A one-sided bound on sparse windows already excludes zeros.
 - id: weighted-g-lambda
   why:
-    zh: 对一般的本原 ψ，要估计的是正组合 G_Λ。
-    en: For a general primitive ψ, the quantity to bound is the positive combination G_Λ.
+    zh: 对一般的本原 \(\psi\)，要估计的是正组合 \(G_{\Lambda}\)。
+    en: For a general primitive \(\psi\), the quantity to bound is the positive combination \(G_{\Lambda}\).
 - id: main-theorem-analytic
   why:
     zh: 解析框架的结论：窗口界推出 (ZF) 与 (ZF*)。
@@ -93,8 +93,8 @@ steps:
     en: What remains is this window inequality; all later parts serve it.
 - id: stepanov-method
   why:
-    zh: 模型：有限域上按重数数零点，误差在 M=√q 处平衡。
-    en: 'The model: counting zeros with multiplicity over a finite field, errors balancing at M = √q.'
+    zh: 模型：有限域上按重数数零点，误差在 \(M=\sqrt{q}\) 处平衡。
+    en: 'The model: counting zeros with multiplicity over a finite field, errors balancing at \(M = \sqrt{q}\).'
 - id: divisibility-versus-size
   why:
     zh: 本书所有上界的形式：可除性不超过大小。
@@ -109,7 +109,7 @@ steps:
     en: Once integers are replaced by lattices, “size” is the slope.
 - id: bost-slope-inequality
   why:
-    zh: 零点对极点在数域上的版本：可除性 ≤ 高度 + 斜率差。
+    zh: 零点对极点在数域上的版本：可除性 \(\le\) 高度 + 斜率差。
     en: 'Zeros against poles over number fields: divisibility at most height plus a difference of slopes.'
 - id: definite-unitary-groups
   why:
@@ -125,28 +125,28 @@ steps:
     en: Each step of the chain is a global theta lift.
 - id: iterated-theta-lifts
   why:
-    zh: 沿秩递增的酉群塔复合 m 次提升：以链长代替重数。
+    zh: 沿秩递增的酉群塔复合 \(m\) 次提升：以链长代替重数。
     en: 'Composing m lifts along a tower of unitary groups: the length of the chain in place of multiplicity.'
 - id: rank-scale-relation
   why:
-    zh: 在尺度 x 处，链长被取为 m≍x^{1/2−ε/16}。
-    en: At the scale x the chain length is taken to be m ≍ x^{1/2−ε/16}.
+    zh: 在尺度 \(x\) 处，链长被取为 \(m\asymp x^{1/2-\varepsilon/16}\)。
+    en: At the scale x the chain length is taken to be \(m \asymp x^{1/2-\varepsilon/16}\).
 - id: inert-prime-credit
   why:
-    zh: 惰性素数处的信用 ap/(p²−1)：链能产生的正是它。
-    en: 'The credit ap/(p²−1) at an inert prime: exactly what the chain can produce.'
+    zh: 惰性素数处的信用 \(ap/(p^{2}-1)\)：链能产生的正是它。
+    en: 'The credit \(ap/(p^{2}-1)\) at an inert prime: exactly what the chain can produce.'
 - id: inert-prime-identity
   why:
-    zh: 信用对惰性素数求和恰为 G−G_χ 加主项：格与零点之间的桥。
-    en: 'Summed over inert primes the credits are exactly G−G_χ plus a main term: the bridge between lattices and zeros.'
+    zh: 信用对惰性素数求和恰为 \(G-G_{\chi}\) 加主项：格与零点之间的桥。
+    en: 'Summed over inert primes the credits are exactly \(G-G_{\chi}\) plus a main term: the bridge between lattices and zeros.'
 - id: host
   why:
     zh: 对一般的特征，二次域换成宿主域，惰性条件换成 Frobenius 条件。
     en: For general characters the quadratic field is replaced by a host field, the inert condition by a Frobenius condition.
 - id: balance-identity
   why:
-    zh: 同一恒等式在宿主上的一般形式 ASK − MAIN = De。
-    en: The general form of the same identity over a host, ASK − MAIN = De.
+    zh: 同一恒等式在宿主上的一般形式 ASK \(-\) MAIN = De。
+    en: The general form of the same identity over a host, ASK \(-\) MAIN = De.
 - id: slope-record
   why:
     zh: 记账的数据：每个词的格、斜率、高度与局部项。
@@ -161,16 +161,16 @@ steps:
     en: The main terms cancel exactly, which is why the method can work.
 - id: three-error-shapes
   why:
-    zh: 误差 x/m 与 m 在 m≈√x 处平衡：指数 1/2 的来源。
-    en: 'The errors x/m and m balance at m ≈ √x: where the exponent 1/2 comes from.'
+    zh: 误差 x/m 与 \(m\) 在 \(m\approx\sqrt{x}\) 处平衡：指数 1/2 的来源。
+    en: 'The errors x/m and m balance at \(m \approx \sqrt{x}\): where the exponent 1/2 comes from.'
 - id: complex-multiplication
   why:
     zh: 增益来自复乘：CM 曲线的函数在惰性素数处有平滑的可除性。
     en: 'The gain comes from complex multiplication: functions on a CM curve have smooth divisibility at inert primes.'
 - id: formal-groups-height
   why:
-    zh: 高为 2 的形式群解释了信用 ap/(p²−1) 与只出现奇数次幂。
-    en: A formal group of height two explains the credit ap/(p²−1) and why only odd powers occur.
+    zh: 高为 2 的形式群解释了信用 \(ap/(p^{2}-1)\) 与只出现奇数次幂。
+    en: A formal group of height two explains the credit \(ap/(p^{2}-1)\) and why only odd powers occur.
 - id: theta-kernel-integrality-inert
   why:
     zh: 开发在 theta 核上实现这一可除性（无文献先例）。
@@ -185,12 +185,12 @@ steps:
     en: Divisibility holds only on a sublattice; the loss is controlled by non-degeneracy of Hecke operators.
 - id: cm-mean-period
   why:
-    zh: 大小一侧的线性项：CM 周期中的 L′/L(1,χ) 与惰性素数一侧相消。
-    en: 'The linear term of the size side: the L′/L(1,χ) of the CM period cancels against the inert-prime side.'
+    zh: 大小一侧的线性项：CM 周期中的 \(L'/L(1,\chi)\) 与惰性素数一侧相消。
+    en: 'The linear term of the size side: the \(L''/L(1,\chi)\) of the CM period cancels against the inert-prime side.'
 - id: period-map-height
   why:
-    zh: 周期映射的高度给出 (A4) 中的 m·ph(a)。
-    en: The height of the period map gives the term m·ph(a) in (A4).
+    zh: 周期映射的高度给出 (A4) 中的 \(m\cdot\mathrm{ph}(a)\)。
+    en: The height of the period map gives the term \(m\cdot\mathrm{ph}(a)\) in (A4).
 - id: cusp-form-covolume-bound
   why:
     zh: 目标格不能太大：尖点形式格的余体积界。
@@ -205,16 +205,16 @@ steps:
     en: The near-orthogonality comes from the Poincaré series of different words (Theorem S).
 - id: tate-shafarevich-groups
   why:
-    zh: 提升在扭位处的分母由 Ш 度量。
-    en: The denominators of the lifts at the twisted places are measured by Ш.
+    zh: 提升在扭位处的分母由 \(\text{Ш}\) 度量。
+    en: The denominators of the lifts at the twisted places are measured by \(\text{Ш}\).
 - id: vandiver-conjecture
   why:
     zh: 所需的界是 Vandiver 猜想的一个弱形式。
     en: The bound needed is a weak form of Vandiver's conjecture.
 - id: sha-window-bound-v
   why:
-    zh: Ш 窗口界 (V)：承重点 (D)。
-    en: 'The Ш window bound (V): load-bearing point (D).'
+    zh: \(\text{Ш}\) 窗口界 (V)：承重点 (D)。
+    en: 'The \(\text{Ш}\) window bound (V): load-bearing point (D).'
 - id: weak-local-global-lg
   why:
     zh: (V) 的证明用到的 Galois 表示陈述，是一个弱形式。
@@ -253,8 +253,8 @@ steps:
     en: There are hosts on every window (R5).
 - id: core-inequality
   why:
-    zh: 从超出量到点上的界（Result 4）：间隙界推出 G_Λ(x)≤x^{1/2+O(ε)}。
-    en: 'From the excess to a bound at a point (Result 4): a bound for the gap gives G_Λ(x) ≤ x^{1/2+O(ε)}.'
+    zh: 从超出量到点上的界（Result 4）：间隙界推出 \(G_{\Lambda}(x)\le x^{1/2+O(\varepsilon)}\)。
+    en: 'From the excess to a bound at a point (Result 4): a bound for the gap gives \(G_{\Lambda}(x) \le x^{1/2+O(\varepsilon)}\).'
 - id: tied-chain-condition
   why:
     zh: 联系链条件：记录必须是真实格不变量，全部深度在此（承重点 (C)）。

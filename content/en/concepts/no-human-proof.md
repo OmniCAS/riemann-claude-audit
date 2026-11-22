@@ -27,7 +27,7 @@ The main existing texts, and the gaps they state themselves:
 | Text | Length | Coverage | Stated gaps |
 |---|---|---|---|
 | Main-line paper | 67 pages | the whole route, five steps and four load-bearing points | seven internal packages not fully read; literature boundary not compared with sources; geometric core only reconstructed from the Lean text |
-| Zeta-case guide | 164 pages | ζ only | everything is reduced to one main inequality, whose assembly and several inputs are quoted from Lean and not proved in the text |
+| Zeta-case guide | 164 pages | \(\zeta\) only | everything is reduced to one main inequality, whose assembly and several inputs are quoted from Lean and not proved in the text |
 | Code-map guide | 54 pages | the whole chain, with files and lines for each step | complete proofs only for the elementary links; Galois representations, the covolume bound and near-orthogonality only stated or sketched |
 | Long exposition | 137 pages | a four-part exposition by theme | the deep construction theorems are only identified in the source |
 | Attribution note | 73 pages | an overview in classical language and the attribution of ideas | says it was mostly written by AI and cannot guarantee faithfulness to the code |

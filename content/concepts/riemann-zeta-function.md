@@ -1,6 +1,6 @@
 ## 定义
 
-对 \(\operatorname{Re}s>1\)，**黎曼 ζ 函数**（Riemann zeta function）由绝对收敛的 [[dirichlet-series|Dirichlet 级数]]定义：
+对 \(\operatorname{Re}s>1\)，**黎曼 \(\zeta\) 函数**（Riemann zeta function）由绝对收敛的 [[dirichlet-series|Dirichlet 级数]]定义：
 
 \[
 \zeta(s)=\sum_{n\ge1}n^{-s}\qquad(\operatorname{Re}s>1).
@@ -20,11 +20,11 @@
 \]
 其中 \(\gamma\) 是 [[euler-mascheroni-constant|Euler 常数]]。
 
-2. Riemann 的 θ 函数方法（到整个复平面）。令 \(\omega(x)=\sum_{n\ge1}e^{-\pi n^2x}\)。Poisson 求和给出 \(1+2\omega(1/x)=\sqrt x\,\bigl(1+2\omega(x)\bigr)\)，由此对 \(\operatorname{Re}s>1\) 有
+2. Riemann 的 \(\theta\) 函数方法（到整个复平面）。令 \(\omega(x)=\sum_{n\ge1}e^{-\pi n^2x}\)。Poisson 求和给出 \(1+2\omega(1/x)=\sqrt x\,\bigl(1+2\omega(x)\bigr)\)，由此对 \(\operatorname{Re}s>1\) 有
 \[
 \Lambda(s):=\pi^{-s/2}\Gamma(s/2)\,\zeta(s)=\frac1{s(s-1)}+\int_1^\infty\bigl(x^{s/2}+x^{(1-s)/2}\bigr)\,\omega(x)\,\frac{dx}{x}.
 \]
-右端的积分是整函数，所以 \(\Lambda\)（[[completed-zeta|完全 ζ 函数]]）在 \(\mathbb C\) 上亚纯，只在 \(s=0,1\) 有单极点，并且右端在 \(s\mapsto1-s\) 下不变。Mathlib 走的是同一条路：`riemannZeta` 定义为偶 [[hurwitz-zeta|Hurwitz ζ 函数]]在参数 \(a=0\) 处的值，后者由 Jacobi θ 函数的 Mellin 变换构造。
+右端的积分是整函数，所以 \(\Lambda\)（[[completed-zeta|完全 \(\zeta\) 函数]]）在 \(\mathbb C\) 上亚纯，只在 \(s=0,1\) 有单极点，并且右端在 \(s\mapsto1-s\) 下不变。Mathlib 走的是同一条路：`riemannZeta` 定义为偶 [[hurwitz-zeta|Hurwitz \(\zeta\) 函数]]在参数 \(a=0\) 处的值，后者由 Jacobi \(\theta\) 函数的 Mellin 变换构造。
 
 **基本性质。**
 
@@ -40,7 +40,7 @@
 
 Dirichlet 级数把整数的乘法结构变成函数：算术基本定理就是 Euler 乘积，素数的分布就藏在 \(-\zeta'/\zeta=\sum\Lambda(n)n^{-s}\) 的奇点里。\(-\zeta'/\zeta\) 在 \(s=1\) 处有留数 \(+1\) 的极点，在阶为 \(m_\rho\) 的零点 \(\rho\) 处有留数 \(-m_\rho\) 的极点；把 \(\sum_{n\le x}\Lambda(n)\) 写成 Perron 积分并左移积分线，极点 \(s=1\) 给出主项 \(x\)，每个零点给出一项 \(-m_\rho x^\rho/\rho\)。所以“零点的实部不超过 \(\tfrac12\)”与“素数计数的误差不超过 \(x^{1/2+\varepsilon}\)”是同一件事的两面（[[explicit-formula|显式公式]]）。
 
-函数方程说明 ζ 只有“一半”是新信息：\(\operatorname{Re}s>1\) 由级数控制，\(\operatorname{Re}s<0\) 由反射控制，难点全在临界带里。由对称性，“\(\operatorname{Re}s>\tfrac12\) 上没有零点”已经等价于黎曼猜想；这份开发正是证明右半平面形式，再用函数方程反射。
+函数方程说明 \(\zeta\) 只有“一半”是新信息：\(\operatorname{Re}s>1\) 由级数控制，\(\operatorname{Re}s<0\) 由反射控制，难点全在临界带里。由对称性，“\(\operatorname{Re}s>\tfrac12\) 上没有零点”已经等价于黎曼猜想；这份开发正是证明右半平面形式，再用函数方程反射。
 
 ## 例子
 
@@ -62,13 +62,13 @@ Dirichlet 级数把整数的乘法结构变成函数：算术基本定理就是 
 
 ## 在本问题中的作用
 
-- **最终陈述 (S1)。** 开发的第一个最终定理 `riemannHypothesis` 的类型是 Mathlib 的 `RiemannHypothesis`，其中的 ζ 就是 Mathlib 的 `riemannZeta`（[[mathlib-riemann-hypothesis]]、[[final-statement-rh]]）。名字没有被重定义或遮蔽 {{status:code-review}}；这条定理在 Lean 内核下成立只有第三方报告 {{status:third-party}}。
-- **末端推导。** 模 1 的唯一特征的 L 函数就是 ζ（Mathlib 的 `LFunction_modOne_eq`）。于是深部陈述（[[deep-statement-every-character]]）取 \(N=1\) 给出“ζ 在 \(\operatorname{Re}s>\tfrac12\)、\(s\neq1\) 上不为零”，再用函数方程把 \(\operatorname{Re}s<\tfrac12\) 的零点 \(\rho\) 反射为 \(1-\rho\)，得到 RH（[[rh-from-right-half-plane]]）。反射时要排除余弦因子的零点，它们恰好落在平凡零点与 \(s=0\) 上，而 \(\zeta(0)=-\tfrac12\neq0\)。这一推导本站用 comparator 核验过（`RHAudit.rh_of_right` 与 `RHAudit.endgame_riemannHypothesis`）{{status:certified}}；它以深部陈述为假设，不检查深部陈述本身。
-- **解析归约。** ζ 进入第一部的平滑 Chebyshev 函数 \(G(x)=\sum_{n\le x}\Lambda(n)(x/n-1)-x\log x+(1+\gamma)x\)（[[smoothed-chebyshev-functions]]）。它的 Mellin 变换是 \(-\zeta'(s)/\zeta(s)\cdot\tfrac{1}{s(s-1)}\) 减去 \(s=1\) 处的主部，所以在 \(s=1\) 处解析，极点恰好在 ζ 的零点。减去的 \(x\log x-(1+\gamma)x\) 用到的正是上面的 Laurent 展开 {{status:paper}}。在归档里它是 `Formalism.Gz`（以及 `Deduction.G`）{{status:code-review}}；在层级函数 \(G_\Lambda\) 中它是权重为 1 的那一项（[[weighted-g-lambda]]）。
+- **最终陈述 (S1)。** 开发的第一个最终定理 `riemannHypothesis` 的类型是 Mathlib 的 `RiemannHypothesis`，其中的 \(\zeta\) 就是 Mathlib 的 `riemannZeta`（[[mathlib-riemann-hypothesis]]、[[final-statement-rh]]）。名字没有被重定义或遮蔽 {{status:code-review}}；这条定理在 Lean 内核下成立只有第三方报告 {{status:third-party}}。
+- **末端推导。** 模 1 的唯一特征的 \(L\) 函数就是 \(\zeta\)（Mathlib 的 `LFunction_modOne_eq`）。于是深部陈述（[[deep-statement-every-character]]）取 \(N=1\) 给出“\(\zeta\) 在 \(\operatorname{Re}s>\tfrac12\)、\(s\neq1\) 上不为零”，再用函数方程把 \(\operatorname{Re}s<\tfrac12\) 的零点 \(\rho\) 反射为 \(1-\rho\)，得到 RH（[[rh-from-right-half-plane]]）。反射时要排除余弦因子的零点，它们恰好落在平凡零点与 \(s=0\) 上，而 \(\zeta(0)=-\tfrac12\neq0\)。这一推导本站用 comparator 核验过（`RHAudit.rh_of_right` 与 `RHAudit.endgame_riemannHypothesis`）{{status:certified}}；它以深部陈述为假设，不检查深部陈述本身。
+- **解析归约。** \(\zeta\) 进入第一部的平滑 Chebyshev 函数 \(G(x)=\sum_{n\le x}\Lambda(n)(x/n-1)-x\log x+(1+\gamma)x\)（[[smoothed-chebyshev-functions]]）。它的 Mellin 变换是 \(-\zeta'(s)/\zeta(s)\cdot\tfrac{1}{s(s-1)}\) 减去 \(s=1\) 处的主部，所以在 \(s=1\) 处解析，极点恰好在 \(\zeta\) 的零点。减去的 \(x\log x-(1+\gamma)x\) 用到的正是上面的 Laurent 展开 {{status:paper}}。在归档里它是 `Formalism.Gz`（以及 `Deduction.G`）{{status:code-review}}；在层级函数 \(G_\Lambda\) 中它是权重为 1 的那一项（[[weighted-g-lambda]]）。
 
 ## 常见误区
 
-- **Mathlib 在 \(s=1\) 也给 ζ 一个值。** `riemannZeta` 是 \(\mathbb C\to\mathbb C\) 的全函数，在极点处取约定值 \(\zeta(1)=(\gamma-\log4\pi)/2\approx-0.9769\)（`riemannZeta_one`，[[mathlib-junk-values]]）{{status:mathlib}}。因为它不为零（`riemannZeta_one_ne_zero`），陈述中的条件 \(s\neq1\) 是多余的；而 `riemannZeta_ne_zero_of_one_le_re` 这样的引理连 \(s=1\) 也成立，那只是约定值的性质，不是数学内容。
+- **Mathlib 在 \(s=1\) 也给 \(\zeta\) 一个值。** `riemannZeta` 是 \(\mathbb C\to\mathbb C\) 的全函数，在极点处取约定值 \(\zeta(1)=(\gamma-\log4\pi)/2\approx-0.9769\)（`riemannZeta_one`，[[mathlib-junk-values]]）{{status:mathlib}}。因为它不为零（`riemannZeta_one_ne_zero`），陈述中的条件 \(s\neq1\) 是多余的；而 `riemannZeta_ne_zero_of_one_le_re` 这样的引理连 \(s=1\) 也成立，那只是约定值的性质，不是数学内容。
 - **“零点”包括平凡零点。** 在 Mathlib 里 \(\{s:\ \texttt{riemannZeta}\ s=0\}\) 包含 \(-2,-4,-6,\dots\)；陈述 RH 时必须把它们排除，否则命题为假。Mathlib 写作 \(\neg\exists n\in\mathbb N,\ s=-2(n+1)\)，\(n=0\) 对应 \(-2\)。\(s=0\) 不必排除，因为它不是零点。
 - **零点的重数。** RH 只关心零点的位置；零点计数 \(N(T)\) 按重数计。窗口判据中零点以“阶数乘权重”的方式进入留数，阶数为 0 时那一项消失。
 - **级数只在 \(\operatorname{Re}s>1\) 收敛。** 在 Mathlib 中，`LSeries` 在级数不收敛处取 0，不是延拓；最终陈述用的是 `riemannZeta`（以及 `DirichletCharacter.LFunction`），不是 `LSeries`。
@@ -76,10 +76,10 @@ Dirichlet 级数把整数的乘法结构变成函数：算术基本定理就是 
 
 ## 出处
 
-- E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., revised by D. R. Heath-Brown, Oxford 1986（Titchmarsh 1986）：延拓与函数方程、\(\operatorname{Re}s=1\) 上不为零；第一个零点的数值。
-- Davenport 2000（*Multiplicative Number Theory*）：θ 函数与函数方程、\(N(T)\)。
+\(- E\). C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., revised by D. R. Heath-Brown, Oxford 1986（Titchmarsh 1986）：延拓与函数方程、\(\operatorname{Re}s=1\) 上不为零；第一个零点的数值。
+- Davenport 2000（*Multiplicative Number Theory*）：\(\theta\) 函数与函数方程、\(N(T)\)。
 - Washington 1997（*Introduction to Cyclotomic Fields*）：\(\zeta(1-n)\) 与 Bernoulli 数。
-- Mathlib（本站固定版本：提交 `0df444a360eaa60ab8c11dca51a86af692955474`，tag v4.33.1）：`Mathlib/NumberTheory/LSeries/RiemannZeta.lean`（`riemannZeta`、`riemannZeta_zero`、`riemannZeta_neg_two_mul_nat_add_one`、`riemannZeta_one_sub`、`zeta_eq_tsum_one_div_nat_cpow`、`riemannZeta_residue_one`）；`Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean`（由 Jacobi θ 函数的 Mellin 变换构造）；`Mathlib/NumberTheory/LSeries/HurwitzZetaValues.lean`（`riemannZeta_two`、`riemannZeta_neg_nat_eq_bernoulli`）；`Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean`（`riemannZeta_one`、`riemannZeta_one_ne_zero`）；`Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean`（`riemannZeta_eulerProduct_tprod`）；`Mathlib/NumberTheory/LSeries/Nonvanishing.lean`（`riemannZeta_ne_zero_of_one_le_re`）；`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`（`LFunction_modOne_eq`）。
+- Mathlib（本站固定版本：提交 `0df444a360eaa60ab8c11dca51a86af692955474`，tag v4.33.1）：`Mathlib/NumberTheory/LSeries/RiemannZeta.lean`（`riemannZeta`、`riemannZeta_zero`、`riemannZeta_neg_two_mul_nat_add_one`、`riemannZeta_one_sub`、`zeta_eq_tsum_one_div_nat_cpow`、`riemannZeta_residue_one`）；`Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean`（由 Jacobi \(\theta\) 函数的 Mellin 变换构造）；`Mathlib/NumberTheory/LSeries/HurwitzZetaValues.lean`（`riemannZeta_two`、`riemannZeta_neg_nat_eq_bernoulli`）；`Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean`（`riemannZeta_one`、`riemannZeta_one_ne_zero`）；`Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean`（`riemannZeta_eulerProduct_tprod`）；`Mathlib/NumberTheory/LSeries/Nonvanishing.lean`（`riemannZeta_ne_zero_of_one_le_re`）；`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`（`LFunction_modOne_eq`）。
 - 主线论文（paper-adriazola-route）§2.1（\(G\) 的定义 (2.1)、Mellin 变换 (2.3)–(2.4) 与所用的四条经典事实）、§2.6（显式公式与数值图）。
 - 归档：`src/Statements.lean`、`src/Main.lean`；`src/Formalism/GammaFactorNonvanishing/RhOfRight.lean`（`Formalism.VW.rh_of_right`）；`src/Formalism/StatementOC.lean`（`Formalism.Gz`）；`src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean`（`Deduction.G`）。
 - 本仓库：`lean/Solution/Endgame.lean`（`RHAudit.rh_of_right`、`RHAudit.endgame_riemannHypothesis`）、`lean/comparator/endgame.json`。

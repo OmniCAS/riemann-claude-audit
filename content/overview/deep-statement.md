@@ -9,7 +9,7 @@
   1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0
 ```
 
-它字面上就是第三个最终定理的命题 `DirichletLNonvanishingRightOfHalf`，即[末端推导](#/endgame) 中的 (ZF∗) {{status:code-review}}。在开发中这一命题出现在三个名字下（深部论证的目标、半平面断言、最终陈述 (S2)），三者是同一个命题 {{status:paper}}。
+它字面上就是第三个最终定理的命题 `DirichletLNonvanishingRightOfHalf`，即[末端推导](#/endgame) 中的 \((\mathrm{ZF}\ast)\) {{status:code-review}}。在开发中这一命题出现在三个名字下（深部论证的目标、半平面断言、最终陈述 (S2)），三者是同一个命题 {{status:paper}}。
 
 ## 顶层依赖链
 
@@ -21,7 +21,7 @@ everyCharacter := everyCharacter_of_row UpperTheory.Gal.Int.galoisLocalGlobalStr
 everyCharacter_of_row h := every_character_of_literature_of_vWin ⟨h, recTExists, h⟩ (vwin_of_row h)
 ```
 
-`Formalism.VW.rh_of_right` 只导入 Mathlib，用 ζ 的函数方程把“右半平面无零点”推成 `RiemannHypothesis`；`Formalism.VW.critLine` 用完全 L 函数的函数方程推出本原特征的临界线陈述 {{status:code-review}}。
+`Formalism.VW.rh_of_right` 只导入 Mathlib，用 \(\zeta\) 的函数方程把“右半平面无零点”推成 `RiemannHypothesis`；`Formalism.VW.critLine` 用完全 \(L\) 函数的函数方程推出本原特征的临界线陈述 {{status:code-review}}。
 
 ## 三个输入
 
@@ -29,11 +29,11 @@ everyCharacter_of_row h := every_character_of_literature_of_vWin ⟨h, recTExist
 
 | 输入 | 内容 | 本站章节 |
 |---|---|---|
-| (LG) | 弱局部–整体陈述：CM 域上正则代数、极化的尖点表示对应的 Galois 表示，只在两种受限情形下要求与局部对应相容；用了两次 | [第六部 Galois 上同调与 p 进 Hodge 理论](#/book/part-galois) |
-| (LLC⁻) | 部分局部 Langlands 陈述：一个满足若干规则的局部参数映射；满足这些规则的映射不必是局部 Langlands 对应 | [第六部 Galois 上同调与 p 进 Hodge 理论](#/book/part-galois) |
-| (V) | Ш 窗口界：Tate 扭的 Tate–Shafarevich 群在窗口上的一致界 | [第六部 Galois 上同调与 p 进 Hodge 理论](#/book/part-galois) |
+| (LG) | 弱局部–整体陈述：CM 域上正则代数、极化的尖点表示对应的 Galois 表示，只在两种受限情形下要求与局部对应相容；用了两次 | [第六部 Galois 上同调与 \(p\) 进 Hodge 理论](#/book/part-galois) |
+| \((\mathrm{LLC}^{-})\) | 部分局部 Langlands 陈述：一个满足若干规则的局部参数映射；满足这些规则的映射不必是局部 Langlands 对应 | [第六部 Galois 上同调与 \(p\) 进 Hodge 理论](#/book/part-galois) |
+| (V) | \(\text{Ш}\) 窗口界：Tate 扭的 Tate–Shafarevich 群在窗口上的一致界 | [第六部 Galois 上同调与 \(p\) 进 Hodge 理论](#/book/part-galois) |
 
-主线论文把几何核心进入分析框架的地方写成六条接口陈述 R1–R6：R6 是窗口上的单侧不等式，由[[windowed-landau-criterion|带窗口的 Landau 判据]]（第一部）推出半平面非零；R5 给出每个尺度上的域与辅助数据，它的输入是 R4（其中有 Ш 窗口界 (V)，[第六部](#/book/part-galois)）以及关于素数与 L 函数零点的陈述；R1、R2 与 R4 是链上格不等式的来源 {{status:paper}}。这些接口陈述是归档的定理，主线论文只写出它们的陈述，证明是从 Lean 文本重构的 {{status:unverified}}。中间还经过形式化的文献（[第十部](#/book/part-literature)）与数据族的构造（第四部），最后由本原特征推到全部特征 {{status:code-review}}。
+主线论文把几何核心进入分析框架的地方写成六条接口陈述 R1–R6：R6 是窗口上的单侧不等式，由[[windowed-landau-criterion|带窗口的 Landau 判据]]（第一部）推出半平面非零；R5 给出每个尺度上的域与辅助数据，它的输入是 R4（其中有 \(\text{Ш}\) 窗口界 (V)，[第六部](#/book/part-galois)）以及关于素数与 \(L\) 函数零点的陈述；R1、R2 与 R4 是链上格不等式的来源 {{status:paper}}。这些接口陈述是归档的定理，主线论文只写出它们的陈述，证明是从 Lean 文本重构的 {{status:unverified}}。中间还经过形式化的文献（[第十部](#/book/part-literature)）与数据族的构造（第四部），最后由本原特征推到全部特征 {{status:code-review}}。
 
 ## 核验状态
 

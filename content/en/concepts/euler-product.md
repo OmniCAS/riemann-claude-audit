@@ -26,11 +26,11 @@ using \(1+x=(1-x^2)/(1-x)\) in the last step. The case of characters is identica
 
 ## Intuition
 
-The Euler product is the analytic form of unique factorisation: every integer factors uniquely into prime powers, so summing over all integers is the same as summing over each prime independently and multiplying. The primes are built into ζ "one at a time": the factor \((1-p^{-s})^{-1}\) is the zeta function of the numbers made only of powers of \(p\), the local factor.
+The Euler product is the analytic form of unique factorisation: every integer factors uniquely into prime powers, so summing over all integers is the same as summing over each prime independently and multiplying. The primes are built into \(\zeta\) "one at a time": the factor \((1-p^{-s})^{-1}\) is the zeta function of the numbers made only of powers of \(p\), the local factor.
 
-Non-vanishing comes from convergence: on \(\operatorname{Re}s>1\) the product converges and no factor vanishes. In the critical strip the product does not converge and this reason disappears; ζ does have zeros there, and where they are is exactly the question of RH.
+Non-vanishing comes from convergence: on \(\operatorname{Re}s>1\) the product converges and no factor vanishes. In the critical strip the product does not converge and this reason disappears; \(\zeta\) does have zeros there, and where they are is exactly the question of RH.
 
-The product also shows directly that there are many primes. By consequence 2, \(\log\zeta(\sigma)=\sum_pp^{-\sigma}+O(1)\) as \(\sigma\to1^+\) (the terms with \(k\ge2\) have a bounded sum), while \(\zeta(\sigma)\sim\tfrac1{\sigma-1}\to\infty\); so \(\sum_p1/p\) diverges and there are infinitely many primes. This is Euler's argument, and the first form of "the pole of ζ at \(s=1\) encodes the density of the primes".
+The product also shows directly that there are many primes. By consequence 2, \(\log\zeta(\sigma)=\sum_pp^{-\sigma}+O(1)\) as \(\sigma\to1^+\) (the terms with \(k\ge2\) have a bounded sum), while \(\zeta(\sigma)\sim\tfrac1{\sigma-1}\to\infty\); so \(\sum_p1/p\) diverges and there are infinitely many primes. This is Euler's argument, and the first form of "the pole of \(\zeta\) at \(s=1\) encodes the density of the primes".
 
 ## Examples
 
@@ -61,15 +61,15 @@ while \(L(2,\chi_4)=1-\tfrac19+\tfrac1{25}-\cdots\approx0.91597\).
 
 ## Common pitfalls
 
-- **The product does not converge for \(\operatorname{Re}s\le1\).** Writing \(\zeta(s)=\prod_p(1-p^{-s})^{-1}\) in the critical strip is meaningless; ζ there is the continuation.
+- **The product does not converge for \(\operatorname{Re}s\le1\).** Writing \(\zeta(s)=\prod_p(1-p^{-s})^{-1}\) in the critical strip is meaningless; \(\zeta\) there is the continuation.
 - **"No zeros on \(\operatorname{Re}s>1\)" is the trivial part.** It follows directly from convergence; the hard zero-free regions are in \(\operatorname{Re}s\le1\).
 - **Mathlib's product is unconditional.** `riemannZeta_eulerProduct_hasProd` uses `HasProd`, convergence along the net of finite sets of primes; `riemannZeta_eulerProduct` gives in addition the limit of the products truncated at \(p<n\).
-- **The branch of \(\log\zeta\).** The \(\log\zeta(s)\) of consequence 2 means \(\sum_p-\log(1-p^{-s})\) (principal value in each term), which converges on \(\operatorname{Re}s>1\) and gives a logarithm of ζ; Mathlib's `riemannZeta_eulerProduct_exp_log` is exactly \(\exp\bigl(\sum_p-\log(1-p^{-s})\bigr)=\zeta(s)\), and the 3–4–1 proof takes real parts from there.
+- **The branch of \(\log\zeta\).** The \(\log\zeta(s)\) of consequence 2 means \(\sum_p-\log(1-p^{-s})\) (principal value in each term), which converges on \(\operatorname{Re}s>1\) and gives a logarithm of \(\zeta\); Mathlib's `riemannZeta_eulerProduct_exp_log` is exactly \(\exp\bigl(\sum_p-\log(1-p^{-s})\bigr)=\zeta(s)\), and the 3–4–1 proof takes real parts from there.
 - **The extra factors of imprimitive characters.** They have zeros on the imaginary axis \(\operatorname{Re}s=0\), but none in the critical strip ([[dirichlet-l-function]]).
 
 ## Sources
 
-- Davenport 2000 (*Multiplicative Number Theory*): Euler products of ζ and \(L(s,\chi)\).
+- Davenport 2000 (*Multiplicative Number Theory*): Euler products of \(\zeta\) and \(L(s,\chi)\).
 - Titchmarsh 1986: the Euler product and non-vanishing on \(\operatorname{Re}s>1\).
 - Mathlib (commit `0df444a360eaa60ab8c11dca51a86af692955474`): `Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean` (`riemannZeta_eulerProduct_hasProd`, `riemannZeta_eulerProduct_tprod`, `riemannZeta_eulerProduct`, `DirichletCharacter.LSeries_eulerProduct_hasProd`, `riemannZeta_eulerProduct_exp_log`); `Mathlib/NumberTheory/LSeries/Dirichlet.lean` (`riemannZeta_ne_zero_of_one_lt_re`); `Mathlib/NumberTheory/LSeries/DirichletContinuation.lean` (`DirichletCharacter.LFunction_changeLevel`).
 - This repository: `lean/Solution/Endgame.lean` (`RHAudit.factor_ne_zero`, `RHAudit.prim_zero`).

@@ -11,11 +11,11 @@
 
 ## Mathlib 的三个定义
 
-三个定义各有概念页：[[riemann-zeta-function|ζ 函数]]、[[dirichlet-character|Dirichlet 特征]]、[[dirichlet-l-function|Dirichlet L 函数]]。
+三个定义各有概念页：[[riemann-zeta-function|\(\zeta\) 函数]]、[[dirichlet-character|Dirichlet 特征]]、[[dirichlet-l-function|Dirichlet L 函数]]。
 
 - `riemannZeta : ℂ → ℂ`：定义为 `hurwitzZetaEven 0`。它在 \(\operatorname{Re}s>1\) 上等于 \(\sum_{n\ge1}n^{-s}\)，在别处是亚纯延拓；在极点 \(s=1\) 上 Lean 的函数也必须有一个值，Mathlib 给它一个非零的约定值，所以陈述里的条件 \(s\neq1\) 无害 {{status:code-review}}。
 - `DirichletCharacter ℂ N`：`MulChar (ZMod N) ℂ` 的别名，即 \(\mathbb Z/N\mathbb Z\) 上的乘法特征，在非单位上取 \(0\)。`χ.IsPrimitive` 定义为导子等于 \(N\)；平凡特征写作 `1`。
-- `DirichletCharacter.LFunction χ s`：在 \(\sum_n\chi(n)n^{-s}\) 收敛处与它相等的唯一亚纯函数（由 Hurwitz ζ 函数的线性组合构造），要求 `[NeZero N]`，即 \(N\ge1\)。它与 Mathlib 的 `LSeries χ` 不同：后者在 \(\operatorname{Re}s\le1\) 上取 \(0\)。
+- `DirichletCharacter.LFunction χ s`：在 \(\sum_n\chi(n)n^{-s}\) 收敛处与它相等的唯一亚纯函数（由 Hurwitz \(\zeta\) 函数的线性组合构造），要求 `[NeZero N]`，即 \(N\ge1\)。它与 Mathlib 的 `LSeries χ` 不同：后者在 \(\operatorname{Re}s\le1\) 上取 \(0\)。
 
 Mathlib 把黎曼猜想写成命题 `RiemannHypothesis`：
 
@@ -33,7 +33,7 @@ def RiemannHypothesis : Prop :=
 | `riemannHypothesis : RiemannHypothesis` | 上面的黎曼猜想 |
 | `riemannZeta_eq_zero_re : RiemannZetaZerosOnLine` | 同一命题的展开写法（定义 `RiemannZetaZerosOnLine` 就是把上式写开） |
 | `LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf` | 对每个 \(N\ge1\)、每个模 \(N\) 的特征 \(\chi\)（不要求本原）与 \(\operatorname{Re}s>\tfrac12\)：若 \(\chi\neq1\) 或 \(s\neq1\)，则 \(L(s,\chi)\neq0\) |
-| `LFunction_eq_zero_re : DirichletLZerosOnLine` | 对每个特征：\(0<\operatorname{Re}s<1\) 且 \(L(s,\chi)=0\) ⇒ \(\operatorname{Re}s=\tfrac12\) |
+| `LFunction_eq_zero_re : DirichletLZerosOnLine` | 对每个特征：\(0<\operatorname{Re}s<1\) 且 \(L(s,\chi)=0\) \(\Rightarrow\) \(\operatorname{Re}s=\tfrac12\) |
 | `LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine` | 同上，限于本原特征 |
 
 四个定义在 `Challenge/Final.lean` 里逐字可见；读者要确认它们说的就是名字所说的意思 {{status:code-review}}。例如：

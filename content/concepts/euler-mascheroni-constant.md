@@ -10,7 +10,7 @@
 \]
 令 \(N\to\infty\) 得到积分表示 \(\gamma=1-\int_1^\infty\{x\}x^{-2}\,dx\)，\(\{x\}\) 是小数部分。
 
-**ζ 在 \(s=1\) 处的展开。** 对 \(\operatorname{Re}s>0\)，\(\zeta(s)=\dfrac{s}{s-1}-s\displaystyle\int_1^\infty\{x\}x^{-s-1}\,dx\)（[[riemann-zeta-function]]）。积分在 \(s=1\) 处全纯，于是
+**\(\zeta\) 在 \(s=1\) 处的展开。** 对 \(\operatorname{Re}s>0\)，\(\zeta(s)=\dfrac{s}{s-1}-s\displaystyle\int_1^\infty\{x\}x^{-s-1}\,dx\)（[[riemann-zeta-function]]）。积分在 \(s=1\) 处全纯，于是
 \[
 \zeta(s)=\frac1{s-1}+\gamma+O(s-1),\qquad\text{等价地}\qquad (s-1)\zeta(s)=1+\gamma(s-1)+O\bigl((s-1)^2\bigr).
 \]
@@ -28,7 +28,7 @@
 
 ## 直观理解
 
-\(\gamma\) 衡量离散和 \(\sum_{n\le N}1/n\) 比积分 \(\int_1^N dx/x\) 多出的部分：每个区间 \([k,k+1]\) 上，\(1/k\) 比 \(1/x\) 大一块小三角形，这些面积之和收敛到 \(\gamma\)。在 ζ 的展开里，极点 \(1/(s-1)\) 对应积分，常数项 \(\gamma\) 对应这一离散修正。它在 Γ 函数里也出现：对 \(\Gamma(s)=\int_0^\infty e^{-t}t^{s-1}dt\) 在 \(s=1\) 处求导，得 \(\int_0^\infty e^{-t}\log t\,dt=-\gamma\)，即 \(\log t\) 关于指数分布的平均值是 \(-\gamma\)。
+\(\gamma\) 衡量离散和 \(\sum_{n\le N}1/n\) 比积分 \(\int_1^N dx/x\) 多出的部分：每个区间 \([k,k+1]\) 上，\(1/k\) 比 \(1/x\) 大一块小三角形，这些面积之和收敛到 \(\gamma\)。在 \(\zeta\) 的展开里，极点 \(1/(s-1)\) 对应积分，常数项 \(\gamma\) 对应这一离散修正。它在 \(\Gamma\) 函数里也出现：对 \(\Gamma(s)=\int_0^\infty e^{-t}t^{s-1}dt\) 在 \(s=1\) 处求导，得 \(\int_0^\infty e^{-t}\log t\,dt=-\gamma\)，即 \(\log t\) 关于指数分布的平均值是 \(-\gamma\)。
 
 素数和里也是同一回事。按 Perron 公式，\(\sum_{n\le x}\Lambda(n)(x/n-1)\) 的主项由 \(-\tfrac{\zeta'}{\zeta}(s)\cdot\tfrac1{s(s-1)}\) 在 \(s=1\) 处的二阶极点给出；把上面的展开与 \(\tfrac1{s(s-1)}=\tfrac1{s-1}-1+O(s-1)\) 相乘，
 \[
@@ -52,7 +52,7 @@
 \]
 主项是 \(10\log10-(1+\gamma)\cdot10\approx23.0259-15.7722=7.2537\)，所以 \(G(10)\approx1.8608\)。显式公式的常数项是 \(\log2\pi\approx1.8379\)，两者只差 \(0.023\)。若漏掉 \(\gamma x\) 这一项，\(G(10)\) 会偏离 \(10\gamma\approx5.77\)；常数 \(\gamma\) 正是让 \(G\) 停在 \(\log2\pi\) 附近的那一项（[[smoothed-chebyshev-functions]]）。
 
-**Mathlib 在 \(s=1\) 处给 ζ 的值。** `riemannZeta 1` 不是 \(\gamma\)，而是 \((\gamma-\log4\pi)/2\approx-0.9769\)；它是 \(\zeta(s)-\tfrac1{(s-1)\Gamma_{\mathbb R}(s)}\) 在 \(s\to1\) 时的极限，而 \(\tfrac1{\Gamma_{\mathbb R}(s)}=1+\tfrac12(\gamma+\log4\pi)(s-1)+\cdots\)（[[mathlib-junk-values]]）{{status:mathlib}}。
+**Mathlib 在 \(s=1\) 处给 \(\zeta\) 的值。** `riemannZeta 1` 不是 \(\gamma\)，而是 \((\gamma-\log4\pi)/2\approx-0.9769\)；它是 \(\zeta(s)-\tfrac1{(s-1)\Gamma_{\mathbb R}(s)}\) 在 \(s\to1\) 时的极限，而 \(\tfrac1{\Gamma_{\mathbb R}(s)}=1+\tfrac12(\gamma+\log4\pi)(s-1)+\cdots\)（[[mathlib-junk-values]]）{{status:mathlib}}。
 
 ## 在本问题中的作用
 
@@ -65,14 +65,14 @@
 
 - **\(\gamma\) 是否为无理数至今未知。** 数值计算已到极多位，但无理性没有证明。
 - **Mathlib 的定义用 \(\log(n+1)\)。** `Real.eulerMascheroniConstant` 定义为单调递增数列 \(H_n-\log(n+1)\) 的极限；`Real.tendsto_harmonic_sub_log` 说 \(H_n-\log n\) 也收敛到它。Mathlib 中关于它大小的结论只有 \(\tfrac12<\gamma<\tfrac23\) 这一类粗略的界；更精确的数值没有形式化，也不需要。
-- **不要把 \(\gamma\) 与 ζ(1) 的约定值混淆。** 前者是 \(\zeta(s)-\tfrac1{s-1}\) 的极限（`tendsto_riemannZeta_sub_one_div`），后者是 Mathlib 为全函数选定的值。
+- **不要把 \(\gamma\) 与 \(\zeta(1)\) 的约定值混淆。** 前者是 \(\zeta(s)-\tfrac1{s-1}\) 的极限（`tendsto_riemannZeta_sub_one_div`），后者是 Mathlib 为全函数选定的值。
 - **对数导数的常数项是 \(-\gamma\)。** \(\zeta\) 的展开常数是 \(+\gamma\)，\(-\zeta'/\zeta\) 的是 \(-\gamma\)，符号容易弄错。
 - **素数和的常数要用素数定理。** \(\sum_{n\le x}\Lambda(n)/n=\log x-\gamma+o(1)\) 中的 \(o(1)\) 等价于素数定理；初等方法只能给出有界的误差。\(G\) 的定义只用到"有界"，这正是它只需要 Mertens 估计的原因。
 
 ## 出处
 
 - Titchmarsh 1986：\(\zeta(s)=\tfrac1{s-1}+\gamma+O(s-1)\)。
-- Davenport 2000：Euler 常数与 ζ 在 1 附近的行为。
+- Davenport 2000：Euler 常数与 \(\zeta\) 在 1 附近的行为。
 - Mathlib（提交 `0df444a360eaa60ab8c11dca51a86af692955474`）：`Mathlib/NumberTheory/Harmonic/EulerMascheroni.lean`（`Real.eulerMascheroniSeq`、`Real.eulerMascheroniConstant`、`Real.tendsto_harmonic_sub_log`、`Real.one_half_lt_eulerMascheroniConstant`、`Real.eulerMascheroniConstant_lt_two_thirds`）；`Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean`（`tendsto_riemannZeta_sub_one_div`、`riemannZeta_one`）；`Mathlib/NumberTheory/Harmonic/GammaDeriv.lean`（`Complex.hasDerivAt_Gamma_one`）。
 - 主线论文（paper-adriazola-route）§2.1（\(G\) 的定义 (2.1)、Mellin 变换 (2.3)–(2.4) 与 \(s=1\) 处的展开、界 (2.6)–(2.7)）、§1.1 Result 3 与 §5（惰性素数恒等式）、§1.2（CM 周期与主项的抵消）。
 - 本仓库 `paper/parts/00-guide/02-idea.tex`（\(\log\Omega\) 的公式与两侧线性项的抵消）。

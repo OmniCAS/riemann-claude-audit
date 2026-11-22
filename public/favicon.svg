@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .bg { fill: #dcefea; }
+    .edge { stroke: #0d6b63; stroke-width: 1.6; fill: none; }
+    .line { stroke: #0d6b63; stroke-width: 2; stroke-dasharray: 2.2 1.8; }
+    .zero { fill: #a14f1a; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #16302d; }
+      .edge, .line { stroke: #5fc4b6; }
+      .zero { fill: #f0a66b; }
+    }
+  </style>
+  <rect class="bg" x="1" y="1" width="30" height="30" rx="7" />
+  <path class="edge" d="M9 5.5V26.5M23 5.5V26.5" />
+  <path class="line" d="M16 4V28" />
+  <circle class="zero" cx="16" cy="8.5" r="2" />
+  <circle class="zero" cx="16" cy="14" r="2" />
+  <circle class="zero" cx="16" cy="18.5" r="2" />
+  <circle class="zero" cx="16" cy="24.5" r="2" />
+</svg>

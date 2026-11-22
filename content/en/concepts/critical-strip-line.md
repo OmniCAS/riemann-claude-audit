@@ -1,10 +1,10 @@
 ## Definition
 
-The **critical strip** is the open strip \(\{s\in\mathbb C:\ 0<\operatorname{Re}s<1\}\), and the **critical line** is the line \(\operatorname{Re}s=\tfrac12\). The zeros of ζ in the critical strip are called the **nontrivial zeros**.
+The **critical strip** is the open strip \(\{s\in\mathbb C:\ 0<\operatorname{Re}s<1\}\), and the **critical line** is the line \(\operatorname{Re}s=\tfrac12\). The zeros of \(\zeta\) in the critical strip are called the **nontrivial zeros**.
 
 **Why all zeros lie in the strip.** Divide the plane into five pieces, each governed by a known fact:
 
-| region | governing fact | zeros of ζ |
+| region | governing fact | zeros of \(\zeta\) |
 |---|---|---|
 | \(\operatorname{Re}s>1\) | absolutely convergent Euler product ([[euler-product]]) | none |
 | \(\operatorname{Re}s=1\) | the 3–4–1 inequality ([[zeta-nonvanishing-re-one]]) | none (\(s=1\) is a pole) |
@@ -15,15 +15,15 @@ The **critical strip** is the open strip \(\{s\in\mathbb C:\ 0<\operatorname{Re}
 **Symmetries.** The set of nontrivial zeros is invariant under two reflections:
 
 - in the real axis: \(\zeta(\bar s)=\overline{\zeta(s)}\), so \(\rho\mapsto\bar\rho\);
-- in the point \(\tfrac12\): \(\Lambda(1-s)=\Lambda(s)\) ([[functional-equation-zeta]]), and \(\Lambda\) has the same zeros as ζ in the strip, so \(\rho\mapsto1-\rho\).
+- in the point \(\tfrac12\): \(\Lambda(1-s)=\Lambda(s)\) ([[functional-equation-zeta]]), and \(\Lambda\) has the same zeros as \(\zeta\) in the strip, so \(\rho\mapsto1-\rho\).
 
 Composing them gives the reflection in the critical line, \(\rho\mapsto1-\bar\rho\). So zeros come in quadruples \(\{\rho,\bar\rho,1-\rho,1-\bar\rho\}\); on the critical line \(1-\bar\rho=\rho\) and the quadruple degenerates to a pair \(\{\rho,\bar\rho\}\). The zeros are discrete, every compact set contains only finitely many, and the number with imaginary part in \((0,T]\), counted with multiplicity, is about \(\tfrac T{2\pi}\log\tfrac T{2\pi}-\tfrac T{2\pi}\) ([[zero-counting-riemann-von-mangoldt]]).
 
-**The right-half form.** By the symmetry \(\rho\mapsto1-\rho\), the following three statements are equivalent: (a) all nontrivial zeros lie on the critical line (the [[riemann-hypothesis|Riemann Hypothesis]]); (b) there are no zeros in \(\tfrac12<\operatorname{Re}s<1\); (c) \(\zeta(s)\neq0\) for \(\operatorname{Re}s>\tfrac12\), \(s\neq1\). Proof of (b)⇒(a): if \(\rho\) is a zero with \(\operatorname{Re}\rho<\tfrac12\), then \(1-\rho\) is a zero with \(\operatorname{Re}(1-\rho)>\tfrac12\), contradicting (b).
+**The right-half form.** By the symmetry \(\rho\mapsto1-\rho\), the following three statements are equivalent: (a) all nontrivial zeros lie on the critical line (the [[riemann-hypothesis|Riemann Hypothesis]]); (b) there are no zeros in \(\tfrac12<\operatorname{Re}s<1\); (c) \(\zeta(s)\neq0\) for \(\operatorname{Re}s>\tfrac12\), \(s\neq1\). Proof of \((b)\Rightarrow(a)\): if \(\rho\) is a zero with \(\operatorname{Re}\rho<\tfrac12\), then \(1-\rho\) is a zero with \(\operatorname{Re}(1-\rho)>\tfrac12\), contradicting (b).
 
 ## Intuition
 
-The critical strip is the "unknown region" of ζ: the right side is governed by the product formula over primes and the left side is its mirror image; only in the strip between them is the position of zeros not constrained by known structure. The critical line is the axis of the mirror symmetry, the "most symmetric" position for zeros; the Riemann Hypothesis says that the zeros lie exactly on the axis.
+The critical strip is the "unknown region" of \(\zeta\): the right side is governed by the product formula over primes and the left side is its mirror image; only in the strip between them is the position of zeros not constrained by known structure. The critical line is the axis of the mirror symmetry, the "most symmetric" position for zeros; the Riemann Hypothesis says that the zeros lie exactly on the axis.
 
 The direct consequence of the symmetry is that to prove RH one only has to exclude zeros from the right half of the strip, \(\tfrac12<\operatorname{Re}s<1\). This is exactly the form the development takes: the deep statement only asserts non-vanishing on the right half-plane, and the left half follows by reflection with the functional equation.
 

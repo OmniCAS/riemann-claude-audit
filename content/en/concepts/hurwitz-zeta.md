@@ -54,7 +54,7 @@ At \(s=0\): the left side is \(\tfrac12-\tfrac12=0\) and the right side \((1-1)\
 \[
 L(s,\chi_4)=4^{-s}\Bigl(\zeta\bigl(s,\tfrac14\bigr)-\zeta\bigl(s,\tfrac34\bigr)\Bigr).
 \]
-Both Hurwitz zeta functions have residue 1 at \(s=1\), and the poles cancel in the difference. By the formula above and the reflection formula \(\psi(1-x)-\psi(x)=\pi\cot\pi x\) for ψ,
+Both Hurwitz zeta functions have residue 1 at \(s=1\), and the poles cancel in the difference. By the formula above and the reflection formula \(\psi(1-x)-\psi(x)=\pi\cot\pi x\) for \(\psi\),
 \[
 L(1,\chi_4)=-\tfrac14\bigl(\psi(\tfrac14)-\psi(\tfrac34)\bigr)=\tfrac14\,\pi\cot\tfrac\pi4=\frac\pi4 ,
 \]
@@ -70,13 +70,13 @@ which is Leibniz's series \(1-\tfrac13+\tfrac15-\cdots\). At \(s=0\): \(\zeta(0,
 
 - **Mathlib's parameter is taken modulo 1.** `hurwitzZeta (a + 1) = hurwitzZeta a`, while classically \(\zeta(s,a+1)=\zeta(s,a)-a^{-s}\). The two agree for \(a\in(0,1]\).
 - **The term for \(a=0\).** For \(a=0\), Mathlib's series \(\sum_{n\ge0}(n+a)^{-s}\) contains the term \(n=0\), \(0^{-s}\), and Mathlib's convention is \(0^{-s}=0\) for \(s\neq0\); hence `hurwitzZeta 0 = riemannZeta` (`HurwitzZeta.hurwitzZeta_zero`).
-- **Discontinuity as \(a\to0^+\).** The classical \(\zeta(s,a)\) contains the term \(a^{-s}\) for \(n=0\), which tends to infinity as \(a\to0^+\) (for \(\operatorname{Re}s>0\)); in Mathlib, `hurwitzZeta 0` is ζ. The parameter on the circle \(\mathbb R/\mathbb Z\) takes \(\zeta(s,1)=\zeta(s)\) as the value at \(0\), which is consistent with continuity at \(a=1\) but not at \(a=0^+\).
+- **Discontinuity as \(a\to0^+\).** The classical \(\zeta(s,a)\) contains the term \(a^{-s}\) for \(n=0\), which tends to infinity as \(a\to0^+\) (for \(\operatorname{Re}s>0\)); in Mathlib, `hurwitzZeta 0` is \(\zeta\). The parameter on the circle \(\mathbb R/\mathbb Z\) takes \(\zeta(s,1)=\zeta(s)\) as the value at \(0\), which is consistent with continuity at \(a=1\) but not at \(a=0^+\).
 - **The Hurwitz zeta function has no self-symmetric functional equation.** Its functional equation relates \(\zeta(1-s,a)\) to the periodic zeta function \(\sum e^{2\pi ina}n^{-s}\), not to itself; a symmetry holds only for the combinations of primitive characters.
 - **Conjugation requires the conjugate character.** In general \(L(\bar s,\chi)\neq\overline{L(s,\chi)}\); \(\chi\) must be replaced by \(\bar\chi=\chi^{-1}\) at the same time.
 
 ## Sources
 
 - Davenport 2000: the Hurwitz zeta function and the decomposition of \(L(s,\chi)\); T. M. Apostol, *Introduction to Analytic Number Theory* (Apostol 1976): continuation of the Hurwitz zeta function and \(\zeta(-k,a)\).
-- H. Davenport, H. Heilbronn, J. London Math. Soc. 11 (1936): for rational \(a\neq\tfrac12,1\) or transcendental \(a\), \(\zeta(s,a)\) has zeros in \(\operatorname{Re}s>1\).
+\(- H\). Davenport, H. Heilbronn, J. London Math. Soc. 11 (1936): for rational \(a\neq\tfrac12,1\) or transcendental \(a\), \(\zeta(s,a)\) has zeros in \(\operatorname{Re}s>1\).
 - Mathlib (commit `0df444a360eaa60ab8c11dca51a86af692955474`): `Mathlib/NumberTheory/LSeries/HurwitzZeta.lean` (`HurwitzZeta.hurwitzZeta`, `HurwitzZeta.hasSum_hurwitzZeta_of_one_lt_re`, `HurwitzZeta.hurwitzZeta_residue_one`); `Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean` (`HurwitzZeta.hurwitzZetaEven`); `Mathlib/NumberTheory/LSeries/RiemannZeta.lean` (`riemannZeta`, `HurwitzZeta.hurwitzZeta_zero`); `Mathlib/NumberTheory/LSeries/ZMod.lean` (`ZMod.LFunction`); `Mathlib/NumberTheory/LSeries/DirichletContinuation.lean` (`DirichletCharacter.LFunction`); `Mathlib/NumberTheory/LSeries/HurwitzZetaValues.lean` (`HurwitzZeta.hurwitzZeta_neg_nat`).
 - Archive: `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LFunctionConj.lean` (`Deduction.LFunctionConjugation.hurwitz_conj`, `Deduction.LFunction_conj`); `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean`.

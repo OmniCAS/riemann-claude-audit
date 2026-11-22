@@ -6,7 +6,7 @@
 
 **Release.** The announcement PDF was generated on 2026-11-20 at 12:52 UTC; on the same day the Lean source was released in 14 parts, which concatenated give 175,187 files and 17,374,215 lines, with no comments, no licence, no commit identifier, and all timestamps in the tar set to epoch 0 {{status:code-review}}. The hashes of the parts we downloaded and of their concatenation agree with the MIT verification record {{status:code-review}}. The later timeline of compilation, kernel replay and independent checkers is in [Timeline and the state of the checks](#/timeline) and the appendix [Timeline](#/book/ap-timeline) ([[verification-timeline]]).
 
-**What “GRH” means in the code.** In the development, step 20 corresponds to the deep statement `everyCharacter`, the passage from primitive to all characters, and `rh_of_every`, which derives RH from the right half-plane; the scope is Dirichlet L-functions ([[claimed-theorem]]) {{status:code-review}}. The zeta-case guide treats only the trivial character, and for it this step is the case of ζ.
+**What “GRH” means in the code.** In the development, step 20 corresponds to the deep statement `everyCharacter`, the passage from primitive to all characters, and `rh_of_every`, which derives RH from the right half-plane; the scope is Dirichlet L-functions ([[claimed-theorem]]) {{status:code-review}}. The zeta-case guide treats only the trivial character, and for it this step is the case of \(\zeta\).
 
 ## Intuition
 
@@ -27,7 +27,7 @@ The numbering of the timeline is not chronological but roughly thematic: the fir
 | 10-09 | 2 invariant derivation on a CM curve and divisibility | 1 |
 | 10-14 | 7 determinants containing GGP periods; 16 relative trace formula | 2 |
 | 10-19 | 3 \(q^N=M^k+R\) (from); 19 choosing the tower with Behrend's construction | 2 |
-| 10-20 | 5 switch to the smoothed sum of Λ | 1 |
+| 10-20 | 5 switch to the smoothed sum of \(\Lambda\) | 1 |
 | 11-15 | 8 iterated theta lifts, chain length \(\sqrt X\); 9 norms of the lifts, Chowla–Selberg and others; 10 lower bound for divisibility; 12 seesaw and Bessel periods; 14 cost of the lifts and \(\tfrac23\); 15 gluing integral structures; 17 weakening of Vandiver; 18 covolumes and congruences | 8 |
 | 11-16 | 20 GRH | 1 |
 
@@ -35,9 +35,9 @@ In total \(4+1+1+2+2+1+8+1=20\). The first and last entries are 41 days apart; b
 
 ## Role in this problem
 
-The table sorted by date also suggests an order of reading: the October entries mostly correspond to Parts I and II of this book (the criterion, the smoothed sum, the classical models of Stepanov and Bost, divisibility on a CM curve), the group of 11-15 to Parts III to VII (the chain of lifts, the gain, the archimedean side, the Ш window bound, seesaw and integral structures), and entries 11 and 19 to the host fields of Part VIII. On a first reading one can follow this order from the classical models to the new mechanisms.
+The table sorted by date also suggests an order of reading: the October entries mostly correspond to Parts I and II of this book (the criterion, the smoothed sum, the classical models of Stepanov and Bost, divisibility on a CM curve), the group of 11-15 to Parts III to VII (the chain of lifts, the gain, the archimedean side, the \(\text{Ш}\) window bound, seesaw and integral structures), and entries 11 and 19 to the host fields of Part VIII. On a first reading one can follow this order from the classical models to the new mechanisms.
 
-This page gives the timeline a definite end point and scope: “obtaining GRH” means in the development the deep statement (ZF∗) and its consequences, which Part I treats in the [[deep-statement-every-character|deep statement]] and [the endgame](#/book/s-endgame). Where each entry of the timeline sits in this book is in [[announcement-claim]]; the timeline of checks after the release belongs to the appendices.
+This page gives the timeline a definite end point and scope: “obtaining GRH” means in the development the deep statement \((\mathrm{ZF}\ast)\) and its consequences, which Part I treats in the [[deep-statement-every-character|deep statement]] and [the endgame](#/book/s-endgame). Where each entry of the timeline sits in this book is in [[announcement-claim]]; the timeline of checks after the release belongs to the appendices.
 
 ## Common pitfalls
 

@@ -49,7 +49,7 @@ Its Mellin transform \(\bigl(-\tfrac{f'}{f}(s)\bigr)/\bigl(s(s-1)\bigr)+\tfrac{f
 
 **Why the intervals must grow.** Take \(H(x)=x^{0.8}\cos(\log x)\); then \(A(s)=(s-0.8)/\bigl((s-0.8)^2+1\bigr)\), with poles \(0.8\pm i\) and no real pole. The upper bound \(H(x)\le x^{0.6}\) holds on each interval \([e^{\pi/2+2\pi j},e^{3\pi/2+2\pi j}]\) where \(\cos(\log x)\le0\); these intervals have a fixed endpoint ratio \(e^\pi\approx23\), a fixed length \(\pi\) on the logarithmic scale, and are not windows of exponent \(\lambda>1\). A window \([Y,Y^{3/2}]\) of exponent \(\tfrac32\) is \([U,\tfrac32U]\) on the logarithmic scale; for \(U=\log Y\ge4\pi\) (that is \(Y\ge2.9\cdot10^5\)) its length exceeds \(2\pi\), so it contains a point with \(\cos(\log x)=1\), where \(H(x)=x^{0.8}>x^{0.6}\). A bound on intervals of fixed ratio therefore proves nothing; that the windows grow with \(Y\) is why the theorem holds.
 
-**ζ itself.** §2.6 of the main-line paper plots \((G(x)-\log2\pi)/\sqrt x\) from the primes up to \(2\cdot10^6\): under RH it should stay within \(\pm(2+\gamma-\log4\pi)\approx\pm0.0462\) (up to a very small term). The criterion says that it suffices to prove \(G(x)\le C_\varepsilon x^{1/2+\varepsilon}\) on a sequence of windows.
+**\(\zeta\) itself.** §2.6 of the main-line paper plots \((G(x)-\log2\pi)/\sqrt x\) from the primes up to \(2\cdot10^6\): under RH it should stay within \(\pm(2+\gamma-\log4\pi)\approx\pm0.0462\) (up to a very small term). The criterion says that it suffices to prove \(G(x)\le C_\varepsilon x^{1/2+\varepsilon}\) on a sequence of windows.
 
 ## Role in this problem
 
@@ -61,7 +61,7 @@ Its Mellin transform \(\bigl(-\tfrac{f'}{f}(s)\bigr)/\bigl(s(s-1)\bigr)+\tfrac{f
 
 **Why windows are needed.** Downstream, the host fields and the auxiliary pairs of primes \((q,d)\) supply the required bounds only on windows that depend on the pair; Result 5 of the main-line paper likewise states the square-root bounds for the twisted characters on ranges \(Y\le y\le Y^K\) {{status:paper}}. A criterion that requires all large \(x\) could not use such inputs.
 
-**The strength is not reduced.** Since \(1\in K\) and ζ has zeros on \(\operatorname{Re}s=\tfrac12\), the criterion itself shows that for \(\theta<\tfrac12\) the upper bound fails in every window far enough out; conversely, GRH and the explicit formula give \(G_\Lambda(x)\le x^{1/2+\varepsilon}\) for all large \(x\). So the window inequality with exponent \(\tfrac12+\varepsilon\) has the same strength as GRH for the characters of \(K\) ([[window-inequality-strength]]) {{status:paper}}. The criterion is a translation, not a weakening: the difficulty moves unchanged to the window inequality.
+**The strength is not reduced.** Since \(1\in K\) and \(\zeta\) has zeros on \(\operatorname{Re}s=\tfrac12\), the criterion itself shows that for \(\theta<\tfrac12\) the upper bound fails in every window far enough out; conversely, GRH and the explicit formula give \(G_\Lambda(x)\le x^{1/2+\varepsilon}\) for all large \(x\). So the window inequality with exponent \(\tfrac12+\varepsilon\) has the same strength as GRH for the characters of \(K\) ([[window-inequality-strength]]) {{status:paper}}. The criterion is a translation, not a weakening: the difficulty moves unchanged to the window inequality.
 
 ## Common pitfalls
 

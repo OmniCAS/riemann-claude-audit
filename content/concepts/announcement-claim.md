@@ -16,7 +16,7 @@
 | 2 | CM 曲线上的不变导数与惰性素数处的可除性 | 有 | [[invariant-derivation-cm-idea]] |
 | 3 | 路径二次型与 \(q^N=M^k+R\) | 部分 | [[path-quadric-idea]] |
 | 4 | 由行列式得 \(W(1_S)\ge0\)，读作重数为一的 Stepanov | 未找到 | [[stepanov-determinant-idea]] |
-| 5 | 改用 Λ 的平滑和 | 部分 | [[lambda-smoothing-idea]] |
+| 5 | 改用 \(\Lambda\) 的平滑和 | 部分 | [[lambda-smoothing-idea]] |
 | 6 | 一个 Weil 泛函的正性给出零点自由区 | 按角色 | [[weil-positivity-criterion]] |
 | 7 | 含 GGP 周期的行列式，交错权 | 部分 | [[periods-ggp]] |
 | 8 | 定号酉群之间的迭代 theta 提升，链长约 \(\sqrt X\) | 有 | [[iterated-lifts-multiplicity-idea]] |
@@ -37,11 +37,11 @@
 
 ## 直观理解
 
-公告最有用的读法是当作一张想法的地图，同时记住作者自己的警告：AI 擅长而他不熟悉的部分，他是在转述总结。按对照的结果，二十条分成三类。第一类在代码中有明确的对应：平滑和 \(G\)、链长、斜率不等式、Ш 窗口界、宿主域，它们构成了论证的骨架。第二类只有部分对应或按角色对应：正性与零点自由区（最终证明里换成了带窗口的 Landau 判据）、GGP 周期、seesaw、相对迹公式。第三类在已读的代码中找不到：Stepanov 行列式本身、\(W(1_S)\ge0\)、六重覆盖上的自守性、\(\tfrac23\) 的记账与向函数域的转移。第三类大多是发现过程中的早期表述，作者自己也预计论证会被大大简化。
+公告最有用的读法是当作一张想法的地图，同时记住作者自己的警告：AI 擅长而他不熟悉的部分，他是在转述总结。按对照的结果，二十条分成三类。第一类在代码中有明确的对应：平滑和 \(G\)、链长、斜率不等式、\(\text{Ш}\) 窗口界、宿主域，它们构成了论证的骨架。第二类只有部分对应或按角色对应：正性与零点自由区（最终证明里换成了带窗口的 Landau 判据）、GGP 周期、seesaw、相对迹公式。第三类在已读的代码中找不到：Stepanov 行列式本身、\(W(1_S)\ge0\)、六重覆盖上的自守性、\(\tfrac23\) 的记账与向函数域的转移。第三类大多是发现过程中的早期表述，作者自己也预计论证会被大大简化。
 
 ## 例子
 
-**数一数对应.** 按上表的代码列：“有”是第 2、8、9、10、11、13、15、17、18、19、20 条，共 11 条；“部分”是第 3、5、7、12、16 条，共 5 条；“按角色”是第 6、14 条，共 2 条；“未找到”是第 1、4 条，共 2 条。合计 \(11+5+2+2=20\)。ζ 情形导读的逐条对照与此大体一致，并补充两点：第 4、6 条与第 3 条的大部分在 Lean 中找不到，只能按公告的描述对上；第 2 条给出的可除指数在最简单的例子上核不出来 {{status:unverified}}。
+**数一数对应.** 按上表的代码列：“有”是第 2、8、9、10、11、13、15、17、18、19、20 条，共 11 条；“部分”是第 3、5、7、12、16 条，共 5 条；“按角色”是第 6、14 条，共 2 条；“未找到”是第 1、4 条，共 2 条。合计 \(11+5+2+2=20\)。\(\zeta\) 情形导读的逐条对照与此大体一致，并补充两点：第 4、6 条与第 3 条的大部分在 Lean 中找不到，只能按公告的描述对上；第 2 条给出的可除指数在最简单的例子上核不出来 {{status:unverified}}。
 
 **一条可以直接核对的.** 第 5 条写出的函数 \(\sum_{n\le X}\Lambda(n)(X/n-1)_+-X\log X+(1+\gamma)X\) 逐项就是开发中的 \(G\)；在 \(X=10\) 处它约为 \(1.861\)，与显式公式的常数项 \(\log2\pi\approx1.838\) 只差 \(0.023\)（计算见[[lambda-smoothing-idea]]）。
 
@@ -59,6 +59,6 @@
 
 - 公告（alpoge-remark）第 1–4 页，脚注 1–7。
 - 代码地图导读（paper-jaswal-zenodo）§7 Table 3（二十条与链的逐条对照，“In part”“By role”“Not found”的含义）。
-- ζ 情形导读（paper-rubinstein-zeta）§I.9（与公告的对照）。
+\(- \zeta\) 情形导读（paper-rubinstein-zeta）§I.9（与公告的对照）。
 - 主线论文（paper-adriazola-route）§1（公告的内容与想法的归属）。
 - 归档：`src/Formalism/StatementOC.lean`（`Formalism.Gz`）、`src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean`（`RankVal`）、`src/Formalism/HarderNarasimhan/Statement.lean`（`SlopeIneq`），本站读过。

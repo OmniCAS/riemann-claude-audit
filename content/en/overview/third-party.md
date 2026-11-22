@@ -4,10 +4,10 @@ The table is taken from the MIT verification record (its state at 04:35 UTC on 2
 |---|---|
 | Build all 175,187 modules with `lean` | Passed, 0 errors |
 | `#print axioms` for the five theorems | Passed: `[propext, Classical.choice, Quot.sound]` |
-| Mathlib `.olean` files against the official cache | 8,322 + 378 files byte-identical |
+| Mathlib `.olean` files against the official cache | \(8,322 + 378\) files byte-identical |
 | Offline sandbox `lake build Main` | Passed; export of 61,570,595,788 bytes, identical to the published export |
-| Sandbox `.olean` files against the manifest | 175,186 / 175,187 identical (`LocModel.olean` is non-deterministic: a 38-byte difference in bound variable names; the export is unaffected) |
-| `leanchecker` per-module kernel replay | 175,187 / 175,187 passed |
+| Sandbox `.olean` files against the manifest | \(175,186 / 175,187\) identical (`LocModel.olean` is non-deterministic: a 38-byte difference in bound variable names; the export is unaffected) |
+| `leanchecker` per-module kernel replay | \(175,187 / 175,187\) passed |
 | nanoda (full export) | Accepted, 80 threads, 27 min 42 s |
 | lean4lean (per module) | 175,187 passed (5 modules after raising the fuel limit) |
 | con-leche `--verified` (full export) | Accepted, 1,468,418 declarations |

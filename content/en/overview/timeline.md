@@ -10,7 +10,7 @@ Events in order of time (UTC): the announcement and the source, the build and th
 | 11-20 13:58 | The main discussion thread opens on the Lean Zulip; builds start on two machines | — |
 | 11-20 15:01–15:06 | The challenge importing only Mathlib is written; the first mirror with a comparator configuration is set up | — |
 | 11-20 16:43 | MIT finishes building all 175,187 modules (eight 192-core machines, about an hour) | {{status:third-party}} |
-| 11-20 about 18:17 | `leanchecker` per-module kernel replay passes 175,187 / 175,187 | {{status:third-party}} |
+| 11-20 about 18:17 | `leanchecker` per-module kernel replay passes \(175,187 / 175,187\) | {{status:third-party}} |
 | 11-20 about 18:18 | A separate 940-page attempt at GRH by a different route is published | — |
 | 11-20 18:41 / 19:03 | The official default and paranoid kernels start on the full export (single-threaded); the kernel phase of `lake comparator` starts | {{status:third-party}} |
 | 11-20 19:05 | nanoda accepts the full export; the statement comparison and axiom check of `lake comparator --paranoid` pass | {{status:third-party}} |
@@ -22,10 +22,10 @@ Events in order of time (UTC): the announcement and the source, the build and th
 | 11-21 12:46 | A machine proof that the development's primitive-character statement is equivalent to an independently written GRH statement | {{status:third-party}} |
 | 11-21 13:55 | The community blog publishes the joint statement | {{status:third-party}} |
 | 11-21 18:07 / 19:32 | MIT finishes `lake build Main` in a sandbox; the sandbox export is byte-identical to the published one | {{status:third-party}} |
-| 11-21 20:03 / 20:28 | A 164-page guide for ζ alone and a 73-page attribution note are published | {{status:paper}} |
+| 11-21 20:03 / 20:28 | A 164-page guide for \(\zeta\) alone and a 73-page attribution note are published | {{status:paper}} |
 | 11-21 21:14 | Last commit of the main-line paper (a 67-page end-to-end reconstruction) | {{status:paper}} |
 | 11-21 23:02 | MIT: con-ron `--compare` passes | {{status:third-party}} |
-| 11-22 02:29–04:16 | MIT: combined with an independent formalisation of Robin's criterion, giving Robin's and Lagarias's inequalities without ζ | {{status:third-party}} |
+| 11-22 02:29–04:16 | MIT: combined with an independent formalisation of Robin's criterion, giving Robin's and Lagarias's inequalities without \(\zeta\) | {{status:third-party}} |
 | 11-22 13:22 | con-leche `--compare` with independently written RH and GRH statements as the challenge passes (a single report) | {{status:third-party}} |
 | 11-22 14:09 | The community repository moves to Lean and Mathlib v4.36.0 and deletes 15,068 unreachable files; the statement files are unchanged | {{status:third-party}} |
 | 11-22 | We download and check the hashes, review the source statically and check the endgame with comparator | {{status:certified}} |
@@ -48,7 +48,7 @@ On 11-21 the community blog published a joint statement expressing “full confi
 
 ## Reconstructions and guides
 
-From the evening of 11-20 to 11-22 more than ten guides, reconstructions and blueprints appeared: an 11-page architecture guide and a popular book in Chinese and English (11-20), a 54-page reader's guide giving code locations at every step and a 137-page exposition (11-21 to 22), a 164-page guide for ζ alone and a 73-page attribution note (evening of 11-21), and the site's main-line paper, a 67-page end-to-end reconstruction last committed at 21:14 on 11-21 {{status:paper}}. All were written with heavy AI involvement and none has been reviewed externally; there is as yet no human-reviewed complete natural-language proof {{status:unverified}}. The separate 940-page attempt at GRH published the same day follows an entirely different route and is not a guide to this development {{status:unverified}}. The texts and the parts they cover are listed under [papers](#/papers).
+From the evening of 11-20 to 11-22 more than ten guides, reconstructions and blueprints appeared: an 11-page architecture guide and a popular book in Chinese and English (11-20), a 54-page reader's guide giving code locations at every step and a 137-page exposition (11-21 to 22), a 164-page guide for \(\zeta\) alone and a 73-page attribution note (evening of 11-21), and the site's main-line paper, a 67-page end-to-end reconstruction last committed at 21:14 on 11-21 {{status:paper}}. All were written with heavy AI involvement and none has been reviewed externally; there is as yet no human-reviewed complete natural-language proof {{status:unverified}}. The separate 940-page attempt at GRH published the same day follows an entirely different route and is not a guide to this development {{status:unverified}}. The texts and the parts they cover are listed under [papers](#/papers).
 
 ## The MIT verification record (as of 2026-11-22 16:20 UTC)
 
@@ -58,13 +58,13 @@ The archive hash the record checks agrees with the one we downloaded {{status:co
 |---|---|
 | Build of all 175,187 modules with `lean` | passed, 0 errors |
 | `#print axioms` for the five theorems | passed: `[propext, Classical.choice, Quot.sound]` |
-| `leanchecker` per-module kernel replay | 175,187 / 175,187 passed |
+| `leanchecker` per-module kernel replay | \(175,187 / 175,187\) passed |
 | nanoda (full export) | accepted |
 | lean4lean (per module) | passed |
 | con-leche (full export) and con-leche `--compare` | accepted; all five theorems justified by the solution |
 | con-ron `--compare` | accepted (11-21 23:02) |
 | Offline sandbox `lake build Main` | passed; the export is byte-identical to the published one |
-| Combination with the formalisation of Robin's criterion | Robin's and Lagarias's inequalities without ζ |
+| Combination with the formalisation of Robin's criterion | Robin's and Lagarias's inequalities without \(\zeta\) |
 | Official default and paranoid Lean kernels (full export) | **running, no result yet** |
 | Full `lake comparator` (v4.36.0) run | **running**: statement comparison and axiom check passed, kernel phase not finished |
 
@@ -80,7 +80,7 @@ The final results of the official Lean kernel on the full export and of the full
 
 ## Sources
 
-- Announcement: Levent Alpöge, *remark.pdf*, PDF CreationDate 2026-11-20 12:52:48 UTC, <https://alpo.ge/remark.pdf> (footnote 2 on page 2: the text of about 250,000 pages; pages 3–4: the 20-step timeline).
+- Announcement: Levent Alpöge, *`remark.pdf`*, PDF CreationDate 2026-11-20 12:52:48 UTC, <https://alpo.ge/remark.pdf> (footnote 2 on page 2: the text of about 250,000 pages; pages 3–4: the 20-step timeline).
 - Archive: Lean 4 source `lean.tar.gz`, <https://alpo.ge/lean.tar.gz.part01> … `part14`, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`.
 - Lean Zulip main thread “Discussion: Alpöge Proves the Riemann Hypothesis”: opening post (Jack McCarthy, 11-20 13:58, <https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642224678>); how to write the challenge (Floris van Doorn, 11-20 15:01, <https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642244078>); first full build (Andrew Sutherland, 11-20 16:55, <https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642277830>); nanoda accepts (11-20 19:09, <https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642313194>); summary of independent checkers (Szymon Teżewski, 11-20 22:06, <https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642355040>); status of the four questions (Kevin Buzzard, 11-20 23:25, <https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642370013>); on to understanding and clean-up (Kim Morrison, 11-21 01:07, <https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642386327>); move to the community repository (11-21 03:24, <https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642409652>); byte-identical export (Ishaan Dixit, 11-21 07:58, <https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642441508>); release of the guide and the note (Michael Rubinstein 11-21 20:03, Robin Zhang 11-21 20:28); “mostly cultural” (Andrew Sutherland, 11-22 16:50, <https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642680277>).
 - The four methodological questions: Kevin Buzzard, “…and the proof is checked in Lean”, 2026-11-12, <https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/>.

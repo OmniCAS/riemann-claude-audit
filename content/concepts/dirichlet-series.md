@@ -76,7 +76,7 @@ Dirichlet 级数之于乘法，就像幂级数之于加法：幂级数的乘积�
 
 ## 出处
 
-- Davenport 2000（*Multiplicative Number Theory*）：特征的 L 级数与收敛性。
+- Davenport 2000（*Multiplicative Number Theory*）：特征的 \(L\) 级数与收敛性。
 - Montgomery–Vaughan 2007（*Multiplicative Number Theory I*）：Dirichlet 级数的收敛横坐标、唯一性与卷积。
 - Mathlib（本站固定版本：提交 `0df444a360eaa60ab8c11dca51a86af692955474`）：`Mathlib/NumberTheory/LSeries/Basic.lean`（`LSeries.term`、`LSeries`、`LSeriesSummable`、`LSeries.eq_zero_of_not_LSeriesSummable`）；`Mathlib/NumberTheory/LSeries/Convergence.lean`（`LSeries.abscissaOfAbsConv`）；`Mathlib/NumberTheory/LSeries/Convolution.lean`（`LSeries.convolution`、`LSeries_convolution`）；`Mathlib/NumberTheory/LSeries/Dirichlet.lean`（`ArithmeticFunction.LSeries_zeta_eq_riemannZeta`、`ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div`、`ArithmeticFunction.LSeries_zeta_mul_Lseries_moebius`）。
 - 主线论文（paper-adriazola-route）§2.1（斜坡的 Mellin 积分与 (2.3)–(2.4)）。

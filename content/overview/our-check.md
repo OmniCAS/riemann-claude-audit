@@ -25,7 +25,7 @@
   1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0
 ```
 
-结论分别是 Mathlib 的 `RiemannHypothesis`、ζ 非平凡零点的展开写法、全体 Dirichlet 特征的临界线、本原特征的临界线。第五个最终陈述就是这个假设本身 {{status:code-review}}。`Challenge/Endgame.lean` 只导入 Mathlib，写出陈述；`Solution/Endgame.lean` 只用 Mathlib 证明，证明改写自开发中的 `RhOfRight.lean`、`CritLine.lean` 与 `ClaimStrip.lean`（后者本身只导入 Mathlib）。comparator 检查 Solution 的陈述与 Challenge 完全一致、内核接受证明、只用三条标准公理 {{status:certified}}。
+结论分别是 Mathlib 的 `RiemannHypothesis`、\(\zeta\) 非平凡零点的展开写法、全体 Dirichlet 特征的临界线、本原特征的临界线。第五个最终陈述就是这个假设本身 {{status:code-review}}。`Challenge/Endgame.lean` 只导入 Mathlib，写出陈述；`Solution/Endgame.lean` 只用 Mathlib 证明，证明改写自开发中的 `RhOfRight.lean`、`CritLine.lean` 与 `ClaimStrip.lean`（后者本身只导入 Mathlib）。comparator 检查 Solution 的陈述与 Challenge 完全一致、内核接受证明、只用三条标准公理 {{status:certified}}。
 
 **这只认证了从唯一的深部陈述到最终陈述的归约。** 它不检查深部陈述本身；无论深部陈述真假，这项检查都同样成立。深部陈述仍然只有第三方核验，本站没有复现 {{status:third-party}}。数学上的推导见[末端推导](#/endgame)。
 

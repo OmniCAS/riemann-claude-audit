@@ -4,13 +4,13 @@
 
 | 部 | 步骤 | 核对到哪里 | 本站标签 |
 |---|---|---|---|
-| 一 | 末端推导 (ZF∗) ⇒ (S1)–(S4) | 本站 comparator 认证 | {{status:certified}} |
-| 一 | 带窗口的 Landau 判据 | 主线论文 §2 在文中完整证明；ζ 情形导读另有完整证明；开发中的陈述本站读过 | {{status:paper}} |
+| 一 | 末端推导 \((\mathrm{ZF}\ast) \Rightarrow\) (S1)–(S4) | 本站 comparator 认证 | {{status:certified}} |
+| 一 | 带窗口的 Landau 判据 | 主线论文 §2 在文中完整证明；\(\zeta\) 情形导读另有完整证明；开发中的陈述本站读过 | {{status:paper}} |
 | 二 | Stepanov 模型、整数格上的斜率不等式、Hilbert 行列式 | 主线论文 §3 完整证明，内容经典；数域上的 Bost 斜率不等式手稿没有写出证明 | {{status:paper}} |
 | 三 | 链的簿记 (Result 2)、惰性素数恒等式 (Result 3) | 文中证明；三种误差形状是手稿对归档误差项的读法 | {{status:paper}} |
-| 四 | 惰性素数处的增益、损失 `LPprime` | 从 Lean 文本重构，没有剩下的包；ζ 情形导读在一条取自 Lean 的整性假设下写出可除性 | {{status:unverified}} |
+| 四 | 惰性素数处的增益、损失 `LPprime` | 从 Lean 文本重构，没有剩下的包；\(\zeta\) 情形导读在一条取自 Lean 的整性假设下写出可除性 | {{status:unverified}} |
 | 五 | 高度与 CM 周期、有效 Hilbert–Samuel、框架定理 | 已重构；好素数处的精确恒等式、塔与余体积、离散序列计数只重构到包 PC-1、PC-2、PC-5 之上 | {{status:unverified}} |
-| 六 | Ш 窗口界的自守性部分、挠界与 Wach 实现、定理 B 与 C | 已重构；定理 B 与 C 只到包 PC-3 之上 | {{status:unverified}} |
+| 六 | \(\text{Ш}\) 窗口界的自守性部分、挠界与 Wach 实现、定理 \(B\) 与 C | 已重构；定理 \(B\) 与 \(C\) 只到包 PC-3 之上 | {{status:unverified}} |
 | 七 | seesaw 恒等式、theta 级数的整性、记录 | 只重构到包 PC-4、PC-7、PC-6 之上 | {{status:unverified}} |
 | 八 | 辅助素数与宿主域 (Result 5、R5) | 由经典输入 (C1)–(C8) 在文中证明；(C7) 引自归档；组合条件 `BadOK` 只读过 | 推导 {{status:paper}}，结论依赖 (C7) |
 | 九 | 从超出量到点上的界 (Result 4) 与组装 | 文中证明 | {{status:paper}} |
@@ -37,7 +37,7 @@
 
 - 推导本身：文字重构 {{status:paper}}；
 - (C1)–(C6)、(C8)：经典，但手稿引用的形式还需与原文对照；
-- (C7)：未追踪（[[dev-pnt-relative-error]]）{{status:unverified}}；
+\(- (C7)\)：未追踪（[[dev-pnt-relative-error]]）{{status:unverified}}；
 - 所以 Result 5 作为数学结论，在 (C7) 被核对之前是未追踪。
 
 表中写成“推导 文字重构，结论依赖 (C7)”，就是把这两件事分开说。
@@ -55,7 +55,7 @@
 ## 出处
 
 - 主线论文（paper-adriazola-route）§10（各结果的状态，(C7) 的说明）、§11 Table 1（重构边界）、§1.3（内部包）、§8（Result 5 与 (C1)–(C8)）。
-- ζ 情形导读（paper-rubinstein-zeta）Part II §1（窗口判据）、§III.1–III.2（辅助素数的估计）、§III.5（惰性素数处的可除性，条件于取自 Lean 的整性假设）。
+\(- \zeta\) 情形导读（paper-rubinstein-zeta）Part II §1（窗口判据）、§III.1–III.2（辅助素数的估计）、§III.5（惰性素数处的可除性，条件于取自 Lean 的整性假设）。
 - 文献陈述的审读：repo-community-issue39。
 - 形式核验的现状：MIT 的核验记录（verify-mit-sutherland），2026-11-22 16:20 UTC；联合声明：社区博客（blog-lean-joint-statement）。
 - 本站：`lean/comparator/endgame.json`（末端推导的认证）；导读“核验现状”。

@@ -28,6 +28,7 @@ import {
   writtenCount,
 } from "./data.js";
 import { escapeHTML, renderMarkdown, renderMathText, setStatusRenderer } from "./markdown.js";
+import { plainMath } from "./plain-math.js";
 import {
   bookAlias, bookFrame, chapterSectionsHTML, chapters as bookChapters, crumbsHTML, introPage, manuscriptChapter, manuscriptLabel,
   pageHeading, pageLink, pageOfChapter, pageOfConcept, pageOfGuide, pageOfPart, pagerHTML, parts as bookParts, partCounts,
@@ -109,8 +110,8 @@ function siteNav() {
 
 /** The text of the page frame outside #app (brand, search box, buttons) in the current language. */
 function localizeChrome() {
-  document.querySelector(".brand-text strong").textContent = tr("黎曼猜想的一份 Lean 开发", "A Lean development of the Riemann Hypothesis");
-  document.querySelector(".brand-text small").textContent = tr("概念 · 证明结构 · 核验", "concepts · proof structure · verification");
+  document.querySelector(".brand-text strong").textContent = tr("黎曼猜想：一份声称的 Lean 证明", "The Riemann Hypothesis: a claimed Lean proof");
+  document.querySelector(".brand-text small").textContent = tr("导读 · 核验 · 计算", "a guide · verification · computations");
   searchInput.placeholder = tr("搜索概念、条目、正文…", "Search concepts, items, text…");
   themeButton.title = tr("切换明暗主题", "Light / dark theme");
   const langButton = document.querySelector("#lang");
@@ -192,7 +193,7 @@ const OVERVIEW_DOCS = {
 };
 
 const app = document.querySelector("#app");
-const siteName = () => tr("黎曼猜想的一份 Lean 开发", "A Lean development of the Riemann Hypothesis");
+const siteName = () => tr("黎曼猜想：一份声称的 Lean 证明", "The Riemann Hypothesis: a claimed Lean proof");
 // The default focus of the dependency graph.
 const MAIN_CONCEPT = byId.has("deep-statement-every-character") ? "deep-statement-every-character" : concepts[0]?.id;
 
@@ -238,17 +239,17 @@ function stubBadge(concept) {
 function layerPartBadges(concept) {
   const part = pageOfConcept(concept.id)?.chapter.part;
   const layer = layerById.get(concept.layer);
-  if (part && (layer?.title === part.title || concept.layer === part.id)) return `<a class="badge layer" style="--c:${layerColor(concept.layer)}" href="#/book/${part.id}" title="${escapeHTML(tr("层级与所属的部", "Layer and part"))}">${escapeHTML(part.title)}</a>`;
-  return layerBadge(concept.layer) + (part ? `<a class="badge part-badge" href="#/book/${part.id}">${escapeHTML(part.title)}</a>` : "");
+  if (part && (layer?.title === part.title || concept.layer === part.id)) return `<a class="badge layer" style="--c:${layerColor(concept.layer)}" href="#/book/${part.id}" title="${escapeHTML(tr("层级与所属的部", "Layer and part"))}">${renderMathText(part.title)}</a>`;
+  return layerBadge(concept.layer) + (part ? `<a class="badge part-badge" href="#/book/${part.id}">${renderMathText(part.title)}</a>` : "");
 }
 function conceptLink(concept) {
-  return `<a class="concept-link${concept.written ? "" : " stub"}" href="#/c/${concept.id}" title="${escapeHTML(concept.summary)}" style="--c:${layerColor(concept.layer)}">${escapeHTML(concept.title)}</a>`;
+  return `<a class="concept-link${concept.written ? "" : " stub"}" href="#/c/${concept.id}" title="${escapeHTML(plainMath(concept.summary))}" style="--c:${layerColor(concept.layer)}">${renderMathText(concept.title)}</a>`;
 }
 function conceptCard(concept) {
   return `
     <a class="card concept-card${concept.written ? "" : " stub"}" href="#/c/${concept.id}" style="--c:${layerColor(concept.layer)}">
-      <div class="card-head"><strong>${escapeHTML(concept.title)}</strong></div>
-      <div class="card-en">${escapeHTML(concept.alt)}</div>
+      <div class="card-head"><strong>${renderMathText(concept.title)}</strong></div>
+      <div class="card-en">${renderMathText(concept.alt)}</div>
       <p>${summaryHTML(concept)}</p>
       <div class="badges">${kindBadge(concept.kind)}${statusBadge(concept)}${stubBadge(concept)}<span class="badge muted">${tr(`依赖 ${concept.deps.length} · 被引用 ${concept.dependents.length}`, `Uses ${concept.deps.length} · used by ${concept.dependents.length}`)}</span></div>
     </a>`;
@@ -417,7 +418,7 @@ function showOnPage(paper, page) {
   box.innerHTML = `
     <h4>${tr(`第 ${page} 页上`, `On page ${page}`)}</h4>
     ${starting.length ? `<ul class="on-page-sections">${starting.map(row => `<li><strong>${escapeHTML(indexKeyLabel(row.key))}</strong> ${escapeHTML(row.title ?? "")}${row.lean.length ? `<div class="index-lean">${row.lean.map(name => `<code>${escapeHTML(name)}</code>`).join(" ")}</div>` : ""}</li>`).join("")}</ul>` : ""}
-    ${cited.length ? `<ul>${cited.map(({ concept }) => `<li><a href="#/c/${concept.id}" class="concept-link" style="--c:${layerColor(concept.layer)}">${escapeHTML(concept.title)}</a></li>`).join("")}</ul>`
+    ${cited.length ? `<ul>${cited.map(({ concept }) => `<li><a href="#/c/${concept.id}" class="concept-link" style="--c:${layerColor(concept.layer)}">${renderMathText(concept.title)}</a></li>`).join("")}</ul>`
       : `<p class="muted-text">${tr("这一页没有登记的概念。", "Nothing registered on this page.")}</p>`}`;
 }
 
@@ -484,7 +485,7 @@ function viewHome() {
     const concept = byId.get(target.id);
     return `
         <a class="key-row" href="#/c/${target.id}" style="--c:${layerColor(concept.layer)}">
-          <span class="key-title">${escapeHTML(target.title)}</span>
+          <span class="key-title">${renderMathText(target.title)}</span>
           <span class="key-badges">${statusBadge(concept)}${stubBadge(concept)}</span>
           <span class="key-sum">${summaryHTML(concept)}</span>
           <span class="key-meta">${layerLabel(concept.layer)} · ${tr(`前置 ${ancestors(target.id).size}`, `${ancestors(target.id).size} prerequisites`)}</span>
@@ -496,7 +497,7 @@ function viewHome() {
     const part = bookParts.find(entry => entry.id === step.part);
     return `
       <li class="mainline-step" style="--c:${partColor(step.part)}">
-        <div class="mainline-head"><span class="mainline-num">${index + 1}</span>${page ? `<a href="${page.href}">${escapeHTML(part?.title ?? step.part)}</a>` : escapeHTML(step.part)} ${statusBadgeById(step.status)}</div>
+        <div class="mainline-head"><span class="mainline-num">${index + 1}</span>${page ? `<a href="${page.href}">${renderMathText(part?.title ?? step.part)}</a>` : escapeHTML(step.part)} ${statusBadgeById(step.status)}</div>
         <div class="mainline-text">${inlineMath(text(step))}</div>
       </li>`;
   }).join("");
@@ -509,7 +510,7 @@ function viewHome() {
       .map(([status, n]) => `<span class="part-status" title="${escapeHTML(statuses[status] ?? status)}"><i class="dot status-${status}"></i>${n}</span>`).join("");
     return `
       <a class="part-card" href="${page?.href ?? "#/book"}" style="--c:${partColor(part.id)}" data-part="${part.id}">
-        <strong>${escapeHTML(part.title)}</strong>
+        <strong>${renderMathText(part.title)}</strong>
         <p>${inlineMath(text(home.parts?.[part.id]))}</p>
         <span class="part-meta"><span class="part-count">${tr(`${written} / ${total} 个概念已写`, `${written} of ${total} concepts written`)}</span><span class="part-split">${tr(`背景 ${background} · 主线 ${development}`, `background ${background} · development ${development}`)}</span>${dots}</span>
       </a>`;
@@ -523,12 +524,12 @@ function viewHome() {
       <section class="module" id="m-${part.id}" style="--c:${partColor(part.id)}">
         <header class="module-head">
           <div>
-            <h2>${escapeHTML(part.title)} <small>${tr(`${written} / ${total} 已写`, `${written} of ${total} written`)}</small></h2>
+            <h2>${renderMathText(part.title)} <small>${tr(`${written} / ${total} 已写`, `${written} of ${total} written`)}</small></h2>
           </div>
           <a class="module-link" href="${pageOfPart(part.id)?.href ?? "#/book"}">${tr("读这一部", "Read this part")}</a>
         </header>
         ${chapterList.map(chapter => `
-          <div class="module-chapter"><a href="${chapter.href}"><span class="book-num">${chapter.label}</span>${escapeHTML(chapter.title)}</a>${chapter.sections.length ? ` <small>${chapter.written}/${chapter.sections.length}</small>` : ""}</div>
+          <div class="module-chapter"><a href="${chapter.href}"><span class="book-num">${chapter.label}</span>${renderMathText(chapter.title)}</a>${chapter.sections.length ? ` <small>${chapter.written}/${chapter.sections.length}</small>` : ""}</div>
           <div class="module-rows">
             ${chapter.sections.map(id => byId.get(id)).filter(Boolean).map(item => `
             <a class="row${item.written ? "" : " stub"}" href="#/c/${item.id}">
@@ -550,7 +551,7 @@ function viewHome() {
           <button data-scroll="top">${tr("问题与核验状态", "The problem and its status")}</button>
           <button data-scroll="mainline">${tr("论证主线", "The main line")}</button>
           <button data-scroll="flow">${tr("模块脉络", "The parts")}</button>
-          ${bookParts.map(part => `<button data-scroll="m-${part.id}" style="--c:${partColor(part.id)}"><i></i>${escapeHTML(part.title)} <small>${partCounts(part).total}</small></button>`).join("")}
+          ${bookParts.map(part => `<button data-scroll="m-${part.id}" style="--c:${partColor(part.id)}"><i></i>${renderMathText(part.title)} <small>${partCounts(part).total}</small></button>`).join("")}
         </nav>
         <div class="legend-box"><a class="legend-title" href="#/statuses">${tr("状态标签", "Status labels")}</a>${legend}</div>
       </aside>
@@ -705,7 +706,7 @@ function viewBookIntro() {
           <h4>${tr("各部", "The parts")}</h4>
           <ul class="book-links">${bookParts.map(part => {
             const page = pageOfPart(part.id), { written, total } = partCounts(part);
-            return page ? `<li><a href="${page.href}">${escapeHTML(part.title)}</a> <small class="toc-count">${written}/${total}</small></li>` : "";
+            return page ? `<li><a href="${page.href}">${renderMathText(part.title)}</a> <small class="toc-count">${written}/${total}</small></li>` : "";
           }).join("")}</ul>
         </section>
       </aside>`;
@@ -793,7 +794,7 @@ function viewBookChapter(id) {
   const aside = `
       <aside class="aside book-right">
         <section class="panel">
-          <h4>${escapeHTML(chapter.part.title)}</h4>
+          <h4>${renderMathText(chapter.part.title)}</h4>
           <ul class="book-links">${siblings.map((other) => `<li${other === chapter ? ' class="current"' : ""}>${pageLink(pageOfChapter(other.id))} ${other.sections.length ? `<small class="toc-count">${other.written}/${other.sections.length}</small>` : ""}</li>`).join("")}</ul>
         </section>
         ${home.parts?.[chapter.part.id] ? `<section class="panel"><h4>${tr("这一部讲什么", "What this part covers")}</h4><p>${inlineMath(text(home.parts[chapter.part.id]))}</p><p class="muted-text">${pageLink(pageOfPart(chapter.part.id))}</p></section>` : ""}
@@ -827,9 +828,9 @@ function viewPath() {
           <ol class="path-steps" start="${group.steps[0].index + 1}">
             ${group.steps.map(step => `
             <li class="${step.concept.written ? "" : "stub"}">
-              <div class="path-head">${statusDot(step.concept)}<a href="#/c/${step.id}">${escapeHTML(step.concept.title)}</a>${statusBadge(step.concept)}${stubBadge(step.concept)}</div>
+              <div class="path-head">${statusDot(step.concept)}<a href="#/c/${step.id}">${renderMathText(step.concept.title)}</a>${statusBadge(step.concept)}${stubBadge(step.concept)}</div>
               <div class="path-why">${renderMathText(text(step.why))}</div>
-              <div class="path-where">${step.page ? `${escapeHTML(step.page.chapter.label)} ${escapeHTML(step.page.chapter.title)} · ${escapeHTML(step.page.number)}` : ""}</div>
+              <div class="path-where">${step.page ? `${escapeHTML(step.page.chapter.label)} ${renderMathText(step.page.chapter.title)} · ${escapeHTML(step.page.number)}` : ""}</div>
             </li>`).join("")}
           </ol>
         </section>`).join("")}
@@ -875,7 +876,7 @@ function viewResults(params) {
             <tbody>
               ${group.items.map((concept) => `
                 <tr>
-                  <td class="col-title"><a href="#/c/${concept.id}">${escapeHTML(concept.title)}</a>${stubBadge(concept)}<div class="card-en">${escapeHTML(concept.alt)}</div></td>
+                  <td class="col-title"><a href="#/c/${concept.id}">${renderMathText(concept.title)}</a>${stubBadge(concept)}<div class="card-en">${renderMathText(concept.alt)}</div></td>
                   <td><span class="layer-dot" style="--c:${layerColor(concept.layer)}">${layerLabel(concept.layer)}</span></td>
                   <td>${escapeHTML(kinds[concept.kind] ?? concept.kind)}</td>
                   <td>${summaryHTML(concept)}</td>
@@ -991,7 +992,7 @@ function outlineHTML(concept) {
       ${concept.plan ? `<p class="stub-plan"><span class="stub-plan-label">${tr("计划", "Plan")}</span>${renderMathText(concept.plan)}</p>` : ""}
     </div>
     ${sections.map((section, index) => `
-      <h2 id="sec-${index + 1}">${escapeHTML(section.title)}</h2>
+      <h2 id="sec-${index + 1}">${renderMathText(section.title)}</h2>
       ${section.sources
         ? `<ul class="sources">${sourceItems(concept).map(item => `<li>${item}</li>`).join("")}</ul>${code}`
         : `${index === 0 ? `<p class="lead-inline">${summaryHTML(concept)} ${statusBadge(concept)}</p>` : ""}${placeholder}${section.hint ? `<p class="stub-hint">${escapeHTML(section.hint)}</p>` : ""}`}`).join("")}`;
@@ -1024,8 +1025,8 @@ function viewConcept(id, params = new URLSearchParams()) {
       <article class="article${written ? "" : " outline-page"}">
         ${page ? crumbsHTML(page) : `<div class="crumbs"><a href="#/">${tr("总览", "Home")}</a></div>`}
         <header class="concept-head" style="--c:${layerColor(concept.layer)}">
-          <h1>${page ? pageHeading(page) : escapeHTML(concept.title)}</h1>
-          <div class="concept-en">${escapeHTML(concept.alt)} <code>${concept.id}</code></div>
+          <h1>${page ? pageHeading(page) : renderMathText(concept.title)}</h1>
+          <div class="concept-en">${renderMathText(concept.alt)} <code>${concept.id}</code></div>
           <div class="badges">${layerPartBadges(concept)}${kindBadge(concept.kind)}${statusBadge(concept)}${stubBadge(concept)}<a class="badge link-badge" href="#/graph?focus=${id}">${tr("依赖图 →", "Dependency graph →")}</a></div>
           <p class="lead">${summaryHTML(concept)}</p>
           ${spineLine(concept.spine)}
@@ -1086,12 +1087,12 @@ function openPeek(id, aside) {
   aside.innerHTML = `
     <section class="panel peek">
       <div class="reader-concept-bar">
-        <button type="button" class="button-link" data-peek-back>${previous ? `← ${escapeHTML(previous.title)}` : tr("← 返回", "← Back")}</button>
+        <button type="button" class="button-link" data-peek-back>${previous ? `← ${renderMathText(previous.title)}` : tr("← 返回", "← Back")}</button>
         <a class="button-link" href="#/c/${concept.id}">${tr("完整页面 →", "Full page →")}</a>
       </div>
       <header class="concept-head" style="--c:${layerColor(concept.layer)}">
-        <h2 class="reader-concept-title">${escapeHTML(concept.title)}</h2>
-        <div class="concept-en">${escapeHTML(concept.alt)} <code>${concept.id}</code></div>
+        <h2 class="reader-concept-title">${renderMathText(concept.title)}</h2>
+        <div class="concept-en">${renderMathText(concept.alt)} <code>${concept.id}</code></div>
         <div class="badges">${kindBadge(concept.kind)}${statusBadge(concept)}${stubBadge(concept)}</div>
         <p class="lead">${summaryHTML(concept)}</p>
       </header>
@@ -1413,7 +1414,7 @@ function viewPaper(id, params) {
       <h4>${tr("引用本文的概念", "Concepts citing this document")} <small>${cited.length}</small></h4>
       ${cited.length ? `<ul class="cite-list">${cited.map(({ concept, refs }) => `
             <li>
-              <a href="#/c/${concept.id}${paper.file ? `?paper=${paper.id}${refs[0].page ? `&p=${refs[0].page}` : ""}` : ""}" style="--c:${layerColor(concept.layer)}" class="cite-concept">${escapeHTML(concept.title)}</a>
+              <a href="#/c/${concept.id}${paper.file ? `?paper=${paper.id}${refs[0].page ? `&p=${refs[0].page}` : ""}` : ""}" style="--c:${layerColor(concept.layer)}" class="cite-concept">${renderMathText(concept.title)}</a>
               <div class="cite-refs">${refs.map((ref) => (paper.file ? refChip(paper, ref) : `<a class="ref-chip static" href="#/paper/${paper.id}${ref.key ? `?at=${encodeURIComponent(ref.key)}` : ""}">${escapeHTML(refLabel(ref.label ?? ref.text))}</a>`)).join("")}</div>
             </li>`).join("")}</ul>`
         : `<p class="muted-text">${tr("暂无概念引用。", "No concept cites it yet.")}</p>`}
@@ -1444,12 +1445,12 @@ function readerConceptHTML(concept, paper, previous) {
   const full = `#/c/${concept.id}${paper.file ? `?paper=${paper.id}${first?.page ? `&p=${first.page}` : ""}` : ""}`;
   return `
     <div class="reader-concept-bar">
-      <button type="button" class="button-link" data-reader-back>${previous ? `← ${escapeHTML(previous.title)}` : tr("← 返回列表", "← Back to the list")}</button>
+      <button type="button" class="button-link" data-reader-back>${previous ? `← ${renderMathText(previous.title)}` : tr("← 返回列表", "← Back to the list")}</button>
       <a class="button-link" data-reader-full href="${full}">${tr("完整页面 →", "Full page →")}</a>
     </div>
     <header class="concept-head" style="--c:${layerColor(concept.layer)}">
-      <h2 class="reader-concept-title">${escapeHTML(concept.title)}</h2>
-      <div class="concept-en">${escapeHTML(concept.alt)} <code>${concept.id}</code></div>
+      <h2 class="reader-concept-title">${renderMathText(concept.title)}</h2>
+      <div class="concept-en">${renderMathText(concept.alt)} <code>${concept.id}</code></div>
       <div class="badges">${layerBadge(concept.layer)}${kindBadge(concept.kind)}${statusBadge(concept)}${stubBadge(concept)}</div>
       <p class="lead">${summaryHTML(concept)}</p>
     </header>
@@ -1538,11 +1539,11 @@ async function viewGraph(params) {
   const toggleSet = (set, id) => { const next = new Set(set); if (next.has(id)) next.delete(id); else next.add(id); return [...next].join(","); };
   const chapterById = new Map(bookChapters.map(chapter => [chapter.id, chapter]));
   const partById = new Map(bookParts.map(part => [part.id, part]));
-  const conceptOptions = concepts.map(item => `<option value="${escapeHTML(item.title)}">${escapeHTML(item.alt ?? "")} · ${item.id}</option>`).join("");
+  const conceptOptions = concepts.map(item => `<option value="${escapeHTML(plainMath(item.title))}">${escapeHTML(plainMath(item.alt ?? ""))} · ${item.id}</option>`).join("");
   const findConcept = value => {
     const term = value.trim().toLowerCase();
     if (!term) return null;
-    return byId.get(value.trim()) ?? concepts.find(item => item.title.toLowerCase() === term || (item.alt ?? "").toLowerCase() === term) ?? concepts.find(item => item.searchText.includes(term)) ?? null;
+    return byId.get(value.trim()) ?? concepts.find(item => plainMath(item.title).toLowerCase() === term || plainMath(item.alt ?? "").toLowerCase() === term) ?? concepts.find(item => item.searchText.includes(term)) ?? null;
   };
   const statusChip = id => `<button type="button" class="chip status-chip${chosenStatuses.has(id) ? " active" : ""}" data-graph-status="${id}" title="${escapeHTML(statusDescription(id))}"><i class="dot status-${id}"></i>${escapeHTML(statuses[id])}</button>`;
   const kindOptions = Object.entries(kinds).map(([key, label]) => `<option value="${key}"${chosenKinds.has(key) ? " selected" : ""}>${escapeHTML(label)}</option>`).join("");
@@ -1551,7 +1552,7 @@ async function viewGraph(params) {
   app.innerHTML = `
     <div class="graph-page">
       <div class="graph-toolbar">
-        <input type="search" id="graph-search" list="graph-options" value="${escapeHTML(focus ? byId.get(focus).title : "")}" placeholder="${tr("找概念：输入名称，回车聚焦", "Find a concept: type a name, Enter to focus")}" autocomplete="off" />
+        <input type="search" id="graph-search" list="graph-options" value="${escapeHTML(focus ? plainMath(byId.get(focus).title) : "")}" placeholder="${tr("找概念：输入名称，回车聚焦", "Find a concept: type a name, Enter to focus")}" autocomplete="off" />
         <datalist id="graph-options">${conceptOptions}</datalist>
         ${focus ? `
         <div class="segmented" role="group" aria-label="${tr("邻域的方向", "Direction of the neighbourhood")}">
@@ -1576,7 +1577,7 @@ async function viewGraph(params) {
       </div>
       <div class="graph-legend">
         <span class="legend-item">${focus
-          ? tr(`聚焦：${escapeHTML(byId.get(focus).title)} 的 ${k} 步邻域。点击概念看摘要，点击别的概念改为聚焦它。`, `Focus: the ${k}-step neighbourhood of ${escapeHTML(byId.get(focus).title)}. Click a concept for its summary, click another to focus on it.`)
+          ? tr(`聚焦：${renderMathText(byId.get(focus).title)} 的 ${k} 步邻域。点击概念看摘要，点击别的概念改为聚焦它。`, `Focus: the ${k}-step neighbourhood of ${renderMathText(byId.get(focus).title)}. Click a concept for its summary, click another to focus on it.`)
           : tr("默认按部折叠：每一部一个节点，边是部与部之间依赖的条数。点击一部展开为各章，点击一章展开为各节；点击方框的标题处收起。箭头由前置指向引用方。", "Folded by part: one node per part, edges count the dependencies between parts. Click a part to open its chapters, a chapter to open its sections; click a box to fold it. Arrows point from a prerequisite to what uses it.")}</span>
         <span class="legend-item"><i class="legend-stub"></i>${tr("虚线框：待展开", "Dashed: to be written")}</span>
       </div>
@@ -1590,7 +1591,7 @@ async function viewGraph(params) {
   const info = app.querySelector("#graph-info");
   const conceptChip = id => {
     const concept = byId.get(id);
-    return concept ? `<button type="button" class="chip" style="--c:${layerColor(concept.layer)}" data-graph-select="${id}" title="${escapeHTML(concept.alt ?? "")}">${statusDot(concept)}${escapeHTML(concept.title)}</button>` : "";
+    return concept ? `<button type="button" class="chip" style="--c:${layerColor(concept.layer)}" data-graph-select="${id}" title="${escapeHTML(plainMath(concept.alt ?? ""))}">${statusDot(concept)}${renderMathText(concept.title)}</button>` : "";
   };
   const help = () => `<div class="graph-help">
         <h3>${tr("怎么用", "How to use")}</h3>
@@ -1600,7 +1601,7 @@ async function viewGraph(params) {
           <li>${tr("“以此聚焦”或在搜索框里回车：只看这个概念的 k 步邻域。", "“Focus on this”, or Enter in the search box: only the k-step neighbourhood of the concept.")}</li>
           <li>${tr("状态、类型与“只看已写”筛选概念；部与章的计数随之改变。", "Status, kind and “written only” filter the concepts; the counts of parts and chapters follow.")}</li>
         </ul>
-        ${MAIN_CONCEPT ? `<p><button type="button" class="chip" data-graph-focus="${MAIN_CONCEPT}">${escapeHTML(byId.get(MAIN_CONCEPT)?.title ?? "")}</button></p>` : ""}
+        ${MAIN_CONCEPT ? `<p><button type="button" class="chip" data-graph-focus="${MAIN_CONCEPT}">${renderMathText(byId.get(MAIN_CONCEPT)?.title ?? "")}</button></p>` : ""}
       </div>`;
   const showConcept = (id) => {
     const concept = byId.get(id);
@@ -1608,7 +1609,7 @@ async function viewGraph(params) {
     const lean = formalizationConcepts[concept.id] ?? [];
     const page = pageOfConcept(concept.id);
     info.innerHTML = `
-      <h3>${escapeHTML(concept.title)}</h3>
+      <h3>${renderMathText(concept.title)}</h3>
       <div class="card-en">${escapeHTML(concept.alt ?? "")} <code>${concept.id}</code></div>
       <div class="badges">${layerBadge(concept.layer)}${kindBadge(concept.kind)}${statusBadge(concept)}${stubBadge(concept)}</div>
       ${page ? `<p class="muted-text">${escapeHTML(page.chapter.part.title)} › ${escapeHTML(page.chapter.title)}</p>` : ""}
@@ -1631,7 +1632,7 @@ async function viewGraph(params) {
     const counts = STATUS_ORDER.map(status => [status, members.filter(concept => statusOf(concept) === status).length]).filter(([, n]) => n);
     const href = isPart ? pageOfPart(node.id)?.href : chapterById.get(node.id)?.href;
     info.innerHTML = `
-      <h3>${escapeHTML(title)}</h3>
+      <h3>${renderMathText(title)}</h3>
       <p class="muted-text">${tr(`${members.length} 个概念，已写 ${members.filter(c => c.written).length} 个`, `${members.length} concepts, ${members.filter(c => c.written).length} written`)}</p>
       <div class="chips">${counts.map(([status, n]) => `<span class="badge status status-${status}">${escapeHTML(statuses[status])} ${n}</span>`).join("")}</div>
       <div class="actions">${href ? `<a class="button" href="${href}">${tr("在正文中打开", "Open in the book")}</a>` : ""}</div>
@@ -1679,14 +1680,14 @@ async function viewGraph(params) {
   const describe = node => {
     if (node.type === "concept") {
       const concept = byId.get(node.id);
-      return { label: concept.title, color: layerColor(concept.layer), status: statusOf(concept), written: concept.written };
+      return { label: plainMath(concept.title), color: layerColor(concept.layer), status: statusOf(concept), written: concept.written };
     }
     const members = node.members.map(id => byId.get(id)).filter(Boolean);
     const written = members.filter(concept => concept.written).length;
     const isPart = node.type === "part" || node.type === "part-box";
     const title = isPart ? partById.get(node.id)?.title ?? tr("未编入书中", "Not in the book") : chapterById.get(node.id)?.title ?? node.id;
     const color = isPart ? partColor(node.id) : partColor(chapterById.get(node.id)?.part.id);
-    const label = node.type.endsWith("-box") ? `${title}  ${written}/${members.length}` : `${title}\n${written}/${members.length}`;
+    const label = node.type.endsWith("-box") ? `${plainMath(title)}  ${written}/${members.length}` : `${plainMath(title)}\n${written}/${members.length}`;
     return { label, color };
   };
   container.innerHTML = "";
@@ -1786,13 +1787,13 @@ function render() {
   loadPdfFrames();
   const title =
     name === "lean" ? tr("Lean 形式化", "Lean formalization")
-      : name === "c" && byId.get(route.arg) ? byId.get(route.arg).title
+      : name === "c" && byId.get(route.arg) ? plainMath(byId.get(route.arg).title)
       : name === "paper" && paperById.get(route.arg) ? paperById.get(route.arg).titleText
       : OVERVIEW_DOCS[name] ? pageOfGuide(name)?.title ?? OVERVIEW_DOCS[name].crumb
       : name === "book" ? (route.arg ? (pageOfChapter(route.arg) ?? pageOfPart(route.arg))?.title : introPage.title) ?? tr("正文", "Text")
       : name === "path" ? tr("阅读路径", "Reading path")
       : { list: tr("概念检索", "Concepts"), results: tr("结论总表", "Results"), graph: tr("依赖图", "Dependency graph"), papers: tr("文献", "Papers"), computations: tr("计算", "Computations") }[name] ?? null;
-  document.title = title ? `${title} · ${siteName()}` : tr(`${siteName()} · 概念、证明结构与核验`, `${siteName()} · concepts, proof structure and verification`);
+  document.title = title ? `${plainMath(title)} · ${siteName()}` : tr(`${siteName()} · 导读与核验`, `${siteName()} · a guide and verification`);
   // An outline page has no discussion thread (scripts/comment-pages.mjs).
   const outline = name === "c" && byId.get(route.arg) && !byId.get(route.arg).written;
   void renderComments(outline ? null : location.hash, lang);

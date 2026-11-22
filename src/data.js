@@ -3,6 +3,7 @@ import yaml from "js-yaml";
 import registrySource from "../content/registry.yaml?raw";
 import englishRegistrySource from "../content/en/registry.yaml?raw";
 import { lang } from "./i18n.js";
+import { plainMath } from "./plain-math.js";
 
 const bodyModules = import.meta.glob("../content/concepts/*.md", {
   eager: true,
@@ -122,10 +123,10 @@ function prepareConcept(concept, order) {
     dependents: [],
     searchText: [
       concept.id,
-      concept.title,
-      concept.en,
-      concept.summary,
-      englishSummary,
+      plainMath(concept.title),
+      plainMath(concept.en),
+      plainMath(concept.summary),
+      plainMath(englishSummary),
       plainText(body),
       englishBody ? plainText(englishBody) : "",
     ]

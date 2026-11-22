@@ -8,18 +8,18 @@ In the classical literature this is an open problem {{status:unverified}}. The d
 
 1. **The right-half-plane form.** \(\zeta(s)\neq0\) for all \(\operatorname{Re}s>\tfrac12\), \(s\neq1\). By the functional equation the zeros are symmetric about \(\operatorname{Re}s=\tfrac12\), so the absence of zeros in the right half of the strip suffices ([[critical-strip-line]], [[rh-from-right-half-plane]]).
 2. **Mathlib's form.** For all \(s\in\mathbb C\): if \(\zeta(s)=0\), \(s\notin\{-2,-4,\dots\}\) and \(s\neq1\), then \(\operatorname{Re}s=\tfrac12\). It is equivalent to the classical form because the only zeros outside the strip are the [[trivial-zeros|trivial zeros]] ([[mathlib-riemann-hypothesis]]).
-3. **The ξ form.** \(\Xi(t)=\xi(\tfrac12+it)\) is an even entire function of the real variable \(t\), real-valued on the real axis; RH is equivalent to all zeros of \(\Xi\) being real ([[completed-zeta]]).
+3. **The \(\xi\) form.** \(\Xi(t)=\xi(\tfrac12+it)\) is an even entire function of the real variable \(t\), real-valued on the real axis; RH is equivalent to all zeros of \(\Xi\) being real ([[completed-zeta]]).
 4. **The error term for primes.** For every \(\varepsilon>0\), \(\psi(x)=\sum_{n\le x}\Lambda(n)=x+O_\varepsilon(x^{1/2+\varepsilon})\). More precisely, RH implies \(\psi(x)=x+O(\sqrt x\log^2x)\) and \(\pi(x)=\operatorname{li}(x)+O(\sqrt x\log x)\) ([[rh-and-prime-error]]).
 5. **The smoothed error term.** For every \(\varepsilon>0\), \(G(x)=O_\varepsilon(x^{1/2+\varepsilon})\), with \(G\) the [[smoothed-chebyshev-functions|smoothed Chebyshev function]] of Part I.
 6. **The Möbius function.** For every \(\varepsilon>0\), \(\sum_{n\le x}\mu(n)=O_\varepsilon(x^{1/2+\varepsilon})\).
 
-**Sketch of form 4.** "RH ⇒ error bound": the explicit formula \(\psi(x)=x-\sum_\rho x^\rho/\rho+O(\log x)\) (truncated at \(|\operatorname{Im}\rho|\le T\) with the remainder controlled) has terms with \(|x^\rho|=\sqrt x\), the number of zeros grows like \(T\log T\), and \(T\approx x\) gives \(O(\sqrt x\log^2x)\) ([[explicit-formula]]). "Error bound ⇒ RH": for \(\operatorname{Re}s>1\),
+**Sketch of form 4.** "RH \(\Rightarrow\) error bound": the explicit formula \(\psi(x)=x-\sum_\rho x^\rho/\rho+O(\log x)\) (truncated at \(|\operatorname{Im}\rho|\le T\) with the remainder controlled) has terms with \(|x^\rho|=\sqrt x\), the number of zeros grows like \(T\log T\), and \(T\approx x\) gives \(O(\sqrt x\log^2x)\) ([[explicit-formula]]). "Error bound \(\Rightarrow\) RH": for \(\operatorname{Re}s>1\),
 \[
 \int_1^\infty\bigl(\psi(x)-x\bigr)x^{-s-1}\,dx=-\frac{\zeta'(s)}{s\,\zeta(s)}-\frac1{s-1},
 \]
-and if \(\psi(x)-x=O(x^{1/2+\varepsilon})\), the integral on the left converges and is holomorphic for \(\operatorname{Re}s>\tfrac12+\varepsilon\), so the right side has no poles there and ζ has no zeros. This direction uses only the **size** of the error; the starting point of Part I is that a one-sided upper bound suffices, and only on a sequence of windows ([[windowed-landau-criterion]]).
+and if \(\psi(x)-x=O(x^{1/2+\varepsilon})\), the integral on the left converges and is holomorphic for \(\operatorname{Re}s>\tfrac12+\varepsilon\), so the right side has no poles there and \(\zeta\) has no zeros. This direction uses only the **size** of the error; the starting point of Part I is that a one-sided upper bound suffices, and only on a sequence of windows ([[windowed-landau-criterion]]).
 
-**Why forms 3 and 6 hold.** From \(\xi(\bar s)=\overline{\xi(s)}\) and \(\xi(1-s)=\xi(s)\), \(\Xi(t)=\xi(\tfrac12+it)\) satisfies \(\Xi(-t)=\Xi(t)\) and \(\overline{\Xi(t)}=\Xi(\bar t)\); a zero \(\rho=\tfrac12+i\gamma\) corresponds to \(\Xi(\gamma)=0\), and \(\operatorname{Re}\rho=\tfrac12\) means exactly that \(\gamma\) is real. Form 6: \(\sum_n\mu(n)n^{-s}=1/\zeta(s)\) for \(\operatorname{Re}s>1\); if \(M(x)=\sum_{n\le x}\mu(n)=O(x^{1/2+\varepsilon})\), partial summation makes this series converge on \(\operatorname{Re}s>\tfrac12+\varepsilon\), so \(1/\zeta\) is holomorphic there and ζ has no zeros; the converse needs growth bounds for \(1/\zeta\) in the vertical direction under RH.
+**Why forms 3 and 6 hold.** From \(\xi(\bar s)=\overline{\xi(s)}\) and \(\xi(1-s)=\xi(s)\), \(\Xi(t)=\xi(\tfrac12+it)\) satisfies \(\Xi(-t)=\Xi(t)\) and \(\overline{\Xi(t)}=\Xi(\bar t)\); a zero \(\rho=\tfrac12+i\gamma\) corresponds to \(\Xi(\gamma)=0\), and \(\operatorname{Re}\rho=\tfrac12\) means exactly that \(\gamma\) is real. Form 6: \(\sum_n\mu(n)n^{-s}=1/\zeta(s)\) for \(\operatorname{Re}s>1\); if \(M(x)=\sum_{n\le x}\mu(n)=O(x^{1/2+\varepsilon})\), partial summation makes this series converge on \(\operatorname{Re}s>\tfrac12+\varepsilon\), so \(1/\zeta\) is holomorphic there and \(\zeta\) has no zeros; the converse needs growth bounds for \(1/\zeta\) in the vertical direction under RH.
 
 **What RH implies.** Besides the error terms above, RH implies: the Lindelöf hypothesis \(\zeta(\tfrac12+it)\ll|t|^\varepsilon\); gaps between consecutive primes \(p_{n+1}-p_n=O(\sqrt{p_n}\log p_n)\); and the bound \(O(\log T/\log\log T)\) for the error term \(S(T)\) in the zero-counting formula. GRH for Dirichlet L-functions implies more: for example, the least quadratic non-residue is \(O(\log^2q)\), and the Miller–Rabin primality test can be made deterministic. A large literature assumes RH or GRH, so an accepted proof would make all these results unconditional at once.
 
@@ -57,11 +57,11 @@ Under RH, \(|G(x)-\log2\pi|\le0.0462\sqrt x+O(x^{-2})\) with \(\log2\pi\approx1.
 
 **The final statement (S1) is RH.** The type of the development's first final theorem `riemannHypothesis` is Mathlib's `RiemannHypothesis`, which is form 2 above; the name is not shadowed {{status:code-review}} ([[final-statement-rh]], [[mathlib-riemann-hypothesis]]). So "the RH claimed by the development" and the classical RH are the same mathematical proposition, by a classical equivalence.
 
-**The chain of deductions.** The development proves a single deep statement: \(L(s,\psi)\neq0\) for every primitive character \(\psi\) and \(\operatorname{Re}s>\tfrac12\) ([[zf-statement]]), extended to all characters ([[zf-implies-zf-star]], [[deep-statement-every-character]]). The character modulo 1 gives the right-half-plane form for ζ (form 1), and reflection with the functional equation gives RH. This last part ([[endgame-reduction]]) has been checked by this site with the comparator {{status:certified}}; it takes the deep statement as a hypothesis and does not check the deep statement itself.
+**The chain of deductions.** The development proves a single deep statement: \(L(s,\psi)\neq0\) for every primitive character \(\psi\) and \(\operatorname{Re}s>\tfrac12\) ([[zf-statement]]), extended to all characters ([[zf-implies-zf-star]], [[deep-statement-every-character]]). The character modulo 1 gives the right-half-plane form for \(\zeta\) (form 1), and reflection with the functional equation gives RH. This last part ([[endgame-reduction]]) has been checked by this site with the comparator {{status:certified}}; it takes the deep statement as a hypothesis and does not check the deep statement itself.
 
 **How the deep statement is reduced.** Part I uses the windowed Landau criterion to reduce the deep statement to a window inequality: for every small \(\varepsilon\), the weighted smoothed function \(G_\Lambda\) satisfies \(G_\Lambda(x)\le x^{1/2+C\varepsilon}\) on a sequence of windows \([Y,Y^{3/2}]\) ([[window-inequality]], [[main-theorem-analytic]]). This reduction is proved in the text of the main-line paper {{status:paper}}. Parts III–IX have the task of proving the window inequality for the data actually constructed; most of the geometric core exists only as reconstructions from the Lean text, and several internal packages have not been read {{status:unverified}}.
 
-**ζ is not treated separately.** In the development's argument every [[level|level]] contains the trivial character, and the first term of the weighted function \(G_\Lambda\) is the \(G\) of ζ ([[weighted-g-lambda]]) {{status:code-review}}. So proving the window inequality for any primitive character \(\psi\) also controls ζ; RH and GRH for Dirichlet L-functions come from the same argument, RH being the case of modulus 1.
+**\(\zeta\) is not treated separately.** In the development's argument every [[level|level]] contains the trivial character, and the first term of the weighted function \(G_\Lambda\) is the \(G\) of \(\zeta\) ([[weighted-g-lambda]]) {{status:code-review}}. So proving the window inequality for any primitive character \(\psi\) also controls \(\zeta\); RH and GRH for Dirichlet L-functions come from the same argument, RH being the case of modulus 1.
 
 **The status of each link.**
 
@@ -70,7 +70,7 @@ Under RH, \(|G(x)-\log2\pi|\le0.0462\sqrt x+O(x^{-2})\) with \(\log2\pi\approx1.
 | the statement of (S1) | Mathlib's `RiemannHypothesis` is equivalent to the classical RH; the name is not shadowed | {{status:code-review}} |
 | the endgame | (ZF*) implies (S1)–(S4) | {{status:certified}} |
 | the analytic frame | the window inequality implies (ZF), and (ZF) implies (ZF*) | {{status:paper}} |
-| the window inequality | accounting of the chain, finite places and archimedean side, Ш window bound, host fields | {{status:unverified}} |
+| the window inequality | accounting of the chain, finite places and archimedean side, \(\text{Ш}\) window bound, host fields | {{status:unverified}} |
 | the whole Lean proof | build of all modules and kernel replay | {{status:third-party}} |
 
 The "paper" row refers to proofs given in the text of the main-line paper; the "unverified" row means that the geometric core exists only as reconstructions from the Lean text, with several internal packages not yet read.
@@ -91,13 +91,13 @@ The "paper" row refers to proofs given in the text of the main-line paper; the "
 
 ## Sources
 
-- B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, Monatsber. Berlin. Akad. 1859 (the original conjecture).
+\(- B\). Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, Monatsber. Berlin. Akad. 1859 (the original conjecture).
 - Titchmarsh 1986 (*The Theory of the Riemann Zeta-Function*), Davenport 2000, H. M. Edwards, *Riemann's Zeta Function* (Edwards 1974): equivalent forms, the explicit formula, known results.
-- H. von Koch, Acta Math. 24 (1901): \(\pi(x)=\operatorname{li}(x)+O(\sqrt x\log x)\) under RH.
-- L. Schoenfeld, Math. Comp. 30 (1976): \(|\psi(x)-x|<\tfrac1{8\pi}\sqrt x\log^2x\) for \(x\ge73.2\) under RH.
-- G. H. Hardy 1914 (infinitely many zeros on the critical line); A. Selberg 1942 (a positive proportion); J. B. Conrey, J. reine angew. Math. 399 (1989) (more than two fifths); D. Platt, T. Trudgian, Bull. London Math. Soc. 53 (2021) (verification up to height \(3\cdot10^{12}\)); J. E. Littlewood 1912 (the Möbius form) and 1914 (\(\psi(x)-x=\Omega_\pm(\sqrt x\log\log\log x)\)); H. Cramér 1920 (prime gaps under RH); N. C. Ankeny 1952 and G. L. Miller 1976 (quadratic non-residues and primality testing under GRH); H. L. Montgomery 1973 (statistics of spacings between zeros).
+\(- H\). von Koch, Acta Math. 24 (1901): \(\pi(x)=\operatorname{li}(x)+O(\sqrt x\log x)\) under RH.
+\(- L\). Schoenfeld, Math. Comp. 30 (1976): \(|\psi(x)-x|<\tfrac1{8\pi}\sqrt x\log^2x\) for \(x\ge73.2\) under RH.
+\(- G\). H. Hardy 1914 (infinitely many zeros on the critical line); A. Selberg 1942 (a positive proportion); J. B. Conrey, J. reine angew. Math. 399 (1989) (more than two fifths); D. Platt, T. Trudgian, Bull. London Math. Soc. 53 (2021) (verification up to height \(3\cdot10^{12}\)); J. E. Littlewood 1912 (the Möbius form) and 1914 (\(\psi(x)-x=\Omega_\pm(\sqrt x\log\log\log x)\)); H. Cramér 1920 (prime gaps under RH); N. C. Ankeny 1952 and G. L. Miller 1976 (quadratic non-residues and primality testing under GRH); H. L. Montgomery 1973 (statistics of spacings between zeros).
 - The point count of the elliptic curve over a finite field and the Möbius sums: computed by us (a computation, not a proof).
-- E. Bombieri, Problems of the Millennium: the Riemann Hypothesis, Clay Mathematics Institute, 2000 (the official statement of the problem).
+\(- E\). Bombieri, Problems of the Millennium: the Riemann Hypothesis, Clay Mathematics Institute, 2000 (the official statement of the problem).
 - Mathlib (commit `0df444a360eaa60ab8c11dca51a86af692955474`): `Mathlib/NumberTheory/LSeries/RiemannZeta.lean` (`RiemannHypothesis`).
 - Main-line paper (paper-adriazola-route) §1.1 (Result 1), §1.3 (current status), §2.6 (numerical picture), §11 (internal packages).
 - MIT verification record (verify-mit-sutherland); community repository NOTES (repo-community-notes).

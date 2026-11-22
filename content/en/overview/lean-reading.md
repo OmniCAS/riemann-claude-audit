@@ -33,7 +33,7 @@ As mathematics: for every complex \(s\), if \(\zeta(s)=0\), \(s\) is not \(-2,-4
 | `riemannHypothesis : RiemannHypothesis` | The Riemann Hypothesis above |
 | `riemannZeta_eq_zero_re : RiemannZetaZerosOnLine` | The same proposition, written out (the definition `RiemannZetaZerosOnLine` spells out the formula above) |
 | `LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf` | For every \(N\ge1\), every character \(\chi\) mod \(N\) (not necessarily primitive) and \(\operatorname{Re}s>\tfrac12\): if \(\chi\neq1\) or \(s\neq1\), then \(L(s,\chi)\neq0\) |
-| `LFunction_eq_zero_re : DirichletLZerosOnLine` | For every character: \(0<\operatorname{Re}s<1\) and \(L(s,\chi)=0\) ⇒ \(\operatorname{Re}s=\tfrac12\) |
+| `LFunction_eq_zero_re : DirichletLZerosOnLine` | For every character: \(0<\operatorname{Re}s<1\) and \(L(s,\chi)=0\) \(\Rightarrow\) \(\operatorname{Re}s=\tfrac12\) |
 | `LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine` | The same, for primitive characters |
 
 The four definitions can be read verbatim in `Challenge/Final.lean`; the reader has to confirm that they say what their names say {{status:code-review}}. For example:

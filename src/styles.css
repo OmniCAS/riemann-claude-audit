@@ -199,7 +199,7 @@ select {
   text-decoration: none;
 }
 
-/* The mark: three walls that meet pairwise inside the Tits cone. */
+/* The mark: the critical strip 0 < Re s < 1 with zeros on the critical line. */
 .brand-mark {
   flex: none;
   width: 34px;
@@ -207,17 +207,22 @@ select {
   color: var(--accent);
 }
 
-.brand-mark circle {
+.brand-mark .brand-strip {
   fill: var(--accent-soft);
-  stroke: currentColor;
-  stroke-width: 1.6;
 }
 
-.brand-mark path {
+.brand-mark .brand-edge {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
+  stroke-width: 1.5;
+  opacity: 0.75;
+}
+
+.brand-mark .brand-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-dasharray: 2.3 1.9;
 }
 
 .brand-mark .brand-dot {

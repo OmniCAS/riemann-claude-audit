@@ -6,7 +6,7 @@ f(z)=e^{A+Bz}\prod_n\Bigl(1-\frac z{a_n}\Bigr)e^{z/a_n},
 \]
 the product converging absolutely and uniformly on compact sets. The bound on the number of zeros comes from Jensen's formula; that the exponential factor has degree at most 1 comes from the growth bound.
 
-**The product for ξ.** \(\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)\) is entire ([[completed-zeta]]); by Stirling's formula and the polynomial growth of ζ, \(|\xi(s)|\le\exp(C|s|\log|s|)\) for large \(|s|\), while on the real axis \(\log\xi(\sigma)\sim\tfrac12\sigma\log\sigma\), so the order is exactly 1. Hence
+**The product for \(\xi\).** \(\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)\) is entire ([[completed-zeta]]); by Stirling's formula and the polynomial growth of \(\zeta\), \(|\xi(s)|\le\exp(C|s|\log|s|)\) for large \(|s|\), while on the real axis \(\log\xi(\sigma)\sim\tfrac12\sigma\log\sigma\), so the order is exactly 1. Hence
 \[
 \xi(s)=e^{A+Bs}\prod_\rho\Bigl(1-\frac s\rho\Bigr)e^{s/\rho},\qquad e^A=\xi(0)=\tfrac12,\quad B=\frac{\xi'(0)}{\xi(0)}=-\frac\gamma2-1+\frac12\log4\pi\approx-0.0230957,
 \]
@@ -27,7 +27,7 @@ A polynomial is determined by its roots up to a constant; an entire function of 
 \[
 \log|f(0)|+\sum_{|a_n|<R}\log\frac R{|a_n|}=\frac1{2\pi}\int_0^{2\pi}\log\bigl|f(Re^{i\theta})\bigr|\,d\theta ,
 \]
-so \(|f|\le\exp(CR\log R)\) implies that \(|z|<R\) contains at most \(C'R\log R\) zeros; for ξ this is where \(N(T)=O(T\log T)\) comes from ([[zero-counting-riemann-von-mangoldt]]). The logarithmic derivative turns the product into a sum: \(\zeta'/\zeta\) is a superposition of simple poles at the zeros, plus the contributions of the Gamma factor and of the pole at \(s=1\).
+so \(|f|\le\exp(CR\log R)\) implies that \(|z|<R\) contains at most \(C'R\log R\) zeros; for \(\xi\) this is where \(N(T)=O(T\log T)\) comes from ([[zero-counting-riemann-von-mangoldt]]). The logarithmic derivative turns the product into a sum: \(\zeta'/\zeta\) is a superposition of simple poles at the zeros, plus the contributions of the Gamma factor and of the pole at \(s=1\).
 
 This partial fraction formula is the bridge between zeros and primes. On the one hand, integrating \(\sum\Lambda(n)n^{-s}=-\zeta'/\zeta\) along a contour, each zero contributes a term \(x^\rho/\rho\): this is the [[explicit-formula|explicit formula]]. On the other hand, \(\operatorname{Re}\tfrac1{s-\rho}>0\) for \(\operatorname{Re}s>\operatorname{Re}\rho\): this positivity is the core of de la Vallée Poussin's zero-free region and of the Landau–Page theorem ([[zero-free-region-zeta]], [[exceptional-zero-landau-page]]). Taking \(-\operatorname{Re}\tfrac{\zeta'}\zeta\) at \(s=\sigma+i\gamma_0\), every term of the sum over zeros is non-positive, so all terms but the one of a single zero \(\beta_0+i\gamma_0\) can be dropped, leaving \(-\tfrac1{\sigma-\beta_0}\); combined with the 3–4–1 inequality, this shows that zeros cannot come too close to \(\operatorname{Re}s=1\).
 
@@ -55,7 +55,7 @@ The first pair of zeros \(\tfrac12\pm14.1347i\) contributes \(2/(\tfrac14+14.134
 
 - **Other theorems with the same name.** Mathlib's `Mathlib/Analysis/Complex/Hadamard.lean` is Hadamard's three-lines theorem, not the product factorisation; in the archive, "Hadamard" mostly refers to Hadamard's inequality for Gram determinants. The Mathlib version pinned here has no Hadamard factorisation of entire functions, only one of its tools, Jensen's formula.
 - **The product needs its convergence factors.** \(\prod_\rho(1-s/\rho)\) on its own does not converge absolutely (\(\sum1/|\rho|=\infty\)); without \(e^{s/\rho}\) one can only pair \(\rho\) with \(\bar\rho\) and take a conditionally convergent product.
-- **The constant \(B\) is real.** For ζ, \(B\approx-0.0231\); for complex characters \(B(\chi)\) is in general complex, and only its real part is determined by the zeros.
+- **The constant \(B\) is real.** For \(\zeta\), \(B\approx-0.0231\); for complex characters \(B(\chi)\) is in general complex, and only its real part is determined by the zeros.
 - **Order 1 is not "exponential type".** \(\xi\) grows like \(\exp(C|s|\log|s|)\), faster than any \(\exp(C|s|)\); this is why the number of zeros is \(T\log T\) and not \(T\).
 
 ## Sources

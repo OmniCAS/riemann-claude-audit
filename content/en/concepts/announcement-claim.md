@@ -16,7 +16,7 @@
 | 2 | invariant derivation on a CM curve and divisibility at inert primes | yes | [[invariant-derivation-cm-idea]] |
 | 3 | path quadric and \(q^N=M^k+R\) | in part | [[path-quadric-idea]] |
 | 4 | \(W(1_S)\ge0\) from a determinant, read as Stepanov with multiplicity one | not found | [[stepanov-determinant-idea]] |
-| 5 | switch to the smoothed sum of Λ | in part | [[lambda-smoothing-idea]] |
+| 5 | switch to the smoothed sum of \(\Lambda\) | in part | [[lambda-smoothing-idea]] |
 | 6 | positivity of a Weil functional gives a zero-free region | by role | [[weil-positivity-criterion]] |
 | 7 | determinants containing GGP periods, interlacing weights | in part | [[periods-ggp]] |
 | 8 | iterated theta lifts between definite unitary groups, chain length about \(\sqrt X\) | yes | [[iterated-lifts-multiplicity-idea]] |
@@ -37,7 +37,7 @@ The code column is the code-map guide's reading; we have ourselves checked only 
 
 ## Intuition
 
-The announcement is best read as a map of ideas, keeping in mind the author's own warning that where the AI is the expert and he is not, he is paraphrasing summaries. By the comparison, the twenty steps fall into three groups. The first has clear counterparts in the code: the smoothed sum \(G\), the chain length, the slope inequality, the Ш window bound, the host field; they form the skeleton of the argument. The second has only partial counterparts or counterparts by role: positivity and zero-free regions (replaced in the final proof by the windowed Landau criterion), GGP periods, the seesaw, the relative trace formula. The third cannot be found in the code read so far: the Stepanov determinant itself, \(W(1_S)\ge0\), automorphy on a sixfold cover, the \(\tfrac23\) accounting and the transfer to a function field. The third group consists mostly of early formulations from the process of discovery, and the author himself expects the argument to be simplified a great deal.
+The announcement is best read as a map of ideas, keeping in mind the author's own warning that where the AI is the expert and he is not, he is paraphrasing summaries. By the comparison, the twenty steps fall into three groups. The first has clear counterparts in the code: the smoothed sum \(G\), the chain length, the slope inequality, the \(\text{Ш}\) window bound, the host field; they form the skeleton of the argument. The second has only partial counterparts or counterparts by role: positivity and zero-free regions (replaced in the final proof by the windowed Landau criterion), GGP periods, the seesaw, the relative trace formula. The third cannot be found in the code read so far: the Stepanov determinant itself, \(W(1_S)\ge0\), automorphy on a sixfold cover, the \(\tfrac23\) accounting and the transfer to a function field. The third group consists mostly of early formulations from the process of discovery, and the author himself expects the argument to be simplified a great deal.
 
 ## Examples
 

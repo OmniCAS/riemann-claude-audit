@@ -27,7 +27,7 @@ G_\Lambda(x)=G(x)+\sum_{\psi\in K\setminus\{1\}}w(\psi)\,\operatorname{Re}G_\psi
 
 ## 直观理解
 
-**为什么单侧界就够。** 按显式公式，\(G_\Lambda(x)=\sum_\rho c_\rho\,x^\rho/\bigl(\rho(1-\rho)\bigr)+O(\log x)\)，和遍历诸 L 函数的非平凡零点。实部 \(\beta>\theta\) 的零点 \(\rho=\beta+i\gamma_\rho\) 贡献大小约 \(x^\beta\) 的项。若 \(\rho\) 是实的，这一项是**正的** \(c_\rho x^\beta/(\beta(1-\beta))\)，它把 \(G_\Lambda\) 往上推；若 \(\rho\) 是复的，这一对共轭零点贡献 \(2|c|x^\beta\cos(\gamma_\rho\log x+\alpha)\)，在对数尺度上振荡。窗口 \([Y,Y^\lambda]\) 在对数尺度上的长度是 \((\lambda-1)\log Y\to\infty\)，所以振荡在每个足够远的窗口里都会到达正的峰值。两种情形中，零点都使 \(G_\Lambda\) 在某处大于 \(x^\theta\)；所以只需要**上界**，只需要在窗口上，唯一需要的符号是实零点处留数的符号，而它来自 \(\rho(1-\rho)>0\) 与正权重（[[positive-residue-real-zeros]]、[[which-positivity-is-used]]）。
+**为什么单侧界就够。** 按显式公式，\(G_\Lambda(x)=\sum_\rho c_\rho\,x^\rho/\bigl(\rho(1-\rho)\bigr)+O(\log x)\)，和遍历诸 \(L\) 函数的非平凡零点。实部 \(\beta>\theta\) 的零点 \(\rho=\beta+i\gamma_\rho\) 贡献大小约 \(x^\beta\) 的项。若 \(\rho\) 是实的，这一项是**正的** \(c_\rho x^\beta/(\beta(1-\beta))\)，它把 \(G_\Lambda\) 往上推；若 \(\rho\) 是复的，这一对共轭零点贡献 \(2|c|x^\beta\cos(\gamma_\rho\log x+\alpha)\)，在对数尺度上振荡。窗口 \([Y,Y^\lambda]\) 在对数尺度上的长度是 \((\lambda-1)\log Y\to\infty\)，所以振荡在每个足够远的窗口里都会到达正的峰值。两种情形中，零点都使 \(G_\Lambda\) 在某处大于 \(x^\theta\)；所以只需要**上界**，只需要在窗口上，唯一需要的符号是实零点处留数的符号，而它来自 \(\rho(1-\rho)>0\) 与正权重（[[positive-residue-real-zeros]]、[[which-positivity-is-used]]）。
 
 **证明的想法。** 经典的 Landau 定理（[[landau-nonnegative-coefficients]]）说：非负函数的 Dirichlet 积分在其收敛横坐标的实点处必有奇点。把它用在 \(Cx^\theta-H(x)\) 上需要这个函数对**一切**大 \(x\) 非负；只在窗口上有界时这一论证失效。替代办法是数 Taylor 系数：令 \(u=\log x\)，在一个很大的实点 \(\sigma\) 处
 \[
@@ -37,7 +37,7 @@ T_k=\frac{(-1)^k}{k!}A^{(k)}(\sigma)=\int_0^\infty H(e^u)\,e^{-\sigma u}\,\frac{
 
 ## 例子
 
-**一个有实零点的玩具 L 函数。** 令 \(f(s)=1-2^{3/4-s}\)。它的零点恰好是 \(s=\tfrac34+2\pi ik/\log2\)（\(k\in\mathbb Z\)），包括实零点 \(\tfrac34\)。对数导数
+**一个有实零点的玩具 \(L\) 函数。** 令 \(f(s)=1-2^{3/4-s}\)。它的零点恰好是 \(s=\tfrac34+2\pi ik/\log2\)（\(k\in\mathbb Z\)），包括实零点 \(\tfrac34\)。对数导数
 \[
 -\frac{f'}{f}(s)=\sum_{k\ge1}b_{2^k}\,2^{-ks},\qquad b_{2^k}=-2^{3k/4}\log2<0 .
 \]
@@ -49,7 +49,7 @@ G_f(x)=\log2\Bigl(\sum_{2^k\le x}2^{3k/4}+x\sum_{2^k>x}2^{-k/4}\Bigr)>0 .
 
 **为什么区间必须越来越长。** 取 \(H(x)=x^{0.8}\cos(\log x)\)，则 \(A(s)=(s-0.8)/\bigl((s-0.8)^2+1\bigr)\)，极点 \(0.8\pm i\)，没有实极点。上界 \(H(x)\le x^{0.6}\) 在每个 \(\cos(\log x)\le0\) 的区间 \([e^{\pi/2+2\pi j},e^{3\pi/2+2\pi j}]\) 上成立；这些区间的端点比固定为 \(e^\pi\approx23\)，在对数尺度上长度固定为 \(\pi\)，不是指数 \(\lambda>1\) 的窗口。指数 \(\tfrac32\) 的窗口 \([Y,Y^{3/2}]\) 在对数尺度上是 \([U,\tfrac32U]\)，\(U=\log Y\ge4\pi\)（即 \(Y\ge2.9\cdot10^5\)）时长度超过 \(2\pi\)，必然含有 \(\cos(\log x)=1\) 的点，那里 \(H(x)=x^{0.8}>x^{0.6}\)。所以在固定比例的区间上成立的界推不出任何东西，窗口的长度随 \(Y\) 增长是定理成立的原因。
 
-**ζ 本身。** 主线论文 §2.6 用不超过 \(2\cdot10^6\) 的素数画出 \((G(x)-\log2\pi)/\sqrt x\)：在 RH 下它应停在 \(\pm(2+\gamma-\log4\pi)\approx\pm0.0462\) 之间（略去一个很小的项）。判据说，只要在一列窗口上证明 \(G(x)\le C_\varepsilon x^{1/2+\varepsilon}\) 就够了。
+**\(\zeta\) 本身。** 主线论文 §2.6 用不超过 \(2\cdot10^6\) 的素数画出 \((G(x)-\log2\pi)/\sqrt x\)：在 RH 下它应停在 \(\pm(2+\gamma-\log4\pi)\approx\pm0.0462\) 之间（略去一个很小的项）。判据说，只要在一列窗口上证明 \(G(x)\le C_\varepsilon x^{1/2+\varepsilon}\) 就够了。
 
 ## 在本问题中的作用
 
@@ -61,7 +61,7 @@ G_f(x)=\log2\Bigl(\sum_{2^k\le x}2^{3k/4}+x\sum_{2^k>x}2^{-k/4}\Bigr)>0 .
 
 **为什么需要窗口。** 下游的宿主域与辅助素数对 \((q,d)\) 只在依赖于这对素数的窗口上提供所需的界；主线论文的 Result 5 也是在 \(Y\le y\le Y^K\) 这样的区间上陈述扭特征的平方根界 {{status:paper}}。一个要求一切大 \(x\) 的判据接不上这样的输入。
 
-**强度没有降低。** 由于 \(1\in K\) 而 ζ 在 \(\operatorname{Re}s=\tfrac12\) 上有零点，由判据本身，对 \(\theta<\tfrac12\) 上界在每个足够远的窗口里都会失败；反过来，GRH 加显式公式给出对一切大 \(x\) 的 \(G_\Lambda(x)\le x^{1/2+\varepsilon}\)。所以指数 \(\tfrac12+\varepsilon\) 的窗口不等式与 \(K\) 中诸特征的 GRH 同等强度（[[window-inequality-strength]]）{{status:paper}}。判据只是转换，不是削弱：难点被原样移到了窗口不等式上。
+**强度没有降低。** 由于 \(1\in K\) 而 \(\zeta\) 在 \(\operatorname{Re}s=\tfrac12\) 上有零点，由判据本身，对 \(\theta<\tfrac12\) 上界在每个足够远的窗口里都会失败；反过来，GRH 加显式公式给出对一切大 \(x\) 的 \(G_\Lambda(x)\le x^{1/2+\varepsilon}\)。所以指数 \(\tfrac12+\varepsilon\) 的窗口不等式与 \(K\) 中诸特征的 GRH 同等强度（[[window-inequality-strength]]）{{status:paper}}。判据只是转换，不是削弱：难点被原样移到了窗口不等式上。
 
 ## 常见误区
 
@@ -75,8 +75,8 @@ G_f(x)=\log2\Bigl(\sum_{2^k\le x}2^{3k/4}+x\sum_{2^k>x}2^{-k/4}\Bigr)>0 .
 
 - 主线论文（paper-adriazola-route）§2.1（\(G\)、\(G_\chi\) 的定义 (2.1)–(2.2)、Mellin 变换 (2.3)–(2.5)）、§2.2（Lemma 2.1–2.3）、§2.3 Theorem 2.4（窗口定理与证明）、§2.4 Corollary 2.5（正组合的上界）、§2.6（数值图）、§1.1 Result 1 与 Result 5、§7.4（最终组装中的 \(G_\Xi\) 与权重 \(1/(3o+1)\)）。
 - 代码地图导读（paper-jaswal-zenodo）§3.2（`Level.cyc`、`Level.Gm`、`Level.wt`）、§3.3 Theorem 3.2（归档的窗口形式及证明梗概，`landau_window_key`、`landau_dichotomy`、`landau_nearest`、`landau_window`）、Remark 3.7（整体推导没有文献先例）。
-- ζ 情形导读（paper-rubinstein-zeta）§I.1（区间上的 Landau 引理），证明在 Part II §1。
+\(- \zeta\) 情形导读（paper-rubinstein-zeta）§I.1（区间上的 Landau 引理），证明在 Part II §1。
 - 读者地图 repo-community-issue5（窗口判据在导出常量表中的最终路径）。
-- Landau 1905（E. Landau, Über einen Satz von Tschebyschef, Math. Ann. 61）：非负系数的 Landau 定理；Montgomery–Vaughan 2007（Landau 定理的应用，据 ζ 情形导读的引用）。
+- Landau 1905（E. Landau, Über einen Satz von Tschebyschef, Math. Ann. 61）：非负系数的 Landau 定理；Montgomery–Vaughan 2007（Landau 定理的应用，据 \(\zeta\) 情形导读的引用）。
 - 归档：`src/Development/AutomorphicArithmetic/PrimitiveCosets/Imports.lean`（`UpperTheory.Comparison₂.formB`）；`src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Window.lean`（`HasWindows`、`Level.LandauWinAt`、`Level.FormBAt`、`Level.FormB`）；`src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean`（`Level`、`Level.wt`、`Level.Gm`、`Level.ZeroFreeAbove`）；`src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/PrimePairSizeCondition.lean`（`KSet`）；`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ZeroFreeOfRpowWindow.lean`、`lemmaL.lean`、`landauWindow.lean`、`poleData.lean`；`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean`（`PoleData`、`WindowHypU`）；`src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean`（`CharFamily`、`Gchi`、`WindowHyp`）；`src/Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean`（`UpperTheory.Top.zeroFreeAll_of_topG`）；`src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean`（`la := 3 / 2`）。
 - MIT 的核验记录（verify-mit-sutherland）：全部模块的 `leanchecker` 重放。

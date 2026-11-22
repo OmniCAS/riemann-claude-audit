@@ -89,7 +89,8 @@ export function renderMarkdown(source, resolve, { missingLinks = "link", pageTit
     .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, rawId, text) => {
       const id = rawId.trim();
       const target = resolve?.(id);
-      const label = text ?? target?.title ?? id;
+      // A concept's title may contain formulas: they are set aside like those of the text.
+      const label = text ?? String(target?.title ?? id).replace(/\\\([\s\S]*?\\\)/g, stashMath(false));
       return `[${escapeLinkLabel(label)}](${target?.href ?? `#/c/${id}`})`;
     });
   for (const [token, value] of fragments) prepared = prepared.replaceAll(token, () => value);

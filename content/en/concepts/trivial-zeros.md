@@ -1,10 +1,10 @@
 ## Statement
 
-**Theorem.** \(\zeta(-2n)=0\) for every integer \(n\ge1\), and these zeros are simple. On \(\operatorname{Re}s<0\), ζ has no other zeros. At the remaining non-positive integers ζ does not vanish: \(\zeta(0)=-\tfrac12\) and \(\zeta(1-2n)=-\dfrac{B_{2n}}{2n}\neq0\) for \(n\ge1\). The points \(-2,-4,-6,\dots\) are called the **trivial zeros**.
+**Theorem.** \(\zeta(-2n)=0\) for every integer \(n\ge1\), and these zeros are simple. On \(\operatorname{Re}s<0\), \(\zeta\) has no other zeros. At the remaining non-positive integers \(\zeta\) does not vanish: \(\zeta(0)=-\tfrac12\) and \(\zeta(1-2n)=-\dfrac{B_{2n}}{2n}\neq0\) for \(n\ge1\). The points \(-2,-4,-6,\dots\) are called the **trivial zeros**.
 
 **Proof.** Use the [[completed-zeta|completed zeta function]] \(\Lambda(s)=\Gamma_{\mathbb R}(s)\zeta(s)\), so that \(\zeta(s)=\Lambda(s)/\Gamma_{\mathbb R}(s)\) for \(s\neq0\).
 
-- At \(s=-2n\) with \(n\ge1\): \(\Lambda(-2n)=\Lambda(1+2n)=\Gamma_{\mathbb R}(1+2n)\zeta(1+2n)\) is finite and non-zero (real part \(1+2n>1\), [[euler-product|Euler product]]), while \(\Gamma_{\mathbb R}\) has a simple pole at \(-2n\); so ζ has a simple zero at \(-2n\).
+- At \(s=-2n\) with \(n\ge1\): \(\Lambda(-2n)=\Lambda(1+2n)=\Gamma_{\mathbb R}(1+2n)\zeta(1+2n)\) is finite and non-zero (real part \(1+2n>1\), [[euler-product|Euler product]]), while \(\Gamma_{\mathbb R}\) has a simple pole at \(-2n\); so \(\zeta\) has a simple zero at \(-2n\).
 - On \(\operatorname{Re}s<0\) with \(s\neq-2n\): \(\Gamma_{\mathbb R}(s)\) is finite, and \(\Lambda(s)=\Lambda(1-s)=\Gamma_{\mathbb R}(1-s)\zeta(1-s)\neq0\) (real part of \(1-s\) greater than 1), so \(\zeta(s)\neq0\).
 
 **In terms of Bernoulli numbers.** \(\zeta(-k)=(-1)^k\dfrac{B_{k+1}}{k+1}\) for \(k\ge0\), with \(B_1=-\tfrac12\). Since \(B_3=B_5=\dots=0\), even \(k\ge2\) give zeros, and odd \(k\) give \(-B_{k+1}/(k+1)\neq0\) ([[bernoulli-numbers]]).
@@ -30,7 +30,7 @@ whose last term is exactly the closed form of the sum over the trivial zeros, \(
 \zeta'(-2)=-\frac{2}{2\cdot4\pi^2}\,\zeta(3)=-\frac{\zeta(3)}{4\pi^2}\approx-\frac{1.2020569}{39.4784}\approx-0.0304485\neq0 .
 \]
 
-**Signs on the negative real axis.** From Bernoulli numbers, \(\zeta(-1)=-\tfrac1{12}\), \(\zeta(-3)=\tfrac1{120}\), \(\zeta(-5)=-B_6/6=-\tfrac1{252}\): ζ changes sign between consecutive trivial zeros, as simple zeros require. By the derivative formula above, \(\zeta'(-4)=\tfrac{4!}{2(2\pi)^4}\zeta(5)\approx0.00798>0\), so the signs of the slopes alternate too. Further left, \(|\zeta(1-2n)|=|B_{2n}|/(2n)\) grows factorially (\(\zeta(-11)=\tfrac{691}{32760}\approx0.021\), \(\zeta(-13)=-\tfrac1{12}\)), and the oscillation grows.
+**Signs on the negative real axis.** From Bernoulli numbers, \(\zeta(-1)=-\tfrac1{12}\), \(\zeta(-3)=\tfrac1{120}\), \(\zeta(-5)=-B_6/6=-\tfrac1{252}\): \(\zeta\) changes sign between consecutive trivial zeros, as simple zeros require. By the derivative formula above, \(\zeta'(-4)=\tfrac{4!}{2(2\pi)^4}\zeta(5)\approx0.00798>0\), so the signs of the slopes alternate too. Further left, \(|\zeta(1-2n)|=|B_{2n}|/(2n)\) grows factorially (\(\zeta(-11)=\tfrac{691}{32760}\approx0.021\), \(\zeta(-13)=-\tfrac1{12}\)), and the oscillation grows.
 
 **The contribution to the explicit formulas.** In the formula for \(\psi\), the total contribution of the trivial zeros at \(x=10\) is \(-\tfrac12\log(1-10^{-2})\approx0.00503\); in the formula for \(G\), the term for \(k=1\) is \(-\tfrac{x^{-2}}{6}\), which is \(-0.00167\) at \(x=10\), while \(G(10)\approx1.86\) ([[smoothed-chebyshev-functions]]).
 
@@ -46,10 +46,10 @@ whose last term is exactly the closed form of the sum over the trivial zeros, \(
 
 - **\(s=0\) is not excluded, but it is not a zero.** The condition `¬∃ n : ℕ, s = -2 * (n + 1)` does not cover 0; this is harmless, since \(\zeta(0)=-\tfrac12\).
 - **"Trivial zeros" do not include the negative odd integers.** \(\zeta(-1)=-\tfrac1{12}\) and \(\zeta(-3)=\tfrac1{120}\) are non-zero.
-- **Mathlib's proof uses conventional values, and the conclusion is still true.** Mathlib defines ζ pointwise as \(\Lambda(s)/\Gamma_{\mathbb R}(s)\) (for \(s\neq0\)), and `Gammaℝ (-2n) = 0` is a conventional value at a pole; so the proof of `riemannZeta_neg_two_mul_nat_add_one` is just "the denominator is 0, and \(x/0=0\)" (`hurwitzZetaEven_neg_two_mul_nat_add_one`). This value is the true value of ζ because Mathlib separately proves that `riemannZeta` is differentiable at every \(s\neq1\): the function is continuous at \(-2n\) and its limit there is 0. The conventional value happens to give the right answer; this does not generalise to "conventional values are always right" (consider \(s=1\)).
+- **Mathlib's proof uses conventional values, and the conclusion is still true.** Mathlib defines \(\zeta\) pointwise as \(\Lambda(s)/\Gamma_{\mathbb R}(s)\) (for \(s\neq0\)), and `Gammaℝ (-2n) = 0` is a conventional value at a pole; so the proof of `riemannZeta_neg_two_mul_nat_add_one` is just "the denominator is 0, and \(x/0=0\)" (`hurwitzZetaEven_neg_two_mul_nat_add_one`). This value is the true value of \(\zeta\) because Mathlib separately proves that `riemannZeta` is differentiable at every \(s\neq1\): the function is continuous at \(-2n\) and its limit there is 0. The conventional value happens to give the right answer; this does not generalise to "conventional values are always right" (consider \(s=1\)).
 - **All trivial zeros are simple.** Their order is fixed by the simple poles of \(\Gamma_{\mathbb R}\).
 - **Different remainders in the explicit formulas are not a contradiction.** For \(G\) the trivial zeros give a remainder \(O(x^{-2})\); for a non-trivial even character \(\chi\), \(L(s,\chi)\) also vanishes at \(s=0\), the pole of the Mellin transform of \(G_\chi\) at 0 becomes a double pole, and a term \(\log y\) appears in the remainder. The reconstructions write \(O(x^{-2})\) and \(O(\log y)\) respectively, each correct for its own function; the argument itself uses only the Mellin identity, not the remainder.
-- **Trivial zeros have no mirror partners.** The functional equation maps \(-2n\) to \(1+2n\), where ζ does not vanish; the trivial zeros have no symmetric partner because they are a feature of \(\Gamma_{\mathbb R}\), not of \(\Lambda\).
+- **Trivial zeros have no mirror partners.** The functional equation maps \(-2n\) to \(1+2n\), where \(\zeta\) does not vanish; the trivial zeros have no symmetric partner because they are a feature of \(\Gamma_{\mathbb R}\), not of \(\Lambda\).
 
 ## Sources
 

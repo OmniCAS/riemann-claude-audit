@@ -16,7 +16,7 @@ a\Bigl(\frac1{p-1}-\frac1{p^2-1}\Bigr)=\frac{ap}{p^2-1}=a\Bigl(\frac1p+\frac1{p^
 恰好是第 2 条中的指数。只出现 \(p\) 的奇次幂，这是惰性素数的特征。在分裂素数处形式群高为 1，对数在 \(p^j\) 次项就有分母 \(p^j\)，反函数损失约 \(a/(p-1)\)，与 \(a!\) 的可除性完全抵消，没有增益。
 3. *周期.* 除以 \(\Omega^a\) 是为了把导数归一化成代数数：格上的 theta 型和在除去周期的幂之后是代数的，每求一次导数付出一个周期因子。这也是后来在大小估计中出现 \(-a\log\Omega\) 这一项的原因（[[cm-mean-period]]）。
 
-**在代码中.** 代码地图导读把第 2 条对到两个声明：`IntInert`（在惰性素数 \(p\ge5\) 处，代入形式对数之后修正 theta 核的整性）与 `kernel_bounds_generic`（这种形式的级数在 0 处各阶导数的界，指数是若干项 \(\max(as/p^e-c,0)\)（\(e\) 为奇数）之和减去一个损失）（[[theta-kernel-integrality-inert]]、[[valuation-estimate-inert]]）。前者被列为找不到文献的陈述 {{status:unverified}}。ζ 情形导读说，第 2 条给出的指数在最简单的例子——\(\mathbb Z[i]\) 的 theta 函数——上核不出来，算出的指数更小，所以公告中的对象或归一化必定与那个模型不同 {{status:unverified}}。
+**在代码中.** 代码地图导读把第 2 条对到两个声明：`IntInert`（在惰性素数 \(p\ge5\) 处，代入形式对数之后修正 theta 核的整性）与 `kernel_bounds_generic`（这种形式的级数在 0 处各阶导数的界，指数是若干项 \(\max(as/p^e-c,0)\)（\(e\) 为奇数）之和减去一个损失）（[[theta-kernel-integrality-inert]]、[[valuation-estimate-inert]]）。前者被列为找不到文献的陈述 {{status:unverified}}。\(\zeta\) 情形导读说，第 2 条给出的指数在最简单的例子——\(\mathbb Z[i]\) 的 theta 函数——上核不出来，算出的指数更小，所以公告中的对象或归一化必定与那个模型不同 {{status:unverified}}。
 
 ## 直观理解
 
@@ -39,11 +39,11 @@ A_5=-12,\quad A_9=3024=2^4\cdot3^3\cdot7,\quad A_{13}=-4390848=-2^6\cdot3^4\cdot
 
 惰性素数的指数都在 \(np/(p^2-1)\) 减 1 以内，增长率正是信用 \(p/(p^2-1)\)；分裂素数 5 与 13 不整除这些 \(A_n\)。分裂素数并非一概不出现，例如 \(157\mid A_{101}\)；要点是没有什么迫使它们整除。（本站的精确计算。）
 
-**为什么玩具还不够.** \(|A_n|\) 约为 \(n!/R^n\)（\(R\approx1.854\)），所以 \(\log|A_n|\approx n\log n\)，而惰性素数只贡献约 \(\tfrac12n\log n\)：“可除性不超过大小”成立，却差了一倍，没有用处。路线的修补是换成 Gaussian 型的 theta 级数，使大小变成约 \(\sqrt{a!}\)，并用格之间的映射代替单个数。各份重构算的玩具也不一致：主线论文在 CM 点 \(\tau=i\) 处算 \(E_4\) 的导数，得到的速率是 \(2n/(p^2-1)\)；ζ 情形导读算 \(\mathbb Z[i]\) 的 theta 函数，\(n=120\) 时 3 的指数是 14 而不是 \(120\cdot3/8=45\) {{status:paper}}。同时具备完整的惰性可除性与 Gaussian 大小，是关于证明中那个特定 theta 级数、在特定坐标下的定理，目前只有 Lean 证明 {{status:unverified}}。
+**为什么玩具还不够.** \(|A_n|\) 约为 \(n!/R^n\)（\(R\approx1.854\)），所以 \(\log|A_n|\approx n\log n\)，而惰性素数只贡献约 \(\tfrac12n\log n\)：“可除性不超过大小”成立，却差了一倍，没有用处。路线的修补是换成 Gaussian 型的 theta 级数，使大小变成约 \(\sqrt{a!}\)，并用格之间的映射代替单个数。各份重构算的玩具也不一致：主线论文在 CM 点 \(\tau=i\) 处算 \(E_4\) 的导数，得到的速率是 \(2n/(p^2-1)\)；\(\zeta\) 情形导读算 \(\mathbb Z[i]\) 的 theta 函数，\(n=120\) 时 3 的指数是 14 而不是 \(120\cdot3/8=45\) {{status:paper}}。同时具备完整的惰性可除性与 Gaussian 大小，是关于证明中那个特定 theta 级数、在特定坐标下的定理，目前只有 Lean 证明 {{status:unverified}}。
 
 ## 在本问题中的作用
 
-这是第四部“有限位：惰性素数处的增益”的原型。[惰性素数处的可除性](#/book/i-gain)一章讲开发中的整性与赋值估计，[需要的背景：形式群与 p 可除群](#/book/i-bg-formal)一章讲形式群的高。信用 \(ap/(p^2-1)\) 与第三部惰性素数恒等式中惰性素数的“收费”相配，承重点 (B) 的可除性不等式建立在它之上（[[load-bearing-b-divisibility]]）。
+这是第四部“有限位：惰性素数处的增益”的原型。[惰性素数处的可除性](#/book/i-gain)一章讲开发中的整性与赋值估计，[需要的背景：形式群与 \(p\) 可除群](#/book/i-bg-formal)一章讲形式群的高。信用 \(ap/(p^2-1)\) 与第三部惰性素数恒等式中惰性素数的“收费”相配，承重点 (B) 的可除性不等式建立在它之上（[[load-bearing-b-divisibility]]）。
 
 ## 常见误区
 
@@ -55,7 +55,7 @@ A_5=-12,\quad A_9=3024=2^4\cdot3^3\cdot7,\quad A_{13}=-4390848=-2^6\cdot3^4\cdot
 ## 出处
 
 - 公告（alpoge-remark）第 3 页，时间线第 2 条（PDF 中 \(D^p\) 的上标由字体位置确认）。
-- ζ 情形导读（paper-rubinstein-zeta）§I.3（双纽线数、形式群模型与 (I.11)、三个缺陷）、§I.4.1（\(\mathbb Z[i]\) 的 theta 函数与指数的警告）、§I.9（第 2 条）、Part II §2（反级数赋值的归纳证明）、§III.5。
+\(- \zeta\) 情形导读（paper-rubinstein-zeta）§I.3（双纽线数、形式群模型与 (I.11)、三个缺陷）、§I.4.1（\(\mathbb Z[i]\) 的 theta 函数与指数的警告）、§I.9（第 2 条）、Part II §2（反级数赋值的归纳证明）、§III.5。
 - 主线论文（paper-adriazola-route）§4.4（CM 点处 \(E_4\) 的 Taylor 系数）、§4.5（赋值估计与信用）。
 - 代码地图导读（paper-jaswal-zenodo）§7 Table 3 第 2 条、Table 1（`IntInert`、`kernel_bounds_generic`）。
 - 经典结果按标准文献（本页不给章节）：超奇异性、Hasse 不变量与 Frobenius 核（Mumford 1970，*Abelian Varieties*；Silverman 1986，*The Arithmetic of Elliptic Curves*）；CM 曲线在惰性与分裂素数处的约化类型（Deuring 1941）；形式群的高与对数（Lubin–Tate 1965、Honda 1970）。

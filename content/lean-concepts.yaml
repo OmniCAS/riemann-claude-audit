@@ -59,7 +59,7 @@ concepts:
               ∏' p : Primes, (1 - (p : ℂ) ^ (-s))⁻¹ = riemannZeta s :=
     decls: [rh_of_right]
     note: |-
-      Mathlib 的 ζ 是全函数 `riemannZeta : ℂ → ℂ`，定义为偶 Hurwitz ζ 函数在参数 \(0\) 处的值；后者由 Jacobi θ 函数的 Mellin 变换构造，所以这就是 Riemann 的 θ 函数延拓。它只在 \(\operatorname{Re}s>1\) 上等于级数 \(\sum n^{-s}\)（`zeta_eq_tsum_one_div_nat_cpow`）；在 \(s=1\) 它取约定值 \((\gamma-\log4\pi)/2\)（`riemannZeta_one`），而 `riemannZeta_residue_one` 说 \((s-1)\zeta(s)\to1\)。非对称函数方程 `riemannZeta_one_sub` 要求 \(s\notin\{0,-1,-2,\dots\}\) 且 \(s\neq1\)，`riemannZeta_zero` 与 `riemannZeta_neg_two_mul_nat_add_one` 给出 \(\zeta(0)=-\tfrac12\) 与平凡零点。
+      Mathlib 的 \(\zeta\) 是全函数 `riemannZeta : ℂ → ℂ`，定义为偶 Hurwitz \(\zeta\) 函数在参数 \(0\) 处的值；后者由 Jacobi \(\theta\) 函数的 Mellin 变换构造，所以这就是 Riemann 的 \(\theta\) 函数延拓。它只在 \(\operatorname{Re}s>1\) 上等于级数 \(\sum n^{-s}\)（`zeta_eq_tsum_one_div_nat_cpow`）；在 \(s=1\) 它取约定值 \((\gamma-\log4\pi)/2\)（`riemannZeta_one`），而 `riemannZeta_residue_one` 说 \((s-1)\zeta(s)\to1\)。非对称函数方程 `riemannZeta_one_sub` 要求 \(s\notin\{0,-1,-2,\dots\}\) 且 \(s\neq1\)，`riemannZeta_zero` 与 `riemannZeta_neg_two_mul_nat_add_one` 给出 \(\zeta(0)=-\tfrac12\) 与平凡零点。
 
       本站的 `rh_of_right` 正是用这几条推出 RH：若 \(\operatorname{Re}s<\tfrac12\) 处 \(\zeta(s)=0\)，把 `riemannZeta_one_sub` 用在 \(1-s\) 上，余弦因子的零点落在平凡零点或 \(s=0\) 上，都被排除（[条目](#/item/endgame-lemmas)）。开发自己的平滑 Chebyshev 函数直接用 Mathlib 的 \(\Lambda\) 与 \(\gamma\) 写成（归档 `src/Formalism/StatementOC.lean`，本站只读过源码）：
 
@@ -122,7 +122,7 @@ concepts:
               LFunction χ s ≠ 0 :=
     decls: [factor_ne_zero, prim_zero, prim_reflect, endgame_zeros_on_line_all]
     note: |-
-      `LFunction χ s` 对任意 \(N\ge1\)（`[NeZero N]`）与任意模 \(N\) 的特征定义，不要求本原；它是 Hurwitz ζ 函数的线性组合，在 \(\operatorname{Re}s>1\) 上与级数 `LSeries` 相等（`LFunction_eq_LSeries`），而 `LSeries` 本身在 \(\operatorname{Re}s\le1\) 上取 \(0\)。模 1 时它就是 `riemannZeta`（`LFunction_modOne_eq`）。`LFunction_changeLevel` 是本原与非本原 L 函数之间的 Euler 因子关系；乘积遍历 \(N\) 的全部素因子，整除 \(M\) 的那些因子等于 1。函数方程 `IsPrimitive.completedLFunction_one_sub` 只对本原特征陈述，完全 L 函数用 `gammaFactor`，不含 \(N^{s/2}\)，所以右边出现 \(N^{s-1/2}\) 与根数 `rootNumber χ`。
+      `LFunction χ s` 对任意 \(N\ge1\)（`[NeZero N]`）与任意模 \(N\) 的特征定义，不要求本原；它是 Hurwitz \(\zeta\) 函数的线性组合，在 \(\operatorname{Re}s>1\) 上与级数 `LSeries` 相等（`LFunction_eq_LSeries`），而 `LSeries` 本身在 \(\operatorname{Re}s\le1\) 上取 \(0\)。模 1 时它就是 `riemannZeta`（`LFunction_modOne_eq`）。`LFunction_changeLevel` 是本原与非本原 \(L\) 函数之间的 Euler 因子关系；乘积遍历 \(N\) 的全部素因子，整除 \(M\) 的那些因子等于 1。函数方程 `IsPrimitive.completedLFunction_one_sub` 只对本原特征陈述，完全 \(L\) 函数用 `gammaFactor`，不含 \(N^{s/2}\)，所以右边出现 \(N^{s-1/2}\) 与根数 `rootNumber χ`。
 
       本站的末端证明用的正是这几条：`factor_ne_zero` 是 Euler 因子在 \(\operatorname{Re}s>0\) 上不为零，`prim_zero` 用 `LFunction_changeLevel` 把带内零点转到诱导它的本原特征，`prim_reflect` 用函数方程反射，`endgame_zeros_on_line_all` 由半平面非零推出全体特征的临界线（[条目](#/item/endgame-all)）。它们改写自归档的 `Claim.factor_ne_zero`、`Claim.prim_zero`、`Claim.prim_reflect`、`Claim.strip`（`src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`）。
 
@@ -218,7 +218,7 @@ concepts:
           (N : ℕ) (hN : ∀ ρ, InPhi ρ → a / w ρ ≤ N) : (ASK D N a t w : ℂ) - MAIN ell a w = De D ell a t w := by
       ```
 
-      `ell` 是任意函数，所以恒等式不涉及 L 函数的值。`ASK`、`MAIN`、`De`、`GPsi`、`primVal` 的定义在 `src/Formalism/SizeWindowBrackets/FirstPrimeNeSecondPrime.lean`，那里另有同一命题的 `Prop` 形式 `AskMainBalance`；`De` 中的共轭写作 `starRingEnd ℂ (ψ g)`。
+      `ell` 是任意函数，所以恒等式不涉及 \(L\) 函数的值。`ASK`、`MAIN`、`De`、`GPsi`、`primVal` 的定义在 `src/Formalism/SizeWindowBrackets/FirstPrimeNeSecondPrime.lean`，那里另有同一命题的 `Prop` 形式 `AskMainBalance`；`De` 中的共轭写作 `starRingEnd ℂ (ψ g)`。
 
   iterated-theta-lifts:
     note: |-
@@ -267,7 +267,7 @@ concepts:
       theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine := critAll
       ```
 
-      第一个的类型是 Mathlib 的 `RiemannHypothesis`；后四个类型在归档的 `src/Statements.lean` 中定义，那个文件只导入 Mathlib，其中的 \(L\) 是 Mathlib 的 `DirichletCharacter.LFunction`（对每个特征定义，本原与否均可，模 1 时由 `LFunction_modOne_eq` 等于 ζ）。本站 `lean/Challenge/Final.lean` 逐字保留这四个定义，并以 `sorry` 写出五个定理的陈述，作为整个开发的 challenge（[条目](#/item/final-definitions)）；配套的 comparator 配置已写好，没有运行。五个定理在归档中的证明只有第三方报告的机器核验（[条目](#/item/final-rh)、[条目](#/item/final-nonvanishing)）；本站认证的只是由第三个陈述推出其余各条的末端推导（[[endgame-reduction]]）。
+      第一个的类型是 Mathlib 的 `RiemannHypothesis`；后四个类型在归档的 `src/Statements.lean` 中定义，那个文件只导入 Mathlib，其中的 \(L\) 是 Mathlib 的 `DirichletCharacter.LFunction`（对每个特征定义，本原与否均可，模 1 时由 `LFunction_modOne_eq` 等于 \(\zeta\)）。本站 `lean/Challenge/Final.lean` 逐字保留这四个定义，并以 `sorry` 写出五个定理的陈述，作为整个开发的 challenge（[条目](#/item/final-definitions)）；配套的 comparator 配置已写好，没有运行。五个定理在归档中的证明只有第三方报告的机器核验（[条目](#/item/final-rh)、[条目](#/item/final-nonvanishing)）；本站认证的只是由第三个陈述推出其余各条的末端推导（[[endgame-reduction]]）。
 
   lambda-smoothing-idea:
     mathlib:
@@ -368,7 +368,7 @@ concepts:
 
   vandiver-weakening-idea:
     note: |-
-      Mathlib 中没有 Tate 扭的 Tate–Shafarevich 群，本站的 `lean/` 里也没有。归档的 Ш 窗口界 (V) 在 `src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean` 中逐字是（本站只读过源码）：
+      Mathlib 中没有 Tate 扭的 Tate–Shafarevich 群，本站的 `lean/` 里也没有。归档的 \(\text{Ш}\) 窗口界 (V) 在 `src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean` 中逐字是（本站只读过源码）：
 
       ```lean
       def VAt (ψ : PChar) (eps Ct : ℝ) (q d e : ℕ) (x : ℝ) : Prop :=
@@ -382,7 +382,7 @@ concepts:
       def VWin : Prop := ∀ ψ : PChar, VWinAt ψ 401
       ```
 
-      `VVle E t B` 说：对 \(E\) 的每个代数闭包与每族局部数据，\(0<e<t\) 的 Ш 长度都有限，且对每个有限素数集 \(S\)，\(\sum_{\ell\in S}\log\ell\sum_{1\le e<t}\operatorname{len}\text{Ш}\le B\)；长度是 `Module.length ℤ_[l]`（`Formalism.GaloisCohomology.shaLen`）。所以右边是 \(\sqrt{\exp(x^\varepsilon)}\)，扭指数到 \(\lfloor x^{401}\rfloor\)（[[sha-window-bound-v]]）。
+      `VVle E t B` 说：对 \(E\) 的每个代数闭包与每族局部数据，\(0<e<t\) 的 \(\text{Ш}\) 长度都有限，且对每个有限素数集 \(S\)，\(\sum_{\ell\in S}\log\ell\sum_{1\le e<t}\operatorname{len}\text{Ш}\le B\)；长度是 `Module.length ℤ_[l]`（`Formalism.GaloisCohomology.shaLen`）。所以右边是 \(\sqrt{\exp(x^\varepsilon)}\)，扭指数到 \(\lfloor x^{401}\rfloor\)（[[sha-window-bound-v]]）。
 
   dirichlet-series:
     mathlib:
@@ -423,7 +423,7 @@ concepts:
           lemma LSeries_vonMangoldt_eq_deriv_riemannZeta_div {s : ℂ} (hs : 1 < s.re) :
               L ↗Λ s = - deriv riemannZeta s / riemannZeta s := by
     note: |-
-      Mathlib 的 Dirichlet 级数是 `LSeries f s`：项 `LSeries.term f s n` 在 \(n=0\) 处为 0，其余为 \(f(n)/n^s\)，和是 \(\sum'\)。\(\mathbb C\) 中可和即绝对可和，不可和时 \(\sum'\) 取 0（`LSeries.eq_zero_of_not_LSeriesSummable`），所以 `LSeries` 只在绝对收敛处有意义，在条件收敛处也是 0。绝对收敛横坐标 `abscissaOfAbsConv` 取值在 `EReal` 中。乘积对应 Dirichlet 卷积 `f ⍟ g`（`LSeries_convolution`），\(-\zeta'/\zeta\) 的级数是 `LSeries_vonMangoldt_eq_deriv_riemannZeta_div`（记号 `L ↗Λ` 即 \(\Lambda\) 的 L 级数）。
+      Mathlib 的 Dirichlet 级数是 `LSeries f s`：项 `LSeries.term f s n` 在 \(n=0\) 处为 0，其余为 \(f(n)/n^s\)，和是 \(\sum'\)。\(\mathbb C\) 中可和即绝对可和，不可和时 \(\sum'\) 取 0（`LSeries.eq_zero_of_not_LSeriesSummable`），所以 `LSeries` 只在绝对收敛处有意义，在条件收敛处也是 0。绝对收敛横坐标 `abscissaOfAbsConv` 取值在 `EReal` 中。乘积对应 Dirichlet 卷积 `f ⍟ g`（`LSeries_convolution`），\(-\zeta'/\zeta\) 的级数是 `LSeries_vonMangoldt_eq_deriv_riemannZeta_div`（记号 `L ↗Λ` 即 \(\Lambda\) 的 \(L\) 级数）。
 
       最终陈述不用 `LSeries`，而用延拓 `riemannZeta` 与 `DirichletCharacter.LFunction`（[[dirichlet-l-function]]）。归档计算平滑 Chebyshev 函数的 Mellin 变换时正是用这样的级数：`mellin_Gchi_of_ne_one_ramp`（`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/mellinGchiOfNeOne.lean`）在 \(\operatorname{Re}s>1\) 上把斜坡和的 Mellin 积分写成级数 `LSeries` \(\bigl(\sum_nf(n)\Lambda(n)n^{-s}\bigr)\) 除以 \(s(s-1)\)，本站只读过源码。
 
@@ -472,7 +472,7 @@ concepts:
     note: |-
       `Complex.Gamma` 是 \(\mathbb C\to\mathbb C\) 的全函数：在 \(\operatorname{Re}s>0\) 上等于积分 `GammaIntegral`，在极点 \(-n\) 处取约定值 0（`Gamma_neg_nat_eq_zero`）。因此 `Gammaℝ_eq_zero_iff` 说的"\(\Gamma_{\mathbb R}(s)=0\) 当且仅当 \(s=-2n\)"是关于约定值的陈述，数学上这些点是极点（[[mathlib-junk-values]]）。反射公式与倍元公式在 Mathlib 中对一切 \(s\) 成立，因为在极点处两边都是约定值。
 
-      本站的末端推导用其中两条：`rh_of_right` 在 \(t=1-s\) 处用 `Gamma_ne_zero_of_re_pos`，`gamma_ne_zero` 用 `Gammaℝ_ne_zero_of_re_pos` 证明 Dirichlet 特征的 Γ 因子在 \(\operatorname{Re}s>0\) 上不为零（[条目](#/item/endgame-lemmas)）。归档的第二条推导 `Claim.zeta`（`src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`）用 `Gammaℝ_eq_zero_iff` 排除 \(\operatorname{Re}s\le0\) 的非平凡零点。
+      本站的末端推导用其中两条：`rh_of_right` 在 \(t=1-s\) 处用 `Gamma_ne_zero_of_re_pos`，`gamma_ne_zero` 用 `Gammaℝ_ne_zero_of_re_pos` 证明 Dirichlet 特征的 \(\Gamma\) 因子在 \(\operatorname{Re}s>0\) 上不为零（[条目](#/item/endgame-lemmas)）。归档的第二条推导 `Claim.zeta`（`src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`）用 `Gammaℝ_eq_zero_iff` 排除 \(\operatorname{Re}s\le0\) 的非平凡零点。
 
   analytic-continuation:
     mathlib:
@@ -497,9 +497,9 @@ concepts:
         code: |-
           theorem riemannZeta_conj (s : ℂ) : riemannZeta (conj s) = conj (riemannZeta s) := by
     note: |-
-      恒等定理在 Mathlib 中有两种形式：两个解析函数在一点的邻域上相等（`eqOn_of_preconnected_of_eventuallyEq`），或在一点的去心邻域中"频繁"相等（一维的 `eqOn_of_preconnected_of_frequently_eq`），就在整个连通集上相等。`analyticOn_riemannZeta` 说 ζ 在连通集 \(\{1\}^c\) 上解析，所以 ζ 是 \(\operatorname{Re}s>1\) 上级数的唯一延拓。`riemannZeta_conj` 的证明正是延拓论证：在 \(\operatorname{Re}z>1\) 上逐项验证，再用 `eqOn_of_preconnected_of_eventuallyEq` 推到 \(\{1\}^c\)，\(s=1\) 处单独检查约定值是实数。
+      恒等定理在 Mathlib 中有两种形式：两个解析函数在一点的邻域上相等（`eqOn_of_preconnected_of_eventuallyEq`），或在一点的去心邻域中"频繁"相等（一维的 `eqOn_of_preconnected_of_frequently_eq`），就在整个连通集上相等。`analyticOn_riemannZeta` 说 \(\zeta\) 在连通集 \(\{1\}^c\) 上解析，所以 \(\zeta\) 是 \(\operatorname{Re}s>1\) 上级数的唯一延拓。`riemannZeta_conj` 的证明正是延拓论证：在 \(\operatorname{Re}z>1\) 上逐项验证，再用 `eqOn_of_preconnected_of_eventuallyEq` 推到 \(\{1\}^c\)，\(s=1\) 处单独检查约定值是实数。
 
-      归档用同样的办法证明 L 函数的共轭关系（`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LFunctionConj.lean`，本站只读过源码）：`hurwitz_conj_real` 去掉 \(s=1\) 处的极点后用 `AnalyticOnNhd.eq_of_eventuallyEq` 推到整个 \(\mathbb C\)，由此得到
+      归档用同样的办法证明 \(L\) 函数的共轭关系（`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LFunctionConj.lean`，本站只读过源码）：`hurwitz_conj_real` 去掉 \(s=1\) 处的极点后用 `AnalyticOnNhd.eq_of_eventuallyEq` 推到整个 \(\mathbb C\)，由此得到
 
       ```lean
       theorem LFunction_conj {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ) :
@@ -539,7 +539,7 @@ concepts:
     note: |-
       Mathlib 的 Euler 乘积有三种写法：无条件乘积 `HasProd`（对素数有限集的网收敛）、截断到 \(p<n\) 的极限 `riemannZeta_eulerProduct`、以及对数形式 \(\exp\bigl(\sum_p-\log(1-p^{-s})\bigr)=\zeta(s)\)。特征的版本 `LSeries_eulerProduct_hasProd` 是关于级数 `L ↗χ` 的，它在 \(\operatorname{Re}s>1\) 上等于 `LFunction`。由乘积得到的非零性是 `riemannZeta_ne_zero_of_one_lt_re`。
 
-      本站的末端推导用的是乘积的有限版本：`factor_ne_zero` 说每个 Euler 因子 \(1-\psi(p)p^{-s}\) 在 \(\operatorname{Re}s>0\) 上不为零，`prim_zero` 用 Mathlib 的 `LFunction_changeLevel`（本原与非本原 L 函数相差有限个 Euler 因子）把临界带中的零点转到本原特征上（[条目](#/item/endgame-lemmas)）。
+      本站的末端推导用的是乘积的有限版本：`factor_ne_zero` 说每个 Euler 因子 \(1-\psi(p)p^{-s}\) 在 \(\operatorname{Re}s>0\) 上不为零，`prim_zero` 用 Mathlib 的 `LFunction_changeLevel`（本原与非本原 \(L\) 函数相差有限个 Euler 因子）把临界带中的零点转到本原特征上（[条目](#/item/endgame-lemmas)）。
 
   euler-mascheroni-constant:
     mathlib:
@@ -571,7 +571,7 @@ concepts:
         code: |-
           lemma hasDerivAt_Gamma_one : HasDerivAt Gamma (-γ) 1 := by
     note: |-
-      Mathlib 把 \(\gamma\) 定义为单调递增数列 \(H_n-\log(n+1)\) 的极限，并证明 \(H_n-\log n\) 也收敛到它；关于大小只有 \(\tfrac12<\gamma<\tfrac23\) 这样的界。ζ 在 1 处的展开 \(\zeta(s)=\tfrac1{s-1}+\gamma+o(1)\) 是 `tendsto_riemannZeta_sub_one_div`（文件中 `γ` 是 `Real.eulerMascheroniConstant` 的局部记号），\(\Gamma'(1)=-\gamma\) 是 `Complex.hasDerivAt_Gamma_one`。注意 `riemannZeta 1` 不是 \(\gamma\)，而是 \((\gamma-\log4\pi)/2\)（[[mathlib-junk-values]]）。
+      Mathlib 把 \(\gamma\) 定义为单调递增数列 \(H_n-\log(n+1)\) 的极限，并证明 \(H_n-\log n\) 也收敛到它；关于大小只有 \(\tfrac12<\gamma<\tfrac23\) 这样的界。\(\zeta\) 在 1 处的展开 \(\zeta(s)=\tfrac1{s-1}+\gamma+o(1)\) 是 `tendsto_riemannZeta_sub_one_div`（文件中 `γ` 是 `Real.eulerMascheroniConstant` 的局部记号），\(\Gamma'(1)=-\gamma\) 是 `Complex.hasDerivAt_Gamma_one`。注意 `riemannZeta 1` 不是 \(\gamma\)，而是 \((\gamma-\log4\pi)/2\)（[[mathlib-junk-values]]）。
 
       归档的平滑 Chebyshev 函数 `Formalism.Gz`（`src/Formalism/StatementOC.lean`）直接用 `Real.eulerMascheroniConstant` 写出 \((1+\gamma)x\) 这一项，本站只读过源码；它的定义见[[riemann-zeta-function]]一页的 Lean 小节。
 
@@ -604,7 +604,7 @@ concepts:
     note: |-
       参数 \(a\) 取在 `UnitAddCircle`\(=\mathbb R/\mathbb Z\) 上，所以 `hurwitzZeta (a + 1) = hurwitzZeta a`；对 \(a\in[0,1]\)，它在 \(\operatorname{Re}s>1\) 上是 \(\sum_{n\ge0}(n+a)^{-s}\)（\(a=0\) 时 \(n=0\) 的项按约定 \(0^{-s}=0\)，于是 `hurwitzZeta 0 = riemannZeta`）。Dirichlet L 函数由 `ZMod.LFunction` 定义，正是 \(N^{-s}\sum_j\Phi(j)\zeta(s,j/N)\)；`DirichletCharacter.LFunction χ` 取 \(\Phi=\chi\)（[[dirichlet-l-function]]）。
 
-      在本站固定的 Mathlib 版本中没有找到 \(L(\bar s,\bar\chi)=\overline{L(s,\chi)}\) 这条引理。归档自己证明了它（`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LFunctionConj.lean`，本站只读过源码），先对 Hurwitz ζ 证明 `hurwitz_conj`，再展开 `ZMod.LFunction`：
+      在本站固定的 Mathlib 版本中没有找到 \(L(\bar s,\bar\chi)=\overline{L(s,\chi)}\) 这条引理。归档自己证明了它（`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LFunctionConj.lean`，本站只读过源码），先对 Hurwitz \(\zeta\) 证明 `hurwitz_conj`，再展开 `ZMod.LFunction`：
 
       ```lean
       theorem LFunction_conj {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ) :
@@ -671,7 +671,7 @@ concepts:
         code: |-
           lemma completedRiemannZeta₀_zero : completedRiemannZeta₀ 0 = (γ - Complex.log (4 * π)) / 2 + 1 := by
     note: |-
-      Mathlib 的完全 ζ 函数是偶 Hurwitz ζ 的完全版本在 \(a=0\) 处的值；整函数 \(\Lambda_0\)（`completedRiemannZeta₀`，`differentiable_completedZeta₀`）与 \(\Lambda\) 相差 \(\tfrac1s+\tfrac1{1-s}\)（`completedRiemannZeta_eq`）。在 \(\operatorname{Re}s>1\) 上它等于 \(\pi^{-s/2}\Gamma(s/2)\sum n^{-s}\)。由于 \(1/0=0\)，`completedRiemannZeta` 在极点 0、1 处也有值，两者都等于 \((\gamma-\log4\pi)/2\)（由 `completedRiemannZeta₀_zero` 与对称性）。Mathlib 中没有 Riemann 的 \(\xi\) 函数，也没有 \(\Lambda\) 的零点就是非平凡零点这条陈述；要用时由 `riemannZeta_def_of_ne_zero` 与 Γ 因子不为零推出。
+      Mathlib 的完全 \(\zeta\) 函数是偶 Hurwitz \(\zeta\) 的完全版本在 \(a=0\) 处的值；整函数 \(\Lambda_0\)（`completedRiemannZeta₀`，`differentiable_completedZeta₀`）与 \(\Lambda\) 相差 \(\tfrac1s+\tfrac1{1-s}\)（`completedRiemannZeta_eq`）。在 \(\operatorname{Re}s>1\) 上它等于 \(\pi^{-s/2}\Gamma(s/2)\sum n^{-s}\)。由于 \(1/0=0\)，`completedRiemannZeta` 在极点 0、1 处也有值，两者都等于 \((\gamma-\log4\pi)/2\)（由 `completedRiemannZeta₀_zero` 与对称性）。Mathlib 中没有 Riemann 的 \(\xi\) 函数，也没有 \(\Lambda\) 的零点就是非平凡零点这条陈述；要用时由 `riemannZeta_def_of_ne_zero` 与 \(\Gamma\) 因子不为零推出。
 
       归档的 `Claim.zeta`（`src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`）正是这样处理 \(\operatorname{Re}s\le0\) 的零点。
 
@@ -699,7 +699,7 @@ concepts:
               riemannZeta (-k) = (-1 : ℂ) ^ k * bernoulli (k + 1) / (k + 1) := by
     decls: [rh_of_right]
     note: |-
-      `riemannZeta` 是 `hurwitzZetaEven 0`，而后者逐点定义为 \(\Lambda(s)/\Gamma_{\mathbb R}(s)\)，只在 \(s=0\) 处用 `Function.update` 改为 \(-\tfrac12\)。平凡零点的证明 `hurwitzZetaEven_neg_two_mul_nat_add_one` 因此只是"\(\Gamma_{\mathbb R}(-2(n+1))\) 的约定值是 0，\(x/0=0\)"；这个值是 ζ 的真实值，因为 Mathlib 另外证明了 ζ 在 \(s\neq1\) 处可微。`riemannZeta_neg_nat_eq_bernoulli` 给出全部非正整数处的值，\(B_3=B_5=\dots=0\) 对应平凡零点。
+      `riemannZeta` 是 `hurwitzZetaEven 0`，而后者逐点定义为 \(\Lambda(s)/\Gamma_{\mathbb R}(s)\)，只在 \(s=0\) 处用 `Function.update` 改为 \(-\tfrac12\)。平凡零点的证明 `hurwitzZetaEven_neg_two_mul_nat_add_one` 因此只是"\(\Gamma_{\mathbb R}(-2(n+1))\) 的约定值是 0，\(x/0=0\)"；这个值是 \(\zeta\) 的真实值，因为 Mathlib 另外证明了 \(\zeta\) 在 \(s\neq1\) 处可微。`riemannZeta_neg_nat_eq_bernoulli` 给出全部非正整数处的值，\(B_3=B_5=\dots=0\) 对应平凡零点。
 
       `RiemannHypothesis` 排除的 `-2 * (n + 1)` 与这里的写法相同（[[mathlib-riemann-hypothesis]]）。本站的 `rh_of_right` 中，余弦因子零点 \(s=-2k\)（\(k>0\)）的情形由这一排除条件处理，写成 `(k - 1).toNat`（[条目](#/item/endgame-lemmas)）。
 
@@ -722,7 +722,7 @@ concepts:
           theorem LFunction_ne_zero_of_re_eq_one {s : ℂ} (hs : s.re = 1) (hχs : χ ≠ 1 ∨ s ≠ 1) :
               LFunction χ s ≠ 0 := by
     note: |-
-      3–4–1 不等式在 Mathlib 中是 `norm_LSeries_product_ge_one`：\(|L(1+x,\chi_0)^3L(1+x+iy,\chi)^4L(1+x+2iy,\chi^2)|\ge1\)（\(\chi_0\) 是同模的平凡特征）。由它得到直线 \(\operatorname{Re}s=1\) 上的非零性 `LFunction_ne_zero_of_re_eq_one`，实二次特征在 \(s=1\) 处单独处理；ζ 的情形 `riemannZeta_ne_zero_of_one_le_re` 由模 1 的特征得到。它在 \(s=1\) 处也成立，只是因为约定值 \(\zeta(1)\neq0\)。
+      3–4–1 不等式在 Mathlib 中是 `norm_LSeries_product_ge_one`：\(|L(1+x,\chi_0)^3L(1+x+iy,\chi)^4L(1+x+2iy,\chi^2)|\ge1\)（\(\chi_0\) 是同模的平凡特征）。由它得到直线 \(\operatorname{Re}s=1\) 上的非零性 `LFunction_ne_zero_of_re_eq_one`，实二次特征在 \(s=1\) 处单独处理；\(\zeta\) 的情形 `riemannZeta_ne_zero_of_one_le_re` 由模 1 的特征得到。它在 \(s=1\) 处也成立，只是因为约定值 \(\zeta(1)\neq0\)。
 
       归档在两处使用它（本站只读过源码）：第二条推导 `Claim.zeta`，以及窗口判据的特征族（`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/CharFamilyLFunctionNeZeroOfOneLeRe.lean`）：
 
@@ -766,7 +766,7 @@ concepts:
             ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2
     decls: [endgame_riemannHypothesis, rh_of_right]
     note: |-
-      这是 RH 的 Mathlib 形式（等价形式 2）；逐项的读法与它和经典陈述的等价见[[mathlib-riemann-hypothesis]]。归档的第一个最终定理 `riemannHypothesis` 的类型就是这个常量，它在归档中的证明只有第三方核验（[条目](#/item/final-rh)）。本站认证的 `endgame_riemannHypothesis` 在半平面非零的显式假设下推出它，经过 `rh_of_right`：先取模 1 的特征得到 ζ 的右半平面形式，再用函数方程反射（[条目](#/item/endgame-rh)）。
+      这是 RH 的 Mathlib 形式（等价形式 2）；逐项的读法与它和经典陈述的等价见[[mathlib-riemann-hypothesis]]。归档的第一个最终定理 `riemannHypothesis` 的类型就是这个常量，它在归档中的证明只有第三方核验（[条目](#/item/final-rh)）。本站认证的 `endgame_riemannHypothesis` 在半平面非零的显式假设下推出它，经过 `rh_of_right`：先取模 1 的特征得到 \(\zeta\) 的右半平面形式，再用函数方程反射（[条目](#/item/endgame-rh)）。
 
   hadamard-product:
     mathlib:

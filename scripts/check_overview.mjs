@@ -45,7 +45,7 @@ const PAGES = {
     en: ["The statement", "The top of the dependency chain", "Its three inputs", "Status", "Files the final assembly loads in addition", "Sources"],
   },
   "endgame.md": {
-    zh: ["要推出什么", "用到的标准事实", "欧拉因子与 Γ 因子", "从本原特征到全部特征", "右半平面推出 RH", "临界线", "Lean 中的核验", "出处"],
+    zh: ["要推出什么", "用到的标准事实", "欧拉因子与伽马因子", "从本原特征到全部特征", "右半平面推出 RH", "临界线", "Lean 中的核验", "出处"],
     en: ["What is to be derived", "Standard facts used", "Euler factors and Gamma factors", "From primitive characters to all characters", "RH from the right half-plane", "The critical line", "The check in Lean", "Sources"],
   },
   "final-statements.md": {

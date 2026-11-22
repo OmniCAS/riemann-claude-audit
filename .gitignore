@@ -5,3 +5,4 @@ dist/
 # the main-line paper, whose CC BY 4.0 licence allows the site to host it.
 public/papers/*.pdf
 !public/papers/adriazola-reconstruction.pdf
+__pycache__/

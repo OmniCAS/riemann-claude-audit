@@ -1,6 +1,6 @@
 ## 内容
 
-**公告第 5 条（10-20）.** 这一条说：确定地改用 Λ，也就是
+**公告第 5 条（10-20）.** 这一条说：确定地改用 \(\Lambda\)，也就是
 \[
 \sum_{n\le X}\Lambda(n)\Bigl(\frac Xn-1\Bigr)_+-X\log X+(1+\gamma)X ,
 \]
@@ -21,7 +21,7 @@ G(x)=x\int_1^x\frac{\psi(t)-t}{t^2}\,dt+(1+\gamma)x=-x\int_x^\infty\frac{\psi(t)
 \[
 \int_1^\infty G(x)\,x^{-s-1}\,dx=-\frac{\zeta'}{\zeta}(s)\,\frac1{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1}.
 \]
-因为 \(-\zeta'/\zeta(s)=\frac1{s-1}-\gamma+O(s-1)\)，第一项在 \(s=1\) 处的主部恰好是 \(\frac1{(s-1)^2}-\frac{1+\gamma}{s-1}\)，被后两项完全抵消。所以变换在 \(s=1\) 处解析，在 \(\operatorname{Re}s>0\) 中的极点恰在 ζ 的零点。
+因为 \(-\zeta'/\zeta(s)=\frac1{s-1}-\gamma+O(s-1)\)，第一项在 \(s=1\) 处的主部恰好是 \(\frac1{(s-1)^2}-\frac{1+\gamma}{s-1}\)，被后两项完全抵消。所以变换在 \(s=1\) 处解析，在 \(\operatorname{Re}s>0\) 中的极点恰在 \(\zeta\) 的零点。
 3. *显式公式.* 移动积分线得
 \[
 G(x)=\log2\pi+\sum_\rho\frac{x^\rho}{\rho(1-\rho)}+O(x^{-2}),
@@ -30,13 +30,13 @@ G(x)=\log2\pi+\sum_\rho\frac{x^\rho}{\rho(1-\rho)}+O(x^{-2}),
 
 ## 直观理解
 
-\(\psi(x)-x\) 在每个素数幂处跳一次，显式公式中零点的项是 \(x^\rho/\rho\)，级数只条件收敛。对 \(dx/x^2\) 积分一次（即乘以 \((x/n-1)_+\) 这个“斜坡”）把跳跃抹平，把每个零点的项再除以一个 \(\rho\)，于是显式公式绝对收敛，而且在 RH 下 \(G\) 的大小是不带对数因子的 \(O(\sqrt x)\)。减去的 \(x\log x-(1+\gamma)x\) 是主项，它让 \(G\) 在 RH 下停在 \(\log2\pi\) 附近；其中的常数 \(1+\gamma\) 正是 ζ 在 \(s=1\) 处 Laurent 展开 \(\zeta(s)=\frac1{s-1}+\gamma+\cdots\) 留下的痕迹。
+\(\psi(x)-x\) 在每个素数幂处跳一次，显式公式中零点的项是 \(x^\rho/\rho\)，级数只条件收敛。对 \(dx/x^2\) 积分一次（即乘以 \((x/n-1)_+\) 这个“斜坡”）把跳跃抹平，把每个零点的项再除以一个 \(\rho\)，于是显式公式绝对收敛，而且在 RH 下 \(G\) 的大小是不带对数因子的 \(O(\sqrt x)\)。减去的 \(x\log x-(1+\gamma)x\) 是主项，它让 \(G\) 在 RH 下停在 \(\log2\pi\) 附近；其中的常数 \(1+\gamma\) 正是 \(\zeta\) 在 \(s=1\) 处 Laurent 展开 \(\zeta(s)=\frac1{s-1}+\gamma+\cdots\) 留下的痕迹。
 
 反过来，由显式公式与 Mellin 反演，RH 等价于对每个 \(\varepsilon>0\) 有 \(G(x)=O(x^{1/2+\varepsilon})\)；带窗口的判据进一步说明，只要上界、只要在一列窗口上就够了。所以第 5 条“改用这个函数”实际上确定了整个论证要证明的不等式的形状：一个关于素数的、可以从一侧去估计的量。
 
 关于“符号”，本站的读法是：在这个核下，零点 \(\rho\) 的系数是 \(1/(\rho(1-\rho))\)；对临界线上的零点它等于 \(1/|\rho|^2>0\)，对 \((0,1)\) 中的实零点也为正。[[windowed-landau-criterion|带窗口的 Landau 判据]]用到的唯一符号正是实零点处留数为正 {{status:unverified}}。
 
-斜坡也是论证的另一端自然产生的形状：惰性素数处的可除指数带截断 \(w\) 时是 \((a/p^i-w)_+=w\,(y/p^i-1)_+\)，\(y=a/w\)，恰好是 \(G\) 的核放大 \(w\) 倍（[[inert-prime-credit]]）。所以“改用 Λ 的平滑和”把待证的不等式与几何一侧能产生的东西对上了。
+斜坡也是论证的另一端自然产生的形状：惰性素数处的可除指数带截断 \(w\) 时是 \((a/p^i-w)_+=w\,(y/p^i-1)_+\)，\(y=a/w\)，恰好是 \(G\) 的核放大 \(w\) 倍（[[inert-prime-credit]]）。所以“改用 \(\Lambda\) 的平滑和”把待证的不等式与几何一侧能产生的东西对上了。
 
 ## 例子
 
@@ -70,7 +70,7 @@ G(10)=9.11449-10\log10+(1+\gamma)\cdot10=9.11449-23.02585+15.77216=1.86080 .
 
 - 公告（alpoge-remark）第 3–4 页，时间线第 5 条与脚注 3。
 - 归档：`src/Formalism/StatementOC.lean`（`Formalism.Sz`、`Formalism.Gz`）；`src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean`（`Deduction.ramp`、`Deduction.G`），本站读过。
-- 代码地图导读（paper-jaswal-zenodo）§7 Table 3 第 5 条；ζ 情形导读（paper-rubinstein-zeta）§I.1（\(G\) 与它的 Mellin 变换）、§I.9。
+- 代码地图导读（paper-jaswal-zenodo）§7 Table 3 第 5 条；\(\zeta\) 情形导读（paper-rubinstein-zeta）§I.1（\(G\) 与它的 Mellin 变换）、§I.9。
 - 主线论文（paper-adriazola-route）§2.1（\(G\) 的定义与 Mellin 变换）、§2.6（数值图与常数 \(2+\gamma-\log4\pi\)）。
 - Davenport 2000：显式公式、\(\sum_\rho1/(\rho(1-\rho))\) 与 \(\zeta'(0)/\zeta(0)=\log2\pi\)。
 - 数值：本站用 mpmath 计算。

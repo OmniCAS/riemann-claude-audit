@@ -2,7 +2,7 @@
 
 **公告中的说法.** 时间线有三条讲行列式：第 1 条（10-06）只写“Stepanov 行列式”；第 4 条（10-06 起）说用一个行列式得到某个 Weil 泛函的正性 \(W(1_S)\ge0\)，把它解释为“重数为一的 Stepanov 论证”，再自举；第 7 条（10-14）说含有所需周期（GGP 周期）的 \(W(\cdot)\) 的行列式，取值 0 与 1 对应交错的权。第 3 页补充：一旦用一个“天然自守”的行列式在 \(O(2,n)\) 上看到了二阶重数——这个行列式是类比函数域上恒等式 \(q^N=M^k+R\) 左边的确定符号去寻找的——并且更多的 theta 提升赢得更多的重数，他们就知道会成功。第 2 页还说，作者把另一项工作中的一个 Siegel 型辅助函数论证认作“没有重数的 Stepanov 论证” {{status:unverified}}。
 
-**在代码中.** 代码地图导读对第 1 条与第 4 条都是“未找到”：链上的符号来自顶不等式 `ch_top`——可除性减去大小至多是一个误差，检验函数是斜坡——而不是某个行列式的正性；第 7 条只有部分对应：`comult_unitary` 说 \(U(n)\subset U(n+1)\) 的缠结算子空间对交错的权是一维、否则为零 {{status:unverified}}。ζ 情形导读把第 1 条对到一条原理：被 \(\prod p^{e_p}\) 整除的非零整数至少有那么大，模型是 Stepanov 对点数的计数；第 4、6 条在 Lean 中没有找到，读作第一步（“上界排除零点”）的早期形式 {{status:unverified}}。所以作为一个具体对象，“Stepanov 行列式”没有被任何重构定位；留下来的是它背后的原理，在开发中以格的斜率不等式的形式出现（[[bost-slope-idea]]）。
+**在代码中.** 代码地图导读对第 1 条与第 4 条都是“未找到”：链上的符号来自顶不等式 `ch_top`——可除性减去大小至多是一个误差，检验函数是斜坡——而不是某个行列式的正性；第 7 条只有部分对应：`comult_unitary` 说 \(U(n)\subset U(n+1)\) 的缠结算子空间对交错的权是一维、否则为零 {{status:unverified}}。\(\zeta\) 情形导读把第 1 条对到一条原理：被 \(\prod p^{e_p}\) 整除的非零整数至少有那么大，模型是 Stepanov 对点数的计数；第 4、6 条在 Lean 中没有找到，读作第一步（“上界排除零点”）的早期形式 {{status:unverified}}。所以作为一个具体对象，“Stepanov 行列式”没有被任何重构定位；留下来的是它背后的原理，在开发中以格的斜率不等式的形式出现（[[bost-slope-idea]]）。
 
 **经典的数学.** 下面两件事是经典的。
 
@@ -48,7 +48,7 @@
 
 - 公告（alpoge-remark）第 2 页（Siegel 型论证）、第 3 页（“天然自守”的行列式）、时间线第 1、4、7 条。
 - 代码地图导读（paper-jaswal-zenodo）§7 Table 3 第 1、4、7 条（`ch_top`、`comult_unitary`）。
-- ζ 情形导读（paper-rubinstein-zeta）§I.2（不等式 (I.6)）、§I.9。
+\(- \zeta\) 情形导读（paper-rubinstein-zeta）§I.2（不等式 (I.6)）、§I.9。
 - 主线论文（paper-adriazola-route）§3.1 Theorem 3.1（Stepanov–Bombieri 的五步证明）、§3.3 Proposition 3.4（Hilbert 行列式）、§4.2 Proposition 4.3（Selberg 积分的检验）。
 - Stepanov 1969；Bombieri 对 Stepanov 方法的改写（1973）按标准文献。
 - 数值：本站用 sympy 计算 \(\det H_n\)。

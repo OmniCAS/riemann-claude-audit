@@ -1,6 +1,6 @@
 ## 陈述
 
-**定理。** 对一切实数 \(t\neq0\)，\(\zeta(1+it)\neq0\)。与 [[euler-product|Euler 乘积]]合起来：ζ 在闭半平面 \(\operatorname{Re}s\ge1\) 上除极点 \(s=1\) 外没有零点。对任意 Dirichlet 特征 \(\chi\)，\(L(s,\chi)\neq0\) 在 \(\operatorname{Re}s\ge1\) 上同样成立（平凡特征除去 \(s=1\)，[[l-nonvanishing-re-one]]）。
+**定理。** 对一切实数 \(t\neq0\)，\(\zeta(1+it)\neq0\)。与 [[euler-product|Euler 乘积]]合起来：\(\zeta\) 在闭半平面 \(\operatorname{Re}s\ge1\) 上除极点 \(s=1\) 外没有零点。对任意 Dirichlet 特征 \(\chi\)，\(L(s,\chi)\neq0\) 在 \(\operatorname{Re}s\ge1\) 上同样成立（平凡特征除去 \(s=1\)，[[l-nonvanishing-re-one]]）。
 
 **证明（3–4–1 不等式）。** 对一切实数 \(\theta\)，
 \[
@@ -18,7 +18,7 @@
 
 若 \(\zeta(1+it)=0\)，那么对"大多数"素数 \(p\) 必须有 \(p^{-it}\approx-1\)，使 \(\log|\zeta(\sigma+it)|\) 趋于 \(-\infty\)。但那样 \(p^{-2it}\approx+1\)，\(\zeta(\sigma+2it)\) 就会像 \(\zeta(\sigma)\) 一样在 \(\sigma\to1\) 时变大，仿佛 \(1+2it\) 处有极点，这不可能。3–4–1 不等式把这一推理量化：权重 3、4、1 使组合恒为非负。
 
-这条定理是素数定理的关键输入：\(\psi(x)\sim x\) 等价于 ζ 在 \(\operatorname{Re}s=1\) 上没有零点（[[prime-number-theorem]]）。原因是：\(\int_1^\infty(\psi(x)-x)x^{-s-1}dx=-\tfrac{\zeta'(s)}{s\,\zeta(s)}-\tfrac1{s-1}\)（\(\operatorname{Re}s>1\)）只有在 ζ 于直线 \(\operatorname{Re}s=1\) 上无零点时才能连续延拓到这条直线上，而 Tauber 型定理（Wiener–Ikehara）正是从这种边界上的连续性推出 \(\psi(x)/x\to1\)。它比 RH 弱得多，却已经需要真正的论证：Euler 乘积在 \(\sigma=1\) 上不收敛。
+这条定理是素数定理的关键输入：\(\psi(x)\sim x\) 等价于 \(\zeta\) 在 \(\operatorname{Re}s=1\) 上没有零点（[[prime-number-theorem]]）。原因是：\(\int_1^\infty(\psi(x)-x)x^{-s-1}dx=-\tfrac{\zeta'(s)}{s\,\zeta(s)}-\tfrac1{s-1}\)（\(\operatorname{Re}s>1\)）只有在 \(\zeta\) 于直线 \(\operatorname{Re}s=1\) 上无零点时才能连续延拓到这条直线上，而 Tauber 型定理（Wiener–Ikehara）正是从这种边界上的连续性推出 \(\psi(x)/x\to1\)。它比 RH 弱得多，却已经需要真正的论证：Euler 乘积在 \(\sigma=1\) 上不收敛。
 
 加上 \(\zeta'/\zeta\) 的部分分式（[[hadamard-product]]），同一个 3–4–1 组合给出定量的结论：若 \(\beta+i\gamma\) 是零点且 \(|\gamma|\ge2\)，则 \(1-\beta\ge c/\log|\gamma|\)。这就是 de la Vallée Poussin 的零点区域（[[zero-free-region-zeta]]），它给出带误差项 \(x\,e^{-c\sqrt{\log x}}\) 的素数定理。
 
@@ -35,10 +35,10 @@
 ## 在本问题中的作用
 
 - **末端的标准事实 (M2)。** "\(\zeta(0)=-\tfrac12\)，且 \(\operatorname{Re}s\ge1\) 上 \(\zeta(s)\neq0\)"是[[standard-facts-m1-m10|末端所用的标准事实]]之一，由 Mathlib 的 `riemannZeta_ne_zero_of_one_le_re` 提供 {{status:mathlib}}。本站的 `rh_of_right` 不需要它（它只在 \(\operatorname{Re}s>\tfrac12\) 上用深部陈述）；归档的第二条推导 `Claim.zeta` 用它两次：排除 \(\operatorname{Re}s\ge1\) 的零点，以及在 \(\operatorname{Re}s\le0\) 时对反射点 \(1-s\) 得出矛盾 {{status:code-review}}（[[rh-second-route]]）。
-- **带窗口的 Landau 判据。** 判据（主线论文 Theorem 2.4）要求 Mellin 变换在 \(\operatorname{Re}s>\theta\) 中的极点实部小于 1；这些极点是 L 函数的零点，所以需要 \(\operatorname{Re}s\ge1\) 上没有零点 {{status:paper}}。主线论文 §2.1 把它列为所用的四条经典事实中的第一条。归档的 `Deduction.charFamily_LFunction_ne_zero_of_one_le_re` 对特征族中的每个成员给出这一点：模 1 时用 `riemannZeta_ne_zero_of_one_le_re`，否则用 `LFunction_ne_zero_of_one_le_re` {{status:code-review}}（[[windowed-landau-criterion]]）。
+- **带窗口的 Landau 判据。** 判据（主线论文 Theorem 2.4）要求 Mellin 变换在 \(\operatorname{Re}s>\theta\) 中的极点实部小于 1；这些极点是 \(L\) 函数的零点，所以需要 \(\operatorname{Re}s\ge1\) 上没有零点 {{status:paper}}。主线论文 §2.1 把它列为所用的四条经典事实中的第一条。归档的 `Deduction.charFamily_LFunction_ne_zero_of_one_le_re` 对特征族中的每个成员给出这一点：模 1 时用 `riemannZeta_ne_zero_of_one_le_re`，否则用 `LFunction_ne_zero_of_one_le_re` {{status:code-review}}（[[windowed-landau-criterion]]）。
 - **平滑 Chebyshev 函数的定义。** \(G_\chi\) 中的 \(\tfrac{L'}{L}(1,\chi)\) 需要 \(L(1,\chi)\neq0\)（[[smoothed-chebyshev-functions]]）。
 - **定量加强。** 第八部用到的零点区域 \(\sigma>1-c/\log(|t|+2)\) 是同一论证的定量版本（[[zero-free-region-zeta]]）；主线论文 §8.1 的 (C2)（特征的素数定理）就建立在它的 Dirichlet 版本之上 {{status:classical}}。
-- **Mathlib 的组织方式。** Mathlib 先对一般的 Dirichlet 特征证明 `LFunction_ne_zero_of_one_le_re`（实二次特征在 \(s=1\) 处单独处理），ζ 的情形 `riemannZeta_ne_zero_of_one_le_re` 由模 1 的特征 `LFunction_modOne_eq` 得到 {{status:mathlib}}。
+- **Mathlib 的组织方式。** Mathlib 先对一般的 Dirichlet 特征证明 `LFunction_ne_zero_of_one_le_re`（实二次特征在 \(s=1\) 处单独处理），\(\zeta\) 的情形 `riemannZeta_ne_zero_of_one_le_re` 由模 1 的特征 `LFunction_modOne_eq` 得到 {{status:mathlib}}。
 
 ## 常见误区
 
@@ -53,5 +53,5 @@
 - Davenport 2000：\(L(1+it,\chi)\neq0\) 与 \(L(1,\chi)\neq0\)。
 - Mathlib（提交 `0df444a360eaa60ab8c11dca51a86af692955474`）：`Mathlib/NumberTheory/LSeries/Nonvanishing.lean`（`DirichletCharacter.norm_LSeries_product_ge_one`、`DirichletCharacter.norm_LFunction_product_ge_one`、`DirichletCharacter.LFunction_ne_zero_of_re_eq_one`、`DirichletCharacter.LFunction_ne_zero_of_one_le_re`、`riemannZeta_ne_zero_of_one_le_re`）；`Mathlib/NumberTheory/LSeries/Dirichlet.lean`（`riemannZeta_ne_zero_of_one_lt_re`）。
 - 主线论文（paper-adriazola-route）§2.1（四条经典事实）、§2.3 Theorem 2.4、§8.1 (C2)。
-- ζ 在 \(\operatorname{Re}s=1\) 上的值与 3–4–1 乘积的数值：本站用 mpmath 计算（计算，不是证明）。
+\(- \zeta\) 在 \(\operatorname{Re}s=1\) 上的值与 3–4–1 乘积的数值：本站用 mpmath 计算（计算，不是证明）。
 - 归档：`src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`（`Claim.zeta`）；`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/CharFamilyLFunctionNeZeroOfOneLeRe.lean`（`Deduction.charFamily_LFunction_ne_zero_of_one_le_re`）。

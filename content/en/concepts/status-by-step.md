@@ -4,13 +4,13 @@ By part of this book, how far each step of the argument has been checked (as of 
 
 | Part | Step | Checked to | Label here |
 |---|---|---|---|
-| I | Endgame (ZF∗) ⇒ (S1)–(S4) | certified by our comparator run | {{status:certified}} |
+| I | Endgame \((\mathrm{ZF}\ast) \Rightarrow\) (S1)–(S4) | certified by our comparator run | {{status:certified}} |
 | I | Windowed Landau criterion | complete proof in the text of the main-line paper §2; another complete proof in the zeta-case guide; the development's statement read by us | {{status:paper}} |
 | II | Stepanov model, slope inequality for lattices over the integers, Hilbert determinant | complete proofs in the main-line paper §3, classical in substance; the manuscript does not write out Bost's slope inequality over number fields | {{status:paper}} |
 | III | Accounting of the chain (Result 2), inert-prime identity (Result 3) | proved in the text; the three error shapes are the manuscript's reading of the archive's error terms | {{status:paper}} |
 | IV | Gain at inert primes, loss `LPprime` | reconstructed from the Lean text with no package remaining; the zeta-case guide writes the divisibility conditionally on an integrality hypothesis taken from Lean | {{status:unverified}} |
 | V | Height and CM period, effective Hilbert–Samuel, frame theorem | reconstructed; the exact identity at good primes, the tower and covolumes, the discrete-series counting only above the packages PC-1, PC-2, PC-5 | {{status:unverified}} |
-| VI | Automorphy part of the Ш window bound, torsion bound and Wach realisation, Theorems B and C | reconstructed; Theorems B and C only above the package PC-3 | {{status:unverified}} |
+| VI | Automorphy part of the \(\text{Ш}\) window bound, torsion bound and Wach realisation, Theorems B and C | reconstructed; Theorems B and C only above the package PC-3 | {{status:unverified}} |
 | VII | Seesaw identities, integrality of theta series, records | only above the packages PC-4, PC-7, PC-6 | {{status:unverified}} |
 | VIII | Auxiliary primes and host field (Result 5, R5) | proved in the text from the classical inputs (C1)–(C8); (C7) quoted from the archive; the combinatorial condition `BadOK` only read | derivation {{status:paper}}, conclusion depends on (C7) |
 | IX | From the excess to a bound at a point (Result 4) and the assembly | proved in the text | {{status:paper}} |
@@ -37,7 +37,7 @@ By the rule “take the weakest step”:
 
 - the derivation itself: text reconstruction {{status:paper}};
 - (C1)–(C6), (C8): classical, but the forms quoted by the manuscript still have to be compared with the sources;
-- (C7): not traced ([[dev-pnt-relative-error]]) {{status:unverified}};
+\(- (C7)\): not traced ([[dev-pnt-relative-error]]) {{status:unverified}};
 - so Result 5 as a mathematical conclusion is not traced until (C7) is checked.
 
 The table's entry “derivation text reconstruction, conclusion depends on (C7)” says these two things separately.

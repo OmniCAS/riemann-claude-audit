@@ -27,7 +27,7 @@
 | 文本 | 篇幅 | 覆盖 | 自述的缺口 |
 |---|---|---|---|
 | 主线论文 | 67 页 | 全路线，五步与四个承重点 | 七个内部包未读完；文献边界未与原文对照；几何核心只从 Lean 文本重构 |
-| ζ 情形导读 | 164 页 | 只做 ζ | 一切归到一条主不等式，它的组装与若干输入引自 Lean，文中不证明 |
+| \(\zeta\) 情形导读 | 164 页 | 只做 \(\zeta\) | 一切归到一条主不等式，它的组装与若干输入引自 Lean，文中不证明 |
 | 代码地图导读 | 54 页 | 全链，逐步给文件与行号 | 只对初等环节给完整证明；Galois 表示、余体积界与近正交只给陈述或草图 |
 | 长篇讲解 | 137 页 | 按主题的四部分讲解 | 深层构造定理只在源码中指认出处 |
 | 文献归属笔记 | 73 页 | 经典语言的总述与想法的归属 | 自述大部分由 AI 写成，不能保证忠实于代码 |
@@ -49,7 +49,7 @@
 ## 出处
 
 - 公告（alpoge-remark）第 1 页（打算正式写出论证）、第 2 页及脚注 2（25 万页文本、只发布 Lean）。
-- 主线论文（paper-adriazola-route）摘要（不到 70 页的估计）、§1.3（七个内部包）、§11；ζ 情形导读（paper-rubinstein-zeta）Part I 引言与 §I.9；代码地图导读（paper-jaswal-zenodo）Table 1；长篇讲解（paper-kramer-unpacking）；文献归属笔记（paper-zhang-ihes）；paper-naskrecki-guide。
+- 主线论文（paper-adriazola-route）摘要（不到 70 页的估计）、§1.3（七个内部包）、§11；\(\zeta\) 情形导读（paper-rubinstein-zeta）Part I 引言与 §I.9；代码地图导读（paper-jaswal-zenodo）Table 1；长篇讲解（paper-kramer-unpacking）；文献归属笔记（paper-zhang-ihes）；paper-naskrecki-guide。
 - `WLoc1`：repo-community-issue59。
 - 讨论与报道：news-nature、zulip-main（对可读证明篇幅的估计、对长文本性质的推测）、zm-morrison-no-doubts、zm-loeffler-statement-scope。
 - 同期的独立尝试：paper-masullo-music、blog-vakil-masullo。

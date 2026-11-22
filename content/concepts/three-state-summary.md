@@ -12,17 +12,17 @@
 
 | 层 | 内容 | 状态 |
 |---|---|---|
-| 末端推导 | 由半平面非零 (ZF∗) 推出 (S1)–(S4)；comparator 以退出码 0 接受，四个定理只用三条标准公理 | {{status:certified}} |
+| 末端推导 | 由半平面非零 \((\mathrm{ZF}\ast)\) 推出 (S1)–(S4)；comparator 以退出码 0 接受，四个定理只用三条标准公理 | {{status:certified}} |
 | 陈述的忠实性 | 五个最终定理只用 Mathlib 的定义，名字没有被重定义或遮蔽 | {{status:code-review}} |
 | 陈述的机器比对 | con-leche 与 con-ron 的 `--compare` 都确认五个定理由解答证成 | {{status:third-party}} |
 | 构建配置与风险构造 | 全库没有 `sorry`、`axiom`、`native_decide`、`unsafe`；元编程不绕过内核 | {{status:code-review}} |
-| 整个开发在内核下成立 | 全量构建、`#print axioms`、`leanchecker` 逐模块重放 175,187 / 175,187、nanoda、con-leche、lean4lean 等 | {{status:third-party}} |
+| 整个开发在内核下成立 | 全量构建、`#print axioms`、`leanchecker` 逐模块重放 \(175,187 / 175,187\)、nanoda、con-leche、lean4lean 等 | {{status:third-party}} |
 | 最后两项机器检查 | 官方内核对完整导出、`lake comparator` 全流程：16:20 UTC 时仍在运行 | {{status:unverified}} |
 | 解析框架 | 带窗口的 Landau 判据、链的簿记、惰性素数恒等式、从超出量到点上的界、辅助素数：主线论文在文中证明 | {{status:paper}} |
-| 几何核心 | 惰性素数处的增益、损失、高度与 CM 周期、余体积、框架定理、Ш 窗口界、seesaw 与记录：主线论文从 Lean 文本重构 | {{status:unverified}} |
+| 几何核心 | 惰性素数处的增益、损失、高度与 CM 周期、余体积、框架定理、\(\text{Ш}\) 窗口界、seesaw 与记录：主线论文从 Lean 文本重构 | {{status:unverified}} |
 | 内部包与文献边界 | 七个内部包 PC-1…PC-7 未读完；开发引用的文献陈述未与原文对照 | {{status:unverified}} |
 | 公告中的部分思路 | Stepanov 行列式、\(W(1_S)\ge0\)、恒等式 \(q^N=M^k+R\)、六重覆盖、\(\tfrac23\) 的记账：在已读的代码中未找到对应 | {{status:unverified}} |
-| 范围之外 | Dedekind ζ、Hecke L 函数、一般自守 L 函数的 GRH：不在陈述之内 | {{status:code-review}} |
+| 范围之外 | Dedekind \(\zeta\)、Hecke L 函数、一般自守 \(L\) 函数的 GRH：不在陈述之内 | {{status:code-review}} |
 
 **两条规则.**
 
@@ -51,7 +51,7 @@
 
 **同一句话，两个维度.** 考虑“对模 7 的每个 Dirichlet 特征 \(\chi\)，\(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 上不为零”。作为 Lean 定理，它是 (S2) 在 \(N=7\) 时的特例，标 {{status:third-party}}。作为数学，它依赖承重点 (B)、(C)、(D)，标 {{status:unverified}}。两个标签都对，它们回答不同的问题。
 
-**取最弱一步.** 本原特征 \(\chi_{-4}\) 的临界线陈述 (S4) 经过三步：深部陈述 (ZF∗)（第三方核验）→ 末端的命题“本原特征的临界线”（认证）→ (S4)。所以 (S4) 对 \(\chi_{-4}\) 的状态是第三方核验。末端中的引理“\(\operatorname{Re}s>0\) 时欧拉因子 \(1-\chi(p)p^{-s}\neq0\)”单独看是认证的：例如 \(p=3\)、\(s=0.6\) 时 \(|3^{-0.6}|\approx0.517<1\)，一般地 \(|\chi(p)p^{-s}|\le p^{-\operatorname{Re}s}<1\)。
+**取最弱一步.** 本原特征 \(\chi_{-4}\) 的临界线陈述 (S4) 经过三步：深部陈述 \((\mathrm{ZF}\ast)\)（第三方核验）\(\to\) 末端的命题“本原特征的临界线”（认证）\(\to\) (S4)。所以 (S4) 对 \(\chi_{-4}\) 的状态是第三方核验。末端中的引理“\(\operatorname{Re}s>0\) 时欧拉因子 \(1-\chi(p)p^{-s}\neq0\)”单独看是认证的：例如 \(p=3\)、\(s=0.6\) 时 \(|3^{-0.6}|\approx0.517<1\)，一般地 \(|\chi(p)p^{-s}|\le p^{-\operatorname{Re}s}<1\)。
 
 **一页上的三个标签.** [[windowed-landau-criterion|带窗口的 Landau 判据]]一页同时出现三种标注：开发中的陈述 `UpperTheory.Comparison₂.formB` 是本站读出来的（代码审查）；它的 Lean 证明被第三方的全模块重放覆盖（第三方核验）；它的数学证明由主线论文在文中给出（文字重构）。三条说法各有各的依据，不能合成一句“判据已核验”。
 
@@ -76,6 +76,6 @@
 - 本站审查报告（2026-11-22，未公开）：§0 结论、§3 陈述、§4 风险构造扫描、§8 本站的 comparator 核验、§9 三态汇总；本仓库 `lean/Challenge/Endgame.lean`、`lean/Solution/Endgame.lean`、`lean/comparator/endgame.json`、`lean/comparator/endgame-axioms.txt`。
 - MIT 的核验记录（verify-mit-sutherland）：2026-11-22 04:35 UTC 与 16:20 UTC 的状态；社区仓库的核验笔记（repo-community-notes）。
 - 主线论文（paper-adriazola-route）§1.1（Results 1–5）、§1.3（七个内部包）、§10（各结果的状态）、§11 Table 1（重构边界）。
-- ζ 情形导读（paper-rubinstein-zeta）Part II §1（窗口判据的证明）、§III.1–III.2（辅助素数的估计）。
+\(- \zeta\) 情形导读（paper-rubinstein-zeta）Part II §1（窗口判据的证明）、§III.1–III.2（辅助素数的估计）。
 - 代码地图导读（paper-jaswal-zenodo）§7 Table 3（公告二十步与代码的对照）。
 - 本站导读：状态标签与读法；核验现状：措辞、争议与三种状态；时间线与核验现状。

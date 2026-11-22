@@ -6,7 +6,7 @@ f(z)=e^{A+Bz}\prod_n\Bigl(1-\frac z{a_n}\Bigr)e^{z/a_n},
 \]
 乘积在紧集上绝对一致收敛。零点个数的界来自 Jensen 公式；指数因子的次数不超过 1 来自增长的界。
 
-**ξ 的乘积。** \(\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)\) 是整函数（[[completed-zeta]]），由 Stirling 公式与 ζ 的多项式增长，\(|\xi(s)|\le\exp(C|s|\log|s|)\)（\(|s|\) 大）；而在实轴上 \(\log\xi(\sigma)\sim\tfrac12\sigma\log\sigma\)，所以阶恰为 1。于是
+**\(\xi\) 的乘积。** \(\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)\) 是整函数（[[completed-zeta]]），由 Stirling 公式与 \(\zeta\) 的多项式增长，\(|\xi(s)|\le\exp(C|s|\log|s|)\)（\(|s|\) 大）；而在实轴上 \(\log\xi(\sigma)\sim\tfrac12\sigma\log\sigma\)，所以阶恰为 1。于是
 \[
 \xi(s)=e^{A+Bs}\prod_\rho\Bigl(1-\frac s\rho\Bigr)e^{s/\rho},\qquad e^A=\xi(0)=\tfrac12,\quad B=\frac{\xi'(0)}{\xi(0)}=-\frac\gamma2-1+\frac12\log4\pi\approx-0.0230957,
 \]
@@ -27,7 +27,7 @@ f(z)=e^{A+Bz}\prod_n\Bigl(1-\frac z{a_n}\Bigr)e^{z/a_n},
 \[
 \log|f(0)|+\sum_{|a_n|<R}\log\frac R{|a_n|}=\frac1{2\pi}\int_0^{2\pi}\log\bigl|f(Re^{i\theta})\bigr|\,d\theta ,
 \]
-所以 \(|f|\le\exp(CR\log R)\) 推出 \(|z|<R\) 中的零点不超过 \(C'R\log R\) 个；对 ξ，这就是 \(N(T)=O(T\log T)\) 的来源（[[zero-counting-riemann-von-mangoldt]]）。对数导数把乘积变成和：\(\zeta'/\zeta\) 是零点处单极点的叠加，加上 Γ 因子与 \(s=1\) 极点的贡献。
+所以 \(|f|\le\exp(CR\log R)\) 推出 \(|z|<R\) 中的零点不超过 \(C'R\log R\) 个；对 \(\xi\)，这就是 \(N(T)=O(T\log T)\) 的来源（[[zero-counting-riemann-von-mangoldt]]）。对数导数把乘积变成和：\(\zeta'/\zeta\) 是零点处单极点的叠加，加上 \(\Gamma\) 因子与 \(s=1\) 极点的贡献。
 
 这条部分分式公式是零点与素数之间的桥梁。一方面，对 \(\sum\Lambda(n)n^{-s}=-\zeta'/\zeta\) 作围道积分，每个零点贡献一项 \(x^\rho/\rho\)，这就是[[explicit-formula|显式公式]]。另一方面，对 \(\operatorname{Re}s>\operatorname{Re}\rho\)，\(\operatorname{Re}\tfrac1{s-\rho}>0\)：这种正性是 de la Vallée Poussin 零点区域与 Landau–Page 定理的核心（[[zero-free-region-zeta]]、[[exceptional-zero-landau-page]]）。在 \(s=\sigma+i\gamma_0\) 处取 \(-\operatorname{Re}\tfrac{\zeta'}\zeta\)，零点之和的每一项都是非正的，于是可以丢掉除一个零点 \(\beta_0+i\gamma_0\) 之外的全部项，只留下 \(-\tfrac1{\sigma-\beta_0}\)；再与 3–4–1 不等式结合，就得到零点不能太靠近 \(\operatorname{Re}s=1\)。
 
@@ -55,7 +55,7 @@ f(z)=e^{A+Bz}\prod_n\Bigl(1-\frac z{a_n}\Bigr)e^{z/a_n},
 
 - **名字相同的别的定理。** Mathlib 的 `Mathlib/Analysis/Complex/Hadamard.lean` 是 Hadamard 三线定理，不是乘积分解；归档中多处 "Hadamard" 指的是 Gram 行列式的 Hadamard 不等式。在本站固定的 Mathlib 版本中没有整函数的 Hadamard 分解，只有它的工具之一 Jensen 公式。
 - **乘积必须带收敛因子。** \(\prod_\rho(1-s/\rho)\) 本身不绝对收敛（\(\sum1/|\rho|=\infty\)）；去掉 \(e^{s/\rho}\) 时只能把 \(\rho\) 与 \(\bar\rho\) 配对，作条件收敛的乘积。
-- **常数 \(B\) 是实数。** 对 ζ，\(B\approx-0.0231\)；对复特征，\(B(\chi)\) 一般是复数，只有它的实部由零点决定。
+- **常数 \(B\) 是实数。** 对 \(\zeta\)，\(B\approx-0.0231\)；对复特征，\(B(\chi)\) 一般是复数，只有它的实部由零点决定。
 - **阶为 1 不等于"指数型"。** \(\xi\) 的增长是 \(\exp(C|s|\log|s|)\)，比任何 \(\exp(C|s|)\) 都快；正因如此零点的个数是 \(T\log T\) 而不是 \(T\)。
 
 ## 出处

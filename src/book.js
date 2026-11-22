@@ -131,14 +131,14 @@ export const sectionNumber = id => sectionPage.get(id)?.number ?? "";
 
 /** A link to a page of the book with its number: "5.2 Theorem 1：奇奇异向量与唯一性". */
 export function pageLink(page, cls = "") {
-  if (page.kind === "part" || page.kind === "intro") return `<a${cls ? ` class="${cls}"` : ""} href="${page.href}">${escapeHTML(page.title)}</a>`;
-  return `<a${cls ? ` class="${cls}"` : ""} href="${page.href}"><span class="book-num">${page.kind === "chapter" ? page.chapter.label : page.number}</span>${escapeHTML(page.title)}</a>`;
+  if (page.kind === "part" || page.kind === "intro") return `<a${cls ? ` class="${cls}"` : ""} href="${page.href}">${renderMathText(page.title)}</a>`;
+  return `<a${cls ? ` class="${cls}"` : ""} href="${page.href}"><span class="book-num">${page.kind === "chapter" ? page.chapter.label : page.number}</span>${renderMathText(page.title)}</a>`;
 }
 
 /** The heading of a page: "5.2 Theorem 1：…", "第 5 章 公式与 Theorem 1", "导言". */
 export function pageHeading(page) {
-  if (page.kind === "intro" || page.kind === "part") return escapeHTML(page.title);
-  return `<span class="book-num">${page.kind === "chapter" ? page.chapter.label : page.number}</span>${escapeHTML(page.title)}`;
+  if (page.kind === "intro" || page.kind === "part") return renderMathText(page.title);
+  return `<span class="book-num">${page.kind === "chapter" ? page.chapter.label : page.number}</span>${renderMathText(page.title)}`;
 }
 
 /** The breadcrumbs above the title: the part, and for a section its chapter. */
@@ -146,8 +146,8 @@ export function crumbsHTML(page) {
   const items = [`<a href="#/book">${tr("正文", "Text")}</a>`];
   if (page.chapter) {
     const part = page.chapter.part;
-    items.push(`<a href="#/book/${part.id}">${escapeHTML([part.label, part.title].filter(Boolean).join(" "))}</a>`);
-    if (page.kind === "section") items.push(`<a href="${page.chapter.href}">${escapeHTML(`${page.chapter.label} ${page.chapter.title}`)}</a>`);
+    items.push(`<a href="#/book/${part.id}">${renderMathText([part.label, part.title].filter(Boolean).join(" "))}</a>`);
+    if (page.kind === "section") items.push(`<a href="${page.chapter.href}">${renderMathText(`${page.chapter.label} ${page.chapter.title}`)}</a>`);
   }
   return `<div class="crumbs book-crumbs">${items.join(" › ")}</div>`;
 }
@@ -199,7 +199,7 @@ export function tocHTML(current) {
   const chapterHTML = chapter => {
     const page = chapterPage.get(chapter.id);
     const isCurrent = page === current;
-    const head = `<a href="${chapter.href}"${isCurrent ? ' class="current" aria-current="page"' : ""}><span class="book-num">${chapter.number}</span>${escapeHTML(chapter.title)}</a>${count(chapter)}`;
+    const head = `<a href="${chapter.href}"${isCurrent ? ' class="current" aria-current="page"' : ""}><span class="book-num">${chapter.number}</span>${renderMathText(chapter.title)}</a>${count(chapter)}`;
     const cls = `book-chapter${chapter.background ? " background" : ""}`;
     if (!chapter.sections.length) return `<li class="${cls} leaf">${head}</li>`;
     const open = chapter === currentChapter ? " open" : "";
@@ -207,7 +207,7 @@ export function tocHTML(current) {
   };
   return `
       <nav class="book-toc" aria-label="${tr("全书目录", "Table of contents")}">
-        <a class="book-toc-intro${current === introPage ? " current" : ""}" href="#/book">${escapeHTML(introPage.title)}</a>
+        <a class="book-toc-intro${current === introPage ? " current" : ""}" href="#/book">${renderMathText(introPage.title)}</a>
         ${parts.map(part => {
           const { written, total } = partCounts(part);
           const currentPart = current?.kind === "part" ? current.part : currentChapter?.part;
@@ -215,7 +215,7 @@ export function tocHTML(current) {
           const isCurrent = current?.kind === "part" && current.part === part;
           return `
         <details class="book-part"${open}>
-          <summary class="book-part-title"><a href="#/book/${part.id}"${isCurrent ? ' class="current" aria-current="page"' : ""}>${escapeHTML([part.label, part.title].filter(Boolean).join(" "))}</a>${total ? ` <small class="toc-count">${written}/${total}</small>` : ""}</summary>
+          <summary class="book-part-title"><a href="#/book/${part.id}"${isCurrent ? ' class="current" aria-current="page"' : ""}>${renderMathText([part.label, part.title].filter(Boolean).join(" "))}</a>${total ? ` <small class="toc-count">${written}/${total}</small>` : ""}</summary>
           <ol>${chapters.filter(chapter => chapter.part === part).map(chapterHTML).join("")}</ol>
         </details>`;
         }).join("")}

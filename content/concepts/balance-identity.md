@@ -47,7 +47,7 @@ G^\Psi(\psi,y)=\sum_{n\le y}\Lambda(n)\,\psi(n)\Bigl(\frac yn-1\Bigr)+y\,\ell(\p
 
 这是有限交换群 \(\mathfrak G\) 上的 Fourier 展开，与解析无关。\(\mathrm{ASK}\) 用“斜坡” \(\max(a/n-w,0)\) 加权数那些 Frobenius 落在 \(\Phi\) 之外的素数幂；指示函数 \(\mathbf 1[g\notin\Phi]\) 按特征展开，每个特征 \(\psi\) 拿走一份“扭过的素数和”，正好是 \(G^\Psi(\psi,\cdot)\) 的素数部分。平凡特征给出主项 \(a\log a\)，非平凡特征的线性项 \(y\,\ell(\psi)\) 被颜色和筛到只剩 \(\chi_C\) 一个。剩下的 \(\mathrm{De}\) 是这些扭过的 \(G\) 的带符号组合，在斜坡的各个节点 \(a/w(\rho)\) 处取值。
 
-等式对任意的 \(\ell(\psi)\) 都成立，L 函数在 \(s=1\) 的值根本不出现。只有在选 \(\ell\) 与宿主[[compatibility-of-ell|相容]]、即 \(\ell(\psi)=\tfrac{L'}{L}(1,\chi)\) 时，\(G^\Psi(\psi,\cdot)\) 才是诱导本原特征 \(\chi\) 的 \(G_\chi\)（[[fourier-dictionary|Fourier 字典]]），恒等式才与 Dirichlet L 函数的零点发生联系；而这种联系由[[windowed-landau-criterion|带窗口的 Landau 判据]]建立，不由恒等式建立。
+等式对任意的 \(\ell(\psi)\) 都成立，\(L\) 函数在 \(s=1\) 的值根本不出现。只有在选 \(\ell\) 与宿主[[compatibility-of-ell|相容]]、即 \(\ell(\psi)=\tfrac{L'}{L}(1,\chi)\) 时，\(G^\Psi(\psi,\cdot)\) 才是诱导本原特征 \(\chi\) 的 \(G_\chi\)（[[fourier-dictionary|Fourier 字典]]），恒等式才与 Dirichlet L 函数的零点发生联系；而这种联系由[[windowed-landau-criterion|带窗口的 Landau 判据]]建立，不由恒等式建立。
 
 ## 例子
 
@@ -83,7 +83,7 @@ G^\Psi(\psi,y)=\sum_{n\le y}\Lambda(n)\,\psi(n)\Bigl(\frac yn-1\Bigr)+y\,\ell(\p
 
 ## 常见误区
 
-- **名字暗示了它没有的分析。** “平衡”与早期说明中的“显式公式”式的叫法都暗示一种解析内容：零点、围道积分、L 函数的特殊值。恒等式里一样也没有，它对任意 \(\ell\) 成立（[[explicit-formula-naming]]）{{status:code-review}}。真正的显式公式在[[smoothed-chebyshev-functions|平滑 Chebyshev 函数]]的 Mellin 变换里，由窗口判据使用。
+- **名字暗示了它没有的分析。** “平衡”与早期说明中的“显式公式”式的叫法都暗示一种解析内容：零点、围道积分、\(L\) 函数的特殊值。恒等式里一样也没有，它对任意 \(\ell\) 成立（[[explicit-formula-naming]]）{{status:code-review}}。真正的显式公式在[[smoothed-chebyshev-functions|平滑 Chebyshev 函数]]的 Mellin 变换里，由窗口判据使用。
 - **把 \(\mathrm{ASK}\) 当成误差项。** \(\mathrm{ASK}\) 是惰性素数幂的正和，大小约 \(a\log x\)；\(\mathrm{ASK}-\mathrm{MAIN}\) 可正可负。恒等式本身不给出任何不等式。
 - **漏掉共轭。** \(\mathrm{De}\) 中是 \(\overline{\psi(g)}\)（归档写作 `starRingEnd ℂ (ψ g)`）{{status:code-review}}。因为 \(\ell\) 任意，\(G^\Psi(\bar\psi,\cdot)\) 与 \(G^\Psi(\psi,\cdot)\) 一般不同，不能随手去掉共轭；有的转写把横线丢了。
 - **“惰性”是群论条件。** 归档的 `IsInert` 只要求 \(\sigma_p\notin\Phi\)；奇次幂的限制是 \(\Phi\) 指数为 2 的推论，不是定义的一部分 {{status:code-review}}。在实际的宿主域上它对应 \(p\) 在 \(\mathbb Q(\sqrt{-d})\) 中惰性，这是主线论文 §5.1、§9.3 对宿主数据的读法 {{status:unverified}}。

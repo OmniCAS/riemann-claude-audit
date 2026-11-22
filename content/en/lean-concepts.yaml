@@ -2,7 +2,7 @@
 concepts:
   riemann-zeta-function:
     note: |-
-      Mathlib's ζ is the total function `riemannZeta : ℂ → ℂ`, defined as the even Hurwitz zeta function at the parameter \(0\); the latter is constructed from Mellin transforms of Jacobi theta functions, so this is Riemann's theta-function continuation. It equals the series \(\sum n^{-s}\) only on \(\operatorname{Re}s>1\) (`zeta_eq_tsum_one_div_nat_cpow`); at \(s=1\) it takes the conventional value \((\gamma-\log4\pi)/2\) (`riemannZeta_one`), while `riemannZeta_residue_one` says that \((s-1)\zeta(s)\to1\). The asymmetric functional equation `riemannZeta_one_sub` requires \(s\notin\{0,-1,-2,\dots\}\) and \(s\neq1\); `riemannZeta_zero` and `riemannZeta_neg_two_mul_nat_add_one` give \(\zeta(0)=-\tfrac12\) and the trivial zeros.
+      Mathlib's \(\zeta\) is the total function `riemannZeta : ℂ → ℂ`, defined as the even Hurwitz zeta function at the parameter \(0\); the latter is constructed from Mellin transforms of Jacobi theta functions, so this is Riemann's theta-function continuation. It equals the series \(\sum n^{-s}\) only on \(\operatorname{Re}s>1\) (`zeta_eq_tsum_one_div_nat_cpow`); at \(s=1\) it takes the conventional value \((\gamma-\log4\pi)/2\) (`riemannZeta_one`), while `riemannZeta_residue_one` says that \((s-1)\zeta(s)\to1\). The asymmetric functional equation `riemannZeta_one_sub` requires \(s\notin\{0,-1,-2,\dots\}\) and \(s\neq1\); `riemannZeta_zero` and `riemannZeta_neg_two_mul_nat_add_one` give \(\zeta(0)=-\tfrac12\) and the trivial zeros.
 
       This site's `rh_of_right` derives RH from exactly these facts: if \(\zeta(s)=0\) with \(\operatorname{Re}s<\tfrac12\), apply `riemannZeta_one_sub` at \(1-s\); the zeros of the cosine factor fall on the trivial zeros or on \(s=0\), and both are excluded ([item](#/item/endgame-lemmas)). The development's own smoothed Chebyshev function is written directly with Mathlib's \(\Lambda\) and \(\gamma\) (archive `src/Formalism/StatementOC.lean`, read by us, not run):
 
@@ -83,7 +83,7 @@ concepts:
       theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine := critAll
       ```
 
-      The type of the first is Mathlib's `RiemannHypothesis`; the other four types are defined in the archive's `src/Statements.lean`, which imports only Mathlib, and their \(L\) is Mathlib's `DirichletCharacter.LFunction` (defined for every character, primitive or not, and equal to ζ modulo 1 by `LFunction_modOne_eq`). This site's `lean/Challenge/Final.lean` keeps the four definitions verbatim and states the five theorems with `sorry`, as a challenge for the whole development ([item](#/item/final-definitions)); the corresponding comparator configuration is written but has not been run. The proofs of the five theorems in the archive have only third-party machine checks ([item](#/item/final-rh), [item](#/item/final-nonvanishing)); what we have certified is only the endgame that derives the others from the third statement ([[endgame-reduction]]).
+      The type of the first is Mathlib's `RiemannHypothesis`; the other four types are defined in the archive's `src/Statements.lean`, which imports only Mathlib, and their \(L\) is Mathlib's `DirichletCharacter.LFunction` (defined for every character, primitive or not, and equal to \(\zeta\) modulo 1 by `LFunction_modOne_eq`). This site's `lean/Challenge/Final.lean` keeps the four definitions verbatim and states the five theorems with `sorry`, as a challenge for the whole development ([item](#/item/final-definitions)); the corresponding comparator configuration is written but has not been run. The proofs of the five theorems in the archive have only third-party machine checks ([item](#/item/final-rh), [item](#/item/final-nonvanishing)); what we have certified is only the endgame that derives the others from the third statement ([[endgame-reduction]]).
 
   lambda-smoothing-idea:
     note: |-
@@ -173,7 +173,7 @@ concepts:
 
   vandiver-weakening-idea:
     note: |-
-      Mathlib has no Tate–Shafarevich groups of Tate twists, and neither does this site's `lean/`. The archive's Ш window bound (V) reads verbatim, in `src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean` (read by us, not run):
+      Mathlib has no Tate–Shafarevich groups of Tate twists, and neither does this site's `lean/`. The archive's \(\text{Ш}\) window bound (V) reads verbatim, in `src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean` (read by us, not run):
 
       ```lean
       def VAt (ψ : PChar) (eps Ct : ℝ) (q d e : ℕ) (x : ℝ) : Prop :=
@@ -187,7 +187,7 @@ concepts:
       def VWin : Prop := ∀ ψ : PChar, VWinAt ψ 401
       ```
 
-      `VVle E t B` says: for every algebraic closure of \(E\) and every family of local data, the Ш lengths with \(0<e<t\) are finite, and for every finite set \(S\) of primes, \(\sum_{\ell\in S}\log\ell\sum_{1\le e<t}\operatorname{len}\text{Ш}\le B\); the length is `Module.length ℤ_[l]` (`Formalism.GaloisCohomology.shaLen`). So the right side is \(\sqrt{\exp(x^\varepsilon)}\) and the twists go up to \(\lfloor x^{401}\rfloor\) ([[sha-window-bound-v]]).
+      `VVle E t B` says: for every algebraic closure of \(E\) and every family of local data, the \(\text{Ш}\) lengths with \(0<e<t\) are finite, and for every finite set \(S\) of primes, \(\sum_{\ell\in S}\log\ell\sum_{1\le e<t}\operatorname{len}\text{Ш}\le B\); the length is `Module.length ℤ_[l]` (`Formalism.GaloisCohomology.shaLen`). So the right side is \(\sqrt{\exp(x^\varepsilon)}\) and the twists go up to \(\lfloor x^{401}\rfloor\) ([[sha-window-bound-v]]).
 
   dirichlet-series:
     note: |-
@@ -203,7 +203,7 @@ concepts:
 
   analytic-continuation:
     note: |-
-      Mathlib has the identity theorem in two forms: two analytic functions that agree on a neighbourhood of a point (`eqOn_of_preconnected_of_eventuallyEq`), or "frequently" on a punctured neighbourhood (the one-dimensional `eqOn_of_preconnected_of_frequently_eq`), agree on the whole connected set. `analyticOn_riemannZeta` says that ζ is analytic on the connected set \(\{1\}^c\), so ζ is the unique continuation of the series on \(\operatorname{Re}s>1\). The proof of `riemannZeta_conj` is exactly a continuation argument: check termwise on \(\operatorname{Re}z>1\), extend to \(\{1\}^c\) with `eqOn_of_preconnected_of_eventuallyEq`, and check separately that the conventional value at \(s=1\) is real.
+      Mathlib has the identity theorem in two forms: two analytic functions that agree on a neighbourhood of a point (`eqOn_of_preconnected_of_eventuallyEq`), or "frequently" on a punctured neighbourhood (the one-dimensional `eqOn_of_preconnected_of_frequently_eq`), agree on the whole connected set. `analyticOn_riemannZeta` says that \(\zeta\) is analytic on the connected set \(\{1\}^c\), so \(\zeta\) is the unique continuation of the series on \(\operatorname{Re}s>1\). The proof of `riemannZeta_conj` is exactly a continuation argument: check termwise on \(\operatorname{Re}z>1\), extend to \(\{1\}^c\) with `eqOn_of_preconnected_of_eventuallyEq`, and check separately that the conventional value at \(s=1\) is real.
 
       The archive proves the conjugation relation of L-functions the same way (`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LFunctionConj.lean`, read by us, not run): `hurwitz_conj_real` removes the pole at \(s=1\) and extends to all of \(\mathbb C\) with `AnalyticOnNhd.eq_of_eventuallyEq`, giving
 
@@ -220,7 +220,7 @@ concepts:
 
   euler-mascheroni-constant:
     note: |-
-      Mathlib defines \(\gamma\) as the limit of the increasing sequence \(H_n-\log(n+1)\) and proves that \(H_n-\log n\) tends to it as well; about its size there are only bounds such as \(\tfrac12<\gamma<\tfrac23\). The expansion of ζ at 1, \(\zeta(s)=\tfrac1{s-1}+\gamma+o(1)\), is `tendsto_riemannZeta_sub_one_div` (in that file `γ` is local notation for `Real.eulerMascheroniConstant`), and \(\Gamma'(1)=-\gamma\) is `Complex.hasDerivAt_Gamma_one`. Note that `riemannZeta 1` is not \(\gamma\) but \((\gamma-\log4\pi)/2\) ([[mathlib-junk-values]]).
+      Mathlib defines \(\gamma\) as the limit of the increasing sequence \(H_n-\log(n+1)\) and proves that \(H_n-\log n\) tends to it as well; about its size there are only bounds such as \(\tfrac12<\gamma<\tfrac23\). The expansion of \(\zeta\) at 1, \(\zeta(s)=\tfrac1{s-1}+\gamma+o(1)\), is `tendsto_riemannZeta_sub_one_div` (in that file `γ` is local notation for `Real.eulerMascheroniConstant`), and \(\Gamma'(1)=-\gamma\) is `Complex.hasDerivAt_Gamma_one`. Note that `riemannZeta 1` is not \(\gamma\) but \((\gamma-\log4\pi)/2\) ([[mathlib-junk-values]]).
 
       The archive's smoothed Chebyshev function `Formalism.Gz` (`src/Formalism/StatementOC.lean`) writes the term \((1+\gamma)x\) directly with `Real.eulerMascheroniConstant` (read by us, not run); its definition is shown in the Lean section of [[riemann-zeta-function]].
 
@@ -249,13 +249,13 @@ concepts:
 
   trivial-zeros:
     note: |-
-      `riemannZeta` is `hurwitzZetaEven 0`, which is defined pointwise as \(\Lambda(s)/\Gamma_{\mathbb R}(s)\), changed to \(-\tfrac12\) at \(s=0\) only, with `Function.update`. The proof of the trivial zeros, `hurwitzZetaEven_neg_two_mul_nat_add_one`, is therefore just "the conventional value of \(\Gamma_{\mathbb R}(-2(n+1))\) is 0, and \(x/0=0\)"; this value is the true value of ζ because Mathlib separately proves that ζ is differentiable at every \(s\neq1\). `riemannZeta_neg_nat_eq_bernoulli` gives the values at all non-positive integers, and \(B_3=B_5=\dots=0\) corresponds to the trivial zeros.
+      `riemannZeta` is `hurwitzZetaEven 0`, which is defined pointwise as \(\Lambda(s)/\Gamma_{\mathbb R}(s)\), changed to \(-\tfrac12\) at \(s=0\) only, with `Function.update`. The proof of the trivial zeros, `hurwitzZetaEven_neg_two_mul_nat_add_one`, is therefore just "the conventional value of \(\Gamma_{\mathbb R}(-2(n+1))\) is 0, and \(x/0=0\)"; this value is the true value of \(\zeta\) because Mathlib separately proves that \(\zeta\) is differentiable at every \(s\neq1\). `riemannZeta_neg_nat_eq_bernoulli` gives the values at all non-positive integers, and \(B_3=B_5=\dots=0\) corresponds to the trivial zeros.
 
       The `-2 * (n + 1)` excluded by `RiemannHypothesis` is written in the same way ([[mathlib-riemann-hypothesis]]). In this site's `rh_of_right`, the case \(s=-2k\) (\(k>0\)) of a zero of the cosine factor is handled by this exclusion, written with `(k - 1).toNat` ([item](#/item/endgame-lemmas)).
 
   zeta-nonvanishing-re-one:
     note: |-
-      The 3–4–1 inequality is `norm_LSeries_product_ge_one` in Mathlib: \(|L(1+x,\chi_0)^3L(1+x+iy,\chi)^4L(1+x+2iy,\chi^2)|\ge1\), with \(\chi_0\) the trivial character of the same modulus. From it comes non-vanishing on the line \(\operatorname{Re}s=1\), `LFunction_ne_zero_of_re_eq_one`, with real quadratic characters at \(s=1\) treated separately; the case of ζ, `riemannZeta_ne_zero_of_one_le_re`, follows from the character modulo 1. It also holds at \(s=1\), but only because the conventional value \(\zeta(1)\) is non-zero.
+      The 3–4–1 inequality is `norm_LSeries_product_ge_one` in Mathlib: \(|L(1+x,\chi_0)^3L(1+x+iy,\chi)^4L(1+x+2iy,\chi^2)|\ge1\), with \(\chi_0\) the trivial character of the same modulus. From it comes non-vanishing on the line \(\operatorname{Re}s=1\), `LFunction_ne_zero_of_re_eq_one`, with real quadratic characters at \(s=1\) treated separately; the case of \(\zeta\), `riemannZeta_ne_zero_of_one_le_re`, follows from the character modulo 1. It also holds at \(s=1\), but only because the conventional value \(\zeta(1)\) is non-zero.
 
       The archive uses it in two places (read by us, not run): the second route `Claim.zeta`, and the character families of the windowed criterion (`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/CharFamilyLFunctionNeZeroOfOneLeRe.lean`):
 
@@ -272,7 +272,7 @@ concepts:
 
   riemann-hypothesis:
     note: |-
-      This is Mathlib's form of RH (equivalent form 2); the term-by-term reading and its equivalence with the classical statement are on [[mathlib-riemann-hypothesis]]. The type of the archive's first final theorem `riemannHypothesis` is this constant, and its proof in the archive is third-party checked only ([item](#/item/final-rh)). This site's certified `endgame_riemannHypothesis` derives it under the explicit hypothesis of half-plane non-vanishing, through `rh_of_right`: first the character modulo 1 gives the right-half-plane form for ζ, then the functional equation reflects ([item](#/item/endgame-rh)).
+      This is Mathlib's form of RH (equivalent form 2); the term-by-term reading and its equivalence with the classical statement are on [[mathlib-riemann-hypothesis]]. The type of the archive's first final theorem `riemannHypothesis` is this constant, and its proof in the archive is third-party checked only ([item](#/item/final-rh)). This site's certified `endgame_riemannHypothesis` derives it under the explicit hypothesis of half-plane non-vanishing, through `rh_of_right`: first the character modulo 1 gives the right-half-plane form for \(\zeta\), then the functional equation reflects ([item](#/item/endgame-rh)).
 
   hadamard-product:
     note: |-

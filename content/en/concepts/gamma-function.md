@@ -15,7 +15,7 @@ Integration by parts gives \(\Gamma(s+1)=s\Gamma(s)\) and \(\Gamma(n+1)=n!\). Us
 - **Modulus on the critical line.** By the reflection formula and \(\overline{\Gamma(s)}=\Gamma(\bar s)\), \(|\Gamma(\tfrac12+it)|^2=\Gamma(\tfrac12+it)\Gamma(\tfrac12-it)=\pi/\cosh(\pi t)\).
 - **Uniqueness (Bohr–Mollerup).** On \((0,\infty)\), \(\Gamma\) is the only function with \(\Gamma(1)=1\), \(\Gamma(x+1)=x\Gamma(x)\) and \(\log\Gamma\) convex; the duplication formula can be checked directly from this characterisation.
 
-**Γ_ℝ and Γ_ℂ.** Put
+**\(\Gamma_{\mathbb{R}}\) and \(\Gamma_{\mathbb{C}}\).** Put
 \[
 \Gamma_{\mathbb R}(s)=\pi^{-s/2}\,\Gamma(s/2),\qquad \Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\,\Gamma(s).
 \]
@@ -23,7 +23,7 @@ Integration by parts gives \(\Gamma(s+1)=s\Gamma(s)\) and \(\Gamma(n+1)=n!\). Us
 \[
 \Gamma_{\mathbb R}(s)\,\Gamma_{\mathbb R}(s+1)=\pi^{-s-1/2}\,\Gamma\bigl(\tfrac s2\bigr)\Gamma\bigl(\tfrac{s+1}2\bigr)=\pi^{-s-1/2}\cdot2^{1-s}\sqrt\pi\,\Gamma(s)=\Gamma_{\mathbb C}(s).
 \]
-The archimedean factor of [[riemann-zeta-function|ζ]] is \(\Gamma_{\mathbb R}(s)\); a Dirichlet character takes \(\Gamma_{\mathbb R}(s)\) or \(\Gamma_{\mathbb R}(s+1)\) according to its [[character-parity|parity]] ([[completed-dirichlet-l-function]]).
+The archimedean factor of [[riemann-zeta-function|\(\zeta\)]] is \(\Gamma_{\mathbb R}(s)\); a Dirichlet character takes \(\Gamma_{\mathbb R}(s)\) or \(\Gamma_{\mathbb R}(s+1)\) according to its [[character-parity|parity]] ([[completed-dirichlet-l-function]]).
 
 **Mathlib's convention.** `Complex.Gamma` is a total function \(\mathbb C\to\mathbb C\) and takes the conventional value 0 at the poles \(-n\) (`Complex.Gamma_neg_nat_eq_zero`). So in Mathlib `Gammaℝ s = 0` if and only if \(s=-2n\) with \(n\in\mathbb N\), which is `Complex.Gammaℝ_eq_zero_iff`. Mathematically these points are **poles**, not zeros ([[mathlib-junk-values]]).
 
@@ -33,9 +33,9 @@ The archimedean factor of [[riemann-zeta-function|ζ]] is \(\Gamma_{\mathbb R}(s
 \[
 \int_{\mathbb R}e^{-\pi x^2}|x|^{s}\,\frac{dx}{|x|}=2\int_0^\infty e^{-\pi x^2}x^{s-1}\,dx=\pi^{-s/2}\Gamma(s/2)=\Gamma_{\mathbb R}(s),
 \]
-just as the analogous integral over \(\mathbb Z_p\) gives \((1-p^{-s})^{-1}\) ([[tate-thesis]]). Multiplying the Euler product by it makes the functional equation symmetric, \(\Lambda(1-s)=\Lambda(s)\) ([[completed-zeta]]). The poles of \(\Gamma_{\mathbb R}\) produce the [[trivial-zeros|trivial zeros]] of ζ; since it has no zeros, \(\Lambda\) and ζ have exactly the same zeros in the critical strip.
+just as the analogous integral over \(\mathbb Z_p\) gives \((1-p^{-s})^{-1}\) ([[tate-thesis]]). Multiplying the Euler product by it makes the functional equation symmetric, \(\Lambda(1-s)=\Lambda(s)\) ([[completed-zeta]]). The poles of \(\Gamma_{\mathbb R}\) produce the [[trivial-zeros|trivial zeros]] of \(\zeta\); since it has no zeros, \(\Lambda\) and \(\zeta\) have exactly the same zeros in the critical strip.
 
-Γ decays exponentially in the vertical direction: \(|\Gamma_{\mathbb R}(\sigma+it)|\) is about \(|t|^{(\sigma-1)/2}e^{-\pi|t|/4}\). Since ζ grows at most polynomially in vertical strips, \(\Lambda\) decays rapidly in the vertical direction; this is the analytic basis for shifting lines of integration and for the theta-function representation. Conversely, the factor \(\Gamma_{\mathbb R}(s)/\Gamma_{\mathbb R}(1-s)\) of the asymmetric functional equation has modulus about \((|t|/2\pi)^{\sigma-1/2}\): the exponential decays cancel and only a power remains. This is why ζ grows like \(|t|^{1/2-\sigma}\) in the left half-plane ([[functional-equation-zeta]]).
+\(\Gamma\) decays exponentially in the vertical direction: \(|\Gamma_{\mathbb R}(\sigma+it)|\) is about \(|t|^{(\sigma-1)/2}e^{-\pi|t|/4}\). Since \(\zeta\) grows at most polynomially in vertical strips, \(\Lambda\) decays rapidly in the vertical direction; this is the analytic basis for shifting lines of integration and for the theta-function representation. Conversely, the factor \(\Gamma_{\mathbb R}(s)/\Gamma_{\mathbb R}(1-s)\) of the asymmetric functional equation has modulus about \((|t|/2\pi)^{\sigma-1/2}\): the exponential decays cancel and only a power remains. This is why \(\zeta\) grows like \(|t|^{1/2-\sigma}\) in the left half-plane ([[functional-equation-zeta]]).
 
 ## Examples
 
@@ -49,7 +49,7 @@ just as the analogous integral over \(\mathbb Z_p\) gives \((1-p^{-s})^{-1}\) ([
 
 **Modulus on the critical line.** For \(t=1\): \(|\Gamma(\tfrac12+i)|^2=\pi/\cosh\pi\approx3.1416/11.592\approx0.2710\). Each time \(t\) grows by 1, \(\cosh\pi t\) is multiplied by about \(e^\pi\approx23\): this is the exponential decay in the vertical direction.
 
-**The derivative and Euler's constant.** \(\Gamma'(1)=-\gamma\), with \(\gamma\) [[euler-mascheroni-constant|Euler's constant]]; hence \(\Gamma_{\mathbb R}'(1)=-\tfrac12(\gamma+\log4\pi)\), which is where the conventional value \((\gamma-\log4\pi)/2\) that Mathlib gives ζ at \(s=1\) comes from (`riemannZeta_one`).
+**The derivative and Euler's constant.** \(\Gamma'(1)=-\gamma\), with \(\gamma\) [[euler-mascheroni-constant|Euler's constant]]; hence \(\Gamma_{\mathbb R}'(1)=-\tfrac12(\gamma+\log4\pi)\), which is where the conventional value \((\gamma-\log4\pi)/2\) that Mathlib gives \(\zeta\) at \(s=1\) comes from (`riemannZeta_one`).
 
 ## Role in this problem
 
@@ -60,16 +60,16 @@ just as the analogous integral over \(\mathbb Z_p\) gives \((1-p^{-s})^{-1}\) ([
 
 ## Common pitfalls
 
-- **\(\Gamma_{\mathbb R}(-2n)=0\) is only a convention.** Mathematically \(\Gamma_{\mathbb R}\) has poles at \(-2n\). In the endgame, "\(\Gamma_{\mathbb R}(s)=0\Rightarrow s=-2n\)" is a statement about Mathlib's conventional values. Mathlib even uses this conventional value (together with \(x/0=0\)) to obtain \(\zeta(-2n)=0\); the result is correct because ζ is continuous there ([[trivial-zeros]]). Only the value of ζ at \(s=0\) is fixed separately (\(-\tfrac12\)).
+- **\(\Gamma_{\mathbb R}(-2n)=0\) is only a convention.** Mathematically \(\Gamma_{\mathbb R}\) has poles at \(-2n\). In the endgame, "\(\Gamma_{\mathbb R}(s)=0\Rightarrow s=-2n\)" is a statement about Mathlib's conventional values. Mathlib even uses this conventional value (together with \(x/0=0\)) to obtain \(\zeta(-2n)=0\); the result is correct because \(\zeta\) is continuous there ([[trivial-zeros]]). Only the value of \(\zeta\) at \(s=0\) is fixed separately (\(-\tfrac12\)).
 - **`Gammaℝ` is not `Real.Gamma`.** The first is Deligne's archimedean factor \(\pi^{-s/2}\Gamma(s/2)\), defined on \(\mathbb C\); the second is the Gamma function of a real variable.
-- **Normalisation of Γ_ℂ.** Mathlib's `Gammaℂ s` includes the factor 2; some books leave it out.
-- **Γ has no zeros.** This is all the endgame needs: the Gamma factors do not vanish on the right half-plane, so L-functions and completed L-functions have the same zeros there.
-- **\(\Gamma(s/2)\) and \(\Gamma(s)\) have different poles.** The factor of ζ is \(\Gamma(s/2)\), with poles at \(0,-2,-4,\dots\); the \(\Gamma(s)\) of the asymmetric functional equation has poles at all non-positive integers, hence the condition \(s\notin\{0,-1,-2,\dots\}\) there. The factor \(\Gamma_{\mathbb R}(s+1)\) of an odd character has poles at \(-1,-3,\dots\), which is where the trivial zeros of odd characters lie.
+- **Normalisation of \(\Gamma_{\mathbb{C}}\).** Mathlib's `Gammaℂ s` includes the factor 2; some books leave it out.
+\(- **\Gamma\) has no zeros.** This is all the endgame needs: the Gamma factors do not vanish on the right half-plane, so L-functions and completed L-functions have the same zeros there.
+- **\(\Gamma(s/2)\) and \(\Gamma(s)\) have different poles.** The factor of \(\zeta\) is \(\Gamma(s/2)\), with poles at \(0,-2,-4,\dots\); the \(\Gamma(s)\) of the asymmetric functional equation has poles at all non-positive integers, hence the condition \(s\notin\{0,-1,-2,\dots\}\) there. The factor \(\Gamma_{\mathbb R}(s+1)\) of an odd character has poles at \(-1,-3,\dots\), which is where the trivial zeros of odd characters lie.
 
 ## Sources
 
-- E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis* (Whittaker–Watson 1927): the Gamma function, reflection and duplication formulas, Stirling's formula.
-- E. Artin, *The Gamma Function* (Artin 1964): the Bohr–Mollerup characterisation.
+\(- E\). T. Whittaker, G. N. Watson, *A Course of Modern Analysis* (Whittaker–Watson 1927): the Gamma function, reflection and duplication formulas, Stirling's formula.
+\(- E\). Artin, *The Gamma Function* (Artin 1964): the Bohr–Mollerup characterisation.
 - Tate 1967: the archimedean local factor.
 - Davenport 2000: the role of the Gamma function in the functional equations.
 - Mathlib (commit `0df444a360eaa60ab8c11dca51a86af692955474`): `Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean` (`Complex.GammaIntegral`, `Complex.Gamma`, `Complex.Gamma_eq_integral`, `Complex.Gamma_add_one`, `Complex.Gamma_nat_eq_factorial`, `Complex.Gamma_neg_nat_eq_zero`); `Mathlib/Analysis/SpecialFunctions/Gamma/Beta.lean` (`Complex.Gamma_mul_Gamma_one_sub`, `Complex.Gamma_ne_zero`, `Complex.Gamma_eq_zero_iff`, `Complex.Gamma_ne_zero_of_re_pos`, `Complex.differentiable_one_div_Gamma`, `Complex.Gamma_mul_Gamma_add_half`); `Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean` (`Complex.Gammaℝ`, `Complex.Gammaℂ`, `Complex.Gammaℝ_ne_zero_of_re_pos`, `Complex.Gammaℝ_eq_zero_iff`, `Complex.Gammaℝ_one`, `Complex.Gammaℝ_residue_zero`); `Mathlib/Analysis/SpecialFunctions/Gamma/BohrMollerup.lean`; `Mathlib/Analysis/SpecialFunctions/Gaussian/GaussianIntegral.lean` (`Complex.Gamma_one_half_eq`); `Mathlib/NumberTheory/Harmonic/GammaDeriv.lean` (`Complex.hasDerivAt_Gamma_one`, `Complex.hasDerivAt_Gammaℝ_one`).

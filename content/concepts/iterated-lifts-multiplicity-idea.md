@@ -44,7 +44,7 @@
 
 **链为什么便宜.** 在整数一侧，主线论文用两个检验说明朴素的类比为什么失败：把辅助多项式升到 \(m\) 次方，次数与消失阶同比例增长，Chebyshev 型界的常数不动；在一个 CM 点处对模形式求高阶导数，惰性素数处的可除性只按 \(2n/(p^2-1)\) 的速率增长，远小于所需的每个素数 \(a/p\) 量级 {{status:paper}}。链的不同之处在于：每加一次提升，可除性与阿基米德大小同时乘以一个固定的量，而链两端的“边界代价”不变。增益与代价都随 \(m\) 线性增长，边界代价被 \(m\) 摊薄，这正是 Stepanov 平衡的形状。
 
-**玩具模型的三个缺陷，链怎样修补.** ζ 情形导读用双纽线数 \(A_n=\mathrm{sl}^{(n)}(0)\) 作玩具：它们在惰性素数处的可除指数是光滑的 \(np/(p^2-1)\)，但有三个缺陷（[[invariant-derivation-cm-idea]]）。其一，取整：每个素数的指数差 1，累计 \(\sum_{p\le n}\log p\approx n\)，与一次项一样大；修补是把单个数换成格之间的映射，可除性按秩平均，不再对每个素数取整一次。其二，只有惰性素数出现，权为 \(1-\chi(p)\)；修补是宿主域上的特征平均，把 \(G-G_\chi\) 换成所需的正组合。其三，大小：\(\log|A_n|\approx n\log n\)，而惰性素数只贡献 \(\tfrac12n\log n\)，不等式差了一倍；修补是换成 Gauss 型的 theta 级数，大小变成约 \(\sqrt{a!}\)。链是在这三项修补之上再加的一层：它把每个素数处的可除性放大 \(m\) 倍，而不放大边界代价 {{status:paper}}。
+**玩具模型的三个缺陷，链怎样修补.** \(\zeta\) 情形导读用双纽线数 \(A_n=\mathrm{sl}^{(n)}(0)\) 作玩具：它们在惰性素数处的可除指数是光滑的 \(np/(p^2-1)\)，但有三个缺陷（[[invariant-derivation-cm-idea]]）。其一，取整：每个素数的指数差 1，累计 \(\sum_{p\le n}\log p\approx n\)，与一次项一样大；修补是把单个数换成格之间的映射，可除性按秩平均，不再对每个素数取整一次。其二，只有惰性素数出现，权为 \(1-\chi(p)\)；修补是宿主域上的特征平均，把 \(G-G_\chi\) 换成所需的正组合。其三，大小：\(\log|A_n|\approx n\log n\)，而惰性素数只贡献 \(\tfrac12n\log n\)，不等式差了一倍；修补是换成 Gauss 型的 theta 级数，大小变成约 \(\sqrt{a!}\)。链是在这三项修补之上再加的一层：它把每个素数处的可除性放大 \(m\) 倍，而不放大边界代价 {{status:paper}}。
 
 **大小也要算到一次项.** 只要阶的比较对就够了吗？不够：可除性一侧与大小一侧的主项都约为 \(x\log x\) 量级，要得到平方根的节省，必须把两侧精确到一次项（[[engine-square-root-saving]]）。所以第 9 条才需要 Chowla–Selberg 公式：一次项里的常数是 CM 曲线的周期，它带着一个 \(L'/L(1,\chi)\)，与素数一侧的同一个常数相消。论证能成立，靠的是两侧产生同一个一次项。
 
@@ -74,7 +74,7 @@
 
 - 公告（alpoge-remark）第 1 页（链长约 \(\sqrt X\) 与“模仿重数”）、第 3 页、时间线第 8–10 条。
 - 主线论文（paper-adriazola-route）§1.2（概述：重数、增益、阿基米德侧）、§3.1 Theorem 3.1（Stepanov–Bombieri）、§4.1 Proposition 4.1（簿记与三种误差形状）、§4.2 Proposition 4.3（Selberg 积分的检验）、§4.4（CM 点处 Taylor 系数的检验）、§4.5（增益、赋值估计、`LinkG`）、§6（R1–R3）、§9.1 Proposition 9.1（秩与大小）、§10（“每次提升贡献一份 \(\operatorname{ph}(a_t)\)”）。
-- ζ 情形导读（paper-rubinstein-zeta）§I.7（提升与复合）、§I.8（\(m\approx\sqrt x\) 的平衡）、§I.9。
+\(- \zeta\) 情形导读（paper-rubinstein-zeta）§I.7（提升与复合）、§I.8（\(m\approx\sqrt x\) 的平衡）、§I.9。
 - 代码地图导读（paper-jaswal-zenodo）§4.2、§7 Table 3 第 8–10 条（`RankVal`、`LinkG`、`IntInert`、`LinkDIVt`、`SiegelMassRatioCM`）。
 - 归档：`src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean`（`RankVal`）、`src/Formalism/LocalRingCardinality/DataParams₂.lean`（`delta1`）、`src/Formalism/LocalRingCardinality/Params.lean`（`Ranks`），本站读过。
 - Stepanov 1969；Siegel 质量公式与 Chowla–Selberg 公式按标准文献。

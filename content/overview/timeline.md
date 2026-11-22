@@ -10,7 +10,7 @@
 | 11-20 13:58 | Lean Zulip 开设主讨论帖，开始在两台机器上编译 | — |
 | 11-20 15:01–15:06 | 只导入 Mathlib 的 challenge 写出；第一个带 comparator 配置的镜像建立 | — |
 | 11-20 16:43 | MIT 完成全部 175,187 个模块的编译（8 台 192 核机器，约一小时） | {{status:third-party}} |
-| 11-20 约 18:17 | `leanchecker` 逐模块内核重放 175,187 / 175,187 通过 | {{status:third-party}} |
+| 11-20 约 18:17 | `leanchecker` 逐模块内核重放 \(175,187 / 175,187\) 通过 | {{status:third-party}} |
 | 11-20 约 18:18 | 另一份独立的、路线不同的 940 页 GRH 证明尝试公布 | — |
 | 11-20 18:41 / 19:03 | 官方默认内核与 paranoid 内核对完整导出开始（单线程）；`lake comparator` 的内核阶段开始 | {{status:third-party}} |
 | 11-20 19:05 | nanoda 接受完整导出；`lake comparator --paranoid` 的陈述比对与公理检查通过 | {{status:third-party}} |
@@ -22,10 +22,10 @@
 | 11-21 12:46 | 开发的本原特征陈述与一份独立写成的 GRH 陈述的机器等价证明 | {{status:third-party}} |
 | 11-21 13:55 | 社区博客发表联合声明 | {{status:third-party}} |
 | 11-21 18:07 / 19:32 | MIT 在沙箱内完成 `lake build Main`，沙箱导出与已发布的导出逐字节相同 | {{status:third-party}} |
-| 11-21 20:03 / 20:28 | 只做 ζ 的 164 页导读、73 页的文献归属笔记发布 | {{status:paper}} |
+| 11-21 20:03 / 20:28 | 只做 \(\zeta\) 的 164 页导读、73 页的文献归属笔记发布 | {{status:paper}} |
 | 11-21 21:14 | 主线论文（67 页的端到端重构）最后一次提交 | {{status:paper}} |
 | 11-21 23:02 | MIT：con-ron `--compare` 通过 | {{status:third-party}} |
-| 11-22 02:29–04:16 | MIT：与 Robin 判据的独立形式化合并，得到不含 ζ 的 Robin 与 Lagarias 不等式 | {{status:third-party}} |
+| 11-22 02:29–04:16 | MIT：与 Robin 判据的独立形式化合并，得到不含 \(\zeta\) 的 Robin 与 Lagarias 不等式 | {{status:third-party}} |
 | 11-22 13:22 | 以独立写成的 RH 与 GRH 陈述为 challenge 的 con-leche `--compare` 通过（单一报告） | {{status:third-party}} |
 | 11-22 14:09 | 社区仓库升级到 Lean 与 Mathlib v4.36.0，删去 15,068 个不可达文件；陈述文件不变 | {{status:third-party}} |
 | 11-22 | 本站：下载并核对哈希、静态审查源码、用 comparator 核验末端推导 | {{status:certified}} |
@@ -48,7 +48,7 @@
 
 ## 导读与重构
 
-从 11-20 晚到 11-22，出现了十余份导读、重构与蓝图：一份 11 页的架构导读与一本中英双语的科普书（11-20），一份逐步给出代码位置的 54 页读者导读与一份 137 页的长篇讲解（11-21 至 22），只做 ζ 的 164 页导读与 73 页的文献归属笔记（11-21 晚），以及本站的主线论文：一份 67 页的端到端重构，11-21 21:14 最后一次提交 {{status:paper}}。它们都由 AI 大量参与写成，都没有经过外部审阅；目前还没有经人审阅的完整自然语言证明 {{status:unverified}}。同日公布的另一份 940 页 GRH 证明尝试路线完全不同，不是这份开发的导读 {{status:unverified}}。各份文本与它们覆盖的部分见[文献](#/papers)。
+从 11-20 晚到 11-22，出现了十余份导读、重构与蓝图：一份 11 页的架构导读与一本中英双语的科普书（11-20），一份逐步给出代码位置的 54 页读者导读与一份 137 页的长篇讲解（11-21 至 22），只做 \(\zeta\) 的 164 页导读与 73 页的文献归属笔记（11-21 晚），以及本站的主线论文：一份 67 页的端到端重构，11-21 21:14 最后一次提交 {{status:paper}}。它们都由 AI 大量参与写成，都没有经过外部审阅；目前还没有经人审阅的完整自然语言证明 {{status:unverified}}。同日公布的另一份 940 页 GRH 证明尝试路线完全不同，不是这份开发的导读 {{status:unverified}}。各份文本与它们覆盖的部分见[文献](#/papers)。
 
 ## MIT 的核验记录（截至 2026-11-22 16:20 UTC）
 
@@ -58,13 +58,13 @@
 |---|---|
 | 用 `lean` 构建全部 175,187 个模块 | 通过，0 错误 |
 | 五个定理的 `#print axioms` | 通过：`[propext, Classical.choice, Quot.sound]` |
-| `leanchecker` 逐模块内核重放 | 175,187 / 175,187 通过 |
+| `leanchecker` 逐模块内核重放 | \(175,187 / 175,187\) 通过 |
 | nanoda（完整导出） | 接受 |
 | lean4lean（逐模块） | 通过 |
 | con-leche（完整导出）与 con-leche `--compare` | 接受；五个定理均由解答证成 |
 | con-ron `--compare` | 接受（11-21 23:02） |
 | 离线沙箱 `lake build Main` | 通过；导出与已发布的导出逐字节相同 |
-| 与 Robin 判据的形式化合并 | 得到不含 ζ 的 Robin 与 Lagarias 不等式 |
+| 与 Robin 判据的形式化合并 | 得到不含 \(\zeta\) 的 Robin 与 Lagarias 不等式 |
 | Lean 官方默认内核与 paranoid 内核（完整导出） | **运行中，尚无结论** |
 | `lake comparator`（v4.36.0）全流程 | **运行中**：陈述比对与公理检查已通过，内核阶段未完 |
 
@@ -80,14 +80,14 @@ Lean 官方内核对完整导出的检查与 `lake comparator` 全流程的最�
 
 ## 出处
 
-- 公告：Levent Alpöge，*remark.pdf*，PDF CreationDate 2026-11-20 12:52:48 UTC，<https://alpo.ge/remark.pdf>（第 2 页脚注 2：约 25 万页的文本；第 3–4 页：20 步时间线）。
+- 公告：Levent Alpöge，*`remark.pdf`*，PDF CreationDate 2026-11-20 12:52:48 UTC，<https://alpo.ge/remark.pdf>（第 2 页脚注 2：约 25 万页的文本；第 3–4 页：20 步时间线）。
 - 归档：Lean 4 源码 `lean.tar.gz`，<https://alpo.ge/lean.tar.gz.part01> … `part14`，SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`。
 - Lean Zulip 主讨论帖 “Discussion: Alpöge Proves the Riemann Hypothesis”：开帖（Jack McCarthy，11-20 13:58，<https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642224678>）；challenge 的写法（Floris van Doorn，11-20 15:01，<https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642244078>）；第一次完整编译（Andrew Sutherland，11-20 16:55，<https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642277830>）；nanoda 接受（11-20 19:09，<https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642313194>）；独立检查器汇总（Szymon Teżewski，11-20 22:06，<https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642355040>）；四问的状态（Kevin Buzzard，11-20 23:25，<https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642370013>）；转向理解与清理（Kim Morrison，11-21 01:07，<https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642386327>）；转入社区仓库（11-21 03:24，<https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642409652>）；导出逐字节相同（Ishaan Dixit，11-21 07:58，<https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642441508>）；导读与笔记的发布（Michael Rubinstein 11-21 20:03，Robin Zhang 11-21 20:28）；“mostly cultural”（Andrew Sutherland，11-22 16:50，<https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642680277>）。
 - 方法论四问：Kevin Buzzard，“…and the proof is checked in Lean”，2026-11-12，<https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/>。
 - 社区仓库：<https://github.com/leanprover-community/riemann-hypothesis>，第一个提交 `40e56bab026552e089d7afcfeff08d2defb9c005`；issue #34（11-21 12:46，<https://github.com/leanprover-community/riemann-hypothesis/issues/34>）；PR #88（11-22 13:22，<https://github.com/leanprover-community/riemann-hypothesis/pull/88>）；PR #66（11-22 14:09 合并，<https://github.com/leanprover-community/riemann-hypothesis/pull/66>）。
 - 社区博客：Lean 社区博客联合声明 “Lean verification of the Riemann Hypothesis”，2026-11-21，<https://leanprover-community.github.io/blog/posts/riemann-hypothesis/>。
 - MIT 的核验记录：Andrew Sutherland，<https://math.mit.edu/~drew/grh/>，2026-11-22 16:20 UTC 的状态；更早的快照为 04:35 UTC。
-- 导读与重构：主线论文 J. Adriazola，*An End-to-End Reconstruction of the Alpöge–Claude Route to the Riemann Hypothesis*（仓库 <https://github.com/jimjamzola/RH-Alpoge-Reconstruction>，提交 `932c30f8c4d7eb5f36fd2f87438cd984bf7e553c`，2026-11-21 21:14 UTC）；M. Rubinstein 等的 ζ 情形导读；M. Jaswal 的读者导读（Zenodo）；B. Kramer 的长篇讲解（Zenodo）；Robin Zhang 的文献归属笔记（IHES）；B. Naskręcki 的架构导读；The Omega Institute 的科普书。书目见[文献](#/papers)“重构与导读”一组。
+- 导读与重构：主线论文 J. Adriazola，*An End-to-End Reconstruction of the Alpöge–Claude Route to the Riemann Hypothesis*（仓库 <https://github.com/jimjamzola/RH-Alpoge-Reconstruction>，提交 `932c30f8c4d7eb5f36fd2f87438cd984bf7e553c`，2026-11-21 21:14 UTC）；M. Rubinstein 等的 \(\zeta\) 情形导读；M. Jaswal 的读者导读（Zenodo）；B. Kramer 的长篇讲解（Zenodo）；Robin Zhang 的文献归属笔记（IHES）；B. Naskręcki 的架构导读；The Omega Institute 的科普书。书目见[文献](#/papers)“重构与导读”一组。
 - 另一份 GRH 尝试：A. M. Masullo，*The Music of the Primes*，2026-11-20，经 Ravi Vakil 的博客 “Hurried Announcement” 发布（<https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/>）。
 - 发现时间的新闻写法：Quanta Magazine 滚动更新，<https://www.quantamagazine.org/updates/transformation/>。
 - 本站：审查报告（2026-11-22，未公开）；本仓库 `lean/comparator/endgame.json` 与 `lean/comparator/endgame-axioms.txt`。

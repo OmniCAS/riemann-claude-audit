@@ -58,7 +58,7 @@ abbrev GlobalTheory.Published.UnusedSlot72 : Prop := True
 - 本站审查报告（2026-11-22，未公开）§2（构建配置与规模）、§4（风险构造扫描）、§7（12 处平凡定义的计数）。
 - 归档：`src/Main.lean`；`src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/DiscreteSpectrumResidualClassification.lean`（`GlobalTheory.Published.UnusedSlot72`）；`src/Formalism/LocalRingCardinality/RankBoundMonotoneInDimension.lean`（`chainEx`）。
 - MIT 的核验记录（verify-mit-sutherland）：构建与 `#print axioms`；社区仓库的核验笔记（repo-community-notes）：规模与元编程。
-- 死代码的估计：约 9% 的安全裁剪见 repo-community-issue3；未被用到的声明 256,620 / 1,061,531（约 24%）见 data-shore-dependencies 与 zulip-main；导出层的去重见 zc-clary-dedup。
+- 死代码的估计：约 9% 的安全裁剪见 repo-community-issue3；未被用到的声明 \(256,620 / 1,061,531\)（约 24%）见 data-shore-dependencies 与 zulip-main；导出层的去重见 zc-clary-dedup。
 - 名不副实的中间陈述：repo-community-issue39；代码地图导读（paper-jaswal-zenodo）关于局部参数映射的说明。
 - 宇宙与公理强度：zm-carneiro-universes、zm-riou-universes、zm-chow-zfc。
 - 四问的框架：blog-xena-checked-in-lean。

@@ -12,14 +12,14 @@ Separately, our static reading of the source is labelled “code review” {{sta
 
 | Layer | Content | Status |
 |---|---|---|
-| Endgame | (S1)–(S4) derived from half-plane non-vanishing (ZF∗); the comparator accepts with exit code 0, the four theorems use only the three standard axioms | {{status:certified}} |
+| Endgame | (S1)–(S4) derived from half-plane non-vanishing \((\mathrm{ZF}\ast)\); the comparator accepts with exit code 0, the four theorems use only the three standard axioms | {{status:certified}} |
 | Faithfulness of the statements | the five final theorems use only Mathlib's definitions; no name is redefined or shadowed | {{status:code-review}} |
 | Machine comparison of the statements | the `--compare` runs of con-leche and con-ron both confirm that the five theorems are justified by the solution | {{status:third-party}} |
 | Build configuration and risky constructs | no `sorry`, `axiom`, `native_decide`, `unsafe` anywhere; the metaprogramming does not bypass the kernel | {{status:code-review}} |
-| The whole development holds in the kernel | full build, `#print axioms`, module-by-module `leanchecker` replay 175,187 / 175,187, nanoda, con-leche, lean4lean and others | {{status:third-party}} |
+| The whole development holds in the kernel | full build, `#print axioms`, module-by-module `leanchecker` replay \(175,187 / 175,187\), nanoda, con-leche, lean4lean and others | {{status:third-party}} |
 | The last two machine checks | the official kernel on the full export, the full `lake comparator` run: still running at 16:20 UTC | {{status:unverified}} |
 | Analytic frame | windowed Landau criterion, accounting of the chain, inert-prime identity, from the excess to a bound at a point, auxiliary primes: proved in the text of the main-line paper | {{status:paper}} |
-| Geometric core | gain at inert primes, loss, heights and the CM period, covolumes, frame theorem, Ш window bound, seesaw and records: reconstructed by the main-line paper from the Lean text | {{status:unverified}} |
+| Geometric core | gain at inert primes, loss, heights and the CM period, covolumes, frame theorem, \(\text{Ш}\) window bound, seesaw and records: reconstructed by the main-line paper from the Lean text | {{status:unverified}} |
 | Internal packages and the literature boundary | the seven internal packages PC-1 to PC-7 not fully read; the literature statements of the development not compared with their sources | {{status:unverified}} |
 | Some ideas of the announcement | Stepanov determinant, \(W(1_S)\ge0\), the identity \(q^N=M^k+R\), the sixfold cover, the \(\tfrac23\) accounting: no counterpart found in the code read so far | {{status:unverified}} |
 | Out of scope | GRH for Dedekind zeta functions, Hecke L-functions, general automorphic L-functions: not among the statements | {{status:code-review}} |
@@ -51,7 +51,7 @@ Code review is listed separately because what it checks is special: the kernel g
 
 **One sentence, two dimensions.** Consider “for every Dirichlet character \(\chi\) modulo 7, \(L(s,\chi)\neq0\) on \(\operatorname{Re}s>\tfrac12\)”. As a Lean theorem it is the case \(N=7\) of (S2), labelled {{status:third-party}}. As mathematics it depends on the load-bearing points (B), (C), (D), labelled {{status:unverified}}. Both labels are right; they answer different questions.
 
-**Taking the weakest step.** The critical-line statement (S4) for the primitive character \(\chi_{-4}\) passes through three steps: the deep statement (ZF∗) (third-party) → the endgame proposition “critical line for primitive characters” (certified) → (S4). So the status of (S4) for \(\chi_{-4}\) is third-party. On its own, the endgame lemma “for \(\operatorname{Re}s>0\) the Euler factor \(1-\chi(p)p^{-s}\neq0\)” is certified: for example at \(p=3\), \(s=0.6\) we have \(|3^{-0.6}|\approx0.517<1\), and in general \(|\chi(p)p^{-s}|\le p^{-\operatorname{Re}s}<1\).
+**Taking the weakest step.** The critical-line statement (S4) for the primitive character \(\chi_{-4}\) passes through three steps: the deep statement \((\mathrm{ZF}\ast)\) (third-party) \(\to\) the endgame proposition “critical line for primitive characters” (certified) \(\to\) (S4). So the status of (S4) for \(\chi_{-4}\) is third-party. On its own, the endgame lemma “for \(\operatorname{Re}s>0\) the Euler factor \(1-\chi(p)p^{-s}\neq0\)” is certified: for example at \(p=3\), \(s=0.6\) we have \(|3^{-0.6}|\approx0.517<1\), and in general \(|\chi(p)p^{-s}|\le p^{-\operatorname{Re}s}<1\).
 
 **Three labels on one page.** The page on the [[windowed-landau-criterion|windowed Landau criterion]] carries all three kinds of label: the development's statement `UpperTheory.Comparison₂.formB` is our reading (code review); its Lean proof is covered by the third-party replay of all modules (third-party); its mathematical proof is given in the text of the main-line paper (text reconstruction). Each claim has its own basis, and they cannot be merged into “the criterion is verified”.
 

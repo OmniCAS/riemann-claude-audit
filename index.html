@@ -3,7 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>黎曼猜想的一份 Lean 开发 · 概念、证明结构与核验</title>
+    <title>黎曼猜想：一份声称的 Lean 证明 · 导读与核验</title>
+    <meta name="description" content="一份声称证明黎曼猜想的 Lean 开发的导读：陈述、思想来源、论证结构、每一步的核验状态与计算。它不是经人审阅的证明；黎曼猜想仍是公开问题。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="黎曼猜想：一份声称的 Lean 证明 · 导读与核验" />
+    <meta property="og:description" content="陈述、思想来源、论证结构、每一步的核验状态与计算。不是经人审阅的证明；黎曼猜想仍是公开问题。" />
+    <meta name="theme-color" content="#0d6b63" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <script>
       // Assets are relative and the /web router does not add the trailing slash itself.
       if (!location.pathname.endsWith("/") && !/\.[a-z0-9]+$/i.test(location.pathname)) {
@@ -19,14 +25,17 @@
     <header class="topbar">
       <a class="brand" href="#/">
         <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true">
-          <circle cx="17" cy="17" r="14.5" />
-          <path d="M17 5.5V28.5" />
-          <circle class="brand-dot" cx="17" cy="11.5" r="1.9" />
-          <circle class="brand-dot" cx="17" cy="22.5" r="1.9" />
+          <rect class="brand-strip" x="1.5" y="1.5" width="31" height="31" rx="8" />
+          <path class="brand-edge" d="M10 6V28M24 6V28" />
+          <path class="brand-line" d="M17 4.5V29.5" />
+          <circle class="brand-dot" cx="17" cy="9.5" r="1.9" />
+          <circle class="brand-dot" cx="17" cy="15" r="1.9" />
+          <circle class="brand-dot" cx="17" cy="19.5" r="1.9" />
+          <circle class="brand-dot" cx="17" cy="25.5" r="1.9" />
         </svg>
         <span class="brand-text">
-          <strong>黎曼猜想的一份 Lean 开发</strong>
-          <small>概念 · 证明结构 · 核验</small>
+          <strong>黎曼猜想：一份声称的 Lean 证明</strong>
+          <small>导读 · 核验 · 计算</small>
         </span>
       </a>
       <nav class="nav" id="tabs" aria-label="主导航"></nav>

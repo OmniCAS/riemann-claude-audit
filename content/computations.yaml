@@ -10,7 +10,7 @@
 computations:
   - id: zeta-zeros-1000
     part: part-statement
-    title: "ζ 在高度 1000 以下的零点都在临界线上"
+    title: "\\(\\zeta\\) 在高度 1000 以下的零点都在临界线上"
     claim: "临界带 \\(0<\\operatorname{Re}s<1\\) 中虚部在 \\((0,1000]\\) 内的零点都在 \\(\\operatorname{Re}s=\\tfrac12\\) 上，并且都是单零点。"
     scale: "\\(0<\\operatorname{Im}s\\le1000\\) 的全部 649 个零点；Hardy 函数在 \\([0,1000]\\) 上取 100,000 个格点。"
     method: "Hardy 函数 \\(Z(t)=e^{i\\vartheta(t)}\\zeta(\\tfrac12+it)\\) 是实值函数，它的每一次变号都是线上的一个零点。在步长 0.01 的格点上数变号，再与另一种方法得到的个数比较：mpmath 的 `nzeros(1000)` 用 Gram 点与 Turing 方法数整个临界带中高度 1000 以下的零点。两种计数相等，就说明带内的零点都在线上；单零点是因为每个变号区间只含一个零点。mpmath，15 位有效数字。"
@@ -25,20 +25,20 @@ computations:
     title: "函数方程、Gauss 和与正交关系：模不超过 30 的全部特征"
     claim: "\\(\\xi(s)=\\tfrac12s(s-1)\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)\\) 满足 \\(\\xi(s)=\\xi(1-s)\\)；对模 \\(q\\) 的本原特征 \\(\\chi\\)（\\(\\chi(-1)=(-1)^a\\)），\\(|\\tau(\\chi)|^2=q\\)，并且 \\(\\Lambda(s,\\chi)=(q/\\pi)^{(s+a)/2}\\Gamma(\\tfrac{s+a}2)L(s,\\chi)\\) 满足 \\(\\Lambda(s,\\chi)=\\dfrac{\\tau(\\chi)}{i^a\\sqrt q}\\Lambda(1-s,\\bar\\chi)\\)；两条正交关系；模 \\(q\\) 的本原特征有 \\(\\sum_{d\\mid q}\\mu(q/d)\\varphi(d)\\) 个；\\(\\zeta(-2n)=0\\)，\\(\\zeta(1-2n)=-B_{2n}/(2n)\\)，\\(\\zeta(0)=-\\tfrac12\\)。"
     scale: "模 \\(q\\le30\\) 的全部 278 个特征，其中非平凡的本原特征 167 个；函数方程在 501 个随机点上检验（每个本原特征 3 个，\\(-1\\le\\operatorname{Re}s\\le2\\)，\\(|\\operatorname{Im}s|\\le20\\)）；\\(\\xi\\) 在 50 个随机点上；\\(n=1,\\dots,30\\)。"
-    method: "特征按 \\((\\mathbb Z/q)^\\times\\) 的结构逐个素数幂构造，相位是精确的有理数。本原性按定义判断：对每个真因子 \\(d\\mid q\\)，特征在 \\(n\\equiv1\\pmod d\\) 的单位上不全为 1。L 函数由 mpmath 经 Hurwitz ζ 求值，30 位有效数字。"
+    method: "特征按 \\((\\mathbb Z/q)^\\times\\) 的结构逐个素数幂构造，相位是精确的有理数。本原性按定义判断：对每个真因子 \\(d\\mid q\\)，特征在 \\(n\\equiv1\\pmod d\\) 的单位上不全为 1。\\(L\\) 函数由 mpmath 经 Hurwitz \\(\\zeta\\) 求值，30 位有效数字。"
     result: "本原特征的个数对每个 \\(q\\le30\\) 都与公式相符。正交关系的最大误差 \\(4\\times10^{-30}\\)；\\(\\bigl||\\tau(\\chi)|^2-q\\bigr|\\) 最大 \\(2\\times10^{-29}\\)；函数方程的最大相对误差 \\(3\\times10^{-30}\\)；\\(\\xi(s)=\\xi(1-s)\\) 的最大相对误差 \\(2\\times10^{-30}\\)；\\(\\zeta(-2n)\\) 为 0，\\(\\zeta(1-2n)=-B_{2n}/(2n)\\) 对 \\(n\\le30\\) 成立。全部误差都在 \\(10^{-20}\\) 以内。"
-    meaning: "第一部写下的函数方程、根数 \\(\\tau(\\chi)/(i^a\\sqrt q)\\) 的归一化与 Γ 因子没有抄错符号或因子。末端推导正是用函数方程把 \\(\\operatorname{Re}s>\\tfrac12\\) 上的非零性搬到 \\(\\operatorname{Re}s<\\tfrac12\\)（[[endgame-reduction]]）。这些都是经典定理；计算只核对式子的写法。"
+    meaning: "第一部写下的函数方程、根数 \\(\\tau(\\chi)/(i^a\\sqrt q)\\) 的归一化与 \\(\\Gamma\\) 因子没有抄错符号或因子。末端推导正是用函数方程把 \\(\\operatorname{Re}s>\\tfrac12\\) 上的非零性搬到 \\(\\operatorname{Re}s<\\tfrac12\\)（[[endgame-reduction]]）。这些都是经典定理；计算只核对式子的写法。"
     script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/dirichlet_checks.py fe 30"
     output: scripts/computations/out/dirichlet_fe.txt
     concepts: [functional-equation-zeta, completed-zeta, trivial-zeros, functional-equation-dirichlet, completed-dirichlet-l-function, gauss-sum, character-orthogonality, primitive-character-conductor]
 
   - id: zero-free-boxes
     part: part-statement
-    title: "小模数的 L 函数在临界线右侧的方盒中没有零点"
-    claim: "对 ζ 与模 \\(3\\le q\\le13\\) 的每个非平凡本原特征 \\(\\chi\\)，\\(L(s,\\chi)\\) 在方盒 \\([0.51,3]\\times[-30,30]\\) 中没有零点。"
-    scale: "ζ 与模 3 到 13 的全部 37 个非平凡本原特征，共 38 个函数；每个方盒的高度范围是 \\([-30,30]\\)；边界上共计算了 227,088 个函数值。"
-    method: "辐角原理：沿方盒的边界追踪 \\(\\arg f\\)，绕数就是盒中零点的个数；ζ 取 \\(f(s)=(s-1)\\zeta(s)\\) 以去掉极点。步长自适应，保证每一步辐角的变化小于 0.4，并记录边界上 \\(|f|\\) 的最小值。作为对照，同一个程序在包含临界线的方盒 \\([0.49,3]\\times[-30,30]\\) 中数出线上的零点，说明它确实看得见零点。mpmath，15 位有效数字。"
-    result: "38 个函数在 \\([0.51,3]\\times[-30,30]\\) 中的零点个数全是 0，绕数离最近整数的距离不超过 \\(6\\times10^{-14}\\)。包含临界线的方盒中共数出 998 个零点：ζ 是 6 个（\\(\\pm14.13\\)、\\(\\pm21.02\\)、\\(\\pm25.01\\)），各个 L 函数在 16 到 31 个之间。边界上 \\(|f|\\) 的最小值约为 0.011。"
+    title: "小模数的 \\(L\\) 函数在临界线右侧的方盒中没有零点"
+    claim: "对 \\(\\zeta\\) 与模 \\(3\\le q\\le13\\) 的每个非平凡本原特征 \\(\\chi\\)，\\(L(s,\\chi)\\) 在方盒 \\([0.51,3]\\times[-30,30]\\) 中没有零点。"
+    scale: "\\(\\zeta\\) 与模 3 到 13 的全部 37 个非平凡本原特征，共 38 个函数；每个方盒的高度范围是 \\([-30,30]\\)；边界上共计算了 227,088 个函数值。"
+    method: "辐角原理：沿方盒的边界追踪 \\(\\arg f\\)，绕数就是盒中零点的个数；\\(\\zeta\\) 取 \\(f(s)=(s-1)\\zeta(s)\\) 以去掉极点。步长自适应，保证每一步辐角的变化小于 0.4，并记录边界上 \\(|f|\\) 的最小值。作为对照，同一个程序在包含临界线的方盒 \\([0.49,3]\\times[-30,30]\\) 中数出线上的零点，说明它确实看得见零点。mpmath，15 位有效数字。"
+    result: "38 个函数在 \\([0.51,3]\\times[-30,30]\\) 中的零点个数全是 0，绕数离最近整数的距离不超过 \\(6\\times10^{-14}\\)。包含临界线的方盒中共数出 998 个零点：\\(\\zeta\\) 是 6 个（\\(\\pm14.13\\)、\\(\\pm21.02\\)、\\(\\pm25.01\\)），各个 \\(L\\) 函数在 16 到 31 个之间。边界上 \\(|f|\\) 的最小值约为 0.011。"
     meaning: "这是开发的深部陈述（[[deep-statement-every-character]]：\\(\\operatorname{Re}s>\\tfrac12\\) 中不为零）在有限方盒中的数值样本。盒子之外的高度、\\(0.5<\\operatorname{Re}s<0.51\\) 的窄条和更大的模数都没有覆盖。它让陈述的含义具体化，不检验开发的任何一步，也不是 GRH 的证据：这个范围内的 GRH 早已被严格的计算验证过。"
     script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/dirichlet_checks.py boxes 13 30"
     output: scripts/computations/out/dirichlet_boxes.txt
@@ -110,12 +110,12 @@ computations:
 
   - id: theta-genus
     part: part-chain
-    title: "θ 级数与 Siegel–Weil 公式：最小的情形"
-    claim: "\\(\\mathbb Z^4\\) 与 \\(\\mathbb Z^8\\) 的亏格只有一个类，θ 级数就是 Eisenstein 级数：\\(r_4(n)=8\\sum_{d\\mid n,\\,4\\nmid d}d\\)，\\(r_8(n)=16\\sum_{d\\mid n}(-1)^{n+d}d^3\\)。判别式 \\(-23\\) 的正定二元型的亏格有三个类：\\(Q_1=x^2+xy+6y^2\\)，\\(Q_2,Q_3=2x^2\\pm xy+3y^2\\)，各自 \\(|O^+(Q)|=2\\)。单个类的 θ 级数不是 Eisenstein 级数，但亏格上的平均是：\\(r_{Q_1}(n)+r_{Q_2}(n)+r_{Q_3}(n)=2\\sum_{d\\mid n}\\bigl(\\tfrac{-23}d\\bigr)\\)。"
+    title: "\\(\\theta\\) 级数与 Siegel–Weil 公式：最小的情形"
+    claim: "\\(\\mathbb Z^4\\) 与 \\(\\mathbb Z^8\\) 的亏格只有一个类，\\(\\theta\\) 级数就是 Eisenstein 级数：\\(r_4(n)=8\\sum_{d\\mid n,\\,4\\nmid d}d\\)，\\(r_8(n)=16\\sum_{d\\mid n}(-1)^{n+d}d^3\\)。判别式 \\(-23\\) 的正定二元型的亏格有三个类：\\(Q_1=x^2+xy+6y^2\\)，\\(Q_2,Q_3=2x^2\\pm xy+3y^2\\)，各自 \\(|O^+(Q)|=2\\)。单个类的 \\(\\theta\\) 级数不是 Eisenstein 级数，但亏格上的平均是：\\(r_{Q_1}(n)+r_{Q_2}(n)+r_{Q_3}(n)=2\\sum_{d\\mid n}\\bigl(\\tfrac{-23}d\\bigr)\\)。"
     scale: "\\(1\\le n\\le3000\\)。"
-    method: "θ 级数由 \\(\\theta(q)=\\sum_mq^{m^2}\\) 的幂和对二元型的直接枚举精确算出（整数运算），与除数和公式逐项比较。"
+    method: "\\(\\theta\\) 级数由 \\(\\theta(q)=\\sum_mq^{m^2}\\) 的幂和对二元型的直接枚举精确算出（整数运算），与除数和公式逐项比较。"
     result: "三条恒等式对全部 \\(n\\le3000\\) 成立。在 748 个 \\(n\\le3000\\) 处 \\(r_{Q_1}(n)\\) 与亏格平均不同，例如 \\(r_{Q_1}(2)=0\\)，\\(r_{Q_2}(2)=2\\)。"
-    meaning: "Siegel–Weil 公式说的是亏格上的加权平均（权 \\(1/|O(Q)|\\)）等于 Eisenstein 级数，不是每个类各自等于它；类数大于 1 时，单个 θ 级数含有尖形式的部分（[[siegel-weil-formula]]、[[theta-series]]）。开发的数据族由迭代 theta 提升构造，它的文献输入中有多种形式的 Siegel–Weil 公式；这里是其中最小、可以手算的情形。"
+    meaning: "Siegel–Weil 公式说的是亏格上的加权平均（权 \\(1/|O(Q)|\\)）等于 Eisenstein 级数，不是每个类各自等于它；类数大于 1 时，单个 \\(\\theta\\) 级数含有尖形式的部分（[[siegel-weil-formula]]、[[theta-series]]）。开发的数据族由迭代 theta 提升构造，它的文献输入中有多种形式的 Siegel–Weil 公式；这里是其中最小、可以手算的情形。"
     script: "python3 -I scripts/computations/theta_genus.py 3000"
     output: scripts/computations/out/theta_genus.txt
     concepts: [theta-series, siegel-weil-formula, siegel-mass-formula, iterated-theta-lifts]
@@ -125,7 +125,7 @@ computations:
     title: "虚二次域的类数公式"
     claim: "对基本判别式 \\(-D\\)，\\(L(1,\\chi_{-D})=\\dfrac{2\\pi\\,h(-D)}{w\\sqrt D}\\)，\\(w\\) 是单位根的个数；\\(D\\equiv3\\pmod4\\) 是素数且 \\(D>3\\) 时，\\(h(-D)\\) 是奇数。"
     scale: "\\(3\\le D\\le2000\\) 的全部 611 个基本判别式 \\(-D\\)；其中 \\(D\\equiv3\\pmod4\\) 的素数全部检查类数的奇偶；\\(D\\le100\\) 的这类素数给出 \\(L'/L(1,\\chi)\\)。"
-    method: "\\(h(-D)\\) 由约化二元二次型精确计数。\\(L(1,\\chi)=-\\tfrac1D\\sum_{a=1}^{D}\\chi(a)\\,\\psi(a/D)\\)（\\(\\psi\\) 是双 Γ 函数）与 \\(L'(1,\\chi)=-\\log D\\cdot L(1,\\chi)-\\tfrac1D\\sum_a\\chi(a)\\gamma_1(a/D)\\)（\\(\\gamma_1\\) 是广义 Stieltjes 常数，来自 Hurwitz ζ 在 \\(s=1\\) 的 Laurent 展开）用 mpmath 以 25 位有效数字计算；对 \\(D=23\\) 再与级数 \\(\\sum_{n\\le2\\cdot10^6}\\chi(n)/n\\) 的部分和对照。"
+    method: "\\(h(-D)\\) 由约化二元二次型精确计数。\\(L(1,\\chi)=-\\tfrac1D\\sum_{a=1}^{D}\\chi(a)\\,\\psi(a/D)\\)（\\(\\psi\\) 是双 \\(\\Gamma\\) 函数）与 \\(L'(1,\\chi)=-\\log D\\cdot L(1,\\chi)-\\tfrac1D\\sum_a\\chi(a)\\gamma_1(a/D)\\)（\\(\\gamma_1\\) 是广义 Stieltjes 常数，来自 Hurwitz \\(\\zeta\\) 在 \\(s=1\\) 的 Laurent 展开）用 mpmath 以 25 位有效数字计算；对 \\(D=23\\) 再与级数 \\(\\sum_{n\\le2\\cdot10^6}\\chi(n)/n\\) 的部分和对照。"
     result: "\\(L(1,\\chi_{-D})\\) 与 \\(2\\pi h/(w\\sqrt D)\\) 的最大相对差是 \\(6\\times10^{-26}\\)，611 个都相符。\\(D\\equiv3\\pmod4\\) 的素数 \\(D>3\\) 的类数全是奇数。类数为 1 的恰好是 \\(D=3,4,7,8,11,19,43,67,163\\)；范围内最大的类数是 \\(h(-1991)=56\\)。\\(D=23\\)（\\(h=3\\)）：公式给出 \\(L(1,\\chi)=1.96520205\\)，级数到 \\(2\\cdot10^6\\) 的部分和是 \\(1.96520255\\)，差 \\(5\\times10^{-7}\\) 是截断的尾项。\\(L'/L(1,\\chi)\\) 例如 \\(d=7\\) 时 \\(0.01564\\)、\\(d=23\\) 时 \\(-0.42212\\)；用 Stieltjes 常数的公式与中心差分在 \\(D=43\\) 上相差 \\(2\\times10^{-14}\\)。"
     meaning: "第二部到第八部的宿主域是虚二次域与 CM 域，\\(L(1,\\chi)\\)、类数与周期通过这个公式联系在一起（[[class-number-formula-dirichlet]]）。下一项的惰性素数恒等式中出现的常数 \\(L'/L(1,\\chi)\\) 也在这里给出数值。"
     script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/class_numbers.py 2000"

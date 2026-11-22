@@ -10,7 +10,7 @@ Write \(H_N=\sum_{k\le N}1/k\). Since \(\lfloor x\rfloor=k\) on \([k,k+1)\),
 \]
 and letting \(N\to\infty\) gives the integral representation \(\gamma=1-\int_1^\infty\{x\}x^{-2}\,dx\), with \(\{x\}\) the fractional part.
 
-**The expansion of ζ at \(s=1\).** For \(\operatorname{Re}s>0\), \(\zeta(s)=\dfrac{s}{s-1}-s\displaystyle\int_1^\infty\{x\}x^{-s-1}\,dx\) ([[riemann-zeta-function]]). The integral is holomorphic at \(s=1\), so
+**The expansion of \(\zeta\) at \(s=1\).** For \(\operatorname{Re}s>0\), \(\zeta(s)=\dfrac{s}{s-1}-s\displaystyle\int_1^\infty\{x\}x^{-s-1}\,dx\) ([[riemann-zeta-function]]). The integral is holomorphic at \(s=1\), so
 \[
 \zeta(s)=\frac1{s-1}+\gamma+O(s-1),\qquad\text{equivalently}\qquad (s-1)\zeta(s)=1+\gamma(s-1)+O\bigl((s-1)^2\bigr).
 \]
@@ -28,7 +28,7 @@ while Mertens' elementary estimate only gives \(\log x+O(1)\) ([[mertens-estimat
 
 ## Intuition
 
-\(\gamma\) measures how much the discrete sum \(\sum_{n\le N}1/n\) exceeds the integral \(\int_1^N dx/x\): on each interval \([k,k+1]\), \(1/k\) exceeds \(1/x\) by a small triangle-like area, and these areas add up to \(\gamma\). In the expansion of ζ, the pole \(1/(s-1)\) corresponds to the integral and the constant \(\gamma\) to this discrete correction. It also appears in the Gamma function: differentiating \(\Gamma(s)=\int_0^\infty e^{-t}t^{s-1}dt\) at \(s=1\) gives \(\int_0^\infty e^{-t}\log t\,dt=-\gamma\), i.e. the mean of \(\log t\) under the exponential distribution is \(-\gamma\).
+\(\gamma\) measures how much the discrete sum \(\sum_{n\le N}1/n\) exceeds the integral \(\int_1^N dx/x\): on each interval \([k,k+1]\), \(1/k\) exceeds \(1/x\) by a small triangle-like area, and these areas add up to \(\gamma\). In the expansion of \(\zeta\), the pole \(1/(s-1)\) corresponds to the integral and the constant \(\gamma\) to this discrete correction. It also appears in the Gamma function: differentiating \(\Gamma(s)=\int_0^\infty e^{-t}t^{s-1}dt\) at \(s=1\) gives \(\int_0^\infty e^{-t}\log t\,dt=-\gamma\), i.e. the mean of \(\log t\) under the exponential distribution is \(-\gamma\).
 
 The same happens for prime sums. By Perron's formula, the main term of \(\sum_{n\le x}\Lambda(n)(x/n-1)\) comes from the double pole at \(s=1\) of \(-\tfrac{\zeta'}{\zeta}(s)\cdot\tfrac1{s(s-1)}\); multiplying the expansion above by \(\tfrac1{s(s-1)}=\tfrac1{s-1}-1+O(s-1)\),
 \[
@@ -52,7 +52,7 @@ The derivative makes this even clearer. Away from the integers, \(G'(x)=\sum_{n\
 \]
 The main term is \(10\log10-(1+\gamma)\cdot10\approx23.0259-15.7722=7.2537\), so \(G(10)\approx1.8608\). The constant term of the explicit formula is \(\log2\pi\approx1.8379\); the two differ by only \(0.023\). Leaving out the term \(\gamma x\) would shift \(G(10)\) by \(10\gamma\approx5.77\); the constant \(\gamma\) is exactly what keeps \(G\) near \(\log2\pi\) ([[smoothed-chebyshev-functions]]).
 
-**The value Mathlib gives ζ at \(s=1\).** `riemannZeta 1` is not \(\gamma\) but \((\gamma-\log4\pi)/2\approx-0.9769\); it is the limit of \(\zeta(s)-\tfrac1{(s-1)\Gamma_{\mathbb R}(s)}\) as \(s\to1\), and \(\tfrac1{\Gamma_{\mathbb R}(s)}=1+\tfrac12(\gamma+\log4\pi)(s-1)+\cdots\) ([[mathlib-junk-values]]) {{status:mathlib}}.
+**The value Mathlib gives \(\zeta\) at \(s=1\).** `riemannZeta 1` is not \(\gamma\) but \((\gamma-\log4\pi)/2\approx-0.9769\); it is the limit of \(\zeta(s)-\tfrac1{(s-1)\Gamma_{\mathbb R}(s)}\) as \(s\to1\), and \(\tfrac1{\Gamma_{\mathbb R}(s)}=1+\tfrac12(\gamma+\log4\pi)(s-1)+\cdots\) ([[mathlib-junk-values]]) {{status:mathlib}}.
 
 ## Role in this problem
 
@@ -65,14 +65,14 @@ The main term is \(10\log10-(1+\gamma)\cdot10\approx23.0259-15.7722=7.2537\), so
 
 - **Whether \(\gamma\) is irrational is unknown.** It has been computed to enormously many digits, but irrationality is not proved.
 - **Mathlib's definition uses \(\log(n+1)\).** `Real.eulerMascheroniConstant` is defined as the limit of the increasing sequence \(H_n-\log(n+1)\); `Real.tendsto_harmonic_sub_log` says that \(H_n-\log n\) tends to it as well. Mathlib's results on its size are only rough bounds such as \(\tfrac12<\gamma<\tfrac23\); more precise numerical values are not formalised, and are not needed.
-- **Do not confuse \(\gamma\) with the conventional value of ζ(1).** The first is the limit of \(\zeta(s)-\tfrac1{s-1}\) (`tendsto_riemannZeta_sub_one_div`), the second is the value Mathlib chooses for its total function.
-- **The constant term of the logarithmic derivative is \(-\gamma\).** The constant of ζ is \(+\gamma\), that of \(-\zeta'/\zeta\) is \(-\gamma\); the sign is easy to get wrong.
+- **Do not confuse \(\gamma\) with the conventional value of \(\zeta(1)\).** The first is the limit of \(\zeta(s)-\tfrac1{s-1}\) (`tendsto_riemannZeta_sub_one_div`), the second is the value Mathlib chooses for its total function.
+- **The constant term of the logarithmic derivative is \(-\gamma\).** The constant of \(\zeta\) is \(+\gamma\), that of \(-\zeta'/\zeta\) is \(-\gamma\); the sign is easy to get wrong.
 - **The constant of the prime sum needs the prime number theorem.** The \(o(1)\) in \(\sum_{n\le x}\Lambda(n)/n=\log x-\gamma+o(1)\) is equivalent to the prime number theorem; elementary methods give only a bounded error. The definition of \(G\) uses only boundedness, which is why it needs nothing beyond Mertens' estimate.
 
 ## Sources
 
 - Titchmarsh 1986: \(\zeta(s)=\tfrac1{s-1}+\gamma+O(s-1)\).
-- Davenport 2000: Euler's constant and the behaviour of ζ near 1.
+- Davenport 2000: Euler's constant and the behaviour of \(\zeta\) near 1.
 - Mathlib (commit `0df444a360eaa60ab8c11dca51a86af692955474`): `Mathlib/NumberTheory/Harmonic/EulerMascheroni.lean` (`Real.eulerMascheroniSeq`, `Real.eulerMascheroniConstant`, `Real.tendsto_harmonic_sub_log`, `Real.one_half_lt_eulerMascheroniConstant`, `Real.eulerMascheroniConstant_lt_two_thirds`); `Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean` (`tendsto_riemannZeta_sub_one_div`, `riemannZeta_one`); `Mathlib/NumberTheory/Harmonic/GammaDeriv.lean` (`Complex.hasDerivAt_Gamma_one`).
 - Main-line paper (paper-adriazola-route) §2.1 (definition (2.1) of \(G\), Mellin transforms (2.3)–(2.4), the expansions at \(s=1\), the bounds (2.6)–(2.7)), §1.1, Result 3 and §5 (the identity for the inert primes), §1.2 (the CM period and the cancellation of main terms).
 - This repository, `paper/parts/00-guide/02-idea.tex` (the formula for \(\log\Omega\) and the cancellation of the linear terms of the two sides).

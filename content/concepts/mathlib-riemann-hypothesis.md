@@ -25,7 +25,7 @@ def RiemannHypothesis : Prop :=
 | `s ≠ 1` | \(s\neq1\) | 排除极点；由于约定值不为零，这一条实际上多余 |
 | `s.re = 1 / 2` | \(\operatorname{Re}s=\tfrac12\) | `s.re : ℝ`，所以 `1 / 2` 是实数除法，等于 \(0.5\)；在 \(\mathbb N\) 里 `1 / 2` 才是 0 |
 
-**与经典陈述对照。** 经典的[[riemann-hypothesis|黎曼猜想]]说：ζ 的非平凡零点都在 \(\operatorname{Re}s=\tfrac12\) 上。由函数方程，\(\operatorname{Re}s<0\) 中的零点只有平凡零点 \(-2,-4,\dots\)（[[trivial-zeros]]），而 \(\operatorname{Re}s\ge1\) 与 \(\operatorname{Re}s=0\) 上没有零点；所以“排除平凡零点后的一切零点”就是临界带内的零点，Mathlib 的定义与经典陈述等价。这是经典的等价性，不依赖于这份开发。
+**与经典陈述对照。** 经典的[[riemann-hypothesis|黎曼猜想]]说：\(\zeta\) 的非平凡零点都在 \(\operatorname{Re}s=\tfrac12\) 上。由函数方程，\(\operatorname{Re}s<0\) 中的零点只有平凡零点 \(-2,-4,\dots\)（[[trivial-zeros]]），而 \(\operatorname{Re}s\ge1\) 与 \(\operatorname{Re}s=0\) 上没有零点；所以“排除平凡零点后的一切零点”就是临界带内的零点，Mathlib 的定义与经典陈述等价。这是经典的等价性，不依赖于这份开发。
 
 ## 直观理解
 
@@ -78,8 +78,8 @@ comparator 确认解答的陈述与挑战逐字相同、Lean 内核接受证明�
 - **把“第三方核验”读成“认证”。** 他人报告的检查即使包括内核重放，本站也只标第三方核验；认证只用于本站自己的 comparator 运行。
 - **以为 \(s\neq1\) 是实质性的。** 在这个 Mathlib 版本里 \(\zeta(1)\neq0\)，这一条不排除任何零点；它只是对约定值的保险。
 - **以为 `-2 * (n + 1)` 漏掉了某个平凡零点。** \(n\) 从 0 开始，所以排除的是 \(-2,-4,\dots\)，恰好是全部平凡零点；\(s=0\) 不是零点。
-- **以为陈述只关心临界带。** 定义对一切复数 \(s\) 量化；带外没有其他零点是 ζ 的性质，不是定义的假设。
-- **以为 Mathlib 中的 RH 包含 GRH。** `RiemannHypothesis` 只关于 ζ；Dirichlet L 函数的陈述 (S2)–(S4) 是开发在 `Statements.lean` 中用 Mathlib 的 `DirichletCharacter.LFunction` 另写的（[[grh-dirichlet]]）。
+- **以为陈述只关心临界带。** 定义对一切复数 \(s\) 量化；带外没有其他零点是 \(\zeta\) 的性质，不是定义的假设。
+- **以为 Mathlib 中的 RH 包含 GRH。** `RiemannHypothesis` 只关于 \(\zeta\)；Dirichlet L 函数的陈述 (S2)–(S4) 是开发在 `Statements.lean` 中用 Mathlib 的 `DirichletCharacter.LFunction` 另写的（[[grh-dirichlet]]）。
 - **以为陈述的忠实性由内核保证。** 内核只保证证明项的类型就是这个常量；这个常量是否就是黎曼猜想，要靠人读定义。这一页做的正是这件事。
 
 ## 出处

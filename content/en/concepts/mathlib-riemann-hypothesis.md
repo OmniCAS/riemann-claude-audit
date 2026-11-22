@@ -25,7 +25,7 @@ where \(\zeta\) is Mathlib's `riemannZeta` ([[mathlib-riemann-zeta]]). An anonym
 | `s ≠ 1` | \(s\neq1\) | excludes the pole; since the conventional value is non-zero, this clause is in fact redundant |
 | `s.re = 1 / 2` | \(\operatorname{Re}s=\tfrac12\) | `s.re : ℝ`, so `1 / 2` is real division and equals \(0.5\); only in \(\mathbb N\) would `1 / 2` be 0 |
 
-**Comparison with the classical statement.** The classical [[riemann-hypothesis|Riemann Hypothesis]] says that the nontrivial zeros of ζ lie on \(\operatorname{Re}s=\tfrac12\). By the functional equation the zeros in \(\operatorname{Re}s<0\) are only the trivial zeros \(-2,-4,\dots\) ([[trivial-zeros]]), and there are no zeros on \(\operatorname{Re}s\ge1\) or on \(\operatorname{Re}s=0\); so “all zeros other than the trivial ones” are the zeros in the critical strip, and Mathlib's definition is equivalent to the classical statement. This equivalence is classical and independent of the development.
+**Comparison with the classical statement.** The classical [[riemann-hypothesis|Riemann Hypothesis]] says that the nontrivial zeros of \(\zeta\) lie on \(\operatorname{Re}s=\tfrac12\). By the functional equation the zeros in \(\operatorname{Re}s<0\) are only the trivial zeros \(-2,-4,\dots\) ([[trivial-zeros]]), and there are no zeros on \(\operatorname{Re}s\ge1\) or on \(\operatorname{Re}s=0\); so “all zeros other than the trivial ones” are the zeros in the critical strip, and Mathlib's definition is equivalent to the classical statement. This equivalence is classical and independent of the development.
 
 ## Intuition
 
@@ -78,8 +78,8 @@ The comparator confirms that the solution states exactly the challenge statement
 - **Reading “third-party” as “certified”.** Checks reported by others, even kernel replays, are labelled third-party here; certified is reserved for this site's own comparator runs.
 - **Taking \(s\neq1\) as substantive.** In this Mathlib version \(\zeta(1)\neq0\), so this clause excludes no zero; it only insures against the convention.
 - **Thinking that `-2 * (n + 1)` misses a trivial zero.** \(n\) starts at 0, so the excluded points are \(-2,-4,\dots\), exactly all the trivial zeros; \(s=0\) is not a zero.
-- **Thinking that the statement is only about the critical strip.** The definition quantifies over every complex \(s\); that there are no other zeros outside the strip is a property of ζ, not an assumption of the definition.
-- **Thinking that Mathlib's RH contains GRH.** `RiemannHypothesis` is about ζ only; the statements (S2)–(S4) about Dirichlet L-functions are written separately by the development in `Statements.lean`, with Mathlib's `DirichletCharacter.LFunction` ([[grh-dirichlet]]).
+- **Thinking that the statement is only about the critical strip.** The definition quantifies over every complex \(s\); that there are no other zeros outside the strip is a property of \(\zeta\), not an assumption of the definition.
+- **Thinking that Mathlib's RH contains GRH.** `RiemannHypothesis` is about \(\zeta\) only; the statements (S2)–(S4) about Dirichlet L-functions are written separately by the development in `Statements.lean`, with Mathlib's `DirichletCharacter.LFunction` ([[grh-dirichlet]]).
 - **Thinking that the kernel guarantees faithfulness.** The kernel only guarantees that the type of the proof term is this constant; whether the constant is the Riemann Hypothesis has to be checked by reading the definition. That is what this page does.
 
 ## Sources

@@ -1,6 +1,6 @@
 ## Content
 
-**Step 5 of the announcement (10-20).** This step says: switch definitively to Λ, that is, to
+**Step 5 of the announcement (10-20).** This step says: switch definitively to \(\Lambda\), that is, to
 \[
 \sum_{n\le X}\Lambda(n)\Bigl(\frac Xn-1\Bigr)_+-X\log X+(1+\gamma)X ,
 \]
@@ -21,7 +21,7 @@ G(x)=x\int_1^x\frac{\psi(t)-t}{t^2}\,dt+(1+\gamma)x=-x\int_x^\infty\frac{\psi(t)
 \[
 \int_1^\infty G(x)\,x^{-s-1}\,dx=-\frac{\zeta'}{\zeta}(s)\,\frac1{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1}.
 \]
-Since \(-\zeta'/\zeta(s)=\frac1{s-1}-\gamma+O(s-1)\), the principal part of the first term at \(s=1\) is exactly \(\frac1{(s-1)^2}-\frac{1+\gamma}{s-1}\), which the last two terms cancel completely. So the transform is analytic at \(s=1\), and its poles in \(\operatorname{Re}s>0\) are exactly at the zeros of ζ.
+Since \(-\zeta'/\zeta(s)=\frac1{s-1}-\gamma+O(s-1)\), the principal part of the first term at \(s=1\) is exactly \(\frac1{(s-1)^2}-\frac{1+\gamma}{s-1}\), which the last two terms cancel completely. So the transform is analytic at \(s=1\), and its poles in \(\operatorname{Re}s>0\) are exactly at the zeros of \(\zeta\).
 3. *Explicit formula.* Shifting the line of integration gives
 \[
 G(x)=\log2\pi+\sum_\rho\frac{x^\rho}{\rho(1-\rho)}+O(x^{-2}),
@@ -36,7 +36,7 @@ Conversely, by the explicit formula and Mellin inversion, RH is equivalent to \(
 
 As for “the sign”, our reading is this: with this kernel the coefficient of a zero \(\rho\) is \(1/(\rho(1-\rho))\); for a zero on the critical line it equals \(1/|\rho|^2>0\), and for a real zero in \((0,1)\) it is positive too. The only sign that the [[windowed-landau-criterion|windowed Landau criterion]] uses is exactly the positivity of the residue at real zeros {{status:unverified}}.
 
-The ramp is also the shape that the other end of the argument naturally produces: the exponent of divisibility at an inert prime, with a cutoff \(w\), is \((a/p^i-w)_+=w\,(y/p^i-1)_+\) with \(y=a/w\), exactly the kernel of \(G\) magnified by \(w\) ([[inert-prime-credit]]). So “switching to the smoothed sum of Λ” matched the inequality to be proved with what the geometric side can produce.
+The ramp is also the shape that the other end of the argument naturally produces: the exponent of divisibility at an inert prime, with a cutoff \(w\), is \((a/p^i-w)_+=w\,(y/p^i-1)_+\) with \(y=a/w\), exactly the kernel of \(G\) magnified by \(w\) ([[inert-prime-credit]]). So “switching to the smoothed sum of \(\Lambda\)” matched the inequality to be proved with what the geometric side can produce.
 
 ## Examples
 

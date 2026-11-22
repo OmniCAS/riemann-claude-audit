@@ -20,8 +20,8 @@ theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine := 
 |---|---|
 | `riemannHypothesis` | Mathlib's `RiemannHypothesis` |
 | `riemannZeta_eq_zero_re` | The same proposition, written out |
-| `LFunction_ne_zero_of_half_lt_re` | For every \(N\ge1\) and every Dirichlet character \(\chi\) modulo \(N\) (not necessarily primitive): \(\operatorname{Re}s>\tfrac12\) and (\(\chi\neq1\) or \(s\neq1\)) ⇒ \(L(s,\chi)\neq0\) |
-| `LFunction_eq_zero_re` | For every Dirichlet character: \(0<\operatorname{Re}s<1\) and \(L(s,\chi)=0\) ⇒ \(\operatorname{Re}s=\tfrac12\) |
+| `LFunction_ne_zero_of_half_lt_re` | For every \(N\ge1\) and every Dirichlet character \(\chi\) modulo \(N\) (not necessarily primitive): \(\operatorname{Re}s>\tfrac12\) and (\(\chi\neq1\) or \(s\neq1\)) \(\Rightarrow\) \(L(s,\chi)\neq0\) |
+| `LFunction_eq_zero_re` | For every Dirichlet character: \(0<\operatorname{Re}s<1\) and \(L(s,\chi)=0\) \(\Rightarrow\) \(\operatorname{Re}s=\tfrac12\) |
 | `LFunction_eq_zero_re_of_isPrimitive` | The same, for primitive characters |
 
 The first two are the same proposition, so the five theorems have four distinct statements, written (S1)–(S4) below {{status:code-review}}. [[mathlib-riemann-hypothesis|Mathlib's RiemannHypothesis]] reads
@@ -34,14 +34,14 @@ In `Main.lean`, `RiemannHypothesis` resolves to Mathlib's `_root_.RiemannHypothe
 
 ## Conventions
 
-- **The value of ζ at \(s=1\).** Mathlib gives ζ a non-zero conventional value at the pole \(s=1\) (Mathlib's lemma `riemannZeta_one` says it equals \((\gamma-\log4\pi)/2\)), so the condition \(s\neq1\) in (S1) is harmless, in fact redundant {{status:code-review}}.
-- **\(N=1\).** The L-function of the unique character modulo 1 is ζ {{status:code-review}}.
-- **Imprimitive characters.** For χ modulo \(N\) induced by the primitive character \(\chi^*\), \(L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}\bigl(1-\chi^*(p)p^{-s}\bigr)\). The extra Euler factors vanish only on \(\operatorname{Re}s=0\), so the critical-line statement for all characters is neither weaker nor stronger {{status:code-review}}.
+- **The value of \(\zeta\) at \(s=1\).** Mathlib gives \(\zeta\) a non-zero conventional value at the pole \(s=1\) (Mathlib's lemma `riemannZeta_one` says it equals \((\gamma-\log4\pi)/2\)), so the condition \(s\neq1\) in (S1) is harmless, in fact redundant {{status:code-review}}.
+- **\(N=1\).** The L-function of the unique character modulo 1 is \(\zeta\) {{status:code-review}}.
+- **Imprimitive characters.** For \(\chi\) modulo \(N\) induced by the primitive character \(\chi^*\), \(L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}\bigl(1-\chi^*(p)p^{-s}\bigr)\). The extra Euler factors vanish only on \(\operatorname{Re}s=0\), so the critical-line statement for all characters is neither weaker nor stronger {{status:code-review}}.
 - **Trivial characters.** For \(N>1\) the L-function of the trivial character is \(\zeta(s)\prod_{p\mid N}(1-p^{-s})\); the condition "\(\chi\neq1\) or \(s\neq1\)" excludes only the pole {{status:code-review}}.
 
 ## Scope
 
-The statements cover RH and GRH for Dirichlet L-functions; they do not include Dedekind ζ, Hecke L-functions or general automorphic L-functions {{status:code-review}}.
+The statements cover RH and GRH for Dirichlet L-functions; they do not include Dedekind \(\zeta\), Hecke L-functions or general automorphic L-functions {{status:code-review}}.
 
 ## Machine comparison of the statements
 

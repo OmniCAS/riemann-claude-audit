@@ -237,8 +237,8 @@ parts:
       and what has been checked: null
     spine: parts/00-guide/01-introduction.tex
     intro:
-      zh: 开发的最终定理说 ζ 的非平凡零点都在临界线上、每个 Dirichlet L 函数在 \(\operatorname{Re}s>\tfrac12\) 上不为零。本章把“声称”“机器检查”与“数学已被理解”三件事分开，并说明主线论文是什么、不是什么。
-      en: The final theorems of the development say that the non-trivial zeros of ζ lie on the critical line and that every Dirichlet L-function is non-zero on \(\operatorname{Re}s>\tfrac12\). This chapter keeps apart three things, the claim, the machine checks and the understanding of the mathematics, and says what the main-line paper is and is not.
+      zh: 开发的最终定理说 \(\zeta\) 的非平凡零点都在临界线上、每个 Dirichlet L 函数在 \(\operatorname{Re}s>\tfrac12\) 上不为零。本章把“声称”“机器检查”与“数学已被理解”三件事分开，并说明主线论文是什么、不是什么。
+      en: The final theorems of the development say that the non-trivial zeros of \(\zeta\) lie on the critical line and that every Dirichlet L-function is non-zero on \(\operatorname{Re}s>\tfrac12\). This chapter keeps apart three things, the claim, the machine checks and the understanding of the mathematics, and says what the main-line paper is and is not.
     sections: [claimed-theorem, three-state-summary, what-a-build-establishes, main-line-paper, no-human-proof, status-by-step]
   - id: g-idea
     title:
@@ -255,31 +255,31 @@ parts:
     en: I Statements and the analytic frame
   intro:
     zh: |-
-      这一部把要证明的东西说精确，并把它归结为一个关于素数和的单侧不等式。先是 RH 与 Dirichlet L 函数的 GRH，以及开发的五条最终陈述：它们只用 Mathlib 的 `riemannZeta`、`DirichletCharacter` 与 `LFunction`，不要求特征本原。由函数方程、Γ 因子不为零与非本原特征多出的 Euler 因子，所有最终陈述都归结为一条：对每个本原特征 \(\psi\)，\(L(s,\psi)\) 在 \(\operatorname{Re}s>\tfrac12\) 上不为零（[[zf-statement]]）。这一末端推导有完整的短证明，它的 Lean 版本经本站 comparator 认证 {{status:certified}}。
+      这一部把要证明的东西说精确，并把它归结为一个关于素数和的单侧不等式。先是 RH 与 Dirichlet L 函数的 GRH，以及开发的五条最终陈述：它们只用 Mathlib 的 `riemannZeta`、`DirichletCharacter` 与 `LFunction`，不要求特征本原。由函数方程、\(\Gamma\) 因子不为零与非本原特征多出的 Euler 因子，所有最终陈述都归结为一条：对每个本原特征 \(\psi\)，\(L(s,\psi)\) 在 \(\operatorname{Re}s>\tfrac12\) 上不为零（[[zf-statement]]）。这一末端推导有完整的短证明，它的 Lean 版本经本站 comparator 认证 {{status:certified}}。
 
       然后是分析框架。平滑 Chebyshev 函数 \(G(x)=\sum_{n\le x}\Lambda(n)(x/n-1)-x\log x+(1+\gamma)x\) 是用斜坡权 \((x/n-1)_+\) 平滑后的 \(\psi(x)-x\)；它的 Mellin 变换是 \(-\tfrac{\zeta'}{\zeta}(s)/(s(s-1))\) 加上消去 \(s=1\) 处极点的项。一个实部 \(\beta>\tfrac12\) 的零点贡献一个大小为 \(x^\beta\)、正负振荡的项，所以单侧上界就应当能排除它，这正是 Landau 关于系数符号固定的 Dirichlet 积分的定理。论证只能在稀疏的窗口 \([Y,Y^{3/2}]\) 上证明上界，带窗口的 Landau 判据（[[windowed-landau-criterion]]）说明这已经足够 {{status:paper}}。对本原 \(\psi\)，用 \(G\) 与 \(\psi\) 各次幂的 \(G_\xi\) 的正组合 \(G_\Lambda\)；剩下要证的就是：对每个 \(\varepsilon>0\)，有任意大的 \(Y\) 使 \(G_\Lambda(x)\le x^{1/2+\varepsilon}\) 在整个窗口上成立。
 
-      需要的背景是 Dirichlet 级数、ζ 与 Dirichlet L 函数（Euler 乘积、函数方程、本原与非本原特征）、von Mangoldt 函数与显式公式、Mellin 变换与 Cauchy 估计，以及读最终陈述所需的一点 Lean 与 Mathlib；它们在前五章。这一部的数学是经典的，或有完整的文字证明 {{status:paper}}。
+      需要的背景是 Dirichlet 级数、\(\zeta\) 与 Dirichlet L 函数（Euler 乘积、函数方程、本原与非本原特征）、von Mangoldt 函数与显式公式、Mellin 变换与 Cauchy 估计，以及读最终陈述所需的一点 Lean 与 Mathlib；它们在前五章。这一部的数学是经典的，或有完整的文字证明 {{status:paper}}。
     en: |-
-      This part makes precise what is to be proved and reduces it to a one-sided inequality for a sum over primes. First come RH and GRH for Dirichlet L-functions and the five final statements of the development: they use only Mathlib's `riemannZeta`, `DirichletCharacter` and `LFunction`, and do not require the characters to be primitive. By the functional equations, the non-vanishing of the Γ-factors and the extra Euler factors of imprimitive characters, all final statements reduce to one: for every primitive character \(\psi\), \(L(s,\psi)\neq0\) on \(\operatorname{Re}s>\tfrac12\) ([[zf-statement]]). This endgame has a complete short proof, and its Lean version is certified by our comparator check {{status:certified}}.
+      This part makes precise what is to be proved and reduces it to a one-sided inequality for a sum over primes. First come RH and GRH for Dirichlet L-functions and the five final statements of the development: they use only Mathlib's `riemannZeta`, `DirichletCharacter` and `LFunction`, and do not require the characters to be primitive. By the functional equations, the non-vanishing of the \(\Gamma\)-factors and the extra Euler factors of imprimitive characters, all final statements reduce to one: for every primitive character \(\psi\), \(L(s,\psi)\neq0\) on \(\operatorname{Re}s>\tfrac12\) ([[zf-statement]]). This endgame has a complete short proof, and its Lean version is certified by our comparator check {{status:certified}}.
 
       Then comes the analytic frame. The smoothed Chebyshev function \(G(x)=\sum_{n\le x}\Lambda(n)(x/n-1)-x\log x+(1+\gamma)x\) is \(\psi(x)-x\) smoothed with the ramp weight \((x/n-1)_+\); its Mellin transform is \(-\tfrac{\zeta'}{\zeta}(s)/(s(s-1))\) plus terms that remove the pole at \(s=1\). A zero with real part \(\beta>\tfrac12\) contributes a term of size \(x^\beta\) that oscillates in sign, so an upper bound alone should exclude it, and this is Landau's theorem on Dirichlet integrals with coefficients of one sign. The argument proves the upper bound only on sparse windows \([Y,Y^{3/2}]\), and the windowed Landau criterion ([[windowed-landau-criterion]]) shows that this suffices {{status:paper}}. For a primitive \(\psi\) one uses a positive combination \(G_\Lambda\) of \(G\) and the \(G_\xi\) for the powers \(\xi\) of \(\psi\); what remains to prove is that for every \(\varepsilon>0\) there are arbitrarily large \(Y\) with \(G_\Lambda(x)\le x^{1/2+\varepsilon}\) on the whole window.
 
-      The background needed is Dirichlet series, ζ and Dirichlet L-functions (Euler products, functional equations, primitive and imprimitive characters), the von Mangoldt function and the explicit formula, Mellin transforms and Cauchy estimates, and a little Lean and Mathlib to read the final statements; these are the first five chapters. The mathematics of this part is classical or has a complete written proof {{status:paper}}.
+      The background needed is Dirichlet series, \(\zeta\) and Dirichlet L-functions (Euler products, functional equations, primitive and imprimitive characters), the von Mangoldt function and the explicit formula, Mellin transforms and Cauchy estimates, and a little Lean and Mathlib to read the final statements; these are the first five chapters. The mathematics of this part is classical or has a complete written proof {{status:paper}}.
   chapters:
   - id: s-bg-zeta
     title:
-      zh: 需要的背景：ζ 函数
+      zh: 需要的背景：\(\zeta\) 函数
       en: 'Background: the Riemann zeta function'
     background: true
     spine: parts/01-analytic/03-background.tex
     intro:
-      zh: 从 Dirichlet 级数出发定义 ζ(s)，介绍 Euler 乘积、Γ 函数、解析延拓与函数方程、平凡零点、临界带与临界线，并精确陈述黎曼猜想。最终陈述 (S1) 用的正是这里的 ζ，以及 Mathlib 在极点处的约定值。
-      en: This chapter defines ζ(s) from Dirichlet series and introduces the Euler product, the Gamma function, analytic continuation and the functional equation, the trivial zeros, the critical strip and the critical line, and states the Riemann Hypothesis precisely. The final statement (S1) uses exactly this ζ, with Mathlib's conventional value at the pole.
+      zh: 从 Dirichlet 级数出发定义 \(\zeta(s)\)，介绍 Euler 乘积、\(\Gamma\) 函数、解析延拓与函数方程、平凡零点、临界带与临界线，并精确陈述黎曼猜想。最终陈述 (S1) 用的正是这里的 \(\zeta\)，以及 Mathlib 在极点处的约定值。
+      en: This chapter defines \(\zeta(s)\) from Dirichlet series and introduces the Euler product, the Gamma function, analytic continuation and the functional equation, the trivial zeros, the critical strip and the critical line, and states the Riemann Hypothesis precisely. The final statement (S1) uses exactly this \(\zeta\), with Mathlib's conventional value at the pole.
     sections: [dirichlet-series, gamma-function, analytic-continuation, riemann-zeta-function, euler-product, euler-mascheroni-constant, hurwitz-zeta, functional-equation-zeta, completed-zeta, trivial-zeros, zeta-nonvanishing-re-one, critical-strip-line, riemann-hypothesis, hadamard-product]
   - id: s-bg-dirichlet
     title:
-      zh: 需要的背景：Dirichlet 特征与 L 函数
+      zh: 需要的背景：Dirichlet 特征与 \(L\) 函数
       en: 'Background: Dirichlet characters and L-functions'
     background: true
     spine: parts/01-analytic/03-background.tex
@@ -314,8 +314,8 @@ parts:
     background: true
     guide: lean-reading
     intro:
-      zh: 读最终陈述与末端推导的认证所需的最少的 Lean：依赖类型论与“命题即类型”、内核与三条标准公理、Mathlib 中的 ζ、L 函数与 `RiemannHypothesis`（包括约定值），以及导出与 comparator 怎样逐字比对陈述。本章以“怎么读 Lean 陈述”的导读开篇。
-      en: 'The least Lean needed to read the final statements and the certification of the endgame: dependent type theory and propositions as types, the kernel and the three standard axioms, ζ, L-functions and `RiemannHypothesis` in Mathlib (conventional values included), and how the export and the comparator compare statements constant by constant. The chapter opens with the guide on reading Lean statements.'
+      zh: 读最终陈述与末端推导的认证所需的最少的 Lean：依赖类型论与“命题即类型”、内核与三条标准公理、Mathlib 中的 \(\zeta\)、\(L\) 函数与 `RiemannHypothesis`（包括约定值），以及导出与 comparator 怎样逐字比对陈述。本章以“怎么读 Lean 陈述”的导读开篇。
+      en: 'The least Lean needed to read the final statements and the certification of the endgame: dependent type theory and propositions as types, the kernel and the three standard axioms, \(\zeta\), L-functions and `RiemannHypothesis` in Mathlib (conventional values included), and how the export and the comparator compare statements constant by constant. The chapter opens with the guide on reading Lean statements.'
     sections: [dependent-type-theory, propositions-as-types, lean-4, lean-kernel, standard-axioms, olean-environment-imports, mathlib, mathlib-junk-values, mathlib-riemann-zeta, mathlib-riemann-hypothesis, mathlib-dirichlet-l-function, mathlib-dirichlet-continuation, lean4export, statement-faithfulness, comparator-tool]
   - id: s-statements
     title:
@@ -334,8 +334,8 @@ parts:
     spine: parts/01-analytic/04-endgame.tex
     guide: endgame
     intro:
-      zh: 由函数方程、Γ 因子不为零与非本原特征的 Euler 因子，五条最终陈述都从唯一的深部陈述 (ZF*) 推出。推导是经典的、有完整的短证明，它的 Lean 版本经本站 comparator 认证。
-      en: By the functional equations, the non-vanishing of the Γ-factors and the Euler factors of imprimitive characters, the five final statements all follow from the single deep statement (ZF*). The deduction is classical with a complete short proof, and its Lean version is certified by our comparator check.
+      zh: 由函数方程、\(\Gamma\) 因子不为零与非本原特征的 Euler 因子，五条最终陈述都从唯一的深部陈述 (ZF*) 推出。推导是经典的、有完整的短证明，它的 Lean 版本经本站 comparator 认证。
+      en: By the functional equations, the non-vanishing of the \(\Gamma\)-factors and the Euler factors of imprimitive characters, the five final statements all follow from the single deep statement (ZF*). The deduction is classical with a complete short proof, and its Lean version is certified by our comparator check.
     sections: [standard-facts-m1-m10, zf-statement, deep-statement-every-character, euler-factor-nonvanishing, gamma-factor-nonvanishing, zf-implies-zf-star, rh-from-right-half-plane, critical-line-primitive, critical-line-all, rh-second-route, endgame-reduction, our-comparator-endgame, endgame-covers-final]
   - id: s-chebyshev
     title:
@@ -390,7 +390,7 @@ parts:
     background: true
     spine: parts/02-ideas/08-background.tex
     intro:
-      zh: 有限域上的光滑射影曲线、它的 ζ 函数与有理点个数、Riemann–Roch 定理、Hasse–Weil 界与 Weil 猜想，以及平展上同调与 Lefschetz 迹公式（Deligne 的路线，作为对照）。Stepanov 方法只用其中的 Riemann–Roch。
+      zh: 有限域上的光滑射影曲线、它的 \(\zeta\) 函数与有理点个数、Riemann–Roch 定理、Hasse–Weil 界与 Weil 猜想，以及平展上同调与 Lefschetz 迹公式（Deligne 的路线，作为对照）。Stepanov 方法只用其中的 Riemann–Roch。
       en: Smooth projective curves over finite fields, their zeta functions and numbers of rational points, the Riemann–Roch theorem, the Hasse–Weil bound and the Weil conjectures, and étale cohomology with the Lefschetz trace formula (Deligne's route, for contrast). Stepanov's method uses only Riemann–Roch from this list.
     sections: [curves-over-finite-fields, riemann-roch-curves, zeta-function-of-curve, hasse-weil-bound, weil-bound-character-sums, etale-cohomology-basics, grothendieck-lefschetz-trace, weil-conjectures, katz-equidistribution]
   - id: o-bg-fields
@@ -513,8 +513,8 @@ parts:
       en: The sum over inert primes
     spine: parts/03-accounting/14-inert.tex
     intro:
-      zh: 惰性素数处的信用是 \(a!\) 赋值的奇数半部分；对惰性素数求和，它恰好是 \(G-G_\chi\) 加上一个显式主项（Result 3）。开发在宿主域上写出同一个恒等式的一般形式，即平衡恒等式 ASK − MAIN = De，它是有限正交关系，不是解析的显式公式。
-      en: The credit at an inert prime is the odd half of the valuation of \(a!\); summed over the inert primes it is exactly \(G-G_\chi\) plus an explicit main term (Result 3). The development states the general form of the same identity over a host field, the balance identity ASK − MAIN = De, which is a finite orthogonality relation, not an analytic explicit formula.
+      zh: 惰性素数处的信用是 \(a!\) 赋值的奇数半部分；对惰性素数求和，它恰好是 \(G-G_\chi\) 加上一个显式主项（Result 3）。开发在宿主域上写出同一个恒等式的一般形式，即平衡恒等式 ASK \(-\) MAIN = De，它是有限正交关系，不是解析的显式公式。
+      en: The credit at an inert prime is the odd half of the valuation of \(a!\); summed over the inert primes it is exactly \(G-G_\chi\) plus an explicit main term (Result 3). The development states the general form of the same identity over a host field, the balance identity ASK \(-\) MAIN = De, which is a finite orthogonality relation, not an analytic explicit formula.
     sections: [inert-prime-credit, host, partner-bijection, arithmetic-datum, host-facts, local-excess-ask, inert-prime-identity, inert-difference-bound, coset-means-g-psi, main-term-fourier-side, coset-orthogonality, balance-identity]
   - id: c-accounting
     title:
@@ -555,7 +555,7 @@ parts:
     sections: [absolute-galois-group, cm-types, algebraic-hecke-characters, ray-class-fields, complex-multiplication, main-theorem-cm, singular-moduli, cm-hecke-characters, cusp-forms, hecke-operators]
   - id: i-bg-formal
     title:
-      zh: 需要的背景：形式群与 p 可除群
+      zh: 需要的背景：形式群与 \(p\) 可除群
       en: 'Background: formal groups and p-divisible groups'
     background: true
     spine: parts/04-finite/16-background.tex
@@ -606,7 +606,7 @@ parts:
     background: true
     spine: parts/05-archimedean/19-background.tex
     intro:
-      zh: U(p,q) 的表示、最低 K 型与全纯离散序列、形式维数、Petersson 内积，以及迹公式、相对迹公式与预迹公式。框架定理一章的 Poincaré 级数与它们的 Gram 矩阵要用这些来算。
+      zh: U(p,q) 的表示、最低 \(K\) 型与全纯离散序列、形式维数、Petersson 内积，以及迹公式、相对迹公式与预迹公式。框架定理一章的 Poincaré 级数与它们的 Gram 矩阵要用这些来算。
       en: Representations of U(p,q), lowest K-types and holomorphic discrete series, formal degrees, the Petersson inner product, and the trace formula, the relative trace formula and the pre-trace formula. The Poincaré series of the chapter on the frame theorem and their Gram matrices are computed with these.
     sections: [petersson-inner-product, unitary-groups-upq, lowest-k-type, holomorphic-discrete-series, formal-degree, arthur-selberg-trace-formula, relative-trace-formula, pretrace-formula]
   - id: a-bg-shimura
@@ -658,19 +658,19 @@ parts:
     sections: [relative-trace-formula-idea, frame-theorem, near-orthogonality-theorem-s, slope-inequality-actual-lattices, link-condition-ls]
 - id: part-galois
   title:
-    zh: 六 Galois 上同调与 p 进 Hodge 理论
+    zh: 六 Galois 上同调与 \(p\) 进 Hodge 理论
     en: VI Galois cohomology and p-adic Hodge theory
   intro:
     zh: |-
-      提升不一定保持整结构：在局部类型被扭的位处会出现分母。不能靠扭去掉的部分由宿主域上 Tate 扭的 Tate–Shafarevich 群度量，所以论证需要它们的长度在窗口上有一致的界，即 Ш 窗口界 (V)（[[sha-window-bound-v]]），公告称之为 Vandiver 猜想的一个显著弱化。这是承重点 (D)。
+      提升不一定保持整结构：在局部类型被扭的位处会出现分母。不能靠扭去掉的部分由宿主域上 Tate 扭的 Tate–Shafarevich 群度量，所以论证需要它们的长度在窗口上有一致的界，即 \(\text{Ш}\) 窗口界 (V)（[[sha-window-bound-v]]），公告称之为 Vandiver 猜想的一个显著弱化。这是承重点 (D)。
 
-      界按符号分成两部分。减部由 Stickelberger 定理、Bernoulli 数与有效有限性控制；加部化为 Dirichlet 特征上的计数，经 Euler 系、Eisenstein 同余与残余可约表示的自守性（R=T 型）控制。分圆塔上的变化用 Iwasawa 理论与 Ferrero–Washington 定理处理，窗口的自由度用来避开例外的扭；扭位处的整性损失由 Ш 的长度控制，其局部计算用 Wach 模。开发还形式化了 CM 域上 Galois 表示的弱局部–整体陈述 (LG)、部分局部 Langlands 陈述 (LLC⁻) 与基变换 (BC)：它们是适合论证的弱形式，不能当作经典定理来读。
+      界按符号分成两部分。减部由 Stickelberger 定理、Bernoulli 数与有效有限性控制；加部化为 Dirichlet 特征上的计数，经 Euler 系、Eisenstein 同余与残余可约表示的自守性（\(R=T\) 型）控制。分圆塔上的变化用 Iwasawa 理论与 Ferrero–Washington 定理处理，窗口的自由度用来避开例外的扭；扭位处的整性损失由 \(\text{Ш}\) 的长度控制，其局部计算用 Wach 模。开发还形式化了 CM 域上 Galois 表示的弱局部–整体陈述 (LG)、部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 与基变换 (BC)：它们是适合论证的弱形式，不能当作经典定理来读。
 
-      需要的背景：Galois 上同调与 Poitou–Tate 对偶，分圆域与 Iwasawa 理论，\(p\) 进群的表示与自守表示，Galois 表示、\(p\) 进 Hodge 理论与局部 Langlands，Selmer 群、Euler 系与 K 理论。这一部是文字重构 {{status:paper}}；Wach 模一层（PC-3）与几项自守性输入尚未读完 {{status:unverified}}。
+      需要的背景：Galois 上同调与 Poitou–Tate 对偶，分圆域与 Iwasawa 理论，\(p\) 进群的表示与自守表示，Galois 表示、\(p\) 进 Hodge 理论与局部 Langlands，Selmer 群、Euler 系与 \(K\) 理论。这一部是文字重构 {{status:paper}}；Wach 模一层（PC-3）与几项自守性输入尚未读完 {{status:unverified}}。
     en: |-
-      The lifts need not preserve integral structures: denominators appear at the places where the local type is twisted. What cannot be removed by twisting is measured by Tate–Shafarevich groups of Tate twists over the host field, so the argument needs a bound for their lengths that is uniform on windows: the Ш window bound (V) ([[sha-window-bound-v]]), which the announcement calls a significant weakening of Vandiver's conjecture. This is load-bearing point (D).
+      The lifts need not preserve integral structures: denominators appear at the places where the local type is twisted. What cannot be removed by twisting is measured by Tate–Shafarevich groups of Tate twists over the host field, so the argument needs a bound for their lengths that is uniform on windows: the \(\text{Ш}\) window bound (V) ([[sha-window-bound-v]]), which the announcement calls a significant weakening of Vandiver's conjecture. This is load-bearing point (D).
 
-      The bound splits by sign. The minus parts are controlled by Stickelberger's theorem, Bernoulli numbers and effective finiteness; the plus parts are reduced to counts over Dirichlet characters and controlled through Euler systems, Eisenstein congruences and automorphy for residually reducible representations (of R = T type). The variation along the cyclotomic tower is handled by Iwasawa theory and the Ferrero–Washington theorem, and the freedom of the window is used to avoid exceptional twists; the loss of integrality at the twisted places is bounded by lengths of Ш, with a local computation through Wach modules. The development also formalises a weak local–global statement (LG) for Galois representations over CM fields, a partial local Langlands statement (LLC⁻) and base change (BC): these are weak forms suited to the argument and cannot be read as the classical theorems.
+      The bound splits by sign. The minus parts are controlled by Stickelberger's theorem, Bernoulli numbers and effective finiteness; the plus parts are reduced to counts over Dirichlet characters and controlled through Euler systems, Eisenstein congruences and automorphy for residually reducible representations (of \(R = T\) type). The variation along the cyclotomic tower is handled by Iwasawa theory and the Ferrero–Washington theorem, and the freedom of the window is used to avoid exceptional twists; the loss of integrality at the twisted places is bounded by lengths of \(\text{Ш}\), with a local computation through Wach modules. The development also formalises a weak local–global statement (LG) for Galois representations over CM fields, a partial local Langlands statement \((\mathrm{LLC}^{-})\) and base change (BC): these are weak forms suited to the argument and cannot be read as the classical theorems.
 
       Background: Galois cohomology and Poitou–Tate duality, cyclotomic fields and Iwasawa theory, representations of \(p\)-adic groups and automorphic representations, Galois representations, \(p\)-adic Hodge theory and local Langlands, Selmer groups, Euler systems and K-theory. This part is a text reconstruction {{status:paper}}; the layer of Wach modules (PC-3) and some automorphy inputs have not yet been read {{status:unverified}}.
   chapters:
@@ -681,8 +681,8 @@ parts:
     background: true
     spine: parts/06-galois/23-background.tex
     intro:
-      zh: 射有限群的连续上同调、膨胀–限制与 Shapiro 引理、Kummer 理论、局部 Tate 对偶、整体 Euler 示性数、Poitou–Tate 对偶与 Tate–Shafarevich 群。Ш 窗口界讨论的正是 Tate 扭 \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\) 的 Ш¹。
-      en: Continuous cohomology of profinite groups, inflation–restriction and Shapiro's lemma, Kummer theory, local Tate duality, the global Euler characteristic, Poitou–Tate duality and Tate–Shafarevich groups. The Ш window bound concerns exactly Ш¹ of the Tate twists \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\).
+      zh: 射有限群的连续上同调、膨胀–限制与 Shapiro 引理、Kummer 理论、局部 Tate 对偶、整体 Euler 示性数、Poitou–Tate 对偶与 Tate–Shafarevich 群。\(\text{Ш}\) 窗口界讨论的正是 Tate 扭 \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\) 的 \(\text{Ш}^{1}\)。
+      en: Continuous cohomology of profinite groups, inflation–restriction and Shapiro's lemma, Kummer theory, local Tate duality, the global Euler characteristic, Poitou–Tate duality and Tate–Shafarevich groups. The \(\text{Ш}\) window bound concerns exactly \(\text{Ш}^{1}\) of the Tate twists \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\).
     sections: [continuous-group-cohomology, inflation-restriction-shapiro, kummer-theory, local-tate-duality, global-euler-characteristic, poitou-tate-duality, tate-shafarevich-groups, unramified-orthogonality]
   - id: gal-bg-iwasawa
     title:
@@ -691,37 +691,37 @@ parts:
     background: true
     spine: parts/06-galois/23-background.tex
     intro:
-      zh: 单位定理与虚二次域的类数，Bernoulli 数、Kummer 同余与 Stickelberger 定理，分圆域类群的正负部与 Vandiver 猜想，\(\mathbb Z_p\) 扩张、Iwasawa 模与不变量、Ferrero–Washington 定理与 Kubota–Leopoldt \(p\) 进 L 函数。Behrend 构造（不含三项等差数列的大集合）也放在这里，因为窗口引理用到它。
+      zh: 单位定理与虚二次域的类数，Bernoulli 数、Kummer 同余与 Stickelberger 定理，分圆域类群的正负部与 Vandiver 猜想，\(\mathbb Z_p\) 扩张、Iwasawa 模与不变量、Ferrero–Washington 定理与 Kubota–Leopoldt \(p\) 进 \(L\) 函数。Behrend 构造（不含三项等差数列的大集合）也放在这里，因为窗口引理用到它。
       en: The unit theorem and class numbers of imaginary quadratic fields, Bernoulli numbers, Kummer congruences and Stickelberger's theorem, plus and minus parts of cyclotomic class groups and Vandiver's conjecture, \(\mathbb Z_p\)-extensions, Iwasawa modules and invariants, the Ferrero–Washington theorem and the Kubota–Leopoldt \(p\)-adic L-function. Behrend's construction (large sets without three-term progressions) is placed here too, since the window lemma uses it.
     sections: [behrend-construction, dirichlet-unit-theorem, class-numbers-imaginary-quadratic, hensel-lemma, bernoulli-numbers, generalised-bernoulli, kummer-congruences, stickelberger-theorem, cyclotomic-class-groups-plus-minus, vandiver-conjecture, cyclotomic-units, zp-extensions, iwasawa-modules, iwasawa-invariants, ferrero-washington, kida-formula, control-theorems, kubota-leopoldt]
   - id: gal-bg-automorphic
     title:
-      zh: 需要的背景：p 进群的表示与自守表示
+      zh: 需要的背景：\(p\) 进群的表示与自守表示
       en: 'Background: representations of p-adic groups and automorphic representations'
     background: true
     spine: parts/06-galois/23-background.tex
     intro:
-      zh: 新形式、Hilbert 模形式与四元数代数，有限群 GL_n 的尖特征与 Deligne–Lusztig 理论，GL_n 的 Langlands 分类、非分歧表示、深度与深度零超尖表示，以及正则代数、共轭自对偶的自守表示、迹公式与基变换。局部 Langlands 与 Galois 表示的构造要用这些。
-      en: Newforms, Hilbert modular forms and quaternion algebras, cuspidal characters of finite GL_n and Deligne–Lusztig theory, the Langlands classification for GL_n, unramified representations, depth and depth-zero supercuspidals, and regular algebraic, conjugate self-dual automorphic representations, trace formulas and base change. Local Langlands and the construction of Galois representations use these.
+      zh: 新形式、Hilbert 模形式与四元数代数，有限群 \(\mathrm{GL}_n\) 的尖特征与 Deligne–Lusztig 理论，\(\mathrm{GL}_n\) 的 Langlands 分类、非分歧表示、深度与深度零超尖表示，以及正则代数、共轭自对偶的自守表示、迹公式与基变换。局部 Langlands 与 Galois 表示的构造要用这些。
+      en: Newforms, Hilbert modular forms and quaternion algebras, cuspidal characters of finite \(\mathrm{GL}_n\) and Deligne–Lusztig theory, the Langlands classification for \(\mathrm{GL}_n\), unramified representations, depth and depth-zero supercuspidals, and regular algebraic, conjugate self-dual automorphic representations, trace formulas and base change. Local Langlands and the construction of Galois representations use these.
     sections: [newforms, eisenstein-series-classical, hilbert-modular-forms, quaternion-algebras, cuspidal-characters-gl-finite, deligne-lusztig-theory, algebraic-group-representations, langlands-classification-gln, unramified-satake, depth-moy-prasad, depth-zero-supercuspidals, cohomological-representations, harish-chandra-finiteness, multiplicity-one, isobaric-representations, regular-algebraic-representations, conjugate-self-dual, langlands-functoriality, twisted-trace-formula, base-change-cyclic, base-change-unitary-gl]
   - id: gal-bg-reps
     title:
-      zh: 需要的背景：Galois 表示、p 进 Hodge 理论与局部 Langlands
+      zh: 需要的背景：Galois 表示、\(p\) 进 Hodge 理论与局部 Langlands
       en: 'Background: Galois representations, p-adic Hodge theory and local Langlands'
     background: true
     spine: parts/06-galois/23-background.tex
     intro:
-      zh: Weil–Deligne 表示与 Grothendieck 单值性、伪特征与剩余表示、模形式与自守表示的 Galois 表示、弱容许模与 Wach 模、GL_n 的局部 Langlands 对应与局部–整体相容性，以及形变理论、R=T 与自守性提升、Kuga–Sato 簇与 Eichler–Shimura 关系。
-      en: Weil–Deligne representations and Grothendieck's monodromy theorem, pseudo-characters and residual representations, Galois representations of modular forms and automorphic representations, weakly admissible modules and Wach modules, the local Langlands correspondence for GL_n and local–global compatibility, and deformation theory, R = T and automorphy lifting, Kuga–Sato varieties and the Eichler–Shimura relation.
+      zh: Weil–Deligne 表示与 Grothendieck 单值性、伪特征与剩余表示、模形式与自守表示的 Galois 表示、弱容许模与 Wach 模、\(\mathrm{GL}_n\) 的局部 Langlands 对应与局部–整体相容性，以及形变理论、\(R=T\) 与自守性提升、Kuga–Sato 簇与 Eichler–Shimura 关系。
+      en: Weil–Deligne representations and Grothendieck's monodromy theorem, pseudo-characters and residual representations, Galois representations of modular forms and automorphic representations, weakly admissible modules and Wach modules, the local Langlands correspondence for \(\mathrm{GL}_n\) and local–global compatibility, and deformation theory, \(R = T\) and automorphy lifting, Kuga–Sato varieties and the Eichler–Shimura relation.
     sections: [weil-deligne-representations, grothendieck-monodromy, pseudo-characters, residual-representations, galois-reps-modular-forms, galois-reps-automorphic, weakly-admissible-modules, local-langlands-gln, inertial-types, tame-llc-depth-zero, zelevinsky-to-wd, global-langlands-reciprocity, local-global-compatibility, galois-deformation-theory, r-equals-t, automorphy-lifting, ribet-method, residually-reducible-automorphy, gsp4-galois-representations, kuga-sato-varieties, hecke-correspondences-cohomology, eichler-shimura-relation, holomorphic-lefschetz-formula, wach-modules]
   - id: gal-bg-selmer
     title:
-      zh: 需要的背景：Selmer 群、Euler 系与 K 理论
+      zh: 需要的背景：Selmer 群、Euler 系与 \(K\) 理论
       en: 'Background: Selmer groups, Euler systems and K-theory'
     background: true
     spine: parts/06-galois/23-background.tex
     intro:
-      zh: Selmer 群与 Greenberg–Wiles 公式、Bloch–Kato Selmer 群、Euler 系（Kato 的、Gauss 和的、虚二次域的）、Herbrand–Ribet 定理与 Iwasawa 主猜想，以及代数 K 理论、Borel 的秩定理与 Soulé 的有限性。加部的计数与有效有限性界用到它们。
+      zh: Selmer 群与 Greenberg–Wiles 公式、Bloch–Kato Selmer 群、Euler 系（Kato 的、Gauss 和的、虚二次域的）、Herbrand–Ribet 定理与 Iwasawa 主猜想，以及代数 \(K\) 理论、Borel 的秩定理与 Soulé 的有限性。加部的计数与有效有限性界用到它们。
       en: Selmer groups and the Greenberg–Wiles formula, Bloch–Kato Selmer groups, Euler systems (Kato's, of Gauss sums, for imaginary quadratic fields), the Herbrand–Ribet theorem and the Iwasawa main conjecture, and algebraic K-theory, Borel's rank theorem and Soulé's finiteness. The counts of the plus parts and the effective finiteness bound use them.
     sections: [selmer-groups, greenberg-wiles-formula, bloch-kato-selmer, bloch-kato-conjecture, euler-systems, kato-euler-system, gauss-sum-euler-system, rubin-imaginary-quadratic, herbrand-ribet, iwasawa-main-conjecture, algebraic-k-theory, stable-cohomology-arithmetic-groups, borel-rank-theorem, borel-regulator, soule-finiteness, quillen-lichtenbaum, lichtenbaum-conjecture]
   - id: gal-sha
@@ -730,8 +730,8 @@ parts:
       en: The window bound for Tate–Shafarevich groups
     spine: parts/06-galois/24-sha.tex
     intro:
-      zh: Ш 窗口界 (V) 的精确陈述与它进入论证的两处：作为接口陈述 R4 控制提升的局部项，作为 R5 的输入产生各尺度的数据。按符号分解后，减部由 Stickelberger 与有效有限性控制，例外的扭由窗口避开。
-      en: 'The precise statement of the Ш window bound (V) and the two places where it enters the argument: as the interface statement R4 bounding the local terms of the lifts, and as an input of R5 producing the data at every scale. After the split by sign, the minus parts are controlled by Stickelberger and effective finiteness, and exceptional twists are avoided by the window.'
+      zh: \(\text{Ш}\) 窗口界 (V) 的精确陈述与它进入论证的两处：作为接口陈述 R4 控制提升的局部项，作为 R5 的输入产生各尺度的数据。按符号分解后，减部由 Stickelberger 与有效有限性控制，例外的扭由窗口避开。
+      en: 'The precise statement of the \(\text{Ш}\) window bound (V) and the two places where it enters the argument: as the interface statement R4 bounding the local terms of the lifts, and as an input of R5 producing the data at every scale. After the split by sign, the minus parts are controlled by Stickelberger and effective finiteness, and exceptional twists are avoided by the window.'
     sections: [behrend-iwasawa-tower-idea, galois-cohomology-formal, cyclotomic-datum, sha-of-tate-twist, sha-size-condition, chi-field, exponent-condition, sha-window-bound-v, v-from-lg, sha-bound-size-correction, poitou-tate-formal, k-theory-reading, sign-decomposition, window-theorem-w, minus-part-bound-m, joint-window-statement, eigenspace-bound-psi, prime-bound, stickelberger-bound-dev, effective-finiteness-k, borel-rank-bound-bo, iwasawa-bound-a, tower-condition, statement-fw, exceptional-twists, window-lemma, window-theorem-proof, uniformity-of-r0]
   - id: gal-plus
     title:
@@ -739,8 +739,8 @@ parts:
       en: 'The plus parts: automorphic congruences'
     spine: parts/06-galois/25-plus.tex
     intro:
-      zh: 加部化为 Dirichlet 特征上的 Selmer 长度，按情形分开计数：Kato 消失、Eisenstein 同余与残余可约表示的自守性（R=T 型与 \(\mathrm{GSp}_4\) 的自守性）。这是承重点 (D) 最深的地方。
-      en: 'The plus parts are reduced to Selmer lengths over Dirichlet characters and counted case by case: Kato vanishing, Eisenstein congruences and automorphy for residually reducible representations (of R = T type and automorphy for \(\mathrm{GSp}_4\)). This is the deepest place of load-bearing point (D).'
+      zh: 加部化为 Dirichlet 特征上的 Selmer 长度，按情形分开计数：Kato 消失、Eisenstein 同余与残余可约表示的自守性（\(R=T\) 型与 \(\mathrm{GSp}_4\) 的自守性）。这是承重点 (D) 最深的地方。
+      en: 'The plus parts are reduced to Selmer lengths over Dirichlet characters and counted case by case: Kato vanishing, Eisenstein congruences and automorphy for residually reducible representations (of \(R = T\) type and automorphy for \(\mathrm{GSp}_4\)). This is the deepest place of load-bearing point (D).'
     sections: [rank-n-literature-hypothesis, extended-hypothesis-list, lg-to-counting-chain, plus-part-bound-p, v-from-k-w-m-counts, bad-set-b-chi, host-tuple-t-large, character-selmer-lengths, plus-part-to-characters, case-split, layer-bound, count-civ, case-z-trivial, case-i-conditions, one-character-congruence-oc, kato-vanishing-ka, summed-congruence, count-ci, gsp4-automorphy-sp4, count-cii-ciii, outer-sum, r-equals-t-rt3, count-cv, count-cv-prime-inner, pointwise-plus-bound, residually-reducible-crux, deep-inputs-sha, sha-assessment, load-bearing-d-sha-plus]
   - id: gal-wach
     title:
@@ -748,8 +748,8 @@ parts:
       en: The loss at the twisted places and Wach modules
     spine: parts/06-galois/26-wach.tex
     intro:
-      zh: 扭位处的整性缺陷之和不超过一个显式项加上 Ш 长度的加权和，这是接口陈述 R4 中的损失界；它的局部计算经 Wach 模（内部包 PC-3）。
-      en: The sum of the defects of integrality at the twisted places is at most an explicit term plus a weighted sum of lengths of Ш; this is the loss bound in the interface statement R4, and its local computation goes through Wach modules (internal package PC-3).
+      zh: 扭位处的整性缺陷之和不超过一个显式项加上 \(\text{Ш}\) 长度的加权和，这是接口陈述 R4 中的损失界；它的局部计算经 Wach 模（内部包 PC-3）。
+      en: The sum of the defects of integrality at the twisted places is at most an explicit term plus a weighted sum of lengths of \(\text{Ш}\); this is the loss bound in the interface statement R4, and its local computation goes through Wach modules (internal package PC-3).
     sections: [sha-terms, link-condition-ln, defect-bound-from-hv, loss-at-twisted-places, period-ring-models]
   - id: gal-reps
     title:
@@ -757,8 +757,8 @@ parts:
       en: Galois representations and local Langlands in the development
     spine: parts/06-galois/27-galois-reps.tex
     intro:
-      zh: 开发中的 Galois 表示、局部 Langlands 与基变换：弱局部–整体陈述 (LG)、部分局部 Langlands 陈述 (LLC⁻)、由定号酉群的同构基变换 (BC) 与它们的构造路线。几份重构独立指出这里是弱形式，例如那里的局部参数映射不是局部 Langlands 对应。
-      en: 'Galois representations, local Langlands and base change in the development: the weak local–global statement (LG), the partial local Langlands statement (LLC⁻), isobaric base change from definite unitary groups (BC) and the route of their construction. Several reconstructions point out independently that these are weak forms; for instance, the map of local parameters there is not the local Langlands correspondence.'
+      zh: 开发中的 Galois 表示、局部 Langlands 与基变换：弱局部–整体陈述 (LG)、部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\)、由定号酉群的同构基变换 (BC) 与它们的构造路线。几份重构独立指出这里是弱形式，例如那里的局部参数映射不是局部 Langlands 对应。
+      en: 'Galois representations, local Langlands and base change in the development: the weak local–global statement (LG), the partial local Langlands statement \((\mathrm{LLC}^{-})\), isobaric base change from definite unitary groups (BC) and the route of their construction. Several reconstructions point out independently that these are weak forms; for instance, the map of local parameters there is not the local Langlands correspondence.'
     sections: [cuspidal-reps-dev, local-components-dev, polarised-pairs-dev, wd-representations-dev, weak-compatibility, lg-conditions, weak-local-global-lg, lg-vs-literature, lg-used-twice, good-representations, type-law, partial-reciprocity-laws, partial-llc, uniqueness-on-good, agreement-with-htt, placeholder-values, junk-values-inert-prereq, junk-values-inert, lg-construction-architecture, definite-unitary-forms-dev, hecke-towers, holomorphic-lefschetz-dev, theta-lift-nonvanishing, descent-statement-desc, isobaric-bc-datum, isobaric-base-change-bc, geometric-statement-geo, initial-form-statement, congruence-statement-cong, limit-statement-lim, subtraction-principle, scopes-core, bad-places-r1-r2, bc-proof-structure, bc-analytic-method, load-bearing-e-galois-bc, bc-ramified-inert]
 - id: part-seesaw
   title:
@@ -768,13 +768,13 @@ parts:
     zh: |-
       链的两端要接起来：链首的周期配对决定大小一侧，链末的可除性决定增益一侧。seesaw 恒等式把它们联系起来：\(m\) 次迭代提升的 Bessel 周期等于各列周期的迭代积分，每步差一个显式常数（[[seesaw-along-chain]]）；在非拟分裂的酉群上，两个空间的 theta 积分成比例。
 
-      记录是一个尺度上全部数据（格、高度、水平、权重、节点、局部项）连同四条中间陈述的集合：theta 积分恒等式、匹配的局部数据、余体积界与 Ш 窗口界。它的构造需要 CM 点上 theta 核的整性（[[cm-point-theta-kernels]]）与系数沿覆叠的 Galois 下降；接口陈述 R1–R4 是记录各字段之间的关系。
+      记录是一个尺度上全部数据（格、高度、水平、权重、节点、局部项）连同四条中间陈述的集合：theta 积分恒等式、匹配的局部数据、余体积界与 \(\text{Ш}\) 窗口界。它的构造需要 CM 点上 theta 核的整性（[[cm-point-theta-kernels]]）与系数沿覆叠的 Galois 下降；接口陈述 R1–R4 是记录各字段之间的关系。
 
       需要的背景：Howe 对偶与 seesaw 对偶（周期、Bessel 周期与 GGP 周期在第三部的背景中）。这一部是文字重构 {{status:paper}}；各文本在 seesaw 陈述是否存在上有出入（一种读法找不到形式陈述，另一种给出了声明名），有限位调和分析包 PC-4、记录构造包 PC-6 与标记与整性包 PC-7 尚未读完 {{status:unverified}}。
     en: |-
       The two ends of the chain must be joined: the period pairings at the top of the chain govern the size side, the divisibility at the bottom governs the gain. Seesaw identities connect them: the Bessel period of the \(m\)-fold iterated lift equals an iterated integral of column periods, up to an explicit constant at each step ([[seesaw-along-chain]]); on a unitary group that is not quasi-split, the theta integrals attached to two spaces are proportional.
 
-      A record is the collection of all data at one scale (lattices, heights, levels, weights, nodes, local terms) together with four intermediate statements: the theta-integral identity, the existence of matched local data, the covolume bound and the Ш window bound. Its construction needs the integrality of theta kernels at CM points ([[cm-point-theta-kernels]]) and the Galois descent of the coefficients along the covers; the interface statements R1–R4 are relations between the fields of a record.
+      A record is the collection of all data at one scale (lattices, heights, levels, weights, nodes, local terms) together with four intermediate statements: the theta-integral identity, the existence of matched local data, the covolume bound and the \(\text{Ш}\) window bound. Its construction needs the integrality of theta kernels at CM points ([[cm-point-theta-kernels]]) and the Galois descent of the coefficients along the covers; the interface statements R1–R4 are relations between the fields of a record.
 
       Background: Howe duality and seesaw duality (periods, Bessel periods and GGP periods are in the background of Part III). This part is a text reconstruction {{status:paper}}; the texts disagree on whether a seesaw statement exists (one reading finds no formal statement, another gives the declaration names), and the packages PC-4 (harmonic analysis at finite places), PC-6 (construction of the records) and PC-7 (markings and integrality) have not yet been read {{status:unverified}}.
   chapters:
@@ -803,7 +803,7 @@ parts:
       en: Integral structures and the records
     spine: parts/07-seesaw/29-records.tex
     intro:
-      zh: CM 点上 theta 核的整性、系数的 Galois 下降、泛函的分离与行的有理性，以及记录与数据族如何在每个窗口尺度上由“套件”搭建、主假设表 H 如何被填满。大部分只核对到陈述层面。
+      zh: CM 点上 theta 核的整性、系数的 Galois 下降、泛函的分离与行的有理性，以及记录与数据族如何在每个窗口尺度上由“套件”搭建、主假设表 \(H\) 如何被填满。大部分只核对到陈述层面。
       en: The integrality of theta kernels at CM points, Galois descent of the coefficients, separation of functionals and rationality of rows, and how records and families are built from “kits” at every scale of a window and how the master list H is filled. Most of this has been checked at the level of statements only.
     sections: [cm-point-theta-kernels, descent-integral-forms, integral-structure-gluing-idea, separation-of-functionals, bundle-points, generating-conditions, filling-the-list, row-rationality-grid, existence-of-points, kits-and-family-assembly, theta-in-construction, unitary-group-hypotheses]
 - id: part-host
@@ -812,13 +812,13 @@ parts:
     en: VIII Host fields and auxiliary primes
   intro:
     zh: |-
-      惰性素数恒等式控制的是 \(G-G_\chi\)，而我们要的是 \(G\) 本身，或者对本原 \(\psi\)，\(G\) 与 \(\psi\) 各次幂的 \(G_\xi\) 的正组合。对 ζ，论证取两个辅助素数 \(q\equiv3\pmod 8\)、\(d\equiv7\pmod{16}\)，\(q\mid d+1\)，把素数幂按 \(\chi_q\) 与模 \(4n\) 的剩余类排成表格，平均后得到 \(G+G_{\chi_q}-G_{\chi_d}-G_{\chi_q\chi_d}\le x^{1/2+O(\varepsilon)}\)。三个扭项很小，因为 \(q\) 与 \(d\) 选得好：它们的对数是 \(x\) 的幂，对二次扭族求均方就能说明除一小部分外的候选都使到 \(x\) 的和约为 \(\sqrt x\)（[[existence-of-good-pairs]]）。这里不用任何关于 \(\operatorname{Re}s=\tfrac12\) 附近零点的假设，没有循环论证。
+      惰性素数恒等式控制的是 \(G-G_\chi\)，而我们要的是 \(G\) 本身，或者对本原 \(\psi\)，\(G\) 与 \(\psi\) 各次幂的 \(G_\xi\) 的正组合。对 \(\zeta\)，论证取两个辅助素数 \(q\equiv3\pmod 8\)、\(d\equiv7\pmod{16}\)，\(q\mid d+1\)，把素数幂按 \(\chi_q\) 与模 \(4n\) 的剩余类排成表格，平均后得到 \(G+G_{\chi_q}-G_{\chi_d}-G_{\chi_q\chi_d}\le x^{1/2+O(\varepsilon)}\)。三个扭项很小，因为 \(q\) 与 \(d\) 选得好：它们的对数是 \(x\) 的幂，对二次扭族求均方就能说明除一小部分外的候选都使到 \(x\) 的和约为 \(\sqrt x\)（[[existence-of-good-pairs]]）。这里不用任何关于 \(\operatorname{Re}s=\tfrac12\) 附近零点的假设，没有循环论证。
 
       对一般的本原 \(\psi\)，表格的列换成一个阿贝尔 CM “宿主”域的 Galois 群（[[host-field-existence]]），它只在 2、\(\psi\) 的导子与 \(q\)、\(d\) 处分歧；顶集的份额使 \(\psi\) 的各次幂得到正权重 \((3o+1)^{-1}\)。各尺度上的数据与宿主的供给 R5（[[supply-theorem]]）也在这一部。辅助素数对是承重点 (A)。
 
       需要的背景：算术级数中的素数定理与 Siegel–Walfisz 定理、大筛法与二次扭族上的均方、零点区域、Landau–Page 例外零点与 Deuring–Heilbronn 现象、零密度估计与 Linnik 定理。解析部分有完整的文字证明 {{status:paper}}；开发自己形式证明的这些经典输入是否忠实于原文，还需要独立核查 {{status:unverified}}。
     en: |-
-      The inert-prime identity controls \(G-G_\chi\), whereas we need \(G\) itself or, for a primitive \(\psi\), a positive combination of \(G\) and the \(G_\xi\) for the powers of \(\psi\). For ζ the argument takes two auxiliary primes \(q\equiv3\pmod 8\) and \(d\equiv7\pmod{16}\) with \(q\mid d+1\), sorts the prime powers into a table by \(\chi_q\) and by residue classes modulo \(4n\), and after averaging obtains \(G+G_{\chi_q}-G_{\chi_d}-G_{\chi_q\chi_d}\le x^{1/2+O(\varepsilon)}\). The three twisted terms are small because \(q\) and \(d\) are chosen well: their logarithms are powers of \(x\), and a mean square over the family of quadratic twists shows that for all but a small proportion of candidates the sums up to \(x\) have size about \(\sqrt x\) ([[existence-of-good-pairs]]). No hypothesis on zeros near \(\operatorname{Re}s=\tfrac12\) is used; there is no circularity.
+      The inert-prime identity controls \(G-G_\chi\), whereas we need \(G\) itself or, for a primitive \(\psi\), a positive combination of \(G\) and the \(G_\xi\) for the powers of \(\psi\). For \(\zeta\) the argument takes two auxiliary primes \(q\equiv3\pmod 8\) and \(d\equiv7\pmod{16}\) with \(q\mid d+1\), sorts the prime powers into a table by \(\chi_q\) and by residue classes modulo \(4n\), and after averaging obtains \(G+G_{\chi_q}-G_{\chi_d}-G_{\chi_q\chi_d}\le x^{1/2+O(\varepsilon)}\). The three twisted terms are small because \(q\) and \(d\) are chosen well: their logarithms are powers of \(x\), and a mean square over the family of quadratic twists shows that for all but a small proportion of candidates the sums up to \(x\) have size about \(\sqrt x\) ([[existence-of-good-pairs]]). No hypothesis on zeros near \(\operatorname{Re}s=\tfrac12\) is used; there is no circularity.
 
       For a general primitive \(\psi\) the columns of the table are replaced by the Galois group of an abelian CM “host” field ([[host-field-existence]]), ramified only at 2, at the conductor of \(\psi\) and at \(q\) and \(d\); the shares of a set of tops give the powers of \(\psi\) the positive weight \((3o+1)^{-1}\). The data at every scale and the supply of hosts R5 ([[supply-theorem]]) are in this part as well. The auxiliary prime pair is load-bearing point (A).
 
@@ -826,13 +826,13 @@ parts:
   chapters:
   - id: h-bg-progressions
     title:
-      zh: 需要的背景：算术级数中的素数与 L 函数的零点
+      zh: 需要的背景：算术级数中的素数与 \(L\) 函数的零点
       en: 'Background: primes in progressions and zeros of L-functions'
     background: true
     spine: parts/08-hosts/30-background.tex
     intro:
-      zh: 算术级数中的素数定理、Siegel–Walfisz 定理、大筛法与对偶原理、二次扭族与特征和的界，ζ 与 L 函数的零点区域、Landau–Page 例外零点、Siegel 定理与 Deuring–Heilbronn 现象，以及零密度估计、Linnik 定理与 Gallagher 型素数定理。辅助素数对的选取用的正是这些无条件的经典输入。
-      en: The prime number theorem in progressions, the Siegel–Walfisz theorem, the large sieve and the duality principle, families of quadratic twists and bounds for character sums, zero-free regions for ζ and L-functions, the Landau–Page exceptional zero, Siegel's theorem and the Deuring–Heilbronn phenomenon, and zero-density estimates, Linnik's theorem and Gallagher's prime number theorem. The choice of the auxiliary prime pair uses exactly these unconditional classical inputs.
+      zh: 算术级数中的素数定理、Siegel–Walfisz 定理、大筛法与对偶原理、二次扭族与特征和的界，\(\zeta\) 与 \(L\) 函数的零点区域、Landau–Page 例外零点、Siegel 定理与 Deuring–Heilbronn 现象，以及零密度估计、Linnik 定理与 Gallagher 型素数定理。辅助素数对的选取用的正是这些无条件的经典输入。
+      en: The prime number theorem in progressions, the Siegel–Walfisz theorem, the large sieve and the duality principle, families of quadratic twists and bounds for character sums, zero-free regions for \(\zeta\) and L-functions, the Landau–Page exceptional zero, Siegel's theorem and the Deuring–Heilbronn phenomenon, and zero-density estimates, Linnik's theorem and Gallagher's prime number theorem. The choice of the auxiliary prime pair uses exactly these unconditional classical inputs.
     sections: [zero-counting-riemann-von-mangoldt, dirichlet-theorem-primes-ap, pnt-arithmetic-progressions, siegel-walfisz, large-sieve, duality-principle, quadratic-twist-families, character-sum-bounds, divisor-bound, primorial-crt, zero-free-region-zeta, zero-free-region-dirichlet, exceptional-zero-landau-page, siegel-theorem, deuring-heilbronn, turan-power-sum, zero-density-estimates, log-free-zero-density, linnik-theorem, gallagher-pnt-progressions, borel-caratheodory, mollifier-method]
   - id: h-primes
     title:
@@ -849,8 +849,8 @@ parts:
       en: Host fields and the data at every scale of a window
     spine: parts/08-hosts/32-hosts.tex
     intro:
-      zh: 宿主域是 \(\mathbb Q(\zeta_N)\) 中的阿贝尔 CM 域，Frobenius 与惯性由显式类域论读出；本章构造它，给出每个尺度上的数据，并由 Ш 窗口界推出窗口上宿主的供给 R5。
-      en: The host field is an abelian CM field inside \(\mathbb Q(\zeta_N)\), whose Frobenius and inertia are read off by explicit class field theory; this chapter constructs it, gives the data at every scale, and derives from the Ш window bound the supply of hosts on windows, R5.
+      zh: 宿主域是 \(\mathbb Q(\zeta_N)\) 中的阿贝尔 CM 域，Frobenius 与惯性由显式类域论读出；本章构造它，给出每个尺度上的数据，并由 \(\text{Ш}\) 窗口界推出窗口上宿主的供给 R5。
+      en: The host field is an abelian CM field inside \(\mathbb Q(\zeta_N)\), whose Frobenius and inertia are read off by explicit class field theory; this chapter constructs it, gives the data at every scale, and derives from the \(\text{Ш}\) window bound the supply of hosts on windows, R5.
     sections: [host-field-existence, host-field-construction, good-host-conditions, supply-of-hosts, supply-theorem, window-exponent-three-halves, sha-budget, non-vacuity-families, uniformity-in-transports, sha-budget-generosity]
 - id: part-assembly
   title:
@@ -895,7 +895,7 @@ parts:
       en: The interface statements and the existence of tied data
     spine: parts/09-assembly/34-interface.tex
     intro:
-      zh: 接口陈述 R1–R7 与联系链条件 (TC)：记录的字段必须是真实格不变量；数据族、闭条件、设计存在与主假设表 H，以及联系数据在窗口上的存在。初步审读的结论是全部深度都在 (TC) 能否被实际的族满足。
+      zh: 接口陈述 R1–R7 与联系链条件 (TC)：记录的字段必须是真实格不变量；数据族、闭条件、设计存在与主假设表 \(H\)，以及联系数据在窗口上的存在。初步审读的结论是全部深度都在 (TC) 能否被实际的族满足。
       en: 'The interface statements R1–R7 and the tied-chain condition (TC): the fields of a record must be genuine lattice invariants; families, closed conditions, design existence and the master list H, and the existence of tied data on windows. A preliminary reading concludes that all the depth lies in whether (TC) can be met by actual families.'
     sections: [other-link-conditions, abstract-tie-notions, window-inequality-strength, tied-chain-condition, data-completion-scrutiny, live-construction, division-package-construction, free-parameters-scrutiny, number-of-lifts-scrutiny, model-data-satisfiability, family-core, family-core-condition, window-inequality-on-families, windows-of-family, family-class-of-requirement, families-of-lattice-data, family-sha-hypothesis, admits-tied-families, family-classes-transports, closed-conditions, design-existence, design-choices, design-existence-from-choices, forgetting-the-ties, top-condition, master-hypothesis-list, construction-of-h, families-with-tied-chains, statement-g-green, shape-theorem, bridge-lemma, irreducibility-link, dead-alternative-route, definite-side-condition, hermitian-representation-hr, global-link-proof, witness-tc-construction, load-bearing-c-identification]
   - id: x-proof
@@ -914,7 +914,7 @@ parts:
     en: X The formalised literature
   intro:
     zh: |-
-      开发不把文献定理当作公理：每条引用的经典结果都作为一个命名命题出现，由需要它的引理作为显式假设携带，最后在“文献模块”中被证明一次。这一部是这些文献定理的目录，共 185 条（L1–L185），按领域分章：类域论与数域算术、L 函数、复乘与阿贝尔簇、\(p\) 进 Hodge 理论与 Galois 上同调、自守 Galois 表示、\(p\) 进 \(\mathrm{GL}_n\) 的表示、有限群、实约化群、theta 对应、整体自守形式、Shimura 簇与 Arakelov 几何、复几何。
+      开发不把文献定理当作公理：每条引用的经典结果都作为一个命名命题出现，由需要它的引理作为显式假设携带，最后在“文献模块”中被证明一次。这一部是这些文献定理的目录，共 185 条（L1–L185），按领域分章：类域论与数域算术、\(L\) 函数、复乘与阿贝尔簇、\(p\) 进 Hodge 理论与 Galois 上同调、自守 Galois 表示、\(p\) 进 \(\mathrm{GL}_n\) 的表示、有限群、实约化群、theta 对应、整体自守形式、Shimura 簇与 Arakelov 几何、复几何。
 
       因为没有额外公理，这些定理都在开发内部被证明，这一点只有第三方的整体检查 {{status:third-party}}；但名字不一定可信：有些是特殊情形、更弱的形式或为论证定制的陈述，每条都给出与原文的差别与初步判定（忠实、特殊情形、更弱、定制或未审）。社区的依赖数据另数出约 446 条已发表定理的声明，计数口径不同。
 
@@ -952,8 +952,8 @@ parts:
       en: 'The literature module: open literature statements, nine bundles and the final implication'
     spine: parts/10-literature/36-literature.tex
     intro:
-      zh: 开发不把文献定理当作公理：每条文献结果都作为命名命题引入，由需要它的引理作为显式假设携带，并在一个“文献模块”中恰好卸载一次。模块由三部分组成：开放文献陈述 O（两份 (LG) 与 (LLC⁻)），185 条文献输入（每条形如 O⇒(L_k)，几乎都无条件证明），以及九个把输入打包成假设表的文献束；最终蕴含 O∧(V)⇒(ZF*) 也在这里证明。本章还记录名称与内容不符的几类情况。
-      en: 'The development does not take literature theorems as axioms: each literature result is introduced as a named proposition, carried as an explicit hypothesis by the lemmas that need it, and discharged exactly once in a “literature module”. The module consists of the open literature statements O (two copies of (LG) and (LLC⁻)), 185 literature inputs (each of the form O ⇒ (L_k), almost all proved unconditionally), and nine bundles packaging the inputs into hypothesis lists; the final implication O ∧ (V) ⇒ (ZF*) is also proved here. This chapter also records several kinds of mismatch between names and content.'
+      zh: 开发不把文献定理当作公理：每条文献结果都作为命名命题引入，由需要它的引理作为显式假设携带，并在一个“文献模块”中恰好卸载一次。模块由三部分组成：开放文献陈述 \(O\)（两份 (LG) 与 \((\mathrm{LLC}^{-})\)），185 条文献输入（每条形如 \(O\Rightarrow(L_k)\)，几乎都无条件证明），以及九个把输入打包成假设表的文献束；最终蕴含 \(O\wedge(V)\Rightarrow(\mathrm{ZF}*)\) 也在这里证明。本章还记录名称与内容不符的几类情况。
+      en: 'The development does not take literature theorems as axioms: each literature result is introduced as a named proposition, carried as an explicit hypothesis by the lemmas that need it, and discharged exactly once in a “literature module”. The module consists of the open literature statements O (two copies of (LG) and \((\mathrm{LLC}^{-})\)), 185 literature inputs (each of the form \(O \Rightarrow (L_k)\), almost all proved unconditionally), and nine bundles packaging the inputs into hypothesis lists; the final implication O \(\wedge (V) \Rightarrow\) (ZF*) is also proved here. This chapter also records several kinds of mismatch between names and content.'
     sections: [literature-module, open-literature-statements, literature-bundles, literature-final-implication, covolume-bound-shimura, discarded-hypotheses, trivial-literature-slots, trivial-conjuncts, bespoke-notions-caveat, foundational-theories, published-theorems-count]
   - id: lit-class-field
     title:
@@ -961,17 +961,17 @@ parts:
       en: 'Literature: class field theory and arithmetic of number fields (L1–L13)'
     spine: parts/10-literature/36-literature.tex
     intro:
-      zh: 本章是 13 条关于类域论与数域算术的形式化文献输入：虚二次域的 Hilbert 类域与射线类域（j 函数与 Weber 函数）、整体 Artin 互反、Chevalley 单位定理、复乘主定理、二次 Hasse 范数定理、Hermite 型的 Hasse 原理与 Landherr 定理、二次类域论与射线类特征。整体 Artin 互反 (L2) 被判为忠实。
+      zh: 本章是 13 条关于类域论与数域算术的形式化文献输入：虚二次域的 Hilbert 类域与射线类域（\(j\) 函数与 Weber 函数）、整体 Artin 互反、Chevalley 单位定理、复乘主定理、二次 Hasse 范数定理、Hermite 型的 Hasse 原理与 Landherr 定理、二次类域论与射线类特征。整体 Artin 互反 (L2) 被判为忠实。
       en: 'This chapter lists the 13 formalised literature inputs on class field theory and the arithmetic of number fields: Hilbert class fields and ray class fields of imaginary quadratic fields (via the j-function and Weber functions), global Artin reciprocity, Chevalley''s unit theorem, the main theorem of complex multiplication, the quadratic Hasse norm theorem, the Hasse principle and Landherr''s theorem for Hermitian forms, quadratic class field theory and ray class characters. Global Artin reciprocity (L2) is judged faithful.'
     sections: [lit-hilbert-class-field-j, lit-global-artin-reciprocity, lit-chevalley-unit-theorem, lit-main-theorem-cm-j, lit-hasse-norm-quadratic, lit-hermitian-hasse-principle, lit-hermitian-local-global-classification, lit-galois-orbit-singular-moduli, lit-landherr-theorem, lit-quadratic-class-field-theory, lit-ray-class-characters-galois, lit-ray-class-field, lit-ray-class-weber]
   - id: lit-l-functions
     title:
-      zh: 文献：L 函数与解析数论（L14–L24）
+      zh: 文献：\(L\) 函数与解析数论（L14–L24）
       en: 'Literature: L-functions and analytic number theory (L14–L24)'
     spine: parts/10-literature/36-literature.tex
     intro:
-      zh: 本章是 11 条关于 L 函数与解析数论的形式化文献输入：L′/L(1,χ) 的估计、CM 域上 Hecke 特征的 Hecke–Tate 函数方程、部分 ζ 函数的函数方程、Deligne–Ribet 同余与 Siegel–Klingen、一条五部分的定制 CM 陈述、Chebotarev 定理（定性形式）、Hecke L 函数的整性与非零性、Linnik 定理。
-      en: 'This chapter lists the 11 formalised literature inputs on L-functions and analytic number theory: an estimate for L′/L(1,χ), the Hecke–Tate functional equation for Hecke characters of CM fields, the functional equation of partial zeta functions, Deligne–Ribet congruences and Siegel–Klingen, a bespoke five-part CM statement, the Chebotarev theorem (qualitative form), entireness and non-vanishing of Hecke L-functions, and Linnik''s theorem.'
+      zh: 本章是 11 条关于 \(L\) 函数与解析数论的形式化文献输入：\(L'/L(1,\chi)\) 的估计、CM 域上 Hecke 特征的 Hecke–Tate 函数方程、部分 \(\zeta\) 函数的函数方程、Deligne–Ribet 同余与 Siegel–Klingen、一条五部分的定制 CM 陈述、Chebotarev 定理（定性形式）、Hecke L 函数的整性与非零性、Linnik 定理。
+      en: 'This chapter lists the 11 formalised literature inputs on L-functions and analytic number theory: an estimate for \(L''/L(1,\chi)\), the Hecke–Tate functional equation for Hecke characters of CM fields, the functional equation of partial zeta functions, Deligne–Ribet congruences and Siegel–Klingen, a bespoke five-part CM statement, the Chebotarev theorem (qualitative form), entireness and non-vanishing of Hecke L-functions, and Linnik''s theorem.'
     sections: [lit-log-derivative-at-one, lit-hecke-tate-functional-equation, lit-partial-zeta-functional-equation, lit-deligne-ribet-congruences, lit-siegel-klingen-deligne-ribet, lit-five-part-cm-statement, lit-chebotarev-degree-one, lit-hecke-l-entire-nonzero, lit-partial-hecke-l, lit-linnik-theorem, lit-chebotarev-open-subgroups]
   - id: lit-cm-abelian
     title:
@@ -979,17 +979,17 @@ parts:
       en: 'Literature: complex multiplication and abelian varieties (L25–L37)'
     spine: parts/10-literature/36-literature.tex
     intro:
-      zh: 本章是 2 条复乘与 11 条阿贝尔簇、阿贝尔概形的形式化文献输入：椭圆曲线复乘主定理、在 p 外好约化的 CM 曲线、挠点、de Rham 上同调、提升与 Grothendieck 形变理论、主极化的截面、半阿贝尔同态的延拓与 Lie 代数半负性、半稳定约化、对偶阿贝尔概形与 Zarhin 技巧。它们主要服务于 Shimura 簇与协体积界。
+      zh: 本章是 2 条复乘与 11 条阿贝尔簇、阿贝尔概形的形式化文献输入：椭圆曲线复乘主定理、在 \(p\) 外好约化的 CM 曲线、挠点、de Rham 上同调、提升与 Grothendieck 形变理论、主极化的截面、半阿贝尔同态的延拓与 Lie 代数半负性、半稳定约化、对偶阿贝尔概形与 Zarhin 技巧。它们主要服务于 Shimura 簇与协体积界。
       en: 'This chapter lists the 2 formalised literature inputs on complex multiplication and the 11 on abelian varieties and abelian schemes: the main theorem of CM for elliptic curves, a CM curve with good reduction outside p, torsion points, de Rham cohomology, lifting and Grothendieck''s deformation theory, sections of principal polarisations, extension of semi-abelian homomorphisms and seminegativity of Lie algebras, semistable reduction, dual abelian schemes and Zarhin''s trick. They mainly serve Shimura varieties and the covolume bound.'
     sections: [lit-main-theorem-cm-elliptic, lit-cm-curve-good-reduction, lit-torsion-abelian-varieties, lit-de-rham-abelian-schemes, lit-lifting-abelian-schemes, lit-grothendieck-deformation, lit-grothendieck-messing, lit-principal-polarisation-sections, lit-semi-abelian-extension, lit-lie-algebra-seminegativity, lit-semistable-reduction, lit-dual-abelian-scheme, lit-zarhin-trick]
   - id: lit-hodge-cohomology
     title:
-      zh: 文献：p 进 Hodge 理论与 Galois 上同调（L38–L55）
+      zh: 文献：\(p\) 进 Hodge 理论与 Galois 上同调（L38–L55）
       en: 'Literature: p-adic Hodge theory and Galois cohomology (L38–L55)'
     spine: parts/10-literature/36-literature.tex
     intro:
-      zh: 本章是 6 条 p 进 Hodge 理论与 12 条 Galois 上同调的形式化文献输入：de Rham 推出潜半稳定（Berger）、Bhatt–Scholze 的晶体格与棱镜 F 晶体、B_cris 的性质、棱镜 Dieudonné 理论、Fargues 正合性，以及局部 Bloch–Kato、Poitou–Tate、整体与局部 Euler 示性数和有限性、局部 Tate 对偶、Greenberg–Wiles 公式与不分歧正交性。Galois 上同调各条与 (L38) 被判为忠实，(L39) 形式上忠实但依赖联系的周期数据。
-      en: 'This chapter lists the 6 formalised literature inputs on p-adic Hodge theory and the 12 on Galois cohomology: de Rham implies potentially semistable (Berger), Bhatt–Scholze''s crystalline lattices and prismatic F-crystals, properties of B_cris, prismatic Dieudonné theory, Fargues''s exactness, and local Bloch–Kato, Poitou–Tate, the global and local Euler characteristic and finiteness, local Tate duality, the Greenberg–Wiles formula and unramified orthogonality. The Galois cohomology inputs and (L38) are judged faithful; (L39) is faithful in shape but depends on tied period data.'
+      zh: 本章是 6 条 \(p\) 进 Hodge 理论与 12 条 Galois 上同调的形式化文献输入：de Rham 推出潜半稳定（Berger）、Bhatt–Scholze 的晶体格与棱镜 \(F\) 晶体、\(B_{\mathrm{cris}}\) 的性质、棱镜 Dieudonné 理论、Fargues 正合性，以及局部 Bloch–Kato、Poitou–Tate、整体与局部 Euler 示性数和有限性、局部 Tate 对偶、Greenberg–Wiles 公式与不分歧正交性。Galois 上同调各条与 (L38) 被判为忠实，(L39) 形式上忠实但依赖联系的周期数据。
+      en: 'This chapter lists the 6 formalised literature inputs on p-adic Hodge theory and the 12 on Galois cohomology: de Rham implies potentially semistable (Berger), Bhatt–Scholze''s crystalline lattices and prismatic F-crystals, properties of \(B_{\mathrm{cris}}\), prismatic Dieudonné theory, Fargues''s exactness, and local Bloch–Kato, Poitou–Tate, the global and local Euler characteristic and finiteness, local Tate duality, the Greenberg–Wiles formula and unramified orthogonality. The Galois cohomology inputs and (L38) are judged faithful; (L39) is faithful in shape but depends on tied period data.'
     sections: [lit-de-rham-pst, lit-bhatt-scholze-integral, lit-bhatt-scholze-lattice, lit-bcris-properties, lit-prismatic-dieudonne, lit-fargues-exactness, lit-local-bloch-kato, lit-poitou-tate-normalised, lit-global-euler-characteristic, lit-global-finiteness, lit-local-euler-characteristic, lit-local-finiteness, lit-local-tate-duality, lit-greenberg-wiles, lit-unramified-orthogonality, lit-local-euler-characteristic-k, lit-local-finiteness-k, lit-local-tate-duality-k]
   - id: lit-galois-reps
     title:
@@ -997,26 +997,26 @@ parts:
       en: 'Literature: automorphic Galois representations and Hecke characters (L56–L69)'
     spine: parts/10-literature/36-literature.tex
     intro:
-      zh: 本章是 14 条关于自守 Galois 表示与 Hecke 特征的形式化文献输入：相容数据中的连续性、Hecke ℓ 进特征的 de Rham 性、晶体性与 Weil–Deligne 相容、极化对的 Galois 表示（取自开放文献陈述）、Clozel 的上同调性与纯性、ℓ 处的局部–整体相容（同样取自开放文献陈述且重复出现）。其中 (L59)(L67) 直接用到开放文献陈述 O。
-      en: 'This chapter lists the 14 formalised literature inputs on automorphic Galois representations and Hecke characters: continuity in compatibility data, de Rham property, crystallinity and Weil–Deligne compatibility of ℓ-adic characters of Hecke characters, Galois representations of polarised pairs (taken from the open literature statements), Clozel''s cohomologicality and purity, and local–global compatibility at ℓ (also taken from the open literature statements, and repeated). Among them (L59), (L67) use the open literature statements O directly.'
+      zh: 本章是 14 条关于自守 Galois 表示与 Hecke 特征的形式化文献输入：相容数据中的连续性、Hecke \(\ell\) 进特征的 de Rham 性、晶体性与 Weil–Deligne 相容、极化对的 Galois 表示（取自开放文献陈述）、Clozel 的上同调性与纯性、\(\ell\) 处的局部–整体相容（同样取自开放文献陈述且重复出现）。其中 (L59)(L67) 直接用到开放文献陈述 \(O\)。
+      en: 'This chapter lists the 14 formalised literature inputs on automorphic Galois representations and Hecke characters: continuity in compatibility data, de Rham property, crystallinity and Weil–Deligne compatibility of \(\ell\)-adic characters of Hecke characters, Galois representations of polarised pairs (taken from the open literature statements), Clozel''s cohomologicality and purity, and local–global compatibility at \(\ell\) (also taken from the open literature statements, and repeated). Among them (L59), (L67) use the open literature statements O directly.'
     sections: [lit-continuity-compatibility-datum, lit-hecke-characters-de-rham, lit-wd-algebraic-characters, lit-galois-reps-polarised-pairs, lit-clozel-cohomological, lit-clozel-purity, lit-galois-reps-polarised, lit-hecke-l-adic-characters, lit-hecke-characters-crystalline, lit-hecke-characters-above-ell, lit-hecke-parameters-reciprocity, lit-local-global-at-ell, lit-local-global-repeated, lit-regular-algebraic-purity]
   - id: lit-p-adic-gln-classification
     title:
-      zh: 文献：p 进 GL_n 的表示——有限性与分类（L70–L84）
-      en: 'Literature: representations of p-adic GL_n, finiteness and classification (L70–L84)'
+      zh: 文献：\(p\) 进 \(\mathrm{GL}_n\) 的表示——有限性与分类（L70–L84）
+      en: 'Literature: representations of p-adic \(\mathrm{GL}_n\), finiteness and classification (L70–L84)'
     spine: parts/10-literature/36-literature.tex
     intro:
-      zh: 本章是 p 进 GL_n 表示论的前 15 条形式化文献输入：酉乘积的不可约性、Bernstein–Zelevinsky 有限性与几何引理、Borel–Casselman、本质平方可积与片段、局部逆定理、部分局部 Langlands（开放文献陈述的分量）、一般表示、Zelevinsky 片段与多项式环、深度零诱导与 Langlands 穷尽、多重片段与标准余基座。有限性、几何引理与 Zelevinsky 分类被判为忠实。
-      en: 'This chapter lists the first 15 formalised literature inputs on representations of p-adic GL_n: irreducibility of unitary products, Bernstein–Zelevinsky finiteness and the geometric lemma, Borel–Casselman, essentially square-integrable representations and segments, the local converse theorem, partial local Langlands (a component of the open literature statements), generic representations, Zelevinsky segments and the polynomial ring, depth-zero induction and Langlands exhaustion, multisegments and standard cosocles. Finiteness, the geometric lemma and Zelevinsky''s classification are judged faithful.'
+      zh: 本章是 \(p\) 进 \(\mathrm{GL}_n\) 表示论的前 15 条形式化文献输入：酉乘积的不可约性、Bernstein–Zelevinsky 有限性与几何引理、Borel–Casselman、本质平方可积与片段、局部逆定理、部分局部 Langlands（开放文献陈述的分量）、一般表示、Zelevinsky 片段与多项式环、深度零诱导与 Langlands 穷尽、多重片段与标准余基座。有限性、几何引理与 Zelevinsky 分类被判为忠实。
+      en: 'This chapter lists the first 15 formalised literature inputs on representations of p-adic \(\mathrm{GL}_n\): irreducibility of unitary products, Bernstein–Zelevinsky finiteness and the geometric lemma, Borel–Casselman, essentially square-integrable representations and segments, the local converse theorem, partial local Langlands (a component of the open literature statements), generic representations, Zelevinsky segments and the polynomial ring, depth-zero induction and Langlands exhaustion, multisegments and standard cosocles. Finiteness, the geometric lemma and Zelevinsky''s classification are judged faithful.'
     sections: [lit-unitary-products-irreducible, lit-bernstein-zelevinsky-finiteness, lit-borel-casselman, lit-segment-representations, lit-square-integrable-segments, lit-local-converse-theorem, lit-partial-llc, lit-generic-unlinked, lit-geometric-lemma, lit-zelevinsky-polynomial-ring, lit-grothendieck-ring-segments, lit-depth-zero-induction, lit-langlands-exhaustion, lit-langlands-multisegments, lit-standard-cosocle]
   - id: lit-p-adic-gln-depth
     title:
-      zh: 文献：p 进 GL_n 的表示——深度零、缓增与倍化（L85–L98）
-      en: 'Literature: representations of p-adic GL_n, depth zero, tempered and doubling (L85–L98)'
+      zh: 文献：\(p\) 进 \(\mathrm{GL}_n\) 的表示——深度零、缓增与倍化（L85–L98）
+      en: 'Literature: representations of p-adic \(\mathrm{GL}_n\), depth zero, tempered and doubling (L85–L98)'
     spine: parts/10-literature/36-literature.tex
     intro:
-      zh: 本章是 p 进 GL_n 表示论的后 14 条形式化文献输入：重复的部分局部 Langlands、不可约推出容许、有限长度、缓增表示、深度零 Jacquet 单射性与支集、一般酉对偶、几何引理的滤链部分、Moy–Prasad Jacquet 同构、Radford 定理、平方可积推出片段、完全不交与不连接乘积，以及不分歧倍化积分。
-      en: 'This chapter lists the last 14 formalised literature inputs on representations of p-adic GL_n: partial local Langlands repeated, irreducible implies admissible, finite length, tempered representations, depth-zero Jacquet injectivity and support, the generic unitary dual, the filtration half of the geometric lemma, the Moy–Prasad Jacquet isomorphism, Radford''s theorem, square-integrable implies segment, totally disjoint and unlinked products, and the unramified doubling integral.'
+      zh: 本章是 \(p\) 进 \(\mathrm{GL}_n\) 表示论的后 14 条形式化文献输入：重复的部分局部 Langlands、不可约推出容许、有限长度、缓增表示、深度零 Jacquet 单射性与支集、一般酉对偶、几何引理的滤链部分、Moy–Prasad Jacquet 同构、Radford 定理、平方可积推出片段、完全不交与不连接乘积，以及不分歧倍化积分。
+      en: 'This chapter lists the last 14 formalised literature inputs on representations of p-adic \(\mathrm{GL}_n\): partial local Langlands repeated, irreducible implies admissible, finite length, tempered representations, depth-zero Jacquet injectivity and support, the generic unitary dual, the filtration half of the geometric lemma, the Moy–Prasad Jacquet isomorphism, Radford''s theorem, square-integrable implies segment, totally disjoint and unlinked products, and the unramified doubling integral.'
     sections: [lit-partial-llc-repeated, lit-irreducible-admissible, lit-finite-length, lit-tempered-representations, lit-depth-zero-jacquet-injectivity, lit-depth-zero-support, lit-generic-unitary-dual, lit-geometric-lemma-filtration, lit-moy-prasad-jacquet-isomorphism, lit-radford-theorem, lit-square-integrable-segment, lit-totally-disjoint-products, lit-unlinked-products, lit-unramified-doubling-integral]
   - id: lit-finite-groups
     title:
@@ -1024,7 +1024,7 @@ parts:
       en: 'Literature: finite and compact groups (L99–L105)'
     spine: parts/10-literature/36-literature.tex
     intro:
-      zh: 本章是 7 条关于有限群与紧群的形式化文献输入：度为零的 Brauer 诱导、尖表示与镜像子群、Green 参数化与 Green 正则特征（只对素数 q 形式化，判为特例）、Green 级数、最低 alcove 中的诱导模与 Weyl 分支律。Green 的正则特征 (L102) 是主路径上 Green 参数化 (G) 的来源。
+      zh: 本章是 7 条关于有限群与紧群的形式化文献输入：度为零的 Brauer 诱导、尖表示与镜像子群、Green 参数化与 Green 正则特征（只对素数 \(q\) 形式化，判为特例）、Green 级数、最低 alcove 中的诱导模与 Weyl 分支律。Green 的正则特征 (L102) 是主路径上 Green 参数化 (G) 的来源。
       en: 'This chapter lists the 7 formalised literature inputs on finite and compact groups: Brauer induction in degree zero, cuspidal representations and the mirabolic subgroup, Green''s parametrisation and Green''s regular characters (formalised only for prime q, judged special cases), Green series, induced modules in the lowest alcove and Weyl branching. Green''s regular characters (L102) are the source of Green''s parametrisation (G) on the main path.'
     sections: [lit-brauer-induction-degree-zero, lit-cuspidals-mirabolic, lit-green-parametrisation, lit-green-regular-characters, lit-green-series, lit-lowest-alcove-modules, lit-weyl-branching]
   - id: lit-real-groups
@@ -1033,7 +1033,7 @@ parts:
       en: 'Literature: real reductive groups (L106–L121)'
     spine: parts/10-literature/36-literature.tex
     intro:
-      zh: 本章是 16 条关于实约化群（主要是 U(p,q)）的形式化文献输入：Casselman–Wallach（只对酉源表示，判为特例）、离散序列的分类、参数化与存在、Hermite 唯一性、最低 K 型、Dixmier–Malliavin、形式维数、整体化与 Harish-Chandra 解析性、Harish-Chandra 模、全纯离散序列、K 有限向量与 Schur 正交。离散序列各条判为忠实（对酉群）。
+      zh: 本章是 16 条关于实约化群（主要是 U(p,q)）的形式化文献输入：Casselman–Wallach（只对酉源表示，判为特例）、离散序列的分类、参数化与存在、Hermite 唯一性、最低 \(K\) 型、Dixmier–Malliavin、形式维数、整体化与 Harish-Chandra 解析性、Harish-Chandra 模、全纯离散序列、\(K\) 有限向量与 Schur 正交。离散序列各条判为忠实（对酉群）。
       en: 'This chapter lists the 16 formalised literature inputs on real reductive groups (mainly U(p,q)): Casselman–Wallach (for unitary sources only, judged a special case), classification, parametrisation and existence of discrete series, Hermitian uniqueness, lowest K-types, Dixmier–Malliavin, formal degrees, globalisation and Harish-Chandra analyticity, Harish-Chandra modules, holomorphic discrete series, K-finite vectors and Schur orthogonality. The discrete series inputs are judged faithful (for unitary groups).'
     sections: [lit-casselman-wallach, lit-discrete-series-classification, lit-discrete-series-parametrisation, lit-discrete-series-existence-half, lit-discrete-series-upq-exist, lit-discrete-series-exist, lit-discrete-series-hermitian-uniqueness, lit-lowest-k-type, lit-dixmier-malliavin, lit-formal-degree, lit-globalisation, lit-harish-chandra-analyticity, lit-harish-chandra-modules, lit-holomorphic-discrete-series, lit-k-finite-vectors, lit-schur-orthogonality]
   - id: lit-theta
@@ -1051,8 +1051,8 @@ parts:
       en: 'Literature: global automorphic forms (L143–L162)'
     spine: parts/10-literature/36-literature.tex
     intro:
-      zh: 本章是 20 条关于整体自守形式的形式化文献输入：GL_a 上自守形式的有限性、同构基变换 (BC) 与定号群的变体、尖形式的有界性与衰减、Jacquet–Shalika 刚性、Gelfand–Kazhdan、尖迹类与尖谱、Flath 定理、酉推出容许、U(V) 上的 Harish-Chandra 有限性、重数一、U(J) 的约化理论与强逼近。
-      en: 'This chapter lists the 20 formalised literature inputs on global automorphic forms: finiteness of automorphic forms on GL_a, isobaric base change (BC) and its variant for definite groups, boundedness and decay of cusp forms, Jacquet–Shalika rigidity, Gelfand–Kazhdan, cuspidal trace class and the cuspidal spectrum, Flath''s theorem, unitary implies admissible, Harish-Chandra finiteness on U(V), multiplicity one, reduction theory and strong approximation for U(J).'
+      zh: 本章是 20 条关于整体自守形式的形式化文献输入：\(\mathrm{GL}_a\) 上自守形式的有限性、同构基变换 (BC) 与定号群的变体、尖形式的有界性与衰减、Jacquet–Shalika 刚性、Gelfand–Kazhdan、尖迹类与尖谱、Flath 定理、酉推出容许、U(V) 上的 Harish-Chandra 有限性、重数一、U(J) 的约化理论与强逼近。
+      en: 'This chapter lists the 20 formalised literature inputs on global automorphic forms: finiteness of automorphic forms on \(\mathrm{GL}_a\), isobaric base change (BC) and its variant for definite groups, boundedness and decay of cusp forms, Jacquet–Shalika rigidity, Gelfand–Kazhdan, cuspidal trace class and the cuspidal spectrum, Flath''s theorem, unitary implies admissible, Harish-Chandra finiteness on U(V), multiplicity one, reduction theory and strong approximation for U(J).'
     sections: [lit-finiteness-automorphic-gl, lit-isobaric-base-change, lit-base-change-definite, lit-boundedness-cusp-forms-gl, lit-jacquet-shalika-rigidity, lit-gelfand-kazhdan, lit-cuspidal-functions-bounded, lit-uniform-decay-cusp-forms, lit-sobolev-decay-cusp-forms, lit-rapid-decay-cusp-forms, lit-cuspidal-trace-class, lit-cuspidal-spectrum-gl, lit-flath-theorem, lit-unitary-admissible, lit-flath-normalised, lit-harish-chandra-finiteness-uv, lit-jacquet-shalika, lit-multiplicity-one, lit-reduction-theory-uj, lit-strong-approximation]
   - id: lit-shimura-arakelov
     title:
@@ -1069,8 +1069,8 @@ parts:
       en: 'Literature: complex geometry, birational geometry and resolution of singularities (L176–L185)'
     spine: parts/10-literature/36-literature.tex
     intro:
-      zh: 本章是 10 条关于复几何、双有理几何与奇点解消的形式化文献输入：主化、形式代数化、Kawamata–Viehweg 消没、L² 延拓、Nadel 消没、nef 丛的数值、点分离、截面的 GAGA、带简单正规交叉除子的主化与特征零的奇点解消。主化与解消（Hironaka、Włodarczyk 路线）与 Kawamata–Viehweg 被判为忠实。
-      en: 'This chapter lists the 10 formalised literature inputs on complex and birational geometry and resolution of singularities: principalisation, formal algebraisation, Kawamata–Viehweg vanishing, L² extension, Nadel vanishing, numerics of nef bundles, point separation, GAGA for sections, principalisation with a simple normal crossing divisor and resolution in characteristic 0. Principalisation and resolution (along the route of Hironaka and Włodarczyk) and Kawamata–Viehweg are judged faithful.'
+      zh: 本章是 10 条关于复几何、双有理几何与奇点解消的形式化文献输入：主化、形式代数化、Kawamata–Viehweg 消没、\(L^{2}\) 延拓、Nadel 消没、nef 丛的数值、点分离、截面的 GAGA、带简单正规交叉除子的主化与特征零的奇点解消。主化与解消（Hironaka、Włodarczyk 路线）与 Kawamata–Viehweg 被判为忠实。
+      en: 'This chapter lists the 10 formalised literature inputs on complex and birational geometry and resolution of singularities: principalisation, formal algebraisation, Kawamata–Viehweg vanishing, \(L^{2}\) extension, Nadel vanishing, numerics of nef bundles, point separation, GAGA for sections, principalisation with a simple normal crossing divisor and resolution in characteristic 0. Principalisation and resolution (along the route of Hironaka and Włodarczyk) and Kawamata–Viehweg are judged faithful.'
     sections: [lit-principalisation, lit-formal-algebraisation, lit-kawamata-viehweg, lit-l2-extension, lit-nadel-vanishing, lit-nef-numerics, lit-point-separation, lit-gaga-sections, lit-principalisation-snc, lit-resolution-char-zero]
 - id: part-appendix
   title:
@@ -1216,8 +1216,8 @@ parts:
       en: Third-party machine checks
     guide: third-party
     intro:
-      zh: 第三方报告的构建、`#print axioms`、逐模块内核重放与独立检查器的结果，以及不含 ζ 定义的旁证；本站都没有复现。
-      en: The build, `#print axioms`, per-module kernel replay and independent checkers reported by third parties, and a corroboration that does not use the definition of ζ; none of them reproduced by us.
+      zh: 第三方报告的构建、`#print axioms`、逐模块内核重放与独立检查器的结果，以及不含 \(\zeta\) 定义的旁证；本站都没有复现。
+      en: The build, `#print axioms`, per-module kernel replay and independent checkers reported by third parties, and a corroboration that does not use the definition of \(\zeta\); none of them reproduced by us.
     sections: [third-party-build, print-axioms-result, independent-checker-results, robin-corollary]
   - id: ap-ours
     title:

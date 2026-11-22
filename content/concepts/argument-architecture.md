@@ -15,9 +15,9 @@
    第五层
 ```
 
-**第一层：末端.** 输入是[[deep-statement-every-character|深部陈述]] (ZF∗)；输出是五个最终定理。只用 ζ 与 Dirichlet L 函数的函数方程、欧拉因子在 \(\operatorname{Re}s>0\) 上不为零与 Γ 因子的性质。第一部，[[endgame-reduction|末端推导]] {{status:certified}}。
+**第一层：末端.** 输入是[[deep-statement-every-character|深部陈述]] \((\mathrm{ZF}\ast)\)；输出是五个最终定理。只用 \(\zeta\) 与 Dirichlet L 函数的函数方程、欧拉因子在 \(\operatorname{Re}s>0\) 上不为零与 \(\Gamma\) 因子的性质。第一部，[[endgame-reduction|末端推导]] {{status:certified}}。
 
-**第二层：带窗口的 Landau 判据.** 输入是[[window-inequality|窗口不等式]]：对本原特征 \(\psi\) 的[[cyclotomic-level|循环层级]]，加权函数 \(G_\Lambda=G+\sum w(\xi)\operatorname{Re}G_\xi\) 在一列任意远的窗口 \([Y,Y^{3/2}]\) 上不超过 \(x^{1/2+C\varepsilon}\)。输出是 \(\psi\) 的各次幂在 \(\operatorname{Re}s>\tfrac12+C\varepsilon\) 上无零点，令 \(\varepsilon\to0\) 得 (ZF)，再由欧拉因子得 (ZF∗)。这是零点唯一进入论证的地方。第一部，[[windowed-landau-criterion]] {{status:paper}}。
+**第二层：带窗口的 Landau 判据.** 输入是[[window-inequality|窗口不等式]]：对本原特征 \(\psi\) 的[[cyclotomic-level|循环层级]]，加权函数 \(G_\Lambda=G+\sum w(\xi)\operatorname{Re}G_\xi\) 在一列任意远的窗口 \([Y,Y^{3/2}]\) 上不超过 \(x^{1/2+C\varepsilon}\)。输出是 \(\psi\) 的各次幂在 \(\operatorname{Re}s>\tfrac12+C\varepsilon\) 上无零点，令 \(\varepsilon\to0\) 得 (ZF)，再由欧拉因子得 \((\mathrm{ZF}\ast)\)。这是零点唯一进入论证的地方。第一部，[[windowed-landau-criterion]] {{status:paper}}。
 
 **第三层：算术引擎.** 输入是两样东西：一族格数据（每个“词” \(u\) 一组厄米格 \(N_u\)、一个公共的格 \(R\) 与周期配对 \(B_u\colon N_u\to R^\vee\)，它们的斜率、高度与局部项满足七个不等式 (A1)–(A7)），以及辅助素数 \((q,d)\) 处扭特征的平方根界。输出是窗口不等式。机制有四个：
 
@@ -30,7 +30,7 @@
 
 **第四层：数据族的存在.** 输入是第五层的算术陈述；输出是满足七个不等式的格数据，在窗口的每个尺度上都存在。构造用一条约 \(\sqrt x\) 次的 theta 提升链：在定号酉群之间逐次提升，每次提升在惰性素数处带来可除性、在阿基米德位处付出可控的大小（[[iterated-lifts-multiplicity-idea]]）。这里有惰性素数处的增益与损失（第四部）、周期映射的高度、CM 周期与尖点形式格的余体积（第五部）、沿链的 seesaw 恒等式与整结构（第七部），以及宿主域与辅助数据的存在 R5（第八部）。主线论文从 Lean 文本重构了这些机制，七个内部包未读完 {{status:unverified}}。
 
-**第五层：算术输入.** Tate 扭的 Tate–Shafarevich 群在窗口上的一致界 (V)（“Vandiver 的弱化”）、CM 域上正则代数极化尖点表示的 Galois 表示与只在两种受限情形下要求的局部–整体相容 (LG)、一个部分的局部 Langlands 陈述 (LLC⁻)，以及开发自己证明的一大批以文献定理为名的陈述。第六、十部 {{status:unverified}}。
+**第五层：算术输入.** Tate 扭的 Tate–Shafarevich 群在窗口上的一致界 (V)（“Vandiver 的弱化”）、CM 域上正则代数极化尖点表示的 Galois 表示与只在两种受限情形下要求的局部–整体相容 (LG)、一个部分的局部 Langlands 陈述 \((\mathrm{LLC}^{-})\)，以及开发自己证明的一大批以文献定理为名的陈述。第六、十部 {{status:unverified}}。
 
 **四个承重点.** 主线论文与其他重构一致认为下面四处承担了论证的重量：
 
@@ -39,7 +39,7 @@
 | (A) [[load-bearing-a-twisted-bounds]] | 辅助素数对下扭特征的平方根界 | 第三层的输入 | 八 |
 | (B) [[load-bearing-b-divisibility]] | 沿链的可除性不等式 (DIV) 与损失界 | 第四层 | 四 |
 | (C) [[load-bearing-c-identification]] | 识别假设 (Id)：格数据所计的量等于惰性素数上的算术量 | 第三、四层之间 | 九 |
-| (D) [[load-bearing-d-sha-plus]] | Ш 窗口界的正部（Vandiver 型） | 第五层 | 六 |
+| (D) [[load-bearing-d-sha-plus]] | \(\text{Ш}\) 窗口界的正部（Vandiver 型） | 第五层 | 六 |
 
 (A) 的推导在主线论文中证明 {{status:paper}}；(B)、(C)、(D) 只从 Lean 文本重构 {{status:unverified}}。
 
@@ -47,16 +47,16 @@
 
 | 接口 | 内容 | 连接 |
 |---|---|---|
-| R6 | 窗口上的单侧不等式 | 第三层的输出 → 第二层的输入 |
-| R1、R2 | 链上格的斜率与增益；周期配对的整性与高度界 | 第四层的输出 → 第三层的七个不等式 |
-| R3 | 各量的大小，其中 \(x^{1/2-\varepsilon}\le m\le x^{1/2+\varepsilon/2}\) | 第四层的参数 → 第三层的误差平衡 |
-| R4 | Ш 窗口界与扭位处的局部项 | 第五层 → 第四层 |
-| R5 | 窗口每个尺度上宿主域与辅助数据的存在 | 第五层与经典解析输入 → 第三、四层 |
+| R6 | 窗口上的单侧不等式 | 第三层的输出 \(\to\) 第二层的输入 |
+| R1、R2 | 链上格的斜率与增益；周期配对的整性与高度界 | 第四层的输出 \(\to\) 第三层的七个不等式 |
+| R3 | 各量的大小，其中 \(x^{1/2-\varepsilon}\le m\le x^{1/2+\varepsilon/2}\) | 第四层的参数 \(\to\) 第三层的误差平衡 |
+| R4 | \(\text{Ш}\) 窗口界与扭位处的局部项 | 第五层 \(\to\) 第四层 |
+| R5 | 窗口每个尺度上宿主域与辅助数据的存在 | 第五层与经典解析输入 \(\to\) 第三、四层 |
 | R7 | 由惰性素数之和得到 \(G\) 本身的界所需的另一项输入 | 第三层内部 |
 
 R1–R7 是归档的定理，主线论文只写出陈述，证明是从 Lean 文本重构的 {{status:unverified}}。
 
-**每层用到的经典数学.** 第一层：函数方程与 Γ 函数。第二层：Mellin 变换、Landau 关于定号 Dirichlet 积分的定理、Cauchy 估计。第三层：有限交换群上的特征正交性、格的斜率与 Harder–Narasimhan 理论、Bost 斜率不等式、算术级数中的素数、零点自由区与零密度估计。第四层：Weil 表示与 theta 对应、定号酉群上的自守形式与 Siegel 质量公式、复乘与形式群、Chowla–Selberg 公式、算术 Hilbert–Samuel 定理。第五层：Galois 上同调与 Poitou–Tate 对偶、Iwasawa 理论与 Euler 系、自守性提升、p 进 Hodge 理论。每一部开头的“需要的背景”各章补齐这些预备知识。
+**每层用到的经典数学.** 第一层：函数方程与 \(\Gamma\) 函数。第二层：Mellin 变换、Landau 关于定号 Dirichlet 积分的定理、Cauchy 估计。第三层：有限交换群上的特征正交性、格的斜率与 Harder–Narasimhan 理论、Bost 斜率不等式、算术级数中的素数、零点自由区与零密度估计。第四层：Weil 表示与 theta 对应、定号酉群上的自守形式与 Siegel 质量公式、复乘与形式群、Chowla–Selberg 公式、算术 Hilbert–Samuel 定理。第五层：Galois 上同调与 Poitou–Tate 对偶、Iwasawa 理论与 Euler 系、自守性提升、\(p\) 进 Hodge 理论。每一部开头的“需要的背景”各章补齐这些预备知识。
 
 ## 直观理解
 
@@ -64,11 +64,11 @@ R1–R7 是归档的定理，主线论文只写出陈述，证明是从 Lean 文
 
 有限域上的类比是 [[stepanov-method|Stepanov 方法]]：辅助函数在所有有理点上消失到 \(M\) 阶，零点数不超过极点数，两项误差在 \(M=\sqrt q\) 处平衡。五层结构中，第二层对应“点数的上界推出 Riemann 假设”，第三层对应“零点数不超过极点数”，第四层对应辅助函数与它的重数。
 
-**代码里的顺序不同.** 在归档中，深部陈述 `everyCharacter` 的证明项在最顶层就把三个算术输入 (LG)、(LLC⁻)、(V) 组合起来，再经过一长串中间陈述到达窗口判据（[[deep-statement-route]]、[[top-level-chain]]）{{status:code-review}}。五层是数学上的读法：按“谁为谁提供什么”排序，而不是按代码的调用顺序。
+**代码里的顺序不同.** 在归档中，深部陈述 `everyCharacter` 的证明项在最顶层就把三个算术输入 (LG)、\((\mathrm{LLC}^{-})\)、(V) 组合起来，再经过一长串中间陈述到达窗口判据（[[deep-statement-route]]、[[top-level-chain]]）{{status:code-review}}。五层是数学上的读法：按“谁为谁提供什么”排序，而不是按代码的调用顺序。
 
 ## 例子
 
-**一个假想零点穿过五层.** 设 ζ 在 \(\rho=0.6+10i\) 处有零点（这是假设，用来看各层做什么）。按显式公式，\(\rho\) 与 \(\bar\rho\) 给 \(G(x)\) 贡献
+**一个假想零点穿过五层.** 设 \(\zeta\) 在 \(\rho=0.6+10i\) 处有零点（这是假设，用来看各层做什么）。按显式公式，\(\rho\) 与 \(\bar\rho\) 给 \(G(x)\) 贡献
 \[
 2\operatorname{Re}\frac{x^\rho}{\rho(1-\rho)}=\frac{2x^{0.6}}{|\rho(1-\rho)|}\cos\bigl(10\log x-\alpha\bigr),\qquad |\rho(1-\rho)|=|0.6+10i|\,|0.4-10i|\approx100.26 .
 \]
@@ -78,7 +78,7 @@ R1–R7 是归档的定理，主线论文只写出陈述，证明是从 Lean 文
 \[
 G_\Lambda=G+\tfrac1{13}\bigl(\operatorname{Re}G_\psi+G_{\psi^2}+\operatorname{Re}G_{\psi^3}\bigr),
 \]
-其中 \(\psi^2\) 是模 5 的二次特征，\(\psi^3=\bar\psi\)。它的 Dirichlet 系数是 \(\Lambda(n)\bigl(1+\tfrac1{13}\sum_{\xi\neq1}\operatorname{Re}\xi(n)\bigr)\ge\Lambda(n)\bigl(1-\tfrac3{13}\bigr)>0\)。判据说：若 \(G_\Lambda\) 在窗口上不超过 \(x^{1/2+C\varepsilon}\)，则 ζ 与这三个 L 函数在 \(\operatorname{Re}s>\tfrac12+C\varepsilon\) 上都无零点。第三层的引擎要对这个具体的 \(G_\Lambda\) 证明窗口上的上界；它的权重 \(\tfrac1{13}\) 来自宿主域上的特征平均（主线论文 §7.4）{{status:paper}}。
+其中 \(\psi^2\) 是模 5 的二次特征，\(\psi^3=\bar\psi\)。它的 Dirichlet 系数是 \(\Lambda(n)\bigl(1+\tfrac1{13}\sum_{\xi\neq1}\operatorname{Re}\xi(n)\bigr)\ge\Lambda(n)\bigl(1-\tfrac3{13}\bigr)>0\)。判据说：若 \(G_\Lambda\) 在窗口上不超过 \(x^{1/2+C\varepsilon}\)，则 \(\zeta\) 与这三个 \(L\) 函数在 \(\operatorname{Re}s>\tfrac12+C\varepsilon\) 上都无零点。第三层的引擎要对这个具体的 \(G_\Lambda\) 证明窗口上的上界；它的权重 \(\tfrac1{13}\) 来自宿主域上的特征平均（主线论文 §7.4）{{status:paper}}。
 
 **引擎在那里要用多大的对象.** 在 \(x=10^{19}\) 处，链长 \(m\) 约为 \(\sqrt x\approx3\times10^9\)，宿主域的次数是 \(4n\)，\(n\) 约为 \(x^{2+8\varepsilon}\approx10^{39.5}\)。这些量只在证明中存在，不会被计算；它们说明这里的“构造”是纯粹的存在性论证 {{status:paper}}。
 
@@ -97,7 +97,7 @@ G_\Lambda=G+\tfrac1{13}\bigl(\operatorname{Re}G_\psi+G_{\psi^2}+\operatorname{Re
 ## 出处
 
 - 主线论文（paper-adriazola-route）§1.2（论证概述）、§1.1（Results 1–5）、§2.3 Theorem 2.4 与 §2.4 Corollary 2.5（判据）、§4.1 Proposition 4.1（七个不等式与误差形状）、§5.1 Proposition 5.1、§6（R1–R6）、§7 Theorem 7.2、§8、§9、§11。
-- ζ 情形导读（paper-rubinstein-zeta）Part I（ζ 情形的整条想法：可除性与大小、链长与指数 \(\tfrac12\)）。
+\(- \zeta\) 情形导读（paper-rubinstein-zeta）Part I（\(\zeta\) 情形的整条想法：可除性与大小、链长与指数 \(\tfrac12\)）。
 - 代码地图导读（paper-jaswal-zenodo）§3–§5（逐步的文件与声明名）。
 - 归档：`src/Main.lean`、`src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean`、`src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean`（顶层依赖链，本站读过）。
 - 本站导读：唯一的深部陈述；末端推导。
