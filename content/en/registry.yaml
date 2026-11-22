@@ -178,7 +178,7 @@ concepts:
     summary: The characters of a finite abelian group form the dual group, and \(\sum_{\chi} \chi(a)\) and \(\sum_a \chi(a)\) take only the values 0 or the order of the group; this is the basis of every character-averaging argument.
     plan: State both orthogonality relations and show how they pick out residue classes or subgroups from sums, the starting point of the character averaging of Part IX.
   character-order-subgroup:
-    summary: The order o of a character \(\psi\) is the least positive integer with \(\psi^o=1, \langle\psi\rangle\) is the cyclic group of o characters, and its non-trivial elements satisfy \(\sum_{\xi\in\langle\psi\rangle}\xi(n)\in{0,o}\) when \((n,N)=1\).
+    summary: The order o of a character \(\psi\) is the least positive integer with \(\psi^o=1\), \(\langle\psi\rangle\) is the cyclic group of \(o\) characters, and for \((n,N)=1\), \(\sum_{\xi\in\langle\psi\rangle}\xi(n)\in\{0,o\}\), equal to \(o\) exactly when \(\psi(n)=1\).
     plan: Explain the order of a character, the cyclic subgroup it generates and orthogonality on it, preparing the cyclotomic level and the positive combination \(G_{\Lambda}\) of Part I.
   character-parity:
     summary: A character with \(\chi(-1)=1\) is called even and one with \(\chi(-1)=-1\) is called odd; the parity determines the \(\Gamma\) factor of the completed L-function.
@@ -212,7 +212,7 @@ concepts:
     plan: Define the Gamma factor and the completed L-function, state the condition in (M7) for \(L = \Lambda/\gamma_{\chi}\), and “Gamma factors do not vanish on the right half-plane” (the Gamma factor does not vanish on the right half-plane).
   functional-equation-dirichlet:
     summary: For a primitive character modulo N, \(\Lambda(1-s,\chi)=\varepsilon(\chi)N^{s-1/2}\Lambda(s,\bar{\chi})\), where the root number \(\varepsilon(\chi)\) is given by a Gauss sum and has modulus 1.
-    plan: Prove the functional equation with theta functions, give the root number formula, and note that the endgame uses only that the right side is a non-zero multiple of \(\Lambda(s, \bar{\chi})\) (M8).
+    plan: Prove the functional equation with theta functions, give the root number formula, and note that the endgame uses it only as “a zero gives a zero” (`RHAudit.prim_reflect`), never needing the root number to be non-zero or of modulus 1.
   l-nonvanishing-re-one:
     summary: For every Dirichlet character, \(L(s,\chi)\ne0\) holds for \(\operatorname{Re} s \ge 1\) (except at \(s=1\) for the trivial character), where \(L(1,\chi)\ne0\) is the heart of Dirichlet's theorem.
     plan: Prove \(L(1,\chi) \ne 0\) (complex and real characters separately), and explain its role in making \(L'/L(1,\chi)\) meaningful in the smoothed Chebyshev functions.
@@ -451,7 +451,7 @@ concepts:
     summary: A level \(\Lambda\) consists of a finite set K of primitive characters (the kept characters) containing 1 and closed under inversion, an optional odd real special character \(\psi_K\), and a natural number o; non-special characters have weight \((3o+1)^{-1}\).
     plan: Give the definition and the weight formula, with \(\psi\) of order 4 modulo 5 as the example of K and the weights, and note that formally no relation between o and K is required.
   weighted-g-lambda:
-    summary: \(G_{\Lambda}(y) = G_{\zeta}(y)+\sum_{\xi\in K\setminus{1}}w(\xi)G_{\xi}(y)\), and what Parts III to IX set out to prove is precisely its square-root upper bound on windows.
+    summary: \(G_{\Lambda}(y) = G_{\zeta}(y)+\sum_{\xi\in K\setminus\{1\}}w(\xi)G_{\xi}(y)\), and what Parts III to IX set out to prove is precisely its square-root upper bound on windows.
     plan: Give the definition and expand it for a cyclotomic level, explain that its Dirichlet coefficients are non-negative, and why \(\zeta\) and all \(\xi \in \langle\psi\rangle\) are treated together.
   zero-freeness-notions:
     summary: A primitive character is zero-free above \(\theta\) if \(L(s,\psi) \ne 0\) for \(\operatorname{Re} s > \theta\), a level is zero-free if each of its characters is zero-free above 1/2, and \((\mathrm{ZF})_Q\) means that this holds for all characters satisfying Q.
@@ -538,7 +538,7 @@ concepts:
     summary: The successive minima \(\lambda_1\le\dots\le\lambda_n\) of a lattice satisfy that \(\prod\lambda_i\) is comparable to covol(L)/vol(B) up to a constant factor, which is the "classical version" of the slope filtration.
     plan: Define successive minima and state the second theorem, and relate them to Harder–Narasimhan slopes (slopes approximate \(-\log \lambda_i\)).
   dual-lattice:
-    summary: The dual \(L^{\vee}={x:\langle x,L\rangle\subset\mathbb{Z}}\) of a lattice L satisfies \(\operatorname{covol}(L^{\vee})=\operatorname{covol}(L)^{-1}\), and under duality the maximal and minimal slopes are interchanged and change sign.
+    summary: The dual \(L^{\vee}=\{x:\langle x,L\rangle\subset\mathbb{Z}\}\) of a lattice L satisfies \(\operatorname{covol}(L^{\vee})=\operatorname{covol}(L)^{-1}\), and under duality the maximal and minimal slopes are interchanged and change sign.
     plan: Define dual lattices and prove \(\mu_{\min}(L^{\vee}) = -\mu_{\max}(L)\), and explain the development's use of the row lattice R and the target lattice cc \(= R^{\vee}\).
   smith-normal-form:
     summary: A matrix over a principal ideal domain can be brought to diagonal form, the elementary divisors compute the index [M:N] of a submodule, and the local length \(\mathrm{len}_w\) is defined from them.
@@ -668,7 +668,7 @@ concepts:
     plan: Define the idele class group, relate it to class groups and ray class groups, and note that its continuous characters are Hecke characters.
   ray-class-group:
     summary: The ray class group of modulus \(\mathfrak{m}\) is the group of fractional ideals coprime to \(\mathfrak{m}\) modulo totally positive principal ideals that are \(\equiv1 \operatorname{mod} \mathfrak{m}\), and Dirichlet characters are the ray class characters over \(\mathbb{Q}\).
-    plan: Define ray class groups and show that over Q they are \((Z/N)^{\times}/{\pm1}\) or \((Z/N)^{\times}\), preparing ray class fields.
+    plan: Define ray class groups and show that over Q they are \((Z/N)^{\times}/\{\pm1\}\) or \((Z/N)^{\times}\), preparing ray class fields.
   hecke-characters:
     summary: A Hecke character is a continuous character of the idele class group, or equivalently a ray class character with an infinite part, and generalises Dirichlet characters.
     plan: Define Hecke characters, conductors and unitarity, and note that the development's definition of “Hecke characters and polarised pairs” agrees with this.
@@ -832,7 +832,7 @@ concepts:
     summary: Iterating theta lifts along a chain of unitary groups \(U(X_0)\to U(X_1)\to\dots\to U(X_m)\) adds one Speh-type block to the Arthur parameter at each step; the reading that "each step gains one order of multiplicity" has not been verified.
     plan: Explain the effect of iterated lifting on Arthur parameters, \(\pi \mapsto \pi \boxplus \mu_j[t]\), compare with the abstract model of the development's column chain, and stress that the reading “each lift wins multiplicity” is not verified.
   frame:
-    summary: 'A frame consists of an integer \(e \ge 0\), a finite abelian group A of order ord, a surjective homomorphism h: \(A \to (\mathbb{Z}/2^{e+2})^{\times}/{\pm1}\), and an element \(a_0\) such that h is injective on \(\langle a_0\rangle\); the Galois model is GG \(= {\pm1}^{2}\times A\).'
+    summary: 'A frame consists of an integer \(e \ge 0\), a finite abelian group A of order ord, a surjective homomorphism h: \(A \to (\mathbb{Z}/2^{e+2})^{\times}/\{\pm1\}\), and an element \(a_0\) such that h is injective on \(\langle a_0\rangle\); the Galois model is GG \(= \{\pm1\}^{2}\times A\).'
     plan: Give the definition, the additive model \(E_0 \times A\) and its distinguished elements (complex conjugation, \(\Phi\), top, thick), and explain that \(\vartheta_q, \vartheta_d\) correspond in the host to the Jacobi symbols (·/q), (·/d).
   scale:
     summary: A scale is a triple \((x,\varepsilon,J)\) \((x > 1, 0 < \varepsilon < 1/52, J \ge 1)\), from which \(L = x^{\varepsilon}, b = e^L, a =\) xb, \(X' = \exp(x^{\varepsilon/3}), b' = a/X', \delta_1 = x^{-\varepsilon/8}\) and so on are derived.
@@ -842,7 +842,7 @@ concepts:
     plan: Give the definition and the derived ranks, and explain that \(N(0) < N(1) <\) … \(< N(m)\) grow by \(t + 1\) at each step, corresponding to the growth of the ranks of the unitary groups.
   rank-scale-relation:
     summary: (RV) requires \(x^{2+8\varepsilon} \le n \le 2x^{2+8\varepsilon}, \sqrt{x\delta_1} \le m \le 2\sqrt{x\delta_1}\) and \(x^{9/2+10\varepsilon} \le k \le 2x^{9/2+10\varepsilon}\), so the length of the lift chain is \(m \asymp x^{1/2-\varepsilon/16}\).
-    plan: Write out (RV) and derive the order of m, compare with the announcement's “take m like \(\sqrt{X}\)”, and explain that the exponent 9/2 of k comes from the need to inject words into \({0,1}^{k-2}\).
+    plan: Write out (RV) and derive the order of m, compare with the announcement's “take m like \(\sqrt{X}\)”, and explain that the exponent 9/2 of k comes from the need to inject words into \(\{0,1\}^{k-2}\).
   numerical-profile:
     summary: At scale x, the frame order is \(n \approx x^{2+8\varepsilon}\), the chain length \(m \approx x^{1/2}\), the base rank \(k \approx x^{9/2}, \Gamma = \exp(C_{\Gamma} m^5fx^{\varepsilon}) = \exp(x^{9/2+O(\varepsilon)})\), the number of words is \(\lceil3\Gamma^{2}x^{C_F}\rceil\), and the index set has size n.
     plan: Give the table of orders and the two consistency checks (injecting words needs \(k - 2 \ge \log_2|W|; m^{2} \le k + m(t+1)\) holds automatically).
@@ -856,7 +856,7 @@ concepts:
     summary: The Harish-Chandra parameter attached to a rank vector consists of k half-integers, \(k-1\) integers interlacing them, and m pairs of integers spaced at least (t+3)/2 apart; step j goes from rank \(N(j-1)\) to \(N(j) = N(j-1)+t+1\), which can be read as adding a (t+1)-dimensional Speh-type block.
     plan: Explain this reading \((\pi \mapsto \pi \boxplus \mu_j[t])\), stressing that the formal development does not use this vocabulary; it is an interpretation.
   words-and-codes:
-    summary: At scale x the word set has exactly \(\lceil3\Gamma^{2}x^{C_F}\rceil\) elements, embedded into \({0,1}^{k-2}\) by an injective coding c, and each word perturbs the \(k-2\) interior Harish-Chandra parameters of the base representation bitwise.
+    summary: At scale x the word set has exactly \(\lceil3\Gamma^{2}x^{C_F}\rceil\) elements, embedded into \(\{0,1\}^{k-2}\) by an injective coding c, and each word perturbs the \(k-2\) interior Harish-Chandra parameters of the base representation bitwise.
     plan: 'Give the definition and one reading: each word indexes one member of a family of automorphic representations of the smallest unitary group \(U(X_0)\).'
   inert-prime-credit:
     summary: The credit of an inert prime p at weight a is \(\sum_{i \mathrm{odd}} a/p^i = ap/(p^{2}-1)\), the odd half of the p-adic valuation of a! with the floors removed; with a cut-off w it is \(\sum_{i \mathrm{odd}} \max(a/p^i-w,0)\).
@@ -871,7 +871,7 @@ concepts:
     summary: An arithmetic datum is an unconditional quadruple \((q_1,d,I,Fr)\), a class-field datum defines \(I_p\) and \(Fr_p\) from a homomorphism r on \((\mathbb{Z}/N)^{\times}\), and only the class-field datum \(D_H\) of a host carries Galois meaning.
     plan: Give the definition and the construction of the “Frobenius unit” \(w_p\), and stress that arithmetic data carry no conditions; their Galois meaning comes only from the class-field datum and the host facts.
   host-facts:
-    summary: 'For the class-field datum of a host: d is prime, \(2,q\in S\), the inertia is trivial at \(p \ne d\) outside S, the inertia and Frobenius of the primes in S fall inside \(\Phi\), and the inertia at d is \({0,\mathrm{sgc}_0}\).'
+    summary: 'For the class-field datum of a host: d is prime, \(2,q\in S\), the inertia is trivial at \(p \ne d\) outside S, the inertia and Frobenius of the primes in S fall inside \(\Phi\), and the inertia at d is \(\{0,\mathrm{sgc}_0\}\).'
     plan: Give the full proof (using quadratic reciprocity and \(d \equiv 7\) mod 16 to get \((p/d) = 1\)), and explain that these four facts are all the Galois information the balance identity needs.
   local-excess-ask:
     summary: For an inert prime p (\(Fr_p\notin\Phi\), that is \((p/d) = -1\)), ASK measures, prime power by prime power, the part of the “demand” \(a/p^i\) exceeding the weight profile w on the partner classes, summed with weight 2 log p.
@@ -1411,7 +1411,7 @@ concepts:
     summary: The development defines decomposition and inertia groups using valuation subrings; \(G_S\) is the quotient by the closed normal subgroup generated by inertia outside S, the cohomology is continuous cochain cohomology, and \(\text{Ш}^{1}, \text{Ш}^{2}\) are the intersections of the kernels of the maps to the local cohomology groups.
     plan: Give the formal definitions item by item against the standard ones.
   cyclotomic-datum:
-    summary: An \(\ell\)-adic cyclotomic datum consists of \(S={v|\ell}\), a chosen valuation subring above each v, and a homomorphism \(\chi\) with \(\chi\circ(G\to G_S)=\chi_{\mathrm{cyc}}\); S and \(\chi\) are uniquely determined by the conditions, and only the choice of places is free.
+    summary: An \(\ell\)-adic cyclotomic datum consists of \(S=\{v|\ell\}\), a chosen valuation subring above each v, and a homomorphism \(\chi\) with \(\chi\circ(G\to G_S)=\chi_{\mathrm{cyc}}\); S and \(\chi\) are uniquely determined by the conditions, and only the choice of places is free.
     plan: Give the definition, explain why \(\chi\) is determined by \(\chi_{\mathrm{cyc}}\), and that the development proves the set of such data is non-empty.
   sha-of-tate-twist:
     summary: \(\text{Ш}_D(e)=\ker(H^{1}(G_S,\mathbb{Q}_{\ell}/\mathbb{Z}_{\ell}(-e))\to\prod_{v|\ell}H^{1}(F_v,\mathbb{Q}_{\ell}/\mathbb{Z}_{\ell}(-e))), s_D(e)\) is its length, and \(h_D(e)\) is the length of \(H^{2}(G_S,\mathbb{Z}_{\ell}(e+1))\).
@@ -1420,7 +1420,7 @@ concepts:
     summary: SZ(E,t,B) asserts that for every algebraic closure and every family of cyclotomic data, \(s_{D_p}(e)\) is finite for \(0<e<t\), and that for every finite set S of primes \(\sum_{\ell\in S}\log \ell \sum_{e<t}s_{D_{\ell}}(e)\le B\).
     plan: Give the definition and explain that quantifying over all families of data is at least as strong as the standard statement.
   chi-field:
-    summary: The \(\chi\)-field is the subfield of \(\mathbb{Q}(\zeta_N)\) fixed by \(H={a:a\equiv\pm1 (2^{e+2}),\psi(a)=1,(a/q)=(a/d)=1}\); for \(q\equiv3\) (4) it is a CM field, its conductor divides \(2^{e+2}N_{\psi} qd\) and its degree divides \(2^{e+2}\operatorname{ord} \psi\).
+    summary: The \(\chi\)-field is the subfield of \(\mathbb{Q}(\zeta_N)\) fixed by \(H=\{a:a\equiv\pm1 (2^{e+2}),\psi(a)=1,(a/q)=(a/d)=1\}\); for \(q\equiv3\) (4) it is a CM field, its conductor divides \(2^{e+2}N_{\psi} qd\) and its degree divides \(2^{e+2}\operatorname{ord} \psi\).
     plan: Give the definition and the proofs of the two lemmas, and explain the relation between \(\chi\)-fields and host fields (the host field is a \(\chi\)-field).
   exponent-condition:
     summary: The exponent condition requires \(x^{2+8\varepsilon}\le2^{e}\le2x^{2+8\varepsilon}\), so that the degree of the \(\chi\)-field is of the same order of magnitude as the order in the third-part framework.
@@ -1930,7 +1930,7 @@ concepts:
     summary: The host conditions require \(|G_{\chi}(y)| \le y^{1/2+\varepsilon/2}\) on \([Y,Y^A]\) for all twists of (q,d); this is where an unconditional averaged statement is turned into a pointwise statement for a single chosen pair of primes, and its validity depends on three unchecked formalised analytic inputs.
     plan: State what load-bearing point (A) requires, what is known (no circularity, unconditional, the expected method) and what is not (the formal proofs of “Gallagher's prime number theorem in progressions”, Landau–Page across moduli and box zero density), and list questions for future verification.
   host-field-existence:
-    summary: For a primitive \(\psi\) of conductor M and order o and primes \(q\equiv3 \pmod{8}, d\equiv7 \pmod{16}\) satisfying the congruence conditions, there is an abelian CM field \(E\subset\mathbb{Q}(\zeta_N)\) of degree 4n (\(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\), Galois group \({\pm1}^{2}\times A\)), ramified only at 2, M, q and d, whose characters trivial on the 2-power cyclotomic part are exactly the 4o characters \(\xi(\cdot/q)^i(\cdot/d)^j\).
+    summary: For a primitive \(\psi\) of conductor M and order o and primes \(q\equiv3 \pmod{8}, d\equiv7 \pmod{16}\) satisfying the congruence conditions, there is an abelian CM field \(E\subset\mathbb{Q}(\zeta_N)\) of degree 4n (\(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\), Galois group \(\{\pm1\}^{2}\times A\)), ramified only at 2, M, q and d, whose characters trivial on the 2-power cyclotomic part are exactly the 4o characters \(\xi(\cdot/q)^i(\cdot/d)^j\).
     plan: Construct E by explicit class field theory over \(\mathbb{Q}\) (subgroups of \((\mathbb{Z}/N)^{\times}\)) and read off Frobenius and inertia; explain the role of the host field (it replaces the columns of the case of \(\zeta\) by a Galois group, so that the powers of \(\psi\) receive positive weights), and its relation to the supply of hosts R5 ([[supply-theorem]]).
   host-field-construction:
     summary: The construction of the frame and the host \(H_0\) (with the twist form and kernel conditions) from \(\psi\) and a window pair, its upgrade to a good host with expected shares T, and the construction of the derived axioms of the host have not been checked in the preliminary reading.
@@ -2305,7 +2305,7 @@ concepts:
     summary: Hermitian forms are classified locally by the determinant when \(2\ne0\), and there is a local–global principle for Hermitian forms over CM fields.
     plan: State the formal content of (L7) next to the classical theorem it models, compare the two (only paraphrased in one line so far, not yet examined), and say which bundle it enters and where the argument uses it.
   lit-galois-orbit-singular-moduli:
-    summary: \(j(\mathfrak{a})\) is an algebraic number, and \(\operatorname{Aut}(\mathbb{C}/K)\) acts transitively on \({j(\mathfrak{b})}\).
+    summary: \(j(\mathfrak{a})\) is an algebraic number, and \(\operatorname{Aut}(\mathbb{C}/K)\) acts transitively on \(\{j(\mathfrak{b})\}\).
     plan: State the formal content of (L8) next to the classical theorem it models, compare the two (only paraphrased in one line so far, not yet examined), and say which bundle it enters and where the argument uses it.
   lit-landherr-theorem:
     summary: Hermitian forms over a CM field E with the same signature and with ratio of determinants in \(N(E^{\times})\) are isometric to each other.

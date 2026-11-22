@@ -73,7 +73,7 @@ def fancy_letter(ch):
 
 def to_tex(span):
     """The span (bare mathematics) as TeX, without delimiters."""
-    out, i, n = [], 0, len(span)
+    out, i, n, brace_stack = [], 0, len(span), []
     span = re.sub(r"\(mod\s+([^()]+)\)", lambda m: "\x00pmod{" + m.group(1).strip() + "}", span.replace("\u2063", " "))
     n = len(span)
     while i < n:
@@ -155,6 +155,17 @@ def to_tex(span):
             out.append(macro + (" " if macro.startswith("\\") and macro[-1].isalpha() and (nxt.isascii() and nxt.isalpha()) else ""))
             i += 1
             continue
+        if ch == "{" or ch == "}":
+            # Braces after a script or a macro group; any other braces are set braces.
+            if ch == "{":
+                before = "".join(out).rstrip()
+                grouping = bool(re.search(r"(?:[_^]|\\\\(?:mathrm|operatorname|mathbb|mathfrak|mathcal|mathbf|mathsf|mathtt|boldsymbol|text|textrm|sqrt|bar|overline|underline|tilde|widetilde|hat|widehat|dot|ddot|vec|pmod|frac|tfrac|dfrac|binom|mathit|operatorname\\*))$", before)) or before.endswith("}")
+                brace_stack.append(grouping)
+                out.append("{" if grouping else r"\{")
+            else:
+                out.append("}" if (brace_stack.pop() if brace_stack else True) else r"\}")
+            i += 1
+            continue
         if ch == "\\":
             out.append(r"\backslash ")
         elif ch in "%#&$":
@@ -167,6 +178,8 @@ def to_tex(span):
             out.append(ch)
         i += 1
     tex = "".join(out).replace("ZF*", r"\mathrm{ZF}^*")
+    # Statement labels such as (S4), (ZF*), (GRH) inside a formula stay upright text.
+    tex = re.sub(r"\((?:\\mathrm\{)?(S|ZF|GRH|RH)\}?(\d*)('?)(\^\*|\*)?\)", lambda m: r"\text{(" + m.group(1) + m.group(2) + ("′" if m.group(3) else "") + ("*" if m.group(4) else "") + ")}", tex)
     tex = re.sub(r"([_^])\s*(\\[A-Za-z]+(?:\{[^{}]*\})?)", r"\1{\2}", tex)
     return re.sub(r"\s+", " ", tex).strip()
 

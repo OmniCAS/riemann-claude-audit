@@ -483,7 +483,7 @@ concepts:
   layer: part-statement
   kind: background
   status: classical
-  summary: 特征 \(\psi\) 的阶 \(o\) 是使 \(\psi^o=1\) 的最小正整数，\(\langle\psi\rangle\) 是 \(o\) 个特征构成的循环群，其非平凡元在 \((n,N)=1\) 时满足 \(\sum_{\xi\in\langle\psi\rangle}\xi(n)\in{0,o}\)。
+  summary: 特征 \(\psi\) 的阶 \(o\) 是使 \(\psi^o=1\) 的最小正整数，\(\langle\psi\rangle\) 是 \(o\) 个特征构成的循环群；对 \((n,N)=1\)，\(\sum_{\xi\in\langle\psi\rangle}\xi(n)\in\{0,o\}\)，等于 \(o\) 当且仅当 \(\psi(n)=1\)。
   deps: [dirichlet-character, character-orthogonality]
   sources: [标准教材]
   plan: 说明特征的阶、循环子群与其上的正交关系，为第一部“循环层级”与正系数组合 \(G_{\Lambda}\) 做准备。
@@ -507,7 +507,7 @@ concepts:
   status: mathlib
   summary: 每个特征都由唯一的本原特征诱导，后者的模数称为导子；本原特征的导子等于其模数，且平凡本原特征的导子为 1。
   deps: [dirichlet-character]
-  sources: [Davenport 2000, Mathlib DirichletCharacter.IsPrimitive, 社区仓库 NOTES]
+  sources: [Davenport 2000, Mathlib DirichletCharacter.IsPrimitive]
   plan: 定义导子与本原性，证明诱导特征的存在唯一，并说明开发把本原特征记作对 (N, \(\chi_{\psi}\)) 的做法以及 \(\chi^{-1}\) 与 \(\chi\) 同导子的事实 (M9)。
   spine: parts/01-analytic/03-background.tex
 - id: induced-character
@@ -585,7 +585,7 @@ concepts:
   status: mathlib
   summary: 若 \(\chi\) 由 \(\chi'\) 诱导，则 \(L(s,\chi)=L(s,\chi')\prod_{p|N}(1-\chi'(p)p^{-s})\)，多出的因子在 \(\operatorname{Re} s>0\) 不为零。
   deps: [dirichlet-l-function, induced-character, euler-product]
-  sources: [待补出处]
+  sources: [Davenport 2000, Mathlib DirichletCharacter.LFunction_changeLevel, 代码地图导读 §2.2]
   plan: 由 Euler 乘积推出这一关系 (M6)，说明多出的因子只在 \(\operatorname{Re} s=0\) 上为零，因此临界带内的零点与本原特征相同。
   spine: parts/01-analytic/03-background.tex
 - id: completed-dirichlet-l-function
@@ -608,7 +608,7 @@ concepts:
   summary: 对模 \(N\) 的本原特征，\(\Lambda(1-s,\chi)=\varepsilon(\chi)N^{s-1/2}\Lambda(s,\bar{\chi})\)，根数 \(\varepsilon(\chi)\) 由 Gauss 和给出且模为 1。
   deps: [completed-dirichlet-l-function, gauss-sum, primitive-character-conductor]
   sources: [Davenport 2000, repo-community-issue34]
-  plan: 用 \(\theta\) 函数证明函数方程，给出根数公式，并说明末端推导只用到右边是 \(\Lambda(s,\bar{\chi})\) 的非零倍数 (M8)。
+  plan: 用 \(\theta\) 函数证明函数方程，给出根数公式，并说明末端推导只把它用作“零点对应零点”（`RHAudit.prim_reflect`），不需要根数非零或模为 1。
   spine: parts/01-analytic/03-background.tex
 - id: l-nonvanishing-re-one
   title: \(L(s,\chi)\) 在 \(\operatorname{Re} s\ge1\) 不为零
@@ -1511,7 +1511,7 @@ concepts:
   layer: part-statement
   kind: definition
   status: definition
-  summary: \(G_{\Lambda}(y)=G_{\zeta}(y)+\sum_{\xi\in K\setminus{1}}w(\xi)G_{\xi}(y)\)，第三至第九部要证明的正是它在窗口上的平方根上界。
+  summary: \(G_{\Lambda}(y)=G_{\zeta}(y)+\sum_{\xi\in K\setminus\{1\}}w(\xi)G_{\xi}(y)\)，第三至第九部要证明的正是它在窗口上的平方根上界。
   deps: [level, smoothed-chebyshev-functions]
   sources: [文献归属笔记]
   plan: 给出定义并对循环层级展开，说明它的 Dirichlet 系数非负，以及为什么要把 \(\zeta\) 与所有 \(\xi\in\langle\psi\rangle\) 放在一起处理。
@@ -1835,7 +1835,7 @@ concepts:
   layer: part-origins
   kind: definition
   status: classical
-  summary: 格 \(L\) 的对偶 \(L^{\vee}={x:\langle x,L\rangle\subset\mathbb{Z}}\) 满足 \(\operatorname{covol}(L^{\vee})=\operatorname{covol}(L)^{-1}\)，最大斜率与最小斜率在对偶下互换并变号。
+  summary: 格 \(L\) 的对偶 \(L^{\vee}=\{x:\langle x,L\rangle\subset\mathbb{Z}\}\) 满足 \(\operatorname{covol}(L^{\vee})=\operatorname{covol}(L)^{-1}\)，最大斜率与最小斜率在对偶下互换并变号。
   deps: [covolume-gram-determinant]
   sources: [标准教材]
   plan: 定义对偶格并证明 \(\mu_{\min}(L^{\vee})=-\mu_{\max}(L)\)，说明开发中“行格 \(R\) 与目标格 \(cc=R^{\vee}\)”的用法。
@@ -2320,7 +2320,7 @@ concepts:
   summary: 模 \(\mathfrak{m}\) 的射线类群是与 \(\mathfrak{m}\) 互素的分式理想模“\(\equiv1 \operatorname{mod} \mathfrak{m}\) 的全正主理想”，Dirichlet 特征是 \(\mathbb{Q}\) 上的射线类特征。
   deps: [ideal-class-group, idele-class-group]
   sources: [Neukirch 1999]
-  plan: 定义射线类群并说明 \(\mathbb{Q}\) 上的射线类群就是 \((\mathbb{Z}/N)^{\times}/{\pm1}\) 或 \((\mathbb{Z}/N)^{\times}\)，为射线类域做准备。
+  plan: 定义射线类群并说明 \(\mathbb{Q}\) 上的射线类群就是 \((\mathbb{Z}/N)^{\times}/\{\pm1\}\) 或 \((\mathbb{Z}/N)^{\times}\)，为射线类域做准备。
   spine: parts/03-accounting/12-background.tex
 - id: hecke-characters
   title: Hecke 特征
@@ -2927,7 +2927,7 @@ concepts:
   layer: part-chain
   kind: definition
   status: definition
-  summary: 框架由整数 \(e\ge0\)、阶为 ord 的有限交换群 \(A\)、满同态 \(h:A\to(\mathbb{Z}/2^{e+2})^{\times}/{\pm1}\) 与使 \(h\) 在 \(\langle a_0\rangle\) 上单射的 \(a_0\) 组成，Galois 模型为 \(GG={\pm1}^{2}\times A\)。
+  summary: 框架由整数 \(e\ge0\)、阶为 ord 的有限交换群 \(A\)、满同态 \(h:A\to(\mathbb{Z}/2^{e+2})^{\times}/\{\pm1\}\) 与使 \(h\) 在 \(\langle a_0\rangle\) 上单射的 \(a_0\) 组成，Galois 模型为 \(GG=\{\pm1\}^{2}\times A\)。
   deps: [cyclotomic-fields, character-orthogonality]
   sources: [Adriazola 2026 §9.3]
   plan: 给出定义、加法模型 \(E_0\times A\) 与其中的特殊元素（复共轭、\(\Phi\)、top、thick），说明 \(\vartheta_q\)、\(\vartheta_d\) 在宿主中对应 Jacobi 符号 (·/q)、(·/d)。
@@ -2966,7 +2966,7 @@ concepts:
   summary: (RV) 要求 \(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\)、\(\sqrt{x\delta_1}\le m\le2\sqrt{x\delta_1}\)、\(x^{9/2+10\varepsilon}\le k\le2x^{9/2+10\varepsilon}\)，因此提升链长 \(m\asymp x^{1/2-\varepsilon/16}\)。
   deps: [rank-vector, scale]
   sources: [Adriazola 2026 §9.1, 公告 item 8, repo-community-issue5]
-  plan: 写出 (RV) 并推导 \(m\) 的量级，对照公告“取 \(m\) 约为 \(\sqrt{X}\)”，并说明 \(k\) 的指数 9/2 来自“词注入 \({0,1}^{k-2}\)”的需要。
+  plan: 写出 (RV) 并推导 \(m\) 的量级，对照公告“取 \(m\) 约为 \(\sqrt{X}\)”，并说明 \(k\) 的指数 9/2 来自“词注入 \(\{0,1\}^{k-2}\)”的需要。
   spine: parts/03-accounting/15-accounting.tex
 - id: numerical-profile
   title: 一个点的数值剖面
@@ -3020,7 +3020,7 @@ concepts:
   layer: part-chain
   kind: definition
   status: definition
-  summary: 尺度 \(x\) 处的词集恰有 \(\lceil3\Gamma^{2}x^{C_F}\rceil\) 个元素，经单射编码 \(c\) 嵌入 \({0,1}^{k-2}\)，每个词按位扰动基表示的 \(k-2\) 个内部 Harish-Chandra 参数。
+  summary: 尺度 \(x\) 处的词集恰有 \(\lceil3\Gamma^{2}x^{C_F}\rceil\) 个元素，经单射编码 \(c\) 嵌入 \(\{0,1\}^{k-2}\)，每个词按位扰动基表示的 \(k-2\) 个内部 Harish-Chandra 参数。
   deps: [numerical-profile, discrete-series]
   sources: [待补出处]
   plan: 给出定义并说明一种读法：每个词对应最小酉群 \(U(X_0)\) 上一族自守表示中的一个成员。
@@ -3077,7 +3077,7 @@ concepts:
   layer: part-chain
   kind: proposition
   status: paper
-  summary: 对宿主的类域数据，\(d\) 是素数、\(2,q\in S\)、\(S\) 外 \(p\ne d\) 处惯性平凡、\(S\) 中素数的惯性与 Frobenius 落在 \(\Phi\) 内、\(d\) 处惯性为 \({0,\mathrm{sgc}_0}\)。
+  summary: 对宿主的类域数据，\(d\) 是素数、\(2,q\in S\)、\(S\) 外 \(p\ne d\) 处惯性平凡、\(S\) 中素数的惯性与 Frobenius 落在 \(\Phi\) 内、\(d\) 处惯性为 \(\{0,\mathrm{sgc}_0\}\)。
   deps: [arithmetic-datum, quadratic-reciprocity]
   sources: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/HostFacts.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/SplitInertia.lean]
   plan: 给出完整证明（用二次互反律与 \(d\equiv7\) mod 16 得 \((p/d)=1\)），说明这四条是平衡恒等式所需的全部 Galois 信息。
@@ -5077,7 +5077,7 @@ concepts:
   layer: part-galois
   kind: definition
   status: definition
-  summary: \(\ell\) 进分圆数据由 \(S={v|\ell}\)、每个 \(v\) 上方选定的赋值子环与满足 \(\chi\circ(G\to G_S)=\chi_{\mathrm{cyc}}\) 的同态 \(\chi\) 组成；\(S\) 与 \(\chi\) 由条件唯一决定，只有位的选取是自由的。
+  summary: \(\ell\) 进分圆数据由 \(S=\{v|\ell\}\)、每个 \(v\) 上方选定的赋值子环与满足 \(\chi\circ(G\to G_S)=\chi_{\mathrm{cyc}}\) 的同态 \(\chi\) 组成；\(S\) 与 \(\chi\) 由条件唯一决定，只有位的选取是自由的。
   deps: [galois-cohomology-formal, cyclotomic-character-tate-twists]
   sources: [待补出处]
   plan: 给出定义，说明为何 \(\chi\) 被 \(\chi_{\mathrm{cyc}}\) 决定，以及开发证明了这样的数据集合非空。
@@ -5111,7 +5111,7 @@ concepts:
   layer: part-galois
   kind: definition
   status: definition
-  summary: \(\chi\) 域是 \(\mathbb{Q}(\zeta_N)\) 中由 \(H={a:a\equiv\pm1 (2^{e+2}),\psi(a)=1,(a/q)=(a/d)=1}\) 固定的子域，\(q\equiv3\) (4) 时它是 CM 域，其导子整除 \(2^{e+2}N_{\psi} qd\)、次数整除 \(2^{e+2}\operatorname{ord} \psi\)。
+  summary: \(\chi\) 域是 \(\mathbb{Q}(\zeta_N)\) 中由 \(H=\{a:a\equiv\pm1 (2^{e+2}),\psi(a)=1,(a/q)=(a/d)=1\}\) 固定的子域，\(q\equiv3\) (4) 时它是 CM 域，其导子整除 \(2^{e+2}N_{\psi} qd\)、次数整除 \(2^{e+2}\operatorname{ord} \psi\)。
   deps: [abelian-fields-and-characters, cm-fields, legendre-jacobi-symbol]
   sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/IsChiField.lean, src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean]
   plan: 给出定义与两条引理的证明，说明 \(\chi\) 域与宿主域的关系（宿主域就是一个 \(\chi\) 域）。
@@ -6849,8 +6849,8 @@ concepts:
   plan: 陈述并说明它如何把均方信息转为逐点信息。
   spine: parts/08-hosts/31-primes.tex
 - id: jacobi-sums-over-primes
-  title: 素数上的 Jacobi 和（只有一个例外）
-  en: Jacobi sums over primes, with one exception
+  title: 素数上的 Legendre 符号和（只有一个例外）
+  en: Sums of Legendre symbols over primes, with one exception
   layer: part-host
   kind: theorem
   status: paper
@@ -7011,7 +7011,7 @@ concepts:
   layer: part-host
   kind: proposition
   status: paper
-  summary: 对导子 \(M\)、阶 \(o\) 的本原 \(\psi\) 与满足同余条件的素数 \(q\equiv3 \pmod{8}\)、\(d\equiv7 \pmod{16}\)，存在 \(\mathbb{Q}(\zeta_N)\) 中次数 4n 的阿贝尔 CM 域 \(E\)（\(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\)，Galois 群 \({\pm1}^{2}\times A\)），它只在 2、\(M\)、\(q\)、\(d\) 处分歧，在 2 幂分圆部分上平凡的特征恰为 4o 个 \(\xi(\cdot/q)^i(\cdot/d)^j\)。
+  summary: 对导子 \(M\)、阶 \(o\) 的本原 \(\psi\) 与满足同余条件的素数 \(q\equiv3 \pmod{8}\)、\(d\equiv7 \pmod{16}\)，存在 \(\mathbb{Q}(\zeta_N)\) 中次数 4n 的阿贝尔 CM 域 \(E\)（\(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\)，Galois 群 \(\{\pm1\}^{2}\times A\)），它只在 2、\(M\)、\(q\)、\(d\) 处分歧，在 2 幂分圆部分上平凡的特征恰为 4o 个 \(\xi(\cdot/q)^i(\cdot/d)^j\)。
   deps: [host, window-pair, cyclotomic-fields]
   sources: [Adriazola 2026 Proposition 9.5, Adriazola 2026 §9.3, 代码地图导读 §3.4]
   plan: 用显式的 \(\mathbb{Q}\) 上类域论（\((\mathbb{Z}/N)^{\times}\) 的子群）构造 \(E\)，读出 Frobenius 与惯性；说明宿主域的作用：把 \(\zeta\) 情形中的“列”换成 Galois 群，使 \(\psi\) 的各次幂得到正权重；它与宿主供给 R5（[[supply-theorem]]）的关系。
@@ -8430,7 +8430,7 @@ concepts:
   layer: part-literature
   kind: literature-input
   status: third-party
-  summary: \(j(\mathfrak{a})\) 是代数数，且 \(\operatorname{Aut}(\mathbb{C}/K)\) 在 \({j(\mathfrak{b})}\) 上可迁作用。
+  summary: \(j(\mathfrak{a})\) 是代数数，且 \(\operatorname{Aut}(\mathbb{C}/K)\) 在 \(\{j(\mathfrak{b})\}\) 上可迁作用。
   deps: [singular-moduli]
   sources: [Shimura 1971]
   plan: 陈述 (L8) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。

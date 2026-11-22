@@ -782,3 +782,333 @@ concepts:
       在本站固定的 Mathlib 版本中没有整函数的 Hadamard 分解，也没有 \(\xi\) 的乘积或 \(\zeta'/\zeta\) 对零点的部分分式。同名的 `Mathlib/Analysis/Complex/Hadamard.lean` 是 Hadamard 三线定理，与这里无关。Mathlib 有分解所需的工具之一 Jensen 公式：亚纯函数 \(\log|f|\) 在圆周上的平均，等于零点与极点（`divisor`）的加权和加上首项系数的对数。由它与增长界可以得到零点个数的界，这是 Hadamard 定理证明的第一步。
 
       本书第一部的论证不用这一乘积：它只用 Mellin 恒等式（[[mellin-transform-chebyshev]]），显式公式只用来解释数值图。
+  character-orthogonality:
+    mathlib:
+      - name: DirichletCharacter.sum_characters_eq
+        module: Mathlib.NumberTheory.DirichletCharacter.Orthogonality
+        code: |-
+          theorem sum_characters_eq (a : ZMod n) :
+              ∑ χ : DirichletCharacter R n, χ a = if a = 1 then (n.totient : R) else 0 := by
+      - name: DirichletCharacter.sum_char_inv_mul_char_eq
+        module: Mathlib.NumberTheory.DirichletCharacter.Orthogonality
+        code: |-
+          theorem sum_char_inv_mul_char_eq {a : ZMod n} (ha : IsUnit a) (b : ZMod n) :
+              ∑ χ : DirichletCharacter R n, χ a⁻¹ * χ b = if a = b then (n.totient : R) else 0 := by
+      - name: MulChar.sum_eq_zero_of_ne_one
+        module: Mathlib.NumberTheory.MulChar.Basic
+        code: |-
+          theorem sum_eq_zero_of_ne_one [IsDomain R'] {χ : MulChar R R'} (hχ : χ ≠ 1) : ∑ a, χ a = 0 := by
+    note: |-
+      两条正交关系在 Mathlib 中对一般的系数环 \(R\) 陈述，只要求 \(R\) 是有足够单位根的整环（`HasEnoughRootsOfUnity`），\(R=\mathbb C\) 满足。`sum_characters_eq` 是“对特征求和”，`sum_char_inv_mul_char_eq` 是常用的 \(\sum_\chi\chi(a^{-1})\chi(b)\) 形式（\(a\) 为单位时 \(\chi(a^{-1})=\overline{\chi(a)}\)）；“对元素求和”是一般乘法特征的 `MulChar.sum_eq_zero_of_ne_one`。Mathlib 把 \(a,b\) 取在 `ZMod n` 中，所以“\(a\equiv b\pmod n\)”就写成 `a = b`。
+
+  character-order-subgroup:
+    mathlib:
+      - name: MulChar.orderOf_pos
+        module: Mathlib.NumberTheory.MulChar.Basic
+        code: |-
+          lemma orderOf_pos [Finite Mˣ] (χ : MulChar M R) : 0 < orderOf χ := by
+      - name: DirichletCharacter.conductor_pow_dvd
+        module: Mathlib.NumberTheory.DirichletCharacter.Basic
+        code: |-
+          lemma conductor_pow_dvd (χ : DirichletCharacter R n) (m : ℕ) :
+              conductor (χ ^ m) ∣ conductor χ :=
+    note: |-
+      Mathlib 没有专门的“特征的阶”，用群的一般概念 `orderOf χ`；`MulChar.orderOf_pos` 说它是正的，`conductor_pow_dvd` 说幂的导子整除原来的导子。归档直接用 \(\psi\) 生成的子群定义循环层级（`src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean`，本站读过源码，没有编译）：
+
+      ```lean
+      def Level.cyc (ψ : PChar) : Level := Level.ofSub (Subgroup.zpowers ψ.χ)
+      ```
+
+      其中 `Level.ofSub Ξ` 取 `KEPT := (Finset.univ.filter fun χ : DirichletCharacter ℂ M => χ ∈ Ξ).image PChar.of`（各成员诱导的本原特征，即页面上的 \(K_\psi\)）、`psK := none`、`o := Nat.card Ξ`；权重是 `def wt (ψ : PChar) : ℝ := if Λ.psK = some ψ then 1 else (3 * (Λ.o : ℝ) + 1)⁻¹`。
+
+  character-parity:
+    items: [endgame-lemmas]
+    mathlib:
+      - name: DirichletCharacter.Even
+        module: Mathlib.NumberTheory.DirichletCharacter.Basic
+        code: |-
+          def Even : Prop := ψ (-1) = 1
+      - name: DirichletCharacter.Odd
+        module: Mathlib.NumberTheory.DirichletCharacter.Basic
+        code: |-
+          def Odd : Prop := ψ (-1) = -1
+      - name: DirichletCharacter.even_or_odd
+        module: Mathlib.NumberTheory.DirichletCharacter.Basic
+        code: |-
+          lemma even_or_odd [NoZeroDivisors S] : ψ.Even ∨ ψ.Odd := by
+      - name: DirichletCharacter.Even.LFunction_neg_two_mul_nat_add_one
+        module: Mathlib.NumberTheory.LSeries.DirichletContinuation
+        code: |-
+          lemma Even.LFunction_neg_two_mul_nat_add_one {χ : DirichletCharacter ℂ N} (hχ : Even χ) (n : ℕ) :
+              LFunction χ (-(2 * (n + 1))) = 0 :=
+      - name: DirichletCharacter.Odd.LFunction_neg_two_mul_nat_sub_one
+        module: Mathlib.NumberTheory.LSeries.DirichletContinuation
+        code: |-
+          lemma Odd.LFunction_neg_two_mul_nat_sub_one
+              {χ : DirichletCharacter ℂ N} (hχ : Odd χ) (n : ℕ) :
+              LFunction χ (-(2 * n) - 1) = 0 :=
+    decls: [gamma_ne_zero]
+    note: |-
+      `Even`、`Odd` 直接按 \(\chi(-1)\) 定义，`even_or_odd` 对无零因子的系数环成立。平凡零点按奇偶分开陈述：偶特征在 \(-2(n+1)\) 处为零，奇特征在 \(-2n-1\) 处为零（偶的非平凡本原特征在 \(s=0\) 的零点不在这条引理里）。本站认证的 `gamma_ne_zero` 对两种奇偶分别用 `Even.gammaFactor_def`、`Odd.gammaFactor_def` 与 `Complex.Gammaℝ_ne_zero_of_re_pos`（[条目](#/item/endgame-lemmas)）。
+
+  primitive-character-conductor:
+    items: [endgame-lemmas]
+    mathlib:
+      - name: DirichletCharacter.FactorsThrough
+        module: Mathlib.NumberTheory.DirichletCharacter.Basic
+        code: |-
+          def FactorsThrough (d : ℕ) : Prop :=
+            ∃ (h : d ∣ n) (χ₀ : DirichletCharacter R d), χ = changeLevel h χ₀
+      - name: DirichletCharacter.conductor
+        module: Mathlib.NumberTheory.DirichletCharacter.Basic
+        code: |-
+          noncomputable def conductor : ℕ := sInf (conductorSet χ)
+      - name: DirichletCharacter.IsPrimitive
+        module: Mathlib.NumberTheory.DirichletCharacter.Basic
+        code: |-
+          def IsPrimitive : Prop := conductor χ = n
+      - name: DirichletCharacter.primitiveCharacter
+        module: Mathlib.NumberTheory.DirichletCharacter.Basic
+        code: |-
+          noncomputable def primitiveCharacter : DirichletCharacter R χ.conductor :=
+            Classical.choose (factorsThrough_conductor χ).choose_spec
+      - name: DirichletCharacter.changeLevel_primitiveCharacter
+        module: Mathlib.NumberTheory.DirichletCharacter.Basic
+        code: |-
+          theorem changeLevel_primitiveCharacter :
+              (changeLevel χ.conductor_dvd_level) χ.primitiveCharacter = χ :=
+      - name: DirichletCharacter.conductor_inv
+        module: Mathlib.NumberTheory.DirichletCharacter.Basic
+        code: |-
+          theorem conductor_inv (χ : DirichletCharacter R n) :
+              χ⁻¹.conductor = χ.conductor := by
+    decls: [prim_zero, prim_reflect]
+    note: |-
+      Mathlib 的导子是 `conductorSet χ`（\(\chi\) 经过的全部模数）的下确界，本原的定义是“导子等于模”；`primitiveCharacter` 用选择取出模导子的那个特征，`changeLevel_primitiveCharacter` 说它提升回 \(\chi\)。`conductor_inv` 给出 \(f(\chi^{-1})=f(\chi)\)，本站认证的 `prim_reflect` 正是用它得知 \(\psi^{-1}\) 本原，`prim_zero` 用 `changeLevel_primitiveCharacter` 把零点转到本原特征（[条目](#/item/endgame-lemmas)）。开发把本原特征打包成一个结构（归档 `src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/PrimePairSizeCondition.lean`，本站读过源码，没有编译）：
+
+      ```lean
+      structure PChar where
+        N : ℕ
+        [ne : NeZero N]
+        χ : DirichletCharacter ℂ N
+        prim : χ.IsPrimitive
+      ```
+
+      `PChar.of χ` 取 \(\chi\) 的导子、`χ.primitiveCharacter` 与 `χ.primitiveCharacter_isPrimitive`。
+
+  induced-character:
+    mathlib:
+      - name: DirichletCharacter.changeLevel
+        module: Mathlib.NumberTheory.DirichletCharacter.Basic
+        code: |-
+          noncomputable def changeLevel {n m : ℕ} (hm : n ∣ m) :
+              DirichletCharacter R n →* DirichletCharacter R m where
+      - name: DirichletCharacter.changeLevel_eq_one_iff
+        module: Mathlib.NumberTheory.DirichletCharacter.Basic
+        code: |-
+          lemma changeLevel_eq_one_iff {m : ℕ} [NeZero m] {χ : DirichletCharacter R n} (hm : n ∣ m) :
+              changeLevel hm χ = 1 ↔ χ = 1 :=
+      - name: DirichletCharacter.conductor_changeLevel
+        module: Mathlib.NumberTheory.DirichletCharacter.Basic
+        code: |-
+          theorem conductor_changeLevel {m : ℕ} [NeZero m] (hm : n ∣ m) :
+              (changeLevel hm χ).conductor = χ.conductor := by
+    note: |-
+      提升是 `changeLevel`：模 \(n\) 特征群到模 \(m\) 特征群的群同态，定义为与 `ZMod.unitsMap hm` 复合；`FactorsThrough χ d` 说 \(\chi\) 是某个模 \(d\) 特征的提升，导子就是用它定义的（[[primitive-character-conductor]]）。`changeLevel_eq_one_iff` 是“只有平凡特征提升为平凡特征”，从本原特征推到一切特征时保证 \(\chi\neq1\Rightarrow\chi^*\neq1\)；`conductor_changeLevel` 说提升不改变导子。归档把扭写成三个不同模数特征的乘积（`src/Development/AutomorphicArithmetic/CharacterBoxes/TwistAny.lean`，本站读过源码，没有编译）：`χ (a : ZMod ψ.N) * ((jacobiSym (a : ℤ) q : ℤ) : ℂ) ^ (i : ℕ) * ((jacobiSym (a : ℤ) d : ℤ) : ℂ) ^ (j : ℕ)`。
+
+  legendre-jacobi-symbol:
+    mathlib:
+      - name: legendreSym
+        module: Mathlib.NumberTheory.LegendreSymbol.Basic
+        code: |-
+          def legendreSym (a : ℤ) : ℤ :=
+            quadraticChar (ZMod p) a
+      - name: legendreSym.eq_pow
+        module: Mathlib.NumberTheory.LegendreSymbol.Basic
+        code: |-
+          theorem eq_pow (a : ℤ) : (legendreSym p a : ZMod p) = (a : ZMod p) ^ (p / 2) := by
+      - name: legendreSym.quadratic_reciprocity
+        module: Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+        code: |-
+          theorem quadratic_reciprocity (hp : p ≠ 2) (hq : q ≠ 2) (hpq : p ≠ q) :
+              legendreSym q p * legendreSym p q = (-1) ^ (p / 2 * (q / 2)) := by
+      - name: jacobiSym
+        module: Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+        code: |-
+          def jacobiSym (a : ℤ) (b : ℕ) : ℤ :=
+            (b.primeFactorsList.pmap (fun p pp => @legendreSym p ⟨pp⟩ a) fun _ pf =>
+              prime_of_mem_primeFactorsList pf).prod
+      - name: jacobiSym.quadratic_reciprocity
+        module: Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+        code: |-
+          theorem quadratic_reciprocity {a b : ℕ} (ha : Odd a) (hb : Odd b) :
+              J(a | b) = (-1) ^ (a / 2 * (b / 2)) * J(b | a) := by
+      - name: jacobiSym.at_neg_one
+        module: Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+        code: |-
+          theorem at_neg_one {b : ℕ} (hb : Odd b) : J(-1 | b) = χ₄ b :=
+      - name: jacobiSym.at_two
+        module: Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+        code: |-
+          theorem at_two {b : ℕ} (hb : Odd b) : J(2 | b) = χ₈ b :=
+    note: |-
+      `legendreSym p a` 定义为有限域 `ZMod p` 的二次特征在 \(a\) 处的值（取值于 \(\mathbb Z\)），`eq_pow` 是 Euler 判别法；`jacobiSym a b` 是 \(b\) 的素因子列表（含重数）上 Legendre 符号之积，记号 `J(a | b)`。注意两者的参数顺序相反。互反律有 Legendre 与 Jacobi 两种形式，补充律 `at_neg_one`、`at_two` 把 \((-1/b)\)、\((2/b)\) 写成模 4、模 8 的特征 `χ₄`、`χ₈`。归档写扭与惯性条件时直接用 `jacobiSym`，例如 `inert_jacobi` 的结论含 `jacobiSym (-(D.host.d : ℤ)) l ≠ 1`。
+
+  quadratic-character-field:
+    mathlib:
+      - name: jacobiSym.quadratic_reciprocity_three_mod_four
+        module: Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+        code: |-
+          theorem quadratic_reciprocity_three_mod_four {a b : ℕ} (ha : a % 4 = 3) (hb : b % 4 = 3) :
+              J(a | b) = -J(b | a) := by
+    note: |-
+      固定版本的 Mathlib 没有一般的 Kronecker 符号。对 \(d\equiv3\pmod4\)，\((-d/p)=(p/d)\) 由 \((-1/p)\) 与 `quadratic_reciprocity_three_mod_four` 得到，归档的 `jacobiSym_neg_eq_of_mod_four` 就是这样证明的。归档自己定义了 Kronecker 符号（`src/Formalism/PeriodIntegrals/ClassNumImQ.lean`，本站读过源码，没有编译）：
+
+      ```lean
+      def kron2 (D : ℤ) : ℤ := if D % 2 = 0 then 0 else if D % 8 = 1 ∨ D % 8 = 7 then 1 else -1
+
+      def kronSym (D : ℤ) (n : ℕ) : ℤ :=
+        jacobiSym D (n / 2 ^ n.factorization 2) * kron2 D ^ n.factorization 2
+      ```
+
+      `kron2 D` 是 \(\chi_D(2)\)，\(n\) 的奇部分用 Jacobi 符号，与经典定义一致；`chDir d = kron (-(d : ℤ))` 是 \(\mathbb Q(\sqrt{-d})\) 的特征。
+
+  gauss-sum:
+    mathlib:
+      - name: gaussSum
+        module: Mathlib.NumberTheory.GaussSum
+        code: |-
+          def gaussSum (χ : MulChar R R') (ψ : AddChar R R') : R' :=
+            ∑ a, χ a * ψ a
+      - name: gaussSum_mul_gaussSum_eq_card
+        module: Mathlib.NumberTheory.GaussSum
+        code: |-
+          theorem gaussSum_mul_gaussSum_eq_card {χ : MulChar R R'} (hχ : χ ≠ 1) {ψ : AddChar R R'}
+              (hψ : IsPrimitive ψ) :
+              gaussSum χ ψ * gaussSum χ⁻¹ ψ⁻¹ = Fintype.card R := by
+      - name: gaussSum_sq
+        module: Mathlib.NumberTheory.GaussSum
+        code: |-
+          theorem gaussSum_sq {χ : MulChar R R'} (hχ₁ : χ ≠ 1) (hχ₂ : IsQuadratic χ)
+              {ψ : AddChar R R'} (hψ : IsPrimitive ψ) :
+              gaussSum χ ψ ^ 2 = χ (-1) * Fintype.card R := by
+      - name: DirichletCharacter.gaussSum_mulShift_of_isPrimitive
+        module: Mathlib.NumberTheory.DirichletCharacter.GaussSum
+        code: |-
+          lemma gaussSum_mulShift_of_isPrimitive [IsDomain R] {χ : DirichletCharacter R N}
+              (hχ : IsPrimitive χ) (a : ZMod N) :
+              gaussSum χ (e.mulShift a) = χ⁻¹ a * gaussSum χ e := by
+      - name: DirichletCharacter.rootNumber
+        module: Mathlib.NumberTheory.LSeries.DirichletContinuation
+        code: |-
+          noncomputable def rootNumber (χ : DirichletCharacter ℂ N) : ℂ :=
+            gaussSum χ stdAddChar / I ^ (if χ.Even then 0 else 1) / N ^ (1 / 2 : ℂ)
+    note: |-
+      `gaussSum χ ψ` 对有限交换环上任意的乘法特征 \(\chi\) 与加法特征 \(\psi\) 定义；Dirichlet 特征的 \(\tau(\chi)\) 是 `gaussSum χ stdAddChar`，`stdAddChar` 是 \(a\mapsto e(a/N)\)。`gaussSum_mul_gaussSum_eq_card` 与 `gaussSum_sq` 要求定义域是有限域，即模素数的情形；对一般模数的本原特征，Mathlib 给出页面上的性质 2（`gaussSum_mulShift_of_isPrimitive`），但固定版本中没有 \(|\tau(\chi)|=\sqrt N\)。根数 `rootNumber` 用 Gauss 和定义，出现在函数方程中；本站认证的末端推导没有用到它的值（[条目](#/item/endgame-lemmas)）。
+
+  jacobi-sum:
+    mathlib:
+      - name: jacobiSum
+        module: Mathlib.NumberTheory.JacobiSum.Basic
+        code: |-
+          def jacobiSum (χ ψ : MulChar R R') : R' :=
+            ∑ x : R, χ x * ψ (1 - x)
+      - name: jacobiSum_nontrivial_inv
+        module: Mathlib.NumberTheory.JacobiSum.Basic
+        code: |-
+          theorem jacobiSum_nontrivial_inv {χ : MulChar F R} (hχ : χ ≠ 1) : jacobiSum χ χ⁻¹ = -χ (-1) := by
+      - name: jacobiSum_eq_gaussSum_mul_gaussSum_div_gaussSum
+        module: Mathlib.NumberTheory.JacobiSum.Basic
+        code: |-
+          theorem jacobiSum_eq_gaussSum_mul_gaussSum_div_gaussSum (h : (Fintype.card F : F') ≠ 0)
+              {χ φ : MulChar F F'} (hχφ : χ * φ ≠ 1) {ψ : AddChar F F'} (hψ : ψ.IsPrimitive) :
+              jacobiSum χ φ = gaussSum χ ψ * gaussSum φ ψ / gaussSum (χ * φ) ψ := by
+    note: |-
+      `jacobiSum χ ψ` 对有限交换环上的两个乘法特征定义为 \(\sum_x\chi(x)\psi(1-x)\)；Mathlib 的乘法特征在非单位（包括 0）处取 0，与页面的约定一致。`jacobiSum_nontrivial_inv` 是 \(J(\chi,\chi^{-1})=-\chi(-1)\)，`jacobiSum_eq_gaussSum_mul_gaussSum_div_gaussSum` 是 \(J=\tau(\chi)\tau(\varphi)/\tau(\chi\varphi)\)（要求 \(\chi\varphi\neq1\) 与本原的加法特征）。开发中“素数上的 Jacobi 和”（[[jacobi-sums-over-primes]]）不是这个函数。
+
+  l-function-imprimitive-factors:
+    mathlib:
+      - name: DirichletCharacter.LFunction_changeLevel
+        module: Mathlib.NumberTheory.LSeries.DirichletContinuation
+        code: |-
+          lemma LFunction_changeLevel {M N : ℕ} [NeZero M] [NeZero N] (hMN : M ∣ N)
+              (χ : DirichletCharacter ℂ M) {s : ℂ} (h : χ ≠ 1 ∨ s ≠ 1) :
+              LFunction (changeLevel hMN χ) s =
+                LFunction χ s * ∏ p ∈ N.primeFactors, (1 - χ p * p ^ (-s)) := by
+    decls: [factor_ne_zero, prim_zero]
+    note: |-
+      `LFunction_changeLevel` 的乘积遍历 \(N\) 的全部素因子（`N.primeFactors`），整除 \(M\) 的因子因 \(\chi(p)=0\) 而等于 1；假设 `χ ≠ 1 ∨ s ≠ 1` 排除平凡特征在极点处的约定值。本站认证的 `factor_ne_zero` 证明每个因子在 \(\operatorname{Re}s>0\) 上不为零，`prim_zero` 把它与 `changeLevel_primitiveCharacter` 合用，把带内零点转到本原特征（[条目](#/item/endgame-lemmas)、[条目](#/item/endgame-all)）。
+
+  completed-dirichlet-l-function:
+    items: [endgame-lemmas]
+    mathlib:
+      - name: DirichletCharacter.gammaFactor
+        module: Mathlib.NumberTheory.LSeries.DirichletContinuation
+        code: |-
+          noncomputable def gammaFactor (χ : DirichletCharacter ℂ N) (s : ℂ) :=
+            if χ.Even then Gammaℝ s else Gammaℝ (s + 1)
+      - name: DirichletCharacter.completedLFunction
+        module: Mathlib.NumberTheory.LSeries.DirichletContinuation
+        code: |-
+          noncomputable def completedLFunction (χ : DirichletCharacter ℂ N) (s : ℂ) : ℂ :=
+            ZMod.completedLFunction χ s
+      - name: DirichletCharacter.LFunction_eq_completed_div_gammaFactor
+        module: Mathlib.NumberTheory.LSeries.DirichletContinuation
+        code: |-
+          lemma LFunction_eq_completed_div_gammaFactor (χ : DirichletCharacter ℂ N) (s : ℂ)
+              (h : s ≠ 0 ∨ N ≠ 1) : LFunction χ s = completedLFunction χ s / gammaFactor χ s := by
+      - name: DirichletCharacter.differentiable_completedLFunction
+        module: Mathlib.NumberTheory.LSeries.DirichletContinuation
+        code: |-
+          lemma differentiable_completedLFunction {χ : DirichletCharacter ℂ N} (hχ : χ ≠ 1) :
+              Differentiable ℂ (completedLFunction χ) := by
+    decls: [gamma_ne_zero]
+    note: |-
+      `gammaFactor` 按 `χ.Even` 取 `Gammaℝ s` 或 `Gammaℝ (s + 1)`；`completedLFunction` 由 `ZMod.completedLFunction` 构造，不含 \(N^{s/2}\)，即页面上的 \(\Lambda_{\mathrm M}\)。`LFunction_eq_completed_div_gammaFactor` 在 \(s\neq0\) 或 \(N\neq1\) 时把 \(L\) 写成商，`differentiable_completedLFunction` 说非平凡特征（不必本原）的完全 L 函数是整函数。本站认证的 `gamma_ne_zero` 证明 \(\operatorname{Re}s>0\) 时 \(\Gamma\) 因子不为零（[条目](#/item/endgame-lemmas)）。
+
+  functional-equation-dirichlet:
+    mathlib:
+      - name: DirichletCharacter.rootNumber
+        module: Mathlib.NumberTheory.LSeries.DirichletContinuation
+        code: |-
+          noncomputable def rootNumber (χ : DirichletCharacter ℂ N) : ℂ :=
+            gaussSum χ stdAddChar / I ^ (if χ.Even then 0 else 1) / N ^ (1 / 2 : ℂ)
+      - name: DirichletCharacter.IsPrimitive.completedLFunction_one_sub
+        module: Mathlib.NumberTheory.LSeries.DirichletContinuation
+        code: |-
+          theorem completedLFunction_one_sub {χ : DirichletCharacter ℂ N} (hχ : IsPrimitive χ) (s : ℂ) :
+              completedLFunction χ (1 - s) = N ^ (s - 1 / 2) * rootNumber χ * completedLFunction χ⁻¹ s := by
+    decls: [prim_reflect, endgame_zeros_on_line_primitive]
+    note: |-
+      Mathlib 的函数方程 `IsPrimitive.completedLFunction_one_sub` 只对本原特征陈述，用的是不含 \(N^{s/2}\) 的完全 L 函数，所以右边有 \(N^{s-1/2}\)；`rootNumber χ` 是 \(\tau(\chi)/(i^{\mathfrak a}\sqrt N)\)。本站认证的 `prim_reflect` 对 \(\psi^{-1}\)（由 `conductor_inv` 知其本原）在 \(s\) 处用这条等式，右边因 \(\Lambda_{\mathrm M}(s,\psi)=0\) 而为零；`endgame_zeros_on_line_primitive` 由此推出 (S4)（[条目](#/item/endgame-lemmas)、[条目](#/item/endgame-primitive)）。
+
+  l-nonvanishing-re-one:
+    mathlib:
+      - name: DirichletCharacter.LFunction_ne_zero_of_re_eq_one
+        module: Mathlib.NumberTheory.LSeries.Nonvanishing
+        code: |-
+          theorem LFunction_ne_zero_of_re_eq_one {s : ℂ} (hs : s.re = 1) (hχs : χ ≠ 1 ∨ s ≠ 1) :
+              LFunction χ s ≠ 0 := by
+      - name: DirichletCharacter.LFunction_ne_zero_of_one_le_re
+        module: Mathlib.NumberTheory.LSeries.Nonvanishing
+        code: |-
+          theorem LFunction_ne_zero_of_one_le_re ⦃s : ℂ⦄ (hχs : χ ≠ 1 ∨ s ≠ 1) (hs : 1 ≤ s.re) :
+              LFunction χ s ≠ 0 :=
+      - name: DirichletCharacter.LFunction_apply_one_ne_zero
+        module: Mathlib.NumberTheory.LSeries.Nonvanishing
+        code: |-
+          theorem LFunction_apply_one_ne_zero (hχ : χ ≠ 1) : LFunction χ 1 ≠ 0 :=
+    note: |-
+      `LFunction_ne_zero_of_one_le_re` 对一切 \(N\) 与一切特征（不必本原）陈述，条件 `χ ≠ 1 ∨ s ≠ 1` 与最终陈述 (S2) 的条件相同；它由 \(\operatorname{Re}s=1\) 的情形 `LFunction_ne_zero_of_re_eq_one` 与 \(\operatorname{Re}s>1\) 的 Euler 乘积合成，`LFunction_apply_one_ne_zero` 是 \(L(1,\chi)\neq0\)。同一文件中，二次特征在 \(s=1\) 的情形（私有引理 `LFunction_apply_one_ne_zero_of_quadratic`）用 \(L(s,\chi)\zeta(s)\) 的非负系数与 \(\zeta(-2)=0\)，其余情形用 3-4-1 乘积。
+
+  grh-dirichlet:
+    items: [final-definitions, final-nonvanishing, final-zeros-all, final-zeros-primitive, endgame-all, endgame-primitive]
+    mathlib:
+      - name: RiemannHypothesis
+        module: Mathlib.NumberTheory.LSeries.RiemannZeta
+        code: |-
+          def RiemannHypothesis : Prop :=
+            ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2
+    decls: [DirichletLNonvanishingRightOfHalf, DirichletLZerosOnLine, PrimitiveDirichletLZerosOnLine, endgame_zeros_on_line_all, endgame_zeros_on_line_primitive]
+    note: |-
+      Mathlib 有 `RiemannHypothesis` 而没有 GRH 的定义。开发的三个 GRH 命题是它自己在归档 `src/Statements.lean` 中的定义，本站 `lean/Challenge/Final.lean` 逐字保留（[条目](#/item/final-definitions)）；它们对一切 `N` 与 `χ : DirichletCharacter ℂ N` 量化，(S4) 另加 `χ.IsPrimitive`。归档中三个定理的证明只有第三方报告的机器核验（[条目](#/item/final-nonvanishing)、[条目](#/item/final-zeros-all)、[条目](#/item/final-zeros-primitive)）；本站认证的是在 (S2) 作为显式假设之下推出 (S3)、(S4) 的 `endgame_zeros_on_line_all` 与 `endgame_zeros_on_line_primitive`（[条目](#/item/endgame-all)、[条目](#/item/endgame-primitive)）。
