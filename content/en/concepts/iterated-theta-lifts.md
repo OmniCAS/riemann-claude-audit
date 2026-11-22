@@ -1,0 +1,84 @@
+## Content
+
+**Classical theta lifts.** Let \(E/F\) be a CM extension (\(F\) totally real), \(V\) a hermitian space and \(W\) a skew-hermitian space over \(E\). Then \(U(V)\times U(W)\) is a [[reductive-dual-pairs|reductive dual pair]] in \(\operatorname{Sp}(\operatorname{Res}_{E/F}V\otimes_EW)\); after fixing splitting characters, the [[weil-representation|Weil representation]] \(\omega\) restricts to \(U(V)(\mathbb A)\times U(W)(\mathbb A)\). For a Schwartz function \(\phi\), the theta kernel is \(\theta_\phi(g,h)=\sum_{x}\bigl(\omega(g,h)\phi\bigr)(x)\), summed over rational points, and the [[global-theta-lift|global theta lift]] of a cusp form \(f\) on \(U(V)\) is
+\[
+\theta(f,\phi)(h)=\int_{U(V)(F)\backslash U(V)(\mathbb A)}\theta_\phi(g,h)\,f(g)\,dg .
+\]
+
+**The definite case.** If \(V\) is definite at every real place ([[definite-unitary-groups]]), then \(U(V)(F)\backslash U(V)(\mathbb A)/K\) is finite for an open compact subgroup \(K\): the classes \([L_1],\dots,[L_r]\) of a genus of lattices. Automorphic forms are functions on these finitely many classes ([[automorphic-forms-definite-unitary]]), and the integral becomes the finite sum
+\[
+\theta(f,\phi)(h)=\sum_{i=1}^{r}\frac{1}{|\Gamma_i|}\,f(L_i)\,\theta_\phi(L_i,h),\qquad \Gamma_i=\operatorname{Aut}(L_i)
+\]
+(up to a constant from the normalisation of measures); the weights \(1/|\Gamma_i|\) are exactly those of the Siegel mass formula ([[siegel-mass-formula]]).
+
+**Iteration.** Take a sequence of spaces \(X_0,X_1,\dots,X_m\) and lift step by step,
+\[
+U(X_0)\longrightarrow U(X_1)\longrightarrow\cdots\longrightarrow U(X_m),
+\]
+each step being the theta lift for the dual pair \((U(X_j),U(X_{j+1}))\) ([[local-theta-correspondence]], [[howe-duality]]). The closest classical precedent is Rallis' towers: adding hyperbolic planes along a Witt tower, the lift is eventually non-zero, and always non-zero in the stable range ([[theta-towers-stable-range]]). Definite spaces have no hyperbolic planes, so the chain below is not a Witt tower.
+
+**Effect on Arthur parameters.** In the picture described by Adams' conjecture, lifting from \(U(n)\) to a much larger \(U(n+r)\) adds a block \(\mu\boxtimes S_r\) to the Arthur parameter (\(S_r\) the \(r\)-dimensional irreducible representation of \(\mathrm{SL}_2\)), corresponding locally to non-tempered representations of [[speh-representations|Speh type]]. The announcement writes one step as \(\pi\mapsto\pi\boxplus\mu_j[t]\); after \(m\) steps the parameter is \(\psi_\pi\boxplus\mu_1[t]\boxplus\cdots\boxplus\mu_m[t]\). This is one way of reading it; the development itself does not use this vocabulary.
+
+**What the announcement claims** ([[iterated-lifts-multiplicity-idea]]). The announcement's timeline says: iterate theta lifts \(U(X_0)\to\cdots\to U(X_m)\) between totally definite unitary groups, \(\pi\mapsto\pi\boxplus\mu_j[t]\), so that the chain “wins multiplicity \(m\)”, and take \(m\) about \(\sqrt X\) (\(X\) the length of the sum over primes; the announcement credits this chain length to a suggestion of the AI model it worked with); the norms and level of the lifts, cancellation of the terms of order \(m\), and divisibility proved via Chowla–Selberg, Weyl and the Siegel mass; a lower bound for the divisibility of the \(m\)-fold iterated lift; the seesaw: the period of the iterated lift is a Bessel period; and a computation of the “cost” of each lift, which a priori stops at \(\tfrac23\). The announcement only lists these steps; it gives no proofs {{status:unverified}}.
+
+**What the code actually contains.**
+
+- *Ranks.* A rank vector ([[rank-vector]]) consists of integers \(k,m\) (even) and \(t\) (odd) with \(2\le m\), \(m+3\le k\), \(k+m-1+5\le t\), \(3m<t\), \(m\le2\,\mathrm{ord}\le k\), \(m^2\le k+m(t+1)\); the \(j\)-th space has rank \(N(j)=k+j(t+1)\), growing by \(t+1\) at each step {{status:code-review}}. Reading this step as “adding a \((t+1)\)-dimensional Speh-type block” ([[iterated-lift-in-ranks]]) is an interpretation, not the content of the code {{status:unverified}}.
+- *Chain length.* The condition `RankVal` requires \(\sqrt{x\delta_1}\le m\le2\sqrt{x\delta_1}\) with \(\delta_1=x^{-\varepsilon/8}\), so \(m\asymp x^{1/2-\varepsilon/16}\), together with \(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\) and \(x^{9/2+10\varepsilon}\le k\le2x^{9/2+10\varepsilon}\) ([[rank-scale-relation]]) {{status:code-review}}. This is the formal version of “take \(m\) about \(\sqrt X\)”.
+- *The column chain.* The structure `ColumnChain` ([[column-chain]]) consists of: for each stage \(i\), a finite class set `cls i`; for each class, a finite stabiliser group `stab i c` whose order divides a common \(D_\Gamma\); value types `Y i`; non-vanishing functions `de` and unit-modulus scalars `rhoDet`, `rhoDet'`; arbitrary \(\mathbb C\)-linear maps `unf i c c' : (Y i → ℂ) →ₗ[ℂ] (Y (i+1) → ℂ)`; and exponents `sSharp`, `sDiv` tied to Harish-Chandra parameters. The one-step operator is
+\[
+(K_i\varphi)(L')=\sum_{L\in\mathrm{cls}_i}\frac{1}{|\mathrm{stab}_i(L)|}\,\mathrm{Kmap}_i(L,L')\bigl(\varphi(L)\bigr),
+\]
+with \(\mathrm{Kmap}_i(L,L')=\rho_i(L)\rho'_i(L')\cdot(\mathrm{divDe}_i\circ\mathrm{unf}_i(L,L')\circ\mathrm{sharp}_i)\), and the “column” is the \(m\)-fold composite \(\mathrm{col}=K_{m-1}\circ\cdots\circ K_0\) (`chainOpM`) {{status:code-review}}. Its shape is that of the finite sum of the definite case above.
+- *It is abstract data.* Nothing in the definition says that `unf` is a theta kernel, that `cls` consists of lattice classes, or that `stab` are automorphism groups; the archive itself constructs instances with zero kernel (`chainEx`, `unf := fun _ _ _ => 0`) and with identity kernel (`chainN`, `unf := fun _ _ _ => LinearMap.id`) ([[column-chain-abstract]]) {{status:code-review}}. The connection with the theta correspondence can only come from the conditions and constructions imposed later on the data families.
+- *The kernels on the main path.* The code-map guide reports that on the path to the five final theorems `unf` applies the derivatives at 0 of a function \(\Theta\) to polynomial functions of the frame, where \(\Theta\) is a finite sum of translates of a theta function of the CM lattice; that comparison data match the index sets with lattice classes and the stabiliser orders with level-preserving stabilisers; and that the period map `PeriodMap` is abstract {{status:unverified}}. §4.5 of the main-line paper reconstructs the kernel of one lift from the Lean text: at a Frobenius orbit, the kernel from level \(j\) to level \(j+1\) is a power series \(\Theta\) in matrix variables of size \(N_j\times N_{j+1}\), and the archive's “kernel law” gives \(\Theta=\exp(-\Upsilon)U\) with \(U\) integral, from which the valuation estimate (4.12) at inert primes follows {{status:unverified}}. This site has not checked these two accounts.
+
+## Intuition
+
+**Stepanov's multiplicity.** In Bombieri's form of [[stepanov-method|Stepanov's method]], one builds on a curve \(X/\mathbb F_q\) an auxiliary function vanishing to order \(M\) at all rational points; “as many zeros as poles” gives \(M(N-1)\le\ell M+nq\), and in the error \(\ell+2gq/M\), with \(\ell\approx M\), the two terms balance at \(M=\sqrt q\), giving \(N\le q+(2g+1)\sqrt q\) ([[hasse-weil-bound]]). The point is that multiplicity comes cheaply: Frobenius makes the auxiliary function agree at rational points with a much smaller function, so the multiplicity \(M\) is paid for by the dimension of a space and not by the degree.
+
+**The analogue over the integers.** Over the integers there is no “derivative in the arithmetic direction”, and multiplicity has no obvious meaning; the announcement's idea is to replace vanishing to order \(M\) by \(m\) successive theta lifts, and “as many zeros as poles” by [[bost-slope-inequality|Bost's slope inequality]]. The bookkeeping of the main-line paper (Proposition 4.1) proves in its text that seven inequalities about slopes, heights and sizes bound a sum over primes, with an error for one sample of the three shapes \(x\ell/m\), \(mx^{c\varepsilon}\), \(x\ell m/k\); the first two balance at \(m=\sqrt x\), with the chain length \(m\) in the role of the multiplicity \(M\) {{status:paper}}. Reading the factor \(m\) in front of \(\operatorname{ph}(a_t)\approx\log(a_t!)\) in hypothesis (4.4) as “the multiplicity that \(m\) lifts produce” is the main-line paper's reconstruction of the archive {{status:unverified}}.
+
+**Why it is not a simple “power”.** §4.2 of the main-line paper shows by a test that the naive analogue fails: raising the auxiliary polynomial to the \(m\)-th power (Selberg's integral \(I_{n,m}\)) increases degree and order of vanishing in the same proportion, and the constant of the Chebyshev-type lower bound does not move (Proposition 4.3) {{status:paper}}. So a lift has to raise the order of vanishing at a cost below that of raising the degree; in the archive the gain comes from the large weights \(a_t\) and the valuation estimate at inert primes {{status:unverified}}.
+
+## Examples
+
+**One step as a matrix.** Suppose stage 0 has two classes \(L_1,L_2\) with stabilisers of orders 2 and 6, stage 1 a single class \(M_1\), all value spaces are \(\mathbb C\) (`Y i = Unit`), the kernel \(\mathrm{unf}_0(L_i,M_1)\) is a number \(\kappa_i\), and the other scalars are 1. Then
+\[
+(K_0\varphi)(M_1)=\tfrac12\,\kappa_1\,\varphi(L_1)+\tfrac16\,\kappa_2\,\varphi(L_2).
+\]
+If \(\kappa_i\) is a Fourier coefficient of \(\theta_\phi(L_i,\cdot)\), this is the finite sum of a definite theta lift; if \(\kappa_i=0\), it is the archive's `chainEx`, whose column map is identically zero while every axiom of the structure still holds. The type `ColumnChain` cannot tell the two apart.
+
+**Orders of magnitude.** Take \(x=10^4\) and \(\varepsilon=\tfrac1{100}\): \(\delta_1=x^{-\varepsilon/8}=10^{-0.005}\approx0.989\) and \(\sqrt{x\delta_1}\approx99.4\), so the chain length \(m\) is an even number in \([99.4,198.9]\), for instance \(m=100\); \(k\ge x^{9/2+10\varepsilon}=10^{18.4}\), and the \(j\)-th space has rank \(N(j)=k+j(t+1)\). The error shapes \(x/m\) and \(m\) are equal at \(m=100=\sqrt x\).
+
+**The comparison over a finite field.** For \(q=p^2\), Stepanov–Bombieri take \(M=p=\sqrt q\); with \(M=1\) the bound becomes \(N-1\le(2g+1)q+g+1\), whose main term is already too large. The corresponding test on the side of the integers is §4.4 of the main-line paper: the divisibility at inert primes \(p\) of the higher derivatives of \(E_4\) at the CM point \(i\) grows at the rate \(2n/(p^2-1)\), far below the order \(a/p\) per prime that hypothesis (4.1) needs {{status:paper}}; a single derivative does not give the required gain.
+
+## Role in this problem
+
+**Place.** This is the fourth step: the data families are built from a chain of about \(\sqrt x\) theta lifts, and the lattices, period pairings and per-step gains of the chain enter the seven hypotheses of the bookkeeping, of which the divisibility inequality and the loss bounds (load-bearing point (B), [[load-bearing-b-divisibility]], [[divisibility-inequality-div]]) are the two heaviest.
+
+**The chain length is forced.** The bookkeeping (Proposition 4.1) holds for every chain length \(m\ge1\), but the size conditions of the final assembly require \(x^{1/2-\varepsilon}\le m\le x^{1/2+\varepsilon/2}\) (main-line paper, Propositions 7.4 and 9.1(ii)), which the \(m\asymp x^{1/2-\varepsilon/16}\) of `RankVal` satisfies ([[number-of-lifts-scrutiny]]) {{status:paper}}. This site has read the definition of `RankVal` {{status:code-review}}; that it is a condition satisfied by the data on the main path is the reading of §9.1 of the main-line paper and §4.2 of the code-map guide {{status:unverified}}.
+
+### What is missing
+
+- **Whether the maps of the chain are really composites of theta lifts.** The definition of `ColumnChain` allows arbitrary kernels; the statement that the kernels on the main path are built from theta functions comes from a companion guide and from the main-line reconstruction, and has not been checked here {{status:unverified}}.
+- **“Each step wins one order of multiplicity”.** This is the announcement's wording; what corresponds to it in the archive is the valuation estimate at inert primes and the kernel law (the reconstruction in §4.5 of the main-line paper), read from the Lean text, without a human-written proof, and not checked here {{status:unverified}}. The main-line paper also notes that the proof of the link condition `LinkG` verifies `admG1` for a chain whose maps are all zero, and so does not use this divisibility {{status:unverified}}.
+- **The seesaw identity along the whole chain.** “The period of the iterated lift is a Bessel period” corresponds in the development to declarations such as `unfoldings_of_chain`, `iter_colPer` and `MainX`, which the code-map guide lists among the statements with no known reference; the accounts disagree on where the Bessel identity comes from ([[bessel-identity]]) {{status:unverified}}.
+- **How the \(\tfrac23\) barrier is passed.** If each lift cost \(x^\delta\) instead of \(x^{c\varepsilon}\), the same balance would give the exponent \((1+\delta)/2\), which is \(\tfrac23\) for \(\delta=\tfrac13\); this is the main-line paper's own arithmetic, and it found no corresponding statement in the archive ([[cost-of-lifts-idea]]) {{status:unverified}}.
+- **Unread internal packages.** Of the seven packages listed by the main-line paper, the finite-place seesaw harmonic-analysis package (first unread step `GlobalTheory.TriStep.tri`, [[package-pc4-finite-place-seesaw]]) and the seven integrality producers for theta series in the “small leaves” package ([[package-pc7-small-leaves]]) bear directly on the chain {{status:unverified}}.
+
+## Common pitfalls
+
+- **Taking the “column chain” for theta lifts.** At the level of the definition it is a composite of weighted kernel sums with arbitrary linear kernels; “it is a theta lift” is a reading of later conditions and constructions.
+- **Taking the definite chain for a Rallis tower.** A Rallis tower adds hyperbolic planes along a Witt tower; here all spaces are definite and the rank grows by \(t+1\) at each step. Non-vanishing theorems in the stable range cannot be carried over directly.
+- **Thinking that \(m\approx\sqrt x\) explains the multiplicity mechanism.** The chain length is a size condition, which the main-line paper proves compatible with the other conditions (Proposition 9.1(i)) {{status:paper}}; by itself it says nothing about what any lift wins.
+- **Thinking that the Arthur-parameter notation comes from the code.** \(\pi\boxplus\mu_j[t]\) and Speh blocks are the language of the announcement and of interpretations; the archive does not use them.
+- **Reading the page's “classical” label as the status of this route.** Only the theta lift itself is classical; for every statement about the development the label at the end of the sentence decides, the strongest being code review of the definitions, and the multiplicity mechanism itself is unverified.
+
+## Sources
+
+- Announcement (alpoge-remark), p. 1 (the chain length of about \(\sqrt X\)) and items 8, 9, 10, 12 and 14 of the timeline on pp. 3–4.
+- Main-line paper (paper-adriazola-route) §1.2 (outline), §1.3 (the seven internal packages), §3.1 Theorem 3.1 (Stepanov–Bombieri and its five-step proof), §4.1 Proposition 4.1 and (4.10) (bookkeeping, the three error shapes, the arithmetic of \(\tfrac23\)), §4.2 Proposition 4.3 (the Selberg-integral test), §4.4 (the test with Taylor coefficients at a CM point), §4.5 (the kernel of one lift, the kernel law, the valuation estimate (4.12), `LinkG` and `admG1`), §7.4 Proposition 7.4, §9.1 Proposition 9.1 (ranks and sizes).
+- Code-map guide (paper-jaswal-zenodo) §4.2 (`Ranks`, `RankVal`, `ColumnChain`, `kerOpM`, `chainOpM`, `unf`, `Kmap`, `PeriodMap`), Table 1 (`unfoldings_of_chain`, `iter_colPer`, `MainX`).
+- Archive: `src/Formalism/LocalRingCardinality/DataKernels.lean` (`Formalism.BasicNotions.ColumnChain`, `ColumnChain.wt`, `ColumnChain.Kmap`, `ColumnChain.K`, `ColumnChain.col`, `PeriodMap`); `src/Formalism/ThetaLiftIndependence/Statement.lean` (`kerOpM`, `chainOpM`); `src/Formalism/LocalRingCardinality/Params.lean` (`Ranks`, `Ranks.N`); `src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean` (`RankVal`); `src/Formalism/LocalRingCardinality/DataParams₂.lean` (`Scale.delta1`); `src/Formalism/LocalRingCardinality/RankBoundMonotoneInDimension.lean` (`chainEx`); `src/Formalism/LocalRingCardinality/SpanPowerMembership/NZColC.lean` (`chainN`).
+- Howe 1989 (R. Howe, Transcending classical invariant theory, J. Amer. Math. Soc. 2): dual pairs and Howe duality; Stepanov 1969 (S. A. Stepanov, Izv. Akad. Nauk SSSR Ser. Mat. 33): points on hyperelliptic curves. Rallis towers, Adams' conjecture and the Siegel mass formula follow the standard literature; no chapters are given on this page.

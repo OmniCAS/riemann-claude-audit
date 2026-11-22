@@ -1,157 +1,278 @@
-// Content check: the manifest and the chapter files agree, every Chinese chapter has an English
-// counterpart that says the same thing in structure (same chapter ids, same sequence of status
-// labels, same number of sections, code blocks and chapter links), every status label used is in
-// the fixed set, every formula renders, and the body chapters keep the conventions of the site
-// (no URLs, hashes or personal names outside the sources appendix; no claim that RH is proved).
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+// Content check: the concept registry (content/registry.yaml), the written concept pages
+// (content/concepts/<id>.md), the papers, the book (content/book.yaml) and the home page texts
+// (content/home.yaml).
+//
+// A concept without a page is allowed (it is shown as an outline page); the number of such
+// concepts is reported. Every written page passes the full checks: the fixed sections, formulas,
+// links, the status marks of its claims, the rule that sources (names, titles, addresses, hashes)
+// appear only in its section "出处", and the rule that nothing says the Riemann Hypothesis is
+// proved.
+//
+// Usage: node scripts/check-content.mjs [--only=<id>,…]
+import fs from "node:fs";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
+import yaml from "js-yaml";
+import katex from "katex";
 
-import { LABEL_KEYS, STATUS_VALUES } from "../src/labels.js";
-import { SPECIALS, pageTitle, renderPage } from "../src/render.js";
+import { CLAIM_KINDS, STATUS_ORDER } from "../src/status-info.js";
+import { KIND_IDS, PART_IDS, PROVED_PATTERNS, VERDICTS, sourceRuleProblems, stripCode } from "./content-rules.mjs";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
-const contentDir = join(root, "content");
-const LANGS = ["zh", "en"];
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const contentDir = path.join(root, "content");
+const conceptDir = path.join(contentDir, "concepts");
+
+const args = process.argv.slice(2);
+const onlyArg = args.find((a) => a.startsWith("--only="));
+const only = onlyArg ? new Set(onlyArg.slice(7).split(",").filter(Boolean)) : null;
+
 const errors = [];
-const fail = (message) => errors.push(message);
+const warnings = [];
+const err = (m) => errors.push(m);
+const warn = (m) => warnings.push(m);
 
-const manifest = JSON.parse(readFileSync(join(contentDir, "manifest.json"), "utf8"));
-const status = JSON.parse(readFileSync(join(contentDir, "status.json"), "utf8"));
+const statusMarks = text => [...String(text ?? "").matchAll(/\{\{status:([^}]*)\}\}/g)].map(m => m[1]);
 
-// ---- status.json ----
-for (const [key, value] of Object.entries(status)) {
-  if (!STATUS_VALUES.includes(value)) fail(`status.json: "${key}" has value "${value}", expected one of ${STATUS_VALUES.join(", ")}`);
+// ---------------------------------------------------------------- registry
+const registry = yaml.load(fs.readFileSync(path.join(contentDir, "registry.yaml"), "utf8"));
+const concepts = registry.concepts ?? [];
+const byId = new Map();
+for (const c of concepts) {
+  if (byId.has(c.id)) err(`duplicate id ${c.id}`);
+  byId.set(c.id, c);
 }
-if (!("endgame" in status)) fail('status.json: the key "endgame" is missing');
+for (const key of ["schemaVersion", "layers", "kinds", "statuses", "concepts"]) if (!(key in registry)) err(`registry.yaml: missing top-level key ${key}`);
+const layerIds = new Set(registry.layers.map((l) => l.id));
+const layerOrder = new Map(registry.layers.map((l, i) => [l.id, i]));
+const statusIds = Object.keys(registry.statuses ?? {});
+if (statusIds.join(",") !== STATUS_ORDER.join(",") && [...statusIds].sort().join(",") !== [...STATUS_ORDER].sort().join(","))
+  err(`registry.yaml: statuses must be exactly ${STATUS_ORDER.join(", ")} (got ${statusIds.join(", ")})`);
+for (const kind of Object.keys(registry.kinds ?? {})) if (!KIND_IDS.includes(kind)) err(`registry.yaml: unknown kind ${kind}`);
+for (const layer of registry.layers) if (!layer.title || !layer.summary) err(`registry.yaml: layer ${layer.id} needs a title and a summary`);
 
-// ---- manifest ----
-const chapters = [];
-const partIds = new Set();
-for (const part of manifest.parts) {
-  if (partIds.has(part.id)) fail(`manifest: part id "${part.id}" occurs twice`);
-  partIds.add(part.id);
-  for (const lang of LANGS) {
-    if (part.label?.[lang] == null || part.title?.[lang] == null) fail(`manifest: part ${part.id} lacks label/title for ${lang}`);
+// The code graph knows which paths of the original source exist (public/graph/).
+const treeFile = path.join(root, "public", "graph", "tree.json");
+const tree = fs.existsSync(treeFile) ? JSON.parse(fs.readFileSync(treeFile, "utf8")) : null;
+const chunkFiles = new Map();
+const filesOf = (dir) => {
+  const chunk = tree?.nodes?.[dir]?.chunk;
+  if (!chunk) return new Set();
+  if (!chunkFiles.has(chunk)) {
+    const file = path.join(root, "public", "graph", "files", `${chunk}.json`);
+    chunkFiles.set(chunk, fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {});
   }
-  const numbers = new Set();
-  for (const chapter of part.chapters) {
-    if (numbers.has(chapter.n)) fail(`manifest: chapter ${part.id}/${chapter.n} occurs twice`);
-    numbers.add(chapter.n);
-    const id = part.appendix ? chapter.n : `${part.id}.${chapter.n}`;
-    if (!chapter.file?.startsWith(`${part.id}/`)) fail(`manifest: ${id}: file "${chapter.file}" is not in the directory of its part`);
-    const value = chapter.status;
-    if (value != null) {
-      if (value.startsWith("@")) {
-        if (!(value.slice(1) in status)) fail(`manifest: ${id}: status "${value}" refers to a key missing from status.json`);
-      } else if (!LABEL_KEYS.includes(value)) {
-        fail(`manifest: ${id}: status "${value}" is not in the fixed set (${LABEL_KEYS.join(", ")})`);
-      }
-    }
-    chapters.push({ ...chapter, id, part, anchors: [...(chapter.anchors ?? []), ...(part.anchors ?? [])] });
-  }
+  return new Set((chunkFiles.get(chunk)[dir] ?? []).map(row => row[0]));
+};
+function codePathExists(raw) {
+  const clean = String(raw).replace(/^\/?src\//, "").replace(/\/$/, "");
+  if (!clean) return true;
+  if (!/\.lean$/.test(clean)) return clean in (tree?.nodes ?? {});
+  const at = clean.lastIndexOf("/");
+  return filesOf(at < 0 ? "" : clean.slice(0, at)).has(clean.slice(at + 1));
 }
-const ids = new Set(chapters.map((chapter) => chapter.id));
+if (!tree) warn("public/graph/tree.json not found: code paths not checked");
 
-// ---- files on disk match the manifest, in both languages ----
-function listMarkdown(dir) {
-  const found = [];
-  if (!existsSync(dir)) return found;
-  for (const name of readdirSync(dir)) {
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) found.push(...listMarkdown(path));
-    else if (name.endsWith(".md")) found.push(path);
+for (const c of concepts) {
+  for (const f of ["id", "title", "en", "layer", "kind", "summary"]) {
+    if (!c[f] || typeof c[f] !== "string") err(`${c.id}: missing field ${f}`);
   }
-  return found;
-}
-for (const lang of LANGS) {
-  const expected = new Set(chapters.map((chapter) => chapter.file));
-  for (const path of listMarkdown(join(contentDir, lang))) {
-    const rel = relative(join(contentDir, lang), path);
-    if (!expected.has(rel)) fail(`content/${lang}/${rel}: not listed in the manifest`);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(c.id)) err(`${c.id}: id must be kebab-case`);
+  if (!layerIds.has(c.layer)) err(`${c.id}: unknown layer ${c.layer}`);
+  if (!registry.kinds[c.kind]) err(`${c.id}: unknown kind ${c.kind}`);
+  if (!c.status) err(`${c.id}: missing status`);
+  else if (!registry.statuses[c.status]) err(`${c.id}: unknown status ${c.status}`);
+  if (!Array.isArray(c.deps)) err(`${c.id}: deps must be a list`);
+  if (!Array.isArray(c.sources) || c.sources.length === 0) err(`${c.id}: sources must be a non-empty list`);
+  for (const d of c.deps || []) {
+    if (d === c.id) err(`${c.id}: depends on itself`);
+    if (!byId.has(d)) err(`${c.id}: unknown dep ${d}`);
+    else if (layerOrder.get(byId.get(d).layer) > layerOrder.get(c.layer)) warn(`${c.id}: depends on a concept of a later layer, ${d}`);
   }
-}
-
-// ---- the graph data, for the code anchors ----
-const treePath = join(root, "public", "graph", "tree.json");
-const tree = existsSync(treePath) ? JSON.parse(readFileSync(treePath, "utf8")) : null;
-const rootFiles = (() => {
-  const chunk = tree?.nodes?.[""]?.chunk;
-  const path = chunk && join(root, "public", "graph", "files", `${chunk}.json`);
-  return path && existsSync(path) ? new Set((JSON.parse(readFileSync(path, "utf8"))[""] ?? []).map((row) => row[0])) : null;
-})();
-
-// ---- conventions of the body chapters ----
-const PERSONAL_NAMES = ["Alpöge", "Alpoge", "Levent", "Sutherland", "Andrew", "Claude", "Anthropic", "OpenAI", "Deicyde", "CocoSgt", "homeowmorphism", "Dario"];
-const URL_PATTERN = /https?:\/\/|www\./i;
-const HASH_PATTERN = /\b(?=[0-9a-f]*[a-f])(?=[0-9a-f]*[0-9])[0-9a-f]{7,}\b/;
-const PROVED_PATTERNS = [/黎曼猜想(已|已经)(被)?证/, /(已|已经)证明了?黎曼猜想/, /\b(Riemann Hypothesis|RH|GRH)\b (is|has been|was) (now )?proved\b/i];
-
-const stripCode = (text) => text.replace(/(^|\n)(`{3,}|~{3,})[^\n]*\n[\s\S]*?\n\2[ \t]*(?=\n|$)/g, "\n").replace(/`[^`\n]*`/g, "");
-
-const summary = {};
-for (const chapter of chapters) {
-  const rendered = {};
-  for (const lang of LANGS) {
-    const path = join(contentDir, lang, chapter.file);
-    const where = `content/${lang}/${chapter.file}`;
-    if (!existsSync(path)) { fail(`${where}: missing (chapter ${chapter.id})`); continue; }
-    const source = readFileSync(path, "utf8");
-    if (!/^# \S/.test(source)) fail(`${where}: must start with a title line "# …"`);
-    if (!pageTitle(source)) fail(`${where}: empty title`);
-
-    const page = renderPage(source, { lang, status, resolveChapter: (id) => (ids.has(id) ? `#/${id}` : null) });
-    for (const error of page.errors) fail(`${where}: formula error: ${error}`);
-    for (const name of page.unknown) fail(`${where}: "{{${name}}}" is not a status label of the fixed set (${LABEL_KEYS.join(", ")}), a status.json key, or one of ${SPECIALS.join(", ")}`);
-    for (const id of page.links) if (!ids.has(id)) fail(`${where}: link to unknown chapter "#ch:${id}"`);
-    const tokens = [...source.matchAll(/\{\{([^{}\s]+)\}\}/g)].map((match) => match[1]);
-    if (tokens.includes("certified")) fail(`${where}: write {{status:<key>}} for a certified result; the label comes from status.json`);
-    if (tokens.includes("graph") !== Boolean(chapter.graph)) fail(`${where}: {{graph}} belongs exactly in the chapter marked "graph" in the manifest`);
-
-    const planned = lang === "zh" ? "## 计划中的小节" : "## Planned sections";
-    if (chapter.skeleton && !source.includes(planned)) fail(`${where}: a skeleton chapter needs the section "${planned}"`);
-    if (!chapter.skeleton && source.includes(planned)) fail(`${where}: has "${planned}" but is not marked skeleton in the manifest`);
-
-    const body = stripCode(source);
-    if (!chapter.sources) {
-      if (URL_PATTERN.test(body)) fail(`${where}: URLs belong in the sources appendix only`);
-      const hash = HASH_PATTERN.exec(body);
-      if (hash) fail(`${where}: hash-like string "${hash[0]}" belongs in the sources appendix only`);
-      for (const name of PERSONAL_NAMES) if (body.includes(name)) fail(`${where}: the name "${name}" belongs in the sources appendix only`);
-    }
-    for (const pattern of PROVED_PATTERNS) if (pattern.test(body)) fail(`${where}: never state that the Riemann Hypothesis is proved (${pattern})`);
-
-    rendered[lang] = {
-      labels: page.labels.join(" "),
-      headings: page.headings.length,
-      code: (source.match(/^```/gm) ?? []).length,
-      links: page.links.join(" "),
-      specials: tokens.filter((token) => SPECIALS.includes(token)).join(" "),
-    };
-  }
-  if (rendered.zh && rendered.en) {
-    for (const key of Object.keys(rendered.zh)) {
-      if (rendered.zh[key] !== rendered.en[key]) fail(`chapter ${chapter.id} (${chapter.file}): zh and en differ in ${key}: "${rendered.zh[key]}" vs "${rendered.en[key]}"`);
-    }
-  }
-  summary[chapter.id] = rendered.zh?.labels.split(" ").filter(Boolean).length ?? 0;
-
-  for (const anchor of chapter.anchors) {
-    if (!tree) continue;
-    const path = anchor.replace(/\/$/, "");
-    if (path.endsWith(".lean") && !path.includes("/")) {
-      if (rootFiles && !rootFiles.has(path)) fail(`manifest: ${chapter.id}: anchor "${anchor}" is not a file of the source root`);
-    } else if (!(path in tree.nodes)) {
-      fail(`manifest: ${chapter.id}: anchor "${anchor}" is not a directory of public/graph/tree.json`);
-    }
+  for (const key of ["plan", "plan_en", "summary_en"]) if (c[key] !== undefined && typeof c[key] !== "string") err(`${c.id}: ${key} must be a string`);
+  if (c.code !== undefined && !Array.isArray(c.code)) err(`${c.id}: code must be a list`);
+  for (const p of c.code ?? []) if (tree && !codePathExists(p)) err(`${c.id}: code path ${p} is not in the original source (public/graph/)`);
+  if (c.lit !== undefined && !/^L\d+$/.test(String(c.lit))) err(`${c.id}: lit must look like L15`);
+  if (c.verdict !== undefined && !VERDICTS.includes(c.verdict)) err(`${c.id}: verdict must be one of ${VERDICTS.join(", ")}`);
+  for (const problem of sourceRuleProblems(`${c.id} (summary)`, `${c.summary ?? ""}\n${c.plan ?? ""}`)) {
+    if (!/addresses|hash-like|name/.test(problem)) err(problem);
   }
 }
-if (!tree) console.warn("check-content: public/graph/tree.json not found; code anchors not checked");
+for (const t of registry.targets || []) if (!byId.has(t.id)) err(`target ${t.id} is not a concept`);
 
-if (errors.length) {
-  console.error(`check-content: ${errors.length} problem(s):`);
-  for (const error of errors) console.error(`  ${error}`);
-  process.exit(1);
+const state = new Map();
+function visit(id, stack) {
+  state.set(id, 1);
+  for (const d of byId.get(id)?.deps || []) {
+    if (!byId.has(d)) continue;
+    if (state.get(d) === 1) err(`dependency cycle: ${[...stack, id, d].join(" -> ")}`);
+    else if (!state.get(d)) visit(d, [...stack, id]);
+  }
+  state.set(id, 2);
 }
-const labelled = Object.values(summary).reduce((a, b) => a + b, 0);
-console.log(`check-content: ${chapters.length} chapters × ${LANGS.length} languages, ${labelled} status labels per language, all in the fixed set; zh and en agree`);
+for (const c of concepts) if (!state.get(c.id)) visit(c.id, []);
+
+// ---------------------------------------------------------------- written pages
+const FIRST_HEADINGS = ["定义", "陈述", "内容"];
+const REQUIRED_HEADINGS = ["直观理解", "在本问题中的作用", "出处"];
+const ORDER = ["直观理解", "例子", "证据与范围", "在本问题中的作用", "常见误区", "出处"];
+const mathPattern = /\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)/g;
+const wikiPattern = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
+
+let present = 0;
+for (const c of concepts) {
+  if (only && !only.has(c.id)) continue;
+  const file = path.join(conceptDir, `${c.id}.md`);
+  if (!fs.existsSync(file)) continue;
+  present += 1;
+  const body = fs.readFileSync(file, "utf8");
+  if (/^---\s*$/m.test(body.split("\n")[0])) err(`${c.id}: body must not have front matter`);
+  if (/^# /m.test(body)) err(`${c.id}: body must not contain H1 headings`);
+  const headings = [...body.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim());
+  if (!FIRST_HEADINGS.includes(headings[0])) err(`${c.id}: first H2 must be one of ${FIRST_HEADINGS.join("/")} (got ${headings[0] ?? "none"})`);
+  for (const h of REQUIRED_HEADINGS) if (!headings.includes(h)) err(`${c.id}: missing "## ${h}"`);
+  if (!headings.includes("例子") && !headings.includes("证据与范围")) err(`${c.id}: missing "## 例子" (or "## 证据与范围" for a result or method)`);
+  const positions = ORDER.map(h => headings.indexOf(h)).filter(i => i >= 0);
+  if (positions.some((p, i) => i && p < positions[i - 1])) err(`${c.id}: sections out of order (${ORDER.join(" → ")})`);
+  if (headings.at(-1) !== "出处") err(`${c.id}: "## 出处" must be the last section`);
+  if (headings.includes("Lean 里怎么表达")) err(`${c.id}: "Lean 里怎么表达" comes from content/lean-concepts.yaml, not from the page`);
+  const textOnly = body.replace(mathPattern, "");
+  if (/(^|[^\\])\$/.test(stripCode(textOnly))) err(`${c.id}: use \\( \\) and \\[ \\] for math, not $`);
+  if (/\\\(|\\\)|\\\[|\\\]/.test(stripCode(textOnly))) err(`${c.id}: unbalanced math delimiters`);
+  for (const m of body.matchAll(mathPattern)) {
+    const tex = (m[1] ?? m[2]).trim();
+    try { katex.renderToString(tex, { displayMode: m[1] !== undefined, throwOnError: true, strict: "ignore" }); }
+    catch (e) { err(`${c.id}: KaTeX error in "${tex.slice(0, 80)}": ${e.message.split("\n")[0]}`); }
+  }
+  for (const m of body.matchAll(wikiPattern)) if (!byId.has(m[1].trim())) err(`${c.id}: link to unknown concept [[${m[1].trim()}]]`);
+  // Status marks: every mark names a status; a page that states something about the development marks its claims.
+  const marks = statusMarks(body);
+  for (const mark of marks) if (!registry.statuses[mark]) err(`${c.id}: {{status:${mark}}} is not a status`);
+  if (CLAIM_KINDS.has(c.kind) && !["classical", "mathlib"].includes(c.status) && !marks.length) err(`${c.id}: a ${c.kind} about the development must mark its claims with {{status:…}}`);
+  for (const problem of sourceRuleProblems(c.id, body)) err(problem);
+  const chars = body.replace(mathPattern, "M").replace(/\s+/g, "").length;
+  if (chars < 200) warn(`${c.id}: body is very short (${chars} chars)`);
+}
+for (const f of fs.existsSync(conceptDir) ? fs.readdirSync(conceptDir) : []) {
+  if (f.endsWith(".md") && !byId.has(f.slice(0, -3))) err(`orphan body file concepts/${f}`);
+}
+
+// ---------------------------------------------------------------- papers
+const papersData = yaml.load(fs.readFileSync(path.join(contentDir, "papers.yaml"), "utf8"));
+const papers = papersData.papers;
+const paperIndex = JSON.parse(fs.readFileSync(path.join(contentDir, "paper-index.json"), "utf8"));
+const paperIds = new Set();
+const GROUPS = ["claim", "verification", "discussion", "news", "guides", "classical", "other"];
+const TYPES = ["announcement", "archive", "paper", "repository", "record", "tool", "zulip-thread", "zulip-message", "blog", "news", "forum", "social", "page", "software", "book", "article"];
+const englishPapers = yaml.load(fs.readFileSync(path.join(contentDir, "en", "papers.yaml"), "utf8")) ?? {};
+for (const p of papers) {
+  if (paperIds.has(p.id)) err(`papers.yaml: duplicate id ${p.id}`);
+  paperIds.add(p.id);
+  for (const f of ["id", "title", "authors", "venue"]) if (!p[f] || typeof p[f] !== "string") err(`papers.yaml: ${p.id} missing field ${f}`);
+  if (!Array.isArray(p.cite) || !p.cite.length) err(`papers.yaml: ${p.id} needs at least one cite prefix`);
+  if (!GROUPS.includes(p.group)) err(`papers.yaml: ${p.id} needs a group (${GROUPS.join(", ")})`);
+  if (p.url && !/^https:\/\//.test(p.url)) err(`papers.yaml: ${p.id} url must be https`);
+  if (!TYPES.includes(p.type)) err(`papers.yaml: ${p.id} needs a type (${TYPES.join(", ")})`);
+  if (!p.date) err(`papers.yaml: ${p.id} needs a date`);
+  if (p.group !== "classical" && !p.note) err(`papers.yaml: ${p.id} needs a one-line note`);
+  if (p.group !== "classical" && !englishPapers.notes?.[p.id]) err(`en/papers.yaml: ${p.id} has no English note`);
+  if (p.guide && !p.covers) err(`papers.yaml: ${p.id} is a guide and must say what it covers (covers)`);
+  if (p.covers && !englishPapers.covers?.[p.id]) err(`en/papers.yaml: ${p.id} has no English text for covers`);
+  for (const [key, english] of [["title", englishPapers.titles], ["venue", englishPapers.venues], ["date", englishPapers.dates]]) {
+    if (/[一-鿿]/.test(String(p[key] ?? "")) && !english?.[p.id]) err(`en/papers.yaml: ${p.id} has a Chinese ${key} and no English one`);
+  }
+  for (const quote of String(p.note ?? "").matchAll(/[“"]([^”"]+)[”"]/g)) if (quote[1].split(/\s+/).length > 15) err(`papers.yaml: ${p.id}: quotes stay under 15 words`);
+  if (p.file) {
+    if (!fs.existsSync(path.join(root, "public", "papers", p.file))) warn(`papers.yaml: ${p.id} file public/papers/${p.file} not present`);
+    if (!paperIndex[p.id]) warn(`papers.yaml: ${p.id} has no page index`);
+  }
+}
+if ("provisional_guide" in papersData) err("papers.yaml: provisional_guide is no longer used; set mainline");
+if (papersData.mainline != null && !paperIds.has(papersData.mainline)) err(`papers.yaml: mainline ${papersData.mainline} is not a paper`);
+if (papersData.mainline != null && papers.find(p => p.id === papersData.mainline)?.guide) err("papers.yaml: the main-line paper cannot be a guide");
+for (const [id, entry] of Object.entries(paperIndex)) {
+  if (!paperIds.has(id)) err(`paper-index.json: ${id} is not a paper`);
+  for (const [key, ids] of Object.entries(entry.concepts ?? {})) for (const concept of ids) if (!byId.has(concept)) err(`paper-index.json: ${id} ${key}: unknown concept ${concept}`);
+  for (const [key, paths] of Object.entries(entry.code ?? {})) for (const p of paths) if (tree && !codePathExists(p)) err(`paper-index.json: ${id} ${key}: code path ${p} is not in the original source`);
+}
+
+// ---------------------------------------------------------------- the book
+// Every concept is a section exactly once, every guide opens at most one chapter, titles and the
+// short introductions of chapters exist in both languages and their formulas render, and the
+// introduction page exists in both languages.
+const GUIDES = new Set(fs.readdirSync(path.join(contentDir, "overview")).filter(n => n.endsWith(".md")).map(n => n.slice(0, -3)));
+const book = yaml.load(fs.readFileSync(path.join(contentDir, "book.yaml"), "utf8"));
+const partIds = (book.parts ?? []).map(part => part.id);
+if (partIds.join(",") !== PART_IDS.join(",")) err(`book.yaml: the parts must be, in this order: ${PART_IDS.join(", ")} (got ${partIds.join(", ")})`);
+const bookChapters = [...(book.parts ?? []).flatMap((part) => {
+  if (!part.title?.zh || !part.title?.en) err(`book.yaml: part ${part.id} needs a title in both languages`);
+  return part.chapters ?? [];
+}), ...(book.appendices ?? [])];
+const placed = new Map(), guides = new Map(), chapterIds = new Set();
+const renderable = (where, text) => {
+  for (const m of String(text ?? "").matchAll(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g)) {
+    try { katex.renderToString(m[1] ?? m[2], { throwOnError: true, strict: "ignore" }); }
+    catch { err(`${where}: formula does not render: ${(m[1] ?? m[2]).trim().slice(0, 60)}`); }
+  }
+  for (const [, id] of String(text ?? "").matchAll(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g)) if (!byId.has(id.trim())) err(`${where}: [[${id}]] is not a concept`);
+  for (const [, id] of String(text ?? "").matchAll(/\(#\/book\/([a-z0-9-]+)\)/g)) if (!bookChapters.some((chapter) => chapter.id === id) && !PART_IDS.includes(id)) err(`${where}: link to unknown chapter or part ${id}`);
+  for (const mark of statusMarks(text)) if (!registry.statuses[mark]) err(`${where}: {{status:${mark}}} is not a status`);
+  for (const pattern of PROVED_PATTERNS) if (pattern.test(String(text ?? ""))) err(`${where}: never state that the Riemann Hypothesis is proved (${pattern})`);
+};
+for (const chapter of bookChapters) {
+  const where = `book.yaml: chapter ${chapter.id}`;
+  if (chapterIds.has(chapter.id)) err(`${where}: duplicate chapter id`);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(chapter.id)) err(`${where}: id must be kebab-case`);
+  if (PART_IDS.includes(chapter.id)) err(`${where}: a chapter id cannot be a part id`);
+  chapterIds.add(chapter.id);
+  if (!chapter.title?.zh || !chapter.title?.en) err(`${where} needs a title in both languages`);
+  if (chapter.guide) {
+    if (!GUIDES.has(chapter.guide)) err(`${where}: unknown guide ${chapter.guide} (no content/overview/${chapter.guide}.md)`);
+    if (guides.has(chapter.guide)) err(`${where}: guide ${chapter.guide} also opens chapter ${guides.get(chapter.guide)}`);
+    guides.set(chapter.guide, chapter.id);
+  } else if (!chapter.intro?.zh || !chapter.intro?.en) err(`${where} has no guide, so it needs an introduction in both languages`);
+  for (const language of ["zh", "en"]) renderable(`${where} intro (${language})`, chapter.intro?.[language]);
+  for (const id of chapter.sections ?? []) {
+    if (!byId.has(id)) err(`${where}: ${id} is not a concept`);
+    else if (placed.has(id)) err(`${where}: ${id} is already a section of chapter ${placed.get(id)}`);
+    placed.set(id, chapter.id);
+  }
+}
+for (const concept of concepts) if (!placed.has(concept.id)) err(`book.yaml: concept ${concept.id} is not a section of the book`);
+for (const file of ["book/intro.md", "en/book/intro.md"]) {
+  const target = path.join(contentDir, file);
+  if (!fs.existsSync(target)) err(`content/${file} is missing`);
+  else {
+    const source = fs.readFileSync(target, "utf8");
+    renderable(`content/${file}`, source);
+    for (const problem of sourceRuleProblems(`content/${file}`, source)) err(problem);
+  }
+}
+
+// ---------------------------------------------------------------- the home page
+const home = yaml.load(fs.readFileSync(path.join(contentDir, "home.yaml"), "utf8")) ?? {};
+const bilingual = (where, value) => {
+  for (const language of ["zh", "en"]) {
+    if (typeof value?.[language] !== "string" || !value[language].trim()) { err(`home.yaml: ${where} needs a ${language} text`); continue; }
+    renderable(`home.yaml ${where} (${language})`, value[language]);
+    for (const problem of sourceRuleProblems(`home.yaml ${where} (${language})`, value[language])) err(problem);
+  }
+  if (/[一-鿿]/.test(String(value?.en ?? "").replace(/\\\([\s\S]*?\\\)/g, ""))) err(`home.yaml: ${where}: Chinese in the English text`);
+};
+bilingual("claim", home.claim);
+bilingual("pending", home.pending);
+for (const key of ["mainline_intro", "companions", "others"]) if (home[key] !== undefined) bilingual(key, home[key]);
+if (papersData.mainline != null && !home.mainline_intro) err("home.yaml: a main line is set, so mainline_intro is needed");
+for (const [index, step] of (home.mainline ?? []).entries()) {
+  if (!PART_IDS.includes(step.part)) err(`home.yaml: mainline[${index}]: unknown part ${step.part}`);
+  if (!registry.statuses[step.status]) err(`home.yaml: mainline[${index}]: unknown status ${step.status}`);
+  bilingual(`mainline[${index}]`, step);
+}
+for (const id of PART_IDS) if (!home.parts?.[id]) err(`home.yaml: parts.${id} is missing`); else bilingual(`parts.${id}`, home.parts[id]);
+for (const id of Object.keys(home.parts ?? {})) if (!PART_IDS.includes(id)) err(`home.yaml: parts.${id} is not a part`);
+
+for (const w of warnings) console.log(`warn: ${w}`);
+for (const e of errors) console.log(`error: ${e}`);
+const scope = only ? `${only.size} selected` : `${concepts.length}`;
+const missing = concepts.length - present;
+console.log(`checked ${scope} concepts: ${present} written pages (full checks), ${missing} outline pages (no page yet, allowed); ${papers.length} papers, ${bookChapters.length} chapters; ${errors.length} errors, ${warnings.length} warnings`);
+process.exit(errors.length ? 1 : 0);

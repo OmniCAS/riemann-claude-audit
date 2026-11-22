@@ -1,0 +1,73 @@
+# English notes of content/lean-concepts.yaml (one for every entry with a note).
+concepts:
+  riemann-zeta-function:
+    note: |-
+      Mathlib's ζ is the total function `riemannZeta : ℂ → ℂ`, defined as the even Hurwitz zeta function at the parameter \(0\); the latter is constructed from Mellin transforms of Jacobi theta functions, so this is Riemann's theta-function continuation. It equals the series \(\sum n^{-s}\) only on \(\operatorname{Re}s>1\) (`zeta_eq_tsum_one_div_nat_cpow`); at \(s=1\) it takes the conventional value \((\gamma-\log4\pi)/2\) (`riemannZeta_one`), while `riemannZeta_residue_one` says that \((s-1)\zeta(s)\to1\). The asymmetric functional equation `riemannZeta_one_sub` requires \(s\notin\{0,-1,-2,\dots\}\) and \(s\neq1\); `riemannZeta_zero` and `riemannZeta_neg_two_mul_nat_add_one` give \(\zeta(0)=-\tfrac12\) and the trivial zeros.
+
+      This site's `rh_of_right` derives RH from exactly these facts: if \(\zeta(s)=0\) with \(\operatorname{Re}s<\tfrac12\), apply `riemannZeta_one_sub` at \(1-s\); the zeros of the cosine factor fall on the trivial zeros or on \(s=0\), and both are excluded ([item](#/item/endgame-lemmas)). The development's own smoothed Chebyshev function is written directly with Mathlib's \(\Lambda\) and \(\gamma\) (archive `src/Formalism/StatementOC.lean`, read by us, not run):
+
+      ```lean
+      def Sz (x : ℝ) : ℝ := ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n * (x / n - 1)
+      def Gz (x : ℝ) : ℝ := Sz x - x * Real.log x + (1 + Real.eulerMascheroniConstant) * x
+      ```
+
+  dirichlet-character:
+    note: |-
+      A Dirichlet character mod \(n\) is, in Mathlib, a multiplicative character of \(\mathbb Z/n\mathbb Z\) with values in \(R\), `MulChar (ZMod n) R`, equal to \(0\) on non-units; the final statements take \(R=\mathbb C\). Primitive means “the conductor equals the modulus”. The trivial character is written `1`.
+
+  dirichlet-l-function:
+    note: |-
+      `LFunction χ s` is defined for every \(N\ge1\) (`[NeZero N]`) and every character modulo \(N\), primitive or not; it is a linear combination of Hurwitz zeta functions and agrees with the series `LSeries` on \(\operatorname{Re}s>1\) (`LFunction_eq_LSeries`), while `LSeries` itself is \(0\) on \(\operatorname{Re}s\le1\). Modulo 1 it is `riemannZeta` (`LFunction_modOne_eq`). `LFunction_changeLevel` is the Euler-factor relation between primitive and imprimitive L-functions; the product runs over all prime factors of \(N\), and the factors at primes dividing \(M\) equal 1. The functional equation `IsPrimitive.completedLFunction_one_sub` is stated for primitive characters only; the completed L-function uses `gammaFactor` and contains no \(N^{s/2}\), hence the factor \(N^{s-1/2}\) and the root number `rootNumber χ` on the right.
+
+      This site's endgame uses exactly these: `factor_ne_zero` says that Euler factors do not vanish on \(\operatorname{Re}s>0\), `prim_zero` uses `LFunction_changeLevel` to move a zero in the strip to the inducing primitive character, `prim_reflect` reflects it with the functional equation, and `endgame_zeros_on_line_all` derives the critical line for all characters from half-plane non-vanishing ([item](#/item/endgame-all)). They are adapted from the archive's `Claim.factor_ne_zero`, `Claim.prim_zero`, `Claim.prim_reflect`, `Claim.strip` (`src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`).
+
+  mathlib-riemann-hypothesis:
+    note: |-
+      In mathematics: if \(\zeta(s)=0\), \(s\) is not \(-2,-4,\dots\), and \(s\neq1\), then \(\operatorname{Re}s=\tfrac12\). The excluded points are exactly the trivial zeros given by `riemannZeta_neg_two_mul_nat_add_one`; because of `riemannZeta_one_ne_zero`, the condition \(s\neq1\) excludes no zero.
+
+      The type of the archive's first final theorem `riemannHypothesis` is this constant; the type `RiemannZetaZerosOnLine` of the second, `riemannZeta_eq_zero_re`, is the same proposition written out. Both are third-party checked in the archive and not reproduced here ([item](#/item/final-rh)). This site's certified `endgame_riemannHypothesis` derives it under the explicit hypothesis of half-plane non-vanishing, and `endgame_zeta_zeros_on_line` is proved simply by `endgame_riemannHypothesis h`, so the two propositions are definitionally equal ([item](#/item/endgame-rh), [item](#/item/endgame-zeta)). The development itself also proves `Claim.zeta_iff : Zeta ↔ RiemannHypothesis` by `Iff.rfl` (archive `src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`).
+
+  windowed-landau-criterion:
+    note: |-
+      This criterion is not in this site's `lean/`: it exists only in the archive, which we have read but not checked with the comparator; the archive's proof is covered by the third-party kernel replay of all modules. The smoothed Chebyshev functions are written with Mathlib's \(\Lambda\) (`ArithmeticFunction.vonMangoldt`) and \(\gamma\) (`Real.eulerMascheroniConstant`). Windows and the criterion read verbatim, in the archive's `src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Window.lean`:
+
+      ```lean
+      def HasWindows (S : Set ℝ) (la : ℝ) : Prop :=
+        ∀ y : ℝ, ∃ Y : ℝ, y ≤ Y ∧ ∀ x : ℝ, Y ≤ x → x ≤ Y ^ la → x ∈ S
+
+      def FormBAt (la : ℝ) : Prop :=
+        ∀ θ : ℝ, 0 < θ → θ < 1 → HasWindows {x | Λ.Gm x ≤ x ^ θ} la → Λ.ZeroFreeAbove θ
+      ```
+
+      Here `Λ` is a level (`Formalism.HC.Level`), `Λ.Gm` is \(G_\Lambda\), and `Λ.ZeroFreeAbove θ` says that `DirichletCharacter.LFunction` of every character of \(K\) does not vanish on \(\operatorname{Re}s>\theta\). The theorem is `UpperTheory.Comparison₂.formB : ∀ Λ : Level, Λ.FormB`; its proof reduces through `Deduction.zeroFree_of_rpow_window` and `Deduction.lemmaL` to `Deduction.poleData` and `Deduction.landau_window`. The oscillation form `Level.LandauWinAt` is only defined, never used.
+
+  balance-identity:
+    note: |-
+      This identity is not in this site's `lean/`: it exists only in the archive, which we have read but not checked with the comparator. All the Fourier analysis the proof needs is the two orthogonality relations for additive characters of a finite abelian group in Mathlib: the sum of one character (`AddChar.sum_eq_ite`) and the sum over all characters (`AddChar.sum_apply_eq_ite`). The group \(\mathfrak G=(\mathbb Z/2)^2\times H\) is written `E0 × H` in the archive, with `E0 := ZMod 2 × ZMod 2`, and \(\Phi\) is `InPhi g := g.1.1 = 0`. The statement in the archive's `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean` reads verbatim:
+
+      ```lean
+      theorem ch_balance {H : Type} [AddCommGroup H] [Fintype H] [DecidableEq H] (D : ArithData H) (S : Finset ℕ) (hD : HostFactsS D S)
+          (ell : AddChar (E0 × H) ℂ → ℂ) (a : ℝ) (t : H) (w : E0 × H → ℝ) (ha : 0 < a) (hw : ∀ ρ, InPhi ρ → 0 < w ρ)
+          (N : ℕ) (hN : ∀ ρ, InPhi ρ → a / w ρ ≤ N) : (ASK D N a t w : ℂ) - MAIN ell a w = De D ell a t w := by
+      ```
+
+      `ell` is an arbitrary function, so the identity involves no values of L-functions. The definitions of `ASK`, `MAIN`, `De`, `GPsi` and `primVal` are in `src/Formalism/SizeWindowBrackets/FirstPrimeNeSecondPrime.lean`, which also has the same proposition as the `Prop` `AskMainBalance`; the conjugation in `De` is written `starRingEnd ℂ (ψ g)`.
+
+  iterated-theta-lifts:
+    note: |-
+      Mathlib has no theta lifts, and neither has this site's `lean/`. In the archive the “column chain” is a structure (`src/Formalism/LocalRingCardinality/DataKernels.lean`, read by us, not run) whose kernel `unf` is an arbitrary linear map:
+
+      ```lean
+      unf : ∀ i, cls i → cls (i + 1) → ((Y i → ℂ) →ₗ[ℂ] (Y (i + 1) → ℂ))
+      ```
+
+      The one-step operator and the column come from two definitions in `src/Formalism/ThetaLiftIndependence/Statement.lean`: the kernel sum weighted by \(1/|\mathrm{stab}|\) and its \(m\)-fold composite:
+
+      ```lean
+      def kerOpM {R ι κ M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
+          [AddCommMonoid N] [Module R N] [Fintype ι]
+          (w : ι → R) (K : ι → κ → (M →ₗ[R] N)) (f : ι → M) : κ → N :=
+        fun j => ∑ i, w i • K i j (f i)
+      ```
+
+      `ColumnChain.K` takes `w = C.wt i` (that is \(1/|\mathrm{stab}_i(c)|\)) and `K = C.Kmap i`, and `ColumnChain.col` is `chainOpM C.wt C.Kmap R.m`. The chain length is fixed by `Real.sqrt (s.x * s.delta1) ≤ (R.m : ℝ) ∧ (R.m : ℝ) ≤ 2 * Real.sqrt (s.x * s.delta1)` in `RankVal` (`src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean`). The archive itself constructs an instance `chainEx` with `unf := fun _ _ _ => 0` (`src/Formalism/LocalRingCardinality/RankBoundMonotoneInDimension.lean`), so the type does not require the kernel to be a theta kernel.

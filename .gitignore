@@ -1,3 +1,7 @@
 node_modules/
 dist/
 .DS_Store
+# Paper PDFs are not kept in Git (npm run papers copies a licensed one in, see README), except
+# the main-line paper, whose CC BY 4.0 licence allows the site to host it.
+public/papers/*.pdf
+!public/papers/adriazola-reconstruction.pdf

@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>黎曼猜想 Lean 开发审查</title>
+    <title>黎曼猜想的一份 Lean 开发 · 概念、证明结构与核验</title>
     <script>
-      // Assets are relative; a path without the trailing slash would resolve them one level up.
+      // Assets are relative and the /web router does not add the trailing slash itself.
       if (!location.pathname.endsWith("/") && !/\.[a-z0-9]+$/i.test(location.pathname)) {
         location.replace(location.pathname + "/" + location.search + location.hash);
       }
@@ -26,15 +26,19 @@
         </svg>
         <span class="brand-text">
           <strong>黎曼猜想的一份 Lean 开发</strong>
-          <small>陈述 · 结构 · 核验</small>
+          <small>概念 · 证明结构 · 核验</small>
         </span>
       </a>
+      <nav class="nav" id="tabs" aria-label="主导航"></nav>
       <div class="tools">
-        <button id="lang" class="icon-button" type="button" title="Switch to English">EN</button>
+        <input id="search" type="search" placeholder="搜索概念、条目、正文…" autocomplete="off" />
+        <button id="lang" class="icon-button lang-button" type="button" title="English" lang="en">EN</button>
+        <button id="comments-jump" class="icon-button" type="button" title="留言 / Comments" hidden>留言</button>
         <button id="theme" class="icon-button" type="button" title="切换明暗主题">◐</button>
       </div>
     </header>
     <main id="app" class="app"></main>
+    <aside id="site-comments" hidden aria-label="留言 / Comments"></aside>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>

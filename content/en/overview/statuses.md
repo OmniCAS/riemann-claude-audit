@@ -1,0 +1,68 @@
+Every substantive claim on this site carries a status label that says how far it is checked. The labels take only the eight values below; concept pages, the table of contents, the lists, the results table and the dependency graph use the same colours. This page also explains how sources are cited, how the original code differs from the community version, and how pages that are not yet written are shown.
+
+## The eight statuses
+
+| Label | Meaning |
+|---|---|
+| {{status:certified}} | Checked by a comparator run of our own: the Lean kernel accepts the proof, the statements match a challenge file that imports only Mathlib, and the only axioms are `propext`, `Classical.choice`, `Quot.sound`. Used only for our own runs. |
+| {{status:third-party}} | Machine checks reported by others (build, kernel replay, independent checkers, statement comparison), not reproduced here. |
+| {{status:code-review}} | Our static reading of the source code, without compiling or running it. |
+| {{status:paper}} | Text reconstruction: one or more natural-language reconstructions give the argument for this step. The page's “Sources” section names which reconstruction supports it (the main-line paper, the zeta-case guide, the code-map guide, the long exposition, the attribution note, the architecture guide, …), and the accounts are cross-compared with the code where possible; not checked by a machine or by us. |
+| {{status:unverified}} | Not traced: no reconstruction traces this step to the code, or the accounts disagree and the code has not settled it. Also used for checks not yet completed and for open questions. |
+| {{status:classical}} | A classical result of the standard literature, independent of this development; the source is in the page's “Sources” section. |
+| {{status:mathlib}} | A definition or theorem formalised in Mathlib, the part that the five final statements use directly. |
+| {{status:definition}} | A definition of the development: it is neither true nor false; the only question is whether it is faithful to the classical object its name refers to. |
+
+“Certified” is used only for comparator runs of our own. Checks reported by others, even kernel replays, are labelled “Third-party checked” only.
+
+**Machine checking and mathematical tracing are reported separately.** The whole-build check and kernel replay reported by third parties cover every declaration of the development, so every intermediate deep statement is third-party checked in the sense of the Lean kernel {{status:third-party}}. Even so, a deep statement that no reconstruction has traced to the code is labelled “Not traced” {{status:unverified}}: the label is about whether the mathematics of that step has been understood, traced and checked by people, while the machine check of the whole development is reported separately, in [third-party checks](#/third-party) and [the state of the checks](#/verification-status).
+
+## Order of strength
+
+The five labels about this development are ordered by the strength of the evidence:
+
+Certified ＞ Third-party checked ＞ Code review ＞ Text reconstruction ＞ Not traced.
+
+A conclusion gets the weakest label among the steps it depends on. The endgame, for instance, is certified, but the final statements as a whole are third-party checked only, because the endgame takes the deep statement as its hypothesis.
+
+## How claims are marked
+
+Every substantive claim of a page about this development ends with a status label; the metadata header of a page has one more label for the status of its main content. Classical results and Mathlib's definitions are labelled once, in the header. The text never says that the Riemann Hypothesis is “proved”: the accurate word is “claimed”, together with how far each step is checked.
+
+## How sources are cited
+
+The body states the mathematics and the findings directly. Names of authors, titles of documents, URLs, hashes and “who said what” appear only in the “Sources” section at the end of each page and in the list of [papers](#/papers). The body uses generic references only: “the announcement” (4 pages), “the archive” (the source package joined from 14 parts), “the main-line paper” (a 67-page end-to-end reconstruction drafted by AI and not reviewed), “the companion guides” (other reconstructions and guides covering part of the argument: the zeta-case guide, the code-map guide, the long exposition, the attribution note, the architecture guide and others), “the MIT verification record”, “the community blog”, “the community repository”.
+
+Each reconstruction is a natural-language account read from the Lean code, and none has been reviewed. This site follows none of them alone: for every step of the argument the code and the accounts are compared side by side; where they agree the step is labelled “Text reconstruction” and its sources name the reconstructions it rests on; where they disagree and the code has not settled it, or where no account traces the step to the code, it is labelled “Not traced”. A reconstruction obtained by reading Lean text is not a kernel check. The main-line paper is the most complete single account. We keep its names and numbering, for instance the interface statements R1–R6, the internal packages PC-1…PC-7 and the classical inputs (C1)–(C8); the notation (ZF), (ZF∗), (LG), (LLC⁻), (V) is our own. There is a four-letter English word this site does not use; the statements that would carry it are called “initial forms”, written (Init).
+
+## Original code and community version
+
+- **Original code**: the published archive. It is identical, byte for byte, to the first commit of the community repository {{status:code-review}}. Everything this site says refers to the original code.
+- **Community version**: later commits of the community repository delete files the proof does not use and shorten some proofs; the text of the five final statements is unchanged {{status:code-review}}. The differences are in [the original code and the community version](#/community-version).
+
+## Code anchors
+
+Concept pages list the source paths they concern (“code anchors”). Opening one leads to that directory in [the directory-level import graph](#/code-graph), where every file links to the original code, and files that were not deleted also to the community version. The import graph is aggregated by directory; it is not a graph of dependencies between declarations.
+
+## Pages not yet written
+
+The concept registry lists all concepts, but only some have a written page. A concept without one is shown as an outline page: the metadata header, the summary, the sections planned for it (each marked “to be written”), its dependencies, sources and code anchors, with the mark “To be written”. In the table of contents such entries have a hollow dot, and every chapter shows how many of its sections are written.
+
+## Notation used throughout
+
+| Symbol | Meaning |
+|---|---|
+| (ZF) | For every primitive character ψ and \(\operatorname{Re}s>\tfrac12\), \(L(s,\psi)\neq0\) (\(s\neq1\) when \(\psi=1\)) |
+| (ZF∗) | The same conclusion for all Dirichlet characters |
+| (S1)–(S4) | The final statements: RH, half-plane non-vanishing, critical line for all characters, critical line for primitive characters |
+| \(G_\zeta\), \(G_\chi\), \(G_\Lambda\) | Smoothed Chebyshev functions and their weighted combination |
+| (A)–(D) | The four load-bearing points: the auxiliary prime pair and square-root bounds for twists, divisibility along the chain and the loss bound, the interface between lattice data and the sum over primes, the Ш window bound |
+| R1–R6 | The interface statements of Section 6 of the main-line paper, through which the geometric core enters the analytic frame |
+| PC-1…PC-7 | The seven internal packages the main-line paper lists as not yet read (see the [home page](#/)) |
+
+## Sources
+
+- The definitions of the statuses and the generic references: our audit report (2026-11-22), not published.
+- The documents behind the generic references are in the list of [papers](#/papers): the announcement, the archive, the main-line paper (J. Adriazola, *An End-to-End Reconstruction of the Alpöge–Claude Route to the Riemann Hypothesis*, CC BY 4.0, hosted here), the companion guides (the group “Reconstructions and guides”), the MIT verification record, the community blog, the community repository.
+- Numbering of the interface statements and internal packages: main-line paper §1.3, §6, §11.
+- The reconstructions behind “Text reconstruction” (generic reference → document): the main-line paper (J. Adriazola), the zeta-case guide (written by AI at the behest of M. O. Rubinstein), the code-map guide (M. Jaswal), the long exposition (B. Kramer), the attribution note (Robin Zhang), the architecture guide (B. Naskręcki); all in the group “Reconstructions and guides” of the [papers](#/papers). The four-way division of the labels (certified by us, third-party and not reproduced, text reconstruction, not traced) follows this project's requirements document.

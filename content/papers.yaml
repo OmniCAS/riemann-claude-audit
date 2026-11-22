@@ -1,0 +1,1874 @@
+
+# References of the site. One entry per source; the research ids of the source list
+# (projects/…/research/references.yaml) are kept as entry ids and in `research_id`, so concept
+# pages can cite them. Fields:
+#   id, group, type, cite (prefixes used in the `sources` of content/registry.yaml, longest match
+#   first, either language), authors, title, date, venue (publication note), url, note (one line),
+#   checked (direct = read by us; indirect = relayed; unread).
+#   group: claim (the claim itself) / verification (records and tools) / discussion (community
+#     discussion) / news (news and commentary) / guides (reconstructions and guides) / other (other
+#     attempts and texts that are not guides to this development) / classical (classical literature).
+#   guide: true marks a reading guide that is not the main-line paper; `covers` says which part of
+#     the argument it covers.
+#   license, license_url: the licence of the document as published ("none" when none is stated).
+#   file: a local copy in public/papers/ — only for documents whose licence allows it (see
+#     scripts/check-public.mjs for the allowed licences and the fields a hosted copy needs:
+#     license, license_url, url, commit or version, sha256, attribution).
+# `mainline`: the id of the main-line paper of the site. English texts are in content/en/papers.yaml.
+
+mainline: paper-adriazola-route
+
+papers:
+
+  # ---------------------------------------------------------------- claim
+  - id: alpoge-remark
+    group: "claim"
+    type: "announcement"
+    research_id: "alpoge-remark"
+    cite: ["公告", "Announcement", "remark.pdf"]
+    authors: "Levent Alpöge"
+    title: "（无标题公告）remark.pdf"
+    date: "2026-11-20 12:52 UTC"
+    venue: "2026-11-20；本站 2026-11-22 下载，etag e447a79e04d634f9391306d44d3f1561；只给链接，不收录 PDF"
+    url: "https://alpo.ge/remark.pdf"
+    license: "none"
+    bytes: 245114
+    sha256: "3fc97784b71ddd44ff8aa0a177e99622a1c61b13cfa843a0989ee4a7a0cfeb8d"
+    note: "4 页短文：声称与 Claude 合作得到 RH 的证明并推广到 Dirichlet L 函数的 GRH；只发布 Lean，没有书面证明；第 3–4 页是 20 步的发现时间线。"
+    checked: "direct"
+
+  - id: alpoge-lean-archive
+    group: "claim"
+    type: "archive"
+    research_id: "alpoge-lean-archive"
+    cite: ["归档", "Archive", "lean.tar.gz"]
+    authors: "Levent Alpöge (with Claude)"
+    title: "Lean 4 源码 lean.tar.gz（14 个分卷拼接）"
+    date: "2026-11-20"
+    venue: "分卷 https://alpo.ge/lean.tar.gz.part01 … part14；tar 内时间戳统一为 epoch 0"
+    url: "https://alpo.ge/lean.tar.gz.part01"
+    license: "none"
+    bytes: 239275554
+    sha256: "9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc"
+    note: "14 个分卷拼接，175,187 个 .lean 文件、约 1,737 万行，Lean 与 Mathlib v4.33.1；没有注释、没有许可证、没有提交号。"
+    checked: "direct"
+
+  - id: repo-mirror-original
+    group: "claim"
+    type: "repository"
+    research_id: "repo-mirror-original"
+    cite: ["冻结镜像", "Frozen mirror"]
+    authors: "Hang Lu Su (homeowmorphism)"
+    title: "homeowmorphism/riemann-hypothesis-original"
+    date: "2026-11-22"
+    venue: "2026-11-22 · 仓库"
+    url: "https://github.com/homeowmorphism/riemann-hypothesis-original"
+    note: "原样源码的冻结副本加 Challenge.lean；它的 CI 只构建与导出 challenge，并说明下载的构建文件不能代替核验。"
+    checked: "indirect"
+
+  - id: repo-mirror-cocosgt
+    group: "claim"
+    type: "repository"
+    research_id: "repo-mirror-cocosgt"
+    cite: ["CocoSgt 镜像", "CocoSgt mirror"]
+    authors: "CocoSgt"
+    title: "CocoSgt/riemann-hypothesis-lean"
+    date: "2026-11-20"
+    venue: "2026-11-20 · 仓库"
+    url: "https://github.com/CocoSgt/riemann-hypothesis-lean"
+    note: "11-20 的原样镜像，只做文本扫描；一份配套导读固定引用它的某一修订。"
+    checked: "indirect"
+
+  - id: repo-mirror-deicyde
+    group: "claim"
+    type: "repository"
+    research_id: "repo-mirror-deicyde"
+    cite: ["Deicyde 镜像", "Deicyde mirror"]
+    authors: "Jack McCarthy (Deicyde)"
+    title: "Deicyde/riemann-hypothesis"
+    date: "2026-11-20 15:06 UTC"
+    venue: "2026-11-20 15:06 UTC · 仓库"
+    url: "https://github.com/Deicyde/riemann-hypothesis"
+    note: "最早带 comparator 配置的镜像；11-21 转入 leanprover-community，原网址重定向到社区仓库。"
+    checked: "indirect"
+
+  - id: repo-mirror-omega
+    group: "claim"
+    type: "repository"
+    research_id: "repo-mirror-omega"
+    cite: ["repo-mirror-omega"]
+    authors: "the-omega-institute"
+    title: "the-omega-institute/riemann-hypothesis"
+    date: "2026-11-21"
+    venue: "2026-11-21 · 仓库"
+    url: "https://github.com/the-omega-institute/riemann-hypothesis"
+    note: "社区仓库的派生，加 ./verify 与分片 CI；引用他人的核验结果，并写明 lake comparator 仍在进行。"
+    checked: "indirect"
+
+
+  # ---------------------------------------------------------------- verification
+  - id: verify-mit-sutherland
+    group: "verification"
+    type: "record"
+    research_id: "verify-mit-sutherland"
+    cite: ["MIT 记录", "MIT record"]
+    authors: "Andrew Sutherland (MIT)"
+    title: "Verification files for the Lean proof of the Riemann Hypothesis"
+    date: "2026-11-20 起；最近更新 2026-11-22 16:20 UTC"
+    venue: "2026-11-20 起；最近更新 2026-11-22 16:20 UTC · 核验记录"
+    url: "https://math.mit.edu/~drew/grh/"
+    note: "最系统的第三方记录：编译、公理、逐模块重放、多个独立检查器与两种 --compare 通过；官方内核对完整导出与 lake comparator 全流程仍在运行。"
+    checked: "direct"
+
+  - id: verify-rubinstein
+    group: "verification"
+    type: "record"
+    research_id: "verify-rubinstein"
+    cite: ["verify-rubinstein"]
+    authors: "Michael Rubinstein (Waterloo)"
+    title: "grh-lean-verification"
+    date: "2026-11-20 20:20 – 11-21 10:06 UTC"
+    venue: "2026-11-20 20:20 – 11-21 10:06 UTC · 核验记录"
+    url: "https://mrubinst.github.io/grh-lean-verification/"
+    note: "编译、公理、replayFromImports 逐模块重放 175,187 个模块与 nanoda，全部无错误；riemannHypothesis 的依赖闭包 1,478,198 个声明。"
+    checked: "indirect"
+
+  - id: rubinstein-index
+    group: "verification"
+    type: "page"
+    research_id: "rubinstein-index"
+    cite: ["rubinstein-index"]
+    authors: "Michael Rubinstein"
+    title: "Alpöge/Claude proof of the Generalized Riemann Hypothesis"
+    date: "2026-11-21"
+    venue: "2026-11-21 · 网页"
+    url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/"
+    note: "汇总页：ζ 情形导读、自己的核验，以及其他几份核验的链接。"
+    checked: "direct"
+
+  - id: verify-arledge-receipts
+    group: "verification"
+    type: "record"
+    research_id: "verify-arledge-receipts"
+    cite: ["verify-arledge-receipts"]
+    authors: "Elliot Arledge (Infatoshi)"
+    title: "rh-verification-receipts"
+    date: "2026-11-20"
+    venue: "2026-11-20 · 核验记录"
+    url: "https://github.com/Infatoshi/rh-verification-receipts"
+    note: "一台 192 核机器从零编译、流式导出与 nanoda（0 错误）；导出哈希与 MIT 不同，原因未核实；构建未沙箱。"
+    checked: "indirect"
+
+  - id: verify-dixit-reproduction
+    group: "verification"
+    type: "record"
+    research_id: "verify-dixit-reproduction"
+    cite: ["verify-dixit-reproduction"]
+    authors: "Ishaan Dixit (ishaan2006)"
+    title: "rh-lean-reproduction"
+    date: "2026-11-21"
+    venue: "2026-11-21 · 核验记录"
+    url: "https://ishaan2006.github.io/rh-lean-reproduction/"
+    license: "MIT"
+    note: "独立构建，导出与 MIT 逐字节相同；附一份按标签区分来源的可读说明，自述不是独立证明；MIT 许可。"
+    checked: "indirect"
+
+  - id: verify-naskrecki-riemann-rev
+    group: "verification"
+    type: "record"
+    research_id: "verify-naskrecki-riemann-rev"
+    cite: ["verify-naskrecki-riemann-rev"]
+    authors: "Bartosz Naskręcki"
+    title: "riemann-rev"
+    date: "2026-11-20 起"
+    venue: "2026-11-20 起 · 核验记录"
+    url: "https://nasqret.github.io/riemann-rev/"
+    note: "核验看板与证明路线导读，自述不是证明、不是审稿报告、也不是背书。"
+    checked: "indirect"
+
+  - id: verify-riemannhypothesisclaude-log
+    group: "verification"
+    type: "record"
+    research_id: "verify-riemannhypothesisclaude-log"
+    cite: ["verify-riemannhypothesisclaude-log"]
+    authors: "anonymous explainer site"
+    title: "RH verification log"
+    date: "2026-11-21 起"
+    venue: "2026-11-21 起 · 核验记录"
+    url: "https://riemannhypothesisclaude.org/verification-log"
+    note: "带出处的时间日志，不是独立审阅；称 RH 陈述已经“认证”，联合声明不涉及 GRH；页面含赞助链接。"
+    checked: "indirect"
+
+  - id: verify-tezewski-checkers
+    group: "verification"
+    type: "zulip-message"
+    research_id: "verify-tezewski-checkers"
+    cite: ["verify-tezewski-checkers"]
+    authors: "Szymon Teżewski"
+    title: "独立检查器汇总（Zulip 消息）"
+    date: "2026-11-20 22:06 UTC"
+    venue: "2026-11-20 22:06 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642355040"
+    note: "汇总：con-leche --compare、con-leche、con-agua、Pestka、nanoclo、tenet 都接受 MIT 的导出，附版本、时间与内存。"
+    checked: "direct"
+
+  - id: verify-sbp-con-ron
+    group: "verification"
+    type: "record"
+    research_id: "verify-sbp-con-ron"
+    cite: ["verify-sbp-con-ron"]
+    authors: "sbp"
+    title: "con-ron check of the RH proof"
+    date: "2026-11-21"
+    venue: "2026-11-21 · 核验记录"
+    url: "https://gist.github.com/sbp/0d141dad6f5e60b645746fca1d81fe56"
+    note: "源码编译的 con-ron 通宵检查通过（需提高栈大小）；之后 con-agua 在 MIT 精简导出上通过。"
+    checked: "indirect"
+
+  - id: repo-community
+    group: "verification"
+    type: "repository"
+    research_id: "repo-community"
+    cite: ["社区仓库", "Community repository"]
+    authors: "Lean community (maintainers include Jack McCarthy, Kim Morrison)"
+    title: "leanprover-community/riemann-hypothesis"
+    date: "2026-11-20 起；main 1334509a（2026-11-22 16:24 UTC）"
+    venue: "第一个提交 40e56bab026552e089d7afcfeff08d2defb9c005 与归档逐字一致；本站审查用的提交 7cce738ba719a32964ca3822d0994f4c6952c7ae（2026-11-22）"
+    url: "https://github.com/leanprover-community/riemann-hypothesis"
+    note: "第一个提交是归档原样；加 Challenge.lean、comparator 配置、核验笔记、构建缓存与志愿者 CI，之后删死代码、缩短证明，11-22 升级到 Lean 4.36。"
+    checked: "direct"
+
+  - id: repo-community-notes
+    group: "verification"
+    type: "record"
+    research_id: "repo-community-notes"
+    cite: ["社区仓库 NOTES", "Community NOTES", "核验笔记", "Verification notes"]
+    authors: "community verifiers"
+    title: "verification/NOTES.md"
+    date: "2026-11-20 – 11-22"
+    venue: "2026-11-20 – 11-22 · 核验记录"
+    url: "https://github.com/leanprover-community/riemann-hypothesis/blob/main/verification/NOTES.md"
+    note: "来源与哈希、规模、静态扫描与元编程清单、陈述的人工阅读、版本与已知内核修复、工具、检查器取舍、沙箱与局限；con-leche/con-ron 一段已过时。"
+    checked: "direct"
+
+  - id: repo-community-pr66
+    group: "verification"
+    type: "repository"
+    research_id: "repo-community-pr66"
+    cite: ["repo-community-pr66"]
+    authors: "Vasily Ilin (Vilin97)"
+    title: "PR #66: Bump to Lean and Mathlib v4.36.0"
+    date: "2026-11-22 14:09 UTC（合并）"
+    venue: "2026-11-22 14:09 UTC（合并） · 仓库"
+    url: "https://github.com/leanprover-community/riemann-hypothesis/pull/66"
+    note: "升级到 Lean 与 Mathlib v4.36.0，改用模块系统，删去 15,068 个不可达文件；Challenge.lean 逐字节不变，149,395 个模块构建 0 失败。"
+    checked: "direct"
+
+  - id: repo-community-issue2
+    group: "verification"
+    type: "repository"
+    research_id: "repo-community-issue2"
+    cite: ["repo-community-issue2"]
+    authors: "joni15"
+    title: "Issue #2: Source-level import cone"
+    date: "2026-11-20 20:14 UTC"
+    venue: "2026-11-20 20:14 UTC · 仓库"
+    url: "https://github.com/leanprover-community/riemann-hypothesis/issues/2"
+    note: "全部 175,187 个模块都在 Main 的导入锥内；没有 sorry 与 axiom；列出 5 个 run_cmd、4 个自制 tactic 与 3 处未经合一的赋值。"
+    checked: "direct"
+
+  - id: repo-community-issue3
+    group: "verification"
+    type: "repository"
+    research_id: "repo-community-issue3"
+    cite: ["repo-community-issue3"]
+    authors: "keithadler"
+    title: "Issue #3: A reduced version for faster builds, plus a proof map"
+    date: "2026-11-20"
+    venue: "2026-11-20 · 仓库"
+    url: "https://github.com/leanprover-community/riemann-hypothesis/issues/3"
+    note: "声明层裁剪：先称可去掉约三分之一，构建失败后更正为安全裁剪约 9%。"
+    checked: "direct"
+
+  - id: repo-community-issue6
+    group: "verification"
+    type: "repository"
+    research_id: "repo-community-issue6"
+    cite: ["repo-community-issue6"]
+    authors: "patunz"
+    title: "Issue #6: .olean hashes depend on the build directory"
+    date: "2026-11-21"
+    venue: "2026-11-21 · 仓库"
+    url: "https://github.com/leanprover-community/riemann-hypothesis/issues/6"
+    note: ".olean 中存有构建目录的绝对路径，清单只能在相同目录复现；导出不受影响。"
+    checked: "direct"
+
+  - id: repo-community-issue34
+    group: "verification"
+    type: "repository"
+    research_id: "repo-community-issue34"
+    cite: ["repo-community-issue34"]
+    authors: "gh-dv-openclaw"
+    title: "Issue #34: PrimitiveDirichletLZerosOnLine is equivalent to formal-conjectures' GRH (machine-checked)"
+    date: "2026-11-21 12:46 UTC"
+    venue: "2026-11-21 12:46 UTC · 仓库"
+    url: "https://github.com/leanprover-community/riemann-hypothesis/issues/34"
+    note: "机器证明：开发的本原特征陈述与 formal-conjectures 中独立写成的 GRH 等价，用函数方程补上 Re s≤0 的情形；只用三条公理。"
+    checked: "direct"
+
+  - id: repo-community-pr88
+    group: "verification"
+    type: "repository"
+    research_id: "repo-community-pr88"
+    cite: ["repo-community-pr88"]
+    authors: "Jack McCarthy (Deicyde); check report by ishaan2006"
+    title: "PR #88: Add a formal-conjectures Comparator setup"
+    date: "2026-11-22 13:22 UTC"
+    venue: "2026-11-22 13:22 UTC · 仓库"
+    url: "https://github.com/leanprover-community/riemann-hypothesis/pull/88"
+    note: "以 formal-conjectures 的 RH 与 GRH 陈述为 challenge；一份报告称 con-leche --compare 两条都通过（单一报告，未跑完整 lake comparator）。"
+    checked: "direct"
+
+  - id: repo-formal-conjectures-grh
+    group: "verification"
+    type: "repository"
+    research_id: "repo-formal-conjectures-grh"
+    cite: ["repo-formal-conjectures-grh"]
+    authors: "Google DeepMind formal-conjectures"
+    title: "formal-conjectures：GRH.generalized_riemann_hypothesis"
+    date: "2025-11"
+    venue: "2025-11 · 仓库"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/d8d031d4998c78575159ccab9a7a9e95ce043883/FormalConjectures/Millennium/RiemannHypothesis.lean"
+    note: "早于本事件一年独立写成的 GRH 陈述；社区仓库拿它作独立参照。"
+    checked: "indirect"
+
+  - id: repo-robin1984
+    group: "verification"
+    type: "repository"
+    research_id: "repo-robin1984"
+    cite: ["repo-robin1984"]
+    authors: "kimihiro64"
+    title: "kimihiro64/Robin1984"
+    date: "2026（早于本事件）"
+    venue: "2026（早于本事件） · 仓库"
+    url: "https://github.com/kimihiro64/Robin1984"
+    note: "Robin 与 Lagarias 判据的独立形式化；MIT 把它与这份开发合并，得到不含 ζ 的初等不等式。"
+    checked: "indirect"
+
+  - id: repo-con-leche
+    group: "verification"
+    type: "software"
+    research_id: "repo-con-leche"
+    cite: ["repo-con-leche"]
+    authors: "Joachim Breitner and others (leanprover)"
+    title: "leanprover/con-leche（含 --compare）"
+    date: "--compare 于 2026-11-21 01:04 UTC 并入"
+    venue: "--compare 于 2026-11-21 01:04 UTC 并入 · 软件"
+    url: "https://github.com/leanprover/con-leche"
+    note: "带一致性证明的 Lean 检查器；--compare 断言可信 challenge 的陈述有证明，解答中的内容不影响陈述的解释；另有 Rust 版 con-ron 与机器码层面有证明的 con-agua。"
+    checked: "indirect"
+
+  - id: data-shore-dependencies
+    group: "verification"
+    type: "tool"
+    research_id: "data-shore-dependencies"
+    cite: ["data-shore-dependencies"]
+    authors: "James Shore"
+    title: "rh-proof-dependencies"
+    date: "2026-11-21（v0.2.1）"
+    venue: "2026-11-21（v0.2.1） · 数据与工具"
+    url: "https://github.com/james-shore/rh-proof-dependencies"
+    license: "CC0"
+    note: "由 MIT 导出得到的内核层依赖：闭包 1,484,729 个常量，1,061,400 个项目声明中 804,912 个被用到；CC0。"
+    checked: "indirect"
+
+  - id: data-carlson-decomposition
+    group: "verification"
+    type: "tool"
+    research_id: "data-carlson-decomposition"
+    cite: ["data-carlson-decomposition"]
+    authors: "Drew Carlson"
+    title: "rh-lean-decomposition"
+    date: "2026-11-21"
+    venue: "2026-11-21 · 数据与工具"
+    url: "https://github.com/drew2apps/rh-lean-decomposition"
+    note: "导入结构的支配树分析：真实接缝是单入口组件，按目录切分不可行；附可安全删除的未用定理清单。"
+    checked: "indirect"
+
+  - id: data-kanani-explorer
+    group: "verification"
+    type: "tool"
+    research_id: "data-kanani-explorer"
+    cite: ["data-kanani-explorer"]
+    authors: "Aavishkar Kanani"
+    title: "riemann-hypothesis-explorer"
+    date: "2026-11-22"
+    venue: "2026-11-22 · 数据与工具"
+    url: "https://aavishkar331.github.io/riemann-hypothesis-explorer/"
+    note: "基于编译后证明项的依赖图：约 79.5 万个被用声明、446 条 Published.* 陈述与公告 20 步的名称对应。"
+    checked: "indirect"
+
+  - id: data-noh-backbone
+    group: "verification"
+    type: "tool"
+    research_id: "data-noh-backbone"
+    cite: ["data-noh-backbone"]
+    authors: "Jinho Noh (thekeunpie-hash)"
+    title: "rh-kernel-backbone"
+    date: "2026-11-22"
+    venue: "2026-11-22 · 数据与工具"
+    url: "https://thekeunpie-hash.github.io/rh-kernel-backbone/"
+    note: "骨干索引与 why-parents 链；称 Behrend 集目录 0% 被用，VWin 经 ferreroWashington 而不经 Iwasawa 模块目录。"
+    checked: "indirect"
+
+  - id: data-dedeo-graph
+    group: "verification"
+    type: "tool"
+    research_id: "data-dedeo-graph"
+    cite: ["data-dedeo-graph"]
+    authors: "Simon DeDeo"
+    title: "rh-graph / rh-oleans"
+    date: "2026-11-20 – 21"
+    venue: "2026-11-20 – 21 · 数据与工具"
+    url: "https://proofsandreasons.io/rh-graph.html"
+    note: "依赖图、公开的 .olean 与全模块重放结果；本站未读取。"
+    checked: "unread"
+
+  - id: comparator
+    group: "verification"
+    type: "software"
+    cite: ["comparator"]
+    authors: "leanprover (GitHub organisation)"
+    title: "comparator"
+    date: "2026"
+    venue: "GitHub 仓库；本站使用 tag v4.33.0（提交 3927ad38），lean4export tag v4.33.0（提交 15f6055e），均用 Lean v4.33.1 构建"
+    url: "https://github.com/leanprover/comparator"
+    note: "比对 challenge 与解答的陈述、检查公理并用内核重放；本站用它核验末端推导。"
+
+
+  # ---------------------------------------------------------------- discussion
+  - id: blog-lean-joint-statement
+    group: "discussion"
+    type: "blog"
+    research_id: "blog-lean-joint-statement"
+    cite: ["社区博客", "Community blog"]
+    authors: "Lean and Mathlib communities (endorsed by the Lean FRO and the Mathlib Initiative)"
+    title: "Lean verification of the Riemann Hypothesis"
+    date: "2026-11-21 13:55"
+    venue: "2026-11-21 13:55 · 博客"
+    url: "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+    note: "联合声明：表示“full confidence”，并“certify”陈述与证明正确；只谈 RH；措辞强于 MIT 记录（官方内核对完整导出仍在运行）。"
+    checked: "direct"
+
+  - id: blog-xena-checked-in-lean
+    group: "discussion"
+    type: "blog"
+    research_id: "blog-xena-checked-in-lean"
+    cite: ["blog-xena-checked-in-lean"]
+    authors: "Kevin Buzzard"
+    title: "“…and the proof is checked in Lean”"
+    date: "2026-11-12"
+    venue: "2026-11-12 · 博客"
+    url: "https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/"
+    note: "公告前八天的方法论文章：陈述是否匹配、能否编译、是否证明所述定理、是否利用内核漏洞四问；后来被当作检验清单。"
+    checked: "direct"
+
+  - id: blog-demoura-verified-kernels
+    group: "discussion"
+    type: "blog"
+    research_id: "blog-demoura-verified-kernels"
+    cite: ["blog-demoura-verified-kernels"]
+    authors: "Leonardo de Moura"
+    title: "Lean now ships with verified kernels"
+    date: "2026-10-15"
+    venue: "2026-10-15 · 博客"
+    url: "https://leodemoura.github.io/blog/2026-10-15-lean-now-ships-with-verified-kernels/"
+    note: "Lean 的 lake check 与 --paranoid（多个独立内核）；con-leche 的一致性相对于集合论，仍需信任编译器与运行时。"
+    checked: "indirect"
+
+  - id: blog-demoura-postmortem
+    group: "discussion"
+    type: "blog"
+    research_id: "blog-demoura-postmortem"
+    cite: ["blog-demoura-postmortem"]
+    authors: "Leonardo de Moura"
+    title: "Postmortem for the kernel soundness bug hunt"
+    date: "2026-08-24"
+    venue: "2026-08-24 · 博客"
+    url: "https://leodemoura.github.io/blog/2026-8-24-postmortem-for-the-kernel-soundness-bug-hunt/"
+    note: "2026 年夏 AI 发现的内核与运行时漏洞及其修复（v4.33.1 已含）；把 AI 生成的证明视为潜在的恶意证明来源。"
+    checked: "indirect"
+
+  - id: blog-hales-lean-reliability
+    group: "discussion"
+    type: "blog"
+    research_id: "blog-hales-lean-reliability"
+    cite: ["blog-hales-lean-reliability"]
+    authors: "Thomas Hales (guest post)"
+    title: "What mathematicians should know about the Lean theorem prover: questions of reliability and AI"
+    date: "2026-10-09"
+    venue: "2026-10-09 · 博客"
+    url: "https://terrytao.wordpress.com/2026/10/09/what-mathematicians-should-know-about-the-lean-theorem-proverquestions-of-reliability-and-ai/"
+    note: "背景：Lean 证明需要内核检查加上陈述忠实性的人工审核；截至 10 月尚无覆盖 Lean 类型论的完整公开相对一致性证明。"
+    checked: "indirect"
+
+  - id: repo-community-issue39
+    group: "discussion"
+    type: "repository"
+    research_id: "repo-community-issue39"
+    cite: ["repo-community-issue39"]
+    authors: "aapolipponen"
+    title: "Issue #39: A table of the named classical theorems inside the archive"
+    date: "2026-11-21"
+    venue: "2026-11-21 · 仓库"
+    url: "https://github.com/leanprover-community/riemann-hypothesis/issues/39"
+    note: "审读 105 条具名文献陈述（忠实 / 特例 / 弱化 / 未定），所见弱化都在安全方向；另 83 条未审。"
+    checked: "direct"
+
+  - id: repo-community-pr78
+    group: "discussion"
+    type: "repository"
+    research_id: "repo-community-pr78"
+    cite: ["repo-community-pr78"]
+    authors: "Jack McCarthy (Deicyde); with ishaan2006, nuschpl"
+    title: "PR #78: Add docs/references.bib, docstring citations"
+    date: "2026-11-22"
+    venue: "2026-11-22 · 仓库"
+    url: "https://github.com/leanprover-community/riemann-hypothesis/pull/78"
+    note: "按 Mathlib 规范补文献引用：Landau 1905、Kato 2004 Thm 14.2(1)、Poitou–Tate、Ferrero–Washington 的等价形式等。"
+    checked: "direct"
+
+  - id: repo-community-issue56
+    group: "discussion"
+    type: "repository"
+    research_id: "repo-community-issue56"
+    cite: ["repo-community-issue56"]
+    authors: "jamesyc"
+    title: "Issue #56: There should be 2 repos"
+    date: "2026-11-21"
+    venue: "2026-11-21 · 仓库"
+    url: "https://github.com/leanprover-community/riemann-hypothesis/issues/56"
+    note: "主张把“原样核验”与“清理”分成两个仓库；结果是原始代码的冻结镜像。"
+    checked: "direct"
+
+  - id: repo-community-issue59
+    group: "discussion"
+    type: "repository"
+    research_id: "repo-community-issue59"
+    cite: ["repo-community-issue59"]
+    authors: "ATS-FinAI"
+    title: "Issue #59: Is there a reference for the rank-uniform local Bessel estimate WLoc1 in Theorem B?"
+    date: "2026-11-21"
+    venue: "2026-11-21 · 仓库"
+    url: "https://github.com/leanprover-community/riemann-hypothesis/issues/59"
+    note: "Theorem B 中一条秩一致的局部 Bessel 估计找不到文献，回答只能指向 Lean 中的证明位置。"
+    checked: "direct"
+
+  - id: repo-community-pr38
+    group: "discussion"
+    type: "repository"
+    research_id: "repo-community-pr38"
+    cite: ["repo-community-pr38"]
+    authors: "dbsanfte"
+    title: "PR #38: Specialize ordinary RH to the principal character"
+    date: "2026-11-21（关闭）"
+    venue: "2026-11-21（关闭） · 仓库"
+    url: "https://github.com/leanprover-community/riemann-hypothesis/pull/38"
+    note: "只证 RH 的另一条路线，因丢弃 GRH 的一般性被反对，已关闭。"
+    checked: "direct"
+
+  - id: repo-mathlib-rh-doc
+    group: "discussion"
+    type: "repository"
+    research_id: "repo-mathlib-rh-doc"
+    cite: ["repo-mathlib-rh-doc"]
+    authors: "Riccardo Brasca and others"
+    title: "Mathlib RiemannHypothesis 文档注释的修改（PR #46338）"
+    date: "2026-11-22"
+    venue: "2026-11-22 · 仓库"
+    url: "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=RiemannHypothesis#doc"
+    note: "Mathlib 中 RiemannHypothesis 的文档注释（“值一百万美元”）拟加注指向社区仓库。"
+    checked: "indirect"
+
+  - id: paper-nielsen-philarchive
+    group: "discussion"
+    type: "paper"
+    research_id: "paper-nielsen-philarchive"
+    cite: ["paper-nielsen-philarchive"]
+    authors: "J. L. Nielsen"
+    title: "The Invalidity of Alpöge's Proposed Proof of the Riemann Hypothesis"
+    date: "2026-11-21 前后"
+    venue: "2026-11-21 前后 · 文稿"
+    url: "https://philarchive.org/rec/NIEIOT-2"
+    note: "自称反驳；Lean 社区成员认为可以忽略、论证不成立；本站列为噪声，未读取。"
+    checked: "unread"
+
+  - id: zulip-main
+    group: "discussion"
+    type: "zulip-thread"
+    research_id: "zulip-main"
+    cite: ["zulip-main"]
+    authors: "Lean Zulip (opened by Jack McCarthy)"
+    title: "#general > Discussion: Alpöge Proves the Riemann Hypothesis"
+    date: "2026-11-20 13:58 UTC 起"
+    venue: "2026-11-20 13:58 UTC 起 · Zulip 帖"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642224678"
+    note: "主讨论（647 条以上）：编译与检查器结果、comparator、陈述、元编程、宇宙与 ZFC、代码质量、许可证、社区仓库与联合声明的争议。"
+    checked: "direct"
+
+  - id: zulip-trust
+    group: "discussion"
+    type: "zulip-thread"
+    research_id: "zulip-trust"
+    cite: ["zulip-trust"]
+    authors: "Lean Zulip (split off by Eric Wieser)"
+    title: "#general > RH: why can I trust Lean?"
+    date: "2026-11-22 05:00 UTC 起"
+    venue: "2026-11-22 05:00 UTC 起 · Zulip 帖"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/RH.3A.20why.20can.20I.20trust.20Lean.3F/near/642613065"
+    note: "面向外行的信任问题：形式证明与测试之别、内核不可被输入改写、利益冲突、con-* 检查器的可信度。"
+    checked: "direct"
+
+  - id: zulip-cleanup
+    group: "discussion"
+    type: "zulip-thread"
+    research_id: "zulip-cleanup"
+    cite: ["zulip-cleanup"]
+    authors: "Lean Zulip (various)"
+    title: "#general > RH: cleaning up the proof"
+    date: "2026-11-21 22:07 UTC 起"
+    venue: "2026-11-21 22:07 UTC 起 · Zulip 帖"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/RH.3A.20cleaning.20up.20the.20proof/near/642560215"
+    note: "删死代码、去重、清理展开项、原样副本仓库、去重后导出缩小约 20%，以及对“以长度为目标”的警告。"
+    checked: "direct"
+
+  - id: zulip-bump
+    group: "discussion"
+    type: "zulip-thread"
+    research_id: "zulip-bump"
+    cite: ["zulip-bump"]
+    authors: "Lean Zulip (Vasily Ilin and others)"
+    title: "#general > RH: bumping the lean version"
+    date: "2026-11-22 05:25 UTC 起"
+    venue: "2026-11-22 05:25 UTC 起 · Zulip 帖"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/RH.3A.20bumping.20the.20lean.20version/near/642615661"
+    note: "社区仓库升级到 Lean 4.36 与模块系统（PR #66）的讨论。"
+    checked: "direct"
+
+  - id: zulip-masullo
+    group: "discussion"
+    type: "zulip-thread"
+    research_id: "zulip-masullo"
+    cite: ["zulip-masullo"]
+    authors: "Lean Zulip (opened by David Loeffler)"
+    title: "#general > Formalising Masullo's proof of GRH"
+    date: "2026-11-20 19:16 UTC 起"
+    venue: "2026-11-20 19:16 UTC 起 · Zulip 帖"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Formalising.20Masullo.27s.20proof.20of.20GRH/near/642314625"
+    note: "形式化另一份 GRH 尝试的任务与发现的缺口；与这份开发无关的另一条路线。"
+    checked: "direct"
+
+  - id: zulip-ai-projects
+    group: "discussion"
+    type: "zulip-thread"
+    research_id: "zulip-ai-projects"
+    cite: ["zulip-ai-projects"]
+    authors: "Lean Zulip (Kelly Davis)"
+    title: "#AI authored projects > Anthropic employee claims proof of the Riemann Hypothesis?"
+    date: "2026-11-20 16:16 UTC"
+    venue: "2026-11-20 16:16 UTC · Zulip 帖"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/583339-AI-authored-projects/topic/Anthropic.20employee.20claims.20proof.20of.20the.20Riemann.20Hypothesis.3F/near/642265194"
+    note: "最早的镜像与讨论之一。"
+    checked: "direct"
+
+  - id: zulip-conleche-compare
+    group: "discussion"
+    type: "zulip-thread"
+    research_id: "zulip-conleche-compare"
+    cite: ["zulip-conleche-compare"]
+    authors: "Lean Zulip (Joachim Breitner)"
+    title: "#lean4lean > con-leche soon playing comparator , verified"
+    date: "2026-11-18 起"
+    venue: "2026-11-18 起 · Zulip 帖"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/621470-lean4lean/topic/con-leche.20soon.20playing.20comparator.20.2C.20verified/near/641647359"
+    note: "con-leche --compare 的设计与主定理（challenge 有模型）。"
+    checked: "direct"
+
+  - id: zulip-depmap
+    group: "discussion"
+    type: "zulip-thread"
+    research_id: "zulip-depmap"
+    cite: ["zulip-depmap"]
+    authors: "Lean Zulip (Aavishkar Kanani)"
+    title: "#general > RH: dependency map of the proof"
+    date: "2026-11-22 16:28 UTC"
+    venue: "2026-11-22 16:28 UTC · Zulip 帖"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/RH.3A.20dependency.20map.20of.20the.20proof/near/642678303"
+    note: "依赖图发布帖。"
+    checked: "direct"
+
+  - id: zm-first-post
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-first-post"
+    cite: ["zm-first-post"]
+    authors: "Jack McCarthy"
+    title: "开帖"
+    date: "2026-11-20 13:58 UTC"
+    venue: "2026-11-20 13:58 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642224678"
+    note: "开帖：尚无正式公告，开始在两台机器上编译。"
+    checked: "direct"
+
+  - id: zm-floris-challenge
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-floris-challenge"
+    cite: ["zm-floris-challenge"]
+    authors: "Floris van Doorn"
+    title: "challenge 的写法"
+    date: "2026-11-20 15:01 UTC"
+    venue: "2026-11-20 15:01 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642244078"
+    note: "challenge 只需导入 Mathlib，加一行以 sorry 结尾的 riemannHypothesis。"
+    checked: "direct"
+
+  - id: zm-sutherland-first-build
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-sutherland-first-build"
+    cite: ["zm-sutherland-first-build"]
+    authors: "Andrew Sutherland"
+    title: "第一次完整编译"
+    date: "2026-11-20 16:55 UTC"
+    venue: "2026-11-20 16:55 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642277830"
+    note: "第一次完整编译：8 台 192 核机器一小时多；构建未沙箱。"
+    checked: "direct"
+
+  - id: zm-buzzard-await
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-buzzard-await"
+    cite: ["zm-buzzard-await"]
+    authors: "Kevin Buzzard"
+    title: "“we still await a successful comparator run”"
+    date: "2026-11-20 18:44 UTC"
+    venue: "2026-11-20 18:44 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642306912"
+    note: "多人报告已编译，但仍在等待一次成功的 comparator 运行；解释 comparator 检查什么。"
+    checked: "direct"
+
+  - id: zm-sutherland-nanoda
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-sutherland-nanoda"
+    cite: ["zm-sutherland-nanoda"]
+    authors: "Andrew Sutherland"
+    title: "首个独立内核：nanoda 接受"
+    date: "2026-11-20 19:09 UTC"
+    venue: "2026-11-20 19:09 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642313194"
+    note: "nanoda 接受完整导出；comparator 的陈述比对与公理检查通过。"
+    checked: "direct"
+
+  - id: zm-mahboubi-quarantine
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-mahboubi-quarantine"
+    cite: ["zm-mahboubi-quarantine"]
+    authors: "Assia Mahboubi"
+    title: "主张“隔离几周”"
+    date: "2026-11-20 19:37 UTC"
+    venue: "2026-11-20 19:37 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642319985"
+    note: "主张形式证明专家对此类公告“隔离几周”。"
+    checked: "direct"
+
+  - id: zm-breitner-guarantees
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-breitner-guarantees"
+    cite: ["zm-breitner-guarantees"]
+    authors: "Joachim Breitner"
+    title: "con-leche 的保证依赖什么"
+    date: "2026-11-20 20:50 UTC"
+    venue: "2026-11-20 20:50 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642337543"
+    note: "con-leche 的保证依赖某种集合论变体、Lean 编译器与运行时（不信可用 con-ron）。"
+    checked: "direct"
+
+  - id: zm-breitner-hot-phase
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-breitner-hot-phase"
+    cite: ["zm-breitner-hot-phase"]
+    authors: "Joachim Breitner"
+    title: "“hot phase is over”"
+    date: "2026-11-20 21:10 UTC"
+    venue: "2026-11-20 21:10 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642342529"
+    note: "多人多检查器已通过，接下来是理解与清理。"
+    checked: "direct"
+
+  - id: zm-sutherland-no-scenario
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-sutherland-no-scenario"
+    cite: ["zm-sutherland-no-scenario"]
+    authors: "Andrew Sutherland"
+    title: "看不出现实的反例情形"
+    date: "2026-11-20 23:25 UTC"
+    venue: "2026-11-20 23:25 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642369995"
+    note: "看不出证明推不出 Mathlib 的 RH 陈述的现实情形；建议也核 Robin 不等式。"
+    checked: "direct"
+
+  - id: zm-buzzard-q-status
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-buzzard-q-status"
+    cite: ["zm-buzzard-q-status"]
+    authors: "Kevin Buzzard"
+    title: "四问的状态"
+    date: "2026-11-20 23:25 UTC"
+    venue: "2026-11-20 23:25 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642370013"
+    note: "四问中 Q1、Q2、Q4 已满足，Q3（陈述含义是否被改变）尚不清楚。"
+    checked: "direct"
+
+  - id: zm-carneiro-universes
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-carneiro-universes"
+    cite: ["zm-carneiro-universes"]
+    authors: "Mario Carneiro"
+    title: "宇宙与所需公理强度"
+    date: "2026-11-20 23:53 UTC"
+    venue: "2026-11-20 23:53 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642373899"
+    note: "短期内难以知道是否需要宇宙；所需不可达基数个数的上界应可计算。"
+    checked: "direct"
+
+  - id: zm-riou-universes
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-riou-universes"
+    cite: ["zm-riou-universes"]
+    authors: "Joël Riou"
+    title: "导出范畴与宇宙"
+    date: "2026-11-21 00:36 UTC"
+    venue: "2026-11-21 00:36 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642380208"
+    note: "用到较大宇宙上的导出范畴；若可改用本质小的站点，ZFC 应足够。"
+    checked: "direct"
+
+  - id: zm-chow-zfc
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-chow-zfc"
+    cite: ["zm-chow-zfc"]
+    authors: "Timothy Chow"
+    title: "选择公理与宇宙"
+    date: "2026-11-21 02:05 UTC"
+    venue: "2026-11-21 02:05 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642396874"
+    note: "算术命题不需要选择公理；不需要宇宙在道义上确定，形式确认需要大量工作。"
+    checked: "direct"
+
+  - id: zm-morrison-no-doubts
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-morrison-no-doubts"
+    cite: ["zm-morrison-no-doubts"]
+    authors: "Kim Morrison"
+    title: "核验阶段结束、转向理解"
+    date: "2026-11-21 01:07 UTC"
+    venue: "2026-11-21 01:07 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642386327"
+    note: "称对证明正确性已基本没有疑问，转向理解与清理；另称代码风格很差。"
+    checked: "direct"
+
+  - id: zm-silberman-role
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-silberman-role"
+    cite: ["zm-silberman-role"]
+    authors: "Lior Silberman"
+    title: "Lean 社区能做的已做完"
+    date: "2026-11-21 01:28 UTC"
+    venue: "2026-11-21 01:28 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642390683"
+    note: "Lean 社区能做的已做完，接下来轮到数论界消化。"
+    checked: "direct"
+
+  - id: zm-helfgott-human-author
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-helfgott-human-author"
+    cite: ["zm-helfgott-human-author"]
+    authors: "Harald Helfgott"
+    title: "慎用“the human author”"
+    date: "2026-11-21 01:44 UTC"
+    venue: "2026-11-21 01:44 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642393346"
+    note: "慎用“人类作者”的说法；消化这份工作最终是社区的任务。"
+    checked: "direct"
+
+  - id: zm-loeffler-kato
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-loeffler-kato"
+    cite: ["zm-loeffler-kato"]
+    authors: "David Loeffler"
+    title: "KatoTwoW 是否已知强度"
+    date: "2026-11-21 08:08 UTC"
+    venue: "2026-11-21 08:08 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642442900"
+    note: "KatoTwoW 用到的 L 值在 s=1，不会为零，所以是 Kato 定理的标准强度。"
+    checked: "direct"
+
+  - id: zm-brasca-gold-standard
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-brasca-gold-standard"
+    cite: ["zm-brasca-gold-standard"]
+    authors: "Riccardo Brasca"
+    title: "按金标准等 paranoid 跑完"
+    date: "2026-11-21 09:14 UTC"
+    venue: "2026-11-21 09:14 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642450414"
+    note: "本人确信，但既然四问被当作金标准，应等 paranoid 模式跑完。"
+    checked: "direct"
+
+  - id: zm-breitner-best-abilities
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-breitner-best-abilities"
+    cite: ["zm-breitner-best-abilities"]
+    authors: "Joachim Breitner"
+    title: "已尽最大能力核验"
+    date: "2026-11-21 10:09 UTC"
+    venue: "2026-11-21 10:09 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642456684"
+    note: "陈述比对两种（其一是已验证代码）、证明检查多个（两个已验证），差的只是一条打包命令。"
+    checked: "direct"
+
+  - id: zm-breitner-compare-meaning
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-breitner-compare-meaning"
+    cite: ["zm-breitner-compare-meaning"]
+    authors: "Joachim Breitner"
+    title: "con-leche --compare 保证什么"
+    date: "2026-11-21 10:31 UTC"
+    venue: "2026-11-21 10:31 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642459323"
+    note: "--compare 保证可信 challenge 的陈述有证明，解答中的内容不影响陈述的解释。"
+    checked: "direct"
+
+  - id: zm-loeffler-grh-statement
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-loeffler-grh-statement"
+    cite: ["zm-loeffler-grh-statement"]
+    authors: "David Loeffler"
+    title: "Mathlib 有 RH 无 GRH"
+    date: "2026-11-21 16:38 UTC"
+    venue: "2026-11-21 16:38 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642506926"
+    note: "Mathlib 有 RH 的定义而没有 GRH；GRH 的陈述在 formal-conjectures 中，在 Mathlib 之上只要两行。"
+    checked: "direct"
+
+  - id: zm-rubinstein-post
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-rubinstein-post"
+    cite: ["zm-rubinstein-post"]
+    authors: "Michael Rubinstein"
+    title: "ζ 情形导读发布"
+    date: "2026-11-21 20:03 UTC"
+    venue: "2026-11-21 20:03 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642543538"
+    note: "发布 ζ 情形导读；思路远没有 25 万页；缺主不等式本身的证明。"
+    checked: "direct"
+
+  - id: zm-zhang-post
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-zhang-post"
+    cite: ["zm-zhang-post"]
+    authors: "Robin Zhang"
+    title: "文献归属笔记发布"
+    date: "2026-11-21 20:28 UTC"
+    venue: "2026-11-21 20:28 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642546897"
+    note: "发布文献归属笔记，为已有文献归属并总结成分。"
+    checked: "direct"
+
+  - id: zm-mellit-trust-chain
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-mellit-trust-chain"
+    cite: ["zm-mellit-trust-chain"]
+    authors: "Anton Mellit"
+    title: "信任链与阐释器"
+    date: "2026-11-22 03:49 UTC"
+    venue: "2026-11-22 03:49 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642604697"
+    note: "类型论、实现与 Mathlib 三层已处理，但从源码到 .olean 的阐释如何信任？"
+    checked: "direct"
+
+  - id: zm-tezewski-no-exporter
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-tezewski-no-exporter"
+    cite: ["zm-tezewski-no-exporter"]
+    authors: "Szymon Teżewski"
+    title: "绕开 lean4export 的复检"
+    date: "2026-11-22 08:59 UTC"
+    venue: "2026-11-22 08:59 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642637620"
+    note: "绕开 lean4export，直接读另一次构建的 .olean 再查一遍，全部接受。"
+    checked: "direct"
+
+  - id: zm-loeffler-statement-scope
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-loeffler-statement-scope"
+    cite: ["zm-loeffler-statement-scope"]
+    authors: "David Loeffler"
+    title: "联合声明只关乎形式化"
+    date: "2026-11-22 11:06 UTC"
+    venue: "2026-11-22 11:06 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642648569"
+    note: "个人意见：联合声明是关于形式化的声明，不是关于数学整体。"
+    checked: "direct"
+
+  - id: zm-mellit-procedural
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-mellit-procedural"
+    cite: ["zm-mellit-procedural"]
+    authors: "Anton Mellit"
+    title: "以“社区”名义发表的程序性异议"
+    date: "2026-11-22 11:36 UTC"
+    venue: "2026-11-22 11:36 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642651099"
+    note: "程序性异议：不应以“社区”名义发表，应以公开信征集签名。"
+    checked: "direct"
+
+  - id: zm-dedeo-tone
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-dedeo-tone"
+    cite: ["zm-dedeo-tone"]
+    authors: "Simon DeDeo"
+    title: "早期职业数学家的不安"
+    date: "2026-11-22 13:44 UTC"
+    venue: "2026-11-22 13:44 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642662495"
+    note: "“庆祝”“祝贺”的语气或应换成更中性的措辞。"
+    checked: "direct"
+
+  - id: zm-sutherland-cultural
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-sutherland-cultural"
+    cite: ["zm-sutherland-cultural"]
+    authors: "Andrew Sutherland"
+    title: "“mostly cultural”"
+    date: "2026-11-22 16:50 UTC"
+    venue: "2026-11-22 16:50 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642680277"
+    note: "两次 --compare 通过可算更强的证据，跑 lake comparator 的理由主要是文化上的。"
+    checked: "direct"
+
+  - id: zt-carneiro-impossible
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zt-carneiro-impossible"
+    cite: ["zt-carneiro-impossible"]
+    authors: "Mario Carneiro"
+    title: "输入不能改写常量定义"
+    date: "2026-11-22 06:10 UTC"
+    venue: "2026-11-22 06:10 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/RH.3A.20why.20can.20I.20trust.20Lean.3F/near/642620847"
+    note: "任何导出文件都不可能改变已建立常量的定义。"
+    checked: "direct"
+
+  - id: zt-carneiro-irrelevance
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zt-carneiro-irrelevance"
+    cite: ["zt-carneiro-irrelevance"]
+    authors: "Mario Carneiro"
+    title: "证明无关性与“坏证明”"
+    date: "2026-11-22 08:51 UTC"
+    venue: "2026-11-22 08:51 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/RH.3A.20why.20can.20I.20trust.20Lean.3F/near/642637015"
+    note: "证明无关性：这份证明写得极差，但仍是证明。"
+    checked: "direct"
+
+  - id: zt-breitner-checkers
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zt-breitner-checkers"
+    cite: ["zt-breitner-checkers"]
+    authors: "Joachim Breitner"
+    title: "con-* 检查器并不难懂"
+    date: "2026-11-22 13:51 UTC"
+    venue: "2026-11-22 13:51 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/RH.3A.20why.20can.20I.20trust.20Lean.3F/near/642663120"
+    note: "con-* 检查器不到 1 万行，证明是标准的程序语言理论。"
+    checked: "direct"
+
+  - id: zc-clary-dedup
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zc-clary-dedup"
+    cite: ["zc-clary-dedup"]
+    authors: "Tanner Clary"
+    title: "导出层去重"
+    date: "2026-11-22 11:49 UTC"
+    venue: "2026-11-22 11:49 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/RH.3A.20cleaning.20up.20the.20proof/near/642652193"
+    note: "约 24.1 万个定理与先前定理类型相同；去重后导出缩小约 20%，con-ron --compare 仍通过。"
+    checked: "direct"
+
+  - id: zm-commelin-nielsen
+    group: "discussion"
+    type: "zulip-message"
+    research_id: "zm-commelin-nielsen"
+    cite: ["zm-commelin-nielsen"]
+    authors: "Johan Commelin"
+    title: "对 philarchive 反驳的回应"
+    date: "2026-11-21 08:22 UTC"
+    venue: "2026-11-21 08:22 UTC · Zulip 消息"
+    url: "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642444448"
+    note: "对一份自称反驳的回应：可以放心忽略，论证不成立。"
+    checked: "direct"
+
+  - id: blog-tao
+    group: "discussion"
+    type: "blog"
+    research_id: "blog-tao"
+    cite: ["blog-tao"]
+    authors: "Terence Tao"
+    title: "Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis"
+    date: "2026-11-20"
+    venue: "2026-11-20 · 博客"
+    url: "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/"
+    note: "按“消化程度”排列三项结果，称 GRH 是只有 Lean 的（巨大）证明；消化需要时间。"
+    checked: "direct"
+
+  - id: blog-aaronson
+    group: "discussion"
+    type: "blog"
+    research_id: "blog-aaronson"
+    cite: ["blog-aaronson"]
+    authors: "Scott Aaronson"
+    title: "The stochastic parrots have apparently proved the Riemann Hypothesis"
+    date: "2026-11-20，11-21 更新"
+    venue: "2026-11-20，11-21 更新 · 博客"
+    url: "https://scottaaronson.blog/?p=10344"
+    note: "押注证明成立；更新中的措辞比 Lean 开发者本人的表述更强。"
+    checked: "indirect"
+
+  - id: forum-hn-announcement
+    group: "discussion"
+    type: "forum"
+    research_id: "forum-hn-announcement"
+    cite: ["forum-hn-announcement"]
+    authors: "Hacker News"
+    title: "Levent Alpöge claims proof of the Generalized Riemann Hypothesis [pdf]"
+    date: "2026-11-20 14:16 UTC"
+    venue: "2026-11-20 14:16 UTC · 论坛"
+    url: "https://news.ycombinator.com/item?id=50574968"
+    note: "约 2,900 分、2,000 余条评论，以一般性讨论为主（AI 风险、功劳归属、时机）。"
+    checked: "direct"
+
+  - id: forum-hn-blog
+    group: "discussion"
+    type: "forum"
+    research_id: "forum-hn-blog"
+    cite: ["forum-hn-blog"]
+    authors: "Hacker News"
+    title: "Lean verification of the Riemann Hypothesis"
+    date: "2026-11-21 14:36 UTC"
+    venue: "2026-11-21 14:36 UTC · 论坛"
+    url: "https://news.ycombinator.com/item?id=50589618"
+    note: "讨论利用内核漏洞的可能、过去骗过检查器的先例与此后的已验证检查器。"
+    checked: "direct"
+
+  - id: forum-hn-mit
+    group: "discussion"
+    type: "forum"
+    research_id: "forum-hn-mit"
+    cite: ["forum-hn-mit"]
+    authors: "Hacker News"
+    title: "Verification files for the Lean proof of the Riemann Hypothesis"
+    date: "2026-11-21 15:54 UTC"
+    venue: "2026-11-21 15:54 UTC · 论坛"
+    url: "https://news.ycombinator.com/item?id=50590441"
+    note: "“单一文化”质疑：同一 AI 参与了内核、检查器、核验页与证明本身。"
+    checked: "direct"
+
+  - id: forum-hn-masullo
+    group: "discussion"
+    type: "forum"
+    research_id: "forum-hn-masullo"
+    cite: ["forum-hn-masullo"]
+    authors: "Hacker News"
+    title: "Hurried Announcement: Alessandro Masullo GRH"
+    date: "2026-11-20 18:33 UTC"
+    venue: "2026-11-20 18:33 UTC · 论坛"
+    url: "https://news.ycombinator.com/item?id=50579568"
+    note: "另一份 GRH 尝试的讨论帖（约 2,400 分）。"
+    checked: "indirect"
+
+  - id: forum-tao-comments
+    group: "discussion"
+    type: "forum"
+    research_id: "forum-tao-comments"
+    cite: ["forum-tao-comments"]
+    authors: "comments on Terence Tao's blog"
+    title: "Tao 博客 RH 帖评论区（116 条）"
+    date: "2026-11-20 – 22"
+    venue: "2026-11-20 – 22 · 论坛"
+    url: "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/#comments"
+    note: "116 条评论：配套导读的早期线索、ZFC 问题、“单一文化”质疑与对只发 Lean 的批评。"
+    checked: "direct"
+
+
+  # ---------------------------------------------------------------- news
+  - id: web-lean-lang-home
+    group: "news"
+    type: "page"
+    research_id: "web-lean-lang-home"
+    cite: ["web-lean-lang-home"]
+    authors: "Lean FRO"
+    title: "lean-lang.org 首页 2026 年 11 月新闻条目"
+    date: "2026-11"
+    venue: "2026-11 · 网页"
+    url: "https://lean-lang.org/"
+    note: "首页新闻条目只提 RH，链接联合声明与公告。"
+    checked: "indirect"
+
+  - id: news-sciam-1
+    group: "news"
+    type: "news"
+    research_id: "news-sciam-1"
+    cite: ["news-sciam-1"]
+    authors: "Joseph Howlett (Scientific American)"
+    title: "Anthropic mathematician proves Riemann hypothesis, most famous problem in all of math"
+    date: "2026-11-20，11-21 更新"
+    venue: "2026-11-20，11-21 更新 · 新闻"
+    url: "https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/"
+    note: "标题断言“proves”，正文写“claimed”与“later verified”。"
+    checked: "indirect"
+
+  - id: news-sciam-2
+    group: "news"
+    type: "news"
+    research_id: "news-sciam-2"
+    cite: ["news-sciam-2"]
+    authors: "Clara Moskowitz (Scientific American)"
+    title: "The AI Riemann hypothesis proof is true, independent mathematicians confirm"
+    date: "2026-11-20 21:00 UTC，11-21 更新"
+    venue: "2026-11-20 21:00 UTC，11-21 更新 · 新闻"
+    url: "https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/"
+    note: "称 comparator 运行已经完成，与 MIT 记录不符；网址与标题措辞不一致。"
+    checked: "indirect"
+
+  - id: news-sciam-3
+    group: "news"
+    type: "news"
+    research_id: "news-sciam-3"
+    cite: ["news-sciam-3"]
+    authors: "Lee Billings (Scientific American)"
+    title: "What the Riemann hypothesis proof really means about AI and the future"
+    date: "2026-11-20"
+    venue: "2026-11-20 · 新闻"
+    url: "https://www.scientificamerican.com/article/what-the-riemann-hypothesis-proof-really-means-about-ai-and-the-future/"
+    note: "对冲措辞（may have、if verified）；说明 GRH 与 RSA 无直接关系。"
+    checked: "indirect"
+
+  - id: news-sciam-4
+    group: "news"
+    type: "news"
+    research_id: "news-sciam-4"
+    cite: ["news-sciam-4"]
+    authors: "Joseph Howlett (Scientific American)"
+    title: "Dueling claims of Riemann hypothesis proofs emerge"
+    date: "2026-11-20"
+    venue: "2026-11-20 · 新闻"
+    url: "https://www.scientificamerican.com/article/dueling-claims-of-riemann-hypothesis-proofs-emerge/"
+    note: "同日出现的另一份 GRH 尝试；审阅者称它正在大幅修订。"
+    checked: "indirect"
+
+  - id: news-nature
+    group: "news"
+    type: "news"
+    research_id: "news-nature"
+    cite: ["news-nature"]
+    authors: "Davide Castelvecchi (Nature)"
+    title: "Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis"
+    date: "2026-11-20，11-21 更新"
+    venue: "2026-11-20，11-21 更新 · 新闻"
+    url: "https://www.nature.com/articles/d41586-026-03812-7"
+    note: "专家反应：历史性里程碑的可能、对只发 Lean 的批评与对时机的质疑。"
+    checked: "direct"
+
+  - id: news-quanta
+    group: "news"
+    type: "news"
+    research_id: "news-quanta"
+    cite: ["news-quanta"]
+    authors: "Quanta Magazine"
+    title: "Transformation（滚动更新）：A claimed proof of the Riemann hypothesis / As mathematicians race to verify AI Riemann proof, a human proof emerges"
+    date: "2026-11-20"
+    venue: "2026-11-20 · 新闻"
+    url: "https://www.quantamagazine.org/updates/transformation/"
+    note: "滚动更新：专家在争相独立核验，尚无人理解全部步骤。"
+    checked: "indirect"
+
+  - id: news-aljazeera
+    group: "news"
+    type: "news"
+    research_id: "news-aljazeera"
+    cite: ["news-aljazeera"]
+    authors: "Heba Habib (Al Jazeera)"
+    title: "Riemann hypothesis: Has the world's most famous maths problem been cracked?"
+    date: "2026-11-21"
+    venue: "2026-11-21 · 新闻"
+    url: "https://www.aljazeera.com/news/2026/11/21/riemann-hypothesis-has-the-worlds-most-famous-maths-problem-been-cracked"
+    note: "称尚无人读完整个论证；没有提 Lean 的编译结果。"
+    checked: "indirect"
+
+  - id: news-tnw
+    group: "news"
+    type: "news"
+    research_id: "news-tnw"
+    cite: ["news-tnw"]
+    authors: "Ana Maria Constantin (TNW)"
+    title: "Anthropic mathematician says he and Claude proved the Riemann hypothesis"
+    date: "2026-11-21 13:12 UTC"
+    venue: "2026-11-21 13:12 UTC · 新闻"
+    url: "https://thenextweb.com/news/anthropic-alpoge-claude-riemann-hypothesis-proof-lean"
+    note: "转引其他报道中的专家意见；提到同日另一份 GRH 尝试被报告有问题。"
+    checked: "indirect"
+
+  - id: news-officechai
+    group: "news"
+    type: "news"
+    research_id: "news-officechai"
+    cite: ["news-officechai"]
+    authors: "OfficeChai"
+    title: "How Mathematicians Have Reacted To Claimed Riemann Hypothesis Proof By Anthropic's Levent Alpöge"
+    date: "2026-11-20"
+    venue: "2026-11-20 · 新闻"
+    url: "https://officechai.com/ai/how-mathematicians-have-reacted-to-claimed-riemann-hypothesis-proof-by-anthropics-levent-alpoge/"
+    note: "汇集社交媒体上的反应。"
+    checked: "indirect"
+
+  - id: news-tomshardware
+    group: "news"
+    type: "news"
+    research_id: "news-tomshardware"
+    cite: ["news-tomshardware"]
+    authors: "Tom's Hardware"
+    title: "Anthropic mathematician claims to have solved 167-year-old math problem with Claude — Riemann hypothesis proof allegedly discovered but remains unconfirmed"
+    date: "2026-11-20 或 21（未核实）"
+    venue: "2026-11-20 或 21（未核实） · 新闻"
+    url: "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-mathematician-claims-to-have-solved-167-year-old-math-problem-with-claude-riemann-hypothesis-proof-allegedly-discovered-but-remains-unconfirmed"
+    note: "只取到标题：称结果尚未确认。"
+    checked: "indirect"
+
+  - id: news-science
+    group: "news"
+    type: "news"
+    research_id: "news-science"
+    cite: ["news-science"]
+    authors: "Science (AAAS)"
+    title: "AI may have solved math's greatest mystery. Can humans understand the answer?"
+    date: "未核实"
+    venue: "未核实 · 新闻"
+    url: "https://www.science.org/content/article/ai-may-have-solved-math-s-greatest-mystery-can-humans-understand-answer"
+    note: "站点人机验证，未读取。"
+    checked: "unread"
+
+  - id: news-nyt
+    group: "news"
+    type: "news"
+    research_id: "news-nyt"
+    cite: ["news-nyt"]
+    authors: "The New York Times"
+    title: "（NYT 关于本事件的报道）"
+    date: "2026-11-20"
+    venue: "2026-11-20 · 新闻"
+    url: "https://www.nytimes.com/2026/11/20/science/anthropic-ai-math-riemann-hypothesis.html"
+    note: "未能打开；内容只见于其他报道的转引。"
+    checked: "unread"
+
+  - id: social-armstrong
+    group: "news"
+    type: "social"
+    research_id: "social-armstrong"
+    cite: ["social-armstrong"]
+    authors: "Scott Armstrong"
+    title: "最早的公开转发（X）"
+    date: "2026-11-20 13:41 UTC"
+    venue: "2026-11-20 13:41 UTC · 社交媒体"
+    url: "https://x.com/scottnarmstrong/status/2123773647919661288"
+    note: "讨论中认定的最早公开转发，约在 PDF 生成后 50 分钟；未读取。"
+    checked: "unread"
+
+  - id: social-buckmaster
+    group: "news"
+    type: "social"
+    research_id: "social-buckmaster"
+    cite: ["social-buckmaster"]
+    authors: "Tristan Buckmaster"
+    title: "Tristan Buckmaster 的 Mastodon 帖（Euler/NS 结果）"
+    date: "2026-11-20"
+    venue: "2026-11-20 · 社交媒体"
+    url: "https://mastodon.social/@tristanbuckmaster/117649035783718539"
+    note: "一篇博客所引的帖子；读取时无正文。"
+    checked: "unread"
+
+  - id: social-tao-video
+    group: "news"
+    type: "social"
+    research_id: "social-tao-video"
+    cite: ["social-tao-video"]
+    authors: "Terence Tao"
+    title: "Tao 访谈视频（HN 所引片段）"
+    date: "约 2026-10（未核实）"
+    venue: "约 2026-10（未核实） · 社交媒体"
+    url: "https://www.youtube.com/watch?v=bAnwMdfcMVw"
+    note: "论坛用户引述的访谈片段；原话与语境未核实。"
+    checked: "unread"
+
+
+  # ---------------------------------------------------------------- guides
+  - id: paper-adriazola-route
+    group: "guides"
+    type: "paper"
+    research_id: "paper-adriazola-route"
+    cite: ["主线论文", "Main-line paper", "Adriazola", "paper-adriazola-route"]
+    authors: "Jimmie Adriazola (Arizona State University); drafted by Claude (Fable 5.2, Opus 5.5) and GPT 5.6 Pro under the author's direction"
+    title: "An End-to-End Reconstruction of the Alpöge–Claude Route to the Riemann Hypothesis"
+    date: "2026-11-21 21:14 UTC"
+    venue: "67 页；仓库 jimjamzola/RH-Alpoge-Reconstruction，提交 932c30f8（2026-11-21 21:14 UTC）中的 RH_Route_Notes.pdf；本站托管原样副本"
+    url: "https://github.com/jimjamzola/RH-Alpoge-Reconstruction"
+    covers: "五步全路线与四个承重点：窗口判据、Stepanov 模型与斜率不等式、链的记账、惰性素数、辅助素数与宿主域在文中证明；增益、损失、高度、协体积、框架定理、seesaw 与记录从 Lean 重构。"
+    license: "CC BY 4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    file: "adriazola-reconstruction.pdf"
+    pdf_url: "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/932c30f8c4d7eb5f36fd2f87438cd984bf7e553c/RH_Route_Notes.pdf"
+    commit: "932c30f8c4d7eb5f36fd2f87438cd984bf7e553c"
+    bytes: 737342
+    sha256: "d6ec7f9e6bdfb7f7325c9e35af747f89546703e3d525994dda1bfc288e67d0e9"
+    attribution: "Jimmie Adriazola, An End-to-End Reconstruction of the Alpöge–Claude Route to the Riemann Hypothesis (2026), CC BY 4.0"
+    changes: "原样托管，未作改动"
+    note: "端到端的重构：分析框架在文中证明，几何核心从 Lean 文本重构；七个内部包 PC-1…PC-7 的证明体未读完，文献边界未核；由 AI 起草，未经审阅。"
+    checked: "direct"
+
+  - id: paper-rubinstein-zeta
+    group: "guides"
+    type: "paper"
+    research_id: "paper-rubinstein-zeta"
+    cite: ["ζ 情形导读", "Zeta-case guide", "Rubinstein"]
+    authors: "Claude Fable 5.2, Codex Astra 6.2 and Gemini Carbon at the behest of Michael O. Rubinstein"
+    title: "The Alpöge–Claude proof of the Riemann hypothesis explained for the Riemann zeta function"
+    date: "2026-11-21"
+    venue: "2026-11-21 · 文稿"
+    url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper.pdf"
+    guide: true
+    covers: "分析部分（第一、二步与承重点 (A)）的标准写法，只做 ζ；可除性 (B) 有条件地写出；(M) 的组装与 (D) 引自 Lean。"
+    license: "none"
+    note: "164 页工作稿，只做 ζ：窗口 Landau 引理与两条特征估计已证，主不等式 (M) 的大部分标为引自 Lean；逐条对照公告 20 步。"
+    checked: "direct"
+
+  - id: paper-jaswal-zenodo
+    group: "guides"
+    type: "paper"
+    research_id: "paper-jaswal-zenodo"
+    cite: ["代码地图导读", "Code-map guide", "Jaswal"]
+    authors: "Manvir Jaswal"
+    title: "The Riemann hypothesis for Dirichlet L-functions [after Levent Alpöge]"
+    date: "2026-11-21（Zenodo v1）"
+    venue: "2026-11-21（Zenodo v1） · 文稿"
+    url: "https://doi.org/10.5281/zenodo.24410057"
+    guide: true
+    covers: "代码地图与“无文献”清单：全链五步逐步给文件与行号，表 1 的十条无文献陈述。"
+    license: "CC BY 4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    note: "54 页读者导读，逐步给文件与行号；只对初等环节给完整证明；表 1 列出链上十条找不到文献的陈述；指出两处输入比文献弱。"
+    checked: "direct"
+
+  - id: paper-kramer-unpacking
+    group: "guides"
+    type: "paper"
+    research_id: "paper-kramer-unpacking"
+    cite: ["长篇讲解", "Long exposition", "Kramer"]
+    authors: "Brian Kramer, with ChatGPT"
+    title: "Unpacking Alpöge's Proof of the Riemann Hypothesis: A Guided Reconstruction of the Lean Argument"
+    date: "2026-11-21/22（v1.1-review）"
+    venue: "2026-11-21/22（v1.1-review） · 文稿"
+    url: "https://doi.org/10.5281/zenodo.24433694"
+    guide: true
+    covers: "面向一般数学读者的长篇讲解：零点与分析判据、重数与自守算术、辅助域与局部–整体、算术平衡。"
+    license: "CC BY 4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    note: "137 页长篇讲解，按数学逻辑分四部分；初等推导在文中证明，深层构造定理只标出处；草稿待审阅。"
+    checked: "direct"
+
+  - id: paper-zhang-ihes
+    group: "guides"
+    type: "paper"
+    research_id: "paper-zhang-ihes"
+    cite: ["文献归属笔记", "Attribution note", "Robin Zhang"]
+    authors: "Robin Zhang (IHES); drafted by GPT 6 Pro, revised by the author"
+    title: "A preliminary note on Alpöge's proposed proof of the generalized Riemann hypothesis"
+    date: "2026-11-21（文件 11-22 更新）"
+    venue: "2026-11-21（文件 11-22 更新） · 文稿"
+    url: "https://www.ihes.fr/~rzhang/files/GRH%20note.pdf"
+    guide: true
+    covers: "文献来源与归属：各部分的想法来自哪些已有文献。"
+    license: "none"
+    note: "73 页文献归属笔记：用经典语言叙述五个部分并附四张归属图；自述大部分由 AI 写成，不能保证忠实于 Lean。"
+    checked: "direct"
+
+  - id: paper-naskrecki-guide
+    group: "guides"
+    type: "paper"
+    research_id: "paper-naskrecki-guide"
+    cite: ["paper-naskrecki-guide"]
+    authors: "Bartosz Naskręcki (AI-assisted)"
+    title: "The proof of the Riemann hypothesis announced by L. Alpöge: a guide to its architecture"
+    date: "2026-11-20 22:33 (+01:00)"
+    venue: "2026-11-20 22:33 (+01:00) · 文稿"
+    url: "https://nasqret.github.io/riemann-rev/guide/proof-guide.pdf"
+    guide: true
+    covers: "结构浏览：全路线概览，(A)、(B)、(D) 有，(C) 未见。"
+    license: "0BSD"
+    license_url: "https://opensource.org/license/0bsd"
+    note: "11 页架构导读；同仓库另有章节式 book/ 与 atlas 蓝图；0BSD。"
+    checked: "direct"
+
+  - id: data-naskrecki-atlas
+    group: "guides"
+    type: "tool"
+    research_id: "data-naskrecki-atlas"
+    cite: ["data-naskrecki-atlas"]
+    authors: "Bartosz Naskręcki"
+    title: "riemann-proof-atlas"
+    date: "2026-11-21"
+    venue: "2026-11-21 · 数据与工具"
+    url: "https://nasqret.github.io/riemann-proof-atlas/"
+    guide: true
+    covers: "结构浏览：按学科分类的声明地图。"
+    note: "声明的语义地图（对照 arXiv 分类）；未读取。"
+    checked: "unread"
+
+  - id: data-merten-blueprint
+    group: "guides"
+    type: "tool"
+    research_id: "data-merten-blueprint"
+    cite: ["data-merten-blueprint"]
+    authors: "Christian Merten"
+    title: "riemann-blueprint"
+    date: "2026-11-21"
+    venue: "2026-11-21 · 数据与工具"
+    url: "https://riemann.fuxi.merten.dev"
+    guide: true
+    covers: "结构浏览：陈述层面的蓝图。"
+    note: "四章 461 条陈述的阅读蓝图，每个节点挂 Lean 名；作者自认部分边有误；未读取。"
+    checked: "unread"
+
+  - id: paper-omega-book
+    group: "guides"
+    type: "paper"
+    research_id: "paper-omega-book"
+    cite: ["paper-omega-book"]
+    authors: "The Omega Institute (AI-generated)"
+    title: "Symmetry on the Critical Line: An Intuitive Guide to the Lean Proof of the Riemann Hypothesis"
+    date: "2026-11-20"
+    venue: "2026-11-20 · 文稿"
+    url: "https://github.com/the-omega-institute/riemann-hypothesis-book"
+    guide: true
+    covers: "科普导读（中英双语）：临界线、Landau、“对整数求导”、√x 链、2/3 障碍、规模解剖。"
+    license: "Apache-2.0"
+    license_url: "https://www.apache.org/licenses/LICENSE-2.0"
+    note: "中英双语科普书（序章、7 章与尾声），11-20 当天写成；Apache-2.0；只适合入门。"
+    checked: "indirect"
+
+  - id: paper-cadamcat-exposition
+    group: "guides"
+    type: "paper"
+    research_id: "paper-cadamcat-exposition"
+    cite: ["paper-cadamcat-exposition"]
+    authors: "Yao Xu (cadamcat), AI-assisted"
+    title: "riemann-hypothesis-exposition（注释地图、PDF 文章与短片）"
+    date: "2026-11-21（v1.2.0）"
+    venue: "2026-11-21（v1.2.0） · 文稿"
+    url: "https://github.com/cadamcat/riemann-hypothesis-exposition"
+    guide: true
+    covers: "注释地图：第一、二步、(D) 与第四、五步。"
+    license: "CC BY 4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    note: "按文件与行号标注的注释地图、一篇 PDF 文章与短片；自述未经同行评审；文本 CC BY 4.0。"
+    checked: "indirect"
+
+  - id: paper-tamnd-written-proof
+    group: "guides"
+    type: "paper"
+    research_id: "paper-tamnd-written-proof"
+    cite: ["paper-tamnd-written-proof"]
+    authors: "tamnd (model-drafted, statuses set by hand)"
+    title: "A written proof, for people, of the Lean proof of the Riemann Hypothesis"
+    date: "2026-11-20 起，持续更新"
+    venue: "2026-11-20 起，持续更新 · 文稿"
+    url: "https://github.com/tamnd/riemann"
+    guide: true
+    covers: "按章名覆盖第一、二、四、五步，状态均未核对。"
+    license: "CC BY 4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    note: "分级 L0–L3 的书式导读，背景 17 章、导读 11 章；各步状态均为“尚未核对”；文本 CC BY 4.0。"
+    checked: "indirect"
+
+  - id: repo-community-issue5
+    group: "guides"
+    type: "repository"
+    research_id: "repo-community-issue5"
+    cite: ["repo-community-issue5"]
+    authors: "JoseClaudioSJr"
+    title: "Issue #5: An unofficial reader's map of the proof strategy"
+    date: "2026-11-21"
+    venue: "2026-11-21 · 仓库"
+    url: "https://github.com/leanprover-community/riemann-hypothesis/issues/5"
+    guide: true
+    covers: "读者地图：窗口判据的代码路径与链长。"
+    note: "标明 [code]/[reading] 的读者地图；经导出常量表核对给出窗口 Landau 判据的最终路径与链长的精确取法。"
+    checked: "direct"
+
+  - id: data-tanclary-blueprint
+    group: "guides"
+    type: "tool"
+    research_id: "data-tanclary-blueprint"
+    cite: ["data-tanclary-blueprint"]
+    authors: "Tanner Clary, Gemini-assisted"
+    title: "riemann-blueprint（6 幕草图）"
+    date: "2026-11（v0.2.0）"
+    venue: "2026-11（v0.2.0） · 数据与工具"
+    url: "https://github.com/tanclary/riemann-blueprint"
+    guide: true
+    covers: "结构草图。"
+    license: "MIT"
+    note: "六幕结构草图并给 Lean 名；MIT 许可。"
+    checked: "indirect"
+
+  - id: data-jae63-blueprint
+    group: "guides"
+    type: "tool"
+    research_id: "data-jae63-blueprint"
+    cite: ["data-jae63-blueprint"]
+    authors: "jae-63"
+    title: "rh-alpoge-blueprint"
+    date: "2026-11-20/21"
+    venue: "2026-11-20/21 · 数据与工具"
+    url: "https://github.com/jae-63/rh-alpoge-blueprint"
+    guide: true
+    covers: "结构草图。"
+    license: "Apache-2.0"
+    note: "个人阅读蓝图，自标“未核验”；分析部分 Apache-2.0。"
+    checked: "indirect"
+
+  - id: paper-mergen-guide
+    group: "guides"
+    type: "paper"
+    research_id: "paper-mergen-guide"
+    cite: ["paper-mergen-guide"]
+    authors: "Gokhan Mergen (prompting), generated with Antigravity/Gemini"
+    title: "Inside the Lean 4 Proof of the Generalized Riemann Hypothesis: A Reader's Guide"
+    date: "2026-11-22"
+    venue: "2026-11-22 · 文稿"
+    url: "https://www.gokhanmergen.com/pubs/grh-reader-guide/GRH_Reader_Friendly_Guide.pdf"
+    guide: true
+    covers: "科普概览。"
+    note: "43 页科普导读，自述未经开发作者撰写或审阅。"
+    checked: "direct"
+
+  - id: data-ai-informalizations
+    group: "guides"
+    type: "tool"
+    research_id: "data-ai-informalizations"
+    cite: ["data-ai-informalizations"]
+    authors: "friederrr (riemann-review), Principia Math, Gokhan Mergen, gilheumpark-bit and others"
+    title: "AI 生成的非形式化尝试（汇总）"
+    date: "2026-11-20 – 22"
+    venue: "2026-11-20 – 22 · 数据与工具"
+    url: "https://github.com/friederrr/riemann-review"
+    guide: true
+    covers: "批量非形式化，覆盖未知或自报。"
+    note: "AI 批量生成的非形式化尝试，均未经专家审阅；其中关于篇幅与新数学比例的数字都未核实。"
+    checked: "unread"
+
+
+  # ---------------------------------------------------------------- other
+  - id: paper-masullo-music
+    group: "other"
+    type: "paper"
+    research_id: "paper-masullo-music"
+    cite: ["paper-masullo-music"]
+    authors: "Alessandro Maria Masullo"
+    title: "The Music of the Primes"
+    date: "2026-11-20 19:13 (+01:00)"
+    venue: "2026-11-20 19:13 (+01:00) · 文稿"
+    url: "https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf"
+    license: "none"
+    note: "940 页的另一份全人工 GRH 证明尝试，路线完全不同（adelic θ 函数、Schauder 基、迹公式），不涉及这份开发或 Lean；已被报告有问题，作者在修订。不是这份开发的导读。"
+    checked: "direct"
+
+  - id: blog-vakil-masullo
+    group: "other"
+    type: "blog"
+    research_id: "blog-vakil-masullo"
+    cite: ["blog-vakil-masullo"]
+    authors: "Ravi Vakil"
+    title: "Hurried Announcement: Alessandro Masullo GRH"
+    date: "2026-11-20；约 8 小时后更新"
+    venue: "2026-11-20；约 8 小时后更新 · 博客"
+    url: "https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/"
+    note: "发布上面那份 940 页的 GRH 尝试；更新中说多人借助 AI 报告了问题，发布者不对其正确性作任何声明。"
+    checked: "indirect"
+
+  - id: alpoge-unreleased-text
+    group: "other"
+    type: "paper"
+    cite: ["alpoge-unreleased-text"]
+    authors: "Levent Alpöge (with Claude)"
+    title: "公告提到的约 25 万页文本（未发布）"
+    date: "未发布"
+    venue: "只见于公告第 2 页脚注 2；没有网址"
+    url: null
+    note: "公告脚注提到的 AI 生成文本，超过 25 万页，作者决定不发布，只发布 Lean。截至 2026-11-22 没有任何地方发布过它；它不是本站的主线。"
+
+  - id: paper-ye-zenodo
+    group: "other"
+    type: "paper"
+    research_id: "paper-ye-zenodo"
+    cite: ["paper-ye-zenodo"]
+    authors: "Ying (Fred) Ye"
+    title: "A Mixed Arakelov and Spectral-Geometric Approach to the Riemann and Dirichlet Generalized Riemann Hypotheses"
+    date: "2026-11-21（v1.0）"
+    venue: "2026-11-21（v1.0） · 文稿"
+    url: "https://zenodo.org/records/24441872"
+    license: "CC BY 4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    note: "另起炉灶的工作稿（Arakelov 与谱几何），不是这份开发的导读；自称链的构造仍未解决；CC BY 4.0。"
+    checked: "indirect"
+
+
+  # ---------------------------------------------------------------- classical
+  - id: davenport-2000
+    group: classical
+    type: book
+    cite: ["Davenport 2000"]
+    authors: "H. Davenport"
+    title: "Multiplicative Number Theory"
+    venue: "3rd ed., Graduate Texts in Mathematics 74, Springer, 2000"
+    date: "2000"
+    url: null
+
+  - id: iwaniec-kowalski-2004
+    group: classical
+    type: book
+    cite: ["Iwaniec–Kowalski 2004"]
+    authors: "H. Iwaniec, E. Kowalski"
+    title: "Analytic Number Theory"
+    venue: "AMS Colloquium Publications 53, 2004"
+    date: "2004"
+    url: null
+
+  - id: montgomery-vaughan-2007
+    group: classical
+    type: book
+    cite: ["Montgomery–Vaughan 2007"]
+    authors: "H. L. Montgomery, R. C. Vaughan"
+    title: "Multiplicative Number Theory I. Classical Theory"
+    venue: "Cambridge University Press, 2007"
+    date: "2007"
+    url: null
+
+  - id: tate-1967
+    group: classical
+    type: book
+    cite: ["Tate 1967"]
+    authors: "J. T. Tate"
+    title: "Fourier analysis in number fields and Hecke's zeta-functions"
+    venue: "in Algebraic Number Theory, Academic Press, 1967, 305–347"
+    date: "1967"
+    url: null
+
+  - id: bost-1996
+    group: classical
+    type: article
+    cite: ["Bost 1996"]
+    authors: "J.-B. Bost"
+    title: "Périodes et isogénies des variétés abéliennes sur les corps de nombres"
+    venue: "Séminaire Bourbaki 1994/95, Astérisque 237 (1996), 115–161"
+    date: "1996"
+    url: null
+
+  - id: howe-1989
+    group: classical
+    type: article
+    cite: ["Howe 1989"]
+    authors: "R. Howe"
+    title: "Transcending classical invariant theory"
+    venue: "J. Amer. Math. Soc. 2 (1989), 535–552"
+    date: "1989"
+    url: null
+
+  - id: harris-taylor-2001
+    group: classical
+    type: book
+    cite: ["Harris–Taylor 2001"]
+    authors: "M. Harris, R. Taylor"
+    title: "The Geometry and Cohomology of Some Simple Shimura Varieties"
+    venue: "Annals of Mathematics Studies 151, Princeton University Press, 2001"
+    date: "2001"
+    url: null
+
+  - id: washington-1997
+    group: classical
+    type: book
+    cite: ["Washington 1997"]
+    authors: "L. C. Washington"
+    title: "Introduction to Cyclotomic Fields"
+    venue: "2nd ed., Graduate Texts in Mathematics 83, Springer, 1997"
+    date: "1997"
+    url: null
+
+  - id: stepanov-1969
+    group: classical
+    type: article
+    cite: ["Stepanov 1969"]
+    authors: "S. A. Stepanov"
+    title: "On the number of points of a hyperelliptic curve over a finite prime field"
+    venue: "Izv. Akad. Nauk SSSR Ser. Mat. 33 (1969), 1171–1181"
+    date: "1969"
+    url: null
+
+  - id: landau-1905
+    group: classical
+    type: article
+    cite: ["Landau 1905"]
+    authors: "E. Landau"
+    title: "Über einen Satz von Tschebyschef"
+    venue: "Math. Ann. 61 (1905), 527–550"
+    date: "1905"
+    url: null

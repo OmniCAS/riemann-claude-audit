@@ -1,0 +1,240 @@
+# How the Lean files in lean/ and Mathlib relate to the concepts of the site.
+#
+#   items:    the formalization items (lean/docs/formalization.json) a concept is linked to; they
+#             are listed, with their state, in the panel "Lean 形式化" of the concept page.
+#   decls:    declarations of lean/, by name (without the namespace `RHAudit.`), in the order
+#             shown. A declaration listed in the registry is shown with its item; another one is
+#             written {name, file} with `file` relative to lean/. Definitions are shown in full,
+#             theorems with their statement only.
+#   mathlib:  Mathlib declarations used as they are: name, module, and the code as it reads in
+#             Mathlib (docstrings and attributes left out). scripts/check_formalization.mjs checks
+#             every line against the Mathlib checkout when lean/.lake is present.
+#   note:     markdown: formulas \( \), concept links [[id]], site links [text](#/…), registry
+#             items [text](#/item/<id>). An entry with a note gives the concept page the section
+#             "Lean 里怎么表达" (outline pages included); one with only `items` does not.
+#
+# The English notes are in content/en/lean-concepts.yaml (one for every entry with a note).
+concepts:
+  riemann-zeta-function:
+    items: [endgame-rh, endgame-lemmas]
+    mathlib:
+      - name: riemannZeta
+        module: Mathlib.NumberTheory.LSeries.RiemannZeta
+        code: |-
+          def riemannZeta := hurwitzZetaEven 0
+      - name: zeta_eq_tsum_one_div_nat_cpow
+        module: Mathlib.NumberTheory.LSeries.RiemannZeta
+        code: |-
+          theorem zeta_eq_tsum_one_div_nat_cpow {s : ℂ} (hs : 1 < re s) :
+              riemannZeta s = ∑' n : ℕ, 1 / (n : ℂ) ^ s := by
+      - name: riemannZeta_residue_one
+        module: Mathlib.NumberTheory.LSeries.RiemannZeta
+        code: |-
+          lemma riemannZeta_residue_one : Tendsto (fun s ↦ (s - 1) * riemannZeta s) (𝓝[≠] 1) (𝓝 1) := by
+      - name: riemannZeta_one_sub
+        module: Mathlib.NumberTheory.LSeries.RiemannZeta
+        code: |-
+          theorem riemannZeta_one_sub {s : ℂ} (hs : ∀ n : ℕ, s ≠ -n) (hs' : s ≠ 1) :
+              riemannZeta (1 - s) = 2 * (2 * π) ^ (-s) * Gamma s * cos (π * s / 2) * riemannZeta s := by
+      - name: riemannZeta_zero
+        module: Mathlib.NumberTheory.LSeries.RiemannZeta
+        code: |-
+          theorem riemannZeta_zero : riemannZeta 0 = -1 / 2 := by
+      - name: riemannZeta_neg_two_mul_nat_add_one
+        module: Mathlib.NumberTheory.LSeries.RiemannZeta
+        code: |-
+          theorem riemannZeta_neg_two_mul_nat_add_one (n : ℕ) : riemannZeta (-2 * (n + 1)) = 0 :=
+      - name: riemannZeta_two
+        module: Mathlib.NumberTheory.LSeries.HurwitzZetaValues
+        code: |-
+          theorem riemannZeta_two : riemannZeta 2 = (π : ℂ) ^ 2 / 6 := by
+      - name: riemannZeta_one
+        module: Mathlib.NumberTheory.Harmonic.ZetaAsymp
+        code: |-
+          lemma riemannZeta_one : riemannZeta 1 = (γ - log (4 * π)) / 2 := by
+      - name: riemannZeta_eulerProduct_tprod
+        module: Mathlib.NumberTheory.EulerProduct.DirichletLSeries
+        code: |-
+          theorem riemannZeta_eulerProduct_tprod (hs : 1 < s.re) :
+              ∏' p : Primes, (1 - (p : ℂ) ^ (-s))⁻¹ = riemannZeta s :=
+    decls: [rh_of_right]
+    note: |-
+      Mathlib 的 ζ 是全函数 `riemannZeta : ℂ → ℂ`，定义为偶 Hurwitz ζ 函数在参数 \(0\) 处的值；后者由 Jacobi θ 函数的 Mellin 变换构造，所以这就是 Riemann 的 θ 函数延拓。它只在 \(\operatorname{Re}s>1\) 上等于级数 \(\sum n^{-s}\)（`zeta_eq_tsum_one_div_nat_cpow`）；在 \(s=1\) 它取约定值 \((\gamma-\log4\pi)/2\)（`riemannZeta_one`），而 `riemannZeta_residue_one` 说 \((s-1)\zeta(s)\to1\)。非对称函数方程 `riemannZeta_one_sub` 要求 \(s\notin\{0,-1,-2,\dots\}\) 且 \(s\neq1\)，`riemannZeta_zero` 与 `riemannZeta_neg_two_mul_nat_add_one` 给出 \(\zeta(0)=-\tfrac12\) 与平凡零点。
+
+      本站的 `rh_of_right` 正是用这几条推出 RH：若 \(\operatorname{Re}s<\tfrac12\) 处 \(\zeta(s)=0\)，把 `riemannZeta_one_sub` 用在 \(1-s\) 上，余弦因子的零点落在平凡零点或 \(s=0\) 上，都被排除（[条目](#/item/endgame-lemmas)）。开发自己的平滑 Chebyshev 函数直接用 Mathlib 的 \(\Lambda\) 与 \(\gamma\) 写成（归档 `src/Formalism/StatementOC.lean`，本站只读过源码）：
+
+      ```lean
+      def Sz (x : ℝ) : ℝ := ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n * (x / n - 1)
+      def Gz (x : ℝ) : ℝ := Sz x - x * Real.log x + (1 + Real.eulerMascheroniConstant) * x
+      ```
+
+  dirichlet-character:
+    mathlib:
+      - name: DirichletCharacter
+        module: Mathlib.NumberTheory.DirichletCharacter.Basic
+        code: |-
+          abbrev DirichletCharacter (R : Type*) [CommMonoidWithZero R] (n : ℕ) := MulChar (ZMod n) R
+      - name: DirichletCharacter.IsPrimitive
+        module: Mathlib.NumberTheory.DirichletCharacter.Basic
+        code: |-
+          def IsPrimitive : Prop := conductor χ = n
+    note: |-
+      模 \(n\) 的 Dirichlet 特征在 Mathlib 里就是 \(\mathbb Z/n\mathbb Z\) 上取值于 \(R\) 的乘法特征 `MulChar (ZMod n) R`，在非单位上取 \(0\)；最终陈述取 \(R=\mathbb C\)。本原的定义是“导子等于模”。平凡特征写作 `1`。
+
+  dirichlet-l-function:
+    items: [final-nonvanishing, final-zeros-all, final-zeros-primitive, endgame-all, endgame-lemmas]
+    mathlib:
+      - name: DirichletCharacter.LFunction
+        module: Mathlib.NumberTheory.LSeries.DirichletContinuation
+        code: |-
+          noncomputable def LFunction (χ : DirichletCharacter ℂ N) (s : ℂ) : ℂ := ZMod.LFunction χ s
+      - name: DirichletCharacter.LFunction_eq_LSeries
+        module: Mathlib.NumberTheory.LSeries.DirichletContinuation
+        code: |-
+          lemma LFunction_eq_LSeries (χ : DirichletCharacter ℂ N) {s : ℂ} (hs : 1 < re s) :
+              LFunction χ s = LSeries (χ ·) s :=
+      - name: DirichletCharacter.LFunction_modOne_eq
+        module: Mathlib.NumberTheory.LSeries.DirichletContinuation
+        code: |-
+          lemma LFunction_modOne_eq {χ : DirichletCharacter ℂ 1} :
+              LFunction χ = riemannZeta := by
+      - name: DirichletCharacter.LFunction_changeLevel
+        module: Mathlib.NumberTheory.LSeries.DirichletContinuation
+        code: |-
+          lemma LFunction_changeLevel {M N : ℕ} [NeZero M] [NeZero N] (hMN : M ∣ N)
+              (χ : DirichletCharacter ℂ M) {s : ℂ} (h : χ ≠ 1 ∨ s ≠ 1) :
+              LFunction (changeLevel hMN χ) s =
+                LFunction χ s * ∏ p ∈ N.primeFactors, (1 - χ p * p ^ (-s)) := by
+      - name: DirichletCharacter.gammaFactor
+        module: Mathlib.NumberTheory.LSeries.DirichletContinuation
+        code: |-
+          noncomputable def gammaFactor (χ : DirichletCharacter ℂ N) (s : ℂ) :=
+            if χ.Even then Gammaℝ s else Gammaℝ (s + 1)
+      - name: DirichletCharacter.IsPrimitive.completedLFunction_one_sub
+        module: Mathlib.NumberTheory.LSeries.DirichletContinuation
+        code: |-
+          theorem completedLFunction_one_sub {χ : DirichletCharacter ℂ N} (hχ : IsPrimitive χ) (s : ℂ) :
+              completedLFunction χ (1 - s) = N ^ (s - 1 / 2) * rootNumber χ * completedLFunction χ⁻¹ s := by
+      - name: DirichletCharacter.LFunction_ne_zero_of_one_le_re
+        module: Mathlib.NumberTheory.LSeries.Nonvanishing
+        code: |-
+          theorem LFunction_ne_zero_of_one_le_re ⦃s : ℂ⦄ (hχs : χ ≠ 1 ∨ s ≠ 1) (hs : 1 ≤ s.re) :
+              LFunction χ s ≠ 0 :=
+    decls: [factor_ne_zero, prim_zero, prim_reflect, endgame_zeros_on_line_all]
+    note: |-
+      `LFunction χ s` 对任意 \(N\ge1\)（`[NeZero N]`）与任意模 \(N\) 的特征定义，不要求本原；它是 Hurwitz ζ 函数的线性组合，在 \(\operatorname{Re}s>1\) 上与级数 `LSeries` 相等（`LFunction_eq_LSeries`），而 `LSeries` 本身在 \(\operatorname{Re}s\le1\) 上取 \(0\)。模 1 时它就是 `riemannZeta`（`LFunction_modOne_eq`）。`LFunction_changeLevel` 是本原与非本原 L 函数之间的 Euler 因子关系；乘积遍历 \(N\) 的全部素因子，整除 \(M\) 的那些因子等于 1。函数方程 `IsPrimitive.completedLFunction_one_sub` 只对本原特征陈述，完全 L 函数用 `gammaFactor`，不含 \(N^{s/2}\)，所以右边出现 \(N^{s-1/2}\) 与根数 `rootNumber χ`。
+
+      本站的末端证明用的正是这几条：`factor_ne_zero` 是 Euler 因子在 \(\operatorname{Re}s>0\) 上不为零，`prim_zero` 用 `LFunction_changeLevel` 把带内零点转到诱导它的本原特征，`prim_reflect` 用函数方程反射，`endgame_zeros_on_line_all` 由半平面非零推出全体特征的临界线（[条目](#/item/endgame-all)）。它们改写自归档的 `Claim.factor_ne_zero`、`Claim.prim_zero`、`Claim.prim_reflect`、`Claim.strip`（`src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`）。
+
+  mathlib-riemann-hypothesis:
+    items: [final-rh, final-zeta-zeros, final-definitions, endgame-rh, endgame-zeta]
+    mathlib:
+      - name: RiemannHypothesis
+        module: Mathlib.NumberTheory.LSeries.RiemannZeta
+        code: |-
+          def RiemannHypothesis : Prop :=
+            ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2
+      - name: riemannZeta_neg_two_mul_nat_add_one
+        module: Mathlib.NumberTheory.LSeries.RiemannZeta
+        code: |-
+          theorem riemannZeta_neg_two_mul_nat_add_one (n : ℕ) : riemannZeta (-2 * (n + 1)) = 0 :=
+      - name: riemannZeta_one_ne_zero
+        module: Mathlib.NumberTheory.Harmonic.ZetaAsymp
+        code: |-
+          lemma riemannZeta_one_ne_zero : riemannZeta 1 ≠ 0 := by
+    decls: [riemannHypothesis, RiemannZetaZerosOnLine, riemannZeta_eq_zero_re, endgame_riemannHypothesis, endgame_zeta_zeros_on_line]
+    note: |-
+      读成数学：若 \(\zeta(s)=0\)，\(s\) 不是 \(-2,-4,\dots\)，且 \(s\neq1\)，则 \(\operatorname{Re}s=\tfrac12\)。被排除的点恰好是 `riemannZeta_neg_two_mul_nat_add_one` 给出的平凡零点；因为 `riemannZeta_one_ne_zero`，条件 \(s\neq1\) 不排除任何零点。
+
+      归档的第一个最终定理 `riemannHypothesis` 的类型就是这个常量；第二个 `riemannZeta_eq_zero_re` 的类型 `RiemannZetaZerosOnLine` 是同一命题的展开写法。两者在归档中由第三方报告核验，本站没有复现（[条目](#/item/final-rh)）。本站认证的 `endgame_riemannHypothesis` 在半平面非零的显式假设下推出它，`endgame_zeta_zeros_on_line` 直接以 `endgame_riemannHypothesis h` 为证明，可见两个命题在定义上相等（[条目](#/item/endgame-rh)、[条目](#/item/endgame-zeta)）。开发自己也以 `Iff.rfl` 证明了 `Claim.zeta_iff : Zeta ↔ RiemannHypothesis`（归档 `src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`）。
+
+  statements-file:
+    items: [final-definitions]
+
+  final-statement-rh:
+    items: [final-rh]
+
+  final-statement-rh-expanded:
+    items: [final-zeta-zeros]
+
+  final-statement-nonvanishing:
+    items: [final-nonvanishing]
+
+  final-statement-critical-line-all:
+    items: [final-zeros-all]
+
+  final-statement-critical-line-primitive:
+    items: [final-zeros-primitive]
+
+  endgame-reduction:
+    items: [endgame-rh, endgame-zeta, endgame-all, endgame-primitive, endgame-lemmas]
+
+  deep-statement-every-character:
+    items: [final-nonvanishing]
+
+  windowed-landau-criterion:
+    mathlib:
+      - name: ArithmeticFunction.vonMangoldt
+        module: Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
+        code: |-
+          noncomputable def vonMangoldt : ArithmeticFunction ℝ :=
+            ⟨fun n => if IsPrimePow n then Real.log (minFac n) else 0, if_neg not_isPrimePow_zero⟩
+      - name: Real.eulerMascheroniConstant
+        module: Mathlib.NumberTheory.Harmonic.EulerMascheroni
+        code: |-
+          noncomputable def eulerMascheroniSeq (n : ℕ) : ℝ := harmonic n - log (n + 1)
+          noncomputable def eulerMascheroniConstant : ℝ := limUnder atTop eulerMascheroniSeq
+    note: |-
+      本站的 `lean/` 里没有这条判据：它只在归档中，本站读过源码，没有用 comparator 核验；归档的证明由第三方报告的全模块内核重放覆盖。平滑 Chebyshev 函数用 Mathlib 的 \(\Lambda\)（`ArithmeticFunction.vonMangoldt`）与 \(\gamma\)（`Real.eulerMascheroniConstant`）写成。窗口与判据在归档 `src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Window.lean` 中逐字是：
+
+      ```lean
+      def HasWindows (S : Set ℝ) (la : ℝ) : Prop :=
+        ∀ y : ℝ, ∃ Y : ℝ, y ≤ Y ∧ ∀ x : ℝ, Y ≤ x → x ≤ Y ^ la → x ∈ S
+
+      def FormBAt (la : ℝ) : Prop :=
+        ∀ θ : ℝ, 0 < θ → θ < 1 → HasWindows {x | Λ.Gm x ≤ x ^ θ} la → Λ.ZeroFreeAbove θ
+      ```
+
+      这里 `Λ` 是层级（`Formalism.HC.Level`），`Λ.Gm` 是 \(G_\Lambda\)，`Λ.ZeroFreeAbove θ` 说 \(K\) 中每个特征的 `DirichletCharacter.LFunction` 在 \(\operatorname{Re}s>\theta\) 上不为零。定理是 `UpperTheory.Comparison₂.formB : ∀ Λ : Level, Λ.FormB`，证明经 `Deduction.zeroFree_of_rpow_window`、`Deduction.lemmaL` 归结到 `Deduction.poleData` 与 `Deduction.landau_window`。振荡形式 `Level.LandauWinAt` 只被定义，没有被使用。
+
+  balance-identity:
+    mathlib:
+      - name: AddChar.sum_eq_ite
+        module: Mathlib.Algebra.Group.AddChar
+        code: |-
+          lemma sum_eq_ite (ψ : AddChar A R) [Decidable (ψ = 0)] :
+              ∑ a, ψ a = if ψ = 0 then ↑(card A) else 0 := by
+      - name: AddChar.sum_apply_eq_ite
+        module: Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
+        code: |-
+          lemma sum_apply_eq_ite [Fintype α] [DecidableEq α] (a : α) :
+              ∑ ψ : AddChar α ℂ, ψ a = if a = 0 then (Fintype.card α : ℂ) else 0 := by
+    note: |-
+      本站的 `lean/` 里没有这条恒等式：它只在归档中，本站读过源码，没有用 comparator 核验。证明所需的全部 Fourier 分析就是 Mathlib 中有限交换群上加法特征的两条正交关系：对一个特征求和（`AddChar.sum_eq_ite`）与对全部特征求和（`AddChar.sum_apply_eq_ite`）。群是 \(\mathfrak G=(\mathbb Z/2)^2\times H\)，在归档中写作 `E0 × H`，`E0 := ZMod 2 × ZMod 2`，\(\Phi\) 是 `InPhi g := g.1.1 = 0`。归档 `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean` 中的陈述逐字是：
+
+      ```lean
+      theorem ch_balance {H : Type} [AddCommGroup H] [Fintype H] [DecidableEq H] (D : ArithData H) (S : Finset ℕ) (hD : HostFactsS D S)
+          (ell : AddChar (E0 × H) ℂ → ℂ) (a : ℝ) (t : H) (w : E0 × H → ℝ) (ha : 0 < a) (hw : ∀ ρ, InPhi ρ → 0 < w ρ)
+          (N : ℕ) (hN : ∀ ρ, InPhi ρ → a / w ρ ≤ N) : (ASK D N a t w : ℂ) - MAIN ell a w = De D ell a t w := by
+      ```
+
+      `ell` 是任意函数，所以恒等式不涉及 L 函数的值。`ASK`、`MAIN`、`De`、`GPsi`、`primVal` 的定义在 `src/Formalism/SizeWindowBrackets/FirstPrimeNeSecondPrime.lean`，那里另有同一命题的 `Prop` 形式 `AskMainBalance`；`De` 中的共轭写作 `starRingEnd ℂ (ψ g)`。
+
+  iterated-theta-lifts:
+    note: |-
+      Mathlib 中没有 theta 提升，本站的 `lean/` 里也没有。归档中“列链”是一个结构（`src/Formalism/LocalRingCardinality/DataKernels.lean`，本站只读过源码），核 `unf` 是任意线性映射：
+
+      ```lean
+      unf : ∀ i, cls i → cls (i + 1) → ((Y i → ℂ) →ₗ[ℂ] (Y (i + 1) → ℂ))
+      ```
+
+      一步算子与列由 `src/Formalism/ThetaLiftIndependence/Statement.lean` 中的两个定义给出，即按 \(1/|\mathrm{stab}|\) 加权的核和及其 \(m\) 次复合：
+
+      ```lean
+      def kerOpM {R ι κ M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
+          [AddCommMonoid N] [Module R N] [Fintype ι]
+          (w : ι → R) (K : ι → κ → (M →ₗ[R] N)) (f : ι → M) : κ → N :=
+        fun j => ∑ i, w i • K i j (f i)
+      ```
+
+      `ColumnChain.K` 取 `w = C.wt i`（即 \(1/|\mathrm{stab}_i(c)|\)）与 `K = C.Kmap i`，`ColumnChain.col` 是 `chainOpM C.wt C.Kmap R.m`。链长由 `RankVal` 中的 `Real.sqrt (s.x * s.delta1) ≤ (R.m : ℝ) ∧ (R.m : ℝ) ≤ 2 * Real.sqrt (s.x * s.delta1)` 规定（`src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean`）。归档自己构造了 `unf := fun _ _ _ => 0` 的实例 `chainEx`（`src/Formalism/LocalRingCardinality/RankBoundMonotoneInDimension.lean`），可见类型本身不要求核是 theta 核。
