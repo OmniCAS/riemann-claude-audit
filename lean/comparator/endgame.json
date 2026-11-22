@@ -1,0 +1,16 @@
+{
+    "challenge_module": "Challenge.Endgame",
+    "solution_module": "Solution.Endgame",
+    "theorem_names": [
+        "RHAudit.endgame_riemannHypothesis",
+        "RHAudit.endgame_zeta_zeros_on_line",
+        "RHAudit.endgame_zeros_on_line_all",
+        "RHAudit.endgame_zeros_on_line_primitive"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

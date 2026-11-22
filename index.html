@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>黎曼猜想 Lean 开发审查</title>
+    <script>
+      // Assets are relative; a path without the trailing slash would resolve them one level up.
+      if (!location.pathname.endsWith("/") && !/\.[a-z0-9]+$/i.test(location.pathname)) {
+        location.replace(location.pathname + "/" + location.search + location.hash);
+      }
+      try {
+        const theme = localStorage.getItem("site-theme");
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#/">
+        <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true">
+          <circle cx="17" cy="17" r="14.5" />
+          <path d="M17 5.5V28.5" />
+          <circle class="brand-dot" cx="17" cy="11.5" r="1.9" />
+          <circle class="brand-dot" cx="17" cy="22.5" r="1.9" />
+        </svg>
+        <span class="brand-text">
+          <strong>黎曼猜想的一份 Lean 开发</strong>
+          <small>陈述 · 结构 · 核验</small>
+        </span>
+      </a>
+      <div class="tools">
+        <button id="lang" class="icon-button" type="button" title="Switch to English">EN</button>
+        <button id="theme" class="icon-button" type="button" title="切换明暗主题">◐</button>
+      </div>
+    </header>
+    <main id="app" class="app"></main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

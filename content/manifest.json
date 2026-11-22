@@ -1,0 +1,125 @@
+{
+  "parts": [
+    {
+      "id": "0",
+      "label": { "zh": "导读", "en": "Orientation" },
+      "title": { "zh": "", "en": "" },
+      "chapters": [
+        { "n": "1", "file": "0/1-overview.md", "status": null },
+        { "n": "2", "file": "0/2-how-to-read.md", "status": null },
+        { "n": "3", "file": "0/3-map.md", "status": null }
+      ]
+    },
+    {
+      "id": "I",
+      "label": { "zh": "第一部", "en": "Part I" },
+      "title": { "zh": "陈述与末端", "en": "Statements and endgame" },
+      "anchors": ["Main.lean", "Statements.lean", "Supplements/Kernels/", "Formalism/GammaFactorNonvanishing/", "Development/AutomorphicArithmetic/CharacterBoxes/"],
+      "chapters": [
+        { "n": "1", "file": "I/1-final-theorems.md", "status": "code-review" },
+        { "n": "2", "file": "I/2-endgame.md", "status": "@endgame" },
+        { "n": "3", "file": "I/3-deep-statement.md", "status": "code-review" }
+      ]
+    },
+    {
+      "id": "II",
+      "label": { "zh": "第二部", "en": "Part II" },
+      "title": { "zh": "解析归约", "en": "Analytic reduction" },
+      "anchors": ["Formalism/SizeWindowBrackets/"],
+      "chapters": [
+        { "n": "1", "file": "II/1-chebyshev-mellin.md", "status": "paper", "skeleton": true },
+        { "n": "2", "file": "II/2-levels.md", "status": "paper", "skeleton": true },
+        { "n": "3", "file": "II/3-windowed-landau.md", "status": "paper" },
+        { "n": "4", "file": "II/4-window-inequality.md", "status": "paper", "skeleton": true }
+      ]
+    },
+    {
+      "id": "III",
+      "label": { "zh": "第三部", "en": "Part III" },
+      "title": { "zh": "算术引擎", "en": "Arithmetic engine" },
+      "chapters": [
+        { "n": "1", "file": "III/1-frames-hosts.md", "status": "paper" },
+        { "n": "2", "file": "III/2-balance-identity.md", "status": "paper", "skeleton": true },
+        { "n": "3", "file": "III/3-character-averaging.md", "status": "paper", "skeleton": true },
+        { "n": "4", "file": "III/4-prime-pair.md", "status": "not-verified", "anchors": ["Formalism/LandauZeroFreeBounds/"] },
+        { "n": "5", "file": "III/5-lattices-slopes.md", "status": "paper" },
+        { "n": "6", "file": "III/6-bookkeeping-divisibility.md", "status": "not-verified", "skeleton": true },
+        { "n": "7", "file": "III/7-identification.md", "status": "not-verified", "skeleton": true }
+      ]
+    },
+    {
+      "id": "IV",
+      "label": { "zh": "第四部", "en": "Part IV" },
+      "title": { "zh": "数据族与迭代 theta 提升", "en": "Families and iterated theta lifts" },
+      "anchors": ["Development/AutomorphicArithmetic/ThetaCorrespondence/"],
+      "chapters": [
+        { "n": "1", "file": "IV/1-scales-ranks.md", "status": "paper" },
+        { "n": "2", "file": "IV/2-column-chain.md", "status": "paper", "skeleton": true },
+        { "n": "3", "file": "IV/3-ties-top-condition.md", "status": "paper", "skeleton": true },
+        { "n": "4", "file": "IV/4-supply-of-hosts.md", "status": "not-verified", "skeleton": true },
+        { "n": "5", "file": "IV/5-non-vacuity.md", "status": "not-verified", "skeleton": true }
+      ]
+    },
+    {
+      "id": "V",
+      "label": { "zh": "第五部", "en": "Part V" },
+      "title": { "zh": "Ш 窗口界", "en": "Tate–Shafarevich window bound" },
+      "anchors": ["Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/"],
+      "chapters": [
+        { "n": "1", "file": "V/1-statement.md", "status": "paper" },
+        { "n": "2", "file": "V/2-sign-splitting.md", "status": "paper", "skeleton": true },
+        { "n": "3", "file": "V/3-minus-part.md", "status": "paper", "skeleton": true },
+        { "n": "4", "file": "V/4-plus-part.md", "status": "not-verified", "skeleton": true },
+        { "n": "5", "file": "V/5-iwasawa-window.md", "status": "not-verified", "skeleton": true },
+        { "n": "6", "file": "V/6-effective-finiteness.md", "status": "not-verified", "skeleton": true }
+      ]
+    },
+    {
+      "id": "VI",
+      "label": { "zh": "第六部", "en": "Part VI" },
+      "title": { "zh": "自守输入", "en": "Automorphic inputs" },
+      "anchors": ["Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/", "Development/AutomorphicArithmetic/Foundations/LocalLanglands/"],
+      "chapters": [
+        { "n": "1", "file": "VI/1-local-global.md", "status": "paper" },
+        { "n": "2", "file": "VI/2-partial-llc.md", "status": "paper" },
+        { "n": "3", "file": "VI/3-galois-construction.md", "status": "not-verified", "skeleton": true },
+        { "n": "4", "file": "VI/4-base-change.md", "status": "not-verified", "skeleton": true }
+      ]
+    },
+    {
+      "id": "VII",
+      "label": { "zh": "第七部", "en": "Part VII" },
+      "title": { "zh": "形式化的文献", "en": "Formalised literature" },
+      "chapters": [
+        { "n": "1", "file": "VII/1-module-bundles.md", "status": "paper" },
+        { "n": "2", "file": "VII/2-catalogue.md", "status": "paper", "skeleton": true },
+        { "n": "3", "file": "VII/3-placeholders.md", "status": "paper" },
+        { "n": "4", "file": "VII/4-examinations.md", "status": "paper", "skeleton": true }
+      ]
+    },
+    {
+      "id": "VIII",
+      "label": { "zh": "第八部", "en": "Part VIII" },
+      "title": { "zh": "代码与核验", "en": "Code and verification" },
+      "chapters": [
+        { "n": "1", "file": "VIII/1-provenance.md", "status": "code-review" },
+        { "n": "2", "file": "VIII/2-build-metaprogramming.md", "status": "code-review" },
+        { "n": "3", "file": "VIII/3-risk-scan.md", "status": "code-review" },
+        { "n": "4", "file": "VIII/4-dependency-graph.md", "status": "code-review", "graph": true },
+        { "n": "5", "file": "VIII/5-community-version.md", "status": "code-review", "skeleton": true },
+        { "n": "6", "file": "VIII/6-third-party.md", "status": "third-party" },
+        { "n": "7", "file": "VIII/7-our-comparator.md", "status": "@endgame" }
+      ]
+    },
+    {
+      "id": "app",
+      "label": { "zh": "附录", "en": "Appendix" },
+      "title": { "zh": "", "en": "" },
+      "appendix": true,
+      "chapters": [
+        { "n": "A", "file": "app/A-open-questions.md", "status": null },
+        { "n": "B", "file": "app/B-sources.md", "status": null, "sources": true }
+      ]
+    }
+  ]
+}

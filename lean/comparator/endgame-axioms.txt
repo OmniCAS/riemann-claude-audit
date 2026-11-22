@@ -1,0 +1,4 @@
+'RHAudit.endgame_riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAudit.endgame_zeta_zeros_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAudit.endgame_zeros_on_line_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAudit.endgame_zeros_on_line_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
