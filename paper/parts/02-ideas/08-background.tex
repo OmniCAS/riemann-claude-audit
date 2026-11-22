@@ -7,7 +7,11 @@ Part~\ref{part:ideas} uses two classical theories: curves over finite fields, fo
 Let $X$ be a smooth projective geometrically irreducible curve of genus $g$ over $\F_q$. Its zeta function $Z(X,T)=\exp\bigl(\sum_{r\ge1}\#X(\F_{q^r})T^r/r\bigr)$ is a rational function $P(T)/((1-T)(1-qT))$ with $P$ of degree $2g$. Weil's theorem, the Riemann hypothesis for $X$, says that the roots of $P$ have absolute value $q^{-1/2}$; it is equivalent to the bounds $|\#X(\F_{q^r})-q^r-1|\le2gq^{r/2}$ for all $r$.
 
 \begin{theorem}[Riemann--Roch]\Std\label{thm:riemann-roch}
-For a divisor $D$ on $X$, $\dim H^0(X,\mathcal O(D))-\dim H^0(X,\mathcal O(K-D))=\deg D+1-g$. In particular $\dim H^0(X,\mathcal O(D))=\deg D+1-g$ if $\deg D>2g-2$.
+For a divisor $D$ on $X$ and a canonical divisor $K$,
+\[
+\dim H^0(X,\mathcal O(D))-\dim H^0(X,\mathcal O(K-D))=\deg D+1-g ;
+\]
+in particular $\dim H^0(X,\mathcal O(D))=\deg D+1-g$ if $\deg D>2g-2$.
 \end{theorem}
 \meta{thm:riemann-roch}{std}{third}{nt}{}{(motivation; not part of the formal chain)}{\A~\S3.1}
 
@@ -26,4 +30,4 @@ Every Hermitian vector bundle $\overline E$ over $\mathcal O_K$ has a unique fil
 \end{theorem}
 \meta{thm:hn}{std}{third}{nt}{}{\lean{Formalism/HarderNarasimhan/}}{\cite{bost1996}; \A~\S3.2}
 
-\Expansion{curves-over-finite-fields,zeta-function-of-curve,hasse-weil-bound,weil-conjectures,function-field-analogy,euclidean-lattice,covolume-gram-determinant,successive-minima,dual-lattice,saturated-sublattice,hermitian-lattices,hermitian-vector-bundles,arakelov-degree,arakelov-slope,harder-narasimhan-filtration,height-of-linear-map}{\emph{algebraic geometry over finite fields}: divisors, Riemann--Roch, the Frobenius and the zeta function of a curve, Weil's theorem and its proofs (\cid{pa-function-fields}); \emph{geometry of numbers}: lattices, covolumes, successive minima, Minkowski's theorems, Hermitian lattices (\cid{pgeo-lattices}); \emph{Arakelov geometry}: Hermitian vector bundles over rings of integers, Arakelov degree and slopes, the Harder--Narasimhan filtration, heights of linear maps (\cid{pgeo-arakelov}).}
+\Concepts{curves-over-finite-fields,zeta-function-of-curve,hasse-weil-bound,weil-conjectures,euclidean-lattice,covolume-gram-determinant,successive-minima,dual-lattice,hermitian-lattices,hermitian-vector-bundles,arakelov-degree,arakelov-slope,harder-narasimhan-filtration,height-of-linear-map}

@@ -1,38 +1,80 @@
 \chapter{The chain of theta lifts}\label{ch:chain}
 
-\emph{The idea.} Over $\Zz$ a single number cannot be made divisible to high order at every prime of a set: there is no derivation of integers. The argument manufactures multiplicity by lifting automorphic forms $m$ times along a tower of totally definite unitary groups $\U(X_0)\to\U(X_1)\to\dots\to\U(X_m)$, the rank growing by $t+1$ at each step. For definite groups automorphic forms are functions on finite sets of genus classes, and a theta lift is a finite sum of a theta kernel over classes; so the lifts are explicit linear maps between finite-dimensional spaces with integral structures. Each lift gains the same divisibility at the inert primes (Chapter~\ref{ch:gain}) and costs one unit of archimedean size (Chapter~\ref{ch:archimedean}). That is exactly the bookkeeping of Stepanov's method.
+Chapter~\ref{ch:idea} described the object that replaces Chebyshev's integer: a family of linear maps between lattices of automorphic forms, built by composing theta lifts. This chapter describes it as far as the accounting of Chapter~\ref{ch:accounting} needs: what a lift is, why its size is Gaussian, how the divisibility at an inert prime depends on the places of a field, and how $m$ lifts are composed. The divisibility itself is the subject of Part~\ref{part:finite}, the size of Part~\ref{part:archimedean}.
 
-\section{Definite unitary groups and theta lifts}\label{sec:definite}
+\section{A theta lift is a matrix}\label{sec:definite}
 
-\begin{definition}\label{def:chain}
-Let $E/F$ be a CM extension and $X_0\subset X_1\subset\dots\subset X_m$ totally definite Hermitian spaces over $E$ with $\dim X_j=k+j(t+1)$. A \emph{chain of lifts} is a sequence of global theta lifts $\Theta_j$ from automorphic forms on $\U(X_{j-1})$ to automorphic forms on $\U(X_j)$, in the stable range, twisted by Hecke characters $\mu_j$ (the lift $\pi\mapsto\pi\boxplus\mu_j[t]$ of the announcement). Each $\Theta_j$ is the operator
+For a totally definite unitary group $\U(V)$ the automorphic quotient is a finite set of classes $L_1,\dots,L_c$ of lattices in a genus (Chapter~\ref{ch:bg-theta}). A function on the group is a vector indexed by the classes, and an integral over the group is the finite sum weighted by $1/|\mathrm{Aut}(L_i)|$. A theta lift between two definite groups is therefore a matrix
 \[
-(\Theta_j\varphi)(c')=\sum_{c}\frac1{|\mathrm{Aut}(c)|}\,\theta_j(c,c')\,\varphi(c)
+(\Theta\varphi)(L')=\sum_{i}\frac1{|\mathrm{Aut}(L_i)|}\,\theta(L_i,L')\,\varphi(L_i),
 \]
-on functions on the class sets, with the theta kernel $\theta_j$. The \emph{column} of $\varphi$ is $\Theta_m\circ\dots\circ\Theta_1(\varphi)$.
+whose entries are values of theta series attached to pairs of lattices. In the argument the forms have weight: they are vectors of polynomials in a matrix variable, and the entries of a lift are derivatives, at the origin, of theta series with a variable,
+\[
+P(\partial)\Theta(0),\qquad\Theta(z)=\sum_{\lambda}e^{-\pi|\lambda|^2}e^{2\pi\langle\lambda,z\rangle}\quad\text{(schematically)},
+\]
+for a polynomial $P$ of degree $a$ \cite[\S\S I.4.1, I.7]{rubinstein}.\footnote{\Ru\ and \J\ stress that in the code the kernels of the lifts are built from derivatives of theta functions; \J\ adds that they are not built from the Weil representation as in a classical theta correspondence \cite[\S4]{jaswal}. \A, \K\ and \Z\ describe the same maps as theta lifts between unitary groups. We have not yet settled from the code how close the kernels of the development are to classical theta lifts; the book calls them theta lifts, as the announcement does.} Two properties of theta series make them the right objects. They are sums over lattices, so after normalisation by a period their values are algebraic integers with arithmetic meaning; and they are Gaussian, so their sizes are computed by Gaussian integrals.
+
+\section{The size is Gaussian}\label{sec:gaussian}
+
+Give the polynomials in a complex variable $z$ the inner product with weight $\pi^{-1}e^{-|z|^2}$. Then the monomials are orthogonal and
+\[
+\|z^a\|^2=\int_\C|z|^{2a}\pi^{-1}e^{-|z|^2}\,dz=\int_0^\infty t^ae^{-t}\,dt=a! ;
+\]
+in several variables $\|z^\nu\|^2=\nu!$. Writing $P=\sum_\nu P_\nu z^\nu$ and $\Theta=\sum_\nu c_\nu z^\nu$, the Cauchy--Schwarz inequality gives
+\[
+|P(\partial)\Theta(0)|^2\le\|P\|^2\sum_\nu\nu!\,|c_\nu|^2,
+\]
+so the squared size of an entry is about $a!$ times a Gaussian norm of the theta function: its logarithm is $a\log a+O(a)$, and Part~\ref{part:archimedean} computes the term of order $a$ exactly \cite[\S I.4.2]{rubinstein}.
+
+The divisibility is measured in the same units. If $\beta$ is a non-zero algebraic integer divisible by $p^e$, the average of $\log|\sigma(\beta)|^2$ over the complex embeddings $\sigma$ is at least $2e\log p$, by the product formula. At inert primes the divisibility of an entry of order $a$ is about $a/p$, and $\sum_{p\le a\ \mathrm{inert}}2\frac ap\log p=a\log a+O(a)$, since the inert primes are half of all primes. So the leading terms of divisibility and size now agree, and the comparison has become a statement about the terms of order $a$. This is the repair of the factor two lost by the lemniscate numbers in Section~\ref{sec:idea-lattices}.
+
+\section{Places, Frobenius and weights}\label{sec:places}
+
+The entries are algebraic numbers in a CM field. For $\zeta$ it is
+\[
+E=\Q\bigl(\zeta_N+\zeta_N^{-1},\sqrt{-q},\sqrt{-d}\bigr),\qquad N=4n,
+\]
+with $n$ a large power of $2$ and two auxiliary primes $q\equiv3\pmod8$, $d\equiv7\pmod{16}$ \cite[\S I.4.4]{rubinstein}; for a general $\psi$ it is the host field of Chapter~\ref{ch:hosts}. Fix one embedding from each pair of complex conjugates, $2n$ \emph{places} in all. The exponent of an inert prime in an entry is not $a(1/p+1/p^3+\cdots)$ but
+\begin{equation}\label{eq:exponent-schematic}
+v_p\ \ge\ \sum_{h\ \mathrm{odd}}\Bigl(\frac a{p^h}-w_h\Bigr)_+-(\text{small losses}),
+\end{equation}
+where $w_h$ is a weight attached to the place reached from the given one by the Frobenius of $p^h$ followed by complex conjugation.\footnote{The two reconstructions explain the subtraction of $w$ differently. \Ru: the polynomial $P$ is a product of minors at the $2n$ places; at the place linked to the given one by the Frobenius of $p^h$ there are about $w_h$ minors, each of which can absorb only one derivative in the linked direction, so the loss at the scale $p^h$ is at most $\min(a/p^h,w_h)$ \cite[\S I.4.3]{rubinstein}. \A: the $w$ are the nodes of the cells, and the gain is a number defined by a closed formula from local quantities at the Frobenius orbits \cite[\S\S4.3, 4.5]{adriazola}. The two descriptions are compatible but not identical; Part~\ref{part:finite} will follow the code.} The Frobenius of $p$ acts on the embeddings through the residue class of $p$ modulo $N$ up to sign and through $\chi_q(p)$. So the places form a table with two rows (the value of $\chi_q$) and $n$ columns (the residue class), and every prime power is assigned to a cell (Section~\ref{sec:table}).
+
+The weights are chosen in two sizes. Put
+\[
+b=\exp(x^\eps),\qquad w\approx b\ \text{at the distinguished cells},\qquad a\approx xb .
+\]
+The elementary identity
+\[
+\Bigl(\frac a{p^h}-w\Bigr)_+=w\Bigl(\frac x{p^h}-1\Bigr)_+\qquad(x=a/w)
+\]
+shows what this achieves. At the distinguished cells only prime powers up to $x$ matter, although one differentiates about $xb$ times; the kernel is the ramp of $G$; and rounding becomes invisible, because each prime power contributes about $b$ times its ramp value, while the losses are of lower order and disappear after division by $b$. At all other cells the weights are small, so the scale $a/w$ is at least $\frac13\exp(x^{\eps/3})$, where the distribution of primes in the relevant progressions is known unconditionally with an error better than any power of $x$ (Chapter~\ref{ch:primes}). Since the weights are integers, $a\ge\frac13\exp(x^{\eps/3})$, which forces $b$ to be exponential in a power of $x$ \cite[\S I.4.3]{rubinstein}.
+
+\section{The chain}\label{sec:chain-def}
+
+\begin{definition}[chain of lifts]\label{def:chain}
+Let $E/F$ be a CM extension and $X_0\subset X_1\subset\dots\subset X_m$ totally definite Hermitian spaces over $E$ with $\dim X_j=N_j=k+j(t+1)$. A \emph{chain of lifts} is a sequence of lifts $\Theta_j$ from forms on $\U(X_{j-1})$ to forms on $\U(X_j)$, the $j$-th of weight $\kappa_j=\frac12(k+(2j-1)(t+1))$, so that the weight rises by $t+1$ at each step. The \emph{column} of a form $\varphi$ is $\Theta_m\circ\dots\circ\Theta_1(\varphi)$.
 \end{definition}
-\meta{def:chain}{core}{third}{rec}{A, K}{the ``column chain'' of a lattice datum; \lean{chain_into} (\lean{Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/LevelChainSharpColumnValuationOfStability.lean:91})}{\A~\S\S4.2--4.3, 4.7; \K~\S\S5.1--5.4; \Z~\S4}
+\meta{def:chain}{core}{third}{rec}{A, K}{the ``column chain'' of a lattice datum; \lean{chain_into} (\lean{Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/LevelChainSharpColumnValuationOfStability.lean:91})}{\A~\S\S4.2--4.3; \K~\S\S5.1--5.4; \Z~\S4; \J~\S4.2}
 
-The lifts raise the weight by $t+1$ at each step: the $j$-th lift has weight $\kappa_j=\frac12(k+(2j-1)(t+1))$ \cite[\S4.3]{adriazola}. The pairing $B_u$ of a word is the composite of the $m$ lifts followed by a pairing with forms on a second unitary group, and it is identified with a Bessel period (Chapter~\ref{ch:seesaw}). The reconstructions describe the auxiliary families of Hermitian spaces with different parameters: \A\ and \K\ use a family of fixed rank and signature $(k+j-1,m-j)$, \Z\ a family $Y_j$ of varying signature; we have not yet settled from the code whether these are the same data (Appendix~\ref{app:comparison}).
+Composing lifts multiplies their matrices, so the exponents of divisibility add: if each lift is divisible at an inert prime $p$ to the exponent \eqref{eq:exponent-schematic}, the composite of $m$ lifts is divisible to $m$ times that exponent. This is the analogue of a function vanishing to order $m$, and it is the reason for composing many lifts.
 
-In the development the kernels, class sets and pairings of a chain are abstract data; that they come from theta lifts is imposed by the conditions of Chapter~\ref{ch:interface}. In this book they are theta lifts from the start.
+The data that the accounting compares are the following \cite[\S4.3]{adriazola}. They live over the ring of integers of a totally complex Galois field $K$ containing the host field. There is one Hermitian lattice $R$, a lattice of forms at the top of the chain, and for each index $u$ in a large finite set $W$ of \emph{words} a Hermitian lattice $N_u$ of rank $d_u$ and a $K$-linear pairing $B_u$ between $N_u\otimes K$ and $R\otimes K$. The pairing is integral on $N_u\times R$ exactly when $\varphi\mapsto B_u(\varphi,\cdot)$ maps $N_u$ into the dual lattice $R^\vee$. The pairing is the composite of the $m$ lifts of the chain of $u$ followed by a pairing with forms on a second unitary group, and it is identified with a Bessel period (Chapter~\ref{ch:seesaw}).\footnote{\A\ and \K\ describe the second family of Hermitian spaces with fixed rank and signature $(k+j-1,m-j)$ at the $j$-th step; \Z\ describes a family $Y_j$ of varying signature. We have not yet settled from the code whether these are the same data.} The weights $a_t$, indexed by a set $T$ of \emph{tops}, are tied to the highest weights of the forms on the unitary group of rank $k$, whose first and last coordinates are $a_t+\frac{k-1}2$ and $-b_t-\frac{k-1}2$, and the $a_t$ lie in a short window above a common size $a$ with $a/b$ within $1$ of $x$. So the variable $x$ of the sum over primes is the ratio of a weight to a node.
 
-\section{Ranks and scales}\label{sec:ranks}
+\section{Sizes}\label{sec:ranks}
 
-\begin{proposition}[ranks and sizes; \cite{adriazola}, Prop.~9.1]\Core\label{prop:ranks}
+\begin{proposition}[ranks and sizes]\label{prop:ranks}
 For $0<\eps<\frac1{52}$ and large $x$ there are integers $n,k,m,t$ with
 \[
-x^{2+8\eps}\le n\le2x^{2+8\eps},\qquad x^{1/2-\eps/16}\le m\le 2x^{1/2-\eps/16},\qquad x^{9/2+10\eps}\le k\le2x^{9/2+10\eps},
+x^{2+8\eps}\le n\le2x^{2+8\eps},\qquad x^{1/2-\eps/16}\le m\le2x^{1/2-\eps/16},\qquad x^{9/2+10\eps}\le k\le2x^{9/2+10\eps},
 \]
-$t\ge k+m+4$, satisfying the size conditions of Proposition~\ref{prop:sizes}. Here $4n$ is the degree of the host field and $m$ the length of the chain.
+$m$ and $k$ even, $t$ odd with $k+m+4\le t$, $3m<t$, $m\le2n\le k$, $m^2\le k+m(t+1)$ and $xm\le k\le n^2x^{1/2-\eps}$. Here $4n$ is the degree of the host field and $m$ the length of the chain.
 \end{proposition}
-\begin{proof}[Sketch]
-The constraints are linear in the logarithms. In the code the range of $m$ is $\sqrt{x\delta_1}\le m\le2\sqrt{x\delta_1}$ with $\delta_1=x^{-\eps/8}$, which is the displayed range. The exponent of $k$ is $\frac92$ because the words are injected into $\{0,1\}^{k-2}$ and their number is $\exp(x^{9/2+O(\eps)})$.
+\begin{proof}
+The constraints are linear in the logarithms of the parameters, and the displayed ranges are compatible: for instance $n^2x^{1/2-\eps}\ge x^{9/2+15\eps}>2x^{9/2+10\eps}$ and $xm\le2x^{3/2}<x^{9/2}$. Choose $n$ a power of $2$ in its range, $m,k$ even in theirs, and $t$ odd and large enough.
 \end{proof}
-\meta{prop:ranks}{core}{third}{rec}{A}{\lean{RankVal} (\lean{AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean:28})}{\A~Props.~9.1, 9.2; \J~Table~3, step~8; \N}
+\meta{prop:ranks}{core}{third}{rec}{A}{\lean{RankVal} (\lean{AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean:28})}{\A~Props.~9.1, 9.2; \J~\S3.5; \N}
 
-\section{What does not work}\label{sec:tests}
+In the code the range of $m$ is written $\sqrt{x\delta_1}\le m\le2\sqrt{x\delta_1}$ with $\delta_1=x^{-\eps/8}$, which is the range above; the parameter $t$ is fixed by a further equation involving $n$ and a power of $x$ that we have not yet decoded. The words are coded by binary strings of length $k-2$; the code allows at most $2^k-3$ of them \cite[\S6]{adriazola}. Why $k$ must be as large as $x^{9/2+10\eps}$ is explained by the error terms of the accounting: the term $xm/k$ of Corollary~\ref{cor:onehalf} needs $k\ge xm$, and the comparison of levels needs $k\le n^2x^{1/2-\eps}$.
 
-Two natural candidates for multiplicity fail at the required rate. These are a power of an auxiliary polynomial, and the Taylor coefficients of a modular form at a CM point (whose $p$-adic valuations at an inert prime grow like $2n/(p^2-1)$, \A~Fig.~6). This is the reason for theta lifts \cite[\S\S4.2--4.4]{adriazola}.
-
-\Expansion{column-chain,column-chain-abstract,iterated-lift-in-ranks,scale,rank-vector,local-theta-correspondence,howe-duality,path-quadric-idea,iterated-lifts-multiplicity-idea}{\emph{the theta correspondence}: theta lifts between definite unitary groups as finite sums over classes, towers of lifts, the stable range (\cid{pau-theta}); \emph{unitary groups}: Hermitian lattices and class sets of definite groups (\cid{pau-unitary}); \emph{the data}: scales, ranks and words (\cid{fa-data}).}
+\Concepts{column-chain,column-chain-abstract,iterated-lift-in-ranks,scale,rank-vector,numerical-profile,words-and-codes,local-theta-correspondence,global-theta-lift,iterated-lifts-multiplicity-idea,lambda-smoothing-idea}

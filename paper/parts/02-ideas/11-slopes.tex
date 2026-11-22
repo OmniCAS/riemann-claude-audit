@@ -1,24 +1,89 @@
 \chapter{Slopes of lattices and Bost's slope inequality}\label{ch:slopes}
 
-\emph{The idea.} Over a number field the count of zeros against poles of a curve has an analogue: Bost's slope inequality. If a lattice injects into a second lattice by a map of small height, the slopes of the first are bounded by those of the second. Divisibility of the map at many primes raises the slope of its source, so the inequality bounds the divisibility by archimedean data. Over $\Zz$ itself it gives back Chebyshev-type bounds from integer determinants.
+Step~4 of Stepanov's proof, the count of zeros against poles, has an arithmetic counterpart: the slope inequality of Bost \cite{bost1996}, built on the slopes of lattices studied by Stuhler and Grayson. If a lattice injects into a second lattice by a map of small norm, the arithmetic degree of the first is bounded by the slopes of the second. Divisibility of the map at many primes raises the arithmetic degree of its source, so the inequality bounds divisibility by archimedean data. Over $\Zz$ the proof takes one page \cite[\S3.2]{adriazola}.
 
-\section{Slopes}\label{sec:slopes}
+\section{Euclidean lattices and their slopes}\label{sec:slopes}
 
-For a Euclidean lattice $\overline E$ write $\widehat{\deg}\,\overline E=-\log\mathrm{covol}(\overline E)$ and $\widehat\mu(\overline E)=\widehat\deg\,\overline E/\mathrm{rk}\,E$. Let $\widehat\mu_{\max}$ be the largest slope of a sublattice, and $\widehat\mu_{\min}$ the smallest slope of a quotient. More generally, for Hermitian vector bundles over $\mathcal O_K$ the normalised Arakelov degree defines $\widehat\mu$, $\widehat\mu_{\max}$ and $\widehat\mu_{\min}$, and the Harder--Narasimhan filtration exists (Stuhler, Grayson).
+A Euclidean lattice $\overline E=(E,\|\cdot\|)$ is a free $\Zz$-module $E$ of finite rank $n\ge1$ with a Euclidean norm on $E\otimes\R$. For a basis $e_1,\dots,e_n$ of $E$ put
+\[
+\mathrm{covol}(\overline E)=\|e_1\wedge\dots\wedge e_n\|=\det(\langle e_i,e_j\rangle)^{1/2},\qquad\widehat\deg\,\overline E=-\log\mathrm{covol}(\overline E),\qquad\widehat\mu(\overline E)=\frac{\widehat\deg\,\overline E}n .
+\]
+A sublattice carries the restricted norm, and a quotient $E/E'$ by a sublattice $E'$ with $E/E'$ free carries the quotient norm. The Gram--Schmidt process gives $\mathrm{covol}(\overline E)=\mathrm{covol}(\overline{E'})\,\mathrm{covol}(\overline{E/E'})$, so
+\begin{equation}\label{eq:deg-additive}
+\widehat\deg\,\overline E=\widehat\deg\,\overline{E'}+\widehat\deg\,\overline{E/E'} .
+\end{equation}
+The \emph{maximal slope} $\widehat\mu_{\max}(\overline E)$ is the supremum of $\widehat\mu(\overline{E'})$ over the non-zero sublattices $E'$. A lattice with many short vectors has large arithmetic degree; for example $\widehat\mu(\Zz^n)=0$ and $\widehat\mu(t\Zz^n)=-\log t$.
+
+\begin{lemma}\label{lem:mumax-finite}
+For every Euclidean lattice, $\widehat\mu_{\max}(\overline E)$ is finite.
+\end{lemma}
+\begin{proof}
+For a sublattice $E'$ of rank $k$ with basis $v_1,\dots,v_k$, the vector $v_1\wedge\dots\wedge v_k$ is a non-zero element of the lattice $\Lambda^kE$ in the Euclidean space $\Lambda^k(E\otimes\R)$, so its norm is at least the length $m_k>0$ of a shortest non-zero vector of $\Lambda^kE$. Hence $\widehat\mu(\overline{E'})\le-\frac1k\log m_k$, and $k$ ranges over $1,\dots,n$.
+\end{proof}
+\meta{lem:mumax-finite}{std}{third}{rec}{A}{(not in the development in this form)}{\A~Lemma~3.2}
+
+\section{The slope inequality over $\Zz$}\label{sec:slope-ineq}
+
+\begin{theorem}[slope inequality over $\Zz$]\label{thm:slope-Z}
+Let $\overline E,\overline F$ be Euclidean lattices, $n=\mathrm{rk}\,E$, and $\varphi\colon E\to F$ an injective $\Zz$-linear map. Write $\|\varphi\|$ for the operator norm of $\varphi\otimes\R$ and put $\|\Lambda^n\varphi\|=\mathrm{covol}(\varphi(E))/\mathrm{covol}(\overline E)$, where $\varphi(E)$ carries the norm of $\overline F$.
+\begin{enumerate}[nosep,label=(\roman*)]
+\item $\widehat\deg\,\overline E\le n\,\widehat\mu_{\max}(\overline F)+\log\|\Lambda^n\varphi\|$.
+\item $\widehat\deg\,\overline E\le n\bigl(\widehat\mu_{\max}(\overline F)+\log\|\varphi\|\bigr)$.
+\item Let $F=F_0\supset F_1\supset\dots\supset F_J$ be sublattices with free quotients $F_i/F_{i+1}$ and $\varphi^{-1}(F_J)=0$. Put $E_i=\varphi^{-1}(F_i)$, give $E_i/E_{i+1}$ and $F_i/F_{i+1}$ the quotient norms, and let $\varphi_i\colon E_i/E_{i+1}\to F_i/F_{i+1}$ be the induced maps. Then
+\[
+\widehat\deg\,\overline E\le\sum_{i=0}^{J-1}\mathrm{rk}(E_i/E_{i+1})\bigl(\widehat\mu_{\max}(\overline{F_i/F_{i+1}})+\log\|\varphi_i\|\bigr).
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$\varphi(E)$ is a sublattice of $F$ of rank $n$, so $-\log\mathrm{covol}(\varphi(E))\le n\,\widehat\mu_{\max}(\overline F)$ by definition, and the left side is $\widehat\deg\,\overline E-\log\|\Lambda^n\varphi\|$; this is (i). The number $\|\Lambda^n\varphi\|$ is the product of the $n$ singular values of $\varphi\otimes\R$, each at most $\|\varphi\|$, so (ii) follows. For (iii), each $\varphi_i$ is injective by the definition of $E_{i+1}$, so $E_i/E_{i+1}$ is free, and $E_J=0$. Applying \eqref{eq:deg-additive} along $E=E_0\supset\dots\supset E_J=0$ gives $\widehat\deg\,\overline E=\sum_i\widehat\deg\,\overline{E_i/E_{i+1}}$, and (ii) applied to each $\varphi_i$ gives the claim.
+\end{proof}
+\meta{thm:slope-Z}{std}{third}{rec}{A}{\lean{slope_inequality_general} (\lean{Formalism/HarderNarasimhan/HarderNarasimhanProofs/SlopeIneq.lean:507}) proves the version over number fields}{\A~Lemma~3.2, Thm.~3.3}
+
+\begin{corollary}[divisibility against size]\label{cor:div-size-lattice}
+Let $T\colon L\to M$ be an injective map of Euclidean lattices of the same rank with $T(L)\subset p^eM$ for a prime $p$. Then
+\[
+e\log p\le\log\|T\|+\widehat\mu_{\max}(\overline M)-\widehat\mu(\overline L).
+\]
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:slope-Z}(ii) to $p^{-e}T\colon L\to M$, whose norm is $p^{-e}\|T\|$, and divide by the rank.
+\end{proof}
+\meta{cor:div-size-lattice}{std}{third}{rec}{A}{---}{\Ru~(I.32)}
+For $L=M=\Zz$ and $T$ multiplication by an integer $\Delta$ this is \eqref{eq:div-size}. It is the form in which Rubinstein states the comparison that the whole argument makes \cite[(I.32)]{rubinstein}.
+
+\emph{The Hilbert determinant again.} Let $E$ be the lattice of integer polynomials of degree $<n$ with the norm of $L^2(0,1)$; in the basis $1,x,\dots,x^{n-1}$ its Gram matrix is $H_n$, so $\widehat\deg\,\overline E=-\frac12\log\det H_n$. Let $\varphi(P)=\bigl(d\int_0^1x^jP(x)\,dx\bigr)_{0\le j<n}\in\Zz^n$, with $d=\mathrm{lcm}(1,\dots,2n-1)$. Its matrix is $dH_n$, so $\log\|\Lambda^n\varphi\|=n\log d+\frac12\log\det H_n$, and $\widehat\mu_{\max}(\Zz^n)=0$ because every sublattice of $\Zz^n$ has an integral Gram determinant. Theorem~\ref{thm:slope-Z}(i) is Proposition~\ref{prop:hilbert}; part~(ii) gives half of its constant \cite[\S3.3]{adriazola}.
+
+\section{Bost's slope inequality}\label{sec:bost}
+
+Over the ring of integers of a number field $K$ the lattices become Hermitian vector bundles (Chapter~\ref{ch:bg-ideas}), the degree is normalised by $[K:\Q]$, and every place contributes to the height of a map.
 
 \begin{theorem}[Bost's slope inequality]\Std\label{thm:bost}
-Let $\varphi\colon E_K\to F_K$ be an injective $K$-linear map between Hermitian vector bundles over $\mathcal O_K$. Then
+Let $\overline E,\overline F$ be Hermitian vector bundles over $\mathcal O_K$ and $\varphi\colon E_K\to F_K$ an injective $K$-linear map. Then
 \[
-\widehat\mu_{\max}(\overline E)\le\widehat\mu_{\max}(\overline F)+h(\varphi),\qquad h(\varphi)=\frac1{[K:\Q]}\sum_{\sigma\colon K\to\C}\log\|\varphi\|_\sigma,
+\widehat\mu_{\max}(\overline E)\le\widehat\mu_{\max}(\overline F)+h(\varphi),\qquad h(\varphi)=\frac1{[K:\Q]}\sum_v\log\|\varphi\|_v,
 \]
-and $\widehat\mu_{\min}(\overline E)\le\widehat\mu_{\max}(\overline F)+h(\varphi)$ when $\varphi$ is only non-zero \cite{bost1996}.
+and the filtered form of Theorem~\ref{thm:slope-Z}(iii) holds with $h(\varphi_i)$ in place of $\log\|\varphi_i\|$ \cite{bost1996}.
 \end{theorem}
 \meta{thm:bost}{std}{third}{rec}{A}{\lean{slope_inequality_general} (\lean{Formalism/HarderNarasimhan/HarderNarasimhanProofs/SlopeIneq.lean:507})}{\A~Thm.~3.3 (over $\Zz$, proved); \K~Part~II; \Z~\S4}
 
-Over a number field, the slope inequality plays the role that the count of zeros against poles plays on a curve. If a lattice $N$ maps into a target $R^\vee$ by a map of small height, and $N$ has large slope because its image is divisible at many primes, then $R^\vee$ must have large slope. If moreover the slope of $R^\vee$ is bounded above by an archimedean computation, the divisibility is bounded. Chapter~\ref{ch:accounting} turns this into a bound for a sum over primes.
+The parallel with Chapter~\ref{ch:stepanov} runs as follows. The lattice $E$ plays the role of the auxiliary space $V$; its arithmetic degree is large when it has many short vectors, which an arithmetic Riemann--Roch theorem or Siegel's lemma provides. The map $\varphi$ evaluates an auxiliary function at the points of interest. The filtration $F_i$ in (iii) is the filtration by order of vanishing, so $\varphi_i$ records the Taylor coefficients of order $i$, and (iii) is the count of zeros against poles. In transcendence proofs the norms $\|\varphi_i\|$ shrink as $i$ grows, by a Schwarz lemma, and this shrinking is the form that multiplicity takes over a number field \cite[\S3.2]{adriazola}.
 
-\section{Primes from an integer determinant}\label{sec:integer-det}
+\section{Powers of a polynomial are not multiplicity}\label{sec:selberg-test}
 
-Over $\Zz$ the slope inequality applied to the evaluation of polynomials gives Chebyshev-type bounds. For the Hilbert matrix, $\det H_n=c_n^4/c_{2n}$ with $c_n=\prod_{k<n}k!$, and Proposition~\ref{prop:hilbert} gives $\psi(N)\ge(\log2)N-O(1)$; a filtered form of the slope inequality, with the filtration by order of vanishing, is the exact analogue of Stepanov's count \cite[\S\S3.2--3.3]{adriazola}. Powers of an auxiliary polynomial do not act as a multiplicity: with the Selberg integral in place of the Hilbert determinant the constants stay below $\log2$ \cite[Prop.~4.3]{adriazola}. Stepanov escapes this over $\F_q$ through the Frobenius. Over $\Zz$ a new source of multiplicity is needed, and the chain of theta lifts is that source.
+The most direct analogue of Stepanov's order of vanishing over $\Zz$ raises the auxiliary polynomial to a power. By Andréief's identity $n!\det H_n=\int_{[0,1]^n}\prod_{i<j}(x_i-x_j)^2\,dx$, so the Hilbert determinant is the case $m=1$ of Selberg's integrals
+\[
+I_{n,m}=\int_{[0,1]^n}\prod_{1\le i<j\le n}(x_i-x_j)^{2m}\,dx_1\cdots dx_n .
+\]
 
-\Expansion{bost-slope-inequality,slope-modification-finite-places,bost-method-transcendence,bost-type-slope-inequality,lattice-invariants-dev,minkowski-convex-body,smith-normal-form,bost-slope-idea}{\emph{Arakelov geometry}: Hermitian vector bundles, slopes, the Harder--Narasimhan filtration, Bost's slope inequality and its use in transcendence (\cid{pgeo-arakelov}); \emph{geometry of numbers}: covolumes, Minkowski's theorem, the Smith normal form (\cid{pgeo-lattices}).}
+\begin{proposition}\label{prop:selberg}
+Let $n\ge2$, $m\ge1$, $N=2m(n-1)+1$. Then $n\,\psi(N)\ge\log(1/I_{n,m})$.
+\end{proposition}
+\begin{proof}
+The integrand is a polynomial with integer coefficients of degree $2m(n-1)$ in each variable. A monomial $\prod_ix_i^{k_i}$ with every $k_i\le2m(n-1)$ has integral $\prod_i(k_i+1)^{-1}$, and each $k_i+1$ divides $d=\mathrm{lcm}(1,\dots,N)$. So $d^nI_{n,m}$ is an integer, positive because the integrand is non-negative and not identically zero; hence $d^nI_{n,m}\ge1$.
+\end{proof}
+\meta{prop:selberg}{std}{third}{rec}{A}{(not in the development)}{\A~Prop.~4.3}
+
+Selberg's closed formula for $I_{n,m}$ shows that the resulting lower bounds for $\psi(N)/N$ approach $\log2$ from below for $m=1,2,4,8$, and a larger power gives a slightly smaller value at the same $N$ \cite[Fig.~5]{adriazola}. The reason is visible in the proof: a power raises the degree in the same proportion as the order of vanishing, so the ratio that decides the constant does not move. Stepanov escapes this proportion through the Frobenius (Step~3 of Theorem~\ref{thm:stepanov}). The test sharpens what a substitute for multiplicity over $\Zz$ must do: it must raise the order of vanishing at a cost smaller than the cost of raising the degree. A chain of theta lifts does this, because each lift gains a credit at every inert prime and costs an archimedean size that is only additive along the chain (Chapter~\ref{ch:accounting}).
+
+\Concepts{euclidean-lattice,covolume-gram-determinant,successive-minima,saturated-sublattice,arakelov-degree,arakelov-slope,harder-narasimhan-filtration,height-of-linear-map,bost-slope-inequality,bost-type-slope-inequality,bost-method-transcendence,slope-modification-finite-places,bost-slope-idea}

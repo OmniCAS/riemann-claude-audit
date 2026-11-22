@@ -1,18 +1,60 @@
 \chapter{Stepanov's method}\label{ch:stepanov}
 
-\emph{The idea.} Over a finite field the Riemann hypothesis for a curve is a bound for its number of rational points. Stepanov's method builds an auxiliary function that vanishes to high order at every rational point and has controlled poles. The count of zeros against poles then bounds the number of points, with two errors that pull in opposite directions as the order of vanishing grows. Their balance gives the square-root error. This chapter is the model of the whole argument.
+The announcement calls the argument a descendant of Stepanov's proof of the Riemann hypothesis for curves over finite fields. Over a finite field the Riemann hypothesis for a curve is an inequality for its number of rational points. Stepanov's method builds an auxiliary function that vanishes to high order at every rational point and has controlled poles, and counts zeros against poles. The two errors pull in opposite directions as the order of vanishing grows, and their balance gives the square-root error. We give Bombieri's form of the proof in full \cite{bombieri1974}, following \cite[\S3.1]{adriazola}, because each of its five steps has a counterpart later in the book.
 
-\section{The theorem and the auxiliary function}\label{sec:stepanov}
+\section{The theorem}\label{sec:stepanov}
 
+Let $q$ be a power of a prime $p$, and let $X$ be a smooth projective geometrically irreducible curve of genus $g$ over $\F_q$. Fix a rational point $P_0$. For $k\ge0$ let $L(k)$ be the space of rational functions on $X$ that are regular away from $P_0$ and have a pole of order at most $k$ at $P_0$. Riemann--Roch (Theorem~\ref{thm:riemann-roch}) gives $k+1-g\le\dim L(k)\le k+1$, with equality on the left for $k\ge2g-1$.
 
 \begin{theorem}[Stepanov, Bombieri]\Std\label{thm:stepanov}
-Let $X$ be a smooth projective geometrically irreducible curve of genus $g$ over $\F_q$ with $q=q_0^2$ and $q_0>(g+1)^2$. Then $\#X(\F_q)\le q+(2g+1)\sqrt q+1$ \cite{stepanov1969,bombieri1974}. Together with the lower bound obtained from a Galois cover and with the rationality of the zeta function, this gives Weil's theorem.
+If $q=q_0^2$ is a square with $q_0>(g+1)^2$, the number $N$ of $\F_q$-rational points of $X$ satisfies $N\le q+(2g+1)\sqrt q$.
 \end{theorem}
-\meta{thm:stepanov}{std}{third}{rec}{A}{(motivation; the Riemann hypothesis over finite fields is only stated in the development, \lean{WeilOneD}, \lean{WeilOneP})}{\A~Thm.~3.1; \J~Table~2}
+\begin{proof}
+If $N=0$ there is nothing to prove, so fix a rational point $P_0$. Let $M$ be a power of $p$ with $M\le q$, and let $\ell,n$ be positive integers with $\ell M<q$.
 
-\begin{proof}[Sketch, after Bombieri]
-Let $M=q_0$, a power of the characteristic, $n=M+2g$ and $\ell=\lfloor gM/(g+1)\rfloor+g+1$. Consider the functions $\sum_ia_i^Mb_i^q$ with $a_i$ in the Riemann--Roch space of $\ell P_0$ and $b_i$ in that of $nP_0$. Since $f\mapsto f^M$ and $f\mapsto f^q=f\circ F$ are additive, one finds by Riemann--Roch a non-zero such function that vanishes at every rational point $P\ne P_0$, to order at least $M$, while its pole order at $P_0$ is at most $\ell M+nq$. Counting zeros against poles gives $M(\#X(\F_q)-1)\le\ell M+nq$, that is $\#X(\F_q)-1\le\ell+nq/M$. The two terms balance at $M=\sqrt q$, where they give the bound; with $M=1$ one gets only $(2g+1)q+g+1$ \cite[\S3.1]{adriazola}.
+\emph{Step 1: the auxiliary space.} Choose a basis $a_1,\dots,a_r$ of $L(\ell)$ with pairwise distinct pole orders at $P_0$, and let $V$ be the set of functions
+\[
+f=\sum_{i=1}^ra_i^M\,b_i^q,\qquad b_i\in L(n).
+\]
+If $f=0$ while some $b_i\ne0$, two non-zero terms have equal pole order at $P_0$, so $M(\mathrm{ord}\,a_i-\mathrm{ord}\,a_j)=q(\mathrm{ord}\,b_j-\mathrm{ord}\,b_i)$ for some $i\ne j$. The left side is a non-zero integer of absolute value at most $\ell M<q$ and the right side is a multiple of $q$, which is impossible. So the $b_i$ are determined by $f$, and $\dim V=\dim L(\ell)\dim L(n)\ge(\ell+1-g)(n+1-g)$.
+
+\emph{Step 2: the comparison map.} By Step~1, $\delta\colon V\to L(\ell M+n)$, $\delta(f)=\sum_ia_i^Mb_i$, is well defined and $\F_q$-linear. Its kernel is non-zero as soon as
+\begin{equation}\label{eq:stepanov-dim}
+(\ell+1-g)(n+1-g)>\ell M+n+1-g .
+\end{equation}
+
+\emph{Step 3: multiplicity.} Let $f\ne0$ with $\delta(f)=0$, and let $P\ne P_0$ be rational. Since $b_i(P)^q=b_i(P)$, $f(P)=\delta(f)(P)=0$. Moreover $f=\bigl(\sum_ia_ib_i^{q/M}\bigr)^M$, so $f$ vanishes to order at least $M$ at $P$.
+
+\emph{Step 4: zeros against poles.} A non-zero rational function has as many zeros as poles. The poles of $f$ lie at $P_0$ and number at most $\ell M+nq$, so
+\begin{equation}\label{eq:stepanov-count}
+M(N-1)\le\ell M+nq,\qquad N-1\le\ell+\frac{nq}M .
+\end{equation}
+
+\emph{Step 5: the parameters.} Take $n=M+2g$ and $\ell=\lfloor gM/(g+1)\rfloor+g+1$. Then $\ell(g+1)>g(M+g+1)$, which is \eqref{eq:stepanov-dim}, and \eqref{eq:stepanov-count} reads $N-1\le q+\ell+2gq/M$. Take $M=q_0$. The hypothesis $q_0>(g+1)^2$ gives $\ell<q_0$, so $\ell M<q$, and $N-1<q+q_0+2gq_0$.
 \end{proof}
-The order of vanishing $M$ is the multiplicity. The argument of this book follows the same pattern. The sum over primes plays the role of the rational points, divisibility at the inert primes plays the role of vanishing, and Bost's slope inequality plays the role of counting zeros against poles. The multiplicity $m$ is the length of a chain of theta lifts (Part~\ref{part:accounting}).
+\meta{thm:stepanov}{std}{third}{rec}{A}{(not in the development; the Riemann hypothesis over finite fields is only stated there, \lean{WeilOneD}, \lean{WeilOneP})}{\A~Thm.~3.1; \J~Table~2}
 
-\Expansion{stepanov-method,bombieri-stepanov,hasse-weil-bound,weil-bound-character-sums,grothendieck-lefschetz-trace,etale-cohomology-basics,stepanov-determinant-idea,function-field-analogy}{\emph{algebraic geometry over finite fields}: Riemann--Roch spaces, the Frobenius, Bombieri's form of Stepanov's method, the passage from point counts to the zeta function; for comparison, \'etale cohomology and the Lefschetz trace formula (\cid{pa-function-fields}).}
+\section{The balance}\label{sec:stepanov-balance}
+
+Before the final choice the error in \eqref{eq:stepanov-count} is $\ell+2gq/M$ with $\ell$ close to $M$: one term grows with the order of vanishing $M$, the other decreases. With $M=1$ the bound reads $N-1\le(2g+1)q+g+1$, whose main term is already too large. The two terms balance at $M=\sqrt q$, and that gives the square-root error. Applied to all finite extensions $\F_{q^r}$, and combined with a lower bound obtained in the same way from a Galois cover and with the rationality of the zeta function, this gives Weil's theorem: the roots of the numerator of $Z(X,T)$ have absolute value $q^{-1/2}$ \cite{bombieri1974}. Adriazola compares Theorem~\ref{thm:stepanov} with computed point counts for the curve $y^2=x^3+x+1$ over $\F_{p^2}$, $5\le p<4000$ \cite[Fig.~2]{adriazola}.
+
+The dictionary with the rest of the book is the following.
+\begin{center}
+\small
+\begin{tabular}{@{}R{0.42\linewidth}R{0.48\linewidth}@{}}
+\toprule
+Stepanov--Bombieri & the route\\
+\midrule
+rational points of $X$ & primes $p$ inert in $\Q(\sqrt{-d})$, at the scale $x$\\
+auxiliary space $V$ & lattices $N_u$ of automorphic forms (Chapter~\ref{ch:chain})\\
+vanishing to order $M$ at each point & divisibility of the composite of $m$ lifts at each inert prime (Part~\ref{part:finite})\\
+counting zeros against poles & Bost's slope inequality and the frame theorem (Chapters~\ref{ch:slopes}, \ref{ch:frame})\\
+degree of $f$ at $P_0$ & heights of the period maps and covolumes (Part~\ref{part:archimedean})\\
+balance at $M=\sqrt q$ & balance at $m=\sqrt x$ (Chapter~\ref{ch:accounting})\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One feature of Step~3 matters later. The Frobenius makes $f$ agree with the much smaller function $\delta(f)$ at every rational point. So the order of vanishing $M$ is paid for by the dimension of $L(\ell M+n)$ and not by the degree of $f$. A substitute for multiplicity must likewise raise the order of vanishing at a cost smaller than the cost of raising the degree; Section~\ref{sec:selberg-test} shows that the naive substitute over $\Zz$ fails this test.
+
+\Concepts{curves-over-finite-fields,zeta-function-of-curve,stepanov-method,bombieri-stepanov,hasse-weil-bound,weil-conjectures,function-field-analogy,stepanov-determinant-idea}

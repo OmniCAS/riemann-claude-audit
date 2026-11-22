@@ -43,8 +43,9 @@
 % Every numbered result is either specific to this argument (core: to be proved in full here)
 % or a standard input (stated precisely and cited). Formal artefacts are omitted from the body
 % (Appendix B).
-\newcommand{\Core}{\textsuperscript{\,\textsf{\color{violet}core}}}
-\newcommand{\Std}{\textsuperscript{\,\textsf{\color{teal}standard}}}
+% \Core and \Std are kept as silent markers for the generated tables; \New is printed.
+\newcommand{\Core}{}
+\newcommand{\Std}{}
 \newcommand{\New}{\textsuperscript{\,\textsf{\color{red!70!black}new}}}
 
 % ---- metadata of a result, collected for Appendix C; prints nothing -------
@@ -64,9 +65,11 @@
 \makeatletter
 \newcommand{\cids}[1]{\@for\@cidtmp:=#1\do{\expandafter\cid\expandafter{\@cidtmp}\hskip0.6em plus 0.3em\relax}}
 \makeatother
-\newcommand{\Expansion}[2]{\par\bigskip\noindent\fcolorbox{teal!60!black}{teal!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small\raggedright\textbf{Planned expansion of this chapter (\daibu).}\par\smallskip
-\textit{Concepts to define and explain} (ids of the concept registry):\par\cids{#1}\par\smallskip
-\textit{Background to develop:} #2}}\par\medskip}
+\newcommand{\Expansion}[2]{\par\bigskip\noindent\fcolorbox{teal!60!black}{teal!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small\raggedright\textbf{What this chapter will explain (\daibu).}\par\smallskip
+\textit{Concepts} (ids of the concept registry):\par\cids{#1}\par\smallskip
+\textit{Background:} #2}}\par\medskip}
+% written chapters: the concepts they define, as ids of the concept registry shared with the website
+\newcommand{\Concepts}[1]{\par\bigskip\noindent{\small\raggedright\textit{Concepts of this chapter} (ids of the concept registry): \cids{#1}\par}\medskip}
 
 % ---- status labels (introduction and appendices) ---------------------------
 \newcommand{\stag}[2]{\colorbox{#1!12}{\strut\footnotesize\textsf{#2}}}
@@ -116,5 +119,6 @@
 \makeatother
 \emergencystretch=3em
 \raggedbottom
+\setlength{\skip\footins}{10pt plus 4pt minus 3pt}
 \let\cleardoublepage\clearpage
 \setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}

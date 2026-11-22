@@ -1,39 +1,75 @@
 \chapter{Background: Dirichlet $L$-functions and Mellin transforms}\label{ch:bg-analytic}
 
-This chapter collects the classical facts that Part~\ref{part:analytic} uses, with references; nothing in it is new. Standard references are \cite{davenport} for $L$-functions and \cite{landau1905} for Landau's theorem.
+This chapter collects the classical facts that Part~\ref{part:analytic} uses. A reader who knows Davenport's book \cite{davenport} can skip it; we prove only Landau's theorem, because the windowed version of Chapter~\ref{ch:landau} is a variation on its proof.
 
-\section{Characters and $L$-functions}\label{sec:bg-characters}
+\section{Dirichlet characters}\label{sec:bg-characters}
 
-A Dirichlet character modulo $N$ is a homomorphism $(\Zz/N)^\times\to\C^\times$, extended by $0$ to the integers not prime to $N$. It is \emph{induced} by a character $\chi^*$ modulo $N^*\mid N$ if $\chi(n)=\chi^*(n)$ for $(n,N)=1$; the smallest such $N^*$ is the \emph{conductor}, and $\chi$ is \emph{primitive} if its conductor is $N$. The \emph{parity} $\mathfrak a\in\{0,1\}$ is defined by $\chi(-1)=(-1)^{\mathfrak a}$. For $\Re s>1$, $L(s,\chi)=\sum_n\chi(n)n^{-s}=\prod_p(1-\chi(p)p^{-s})^{-1}$.
+A Dirichlet character modulo $N$ is a homomorphism $\chi\colon(\Zz/N)^\times\to\C^\times$, extended to $\Zz$ by $\chi(n)=\chi(n\bmod N)$ for $(n,N)=1$ and $\chi(n)=0$ otherwise. The characters modulo $N$ form a group of order $\varphi(N)$, and they satisfy the orthogonality relations
+\[
+\sum_{\chi\bmod N}\chi(a)\overline{\chi(b)}=\begin{cases}\varphi(N)&a\equiv b\pmod N,\ (ab,N)=1,\\0&\text{otherwise.}\end{cases}
+\]
+If $N^*\mid N$ and $\chi^*$ is a character modulo $N^*$, then $\chi(n)=\chi^*(n)$ for $(n,N)=1$, $\chi(n)=0$ otherwise, defines a character modulo $N$ \emph{induced} by $\chi^*$. Every character is induced by a unique \emph{primitive} character, one not induced from a smaller modulus; its modulus is the \emph{conductor} of $\chi$. The \emph{parity} $\mathfrak a\in\{0,1\}$ of $\chi$ is defined by $\chi(-1)=(-1)^{\mathfrak a}$. The quadratic character of an imaginary quadratic field $\Q(\sqrt{-d})$, $d\equiv3\pmod4$ prime, is the Legendre symbol $\chi(n)=(n/d)$ for $n$ prime to $d$; it is odd, and an odd prime $p\ne d$ is \emph{inert} in $\Q(\sqrt{-d})$ when $\chi(p)=-1$ and \emph{split} when $\chi(p)=1$.
+
+\section{$L$-functions}\label{sec:bg-lfunctions}
+
+For $\Re s>1$ put $L(s,\chi)=\sum_{n\ge1}\chi(n)n^{-s}=\prod_p(1-\chi(p)p^{-s})^{-1}$; for the trivial character modulo $1$ this is $\zeta(s)$. Taking logarithmic derivatives,
+\[
+-\frac{L'}{L}(s,\chi)=\sum_{n\ge1}\frac{\Lambda(n)\chi(n)}{n^s}\qquad(\Re s>1).
+\]
 
 \begin{proposition}[imprimitive characters]\Std\label{prop:induced}
 If $\chi$ modulo $N$ is induced by $\chi^*$, then $L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}(1-\chi^*(p)p^{-s})$ for all $s$.
 \end{proposition}
+\begin{proof}
+For $\Re s>1$ compare the Euler products: they differ exactly in the factors at the primes $p\mid N$, where $\chi(p)=0$. Both sides are meromorphic in $s$, so the identity persists.
+\end{proof}
 \meta{prop:induced}{std}{third}{nt}{}{Mathlib (\lean{DirichletCharacter.LFunction})}{\cite[Ch.~5]{davenport}}
 
-\begin{theorem}[functional equations]\Std\label{thm:fe}
+\begin{theorem}[functional equations and non-vanishing on $\Re s=1$]\Std\label{thm:fe}
 \leavevmode
 \begin{enumerate}[nosep,label=(\alph*)]
-\item $\zeta$ continues meromorphically to $\C$ with a single simple pole at $s=1$, and $\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\zeta(s)$; moreover $\zeta(0)=-\frac12$.
-\item For a primitive $\chi\ne1$ modulo $N$ of parity $\mathfrak a$, $\Lambda(s,\chi)=\Gamma_\R(s+\mathfrak a)L(s,\chi)$ is entire and $\Lambda(1-s,\chi)=\epsilon(\chi)N^{s-1/2}\Lambda(s,\overline\chi)$ with $|\epsilon(\chi)|=1$.
-\item $\zeta(s)\ne0$ and $L(s,\chi)\ne0$ for $\Re s\ge1$ ($s\ne1$), and $\Gamma$ has no zeros.
+\item $\zeta$ continues meromorphically to $\C$ with a single simple pole, at $s=1$ with residue $1$, and $\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\zeta(s)$; moreover $\zeta(0)=-\frac12$ and $\frac{\zeta'}{\zeta}(s)=-\frac1{s-1}+\gamma+O(s-1)$.
+\item For a primitive $\chi\ne1$ modulo $N$ of parity $\mathfrak a$, $\Lambda(s,\chi)=(N/\pi)^{(s+\mathfrak a)/2}\Gamma((s+\mathfrak a)/2)L(s,\chi)$ is entire and $\Lambda(1-s,\overline\chi)=\epsilon(\chi)\Lambda(s,\chi)$ with $|\epsilon(\chi)|=1$.
+\item $\zeta(s)\ne0$ and $L(s,\chi)\ne0$ for $\Re s\ge1$ ($s\ne1$ for $\zeta$), $\zeta$ has no zeros on the real interval $(0,1)$, and $\Gamma$ has no zeros.
+\item (Mertens and Chebyshev) $\sum_{n\le x}\Lambda(n)/n=\log x+O(1)$ and $\psi(x)=\sum_{n\le x}\Lambda(n)=O(x)$; for $\chi\ne1$ the sums $\sum_{n\le x}\Lambda(n)\chi(n)/n$ are bounded.
 \end{enumerate}
 \end{theorem}
-\meta{thm:fe}{std}{third}{nt}{}{Mathlib (\lean{riemannZeta_one_sub}, \lean{DirichletCharacter.LFunction}); the development's \lean{Formalism/GammaFactorNonvanishing/}}{\cite[Ch.~8, 9, 12]{davenport}}
+\meta{thm:fe}{std}{third}{nt}{}{Mathlib (\lean{riemannZeta_one_sub}, \lean{DirichletCharacter.LFunction}); \lean{Formalism/GammaFactorNonvanishing/}}{\cite[Ch.~1, 4, 7, 9]{davenport}; \A~\S2.1}
 
-\section{Prime sums, Mellin transforms and Landau's theorem}\label{sec:bg-mellin}
+The zeros of $\zeta$ in $0<\Re s<1$ are the \emph{non-trivial} zeros; the others are the trivial zeros $-2,-4,\dots$. RH says that the non-trivial zeros lie on $\Re s=\frac12$; GRH for $L(s,\chi)$ says the same of its zeros in $0<\Re s<1$.
 
-For $\Re s>1$, $-\frac{L'}{L}(s,\chi)=\sum_n\Lambda(n)\chi(n)n^{-s}$. Partial summation and the Mellin transform translate between sums over prime powers and logarithmic derivatives. The basic kernel is
+\section{Mellin transforms and Landau's theorem}\label{sec:bg-mellin}
+
+For a locally integrable function $H$ on $[1,\infty)$ the Mellin transform $A(s)=\int_1^\infty H(x)x^{-s-1}dx$ is, after the substitution $x=e^u$, the Laplace transform $\int_0^\infty H(e^u)e^{-su}du$. If $|H(x)|\le Bx$, it converges absolutely and is holomorphic for $\Re s>1$, and
 \[
-\frac1{2\pi i}\int_{(c)}y^s\,\frac{ds}{s(s-1)}=\Bigl(y-1\Bigr)_+\qquad(c>1,\ y>0),
+\frac{(-1)^k}{k!}A^{(k)}(\sigma)=\int_0^\infty H(e^u)\,e^{-\sigma u}\,\frac{u^k}{k!}\,du\qquad(\sigma>1).
 \]
-so that weighting $\Lambda(n)$ by $(x/n-1)_+$ corresponds to dividing $-\frac{L'}{L}(s)$ by $s(s-1)$. The explicit formula expresses these smoothed sums by the zeros \cite[Ch.~17]{davenport}; the argument of this book uses only the Mellin identity, not the explicit formula.
+The basic kernel of this book is the ramp. For $n\ge1$ and $\Re s>1$,
+\[
+\int_1^\infty\Bigl(\frac xn-1\Bigr)_+x^{-s-1}\,dx=\int_n^\infty\Bigl(\frac xn-1\Bigr)x^{-s-1}\,dx=\frac{n^{-s}}{s(s-1)},
+\]
+so weighting $\Lambda(n)$ by $(x/n-1)_+$ corresponds to dividing $-\zeta'/\zeta$ by $s(s-1)$. Inverting, $(y-1)_+=\frac1{2\pi i}\int_{(c)}y^s\frac{ds}{s(s-1)}$ for $c>1$ and $y>0$.
 
 \begin{theorem}[Landau]\Std\label{thm:landau-classical}
-Let $f\ge0$ be locally integrable on $[0,\infty)$ and let $F(s)=\int_0^\infty f(u)e^{-su}\,du$ converge for $\Re s>\sigma_c$ and not for $\Re s<\sigma_c$. Then $F$ cannot be continued analytically to a neighbourhood of $s=\sigma_c$ \cite{landau1905}.
+Let $f\ge0$ be locally integrable on $[0,\infty)$, and let $F(s)=\int_0^\infty f(u)e^{-su}\,du$ have abscissa of convergence $\sigma_c$. Then $F$ cannot be continued analytically to any neighbourhood of $s=\sigma_c$.
 \end{theorem}
-\meta{thm:landau-classical}{std}{third}{nt}{}{used inside the windowed version, \lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/}}{\cite{landau1905}; \A~\S2; \Ru~Part~II}
+\begin{proof}
+Suppose $F$ continues to a disc around $\sigma_c$ of radius $2\delta$. Then $F$ is holomorphic on a disc around $\sigma_0=\sigma_c+1$ of radius $1+\delta$, so its Taylor series at $\sigma_0$ converges at $s=\sigma_c-\delta$:
+\[
+F(\sigma_c-\delta)=\sum_{k\ge0}\frac{F^{(k)}(\sigma_0)}{k!}(-1-\delta)^k=\sum_{k\ge0}\int_0^\infty f(u)e^{-\sigma_0u}\frac{((1+\delta)u)^k}{k!}\,du .
+\]
+Every term is non-negative because $f\ge0$, so by monotone convergence the sum may be taken inside the integral, and it gives $\int_0^\infty f(u)e^{-(\sigma_c-\delta)u}\,du<\infty$. The integral therefore converges at $\sigma_c-\delta$, which contradicts the definition of $\sigma_c$.
+\end{proof}
+\meta{thm:landau-classical}{std}{third}{rec}{Ru}{used inside the windowed version, \lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/}}{\cite{landau1905}; \Ru~\S I.1; \A~\S2}
 
-Applied to $Cx^\theta-G(x)\ge0$, Landau's theorem shows that a one-sided bound for $G$ rules out zeros in $\Re s>\theta$. Chapter~\ref{ch:landau} needs a version in which the bound holds only on windows, and this requires a different proof.
+\begin{corollary}[one-sided criterion]\label{cor:one-sided}
+Let $0<\theta<1$. If $G(x)\le Cx^\theta$ for all large $x$, then $\zeta(s)\ne0$ for $\Re s>\theta$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:landau-classical} to $f(u)=Ce^{\theta u}-G(e^u)$, which is non-negative for large $u$ (the finite initial segment changes $F$ by an entire function). Its transform is $C/(s-\theta)-F_G(s)$, where $F_G$ is the Mellin transform of $G$ computed in Proposition~\ref{prop:mellin}. On the real axis to the right of $\theta$ the only possible singularities of $F_G$ are real zeros of $\zeta$ in $(0,1)$, and there are none, so the abscissa of convergence is at most $\theta$. The integral then converges, and is holomorphic, for $\Re s>\theta$, and a zero of $\zeta$ there would be a pole of $F_G$.
+\end{proof}
+\meta{cor:one-sided}{std}{third}{rec}{Ru}{---}{\Ru~\S I.1}
 
-\Expansion{dirichlet-series,dirichlet-character,primitive-character-conductor,induced-character,character-parity,dirichlet-l-function,l-function-imprimitive-factors,completed-dirichlet-l-function,functional-equation-dirichlet,functional-equation-zeta,gamma-function,l-nonvanishing-re-one,von-mangoldt-function,log-derivative-l,chebyshev-functions,mellin-transform,laplace-transform,perron-formula,contour-shift-residues,landau-nonnegative-coefficients,explicit-formula,rh-and-prime-error}{\emph{analytic number theory}: Dirichlet series and their abscissae, characters and Gauss sums, the analytic continuation and functional equations of $\zeta$ and $L(s,\chi)$, non-vanishing on $\Re s=1$, the explicit formula and the equivalence of RH with a square-root error for $\psi(x)$ (\cid{pa-zeta}, \cid{pa-dirichlet}, \cid{pa-primes}); \emph{complex analysis}: Mellin and Laplace transforms, Perron's formula, Cauchy estimates and Landau's theorem on integrals with coefficients of one sign (\cid{pa-tools}).}
+The windowed version needed in this book cannot use the full half-line of $u$, and its proof replaces the monotone convergence argument by an estimate for single Taylor coefficients (Chapter~\ref{ch:landau}).
+
+\Concepts{dirichlet-series,dirichlet-character,character-orthogonality,primitive-character-conductor,induced-character,character-parity,quadratic-character-field,dirichlet-l-function,l-function-imprimitive-factors,completed-dirichlet-l-function,functional-equation-dirichlet,functional-equation-zeta,gamma-function,l-nonvanishing-re-one,mertens-estimates,von-mangoldt-function,log-derivative-l,mellin-transform,laplace-transform,perron-formula,landau-nonnegative-coefficients,riemann-hypothesis,grh-dirichlet}

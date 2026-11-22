@@ -1,24 +1,84 @@
 \chapter{The sum over inert primes}\label{ch:inert}
 
-\emph{The idea.} The divisibility gained along the chain lives at the primes $p$ that are inert in an imaginary quadratic field $\Q(\sqrt{-d})$. A prime of this kind contributes the credit $\sum_{i\ \mathrm{odd}}a/p^i$, the odd half of the $p$-adic valuation of a factorial, and this is exactly what the chain can produce (Part~\ref{part:finite}). Summed over the inert primes with the weights $\log p$, the credits are, up to an explicit main term, the smoothed Chebyshev function $G-G_\chi$ of Chapter~\ref{ch:chebyshev}, for the quadratic character $\chi$ of the field. This identity is the bridge between the lattices and the zeros.
+The divisibility gained along the chain lives at the primes inert in an imaginary quadratic field $\Q(\sqrt{-d})$, and it has the smooth shape $\sum_{i\ \mathrm{odd}}(a/p^i-w)_+$ of \eqref{eq:exponent-schematic}. This chapter shows that the sum of these exponents over the inert primes, weighted by $2\log p$, is exactly an explicit main term plus $w(G-G_\chi)(a/w)$. The identity is elementary, but it is the bridge between the lattices and the zeros: it is where the divisibility of automorphic objects becomes the function $G$ of Chapter~\ref{ch:chebyshev}.
 
 \section{The identity}\label{sec:inert-one}
 
-\begin{proposition}[\cite{adriazola}, Prop.~5.1]\Core\label{prop:inert}
-Let $d>3$ be a prime with $d\equiv3\pmod4$ and $\chi$ the quadratic character modulo $d$. For all real $a\ge w>0$,
+\begin{proposition}[the sum over inert primes]\label{prop:inert}
+Let $d>3$ be a prime with $d\equiv3\pmod4$, let $\chi$ be the quadratic character modulo $d$, and call a prime $p$ inert when $\chi(p)=-1$. For all real $a\ge w>0$,
 \begin{multline*}
-2\!\!\sum_{\chi(p)=-1}\sum_{i\ \mathrm{odd}}\log p\,\max\Bigl(\frac a{p^i}-w,0\Bigr)+\log d\sum_{i\ge1}\max\Bigl(\frac a{d^i}-w,0\Bigr)\\
+2\!\!\sum_{p\ \mathrm{inert}}\ \sum_{i\ \mathrm{odd}}\log p\Bigl(\frac a{p^i}-w\Bigr)_++\log d\sum_{i\ge1}\Bigl(\frac a{d^i}-w\Bigr)_+\\
 =a\Bigl(\log\frac aw-1-\gamma+\frac{L'}{L}(1,\chi)\Bigr)+w\Bigl(G\bigl(\tfrac aw\bigr)-G_\chi\bigl(\tfrac aw\bigr)\Bigr).
 \end{multline*}
 \end{proposition}
-\begin{proof}[Sketch]
-Write $\max(a/n-w,0)=w(y/n-1)_+$ with $y=a/w$. A prime power $p^i$ with $\chi(p)=-1$ has $1-\chi(p^i)=2$ if $i$ is odd and $0$ if $i$ is even. Hence the left side is $w\sum_n\Lambda(n)(1-\chi(n))(y/n-1)_+$ (the term at $d$ accounting for $\chi(d)=0$). By Definition~\ref{def:G} this equals the right side.
+\begin{proof}
+For a prime power $n=p^i$ the number $1-\chi(n)$ is $2$ when $p$ is inert and $i$ is odd, $1$ when $p=d$, and $0$ otherwise. Hence the left side is $\sum_{n\le a/w}\Lambda(n)(1-\chi(n))(a/n-w)$. With $y=a/w$ this is $w\sum_{n\le y}\Lambda(n)(y/n-1)-w\sum_{n\le y}\Lambda(n)\chi(n)(y/n-1)$, and Definition~\ref{def:G} (with $\chi$ real) gives
+\[
+w\bigl(G(y)+y\log y-(1+\gamma)y\bigr)-w\Bigl(G_\chi(y)-\frac{L'}{L}(1,\chi)\,y\Bigr),
+\]
+which is the right side.
 \end{proof}
-\meta{prop:inert}{core}{third}{rec}{A}{(the inert-prime identity; \A's statement \lean{inert})}{\A~Result~3, Prop.~5.1; \Ru~Part~II~\S\S2--3; \Z~\S3.1}
+\meta{prop:inert}{core}{third}{rec}{A, Ru}{\lean{AskMainBalance} (the general form over a Galois group); \lean{ask_p}}{\A~Result~3, Prop.~5.1; \Ru~(I.22), Part~II~\S\S2--3; \Z~\S3.1}
 
+The same computation without the character gives the identity that the accounting uses for the main term \cite[Prop.~4.2]{adriazola}:
+\begin{equation}\label{eq:S-identity}
+S(a,w):=\sum_{n\le a/w}\Lambda(n)\Bigl(\frac an-w\Bigr)=a\Bigl(\log\frac aw-1-\gamma\Bigr)+w\,G\Bigl(\frac aw\Bigr).
+\end{equation}
+As a check, Adriazola evaluates both sides of Proposition~\ref{prop:inert} for $d=7$ at $a=54321$, $w=3.7$, and they agree to $10^{-9}$; for $d=7$, $\frac{L'}{L}(1,\chi)\approx0.01564$ \cite[\S5.1]{adriazola}.
 
-\section{The credit at one prime}\label{sec:credit}
+\section{Odd and even halves of a factorial}\label{sec:credit}
 
-For an inert prime $p$ and a weight $a$, the credit is $\sum_{i\ \mathrm{odd}}a/p^i=ap/(p^2-1)$, with the floors of the factorial removed; with a cut-off $w$ it is $\sum_{i\ \mathrm{odd}}\max(a/p^i-w,0)$. A lattice map that is divisible by $p$ to this exponent for every inert $p\le a/w$ has a divisibility whose logarithm is the left side of Proposition~\ref{prop:inert}. The chain of Part~\ref{part:finite} produces exactly the odd exponents, because the Frobenius of $\Q_{p^2}$ is semilinear and only odd shifts survive (Theorem~\ref{thm:kernel}).
+For an inert prime $p$ and an integer $n$, the valuation of $n!$ splits as
+\[
+v_p(n!)=O_p(n)+E_p(n),\qquad O_p(n)=\sum_{i\ \mathrm{odd}}\Bigl\lfloor\frac n{p^i}\Bigr\rfloor\approx\frac{np}{p^2-1},\qquad E_p(n)=\sum_{i\ \mathrm{even}}\Bigl\lfloor\frac n{p^i}\Bigr\rfloor\approx\frac n{p^2-1} .
+\]
+The term of an inert prime on the left of Proposition~\ref{prop:inert}, with $w$ small, is $2\log p\cdot O_p(a)$ up to the integer parts: twice the odd half. The chain produces the odd half because the formal group of the CM curve has height two at $p$: a factorial of order $\alpha$ contributes $\alpha/(p-1)$, the rescaling of the variable costs $\alpha/(p^2-1)$, which is the size of the even half, and the difference is the credit $\alpha p/(p^2-1)=\sum_{i\ \mathrm{odd}}\alpha/p^i$ (Part~\ref{part:finite}). The rate $2n/(p^2-1)$ that Adriazola observes for the Taylor coefficients of $E_4$ at $i$ is twice the even half; together the two effects are the two halves of the valuation of $(n!)^2$ \cite[\S5.1]{adriazola}.\footnote{The examples computed in the reconstructions behave differently. Rubinstein's lemniscate numbers $\mathrm{sl}^{(n)}(0)$ show the odd half $np/(p^2-1)$ \cite[\S I.3]{rubinstein}. Adriazola's Taylor coefficients of $E_4$ at the CM point $i$ show only the rate $2n/(p^2-1)$, twice the even half, which is too small for the argument \cite[\S\S4.4, 5.1]{adriazola}. Rubinstein could not reproduce the exponent stated in step~2 of the announcement on the theta series of $\Zz[i]$: the exponent of $3$ in $r_{30}$ is $14$ against $45$ predicted \cite[\S I.9]{rubinstein}. In the code the gain comes from large weights through a valuation estimate for theta kernels (Chapter~\ref{ch:gain}), not from one derivative at one CM point.}
 
-\Expansion{quadratic-character-field,legendre-jacobi-symbol,quadratic-reciprocity,prime-splitting-ramification,decomposition-inertia-groups,frobenius-element,class-number-formula-dirichlet}{\emph{algebraic number theory}: splitting of primes in imaginary quadratic fields, the quadratic character, Frobenius elements (\cid{pg-number-fields}); \emph{analytic number theory}: $L'/L(1,\chi)$ and the class number formula (\cid{pa-dirichlet}); \emph{elementary}: Legendre's formula and its odd and even halves (\cid{pa-primes}).}
+\section{An upper bound for a difference}\label{sec:difference}
+
+Proposition~\ref{prop:inert} gives an upper bound for $G-G_\chi$, a difference. Theorem~\ref{thm:landau-general} applies to it only if real zeros are excluded separately, because a real zero of $L(s,\chi)$ would give a pole with the wrong sign.
+
+\begin{corollary}[an upper bound for a difference]\label{cor:difference}
+Let $\chi_1,\dots,\chi_N$ be non-trivial characters, $w_i>0$ with $\sum_iw_i=1$, and $0\le\theta<1$. Suppose that $L(\beta,\chi_i)\ne0$ for every $i$ and every real $\beta\in(\theta,1)$, and that for arbitrarily large $Y$, $G(x)-\sum_iw_iG_{\chi_i}(x)\le Cx^\theta$ for all $x\in[Y,Y^\lambda]$. Then for every $s$ with $\Re s>\theta$, $s\ne1$,
+\[
+m_\zeta(s)=\frac12\sum_iw_i\bigl(m_{\chi_i}(s)+m_{\overline\chi_i}(s)\bigr).
+\]
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:landau-general} to $H=G-\sum_iw_iG_{\chi_i}$, with transform $A=F-\frac12\sum_iw_i(F_{\chi_i}+F_{\overline\chi_i})$. By Proposition~\ref{prop:mellin} its poles in $\Re s>\theta$ are simple, in $\Re s<1$, with residue $-d_\rho/(\rho(\rho-1))$, $d_\rho=m_\zeta(\rho)-\frac12\sum_iw_i(m_{\chi_i}(\rho)+m_{\overline\chi_i}(\rho))$. A real pole in $(\theta,1)$ would be a real zero of $\zeta$ or of some $L(\cdot,\chi_i)$, and there are none, so the hypothesis on real poles holds vacuously. Hence $d_\rho=0$ for every $\rho$ with $\Re\rho>\theta$.
+\end{proof}
+\meta{cor:difference}{std}{third}{rec}{A}{---}{\A~Cor.~5.2}
+
+So with one quadratic character, a zero of $\zeta$ to the right of $\theta$ would be a zero of $L(s,\chi)$ of the same multiplicity, and conversely. This alone does not exclude it. The final assembly therefore does not use a difference: it bounds the positive combination $G_{\cyc\psi}$, to which Theorem~\ref{thm:landau} applies directly, and the auxiliary characters are bounded in absolute value by the choice of $(q,d)$ \cite[\S5.1]{adriazola}.
+
+\section{Many places: the table for $\zeta$}\label{sec:table}
+
+In the construction each inert prime power meets the weight of the cell to which its Frobenius leads (Section~\ref{sec:places}). For $\zeta$, Rubinstein writes the resulting sum explicitly \cite[\S I.5]{rubinstein}. Let $N=4n$ and let $H$ be the group of odd residue classes modulo $N$ with $r$ and $-r$ identified. An odd prime power $r=p^h$, $p\ne q$, goes to the cell
+\[
+\text{row }v(r)=\tfrac12(1+\chi_q(r)),\qquad\text{column }[r]\in H .
+\]
+Each cell $i$ carries a weight $w_i$. With an order $a$ satisfying $|a/b-x|\le1$, put
+\[
+P=\sum_{p\ne2,q}\ \sum_{h\ge1}\bigl(1-\chi_d(p^h)\bigr)\log p\Bigl(\frac a{p^h}-w_{\mathrm{cell}(p^h)}\Bigr)_+,\qquad
+M=a\Bigl(\log a-1-\gamma+\frac{L'}{L}(1,\chi_d)-\langle\log w\rangle\Bigr),
+\]
+where $\langle\log w\rangle$ is the average of $\log w_i$ over the $2n$ cells. $P$ is the divisibility side, a sum of ramps, one for each cell, at the scale $a/w_i$, and $M$ is its expected value if the primes were equidistributed among the cells. The primes $2$ and $q$ can be omitted: $d\equiv7\pmod8$ gives $\chi_d(2)=1$, and $q\mid d+1$ gives $\chi_d(q)=1$ by quadratic reciprocity. This is what the congruence conditions on $q$ and $d$ are for.
+
+\emph{A table small enough to write out} \cite[\S I.5]{rubinstein}. Take $q=3$, $d=23$, $N=16$, so $n=4$ and $H=\{[1],[3],[5],[7]\}$. The prime $7$ is a square modulo $3$ and $7\equiv7\pmod{16}$, so it goes to row $1$, column $[7]$, with coefficient $2\log7$ because $7$ is a non-square modulo $23$. The primes up to $61$ with non-zero coefficient fall as follows:
+\begin{center}
+\small
+\begin{tabular}{c|cccc}
+$v\backslash$column&$[1]$&$[3]$&$[5]$&$[7]$\\\hline
+$0$&$17$&---&$5,11,53$&$23$\\
+$1$&---&$19,61$&$37,43$&$7$
+\end{tabular}
+\end{center}
+With $x=1000$, $b=10$, $a=10^4$, weight $10$ in the cell $(1,[1])$ and $0.05$ elsewhere, summing over the prime powers gives $P=95461.616$ and $M=95444.464$: the excess $P-M=17.152$ against a main term of nearly $10^5$.
+
+The inequality that the chain produces is an upper bound for averages of $P-M$ over translates of the distinguished cells, over a set $T$ of tops and over the $m$ lifts (Chapter~\ref{ch:accounting}). Averaging over the translates $u\in H$ removes the dependence on the column; what remains of the distinguished cells is weighted by $(1+\chi_q(r))(1-\chi_d(r))$, and since $(1+\chi_q)(1-\chi_d)=1+\chi_q-\chi_d-\chi_q\chi_d$, it is
+\[
+G(x)+G_{\chi_q}(x)-G_{\chi_d}(x)-G_{\chi_q\chi_d}(x)
+\]
+times $\frac12\delta b$, where $\delta$ is the density of the distinguished columns. The three twisted terms are small by the choice of $(q,d)$ (Chapter~\ref{ch:primes}), and the non-distinguished cells contribute negligibly because their scale is enormous \cite[\S I.6]{rubinstein}. For a general $\psi$ the same averaging over the Galois group of a host field produces $G_{\cyc\psi}$ (Chapter~\ref{ch:excess}).
+
+\Concepts{local-excess-ask,main-term-fourier-side,quadratic-character-field,legendre-jacobi-symbol,quadratic-reciprocity,prime-splitting-ramification,frobenius-element,class-number-formula-dirichlet,coset-orthogonality,balance-identity}

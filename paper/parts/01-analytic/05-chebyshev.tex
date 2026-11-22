@@ -1,31 +1,67 @@
 \chapter{Smoothed Chebyshev functions}\label{ch:chebyshev}
 
-\emph{The idea.} The quantity that the arithmetic part of the argument bounds is a sum over prime powers with the weight $(x/n-1)_+$. This weight is the Mellin kernel of $1/(s(s-1))$. It is chosen so that the logarithmic derivative of the $L$-function appears divided by $s(s-1)$, which makes the transform converge absolutely and leaves the zeros as simple poles. The main terms produced by the pole of $\zeta$ and by the point $s=1$ are subtracted in advance, so that under GRH the functions are $O(x^{1/2})$.
+The quantity that the arithmetic part of the argument bounds is a sum over prime powers with the weight $(x/n-1)_+$. This chapter defines it, computes its Mellin transform, and explains why an upper bound of size $x^{1/2+\eps}$ for it is equivalent to RH. The weight is chosen so that the logarithmic derivative of the $L$-function appears divided by $s(s-1)$: the transform converges absolutely, the zeros become simple poles with explicit residues, and the main terms from $s=1$ can be subtracted in advance.
 
 \section{Definitions}\label{sec:G}
 
 \begin{definition}\label{def:G}
 For $x\ge1$ and a non-trivial Dirichlet character $\chi$ put
-\[
-G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x,\qquad
-G_\chi(x)=\sum_{n\le x}\Lambda(n)\Re\chi(n)\Bigl(\frac xn-1\Bigr)+\Re\frac{L'}{L}(1,\chi)\,x.
-\]
+\begin{gather*}
+G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x,\\
+G_\chi(x)=\sum_{n\le x}\Lambda(n)\Re\chi(n)\Bigl(\frac xn-1\Bigr)+\Re\frac{L'}{L}(1,\chi)\,x,
+\end{gather*}
+and $\widehat G_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n)(x/n-1)+\frac{L'}{L}(1,\chi)\,x$, so that $G_\chi=\Re\widehat G_\chi=\frac12(\widehat G_\chi+\widehat G_{\overline\chi})$. For the trivial character we put $G_1=G$.
 \end{definition}
 \meta{def:G}{core}{third}{rec}{A, Ru, J}{\lean{Gz} (\lean{Formalism/StatementOC.lean:13}); \lean{gChi} (\lean{Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Analytic.lean:23})}{\A~\S2.1; \Ru~\S I.1; \J~\S3.1}
 
-The weight $(x/n-1)_+$ is the Mellin kernel $\frac1{2\pi i}\int_{(c)}(x/n)^s\,\frac{ds}{s(s-1)}$. Shifting the contour, the double pole at $s=1$ produces $x\log x-(1+\gamma)x$, which $G$ subtracts, and each zero $\rho$ produces $-x^\rho/(\rho(\rho-1))$. So under RH, $G(x)=O(x^{1/2})$, and conversely zeros to the right of $\frac12$ make $G$ large. The function $G_\zeta=G$ is the function of step~5 of the announcement \cite{alpoge-remark}.
+The sum $S(x)=\sum_{n\le x}\Lambda(n)(x/n-1)$ equals $x\int_1^x\psi(t)\,dt/t^2$, so $G$ is $\psi(t)-t$ integrated once against $dt/t^2$ and multiplied by $x$. Its two subtracted terms are the main term of $S$. For a character, $\sum_n\Lambda(n)\chi(n)/n$ converges to $-\frac{L'}{L}(1,\chi)$, and the linear term of $\widehat G_\chi$ is the tail that makes the sum over $n\le x$ converge: $\widehat G_\chi(x)=-x\sum_{n>x}\Lambda(n)\chi(n)/n-\psi(x,\chi)$. The function $G$ is the function of step~5 of the announcement \cite{alpoge-remark}.
 
-\begin{proposition}[Mellin transforms]\Std\label{prop:mellin}
-For $\chi\ne1$ let $\widehat G_\chi$ be defined like $G_\chi$ with $\chi(n)$ and $\frac{L'}{L}(1,\chi)$ in place of their real parts, so that $G_\chi=\frac12(\widehat G_\chi+\widehat G_{\overline\chi})$. For $\Re s>1$,
+\begin{lemma}[elementary bounds]\label{lem:G-bounds}
+There are constants $B,K$ such that for $x,y\ge1$ and every non-trivial $\chi$ of a fixed modulus
+\[
+|G(x)|\le Bx,\quad|G_\chi(x)|\le Bx,\quad|G(x)-G(y)|\le K|x-y|,\quad|G_\chi(x)-G_\chi(y)|\le K|x-y| .
+\]
+\end{lemma}
+\begin{proof}
+$G$ is continuous, since the term of index $n$ vanishes at $x=n$. Away from the integers, $G'(x)=\sum_{n\le x}\Lambda(n)/n-\log x+\gamma$, which is bounded by Mertens' estimate (Theorem~\ref{thm:fe}(d)); this gives the Lipschitz bound, and $|G(x)|\le|G(1)|+K(x-1)$. For $G_\chi$ the derivative is $\Re\sum_{n\le x}\Lambda(n)\chi(n)/n+\Re\frac{L'}{L}(1,\chi)$, bounded by Theorem~\ref{thm:fe}(d).
+\end{proof}
+\meta{lem:G-bounds}{std}{third}{rec}{A}{\lean{GchiGrowth.lean} (\lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/})}{\A~(2.6), (2.7)}
+
+\section{The Mellin transform}\label{sec:mellin}
+
+\begin{proposition}[Mellin transforms]\label{prop:mellin}
+For $\Re s>1$,
 \begin{gather*}
-\int_1^\infty\widehat G_\chi(y)\,y^{-s-1}\,dy=-\frac{\frac{L'}{L}(s,\chi)}{s(s-1)}+\frac{\frac{L'}{L}(1,\chi)}{s-1},\\
-\int_1^\infty G(y)\,y^{-s-1}\,dy=-\frac{\frac{\zeta'}{\zeta}(s)}{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1}.
+\int_1^\infty G(x)\,x^{-s-1}\,dx=F(s):=-\frac{\zeta'}{\zeta}(s)\,\frac1{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1},\\
+\int_1^\infty\widehat G_\chi(x)\,x^{-s-1}\,dx=F_\chi(s):=-\frac{L'}{L}(s,\chi)\,\frac1{s(s-1)}+\frac{L'}{L}(1,\chi)\,\frac1{s-1},
 \end{gather*}
-Hence the Laplace transform of a positive combination $G+\sum w_iG_{\chi_i}$ continues meromorphically to $\Re s>0$. Its poles are at the zeros of $\zeta$, $L(s,\chi_i)$ and $L(s,\overline\chi_i)$, and at a real zero $\beta$ the residue is $\frac{m}{\beta(1-\beta)}$ with $m>0$.
+and $\int_1^\infty G_\chi(x)x^{-s-1}dx=\frac12(F_\chi(s)+F_{\overline\chi}(s))$. The functions $F$ and $F_\chi$ are meromorphic on $\C$ and holomorphic at $s=1$. In $\Re s>0$ their poles are simple and lie at the zeros $\rho$ of $\zeta$, respectively of $L(s,\chi)$, with
+\[
+\operatorname*{Res}_{s=\rho}F=-\frac{m_\zeta(\rho)}{\rho(\rho-1)},\qquad\operatorname*{Res}_{s=\rho}F_\chi=-\frac{m_\chi(\rho)}{\rho(\rho-1)},
+\]
+where $m$ denotes the order of vanishing.
 \end{proposition}
 \begin{proof}
-Term-by-term integration of $\int_n^\infty(y/n-1)y^{-s-1}dy=\frac{n^{-s}}{s(s-1)}$, justified by absolute convergence for $\Re s>1$; the linear terms remove the pole at $s=1$. The residue is that of $-\frac{L'}{L}$ at a zero of order $m$, times $\frac1{\beta(\beta-1)}$, summed with positive weights.
+For $\Re s>1$ we have $\int_n^\infty(x/n-1)x^{-s-1}dx=n^{-s}/(s(s-1))$, $\int_1^\infty x\log x\cdot x^{-s-1}dx=(s-1)^{-2}$ and $\int_1^\infty x\cdot x^{-s-1}dx=(s-1)^{-1}$. Since $\sum_n\Lambda(n)n^{-\Re s}$ converges, Fubini allows summing over $n$, and $\sum_n\Lambda(n)\chi(n)n^{-s}=-\frac{L'}{L}(s,\chi)$ gives both formulas. The functions are meromorphic on $\C$ because $\zeta$ and $L(s,\chi)$ are. At $s=1$, $-\frac{\zeta'}{\zeta}(s)=\frac1{s-1}-\gamma+O(s-1)$ and $\frac1{s(s-1)}=\frac1{s-1}-1+O(s-1)$, so the first term of $F$ is $\frac1{(s-1)^2}-\frac{1+\gamma}{s-1}+O(1)$, and the two other terms cancel its principal part. For $F_\chi$, $L(1,\chi)\ne0$ and the principal part $-\frac{L'}{L}(1,\chi)/(s-1)$ of the first term is cancelled by the second. In $\Re s>0$ the only other poles come from the zeros of $\zeta$ and $L$, and at a zero of order $m$ the residue of $-L'/L$ is $-m$.
 \end{proof}
-\meta{prop:mellin}{std}{third}{rec}{A, Ru}{the Mellin identity in the development; no explicit formula is proved there}{\A~\S2.1; \Ru~Part~II}
+\meta{prop:mellin}{std}{third}{rec}{A, Ru}{the Mellin identity in the development; no explicit formula is proved there}{\A~\S2.1, (2.3)--(2.5); \Ru~(I.3)}
 
-\Expansion{smoothed-chebyshev-functions,chebyshev-three-copies,chebyshev-normalisation-heuristic,mellin-transform-chebyshev,chebyshev-growth-conjugation,smoothed-prime-sums,twisted-chebyshev,partial-summation,euler-mascheroni-constant,explicit-formula}{\emph{analytic number theory}: the Chebyshev functions and their twists, partial summation, the Mellin transform of a smoothed prime sum, the explicit formula and its remainder (\cid{pa-primes}, \cid{pa-tools}).}
+\section{The explicit formula and the Riemann Hypothesis}\label{sec:explicit}
+
+Shifting the line of integration in the inverse Mellin transform of $F$ to the left, through the poles at the zeros, at $s=0$ and at the trivial zeros, gives the classical explicit formula \cite[Ch.~17]{davenport}
+\[
+G(x)=\log2\pi+\sum_\rho\frac{x^\rho}{\rho(1-\rho)}-\sum_{k\ge1}\frac{x^{-2k}}{2k(2k+1)},
+\]
+summed over the non-trivial zeros with multiplicity. Unlike the explicit formula for $\psi$, this series converges absolutely, because of the factor $\rho(1-\rho)$; that is the benefit of smoothing.\footnote{\A\ and \N\ give the remainder $-\sum_kx^{-2k}/(2k(2k+1))=O(x^{-2})$ for $G$; \J\ writes $O(\log y)$, which is the remainder for $G_\chi$, where the Gamma factor of a character contributes differently. Both are correct for their functions. The argument of this book uses only the Mellin identity, never the explicit formula.} If every $\rho$ has real part $\frac12$, then $|\rho(1-\rho)|=|\rho|^2$, and the classical value $\sum_\rho1/(\rho(1-\rho))=2+\gamma-\log4\pi\approx0.0462$ gives
+\[
+|G(x)-\log2\pi|\le(2+\gamma-\log4\pi)\sqrt x+O(x^{-2}).
+\]
+Conversely a zero with real part $\beta>\frac12$ contributes a term of size $x^\beta$. So RH is equivalent to $G(x)=O_\eps(x^{1/2+\eps})$ for every $\eps>0$, and similarly GRH for $L(s,\chi)$ to the same bound for $G_\chi$ and $G_{\overline\chi}$.
+
+As a sanity check, the prime powers up to $2\cdot10^6$ give $G(10^4)=1.749$, $G(10^5)=3.671$, $G(10^6)=11.040$ and $G(2\cdot10^6)=-12.268$, to be compared with $\log2\pi=1.838$ and $0.0462\sqrt{10^6}=46.2$ \cite[\S I.1]{rubinstein}; Adriazola plots $(G(x)-\log2\pi)/\sqrt x$ up to $2\cdot10^6$ against the bounds $\pm0.0462$ \cite[Fig.~1]{adriazola}.
+
+\section{A remark on signs}\label{sec:signs}
+
+The terms of a zero $\rho=\beta+i\gamma_0$ and of its conjugate add up to $2\Re\bigl(x^\rho/(\rho(1-\rho))\bigr)$, a real function of size $x^\beta$ that oscillates in $\log x$ with frequency $\gamma_0$ and takes both signs. A real zero $\beta\in(\frac12,1)$ would instead contribute a term of one sign: $x^\beta/(\beta(1-\beta))>0$. This is why an \emph{upper} bound for $G$ excludes real zeros directly and complex zeros through the oscillation, and why the windowed criterion of the next chapter needs the residues at real poles to be positive. For $\zeta$ there are no real zeros in $(0,1)$; for a positive combination of $G$ and the $G_\chi$ the residues at real zeros have the right sign (Corollary~\ref{cor:positive}).
+
+\Concepts{smoothed-chebyshev-functions,chebyshev-three-copies,chebyshev-normalisation-heuristic,mellin-transform-chebyshev,chebyshev-growth-conjugation,smoothed-prime-sums,twisted-chebyshev,partial-summation,euler-mascheroni-constant,explicit-formula,rh-and-prime-error,chebyshev-functions}

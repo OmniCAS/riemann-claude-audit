@@ -1,26 +1,22 @@
-\chapter{The combination and what remains to prove}\label{ch:reduction}
+\chapter{The combination, and what remains to prove}\label{ch:reduction}
 
-\emph{The idea.} To prove (ZF) for one primitive character $\psi$ it is enough, by Theorem~\ref{thm:landau}, to bound one positive combination containing $G$ and the $G_\xi$ for the powers $\xi$ of $\psi$ by $x^{1/2+O(\eps)}$ on windows. The natural combination gives every non-trivial power of $\psi$ the same weight $1/(3o+1)$, where $o$ is the order of $\psi$. This weight is exactly what the averaging over a host field produces (Chapter~\ref{ch:excess}). The rest of the book proves this window inequality.
+To prove (ZF) for one primitive character $\psi$, Theorem~\ref{thm:landau} says it is enough to bound one positive combination containing $G$ and the $G_\xi$ for the powers $\xi$ of $\psi$ by $x^{1/2+O(\eps)}$ on windows. This chapter fixes the combination and states, as a single theorem, what the rest of the book must prove.
 
 \section{The cyclotomic level}\label{sec:level}
 
 \begin{definition}\label{def:level}
-For a primitive character $\psi$ of order $o$ let $K_\psi$ be the set of primitive characters inducing the powers of $\psi$, and put
+For a primitive character $\psi$ of order $o$, let $K_\psi$ be the set of primitive characters that induce the powers $\psi^j$, $0\le j<o$; it contains the trivial character and is closed under $\xi\mapsto\overline\xi$. Put
 \[
 G_{\cyc\psi}(x)=G(x)+\frac1{3o+1}\sum_{1\ne\xi\in K_\psi}G_\xi(x).
 \]
 \end{definition}
-\meta{def:level}{core}{third}{rec}{A, J, K}{\lean{Gm} (\lean{TGC/ExplicitFormulaErrorOfHostConditions.lean:38}, per \J); \lean{Level.cyc}}{\A~(7.9); \J~\S3.2; \K~Part~III}
+\meta{def:level}{core}{third}{rec}{A, J, K}{\lean{Level.cyc}, \lean{Level.Gm}, \lean{Level.wt} (\lean{Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean:36--121})}{\A~(7.9); \J~\S3.2, (3.3); \K~Part~III}
 
-The coefficients of $\Lambda(n)(x/n-1)$ in $G_{\cyc\psi}$ are at least $\frac{2o+2}{3o+1}>0$, but Theorem~\ref{thm:landau} needs only the positivity of the weights.
-
-\begin{remark}[one exceptional weight]\label{rem:psK}
-\A\ states the combination in a general form in which at most one real odd character has weight $1$ instead of $\frac1{3o+1}$ \cite[(7.9)]{adriazola}. The code allows this in general (the field \lean{psK} of a level), but the level used on the route, \lean{Level.cyc}, sets it to none, so every non-trivial power of $\psi$ has weight $\frac1{3o+1}$ \cite[\S3.2]{jaswal}.
-\end{remark}
+The weight $\frac1{3o+1}$ is not a choice of convenience. It is what the averaging over a host field produces: a set of tops has the share $\frac4{3o+1}$ in one coset of a subgroup and $\frac3{3o+1}$ in each of the others, and the Fourier coefficient of this distribution at a non-trivial character is $\frac4{3o+1}-\frac3{3o+1}=\frac1{3o+1}$ (Chapter~\ref{ch:excess}).\footnote{\A\ states the combination in a general form in which at most one real odd character has weight $1$ instead of $\frac1{3o+1}$ \cite[(7.9)]{adriazola}. The code allows this (the field \lean{psK} of a level), but the level used on the route, \lean{Level.cyc}, sets it to none, so every non-trivial power has weight $\frac1{3o+1}$; this agrees with \J~\S3.2. We checked it in the code.} All weights are positive, which is all that Theorem~\ref{thm:landau} needs.
 
 \section{The reduction}\label{sec:reduction}
 
-\begin{theorem}[reduction to a window inequality]\Core\label{thm:reduction}
+\begin{theorem}[reduction to a window inequality]\label{thm:reduction}
 Suppose that for every primitive $\psi$ there are constants $e_D,e_L$ and $\eps_1>0$ such that for every $\eps\in(0,\eps_1)$ there is a set $W_\eps$ containing windows $[Y,Y^{3/2}]$ with $Y$ arbitrarily large, on which
 \[
 G_{\cyc\psi}(x)\le x^{1/2+(e_D+e_L+7)\eps}\qquad(x\in W_\eps,\ x\ge x_1(\eps)).
@@ -28,12 +24,21 @@ G_{\cyc\psi}(x)\le x^{1/2+(e_D+e_L+7)\eps}\qquad(x\in W_\eps,\ x\ge x_1(\eps)).
 Then (ZF) holds, and hence the Main Theorem.
 \end{theorem}
 \begin{proof}
-Let $\Re s>\frac12$. Choose $\eps$ so small that $\frac12+(e_D+e_L+7)\eps<\theta<\Re s$ for some $\theta<1$, and apply Theorem~\ref{thm:landau} to $G_{\cyc\psi}$ on the windows of $W_\eps$ with $\lambda=\frac32$. Since $\psi\in K_\psi$, $L(s,\psi)\ne0$. Then apply Propositions~\ref{prop:prim-all} and~\ref{prop:endgame}.
+Let $\Re s>\frac12$. Choose $\eps<\eps_1$ so small that $\theta=\frac12+(e_D+e_L+7)\eps<\min(\Re s,1)$, and apply Theorem~\ref{thm:landau} to $G_{\cyc\psi}$ on the windows of $W_\eps$, with $\lambda=\frac32$ and $C=1$. Since $\psi\in K_\psi$, $L(s,\psi)\ne0$. Propositions~\ref{prop:prim-all} and~\ref{prop:endgame} give the Main Theorem.
 \end{proof}
-\meta{thm:reduction}{core}{third}{rec}{A, J}{\lean{zeroFreeOn_of_tiedWin_cyc}, \lean{ChebyshevInequalityOnWindows} (\lean{Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean}); \lean{UpperTheory.Top.zeroFreeAll_of_topG} (\lean{CharacterBoxes/ZeroFreeAllOfTopG.lean:26})}{\A~R6, \S7.4; \J~\S3.3}
+\meta{thm:reduction}{core}{third}{rec}{A, J}{\lean{zeroFreeOn_of_tiedWin_cyc}, \lean{zeroFreeOn_of_tiedAll}, \lean{ChebyshevInequalityOnWindows} (\lean{Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean:91--134}); \lean{UpperTheory.Top.zeroFreeAll_of_topG} (\lean{CharacterBoxes/ZeroFreeAllOfTopG.lean:26})}{\A~R6, \S7.4; \J~\S3.9}
+
+In the code the order of choices is: first $\theta=\frac12+\frac12\min(\Re s-\frac12,\frac12)$, then $\eps$ with $(e_D+e_L+7)\eps\le\frac12\min(\Re s-\frac12,\frac12)$ \cite[\S3.9]{jaswal}. The construction gives $e_D=2$ and $e_L=0$, so the exponent is $\frac12+9\eps$.
 
 \section{What remains to prove}\label{sec:window-statement}
 
-The hypothesis of Theorem~\ref{thm:reduction} is proved in the rest of the book. For each scale $x$ in a window there are arithmetic data: a host field, a chain of lattices and a set of auxiliary characters. The data satisfy the tied-chain condition (Definition~\ref{def:tc}), and from it the window inequality follows (Theorem~\ref{thm:window-ineq}), with $e_D=2$ and $e_L=0$. The existence of the data at every scale of the windows is Theorem~\ref{thm:existence}, and the window exponent $\frac32$ comes from the window bound for Tate--Shafarevich groups (Chapter~\ref{ch:sha}) through the supply of hosts (Theorem~\ref{thm:supply}).
+The rest of the book proves the hypothesis of Theorem~\ref{thm:reduction}, in this form.
 
-\Expansion{primitive-character-pair,level,weighted-g-lambda,zero-freeness-notions,cyclotomic-level,reduction-to-cyclotomic-levels,character-family,which-positivity-is-used,reduction-zf-q,abstract-zero-freeness,main-theorem-analytic}{\emph{characters}: the group generated by a primitive character, the primitive characters inducing its powers, order and conductor (\cid{pa-dirichlet}); \emph{the reduction}: positive combinations and which positivity Landau's argument needs (\cid{an-levels}, \cid{an-reduction}).}
+\begin{theorem}[the window inequality]\label{thm:window-target}
+Let $\psi$ be primitive and $0<\eps<\frac1{52}$. There is a set of scales containing windows $[Y,Y^{3/2}]$ with $Y$ arbitrarily large, such that $G_{\cyc\psi}(x)\le x^{1/2+9\eps}$ at every large scale $x$ in it.
+\end{theorem}
+\meta{thm:window-target}{core}{third}{rec}{A, J, K}{\lean{UpperTheory.Top.TopG} (\lean{CharacterBoxes/ZeroFreeAllOfTopG.lean:12})}{\A~R6; \J~\S3.9; \K~Part~IV}
+
+Its proof has three layers. At each scale $x$ of a window there are arithmetic data: a host field, a chain of lattices and a set of auxiliary characters (Parts~\ref{part:accounting} and~\ref{part:hosts}). The data satisfy a list of inequalities between slopes, heights and sizes, the accounting of Chapter~\ref{ch:accounting}, which bounds a sum over inert primes. Character averaging turns that sum into $G_{\cyc\psi}(x)$ plus auxiliary twists (Chapter~\ref{ch:excess}). The window exponent $\frac32$ comes from the window bound for Tate--Shafarevich groups (Chapter~\ref{ch:sha}), through the supply of hosts (Theorem~\ref{thm:supply}). The proof of Theorem~\ref{thm:window-target} is assembled in Chapter~\ref{ch:proof}.
+
+\Concepts{primitive-character-pair,level,weighted-g-lambda,zero-freeness-notions,cyclotomic-level,reduction-to-cyclotomic-levels,character-family,which-positivity-is-used,reduction-zf-q,abstract-zero-freeness,main-theorem-analytic,window-inequality}
