@@ -1,0 +1,337 @@
+\part{The chain of theta lifts and the families of data}\label{part:chain}
+
+\chapter{The chain of theta lifts}\label{ch:chain}
+
+\section{Automorphic forms on definite unitary groups and theta lifts}\label{sec:definite}
+\Kind{review}
+\begin{definition}\label{def:chain}
+On a totally definite unitary group automorphic forms are functions on a finite set of genus classes, and a global theta lift is a finite sum over classes, weighted by $1/|\mathrm{Aut}|$, of a theta kernel. In the development the iterated lift appears as a column chain: one-step operators $K_i$ built from class sets, stabilisers and kernels, and $\mathrm{col}=K_{m-1}\circ\dots\circ K_0$.
+\end{definition}
+\Deps{Chapter~\ref{ch:theta}.}
+\Sources{\A\ \S4.3; \K\ \S\S5.1--5.4, 5.9; \Ru\ \S I.7; \Z\ \S\S4.1--4.2; \N\ \S4; \G\ \S7.2.5, Remark~7.3.}
+\Status{third-party}{statement only}
+\Disagree{\G: in the definition of a column chain the kernels and class sets are arbitrary data; any link with the theta correspondence comes from conditions imposed later (Chapters~\ref{ch:records}--\ref{ch:families}).}
+\Expand{The objects, with the dictionary between the formal column chain and theta lifts.}
+
+\section{Ranks and scales: the length of the chain}\label{sec:ranks}
+\Kind{precise}
+\begin{proposition}[rank--scale relation]\label{prop:ranks}
+For $0<\eps<\frac1{52}$ and large $x$ the ranks satisfy
+\[
+x^{2+8\eps}\le n\le 2x^{2+8\eps},\qquad \sqrt{x\delta_1}\le m\le2\sqrt{x\delta_1}\ (\delta_1=x^{-\eps/8}),\qquad x^{9/2+10\eps}\le k\le 2x^{9/2+10\eps},
+\]
+so that $m\asymp x^{1/2-\eps/16}$; one choice is $m=2\lceil\frac12x^{1/2-\eps/16}\rceil$.
+\end{proposition}
+\Deps{\S\ref{sec:sizes}.}
+\Sources{\A\ Props.~9.1, 9.2; \J\ Table~3, step 8; \G\ (7.1) and the numerical profile of \S7.2.3.}
+\Lean{\lean{RankVal} \perJ; the choice of $m$ \perR\ (community issue \#5).}
+\Status{third-party}{proved in prose [\A]}
+\Expand{The sizes and why $k$ has exponent $9/2$.}
+
+\section{One lift, the target, and two tests that fail}\label{sec:onelift}
+\Kind{precise}
+\begin{proposition}[\A\ Prop.~4.3 and \S4.4]\label{prop:tests}
+Neither a power of an auxiliary polynomial nor the Taylor coefficients at a CM point act as multiplicity at the rate the route needs; the mechanism of the development (Chapter~\ref{ch:gain}) does.
+\end{proposition}
+\Deps{\S\ref{sec:stepanov}.}
+\Sources{\A\ \S\S4.2--4.4, Prop.~4.3, Figs.~5--6; \K\ \S\S3.3--3.6, 4.1--4.4; \Ru\ \S\S I.3--I.4.}
+\Status{---}{proved in prose [\A] for Prop.~4.3; the rate $2n/(p^2-1)$ is an observation from computations}
+\Expand{The two tests and what they show.}
+
+\chapter{Divisibility at inert primes}\label{ch:gain}
+
+\section{Integrality of the theta kernel}\label{sec:kernel}
+\Kind{precise}
+\begin{theorem}[kernel law]\label{thm:kernel}
+Let $p\ge5$ be inert in $\Q(\sqrt{-d})$. The theta kernel of one lift equals $\exp(-\Upsilon)$ times a series with integral coefficients, where $\Upsilon$ is a sum of values of a pairing that is semilinear for the Frobenius of $\Q_{p^2}$: the coboundary, for the formal group law, of the logarithm of the normalised sigma function of an elliptic curve with complex multiplication by $\Q(\sqrt{-d})$, whose formal group has height two at $p$. The integrality reduces to theta functions of rank one.
+\end{theorem}
+\Deps{Chapters~\ref{ch:lit-cft}, \ref{ch:lit-cm}.}
+\Sources{\A\ \S4.5; \Ru\ \S III.5 (under the hypothesis (B) of integrality); \J\ \S4.4; \K\ \S6.7; \Z\ \S4.2.}
+\Lean{\lean{IntInert} \perJ\ \noref; \lean{lubin_tate_transfer_integral}, \lean{BetaIsG}, \lean{TwoSumsCondition} \perA.}
+\Status{third-party}{reconstructed [\A]; \Ru\ only under a hypothesis}
+\Expand{The kernel law and its proof.}
+
+\section{The valuation estimate}\label{sec:valest}
+\Kind{precise}
+\begin{proposition}[\A\ (4.12)]\label{prop:valest}
+At a top of weight $\alpha$ the credit is $\alpha p/(p^2-1)=\sum_{i\ \mathrm{odd}}\alpha/p^i$. It matches the charge $2\log p\sum_{i\ \mathrm{odd}}\max(a/p^i-w,0)$ of an inert prime in Proposition~\ref{prop:inert}.
+\end{proposition}
+\Deps{\S\ref{sec:kernel}, \S\ref{sec:inert-one}.}
+\Sources{\A\ (4.12), \S5.2; \J\ Table~3, step 2; \Ru\ \S III.5 (orbits of length two; longer orbits need a further duality input).}
+\Lean{\lean{valest} \perA; \lean{kernel_bounds_generic} \perJ.}
+\Status{third-party}{reconstructed [\A]}
+\Expand{The estimate.}
+
+\section{From the kernel to the lattices}\label{sec:linkdiv}
+\Kind{precise}
+\begin{statement}[R1 and R2]\label{st:R1R2}
+The composite of the $m$ lifts is divisible by $p^{\gain_j(p)}$ on a sublattice of the base lattice. Consequently, for every index $u$:
+\begin{enumerate}[nosep,label=(\alph*)]
+\item (R1, \lean{LinkMu}) $\bigl|\mu(N_u)-\mu(N^H_u)-\sum_w\sigma\bigl(w,\sum_{j=1}^m(\gain_j(w)+F_j(w)-E_{u,j}(w))\bigr)\bigr|\le CX''$;
+\item (R2, \lean{WordFacts}) $B_u(N_u)\subset R^\vee$, $\hgt(B_u)\le h_u$, and
+\[
+\mu(R^\vee)+h_u-\Phi\le\sum_t\bigl(m\,\mathrm{ph}(a_t)-ma_t\log\Omega-a_t\log T_u\bigr)+CN_Ta\ell+Cm(B_0+N_c)x^{C'\eps}.
+\]
+\end{enumerate}
+\end{statement}
+\Deps{\S\ref{sec:valest}, Chapter~\ref{ch:archimedean}.}
+\Sources{\A\ \S4.5, \S6 (R1, R2); \J\ \S4.1; \Ru\ \S III.6 (conditional on two statements of the development); \G\ Def.~6.33, Prop.~6.34, Remark~6.35 (``the Stepanov mechanism in Arakelov form'').}
+\Lean{\lean{LinkDIV}, \lean{LinkDIVt}, \lean{SysTw}, \lean{CmpV}, \lean{admG1} \perA, \perJ.}
+\Status{third-party}{reconstructed [\A]; not traced [\G]}
+\Disagree{\A: the proof of \lean{LinkG} verifies \lean{admG1} for a chain whose maps are all zero, so it does not use the theta kernels; the genuine divisibility reaches R2 by a separate route.}
+\Expand{The passage from the kernel to the period pairing.}
+
+\section{Step 2 of the announcement}\label{sec:step2}
+\Kind{review}
+\Sources{\J\ Table~3, step 2 (\lean{IntInert}, \lean{kernel_bounds_generic}); \Ru\ (the exponent does not check in an example over $\Zz[i]$).}
+\Status{---}{open disagreement}
+\Expand{The comparison of step 2 of \cite{alpoge-remark} with Theorem~\ref{thm:kernel}.}
+
+\chapter{The loss and non-degeneracy}\label{ch:loss}
+
+\section{Non-degeneracy of Hecke operators}\label{sec:lpprime}
+\Kind{precise}
+\begin{theorem}[\lean{LPprime}]\label{thm:lpprime}
+A Hecke operator $y_o$ attached to a Frobenius orbit $o$ at $p$ is non-degenerate, up to a bounded power of $p$, on a share $1-\kappa$ of the rank. Hence the sublattice $N^P_w$ built from the images of $y^m_o$ has $\len(M^{\mathrm{ram}}_w/N^P_w)\le\ord_w(p)\,d\,(\tau(w)+\mathrm{io}(w))$.
+\end{theorem}
+\Deps{Chapters~\ref{ch:lit-gln}, \ref{ch:lit-finite}.}
+\Sources{\A\ \S4.5, (4.11); \Aext\ V10 (standard monomial theory; the constants of the extremal projector are unchecked).}
+\Status{third-party}{reconstructed [\A]}
+\Expand{The proof from standard monomial theory, Pieri and branching rules and the extremal projector.}
+
+\section{The lower bound for the gains}\label{sec:linkg}
+\Kind{partial}
+\begin{proposition}[\lean{LinkG}, \lean{SlopesN}]\label{prop:linkg}
+The gains of the lifts together are bounded below (\lean{LinkG}, proved without the theta kernels). The colength bound and the degree formula (4.15) of \A\ give \lean{SlopesN}, which is hypothesis (4.2). The exact form of \lean{LinkG} is \pend.
+\end{proposition}
+\Deps{\S\ref{sec:lpprime}, \S\ref{sec:linkdiv}.}
+\Sources{\A\ \S4.5, (4.15); \J\ Table~3, step 10; \G\ \S6.8.4 (the link condition (LG) and a small-share loss argument, not traced).}
+\Status{third-party}{reconstructed [\A]}
+\Expand{The statement and proof.}
+
+\section{The loss bound}\label{sec:lossbound}
+\Kind{precise}
+\begin{statement}[\G\ (H8)]\label{st:loss}
+$\ASK(u_0)-\mathrm{Ga}(u_0)\le c_{\mathrm{Loss}}\,n_T\,m\,b\,x^{e_{\mathrm{Loss}}\eps}$, with $e_L=0$ on the live chain.
+\end{statement}
+\Deps{\S\ref{sec:linkg}.}
+\Sources{\G\ Def.~6.5 (H8), \S6.8.4; \A\ \S4.5.}
+\Status{third-party}{reconstructed [\A]; a hypothesis whose upstream proof is not traced [\G]}
+\Expand{The derivation.}
+
+\chapter{The archimedean side: heights, CM periods and covolumes}\label{ch:archimedean}
+
+\section{The height of the period map}\label{sec:height}
+\Kind{precise}
+\begin{proposition}\label{prop:height}
+The height of $B_u$ is at most the sum of the logarithms of the norms of the $m$ lifts, which yields the term $m\,\mathrm{ph}(a_t)$ in R2 and identifies $m$ with the number of lifts.
+\end{proposition}
+\Deps{\S\ref{sec:definite}.}
+\Sources{\A\ \S4.6; \Ru\ \S III.4 (the analytic part, with four passages conditional on the development); \K\ \S6.8.}
+\Lean{\lean{height_chain_atR} \perA.}
+\Status{third-party}{reconstructed [\A]}
+\Expand{The proof.}
+
+\section{The CM period and Chowla--Selberg}\label{sec:chowla}
+\Kind{precise}
+\begin{proposition}\label{prop:chowla}
+$\log\Omega$ is a mean logarithmic period of the CM curve, given by the formula of Chowla and Selberg (Kronecker's limit formula averaged over the class group). Its term $L'/L(1,\chi_d)$ cancels against the same term of Proposition~\ref{prop:inert}.
+\end{proposition}
+\Deps{Chapter~\ref{ch:lit-cm}.}
+\Sources{\A\ \S4.6; \J\ Table~3, step 9; \Z\ \S4.5; \cite{chowla-selberg}.}
+\Lean{\lean{MeanPeriod} \perA; \lean{SiegelMassRatioCM} \perJ.}
+\Status{third-party}{reconstructed [\A]}
+\Expand{The formula and the cancellation.}
+
+\section{The covolume bound}\label{sec:covolume}
+\Kind{partial}
+\begin{theorem}\label{thm:covolume}
+The slope of $R^\vee$ is bounded through covolumes of lattices of cusp forms on unitary Shimura varieties:
+\begin{enumerate}[nosep,label=(\alph*)]
+\item an effective arithmetic Hilbert--Samuel inequality (\lean{HSAt}), by a Chow-form determinant argument;
+\item a lower bound for mean volume slopes on deep covers, uniform in the level (\lean{DeepStR}). The uniformity rests on an exact identity at good primes, which reduces to
+\[
+\mathrm{ck}(\mathrm{Lie},W)+\mathrm{ck}(\omega,\omega^{\mathrm{HT}})=h_\tau-\lambda_\tau/(p-1),\qquad p^kh_\tau=h_{\mathrm{Fr}\tau}+\lambda_{\mathrm{Fr}\tau};
+\]
+\item a slope bound for the target lattice (\lean{FUN}), $\mu_{\max}(R)\le x^{C_H}b-\mathrm{mean}_v\log\kappa_v$.
+\end{enumerate}
+The exact statement of (b) is \pend.
+\end{theorem}
+\Deps{Chapters~\ref{ch:lit-shimura}--\ref{ch:lit-birational}.}
+\Sources{\A\ \S4.6 (Stage 7), PC-1, PC-2, PC-6; \J\ \S4.6, Thms.~4.1--4.2; \K\ \S11; \Z\ \S4.3.}
+\Lean{\lean{CovolumeBoundOfX}; \lean{VolumeTheoremX} \perJ\ \noref; \lean{HSAt}, \lean{DeepStR}, \lean{FUN}, \lean{L3}, \lean{exists_good_tower}, \lean{FamEx.TestPt.testFacts}, \lean{fun0Fit_of_leaves} \perA.}
+\Status{third-party}{(a) reconstructed [\A]; (b) reconstructed above PC-1, PC-2; (c) reconstructed above PC-6}
+\Expand{The three parts, and the open packages PC-1, PC-2 and PC-6.}
+
+\section{Hilbert--Schmidt control and near-orthogonality}\label{sec:links}
+\Kind{partial}
+\begin{theorem}[\lean{LinkS}, Theorem~S]\label{thm:links}
+Poincaré series on the unitary group are nearly orthogonal. The proof uses the decay of Bessel transforms (Theorem~P, radial identities, a collapse of quantum determinants) and a pre-trace formula that counts discrete series (\lean{LinkS}, \lean{LinkIRR}). Different chains of lifts are nearly orthogonal off the degenerate orbits (Theorem~S). Precise constants are \pend.
+\end{theorem}
+\Deps{Chapter~\ref{ch:lit-real}.}
+\Sources{\A\ \S4.6, PC-5; \J\ \S4.5; \Ru\ \S III.8; \K\ \S\S6.4--6.6; \G\ Thm.~6.30.}
+\Lean{\lean{LinkS}, \lean{LinkIRR}, \lean{count_terms_gramClass_over_sublattice} \perA; \lean{TheoremSSelected} \perJ\ \noref; \lean{kExpTiedS_holds} (\lean{FLG/SiegelLatticeTheory/FlagStabilizerTensors/TheoremSConclusion.lean:84}) \perJ.}
+\Status{third-party}{Theorem~P reconstructed [\A], small leaves remain; the counting reconstructed above PC-5}
+\Expand{The statements and proofs.}
+
+\section{The frame theorem}\label{sec:frame}
+\Kind{precise}
+\begin{theorem}[frame theorem; \G\ Thm.~6.26, \A\ (4.3)]\label{thm:frame}
+Let source lattices $N_i$ map into a target lattice $cc$ by maps $B_i$ with $h(B_i)\le h_i$, with weighted mean slope $s$, spread $u$, and $s-\mu_{\min}(cc)\le H$. If the maps are nearly isometric at one complex place (frame deviation at most $e$, trace ratio at most $1+\eta$, defect $\delta$), then
+\[
+s-\frac1{1-\delta}\Bigl(4u\log\Bigl(1+\frac Hu\Bigr)+(\eta+4\sqrt e)\,H\Bigr)\le\mu(cc).
+\]
+\end{theorem}
+\Deps{\S\S\ref{sec:HN}--\ref{sec:bost}, \S\ref{sec:links}.}
+\Sources{\G\ Thms.~6.26 (the four steps of the proof), 6.30; \A\ \S4.6, \S10; \K\ \S\S6.4--6.6.}
+\Lean{\lean{FrameF} \perA.}
+\Status{third-party}{reconstructed [\A]; called by \G\ ``the genuinely new slope estimate''}
+\Expand{The proof: Markov counting, images of Harder--Narasimhan pieces, linear algebra at one place, layer cake.}
+
+\section{The order of the dependencies}\label{sec:order}
+\Kind{precise}
+\begin{statement}\label{st:order}
+The pairing identity is established in the order \lean{LinkS} $\to$ \lean{PuNZ} $\to$ \lean{MIstar2} $\to$ \lean{BesselId} $\to$ \lean{LinkDIV}, \lean{FrameF}, which has no cycle.
+\end{statement}
+\Sources{\A\ \S1.2; \Amap\ Stage~6.}
+\Status{third-party}{reconstructed [\A]}
+\Expand{The dependency order with references to the sections.}
+
+\chapter{Periods, seesaw and the Bessel identity}\label{ch:periods}
+
+\section{Bessel periods and interlacing weights}\label{sec:ggp}
+\Kind{precise}
+\begin{proposition}\label{prop:ggp}
+For $\U(n)\subset\U(n+1)$ the space of intertwiners has dimension one for interlacing weights and zero otherwise.
+\end{proposition}
+\Deps{Chapter~\ref{ch:lit-real}.}
+\Sources{\J\ Table~3, step 7; \K\ \S5.5; \Z\ \S4.}
+\Lean{\lean{comult_unitary} (\lean{AVT/Proofs/FoundationProofs/BranchesAlongOfIrreducible.lean:123}) \perJ.}
+\Status{third-party}{statement only}
+\Expand{The branching law and the Bessel functionals.}
+
+\section{Seesaw identities along the whole chain}\label{sec:seesaw-chain}
+\Kind{partial}
+\begin{statement}\label{st:seesaw}
+The Bessel period of the iterated lift is an iterated integral of column periods, and linear relations between periods pass from the top of the chain to the bottom. The seesaw value is $c_V(j)=\kappa\,\mathrm{sc}_j\,\mathrm{sc}_{j+1}\,c_Qc_Gc_T$, by six exact identities. The local laws at the finite places are \pend.
+\end{statement}
+\Deps{\S\ref{sec:ggp}, Chapter~\ref{ch:lit-theta}.}
+\Sources{\A\ \S4.7, PC-4; \J\ \S4.3; \Ru; \Z; \K\ \S5.5; \G\ \S7.8.3; \cite{kudla1984,rallis1984}.}
+\Lean{\lean{unfoldings_of_chain}, \lean{iter_colPer}, \lean{MainX} \perJ\ \noref; \lean{MIstar2}, \lean{valX}, \lean{GlobalTheory.TriStep.tri} \perA.}
+\Status{third-party}{reconstructed above PC-4 [\A]}
+\Disagree{\G\ found no formal statement of this kind; \J\ and \A\ name the declarations. The version with declaration names is to be preferred, after a check in the source.}
+\Expand{The identities, and the finite-place package PC-4.}
+
+\section{Proportionality of theta integrals}\label{sec:thetaagree}
+\Kind{pending}
+\begin{statement}\label{st:thetaagree}
+On a unitary group that is not quasi-split, the theta integrals from two spaces are proportional, and the constant changes in a prescribed way when a hyperbolic plane is added or removed. \pend\ (exact form).
+\end{statement}
+\Deps{Chapter~\ref{ch:lit-theta}.}
+\Sources{\J\ \S4.3; \G\ Thm.~7.33 (the input $h_A$).}
+\Lean{\lean{ThetaIntegralsAgree} \perJ\ \noref.}
+\Status{third-party}{statement only}
+\Expand{The exact statement.}
+
+\section{The Bessel identity}\label{sec:besselid}
+\Kind{precise}
+\begin{statement}[\lean{BesselId}]\label{st:besselid}
+$B_u(\varphi,F)=a_u\,\mathrm{bes}_S(U_u\varphi,VF)$ with isometries $U_u$, $V$ and scalars $a_u\ne0$.
+\end{statement}
+\Deps{\S\ref{sec:seesaw-chain}, \S\ref{sec:order}.}
+\Sources{\A\ \S\S4.6--4.7; \J\ Table~3, step 12; \G\ Def.~7.4.}
+\Lean{\lean{BesselId}, \lean{JointCondition}, \lean{SeeLast} \perA, \perJ.}
+\Status{third-party}{reconstructed [\A]}
+\Expand{The proof.}
+
+\chapter{The identification and the records}\label{ch:records}
+
+\section{Lattice sums against sums over primes}\label{sec:id}
+\Kind{precise}
+\begin{hypothesis}[identification (Id)]\label{hyp:id}
+For the record $D$ built from the family, $D.\ASK(u)=\sum_{t\in T}\sum_j\ASK_N(a_t,t,w(\mathrm{tr}\,u,j,\cdot))$, $\gamma_D=\gamma$ and $\mathrm{LpL}=\Re\ell(\omega)$.
+\end{hypothesis}
+\Deps{\S\ref{sec:excess}, \S\ref{sec:accounting}.}
+\Sources{\G\ Def.~4.38, Remark~4.40, Def.~6.31, \S6.9; \A\ \S7, \S9.2 (nodes matched with the classes of Thm.~7.2); \Z\ \S4.5.}
+\Lean{components of \lean{ChainTied} \perA.}
+\Status{third-party}{\G: a hypothesis whose proof for the constructed families must be read in full; \A: the matching of nodes is proved (\S9.2)}
+\Disagree{\G\ \S7.4 notes that the tie conditions are dropped when the window inequality is deduced; see \S\ref{sec:tc}.}
+\Expand{The proof of (Id) for the constructed families.}
+
+\section{The slope record and the tied-chain condition}\label{sec:tc}
+\Kind{review}
+\begin{definition}[(TC)]\label{def:tc}
+The tied-chain condition asks for a base member, a slope record and constants such that the point, global, local and arithmetic ties hold, together with (Id), the eleven size hypotheses, the error windows and the remaining size conditions.
+\end{definition}
+\Deps{\S\ref{sec:id}.}
+\Sources{\G\ Defs.~6.31, 7.14, Lemma~7.15, Thm.~6.32; \A\ \S4.7, R3.}
+\Status{third-party}{statement only}
+\Disagree{\G\ \S6.9 checked that the model record uses the actual lattice invariants, while \G\ \S7.4 observes that the ties are discarded in the deduction; the two observations have to be read together.}
+\Expand{The definition and the lemma on forgetting the ties.}
+
+\section{Construction of the records}\label{sec:records}
+\Kind{pending}
+\begin{statement}\label{st:records}
+There is a family of records satisfying R1--R4, built from \lean{MIstar2}, matched local data, the covolume bound and R4, with integral forms descended along covers and the theta kernel at CM points identified with a classical short theta series. \pend\ (exact form).
+\end{statement}
+\Deps{Chapters~\ref{ch:archimedean}, \ref{ch:periods}, \ref{ch:sha-statement}.}
+\Sources{\A\ \S4.7, PC-6, PC-7; \J\ \S\S4.2, 4.5; \G\ Thms.~7.33--7.34, \S7.8.2.}
+\Lean{\lean{DescIntAt}, \lean{exists_forms_of_transSum}, \lean{fun0Fit_of_leaves}, \lean{Dict.DualMark.dual_marking} \perA.}
+\Status{third-party}{reconstructed above PC-6 and PC-7 [\A]; partly traced [\G]}
+\Expand{The construction.}
+
+\chapter{Families of data and the top condition}\label{ch:families}
+
+\section{Family cores, windows and design existence}\label{sec:cores}
+\Kind{review}
+\Sources{\G\ Defs.~7.5--7.12, Prop.~7.13.}
+\Status{third-party}{statement only}
+\Expand{Family cores, windows of exponent $\lambda$, closed conditions and design existence (with Minkowski's number).}
+
+\section{The link conditions}\label{sec:links-list}
+\Kind{partial}
+\begin{statement}\label{st:links}
+The link conditions (LN), (L$\eta$), (L0), (LIRR), (L$\nu$), (DB), (L$^t_{\mathrm{DIV}}$) with the nine estimates of (LDIV), (LG), (LS), (Lgl) and (L$\mu$). Each is \pend\ in the notation of this manuscript.
+\end{statement}
+\Deps{Chapters~\ref{ch:gain}--\ref{ch:periods}.}
+\Sources{\G\ Defs.~7.20--7.22, Lemma~7.23; \A\ R1--R4, \S\S4.5--4.6.}
+\Status{third-party}{statement only [\G]; the mechanisms reconstructed [\A]}
+\Expand{The list in one notation.}
+
+\section{The assembly theorem, the shape theorem and the master hypothesis list}\label{sec:shape}
+\Kind{partial}
+\begin{theorem}\label{thm:assembly-families}
+The link conditions imply the existence of tied families (with $C_{\mathrm{abs}}=2$, $C_0=3$, $e_D=2$, $e_L=0$, so that $G_\Lambda\le x^{1/2+9\eps}$ on the windows; \G\ Thm.~7.24). Green's parametrisation implies the shape statement (\G\ Thm.~7.29). The master hypothesis list $\mathcal H$ has 46 components (\G\ Def.~7.27); its statement in this manuscript is \pend.
+\end{theorem}
+\Deps{\S\ref{sec:links-list}.}
+\Sources{\G\ Thms.~7.24, 7.29, Defs.~7.27--7.28, Props.~7.31--7.32; \K\ \S\S12.3--12.4, App.~D.1.}
+\Status{third-party}{the logical skeleton traced [\G]}
+\Expand{The theorems.}
+
+\section{An element of the master hypothesis list}\label{sec:H-element}
+\Kind{pending}
+\begin{statement}\label{st:H-element}
+From the unitary-group literature bundle, the local theta inputs, the agreement of theta integrals in towers, local matching, a covolume bound, (LLC$^-$) and a slot-norm condition, $\mathcal H$ has an element (\G\ Thm.~7.33). \pend.
+\end{statement}
+\Deps{Part~\ref{part:automorphic}.}
+\Sources{\G\ Thms.~7.33--7.34, \S7.8.2; \A\ R5, PC-6; \J\ \S4.5 (the definite side).}
+\Lean{\lean{nonempty_hyps_definite_side_of_closed_bound}, which dominates about $34\%$ of the used declarations \perR.}
+\Status{third-party}{partly traced [\G]; reconstructed above PC-6 [\A]}
+\Expand{The construction.}
+
+\section{The supply of hosts and the window exponent \texorpdfstring{$3/2$}{3/2}}\label{sec:host-supply}
+\Kind{precise}
+\begin{theorem}[R5]\label{thm:host-supply}
+For every primitive $\psi$, $(V)_{\psi,401}$ implies a supply of hosts with windows of exponent $3/2$: for every $0<\eps<\frac1{52}$ and every $x$ in a set containing windows $Y\le x\le Y^{3/2}$ with $Y$ arbitrarily large, the field $E$ of Proposition~\ref{prop:host-field} and the data of R1--R4 exist. The exponent $3/2$ comes from the windows $[W,W^2]$ of (V) and a constant rescaling.
+\end{theorem}
+\Deps{\S\ref{sec:goodpairs-exist}, Chapter~\ref{ch:sha-statement}.}
+\Sources{\G\ Thms.~4.48, 7.38, Defs.~7.36--7.37; \A\ R5, \S\S9.1--9.4, Prop.~9.2, Lemmas~9.4, 9.7; \Ru\ \S III.3.}
+\Lean{\lean{HostExW}, \lean{TopsChoice}, \lean{WinPair} \perA, \perJ.}
+\Status{third-party}{proved in prose [\A] from R4 and number-theoretic statements; the good-host construction not traced [\G]}
+\Expand{The supply of hosts, three primes from Linnik's theorem, disjoint sets of exceptional primes.}
+
+\section{Non-vacuity and uniformity}\label{sec:nonvacuity}
+\Kind{review}
+\Sources{\G\ \S7.10, \S11.5; \A\ \S1.3.}
+\Status{---}{audit: degenerate choices; uniformity of the closed conditions in the transports; how the $\Sha$ budget $\exp(x^\eps/2)$ and the factor $fm/x\approx x^{3/2}$ in the defect bound are absorbed}
+\Expand{The audit.}

@@ -1,0 +1,270 @@
+\part{The arithmetic engine}\label{part:engine}
+
+\chapter{Host fields}\label{ch:host}
+
+\section{Frames and the host field}\label{sec:host-field}
+\Kind{precise}
+\begin{proposition}[the field]\label{prop:host-field}
+Let $\psi$ be a primitive character of conductor $M$ and order $o$, let $q\equiv3\pmod 8$ and $d\equiv7\pmod{16}$ be primes with $q\mid d+1$ and $p\mid d+1$ for every odd prime $p\le Y^{\eps/5}$, and let $e$ satisfy $x^{2+8\eps}\le 2^e\le 2x^{2+8\eps}$. There is an abelian CM field $E$ of degree $4n$, with $x^{2+8\eps}\le n\le 2x^{2+8\eps}$ and $\Gal(E/\Q)\cong\{\pm1\}^2\times A$, ramified only above $2$, $M$, $q$ and $d$, whose characters trivial on the $2$-power cyclotomic part are the twists $\xi\,(\cdot/q)^i(\cdot/d)^j$, $\xi\in\langle\psi\rangle$.
+\end{proposition}
+\Deps{Chapter~\ref{ch:primes} (the choice of $q,d$).}
+\Sources{\A\ \S9.3, Prop.~9.5, R5; \J\ \S\S3.4, 3.8; \K\ \S\S7.1--7.5; \Z\ \S3.1; \N\ \S5; \G\ Defs.~4.4, 4.6, Remark~4.7, Def.~5.5.}
+\Lean{\lean{IsChiField}, \lean{HostExW}, \lean{hostOfFieldOf} \perA.}
+\Status{third-party}{proved in prose [\A\ Prop.~9.5]; \G\ did not trace the construction}
+\Expand{The construction of $E$, its Galois group, the congruence conditions and why each is needed.}
+
+\section{Explicit class field theory: inertia and Frobenius}\label{sec:host-cft}
+\Kind{precise}
+\begin{proposition}[host facts]\label{prop:host-facts}
+With $S$ the primes dividing $Q_Sq$, the class-field datum of a host satisfies: $I_p=0$ for $p\notin S\cup\{d\}$; $I_p\subseteq\Phi$ and $\mathrm{Fr}_p\in\Phi$ for $p\in S$; $I_d=\{0,\mathrm{sgc}_0\}$.
+\end{proposition}
+\Deps{\S\ref{sec:host-field}.}
+\Sources{\G\ Prop.~4.9; \A\ \S9.3.}
+\Status{third-party}{proved in prose [\G]}
+\Expand{The proof from the Artin map on $(\Zz/N)^\times$ and quadratic reciprocity.}
+
+\section{The Fourier dictionary}\label{sec:dictionary}
+\Kind{precise}
+\begin{proposition}\label{prop:dictionary}
+If $\ell$ is compatible with the host $H$, then $G^\Psi_{D_H,\ell}(\psi,y)=G_{\mathrm{prim}(\mathrm{chr}\,\psi)}(y)$ for every character $\psi$ of $E_0\times A$ and every $y$.
+\end{proposition}
+\Deps{\S\ref{sec:host-cft}, \S\ref{sec:G-def}.}
+\Sources{\G\ Prop.~4.12 (statement and the beginning of the proof only); \A\ \S7.2.}
+\Status{third-party}{statement with a proof sketch}
+\Expand{The dictionary between characters of the host and primitive Dirichlet characters.}
+
+\chapter{The sum over inert primes}\label{ch:inert}
+
+\section{One quadratic field}\label{sec:inert-one}
+\Kind{precise}
+\begin{proposition}[the sum over inert primes]\label{prop:inert}
+Let $d>3$ be a prime with $d\equiv3\pmod4$ and $\chi$ the quadratic character modulo $d$. For all real $a\ge w>0$,
+\begin{multline*}
+2\!\!\sum_{\chi(p)=-1}\sum_{i\ \mathrm{odd}}\log p\,\max\Bigl(\frac a{p^i}-w,0\Bigr)+\log d\sum_{i\ge1}\max\Bigl(\frac a{d^i}-w,0\Bigr)\\
+= a\Bigl(\log\frac aw-1-\gamma+\frac{L'}{L}(1,\chi)\Bigr)+w\Bigl(G\bigl(\tfrac aw\bigr)-G_\chi\bigl(\tfrac aw\bigr)\Bigr).
+\end{multline*}
+\end{proposition}
+\Deps{\S\ref{sec:G-def}.}
+\Sources{\A\ Result~3, Prop.~5.1, Cor.~5.2; \Ru\ Part~II \S\S2--3; \Z\ \S\S3.1--3.2; \K\ \S6.7.}
+\Lean{the statement \lean{inert} \perA.}
+\Status{third-party}{proved in prose [\A]}
+\Expand{The proof, and the example with valuations of factorials.}
+
+\section{The excess identity for a general host}\label{sec:excess}
+\Kind{precise}
+\begin{theorem}[balance identity]\label{thm:balance}
+For an arithmetic datum with the host facts, any function $\ell$ on characters, $a>0$, $t\in A$, a weight $w>0$ on $\Phi$ and $N$ with $a/w(\rho)\le N$,
+\[
+\ASK_N(a,t,w)-\MAIN(a,w)=\mathrm{De}(a,t,w).
+\]
+This is a finite orthogonality identity; it uses no analysis.
+\end{theorem}
+\Deps{\S\S\ref{sec:host-cft}--\ref{sec:dictionary}.}
+\Sources{\A\ Prop.~7.3; \J\ \S3.6; \K\ \S10.6; \Z\ \S\S3.2--3.3; \G\ Defs.~4.14--4.15, Thm.~4.17.}
+\Lean{\lean{ch_balance}, \lean{core_gm} \perJ\ \noref.}
+\Status{third-party}{proved in prose [\A, \G]}
+\Disagree{the development names this step after the explicit formula and ``balance''; it contains no analysis (\G).}
+\Expand{The Fourier expansion of ASK, the inner sums, and the colour sum.}
+
+\chapter{Character averaging}\label{ch:averaging}
+
+\section{From the excess to a bound at a point}\label{sec:core-ineq}
+\Kind{partial}
+\begin{theorem}[\A\ Thm.~7.2]\label{thm:core}
+If the excess of the sum over primes over its main term, averaged over the translations by a subgroup of the Galois group, is at most $\mathrm{Err}$, then
+\[
+\sum_{\psi\in K}c_\psi\Re G_\psi(x)\le \frac{\mathrm{Err}}{\text{total weight of the samples}}+\sum_{\psi\in K'}|G_\psi(x)|+O(x^{\eps})\text{-terms},
+\]
+with positive weights $c_\psi$ over a chosen family $K$ and a finite set $K'$ of auxiliary characters. The exact form of the error terms is \pend\ here (see \A\ Thm.~7.2, \G\ Thm.~4.25).
+\end{theorem}
+\Deps{\S\ref{sec:excess}, \S\ref{sec:dictionary}.}
+\Sources{\A\ Result~4, Thm.~7.2, Cor.~7.5, Prop.~7.1; \J\ \S3.5 (the inequality $(\star)$); \K\ \S\S10.1--10.3; \Z\ \S3.3; \G\ Thm.~4.25, Props.~4.29, 4.33.}
+\Lean{\lean{step5}, \lean{asm} \perA.}
+\Status{third-party}{proved in prose [\A, \G]}
+\Disagree{\G\ Remark~4.34: the positivity of $\ASK-\MAIN$ is never used, only its upper bound.}
+\Expand{The precise statement and proof.}
+
+\section{The thick set, expected shares and Behrend's construction}\label{sec:behrend}
+\Kind{precise}
+\begin{proposition}\label{prop:behrend}
+For all $n_0\ge1$ and $L\ge2$ there is a set $T_2$ without relations of small height (Behrend's construction with digits below $B/(2L)$; \A\ Prop.~9.3). The set $T$ has the expected shares in the cosets of $A_0$ up to a relative error $x^{-1+\eps}$ (\A\ Lemma~9.6; \G\ Def.~4.41).
+\end{proposition}
+\Deps{\S\ref{sec:host-field}.}
+\Sources{\A\ Prop.~9.3, Lemma~9.6; \Ru\ \S III.3; \J\ Table~3, step 19; \K\ \S10.5; \G\ Def.~4.41, Lemma~4.44; \cite{behrend1946}.}
+\Lean{\lean{hostThickExists}, built on Mathlib's \lean{Behrend.sphere} and \lean{Behrend.map} \perJ.}
+\Status{third-party}{proved in prose [\A]}
+\Disagree{the announcement uses Behrend to choose an Iwasawa tower; \J\ and \Ru\ find it choosing $T_2$; the development's own \lean{Formalism/BehrendSets/} is unused \perR; \G\ did not meet it on the traced path.}
+\Expand{The construction and the share estimate.}
+
+\section{The arithmetic of the sizes}\label{sec:sizes}
+\Kind{precise}
+\begin{proposition}[R3]\label{prop:sizes}
+If $x^{1/2-\eps}\le m\le x^{1/2+\eps/2}$, $xm\le k\le n^2x^{1/2-\eps}$, $N_T\ge\frac12x^{-\eps/8}n$, $|T_2|\ge x^{-\eps}n$, $a\le 2xb$, $|a_t/b-x|\le1$, $B_0\le 2nmbx^\eps$ and $N_c\le|T_2|kbx^{2\eps}/n^2$, then the error terms of \S\ref{sec:core-ineq} are at most $x^{1/2+C\eps}$ times the total weight.
+\end{proposition}
+\Deps{\S\ref{sec:core-ineq}, \S\ref{sec:ranks}.}
+\Sources{\A\ Prop.~7.4, R3; \K\ \S10.8; \G\ Defs.~4.22, 4.32, Prop.~4.33, Lemmas~4.37, 6.17.}
+\Lean{\lean{RestSize}, \lean{ErrWindows0}, \lean{BNBounds}, \lean{GrowthInequalitySizes}, \lean{ChainTied}, \lean{WinF} \perA.}
+\Status{third-party}{proved in prose [\A]; \G\ did not recheck the constants of its Lemmas~4.37 and 6.17}
+\Expand{The exponent budget.}
+
+\section{Assembly at a point and on families}\label{sec:window-ineq}
+\Kind{precise}
+\begin{theorem}[window inequality]\label{thm:window-ineq}
+Under the host conditions (E1)--(E6) and the core hypotheses at the scale $x$, $G_\Lambda(x)\le x^{1/2+(e_D+e_L+7)\eps}$; the same holds at every large point of the windows of a family that satisfies the tied-chain condition.
+\end{theorem}
+\Deps{\S\S\ref{sec:core-ineq}--\ref{sec:sizes}, \S\ref{sec:accounting}.}
+\Sources{\A\ \S7.4; \G\ Thms.~4.1, 4.2, Defs.~4.42--4.43; \J\ \S3.9.}
+\Status{third-party}{proved in prose [\A, \G] given the inputs of Part~\ref{part:chain}}
+\Expand{The assembly.}
+
+\chapter{The auxiliary prime pair}\label{ch:primes}
+
+\section{Good pairs of primes}\label{sec:goodpairs}
+\Kind{precise}
+\begin{definition}\label{def:goodpair}
+A pair of primes $(q,d)$ is good for $(M,\eps,Y,X)$ if it is a window pair for $(\eps,Y)$, $(M,qd)=1$, and for every $\xi$ modulo $M$ and $(i,j)\ne(0,0)$ the primitive character $\chi$ induced by $\xi(\cdot/q)^i(\cdot/d)^j$ satisfies $|G_\chi(y)|\le y^{1/2+\eps/2}$ and $|L'/L(1,\chi)|\le4\log y$ for $y\in[Y,X]$, and the real twists have no zeros in $\{\Re s>1-\frac1{400},\ |\Im s|\le \mathrm{ht}\}$.
+\end{definition}
+\Deps{\S\ref{sec:G-def}.}
+\Sources{\A\ Result~5, \S8; \Ru\ Estimates~B and C; \J\ \S3.8; \K\ \S10.4; \G\ Defs.~5.1--5.3.}
+\Status{---}{definition}
+\Expand{The definition and the sizes of the parameters ($\log q\asymp Y^{\eps/5}$, $\log d\asymp Y^{\eps/5}\log^2Y$).}
+
+\section{Existence of good pairs}\label{sec:goodpairs-exist}
+\Kind{precise}
+\begin{theorem}[\A\ Thms.~8.10, 8.12; \G\ Thm.~5.4]\label{thm:goodpairs}
+For every $M>0$, $0<\eps<\frac1{52}$ and $A\ge1$ there is $Y_1$ such that for every $Y\ge Y_1$ there is a good pair for $(M,\eps,Y,Y^A)$. Moreover all but a proportion $\le Y^{-\tau}$ of the candidates are good.
+\end{theorem}
+\Deps{\S\S\ref{sec:meansquare}--\ref{sec:classical-inputs}.}
+\Sources{\A\ Thms.~8.10, 8.12, Cor.~8.13; \Ru\ \S\S III.1--III.2; \G\ Thms.~5.4, 5.17, 5.18, Prop.~5.28.}
+\Lean{\lean{stage1} and its second stage \perA.}
+\Status{third-party}{proved in prose [\A\ from (C1)--(C8); \Ru\ from published theorems; \G\ top level]; unconditional and not circular (\G\ \S5.8)}
+\Expand{The two stages: first $q$, then $d$.}
+
+\section{Mean squares over prime moduli}\label{sec:meansquare}
+\Kind{precise}
+\begin{proposition}[\A\ (1.4), Prop.~8.4]\label{prop:meansquare}
+For a finite set $P$ of primes and coefficients $c_n$,
+\[
+\sum_{q\in P}\Bigl|\sum_{n\le Z}c_n\Bigl(\frac nq\Bigr)\Bigr|^2\le|P|\Bigl(\sum_{nn'\in\square}|c_nc_{n'}|+\sum_{s\in E}\sum_{nn'\in s\square}|c_nc_{n'}|+\eta\Bigl(\sum_{n\le Z}|c_n|\Bigr)^2\Bigr),
+\]
+and a bound on the dyadic blocks of $y$ by their left end points gives uniformity on a window (\A\ Prop.~8.6).
+\end{proposition}
+\Deps{\S\ref{sec:classical-inputs}.}
+\Sources{\A\ Props.~8.4--8.7, 8.11; \Ru\ \S III.1; \G\ Thms.~5.39, 5.41, 5.44.}
+\Status{third-party}{proved in prose [\A, \G]}
+\Expand{The mean square, the exceptional modulus, and the passage to almost all twists.}
+
+\section{Tails, the logarithmic derivative and thin scales}\label{sec:tails}
+\Kind{precise}
+\begin{proposition}\label{prop:tails}
+Under a zero-free box of height $Q$ with $\log Q\ge Y^{\eps/6}$, the tail $\sum_{n>Z}\Lambda(n)\chi(n)/n$ is small, $|L'/L(1,\chi)|\le 4\log Y$, and $G_\chi$ decays at large scales (\A\ Prop.~8.3).
+\end{proposition}
+\Deps{\S\ref{sec:zerobox}.}
+\Sources{\A\ Lemmas~8.1--8.2, Props.~8.3, 8.8; \Ru\ \S III.2; \G\ Props.~5.30--5.36, Thm.~5.18.}
+\Status{third-party}{proved in prose [\A, \G; \G\ Prop.~5.30 only as a comment]}
+\Expand{The contour shift and the constant $4$.}
+
+\section{Zero-free boxes and zero density}\label{sec:zerobox}
+\Kind{precise}
+\begin{proposition}\label{prop:zerobox}
+Few candidates lack a zero-free box. \A\ (Prop.~8.9) proves this from Montgomery's density theorem (C5). The development itself proves the crude bound $\#\{\chi:\ \text{a zero in the box}\}\le CQ^{1/4}$, by a mollifier and a duality inequality (\G, Thms.~5.51 and 5.53).
+\end{proposition}
+\Deps{\S\ref{sec:classical-inputs}.}
+\Sources{\A\ Prop.~8.9; \G\ Thms.~5.51, 5.53.}
+\Status{third-party}{proved in prose [two versions]}
+\Disagree{the route of the development differs from that of \A; both are given.}
+\Expand{Both proofs.}
+
+\section{The classical inputs (C1)--(C8)}\label{sec:classical-inputs}
+\Kind{precise}
+\begin{statement}[\A\ \S8.1]\label{st:C1-C8}
+\begin{enumerate}[nosep,label=(C\arabic*)]
+\item Chebyshev: $\psi(u)\le c_0u$, $\pi(u)\log u\le c_0u$.
+\item The prime number theorem for characters.
+\item Page's theorem.
+\item Zeros and the explicit formula.
+\item Montgomery's density theorem.
+\item Primes $\equiv3\pmod8$.
+\item Primes in progressions of large modulus with relative error (quoted from the development, Gallagher-type).
+\item The distance of a real zero from $1$.
+\end{enumerate}
+\end{statement}
+\Deps{Chapter~\ref{ch:lit-L}.}
+\Sources{\A\ \S8.1; \Aext\ V1, V2; \G\ Thms.~5.46--5.50; \cite{gallagher1970,montgomery1971,davenport}.}
+\Lean{(C7) is \lean{PNTAPRelW} \perA.}
+\Status{third-party (the development proves its own versions)}{literature; \A: (C7) is the weakest input, its relative form was not found in the literature and its derivation from Gallagher has not been compared with the original}
+\Expand{Exact statements with references, and the comparison with the forms in the development.}
+
+\section{Circularity and strength}\label{sec:noncircular}
+\Kind{review}
+\Sources{\G\ \S5.8; \A\ \S1.1.}
+\Status{---}{audit: the existence of good pairs uses neither (ZF), (ZF$^*$), RH, (V), the host conditions nor any literature input; $\psi$ enters only through its conductor}
+\Expand{The audit.}
+
+\chapter{Lattices, slopes and accounting}\label{ch:lattices}
+
+\section{The Stepanov model}\label{sec:stepanov}
+\Kind{precise}
+\begin{theorem}[Stepanov, Bombieri]\label{thm:stepanov}
+For a smooth projective geometrically irreducible curve $X$ of genus $g$ over $\F_q$, $|\#X(\F_q)-q-1|\le Cg\sqrt q$. In the proof an auxiliary function vanishes to order $M$ at the rational points, and the two error terms balance at $M=\sqrt q$.
+\end{theorem}
+\Deps{---}
+\Sources{\A\ \S3.1, Thm.~3.1; \Ru\ \S I.2; \K\ \S\S3.1--3.3; \Z\ \S1; \cite{stepanov1969,bombieri1974}.}
+\Status{---}{classical; proved in prose [\A]}
+\Expand{The proof, as the template of the route.}
+
+\section{The slope inequality over \texorpdfstring{$\Zz$}{Z} and a Chebyshev determinant}\label{sec:slopeZ}
+\Kind{precise}
+\begin{theorem}[\A\ Lemma~3.2, Thm.~3.3, Prop.~3.4]\label{thm:slopeZ}
+For Euclidean lattices, $\hat\mu_{\max}$ is finite, and Bost's slope inequality holds over $\Zz$. For every $n\ge1$, $n\,\psi(2n-1)\ge\log(1/\det H_n)$, where $H_n$ is the Hilbert matrix.
+\end{theorem}
+\Deps{---}
+\Sources{\A\ \S\S3.2--3.3; \Ru\ \S\S I.2--I.3; \K\ \S\S6.1--6.3.}
+\Status{---}{proved in prose [\A]}
+\Expand{The proofs.}
+
+\section{Hermitian lattices over number fields and Harder--Narasimhan theory}\label{sec:HN}
+\Kind{partial}
+\begin{theorem}[\G\ Thm.~6.23]\label{thm:HN}
+For a lattice under an injective realisation, $\deg$ is supermodular; $\mu_{\max}$ and $\mu_{\min}$ are characterised by sublattices; the Harder--Narasimhan step is saturated and maximal. The normalised slope of the development is twice Bost's normalised slope. The slope inequality over the ring of integers of a number field is \pend\ in prose (\A\ \S10).
+\end{theorem}
+\Deps{\S\ref{sec:slopeZ}.}
+\Sources{\G\ Defs.~6.19--6.21, Remark~6.22, Thm.~6.23; \K\ \S\S6.2, 11.1--11.2; \Z\ \S\S4.3--4.4.}
+\Status{third-party}{statement only [\G]}
+\Expand{Harder--Narasimhan theory for Hermitian $\mathcal O_K$-lattices.}
+
+\section{Bost's slope inequality}\label{sec:bost}
+\Kind{precise}
+\begin{theorem}[\G\ Thm.~6.24]\label{thm:bost}
+For a $K$-linear map $\varphi\colon V\to W$ of framed spaces and a finitely generated $A\subseteq V$ with $\varphi(A)\ne0$: $\mu_{\min}(A)-h(\varphi)\le\mu_{\min}(\varphi(A))$, and $\mu_{\max}(A)\le\mu_{\max}(B)+h(\varphi)$ for $B\supseteq\varphi(A)$ if $\varphi|_A$ is injective.
+\end{theorem}
+\Deps{\S\ref{sec:HN}.}
+\Sources{\G\ Thms.~6.24, 6.25; \A\ \S\S3.2, 4.6; \Z\ \S4.4; \cite{bost1996}.}
+\Lean{\lean{slope_inequality_general}, \lean{DescentSlope} \perJ.}
+\Status{third-party}{statement and structure [\G]; on the external boundary of \Aext}
+\Expand{The proof.}
+
+\section{Accounting: from inequalities between slopes to a bound for the sum over primes}\label{sec:accounting}
+\Kind{precise}
+\begin{proposition}[accounting; two groupings]\label{prop:accounting}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item (\A\ Prop.~4.1) Seven inequalities (4.1)--(4.7) between the slopes, heights and local terms of the lattices $N_u$ and $R^\vee$ bound the sum $S$ over primes by its main term, with an error of the three shapes $x\ell/m$, $mx^{c\eps}$ and $x\ell m/k$.
+\item (\G\ Thm.~6.8) The eleven size hypotheses (H1)--(H11) on a slope record imply $\ASK(u_0)\le\mathrm{Main}(u_0)+\mathrm{Err}_5(u_0)$.
+\end{enumerate}
+\end{proposition}
+\Deps{\S\ref{sec:bost}.}
+\Sources{\A\ Result~2, Props.~4.1, 4.2; \Ru\ \S\S I.5--I.7, \S III.7 (the size inequality from eleven named inputs); \K\ \S\S11.3--11.4; \Z\ \S\S4.5--4.6; \G\ Defs.~6.4--6.5, Thms.~6.1, 6.8, Lemmas~6.9--6.14.}
+\Status{third-party}{proved in prose [\A, \G]; real-number bookkeeping}
+\Disagree{seven inequalities against eleven hypotheses; the correspondence is \pend. \G\ warns that the hypotheses, taken abstractly, are equivalent to the conclusion up to errors (a proved data-completion statement), so the content lies in tying the fields to genuine lattice invariants (Part~\ref{part:chain}).}
+\Expand{The accounting and a table matching (4.1)--(4.7) with (H1)--(H11).}
+
+\section{Why the exponent is one half}\label{sec:onehalf}
+\Kind{precise}
+\begin{proposition}\label{prop:onehalf}
+The first two error shapes of Proposition~\ref{prop:accounting}(a) balance at $m=\sqrt x$; this is Stepanov's balance with the length of the chain in the role of the multiplicity.
+\end{proposition}
+\Deps{\S\ref{sec:accounting}, \S\ref{sec:ranks}.}
+\Sources{\A\ (4.10), Result~2; \Ru\ \S I.8; \Z\ \S6.1; \K\ \S4.3; \G\ Remark~6.18.}
+\Status{third-party}{proved in prose [\A]}
+\Expand{The balance.}

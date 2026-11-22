@@ -1,0 +1,39 @@
+% The Alpöge--Claude route to RH and Dirichlet GRH: master outline of a written proof.
+% Build: ~/.local/bin/tectonic -X compile main.tex   (XeTeX; bibtex is run automatically)
+\documentclass[11pt,oneside]{amsbook}
+\input{preamble.tex}
+
+\begin{document}
+
+\title[The Alpöge--Claude route: master outline]{The Alpöge--Claude route to the Riemann Hypothesis\\ and to GRH for Dirichlet $L$-functions:\\ master outline of a written proof}
+\author{}
+\date{Outline version 0, 22 November 2026}
+
+\begin{abstract}
+This manuscript is the master draft of a written, conventional proof of the argument contained in the Lean~4 development released on 20 November 2026 (175{,}187 files). The development states its final theorems with Mathlib's \lean{RiemannHypothesis} and with statements on zeros of Dirichlet $L$-functions. The present version is an outline only. Following the logical order of the argument, from the exact statements through the five steps to every field of mathematics that the argument uses, each section records the statement it has to prove (precise where possible, otherwise marked \pend), its dependencies, its sources side by side (the reconstructions, their companions, an internal reference and the Lean declarations), and its status, and it reserves room for the expansion.
+
+\smallskip
+\noindent\textbf{Status.} No human-reviewed complete written proof of this argument exists, and this text is not one. Nothing here asserts that the Riemann Hypothesis has been proved. This project has itself certified with the comparator only the endgame of Chapter~2. The machine check of the whole development is reported by third parties; at the time of writing (22 November 2026, 16:20 UTC) several checkers had accepted it, while the full \texttt{lake comparator} run and the check of the complete export by Lean's official kernel were still running. The mathematics has not been reviewed by anyone in full.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\setcounter{chapter}{-1}
+\input{parts/00-introduction}
+
+\input{parts/01-statements}
+\input{parts/02-criterion}
+\input{parts/03-engine}
+\input{parts/04-chain}
+\input{parts/05-sha}
+\input{parts/06-automorphic}
+\input{parts/07-literature}
+
+\appendix
+\input{parts/08-appendices}
+
+\bibliographystyle{amsalpha}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,51 @@
+\chapter{Formal verification and its status}\label{app:verification}
+
+\section{What this project has checked}
+\Kind{review}
+\Sources{\Aud\ \S\S2--4, 8.}
+\Status{certified (ours) for the endgame}{audit. The comparator accepts the four theorems \lean{RHAudit.endgame_*} of Chapter~\ref{ch:endgame}, with the three standard axioms. A static review of all 175{,}187 files found no \lean{sorry}, \lean{axiom}, \lean{native_decide}, \lean{implemented_by} or similar construct, and no metaprogram that bypasses the kernel}
+\Expand{The comparator configuration and the logs.}
+
+\section{What third parties report}
+\Kind{review}
+\Sources{\cite{mit-verification}; \Aud\ \S6; \Res\ \S2.3.}
+\Status{third-party}{survey, as of 22 November 2026, 16:20 UTC. Passed: the full build; \texttt{\#print axioms}; per-module replay with \lean{leanchecker}; nanoda; lean4lean; con-leche \texttt{--verified}; con-leche and con-ron \texttt{--compare}. Still running: Lean's official kernel on the complete export, and the full \texttt{lake comparator} run. Not reproduced by us}
+\Expand{The table of checks.}
+
+\section{Wording}
+\Kind{review}
+\Status{---}{convention. Write ``third-party machine check (some full runs still pending)''. Do not write ``proved'' or ``certified'' for the deep statement. When the joint statement \cite{lean-blog} is quoted, give its source and the pending runs of the MIT record next to it}
+\Expand{---}
+
+\section{Tasks outside this manuscript}
+\Kind{review}
+\Status{---}{the dependency cone of the final theorems; the terms behind the 54 \lean{Fact} instances; a local reproduction of the full check, which needs about 100~GB of memory}
+\Expand{---}
+
+\chapter{The twenty steps of the announcement}\label{app:steps}
+\Kind{review}
+\Sources{\J\ Table~3; \Ru\ \S I.9; \G\ \S11.6; \cite{alpoge-remark}.}
+\Status{---}{to be written. Steps with no counterpart found on the traced path: the Stepanov determinant (step 1), the positivity $W(1_S)\ge0$ from a determinant (step 4), the full relative trace formula (step 16), the barrier $2/3$ (step 14)}
+\Expand{A table matching steps 1--20 with the sections of this manuscript.}
+
+\chapter{Sources and licences}\label{app:sources}
+\Kind{review}
+\Sources{\Res; \lean{research/references.yaml} of the project.}
+\Status{---}{to be written. CC BY 4.0, so they can be hosted with attribution: \A, \J, \K. Link only: \Ru, \Z. 0BSD: \N. Internal only, not cited publicly: \G}
+\Expand{Versions, dates, addresses, hashes and licences.}
+
+\chapter{Notation}\label{app:notation}
+\Kind{review}
+\Status{---}{to be written}
+\Expand{$\Lambda(n)$, $G$, $G_\chi$, $G_\Lambda$, $G_\Xi$, $\psi$, $o$, $\mathrm{cyc}\,\psi$, $(q,d)$, $E$, $n,m,k,t$, $a,b$, $\eps$, $J$, $W$, $N_u$, $R^\vee$, $B_u$, $h_u$, $\gain_j(w)$, $\ASK$, $\MAIN$, $\Sha$, (V), (LG), (LLC$^-$), (BC), PC-1 to PC-7, R1--R7.}
+
+\chapter{Order of expansion}\label{app:order}
+\Kind{review}
+\Status{---}{plan}
+\Expand{\begin{enumerate}[nosep]
+\item Parts~\ref{part:statements} and \ref{part:criterion}: exact statements and complete proofs exist; write them in final form.
+\item Part~\ref{part:engine}: \A\ has complete proofs; take \A\ as the base and \Ru\ for the case of $\zeta$.
+\item Part~\ref{part:chain}: follow the reconstruction of \A\ section by section and mark the gaps PC-1 to PC-7.
+\item Parts~\ref{part:sha} and \ref{part:automorphic}: merge the statements of \G\ with the mechanisms of \A.
+\item Part~\ref{part:literature}: compare first the priority list V1--V16, then chapter by chapter.
+\end{enumerate}}

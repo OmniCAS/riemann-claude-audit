@@ -1,0 +1,192 @@
+\part{The window bound for Tate--Shafarevich groups}\label{part:sha}
+
+\chapter{The statement (V) and its role in the chain}\label{ch:sha-statement}
+
+\section{Galois cohomology: the formal definitions}\label{sec:galcoh-defs}
+\Kind{precise}
+\begin{definition}\label{def:sha}
+For a number field $F$, a prime $\ell$, an $\ell$-adic cyclotomic datum $D$ and $e\in\Zz$,
+\[
+\Sha_D(e)=\ker\Bigl(H^1(G_S,\Q_\ell/\Zz_\ell(-e))\to\prod_{v\mid\ell}H^1(F_v,\Q_\ell/\Zz_\ell(-e))\Bigr),\qquad s_D(e)=\len_{\Zz_\ell}\Sha_D(e).
+\]
+This agrees with the standard $\Sha^1$: the fields used are totally imaginary, so the omitted archimedean places do not matter, the group does not depend on the choices, and the set of data is non-empty. The inequality used below is $s_D(e)\le h_D(e)=\len H^2(G_S,\Zz_\ell(e+1))$, from Poitou--Tate duality.
+\end{definition}
+\Deps{Chapter~\ref{ch:lit-galcoh}.}
+\Sources{\G\ Def.~8.3, Remarks~8.4--8.5, \S8.2.3; \Z\ \S\S5.1--5.2; \K\ \S9.1.}
+\Status{third-party}{statement only}
+\Expand{The definitions and the interpretation through $K_{2e}(\mathcal O_F)$.}
+
+\section{The window bound (V)}\label{sec:V}
+\Kind{precise}
+\begin{theorem}[(V); \G\ Thm.~8.12, \A\ R4]\label{thm:V}
+For every primitive $\psi$, every $\eps\in(0,\frac1{52})$ and every $e(x)$ with $x^{2+8\eps}\le 2^{e(x)}\le 2x^{2+8\eps}$ there are $J\ge1$ and $X_0$ such that for every $X\ge X_0$ and every window pair $(q,d)$ at scale $X^{1/J}$ there is $Y\in[X^{1/J},X^{1/2}]$ with the following property. For all $x\in[Y,Y^2]$, $t=\lfloor x^{401}\rfloor$ and every $\chi$-field $E$, the groups $\Sha^1(G_{E,S_\ell},\Q_\ell/\Zz_\ell(-e'))$ are finite for all $\ell$ and $0<e'<t$, and
+\[
+\sum_\ell\log\ell\sum_{1\le e'<t}\len\Sha^1\bigl(G_{E,S_\ell},\Q_\ell/\Zz_\ell(-e')\bigr)\le e^{x^\eps/2}\quad(=\sqrt b).
+\]
+\end{theorem}
+\Deps{Chapters~\ref{ch:minus}--\ref{ch:window}.}
+\Sources{\G\ Defs.~8.6--8.11, Thms.~8.2, 8.12, 8.14; \A\ R4; \J\ \S5.1 (Thm.~5.1); \Z\ \S\S5.3--5.6; \K\ \S\S9.2--9.8 (\S9.7 rescales $401$ to $400$); \N\ \S6.}
+\Lean{\lean{VWin}, \lean{vwin_of_row}, \lean{UpperTheory.V.*} \perJ, \perR.}
+\Status{third-party}{reductions traced, deep inputs not traced [\G]; reconstructed with small leaves remaining [\A]}
+\Disagree{\G\ Remark~8.1: a companion roadmap states the bound as $x^\eps/2$, which is off by an exponential. The announcement calls the bound new (``a significant weakening of Vandiver'').}
+\Expand{The statement, its sizes, and why it is neither implausibly strong nor a consequence of standard unconditional results.}
+
+\section{How (V) enters the chain}\label{sec:V-entry}
+\Kind{precise}
+\begin{lemma}[defect bound]\label{lem:defect}
+(HV), (LN) and (L0) imply the defect bound (DB): the twisting defect at the twisted places is at most $D_0(|C|+1)x^\eps(B_0+N_c)$. The second inequality of R4 (\lean{LinkN}) bounds the terms $\eta_j(w)$.
+\end{lemma}
+\Deps{\S\ref{sec:V}, \S\ref{sec:links-list}.}
+\Sources{\G\ Lemma~7.23; \A\ R4, \S6; \J\ \S\S4.5, 5.1.}
+\Lean{\lean{LinkN} \perJ\ \noref; \lean{DIVinN} \perA.}
+\Status{third-party}{proved in prose [\G]: an elementary absorption}
+\Expand{The proof.}
+
+\chapter{Splitting by sign; the minus part}\label{ch:minus}
+
+\section{Splitting by \texorpdfstring{$\ell$}{l} and by complex conjugation}\label{sec:split}
+\Kind{precise}
+\begin{proposition}\label{prop:split}
+For odd $\ell$, $s_D(e)=s^+_D(e)+s^-_D(e)$. The sum of (V) is bounded by the part at $\ell=2$, the odd minus parts and the odd plus parts, and the window theorem (W), the plus-part bound (P) and the minus-part bound (M) together imply (V).
+\end{proposition}
+\Deps{\S\ref{sec:galcoh-defs}.}
+\Sources{\G\ \S8.5, Prop.~8.20; \Z\ \S5.4; \J\ \S5.2.}
+\Status{third-party}{proved in prose [\G]}
+\Expand{The splitting and the deduction of (V).}
+
+\section{The minus part: Bernoulli numbers and Stickelberger}\label{sec:minuspart}
+\Kind{precise}
+\begin{theorem}[eigenspace bound and (M)]\label{thm:minus}
+For $E$ abelian CM, $\ell$ odd with $\ell\nmid[E:\Q]$ and $\chi(-1)=(-1)^{e+1}$, the length of the $\psi$-eigenspace of $\Sha^1(G_{E,S_\ell},K/\mathcal O(-e))$ is at most $v_{\mathcal O}(\alpha_N(e+1,\chi))$ (generalised Bernoulli numbers). Together with a Stickelberger bound at the primes dividing $[E:\Q]$ this gives a polynomial bound (M) for the minus parts.
+\end{theorem}
+\Deps{Chapter~\ref{ch:lit-galcoh}.}
+\Sources{\G\ \S8.9 (Def.~8.61, Props.~8.63, 8.64, Thm.~8.60); \Z\ \S5.4; \J\ \S5.2.}
+\Status{third-party}{reductions traced [\G]; the Euler-system argument behind the eigenspace bound (apparently Kolyvagin--Rubin with Gauss sums) not traced}
+\Expand{The bounds and the Euler system.}
+
+\chapter{The plus part}\label{ch:plus}
+
+\section{Reduction to Dirichlet characters and the case split}\label{sec:plus-split}
+\Kind{precise}
+\begin{proposition}\label{prop:plus-split}
+One has $s^+_D(e)\,e_{\mathcal O}\le\sum_{\psi\in X_e}V^*(e,\psi)$, by Shapiro's lemma and inflation--restriction. With the bad set $B_\chi$ defined as in \G, every triple $(\ell,e,\psi)$ falls into one of the Cases I, Z, II, III, IV and V, and the outer and inner sums are bounded accordingly.
+\end{proposition}
+\Deps{\S\ref{sec:split}.}
+\Sources{\G\ \S8.6 (Defs.~8.22--8.30, Props.~8.27, 8.31, 8.35, 8.36); \Z\ \S5.4; \J\ \S5.2.}
+\Status{third-party}{proved in prose [\G] at the level of the reductions}
+\Expand{The reduction and the cases.}
+
+\section{Case I: Eisenstein congruences for \texorpdfstring{$\U(3)$}{U(3)}, a height argument and Kato}\label{sec:case1}
+\Kind{partial}
+\begin{statement}[(OC), (\texorpdfstring{$\Sigma$}{Sigma}C), (Ka)]\label{st:case1}
+The one-character congruence bound: $V(e,\psi)\le2\sum_{\rho\in X}v_\ell(\mathrm{tr}\,\rho(\sigma)-t_\sigma)$ for a finite set $X$ of admissible $\rho$. The summed congruence bound (from (OC), a count of automorphic eigensystems and two auxiliary primes). Kato's vanishing statement: $H^1_f(\Q,W(1))=0$ and $H^1_f(\Q,W\otimes\theta)=0$ in a CM, ordinary, Eisenstein-congruent case. The plus part is bounded polynomially (\lean{CorGK}). The exact hypotheses are \pend.
+\end{statement}
+\Deps{Chapter~\ref{ch:lit-autgal}.}
+\Sources{\G\ Defs.~8.38--8.41, Prop.~8.43, Remarks~8.40, 8.42; \J\ \S\S5.2--5.4; \A\ \S4.6; \Aext\ V3, V4; \cite{kato2004}.}
+\Lean{\lean{CorGK} \perJ\ \noref; \lean{KatoTwoW} (of the standard strength of Kato's theorem, per a remark on Zulip) \perR; \lean{exists_admissible_hecke_projection_nonvanishing} \perA.}
+\Status{third-party}{not traced [\G]; reconstructed with small leaves remaining [\A]}
+\Expand{The statements and proofs.}
+
+\section{Cases II and III: automorphy for \texorpdfstring{$\GSp_4$}{GSp4}}\label{sec:case23}
+\Kind{precise}
+\begin{statement}[(Sp4)]\label{st:sp4}
+For every good deformation datum of the case determined by $(h,e,\psi)$, the deformation ring is finite over $\mathcal O$ in weight $0$, no reducible point with block-diagonal image spans the full matrix algebra of the first block, and all irreducible points are automorphic, attached to cuspidal representations of $\GSp_4$.
+\end{statement}
+\Deps{Chapter~\ref{ch:lit-autgal}.}
+\Sources{\G\ Prop.~8.44, Def.~8.45, Remark~8.46; \A\ \S4.6 (rank four has its own chain); \Aext\ V15.}
+\Status{third-party}{not traced [\G]; reconstructed, small leaves in rank four [\A]}
+\Expand{The deformation problem and the proof.}
+
+\section{Case V: \texorpdfstring{$R=\mathbb T$}{R=T} for three-dimensional representations}\label{sec:case5}
+\Kind{precise}
+\begin{statement}[(RT3)]\label{st:rt3}
+For every imaginary quadratic $K$ and every deformation problem for three-dimensional representations of residual Eisenstein type, the weight-$0$ part of the universal deformation ring is a finite $\mathcal O$-module, and every point of type~I is automorphic, attached to a cuspidal representation of $\GL_3(\mathbb A_K)$.
+\end{statement}
+\Deps{Chapter~\ref{ch:lit-autgal}.}
+\Sources{\G\ Prop.~8.47, Def.~8.48, Remark~8.49; \A\ \S4.6 (Greenberg--Wiles, Mazur's presentation, Bellaïche--Chenevier generalised matrix algebras, Chebotarev); \cite{thorne2015}.}
+\Lean{\lean{P3core}, \lean{x1}, \lean{red}, \lean{V0ok} \perA.}
+\Status{third-party}{not traced [\G]; reconstructed [\A]}
+\Disagree{\G\ organises the plus part by cases and by the statements (RT3), (Sp4), (OC); \A\ by the valuations of traces at the automorphic points of a deformation ring. The two accounts have to be merged.}
+\Expand{The statement and the proof.}
+
+\section{Case IV and the layer bound}\label{sec:case4}
+\Kind{precise}
+\begin{proposition}[\G\ Prop.~8.33]\label{prop:case4}
+For $\ell\in B_\chi$ and a layer bound $\mathrm{LB}_\chi(\ell,j,t,B)$, $\sum_{e<t}V(e,\psi)\le B+(N_ht)^C$ for the characters of Case~IV.
+\end{proposition}
+\Deps{\S\ref{sec:iwasawa}.}
+\Sources{\G\ Def.~8.32, Prop.~8.33 (the construction of the field $L_1$ not traced).}
+\Status{third-party}{statement only}
+\Expand{The proof.}
+
+\section{Crystalline lattices and Wach modules: the exponents of \texorpdfstring{\texttt{LinkN}}{LinkN}}\label{sec:wach}
+\Kind{partial}
+\begin{statement}\label{st:wach}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item A torsion bound for crystalline extensions, with a constant logarithmic in the Hodge weights.
+\item A $\gamma$-descent along a generator of the cyclotomic Galois group, with $\lfloor H/(l-1)\rfloor+v_l(\lfloor H/(l-1)\rfloor!)\le Hl/(l-1)^2$.
+\item The Wach realisation through Berger's filtration conditions.
+\item Theorems B and C: two local lifting theorems for Wach modules with alternating Hodge jumps.
+\item The integrality of theta series of level structures.
+\end{enumerate}
+The exact statements of B and C are \pend.
+\end{statement}
+\Deps{Chapter~\ref{ch:lit-padic}.}
+\Sources{\A\ \S4.6, \Amap\ Stage~8, PC-3, PC-7; \Aext\ V8.}
+\Lean{\lean{torsion_bound_of_weight_hyp}, \lean{coreWA}, \lean{series_bound}, \lean{SerN}, \lean{LevC.secCrit_all}, \lean{expCrit_D'} \perA.}
+\Status{third-party}{reconstructed above PC-3 and PC-7 [\A]; not discussed by \G}
+\Expand{The local $p$-adic Hodge theory behind \lean{LinkN}.}
+
+\chapter{The window theorem: \texorpdfstring{$\ell=2$}{l=2}, bad primes and Iwasawa theory}\label{ch:window}
+
+\section{The Iwasawa bound and Ferrero--Washington}\label{sec:iwasawa}
+\Kind{precise}
+\begin{theorem}\label{thm:iwasawa}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item The tower condition implies the Iwasawa bound $(A)_{\ell,R}(L_0)$ (first and second bounds).
+\item The $\ell$-rank of the class groups is bounded along the cyclotomic $\Zz_\ell$-tower of an abelian field containing $\mu_\ell$; that is, $\mu=0$ (Ferrero--Washington). The key algebraic statement of the formal proof is $([\gamma]-1)^N\in(\theta_c,1+[-1],\ell)$.
+\end{enumerate}
+\end{theorem}
+\Deps{Chapter~\ref{ch:lit-galcoh}.}
+\Sources{\G\ \S8.8 (Def.~8.50, Props.~8.52, 8.54); \Z\ \S5.3; \K\ \S9.9; \cite{ferrero-washington}.}
+\Lean{\lean{FerreroWashington}; \lean{VWin} uses \lean{ferreroWashington} and not \lean{IwasawaModules/} \perR.}
+\Status{third-party}{statement only [\G]; the formal proof of Ferrero--Washington deserves an independent audit}
+\Expand{The Iwasawa bound and the proof of $\mu=0$.}
+
+\section{Uniformity of \texorpdfstring{$R_0(M)$}{R0(M)} in the auxiliary primes}\label{sec:R0}
+\Kind{pending}
+\begin{statement}\label{st:R0}
+The number of exceptional $2$-adic twists is bounded independently of the auxiliary primes $(q,d)$, which grow with $X$. \pend\ (exact form and proof; otherwise $J$ would depend on $X$ and (V) would not follow).
+\end{statement}
+\Deps{\S\ref{sec:iwasawa}.}
+\Sources{\G\ \S8.8.1 (not traced; Kida's formula?).}
+\Status{third-party}{not traced}
+\Expand{The uniformity.}
+
+\section{Exceptional twists and the window lemma}\label{sec:window-lemma}
+\Kind{precise}
+\begin{lemma}[window lemma]\label{lem:window}
+If $(A)_{\ell,R}(L_0)$ holds, there are at most $R$ exceptional twists. By pigeonhole on $R+1$ blocks of scales there is $Y\in[X^{1/J},X^{1/2}]$, $J=2^{R+2}(C_t/\eta)^R$, such that no exceptional twist falls in $(x^\eta,x^{C_t}]$ for $x\in[Y,Y^2]$; hence the window theorem (W).
+\end{lemma}
+\Deps{\S\S\ref{sec:iwasawa}--\ref{sec:R0}.}
+\Sources{\G\ \S\S8.8.2--8.8.3, Lemmas~8.55, 8.57, Thm.~8.58, Remark~8.59; \Z\ \S5.5; \K\ \S9.4.}
+\Status{third-party}{proved in prose [\G]}
+\Disagree{the announcement chooses the Iwasawa tower ``using Behrend''; \G\ finds a plain pigeonhole here (see also \S\ref{sec:behrend}).}
+\Expand{The proof.}
+
+\section{Effective finiteness and Borel's theorem}\label{sec:borel}
+\Kind{precise}
+\begin{theorem}[(K)]\label{thm:K}
+For $\ell$ prime, $L$ totally complex containing $\mu_\ell$ ($\mu_4$ if $\ell=2$) and $e\ge1$, $H^2(G_{L,S_\ell},\Zz_\ell(e+1))$ is finite and
+\[
+\log\#H^2(G_{L,S_\ell},\Zz_\ell(e+1))\le\exp\bigl((2e[L:\Q])^{C_K}\log(2|d_L|)\bigr).
+\]
+The development derives it from a Borel rank bound (BO), which it proves.
+\end{theorem}
+\Deps{Chapter~\ref{ch:lit-galcoh}.}
+\Sources{\G\ Def.~8.66, Prop.~8.68, Remarks~8.67, 8.69; \J\ \S5.2; \Aext\ V3 (the test against $K_4(\Zz)$ and $K_8(\Zz)$ was not run); \cite{borel1974}.}
+\Lean{\texttt{Lemma K}, \lean{lemmaK}, \lean{ThmBab} \perJ\ \noref.}
+\Status{third-party}{not traced [\G: ``a formal proof of Borel's theorem would be a major piece of work'']}
+\Expand{The proof from (BO), and (BO).}

@@ -1,0 +1,664 @@
+\part{The formalised literature}\label{part:literature}
+
+The development contains no axioms. Every ``literature theorem'' is introduced as a named proposition inside the development, carried as a hypothesis by the lemmas that use it, and proved exactly once in a single component, the literature module (\G\ Thm.~10.1). On the machine side these statements therefore have the same status as the rest of the development. On the mathematical side the question runs in two directions. Is the formal statement the theorem of the literature, no stronger and with no changed definitions? Do the published hypotheses hold where the development applies it? \Aext\ records that no fidelity check against the literature has yet been made for any entry.
+
+The paraphrases in the tables below are taken from the internal reference \G\ (Table~10.2, one line per entry) and have \emph{not yet} been compared with the Lean declarations. Entries marked $^\dagger$ were reconstructed there from the names of sub-propositions only. The column ``\G'' gives \G's verdict where it examined the entry in detail. For every entry the exact formal statement and the comparison with its source are to be supplied.
+
+\chapter{The literature module}\label{ch:lit-module}
+
+\section{The open literature statements and the final implication}\label{sec:lit-O}
+\Kind{precise}
+\begin{statement}\label{st:lit-O}
+The literature module proves the 185 inputs and the implication $O\wedge(\mathrm V)\Rightarrow(\mathrm{ZF}^*)$. Here $O=(O_{\mathrm{LG},1},O_{\mathrm{LLC}},O_{\mathrm{LG},2})$, and the two components LG are the same statement.
+\end{statement}
+\Deps{\S\ref{sec:assembly}, Parts~\ref{part:sha}--\ref{part:automorphic}.}
+\Sources{\G\ Thm.~10.1, \S\S10.2.1, 10.2.3; \Aud\ \S5.}
+\Status{third-party; the shape of the assembly checked statically by us}{statement only}
+\Expand{The module and the final implication.}
+
+\section{The nine bundles}\label{sec:bundles}
+\Kind{review}
+\begin{center}\small
+\begin{tabular}{@{}llp{0.6\linewidth}@{}}
+\toprule
+Bundle & Components & Content\\
+\midrule
+B1 & 19 & local representation theory\\
+B2 & 16 & automorphy and Galois representations\\
+B3 & 12 & Galois cohomology\\
+B4 & 5 & non-endoscopic inputs\\
+B5 & 12 & analytic and geometric inputs\\
+B6 & 7 & local $p$-adic Hodge theory\\
+B7 & 60 & unitary groups\\
+B8 & 53 & theta correspondence\\
+B9 & 28 & arithmetic geometry (numbering with gaps)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Sources{\G\ Table~10.1.}
+\Status{third-party}{survey}
+\Expand{The bundles and their components.}
+
+\section{The components actually read by the consumer lemma}\label{sec:consumed}
+\Kind{review}
+\Sources{\G\ \S10.2.3.}
+\Status{third-party}{audit. The final theorem applies one consumer lemma to seven arguments; the covolume bound is derived from fifteen literature inputs; the lemma that produces the instance of $\mathcal H$ reads by name B4, L128, L101, L108, L118, L152, L106, L12, L161, L125. Whether the other components are consumed has not been traced}
+\Expand{The dependency cone of the literature module.}
+
+\chapter{Counting conventions and the method of comparison}\label{ch:lit-count}
+
+\section{Several counts}\label{sec:counts}
+\Kind{review}
+\Sources{\Res\ \S6.11; \Aext\ \S\S1--3.}
+\Status{---}{survey. \G: 185 entries. Dependency graph: 446 declarations \lean{Published.*} \perR. Community issue \#39: 105 read and 83 not yet \perR. \Aext: a boundary by families with priorities V1--V16. The development also has 54 \texttt{instance : Fact \_} declarations, each of whose terms must be located}
+\Expand{One table that matches the numbering schemes.}
+
+\section{What a comparison has to establish}\label{sec:comparison}
+\Kind{review}
+\Sources{\Aext\ \S1; the verdict vocabulary of \G\ \S10.5 (faithful, special case, weaker, bespoke).}
+\Status{---}{method. For every entry: the formal statement; the published source with theorem number; direction one, the formal statement is not stronger; direction two, the published hypotheses hold where it is used; the route of the development's own proof}
+\Expand{The template for each entry.}
+
+\chapter{Class field theory and the arithmetic of number fields}\label{ch:lit-cft}
+
+This chapter holds 13 entries, L1--L13.
+
+\section{Role in the argument}\label{sec:lit-cft-role}
+\Kind{review}
+\Sources{\G\ \S10.3; \Aext\ \S3.}
+\Status{third-party}{survey: the Artin map and inertia of the host field (\S\ref{sec:host-cft}); Landherr's Hermitian Hasse principle in the global link (\S\ref{sec:shape}); CM theory (\S\ref{sec:kernel}, \S\ref{sec:chowla})}
+\Expand{Where each entry is used.}
+
+\section{Entries}\label{sec:lit-cft-entries}
+\Kind{partial}
+
+{\small\begin{longtable}{@{}R{0.06\linewidth}R{0.55\linewidth}R{0.17\linewidth}R{0.15\linewidth}@{}}
+\toprule No. & Name and formal statement (paraphrase from \G) & Model & \G\\\midrule\endhead
+L1 & Hilbert class field via j K imag. quadratic: K(j(OK)) is the Hilbert class field, of degree hK; j(a) = j(b) $\Leftrightarrow$ [a] = [ b] & Weber; Deuring 1958 & ---\\
+L2 & Global Artin reciprocity For every number field E there is a hom. A$\times$ E $\to$ Gab E with the four properties of a global Artin map (Section 10.5.1) & Artin 1927; Tate 1967 & faithful\\
+L3 & Chevalley’s unit theorem For m, b >0 there is a prime to b with: u $\in$ O $\times$ E , u $\equiv$ 1 mod a $\Rightarrow$ u $\in$ (O$\times$ E )m & Chevalley 1951 & ---\\
+L4 & Main theorem of CM for j K imag. quadratic: Hilbert class field H = K(j(a)) and Art ([b]) j(a) = j(b$-$1a) & Shimura 1971, Ch. 5 & ---\\
+L5 & Hasse norm theorem (quadratic) For F( $\surd$ $\delta$)/F: local norms everywhere $\Rightarrow$ global norm a2 $-$ $\delta$b2 & Hasse 1931 & ---\\
+L6 & Hermitian Hasse principle Hasse principle for nondegenerate Hermitian forms over a quadratic E/F & Landherr 1936 & ---\\
+L7 & Hermitian local–global classification Local classification by determinant ( 2 $\neq$ 0 ) and the CM-field local–global principle for Hermitian forms & Jacobowitz 1962; Landherr 1936 & ---\\
+L8 & Galois orbit of singular moduli j(a) algebraic and Aut (C/K) acts transitively on \{j(b)\} & Shimura 1971 & ---\\
+L9 & Landherr’s theorem Hermitian forms over CM E with equal signatures and det G$'$/ det G $\in$ N(E$\times$) are isometric & Landherr 1936 & ---\\
+L10 & Quadratic class field theory Local characters, norm theorem, exact sequence, product formula, base change of quadratic characters & Hasse; Tate 1967 & ---\\
+L11 & Ray class characters as Galois characters Ray class characters f mod m are realised by a unique open-kernel $\varphi$ : GF $\to$ A with $\varphi$(Frobv) = f(v) and prescribed inertia images & Artin 1927 & ---\\
+L12 & Ray class field For q $\neq$ 0 there is an abelian L/K unramified outside q with Frobenii realising the ray class group & Takagi 1920 & ---\\
+L13 & Ray class fields via Weber functions K imag. quadratic, dK < $-$4: K(Weber values of n-torsion) is the ray class field mod n & Weber; Shimura 1971 & ---\\
+\bottomrule\end{longtable}}
+
+\Status{third-party; every entry is proved in the development}{paraphrase only; for each entry the exact formal statement and the two-way comparison with the source are \pend}
+\Expand{One subsection per entry: formal statement, source, comparison, route of proof.}
+
+\section{Fidelity and routes of proof}\label{sec:lit-cft-fidelity}
+\Kind{pending}
+\Sources{\G\ \S10.5 for the entries examined there; \J\ Table~2; \Aext.}
+\Status{third-party}{to be supplied}
+\Expand{The comparisons, starting with the entries that \G\ examined.}
+
+\chapter{Complex multiplication, abelian varieties and abelian schemes}\label{ch:lit-cm}
+
+This chapter holds 13 entries, L25--L37.
+
+\section{Role in the argument}\label{sec:lit-cm-role}
+\Kind{review}
+\Sources{\G\ \S10.3; \Aext\ \S3.}
+\Status{third-party}{survey: CM curves and formal groups (\S\ref{sec:kernel}); the CM period (\S\ref{sec:chowla}); the covolume bound, where L30, L34 and L37 enter (\S\ref{sec:covolume})}
+\Expand{Where each entry is used.}
+
+\section{Entries}\label{sec:lit-cm-entries}
+\Kind{partial}
+
+{\small\begin{longtable}{@{}R{0.06\linewidth}R{0.55\linewidth}R{0.17\linewidth}R{0.15\linewidth}@{}}
+\toprule No. & Name and formal statement (paraphrase from \G) & Model & \G\\\midrule\endhead
+L25 & Main theorem of CM For elliptic curves: $\sigma$ acts on C/a $\cong$ E(C) via the idele s with Art (s) = $\sigma$|Kab & Shimura 1971, Thm. 5.4 & ---\\
+L26 & CM curve with good reduction outside p For p $\equiv$ 3 (4) , p >3: a CM curve over a number field with good reduction outside p and minimal discriminant $-$p3 & Gross 1980 & ---\\
+L27 & Torsion of abelian varieties \# A[n](k) = n2g for an abelian variety of dim. g over k = k, n $\in$ k$\times$ & Mumford 1970 & ---\\
+L28 & De Rham cohomology of abelian schemes $^{\dagger}$ H1 dR of abelian schemes: locally free, Hodge filtration, base change, rigidity, duality & BBM 1982 & ---\\
+L29 & Lifting of abelian schemes Lifting of abelian schemes and their homomorphisms along nilpotent PD-thickenings & Grothendieck 1970; Messing 1972 & ---\\
+L30 & Grothendieck deformation theory A Grothendieck–Messing deformation property (not unfolded, Section 10.5.5) for every nilpotent PD-thickening R $\to$ R0; derived from (L29) & Grothendieck 1970 & not fully unfolded\\
+L31 & Grothendieck–Messing (L30) with the extra hypothesis p nilpotent in R; derived from (L30) & Messing 1972 & L30 with one more hypothesis\\
+L32 & Sections of a principal polarisation A principal polarisation over K has h0(L) = 1 & Mumford 1970 & ---\\
+L33 & Extension of semi-abelian homomorphisms Homs of semi-abelian schemes extend uniquely across a dense open of a normal noetherian base & Faltings–Chai 1990, I.2.7 & ---\\
+L34 & Seminegativity of Lie algebras Subbundles W $\subseteq$ Lie G of a semi-abelian G over a proper curve have deg det W $\le$ 0 & Faltings 1983; Moret-Bailly 1985 & ---\\
+L35 & Semistable reduction A polarised abelian variety over a p-adic field acquires semi-abelian reduction over a finite extension (Section 10.5.5) & Grothendieck, SGA7 1972 & not fully unfolded\\
+L36 & Dual abelian scheme Every abelian scheme has a dual abelian scheme of same rel. dimension with a biduality Poincaré bundle & Faltings–Chai 1990 & ---\\
+L37 & Zarhin’s trick Over a valuation ring: a relatively ample L on A gives A as a retract of a principally polarised abelian scheme [Zarhin 1974] p-adic Hodge theory (6) &  & ---\\
+\bottomrule\end{longtable}}
+
+\Status{third-party; every entry is proved in the development}{paraphrase only; for each entry the exact formal statement and the two-way comparison with the source are \pend}
+\Expand{One subsection per entry: formal statement, source, comparison, route of proof.}
+
+\section{Fidelity and routes of proof}\label{sec:lit-cm-fidelity}
+\Kind{pending}
+\Sources{\G\ \S10.5 for the entries examined there; \J\ Table~2; \Aext.}
+\Status{third-party}{to be supplied}
+\Expand{The comparisons, starting with the entries that \G\ examined.}
+
+\chapter{\texorpdfstring{$L$}{L}-functions and analytic number theory}\label{ch:lit-L}
+
+This chapter holds 11 entries, L14--L24.
+
+\section{Role in the argument}\label{sec:lit-L-role}
+\Kind{review}
+\Sources{\G\ \S10.3; \Aext\ \S3.}
+\Status{third-party}{survey: the classical inputs of the auxiliary primes (\S\ref{sec:classical-inputs}); Linnik primes (\S\ref{sec:host-supply}); Chebotarev (\S\ref{sec:case5})}
+\Expand{Where each entry is used.}
+
+\section{Entries}\label{sec:lit-L-entries}
+\Kind{partial}
+
+{\small\begin{longtable}{@{}R{0.06\linewidth}R{0.55\linewidth}R{0.17\linewidth}R{0.15\linewidth}@{}}
+\toprule No. & Name and formal statement (paraphrase from \G) & Model & \G\\\midrule\endhead
+L14 & Logarithmic derivative at s = 1 L$'$ L (1, $\chi$)$-\sum$ $\rho$ 1$-\rho$  $\le$ C log 3q for primitive $\chi$ mod q >1 (Section 10.5.1) & Davenport 2000, Ch. 12 & faithful\\
+L15 & Hecke–Tate functional equation $\Lambda$(s, $\chi$) = $\varepsilon\infty\varepsilon$f ($\chi$, s)$\Lambda$(1 $-$ s, $\chi-$1) for unitary algebraic Hecke $\chi$ of CM type on a CM field (Section 10.5.1) & Hecke 1920; Tate 1950 & faithful (special case)\\
+L16 & Functional equation of partial zeta functions Totally real F: ds/2 F $\Gamma$R(s)nZC(s) = d(1$-$s)/2 F $\Gamma$R(1 $-$ s)nZC$'$(1 $-$ s), CC$'$ = [ d] & Hecke 1917 & ---\\
+L17 & Deligne–Ribet congruences r $-$ Nckr$'$ $\in$ Z($\ell$) for values of ray-class zeta functions at 1 $-$ k and their c-translates (Section 10.5.1) & Deligne–Ribet 1980 & faithful (Shintani route)\\
+L18 & Siegel–Klingen and Deligne– Ribet L(1 $-$ k) $\in$ Q for ray class functions on totally real F, together with (L17) & Klingen 1962; Siegel 1969 & faithful\\
+L19 & Five-part CM statement $^{\dagger}$ Conjunction of five bespoke statements: toric denominator bounds for CM Hecke L-values, lattice-norm and twisted period transport, zeta-value denominators, a reflection identity & Chowla–Selberg 1967?; bespoke & ---\\
+L20 & Chebotarev, degree one Galois L/F, g $\in$ Gal(L/F), S finite: $\exists$v /$\in$ S of degree one, unramified, with Frob v = g (Section 10.5.1) & Chebotarev 1926 & qualitative form; weaker than the density theorem\\
+L21 & Hecke L-functions entire, nonzero at 1 Unitary Hecke $\chi$ $\neq$ | $\cdot$ | it: completed L entire; $\chi$ $\neq$ 1 : L(1, $\chi$) $\neq$ 0 & Hecke 1918; Landau & ---\\
+L22 & Partial Hecke L-functions Partial (finitely many Euler factors removed) Hecke L and (s $-$ 1)$\zeta$ extend holomorphically, nonvanishing on Re s $\ge$ 1 & Hecke 1918 & ---\\
+L23 & Linnik’s theorem $\exists$C, L >0: least prime $\equiv$ a mod q is $\le$ CqL (Section 10.5.1) & Linnik 1944 & faithful\\
+L24 & Chebotarev, open subgroups (L20) for an open normal U $\le$ GF : $\exists$v /$\in$ A, degree one, unramified, Frob v $\in$ gU; derived from (L20) & Chebotarev 1926 & qualitative; from L20\\
+\bottomrule\end{longtable}}
+
+\Status{third-party; every entry is proved in the development}{paraphrase only; for each entry the exact formal statement and the two-way comparison with the source are \pend}
+\Expand{One subsection per entry: formal statement, source, comparison, route of proof.}
+
+\section{Fidelity and routes of proof}\label{sec:lit-L-fidelity}
+\Kind{pending}
+\Sources{\G\ \S10.5 for the entries examined there; \J\ Table~2; \Aext.}
+\Status{third-party}{to be supplied}
+\Expand{The comparisons, starting with the entries that \G\ examined.}
+
+\chapter{\texorpdfstring{$p$}{p}-adic Hodge theory}\label{ch:lit-padic}
+
+This chapter holds 6 entries, L38--L43.
+
+\section{Role in the argument}\label{sec:lit-padic-role}
+\Kind{review}
+\Sources{\G\ \S10.3; \Aext\ \S3.}
+\Status{third-party}{survey: Wach modules and crystalline lattices (\S\ref{sec:wach}); Fargues's integral Hodge--Tate sequence, L43, below PC-1 (\S\ref{sec:covolume})}
+\Expand{Where each entry is used.}
+
+\section{Entries}\label{sec:lit-padic-entries}
+\Kind{partial}
+
+{\small\begin{longtable}{@{}R{0.06\linewidth}R{0.55\linewidth}R{0.17\linewidth}R{0.15\linewidth}@{}}
+\toprule No. & Name and formal statement (paraphrase from \G) & Model & \G\\\midrule\endhead
+L38 & De Rham implies potentially semistable For Q$\ell$-reps of GK, relative to a period datum (Section 10.5.2) & Berger 2002 & faithful given tied period data\\
+L39 & Bhatt–Scholze, integral Crystalline Z$\ell$-lattices are realised by prismatic F-crystals, fully faithfully (Section 10.5.2) & Bhatt–Scholze 2023 & faithful in shape\\
+L40 & Bhatt–Scholze, lattice variant Variant of (L39) for lattices given by local lattice data & Bhatt–Scholze 2023 & ---\\
+L41 & Properties of Bcris For a core datum: injectivities, fundamental exact sequence, regularity & Fontaine 1994 & ---\\
+L42 & Prismatic Dieudonné theory Prismatic Dieudonné functor on p-divisible groups over OC, with Hodge filtration $\omega$G $\hookrightarrow\to$ D(G) & Scholze–Weinstein 2013; ALB 2023 & ---\\
+L43 & Fargues’ exactness Hodge–Tate sequence of a p-divisible group over OC: ker $\alpha$G = annihilator of dlog-image & Fargues 2008 & ---\\
+\bottomrule\end{longtable}}
+
+\Status{third-party; every entry is proved in the development}{paraphrase only; for each entry the exact formal statement and the two-way comparison with the source are \pend}
+\Expand{One subsection per entry: formal statement, source, comparison, route of proof.}
+
+\section{Fidelity and routes of proof}\label{sec:lit-padic-fidelity}
+\Kind{pending}
+\Sources{\G\ \S10.5 for the entries examined there; \J\ Table~2; \Aext.}
+\Status{third-party}{to be supplied}
+\Expand{The comparisons, starting with the entries that \G\ examined.}
+
+\chapter{Galois cohomology}\label{ch:lit-galcoh}
+
+This chapter holds 12 entries, L44--L55.
+
+\section{Role in the argument}\label{sec:lit-galcoh-role}
+\Kind{review}
+\Sources{\G\ \S10.3; \Aext\ \S3.}
+\Status{third-party}{survey: the formal definition of $\Sha$ and Poitou--Tate (\S\ref{sec:galcoh-defs}); Chapters~\ref{ch:minus}--\ref{ch:window}}
+\Expand{Where each entry is used.}
+
+\section{Entries}\label{sec:lit-galcoh-entries}
+\Kind{partial}
+
+{\small\begin{longtable}{@{}R{0.06\linewidth}R{0.55\linewidth}R{0.17\linewidth}R{0.15\linewidth}@{}}
+\toprule No. & Name and formal statement (paraphrase from \G) & Model & \G\\\midrule\endhead
+L44 & Local Bloch–Kato Dimension formula for H1 f , rational and integral duality & Bloch–Kato 1990 & ---\\
+L45 & Poitou–Tate, normalised Normalised local invariants and Poitou–Tate nine-term sequence, X1–X2 duality ( $\ell$ $\neq$ 2 or F tot. complex) (Section 10.5.2) & Poitou 1967; Tate 1962 & faithful\\
+L46 & Global Euler characteristic Global Euler characteristic formula & Tate 1962 & faithful\\
+L47 & Global finiteness Finiteness of Hi(GF,S, M) & Tate 1962 & faithful\\
+L48 & Local Euler characteristic Local Euler characteristic formula & Tate 1962 & faithful\\
+L49 & Local finiteness Finiteness of Hi(Fv, M), vanishing for i $\ge$ 3 & Tate 1962 & faithful\\
+L50 & Local Tate duality For finite $\ell$-power GFv -modules (Section 10.5.2) & Tate 1962 & faithful\\
+L51 & Greenberg–Wiles formula For Selmer groups with arbitrary local conditions & Wiles 1995 & faithful\\
+L52 & Unramified orthogonality Unramified classes are exact annihilators under the local pairing & Milne 2006, I.2.6 & faithful\\
+L53 & Local Euler characteristic over K \#H1 = \#H0\#H2\#M[K:Q$\ell$] for finite K/Q$\ell$ & Tate 1962 & faithful\\
+L54 & Local finiteness over K Finiteness over finite K/Q$\ell$ & Tate 1962 & faithful\\
+L55 & Local Tate duality over K Over finite K/Q$\ell$ with explicit cup products & Tate 1962 & faithful\\
+\bottomrule\end{longtable}}
+
+\Status{third-party; every entry is proved in the development}{paraphrase only; for each entry the exact formal statement and the two-way comparison with the source are \pend}
+\Expand{One subsection per entry: formal statement, source, comparison, route of proof.}
+
+\section{Fidelity and routes of proof}\label{sec:lit-galcoh-fidelity}
+\Kind{pending}
+\Sources{\G\ \S10.5 for the entries examined there; \J\ Table~2; \Aext.}
+\Status{third-party}{to be supplied}
+\Expand{The comparisons, starting with the entries that \G\ examined.}
+
+\chapter{Automorphic Galois representations and Hecke characters}\label{ch:lit-autgal}
+
+This chapter holds 14 entries, L56--L69.
+
+\section{Role in the argument}\label{sec:lit-autgal-role}
+\Kind{review}
+\Sources{\G\ \S10.3; \Aext\ \S3.}
+\Status{third-party}{survey: (LG) (\S\ref{sec:lg-statement}; L59 and L67 are taken from the open statement $O$); the plus part (Chapter~\ref{ch:plus})}
+\Expand{Where each entry is used.}
+
+\section{Entries}\label{sec:lit-autgal-entries}
+\Kind{partial}
+
+{\small\begin{longtable}{@{}R{0.06\linewidth}R{0.55\linewidth}R{0.17\linewidth}R{0.15\linewidth}@{}}
+\toprule No. & Name and formal statement (paraphrase from \G) & Model & \G\\\midrule\endhead
+L56 & Continuity in a compatibility datum $^{\dagger}$ Continuity of the Galois representations in a bespoke compatibility datum & bespoke & ---\\
+L57 & Hecke $\ell$-adic characters are de Rham The characters of (L63) are de Rham at w | $\ell$ with HT weight $-$n($\iota\tau$) & Serre 1968 & ---\\
+L58 & Weil–Deligne compatibility of algebraic characters At every finite w the WD rep. of the $\ell$-adic character equals that of $\chi$w $\circ$ Artw & Weil 1956 & ---\\
+L59 & Galois representations for polarised pairs Galois reps attached to polarised regular algebraic cuspidal $\pi$; taken from OLG,2 (Chapter 9) & Chenevier–Harris 2013 & taken from $O$ (LG)\\
+L60 & Clozel: cohomological Regular algebraic cuspidal $\pi$ on GL a over CM E are cohomological & Clozel 1990 & ---\\
+L61 & Clozel: purity Cusp. $\pi$ on GL a (CM field) with half-integral inf. char.: $\exists$w0 with $\pi\tau$ $\leftrightarrow$ w0 $-$ $\pi\tau$ & Clozel 1990 & ---\\
+L62 & Galois representations for polarised $\pi$ (L59) for polarised $\pi$ in another formulation; derived from (L59) and (L148) & Chenevier– Harris 2013 & ---\\
+L63 & $\ell$-adic characters of Hecke characters Unique continuous $\ell$-adic character attached to an algebraic Hecke character & Weil 1956; Serre 1968 & ---\\
+L64 & Crystallinity of Hecke $\ell$-adic characters The characters of (L63) are crystalline where $\chi$ is unramified; derived from (L57), (L38), (L58), (L85) & Serre 1968; Fontaine & ---\\
+L65 & Hecke $\ell$-adic characters above $\ell$ Weil–Deligne parameter of the characters of (L63) at places above $\ell$ & Serre 1968 & ---\\
+L66 & Hecke parameters via reciprocity Same compatibility phrased via any map on GL 1 with the defining properties of the reciprocity map rec; derived from (L58) & Weil 1956 & ---\\
+L67 & Local–global compatibility at $\ell$ At w | $\ell$ for conjugate self-dual $\pi$; taken from OLG,1, with (L146), (L147), (L160) & Caraiani 2014 & taken from $O$ (LG)\\
+L68 & Local–global compatibility, repeated Identical to (L67); produced by a lemma that discards its hypotheses (L143), (L85) & Caraiani 2014 & same as L67\\
+L69 & Regular algebraic purity Conjunction of (L60) and (L61) for CM E & Clozel 1990 & ---\\
+\bottomrule\end{longtable}}
+
+\Status{third-party; every entry is proved in the development}{paraphrase only; for each entry the exact formal statement and the two-way comparison with the source are \pend}
+\Expand{One subsection per entry: formal statement, source, comparison, route of proof.}
+
+\section{Fidelity and routes of proof}\label{sec:lit-autgal-fidelity}
+\Kind{pending}
+\Sources{\G\ \S10.5 for the entries examined there; \J\ Table~2; \Aext.}
+\Status{third-party}{to be supplied}
+\Expand{The comparisons, starting with the entries that \G\ examined.}
+
+\chapter{Representations of \texorpdfstring{$\GL_n$}{GL(n)} over \texorpdfstring{$p$}{p}-adic fields}\label{ch:lit-gln}
+
+This chapter holds 29 entries, L70--L98.
+
+\section{Role in the argument}\label{sec:lit-gln-role}
+\Kind{review}
+\Sources{\G\ \S10.3; \Aext\ \S3.}
+\Status{third-party}{survey: the partial local Langlands correspondence (Chapter~\ref{ch:llc}); the loss (\S\ref{sec:lpprime})}
+\Expand{Where each entry is used.}
+
+\section{Entries}\label{sec:lit-gln-entries}
+\Kind{partial}
+
+{\small\begin{longtable}{@{}R{0.06\linewidth}R{0.55\linewidth}R{0.17\linewidth}R{0.15\linewidth}@{}}
+\toprule No. & Name and formal statement (paraphrase from \G) & Model & \G\\\midrule\endhead
+L70 & Unitary products irreducible $\pi$1 $\times$ $\pi$2 irreducible for unitary irreducible $\pi$i & Bernstein 1984 & ---\\
+L71 & Bernstein–Zelevinsky finiteness Irreducible smooth $\Rightarrow$ admissible; Jacquet and induction preserve finite length; contragredient of induction (Section 10.5.3) & Bernstein–Zelevinsky 1977 & faithful\\
+L72 & Borel–Casselman For admissible $\pi$: Iwahori fixed vectors $\to$ T(O)-fixed Jacquet module is bijective & Borel 1976; Casselman 1980 & ---\\
+L73 & Essentially square-integrable = segments Essentially square-integrable $\Leftrightarrow$ Langlands quotient of a segment; derived from (L79) & Zelevinsky 1980; Bernstein & faithful\\
+L74 & Local converse theorem Cuspidal $\pi$1, $\pi$2 of GL m+1 with equal Rankin–Selberg $\varepsilon$-factors against all $\tau$ of GL m are isomorphic (Section 10.5.3) & Henniart 1993; Chen 1996 & faithful (cuspidal case)\\
+L75 & Partial local Langlands (LLC$-$) Existence of a reciprocity map rec with the properties of Chapter 9; the component OLLC of O & Harris–Taylor 2001; Henniart 2000 & is the component LLC of $O$\\
+L76 & Generic = unlinked Generic irreducibles are products of pairwise unlinked segment reps & Zelevinsky 1980, Thm. 9.7 & ---\\
+L77 & Geometric lemma Filtration of Jacquet modules of induced reps, cell semisimplification (Section 10.5.3) & Bernstein–Zelevinsky 1977 & faithful\\
+L78 & Grothendieck ring, any segment classes The ring isomorphism of (L80), for any choice of segment classes Z; derived from (L79) & Zelevinsky 1980 & ---\\
+L79 & Segment representations $\sigma$ $\times$ $\sigma\nu$ $\times$ $\cdot$ $\cdot$ $\cdot$ $\times$ $\sigma\nu$l$-$1 has a unique irreducible subrep., with Jacquet module $\sigma$ $\otimes$ $\cdot$ $\cdot$ $\cdot$ $\otimes$ $\sigma\nu$l$-$1 (Section 10.5.3) & Zelevinsky 1980 & faithful\\
+L80 & Zelevinsky polynomial ring R = $\bigoplus$ n K0(GLn) $\cong$ Z[segments] as rings & Zelevinsky 1980 & faithful\\
+L81 & Depth-zero induction Depth zero is detected on the supercuspidal support & Moy–Prasad 1996 & ---\\
+L82 & Langlands exhaustion Every irreducible is the Langlands quotient of a multisegment; derived from (L79) & Zelevinsky 1980 & faithful\\
+L83 & Langlands multisegments Uniqueness of the multisegment; additivity in products; derived from (L79) & Zelevinsky 1980 & faithful\\
+L84 & Standard cosocle Standard modules in Langlands order have an irreducible cosocle; derived from (L79) & Silberger 1978 & faithful\\
+L85 & Partial local Langlands, repeated Identical to (L75); produced by a lemma that returns its first hypothesis (Section 10.2) & Harris–Taylor 2001; Henniart 2000 & same as L75 (a lemma returns its hypothesis)\\
+L86 & Irreducible $\Rightarrow$ admissible Smooth irreducible reps of GL n(k) are admissible & Jacquet 1975; Bernstein 1974 & ---\\
+L87 & Finite length Jacquet functors and parabolic induction preserve finite length & Bernstein–Zelevinsky 1977 & ---\\
+L88 & Tempered representations Tempered $\Leftrightarrow$ irreducible product of square-integrables & Jacquet 1977 & ---\\
+L89 & Depth-zero Jacquet injectivity Injectivity of the Jacquet map on K1-fixed vectors & Moy–Prasad 1994 & ---\\
+L90 & Depth-zero support Depth zero $\pi$ $\Rightarrow$ depth zero cuspidal support & Moy–Prasad 1996 & ---\\
+L91 & Generic unitary dual Generic unitary irreducibles are complementary products & Tadić 1986 & ---\\
+L92 & Geometric lemma, filtration The filtration half of (L77) & Bernstein–Zelevinsky 1977 & ---\\
+L93 & Moy–Prasad Jacquet isomorphism K1-type fixed vectors map bijectively to fixed vectors of the Jacquet module & Moy–Prasad 1994 & ---\\
+L94 & Radford’s theorem The shuffle algebra is the polynomial algebra on Lyndon words (char. 0) & Radford 1979 & ---\\
+L95 & Square-integrable $\Rightarrow$ segment Square-integrable representations are attached to segments & Zelevinsky 1980 & ---\\
+L96 & Totally disjoint products Products irreducible when cuspidal supports avoid twists by | det |j, |j| $\le$ 1 & Zelevinsky 1980 & ---\\
+L97 & Unlinked products Variant of (L96) with unramified twists, derived & Zelevinsky 1980 & ---\\
+L98 & Unramified doubling integral Unramified doubling zeta integral = L(s + 1 2 , $\pi$)L(s + 1 2 , $\pi\vee$)/d(s) & PS–Rallis 1987 & ---\\
+\bottomrule\end{longtable}}
+
+\Status{third-party; every entry is proved in the development}{paraphrase only; for each entry the exact formal statement and the two-way comparison with the source are \pend}
+\Expand{One subsection per entry: formal statement, source, comparison, route of proof.}
+
+\section{Fidelity and routes of proof}\label{sec:lit-gln-fidelity}
+\Kind{pending}
+\Sources{\G\ \S10.5 for the entries examined there; \J\ Table~2; \Aext.}
+\Status{third-party}{to be supplied}
+\Expand{The comparisons, starting with the entries that \G\ examined.}
+
+\chapter{Finite and compact groups}\label{ch:lit-finite}
+
+This chapter holds 7 entries, L99--L105.
+
+\section{Role in the argument}\label{sec:lit-finite-role}
+\Kind{review}
+\Sources{\G\ \S10.3; \Aext\ \S3.}
+\Status{third-party}{survey: the type law and Green's parametrisation (\S\ref{sec:llc-laws}); the irreducibility link (\S\ref{sec:shape}); branching (\S\ref{sec:ggp})}
+\Expand{Where each entry is used.}
+
+\section{Entries}\label{sec:lit-finite-entries}
+\Kind{partial}
+
+{\small\begin{longtable}{@{}R{0.06\linewidth}R{0.55\linewidth}R{0.17\linewidth}R{0.15\linewidth}@{}}
+\toprule No. & Name and formal statement (paraphrase from \G) & Model & \G\\\midrule\endhead
+L99 & Brauer induction, degree zero $\chi\rho$ $-$ dim $\rho$ = $\sum$ci(IndHi$\chi$i $-$ IndHi1), ci $\in$ Z & Brauer 1947 & ---\\
+L100 & Cuspidals and the mirabolic $^{\dagger}$ Existence of cuspidal reps; restriction of cuspidals to the mirabolic is the Gelfand–Graev induced rep. & Gelfand–Graev 1962; Bernstein–Zelevinsky & ---\\
+L101 & Green’s parametrisation Cuspidal characters of GL d(Fg) (g prime) parametrised by irreducible polynomials (“prime labels”) & Green 1955 & special case ($q$ prime)\\
+L102 & Green’s regular characters Cuspidal characters of GL d(Fg), g prime, are $\tau\theta$ for regular $\theta$, with explicit elliptic values (Section 10.5.3) & Green 1955 & special case ($q$ prime)\\
+L103 & Green series Existence of a Green series $\tau$ of characters of GL N (Fg) & Green 1955 & ---\\
+L104 & Induced modules, lowest alcove $\nabla$($\lambda$) is simple for $\lambda$ in the lowest p-alcove & Jantzen 2003, II.5 & ---\\
+L105 & Weyl branching GL n+1(C) $\downarrow$ GLn(C) and U (n + 1) $\downarrow$ U(n) by interlacing & Weyl 1939 & ---\\
+\bottomrule\end{longtable}}
+
+\Status{third-party; every entry is proved in the development}{paraphrase only; for each entry the exact formal statement and the two-way comparison with the source are \pend}
+\Expand{One subsection per entry: formal statement, source, comparison, route of proof.}
+
+\section{Fidelity and routes of proof}\label{sec:lit-finite-fidelity}
+\Kind{pending}
+\Sources{\G\ \S10.5 for the entries examined there; \J\ Table~2; \Aext.}
+\Status{third-party}{to be supplied}
+\Expand{The comparisons, starting with the entries that \G\ examined.}
+
+\chapter{Real reductive groups}\label{ch:lit-real}
+
+This chapter holds 16 entries, L106--L121.
+
+\section{Role in the argument}\label{sec:lit-real-role}
+\Kind{review}
+\Sources{\G\ \S10.3; \Aext\ \S3.}
+\Status{third-party}{survey: discrete-series counting (\S\ref{sec:links}); the theta correspondence (Chapter~\ref{ch:theta}); L106, L108 and L118 are read by name in the construction of $\mathcal H$ (\S\ref{sec:H-element})}
+\Expand{Where each entry is used.}
+
+\section{Entries}\label{sec:lit-real-entries}
+\Kind{partial}
+
+{\small\begin{longtable}{@{}R{0.06\linewidth}R{0.55\linewidth}R{0.17\linewidth}R{0.15\linewidth}@{}}
+\toprule No. & Name and formal statement (paraphrase from \G) & Model & \G\\\midrule\endhead
+L106 & Casselman–Wallach (g, K)-maps from unitary irreducible of U (p, q) extend to smooth vectors (Section 10.5.4) & Casselman 1989; Wallach 1992 & special case (unitary sources)\\
+L107 & Discrete series classification Discrete series of U (p, q) are exactly the reps attached to HC parameters (Section 10.5.4) & Harish-Chandra 1966 & faithful (unitary groups)\\
+L108 & Discrete series parametrisation Parametrisation of discrete series of U (p, q) by parameters, exhaustive & Harish-Chandra 1966 & faithful (unitary groups)\\
+L109 & Discrete series parametrisation, existence Existence half of (L108) & Harish-Chandra 1966 & ---\\
+L110 & Discrete series exist Identical by definition to (L113) & Harish-Chandra 1966 & same as L113\\
+L111 & Discrete series, Hermitian uniqueness Uniqueness of discrete series across Hermitian forms of same signature & Harish-Chandra 1966 & ---\\
+L112 & Lowest K-type Lowest K-type $\lambda$ + $\rho$n $-$ $\rho$c; uniqueness up to unitary equivalence & Schmid 1975 & faithful (unitary groups)\\
+L113 & Discrete series of U (p, q) exist With HC parameter $\lambda$, with Blattner lowest K-type (Section 10.5.4) & Harish-Chandra 1966; Schmid 1975 & faithful (unitary groups)\\
+L114 & Dixmier–Malliavin Cc-functions on a matrix group are finite sums of convolutions & Dixmier–Malliavin 1978 & ---\\
+L115 & Formal degree Formal degree = $\prod$|$\lambda$a $-$ $\lambda$b|/ $\prod$(b $-$ a) with compact-dual Haar normalisation & Harish- Chandra 1966 & faithful (unitary groups)\\
+L116 & Globalisation $^{\dagger}$ Admissible closure and infinitesimal equivalence & Harish-Chandra 1953 & ---\\
+L117 & Harish-Chandra analyticity $^{\dagger}$ Coefficients of admissible reps are analytic; Levi submodules dense & Harish-Chandra 1953 & ---\\
+L118 & Harish-Chandra modules $^{\dagger}$ Harish-Chandra module theory for unitary groups and analyticity of K-finite vectors & Harish-Chandra 1953 & ---\\
+L119 & Holomorphic discrete series In the holomorphic chamber, discrete series are lowest-weight modules & Harish-Chandra 1955 & ---\\
+L120 & K-finite vectors Unitary irreducible of U (p, q): admissible, K-finite vectors analytic, dense, irreducible (g, K)-module & Harish-Chandra 1953 & ---\\
+L121 & Schur orthogonality For square-integrable irreducible unitary reps & Godement 1952 & ---\\
+\bottomrule\end{longtable}}
+
+\Status{third-party; every entry is proved in the development}{paraphrase only; for each entry the exact formal statement and the two-way comparison with the source are \pend}
+\Expand{One subsection per entry: formal statement, source, comparison, route of proof.}
+
+\section{Fidelity and routes of proof}\label{sec:lit-real-fidelity}
+\Kind{pending}
+\Sources{\G\ \S10.5 for the entries examined there; \J\ Table~2; \Aext.}
+\Status{third-party}{to be supplied}
+\Expand{The comparisons, starting with the entries that \G\ examined.}
+
+\chapter{The Weil representation, the theta correspondence and Siegel--Weil}\label{ch:lit-theta}
+
+This chapter holds 21 entries, L122--L142.
+
+\section{Role in the argument}\label{sec:lit-theta-role}
+\Kind{review}
+\Sources{\G\ \S10.3; \Aext\ \S3.}
+\Status{third-party}{survey: Chapters~\ref{ch:periods} and \ref{ch:theta}; L141 in \S\ref{sec:thetaagree}}
+\Expand{Where each entry is used.}
+
+\section{Entries}\label{sec:lit-theta-entries}
+\Kind{partial}
+
+{\small\begin{longtable}{@{}R{0.06\linewidth}R{0.55\linewidth}R{0.17\linewidth}R{0.15\linewidth}@{}}
+\toprule No. & Name and formal statement (paraphrase from \G) & Model & \G\\\midrule\endhead
+L122 & Continuation of Siegel Eisenstein series Meromorphic continuation of Siegel Eisenstein series on U (V $\oplus$ $-$ V ) & Langlands 1976; Tan 1999 & ---\\
+L123 & Doubling method Continuation $\wedge$ the trivial proposition $\wedge$ basic identity of the doubling method (Section 10.4) & PS–Rallis 1987 & contains a trivial conjunct\\
+L124 & Howe duality, polynomial (GLn, GLn$'$) and (U(n), U(n$'$)) duality on polynomial functions & Howe 1989 & ---\\
+L125 & Archimedean Howe duality Archimedean theta: finite length and unique maximal proper theta-submodule (Section 10.5.4) & Howe 1989 & \textbf{bespoke; not Howe duality}\\
+L126 & Kudla splitting Splitting of the metaplectic cover over U for split Hermitian spaces: explicit Schrödinger model & Kudla 1994 & ---\\
+L127 & Metaplectic representation Double cover Mp $\to$ Sp(2n, R) with unitary Weil rep. on L2, Schwartz-stable & Weil 1964 & ---\\
+L128 & Siegel–Weil, convergent Siegel–Weil at s0 for the doubled space, convergent range & Kudla–Rallis 1988; Ichino 2004 & ---\\
+L129 & Convergence of theta integrals Absolute convergence in Weil’s convergent range & Weil 1965 & ---\\
+L130 & Rallis inner product formula In the convergent range (Section 10.5.4) & Rallis 1984; Gan–Qiu–Takeda 2014 & faithful\\
+L131 & Real metaplectic representation Variant of (L127) with smoothness and infinitesimal generators & Weil 1964 & ---\\
+L132 & First trivial slot The trivial proposition, standing where the simple pole of Siegel Eisenstein series used to be (Section 10.4) & — & \textbf{the trivial statement}; unused downstream\\
+L133 & Siegel–Weil, Schrödinger model Siegel–Weil in a Schrödinger model, Fock vectors & Kudla–Rallis 1988 & ---\\
+L134 & Stone–von Neumann Unique irreducible smooth Heisenberg rep. with central character $\psi$ (p-adic, 2 $\neq$ 0 ) & Stone 1930; von Neumann 1931 & ---\\
+L135 & Rational invariance of theta functions Theta functions on a CM torus transform under rational elements by explicit det-powers & Shimura 1976 & ---\\
+L136 & Global Weil representations For unitary dual pairs and splitting characters & Weil 1964; Kudla 1994 & ---\\
+L137 & Weil datum for unitary pairs Existence of a Weil datum $\omega$ for (U(S), U(T)) & Kudla 1994 & ---\\
+L138 & Siegel–Weil, Weil’s range Siegel–Weil formula in the Weil convergent range for unitary groups (Section 10.5.4) & Weil 1965; Ichino 2004 & faithful in the stated ranges\\
+L139 & Siegel Eisenstein series, halfplane Convergence for Re s $\gg$ 0 and finite-order poles of Siegel Eisenstein series & Langlands 1976 & ---\\
+L140 & Siegel–Weil, definite Siegel–Weil first-term identity at s0 = ( m$-$n)/2, factor 1 or 2 (Section 10.5.4) & Kudla–Rallis 1994; Ichino 2004 & faithful in the stated ranges\\
+L141 & Theta integrals and local matching $^{\dagger}$ Bespoke: theta integrals agree (decay, one constant, coinvariants, two reduction steps) $\wedge$ local matching & bespoke (Rallis seesaw) & ---\\
+L142 & Siegel–Weil, convergent (second form) A second, differently phrased version of (L128) & Ichino 2004 & ---\\
+\bottomrule\end{longtable}}
+
+\Status{third-party; every entry is proved in the development}{paraphrase only; for each entry the exact formal statement and the two-way comparison with the source are \pend}
+\Expand{One subsection per entry: formal statement, source, comparison, route of proof.}
+
+\section{Fidelity and routes of proof}\label{sec:lit-theta-fidelity}
+\Kind{pending}
+\Sources{\G\ \S10.5 for the entries examined there; \J\ Table~2; \Aext.}
+\Status{third-party}{to be supplied}
+\Expand{The comparisons, starting with the entries that \G\ examined.}
+
+\chapter{Global automorphic forms}\label{ch:lit-global}
+
+This chapter holds 20 entries, L143--L162.
+
+\section{Role in the argument}\label{sec:lit-global-role}
+\Kind{review}
+\Sources{\G\ \S10.3; \Aext\ \S3.}
+\Status{third-party}{survey: base change (Chapter~\ref{ch:bc}); the construction of Galois representations (\S\ref{sec:lg-construction}); L152 and L161 are read by name (\S\ref{sec:H-element})}
+\Expand{Where each entry is used.}
+
+\section{Entries}\label{sec:lit-global-entries}
+\Kind{partial}
+
+{\small\begin{longtable}{@{}R{0.06\linewidth}R{0.55\linewidth}R{0.17\linewidth}R{0.15\linewidth}@{}}
+\toprule No. & Name and formal statement (paraphrase from \G) & Model & \G\\\midrule\endhead
+L143 & Finiteness of automorphic forms on GL a Automorphic forms on GL a(AE) of fixed level, K$\infty$-type and inf. character span a finite-dim. space & Harish-Chandra 1968 & ---\\
+L144 & Isobaric base change (BC) Weak base change U(n) $\to$ GLn over CM E with E/E+ unramified, to isobaric sums & Labesse 2011; Mok 2015 & ---\\
+L145 & Base change, definite groups Variant for definite unitary groups, derived from (L144) & Labesse 2011 & ---\\
+L146 & Boundedness of cusp forms on GLa Cusp forms on GL a with unitary central behaviour are bounded & Gelfand–PS 1963 & ---\\
+L147 & Jacquet–Shalika rigidity Strong multiplicity one for isobaric sums (equality a.e. of Satake multisets) & Jacquet–Shalika 1981 & ---\\
+L148 & Gelfand–Kazhdan $\pi\vee$ $\cong$ $\pi$ $\circ$ t($\cdot$)$-$1 for cuspidal $\pi$; derived from (L147) & Gelfand–Kazhdan 1975 & ---\\
+L149 & Cuspidal functions bounded Cuspidal smooth moderate-growth functions and derivatives are bounded & Harish-Chandra 1968 & ---\\
+L150 & Uniform decay of cusp forms $\|\varphi\|$hN $\le$ C $\sum$cl in terms of derivatives & Moeglin–Waldspurger 1995 & ---\\
+L151 & Sobolev decay of cusp forms Sobolev-norm control of decay of cusp forms & Bernstein–Krötz 2014 & ---\\
+L152 & Rapid decay of cusp forms Cusp forms of uniform moderate growth on U (V ) are rapidly decreasing & Harish-Chandra 1968 & ---\\
+L153 & Cuspidal trace class Rcusp(f) is trace class for f $\in$ Cc & Gelfand–PS 1963 & ---\\
+L154 & Cuspidal spectrum of GL a Discrete decomposition of L2 cusp, finiteness, boundedness & Gelfand–PS 1963 & ---\\
+L155 & Flath’s theorem Irreducible unitary reps of U (J)(A) factor as restricted tensor products & Flath 1979 & ---\\
+L156 & Unitary $\Rightarrow$ admissible Irreducible unitary reps of U (J)(Fv) are admissible & Bernstein 1974 & ---\\
+L157 & Flath factorisation, normalised (L155) with unramified-vector normalisation & Flath 1979 & ---\\
+L158 & Harish-Chandra finiteness on U(V ) Automorphic forms of fixed K-type and infinitesimal character span a finite-dim. space & Harish-Chandra 1968 & ---\\
+L159 & Jacquet–Shalika (L147) $\wedge$ Jacquet–Shalika bound on Satake parameters & Jacquet–Shalika 1981 & ---\\
+L160 & Multiplicity one Multiplicity one for cuspidal GL a & Shalika 1974; PS 1974 & ---\\
+L161 & Reduction theory for U (J) Siegel sets, finite volume, height comparison, cusp-form decay & Borel 1969 & ---\\
+L162 & Strong approximation For SU (J), J Hermitian of rank $\ge$ 2, w.r.t. a non-compact set of places & Kneser 1966; Platonov–Rapinchuk 1994 & ---\\
+\bottomrule\end{longtable}}
+
+\Status{third-party; every entry is proved in the development}{paraphrase only; for each entry the exact formal statement and the two-way comparison with the source are \pend}
+\Expand{One subsection per entry: formal statement, source, comparison, route of proof.}
+
+\section{Fidelity and routes of proof}\label{sec:lit-global-fidelity}
+\Kind{pending}
+\Sources{\G\ \S10.5 for the entries examined there; \J\ Table~2; \Aext.}
+\Status{third-party}{to be supplied}
+\Expand{The comparisons, starting with the entries that \G\ examined.}
+
+\chapter{Shimura varieties and compactifications}\label{ch:lit-shimura}
+
+This chapter holds 4 entries, L163--L166.
+
+\section{Role in the argument}\label{sec:lit-shimura-role}
+\Kind{review}
+\Sources{\G\ \S10.3; \Aext\ \S3.}
+\Status{third-party}{survey: the covolume bound (\S\ref{sec:covolume}); Kuga--Sato towers (\S\ref{sec:lg-construction})}
+\Expand{Where each entry is used.}
+
+\section{Entries}\label{sec:lit-shimura-entries}
+\Kind{partial}
+
+{\small\begin{longtable}{@{}R{0.06\linewidth}R{0.55\linewidth}R{0.17\linewidth}R{0.15\linewidth}@{}}
+\toprule No. & Name and formal statement (paraphrase from \G) & Model & \G\\\midrule\endhead
+L163 & Good Chern forms $^{\dagger}$ Good Chern numbers and flag pushforward & Mumford 1977 & ---\\
+L164 & Siegel toroidal integrality Integral toroidal compactification of Ag,n over Z[$\zeta$n, 1/n] with ample Hodge bundle twists (Section 10.5.5) & Faltings–Chai 1990 & special case (char.\ 0)\\
+L165 & Toroidal compactification Smooth toroidal models of unitary PEL Shimura varieties with snc boundary and log Kodaira–Spencer (Section 10.5.5) & Lan 2013 & special case (char.\ 0)\\
+L166 & Toroidal charts for fans (L165) for a given polarised fan, with charts and ampleness & Lan 2013; Faltings–Chai & special case (char.\ 0)\\
+\bottomrule\end{longtable}}
+
+\Status{third-party; every entry is proved in the development}{paraphrase only; for each entry the exact formal statement and the two-way comparison with the source are \pend}
+\Expand{One subsection per entry: formal statement, source, comparison, route of proof.}
+
+\section{Fidelity and routes of proof}\label{sec:lit-shimura-fidelity}
+\Kind{pending}
+\Sources{\G\ \S10.5 for the entries examined there; \J\ Table~2; \Aext.}
+\Status{third-party}{to be supplied}
+\Expand{The comparisons, starting with the entries that \G\ examined.}
+
+\chapter{Arakelov geometry}\label{ch:lit-arakelov}
+
+This chapter holds 9 entries, L167--L175.
+
+\section{Role in the argument}\label{sec:lit-arakelov-role}
+\Kind{review}
+\Sources{\G\ \S10.3; \Aext\ \S3.}
+\Status{third-party}{survey: the effective arithmetic Hilbert--Samuel inequality and mean volume slopes (\S\ref{sec:covolume})}
+\Expand{Where each entry is used.}
+
+\section{Entries}\label{sec:lit-arakelov-entries}
+\Kind{partial}
+
+{\small\begin{longtable}{@{}R{0.06\linewidth}R{0.55\linewidth}R{0.17\linewidth}R{0.15\linewidth}@{}}
+\toprule No. & Name and formal statement (paraphrase from \G) & Model & \G\\\midrule\endhead
+L167 & Arithmetic intersection calculus $^{\dagger}$ Existence, change of metric, shift, mixing, projection, isometry & Gillet–Soulé 1990; BGS 1994 & ---\\
+L168 & Arithmetic degree Arithmetic degree is birational $\wedge$ Chern degree over C & BGS 1994 & ---\\
+L169 & Arithmetic Hilbert–Samuel log \# \{small sections of Lm $\otimes$ N\} = a (D+1)! mD+1 + o(mD+1) for nef L (Section 10.5.5) & Gillet–Soulé 1988; Abbes–Bouche 1995 & faithful\\
+L170 & Chow forms Chow forms exist and are unique up to scalar & Chow–van der Waerden 1937 & ---\\
+L171 & Heights of cycles Existence, mixing, projection formula & BGS 1994 & ---\\
+L172 & Volume lower bound vol(L) $\ge$ LD+1 for semipositive L & Moriwaki 2009; Yuan 2008 & faithful\\
+L173 & Volume of nef bundles vol(L) = LD+1 for nef L & Moriwaki 2009 & faithful\\
+L174 & Arithmetic Riemann–Roch, nef D! dim /$\tau$D $\to$ generic degree, for nef twisted lattices & Hilbert–Samuel & ---\\
+L175 & Poincaré–Lelong formula For log $\|$s$\|$ integrated against products of c1 & Lelong 1957 & ---\\
+\bottomrule\end{longtable}}
+
+\Status{third-party; every entry is proved in the development}{paraphrase only; for each entry the exact formal statement and the two-way comparison with the source are \pend}
+\Expand{One subsection per entry: formal statement, source, comparison, route of proof.}
+
+\section{Fidelity and routes of proof}\label{sec:lit-arakelov-fidelity}
+\Kind{pending}
+\Sources{\G\ \S10.5 for the entries examined there; \J\ Table~2; \Aext.}
+\Status{third-party}{to be supplied}
+\Expand{The comparisons, starting with the entries that \G\ examined.}
+
+\chapter{Complex and birational geometry, resolution of singularities}\label{ch:lit-birational}
+
+This chapter holds 10 entries, L176--L185.
+
+\section{Role in the argument}\label{sec:lit-birational-role}
+\Kind{review}
+\Sources{\G\ \S10.3; \Aext\ \S3.}
+\Status{third-party}{survey: the covolume bound: Kawamata--Viehweg vanishing and resolution (\S\ref{sec:covolume})}
+\Expand{Where each entry is used.}
+
+\section{Entries}\label{sec:lit-birational-entries}
+\Kind{partial}
+
+{\small\begin{longtable}{@{}R{0.06\linewidth}R{0.55\linewidth}R{0.17\linewidth}R{0.15\linewidth}@{}}
+\toprule No. & Name and formal statement (paraphrase from \G) & Model & \G\\\midrule\endhead
+L176 & Principalisation Of ideals on smooth projective Y over char. 0 by smooth blowups (Section 10.5.5) & Hironaka 1964; Włodarczyk 2005 & faithful\\
+L177 & Formal algebraisation $^{\dagger}$ Grothendieck existence for morphisms and schemes & EGA III 1961 & ---\\
+L178 & Kawamata–Viehweg vanishing Hq(X, KX $\otimes$ N) = 0 , q > 0, N nef and big (Section 10.5.5) & Kawamata 1982; Viehweg 1982 & faithful\\
+L179 & L2 extension Ohsawa–Takegoshi type, on weighted atlases & Ohsawa–Takegoshi 1987 & ---\\
+L180 & Nadel vanishing $^{\dagger}$ Nadel vanishing for pairs $\wedge$ isolated non-klt divisors & Nadel 1990 & ---\\
+L181 & Numerics of nef bundles $^{\dagger}$ Nef intersection products $\ge$ 0; nef is big iff top self-intersection > 0; asymptotic Riemann– Roch & Kleiman 1966; Lazarsfeld 2004 & ---\\
+L182 & Point separation Angehrn–Siu type separation of two points by sections of K + $\Delta$ + N & Angehrn–Siu 1995 & ---\\
+L183 & GAGA for sections Sections of line bundles on smooth projective Y /C & Serre 1956 & ---\\
+L184 & Principalisation with snc divisor For quasi-compact separated smooth X with an snc divisor E (Section 10.5.5) & Hironaka 1964 & faithful\\
+L185 & Resolution in characteristic 0 Of reduced finite-type separated schemes, iso over smooth locus (Section 10.5.5) & Hironaka 1964 & faithful\\
+\bottomrule\end{longtable}}
+
+\Status{third-party; every entry is proved in the development}{paraphrase only; for each entry the exact formal statement and the two-way comparison with the source are \pend}
+\Expand{One subsection per entry: formal statement, source, comparison, route of proof.}
+
+\section{Fidelity and routes of proof}\label{sec:lit-birational-fidelity}
+\Kind{pending}
+\Sources{\G\ \S10.5 for the entries examined there; \J\ Table~2; \Aext.}
+\Status{third-party}{to be supplied}
+\Expand{The comparisons, starting with the entries that \G\ examined.}
+
+\chapter{Placeholders, duplicates and discarded hypotheses}\label{ch:lit-placeholders}
+
+\section{The two trivial literature slots}\label{sec:trivial-slots}
+\Kind{review}
+\Sources{\G\ \S10.4.1; \Aud\ \S7 (twelve definitions of the form \texttt{Prop := True} or beginning with \texttt{True}~$\wedge$).}
+\Status{third-party}{audit. L132 stands where the simple pole of Siegel Eisenstein series used to be, and the lemma that consumes it ignores it. A second trivial slot makes identically true a condition named after the unramifiedness of the Galois representations attached to cuspidal representations}
+\Expand{The match of each slot with the source.}
+
+\section{Trivial conjuncts}\label{sec:trivial-conj}
+\Kind{review}
+\Sources{\G\ \S10.4.2.}
+\Status{third-party}{audit. Among the literature inputs only L123 (the doubling method) has a trivial conjunct; trivial conjuncts in other definitions have not been located on the dependency path}
+\Expand{The list.}
+
+\section{Duplicates and discarded hypotheses}\label{sec:duplicates}
+\Kind{review}
+\Sources{\G\ \S\S10.2.1, 10.3.}
+\Status{third-party}{audit. L75 = L85, L67 = L68, L110 = L113; L128 and L142 are two formulations. The lemma producing L85 has twelve hypotheses and returns the first, so the local converse theorem, depth zero, Brauer, Chevalley, the Langlands classification and the Zelevinsky ring structure do not enter L85}
+\Expand{The list.}
+
+\chapter{Priority comparisons on the external boundary}\label{ch:lit-priority}
+
+\section{The priority list V1--V16}\label{sec:V1-V16}
+\Kind{review}
+\begin{center}\small
+\begin{longtable}{@{}p{0.06\linewidth}p{0.86\linewidth}@{}}
+\toprule No. & External input and state of the comparison\\\midrule\endhead
+V1 & (C7), primes in progressions with relative error, \lean{PNTAPRelW}; Gallagher's paper not opened.\\
+V2 & the prime ideal theorem for ray classes of $\Q(\sqrt{-d})$ in the Landau--Page range, \lean{ShortNorm}.\\
+V3 & \lean{GdEndAlt} and \lean{SmallClassNumbers.Bound} against Skinner--Wiles, Thorne, Allen--Newton--Thorne and Soulé; the test against $K_4(\Zz)$ and $K_8(\Zz)$ not run.\\
+V4 & Kato's theorem in the range used, with a non-vanishing $L$-value.\\
+V5--6 & the Siegel--Weil formula: the constant matched with Gan--Takeda \S7.1; the convergent range and the doubling form still to check.\\
+V7 & the published bundles of the covolume branch (\lean{PublishedHodgeBundleTheorems}, 28 fields, and others), the largest bundle.\\
+V8 & the clauses of Wach and Berger.\\
+V9 & local class field theory.\\
+V10 & standard monomial theory and the constants of the extremal projector.\\
+V11 & the slope bound \lean{SlopeBoundSt}.\\
+V12 & the leaves of \lean{deep_slim_use}: Hironaka, Moriwaki, Fargues, Zarhin, \lean{NefRR}.\\
+V13 & Rallis's constant-term formula.\\
+V14 & weighted integrability of discrete-series matrix coefficients.\\
+V15 & Thorne's localised $R=\mathbb T$ for $n=3,4$.\\
+V16 & the 54 \lean{Fact} instances.\\
+\bottomrule
+\end{longtable}
+\end{center}
+\Sources{\Aext\ \S2; \J\ Table~2.}
+\Status{third-party}{none of these comparisons has been completed}
+\Expand{Each comparison.}
+
+\section{The boundary by families}\label{sec:boundary-families}
+\Kind{review}
+\Sources{\Aext\ \S\S3--4; \A\ Table~1, last column.}
+\Status{---}{survey of seven families: analytic frame and auxiliary primes; gain and loss; slopes, frame theorem and covolumes; \lean{LinkS} and discrete-series counting; automorphy and Galois cohomology; local $p$-adic Hodge theory; theta correspondence, seesaw and records; together with the items that are not inputs}
+\Expand{The families.}

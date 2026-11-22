@@ -1,0 +1,140 @@
+\part{The analytic criterion}\label{part:criterion}
+
+\chapter{Smoothed Chebyshev functions}\label{ch:chebyshev}
+
+\section{Definitions}\label{sec:G-def}
+\Kind{precise}
+\begin{definition}\label{def:G}
+For $x\ge1$ put
+\[
+G(x)=G_\zeta(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x,
+\]
+and, for a non-trivial Dirichlet character $\chi$,
+\[
+G_\chi(x)=\sum_{n\le x}\Lambda(n)\,\Re\chi(n)\Bigl(\frac xn-1\Bigr)+\Re\frac{L'}{L}(1,\chi)\,x .
+\]
+The development contains three copies of these functions, and they agree.
+\end{definition}
+\Deps{\S\ref{sec:defs}.}
+\Sources{\A\ \S2.1, (2.1)--(2.2); \Ru\ \S I.1, Part~II \S1; \J\ \S3.1; \K\ \S\S2.1--2.2; \Z\ \S\S1.2, 2; \N\ \S2; \G\ Defs.~3.2--3.4, Lemma~3.5.}
+\Lean{\lean{Gz} (\lean{Formalism/StatementOC.lean:13}), \lean{An.gChi} (\lean{TGC/Analytic.lean:23}) \perJ.}
+\Status{third-party}{proved in prose [\A, \G]}
+\Disagree{none. The announcement's step 5 is exactly $G_\zeta$ (\J\ Table~3, \Ru\ \S I.9).}
+\Expand{The definitions, the agreement of the copies, and the heuristic $G(x)=-\sum_\rho x^\rho/(\rho(\rho-1))+O(1)$.}
+
+\section{Mellin transforms and poles}\label{sec:mellin}
+\Kind{precise}
+\begin{proposition}\label{prop:mellin}
+For $\Re s>1$ and $\chi\ne1$,
+\[
+\int_1^\infty \widehat G_\chi(y)\,y^{-s-1}\,dy=-\frac{\frac{L'}{L}(s,\chi)-s\,\frac{L'}{L}(1,\chi)}{s(s-1)},
+\]
+and similarly for $\zeta$. In $\Re s>0$ the transform of a positive combination has poles only at zeros, and at a real zero the residue is positive.
+\end{proposition}
+\Deps{\S\ref{sec:G-def}.}
+\Sources{\A\ \S2.1; \Ru\ Part~II \S1; \Z\ \S2.1; \K\ \S2.5; \G\ Prop.~3.8, Lemma~3.27, Prop.~3.28.}
+\Status{third-party}{proved in prose [\A, \G]}
+\Disagree{\G: the development proves no explicit formula, only the Mellin identity.}
+\Expand{The proof, and the pole data.}
+
+\section{Levels and positive combinations}\label{sec:levels}
+\Kind{precise}
+\begin{definition}\label{def:level}
+For a primitive $\psi$ of order $o$, the cyclotomic level $\mathrm{cyc}\,\psi$ consists of the primitive characters inducing the powers of $\psi$, each non-trivial one with weight $(3o+1)^{-1}$, and
+\[
+G_{\mathrm{cyc}\,\psi}=G_\zeta+\frac1{3o+1}\sum_{1\ne\xi}G_\xi .
+\]
+\A\ works with the combination $G_\Xi$ of its (7.9) for a finite set $\Xi$ of primitive characters containing $1$.
+\end{definition}
+\Deps{\S\ref{sec:G-def}.}
+\Sources{\A\ \S7.2, (7.9); \J\ \S3.2; \Z\ \S1.3; \K\ \S10.3; \G\ Defs.~3.11--3.15, Remarks~3.16, 3.20.}
+\Lean{\lean{Gm} (\lean{TGC/ExplicitFormulaErrorOfHostConditions.lean:38}) \perJ.}
+\Status{third-party}{proved in prose}
+\Disagree{\G\ reports that a companion roadmap gives the cyclotomic level a distinguished character, which the formal definition does not. \G\ also notes that the window theorem does not use the positivity of the coefficients, whereas expositions motivate the weights by it.}
+\Expand{Definitions and the positivity remark.}
+
+\chapter{The windowed Landau theorem}\label{ch:landau}
+
+\section{Statement}\label{sec:landau-statement}
+\Kind{precise}
+\begin{theorem}[one-sided bounds on windows]\label{thm:landau}
+Let $\chi_1,\dots,\chi_N$ be non-trivial Dirichlet characters, $w_1,\dots,w_N>0$, $0\le\theta<1$, $\lambda>1$ and $C>0$. Suppose that for arbitrarily large $Y$
+\[
+G(x)+\sum_{i=1}^N w_iG_{\chi_i}(x)\le Cx^\theta\qquad\text{for all }x\text{ with }Y\le x\le Y^\lambda .
+\]
+Then $\zeta(s)\ne0$ and $L(s,\chi_i)\ne0$ for every $i$ and every $s$ with $\Re s>\theta$.
+\end{theorem}
+\Deps{\S\ref{sec:mellin}.}
+\Sources{\A\ Result~1, Thm.~2.4, Cors.~2.5, 2.6; \Ru\ Part~II \S1; \J\ \S3.3; \K\ \S\S2.3--2.7; \Z\ \S\S2.1--2.3; \N\ \S3; \G\ Thms.~3.22, 3.41, Lemma~3.43.}
+\Lean{the path \lean{zeroFree_of_rpow_window}, \lean{lemmaL}, \lean{landau_window} \perR; \lean{zeroFreeAll_of_topG} \perJ; \A\ calls the statements \lean{engine} and \lean{corA}.}
+\Status{third-party}{proved in prose [\A, \G, \Ru]}
+\Disagree{none on the content; \J\ Remark~3.7 and \G\ know no reference for the argument as a whole.}
+\Expand{The statement in final form.}
+
+\section{Proof}\label{sec:landau-proof}
+\Kind{precise}
+\begin{task}
+Prove Theorem~\ref{thm:landau}.
+\end{task}
+\Deps{\S\ref{sec:landau-statement}.}
+\Sources{two proofs: \G\ \S3.4 (Taylor coefficients of the Laplace transform, Chernoff tails, a dichotomy between real and complex nearest singularities, Cauchy bounds); \A\ \S\S2.2--2.3 (tails of the Gamma integral, a rotation meeting a fixed arc, the nearest pole).}
+\Status{third-party}{proved in prose [two versions]}
+\Expand{One proof in the main text, the other in a remark.}
+
+\section{Sampled versions}\label{sec:sampled}
+\Kind{partial}
+\begin{proposition}\label{prop:sampled}
+The criterion holds for sums sampled at finitely many points near $x$ (\A\ Prop.~2.7) and for equally spaced dilations (\A\ Prop.~2.8). The development also states a version with the points $x/\sin^2((2j-1)\pi/(4M))$; its convergence argument is \pend.
+\end{proposition}
+\Deps{\S\ref{sec:landau-statement}.}
+\Sources{\A\ \S2.5, \S10.}
+\Status{third-party}{proved in prose [\A] except the last version}
+\Expand{The sampled versions and the missing convergence argument.}
+
+\section{The non-windowed criterion}\label{sec:nonwindowed}
+\Kind{precise}
+\begin{theorem}\label{thm:nonwindowed}
+If $G_\Lambda(y)\le y^\theta$ for all $y\ge y_0$, then no $L(s,\xi)$ with $\xi$ in the level vanishes in $\Re s>\theta$.
+\end{theorem}
+\Deps{\S\ref{sec:mellin}.}
+\Sources{\G\ \S3.5, Thm.~3.46.}
+\Status{third-party; not on the main path}{proved in prose [\G]}
+\Expand{Optional; Landau's lemma in its classical form.}
+
+\section{Comparison with the literature}\label{sec:landau-lit}
+\Kind{review}
+\Sources{\Z\ \S2 (Landau, Guinand, Turán, Weil); \Ru\ \S I.11; \A\ \S1; \cite{landau1905}.}
+\Status{---}{survey}
+\Expand{Landau's theorem, Ingham's oscillation theorems, the positivity of Guinand--Weil, and how the windowed form differs.}
+
+\chapter{Reduction of GRH to a window inequality}\label{ch:reduction}
+
+\section{The abstract reduction}\label{sec:abstract-reduction}
+\Kind{precise}
+\begin{theorem}\label{thm:reduction}
+Let $\lambda>1$. Suppose that for every primitive $\psi$ there are $e_D,e_L,\eps_1>0$ such that for each $\eps\in(0,\eps_1)$ there is a set $W_\eps$ with windows of exponent $\lambda$ and
+\[
+G_{\mathrm{cyc}\,\psi}(x)\le x^{1/2+(e_D+e_L+7)\eps}\qquad (x\in W_\eps,\ x \text{ large}).
+\]
+Then $L(s,\psi)\ne0$ for every primitive $\psi$ and $\Re s>\frac12$, hence (S2).
+\end{theorem}
+\Deps{\S\ref{sec:landau-statement}, \S\ref{sec:prim-all}.}
+\Sources{\G\ Thm.~3.1, Prop.~3.52, Thm.~3.53; \A\ \S1.2; \K\ \S\S12.1, 12.5; \Z\ \S6.2.}
+\Status{third-party}{proved in prose [\G, \A]}
+\Expand{The deduction.}
+
+\section{The interface statements and the formal assembly}\label{sec:interface}
+\Kind{precise}
+\begin{statement}[the interface R6]\label{st:R6}
+On the windows of R5 (\S\ref{sec:host-supply}), for a primitive $\psi$ and a finite set $X_\psi\ni\psi$ of characters with weights $w_\chi>0$,
+\[
+G(x)+\sum_{\chi\in X_\psi,\ \chi\ne1}w_\chi G_\chi(x)\le x^{1/2+C\eps}.
+\]
+Given R6 for every $\eps$, Theorem~\ref{thm:landau} gives $\zeta(s)\ne0$ and $L(s,\psi)\ne0$ for $\Re s>\frac12$. \A\ derives R6 from the interface statements R1--R5 and R7 (\A\ \S6, \S7.4).
+\end{statement}
+\Deps{\S\ref{sec:abstract-reduction}; Parts~\ref{part:engine}, \ref{part:chain}.}
+\Sources{\A\ \S6 (R1--R6), \S7.4; \G\ Thm.~3.55, Prop.~3.56, Hypothesis~3.57, Defs.~3.58--3.59.}
+\Lean{\lean{ChebyshevInequalityOnWindows} \perA; the path \lean{level_of_tiedWin}, \lean{FormB}, \texttt{UpperTheory.Comparison\textsubscript{2}.formB} \perR.}
+\Status{third-party}{proved in prose [\A] given R1--R5}
+\Disagree{\K\ \S12.4 and \G\ Remark~7.25 specialise the exponent to $\frac12+9\eps$.}
+\Expand{The list R1--R7 with pointers to the chapters that prove them.}
