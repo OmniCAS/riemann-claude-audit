@@ -5,6 +5,9 @@ zero counts in boxes by the argument principle.
                    from the definition and counted against sum_{d|q} mu(q/d) phi(d); |tau(chi)|^2 = q;
                    the functional equation Lambda(s, chi) = tau(chi)/(i^a sqrt q) Lambda(1-s, conj chi)
                    at random points; for zeta: xi(s) = xi(1-s), zeta(-2n) = 0, zeta(1-2n) = -B_2n/(2n).
+  near1 [D] [T]    every real primitive character chi_d (d a fundamental discriminant, |d| <= D, default 200):
+                   the number of zeros in the thin box [1 - 1/400, 2] x [-T, T] (default T = 10), by the
+                   same argument-principle routine.
   boxes [Q] [T]    every primitive character mod q <= Q (default 13) and zeta: the number of zeros
                    in [sigma, 3] x [-T, T] by tracking arg f along the boundary, for sigma = 0.51
                    (right of the critical line) and sigma = 0.49 (the line included). For zeta,
@@ -267,9 +270,65 @@ def run_boxes(Q, T):
     print(f"evaluations: {total_evals}; time {time.time() - start:.0f} s")
 
 
+def kronecker(d, n):
+    """Kronecker symbol (d / n), n >= 1."""
+    result = 1
+    while n % 2 == 0:
+        n //= 2
+        if d % 2 == 0:
+            return 0
+        result *= 1 if d % 8 in (1, 7) else -1
+    a, m = d % n, n
+    while a:
+        while a % 2 == 0:
+            a //= 2
+            if m % 8 in (3, 5):
+                result = -result
+        a, m = m, a
+        if a % 4 == 3 and m % 4 == 3:
+            result = -result
+        a %= m
+    return result if m == 1 else 0
+
+
+def fundamental(d):
+    def squarefree(n):
+        return all(n % (p * p) for p in range(2, math.isqrt(n) + 1))
+    if d % 4 == 1:
+        return squarefree(abs(d))
+    if d % 4 == 0:
+        m = d // 4
+        return m % 4 in (2, 3) and squarefree(abs(m))
+    return False
+
+
+def run_near1(D, T):
+    mp.mp.dps = 15
+    start = time.time()
+    sigma = 1 - mp.mpf(1) / 400
+    box = [mp.mpc(sigma, -T), mp.mpc(2, -T), mp.mpc(2, T), mp.mpc(sigma, T)]
+    count, zeros, worst, evals, fmin = 0, 0, 0, 0, mp.inf
+    for d in [x for x in range(-D, D + 1) if x not in (0, 1) and fundamental(x)]:
+        q = abs(d)
+        chi = [0] + [kronecker(d, n) for n in range(1, q)]
+        f = (lambda vv: (lambda s: mp.dirichlet(s, vv)))(chi)
+        turns, smallest, e = winding(f, box, h0=0.1)
+        count += 1
+        evals += e
+        fmin = min(fmin, smallest)
+        zeros += int(mp.nint(turns))
+        worst = max(worst, abs(turns - mp.nint(turns)))
+    print(f"real primitive characters chi_d, d fundamental, |d| <= {D}: {count}")
+    print(f"box [1 - 1/400, 2] x [-{T}, {T}]: zeros found in total: {zeros}")
+    print(f"largest distance of a winding number from an integer: {mp.nstr(worst, 3)}; smallest |L| on a boundary: {mp.nstr(fmin, 4)}")
+    print(f"evaluations: {evals}; time {time.time() - start:.0f} s")
+
+
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "fe"
     if mode == "fe":
         run_fe(int(sys.argv[2]) if len(sys.argv) > 2 else 30)
+    elif mode == "near1":
+        run_near1(int(sys.argv[2]) if len(sys.argv) > 2 else 200, float(sys.argv[3]) if len(sys.argv) > 3 else 10)
     else:
         run_boxes(int(sys.argv[2]) if len(sys.argv) > 2 else 13, float(sys.argv[3]) if len(sys.argv) > 3 else 30)

@@ -51,6 +51,14 @@ G_f(x)=\log2\Bigl(\sum_{2^k\le x}2^{3k/4}+x\sum_{2^k>x}2^{-k/4}\Bigr)>0 .
 
 **\(\zeta\) 本身。** 主线论文 §2.6 用不超过 \(2\cdot10^6\) 的素数画出 \((G(x)-\log2\pi)/\sqrt x\)：在 RH 下它应停在 \(\pm(2+\gamma-\log4\pi)\approx\pm0.0462\) 之间（略去一个很小的项）。判据说，只要在一列窗口上证明 \(G(x)\le C_\varepsilon x^{1/2+\varepsilon}\) 就够了。
 
+![玩具例子中归一化的 G 函数](figures/landau-toy.svg)
+
+*图：上面例子中的 \(G_f(x)/x^{3/4}\)：它以 \(\log_2x\) 为周期摆动，平均值是实零点处的留数 \(16/3\)，所以 \(G_f\) 在每个足够远的窗口上都超过 \(x^\theta\)（\(\theta<\tfrac34\)）。*
+
+![归一化的平滑 Chebyshev 函数](figures/g-normalised.svg)
+
+*图：\(\zeta\) 本身：\((G(x)-\log2\pi+T(x))/\sqrt x\) 在 \(x\le10^7\) 上始终在 RH 给出的界 \(\pm(2+\gamma-\log4\pi)\) 之内，最大不到界的一半，见[计算一栏](#/computations?at=g-function-bound)。*
+
 ## 在本问题中的作用
 
 **位置。** 这是主线论文五步中的第二步，也是零点唯一进入论证的地方：此后的一切都在为 \(G_\Lambda\) 在窗口上的上界服务，不再提到零点。

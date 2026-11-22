@@ -1,0 +1,4 @@
+N = 10000000: checked psi(x) - x at 19999998 points (each integer and just below it)
+largest |psi(x) - x| / (sqrt(x) log^2 x / 8 pi) for 73.2 <= x <= N: 0.9181 at x = 97.000
+bound holds on [73.2, N]: True
+points below 73.2 where the bound fails (first few): [2.0, 2.0, 3.0, 3.0, 4.0]

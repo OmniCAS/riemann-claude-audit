@@ -10,7 +10,7 @@ import { lang } from "./i18n.js";
 
 const english = yaml.load(englishSource)?.computations ?? {};
 /** The fields of an entry that have an English version. */
-export const TEXT_FIELDS = ["title", "claim", "scale", "method", "result", "meaning"];
+export const TEXT_FIELDS = ["title", "claim", "scale", "method", "result", "meaning", "figure_caption"];
 
 const data = yaml.load(source) ?? {};
 

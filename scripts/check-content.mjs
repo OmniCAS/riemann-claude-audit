@@ -356,6 +356,13 @@ for (const id of Object.keys(home.parts ?? {})) if (!PART_IDS.includes(id)) err(
     const script = /scripts\/computations\/[\w.-]+\.py/.exec(entry.script ?? "")?.[0];
     if (!script || !fs.existsSync(path.join(root, script))) err(`${where}: script ${script ?? entry.script} does not exist`);
     if (!entry.output || !fs.existsSync(path.join(root, entry.output))) err(`${where}: output ${entry.output} does not exist`);
+    if (entry.figure) {
+      if (!fs.existsSync(path.join(root, "public", entry.figure))) err(`${where}: figure public/${entry.figure} does not exist`);
+      for (const [language, texts] of [["zh", entry], ["en", en[entry.id] ?? {}]]) {
+        if (!texts.figure_caption) err(`${where}: the figure needs a ${language} caption`);
+        else { renderable(`${where} figure_caption (${language})`, texts.figure_caption); for (const problem of sourceRuleProblems(`${where} figure_caption (${language})`, texts.figure_caption)) err(problem); }
+      }
+    }
   }
   for (const id of Object.keys(en)) if (!seenComputations.has(id)) err(`en/computations.yaml: ${id} is not a computation`);
 }

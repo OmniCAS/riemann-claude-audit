@@ -53,6 +53,10 @@ Under RH, \(|G(x)-\log2\pi|\le0.0462\sqrt x+O(x^{-2})\) with \(\log2\pi\approx1.
 
 **What a zero off the line would do.** Suppose \(\rho=0.6+100i\) were a zero. Together with its conjugate it would contribute \(2\operatorname{Re}\bigl(x^\rho/(\rho(1-\rho))\bigr)\) to \(G\), of amplitude about \(2x^{0.6}/|\rho|^2\approx2x^{0.6}/10^4\), while the zeros on the line contribute at most \(0.0462\sqrt x\) in total. The ratio is about \(4.3\cdot10^{-3}\,x^{0.1}\), which exceeds 1 around \(x\approx10^{24}\); from then on the oscillation of the off-line zero dominates. So an off-line zero may be invisible in small numerical ranges, yet for large enough \(x\) it must push \(G\) above \(x^{1/2+\varepsilon}\); the windowed criterion says that it suffices to see this happen in every sufficiently distant window \([Y,Y^{3/2}]\) in order to exclude it.
 
+![The graph of Hardy's function](figures/hardy-z.svg)
+
+*Figure: Hardy's function \(Z(t)=e^{i\vartheta(t)}\zeta(\tfrac12+it)\) is real-valued, and each of its sign changes is a zero on the critical line; the orange dots are the first ten zeros. All 649 zeros below height 1000 are counted this way and agree with the count of zeros in the strip by another method; see [the computations](#/computations?at=zeta-zeros-1000).*
+
 ## Role in this problem
 
 **The final statement (S1) is RH.** The type of the development's first final theorem `riemannHypothesis` is Mathlib's `RiemannHypothesis`, which is form 2 above; the name is not shadowed {{status:code-review}} ([[final-statement-rh]], [[mathlib-riemann-hypothesis]]). So "the RH claimed by the development" and the classical RH are the same mathematical proposition, by a classical equivalence.

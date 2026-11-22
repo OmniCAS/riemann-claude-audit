@@ -53,6 +53,10 @@ G(10^4)\approx1.749,\quad G(10^5)\approx3.671,\quad G(10^6)\approx11.040,\quad G
 
 **一个线外零点会怎样。** 设有零点 \(\rho=0.6+100i\)。它与共轭零点在 \(G\) 中贡献 \(2\operatorname{Re}\bigl(x^\rho/(\rho(1-\rho))\bigr)\)，振幅约为 \(2x^{0.6}/|\rho|^2\approx2x^{0.6}/10^4\)，而线上零点的振幅之和不超过 \(0.0462\sqrt x\)。两者之比约为 \(4.3\cdot10^{-3}\,x^{0.1}\)，在 \(x\approx10^{24}\) 时超过 1，此后线外零点的振荡占主导。所以线外零点在小范围的数值里可能看不出来，但在足够大的 \(x\) 上一定会让 \(G\) 突破 \(x^{1/2+\varepsilon}\)；带窗口的判据说，只要在每个足够远的窗口 \([Y,Y^{3/2}]\) 中都看得见这一突破，就足以把它排除。
 
+![Hardy 函数的图像](figures/hardy-z.svg)
+
+*图：Hardy 函数 \(Z(t)=e^{i\vartheta(t)}\zeta(\tfrac12+it)\) 是实值函数，它的每次变号是临界线上的一个零点；橙点是前十个零点。高度 1000 以下的全部 649 个零点都这样数出，并与另一种方法数出的带内零点个数相符，见[计算一栏](#/computations?at=zeta-zeros-1000)。*
+
 ## 在本问题中的作用
 
 **最终陈述 (S1) 就是 RH。** 开发的第一个最终定理 `riemannHypothesis` 的类型是 Mathlib 的 `RiemannHypothesis`，即上面的形式 2；名字没有被遮蔽 {{status:code-review}}（[[final-statement-rh]]、[[mathlib-riemann-hypothesis]]）。所以"开发声称的 RH"与经典的 RH 是同一个数学命题，等价性是经典的。

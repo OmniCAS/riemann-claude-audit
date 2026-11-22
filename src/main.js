@@ -1305,6 +1305,7 @@ function viewComputations(params) {
             <h3><span class="badge status status-computed">${tr("计算", "Computation")}</span> ${renderMathText(entry.title)}</h3>
             ${entry.concepts.length ? `<div class="chips">${sortIds(entry.concepts).filter((id) => byId.has(id)).map((id) => conceptLink(byId.get(id))).join("")}</div>` : ""}
           </header>
+          ${entry.figure ? `<figure class="comp-figure"><img src="${escapeHTML(entry.figure)}" alt="${escapeHTML(plainMath(entry.title))}" loading="lazy" /><figcaption>${inlineMath(entry.figure_caption ?? "")}</figcaption></figure>` : ""}
           <dl>
             ${field(tr("核对什么", "What it checks"), inlineMath(entry.claim))}
             ${field(tr("验证了多少", "How far"), inlineMath(entry.scale))}

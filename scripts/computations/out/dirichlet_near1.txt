@@ -1,0 +1,4 @@
+real primitive characters chi_d, d fundamental, |d| <= 100: 61
+box [1 - 1/400, 2] x [-10.0, 10.0]: zeros found in total: 0
+largest distance of a winding number from an integer: 3.07e-16; smallest |L| on a boundary: 0.373
+evaluations: 25986; time 441 s

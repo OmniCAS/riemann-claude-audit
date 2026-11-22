@@ -3332,3 +3332,23 @@ a.wiki.stub { border-bottom-style: dotted; }
   .comp-card dl { grid-template-columns: 1fr; }
   .comp-card dt { margin-top: 6px; }
 }
+
+.comp-figure,
+.prose figure {
+  margin: 12px 0 4px;
+}
+.comp-figure img,
+.prose img {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+}
+.comp-figure figcaption,
+.prose figcaption,
+.prose .figure-caption {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}

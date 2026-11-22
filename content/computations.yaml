@@ -18,6 +18,8 @@ computations:
     meaning: "高度 1000 以下没有偏离临界线的零点，这是 RH 的一个有限片段，也让 [[critical-strip-line]] 与 [[zero-counting-riemann-von-mangoldt]] 中的量有了具体大小。这一事实早已被带误差控制的计算验证到高得多的高度；这里的计算是浮点的，不是区间算术，与这份开发的论证无关，也不是 RH 的证据。"
     script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/zeta_zeros.py 1000 0.01"
     output: scripts/computations/out/zeta_zeros.txt
+    figure: figures/hardy-z.svg
+    figure_caption: "Hardy 函数 \\(Z(t)\\) 在 \\(0\\le t\\le60\\) 上的图像；每次变号是临界线上的一个零点（橙点是前十个零点 \\(\\tfrac12+i\\gamma\\)）。"
     concepts: [riemann-hypothesis, critical-strip-line, zero-counting-riemann-von-mangoldt, riemann-zeta-function]
 
   - id: functional-equations
@@ -42,6 +44,8 @@ computations:
     meaning: "这是开发的深部陈述（[[deep-statement-every-character]]：\\(\\operatorname{Re}s>\\tfrac12\\) 中不为零）在有限方盒中的数值样本。盒子之外的高度、\\(0.5<\\operatorname{Re}s<0.51\\) 的窄条和更大的模数都没有覆盖。它让陈述的含义具体化，不检验开发的任何一步，也不是 GRH 的证据：这个范围内的 GRH 早已被严格的计算验证过。"
     script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/dirichlet_checks.py boxes 13 30"
     output: scripts/computations/out/dirichlet_boxes.txt
+    figure: figures/l-functions-line.svg
+    figure_caption: "\\(|L(\\tfrac12+it,\\chi)|\\) 在 \\(0\\le t\\le30\\) 上，\\(\\chi\\) 取模 4、模 5（实）与模 3 的本原特征：降到 0 的地方就是临界线上的零点。"
     concepts: [grh-dirichlet, deep-statement-every-character, dirichlet-l-function, zf-statement]
 
   - id: g-function-bound
@@ -54,6 +58,8 @@ computations:
     meaning: "带窗口的 Landau 判据要的是 \\(G(x)\\le Cx^{1/2+\\varepsilon}\\) 这样的单侧上界（[[windowed-landau-criterion]]、[[window-inequality]]）；这里看到的是这个量的实际大小：在算到的范围内它远在界内，与 RH 在这个范围内成立一致。它重复了主线论文的数值图，并把范围推到 \\(10^7\\)；它不检验开发，也代替不了对一切 \\(x\\) 的上界。"
     script: "python3 -I scripts/computations/landau_g.py 10000000"
     output: scripts/computations/out/landau_g.txt
+    figure: figures/g-normalised.svg
+    figure_caption: "\\(R(x)=(G(x)-\\log2\\pi+T(x))/\\sqrt x\\) 在 \\(10\\le x\\le10^7\\) 上（对数横轴，约 2,500 个取样点），虚线是 RH 下的界 \\(\\pm(2+\\gamma-\\log4\\pi)\\)。"
     concepts: [smoothed-chebyshev-functions, chebyshev-normalisation-heuristic, explicit-formula, windowed-landau-criterion, window-inequality]
     sources:
       - {id: paper-adriazola-route, at: "§2.6 与 Figure 1（用 \\(2\\cdot10^6\\) 以内的素数画出同一个量）"}
@@ -68,6 +74,8 @@ computations:
     meaning: "系数 \\(b_n\\) 全是负的，\\(G_f\\) 却处处为正并且像 \\(x^{3/4}\\) 那样增长：起作用的是实零点处留数的符号，不是系数的符号（[[positive-residue-real-zeros]]）。所以对任何 \\(\\theta<\\tfrac34\\)，上界 \\(G_f(x)\\le Cx^\\theta\\) 在足够远的每个窗口上都不成立，与判据一致。这是对 [[windowed-landau-criterion]] 一页中例子的数值核对。"
     script: "python3 -I scripts/computations/landau_toy.py"
     output: scripts/computations/out/landau_toy.txt
+    figure: figures/landau-toy.svg
+    figure_caption: "\\(G_f(x)/x^{3/4}\\) 在三个周期 \\(2^{40}\\le x\\le2^{43}\\) 上：以 \\(\\log_2x\\) 为周期地在 5.31 与 5.37 之间摆动，平均值是实零点处的留数 \\(16/3\\)。"
     concepts: [windowed-landau-criterion, landau-nonnegative-coefficients, positive-residue-real-zeros]
 
   - id: hasse-weil
@@ -80,6 +88,8 @@ computations:
     meaning: "误差确实是 \\(\\sqrt p\\) 的量级，不会更小：\\(|a_p|/(2\\sqrt p)\\) 的最大值接近 1。所以 Stepanov 方法中取重数 \\(M\\approx\\sqrt q\\) 的平衡给出的指数 \\(\\tfrac12\\) 是误差的真实大小，不是方法的损耗（[[stepanov-method]]、[[stepanov-determinant-idea]]）。主线论文把有限域上的这个证明当作整条路线的模型，并在那里用算出的点数对照定理。"
     script: "python3 -I scripts/computations/hasse_weil.py 200"
     output: scripts/computations/out/hasse_weil.txt
+    figure: figures/sato-tate.svg
+    figure_caption: "\\(\\mathbb F_{199}\\) 上全部 39,402 条椭圆曲线的 \\(a_p/2\\sqrt p\\) 的分布（每两个相邻的 \\(a_p\\) 值一格），与 Sato–Tate 密度 \\(\\tfrac2\\pi\\sqrt{1-t^2}\\) 对照；固定一个素数时只是近似，起伏来自类数。"
     concepts: [hasse-weil-bound, weil-bound-character-sums, stepanov-method, weil-conjectures, stepanov-determinant-idea]
     sources:
       - {id: paper-adriazola-route, at: "§3.1 与 Figure 2（定理与算出的点数对照）"}
@@ -94,6 +104,8 @@ computations:
     meaning: "这是“可除性对大小”论证的最小例子：一个正的量乘以 \\(d_n\\) 之后是整数，所以至少是 1，由此得到 \\(d_n\\)，也就是 \\(e^{\\psi(n)}\\) 的下界（[[chebyshev-erdos-divisibility]]）。换成格的语言：整系数多项式的格 \\(\\mathbb Z[x]_{<n}\\) 在 \\(L^2[0,1]\\) 范数下的协体积 \\(\\sqrt{\\det H_n}\\) 极小，它的度 \\(-\\tfrac12\\log\\det H_n\\approx n^2\\log2\\)，斜率约为 \\(n\\log2\\)（[[covolume-gram-determinant]]、[[arakelov-slope]]）。斜率方法用的正是这种对抗：整性给出正的度，解析给出上界。"
     script: "python3 -I scripts/computations/chebyshev_hilbert.py 1000"
     output: scripts/computations/out/chebyshev_hilbert.txt
+    figure: figures/hilbert-det.svg
+    figure_caption: "\\(-\\log\\det H_n/n^2\\) 对 \\(n\\le400\\)，趋向 \\(\\log4\\)：整系数多项式的格 \\(\\mathbb Z[x]_{<n}\\) 的协体积是 \\(4^{-n^2/2}\\) 的量级。"
     concepts: [chebyshev-erdos-divisibility, covolume-gram-determinant, arakelov-slope, normalised-slopes, bost-slope-idea]
 
   - id: bost-slopes
@@ -156,6 +168,36 @@ computations:
     meaning: "这是记账的算术，不是对开发的检验。它说明：只要链两端的一次性代价分摊到 \\(m\\) 步、每一步的代价是 \\(x^{O(\\varepsilon)}\\)，平衡就给出 \\(x^{1/2+O(\\varepsilon)}\\)，正是窗口不等式需要的指数；若每一步的代价是 \\(x^{1/3}\\)，同样的平衡只给出 \\(\\tfrac23\\)。重构把链长取成 \\(m\\asymp x^{1/2-\\varepsilon/16}\\)，与这里的 \\(m\\approx\\sqrt x\\) 一致 {{status:paper}}；三种误差的来历见 [[three-error-shapes]]。"
     script: "python3 -I scripts/computations/error_shapes.py"
     output: scripts/computations/out/error_shapes.txt
+    figure: figures/error-balance.svg
+    figure_caption: "\\(x=10^{24}\\) 时 \\(\\log_{10}E(m)\\) 随链长 \\(m\\) 的变化：每步代价为 1 或 \\(x^{0.05}\\) 时最小值接近 \\(x^{1/2}\\)（虚线），每步代价为 \\(x^{1/3}\\) 时最小值是 \\(x^{2/3}\\) 的量级。"
     concepts: [three-error-shapes, window-inequality, stepanov-method]
     sources:
       - {id: paper-adriazola-route, at: "§4.1；§7.4"}
+
+  - id: psi-bound
+    part: part-statement
+    title: "素数计数的误差：\\(|\\psi(x)-x|<\\sqrt x\\log^2x/8\\pi\\) 算到 \\(10^7\\)"
+    claim: "若 RH 成立，则对一切 \\(x\\ge73.2\\) 有 \\(|\\psi(x)-x|<\\dfrac{\\sqrt x\\,\\log^2x}{8\\pi}\\)（经典的显式形式）。这里核对这个不等式在 \\(73.2\\le x\\le10^7\\) 上是否成立。"
+    scale: "\\(x\\le10^7\\)：每个整数 \\(n\\) 处与紧靠 \\(n\\) 之前各一个点，共约 \\(2\\times10^7\\) 个点（\\(\\psi\\) 是阶梯函数，\\(|\\psi(x)-x|\\) 的极值只在这些点上取到）。"
+    method: "筛出 \\(10^7\\) 以内的素数幂，逐个累加 \\(\\Lambda(n)\\) 得到 \\(\\psi\\)；在每个跳跃点的两侧计算 \\(|\\psi(x)-x|\\) 与界的比值。双精度浮点。"
+    result: "在 \\([73.2,10^7]\\) 上处处成立。比值的最大值是 0.918，出现在 \\(x=97\\) 处，界在小 \\(x\\) 时几乎被取到；\\(x\\) 增大后比值迅速变小。\\(x<73.2\\) 时不等式确实会失败，例如 \\(x=2,3,4\\)，所以条件 \\(x\\ge73.2\\) 不能去掉。"
+    meaning: "它让 [[rh-and-prime-error]] 中“RH 等价于素数误差是 \\(\\sqrt x\\) 量级”这句话有了具体的数：误差不但在界内，而且在小 \\(x\\) 处几乎贴着界。这一范围内 RH 早已被验证，所以这只是展示，不是证据；带窗口的 Landau 判据用的是平滑后的 \\(G\\)，见 [[smoothed-chebyshev-functions]]。"
+    script: "python3 -I scripts/computations/psi_bound.py 10000000"
+    output: scripts/computations/out/psi_bound.txt
+    figure: figures/chebyshev-psi.svg
+    figure_caption: "\\(\\psi(x)-x\\) 与 \\(\\theta(x)-x\\) 在 \\(x\\le10^5\\) 上，虚线是 \\(\\pm\\sqrt x\\log^2x/8\\pi\\)。\\(\\theta(x)-x\\) 系统地偏负，相差的主要是素数平方的贡献 \\(\\theta(\\sqrt x)\\approx\\sqrt x\\)。"
+    concepts: [rh-and-prime-error, schoenfeld-bounds, chebyshev-functions]
+
+  - id: near-one-boxes
+    part: part-host
+    title: "实特征在 \\(s=1\\) 附近的薄方盒中没有零点"
+    claim: "对每个基本判别式 \\(d\\)，\\(|d|\\le100\\)，实本原特征 \\(\\chi_d\\) 的 \\(L(s,\\chi_d)\\) 在薄方盒 \\([1-\\tfrac1{400},2]\\times[-10,10]\\) 中没有零点。辅助素数一步需要的正是这种形状的“零点自由方盒”：盒子贴着 \\(\\operatorname{Re}s=1\\)，宽度是一个固定的小数。"
+    scale: "\\(|d|\\le100\\) 的全部 61 个基本判别式（正负都有）；盒子高度 \\([-10,10]\\)；边界上共计算 25,986 个函数值。"
+    method: "辐角原理，与临界线右侧方盒那一项用同一个程序：沿边界追踪 \\(\\arg L\\)，自适应步长使每步辐角变化小于 0.4。\\(\\chi_d\\) 由 Kronecker 符号给出，\\(L\\) 用 mpmath 经 Hurwitz \\(\\zeta\\) 求值，15 位有效数字。"
+    result: "61 个方盒中的零点个数全是 0，绕数离整数最远 \\(3\\times10^{-16}\\)；边界上 \\(|L|\\) 的最小值是 0.373，离 0 很远。"
+    meaning: "例外零点（Siegel 零点）若存在，正会落在这种贴着 1 的薄盒里；这里的小模数都没有，与已知的计算一致（[[exceptional-zero-landau-page]]）。开发需要的是“大多数候选模数有零点自由方盒”这类统计陈述，并用零密度估计证明（[[twists-zero-free-boxes]]）；小模数上的这一计算只说明那种方盒的含义，不检验开发中的任何一步。"
+    script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/dirichlet_checks.py near1 100 10"
+    output: scripts/computations/out/dirichlet_near1.txt
+    concepts: [twists-zero-free-boxes, exceptional-zero-landau-page, zero-free-region-dirichlet, quadratic-character-field]
+    sources:
+      - {id: paper-adriazola-route, at: "§8（The auxiliary primes），其中 “Most candidates have a zero-free box” 一节"}

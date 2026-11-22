@@ -51,6 +51,14 @@ Its Mellin transform \(\bigl(-\tfrac{f'}{f}(s)\bigr)/\bigl(s(s-1)\bigr)+\tfrac{f
 
 **\(\zeta\) itself.** §2.6 of the main-line paper plots \((G(x)-\log2\pi)/\sqrt x\) from the primes up to \(2\cdot10^6\): under RH it should stay within \(\pm(2+\gamma-\log4\pi)\approx\pm0.0462\) (up to a very small term). The criterion says that it suffices to prove \(G(x)\le C_\varepsilon x^{1/2+\varepsilon}\) on a sequence of windows.
 
+![The normalised G function of the toy example](figures/landau-toy.svg)
+
+*Figure: \(G_f(x)/x^{3/4}\) for the example above: it is periodic in \(\log_2x\) with mean the residue \(16/3\) at the real zero, so \(G_f\) exceeds \(x^\theta\) (\(\theta<\tfrac34\)) on every window far enough out.*
+
+![The normalised smoothed Chebyshev function](figures/g-normalised.svg)
+
+*Figure: \(\zeta\) itself: \((G(x)-\log2\pi+T(x))/\sqrt x\) stays inside the bound \(\pm(2+\gamma-\log4\pi)\) given by RH for all \(x\le10^7\), never reaching half of it; see [the computations](#/computations?at=g-function-bound).*
+
 ## Role in this problem
 
 **Place.** This is the second of the five steps of the main-line paper, and the only place where zeros enter the argument: everything after it serves an upper bound for \(G_\Lambda\) on windows and never mentions zeros again.

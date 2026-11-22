@@ -44,6 +44,10 @@
 
 **非本原特征。** 模 15 由 \(\chi_{-3}\) 诱导的特征在 \(\pm1.952i\) 等虚轴上的点有额外零点（[[l-function-imprimitive-factors]]）；(S3) 只看 \(0<\operatorname{Re}s<1\)，它们不构成反例。
 
+![临界线上几个 L 函数的绝对值](figures/l-functions-line.svg)
+
+*图：模 4、模 5（实）与模 3 的本原特征的 \(|L(\tfrac12+it,\chi)|\)，\(0\le t\le30\)：降到 0 处是线上的零点。在临界线右侧的方盒 \([0.51,3]\times[-30,30]\) 中，这些与其余模不超过 13 的本原特征都没有零点，见[计算一栏](#/computations?at=zero-free-boxes)。*
+
 ## 在本问题中的作用
 
 - **声称的定理就是这一条。** 开发的五个最终定理中，`LFunction_ne_zero_of_half_lt_re`、`LFunction_eq_zero_re`、`LFunction_eq_zero_re_of_isPrimitive` 的类型就是 (S2)、(S3)、(S4)，`riemannHypothesis` 是 (S1)（[[claimed-theorem]]）。这四个命题的定义在归档的 `src/Statements.lean` 中，只导入 Mathlib，名字没有被遮蔽 {{status:code-review}}。Mathlib 本身有 RH 的定义而没有 GRH；社区仓库的 issue #34 报告了 (S4) 与 formal-conjectures 中独立写成的 GRH 等价的机器证明 {{status:third-party}}（[[formal-conjectures-statements]]、[[statement-conventions]]）。

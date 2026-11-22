@@ -72,7 +72,7 @@ function scan(where, text) {
 // Keys whose values are not displayed text (ids, paths, code, citations as labels, Lean code).
 const SKIP = new Set(["id", "deps", "code", "spine", "layer", "kind", "status", "file", "url", "items", "decls", "mathlib", "module",
   "name", "href", "sources", "script", "output", "part", "concepts", "schemaVersion", "color", "aliases", "manuscript", "papers",
-  "chapters", "sections", "guide", "background", "appendix", "targets", "lean", "source"]);
+  "chapters", "sections", "guide", "background", "appendix", "targets", "lean", "source", "figure"]);
 function walk(where, value, key = "") {
   if (SKIP.has(key) && !(key === "concepts" && value && !Array.isArray(value)) && !(key === "concepts" && Array.isArray(value) && value.some((v) => typeof v === "object"))) return;
   if (typeof value === "string") scan(where, value);

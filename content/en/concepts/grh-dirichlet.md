@@ -44,6 +44,10 @@ For a real character, \(L(s,\chi)\) is real on the real axis and its zeros are s
 
 **Imprimitive characters.** The character modulo 15 induced by \(\chi_{-3}\) has extra zeros at points of the imaginary axis such as \(\pm1.952i\) ([[l-function-imprimitive-factors]]); (S3) looks only at \(0<\operatorname{Re}s<1\), so they are not counterexamples.
 
+![Absolute values of some L-functions on the critical line](figures/l-functions-line.svg)
+
+*Figure: \(|L(\tfrac12+it,\chi)|\) for the primitive characters mod 4, mod 5 (real) and mod 3, \(0\le t\le30\): where it drops to 0 there is a zero on the line. In the box \([0.51,3]\times[-30,30]\) to the right of the line, these and the other primitive characters of modulus at most 13 have no zeros; see [the computations](#/computations?at=zero-free-boxes).*
+
 ## Role in this problem
 
 - **The claimed theorem is this statement.** Among the development's five final theorems, the types of `LFunction_ne_zero_of_half_lt_re`, `LFunction_eq_zero_re` and `LFunction_eq_zero_re_of_isPrimitive` are (S2), (S3), (S4), and `riemannHypothesis` is (S1) ([[claimed-theorem]]). The four propositions are defined in the archive's `src/Statements.lean`, which imports only Mathlib, and no name is shadowed {{status:code-review}}. Mathlib itself has a definition of RH but none of GRH; issue #34 of the community repository reports a machine-checked proof that (S4) is equivalent to the GRH written independently in formal-conjectures {{status:third-party}} ([[formal-conjectures-statements]], [[statement-conventions]]).
