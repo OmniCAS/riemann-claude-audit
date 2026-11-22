@@ -1,78 +1,142 @@
 \chapter{From the excess to a bound at a point}\label{ch:excess}
 
-\emph{The idea.} The accounting bounds an \emph{excess}: a weighted sum over the primes inert in $\Q(\sqrt{-d})$, with nodes that depend on the Frobenius class of the prime in the host field. A finite Fourier identity over the characters of the host expresses the excess through the functions $G_\psi$ of all its characters (Theorem~\ref{thm:balance}). Averaging over translations by a cyclic subgroup $A_0$, over a set $T$ of tops and over the $m$ lifts kills every character that is non-trivial on $A_0$. Of the $4o$ characters that remain, $o$ are the powers of $\psi$, and the shares of $T$ in the cosets of $A_0$ give them exactly the weights of $G_{\cyc\psi}$. The other $3o$ are twists $\xi(\cdot/q)^i(\cdot/d)^j$, which have square-root bounds by the choice of $(q,d)$. So an \emph{upper} bound for the averaged excess becomes an upper bound for $G_{\cyc\psi}(x)$. The positivity of the excess is never used.
+The chain bounds a sum over primes sampled at many nodes; Theorem~\ref{thm:landau} needs a bound for a positive combination of the functions $G_\psi$ at the single point $x$. This chapter proves the step between the two, first for one quadratic character and then over a host field, and shows how the code assembles its window inequality. We follow \cite[\S7]{adriazola}, whose proofs we adapt; the code's statements are \lean{GrowthInequalityForm}, \lean{ch_core}, \lean{ch_top}, \lean{core_gm} and \lean{AskMainBalance}.
+
+\section{The quadratic case}\label{sec:link}
+
+\begin{proposition}\label{prop:link}
+Let $\chi$ be a real non-trivial character, and $B,K$ constants with $|G(y)|,|G_\chi(y)|\le By$ and $G,G_\chi$ $K$-Lipschitz. Let $x\ge3$, $b>0$, $0\le\kappa\le1$, $|a_t/b-x|\le1$ for $1\le t\le N_T$, and $b\le w_j\le b(1+\kappa)$ for $1\le j\le M$. If
+\[
+\sum_{t,j}w_j\Bigl(G\Bigl(\frac{a_t}{w_j}\Bigr)-G_\chi\Bigl(\frac{a_t}{w_j}\Bigr)\Bigr)\le\mathrm{Err}\qquad\text{and}\qquad G_\chi(x)\le V,
+\]
+then $G(x)\le V+\mathrm{Err}/(N_TMb)+2(B+K)((x+1)\kappa+1)$.
+\end{proposition}
+\begin{proof}
+Put $D=G-G_\chi$ and $y=a_t/w_j$. Then $|y-x|\le(x+1)\kappa+1$, so $|w_jD(y)-bD(x)|\le|w_j-b||D(y)|+b|D(y)-D(x)|\le2b(B+K)((x+1)\kappa+1)$. Summing over $t,j$ gives $N_TMb\,D(x)\le\mathrm{Err}+2N_TMb(B+K)((x+1)\kappa+1)$, and $G(x)=D(x)+G_\chi(x)$.
+\end{proof}
+\meta{prop:link}{core}{third}{rec}{A}{\lean{GrowthInequalityForm}}{\A~Prop.~7.1}
+
+The proposition shows what the link costs: the sum over inert primes controls $G-G_\chi$, and a bound for $G$ needs the separate input $V$ for the twisted character. In the code this input, and its analogues, form the interface statement R7 (Chapter~\ref{ch:interface}), and they come from the choice of the auxiliary primes (Chapter~\ref{ch:primes}).
+
+\section{The group and the excess}\label{sec:group}
+
+Let $H$ be a finite abelian group, $\mathcal G=(\Zz/2)^2\times H$ with elements $g=(e_1,e_2,h)$, and put
+\[
+\Phi=\{g:e_1=0\},\qquad f=|\Phi|=2|H|,\qquad p_t(e_1,e_2,h)=(e_1+1,e_2+1,h+t)\quad(t\in H),
+\]
+so that $p_t$ maps $\mathcal G\setminus\Phi$ onto $\Phi$. Let $A_0\le H$ and $T_2\subseteq A_0$ non-empty, $\delta_2=|T_2|/|H|$. For $u_0\in A_0$, call $\rho=(0,e_2,h)\in\Phi$ \emph{thick} (with respect to $u_0$) when $e_2=1$ and $h\in T_2+u_0$. Let $\Psi_0$ be the characters $\psi$ of $\mathcal G$ trivial on $\{0\}\times\{0\}\times A_0$; $|\Psi_0|=4|H/A_0|$. For each character $\psi$ let $G_\psi$ be a function on $(0,\infty)$. For $a>0$, $t\in H$ and $w\colon\Phi\to(0,\infty)$, the \emph{excess} is
+\[
+\mathrm{De}(a,t,w)=\frac1f\sum_{g\notin\Phi}\ \sum_\psi\overline{\psi(g)}\,w(p_tg)\,G_\psi\Bigl(\frac a{w(p_tg)}\Bigr),
+\]
+summed over all $2f$ characters. In the code $\mathcal G$ is the Galois group of the host field with its codes (Section~\ref{sec:host}), $G_\psi$ is $G$ for the trivial character and the function $G^*_\chi$ of the attached primitive Dirichlet character otherwise.
 
 \section{The excess identity}\label{sec:excess}
 
-For a host and a weight profile $w$ on the classes $\Phi$ (an index-two subgroup of $\Gal(E/\Q)$), the \emph{excess} $\ASK_N(a,t,w)$ is the sum over the primes inert in $\Q(\sqrt{-d})$ of $2\log p\sum_{i\ \mathrm{odd}}\max(a/p^i-w(\rho_{t}(i\,\mathrm{Fr}_p)),0)$, plus the analogous term at $d$. Here $\rho_t$ is a translation by an element $t\in A$, which moves the Frobenius class into $\Phi$. Let $\MAIN(a,w)=a\bigl(\log a-1-\gamma+\frac{L'}{L}(1,\chi_{-d})-\frac1{|\Phi|}\sum_{\rho\in\Phi}\log w(\rho)\bigr)$.
-
-\begin{theorem}[excess identity]\Core\New\label{thm:balance}
-For every host, every $a>0$, $t\in A$, every weight $w>0$ on $\Phi$ and every cut-off $N\ge a/\min w$,
-\[
-\ASK_N(a,t,w)-\MAIN(a,w)=\frac1{|\Phi|}\sum_{g\notin\Phi}\ \sum_{\psi}\psi(g)\,w(\rho_tg)\,G_{\psi}\bigl(a/w(\rho_tg)\bigr),
-\]
-where $\psi$ runs over the characters of $\Gal(E/\Q)$ and $G_\psi$ is the smoothed Chebyshev function of the primitive Dirichlet character attached to $\psi$ ($G_\psi=G$ for $\psi=1$).
-\end{theorem}
-\begin{proof}[Sketch]
-Expand the indicator of the coset of a prime-power Frobenius by orthogonality of characters, exchange the sums, and use $w(y/n-1)_+=\max(a/n-w,0)$ for $y=a/w$. The trivial character produces the main term; the character $\omega$ trivial on $\Phi$ produces the term $\frac{L'}{L}(1,\chi_{-d})$; all other characters produce $G_\psi$. The identity is finite and uses no analysis. The connection with $L$-functions enters only through the definition of $G_\psi$.
-\end{proof}
-\ProofToWrite{The full proof, with the class-field datum (\A~Prop.~7.3). The identity holds for any choice of the constants $\ell_\psi$ in place of $\frac{L'}{L}(1,\psi)$; the choice $\ell_\psi=\frac{L'}{L}(1,\psi)$ gives the functions $G_\psi$.}
-\meta{thm:balance}{core}{third}{rec}{A, J}{\lean{ch_balance} (\lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean:200}); \lean{UpperTheory.Comparison}$_2$\lean{.core_gm} (\lean{PrimitiveCosets/CoreGm.lean:12})}{\A~Prop.~7.3; \J~\S3.6, Table~1 (no reference); \K~Part~III}
-
-\section{From the excess to a bound at a point}\label{sec:core}
-
-\begin{theorem}[from the excess to a point; \cite{adriazola}, Thm.~7.2]\Core\label{thm:core}
-Let $x$ be large, and let a host, a set $T\subseteq H$ of tops, a thick set $T_2\subseteq A_0$ of proportion $\delta_2$, nodes and weights be given, with the size conditions of Proposition~\ref{prop:sizes}. Let $K$ be the kept characters (the powers of $\psi$), $\Psi_0\supseteq K$ the characters trivial on $A_0$, $c_\psi$ the weights of $G_{\cyc\psi}$, and suppose that the functions $G_\psi$ satisfy a Lipschitz condition, a local variation bound $|G_\psi(y)-G_\psi(x)|\le M$ for $|y-x|\le1$, and the thin-scale bound $|G_\psi(y)|\le\theta y$ for $y\ge X'/3$. If the mean over $u_0\in A_0$ of the real part of the excess, summed over the tops and the $m$ lifts, is at most $\mathrm{Err}$, then
+\begin{theorem}[excess identity]\New\label{thm:balance}
+For every prime $p$ let $I_p\le\mathcal G$ and $\sigma_p\in\mathcal G$. Let $d$ be a prime and $S$ a finite set of primes, $d\notin S$, with $I_p=0$ for $p\notin S\cup\{d\}$, $I_p\subseteq\Phi$ and $\sigma_p\in\Phi$ for $p\in S$, and $I_d=\{0,(1,0,0)\}$. For a character $\psi$ and a prime power $p^i$ put $\psi(p^i)=|I_p|^{-1}\sum_{h\in I_p}\psi(i\sigma_p+h)$, and $\psi(n)=0$ otherwise. For non-trivial $\psi$ let $\ell_\psi\in\C$ and $G_\psi(y)=\sum_{n\le y}\Lambda(n)\psi(n)(y/n-1)+\ell_\psi y$; let $G_1=G$. Let $\chi_1(g)=(-1)^{e_1}$, and $g_i$ the element of $i\sigma_d+I_d$ outside $\Phi$. Then for $a>0$, $t\in H$ and $w\colon\Phi\to(0,\infty)$,
 \begin{multline*}
-\tfrac12|T|mb\delta_2\Bigl[\sum_{\psi\in K}c_\psi\Re G_\psi(x)-\nu\sum_{\psi\in K}|G_\psi(x)|-\sum_{\psi\in\Psi_0\setminus K}|G_\psi(x)|-|\Psi_0|M\Bigr]\\
-\le\mathrm{Err}+|T|m\bigl(2f\theta(x+1)b+6f(x+1)\eta'\bigr),
+2\!\!\sum_{\substack{p\notin S\cup\{d\}\\\sigma_p\notin\Phi}}\log p\sum_{i\ \mathrm{odd}}\Bigl(\frac a{p^i}-w(p_t(i\sigma_p))\Bigr)_++\log d\sum_{i\ge1}\Bigl(\frac a{d^i}-w(p_tg_i)\Bigr)_+\\
+=a\Bigl(\log a-1-\gamma+\ell_{\chi_1}-\frac1f\sum_{\rho\in\Phi}\log w(\rho)\Bigr)+\mathrm{De}(a,t,w).
 \end{multline*}
-where $f=2|H|$, $\nu=o\,x^{-1+\eps}$ and $\eta'$ bounds the spread of the thick nodes.
 \end{theorem}
-\begin{proof}[Sketch]
-The thin classes are bounded by the thin-scale bound. The thick nodes are replaced by $b$, at a cost $6f(x+1)\eta'$. Averaging over the translations $u_0\in A_0$ kills the characters outside $\Psi_0$. The sum over the tops, with the shares of Proposition~\ref{prop:behrend}, weights each kept character positively with $c_\psi$, up to $\nu$. The other characters of $\Psi_0$ are bounded in absolute value.
+\begin{proof}
+For $g\notin\Phi$ put $w_g=w(p_tg)$, $y_g=a/w_g$, $c_g(n)=|\mathcal G|^{-1}\sum_\psi\overline{\psi(g)}\psi(n)$ and $A_g=\sum_n\Lambda(n)c_g(n)(a/n-w_g)_+$. By orthogonality $c_g(p^i)=|I_p|^{-1}$ if $g\in i\sigma_p+I_p$ and $0$ otherwise. For $p\in S$ the coset lies in $\Phi$ and contributes nothing; for $p\notin S\cup\{d\}$ it is the point $i\sigma_p$, outside $\Phi$ exactly when $\sigma_p\notin\Phi$ and $i$ is odd, since $\Phi$ has index two; for $p=d$ it has two elements, one of them $g_i\notin\Phi$, with $c_{g_i}(d^i)=\frac12$. So the left side is $2\sum_{g\notin\Phi}A_g$. On the other hand
+\begin{align*}
+2A_g&=\frac1f\sum_\psi\overline{\psi(g)}\,w_g\sum_{n\le y_g}\Lambda(n)\psi(n)\Bigl(\frac{y_g}n-1\Bigr)\\
+&=\frac1f\sum_\psi\overline{\psi(g)}w_gG_\psi(y_g)+\frac af\Bigl(\log\frac a{w_g}-1-\gamma\Bigr)-\frac af\sum_{\psi\ne1}\overline{\psi(g)}\ell_\psi ,
+\end{align*}
+by the definitions of $G_\psi$ and $G$. Summing over $g\notin\Phi$: $p_t$ is a bijection onto $\Phi$, so the first terms give $\mathrm{De}$ and the second $a(\log a-1-\gamma)-\frac af\sum_\rho\log w(\rho)$; and $\sum_{g\notin\Phi}\overline{\psi(g)}$ vanishes unless $\psi$ is trivial on $\Phi$, and equals $-f$ for $\psi=\chi_1$, so the third terms give $a\ell_{\chi_1}$.
 \end{proof}
-\ProofToWrite{The full proof with its constants (\A~Thm.~7.2, Cor.~7.5; \J~\S3.5).}
-\meta{thm:core}{core}{third}{rec}{A, J}{\lean{UpperTheory.Comparison}$_2$\lean{.level_gm_le_on_family_scales} (\lean{PrimitiveCosets/LevelGmLeOnFamilyScales.lean:28}); \lean{windowInequality_of_artinInputs}}{\A~Thm.~7.2; \J~\S3.5; \K~\S\S10.1--10.3; \Z~\S6}
+\meta{thm:balance}{core}{third}{rec}{A, J}{\lean{AskMainBalance}; \lean{ch_balance} (\lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean:200})}{\A~Prop.~7.3; \J~\S3.6, Table~1 (no reference); \K~Part~III}
 
-\section{The top set and the thick set}\label{sec:behrend}
+The identity holds for any constants $\ell_\psi$; the choice $\ell_\psi=\frac{L'}{L}(1,\psi)$ makes $G_\psi$ the function $G^*_\chi$ of Chapter~\ref{ch:primes}. In the code $S$ consists of $2$ and one further prime, $I_p$ are the inertia groups and $\sigma_p$ the Frobenius elements. The left side is the sum over primes of the route, the first term on the right is the main term of Theorem~\ref{thm:accounting} for one lift, and $\mathrm{De}$ is the excess. For $H$ trivial it is Proposition~\ref{prop:inert}.
 
-\begin{proposition}\Core\label{prop:behrend}
-\leavevmode
-\begin{enumerate}[nosep,label=(\alph*)]
-\item There is a set $T\subseteq A$ with the \emph{expected shares}: $\#\{t\in T:t\in\gamma+A_0\}=\lambda(\gamma)|T|+O(x^{-1+\eps}|T|)$, where $\lambda(\gamma)=4/(3o+1)$ on $A_0$ and $3/(3o+1)$ on the other $o-1$ cosets. These shares are what produces the weight $1/(3o+1)$.
-\item There is a thick set $T_2\subseteq A_0$ with $|T_2|\ge x^{-\eps}|A|$ and no relations of small height, obtained by Behrend's construction of sets without three-term progressions \cite{behrend1946}.
-\end{enumerate}
-\end{proposition}
-\ProofToWrite{(a) from the structure of $A$ (\A~Lemma~9.6); (b) Behrend's construction with digits below $B/(2L)$ instead of $B/2$, giving $|T_2|\ge(n_0/L)\exp(-36\sqrt{\log n_0\log L})$ (\A~Prop.~9.3). The code uses Mathlib's construction (\lean{Behrend.map}); the development's own Behrend files are not used \cite[\S III.3]{rubinstein}.}
-\meta{prop:behrend}{core}{third}{rec}{A}{\lean{hostThickExists} (\lean{Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/ThickExists.lean:181}), built on Mathlib's \lean{Behrend.sphere}}{\A~Prop.~9.3, Lemma~9.6; \J~Table~3, step~19; \Ru~\S III.3}
+\section{From the excess to the point}\label{sec:core}
 
-\section{The exponent budget}\label{sec:sizes}
+\begin{theorem}[from the excess to a bound at $x$]\label{thm:core}
+In the setting above, let $K\subseteq\Psi_0$ contain the trivial character with $\psi(1,0,0)=1$ for all $\psi\in K$. Let $T\subseteq H$, $N_T=|T|$, $c,\nu\ge0$, with
+\begin{equation}\label{eq:equi}
+\Bigl|\sum_{t\in T}\psi(0,0,t)-cN_T\Bigr|\le\nu N_T
+\end{equation}
+for every $\psi\in K$ non-trivial on $\{0\}\times H$; put $c_\psi=1$ for the $\psi\in K$ trivial on $\{0\}\times H$ and $c_\psi=c$ for the others. Let $x\ge3$, $b'X'\le xb$, $\theta,M\ge0$, $0\le\eta'\le b$, $m\ge1$, $|a_t/b-x|\le1$, and nodes $w_{u_0,j}$ with $b\le w_{u_0,j}(\rho)\le b+\eta'$ at thick $\rho$ and $w_{u_0,j}(\rho)\le2b'$ otherwise. Suppose that for every $\psi$
+\begin{gather*}
+|wG_\psi(A/w)-w'G_\psi(A/w')|\le\frac{3A|w-w'|}{\min(w,w')}\quad(0<w,w'\le A),\\
+|G_\psi(y)-G_\psi(x)|\le M\quad(|y-x|\le1),\qquad|G_\psi(y)|\le\theta y\quad(y\ge X'/3),
+\end{gather*}
+and that $\frac1{|A_0|}\sum_{u_0\in A_0}\sum_{t\in T}\sum_{j=1}^m\Re\,\mathrm{De}(a_t,t,w_{u_0,j})\le\mathrm{Err}$. Then
+\begin{multline*}
+N_Tmb\frac{\delta_2}2\Bigl(\sum_{\psi\in K}c_\psi\Re G_\psi(x)-\nu\sum_{\psi\in K}|G_\psi(x)|-\sum_{\psi\in\Psi_0\setminus K}|G_\psi(x)|-|\Psi_0|M\Bigr)\\
+\le\mathrm{Err}+N_Tm\bigl(2f\theta(x+1)b+6f(x+1)\eta'\bigr).
+\end{multline*}
+\end{theorem}
+\begin{proof}
+Fix $u_0,t,j$ and write $w=w_{u_0,j}$, $a=a_t$, so $(x-1)b\le a\le(x+1)b$. Split the sum over $g\notin\Phi$ by whether $p_tg$ is thick.
 
-\begin{proposition}[\cite{adriazola}, Prop.~7.4]\Core\label{prop:sizes}
-Suppose
-\[
-x^{1/2-\eps}\le m\le x^{1/2+\eps/2},\quad xm\le k\le n^2x^{1/2-\eps},\quad |T|\ge\tfrac12x^{-\eps/8}n,\quad |T_2|\ge x^{-\eps}n,\quad |a_t/b-x|\le1,
-\]
-and $B_0\le2nmbx^\eps$, $N_c\le|T_2|kbx^{2\eps}/n^2$. Then the error terms of Theorem~\ref{thm:core} are at most $x^{1/2+C\eps}$.
-\end{proposition}
-\begin{proof}[Sketch]
-The error bracket has the four shapes $x/m$, $xm/k$, $mx^{c\eps}$ and $kx^{c\eps}/(n|T|)$; each is bounded by $x^{1/2+O(\eps)}$ times the total weight $|T|mb\delta_2$ by the listed inequalities \cite[Prop.~7.4]{adriazola}.
+\emph{Thin classes.} Then $w(p_tg)\le2b'$ and $y=a/w(p_tg)\ge(x-1)X'/(2x)\ge X'/3$, so $|w(p_tg)G_\psi(y)|\le\theta a$; with $2f$ characters and at most $f$ classes, the thin part is at most $2f\theta(x+1)b$.
+
+\emph{Thick classes, the nodes.} Then $b\le w(p_tg)\le b+\eta'\le a$, and the Lipschitz hypothesis with $w'=b$ shows that replacing each thick node by $b$ changes $\mathrm{De}$ by at most $6f(x+1)\eta'$.
+
+\emph{Thick classes, the mean over $u_0$.} The class $g=(1,e_2,h)$ has $p_tg$ thick for $u_0$ exactly when $e_2=0$ and $h=s+u_0-t$ with $s\in T_2$. Hence
+\begin{multline*}
+\frac1{|A_0|}\sum_{u_0}\sum_{\substack{g\notin\Phi\\p_tg\ \mathrm{thick}}}\overline{\psi(g)}\\
+=\overline{\psi(1,0,0)}\,\psi(0,0,t)\sum_{s\in T_2}\overline{\psi(0,0,s)}\cdot\frac1{|A_0|}\sum_{u_0\in A_0}\overline{\psi(0,0,u_0)} .
+\end{multline*}
+The mean over $u_0$ is $0$ for $\psi\notin\Psi_0$ and $1$ for $\psi\in\Psi_0$, and then the sum over $s$ is $|T_2|$. With $\epsilon_\psi=\psi(1,0,0)=\pm1$ and $|T_2|/f=\delta_2/2$, the mean of the thick part with nodes $b$ is $\frac{\delta_2}2b\sum_{\psi\in\Psi_0}\epsilon_\psi\psi(0,0,t)G_\psi(a_t/b)$.
+
+\emph{The sum over $t$.} Replacing $G_\psi(a_t/b)$ by $G_\psi(x)$ costs at most $\frac{\delta_2}2b|\Psi_0|M$. For $\psi\in K$, $\epsilon_\psi=1$ and $|\sum_t\psi(0,0,t)-c_\psi N_T|\le\nu N_T$ by \eqref{eq:equi}, so $\Re\sum_{\psi\in\Psi_0}\epsilon_\psi S_\psi G_\psi(x)$, with $S_\psi=\sum_t\psi(0,0,t)$, is at least $N_T$ times the bracket of the conclusion without the term $M$. Summing over $j$ gives the claim.
 \end{proof}
-\meta{prop:sizes}{core}{third}{rec}{A}{\lean{RestSize}, \lean{ErrWindows0}, \lean{BNBounds}, \lean{GrowthInequalitySizes} (per \A)}{\A~Prop.~7.4, R3; \K~\S10.8}
+\meta{thm:core}{core}{third}{rec}{A, J}{\lean{ch_core} (\lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean:343}); \lean{CharsA}, \lean{keptA}}{\A~Thm.~7.2; \J~\S3.5; \K~\S\S10.1--10.3; \Z~\S6}
+
+The mean over the translations $u_0\in A_0$ removes every character outside $\Psi_0$, and the sum over $t\in T$ gives each character of $K$ a positive weight. For $A_0=H$ and $K=\{1\}$, $\Psi_0$ consists of the trivial character, $\chi_1$, $\chi_2(g)=(-1)^{e_2}$ and $\chi_1\chi_2$, and the theorem bounds $G(x)$ by the excess and the three numbers $|G_{\chi}(x)|$, as in Proposition~\ref{prop:link}; for $\zeta$ these are the twists by $\chi_q$, $\chi_d$ and $\chi_q\chi_d$ of Section~\ref{sec:table}. The code's \lean{DerivInt} gives the local variation bound with $M=\log(x+1)+C_d+|\frac{L'}{L}(1,\psi)|$, which is where the bound for $\frac{L'}{L}(1,\cdot)$ of the auxiliary characters enters.
+
+\section{The weights $\frac1{3o+1}$}\label{sec:shares}
+
+\begin{lemma}[shares give the weights]\label{lem:shares}
+Let $A_0\le H$ have index $o$, and let $T\subseteq H$ have the shares of Definition~\ref{def:shares} with error $\delta N_T$. Then every non-trivial character $\chi$ of $H$ trivial on $A_0$ satisfies $\bigl|\sum_{t\in T}\chi(t)-\frac{N_T}{3o+1}\bigr|\le o\,\delta N_T$.
+\end{lemma}
+\begin{proof}
+Let $\gamma_1=0,\dots,\gamma_o$ represent the cosets of $A_0$ and $n_i$ the number of $t$ in the coset of $\gamma_i$. Since $\chi$ is constant on cosets and non-trivial on $H/A_0$, $\sum_i\chi(\gamma_i)=0$, so $\sum_i\chi(\gamma_i)\lambda_{\gamma_i}=(4-3)/(3o+1)$. Hence $\sum_t\chi(t)-N_T/(3o+1)=\sum_i\chi(\gamma_i)(n_i-\lambda_{\gamma_i}N_T)$, a sum of $o$ terms each at most $\delta N_T$.
+\end{proof}
+\meta{lem:shares}{core}{third}{rec}{A, J}{\lean{TopsSum.lean:77} (\lean{Development/AutomorphicArithmetic/PrimitiveCosets/})}{\A~Lemma~9.6; \J~\S3.7}
+
+With $\delta=x^{-1+\eps}$ this gives \eqref{eq:equi} with $c=\frac1{3o+1}$ and $\nu=o\,x^{-1+\eps}$. The positive weight $c$ comes from the larger share $\frac4{3o+1}$ of the coset $A_0$; by Proposition~\ref{prop:host}(iv) the characters of $H$ trivial on $A_0$ are the powers of $\psi$, so the kept characters receive exactly the weights of $G_{\cyc\psi}$ (Definition~\ref{def:level}).
+
+\section{The sizes}\label{sec:sizes}
+
+\begin{proposition}[the arithmetic of the sizes]\label{prop:sizes}
+Let $x\ge3$, $\eps>0$, $C\ge0$, integers $n,N_T,N_2,m\ge1$ and reals $a,b,k>0$ with
+\begin{gather*}
+a\le2xb,\qquad N_T\ge\tfrac12x^{-\eps/8}n,\qquad x^{-\eps}n\le N_2\le n,\\
+x^{1/2-\eps}\le m\le x^{1/2+\eps/2},\qquad xm\le k\le n^2x^{1/2-\eps},\qquad x^{3\eps/8}\ge26 .
+\end{gather*}
+Put $\delta_2=N_2/n$ and $\mathcal B=N_Ta(1+m^2/k)+m\bigl(2nmb\,x^\eps+N_2kb\,x^{2\eps}/n^2\bigr)$. Then $x^{C\eps}\mathcal B\le\frac{10}{13}x^{1/2+(C+3)\eps}\,N_Tmb\frac{\delta_2}2$.
+\end{proposition}
+\begin{proof}
+Divide $\mathcal B$ by $N_Tmb\delta_2/2$. Using $m/k\le1/x$ and $1/\delta_2\le x^\eps$, the first term is at most $\frac{2a}{b\delta_2}(\frac1m+\frac mk)\le4x^{1/2+2\eps}+4x^\eps$. Using $n/N_T\le2x^{\eps/8}$, the second is $\frac{4nmx^\eps}{N_T\delta_2}\le8x^{1/2+21\eps/8}$. Using $N_2/\delta_2=n$ and $k\le n^2x^{1/2-\eps}$, the third is $\frac{2kx^{2\eps}}{nN_T}\le4x^{1/2+9\eps/8}$. In total at most $20x^{1/2+21\eps/8}=20x^{-3\eps/8}x^{1/2+3\eps}\le\frac{20}{26}x^{1/2+3\eps}$.
+\end{proof}
+\meta{prop:sizes}{core}{third}{rec}{A}{\lean{RestSize}, \lean{SizesA}, \lean{CostWindows}, \lean{ErrWindows0}, \lean{BNBounds}, \lean{GrowthInequalitySizes}}{\A~Prop.~7.4, R3; \K~\S10.8}
+
+After division the bracket $\mathcal B$ has the four shapes $x/m$, $xm/k$, $mx^{c\eps}$ and $kx^{c\eps}/(nN_T)$. The first and third balance at $m=\sqrt x$; the second is at most $1$ because $xm\le k$; the fourth is at most $x^{1/2+c\eps}$ because $k\le n^2x^{1/2-\eps}$. The two conditions on $k$ are compatible when $n^2\ge x^{1/2+\eps}m$, which asks for a group $H$ with at least $\sqrt x$ elements \cite[\S7.4]{adriazola}; Proposition~\ref{prop:ranks} gives much more.
 
 \section{The window inequality}\label{sec:window-ineq}
 
-\begin{theorem}[the window inequality; R6]\Core\label{thm:window-ineq}
-Let $\psi$ be primitive and $\eps$ small. At every scale $x$ for which the data of Chapter~\ref{ch:accounting} exist and satisfy the tied-chain condition (Definition~\ref{def:tc}), with a host as in Proposition~\ref{prop:host} for a good pair of primes (Theorem~\ref{thm:goodpairs}),
+The code derives the window inequality in its theorem \lean{core_gm} from three statements \cite[\S7.4]{adriazola}:
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item (\lean{ch_top}) for every $u_0\in A_0$, $\sum_{t\in T}\sum_j\Re\,\mathrm{De}(a_t,t,w_{u_0,j})\le x^{C\eps}\mathcal B$, with $\mathcal B$ as in Proposition~\ref{prop:sizes}; this is where the accounting of Chapter~\ref{ch:accounting} and the interface statements R1--R4 enter;
+\item (\lean{ch_core}) from (1) and the sizes, $\sum_{\psi\in K}c_\psi\Re G_\psi(x)\le x^{1/2+(C+3)\eps}+\sum_{\psi\in\Psi_0\setminus K}|G_\psi(x)|$;
+\item (\lean{sigA_le}) every $\psi\in\Psi_0\setminus K$ has $|G_\psi(x)|\le x^{1/2+\eps}$.
+\end{enumerate}
+
+\begin{theorem}[the window inequality; R6]\label{thm:window-ineq}
+Let $\psi$ be primitive of order $o$ and $\eps$ small. At every scale $x$ at which the data of Proposition~\ref{prop:scale-data} exist and satisfy the interface statements of Chapter~\ref{ch:interface},
 \[
-G_{\cyc\psi}(x)\le x^{1/2+(e_D+e_L+7)\eps},
+G_{\cyc\psi}(x)\le x^{1/2+(C+4)\eps},
 \]
-and in the construction $e_D=2$, $e_L=0$, so that the exponent is $\frac12+9\eps$.
+with $C$ the constant of (1); in the construction this is $x^{1/2+9\eps}$.
 \end{theorem}
 \begin{proof}
-The tied-chain condition gives an upper bound $\mathrm{Err}$ for the averaged excess through the accounting of Chapter~\ref{ch:accounting} (Theorem~\ref{thm:accounting}). Theorem~\ref{thm:core} converts it into a bound for $G_{\cyc\psi}(x)$, and Proposition~\ref{prop:sizes} bounds the error terms. The $3o$ twisted characters satisfy $|G_\theta(x)|\le x^{1/2+\eps}$ by the definition of a good pair.
+Statement (2) follows from Theorem~\ref{thm:core}, Proposition~\ref{prop:sizes}, the bounds $2f(x+1)\theta\le1/x$ and $6f(x+1)\eta'\le b/x$ of Proposition~\ref{prop:nodes}, and the bound $4x^{\eps-1}+\nu\sum_{\psi\in K}|G_\psi(x)|+|\Psi_0|M\le\frac3{13}x^{1/2+(C+3)\eps}$, which holds for large $x$ since $\nu=O(x^{-1+\eps})$, $|G_\psi(x)|=O(x)$ and $M=O(\log x)$. The left side of (2) is $G_{\cyc\psi}(x)$ by Lemma~\ref{lem:shares}. Statement (3) is the bound of Chapter~\ref{ch:primes} for the characters of $\Psi_0\setminus K$, which are the twists $\xi(\cdot/q)^i(\cdot/d)^j$, $(i,j)\ne(0,0)$. Together, $G_{\cyc\psi}(x)\le x^{1/2+(C+3)\eps}+4o\,x^{1/2+\eps}\le x^{1/2+(C+4)\eps}$ once $x^\eps\ge1+4o$.
 \end{proof}
-\meta{thm:window-ineq}{core}{third}{rec}{A, J, K}{\lean{UpperTheory.Comparison}$_2$\lean{.level_gm_le_on_family_scales}; \lean{ChainTied} (\lean{Formalism/SharpRestriction/GlobalSchurBounds/TieGlobal.lean:97})}{\A~\S7.4, R6; \J~\S3.5; \K~Part~IV}
+\meta{thm:window-ineq}{core}{third}{rec}{A, J, K}{\lean{core_gm} (\lean{PrimitiveCosets/CoreGm.lean:12}); \lean{ch_top} (\lean{LandauTheorems/ChTop.lean:37}); \lean{sigA_le}; \lean{UpperTheory.Top.TopG} (\lean{CharacterBoxes/ZeroFreeAllOfTopG.lean:12})}{\A~\S7.4, R6; \J~\S3.5; \K~Part~IV}
 
-\Expansion{coset-means-g-psi,compatibility-of-ell,fourier-dictionary,coset-orthogonality,balance-identity,g-psi-elementary-bounds,thin-scale-condition,kept-and-bounded-characters,weight-cost-conditions,gap-error-bracket,character-hypotheses,thick-part-averaging,averaged-inequality,one-character-at-a-time,size-window-conditions,core-inequality,engine-square-root-saving,expected-shares,core-hypotheses,index-equidistribution,character-hypotheses-from-host,kept-bounded-characters,window-inequality-at-point,explicit-formula-naming,cost-parameters-scrutiny}{\emph{harmonic analysis on finite abelian groups}: characters, orthogonality, averaging over subgroups and cosets (\cid{pg-number-fields}); \emph{class field theory}: Frobenius classes in abelian fields and the attached Dirichlet characters (\cid{pg-cft}); \emph{analytic number theory}: Lipschitz and growth bounds for $G_\psi$ (\cid{pa-primes}); \emph{additive combinatorics}: Behrend sets (\cid{pa-tools}).}
+\Concepts{coset-means-g-psi,compatibility-of-ell,fourier-dictionary,coset-orthogonality,balance-identity,g-psi-elementary-bounds,thin-scale-condition,kept-and-bounded-characters,weight-cost-conditions,gap-error-bracket,character-hypotheses,thick-part-averaging,averaged-inequality,one-character-at-a-time,size-window-conditions,core-inequality,core-hypotheses,character-hypotheses-from-host,kept-bounded-characters,window-inequality-at-point,window-inequality-on-families,explicit-formula-naming,cost-parameters-scrutiny}

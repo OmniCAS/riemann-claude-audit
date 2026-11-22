@@ -1,6 +1,6 @@
 \chapter{The accounting of the chain}\label{ch:accounting}
 
-This chapter is the heart of the analytic frame. It shows how seven inequalities between the slopes, heights and local terms of the lattices of a chain bound a sum over inert primes by its main term, why the main terms then cancel exactly, and why the errors that remain balance at $m\approx\sqrt x$. The proofs are inequalities between real numbers. All the depth of the argument lies in proving the seven inequalities for actual lattices, which Parts~\ref{part:finite}--\ref{part:seesaw} do. We follow Adriazola \cite[\S4.1]{adriazola}.\footnote{The code states the bookkeeping as one statement, \lean{MeanBoundSecondForm}, with ten inequalities. \A\ condenses them to the seven below \cite[\S4.1]{adriazola}. \Ru\ quotes the result as a single ``main inequality'' (M) for the table of Section~\ref{sec:table} \cite[\S I.5]{rubinstein}; \Ru~\S III.7 derives a size inequality from eleven named inputs. We have checked that the seven inequalities give the conclusion; we have not yet matched them one by one with the ten of the code.}
+This chapter is the heart of the analytic frame. It shows how seven inequalities between the slopes, heights and local terms of the lattices of a chain bound a sum over inert primes by its main term, why the main terms then cancel exactly, and why the errors that remain balance at $m\approx\sqrt x$. The proofs are inequalities between real numbers. All the depth of the argument lies in proving the seven inequalities for actual lattices, which Parts~\ref{part:finite}--\ref{part:seesaw} do. We follow Adriazola \cite[\S4.1]{adriazola}.\footnote{The code states the bookkeeping as a bundle of ten inequalities, proved to imply the bound for the sum over primes; Section~\ref{sec:ten} maps them to the seven below. \Ru\ quotes the result as a single ``main inequality'' (M) for the table of Section~\ref{sec:table} \cite[\S I.5]{rubinstein}.}
 
 \section{The seven inequalities}\label{sec:accounting}
 
@@ -38,7 +38,31 @@ R_u+E_u&\le m\sum_ta_t\bigl(\log a_t-1-\log\Omega\bigr)-A\log T_u+mAg+e_4+e_5\\
 \end{align*}
 The terms $mAg$ cancel, and $-\log\Omega-\log(v/\pi)=-\gamma+\lambda_1$, so the double sum is the one in the conclusion. Finally (A1) passes from $\Gamma$ to $S$.
 \end{proof}
-\meta{thm:accounting}{core}{third}{rec}{A}{\lean{MeanBoundSecondForm} (ten inequalities, condensed to seven by \A); the hypotheses are \lean{Losses}, \lean{SlopesN}, \lean{SlopeIneq}, \lean{DIV}, \lean{EComp}, \lean{Count}, \lean{Slopes}}{\A~Result~2, Prop.~4.1; \Ru~\S\S I.5--I.7, III.7; \Z~\S4}
+\meta{thm:accounting}{core}{third}{rec}{A}{\lean{SizeData}$_2$ (\lean{Formalism/SizeWindowBrackets/SChain.lean:17-19}), required by \lean{ChainTied}; conclusion \lean{PointwiseBoundVariant} (\lean{QuotientSlopeBoundsWith.lean:72-75}), proved as \lean{each_unit_bound_statement} (\lean{ChainSlopeWindows/LevelOfCongruence.lean:175-197}); the unused variant \lean{MeanBoundSecondForm} (\lean{Formalism/RankGapBounds/MeanBoundSecondForm.lean:187-190})}{\A~Result~2, Prop.~4.1; \Ru~\S\S I.5--I.7, III.7; \Z~\S4}
+
+\section{The seven inequalities and the ten of the code}\label{sec:ten}
+
+The code states the bookkeeping as a bundle \lean{SizeData}$_2$ of ten inequalities (and a positivity clause), required by the tied-chain condition, whose conclusion is that for every translate $u_0$ the sum over primes is at most its main term plus an explicit error \lean{ErrX5at}. We checked the bundle in the code. Adriazola's seven inequalities are one half of each of seven of the ten; the material he leaves out serves only to bound his error terms $e_2$ and $e_3$, which in the code are explicit quantities rather than symbols.
+\begin{center}
+\small
+\begin{tabular}{@{}R{0.24\linewidth}R{0.13\linewidth}R{0.53\linewidth}@{}}
+\toprule
+Code & Here & What is kept, and what the rest does in the code\\
+\midrule
+\lean{Losses} (a), (b) & (A1) & (a) kept; in the code it holds for every $u_0$. (b) bounds a term of $e_2$.\\
+\lean{SlopesN} (a), (b) & (A2) & (b) kept, with $e_2$ an explicit $u$-dependent loss. (a), an upper bound for $\mu_{\max}(N_u)$, bounds the spread in $e_3$.\\
+\lean{SlopeIneq} & (A3) & kept: it is the frame theorem (Theorem~\ref{thm:frame}), with $e_3=\log|W|+(1-\delta)^{-1}\bigl(4u_*\log(1+H/u_*)+(\eta+4\sqrt e)H\bigr)$.\\
+\lean{DIV} & (A4) & kept, with $e_4=c\,N_Ta\,L_a+c\,m(B_0+N_c)x^{e_D\eps}$.\\
+\lean{EComp} & (A5) & the upper half of $|E_u-mAg|\le c\,mB_0$ kept; the lower half bounds the spread in $e_3$.\\
+\lean{Count} & (A6) & the lower bound for $\log T_u$ kept; an upper bound and a comparison across words bound terms of $e_2$, $e_3$.\\
+\lean{Slopes} (a), (b) & (A7) & (a) kept; (b), an upper bound for $\mu_{\max}(M_u)$, bounds the spread.\\
+\lean{HComp} & --- & comparison of $h_u+A\log T_u$ across words; bounds the spread.\\
+\lean{HHBound} & --- & the parameter $H$ of the frame theorem: $0<H\le x^{c_H}b$.\\
+\lean{FParams} & --- & the bounds for the frame parameters $\delta,\eta,e$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \emph{spread} is $u_*=\max_u(\mu_{\max}(N_u)-h_u)-s$, the quantity of the frame theorem. An older form of the bundle, \lean{MeanBoundSecondForm}, has the same ten hypotheses with means over $u_0$; it is defined in the code but neither proved nor used.
 
 \section{What the inequalities say}\label{sec:readings}
 
@@ -55,7 +79,15 @@ where $\gain_j(w)$ is the gain of the $j$-th lift at $w$, which vanishes unless 
 \item (A4): the archimedean size of the pairing is at most $m$ times a quantity close to $\sum_t\log\Gamma(a_t)$, measured against the CM period, together with an upper bound for the slope of the target (Chapters~\ref{ch:archimedean} and~\ref{ch:covolume}); the factor $m$ in front of $\mathrm{ph}(a_t)$ is the multiplicity that the $m$ lifts produce, since each lift contributes one copy of this term to the height of the period map;
 \item (A5)--(A7): bookkeeping for the local terms, the levels and the base lattices.
 \end{itemize}
-The product formula then forces the finite gain, and with it the sum over primes, below the archimedean size. The constant $\log\Omega$ is a mean logarithmic period of the CM curve, given by the Chowla--Selberg formula, with $\lambda_1=\Re\frac{L'}{L}(1,\chi)$; its term cancels the same term of Proposition~\ref{prop:inert}.\footnote{The normalisations differ between the texts. \A\ writes $\log\Omega=\gamma+\log(\pi/v)-\frac{L'}{L}(1,\chi)$ with a parameter $v$ from the code \cite[\S4.3]{adriazola}. \Ru\ writes $\log\Omega=\gamma+\log(2\pi/\sqrt d)-\frac{L'}{L}(1,\chi_d)$, which corresponds to $v=\sqrt d/2$, and uses for the field $E$ the variant $\log\Omega_E=\gamma+\log(2\pi/\mathrm{rd}_E)-\frac{L'}{L}(1,\chi_d)$ with the root discriminant $\mathrm{rd}_E$ \cite[\S I.7]{rubinstein}. The cancellation of the term $\frac{L'}{L}(1,\chi)$ is the same in all versions.}
+The product formula then forces the finite gain, and with it the sum over primes, below the archimedean size. In the code
+\[
+\log\Omega=\gamma+\log\frac{2\pi}{\mathrm{rd}_E}-\Re\frac{L'}{L}(1,\chi_{-d}),\qquad\text{that is }v=\tfrac12\mathrm{rd}_E,
+\]
+with $\mathrm{rd}_E=|\mathrm{disc}\,E|^{1/[E:\Q]}$ the root discriminant of the host field and $\lambda_1=\Re\frac{L'}{L}(1,\chi_{-d})$; its term cancels the same term of Proposition~\ref{prop:inert}. It is a mean logarithmic period of the CM curve, computed from the Chowla--Selberg formula in Kronecker's form, the class mean of the CM period of $\Q(\sqrt{-d})$,
+\[
+\frac1h\sum_{[\mathfrak a]}\log\bigl(4\pi\,\Im\tau_{\mathfrak a}\,|\eta(\tau_{\mathfrak a})|^4\bigr)=\gamma+\log\frac{2\pi}{\sqrt d}-\frac{L'}{L}(1,\chi_{-d}),
+\]
+shifted by $\log(\mathrm{rd}_E/\sqrt d)=\frac1{[E:\Q]}\log N_{E/\Q}(\mathfrak D_{E/K})$, the contribution of the relative different of $E/K$; both statements are theorems of the code.\footnote{The texts state different normalisations. \A\ writes $\gamma+\log(\pi/v)-\frac{L'}{L}(1,\chi)$, which is the code's definition with $v$ unspecified \cite[\S4.3]{adriazola}. \Ru\ writes the class-mean version with $\sqrt d$ for the curve and the version with $\mathrm{rd}_E$ for the field \cite[\S I.7]{rubinstein}. They agree after the change of normalisation of the differential just described, not as numbers; the accounting uses the version with $\mathrm{rd}_E$. Since $v$ enters (A4) and (A6) with opposite signs, it cancels in the conclusion of Theorem~\ref{thm:accounting}. We checked the class-mean identity numerically for $d=7,11,19,23,31,43,47,67$ with $25$-digit arithmetic, summing over the reduced forms and computing $\frac{L'}{L}(1,\chi_{-d})$ from Hurwitz zeta values (computed, not a proof): the two sides agree to $10^{-24}$; for $d=7$, $\frac{L'}{L}(1,\chi_{-7})=0.015636\ldots$}
 
 \section{The main terms cancel}\label{sec:cancel}
 
@@ -72,31 +104,50 @@ By \eqref{eq:S-identity}, $S(a_t,w_{j\rho})=a_t(\log a_t-\log w_{j\rho}-1-\gamma
 
 With $a_t=xb$ and $w_{j\rho}=bu_{j\rho}$, the left side is $N_Tb\sum_{j,\rho}\frac1fu_{j\rho}G(x/u_{j\rho})$: a sampled sum of the kind treated in Proposition~\ref{prop:dilations}, with one group of nodes for each lift. In the code the sum $S$ runs over the residue classes selected by a CM type, $\lambda_1=\Re\frac{L'}{L}(1,\chi)$, and the general identity, of which Proposition~\ref{prop:inert} is the quadratic case, writes $S$ as the main term plus a combination of the functions $G$ and $G_\chi$ over the characters of a Galois group (Theorem~\ref{thm:balance}).
 
-\section{The three errors and the exponent one half}\label{sec:onehalf}
+\section{The errors and the exponent one half}\label{sec:onehalf}
 
-Dividing by $mN_Tb$ gives the error for one sample. The error terms of the construction have the following shapes.
+In the code the errors $e_1,\dots,e_7$ are explicit expressions, and after the sizes of the construction are inserted they are all bounded by one bracket (we read this in the code; Appendix~\ref{app:results}):
+\[
+e_1+\dots+e_7\ \le\ x^{(e_D+e_L+3)\eps}\,\mathcal B,\qquad\mathcal B=N_T\,a\Bigl(1+\frac{m^2}k\Bigr)+m\,(B_0+N_c),
+\]
+with $B_0=f\,m\,b\,x^\eps\le2nmb\,x^\eps$ and $N_c=|T_2|\,k\,b\,x^{2\eps}/n^2$, where $n=|H|$ and $T_2$ is the thick set of Chapter~\ref{ch:excess}. The logarithmic sizes that occur ($L=x^\eps$, $\log(a\,\mathrm{rd}_E)\le2x^\eps$, $\log k$) are absorbed into the power of $x^\eps$; on the route $e_D=2$ and $e_L=0$.
 
 \begin{corollary}[the error shapes]\label{cor:onehalf}
-For the data of the construction, after division by the total weight $mN_Tb$ of the samples, the error terms $e_i$ are of the three shapes
+After division by the total weight $N_Tmb$ of the samples, the four terms of $\mathcal B$ have the shapes
 \[
-\frac{x\ell}m,\qquad m\,x^{c\eps},\qquad\frac{x\ell m}k,
+\frac xm,\qquad\frac{xm}k,\qquad m\,x^{c\eps},\qquad\frac{k\,x^{c\eps}}{n\,N_T}.
 \]
-with $\ell$ a power of $\log x$ and $k$ the rank parameter of Proposition~\ref{prop:ranks}. With $m\asymp x^{1/2-\eps/16}$ and $k\ge xm$ all three are $O(x^{1/2+O(\eps)})$.
+For the ranks of Proposition~\ref{prop:ranks} and the sizes of Proposition~\ref{prop:scale-data} all four are $O(x^{1/2+O(\eps)})$.
 \end{corollary}
-\begin{proof}[Explanation]
-The first shape comes from errors made once, in the sizes of the lattices at the two ends of the chain; the gain from divisibility is collected $m$ times, so they are divided by $m$. The second comes from the budget of each step (ranks, weights, denominators), which accumulates over the $m$ steps to a total of order $m^2$ before normalisation; the factor $m$ in the normalisation leaves $m$. The third comes from the rank parameter $k$. At $m\approx\sqrt x$ the first two are both $x^{1/2+O(\eps)}$, and the third is smaller since $k\ge xm$.
+\begin{proof}
+Since $a\le2xb$ and $N_T\ge\frac12x^{-\eps/8}n$,
+\begin{gather*}
+\frac{N_Ta}{N_Tmb}\le\frac{2x}m,\qquad\frac{N_Tam^2}{kN_Tmb}\le\frac{2xm}k,\\
+\frac{mB_0}{N_Tmb}\le\frac{2nm\,x^\eps}{N_T}\le4m\,x^{9\eps/8},\qquad\frac{mN_c}{N_Tmb}=\frac{|T_2|\,k\,x^{2\eps}}{n^2N_T}\le\frac{k\,x^{2\eps}}{nN_T}.
+\end{gather*}
+Proposition~\ref{prop:sizes} bounds the sum.
 \end{proof}
-\ProofToWrite{The derivation of the three shapes from the error terms of the code. They are \A's reading of longer expressions \cite[(4.10), \S10]{adriazola}; Proposition~\ref{prop:sizes} gives the size conditions under which the four-term error bracket of the assembly is $x^{1/2+O(\eps)}$.}
-\meta{cor:onehalf}{core}{third}{rec}{A, Ru, J}{\lean{RankVal}; \lean{RestSize}, \lean{ErrWindows0}, \lean{CostWindows}}{\A~(4.10), \S7.4; \Ru~\S I.8; \J~\S3.5; \Z~Lemma~6.1}
+\meta{cor:onehalf}{core}{third}{rec}{A, Ru, J}{\lean{ErrX5at} (\lean{Formalism/SizeWindowBrackets/QuotientSlopeBoundsWith.lean:45-54}), \lean{errX5at_le} (\lean{ChainSlopeWindows/PChain.lean:613}), \lean{ErrText}, \lean{CErr} (\lean{ErrorFormsWeakWindowsFalse.lean:16-19}), \lean{errorBracketSizeWindows} (:133-135); \lean{BNBounds}, \lean{RestSize} (\lean{SChain.lean:33-58}); the four lemmas \lean{T1}--\lean{T4} (\lean{LipschitzWeightAndMinimum.lean:31-80})}{\A~(4.10), \S7.4; \Ru~\S I.8; \J~\S3.5; \Z~Lemma~6.1}
 
-The texts describe the error terms in slightly different ways.\footnote{\A\ reads three shapes $x\ell/m$, $mx^{c\eps}$, $x\ell m/k$ \cite[(4.10)]{adriazola}, and four in the assembly, $x/m$, $xm/k$, $mx^{c\eps}$, $kx^{c\eps}/(nN_T)$ \cite[\S7.4]{adriazola}. \Ru\ quotes four, $x/m+xm/k+m+k/n^2$ \cite[(M), (I.35)]{rubinstein}. \J\ gives $x/m+m+\sqrt x$, the last from the $k$-term since $k\le|A|^2x^{1/2-\eps}$ \cite[\S3.5]{jaswal}. All give $x^{1/2+O(\eps)}$ at $m\approx\sqrt x$ with $k\approx x^{9/2}$ and $n\approx x^2$; the differences are in how the cost of the rank parameter is written. The final exponent is $\frac12+9\eps$ according to \J\ and \K, who read $e_D=2$, $e_L=0$ in the code; \Z\ writes $(C+4)\eps$ with an unspecified constant.} They agree on the two terms that matter: $x/m$ and $m$. These balance at $m=\sqrt x$, where both are $x^{1/2}$ up to $x^{O(\eps)}$. This is the balance $\ell+2gq/M$ of Stepanov's proof (Section~\ref{sec:stepanov-balance}), with the chain length $m$ in the role of the multiplicity $M$.
-
-\begin{remark}[the exponent two thirds]\label{rem:twothirds}
-The announcement says that a first accounting stopped at the exponent $\frac23$ \cite{alpoge-remark}. Adriazola notes that if each lift cost $x^\delta$ instead of $x^{c\eps}$, the balance would give $\frac{1+\delta}2$, and $\delta=\frac13$ gives $\frac23$ \cite[\S4.1]{adriazola}. Rubinstein notes that if the second error were $m^2$ instead of $m$, the balance $x/m+m^2$ would be at $m=x^{1/3}$, giving $\frac23$ \cite[\S I.8]{rubinstein}. Neither finds this accounting in the code, and neither does Jaswal \cite[Table~3]{jaswal}. Either way the point is that the precision of the comparison of lattices along the whole chain is decisive.
-\end{remark}
+The first shape comes from errors made once, in the sizes of the lattices at the two ends of the chain: the gain from divisibility is collected $m$ times, so they are divided by $m$. The third comes from the budget of each step, which accumulates over the $m$ steps. The second is at most a constant because $xm\le k$, and the fourth is at most $x^{1/2+O(\eps)}$ because $k\le n^2x^{1/2-\eps}$. The first and third balance at $m=\sqrt x$, where both are $x^{1/2}$ up to $x^{O(\eps)}$.\footnote{The texts write the errors differently. \A\ reads three shapes with a factor $\ell$, a power of $\log x$ \cite[(4.10)]{adriazola}; in the code that factor is $L=x^\eps$ and is absorbed, and the third shape carries the factor $n/N_T\le2x^{\eps/8}$. \Ru\ quotes $x/m+xm/k+m+k/n^2$ \cite[(M), (I.35)]{rubinstein}; \J\ gives $x/m+m+\sqrt x$ \cite[\S3.5]{jaswal}. All agree on $x/m$ and $m$. The final exponent is $\frac12+(e_D+e_L+7)\eps=\frac12+9\eps$ in the code, as \J\ and \K\ read it; \Z\ writes $(C+4)\eps$ with $C$ unspecified, and with $C=e_D+e_L+3$ this is the same.} This is the balance $\ell+2gq/M$ of Stepanov's proof (Section~\ref{sec:stepanov-balance}), with the chain length $m$ in the role of the multiplicity $M$.
 
 \section{From the accounting to the window inequality}\label{sec:accounting-to-window}
 
 The accounting bounds a sampled sum of $G-G_\chi$, or, over a host field, of a combination of the $G_\xi$ over its characters, by $x^{1/2+O(\eps)}$ per unit of weight. Two further steps lead to Theorem~\ref{thm:window-target}. Character averaging over the host turns the combination into $G_{\cyc\psi}(x)$ plus auxiliary twists (Chapter~\ref{ch:excess}), and the choice of the auxiliary primes bounds the twists (Chapter~\ref{ch:primes}). The hypotheses (A1)--(A7) themselves are the subject of Parts~\ref{part:finite}--\ref{part:seesaw}, where they appear as the interface statements of Chapter~\ref{ch:interface}.
+
+\section{A heuristic from the announcement: the exponent two thirds}\label{sec:twothirds}
+
+This section is not part of the proof. The announcement says that a first accounting stalled at the exponent $\frac23$, and that tracking the divisibility along the whole chain is what gives $\frac12$ \cite{alpoge-remark}. The reconstructions explain the number in two ways:
+\begin{center}
+\small
+\begin{tabular}{@{}R{0.44\linewidth}R{0.44\linewidth}@{}}
+\toprule
+Adriazola \cite[\S4.1]{adriazola} & Rubinstein \cite[\S I.8]{rubinstein}\\
+\midrule
+If each lift cost $x^\delta$ instead of $x^{c\eps}$, the errors $x/m$ and $m\,x^\delta$ would balance at $m=x^{(1-\delta)/2}$, giving the exponent $\frac{1+\delta}2$; $\delta=\frac13$ gives $\frac23$. & If the second error were $m^2$ instead of $m$ after normalisation, the errors $x/m$ and $m^2$ would balance at $m=x^{1/3}$, giving $\frac23$, provided the other errors stay below $x^{2/3+\eps}$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Neither reconstruction finds this first accounting in the code, and neither does Jaswal \cite[Table~3]{jaswal}. What both explanations show is that the exponent is decided by how the cost of the chain grows with $m$; Chapter~\ref{ch:archimedean} shows why it grows only linearly.
 
 \Concepts{slope-record,slope-record-constants,bookkeeping-lemma,bookkeeping-sublemmas,eleven-size-hypotheses,divisibility-inequality-div,loss-bounds-h8,slope-inequality-h9,error-absorption,main-inequality-m-exposition,numerical-profile,rank-scale-relation,engine-square-root-saving}

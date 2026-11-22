@@ -19,23 +19,23 @@ Where they disagree in the written parts, a footnote says so. Appendix C compare
 
 ## Status: draft
 
-`main.pdf` has **116 pages**. It is compiled from `main.tex` with Tectonic 0.17.0. The build has no overfull or underfull boxes, no undefined references, no font warnings and no BibTeX warnings.
+`main.pdf` has **127 pages**. It is compiled from `main.tex` with Tectonic 0.17.0. The build has no overfull or underfull boxes, no undefined references, no font warnings and no BibTeX warnings.
 
 | Part | Chapters | State | Results | With proof | Sketched | Proof to be written |
 |---|---|---|---|---|---|---|
 | 0 Guide | 2 | written | 0 | 0 | 0 | 0 |
 | I Statements and the analytic frame | 5 | written | 18 | 16 | 0 | 1 |
 | II Where the idea comes from | 4 | written | 10 | 7 | 0 | 0 |
-| III The accounting of the chain | 4 | written | 7 | 5 | 0 | 1 |
+| III The accounting of the chain | 4 | written | 7 | 6 | 0 | 0 |
 | IV Finite places: the gain at inert primes | 3 | skeleton | 6 | 0 | 0 | 5 |
 | V The archimedean side | 4 | skeleton | 6 | 0 | 0 | 5 |
 | VI Galois cohomology and p-adic Hodge theory | 5 | skeleton | 19 | 1 | 1 | 10 |
 | VII Records and seesaw identities | 2 | skeleton | 5 | 0 | 0 | 4 |
-| VIII Host fields and auxiliary primes | 3 | skeleton | 8 | 1 | 3 | 3 |
-| IX Assembly | 3 | skeleton | 7 | 2 | 1 | 4 |
+| VIII Host fields and auxiliary primes | 3 | written | 21 | 15 | 4 | 1 |
+| IX Assembly | 3 | written | 8 | 7 | 0 | 1 |
 | X The formalised literature | 1 | skeleton | 0 | 0 | 0 | 0 |
 
-The written parts give explanations, precise statements, proofs where the sources and the code give them, and background chapters. Results not counted in the last three columns are classical results stated with a reference. The two results of Parts I and III marked "to be written" are the window inequality, which the later parts prove, and the derivation of the error shapes. The skeleton parts give the main statements, sketches where available, and a box saying what each chapter will explain. Each chapter ends with the concept ids of the website's registry (967 concepts), so book and site share one vocabulary.
+The written parts give explanations, precise statements, proofs where the sources and the code give them, and background chapters. Results not counted in the last three columns are classical results stated with a reference. In the written parts, the results marked "to be written" are statements proved in the later, skeleton parts (for instance the window inequality and the existence of tied data), and the spreading condition on the tops, which no written account proves yet. The skeleton parts give the main statements, sketches where available, and a box saying what each chapter will explain. Each chapter ends with the concept ids of the website's registry (967 concepts), so book and site share one vocabulary.
 
 Appendices:
 
@@ -77,4 +77,4 @@ python3 tools/build_tables.py
 
 ## Next
 
-Write Parts VIII and IX in the same way (their analytic parts have written proofs in Adriazola §§7–9 and Rubinstein Part III), then Parts IV–VII. Settle the open points of Appendix C from the code.
+Write Parts IV–VII (the geometric core: statement, mechanism, code location, status, and say where the reading stops), then Part X and the appendices. Open points from the code: where the tie hypotheses that link the theta-derivative kernels to the Weil-representation side (`UnfAll`, `BesselId`, `MIstar2`) are discharged on the final route.

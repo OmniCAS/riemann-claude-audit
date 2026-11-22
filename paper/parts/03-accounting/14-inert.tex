@@ -26,13 +26,27 @@ S(a,w):=\sum_{n\le a/w}\Lambda(n)\Bigl(\frac an-w\Bigr)=a\Bigl(\log\frac aw-1-\g
 \end{equation}
 As a check, Adriazola evaluates both sides of Proposition~\ref{prop:inert} for $d=7$ at $a=54321$, $w=3.7$, and they agree to $10^{-9}$; for $d=7$, $\frac{L'}{L}(1,\chi)\approx0.01564$ \cite[\S5.1]{adriazola}.
 
-\section{Odd and even halves of a factorial}\label{sec:credit}
+\section{The credit at an inert prime}\label{sec:credit}
 
 For an inert prime $p$ and an integer $n$, the valuation of $n!$ splits as
 \[
 v_p(n!)=O_p(n)+E_p(n),\qquad O_p(n)=\sum_{i\ \mathrm{odd}}\Bigl\lfloor\frac n{p^i}\Bigr\rfloor\approx\frac{np}{p^2-1},\qquad E_p(n)=\sum_{i\ \mathrm{even}}\Bigl\lfloor\frac n{p^i}\Bigr\rfloor\approx\frac n{p^2-1} .
 \]
-The term of an inert prime on the left of Proposition~\ref{prop:inert}, with $w$ small, is $2\log p\cdot O_p(a)$ up to the integer parts: twice the odd half. The chain produces the odd half because the formal group of the CM curve has height two at $p$: a factorial of order $\alpha$ contributes $\alpha/(p-1)$, the rescaling of the variable costs $\alpha/(p^2-1)$, which is the size of the even half, and the difference is the credit $\alpha p/(p^2-1)=\sum_{i\ \mathrm{odd}}\alpha/p^i$ (Part~\ref{part:finite}). The rate $2n/(p^2-1)$ that Adriazola observes for the Taylor coefficients of $E_4$ at $i$ is twice the even half; together the two effects are the two halves of the valuation of $(n!)^2$ \cite[\S5.1]{adriazola}.\footnote{The examples computed in the reconstructions behave differently. Rubinstein's lemniscate numbers $\mathrm{sl}^{(n)}(0)$ show the odd half $np/(p^2-1)$ \cite[\S I.3]{rubinstein}. Adriazola's Taylor coefficients of $E_4$ at the CM point $i$ show only the rate $2n/(p^2-1)$, twice the even half, which is too small for the argument \cite[\S\S4.4, 5.1]{adriazola}. Rubinstein could not reproduce the exponent stated in step~2 of the announcement on the theta series of $\Zz[i]$: the exponent of $3$ in $r_{30}$ is $14$ against $45$ predicted \cite[\S I.9]{rubinstein}. In the code the gain comes from large weights through a valuation estimate for theta kernels (Chapter~\ref{ch:gain}), not from one derivative at one CM point.}
+The term of an inert prime on the left of Proposition~\ref{prop:inert}, with $w$ small, is $2\log p\cdot O_p(a)$ up to the integer parts: twice the odd half. The code's valuation estimate for the kernels of the lifts (Proposition~\ref{prop:valest}) gives exactly this odd half, in its smooth form, as the main term at a top of weight $\alpha$:
+\[
+\text{credit}=\frac{\alpha p}{p^2-1}=\sum_{i\ \mathrm{odd}}\frac\alpha{p^i} .
+\]
+In the code it arises as the valuation $\alpha/(p-1)$ of a factorial of order $\alpha$ minus a rescaling cost $\alpha/(p^2-1)$ of the parameter of a formal group of height two \cite[\S4.5]{adriazola}; Part~\ref{part:finite} explains this.
+
+\section{Computed examples}\label{sec:computed}
+
+The following computations are examples, not proofs. They show the credit in simple cases, and one of them does not show it.
+
+\emph{An example that exhibits the credit.} Rubinstein computes the integers $A_n=\mathrm{sl}^{(n)}(0)$, the derivatives at the origin of the lemniscate sine, attached to the curve $y^2=1-x^4$ with complex multiplication by $\Zz[i]$. For every inert prime tested ($3,7,11,19,23,31$) and every $n\le201$ with $n\equiv1\pmod4$, the exponent of $p$ in $A_n$ is at least $np/(p^2-1)$ minus $1$, and in this range exceeds it by at most $1.65$; the split primes $5,13,17,29$ divide none of these $A_n$ \cite[\S I.3]{rubinstein}. For instance, at $n=101$ the exponents of $3$, $7$, $11$ are $37$, $14$, $9$, against $np/(p^2-1)=37.9$, $14.7$, $9.3$.
+
+\emph{An example that does not.} Adriazola computes the integers $C_r$ that give the Taylor coefficients of order $n=2r$ of the Eisenstein series $E_4$ at the CM point $i$, for $0\le r\le110$. For the inert primes $7,11,19,23,31$ the average of $v_p(C_r)/2r$ over $60\le r\le110$ is $0.040$, $0.015$, $0.0053$, $0.0030$, $0.0023$, close to $2/(p^2-1)$, and $v_p(C_r)\ge2E_p(n)$ in every computed case; the split primes do not divide the $C_r$ in this range. The rate $2n/(p^2-1)$ is much smaller than the credit, and a sum over primes of the size that the accounting needs is not obtained from it \cite[\S\S4.4, 5.2]{adriazola}.
+
+\emph{The announcement.} Step~2 of the announcement states a divisibility for derivatives with respect to an invariant derivation on a CM curve at inert primes. Rubinstein could not reproduce the stated exponent in the simplest case: for the theta series of $\Zz[i]$ the exponent of $3$ in $r_{30}$ is $14$, against $45$ predicted \cite[\S I.9]{rubinstein}.
 
 \section{An upper bound for a difference}\label{sec:difference}
 

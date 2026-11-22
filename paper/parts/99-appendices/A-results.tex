@@ -28,7 +28,7 @@ Prop.~\ref{prop:mellin} & proof & the Mellin identity in the development; no exp
 Lemma~\ref{lem:gamma-tails} & proof & used inside \lean{landau_window} & \Tthird\newline \Trec{A}; \A~Lemma~2.1\\
 Lemma~\ref{lem:rotation} & proof & used inside \lean{landau_window} & \Tthird\newline \Trec{A}; \A~Lemma~2.2\\
 Lemma~\ref{lem:nearest} & proof & used inside \lean{landau_window} & \Tthird\newline \Trec{A}; \A~Lemma~2.3\\
-Thm.~\ref{thm:landau-general} (new) & proof & \lean{landau_window} (\lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean:83}), \lean{lemmaL} (\lean{lemmaL.lean:13}), \lean{zeroFree_of_rpow_window} (\lean{ZeroFreeOfRpowWindow.lean:11}); \lean{PoleData}, \lean{WindowHypU} (\lean{LandauZeroFreeCriterion.lean:15, 25}) & \Tthird\newline \Trec{A, Z, Ru}; \A~Thm.~2.4; \Z~Prop.~2.1; \Ru~Part~II~\S1; \J~\S3.3, Remark~3.7 (no reference for the whole)\\
+Thm.~\ref{thm:landau-general} (new) & proof & \lean{landau_window} (\lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean:83}), \lean{lemmaL} (\lean{lemmaL.lean:13}), \lean{zeroFree_of_rpow_window} (\lean{ZeroFreeOfRpowWindow.lean:11}); \lean{PoleData}, \lean{WindowHypU} (\lean{LandauZeroFreeCriterion.lean:15, 25}); the code's route, per \J: \lean{landau_window_key}, \lean{landau_dichotomy} (real or complex nearest singularity), \lean{landau_nearest} & \Tthird\newline \Trec{A, Z, Ru}; \A~Thm.~2.4; \Z~Prop.~2.1; \Ru~Part~II~\S1; \J~\S3.3, Remark~3.7 (no reference for the whole)\\
 Thm.~\ref{thm:landau} (new) & proof & \lean{landau_window}; \lean{UpperTheory.Comparison}$_2$\lean{.formB} (\lean{PrimitiveCosets/Imports.lean:8}); \lean{charFamily_LFunction_ne_zero_of_one_le_re} & \Tthird\newline \Trec{A, Z, Ru}; \A~Cor.~2.5; \J~Thm.~3.2; \K~Part~I; \N~\S3\\
 Cor.~\ref{cor:positive} & proof & --- & \Tthird\newline \Trec{A}; \A~Cor.~2.5\\
 Prop.~\ref{prop:samples} & proof & \lean{samp}, \lean{dil} (per \A) & \Tthird\newline \Trec{A}; \A~Prop.~2.7\\
@@ -60,9 +60,9 @@ Prop.~\ref{prop:ranks} & proof & \lean{RankVal} (\lean{AbelianVarietyTheory/Defi
 Prop.~\ref{prop:inert} & proof & \lean{AskMainBalance} (the general form over a Galois group); \lean{ask_p} & \Tthird\newline \Trec{A, Ru}; \A~Result~3, Prop.~5.1; \Ru~(I.22), Part~II~\S\S2--3; \Z~\S3.1\\
 Cor.~\ref{cor:difference} & proof & --- & \Tthird\newline \Trec{A}; \A~Cor.~5.2\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:accounting}}}\\
-Thm.~\ref{thm:accounting} & proof & \lean{MeanBoundSecondForm} (ten inequalities, condensed to seven by \A); the hypotheses are \lean{Losses}, \lean{SlopesN}, \lean{SlopeIneq}, \lean{DIV}, \lean{EComp}, \lean{Count}, \lean{Slopes} & \Tthird\newline \Trec{A}; \A~Result~2, Prop.~4.1; \Ru~\S\S I.5--I.7, III.7; \Z~\S4\\
+Thm.~\ref{thm:accounting} & proof & \lean{SizeData}$_2$ (\lean{Formalism/SizeWindowBrackets/SChain.lean:17-19}), required by \lean{ChainTied}; conclusion \lean{PointwiseBoundVariant} (\lean{QuotientSlopeBoundsWith.lean:72-75}), proved as \lean{each_unit_bound_statement} (\lean{ChainSlopeWindows/LevelOfCongruence.lean:175-197}); the unused variant \lean{MeanBoundSecondForm} (\lean{Formalism/RankGapBounds/MeanBoundSecondForm.lean:187-190}) & \Tthird\newline \Trec{A}; \A~Result~2, Prop.~4.1; \Ru~\S\S I.5--I.7, III.7; \Z~\S4\\
 Cor.~\ref{cor:cancel} & proof & \lean{AskMainBalance} & \Tthird\newline \Trec{A}; \A~Prop.~4.2, (4.9)\\
-Cor.~\ref{cor:onehalf} & to write & \lean{RankVal}; \lean{RestSize}, \lean{ErrWindows0}, \lean{CostWindows} & \Tthird\newline \Trec{A, Ru, J}; \A~(4.10), \S7.4; \Ru~\S I.8; \J~\S3.5; \Z~Lemma~6.1\\
+Cor.~\ref{cor:onehalf} & proof & \lean{ErrX5at} (\lean{Formalism/SizeWindowBrackets/QuotientSlopeBoundsWith.lean:45-54}), \lean{errX5at_le} (\lean{ChainSlopeWindows/PChain.lean:613}), \lean{ErrText}, \lean{CErr} (\lean{ErrorFormsWeakWindowsFalse.lean:16-19}), \lean{errorBracketSizeWindows} (:133-135); \lean{BNBounds}, \lean{RestSize} (\lean{SChain.lean:33-58}); the four lemmas \lean{T1}--\lean{T4} (\lean{LipschitzWeightAndMinimum.lean:31-80}) & \Tthird\newline \Trec{A, Ru, J}; \A~(4.10), \S7.4; \Ru~\S I.8; \J~\S3.5; \Z~Lemma~6.1\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:bg-cm}}}\\
 Thm.~\ref{thm:main-cm} & cited & literature module (Part~\ref{part:literature}) & \Tthird\newline \Tnt; \A~\S4.5\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:gain}}}\\
@@ -115,23 +115,38 @@ Prop.~\ref{prop:cm-kernel} & to write & \lean{exists_forms_of_transSum}; \lean{D
 Prop.~\ref{prop:descent} & to write & \lean{DescIntAt} & \Tthird\newline \Trec{A}; \A~\S4.7\\
 Def.~\ref{def:record} & -- & \lean{FUN}, \lean{fun0Fit_of_leaves} & \Tthird\newline \Trec{A, above PC-6}; \A~\S4.7, \S1.3 (package~6)\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:bg-progressions}}}\\
-Thm.~\ref{thm:classical-inputs} & cited & \lean{PNTAPRelW} (C7, \lean{Formalism/GL3MeanSquares/PrimePairOfPrimeNumberTheoremInProgressions.lean:26}); the other inputs in \lean{Formalism/LandauZeroFreeBounds/} & \Tthird\newline \Trec{A}; \A~\S8.1; \Ru~\S\S III.1--III.2\\
+Thm.~\ref{thm:classical-inputs} & cited & \lean{PNTAPRelW} for (C7) (\lean{Formalism/GL3MeanSquares/PrimePairOfPrimeNumberTheoremInProgressions.lean:26}); the others in \lean{Formalism/LandauZeroFreeBounds/} & \Tthird\newline \Trec{A}; \A~\S8.1; \Ru~\S\S III.1--III.2\\
+Lemma~\ref{lem:boxpsi} & proof & --- & \Tthird\newline \Trec{A}; \A~Lemma~8.1\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:primes}}}\\
-Def.~\ref{def:goodpair} & -- & \lean{WinPair}; \lean{PNTAPRelW} (\lean{Formalism/GL3MeanSquares/PrimePairOfPrimeNumberTheoremInProgressions.lean:26}) & \Tthird\newline \Trec{A, J}; \A~Result~5, \S8; \J~\S3.4\\
-Thm.~\ref{thm:goodpairs} & to write & \lean{stage1} and its second stage (per \A); \lean{Formalism/GL3MeanSquares/} & \Tthird\newline \Trec{A, Ru}; \A~\S8; \Ru~\S\S III.1--III.2\\
-Prop.~\ref{prop:meansquare} & sketch & \lean{Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/} & \Tthird\newline \Trec{A}; \A~(1.4), Prop.~8.4, Lemma~8.5; \Ru~\S III.2\\
-Prop.~\ref{prop:tails} & sketch & \lean{Formalism/GL3MeanSquares/} & \Tthird\newline \Trec{A}; \A~Props.~8.3, 8.8\\
-Prop.~\ref{prop:zerobox} & proof & \lean{Formalism/GL3MeanSquares/} & \Tthird\newline \Trec{A}; \A~Prop.~8.9 (from (C5))\\
+Def.~\ref{def:goodpair} & -- & \lean{WinPair}, \lean{PairRow}, \lean{PairEx}, \lean{BoxH} & \Tthird\newline \Trec{A, J}; \A~Result~5, \S8; \J~\S3.8; \Ru~Thm.~III.1.1\\
+Lemma~\ref{lem:gchisplit} & proof & --- & \Tthird\newline \Trec{A}; \A~Lemma~8.2\\
+Prop.~\ref{prop:thin} & proof & \lean{psi_thin}, \lean{QH.thinH}, \lean{ThinScales} & \Tthird\newline \Trec{A}; \A~Prop.~8.3\\
+Prop.~\ref{prop:meansquare} & proof & \lean{Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/} & \Tthird\newline \Trec{A}; \A~(1.4), Prop.~8.4; \Ru~\S III.2\\
+Lemma~\ref{lem:coef} & sketch & --- & \Tthird\newline \Trec{A}; \A~Lemma~8.5 (the proof gives $72$ in place of $81$)\\
+Prop.~\ref{prop:window-dyadic} & proof & --- & \Tthird\newline \Trec{A}; \A~Prop.~8.6 (the proof gives $15264$ in place of $16000$)\\
+Prop.~\ref{prop:legendre} & proof & --- & \Tthird\newline \Trec{A}; \A~Prop.~8.7\\
+Prop.~\ref{prop:legendre2} & sketch & \lean{PNTAPRelW} & \Tthird\newline \Trec{A}; \A~Prop.~8.11\\
+Prop.~\ref{prop:tails} & proof & --- & \Tthird\newline \Trec{A}; \A~Prop.~8.8\\
+Prop.~\ref{prop:zerobox} & proof & the development proves its own density estimate & \Tthird\newline \Trec{A}; \A~Prop.~8.9\\
+Thm.~\ref{thm:stage1} & proof & \lean{stage1} & \Tthird\newline \Trec{A, Ru}; \A~Thm.~8.10; \Ru~Thm.~III.1.1\\
+Thm.~\ref{thm:stage2} & sketch & \lean{stage2} & \Tthird\newline \Trec{A}; \A~Thm.~8.12\\
+Cor.~\ref{cor:realbox} & proof & \lean{BoxH}, \lean{PairEx} & \Tthird\newline \Trec{A}; \A~Cor.~8.13\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:hosts}}}\\
-Prop.~\ref{prop:host} & to write & \lean{IsChiField} (\lean{CharacterBoxes/ExistsPageN.lean:19}); \lean{UpperTheory.T3.hostOfFieldOf} (\lean{Development/AutomorphicArithmetic/ShortNorms/hostOfFieldOf.lean:159}); \lean{HostExW} (\lean{AbelianVarietyTheory/Definitions/GlobalTwisting/ThinScalesIffHostBound.lean:120}) & \Tthird\newline \Trec{A}; \A~Prop.~9.5, \S9.3; \J~\S3.4; \K~\S\S7.1--7.5\\
-Prop.~\ref{prop:scale-data} & to write & \lean{HostEx}, \lean{hostOfFieldOf}, \lean{PairEx}, \lean{RankVal}, \lean{Shares}, \lean{BadOK}, \lean{TopsChoice}, \lean{EAtH} & \Tthird\newline \Trec{A}; \A~\S9.3; \J~\S3.4; \K~Ch.~7\\
-Thm.~\ref{thm:supply} & sketch & \lean{HostExW} (\lean{AbelianVarietyTheory/Definitions/GlobalTwisting/ThinScalesIffHostBound.lean:120}); \lean{UpperTheory.Top.supplyChi} (\lean{CharacterBoxes/SupplyChi.lean:8}) & \Tthird\newline \Trec{A}; \A~R5, \S9; \J~\S3.4; \K~Ch.~7\\
+Prop.~\ref{prop:host} & proof & \lean{IsChiField}, \lean{fieldChi} (\lean{CharacterBoxes/ExistsPageN.lean:19}); \lean{UpperTheory.T3.hostOfFieldOf} (\lean{Development/AutomorphicArithmetic/ShortNorms/hostOfFieldOf.lean:159}) & \Tthird\newline \Trec{A}; \A~Prop.~9.5; \J~\S3.4; \K~\S\S7.1--7.5; \Ru~(I.23)\\
+Prop.~\ref{prop:nodes} & proof & \lean{Nodes_at} (\lean{Formalism/SharpRestriction/GlobalSchurBounds/QuadraticLogDerivCongr.lean:211}); \lean{TieArith} & \Tthird\newline \Trec{A}; \A~Prop.~9.2\\
+Def.~\ref{def:shares} & -- & \lean{Frame.Shares}, \lean{Frame.lam} (\lean{ExplicitFormulaErrorOfHostConditions.lean:135--139}); \lean{TopsChoice}, \lean{BadOK} & \Tthird\newline \Trec{A, J}; \A~\S9.3; \J~\S3.7\\
+Prop.~\ref{prop:behrend} & proof & \lean{hostThickExists} (\lean{Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/ThickExists.lean:181}), built on Mathlib's \lean{Behrend.map} & \Tthird\newline \Trec{A, Ru}; \A~Prop.~9.3; \Ru~\S III.3; \J~Table~3, step~19\\
+Lemma~\ref{lem:three} & proof & --- & \Tthird\newline \Trec{A}; \A~Lemma~9.4\\
+Lemma~\ref{lem:disjoint} & proof & \lean{BBCount}, \lean{ChoiceCount} & \Tthird\newline \Trec{A}; \A~Lemma~9.7\\
+Prop.~\ref{prop:scale-data} & to write & \lean{HostEx}, \lean{hostOfFieldOf}, \lean{PairEx}, \lean{RankVal}, \lean{Shares}, \lean{BadOK}, \lean{TopsChoice}, \lean{EAtH} & \Tthird\newline \Trec{A}; \A~\S9.3; \J~\S3.8; \K~Ch.~7\\
+Thm.~\ref{thm:supply} & sketch & \lean{HostExW} (\lean{AbelianVarietyTheory/Definitions/GlobalTwisting/ThinScalesIffHostBound.lean:120}); \lean{UpperTheory.Top.supplyChi} (\lean{CharacterBoxes/SupplyChi.lean:8}) & \Tthird\newline \Trec{A, J}; \A~R5, \S9; \J~\S3.8; \K~Ch.~7\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:excess}}}\\
-Thm.~\ref{thm:balance} (new) & to write & \lean{ch_balance} (\lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean:200}); \lean{UpperTheory.Comparison}$_2$\lean{.core_gm} (\lean{PrimitiveCosets/CoreGm.lean:12}) & \Tthird\newline \Trec{A, J}; \A~Prop.~7.3; \J~\S3.6, Table~1 (no reference); \K~Part~III\\
-Thm.~\ref{thm:core} & to write & \lean{UpperTheory.Comparison}$_2$\lean{.level_gm_le_on_family_scales} (\lean{PrimitiveCosets/LevelGmLeOnFamilyScales.lean:28}); \lean{windowInequality_of_artinInputs} & \Tthird\newline \Trec{A, J}; \A~Thm.~7.2; \J~\S3.5; \K~\S\S10.1--10.3; \Z~\S6\\
-Prop.~\ref{prop:behrend} & to write & \lean{hostThickExists} (\lean{Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/ThickExists.lean:181}), built on Mathlib's \lean{Behrend.sphere} & \Tthird\newline \Trec{A}; \A~Prop.~9.3, Lemma~9.6; \J~Table~3, step~19; \Ru~\S III.3\\
-Prop.~\ref{prop:sizes} & sketch & \lean{RestSize}, \lean{ErrWindows0}, \lean{BNBounds}, \lean{GrowthInequalitySizes} (per \A) & \Tthird\newline \Trec{A}; \A~Prop.~7.4, R3; \K~\S10.8\\
-Thm.~\ref{thm:window-ineq} & proof & \lean{UpperTheory.Comparison}$_2$\lean{.level_gm_le_on_family_scales}; \lean{ChainTied} (\lean{Formalism/SharpRestriction/GlobalSchurBounds/TieGlobal.lean:97}) & \Tthird\newline \Trec{A, J, K}; \A~\S7.4, R6; \J~\S3.5; \K~Part~IV\\
+Prop.~\ref{prop:link} & proof & \lean{GrowthInequalityForm} & \Tthird\newline \Trec{A}; \A~Prop.~7.1\\
+Thm.~\ref{thm:balance} (new) & proof & \lean{AskMainBalance}; \lean{ch_balance} (\lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean:200}) & \Tthird\newline \Trec{A, J}; \A~Prop.~7.3; \J~\S3.6, Table~1 (no reference); \K~Part~III\\
+Thm.~\ref{thm:core} & proof & \lean{ch_core} (\lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean:343}); \lean{CharsA}, \lean{keptA} & \Tthird\newline \Trec{A, J}; \A~Thm.~7.2; \J~\S3.5; \K~\S\S10.1--10.3; \Z~\S6\\
+Lemma~\ref{lem:shares} & proof & \lean{TopsSum.lean:77} (\lean{Development/AutomorphicArithmetic/PrimitiveCosets/}) & \Tthird\newline \Trec{A, J}; \A~Lemma~9.6; \J~\S3.7\\
+Prop.~\ref{prop:sizes} & proof & \lean{RestSize}, \lean{SizesA}, \lean{CostWindows}, \lean{ErrWindows0}, \lean{BNBounds}, \lean{GrowthInequalitySizes} & \Tthird\newline \Trec{A}; \A~Prop.~7.4, R3; \K~\S10.8\\
+Thm.~\ref{thm:window-ineq} & proof & \lean{core_gm} (\lean{PrimitiveCosets/CoreGm.lean:12}); \lean{ch_top} (\lean{LandauTheorems/ChTop.lean:37}); \lean{sigA_le}; \lean{UpperTheory.Top.TopG} (\lean{CharacterBoxes/ZeroFreeAllOfTopG.lean:12}) & \Tthird\newline \Trec{A, J, K}; \A~\S7.4, R6; \J~\S3.5; \K~Part~IV\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:interface}}}\\
 Def.~\ref{def:R} & -- & \lean{LinkMu}, \lean{WordFacts}, \lean{LinkDIV}, \lean{RestSize}, \lean{ErrWindows0}, \lean{BNBounds}, \lean{GrowthInequalitySizes}, \lean{VWin}, \lean{LinkN}, \lean{HostExW}, \lean{ChebyshevInequalityOnWindows}, \lean{ThinScales}, \lean{ValuesAtX} & \Tthird\newline \Trec{A}; \A~\S6; \J~\S\S3--4; \K~Part~IV\\
 Def.~\ref{def:tc} & -- & \lean{ChainTied} (\lean{Formalism/SharpRestriction/GlobalSchurBounds/TieGlobal.lean:97}); \lean{TieArith}; \lean{FamP} (\lean{Formalism/SharpRestriction/ParConsts.lean:31}) & \Tthird\newline \Trec{A}; \A~\S6, \S9.1, R3; \J~\S3.5\\

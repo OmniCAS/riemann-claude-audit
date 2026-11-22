@@ -1,45 +1,110 @@
 \chapter{Host fields and the data at every scale of a window}\label{ch:hosts}
 
-\emph{The idea.} The quadratic field of Chapter~\ref{ch:inert} detects only $G-G_\chi$. To reach the powers of an arbitrary primitive $\psi$, the construction works over an abelian CM ``host'' field $E$ whose Galois group contains them, ramified only at $2$, at the conductor of $\psi$ and at the auxiliary primes $q,d$. Its degree $4n$ grows with the scale, $n\approx x^{2+8\eps}$, because the averaging of Chapter~\ref{ch:excess} needs a large group of translations. At every scale $x$ of a window the host comes with the other data of the construction: the ranks, a set of tops with prescribed shares, a thick set from Behrend's construction, two primes for the level and three auxiliary primes from Linnik's theorem.
+The quadratic field of Chapter~\ref{ch:inert} detects only $G-G_\chi$. To reach the powers of an arbitrary primitive $\psi$, the construction works over an abelian CM ``host'' field $E$ whose Galois group contains them, ramified only at $2$, at the conductor of $\psi$ and at the auxiliary primes $q,d$. Its degree $4n$ grows with the scale, $n\approx x^{2+8\eps}$, because the averaging of Chapter~\ref{ch:excess} needs a large group of translations. At every scale $x$ of a window, the host comes with the other data of the construction: the ranks, a set of tops with prescribed shares, a thick set from Behrend's construction, two primes for the levels and three auxiliary primes from Linnik's theorem. This chapter constructs them, following \cite[\S9]{adriazola}; the code's statement is \lean{HostExW}, derived in \lean{supplyChi} from the window bound of Chapter~\ref{ch:sha} as its single hypothesis. The theta lifts do not enter it.
 
-\section{The host field}\label{sec:host}
+\section{The field}\label{sec:host}
 
-\begin{proposition}[the host field; \cite{adriazola}, Prop.~9.5]\Core\label{prop:host}
-Let $\psi$ be primitive of conductor $M$ and order $o$. Let $q\equiv3\pmod8$ and $d\equiv7\pmod{16}$ be primes with $q\mid d+1$ and with $p\mid d+1$ for every odd prime $p\le Y^{\eps/5}$. Let $e$ satisfy $x^{2+8\eps}\le2^e\le2x^{2+8\eps}$. Then there is an abelian CM field $E\subset\Q(\zeta_N)$, $N=\mathrm{lcm}(2^{e+2},M)\,qd$, of degree $4n$ with $x^{2+8\eps}\le n\le2x^{2+8\eps}$ and Galois group $\{\pm1\}^2\times A$, such that:
-\begin{enumerate}[nosep,label=(\alph*)]
-\item $E$ is unramified outside $2$, $M$, $q$, $d$, and every prime dividing $2M$ splits in $\Q(\sqrt{-d})$;
-\item the characters of $\Gal(E/\Q)$ trivial on the $2$-power cyclotomic part are exactly the $4o$ characters $\xi\,(\cdot/q)^i(\cdot/d)^j$ with $\xi\in\langle\psi\rangle$ and $i,j\in\{0,1\}$.
-\end{enumerate}
-Frobenius and inertia in $E$ are read off from $(\Zz/N)^\times$ by explicit class field theory over $\Q$.
-\end{proposition}
-\ProofToWrite{The construction of $E$ as the field cut out of $\Q(\zeta_N)$ by $a\equiv\pm1\pmod{2^{e+2}}$, $\psi(a)=1$, $(a/q)=(a/d)=1$, the computation of its Galois group and of inertia, and the role of each congruence condition (\A~Prop.~9.5, \S9.3).}
-\meta{prop:host}{core}{third}{rec}{A}{\lean{IsChiField} (\lean{CharacterBoxes/ExistsPageN.lean:19}); \lean{UpperTheory.T3.hostOfFieldOf} (\lean{Development/AutomorphicArithmetic/ShortNorms/hostOfFieldOf.lean:159}); \lean{HostExW} (\lean{AbelianVarietyTheory/Definitions/GlobalTwisting/ThinScalesIffHostBound.lean:120})}{\A~Prop.~9.5, \S9.3; \J~\S3.4; \K~\S\S7.1--7.5}
-
-
-\section{The data at a scale}\label{sec:scale-data}
-
-\begin{proposition}[the data at a scale; \cite{adriazola}, \S9.3]\Core\label{prop:scale-data}
-Let $0<\eps<\frac1{52}$, $x$ large, $L=x^\eps$, $b=e^L$, $a=xb$, $X'=\exp(x^{\eps/3})$ and $\delta_1=x^{-\eps/8}$. Given a good pair $(q,d)$ at a scale $Y$ with $x^{1/J}\le Y\le x$, there are:
-\begin{enumerate}[nosep,label=(\arabic*)]
-\item the host field $E$ of Proposition~\ref{prop:host}, of degree $4n$ with $x^{2+8\eps}\le n\le2x^{2+8\eps}$ and Galois group $(\Zz/2)^2\times H$, inside the cyclotomic field of conductor $Q_Sqd$ with $2^{e+2}\mid Q_S\le n^2$;
-\item ranks $n,m,k,t$ as in Proposition~\ref{prop:ranks};
-\item a set $T\subseteq H$ of tops with $\frac12\delta_1n\le|T|\le2\delta_1n$ and the expected shares of Proposition~\ref{prop:behrend}(a), spread along the Frobenius orbits;
-\item a thick set $T_2$ (Proposition~\ref{prop:behrend}(b));
-\item two primes $g_0\ne g_1$ with $(kb)^8\le g_i\le2(kb)^8$, split in $\Q(\sqrt{-d})$ by generators $\equiv1$ modulo $Q_Sqd$, with disjoint exceptional sets;
-\item three primes $\equiv1\pmod{Q_Sqd}$ of size at most $(Q_Sqd)^{C}$, by Linnik's theorem.
+\begin{proposition}[the host field]\label{prop:host}
+Let $\psi$ be a Dirichlet character of conductor $M$ and order $o$, $e\ge0$, and $q\ne d$ primes with $q\equiv d\equiv3\pmod4$, not dividing $M$. Put $N_1=\mathrm{lcm}(2^{e+2},M)$, $N=N_1qd$, let $U_1\subset(\Zz/N_1)^\times$ be the classes $a\equiv\pm1\pmod{2^{e+2}}$ with $\psi(a)=1$, and $U\subset(\Zz/N)^\times$ the classes reducing into $U_1$ that are squares modulo $q$ and modulo $d$. Let $E\subset\Q(\zeta_N)$ be the fixed field of $\{\zeta_N\mapsto\zeta_N^a:a\in U\}$ and $H=(\Zz/N_1)^\times/U_1$. Then:
+\begin{enumerate}[nosep,label=(\roman*)]
+\item $E$ is Galois over $\Q$ with group $(\Zz/2)^2\times H$;
+\item $E$ is a CM field containing $\sqrt{-q}$ and $\sqrt{-d}$;
+\item reduction modulo $2^{e+2}$ maps $H$ onto the cyclic group $(\Zz/2^{e+2})^\times/\{\pm1\}$ of order $2^e$, with kernel of order $c\mid o$, so $[E:\Q]=4n$ with $n=c\,2^e$;
+\item the image $A_0$ of $\ker\psi$ in $H$ is cyclic of index $o$, the map of (iii) is injective on it, and the characters of $H$ trivial on $A_0$ are the powers of $\psi$.
 \end{enumerate}
 \end{proposition}
-\ProofToWrite{Items (1), (2), (4), (5), (6) from the classical inputs (\A~\S9, Lemmas~9.4, 9.7, Prop.~9.5). Item~(3), the spreading of $T$ along Frobenius orbits (\lean{BadOK}, \lean{TopsChoice}), is read in the code by \A\ and not yet proved there.}
-\meta{prop:scale-data}{core}{third}{rec}{A}{\lean{HostEx}, \lean{hostOfFieldOf}, \lean{PairEx}, \lean{RankVal}, \lean{Shares}, \lean{BadOK}, \lean{TopsChoice}, \lean{EAtH}}{\A~\S9.3; \J~\S3.4; \K~Ch.~7}
+\begin{proof}
+(i) $N_1,q,d$ are pairwise coprime, so $U$ is the product of $U_1$ and the squares modulo $q$ and $d$, and $\Gal(E/\Q)=(\Zz/N)^\times/U$ is $H$ times two groups of order two. (ii) The fixed field of the squares in $\Q(\zeta_q)$ is $\Q(\sqrt{-q})$ since $q\equiv3\pmod4$, and likewise for $d$. Complex conjugation, $a=-1$, maps $\sqrt{-q}$ to $-\sqrt{-q}$; since $E$ is abelian it commutes with every embedding, so its fixed field is totally real. (iii) $(\Zz/2^{e+2})^\times=\{\pm1\}\times\langle5\rangle$; reduction maps $U_1$ into $\{\pm1\}$. The kernel is $V/U_1$ with $V$ the classes $\equiv\pm1\pmod{2^{e+2}}$, and $\psi$ embeds it into the $o$-th roots of unity. (iv) $\ker\psi\supset U_1$ has index $o$; an element of $\ker\psi$ that is $\pm1$ modulo $2^{e+2}$ lies in $U_1$, so (iii) is injective on $A_0$, which is cyclic; and $H/A_0$ is cyclic of order $o$, with the powers of $\psi$ as characters.
+\end{proof}
+\meta{prop:host}{core}{third}{rec}{A}{\lean{IsChiField}, \lean{fieldChi} (\lean{CharacterBoxes/ExistsPageN.lean:19}); \lean{UpperTheory.T3.hostOfFieldOf} (\lean{Development/AutomorphicArithmetic/ShortNorms/hostOfFieldOf.lean:159})}{\A~Prop.~9.5; \J~\S3.4; \K~\S\S7.1--7.5; \Ru~(I.23)}
+
+In the code $Q_S\mid N_1$ and $Q_S\le4Mn$. The code's theorem \lean{fieldChi} assumes that $-d$ is a square modulo every odd prime up to a bound, which holds for the $d$ of Chapter~\ref{ch:primes} because every such prime divides $d+1$. Adriazola compared the code's subgroup $A_0$ with the image of $\ker\psi$ through order and index only \cite[\S9.4]{adriazola}.
+
+\emph{Places and codes.} The code writes $\Gal(E/\Q)$ as $\{\pm1\}^2\times H$ with elements $(s_1,s_2,h)$, $s_1$ the sign on $\sqrt{-q}$, and identifies $(s_1,s_2,h)$ with $(e_1,e_2,h)\in\mathcal G=(\Zz/2)^2\times H$ by $(-1)^{e_1}=s_2$, $(-1)^{e_2}=s_1$. The CM type is the set of elements with $s_2=1$, whose codes form $\Phi=\{e_1=0\}$, of size $f=2n$. The places attached to the tops are $(1,1,t)$, with codes $(0,0,t)$; the thick places are $(-1,1,s\,a_0+u_0)$ with $a_0$ a generator of $A_0$ and $s\in T_2$ \cite[\S9.2]{adriazola}.
+
+\section{The scale, the ranks and the nodes}\label{sec:scale}
+
+A scale is $x>1$ with $0<\eps<\frac1{52}$ and $J\ge1$, and the code attaches to it
+\[
+L=x^\eps,\qquad b=e^L,\qquad a=xb,\qquad X'=\exp(x^{\eps/3}),\qquad b'=a/X',\qquad\delta_1=x^{-\eps/8}.
+\]
+The ranks are those of Proposition~\ref{prop:ranks}; part of their definition is $r+t=8fr+4+T_On_W$ with $r=k+m-1$, $T_O=\lceil x^{377}\rceil$ and an explicit $n_W$, which makes $t$ odd and at least $7r+4$ \cite[Prop.~9.1]{adriazola}.
+
+\begin{proposition}[the nodes]\label{prop:nodes}
+Let $c_h\ge0$, $x$ large, $n\le2x^{9/4}$, $m\le2\sqrt x$, $W\le32n^2$, $f=2n$, $h_0=2\lceil x^{c_h}\rceil$, and nodes $w_j=b_1+(j+\frac12)h_0$, $0\le j<m$.
+\begin{enumerate}[nosep,label=(\roman*)]
+\item (thick places) If $\lceil b\rceil\le b_1<\lceil b\rceil+W$, then $b\le w_j\le b+\eta'$ with $\eta'=W+mh_0$, $\eta'\le b$ and $6f(x+1)\eta'\le b/x$.
+\item (thin places) If $b_1=\lceil b'/(xn)\rceil$, or $b'\le b_1-\lfloor b'/x\rfloor\le\frac54b'$, then $0<w_j\le2b'$.
+\item (tops) If $a\le a_t\le a+a/(kx^{13})$, then $|a_t/b-x|\le1$.
+\item $b'X'=xb$, and $\theta=\exp(-x^{\eps/8})$ satisfies $2f(x+1)\theta\le1/x$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$n,m,h_0,W$ are bounded by powers of $x$, while $b,b'$ and $1/\theta$ grow faster than any power of $x$; each claim is then a direct estimate. For instance in (i), $w_j\le\lceil b\rceil+W-1+(m-\frac12)h_0\le b+W+mh_0$, and $12n(x+1)x\,\eta'$ is a power of $x$, hence at most $b$.
+\end{proof}
+\meta{prop:nodes}{core}{third}{rec}{A}{\lean{Nodes_at} (\lean{Formalism/SharpRestriction/GlobalSchurBounds/QuadraticLogDerivCongr.lean:211}); \lean{TieArith}}{\A~Prop.~9.2}
+
+$W$ is the number of roots of unity in $E$; $W\le32n^2$ because $\varphi(W)\le4n$ and $\varphi(W)\ge\sqrt{W/2}$. The code's statement \lean{TieArith} sets the node $w_{u_0,j}(g)$ equal to the node of the place with code $g$, which identifies the places with the elements of $\mathcal G$.
+
+\section{The tops and the thick set}\label{sec:tops}
+
+\begin{definition}[shares]\label{def:shares}
+A set $T\subseteq H$ with $\frac12\delta_1n\le|T|\le2\delta_1n$ has the \emph{expected shares} if for every $\gamma\in H$
+\[
+\bigl|\#\{t\in T:t-\gamma\in A_0\}-\lambda_\gamma|T|\bigr|\le x^{-1+\eps}|T|,\qquad\lambda_\gamma=\frac4{3o+1}\ (\gamma\in A_0),\quad\lambda_\gamma=\frac3{3o+1}\ (\gamma\notin A_0).
+\]
+\end{definition}
+\meta{def:shares}{core}{third}{rec}{A, J}{\lean{Frame.Shares}, \lean{Frame.lam} (\lean{ExplicitFormulaErrorOfHostConditions.lean:135--139}); \lean{TopsChoice}, \lean{BadOK}}{\A~\S9.3; \J~\S3.7}
+
+The code requires a further combinatorial condition, \lean{BadOK}: for the primes $p<X'$ of a certain class whose Frobenius in $H$ has order at least $x^{\eps/4}$, the set $T$ must be spread along each Frobenius orbit as a random set of density $\delta_1$ would be (no window of a certain length contains too many elements, and certain tiles have a prescribed pattern). Adriazola states it in full and does not prove it; in the code it is part of the host construction, \lean{TopsChoice} \cite[\S9.3]{adriazola}.
+
+\begin{proposition}[a set without relations of small height]\label{prop:behrend}
+For integers $n_0\ge1$ and $L\ge2$ there is a set $T_2$ of non-negative integers with $4Ls<n_0$ for $s\in T_2$, with no relation $j(s_2-s_1)=i(s_3-s_1)$ for distinct $s_1,s_2,s_3\in T_2$ and $i\ne j$, $0<|i|,|j|\le L$, and with
+\[
+|T_2|\ge\frac{n_0}L\exp\bigl(-36\sqrt{\log n_0\log L}\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Put $N=n_0/(4L)$, $\lambda=\log(8L)$. If $\log N\le8\lambda$ (or $n_0<L$), $T_2=\{0\}$ works. Otherwise let $D=\lfloor\sqrt{2\log N/\lambda}\rfloor\ge4$, $B=\lfloor N^{1/D}\rfloor$ and $g=\lfloor B/(2L)\rfloor$, so $B^D\le N$ and $g\ge N^{1/D}/(8L)$. For digit vectors $v$ with $0\le v_\nu<g$ put $s(v)=\sum_\nu v_\nu B^\nu$, injective with $4Ls(v)<n_0$. Some sphere $\sum_\nu v_\nu^2=\varrho$ contains at least $g^{D-2}/D$ vectors; let $T_2$ be their images. A relation $j(s_2-s_1)=i(s_3-s_1)$ gives digits $c_\nu=j(v^{(2)}_\nu-v^{(1)}_\nu)-i(v^{(3)}_\nu-v^{(1)}_\nu)$ with $|c_\nu|<B$ and $\sum_\nu c_\nu B^\nu=0$, hence all $c_\nu=0$; so the three vectors are collinear, and a line meets a sphere in at most two points. The size bound follows from the choice of $D$.
+\end{proof}
+\meta{prop:behrend}{core}{third}{rec}{A, Ru}{\lean{hostThickExists} (\lean{Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/ThickExists.lean:181}), built on Mathlib's \lean{Behrend.map}}{\A~Prop.~9.3; \Ru~\S III.3; \J~Table~3, step~19}
+
+This is Behrend's construction \cite{behrend1946} with digits below $B/(2L)$ instead of $B/2$. In the code $n_0=n/o$ and $L=L_w$ is of order $\log x$, so $|T_2|\ge x^{-\eps}n$ for large $x$. The code uses Mathlib's construction; the development's own files on Behrend sets are not on the route \cite[\S III.3]{rubinstein}. The announcement had expected Behrend sets to be unnecessary \cite[\S I.9]{rubinstein}.
+
+\section{Auxiliary primes for the levels}\label{sec:level-primes}
+
+\begin{lemma}[three primes from Linnik's theorem]\label{lem:three}
+If for every $M\ge2$ there is a prime $p\equiv1\pmod M$ with $p\le M^A$, then for every $M\ge2$ there are three distinct primes $p_i\equiv1\pmod M$ with $p_i\le M^{A(1+A)^2}$.
+\end{lemma}
+\begin{proof}
+Take $p_1\equiv1\pmod M$, then $p_2\equiv1\pmod{Mp_1}$, then $p_3\equiv1\pmod{Mp_1p_2}$, each at most the $A$-th power of its modulus.
+\end{proof}
+\meta{lem:three}{std}{third}{rec}{A}{---}{\A~Lemma~9.4}
+
+\begin{lemma}[disjoint exceptional sets]\label{lem:disjoint}
+For $g\ge2$ and $N\ge1$ let $B_N(g)$ consist of $g$ and of the primes $l$ for which $l^{4v}>g^c$ for some $1\le c\le N$, where $l^v\,\|\,g^c-1$. If $\mathcal P$ is a set of primes in $[Y,2Y]$ with $|\mathcal P|>(3N+1)(1+2N^2(Y^{3/4}+1))$, then for every $g_1\in\mathcal P$ there is $g_0\in\mathcal P$, $g_0\ne g_1$, with $B_N(g_0)\cap B_N(g_1)=\emptyset$.
+\end{lemma}
+\begin{proof}
+At most three primes belong to each $c$, since four would give a divisor of $g^c-1$ larger than $g^c$; so $|B_N(g)|\le3N+1$. A fixed prime $l$ lies in $B_N(g)$ for at most $1+2N^2(Y^{3/4}+1)$ integers $g\in[Y,2Y]$, because $g^c\equiv1$ modulo $l^w>Y^{c/4}$ has at most $2c$ solutions. Counting gives the claim.
+\end{proof}
+\meta{lem:disjoint}{core}{third}{rec}{A}{\lean{BBCount}, \lean{ChoiceCount}}{\A~Lemma~9.7}
+
+The two primes $g_0,g_1$ of the levels lie in $[(kb)^8,2(kb)^8]$ and have the form $\pi\overline\pi$ with $\pi\equiv1$ modulo $Q_Sqd$ in $\Q(\sqrt{-d})$. At least $Y^{9/10}$ such primes exist in $[Y,2Y]$ by a prime number theorem for a ray class of an imaginary quadratic field, uniform in the conductor in the range of Landau and Page (the code's \lean{ShortNorm}, \lean{NormPrimes}), and Lemma~\ref{lem:disjoint} chooses two of them with disjoint exceptional sets \cite[\S9.4]{adriazola}.
 
 \section{The supply of hosts on windows}\label{sec:supply}
 
-\begin{theorem}[supply of hosts; R5]\Core\label{thm:supply}
-For every $0<\eps<\frac1{52}$ there is a set of scales containing windows $[Y,Y^{3/2}]$ with $Y$ arbitrarily large, such that at every scale $x$ in it the data of Proposition~\ref{prop:scale-data} exist and satisfy the window bound of Theorem~\ref{thm:sha}.
+\begin{proposition}[the data at a scale]\label{prop:scale-data}
+At a scale $x$ with a good pair $(q,d)$ at a scale $Y$, $x^{1/J}\le Y\le x$, there are: the field $E$ of Proposition~\ref{prop:host} with $x^{2+8\eps}\le n\le2x^{2+8\eps}$, $Q_S\le n^2$ and $\log(Q_Sqd)\le2Y^{\eps/5}\log^2Y$; the ranks of Proposition~\ref{prop:ranks}; a set of tops with the expected shares; a thick set $T_2$ with $|T_2|\ge x^{-\eps}n$; two primes $g_0,g_1$ as above; three primes $\equiv1\pmod{Q_Sqd}$ of size at most $(Q_Sqd)^{C}$, two of them $\equiv1\pmod{15}$; and the bounds of Chapter~\ref{ch:primes} for the characters of $E$ that are not powers of $\psi$, in the form $|G_\chi(x)|\le x^{1/2+\eps}$, $|\frac{L'}{L}(1,\chi)|\le4\log x$ (the code's \lean{EAtH}).
+\end{proposition}
+\ProofToWrite{Items: field, ranks, thick set, primes $g_0,g_1$ and the three primes are proved above or in \cite[\S9]{adriazola}. The tops with the condition \lean{BadOK} (\lean{TopsChoice}) are read in the code and not yet proved in writing.}
+\meta{prop:scale-data}{core}{third}{rec}{A}{\lean{HostEx}, \lean{hostOfFieldOf}, \lean{PairEx}, \lean{RankVal}, \lean{Shares}, \lean{BadOK}, \lean{TopsChoice}, \lean{EAtH}}{\A~\S9.3; \J~\S3.8; \K~Ch.~7}
+
+\begin{theorem}[supply of hosts; R5]\label{thm:supply}
+For every $0<\eps<\frac1{52}$ there is a set of scales containing windows $[Y,Y^{3/2}]$ with $Y$ arbitrarily large, at every point of which the data of Proposition~\ref{prop:scale-data} exist and the window bound of Theorem~\ref{thm:sha} holds for the host field.
 \end{theorem}
 \begin{proof}[Sketch]
-Theorem~\ref{thm:sha} gives, for each large $X$ and each good pair at the scale $X^{1/J}$, a window $[Y,Y^2]$ on which the bound holds for the host field at every scale. A good pair exists by Theorem~\ref{thm:goodpairs}. After a constant rescaling of the scale, the windows $[Y,Y^2]$ contain windows of the form $[Z,Z^{3/2}]$ on which all the other data of Proposition~\ref{prop:scale-data} also exist. The theta lifts do not enter this statement; the window bound is its only input from the geometric core.
+Theorem~\ref{thm:sha} gives, for each large $X$ and each good pair at the scale $X^{1/J}$, a window $[Y,Y^2]$ on which the bound holds for the host at every scale. Good pairs exist by Corollary~\ref{cor:realbox}. After a constant rescaling of the scale, the windows $[Y,Y^2]$ contain windows $[Z,Z^{3/2}]$ on which the other data of Proposition~\ref{prop:scale-data} also exist. The window bound enters twice: as a bound in the data and as the source of the windows.
 \end{proof}
-\meta{thm:supply}{core}{third}{rec}{A}{\lean{HostExW} (\lean{AbelianVarietyTheory/Definitions/GlobalTwisting/ThinScalesIffHostBound.lean:120}); \lean{UpperTheory.Top.supplyChi} (\lean{CharacterBoxes/SupplyChi.lean:8})}{\A~R5, \S9; \J~\S3.4; \K~Ch.~7}
+\meta{thm:supply}{core}{third}{rec}{A, J}{\lean{HostExW} (\lean{AbelianVarietyTheory/Definitions/GlobalTwisting/ThinScalesIffHostBound.lean:120}); \lean{UpperTheory.Top.supplyChi} (\lean{CharacterBoxes/SupplyChi.lean:8})}{\A~R5, \S9; \J~\S3.8; \K~Ch.~7}
 
-\Expansion{frame,partner-bijection,host,arithmetic-datum,host-facts,host-field-construction,good-host-conditions,supply-of-hosts,supply-theorem,window-exponent-three-halves,sha-budget,non-vacuity-families,uniformity-in-transports,sha-budget-generosity,primorial-crt,behrend-construction}{\emph{class field theory}: abelian fields as subfields of cyclotomic fields, Frobenius and inertia read from $(\Zz/N)^\times$, CM fields, splitting in imaginary quadratic fields (\cid{pg-cft}, \cid{pg-number-fields}); \emph{analytic number theory}: Linnik's theorem, primes represented by norms from an imaginary quadratic field (\cid{pa-zeros}); \emph{additive combinatorics}: Behrend's construction of sets without relations (\cid{pa-tools}).}
+\Concepts{frame,partner-bijection,host,arithmetic-datum,host-facts,host-field-construction,good-host-conditions,supply-of-hosts,supply-theorem,window-exponent-three-halves,sha-budget,non-vacuity-families,uniformity-in-transports,expected-shares,index-equidistribution,primorial-crt,behrend-construction}

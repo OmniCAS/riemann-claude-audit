@@ -1,24 +1,45 @@
 \chapter{Background: primes in progressions and zeros of $L$-functions}\label{ch:bg-progressions}
 
-Part~\ref{part:hosts} uses classical analytic number theory in arithmetic progressions, with uniformity in the modulus. This chapter lists the inputs, numbered as in Adriazola's reconstruction \cite[\S8.1]{adriazola}; standard references are \cite{davenport,montgomery1971,gallagher1970}.
+Part~\ref{part:hosts} chooses two auxiliary primes $q$ and $d$ so that a family of twisted characters has square-root bounds at the scale $x$, and it needs analytic number theory in arithmetic progressions with uniformity in the modulus. This chapter lists the inputs, numbered as in Adriazola's reconstruction \cite[\S8.1]{adriazola}, whose proofs in Chapter~\ref{ch:primes} we follow. Standard references are \cite{davenport,montgomery1971,gallagher1970}. Throughout, a zero of $L(s,\chi)$ means a zero in $0<\Re s<1$, $N(\sigma,T,\chi)$ is the number of zeros with $\Re\rho\ge\sigma$ and $|\Im\rho|\le T$, $\psi(u,\chi)=\sum_{n\le u}\Lambda(n)\chi(n)$, and $\mathrm{li}(X)=\int_2^Xdt/\log t$. All constants are absolute.
 
 \begin{theorem}[classical inputs]\Std\label{thm:classical-inputs}
-There are absolute constants $c_0,c_1,c_2,\dots>0$ such that:
+\leavevmode
 \begin{enumerate}[nosep,label=(C\arabic*)]
-\item (Chebyshev) $\psi(u)\le c_0u$ and $\pi(u)\log u\le c_0u$;
-\item (prime number theorem for characters) for a character $\chi$ modulo $N$, $\psi(u,\chi)$ is $\delta_\chi u$ minus the contribution $u^\beta/\beta$ of an exceptional real zero $\beta>1-c_1/\log N$, up to $C_1u(\log N)^4\exp(-c_1\log u/\sqrt{\log u+\log N})$;
-\item (Page) among the primitive real characters of conductor at most $R$, at most one has a real zero $\beta>1-c_2/\log R$;
-\item (zeros) the zeros are symmetric under $\rho\mapsto1-\overline\rho$, and at most $C_2\log(N(|t|+2))$ lie in $|\Im\rho-t|\le1$;
-\item (zero density) $\sum_{N\le Q}\sum_\chi N(\sigma,T,\chi)\le C_3(Q^2T)^{5(1-\sigma)/2}\log^{14}(QT)$ for $\frac45\le\sigma\le1$ \cite[Thm.~12.2]{montgomery1971};
-\item there are at least $U/(5\log U)$ primes $q\equiv3\pmod8$ in $(\sqrt U,U]$;
-\item (primes in progressions of large modulus) for $M$ divisible by $8$ and $C_0\log M\log(\log M+2)\le\log X$, the prime number theorem in progressions modulo $M$ holds with relative error, with the exceptional zero in the main term;
-\item (Siegel, effective weak form) a real zero satisfies $\beta\le1-c_7/(M^{1/2}\log^2M)$.
+\item (Chebyshev) There is $c_0\ge1$ with $\psi(u)\le c_0u$ and $\pi(u)\log u\le c_0u$ for every $u\ge1$.
+\item (Prime number theorem for characters) There are $0<c_1\le\frac12$ and $C_1\ge1$ such that for every primitive $\chi$ modulo $N\ge3$ and $u\ge2$,
+\[
+\Bigl|\psi(u,\chi)+\frac{u^\beta}\beta\Bigr|\le C_1u(\log N)^4\exp\Bigl(-\frac{c_1\log u}{\sqrt{\log u}+\log N}\Bigr),
+\]
+where the term with $\beta$ is present only when $\chi$ is real and $L(s,\chi)$ has a real zero $\beta>1-c_1/\log N$. Moreover $|\psi(u)-u|\le C_1u\,e^{-c_1\sqrt{\log u}}$, and $\sum_n\Lambda(n)\chi(n)/n$ converges to $-\frac{L'}{L}(1,\chi)$.
+\item (Page) There is $c_2>0$ such that for every $R\ge3$ at most one primitive real character of conductor at most $R$ has a real zero $\beta>1-c_2/\log R$.
+\item (Zeros and the explicit formula) For primitive $\chi$ modulo $N\ge3$, $\rho\mapsto1-\overline\rho$ permutes the zeros, at most $C_2\log(N(|t|+2))$ zeros have $|\Im\rho-t|\le1$, and for $2\le T\le u$
+\[
+\Bigl|\psi(u,\chi)+\frac{u^{\beta_1}}{\beta_1}+\sum_{|\Im\rho|<T}\frac{u^\rho}\rho\Bigr|\le C_2\Bigl(\frac{u\log^2(Nu)}T+u^{1/4}\log u\Bigr),
+\]
+with the term $\beta_1$ as in (C2), omitted from the sum together with $1-\beta_1$.
+\item (Zero density; Montgomery) For $Q,T\ge2$ and $\frac45\le\sigma\le1$, $\sum_{N\le Q}\sum_\chi N(\sigma,T,\chi)\le C_3(Q^2T)^{5(1-\sigma)/2}\log^{14}(QT)$, the inner sum over the primitive characters modulo $N$ \cite[Thm.~12.2]{montgomery1971}.
+\item There is $U_0$ such that for $U\ge U_0$ at least $U/(5\log U)$ primes $q\equiv3\pmod8$ lie in $(\sqrt U,U]$.
+\item (Primes in progressions of large modulus) There are $c_6>0$, $A_0$, $C_0$ such that for every $M$ divisible by $8$ the following holds, with $(\chi_1,\beta_1)$ a suitably chosen real non-principal character modulo $M$ with a real zero $1-1/(8\log M)<\beta_1<1$, if one exists. For $X\ge2$ with $C_0\log M\log(\log M+2)\le\log X$ and $b$ prime to $M$,
+\[
+\bigl|\pi(X;M,b)-\mathfrak m(X;M,b)\bigr|\le A_0\bigl(e^{-c_6\log X/\log M}+e^{-\sqrt{c_6\log X}}\bigr)\,\mathfrak m(X;M,b),
+\]
+with $\mathfrak m=(\mathrm{li}(X)-\chi_1(b)\,\mathrm{li}(X^{\beta_1}))/\varphi(M)$, or $\mathrm{li}(X)/\varphi(M)$ if no such pair exists.
+\item (Siegel, weak effective form) There is $0<c_7\le1$ such that every real zero of $L(s,\chi)$, for a real non-principal $\chi$ modulo $M\ge3$, satisfies $\beta\le1-c_7/(M^{1/2}\log^2M)$.
 \end{enumerate}
 \end{theorem}
-\meta{thm:classical-inputs}{std}{third}{rec}{A}{\lean{PNTAPRelW} (C7, \lean{Formalism/GL3MeanSquares/PrimePairOfPrimeNumberTheoremInProgressions.lean:26}); the other inputs in \lean{Formalism/LandauZeroFreeBounds/}}{\A~\S8.1; \Ru~\S\S III.1--III.2}
+\meta{thm:classical-inputs}{std}{third}{rec}{A}{\lean{PNTAPRelW} for (C7) (\lean{Formalism/GL3MeanSquares/PrimePairOfPrimeNumberTheoremInProgressions.lean:26}); the others in \lean{Formalism/LandauZeroFreeBounds/}}{\A~\S8.1; \Ru~\S\S III.1--III.2}
 
-\begin{remark}\label{rem:c7}
-(C7) is quoted from the code. \A\ did not find it in this form in the literature and derives it informally from Gallagher's prime number theorem \cite[Thm.~7]{gallagher1970} by partial summation; it is the weakest of the cited inputs. For (C5) the text of \A\ cites Montgomery, while the status files of the same reconstruction attribute the zero-density input to Jutila. Any density estimate with an exponent of this shape suffices; we have not settled which one the code proves (Appendix~\ref{app:comparison}).
-\end{remark}
+(C1)--(C6) and (C8) are classical \cite{davenport,montgomery1971}. (C7) is the statement \lean{PNTAPRelW} of the code. Its error is relative to a main term containing the exceptional zero, the form that the theorems of Linnik and Gallagher take once the repulsion of the other zeros by an exceptional zero is used.\footnote{\A\ did not find (C7) in this exact form in the literature and derives it, without a line-by-line comparison, from Gallagher's prime number theorem \cite[Thm.~7]{gallagher1970} by partial summation \cite[\S8.1]{adriazola}; it is the weakest of the cited inputs. For (C5), \A's text cites Montgomery, while its status files attribute the zero-density input of the code to Jutila; any estimate of this shape suffices, and we have not read which one the code proves.}
 
-\Expansion{zero-free-region-dirichlet,exceptional-zero-landau-page,siegel-theorem,deuring-heilbronn,zero-density-estimates,log-free-zero-density,linnik-theorem,gallagher-pnt-progressions,pnt-arithmetic-progressions,siegel-walfisz,large-sieve,quadratic-twist-families,character-sum-bounds,dev-zero-free-region,dev-siegel-weak,dev-pnt-relative-error,counting-primes-progression,zero-density-box}{\emph{analytic number theory}: zero-free regions, exceptional zeros, Page's and Siegel's theorems, the Deuring--Heilbronn phenomenon, zero-density estimates, Linnik's theorem, Gallagher's prime number theorem in progressions, the large sieve and quadratic twist families (\cid{pa-zeros}, \cid{pa-tools}, \cid{pa-primes}).}
+\begin{lemma}[$\psi$ under a zero-free box]\label{lem:boxpsi}
+Let $\chi$ be primitive modulo $N\ge3$ and $Q\ge2$, and suppose $L(s,\chi)\ne0$ for $\Re s>1-\frac1{400}$, $|\Im s|\le Q$. Then for $u\ge2$ and $2\le T\le\min(u,Q)$,
+\[
+|\psi(u,\chi)|\le C_4\Bigl(u^{1-1/400}\log^2(NT)+\frac{u\log^2(Nu)}T\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+A zero with $|\gamma|<T$ has $\beta\le1-\frac1{400}$ by hypothesis and $\beta\ge\frac1{400}$ by the symmetry $\rho\mapsto1-\overline\rho$, so $|u^\rho/\rho|\le u^{1-1/400}/\max(\frac1{400},|\gamma|)$. By the zero count of (C4), $\sum_{|\gamma|<T}1/\max(\frac1{400},|\gamma|)\le400C_2\log(3N)+\sum_{1\le k\le T}2C_2\log(N(k+3))/k\le C\log^2(NT)$. An exceptional $\beta_1$, if present, lies in $[\frac12,1-\frac1{400}]$, so $u^{\beta_1}/\beta_1\le2u^{1-1/400}$; and $u^{1/4}\log u\le Cu^{1-1/400}$. The explicit formula of (C4) gives the claim.
+\end{proof}
+\meta{lem:boxpsi}{std}{third}{rec}{A}{---}{\A~Lemma~8.1}
+
+\Concepts{zero-free-region-dirichlet,exceptional-zero-landau-page,siegel-theorem,deuring-heilbronn,zero-density-estimates,log-free-zero-density,gallagher-pnt-progressions,pnt-arithmetic-progressions,linnik-theorem,large-sieve,quadratic-twist-families,character-sum-bounds,dev-zero-free-region,dev-siegel-weak,dev-pnt-relative-error,counting-primes-progression,zero-density-box}

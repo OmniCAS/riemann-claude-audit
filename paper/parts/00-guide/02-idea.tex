@@ -34,11 +34,11 @@ The argument constructs such an object. It is not an integer but a family of lin
 
 \section{Smooth exponents from complex multiplication}\label{sec:idea-inert}
 
-Derivatives of functions attached to an elliptic curve with complex multiplication are divisible by primes to smooth exponents. Rubinstein's example is the lemniscate sine $\mathrm{sl}$, the inverse of $t\mapsto\int_0^t du/\sqrt{1-u^4}$. The integers $A_n=\mathrm{sl}^{(n)}(0)$ begin $1,-12,3024,-4390848,\dots$ The curve $y^2=1-x^4$ has complex multiplication by $\Zz[i]$. For each inert prime $p\equiv3\pmod4$ that was tested, the exponent of $p$ in $A_n$ is close to
+Derivatives of functions attached to an elliptic curve with complex multiplication are divisible by primes to smooth exponents. A computed example of Rubinstein's is the lemniscate sine $\mathrm{sl}$, the inverse of $t\mapsto\int_0^t du/\sqrt{1-u^4}$. The integers $A_n=\mathrm{sl}^{(n)}(0)$ begin $1,-12,3024,-4390848,\dots$ The curve $y^2=1-x^4$ has complex multiplication by $\Zz[i]$. For each inert prime $p\equiv3\pmod4$ that was tested, the exponent of $p$ in $A_n$ is close to
 \[
 \frac{np}{p^2-1}=n\Bigl(\frac1p+\frac1{p^3}+\frac1{p^5}+\cdots\Bigr),
 \]
-while split primes need not divide $A_n$ at all \cite[\S I.3]{rubinstein}. The reason is the formal group. At an inert prime the formal group of a CM curve has height two, and its logarithm behaves like $X+X^{p^2}/p+X^{p^4}/p^2+\cdots$. The inverse series loses about $a/(p^2-1)$ in valuation, an $a$-th derivative multiplies by $a!$, which has valuation about $a/(p-1)$, and the difference is $a\bigl(\frac1{p-1}-\frac1{p^2-1}\bigr)=\frac{ap}{p^2-1}$. Only odd powers of $p$ appear, and that is the signature of an inert prime.\footnote{The examples computed in the reconstructions do not all show this rate; see the footnote in Section~\ref{sec:credit}.}
+while split primes need not divide $A_n$ at all \cite[\S I.3]{rubinstein}. The reason is the formal group. At an inert prime the formal group of a CM curve has height two, and its logarithm behaves like $X+X^{p^2}/p+X^{p^4}/p^2+\cdots$. The inverse series loses about $a/(p^2-1)$ in valuation, an $a$-th derivative multiplies by $a!$, which has valuation about $a/(p-1)$, and the difference is $a\bigl(\frac1{p-1}-\frac1{p^2-1}\bigr)=\frac{ap}{p^2-1}$. Only odd powers of $p$ appear, and that is the signature of an inert prime.\footnote{These are computations, not proofs; another computed example, Taylor coefficients of $E_4$ at the CM point $i$, does not show this rate (Section~\ref{sec:computed}).}
 
 Now subtract a large weight $w$. Each term $a/p^i$ becomes $(a/p^i-w)_+=w\,(y/p^i-1)_+$ with $y=a/w$, which is exactly the ramp of $G$, magnified by $w$. Summing over the inert primes of $\Q(\sqrt{-d})$ with the weights $2\log p$ gives an exact identity (Proposition~\ref{prop:inert}):
 \[
@@ -53,11 +53,11 @@ Two defects remain. Rounding an exponent by $1$ at every prime costs $\sum_{p\le
 \[
 e\log p\le\log\|T\|+\mu_{\max}(M)-\mu(L),
 \]
-where $\mu$ is the slope, minus the logarithm of the covolume per unit of rank. The objects of the argument are theta lifts between \emph{definite} unitary groups. For these groups an automorphic form is a function on a finite set of lattice classes, so a lift is a matrix whose entries are derivatives, at the origin, of theta series attached to pairs of lattices. Theta series are sums over lattices, so their coefficients are integers with arithmetic meaning, and they are Gaussian, so their norms are computed by Gaussian integrals: $\|z^a\|^2=a!$. The size is then known through its linear term. The constant in that term is a period of the CM curve,
+where $\mu$ is the slope, minus the logarithm of the covolume per unit of rank. The objects of the argument are lifts between \emph{definite} unitary groups. For these groups an automorphic form is a function on a finite set of lattice classes, so a lift is a matrix, and in the code its entries are derivatives, at the origin, of theta functions attached to pairs of lattices (Section~\ref{sec:definite}). Theta series are sums over lattices, so their coefficients are integers with arithmetic meaning, and they are Gaussian, so their norms are computed by Gaussian integrals: $\|z^a\|^2=a!$. The size is then known through its linear term. The constant in that term is a period of the CM curve,
 \[
-\log\Omega=\gamma+\log\frac{2\pi}{\sqrt d}-\frac{L'}{L}(1,\chi),
+\log\Omega=\gamma+\log\frac{2\pi}{\sqrt d}-\frac{L'}{L}(1,\chi)
 \]
-by Kronecker's limit formula and the formula of Chowla and Selberg. The same $\frac{L'}{L}(1,\chi)$ appears in the identity for the inert primes, and the two cancel \cite[\S I.7]{rubinstein}. That the divisibility side and the size side produce the same linear term is the reason the method can work at all.
+by Kronecker's limit formula and the formula of Chowla and Selberg (the accounting uses a version normalised by the host field, Section~\ref{sec:readings}). The same $\frac{L'}{L}(1,\chi)$ appears in the identity for the inert primes, and the two cancel \cite[\S I.7]{rubinstein}. That the divisibility side and the size side produce the same linear term is the reason the method can work at all.
 
 \section{Multiplicity: a chain of theta lifts}\label{sec:idea-stepanov}
 
@@ -66,7 +66,7 @@ Stepanov proved the Riemann hypothesis for curves over $\F_q$ with an auxiliary 
 \item $x/m$, from the sizes of the lattices at the two ends of the chain, which are paid once while the gain is collected $m$ times;
 \item $m$, from the budget of each step, which accumulates over the $m$ steps.
 \end{itemize}
-They balance at $m\approx\sqrt x$, where both are $\sqrt x$, and this is where the exponent $\frac12$ comes from (Chapter~\ref{ch:accounting}). The announcement says that Claude proposed the chain length $\sqrt x$, and that a first accounting stopped at the exponent $\frac23$.\footnote{None of the reconstructions finds that first accounting in the code. Adriazola obtains $\frac23$ by supposing that each lift costs $x^{1/3}$ \cite[\S4.1]{adriazola}; Rubinstein, by supposing that the second error is $m^2$ instead of $m$, which balances at $m=x^{1/3}$ \cite[\S I.8]{rubinstein}; Jaswal did not find it \cite[Table~3]{jaswal}.}
+They balance at $m\approx\sqrt x$, where both are $\sqrt x$, and this is where the exponent $\frac12$ comes from (Chapter~\ref{ch:accounting}). The announcement says that Claude proposed the chain length $\sqrt x$, and that a first accounting stopped at the exponent $\frac23$.\footnote{This is the announcement's heuristic, not part of the proof; the reconstructions explain it in two ways and none finds that first accounting in the code (Section~\ref{sec:twothirds}).}
 
 \section{From one quadratic field to all characters}\label{sec:idea-hosts}
 

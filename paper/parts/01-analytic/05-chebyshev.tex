@@ -52,7 +52,7 @@ Shifting the line of integration in the inverse Mellin transform of $F$ to the l
 \[
 G(x)=\log2\pi+\sum_\rho\frac{x^\rho}{\rho(1-\rho)}-\sum_{k\ge1}\frac{x^{-2k}}{2k(2k+1)},
 \]
-summed over the non-trivial zeros with multiplicity. Unlike the explicit formula for $\psi$, this series converges absolutely, because of the factor $\rho(1-\rho)$; that is the benefit of smoothing.\footnote{\A\ and \N\ give the remainder $-\sum_kx^{-2k}/(2k(2k+1))=O(x^{-2})$ for $G$; \J\ writes $O(\log y)$, which is the remainder for $G_\chi$, where the Gamma factor of a character contributes differently. Both are correct for their functions. The argument of this book uses only the Mellin identity, never the explicit formula.} If every $\rho$ has real part $\frac12$, then $|\rho(1-\rho)|=|\rho|^2$, and the classical value $\sum_\rho1/(\rho(1-\rho))=2+\gamma-\log4\pi\approx0.0462$ gives
+summed over the non-trivial zeros with multiplicity. Unlike the explicit formula for $\psi$, this series converges absolutely, because of the factor $\rho(1-\rho)$; that is the benefit of smoothing. (The remainder is $O(x^{-2})$ for $G$, as \A\ and \N\ write, and $O(\log x)$ for $G_\chi$, as \J\ writes; both are right for their own function, and the argument never uses the explicit formula.) If every $\rho$ has real part $\frac12$, then $|\rho(1-\rho)|=|\rho|^2$, and the classical value $\sum_\rho1/(\rho(1-\rho))=2+\gamma-\log4\pi\approx0.0462$ gives
 \[
 |G(x)-\log2\pi|\le(2+\gamma-\log4\pi)\sqrt x+O(x^{-2}).
 \]
