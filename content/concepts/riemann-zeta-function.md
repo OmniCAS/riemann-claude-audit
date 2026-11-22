@@ -64,7 +64,7 @@ Dirichlet 级数把整数的乘法结构变成函数：算术基本定理就是 
 
 - **最终陈述 (S1)。** 开发的第一个最终定理 `riemannHypothesis` 的类型是 Mathlib 的 `RiemannHypothesis`，其中的 ζ 就是 Mathlib 的 `riemannZeta`（[[mathlib-riemann-hypothesis]]、[[final-statement-rh]]）。名字没有被重定义或遮蔽 {{status:code-review}}；这条定理在 Lean 内核下成立只有第三方报告 {{status:third-party}}。
 - **末端推导。** 模 1 的唯一特征的 L 函数就是 ζ（Mathlib 的 `LFunction_modOne_eq`）。于是深部陈述（[[deep-statement-every-character]]）取 \(N=1\) 给出“ζ 在 \(\operatorname{Re}s>\tfrac12\)、\(s\neq1\) 上不为零”，再用函数方程把 \(\operatorname{Re}s<\tfrac12\) 的零点 \(\rho\) 反射为 \(1-\rho\)，得到 RH（[[rh-from-right-half-plane]]）。反射时要排除余弦因子的零点，它们恰好落在平凡零点与 \(s=0\) 上，而 \(\zeta(0)=-\tfrac12\neq0\)。这一推导本站用 comparator 核验过（`RHAudit.rh_of_right` 与 `RHAudit.endgame_riemannHypothesis`）{{status:certified}}；它以深部陈述为假设，不检查深部陈述本身。
-- **解析归约。** ζ 进入第二部的平滑 Chebyshev 函数 \(G(x)=\sum_{n\le x}\Lambda(n)(x/n-1)-x\log x+(1+\gamma)x\)（[[smoothed-chebyshev-functions]]）。它的 Mellin 变换是 \(-\zeta'(s)/\zeta(s)\cdot\tfrac{1}{s(s-1)}\) 减去 \(s=1\) 处的主部，所以在 \(s=1\) 处解析，极点恰好在 ζ 的零点。减去的 \(x\log x-(1+\gamma)x\) 用到的正是上面的 Laurent 展开 {{status:paper}}。在归档里它是 `Formalism.Gz`（以及 `Deduction.G`）{{status:code-review}}；在层级函数 \(G_\Lambda\) 中它是权重为 1 的那一项（[[weighted-g-lambda]]）。
+- **解析归约。** ζ 进入第一部的平滑 Chebyshev 函数 \(G(x)=\sum_{n\le x}\Lambda(n)(x/n-1)-x\log x+(1+\gamma)x\)（[[smoothed-chebyshev-functions]]）。它的 Mellin 变换是 \(-\zeta'(s)/\zeta(s)\cdot\tfrac{1}{s(s-1)}\) 减去 \(s=1\) 处的主部，所以在 \(s=1\) 处解析，极点恰好在 ζ 的零点。减去的 \(x\log x-(1+\gamma)x\) 用到的正是上面的 Laurent 展开 {{status:paper}}。在归档里它是 `Formalism.Gz`（以及 `Deduction.G`）{{status:code-review}}；在层级函数 \(G_\Lambda\) 中它是权重为 1 的那一项（[[weighted-g-lambda]]）。
 
 ## 常见误区
 

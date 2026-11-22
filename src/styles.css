@@ -3252,3 +3252,39 @@ a.wiki.stub { border-bottom-style: dotted; }
 .reader-index > summary { cursor: pointer; font-weight: 600; }
 .reader-index .section-index { max-height: 46vh; overflow: auto; padding-right: 4px; }
 .on-page-sections { margin: 4px 0 8px 1em; padding: 0; font-size: 13px; }
+
+/* ---------------------------------------------------------------- parts, background chapters, the manuscript, the reading path */
+.book-part-title > a { color: inherit; }
+.book-part-title > a.current { color: var(--text); }
+.book-chapter.background > a .book-num,
+.book-chapter.background > details > summary .book-num { font-style: italic; }
+.book-chapter.background > a,
+.book-chapter.background > details > summary > a { color: var(--muted); }
+.part-split { font-variant-numeric: tabular-nums; }
+.spine-line { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.spine-line .spine-label { display: inline-block; margin-right: 4px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 11.5px; }
+.spine-line code { font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+.background-note { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.guide-chapter-intro { margin-bottom: 8px; padding-left: 12px; border-left: 3px solid var(--line); }
+.part-stats { margin: 4px 0 12px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.part-chapters { margin-top: 26px; }
+.part-chapters h2 { font-size: 17px; margin: 0 0 8px; }
+.part-chapters ol { margin: 0; padding: 0; list-style: none; }
+.part-chapters li { padding: 10px 0; border-top: 1px solid var(--line); }
+.part-chapters li.background .part-chapter-head > a { color: var(--muted); }
+.part-chapter-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-weight: 600; }
+.part-chapter-intro { margin-top: 4px; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+.path-page h1 { margin-bottom: 4px; }
+.path-group { margin-top: 26px; padding-left: 12px; border-left: 3px solid var(--c, var(--line)); }
+.path-group h2 { margin: 0 0 6px; font-size: 16px; }
+.path-steps { margin: 0; padding-left: 26px; }
+.path-steps li { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.path-steps li:last-child { border-bottom: 0; }
+.path-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-weight: 600; }
+.path-steps li.stub .path-head > a { color: var(--muted); }
+.path-why { margin-top: 2px; font-size: 14px; line-height: 1.55; }
+.path-where { margin-top: 2px; color: var(--muted); font-size: 12px; }
+@media (max-width: 640px) {
+  .path-steps { padding-left: 20px; }
+  .spine-line code { display: block; }
+}

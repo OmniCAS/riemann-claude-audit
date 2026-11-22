@@ -243,7 +243,8 @@
    "section 4.1": [
     "slope-record",
     "eleven-size-hypotheses",
-    "bookkeeping-lemma"
+    "bookkeeping-lemma",
+    "seven-inequalities"
    ],
    "section 4.2": [],
    "section 4.3": [],
@@ -254,7 +255,10 @@
     "divisibility-link-condition",
     "loss-condition-from-lg",
     "load-bearing-b-divisibility",
-    "link-condition-lg"
+    "link-condition-lg",
+    "theta-kernel-integrality-inert",
+    "valuation-estimate-inert",
+    "hecke-nondegeneracy"
    ],
    "section 4.6": [
     "frame-theorem",
@@ -268,7 +272,12 @@
     "gsp4-automorphy-sp4",
     "r-equals-t-rt3",
     "load-bearing-d-sha-plus",
-    "covolume-bound-shimura"
+    "covolume-bound-shimura",
+    "period-map-height",
+    "cm-mean-period",
+    "cusp-form-covolume-bound",
+    "near-orthogonality-theorem-s",
+    "loss-at-twisted-places"
    ],
    "section 4.7": [
     "families-with-tied-chains",
@@ -279,16 +288,22 @@
     "package-pc7-small-leaves",
     "theta-in-construction",
     "seesaw-statement-question",
-    "package-pc6-record-construction"
+    "package-pc6-record-construction",
+    "seesaw-along-chain",
+    "cm-point-theta-kernels",
+    "descent-integral-forms"
    ],
    "chapter 5": [
     "balance-identity",
     "load-bearing-c-identification"
    ],
    "section 5.1": [
-    "local-excess-ask"
+    "local-excess-ask",
+    "inert-prime-identity"
    ],
-   "section 5.2": [],
+   "section 5.2": [
+    "inert-prime-credit"
+   ],
    "chapter 6": [
     "window-inequality",
     "divisibility-inequality-div",
@@ -305,7 +320,8 @@
    "section 7.2": [],
    "section 7.3": [],
    "section 7.4": [
-    "window-inequality-at-point"
+    "window-inequality-at-point",
+    "three-error-shapes"
    ],
    "chapter 8": [
     "window-pair",
@@ -340,7 +356,8 @@
    "section 9.2": [],
    "section 9.3": [
     "frame",
-    "host"
+    "host",
+    "host-field-existence"
    ],
    "section 9.4": [
     "host-field-construction",
@@ -350,6 +367,21 @@
    "chapter 11": [
     "internal-packages-overview",
     "status-by-step"
+   ],
+   "proposition 5.1": [
+    "inert-prime-identity"
+   ],
+   "corollary 5.2": [
+    "inert-difference-bound"
+   ],
+   "proposition 4.1": [
+    "seven-inequalities"
+   ],
+   "proposition 4.2": [
+    "main-term-cancellation"
+   ],
+   "proposition 9.5": [
+    "host-field-existence"
    ]
   },
   "lean": {

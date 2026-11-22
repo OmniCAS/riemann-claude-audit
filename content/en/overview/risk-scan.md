@@ -27,7 +27,7 @@ The `#print axioms` output in the MIT record agrees: the five final theorems dep
 
 ## Trivial propositions
 
-The source has 12 definitions of the form "`Prop := True`" or beginning with `True ∧`, placeholders of the kind also pointed out in the community discussion and by a reader's guide ([Part VII, the formalised literature](#/book/part-literature)); they do not affect correctness in the sense of the kernel, only the meaning of intermediate names {{status:code-review}}.
+The source has 12 definitions of the form "`Prop := True`" or beginning with `True ∧`, placeholders of the kind also pointed out in the community discussion and by a reader's guide ([Part X, the formalised literature](#/book/part-literature)); they do not affect correctness in the sense of the kernel, only the meaning of intermediate names {{status:code-review}}.
 
 ## Sources
 

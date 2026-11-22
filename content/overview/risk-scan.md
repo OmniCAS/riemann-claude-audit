@@ -27,7 +27,7 @@ MIT 记录的 `#print axioms` 输出与此一致：五个最终定理只依赖 `
 
 ## 平凡命题
 
-源码中有 12 处“`Prop := True`”或以 `True ∧` 开头的定义，社区讨论与一份读者导读也指出了这类占位（[第七部 形式化的文献](#/book/part-literature)）；它们不影响内核意义下的正确性，只影响中间名字的含义 {{status:code-review}}。
+源码中有 12 处“`Prop := True`”或以 `True ∧` 开头的定义，社区讨论与一份读者导读也指出了这类占位（[第十部 形式化的文献](#/book/part-literature)）；它们不影响内核意义下的正确性，只影响中间名字的含义 {{status:code-review}}。
 
 ## 出处
 

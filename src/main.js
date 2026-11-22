@@ -29,9 +29,11 @@ import {
 } from "./data.js";
 import { escapeHTML, renderMarkdown, renderMathText, setStatusRenderer } from "./markdown.js";
 import {
-  bookFrame, chapterSectionsHTML, chapters as bookChapters, crumbsHTML, introPage, pageHeading, pageLink, pageOfChapter,
-  pageOfConcept, pageOfGuide, pageOfPart, pagerHTML, parts as bookParts, partCounts, setStatusLabels, statusDot,
+  bookAlias, bookFrame, chapterSectionsHTML, chapters as bookChapters, crumbsHTML, introPage, manuscriptChapter, manuscriptLabel,
+  pageHeading, pageLink, pageOfChapter, pageOfConcept, pageOfGuide, pageOfPart, pagerHTML, parts as bookParts, partCounts,
+  setStatusLabels, statusDot,
 } from "./book.js";
+import readingPathSource from "../content/reading-path.yaml?raw";
 import introSource from "../content/book/intro.md?raw";
 import introEnglish from "../content/en/book/intro.md?raw";
 import homeSource from "../content/home.yaml?raw";
@@ -45,6 +47,8 @@ import { lang, tr, setLang, applyLang } from "./i18n.js";
 import { CLAIM_KINDS, RESULT_STATUSES, STATUS_DESCRIPTION, STATUS_ORDER } from "./status-info.js";
 
 const home = yaml.load(homeSource) ?? {};
+// The beginner's reading path (#/path, content/reading-path.yaml).
+const readingPath = yaml.load(readingPathSource) ?? { steps: [] };
 const text = value => (value && typeof value === "object" ? (lang === "en" ? value.en ?? value.zh : value.zh) : String(value ?? ""));
 
 const overviewModules = import.meta.glob("../content/overview/*.md", { eager: true, query: "?raw", import: "default" });
@@ -81,6 +85,7 @@ function siteNav() {
   return [
     { id: "home", href: "#/", label: tr("总览", "Home"), route: "home" },
     { id: "book", href: "#/book", label: tr("正文", "Text"), route: "book" },
+    { id: "path", href: "#/path", label: tr("阅读路径", "Reading path"), route: "path" },
     { id: "concepts", label: tr("概念", "Concepts"), items: [
       { route: "list", href: "#/list", label: tr("概念检索", "Browse concepts"), hint: tr("按层级、类型、状态筛选全部概念，含尚未写成的", "All concepts, filtered by layer, kind and status, the unwritten ones included") },
       { route: "results", href: "#/results", label: tr("结论总表", "Results"), hint: tr("定理、陈述与结果，按核验状态分组", "Theorems, statements and results, grouped by how far they are checked") },
@@ -216,7 +221,7 @@ function navigate(hash, replace = false) {
 
 function layerBadge(layerId) {
   const layer = layerById.get(layerId);
-  return `<span class="badge layer" style="--c:${layerColor(layerId)}">${layerLabel(layerId)} · ${escapeHTML(layer?.title ?? layerId)}</span>`;
+  return `<span class="badge layer" style="--c:${layerColor(layerId)}">${escapeHTML(layer?.title ?? layerId)}</span>`;
 }
 function kindBadge(kind) {
   return `<span class="badge kind">${escapeHTML(kinds[kind] ?? kind)}</span>`;
@@ -231,7 +236,7 @@ function stubBadge(concept) {
 function layerPartBadges(concept) {
   const part = pageOfConcept(concept.id)?.chapter.part;
   const layer = layerById.get(concept.layer);
-  if (part && layer?.title === part.title) return `<a class="badge layer" style="--c:${layerColor(concept.layer)}" href="#/book/${part.id}" title="${escapeHTML(tr("层级与所属的部", "Layer and part"))}">${layerLabel(concept.layer)} · ${escapeHTML(part.title)}</a>`;
+  if (part && (layer?.title === part.title || concept.layer === part.id)) return `<a class="badge layer" style="--c:${layerColor(concept.layer)}" href="#/book/${part.id}" title="${escapeHTML(tr("层级与所属的部", "Layer and part"))}">${escapeHTML(part.title)}</a>`;
   return layerBadge(concept.layer) + (part ? `<a class="badge part-badge" href="#/book/${part.id}">${escapeHTML(part.title)}</a>` : "");
 }
 function conceptLink(concept) {
@@ -465,11 +470,11 @@ function viewHome() {
     </a>`;
   const entries = `
     <section class="doc-entries six">
-      ${entry("#/book", tr("导言", "Introduction"), tr("结论、三种状态与全书结构", "Conclusions, the three states, the structure of the book"), tr("一页读完：开发声称什么，各部分核验到哪里，五步归约怎样排成十五部。", "In one page: what the development claims, how far each part is checked, and how the five-step reduction is laid out in fifteen parts."))}
+      ${entry("#/path", tr("从这里读起", "Start here"), tr("初读者的阅读路径", "The beginner's reading path"), tr(`读懂主线所需的最少概念：${readingPath.steps.length} 步，从陈述到组装，每一步写明为什么此时读它。`, `The smallest set of concepts needed to follow the main line: ${readingPath.steps.length} steps from the statement to the assembly, each saying why to read it now.`))}
+      ${entry("#/book", tr("导言", "Introduction"), tr("结论、三种状态与全书结构", "Conclusions, the three states, the structure of the book"), tr(`一页读完：开发声称什么，各部分核验到哪里，五步归约怎样排成${bookParts.length}部。`, `In one page: what the development claims, how far each part is checked, and how the five-step reduction is laid out in ${bookParts.length} parts.`))}
       ${entry("#/final-statements", tr("第一部", "Part I"), tr("五个最终定理", "The five final statements"), tr("`Main.lean` 的五行逐条读成数学：只用 Mathlib 的定义，范围是 RH 与 Dirichlet GRH。", "The five lines of `Main.lean` read as mathematics: only Mathlib's definitions, the scope is RH and Dirichlet GRH."))}
       ${entry("#/endgame", tr("第一部", "Part I"), tr("末端推导", "The endgame"), tr("从半平面非零推出最终陈述的完整短证明；它的 Lean 版本经本站 comparator 认证。", "The complete short proof of the final statements from half-plane non-vanishing; its Lean version is certified by our comparator check."))}
       ${entry("#/timeline", tr("核验", "Verification"), tr("时间线与核验现状", "Timeline and state of the checks"), tr("公告、社区仓库、社区博客、MIT 核验记录与本站的核验，按时间排列，三种状态分开。", "The announcement, the community repository, the community blog, the MIT verification record and our checks, in order of time, the three states kept apart."))}
-      ${entry("#/verification-status", tr("核验", "Verification"), tr("核验状态与措辞", "Verification status and wording"), tr("同一件事，社区博客、MIT 记录与新闻怎么说；争议与疑点；本站的三种状态。", "How the community blog, the MIT record and the news word the same fact; the disputes; our three states."))}
       ${loadFormalization ? entry("#/lean", tr("形式化", "Lean"), tr("五个最终陈述与末端推导", "The final statements and the endgame"), tr(`本站认证 ${certifiedTotal} 条陈述，第三方核验 ${thirdPartyTotal} 条；Lean 声明、依赖图与源码。`, `${certifiedTotal} statements certified by us, ${thirdPartyTotal} checked by third parties; Lean declarations, dependency graph and sources.`)) : ""}
     </section>`;
 
@@ -494,8 +499,8 @@ function viewHome() {
       </li>`;
   }).join("");
 
-  const partCards = bookParts.filter(part => !part.appendix).map(part => {
-    const { written, total } = partCounts(part);
+  const partCards = bookParts.map(part => {
+    const { written, total, background, development } = partCounts(part);
     const page = pageOfPart(part.id);
     const list = bookChapters.filter(chapter => chapter.part === part).flatMap(chapter => chapter.sections.map(id => byId.get(id)).filter(Boolean));
     const dots = STATUS_ORDER.map(status => [status, list.filter(concept => statusOf(concept) === status).length]).filter(([, n]) => n)
@@ -504,7 +509,7 @@ function viewHome() {
       <a class="part-card" href="${page?.href ?? "#/book"}" style="--c:${partColor(part.id)}" data-part="${part.id}">
         <strong>${escapeHTML(part.title)}</strong>
         <p>${inlineMath(text(home.parts?.[part.id]))}</p>
-        <span class="part-meta"><span class="part-count">${tr(`${written} / ${total} 个概念已写`, `${written} of ${total} concepts written`)}</span>${dots}</span>
+        <span class="part-meta"><span class="part-count">${tr(`${written} / ${total} 个概念已写`, `${written} of ${total} concepts written`)}</span><span class="part-split">${tr(`背景 ${background} · 主线 ${development}`, `background ${background} · development ${development}`)}</span>${dots}</span>
       </a>`;
   }).join("");
 
@@ -543,7 +548,7 @@ function viewHome() {
           <button data-scroll="top">${tr("问题与核验状态", "The problem and its status")}</button>
           <button data-scroll="mainline">${tr("论证主线", "The main line")}</button>
           <button data-scroll="flow">${tr("模块脉络", "The parts")}</button>
-          ${bookParts.filter(part => !part.appendix).map(part => `<button data-scroll="m-${part.id}" style="--c:${partColor(part.id)}"><i></i>${escapeHTML(part.title)} <small>${partCounts(part).total}</small></button>`).join("")}
+          ${bookParts.map(part => `<button data-scroll="m-${part.id}" style="--c:${partColor(part.id)}"><i></i>${escapeHTML(part.title)} <small>${partCounts(part).total}</small></button>`).join("")}
         </nav>
         <div class="legend-box"><a class="legend-title" href="#/statuses">${tr("状态标签", "Status labels")}</a>${legend}</div>
       </aside>
@@ -554,7 +559,8 @@ function viewHome() {
             <h1>${escapeHTML(siteName())}</h1>
             <div class="hero-math">${claim}</div>
             <div class="actions">
-              <a class="button primary" href="#/book">${tr("读导言", "Read the introduction")}</a>
+              <a class="button primary" href="#/path">${tr("从这里读起：阅读路径", "Start here: the reading path")}</a>
+              <a class="button" href="#/book">${tr("读导言", "Read the introduction")}</a>
               ${mainline ? `<a class="button" href="#/paper/${mainline.id}">${tr("读主线论文", "Read the main-line paper")}</a>` : ""}
               <a class="button" href="#/timeline">${tr("时间线与核验现状", "Timeline of the checks")}</a>
               ${loadFormalization ? `<a class="button" href="#/lean">${tr("看 Lean 形式化", "See the Lean formalization")}</a>` : ""}
@@ -565,7 +571,7 @@ function viewHome() {
             <div><dt>${concepts.length}</dt><dd>${tr("登记的概念", "Registered concepts")}</dd></div>
             <div><dt>${writtenCount}</dt><dd>${tr(`已写成正文（共 ${concepts.length}）`, `With a written page (of ${concepts.length})`)}</dd></div>
             <div><dt>${edgeCount}</dt><dd>${tr("依赖关系", "Dependencies")}</dd></div>
-            <div><dt>${bookParts.filter(part => !part.appendix).length}</dt><dd>${tr("部", "Parts")}</dd></div>
+            <div><dt>${bookParts.length}</dt><dd>${tr("部（含导读与附录）", "Parts (guide and appendices included)")}</dd></div>
             <div class="stat-lean"><dt>${certifiedTotal}</dt><dd>${tr("本站认证的陈述", "Statements certified by us")}</dd></div>
             <div class="stat-stated"><dt>${thirdPartyTotal}</dt><dd>${tr("第三方核验的陈述", "Statements checked by third parties")}</dd></div>
           </dl>
@@ -590,7 +596,7 @@ function viewHome() {
 
         <section id="flow">
           <h2 class="section-title">${tr("模块脉络", "The parts of the book")}</h2>
-          <p class="section-note">${tr(`全书十五部，共 ${concepts.length} 个概念，其中 ${writtenCount} 个已写成正文；其余是提纲页，标“待展开”。点击一部进入它的第一章。`, `Fifteen parts, ${concepts.length} concepts, ${writtenCount} of them with a written page; the others are outline pages marked “to be written”. Click a part to open its first chapter.`)}</p>
+          <p class="section-note">${tr(`全书 ${bookParts.length} 部（导读、第一至第十部与附录），共 ${concepts.length} 个概念，其中 ${writtenCount} 个已写成正文；其余是提纲页，标“待展开”。每部先是“需要的背景”各章，再是主线各章；点击一部打开它的开篇。`, `${bookParts.length} parts (the guide, Parts I to X and the appendices), ${concepts.length} concepts, ${writtenCount} of them with a written page; the others are outline pages marked “to be written”. Each part opens with its background chapters, followed by the chapters of the main line; click a part to open its opening page.`)}</p>
           <div class="part-grid">${partCards}</div>
         </section>
 
@@ -602,6 +608,7 @@ function viewHome() {
 
 /** The colour of a part of the book: the colour of the layer of its first concept, or by order. */
 function partColor(partId) {
+  if (layerById.has(partId)) return layerColor(partId);
   const chapter = bookChapters.find(entry => entry.part.id === partId && entry.sections.length);
   const concept = chapter ? byId.get(chapter.sections[0]) : null;
   if (concept) return layerColor(concept.layer);
@@ -628,6 +635,8 @@ function viewOverviewDoc(route) {
         ${page ? crumbsHTML(page) : `<div class="crumbs"><a href="#/">${tr("总览", "Home")}</a> › ${escapeHTML(doc.crumb)}</div>`}
         <h1>${page ? pageHeading(page) : escapeHTML(doc.title)}</h1>
         <p class="lead doc-subtitle">${escapeHTML(doc.subtitle)}</p>
+        ${page?.chapter.intro ? `<div class="prose book-chapter-intro guide-chapter-intro">${renderMarkdown(page.chapter.intro, resolve, { leanBadge }).html}</div>` : ""}
+        ${page ? spineLine(page.chapter.spine, tr("总稿中的对应章", "In the manuscript")) : ""}
         ${untranslated ? '<p class="untranslated">This page has not been translated into English yet; the text below is the Chinese original.</p>' : ""}
         <div class="prose">${html || `<p class="muted-text">${tr("正文撰写中。", "This page is being written.")}</p>`}</div>
         ${page ? chapterSectionsHTML(page.chapter) : ""}
@@ -701,10 +710,63 @@ function viewBookIntro() {
   app.innerHTML = bookFrame(introPage, main, aside);
 }
 
-/** The opening page of a chapter without a guide (#/book/<id>); `#/book/<part id>` opens the part's first chapter. */
+/** "总稿中的位置：第 14 章 The sum over inert primes · parts/03-accounting/14-inert.tex" (content/book.yaml `manuscript`). */
+function spineLine(path, label = tr("总稿中的位置", "In the manuscript")) {
+  const entry = manuscriptChapter(path);
+  if (!entry) return "";
+  return `<p class="spine-line" title="${escapeHTML(tr("总稿 PDF（paper/main.pdf）中讲它的一章", "The chapter of the manuscript PDF (paper/main.pdf) that treats it"))}"><span class="spine-label">${escapeHTML(label)}</span> ${escapeHTML(manuscriptLabel(path))} <code>${escapeHTML(entry.path)}</code></p>`;
+}
+
+/** The opening page of a part (#/book/<part id>): its introduction and its chapters, background first. */
+function viewBookPart(id) {
+  const page = pageOfPart(id);
+  const part = page.part;
+  const list = bookChapters.filter(chapter => chapter.part === part);
+  const counts = partCounts(part);
+  const chapterItem = chapter => `
+          <li class="${chapter.background ? "background" : ""}">
+            <div class="part-chapter-head">${pageLink(pageOfChapter(chapter.id))}${chapter.sections.length ? ` <small class="toc-count">${chapter.written}/${chapter.sections.length}</small>` : ""}${chapter.guide ? ` <span class="tag">${tr("导读", "Guide")}</span>` : ""}</div>
+            ${chapter.intro ? `<div class="part-chapter-intro">${inlineMath(chapter.intro)}</div>` : ""}
+            ${chapter.spine && !chapter.background ? spineLine(chapter.spine, tr("总稿", "Manuscript")) : ""}
+          </li>`;
+  const background = list.filter(chapter => chapter.background);
+  const development = list.filter(chapter => !chapter.background);
+  const onPath = readingPath.steps.filter(step => pageOfConcept(step.id)?.chapter.part === part);
+  const main = `
+      <article class="article part-page">
+        ${crumbsHTML(page)}
+        <h1>${pageHeading(page)}</h1>
+        <p class="part-stats">${tr(`${counts.total} 个概念：背景 ${counts.background}，主线 ${counts.development}；已写 ${counts.written}`, `${counts.total} concepts: ${counts.background} background, ${counts.development} development; ${counts.written} written`)}</p>
+        <div class="prose part-intro">${renderMarkdown(part.intro, resolve, { leanBadge }).html}</div>
+        ${background.length ? `<section class="part-chapters"><h2>${tr("需要的背景", "Background")}</h2><ol>${background.map(chapterItem).join("")}</ol></section>` : ""}
+        ${development.length ? `<section class="part-chapters"><h2>${part.appendix ? tr("各章", "Chapters") : tr("主线各章", "The chapters of the argument")}</h2><ol>${development.map(chapterItem).join("")}</ol></section>` : ""}
+        ${pagerHTML(page)}
+      </article>`;
+  const aside = `
+      <aside class="aside book-right">
+        <section class="panel">
+          <h4>${tr("各部", "The parts")}</h4>
+          <ul class="book-links">${bookParts.map(other => `<li${other === part ? ' class="current"' : ""}>${pageLink(pageOfPart(other.id))} <small class="toc-count">${partCounts(other).written}/${partCounts(other).total}</small></li>`).join("")}</ul>
+        </section>
+        ${onPath.length ? `<section class="panel">
+          <h4>${tr("阅读路径上的概念", "On the reading path")} <small>${onPath.length}</small></h4>
+          ${sectionLinks(onPath.map(step => step.id))}
+          <p class="muted-text"><a href="#/path">${tr("整条阅读路径", "The whole reading path")}</a></p>
+        </section>` : ""}
+      </aside>`;
+  app.innerHTML = bookFrame(page, main, aside);
+  revealBookToc();
+}
+
+/** The opening page of a chapter without a guide (#/book/<id>); a part id opens the part's page, an earlier id redirects. */
 function viewBookChapter(id) {
-  const partPage = bookParts.some(part => part.id === id) ? pageOfPart(id) : null;
-  if (partPage) { navigate(partPage.href, true); return; }
+  if (bookParts.some(part => part.id === id)) { viewBookPart(id); return; }
+  const alias = bookAlias(id);
+  if (alias) {
+    const target = pageOfPart(alias) ?? pageOfChapter(alias);
+    navigate(target ? target.href : "#/book", true);
+    return;
+  }
   const page = pageOfChapter(id);
   if (!page) {
     app.innerHTML = `<div class="page narrow"><h1>${tr("未找到这一章", "Chapter not found")}</h1><p><a href="#/book">${tr("回到正文", "Back to the text")}</a></p></div>`;
@@ -719,7 +781,9 @@ function viewBookChapter(id) {
       <article class="article">
         ${crumbsHTML(page)}
         <h1>${pageHeading(page)}</h1>
+        ${chapter.background ? `<p class="background-note">${tr(`需要的背景：「${chapter.part.title}」用到的预备知识，放在第一次需要它的这一部；后面的部链接回来。`, `Background: preliminary knowledge used by “${chapter.part.title}”, placed in the first part that needs it; later parts link back.`)}</p>` : ""}
         <div class="prose book-chapter-intro">${renderMarkdown(chapter.intro, resolve, { leanBadge }).html}</div>
+        ${spineLine(chapter.spine, tr("总稿中的对应章", "In the manuscript"))}
         ${chapterSectionsHTML(chapter)}
         ${pagerHTML(page)}
       </article>`;
@@ -730,10 +794,44 @@ function viewBookChapter(id) {
           <h4>${escapeHTML(chapter.part.title)}</h4>
           <ul class="book-links">${siblings.map((other) => `<li${other === chapter ? ' class="current"' : ""}>${pageLink(pageOfChapter(other.id))} ${other.sections.length ? `<small class="toc-count">${other.written}/${other.sections.length}</small>` : ""}</li>`).join("")}</ul>
         </section>
-        ${home.parts?.[chapter.part.id] ? `<section class="panel"><h4>${tr("这一部讲什么", "What this part covers")}</h4><p>${inlineMath(text(home.parts[chapter.part.id]))}</p></section>` : ""}
+        ${home.parts?.[chapter.part.id] ? `<section class="panel"><h4>${tr("这一部讲什么", "What this part covers")}</h4><p>${inlineMath(text(home.parts[chapter.part.id]))}</p><p class="muted-text">${pageLink(pageOfPart(chapter.part.id))}</p></section>` : ""}
       </aside>`;
   app.innerHTML = bookFrame(page, main, aside);
   revealBookToc();
+}
+
+/**
+ * The beginner's reading path (#/path, content/reading-path.yaml): the smallest set of concepts
+ * needed to follow the main line, in reading order, each with a one-line reason, grouped by part.
+ */
+function viewPath() {
+  const steps = readingPath.steps.map((step, index) => ({ ...step, index, concept: byId.get(step.id), page: pageOfConcept(step.id) })).filter(step => step.concept);
+  const groups = [];
+  for (const step of steps) {
+    const part = step.page?.chapter.part ?? null;
+    if (!groups.length || groups.at(-1).part !== part) groups.push({ part, steps: [] });
+    groups.at(-1).steps.push(step);
+  }
+  const written = steps.filter(step => step.concept.written).length;
+  app.innerHTML = `
+    <div class="page narrow path-page">
+      <div class="crumbs"><a href="#/">${tr("总览", "Home")}</a> › <a href="#/book">${tr("正文", "Text")}</a> › ${tr("阅读路径", "Reading path")}</div>
+      <h1>${tr("从这里读起：初读者的阅读路径", "Start here: the beginner's reading path")}</h1>
+      <p class="part-stats">${tr(`${steps.length} 步，其中 ${written} 步已写成正文，其余是提纲页`, `${steps.length} steps; ${written} have a written page, the others are outline pages`)}</p>
+      <div class="prose">${renderMarkdown(text(readingPath.intro), resolve).html}</div>
+      ${groups.map(group => `
+        <section class="path-group" style="--c:${group.part ? partColor(group.part.id) : "#64748b"}">
+          <h2>${group.part ? pageLink(pageOfPart(group.part.id)) : ""}</h2>
+          <ol class="path-steps" start="${group.steps[0].index + 1}">
+            ${group.steps.map(step => `
+            <li class="${step.concept.written ? "" : "stub"}">
+              <div class="path-head">${statusDot(step.concept)}<a href="#/c/${step.id}">${escapeHTML(step.concept.title)}</a>${statusBadge(step.concept)}${stubBadge(step.concept)}</div>
+              <div class="path-why">${renderMathText(text(step.why))}</div>
+              <div class="path-where">${step.page ? `${escapeHTML(step.page.chapter.label)} ${escapeHTML(step.page.chapter.title)} · ${escapeHTML(step.page.number)}` : ""}</div>
+            </li>`).join("")}
+          </ol>
+        </section>`).join("")}
+    </div>`;
 }
 
 /** Concepts as links to their sections in the book, in the order of the book. */
@@ -807,7 +905,7 @@ function viewList(params) {
       <div class="filters">
         <div class="chip-row">
           <button class="chip${layer ? "" : " active"}" data-filter="layer" data-value="">${tr("全部层级", "All layers")}</button>
-          ${layers.map((item) => `<button class="chip${layer === item.id ? " active" : ""}" style="--c:${layerColor(item.id)}" data-filter="layer" data-value="${item.id}">${layerLabel(item.id)} ${renderMathText(item.title)}</button>`).join("")}
+          ${layers.map((item) => `<button class="chip${layer === item.id ? " active" : ""}" style="--c:${layerColor(item.id)}" data-filter="layer" data-value="${item.id}">${renderMathText(item.title)}</button>`).join("")}
         </div>
         <div class="filter-row">
           <select data-filter="kind">${option("", tr("全部类型", "All kinds"), kind)}${Object.entries(kinds).map(([key, label]) => option(key, label, kind)).join("")}</select>
@@ -818,7 +916,7 @@ function viewList(params) {
       </div>
       ${results.length ? groupByLayer(results).map(({ layer: group, items }) => `
             <section class="list-group">
-              <h2 class="group-title" style="--c:${layerColor(group.id)}">${layerLabel(group.id)} · ${escapeHTML(group.title)} <small>${items.length}</small></h2>
+              <h2 class="group-title" style="--c:${layerColor(group.id)}">${escapeHTML(group.title)} <small>${items.length}</small></h2>
               ${compact
                 ? `<div class="module-rows">${items.map(item => `<a class="row${item.written ? "" : " stub"}" href="#/c/${item.id}"><span class="row-title">${statusDot(item)}${renderMathText(item.title)}</span><span class="row-tags"><span class="tag">${escapeHTML(kinds[item.kind] ?? item.kind)}</span></span><span class="row-sum">${summaryHTML(item)}</span></a>`).join("")}</div>`
                 : `<div class="grid cards">${items.map(conceptCard).join("")}</div>`}
@@ -912,7 +1010,7 @@ function viewConcept(id, params = new URLSearchParams()) {
   const closureHTML = closure.length
     ? groupByLayer(closure).map(({ layer, items }) => `
           <div class="closure-group">
-            <div class="closure-layer" style="--c:${layerColor(layer.id)}">${layerLabel(layer.id)} ${escapeHTML(layer.title)}</div>
+            <div class="closure-layer" style="--c:${layerColor(layer.id)}">${escapeHTML(layer.title)}</div>
             <div class="chips">${items.map((item) => conceptLink(item)).join("")}</div>
           </div>`).join("")
     : `<p class="muted-text">${tr("无前置依赖。", "No prerequisites.")}</p>`;
@@ -928,6 +1026,7 @@ function viewConcept(id, params = new URLSearchParams()) {
           <div class="concept-en">${escapeHTML(concept.alt)} <code>${concept.id}</code></div>
           <div class="badges">${layerPartBadges(concept)}${kindBadge(concept.kind)}${statusBadge(concept)}${stubBadge(concept)}<a class="badge link-badge" href="#/graph?focus=${id}">${tr("依赖图 →", "Dependency graph →")}</a></div>
           <p class="lead">${summaryHTML(concept)}</p>
+          ${spineLine(concept.spine)}
           ${concept.translated ? "" : '<p class="untranslated">This page has not been translated into English yet; the text below is the Chinese original.</p>'}
         </header>
         <div class="prose">${html}</div>
@@ -1597,6 +1696,7 @@ function render() {
     list: () => viewList(route.params),
     c: () => viewConcept(route.arg, route.params),
     book: () => (route.arg ? viewBookChapter(route.arg) : viewBookIntro()),
+    path: () => viewPath(),
     graph: () => viewGraph(route.params),
     papers: () => viewPapers(route.params),
     paper: () => viewPaper(route.arg, route.params),
@@ -1633,7 +1733,8 @@ function render() {
       : name === "c" && byId.get(route.arg) ? byId.get(route.arg).title
       : name === "paper" && paperById.get(route.arg) ? paperById.get(route.arg).titleText
       : OVERVIEW_DOCS[name] ? pageOfGuide(name)?.title ?? OVERVIEW_DOCS[name].crumb
-      : name === "book" ? (route.arg ? pageOfChapter(route.arg)?.title : introPage.title) ?? tr("正文", "Text")
+      : name === "book" ? (route.arg ? (pageOfChapter(route.arg) ?? pageOfPart(route.arg))?.title : introPage.title) ?? tr("正文", "Text")
+      : name === "path" ? tr("阅读路径", "Reading path")
       : { list: tr("概念检索", "Concepts"), results: tr("结论总表", "Results"), graph: tr("依赖图", "Dependency graph"), papers: tr("文献", "Papers") }[name] ?? null;
   document.title = title ? `${title} · ${siteName()}` : tr(`${siteName()} · 概念、证明结构与核验`, `${siteName()} · concepts, proof structure and verification`);
   // An outline page has no discussion thread (scripts/comment-pages.mjs).

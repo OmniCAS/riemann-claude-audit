@@ -63,19 +63,23 @@ export const targets = (registry.targets ?? []).map(target => {
   return result;
 });
 
-// Fifteen layers (the parts of the book): the preliminaries in cool colours, the parts about the
-// development in warm ones.
+// Twelve layers, one per part of the book (content/book.yaml): the guide and the analytic parts in
+// cool colours, the geometric core in warm ones, the literature and the appendices in grey-green.
 const LAYER_COLORS = [
-  "#2563eb", "#0891b2", "#0d9488", "#059669", "#4f46e5", "#7c3aed", "#64748b",
-  "#b45309", "#c2410c", "#dc2626", "#db2777", "#9333ea", "#a16207", "#be123c", "#0f766e",
+  "#64748b", "#2563eb", "#0891b2", "#0d9488", "#b45309", "#c2410c", "#dc2626",
+  "#db2777", "#4f46e5", "#7c3aed", "#a16207", "#0f766e",
 ];
 
 const layerIndex = new Map(layers.map((layer, index) => [layer.id, index]));
 export const layerById = new Map(layers.map((layer) => [layer.id, layer]));
-// Stable identifiers remain in links; short labels follow the source site's
-// numbered module presentation without exposing storage namespaces.
+// The short label of a layer: the numeral of its part (0, I, …, X; A for the appendices). The
+// layer titles carry the numeral themselves, so badges show the title alone.
+const NUMERALS = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 export function layerLabel(id) {
-  return id;
+  const index = layerIndex.get(id);
+  if (index === undefined) return id;
+  if (index === layers.length - 1 && /appendix/.test(id)) return "A";
+  return NUMERALS[index] ?? String(index);
 }
 
 export function layerColor(layerId) {

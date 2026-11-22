@@ -4,12 +4,14 @@
 //
 // A page of the book is one of
 //   - the introduction (#/book),
+//   - a part: its opening page (#/book/<part id>), the part's introduction and its chapters,
 //   - a chapter: its guide when it has one (#/endgame, #/third-party, …), otherwise #/book/<id>,
 //   - a section: a concept page (#/c/<id>), written or an outline page (src/main.js).
 //
-// The book has fifteen parts with several hundred sections; the table of contents opens only the
-// part and the chapter of the current page, and every chapter shows how many of its sections are
-// written. `#/book/<part id>` opens the first chapter of a part.
+// The book has twelve parts (the PRD's 〇–十 and the appendices) with several hundred sections;
+// each part opens with chapters "需要的背景" (`background: true`). The table of contents opens only
+// the part and the chapter of the current page, and every chapter shows how many of its sections
+// are written. Earlier ids of parts and chapters are kept as `aliases` (old links redirect).
 import yaml from "js-yaml";
 
 import bookSource from "../content/book.yaml?raw";
@@ -19,14 +21,15 @@ import { escapeHTML, renderMathText } from "./markdown.js";
 
 const book = yaml.load(bookSource);
 const text = value => (value && typeof value === "object" ? (lang === "en" ? value.en ?? value.zh : value.zh) : String(value ?? ""));
-/** Parts with their chapters; the appendices form a last part. The titles of the parts carry
- * their own labels ("预备一 解析数论", "第一部 陈述与末端"). */
+/** Parts with their chapters; a part with `appendix: true` numbers its chapters A, B, …. The
+ * titles of the parts carry their own numerals ("一 陈述与解析框架", "I Statements and …"). */
 export const parts = [
   ...book.parts.map(part => ({
     id: part.id,
-    appendix: false,
+    appendix: Boolean(part.appendix),
     get label() { return ""; },
     get title() { return text(part.title); },
+    get intro() { return text(part.intro); },
     chapters: part.chapters ?? [],
   })),
   ...(book.appendices?.length ? [{
@@ -49,6 +52,8 @@ for (const part of parts) {
       number,
       appendix: part.appendix,
       guide: raw.guide ?? null,
+      background: Boolean(raw.background),
+      spine: raw.spine ?? null,
       sections: raw.sections ?? [],
       /** Written sections (concepts with a page) and all sections. */
       get written() { return this.sections.filter(id => byId.get(id)?.written).length; },
@@ -61,9 +66,15 @@ for (const part of parts) {
   }
 }
 
-/** The pages in reading order. */
+/** The pages in reading order: the introduction, then for every part its opening page and its chapters. */
 export const pages = [{ kind: "intro", key: "intro", href: "#/book", number: "", get title() { return text(book.intro.title); } }];
+let lastPart = null;
 for (const chapter of chapters) {
+  if (chapter.part !== lastPart) {
+    lastPart = chapter.part;
+    const part = chapter.part;
+    pages.push({ kind: "part", key: part.id, href: `#/book/${part.id}`, number: "", part, get title() { return part.title; } });
+  }
   pages.push({ kind: "chapter", key: chapter.id, href: chapter.href, number: chapter.number, chapter, get title() { return chapter.title; } });
   chapter.sections.forEach((id, index) => pages.push({
     kind: "section", key: id, href: `#/c/${id}`, number: `${chapter.number}.${index + 1}`, chapter,
@@ -75,21 +86,44 @@ pages.forEach((page, index) => { page.index = index; });
 const sectionPage = new Map(pages.filter(page => page.kind === "section").map(page => [page.key, page]));
 const chapterPage = new Map(pages.filter(page => page.kind === "chapter").map(page => [page.key, page]));
 const guidePage = new Map(pages.filter(page => page.kind === "chapter" && page.chapter.guide).map(page => [page.chapter.guide, page]));
+const partPage = new Map(pages.filter(page => page.kind === "part").map(page => [page.key, page]));
 
 export const introPage = pages[0];
 /** The page of a concept, of a chapter (by id), or of a guide (by route name). */
 export const pageOfConcept = id => sectionPage.get(id) ?? null;
 export const pageOfChapter = id => chapterPage.get(id) ?? null;
 export const pageOfGuide = route => guidePage.get(route) ?? null;
-/** The opening page of a part: its first chapter. */
-export const pageOfPart = id => {
-  const chapter = chapters.find(entry => entry.part.id === id);
-  return chapter ? chapterPage.get(chapter.id) : null;
-};
-/** Written and registered sections of a part. */
+/** The opening page of a part (#/book/<part id>). */
+export const pageOfPart = id => partPage.get(id) ?? null;
+/** The new id of an earlier part or chapter id (content/book.yaml `aliases`), or null. */
+export const bookAlias = id => book.aliases?.[id] ?? null;
+/** Written and registered sections of a part; `background` and `development` split the total. */
 export function partCounts(part) {
   const list = chapters.filter(chapter => chapter.part === part);
-  return { written: list.reduce((n, chapter) => n + chapter.written, 0), total: list.reduce((n, chapter) => n + chapter.sections.length, 0) };
+  const sum = (items, key) => items.reduce((n, chapter) => n + (key === "written" ? chapter.written : chapter.sections.length), 0);
+  const background = list.filter(chapter => chapter.background);
+  const development = list.filter(chapter => !chapter.background);
+  return {
+    written: sum(list, "written"), total: sum(list, "total"),
+    background: sum(background, "total"), development: sum(development, "total"),
+  };
+}
+
+/**
+ * The chapter of the manuscript (paper/main.tex) that a path names ("parts/03-accounting/14-inert.tex"),
+ * from content/book.yaml `manuscript.chapters`: { number, title, part, path } or null.
+ */
+export function manuscriptChapter(path) {
+  const entry = path ? book.manuscript?.chapters?.[path] : null;
+  return entry ? { ...entry, path } : null;
+}
+/** "第 14 章 The sum over inert primes" / "Chapter 14 The sum over inert primes" (appendix chapters by letter). */
+export function manuscriptLabel(path) {
+  const entry = manuscriptChapter(path);
+  if (!entry) return "";
+  const letter = /^[A-Z]$/.test(entry.number);
+  const label = letter ? tr(`附录 ${entry.number}`, `Appendix ${entry.number}`) : tr(`第 ${entry.number} 章`, `Chapter ${entry.number}`);
+  return `${label} ${entry.title}`;
 }
 
 /** "5.2" for a concept in the book. */
@@ -97,12 +131,13 @@ export const sectionNumber = id => sectionPage.get(id)?.number ?? "";
 
 /** A link to a page of the book with its number: "5.2 Theorem 1：奇奇异向量与唯一性". */
 export function pageLink(page, cls = "") {
+  if (page.kind === "part" || page.kind === "intro") return `<a${cls ? ` class="${cls}"` : ""} href="${page.href}">${escapeHTML(page.title)}</a>`;
   return `<a${cls ? ` class="${cls}"` : ""} href="${page.href}"><span class="book-num">${page.kind === "chapter" ? page.chapter.label : page.number}</span>${escapeHTML(page.title)}</a>`;
 }
 
 /** The heading of a page: "5.2 Theorem 1：…", "第 5 章 公式与 Theorem 1", "导言". */
 export function pageHeading(page) {
-  if (page.kind === "intro") return escapeHTML(page.title);
+  if (page.kind === "intro" || page.kind === "part") return escapeHTML(page.title);
   return `<span class="book-num">${page.kind === "chapter" ? page.chapter.label : page.number}</span>${escapeHTML(page.title)}`;
 }
 
@@ -111,7 +146,7 @@ export function crumbsHTML(page) {
   const items = [`<a href="#/book">${tr("正文", "Text")}</a>`];
   if (page.chapter) {
     const part = page.chapter.part;
-    items.push(`<span>${escapeHTML([part.label, part.title].filter(Boolean).join(" "))}</span>`);
+    items.push(`<a href="#/book/${part.id}">${escapeHTML([part.label, part.title].filter(Boolean).join(" "))}</a>`);
     if (page.kind === "section") items.push(`<a href="${page.chapter.href}">${escapeHTML(`${page.chapter.label} ${page.chapter.title}`)}</a>`);
   }
   return `<div class="crumbs book-crumbs">${items.join(" › ")}</div>`;
@@ -165,19 +200,22 @@ export function tocHTML(current) {
     const page = chapterPage.get(chapter.id);
     const isCurrent = page === current;
     const head = `<a href="${chapter.href}"${isCurrent ? ' class="current" aria-current="page"' : ""}><span class="book-num">${chapter.number}</span>${escapeHTML(chapter.title)}</a>${count(chapter)}`;
-    if (!chapter.sections.length) return `<li class="book-chapter leaf">${head}</li>`;
+    const cls = `book-chapter${chapter.background ? " background" : ""}`;
+    if (!chapter.sections.length) return `<li class="${cls} leaf">${head}</li>`;
     const open = chapter === currentChapter ? " open" : "";
-    return `<li class="book-chapter"><details${open}><summary>${head}</summary><ol>${chapter.sections.map(id => item(sectionPage.get(id))).join("")}</ol></details></li>`;
+    return `<li class="${cls}"><details${open}><summary>${head}</summary><ol>${chapter.sections.map(id => item(sectionPage.get(id))).join("")}</ol></details></li>`;
   };
   return `
       <nav class="book-toc" aria-label="${tr("全书目录", "Table of contents")}">
         <a class="book-toc-intro${current === introPage ? " current" : ""}" href="#/book">${escapeHTML(introPage.title)}</a>
         ${parts.map(part => {
           const { written, total } = partCounts(part);
-          const open = !currentChapter || currentChapter.part === part ? " open" : "";
+          const currentPart = current?.kind === "part" ? current.part : currentChapter?.part;
+          const open = !currentPart || currentPart === part ? " open" : "";
+          const isCurrent = current?.kind === "part" && current.part === part;
           return `
         <details class="book-part"${open}>
-          <summary class="book-part-title">${escapeHTML([part.label, part.title].filter(Boolean).join(" "))}${total ? ` <small class="toc-count">${written}/${total}</small>` : ""}</summary>
+          <summary class="book-part-title"><a href="#/book/${part.id}"${isCurrent ? ' class="current" aria-current="page"' : ""}>${escapeHTML([part.label, part.title].filter(Boolean).join(" "))}</a>${total ? ` <small class="toc-count">${written}/${total}</small>` : ""}</summary>
           <ol>${chapters.filter(chapter => chapter.part === part).map(chapterHTML).join("")}</ol>
         </details>`;
         }).join("")}

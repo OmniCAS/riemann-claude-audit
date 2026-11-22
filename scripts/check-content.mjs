@@ -1,6 +1,7 @@
 // Content check: the concept registry (content/registry.yaml), the written concept pages
-// (content/concepts/<id>.md), the papers, the book (content/book.yaml) and the home page texts
-// (content/home.yaml).
+// (content/concepts/<id>.md), the papers, the book (content/book.yaml: parts with their
+// introductions, chapters, the manuscript's chapters for `spine`, aliases), the reading path
+// (content/reading-path.yaml) and the home page texts (content/home.yaml).
 //
 // A concept without a page is allowed (it is shown as an outline page); the number of such
 // concepts is reported. Every written page passes the full checks: the fixed sections, formulas,
@@ -205,8 +206,22 @@ const partIds = (book.parts ?? []).map(part => part.id);
 if (partIds.join(",") !== PART_IDS.join(",")) err(`book.yaml: the parts must be, in this order: ${PART_IDS.join(", ")} (got ${partIds.join(", ")})`);
 const bookChapters = [...(book.parts ?? []).flatMap((part) => {
   if (!part.title?.zh || !part.title?.en) err(`book.yaml: part ${part.id} needs a title in both languages`);
+  if (!part.intro?.zh || !part.intro?.en) err(`book.yaml: part ${part.id} needs an introduction in both languages`);
+  if ((part.chapters ?? []).length === 0) err(`book.yaml: part ${part.id} has no chapters`);
+  const layer = registry.layers.find(entry => entry.id === part.id);
+  if (!layer) err(`registry.yaml: no layer for the part ${part.id} (one layer per part)`);
   return part.chapters ?? [];
 }), ...(book.appendices ?? [])];
+if (registry.layers.map(layer => layer.id).join(",") !== partIds.join(",")) err(`registry.yaml: the layers must be the parts of book.yaml, in order (got ${registry.layers.map(layer => layer.id).join(", ")})`);
+// The chapters of the manuscript (paper/main.tex) that `spine` fields may name.
+const manuscript = book.manuscript?.chapters ?? {};
+for (const [file, entry] of Object.entries(manuscript)) {
+  if (!/^parts\/[^/]+\/[^/]+\.tex$/.test(file)) err(`book.yaml: manuscript chapter ${file} must be a path parts/<part>/<chapter>.tex`);
+  if (!entry?.number || !entry?.title) err(`book.yaml: manuscript chapter ${file} needs a number and a title`);
+}
+for (const c of concepts) {
+  if (c.spine !== undefined && (typeof c.spine !== "string" || !manuscript[c.spine])) err(`${c.id}: spine ${c.spine} is not a chapter of the manuscript (book.yaml manuscript.chapters)`);
+}
 const placed = new Map(), guides = new Map(), chapterIds = new Set();
 const renderable = (where, text) => {
   for (const m of String(text ?? "").matchAll(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g)) {
@@ -225,6 +240,9 @@ for (const chapter of bookChapters) {
   if (PART_IDS.includes(chapter.id)) err(`${where}: a chapter id cannot be a part id`);
   chapterIds.add(chapter.id);
   if (!chapter.title?.zh || !chapter.title?.en) err(`${where} needs a title in both languages`);
+  if (chapter.background !== undefined && typeof chapter.background !== "boolean") err(`${where}: background must be true or false`);
+  if (chapter.spine !== undefined && !manuscript[chapter.spine]) err(`${where}: spine ${chapter.spine} is not a chapter of the manuscript`);
+  if (chapter.intro && (!chapter.intro.zh || !chapter.intro.en)) err(`${where}: the introduction needs both languages`);
   if (chapter.guide) {
     if (!GUIDES.has(chapter.guide)) err(`${where}: unknown guide ${chapter.guide} (no content/overview/${chapter.guide}.md)`);
     if (guides.has(chapter.guide)) err(`${where}: guide ${chapter.guide} also opens chapter ${guides.get(chapter.guide)}`);
@@ -238,6 +256,44 @@ for (const chapter of bookChapters) {
   }
 }
 for (const concept of concepts) if (!placed.has(concept.id)) err(`book.yaml: concept ${concept.id} is not a section of the book`);
+// Every concept's layer is the part it is placed in.
+const partOfChapter = new Map((book.parts ?? []).flatMap(part => (part.chapters ?? []).map(chapter => [chapter.id, part.id])));
+for (const concept of concepts) if (placed.has(concept.id) && partOfChapter.get(placed.get(concept.id)) !== concept.layer) err(`${concept.id}: its layer ${concept.layer} is not its part ${partOfChapter.get(placed.get(concept.id))}`);
+for (const part of book.parts ?? []) for (const language of ["zh", "en"]) {
+  renderable(`book.yaml: part ${part.id} intro (${language})`, part.intro?.[language]);
+  for (const problem of sourceRuleProblems(`book.yaml: part ${part.id} intro (${language})`, part.intro?.[language] ?? "")) err(problem);
+}
+for (const chapter of bookChapters) for (const language of ["zh", "en"]) {
+  for (const problem of sourceRuleProblems(`book.yaml: chapter ${chapter.id} intro (${language})`, chapter.intro?.[language] ?? "")) err(problem);
+}
+// Earlier ids of parts and chapters redirect to new ones.
+for (const [old, target] of Object.entries(book.aliases ?? {})) {
+  if (chapterIds.has(old) || PART_IDS.includes(old)) err(`book.yaml: alias ${old} is a current id`);
+  if (!chapterIds.has(target) && !PART_IDS.includes(target)) err(`book.yaml: alias ${old} points to ${target}, which is neither a chapter nor a part`);
+}
+
+// ---------------------------------------------------------------- the reading path
+const readingPathFile = path.join(contentDir, "reading-path.yaml");
+if (!fs.existsSync(readingPathFile)) err("content/reading-path.yaml is missing");
+else {
+  const readingPath = yaml.load(fs.readFileSync(readingPathFile, "utf8")) ?? {};
+  const seenSteps = new Set();
+  for (const language of ["zh", "en"]) {
+    if (!readingPath.intro?.[language]) err(`reading-path.yaml: intro needs a ${language} text`);
+    renderable(`reading-path.yaml intro (${language})`, readingPath.intro?.[language]);
+    for (const problem of sourceRuleProblems(`reading-path.yaml intro (${language})`, readingPath.intro?.[language] ?? "")) err(problem);
+  }
+  for (const [index, step] of (readingPath.steps ?? []).entries()) {
+    if (!byId.has(step.id)) err(`reading-path.yaml: step ${index + 1}: ${step.id} is not a concept`);
+    if (seenSteps.has(step.id)) err(`reading-path.yaml: ${step.id} appears twice`);
+    seenSteps.add(step.id);
+    for (const language of ["zh", "en"]) {
+      if (!step.why?.[language]) err(`reading-path.yaml: ${step.id} needs a ${language} reason`);
+      for (const problem of sourceRuleProblems(`reading-path.yaml ${step.id} (${language})`, step.why?.[language] ?? "")) err(problem);
+    }
+  }
+  if ((readingPath.steps ?? []).length < 20) warn(`reading-path.yaml: only ${(readingPath.steps ?? []).length} steps`);
+}
 for (const file of ["book/intro.md", "en/book/intro.md"]) {
   const target = path.join(contentDir, file);
   if (!fs.existsSync(target)) err(`content/${file} is missing`);

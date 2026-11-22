@@ -57,7 +57,7 @@ G_f(x)=\log2\Bigl(\sum_{2^k\le x}2^{3k/4}+x\sum_{2^k>x}2^{-k/4}\Bigr)>0 .
 
 **开发中的路径。** 最终组装 `UpperTheory.Top.zeroFreeAll_of_topG` 以 \(\lambda=\tfrac32\) 调用 `zeroFreeOn_of_tiedWin_cyc`，后者用到 `UpperTheory.Comparison₂.formB`；`formB` 把层级写成[[character-family|特征族]]（`UpperTheory.Comparison₂.level_family`），再调用 `Deduction.zeroFree_of_rpow_window`，它经 `Deduction.lemmaL` 归结到 `Deduction.poleData` 与 `Deduction.landau_window` {{status:code-review}}。
 
-**它把什么归约成什么。** 对本原特征 \(\psi\)，取[[cyclotomic-level|循环层级]]（\(K\) 由 \(\langle\psi\rangle\) 中各特征诱导的本原特征组成，没有特殊特征），则判据把 (ZF)（[[zf-statement]]）归为：对每个小 \(\varepsilon\)，集合 \(\{x:\ G_\Lambda(x)\le x^{1/2+C\varepsilon}\}\) 有指数 \(\tfrac32\) 的窗口，即[[window-inequality|窗口不等式]]；取 \(\theta=\tfrac12+C\varepsilon\) 再令 \(\varepsilon\to0\)（[[main-theorem-analytic]]）{{status:paper}}。第三至第五部的任务就是对实际构造的数据族证明这个窗口不等式。
+**它把什么归约成什么。** 对本原特征 \(\psi\)，取[[cyclotomic-level|循环层级]]（\(K\) 由 \(\langle\psi\rangle\) 中各特征诱导的本原特征组成，没有特殊特征），则判据把 (ZF)（[[zf-statement]]）归为：对每个小 \(\varepsilon\)，集合 \(\{x:\ G_\Lambda(x)\le x^{1/2+C\varepsilon}\}\) 有指数 \(\tfrac32\) 的窗口，即[[window-inequality|窗口不等式]]；取 \(\theta=\tfrac12+C\varepsilon\) 再令 \(\varepsilon\to0\)（[[main-theorem-analytic]]）{{status:paper}}。第三至第九部的任务就是对实际构造的数据族证明这个窗口不等式。
 
 **为什么需要窗口。** 下游的宿主域与辅助素数对 \((q,d)\) 只在依赖于这对素数的窗口上提供所需的界；主线论文的 Result 5 也是在 \(Y\le y\le Y^K\) 这样的区间上陈述扭特征的平方根界 {{status:paper}}。一个要求一切大 \(x\) 的判据接不上这样的输入。
 
