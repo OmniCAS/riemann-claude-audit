@@ -1,0 +1,67 @@
+\chapter{Lattices, slopes and accounting}\label{ch:lattices}
+
+\section{The Stepanov model}\label{sec:stepanov}
+\Kind{precise}
+\begin{theorem}[Stepanov, Bombieri]\label{thm:stepanov}
+For a smooth projective geometrically irreducible curve $X$ of genus $g$ over $\F_q$, $|\#X(\F_q)-q-1|\le Cg\sqrt q$. In the proof an auxiliary function vanishes to order $M$ at the rational points, and the two error terms balance at $M=\sqrt q$.
+\end{theorem}
+\Deps{---}
+\Sources{\A\ \S3.1, Thm.~3.1; \Ru\ \S I.2; \K\ \S\S3.1--3.3; \Z\ \S1; \cite{stepanov1969,bombieri1974}.}
+\St{none}{rec}{A}{classical; proved in prose [\A]}
+\Expand{The proof, as the template of the route.}
+
+\section{The slope inequality over \texorpdfstring{$\Zz$}{Z} and a Chebyshev determinant}\label{sec:slopeZ}
+\Kind{precise}
+\begin{theorem}[\A\ Lemma~3.2, Thm.~3.3, Prop.~3.4]\label{thm:slopeZ}
+For Euclidean lattices, $\hat\mu_{\max}$ is finite, and Bost's slope inequality holds over $\Zz$. For every $n\ge1$, $n\,\psi(2n-1)\ge\log(1/\det H_n)$, where $H_n$ is the Hilbert matrix.
+\end{theorem}
+\Deps{---}
+\Sources{\A\ \S\S3.2--3.3; \Ru\ \S\S I.2--I.3; \K\ \S\S6.1--6.3.}
+\St{none}{rec}{A}{}
+\Expand{The proofs.}
+
+\section{Hermitian lattices over number fields and Harder--Narasimhan theory}\label{sec:HN}
+\Kind{partial}
+\begin{theorem}[\G\ Thm.~6.23]\label{thm:HN}
+For a lattice under an injective realisation, $\deg$ is supermodular; $\mu_{\max}$ and $\mu_{\min}$ are characterised by sublattices; the Harder--Narasimhan step is saturated and maximal. The normalised slope of the development is twice Bost's normalised slope. The slope inequality over the ring of integers of a number field is \pend\ in prose (\A\ \S10).
+\end{theorem}
+\Deps{\S\ref{sec:slopeZ}.}
+\Sources{\G\ Defs.~6.19--6.21, Remark~6.22, Thm.~6.23; \K\ \S\S6.2, 11.1--11.2; \Z\ \S\S4.3--4.4.}
+\St{third}{nt}{}{statement only [\G]}
+\Expand{Harder--Narasimhan theory for Hermitian $\mathcal O_K$-lattices.}
+
+\section{Bost's slope inequality}\label{sec:bost}
+\Kind{precise}
+\begin{theorem}[\G\ Thm.~6.24]\label{thm:bost}
+For a $K$-linear map $\varphi\colon V\to W$ of framed spaces and a finitely generated $A\subseteq V$ with $\varphi(A)\ne0$: $\mu_{\min}(A)-h(\varphi)\le\mu_{\min}(\varphi(A))$, and $\mu_{\max}(A)\le\mu_{\max}(B)+h(\varphi)$ for $B\supseteq\varphi(A)$ if $\varphi|_A$ is injective.
+\end{theorem}
+\Deps{\S\ref{sec:HN}.}
+\Sources{\G\ Thms.~6.24, 6.25; \A\ \S\S3.2, 4.6; \Z\ \S4.4; \cite{bost1996}.}
+\Lean{\lean{slope_inequality_general}, \lean{DescentSlope} \perJ.}
+\St{third}{nt}{}{statement and structure [\G]; on the external boundary of \Aext}
+\Expand{The proof.}
+
+\section{Accounting: from inequalities between slopes to a bound for the sum over primes}\label{sec:accounting}
+\Kind{precise}
+\begin{proposition}[accounting; two groupings]\label{prop:accounting}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item (\A\ Prop.~4.1) Seven inequalities (4.1)--(4.7) between the slopes, heights and local terms of the lattices $N_u$ and $R^\vee$ bound the sum $S$ over primes by its main term, with an error of the three shapes $x\ell/m$, $mx^{c\eps}$ and $x\ell m/k$.
+\item (\G\ Thm.~6.8) The eleven size hypotheses (H1)--(H11) on a slope record imply $\ASK(u_0)\le\mathrm{Main}(u_0)+\mathrm{Err}_5(u_0)$.
+\end{enumerate}
+\end{proposition}
+\Deps{\S\ref{sec:bost}.}
+\Sources{\A\ Result~2, Props.~4.1, 4.2; \Ru\ \S\S I.5--I.7, \S III.7 (the size inequality from eleven named inputs); \K\ \S\S11.3--11.4; \Z\ \S\S4.5--4.6; \G\ Defs.~6.4--6.5, Thms.~6.1, 6.8, Lemmas~6.9--6.14.}
+\St{third}{rec}{A, G}{real-number bookkeeping}
+\Disagree{seven inequalities against eleven hypotheses; the correspondence is \pend. \G\ warns that the hypotheses, taken abstractly, are equivalent to the conclusion up to errors (a proved data-completion statement), so the content lies in tying the fields to genuine lattice invariants (Part~\ref{part:chain}).}
+\Expand{The accounting and a table matching (4.1)--(4.7) with (H1)--(H11).}
+
+\section{Why the exponent is one half}\label{sec:onehalf}
+\Kind{precise}
+\begin{proposition}\label{prop:onehalf}
+The first two error shapes of Proposition~\ref{prop:accounting}(a) balance at $m=\sqrt x$; this is Stepanov's balance with the length of the chain in the role of the multiplicity.
+\end{proposition}
+\Deps{\S\ref{sec:accounting}, \S\ref{sec:ranks}.}
+\Sources{\A\ (4.10), Result~2; \Ru\ \S I.8; \Z\ \S6.1; \K\ \S4.3; \G\ Remark~6.18.}
+\St{third}{rec}{A}{}
+\Expand{The balance.}

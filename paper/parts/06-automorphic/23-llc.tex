@@ -1,0 +1,33 @@
+\chapter{A partial local Langlands correspondence}\label{ch:llc}
+
+\section{Good representations and the laws}\label{sec:llc-laws}
+\Kind{precise}
+\begin{definition}[\G\ Defs.~9.13--9.15]\label{def:llc}
+An irreducible cuspidal representation is \emph{good} if it is a character of $\GL_1(F)$, or if $F\cong\Q_p$ and it is a twist of a depth-zero cuspidal representation. A partial reciprocity map satisfies (R1) dimension, (R2) characters, (R3) the Langlands classification, (R4) cuspidal to irreducible, (R5) unramified twists, (R6) the absolute central character, (R7) twisting, determinant, duality, injectivity and tameness for good arguments only, and (R8) the type law given by Green's character formula.
+\end{definition}
+\Deps{Chapters~\ref{ch:lit-gln}, \ref{ch:lit-finite}.}
+\Sources{\G\ Defs.~9.13--9.15.}
+\St{third}{na}{}{definitions}
+\Expand{The definitions.}
+
+\section{Existence, and uniqueness on good representations}\label{sec:llc-exist}
+\Kind{precise}
+\begin{theorem}[(LLC$^-$); \G\ Thms.~9.16, 9.17, Prop.~9.18]\label{thm:llc}
+At every finite place of every number field there is a partial reciprocity map. Any two agree on the good representations, and there they agree with the correspondence of Harris--Taylor and Henniart.
+\end{theorem}
+\Deps{\S\ref{sec:llc-laws}.}
+\Sources{\G\ \S\S9.3.2--9.3.4; \J\ (``this map is not the local Langlands correspondence'').}
+\Lean{\lean{RecTExists}, \lean{IsRecT} \perJ; \lean{recTExists} \ours\ (in the assembly of \S\ref{sec:assembly}).}
+\St{third}{rec}{G}{in three steps}
+\Expand{The proof.}
+
+\section{Placeholder values, and why they are inert}\label{sec:llc-junk}
+\Kind{precise}
+\begin{proposition}[\G\ Prop.~9.19]\label{prop:junk}
+On a cuspidal representation that is not good the constructed map takes a placeholder value $J_n\otimes|\cdot|^{e(x)}$. No condition of (LG) other than the dimension is ever activated at such a value.
+\end{proposition}
+\Deps{\S\ref{sec:llc-exist}, \S\ref{sec:lg-statement}.}
+\Sources{\G\ \S9.3.3(b), Prop.~9.19, Remark~9.20.}
+\St{third}{rec}{G}{}
+\Disagree{\Z\ cites the local Langlands correspondence as the classical theorem; this manuscript follows the formal content.}
+\Expand{The proof.}

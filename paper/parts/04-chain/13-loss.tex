@@ -1,0 +1,31 @@
+\chapter{The loss and non-degeneracy}\label{ch:loss}
+
+\section{Non-degeneracy of Hecke operators}\label{sec:lpprime}
+\Kind{precise}
+\begin{theorem}[\lean{LPprime}]\label{thm:lpprime}
+A Hecke operator $y_o$ attached to a Frobenius orbit $o$ at $p$ is non-degenerate, up to a bounded power of $p$, on a share $1-\kappa$ of the rank. Hence the sublattice $N^P_w$ built from the images of $y^m_o$ has $\len(M^{\mathrm{ram}}_w/N^P_w)\le\ord_w(p)\,d\,(\tau(w)+\mathrm{io}(w))$.
+\end{theorem}
+\Deps{Chapters~\ref{ch:lit-gln}, \ref{ch:lit-finite}.}
+\Sources{\A\ \S4.5, (4.11); \Aext\ V10 (standard monomial theory; the constants of the extremal projector are unchecked).}
+\St{third}{rec}{A}{}
+\Expand{The proof from standard monomial theory, Pieri and branching rules and the extremal projector.}
+
+\section{The lower bound for the gains}\label{sec:linkg}
+\Kind{partial}
+\begin{proposition}[\lean{LinkG}, \lean{SlopesN}]\label{prop:linkg}
+The gains of the lifts together are bounded below (\lean{LinkG}, proved without the theta kernels). The colength bound and the degree formula (4.15) of \A\ give \lean{SlopesN}, which is hypothesis (4.2). The exact form of \lean{LinkG} is \pend.
+\end{proposition}
+\Deps{\S\ref{sec:lpprime}, \S\ref{sec:linkdiv}.}
+\Sources{\A\ \S4.5, (4.15); \J\ Table~3, step 10; \G\ \S6.8.4 (the link condition (LG) and a small-share loss argument, not traced).}
+\St{third}{rec}{A}{}
+\Expand{The statement and proof.}
+
+\section{The loss bound}\label{sec:lossbound}
+\Kind{precise}
+\begin{statement}[\G\ (H8)]\label{st:loss}
+$\ASK(u_0)-\mathrm{Ga}(u_0)\le c_{\mathrm{Loss}}\,n_T\,m\,b\,x^{e_{\mathrm{Loss}}\eps}$, with $e_L=0$ on the live chain.
+\end{statement}
+\Deps{\S\ref{sec:linkg}.}
+\Sources{\G\ Def.~6.5 (H8), \S6.8.4; \A\ \S4.5.}
+\St{third}{rec}{A}{a hypothesis whose upstream proof is not traced [\G]}
+\Expand{The derivation.}

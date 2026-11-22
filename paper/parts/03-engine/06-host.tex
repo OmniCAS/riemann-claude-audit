@@ -1,0 +1,32 @@
+\chapter{Host fields}\label{ch:host}
+
+\section{Frames and the host field}\label{sec:host-field}
+\Kind{precise}
+\begin{proposition}[the field]\label{prop:host-field}
+Let $\psi$ be a primitive character of conductor $M$ and order $o$, let $q\equiv3\pmod 8$ and $d\equiv7\pmod{16}$ be primes with $q\mid d+1$ and $p\mid d+1$ for every odd prime $p\le Y^{\eps/5}$, and let $e$ satisfy $x^{2+8\eps}\le 2^e\le 2x^{2+8\eps}$. There is an abelian CM field $E$ of degree $4n$, with $x^{2+8\eps}\le n\le 2x^{2+8\eps}$ and $\Gal(E/\Q)\cong\{\pm1\}^2\times A$, ramified only above $2$, $M$, $q$ and $d$, whose characters trivial on the $2$-power cyclotomic part are the twists $\xi\,(\cdot/q)^i(\cdot/d)^j$, $\xi\in\langle\psi\rangle$.
+\end{proposition}
+\Deps{Chapter~\ref{ch:primes} (the choice of $q,d$).}
+\Sources{\A\ \S9.3, Prop.~9.5, R5; \J\ \S\S3.4, 3.8; \K\ \S\S7.1--7.5; \Z\ \S3.1; \N\ \S5; \G\ Defs.~4.4, 4.6, Remark~4.7, Def.~5.5.}
+\Lean{\lean{IsChiField}, \lean{HostExW}, \lean{hostOfFieldOf} \perA.}
+\St{third}{rec}{A}{\G\ did not trace the construction}
+\Expand{The construction of $E$, its Galois group, the congruence conditions and why each is needed.}
+
+\section{Explicit class field theory: inertia and Frobenius}\label{sec:host-cft}
+\Kind{precise}
+\begin{proposition}[host facts]\label{prop:host-facts}
+With $S$ the primes dividing $Q_Sq$, the class-field datum of a host satisfies: $I_p=0$ for $p\notin S\cup\{d\}$; $I_p\subseteq\Phi$ and $\mathrm{Fr}_p\in\Phi$ for $p\in S$; $I_d=\{0,\mathrm{sgc}_0\}$.
+\end{proposition}
+\Deps{\S\ref{sec:host-field}.}
+\Sources{\G\ Prop.~4.9; \A\ \S9.3.}
+\St{third}{rec}{G}{}
+\Expand{The proof from the Artin map on $(\Zz/N)^\times$ and quadratic reciprocity.}
+
+\section{The Fourier dictionary}\label{sec:dictionary}
+\Kind{precise}
+\begin{proposition}\label{prop:dictionary}
+If $\ell$ is compatible with the host $H$, then $G^\Psi_{D_H,\ell}(\psi,y)=G_{\mathrm{prim}(\mathrm{chr}\,\psi)}(y)$ for every character $\psi$ of $E_0\times A$ and every $y$.
+\end{proposition}
+\Deps{\S\ref{sec:host-cft}, \S\ref{sec:G-def}.}
+\Sources{\G\ Prop.~4.12 (statement and the beginning of the proof only); \A\ \S7.2.}
+\St{third}{nt}{}{statement with a proof sketch}
+\Expand{The dictionary between characters of the host and primitive Dirichlet characters.}

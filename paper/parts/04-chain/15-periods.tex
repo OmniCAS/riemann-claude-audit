@@ -1,0 +1,46 @@
+\chapter{Periods, seesaw and the Bessel identity}\label{ch:periods}
+
+\section{Bessel periods and interlacing weights}\label{sec:ggp}
+\Kind{precise}
+\begin{proposition}\label{prop:ggp}
+For $\U(n)\subset\U(n+1)$ the space of intertwiners has dimension one for interlacing weights and zero otherwise.
+\end{proposition}
+\Deps{Chapter~\ref{ch:lit-real}.}
+\Sources{\J\ Table~3, step 7; \K\ \S5.5; \Z\ \S4.}
+\Lean{\lean{comult_unitary} (\lean{AVT/Proofs/FoundationProofs/BranchesAlongOfIrreducible.lean:123}) \perJ.}
+\St{third}{nt}{}{statement only}
+\Expand{The branching law and the Bessel functionals.}
+
+\section{Seesaw identities along the whole chain}\label{sec:seesaw-chain}
+\Kind{partial}
+\begin{statement}\label{st:seesaw}
+The Bessel period of the iterated lift is an iterated integral of column periods, and linear relations between periods pass from the top of the chain to the bottom. The seesaw value is $c_V(j)=\kappa\,\mathrm{sc}_j\,\mathrm{sc}_{j+1}\,c_Qc_Gc_T$, by six exact identities. The local laws at the finite places are \pend.
+\end{statement}
+\Deps{\S\ref{sec:ggp}, Chapter~\ref{ch:lit-theta}.}
+\Sources{\A\ \S4.7, PC-4; \J\ \S4.3; \Ru; \Z; \K\ \S5.5; \G\ \S7.8.3; \cite{kudla1984,rallis1984}.}
+\Lean{\lean{unfoldings_of_chain}, \lean{iter_colPer}, \lean{MainX} \perJ\ \noref; \lean{MIstar2}, \lean{valX}, \lean{GlobalTheory.TriStep.tri} \perA.}
+\St{third}{rec}{A, above PC-4}{reconstructed above PC-4 [\A]}
+\Disagree{\G\ found no formal statement of this kind; \J\ and \A\ name the declarations. The version with declaration names is to be preferred, after a check in the source.}
+\Expand{The identities, and the finite-place package PC-4.}
+
+\section{Proportionality of theta integrals}\label{sec:thetaagree}
+\Kind{pending}
+\begin{statement}\label{st:thetaagree}
+On a unitary group that is not quasi-split, the theta integrals from two spaces are proportional, and the constant changes in a prescribed way when a hyperbolic plane is added or removed. \pend\ (exact form).
+\end{statement}
+\Deps{Chapter~\ref{ch:lit-theta}.}
+\Sources{\J\ \S4.3; \G\ Thm.~7.33 (the input $h_A$).}
+\Lean{\lean{ThetaIntegralsAgree} \perJ\ \noref.}
+\St{third}{nt}{}{statement only}
+\Expand{The exact statement.}
+
+\section{The Bessel identity}\label{sec:besselid}
+\Kind{precise}
+\begin{statement}[\lean{BesselId}]\label{st:besselid}
+$B_u(\varphi,F)=a_u\,\mathrm{bes}_S(U_u\varphi,VF)$ with isometries $U_u$, $V$ and scalars $a_u\ne0$.
+\end{statement}
+\Deps{\S\ref{sec:seesaw-chain}, \S\ref{sec:order}.}
+\Sources{\A\ \S\S4.6--4.7; \J\ Table~3, step 12; \G\ Def.~7.4.}
+\Lean{\lean{BesselId}, \lean{JointCondition}, \lean{SeeLast} \perA, \perJ.}
+\St{third}{rec}{A}{}
+\Expand{The proof.}

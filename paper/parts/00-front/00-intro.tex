@@ -18,25 +18,27 @@ The statements themselves are set in numbered theorem environments, so that late
 \subsection*{What this manuscript does not claim}
 No human-reviewed complete written proof of this argument exists, and this text is not one. Nothing here asserts that the Riemann Hypothesis has been proved. The only part that this project has machine-checked itself is the endgame of Chapter~\ref{ch:endgame}. The machine check of the whole development is reported by third parties and was partly still running at the time of writing (Appendix~\ref{app:verification}). The mathematics has not been reviewed by anyone in full.
 
-\section{Status labels}\label{sec:labels}
+\section{What is proved where}\label{sec:labels}
 
-\begin{center}\small
-\begin{tabular}{@{}R{0.2\linewidth}R{0.74\linewidth}@{}}
-\toprule
-\multicolumn{2}{@{}l}{\emph{Machine}}\\
-certified (ours) & checked by this project with the comparator; the only axioms are \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} \cite{audit}.\\
-third-party & part of the whole development, which third parties report as accepted by several checkers, some full runs still pending \cite{mit-verification}; not reproduced by us.\\
-Mathlib & a theorem of Lean's mathematical library.\\
-\midrule
-\multicolumn{2}{@{}l}{\emph{Mathematics}}\\
-proved in prose [X] & the reconstruction X gives a complete conventional proof.\\
-reconstructed [X] & read from the Lean text and written in ordinary mathematics down to classical statements or named published theorems, in the sense of \A.\\
-reconstructed above PC-$n$ & the same, down to the internal package PC-$n$ of \A, whose proof bodies are still unread.\\
-statement only & an exact statement and the structure of the proof are known; the proof has not been traced.\\
-not traced / not found & nobody has traced it, or it was not found in the traced parts.\\
-\bottomrule
-\end{tabular}
-\end{center}
+The final theorems are statements in Lean; whether the argument behind them is understood is a different question. We use four labels:
+\begin{itemize}[nosep]
+\item \Lours: checked by this project with the comparator, hence by Lean's kernel, with the three standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} \cite{audit}. Only the endgame (Chapter~\ref{ch:endgame}) has this label.
+\item \Lthird: part of the whole development, which third parties report as accepted by several checkers \cite{mit-verification}, some full runs still pending at the time of writing; not reproduced by us. Every theorem of the development has this label, including the deep statement and the 185 literature inputs.
+\item \Lrec{X}: a written account exists, in the text X (Section~\ref{sec:sources}). It is either a complete conventional proof or a reconstruction from the Lean text down to classical statements or named published theorems. ``Above PC-$n$'' means that the reconstruction stops at an internal package PC-$n$ of \A\ whose proof bodies have not been read.
+\item \Lnt: no written proof has been traced; the statement may be known exactly.
+\end{itemize}
+No section has been reviewed by a human referee, and none of these labels says that the mathematics is correct.
+
+Each section also records the kind of statement it proves (\emph{precise}, \emph{partial}, \emph{to be supplied}, or \emph{none} for definitions, surveys and audits), and ends with a box \daibu\ / \emph{To be written} that reserves the room for its expansion. The size of the outline and its status by part:
+\input{parts/00-front/size-table}
+\noindent Table~\ref{tab:status} below lists every statement of Parts~\ref{part:statements}--\ref{part:automorphic} with its status, and the chapters of Part~\ref{part:literature} in one line each. Appendix~\ref{app:results} gives the Lean anchors.
+
+\begingroup
+\renewcommand{\tablename}{Table}
+\refstepcounter{table}\label{tab:status}
+\noindent\textbf{Table~\thetable.} Status of the statements.
+\input{parts/00-front/status-table}
+\endgroup
 
 \section{Sources}\label{sec:sources}
 

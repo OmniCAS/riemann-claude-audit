@@ -1,0 +1,73 @@
+\chapter{The plus part}\label{ch:plus}
+
+\section{Reduction to Dirichlet characters and the case split}\label{sec:plus-split}
+\Kind{precise}
+\begin{proposition}\label{prop:plus-split}
+One has $s^+_D(e)\,e_{\mathcal O}\le\sum_{\psi\in X_e}V^*(e,\psi)$, by Shapiro's lemma and inflation--restriction. With the bad set $B_\chi$ defined as in \G, every triple $(\ell,e,\psi)$ falls into one of the Cases I, Z, II, III, IV and V, and the outer and inner sums are bounded accordingly.
+\end{proposition}
+\Deps{\S\ref{sec:split}.}
+\Sources{\G\ \S8.6 (Defs.~8.22--8.30, Props.~8.27, 8.31, 8.35, 8.36); \Z\ \S5.4; \J\ \S5.2.}
+\St{third}{rec}{G}{at the level of the reductions}
+\Expand{The reduction and the cases.}
+
+\section{Case I: Eisenstein congruences for \texorpdfstring{$\U(3)$}{U(3)}, a height argument and Kato}\label{sec:case1}
+\Kind{partial}
+\begin{statement}[(OC), (\texorpdfstring{$\Sigma$}{Sigma}C), (Ka)]\label{st:case1}
+The one-character congruence bound: $V(e,\psi)\le2\sum_{\rho\in X}v_\ell(\mathrm{tr}\,\rho(\sigma)-t_\sigma)$ for a finite set $X$ of admissible $\rho$. The summed congruence bound (from (OC), a count of automorphic eigensystems and two auxiliary primes). Kato's vanishing statement: $H^1_f(\Q,W(1))=0$ and $H^1_f(\Q,W\otimes\theta)=0$ in a CM, ordinary, Eisenstein-congruent case. The plus part is bounded polynomially (\lean{CorGK}). The exact hypotheses are \pend.
+\end{statement}
+\Deps{Chapter~\ref{ch:lit-autgal}.}
+\Sources{\G\ Defs.~8.38--8.41, Prop.~8.43, Remarks~8.40, 8.42; \J\ \S\S5.2--5.4; \A\ \S4.6; \Aext\ V3, V4; \cite{kato2004}.}
+\Lean{\lean{CorGK} \perJ\ \noref; \lean{KatoTwoW} (of the standard strength of Kato's theorem, per a remark on Zulip) \perR; \lean{exists_admissible_hecke_projection_nonvanishing} \perA.}
+\St{third}{rec}{A, small leaves remain}{not traced [\G]; reconstructed with small leaves remaining [\A]}
+\Expand{The statements and proofs.}
+
+\section{Cases II and III: automorphy for \texorpdfstring{$\GSp_4$}{GSp4}}\label{sec:case23}
+\Kind{precise}
+\begin{statement}[(Sp4)]\label{st:sp4}
+For every good deformation datum of the case determined by $(h,e,\psi)$, the deformation ring is finite over $\mathcal O$ in weight $0$, no reducible point with block-diagonal image spans the full matrix algebra of the first block, and all irreducible points are automorphic, attached to cuspidal representations of $\GSp_4$.
+\end{statement}
+\Deps{Chapter~\ref{ch:lit-autgal}.}
+\Sources{\G\ Prop.~8.44, Def.~8.45, Remark~8.46; \A\ \S4.6 (rank four has its own chain); \Aext\ V15.}
+\St{third}{rec}{A, small leaves in rank four}{not traced [\G]; reconstructed, small leaves in rank four [\A]}
+\Expand{The deformation problem and the proof.}
+
+\section{Case V: \texorpdfstring{$R=\mathbb T$}{R=T} for three-dimensional representations}\label{sec:case5}
+\Kind{precise}
+\begin{statement}[(RT3)]\label{st:rt3}
+For every imaginary quadratic $K$ and every deformation problem for three-dimensional representations of residual Eisenstein type, the weight-$0$ part of the universal deformation ring is a finite $\mathcal O$-module, and every point of type~I is automorphic, attached to a cuspidal representation of $\GL_3(\mathbb A_K)$.
+\end{statement}
+\Deps{Chapter~\ref{ch:lit-autgal}.}
+\Sources{\G\ Prop.~8.47, Def.~8.48, Remark~8.49; \A\ \S4.6 (Greenberg--Wiles, Mazur's presentation, Bellaïche--Chenevier generalised matrix algebras, Chebotarev); \cite{thorne2015}.}
+\Lean{\lean{P3core}, \lean{x1}, \lean{red}, \lean{V0ok} \perA.}
+\St{third}{rec}{A}{not traced [\G]; reconstructed [\A]}
+\Disagree{\G\ organises the plus part by cases and by the statements (RT3), (Sp4), (OC); \A\ by the valuations of traces at the automorphic points of a deformation ring. The two accounts have to be merged.}
+\Expand{The statement and the proof.}
+
+\section{Case IV and the layer bound}\label{sec:case4}
+\Kind{precise}
+\begin{proposition}[\G\ Prop.~8.33]\label{prop:case4}
+For $\ell\in B_\chi$ and a layer bound $\mathrm{LB}_\chi(\ell,j,t,B)$, $\sum_{e<t}V(e,\psi)\le B+(N_ht)^C$ for the characters of Case~IV.
+\end{proposition}
+\Deps{\S\ref{sec:iwasawa}.}
+\Sources{\G\ Def.~8.32, Prop.~8.33 (the construction of the field $L_1$ not traced).}
+\St{third}{nt}{}{statement only}
+\Expand{The proof.}
+
+\section{Crystalline lattices and Wach modules: the exponents of \texorpdfstring{\texttt{LinkN}}{LinkN}}\label{sec:wach}
+\Kind{partial}
+\begin{statement}\label{st:wach}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item A torsion bound for crystalline extensions, with a constant logarithmic in the Hodge weights.
+\item A $\gamma$-descent along a generator of the cyclotomic Galois group, with $\lfloor H/(l-1)\rfloor+v_l(\lfloor H/(l-1)\rfloor!)\le Hl/(l-1)^2$.
+\item The Wach realisation through Berger's filtration conditions.
+\item Theorems B and C: two local lifting theorems for Wach modules with alternating Hodge jumps.
+\item The integrality of theta series of level structures.
+\end{enumerate}
+The exact statements of B and C are \pend.
+\end{statement}
+\Deps{Chapter~\ref{ch:lit-padic}.}
+\Sources{\A\ \S4.6, \Amap\ Stage~8, PC-3, PC-7; \Aext\ V8.}
+\Lean{\lean{torsion_bound_of_weight_hyp}, \lean{coreWA}, \lean{series_bound}, \lean{SerN}, \lean{LevC.secCrit_all}, \lean{expCrit_D'} \perA.}
+\St{third}{rec}{A, above PC-3 and PC-7}{reconstructed above PC-3 and PC-7 [\A]; not discussed by \G}
+\Expand{The local $p$-adic Hodge theory behind \lean{LinkN}.}

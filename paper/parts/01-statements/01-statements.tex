@@ -1,0 +1,55 @@
+\chapter{The exact statements}\label{ch:statements}
+
+\section{The zeta function and Dirichlet \texorpdfstring{$L$}{L}-functions in Mathlib}\label{sec:defs}
+\Kind{review}
+\begin{definition}[the objects of the final statements]\label{def:zeta-L}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $\zeta=$ \lean{riemannZeta} is the meromorphic continuation of $\sum_{n\ge1}n^{-s}$ to $\C\setminus\{1\}$. At $s=1$ it is given the conventional value $\zeta(1)=(\gamma-\log 4\pi)/2\neq0$.
+\item For a Dirichlet character $\chi$ modulo $N\ge1$, $L(s,\chi)=$ \lean{DirichletCharacter.LFunction} is the continuation of $\sum_{n\ge1}\chi(n)n^{-s}$, with $\chi(n)=0$ for $(n,N)>1$. No primitivity is assumed. For imprimitive $\chi$ the Euler factors at the primes dividing $N$ are missing compared with the primitive character $\chi^*$.
+\item $\Lambda(s,\chi)=\gamma_\chi(s)L(s,\chi)$, with $\gamma_\chi(s)=\Gamma_\R(s)$ or $\Gamma_\R(s+1)$ according to the parity of $\chi$, and $\Gamma_\R(s)=\pi^{-s/2}\Gamma(s/2)$.
+\item For the unique character modulo $1$, $L(s,1)=\zeta(s)$.
+\end{enumerate}
+\end{definition}
+\Deps{---}
+\Sources{\G\ \S\S1.5.2, 2.1; \K\ \S\S1.1--1.6.}
+\Lean{Mathlib, \lean{Mathlib/NumberTheory/LSeries/RiemannZeta.lean}, \lean{Mathlib/NumberTheory/LSeries/DirichletContinuation.lean}; \lean{src/Statements.lean} imports only Mathlib \ours.}
+\St{third}{na}{}{definitions}
+\Expand{The definitions, the conventional value at the pole, and the comparison with textbook conventions.}
+
+\section{The five final theorems}\label{sec:final}
+\Kind{precise}
+\begin{theorem}[the final statements of the development; claimed]\label{thm:final}
+\leavevmode
+\begin{enumerate}[nosep,label=(S\arabic*)]
+\item \lean{RiemannHypothesis}: if $\zeta(s)=0$, $s\notin\{-2,-4,\dots\}$ and $s\ne1$, then $\Re s=\frac12$. The development proves this twice, once in Mathlib's form and once in an unfolded form.
+\item For every $N\ge1$, every Dirichlet character $\chi$ modulo $N$ and every $s$ with $\Re s>\frac12$ and ($\chi\ne1$ or $s\ne1$), $L(s,\chi)\ne0$.
+\item For every Dirichlet character $\chi$ and every $s$ with $0<\Re s<1$ and $L(s,\chi)=0$, $\Re s=\frac12$.
+\item The same as (S3) for primitive $\chi$.
+\end{enumerate}
+\end{theorem}
+\Deps{\S\ref{sec:defs}.}
+\Sources{\Aud\ \S\S0, 3; \G\ \S2.1.2; \J\ \S2.1; \A\ Stage 12 (\Amap).}
+\Lean{\lean{src/Main.lean}, \lean{src/Statements.lean} \ours; in the community version the proofs read \lean{Claim.zeta}, \lean{Claim.strip} \perR.}
+\St{third}{na}{}{the statement comparisons by con-leche and con-ron (\texttt{--compare}) and the statement and axiom stages of \texttt{lake comparator} passed; our static audit confirms that the statements use only Mathlib's definitions}
+\Expand{The three remarks of \G\ Remark~2.1: why the hypothesis $s\neq1$ is harmless, and why the imprimitive characters do not change the strength of (S2)--(S4).}
+
+\section{Comparison with the statement of GRH in the literature; scope}\label{sec:scope}
+\Kind{pending}
+\begin{statement}[equivalence with a reference statement]\label{st:grh-equiv}
+Statements (S2)--(S4) are equivalent to the Dirichlet case of \lean{GRH.generalized_riemann_hypothesis} in the formal-conjectures repository. \pend\ (the exact form of the equivalence, including the zeros with $\Re s\le 0$).
+\end{statement}
+\Deps{\S\ref{sec:final}, \S\ref{sec:endgame-main}.}
+\Sources{\Res\ \S4.2; community repository issue \#34; Zulip discussion of the GRH statement.}
+\St{none}{nt}{}{to be supplied; the scope excludes Dedekind zeta functions, Hecke $L$-functions and general automorphic $L$-functions}
+\Expand{The equivalence with the reference statement and a precise description of the scope.}
+
+\section{Elementary equivalent forms}\label{sec:elementary}
+\Kind{precise}
+\begin{statement}[classical equivalents of RH]\label{st:elementary}
+RH is equivalent to $|\psi(x)-x|<\frac1{8\pi}\sqrt x\log^2x$ for $x\ge 73.2$ \cite{schoenfeld1976}, and to Robin's inequality $\sigma(n)<e^\gamma n\log\log n$ for $n>5040$.
+\end{statement}
+\Deps{\S\ref{sec:final}.}
+\Sources{\Res\ (suggestions on Zulip of statements that need no $L$-functions; the merge with a formalisation of Robin's criterion).}
+\St{third}{na}{}{for the merged Robin statement; not reproduced; literature}
+\Expand{Optional: the classical derivations, as a cross-check of the meaning of the final statement.}

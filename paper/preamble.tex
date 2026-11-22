@@ -18,7 +18,7 @@
 
 % Lean declarations and file names, printed verbatim and breakable.
 \DeclareUrlCommand\lean{\urlstyle{tt}}
-\def\UrlBreaks{\do\.\do\/\do\_\do\-\do\:\do\*\do\=}\Urlmuskip=0mu plus 1mu
+\def\UrlBreaks{\do\.\do\/\do\_\do\-\do\:\do\*\do\=\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z}\Urlmuskip=0mu plus 1mu
 
 % Tate--Shafarevich group
 \DeclareFontFamily{U}{wncy}{}
@@ -52,11 +52,26 @@
 \newcommand{\Deps}[1]{\par\noindent\textsc{Depends on:} #1\par}
 \newcommand{\Sources}[1]{\par\begingroup\raggedright\noindent\textsc{Sources:} #1\par\endgroup}
 \newcommand{\Lean}[1]{\par\begingroup\raggedright\noindent\textsc{Lean:} #1\par\endgroup}
-\newcommand{\Status}[2]{\par\noindent\textsc{Status:} machine --- #1; mathematics --- #2.\par}
+% Status labels (Section 0.2): certified by us; machine-checked by third parties; reconstructed in prose (by which text); not traced.
+\newcommand{\stag}[2]{\colorbox{#1!12}{\strut\footnotesize\textsf{#2}}}
+\newcommand{\Lours}{\stag{green!60!black}{certified by us}}
+\newcommand{\Lthird}{\stag{blue!70!black}{machine-checked by third parties}}
+\newcommand{\Lrec}[1]{\stag{violet}{reconstructed in prose}\if\relax\detokenize{#1}\relax\else{} {\footnotesize\textsf{[#1]}}\fi}
+\newcommand{\Lnt}{\stag{red!70!black}{not traced}}
+\makeatletter
+\newcommand{\Lmach}[1]{\@nameuse{Lm@#1}}
+\@namedef{Lm@ours}{\Lours\ }\@namedef{Lm@third}{\Lthird\ }\@namedef{Lm@none}{}
+\newcommand{\Lprose}[2]{\@nameuse{Lp@#1}{#2}}
+\@namedef{Lp@rec}#1{\Lrec{#1}}\@namedef{Lp@nt}#1{\Lnt}\@namedef{Lp@na}#1{}
+\makeatother
+% \St{ours|third|none}{rec|nt|na}{texts}{note}
+\newcommand{\St}[4]{\par\noindent\textsc{Status:} \Lmach{#1}\Lprose{#2}{#3}\if\relax\detokenize{#4}\relax\else\ \textit{#4.}\fi\par}
 \newcommand{\Disagree}[1]{\par\noindent\textsc{Reconstructions differ:} #1\par}
 % A visible stub: the room reserved for the expansion of the section.
-\newcommand{\Expand}[1]{\par\medskip\noindent\fcolorbox{orange!70!black}{orange!8}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small\textbf{To be written.} #1}}\par\medskip}
-\newcommand{\pend}{\textbf{[to be supplied]}}
+\newfontfamily\cjkfont{FandolHei}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Regular,BoldItalicFont=*-Bold]
+\newcommand{\daibu}{{\cjkfont 待补}}
+\newcommand{\Expand}[1]{\par\medskip\noindent\fcolorbox{orange!70!black}{orange!8}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small\textbf{\daibu\ / To be written.} #1}}\par\medskip}
+\newcommand{\pend}{\textbf{[\daibu: to be supplied]}}
 
 % source abbreviations (see Section 0.1)
 \newcommand{\A}{\textsf{A}}

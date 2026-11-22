@@ -1,0 +1,52 @@
+\chapter{The window theorem: \texorpdfstring{$\ell=2$}{l=2}, bad primes and Iwasawa theory}\label{ch:window}
+
+\section{The Iwasawa bound and Ferrero--Washington}\label{sec:iwasawa}
+\Kind{precise}
+\begin{theorem}\label{thm:iwasawa}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item The tower condition implies the Iwasawa bound $(A)_{\ell,R}(L_0)$ (first and second bounds).
+\item The $\ell$-rank of the class groups is bounded along the cyclotomic $\Zz_\ell$-tower of an abelian field containing $\mu_\ell$; that is, $\mu=0$ (Ferrero--Washington). The key algebraic statement of the formal proof is $([\gamma]-1)^N\in(\theta_c,1+[-1],\ell)$.
+\end{enumerate}
+\end{theorem}
+\Deps{Chapter~\ref{ch:lit-galcoh}.}
+\Sources{\G\ \S8.8 (Def.~8.50, Props.~8.52, 8.54); \Z\ \S5.3; \K\ \S9.9; \cite{ferrero-washington}.}
+\Lean{\lean{FerreroWashington}; \lean{VWin} uses \lean{ferreroWashington} and not \lean{IwasawaModules/} \perR.}
+\St{third}{nt}{}{statement only [\G]; the formal proof of Ferrero--Washington deserves an independent audit}
+\Expand{The Iwasawa bound and the proof of $\mu=0$.}
+
+\section{Uniformity of \texorpdfstring{$R_0(M)$}{R0(M)} in the auxiliary primes}\label{sec:R0}
+\Kind{pending}
+\begin{statement}\label{st:R0}
+The number of exceptional $2$-adic twists is bounded independently of the auxiliary primes $(q,d)$, which grow with $X$. \pend\ (exact form and proof; otherwise $J$ would depend on $X$ and (V) would not follow).
+\end{statement}
+\Deps{\S\ref{sec:iwasawa}.}
+\Sources{\G\ \S8.8.1 (not traced; Kida's formula?).}
+\St{third}{nt}{}{not traced}
+\Expand{The uniformity.}
+
+\section{Exceptional twists and the window lemma}\label{sec:window-lemma}
+\Kind{precise}
+\begin{lemma}[window lemma]\label{lem:window}
+If $(A)_{\ell,R}(L_0)$ holds, there are at most $R$ exceptional twists. By pigeonhole on $R+1$ blocks of scales there is $Y\in[X^{1/J},X^{1/2}]$, $J=2^{R+2}(C_t/\eta)^R$, such that no exceptional twist falls in $(x^\eta,x^{C_t}]$ for $x\in[Y,Y^2]$; hence the window theorem (W).
+\end{lemma}
+\Deps{\S\S\ref{sec:iwasawa}--\ref{sec:R0}.}
+\Sources{\G\ \S\S8.8.2--8.8.3, Lemmas~8.55, 8.57, Thm.~8.58, Remark~8.59; \Z\ \S5.5; \K\ \S9.4.}
+\St{third}{rec}{G}{}
+\Disagree{the announcement chooses the Iwasawa tower ``using Behrend''; \G\ finds a plain pigeonhole here (see also \S\ref{sec:behrend}).}
+\Expand{The proof.}
+
+\section{Effective finiteness and Borel's theorem}\label{sec:borel}
+\Kind{precise}
+\begin{theorem}[(K)]\label{thm:K}
+For $\ell$ prime, $L$ totally complex containing $\mu_\ell$ ($\mu_4$ if $\ell=2$) and $e\ge1$, $H^2(G_{L,S_\ell},\Zz_\ell(e+1))$ is finite and
+\[
+\log\#H^2(G_{L,S_\ell},\Zz_\ell(e+1))\le\exp\bigl((2e[L:\Q])^{C_K}\log(2|d_L|)\bigr).
+\]
+The development derives it from a Borel rank bound (BO), which it proves.
+\end{theorem}
+\Deps{Chapter~\ref{ch:lit-galcoh}.}
+\Sources{\G\ Def.~8.66, Prop.~8.68, Remarks~8.67, 8.69; \J\ \S5.2; \Aext\ V3 (the test against $K_4(\Zz)$ and $K_8(\Zz)$ was not run); \cite{borel1974}.}
+\Lean{\texttt{Lemma K}, \lean{lemmaK}, \lean{ThmBab} \perJ\ \noref.}
+\St{third}{nt}{}{not traced [\G: ``a formal proof of Borel's theorem would be a major piece of work'']}
+\Expand{The proof from (BO), and (BO).}

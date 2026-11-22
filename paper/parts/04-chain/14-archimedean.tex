@@ -1,0 +1,77 @@
+\chapter{The archimedean side: heights, CM periods and covolumes}\label{ch:archimedean}
+
+\section{The height of the period map}\label{sec:height}
+\Kind{precise}
+\begin{proposition}\label{prop:height}
+The height of $B_u$ is at most the sum of the logarithms of the norms of the $m$ lifts, which yields the term $m\,\mathrm{ph}(a_t)$ in R2 and identifies $m$ with the number of lifts.
+\end{proposition}
+\Deps{\S\ref{sec:definite}.}
+\Sources{\A\ \S4.6; \Ru\ \S III.4 (the analytic part, with four passages conditional on the development); \K\ \S6.8.}
+\Lean{\lean{height_chain_atR} \perA.}
+\St{third}{rec}{A}{}
+\Expand{The proof.}
+
+\section{The CM period and Chowla--Selberg}\label{sec:chowla}
+\Kind{precise}
+\begin{proposition}\label{prop:chowla}
+$\log\Omega$ is a mean logarithmic period of the CM curve, given by the formula of Chowla and Selberg (Kronecker's limit formula averaged over the class group). Its term $L'/L(1,\chi_d)$ cancels against the same term of Proposition~\ref{prop:inert}.
+\end{proposition}
+\Deps{Chapter~\ref{ch:lit-cm}.}
+\Sources{\A\ \S4.6; \J\ Table~3, step 9; \Z\ \S4.5; \cite{chowla-selberg}.}
+\Lean{\lean{MeanPeriod} \perA; \lean{SiegelMassRatioCM} \perJ.}
+\St{third}{rec}{A}{}
+\Expand{The formula and the cancellation.}
+
+\section{The covolume bound}\label{sec:covolume}
+\Kind{partial}
+\begin{theorem}\label{thm:covolume}
+The slope of $R^\vee$ is bounded through covolumes of lattices of cusp forms on unitary Shimura varieties:
+\begin{enumerate}[nosep,label=(\alph*)]
+\item an effective arithmetic Hilbert--Samuel inequality (\lean{HSAt}), by a Chow-form determinant argument;
+\item a lower bound for mean volume slopes on deep covers, uniform in the level (\lean{DeepStR}). The uniformity rests on an exact identity at good primes, which reduces to
+\[
+\mathrm{ck}(\mathrm{Lie},W)+\mathrm{ck}(\omega,\omega^{\mathrm{HT}})=h_\tau-\lambda_\tau/(p-1),\qquad p^kh_\tau=h_{\mathrm{Fr}\tau}+\lambda_{\mathrm{Fr}\tau};
+\]
+\item a slope bound for the target lattice (\lean{FUN}), $\mu_{\max}(R)\le x^{C_H}b-\mathrm{mean}_v\log\kappa_v$.
+\end{enumerate}
+The exact statement of (b) is \pend.
+\end{theorem}
+\Deps{Chapters~\ref{ch:lit-shimura}--\ref{ch:lit-birational}.}
+\Sources{\A\ \S4.6 (Stage 7), PC-1, PC-2, PC-6; \J\ \S4.6, Thms.~4.1--4.2; \K\ \S11; \Z\ \S4.3.}
+\Lean{\lean{CovolumeBoundOfX}; \lean{VolumeTheoremX} \perJ\ \noref; \lean{HSAt}, \lean{DeepStR}, \lean{FUN}, \lean{L3}, \lean{exists_good_tower}, \lean{FamEx.TestPt.testFacts}, \lean{fun0Fit_of_leaves} \perA.}
+\St{third}{rec}{A; (b) above PC-1, PC-2; (c) above PC-6}{(a) reconstructed [\A]; (b) reconstructed above PC-1, PC-2; (c) reconstructed above PC-6}
+\Expand{The three parts, and the open packages PC-1, PC-2 and PC-6.}
+
+\section{Hilbert--Schmidt control and near-orthogonality}\label{sec:links}
+\Kind{partial}
+\begin{theorem}[\lean{LinkS}, Theorem~S]\label{thm:links}
+Poincaré series on the unitary group are nearly orthogonal. The proof uses the decay of Bessel transforms (Theorem~P, radial identities, a collapse of quantum determinants) and a pre-trace formula that counts discrete series (\lean{LinkS}, \lean{LinkIRR}). Different chains of lifts are nearly orthogonal off the degenerate orbits (Theorem~S). Precise constants are \pend.
+\end{theorem}
+\Deps{Chapter~\ref{ch:lit-real}.}
+\Sources{\A\ \S4.6, PC-5; \J\ \S4.5; \Ru\ \S III.8; \K\ \S\S6.4--6.6; \G\ Thm.~6.30.}
+\Lean{\lean{LinkS}, \lean{LinkIRR}, \lean{count_terms_gramClass_over_sublattice} \perA; \lean{TheoremSSelected} \perJ\ \noref; \lean{kExpTiedS_holds} (\lean{FLG/SiegelLatticeTheory/FlagStabilizerTensors/TheoremSConclusion.lean:84}) \perJ.}
+\St{third}{rec}{A; the counting above PC-5}{Theorem~P reconstructed [\A], small leaves remain; the counting reconstructed above PC-5}
+\Expand{The statements and proofs.}
+
+\section{The frame theorem}\label{sec:frame}
+\Kind{precise}
+\begin{theorem}[frame theorem; \G\ Thm.~6.26, \A\ (4.3)]\label{thm:frame}
+Let source lattices $N_i$ map into a target lattice $cc$ by maps $B_i$ with $h(B_i)\le h_i$, with weighted mean slope $s$, spread $u$, and $s-\mu_{\min}(cc)\le H$. If the maps are nearly isometric at one complex place (frame deviation at most $e$, trace ratio at most $1+\eta$, defect $\delta$), then
+\[
+s-\frac1{1-\delta}\Bigl(4u\log\Bigl(1+\frac Hu\Bigr)+(\eta+4\sqrt e)\,H\Bigr)\le\mu(cc).
+\]
+\end{theorem}
+\Deps{\S\S\ref{sec:HN}--\ref{sec:bost}, \S\ref{sec:links}.}
+\Sources{\G\ Thms.~6.26 (the four steps of the proof), 6.30; \A\ \S4.6, \S10; \K\ \S\S6.4--6.6.}
+\Lean{\lean{FrameF} \perA.}
+\St{third}{rec}{A}{called by \G\ ``the genuinely new slope estimate''}
+\Expand{The proof: Markov counting, images of Harder--Narasimhan pieces, linear algebra at one place, layer cake.}
+
+\section{The order of the dependencies}\label{sec:order}
+\Kind{precise}
+\begin{statement}\label{st:order}
+The pairing identity is established in the order \lean{LinkS} $\to$ \lean{PuNZ} $\to$ \lean{MIstar2} $\to$ \lean{BesselId} $\to$ \lean{LinkDIV}, \lean{FrameF}, which has no cycle.
+\end{statement}
+\Sources{\A\ \S1.2; \Amap\ Stage~6.}
+\St{third}{rec}{A}{}
+\Expand{The dependency order with references to the sections.}

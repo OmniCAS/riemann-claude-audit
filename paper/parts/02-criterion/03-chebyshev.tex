@@ -1,0 +1,52 @@
+\chapter{Smoothed Chebyshev functions}\label{ch:chebyshev}
+
+\section{Definitions}\label{sec:G-def}
+\Kind{precise}
+\begin{definition}\label{def:G}
+For $x\ge1$ put
+\[
+G(x)=G_\zeta(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x,
+\]
+and, for a non-trivial Dirichlet character $\chi$,
+\[
+G_\chi(x)=\sum_{n\le x}\Lambda(n)\,\Re\chi(n)\Bigl(\frac xn-1\Bigr)+\Re\frac{L'}{L}(1,\chi)\,x .
+\]
+The development contains three copies of these functions, and they agree.
+\end{definition}
+\Deps{\S\ref{sec:defs}.}
+\Sources{\A\ \S2.1, (2.1)--(2.2); \Ru\ \S I.1, Part~II \S1; \J\ \S3.1; \K\ \S\S2.1--2.2; \Z\ \S\S1.2, 2; \N\ \S2; \G\ Defs.~3.2--3.4, Lemma~3.5.}
+\Lean{\lean{Gz} (\lean{Formalism/StatementOC.lean:13}), \lean{An.gChi} (\lean{TGC/Analytic.lean:23}) \perJ.}
+\St{third}{rec}{A, G}{}
+\Disagree{none. The announcement's step 5 is exactly $G_\zeta$ (\J\ Table~3, \Ru\ \S I.9).}
+\Expand{The definitions, the agreement of the copies, and the heuristic $G(x)=-\sum_\rho x^\rho/(\rho(\rho-1))+O(1)$.}
+
+\section{Mellin transforms and poles}\label{sec:mellin}
+\Kind{precise}
+\begin{proposition}\label{prop:mellin}
+For $\Re s>1$ and $\chi\ne1$,
+\[
+\int_1^\infty \widehat G_\chi(y)\,y^{-s-1}\,dy=-\frac{\frac{L'}{L}(s,\chi)-s\,\frac{L'}{L}(1,\chi)}{s(s-1)},
+\]
+and similarly for $\zeta$. In $\Re s>0$ the transform of a positive combination has poles only at zeros, and at a real zero the residue is positive.
+\end{proposition}
+\Deps{\S\ref{sec:G-def}.}
+\Sources{\A\ \S2.1; \Ru\ Part~II \S1; \Z\ \S2.1; \K\ \S2.5; \G\ Prop.~3.8, Lemma~3.27, Prop.~3.28.}
+\St{third}{rec}{A, G}{}
+\Disagree{\G: the development proves no explicit formula, only the Mellin identity.}
+\Expand{The proof, and the pole data.}
+
+\section{Levels and positive combinations}\label{sec:levels}
+\Kind{precise}
+\begin{definition}\label{def:level}
+For a primitive $\psi$ of order $o$, the cyclotomic level $\mathrm{cyc}\,\psi$ consists of the primitive characters inducing the powers of $\psi$, each non-trivial one with weight $(3o+1)^{-1}$, and
+\[
+G_{\mathrm{cyc}\,\psi}=G_\zeta+\frac1{3o+1}\sum_{1\ne\xi}G_\xi .
+\]
+\A\ works with the combination $G_\Xi$ of its (7.9) for a finite set $\Xi$ of primitive characters containing $1$.
+\end{definition}
+\Deps{\S\ref{sec:G-def}.}
+\Sources{\A\ \S7.2, (7.9); \J\ \S3.2; \Z\ \S1.3; \K\ \S10.3; \G\ Defs.~3.11--3.15, Remarks~3.16, 3.20.}
+\Lean{\lean{Gm} (\lean{TGC/ExplicitFormulaErrorOfHostConditions.lean:38}) \perJ.}
+\St{third}{rec}{A, G}{}
+\Disagree{\G\ reports that a companion roadmap gives the cyclotomic level a distinguished character, which the formal definition does not. \G\ also notes that the window theorem does not use the positivity of the coefficients, whereas expositions motivate the weights by it.}
+\Expand{Definitions and the positivity remark.}

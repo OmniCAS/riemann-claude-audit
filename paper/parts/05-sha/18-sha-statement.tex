@@ -1,0 +1,41 @@
+\chapter{The statement (V) and its role in the chain}\label{ch:sha-statement}
+
+\section{Galois cohomology: the formal definitions}\label{sec:galcoh-defs}
+\Kind{precise}
+\begin{definition}\label{def:sha}
+For a number field $F$, a prime $\ell$, an $\ell$-adic cyclotomic datum $D$ and $e\in\Zz$,
+\[
+\Sha_D(e)=\ker\Bigl(H^1(G_S,\Q_\ell/\Zz_\ell(-e))\to\prod_{v\mid\ell}H^1(F_v,\Q_\ell/\Zz_\ell(-e))\Bigr),\qquad s_D(e)=\len_{\Zz_\ell}\Sha_D(e).
+\]
+This agrees with the standard $\Sha^1$: the fields used are totally imaginary, so the omitted archimedean places do not matter, the group does not depend on the choices, and the set of data is non-empty. The inequality used below is $s_D(e)\le h_D(e)=\len H^2(G_S,\Zz_\ell(e+1))$, from Poitou--Tate duality.
+\end{definition}
+\Deps{Chapter~\ref{ch:lit-galcoh}.}
+\Sources{\G\ Def.~8.3, Remarks~8.4--8.5, \S8.2.3; \Z\ \S\S5.1--5.2; \K\ \S9.1.}
+\St{third}{na}{}{statement only}
+\Expand{The definitions and the interpretation through $K_{2e}(\mathcal O_F)$.}
+
+\section{The window bound (V)}\label{sec:V}
+\Kind{precise}
+\begin{theorem}[(V); \G\ Thm.~8.12, \A\ R4]\label{thm:V}
+For every primitive $\psi$, every $\eps\in(0,\frac1{52})$ and every $e(x)$ with $x^{2+8\eps}\le 2^{e(x)}\le 2x^{2+8\eps}$ there are $J\ge1$ and $X_0$ such that for every $X\ge X_0$ and every window pair $(q,d)$ at scale $X^{1/J}$ there is $Y\in[X^{1/J},X^{1/2}]$ with the following property. For all $x\in[Y,Y^2]$, $t=\lfloor x^{401}\rfloor$ and every $\chi$-field $E$, the groups $\Sha^1(G_{E,S_\ell},\Q_\ell/\Zz_\ell(-e'))$ are finite for all $\ell$ and $0<e'<t$, and
+\[
+\sum_\ell\log\ell\sum_{1\le e'<t}\len\Sha^1\bigl(G_{E,S_\ell},\Q_\ell/\Zz_\ell(-e')\bigr)\le e^{x^\eps/2}\quad(=\sqrt b).
+\]
+\end{theorem}
+\Deps{Chapters~\ref{ch:minus}--\ref{ch:window}.}
+\Sources{\G\ Defs.~8.6--8.11, Thms.~8.2, 8.12, 8.14; \A\ R4; \J\ \S5.1 (Thm.~5.1); \Z\ \S\S5.3--5.6; \K\ \S\S9.2--9.8 (\S9.7 rescales $401$ to $400$); \N\ \S6.}
+\Lean{\lean{VWin}, \lean{vwin_of_row}, \lean{UpperTheory.V.*} \perJ, \perR.}
+\St{third}{rec}{A, small leaves remain}{reductions traced, deep inputs not traced [\G]; reconstructed with small leaves remaining [\A]}
+\Disagree{\G\ Remark~8.1: a companion roadmap states the bound as $x^\eps/2$, which is off by an exponential. The announcement calls the bound new (``a significant weakening of Vandiver'').}
+\Expand{The statement, its sizes, and why it is neither implausibly strong nor a consequence of standard unconditional results.}
+
+\section{How (V) enters the chain}\label{sec:V-entry}
+\Kind{precise}
+\begin{lemma}[defect bound]\label{lem:defect}
+(HV), (LN) and (L0) imply the defect bound (DB): the twisting defect at the twisted places is at most $D_0(|C|+1)x^\eps(B_0+N_c)$. The second inequality of R4 (\lean{LinkN}) bounds the terms $\eta_j(w)$.
+\end{lemma}
+\Deps{\S\ref{sec:V}, \S\ref{sec:links-list}.}
+\Sources{\G\ Lemma~7.23; \A\ R4, \S6; \J\ \S\S4.5, 5.1.}
+\Lean{\lean{LinkN} \perJ\ \noref; \lean{DIVinN} \perA.}
+\St{third}{rec}{G}{an elementary absorption}
+\Expand{The proof.}

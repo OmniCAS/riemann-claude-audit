@@ -1,0 +1,77 @@
+\chapter{The endgame}\label{ch:endgame}
+
+\section{Standard facts}\label{sec:mfacts}
+\Kind{precise}
+\begin{statement}[facts (M1)--(M10) used by the endgame]\label{st:mfacts}
+\leavevmode
+\begin{enumerate}[nosep,label=(M\arabic*)]
+\item $\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\zeta(s)$ for $s\notin\{0,-1,\dots\}$, $s\ne1$.
+\item $\zeta(0)=-\frac12$, and $\zeta(s)\ne0$ for $\Re s\ge1$.
+\item $\zeta(s)=\Lambda(s)/\Gamma_\R(s)$ for $s\ne0$, and $\Lambda(1-s)=\Lambda(s)$.
+\item $\Gamma(s),\Gamma_\R(s)\ne0$ for $\Re s>0$, and $\Gamma_\R(s)=0$ only at $s=-2n$.
+\item $L(s,1)=\zeta(s)$ for the character modulo $1$.
+\item If $\chi$ is induced from $\chi'$ and ($\chi'\ne1$ or $s\ne1$), then $L(s,\chi)=L(s,\chi')\prod_{p\mid N}(1-\chi'(p)p^{-s})$.
+\item $L(s,\chi)=\Lambda(s,\chi)/\gamma_\chi(s)$.
+\item For primitive $\chi$ modulo $N$, $\Lambda(1-s,\chi)=\epsilon(\chi)N^{s-1/2}\Lambda(s,\chi^{-1})$.
+\item $\chi^{-1}$ has the conductor of $\chi$.
+\item $|\chi(n)|\le1$.
+\end{enumerate}
+\end{statement}
+\Deps{\S\ref{sec:defs}.}
+\Sources{\G\ \S2.2; \K\ \S\S1.3--1.6.}
+\St{third}{na}{}{classical}
+\Expand{References to the Mathlib lemmas.}
+
+\section{Non-vanishing of Euler and Gamma factors}\label{sec:factors}
+\Kind{precise}
+\begin{lemma}\label{lem:factors}
+If $\Re s>0$, then $1-\psi(p)p^{-s}\ne0$ for every Dirichlet character $\psi$ and prime $p$, and $\gamma_\chi(s)\ne0$.
+\end{lemma}
+\Deps{\S\ref{sec:mfacts}.}
+\Sources{\G\ Lemmas~2.2, 2.3.}
+\St{ours}{rec}{G}{as part of the endgame; proved in prose [\G]}
+\Expand{The two-line proofs.}
+
+\section{From primitive characters to all characters}\label{sec:prim-all}
+\Kind{precise}
+\begin{proposition}[(ZF) implies (ZF$^*$)]\label{prop:prim-all}
+Suppose $L(s,\psi)\ne0$ for every primitive $\psi$ and every $\Re s>\frac12$ (with $s\ne1$ if $\psi=1$). Then (S2) holds.
+\end{proposition}
+\Deps{\S\ref{sec:factors}.}
+\Sources{\G\ Prop.~2.4, Prop.~3.54; \J\ \S2.2; \K\ \S1.6.}
+\Lean{the imprimitive reduction under \lean{UpperTheory} \perJ; \J\ Table~3, step 20: \lean{everyCharacter}, \lean{imprimitive}, \lean{rh_of_every}.}
+\St{third}{rec}{G}{not in the scope of our comparator check, which starts from (ZF$^*$); proved in prose [\G]}
+\Expand{The proof by comparison of Euler products.}
+
+\section{From the right half-plane to the critical line}\label{sec:endgame-main}
+\Kind{precise}
+\begin{theorem}[the endgame]\label{thm:endgame}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item If $\zeta(s)\ne0$ for $\Re s>\frac12$, $s\ne1$, then (S1) holds.
+\item (ZF$^*$) implies the critical-line statement for primitive $\chi$, by the functional equation applied to $\chi^{-1}$.
+\item (ZF$^*$) implies the critical-line statement for all $\chi$.
+\item (ZF$^*$) implies (S1) a second time, by the route through the characters modulo $1$.
+\end{enumerate}
+\end{theorem}
+\Deps{\S\S\ref{sec:mfacts}--\ref{sec:prim-all}.}
+\Sources{\G\ Prop.~2.5, Cor.~2.6, Props.~2.7--2.9, Thm.~2.10; \J\ \S2; \K\ \S1.3.}
+\Lean{\lean{Formalism/GammaFactorNonvanishing/RhOfRight.lean}, \lean{Formalism/GammaFactorNonvanishing/CritLine.lean}, \lean{Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean}, \lean{Development/AutomorphicArithmetic/CharacterBoxes/HalfPlane.lean} \ours.}
+\St{ours}{rec}{G}{the comparator accepts the four theorems \lean{RHAudit.endgame_*} with the three standard axioms; proved in prose [\G]}
+\Expand{The proofs, matched line by line with \lean{lean/Solution/Endgame.lean} of this repository.}
+
+\section{The single deep statement and its assembly}\label{sec:assembly}
+\Kind{precise}
+\begin{statement}[assembly of (ZF$^*$)]\label{st:assembly}
+In the development, (ZF$^*$) is the term
+\[
+\begin{aligned}&\text{\lean{everyCharacter_of_row}}\ h\\ &\quad:=\ \text{\lean{every_character_of_literature_of_vWin}}\ \langle h,\ \text{\lean{recTExists}},\ h\rangle\ (\text{\lean{vwin_of_row}}\ h),\end{aligned}
+\]
+where $h$ is the weak local--global statement (LG) of Chapter~\ref{ch:lg}, used twice; \lean{recTExists} is the partial local Langlands statement (LLC$^-$) of Chapter~\ref{ch:llc}; and \lean{vwin_of_row}~$h$ is the $\Sha$ window bound (V) of Chapter~\ref{ch:sha-statement}.
+\end{statement}
+\Deps{Parts~\ref{part:sha}--\ref{part:literature}.}
+\Sources{\Aud\ \S5; \G\ Thm.~10.1, \S9.1; \J\ \S\S2.3--2.4; \A\ Stage 12.}
+\Lean{\lean{Main.riemannHypothesis} \texttt{:=} \lean{rhOfAll}, \lean{allChi} \texttt{:=} \lean{UpperTheory.FinalTheorems.everyCharacter} \ours.}
+\St{third}{nt}{}{the shape of the assembly checked statically by us; statement only}
+\Disagree{\J\ speaks of three inputs (Galois representations, a partial local Langlands correspondence, the $\Sha$ bound). \G\ speaks of the triple $O=(\mathrm{LG},\mathrm{LLC}^-,\mathrm{LG})$ and (V). They agree; only the counting differs.}
+\Expand{The assembly, with each component pointing to its chapter.}

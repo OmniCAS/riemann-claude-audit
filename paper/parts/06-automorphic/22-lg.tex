@@ -1,0 +1,23 @@
+\chapter{Galois representations: the weak local--global statement}\label{ch:lg}
+
+\section{Statement and comparison with the literature}\label{sec:lg-statement}
+\Kind{precise}
+\begin{theorem}[(LG); \G\ Thm.~9.10]\label{thm:lg}
+For every CM field $E$, prime $\ell$, isomorphism $\iota\colon\overline\Q_\ell\cong\C$, $a\ge1$, regular algebraic cuspidal $\pi$ of $\GL_a(\mathbb A_E)$ and Hecke character $\chi$ of $E^+$ such that $(\pi,\chi)$ is a polarised pair, there are a continuous semisimple $r\colon G_E\to\GL_a(\overline\Q_\ell)$, an integer $\mathrm{wt}$ and Hodge--Tate multisets $\mathrm{HT}$ that are attached to $(\pi,\iota)$ in the sense of \G\ Def.~9.9. In particular, local--global compatibility is required only in the weak form of \G\ Def.~9.8, with respect to every map satisfying the laws (R1)--(R8) of Chapter~\ref{ch:llc}.
+\end{theorem}
+\Deps{Chapter~\ref{ch:llc}.}
+\Sources{\G\ \S9.2; \J\ \S\S2.3, 5.3; \K\ \S\S8.1--8.6; \Z\ \S4.2; \A\ \S1; \cite{harris-taylor,caraiani2012}.}
+\Lean{\lean{Row0b} \perJ; the two components of the open statement $O$, named after Caraiani and after polarised pairs, are the same statement [\G].}
+\St{third}{nt}{}{statement exact [\G]}
+\Disagree{compared with Harris--Taylor, Shin, Chenevier--Harris and Caraiani, (LG) omits the polarisation of $r$. It asserts equality of Weil--Deligne representations only for principal-series parameters with $N=0$, and only equality of inertial characteristic polynomials in tame square-free cases over $\Q_p$ with $p>16a^2$; otherwise only the dimension is asserted.}
+\Expand{The definitions (Weil--Deligne representations, the conditions abelian, tame and (Sq), period-ring models) and the comparison.}
+
+\section{The construction}\label{sec:lg-construction}
+\Kind{partial}
+\begin{statement}[architecture]\label{st:lg-architecture}
+The chain of implications in the development is: (Geo) gives the initial representations (the statement is named in English after this role); (Lac) gives (Cong); the initial representations and (Cong) give (Lim); (Lim), ($\Theta$), (Cl) and (Desc) give (Core); then (Coreall), (LG$_0$) and (LG). This is the strategy of Harris--Taylor, Shin and Chenevier--Harris, carried out on totally definite unitary groups, with theta lifts in place of endoscopic transfer. The holomorphic Lefschetz formula is proved in the development. The individual statements are \pend.
+\end{statement}
+\Deps{Chapters~\ref{ch:theta}, \ref{ch:lit-shimura}.}
+\Sources{\G\ \S9.4 (Thm.~9.23, Thm.~9.24, Defs.~9.25--9.31); \K\ \S\S8.3--8.5; \Z\ \S4.2.}
+\St{third}{nt}{}{mostly statement only [\G: stage (A) is ``the technical heart \dots\ we cannot vouch for the arguments'']}
+\Expand{The seven stages (A)--(G): geometry of Kuga--Sato towers; initial representations; congruences; limits; even rank by theta lifts and descent; all CM fields by patching; bad places.}

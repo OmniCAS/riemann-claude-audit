@@ -1,0 +1,35 @@
+\chapter{The identification and the records}\label{ch:records}
+
+\section{Lattice sums against sums over primes}\label{sec:id}
+\Kind{precise}
+\begin{hypothesis}[identification (Id)]\label{hyp:id}
+For the record $D$ built from the family, $D.\ASK(u)=\sum_{t\in T}\sum_j\ASK_N(a_t,t,w(\mathrm{tr}\,u,j,\cdot))$, $\gamma_D=\gamma$ and $\mathrm{LpL}=\Re\ell(\omega)$.
+\end{hypothesis}
+\Deps{\S\ref{sec:excess}, \S\ref{sec:accounting}.}
+\Sources{\G\ Def.~4.38, Remark~4.40, Def.~6.31, \S6.9; \A\ \S7, \S9.2 (nodes matched with the classes of Thm.~7.2); \Z\ \S4.5.}
+\Lean{components of \lean{ChainTied} \perA.}
+\St{third}{nt}{}{\G: a hypothesis whose proof for the constructed families must be read in full; \A: the matching of nodes is proved (\S9.2)}
+\Disagree{\G\ \S7.4 notes that the tie conditions are dropped when the window inequality is deduced; see \S\ref{sec:tc}.}
+\Expand{The proof of (Id) for the constructed families.}
+
+\section{The slope record and the tied-chain condition}\label{sec:tc}
+\Kind{review}
+\begin{definition}[(TC)]\label{def:tc}
+The tied-chain condition asks for a base member, a slope record and constants such that the point, global, local and arithmetic ties hold, together with (Id), the eleven size hypotheses, the error windows and the remaining size conditions.
+\end{definition}
+\Deps{\S\ref{sec:id}.}
+\Sources{\G\ Defs.~6.31, 7.14, Lemma~7.15, Thm.~6.32; \A\ \S4.7, R3.}
+\St{third}{nt}{}{statement only}
+\Disagree{\G\ \S6.9 checked that the model record uses the actual lattice invariants, while \G\ \S7.4 observes that the ties are discarded in the deduction; the two observations have to be read together.}
+\Expand{The definition and the lemma on forgetting the ties.}
+
+\section{Construction of the records}\label{sec:records}
+\Kind{pending}
+\begin{statement}\label{st:records}
+There is a family of records satisfying R1--R4, built from \lean{MIstar2}, matched local data, the covolume bound and R4, with integral forms descended along covers and the theta kernel at CM points identified with a classical short theta series. \pend\ (exact form).
+\end{statement}
+\Deps{Chapters~\ref{ch:archimedean}, \ref{ch:periods}, \ref{ch:sha-statement}.}
+\Sources{\A\ \S4.7, PC-6, PC-7; \J\ \S\S4.2, 4.5; \G\ Thms.~7.33--7.34, \S7.8.2.}
+\Lean{\lean{DescIntAt}, \lean{exists_forms_of_transSum}, \lean{fun0Fit_of_leaves}, \lean{Dict.DualMark.dual_marking} \perA.}
+\St{third}{rec}{A, above PC-6 and PC-7}{reconstructed above PC-6 and PC-7 [\A]; partly traced [\G]}
+\Expand{The construction.}
