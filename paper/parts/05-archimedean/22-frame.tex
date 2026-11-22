@@ -1,0 +1,35 @@
+\chapter{Near-orthogonality and the frame theorem}\label{ch:frame}
+
+\emph{The idea.} Bost's slope inequality for one map bounds the target slope from below by the source slope minus the height. Here there are many sources $N_u$, one for each word $u$, all mapping into the same target $R^\vee$. An \emph{averaged} slope inequality, the frame theorem, says that the slope of the target cannot be much below the \emph{average} slope of the sources, provided the maps are jointly almost isometric at one complex place. The near-isometry is a Hilbert--Schmidt statement about the Gram operators of Poincaré series on the unitary group. It is proved from the decay of Bessel transforms and a pre-trace formula that counts discrete series.
+
+\section{The frame theorem}\label{sec:frame}
+
+\begin{theorem}[frame theorem]\Core\New\label{thm:frame}
+Let lattices $N_u$ of ranks $d_u$, indexed by a finite set $W$, map into a lattice $R^\vee$ by maps $B_u$ with $h(B_u)\le h_u$. Let $s$ be the weighted mean of $\mu(N_u)-h_u$ with the weights $d_u$, and let $u_*=\max_u(\mu_{\max}(N_u)-h_u)-s$. Suppose that at one complex place the maps form a near-frame: the Gram operators $\gamma_uB_u^*B_u$ are within $e\le\frac14$ of the identity in Hilbert--Schmidt norm, the trace ratio of $Q=\sum_u\gamma_uB_uB_u^*$ is at most $1+\eta$, and the defect is $\delta<1$. Then for every $H>0$ with $s-\mu_{\min}(R^\vee)\le H$,
+\[
+s-\log|W|-\frac1{1-\delta}\Bigl(4u_*\log\Bigl(1+\frac H{u_*}\Bigr)+(\eta+4\sqrt e)\,H\Bigr)\le\mu(R^\vee).
+\]
+In the construction $(\eta+4\sqrt e)\,x^{C_H}\le6$, and $\delta\le\exp(-x^{\eps}/(7J))$.
+\end{theorem}
+\begin{proof}[Sketch]
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item By Markov's inequality, at most a proportion $u/(u+\tau)$ of the Harder--Narasimhan slopes of the sources lie below $s-\tau$, with $u_*$ in the role of the excess of the largest slope.
+\item The images of the Harder--Narasimhan pieces above $s-\tau$ lie in the Harder--Narasimhan step of $cc$ at $s-\tau$, by Bost's inequality.
+\item A linear-algebra lemma at one place bounds the codimension of the sum of the images by $(\eta+4\varepsilon+4\sqrt e)\dim$.
+\item Integrating over $\tau$ (layer cake) gives the bound, using $\int_0^Hu\,d\tau/(u+\tau)=u\log(1+H/u)$.
+\end{enumerate}
+\end{proof}
+\ProofToWrite{The full proof, with the linear-algebra lemma at one place and the layer-cake integration (\A~\S4.6, \S10). The statement above is the one of the code (\lean{Frame_at}); the term $-\log|W|$ and the factor $(1-\delta)^{-1}$ are read there.}
+\meta{thm:frame}{core}{third}{rec}{A}{\lean{FrameF}, \lean{Frame_at} (\lean{Formalism/SharpRestriction/GlobalSchurBounds/QuadraticLogDerivCongr.lean:188, 258}); \lean{LinkIRR}}{\A~\S4.6, \S10; \K~Part~II; \Z~\S4}
+
+\section{Near-orthogonality of Poincaré series}\label{sec:theoremS}
+
+\begin{theorem}[near-orthogonality]\Core\New\label{thm:theoremS}
+Projected Poincaré series on the unitary group attached to different words are nearly orthogonal: the Hilbert--Schmidt norms of the off-diagonal blocks of their Gram operator are at most $(1+\eta_0)d_ud_{u'}/D^*$, and the diagonal blocks are within $e_0$ of the identity, with $\eta_0,\eta_1,\sqrt{e_0}\le\exp(-x^{\eps/8})$. Different chains of lifts are nearly orthogonal off the degenerate orbits.
+\end{theorem}
+\ProofToWrite{Through the decay of Bessel transforms (Theorem~P, radial identities, a collapse of quantum determinants), a double-coset expansion of the Gram operator and a pre-trace formula that counts discrete series (\A~\S4.6, down to the lattice-counting package PC-5).}
+\meta{thm:theoremS}{core}{third}{rec}{A; the counting above PC-5}{\lean{LinkS}, \lean{LinkIRR} (\lean{Formalism/SharpRestriction/GlobalTheoremInputs.lean}); \lean{TheoremSSelected} (\lean{Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/ThmSOwn.lean:669}); \lean{PuNZ} (\lean{Development/AbelianVarietyTheory/Definitions/LatticeFrames/PairForm.lean:143})}{\A~\S4.6, PC-5; \J~\S4.5 (no reference); \Ru~\S III.8}
+
+The pairing identities are established in the order: near-orthogonality ($\mathrm{LinkS}$) $\to$ non-vanishing of the Poincaré series ($\mathrm{PuNZ}$) $\to$ the theta-integral identity ($\mathrm{MIstar2}$, Chapter~\ref{ch:seesaw}) $\to$ the Bessel identity $\to$ the divisibility and frame conditions. This order has no cycle.
+
+\Expansion{frame-theorem,slope-inequality-actual-lattices,link-condition-ls,package-pc5-lattice-counting,hilbert-schmidt-frames,hn-theory-dev,normalised-slopes}{\emph{Arakelov geometry}: the Harder--Narasimhan filtration and the slope inequality for Hermitian lattices over number fields (\cid{pgeo-arakelov}); \emph{real groups}: discrete series of $\U(p,q)$, Harish-Chandra modules, formal degrees, matrix coefficients (\cid{pau-real-groups}); \emph{automorphic forms}: Poincaré series, Bessel periods, the relative trace formula and pre-trace formulas (\cid{pau-global}); \emph{algebra}: quantum minors and Capelli's theorem (to be added to the registry).}

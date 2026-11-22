@@ -1,23 +1,30 @@
 #!/usr/bin/env python3
-"""Generate the status tables of the outline from the chapter files.
+"""Generate the status tables of the book from the chapter files.
 
-Reads main.tex, follows its \\input lines in order, and writes
-  parts/00-front/status-table.tex   the table "What is proved where" (Section 0.2)
-  parts/00-front/size-table.tex     size and status by part
-  parts/08-appendices/A-results.tex Appendix A: results, Lean anchors and status
-Run from paper/:  python3 tools/build_tables.py
+Reads main.tex, follows its \\input lines in order, and for every numbered result
+(theorem, proposition, lemma, corollary, definition) records
+  - its class: \\Core / \\Std (and \\New), from the tags after \\begin{...}[...];
+  - the state of its proof: 'proof' (a \\begin{proof} without an optional argument),
+    'sketch' (\\begin{proof}[Sketch] or [Outline]), 'to write' (a \\ProofToWrite box),
+    or '--' for definitions and for standard inputs cited without proof;
+  - its metadata \\meta{label}{class}{machine}{prose}{texts}{anchor}{cross-checks}.
+Writes
+  parts/00-guide/chapter-table.tex   Table tab:chapters (state of each chapter)
+  parts/99-appendices/A-results.tex  Appendix A: results, Lean anchors and status
+and prints the totals.  Run from paper/:  python3 tools/build_tables.py
 """
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-THM = ('theorem', 'proposition', 'lemma', 'corollary', 'statement', 'hypothesis', 'definition', 'task')
-NAME = {'theorem': 'Theorem', 'proposition': 'Proposition', 'lemma': 'Lemma', 'corollary': 'Corollary',
-        'statement': 'Statement', 'hypothesis': 'Hypothesis', 'definition': 'Definition', 'task': 'Task'}
+ENVS = ('theorem', 'proposition', 'lemma', 'corollary', 'definition')
+NAME = {'theorem': 'Theorem', 'proposition': 'Proposition', 'lemma': 'Lemma',
+        'corollary': 'Corollary', 'definition': 'Definition'}
+SHORT = {'theorem': 'Thm.', 'proposition': 'Prop.', 'lemma': 'Lemma', 'corollary': 'Cor.', 'definition': 'Def.'}
+SKIP = ('chapter-table', 'A-results')
 
 
 def braced(s, i):
-    """Return (content, end) of the brace group starting at s[i] == '{'."""
     assert s[i] == '{'
     depth = 0
     for j in range(i, len(s)):
@@ -30,132 +37,154 @@ def braced(s, i):
     raise ValueError('unbalanced braces')
 
 
-def macro_args(s, name, n):
-    i = s.find('\\' + name + '{')
-    if i < 0:
-        return None
-    j = i + len(name) + 1
-    args = []
-    for _ in range(n):
-        a, j = braced(s, j)
-        args.append(a)
-    return args
-
-
 def chapter_files():
-    main = (ROOT / 'main.tex').read_text(encoding='utf-8')
     out, part = [], None
-    for line in main.splitlines():
+    for line in (ROOT / 'main.tex').read_text(encoding='utf-8').splitlines():
         if line.strip() == '\\appendix':
             part = None
         m = re.match(r'\\part\{(.*)\}\\label\{([^}]*)\}', line)
         if m:
-            part = (m.group(1), m.group(2))
+            part = m.group(2)
             continue
         m = re.match(r'\\input\{(parts/[^}]*)\}', line)
-        if m and not m.group(1).endswith(('00-part-intro', 'status-table', 'size-table', 'A-results')):
+        if m and not m.group(1).endswith(SKIP) and part is not None:
             out.append((part, ROOT / (m.group(1) + '.tex')))
     return out
 
 
-def sections(text):
-    idx = [m.start() for m in re.finditer(r'^\\section\{', text, re.M)] + [len(text)]
-    for a, b in zip(idx[:-1], idx[1:]):
-        sec = text[a:b]
-        title, _ = braced(sec, len('\\section'))
-        lab = re.search(r'\\label\{(sec:[^}]*)\}', sec)
-        kind = re.search(r'\\Kind\{(\w+)\}', sec)
-        env = re.search(r'\\begin\{(' + '|'.join(THM) + r')\}(\[[^\]]*\])?\\label\{([^}]*)\}', sec)
-        st = macro_args(sec, 'St', 4)
-        lean = macro_args(sec, 'Lean', 1)
-        yield dict(title=title, label=lab.group(1) if lab else None, kind=kind.group(1) if kind else None,
-                   env=(env.group(1), env.group(3)) if env else None, st=st, lean=lean[0] if lean else None)
+def metas(text):
+    res = {}
+    for m in re.finditer(r'\\meta\{', text):
+        j = m.end() - 1
+        args = []
+        for _ in range(7):
+            a, j = braced(text, j)
+            args.append(a)
+        res[args[0]] = args
+    return res
 
 
-def status_cell(st):
-    if not st:
-        return ''
-    m, p, texts, _ = st
-    return '\\Lmach{%s}\\Lprose{%s}{%s}' % (m, p, texts)
+def results(text):
+    """Yield dicts for the numbered results of one chapter, in order."""
+    pat = re.compile(r'\\begin\{(' + '|'.join(ENVS) + r')\}')
+    starts = [m for m in pat.finditer(text)]
+    for k, m in enumerate(starts):
+        env = m.group(1)
+        end = text.index('\\end{' + env + '}', m.end())
+        head = text[m.end():end]
+        lab = re.search(r'\\label\{([^}]*)\}', head)
+        label = lab.group(1) if lab else None
+        tagzone = head[:300]
+        cls = 'core' if '\\Core' in tagzone else ('std' if '\\Std' in tagzone else 'def')
+        new = '\\New' in tagzone
+        nxt = starts[k + 1].start() if k + 1 < len(starts) else len(text)
+        after = text[end:nxt]
+        after = after[:after.find('\\section')] if '\\section' in after else after
+        if env == 'definition':
+            state = '--'
+        elif '\\ProofToWrite' in after:
+            state = 'to write'
+        elif re.search(r'\\begin\{proof\}\[(Sketch|Outline)', after):
+            state = 'sketch'
+        elif '\\begin{proof}' in after:
+            state = 'proof'
+        else:
+            state = 'cited' if cls == 'std' else 'to write'
+        yield dict(env=env, label=label, cls=cls, new=new, state=state)
 
 
-def result_cell(s):
-    ref = '\\S\\ref{%s}' % s['label']
-    if s['env']:
-        return '%s~\\ref{%s} (%s)' % (NAME[s['env'][0]], s['env'][1], ref)
-    return ref
+def status_label(meta):
+    if meta is None:
+        return '\\Tnt'
+    _, _, machine, prose, texts, _, _ = meta
+    mach = '\\Tours' if machine == 'ours' else '\\Tthird'
+    pr = '\\Trec{%s}' % texts if prose == 'rec' else '\\Tnt'
+    return mach + '\\newline ' + pr
 
 
 def main():
-    rows, app, size = [], [], {}
+    chapters = []
+    allres = []
     for part, path in chapter_files():
-        if part is None:
-            continue
         text = path.read_text(encoding='utf-8')
-        ch = re.search(r'\\chapter\{(.*)\}\\label\{([^}]*)\}', text)
-        lit = part[1] == 'part:literature'
-        d = size.setdefault(part, dict(chapters=0, sections=0, precise=0, partial=0, pending=0, review=0,
-                                        ours=0, rec=0, nt=0))
-        d['chapters'] += 1
-        for s in sections(text):
-            d['sections'] += 1
-            if s['kind']:
-                d[s['kind']] += 1
-            if s['st']:
-                if s['st'][0] == 'ours':
-                    d['ours'] += 1
-                if s['st'][1] in ('rec', 'nt'):
-                    d[s['st'][1]] += 1
-            if lit or s['kind'] == 'review':
+        mt = re.search(r'\\chapter\{(.*?)\}\\label\{([^}]*)\}', text)
+        if not mt:
+            continue
+        ms = metas(text)
+        rs = list(results(text))
+        for r in rs:
+            r['meta'] = ms.get(r['label'])
+        chapters.append(dict(part=part, label=mt.group(2), title=mt.group(1), res=rs,
+                             expansion='\\Expansion' in text))
+        allres.extend(rs)
+
+    # chapter table
+    lines = ['% generated by tools/build_tables.py -- do not edit',
+             '{\\small',
+             '\\begin{longtable}{@{}R{0.07\\linewidth}R{0.42\\linewidth}rrrrrr@{}}',
+             '\\caption{State of each chapter: numbered results, core and standard, new, and the state of their proofs.}\\label{tab:chapters}\\\\',
+             '\\toprule',
+             'Ch. & Title & res. & core & std & new & proved/sketch & to write\\\\',
+             '\\midrule', '\\endfirsthead',
+             '\\toprule',
+             'Ch. & Title & res. & core & std & new & proved/sketch & to write\\\\',
+             '\\midrule', '\\endhead']
+    for ch in chapters:
+        rs = [r for r in ch['res'] if r['env'] != 'definition']
+        core = sum(r['cls'] == 'core' for r in rs)
+        std = sum(r['cls'] == 'std' for r in rs)
+        new = sum(r['new'] for r in rs)
+        pr = sum(r['state'] == 'proof' for r in rs)
+        sk = sum(r['state'] == 'sketch' for r in rs)
+        tw = sum(r['state'] == 'to write' for r in rs)
+        title = re.sub(r'\\texorpdfstring\{([^}]*)\}\{[^}]*\}', r'\1', ch['title'])
+        lines.append('\\ref{%s} & %s & %d & %d & %d & %d & %d/%d & %d\\\\' % (
+            ch['label'], title, len(rs), core, std, new, pr, sk, tw))
+    lines += ['\\bottomrule', '\\end{longtable}}', '']
+    (ROOT / 'parts/00-guide/chapter-table.tex').write_text('\n'.join(lines), encoding='utf-8')
+
+    # appendix A
+    out = ['% generated by tools/build_tables.py -- do not edit',
+           '\\chapter{Results, Lean anchors and status}\\label{app:results}', '',
+           'For every numbered result: its class (core or standard), the state of its proof in this draft, '
+           'the Lean declarations that state it in the development, its verification status, and the written '
+           'reconstructions that treat it. ``Proof'' means a complete proof is given, ``sketch'' a sketch, '
+           '``to write'' that the proof is still to be written, ``cited'' a standard input stated with a reference. '
+           'The status is abbreviated: \\Tours\\ certified by us with the comparator, \\Tthird\\ machine-checked by third parties, '
+           '\\Trec{X}\\ reconstructed in prose in the text X, \\Tnt\\ no written reconstruction. '
+           'Anchors are given as the reconstructions and our own reading of the source report them; '
+           'line numbers refer to the original archive.', '',
+           '{\\footnotesize',
+           '\\begin{longtable}{@{}R{0.12\\linewidth}R{0.10\\linewidth}R{0.08\\linewidth}R{0.35\\linewidth}R{0.23\\linewidth}@{}}',
+           '\\toprule', 'Result & Class & Proof & Lean anchor & Status; texts\\\\', '\\midrule', '\\endhead']
+    for ch in chapters:
+        out.append('\\multicolumn{5}{@{}l}{\\textit{Chapter~\\ref{%s}}}\\\\' % ch['label'])
+        for r in ch['res']:
+            if r['label'] is None:
                 continue
-            rows.append((part, '%s & %s & %s' % (result_cell(s), s['title'], status_cell(s['st']))))
-            anchor = s['lean'] if s['lean'] else 'no anchor recorded yet'
-            app.append((part, '%s & %s & %s' % (result_cell(s), anchor, status_cell(s['st']))))
-        if lit and ch and re.search(r'^L\d+ &', text, re.M):
-            ns = [int(x) for x in re.findall(r'^L(\d+) &', text, re.M)]
-            rows.append((part, 'Chapter~\\ref{%s} & %s: L%d--L%d & %s' % (
-                ch.group(2), ch.group(1), ns[0], ns[-1], '\\Lthird\\ \\Lnt')))
-            app.append((part, 'Chapter~\\ref{%s} (L%d--L%d) & every entry is proved in the development; the declarations are to be located & %s' % (
-                ch.group(2), ns[0], ns[-1], '\\Lthird\\ \\Lnt')))
+            meta = r['meta']
+            anchor = meta[5] if meta else '---'
+            texts = meta[6] if meta else ''
+            cls = {'core': 'core', 'std': 'standard', 'def': 'def.'}[r['cls']] + (', new' if r['new'] else '')
+            out.append('%s~\\ref{%s} & %s & %s & %s & %s; %s\\\\' % (
+                SHORT[r['env']], r['label'], cls, r['state'], anchor, status_label(meta), texts))
+    out += ['\\bottomrule', '\\end{longtable}}', '']
+    (ROOT / 'parts/99-appendices/A-results.tex').write_text('\n'.join(out), encoding='utf-8')
 
-    def longtable(rows, head, spec):
-        out = ['{\\small', '\\begin{longtable}{@{}%s@{}}' % spec, '\\toprule', head + '\\\\', '\\midrule\\endhead',
-               '\\bottomrule\\endfoot']
-        cur = None
-        for part, r in rows:
-            if part != cur:
-                cur = part
-                out.append('\\multicolumn{3}{@{}l}{\\textbf{Part~\\ref{%s}. %s}}\\\\[2pt]' % (part[1], part[0]))
-            out.append(r + '\\\\')
-        out += ['\\end{longtable}}', '']
-        return '\n'.join(out)
-
-    (ROOT / 'parts/00-front/status-table.tex').write_text(
-        '% Generated by tools/build_tables.py; do not edit by hand.\n' +
-        longtable(rows, 'Result & Content & Status', 'R{0.21\\linewidth}R{0.36\\linewidth}R{0.36\\linewidth}'),
-        encoding='utf-8')
-
-    t = ['% Generated by tools/build_tables.py; do not edit by hand.', '\\begin{center}\\small',
-         '\\begin{tabular}{@{}lrrrrrrrrr@{}}', '\\toprule',
-         'Part & Ch. & Sect. & precise & partial & pending & none & certified & in prose & not traced\\\\', '\\midrule']
-    tot = None
-    for part, d in size.items():
-        vals = [d[k] for k in ('chapters', 'sections', 'precise', 'partial', 'pending', 'review', 'ours', 'rec', 'nt')]
-        tot = vals if tot is None else [a + b for a, b in zip(tot, vals)]
-        t.append('\\ref{%s} & %s\\\\' % (part[1], ' & '.join(map(str, vals))))
-    t += ['\\midrule', 'Total & %s\\\\' % ' & '.join(map(str, tot)), '\\bottomrule', '\\end{tabular}', '\\end{center}', '']
-    (ROOT / 'parts/00-front/size-table.tex').write_text('\n'.join(t), encoding='utf-8')
-
-    appx = ['% Generated by tools/build_tables.py; do not edit by hand.',
-            '\\chapter{Results, Lean anchors and status}\\label{app:results}', '',
-            'For each statement of Parts~\\ref{part:statements}--\\ref{part:automorphic}, the Lean anchor recorded in its section and its status. '
-            'The marks after the names are those of Section~\\ref{sec:sources}: \\ours\\ means read by this project; \\perJ, \\perA\\ and \\perR\\ mean taken from Jaswal, Adriazola or the survey without our having opened the declaration. '
-            'Part~\\ref{part:literature} is summarised by chapter.', '',
-            longtable(app, 'Result & Lean anchor & Status', 'R{0.19\\linewidth}R{0.38\\linewidth}R{0.36\\linewidth}')]
-    (ROOT / 'parts/08-appendices/A-results.tex').write_text('\n'.join(appx), encoding='utf-8')
-    print('rows', len(rows), 'appendix rows', len(app))
-    for part, d in size.items():
-        print(part[1], d)
+    # totals
+    rs = [r for r in allres if r['env'] != 'definition']
+    defs = [r for r in allres if r['env'] == 'definition']
+    tot = lambda f: sum(1 for r in rs if f(r))
+    print('chapters', len(chapters), 'without expansion box:',
+          [c['label'] for c in chapters if not c['expansion']])
+    print('numbered results (excluding definitions):', len(rs), ' definitions:', len(defs))
+    print('core:', tot(lambda r: r['cls'] == 'core'), ' standard:', tot(lambda r: r['cls'] == 'std'),
+          ' new:', tot(lambda r: r['new']))
+    for st in ('proof', 'sketch', 'to write', 'cited'):
+        print(' ', st, tot(lambda r, st=st: r['state'] == st),
+              ' (core: %d)' % tot(lambda r, st=st: r['state'] == st and r['cls'] == 'core'))
+    missing = [r['label'] for r in allres if r['label'] and r['meta'] is None]
+    print('results without metadata:', missing)
 
 
 if __name__ == '__main__':

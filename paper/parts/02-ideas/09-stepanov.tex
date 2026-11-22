@@ -1,0 +1,18 @@
+\chapter{Stepanov's method}\label{ch:stepanov}
+
+\emph{The idea.} Over a finite field the Riemann hypothesis for a curve is a bound for its number of rational points. Stepanov's method builds an auxiliary function that vanishes to high order at every rational point and has controlled poles. The count of zeros against poles then bounds the number of points, with two errors that pull in opposite directions as the order of vanishing grows. Their balance gives the square-root error. This chapter is the model of the whole argument.
+
+\section{The theorem and the auxiliary function}\label{sec:stepanov}
+
+
+\begin{theorem}[Stepanov, Bombieri]\Std\label{thm:stepanov}
+Let $X$ be a smooth projective geometrically irreducible curve of genus $g$ over $\F_q$ with $q=q_0^2$ and $q_0>(g+1)^2$. Then $\#X(\F_q)\le q+(2g+1)\sqrt q+1$ \cite{stepanov1969,bombieri1974}. Together with the lower bound obtained from a Galois cover and with the rationality of the zeta function, this gives Weil's theorem.
+\end{theorem}
+\meta{thm:stepanov}{std}{third}{rec}{A}{(motivation; the Riemann hypothesis over finite fields is only stated in the development, \lean{WeilOneD}, \lean{WeilOneP})}{\A~Thm.~3.1; \J~Table~2}
+
+\begin{proof}[Sketch, after Bombieri]
+Let $M=q_0$, a power of the characteristic, $n=M+2g$ and $\ell=\lfloor gM/(g+1)\rfloor+g+1$. Consider the functions $\sum_ia_i^Mb_i^q$ with $a_i$ in the Riemann--Roch space of $\ell P_0$ and $b_i$ in that of $nP_0$. Since $f\mapsto f^M$ and $f\mapsto f^q=f\circ F$ are additive, one finds by Riemann--Roch a non-zero such function that vanishes at every rational point $P\ne P_0$, to order at least $M$, while its pole order at $P_0$ is at most $\ell M+nq$. Counting zeros against poles gives $M(\#X(\F_q)-1)\le\ell M+nq$, that is $\#X(\F_q)-1\le\ell+nq/M$. The two terms balance at $M=\sqrt q$, where they give the bound; with $M=1$ one gets only $(2g+1)q+g+1$ \cite[\S3.1]{adriazola}.
+\end{proof}
+The order of vanishing $M$ is the multiplicity. The argument of this book follows the same pattern. The sum over primes plays the role of the rational points, divisibility at the inert primes plays the role of vanishing, and Bost's slope inequality plays the role of counting zeros against poles. The multiplicity $m$ is the length of a chain of theta lifts (Part~\ref{part:accounting}).
+
+\Expansion{stepanov-method,bombieri-stepanov,hasse-weil-bound,weil-bound-character-sums,grothendieck-lefschetz-trace,etale-cohomology-basics,stepanov-determinant-idea,function-field-analogy}{\emph{algebraic geometry over finite fields}: Riemann--Roch spaces, the Frobenius, Bombieri's form of Stepanov's method, the passage from point counts to the zeta function; for comparison, \'etale cohomology and the Lefschetz trace formula (\cid{pa-function-fields}).}

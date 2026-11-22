@@ -1,0 +1,32 @@
+\chapter{Integral structures and the records}\label{ch:records}
+
+\emph{The idea.} The inequalities (A1)--(A7) compare slopes of lattices, so every space of automorphic forms in the chain needs an integral structure, and the lifts and pairings must respect it. Because the groups of the tower are definite, an automorphic form is a finite vector of polynomial functions on frames, and integrality can be tested at CM points. At a good CM point the theta kernel is a classical theta series of a coset of a lattice, whose integrality is classical. The coefficients descend from the large Galois field to the field of definition. The \emph{records} collect, at each scale, the lattices, heights and local terms of the construction together with the relations (A1)--(A7) between them.
+
+\section{Integrality at CM points}\label{sec:cm-integrality}
+
+\begin{proposition}[theta kernels at CM points]\Core\label{prop:cm-kernel}
+At a good CM point the theta kernel of a lift is a short theta series over a coset of a lattice, and it is integral after multiplication by $\ell^c$, with an exponent $c$ chosen before the level and hence uniform in the level.
+\end{proposition}
+\ProofToWrite{Weil's dictionary between Schwartz functions and lattice cosets, the markings that fix the cosets, and the integrality of short theta series (\A~\S4.7; the marking theorems are part of the unread package PC-7).}
+\meta{prop:cm-kernel}{core}{third}{rec}{A, above PC-7}{\lean{exists_forms_of_transSum}; \lean{Dict.DualMark.dual_marking}; \lean{valX}, \lean{series_bound}}{\A~\S4.7}
+
+\begin{proposition}[Galois descent of coefficients]\Core\label{prop:descent}
+The coefficients of the lifts, a priori in the large Galois field, descend to the field of definition with integrality preserved.
+\end{proposition}
+\ProofToWrite{(\A~\S4.7.)}
+\meta{prop:descent}{core}{third}{rec}{A}{\lean{DescIntAt}}{\A~\S4.7}
+
+\begin{remark}
+In the code, $\lambda$-integrality of a section is \emph{defined} by its values at good CM points; it is not a separate theorem \cite[\S4.7]{adriazola}. In this book we take the definition as given and prove that the lattices so defined have the slopes that (A1)--(A7) require.
+\end{remark}
+
+\section{The records}\label{sec:records}
+
+\begin{definition}[record]\label{def:record}
+A \emph{record} at a scale $x$ consists of the data of Section~\ref{sec:data} (lattices, heights, levels, weights, nodes and local terms) together with four intermediate statements: the theta-integral identity (Theorem~\ref{thm:seesaw}), the existence of matched local data, the covolume bound (Theorem~\ref{thm:covolume}) and the window bound (Theorem~\ref{thm:sha}). The interface statements R1--R4 of Chapter~\ref{ch:interface} are relations between the fields of a record.
+\end{definition}
+\meta{def:record}{core}{third}{rec}{A, above PC-6}{\lean{FUN}, \lean{fun0Fit_of_leaves}}{\A~\S4.7, \S1.3 (package~6)}
+
+The construction of records from the unitary-group inputs is assembled in eight steps; the record construction itself is the unread package PC-6 \cite[\S1.3]{adriazola}.
+
+\Expansion{integral-structure-gluing-idea,separation-of-functionals,bundle-points,generating-conditions,filling-the-list,row-rationality-grid,package-pc7-small-leaves,package-pc6-record-construction,existence-of-points,kits-and-family-assembly,theta-in-construction,lattice-datum,size-datum,hermitian-frames-realisation}{\emph{theta series}: theta series of lattice cosets and their integrality, Weil's dictionary (\cid{pau-modular}, \cid{pau-theta}); \emph{CM points}: CM points on unitary Shimura varieties and integrality at them (\cid{pg-cm}, \cid{pgal-shimura}); \emph{Galois descent}: descent of coefficients of automorphic forms (\cid{pg-number-fields}).}

@@ -1,0 +1,45 @@
+\chapter{Host fields and the data at every scale of a window}\label{ch:hosts}
+
+\emph{The idea.} The quadratic field of Chapter~\ref{ch:inert} detects only $G-G_\chi$. To reach the powers of an arbitrary primitive $\psi$, the construction works over an abelian CM ``host'' field $E$ whose Galois group contains them, ramified only at $2$, at the conductor of $\psi$ and at the auxiliary primes $q,d$. Its degree $4n$ grows with the scale, $n\approx x^{2+8\eps}$, because the averaging of Chapter~\ref{ch:excess} needs a large group of translations. At every scale $x$ of a window the host comes with the other data of the construction: the ranks, a set of tops with prescribed shares, a thick set from Behrend's construction, two primes for the level and three auxiliary primes from Linnik's theorem.
+
+\section{The host field}\label{sec:host}
+
+\begin{proposition}[the host field; \cite{adriazola}, Prop.~9.5]\Core\label{prop:host}
+Let $\psi$ be primitive of conductor $M$ and order $o$. Let $q\equiv3\pmod8$ and $d\equiv7\pmod{16}$ be primes with $q\mid d+1$ and with $p\mid d+1$ for every odd prime $p\le Y^{\eps/5}$. Let $e$ satisfy $x^{2+8\eps}\le2^e\le2x^{2+8\eps}$. Then there is an abelian CM field $E\subset\Q(\zeta_N)$, $N=\mathrm{lcm}(2^{e+2},M)\,qd$, of degree $4n$ with $x^{2+8\eps}\le n\le2x^{2+8\eps}$ and Galois group $\{\pm1\}^2\times A$, such that:
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $E$ is unramified outside $2$, $M$, $q$, $d$, and every prime dividing $2M$ splits in $\Q(\sqrt{-d})$;
+\item the characters of $\Gal(E/\Q)$ trivial on the $2$-power cyclotomic part are exactly the $4o$ characters $\xi\,(\cdot/q)^i(\cdot/d)^j$ with $\xi\in\langle\psi\rangle$ and $i,j\in\{0,1\}$.
+\end{enumerate}
+Frobenius and inertia in $E$ are read off from $(\Zz/N)^\times$ by explicit class field theory over $\Q$.
+\end{proposition}
+\ProofToWrite{The construction of $E$ as the field cut out of $\Q(\zeta_N)$ by $a\equiv\pm1\pmod{2^{e+2}}$, $\psi(a)=1$, $(a/q)=(a/d)=1$, the computation of its Galois group and of inertia, and the role of each congruence condition (\A~Prop.~9.5, \S9.3).}
+\meta{prop:host}{core}{third}{rec}{A}{\lean{IsChiField} (\lean{CharacterBoxes/ExistsPageN.lean:19}); \lean{UpperTheory.T3.hostOfFieldOf} (\lean{Development/AutomorphicArithmetic/ShortNorms/hostOfFieldOf.lean:159}); \lean{HostExW} (\lean{AbelianVarietyTheory/Definitions/GlobalTwisting/ThinScalesIffHostBound.lean:120})}{\A~Prop.~9.5, \S9.3; \J~\S3.4; \K~\S\S7.1--7.5}
+
+
+\section{The data at a scale}\label{sec:scale-data}
+
+\begin{proposition}[the data at a scale; \cite{adriazola}, \S9.3]\Core\label{prop:scale-data}
+Let $0<\eps<\frac1{52}$, $x$ large, $L=x^\eps$, $b=e^L$, $a=xb$, $X'=\exp(x^{\eps/3})$ and $\delta_1=x^{-\eps/8}$. Given a good pair $(q,d)$ at a scale $Y$ with $x^{1/J}\le Y\le x$, there are:
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item the host field $E$ of Proposition~\ref{prop:host}, of degree $4n$ with $x^{2+8\eps}\le n\le2x^{2+8\eps}$ and Galois group $(\Zz/2)^2\times H$, inside the cyclotomic field of conductor $Q_Sqd$ with $2^{e+2}\mid Q_S\le n^2$;
+\item ranks $n,m,k,t$ as in Proposition~\ref{prop:ranks};
+\item a set $T\subseteq H$ of tops with $\frac12\delta_1n\le|T|\le2\delta_1n$ and the expected shares of Proposition~\ref{prop:behrend}(a), spread along the Frobenius orbits;
+\item a thick set $T_2$ (Proposition~\ref{prop:behrend}(b));
+\item two primes $g_0\ne g_1$ with $(kb)^8\le g_i\le2(kb)^8$, split in $\Q(\sqrt{-d})$ by generators $\equiv1$ modulo $Q_Sqd$, with disjoint exceptional sets;
+\item three primes $\equiv1\pmod{Q_Sqd}$ of size at most $(Q_Sqd)^{C}$, by Linnik's theorem.
+\end{enumerate}
+\end{proposition}
+\ProofToWrite{Items (1), (2), (4), (5), (6) from the classical inputs (\A~\S9, Lemmas~9.4, 9.7, Prop.~9.5). Item~(3), the spreading of $T$ along Frobenius orbits (\lean{BadOK}, \lean{TopsChoice}), is read in the code by \A\ and not yet proved there.}
+\meta{prop:scale-data}{core}{third}{rec}{A}{\lean{HostEx}, \lean{hostOfFieldOf}, \lean{PairEx}, \lean{RankVal}, \lean{Shares}, \lean{BadOK}, \lean{TopsChoice}, \lean{EAtH}}{\A~\S9.3; \J~\S3.4; \K~Ch.~7}
+
+\section{The supply of hosts on windows}\label{sec:supply}
+
+\begin{theorem}[supply of hosts; R5]\Core\label{thm:supply}
+For every $0<\eps<\frac1{52}$ there is a set of scales containing windows $[Y,Y^{3/2}]$ with $Y$ arbitrarily large, such that at every scale $x$ in it the data of Proposition~\ref{prop:scale-data} exist and satisfy the window bound of Theorem~\ref{thm:sha}.
+\end{theorem}
+\begin{proof}[Sketch]
+Theorem~\ref{thm:sha} gives, for each large $X$ and each good pair at the scale $X^{1/J}$, a window $[Y,Y^2]$ on which the bound holds for the host field at every scale. A good pair exists by Theorem~\ref{thm:goodpairs}. After a constant rescaling of the scale, the windows $[Y,Y^2]$ contain windows of the form $[Z,Z^{3/2}]$ on which all the other data of Proposition~\ref{prop:scale-data} also exist. The theta lifts do not enter this statement; the window bound is its only input from the geometric core.
+\end{proof}
+\meta{thm:supply}{core}{third}{rec}{A}{\lean{HostExW} (\lean{AbelianVarietyTheory/Definitions/GlobalTwisting/ThinScalesIffHostBound.lean:120}); \lean{UpperTheory.Top.supplyChi} (\lean{CharacterBoxes/SupplyChi.lean:8})}{\A~R5, \S9; \J~\S3.4; \K~Ch.~7}
+
+\Expansion{frame,partner-bijection,host,arithmetic-datum,host-facts,host-field-construction,good-host-conditions,supply-of-hosts,supply-theorem,window-exponent-three-halves,sha-budget,non-vacuity-families,uniformity-in-transports,sha-budget-generosity,primorial-crt,behrend-construction}{\emph{class field theory}: abelian fields as subfields of cyclotomic fields, Frobenius and inertia read from $(\Zz/N)^\times$, CM fields, splitting in imaginary quadratic fields (\cid{pg-cft}, \cid{pg-number-fields}); \emph{analytic number theory}: Linnik's theorem, primes represented by norms from an imaginary quadratic field (\cid{pa-zeros}); \emph{additive combinatorics}: Behrend's construction of sets without relations (\cid{pa-tools}).}

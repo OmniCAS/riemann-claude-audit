@@ -1,0 +1,38 @@
+\chapter{The chain of theta lifts}\label{ch:chain}
+
+\emph{The idea.} Over $\Zz$ a single number cannot be made divisible to high order at every prime of a set: there is no derivation of integers. The argument manufactures multiplicity by lifting automorphic forms $m$ times along a tower of totally definite unitary groups $\U(X_0)\to\U(X_1)\to\dots\to\U(X_m)$, the rank growing by $t+1$ at each step. For definite groups automorphic forms are functions on finite sets of genus classes, and a theta lift is a finite sum of a theta kernel over classes; so the lifts are explicit linear maps between finite-dimensional spaces with integral structures. Each lift gains the same divisibility at the inert primes (Chapter~\ref{ch:gain}) and costs one unit of archimedean size (Chapter~\ref{ch:archimedean}). That is exactly the bookkeeping of Stepanov's method.
+
+\section{Definite unitary groups and theta lifts}\label{sec:definite}
+
+\begin{definition}\label{def:chain}
+Let $E/F$ be a CM extension and $X_0\subset X_1\subset\dots\subset X_m$ totally definite Hermitian spaces over $E$ with $\dim X_j=k+j(t+1)$. A \emph{chain of lifts} is a sequence of global theta lifts $\Theta_j$ from automorphic forms on $\U(X_{j-1})$ to automorphic forms on $\U(X_j)$, in the stable range, twisted by Hecke characters $\mu_j$ (the lift $\pi\mapsto\pi\boxplus\mu_j[t]$ of the announcement). Each $\Theta_j$ is the operator
+\[
+(\Theta_j\varphi)(c')=\sum_{c}\frac1{|\mathrm{Aut}(c)|}\,\theta_j(c,c')\,\varphi(c)
+\]
+on functions on the class sets, with the theta kernel $\theta_j$. The \emph{column} of $\varphi$ is $\Theta_m\circ\dots\circ\Theta_1(\varphi)$.
+\end{definition}
+\meta{def:chain}{core}{third}{rec}{A, K}{the ``column chain'' of a lattice datum; \lean{chain_into} (\lean{Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/LevelChainSharpColumnValuationOfStability.lean:91})}{\A~\S\S4.2--4.3, 4.7; \K~\S\S5.1--5.4; \Z~\S4}
+
+The lifts raise the weight by $t+1$ at each step: the $j$-th lift has weight $\kappa_j=\frac12(k+(2j-1)(t+1))$ \cite[\S4.3]{adriazola}. The pairing $B_u$ of a word is the composite of the $m$ lifts followed by a pairing with forms on a second unitary group, and it is identified with a Bessel period (Chapter~\ref{ch:seesaw}). The reconstructions describe the auxiliary families of Hermitian spaces with different parameters: \A\ and \K\ use a family of fixed rank and signature $(k+j-1,m-j)$, \Z\ a family $Y_j$ of varying signature; we have not yet settled from the code whether these are the same data (Appendix~\ref{app:comparison}).
+
+In the development the kernels, class sets and pairings of a chain are abstract data; that they come from theta lifts is imposed by the conditions of Chapter~\ref{ch:interface}. In this book they are theta lifts from the start.
+
+\section{Ranks and scales}\label{sec:ranks}
+
+\begin{proposition}[ranks and sizes; \cite{adriazola}, Prop.~9.1]\Core\label{prop:ranks}
+For $0<\eps<\frac1{52}$ and large $x$ there are integers $n,k,m,t$ with
+\[
+x^{2+8\eps}\le n\le2x^{2+8\eps},\qquad x^{1/2-\eps/16}\le m\le 2x^{1/2-\eps/16},\qquad x^{9/2+10\eps}\le k\le2x^{9/2+10\eps},
+\]
+$t\ge k+m+4$, satisfying the size conditions of Proposition~\ref{prop:sizes}. Here $4n$ is the degree of the host field and $m$ the length of the chain.
+\end{proposition}
+\begin{proof}[Sketch]
+The constraints are linear in the logarithms. In the code the range of $m$ is $\sqrt{x\delta_1}\le m\le2\sqrt{x\delta_1}$ with $\delta_1=x^{-\eps/8}$, which is the displayed range. The exponent of $k$ is $\frac92$ because the words are injected into $\{0,1\}^{k-2}$ and their number is $\exp(x^{9/2+O(\eps)})$.
+\end{proof}
+\meta{prop:ranks}{core}{third}{rec}{A}{\lean{RankVal} (\lean{AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean:28})}{\A~Props.~9.1, 9.2; \J~Table~3, step~8; \N}
+
+\section{What does not work}\label{sec:tests}
+
+Two natural candidates for multiplicity fail at the required rate. These are a power of an auxiliary polynomial, and the Taylor coefficients of a modular form at a CM point (whose $p$-adic valuations at an inert prime grow like $2n/(p^2-1)$, \A~Fig.~6). This is the reason for theta lifts \cite[\S\S4.2--4.4]{adriazola}.
+
+\Expansion{column-chain,column-chain-abstract,iterated-lift-in-ranks,scale,rank-vector,local-theta-correspondence,howe-duality,path-quadric-idea,iterated-lifts-multiplicity-idea}{\emph{the theta correspondence}: theta lifts between definite unitary groups as finite sums over classes, towers of lifts, the stable range (\cid{pau-theta}); \emph{unitary groups}: Hermitian lattices and class sets of definite groups (\cid{pau-unitary}); \emph{the data}: scales, ranks and words (\cid{fa-data}).}

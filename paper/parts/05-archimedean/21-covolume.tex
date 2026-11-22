@@ -1,0 +1,21 @@
+\chapter{Covolumes of lattices of cusp forms}\label{ch:covolume}
+
+\emph{The idea.} The lower bound for the slope of the target lattice $R^\vee$, coming from divisibility, must be compared with an upper bound coming from geometry. $R$ is a lattice of cusp forms on a unitary Shimura variety of deep level, and its slope is controlled by the arithmetic volume of a line bundle of modular forms. Two inputs are needed: an effective arithmetic Hilbert--Samuel inequality, and a lower bound for mean heights that is uniform in the level. The second is new.
+
+\section{The covolume bound}\label{sec:covolume}
+
+\begin{theorem}[covolume bound]\Core\New\label{thm:covolume}
+The slope of the target lattice is bounded above, $\mu_{\max}(R)\le x^{C_H}b-\mathrm{mean}_v\log\kappa_v$, through:
+\begin{enumerate}[nosep,label=(\alph*)]
+\item an effective arithmetic Hilbert--Samuel inequality for unitary Shimura varieties, proved by a Chow-form determinant argument;
+\item a lower bound for mean heights (mean volume slopes) on deep covers in signature $(p,q)$, $q\ge2$, $p\ge2q+1$, uniform in the level. The uniformity comes from an exact local identity at good primes,
+\[
+\mathrm{ck}(\mathrm{Lie},W)+\mathrm{ck}(\omega,\omega^{\mathrm{HT}})=h_\tau-\frac{\lambda_\tau}{p-1},\qquad p^kh_\tau=h_{\mathrm{Fr}\tau}+\lambda_{\mathrm{Fr}\tau},
+\]
+which survives a prime cut-off tending to infinity.
+\end{enumerate}
+\end{theorem}
+\ProofToWrite{(a) \A~\S4.6 (reconstructed); (b) \A~\S4.6, down to two internal packages: the local Hodge--Tate and finite flat package PC-1 (Raynaud, Fargues), and the global tower and covolume package PC-2.}
+\meta{thm:covolume}{core}{third}{rec}{A, above PC-1, PC-2, PC-6}{\lean{HSAt} (\lean{Development/AbelianVarietyTheory/Definitions/Divisors/CovolXOfCovol.lean:153}); \lean{DeepStR} (\lean{Development/AutomorphicSpectrum/Definitions/GlobalGeometry/ModelSmall.lean:63}); \lean{VolumeTheoremX} (\lean{Development/AutomorphicSpectrum/Statements/TowerExistence/GoodTowerExistsX.lean:28}); \lean{CovolumeBoundOfX} (\lean{ThirdPlaceSeries/LiftLambdaBound.lean:60}); \lean{exists_good_tower}}{\A~\S4.6, PC-1, PC-2, PC-6; \J~\S4.6, Thms.~4.1--4.2 (VolumeTheoremX: no reference)}
+
+\Expansion{covolume-bound-shimura,covolume-congruence-idea,package-pc1-local-hodge-tate,package-pc2-tower-covolume,arithmetic-hilbert-samuel,arithmetic-volume,grothendieck-messing,crystalline-comparison-abelian,kawamata-viehweg-vanishing,resolution-of-singularities}{\emph{Arakelov geometry}: arithmetic Hilbert--Samuel, arithmetic volumes, Chow forms (\cid{pgeo-arith-intersection}); \emph{Shimura varieties}: deep covers, integral models, toroidal compactifications, Hodge bundles (\cid{pgal-shimura}); \emph{integral $p$-adic Hodge theory}: Hodge--Tate filtrations, finite flat group schemes, Grothendieck--Messing (\cid{pgal-p-adic-hodge}, \cid{pgal-abelian}); \emph{complex geometry}: vanishing theorems and resolution of singularities (\cid{pgal-complex-geometry}).}

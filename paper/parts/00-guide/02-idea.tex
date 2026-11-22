@@ -1,0 +1,47 @@
+\chapter{The idea of the proof}\label{ch:idea}
+
+This chapter explains the argument in one piece, without proofs. Everything in it is made precise later; the references point to the place.
+
+\section{A one-sided bound suffices}\label{sec:idea-landau}
+
+Put $G(x)=\sum_{n\le x}\Lambda(n)(x/n-1)-x\log x+(1+\gamma)x$. This is $\psi(x)-x$ smoothed once, with its main terms removed, and $G_\chi$ is its analogue twisted by a character $\chi$ (Definition~\ref{def:G}). A zero $\rho$ of $\zeta$ contributes a term $-x^\rho/(\rho(\rho-1))$ to $G(x)$; so a zero with real part $\beta>\frac12$ forces oscillations of size $x^\beta$. Landau's theorem on Dirichlet integrals with coefficients of one sign shows that oscillations in \emph{one} direction are enough. If $G+\sum w_iG_{\chi_i}$ with $w_i>0$ is bounded \emph{above} by $Cx^\theta$, there are no zeros of $\zeta$ or of the $L(s,\chi_i)$ in $\Re s>\theta$. The arithmetic part of the argument gives such a bound only for $x$ in a sparse sequence of windows $[Y,Y^{3/2}]$. A windowed form of Landau's theorem shows that this is still enough (Theorem~\ref{thm:landau}). So the task is an \emph{upper} bound for a weighted sum over primes, of square-root size, on windows.
+
+\section{Divisibility against size}\label{sec:idea-chebyshev}
+
+Chebyshev bounded the primes in $(n,2n]$ by noting that their product divides $\binom{2n}{n}$, which is at most $4^n$. A number divisible by many primes must be large: an upper bound for a sum over primes comes from comparing $p$-adic divisibility with archimedean size. With a single integer this gives only Chebyshev's constants, never an asymptotic with a square-root error. The argument keeps the principle and changes the objects. In place of one number it takes a lattice of automorphic forms and a linear map into a second lattice. In place of ``divisible, hence large'' it uses Bost's slope inequality of Arakelov geometry. If a lattice maps injectively by a map of small height into a lattice whose slope is bounded above, then its own slope is bounded above. Large divisibility of the map at many primes raises the slope of the source. The inequality therefore bounds the total divisibility by the archimedean data (Chapter~\ref{ch:slopes}).
+
+\section{Multiplicity: Stepanov's balance and a chain of theta lifts}\label{sec:idea-stepanov}
+
+Stepanov proved the Riemann hypothesis for hyperelliptic curves over $\F_q$ with an auxiliary function that vanishes to order $m$ at every rational point. Counting its zeros with multiplicity against its poles bounds the number of points with two errors, one decreasing and one increasing in $m$. They balance at $m\approx\sqrt q$, and this gives the square-root error (Chapter~\ref{ch:stepanov}). Over $\Zz$ there is no derivation, so no number can be made to vanish to high order at a prime. The argument obtains multiplicity differently. It lifts automorphic forms $m$ times along a chain of theta lifts between totally definite unitary groups of growing rank. Each lift gains the same divisibility at the relevant primes, and each costs the same archimedean size. The sum over primes appears $m$ times with an error of size $x/m$, against an archimedean error of size $m$. The choice $m\approx\sqrt x$ balances them and gives the exponent $\frac12$ (Chapter~\ref{ch:accounting}). The announcement says that an accounting which estimated the cost of each lift separately stopped at the exponent $\frac23$, and that the divisibility has to be tracked along the whole chain; the reconstructions do not find that first accounting in the code (Remark~\ref{rem:twothirds}).
+
+\section{Where the primes come from}\label{sec:idea-inert}
+
+The divisibility lives at the primes $p$ that are inert in an imaginary quadratic field $K=\Q(\sqrt{-d})$. Fix an elliptic curve with complex multiplication by $\mathcal O_K$. At an inert prime its formal group has height two, and the theta kernels of the lifts become divisible by $p$ to the exponent $\sum_{i\ \mathrm{odd}}a/p^i$ when they are evaluated at a top of weight $a$ (Part~\ref{part:finite}). Summed over the inert primes with the weight $\log p$, these exponents are exactly $G-G_\chi$ for the quadratic character $\chi$ of $K$, up to an explicit main term (Proposition~\ref{prop:inert}). This identity is elementary: a prime power $p^i$ with $\chi(p)=-1$ has $1-\chi(p^i)=2$ for $i$ odd and $0$ for $i$ even.
+
+\section{What is needed besides}\label{sec:idea-inputs}
+
+Three further ingredients turn this into a proof for an arbitrary primitive $\psi$.
+\begin{itemize}[nosep]
+\item \emph{Host fields} (Part~\ref{part:hosts}). The quadratic field is replaced by an abelian CM field whose Galois group contains the powers of $\psi$. A finite Fourier identity over its characters expresses the sum over inert primes by the $G_\xi$ (Theorem~\ref{thm:balance}). Averaging over translations isolates the powers of $\psi$ with equal weights, together with a few auxiliary twists (Chapter~\ref{ch:excess}). The twists have square-root bounds because two auxiliary primes $(q,d)$, which define them, are chosen by an unconditional mean-square argument (Chapter~\ref{ch:primes}).
+\item \emph{The archimedean side} (Part~\ref{part:archimedean}). The heights of the period maps are additive along the chain. The CM period enters through the Chowla--Selberg formula, and its term $L'/L(1,\chi_{-d})$ cancels the same term in the identity for the inert primes. The slope of the target lattice is bounded above through covolumes on unitary Shimura varieties. An averaged slope inequality, the frame theorem, handles many words at once.
+\item \emph{Galois cohomology} (Part~\ref{part:galois}). Where the local type of the forms is twisted, integrality is lost. The loss is bounded by the lengths of Tate--Shafarevich groups of Tate twists over the host fields. A uniform bound for them on windows, a weak form of Vandiver's conjecture, comes from Iwasawa theory, Euler systems and automorphy lifting for residually reducible representations.
+\end{itemize}
+
+\section{What is new and what is classical}\label{sec:new}
+
+Every reconstruction agrees that the overall pattern is new: a chain of theta lifts used as a substitute for multiplicity, the choice of its length, and the weak form of Vandiver's conjecture \cite{adriazola,jaswal,zhang}. At the level of statements, Jaswal lists ten statements on the chain for which he knows no reference \cite[Table~1]{jaswal}; Appendix~\ref{app:noref} reproduces the list with our cross-references. The core results marked \New\ in this book are:
+\begin{itemize}[nosep]
+\item the windowed Landau theorem as a whole (Theorem~\ref{thm:landau});
+\item the excess identity over a host field (Theorem~\ref{thm:balance});
+\item the integrality of the corrected theta kernels at inert primes (Theorem~\ref{thm:kernel});
+\item a bound for the cost of all $m$ lifts of a word (Proposition~\ref{prop:height});
+\item a lower bound for mean heights on deep covers of unitary Shimura varieties (Theorem~\ref{thm:covolume});
+\item the frame theorem, an averaged slope inequality (Theorem~\ref{thm:frame});
+\item near-orthogonality of different chains of lifts (Theorem~\ref{thm:theoremS});
+\item the proportionality of theta integrals on non-quasi-split unitary groups and the seesaw identities along the whole chain (Theorems~\ref{thm:thetaagree} and~\ref{thm:seesaw});
+\item the bound for the loss at the twisted places by Tate--Shafarevich lengths (Theorem~\ref{thm:linkN});
+\item the window bound for Tate--Shafarevich groups, with a polynomial bound for the plus parts and an effective bound for $H^2(\mathcal O_L[1/\ell],\Zz_\ell(e+1))$ (Chapters~\ref{ch:sha} and~\ref{ch:plus}).
+\end{itemize}
+The rest is classical: the functional equations, Landau's theorem, zero-free regions and zero-density estimates, class field theory and complex multiplication, Harder--Narasimhan theory and Bost's slope inequality, the theta correspondence and the Siegel--Weil formula, Galois representations of automorphic representations, Iwasawa theory and Euler systems. The development proves its own versions of these. We cite the literature instead, and Part~\ref{part:literature} describes where the development's versions differ from the published theorems.
+
+\Expansion{divisibility-versus-size,chebyshev-erdos-divisibility,stepanov-determinant-idea,bost-slope-idea,iterated-lifts-multiplicity-idea,invariant-derivation-cm-idea,seesaw-bessel-idea,cost-of-lifts-idea,lambda-smoothing-idea,vandiver-weakening-idea,engine-square-root-saving,announcement-claim}{\emph{analytic number theory}: Chebyshev functions, Landau's theorem, the explicit formula (\cid{pa-primes}, \cid{pa-tools}); \emph{function fields}: the zeta function of a curve and Stepanov's method (\cid{pa-function-fields}); \emph{Arakelov geometry}: slopes of lattices (\cid{pgeo-arakelov}); \emph{automorphic forms}: theta lifts (\cid{pau-theta}); \emph{complex multiplication} (\cid{pg-cm}); the announcement and its twenty steps (\cid{st-announcement}).}

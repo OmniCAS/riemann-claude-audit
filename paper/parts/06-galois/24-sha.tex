@@ -1,0 +1,70 @@
+\chapter{The window bound for Tate--Shafarevich groups}\label{ch:sha}
+
+\emph{The idea.} At the places where the local type of the forms is twisted, the lattices of the chain lose integrality. The loss is a congruence module, and it is bounded by the lengths of Tate--Shafarevich groups of Tate twists $\Q_\ell/\Zz_\ell(-e)$ over the host field (Chapter~\ref{ch:wach}). Vandiver's conjecture would make the relevant groups vanish. What is needed is far weaker: a bound for the \emph{total} length, weighted by $\log\ell$, over all $\ell$ and all twists $e<x^{401}$, by $\sqrt b=\exp(\frac12x^\eps)$, and only for scales $x$ in suitable windows. For odd $\ell$ the groups split under complex conjugation. The minus parts are controlled by Bernoulli numbers. The plus parts, the Vandiver part, need automorphic congruences (Chapter~\ref{ch:plus}). The freedom to choose the window is used once, to avoid a bounded number of exceptional twists supplied by Iwasawa theory.
+
+\section{The statement}\label{sec:V}
+
+\begin{theorem}[the window bound (V)]\Core\New\label{thm:sha}
+Let $\psi$ be primitive, $0<\eps<\frac1{52}$, and $e(x)$ with $x^{2+8\eps}\le2^{e(x)}\le2x^{2+8\eps}$. There are $J\ge1$ and $X_0$ such that for every $X\ge X_0$ and every good pair $(q,d)$ at the scale $X^{1/J}$ (Definition~\ref{def:goodpair}) there is $Y$ with $X^{1/J}\le Y$ and $Y^2\le X$ with the following property. For all $x\in[Y,Y^2]$, with $t=\lfloor x^{401}\rfloor$ and $E$ the host field at the scale $x$, the groups $\Sha^1_\ell(E,e)$ are finite for all $\ell$ and $1\le e<t$, and
+\[
+\sum_\ell\log\ell\sum_{1\le e<t}\len_{\Zz_\ell}\Sha^1_\ell(E,e)\le\exp\bigl(\tfrac12x^\eps\bigr)=\sqrt b .
+\]
+\end{theorem}
+\begin{proof}[Outline]
+By the sign split (Proposition~\ref{prop:sign-split}) the sum is bounded by the part at $\ell=2$, the odd minus parts and the odd plus parts. The minus parts are polynomially bounded (Theorem~\ref{thm:minus}), and so are the plus parts away from a finite set of small primes (Theorem~\ref{thm:plus}). At the remaining primes the bound holds outside at most $R$ exceptional twists, by Iwasawa theory, and a window that avoids them exists (Lemma~\ref{lem:window}). The bounds are polynomial in $[E:\Q]\le 8x^{2+8\eps}$ and $t$, plus a term $\exp(x^{4\eps/5})$, all far below $\exp(\frac12x^\eps)$.
+\end{proof}
+\ProofToWrite{The assembly from the parts, with explicit constants (\J~\S5, Thm.~5.1; \Ru~\S III.9, where the statement is quoted). The development derives it from the Galois-representation input of Chapter~\ref{ch:galois-reps} alone (\lean{vwin_of_row}).}
+\meta{thm:sha}{core}{third}{rec}{J, Ru, A}{\lean{VWin}, \lean{VWinAt} (\lean{CharacterBoxes/ExistsPageN.lean:12--49}); \lean{vwin_of_row} (\lean{AbelianVarietyTheory/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean:4}); \lean{VVle}, \lean{vvle_of_parts}}{\A~R4; \J~\S5.1, Table~1; \Ru~\S III.9 (Theorem~G, quoted); \Z~\S5; \K~Ch.~9; \N~\S6}
+
+\begin{remark}
+The announcement calls this a significant weakening of Vandiver's conjecture \cite{alpoge-remark}. It is weaker because it bounds a weighted total length by a large quantity and asserts no vanishing. It is stronger in another direction, because the field has degree about $4x^{2+8\eps}$ and the twists go up to $x^{401}$ \cite[\S III.9]{rubinstein}. The groups are attached to cyclotomic Tate twists; they are not the Tate--Shafarevich groups of an elliptic curve \cite[Ch.~9]{kramer}. The exponent $401$ is $400$ plus one, after a rescaling of the scale \cite[Lemma~9.4]{kramer}.
+\end{remark}
+
+\section{How the bound enters}\label{sec:V-entry}
+
+The bound is used in exactly one place: in the divisibility of the chain at the places of twisted local type, through the loss bound of Theorem~\ref{thm:linkN}, which feeds (A4). In the existence of tied data (Theorem~\ref{thm:existence}) it is the only input from this part \cite[\S\S6, 9]{adriazola}.
+
+\section{The sign split and the minus part}\label{sec:minus}
+
+\begin{proposition}[sign split]\Core\label{prop:sign-split}
+For odd $\ell$, $\len\Sha^1_\ell(E,e)=s^+_\ell(E,e)+s^-_\ell(E,e)$, the lengths of the eigenspaces of complex conjugation with eigenvalue $(-1)^e$ and $(-1)^{e+1}$. Consequently the sum in Theorem~\ref{thm:sha} is at most the part at $\ell=2$ plus the sums of the minus parts and of the plus parts over odd $\ell$.
+\end{proposition}
+\begin{proof}
+Complex conjugation $c$ acts on $\Sha^1_\ell(E,e)$, since $E$ is CM and Galois over $\Q$; for odd $\ell$ the projectors $\frac12(1\pm c)$ split it.
+\end{proof}
+\meta{prop:sign-split}{core}{third}{rec}{Z, J, Ru}{\lean{shaLen_eq_add}, \lean{vvle_of_parts} (\lean{AbelianVarietyTheory/LengthEqAddEigen.lean})}{\Z~(5.3); \J~\S5.2; \Ru~\S III.9}
+
+\begin{theorem}[minus parts]\Std\label{thm:minus}
+For odd $\ell\nmid[E:\Q]$ and a character $\eta$ of $\Gal(E/\Q)$ with $\eta(-1)=(-1)^{e+1}$, the length of the $\eta$-part of $\Sha^1_\ell(E,e)$ is at most $v_\ell\bigl(N_E\prod_{p\le e+2}p\cdot B_{e+1,\eta}\bigr)$, with the generalised Bernoulli number $B_{e+1,\eta}$. Summed, $\sum_{\ell\nmid[E:\Q]}\log\ell\sum_{e<t}s^-_\ell(E,e)\le3[E:\Q]\,t^2\log(tN_E)$. At $\ell\mid[E:\Q]$ a higher Stickelberger element gives a cruder polynomial bound.
+\end{theorem}
+\ProofToWrite{The eigenspace bound is of the kind given by the Iwasawa main conjecture (Mazur--Wiles) or by the Euler system of Gauss sums (Kolyvagin, Rubin); which argument the development follows, and in what normalisation, is to be checked (\Z~\S5; \J~\S5.2; \Ru~\S III.9).}
+\meta{thm:minus}{std}{third}{rec}{Z, J}{\lean{PsiBound} (\lean{ZeroMemUnrHom.lean:97}), \lean{StickBound}, \lean{ThmBcFree}}{\Z~\S5; \J~\S5.2; \Ru~\S III.9 (class B: published counterpart covers less)}
+
+\section{The exceptional twists and the window}\label{sec:window-lemma}
+
+\begin{lemma}[window lemma]\Core\label{lem:window}
+Suppose that for the primes $\ell$ of a finite set $B$ and for $\ell=2$ the lengths along the cyclotomic tower are bounded by $\sum_{i\le R}v_\ell(c_i-e)$ plus layer terms, for centres $c_1,\dots,c_R\in\Zz_\ell$. Then for every $Z$ at most $R$ twists $e\le Z^{401}$ are exceptional, and by pigeonhole over $R+1$ blocks of scales there is $Y\in[Z^{1/J},Z^{1/2}]$, with $J$ depending only on $R$ and $B$, such that no exceptional twist matters for $x\in[Y,Y^2]$.
+\end{lemma}
+\begin{proof}[Sketch]
+A twist is expensive only if it is $\ell$-adically very close to a centre. If $\ell^k\le Z^{401}<\ell^{k+1}$, two exceptional twists at the same centre differ by a multiple of $\ell^{k+1}>Z^{401}$, so they are equal. Hence there are at most $R$ exceptional twists, whatever $Z$, and among $R+1$ disjoint blocks of scales one contains none \cite[\S6]{naskrecki}.
+\end{proof}
+\meta{lem:window}{core}{third}{rec}{N, Z}{\lean{window1}; \lean{ThmBab}}{\N~\S6 ($J=4(2B)^R$); \Z~Lemma~5.5}
+
+\begin{proposition}[centres from Iwasawa theory]\Std\label{prop:centres}
+By Theorem~\ref{thm:fw}, the Iwasawa modules of the cyclotomic $\Zz_\ell$-towers of the relevant abelian fields are finitely generated over $\Zz_\ell$, and the lengths of the twisted coinvariants are bounded as in Lemma~\ref{lem:window} with $R$ the $\Zz_\ell$-rank.
+\end{proposition}
+\ProofToWrite{The deduction from the bounded-rank form of Ferrero--Washington, and the uniformity of $R$ in the auxiliary primes $(q,d)$, which grow with $X$. If $R$ depended on them, $J$ would depend on $X$ (\N~\S6; \Ru~\S III.9).}
+\meta{prop:centres}{std}{third}{rec}{N}{\lean{FerreroWashington}; \lean{ThmBab}}{\N~\S6; \Ru~\S III.9; \Z~\S5}
+
+\section{Effective finiteness}\label{sec:borel}
+
+\begin{theorem}[Lemma K]\Core\New\label{thm:lemmaK}
+For a prime $\ell$, a totally complex field $L$ containing $\mu_\ell$ ($\mu_4$ if $\ell=2$) and $e\ge1$, $H^2(G_{L,S_\ell},\Zz_\ell(e+1))$ is finite and
+\[
+\log\#H^2(G_{L,S_\ell},\Zz_\ell(e+1))\le\exp\bigl((2e[L:\Q])^{C}\log(2|d_L|)\bigr).
+\]
+\end{theorem}
+\ProofToWrite{From a Borel-type rank bound proved in the development. Soulé's bound covers only $\ell\ge4n'-1$ and $\ell\ge[L:\Q]+2$; for small $\ell$, which includes $\ell=2$, no published estimate is known (\Ru~\S III.9; \J~Table~1).}
+\meta{thm:lemmaK}{core}{third}{nt}{}{\lean{lemmaK} (\lean{LemmaK.lean:13}), \lean{thmBab_of_lemmaK}}{\J~Table~1 (no reference); \Ru~\S III.9 (class C)}
+
+\Expansion{galois-cohomology-formal,cyclotomic-datum,sha-of-tate-twist,sha-size-condition,chi-field,exponent-condition,sha-window-bound-v,v-from-lg,sha-bound-size-correction,poitou-tate-formal,k-theory-reading,sign-decomposition,window-theorem-w,minus-part-bound-m,joint-window-statement,eigenspace-bound-psi,prime-bound,stickelberger-bound-dev,effective-finiteness-k,borel-rank-bound-bo,iwasawa-bound-a,tower-condition,statement-fw,exceptional-twists,window-lemma,window-theorem-proof,uniformity-of-r0}{\emph{Galois cohomology}: Tate--Shafarevich groups of Tate twists, Poitou--Tate duality, the relation with $K$-theory (\cid{par-galois-cohomology}, \cid{par-k-theory}); \emph{cyclotomic fields}: generalised Bernoulli numbers, Stickelberger elements, plus and minus parts, Vandiver's conjecture (\cid{par-cyclotomic}); \emph{Iwasawa theory}: cyclotomic towers, Iwasawa modules, Ferrero--Washington (\cid{par-iwasawa}); \emph{Euler systems}: Gauss sums, Kolyvagin derivatives, the main conjecture (\cid{par-selmer}).}

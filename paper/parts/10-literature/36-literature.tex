@@ -1,0 +1,23 @@
+\chapter{The classical theorems inside the development}\label{ch:literature}
+
+\emph{The idea.} The development has no axioms beyond the three standard ones, so every classical theorem it uses is proved inside it. These proofs are collected under names such as \lean{Published.*} and passed to the main argument through a small number of structures of ``literature hypotheses''. A reader must not take these names at face value. Some statements are the published theorems; some are special cases or weak forms; some are bespoke statements that share a name with a classical theorem; and a few slots are trivially true. This book cites the literature for the standard inputs and uses the development's versions only to know which form is needed.
+
+\section{How many, and how they are checked}\label{sec:lit-count}
+
+Counts differ with the method. Kernel-level dependency data list $446$ declarations under \lean{Published.*} in the closure of the final theorems \cite{depdata,research}. A community review checked $105$ of the literature statements and left $83$ unreviewed at the time of writing \cite{issue39}. Jaswal compares the classical inputs with their forms in the development and labels them ``full'', ``special'', ``weak'' or ``different'' \cite[Table~2]{jaswal}. Rubinstein sorts the inputs of the Galois-cohomology step into those with a published counterpart, those whose published counterpart covers less, and those that appear new \cite[\S III.9]{rubinstein}.
+
+\section{What kind of statements they are}\label{sec:lit-kinds}
+
+Jaswal's comparison gives the following picture \cite[Table~2]{jaswal}.
+\begin{itemize}[nosep]
+\item \emph{Full}: Artin reciprocity; Chebotarev's theorem, in Dirichlet density.
+\item \emph{Special}: the Siegel--Weil formula for definite spaces with self-dual lattices; Kronecker's limit formula summed over the classes of $\Q(\sqrt{-d})$, $d\equiv7\pmod{16}$; the classification of discrete series and lowest $K$-types for $\U(p,q)$ only; Poitou--Tate duality and local Tate duality for finite modules; Ferrero--Washington in the bounded-rank form, equivalent to $\mu=0$ \cite[\S4.4]{research}.
+\item \emph{Weak}: local Langlands for $\GL_n$ and the Galois representations over CM fields (Chapter~\ref{ch:galois-reps}); the continuation of Siegel Eisenstein series on $\U(n,n)$, without the functional equation.
+\item \emph{Different}: arithmetic Hilbert--Samuel, as upper bounds with an arithmetic Kleiman criterion; Kato's Euler system, in a cocycle form. The strength of Kato's theorem that is used is the standard one, non-vanishing of the relevant $L$-values at $s=1$ \cite[\S4.4]{research}.
+\item \emph{Only stated}: the Riemann hypothesis over finite fields; no other declaration uses it.
+\item \emph{Trivial slots}: fields of the literature structures whose type is \lean{True}, and placeholder rows (Appendix~\ref{app:artefacts}).
+\end{itemize}
+
+A full catalogue, with each statement compared with its published source, is part of the planned expansion; it is also the subject of the corresponding part of the companion website.
+
+\Expansion{literature-module,open-literature-statements,literature-bundles,literature-final-implication,discarded-hypotheses,trivial-literature-slots,trivial-conjuncts,bespoke-notions-caveat,foundational-theories,published-theorems-count}{\emph{the literature, by area}: class field theory (\cid{lit-class-field}); $L$-functions (\cid{lit-l-functions}); complex multiplication and abelian varieties (\cid{lit-cm-abelian}); $p$-adic Hodge theory and Galois cohomology (\cid{lit-hodge-cohomology}); automorphic Galois representations (\cid{lit-galois-reps}); representations of $p$-adic $\GL_n$ (\cid{lit-p-adic-gln-classification}, \cid{lit-p-adic-gln-depth}); finite groups (\cid{lit-finite-groups}); real groups (\cid{lit-real-groups}); the theta correspondence (\cid{lit-theta}); global automorphic forms (\cid{lit-global-automorphic}); Shimura varieties and Arakelov geometry (\cid{lit-shimura-arakelov}); complex geometry (\cid{lit-complex-geometry}).}

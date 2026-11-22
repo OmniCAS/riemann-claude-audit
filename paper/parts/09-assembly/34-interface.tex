@@ -1,0 +1,47 @@
+\chapter{The interface statements and the existence of tied data}\label{ch:interface}
+
+\emph{The idea.} The analytic frame (Parts~\ref{part:analytic}, \ref{part:accounting}, \ref{part:hosts} and Chapter~\ref{ch:excess}) and the geometric core (Parts~\ref{part:finite}--\ref{part:seesaw}) meet in a short list of statements about the data at a scale. The frame uses them as hypotheses, and the core proves them. Following Adriazola we call them R1--R7 \cite[\S6]{adriazola}. Taken abstractly they are inequalities between real numbers. They become mathematics only when the numbers are the actual invariants of the lattices of a chain of theta lifts. That requirement is the \emph{tied-chain condition}, and the last result of the book is that tied data exist on windows.
+
+\section{The interface statements}\label{sec:R}
+
+\begin{definition}[R1--R7]\label{def:R}
+Data at a scale $x$, as in Section~\ref{sec:data}, satisfy:
+\begin{enumerate}[nosep,label=(R\arabic*)]
+\item (\emph{slopes}) there is a second lattice $N^H_u$ with $\bigl|\mu(N_u)-\mu(N^H_u)-\sum_w\sigma\bigl(w,\sum_j(\gain_j+F_j-E_{u,j})(w)\bigr)\bigr|\le CX''$ (Theorem~\ref{thm:linkdiv});
+\item (\emph{divisibility and height}) $B_u(N_u)\subset R^\vee$, $\hgt(B_u)\le h_u$, the inequality (A4) with error $CN_Ta\ell+Cm(B_0+N_c)x^{C'\eps}$, and two comparisons of indices: $|\sum_w\sigma(w,E_{u,j}(w))-A\log(g_0g_1)|\le CB_0$ and $|(h_u+A\log T_u)-(h_{u'}+A\log T_{u'})|\le C(N_Ta\ell+mB_0)$;
+\item (\emph{sizes}) the inequalities of Proposition~\ref{prop:sizes}, with one choice of $m,k,T,T_2$;
+\item (\emph{the window bound}) Theorem~\ref{thm:sha} and the loss bound of Theorem~\ref{thm:linkN};
+\item (\emph{supply}) Theorem~\ref{thm:supply};
+\item (\emph{the window inequality}) Theorem~\ref{thm:window-ineq}, which is derived from the others;
+\item (\emph{thin scales and values at $x$}) $|G_\psi(y)|\le\theta y$ for $y\ge X'/3$, and $|G_\psi(x)|\le x^{1/2+\eps}$, $|\frac{L'}{L}(1,\psi)|\le C\log x$ for the three characters of order two of the host.
+\end{enumerate}
+\end{definition}
+\meta{def:R}{core}{third}{rec}{A}{\lean{LinkMu}, \lean{WordFacts}, \lean{LinkDIV}, \lean{RestSize}, \lean{ErrWindows0}, \lean{BNBounds}, \lean{GrowthInequalitySizes}, \lean{VWin}, \lean{LinkN}, \lean{HostExW}, \lean{ChebyshevInequalityOnWindows}, \lean{ThinScales}, \lean{ValuesAtX}}{\A~\S6; \J~\S\S3--4; \K~Part~IV}
+
+\section{The tied-chain condition}\label{sec:tc}
+
+\begin{definition}[tied chain]\label{def:tc}
+Data at a scale $x$ satisfy the \emph{tied-chain condition} if R1--R4 and R7 hold with one choice of the parameters, and the numbers entering (A1)--(A7) are the invariants of the lattices of an actual chain of theta lifts: the ranks, the levels $T_u$, the slopes $\mu(N_u)$ and $\mu_{\max}(N_u)$, the heights $h_u$, the slopes of the reference and target lattices, the gains and the local terms. The places of the field are identified with the elements of its Galois group, with the node of the place with code $g$ equal to the node $w_{u_0,j}(g)$ (the \emph{identification}).
+\end{definition}
+\meta{def:tc}{core}{third}{rec}{A}{\lean{ChainTied} (\lean{Formalism/SharpRestriction/GlobalSchurBounds/TieGlobal.lean:97}); \lean{TieArith}; \lean{FamP} (\lean{Formalism/SharpRestriction/ParConsts.lean:31})}{\A~\S6, \S9.1, R3; \J~\S3.5}
+
+\begin{remark}
+The identification is the only bridge between the lattices and the primes. The reconstructions describe it differently. \A\ reads it as \lean{TieArith}, which identifies places with elements of the Galois group. \Ru\ reports that the identification of the loss terms $\eta_j(w)$ with the defect of the lattice index is not established in the declarations it read, and that it did not determine whether some hypotheses of the tie are discharged \cite[\S III.9]{rubinstein}. Settling this from the code is the most important open check of the interface (Appendix~\ref{app:comparison}).
+\end{remark}
+
+\section{Existence}\label{sec:existence}
+
+\begin{theorem}[existence of tied data on windows]\Core\label{thm:existence}
+Let $\psi$ be primitive and $0<\eps<\frac1{52}$. There is a set of scales containing windows $[Y,Y^{3/2}]$ with $Y$ arbitrarily large such that at every scale $x$ in it there are data satisfying the tied-chain condition, with constants independent of $x$. The data consist of a host field of degree $4n$, $x^{2+8\eps}\le n\le2x^{2+8\eps}$, for a good pair of primes, and a chain of $m\asymp x^{1/2-\eps/16}$ lifts.
+\end{theorem}
+\begin{proof}[Outline]
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item \emph{Hosts on windows.} Theorem~\ref{thm:supply} gives the windows and, at every scale in them, a host field with the data of Proposition~\ref{prop:scale-data}.
+\item \emph{Words and lifts.} At each scale the words are coded by binary strings of length $k-2$. For each word the chain of Chapter~\ref{ch:chain} is built from automorphic forms on the definite unitary groups, using the non-vanishing of theta lifts in the stable range (Theorem~\ref{thm:theta-nonvanishing}), Green's parametrisation of cuspidal characters of finite general linear groups and the mass formulas. The records of Chapter~\ref{ch:records} collect the result.
+\item \emph{Ties.} R1 and R2 are Theorem~\ref{thm:linkdiv} with Theorems~\ref{thm:loss} and~\ref{thm:lpprime}; (A3) is the frame theorem (Theorem~\ref{thm:frame}) with near-orthogonality (Theorem~\ref{thm:theoremS}); the height and target bounds are Proposition~\ref{prop:height} and Theorem~\ref{thm:covolume}; the pairings are identified with Bessel periods by Theorem~\ref{thm:seesaw}; R3 is Proposition~\ref{prop:ranks}; R4 is Theorems~\ref{thm:sha} and~\ref{thm:linkN}.
+\end{enumerate}
+\end{proof}
+\ProofToWrite{The construction of the records and of the families, and the uniformity of the constants. In the development this is the construction of an element of the master list of hypotheses from the unitary-group inputs; a single result, \lean{nonempty_hyps_definite_side_of_closed_bound}, dominates about a third of the declarations used. \A\ reconstructs it down to the record-construction package PC-6 (\A~\S\S4.7, 9).}
+\meta{thm:existence}{core}{third}{rec}{A, above PC-6}{\lean{UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound} (\lean{ThirdPlaceSeries/SiegelEisensteinSecondTermHypotheses.lean:44}); \lean{UpperTheory.Top.shapeWin}, \lean{GlobalTheory.Fc.shape_of}, \lean{TopShape}, \lean{DRS}; \lean{HostExW}}{\A~R5, \S\S4.7, 9; \J~\S4.5; \K~Part~IV}
+
+\Expansion{abstract-tie-notions,host-conditions,window-inequality,window-inequality-strength,host-requirement,identification-hypothesis,tied-chain-condition,load-bearing-c-identification,live-construction,division-package-construction,free-parameters-scrutiny,number-of-lifts-scrutiny,model-data-satisfiability,families-with-tied-chains,family-core,windows-of-family,families-of-lattice-data,family-classes-transports,closed-conditions,design-existence,design-choices,design-existence-from-choices,forgetting-the-ties,top-condition,master-hypothesis-list,shape-theorem,bridge-lemma,construction-of-h,statement-g-green,words-and-codes,irreducibility-link,witness-tc-construction}{\emph{finite groups}: Green's parametrisation of cuspidal characters of $\GL_d(\F_g)$ (\cid{pau-finite-groups}); \emph{unitary groups}: genus, class and mass formulas, strong approximation (\cid{pau-unitary}, \cid{pgeo-lattices}); \emph{the theta correspondence}: non-vanishing of global theta lifts in the stable range (\cid{pau-theta}); \emph{logic of the development}: families of data, closed conditions and why abstract inequalities say nothing without the ties (\cid{fa-families}, \cid{fa-master}).}

@@ -1,0 +1,46 @@
+\chapter{The plus parts: automorphic congruences}\label{ch:plus}
+
+\emph{The idea.} The plus parts of the Tate--Shafarevich groups are the Vandiver part, and no bound for them follows from Bernoulli numbers. The development bounds them through automorphic forms. A Selmer class of a Tate twist produces a residually reducible Galois representation, and its length is bounded by the valuations of $\mathrm{tr}\,\rho(\sigma)-t_\sigma$ at the automorphic points $\rho$ of a deformation ring, where $t_\sigma$ is the trace of the reducible representation. The sum of these valuations over all primes is bounded by the height of one non-zero integer, and the number of automorphic forms bounds that height. This needs every point of the deformation ring to be automorphic, an $R=\mathbb T$ statement for residually reducible representations. Bellaïche and Chenevier used congruences between forms on $\U(3)$ to \emph{construct} Selmer classes; here such congruences \emph{bound} them \cite[\S5]{jaswal}.
+
+\section{Reduction to characters and the case split}\label{sec:plus-split}
+
+\begin{proposition}\Core\label{prop:plus-split}
+By Shapiro's lemma and inflation--restriction, the plus part of $\Sha^1_\ell(E,e)$ is bounded by a sum over characters $\eta$ of $\Gal(E/\Q)$ of the lengths of the $\eta$-parts, up to an explicit loss. Every triple $(\ell,e,\eta)$ falls into one of five cases, according to whether $\ell$ lies in a finite set $B_\psi$ of small primes, whether $e=1$ or $e\ge2$, whether $\ell-1$ divides $2e$, and the order and the components of $\eta$.
+\end{proposition}
+\meta{prop:plus-split}{core}{third}{rec}{J, Ru}{\lean{HV.redPrime}, \lean{HV.redAll}, \lean{Host.CaseI}--\lean{Host.CaseV}}{\J~\S5.2; \Ru~\S III.9}
+
+\section{The bound for the plus parts}\label{sec:corgk}
+
+\begin{theorem}[plus parts]\Core\New\label{thm:plus}
+Away from $B_\psi$,
+\[
+\sum_\ell\log\ell\sum_{e<t}s^+_\ell(E,e)\le(\cond(E)\,t)^C+C\exp(x^{4\eps/5}).
+\]
+In the main case the contribution of the characters with a given kernel is at most $2c_5\,\varphi([(\Zz/N)^\times:H])\,(N(e+1))^A(\log p+\log p')$ for two auxiliary primes $p,p'$.
+\end{theorem}
+\begin{proof}[Sketch]
+In the main case (Case~I), the length of the $\eta$-part is bounded by $2\sum_{\rho}v_\ell(\mathrm{tr}\,\rho(\sigma)-\Psi(\sigma)-1-\Psi(\sigma)^{-1})$ over the three-dimensional representations $\rho$ attached to regular algebraic conjugate self-dual cuspidal representations of $\GL_3$ over an imaginary quadratic field that are congruent to $1\oplus\Psi\oplus\Psi^{-1}$ (\lean{OneCharU_s}). The sum of the valuations over all $\ell$ is the logarithm of a non-zero integer, bounded by counting the automorphic forms. Kato's theorem removes the Selmer groups that would otherwise contribute in the CM case (Theorem~\ref{thm:kato}). The other cases use a four-dimensional deformation problem for $\GSp_4$ and an $R=\mathbb T$ statement in rank three (Theorem~\ref{thm:rt3}).
+\end{proof}
+\ProofToWrite{All five cases, with the counts of automorphic eigensystems, the two auxiliary primes and the explicit constants; $c_5$ and $C$ are not explicit in the code (\J~\S5.2; \Ru~\S III.9, where \lean{CountI}--\lean{CountV}, \lean{SumIn}, \lean{SumOut} and \lean{ABound} are listed as apparently new).}
+\meta{thm:plus}{core}{third}{rec}{J, A}{\lean{CorGK} (\lean{AbelianVarietyTheory/UnitaryThreeGroups/KatoUse.lean:44}), \lean{PropGK}, \lean{U3.countI}, \lean{OneCharU_s} (\lean{NumberU3US.lean:49})}{\J~\S5.2, Table~1 (no reference); \Ru~\S III.9 (class C); \A~\S4.6; \Z~\S5}
+
+\section{The automorphic inputs of the plus part}\label{sec:plus-inputs}
+
+\begin{theorem}[Kato]\Std\label{thm:kato}
+In the CM, ordinary, Eisenstein-congruent case used, $H^1_f(\Q,W(1))=0$ and $H^1_f(\Q,W\otimes\theta)=0$; this is Kato's theorem in its standard strength, the non-vanishing of the relevant $L$-values at $s=1$ \cite[Thm.~14.2(1)]{kato2004}.
+\end{theorem}
+\meta{thm:kato}{std}{third}{nt}{}{\lean{KatoTwoW} (\lean{KatoTwoW.lean:10--14})}{\Ru~\S III.9 (class B); \J~\S5.2}
+
+\begin{theorem}[$R=\mathbb T$ for residually reducible representations in rank three]\Std\label{thm:rt3}
+For an imaginary quadratic field $K$ and a deformation problem for three-dimensional representations of residual Eisenstein type, the weight-zero part of the universal deformation ring is a finite $\mathcal O$-module, and every point of type~I is automorphic, attached to a cuspidal representation of $\GL_3(\mathbb A_K)$.
+\end{theorem}
+\ProofToWrite{The development proves it with Greenberg--Wiles first-order deformations, Mazur's presentation, generalised matrix algebras (Bellaïche--Chenevier) and Chebotarev (\A~\S4.6, \lean{P3core}, \lean{x1}, \lean{red}, \lean{V0ok}). The closest published result is Thorne's \cite{thorne2015}; whether it covers the case used is to be checked.}
+\meta{thm:rt3}{std}{third}{rec}{A}{\lean{P3core}, \lean{x1}, \lean{red}, \lean{V0ok}}{\A~\S4.6}
+
+\begin{theorem}[automorphy in rank four]\Core\label{thm:sp4}
+For every good deformation datum of the cases II and III, the deformation ring is finite over $\mathcal O$ in weight zero, no reducible point with block-diagonal image spans the full matrix algebra of the first block, and all irreducible points are automorphic, attached to cuspidal representations of $\GSp_4$.
+\end{theorem}
+\ProofToWrite{A Hida family in characteristic $\ell$ has constant pseudo-character, and automorphy propagates along irreducible curves of the deformation space; a tangent-space bound controls the dimension (\A~\S4.6). The image density statement \lean{SymplecticFourImageDense} is listed as apparently new (\Ru~\S III.9).}
+\meta{thm:sp4}{core}{third}{rec}{A}{\lean{SymplecticFourImageDense}, \lean{sp4In0_alt}}{\A~\S4.6; \Ru~\S III.9}
+
+\Expansion{rank-n-literature-hypothesis,extended-hypothesis-list,lg-to-counting-chain,plus-part-bound-p,v-from-k-w-m-counts,bad-set-b-chi,host-tuple-t-large,character-selmer-lengths,plus-part-to-characters,case-split,outer-sum,layer-bound,count-civ,count-cv-prime-inner,pointwise-plus-bound,case-z-trivial,case-i-conditions,one-character-congruence-oc,kato-vanishing-ka,summed-congruence,count-ci,gsp4-automorphy-sp4,count-cii-ciii,r-equals-t-rt3,count-cv,residually-reducible-crux,deep-inputs-sha,sha-assessment,load-bearing-d-sha-plus}{\emph{Galois deformations}: deformation rings, Greenberg--Wiles, pseudo-characters and generalised matrix algebras, $R=\mathbb T$ for residually reducible representations, Ribet's method (\cid{pgal-deformation}); \emph{automorphic Galois representations}: representations attached to cuspidal representations of $\GL_3$ over imaginary quadratic fields and of $\GSp_4$, Hida families (\cid{pgal-galois-reps}); \emph{Euler systems}: Kato's theorem and its use for Selmer groups (\cid{par-selmer}); \emph{counting}: counting automorphic eigensystems and congruence modules (\cid{pau-global}).}

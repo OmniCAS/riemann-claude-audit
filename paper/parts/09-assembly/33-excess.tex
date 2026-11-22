@@ -1,0 +1,78 @@
+\chapter{From the excess to a bound at a point}\label{ch:excess}
+
+\emph{The idea.} The accounting bounds an \emph{excess}: a weighted sum over the primes inert in $\Q(\sqrt{-d})$, with nodes that depend on the Frobenius class of the prime in the host field. A finite Fourier identity over the characters of the host expresses the excess through the functions $G_\psi$ of all its characters (Theorem~\ref{thm:balance}). Averaging over translations by a cyclic subgroup $A_0$, over a set $T$ of tops and over the $m$ lifts kills every character that is non-trivial on $A_0$. Of the $4o$ characters that remain, $o$ are the powers of $\psi$, and the shares of $T$ in the cosets of $A_0$ give them exactly the weights of $G_{\cyc\psi}$. The other $3o$ are twists $\xi(\cdot/q)^i(\cdot/d)^j$, which have square-root bounds by the choice of $(q,d)$. So an \emph{upper} bound for the averaged excess becomes an upper bound for $G_{\cyc\psi}(x)$. The positivity of the excess is never used.
+
+\section{The excess identity}\label{sec:excess}
+
+For a host and a weight profile $w$ on the classes $\Phi$ (an index-two subgroup of $\Gal(E/\Q)$), the \emph{excess} $\ASK_N(a,t,w)$ is the sum over the primes inert in $\Q(\sqrt{-d})$ of $2\log p\sum_{i\ \mathrm{odd}}\max(a/p^i-w(\rho_{t}(i\,\mathrm{Fr}_p)),0)$, plus the analogous term at $d$. Here $\rho_t$ is a translation by an element $t\in A$, which moves the Frobenius class into $\Phi$. Let $\MAIN(a,w)=a\bigl(\log a-1-\gamma+\frac{L'}{L}(1,\chi_{-d})-\frac1{|\Phi|}\sum_{\rho\in\Phi}\log w(\rho)\bigr)$.
+
+\begin{theorem}[excess identity]\Core\New\label{thm:balance}
+For every host, every $a>0$, $t\in A$, every weight $w>0$ on $\Phi$ and every cut-off $N\ge a/\min w$,
+\[
+\ASK_N(a,t,w)-\MAIN(a,w)=\frac1{|\Phi|}\sum_{g\notin\Phi}\ \sum_{\psi}\psi(g)\,w(\rho_tg)\,G_{\psi}\bigl(a/w(\rho_tg)\bigr),
+\]
+where $\psi$ runs over the characters of $\Gal(E/\Q)$ and $G_\psi$ is the smoothed Chebyshev function of the primitive Dirichlet character attached to $\psi$ ($G_\psi=G$ for $\psi=1$).
+\end{theorem}
+\begin{proof}[Sketch]
+Expand the indicator of the coset of a prime-power Frobenius by orthogonality of characters, exchange the sums, and use $w(y/n-1)_+=\max(a/n-w,0)$ for $y=a/w$. The trivial character produces the main term; the character $\omega$ trivial on $\Phi$ produces the term $\frac{L'}{L}(1,\chi_{-d})$; all other characters produce $G_\psi$. The identity is finite and uses no analysis. The connection with $L$-functions enters only through the definition of $G_\psi$.
+\end{proof}
+\ProofToWrite{The full proof, with the class-field datum (\A~Prop.~7.3). The identity holds for any choice of the constants $\ell_\psi$ in place of $\frac{L'}{L}(1,\psi)$; the choice $\ell_\psi=\frac{L'}{L}(1,\psi)$ gives the functions $G_\psi$.}
+\meta{thm:balance}{core}{third}{rec}{A, J}{\lean{ch_balance} (\lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean:200}); \lean{UpperTheory.Comparison}$_2$\lean{.core_gm} (\lean{PrimitiveCosets/CoreGm.lean:12})}{\A~Prop.~7.3; \J~\S3.6, Table~1 (no reference); \K~Part~III}
+
+\section{From the excess to a bound at a point}\label{sec:core}
+
+\begin{theorem}[from the excess to a point; \cite{adriazola}, Thm.~7.2]\Core\label{thm:core}
+Let $x$ be large, and let a host, a set $T\subseteq H$ of tops, a thick set $T_2\subseteq A_0$ of proportion $\delta_2$, nodes and weights be given, with the size conditions of Proposition~\ref{prop:sizes}. Let $K$ be the kept characters (the powers of $\psi$), $\Psi_0\supseteq K$ the characters trivial on $A_0$, $c_\psi$ the weights of $G_{\cyc\psi}$, and suppose that the functions $G_\psi$ satisfy a Lipschitz condition, a local variation bound $|G_\psi(y)-G_\psi(x)|\le M$ for $|y-x|\le1$, and the thin-scale bound $|G_\psi(y)|\le\theta y$ for $y\ge X'/3$. If the mean over $u_0\in A_0$ of the real part of the excess, summed over the tops and the $m$ lifts, is at most $\mathrm{Err}$, then
+\begin{multline*}
+\tfrac12|T|mb\delta_2\Bigl[\sum_{\psi\in K}c_\psi\Re G_\psi(x)-\nu\sum_{\psi\in K}|G_\psi(x)|-\sum_{\psi\in\Psi_0\setminus K}|G_\psi(x)|-|\Psi_0|M\Bigr]\\
+\le\mathrm{Err}+|T|m\bigl(2f\theta(x+1)b+6f(x+1)\eta'\bigr),
+\end{multline*}
+where $f=2|H|$, $\nu=o\,x^{-1+\eps}$ and $\eta'$ bounds the spread of the thick nodes.
+\end{theorem}
+\begin{proof}[Sketch]
+The thin classes are bounded by the thin-scale bound. The thick nodes are replaced by $b$, at a cost $6f(x+1)\eta'$. Averaging over the translations $u_0\in A_0$ kills the characters outside $\Psi_0$. The sum over the tops, with the shares of Proposition~\ref{prop:behrend}, weights each kept character positively with $c_\psi$, up to $\nu$. The other characters of $\Psi_0$ are bounded in absolute value.
+\end{proof}
+\ProofToWrite{The full proof with its constants (\A~Thm.~7.2, Cor.~7.5; \J~\S3.5).}
+\meta{thm:core}{core}{third}{rec}{A, J}{\lean{UpperTheory.Comparison}$_2$\lean{.level_gm_le_on_family_scales} (\lean{PrimitiveCosets/LevelGmLeOnFamilyScales.lean:28}); \lean{windowInequality_of_artinInputs}}{\A~Thm.~7.2; \J~\S3.5; \K~\S\S10.1--10.3; \Z~\S6}
+
+\section{The top set and the thick set}\label{sec:behrend}
+
+\begin{proposition}\Core\label{prop:behrend}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item There is a set $T\subseteq A$ with the \emph{expected shares}: $\#\{t\in T:t\in\gamma+A_0\}=\lambda(\gamma)|T|+O(x^{-1+\eps}|T|)$, where $\lambda(\gamma)=4/(3o+1)$ on $A_0$ and $3/(3o+1)$ on the other $o-1$ cosets. These shares are what produces the weight $1/(3o+1)$.
+\item There is a thick set $T_2\subseteq A_0$ with $|T_2|\ge x^{-\eps}|A|$ and no relations of small height, obtained by Behrend's construction of sets without three-term progressions \cite{behrend1946}.
+\end{enumerate}
+\end{proposition}
+\ProofToWrite{(a) from the structure of $A$ (\A~Lemma~9.6); (b) Behrend's construction with digits below $B/(2L)$ instead of $B/2$, giving $|T_2|\ge(n_0/L)\exp(-36\sqrt{\log n_0\log L})$ (\A~Prop.~9.3). The code uses Mathlib's construction (\lean{Behrend.map}); the development's own Behrend files are not used \cite[\S III.3]{rubinstein}.}
+\meta{prop:behrend}{core}{third}{rec}{A}{\lean{hostThickExists} (\lean{Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/ThickExists.lean:181}), built on Mathlib's \lean{Behrend.sphere}}{\A~Prop.~9.3, Lemma~9.6; \J~Table~3, step~19; \Ru~\S III.3}
+
+\section{The exponent budget}\label{sec:sizes}
+
+\begin{proposition}[\cite{adriazola}, Prop.~7.4]\Core\label{prop:sizes}
+Suppose
+\[
+x^{1/2-\eps}\le m\le x^{1/2+\eps/2},\quad xm\le k\le n^2x^{1/2-\eps},\quad |T|\ge\tfrac12x^{-\eps/8}n,\quad |T_2|\ge x^{-\eps}n,\quad |a_t/b-x|\le1,
+\]
+and $B_0\le2nmbx^\eps$, $N_c\le|T_2|kbx^{2\eps}/n^2$. Then the error terms of Theorem~\ref{thm:core} are at most $x^{1/2+C\eps}$.
+\end{proposition}
+\begin{proof}[Sketch]
+The error bracket has the four shapes $x/m$, $xm/k$, $mx^{c\eps}$ and $kx^{c\eps}/(n|T|)$; each is bounded by $x^{1/2+O(\eps)}$ times the total weight $|T|mb\delta_2$ by the listed inequalities \cite[Prop.~7.4]{adriazola}.
+\end{proof}
+\meta{prop:sizes}{core}{third}{rec}{A}{\lean{RestSize}, \lean{ErrWindows0}, \lean{BNBounds}, \lean{GrowthInequalitySizes} (per \A)}{\A~Prop.~7.4, R3; \K~\S10.8}
+
+\section{The window inequality}\label{sec:window-ineq}
+
+\begin{theorem}[the window inequality; R6]\Core\label{thm:window-ineq}
+Let $\psi$ be primitive and $\eps$ small. At every scale $x$ for which the data of Chapter~\ref{ch:accounting} exist and satisfy the tied-chain condition (Definition~\ref{def:tc}), with a host as in Proposition~\ref{prop:host} for a good pair of primes (Theorem~\ref{thm:goodpairs}),
+\[
+G_{\cyc\psi}(x)\le x^{1/2+(e_D+e_L+7)\eps},
+\]
+and in the construction $e_D=2$, $e_L=0$, so that the exponent is $\frac12+9\eps$.
+\end{theorem}
+\begin{proof}
+The tied-chain condition gives an upper bound $\mathrm{Err}$ for the averaged excess through the accounting of Chapter~\ref{ch:accounting} (Theorem~\ref{thm:accounting}). Theorem~\ref{thm:core} converts it into a bound for $G_{\cyc\psi}(x)$, and Proposition~\ref{prop:sizes} bounds the error terms. The $3o$ twisted characters satisfy $|G_\theta(x)|\le x^{1/2+\eps}$ by the definition of a good pair.
+\end{proof}
+\meta{thm:window-ineq}{core}{third}{rec}{A, J, K}{\lean{UpperTheory.Comparison}$_2$\lean{.level_gm_le_on_family_scales}; \lean{ChainTied} (\lean{Formalism/SharpRestriction/GlobalSchurBounds/TieGlobal.lean:97})}{\A~\S7.4, R6; \J~\S3.5; \K~Part~IV}
+
+\Expansion{coset-means-g-psi,compatibility-of-ell,fourier-dictionary,coset-orthogonality,balance-identity,g-psi-elementary-bounds,thin-scale-condition,kept-and-bounded-characters,weight-cost-conditions,gap-error-bracket,character-hypotheses,thick-part-averaging,averaged-inequality,one-character-at-a-time,size-window-conditions,core-inequality,engine-square-root-saving,expected-shares,core-hypotheses,index-equidistribution,character-hypotheses-from-host,kept-bounded-characters,window-inequality-at-point,explicit-formula-naming,cost-parameters-scrutiny}{\emph{harmonic analysis on finite abelian groups}: characters, orthogonality, averaging over subgroups and cosets (\cid{pg-number-fields}); \emph{class field theory}: Frobenius classes in abelian fields and the attached Dirichlet characters (\cid{pg-cft}); \emph{analytic number theory}: Lipschitz and growth bounds for $G_\psi$ (\cid{pa-primes}); \emph{additive combinatorics}: Behrend sets (\cid{pa-tools}).}

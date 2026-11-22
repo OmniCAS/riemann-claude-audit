@@ -1,0 +1,24 @@
+\chapter{Background: automorphic forms on unitary groups, Shimura varieties and arithmetic intersection theory}\label{ch:bg-archimedean}
+
+Part~\ref{part:archimedean} measures the archimedean size of the lattices of the chain. It uses the representation theory of $\U(p,q)$, automorphic forms and Poincaré series, unitary Shimura varieties and arithmetic intersection theory. Standard references are \cite{harris-taylor} for unitary Shimura varieties and \cite{bost1996} for heights.
+
+\section{Discrete series and Poincaré series}\label{sec:bg-discrete}
+
+For $G=\U(p,q)$ with maximal compact subgroup $K_\infty=\U(p)\times\U(q)$, Harish-Chandra's discrete series are the irreducible unitary representations whose matrix coefficients are square-integrable. They are parametrised by regular characters of a compact Cartan subgroup and are determined by their lowest $K_\infty$-type; their \emph{formal degree} $d_\pi$ normalises the Schur orthogonality relations. For an arithmetic subgroup $\Gamma$ and a matrix coefficient $\phi$ of a discrete series that is integrable, the Poincaré series $P_\phi(g)=\sum_{\gamma\in\Gamma}\phi(\gamma g)$ converges and is a cusp form. Its Petersson inner products with other Poincaré series are computed by unfolding over double cosets; the geometric side of a pre-trace formula with $\phi$ as test function counts lattice points.
+
+\section{Unitary Shimura varieties}\label{sec:bg-shimura}
+
+A Hermitian space of signature $(p,q)$ at one real place and definite at the others defines a Shimura variety $\mathrm{Sh}_K$ of dimension $pq$ over the reflex field, a moduli space of abelian varieties with an action of $\mathcal O_E$ and a polarisation. Automorphic vector bundles on it, in particular the Hodge bundle $\omega$, have integral models at good primes and extend to toroidal compactifications. Holomorphic sections of powers of $\omega$ are modular forms, and the Petersson metric makes a lattice of integral forms into a Hermitian vector bundle over the ring of integers.
+
+\section{Arithmetic intersection theory}\label{sec:bg-arakelov}
+
+For an arithmetic variety $\mathcal X$ over $\mathcal O_K$ and a Hermitian line bundle $\overline{\mathcal L}$, the arithmetic degree of $\widehat c_1(\overline{\mathcal L})^{\dim\mathcal X}$ is the height of $\mathcal X$, and the arithmetic volume $\widehat{\mathrm{vol}}(\overline{\mathcal L})$ is the growth rate of $\log\#\{s\in H^0(\mathcal X,\mathcal L^{\otimes N}):\|s\|_{\sup}\le1\}$.
+
+\begin{theorem}[arithmetic Hilbert--Samuel; Gillet--Soulé, Zhang]\Std\label{thm:hilbert-samuel}
+If $\mathcal L$ is relatively ample and $\overline{\mathcal L}$ has a positive metric, then $\widehat\deg\,H^0(\mathcal X,\mathcal L^{\otimes N})_{\sup}=\frac{N^{n+1}}{(n+1)!}\,\widehat{c}_1(\overline{\mathcal L})^{n+1}+o(N^{n+1})$, where $n=\dim\mathcal X_K$.
+\end{theorem}
+\meta{thm:hilbert-samuel}{std}{third}{nt}{}{literature module (Part~\ref{part:literature}); the development proves an effective form, \lean{HSAt}}{\A~\S4.6; \Z~\S4}
+
+Chapter~\ref{ch:covolume} needs an effective form of this asymptotic, with constants uniform in the level, and that is not classical.
+
+\Expansion{real-reductive-groups,unitary-groups-upq,harish-chandra-modules,discrete-series,lowest-k-type,holomorphic-discrete-series,formal-degree,automorphic-forms-adelic,cuspidal-automorphic-representations,petersson-inner-product,shimura-varieties,unitary-shimura-varieties,toroidal-compactification,arithmetic-varieties,arithmetic-chow-groups,arithmetic-degree-heights,chow-forms,arithmetic-hilbert-samuel,arithmetic-volume}{\emph{real groups}: discrete series of $\U(p,q)$, Harish-Chandra modules, lowest $K$-types, formal degrees, matrix coefficients (\cid{pau-real-groups}); \emph{automorphic forms}: cusp forms on unitary groups, Poincaré series, unfolding, pre-trace formulas (\cid{pau-global}); \emph{Shimura varieties}: unitary Shimura varieties, integral models, automorphic bundles, toroidal compactifications (\cid{pgal-shimura}); \emph{Arakelov geometry}: arithmetic Chow groups, heights of cycles, arithmetic Hilbert--Samuel, arithmetic volumes, Chow forms (\cid{pgeo-arith-intersection}); \emph{complex geometry}: positivity and vanishing theorems (\cid{pgal-complex-geometry}).}

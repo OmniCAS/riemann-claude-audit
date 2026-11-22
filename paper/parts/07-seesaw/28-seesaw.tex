@@ -1,0 +1,32 @@
+\chapter{Seesaw identities along the chain}\label{ch:seesaw}
+
+\emph{The idea.} The lattice $N_u$ and its pairing $B_u$ are defined through the periods of the \emph{last} lift of the chain, while the divisibility is proved at the \emph{first}. What connects the two ends is a family of seesaw identities. By Kudla's seesaw principle, the Bessel period of the iterated lift is an iterated integral of the periods of the columns, so linear relations between periods pass from the top of the chain to the bottom. It is independent of the Hecke characters used to twist. On the way one needs that theta integrals from two different spaces on a non-quasi-split unitary group are proportional, with a constant that changes in a controlled way when a hyperbolic plane is added (a Rallis-type tower relation).
+
+\section{Bessel periods}\label{sec:bessel}
+
+\begin{proposition}[branching]\Std\label{prop:branching}
+For $\U(n)\subset\U(n+1)$ the space of intertwiners between irreducible representations is one-dimensional if the highest weights interlace and zero otherwise.
+\end{proposition}
+\meta{prop:branching}{std}{third}{nt}{}{\lean{comult_unitary} (\lean{Development/AbelianVarietyTheory/Proofs/FoundationProofs/BranchesAlongOfIrreducible.lean:123})}{\J~Table~3, step~7; \K~\S5.5}
+
+\section{Proportionality of theta integrals}\label{sec:thetaagree}
+
+\begin{theorem}[proportionality of theta integrals]\Core\New\label{thm:thetaagree}
+On a unitary group that is not quasi-split, the theta integrals attached to two spaces are proportional, and the constant changes under the removal of a hyperbolic plane by a factor involving a partial $L$-value of the twisting character. The exact form is \pend.
+\end{theorem}
+\ProofToWrite{The comparison through the Siegel--Weil formula (\J~\S4.3). \A\ does not use this name; whether it is the same object as the theta-integral identity \lean{MIstar2} of Theorem~\ref{thm:seesaw} is to be settled from the code.}
+\meta{thm:thetaagree}{core}{third}{rec}{J}{\lean{ThetaIntegralsAgree}, \lean{LocalMatching} (\lean{Development/AbelianVarietyTheory/Statements/HeckeThetaIntegrals/ThetaIntegralsAgree.lean})}{\J~\S4.3, Table~1 (no reference)}
+
+\section{The seesaw along the chain}\label{sec:seesaw-chain}
+
+\begin{theorem}[seesaw along the chain]\Core\New\label{thm:seesaw}
+The Bessel period of the $m$-fold iterated lift equals an iterated integral of column periods, up to the constant $c_V(j)=\kappa\,\mathrm{sc}_j\,\mathrm{sc}_{j+1}\,c_Qc_Gc_T$ at each step, which is given by six exact identities. In particular the stored pairings $B_u$ agree with the Bessel functionals of the base data up to isometries and non-zero scalars (the Bessel identity).
+\end{theorem}
+\ProofToWrite{The six identities (base points, Heisenberg translations, the level scalars that cancel, the twist-place laws reduced to one split place in the linear model of the Weil representation, root exchange), and the finite-place harmonic analysis of the package PC-4 (\A~\S4.7).}
+\meta{thm:seesaw}{core}{third}{rec}{A, above PC-4}{\lean{unfoldings_of_chain} (\lean{Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/UnfoldingsOfChain.lean:23}); \lean{iter_colPer} (\lean{Development/AbelianVarietyTheory/Proofs/TwistedOperators/QEqColPer.lean:73}); \lean{MainX}; \lean{MIstar2} (\lean{Formalism/LocalToGlobal/IndefiniteReal/IsometricPeriodsOfUnitHypotheses.lean:27}); \lean{BesselId} (\lean{Formalism/SharpRestriction/GlobalTheoremInputs.lean:65})}{\A~\S4.7, PC-4; \J~\S4.3, Table~1 (no reference); \Ru~\S I.6; \Z~\S4}
+
+\Expansion{seesaw-bessel-idea,bessel-identity,theta-integral-agreement,package-pc4-finite-place-seesaw,seesaw-statement-question,iterated-lifts-multiplicity-idea}{\emph{theta correspondence}: the Weil representation, Schrödinger and Fock models, reductive dual pairs, seesaw dual pairs, theta towers and the stable range, the Siegel--Weil formula, the doubling method and the Rallis inner product formula (\cid{pau-theta}); \emph{automorphic forms}: Gan--Gross--Prasad and Bessel periods, Siegel Eisenstein series (\cid{pau-global}); \emph{finite groups}: Weyl's branching law (\cid{pau-finite-groups}).}
+
+\begin{remark}
+\J\ names the declarations of the seesaw identities, and \A\ and \Ru\ describe the identity. The declarations \lean{unfoldings_of_chain} and \lean{iter_colPer} are present in the code. Whether they lie in the dependency cone of the final theorems is still to be confirmed (Appendix~\ref{app:comparison}).
+\end{remark}

@@ -1,0 +1,45 @@
+\chapter{Galois representations and local Langlands in the development}\label{ch:galois-reps}
+
+\emph{The idea.} The bounds of Chapters~\ref{ch:sha}--\ref{ch:wach} start from Galois representations attached to regular algebraic polarised cuspidal representations of $\GL_n$ over CM fields. These are the theorems of Harris--Taylor, Shin, Chenevier--Harris, Caraiani and others. The development does not quote them. It states and proves its own weaker versions, which are sufficient for the local representations it uses. Two reconstructions describe the input in its classical shape, and the code-level readings show that it is weaker. Since the development proves the weaker versions, they are implied by the classical theorems; the exact dictionary of normalisations is still to be written. We state the classical theorems as standard inputs and record the differences.
+
+\section{Galois representations}\label{sec:lg}
+
+\begin{theorem}[Galois representations of polarised cuspidal representations]\Std\label{thm:lg}
+Let $E$ be a CM field, $\ell$ a prime, $\iota\colon\overline\Q_\ell\cong\C$, and $\pi$ a regular algebraic cuspidal automorphic representation of $\GL_n(\mathbb A_E)$ with $\pi^c\cong\pi^\vee\otimes(\chi\circ N_{E/E^+})$. There is a continuous semisimple $r_{\ell,\iota}(\pi)\colon G_E\to\GL_n(\overline\Q_\ell)$ such that $\iota\,\mathrm{WD}(r|_{G_{E_w}})^{F\text{-ss}}\cong\mathrm{rec}(\pi_w\otimes|\det|^{(1-n)/2})$ at every finite $w\nmid\ell$, $r$ is de Rham at $w\mid\ell$ with the Hodge--Tate weights given by the infinitesimal character, and crystalline where $\pi_w$ is unramified \cite{harris-taylor,shin2011,chenevier-harris,caraiani2012}.
+\end{theorem}
+\meta{thm:lg}{std}{third}{rec}{J, Ru}{\lean{Row0b} (\lean{Foundations/GaloisRepresentations/TypeConditions/WeightsConjBis.lean:69}), proved as \lean{galoisLocalGlobalStrong_recParameter}}{\J~\S5.3, Table~2 (``weak''); \Ru~\S III.9; \Z~Thm.~4.1; \N~\S7; \K~Ch.~8}
+
+\begin{remark}[the form used]\label{rem:lg-weak}
+The development's statement asserts the local comparison at $w\nmid\ell$ only when the parameter has abelian image and $N=0$, or is tame with $N=0$ (with $E_w\cong\Q_p$ and $n=1$ or $p>16n^2$), and otherwise only the dimension. At $w\mid\ell$ it asserts crystallinity where $\pi_w$ is spherical and potential semistability in the abelian and tame cases; it makes no de Rham assertion at the other places above $\ell$. It prescribes the multiset of weights computed from the infinitesimal character, and it asserts the actual Hodge--Tate jumps only in these cases \cite[\S5.3]{jaswal}, \cite[\S III.9]{rubinstein}. The development proves it from the cohomology of Kuga--Sato varieties over unitary Shimura varieties and from theta lifts between definite unitary groups, in place of endoscopic transfer. It also uses a device of two odd-rank enlargements with disjoint auxiliary characters to recover even rank (Proposition~\ref{prop:odd-rank}).
+\end{remark}
+
+\begin{proposition}[odd-rank enlargements]\Core\label{prop:odd-rank}
+If the statement of Theorem~\ref{thm:lg} in the development's form holds in all odd ranks, it holds in all ranks: two enlargements of odd rank with disjoint auxiliary characters recover the representation of rank $n$.
+\end{proposition}
+\ProofToWrite{The case distinction and the choice of the two enlargements at each split place (\K~Thm.~8.2, Prop.~8.1).}
+\meta{prop:odd-rank}{core}{third}{rec}{K}{\lean{TwoUp}, \lean{TwoUpAll}, \lean{Subtract} (\lean{SubtractOf.lean}), \lean{rowDef_of_odd} (\lean{RowDefOfOdd.lean})}{\K~Ch.~8}
+
+\section{Local Langlands}\label{sec:llc}
+
+\begin{theorem}[local Langlands for $\GL_n$]\Std\label{thm:llc}
+For a $p$-adic field $F$ there is a unique family of bijections $\mathrm{rec}$ between irreducible smooth representations of $\GL_n(F)$ and Frobenius-semisimple Weil--Deligne representations of dimension $n$, compatible with class field theory, twists, central characters, duals and $L$- and $\varepsilon$-factors of pairs \cite{harris-taylor,henniart2000}.
+\end{theorem}
+\meta{thm:llc}{std}{third}{rec}{J}{\lean{RecTExists}, \lean{IsRecT} (\lean{Foundations/LocalLanglands/LocalCentralUnits/RecTExists.lean:20}); \lean{GoodCusp}}{\J~\S5.3, Table~2 (``weak''); \Z~\S4.2}
+
+\begin{remark}\label{rem:llc-weak}
+The development uses only a \emph{partial reciprocity map}: a map satisfying a list of laws for the ``good'' cuspidal representations (characters, and twists of depth-zero cuspidal representations of $\GL_n(\Q_p)$), which sends every other cuspidal representation to a placeholder parameter. Such a map exists and agrees with $\mathrm{rec}$ on the good representations. It is not the local Langlands correspondence \cite[\S5.3]{jaswal}. The placeholder values never activate any condition of Theorem~\ref{thm:lg} other than the dimension. The full correspondence is stated in the development only as a conditional statement, and the final theorems do not rest on it.
+\end{remark}
+
+\section{Base change and theta non-vanishing}\label{sec:bc}
+
+\begin{theorem}[base change from definite unitary groups]\Std\label{thm:bc}
+Let $E/E^+$ be a CM extension and $\U(V)$ a definite unitary group over $E^+$. Every automorphic representation of $\U(V)(\mathbb A_{E^+})$ has a weak base change to $\GL_n(\mathbb A_E)$: an isobaric sum of Speh representations built from conjugate self-dual cuspidal representations, matching at the split places and at the unramified inert places \cite{labesse2011,mok2015}.
+\end{theorem}
+\meta{thm:bc}{std}{third}{rec}{Z, Ru}{\lean{baseChangeN} (a field of \lean{LiteratureAutomorphyHypothesis})}{\Z~\S4.2 (Labesse, Cor.~5.3); \Ru~\S III.9}
+
+\begin{theorem}[non-vanishing of theta lifts in the stable range]\Std\label{thm:theta-nonvanishing}
+In the stable range, every automorphic form of suitable weight on a definite unitary group has a non-zero global theta lift to a larger unitary group, of a prescribed weight; this follows from the Rallis inner product formula and the doubling method \cite{rallis1984,kudla1984}.
+\end{theorem}
+\meta{thm:theta-nonvanishing}{std}{third}{nt}{}{\lean{TLiftK}; the doubling statements of the literature module}{\J~\S5.3; \A~\S4.6 (\lean{PuNZ} on the archimedean side)}
+
+\Expansion{cuspidal-reps-dev,local-components-dev,polarised-pairs-dev,wd-representations-dev,weak-compatibility,lg-conditions,weak-local-global-lg,lg-vs-literature,lg-used-twice,good-representations,type-law,partial-reciprocity-laws,partial-llc,uniqueness-on-good,agreement-with-htt,placeholder-values,junk-values-inert-prereq,junk-values-inert,lg-construction-architecture,definite-unitary-forms-dev,hecke-towers,holomorphic-lefschetz-dev,theta-lift-nonvanishing,descent-statement-desc,isobaric-bc-datum,isobaric-base-change-bc,load-bearing-e-galois-bc}{\emph{local Langlands}: smooth representations of $p$-adic $\GL_n$, Bernstein--Zelevinsky, depth-zero types, the correspondence and its characterisation (\cid{pau-p-adic-groups}, \cid{pgal-llc}); \emph{Galois representations}: construction from the cohomology of Shimura and Kuga--Sato varieties, local--global compatibility, pseudo-characters and congruences (\cid{pgal-galois-reps}, \cid{pgal-shimura}); \emph{automorphic forms}: base change for unitary groups, isobaric representations, the theta correspondence in the stable range (\cid{pau-global}, \cid{pau-theta}).}

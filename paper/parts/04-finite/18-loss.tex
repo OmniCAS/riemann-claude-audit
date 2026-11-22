@@ -1,0 +1,25 @@
+\chapter{The loss}\label{ch:loss}
+
+\emph{The idea.} The divisibility of Chapter~\ref{ch:gain} holds on a sublattice of the base lattice, not on all of it. If the sublattice had large colength, the gain would be eaten by the index. The colength is controlled by a non-degeneracy statement for Hecke operators attached to Frobenius orbits. Separately, the excess at the inert primes must be bounded by the gain (inequality (A7)), and the link condition \lean{LinkG} does this, with explicit losses. It is inequality (A1) of Theorem~\ref{thm:accounting}.
+
+\section{Non-degeneracy of Hecke operators}\label{sec:lpprime}
+
+\begin{theorem}[non-degeneracy]\Core\label{thm:lpprime}
+A Hecke operator $y_o$ attached to a Frobenius orbit $o$ at $p$ is non-degenerate, up to a bounded power of $p$, on a share $1-\kappa$ of the rank of the base lattice. Consequently the sublattice built from the images of the powers $y_o^m$ at the served orbits has colength at most $\ord_w(p)\,d\,(\tau(w)+\mathrm{io}(w))$ at $w$.
+\end{theorem}
+\ProofToWrite{Through standard monomial theory, Pieri and branching rules and the extremal projector (\A~\S4.5); the constants of the extremal projector are still to be compared with the literature.}
+\meta{thm:lpprime}{core}{third}{rec}{A}{\lean{LPprime} (\lean{Formalism/SharpRestriction/GrowthBounds/UnramifiedQuadraticSetting.lean:216})}{\A~\S4.5, (4.11)}
+
+\section{The gains dominate the excess}\label{sec:loss}
+
+\begin{theorem}[the loss bound]\Core\label{thm:loss}
+At the inert places of residue characteristic $p\le X''$ the gains satisfy $0\le\gain_j(w)\le4|T|a/p$ and dominate the local von Mangoldt class sums up to explicit losses. Summed over the places,
+\[
+\ASK-\mathrm{Ga}\le c\,|T|\,m\,b\,x^{e_L\eps},
+\]
+which is (A7).
+\end{theorem}
+\ProofToWrite{The small-share loss argument and the inequalities between the defined numbers of \lean{LinkG} (\A~\S4.5).}
+\meta{thm:loss}{core}{third}{rec}{A}{\lean{LinkG} (\lean{Formalism/SharpRestriction/GlobalTheoremInputs.lean:138}); \lean{SlopesN} (\lean{Formalism/RankGapBounds/MeanBoundSecondForm.lean:143})}{\A~\S4.5}
+
+\Expansion{loss-condition-from-lg,link-condition-lg,loss-bounds-h8}{\emph{representation theory}: Hecke operators and Satake parameters (\cid{pau-p-adic-groups}), branching rules and highest weights (\cid{pau-finite-groups}); \emph{algebra}: standard monomial theory and the extremal projector (to be added to the registry).}

@@ -1,0 +1,31 @@
+\chapter{Smoothed Chebyshev functions}\label{ch:chebyshev}
+
+\emph{The idea.} The quantity that the arithmetic part of the argument bounds is a sum over prime powers with the weight $(x/n-1)_+$. This weight is the Mellin kernel of $1/(s(s-1))$. It is chosen so that the logarithmic derivative of the $L$-function appears divided by $s(s-1)$, which makes the transform converge absolutely and leaves the zeros as simple poles. The main terms produced by the pole of $\zeta$ and by the point $s=1$ are subtracted in advance, so that under GRH the functions are $O(x^{1/2})$.
+
+\section{Definitions}\label{sec:G}
+
+\begin{definition}\label{def:G}
+For $x\ge1$ and a non-trivial Dirichlet character $\chi$ put
+\[
+G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x,\qquad
+G_\chi(x)=\sum_{n\le x}\Lambda(n)\Re\chi(n)\Bigl(\frac xn-1\Bigr)+\Re\frac{L'}{L}(1,\chi)\,x.
+\]
+\end{definition}
+\meta{def:G}{core}{third}{rec}{A, Ru, J}{\lean{Gz} (\lean{Formalism/StatementOC.lean:13}); \lean{gChi} (\lean{Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Analytic.lean:23})}{\A~\S2.1; \Ru~\S I.1; \J~\S3.1}
+
+The weight $(x/n-1)_+$ is the Mellin kernel $\frac1{2\pi i}\int_{(c)}(x/n)^s\,\frac{ds}{s(s-1)}$. Shifting the contour, the double pole at $s=1$ produces $x\log x-(1+\gamma)x$, which $G$ subtracts, and each zero $\rho$ produces $-x^\rho/(\rho(\rho-1))$. So under RH, $G(x)=O(x^{1/2})$, and conversely zeros to the right of $\frac12$ make $G$ large. The function $G_\zeta=G$ is the function of step~5 of the announcement \cite{alpoge-remark}.
+
+\begin{proposition}[Mellin transforms]\Std\label{prop:mellin}
+For $\chi\ne1$ let $\widehat G_\chi$ be defined like $G_\chi$ with $\chi(n)$ and $\frac{L'}{L}(1,\chi)$ in place of their real parts, so that $G_\chi=\frac12(\widehat G_\chi+\widehat G_{\overline\chi})$. For $\Re s>1$,
+\begin{gather*}
+\int_1^\infty\widehat G_\chi(y)\,y^{-s-1}\,dy=-\frac{\frac{L'}{L}(s,\chi)}{s(s-1)}+\frac{\frac{L'}{L}(1,\chi)}{s-1},\\
+\int_1^\infty G(y)\,y^{-s-1}\,dy=-\frac{\frac{\zeta'}{\zeta}(s)}{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1}.
+\end{gather*}
+Hence the Laplace transform of a positive combination $G+\sum w_iG_{\chi_i}$ continues meromorphically to $\Re s>0$. Its poles are at the zeros of $\zeta$, $L(s,\chi_i)$ and $L(s,\overline\chi_i)$, and at a real zero $\beta$ the residue is $\frac{m}{\beta(1-\beta)}$ with $m>0$.
+\end{proposition}
+\begin{proof}
+Term-by-term integration of $\int_n^\infty(y/n-1)y^{-s-1}dy=\frac{n^{-s}}{s(s-1)}$, justified by absolute convergence for $\Re s>1$; the linear terms remove the pole at $s=1$. The residue is that of $-\frac{L'}{L}$ at a zero of order $m$, times $\frac1{\beta(\beta-1)}$, summed with positive weights.
+\end{proof}
+\meta{prop:mellin}{std}{third}{rec}{A, Ru}{the Mellin identity in the development; no explicit formula is proved there}{\A~\S2.1; \Ru~Part~II}
+
+\Expansion{smoothed-chebyshev-functions,chebyshev-three-copies,chebyshev-normalisation-heuristic,mellin-transform-chebyshev,chebyshev-growth-conjugation,smoothed-prime-sums,twisted-chebyshev,partial-summation,euler-mascheroni-constant,explicit-formula}{\emph{analytic number theory}: the Chebyshev functions and their twists, partial summation, the Mellin transform of a smoothed prime sum, the explicit formula and its remainder (\cid{pa-primes}, \cid{pa-tools}).}

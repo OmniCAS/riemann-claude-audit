@@ -1,0 +1,17 @@
+\chapter{The loss at the twisted places}\label{ch:wach}
+
+\emph{The idea.} At a place where the local type of the forms of the chain is twisted, the divisibility of Part~\ref{part:finite} does not apply, and the lattices lose integrality. The loss $\eta_j(w)$ is the length of a congruence module. It is bounded by the Selmer lengths of Chapter~\ref{ch:sha} through a universal cocycle lifted to integral crystalline lattices. These lattices are described by Wach modules, and the torsion of crystalline extensions is bounded with a constant logarithmic in the Hodge--Tate weights.
+
+\section{The loss bound}\label{sec:linkN}
+
+\begin{theorem}[loss at the twisted places]\Core\New\label{thm:linkN}
+For $1\le j\le m$,
+\[
+\sum_w\ell_we_w\,\eta_j(w)\le r_j\,C\bigl(f\,m\,b\,\ell^2+N_c\log^2x+V\bigr),
+\]
+where $V$ is the weighted total length of Theorem~\ref{thm:sha}, $r_j$ the rank at step $j$ and $N_c$ a size parameter of the construction.
+\end{theorem}
+\ProofToWrite{The congruence module is bounded by Selmer lengths through a universal cocycle lifted to integral crystalline lattices: a torsion bound for crystalline extensions with a constant logarithmic in the Hodge weights; a $\gamma$-descent along a generator of the cyclotomic Galois group, with $\lfloor H/(\ell-1)\rfloor+v_\ell(\lfloor H/(\ell-1)\rfloor!)\le H\ell/(\ell-1)^2$; the Wach realisation through Berger's filtration conditions; and two local lifting theorems for Wach modules with alternating Hodge jumps (Theorems~B and~C of \A, with the constants $40\,\mathrm{Sg}$ and $32$ at $\ell=11$). The shared Wach-module layer is one of the unread packages (PC-3; \A~\S4.6, \S1.3). \Ru\ notes that the identification of $\eta_j(w)$ with the defect of the lattice index is not established in the declarations it read \cite[\S III.9]{rubinstein}.}
+\meta{thm:linkN}{core}{third}{rec}{A, above PC-3}{\lean{LinkN}, \lean{DIVinN}; \lean{torsion_bound_of_weight_hyp}, \lean{coreWA}, \lean{LevC.secCrit_all}, \lean{expCrit_D'}}{\A~R4, \S4.6; \J~Table~1 (no reference); \Ru~\S III.9 (class C)}
+
+\Expansion{sha-terms,link-condition-ln,defect-bound-from-hv,package-pc3-wach-modules,period-ring-models}{\emph{integral $p$-adic Hodge theory}: crystalline representations, Fontaine--Laffaille and Wach modules, Berger's theorems, torsion in crystalline extensions, Bloch--Kato Selmer groups (\cid{pgal-p-adic-hodge}, \cid{par-selmer}); \emph{congruence modules}: congruence modules of Hecke algebras and their relation with Selmer groups (\cid{pgal-deformation}).}

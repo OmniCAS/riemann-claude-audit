@@ -1,0 +1,38 @@
+\chapter{The statements and the endgame}\label{ch:endgame}
+
+The whole argument proves one statement: no $L(s,\psi)$ with $\psi$ primitive vanishes in $\Re s>\frac12$. This chapter shows, with complete proofs, that this implies the Main Theorem. The tools are the functional equations and the Euler products (Theorem~\ref{thm:fe}). Nothing here is new; we give the details because this step determines what the final theorems mean.
+
+\section{The final statements}\label{sec:final}
+
+\begin{definition}\label{def:ZF}
+(ZF) is the statement: for every primitive Dirichlet character $\psi$ and every $s$ with $\Re s>\frac12$, $L(s,\psi)\ne0$ (with $s\ne1$ if $\psi=1$). (ZF$^*$) is the same statement for all Dirichlet characters, primitive or not.
+\end{definition}
+
+The development states four propositions about Mathlib's $\zeta$ and $L$: (S1) RH in Mathlib's form, which excludes $s=1$ because of the conventional value at the pole; (S2) = (ZF$^*$); (S3) the critical-line statement for all characters; (S4) the critical-line statement for primitive characters. Part~(a) of the Main Theorem is (S1), part~(b) is (S2), part~(c) is (S3).
+\meta{def:ZF}{core}{third}{rec}{A, J}{\lean{src/Main.lean}, \lean{src/Statements.lean}; \lean{UpperTheory.EveryCharacter} (\lean{CharacterBoxes/EveryCharacter.lean}) is (ZF*) literally}{\A~\S2.4; \J~\S2.1}
+
+\section{The reductions}\label{sec:reductions}
+
+\begin{proposition}[from primitive to all characters]\Std\label{prop:prim-all}
+(ZF) implies (ZF$^*$).
+\end{proposition}
+\begin{proof}
+Let $\chi$ be induced by the primitive $\chi^*$; if $\chi\ne1$ then $\chi^*\ne1$. By Proposition~\ref{prop:induced}, $L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}(1-\chi^*(p)p^{-s})$. The first factor is non-zero by (ZF), and each Euler factor is non-zero because $|\chi^*(p)p^{-s}|\le p^{-\Re s}<1$.
+\end{proof}
+\meta{prop:prim-all}{std}{third}{rec}{J}{\lean{UpperTheory.Top.imprimitive} (\lean{CharacterBoxes/Imprimitive.lean})}{\J~\S2.2}
+
+\begin{proposition}[the endgame]\Std\label{prop:endgame}
+(ZF$^*$) implies (S1), (S3) and (S4).
+\end{proposition}
+\begin{proof}
+(S1). Let $\zeta(s)=0$ with $s\ne1$ and $s$ not a trivial zero. If $\Re s>\frac12$, (ZF$^*$) for the character modulo $1$ is contradicted. If $\Re s<\frac12$, then $s\ne0$ because $\zeta(0)=-\frac12$. Put $t=1-s$, so that $\Re t>\frac12$, and apply the functional equation at $t$: $0=\zeta(s)=2(2\pi)^{-t}\Gamma(t)\cos(\pi t/2)\zeta(t)$. Here $\Gamma(t)\ne0$ and $\zeta(t)\ne0$. If $\cos(\pi t/2)=0$, then $t=2k+1$ and $s=-2k$; the cases $k<0$, $k=0$ and $k>0$ contradict $\Re s<\frac12$, $s\ne0$ and the exclusion of trivial zeros respectively.
+
+(S4). Let $\chi$ be primitive and $L(s,\chi)=0$ with $0<\Re s<1$. If $\Re s>\frac12$ this contradicts (ZF$^*$). If $\Re s<\frac12$, then $\Lambda(s,\chi)=0$ because the Gamma factor does not vanish. The functional equation for $\overline\chi$, which is primitive, gives $\Lambda(1-s,\overline\chi)=0$, hence $L(1-s,\overline\chi)=0$ with $\Re(1-s)>\frac12$, which contradicts (ZF$^*$).
+
+(S3). If $L(s,\chi)=0$ with $0<\Re s<1$, the Euler factors do not vanish, so $L(s,\chi^*)=0$, and (S4) applies.
+\end{proof}
+\meta{prop:endgame}{std}{ours}{rec}{J}{\lean{Formalism.VW.rh_of_every}, \lean{Formalism.VW.critLine} (\lean{Formalism/GammaFactorNonvanishing/}), \lean{Claim.strip}, \lean{Claim.zeta} (\lean{CharacterBoxes/ClaimStrip.lean}, \lean{HalfPlane.lean}); our comparator check: \lean{lean/Solution/Endgame.lean}}{\J~\S2.2; \N}
+
+So everything rests on (ZF), and the rest of the book is its proof.
+
+\Expansion{standard-facts-m1-m10,zf-statement,deep-statement-every-character,euler-factor-nonvanishing,gamma-factor-nonvanishing,zf-implies-zf-star,rh-from-right-half-plane,critical-line-primitive,critical-line-all,rh-second-route,endgame-reduction,statements-file,main-file,final-statement-rh-expanded,critical-strip-line,trivial-zeros,riemann-hypothesis,grh-dirichlet,our-comparator-endgame,endgame-covers-final}{\emph{analytic number theory}: the functional equations, trivial zeros, the critical strip and line, imprimitive Euler factors (\cid{pa-zeta}, \cid{pa-dirichlet}); \emph{Mathlib}: the definitions behind the final statements and the conventional value at the pole (\cid{pl-mathlib}); \emph{verification}: what the comparator certifies for this step (\cid{pl-checking}, \cid{ve-ours}).}

@@ -1,0 +1,18 @@
+\chapter{Background: complex multiplication and formal groups}\label{ch:bg-cm}
+
+Part~\ref{part:finite} uses an elliptic curve with complex multiplication and its formal group at an inert prime. This chapter recalls the facts; standard references are \cite{silverman1994,shimura1971} and, for formal groups, \cite{lubin-tate}.
+
+\section{Elliptic curves with complex multiplication}\label{sec:bg-cmcurves}
+
+Let $K=\Q(\sqrt{-d})$ be imaginary quadratic and $C$ an elliptic curve over a number field with $\mathrm{End}(C)\cong\mathcal O_K$. Over $\C$, $C\cong\C/\mathfrak a\Omega$ for a fractional ideal $\mathfrak a$ and a period $\Omega$. The main theorem of complex multiplication describes the action of $\Gal(\overline\Q/K)$ on the torsion points and the $j$-invariant through class field theory: $K(j(C))$ is the Hilbert class field and the torsion generates the ray class fields. $C$ has potentially good reduction everywhere. At a prime $p$ of good reduction that is \emph{inert} in $K$, the reduction is supersingular.
+
+\begin{theorem}[main theorem of complex multiplication]\Std\label{thm:main-cm}
+For $\sigma\in\Gal(\overline\Q/K)$ with Artin symbol $s\in\mathbb A_K^\times$, there is a unique isomorphism $C\to C^\sigma$ acting on torsion points as multiplication by $s^{-1}$ composed with $\sigma$; in particular $j(C)^\sigma=j(\mathfrak a_s^{-1}\star C)$.
+\end{theorem}
+\meta{thm:main-cm}{std}{third}{nt}{}{literature module (Part~\ref{part:literature})}{\A~\S4.5}
+
+\section{Formal groups at an inert prime}\label{sec:bg-formal}
+
+The formal group $\widehat C$ of $C$ over $\Zz_{p^2}$, at a prime $p$ inert in $K$, is a Lubin--Tate formal group of height two for the uniformiser $p$ of $\mathcal O_{K,p}\cong\Zz_{p^2}$. Its endomorphisms contain $\mathcal O_{K,p}$, and complex conjugation on $\mathcal O_K$ becomes the Frobenius of $\Q_{p^2}$. In a suitable parameter its logarithm is $\sum_{j\ge0}x^{p^{2j}}/p^j$. The Weierstrass sigma function $\sigma(z)$ of the lattice satisfies an addition formula, and its normalisation $\vartheta=\sigma\cdot e^{-s_2z^2/2}$ is the theta function of the CM curve. The coboundary $\beta(t,t')=\phi(t+_Ct')-\phi(t)-\phi(t')$ of $\phi=-\log(\vartheta(z(t))/(z'(0)t))$ for the formal group law is the basic object of Chapter~\ref{ch:gain}.
+
+\Expansion{elliptic-curves,elliptic-curves-over-c,complex-multiplication,main-theorem-cm,singular-moduli,cm-hecke-characters,cm-fields,cm-types,quadratic-fields,p-divisible-groups,theta-series}{\emph{complex multiplication}: lattices with CM, the main theorem, singular moduli, CM Hecke characters, good reduction (\cid{pg-cm}, \cid{pg-number-fields}); \emph{formal groups}: formal group laws, height, Lubin--Tate groups, the formal logarithm, $p$-divisible groups (\cid{pgal-p-adic-hodge}); \emph{elliptic functions}: the Weierstrass sigma and zeta functions and their addition formulas (\cid{pau-modular}).}

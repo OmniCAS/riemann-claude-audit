@@ -1,0 +1,71 @@
+\chapter{The accounting of the chain}\label{ch:accounting}
+
+\emph{The idea.} The bound for the sum over inert primes comes from two estimates for the slope of one target lattice $R^\vee$. A lower bound comes from the lattices $N_u$ that map into it: their slopes are large because the lifts are divisible at the inert primes, and the maps have small height. An upper bound comes from an archimedean computation. Each of the $m$ lifts contributes the same main term on both sides, so the main terms cancel and what remains is an error. After division by the number of samples the error has the shapes $x/m$ and $m$, which balance at $m\approx\sqrt x$. This is Stepanov's balance with the chain length in the role of the order of vanishing.
+
+\section{The data}\label{sec:data}
+
+At a scale $x$ the data are: a totally complex Galois field $K$ containing the relevant cyclotomic field; a finite set $W$ of indices (\emph{words}); a lattice $R$ of automorphic forms and, for each $u\in W$, a Hermitian $\mathcal O_K$-lattice $N_u$ of rank $d_u$, a reference lattice $M_u$, a level $T_u$ and a pairing $B_u\colon N_u\otimes K\times R\otimes K\to K$, integral exactly when $B_u(N_u)\subset R^\vee$, of height at most $h_u$. Further data are a chain length $m$, weights $a_t$ indexed by a finite set $T$ of tops, a profile of nodes $w_{j\rho}$ ($1\le j\le m$, $\rho$ in a set of $f$ classes), and local sums over the finite places: the gain $\Gamma$, the term $\Phi$ and the terms $E_u$. Chapters~\ref{ch:chain} and~\ref{ch:interface} say where they come from.
+
+We write $\mathrm{ph}(y)=y\log y-y$, $A=\sum_ta_t$, $\mu_N(u)=\widehat\mu(\overline N_u)$, $\mu_M(u)=\widehat\mu(\overline M_u)$, $\mu_C=\widehat\mu(\overline{R^\vee})$, and $\log\Omega$ for the CM period of Proposition~\ref{prop:chowla}. The sum over primes is
+\[
+S=\sum_{j=1}^m\sum_{t\in T}\frac1f\sum_\rho S(a_t,w_{j\rho}),\qquad S(a,w)=\sum_{n\le a/w}\Lambda(n)\Bigl(\frac an-w\Bigr)\ \text{restricted to the inert classes}.
+\]
+
+\section{Seven inequalities}\label{sec:accounting}
+
+\begin{theorem}[accounting]\Core\label{thm:accounting}
+Suppose that for some $e_1,\dots,e_7\ge0$ and all $u\in W$:
+\begin{enumerate}[nosep,label=(A\arabic*)]
+\item (\emph{loss}) $S\le\Gamma+e_1$;
+\item (\emph{gain}) $\mu_M(u)+\Gamma+\Phi-E_u-e_2\le\mu_N(u)$;
+\item (\emph{frame}) $\dfrac{\sum_ud_u(\mu_N(u)-h_u)}{\sum_ud_u}-e_3\le\mu_C$;
+\item (\emph{height and target}) $\mu_C+h_u-\Phi\le\sum_t\bigl(m\,\mathrm{ph}(a_t)-m\,a_t\log\Omega-a_t\log T_u\bigr)+e_4$;
+\item (\emph{local terms}) $E_u\le mAg+e_5$;
+\item (\emph{level}) $\log T_u\ge\sum_{j=1}^m\frac1f\sum_\rho\log(w_{j\rho}v/\pi)+mg-e_6$;
+\item (\emph{reference}) $\mu_M(u)\ge-e_7$.
+\end{enumerate}
+Here $g$ and $v$ are constants of the construction. Then
+\[
+S\le\sum_{j=1}^m\sum_{t\in T}a_t\Bigl(\log a_t-1-\gamma+\lambda_1-\frac1f\sum_\rho\log w_{j\rho}\Bigr)+e_1+e_2+e_3+e_4+e_5+Ae_6+e_7,
+\]
+where $\lambda_1$ is the term of $\log\Omega$ coming from the logarithmic derivative at $s=1$ of the $L$-function of the field.
+\end{theorem}
+\begin{proof}
+Average (A2) over $u$ with the weights $d_u$ and insert it into (A3); then insert (A4). The heights $h_u$ cancel, $\Phi$ cancels, and $\Gamma$ remains on the lower side. By (A5), (A6) and (A7) the terms $E_u$, $\log T_u$ and $\mu_M(u)$ are replaced by explicit quantities; the terms $mAg$ cancel. Finally (A1) passes from $\Gamma$ to $S$. Every step is an inequality between real numbers \cite[Prop.~4.1]{adriazola}.
+\end{proof}
+\meta{thm:accounting}{core}{third}{rec}{A}{\lean{MeanBoundSecondForm} (ten inequalities, condensed to seven by \A); the hypotheses are \lean{Losses}, \lean{SlopesN}, \lean{SlopeIneq}, \lean{DIV}, \lean{EComp}, \lean{Count}, \lean{Slopes}}{\A~Result~2, Prop.~4.1; \Ru~\S\S I.5--I.7, III.7; \Z~\S4}
+
+\begin{corollary}[cancellation of the main terms]\Core\label{cor:cancel}
+If $\lambda_1=0$ and $S$ is the sum over the inert classes, the conclusion of Theorem~\ref{thm:accounting} becomes, by Proposition~\ref{prop:inert},
+\[
+\sum_{j,t}\frac1f\sum_\rho w_{j\rho}\,\bigl(G-G_\chi\bigr)\Bigl(\frac{a_t}{w_{j\rho}}\Bigr)\le e_1+e_2+e_3+e_4+e_5+Ae_6+e_7 .
+\]
+The main terms cancel exactly.
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:inert} writes each $S(a_t,w_{j\rho})$ as $a_t(\log(a_t/w_{j\rho})-1-\gamma+\frac{L'}{L}(1,\chi))+w_{j\rho}(G-G_\chi)(a_t/w_{j\rho})$. The term $\frac{L'}{L}(1,\chi)$ is the one contained in $\log\Omega$, and the rest is the main term of the theorem.
+\end{proof}
+\meta{cor:cancel}{core}{third}{rec}{A}{\lean{AskMainBalance}}{\A~Prop.~4.2, (4.9)}
+
+So the whole argument reduces to producing data for which (A1)--(A7) hold with small $e_i$. Taken abstractly, the inequalities say nothing: a record with one word and trivial lattices satisfies them as soon as the conclusion holds. All the content lies in data in which the slopes, heights and gains are genuine invariants of the lattices of a chain of theta lifts (Chapter~\ref{ch:interface}).
+
+\section{The three errors and the exponent one half}\label{sec:onehalf}
+
+\begin{corollary}[the error shapes]\Core\label{cor:onehalf}
+For the data of the construction, after division by the total weight $m|T|b$ of the samples, the errors $e_i$ are of the three shapes
+\[
+\frac{x\ell}{m},\qquad m\,x^{c\eps},\qquad\frac{x\ell m}{k},
+\]
+with $\ell$ a power of $\log x$ and $k$ a second size parameter. With $m\asymp x^{1/2-\eps/16}$ and $k\ge xm$ all three are $O(x^{1/2+O(\eps)})$.
+\end{corollary}
+\begin{proof}[Sketch]
+The first shape comes from the discreteness of the nodes in each of the $m$ lifts, the second from the archimedean cost of the lifts, which is additive in $m$, and the third from the comparison of the levels. At $m\approx\sqrt x$ the first two are both $x^{1/2+O(\eps)}$, and the third is smaller since $k\ge xm$.
+\end{proof}
+\ProofToWrite{The derivation of the three shapes from the longer error terms of the code (the shapes are \A's reading, \cite[(4.10), \S10]{adriazola}), and the four-term bracket of the assembly (Proposition~\ref{prop:sizes}).}
+\meta{cor:onehalf}{core}{third}{rec}{A}{\lean{RankVal} (\lean{AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean:28})}{\A~(4.10), \S7.4; \Ru~\S I.8; \Z~Lemma~6.1}
+
+\begin{remark}[the exponent two thirds]\label{rem:twothirds}
+The announcement says that a first accounting, which estimated the cost of each lift separately, stopped at the exponent $\frac23$ \cite{alpoge-remark}. If each lift cost $x^\delta$ instead of $x^{c\eps}$, the balance would give $\frac{1+\delta}2$, and $\delta=\frac13$ gives $\frac23$. This arithmetic is Adriazola's; none of the reconstructions finds the stalled accounting in the code \cite[\S4.1]{adriazola}, \cite[Table~3]{jaswal}.
+\end{remark}
+
+\Expansion{slope-record,slope-record-constants,bookkeeping-lemma,bookkeeping-sublemmas,eleven-size-hypotheses,divisibility-inequality-div,loss-bounds-h8,slope-inequality-h9,error-absorption,main-inequality-m-exposition,local-excess-ask,main-term-fourier-side,numerical-profile,rank-scale-relation,data-completion-scrutiny}{\emph{Arakelov geometry}: slopes of Hermitian lattices over $\mathcal O_K$ and their behaviour under modification at finite places (\cid{pgeo-arakelov}); \emph{analytic number theory}: the smoothed sums $S(a,w)$ and their main terms (\cid{pa-primes}); \emph{the model}: Stepanov's balance (\cid{pa-function-fields}).}

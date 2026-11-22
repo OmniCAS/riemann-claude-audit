@@ -1,0 +1,22 @@
+\chapter{Background: unitary groups and the theta correspondence}\label{ch:bg-theta}
+
+Part~\ref{part:accounting} uses theta lifts between unitary groups. This chapter recalls the notions; standard references are \cite{kudla1984,rallis1984} and \cite{harris-taylor} for unitary groups over CM fields.
+
+\section{Hermitian spaces and definite unitary groups}\label{sec:bg-hermitian}
+
+Let $E/F$ be a CM extension of number fields, with complex conjugation $c$. A Hermitian space over $E$ is a finite-dimensional $E$-vector space $V$ with a non-degenerate form $\langle\,,\rangle$, linear in the first variable and with $\langle y,x\rangle=c\langle x,y\rangle$. Its unitary group $\U(V)$ is a reductive group over $F$. At a real place $v$ of $F$, $\U(V)(F_v)\cong\U(p,q)$, and $V$ is \emph{totally definite} if $q=0$ at every real place, so that $\U(V)(F\otimes\R)$ is compact. For a definite group the automorphic quotient $\U(V)(F)\backslash\U(V)(\mathbb A_F)/K_f$ is a \emph{finite} set of classes. Automorphic forms of a given weight are then vectors of polynomial functions indexed by the classes, and an integral over the automorphic quotient is a finite weighted sum over them. A Hermitian lattice $L\subset V$ determines a genus, and the classes in the genus are counted by the Siegel mass formula.
+
+\section{The Weil representation and theta lifts}\label{sec:bg-weil}
+
+For a Hermitian space $V$ and a skew-Hermitian space $W$ over $E$, $\U(V)\times\U(W)$ is a reductive dual pair in the symplectic group of $\mathrm{Res}_{E/F}(V\otimes W)$. A splitting of the metaplectic cover over the pair, which depends on a choice of Hecke characters, gives the Weil representation $\omega$ of $\U(V)(\mathbb A)\times\U(W)(\mathbb A)$ on Schwartz functions $\varphi$. The theta kernel $\theta_\varphi(g,h)=\sum_{x}\omega(g,h)\varphi(x)$ defines the global theta lift
+\[
+\Theta(f)(h)=\int_{[\U(V)]}f(g)\,\theta_\varphi(g,h)\,dg
+\]
+of an automorphic form $f$ on $\U(V)$ to $\U(W)$. When $V$ is definite the integral is a finite sum over the classes. The lift is in the \emph{stable range} when $W$ is large compared with $V$; there the theta integrals converge, the Siegel--Weil formula identifies theta integrals of Schwartz functions with Eisenstein series, and non-vanishing of lifts can be decided by the Rallis inner product formula. A \emph{seesaw} pair of dual pairs gives an identity between two theta integrals (Kudla).
+
+\begin{theorem}[Siegel--Weil formula, convergent range]\Std\label{thm:siegel-weil}
+In Weil's convergent range, the integral of the theta function of a Schwartz function over $[\U(V)]$ equals the value of the Siegel Eisenstein series attached to it, up to an explicit constant \cite{kudla1984}.
+\end{theorem}
+\meta{thm:siegel-weil}{std}{third}{nt}{}{literature module (Part~\ref{part:literature})}{\Z~\S4; \K~\S\S5.2--5.4}
+
+\Expansion{hermitian-spaces,unitary-groups,definite-unitary-groups,automorphic-forms-definite-unitary,genus-and-class,siegel-mass-formula,heisenberg-stone-von-neumann,metaplectic-group,weil-representation,schrodinger-fock-models,reductive-dual-pairs,metaplectic-splitting-unitary,global-theta-lift,theta-integrals-convergence,siegel-weil-formula,rallis-inner-product-formula,doubling-method}{\emph{unitary groups}: Hermitian forms over CM fields, real forms $\U(p,q)$, definite groups and their class sets, strong approximation (\cid{pau-unitary}, \cid{pgeo-lattices}); \emph{the theta correspondence}: the Heisenberg group and the Stone--von Neumann theorem, the metaplectic group, the Weil representation and its models, reductive dual pairs, splittings over unitary pairs, local and global theta lifts, the stable range, seesaw pairs, the Siegel--Weil formula, the doubling method and the Rallis inner product formula (\cid{pau-theta}); \emph{automorphic forms}: adelic automorphic forms and Eisenstein series (\cid{pau-global}).}

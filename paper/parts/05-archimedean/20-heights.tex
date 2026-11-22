@@ -1,0 +1,21 @@
+\chapter{Heights of the period maps and the CM period}\label{ch:archimedean}
+
+\emph{The idea.} The period pairing $B_u$ of a word is the composite of the $m$ lifts of its chain followed by a pairing with forms on a second unitary group. Its height is at most the sum of the logarithms of the norms of these maps. So each lift contributes once to the archimedean size, and the chain length plays the role of the multiplicity on this side too. The constant $\log\Omega$ that appears is a mean logarithmic period of the CM elliptic curve, given by the Chowla--Selberg formula. Its term $\frac{L'}{L}(1,\chi_{-d})$ cancels the same term in the identity for the inert primes.
+
+\section{The height of the period map}\label{sec:height}
+
+\begin{proposition}\Core\label{prop:height}
+$h(B_u)$ is at most the sum over the $m$ lifts of the logarithms of their norms, plus the height of the final pairing. This produces the term $m\,\mathrm{ph}(a_t)$ in (A4).
+\end{proposition}
+\ProofToWrite{The norm bounds for one lift (\Ru~\S III.4 gives the analytic part, conditionally on four inputs) and their composition (\A~\S4.6).}
+\meta{prop:height}{core}{third}{rec}{A}{\lean{height_chain_atR} (\lean{Formalism/LocalToGlobal/Divisibility/ConstantGeTwentyEight.lean:123}); \lean{StepThmBG} (\lean{Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/BDataOf.lean:641})}{\A~\S4.6; \J~\S4.5 (StepThmBG: no reference); \Ru~\S III.4}
+
+\section{The CM period}\label{sec:chowla}
+
+\begin{proposition}\Core\label{prop:chowla}
+$\log\Omega$ equals a mean logarithmic period of the CM elliptic curve, given by the Chowla--Selberg formula \cite{chowla-selberg} (Kronecker's limit formula averaged over the class group); it contains $\frac{L'}{L}(1,\chi_{-d})$ with the coefficient that cancels the term of Proposition~\ref{prop:inert}.
+\end{proposition}
+\ProofToWrite{(\A~\S4.6; \J~Table~3, step~9.)}
+\meta{prop:chowla}{core}{third}{rec}{A}{\lean{MeanPeriod} (\lean{Development/AbelianVarietyTheory/BlockTheory/GlobalSignature/MeanPeriodLogarithms.lean:15}); \lean{SiegelMassRatioCM} (\lean{Formalism/SharpRestriction/GlobalSchurBounds/StandardLattice.lean:281})}{\A~\S4.6; \J~Table~3, step~9; \Z~\S4.5}
+
+\Expansion{chowla-selberg-formula,cost-of-lifts-idea,image-height,height-of-linear-map,cm-abelian-varieties,singular-moduli}{\emph{complex multiplication}: periods of CM elliptic curves, Kronecker's limit formula, the Chowla--Selberg formula (\cid{pg-cm}); \emph{Arakelov geometry}: heights of linear maps and their composition (\cid{pgeo-arakelov}); \emph{automorphic forms}: norms of theta lifts and the Petersson inner product (\cid{pau-modular}, \cid{pau-theta}).}

@@ -1,0 +1,24 @@
+\chapter{Slopes of lattices and Bost's slope inequality}\label{ch:slopes}
+
+\emph{The idea.} Over a number field the count of zeros against poles of a curve has an analogue: Bost's slope inequality. If a lattice injects into a second lattice by a map of small height, the slopes of the first are bounded by those of the second. Divisibility of the map at many primes raises the slope of its source, so the inequality bounds the divisibility by archimedean data. Over $\Zz$ itself it gives back Chebyshev-type bounds from integer determinants.
+
+\section{Slopes}\label{sec:slopes}
+
+For a Euclidean lattice $\overline E$ write $\widehat{\deg}\,\overline E=-\log\mathrm{covol}(\overline E)$ and $\widehat\mu(\overline E)=\widehat\deg\,\overline E/\mathrm{rk}\,E$. Let $\widehat\mu_{\max}$ be the largest slope of a sublattice, and $\widehat\mu_{\min}$ the smallest slope of a quotient. More generally, for Hermitian vector bundles over $\mathcal O_K$ the normalised Arakelov degree defines $\widehat\mu$, $\widehat\mu_{\max}$ and $\widehat\mu_{\min}$, and the Harder--Narasimhan filtration exists (Stuhler, Grayson).
+
+\begin{theorem}[Bost's slope inequality]\Std\label{thm:bost}
+Let $\varphi\colon E_K\to F_K$ be an injective $K$-linear map between Hermitian vector bundles over $\mathcal O_K$. Then
+\[
+\widehat\mu_{\max}(\overline E)\le\widehat\mu_{\max}(\overline F)+h(\varphi),\qquad h(\varphi)=\frac1{[K:\Q]}\sum_{\sigma\colon K\to\C}\log\|\varphi\|_\sigma,
+\]
+and $\widehat\mu_{\min}(\overline E)\le\widehat\mu_{\max}(\overline F)+h(\varphi)$ when $\varphi$ is only non-zero \cite{bost1996}.
+\end{theorem}
+\meta{thm:bost}{std}{third}{rec}{A}{\lean{slope_inequality_general} (\lean{Formalism/HarderNarasimhan/HarderNarasimhanProofs/SlopeIneq.lean:507})}{\A~Thm.~3.3 (over $\Zz$, proved); \K~Part~II; \Z~\S4}
+
+Over a number field, the slope inequality plays the role that the count of zeros against poles plays on a curve. If a lattice $N$ maps into a target $R^\vee$ by a map of small height, and $N$ has large slope because its image is divisible at many primes, then $R^\vee$ must have large slope. If moreover the slope of $R^\vee$ is bounded above by an archimedean computation, the divisibility is bounded. Chapter~\ref{ch:accounting} turns this into a bound for a sum over primes.
+
+\section{Primes from an integer determinant}\label{sec:integer-det}
+
+Over $\Zz$ the slope inequality applied to the evaluation of polynomials gives Chebyshev-type bounds. For the Hilbert matrix, $\det H_n=c_n^4/c_{2n}$ with $c_n=\prod_{k<n}k!$, and Proposition~\ref{prop:hilbert} gives $\psi(N)\ge(\log2)N-O(1)$; a filtered form of the slope inequality, with the filtration by order of vanishing, is the exact analogue of Stepanov's count \cite[\S\S3.2--3.3]{adriazola}. Powers of an auxiliary polynomial do not act as a multiplicity: with the Selberg integral in place of the Hilbert determinant the constants stay below $\log2$ \cite[Prop.~4.3]{adriazola}. Stepanov escapes this over $\F_q$ through the Frobenius. Over $\Zz$ a new source of multiplicity is needed, and the chain of theta lifts is that source.
+
+\Expansion{bost-slope-inequality,slope-modification-finite-places,bost-method-transcendence,bost-type-slope-inequality,lattice-invariants-dev,minkowski-convex-body,smith-normal-form,bost-slope-idea}{\emph{Arakelov geometry}: Hermitian vector bundles, slopes, the Harder--Narasimhan filtration, Bost's slope inequality and its use in transcendence (\cid{pgeo-arakelov}); \emph{geometry of numbers}: covolumes, Minkowski's theorem, the Smith normal form (\cid{pgeo-lattices}).}

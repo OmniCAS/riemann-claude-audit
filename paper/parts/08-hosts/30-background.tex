@@ -1,0 +1,24 @@
+\chapter{Background: primes in progressions and zeros of $L$-functions}\label{ch:bg-progressions}
+
+Part~\ref{part:hosts} uses classical analytic number theory in arithmetic progressions, with uniformity in the modulus. This chapter lists the inputs, numbered as in Adriazola's reconstruction \cite[\S8.1]{adriazola}; standard references are \cite{davenport,montgomery1971,gallagher1970}.
+
+\begin{theorem}[classical inputs]\Std\label{thm:classical-inputs}
+There are absolute constants $c_0,c_1,c_2,\dots>0$ such that:
+\begin{enumerate}[nosep,label=(C\arabic*)]
+\item (Chebyshev) $\psi(u)\le c_0u$ and $\pi(u)\log u\le c_0u$;
+\item (prime number theorem for characters) for a character $\chi$ modulo $N$, $\psi(u,\chi)$ is $\delta_\chi u$ minus the contribution $u^\beta/\beta$ of an exceptional real zero $\beta>1-c_1/\log N$, up to $C_1u(\log N)^4\exp(-c_1\log u/\sqrt{\log u+\log N})$;
+\item (Page) among the primitive real characters of conductor at most $R$, at most one has a real zero $\beta>1-c_2/\log R$;
+\item (zeros) the zeros are symmetric under $\rho\mapsto1-\overline\rho$, and at most $C_2\log(N(|t|+2))$ lie in $|\Im\rho-t|\le1$;
+\item (zero density) $\sum_{N\le Q}\sum_\chi N(\sigma,T,\chi)\le C_3(Q^2T)^{5(1-\sigma)/2}\log^{14}(QT)$ for $\frac45\le\sigma\le1$ \cite[Thm.~12.2]{montgomery1971};
+\item there are at least $U/(5\log U)$ primes $q\equiv3\pmod8$ in $(\sqrt U,U]$;
+\item (primes in progressions of large modulus) for $M$ divisible by $8$ and $C_0\log M\log(\log M+2)\le\log X$, the prime number theorem in progressions modulo $M$ holds with relative error, with the exceptional zero in the main term;
+\item (Siegel, effective weak form) a real zero satisfies $\beta\le1-c_7/(M^{1/2}\log^2M)$.
+\end{enumerate}
+\end{theorem}
+\meta{thm:classical-inputs}{std}{third}{rec}{A}{\lean{PNTAPRelW} (C7, \lean{Formalism/GL3MeanSquares/PrimePairOfPrimeNumberTheoremInProgressions.lean:26}); the other inputs in \lean{Formalism/LandauZeroFreeBounds/}}{\A~\S8.1; \Ru~\S\S III.1--III.2}
+
+\begin{remark}\label{rem:c7}
+(C7) is quoted from the code. \A\ did not find it in this form in the literature and derives it informally from Gallagher's prime number theorem \cite[Thm.~7]{gallagher1970} by partial summation; it is the weakest of the cited inputs. For (C5) the text of \A\ cites Montgomery, while the status files of the same reconstruction attribute the zero-density input to Jutila. Any density estimate with an exponent of this shape suffices; we have not settled which one the code proves (Appendix~\ref{app:comparison}).
+\end{remark}
+
+\Expansion{zero-free-region-dirichlet,exceptional-zero-landau-page,siegel-theorem,deuring-heilbronn,zero-density-estimates,log-free-zero-density,linnik-theorem,gallagher-pnt-progressions,pnt-arithmetic-progressions,siegel-walfisz,large-sieve,quadratic-twist-families,character-sum-bounds,dev-zero-free-region,dev-siegel-weak,dev-pnt-relative-error,counting-primes-progression,zero-density-box}{\emph{analytic number theory}: zero-free regions, exceptional zeros, Page's and Siegel's theorems, the Deuring--Heilbronn phenomenon, zero-density estimates, Linnik's theorem, Gallagher's prime number theorem in progressions, the large sieve and quadratic twist families (\cid{pa-zeros}, \cid{pa-tools}, \cid{pa-primes}).}

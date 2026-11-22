@@ -1,0 +1,48 @@
+\chapter{Divisibility at inert primes}\label{ch:gain}
+
+\emph{The idea.} Fix an imaginary quadratic field $K=\Q(\sqrt{-d})$ and an elliptic curve with complex multiplication by $\mathcal O_K$. At a prime $p$ inert in $K$ its formal group has height two. The theta kernel of one lift can be written as $\exp(-\Upsilon)$ times a series with integral coefficients, where $\Upsilon$ is built from a pairing that is semilinear for the Frobenius of $\Q_{p^2}$: the coboundary, for the formal group law, of the logarithm of the normalised sigma function. Because of this form, the kernel becomes divisible by a computable power of $p$ when it is evaluated at a top of weight $\alpha$. The power is the credit $\alpha p/(p^2-1)=\sum_{i\ \mathrm{odd}}\alpha/p^i$, exactly the contribution of $p$ to the sum over inert primes of Proposition~\ref{prop:inert}. The lifts compose, and so do their divisibilities.
+
+\section{The kernel at an inert prime}\label{sec:kernel}
+
+\begin{theorem}[integrality of the corrected theta kernel]\Core\New\label{thm:kernel}
+Let $p\ge5$ be inert in $K$. At a Frobenius orbit at $p$ the kernel of the lift from level $j$ to level $j+1$ has the form $\exp(-\Upsilon)\cdot\Theta$, where $\Theta$ is a power series with $p$-integral coefficients in the entries of the matrices of the orbit. In the parameter whose logarithm is $\sum_jx^{p^{2j}}/p^j$, every such pairing has an explicit normal form, and semilinearity forces only odd shifts to occur.
+\end{theorem}
+\ProofToWrite{The reduction of the integrality to theta functions of rank one through the Lubin--Tate formal group of height two, and the normal form of the pairing (\A~\S4.5). \Ru~\S III.5 proves the subsequent valuation estimate under this integrality as a hypothesis.}
+\meta{thm:kernel}{core}{third}{rec}{A}{\lean{IntInert} (\lean{Formalism/LocalToGlobal/InertKernelTheory/StatementInt.lean:18}); \lean{lubin_tate_transfer_integral} (\lean{Formalism/LocalToGlobal/TorsionIntegrality/UniformGaussModels/OrthogonalGaussModels/ThetaKappaShapeOfTransferIntegrality.lean:69})}{\A~\S4.5; \J~\S4.4, Table~1 (no reference); \Ru~\S III.5 (conditional)}
+
+\section{The valuation estimate}\label{sec:valest}
+
+\begin{proposition}[valuation estimate]\Core\label{prop:valest}
+At a top of weight $\alpha$ the derivatives at $0$ of every series of the form of Theorem~\ref{thm:kernel} are divisible by $p$ to the exponent
+\[
+\sum_{e\ \mathrm{odd}}\max\Bigl(\frac{\alpha}{p^e}-c,0\Bigr)-\text{(loss)},
+\]
+with main term the credit $\alpha p/(p^2-1)$.
+\end{proposition}
+\ProofToWrite{The estimate from the normal form, for orbits of length two and then for longer orbits (\A~(4.12); \Ru~\S III.5).}
+\meta{prop:valest}{core}{third}{rec}{A}{\lean{kernel_bounds_generic} (\lean{Formalism/ThetaLogCoordinates/UniformThetaSubstitution/FrobeniusLiftNorms/EGaussK.lean:255})}{\A~(4.12); \J~Table~3, step~2; \Ru~\S III.5}
+
+\section{From the kernel to the lattices}\label{sec:linkdiv}
+
+\begin{theorem}[divisibility of the iterated lift]\Core\label{thm:linkdiv}
+For every word $u$ there are a sublattice of the base lattice and exponents $\gain_j(w)$ such that the composite of the $m$ lifts is divisible by $p^{\sum_j\gain_j(w)}$ on it. Consequently the period pairing $B_u$ maps the twisted lattice $N_u$ integrally to $R^\vee$, $\hgt(B_u)\le h_u$, and
+\[
+\mu(R^\vee)+h_u-\Phi\le\sum_t\bigl(m\,\mathrm{ph}(a_t)-ma_t\log\Omega-a_t\log T_u\bigr)+\text{error},
+\]
+which is inequality (A4) of Theorem~\ref{thm:accounting}. The slopes satisfy (A2) (\lean{LinkMu}).
+\end{theorem}
+\begin{proof}[Sketch]
+The divisibility of the composite at the inert places, together with the integrality of the shifted periods, puts $a^{-\lfloor\mathrm{sg}\rfloor}N_u$ into $R^\vee$. Its slope exceeds that of $N_u$ by $2\sum_w\ell(w)\lfloor\mathrm{sg}(w)\rfloor$. The height of $B_u$ grows only additively along the chain (Chapter~\ref{ch:archimedean}), and the target slope is bounded by a determinant computation.
+\end{proof}
+\ProofToWrite{The division package: integrality of the shifted periods, the norm bounds along the chain, the valuation bounds for the local determinants and the bordered minors, and the main-term input (\A~\S4.5, where the chain of declarations from the kernel bound to \lean{LinkDIV} is listed).}
+
+\begin{remark}[where the divisibility enters]\label{rem:gain-enters}
+In the code the gain $\gain_j(w)$ is a defined number, and the lower bound \lean{LinkG} for it is proved on the route without the theta kernels (\lean{linkG_concrete_noKer}). The divisibility of the lifts proved from Theorem~\ref{thm:kernel} enters only through the integrality $B_u(N_u)\subset R^\vee$ of Theorem~\ref{thm:linkdiv}, that is, through (A4). This is \A's reading \cite[\S4.5]{adriazola}, which we checked in the code; Rubinstein likewise warns that the corresponding inequality of the code is between abstract numbers, identified with valuations of theta kernels only by other hypotheses \cite[\S III.5]{rubinstein}.
+\end{remark}
+\meta{thm:linkdiv}{core}{third}{rec}{A}{\lean{LinkDIV}, \lean{LinkDIVt}, \lean{LinkMu}, \lean{LinkG} (\lean{Formalism/SharpRestriction/GlobalTheoremInputs.lean}); \lean{WordFacts} (\lean{Formalism/LocalToGlobal/Divisibility/RecBridge.lean:128})}{\A~\S4.5, R1, R2; \J~\S4.1; \Ru~\S III.5}
+
+\begin{remark}
+Step~2 of the announcement asserts the divisibility of $(D^a\vartheta)(0)/\Omega^a$ for an invariant derivation $D$ on a CM curve. \J\ matches it with Theorem~\ref{thm:kernel} and Proposition~\ref{prop:valest}. \Ru\ could not reproduce the stated exponent in the simplest example: for the theta series of $\Zz[i]$ the exponent of $3$ in $r_{30}$ is $14$ against $45$ predicted. \A\ finds that one Taylor coefficient of $E_4$ at $i$ gives only the rate $2n/(p^2-1)$. In the code the gain comes from large weights $a_t$ through the valuation estimate (Proposition~\ref{prop:valest}), not from one derivative at one CM point (Appendix~\ref{app:comparison}).
+\end{remark}
+
+\Expansion{invariant-derivation-cm-idea,division-package,divisibility-link-condition,load-bearing-b-divisibility,slope-modification-finite-places,twisted-lattice-slopes}{\emph{complex multiplication}: elliptic curves with CM, the main theorem of CM, singular moduli, CM Hecke characters (\cid{pg-cm}); \emph{formal groups}: Lubin--Tate groups of height two at inert primes, the formal logarithm and the sigma function, $p$-divisible groups (\cid{pgal-p-adic-hodge}); \emph{theta functions}: theta series of lattices and their integrality (\cid{pau-modular}); \emph{lattices}: modification of Hermitian lattices at finite places (\cid{pgeo-arakelov}).}

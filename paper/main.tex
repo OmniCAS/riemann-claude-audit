@@ -1,92 +1,95 @@
-% The Alpöge--Claude route to RH and Dirichlet GRH: master outline of a written proof.
+% How the Alpöge--Claude route reaches RH and GRH for Dirichlet L-functions: a book for human readers.
 % Build: ~/.local/bin/tectonic -X compile main.tex   (XeTeX; bibtex is run automatically)
+% Tables: python3 tools/build_tables.py   (before building)
 \documentclass[11pt,oneside]{amsbook}
 \input{preamble.tex}
+\renewcommand{\thepart}{\ifnum\value{part}=0 0\else\Roman{part}\fi}
 
 \begin{document}
 
-\title[The Alpöge--Claude route: master outline]{The Alpöge--Claude route to the Riemann Hypothesis\\ and to GRH for Dirichlet $L$-functions:\\ master outline of a written proof}
+\title[The Alpöge--Claude route]{The Alpöge--Claude route to the Riemann Hypothesis\\ and to GRH for Dirichlet $L$-functions\\[4pt] \large a book for human readers}
 \author{}
-\date{Outline version 0, 22 November 2026}
+\date{Draft, phase 1 (the spine), 22 November 2026}
 
 \begin{abstract}
-This manuscript is the master draft of a written, conventional proof of the argument contained in the Lean~4 development released on 20 November 2026 (175{,}187 files). The development states its final theorems with Mathlib's \lean{RiemannHypothesis} and with statements on zeros of Dirichlet $L$-functions. The present version is an outline only. Following the logical order of the argument, from the exact statements through the five steps to every field of mathematics that the argument uses, each section records the statement it has to prove (precise where possible, otherwise marked \pend), its dependencies, its sources side by side (the reconstructions, their companions, an internal reference and the Lean declarations), and its status, and it reserves room for the expansion.
+A Lean~4 development released on 20 November 2026 states the Riemann Hypothesis and the Generalised Riemann Hypothesis for Dirichlet $L$-functions as its final theorems. This book explains its argument to mathematicians: what is claimed, the overall idea, what each step does, why it is needed and why it holds, which classical results it uses and where the new mathematics is. It is a conversion of the development into mathematics, not a translation of the code. Its sources are the code, which is the final authority, and the written reconstructions, compared step by step.
+
+This is phase~1 of two: the spine. For each chapter it gives the core idea, the statements in the order of the proof with their dependencies, the classification of each result as core or standard input, and the planned expansion. Proofs are complete where marked, sketched elsewhere, and otherwise marked as still to be written.
 
 \smallskip
-\noindent\textbf{Status.} No human-reviewed complete written proof of this argument exists, and this text is not one. Nothing here asserts that the Riemann Hypothesis has been proved. This project has itself certified with the comparator only the endgame of Chapter~2. The machine check of the whole development is reported by third parties; at the time of writing (22 November 2026, 16:20 UTC) several checkers had accepted it, while the full \texttt{lake comparator} run and the check of the complete export by Lean's official kernel were still running. The mathematics has not been reviewed by anyone in full.
+\noindent\textbf{Status.} No human-reviewed complete written proof of this argument exists, and this book is not one. Nothing here asserts that the Riemann Hypothesis has been proved. The machine check of the development is reported by third parties; at the time of writing some of the longest checks were still running. This project has itself certified only the final deduction with the comparator.
 \end{abstract}
 
 \maketitle
 \tableofcontents
 
-\setcounter{chapter}{-1}
-\input{parts/00-front/00-intro}
+\setcounter{part}{-1}
+\part{Guide}\label{part:guide}
+\input{parts/00-guide/01-introduction}
+\input{parts/00-guide/02-idea}
 
-\part{The statements and the endgame}\label{part:statements}
-\input{parts/01-statements/01-statements}
-\input{parts/01-statements/02-endgame}
+\part{Statements and the analytic frame}\label{part:analytic}
+\input{parts/01-analytic/03-background}
+\input{parts/01-analytic/04-endgame}
+\input{parts/01-analytic/05-chebyshev}
+\input{parts/01-analytic/06-landau}
+\input{parts/01-analytic/07-reduction}
 
-\part{The analytic criterion}\label{part:criterion}
-\input{parts/02-criterion/03-chebyshev}
-\input{parts/02-criterion/04-landau}
-\input{parts/02-criterion/05-reduction}
+\part{Where the idea comes from}\label{part:ideas}
+\input{parts/02-ideas/08-background}
+\input{parts/02-ideas/09-stepanov}
+\input{parts/02-ideas/10-chebyshev-div}
+\input{parts/02-ideas/11-slopes}
 
-\part{The arithmetic engine}\label{part:engine}
-\input{parts/03-engine/06-host}
-\input{parts/03-engine/07-inert}
-\input{parts/03-engine/08-averaging}
-\input{parts/03-engine/09-primes}
-\input{parts/03-engine/10-lattices}
+\part{The accounting of the chain}\label{part:accounting}
+\input{parts/03-accounting/12-background}
+\input{parts/03-accounting/13-chain}
+\input{parts/03-accounting/14-inert}
+\input{parts/03-accounting/15-accounting}
 
-\part{The chain of theta lifts and the families of data}\label{part:chain}
-\input{parts/04-chain/11-chain}
-\input{parts/04-chain/12-gain}
-\input{parts/04-chain/13-loss}
-\input{parts/04-chain/14-archimedean}
-\input{parts/04-chain/15-periods}
-\input{parts/04-chain/16-records}
-\input{parts/04-chain/17-families}
+\part{Finite places: the gain at inert primes}\label{part:finite}
+\input{parts/04-finite/16-background}
+\input{parts/04-finite/17-gain}
+\input{parts/04-finite/18-loss}
 
-\part{The window bound for Tate--Shafarevich groups}\label{part:sha}
-\input{parts/05-sha/18-sha-statement}
-\input{parts/05-sha/19-minus}
-\input{parts/05-sha/20-plus}
-\input{parts/05-sha/21-window}
+\part{The archimedean side}\label{part:archimedean}
+\input{parts/05-archimedean/19-background}
+\input{parts/05-archimedean/20-heights}
+\input{parts/05-archimedean/21-covolume}
+\input{parts/05-archimedean/22-frame}
 
-\part{The automorphic inputs}\label{part:automorphic}
-\input{parts/06-automorphic/22-lg}
-\input{parts/06-automorphic/23-llc}
-\input{parts/06-automorphic/24-bc}
-\input{parts/06-automorphic/25-theta}
+\part{Galois cohomology and \texorpdfstring{$p$}{p}-adic Hodge theory}\label{part:galois}
+\input{parts/06-galois/23-background}
+\input{parts/06-galois/24-sha}
+\input{parts/06-galois/25-plus}
+\input{parts/06-galois/26-wach}
+\input{parts/06-galois/27-galois-reps}
+
+\part{Integral structures and seesaw identities}\label{part:seesaw}
+\input{parts/07-seesaw/28-seesaw}
+\input{parts/07-seesaw/29-records}
+
+\part{Host fields and auxiliary primes}\label{part:hosts}
+\input{parts/08-hosts/30-background}
+\input{parts/08-hosts/31-primes}
+\input{parts/08-hosts/32-hosts}
+
+\part{Assembly}\label{part:assembly}
+\input{parts/09-assembly/33-excess}
+\input{parts/09-assembly/34-interface}
+\input{parts/09-assembly/35-proof}
 
 \part{The formalised literature}\label{part:literature}
-\input{parts/07-literature/00-part-intro}
-\input{parts/07-literature/26-lit-module}
-\input{parts/07-literature/27-lit-count}
-\input{parts/07-literature/28-lit-cft}
-\input{parts/07-literature/29-lit-cm}
-\input{parts/07-literature/30-lit-L}
-\input{parts/07-literature/31-lit-padic}
-\input{parts/07-literature/32-lit-galcoh}
-\input{parts/07-literature/33-lit-autgal}
-\input{parts/07-literature/34-lit-gln}
-\input{parts/07-literature/35-lit-finite}
-\input{parts/07-literature/36-lit-real}
-\input{parts/07-literature/37-lit-theta}
-\input{parts/07-literature/38-lit-global}
-\input{parts/07-literature/39-lit-shimura}
-\input{parts/07-literature/40-lit-arakelov}
-\input{parts/07-literature/41-lit-birational}
-\input{parts/07-literature/42-lit-placeholders}
-\input{parts/07-literature/43-lit-priority}
+\input{parts/10-literature/36-literature}
 
 \appendix
-\input{parts/08-appendices/A-results}
-\input{parts/08-appendices/B-verification}
-\input{parts/08-appendices/C-steps}
-\input{parts/08-appendices/D-sources}
-\input{parts/08-appendices/E-notation}
-\input{parts/08-appendices/F-order}
+\input{parts/99-appendices/A-results}
+\input{parts/99-appendices/B-verification}
+\input{parts/99-appendices/C-comparison}
+\input{parts/99-appendices/D-noref}
+\input{parts/99-appendices/E-packages}
+\input{parts/99-appendices/F-artefacts}
+\input{parts/99-appendices/G-notation}
 
 \bibliographystyle{amsalpha}
 \bibliography{refs}

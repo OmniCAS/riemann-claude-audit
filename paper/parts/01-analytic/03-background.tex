@@ -1,0 +1,39 @@
+\chapter{Background: Dirichlet $L$-functions and Mellin transforms}\label{ch:bg-analytic}
+
+This chapter collects the classical facts that Part~\ref{part:analytic} uses, with references; nothing in it is new. Standard references are \cite{davenport} for $L$-functions and \cite{landau1905} for Landau's theorem.
+
+\section{Characters and $L$-functions}\label{sec:bg-characters}
+
+A Dirichlet character modulo $N$ is a homomorphism $(\Zz/N)^\times\to\C^\times$, extended by $0$ to the integers not prime to $N$. It is \emph{induced} by a character $\chi^*$ modulo $N^*\mid N$ if $\chi(n)=\chi^*(n)$ for $(n,N)=1$; the smallest such $N^*$ is the \emph{conductor}, and $\chi$ is \emph{primitive} if its conductor is $N$. The \emph{parity} $\mathfrak a\in\{0,1\}$ is defined by $\chi(-1)=(-1)^{\mathfrak a}$. For $\Re s>1$, $L(s,\chi)=\sum_n\chi(n)n^{-s}=\prod_p(1-\chi(p)p^{-s})^{-1}$.
+
+\begin{proposition}[imprimitive characters]\Std\label{prop:induced}
+If $\chi$ modulo $N$ is induced by $\chi^*$, then $L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}(1-\chi^*(p)p^{-s})$ for all $s$.
+\end{proposition}
+\meta{prop:induced}{std}{third}{nt}{}{Mathlib (\lean{DirichletCharacter.LFunction})}{\cite[Ch.~5]{davenport}}
+
+\begin{theorem}[functional equations]\Std\label{thm:fe}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $\zeta$ continues meromorphically to $\C$ with a single simple pole at $s=1$, and $\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\zeta(s)$; moreover $\zeta(0)=-\frac12$.
+\item For a primitive $\chi\ne1$ modulo $N$ of parity $\mathfrak a$, $\Lambda(s,\chi)=\Gamma_\R(s+\mathfrak a)L(s,\chi)$ is entire and $\Lambda(1-s,\chi)=\epsilon(\chi)N^{s-1/2}\Lambda(s,\overline\chi)$ with $|\epsilon(\chi)|=1$.
+\item $\zeta(s)\ne0$ and $L(s,\chi)\ne0$ for $\Re s\ge1$ ($s\ne1$), and $\Gamma$ has no zeros.
+\end{enumerate}
+\end{theorem}
+\meta{thm:fe}{std}{third}{nt}{}{Mathlib (\lean{riemannZeta_one_sub}, \lean{DirichletCharacter.LFunction}); the development's \lean{Formalism/GammaFactorNonvanishing/}}{\cite[Ch.~8, 9, 12]{davenport}}
+
+\section{Prime sums, Mellin transforms and Landau's theorem}\label{sec:bg-mellin}
+
+For $\Re s>1$, $-\frac{L'}{L}(s,\chi)=\sum_n\Lambda(n)\chi(n)n^{-s}$. Partial summation and the Mellin transform translate between sums over prime powers and logarithmic derivatives. The basic kernel is
+\[
+\frac1{2\pi i}\int_{(c)}y^s\,\frac{ds}{s(s-1)}=\Bigl(y-1\Bigr)_+\qquad(c>1,\ y>0),
+\]
+so that weighting $\Lambda(n)$ by $(x/n-1)_+$ corresponds to dividing $-\frac{L'}{L}(s)$ by $s(s-1)$. The explicit formula expresses these smoothed sums by the zeros \cite[Ch.~17]{davenport}; the argument of this book uses only the Mellin identity, not the explicit formula.
+
+\begin{theorem}[Landau]\Std\label{thm:landau-classical}
+Let $f\ge0$ be locally integrable on $[0,\infty)$ and let $F(s)=\int_0^\infty f(u)e^{-su}\,du$ converge for $\Re s>\sigma_c$ and not for $\Re s<\sigma_c$. Then $F$ cannot be continued analytically to a neighbourhood of $s=\sigma_c$ \cite{landau1905}.
+\end{theorem}
+\meta{thm:landau-classical}{std}{third}{nt}{}{used inside the windowed version, \lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/}}{\cite{landau1905}; \A~\S2; \Ru~Part~II}
+
+Applied to $Cx^\theta-G(x)\ge0$, Landau's theorem shows that a one-sided bound for $G$ rules out zeros in $\Re s>\theta$. Chapter~\ref{ch:landau} needs a version in which the bound holds only on windows, and this requires a different proof.
+
+\Expansion{dirichlet-series,dirichlet-character,primitive-character-conductor,induced-character,character-parity,dirichlet-l-function,l-function-imprimitive-factors,completed-dirichlet-l-function,functional-equation-dirichlet,functional-equation-zeta,gamma-function,l-nonvanishing-re-one,von-mangoldt-function,log-derivative-l,chebyshev-functions,mellin-transform,laplace-transform,perron-formula,contour-shift-residues,landau-nonnegative-coefficients,explicit-formula,rh-and-prime-error}{\emph{analytic number theory}: Dirichlet series and their abscissae, characters and Gauss sums, the analytic continuation and functional equations of $\zeta$ and $L(s,\chi)$, non-vanishing on $\Re s=1$, the explicit formula and the equivalence of RH with a square-root error for $\psi(x)$ (\cid{pa-zeta}, \cid{pa-dirichlet}, \cid{pa-primes}); \emph{complex analysis}: Mellin and Laplace transforms, Perron's formula, Cauchy estimates and Landau's theorem on integrals with coefficients of one sign (\cid{pa-tools}).}

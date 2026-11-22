@@ -1,0 +1,65 @@
+\chapter{The auxiliary pair of primes}\label{ch:primes}
+
+\emph{The idea.} Character averaging leaves $3o$ twisted characters $\xi(\cdot/q)^i(\cdot/d)^j$, and they must satisfy square-root bounds at the scale $x$. Such a bound is of GRH strength for a single character. But $q$ and $d$ are ours to choose, from sets of primes of size about $\exp(Y^{\eps/5})$, enormously larger than the range $y\in[Y,Y^A]$ where the bound is needed. A mean square over the family of quadratic twists shows that all but a tiny proportion of candidates give square-root cancellation. A crude zero-density estimate gives the zero-free boxes that control the tails. Nothing is assumed about the zeros of any particular character, so there is no circularity.
+
+\section{Good pairs}\label{sec:goodpairs}
+
+\begin{definition}\label{def:goodpair}
+A pair of primes $(q,d)$ is \emph{good} for $(M,\eps,Y,X)$ if $q\equiv3\pmod8$, $\frac12Y^{\eps/5}<\log q\le Y^{\eps/5}$, $d\equiv7\pmod{16}$, $\frac12Y^{\eps/5}\log^2Y<\log d\le Y^{\eps/5}\log^2Y$, $q\mid d+1$, every odd prime $p\le Y^{\eps/5}$ divides $d+1$, $(M,qd)=1$, and for every character $\xi$ modulo $M$ and $(i,j)\ne(0,0)$ the primitive character $\chi$ inducing $\xi(\cdot/q)^i(\cdot/d)^j$ satisfies
+\[
+|G_\chi(y)|\le y^{1/2+\eps/2},\qquad\Bigl|\frac{L'}{L}(1,\chi)\Bigr|\le4\log y\qquad(Y\le y\le X),
+\]
+and the real twists have no zeros with $\Re s>1-\frac1{400}$ and $|\Im s|\le8Me^{Y^{\eps/5}}(e^{Y^{\eps/5}\log^2Y})^j$.
+\end{definition}
+\meta{def:goodpair}{core}{third}{rec}{A, J}{\lean{WinPair}; \lean{PNTAPRelW} (\lean{Formalism/GL3MeanSquares/PrimePairOfPrimeNumberTheoremInProgressions.lean:26})}{\A~Result~5, \S8; \J~\S3.4}
+
+\begin{theorem}[existence of good pairs]\Core\label{thm:goodpairs}
+For every $M\ge1$, $0<\eps<\frac1{52}$ and $A\ge1$ there is $Y_1$ such that for every $Y\ge Y_1$ a good pair for $(M,\eps,Y,Y^A)$ exists. In fact all but a proportion $Y^{-\tau}$ of the candidates for $q$, and then for $d$, are good.
+\end{theorem}
+\begin{proof}[Sketch]
+Choose $q$ first, then $d$ in one residue class of the large modulus $16q\prod_{3\le p\le Y^{\eps/5}}p$ (Chinese remainder theorem). For each candidate one needs:
+\begin{enumerate}[nosep,label=(\roman*)]
+\item a zero-free box, which fails for at most $\ll Q^{1/4}$ candidates (Proposition~\ref{prop:zerobox});
+\item inside the box, the tail $\sum_{n>Z}\Lambda(n)\chi(n)/n$ for $Z=Y^{400A}$ and $L'/L(1,\chi)$ are small (Proposition~\ref{prop:tails});
+\item the truncated sums $\sum_{n\le Z}\Lambda(n)\chi(n)\min(1,y/n)$ are at most $\frac12y^{1/2+\tau}$ for all $y\in[Y,Y^A]$, which by the mean square (Proposition~\ref{prop:meansquare}) and a Sobolev-type inequality in $y$ fails for few candidates.
+\end{enumerate}
+Since $\log(\text{conductor})\approx Y^{\eps/5}\log^2Y$ while $y\le Y^A$, the bound for $L'/L(1,\chi)$ reaches the constant $4$ exactly because $\eps<\frac1{52}$.
+\end{proof}
+\ProofToWrite{The two stages and the counting (\A~Thms.~8.10, 8.12, from (C1)--(C8)). \A\ states the bound for $L'/L(1,\chi)$ as $401c_0K\log Y$; the constant $4$ of the definition is the one used downstream (\lean{EAtH}).}
+\meta{thm:goodpairs}{core}{third}{rec}{A, Ru}{\lean{stage1} and its second stage (per \A); \lean{Formalism/GL3MeanSquares/}}{\A~\S8; \Ru~\S\S III.1--III.2}
+
+\section{The three estimates}\label{sec:three}
+
+\begin{proposition}[mean square over prime moduli]\Core\label{prop:meansquare}
+For a set $P$ of primes in a progression $a_0\bmod m_0$ with $8\mid m_0$, all larger than $Z^2$, and coefficients $c_n$ supported on $n\le Z$,
+\[
+\sum_{q\in P}\Bigl|\sum_{n\le Z}c_n\Bigl(\frac nq\Bigr)\Bigr|^2\le|P|\Bigl(\sum_{nn'=\square}|c_nc_{n'}|+\sum_{nn'\in n_\star\square}|c_nc_{n'}|+Y^{-B}\Bigl(\sum_n|c_n|\Bigr)^2\Bigr),
+\]
+with at most one exceptional squarefree $n_\star$.
+\end{proposition}
+\begin{proof}[Sketch]
+Expand the square. By quadratic reciprocity, $\sum_{q\in P}(nn'/q)$ is a character sum $\sum_q(q/s)$ over primes in a progression, with $s$ the squarefree kernel of $nn'$. The prime number theorem in progressions of large modulus with relative error (C7) makes it $O(Y^{-B}|P|)$ unless an exceptional zero intervenes; by Landau--Page across moduli this happens for at most one $s=n_\star$.
+\end{proof}
+\meta{prop:meansquare}{core}{third}{rec}{A}{\lean{Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/}}{\A~(1.4), Prop.~8.4, Lemma~8.5; \Ru~\S III.2}
+
+\begin{proposition}[tails under a zero-free box]\Core\label{prop:tails}
+If $\chi$ has no zero with $\Re s>1-\frac1{400}$, $|\Im s|\le Q$, its conductor is at most $Q$ and $\log Q\ge Y^{\eps/6}$, then $Y^K\bigl|\sum_{n>Y^{400K}}\Lambda(n)\chi(n)/n\bigr|\le Y^\eps$ and $|\frac{L'}{L}(1,\chi)|\le4\log Y$.
+\end{proposition}
+\begin{proof}[Sketch]
+Perron's formula and a contour shift to $\Re w=1-\frac1{400}+\delta$ inside the box. The exponent $400$ is chosen so that the box saves exactly $z^{-1/400}=x^{-1}$ at $z=x^{400}$.
+\end{proof}
+\meta{prop:tails}{core}{third}{rec}{A}{\lean{Formalism/GL3MeanSquares/}}{\A~Props.~8.3, 8.8}
+
+\begin{proposition}[zero density in boxes]\Std\label{prop:zerobox}
+The number of primitive characters of conductor at most $Q$ with a zero in $\{\Re s>1-\frac1{400},\ |\Im s|\le Q\}$ is $O(Q^{1/4})$.
+\end{proposition}
+\begin{proof}
+This is a weak case of (C5): \A\ obtains $O(Q^{3/160}(2\log Q)^{14})$ \cite[Prop.~8.9]{adriazola}. The development proves its own density estimate.
+\end{proof}
+\meta{prop:zerobox}{std}{third}{rec}{A}{\lean{Formalism/GL3MeanSquares/}}{\A~Prop.~8.9 (from (C5))}
+
+\section{No circularity}\label{sec:classical}
+
+The proofs use only the classical inputs (C1)--(C8) of Chapter~\ref{ch:bg-progressions}. No zero-free half-plane is assumed for any character: the boxes are $\Re s>1-\frac1{400}$, far from the critical line, and their failure is counted, not excluded. The weakest input is (C7) (Remark~\ref{rem:c7}).
+
+\Expansion{twists-zero-free-boxes,window-pair,twist-form,good-pair-of-primes,existence-of-good-pairs,parameter-sizes,bounded-characters-are-twists,real-box-thin-scale,analytic-host-conditions,box-estimates-prime-sets,admissible-parameters,tail-and-log-derivative,mean-square-bound,box-estimates-from-small-sums,jacobi-sums-over-primes,mean-square-prime-family,engine-theorem,stage-one-prime-q,stage-two-prime-d,selection-of-pair,pair-existence,constant-four,level-change,counting-bad-primes,no-circularity-good-pairs,good-pairs-scrutiny,load-bearing-a-twisted-bounds}{\emph{analytic number theory}: quadratic reciprocity and character sums over primes, the mean square over quadratic twists, Perron's formula and contour shifts inside zero-free boxes, zero-density estimates, the Chinese remainder theorem for moduli built from many small primes (\cid{pa-tools}, \cid{pa-zeros}, \cid{pa-dirichlet}).}

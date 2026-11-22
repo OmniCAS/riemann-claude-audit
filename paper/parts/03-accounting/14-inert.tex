@@ -1,0 +1,24 @@
+\chapter{The sum over inert primes}\label{ch:inert}
+
+\emph{The idea.} The divisibility gained along the chain lives at the primes $p$ that are inert in an imaginary quadratic field $\Q(\sqrt{-d})$. A prime of this kind contributes the credit $\sum_{i\ \mathrm{odd}}a/p^i$, the odd half of the $p$-adic valuation of a factorial, and this is exactly what the chain can produce (Part~\ref{part:finite}). Summed over the inert primes with the weights $\log p$, the credits are, up to an explicit main term, the smoothed Chebyshev function $G-G_\chi$ of Chapter~\ref{ch:chebyshev}, for the quadratic character $\chi$ of the field. This identity is the bridge between the lattices and the zeros.
+
+\section{The identity}\label{sec:inert-one}
+
+\begin{proposition}[\cite{adriazola}, Prop.~5.1]\Core\label{prop:inert}
+Let $d>3$ be a prime with $d\equiv3\pmod4$ and $\chi$ the quadratic character modulo $d$. For all real $a\ge w>0$,
+\begin{multline*}
+2\!\!\sum_{\chi(p)=-1}\sum_{i\ \mathrm{odd}}\log p\,\max\Bigl(\frac a{p^i}-w,0\Bigr)+\log d\sum_{i\ge1}\max\Bigl(\frac a{d^i}-w,0\Bigr)\\
+=a\Bigl(\log\frac aw-1-\gamma+\frac{L'}{L}(1,\chi)\Bigr)+w\Bigl(G\bigl(\tfrac aw\bigr)-G_\chi\bigl(\tfrac aw\bigr)\Bigr).
+\end{multline*}
+\end{proposition}
+\begin{proof}[Sketch]
+Write $\max(a/n-w,0)=w(y/n-1)_+$ with $y=a/w$. A prime power $p^i$ with $\chi(p)=-1$ has $1-\chi(p^i)=2$ if $i$ is odd and $0$ if $i$ is even. Hence the left side is $w\sum_n\Lambda(n)(1-\chi(n))(y/n-1)_+$ (the term at $d$ accounting for $\chi(d)=0$). By Definition~\ref{def:G} this equals the right side.
+\end{proof}
+\meta{prop:inert}{core}{third}{rec}{A}{(the inert-prime identity; \A's statement \lean{inert})}{\A~Result~3, Prop.~5.1; \Ru~Part~II~\S\S2--3; \Z~\S3.1}
+
+
+\section{The credit at one prime}\label{sec:credit}
+
+For an inert prime $p$ and a weight $a$, the credit is $\sum_{i\ \mathrm{odd}}a/p^i=ap/(p^2-1)$, with the floors of the factorial removed; with a cut-off $w$ it is $\sum_{i\ \mathrm{odd}}\max(a/p^i-w,0)$. A lattice map that is divisible by $p$ to this exponent for every inert $p\le a/w$ has a divisibility whose logarithm is the left side of Proposition~\ref{prop:inert}. The chain of Part~\ref{part:finite} produces exactly the odd exponents, because the Frobenius of $\Q_{p^2}$ is semilinear and only odd shifts survive (Theorem~\ref{thm:kernel}).
+
+\Expansion{quadratic-character-field,legendre-jacobi-symbol,quadratic-reciprocity,prime-splitting-ramification,decomposition-inertia-groups,frobenius-element,class-number-formula-dirichlet}{\emph{algebraic number theory}: splitting of primes in imaginary quadratic fields, the quadratic character, Frobenius elements (\cid{pg-number-fields}); \emph{analytic number theory}: $L'/L(1,\chi)$ and the class number formula (\cid{pa-dirichlet}); \emph{elementary}: Legendre's formula and its odd and even halves (\cid{pa-primes}).}

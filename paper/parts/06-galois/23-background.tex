@@ -1,0 +1,31 @@
+\chapter{Background: Galois cohomology, Iwasawa theory and $p$-adic Hodge theory}\label{ch:bg-galois}
+
+Part~\ref{part:galois} bounds a loss of integrality by Tate--Shafarevich groups of Tate twists and bounds those by Galois representations of automorphic forms. This chapter recalls the notions; standard references are \cite{davenport} for Bernoulli numbers, \cite{ferrero-washington} for Iwasawa theory, \cite{kato2004} for Euler systems and \cite{harris-taylor,caraiani2012} for Galois representations.
+
+\section{Galois cohomology}\label{sec:bg-galcoh}
+
+For a number field $F$, a prime $\ell$ and the set $S_\ell$ of places above $\ell$ and $\infty$, let $G_{F,S_\ell}$ be the Galois group of the maximal extension unramified outside $S_\ell$. For $e\in\Zz$ put
+\[
+\Sha^1_\ell(F,e)=\ker\Bigl(H^1(G_{F,S_\ell},\Q_\ell/\Zz_\ell(-e))\to\prod_{v\mid\ell}H^1(F_v,\Q_\ell/\Zz_\ell(-e))\Bigr).
+\]
+For totally imaginary $F$ the archimedean places do not matter, and the classes are locally trivial everywhere. Poitou--Tate duality relates its length to $H^2(G_{F,S_\ell},\Zz_\ell(e+1))$, which by the work of Soulé and the Quillen--Lichtenbaum conjecture is related to $K_{2e}(\mathcal O_F)\otimes\Zz_\ell$. For odd $\ell$, complex conjugation splits these groups into a plus and a minus part.
+
+\begin{theorem}[Poitou--Tate]\Std\label{thm:poitou-tate}
+For a finite $G_{F,S}$-module $M$ of order invertible outside $S$, $\Sha^1(F,S,M)$ is dual to $\Sha^2(F,S,M^\vee(1))$, and the global Euler characteristic formula holds.
+\end{theorem}
+\meta{thm:poitou-tate}{std}{third}{nt}{}{\lean{poitouTateNormalised_holds}}{\J~Table~2; \Ru~\S III.9; \N~\S6}
+
+\section{Iwasawa theory}\label{sec:bg-iwasawa}
+
+For an abelian field $F$ and a prime $\ell$, the cyclotomic $\Zz_\ell$-extension $F_\infty=\bigcup F_n$ has Galois group $\Gamma\cong\Zz_\ell$, and the inverse limit $X$ of the $\ell$-parts of the class groups of the $F_n$ is a finitely generated torsion $\Zz_\ell[[\Gamma]]$-module. Iwasawa's theorem gives $\#\mathrm{Cl}(F_n)[\ell^\infty]=\ell^{\mu\ell^n+\lambda n+\nu}$ for large $n$.
+
+\begin{theorem}[Ferrero--Washington]\Std\label{thm:fw}
+For an abelian number field, $\mu=0$; equivalently, the $\ell$-ranks of the class groups are bounded along the cyclotomic $\Zz_\ell$-tower \cite{ferrero-washington}.
+\end{theorem}
+\meta{thm:fw}{std}{third}{nt}{}{\lean{FerreroWashington}, \lean{ferreroWashington} (the bounded-rank form, equivalent to $\mu=0$)}{\Z~\S5; \N~\S6; \Ru~\S III.9; \K~Ch.~9}
+
+\section{Galois representations and $p$-adic Hodge theory}\label{sec:bg-padic}
+
+A continuous representation $r\colon G_F\to\GL_n(\overline\Q_\ell)$ has at each place $v\nmid\ell$ a Weil--Deligne representation $\mathrm{WD}(r|_{G_v})$, and at $v\mid\ell$ it may be crystalline, semistable or de Rham, with Hodge--Tate weights. Crystalline representations of $G_{\Q_\ell}$ with small Hodge--Tate weights have integral lattices described by Fontaine--Laffaille or Wach modules; Wach modules describe crystalline lattices through modules over $\Zz_\ell[[\pi]]$ with an action of $\Gamma$ and a Frobenius. Deformation theory parametrises the lifts of a residual representation by a universal ring $R$; $R=\mathbb T$ theorems identify $R$ with a Hecke algebra and so prove that the lifts are automorphic. Euler systems (Kolyvagin, Rubin, Kato) bound Selmer groups by $L$-values.
+
+\Expansion{continuous-group-cohomology,inflation-restriction-shapiro,poitou-tate-duality,tate-shafarevich-groups,local-tate-duality,global-euler-characteristic,bernoulli-numbers,generalised-bernoulli,stickelberger-theorem,vandiver-conjecture,zp-extensions,iwasawa-modules,iwasawa-invariants,ferrero-washington,selmer-groups,greenberg-wiles-formula,euler-systems,kato-euler-system,algebraic-k-theory,borel-rank-theorem,soule-finiteness,l-adic-galois-representations,weil-deligne-representations,de-rham-crystalline-semistable,galois-deformation-theory,r-equals-t,residually-reducible-automorphy}{\emph{Galois cohomology}: continuous cohomology, Shapiro's lemma, local and global duality, Euler characteristics, Tate--Shafarevich groups (\cid{par-galois-cohomology}); \emph{cyclotomic fields}: Bernoulli numbers, Stickelberger's theorem, plus and minus parts of class groups, Vandiver's conjecture (\cid{par-cyclotomic}); \emph{Iwasawa theory}: $\Zz_\ell$-extensions, Iwasawa modules and invariants, Ferrero--Washington (\cid{par-iwasawa}); \emph{Selmer groups and Euler systems}: Greenberg--Wiles, Kato's Euler system, main conjectures (\cid{par-selmer}); \emph{$K$-theory}: Borel's rank theorem, Soulé's finiteness (\cid{par-k-theory}); \emph{Galois representations}: $\ell$-adic and Weil--Deligne representations, $p$-adic Hodge theory, deformations and $R=\mathbb T$ (\cid{pgal-galois-reps}, \cid{pgal-p-adic-hodge}, \cid{pgal-deformation}).}

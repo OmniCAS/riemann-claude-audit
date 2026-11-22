@@ -1,0 +1,22 @@
+\chapter{Chebyshev's argument and integer determinants}\label{ch:chebyshev-div}
+
+\emph{The idea.} Over $\Zz$ the simplest form of ``divisibility against size'' is Chebyshev's: an integer divisible by many primes is large. It gives upper bounds for sums over primes, but only with constants, because one integer has too little structure. Integer determinants of Gram matrices give the same bounds in a form that generalises to lattices. Siegel's auxiliary-function argument is Stepanov's method with multiplicity one. What is missing over $\Zz$ is multiplicity.
+
+\section{Chebyshev's bound}\label{sec:chebyshev}
+
+The integer $\binom{2n}{n}$ is divisible by every prime in $(n,2n]$ and is at most $4^n$; hence $\prod_{n<p\le2n}p\le4^n$. In this form ``divisibility $\le$ size'' gives an upper bound for a sum over primes, $\vartheta(2n)-\vartheta(n)\le n\log4$. The constant is far from optimal because the size of a single integer cannot reflect a finer structure. Gelfond and Schnirelmann, Nair and others obtain such bounds from integrals of polynomials with integer coefficients; one form uses the determinant of the Hilbert matrix:
+
+\begin{proposition}[\cite{adriazola}, Prop.~3.4]\Std\label{prop:hilbert}
+For every $n\ge1$, $n\,\psi(2n-1)\ge\log\bigl(1/\det H_n\bigr)$, where $H_n=(1/(i+j-1))_{i,j\le n}$.
+\end{proposition}
+\begin{proof}
+$\det H_n^{-1}$ is an integer multiple of $1/\det H_n$, and $\mathrm{lcm}(1,\dots,2n-1)^n\,\det H_n$ is an integer; see \cite[\S3.3]{adriazola}.
+\end{proof}
+\meta{prop:hilbert}{std}{third}{rec}{A}{(motivation; not part of the formal chain)}{\A~Prop.~3.4; \Ru~\S I.2}
+
+
+\section{Why a single number is not enough}\label{sec:single-number}
+
+A single integer that is divisible by $p^{\lfloor a/p\rfloor+\lfloor a/p^2\rfloor+\cdots}$ for every $p$ loses, through the integer parts, a quantity of the order of the number of primes involved, and this loss is as large as the error one wants to control. To be exact to first order in $a$ one has to replace the number by a linear map between lattices, whose divisibility can be measured with the smooth exponents $a/p+a/p^3+\cdots$ and whose size is measured by a height \cite[\S I.0]{rubinstein}. Siegel's argument for transcendence, read in this way, is Stepanov's method with vanishing of order one; the announcement presents the whole argument as the passage from order one to order $m$ \cite{alpoge-remark,adriazola}.
+
+\Expansion{chebyshev-erdos-divisibility,divisibility-versus-size,mertens-estimates,prime-number-theorem,robin-lagarias-inequalities}{\emph{elementary prime number theory}: Chebyshev's bounds, Legendre's formula for $v_p(n!)$, integer determinants and the Gelfond--Schnirelmann--Nair method (\cid{pa-primes}); \emph{transcendence}: Siegel's auxiliary functions (\cid{pgeo-arakelov}).}
