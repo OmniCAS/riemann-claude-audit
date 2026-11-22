@@ -14,8 +14,9 @@ If $N^*\mid N$ and $\chi^*$ is a character modulo $N^*$, then $\chi(n)=\chi^*(n)
 
 For $\Re s>1$ put $L(s,\chi)=\sum_{n\ge1}\chi(n)n^{-s}=\prod_p(1-\chi(p)p^{-s})^{-1}$; for the trivial character modulo $1$ this is $\zeta(s)$. Taking logarithmic derivatives,
 \[
--\frac{L'}{L}(s,\chi)=\sum_{n\ge1}\frac{\Lambda(n)\chi(n)}{n^s}\qquad(\Re s>1).
+-\frac{L'}{L}(s,\chi)=\sum_{n\ge1}\frac{\Lambda(n)\chi(n)}{n^s}\qquad(\Re s>1),
 \]
+where $\Lambda$ is the von Mangoldt function: $\Lambda(n)=\log p$ if $n$ is a power of a prime $p$, and $\Lambda(n)=0$ otherwise.
 
 \begin{proposition}[imprimitive characters]\Std\label{prop:induced}
 If $\chi$ modulo $N$ is induced by $\chi^*$, then $L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}(1-\chi^*(p)p^{-s})$ for all $s$.
@@ -29,9 +30,9 @@ For $\Re s>1$ compare the Euler products: they differ exactly in the factors at 
 \leavevmode
 \begin{enumerate}[nosep,label=(\alph*)]
 \item $\zeta$ continues meromorphically to $\C$ with a single simple pole, at $s=1$ with residue $1$, and $\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\zeta(s)$; moreover $\zeta(0)=-\frac12$ and $\frac{\zeta'}{\zeta}(s)=-\frac1{s-1}+\gamma+O(s-1)$.
-\item For a primitive $\chi\ne1$ modulo $N$ of parity $\mathfrak a$, $\Lambda(s,\chi)=(N/\pi)^{(s+\mathfrak a)/2}\Gamma((s+\mathfrak a)/2)L(s,\chi)$ is entire and $\Lambda(1-s,\overline\chi)=\epsilon(\chi)\Lambda(s,\chi)$ with $|\epsilon(\chi)|=1$.
-\item $\zeta(s)\ne0$ and $L(s,\chi)\ne0$ for $\Re s\ge1$ ($s\ne1$ for $\zeta$), $\zeta$ has no zeros on the real interval $(0,1)$, and $\Gamma$ has no zeros.
-\item (Mertens and Chebyshev) $\sum_{n\le x}\Lambda(n)/n=\log x+O(1)$ and $\psi(x)=\sum_{n\le x}\Lambda(n)=O(x)$; for $\chi\ne1$ the sums $\sum_{n\le x}\Lambda(n)\chi(n)/n$ are bounded.
+\item For a primitive character $\chi$ modulo $N\ge3$ (that is, primitive and not the trivial character modulo $1$) of parity $\mathfrak a$, the completed function $\xi(s,\chi)=(N/\pi)^{(s+\mathfrak a)/2}\Gamma((s+\mathfrak a)/2)L(s,\chi)$ is entire and $\xi(1-s,\overline\chi)=\epsilon(\chi)\xi(s,\chi)$ with $|\epsilon(\chi)|=1$. (We write $\xi$ rather than the usual $\Lambda$, which in this book is the von Mangoldt function.)
+\item $\zeta(s)\ne0$ and $L(s,\chi)\ne0$ for $\Re s\ge1$, where $s=1$ is excluded for every principal character (there $L(s,\chi)$ has a pole); $\zeta$ has no zeros on the real interval $(0,1)$; and $\Gamma$ has no zeros and no poles in $\Re s>0$.
+\item (Mertens and Chebyshev) $\sum_{n\le x}\Lambda(n)/n=\log x+O(1)$ and $\psi(x)=\sum_{n\le x}\Lambda(n)=O(x)$. For a non-principal character $\chi$ the series $\sum_n\Lambda(n)\chi(n)/n$ converges to $-\frac{L'}{L}(1,\chi)$; this follows from the prime number theorem in arithmetic progressions by partial summation, the limit being identified by letting $s\downarrow1$.
 \end{enumerate}
 \end{theorem}
 \meta{thm:fe}{std}{third}{nt}{}{Mathlib (\lean{riemannZeta_one_sub}, \lean{DirichletCharacter.LFunction}); \lean{Formalism/GammaFactorNonvanishing/}}{\cite[Ch.~1, 4, 7, 9]{davenport}; \A~\S2.1}
@@ -51,14 +52,14 @@ The basic kernel of this book is the ramp. For $n\ge1$ and $\Re s>1$,
 so weighting $\Lambda(n)$ by $(x/n-1)_+$ corresponds to dividing $-\zeta'/\zeta$ by $s(s-1)$. Inverting, $(y-1)_+=\frac1{2\pi i}\int_{(c)}y^s\frac{ds}{s(s-1)}$ for $c>1$ and $y>0$.
 
 \begin{theorem}[Landau]\Std\label{thm:landau-classical}
-Let $f\ge0$ be locally integrable on $[0,\infty)$, and let $F(s)=\int_0^\infty f(u)e^{-su}\,du$ have abscissa of convergence $\sigma_c$. Then $F$ cannot be continued analytically to any neighbourhood of $s=\sigma_c$.
+Let $f\ge0$ be locally integrable on $[0,\infty)$, and let $F(s)=\int_0^\infty f(u)e^{-su}\,du$ have a finite abscissa of convergence $\sigma_c\in\R$. Then $F$ cannot be continued analytically to any neighbourhood of $s=\sigma_c$.
 \end{theorem}
 \begin{proof}
-Suppose $F$ continues to a disc around $\sigma_c$ of radius $2\delta$. Then $F$ is holomorphic on a disc around $\sigma_0=\sigma_c+1$ of radius $1+\delta$, so its Taylor series at $\sigma_0$ converges at $s=\sigma_c-\delta$:
+Suppose $F$ continues holomorphically to a disc $D(\sigma_c,2\delta)$ with $0<\delta<\frac12$. Together with the half-plane $\Re s>\sigma_c$, where $F$ is holomorphic, this covers the open disc around $\sigma_0=\sigma_c+1$ of radius $1+\eta$ with $\eta=\delta^2$: a point of that disc with real part at most $\sigma_c$ lies within $\sqrt{2\eta+\eta^2}<2\delta$ of $\sigma_c$. So the Taylor series of $F$ at $\sigma_0$ converges at $s_1=\sigma_c-\frac\eta2$, at distance $1+\frac\eta2<1+\eta$:
 \[
-F(\sigma_c-\delta)=\sum_{k\ge0}\frac{F^{(k)}(\sigma_0)}{k!}(-1-\delta)^k=\sum_{k\ge0}\int_0^\infty f(u)e^{-\sigma_0u}\frac{((1+\delta)u)^k}{k!}\,du .
+F(s_1)=\sum_{k\ge0}\frac{F^{(k)}(\sigma_0)}{k!}\Bigl(-1-\frac\eta2\Bigr)^k=\sum_{k\ge0}\int_0^\infty f(u)e^{-\sigma_0u}\frac{((1+\eta/2)u)^k}{k!}\,du .
 \]
-Every term is non-negative because $f\ge0$, so by monotone convergence the sum may be taken inside the integral, and it gives $\int_0^\infty f(u)e^{-(\sigma_c-\delta)u}\,du<\infty$. The integral therefore converges at $\sigma_c-\delta$, which contradicts the definition of $\sigma_c$.
+Every term is non-negative because $f\ge0$, so by monotone convergence the sum may be taken inside the integral, and it gives $\int_0^\infty f(u)e^{-s_1u}\,du<\infty$. The integral therefore converges at $s_1<\sigma_c$, which contradicts the definition of $\sigma_c$.
 \end{proof}
 \meta{thm:landau-classical}{std}{third}{rec}{Ru}{used inside the windowed version, \lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/}}{\cite{landau1905}; \Ru~\S I.1; \A~\S2}
 
@@ -66,7 +67,7 @@ Every term is non-negative because $f\ge0$, so by monotone convergence the sum m
 Let $0<\theta<1$. If $G(x)\le Cx^\theta$ for all large $x$, then $\zeta(s)\ne0$ for $\Re s>\theta$.
 \end{corollary}
 \begin{proof}
-Apply Theorem~\ref{thm:landau-classical} to $f(u)=Ce^{\theta u}-G(e^u)$, which is non-negative for large $u$ (the finite initial segment changes $F$ by an entire function). Its transform is $C/(s-\theta)-F_G(s)$, where $F_G$ is the Mellin transform of $G$ computed in Proposition~\ref{prop:mellin}. On the real axis to the right of $\theta$ the only possible singularities of $F_G$ are real zeros of $\zeta$ in $(0,1)$, and there are none, so the abscissa of convergence is at most $\theta$. The integral then converges, and is holomorphic, for $\Re s>\theta$, and a zero of $\zeta$ there would be a pole of $F_G$.
+This uses the Mellin transform $F_G$ of $G$, computed in Proposition~\ref{prop:mellin} of Chapter~\ref{ch:chebyshev}: it is meromorphic on $\C$, and its poles in $\Re s>0$ are at the zeros of $\zeta$. Apply Theorem~\ref{thm:landau-classical} to $f(u)=Ce^{\theta u}-G(e^u)$, which is non-negative for large $u$ (the finite initial segment changes the transform by an entire function). Its transform $C/(s-\theta)-F_G(s)$ converges for $\Re s>1$, so its abscissa $\sigma_c$ is finite and at least $\theta$ (because of the term $C/(s-\theta)$). It is holomorphic near every real point $\sigma>\theta$, since $\zeta$ has no real zeros in $(0,1)$ and $F_G$ is holomorphic at $s=1$. If $\sigma_c>\theta$, Theorem~\ref{thm:landau-classical} would make $\sigma_c$ a singular point; so $\sigma_c=\theta$. The integral therefore converges, and is holomorphic, for $\Re s>\theta$, and a zero of $\zeta$ there would be a pole of $F_G$.
 \end{proof}
 \meta{cor:one-sided}{std}{third}{rec}{Ru}{---}{\Ru~\S I.1}
 

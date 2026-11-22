@@ -5,7 +5,7 @@ The whole argument proves one statement: no $L(s,\psi)$ with $\psi$ primitive va
 \section{The final statements}\label{sec:final}
 
 \begin{definition}\label{def:ZF}
-(ZF) is the statement: for every primitive Dirichlet character $\psi$ and every $s$ with $\Re s>\frac12$, $L(s,\psi)\ne0$ (with $s\ne1$ if $\psi=1$). (ZF$^*$) is the same statement for all Dirichlet characters, primitive or not.
+(ZF) is the statement: for every primitive Dirichlet character $\psi$ and every $s$ with $\Re s>\frac12$, $L(s,\psi)\ne0$, where $s=1$ is excluded when $\psi$ is the trivial character modulo $1$ (so that $L(s,\psi)=\zeta(s)$). (ZF$^*$) is the same statement for all Dirichlet characters $\chi$ modulo any $N\ge1$, primitive or not, where $s=1$ is excluded whenever $\chi$ is principal; at that point $L(s,\chi)$ has a pole, and Mathlib's conventional value there plays no role.
 \end{definition}
 
 The development states four propositions about Mathlib's $\zeta$ and $L$: (S1) RH in Mathlib's form, which excludes $s=1$ because of the conventional value at the pole; (S2) = (ZF$^*$); (S3) the critical-line statement for all characters; (S4) the critical-line statement for primitive characters. Part~(a) of the Main Theorem is (S1), part~(b) is (S2), part~(c) is (S3).
@@ -17,7 +17,7 @@ The development states four propositions about Mathlib's $\zeta$ and $L$: (S1) R
 (ZF) implies (ZF$^*$).
 \end{proposition}
 \begin{proof}
-Let $\chi$ be induced by the primitive $\chi^*$; if $\chi\ne1$ then $\chi^*\ne1$. By Proposition~\ref{prop:induced}, $L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}(1-\chi^*(p)p^{-s})$. The first factor is non-zero by (ZF), and each Euler factor is non-zero because $|\chi^*(p)p^{-s}|\le p^{-\Re s}<1$.
+Let $\chi$ modulo $N$ be induced by the primitive $\chi^*$. Then $\chi$ is principal exactly when $\chi^*$ is the trivial character modulo $1$, and in that case $s\ne1$ by the convention of (ZF$^*$). By Proposition~\ref{prop:induced}, $L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}(1-\chi^*(p)p^{-s})$ for $s$ not a pole. The first factor is non-zero by (ZF), and each Euler factor is non-zero because $|\chi^*(p)p^{-s}|\le p^{-\Re s}<1$.
 \end{proof}
 \meta{prop:prim-all}{std}{third}{rec}{J}{\lean{UpperTheory.Top.imprimitive} (\lean{CharacterBoxes/Imprimitive.lean})}{\J~\S2.2}
 
@@ -27,9 +27,9 @@ Let $\chi$ be induced by the primitive $\chi^*$; if $\chi\ne1$ then $\chi^*\ne1$
 \begin{proof}
 (S1). Let $\zeta(s)=0$ with $s\ne1$ and $s$ not a trivial zero. If $\Re s>\frac12$, (ZF$^*$) for the character modulo $1$ is contradicted. If $\Re s<\frac12$, then $s\ne0$ because $\zeta(0)=-\frac12$. Put $t=1-s$, so that $\Re t>\frac12$, and apply the functional equation at $t$: $0=\zeta(s)=2(2\pi)^{-t}\Gamma(t)\cos(\pi t/2)\zeta(t)$. Here $\Gamma(t)\ne0$ and $\zeta(t)\ne0$. If $\cos(\pi t/2)=0$, then $t=2k+1$ and $s=-2k$; the cases $k<0$, $k=0$ and $k>0$ contradict $\Re s<\frac12$, $s\ne0$ and the exclusion of trivial zeros respectively.
 
-(S4). Let $\chi$ be primitive and $L(s,\chi)=0$ with $0<\Re s<1$. If $\Re s>\frac12$ this contradicts (ZF$^*$). If $\Re s<\frac12$, then $\Lambda(s,\chi)=0$ because the Gamma factor does not vanish. The functional equation for $\overline\chi$, which is primitive, gives $\Lambda(1-s,\overline\chi)=0$, hence $L(1-s,\overline\chi)=0$ with $\Re(1-s)>\frac12$, which contradicts (ZF$^*$).
+(S4). Let $\chi$ be primitive and $L(s,\chi)=0$ with $0<\Re s<1$. If $\chi$ is the trivial character modulo $1$, this is the case of $\zeta$, treated in (S1). Otherwise $\chi$ has modulus $N\ge3$ (there are no primitive characters modulo $2$). If $\Re s>\frac12$ the zero contradicts (ZF$^*$). If $\Re s<\frac12$: the Gamma factors $\Gamma((s+\mathfrak a)/2)$ and $\Gamma((1-s+\mathfrak a)/2)$ are finite and non-zero, because both arguments have positive real part; so $\xi(s,\chi)=0$, the functional equation $\xi(1-s,\overline\chi)=\epsilon(\chi)\xi(s,\chi)$ of Theorem~\ref{thm:fe}(b) gives $\xi(1-s,\overline\chi)=0$, and hence $L(1-s,\overline\chi)=0$ with $\Re(1-s)>\frac12$, which contradicts (ZF$^*$).
 
-(S3). If $L(s,\chi)=0$ with $0<\Re s<1$, the Euler factors do not vanish, so $L(s,\chi^*)=0$, and (S4) applies.
+(S3). If $L(s,\chi)=0$ with $0<\Re s<1$, the Euler factors of Proposition~\ref{prop:induced} do not vanish there (and there is no pole), so $L(s,\chi^*)=0$, and (S4) applies to $\chi^*$.
 \end{proof}
 \meta{prop:endgame}{std}{ours}{rec}{J}{\lean{Formalism.VW.rh_of_every}, \lean{Formalism.VW.critLine} (\lean{Formalism/GammaFactorNonvanishing/}), \lean{Claim.strip}, \lean{Claim.zeta} (\lean{CharacterBoxes/ClaimStrip.lean}, \lean{HalfPlane.lean}); our comparator check: \lean{lean/Solution/Endgame.lean}}{\J~\S2.2; \N}
 

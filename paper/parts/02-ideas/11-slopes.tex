@@ -31,23 +31,25 @@ Let $\overline E,\overline F$ be Euclidean lattices, $n=\mathrm{rk}\,E$, and $\v
 \item $\widehat\deg\,\overline E\le n\bigl(\widehat\mu_{\max}(\overline F)+\log\|\varphi\|\bigr)$.
 \item Let $F=F_0\supset F_1\supset\dots\supset F_J$ be sublattices with free quotients $F_i/F_{i+1}$ and $\varphi^{-1}(F_J)=0$. Put $E_i=\varphi^{-1}(F_i)$, give $E_i/E_{i+1}$ and $F_i/F_{i+1}$ the quotient norms, and let $\varphi_i\colon E_i/E_{i+1}\to F_i/F_{i+1}$ be the induced maps. Then
 \[
-\widehat\deg\,\overline E\le\sum_{i=0}^{J-1}\mathrm{rk}(E_i/E_{i+1})\bigl(\widehat\mu_{\max}(\overline{F_i/F_{i+1}})+\log\|\varphi_i\|\bigr).
+\widehat\deg\,\overline E\le\sum_{\substack{0\le i<J\\E_i\ne E_{i+1}}}\mathrm{rk}(E_i/E_{i+1})\bigl(\widehat\mu_{\max}(\overline{F_i/F_{i+1}})+\log\|\varphi_i\|\bigr),
 \]
+the sum running over the indices with a non-zero quotient $E_i/E_{i+1}$ (for these $\varphi_i$ is injective, so $F_i/F_{i+1}\ne0$ and every term is defined).
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-$\varphi(E)$ is a sublattice of $F$ of rank $n$, so $-\log\mathrm{covol}(\varphi(E))\le n\,\widehat\mu_{\max}(\overline F)$ by definition, and the left side is $\widehat\deg\,\overline E-\log\|\Lambda^n\varphi\|$; this is (i). The number $\|\Lambda^n\varphi\|$ is the product of the $n$ singular values of $\varphi\otimes\R$, each at most $\|\varphi\|$, so (ii) follows. For (iii), each $\varphi_i$ is injective by the definition of $E_{i+1}$, so $E_i/E_{i+1}$ is free, and $E_J=0$. Applying \eqref{eq:deg-additive} along $E=E_0\supset\dots\supset E_J=0$ gives $\widehat\deg\,\overline E=\sum_i\widehat\deg\,\overline{E_i/E_{i+1}}$, and (ii) applied to each $\varphi_i$ gives the claim.
+$\varphi(E)$ is a sublattice of $F$ of rank $n$, so $-\log\mathrm{covol}(\varphi(E))\le n\,\widehat\mu_{\max}(\overline F)$ by definition, and the left side is $\widehat\deg\,\overline E-\log\|\Lambda^n\varphi\|$; this is (i). The number $\|\Lambda^n\varphi\|$ is the product of the $n$ singular values of $\varphi\otimes\R$, each at most $\|\varphi\|$, so (ii) follows. For (iii), each $\varphi_i$ is injective by the definition of $E_{i+1}$, so $E_i/E_{i+1}$ is free, and $E_J=0$. Applying \eqref{eq:deg-additive}, with the degree of the zero lattice taken to be $0$, along $E=E_0\supset\dots\supset E_J=0$ gives $\widehat\deg\,\overline E=\sum_i\widehat\deg\,\overline{E_i/E_{i+1}}$, and (ii) applied to each $\varphi_i$ gives the claim.
 \end{proof}
 \meta{thm:slope-Z}{std}{third}{rec}{A}{\lean{slope_inequality_general} (\lean{Formalism/HarderNarasimhan/HarderNarasimhanProofs/SlopeIneq.lean:507}) proves the version over number fields}{\A~Lemma~3.2, Thm.~3.3}
 
 \begin{corollary}[divisibility against size]\label{cor:div-size-lattice}
-Let $T\colon L\to M$ be an injective map of Euclidean lattices of the same rank with $T(L)\subset p^eM$ for a prime $p$. Then
+Let $T\colon L\to M$ be an injective map of Euclidean lattices of the same rank with $T(L)\subset D\,M$ for a positive integer $D$. Then
 \[
-e\log p\le\log\|T\|+\widehat\mu_{\max}(\overline M)-\widehat\mu(\overline L).
+\log D\le\log\|T\|+\widehat\mu_{\max}(\overline M)-\widehat\mu(\overline L).
 \]
+In particular, if $T(L)\subset p^{e_p}M$ for every prime $p$ of a set, then $D=\prod_pp^{e_p}$ is admissible and $\sum_pe_p\log p\le\log\|T\|+\widehat\mu_{\max}(\overline M)-\widehat\mu(\overline L)$.
 \end{corollary}
 \begin{proof}
-Apply Theorem~\ref{thm:slope-Z}(ii) to $p^{-e}T\colon L\to M$, whose norm is $p^{-e}\|T\|$, and divide by the rank.
+$D^{-1}T$ maps $L$ injectively into $M$ and has norm $D^{-1}\|T\|$; apply Theorem~\ref{thm:slope-Z}(ii) to it and divide by the rank. For the second statement, the divisibilities by coprime prime powers combine to divisibility by their product.
 \end{proof}
 \meta{cor:div-size-lattice}{std}{third}{rec}{A}{---}{\Ru~(I.32)}
 For $L=M=\Zz$ and $T$ multiplication by an integer $\Delta$ this is \eqref{eq:div-size}. It is the form in which Rubinstein states the comparison that the whole argument makes \cite[(I.32)]{rubinstein}.
@@ -61,9 +63,9 @@ Over the ring of integers of a number field $K$ the lattices become Hermitian ve
 \begin{theorem}[Bost's slope inequality]\Std\label{thm:bost}
 Let $\overline E,\overline F$ be Hermitian vector bundles over $\mathcal O_K$ and $\varphi\colon E_K\to F_K$ an injective $K$-linear map. Then
 \[
-\widehat\mu_{\max}(\overline E)\le\widehat\mu_{\max}(\overline F)+h(\varphi),\qquad h(\varphi)=\frac1{[K:\Q]}\sum_v\log\|\varphi\|_v,
+\widehat\mu_{\max}(\overline E)\le\widehat\mu_{\max}(\overline F)+h(\varphi),\qquad h(\varphi)=\frac1{[K:\Q]}\sum_vn_v\log\|\varphi\|_v,
 \]
-and the filtered form of Theorem~\ref{thm:slope-Z}(iii) holds with $h(\varphi_i)$ in place of $\log\|\varphi_i\|$ \cite{bost1996}.
+and the filtered form of Theorem~\ref{thm:slope-Z}(iii) holds with $h(\varphi_i)$ in place of $\log\|\varphi_i\|$, for a filtration of $F_K$ by subspaces $F_{i,K}$, the saturated submodules $E_i=E\cap\varphi^{-1}(F_{i,K})$ and $F_i=F\cap F_{i,K}$, quotient metrics, and the conventions of Section~\ref{sec:bg-lattices} \cite{bost1996}.
 \end{theorem}
 \meta{thm:bost}{std}{third}{rec}{A}{\lean{slope_inequality_general} (\lean{Formalism/HarderNarasimhan/HarderNarasimhanProofs/SlopeIneq.lean:507})}{\A~Thm.~3.3 (over $\Zz$, proved); \K~Part~II; \Z~\S4}
 
@@ -77,13 +79,13 @@ I_{n,m}=\int_{[0,1]^n}\prod_{1\le i<j\le n}(x_i-x_j)^{2m}\,dx_1\cdots dx_n .
 \]
 
 \begin{proposition}\label{prop:selberg}
-Let $n\ge2$, $m\ge1$, $N=2m(n-1)+1$. Then $n\,\psi(N)\ge\log(1/I_{n,m})$.
+Let $n\ge2$ and $m\ge1$ be integers, and $N=2m(n-1)+1$. Then $n\,\psi(N)\ge\log(1/I_{n,m})$.
 \end{proposition}
 \begin{proof}
 The integrand is a polynomial with integer coefficients of degree $2m(n-1)$ in each variable. A monomial $\prod_ix_i^{k_i}$ with every $k_i\le2m(n-1)$ has integral $\prod_i(k_i+1)^{-1}$, and each $k_i+1$ divides $d=\mathrm{lcm}(1,\dots,N)$. So $d^nI_{n,m}$ is an integer, positive because the integrand is non-negative and not identically zero; hence $d^nI_{n,m}\ge1$.
 \end{proof}
 \meta{prop:selberg}{std}{third}{rec}{A}{(not in the development)}{\A~Prop.~4.3}
 
-Selberg's closed formula for $I_{n,m}$ shows that the resulting lower bounds for $\psi(N)/N$ approach $\log2$ from below for $m=1,2,4,8$, and a larger power gives a slightly smaller value at the same $N$ \cite[Fig.~5]{adriazola}. The reason is visible in the proof: a power raises the degree in the same proportion as the order of vanishing, so the ratio that decides the constant does not move. Stepanov escapes this proportion through the Frobenius (Step~3 of Theorem~\ref{thm:stepanov}). The test sharpens what a substitute for multiplicity over $\Zz$ must do: it must raise the order of vanishing at a cost smaller than the cost of raising the degree. A chain of theta lifts does this, because each lift gains a credit at every inert prime and costs an archimedean size that is only additive along the chain (Chapter~\ref{ch:accounting}).
+Selberg's closed formula for $I_{n,m}$ shows that the resulting lower bounds for $\psi(N)/N$ approach $\log2$ from below for $m=1,2,4,8$, and, plotted against $N$, the curve for a larger power lies slightly lower \cite[Fig.~5]{adriazola}. The reason is visible in the proof: a power raises the degree in the same proportion as the order of vanishing, so the ratio that decides the constant does not move. Stepanov escapes this proportion through the Frobenius (Step~3 of Theorem~\ref{thm:stepanov}). The test sharpens what a substitute for multiplicity over $\Zz$ must do: it must raise the order of vanishing at a cost smaller than the cost of raising the degree. A chain of theta lifts does this, because each lift gains a credit at every inert prime and costs an archimedean size that is only additive along the chain (Chapter~\ref{ch:accounting}).
 
 \Concepts{euclidean-lattice,covolume-gram-determinant,successive-minima,saturated-sublattice,arakelov-degree,arakelov-slope,harder-narasimhan-filtration,height-of-linear-map,bost-slope-inequality,bost-type-slope-inequality,bost-method-transcendence,slope-modification-finite-places,bost-slope-idea}

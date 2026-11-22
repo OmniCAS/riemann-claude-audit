@@ -1,21 +1,63 @@
 \chapter{Heights of the period maps and the CM period}\label{ch:archimedean}
 
-\emph{The idea.} The period pairing $B_u$ of a word is the composite of the $m$ lifts of its chain followed by a pairing with forms on a second unitary group. Its height is at most the sum of the logarithms of the norms of these maps. So each lift contributes once to the archimedean size, and the chain length plays the role of the multiplicity on this side too. The constant $\log\Omega$ that appears is a mean logarithmic period of the CM elliptic curve, given by the Chowla--Selberg formula. Its term $\frac{L'}{L}(1,\chi_{-d})$ cancels the same term in the identity for the inert primes.
+The period pairing $B_u$ of a word is the composite of the $m$ lifts of its chain followed by a pairing with forms on a second unitary group. Its height is at most the sum of the logarithms of the norms of these maps. So each lift contributes once to the archimedean size, and the length of the chain plays the role of the multiplicity on this side too. This is inequality (A4) of Theorem~\ref{thm:accounting} on its archimedean side; Chapter~\ref{ch:gain} gave its finite side. The constant $\log\Omega$ that appears is a mean logarithmic period of the CM elliptic curve, given by the Chowla--Selberg formula. Its term $\frac{L'}{L}(1,\chi_{-d})$ cancels the same term in the identity for the inert primes (Proposition~\ref{prop:inert}).
+
+\section{The size of a Taylor coefficient}\label{sec:fock}
+
+The kernels are Taylor coefficients at $0$ of theta functions, and a theta function has Gaussian growth. The basic estimate is Cauchy's. If $F$ is entire in one variable with $|F(z)|\le S\,e^{|z|^2/2}$, then, taking the circle of radius $\sqrt n$,
+\[
+|F^{(n)}(0)|\le S\,n!\,\Bigl(\frac en\Bigr)^{n/2} .
+\]
+In the Fock space of entire functions with the Gaussian norm $\|F\|^2=\pi^{-1}\int|F|^2e^{-|z|^2}$, the monomials are orthogonal and $\|z^a\|^2=a!$. So the natural size of an $a$-th Taylor coefficient is $\sqrt{a!}$, whose logarithm is $\frac12(a\log a-a)+O(\log a)=\frac12\mathrm{ph}(a)+O(\log a)$, with $\mathrm{ph}(y)=y\log y-y$. Squared norms give $\mathrm{ph}(a)$. In several variables, with the lattice of periods $\Omega\mathfrak a$, the same estimate holds with $|z|^2$ replaced by the Hermitian form normalised by the area of the period lattice, and the coefficient acquires the factor $\Omega^{-a}$. This is the source of the term $-a\log\Omega$.
 
 \section{The height of the period map}\label{sec:height}
 
-\begin{proposition}\Core\label{prop:height}
-$h(B_u)$ is at most the sum over the $m$ lifts of the logarithms of their norms, plus the height of the final pairing. This produces the term $m\,\mathrm{ph}(a_t)$ in (A4).
+\begin{proposition}[height of the period map]\Core\label{prop:height}
+At each archimedean place the norm of $B_u$ is at most the product of the norms of the $m$ lifts of the chain and of the final pairing. A lift whose kernel has degrees $\nu_i$ contributes $\sum_i(\mathrm{ph}(\nu_i)-\nu_i\log\Omega)$ to the logarithm. Summed over the places and compared with the tops,
+\[
+\mu_{\mathrm{CC}}+h_u-F_0\le\sum_{t\in T}\Bigl(m\bigl(\mathrm{ph}(a_t)-a_t\log\Omega_E\bigr)-a_t\log T_u\Bigr)+C|T|\,a\,L_a+C\,m\,(B_0+N_c)\,x^{2\eps},
+\]
+where $\mu_{\mathrm{CC}}$ is the slope term of the target, $F_0$ the normalisation of the final pairing and $\Omega_E$ the period of Section~\ref{sec:chowla}. This produces the term $m\,\mathrm{ph}(a_t)$ in (A4), and the exponent $2\eps$ is $e_D=2$ of Theorem~\ref{thm:reduction}.
 \end{proposition}
-\ProofToWrite{The norm bounds for one lift (\Ru~\S III.4 gives the analytic part, conditionally on four inputs) and their composition (\A~\S4.6).}
-\meta{prop:height}{core}{third}{rec}{A}{\lean{height_chain_atR} (\lean{Formalism/LocalToGlobal/Divisibility/ConstantGeTwentyEight.lean:123}); \lean{StepThmBG} (\lean{Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/BDataOf.lean:641})}{\A~\S4.6; \J~\S4.5 (StepThmBG: no reference); \Ru~\S III.4}
+\begin{proof}[Sketch]
+The composite of linear maps has norm at most the product of the norms (\lean{height_chain_atR}). For one lift, the Cauchy--Fock estimate of Section~\ref{sec:fock}, applied coefficient by coefficient to the Taylor jets of the theta kernel, bounds the norm by $\exp\sum_i\frac12(\mathrm{ph}(\nu_i)-\nu_i\log\Omega)$ up to lower order; the factor $\frac12$ disappears with squared norms. The kernel degrees along the chain are tied to the weights of the tops, so the sum over the $m$ lifts compares with $\sum_tm\,(\mathrm{ph}(a_t)-a_t\log\Omega)$ \cite[\S4.6]{adriazola}. Rubinstein carries this out in four steps, each conditional on an input from the code: a reference mean square, the eigenvalues of a lift, a row-by-row comparison with a hook product, and the pairing at the end of the chain \cite[\S III.4]{rubinstein}.
+\end{proof}
+\meta{prop:height}{core}{third}{rec}{A, Ru}{\lean{height_chain_atR} (\lean{Formalism/LocalToGlobal/Divisibility/ConstantGeTwentyEight.lean:123}); \lean{blockBound_of_fockJet}, \lean{gaussianCoeffIntegral}, \lean{fock_subst_le}, \lean{chain_coupled_bound}; \lean{MeanBoundSecondForm.lean:118--121} (the inequality DIV)}{\A~\S4.6; \Ru~\S III.4 (partly proved), (III.75)}
+
+\emph{Code and status.} The displayed inequality is the code's inequality DIV in the bundle of ten inequalities (\lean{MeanBoundSecondForm.lean:118--121}, Chapter~\ref{ch:accounting}); we read its statement, with the error terms $C\,n_T\,a\,L_a+C\,m\,(B_0+N_c)\,x^{e_{\mathrm{Div}}\eps}$, and Rubinstein's (III.75) has the same shape with $x^{2\eps}$ \cite[(III.75)]{rubinstein}. Adriazola reconstructs the proof. Rubinstein proves the analytic steps and leaves the four inputs conditional (his chapter is marked as partly written). We have not read the proofs of \lean{height_chain_atR} and of the Fock-space lemmas.
+
+\begin{remark}[the cost of a lift and the exponent]\label{rem:separate-cost}
+The additivity is what makes the exponent $\frac12$. Adriazola does the following arithmetic, which he did not find in the code \cite[\S4.6]{adriazola}. If each lift cost $x^\delta$ in size instead of $x^{c\eps}$, the balance of Chapter~\ref{ch:accounting} would give the exponent $\frac{1+\delta}2$, so $\delta=\frac13$ would give $\frac23$. He relates this to the remark in the announcement that a first accounting stalled at $\frac23$. Jaswal did not find the announcement's $\frac23$ in the code \cite{jaswal}.
+\end{remark}
 
 \section{The CM period}\label{sec:chowla}
 
-\begin{proposition}\Core\label{prop:chowla}
-$\log\Omega$ equals a mean logarithmic period of the CM elliptic curve, given by the Chowla--Selberg formula \cite{chowla-selberg} (Kronecker's limit formula averaged over the class group); it contains $\frac{L'}{L}(1,\chi_{-d})$ with the coefficient that cancels the term of Proposition~\ref{prop:inert}.
-\end{proposition}
-\ProofToWrite{(\A~\S4.6; \J~Table~3, step~9.)}
-\meta{prop:chowla}{core}{third}{rec}{A}{\lean{MeanPeriod} (\lean{Development/AbelianVarietyTheory/BlockTheory/GlobalSignature/MeanPeriodLogarithms.lean:15}); \lean{SiegelMassRatioCM} (\lean{Formalism/SharpRestriction/GlobalSchurBounds/StandardLattice.lean:281})}{\A~\S4.6; \J~Table~3, step~9; \Z~\S4.5}
+Let $d\equiv7\pmod{16}$ be prime, $\chi_{-d}$ the character of $K_0=\Q(\sqrt{-d})$, and $E$ the host field, a Galois CM field of degree $4\,\mathrm{ord}(\psi)$ containing $K_0$, with root discriminant $\mathrm{rd}_E=|\mathrm{disc}\,E|^{1/[E:\Q]}$.
 
-\Expansion{chowla-selberg-formula,cost-of-lifts-idea,image-height,height-of-linear-map,cm-abelian-varieties,singular-moduli}{\emph{complex multiplication}: periods of CM elliptic curves, Kronecker's limit formula, the Chowla--Selberg formula (\cid{pg-cm}); \emph{Arakelov geometry}: heights of linear maps and their composition (\cid{pgeo-arakelov}); \emph{automorphic forms}: norms of theta lifts and the Petersson inner product (\cid{pau-modular}, \cid{pau-theta}).}
+\begin{proposition}[the CM period]\Core\label{prop:chowla}
+The constant of the accounting is
+\[
+\log\Omega_E=\gamma+\log\frac{2\pi}{\mathrm{rd}_E}-\Re\frac{L'}{L}(1,\chi_{-d}) .
+\]
+It is the mean, over the embeddings of a field $M$ containing $E$, of the logarithms of the periods of the CM curve with respect to the differential normalised by the relative different. In terms of the class group of $K_0$,
+\[
+\log\Omega_E=\frac1h\sum_{[\mathfrak a]}\log\bigl(4\pi\,\Im\tau_{\mathfrak a}\,|\eta(\tau_{\mathfrak a})|^4\bigr)-\log\frac{\mathrm{rd}_E}{\sqrt d},
+\]
+where the class mean is $\gamma+\log(2\pi/\sqrt d)-\frac{L'}{L}(1,\chi_{-d})$ by Kronecker's limit formula.
+\end{proposition}
+\begin{proof}[Sketch]
+Kronecker's first limit formula gives the constant term at $s=1$ of the Epstein zeta function of each ideal class in terms of $\log(\Im\tau\,|\eta(\tau)|^4)$. Summing over the classes gives the constant term of $\zeta_{K_0}(s)=\zeta(s)L(s,\chi_{-d})$ at $s=1$, which is $\gamma$ plus $\frac{L'}{L}(1,\chi_{-d})$ up to the normalising terms. This is the Chowla--Selberg formula in Kronecker's form \cite{chowla-selberg}. Passing from the curve over $K_0$ to the host field changes the normalisation of the differential by the relative different $\mathfrak D_{E/K_0}$. Since $\frac1{[E:\Q]}\log N_{E/\Q}(\mathfrak D_{E/K_0})=\log(\mathrm{rd}_E/\sqrt d)$, this replaces $\sqrt d$ by $\mathrm{rd}_E$.
+\end{proof}
+\meta{prop:chowla}{core}{third}{rec}{A, J, Ru}{\lean{logOmVal}, \lean{logOmVal_eq} (\lean{Development/AbelianVarietyTheory/BlockTheory/GlobalSignature/MeanPeriodLogarithms.lean:19--25}); \lean{MeanPeriod}, \lean{meanLogPeriod_chowlaSelberg} (\lean{Development/AbelianVarietyTheory/Proofs/DivisorProofs/MeanLogPeriodChowlaSelbergStatement.lean:6}); \lean{classMean_log_norm_disc_chowlaSelberg} (\lean{Development/AbelianVarietyTheory/Proofs/DivisorProofs/ClassMeanLogNormDiscChowlaSelbergStatement.lean:9}); \lean{SiegelMassRatioCM} (\lean{Formalism/SharpRestriction/GlobalSchurBounds/StandardLattice.lean:281})}{\A~\S4.6; \J~Table~3, step~9; \Ru~\S I.7, (6.3); \Z~\S4.5}
+
+\emph{Code and status.} The code defines $\log\Omega$ as $\gamma+\log(\pi/v)-\Re\frac{L'}{L}(1,\chi)$ with $v=\mathrm{rd}_E/2$ (\lean{logOmVal}), and proves the form displayed above (\lean{logOmVal_eq}). The character is the Legendre symbol modulo the prime $d$, which the code identifies with the Kronecker character of $K_0$. The mean-period statement \lean{MeanPeriod} asks, for every curve ideal $\mathfrak c$ prime to $2d$ and every admissible field $M$, that the mean of $\log(\pi\|\rho(s)\|^2/\mathrm{area})$ over the embeddings $\rho$, corrected by an index, equals \lean{logOmVal}; it is a theorem of the code (\lean{meanLogPeriod_chowlaSelberg}). We read these statements. Jaswal reads the class-mean identity in the form
+\[
+\frac1h\sum_{\mathfrak c}\log\bigl(N(\mathfrak a\mathfrak c)^6|\Delta(L_{\mathfrak c})|\bigr)=12\log2\pi-6\log d+6\gamma-6\frac{L'}{L}(1,\chi_{-d})
+\]
+(\lean{classMean_log_norm_disc_chowlaSelberg}) and lists it among the classical inputs with the label ``Special''; the Chowla--Selberg evaluation by values of the Gamma function is not proved \cite{jaswal}. This is six times the class-mean identity above: with $\Delta=(2\pi)^{12}\eta^{24}$ and $\Im\tau=\sqrt d/2a$ for the reduced form $(a,b,c)$, the terms convert one into the other. We checked the class-mean identity numerically for $d=7,11,19,23,31,43,47,67$ (Chapter~\ref{ch:accounting}; computed, not a proof). For $\Q(i)$ Rubinstein gives $\Omega=\Gamma(1/4)^4/(4\pi^2)$ \cite[\S I.7]{rubinstein}.
+
+\begin{remark}[$\Omega$ against $\Omega_E$]
+Rubinstein stresses that the constant that must appear is $\Omega_E$, not the period $\Omega$ of $K_0$: an uncancelled constant per derivative would leave an error of order at least $x$ after division by $b$ \cite[\S III.7]{rubinstein}. In the accounting $v$ enters (A4) as $-m\,a_t\log(\pi/v)$ and the count (A6) as $+\log(v/\pi)$, so it cancels in the conclusion of Theorem~\ref{thm:accounting}; its value matters for the truth of (A4) and (A6) separately. The factor $(v/\pi)$ per place comes from the Siegel mass ratio of CM lattices (\lean{SiegelMassRatioCM}, \lean{massRatioRightSide}); this is our reading of the code.
+\end{remark}
+
+\Concepts{chowla-selberg-formula,cost-of-lifts-idea,image-height,height-of-linear-map,cm-abelian-varieties,singular-moduli}

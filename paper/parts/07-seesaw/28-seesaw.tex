@@ -1,32 +1,90 @@
 \chapter{Seesaw identities along the chain}\label{ch:seesaw}
 
-\emph{The idea.} The lattice $N_u$ and its pairing $B_u$ are defined through the periods of the \emph{last} lift of the chain, while the divisibility is proved at the \emph{first}. What connects the two ends is a family of seesaw identities. By Kudla's seesaw principle, the Bessel period of the iterated lift is an iterated integral of the periods of the columns, so linear relations between periods pass from the top of the chain to the bottom. It is independent of the Hecke characters used to twist. On the way one needs that theta integrals from two different spaces on a non-quasi-split unitary group are proportional, with a constant that changes in a controlled way when a hyperbolic plane is added (a Rallis-type tower relation).
+The lattice $N_u$ and its pairing $B_u$ are defined through the periods at the \emph{last} lift of the chain, while the divisibility is proved at the \emph{first}. What connects the two ends is a family of seesaw identities. By Kudla's seesaw principle, the Bessel period of the iterated lift is an iterated integral of the periods of the columns, so linear relations between periods pass from the top of the chain to the bottom; the period is independent of the Hecke characters used to twist \cite[\S I.7]{rubinstein}. This chapter also answers, as far as we have traced it, the question left open in Chapter~\ref{ch:chain}: how the theta-derivative kernels of the divisibility side are tied to the Weil representation and the period pairing on the side of the records.
 
-\section{Bessel periods}\label{sec:bessel}
+\section{Bessel periods and branching}\label{sec:bessel}
+
+For a unitary group $\U(V)$ and a subspace $V'\subset V$ of codimension one, the restriction of a representation of $\U(V)$ to $\U(V')$ is governed by the following branching law.
 
 \begin{proposition}[branching]\Std\label{prop:branching}
 For $\U(n)\subset\U(n+1)$ the space of intertwiners between irreducible representations is one-dimensional if the highest weights interlace and zero otherwise.
 \end{proposition}
 \meta{prop:branching}{std}{third}{nt}{}{\lean{comult_unitary} (\lean{Development/AbelianVarietyTheory/Proofs/FoundationProofs/BranchesAlongOfIrreducible.lean:123})}{\J~Table~3, step~7; \K~\S5.5}
 
+A \emph{Bessel period} of a form $\varphi$ on $\U(V)$ along a subgroup $H$, against a form $F$ on $H$, is the integral of $\varphi\cdot\overline F$ over $[H]$. For definite groups it is a finite sum over classes, as in Section~\ref{sec:bg-hermitian}, so all period integrals in the tower are finite sums and there are no analytic period integrals \cite[\S4.7]{adriazola}. By Proposition~\ref{prop:branching} such a period is unique up to a scalar on each pair of irreducible representations. This multiplicity one is what makes ``equal up to a non-zero scalar'' the natural form of the identities below.
+
+\section{The Weil representation in the code}\label{sec:weil-code}
+
+The records side uses a Weil representation stated axiomatically. A \emph{Weil datum} \lean{IsWeilDatumO} for Hermitian spaces $S,T$ and characters $\chi_S,\chi_T$ is a representation $\omega$ of $\U(S)(\mathbb A)\times\U(T)(\mathbb A)$ on functions on $\mathrm{Mat}_{T\times S}(\mathbb A_E)$ that preserves theta functions, intertwines the Heisenberg action, satisfies $\omega(\gamma,\gamma')f(0)=f(0)$ on rational points, is unitary, and has a prescribed factor at the split places. The theta kernel is $\theta(g,h)f=\omega(g,h)f(0)$ (\lean{thetaKO}), and theta integrals are $\int_{\mathcal F}\theta(g,h)\Phi\,d\nu(g)$ (\lean{thetaInt}). The existence of a Weil datum for every Hermitian pair is a theorem of the code (\lean{weilDatumExists}); we have not traced its proof below \lean{exists_isWeilDatumO}. The dual pairs of the chain carry Weil data: $(Y_k,Y_{k+1})$ and $(Y_{m-1},X')$ for the chain, and $(V_{i+1},W_{i+1})$ for the seesaw, with $Y_j$ of rank $r+jt$, $W_j$ of rank $r$ and signature $(k+j-1,m-j)$, $V_j$ positive definite of rank $r+t$, and $X'$ definite of rank $r+mt$ (\lean{chain_}$\omega$\lean{Y}, \lean{chain_}$\omega$\lean{X}, \lean{thP_}$\omega$\lean{P}).
+
 \section{Proportionality of theta integrals}\label{sec:thetaagree}
 
 \begin{theorem}[proportionality of theta integrals]\Core\New\label{thm:thetaagree}
-On a unitary group that is not quasi-split, the theta integrals attached to two spaces are proportional, and the constant changes under the removal of a hyperbolic plane by a factor involving a partial $L$-value of the twisting character. The exact form is \pend.
+Let $E/F$ be a CM extension, Galois over $\Q$ and unramified over $F$ at the finite places, $V,V'$ Hermitian spaces of ranks $a>a'$ that are nearly definite (in Jaswal's term), $W$ skew-Hermitian of rank $a+a'$, and $\alpha,\beta$ Hecke characters with large difference of weights. For matched local data there is $c\ne0$ with
+\[
+\int_{\mathcal F}\theta_{\omega_A}(g,h)\Phi\,d\nu(g)=c\int_{\mathcal F_1}\theta_{\omega_B}(g,h)\Phi_0\,d\nu_1(g).
+\]
 \end{theorem}
-\ProofToWrite{The comparison through the Siegel--Weil formula (\J~\S4.3). \A\ does not use this name; whether it is the same object as the theta-integral identity \lean{MIstar2} of Theorem~\ref{thm:seesaw} is to be settled from the code.}
-\meta{thm:thetaagree}{core}{third}{rec}{J}{\lean{ThetaIntegralsAgree}, \lean{LocalMatching} (\lean{Development/AbelianVarietyTheory/Statements/HeckeThetaIntegrals/ThetaIntegralsAgree.lean})}{\J~\S4.3, Table~1 (no reference)}
+\ProofToWrite{In the code the statement is \lean{ThetaIntegralsAgree}, derived in \lean{AgreeOfLeaves.lean} and \lean{TheoremKOfMod.lean} from further inputs, which we have not traced. Jaswal reads it as the comparison of two theta integrals through the Siegel--Weil formula, with the constant changing by a partial $L$-value of the twisting character when a hyperbolic plane is removed, and knows of no reference \cite[\S4.3]{jaswal}. Adriazola does not use the name.}
+\meta{thm:thetaagree}{core}{third}{rec}{J}{\lean{ThetaIntegralsAgree}, \lean{LocalMatching} (\lean{Development/AbelianVarietyTheory/Statements/HeckeThetaIntegrals/ThetaIntegralsAgree.lean:36--44}); \lean{Development/WeilBound/ThetaLifts/AgreeOfLeaves.lean:7}}{\J~\S4.3, Table~1 (no reference)}
 
 \section{The seesaw along the chain}\label{sec:seesaw-chain}
 
 \begin{theorem}[seesaw along the chain]\Core\New\label{thm:seesaw}
-The Bessel period of the $m$-fold iterated lift equals an iterated integral of column periods, up to the constant $c_V(j)=\kappa\,\mathrm{sc}_j\,\mathrm{sc}_{j+1}\,c_Qc_Gc_T$ at each step, which is given by six exact identities. In particular the stored pairings $B_u$ agree with the Bessel functionals of the base data up to isometries and non-zero scalars (the Bessel identity).
+The iterated theta period of the columns of a chain equals the Bessel period, at the top of the chain, of the descended form. At each double step $j\to j+2$ the finite-place integral of the product of two Weil-translated vacua against a column reading equals the Bessel period of step $j+2$ times
+\[
+c_V(j)=\kappa(j,\sigma)\,\mathrm{sc}_j\,\mathrm{sc}_{j+1}\,c_Q(j)\,c_G(j)\,c_T(j),
+\]
+where $c_Q$ is a product of index ratios over the twist places. The coefficient of the whole identity is $c(t)=c_{\mathrm{top}}(t)^s/c_{\mathrm{bot}}(t)$; the factors $\kappa$ and $c_G$ cancel in $c(t)/c(t_0)$, and the remaining differences are roots of unity.
 \end{theorem}
-\ProofToWrite{The six identities (base points, Heisenberg translations, the level scalars that cancel, the twist-place laws reduced to one split place in the linear model of the Weil representation, root exchange), and the finite-place harmonic analysis of the package PC-4 (\A~\S4.7).}
-\meta{thm:seesaw}{core}{third}{rec}{A, above PC-4}{\lean{unfoldings_of_chain} (\lean{Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/UnfoldingsOfChain.lean:23}); \lean{iter_colPer} (\lean{Development/AbelianVarietyTheory/Proofs/TwistedOperators/QEqColPer.lean:73}); \lean{MainX}; \lean{MIstar2} (\lean{Formalism/LocalToGlobal/IndefiniteReal/IsometricPeriodsOfUnitHypotheses.lean:27}); \lean{BesselId} (\lean{Formalism/SharpRestriction/GlobalTheoremInputs.lean:65})}{\A~\S4.7, PC-4; \J~\S4.3, Table~1 (no reference); \Ru~\S I.6; \Z~\S4}
+\begin{proof}[Sketch]
+The identity is reduced to six exact identities: base points, Heisenberg translations, the level scalars that cancel, and the laws at the twist places, which are reduced to a local double-step identity at one split place. There the Weil representation has the linear model $\omega(g,h)\Phi(x)=\mu(\det g,\det h)\Phi(h^{-1}xg)$, and the identity follows by root exchange in the manner of Ginzburg, Rallis and Soudry. The inputs are Howe duality for $(\GL_a,\GL_b)$, multiplicity-one branching from $\U(n+1)$ to $\U(n)$, Schur's lemma and the irreducibility of Weyl modules \cite[\S4.7]{adriazola}.
+\end{proof}
+\ProofToWrite{The finite-place harmonic analysis of the package PC-4 (\lean{GlobalTheory.TriStep.tri}), which is unread (\A~\S4.7).}
+\meta{thm:seesaw}{core}{third}{rec}{A, above PC-4}{\lean{unfoldings_of_chain} (\lean{Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/UnfoldingsOfChain.lean:23--28}); \lean{iter_colPer} (\lean{Development/AbelianVarietyTheory/Proofs/TwistedOperators/QEqColPer.lean:73--81}); \lean{MainX}; \lean{MIstar2} (\lean{Formalism/LocalToGlobal/IndefiniteReal/IsometricPeriodsOfUnitHypotheses.lean:27}); \lean{BesselId} (\lean{Formalism/SharpRestriction/GlobalTheoremInputs.lean:65})}{\A~\S4.7, PC-4; \J~\S4.3, Table~1 (no reference); \Ru~\S I.7; \Z~\S4}
 
-\Expansion{seesaw-bessel-idea,bessel-identity,theta-integral-agreement,package-pc4-finite-place-seesaw,seesaw-statement-question,iterated-lifts-multiplicity-idea}{\emph{theta correspondence}: the Weil representation, Schrödinger and Fock models, reductive dual pairs, seesaw dual pairs, theta towers and the stable range, the Siegel--Weil formula, the doubling method and the Rallis inner product formula (\cid{pau-theta}); \emph{automorphic forms}: Gan--Gross--Prasad and Bessel periods, Siegel Eisenstein series (\cid{pau-global}); \emph{finite groups}: Weyl's branching law (\cid{pau-finite-groups}).}
+\emph{Code and status.} We read two statements. \lean{unfoldings_of_chain} is a conjunction of eight laws (\lean{UnfBF}, \lean{EvalBF}, \lean{UnfFB}, \lean{DoubleStep}, \lean{LastLaw}, \lean{IT}, \lean{ContrLaw}, \lean{SeeLast}), all stated with \lean{IsWeilDatumO} and \lean{IsThetaFunO}; we have not read its proof. \lean{iter_colPer} states that the iterated theta period \lean{colPer} equals the Bessel period at the top of the descended form, through \lean{iter_chain} and \lean{Q_eq_colPer}. Adriazola reconstructs the identities above PC-4; Jaswal names the declarations and knows of no reference; Rubinstein describes the identity and cites Kudla's seesaw without a proof. Whether \lean{unfoldings_of_chain} and \lean{iter_colPer} lie on the route of the final theorems we have not determined (Appendix~\ref{app:comparison}).
 
-\begin{remark}
-\J\ names the declarations of the seesaw identities, and \A\ and \Ru\ describe the identity. The declarations \lean{unfoldings_of_chain} and \lean{iter_colPer} are present in the code. Whether they lie in the dependency cone of the final theorems is still to be confirmed (Appendix~\ref{app:comparison}).
+\section{The Bessel identity and how the two sides are tied}\label{sec:bessel-id}
+
+The divisibility side (Part~\ref{part:finite}) and the records side meet in three statements. We give each, then what the code does with it. Paths are relative to the source root of the development; we read the declarations and did not run anything.
+
+\begin{proposition}[the Bessel identity]\Core\label{prop:besselid}
+There is an isometry $V$ such that for every word $u$ there are $a_u\ne0$ and an isometry $U_u$ with
+\[
+B_u(\varphi,F)=a_u\,\bigl\langle s(V F),\,P_u(U_u\varphi)\bigr\rangle\qquad\text{for all }\varphi,F,
+\]
+where $s$ is a conjugate-linear isometry and $P_u$ the Poincaré series of Chapter~\ref{ch:frame}; and the pairings $B_u$ are rational.
+\end{proposition}
+\begin{proof}[Sketch: how the code proves it]
+The statement is \lean{BesselId}, a conjunct of \lean{LinkDIV_at}; its second part is the admissibility condition \lean{adm13}. On the route of the final theorem (\lean{ThirdPlaceSeries}), \lean{linkDIV_at_words} fills it from \lean{adm13}, which comes through \lean{selection_closed_of_wu_decay_alt} and \lean{adm13_of_kernel_join} from \lean{besselId_of_joins} (\lean{KerJoinS.lean:133--145}). That lemma rewrites $B_u$ as a column pairing (\lean{BuDefQ}), then uses a statement \lean{KerJoinS},
+\[
+\mathrm{perCol}_u(\varphi,F)=a\,\bigl\langle\overline{j(V(\iota F))},\,P_u\bigr\rangle,
+\]
+which \lean{kernelJoin_of_multiplicity} (\lean{FlagStabilizerTensors/AdmissibleOfTransported.lean:27--130}) derives, by a genuine linear-algebra argument, from \lean{MIstar2} and five fields of a realisation record (\lean{chainTie}, \lean{v0Surjective}, \lean{rowTie}, \lean{colNorm}, \lean{pairTie}).
+\end{proof}
+\meta{prop:besselid}{core}{third}{rec}{A, Ru}{\lean{BesselId} (\lean{Formalism/SharpRestriction/GlobalTheoremInputs.lean:65--67}); \lean{besselId_of_joins}, \lean{KerJoinS} (\lean{Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/KerJoinS.lean:70--145}); \lean{kernelJoin_of_multiplicity}; \lean{linkDIV_at_words} (\lean{Formalism/LocalToGlobal/Divisibility/RecBridge.lean:327--332})}{\A~\S4.7; \Ru~\S III.8 (quoted as (P))}
+
+\begin{proposition}[the theta-integral identity]\Core\label{prop:mistar2}
+There are data $d$ with unitaries and non-zero constants such that for every word $u$ and top $t$
+\[
+\zeta_C(u,t)\,v_0\bigl(P_t(u)(\varphi,F)\bigr)=a_u\,\bigl\langle s\bigl(V(\Theta_t(j_R(e_V F)))\bigr),\,P_u(U\varphi)\bigr\rangle ,
+\]
+where $P_t(u)$ is the period on the divisibility side and $\Theta_t$ the theta lift of the records side.
+\end{proposition}
+\begin{proof}[Sketch: how the code proves it]\raggedright
+The statement is \lean{MIstar2}: $\exists d$, \lean{MIUnit2}$\,d\wedge$\lean{MIid}$\,d\wedge$\lean{AuNZ}$\,d$, with the displayed equation as \lean{MIid}. It is not vacuous. It reaches the final theorem through a chain of theorems that only forward it. The chain starts in the file \lean{SiegelEisensteinSecondTermHypotheses.lean} and passes through the theorems \lean{open_orbit_of_unramified_exponents_alt} and \lean{main_theorem_published_inputs_third_alt_alt}. It ends at the theorem \lean{miStar2_at_realisation_alt}, in the file \lean{MiStar2AtRealisation.lean}, lines 84--196. That proof is substantive: it builds $V_0$, unitaries and coefficients, and derives the equation. Its inputs are a bottom hypothesis record, whose field bundles a realisation record and the statement \lean{DcPtG}, and a joint condition. The step that turns the period $P_t$ into the column pairing uses \lean{DcPtG}: $\mathrm{emb}(P_t(u)(x,f))=\mathrm{perCol}_u(\dots)$.
+\end{proof}
+\meta{prop:mistar2}{core}{third}{rec}{A}{\lean{MIstar2}, \lean{MIid} (\lean{Formalism/LocalToGlobal/IndefiniteReal/IsometricPeriodsOfUnitHypotheses.lean:27--28}, \lean{IsometricPeriodsOfHypotheses.lean:99--103}); \lean{miStar2_at_realisation_alt}; \lean{DcPtG} (\lean{Development/AbelianVarietyTheory/Definitions/LatticeFrames/CxTiesOf.lean:23--27})}{\A~\S4.7}
+
+\emph{Where the period tie is proved.} \lean{DcPtG} is discharged by \lean{rowConditions_at_companion_from_readings}, which reads it off the field \lean{pt} of a record \lean{ReadC} (\lean{StableIffCarrierEq.lean:228--231}). That field states exactly the equation $\mathrm{emb}(P_t)=\mathrm{perCol}$. We followed the record one step further. On the route of the final theorem (used in \lean{ThirdPlaceSeries/ExistsRowsKCColPins.lean}), the record is built by \lean{exists_readC} (\lean{ExistsRowsOfHeqData.lean:278--297}), which proves the field \lean{pt} with the lemma \lean{face_pt} (\lean{ChKerCCongr.lean:156}) from the column record that the construction builds out of the jets of the theta kernels and a tied-kernel record \lean{KerEntTied}. So the tie between the period on the divisibility side and the column pairing of the records side is proved on this route, from the construction, not assumed. We read the statement of \lean{face_pt} and the construction of \lean{exists_readC}; we did not read the proof of \lean{face_pt}.
+
+\emph{The tie of the chain map to the kernel.} The tied-kernel record contains the condition \lean{UnfAll}, that the abstract unfolding map of the chain is the theta-derivative operator of the kernel. On the final route it holds by construction: the chain's map is \emph{defined} as the jet operator of the same explicit theta function that the lift object carries (\lean{objOf}, \lean{objOf_unf} in \lean{Proofs/IwasawaDecomposition/MtOfFactors.lean:42--86}; \lean{LatAtLattice.lean:72}), and \lean{UnfAll} is a definitional unfolding plus a left-inverse lemma. The record is produced by \lean{exists_kerTie} through \lean{all_pins}, \lean{kernel_inputs} and \lean{lift_objects}. The two other forms of the condition, \lean{TiedKj} and \lean{kjTie}, are defined and used nowhere.
+
+\emph{What is not shown.} No theorem on these routes states that the chain map, or the period pairing, equals a theta kernel \lean{thetaKO} of a Weil datum \lean{IsWeilDatumO}. The Weil data appear in the family conditions (\lean{ThirdPlaceSeries/StepXWeilVec.lean}, \lean{LastStepIntegrableOn.lean}) that feed the joint condition of \lean{MIstar2}, and in the seesaw laws of \lean{unfoldings_of_chain}. Whether that layer identifies $\Theta_t$ and $s$ with theta integrals of the Weil representation we have not traced. So the route ties the two sides through \lean{MIstar2}, which is proved, with inputs that are proved from the construction as far as we followed them; the identification of the kernels with the Weil representation, which the announcement and three of the reconstructions describe, is not a statement of the code.
+
+\begin{remark}[the order of the identities]
+The identities are established in the order $\mathrm{LinkS}\to\mathrm{PuNZ}\to\mathrm{MIstar2}\to\mathrm{BesselId}\to\mathrm{LinkDIV},\ \mathrm{FrameF}$ (Section~\ref{sec:pairing-order}). Adriazola asks whether \lean{ThetaIntegralsAgree} is the same object as \lean{MIstar2}; in the code they are different declarations with different statements, and we did not meet the first on the route traced above.
 \end{remark}
+
+\Concepts{seesaw-bessel-idea,bessel-identity,theta-integral-agreement,package-pc4-finite-place-seesaw,seesaw-statement-question,iterated-lifts-multiplicity-idea}

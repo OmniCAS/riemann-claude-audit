@@ -1,6 +1,18 @@
 \chapter{Near-orthogonality and the frame theorem}\label{ch:frame}
 
-\emph{The idea.} Bost's slope inequality for one map bounds the target slope from below by the source slope minus the height. Here there are many sources $N_u$, one for each word $u$, all mapping into the same target $R^\vee$. An \emph{averaged} slope inequality, the frame theorem, says that the slope of the target cannot be much below the \emph{average} slope of the sources, provided the maps are jointly almost isometric at one complex place. The near-isometry is a Hilbert--Schmidt statement about the Gram operators of Poincaré series on the unitary group. It is proved from the decay of Bessel transforms and a pre-trace formula that counts discrete series.
+Bost's slope inequality for one map bounds the target slope from below by the source slope minus the height (Chapter~\ref{ch:slopes}). Here there are many sources $N_u$, one for each word $u$, all mapping into the same target $R^\vee$. An averaged slope inequality, the frame theorem, says that the slope of the target cannot be much below the average slope of the sources, provided the maps are jointly almost isometric at one complex place. This is inequality (A3) of Theorem~\ref{thm:accounting}. The near-isometry is a Hilbert--Schmidt statement about the Gram operators of Poincaré series on a unitary group, the link condition \lean{LinkS}. Rubinstein points out what it does not say: the images are not nearly orthogonal, since their dimensions add up to more than the dimension of the target; what is bounded is every block $B_u^*B_{u'}$ \cite[\S III.8]{rubinstein}.
+
+\section{A rank lemma}\label{sec:rank-lemma}
+
+\begin{lemma}\label{lem:rank-trace}
+Let $Q$ be a positive semidefinite operator on a finite-dimensional Hilbert space. Then $\mathrm{rank}\,Q\ge(\mathrm{tr}\,Q)^2/\mathrm{tr}(Q^2)$.
+\end{lemma}
+\begin{proof}
+Let $\lambda_1,\dots,\lambda_r>0$ be the non-zero eigenvalues of $Q$, so $r=\mathrm{rank}\,Q$. By the Cauchy--Schwarz inequality $(\sum_i\lambda_i)^2\le r\sum_i\lambda_i^2$.
+\end{proof}
+\meta{lem:rank-trace}{std}{third}{rec}{Ru}{---}{\Ru~(II.47)}
+
+So if $Q=\sum_u\gamma_uB_uB_u^*$ has $\mathrm{tr}(Q^2)\le(1+\eta)(\mathrm{tr}\,Q)^2/D$ on a space of dimension $D$, its image has codimension at most $\eta D/(1+\eta)\le\eta D$. Rubinstein's version adds the data that the proof needs \cite[(II.47)--(II.49)]{rubinstein}: if $K_u=\gamma_uB_u^*B_u$ satisfies $\sum_u\|K_u-1\|_{\mathrm{HS}}^2\le eS$ with $S=\sum_u\dim N_u$, and subspaces $U_u$ of codimension at most $\alpha S$ in total are given, then $\mathrm{codim}\sum_uB_uU_u\le(2\eta+4\alpha+4\sqrt e)D$. The code uses a variant, \lean{FrameLA1}, with $\eta$ in place of $2\eta$; Rubinstein's proof gives $\eta+4\alpha+4\sqrt e$.
 
 \section{The frame theorem}\label{sec:frame}
 
@@ -9,27 +21,48 @@ Let lattices $N_u$ of ranks $d_u$, indexed by a finite set $W$, map into a latti
 \[
 s-\log|W|-\frac1{1-\delta}\Bigl(4u_*\log\Bigl(1+\frac H{u_*}\Bigr)+(\eta+4\sqrt e)\,H\Bigr)\le\mu(R^\vee).
 \]
-In the construction $(\eta+4\sqrt e)\,x^{C_H}\le6$, and $\delta\le\exp(-x^{\eps}/(7J))$.
+In the construction $(\eta+4\sqrt e)\,x^{C_H}\le6$, and $\delta\le\exp(-x^{\eps_z/7})$ by \lean{LinkIRR}.
 \end{theorem}
 \begin{proof}[Sketch]
 \begin{enumerate}[nosep,label=(\arabic*)]
-\item By Markov's inequality, at most a proportion $u/(u+\tau)$ of the Harder--Narasimhan slopes of the sources lie below $s-\tau$, with $u_*$ in the role of the excess of the largest slope.
-\item The images of the Harder--Narasimhan pieces above $s-\tau$ lie in the Harder--Narasimhan step of $cc$ at $s-\tau$, by Bost's inequality.
-\item A linear-algebra lemma at one place bounds the codimension of the sum of the images by $(\eta+4\varepsilon+4\sqrt e)\dim$.
-\item Integrating over $\tau$ (layer cake) gives the bound, using $\int_0^Hu\,d\tau/(u+\tau)=u\log(1+H/u)$.
+\item Fix $\tau\ge0$. By Markov's inequality applied to the Harder--Narasimhan slopes of the sources, weighted by rank, at most a proportion $u_*/(u_*+\tau)$ of the total rank has slope below $s-\tau$.
+\item By Bost's inequality, the images of the Harder--Narasimhan pieces of slope above $s-\tau$ lie in the step of the Harder--Narasimhan filtration of $R^\vee$ of slope at least $s-\tau$.
+\item By the rank lemma at one complex place, with $U_u$ the sum of the pieces above $s-\tau$, the codimension of the sum of their images is at most $(\eta+4\alpha+4\sqrt e)\dim R^\vee$, where $\alpha$ is the proportion from (1). So the part of $R^\vee$ of slope below $s-\tau$ has rank at most this.
+\item Integrate over $\tau\in[0,H]$ (layer cake). With $\int_0^Hu_*\,d\tau/(u_*+\tau)=u_*\log(1+H/u_*)$ this gives the bound. The term $-\log|W|$ and the factor $(1-\delta)^{-1}$, with $\delta$ the defect of \lean{LinkIRR}, are read from the statement in the code; we have not traced their role in its proof.
 \end{enumerate}
 \end{proof}
-\ProofToWrite{The full proof, with the linear-algebra lemma at one place and the layer-cake integration (\A~\S4.6, \S10). The statement above is the one of the code (\lean{Frame_at}); the term $-\log|W|$ and the factor $(1-\delta)^{-1}$ are read there.}
-\meta{thm:frame}{core}{third}{rec}{A}{\lean{FrameF}, \lean{Frame_at} (\lean{Formalism/SharpRestriction/GlobalSchurBounds/QuadraticLogDerivCongr.lean:188, 258}); \lean{LinkIRR}}{\A~\S4.6, \S10; \K~Part~II; \Z~\S4}
+\meta{thm:frame}{core}{third}{rec}{A, Ru}{\lean{SlopeIneq} (\lean{Formalism/RankGapBounds/MeanBoundSecondForm.lean:151}); \lean{slope_inequality_general} (\lean{Formalism/HarderNarasimhan/HarderNarasimhanProofs/SlopeIneq.lean:507}); \lean{FrameF} (\lean{Development/AbelianVarietyTheory/BlockTheory/ExistenceTori/SymmetricAdjointUnits.lean:89}); \lean{Frame_at} (\lean{Formalism/SharpRestriction/GlobalSchurBounds/QuadraticLogDerivCongr.lean:188, 258}); \lean{FrameLA1}; \lean{LinkIRR}}{\A~\S4.6, \S10; \J~\S4; \Ru~\S II.6, \S III.8; \K~Part~II; \Z~\S4}
+
+\emph{Code and status.} The statement is the code's \lean{SlopeIneq}, as Jaswal reads it \cite{jaswal}, with $0\le\delta<1$, $\eta\ge0$ and $0\le e\le\frac14$. Adriazola prints a variant in which the defect enters as a power $H^{1-\delta'}$; we have not checked his layout. The proof uses only slope theory and linear algebra at one place, not the arithmetic of the lifts. Adriazola reconstructs it, Rubinstein proves the rank lemma and the layer-cake step and quotes the minimal-slope form \cite[\S II.6]{rubinstein}, and we give the sketch above. Rubinstein notes that \lean{FrameLA} and \lean{FrameLast} exist in the code but are not used by the final theorem, which uses \lean{FrameLA1}. Jaswal adds a consequence that the construction uses: at every large scale each member of the family has a word with non-zero period matrix, because the frame estimates force the columns to span at least $\frac4{11}$ of the target dimension.
 
 \section{Near-orthogonality of Poincaré series}\label{sec:theoremS}
 
+For a word $u$ let $P_u$ be the projected Poincaré series on the unitary group of the top of the chain, built from a matrix coefficient of the real discrete series of the top weight, and $d_u$ the rank of its block. Let
+$D_*$ the expected total dimension, the product of a volume, the index of the level subgroups at two auxiliary primes and the formal degrees of the real discrete series \cite[\S4.5]{jaswal}, and $\Gamma=\exp(C_\Gamma m^5f\,x^\eps)$.
+
 \begin{theorem}[near-orthogonality]\Core\New\label{thm:theoremS}
-Projected Poincaré series on the unitary group attached to different words are nearly orthogonal: the Hilbert--Schmidt norms of the off-diagonal blocks of their Gram operator are at most $(1+\eta_0)d_ud_{u'}/D^*$, and the diagonal blocks are within $e_0$ of the identity, with $\eta_0,\eta_1,\sqrt{e_0}\le\exp(-x^{\eps/8})$. Different chains of lifts are nearly orthogonal off the degenerate orbits.
+Suppose $C_0^{-1}\le d_u\Gamma^2/D_*\le C_0$ for every word $u$. Then at every large scale
+\begin{enumerate}[nosep,label=(\roman*)]
+\item $\|K_{uu'}\|^2_{\mathrm{HS}}\le(1+\eta_0)\,d_ud_{u'}/D_*$ for $u\ne u'$;
+\item $\|K_{uu}-1\|^2_{\mathrm{HS}}\le e_0\,d_u$;
+\item the total dimension is at most $(1+\eta_1)D_*$;
+\end{enumerate}
+with $\eta_0,\eta_1,\sqrt{e_0}\le\exp(-x^{\eps/8})$. Moreover the defect of \lean{LinkIRR} satisfies $D_{\mathrm{rows}}=(1-\delta)D_{\mathrm{all}}$ with $0\le\delta\le\exp(-x^{\eps_z/7})$, where $\eps_z$ is a parameter of the family.
 \end{theorem}
-\ProofToWrite{Through the decay of Bessel transforms (Theorem~P, radial identities, a collapse of quantum determinants), a double-coset expansion of the Gram operator and a pre-trace formula that counts discrete series (\A~\S4.6, down to the lattice-counting package PC-5).}
-\meta{thm:theoremS}{core}{third}{rec}{A; the counting above PC-5}{\lean{LinkS}, \lean{LinkIRR} (\lean{Formalism/SharpRestriction/GlobalTheoremInputs.lean}); \lean{TheoremSSelected} (\lean{Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/ThmSOwn.lean:669}); \lean{PuNZ} (\lean{Development/AbelianVarietyTheory/Definitions/LatticeFrames/PairForm.lean:143})}{\A~\S4.6, PC-5; \J~\S4.5 (no reference); \Ru~\S III.8}
+\begin{proof}[Sketch]
+The Gram operator of two Poincaré series is unfolded over the double cosets $S_u\backslash G(F)/S_{u'}$ (Section~\ref{sec:bg-poincare}). The orbits are sorted by a discriminant. The identity orbit gives the main term, in which the local masses cancel exactly against the formal degree, so that the diagonal block is close to the identity; its size is controlled by \lean{StepThmBG}, a bound $\sum_{\gamma\in S}\mathrm{wt}(\gamma)\,n(\gamma)\,(N_GN_D)^{A(r_S+1)^2}J(\gamma)\le b^{C_Bm^5f}I_{\mathrm{re}}$ with $r_S=\frac m2-1$ \cite[\S4.5]{jaswal}. The other orbits are error terms. A Gelfand--Graev estimate at the two level primes and a recursion by Poisson summation bound them. Degenerate terms of corank at least two, and non-scalar terms of corank one, are at most $\exp(-kf\log k/3)$ each; non-generic terms of corank one are at most $2^{-(k-m-3)}\exp(C_Nm^5f\log b)$; the total is $1+16b^{-7}\le1+b^{-6}$. The inputs are Siegel--Weil in the convergent range, finite dimensionality of spaces of automorphic forms, and uniqueness of Bessel models \cite[\S4.5]{jaswal}.
+\end{proof}
+\ProofToWrite{The orbit bounds and the decay of the archimedean transforms. \A\ reconstructs the archimedean input as a Theorem~P on the decay of Bessel transforms: Capelli-type radial parts $F_l=(Y+c_l\partial_{c_l})F_{l+1}-c_{l+1}c_l^{-1}F_{l+2}$, the Yang $R$-matrix $R(Y-Y')=(Y-Y')\cdot1-P$, and the quantum determinant relation $T(Y+1)^{\mathsf T}JT(Y)=J$; and the counting side as a pre-trace formula with a discrete-series matrix coefficient, split into near, far, deep and rare regions with Siegel--Schmidt counts, down to the lattice-counting package PC-5, which is unread (\A~\S4.6).}
+\meta{thm:theoremS}{core}{third}{rec}{A; the counting above PC-5}{\lean{LinkS}, \lean{LinkS_at}, \lean{LinkIRR} (\lean{Formalism/SharpRestriction/GlobalTheoremInputs.lean:55, 145--156}); \lean{TheoremSSelected} (\lean{Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/ThmSOwn.lean:669}); \lean{theoremS_transport_link_zero}; \lean{StepThmBG} (\lean{Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/RootLatticeThresholds/BDataOf.lean:641}); \lean{PuNZ} (\lean{Development/AbelianVarietyTheory/Definitions/LatticeFrames/PairForm.lean:143})}{\A~\S4.6, PC-5; \J~\S4.5, Table~1 (no reference); \Ru~\S III.8 (quoted)}
 
-The pairing identities are established in the order: near-orthogonality ($\mathrm{LinkS}$) $\to$ non-vanishing of the Poincaré series ($\mathrm{PuNZ}$) $\to$ the theta-integral identity ($\mathrm{MIstar2}$, Chapter~\ref{ch:seesaw}) $\to$ the Bessel identity $\to$ the divisibility and frame conditions. This order has no cycle.
+\emph{Code and status.} We read \lean{LinkS} and \lean{LinkS_at}: the statement above is theirs, with the bound $\exp(-x^{\eps/8})$ and $\Gamma$ given by \lean{GamOf}. Rubinstein reads the same statement with $C_0=3$ and the constants $\eta_0=b^{-6}$, $e_0=2C_0/\Gamma+2\exp(-kf\log k)$, $\eta_1=\exp(-c\,r\,f\log r)$, and reads \lean{LinkIRR} with the bound $\exp(-x^{\eps_z/7})$, which is what the code states \cite[\S III.8]{rubinstein}; Jaswal and Adriazola print $\exp(-x^\eps/(7J))$; Jaswal reads $e_0=6/\Gamma+2e^{-kf\log k}$ for the selected theorem \lean{TheoremSSelected} \cite[\S4.5]{jaswal}. The three describe the proof differently: Jaswal through unfolding and Gelfand--Graev, Rubinstein through block expansions of Petersson type for Bessel periods of $\U(k+m-1)$ along $\U(k)$, a relative trace formula of Jacquet type, with Siegel--Weil in the convergent range, and Adriazola through the decay of Bessel transforms and a pre-trace formula. We have not determined whether these are descriptions of one proof at different levels. Rubinstein proves his Lemma~T1, Corollary~T2 and a finite model, Lemma~T3, from the three quoted statements (S), (I), (P). Jaswal knows of no reference, and did not find the sixfold cover of $\GL_5$ that the announcement mentions. Adriazola records two open checks: the compatibility of the level idempotents in the dimension clause of \lean{LinkS} with \lean{NearUnip}, and the constants $C_l\ge1.6\cdot10^{15}(C_g+4)$, $\log\mathrm{rd}_E\le L/C_l$ shared with the record construction. Nobody has read the proof of the lattice counting.
 
-\Expansion{frame-theorem,slope-inequality-actual-lattices,link-condition-ls,package-pc5-lattice-counting,hilbert-schmidt-frames,hn-theory-dev,normalised-slopes}{\emph{Arakelov geometry}: the Harder--Narasimhan filtration and the slope inequality for Hermitian lattices over number fields (\cid{pgeo-arakelov}); \emph{real groups}: discrete series of $\U(p,q)$, Harish-Chandra modules, formal degrees, matrix coefficients (\cid{pau-real-groups}); \emph{automorphic forms}: Poincaré series, Bessel periods, the relative trace formula and pre-trace formulas (\cid{pau-global}); \emph{algebra}: quantum minors and Capelli's theorem (to be added to the registry).}
+\section{The order of the pairing identities}\label{sec:pairing-order}
+
+The identities that tie the period pairings to the Poincaré series are established in the order
+\[
+\mathrm{LinkS}\to\mathrm{PuNZ}\to\mathrm{MIstar2}\to\mathrm{BesselId}\to\mathrm{LinkDIV},\ \mathrm{FrameF},
+\]
+without a cycle \cite{adriazola}. Non-vanishing of the Poincaré series, $P_u\ne0$ (\lean{PuNZ}), follows from the diagonal dominance of the Gram matrix in Theorem~\ref{thm:theoremS}(ii). It is an input of the theta-integral identity \lean{MIstar2}, from which the Bessel identity \lean{BesselId} is derived (Chapter~\ref{ch:seesaw}, where we trace this in the code).
+
+\Concepts{frame-theorem,slope-inequality-actual-lattices,link-condition-ls,package-pc5-lattice-counting,hilbert-schmidt-frames,hn-theory-dev,normalised-slopes}

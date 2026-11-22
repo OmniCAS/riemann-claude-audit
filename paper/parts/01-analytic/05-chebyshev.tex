@@ -5,19 +5,23 @@ The quantity that the arithmetic part of the argument bounds is a sum over prime
 \section{Definitions}\label{sec:G}
 
 \begin{definition}\label{def:G}
-For $x\ge1$ and a non-trivial Dirichlet character $\chi$ put
+For $x\ge1$ and a non-principal Dirichlet character $\chi$ put
 \begin{gather*}
 G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x,\\
 G_\chi(x)=\sum_{n\le x}\Lambda(n)\Re\chi(n)\Bigl(\frac xn-1\Bigr)+\Re\frac{L'}{L}(1,\chi)\,x,
 \end{gather*}
-and $\widehat G_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n)(x/n-1)+\frac{L'}{L}(1,\chi)\,x$, so that $G_\chi=\Re\widehat G_\chi=\frac12(\widehat G_\chi+\widehat G_{\overline\chi})$. For the trivial character we put $G_1=G$.
+and $\widehat G_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n)(x/n-1)+\frac{L'}{L}(1,\chi)\,x$, so that $G_\chi=\Re\widehat G_\chi=\frac12(\widehat G_\chi+\widehat G_{\overline\chi})$. For the trivial character modulo $1$ we put $G_1=G$. Since $\Re\overline\chi(n)=\Re\chi(n)$ and $\frac{L'}{L}(1,\overline\chi)=\overline{\frac{L'}{L}(1,\chi)}$, $G_{\overline\chi}=G_\chi$.
 \end{definition}
 \meta{def:G}{core}{third}{rec}{A, Ru, J}{\lean{Gz} (\lean{Formalism/StatementOC.lean:13}); \lean{gChi} (\lean{Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Analytic.lean:23})}{\A~\S2.1; \Ru~\S I.1; \J~\S3.1}
 
-The sum $S(x)=\sum_{n\le x}\Lambda(n)(x/n-1)$ equals $x\int_1^x\psi(t)\,dt/t^2$, so $G$ is $\psi(t)-t$ integrated once against $dt/t^2$ and multiplied by $x$. Its two subtracted terms are the main term of $S$. For a character, $\sum_n\Lambda(n)\chi(n)/n$ converges to $-\frac{L'}{L}(1,\chi)$, and the linear term of $\widehat G_\chi$ is the tail that makes the sum over $n\le x$ converge: $\widehat G_\chi(x)=-x\sum_{n>x}\Lambda(n)\chi(n)/n-\psi(x,\chi)$. The function $G$ is the function of step~5 of the announcement \cite{alpoge-remark}.
+The sum $S(x)=\sum_{n\le x}\Lambda(n)(x/n-1)$ equals $x\int_1^x\psi(t)\,dt/t^2$, so that
+\[
+G(x)=x\int_1^x\frac{\psi(t)-t}{t^2}\,dt+(1+\gamma)x :
+\]
+the error $\psi(t)-t$ integrated once against $dt/t^2$, multiplied by $x$, plus a linear term. For a non-principal character, $\sum_n\Lambda(n)\chi(n)/n$ converges to $-\frac{L'}{L}(1,\chi)$ (Theorem~\ref{thm:fe}(d)), and the linear term of $\widehat G_\chi$ is the tail that makes the sum over $n\le x$ converge: $\widehat G_\chi(x)=-x\sum_{n>x}\Lambda(n)\chi(n)/n-\psi(x,\chi)$. The function $G$ is the function of step~5 of the announcement \cite{alpoge-remark}.
 
 \begin{lemma}[elementary bounds]\label{lem:G-bounds}
-There are constants $B,K$ such that for $x,y\ge1$ and every non-trivial $\chi$ of a fixed modulus
+There are constants $B,K$ such that for $x,y\ge1$ and every non-principal $\chi$ of a fixed modulus
 \[
 |G(x)|\le Bx,\quad|G_\chi(x)|\le Bx,\quad|G(x)-G(y)|\le K|x-y|,\quad|G_\chi(x)-G_\chi(y)|\le K|x-y| .
 \]
@@ -48,7 +52,7 @@ For $\Re s>1$ we have $\int_n^\infty(x/n-1)x^{-s-1}dx=n^{-s}/(s(s-1))$, $\int_1^
 
 \section{The explicit formula and the Riemann Hypothesis}\label{sec:explicit}
 
-Shifting the line of integration in the inverse Mellin transform of $F$ to the left, through the poles at the zeros, at $s=0$ and at the trivial zeros, gives the classical explicit formula \cite[Ch.~17]{davenport}
+Shifting the line of integration in the inverse Mellin transform of $F$ to the left, through the poles at the zeros, at $s=0$ and at the trivial zeros, gives the classical explicit formula; the horizontal integrals and the convergence are controlled by the standard estimates for $\zeta'/\zeta$ and the zero count \cite[Ch.~17]{davenport}. We quote it as motivation only:
 \[
 G(x)=\log2\pi+\sum_\rho\frac{x^\rho}{\rho(1-\rho)}-\sum_{k\ge1}\frac{x^{-2k}}{2k(2k+1)},
 \]
@@ -56,12 +60,12 @@ summed over the non-trivial zeros with multiplicity. Unlike the explicit formula
 \[
 |G(x)-\log2\pi|\le(2+\gamma-\log4\pi)\sqrt x+O(x^{-2}).
 \]
-Conversely a zero with real part $\beta>\frac12$ contributes a term of size $x^\beta$. So RH is equivalent to $G(x)=O_\eps(x^{1/2+\eps})$ for every $\eps>0$, and similarly GRH for $L(s,\chi)$ to the same bound for $G_\chi$ and $G_{\overline\chi}$.
+Conversely, if $G(x)=O(x^{\theta})$, the integral $\int_1^\infty G(x)x^{-s-1}dx$ converges and is holomorphic for $\Re s>\theta$, so $F$ has no pole there; by Proposition~\ref{prop:mellin} every zero of $\zeta$ with real part greater than $\theta$ is a pole of $F$ with non-zero residue. So RH is equivalent to $G(x)=O_\eps(x^{1/2+\eps})$ for every $\eps>0$. In the same way a bound for $G_\chi$ excludes the zeros of $L(s,\chi)$ and of $L(s,\overline\chi)$ above the exponent, since the transform of $G_\chi$ sees both, with non-negative multiplicities that cannot cancel; the functional equation then gives the statement in the strip.
 
 As a sanity check, the prime powers up to $2\cdot10^6$ give $G(10^4)=1.749$, $G(10^5)=3.671$, $G(10^6)=11.040$ and $G(2\cdot10^6)=-12.268$, to be compared with $\log2\pi=1.838$ and $0.0462\sqrt{10^6}=46.2$ \cite[\S I.1]{rubinstein}; Adriazola plots $(G(x)-\log2\pi)/\sqrt x$ up to $2\cdot10^6$ against the bounds $\pm0.0462$ \cite[Fig.~1]{adriazola}.
 
 \section{A remark on signs}\label{sec:signs}
 
-The terms of a zero $\rho=\beta+i\gamma_0$ and of its conjugate add up to $2\Re\bigl(x^\rho/(\rho(1-\rho))\bigr)$, a real function of size $x^\beta$ that oscillates in $\log x$ with frequency $\gamma_0$ and takes both signs. A real zero $\beta\in(\frac12,1)$ would instead contribute a term of one sign: $x^\beta/(\beta(1-\beta))>0$. This is why an \emph{upper} bound for $G$ excludes real zeros directly and complex zeros through the oscillation, and why the windowed criterion of the next chapter needs the residues at real poles to be positive. For $\zeta$ there are no real zeros in $(0,1)$; for a positive combination of $G$ and the $G_\chi$ the residues at real zeros have the right sign (Corollary~\ref{cor:positive}).
+The terms of a zero $\rho=\beta+i\gamma_0$ and of its conjugate add up to $2\Re\bigl(x^\rho/(\rho(1-\rho))\bigr)$, a real function of size $x^\beta$ that oscillates in $\log x$ with frequency $\gamma_0$ and takes both signs. A real zero $\beta\in(\frac12,1)$ would instead contribute a term of one sign: $x^\beta/(\beta(1-\beta))>0$. This is the motivation for why an \emph{upper} bound for $G$ should suffice (real zeros would push $G$ up directly, complex zeros through the oscillation); the proof in the next chapter uses not the oscillation of single terms but the poles of the Mellin transform, and why the windowed criterion of the next chapter needs the residues at real poles to be positive. For $\zeta$ there are no real zeros in $(0,1)$; for a positive combination of $G$ and the $G_\chi$ the residues at real zeros have the right sign (Corollary~\ref{cor:positive}).
 
 \Concepts{smoothed-chebyshev-functions,chebyshev-three-copies,chebyshev-normalisation-heuristic,mellin-transform-chebyshev,chebyshev-growth-conjugation,smoothed-prime-sums,twisted-chebyshev,partial-summation,euler-mascheroni-constant,explicit-formula,rh-and-prime-error,chebyshev-functions}

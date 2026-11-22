@@ -8,11 +8,11 @@ Weight the prime powers $n\le x$ by the ramp $(x/n-1)_+$ and subtract the main t
 \[
 G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x .
 \]
-This is $\psi(x)-x$ integrated once against $dx/x^2$ (Chapter~\ref{ch:chebyshev}). Its Mellin transform is $-\frac{\zeta'}{\zeta}(s)/(s(s-1))$ plus two terms that remove the pole at $s=1$. Shifting the contour gives
+Up to a linear term it is $x$ times $\psi(t)-t$ integrated once against $dt/t^2$: $G(x)=x\int_1^x(\psi(t)-t)t^{-2}\,dt+(1+\gamma)x$ (Chapter~\ref{ch:chebyshev}). Its Mellin transform is $-\frac{\zeta'}{\zeta}(s)/(s(s-1))$ plus two terms that remove the pole at $s=1$. Shifting the contour gives
 \[
 G(x)=\log2\pi+\sum_\rho\frac{x^\rho}{\rho(1-\rho)}+O(x^{-2}),
 \]
-summed over the non-trivial zeros. The series converges absolutely, and under RH $|G(x)-\log2\pi|\le0.0462\sqrt x$. A zero with real part $\beta>\frac12$ contributes a term of size $x^\beta$. Together with the term of the conjugate zero, it oscillates and takes both signs. So one expects that an \emph{upper} bound for $G$ already excludes such a zero, and Landau's theorem on Dirichlet integrals with coefficients of one sign says exactly this. The arithmetic argument proves the upper bound only for $x$ in a sparse sequence of windows $[Y,Y^{3/2}]$. A windowed form of Landau's theorem, whose proof looks at high Taylor coefficients of the Mellin transform, shows that this is still enough (Theorem~\ref{thm:landau}). The task becomes:
+summed over the non-trivial zeros. The series converges absolutely, and under RH $|G(x)-\log2\pi|\le(2+\gamma-\log4\pi)\sqrt x+O(x^{-2})$, with $2+\gamma-\log4\pi\approx0.0462$. A zero with real part $\beta>\frac12$ contributes a term of size $x^\beta$. Together with the term of the conjugate zero, it oscillates and takes both signs. So one expects that an \emph{upper} bound for $G$ already excludes such a zero, and Landau's theorem on Dirichlet integrals with coefficients of one sign says exactly this. The arithmetic argument proves the upper bound only for $x$ in a sparse sequence of windows $[Y,Y^{3/2}]$. A windowed form of Landau's theorem, whose proof looks at high Taylor coefficients of the Mellin transform, shows that this is still enough (Theorem~\ref{thm:landau}). The task becomes:
 \begin{quote}
 \emph{for every $\eps>0$ there are arbitrarily large $Y$ with $G(x)\le x^{1/2+\eps}$ for all $x\in[Y,Y^{3/2}]$.}
 \end{quote}
@@ -45,11 +45,11 @@ Now subtract a large weight $w$. Each term $a/p^i$ becomes $(a/p^i-w)_+=w\,(y/p^
 2\!\!\sum_{\chi(p)=-1}\ \sum_{i\ \mathrm{odd}}\log p\Bigl(\frac a{p^i}-w\Bigr)_+ +\log d\sum_{i\ge1}\Bigl(\frac a{d^i}-w\Bigr)_+
 =a\Bigl(\log\frac aw-1-\gamma+\frac{L'}{L}(1,\chi)\Bigr)+w\bigl(G-G_\chi\bigr)\Bigl(\frac aw\Bigr),
 \]
-where $\chi$ is the quadratic character of $\Q(\sqrt{-d})$ and $G_\chi$ the analogue of $G$ twisted by $\chi$. The proof is one line: $1-\chi(p^i)$ is $2$ for an inert $p$ and odd $i$ and $0$ for even $i$. So the divisibility that a CM curve produces at inert primes measures $G-G_\chi$. This answers (W1) and, up to the character $\chi$, (W3).
+where $\chi$ is the quadratic character of $\Q(\sqrt{-d})$ and $G_\chi$ the analogue of $G$ twisted by $\chi$. The proof is one line: $1-\chi(p^i)$ is $2$ for an inert $p$ and odd $i$, $0$ for even $i$ and for split $p$, and $1$ for the ramified prime $d$, where $\chi(d^i)=0$. So the divisibility that a CM curve produces at inert primes measures $G-G_\chi$. This answers (W1) and, up to the character $\chi$, (W3).
 
 \section{From numbers to lattices}\label{sec:idea-lattices}
 
-Two defects remain. Rounding an exponent by $1$ at every prime costs $\sum_{p\le n}\log p\approx n$, again as large as the linear term. And the size of $A_n$ is about $n\log n$, while the inert primes account only for $\frac12n\log n$: the inequality is true and useless, off by a factor two in its leading term \cite[\S I.3]{rubinstein}. The cure is to replace one number by a linear map $T\colon L\to M$ between lattices. If $T(L)\subset p^eM$, comparing volumes gives
+Two defects remain. Rounding an exponent by $1$ at every prime costs $\sum_{p\le n}\log p\approx n$, again as large as the linear term. And the size of $A_n$ is about $n\log n$, while the inert primes account only for $\frac12n\log n$: the inequality is true and useless, off by a factor two in its leading term \cite[\S I.3]{rubinstein}. The cure is to replace one number by an injective linear map $T\colon L\to M$ between lattices of the same positive rank. If $T(L)\subset p^eM$, comparing volumes gives
 \[
 e\log p\le\log\|T\|+\mu_{\max}(M)-\mu(L),
 \]
@@ -70,7 +70,7 @@ They balance at $m\approx\sqrt x$, where both are $\sqrt x$, and this is where t
 
 \section{From one quadratic field to all characters}\label{sec:idea-hosts}
 
-The identity of Section~\ref{sec:idea-inert} controls $G-G_\chi$, and we need $G$ alone, or, for a Dirichlet character $\psi$, a positive combination of $G$ and the $G_\xi$ for the powers $\xi$ of $\psi$. For $\zeta$ the construction works with two auxiliary primes $q\equiv3\pmod8$ and $d\equiv7\pmod{16}$ with $q\mid d+1$. It sorts the prime powers into the cells of a table: two rows, according to $\chi_q(r)$, and $n\approx x^{2+8\eps}$ columns, according to the residue class of $r$ modulo $4n$. Each cell carries a weight, and the cells of one row in a set of columns of density $\delta$ are ``distinguished'', with weight about $b=\exp(x^\eps)$; the others have tiny weights. Averaging over the translates of the distinguished columns removes the dependence on the column, and what remains is weighted by $(1+\chi_q(r))(1-\chi_d(r))$ \cite[\S I.6]{rubinstein}. Since $(1+\chi_q)(1-\chi_d)=1+\chi_q-\chi_d-\chi_q\chi_d$, this gives
+The identity of Section~\ref{sec:idea-inert} controls $G-G_\chi$, and we need $G$ alone, or, for a Dirichlet character $\psi$, a positive combination of $G$ and the $G_\xi$ for the powers $\xi$ of $\psi$. For $\zeta$ the construction works with two auxiliary primes $q\equiv3\pmod8$ and $d\equiv7\pmod{16}$ with $q\mid d+1$. It sorts the prime powers into the cells of a table: two rows, according to $\chi_q(r)$, and $n\approx x^{2+8\eps}$ columns, according to the odd residue class of $r$ modulo $4n$ taken up to sign. Each cell carries a weight, and the cells of one row in a set of columns of density $\delta$ are ``distinguished'', with weight about $b=\exp(x^\eps)$; the others have tiny weights. Averaging over the translates of the distinguished columns removes the dependence on the column, and what remains is weighted by $(1+\chi_q(r))(1-\chi_d(r))$ \cite[\S I.6]{rubinstein}. Since $(1+\chi_q)(1-\chi_d)=1+\chi_q-\chi_d-\chi_q\chi_d$, this gives
 \[
 G(x)+G_{\chi_q}(x)-G_{\chi_d}(x)-G_{\chi_q\chi_d}(x)\le x^{1/2+O(\eps)} .
 \]

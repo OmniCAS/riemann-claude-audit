@@ -1,6 +1,6 @@
 \chapter{The windowed Landau criterion}\label{ch:landau}
 
-Landau's theorem (Theorem~\ref{thm:landau-classical}) needs the one-sided bound for all large $x$: its proof sums all Taylor coefficients of the transform at a point and uses positivity on the whole half-line. The arithmetic argument proves the bound only on a sparse sequence of windows $[Y,Y^\lambda]$, with $\lambda=\frac32$. This chapter proves that this suffices. The idea is that a single high Taylor coefficient of the Mellin transform at a real point $\sigma_1$ sees the function essentially on one window: the kernel $e^{-\sigma_1u}u^k/k!$ concentrates near $u=k/\sigma_1$ with relative width $k^{-1/2}$. On the other hand, the size of the $k$-th Taylor coefficient is governed by the nearest singularity. If there were a zero to the right of $\theta$, the nearest singularity of a suitable base point would lie closer than the one-sided bound allows. We follow Adriazola's proof \cite[\S\S2.2--2.4]{adriazola}.
+Landau's theorem (Theorem~\ref{thm:landau-classical}) needs the one-sided bound for all large $x$: its proof sums all Taylor coefficients of the transform at a point and uses positivity on the whole half-line. The arithmetic argument proves the bound only on a sparse sequence of windows $[Y,Y^\lambda]$, with $\lambda=\frac32$. This chapter proves that this suffices. The idea is that a single high Taylor coefficient of the Mellin transform at a real point $\sigma_1$ sees the function essentially on one window: since $|H(e^u)|\le Be^u$, the relevant kernel is $e^{-(\sigma_1-1)u}u^k/k!$, which concentrates near $u=(k+1)/(\sigma_1-1)$ with relative width about $k^{-1/2}$, and $k$ is chosen so that this point lies in the logarithmic window $[\log Y,\lambda\log Y]$. On the other hand, the size of the $k$-th Taylor coefficient is governed by the nearest singularity. If there were a zero to the right of $\theta$, the nearest singularity of a suitable base point would lie closer than the one-sided bound allows. We follow Adriazola's proof \cite[\S\S2.2--2.4]{adriazola}.
 
 \section{Three lemmas}\label{sec:landau-lemmas}
 
@@ -39,7 +39,7 @@ so $r\le|\sigma_1-\rho_0|<\sigma_1-\theta'$. Finally, $p,p'\in P$ are equidistan
 \section{The criterion}\label{sec:landau-thm}
 
 \begin{theorem}[one-sided bound on windows]\New\label{thm:landau-general}
-Let $H\colon[1,\infty)\to\R$ be measurable with $|H(x)|\le Bx$, and suppose that $A(s)=\int_1^\infty H(x)x^{-s-1}dx$, defined for $\Re s>1$, extends to a meromorphic function on $\C$. Let $0\le\theta<1$. Suppose that every pole $p$ of $A$ with $\Re p>\theta$ is simple and has $\Re p<1$, and that the residue at every real pole $p>\theta$ is positive. Suppose that there are $\lambda>1$ and $C$ such that for arbitrarily large $Y$
+Let $H\colon[1,\infty)\to\R$ be measurable with $|H(x)|\le Bx$, and suppose that $A(s)=\int_1^\infty H(x)x^{-s-1}dx$, defined for $\Re s>1$, extends to a meromorphic function on $\C$. Let $0\le\theta<1$. Suppose that every pole $p$ of $A$ with $\Re p>\theta$ is simple and has $\Re p<1$, and that the residue at every real pole $p>\theta$ is positive. Suppose that there are $\lambda>1$ and $C>0$ such that for arbitrarily large $Y$
 \[
 H(x)\le Cx^\theta\qquad\text{for all }x\in[Y,Y^\lambda].
 \]
@@ -76,9 +76,9 @@ T_k\ge\tfrac12|R_1|r^{-k-1}\qquad\text{for every good }k\ge k_0 .
 \emph{Step 4: Taylor coefficients from the window.} Let $Y$ be one of the values of the hypothesis and $L=\log Y$. Split the integral for $T_k$ at $u=L$ and $u=\lambda L$. On the middle range $H(e^u)\le Ce^{\theta u}$, so this part is at most $C(\sigma_1-\theta)^{-k-1}\le C\kappa^{-k-1}r^{-k-1}$, since $r<\sigma_1-\theta'$. On the outer ranges $|H(e^u)|e^{-\sigma_1u}\le Be^{-au}$. Lemma~\ref{lem:gamma-tails} with $b=(1+\mu)r$ on $[0,L]$ and with $b=(1-\nu)a$ on $[\lambda L,\infty)$ gives
 \begin{gather*}
 \int_0^LBe^{-au}\frac{u^k}{k!}\,du\le Br^{-k-1}\exp\bigl(\log(1+\mu)\,(\xi_-L-(k+1))\bigr),\\
-\int_{\lambda L}^\infty Be^{-au}\frac{u^k}{k!}\,du\le Br^{-k-1}\exp\bigl((\eta-\log(1-\nu))(k+1)-\xi_+L\bigr),
+\int_{\lambda L}^\infty Be^{-au}\frac{u^k}{k!}\,du\le Br^{-k-1}\exp\bigl((\eta-\log(1-\nu))\,(k+1-\xi_+L)\bigr),
 \end{gather*}
-using $(1+\mu)r-a=\xi_-\log(1+\mu)$ and $r/((1-\nu)a)=e^\eta/(1-\nu)$. For every integer $k$ with $\xi_1L\le k+1\le\xi_2L$ both exponents are at most $-\delta L$, where $\delta=\min\{(\xi_1-\xi_-)\log(1+\mu),(\xi_+-\xi_2)(\eta-\log(1-\nu))\}>0$. Hence for these $k$
+using $(1+\mu)r-a=\xi_-\log(1+\mu)$, $r/((1-\nu)a)=e^\eta/(1-\nu)$ and $a\nu\lambda=\xi_+(\eta-\log(1-\nu))$. For every integer $k$ with $\xi_1L\le k+1\le\xi_2L$ both exponents are at most $-\delta L$, where $\delta=\min\{(\xi_1-\xi_-)\log(1+\mu),(\xi_+-\xi_2)(\eta-\log(1-\nu))\}>0$. Hence for these $k$
 \begin{equation}\label{eq:Tk-upper}
 T_k\le r^{-k-1}\bigl(2Be^{-\delta L}+C\kappa^{-k-1}\bigr).
 \end{equation}
@@ -98,11 +98,11 @@ which holds uniformly in real $t$ and needs only the one-sided bound. If the nea
 \section{Positive combinations}\label{sec:positive}
 
 \begin{theorem}[windowed Landau criterion]\New\label{thm:landau}
-Let $\chi_1,\dots,\chi_N$ be non-trivial Dirichlet characters, $w_1,\dots,w_N>0$, $0\le\theta<1$, $\lambda>1$ and $C>0$. Suppose that for arbitrarily large $Y$
+Let $N\ge0$, let $\chi_1,\dots,\chi_N$ be non-principal Dirichlet characters, $w_1,\dots,w_N>0$, $0\le\theta<1$, $\lambda>1$ and $C>0$. Suppose that for arbitrarily large $Y$
 \[
 G(x)+\sum_{i=1}^Nw_iG_{\chi_i}(x)\le Cx^\theta\qquad\text{for all }x\in[Y,Y^\lambda].
 \]
-Then $\zeta(s)\ne0$ and $L(s,\chi_i)\ne0$ for all $i$ and all $\Re s>\theta$.
+Then $\zeta(s)\ne0$ for all $\Re s>\theta$ with $s\ne1$, and $L(s,\chi_i)\ne0$ for all $i$ and all $\Re s>\theta$.
 \end{theorem}
 \begin{proof}
 Apply Theorem~\ref{thm:landau-general} to $H=G+\sum_iw_iG_{\chi_i}$. By Lemma~\ref{lem:G-bounds}, $|H(x)|\le(1+\sum_iw_i)Bx$, and by Proposition~\ref{prop:mellin} its transform $A=F+\frac12\sum_iw_i(F_{\chi_i}+F_{\overline\chi_i})$ is meromorphic on $\C$, with simple poles in $\Re s>\theta$ at the zeros $\rho$ of $\zeta$, $L(\cdot,\chi_i)$ and $L(\cdot,\overline\chi_i)$, all with $\Re\rho<1$, and
@@ -121,26 +121,26 @@ This is the computation of the residue in the proof above.
 \end{proof}
 \meta{cor:positive}{std}{third}{rec}{A}{---}{\A~Cor.~2.5}
 
-If $E$ is an abelian number field whose group of primitive characters is $X$, then $\zeta_E(s)=\prod_{\chi\in X}L(s,\chi)$, and the choice $w_i=1$ over the non-trivial $\chi\in X$ makes $G+\sum_iG_{\chi_i}$ the smoothed sum over the prime ideals of $E$. A single upper bound for one field then treats all of its characters at once \cite[\S2.4]{adriazola}. A \emph{difference} $G-\sum w_iG_{\chi_i}$ can be treated in the same way only if real zeros are excluded separately; Corollary~\ref{cor:difference} in Chapter~\ref{ch:inert} states this.
+If $E$ is an abelian number field and $X$ is its group of Dirichlet characters (at a common modulus, each replaced by the primitive character inducing it), then $\zeta_E(s)=\prod_{\chi\in X}L(s,\chi)$, and the choice $w_i=1$ over the non-trivial $\chi\in X$ makes $G+\sum_iG_{\chi_i}$ the centred smoothed sum over the prime ideals of $E$ and their powers. A single upper bound for one field then treats all of its characters at once \cite[\S2.4]{adriazola}. A \emph{difference} $G-\sum w_iG_{\chi_i}$ can be treated in the same way only if real zeros are excluded separately; Corollary~\ref{cor:difference} in Chapter~\ref{ch:inert} states this.
 
 \section{Sampled sums}\label{sec:sampled}
 
 The argument produces the bound not at a point but for averages of $G$ over nodes near $x$. Such averages suffice.
 
 \begin{proposition}[samples near $x$]\label{prop:samples}
-Let $0\le\theta<1$ and $\lambda>1$. Suppose that for every $\eps>0$ there is $C_\eps$ such that for arbitrarily large $Y$ and every $x\in[Y,Y^\lambda]$ there are points $x_1,\dots,x_M\ge1$ and weights $\omega_j\ge0$ with $\sum_j\omega_j=1$, $|x_j/x-1|\le\min(\frac12,x^{\theta-1+\eps})$ and $\sum_j\omega_j\frac x{x_j}G(x_j)\le C_\eps x^{\theta+\eps}$. Then $\zeta(s)\ne0$ for $\Re s>\theta$.
+Let $0\le\theta<1$ and $\lambda>1$. Suppose that for every $0<\eps<1-\theta$ there is $C_\eps$ such that for arbitrarily large $Y$ and every $x\in[Y,Y^\lambda]$ there are points $x_1,\dots,x_M\ge1$ and weights $\omega_j\ge0$ with $\sum_j\omega_j=1$, $|x_j/x-1|\le\min(\frac12,x^{\theta-1+\eps})$ and $\sum_j\omega_j\frac x{x_j}G(x_j)\le C_\eps x^{\theta+\eps}$. Then $\zeta(s)\ne0$ for $\Re s>\theta$.
 \end{proposition}
 \begin{proof}
 By Lemma~\ref{lem:G-bounds}, and since $x/x_j\le2$,
 \[
 \Bigl|\frac x{x_j}G(x_j)-G(x)\Bigr|\le\Bigl|\frac x{x_j}-1\Bigr||G(x_j)|+|G(x_j)-G(x)|\le(3B+K)x\Bigl|\frac{x_j}x-1\Bigr|\le(3B+K)x^{\theta+\eps}.
 \]
-Averaging over $j$ gives $G(x)\le(C_\eps+3B+K)x^{\theta+\eps}$ on the windows, and Theorem~\ref{thm:landau} with $\theta+\eps$ gives $\zeta(s)\ne0$ for $\Re s>\theta+\eps$; $\eps$ is arbitrary.
+Averaging over $j$ gives $G(x)\le(C_\eps+3B+K)x^{\theta+\eps}$ on the windows, and Theorem~\ref{thm:landau} with $N=0$ and $\theta+\eps<1$ in place of $\theta$ gives $\zeta(s)\ne0$ for $\Re s>\theta+\eps$, $s\ne1$; $\eps$ is arbitrary.
 \end{proof}
 \meta{prop:samples}{std}{third}{rec}{A}{\lean{samp}, \lean{dil} (per \A)}{\A~Prop.~2.7}
 
 \begin{proposition}[equally spaced dilations]\label{prop:dilations}
-For $M\ge1$ and $x\ge2$ put $S_M(x)=\frac1M\sum_{j=1}^Mu_jG(x/u_j)$ with $u_j=1+j/M$. If for every $\eps>0$ there is $C_\eps$ such that for arbitrarily large $Y$ and every $x\in[Y,Y^\lambda]$ there is $M\ge x^{1-\theta-\eps}$ with $S_M(x)\le C_\eps x^{\theta+\eps}$, then $\zeta(s)\ne0$ for $\Re s>\theta$.
+For $M\ge1$ and $x\ge2$ put $S_M(x)=\frac1M\sum_{j=1}^Mu_jG(x/u_j)$ with $u_j=1+j/M$. If for every $0<\eps<1-\theta$ there is $C_\eps$ such that for arbitrarily large $Y$ and every $x\in[Y,Y^\lambda]$ there is $M\ge x^{1-\theta-\eps}$ with $S_M(x)\le C_\eps x^{\theta+\eps}$, then $\zeta(s)\ne0$ for $\Re s>\theta$.
 \end{proposition}
 \begin{proof}
 Put $\overline G(x)=\int_1^2uG(x/u)\,du$ for $x\ge2$ and $\overline G(x)=0$ for $1\le x<2$. The function $u\mapsto uG(x/u)$ on $[1,2]$ is Lipschitz with constant at most $(B+K)x$, so $|S_M(x)-\overline G(x)|\le(B+K)x/M\le(B+K)x^{\theta+\eps}$, and $\overline G(x)\le(C_\eps+B+K)x^{\theta+\eps}$ on the windows. For $\Re s>1$ the substitution $y=x/u$ gives

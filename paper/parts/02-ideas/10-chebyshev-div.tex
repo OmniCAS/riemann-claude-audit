@@ -5,7 +5,7 @@ Over $\Zz$ the simplest form of ``divisibility against size'' is Chebyshev's: an
 \section{Chebyshev's bound}\label{sec:chebyshev}
 
 \begin{proposition}[Chebyshev, Erdős]\label{prop:erdos}
-$\sum_{n<p\le2n}\log p\le2n\log2$ for every $n\ge1$.
+$\sum_{n<p\le2n}\log p\le2n\log2$ for every integer $n\ge1$.
 \end{proposition}
 \begin{proof}
 Every prime $p\in(n,2n]$ divides $(2n)!$ and not $(n!)^2$, so it divides $\binom{2n}n$, and $\binom{2n}n\le(1+1)^{2n}=4^n$. A positive integer divisible by distinct primes is at least their product.
@@ -24,13 +24,13 @@ For $\Delta=n!$ both sides of \eqref{eq:div-size} are known exactly. Legendre's 
 \[
 \log n!=\sum_{r\le n}\Lambda(r)\Bigl\lfloor\frac nr\Bigr\rfloor .
 \]
-The left side is $n\log n-n+O(\log n)$. Without the floor, the right side would be $n\sum_{r\le n}\Lambda(r)/r$, which is $S(n)+\psi(n)$, essentially the function $G$ of Chapter~\ref{ch:chebyshev}. With the floor, the fractional parts contribute $\sum_{r\le n}\Lambda(r)\{n/r\}$, which is of size $n$, as large as the term $-n$ on the left. All information about $\psi(n)-n$ is hidden in the fractional parts. This is why the classical method gives $c_1n\le\psi(n)\le c_2n$ and no more. What would be needed is listed in Section~\ref{sec:idea-chebyshev}: smooth exponents (W1), a size known to a precision $x^{-1/2}$ of its linear term (W2), and primes related to all primes (W3).
+The left side is $n\log n-n+O(\log n)$. Without the floor, the right side would be $n\sum_{r\le n}\Lambda(r)/r$, which is $S(n)+\psi(n)$, essentially the function $G$ of Chapter~\ref{ch:chebyshev}. With the floor, the fractional parts contribute $\sum_{r\le n}\Lambda(r)\{n/r\}$, which lies between $0$ and $\psi(n)=O(n)$ and is genuinely of size $n$, as large as the term $-n$ on the left. So this identity determines $\psi(n)$ only up to a quantity of size $n$; the information about $\psi(n)-n$ is lost in the fractional parts. This is why the classical method gives $c_1n\le\psi(n)\le c_2n$ and no more. What would be needed is listed in Section~\ref{sec:idea-chebyshev}: smooth exponents (W1), a size known to a precision $x^{-1/2}$ of its linear term (W2), and primes related to all primes (W3).
 
 At an inert prime $p$ the valuation of $n!$ splits into an odd and an even half,
 \[
 v_p(n!)=O_p(n)+E_p(n),\qquad O_p(n)=\sum_{i\ \mathrm{odd}}\Bigl\lfloor\frac n{p^i}\Bigr\rfloor\approx\frac{np}{p^2-1},\qquad E_p(n)=\sum_{i\ \mathrm{even}}\Bigl\lfloor\frac n{p^i}\Bigr\rfloor\approx\frac n{p^2-1} .
 \]
-The divisibility produced by complex multiplication at inert primes is the smooth version of the odd half $O_p$ (Section~\ref{sec:idea-inert}), and Chapter~\ref{ch:inert} shows that the odd halves, summed over the inert primes, are exactly $G-G_\chi$ \cite[\S5.2]{adriazola}.
+The divisibility produced by complex multiplication at inert primes is the smooth version of the odd half $O_p$ (Section~\ref{sec:idea-inert}), and Chapter~\ref{ch:inert} shows that their smooth versions, the ramps $(a/p^i-w)_+$ over odd $i$, summed over the inert primes together with a ramified term, are an explicit main term plus $w(G-G_\chi)(a/w)$ (Proposition~\ref{prop:inert}).
 
 \section{Primes from an integer determinant}\label{sec:hilbert}
 
@@ -40,7 +40,7 @@ Gelfond and Schnirelmann obtained Chebyshev's bounds from integrals of polynomia
 For every $n\ge1$, $n\,\psi(2n-1)\ge\log(1/\det H_n)$.
 \end{proposition}
 \begin{proof}
-Let $d$ be the least common multiple of $1,\dots,2n-1$, so that $\log d=\psi(2n-1)$. The matrix $dH_n$ has integer entries and non-zero determinant, so $d^n\det H_n$ is a positive integer, hence at least $1$.
+Let $d$ be the least common multiple of $1,\dots,2n-1$, so that $\log d=\psi(2n-1)$. $H_n$ is the Gram matrix of $1,x,\dots,x^{n-1}$ in $L^2(0,1)$, so $\det H_n>0$. The matrix $dH_n$ has integer entries, so $d^n\det H_n=[\Zz^n:dH_n\Zz^n]$ is a positive integer, hence at least $1$.
 \end{proof}
 \meta{prop:hilbert}{std}{third}{rec}{A}{(not in the development)}{\A~Prop.~3.4; \Ru~\S I.2}
 

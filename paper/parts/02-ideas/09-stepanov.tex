@@ -4,7 +4,7 @@ The announcement calls the argument a descendant of Stepanov's proof of the Riem
 
 \section{The theorem}\label{sec:stepanov}
 
-Let $q$ be a power of a prime $p$, and let $X$ be a smooth projective geometrically irreducible curve of genus $g$ over $\F_q$. Fix a rational point $P_0$. For $k\ge0$ let $L(k)$ be the space of rational functions on $X$ that are regular away from $P_0$ and have a pole of order at most $k$ at $P_0$. Riemann--Roch (Theorem~\ref{thm:riemann-roch}) gives $k+1-g\le\dim L(k)\le k+1$, with equality on the left for $k\ge2g-1$.
+Let $q$ be a power of a prime $p$, and let $X$ be a smooth projective geometrically irreducible curve of genus $g$ over $\F_q$. Once $X$ has a rational point we fix one, $P_0$. For $k\ge0$ let $L(k)$ be the space of rational functions on $X$ that are regular away from $P_0$ and have a pole of order at most $k$ at $P_0$. Riemann--Roch (Theorem~\ref{thm:riemann-roch}) gives $k+1-g\le\dim L(k)\le k+1$, with equality on the left for $k\ge2g-1$.
 
 \begin{theorem}[Stepanov, Bombieri]\Std\label{thm:stepanov}
 If $q=q_0^2$ is a square with $q_0>(g+1)^2$, the number $N$ of $\F_q$-rational points of $X$ satisfies $N\le q+(2g+1)\sqrt q$.
@@ -12,7 +12,7 @@ If $q=q_0^2$ is a square with $q_0>(g+1)^2$, the number $N$ of $\F_q$-rational p
 \begin{proof}
 If $N=0$ there is nothing to prove, so fix a rational point $P_0$. Let $M$ be a power of $p$ with $M\le q$, and let $\ell,n$ be positive integers with $\ell M<q$.
 
-\emph{Step 1: the auxiliary space.} Choose a basis $a_1,\dots,a_r$ of $L(\ell)$ with pairwise distinct pole orders at $P_0$, and let $V$ be the set of functions
+\emph{Step 1: the auxiliary space.} Choose a basis $a_1,\dots,a_r$ of $L(\ell)$ with pairwise distinct pole orders at $P_0$; it exists because $\dim L(j)/L(j-1)\le1$ for every $j$, the leading Laurent coefficient at the rational point $P_0$ being a linear form on $L(j)$ that vanishes on $L(j-1)$; and let $V$ be the set of functions
 \[
 f=\sum_{i=1}^ra_i^M\,b_i^q,\qquad b_i\in L(n).
 \]
@@ -36,7 +36,7 @@ M(N-1)\le\ell M+nq,\qquad N-1\le\ell+\frac{nq}M .
 
 \section{The balance}\label{sec:stepanov-balance}
 
-Before the final choice the error in \eqref{eq:stepanov-count} is $\ell+2gq/M$ with $\ell$ close to $M$: one term grows with the order of vanishing $M$, the other decreases. With $M=1$ the bound reads $N-1\le(2g+1)q+g+1$, whose main term is already too large. The two terms balance at $M=\sqrt q$, and that gives the square-root error. Applied to all finite extensions $\F_{q^r}$, and combined with a lower bound obtained in the same way from a Galois cover and with the rationality of the zeta function, this gives Weil's theorem: the roots of the numerator of $Z(X,T)$ have absolute value $q^{-1/2}$ \cite{bombieri1974}. Adriazola compares Theorem~\ref{thm:stepanov} with computed point counts for the curve $y^2=x^3+x+1$ over $\F_{p^2}$, $5\le p<4000$ \cite[Fig.~2]{adriazola}.
+Before the final choice the error in \eqref{eq:stepanov-count} is $\ell+2gq/M$ with $\ell$ close to $M$: one term grows with the order of vanishing $M$, the other decreases. With $M=1$ the bound reads $N-1\le(2g+1)q+g+1$, whose main term is already too large. The two terms balance at $M=\sqrt q$, and that gives the square-root error. Theorem~\ref{thm:stepanov} is a one-sided bound over large square fields. Weil's theorem follows from it in Bombieri's treatment: the same method applied to $X$ over $\F_{q^r}$ for all large even $r$, together with a lower bound obtained by applying the upper bound to a Galois cover of $X$ and counting through the Galois action, bounds every $|\#X(\F_{q^r})-q^r-1|$ by $O(q^{r/2})$, and the rationality of the zeta function turns this into the statement that its reciprocal roots have absolute value $q^{1/2}$ \cite{bombieri1974}. We cite this and do not reproduce it. Adriazola compares Theorem~\ref{thm:stepanov} with computed point counts for the curve $y^2=x^3+x+1$ over $\F_{p^2}$, $5\le p<4000$ \cite[Fig.~2]{adriazola}.
 
 The dictionary with the rest of the book is the following.
 \begin{center}

@@ -19,7 +19,7 @@ Where they disagree in the written parts, a footnote says so. Appendix C compare
 
 ## Status: draft
 
-`main.pdf` has **127 pages**. It is compiled from `main.tex` with Tectonic 0.17.0. The build has no overfull or underfull boxes, no undefined references, no font warnings and no BibTeX warnings.
+`main.pdf` has **151 pages**. It is compiled from `main.tex` with Tectonic 0.17.0. The build has no overfull or underfull boxes, no undefined references, no font warnings and no BibTeX warnings.
 
 | Part | Chapters | State | Results | With proof | Sketched | Proof to be written |
 |---|---|---|---|---|---|---|
@@ -27,10 +27,10 @@ Where they disagree in the written parts, a footnote says so. Appendix C compare
 | I Statements and the analytic frame | 5 | written | 18 | 16 | 0 | 1 |
 | II Where the idea comes from | 4 | written | 10 | 7 | 0 | 0 |
 | III The accounting of the chain | 4 | written | 7 | 6 | 0 | 0 |
-| IV Finite places: the gain at inert primes | 3 | skeleton | 6 | 0 | 0 | 5 |
-| V The archimedean side | 4 | skeleton | 6 | 0 | 0 | 5 |
-| VI Galois cohomology and p-adic Hodge theory | 5 | skeleton | 19 | 1 | 1 | 10 |
-| VII Records and seesaw identities | 2 | skeleton | 5 | 0 | 0 | 4 |
+| IV Finite places: the gain at inert primes | 3 | written | 7 | 0 | 5 | 0 |
+| V The archimedean side | 4 | written | 7 | 1 | 3 | 2 |
+| VI Galois cohomology and p-adic Hodge theory | 5 | written | 19 | 1 | 2 | 9 |
+| VII Records and seesaw identities | 2 | written | 7 | 0 | 3 | 3 |
 | VIII Host fields and auxiliary primes | 3 | written | 21 | 15 | 4 | 1 |
 | IX Assembly | 3 | written | 8 | 7 | 0 | 1 |
 | X The formalised literature | 1 | skeleton | 0 | 0 | 0 | 0 |
