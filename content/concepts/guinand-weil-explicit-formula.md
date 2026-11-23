@@ -1,49 +1,59 @@
 ## 陈述
 
-把 \(\zeta\) 的非平凡零点写成 \(\rho=\tfrac12+i\gamma_\rho\)（RH 等价于每个 \(\gamma_\rho\) 都是实数）。
+上一节的显式公式各用一个固定的权重。把权重换成一整类检验函数，并把零点一侧与素数一侧对称地写出来，就得到 Guinand–Weil 形式的显式公式。把 \(\zeta\) 的非平凡零点写成 \(\rho=\tfrac12+i\gamma_\rho\)；一般来说 \(\gamma_\rho\) 是复数，黎曼猜想等价于它们都是实数。
 
-**Guinand–Weil 显式公式。** 设 \(h\) 是偶函数，在带 \(|\operatorname{Im}r|\le\tfrac12+\delta\) 中全纯，并且 \(h(r)\ll(1+|r|)^{-1-\delta}\)；令 \(g(u)=\tfrac1{2\pi}\int_{\mathbb R}h(r)e^{-iru}\,dr\)，即 \(h(r)=\int g(u)e^{iru}\,du\)。则
+定理（Guinand–Weil 显式公式）。设 \(h\) 是偶函数，对某个 \(\delta>0\) 在带 \(|\operatorname{Im}r|\le\tfrac12+\delta\) 中全纯，并在带中满足 \(h(r)\ll(1+|r|)^{-1-\delta}\)。令 \(g(u)=\frac1{2\pi}\int_{\mathbb R}h(r)e^{-iru}\,dr\)，于是 \(h(r)=\int_{\mathbb R}g(u)e^{iru}\,du\)，\(g\) 也是偶函数。则
 \[
 \sum_\rho h(\gamma_\rho)=h\bigl(\tfrac i2\bigr)+h\bigl(-\tfrac i2\bigr)-g(0)\log\pi+\frac1{2\pi}\int_{\mathbb R}h(r)\,\frac{\Gamma'}{\Gamma}\Bigl(\frac14+\frac{ir}2\Bigr)dr-2\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\,g(\log n),
 \]
-零点按重数计。右边依次是：\(\zeta\) 在 \(s=1\) 的极点与 \(s=0\)（经由函数方程）的贡献、阿基米德项（来自 \(\pi^{-s/2}\Gamma(s/2)\)，[[gamma-function]]）、素数项。若 \(g\) 光滑且支撑紧，\(h\) 自动满足条件，这是 Weil 采用的检验函数类。
+零点按重数计，左边绝对收敛。右边依次是 \(\zeta\) 在 \(s=1\) 的极点与经函数方程对称过来的 \(s=0\) 的贡献、来自 \(\Gamma\) 因子 \(\pi^{-s/2}\Gamma(s/2)\)（[[gamma-function]]）的阿基米德项，以及素数项。若 \(g\) 光滑、为偶函数且支撑紧，则 \(h\) 是整函数，并在每条水平带内迅速衰减，自动满足条件；这是最常用的一类检验函数。
 
-**证明的想法。** 把 \(\sum_\rho h(\gamma_\rho)\) 写成 \(\tfrac{\xi'}{\xi}\) 乘以 \(h\bigl(-i(s-\tfrac12)\bigr)\) 沿矩形边界的积分，\(\xi\) 是完全 \(\zeta\) 函数（[[completed-zeta]]）；用函数方程把左边线换到右边线，在右边线上展开 \(-\zeta'/\zeta=\sum\Lambda(n)n^{-s}\)（[[log-derivative-l]]）并逐项积分，每个 \(n\) 给出 \(g(\pm\log n)\)，\(\Gamma\) 因子给出阿基米德项。条件“\(h\) 在 \(|\operatorname{Im}r|\le\tfrac12+\delta\) 中全纯”保证 \(h(\pm\tfrac i2)\) 有定义，这两点对应 \(s=1\) 与 \(s=0\)。与 [[explicit-formula]] 的区别只在检验函数：那里是 \((x/n-1)_+\) 这样的具体权重，这里是一整类函数，两边的地位完全对称。
+## 证明
+
+记 \(H(s)=h\bigl(-i(s-\tfrac12)\bigr)\)，于是 \(H(\tfrac12+ir)=h(r)\)，而 \(h\) 为偶函数意味着 \(H(1-s)=H(s)\)。设 \(\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)\) 是 [[completed-zeta]]，它是整函数，零点恰是非平凡零点，并且 \(\xi(1-s)=\xi(s)\)。取 \(0<\eta<\delta\)，沿竖边 \(\operatorname{Re}s=-\eta\)、\(\operatorname{Re}s=1+\eta\) 与避开零点的水平边 \(\operatorname{Im}s=\pm T_j\) 积分 \(\frac1{2\pi i}\frac{\xi'}{\xi}(s)H(s)\)。在水平边上 \(\xi'/\xi=O(\log^2T_j)\)，而 \(H\) 按 \(T_j^{-1-\delta}\) 衰减，所以水平边的积分趋于 0。由留数定理，再在左边的积分中代换 \(s\mapsto1-s\)，用 \(\frac{\xi'}{\xi}(1-s)=-\frac{\xi'}{\xi}(s)\) 与 \(H(1-s)=H(s)\)，得
+\[
+\sum_\rho h(\gamma_\rho)=\frac2{2\pi i}\int_{(1+\eta)}\frac{\xi'}{\xi}(s)H(s)\,ds,\qquad \frac{\xi'}{\xi}(s)=\frac1s+\frac1{s-1}-\frac12\log\pi+\frac12\frac{\Gamma'}{\Gamma}\Bigl(\frac s2\Bigr)+\frac{\zeta'}{\zeta}(s).
+\]
+四部分分别计算。在 \(\operatorname{Re}s=1+\eta\) 上把 \(\frac{\zeta'}{\zeta}\) 展开成 \(-\sum\Lambda(n)n^{-s}\)（[[log-derivative-l]]）并逐项积分；每一项 \(n^{-s}H(s)\) 在带中全纯，积分线可以移到 \(\operatorname{Re}s=\tfrac12\)，得 \(\frac1{2\pi}\int h(r)n^{-1/2-ir}\,dr=n^{-1/2}g(\log n)\)，合起来是素数项。其余三部分都把积分线移到 \(\operatorname{Re}s=\tfrac12\)。\(\Gamma\) 因子与 \(-\tfrac12\log\pi\) 在直线 \(\operatorname{Re}s=\tfrac12\) 上给出阿基米德项与 \(-g(0)\log\pi\)，因为 \(\frac1{2\pi}\int h=g(0)\)。移动 \(\frac1s+\frac1{s-1}\) 那一项时越过极点 \(s=1\)，得 \(2H(1)=2h(-\tfrac i2)=h(\tfrac i2)+h(-\tfrac i2)\)；剩下的直线积分中 \(\frac1{1/2+ir}+\frac1{-1/2+ir}\) 是 \(r\) 的奇函数，与偶函数 \(h\) 相乘后积分为 0。
 
 ## 直观理解
 
-公式是零点一侧与素数一侧之间的“Fourier 对偶”：零点的纵坐标 \(\gamma_\rho\) 用 \(h\) 测，素数幂的对数 \(\log n\) 用 \(g=\check h\) 测。\(g\) 的支撑越窄，素数项越少：支撑在 \((-\log2,\log2)\) 内时素数项全部消失，零点之和只由极点与 \(\Gamma\) 因子决定。这种对称的写法让“正性”成为自然的问题：若 \(h\) 在实轴上非负，RH 下左边每一项都非负，于是右边的素数与阿基米德组合必须非负。这就是 [[weil-positivity-criterion|Weil 正性判据]]。
+公式是零点一侧与素数一侧之间的 Fourier 对偶：零点的纵坐标 \(\gamma_\rho\) 用 \(h\) 来量，素数幂的对数 \(\log n\) 用 \(g\) 来量。\(g\) 的支撑越窄，进入公式的素数越少；支撑在 \((-\log2,\log2)\) 内时素数项全部消失，零点上的加权和只由极点项与 \(\Gamma\) 因子决定。对称的写法也让正性成为自然的问题：若 \(k\) 是实值的光滑紧支撑函数，\(g=k*\tilde k\)（\(\tilde k(u)=k(-u)\)）是偶函数，而 \(h=|\hat k|^2\) 在实轴上非负。黎曼猜想下左边每一项都非负，于是右边对所有这样的 \(g\) 非负；反过来这种正性也推出黎曼猜想，这就是 [[weil-positivity-criterion]]。
 
-**它的另一个用途是数零点。** 取 \(h(r)=\phi\bigl((r-t)/\delta\bigr)+\phi\bigl((r+t)/\delta\bigr)\)，\(\phi\) 是集中在 0 附近的偶函数，左边是高度 \(t\) 附近宽约 \(\delta\) 的窗口里零点的加权个数（由对称性 \(\gamma\mapsto-\gamma\) 计了两次）。右边的阿基米德项与 \(-g(0)\log\pi\) 合起来给出主项 \(\tfrac{\delta}{\pi}\log\tfrac t{2\pi}\int\phi\)，即高度 \(t\) 附近每单位长度约有 \(\tfrac1{2\pi}\log\tfrac t{2\pi}\) 个零点，与零点计数（[[zero-counting-riemann-von-mangoldt]]）一致；素数项给出涨落。零点间距的统计（对关联与 \(n\) 级关联）就是这样从这个公式出发，并靠限制 \(g\) 的支撑来控制素数项。
+上一节的平滑形式也是这个公式的一个实例，只是落在函数类的边上。由那里的定理 3 与零点关于 \(\gamma\mapsto-\gamma\) 的对称性，
+\[
+G(x)-\log2\pi+T(x)=\sqrt x\sum_\rho h_x(\gamma_\rho),\qquad h_x(r)=\frac{\cos(r\log x)}{\tfrac14+r^2},
+\]
+其中 \(T(x)\) 是平凡零点的贡献。\(h_x\) 是偶函数，却在 \(r=\pm\tfrac i2\) 有极点，所以不在上面的函数类里。这两个极点对应 \(s=1\) 与 \(s=0\)，正是 \(G\) 的定义中减去的主项 \(x\log x-(1+\gamma)x\) 与常数 \(\log2\pi\) 的来源。
+
+公式还用来研究零点的分布。取 \(h(r)=\phi\bigl((r-t)/\Delta\bigr)+\phi\bigl((r+t)/\Delta\bigr)\)，\(\phi\) 是集中在 0 附近、Fourier 变换支撑紧的偶函数，左边就是高度 \(t\) 附近宽约 \(\Delta\) 的窗口里零点的加权个数（由对称性计了两次）。右边的阿基米德项与 \(-g(0)\log\pi\) 合起来约为 \(\frac\Delta\pi\log\frac t{2\pi}\int\phi\)，即高度 \(t\) 附近每单位长度约有 \(\frac1{2\pi}\log\frac t{2\pi}\) 个零点，与 [[zero-counting-riemann-von-mangoldt]] 一致；素数项给出涨落。零点间距的统计（[[pair-correlation-random-matrices]]）就从这里出发，靠限制 \(g\) 的支撑来控制素数项。
 
 ## 例子
 
-**三角形检验函数。** 取 \(k=\mathbf 1_{[-a,a]}\) 与 \(g=k*\tilde k\)（\(\tilde k(u)=\overline{k(-u)}\)），即三角形 \(g(u)=(2a-|u|)_+\)；则 \(h(r)=\bigl(\tfrac{2\sin ar}{r}\bigr)^2\ge0\)（\(r\) 实）。各项可以手算或简单数值积分：
-- \(h(\tfrac i2)=h(-\tfrac i2)=\bigl(2\sinh\tfrac a2\bigr)^2/\tfrac14=16\sinh^2\tfrac a2\)，两者之和 \(16(\cosh a-1)\)；
-- \(g(0)\log\pi=2a\log\pi\)；
-- 素数项只含 \(\log n<2a\) 的 \(n\)。
+取 \(k=\mathbf 1_{[-a,a]}\)，则 \(g=k*\tilde k\) 是三角形 \(g(u)=(2a-|u|)_+\)，\(h(r)=\bigl(\frac{2\sin ar}{r}\bigr)^2\)。\(h\) 是整函数，在每条水平带内是 \(O(|r|^{-2})\)，满足定理的条件，并且在实轴上非负。各项都可以算出来：\(h(\pm\tfrac i2)=\bigl(4\sinh\tfrac a2\bigr)^2\)，两者之和是 \(32\sinh^2\tfrac a2=16(\cosh a-1)\)；\(-g(0)\log\pi=-2a\log\pi\)；素数项只含 \(\log n<2a\) 的 \(n\)；阿基米德项用数值积分。下表列出各项带符号的贡献，左边用前 2000 个零点的和加上尾项的估计 \(\frac2\pi\bigl(\log\frac T{2\pi}+1\bigr)/T\)（\(T\approx2515\)）。
 
-| \(a\) | \(h(\pm\tfrac i2)\) 之和 | \(g(0)\log\pi\) | 阿基米德项 | 素数项 | 右边 | 左边（600 个零点加尾项估计） |
+| \(a\) | \(h(\tfrac i2)+h(-\tfrac i2)\) | \(-g(0)\log\pi\) | 阿基米德项 | 素数项 | 右边 | 左边 |
 |---|---|---|---|---|---|---|
-| \(\tfrac12\log2\) | \(12\sqrt2-16\approx0.9706\) | \(\log2\log\pi\approx0.7935\) | \(\approx-0.0500\) | \(0\) | \(\approx0.1271\) | \(\approx0.1268\) |
-| \(\log2\) | \(4\) | \(\approx1.5869\) | \(\approx-1.2720\) | \(\approx1.0444\) | \(\approx0.0966\) | \(\approx0.0964\) |
+| \(\tfrac12\log2\) | \(12\sqrt2-16\approx0.9706\) | \(-0.7935\) | \(-0.0500\) | \(0\) | \(0.1271\) | \(0.1270\) |
+| \(\log2\) | \(4\) | \(-1.5869\) | \(-1.2720\) | \(-1.0444\) | \(0.0966\) | \(0.0965\) |
 
-第二行的素数项是 \(2\bigl(\tfrac{\log2}{\sqrt2}\log2+\tfrac{\log3}{\sqrt3}(2\log2-\log3)\bigr)\)，来自 \(n=2,3\)（\(n=4\) 在支撑的边界上，\(g(\log4)=0\)）。两边在千分之一以内相符，差距来自零点和的尾项估计。第一行没有任何素数参与，等式仍然成立。
+第二行的素数项是 \(-2\bigl(\frac{\log2}{\sqrt2}\log2+\frac{\log3}{\sqrt3}\log\frac43\bigr)\)，来自 \(n=2,3\)；\(n=4\) 落在支撑的边界上，\(g(\log4)=0\)。两边相差约 \(10^{-4}\)，来自尾项估计的粗糙。第一行没有任何素数参与，等式照样成立。
 
 ## 在本问题中的作用
 
-- **最终的路线不用它。** 第一部的判据只用 \(G\) 的 Mellin 变换与它在零点处的留数（[[mellin-transform-chebyshev]]、[[windowed-landau-criterion]]）{{status:paper}}。
-- **公告的时间线。** 第 5 条在“改用 \(G\)”的同时写道 Guinand–Weil 公式“有正确的符号”，并提到用一个“方差”型检验函数让式子看起来像迹公式（[[timeline-final-grh]]）。一个自然的读法是 \(g=k*\tilde k\) 这样使 \(h=|\hat k|^2\) 的检验函数，正如上面的例子；公告没有解释，本站未核实 {{status:unverified}}。第 4、6 条的 \(W(\cdot)\ge0\) 见[[weil-positivity-criterion]]与[[stepanov-determinant-idea]]。
+在黎曼猜想的理论里，Guinand–Weil 公式是讨论正性与零点统计的标准形式：Weil 正性判据把黎曼猜想写成一个二次型的正性，零点的对关联与随机矩阵的比较也从它出发。它也是与有限域情形类比的桥梁。对有限域上的曲线，同样形状的公式就是 Lefschetz 迹公式 \(\#C(\mathbb F_{q^n})=q^n+1-\sum_i\alpha_i^n\)（[[grothendieck-lefschetz-trace]]），相应的正性在那里是代数曲面上相交理论的一个定理，曲线上的黎曼猜想就是这样证明的（[[function-field-analogy]]）。
+
+证明路线不用这个公式的一般形式。它只用一个检验函数，即 \(G\) 的斜坡权，而且只用 \(G\) 的 Mellin 变换的极点位置与留数（[[windowed-landau-criterion]]）；正性进入的地方是实零点处的留数为正，而不是 \(h\ge0\)。这条路线怎样从 Guinand–Weil 的写法转到斜坡权，见[[lambda-smoothing-idea]]。
 
 ## 常见误区
 
-- **规范化各不相同。** 有的书用 \(\hat f(s)\) 在零点 \(\rho\) 处取值（乘性变量），有的用 \(h(\gamma_\rho)\)（加性变量），Fourier 变换的 \(2\pi\) 放的位置也不同；常数项 \(-g(0)\log\pi\) 与素数项的因子 2 随之改变。上面的形式经过了数值核对。
-- **\(\gamma_\rho\) 不一定是实数。** 公式本身是无条件的；只有在 RH 下 \(\gamma_\rho\) 才都是实数，\(h(\gamma_\rho)\ge0\) 才有意义。
-- **不是新的信息。** 它与经典显式公式等价，只是对称地允许一整类检验函数；关于零点的任何结论仍要另找正性或大小的来源。
+规范化各不相同：有的写法在零点 \(\rho\) 处取一个 Mellin 型变换的值（乘性变量），有的像这里取 \(h(\gamma_\rho)\)（加性变量），Fourier 变换中 \(2\pi\) 的位置也不同，常数项 \(-g(0)\log\pi\) 与素数项的因子 2 随之改变；例子中的数值可以用来核对这里的常数。定理要求 \(h\)（等价地 \(g\)）是偶函数；对一般的 \(h\)，因为零点集关于 \(\gamma\mapsto-\gamma\) 对称，先把 \(h\) 换成它的偶部 \(\tfrac12\bigl(h(r)+h(-r)\bigr)\) 再用公式。公式本身是无条件的，\(\gamma_\rho\) 不必是实数；只有在黎曼猜想下 \(h(\gamma_\rho)\ge0\) 才有意义。最后，它与经典的显式公式等价，只是允许一整类检验函数；关于零点的任何结论，仍要另找正性或大小的来源。
 
 ## 出处
 
-- Guinand 1948（A summation formula in the theory of prime numbers）；Weil 1952（Sur les “formules explicites” de la théorie des nombres premiers）。
-- Iwaniec–Kowalski 2004（*Analytic Number Theory*）：显式公式的一般形式。
-- Rudnick–Sarnak 1996（Zeros of principal L-functions and random matrix theory）：上面采用的规范化。
-- 公告（alpoge-remark）第 3–4 页，时间线第 4、5、6 条。
+- Guinand 1948（A summation formula in the theory of prime numbers）；Weil 1952（Sur les « formules explicites » de la théorie des nombres premiers）。
+- Weil 1948：有限域上曲线的黎曼猜想。
+- Iwaniec–Kowalski 2004：显式公式的一般形式。
+- Rudnick–Sarnak 1996：这里采用的规范化。
+- alpoge-remark 第 3–4 页，时间线第 4–6 条（与这条证明路线的联系）。
+- 数值：零点用 mpmath 计算，阿基米德项用数值积分。

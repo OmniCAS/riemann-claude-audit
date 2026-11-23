@@ -90,7 +90,9 @@ export function renderMarkdown(source, resolve, { missingLinks = "link", pageTit
       const id = rawId.trim();
       const target = resolve?.(id);
       // A concept's title may contain formulas: they are set aside like those of the text.
-      const label = text ?? String(target?.title ?? id).replace(/\\\([\s\S]*?\\\)/g, stashMath(false));
+      // A bare link shows the target's title without a leading article (“the [[euler-product]]”
+      // must not read “the The Euler product”); its formulas are set aside like those of the text.
+      const label = text ?? String(target?.title ?? id).replace(/^The\s+/, "").replace(/\\\([\s\S]*?\\\)/g, stashMath(false));
       return `[${escapeLinkLabel(label)}](${target?.href ?? `#/c/${id}`})`;
     });
   for (const [token, value] of fragments) prepared = prepared.replaceAll(token, () => value);
