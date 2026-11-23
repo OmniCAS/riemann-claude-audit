@@ -320,8 +320,8 @@ concepts:
   plan: 定义收敛横坐标与绝对收敛横坐标，给出系数为 1、\(\chi(n)\)、\(\Lambda(n)\) 的例子，并说明 Dirichlet 级数的乘积对应系数的 Dirichlet 卷积。
   spine: parts/01-analytic/03-background.tex
 - id: gamma-function
-  title: \(\Gamma\) 函数与 \(\Gamma_{\mathbb{R}}\)
-  en: The Gamma function and \(\Gamma_{\mathbb{R}}\)
+  title: 'Gamma 函数'
+  en: 'The Gamma function'
   layer: part-problem
   kind: background
   status: mathlib
@@ -342,7 +342,7 @@ concepts:
   plan: 用恒等定理说明延拓的唯一性，以 \(\zeta\) 为例说明“级数之外的值”的含义，并提示形式化中在极点处取约定值的做法。
   spine: parts/01-analytic/03-background.tex
 - id: riemann-zeta-function
-  title: 黎曼 \(\zeta\) 函数
+  title: '黎曼 zeta 函数'
   en: The Riemann zeta function
   layer: part-problem
   kind: definition
@@ -365,8 +365,8 @@ concepts:
   plan: 证明 Euler 乘积，说明它如何给出 \(\operatorname{Re} s>1\) 的非零性，并引出 Dirichlet L 函数的 Euler 乘积与非本原特征多出的 Euler 因子。
   spine: parts/01-analytic/03-background.tex
 - id: euler-mascheroni-constant
-  title: Euler 常数与 \(\zeta\) 在 1 处的展开
-  en: Euler's constant and the expansion of \(\zeta\) at 1
+  title: 'Euler 常数'
+  en: 'Euler''s constant'
   layer: part-problem
   kind: background
   status: mathlib
@@ -376,7 +376,7 @@ concepts:
   plan: 推导 \(\zeta\) 在 \(s=1\) 的 Laurent 展开，说明 \((s-1)\zeta(s)\) 在 1 处可去且导数为 \(\gamma\)，以及这一事实在平滑 Chebyshev 函数归一化中的作用。
   spine: parts/01-analytic/05-chebyshev.tex
 - id: hurwitz-zeta
-  title: Hurwitz \(\zeta\) 函数
+  title: 'Hurwitz zeta 函数'
   en: The Hurwitz zeta function
   layer: part-problem
   kind: definition
@@ -387,8 +387,8 @@ concepts:
   plan: 定义 Hurwitz \(\zeta\) 并给出其延拓，说明由它构造 \(L(s,\chi)\) 的方式与共轭关系 \(L(\bar{s},\bar{\chi})=\operatorname{conj} L(s,\chi)\)。
   spine: parts/01-analytic/03-background.tex
 - id: functional-equation-zeta
-  title: \(\zeta\) 的函数方程
-  en: The functional equation of \(\zeta\)
+  title: 'zeta 函数的函数方程'
+  en: 'The functional equation of the zeta function'
   layer: part-problem
   kind: theorem
   status: mathlib
@@ -398,7 +398,7 @@ concepts:
   plan: 用 \(\theta\) 函数的 Poisson 求和证明函数方程，写出对称形式与非对称形式 (M1)(M3)，并说明末端推导如何用它把左半平面的零点反射到右半平面。
   spine: parts/01-analytic/03-background.tex
 - id: completed-zeta
-  title: 完全 \(\zeta\) 函数
+  title: '完全 zeta 函数'
   en: The completed zeta function
   layer: part-problem
   kind: definition
@@ -420,8 +420,8 @@ concepts:
   plan: 由函数方程推出平凡零点，说明 \(s=0\) 不是零点（\(\zeta(0)=-1/2\)），并对照 (S1) 中 “s 不是 \(-2(n+1)\)” 的写法。
   spine: parts/01-analytic/04-endgame.tex
 - id: zeta-nonvanishing-re-one
-  title: \(\zeta\) 在 \(\operatorname{Re} s\ge1\) 不为零
-  en: Non-vanishing of \(\zeta\) on \(\operatorname{Re} s \ge 1\)
+  title: 'zeta 函数在 \(\operatorname{Re}s=1\) 上没有零点'
+  en: 'No zeros of the zeta function on \(\operatorname{Re}s=1\)'
   layer: part-problem
   kind: theorem
   status: mathlib
@@ -460,7 +460,7 @@ concepts:
   kind: theorem
   status: classical
   summary: 完全 \(\zeta\) 函数与完全 \(L\) 函数是一阶整函数，可写成对零点的乘积，从而 \(L'/L\) 有对零点的部分分式展开。
-  deps: [completed-zeta]
+  deps: [completed-zeta, completed-dirichlet-l-function, borel-caratheodory]
   sources: [Davenport 2000]
   plan: 陈述 \(\xi(s)\) 与 \(\xi(s,\chi)\) 的乘积展开，导出 \(L'/L\) 的部分分式公式，为显式公式与 \(L'/L(1,\chi)\) 的界做准备。
   spine: parts/01-analytic/03-background.tex
@@ -620,13 +620,13 @@ concepts:
   plan: 用 \(\theta\) 函数证明函数方程，给出根数公式，并说明末端推导只把它用作“零点对应零点”（`RHAudit.prim_reflect`），不需要根数非零或模为 1。
   spine: parts/01-analytic/03-background.tex
 - id: l-nonvanishing-re-one
-  title: \(L(s,\chi)\) 在 \(\operatorname{Re} s\ge1\) 不为零
-  en: Non-vanishing of \(L(s,\chi)\) on \(\operatorname{Re} s \ge 1\)
+  title: '\(L\) 函数在 \(\operatorname{Re}s=1\) 上没有零点'
+  en: 'No zeros of L-functions on \(\operatorname{Re}s=1\)'
   layer: part-problem
   kind: theorem
   status: mathlib
   summary: 对一切 Dirichlet 特征，\(L(s,\chi)\ne0\) 在 \(\operatorname{Re} s\ge1\) 成立（平凡特征除去 \(s=1\)），其中 \(L(1,\chi)\ne0\) 是 Dirichlet 定理的核心。
-  deps: [dirichlet-l-function]
+  deps: [dirichlet-l-function, landau-nonnegative-coefficients]
   sources: [Davenport 2000, Mathlib DirichletCharacter.LFunction_ne_zero_of_one_le_re]
   plan: 给出 \(L(1,\chi)\ne0\) 的证明（复特征与实特征分开），说明它在平滑 Chebyshev 函数定义中 \(L'/L(1,\chi)\) 有意义的作用。
   spine: parts/01-analytic/03-background.tex
@@ -665,19 +665,19 @@ concepts:
   plan: 定义 \(\Lambda\) 并证明恒等式 \(\Lambda*1=\log\)，说明它为何比素数指示函数更适合解析方法。
   spine: parts/01-analytic/03-background.tex
 - id: log-derivative-l
-  title: \(\zeta\) 与 \(L\) 的对数导数
-  en: Logarithmic derivatives of \(\zeta\) and L
+  title: '对数导数'
+  en: 'Logarithmic derivatives'
   layer: part-problem
   kind: theorem
   status: mathlib
   summary: 在 \(\operatorname{Re} s>1\) 有 \(-\zeta'/\zeta(s)=\sum\Lambda(n)n^{-s}\) 与 \(-L'/L(s,\chi)=\sum\Lambda(n)\chi(n)n^{-s}\)，把素数和与 \(L\) 函数的零点联系起来。
-  deps: [von-mangoldt-function, euler-product, dirichlet-l-function]
+  deps: [von-mangoldt-function, euler-product, dirichlet-l-function, l-nonvanishing-re-one]
   sources: [Davenport 2000]
   plan: 由 Euler 乘积取对数导数，说明零点在 \(-L'/L\) 中产生留数为阶数的极点，这是窗口 Landau 判据的核心机制。
   spine: parts/01-analytic/03-background.tex
 - id: chebyshev-functions
-  title: Chebyshev 函数 \(\psi\) 与 \(\theta\)
-  en: Chebyshev's functions \(\psi\) and \(\theta\)
+  title: 'Chebyshev 函数'
+  en: 'Chebyshev''s functions'
   layer: part-problem
   kind: definition
   status: classical
@@ -693,7 +693,7 @@ concepts:
   kind: definition
   status: classical
   summary: \(\psi(x,\chi)=\sum_{n\le x}\Lambda(n)\chi(n)\) 在 \(\chi\) 非平凡时为 o(x)，GRH 对 \(\chi\) 等价于 \(\psi(x,\chi)=O(x^{1/2+\varepsilon})\)。
-  deps: [chebyshev-functions, dirichlet-character]
+  deps: [chebyshev-functions, dirichlet-character, character-orthogonality, l-nonvanishing-re-one, explicit-formula]
   sources: [Davenport 2000]
   plan: 定义 \(\psi(x,\chi)\)，用特征正交把它与算术级数中的素数计数联系，并说明 \(G_{\chi}\) 与 \(\psi(u,\chi)\) 的部分求和关系。
   spine: parts/01-analytic/05-chebyshev.tex
@@ -715,7 +715,7 @@ concepts:
   kind: method
   status: classical
   summary: 用权重 \((x/n-1)_+\) 等光滑函数代替截断，相应 Mellin 核为 \(x^s/(s(s-1))\)，使零点和绝对收敛、误差易于控制。
-  deps: [chebyshev-functions, partial-summation]
+  deps: [chebyshev-functions, partial-summation, log-derivative-l, mellin-transform]
   sources: [公告 item 5]
   plan: 比较截断和、Cesàro/Riesz 平均与 \((x/n-1)_+\) 权重，计算其 Mellin 核，并指出公告时间线第 5 条写下的函数正是开发的 \(G_{\zeta}\)。
   spine: parts/01-analytic/05-chebyshev.tex
@@ -726,7 +726,7 @@ concepts:
   kind: theorem
   status: classical
   summary: \(\sum_{p\le x}\log p/p=\log x+O(1)\) 与 \(\sum_{p\le x}1/p=\log \log x+M+o(1)\)，是素数和的初等上界。
-  deps: [chebyshev-functions]
+  deps: [chebyshev-functions, von-mangoldt-function, partial-summation]
   sources: [标准教材]
   plan: 陈述 Mertens 三个估计并给出初等证明，说明开发在选取辅助素数对时引用它们的位置。
   spine: parts/01-analytic/03-background.tex
@@ -737,7 +737,7 @@ concepts:
   kind: theorem
   status: classical
   summary: 显式公式把 \(\psi(x)\) 写成 \(x-\sum_{\rho}x^{\rho}/\rho+(\text{低阶项})\)，即素数和等于主项减去对非平凡零点的振荡和。
-  deps: [log-derivative-l, hadamard-product, chebyshev-functions]
+  deps: [log-derivative-l, hadamard-product, chebyshev-functions, smoothed-prime-sums, zero-counting-riemann-von-mangoldt]
   sources: [Davenport 2000, Montgomery–Vaughan 2007, 文献归属笔记]
   plan: 推导 \(\psi(x)\) 与平滑版本的显式公式，说明平滑 \(G_{\zeta}(x)=-\sum_{\rho} x^{\rho}/(\rho(\rho-1))+O(1)\) 的形式，并指出开发本身没有证明显式公式，只证明了所需的 Mellin 恒等式。
   spine: parts/01-analytic/05-chebyshev.tex
@@ -748,7 +748,7 @@ concepts:
   kind: theorem
   status: classical
   summary: 对一般检验函数 \(f\)，\(\sum_{\rho} \hat{f}(\rho)\) 等于素数上的和加上阿基米德项，是把正性问题与零点联系的对称形式。
-  deps: [explicit-formula]
+  deps: [explicit-formula, completed-zeta, log-derivative-l, gamma-function]
   sources: [标准教材, 公告 item 5, 文献归属笔记]
   plan: 陈述 Weil 形式的显式公式与检验函数类，说明公告提到的“Guinand–Weil 有正确的符号”以及方差检验函数技巧的含义。
   spine: parts/01-analytic/03-background.tex
@@ -770,7 +770,7 @@ concepts:
   kind: theorem
   status: classical
   summary: RH 等价于 \(\psi(x)=x+O(x^{1/2+\varepsilon})\)，GRH 对 \(\chi\) 等价于 \(\psi(x,\chi)=O(x^{1/2+\varepsilon})\)；一侧的界由 Landau 型论证已足以推出零点区域。
-  deps: [explicit-formula, riemann-hypothesis]
+  deps: [explicit-formula, riemann-hypothesis, mellin-transform-chebyshev]
   sources: [Titchmarsh 1986]
   plan: 证明 RH 推出平方根误差，再证明逆向（误差界推出零点区域），并强调后者只需单侧界，这正是第一部解析框架的切入点。
   spine: parts/01-analytic/05-chebyshev.tex
@@ -858,7 +858,7 @@ concepts:
   kind: theorem
   status: classical
   summary: 若 Dirichlet 级数（或 Mellin 积分）的系数非负，则其收敛横坐标处的实点必为奇点，因此单侧界就能推出零点区域。
-  deps: [dirichlet-series, mellin-transform]
+  deps: [dirichlet-series, mellin-transform, laplace-transform]
   sources: [Landau 1905, Widder 1941]
   plan: 陈述 Landau 定理并给出 Taylor 系数非负的证明，说明它如何把 “\(G\le Cx^{\theta}\)” 变成 “\(\operatorname{Re} s>\theta\) 无零点”，以及为什么在窗口情形必须换一种论证。
   spine: parts/01-analytic/03-background.tex
@@ -1650,13 +1650,13 @@ concepts:
   plan: 陈述定理与它的推论 \(\ell(D)\ge \deg D+1-g\)，在射影直线与椭圆曲线上验证，说明 Stepanov 方法怎样用它数出辅助函数空间的维数，从而在给定极点阶下强加高阶零点。
   spine: parts/02-ideas/08-background.tex
 - id: zeta-function-of-curve
-  title: 曲线的 \(\zeta\) 函数
+  title: '曲线的 zeta 函数'
   en: The zeta function of a curve
   layer: part-problem
   kind: definition
   status: classical
   summary: \(Z(C,T)=\exp(\Sigma\#C(F_{q^n})T^n/n)\) 是 \(T\) 的有理函数 \(P(T)/((1-T)(1-qT))\)，\(P\) 的次数为 2g。
-  deps: [curves-over-finite-fields, riemann-zeta-function]
+  deps: [curves-over-finite-fields, riemann-zeta-function, riemann-roch-curves]
   sources: [标准教材]
   plan: 定义曲线的 \(\zeta\) 函数，证明有理性与函数方程（Riemann–Roch），说明其 RH 是 \(P\) 的根的绝对值为 \(q^{-1/2}\)。
   spine: parts/02-ideas/08-background.tex
@@ -1722,7 +1722,7 @@ concepts:
   kind: theorem
   status: classical
   summary: Deligne–Katz 的等分布定理用几何单值群描述一族特征和的角度分布，Katz 的方法常配合 Bertini 与 Gabber 型超曲面论证。
-  deps: [weil-conjectures]
+  deps: [weil-conjectures, grothendieck-lefschetz-trace]
   sources: [标准教材, 公告 item 5]
   plan: 陈述 Deligne 等分布定理，解释公告提到的 Katz、Gabber 超曲面与 Bertini 中间上同调符号的背景，并标明这些思路未在代码中定位。
   spine: parts/02-ideas/08-background.tex
@@ -6472,8 +6472,8 @@ concepts:
   plan: 陈述两条事实，演示开发中的“中国剩余步”如何构造满足 q|d+1 且小奇素数都整除 d+1 的剩余类。
   spine: parts/08-hosts/32-hosts.tex
 - id: zero-free-region-zeta
-  title: \(\zeta\) 的零点区域
-  en: The zero-free region of \(\zeta\)
+  title: 'zeta 函数的零点区域'
+  en: 'The zero-free region of the zeta function'
   layer: part-problem
   kind: theorem
   status: classical
@@ -6555,7 +6555,7 @@ concepts:
   kind: theorem
   status: classical
   summary: 无对数零密度估计 \(\sum_{q\le Q}\sum_{\chi} N(\sigma,T,\chi)\ll(Q^{2}T)^{c(1-\sigma)}\) 是 Linnik 定理与 Gallagher 型素数定理的核心。
-  deps: [zero-density-estimates, large-sieve]
+  deps: [zero-density-estimates, large-sieve, turan-power-sum]
   sources: [Iwaniec–Kowalski 2004]
   plan: 陈述 Linnik 与 Gallagher 的无对数形式，说明它与大筛法的关系，以及尚未核对其形式证明的位置。
   spine: parts/08-hosts/30-background.tex
@@ -6588,7 +6588,7 @@ concepts:
   kind: theorem
   status: classical
   summary: 圆盘上全纯函数的模由其实部的上界控制，是在零点区域内估计 \(L'/L\) 的常用工具。
-  deps: []
+  deps: [cauchy-estimates]
   sources: [标准教材]
   plan: 陈述引理与其推论（对数导数的局部估计），说明它在 “方盒内 \(L'/L\)” 估计中的作用。
   spine: parts/08-hosts/30-background.tex
@@ -11563,7 +11563,7 @@ concepts:
   kind: theorem
   status: classical
   summary: '黎曼猜想等价于 \(\lambda_n=\sum_\rho\bigl(1-(1-1/\rho)^n\bigr)\) 对一切 \(n\ge1\) 都非负；这是零点的一个正性条件。'
-  deps: [riemann-hypothesis, hadamard-product]
+  deps: [riemann-hypothesis, hadamard-product, completed-zeta]
   sources: [待补出处]
 - id: nyman-beurling-criterion
   title: Nyman–Beurling 判据
