@@ -3352,3 +3352,15 @@ a.wiki.stub { border-bottom-style: dotted; }
   font-size: 13px;
   line-height: 1.55;
 }
+
+/* One title per link, so that inline formulas stay on the line of the title. */
+.book-title { min-width: 0; }
+.book-title .katex { white-space: nowrap; }
+.book-volume {
+  margin: 14px 8px 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+}

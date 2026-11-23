@@ -18,18 +18,17 @@
 
 claim:
   zh: |-
-    黎曼猜想说：Riemann \(\zeta\) 函数的非平凡零点都在直线 \(\operatorname{Re}s=\tfrac12\) 上。2026 年 11 月公布的一份 Lean 4 开发（175,187 个文件，约 1737 万行，建立在 Mathlib 之上）**声称**形式化证明了它，并推广到 Dirichlet L 函数的广义黎曼猜想。
+    黎曼猜想断言：黎曼 zeta 函数 \(\zeta(s)=\sum_{n\ge1}n^{-s}\) 的非平凡零点都在直线 \(\operatorname{Re}s=\tfrac12\) 上。它由黎曼在 1859 年提出，是素数分布理论的核心：它等价于素数计数函数与其平滑近似之差只有 \(\sqrt x\log x\) 的量级。一百六十多年来，人们证明了零点无区域、临界线上有正比例的零点、有限域上的类比，也把猜想验证到了很高的高度，但猜想本身仍未解决。
 
-    核验到的程度要分层说。**本站 comparator 认证**：从“所有 Dirichlet L 函数在 \(\operatorname{Re}s>\tfrac12\) 上非零”推出五个最终陈述的末端推导 {{status:certified}}。**第三方机器核验、本站未复现**：整个开发的构建、公理输出、逐模块内核重放、多个独立检查器与两种陈述比对都已报告通过，它们覆盖开发的每一个声明；官方内核对完整导出的检查与 `lake comparator` 全流程截至 2026-11-22 16:20 UTC 仍在运行 {{status:third-party}}。**数学**：目前还没有经人审阅的完整自然语言证明。几份由 AI 协助写成、未经审阅的重构给出了一条共同的五步路线，并为其中一部分步骤写出了文字论证 {{status:paper}}；其余步骤还没有哪一份重构追踪到代码，或者各份说法不一致而代码还没有判定 {{status:unverified}}。最终陈述本身只用 Mathlib 的定义，忠实地表达了 RH 与 Dirichlet GRH {{status:code-review}}。所以本站不把黎曼猜想写成已经证明的定理。
+    2026 年 11 月公布的一份 Lean 4 开发声称形式化证明了黎曼猜想和 Dirichlet L 函数的广义黎曼猜想。它的末端推导经过本书的 comparator 核验，整个开发由第三方机器检查报告通过，但还没有经人审阅的完整数学证明；本书不把黎曼猜想写成已经证明的定理。
 
-    **状态标签说的是数学有没有被追踪，不是机器检查。** 第三方的整体构建与内核重放覆盖开发的每一个声明，深部的中间陈述也在其中；但一条深部陈述只要还没有哪一份重构把它追踪到代码，本站仍标 {{status:unverified}}。整个开发的机器检查单独报告，见[第三方核验](#/third-party)、[核验现状](#/verification-status)与[状态标签与读法](#/statuses)。
+    本书分三编。第一编按教材的方式讲问题本身；第二编讲这份 Lean 证明的来龙去脉与核验现状；第三编沿这条证明路线逐部展开。
   en: |-
-    The Riemann Hypothesis says that the non-trivial zeros of the Riemann zeta function all lie on the line \(\operatorname{Re}s=\tfrac12\). A Lean 4 development published in November 2026 (175,187 files, about 17.4 million lines, built on Mathlib) **claims** a formal proof of it, extended to the Generalised Riemann Hypothesis for Dirichlet L-functions.
+    The Riemann Hypothesis asserts that the non-trivial zeros of the Riemann zeta function \(\zeta(s)=\sum_{n\ge1}n^{-s}\) all lie on the line \(\operatorname{Re}s=\tfrac12\). Riemann proposed it in 1859, and it is at the heart of the theory of the distribution of primes: it is equivalent to the difference between the prime-counting function and its smooth approximation being of the size of \(\sqrt x\log x\). Over more than a century and a half, zero-free regions, a positive proportion of zeros on the critical line and the analogue over finite fields have been proved, and the conjecture has been verified to great height; the conjecture itself remains open.
 
-    What is checked has to be stated layer by layer. **Certified by our comparator check**: the endgame, which derives the five final statements from “every Dirichlet L-function is non-zero on \(\operatorname{Re}s>\tfrac12\)” {{status:certified}}. **Third-party machine checks, not reproduced by us**: the build of the whole development, the axiom output, per-module kernel replay, several independent checkers and two statement comparisons are reported to pass, and they cover every declaration of the development; the official kernel on the full export and the full `lake comparator` run were still running as of 2026-11-22 16:20 UTC {{status:third-party}}. **The mathematics**: there is as yet no human-reviewed complete natural-language proof. Several AI-assisted reconstructions, none of them reviewed, give a common five-step route and a written argument for part of its steps {{status:paper}}; the other steps have not been traced to the code by any reconstruction, or the accounts disagree and the code has not settled them {{status:unverified}}. The final statements themselves use only Mathlib's definitions and state RH and Dirichlet GRH faithfully {{status:code-review}}. So this site does not present the Riemann Hypothesis as a proved theorem.
+    A Lean 4 development published in November 2026 claims a formal proof of the Riemann Hypothesis and of the generalised hypothesis for Dirichlet L-functions. Its endgame is certified by this book's comparator check, and the whole development is reported to pass third-party machine checks, but there is as yet no human-reviewed complete mathematical proof; this book does not present the Riemann Hypothesis as a proved theorem.
 
-    **The labels say whether the mathematics has been traced, not whether a machine has checked it.** The third-party whole-build check and kernel replay cover every declaration of the development, the intermediate deep statements included; but as long as no reconstruction has traced a deep statement to the code, this site labels it {{status:unverified}}. The machine check of the whole development is reported separately: see [third-party checks](#/third-party), [the state of the checks](#/verification-status) and [status labels](#/statuses).
-
+    The book has three volumes. Volume I treats the problem itself as a textbook would; Volume II tells the story of this Lean proof and the state of its checks; Volume III follows the proof route part by part.
 pending:
   zh: "主线论文还没有设定；下面的主线按本站对代码的阅读排列，没有对应的自然语言论文。"
   en: "No main-line paper is set; the main line below follows our reading of the code and has no natural-language paper behind it."
@@ -110,8 +109,14 @@ others:
 
 parts:
   part-guide:
-    zh: 结论与核验现状、证明的地图，以及一章讲清整体想法：只在窗口上成立的单侧界已经足够，可除性对大小，链长 \(\sqrt x\) 代替重数。
-    en: 'The claim and the state of the checks, the map of the proof, and one chapter on the overall idea: a one-sided bound on windows is enough, divisibility against size, a chain of length \(\sqrt x\) in place of multiplicity.'
+    zh: 黎曼猜想说什么，全书怎样组织，不同背景的读者从哪里读起。
+    en: What the Riemann Hypothesis says, how the book is organised, and where readers of different backgrounds can start.
+  part-problem:
+    zh: 按教材的方式讲问题本身：zeta 函数与 Dirichlet L 函数，素数定理与显式公式，黎曼猜想的等价形式与已知结果，有限域上的类比与历史上的思路。
+    en: 'The problem itself, written as a textbook: the zeta function and Dirichlet L-functions, the prime number theorem and the explicit formula, equivalent forms of the hypothesis and what is known, the analogue over finite fields and the historical approaches.'
+  part-event:
+    zh: 2026 年 11 月公布的 Lean 证明：声称了什么，最终陈述是什么，谁核验了什么，代码有多大、怎样组织。
+    en: 'The Lean proof published in November 2026: what it claims, what the final statements are, who checked what, and how large the code is and how it is organised.'
   part-statement:
     zh: RH 与 Dirichlet GRH 的陈述与五条最终陈述；末端推导（本站认证）；平滑 Chebyshev 函数与带窗口的 Landau 判据，把一切归结为窗口上的单侧不等式。
     en: The statements of RH and Dirichlet GRH and the five final statements; the endgame (certified by us); the smoothed Chebyshev functions and the windowed Landau criterion, reducing everything to a one-sided inequality on windows.

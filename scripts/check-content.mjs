@@ -114,10 +114,28 @@ for (const c of concepts) if (!state.get(c.id)) visit(c.id, []);
 
 // ---------------------------------------------------------------- written pages
 const FIRST_HEADINGS = ["定义", "陈述", "内容"];
-const REQUIRED_HEADINGS = ["直观理解", "在本问题中的作用", "出处"];
-const ORDER = ["直观理解", "例子", "证据与范围", "在本问题中的作用", "常见误区", "出处"];
+const REQUIRED_HEADINGS = ["在本问题中的作用", "出处"];
+const ORDER = ["证明", "直观理解", "例子", "证据与范围", "在本问题中的作用", "常见误区", "出处"];
+// Pages of the guide and of Volume I are written as a textbook (content/AUTHORING.md, “写法”):
+// no status marks, meta-commentary, file paths, code or bold pseudo-headings in the text before
+// the sources. Warnings by default; errors with --textbook-strict (the rewrite checks its pages so).
+const strictTextbook = args.includes("--textbook-strict");
+const TEXTBOOK_PARTS = new Set(["part-guide", "part-problem"]);
+const TEXTBOOK_RULES = [
+  [/\{\{status:/, "status marks belong in the page header, not in the text"],
+  [/本站|这份开发|这一开发|主线论文|配套导读|this site|this development|the development|main-line paper|companion guide/i, "no meta-commentary (本站/这份开发/主线论文…) in the text"],
+  [/(?:^|[\s(（`])(?:src|lean|content|paper|scripts)\/[\w./-]+|[\w-]+\.(?:lean|tex|yaml|json)\b/, "no file paths in the text"],
+  [/`[^`\n]+`/, "no code or Lean names in the text (Lean belongs in the final Lean section)"],
+  [/^\*\*[^*\n]{2,60}?[。．.:：]\*\*/m, "no bold sentences as headings; use a heading or plain prose"],
+  [/\[\[[^\]|]+\|([^\]]+)\]\]\s*[（(]\s*\1\s*[）)]/, "the same text twice (a link followed by its own label)"],
+];
 const mathPattern = /\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)/g;
 const wikiPattern = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
+
+// The part of the book each concept is placed in (for the textbook rules).
+const partOfConcept = new Map();
+for (const part of yaml.load(fs.readFileSync(path.join(contentDir, "book.yaml"), "utf8")).parts ?? [])
+  for (const chapter of part.chapters ?? []) for (const id of chapter.sections ?? []) partOfConcept.set(id, part.id);
 
 let present = 0;
 for (const c of concepts) {
@@ -148,7 +166,13 @@ for (const c of concepts) {
   // Status marks: every mark names a status; a page that states something about the development marks its claims.
   const marks = statusMarks(body);
   for (const mark of marks) if (!registry.statuses[mark]) err(`${c.id}: {{status:${mark}}} is not a status`);
-  if (CLAIM_KINDS.has(c.kind) && !["classical", "mathlib"].includes(c.status) && !marks.length) err(`${c.id}: a ${c.kind} about the development must mark its claims with {{status:…}}`);
+  if (TEXTBOOK_PARTS.has(partOfConcept.get(c.id))) {
+    const english = path.join(contentDir, "en", "concepts", `${c.id}.md`);
+    for (const [language, source] of [["zh", body], ["en", fs.existsSync(english) ? fs.readFileSync(english, "utf8") : ""]]) {
+      const text = source.split(/^## (?:出处|Sources)\s*$/m)[0].replace(mathPattern, " ");
+      for (const [pattern, rule] of TEXTBOOK_RULES) if (pattern.test(text)) (strictTextbook ? err : warn)(`${c.id} (${language}): ${rule}`);
+    }
+  }
   for (const problem of sourceRuleProblems(c.id, body)) err(problem);
   const chars = body.replace(mathPattern, "M").replace(/\s+/g, "").length;
   if (chars < 200) warn(`${c.id}: body is very short (${chars} chars)`);

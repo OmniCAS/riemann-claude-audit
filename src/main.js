@@ -110,8 +110,8 @@ function siteNav() {
 
 /** The text of the page frame outside #app (brand, search box, buttons) in the current language. */
 function localizeChrome() {
-  document.querySelector(".brand-text strong").textContent = tr("黎曼猜想：Lean 路线与核验", "The Riemann Hypothesis: a Lean route and verification");
-  document.querySelector(".brand-text small").textContent = tr("路线 · 证据 · 计算", "route · evidence · computations");
+  document.querySelector(".brand-text strong").textContent = tr("黎曼猜想", "The Riemann Hypothesis");
+  document.querySelector(".brand-text small").textContent = tr("问题、历史与 2026 年的一条 Lean 证明路线", "the problem, its history, and a 2026 Lean proof route");
   searchInput.placeholder = tr("搜索概念、条目、正文…", "Search concepts, items, text…");
   themeButton.title = tr("切换明暗主题", "Light / dark theme");
   const langButton = document.querySelector("#lang");
@@ -193,7 +193,7 @@ const OVERVIEW_DOCS = {
 };
 
 const app = document.querySelector("#app");
-const siteName = () => tr("黎曼猜想：Lean 路线与核验", "The Riemann Hypothesis: a Lean route and verification");
+const siteName = () => tr("黎曼猜想", "The Riemann Hypothesis");
 // The default focus of the dependency graph.
 const MAIN_CONCEPT = byId.has("deep-statement-every-character") ? "deep-statement-every-character" : concepts[0]?.id;
 
@@ -473,12 +473,12 @@ function viewHome() {
     </a>`;
   const entries = `
     <section class="doc-entries six">
-      ${entry("#/path", tr("从这里读起", "Start here"), tr("初读者的阅读路径", "The beginner's reading path"), tr(`读懂主线所需的最少概念：${readingPath.steps.length} 步，从陈述到组装，每一步写明为什么此时读它。`, `The smallest set of concepts needed to follow the main line: ${readingPath.steps.length} steps from the statement to the assembly, each saying why to read it now.`))}
-      ${entry("#/book", tr("导言", "Introduction"), tr("结论、三种状态与全书结构", "Conclusions, the three states, the structure of the book"), tr(`一页读完：开发声称什么，各部分核验到哪里，五步归约怎样排成${bookParts.length}部。`, `In one page: what the development claims, how far each part is checked, and how the five-step reduction is laid out in ${bookParts.length} parts.`))}
-      ${entry("#/final-statements", tr("第一部", "Part I"), tr("五个最终定理", "The five final statements"), tr("`Main.lean` 的五行逐条读成数学：只用 Mathlib 的定义，范围是 RH 与 Dirichlet GRH。", "The five lines of `Main.lean` read as mathematics: only Mathlib's definitions, the scope is RH and Dirichlet GRH."))}
-      ${entry("#/endgame", tr("第一部", "Part I"), tr("末端推导", "The endgame"), tr("从半平面非零推出最终陈述的完整短证明；它的 Lean 版本经本站 comparator 认证。", "The complete short proof of the final statements from half-plane non-vanishing; its Lean version is certified by our comparator check."))}
-      ${entry("#/timeline", tr("核验", "Verification"), tr("时间线与核验现状", "Timeline and state of the checks"), tr("公告、社区仓库、社区博客、MIT 核验记录与本站的核验，按时间排列，三种状态分开。", "The announcement, the community repository, the community blog, the MIT verification record and our checks, in order of time, the three states kept apart."))}
-      ${loadFormalization ? entry("#/lean", tr("形式化", "Lean"), tr("五个最终陈述与末端推导", "The final statements and the endgame"), tr(`本站认证 ${certifiedTotal} 条陈述，第三方核验 ${thirdPartyTotal} 条；Lean 声明、依赖图与源码。`, `${certifiedTotal} statements certified by us, ${thirdPartyTotal} checked by third parties; Lean declarations, dependency graph and sources.`)) : ""}
+      ${entry("#/book/g-intro", tr("导读", "Guide"), tr("黎曼猜想说什么，怎样读这本书", "What the hypothesis says, and how to read this book"), tr("问题的陈述与意义、全书三编的组织，以及不同背景的读者从哪里读起。", "The statement and its meaning, how the three volumes are organised, and where readers of different backgrounds can start."))}
+      ${entry("#/book/part-problem", tr("第一编", "Volume I"), tr("问题本身", "The problem itself"), tr("zeta 函数与 L 函数、素数定理与显式公式、等价形式、已知结果、有限域上的类比与历史上的思路，按教材的方式写。", "The zeta function and L-functions, the prime number theorem and the explicit formula, equivalent forms, known results, the analogue over finite fields and the historical approaches, written as a textbook."))}
+      ${entry("#/book/part-event", tr("第二编", "Volume II"), tr("2026 年的 Lean 证明：事件与核验", "The 2026 Lean proof: events and checks"), tr("声称了什么、最终陈述是什么、谁核验了什么、代码有多大。", "What is claimed, what the final statements are, who checked what, and how large the code is."))}
+      ${entry("#/book/part-statement", tr("第三编", "Volume III"), tr("这条证明路线", "The proof route"), tr("从带窗口的 Landau 判据到组装与形式化的文献，按证明路线逐部展开。", "From the windowed Landau criterion to the assembly and the formalised literature, part by part along the route."))}
+      ${entry("#/computations", tr("计算", "Computations"), tr("把书中的数学算出来", "The mathematics of the book, computed"), tr("零点、素数和、显式公式与有限域上的点数等计算，标为计算，不是证明。", "Computations of zeros, prime sums, the explicit formula, point counts over finite fields and more; labelled as computations, not proofs."))}
+      ${entry("#/path", tr("阅读路径", "Reading path"), tr("初读者的阅读路径", "The beginner's reading path"), tr(`${readingPath.steps.length} 步，每一步写明为什么此时读它。`, `${readingPath.steps.length} steps, each saying why to read it now.`))}
     </section>`;
 
   const keyRows = targets.filter(target => byId.has(target.id)).map((target) => {
@@ -549,7 +549,7 @@ function viewHome() {
       <aside class="module-nav">
         <nav>
           <button data-scroll="top">${tr("问题与核验状态", "The problem and its status")}</button>
-          <button data-scroll="mainline">${tr("论证主线", "The main line")}</button>
+          <button data-scroll="mainline">${tr("证明路线的主线", "The proof route")}</button>
           <button data-scroll="flow">${tr("模块脉络", "The parts")}</button>
           ${bookParts.map(part => `<button data-scroll="m-${part.id}" style="--c:${partColor(part.id)}"><i></i>${renderMathText(part.title)} <small>${partCounts(part).total}</small></button>`).join("")}
         </nav>
@@ -558,16 +558,15 @@ function viewHome() {
       <div class="home-main">
         <section class="hero" id="top">
           <div class="hero-text">
-            <p class="hero-kicker">${tr("一份声称的形式证明：概念、证明结构与核验", "A claimed formal proof: concepts, proof structure and verification")}</p>
+            <p class="hero-kicker">${tr("数论的中心问题", "The central problem of number theory")}</p>
             <h1>${escapeHTML(siteName())}</h1>
             <div class="hero-math">${claim}</div>
             <div class="actions">
-              <a class="button primary" href="#/path">${tr("从这里读起：阅读路径", "Start here: the reading path")}</a>
-              <a class="button" href="#/book">${tr("读导言", "Read the introduction")}</a>
-              ${mainline ? `<a class="button" href="#/paper/${mainline.id}">${tr("读主线论文", "Read the main-line paper")}</a>` : ""}
-              <a class="button" href="#/timeline">${tr("时间线与核验现状", "Timeline of the checks")}</a>
-              ${loadFormalization ? `<a class="button" href="#/lean">${tr("看 Lean 形式化", "See the Lean formalization")}</a>` : ""}
-              <a class="button" href="#/graph">${tr("概念依赖图", "Concept dependency graph")}</a>
+              <a class="button primary" href="#/book/g-intro">${tr("从导读读起", "Start with the guide")}</a>
+              <a class="button" href="#/book/part-problem">${tr("第一编 问题本身", "Volume I The problem itself")}</a>
+              <a class="button" href="#/book/part-event">${tr("第二编 事件与核验", "Volume II Events and checks")}</a>
+              <a class="button" href="#/book/part-statement">${tr("第三编 证明路线", "Volume III The proof route")}</a>
+              <a class="button" href="#/computations">${tr("计算", "Computations")}</a>
             </div>
           </div>
           <dl class="stats six">
@@ -586,7 +585,7 @@ function viewHome() {
         ${keyRows ? `<section class="key-list">${keyRows}</section>` : ""}
 
         <section id="mainline">
-          <h2 class="section-title">${tr("论证主线", "The main line of the argument")}</h2>
+          <h2 class="section-title">${tr("第三编：这条证明路线的主线", "Volume III: the main line of the proof route")}</h2>
           ${mainline
             ? `<div class="mainline-intro prose">${renderMarkdown(text(home.mainline_intro), resolve).html}</div>
           <p class="section-note mainline-note">${tr(`下面五步是各份重构共同给出的路线，逐步与代码交叉对比；<a href="#/paper/${mainline.id}">主线论文</a>是其中最完整的单一叙述。每一步链接到本书讲它的部，并标出核验状态。`, `The five steps below are the route common to the reconstructions, cross-compared with the code step by step; the <a href="#/paper/${mainline.id}">main-line paper</a> is the most complete single account. Each step links to the part of the book that treats it and carries its status.`)}</p>`
@@ -717,7 +716,7 @@ function viewBookIntro() {
 function spineLine(path, label = tr("总稿中的位置", "In the manuscript")) {
   const entry = manuscriptChapter(path);
   if (!entry) return "";
-  return `<p class="spine-line" title="${escapeHTML(tr("总稿 PDF（paper/main.pdf）中讲它的一章", "The chapter of the manuscript PDF (paper/main.pdf) that treats it"))}"><span class="spine-label">${escapeHTML(label)}</span> ${escapeHTML(manuscriptLabel(path))} <code>${escapeHTML(entry.path)}</code></p>`;
+  return `<p class="spine-line" title="${escapeHTML(tr("总稿 PDF（paper/main.pdf）中讲它的一章", "The chapter of the manuscript PDF (paper/main.pdf) that treats it"))}"><span class="spine-label">${escapeHTML(label)}</span> ${escapeHTML(manuscriptLabel(path))}</p>`;
 }
 
 /** The opening page of a part (#/book/<part id>): its introduction and its chapters, background first. */
@@ -1794,7 +1793,7 @@ function render() {
       : name === "book" ? (route.arg ? (pageOfChapter(route.arg) ?? pageOfPart(route.arg))?.title : introPage.title) ?? tr("正文", "Text")
       : name === "path" ? tr("阅读路径", "Reading path")
       : { list: tr("概念检索", "Concepts"), results: tr("结论总表", "Results"), graph: tr("依赖图", "Dependency graph"), papers: tr("文献", "Papers"), computations: tr("计算", "Computations") }[name] ?? null;
-  document.title = title ? `${plainMath(title)} · ${siteName()}` : tr(`${siteName()} · 导读与核验`, `${siteName()} · a guide and verification`);
+  document.title = title ? `${plainMath(title)} · ${siteName()}` : tr(`${siteName()} · 问题、历史与 2026 年的一条 Lean 证明路线`, `${siteName()} · the problem, its history, and a 2026 Lean proof route`);
   // An outline page has no discussion thread (scripts/comment-pages.mjs).
   const outline = name === "c" && byId.get(route.arg) && !byId.get(route.arg).written;
   void renderComments(outline ? null : location.hash, lang);

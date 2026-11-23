@@ -30,6 +30,9 @@ export const parts = [
     get label() { return ""; },
     get title() { return text(part.title); },
     get intro() { return text(part.intro); },
+    /** The heading of a volume (编) that begins with this part, and its introduction. */
+    get volume() { return part.volume ? text(part.volume) : ""; },
+    get volumeIntro() { return part.volume_intro ? text(part.volume_intro) : ""; },
     chapters: part.chapters ?? [],
   })),
   ...(book.appendices?.length ? [{
@@ -42,7 +45,7 @@ export const parts = [
 ];
 
 export const chapters = [];
-let chapterCount = 0, appendixCount = 0;
+let chapterCount = (book.chapter_start ?? 1) - 1, appendixCount = 0;
 for (const part of parts) {
   for (const raw of part.chapters) {
     const number = part.appendix ? String.fromCharCode(65 + appendixCount++) : String(++chapterCount);
@@ -131,8 +134,8 @@ export const sectionNumber = id => sectionPage.get(id)?.number ?? "";
 
 /** A link to a page of the book with its number: "5.2 Theorem 1：奇奇异向量与唯一性". */
 export function pageLink(page, cls = "") {
-  if (page.kind === "part" || page.kind === "intro") return `<a${cls ? ` class="${cls}"` : ""} href="${page.href}">${renderMathText(page.title)}</a>`;
-  return `<a${cls ? ` class="${cls}"` : ""} href="${page.href}"><span class="book-num">${page.kind === "chapter" ? page.chapter.label : page.number}</span>${renderMathText(page.title)}</a>`;
+  if (page.kind === "part" || page.kind === "intro") return `<a${cls ? ` class="${cls}"` : ""} href="${page.href}"><span class="book-title">${renderMathText(page.title)}</span></a>`;
+  return `<a${cls ? ` class="${cls}"` : ""} href="${page.href}"><span class="book-num">${page.kind === "chapter" ? page.chapter.label : page.number}</span><span class="book-title">${renderMathText(page.title)}</span></a>`;
 }
 
 /** The heading of a page: "5.2 Theorem 1：…", "第 5 章 公式与 Theorem 1", "导言". */
@@ -199,7 +202,7 @@ export function tocHTML(current) {
   const chapterHTML = chapter => {
     const page = chapterPage.get(chapter.id);
     const isCurrent = page === current;
-    const head = `<a href="${chapter.href}"${isCurrent ? ' class="current" aria-current="page"' : ""}><span class="book-num">${chapter.number}</span>${renderMathText(chapter.title)}</a>${count(chapter)}`;
+    const head = `<a href="${chapter.href}"${isCurrent ? ' class="current" aria-current="page"' : ""}><span class="book-num">${chapter.number}</span><span class="book-title">${renderMathText(chapter.title)}</span></a>${count(chapter)}`;
     const cls = `book-chapter${chapter.background ? " background" : ""}`;
     if (!chapter.sections.length) return `<li class="${cls} leaf">${head}</li>`;
     const open = chapter === currentChapter ? " open" : "";
@@ -213,7 +216,8 @@ export function tocHTML(current) {
           const currentPart = current?.kind === "part" ? current.part : currentChapter?.part;
           const open = !currentPart || currentPart === part ? " open" : "";
           const isCurrent = current?.kind === "part" && current.part === part;
-          return `
+          return `${part.volume ? `
+        <div class="book-volume">${renderMathText(part.volume)}</div>` : ""}
         <details class="book-part"${open}>
           <summary class="book-part-title"><a href="#/book/${part.id}"${isCurrent ? ' class="current" aria-current="page"' : ""}>${renderMathText([part.label, part.title].filter(Boolean).join(" "))}</a>${total ? ` <small class="toc-count">${written}/${total}</small>` : ""}</summary>
           <ol>${chapters.filter(chapter => chapter.part === part).map(chapterHTML).join("")}</ol>

@@ -8,11 +8,17 @@
 # (playground/inventory/) and merge_inventory.py of the project are retired.
 
 layers:
+  part-problem:
+    title: Volume I The problem itself
+    summary: The Riemann zeta function, the Riemann Hypothesis, the prime number theorem and the explicit formula, known results, Dirichlet L-functions and the generalised hypothesis, the analogue over finite fields and the historical approaches.
+  part-event:
+    title: Volume II Events and checks
+    summary: 'The 2026 Lean proof: the claim, the final statements, the checks and the code.'
   part-guide:
-    title: 0 Guide
-    summary: The claim and the state of the checks
+    title: Guide
+    summary: What the Riemann Hypothesis says, how the book is organised and how to read it
   part-statement:
-    title: I Statements and the analytic frame
+    title: I The analytic frame
     summary: The statements of RH and GRH, the endgame, the smoothed Chebyshev functions and the windowed Landau criterion.
   part-origins:
     title: II Where the idea comes from
@@ -78,6 +84,32 @@ targets:
   load-bearing-c-identification: 'Load-bearing point (C): the identification hypothesis (Id)'
   load-bearing-d-sha-plus: 'Load-bearing point (D): the plus part of the Ш window bound'
 concepts:
+  guide-what-is-rh:
+    summary: 'The Riemann Hypothesis asserts that the non-trivial zeros of the zeta function all lie on the line \(\operatorname{Re}s=\tfrac12\); it is equivalent to the error in the distribution of primes being of the size of \(\sqrt x\), and is the central problem of analytic number theory.'
+  guide-book-plan:
+    summary: 'The book has three volumes: the first on the problem itself, the second on the 2026 Lean proof and how it was checked, the third on the proof route, part by part; the appendices hold notation, comparisons and anchors.'
+  guide-how-to-read:
+    summary: 'Reading paths for readers of different backgrounds, and the status conventions used throughout: which results are classical theorems, which have only third-party machine checks, and which exist only as written reconstructions.'
+  hardy-z-function:
+    summary: '\(Z(t)=e^{i\vartheta(t)}\zeta(\tfrac12+it)\) is real for real \(t\) and \(|Z(t)|=|\zeta(\tfrac12+it)|\); its sign changes are the zeros on the critical line, the basic tool of numerical verification and of Hardy''s theorem.'
+  critical-line-zeros-proportion:
+    summary: 'There are infinitely many zeros on the critical line (Hardy); they form a positive proportion of all zeros (Selberg), and this proportion exceeds two fifths (Levinson, Conrey and later improvements).'
+  numerical-verification-rh:
+    summary: 'Counting zeros on the line by sign changes of Hardy''s function and checking the total number in the strip by Turing''s method, the Riemann Hypothesis has been rigorously verified to great height; such computations cannot prove the conjecture but constrain where a counterexample could be.'
+  lindelof-hypothesis:
+    summary: 'The Lindelöf hypothesis asserts \(\zeta(\tfrac12+it)\ll|t|^{\varepsilon}\) for every \(\varepsilon>0\); it follows from the Riemann Hypothesis and is equivalent to a certain uniformity in the distribution of zeros in the strip.'
+  robin-criterion:
+    summary: 'The Riemann Hypothesis is equivalent to \(\sigma(n)<e^{\gamma}n\log\log n\) for all \(n>5040\): an elementary inequality about sums of divisors.'
+  li-criterion:
+    summary: 'The Riemann Hypothesis is equivalent to \(\lambda_n=\sum_\rho\bigl(1-(1-1/\rho)^n\bigr)\ge0\) for all \(n\ge1\): a positivity condition on the zeros.'
+  nyman-beurling-criterion:
+    summary: 'The Riemann Hypothesis is equivalent to the constant function 1 being approximable in \(L^2(0,1)\) by functions of the form \(\sum c_k\{\theta_k/x\}\); this turns the conjecture into a completeness question in functional analysis.'
+  hilbert-polya-idea:
+    summary: 'If the imaginary parts of the zeros were the eigenvalues of a self-adjoint operator, the Riemann Hypothesis would follow; the idea has driven much work linking the statistics of zeros with spectral theory, but no such operator has been found.'
+  pair-correlation-random-matrices:
+    summary: 'Montgomery''s pair correlation conjecture says that the spacings of zeros follow the statistics of eigenvalues of random Hermitian matrices; numerically it agrees with Odlyzko''s computations, which supports the Hilbert–Pólya idea.'
+  approaches-overview:
+    summary: 'The main lines of attack on the Riemann Hypothesis: analytic methods (zero-free regions, zero density, proportion on the line), the arithmetic analogy (the proof over finite fields), spectral ideas, positivity criteria and geometric methods; how far each went and where it stopped.'
   claimed-theorem:
     summary: The development claims to prove that all non-trivial zeros of \(\zeta\) lie on \(\operatorname{Re} s = 1/2\), that every Dirichlet L-function is non-zero for \(\operatorname{Re} s > 1/2\), and that its zeros in the critical strip all lie on the critical line.
     plan: State the three parts (RH), (GRH>), (GRH) of the claimed theorem in conventional language, explain their correspondence with the five Lean theorems, and distinguish the three levels “claimed”, “third-party machine-checked” and “not reviewed by humans”.
