@@ -68,7 +68,7 @@ G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x
 
 \(\gamma\) 是 \(\zeta\) 在极点处 Laurent 展开的常数项，所以凡是把 \(s=1\) 处的主部减干净的公式里都有它：显式公式、Hadamard 乘积中的常数 \(B=-\tfrac\gamma2-1+\tfrac12\log4\pi\)（[[hadamard-product]]）、素数和的常数项。
 
-在[第三编](#/book/part-statement)中，\(\gamma\) 决定了平滑 Chebyshev 函数 \(G\) 的归一化（[[smoothed-chebyshev-functions]]）。由上面的展开，\(G\) 的 Mellin 变换
+在[证明路线](#/book/part-statement)中，\(\gamma\) 决定了平滑 Chebyshev 函数 \(G\) 的归一化（[[smoothed-chebyshev-functions]]）。由上面的展开，\(G\) 的 Mellin 变换
 \[
 F(s)=-\frac{\zeta'}{\zeta}(s)\frac1{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1}
 \]

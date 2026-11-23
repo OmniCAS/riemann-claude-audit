@@ -39,7 +39,7 @@ K_\psi=\{\mathbf 1_1,\ \psi,\ \psi^2,\ \chi_{-3},\ \psi^4,\ \psi^5\},\qquad\text
 
 ## Role in this problem
 
-For a primitive character \(\psi\), the proof route of Volume III uses the [[cyclotomic-level|cyclotomic level]]: it adds the [[smoothed-chebyshev-functions|smoothed Chebyshev functions]] of \(\zeta\) and of the \(L\)-functions of the members of \(K_\psi\), each non-principal member with weight \((3o+1)^{-1}\) ([[weighted-g-lambda]]). The [[windowed-landau-criterion|windowed Landau criterion]] applied to this combination excludes at once the zeros in a half-plane of all \(L\)-functions of \(K_\psi\), including \(L(s,\psi)\) and \(\zeta(s)\).
+For a primitive character \(\psi\), the proof route uses the [[cyclotomic-level|cyclotomic level]]: it adds the [[smoothed-chebyshev-functions|smoothed Chebyshev functions]] of \(\zeta\) and of the \(L\)-functions of the members of \(K_\psi\), each non-principal member with weight \((3o+1)^{-1}\) ([[weighted-g-lambda]]). The [[windowed-landau-criterion|windowed Landau criterion]] applied to this combination excludes at once the zeros in a half-plane of all \(L\)-functions of \(K_\psi\), including \(L(s,\psi)\) and \(\zeta(s)\).
 
 The orthogonality relation on the subgroup gives the coefficients of this combination. For \(n\) prime to \(N\), \(\sum_{\xi\in K_\psi,\ \xi\neq\mathbf 1_1}\xi(n)=\sum_{j=1}^{o-1}\psi^j(n)\), which equals \(o-1\) if \(\psi(n)=1\) and \(-1\) otherwise. So the coefficient \(1+(3o+1)^{-1}\sum_{\xi\neq\mathbf 1_1}\operatorname{Re}\xi(n)\) of \(\Lambda(n)(x/n-1)\) takes only two values: \(\tfrac{4o}{3o+1}\) for \(n\in\ker\psi\) and \(\tfrac{3o}{3o+1}\) otherwise. In the example modulo \(7\), \(o=3\) and the two values are \(\tfrac65\) and \(\tfrac9{10}\).
 

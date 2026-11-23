@@ -68,7 +68,7 @@ The main term is \(10\log10-(1+\gamma)\cdot10\approx23.0259-15.7722=7.2537\), so
 
 \(\gamma\) is the constant term of the Laurent expansion of \(\zeta\) at its pole, so it appears in every formula from which the principal part at \(s=1\) has been removed: the explicit formula, the constant \(B=-\tfrac\gamma2-1+\tfrac12\log4\pi\) in the Hadamard product ([[hadamard-product]]), the constant terms of sums over primes.
 
-In [Volume III](#/book/part-statement), \(\gamma\) fixes the normalisation of the smoothed Chebyshev function \(G\) ([[smoothed-chebyshev-functions]]). By the expansion above, the Mellin transform of \(G\),
+In [the proof route](#/book/part-statement), \(\gamma\) fixes the normalisation of the smoothed Chebyshev function \(G\) ([[smoothed-chebyshev-functions]]). By the expansion above, the Mellin transform of \(G\),
 \[
 F(s)=-\frac{\zeta'}{\zeta}(s)\frac1{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1},
 \]

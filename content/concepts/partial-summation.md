@@ -66,7 +66,7 @@ Mertens 的第二个估计由第一个推出。取 \(a_p=\log p/p\)、\(f(t)=1/\
 
 在素数分布的理论中，分部求和是在不同权重之间换算的标准工具：\(\pi\) 与 \(\theta\)、\(\psi\) 与 \(\sum\Lambda(n)/n\)、截断和与光滑和，误差项都随之换算。黎曼猜想的几种等价形式（[[rh-and-prime-error]]）之间的换算也是如此。
 
-在第三编的证明路线里，[[smoothed-chebyshev-functions]] \(G\) 就是实例 2 的斜坡和减去主项；在整数之间 \(G'(x)=\sum_{n\le x}\Lambda(n)/n-\log x+\gamma\)，由 Mertens 估计有界，所以 \(G\) 满足 Lipschitz 界，这一点在[[sampled-window-criterion]]中用到。选取辅助素数时（[第三编第八部](#/book/part-host)），尾项与 \(L'/L(1,\chi)\) 的估计建立在实例 3 一类的恒等式上（[[tail-and-log-derivative]]）：对 \(\widehat G_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n)(x/n-1)+\frac{L'}{L}(1,\chi)\,x\)，有
+在证明路线里，[[smoothed-chebyshev-functions]] \(G\) 就是实例 2 的斜坡和减去主项；在整数之间 \(G'(x)=\sum_{n\le x}\Lambda(n)/n-\log x+\gamma\)，由 Mertens 估计有界，所以 \(G\) 满足 Lipschitz 界，这一点在[[sampled-window-criterion]]中用到。选取辅助素数时（[宿主域与辅助素数](#/book/part-host)），尾项与 \(L'/L(1,\chi)\) 的估计建立在实例 3 一类的恒等式上（[[tail-and-log-derivative]]）：对 \(\widehat G_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n)(x/n-1)+\frac{L'}{L}(1,\chi)\,x\)，有
 \[
 \widehat G_\chi(x)=-x\int_x^\infty\frac{\psi(u,\chi)}{u^2}\,du ,\qquad G(x)=-x\int_x^\infty\frac{\psi(u)-u}{u^2}\,du .
 \]

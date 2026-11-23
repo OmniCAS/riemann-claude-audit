@@ -217,28 +217,55 @@ parts:
       zh: 导读
       en: Introduction
     intro:
-      zh: '这一章说明黎曼猜想断言什么、为什么它是数论的中心问题，全书三编各讲什么，以及不同背景的读者可以从哪里读起。'
-      en: 'This chapter states what the Riemann Hypothesis asserts and why it is central to number theory, what each of the three volumes covers, and where readers of different backgrounds can start.'
+      zh: 这一章说明黎曼猜想断言什么、为什么它是数论的中心问题，全书怎样组织，以及不同背景的读者可以从哪里读起。
+      en: This chapter states what the Riemann Hypothesis asserts and why it is central to number theory, how the book is organised, and where readers of different backgrounds can start.
     sections:
     - guide-what-is-rh
     - guide-book-plan
     - guide-how-to-read
+- id: part-prelim
+  title:
+    zh: 预备知识
+    en: Preliminaries
+  intro:
+    zh: 后面各章反复用到的复分析与积分变换工具：Mellin 与 Laplace 变换、Perron 公式、移动积分路径与留数、孤立零点、Cauchy 估计、非负系数级数的 Landau 定理与 Borel–Carathéodory 引理。
+    en: 'The tools from complex analysis and integral transforms used again and again in the chapters that follow: the Mellin and Laplace transforms, Perron''s formula, moving contours and residues, isolated
+      zeros, Cauchy''s estimates, Landau''s theorem on series with non-negative coefficients and the Borel–Carathéodory lemma.'
+  chapters:
+  - id: p-tools
+    title:
+      zh: 复分析与积分变换
+      en: Complex analysis and integral transforms
+    intro:
+      zh: 这一章收集前面各章用到的复分析与积分变换工具：Mellin 与 Laplace 变换、Perron 公式、移动积分路径、孤立零点与 Cauchy 估计。
+      en: 'This chapter collects the tools from complex analysis and integral transforms used in the preceding chapters: the Mellin and Laplace transforms, Perron''s formula, moving contours, isolated zeros
+        and Cauchy''s estimates.'
+    sections:
+    - mellin-transform
+    - laplace-transform
+    - perron-formula
+    - contour-shift-residues
+    - identity-theorem-isolated-zeros
+    - cauchy-estimates
+    - landau-nonnegative-coefficients
+    - borel-caratheodory
 - id: part-problem
   title:
-    zh: 第一编 问题本身
-    en: Volume I The problem itself
+    zh: 问题本身
+    en: The problem itself
   intro:
-    zh: 黎曼 zeta 函数、黎曼猜想及其等价形式、素数定理与显式公式、已知的部分结果、Dirichlet L 函数与广义黎曼猜想、有限域上的类比和历史上的主要思路。这一编按教材的方式写，不依赖第二、三编。
-    en: The Riemann zeta function, the Riemann Hypothesis and its equivalent forms, the prime number theorem and the explicit formula, what is known, Dirichlet L-functions and the generalised hypothesis,
-      the analogue over finite fields and the main historical approaches. This volume is written as a textbook and does not depend on Volumes II and III.
+    zh: 黎曼 zeta 函数与黎曼猜想、素数定理与显式公式、猜想的等价形式与已知的部分结果、Dirichlet L 函数与广义黎曼猜想、有限域上的类比，以及历史上的主要思路。这几章按教材的方式写，不依赖后面讲证明路线的各章。
+    en: The Riemann zeta function and the Riemann Hypothesis, the prime number theorem and the explicit formula, equivalent forms of the hypothesis and what is known, Dirichlet L-functions and the generalised
+      hypothesis, the analogue over finite fields, and the main historical approaches. These chapters are written as a textbook and do not depend on the later chapters on the proof route.
   chapters:
   - id: p-zeta
     title:
       zh: 黎曼 zeta 函数
       en: The Riemann zeta function
     intro:
-      zh: '黎曼 zeta 函数在 \(\operatorname{Re}s>1\) 上由级数与 Euler 乘积定义，延拓为整个复平面上只在 \(s=1\) 有极点的亚纯函数，并满足一个联系 \(s\) 与 \(1-s\) 的函数方程。这一章建立这些性质，为陈述黎曼猜想做准备。'
-      en: 'The Riemann zeta function is defined for \(\operatorname{Re}s>1\) by a series and an Euler product, continues to a meromorphic function on the whole plane with a single pole at \(s=1\), and satisfies a functional equation relating \(s\) and \(1-s\). This chapter establishes these properties in preparation for stating the Riemann Hypothesis.'
+      zh: 黎曼 zeta 函数在 \(\operatorname{Re}s>1\) 上由级数与 Euler 乘积定义，延拓为整个复平面上只在 \(s=1\) 有极点的亚纯函数，并满足一个联系 \(s\) 与 \(1-s\) 的函数方程。这一章建立这些性质，为陈述黎曼猜想做准备。
+      en: The Riemann zeta function is defined for \(\operatorname{Re}s>1\) by a series and an Euler product, continues to a meromorphic function on the whole plane with a single pole at \(s=1\), and satisfies
+        a functional equation relating \(s\) and \(1-s\). This chapter establishes these properties in preparation for stating the Riemann Hypothesis.
     sections:
     - dirichlet-series
     - riemann-zeta-function
@@ -256,8 +283,9 @@ parts:
       zh: 黎曼猜想与临界线
       en: The Riemann Hypothesis and the critical line
     intro:
-      zh: '零点分为平凡零点与临界带中的非平凡零点。这一章陈述黎曼猜想，说明零点个数的增长，并介绍在临界线上数零点的工具。'
-      en: 'The zeros split into the trivial ones and the non-trivial zeros in the critical strip. This chapter states the Riemann Hypothesis, describes how the number of zeros grows, and introduces the tool for counting zeros on the critical line.'
+      zh: 零点分为平凡零点与临界带中的非平凡零点。这一章陈述黎曼猜想，说明零点个数的增长，并介绍在临界线上数零点的工具。
+      en: The zeros split into the trivial ones and the non-trivial zeros in the critical strip. This chapter states the Riemann Hypothesis, describes how the number of zeros grows, and introduces the tool
+        for counting zeros on the critical line.
     sections:
     - critical-strip-line
     - zeta-nonvanishing-re-one
@@ -269,8 +297,9 @@ parts:
       zh: 素数定理与显式公式
       en: The prime number theorem and the explicit formula
     intro:
-      zh: '素数的分布由 zeta 函数的零点控制。这一章从 von Mangoldt 函数与 Chebyshev 函数出发，证明素数定理所需的估计，并推出把素数和写成零点和的显式公式。'
-      en: 'The distribution of primes is governed by the zeros of the zeta function. Starting from the von Mangoldt function and the Chebyshev functions, this chapter develops the estimates behind the prime number theorem and derives the explicit formula, which writes sums over primes as sums over zeros.'
+      zh: 素数的分布由 zeta 函数的零点控制。这一章从 von Mangoldt 函数与 Chebyshev 函数出发，证明素数定理所需的估计，并推出把素数和写成零点和的显式公式。
+      en: The distribution of primes is governed by the zeros of the zeta function. Starting from the von Mangoldt function and the Chebyshev functions, this chapter develops the estimates behind the prime
+        number theorem and derives the explicit formula, which writes sums over primes as sums over zeros.
     sections:
     - von-mangoldt-function
     - chebyshev-functions
@@ -285,8 +314,9 @@ parts:
       zh: 等价形式与推论
       en: Equivalent forms and consequences
     intro:
-      zh: '黎曼猜想有许多等价形式：素数计数的误差界、除数和的不等式、零点的正性条件与泛函分析中的逼近问题；它也蕴含 Lindelöf 猜想等推论。'
-      en: 'The Riemann Hypothesis has many equivalent forms: a bound for the error in counting primes, an inequality for sums of divisors, positivity conditions on the zeros, and an approximation problem in functional analysis; it also implies consequences such as the Lindelöf hypothesis.'
+      zh: 黎曼猜想有许多等价形式：素数计数的误差界、除数和的不等式、零点的正性条件与泛函分析中的逼近问题；它也蕴含 Lindelöf 猜想等推论。
+      en: 'The Riemann Hypothesis has many equivalent forms: a bound for the error in counting primes, an inequality for sums of divisors, positivity conditions on the zeros, and an approximation problem
+        in functional analysis; it also implies consequences such as the Lindelöf hypothesis.'
     sections:
     - rh-and-prime-error
     - schoenfeld-bounds
@@ -300,8 +330,9 @@ parts:
       zh: 已知的部分结果
       en: What is known
     intro:
-      zh: '这一章收集已经证明的部分结果：靠近 \(\operatorname{Re}s=1\) 的零点无区域、零点密度估计、临界线上零点的比例，以及数值验证到达的高度。'
-      en: 'This chapter collects the partial results that have been proved: zero-free regions near \(\operatorname{Re}s=1\), zero-density estimates, the proportion of zeros on the critical line, and the height to which the hypothesis has been verified numerically.'
+      zh: 这一章收集已经证明的部分结果：靠近 \(\operatorname{Re}s=1\) 的零点无区域、零点密度估计、临界线上零点的比例，以及数值验证到达的高度。
+      en: 'This chapter collects the partial results that have been proved: zero-free regions near \(\operatorname{Re}s=1\), zero-density estimates, the proportion of zeros on the critical line, and the
+        height to which the hypothesis has been verified numerically.'
     sections:
     - zero-free-region-zeta
     - zero-density-estimates
@@ -314,8 +345,9 @@ parts:
       zh: Dirichlet 特征与 L 函数
       en: Dirichlet characters and L-functions
     intro:
-      zh: 'Dirichlet 特征把素数按模 \(q\) 的剩余类分开，对应的 L 函数与 zeta 函数有相同的结构：Euler 乘积、解析延拓与函数方程。这一章按这一顺序建立它们。'
-      en: 'Dirichlet characters separate the primes by their residue class modulo \(q\), and the corresponding L-functions have the same structure as the zeta function: an Euler product, analytic continuation and a functional equation. This chapter develops them in that order.'
+      zh: Dirichlet 特征把素数按模 \(q\) 的剩余类分开，对应的 L 函数与 zeta 函数有相同的结构：Euler 乘积、解析延拓与函数方程。这一章按这一顺序建立它们。
+      en: 'Dirichlet characters separate the primes by their residue class modulo \(q\), and the corresponding L-functions have the same structure as the zeta function: an Euler product, analytic continuation
+        and a functional equation. This chapter develops them in that order.'
     sections:
     - dirichlet-character
     - character-orthogonality
@@ -338,8 +370,9 @@ parts:
       zh: 广义黎曼猜想与算术级数中的素数
       en: The generalised Riemann Hypothesis and primes in progressions
     intro:
-      zh: '广义黎曼猜想断言 Dirichlet L 函数的非平凡零点也都在临界线上。这一章陈述它，并说明它对算术级数中素数分布的意义以及无条件已知的结果，包括可能的例外零点。'
-      en: 'The generalised Riemann Hypothesis asserts that the non-trivial zeros of Dirichlet L-functions also lie on the critical line. This chapter states it and explains what it means for primes in arithmetic progressions, together with the unconditional results, including the possible exceptional zero.'
+      zh: 广义黎曼猜想断言 Dirichlet L 函数的非平凡零点也都在临界线上。这一章陈述它，并说明它对算术级数中素数分布的意义以及无条件已知的结果，包括可能的例外零点。
+      en: The generalised Riemann Hypothesis asserts that the non-trivial zeros of Dirichlet L-functions also lie on the critical line. This chapter states it and explains what it means for primes in arithmetic
+        progressions, together with the unconditional results, including the possible exceptional zero.
     sections:
     - grh-dirichlet
     - extended-riemann-hypothesis
@@ -357,8 +390,9 @@ parts:
       zh: 有限域上的类比
       en: The analogue over finite fields
     intro:
-      zh: '对有限域上的曲线，zeta 函数是一个有理函数，类似黎曼猜想的陈述已经被证明。这一章讲这一类比：Hasse–Weil 界、Weil 猜想与 Stepanov 的初等证明思路。'
-      en: 'For curves over finite fields the zeta function is a rational function, and the analogue of the Riemann Hypothesis is a theorem. This chapter presents the analogy: the Hasse–Weil bound, the Weil conjectures and the ideas behind Stepanov''s elementary proof.'
+      zh: 对有限域上的曲线，zeta 函数是一个有理函数，类似黎曼猜想的陈述已经被证明。这一章讲这一类比：Hasse–Weil 界、Weil 猜想与 Stepanov 的初等证明思路。
+      en: 'For curves over finite fields the zeta function is a rational function, and the analogue of the Riemann Hypothesis is a theorem. This chapter presents the analogy: the Hasse–Weil bound, the Weil
+        conjectures and the ideas behind Stepanov''s elementary proof.'
     sections:
     - curves-over-finite-fields
     - riemann-roch-curves
@@ -374,278 +408,16 @@ parts:
       zh: 历史上的主要思路
       en: The main historical approaches
     intro:
-      zh: '这一章概述历史上对黎曼猜想的主要进攻方向，各自得到了什么、在哪里停下。'
+      zh: 这一章概述历史上对黎曼猜想的主要进攻方向，各自得到了什么、在哪里停下。
       en: 'This chapter surveys the main historical approaches to the Riemann Hypothesis: what each achieved and where it stopped.'
     sections:
     - approaches-overview
     - hilbert-polya-idea
     - pair-correlation-random-matrices
-  - id: p-tools
-    title:
-      zh: 附：复分析与积分变换
-      en: 'Toolbox: complex analysis and integral transforms'
-    intro:
-      zh: '这一章收集前面各章用到的复分析与积分变换工具：Mellin 与 Laplace 变换、Perron 公式、移动积分路径、孤立零点与 Cauchy 估计。'
-      en: 'This chapter collects the tools from complex analysis and integral transforms used in the preceding chapters: the Mellin and Laplace transforms, Perron''s formula, moving contours, isolated zeros and Cauchy''s estimates.'
-    sections:
-    - mellin-transform
-    - laplace-transform
-    - perron-formula
-    - contour-shift-residues
-    - identity-theorem-isolated-zeros
-    - cauchy-estimates
-    - landau-nonnegative-coefficients
-    - borel-caratheodory
-- id: part-event
-  title:
-    zh: 第二编 2026 年的 Lean 证明：事件与核验
-    en: 'Volume II The 2026 Lean proof: events and checks'
-  intro:
-    zh: 2026 年 11 月公布的一份 Lean 开发声称证明了黎曼猜想与 Dirichlet L 函数的广义黎曼猜想。这一编讲发生了什么、最终陈述是什么、谁核验了什么、代码的规模与结构。
-    en: A Lean development published in November 2026 claims to prove the Riemann Hypothesis and the generalised hypothesis for Dirichlet L-functions. This volume describes what happened, what the final
-      statements are, who checked what, and the size and structure of the code.
-  chapters:
-  - id: g-claim
-    title:
-      zh: 发生了什么：声称与核验
-      en: 'What happened: the claim and the checks'
-    spine: parts/00-guide/01-introduction.tex
-    intro:
-      zh: 开发的最终定理说 \(\zeta\) 的非平凡零点都在临界线上、每个 Dirichlet L 函数在 \(\operatorname{Re}s>\tfrac12\) 上不为零。本章把“声称”“机器检查”与“数学已被理解”三件事分开，并说明主线论文是什么、不是什么。
-      en: The final theorems of the development say that the non-trivial zeros of \(\zeta\) lie on the critical line and that every Dirichlet L-function is non-zero on \(\operatorname{Re}s>\tfrac12\). This
-        chapter keeps apart three things, the claim, the machine checks and the understanding of the mathematics, and says what the main-line paper is and is not.
-    sections:
-    - claimed-theorem
-    - three-state-summary
-    - what-a-build-establishes
-    - main-line-paper
-    - no-human-proof
-    - status-by-step
-  - id: s-statements
-    title:
-      zh: 最终的五条陈述
-      en: The five final statements
-    spine: parts/01-analytic/04-endgame.tex
-    guide: final-statements
-    intro:
-      zh: '`Main.lean` 的五个定理逐条读成数学：RH 的两种写法、半平面非零，以及对一切特征与对本原特征的临界线陈述。它们只用 Mathlib 的定义，没有偷换名字，也没有额外的假设。'
-      en: 'The five theorems of `Main.lean` read as mathematics: two forms of RH, half-plane non-vanishing, and the critical-line statements for all characters and for primitive characters. They use only
-        Mathlib''s definitions, with no name swapped and no extra hypothesis.'
-    sections:
-    - final-statement-rh
-    - statements-file
-    - final-statement-rh-expanded
-    - final-statement-nonvanishing
-    - final-statement-critical-line-all
-    - final-statement-critical-line-primitive
-    - main-file
-    - statement-conventions
-    - unused-final-imports
-  - id: ap-timeline
-    title:
-      zh: 时间线
-      en: Timeline
-    spine: parts/99-appendices/B-verification.tex
-    guide: timeline
-    intro:
-      zh: 从公告到各项第三方核验的时间线：谁在何时做了哪项检查、怎样表述、结论是什么，三种状态分开记。
-      en: 'The timeline from the announcement to the third-party checks: who checked what and when, in which words and with which conclusion, the three states kept apart.'
-    sections:
-    - official-kernel-pending
-    - verification-timeline
-  - id: ap-status
-    title:
-      zh: 各方的措辞与争议
-      en: How the sources word it, and the disputes
-    spine: parts/99-appendices/B-verification.tex
-    guide: verification-status
-    intro:
-      zh: 同一件事，社区博客、核验记录、联合声明与新闻怎么说；关于“核验”一词的争议与疑点，以及本站严格区分的三种状态。
-      en: How the community blog, the verification record, the joint statement and the news word the same fact; the disputes and doubts about the word “verified”, and the three states this site keeps apart.
-    sections:
-    - monoculture-concern
-    - verified-compare-meaning
-    - buzzard-four-questions
-    - joint-statement
-    - wording-differences
-    - gold-standard-debate
-  - id: g-reading
-    title:
-      zh: 核验状态的约定
-      en: The conventions for verification status
-    guide: statuses
-    intro:
-      zh: 本书的每一条实质性说法都带一个状态标签：本站认证、第三方机器核验、代码审查、文字重构、未追踪、经典结果、Mathlib 与开发中的定义。本章说明它们的含义与强弱，以及没有正文的概念为什么显示为提纲页。
-      en: Every substantive claim in this book carries a status label (certified by us, third-party machine check, code review, text reconstruction, not traced, classical, Mathlib, definition of the development).
-        This chapter explains what they mean and how strong each is, and why concepts without a text are shown as outline pages.
-    sections: []
-  - id: ap-third-party
-    title:
-      zh: 第三方的机器核验
-      en: Third-party machine checks
-    guide: third-party
-    intro:
-      zh: 第三方报告的构建、`#print axioms`、逐模块内核重放与独立检查器的结果，以及不含 \(\zeta\) 定义的旁证；本站都没有复现。
-      en: The build, `#print axioms`, per-module kernel replay and independent checkers reported by third parties, and a corroboration that does not use the definition of \(\zeta\); none of them reproduced
-        by us.
-    sections:
-    - third-party-build
-    - print-axioms-result
-    - independent-checker-results
-    - robin-corollary
-  - id: ap-ours
-    title:
-      zh: 本书的 comparator 核验
-      en: Our comparator check
-    guide: our-check
-    intro:
-      zh: 本站唯一的认证是末端推导（其概念页在第一部）；这里是对整个开发写好但未运行的 comparator 配置。
-      en: Our only certification is the endgame (its concept pages are in Part I); this chapter holds the comparator configuration for the whole development, written but not run.
-    sections:
-    - full-development-config
-  - id: ap-static
-    title:
-      zh: 代码的静态审查
-      en: A static review of the code
-    guide: risk-scan
-    intro:
-      zh: 本站对全部文件的静态审查：风险构造的扫描、元编程与阐释选项、最终陈述的名字解析、真正的占位，以及非确定性的 .olean 与自反互归纳类型。
-      en: 'Our static review of all files: the scan for risky constructs, metaprogramming and elaboration options, name resolution of the final statements, genuine placeholders, and non-deterministic .olean
-        files and reflexive mutual inductive types.'
-    sections:
-    - risky-construct-scan
-    - metaprogramming-review
-    - elaboration-options-found
-    - statement-resolution-check
-    - true-placeholders-found
-    - nondeterministic-olean
-    - reflexive-mutual-inductive
-  - id: ap-provenance
-    title:
-      zh: 来源、版本与哈希
-      en: Sources, versions and hashes
-    guide: provenance
-    intro:
-      zh: 源码怎样取得与固定：公告、14 个分卷与拼接后的哈希、工具链与 Mathlib 版本、许可证的现状。全部网址与哈希在导读的出处里。
-      en: 'How the source was obtained and pinned: the announcement, the 14 parts and the hash of the concatenation, the toolchain and the Mathlib version, the state of the licence. All addresses and hashes
-        are in the sources of the guide.'
-    sections:
-    - source-archive
-    - announcement-document
-    - toolchain-mathlib-pin
-    - license-status
-  - id: ap-community
-    title:
-      zh: 原始代码与社区精简版
-      en: The original code and the community version
-    guide: community-version
-    intro:
-      zh: 社区仓库删去了证明用不到的一万多个文件，五个陈述逐字不变；本章说明两个版本的关系。
-      en: The community repository deleted more than ten thousand files the proof does not use, with the five statements unchanged; this chapter explains how the two versions relate.
-    sections:
-    - community-repo-version
-  - id: ap-build
-    title:
-      zh: 构建配置、规模与依赖
-      en: Build configuration, size and dependencies
-    guide: build-config
-    intro:
-      zh: 声明式的 Lake 配置、各库的规模、导入闭包与依赖锥的数据，以及没有被用到的代码。
-      en: The declarative Lake configuration, the size of the libraries, data on the import closure and the dependency cone, and the code that is not used.
-    sections:
-    - build-configuration
-    - development-scale
-    - import-closure
-    - dependency-cone-data
-    - dead-code
-  - id: ap-code-graph
-    title:
-      zh: 目录层的导入图
-      en: The directory-level import graph
-    guide: code-graph
-    intro:
-      zh: 归档的 175,187 个文件按目录聚合的导入图：逐层下钻，叶目录列出文件并链接到原始代码。
-      en: 'The imports of the archive''s 175,187 files aggregated by directory: drill down level by level; leaf directories list their files with links to the original code.'
-    sections:
-    - directory-import-graph
-  - id: s-bg-lean
-    title:
-      zh: Lean、Mathlib 与陈述的忠实性
-      en: Lean, Mathlib and faithful statements
-    guide: lean-reading
-    intro:
-      zh: 读最终陈述与末端推导的认证所需的最少的 Lean：依赖类型论与“命题即类型”、内核与三条标准公理、Mathlib 中的 \(\zeta\)、\(L\) 函数与 `RiemannHypothesis`（包括约定值），以及导出与 comparator 怎样逐字比对陈述。本章以“怎么读 Lean 陈述”的导读开篇。
-      en: 'The least Lean needed to read the final statements and the certification of the endgame: dependent type theory and propositions as types, the kernel and the three standard axioms, \(\zeta\),
-        L-functions and `RiemannHypothesis` in Mathlib (conventional values included), and how the export and the comparator compare statements constant by constant. The chapter opens with the guide on
-        reading Lean statements.'
-    sections:
-    - dependent-type-theory
-    - propositions-as-types
-    - lean-4
-    - lean-kernel
-    - standard-axioms
-    - olean-environment-imports
-    - mathlib
-    - mathlib-junk-values
-    - mathlib-riemann-zeta
-    - mathlib-riemann-hypothesis
-    - mathlib-dirichlet-l-function
-    - mathlib-dirichlet-continuation
-    - lean4export
-    - statement-faithfulness
-    - comparator-tool
-  - id: ap-lean
-    title:
-      zh: Lean 的元编程与信任边界
-      en: Lean metaprogramming and the trust boundary
-    intro:
-      zh: 第一部背景之外的 Lean：阐释器与策略、元编程、`#print axioms`、能绕开内核或引入假设的构造、Lake 构建与阐释选项。静态扫描查的就是这些。
-      en: 'Lean beyond the background of Part I: the elaborator and tactics, metaprogramming, `#print axioms`, constructs that can bypass the kernel or add assumptions, the Lake build and elaboration options.
-        These are what the static scan looks for.'
-    sections:
-    - elaborator-and-tactics
-    - metaprogramming-lean
-    - print-axioms
-    - trust-escapes
-    - lake-build-system
-    - elaboration-options
-  - id: ap-checking
-    title:
-      zh: 导出、独立检查器与 comparator
-      en: Export, independent checkers and the comparator
-    intro:
-      zh: 独立于 Lean 前端核验一个大开发的方法：独立实现的内核、沙箱、可信计算基与依赖锥、comparator 的 paranoid 模式与挑战–解答、证明无关性、内核漏洞的历史与独立写成的陈述库。
-      en: 'How a large development is checked independently of the Lean front end: independently implemented kernels, sandboxes, the trusted computing base and the dependency cone, the comparator''s paranoid
-        mode and challenge–solution, proof irrelevance, the history of kernel bugs and independently written statement libraries.'
-    sections:
-    - independent-checkers
-    - sandboxing-untrusted-builds
-    - trusted-computing-base
-    - dependency-cone
-    - comparator-paranoid
-    - challenge-solution
-    - proof-irrelevance
-    - pp-all-statements
-    - kernel-soundness-bugs
-    - lean-module-system
-    - formal-conjectures-statements
-  - id: ap-assessment
-    title:
-      zh: 评估与待解的问题
-      en: Assessment and open questions
-    guide: open-questions
-    intro:
-      zh: 一次构建能说明什么、需要核对的定量问题、核验计划与仍未解决的问题，以及宇宙层级与 ZFC 强度。
-      en: What a build establishes, the quantitative points to check, the plan of verification and the open questions, and universe levels and the strength relative to ZFC.
-    sections:
-    - quantitative-points
-    - verification-plan
-    - open-questions
-    - universes-zfc-strength
 - id: part-statement
   title:
-    zh: 一 解析框架
-    en: I The analytic frame
+    zh: 解析框架
+    en: The analytic frame
   intro:
     zh: '这一部把要证明的东西说精确，并把它归结为一个关于素数和的单侧不等式。先是 RH 与 Dirichlet L 函数的 GRH，以及开发的五条最终陈述：它们只用 Mathlib 的 `riemannZeta`、`DirichletCharacter` 与 `LFunction`，不要求特征本原。由函数方程、\(\Gamma\) 因子不为零与非本原特征多出的 Euler 因子，所有最终陈述都归结为一条：对每个本原特征
       \(\psi\)，\(L(s,\psi)\) 在 \(\operatorname{Re}s>\tfrac12\) 上不为零（[[zf-statement]]）。这一末端推导有完整的短证明，它的 Lean 版本经本站 comparator 认证 {{status:certified}}。
@@ -782,17 +554,10 @@ parts:
     - reduction-zf-q
     - main-theorem-analytic
     - window-inequality
-  volume:
-    zh: 第三编 这条证明路线
-    en: Volume III The proof route
-  volume_intro:
-    zh: 这一编按证明路线逐部展开：解析框架、思想来源、链的记账、有限位、阿基米德侧、Galois 上同调、记录与 seesaw、宿主域与辅助素数、组装和形式化的文献。各部开头先讲本部需要的背景。
-    en: 'This volume follows the proof route part by part: the analytic frame, the sources of the ideas, the accounting of the chain, the finite places, the archimedean side, Galois cohomology, records
-      and seesaws, host fields and auxiliary primes, the assembly, and the formalised literature. Each part opens with the background it needs.'
 - id: part-origins
   title:
-    zh: 二 思想来源
-    en: II Where the idea comes from
+    zh: 思想来源
+    en: Where the idea comes from
   intro:
     zh: '这一部讲论证所模仿的三个经典模型，它们都是“零点对极点”或“可除性对大小”的比较。有限域上的曲线：Stepanov 构造一个在每个有理点处消失到阶 \(M\) 的辅助函数，按重数数零点、与极点比较，得到 \(N-1\le\ell+nq/M\) 型的不等式；两项误差在 \(M=\sqrt q\) 处平衡，这给出 Hasse–Weil 界（[[stepanov-method]]）。Chebyshev：\((n,2n]\)
       中的每个素数整除 \(\binom{2n}{n}\)，而 \(\binom{2n}{n}\le4^n\)，于是素数和有上界；一般地，若非零整数 \(\Delta\) 被每个 \(p\) 整除到 \(p^{e_p}\)，则 \(\sum_pe_p\log p\le\log|\Delta|\)（[[divisibility-versus-size]]）。取整函数使这个方法只能给出常数级的精度。
@@ -907,8 +672,8 @@ parts:
     - slope-modification-finite-places
 - id: part-chain
   title:
-    zh: 三 链的记账
-    en: III The accounting of the chain
+    zh: 链的记账
+    en: The accounting of the chain
   intro:
     zh: '这一部是论证的主干：它说明格与 theta 提升怎样给出素数和的上界，以及误差为什么恰好是 \(\sqrt x\)。对象是全定酉群之间的 theta 提升。对这样的群，自守形式只是有限个格类上的函数，一次提升是一个矩阵，矩阵元是格对的 theta 级数在原点的导数；把 \(m\) 次提升沿秩递增的酉群塔复合，就得到一条链（[[iterated-theta-lifts]]）。
 
@@ -1122,8 +887,8 @@ parts:
     - main-inequality-m-exposition
 - id: part-inert
   title:
-    zh: 四 有限位：惰性素数处的增益
-    en: 'IV Finite places: the gain at inert primes'
+    zh: 有限位：惰性素数处的增益
+    en: 'Finite places: the gain at inert primes'
   intro:
     zh: '这一部讲可除性从哪里来。CM 椭圆曲线上函数的导数被素数整除到平滑的指数：在惰性素数 \(p\) 处，CM 曲线的约化是超奇异的，形式群的高为 2，对数形如 \(X+X^{p^2}/p+X^{p^4}/p^2+\cdots\)；逆级数损失约 \(a/(p^2-1)\) 的赋值，\(a\) 阶导数乘上 \(a!\)，其赋值约 \(a/(p-1)\)，二者相减得到信用 \(ap/(p^2-1)\)，而且只出现
       \(p\) 的奇数次幂，这是惰性素数的标志。
@@ -1224,8 +989,8 @@ parts:
     - loss-condition-from-lg
 - id: part-archimedean
   title:
-    zh: 五 阿基米德侧
-    en: V The archimedean side
+    zh: 阿基米德侧
+    en: The archimedean side
   intro:
     zh: '这一部讲“大小”一侧：格映射的高度、目标格的余体积与斜率的平均。theta 级数是 Gauss 型的，它们的范数由 Gauss 积分算出（\(\|z^a\|^2=a!\)），所以每次提升的范数对数可以精确到线性项；周期映射的高度不超过 \(m\) 次提升的范数之和（[[period-map-height]]）。线性项的常数是 CM 曲线的平均周期，由 Chowla–Selberg 公式给出，它所含的
       \(\tfrac{L''}{L}(1,\chi)\) 恰与惰性素数恒等式中的项相消（[[cm-mean-period]]）：可除性一侧与大小一侧给出同一个线性项，这是方法能够成立的原因。
@@ -1353,8 +1118,8 @@ parts:
     - link-condition-ls
 - id: part-galois
   title:
-    zh: 六 Galois 上同调与 \(p\) 进 Hodge 理论
-    en: VI Galois cohomology and p-adic Hodge theory
+    zh: Galois 上同调与 \(p\) 进 Hodge 理论
+    en: Galois cohomology and p-adic Hodge theory
   intro:
     zh: '提升不一定保持整结构：在局部类型被扭的位处会出现分母。不能靠扭去掉的部分由宿主域上 Tate 扭的 Tate–Shafarevich 群度量，所以论证需要它们的长度在窗口上有一致的界，即 \(\text{Ш}\) 窗口界 (V)（[[sha-window-bound-v]]），公告称之为 Vandiver 猜想的一个显著弱化。这是承重点 (D)。
 
@@ -1668,8 +1433,8 @@ parts:
     - bc-ramified-inert
 - id: part-seesaw
   title:
-    zh: 七 记录与 seesaw
-    en: VII Records and seesaw identities
+    zh: 记录与 seesaw
+    en: Records and seesaw identities
   intro:
     zh: '链的两端要接起来：链首的周期配对决定大小一侧，链末的可除性决定增益一侧。seesaw 恒等式把它们联系起来：\(m\) 次迭代提升的 Bessel 周期等于各列周期的迭代积分，每步差一个显式常数（[[seesaw-along-chain]]）；在非拟分裂的酉群上，两个空间的 theta 积分成比例。
 
@@ -1742,8 +1507,8 @@ parts:
     - unitary-group-hypotheses
 - id: part-host
   title:
-    zh: 八 宿主域与辅助素数
-    en: VIII Host fields and auxiliary primes
+    zh: 宿主域与辅助素数
+    en: Host fields and auxiliary primes
   intro:
     zh: '惰性素数恒等式控制的是 \(G-G_\chi\)，而我们要的是 \(G\) 本身，或者对本原 \(\psi\)，\(G\) 与 \(\psi\) 各次幂的 \(G_\xi\) 的正组合。对 \(\zeta\)，论证取两个辅助素数 \(q\equiv3\pmod 8\)、\(d\equiv7\pmod{16}\)，\(q\mid d+1\)，把素数幂按 \(\chi_q\) 与模 \(4n\)
       的剩余类排成表格，平均后得到 \(G+G_{\chi_q}-G_{\chi_d}-G_{\chi_q\chi_d}\le x^{1/2+O(\varepsilon)}\)。三个扭项很小，因为 \(q\) 与 \(d\) 选得好：它们的对数是 \(x\) 的幂，对二次扭族求均方就能说明除一小部分外的候选都使到 \(x\) 的和约为 \(\sqrt x\)（[[existence-of-good-pairs]]）。这里不用任何关于
@@ -1859,8 +1624,8 @@ parts:
     - sha-budget-generosity
 - id: part-assembly
   title:
-    zh: 九 组装
-    en: IX Assembly
+    zh: 组装
+    en: Assembly
   intro:
     zh: '这一部把各部分接起来，回到第一部的判据。超出量恒等式把惰性素数上的“需求”与 Fourier 一侧的平均联系起来；从超出量到点上的界（Result 4，[[core-inequality]]）说明，只要每个词的间隙有平方根级的节省，对顶集与提升指标平均之后就得到 \(G_\Lambda(x)\le x^{1/2+O(\varepsilon)}\)。顶集与厚集的选取、指数的预算与窗口不等式
       R6 也在这里。
@@ -1993,8 +1758,8 @@ parts:
     - assembly-theorem
 - id: part-literature
   title:
-    zh: 十 形式化的文献
-    en: X The formalised literature
+    zh: 形式化的文献
+    en: The formalised literature
   intro:
     zh: '开发不把文献定理当作公理：每条引用的经典结果都作为一个命名命题出现，由需要它的引理作为显式假设携带，最后在“文献模块”中被证明一次。这一部是这些文献定理的目录，共 185 条（L1–L185），按领域分章：类域论与数域算术、\(L\) 函数、复乘与阿贝尔簇、\(p\) 进 Hodge 理论与 Galois 上同调、自守 Galois 表示、\(p\) 进 \(\mathrm{GL}_n\)
       的表示、有限群、实约化群、theta 对应、整体自守形式、Shimura 簇与 Arakelov 几何、复几何。
@@ -2432,14 +2197,104 @@ parts:
     - lit-gaga-sections
     - lit-principalisation-snc
     - lit-resolution-char-zero
+- id: part-event
+  title:
+    zh: 核验与代码
+    en: Verification and code
+  intro:
+    zh: 2026 年 11 月公布的 Lean 开发声称证明了黎曼猜想与 Dirichlet L 函数的广义黎曼猜想。这里讲它声称了什么、最终陈述是什么、各方的核验进行到哪里，以及读懂这些陈述所需的 Lean 与 Mathlib 背景。时间线、各项检查与代码的细节在附录。
+    en: A Lean development published in November 2026 claims to prove the Riemann Hypothesis and the generalised hypothesis for Dirichlet L-functions. These chapters describe what it claims, what its final
+      statements are, how far the checks by others have got, and the background on Lean and Mathlib needed to read the statements. The timeline, the individual checks and the details of the code are in
+      the appendices.
+  chapters:
+  - id: g-claim
+    title:
+      zh: 发生了什么：声称与核验
+      en: 'What happened: the claim and the checks'
+    spine: parts/00-guide/01-introduction.tex
+    intro:
+      zh: 开发的最终定理说 \(\zeta\) 的非平凡零点都在临界线上、每个 Dirichlet L 函数在 \(\operatorname{Re}s>\tfrac12\) 上不为零。本章把“声称”“机器检查”与“数学已被理解”三件事分开，并说明主线论文是什么、不是什么。
+      en: The final theorems of the development say that the non-trivial zeros of \(\zeta\) lie on the critical line and that every Dirichlet L-function is non-zero on \(\operatorname{Re}s>\tfrac12\). This
+        chapter keeps apart three things, the claim, the machine checks and the understanding of the mathematics, and says what the main-line paper is and is not.
+    sections:
+    - claimed-theorem
+    - three-state-summary
+    - what-a-build-establishes
+    - main-line-paper
+    - no-human-proof
+    - status-by-step
+  - id: s-statements
+    title:
+      zh: 最终的五条陈述
+      en: The five final statements
+    spine: parts/01-analytic/04-endgame.tex
+    guide: final-statements
+    intro:
+      zh: '`Main.lean` 的五个定理逐条读成数学：RH 的两种写法、半平面非零，以及对一切特征与对本原特征的临界线陈述。它们只用 Mathlib 的定义，没有偷换名字，也没有额外的假设。'
+      en: 'The five theorems of `Main.lean` read as mathematics: two forms of RH, half-plane non-vanishing, and the critical-line statements for all characters and for primitive characters. They use only
+        Mathlib''s definitions, with no name swapped and no extra hypothesis.'
+    sections:
+    - final-statement-rh
+    - statements-file
+    - final-statement-rh-expanded
+    - final-statement-nonvanishing
+    - final-statement-critical-line-all
+    - final-statement-critical-line-primitive
+    - main-file
+    - statement-conventions
+    - unused-final-imports
+  - id: ap-status
+    title:
+      zh: 核验现状
+      en: The state of verification
+    spine: parts/99-appendices/B-verification.tex
+    guide: verification-status
+    intro:
+      zh: 各方对这份 Lean 开发做了哪些核验、进行到哪里，记录在哪里；本书自己只认证了末端推导。后面几节是关于“核验”一词的争议与各方措辞的差别。
+      en: Which checks of this Lean development others have run, how far they have got and where they are recorded; this book itself certified only the endgame. The sections that follow cover the disputes about the word “verified” and how the parties word it.
+    sections:
+    - monoculture-concern
+    - verified-compare-meaning
+    - buzzard-four-questions
+    - joint-statement
+    - wording-differences
+    - gold-standard-debate
+  - id: s-bg-lean
+    title:
+      zh: Lean、Mathlib 与陈述的忠实性
+      en: Lean, Mathlib and faithful statements
+    guide: lean-reading
+    intro:
+      zh: 读最终陈述与末端推导的认证所需的最少的 Lean：依赖类型论与“命题即类型”、内核与三条标准公理、Mathlib 中的 \(\zeta\)、\(L\) 函数与 `RiemannHypothesis`（包括约定值），以及导出与 comparator 怎样逐字比对陈述。本章以“怎么读 Lean 陈述”的导读开篇。
+      en: 'The least Lean needed to read the final statements and the certification of the endgame: dependent type theory and propositions as types, the kernel and the three standard axioms, \(\zeta\),
+        L-functions and `RiemannHypothesis` in Mathlib (conventional values included), and how the export and the comparator compare statements constant by constant. The chapter opens with the guide on
+        reading Lean statements.'
+    sections:
+    - dependent-type-theory
+    - propositions-as-types
+    - lean-4
+    - lean-kernel
+    - standard-axioms
+    - olean-environment-imports
+    - mathlib
+    - mathlib-junk-values
+    - mathlib-riemann-zeta
+    - mathlib-riemann-hypothesis
+    - mathlib-dirichlet-l-function
+    - mathlib-dirichlet-continuation
+    - lean4export
+    - statement-faithfulness
+    - comparator-tool
 - id: part-appendix
   title:
     zh: 附录
     en: Appendices
   appendix: true
   intro:
-    zh: '附录收集读正文时不必看、核对时要用的材料：结果与 Lean 锚点、各份文本对证明路线逐步的对照、十条找不到文献的陈述，以及七个尚未读完的内部包 PC-1…PC-7。核验的时间线、各方的措辞与 Lean 的背景在第二编。'
-    en: 'The appendices collect what is not needed to read the text but is needed to check it: results and Lean anchors, the texts on the proof route compared step by step, the ten statements without a known reference, and the seven internal packages PC-1 to PC-7 not yet read. The timeline of the checks, how the parties word them, and the background on Lean are in Volume II.'
+    zh: 附录收集核对时要用的材料：结果与 Lean 锚点、各份文本的逐步对照、找不到文献的陈述、未读完的内部包，以及核验与代码的细节：时间线、第三方的检查、本书的 comparator 核验、状态标签的约定、静态审查、导入图、来源与哈希、社区精简版、构建配置、Lean 的元编程与检查器、评估与待解的问题。
+    en: 'The appendices collect what is needed to check the text: results and Lean anchors, the texts compared step by step, the statements without a known reference, the internal packages not yet read,
+      and the details of verification and code: the timeline, the third-party checks, our comparator check, the status conventions, the static review, the import graph, sources and hashes, the community
+      version, the build configuration, Lean metaprogramming and the checkers, assessment and open questions.'
   chapters:
   - id: ap-anchors
     title:
@@ -2501,6 +2356,165 @@ parts:
     - package-pc6-record-construction
     - package-pc7-small-leaves
     - internal-packages-overview
+  - id: ap-timeline
+    title:
+      zh: 时间线
+      en: Timeline
+    spine: parts/99-appendices/B-verification.tex
+    guide: timeline
+    intro:
+      zh: 从公告到各项第三方核验的时间线：谁在何时做了哪项检查、怎样表述、结论是什么，三种状态分开记。
+      en: 'The timeline from the announcement to the third-party checks: who checked what and when, in which words and with which conclusion, the three states kept apart.'
+    sections:
+    - official-kernel-pending
+    - verification-timeline
+  - id: ap-third-party
+    title:
+      zh: 第三方的机器核验
+      en: Third-party machine checks
+    guide: third-party
+    intro:
+      zh: 第三方报告的构建、`#print axioms`、逐模块内核重放与独立检查器的结果，以及不含 \(\zeta\) 定义的旁证；本站都没有复现。
+      en: The build, `#print axioms`, per-module kernel replay and independent checkers reported by third parties, and a corroboration that does not use the definition of \(\zeta\); none of them reproduced
+        by us.
+    sections:
+    - third-party-build
+    - print-axioms-result
+    - independent-checker-results
+    - robin-corollary
+  - id: ap-ours
+    title:
+      zh: 本书的 comparator 核验
+      en: Our comparator check
+    guide: our-check
+    intro:
+      zh: 本站唯一的认证是末端推导（其概念页在第一部）；这里是对整个开发写好但未运行的 comparator 配置。
+      en: Our only certification is the endgame (its concept pages are in Part I); this chapter holds the comparator configuration for the whole development, written but not run.
+    sections:
+    - full-development-config
+  - id: g-reading
+    title:
+      zh: 核验状态的约定
+      en: The conventions for verification status
+    guide: statuses
+    intro:
+      zh: 本书的每一条实质性说法都带一个状态标签：本站认证、第三方机器核验、代码审查、文字重构、未追踪、经典结果、Mathlib 与开发中的定义。本章说明它们的含义与强弱，以及没有正文的概念为什么显示为提纲页。
+      en: Every substantive claim in this book carries a status label (certified by us, third-party machine check, code review, text reconstruction, not traced, classical, Mathlib, definition of the development).
+        This chapter explains what they mean and how strong each is, and why concepts without a text are shown as outline pages.
+    sections: []
+  - id: ap-static
+    title:
+      zh: 代码的静态审查
+      en: A static review of the code
+    guide: risk-scan
+    intro:
+      zh: 本站对全部文件的静态审查：风险构造的扫描、元编程与阐释选项、最终陈述的名字解析、真正的占位，以及非确定性的 .olean 与自反互归纳类型。
+      en: 'Our static review of all files: the scan for risky constructs, metaprogramming and elaboration options, name resolution of the final statements, genuine placeholders, and non-deterministic .olean
+        files and reflexive mutual inductive types.'
+    sections:
+    - risky-construct-scan
+    - metaprogramming-review
+    - elaboration-options-found
+    - statement-resolution-check
+    - true-placeholders-found
+    - nondeterministic-olean
+    - reflexive-mutual-inductive
+  - id: ap-code-graph
+    title:
+      zh: 目录层的导入图
+      en: The directory-level import graph
+    guide: code-graph
+    intro:
+      zh: 归档的 175,187 个文件按目录聚合的导入图：逐层下钻，叶目录列出文件并链接到原始代码。
+      en: 'The imports of the archive''s 175,187 files aggregated by directory: drill down level by level; leaf directories list their files with links to the original code.'
+    sections:
+    - directory-import-graph
+  - id: ap-provenance
+    title:
+      zh: 来源、版本与哈希
+      en: Sources, versions and hashes
+    guide: provenance
+    intro:
+      zh: 源码怎样取得与固定：公告、14 个分卷与拼接后的哈希、工具链与 Mathlib 版本、许可证的现状。全部网址与哈希在导读的出处里。
+      en: 'How the source was obtained and pinned: the announcement, the 14 parts and the hash of the concatenation, the toolchain and the Mathlib version, the state of the licence. All addresses and hashes
+        are in the sources of the guide.'
+    sections:
+    - source-archive
+    - announcement-document
+    - toolchain-mathlib-pin
+    - license-status
+  - id: ap-community
+    title:
+      zh: 原始代码与社区精简版
+      en: The original code and the community version
+    guide: community-version
+    intro:
+      zh: 社区仓库删去了证明用不到的一万多个文件，五个陈述逐字不变；本章说明两个版本的关系。
+      en: The community repository deleted more than ten thousand files the proof does not use, with the five statements unchanged; this chapter explains how the two versions relate.
+    sections:
+    - community-repo-version
+  - id: ap-build
+    title:
+      zh: 构建配置、规模与依赖
+      en: Build configuration, size and dependencies
+    guide: build-config
+    intro:
+      zh: 声明式的 Lake 配置、各库的规模、导入闭包与依赖锥的数据，以及没有被用到的代码。
+      en: The declarative Lake configuration, the size of the libraries, data on the import closure and the dependency cone, and the code that is not used.
+    sections:
+    - build-configuration
+    - development-scale
+    - import-closure
+    - dependency-cone-data
+    - dead-code
+  - id: ap-lean
+    title:
+      zh: Lean 的元编程与信任边界
+      en: Lean metaprogramming and the trust boundary
+    intro:
+      zh: 第一部背景之外的 Lean：阐释器与策略、元编程、`#print axioms`、能绕开内核或引入假设的构造、Lake 构建与阐释选项。静态扫描查的就是这些。
+      en: 'Lean beyond the background of Part I: the elaborator and tactics, metaprogramming, `#print axioms`, constructs that can bypass the kernel or add assumptions, the Lake build and elaboration options.
+        These are what the static scan looks for.'
+    sections:
+    - elaborator-and-tactics
+    - metaprogramming-lean
+    - print-axioms
+    - trust-escapes
+    - lake-build-system
+    - elaboration-options
+  - id: ap-checking
+    title:
+      zh: 导出、独立检查器与 comparator
+      en: Export, independent checkers and the comparator
+    intro:
+      zh: 独立于 Lean 前端核验一个大开发的方法：独立实现的内核、沙箱、可信计算基与依赖锥、comparator 的 paranoid 模式与挑战–解答、证明无关性、内核漏洞的历史与独立写成的陈述库。
+      en: 'How a large development is checked independently of the Lean front end: independently implemented kernels, sandboxes, the trusted computing base and the dependency cone, the comparator''s paranoid
+        mode and challenge–solution, proof irrelevance, the history of kernel bugs and independently written statement libraries.'
+    sections:
+    - independent-checkers
+    - sandboxing-untrusted-builds
+    - trusted-computing-base
+    - dependency-cone
+    - comparator-paranoid
+    - challenge-solution
+    - proof-irrelevance
+    - pp-all-statements
+    - kernel-soundness-bugs
+    - lean-module-system
+    - formal-conjectures-statements
+  - id: ap-assessment
+    title:
+      zh: 评估与待解的问题
+      en: Assessment and open questions
+    guide: open-questions
+    intro:
+      zh: 一次构建能说明什么、需要核对的定量问题、核验计划与仍未解决的问题，以及宇宙层级与 ZFC 强度。
+      en: What a build establishes, the quantitative points to check, the plan of verification and the open questions, and universe levels and the strength relative to ZFC.
+    sections:
+    - quantitative-points
+    - verification-plan
+    - open-questions
+    - universes-zfc-strength
 
 aliases:
   an-chebyshev: s-chebyshev

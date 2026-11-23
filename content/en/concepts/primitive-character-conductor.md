@@ -51,7 +51,7 @@ For \(N\le30\) the number of primitive characters agrees with the formula in eve
 
 ## Role in this problem
 
-The statement (ZF) that the proof route of Volume III claims to prove concerns only primitive characters: for every primitive character \(\psi\) and \(\operatorname{Re}s>\tfrac12\), \(L(s,\psi)\neq0\), where for \(\psi=\mathbf 1_1\) the pole \(s=1\) is excluded ([[zf-statement]]). Through \(\chi\mapsto\chi^*\) and a comparison of Euler factors it implies the same statement for all characters, with \(s=1\) excluded for the principal characters \(\mathbf 1_N\) ([[zf-implies-zf-star]]). That the exceptions on the two sides match is exactly the third property: \(\chi\neq\mathbf 1_N\) implies \(\chi^*\neq\mathbf 1_1\).
+The statement (ZF) that the proof route claims to prove concerns only primitive characters: for every primitive character \(\psi\) and \(\operatorname{Re}s>\tfrac12\), \(L(s,\psi)\neq0\), where for \(\psi=\mathbf 1_1\) the pole \(s=1\) is excluded ([[zf-statement]]). Through \(\chi\mapsto\chi^*\) and a comparison of Euler factors it implies the same statement for all characters, with \(s=1\) excluded for the principal characters \(\mathbf 1_N\) ([[zf-implies-zf-star]]). That the exceptions on the two sides match is exactly the third property: \(\chi\neq\mathbf 1_N\) implies \(\chi^*\neq\mathbf 1_1\).
 
 The endgame uses the functional equation to reflect a zero in the strip from \(L(s,\psi)\) to \(L(1-s,\bar\psi)\); this requires \(\bar\psi\) to be primitive as well, which is the fourth property ([[critical-line-primitive]], [[critical-line-all]]).
 

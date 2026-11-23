@@ -45,7 +45,7 @@ N=p+J(\chi,\chi)+J(\bar\chi,\bar\chi)+2J(\chi,\bar\chi)=7+2\operatorname{Re}J(\c
 
 ## 在本问题中的作用
 
-第三编选取辅助素数时用到的是另一种和，不要与 Jacobi 和混淆。那里估计的是 Legendre 符号在一组候选素数上的和 \(\sum_{q\in P}(s/q)\)，\(P\) 是一个区间中满足 \(q\equiv3\pmod8\) 的素数。由互反律，\(s>1\) 无平方因子时 \(q\mapsto(s/q)\) 在这些素数上与一个非主实特征一致（[[legendre-jacobi-symbol]]），所以这是特征在素数上的和，大小由相应 \(L\) 函数的零点控制。在规定的导子范围内，除了与至多一个例外实特征相关的 \(s\) 之外，这些和都比 \(|P|\) 小得多；例外来自 Landau–Page 定理（[[jacobi-sums-over-primes]]、[[exceptional-zero-landau-page]]）。本页的 \(J(\chi_1,\chi_2)\) 则是在一个有限域的全部元素上求和，大小由代数恒等式精确决定。
+证明路线选取辅助素数时用到的是另一种和，不要与 Jacobi 和混淆。那里估计的是 Legendre 符号在一组候选素数上的和 \(\sum_{q\in P}(s/q)\)，\(P\) 是一个区间中满足 \(q\equiv3\pmod8\) 的素数。由互反律，\(s>1\) 无平方因子时 \(q\mapsto(s/q)\) 在这些素数上与一个非主实特征一致（[[legendre-jacobi-symbol]]），所以这是特征在素数上的和，大小由相应 \(L\) 函数的零点控制。在规定的导子范围内，除了与至多一个例外实特征相关的 \(s\) 之外，这些和都比 \(|P|\) 小得多；例外来自 Landau–Page 定理（[[jacobi-sums-over-primes]]、[[exceptional-zero-landau-page]]）。本页的 \(J(\chi_1,\chi_2)\) 则是在一个有限域的全部元素上求和，大小由代数恒等式精确决定。
 
 另一方面，有限域上的 Jacobi 和与 Gauss 和是路线思想来源的模型。Stepanov 方法给出曲线上黎曼猜想的一个初等证明，不依赖这些恒等式；路线的出发点是把这种机制搬到整数上（[[stepanov-method]]、[[weil-bound-character-sums]]）。
 

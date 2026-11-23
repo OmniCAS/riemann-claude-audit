@@ -68,7 +68,7 @@ Euler 乘积是算术基本定理的解析形式：每个正整数唯一地分�
 
 “\(\zeta\) 在 \(\operatorname{Re}s>1\) 上不为零”是零点问题中平凡的部分，它直接来自乘积的收敛。乘积在两个更深的地方仍然起作用。其一，\(\log\zeta\) 的级数系数非负，由此得到的 \(3+4\cos\theta+\cos2\theta\ge0\) 论证推出 \(\zeta\) 在 \(\operatorname{Re}s=1\) 上不为零（[[zeta-nonvanishing-re-one]]）。其二，对数导数 \(-\zeta'/\zeta=\sum\Lambda(n)n^{-s}\) 把素数和与零点联系起来（[[log-derivative-l]]、[[explicit-formula]]）。
 
-[第三编](#/book/part-statement)在两处用到局部因子。带斜坡权重的素数和的 Mellin 变换由 \(-\tfrac{L'}{L}(s,\chi)=\sum\Lambda(n)\chi(n)n^{-s}\) 给出（[[mellin-transform-chebyshev]]）。模 \(N\) 的非本原特征与诱导它的本原特征 \(\chi^*\) 的 \(L\) 函数只差有限个因子 \(1-\chi^*(p)p^{-s}\)（\(p\mid N\)），见 [[l-function-imprimitive-factors]]；这些因子在 \(\operatorname{Re}s>0\) 上不为零（[[euler-factor-nonvanishing]]），所以临界带中的零点可以在本原与非本原特征之间来回转移（[[zf-implies-zf-star]]、[[critical-line-all]]）。
+[证明路线](#/book/part-statement)在两处用到局部因子。带斜坡权重的素数和的 Mellin 变换由 \(-\tfrac{L'}{L}(s,\chi)=\sum\Lambda(n)\chi(n)n^{-s}\) 给出（[[mellin-transform-chebyshev]]）。模 \(N\) 的非本原特征与诱导它的本原特征 \(\chi^*\) 的 \(L\) 函数只差有限个因子 \(1-\chi^*(p)p^{-s}\)（\(p\mid N\)），见 [[l-function-imprimitive-factors]]；这些因子在 \(\operatorname{Re}s>0\) 上不为零（[[euler-factor-nonvanishing]]），所以临界带中的零点可以在本原与非本原特征之间来回转移（[[zf-implies-zf-star]]、[[critical-line-all]]）。
 
 ## 出处
 

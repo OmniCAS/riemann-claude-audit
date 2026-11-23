@@ -61,7 +61,7 @@
 
 对 Dirichlet 特征 \(\chi\) 有同样的结论（[[l-nonvanishing-re-one]]），证明用 \(L(\sigma,\chi_0)^3L(\sigma+it,\chi)^4L(\sigma+2it,\chi^2)\)，\(\chi_0\) 是同模的主特征。论证在一种情形失效：\(\chi\) 是非主的实特征而 \(t=0\)，这时 \(\chi^2\) 是主特征，\(L(\sigma,\chi^2)\) 在 \(\sigma\to1\) 时有极点。\(L(1,\chi)\neq0\) 要用别的方法证明，它是 Dirichlet 素数定理的核心。主特征的 \(L\) 函数在 \(s=1\) 处是极点，不在讨论之列。
 
-在第三编的证明路线中，这条定理及其 Dirichlet 版本用在三处。[[smoothed-chebyshev-functions]]的定义与 Mellin 变换在 \(s=1\) 处的正则性要用 \(L(1,\chi)\neq0\)；[[windowed-landau-criterion]]要求 Mellin 变换在 \(\operatorname{Re}s>\theta\) 中的极点都满足 \(\operatorname{Re}\rho<1\)，这正是 \(\operatorname{Re}s\ge1\) 上没有零点；它也是末端推导所用的[[standard-facts-m1-m10]]之一，[[rh-second-route]]用它和函数方程排除 \(\operatorname{Re}s\ge1\) 与 \(\operatorname{Re}s\le0\) 中的零点。
+在证明路线中，这条定理及其 Dirichlet 版本用在三处。[[smoothed-chebyshev-functions]]的定义与 Mellin 变换在 \(s=1\) 处的正则性要用 \(L(1,\chi)\neq0\)；[[windowed-landau-criterion]]要求 Mellin 变换在 \(\operatorname{Re}s>\theta\) 中的极点都满足 \(\operatorname{Re}\rho<1\)，这正是 \(\operatorname{Re}s\ge1\) 上没有零点；它也是末端推导所用的[[standard-facts-m1-m10]]之一，[[rh-second-route]]用它和函数方程排除 \(\operatorname{Re}s\ge1\) 与 \(\operatorname{Re}s\le0\) 中的零点。
 
 ## 出处
 

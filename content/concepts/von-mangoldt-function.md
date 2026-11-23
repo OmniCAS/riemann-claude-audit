@@ -55,11 +55,11 @@
 
 素数分布的问题，在解析数论里几乎总是以 \(\Lambda\) 为权来问。命题 2 是关键：\(\sum_{n\le x}\Lambda(n)\) 的 Mellin 变换就是 \(-\zeta'/\zeta\) 除以 \(s\)，它的极点在 \(\zeta\) 的零点处，误差 \(\sum_{n\le x}\Lambda(n)-x\) 的大小因此由零点的实部决定（[[explicit-formula]]）。黎曼猜想等价于这个误差是 \(O(x^{1/2+\varepsilon})\)（[[rh-and-prime-error]]）。对 Dirichlet 特征 \(\chi\)，以 \(\Lambda(n)\chi(n)\) 为系数的级数是 \(-L'/L(s,\chi)\)，起同样的作用。
 
-第三编的证明路线从[[smoothed-chebyshev-functions]] \(G\) 与 \(G_\chi\) 出发，它们是以 \(\Lambda(n)\) 与 \(\Lambda(n)\operatorname{Re}\chi(n)\) 为系数的光滑和；由命题 2，它们的 Mellin 变换的极点恰在零点处（[[mellin-transform-chebyshev]]），这是[[windowed-landau-criterion]]的出发点。路线最后要证明的[[window-inequality]]，控制的是这类和的一个系数非负的组合（[[weighted-g-lambda]]）。命题 3 后面“整数对大小”的论证，是第三编第二部 Chebyshev 一章的原型（[[chebyshev-erdos-divisibility]]）。
+证明路线从[[smoothed-chebyshev-functions]] \(G\) 与 \(G_\chi\) 出发，它们是以 \(\Lambda(n)\) 与 \(\Lambda(n)\operatorname{Re}\chi(n)\) 为系数的光滑和；由命题 2，它们的 Mellin 变换的极点恰在零点处（[[mellin-transform-chebyshev]]），这是[[windowed-landau-criterion]]的出发点。路线最后要证明的[[window-inequality]]，控制的是这类和的一个系数非负的组合（[[weighted-g-lambda]]）。命题 3 后面“整数对大小”的论证，是讲思想来源的各章 Chebyshev 一章的原型（[[chebyshev-erdos-divisibility]]）。
 
 ## 常见误区
 
-\(\Lambda\) 在本书中还表示完全 zeta 函数 \(\Lambda(s)\)（[[completed-zeta]]），以及第三编里的层级（\(G_\Lambda\) 的下标）；靠自变量与上下文区分。另外 \(\sum_n\Lambda(n)/n\) 发散，部分和约为 \(\log x\)（[[mertens-estimates]]），对应 \(-\zeta'/\zeta\) 在 \(s=1\) 处的极点。
+\(\Lambda\) 在本书中还表示完全 zeta 函数 \(\Lambda(s)\)（[[completed-zeta]]），以及证明路线里的层级（\(G_\Lambda\) 的下标）；靠自变量与上下文区分。另外 \(\sum_n\Lambda(n)/n\) 发散，部分和约为 \(\log x\)（[[mertens-estimates]]），对应 \(-\zeta'/\zeta\) 在 \(s=1\) 处的极点。
 
 ## 出处
 

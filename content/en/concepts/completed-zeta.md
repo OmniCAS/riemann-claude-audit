@@ -59,11 +59,11 @@ On the critical line take \(t=14\): \(\Lambda(\tfrac12+14i)\approx-2.0514\times1
 
 The Riemann Hypothesis can be stated entirely in terms of \(\xi\): all zeros of \(\xi\) lie on \(\operatorname{Re}s=\tfrac12\). Put \(\Xi(z)=\xi(\tfrac12+iz)\), an even entire function of the complex variable \(z\) that is real on the real axis; the Riemann Hypothesis is equivalent to all zeros of \(\Xi\) being real. \(\xi\) is an entire function of order 1 and can be written as a product over its zeros ([[hadamard-product]]), which leads to the [[explicit-formula]].
 
-[Volume III](#/book/part-statement) uses completed functions in two places. The second derivation of RH treats the zeros with \(\operatorname{Re}s\le0\) with the symmetric form ([[rh-second-route]]): if \(\zeta(s)=0\) and \(s\) is not one of \(0,-2,-4,\dots\), then \(\Gamma_{\mathbb R}(s)\) is finite, so \(\Lambda(s)=0\), \(\Lambda(1-s)=0\) and \(\zeta(1-s)=0\), which contradicts the non-vanishing of \(\zeta\) for \(\operatorname{Re}(1-s)\ge1\). For a non-principal primitive character the completed \(L\)-function is entire ([[completed-dirichlet-l-function]]), and the endgame uses its functional equation to reflect zeros in the critical strip from \(\chi\) to \(\bar\chi\) ([[critical-line-primitive]]).
+[the proof route](#/book/part-statement) uses completed functions in two places. The second derivation of RH treats the zeros with \(\operatorname{Re}s\le0\) with the symmetric form ([[rh-second-route]]): if \(\zeta(s)=0\) and \(s\) is not one of \(0,-2,-4,\dots\), then \(\Gamma_{\mathbb R}(s)\) is finite, so \(\Lambda(s)=0\), \(\Lambda(1-s)=0\) and \(\zeta(1-s)=0\), which contradicts the non-vanishing of \(\zeta\) for \(\operatorname{Re}(1-s)\ge1\). For a non-principal primitive character the completed \(L\)-function is entire ([[completed-dirichlet-l-function]]), and the endgame uses its functional equation to reflect zeros in the critical strip from \(\chi\) to \(\bar\chi\) ([[critical-line-primitive]]).
 
 ## Common pitfalls
 
-The notation \(\Lambda\) is overloaded: \(\Lambda(s)\) is the completed zeta function, \(\Lambda(n)\) the von Mangoldt function, and in Volume III \(\Lambda\) also denotes a level. Some books write \(\xi(z)\) for \(\xi(\tfrac12+iz)\); check the convention when reading the literature.
+The notation \(\Lambda\) is overloaded: \(\Lambda(s)\) is the completed zeta function, \(\Lambda(n)\) the von Mangoldt function, and in the proof route \(\Lambda\) also denotes a level. Some books write \(\xi(z)\) for \(\xi(\tfrac12+iz)\); check the convention when reading the literature.
 
 ## Sources
 

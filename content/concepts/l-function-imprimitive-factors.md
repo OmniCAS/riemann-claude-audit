@@ -32,7 +32,7 @@ L(s,\chi)=L(s,\chi_{-3})\,(1+5^{-s}).
 
 ## 在本问题中的作用
 
-第三编的证明路线声称证明的陈述 (ZF) 是：对每个本原特征 \(\psi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\psi)\neq0\)，其中 \(\psi=\mathbf 1_1\) 时除去 \(s=1\)（[[zf-statement]]）。由本页的等式，它推出对一切特征的陈述 (ZF*)：对每个模 \(N\) 的特征 \(\chi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\chi)\neq0\)，其中 \(\chi=\mathbf 1_N\) 时除去 \(s=1\)。推导用到两点：修正因子在 \(\operatorname{Re}s>0\) 上不为零；\(\chi\neq\mathbf 1_N\) 时 \(\chi^*\neq\mathbf 1_1\)，所以两边的极点例外对得上（[[zf-implies-zf-star]]）。
+证明路线声称证明的陈述 (ZF) 是：对每个本原特征 \(\psi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\psi)\neq0\)，其中 \(\psi=\mathbf 1_1\) 时除去 \(s=1\)（[[zf-statement]]）。由本页的等式，它推出对一切特征的陈述 (ZF*)：对每个模 \(N\) 的特征 \(\chi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\chi)\neq0\)，其中 \(\chi=\mathbf 1_N\) 时除去 \(s=1\)。推导用到两点：修正因子在 \(\operatorname{Re}s>0\) 上不为零；\(\chi\neq\mathbf 1_N\) 时 \(\chi^*\neq\mathbf 1_1\)，所以两边的极点例外对得上（[[zf-implies-zf-star]]）。
 
 同一个等式也用于临界线。若 \(0<\operatorname{Re}s<1\) 且 \(L(s,\chi)=0\)，则 \(L(s,\chi^*)=0\)，于是一切特征的临界带零点问题归结为本原特征的问题，再由本原特征的函数方程处理（[[critical-line-all]]、[[endgame-reduction]]）。
 

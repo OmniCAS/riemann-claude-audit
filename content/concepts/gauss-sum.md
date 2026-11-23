@@ -62,7 +62,7 @@
 
 ## 在本问题中的作用
 
-根数出现在本原特征的[[functional-equation-dirichlet|函数方程]]中。第三编的末端推导只用函数方程把 \(L(s,\psi)\) 的零点对应到 \(L(1-s,\bar\psi)\) 的零点，这一步只用到“一边为零推出另一边为零”，用不到根数的具体值（[[critical-line-primitive]]）。
+根数出现在本原特征的[[functional-equation-dirichlet|函数方程]]中。证明路线的末端推导只用函数方程把 \(L(s,\psi)\) 的零点对应到 \(L(1-s,\bar\psi)\) 的零点，这一步只用到“一边为零推出另一边为零”，用不到根数的具体值（[[critical-line-primitive]]）。
 
 路线的后半部分在分圆域的子域上工作。宿主域含在一个分圆域 \(\mathbb Q(\zeta_N)\) 中，二次特征 \((\cdot/q)\) 与 \((\cdot/d)\) 正是通过二次 Gauss 和对应到其中的二次子域（[[host-field-existence]]、[[cyclotomic-fields]]）。Galois 一侧用分圆单位与 Gauss 和组成的 Euler 系界定类群的特征分量（[[gauss-sum-euler-system]]）。
 

@@ -59,15 +59,15 @@
 
 素数定理就是 \(\psi(x)\sim x\)（[[prime-number-theorem]]），黎曼猜想等价于 \(\psi(x)=x+O(x^{1/2+\varepsilon})\)（[[rh-and-prime-error]]），显式的常数见[[schoenfeld-bounds]]。误差 \(\psi(x)-x\) 由零点控制，这是[[explicit-formula]]的内容。
 
-第三编用的是积分一次的版本。由分部求和，\(\sum_{n\le x}\Lambda(n)(x/n-1)=x\int_1^x\psi(t)t^{-2}\,dt\)，所以[[smoothed-chebyshev-functions]]中的 \(G\) 可以写成
+证明路线用的是积分一次的版本。由分部求和，\(\sum_{n\le x}\Lambda(n)(x/n-1)=x\int_1^x\psi(t)t^{-2}\,dt\)，所以[[smoothed-chebyshev-functions]]中的 \(G\) 可以写成
 \[
 G(x)=x\int_1^x\frac{\psi(t)-t}{t^2}\,dt+(1+\gamma)x .
 \]
-Chebyshev 估计 \(\psi(x)=O(x)\) 与 Mertens 估计一起给出 \(|G(x)|\le Bx\)，这是[[windowed-landau-criterion]]的一条假设。选取辅助素数时（[第三编第八部](#/book/part-host)），Chebyshev 的上界 \(\psi(u)\le c_0u\) 是用到的经典输入之一；第三编第二部用 Hilbert 矩阵的行列式重新得到命题 2 的下界，作为“整数对大小”的最简单模型（[[chebyshev-erdos-divisibility]]）。
+Chebyshev 估计 \(\psi(x)=O(x)\) 与 Mertens 估计一起给出 \(|G(x)|\le Bx\)，这是[[windowed-landau-criterion]]的一条假设。选取辅助素数时（[宿主域与辅助素数](#/book/part-host)），Chebyshev 的上界 \(\psi(u)\le c_0u\) 是用到的经典输入之一；讲思想来源的各章用 Hilbert 矩阵的行列式重新得到命题 2 的下界，作为“整数对大小”的最简单模型（[[chebyshev-erdos-divisibility]]）。
 
 ## 常见误区
 
-\(\psi(x)-x\) 不是 \(O(\sqrt x)\)：黎曼猜想下它是 \(O(\sqrt x\log^2x)\)，而无条件地，它无穷多次大于 \(c\sqrt x\log\log\log x\)，也无穷多次小于其相反数，这是 Littlewood 的定理。上表中 \(10^4\) 处为正、\(10^6\) 处为负，几个数值看不出它偏向哪一边。比较误差项时要说清是 \(\psi\) 还是 \(\theta\)。第三编里 \(\psi\) 也表示一个 Dirichlet 特征，要靠上下文区分。
+\(\psi(x)-x\) 不是 \(O(\sqrt x)\)：黎曼猜想下它是 \(O(\sqrt x\log^2x)\)，而无条件地，它无穷多次大于 \(c\sqrt x\log\log\log x\)，也无穷多次小于其相反数，这是 Littlewood 的定理。上表中 \(10^4\) 处为正、\(10^6\) 处为负，几个数值看不出它偏向哪一边。比较误差项时要说清是 \(\psi\) 还是 \(\theta\)。证明路线里 \(\psi\) 也表示一个 Dirichlet 特征，要靠上下文区分。
 
 ## 出处
 

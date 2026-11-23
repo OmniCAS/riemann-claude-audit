@@ -59,15 +59,15 @@ Sieving the prime powers and adding up gives
 
 The prime number theorem is \(\psi(x)\sim x\) ([[prime-number-theorem]]); the Riemann Hypothesis is equivalent to \(\psi(x)=x+O(x^{1/2+\varepsilon})\) ([[rh-and-prime-error]]), with explicit constants in [[schoenfeld-bounds]]. The error \(\psi(x)-x\) is controlled by the zeros; this is the content of the [[explicit-formula]].
 
-Volume III uses the version integrated once. By partial summation \(\sum_{n\le x}\Lambda(n)(x/n-1)=x\int_1^x\psi(t)t^{-2}\,dt\), so the function \(G\) of the [[smoothed-chebyshev-functions]] can be written
+the proof route uses the version integrated once. By partial summation \(\sum_{n\le x}\Lambda(n)(x/n-1)=x\int_1^x\psi(t)t^{-2}\,dt\), so the function \(G\) of the [[smoothed-chebyshev-functions]] can be written
 \[
 G(x)=x\int_1^x\frac{\psi(t)-t}{t^2}\,dt+(1+\gamma)x .
 \]
-Chebyshev's estimate \(\psi(x)=O(x)\), together with Mertens' estimate, gives \(|G(x)|\le Bx\), one of the hypotheses of the [[windowed-landau-criterion]]. In the choice of the auxiliary primes ([Part VIII of Volume III](#/book/part-host)) Chebyshev's upper bound \(\psi(u)\le c_0u\) is one of the classical inputs; Part II of Volume III recovers the lower bound of Proposition 2 from the determinant of the Hilbert matrix, as the simplest model of "integer against size" ([[chebyshev-erdos-divisibility]]).
+Chebyshev's estimate \(\psi(x)=O(x)\), together with Mertens' estimate, gives \(|G(x)|\le Bx\), one of the hypotheses of the [[windowed-landau-criterion]]. In the choice of the auxiliary primes ([the chapters on host fields and auxiliary primes](#/book/part-host)) Chebyshev's upper bound \(\psi(u)\le c_0u\) is one of the classical inputs; Part II of the proof route recovers the lower bound of Proposition 2 from the determinant of the Hilbert matrix, as the simplest model of "integer against size" ([[chebyshev-erdos-divisibility]]).
 
 ## Common pitfalls
 
-\(\psi(x)-x\) is not \(O(\sqrt x)\): under the Riemann Hypothesis it is \(O(\sqrt x\log^2x)\), while unconditionally it is infinitely often larger than \(c\sqrt x\log\log\log x\) and infinitely often smaller than its negative; this is Littlewood's theorem. In the table it is positive at \(10^4\) and negative at \(10^6\); a few values show no preferred side. When comparing error terms, say whether \(\psi\) or \(\theta\) is meant. In Volume III \(\psi\) also denotes a Dirichlet character; the context tells which.
+\(\psi(x)-x\) is not \(O(\sqrt x)\): under the Riemann Hypothesis it is \(O(\sqrt x\log^2x)\), while unconditionally it is infinitely often larger than \(c\sqrt x\log\log\log x\) and infinitely often smaller than its negative; this is Littlewood's theorem. In the table it is positive at \(10^4\) and negative at \(10^6\); a few values show no preferred side. When comparing error terms, say whether \(\psi\) or \(\theta\) is meant. In the proof route \(\psi\) also denotes a Dirichlet character; the context tells which.
 
 ## Sources
 

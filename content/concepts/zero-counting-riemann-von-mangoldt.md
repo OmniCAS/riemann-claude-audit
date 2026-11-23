@@ -55,7 +55,7 @@ S(T) & -0.565 & 0.577 & -0.002 & 0.384
 
 \(N(T)\) 的公式是关于零点的许多论证的基本输入。由推论，\(\prod_\rho(1-s/\rho)\) 不绝对收敛，所以 \(\xi\) 的乘积展开要带收敛因子 \(e^{s/\rho}\) 或把共轭零点配对（[[hadamard-product]]）；它也给出截断[[explicit-formula]]中零点和的大小，例如在[[riemann-hypothesis]]下 \(\sum_{|\gamma|\le T}|\rho|^{-1}=O(\log^2T)\)，由此得到 \(\psi(x)=x+O(\sqrt x\log^2x)\)。数值验证中，Hardy 函数的变号数出临界线上的零点，而 \(N(T)\) 的公式与 \(S(T)\) 的平均性质用来确认带中零点的总数，两者相等就证明了这一高度以下的零点都在线上（[[numerical-verification-rh]]）。零点的间距按 \(\frac{\log(T/2\pi)}{2\pi}\) 归一化后才能比较统计规律（[[pair-correlation-random-matrices]]），零密度估计则计数 \(\beta\ge\sigma\) 的零点，并与 \(N(T)\) 相比（[[zero-density-estimates]]）。在 RH 下，\(S(T)=O(\log T/\log\log T)\)。
 
-对模 \(q\) 的本原特征 \(\chi\)，同样的方法给出 \(|\gamma|\le T\) 的零点个数 \(\frac T\pi\log\frac{qT}{2\pi}-\frac T\pi+O(\log qT)\)，以及局部的计数：满足 \(|\gamma-t|\le1\) 的零点有 \(O(\log(q(|t|+2)))\) 个。第三编第八部选取[辅助素数对](#/book/h-primes)时用到的正是这一局部计数：在零点自由方盒（[[twists-zero-free-boxes]]）的假设下，它与截断显式公式一起给出 \(\psi(u,\chi)\) 的界。第三编的解析框架本身不用零点计数，[[windowed-landau-criterion]]只用 Mellin 变换的极点。
+对模 \(q\) 的本原特征 \(\chi\)，同样的方法给出 \(|\gamma|\le T\) 的零点个数 \(\frac T\pi\log\frac{qT}{2\pi}-\frac T\pi+O(\log qT)\)，以及局部的计数：满足 \(|\gamma-t|\le1\) 的零点有 \(O(\log(q(|t|+2)))\) 个。讲宿主域与辅助素数的各章选取[辅助素数对](#/book/h-primes)时用到的正是这一局部计数：在零点自由方盒（[[twists-zero-free-boxes]]）的假设下，它与截断显式公式一起给出 \(\psi(u,\chi)\) 的界。证明路线的解析框架本身不用零点计数，[[windowed-landau-criterion]]只用 Mellin 变换的极点。
 
 ## 出处
 

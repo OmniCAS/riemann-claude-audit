@@ -3,8 +3,8 @@
 // the rule that sources (addresses, hashes, personal names) appear only in a page's section
 // "出处" / "Sources".
 // The twelve parts of the PRD (projects/11-22-riemann-claude-audit/PRD.md, 书的结构): 〇–十 and the appendices.
-export const PART_IDS = ["part-guide", "part-problem", "part-event", "part-statement", "part-origins", "part-chain", "part-inert", "part-archimedean",
-  "part-galois", "part-seesaw", "part-host", "part-assembly", "part-literature", "part-appendix"];
+export const PART_IDS = ["part-guide", "part-prelim", "part-problem", "part-statement", "part-origins", "part-chain", "part-inert",
+  "part-archimedean", "part-galois", "part-seesaw", "part-host", "part-assembly", "part-literature", "part-event", "part-appendix"];
 export const KIND_IDS = ["background", "definition", "theorem", "lemma", "proposition", "conjecture", "example", "method", "result", "idea", "statement", "literature-input"];
 export const VERDICTS = ["faithful", "special-case", "weaker", "bespoke", "not-examined"];
 // Never state or imply that the Riemann Hypothesis is proved.

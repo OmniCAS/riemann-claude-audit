@@ -78,7 +78,7 @@ Dirichlet 级数对乘法的作用，相当于幂级数对加法的作用：幂�
 
 \(\zeta(s)\) 与 \(L(s,\chi)\) 只在 \(\operatorname{Re}s>1\) 上由绝对收敛的 Dirichlet 级数给出。黎曼猜想谈论的零点全在 \(\zeta\) 的级数发散的地方，那里的值由 [[analytic-continuation]] 定义；对非主特征，\(L(s,\chi)\) 的级数在临界带里虽然条件收敛，零点的位置也无法从级数直接看出。级数在这一问题里的主要用处是对数导数：\(-\zeta'/\zeta=\sum_n\Lambda(n)n^{-s}\) 把素数编成系数，把零点变成极点，[[explicit-formula]] 就是由此得到的。
 
-[第三编](#/book/part-statement)的解析框架正是建立在上面的斜坡积分上。[[smoothed-chebyshev-functions]] 是带斜坡权重的素数和，它们的 Mellin 变换是 \(-\tfrac{L'}{L}(s,\chi)\big/\bigl(s(s-1)\bigr)\) 加上抵消 \(s=1\) 处主部的项（[[mellin-transform-chebyshev]]）。[[windowed-landau-criterion]] 是 Landau 定理的一个变形：它不要求系数非负，而是从这些函数在一列窗口上的单侧上界推出 Mellin 变换在某个半平面里没有极点，也就是 \(L\) 函数没有零点。
+[证明路线](#/book/part-statement)的解析框架正是建立在上面的斜坡积分上。[[smoothed-chebyshev-functions]] 是带斜坡权重的素数和，它们的 Mellin 变换是 \(-\tfrac{L'}{L}(s,\chi)\big/\bigl(s(s-1)\bigr)\) 加上抵消 \(s=1\) 处主部的项（[[mellin-transform-chebyshev]]）。[[windowed-landau-criterion]] 是 Landau 定理的一个变形：它不要求系数非负，而是从这些函数在一列窗口上的单侧上界推出 Mellin 变换在某个半平面里没有极点，也就是 \(L\) 函数没有零点。
 
 ## 出处
 

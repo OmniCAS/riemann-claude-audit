@@ -68,7 +68,7 @@ L(s,\chi)=L(s,\chi_{-4})\bigl(1-\chi_{-4}(3)3^{-s}\bigr)=L(s,\chi_{-4})\bigl(1+3
 
 [[grh-dirichlet|广义黎曼猜想]]断言：对每个 Dirichlet 特征 \(\chi\)，\(L(s,\chi)\) 的非平凡零点都在临界线 \(\operatorname{Re}s=\tfrac12\) 上。由上面的对称，这等价于：对每个特征，\(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 上没有零点（主特征除去 \(s=1\)）。由正交关系，它给出算术级数中素数计数的平方根误差；模 \(1\) 的情形就是黎曼猜想。
 
-第三编讨论的证明路线把最终结论陈述为一切模数、一切特征（不要求本原）的这几条陈述：\(\operatorname{Re}s>\tfrac12\) 上的非零性，以及临界带中的零点都在临界线上（[[final-statement-nonvanishing]]、[[final-statement-critical-line-all]]、[[final-statement-critical-line-primitive]]）。它声称证明的深部陈述只针对本原特征（[[zf-statement]]）；从它到最终陈述的推导只用到本章的三个经典事实：非本原特征的 Euler 因子在 \(\operatorname{Re}s>0\) 上不为零，\(\Gamma\) 因子在 \(\operatorname{Re}s>0\) 上不为零，以及本原特征的函数方程（[[zf-implies-zf-star]]、[[endgame-reduction]]）。
+证明路线把最终结论陈述为一切模数、一切特征（不要求本原）的这几条陈述：\(\operatorname{Re}s>\tfrac12\) 上的非零性，以及临界带中的零点都在临界线上（[[final-statement-nonvanishing]]、[[final-statement-critical-line-all]]、[[final-statement-critical-line-primitive]]）。它声称证明的深部陈述只针对本原特征（[[zf-statement]]）；从它到最终陈述的推导只用到本章的三个经典事实：非本原特征的 Euler 因子在 \(\operatorname{Re}s>0\) 上不为零，\(\Gamma\) 因子在 \(\operatorname{Re}s>0\) 上不为零，以及本原特征的函数方程（[[zf-implies-zf-star]]、[[endgame-reduction]]）。
 
 深部陈述的证明从[[smoothed-chebyshev-functions|平滑 Chebyshev 函数]]出发。对非主特征 \(\chi\)，
 \[

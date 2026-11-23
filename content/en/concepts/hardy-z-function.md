@@ -46,7 +46,7 @@ So each of \((14,14.5)\), \((21,21.5)\) and \((25,25.2)\) contains a zero on the
 
 Hardy's function is the basic tool for studying zeros on the critical line. In numerical verification of the [[riemann-hypothesis]], the sign changes of \(Z\) give a lower bound for the number of zeros on the line, [[zero-counting-riemann-von-mangoldt]] gives the total number of zeros in the strip, and when the two agree, all zeros up to that height lie on the line and are simple ([[numerical-verification-rh]]). The classical argument that there are infinitely many zeros on the critical line also uses it: on the one hand \(\int_T^{2T}|Z(t)|\,dt\ge\bigl|\int_T^{2T}\zeta(\tfrac12+it)\,dt\bigr|=T+O(T^{1/2})\); on the other hand the oscillation of \(e^{i\vartheta(t)}\) makes \(\int_T^{2T}Z(t)\,dt=O(T^c)\) for some constant \(c<1\). If \(Z\) did not change sign on \([T,2T]\), the two would have the same absolute value, so for \(T\) large every interval \([T,2T]\) contains a zero on the line. Comparing smoothed averages of \(Z\) and \(|Z|\) gives stronger results: the zeros on the line form a positive proportion of all zeros ([[critical-line-zeros-proportion]]).
 
-The proof route of Volume III does not look for zeros on the critical line; it excludes zeros with \(\operatorname{Re}s>\tfrac12\) ([[critical-strip-line]]), and so does not use Hardy's function.
+The proof route does not look for zeros on the critical line; it excludes zeros with \(\operatorname{Re}s>\tfrac12\) ([[critical-strip-line]]), and so does not use Hardy's function.
 
 ## Sources
 

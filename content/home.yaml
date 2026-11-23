@@ -22,13 +22,13 @@ claim:
 
     2026 年 11 月公布的一份 Lean 4 开发声称形式化证明了黎曼猜想和 Dirichlet L 函数的广义黎曼猜想。它的末端推导经过本书的 comparator 核验，整个开发由第三方机器检查报告通过，但还没有经人审阅的完整数学证明；本书不把黎曼猜想写成已经证明的定理。
 
-    本书分三编。第一编按教材的方式讲问题本身；第二编讲这份 Lean 证明的来龙去脉与核验现状；第三编沿这条证明路线逐部展开。
+    本书先讲问题本身：zeta 函数与 L 函数、素数定理与显式公式、猜想的等价形式与已知结果；然后沿这条证明路线一章一章往下，直到组装；最后是这份 Lean 证明的陈述与核验现状。
   en: |-
     The Riemann Hypothesis asserts that the non-trivial zeros of the Riemann zeta function \(\zeta(s)=\sum_{n\ge1}n^{-s}\) all lie on the line \(\operatorname{Re}s=\tfrac12\). Riemann proposed it in 1859, and it is at the heart of the theory of the distribution of primes: it is equivalent to the difference between the prime-counting function and its smooth approximation being of the size of \(\sqrt x\log x\). Over more than a century and a half, zero-free regions, a positive proportion of zeros on the critical line and the analogue over finite fields have been proved, and the conjecture has been verified to great height; the conjecture itself remains open.
 
     A Lean 4 development published in November 2026 claims a formal proof of the Riemann Hypothesis and of the generalised hypothesis for Dirichlet L-functions. Its endgame is certified by this book's comparator check, and the whole development is reported to pass third-party machine checks, but there is as yet no human-reviewed complete mathematical proof; this book does not present the Riemann Hypothesis as a proved theorem.
 
-    The book has three volumes. Volume I treats the problem itself as a textbook would; Volume II tells the story of this Lean proof and the state of its checks; Volume III follows the proof route part by part.
+    The book first treats the problem itself: the zeta function and L-functions, the prime number theorem and the explicit formula, equivalent forms of the hypothesis and what is known; it then follows this proof route chapter by chapter up to the assembly, and ends with the statements of the Lean proof and the state of its verification.
 pending:
   zh: "主线论文还没有设定；下面的主线按本站对代码的阅读排列，没有对应的自然语言论文。"
   en: "No main-line paper is set; the main line below follows our reading of the code and has no natural-language paper behind it."
@@ -111,6 +111,9 @@ parts:
   part-guide:
     zh: 黎曼猜想说什么，全书怎样组织，不同背景的读者从哪里读起。
     en: What the Riemann Hypothesis says, how the book is organised, and where readers of different backgrounds can start.
+  part-prelim:
+    zh: 后面各章用到的复分析与积分变换：Mellin 与 Laplace 变换、Perron 公式、留数、孤立零点与 Cauchy 估计。
+    en: 'The complex analysis and integral transforms used later: the Mellin and Laplace transforms, Perron''s formula, residues, isolated zeros and Cauchy''s estimates.'
   part-problem:
     zh: 按教材的方式讲问题本身：zeta 函数与 Dirichlet L 函数，素数定理与显式公式，黎曼猜想的等价形式与已知结果，有限域上的类比与历史上的思路。
     en: 'The problem itself, written as a textbook: the zeta function and Dirichlet L-functions, the prime number theorem and the explicit formula, equivalent forms of the hypothesis and what is known, the analogue over finite fields and the historical approaches.'

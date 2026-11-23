@@ -33,7 +33,7 @@ L(1,\chi_D)=\frac{2\pi h}{w\sqrt{|D|}}\quad(D<0),\qquad L(1,\chi_D)=\frac{2h\log
 
 ## 在本问题中的作用
 
-第三编的惰性素数恒等式在虚二次域 \(\mathbb Q(\sqrt{-d})\) 上工作，\(d>3\) 是 \(\equiv3\pmod4\) 的素数。这时 \(-d\) 是基本判别式，并且对一切整数 \(n\) 有 \(\chi_{-d}(n)=(n/d)\)：奇素数处由互反律，\(n=2\) 处由第二补充律（\(d\equiv7\pmod8\) 时两边都是 \(1\)，\(d\equiv3\pmod8\) 时都是 \(-1\)），\(n=-1\) 处两边都是 \(-1\)。恒等式只用到 \(1-\chi(p^i)\) 的值：\(p\) 惯性且 \(i\) 为奇数时是 \(2\)，\(p\) 惯性且 \(i\) 为偶数时是 \(0\)，\(p\) 分裂时是 \(0\)，\(p=d\) 时是 \(1\)。它把惯性素数上的和写成主项 \(a\bigl(\log\tfrac aw-1-\gamma+\tfrac{L'}{L}(1,\chi)\bigr)\) 加上平滑 Chebyshev 函数之差，其中常数 \(\tfrac{L'}{L}(1,\chi)\) 有意义，是因为 \(L(1,\chi)\neq0\)（[[inert-prime-identity]]、[[l-nonvanishing-re-one]]）。
+证明路线中的惰性素数恒等式在虚二次域 \(\mathbb Q(\sqrt{-d})\) 上工作，\(d>3\) 是 \(\equiv3\pmod4\) 的素数。这时 \(-d\) 是基本判别式，并且对一切整数 \(n\) 有 \(\chi_{-d}(n)=(n/d)\)：奇素数处由互反律，\(n=2\) 处由第二补充律（\(d\equiv7\pmod8\) 时两边都是 \(1\)，\(d\equiv3\pmod8\) 时都是 \(-1\)），\(n=-1\) 处两边都是 \(-1\)。恒等式只用到 \(1-\chi(p^i)\) 的值：\(p\) 惯性且 \(i\) 为奇数时是 \(2\)，\(p\) 惯性且 \(i\) 为偶数时是 \(0\)，\(p\) 分裂时是 \(0\)，\(p=d\) 时是 \(1\)。它把惯性素数上的和写成主项 \(a\bigl(\log\tfrac aw-1-\gamma+\tfrac{L'}{L}(1,\chi)\bigr)\) 加上平滑 Chebyshev 函数之差，其中常数 \(\tfrac{L'}{L}(1,\chi)\) 有意义，是因为 \(L(1,\chi)\neq0\)（[[inert-prime-identity]]、[[l-nonvanishing-re-one]]）。
 
 辅助素数的选取要应付实特征可能的例外零点：素数上的 Legendre 符号和至多有一个例外，它来自 Landau–Page 定理（[[jacobi-sums-over-primes]]、[[exceptional-zero-landau-page]]）。
 

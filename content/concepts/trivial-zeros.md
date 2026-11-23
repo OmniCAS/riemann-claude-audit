@@ -53,7 +53,7 @@
 
 黎曼猜想只谈非平凡零点，所以任何陈述都必须把平凡零点排除；否则命题因 \(\zeta(-2)=0\) 而不成立。2026 年那份 Lean 证明的第一条最终陈述正是这样写的：\(\zeta(s)=0\)、\(s\) 不是 \(-2,-4,\dots\) 且 \(s\neq1\) 时 \(\operatorname{Re}s=\tfrac12\)（[[final-statement-rh]]）。\(s=0\) 不必排除，因为 \(\zeta(0)=-\tfrac12\)。
 
-[第三编](#/book/part-statement)的末端推导中，平凡零点恰好是余弦因子的零点留下的情形（[[rh-from-right-half-plane]]）：把 \(\operatorname{Re}s<\tfrac12\) 的零点 \(s\) 反射到 \(t=1-s\) 时，若 \(\cos(\pi t/2)=0\)，则 \(s=-2k\)；\(k>0\) 正是平凡零点，由陈述的条件排除，\(k=0\) 由 \(\zeta(0)=-\tfrac12\) 排除。关于 Dirichlet \(L\) 函数的最终陈述只谈 \(0<\operatorname{Re}s<1\) 中的零点，平凡零点不在其中，不需要逐一排除。
+[证明路线](#/book/part-statement)的末端推导中，平凡零点恰好是余弦因子的零点留下的情形（[[rh-from-right-half-plane]]）：把 \(\operatorname{Re}s<\tfrac12\) 的零点 \(s\) 反射到 \(t=1-s\) 时，若 \(\cos(\pi t/2)=0\)，则 \(s=-2k\)；\(k>0\) 正是平凡零点，由陈述的条件排除，\(k=0\) 由 \(\zeta(0)=-\tfrac12\) 排除。关于 Dirichlet \(L\) 函数的最终陈述只谈 \(0<\operatorname{Re}s<1\) 中的零点，平凡零点不在其中，不需要逐一排除。
 
 ## 出处
 

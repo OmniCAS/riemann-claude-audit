@@ -1,4 +1,4 @@
-Events in order of time (UTC): the announcement and the source, the build and the independent checkers on the first day, the community repository and the joint statement, the guides and reconstructions, the MIT verification record and our own checks. This page records documented facts only, and keeps the three states strictly apart: certified by our comparator check, checked by third parties (not reproduced by us), and mathematics not yet checked (text reconstruction or not traced). How the sources word the same fact is on [verification status and wording](#/verification-status). The original source of every entry is listed by date in the sources of this page.
+Events in order of time (UTC): the announcement and the source, the build and the independent checkers on the first day, the community repository and the joint statement, the guides and reconstructions, the MIT verification record and our own checks. This page records documented facts only, and keeps the three states strictly apart: certified by our comparator check, checked by third parties (not reproduced by us), and mathematics not yet checked (text reconstruction or not traced). How the sources word the same fact is on [the state of verification](#/verification-status). The original source of every entry is listed by date in the sources of this page.
 
 ## At a glance
 
@@ -44,7 +44,7 @@ On the day of the release several people built all modules independently, and `#
 
 The first mirror with a comparator configuration moved to leanprover-community on 11-21 and became the community repository; its first commit is the archive verbatim {{status:code-review}}. Later commits delete files the proof does not use and shorten proofs; on 11-22 it moved to Lean and Mathlib v4.36.0 and the module system, with `Challenge.lean` byte-identical {{status:third-party}}. The differences between the two versions are on [the original code and the community version](#/community-version).
 
-On 11-21 the community blog published a joint statement expressing “full confidence” in the correctness of statement and proof, and listing the official kernel among the checkers of the full export; it covers RH only {{status:third-party}}. Its wording is stronger than the MIT record, and its name and tone gave rise to a procedural dispute; see [verification status and wording](#/verification-status).
+On 11-21 the community blog published a joint statement expressing “full confidence” in the correctness of statement and proof, and listing the official kernel among the checkers of the full export; it covers RH only {{status:third-party}}. Its wording is stronger than the MIT record, and its name and tone gave rise to a procedural dispute; see [the state of verification](#/verification-status).
 
 ## Reconstructions and guides
 

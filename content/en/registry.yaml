@@ -8,44 +8,47 @@
 # (playground/inventory/) and merge_inventory.py of the project are retired.
 
 layers:
+  part-prelim:
+    title: Preliminaries
+    summary: Tools from complex analysis and integral transforms.
   part-problem:
-    title: Volume I The problem itself
+    title: The problem itself
     summary: The Riemann zeta function, the Riemann Hypothesis, the prime number theorem and the explicit formula, known results, Dirichlet L-functions and the generalised hypothesis, the analogue over finite fields and the historical approaches.
   part-event:
-    title: Volume II Events and checks
-    summary: 'The 2026 Lean proof: the claim, the final statements, the checks and the code.'
+    title: Verification and code
+    summary: 'The 2026 Lean proof: the claim, the final statements, the state of verification and the Lean background.'
   part-guide:
     title: Guide
     summary: What the Riemann Hypothesis says, how the book is organised and how to read it
   part-statement:
-    title: I The analytic frame
+    title: The analytic frame
     summary: The statements of RH and GRH, the endgame, the smoothed Chebyshev functions and the windowed Landau criterion.
   part-origins:
-    title: II Where the idea comes from
+    title: Where the idea comes from
     summary: The Stepanov–Bombieri method for curves over finite fields, Chebyshev's divisibility argument, slopes of lattices and Bost's slope inequality.
   part-chain:
-    title: III The accounting of the chain
+    title: The accounting of the chain
     summary: The lattices given by a chain of theta lifts, the inert-prime identity, the seven inequalities and the balance \(m \approx \sqrt{x}\).
   part-inert:
     title: 'IV Finite places: the gain at inert primes'
     summary: Elliptic curves with complex multiplication and formal groups of height two, integrality of the theta kernels, the valuation estimate and the credit, non-degeneracy of Hecke operators.
   part-archimedean:
-    title: V The archimedean side
+    title: The archimedean side
     summary: Heights of the period maps and the CM period, covolumes of lattices of cusp forms on unitary Shimura varieties, the frame theorem and the near-orthogonality of Poincaré series.
   part-galois:
-    title: VI Galois cohomology and p-adic Hodge theory
+    title: Galois cohomology and p-adic Hodge theory
     summary: The window bound for Tate–Shafarevich groups (a weak Vandiver), the plus parts and automorphic congruences, the loss at the twisted places and Wach modules, Galois representations and local Langlands in the development.
   part-seesaw:
-    title: VII Records and seesaw identities
+    title: Records and seesaw identities
     summary: Seesaw identities for theta integrals on definite unitary groups, theta kernels at CM points, descent of integral forms and the construction of the records.
   part-host:
-    title: VIII Host fields and auxiliary primes
+    title: Host fields and auxiliary primes
     summary: The existence of the auxiliary prime pair (q, d) and the mean-square estimate, primes in progressions, Landau–Page and zero density, the host field and the data at every scale.
   part-assembly:
-    title: IX Assembly
+    title: Assembly
     summary: The excess identity and the passage from the excess to a bound at a point, the interface statements and the tied-chain condition, back to the criterion.
   part-literature:
-    title: X The formalised literature
+    title: The formalised literature
     summary: The catalogue of classical theorems the development cites and proves for itself (L1–L185), how they differ from the originals, and a preliminary verdict.
   part-appendix:
     title: Appendices
@@ -87,7 +90,7 @@ concepts:
   guide-what-is-rh:
     summary: 'The Riemann Hypothesis asserts that the non-trivial zeros of the zeta function all lie on the line \(\operatorname{Re}s=\tfrac12\); it is equivalent to the error in counting primes being \(O(\sqrt x\log x)\), and is the central problem of analytic number theory.'
   guide-book-plan:
-    summary: 'The book has three volumes: the first on the problem itself, the second on the 2026 Lean proof and how it was checked, the third on the proof route, part by part; the appendices hold notation, comparisons and anchors.'
+    summary: 'The book first covers the preliminaries and the problem itself, then follows the proof route chapter by chapter up to the assembly, and ends with the statements of the 2026 Lean proof and the state of its verification; the appendices hold comparisons, anchors and the details of verification.'
   guide-how-to-read:
     summary: 'Reading paths for readers of different backgrounds, and the status conventions used throughout: which results are classical theorems, which have only third-party machine checks, and which exist only as written reconstructions.'
   hardy-z-function:

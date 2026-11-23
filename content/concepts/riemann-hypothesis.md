@@ -4,7 +4,7 @@
 
 由[[critical-strip-line]]中的命题 1 与上一节的定理，非平凡零点都在开带 \(0<\operatorname{Re}s<1\) 中，带外的零点只有平凡零点 \(-2,-4,-6,\dots\)。所以 RH 也可以写成不提临界带的形式：对一切 \(s\in\mathbb C\)，若 \(\zeta(s)=0\) 且 \(s\notin\{-2,-4,-6,\dots\}\)，则 \(\operatorname{Re}s=\tfrac12\)。
 
-猜想提出于 1859 年，是 Hilbert 第八问题与 Clay 千禧年问题的一部分。在经典文献中它是公开问题；2026 年公布的一份 Lean 形式化声称给出了证明，这一声称与它的核验见[第二编](#/book/part-event)。
+猜想提出于 1859 年，是 Hilbert 第八问题与 Clay 千禧年问题的一部分。在经典文献中它是公开问题；2026 年公布的一份 Lean 形式化声称给出了证明，这一声称与它的核验见[核验与代码](#/book/part-event)。
 
 ### 等价形式
 
@@ -72,7 +72,7 @@ M(x) & -1 & 1 & 2 & -23 & -48 & 212\\
 
 RH 是解析数论里大量结果的前提。它推出 [[lindelof-hypothesis]] \(\zeta(\tfrac12+it)\ll|t|^\varepsilon\)，推出相邻素数之差 \(p_{n+1}-p_n=O(\sqrt{p_n}\log p_n)\)，并把零点计数公式中的余项 \(S(T)\) 改进到 \(O(\log T/\log\log T)\)。已知的无条件结果离它还很远：无零点区域的宽度随高度趋于零（[[zero-free-region-zeta]]），临界线上的零点占全部零点的比例已知超过五分之二（[[critical-line-zeros-proportion]]），虚部不超过 \(3\cdot10^{12}\) 的零点已被严格验证都在线上（[[numerical-verification-rh]]）。对 Dirichlet L 函数的推广是 [[grh-dirichlet]]；有限域上曲线与簇的类比已是定理（[[weil-conjectures]]）。
 
-在第三编的证明路线中，RH 是第一条最终陈述，写成上面不提临界带的形式（[[final-statement-rh]]、[[mathlib-riemann-hypothesis]]）。路线要证明的是：对每个本原 Dirichlet 特征 \(\chi\)，\(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 中没有零点（\(\chi\) 是模 \(1\) 的特征、即 \(L(s,\chi)=\zeta(s)\) 时除去 \(s=1\)），这是 [[zf-statement]]；推广到一切特征（[[deep-statement-every-character]]）后，取模 \(1\) 的特征得到形式 (ii)，再由反射得到 RH（[[rh-from-right-half-plane]]、[[endgame-reduction]]）。深部陈述本身经由[[windowed-landau-criterion]]归结为一个单侧不等式：平滑的素数和 \(G(x)+\sum_iw_iG_{\chi_i}(x)\) 在一列窗口 \([Y,Y^\lambda]\) 上不超过 \(x^{1/2+C\varepsilon}\)（[[main-theorem-analytic]]、[[window-inequality]]）。这一组合总含 \(\zeta\) 对应的项 \(G\)，所以每一次应用都同时排除 \(\zeta\) 的零点。这个方向正是上面 (iv)\(\Rightarrow\)(ii) 的论证，只是只需上界、只需在窗口上成立。窗口不等式是第三编第三至第九部的内容；这条路线各环节的核验现状见[第二编](#/book/part-event)。
+在证明路线中，RH 是第一条最终陈述，写成上面不提临界带的形式（[[final-statement-rh]]、[[mathlib-riemann-hypothesis]]）。路线要证明的是：对每个本原 Dirichlet 特征 \(\chi\)，\(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 中没有零点（\(\chi\) 是模 \(1\) 的特征、即 \(L(s,\chi)=\zeta(s)\) 时除去 \(s=1\)），这是 [[zf-statement]]；推广到一切特征（[[deep-statement-every-character]]）后，取模 \(1\) 的特征得到形式 (ii)，再由反射得到 RH（[[rh-from-right-half-plane]]、[[endgame-reduction]]）。深部陈述本身经由[[windowed-landau-criterion]]归结为一个单侧不等式：平滑的素数和 \(G(x)+\sum_iw_iG_{\chi_i}(x)\) 在一列窗口 \([Y,Y^\lambda]\) 上不超过 \(x^{1/2+C\varepsilon}\)（[[main-theorem-analytic]]、[[window-inequality]]）。这一组合总含 \(\zeta\) 对应的项 \(G\)，所以每一次应用都同时排除 \(\zeta\) 的零点。这个方向正是上面 (iv)\(\Rightarrow\)(ii) 的论证，只是只需上界、只需在窗口上成立。窗口不等式是证明路线后面的各章的内容；这条路线各环节的核验现状见[核验与代码](#/book/part-event)。
 
 ## 常见误区
 

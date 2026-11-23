@@ -32,7 +32,7 @@
 
 黎曼猜想是关于延拓的命题：非平凡零点全在 \(0<\operatorname{Re}s<1\) 中，那里 \(\zeta\) 的级数发散。函数方程、Euler 乘积给出的恒等式、共轭对称之所以能在整个平面上使用，都依靠延拓的唯一性。
 
-[第三编](#/book/part-statement)在三处用到这一点。最终陈述谈论的是延拓后的 \(\zeta\) 与 \(L(s,\chi)\)（[[final-statement-rh]]）。末端推导用在整个平面上成立的函数方程把零点从 \(\operatorname{Re}s<\tfrac12\) 反射到 \(\operatorname{Re}s>\tfrac12\)（[[rh-from-right-half-plane]]）。[[windowed-landau-criterion]] 假设一个 Mellin 变换延拓为 \(\mathbb C\) 上的亚纯函数，结论是关于这个延拓的极点的；经典的 [[landau-nonnegative-coefficients]] 说的则是系数非负时延拓在收敛横坐标处必然受阻。此外，用上面同样的论证可以得到 \(L(\bar s,\bar\chi)=\overline{L(s,\chi)}\)，第三编借此把特征 \(\chi\) 与 \(\bar\chi\) 配成实函数（[[chebyshev-growth-conjugation]]）。
+[证明路线](#/book/part-statement)在三处用到这一点。最终陈述谈论的是延拓后的 \(\zeta\) 与 \(L(s,\chi)\)（[[final-statement-rh]]）。末端推导用在整个平面上成立的函数方程把零点从 \(\operatorname{Re}s<\tfrac12\) 反射到 \(\operatorname{Re}s>\tfrac12\)（[[rh-from-right-half-plane]]）。[[windowed-landau-criterion]] 假设一个 Mellin 变换延拓为 \(\mathbb C\) 上的亚纯函数，结论是关于这个延拓的极点的；经典的 [[landau-nonnegative-coefficients]] 说的则是系数非负时延拓在收敛横坐标处必然受阻。此外，用上面同样的论证可以得到 \(L(\bar s,\bar\chi)=\overline{L(s,\chi)}\)，证明路线借此把特征 \(\chi\) 与 \(\bar\chi\) 配成实函数（[[chebyshev-growth-conjugation]]）。
 
 ## 出处
 

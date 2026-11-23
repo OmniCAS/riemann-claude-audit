@@ -26,42 +26,45 @@ layers:
 - id: part-guide
   title: 导读
   summary: 黎曼猜想说什么、全书的组织与读法。
+- id: part-prelim
+  title: 预备知识
+  summary: 复分析与积分变换的工具。
 - id: part-problem
-  title: 第一编 问题本身
-  summary: 黎曼 zeta 函数、黎曼猜想、素数定理与显式公式、已知结果、Dirichlet L 函数与广义黎曼猜想、有限域上的类比与历史上的思路。
-- id: part-event
-  title: 第二编 事件与核验
-  summary: 2026 年的 Lean 证明：声称、最终陈述、核验与代码。
+  title: 问题本身
+  summary: zeta 函数、黎曼猜想、素数定理与显式公式、已知结果、Dirichlet L 函数与广义黎曼猜想、有限域上的类比与历史上的思路。
 - id: part-statement
-  title: 一 解析框架
+  title: 解析框架
   summary: RH 与 GRH 的陈述，末端约化，平滑 Chebyshev 函数与带窗口的 Landau 判据。
 - id: part-origins
-  title: 二 思想来源
+  title: 思想来源
   summary: 有限域曲线上的 Stepanov–Bombieri 方法、Chebyshev 的整除论证、格的斜率与 Bost 斜率不等式。
 - id: part-chain
-  title: 三 链的记账
+  title: 链的记账
   summary: theta 提升链给出的格族，惰性素数恒等式，七个不等式与 \(m\approx\sqrt{x}\) 的平衡。
 - id: part-inert
-  title: 四 有限位：惰性素数处的增益
+  title: 有限位：惰性素数处的增益
   summary: CM 椭圆曲线与高为 2 的形式群，theta 核的整性，赋值估计与信用，Hecke 算子的非退化。
 - id: part-archimedean
-  title: 五 阿基米德侧
+  title: 阿基米德侧
   summary: 周期映射的高度与 CM 周期，酉 Shimura 簇上尖点形式格的余体积，框架定理与 Poincaré 级数的近正交。
 - id: part-galois
-  title: 六 Galois 上同调与 \(p\) 进 Hodge 理论
+  title: Galois 上同调与 \(p\) 进 Hodge 理论
   summary: Tate–Shafarevich 群的窗口界（弱化的 Vandiver）、加部与自守同余、扭位处的损失与 Wach 模、开发中的 Galois 表示与局部 Langlands。
 - id: part-seesaw
-  title: 七 记录与 seesaw
+  title: 记录与 seesaw
   summary: 定酉群上 theta 积分的 seesaw 恒等式，CM 点上的 theta 核，整形式沿覆叠的下降与记录的构造。
 - id: part-host
-  title: 八 宿主域与辅助素数
+  title: 宿主域与辅助素数
   summary: 辅助素数对 (q
 - id: part-assembly
-  title: 九 组装
+  title: 组装
   summary: 超出量恒等式与从超出量到点上的界，接口陈述与联系链条件，回到判据。
 - id: part-literature
-  title: 十 形式化的文献
+  title: 形式化的文献
   summary: 开发引用并自行证明的经典定理目录（L1–L185），名字与原文的差异与初步判定。
+- id: part-event
+  title: 核验与代码
+  summary: 2026 年的 Lean 证明：声称、最终陈述、核验现状与 Lean 背景。
 - id: part-appendix
   title: 附录
   summary: Lean 锚点表、核验现状与各方措辞、各文本对照、十条无文献陈述、未读完的内部包、代码与核验、Lean 与 Mathlib 的背景。
@@ -785,7 +788,7 @@ concepts:
 - id: mellin-transform
   title: Mellin 变换
   en: The Mellin transform
-  layer: part-problem
+  layer: part-prelim
   kind: definition
   status: mathlib
   summary: Mellin 变换 \(\int_0^{\infty} f(y)y^{s-1}dy\) 把乘性卷积变成乘积，Dirichlet 级数是阶梯函数的 Mellin 变换。
@@ -796,7 +799,7 @@ concepts:
 - id: laplace-transform
   title: Laplace 变换
   en: The Laplace transform
-  layer: part-problem
+  layer: part-prelim
   kind: definition
   status: classical
   summary: Laplace 变换 \(\int_0^{\infty} g(u)e^{-su}du\) 是 Mellin 变换在 \(y=e^u\) 下的形式，其奇点决定 \(g\) 的增长。
@@ -807,7 +810,7 @@ concepts:
 - id: perron-formula
   title: Perron 公式
   en: Perron's formula
-  layer: part-problem
+  layer: part-prelim
   kind: theorem
   status: classical
   summary: Perron 公式 \(\frac1{2\pi i}\int_{(c)}F(s)x^s\,\frac{ds}{s}\) 把 Dirichlet 级数的系数部分和写成竖线积分，截断形式带显式误差。
@@ -818,7 +821,7 @@ concepts:
 - id: contour-shift-residues
   title: 围道平移与留数
   en: Contour shifting and residues
-  layer: part-problem
+  layer: part-prelim
   kind: method
   status: classical
   summary: 把竖线积分左移越过极点，留数给出主项（如 \(x \log x-(1+\gamma)x\) 与零点项），剩余积分给出误差。
@@ -829,7 +832,7 @@ concepts:
 - id: identity-theorem-isolated-zeros
   title: 恒等定理与孤立零点
   en: The identity theorem and isolated zeros
-  layer: part-problem
+  layer: part-prelim
   kind: theorem
   status: mathlib
   summary: 不恒为零的全纯函数的零点孤立且有有限阶，在零点处 \(f'/f\) 有留数等于阶数的单极点。
@@ -840,7 +843,7 @@ concepts:
 - id: cauchy-estimates
   title: Cauchy 估计
   en: Cauchy estimates
-  layer: part-problem
+  layer: part-prelim
   kind: theorem
   status: mathlib
   summary: 圆盘上有界全纯函数的 Taylor 系数满足 \(|f^{(k)}(z)/k!|\le M r^{-k}\)，可用来控制 Taylor 级数的尾项。
@@ -851,7 +854,7 @@ concepts:
 - id: landau-nonnegative-coefficients
   title: 非负系数 Dirichlet 级数的 Landau 定理
   en: Landau's theorem on Dirichlet series with non-negative coefficients
-  layer: part-problem
+  layer: part-prelim
   kind: theorem
   status: classical
   summary: 若 Dirichlet 级数（或 Mellin 积分）的系数非负，则其收敛横坐标处的实点必为奇点，因此单侧界就能推出零点区域。
@@ -6581,7 +6584,7 @@ concepts:
 - id: borel-caratheodory
   title: Borel–Carathéodory 引理
   en: The Borel–Carathéodory lemma
-  layer: part-problem
+  layer: part-prelim
   kind: theorem
   status: classical
   summary: 圆盘上全纯函数的模由其实部的上界控制，是在零点区域内估计 \(L'/L\) 的常用工具。
@@ -10766,7 +10769,7 @@ concepts:
 - id: official-kernel-pending
   title: 官方内核对完整导出与 lake comparator 全流程
   en: The official kernel on the full export and the full lake comparator run
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: unverified
   summary: 截至最近的记录，官方默认内核与 paranoid 内核对完整导出、以及 lake comparator 全流程的内核阶段仍在运行，陈述比对与公理检查已在一次运行中通过。
@@ -10777,7 +10780,7 @@ concepts:
 - id: verification-timeline
   title: 核验时间线
   en: The verification timeline
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: third-party
   summary: 从 11 月 20 日公告到 22 日，全量构建、逐模块内核重放、多个独立检查器与陈述比对相继通过，官方内核对完整导出与 lake comparator 全流程仍在运行。
@@ -11041,7 +11044,7 @@ concepts:
 - id: elaborator-and-tactics
   title: 阐释器与策略
   en: The elaborator and tactics
-  layer: part-event
+  layer: part-appendix
   kind: background
   status: classical
   summary: 阐释器把用户写的表面语法与策略脚本翻译成证明项，它的错误只会导致项不被内核接受，而不会让错误证明通过。
@@ -11051,7 +11054,7 @@ concepts:
 - id: metaprogramming-lean
   title: Lean 元编程
   en: Metaprogramming in Lean
-  layer: part-event
+  layer: part-appendix
   kind: background
   status: classical
   summary: Lean 允许用 Lean 本身编写命令、策略与宏（\(\mathrm{run}_{\mathrm{cmd}}\)、\(\mathrm{run}_{\mathrm{tac}}\)、addDecl、modifyEnv），它们在构建时执行，产出的声明仍交给内核检查。
@@ -11061,7 +11064,7 @@ concepts:
 - id: print-axioms
   title: '#print axioms'
   en: '#print axioms'
-  layer: part-event
+  layer: part-appendix
   kind: method
   status: classical
   summary: '#print axioms 列出一个定理在环境中依赖的全部公理（含 sorryAx），是判断证明是否完整、是否有额外假设的标准检查。'
@@ -11071,7 +11074,7 @@ concepts:
 - id: trust-escapes
   title: 绕开内核或引入假设的构造
   en: Constructs that bypass the kernel or add assumptions
-  layer: part-event
+  layer: part-appendix
   kind: background
   status: classical
   summary: sorry、自定义 axiom、\(\mathrm{native}_{\mathrm{decide}}\)（ofReduceBool）、\(\mathrm{implemented}_{by}\)、@[extern]、unsafe 与 `debug.skipKernelTC` 等构造会引入假设或绕开内核，扫描它们是审查的第一步。
@@ -11081,7 +11084,7 @@ concepts:
 - id: lake-build-system
   title: Lake 构建与工具链固定
   en: Lake builds and pinned toolchains
-  layer: part-event
+  layer: part-appendix
   kind: background
   status: classical
   summary: Lake 根据 lakefile 与 lake-manifest 拉取固定版本的依赖并构建，lean-toolchain 固定编译器版本，声明式 `lakefile.toml` 不执行任意代码。
@@ -11091,7 +11094,7 @@ concepts:
 - id: elaboration-options
   title: 只影响阐释的选项
   en: Options that affect only elaboration
-  layer: part-event
+  layer: part-appendix
   kind: background
   status: classical
   summary: maxHeartbeats、allowUnsafeReducibility、hygiene、quotPrecheck 等选项改变阐释器的资源或行为，但不改变内核的检查。
@@ -11101,7 +11104,7 @@ concepts:
 - id: independent-checkers
   title: 独立检查器
   en: Independent checkers
-  layer: part-event
+  layer: part-appendix
   kind: method
   status: classical
   summary: leanchecker、nanoda、lean4lean 与 con-leche 等独立实现的类型检查器重放导出或 .olean，降低对单一内核实现的信任。
@@ -11111,7 +11114,7 @@ concepts:
 - id: sandboxing-untrusted-builds
   title: 构建不可信代码的沙箱
   en: Sandboxing builds of untrusted code
-  layer: part-event
+  layer: part-appendix
   kind: method
   status: classical
   summary: 构建会执行元编程代码，因此检查他人的开发应在隔离环境中进行；comparator 默认用 landrun 限制解答的构建。
@@ -11121,7 +11124,7 @@ concepts:
 - id: trusted-computing-base
   title: 可信计算基
   en: The trusted computing base
-  layer: part-event
+  layer: part-appendix
   kind: background
   status: classical
   summary: 一个机器证明的可信基包括内核实现、公理、最终陈述的定义与构建环境，独立检查器与 comparator 都是为了缩小或交叉检验这一基础。
@@ -11131,7 +11134,7 @@ concepts:
 - id: dependency-cone
   title: 依赖锥
   en: The dependency cone
-  layer: part-event
+  layer: part-appendix
   kind: background
   status: classical
   summary: 定理的依赖锥是它的证明项递归用到的全部声明，与文件导入闭包不同，它度量证明真正的规模并识别死代码。
@@ -11141,7 +11144,7 @@ concepts:
 - id: comparator-paranoid
   title: paranoid 模式
   en: Paranoid mode
-  layer: part-event
+  layer: part-appendix
   kind: method
   status: classical
   summary: comparator 的 --paranoid 模式额外用多个独立内核检查解答，用来回答“是否利用了内核漏洞”这一问。
@@ -11151,7 +11154,7 @@ concepts:
 - id: challenge-solution
   title: 挑战文件与解答
   en: Challenge and solution
-  layer: part-event
+  layer: part-appendix
   kind: method
   status: classical
   summary: 挑战文件只导入可信库并以 sorry 写出目标陈述，解答是含证明的不可信开发，comparator 比对二者，挑战文件本身是需要人工审读的唯一陈述。
@@ -11161,7 +11164,7 @@ concepts:
 - id: proof-irrelevance
   title: 证明无关性
   en: Proof irrelevance
-  layer: part-event
+  layer: part-appendix
   kind: background
   status: classical
   summary: 在 Lean 中同一命题的任意两个证明定义相等，所以“证明再长再丑也是证明”，导出的去重也依赖于此。
@@ -11171,7 +11174,7 @@ concepts:
 - id: pp-all-statements
   title: 全展开陈述 `pp.all`
   en: Fully elaborated statements (`pp.all`)
-  layer: part-event
+  layer: part-appendix
   kind: method
   status: classical
   summary: '`pp.all` 显示陈述项的全部隐式参数、实例与宇宙层级，用来回答“阐释后的陈述是否就是我们以为的那个”。'
@@ -11181,7 +11184,7 @@ concepts:
 - id: kernel-soundness-bugs
   title: 内核可靠性漏洞及其修复
   en: Kernel soundness bugs and their fixes
-  layer: part-event
+  layer: part-appendix
   kind: background
   status: classical
   summary: 2026 年夏曾发现可证明 False 的内核漏洞并已修复，开发使用的版本含内核修复，这说明可信基也需要随版本审视。
@@ -11191,7 +11194,7 @@ concepts:
 - id: lean-module-system
   title: Lean 的模块系统与版本移植
   en: Lean's module system and version ports
-  layer: part-event
+  layer: part-appendix
   kind: background
   status: classical
   summary: 新版 Lean 的模块机制改变了导入与可见性，社区把开发移植到 v4.36 并改用模块系统，移植版需要重新核验。
@@ -11201,7 +11204,7 @@ concepts:
 - id: formal-conjectures-statements
   title: 独立写成的猜想陈述库
   en: Independently written statement libraries
-  layer: part-event
+  layer: part-appendix
   kind: background
   status: classical
   summary: 一些项目独立写出猜想的 Lean 陈述（包括 GRH），用它们作挑战文件可以交叉检查陈述的忠实性。
@@ -11211,7 +11214,7 @@ concepts:
 - id: source-archive
   title: 源码归档与哈希
   en: The source archive and its hashes
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: code-review
   summary: 源码以 14 个分卷发布，拼接后 239,275,554 字节，SHA-256 与第三方核验记录给出的值逐字一致，tar 内时间戳统一为 epoch 0，没有 git 提交号与许可证。
@@ -11222,7 +11225,7 @@ concepts:
 - id: announcement-document
   title: 公告文本
   en: The announcement
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: code-review
   summary: 4 页公告给出声称、发布时机与 20 步思路时间线，并说明只发布 Lean 而不发布 AI 生成的长文本。
@@ -11232,7 +11235,7 @@ concepts:
 - id: toolchain-mathlib-pin
   title: 工具链与 Mathlib 版本
   en: Toolchain and Mathlib version
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: code-review
   summary: 开发固定 leanprover/lean4:v4.33.1 与 Mathlib 官方提交 0df444a3（tag v4.33.1）及其传递依赖，该版本含 2026 年夏内核漏洞的修复但不含后来的运行时修复。
@@ -11242,7 +11245,7 @@ concepts:
 - id: license-status
   title: 许可证的现状
   en: The licensing status
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: unverified
   summary: 源码发布时未附许可证，社区据称已联系作者、作者在准备许可证，因此再分发存在法律疑问。
@@ -11252,7 +11255,7 @@ concepts:
 - id: community-repo-version
   title: 社区整理版
   en: The community version
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: code-review
   summary: 社区仓库的首个提交就是归档的 lean 目录原样，之后合并的 PR 删除证明不用的文件、缩短证明，并升级到 Lean v4.36 与模块系统，五条陈述逐字不变。
@@ -11262,7 +11265,7 @@ concepts:
 - id: build-configuration
   title: 构建配置
   en: The build configuration
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: code-review
   summary: '`lakefile.toml` 是声明式 TOML，没有 `lakefile.lean` 与脚本，归档中没有非 .lean 文件，moreLeanArgs 只有 --tstack，leanOptions 只调高资源上限。'
@@ -11272,7 +11275,7 @@ concepts:
 - id: development-scale
   title: 开发的规模
   en: The scale of the development
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: code-review
   summary: 归档有 175,187 个文件、17,374,215 行，按顶层库分为 Development、Formalism、GroundTheory、ReciprocityTheory、CompanionTheory 等，另有约 82 万个定理与 24 万个定义类声明。
@@ -11283,7 +11286,7 @@ concepts:
 - id: import-closure
   title: 导入闭包
   en: The import closure
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: code-review
   summary: Main 的静态导入闭包覆盖全部 175,187 个模块，这是文件层面的闭包，定义层面的实际依赖锥更小。
@@ -11293,7 +11296,7 @@ concepts:
 - id: dependency-cone-data
   title: 依赖锥的数据
   en: Data on the dependency cone
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: third-party
   summary: 据社区数据，内核层依赖闭包约 148 万个常量，其中被用到的项目声明约 80 万个，单个关于定号一侧的结果支配约三分之一的被用声明。
@@ -11303,7 +11306,7 @@ concepts:
 - id: dead-code
   title: 死代码与自检声明
   en: Dead code and self-check declarations
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: third-party
   summary: 开发含约 4,660 个 example 声明与大量不可达文件，社区整理版已删去约一万五千个不可达文件而陈述不变。
@@ -11313,7 +11316,7 @@ concepts:
 - id: directory-import-graph
   title: 目录级导入图
   en: The directory-level import graph
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: code-review
   summary: 本站把模块导入关系汇总到目录层面，得到可下钻的导入图，用于浏览代码结构，它不等于概念依赖。
@@ -11323,7 +11326,7 @@ concepts:
 - id: risky-construct-scan
   title: 风险构造扫描
   en: The risky-construct scan
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: code-review
   summary: 对全部 175,187 个文件的正则扫描中，sorry、admit、axiom、\(\mathrm{native}_{\mathrm{decide}}\)、\(\mathrm{implemented}_{by}\)、unsafe、opaque、#eval 与 debug 选项都是 0 处，partial def 2 处、\(\mathrm{run}_{\mathrm{cmd}}/\mathrm{run}_{\mathrm{tac}}\) 21 处，都在已读过的元编程文件里。
@@ -11333,7 +11336,7 @@ concepts:
 - id: metaprogramming-review
   title: 元编程代码的审查
   en: Review of the metaprogramming code
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: code-review
   summary: BuildAid 只往库建议黑名单加命名空间，`cpt_copy_thms` 用 addDecl 改名复制声明并交内核检查，kcopy 重组证明项，kexactB 把阐释后的项直接赋给目标跳过阐释器的类型比对，内核仍检查最终证明项。
@@ -11344,7 +11347,7 @@ concepts:
 - id: elaboration-options-found
   title: 开发中只影响阐释的选项
   en: Elaboration-only options in the development
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: code-review
   summary: allowUnsafeReducibility 37 处、hygiene false 31 处、quotPrecheck false 7 处，它们只影响阐释，不影响内核。
@@ -11354,7 +11357,7 @@ concepts:
 - id: statement-resolution-check
   title: 最终陈述的名字解析与遮蔽检查
   en: Name resolution and shadowing checks for the final statements
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: code-review
   summary: RiemannHypothesis、riemannZeta、DirichletCharacter 与 LFunction 在 `Main.lean` 中都解析为 Mathlib 的常量，全库没有引入同名标识符的声明、export、notation、macro 或 syntax。
@@ -11364,7 +11367,7 @@ concepts:
 - id: true-placeholders-found
   title: 源码中的“Prop := True”占位
   en: “Prop := True” placeholders in the source
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: code-review
   summary: 本站在源码中找到 12 处定义为 True 或以 True \(\wedge\) 开头的命题，与“若干文献槽位与合取项是平凡命题”的发现相符，它们不影响最终定理的正确性。
@@ -11374,7 +11377,7 @@ concepts:
 - id: nondeterministic-olean
   title: 非确定性编译
   en: Non-deterministic compilation
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: third-party
   summary: 沙箱重建的 .olean 与清单 175,186/175,187 一致，唯一不一致的 `LocModel.olean` 只差 38 字节的约束变量名，导出不受影响；.olean 的哈希还依赖构建目录。
@@ -11384,7 +11387,7 @@ concepts:
 - id: reflexive-mutual-inductive
   title: 反身互归纳类型与检查器
   en: Reflexive mutual inductive types and checkers
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: third-party
   summary: 开发中一个构造子参数含返回被定义类型的函数的互归纳类型，曾使旧版独立检查器拒绝处理（不是拒绝证明），新版已能处理。
@@ -11394,7 +11397,7 @@ concepts:
 - id: third-party-build
   title: 第三方全量构建
   en: The third-party full build
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: third-party
   summary: 用 lean 构建全部 175,187 个模块 0 错误，离线沙箱 lake build Main 通过，导出 61,570,595,788 字节与已发布导出一致，Mathlib 的 .olean 与官方缓存逐字节一致。
@@ -11404,7 +11407,7 @@ concepts:
 - id: print-axioms-result
   title: '五个定理的 #print axioms'
   en: '#print axioms for the five theorems'
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: third-party
   summary: 五个最终定理只依赖 propext、`Classical.choice` 与 `Quot.sound`，整个环境的 15 条公理都来自 Lean 核心库。
@@ -11414,7 +11417,7 @@ concepts:
 - id: independent-checker-results
   title: 独立检查器的结果
   en: Results of independent checkers
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: third-party
   summary: leanchecker 逐模块重放全部通过，nanoda 接受完整导出，lean4lean 逐模块通过，con-leche 接受 1,468,418 个声明，con-leche 与 con-ron 的 --compare 都确认五个定理由解答证成，另有若干社区检查器也接受。
@@ -11424,7 +11427,7 @@ concepts:
 - id: robin-corollary
   title: 不含 \(\zeta\) 的推论：Robin 与 Lagarias 不等式
   en: 'A corollary without \(\zeta\): the Robin and Lagarias inequalities'
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: third-party
   summary: 第三方把证明与一个独立形式化的 Robin 定理合并，得到不含 \(\zeta\) 定义的 Robin 不等式与 Lagarias 不等式，作为不依赖 \(\zeta\) 定义的旁证。
@@ -11434,7 +11437,7 @@ concepts:
 - id: full-development-config
   title: 完整开发的 comparator 配置（未运行）
   en: Comparator configuration for the full development (not run)
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: unverified
   summary: 本站写好了对完整开发运行 comparator 的配置与保留 `Statements.lean` 定义的挑战文件，但没有运行，因为需要约 100 GB 内存与完整构建。
@@ -11444,7 +11447,7 @@ concepts:
 - id: quantitative-points
   title: 需要核对的定量问题
   en: Quantitative points to check
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: unverified
   summary: 成本窗口迫使极小的参数、\(\text{Ш}\) 预算与它在 (LN) 中的代价之比，以及闭条件对任意大常数的一致性，都需要核对它们能否同时满足。
@@ -11454,7 +11457,7 @@ concepts:
 - id: verification-plan
   title: 核验计划
   en: A plan for verification
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: paper
   summary: 建议按四步核验：机械复现（构建、公理检查、独立重放）、计算定义层面的依赖锥、按 (A)(B)(C)(D) 顺序定向人工审读，以及为每个承重点写出常规证明并与形式证明比较。
@@ -11464,7 +11467,7 @@ concepts:
 - id: open-questions
   title: 未解决的问题
   en: Open questions
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: unverified
   summary: 官方内核与 lake comparator 全流程的最终结果、定义层面的依赖锥与死代码、承重点的常规数学证明，以及在本地以足够内存复现第三方核验，都还没有答案。
@@ -11474,7 +11477,7 @@ concepts:
 - id: universes-zfc-strength
   title: 宇宙与 ZFC 强度
   en: Universes and ZFC strength
-  layer: part-event
+  layer: part-appendix
   kind: result
   status: unverified
   summary: Lean 的宇宙层级大致对应 ZFC 加若干不可达基数，这一证明是否需要宇宙、是否能在 ZFC 或更弱的系统中进行，讨论中尚无定论。
@@ -11496,7 +11499,7 @@ concepts:
   layer: part-guide
   kind: background
   status: classical
-  summary: '全书分三编：第一编讲问题本身，第二编讲 2026 年的 Lean 证明及其核验，第三编按证明路线逐部展开；附录收记号、对照与锚点。'
+  summary: '全书先讲预备知识与问题本身，再沿证明路线一章一章往下直到组装，最后是 2026 年这份 Lean 证明的陈述与核验现状；附录收对照、锚点与核验的细节。'
   deps: [guide-what-is-rh]
   sources: [Adriazola 2026 §1.2]
 - id: guide-how-to-read

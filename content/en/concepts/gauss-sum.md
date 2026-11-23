@@ -62,7 +62,7 @@ For all primitive characters of modulus at most \(30\), a numerical check of \(|
 
 ## Role in this problem
 
-The root number appears in the [[functional-equation-dirichlet|functional equation]] of a primitive character. The endgame of Volume III uses the functional equation only to send zeros of \(L(s,\psi)\) to zeros of \(L(1-s,\bar\psi)\); this step uses only that one side vanishes when the other does, and not the value of the root number ([[critical-line-primitive]]).
+The root number appears in the [[functional-equation-dirichlet|functional equation]] of a primitive character. The endgame of the proof route uses the functional equation only to send zeros of \(L(s,\psi)\) to zeros of \(L(1-s,\bar\psi)\); this step uses only that one side vanishes when the other does, and not the value of the root number ([[critical-line-primitive]]).
 
 The later parts of the route work in subfields of cyclotomic fields. The host field lies in a cyclotomic field \(\mathbb Q(\zeta_N)\), and the quadratic characters \((\cdot/q)\) and \((\cdot/d)\) correspond, through quadratic Gauss sums, to quadratic subfields of it ([[host-field-existence]], [[cyclotomic-fields]]). On the Galois side, the Euler system of cyclotomic units and Gauss sums bounds the character components of class groups ([[gauss-sum-euler-system]]).
 

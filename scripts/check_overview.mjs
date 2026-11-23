@@ -23,7 +23,7 @@ const book = yaml.load(fs.readFileSync(path.join(siteDir, "content", "book.yaml"
 const chapterIds = new Set([...(book.parts ?? []).flatMap(part => part.chapters ?? []), ...(book.appendices ?? [])].map(chapter => chapter.id));
 const paperIds = new Set(yaml.load(fs.readFileSync(path.join(siteDir, "content", "papers.yaml"), "utf8")).papers.map(paper => paper.id));
 const guides = fs.readdirSync(path.join(siteDir, "content", "overview")).filter(name => name.endsWith(".md")).map(name => name.slice(0, -3));
-const ROUTES = ["c", "book", "lean", "paper", "papers", "list", "results", "graph", ...guides];
+const ROUTES = ["c", "book", "lean", "paper", "papers", "list", "results", "graph", "computations", "path", ...guides];
 
 // Required H2 headings (a heading counts when it contains the text), Chinese and English. The last
 // heading of every guide is its section of sources.
@@ -39,6 +39,18 @@ const PAGES = {
   "community-version.md": {
     zh: ["两个版本的对照", "出处"],
     en: ["The two versions side by side", "Sources"],
+  },
+  "ideas-problem.md": {
+    zh: ["零点与素数", "为什么难", "有限域上为什么能证明", "出处"],
+    en: ["Zeros and primes", "Why it is hard", "Why the finite-field case could be proved", "Sources"],
+  },
+  "ideas-route.md": {
+    zh: ["一条单侧的界就够", "可除性对大小", "用一条 theta 提升链代替重数", "零点对极点：Bost 斜率不等式", "平衡给出二分之一", "出处"],
+    en: ["A one-sided bound is enough", "Divisibility against size", "A chain of theta lifts in place of multiplicity", "Zeros against poles: Bost's slope inequality", "The balance gives one half", "Sources"],
+  },
+  "ideas-extensions.md": {
+    zh: ["这一页在整理中", "出处"],
+    en: ["This page is being compiled", "Sources"],
   },
   "deep-statement.md": {
     zh: ["陈述", "顶层依赖链", "三个输入", "核验状态", "最终组装多载入的文件", "出处"],
@@ -85,8 +97,8 @@ const PAGES = {
     en: ["At a glance", "Discovery and announcement", "The first day", "The community repository and the joint statement", "Reconstructions and guides", "The MIT verification record", "Our checks", "Still awaited", "Sources"],
   },
   "verification-status.md": {
-    zh: ["本站的三种状态", "同一件事，不同的说法", "RH 还是 GRH", "“编译”“内核检查”“comparator”", "争议与疑点", "已有共识与未决问题", "出处"],
-    en: ["Our three states", "The same fact, different wordings", "RH or GRH", "“Compiles”, “kernel-checked”, “comparator”", "Disputes and doubts", "Consensus and open questions", "Sources"],
+    zh: ["现状一览", "MIT 的核验记录", "社区仓库与独立检查器", "各方的说法与争议", "本书做了什么", "出处"],
+    en: ["At a glance", "The MIT verification record", "The community repository and independent checkers", "How the sources word it, and the disputes", "What this book did", "Sources"],
   }
 };
 

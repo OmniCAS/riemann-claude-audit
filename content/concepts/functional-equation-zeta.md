@@ -65,7 +65,7 @@
 
 函数方程把非平凡零点限制在临界带中，并使它们关于临界线对称；因此“\(\zeta\) 在 \(\operatorname{Re}s>\tfrac12\) 上没有零点”等价于黎曼猜想。但函数方程本身推不出黎曼猜想：Davenport 与 Heilbronn 构造的函数是两个 \(L\) 函数的线性组合，满足同一类函数方程，却没有 Euler 乘积；它在 \(\operatorname{Re}s>1\) 中有无穷多个零点，数值计算在 \(\tfrac12<\operatorname{Re}s<1\) 中也找到了它的零点。
 
-[第三编](#/book/part-statement)的末端推导这样使用非对称形式（[[rh-from-right-half-plane]]）。设 \(\zeta\) 在 \(\operatorname{Re}s>\tfrac12\)、\(s\neq1\) 上不为零，又设 \(\zeta(s)=0\)，\(\operatorname{Re}s<\tfrac12\)，\(s\) 不是平凡零点。由 \(\zeta(0)=-\tfrac12\) 知 \(s\neq0\)。令 \(t=1-s\)。要在 \(t\) 处使用非对称形式，需要两项检查：\(\operatorname{Re}t>\tfrac12\)，所以 \(t\) 不是非正整数；\(s\neq0\)，所以 \(t\neq1\)。于是
+[证明路线](#/book/part-statement)的末端推导这样使用非对称形式（[[rh-from-right-half-plane]]）。设 \(\zeta\) 在 \(\operatorname{Re}s>\tfrac12\)、\(s\neq1\) 上不为零，又设 \(\zeta(s)=0\)，\(\operatorname{Re}s<\tfrac12\)，\(s\) 不是平凡零点。由 \(\zeta(0)=-\tfrac12\) 知 \(s\neq0\)。令 \(t=1-s\)。要在 \(t\) 处使用非对称形式，需要两项检查：\(\operatorname{Re}t>\tfrac12\)，所以 \(t\) 不是非正整数；\(s\neq0\)，所以 \(t\neq1\)。于是
 \[
 0=\zeta(s)=2(2\pi)^{-t}\,\Gamma(t)\cos\Bigl(\frac{\pi t}2\Bigr)\zeta(t),
 \]

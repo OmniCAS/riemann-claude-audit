@@ -87,23 +87,19 @@ function siteNav() {
   return [
     { id: "home", href: "#/", label: tr("总览", "Home"), route: "home" },
     { id: "book", href: "#/book", label: tr("正文", "Text"), route: "book" },
-    { id: "path", href: "#/path", label: tr("阅读路径", "Reading path"), route: "path" },
+    { id: "ideas", label: tr("核心思路", "Key ideas"), items: [
+      { route: "ideas-problem", href: "#/ideas-problem", label: tr("认识问题", "Understanding the problem"), hint: tr("零点决定素数；为什么难；有限域上为什么能证明", "Zeros govern primes; why it is hard; why the finite-field case could be proved") },
+      { route: "ideas-route", href: "#/ideas-route", label: tr("这条路线的核心洞见", "The core insights of this route"), hint: tr("可除性对大小、theta 提升链、斜率不等式、平衡出的二分之一", "Divisibility against size, a chain of theta lifts, the slope inequality, the balance that gives one half") },
+      { route: "ideas-extensions", href: "#/ideas-extensions", label: tr("延伸与探索", "Extensions and explorations"), hint: tr("由这次证明引出的发挥（整理中）", "Developments prompted by this proof (being compiled)") },
+    ] },
     { id: "concepts", label: tr("概念", "Concepts"), items: [
       { route: "list", href: "#/list", label: tr("概念检索", "Browse concepts"), hint: tr("按层级、类型、状态筛选全部概念，含尚未写成的", "All concepts, filtered by layer, kind and status, the unwritten ones included") },
       { route: "results", href: "#/results", label: tr("结论总表", "Results"), hint: tr("定理、陈述与结果，按核验状态分组", "Theorems, statements and results, grouped by how far they are checked") },
+      { route: "path", href: "#/path", label: tr("阅读路径", "Reading path"), hint: tr("初读者的阅读路径，每一步写明为什么此时读它", "The beginner's reading path, each step saying why to read it now") },
       { route: "graph", href: "#/graph", label: tr("依赖图", "Dependency graph"), hint: tr("按部、章折叠的概念依赖图；可展开、聚焦一个概念的邻域", "The concept graph folded by part and chapter; expand it, or focus on the neighbourhood of a concept") },
     ] },
-    { id: "verify", label: tr("核验", "Verification"), items: [
-      { route: "timeline", href: "#/timeline", label: tr("时间线与核验现状", "Timeline and state of the checks"), hint: tr("谁在何时做了哪项核验、怎样表述、结论是什么", "Who checked what and when, in which words, with which conclusion") },
-      { route: "verification-status", href: "#/verification-status", label: tr("核验状态与措辞", "Verification status and wording"), hint: tr("同一件事各来源怎么说、争议与本站的三种状态", "How the sources word the same fact, the disputes, and our three states") },
-      { route: "our-check", href: "#/our-check", label: tr("本站的 comparator 核验", "Our comparator check"), hint: tr("末端推导：本站唯一的认证", "The endgame: the only certification of our own") },
-      { route: "third-party", href: "#/third-party", label: tr("第三方核验", "Third-party checks"), hint: tr("MIT 核验记录的各步骤与状态，本站未复现", "The steps of the MIT verification record and their states, not reproduced by us") },
-      { route: "risk-scan", href: "#/risk-scan", label: tr("风险构造扫描", "The scan for risky constructs"), hint: tr("sorry、axiom、native_decide 等在全部文件中的命中数", "Hits of sorry, axiom, native_decide and the like in all files") },
-      { route: "code-graph", href: "#/code-graph", label: tr("目录层导入图", "Directory-level import graph"), hint: tr("归档 175,187 个文件按目录聚合的导入关系", "The imports of the archive's 175,187 files, aggregated by directory") },
-      { route: "provenance", href: "#/provenance", label: tr("来源、版本与哈希", "Sources, versions and hashes"), hint: tr("下载、哈希与固定版本", "Downloads, hashes and pinned versions") },
-    ] },
-    ...(loadFormalization ? [{ id: "lean", href: "#/lean", label: tr("形式化", "Lean"), route: "lean" }] : []),
     { id: "computations", href: "#/computations", label: tr("计算", "Computations"), route: "computations" },
+    ...(loadFormalization ? [{ id: "lean", href: "#/lean", label: tr("形式化", "Lean"), route: "lean" }] : []),
     { id: "papers", href: "#/papers", label: tr("文献", "Papers"), route: "papers" },
   ];
 }
@@ -158,6 +154,9 @@ document.addEventListener("keydown", event => { if (event.key === "Escape") clos
  */
 const guide = (file, title, subtitle, other, concepts = []) => ({ file, get title() { return tr(...title); }, get crumb() { return tr(...title); }, get subtitle() { return tr(...subtitle); }, get other() { return other.map(([route, label]) => [route, tr(...label)]); }, concepts });
 const L = {
+  ideasProblem: ["认识问题", "Understanding the problem"],
+  ideasRoute: ["这条路线的核心洞见", "The core insights of this route"],
+  ideasExtensions: ["延伸与探索", "Extensions and explorations"],
   statuses: ["状态标签与读法", "Status labels and how to read the site"],
   final: ["五个最终定理", "The five final statements"],
   endgame: ["末端推导", "The endgame"],
@@ -170,11 +169,14 @@ const L = {
   third: ["第三方核验", "Third-party checks"],
   ours: ["本站的 comparator 核验", "Our comparator check"],
   timeline: ["时间线与核验现状", "Timeline and state of the checks"],
-  wording: ["核验状态与措辞", "Verification status and wording"],
+  wording: ["核验现状", "The state of verification"],
   open: ["未解决的问题", "Open questions"],
   reading: ["怎么读 Lean 陈述", "How to read the Lean statements"],
 };
 const OVERVIEW_DOCS = {
+  "ideas-problem": guide("ideas-problem", L.ideasProblem, ["零点决定素数；为什么难；有限域上为什么能证明", "Zeros govern primes; why it is hard; why the finite-field case could be proved"], [["ideas-route", L.ideasRoute], ["ideas-extensions", L.ideasExtensions]], ["riemann-hypothesis", "explicit-formula", "stepanov-method"]),
+  "ideas-route": guide("ideas-route", L.ideasRoute, ["单侧界、可除性对大小、theta 提升链、斜率不等式与平衡出的二分之一", "A one-sided bound, divisibility against size, a chain of theta lifts, the slope inequality, and the balance that gives one half"], [["ideas-problem", L.ideasProblem], ["ideas-extensions", L.ideasExtensions]], ["windowed-landau-criterion", "iterated-theta-lifts", "bost-slope-inequality", "three-error-shapes"]),
+  "ideas-extensions": guide("ideas-extensions", L.ideasExtensions, ["由这次证明引出的发挥与探索（整理中）", "Developments and explorations prompted by this proof (being compiled)"], [["ideas-problem", L.ideasProblem], ["ideas-route", L.ideasRoute]], ["stepanov-method", "cost-of-lifts-idea"]),
   statuses: guide("statuses", L.statuses, ["八个状态标签、它们的强弱、出处的写法与尚未写成的页面", "The eight status labels, their order of strength, how sources are cited, and pages not yet written"], [["timeline", L.timeline], ["open-questions", L.open]], ["final-statement-rh", "endgame-reduction", "three-state-summary"]),
   "final-statements": guide("final-statements", L.final, ["Main.lean 的五个定理读成数学：只用 Mathlib 的定义，没有偷换名字", "The five theorems of Main.lean as mathematics: Mathlib's definitions only, no name swapped"], [["endgame", L.endgame], ["lean-reading", L.reading], ["third-party", L.third]], ["final-statement-rh", "final-statement-nonvanishing", "mathlib-riemann-hypothesis", "riemann-zeta-function", "dirichlet-character", "dirichlet-l-function"]),
   endgame: guide("endgame", L.endgame, ["从半平面非零推出五个最终陈述：完整的短证明，Lean 版本经本站 comparator 认证", "The five final statements from half-plane non-vanishing: a complete short proof, whose Lean version is certified by our comparator check"], [["deep-statement", L.deep], ["our-check", L.ours]], ["endgame-reduction", "functional-equation-zeta", "dirichlet-l-function", "deep-statement-every-character"]),
@@ -187,7 +189,7 @@ const OVERVIEW_DOCS = {
   "third-party": guide("third-party", L.third, ["MIT 核验记录的各步骤与状态（2026-11-22 04:35 UTC），本站未复现", "The steps of the MIT verification record and their states (2026-11-22 04:35 UTC), not reproduced by us"], [["our-check", L.ours], ["timeline", L.timeline]], ["third-party-build", "independent-checker-results", "lean-kernel", "comparator-tool"]),
   "our-check": guide("our-check", L.ours, ["本站唯一的认证：末端推导；它不检查深部陈述本身", "Our only certification: the endgame; it does not check the deep statement itself"], [["endgame", L.endgame], ["third-party", L.third], ["lean-reading", L.reading]], ["our-comparator-endgame", "endgame-reduction", "comparator-tool"]),
   timeline: guide("timeline", L.timeline, ["谁在何时做了哪项核验、怎样表述、结论是什么", "Who checked what and when, in which words, with which conclusion"], [["verification-status", L.wording], ["third-party", L.third], ["our-check", L.ours], ["provenance", L.provenance]], ["verification-timeline", "third-party-build", "endgame-reduction"]),
-  "verification-status": guide("verification-status", L.wording, ["同一件事各来源怎么说、争议与疑点，以及本站严格区分的三种状态", "How the sources word the same fact, the disputes, and the three states this site keeps apart"], [["timeline", L.timeline], ["third-party", L.third], ["our-check", L.ours], ["statuses", L.statuses]], ["three-state-summary", "wording-differences", "comparator-tool"]),
+  "verification-status": guide("verification-status", L.wording, ["跟踪他人所做的核验：各项检查的现状与记录链接；本书只认证了末端推导", "Tracking the checks run by others: the state of each check and links to its record; this book certified only the endgame"], [["timeline", L.timeline], ["third-party", L.third], ["our-check", L.ours], ["statuses", L.statuses]], ["three-state-summary", "wording-differences", "comparator-tool"]),
   "open-questions": guide("open-questions", L.open, ["机器层面的核验、四个承重点与其他要检查的点", "Machine-level checks, the four load-bearing points and other points to check"], [["timeline", L.timeline], ["deep-statement", L.deep]], ["load-bearing-a-twisted-bounds", "load-bearing-b-divisibility", "load-bearing-c-identification", "load-bearing-d-sha-plus", "open-questions"]),
   "lean-reading": guide("lean-reading", L.reading, ["写给不读 Lean 的读者：五个最终陈述、三个 Mathlib 定义与要人来读的文件", "For readers who do not read Lean: the five final statements, three Mathlib definitions and the files a human reads"], [["final-statements", L.final], ["our-check", L.ours]], ["mathlib-riemann-hypothesis", "riemann-zeta-function", "dirichlet-character", "dirichlet-l-function", "lean-kernel", "comparator-tool"]),
 };
@@ -473,10 +475,10 @@ function viewHome() {
     </a>`;
   const entries = `
     <section class="doc-entries six">
-      ${entry("#/book/g-intro", tr("导读", "Guide"), tr("黎曼猜想说什么，怎样读这本书", "What the hypothesis says, and how to read this book"), tr("问题的陈述与意义、全书三编的组织，以及不同背景的读者从哪里读起。", "The statement and its meaning, how the three volumes are organised, and where readers of different backgrounds can start."))}
-      ${entry("#/book/part-problem", tr("第一编", "Volume I"), tr("问题本身", "The problem itself"), tr("zeta 函数与 L 函数、素数定理与显式公式、等价形式、已知结果、有限域上的类比与历史上的思路，按教材的方式写。", "The zeta function and L-functions, the prime number theorem and the explicit formula, equivalent forms, known results, the analogue over finite fields and the historical approaches, written as a textbook."))}
-      ${entry("#/book/part-event", tr("第二编", "Volume II"), tr("2026 年的 Lean 证明：事件与核验", "The 2026 Lean proof: events and checks"), tr("声称了什么、最终陈述是什么、谁核验了什么、代码有多大。", "What is claimed, what the final statements are, who checked what, and how large the code is."))}
-      ${entry("#/book/part-statement", tr("第三编", "Volume III"), tr("这条证明路线", "The proof route"), tr("从带窗口的 Landau 判据到组装与形式化的文献，按证明路线逐部展开。", "From the windowed Landau criterion to the assembly and the formalised literature, part by part along the route."))}
+      ${entry("#/book/g-intro", tr("导读", "Guide"), tr("黎曼猜想说什么，怎样读这本书", "What the hypothesis says, and how to read this book"), tr("问题的陈述与意义、全书的组织，以及不同背景的读者从哪里读起。", "The statement and its meaning, how the book is organised, and where readers of different backgrounds can start."))}
+      ${entry("#/book/part-problem", tr("问题本身", "The problem itself"), tr("zeta 函数、黎曼猜想与素数", "The zeta function, the hypothesis and the primes"), tr("zeta 函数与 L 函数、素数定理与显式公式、等价形式、已知结果、有限域上的类比与历史上的思路，按教材的方式写。", "The zeta function and L-functions, the prime number theorem and the explicit formula, equivalent forms, known results, the analogue over finite fields and the historical approaches, written as a textbook."))}
+      ${entry("#/book/part-event", tr("核验与代码", "Verification and code"), tr("2026 年的 Lean 证明：陈述与核验现状", "The 2026 Lean proof: statements and the state of verification"), tr("声称了什么、最终陈述是什么、谁核验了什么、代码有多大。", "What is claimed, what the final statements are, who checked what, and how large the code is."))}
+      ${entry("#/ideas-route", tr("核心思路", "Key ideas"), tr("这条路线的核心洞见", "The core insights of this route"), tr("单侧界、可除性对大小、theta 提升链、斜率不等式，以及平衡出的二分之一；每一条都链接到正文。", "A one-sided bound, divisibility against size, a chain of theta lifts, the slope inequality, and the balance that gives one half; each linked into the text."))}
       ${entry("#/computations", tr("计算", "Computations"), tr("把书中的数学算出来", "The mathematics of the book, computed"), tr("零点、素数和、显式公式与有限域上的点数等计算，标为计算，不是证明。", "Computations of zeros, prime sums, the explicit formula, point counts over finite fields and more; labelled as computations, not proofs."))}
       ${entry("#/path", tr("阅读路径", "Reading path"), tr("初读者的阅读路径", "The beginner's reading path"), tr(`${readingPath.steps.length} 步，每一步写明为什么此时读它。`, `${readingPath.steps.length} steps, each saying why to read it now.`))}
     </section>`;
@@ -563,9 +565,10 @@ function viewHome() {
             <div class="hero-math">${claim}</div>
             <div class="actions">
               <a class="button primary" href="#/book/g-intro">${tr("从导读读起", "Start with the guide")}</a>
-              <a class="button" href="#/book/part-problem">${tr("第一编 问题本身", "Volume I The problem itself")}</a>
-              <a class="button" href="#/book/part-event">${tr("第二编 事件与核验", "Volume II Events and checks")}</a>
-              <a class="button" href="#/book/part-statement">${tr("第三编 证明路线", "Volume III The proof route")}</a>
+              <a class="button" href="#/book/part-problem">${tr("问题本身", "The problem itself")}</a>
+              <a class="button" href="#/ideas-route">${tr("核心思路", "Key ideas")}</a>
+              <a class="button" href="#/book/part-statement">${tr("证明路线", "The proof route")}</a>
+              <a class="button" href="#/book/ap-status">${tr("核验现状", "State of verification")}</a>
               <a class="button" href="#/computations">${tr("计算", "Computations")}</a>
             </div>
           </div>
@@ -585,7 +588,7 @@ function viewHome() {
         ${keyRows ? `<section class="key-list">${keyRows}</section>` : ""}
 
         <section id="mainline">
-          <h2 class="section-title">${tr("第三编：这条证明路线的主线", "Volume III: the main line of the proof route")}</h2>
+          <h2 class="section-title">${tr("证明路线的主线", "The main line of the proof route")}</h2>
           ${mainline
             ? `<div class="mainline-intro prose">${renderMarkdown(text(home.mainline_intro), resolve).html}</div>
           <p class="section-note mainline-note">${tr(`下面五步是各份重构共同给出的路线，逐步与代码交叉对比；<a href="#/paper/${mainline.id}">主线论文</a>是其中最完整的单一叙述。每一步链接到本书讲它的部，并标出核验状态。`, `The five steps below are the route common to the reconstructions, cross-compared with the code step by step; the <a href="#/paper/${mainline.id}">main-line paper</a> is the most complete single account. Each step links to the part of the book that treats it and carries its status.`)}</p>`
