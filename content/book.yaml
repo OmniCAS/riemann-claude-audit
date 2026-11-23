@@ -2438,17 +2438,8 @@ parts:
     en: Appendices
   appendix: true
   intro:
-    zh: '附录收集读正文时不必看、核对时要用的材料：结果与 Lean 锚点；核验的时间线与各方的措辞；各份文本的逐步对照；十条找不到文献的陈述；七个尚未读完的内部包 PC-1…PC-7；Lean 与 Mathlib 的背景；以及代码与核验的各个导读：来源与哈希、社区精简版、构建配置、目录层导入图、本站的静态审查、第三方核验、本站的 comparator 认证、评估与待解问题。
-
-
-      状态标签在这里尤其要分清：本站认证只用于本站自己的 comparator 运行 {{status:certified}}；他人报告的机器检查，即使是内核重放，也只标第三方核验 {{status:third-party}}；对源码的静态阅读标代码审查 {{status:code-review}}。'
-    en: 'The appendices collect what is not needed to read the text but is needed to check it: results and Lean anchors; the timeline of the checks and how the parties word them; the texts compared step
-      by step; the ten statements without a known reference; the seven internal packages PC-1 to PC-7 not yet read; background on Lean and Mathlib; and the guides on code and verification: sources and hashes,
-      the community version, the build configuration, the directory-level import graph, our static review, third-party checks, our comparator certification, assessment and open questions.
-
-
-      The status labels must be kept especially apart here: certified is used only for our own comparator runs {{status:certified}}; machine checks reported by others, even kernel replays, are labelled
-      third-party {{status:third-party}}; our static reading of the source is labelled code review {{status:code-review}}.'
+    zh: '附录收集读正文时不必看、核对时要用的材料：结果与 Lean 锚点、各份文本对证明路线逐步的对照、十条找不到文献的陈述，以及七个尚未读完的内部包 PC-1…PC-7。核验的时间线、各方的措辞与 Lean 的背景在第二编。'
+    en: 'The appendices collect what is not needed to read the text but is needed to check it: results and Lean anchors, the texts on the proof route compared step by step, the ten statements without a known reference, and the seven internal packages PC-1 to PC-7 not yet read. The timeline of the checks, how the parties word them, and the background on Lean are in Volume II.'
   chapters:
   - id: ap-anchors
     title:

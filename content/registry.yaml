@@ -11487,9 +11487,9 @@ concepts:
   layer: part-guide
   kind: background
   status: classical
-  summary: '黎曼猜想断言 \(\zeta\) 函数的非平凡零点都在直线 \(\operatorname{Re}s=\tfrac12\) 上；它等价于素数分布的误差只有 \(\sqrt x\) 的量级，是解析数论的中心问题。'
+  summary: '黎曼猜想断言 \(\zeta\) 函数的非平凡零点都在直线 \(\operatorname{Re}s=\tfrac12\) 上；它等价于素数计数的误差是 \(O(\sqrt x\log x)\)，是解析数论的中心问题。'
   deps: [riemann-hypothesis, riemann-zeta-function, rh-and-prime-error]
-  sources: [待补出处]
+  sources: [Riemann 1859, Titchmarsh 1986, Davenport 2000, Bombieri 2000, verify-mit-sutherland]
 - id: guide-book-plan
   title: 全书的组织
   en: 'How the book is organised'
@@ -11498,7 +11498,7 @@ concepts:
   status: classical
   summary: '全书分三编：第一编讲问题本身，第二编讲 2026 年的 Lean 证明及其核验，第三编按证明路线逐部展开；附录收记号、对照与锚点。'
   deps: [guide-what-is-rh]
-  sources: [待补出处]
+  sources: [Adriazola 2026 §1.2]
 - id: guide-how-to-read
   title: 怎样读这本书
   en: 'How to read this book'
@@ -11507,7 +11507,7 @@ concepts:
   status: classical
   summary: '给不同背景的读者的阅读路径，以及全书统一的状态约定：哪些是经典定理，哪些只经第三方机器核验，哪些只有文字重构。'
   deps: [guide-book-plan]
-  sources: [待补出处]
+  sources: [verify-mit-sutherland]
 - id: hardy-z-function
   title: Hardy 函数
   en: 'Hardy''s function'

@@ -85,7 +85,7 @@ targets:
   load-bearing-d-sha-plus: 'Load-bearing point (D): the plus part of the Ш window bound'
 concepts:
   guide-what-is-rh:
-    summary: 'The Riemann Hypothesis asserts that the non-trivial zeros of the zeta function all lie on the line \(\operatorname{Re}s=\tfrac12\); it is equivalent to the error in the distribution of primes being of the size of \(\sqrt x\), and is the central problem of analytic number theory.'
+    summary: 'The Riemann Hypothesis asserts that the non-trivial zeros of the zeta function all lie on the line \(\operatorname{Re}s=\tfrac12\); it is equivalent to the error in counting primes being \(O(\sqrt x\log x)\), and is the central problem of analytic number theory.'
   guide-book-plan:
     summary: 'The book has three volumes: the first on the problem itself, the second on the 2026 Lean proof and how it was checked, the third on the proof route, part by part; the appendices hold notation, comparisons and anchors.'
   guide-how-to-read:
