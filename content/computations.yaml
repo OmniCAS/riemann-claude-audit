@@ -201,3 +201,15 @@ computations:
     concepts: [twists-zero-free-boxes, exceptional-zero-landau-page, zero-free-region-dirichlet, quadratic-character-field]
     sources:
       - {id: paper-adriazola-route, at: "§8（The auxiliary primes），其中 “Most candidates have a zero-free box” 一节"}
+
+  - id: toy-finite-field
+    part: part-problem
+    title: "有限域上的玩具计算：Hasse 界、Stepanov 的平衡与可除性对大小"
+    claim: "四件事：(1) 椭圆曲线的 Hasse 界 \\(|a_p|\\le2\\sqrt p\\)，以及 CM 曲线在惰性素数处 \\(a_p=0\\)；(2) Stepanov 论证中“一次性代价除以重数”与“随重数增长的代价”在 \\(m\\approx\\sqrt p\\) 处平衡（启发式的参数计数）；(3) 公告脚注中的恒等式 \\(pN=M^k+R\\) 在小参数上精确成立；(4) \\((n,2n]\\) 中素数之积整除 \\(\\binom{2n}n\\le4^n\\)，这种“可除性对大小”的比较只给出常数。"
+    scale: "(1) 四条曲线（两条 CM：\\(y^2=x^3-x\\)、\\(y^2=x^3+1\\)；两条非 CM），\\(5\\le p<2000\\) 的约 300 个好素数；(2) \\(p=1009\\)（\\(d=3\\)）与 \\(p=1999\\)（\\(d=4,6\\)）；(3) \\(p=11,13,29,31\\)，\\(k=3,4\\)；(4) \\(n=10\\) 到 \\(10^6\\)。"
+    method: "只用 Python 标准库的精确整数运算；第 (2) 部分是参数计数的主项 \\(p/2+d+p(d-1)/(2m)+md/2\\)，是启发式示意，不是定理的证明。每一行输出都注明是“定理的数值核对”“精确计算”还是“启发式示意”。"
+    result: "(1) \\(\\max|a_p|/(2\\sqrt p)\\) 依次为 0.9985、0.9990、0.9917、0.9918，界全部成立；两条 CM 曲线在 154 与 153 个惰性素数处 \\(a_p=0\\)，非 CM 曲线只有 5 与 8 个。(2) 最优的 \\(m\\) 为 26、39、41，都接近 \\(\\sqrt p\\)（31.8、44.7）；\\(p=1009\\) 时启发式上界为 \\(p/2+80.8\\)，Weil 界为 \\(p/2+31.8\\)，实际值为 \\(p/2+11.5\\)；\\(m=1\\) 时上界比平凡界还差。(3) 恒等式与界都精确成立，但由它得到的指数只有 1（\\(k=3\\)）与 \\(7/8\\)（\\(k=4\\)）。(4) \\((\\theta(2n)-\\theta(n))/n\\) 从 1.074 降到 1.000，而 \\(\\binom{2n}n\\le4^n\\) 只给出 \\(\\log4\\approx1.386\\)。"
+    meaning: "这些都是有限域上或初等的经典事实，不检验证明路线的任何一步。它们让核心思路中的几个比较有了具体的数：重数与次数在 \\(\\sqrt p\\) 处平衡（对应路线中链长 \\(m\\approx\\sqrt x\\) 的平衡），而用二项式系数做“可除性对大小”只能得到常数，路线声称换用好得多的“整数”才能把比较做到 \\(x^{1/2+\\varepsilon}\\)（见[核心思路](#/ideas-stepanov)）。"
+    script: "python3 -I scripts/computations/toy_finite_field.py"
+    output: scripts/computations/out/toy_finite_field.txt
+    concepts: [hasse-weil-bound, stepanov-method, chebyshev-erdos-divisibility, weil-bound-character-sums]

@@ -1,52 +1,55 @@
 ## Statement
 
-Put \(\Theta=\sup\{\operatorname{Re}\rho:\ \zeta(\rho)=0,\ 0<\operatorname{Re}\rho<1\}\in[\tfrac12,1]\).
+Write \(\psi(x)=\sum_{n\le x}\Lambda(n)\), and let \(\theta\) be the other [[chebyshev-functions|Chebyshev function]] and \(\pi(x)\) the prime-counting function. Write \(\operatorname{li}(x)\) for the principal value of \(\int_0^x dt/\log t\). The [[riemann-hypothesis|Riemann Hypothesis]] is equivalent to each of the following estimates.
 
-1. **The error term is governed by the zeros.** \(\psi(x)-x=O(x^\Theta\log^2x)\); and for every \(\varepsilon>0\), \(\psi(x)-x\) is not \(O(x^{\Theta-\varepsilon})\).
-2. **Equivalent forms of RH.** The following are equivalent: (a) RH; (b) \(\psi(x)=x+O(\sqrt x\log^2x)\); (c) \(\psi(x)=x+O_\varepsilon(x^{1/2+\varepsilon})\) for every \(\varepsilon>0\); (d) \(\pi(x)=\operatorname{li}(x)+O(\sqrt x\log x)\).
-3. **A one-sided bound suffices.** Let \(0<\theta<1\). If \(\psi(x)-x\le Cx^\theta\) (or \(\ge-Cx^\theta\)) for all large \(x\), then \(\zeta\) has no zeros with \(\operatorname{Re}s>\theta\).
-4. **Characters.** For a non-principal \(\chi\), GRH for \(L(s,\chi)\) is equivalent to \(\psi(x,\chi)=O_\varepsilon(x^{1/2+\varepsilon})\) ([[twisted-chebyshev]]). In the one-sided form the direction matters: a lower bound \(\psi(x,\chi)\ge-Cx^\theta\) excludes zeros with \(\operatorname{Re}s>\theta\), an upper bound \(\psi(x,\chi)\le Cx^\theta\) cannot exclude real zeros.
+- \(\psi(x)=x+O(\sqrt x\log^2x)\).
+- \(\psi(x)=x+O_\varepsilon(x^{1/2+\varepsilon})\) for every \(\varepsilon>0\).
+- \(\pi(x)=\operatorname{li}(x)+O(\sqrt x\log x)\).
 
-**(a)\(\Rightarrow\)(b) in (2).** Use the truncated explicit formula ([[explicit-formula]]) with \(T=x\): \(\psi(x)-x=-\sum_{|\operatorname{Im}\rho|\le x}x^\rho/\rho+O(\log^2x)\). Under RH \(|x^\rho|=\sqrt x\), and by the zero count ([[zero-counting-riemann-von-mangoldt]]) \(\sum_{|\operatorname{Im}\rho|\le T}1/|\rho|=O(\log^2T)\).
+All the estimates are as \(x\to\infty\).
 
-**(c)\(\Rightarrow\)(a).** \(\int_1^\infty(\psi(x)-x)x^{-s-1}\,dx=-\tfrac{\zeta'}{\zeta}(s)\tfrac1s-\tfrac1{s-1}\) (\(\operatorname{Re}s>1\)). If (c) holds, the left side converges absolutely and is holomorphic on \(\operatorname{Re}s>\tfrac12+\varepsilon\), so the right side has no poles there and \(\zeta\) no zeros.
+A one-sided estimate also constrains the zeros. Suppose \(0<a<1\) and there is a \(C>0\) such that \(\psi(x)-x\le Cx^a\) for all sufficiently large \(x\). Then \(\zeta(s)\) has no zeros in \(\operatorname{Re}s>a\). The same conclusion holds under the lower bound \(\psi(x)-x\ge -Cx^a\).
 
-**Proof of (3).** Put \(f(u)=Ce^{\theta u}-\bigl(\psi(e^u)-e^u\bigr)\), non-negative for large \(u\); the finite initial segment only adds an entire function to the Laplace transform. Its Laplace transform ([[laplace-transform]]) is \(\tfrac C{s-\theta}+\tfrac{\zeta'}{\zeta}(s)\tfrac1s+\tfrac1{s-1}\). It has no singularities on the real axis \(s>\theta\): at \(s=1\) the two poles cancel, and \(\zeta\) has no real zeros in \((0,1)\). By Landau's theorem ([[landau-nonnegative-coefficients]]), the abscissa of convergence is at most \(\theta\), the transform is holomorphic on \(\operatorname{Re}s>\theta\), and a zero there would be a pole of \(\zeta'/\zeta\); so there is none. For the upper bound in (4), \(\tfrac{L'}{L}(s,\chi)\tfrac1s\) has residue \(m/\beta>0\) at a real zero \(\beta\), and Landau's theorem allows such a pole; for the lower bound the residue is \(-m/\beta<0\), which contradicts the positivity of the transform on the real axis.
+More generally, let \(\Theta\) be the supremum of the real parts of the nontrivial zeros. Symmetry gives \(1/2\le\Theta\le1\). One has \(\psi(x)-x=O(x^\Theta\log^2x)\), and for any real \(b<\Theta\) the error cannot be \(O(x^b)\). Thus \(\Theta\) is the infimum of the admissible error exponents, whether or not a zero attains it.
 
-## Intuition
+## Proof
 
-By the explicit formula, \(\psi(x)-x\) is a superposition of the zero terms \(-x^\rho/\rho\), the largest amplitude being \(x^\Theta\). So “the exponent of the error term” and “the supremum of the real parts of the zeros” are the same number, and RH says that this number is \(\tfrac12\). The converse is the more interesting direction: a two-sided bound is not needed. A complex zero off the line contributes a term oscillating in \(\log x\), which reaches the size \(x^\beta\) on both sides, so a one-sided bound excludes it; a real zero pushes in one direction only, and one needs the bound in that direction. At present one only knows \(\Theta\le1\): not even \(\Theta<1\) (no zeros in some strip \(1-\delta<\operatorname{Re}s<1\)) has been proved, and all known zero-free regions shrink with the height. Part I starts exactly here, and weakens the one-sided bound further to one that holds only on a sequence of windows ([[windowed-landau-criterion]]).
+At a half-integer \(x\ge 5/2\), take the truncation height \(T\) in the [[explicit-formula|explicit formula]] comparable to \(x\). This gives
+\[
+\psi(x)-x=-\sum_{|\operatorname{Im}\rho|\le T}\frac{x^\rho}{\rho}+O(\log^2 x),
+\]
+where zeros are counted with multiplicity. Under the Riemann Hypothesis each numerator has modulus \(\sqrt x\). The [[zero-counting-riemann-von-mangoldt|zero-counting formula]] gives \(O(\log(k+2))\) zeros with ordinates in \([k,k+1]\). Summing over unit intervals yields \(\sum_{|\operatorname{Im}\rho|\le T}|\rho|^{-1}=O(\log^2 T)\), proving the claimed bound at half-integers. The values of \(\psi\) at \(x\) and \(\lfloor x\rfloor+1/2\) agree, and their main terms differ by at most \(1/2\). Finally, absorbing the two logarithms yields the bound with \(\varepsilon\).
+
+The converse uses the [[mellin-transform-chebyshev|integral transform of the prime sum]]. For \(\operatorname{Re}s>1\),
+\[
+\int_1^\infty(\psi(x)-x)x^{-s-1}\,dx
+=-\frac{\zeta'(s)}{s\zeta(s)}-\frac1{s-1}.
+\]
+The bound with \(\varepsilon\) makes the left side holomorphic on \(\operatorname{Re}s>1/2\). On each compact subset one can choose \(\varepsilon\) small enough for uniform convergence. The right side has residue \(-m/\rho\) at a nontrivial zero \(\rho\) of multiplicity \(m\). Thus the right half of the strip contains no zeros. The [[functional-equation-zeta|functional equation]] gives the same conclusion for the left half.
+
+Grouping higher prime powers gives \(\psi(x)-\theta(x)=O(\sqrt x\log^2x)\), for instance by applying \(\theta(y)\le y\log y\) at each exponent. Partial summation expresses \(\pi(x)\) as \(\theta(x)/\log x+\int_2^x\theta(t)/(t\log^2t)\,dt\). The main term \(t\) gives \(\operatorname{li}(x)\) up to a constant, and the error gives \(O(\sqrt x\log x)\). In the opposite direction, partial summation recovers \(\theta\) from \(\pi\). It multiplies the endpoint error by \(\log x\), and the integral contributes \(O(\sqrt x\log x)\). Restoring the higher prime powers yields the bound for \(\psi\).
+
+For the one-sided result, take whichever of \(Cx^a-(\psi(x)-x)\) and \(Cx^a+(\psi(x)-x)\) is eventually nonnegative. Removing an initial finite interval changes its transform by an entire function. The [[landau-nonnegative-coefficients|convergence theorem for nonnegative functions]] says that a finite abscissa of convergence is a real singularity of the transform. The poles on the right of the displayed identity cancel at \(s=1\), and \(\zeta\) has no real zeros in \((0,1)\). Indeed, for \(0<s<1\), the identity \((1-2^{1-s})\zeta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}\) has a positive right side by pairing terms, and the coefficient on the left is nonzero. The transform therefore has no real singularity to the right of \(a\). Its abscissa of convergence is at most \(a\), which excludes poles arising from zeros anywhere in the half-plane.
+
+Replacing \(\sqrt x\) by \(x^\Theta\) in the truncated formula gives the general upper bound. If the error were \(O(x^b)\), the same integral identity would extend the transform to \(\operatorname{Re}s>b\), contradicting the presence of a zero there. The argument uses the residue of a single pole. Selecting a large oscillatory term in the explicit formula would leave open cancellation with other terms.
 
 ## Examples
 
-**Numerical sizes** (sieving the primes directly; \(\operatorname{li}\) from mpmath):
+At \(x=16\), the primes \(2,3,5,7,11,13\) contribute \(4\log2,2\log3,\log5,\log7,\log11,\log13\), respectively. Thus \(\psi(16)=\log720720\approx13.488\) and the error is about \(-2.512\). Higher prime powers alone contribute \(3\log2+\log3=\log24\approx3.178\), so \(\theta(16)-16\approx-5.690\). Even at this small scale the difference between the two prime sums is comparable to the error itself.
 
-| \(x\) | \(\psi(x)-x\) | \(\sqrt x\log^2x\) | \(\pi(x)-\operatorname{li}(x)\) | \(\sqrt x\log x\) |
-|---|---|---|---|---|
-| \(10^2\) | \(-5.955\) | \(212.1\) | — | — |
-| \(10^4\) | \(13.397\) | \(8483\) | \(-17.14\) | \(921.0\) |
-| \(10^6\) | \(-413.4\) | \(190870\) | \(-129.5\) | \(13816\) |
+![The Chebyshev error and the conditional bound](figures/chebyshev-psi.svg)
 
-The errors are far below the orders in (b) and (d); for the versions with the constant \(1/(8\pi)\) see [[schoenfeld-bounds]].
-
-**What a hypothetical zero would do.** If \(\zeta\) had a zero \(\rho=0.8+30i\), it would add, together with its conjugate, \(-2\operatorname{Re}(x^\rho/\rho)\) to \(\psi(x)-x\), with amplitude \(2x^{0.8}/|\rho|\approx0.067\,x^{0.8}\). At \(x=10^6\) this is about \(4200\), at \(x=10^{12}\) about \(2.7\times10^8\), while \(\sqrt x\log^2x\approx7.6\times10^8\); but \(x^{0.8}/(\sqrt x\log^2x)\to\infty\), so (b) fails eventually, and because of the oscillation both the upper and the lower bound fail.
+*The plot compares the error from summing over prime powers with the explicit bound in the next section. See the [computation](#/computations?at=psi-bound).*
 
 ## Role in this problem
 
-- **Part I's point of entry.** (3) is the classical one-sided criterion; the same argument for \(G\) gives: if \(G(x)\le Cx^\theta\) for all large \(x\), then \(\zeta\) has no zeros with \(\operatorname{Re}s>\theta\). The development uses a weaker hypothesis: the bound only on a sequence of windows \([Y,Y^\lambda]\) ([[windowed-landau-criterion]]) {{status:paper}}.
-- **Why smooth.** With \(G\), the zero terms are \(x^\rho/\bigl(\rho(1-\rho)\bigr)\) and the sign of a real zero becomes positive, so for positive combinations of \(\zeta\) and \(L(s,\chi)\) the same “upper” bound suffices ([[smoothed-prime-sums]], [[positive-residue-real-zeros]]) {{status:paper}}.
-- **Strength.** (2) shows that the window inequality \(G_\Lambda(x)\le x^{1/2+\varepsilon}\) is no weaker than RH: conversely, GRH implies it for all large \(x\) ([[window-inequality-strength]]) {{status:paper}}. For its numerical size see the computations section ([computation](#/computations?at=g-function-bound)).
+The prime error bound is both a consequence of the Riemann Hypothesis and a criterion for it. In the converse, zeros leave poles in the integral transform, so there is no need to separate their individual contributions to the oscillating sum.
 
-## Common pitfalls
-
-- **“Error \(O(\sqrt x)\).”** RH gives \(O(\sqrt x\log^2x)\), and unconditionally \(\psi(x)-x\) exceeds \(c\sqrt x\log\log\log x\) infinitely often; \(O(\sqrt x)\) is false.
-- **The direction of a one-sided bound.** For \(\zeta\) either direction works, because it has no real zeros in \((0,1)\); for L-functions of real characters an upper bound on \(\psi(x,\chi)\) cannot exclude real zeros (a zero of the kind of a Siegel zero makes \(\psi(x,\chi)\) negative).
-- **\(\pi(x)<\operatorname{li}(x)\) is not a theorem.** In the computed range \(\pi(x)-\operatorname{li}(x)\) is always negative (the table above), an offset of about \(-\tfrac12\operatorname{li}(\sqrt x)\approx-\sqrt x/\log x\) caused by the missing squares of primes; but the difference changes sign infinitely often (the oscillation theorem), the first change of sign occurring at a very large \(x\). Finitely many numerical values cannot replace a statement for all \(x\).
-- **\(\operatorname{li}\) versus \(x/\log x\).** (d) needs \(\operatorname{li}(x)\); \(\pi(x)-x/\log x\) is of size about \(x/\log^2x\), unrelated to the zeros.
+The analytic part of [the proof route](#/book/part-statement) works with [[smoothed-prime-sums|smoothed prime sums]]. Its [[windowed-landau-criterion|window criterion]] uses a one-sided bound on a sequence of intervals to exclude zeros. For combinations involving real characters, the [[positive-residue-real-zeros|residue sign at real zeros]] is needed to handle singularities on the real axis.
 
 ## Sources
 
-- Titchmarsh 1986 (*The Theory of the Riemann Zeta-Function*); Ingham 1932 (*The Distribution of Prime Numbers*): equivalence of error terms and zeros, oscillation theorems.
-- Davenport 2000 (*Multiplicative Number Theory*): the truncated explicit formula.
-- Landau 1905 (E. Landau, Über einen Satz von Tschebyschef, Math. Ann. 61): the real singularity of the Laplace transform of a non-negative function.
-- Main-line paper (paper-adriazola-route) §2.3 Theorem 2.4, §2.4 Corollary 2.5, §2.6; zeta guide (paper-rubinstein-zeta) §I.1 (the one-sided criterion).
+- Titchmarsh 1986 and Ingham 1932 for prime errors and zero locations.
+- Davenport 2000 for the truncated explicit formula and partial summation.
+- Landau 1905 for the singularity at the abscissa of convergence of the transform of a nonnegative function.
+- paper-adriazola-route §§2.3–2.6 and paper-rubinstein-zeta §I.1 for one-sided criteria and the windowed form.

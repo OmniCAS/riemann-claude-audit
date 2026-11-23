@@ -1,68 +1,80 @@
 ## 陈述
 
-设 \(\chi\) 是模 \(N\) 的**本原** Dirichlet 特征，奇偶指标 \(\mathfrak a\)，[[gauss-sum|Gauss 和]] \(\tau(\chi)\)，根数 \(\varepsilon(\chi)=\tau(\chi)/(i^{\mathfrak a}\sqrt N)\)。用经典归一化的[[completed-dirichlet-l-function|完全 \(L\) 函数]] \(\Lambda(s,\chi)=(N/\pi)^{(s+\mathfrak a)/2}\Gamma(\tfrac{s+\mathfrak a}2)L(s,\chi)\)，对一切 \(s\)：
-
+设 \(\chi\) 是模 \(N\) 的[[primitive-character-conductor|本原特征]]，奇偶指标为 \(\mathfrak a\)（[[character-parity]]），\(\tau(\chi)\) 是它的 [[gauss-sum|Gauss 和]]，根数 \(\varepsilon(\chi)=\tau(\chi)/(i^{\mathfrak a}\sqrt N)\)。用[[completed-dirichlet-l-function|完全 \(L\) 函数]]的对称归一化
 \[
-\Lambda(s,\chi)=\varepsilon(\chi)\,\Lambda(1-s,\bar\chi),\qquad |\varepsilon(\chi)|=1 .
+\xi(s,\chi)=\Bigl(\frac N\pi\Bigr)^{(s+\mathfrak a)/2}\Gamma\Bigl(\frac{s+\mathfrak a}2\Bigr)L(s,\chi),
+\]
+作为 \(\mathbb C\) 上亚纯函数的恒等式，有
+\[
+\xi(s,\chi)=\varepsilon(\chi)\,\xi(1-s,\bar\chi),\qquad|\varepsilon(\chi)|=1 .
+\]
+\(N>1\) 时两边都是整函数，等式对每个 \(s\) 逐点成立。\(N=1\) 时这就是 \(\zeta\) 的函数方程 \(\Lambda(s)=\Lambda(1-s)\)（[[functional-equation-zeta]]），两边在 \(s=0,1\) 有极点，在其余各点逐点相等。
+
+由 [[gauss-sum]] 中的 \(\tau(\chi)\tau(\bar\chi)=\chi(-1)N\) 得 \(\varepsilon(\chi)\varepsilon(\bar\chi)=1\)，又 \(\varepsilon(\bar\chi)=\overline{\varepsilon(\chi)}\)，所以方程对 \(\chi\) 与 \(\bar\chi\) 是对称的。在不含导子的归一化 \(\Lambda(s,\chi)=\gamma_\chi(s)L(s,\chi)\) 下，它读作 \(\Lambda(1-s,\chi)=\varepsilon(\chi)N^{s-1/2}\Lambda(s,\bar\chi)\)。把 \(\Gamma\) 因子之比用倍元公式与反射公式化简（与 \(\zeta\) 的情形相同），得到非对称形式
+\[
+L(1-s,\chi)=\varepsilon(\chi)\,N^{s-1/2}\,2(2\pi)^{-s}\,\Gamma(s)\cos\Bigl(\frac{\pi(s-\mathfrak a)}2\Bigr)L(s,\bar\chi).
 \]
 
-因为 \(\varepsilon(\chi)\varepsilon(\bar\chi)=\tau(\chi)\tau(\bar\chi)/\bigl((-1)^{\mathfrak a}N\bigr)=1\)，等价的写法是 \(\Lambda(1-s,\bar\chi)=\varepsilon(\bar\chi)\Lambda(s,\chi)\)。用 Mathlib 的归一化 \(\Lambda_{\mathrm M}=\gamma_\chi L\)，同一个等式读作
+零点的反射是它的直接推论。设 \(0<\operatorname{Re}\rho<1\)，\(L(\rho,\chi)=0\)。\(\Gamma\) 因子在右半平面有限且不为零，所以 \(\xi(\rho,\chi)=0\)，于是 \(\xi(1-\rho,\bar\chi)=0\)，即 \(L(1-\rho,\bar\chi)=0\)；再由 \(L(\bar s,\bar\chi)=\overline{L(s,\chi)}\)，\(L(1-\bar\rho,\chi)=0\)。所以 \(s\mapsto1-s\) 交换 \(\chi\) 与 \(\bar\chi\) 的零点，而合成 \(s\mapsto1-\bar s\)（关于临界线的镜像）保持同一个 \(L\) 函数的零点集，重数不变。
 
+## 证明
+
+先设 \(\chi\) 是偶的，\(N>1\)。对 \(t>0\) 令 \(\theta_\chi(t)=\sum_{n\in\mathbb Z}\chi(n)e^{-\pi n^2t/N}\)。
+
+第一步是 \(\theta\) 级数的变换公式。由 [[gauss-sum]]，本原性给出 \(\chi(n)\tau(\bar\chi)=\sum_{a\bmod N}\bar\chi(a)e(an/N)\)。对每个 \(a\)，用 Poisson 求和公式 \(\sum_nf(n)=\sum_m\hat f(m)\)（\(\hat f(y)=\int_{\mathbb R}f(x)e^{-2\pi ixy}\,dx\)）于 \(f(x)=e(ax/N)e^{-\pi x^2t/N}\)：
 \[
-\Lambda_{\mathrm M}(1-s,\chi)=N^{\,s-1/2}\,\varepsilon(\chi)\,\Lambda_{\mathrm M}(s,\chi^{-1})
-\qquad(\texttt{IsPrimitive.completedLFunction\_one\_sub}),
+\sum_{n\in\mathbb Z}e\Bigl(\frac{an}N\Bigr)e^{-\pi n^2t/N}=\Bigl(\frac Nt\Bigr)^{1/2}\sum_{m\in\mathbb Z}e^{-\pi(a-mN)^2/(Nt)} .
 \]
-
-其中 `rootNumber χ` 就是 \(\varepsilon(\chi)\)，\(\chi^{-1}=\bar\chi\)。对实本原特征，\(\varepsilon(\chi)=1\)（Gauss 关于二次 Gauss 和符号的定理）。模 1 时这就是 \(\zeta\) 的函数方程（[[functional-equation-zeta]]）。
-
-**证明梗概（偶特征，\(N>1\)）。** 令 \(\theta_\chi(t)=\sum_{n\in\mathbb Z}\chi(n)e^{-\pi n^2t/N}\)。
-
-1. 本原性给出 \(\chi(n)\tau(\bar\chi)=\sum_{a\bmod N}\bar\chi(a)e(an/N)\)（Gauss 和的性质 2），把 \(\chi\) 写成加性特征的组合；对每一项用 Poisson 求和，再用 \(\tau(\chi)\tau(\bar\chi)=N\)，得到
+乘以 \(\bar\chi(a)\) 对 \(a\) 求和，\(k=a-mN\) 取遍全部整数，得 \(\theta_\chi(t)=\tau(\bar\chi)^{-1}(N/t)^{1/2}\theta_{\bar\chi}(1/t)\)。偶特征有 \(\tau(\chi)\tau(\bar\chi)=N\)，所以
 \[
 \theta_\chi(1/t)=\frac{\tau(\chi)}{\sqrt N}\,t^{1/2}\,\theta_{\bar\chi}(t).
 \]
-2. 逐项积分 \(\int_0^\infty e^{-\pi n^2t/N}t^{s/2}\tfrac{dt}t=(N/\pi n^2)^{s/2}\Gamma(s/2)\) 给出 \(\Lambda(s,\chi)=\tfrac12\int_0^\infty\theta_\chi(t)t^{s/2}\tfrac{dt}t\)（\(\chi(0)=0\)，没有常数项）。
-3. 把积分在 \(t=1\) 处分开，对 \((0,1)\) 的部分代入 \(t\mapsto1/t\) 与第 1 步：
+
+第二步是 Mellin 变换。对 \(\operatorname{Re}s>1\)，逐项积分 \(\int_0^\infty e^{-\pi n^2t/N}t^{s/2}\tfrac{dt}t=(N/\pi n^2)^{s/2}\Gamma(s/2)\)，并用 \(\chi(-n)=\chi(n)\)、\(\chi(0)=0\)，得 \(\xi(s,\chi)=\tfrac12\int_0^\infty\theta_\chi(t)t^{s/2}\tfrac{dt}t\)。把积分在 \(t=1\) 处分开，在 \((0,1)\) 上代换 \(t\mapsto1/t\) 并用第一步：
 \[
-\Lambda(s,\chi)=\frac12\int_1^\infty\Bigl(\theta_\chi(t)\,t^{s/2}+\frac{\tau(\chi)}{\sqrt N}\,\theta_{\bar\chi}(t)\,t^{(1-s)/2}\Bigr)\frac{dt}t .
+\xi(s,\chi)=\frac12\int_1^\infty\Bigl(\theta_\chi(t)\,t^{s/2}+\varepsilon(\chi)\,\theta_{\bar\chi}(t)\,t^{(1-s)/2}\Bigr)\frac{dt}t .
 \]
-右边对一切 \(s\) 收敛，是整函数；把 \(\chi\) 换成 \(\bar\chi\)、\(s\) 换成 \(1-s\) 再乘以 \(\tau(\chi)/\sqrt N\)，就得到原式。奇特征用 \(\sum_n\chi(n)\,n\,e^{-\pi n^2t/N}\)，多出的因子 \(-i\) 给出 \(i^{\mathfrak a}\)。
+\(\theta_\chi(t)\) 没有常数项，\(t\to\infty\) 时按 \(e^{-\pi t/N}\) 衰减，所以右边对一切 \(s\) 收敛，给出 \(\xi(s,\chi)\) 到整个复平面的延拓，它是整函数。把 \(\chi\) 换成 \(\bar\chi\)、\(s\) 换成 \(1-s\)，再乘以 \(\varepsilon(\chi)\) 并用 \(\varepsilon(\chi)\varepsilon(\bar\chi)=1\)，右边不变，这就是函数方程。
+
+奇特征的 \(\theta_\chi\) 恒为零，改用 \(\theta^1_\chi(t)=\sum_nn\chi(n)e^{-\pi n^2t/N}\)，它的 Mellin 变换给出 \(\Gamma((s+1)/2)\)。函数 \(xe^{-\pi x^2t/N}\) 的 Fourier 变换是 \(-i\,(N/t)^{3/2}\,y\,e^{-\pi y^2N/t}\)，多出的相位 \(-i=i^{-1}\) 与 \(\tau(\chi)\tau(\bar\chi)=-N\) 合起来给出 \(\theta^1_\chi(1/t)=-i\,\tau(\chi)N^{-1/2}t^{3/2}\theta^1_{\bar\chi}(t)\)。其余步骤相同，常数是 \(-i\,\tau(\chi)/\sqrt N=\tau(\chi)/(i\sqrt N)\)，即 \(\varepsilon(\chi)=i^{-\mathfrak a}\tau(\chi)/\sqrt N\)。
 
 ## 直观理解
 
-函数方程就是 Poisson 求和：\(\theta\) 函数在 \(t\leftrightarrow1/t\) 下的变换，经 Mellin 变换变成 \(s\leftrightarrow1-s\)。\(\chi\) 的 Fourier 变换是 \(\bar\chi\) 乘以 Gauss 和，所以对称把 \(\chi\) 换成 \(\bar\chi\)，并带出根数。
+函数方程是 Poisson 求和的 Mellin 像：\(\theta\) 级数在 \(t\leftrightarrow1/t\) 下的变换变成 \(s\leftrightarrow1-s\)。Gauss 函数是自己的 Fourier 变换，本原特征在 \(\mathbb Z/N\mathbb Z\) 上的 Fourier 变换是 \(\tau(\chi)\bar\chi\)，所以变换把 \(\chi\) 换成 \(\bar\chi\)，并带出根数。
 
-零点的对称：若 \(L(\rho,\chi)=0\) 且 \(0<\operatorname{Re}\rho<1\)，则 \(L(1-\rho,\bar\chi)=0\)；再用 \(L(\bar s,\bar\chi)=\overline{L(s,\chi)}\)，得 \(L(1-\bar\rho,\chi)=0\)。所以**同一个** L 函数的带内零点关于直线 \(\operatorname{Re}s=\tfrac12\) 对称（\(\rho\mapsto1-\bar\rho\) 是关于这条直线的反射）。这就是“对一切特征，\(\operatorname{Re}s>\tfrac12\) 上没有零点”已经等价于 GRH 的原因（[[grh-dirichlet]]）。
-
-**零点计数。** 对 \(\Lambda(s,\chi)\) 沿矩形边界用辐角原理，函数方程使矩形左右两边的贡献相同，\(\Gamma\) 因子的贡献由 Stirling 公式算出。结果是：\(L(s,\chi)\) 在 \(0<\operatorname{Re}s<1\)、\(|\operatorname{Im}s|<T\) 中的零点个数为 \(\tfrac T\pi\log\tfrac{NT}{2\pi e}+O(\log NT)\)（\(N=1\) 时对应 [[zero-counting-riemann-von-mangoldt]]）。导子 \(N\) 出现在主项里：导子度量了 L 函数的“复杂度”。
+导子是这个对称的尺度。用变量 \(u=t/N\) 写，\(\theta\) 级数是 \(\sum_n\chi(n)e^{-\pi n^2u}\)，它对 \(u\) 的 Mellin 变换给出不含导子的 \(\Lambda(s,\chi)\)；但变换公式联系的是 \(u\) 与 \(1/(N^2u)\)，对称中心在 \(u=1/N\)。换成中心为 \(1\) 的变量 \(t=Nu\)，Mellin 变换多出 \(N^{s/2}\)，这就是 \(\xi\) 中导子的幂。导子也决定零点的多少：对 \(\xi(s,\chi)\) 沿矩形边界用辐角原理，函数方程使左右两边的贡献相等，由 Stirling 公式算出 \(\Gamma\) 因子的贡献，得到 \(L(s,\chi)\) 在 \(0<\operatorname{Re}s<1\)、\(|\operatorname{Im}s|\le T\) 中的零点个数是 \(\tfrac T\pi\log\tfrac{NT}{2\pi e}+O(\log NT)\)（\(T\ge2\)）。高度 \(T\) 附近零点的密度约为 \(\tfrac1{2\pi}\log\tfrac{NT}{2\pi}\)，\(N=1\) 时就是 [[zero-counting-riemann-von-mangoldt]]。
 
 ## 例子
 
-**\(\chi_1\) 模 5**（奇，\(\chi_1(2)=i\)）。由 [[gauss-sum]]，\(\varepsilon(\chi_1)=\tau(\chi_1)/(i\sqrt5)\approx0.850651+0.525731i\)。在 \(s=\tfrac12\) 处，函数方程说 \(\Lambda(\tfrac12,\chi_1)=\varepsilon\,\Lambda(\tfrac12,\bar\chi_1)=\varepsilon\,\overline{\Lambda(\tfrac12,\chi_1)}\)，所以 \(\Lambda(\tfrac12,\chi_1)\) 的辐角必须是 \(\varepsilon\) 辐角的一半（模 \(\pi\)），约 \(15.86^\circ\)。数值上 \(L(\tfrac12,\chi_1)\approx0.763748+0.216965i\)，\(\Lambda(\tfrac12,\chi_1)=(5/\pi)^{3/4}\Gamma(\tfrac34)L(\tfrac12,\chi_1)\approx1.326169+0.376737i\)，而 \(\Lambda/\bar\Lambda\approx0.850651+0.525731i=\varepsilon\)。
+模 \(5\) 的奇特征 \(\chi_1\)（\(\chi_1(2)=i\)，特征表见 [[dirichlet-character]]）。由 [[gauss-sum]]，\(\varepsilon(\chi_1)\approx0.850651+0.525731\,i\)，辐角约 \(31.72^\circ\)。在 \(s=\tfrac12\)，函数方程与 \(\xi(\tfrac12,\bar\chi)=\overline{\xi(\tfrac12,\chi)}\) 给出 \(\xi(\tfrac12,\chi_1)=\varepsilon(\chi_1)\,\overline{\xi(\tfrac12,\chi_1)}\)。所以若中心值不为零，它的辐角必定是 \(\tfrac12\arg\varepsilon(\chi_1)\)（模 \(\pi\)）。数值上 \(L(\tfrac12,\chi_1)\approx0.763748+0.216965\,i\)，
+\[
+\xi(\tfrac12,\chi_1)=\Bigl(\frac5\pi\Bigr)^{3/4}\Gamma(\tfrac34)L(\tfrac12,\chi_1)\approx1.326169+0.376737\,i ,
+\]
+辐角约 \(15.86^\circ\)，\(\xi/\bar\xi\approx0.850651+0.525731\,i=\varepsilon(\chi_1)\)。根数还可以用 [[jacobi-sum]] 写出：\(\tau(\chi_1)^2=\sqrt5\,J(\chi_1,\chi_1)\)，\(J(\chi_1,\chi_1)=-1-2i\)，所以 \(\varepsilon(\chi_1)^2=-\tau(\chi_1)^2/5=(1+2i)/\sqrt5\)。
 
-**\(\chi_{-3}\)**（实，\(\varepsilon=1\)）：\(\Lambda(0)=\Lambda(1)=1/\sqrt3\)，见 [[completed-dirichlet-l-function]] 的例子。
+模 \(4\) 的特征 \(\chi_{-4}\)（奇，\(\varepsilon=1\)）与非对称形式。取 \(s=3\)，\(\mathfrak a=1\)：
+\[
+L(-2,\chi_{-4})=4^{5/2}\cdot2(2\pi)^{-3}\cdot\Gamma(3)\cos\pi\cdot L(3,\chi_{-4})=32\cdot\frac1{4\pi^3}\cdot2\cdot(-1)\cdot\frac{\pi^3}{32}=-\frac12 ,
+\]
+其中 \(L(3,\chi_{-4})=1-3^{-3}+5^{-3}-\cdots=\pi^3/32\)；这与 \(L(-2,\chi_{-4})=-B_{3,\chi_{-4}}/3\)、\(B_{3,\chi_{-4}}=\tfrac32\) 一致。取 \(s=2\)，\(\cos\tfrac\pi2=0\) 给出平凡零点 \(L(-1,\chi_{-4})=0\)。
 
-**根数与 Jacobi 和。** \(\varepsilon(\chi_1)^2=-\tau(\chi_1)^2/5=(1+2i)/\sqrt5\)，其中 \(\tau(\chi_1)^2=\sqrt5\,J(\chi_1,\chi_1)\)，\(J(\chi_1,\chi_1)=-1-2i\)（[[jacobi-sum]]）。
-
-模不超过 30 的全部 167 个非平凡本原特征在 501 个随机点上的数值核对见[计算一栏](#/computations?at=functional-equations)，最大相对误差 \(3\times10^{-30}\)。
+模不超过 \(30\) 的全部 \(167\) 个非平凡本原特征在 \(501\) 个随机点上的数值核对见[计算一栏](#/computations?at=functional-equations)，最大相对误差 \(3\times10^{-30}\)。
 
 ## 在本问题中的作用
 
-- **末端推导：本原特征的临界线 (S4)。** 设 \(\psi\) 本原，\(0<\operatorname{Re}s<\tfrac12\)，\(L(s,\psi)=0\)。本站认证的 `RHAudit.prim_reflect` 先得 \(\Lambda_{\mathrm M}(s,\psi)=0\)（\(\Gamma\) 因子不为零），再由 `conductor_inv` 知 \(\psi^{-1}\) 本原，对它在 \(s\) 处用函数方程：\(\Lambda_{\mathrm M}(1-s,\psi^{-1})=N^{s-1/2}\varepsilon(\psi^{-1})\Lambda_{\mathrm M}(s,\psi)=0\)，于是 \(L(1-s,\psi^{-1})=0\)，而 \(\operatorname{Re}(1-s)>\tfrac12\)，与半平面非零矛盾（[[critical-line-primitive]]、[[final-statement-critical-line-primitive]]）{{status:certified}}。证明只用到“右边是 \(\Lambda_{\mathrm M}(s,\psi)\) 的倍数”：零推出零，根数的值、它不为零或 \(|\varepsilon|=1\) 都没有用到。
-- **(S1) 用的是 \(\zeta\) 的非对称函数方程**（[[functional-equation-zeta]]、[[rh-from-right-half-plane]]），不是这里的形式。
-- **陈述的忠实性。** 社区仓库的 issue #34 报告了一个机器证明：开发的本原特征陈述 (S4) 与 formal-conjectures 中独立写成的 GRH 等价，其中用函数方程补上 \(\operatorname{Re}s\le0\) 的情形 {{status:third-party}}（[[formal-conjectures-statements]]）。
-- **为什么只对本原特征。** 非本原特征多出的 Euler 因子破坏对称（[[l-function-imprimitive-factors]]），所以末端推导先换到本原特征，深部陈述 (ZF) 也只对本原特征陈述（[[zf-statement]]）。
+函数方程使广义黎曼猜想可以写成半平面上的非零性：对每个特征，\(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 上没有零点（主特征除去 \(s=1\)），等价于全部非平凡零点在临界线上（[[grh-dirichlet]]）。
+
+[证明路线](#/book/part-statement)的末端推导正是这样使用它（[[critical-line-primitive]]）。设 \(\psi\) 本原，\(0<\operatorname{Re}s<\tfrac12\)，\(L(s,\psi)=0\)。\(\bar\psi\) 与 \(\psi\) 导子相同，也是本原的；由上面的反射，\(L(1-s,\bar\psi)=0\)，而 \(\operatorname{Re}(1-s)>\tfrac12\)，与半平面上的非零性矛盾。这一步只用到“一边为零推出另一边为零”，根数的值、它不为零或模为 \(1\) 都用不到。非本原特征先换成诱导它的本原特征，因为两者在临界带中零点相同（[[l-function-imprimitive-factors]]、[[critical-line-all]]）。同一个反射也用来比较不同写法的广义黎曼猜想：只对临界带陈述的形式，加上函数方程对 \(\operatorname{Re}s\le0\) 的描述，等价于对全部非平凡零点陈述的形式（[[formal-conjectures-statements]]）。
 
 ## 常见误区
 
-- **哪个 \(\Lambda\) 在左边。** 经典写法 \(\Lambda(s,\chi)=\varepsilon(\chi)\Lambda(1-s,\bar\chi)\)；把 \(\chi\) 与 \(\bar\chi\) 对调时常数变成 \(\varepsilon(\bar\chi)=\overline{\varepsilon(\chi)}\)。只记 \(|\varepsilon|=1\) 时这一区别无关紧要，计算根数时则要小心。
-- **Mathlib 的形式有 \(N^{s-1/2}\)**，因为它的完全 \(L\) 函数不含 \(N^{s/2}\)；两种形式等价。
-- **实特征的根数是 1，但这不是平凡的。** 对实的 \(\chi\)，\(\Lambda(s,\chi)=\varepsilon\Lambda(1-s,\chi)\) 在 \(s=\tfrac12\) 只推出 \(\varepsilon=1\) 或 \(\Lambda(\tfrac12,\chi)=0\)；排除 \(\varepsilon=-1\) 要用 Gauss 对二次 Gauss 和符号的确定（[[gauss-sum]] 的第 6 条）。
+函数方程只对本原特征有这种形式。非本原特征多出的因子 \(1-\chi^*(p)p^{-s}\) 在 \(s\mapsto1-s\) 下变成 \(1-\chi^*(p)p^{s-1}\)，两边对不上；但它们只在虚轴上为零，不影响临界带。
+
+实本原特征的根数是 \(1\)，这不是函数方程的推论。对实的 \(\chi\)，方程在 \(s=\tfrac12\) 只给出 \(\varepsilon(\chi)=1\) 或 \(L(\tfrac12,\chi)=0\)；排除 \(\varepsilon(\chi)=-1\) 要用 Gauss 对二次 Gauss 和符号的确定。复特征的根数是一般的模为 \(1\) 的复数，把 \(\chi\) 与 \(\bar\chi\) 对调时它变成共轭。
 
 ## 出处
 
-- Davenport 2000（*Multiplicative Number Theory*）：\(\theta\) 函数、Poisson 求和与本原特征的函数方程，二次 Gauss 和的符号。
-- Mathlib（固定版本 tag v4.33.1）：`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`（`rootNumber`、`rootNumber_modOne`、`IsPrimitive.completedLFunction_one_sub`）；`Mathlib/NumberTheory/DirichletCharacter/Basic.lean`（`conductor_inv`）。
-- repo-community-issue34（(S4) 与 formal-conjectures 的 GRH 等价）。
-- 归档：`src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`（`Claim.prim_reflect`）。
-- 本仓库：`lean/Solution/Endgame.lean`（`RHAudit.prim_reflect`、`RHAudit.endgame_zeros_on_line_primitive`）、`lean/comparator/endgame.json`。
+- Davenport 2000：\(\theta\) 级数、Poisson 求和与本原特征的函数方程，二次 Gauss 和的符号，\(N(T,\chi)\) 的渐近式。
+- Washington 1997：\(L(1-n,\chi)=-B_{n,\chi}/n\)。
+- repo-community-issue34：只对临界带陈述的本原特征形式与独立写成的广义黎曼猜想陈述的等价。
+- 中心值与根数的数值：mpmath 计算；函数方程的核对：计算一栏 functional-equations。

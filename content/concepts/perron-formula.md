@@ -1,65 +1,55 @@
 ## 陈述
 
-**阶跃核。** 对 \(c>0\)、\(y>0\) 与 \(T>0\)，令
+设 [[dirichlet-series|Dirichlet 级数]] \(F(s)=\sum_{n\ge1}a_n n^{-s}\) 在 \(\operatorname{Re}s=c>0\) 上绝对收敛。对 \(x>0\)，用 \(\sum_{n\le x}'\) 表示在 \(x\) 为整数时只计末项的一半。Perron 公式给出
 \[
-I(y,T)=\frac1{2\pi i}\int_{c-iT}^{c+iT}y^s\,\frac{ds}{s},\qquad
-\delta(y)=\begin{cases}0,&0<y<1,\\ \tfrac12,&y=1,\\ 1,&y>1.\end{cases}
+\sum_{n\le x}'a_n=\lim_{T\to\infty}\frac{1}{2\pi i}
+ \int_{c-iT}^{c+iT}F(s)\frac{x^s}{s}\,ds .
 \]
-则当 \(y\neq1\) 时 \(|I(y,T)-\delta(y)|<y^c\min\bigl(1,\ (T|\log y|)^{-1}\bigr)\)，当 \(y=1\) 时 \(|I(1,T)-\tfrac12|<c/T\)。
-
-**截断的 Perron 公式。** 设 [[dirichlet-series|Dirichlet 级数]] \(F(s)=\sum_{n\ge1}a_nn^{-s}\) 在直线 \(\operatorname{Re}s=c>0\) 上绝对收敛，\(x>0\)，\(T>0\)。把上式用于 \(y=x/n\) 再对 \(n\) 求和（绝对收敛允许交换求和与积分），得
+这里上下截点同时趋向无穷。若 \(T>0\)，用截断积分代替极限，误差的绝对值至多为
 \[
-{\sum_{n\le x}}'a_n=\frac1{2\pi i}\int_{c-iT}^{c+iT}F(s)\,\frac{x^s}{s}\,ds+R(x,T),\qquad
-|R(x,T)|\le\sum_{n\neq x}|a_n|\Bigl(\frac xn\Bigr)^c\min\Bigl(1,\frac1{T|\log(x/n)|}\Bigr)+\frac cT\,|a_x| ,
+C\sum_{n\ne x}|a_n|\Bigl(\frac{x}{n}\Bigr)^c
+\min\!\left(1,\frac{1}{T|\log(x/n)|}\right)
+ +\frac{c}{\pi T}|a_x|,
 \]
-其中 \(\sum'\) 表示当 \(x\) 是整数时 \(n=x\) 这一项只计一半，最后一项只在 \(x\) 是整数时出现。\(T\to\infty\) 时 \(R\to0\)，积分沿整条竖线条件收敛。
+其中 \(C\) 是绝对常数，末项只在 \(x\) 为正整数时出现。离 \(x\) 很近的整数所对应的对数很小，正是截断积分中较难控制的项。
 
-**光滑形式。** 对 \(c>1\)、\(y>0\)，
+若 \(c>1\)，还可以用斜坡权重得到绝对收敛的积分
 \[
-\frac1{2\pi i}\int_{(c)}y^s\,\frac{ds}{s(s-1)}=(y-1)_+ ,
+\sum_{n\le x}a_n(x/n-1)
+=\frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty}
+ F(s)\frac{x^s}{s(s-1)}\,ds .
 \]
-积分绝对收敛，因为 \(|s(s-1)|^{-1}\asymp|t|^{-2}\)（用留数的验证见 [[dirichlet-series]]）。所以若 \(F\) 在 \(\operatorname{Re}s=c>1\) 上绝对收敛，则对一切 \(x>0\)
-\[
-\sum_{n\le x}a_n\Bigl(\frac xn-1\Bigr)=\frac1{2\pi i}\int_{(c)}F(s)\,\frac{x^s}{s(s-1)}\,ds ,
-\]
-没有截断，也没有误差项。取 \(a_n=\Lambda(n)\)、\(F=-\zeta'/\zeta\)，左边就是[[smoothed-chebyshev-functions|平滑 Chebyshev 函数]] \(G\) 中的斜坡和。
+斜坡在端点连续，权重为零，因而无需半权约定。
 
-## 直观理解
+## 证明
 
-核 \(y^s/s\) 在竖线上的积分是一个“开关”：\(y>1\) 时把积分线左移，越过 \(s=0\) 处留数为 1 的极点；\(y<1\) 时右移，什么也不越过。截断到高度 \(T\) 把这个开关在 \(|\log y|\lesssim1/T\) 的范围内弄模糊了，所以误差来自 \(n\) 接近 \(x\) 的那些系数。
+把 \(F\) 展开后，每一项对应的积分核由 \(y=x/n\) 决定。写 \(v=\log y\)。在实轴上，函数 \(e^{-cv}\mathbf 1_{[0,\infty)}(v)\) 的 Fourier 变换是 \(1/(c+it)\)。对称截断的 Fourier 反演在连续点给出函数值，在跳点给出左右极限的平均值。乘回 \(y^c\)，就得到核 \(y^s/s\) 的竖线积分在 \(y<1\)、\(y=1\)、\(y>1\) 时分别等于 \(0\)、\(1/2\)、\(1\)。
 
-阶跃函数 \(\mathbf 1_{n\le x}\) 有跳跃，它的 Mellin 变换只按 \(1/|t|\) 衰减，积分只条件收敛。斜坡 \((x/n-1)_+\) 连续，核按 \(1/|t|^2\) 衰减，积分绝对收敛，之后移动积分线时不需要处理截断。代价是左边不再是部分和本身，而是它的一个积分：设 \(A(u)=\sum_{n\le u}a_n\)，由 \(x\int_n^x u^{-2}\,du=x/n-1\) 得
-\[
-\sum_{n\le x}a_n\Bigl(\frac xn-1\Bigr)=x\int_1^xA(u)\,\frac{du}{u^2}.
-\]
+为得到截断误差，若 \(T|v|\ge1\)，就在两段尾积分上对 \(e^{itv}\) 分部积分。边界项至多为 \(1/(T|v|)\)，而微分 \(1/(c+it)\) 所产生的积分也具有这一数量级。若 \(0<T|v|<1\)，则先把截断积分除以 \(y^c\)，再用 \(|e^{itv}-1|\le |tv|\) 与 \(v=0\) 时的积分比较，差的绝对值至多为 \(T|v|/\pi\)。在 \(v=0\) 时，积分正是 \(\pi^{-1}\arctan(T/c)\)，与 \(1/2\) 相差至多 \(c/(\pi T)\)。这些估计给出一个对所有 \(y\) 都适用的截断界。级数在积分线上绝对收敛，故可逐项积分。令 \(T\) 趋向无穷时，误差和由可求和的 \(|a_n|(x/n)^c\) 控制。
+
+更具体地说，若 \(x/2\le n\le2x\)，则 \(|\log(x/n)|\) 介于 \(|x-n|/(2x)\) 与 \(2|x-n|/x\) 之间。这是对数函数的中值定理。因此，离端点约 \(x/T\) 以内的项，在上述误差和中一般只能按系数本身的大小估计。即使 \(T\) 已经很大，只要 \(x\) 更贴近某个整数，这一项仍可能显著。
+
+对于 \(n<x/2\) 或 \(n>2x\)，则有 \(|\log(x/n)|\ge\log 2\)。这些项合起来至多贡献 \(Cx^c\sum_n|a_n|n^{-c}/(T\log 2)\)。因此，远处的项可直接利用绝对收敛统一控制，端点附近则要看整数的位置和系数的大小。
+
+斜坡公式则从[[mellin-transform|斜坡权重的 Mellin 变换]]直接反演得到。单个斜坡延拓为零后，在端点仍然连续。其核沿竖线按 \(O(|t|^{-2})\) 衰减，因此可以在整条线上交换积分与求和。
 
 ## 例子
 
-**\(a_n=1\)，阶跃核。** 此时 \(F=\zeta\)。把积分线从 \(c=2\) 左移，\(s=1\) 处的极点给出 \(x\)，\(s=0\) 处给出 \(\zeta(0)=-\tfrac12\)，主项是 \(x-\tfrac12\)。而 \(\lfloor x\rfloor-(x-\tfrac12)=\tfrac12-\{x\}\) 是不衰减的锯齿：剩下的积分必须表示这个锯齿，任何移线都不能使它变小。
-
-**\(a_n=1\)，光滑核。** \(\sum_{n\le x}(x/n-1)=\frac1{2\pi i}\int_{(2)}\zeta(s)x^s\,\frac{ds}{s(s-1)}\)。在 \(s=1\) 处，\(\zeta(s)=\tfrac1{s-1}+\gamma+O(s-1)\)，而 \(\tfrac{x^s}{s(s-1)}=\tfrac{x}{s-1}\bigl(1+(s-1)\log x\bigr)\bigl(1-(s-1)\bigr)+O(1)\)，所以二阶极点的留数是 \(x\log x-(1-\gamma)x\)；在 \(s=0\) 处留数是 \(\zeta(0)\cdot\tfrac1{0-1}=\tfrac12\)。再把线移到 \(\operatorname{Re}s=c'\in(-\tfrac12,0)\)，由函数方程 \(\zeta(c'+it)\ll|t|^{1/2-c'}\)，剩下的积分是 \(O(x^{c'})\)：
+取 \(F=-\zeta'/\zeta\)，它的系数是 \(\Lambda(n)\)。在 \(x=4\) 时，阶跃公式中的积分极限是
 \[
-\sum_{n\le x}\Bigl(\frac xn-1\Bigr)=x\log x-(1-\gamma)x+\tfrac12+O(x^{c'}).
+\Lambda(2)+\Lambda(3)+\tfrac12\Lambda(4)
+=\tfrac32\log 2+\log 3\approx 2.1383 .
 \]
-在 \(x=10\) 核对：左边是 \(10H_{10}-10=19.28968\)，右边主项是 \(23.02585-4.22784+0.5=19.29801\)，差 \(-0.00833\)，正是 Euler–Maclaurin 的下一项 \(-1/(12x)\)。
+右连续的[[chebyshev-functions|Chebyshev 函数]]在这里取 \(\psi(4)=2\log 2+\log 3\approx2.4849\)。若 \(3<x<4\)，两种计数都只有 \(2\) 与 \(3\) 的贡献，等于 \(\log 6\)。在同一个整数 \(x=4\) 使用斜坡公式，得到 \(\log 2+\tfrac13\log 3\approx1.0594\)。这一次 \(4\) 处的权重为零，较早的素数幂则按各自的斜坡权重计入。
 
-**\(a_n=\Lambda(n)\)。** 同样的计算给出 \(G\) 的显式公式，见 [[contour-shift-residues]]；\(G(x)\) 的数值见计算一栏。
+若取 \(x=4\)、\(c=2\) 并仍使用上述 \(F\)，则在截断误差中，端点项单独贡献至多 \(2\log 2/(\pi T)\)。例如 \(T=100\) 时，这一项小于 \(0.0045\)。该估计只针对末项，较早和较晚的素数幂仍由误差和中的其余项控制。
 
 ## 在本问题中的作用
 
-- **选择斜坡权重的理由。** 第一部的 \(G\) 与 \(G_\chi\) 用斜坡 \((x/n-1)_+\) 加权，正是为了让上面的光滑形式成立：核 \(1/(s(s-1))\) 使逆 Mellin 积分绝对收敛，显式公式中零点的和也绝对收敛（[[explicit-formula]]）。“RH 等价于 \(G(x)=O(x^{1/2+\varepsilon})\)”这一启发式就走这条路（[[chebyshev-normalisation-heuristic]]）。
-- **判据只用正方向。** 带窗口的 Landau 判据（[[windowed-landau-criterion]]）不做反演：它算出 \(G\) 的 Mellin 变换，再研究它的极点，论证中从不用显式公式 {{status:paper}}。归档中这一正方向的恒等式是 `Deduction.mellin_ramp`，即对 \(n\ge1\)、\(\operatorname{Re}s>1\)，\(\int_1^\infty\max(y/n-1,0)\,y^{-s-1}dy=n^{-s}/(s(s-1))\) {{status:code-review}}。
-- **截断形式在归档的别处。** 目录 `Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/` 中有阶跃核引理 `GlobalTheory.PerronKernel.truncated_perron_kernel`（上面的第一个不等式，常数不显式），以及本原特征的截断显式公式 `GlobalTheory.ExplicitFormula.truncated_explicit_formula`，后者被同目录的 `ExplicitFormulaAndWindowCount.lean` 使用 {{status:code-review}}。它们是否在最终定理的依赖锥里，本站没有追踪 {{status:unverified}}。
+Perron 公式把 \(\psi\) 或它的平滑形式写成竖线积分。下一节用[[contour-shift-residues|移线与留数]]从这些积分中取出主项和零点项，得到[[explicit-formula|显式公式]]。在黎曼猜想的假设下，零点项中的 \(x^\rho\) 都具有模 \(x^{1/2}\)。
 
-## 常见误区
-
-- **\(n=x\) 的那一项。** 阶跃核在 \(y=1\) 处给出 \(\tfrac12\)，所以 Perron 公式里整数 \(x\) 处的项只计一半；光滑形式没有这个问题，因为斜坡在 \(n=x\) 处为 0。
-- **以为光滑形式只是“误差更小的 Perron 公式”。** 它是关于另一个和（部分和的积分）的精确恒等式；要回到部分和本身，需要再做一次差分，误差在那里重新出现。
-- **忽略绝对收敛的要求。** 交换求和与积分要求 \(F\) 在积分线上绝对收敛；对 \(-\zeta'/\zeta\) 这意味着 \(c>1\)，积分线必须先放在收敛区域里，再借延拓左移。
+斜坡公式给出[证明路线](#/book/part-statement)所用平滑权重的反演形式。[[mellin-transform-chebyshev|平滑和的变换计算]]使用同一个核的正向积分，把算术侧的上界化为关于变换极点的问题，再应用[[windowed-landau-criterion|窗口判据]]。
 
 ## 出处
 
-- Davenport 2000（H. Davenport, *Multiplicative Number Theory*, 3rd ed., Springer）：阶跃核的估计与截断的 Perron 公式。
-- Montgomery–Vaughan 2007（H. L. Montgomery, R. C. Vaughan, *Multiplicative Number Theory I*, Cambridge）：Perron 公式及其光滑变体。
-- 主线论文（paper-adriazola-route）§2.1（\(G\)、\(G_\chi\) 的定义与 Mellin 变换 (2.3)–(2.5)）。
-- 归档：`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/MellinRamp.lean`（`Deduction.mellin_ramp`）；`src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedPerronKernel.lean`（`GlobalTheory.PerronKernel.truncated_perron_kernel`）、`TruncatedExplicitFormula.lean`（`GlobalTheory.ExplicitFormula.truncated_explicit_formula`）、`PerronIntegralShiftPrimitiveLFunctionStatement.lean`、`ExplicitFormulaAndWindowCount.lean`。
+Titchmarsh 1986，*The Theory of the Riemann Zeta-Function*，截断公式。Montgomery–Vaughan 2007，*Multiplicative Number Theory I*，Dirichlet 级数的反演及误差。paper-adriazola-route §2.1，斜坡权重的正向变换。

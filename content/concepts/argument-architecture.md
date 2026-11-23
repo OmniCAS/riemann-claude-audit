@@ -4,7 +4,7 @@
 
 ```text
 (S1)–(S4)  RH 与 Dirichlet GRH
-   ↑ 第一层  末端：函数方程与欧拉因子
+   ↑ 第一层  末端：函数方程与 Euler 因子
 (ZF∗)  每个 Dirichlet 特征在 Re s > 1/2 上无零点
    ↑ 第二层  带窗口的 Landau 判据
 窗口不等式  G_Λ(x) ≤ x^{1/2+Cε}，x 在任意远的窗口 [Y, Y^{3/2}] 中
@@ -15,9 +15,9 @@
    第五层
 ```
 
-**第一层：末端.** 输入是[[deep-statement-every-character|深部陈述]] \((\mathrm{ZF}\ast)\)；输出是五个最终定理。只用 \(\zeta\) 与 Dirichlet L 函数的函数方程、欧拉因子在 \(\operatorname{Re}s>0\) 上不为零与 \(\Gamma\) 因子的性质。第一部，[[endgame-reduction|末端推导]] {{status:certified}}。
+**第一层：末端.** 输入是[[deep-statement-every-character|深部陈述]] \((\mathrm{ZF}\ast)\)；输出是五个最终定理。只用 \(\zeta\) 与 Dirichlet L 函数的函数方程、Euler 因子在 \(\operatorname{Re}s>0\) 上不为零与 \(\Gamma\) 因子的性质。第一部，[[endgame-reduction|末端推导]] {{status:certified}}。
 
-**第二层：带窗口的 Landau 判据.** 输入是[[window-inequality|窗口不等式]]：对本原特征 \(\psi\) 的[[cyclotomic-level|循环层级]]，加权函数 \(G_\Lambda=G+\sum w(\xi)\operatorname{Re}G_\xi\) 在一列任意远的窗口 \([Y,Y^{3/2}]\) 上不超过 \(x^{1/2+C\varepsilon}\)。输出是 \(\psi\) 的各次幂在 \(\operatorname{Re}s>\tfrac12+C\varepsilon\) 上无零点，令 \(\varepsilon\to0\) 得 (ZF)，再由欧拉因子得 \((\mathrm{ZF}\ast)\)。这是零点唯一进入论证的地方。第一部，[[windowed-landau-criterion]] {{status:paper}}。
+**第二层：带窗口的 Landau 判据.** 输入是[[window-inequality|窗口不等式]]：对本原特征 \(\psi\) 的[[cyclotomic-level|循环层级]]，加权函数 \(G_\Lambda=G+\sum w(\xi)\operatorname{Re}G_\xi\) 在一列任意远的窗口 \([Y,Y^{3/2}]\) 上不超过 \(x^{1/2+C\varepsilon}\)。输出是 \(\psi\) 的各次幂在 \(\operatorname{Re}s>\tfrac12+C\varepsilon\) 上无零点，令 \(\varepsilon\to0\) 得 (ZF)，再由 Euler 因子得 \((\mathrm{ZF}\ast)\)。这是零点唯一进入论证的地方。第一部，[[windowed-landau-criterion]] {{status:paper}}。
 
 **第三层：算术引擎.** 输入是两样东西：一族格数据（每个“词” \(u\) 一组厄米格 \(N_u\)、一个公共的格 \(R\) 与周期配对 \(B_u\colon N_u\to R^\vee\)，它们的斜率、高度与局部项满足七个不等式 (A1)–(A7)），以及辅助素数 \((q,d)\) 处扭特征的平方根界。输出是窗口不等式。机制有四个：
 

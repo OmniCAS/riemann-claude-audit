@@ -1,57 +1,47 @@
 ## Statement
 
-**Dedekind zeta functions.** Let \(K\) be a number field, \(n=[K:\mathbb Q]=r_1+2r_2\) (\(r_1\) real embeddings, \(r_2\) pairs of complex ones), \(\mathcal O_K\) its ring of integers and \(d_K\) its discriminant. For \(\operatorname{Re}s>1\),
+Over a number field \(K\), prime ideals take the place of rational primes. Let \(\mathcal O_K\) be the ring of integers and \(N\mathfrak a=|\mathcal O_K/\mathfrak a|\) the norm of a nonzero integral ideal. The **Dedekind zeta function** of \(K\) is given for \(\operatorname{Re}s>1\) by
 \[
-\zeta_K(s)=\sum_{\mathfrak a\neq0}N\mathfrak a^{-s}=\prod_{\mathfrak p}\bigl(1-N\mathfrak p^{-s}\bigr)^{-1},
+\zeta_K(s)=\sum_{\mathfrak a\ne0}(N\mathfrak a)^{-s}
+=\prod_{\mathfrak p}(1-(N\mathfrak p)^{-s})^{-1}.
 \]
-the sum over the non-zero ideals of \(\mathcal O_K\), the product over the non-zero prime ideals. Classically, \(\zeta_K\) continues to a meromorphic function on \(\mathbb C\) with a single simple pole at \(s=1\), and the completed function \(\Lambda_K(s)=|d_K|^{s/2}\Gamma_{\mathbb R}(s)^{r_1}\Gamma_{\mathbb C}(s)^{r_2}\zeta_K(s)\) (\(\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)\), \(\Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s)\)) satisfies \(\Lambda_K(1-s)=\Lambda_K(s)\). The zeros of \(\Lambda_K\) are the non-trivial zeros of \(\zeta_K\); they all lie in the open strip \(0<\operatorname{Re}s<1\). For \(K=\mathbb Q\), \(\zeta_K=\zeta\).
+The product runs over nonzero prime ideals. Several prime ideals can lie above a rational prime, and their norms can be different powers of that prime. The local factors thus record the splitting of primes in \(K\).
 
-**The Extended Riemann Hypothesis (ERH).** For every number field \(K\), the non-trivial zeros of \(\zeta_K\) lie on \(\operatorname{Re}s=\tfrac12\). In the more general form: for every primitive Hecke character \(\xi\) of \(K\), the non-trivial zeros of the Hecke L-function \(L(s,\xi)\) ([[hecke-l-functions]]) lie on \(\operatorname{Re}s=\tfrac12\); for trivial \(\xi\) this is \(\zeta_K\).
-
-**GRH for automorphic L-functions.** For every unitary cuspidal automorphic representation \(\pi\) of \(\mathrm{GL}_n(\mathbb A_K)\), the non-trivial zeros of the standard L-function \(L(s,\pi)\) ([[automorphic-l-functions]]) lie on \(\operatorname{Re}s=\tfrac12\). The three statements are nested: Dirichlet L-functions over \(\mathbb Q\) are the case of \(\mathrm{GL}_1\), Hecke L-functions over \(K\) the case of \(\mathrm{GL}_1(\mathbb A_K)\).
-
-All of these are open problems {{status:unverified}}. The final statements of the development involve only Mathlib's `riemannZeta` and `DirichletCharacter.LFunction`, that is \(\zeta\) and Dirichlet L-functions ([[grh-dirichlet]], [[final-statement-critical-line-all]]), and no number fields or Hecke characters {{status:code-review}}. The announcement says the method extends “easily” to GRH and expects ERH “with more time”; that is an expectation, with no statement and no proof {{status:unverified}}.
-
-## Intuition
-
-Dirichlet L-functions describe how the primes of \(\mathbb Q\) are distributed among residue classes; \(\zeta_K\) and Hecke L-functions describe how the prime ideals of \(K\) are distributed by norm and by “direction”. The zeros of each control the corresponding error terms: ERH gives the Chebotarev density theorem ([[chebotarev-density]]) with a square-root error and effective bounds of the type “least split prime”.
-
-**What GRH for Dirichlet L-functions covers.** If \(K/\mathbb Q\) is abelian, Kronecker–Weber and the conductor–discriminant formula attach to \(K\) a group \(X(K)\) of Dirichlet characters, and
+Let \(d_K\) be the discriminant, \(r_1\) the number of real embeddings and \(r_2\) the number of conjugate pairs of complex embeddings. Multiplying \(\zeta_K\) by
 \[
-\zeta_K(s)=\prod_{\chi\in X(K)}L(s,\chi^*),
+|d_K|^{s/2}\bigl(\pi^{-s/2}\Gamma(s/2)\bigr)^{r_1}
+\bigl(2(2\pi)^{-s}\Gamma(s)\bigr)^{r_2}
 \]
-with \(\chi^*\) the primitive character inducing \(\chi\) ([[primitive-character-conductor]]). So GRH for Dirichlet L-functions implies ERH for every abelian number field. For non-abelian \(K\), \(\zeta_K/\zeta\) is a product of Artin L-functions, and the factors of irreducible higher-dimensional representations are not products of Dirichlet L-functions; GRH for Dirichlet L-functions says nothing about them.
+gives the completed function \(\Lambda_K(s)\). It continues meromorphically to the plane, has simple poles at \(s=0,1\), and satisfies \(\Lambda_K(s)=\Lambda_K(1-s)\). Its zeros are the non-trivial zeros of \(\zeta_K\) and lie in \(0<\operatorname{Re}s<1\).
 
-**Terminology is not uniform.** Some texts call the Dirichlet case ERH, others call the Dedekind case GRH. This site's convention: GRH means Dirichlet L-functions (as in the development's statements), ERH means Dedekind zeta functions and Hecke L-functions of number fields.
+For Dedekind zeta functions, the **extended Riemann hypothesis** (ERH) asserts that those zeros satisfy \(\operatorname{Re}s=\tfrac12\) for every number field \(K\). One can ask the same question for unitary [[hecke-l-functions|Hecke \(L\)-functions]] over \(K\). The trivial character gives \(\zeta_K\). More generally, there is a critical-line conjecture for the non-trivial zeros of the standard \(L\)-functions of unitary cuspidal [[automorphic-l-functions|automorphic representations]] of general linear groups. Terminology varies, so the scope of a statement is determined by the family it specifies.
+
+## Proof
+
+If \(K/\mathbb Q\) is a finite abelian extension, class field theory associates a primitive Dirichlet character \(\chi^*\) to each character of \(\operatorname{Gal}(K/\mathbb Q)\) and gives
+\[
+\zeta_K(s)=\prod_{\chi^*}L(s,\chi^*).
+\]
+At an unramified prime, suppose the Frobenius element has order \(f\). The characters take all \(f\)-th roots of unity on that element, each with multiplicity \([K:\mathbb Q]/f\). The resulting local factor is \((1-p^{-fs})^{-[K:\mathbb Q]/f}\), corresponding to \([K:\mathbb Q]/f\) prime ideals of norm \(p^f\). At a ramified prime only the characters trivial on inertia contribute, and the same computation applies in the quotient by inertia. The equality first holds in the half-plane of absolute convergence and extends by meromorphic continuation. All the factors are holomorphic in the open critical strip, so [[grh-dirichlet|Dirichlet GRH]] would imply ERH for abelian number fields.
 
 ## Examples
 
-**\(K=\mathbb Q(i)\).** Here \(X(K)=\{1,\chi_{-4}\}\), with \(\chi_{-4}\) the non-trivial character modulo 4, and \(\zeta_{\mathbb Q(i)}(s)=\zeta(s)L(s,\chi_{-4})\). Checking the Euler factors one by one:
-- \(p=2\) ramifies, \((2)=(1+i)^2\): the left factor is \((1-2^{-s})^{-1}\), and on the right \(\chi_{-4}(2)=0\); equal;
-- \(p\equiv1\pmod 4\) splits into two prime ideals of norm \(p\): the left factor is \((1-p^{-s})^{-2}\), the right \((1-p^{-s})^{-1}(1-\chi_{-4}(p)p^{-s})^{-1}\) with \(\chi_{-4}(p)=1\);
-- \(p\equiv3\pmod 4\) is inert, one prime ideal of norm \(p^2\): the left factor is \((1-p^{-2s})^{-1}=(1-p^{-s})^{-1}(1+p^{-s})^{-1}\), and \(\chi_{-4}(p)=-1\).
+Take \(K=\mathbb Q(i)\). Then \(\zeta_K(s)=\zeta(s)L(s,\chi_{-4})\), where \(\chi_{-4}\) takes the values \(1\) and \(-1\) on the two invertible classes modulo \(4\). The prime \(5\) splits into two prime ideals of norm \(5\), so its local factor is
+\[
+(1-5^{-s})^{-2}=1+2\cdot5^{-s}+3\cdot25^{-s}+\cdots .
+\]
+The three ideals of norm \(25\) are \((2+i)^2\), \((5)\), and \((2-i)^2\). The prime \(3\) is inert, giving one prime ideal of norm \(9\). The two Dirichlet factors give the same answer, \((1-3^{-s})^{-1}(1+3^{-s})^{-1}=(1-9^{-s})^{-1}\). At the ramified prime \(2\), we have \(\chi_{-4}(2)=0\), so only \(\zeta\) contributes a factor.
 
-On coefficients: the number of ideals of norm \(n\) is \(\sum_{d\mid n}\chi_{-4}(d)\). For \(n=25\) this is \(1+1+1=3\), namely \((2+i)^2,(2-i)^2,(5)\). So ERH for \(\mathbb Q(i)\) is exactly RH together with GRH for \(\chi_{-4}\), inside the development's statements.
-
-**\(K=\mathbb Q(\sqrt[3]2)\).** The group of its Galois closure is \(S_3\), and \(\zeta_K(s)=\zeta(s)L(s,\rho)\) with \(\rho\) the two-dimensional irreducible representation of \(S_3\). Three primes: for \(5\equiv2\pmod 3\), \(x^3-2\equiv(x-3)(x^2+3x+4)\pmod 5\), so \(5\) splits into prime ideals of norms \(5\) and \(25\), the factor of \(L(s,\rho)\) is \((1-5^{-2s})^{-1}\), and Frobenius has eigenvalues \(\pm1\) (a transposition); \(2\) is not a cube modulo \(7\), so \(7\) is inert and the factor is \((1+7^{-s}+7^{-2s})^{-1}\), with the two primitive cube roots of unity as eigenvalues (an element of order three); \(4^3=64\equiv2\pmod{31}\) and \(31\equiv1\pmod3\), so \(31\) splits completely and the factor is \((1-31^{-s})^{-2}\). \(L(s,\rho)\) is the L-function of a cubic Hecke character of \(\mathbb Q(\sqrt{-3})\), but not a product of Dirichlet L-functions, so ERH for \(\mathbb Q(\sqrt[3]2)\) lies outside the development's statements.
+For comparison take \(K=\mathbb Q(\sqrt[3]{2})\). Modulo \(5\) the factorisation is
+\[
+X^3-2\equiv(X-3)(X^2+3X+4)\pmod5.
+\]
+The quadratic discriminant is \(3\) modulo \(5\), a nonsquare. Since \(5\) does not divide the discriminant of the polynomial, the two factors give prime ideals of norms \(5,25\), respectively. The local factor is \((1-5^{-s})^{-1}(1-25^{-s})^{-1}\). After removing \(\zeta\) from the zeta function of this non-Galois cubic field, the remaining factor corresponds to a two-dimensional representation of the Galois closure. Its Euler factor here is \((1-25^{-s})^{-1}\).
 
 ## Role in this problem
 
-This page draws the boundary. The final statements (S1)–(S5) are RH and GRH for all Dirichlet characters ([[deep-statement-every-character]]) {{status:code-review}}; that they hold in the Lean kernel is only reported by third parties {{status:third-party}}. If they hold, the factorization above gives ERH for every abelian number field; this deduction is classical and is not written out in the development {{status:code-review}}. ERH for non-abelian fields and GRH for \(\mathrm{GL}_n\) are outside the statements.
-
-Inside the route, objects over number fields do appear: Hecke characters of imaginary quadratic fields and their L-functions, host fields, and so on (Parts III, IV and VIII). They enter through classical properties, for instance the statement taken from the literature that “Hecke L-functions are entire and non-zero at \(s=1\)” ([[lit-hecke-l-entire-nonzero]]), and not through hypotheses on the location of their zeros; the comparison of such literature statements with their sources is the subject of Part X {{status:unverified}}. The announcement's expectation of an extension is discussed in [[announcement-claim]].
-
-## Common pitfalls
-
-- **“GRH implies ERH.”** Only for abelian number fields. A general number field needs information on the zeros of Artin L-functions, or of automorphic L-functions.
-- **Names.** When reading the literature, check first which L-functions “ERH” or “GRH” refers to; the development's statements contain only Dirichlet characters.
-- **ERH cannot yet be written in Mathlib.** In this site's pinned version, `NumberField.dedekindZeta` is the L-series itself (equal to 0 where the series does not converge) and has no analytic continuation, so there is no Mathlib object whose zeros in the critical strip could be named; RH and GRH for Dirichlet L-functions, by contrast, can be stated directly.
+Abelian factorisation shows how the hypothesis of the preceding section would also govern prime ideals in a class of number fields. For general number fields, higher-dimensional representations can occur, and the corresponding zero estimates are needed to control [[chebotarev-density|prime splitting types]]. In [the proof route](#/book/part-statement), the [[endgame-reduction|final reduction]] concerns Dirichlet functions. The route uses Hecke functions over number fields through classical properties such as [[lit-hecke-l-entire-nonzero|holomorphy and non-vanishing at one point]].
 
 ## Sources
 
-- Neukirch 1999 (*Algebraic Number Theory*): continuation and functional equation of Dedekind zeta and Hecke L-functions; factorization of \(\zeta_K\) for abelian fields.
-- Iwaniec–Kowalski 2004 (*Analytic Number Theory*): GRH for automorphic L-functions and its terminology.
-- Lagarias–Odlyzko 1977 (Effective versions of the Chebotarev density theorem): effective Chebotarev under ERH.
-- Announcement (alpoge-remark) p. 1: the claim that the method extends to GRH and the expectation of ERH.
-- Mathlib (this site's pinned version): `Mathlib/NumberTheory/NumberField/DedekindZeta.lean` (`NumberField.dedekindZeta`).
-- Archive: `src/Statements.lean`, `src/Main.lean` (the five final statements).
+Neukirch 1999 (*Algebraic Number Theory*). Iwaniec–Kowalski 2004 (*Analytic Number Theory*). For effective estimates for prime splitting, see Lagarias–Odlyzko 1977.

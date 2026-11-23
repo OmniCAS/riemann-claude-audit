@@ -1,57 +1,46 @@
 ## Content
 
-**The method.** Let \(f\) be meromorphic on a neighbourhood of the strip \(a\le\operatorname{Re}s\le c\), integrable on both vertical lines, and suppose there are heights \(T_k\to\infty\) such that the horizontal segments \([a\pm iT_k,\ c\pm iT_k]\) contain no poles and \(\int|f|\to0\) along them. The residue theorem on the rectangle \([a,c]\times[-T_k,T_k]\), with \(k\to\infty\), gives
+A [[perron-formula|vertical inversion integral]] starts on a line in the half-plane of absolute convergence. When the integrand continues meromorphically to the left, the residue theorem can move the line there. More precisely, let \(a<c\) and suppose \(f\) is meromorphic on an open neighbourhood of the closed strip \(a\le\operatorname{Re}s\le c\), with no poles on the two vertical boundaries. Choose \(T>0\) so that the horizontal edges at heights \(\pm T\) also avoid poles. Integrating up the right edge and down the left edge gives
 \[
-\frac1{2\pi i}\int_{(c)}f(s)\,ds=\sum_{a<\operatorname{Re}\rho<c}\operatorname*{Res}_{s=\rho}f+\frac1{2\pi i}\int_{(a)}f(s)\,ds ,
+\frac{1}{2\pi i}\int_{c-iT}^{c+iT} f(s)\,ds
+=\frac{1}{2\pi i}\int_{a-iT}^{a+iT} f(s)\,ds
++\sum_{\substack{a<\operatorname{Re}\rho<c\\|\operatorname{Im}\rho|<T}}
+  \operatorname{Res}_{s=\rho}f(s)
++\frac{1}{2\pi i}\sum_{\pm}(\pm 1)
+ \int_{a\pm iT}^{c\pm iT} f(s)\,ds .
 \]
-where, if there are infinitely many poles, the sum is truncated at \(|\operatorname{Im}\rho|<T_k\) before taking the limit. The left side is the quantity under study (usually from [[perron-formula|Perron's formula]]), the sum of residues is the main term, and the remaining vertical integral is the error, or is moved further left.
+The sum is over distinct interior poles, with one residue for each pole.
 
-**Computing residues.** At a pole of order \(m\), \(\operatorname*{Res}_\rho f=\frac1{(m-1)!}\lim_{s\to\rho}\frac{d^{m-1}}{ds^{m-1}}\bigl((s-\rho)^mf(s)\bigr)\); in practice one multiplies the Laurent expansions of the factors and reads off the coefficient of \((s-\rho)^{-1}\). When the integrand is \(F(s)x^s\cdot(\text{kernel})\), \(x^s=x^\rho e^{(s-\rho)\log x}=x^\rho\bigl(1+(s-\rho)\log x+\dots\bigr)\): a simple pole gives \(x^\rho\) times a constant, a double pole an extra \(\log x\).
-
-## Intuition
-
-Each singularity \(\rho\) contributes a term of size about \(x^{\operatorname{Re}\rho}\); moving the line of integration to \(\operatorname{Re}s=a\) trades the integral for “the sum over the singularities crossed plus an integral of size \(O(x^a)\)”. So where the function has its singularities determines how the partial sums of its coefficients grow: the rightmost singularity gives the main term, the zeros give oscillating secondary terms. The order of a pole shows up as a logarithmic factor, and the sign of the residue decides the sign of the term.
+If the integrals on both vertical lines converge and there is a sequence of heights tending to infinity on which the horizontal integrals tend to zero, take the limit along that sequence. The residue sum then has the same order of summation as the expanding rectangles. Absolute convergence of the sum, when available, permits arbitrary rearrangement. The finite-height identity is also useful, with the horizontal and left-edge integrals retained in the error.
 
 ## Examples
 
-**\(S_\zeta(x)=\sum_{n\le x}\Lambda(n)(x/n-1)\).** By the smoothed form of Perron's formula, for \(c>1\),
+For the ramp sum \(S_\zeta(x)=\sum_{n\le x}\Lambda(n)(x/n-1)\), the inversion integrand is
 \[
-S_\zeta(x)=\frac1{2\pi i}\int_{(c)}\Bigl(-\frac{\zeta'}{\zeta}(s)\Bigr)\frac{x^s}{s(s-1)}\,ds .
+f(s)=-\frac{\zeta'(s)}{\zeta(s)}\frac{x^s}{s(s-1)}.
 \]
-The integrand has a double pole at \(s=1\) (the pole of \(-\zeta'/\zeta\) on top of \(1/(s-1)\)), a simple pole at \(s=0\), and a pole at each zero of \(\zeta\).
+At \(s=1\), put \(w=s-1\). The negative logarithmic derivative has expansion \(w^{-1}-\gamma+O(w)\), and \(x^s/[s(s-1)]=x[w^{-1}+\log x-1+O(w)]\). The residue at the resulting double pole is \(x(\log x-1-\gamma)\). At \(x=4\) this is approximately \(-0.7637\), whereas the ramp sum is approximately \(1.0594\). The difference is about \(1.8230\), including the residue \(\zeta'(0)/\zeta(0)=\log(2\pi)\) at \(s=0\).
 
-- **\(s=1\).** \(-\tfrac{\zeta'}{\zeta}(s)=\tfrac1{s-1}-\gamma+O(s-1)\), \(\tfrac1{s(s-1)}=\tfrac1{s-1}-1+O(s-1)\), \(x^s=x\bigl(1+(s-1)\log x+O((s-1)^2)\bigr)\). Multiplying,
-\[
-\frac{x}{(s-1)^2}\bigl(1-\gamma(s-1)\bigr)\bigl(1-(s-1)\bigr)\bigl(1+(s-1)\log x\bigr)+O(1),
-\]
-and the coefficient of \((s-1)^{-1}\) is \(x(\log x-1-\gamma)\). So the residue is \(x\log x-(1+\gamma)x\), exactly what \(G\) subtracts from \(S_\zeta\): \(G(x)=S_\zeta(x)-x\log x+(1+\gamma)x\) ([[smoothed-chebyshev-functions]]; the same expansion appears in the form of Mellin transforms on [[euler-mascheroni-constant]]).
-- **\(s=0\).** The residue is \(-\tfrac{\zeta'}{\zeta}(0)\cdot\tfrac1{0-1}=\tfrac{\zeta'(0)}{\zeta(0)}=\log2\pi\), since \(\zeta(0)=-\tfrac12\) and \(\zeta'(0)=-\tfrac12\log2\pi\).
-- **At a zero \(\rho\) of order \(m\).** The residue of \(-\zeta'/\zeta\) at \(\rho\) is \(-m\) ([[identity-theorem-isolated-zeros]]), so the term is \(-m\,x^\rho/(\rho(\rho-1))=m\,x^\rho/(\rho(1-\rho))\); a trivial zero \(-2k\) gives \(-x^{-2k}/(2k(2k+1))\).
+At a zero \(\rho\ne0,1\) of \(\zeta\) of order \(m\), the residue of \(f\) is \(mx^\rho/[\rho(1-\rho)]\). In particular, at \(x=4\) the first trivial zero \(s=-2\) contributes \(-4^{-2}/6=-1/96\), with sign opposite to that of the constant term at \(s=0\).
 
-Moving the line all the way left (choosing the heights \(T_k\) between zeros and controlling \(\zeta'/\zeta\) on the left by the functional equation) gives the [[explicit-formula]] for \(G\):
+For the full [[explicit-formula|explicit formula]], first fix the left edge at a negative odd integer. Zero counts in unit intervals allow heights whose distance from every zero ordinate is at least \(c_0/\log T\) for some \(c_0>0\). Remove small intervals around the zero ordinates meeting a given unit interval. For sufficiently small \(c_0\), their total length is less than the length of that interval. The standard bound for the logarithmic derivative on these horizontal edges is \(O(\log^2 T)\), and the denominator is of order \(T^2\). The final section uses a [[borel-caratheodory|real-part estimate]] to derive a bound of this kind near the line \(\operatorname{Re}s=1\). The sum of the residues over non-trivial zeros, counted with multiplicity, converges absolutely by \(\sum_\rho|\rho|^{-2}<\infty\).
+
+Choosing \(a=-2N-1\) keeps the left edge at least one unit from every trivial zero. The logarithmic derivative of the functional equation gives a bound of \(O(\log(2+N+|t|))\) on this line, and the denominator has modulus at least \((2N+1)^2+t^2\). After integration the factor \(x^{-2N-1}\) ensures that the contribution tends to zero as \(N\) tends to infinity.
+
+Putting the terms together gives, for every \(x>1\),
 \[
-G(x)=\log2\pi+\sum_\rho\frac{x^\rho}{\rho(1-\rho)}-\sum_{k\ge1}\frac{x^{-2k}}{2k(2k+1)} ,
+S_\zeta(x)=x(\log x-1-\gamma)+\log(2\pi)
++\sum_\rho \frac{x^\rho}{\rho(1-\rho)}
+-\sum_{j\ge1}\frac{x^{-2j}}{2j(2j+1)}.
 \]
-with zeros counted with multiplicity. Since \(\sum_\rho|\rho|^{-2}<\infty\), the series converges absolutely; this is what the ramp weight buys. Numerically \(G(10^4)\approx1.749\), which differs from \(\log2\pi\approx1.838\) only by the oscillating terms of the zeros; more values are in the Computations section.
+Here \(\rho\) runs over the non-trivial zeros with multiplicity, and the last series comes from the trivial zeros at negative even integers. Since \(x>1\), the last series decays at least geometrically. At \(x=4\), subtracting the main term and \(\log(2\pi)\) from the directly calculated ramp sum gives about \(-0.01484\) for the two zero sums combined. For example, the second trivial zero contributes a further \(-4^{-4}/20=-1/5120\), and the subsequent trivial-zero terms are smaller still.
 
 ## Role in this problem
 
-- **The normalisation of \(G\).** The terms subtracted in Part I's definitions of \(G\) and \(G_\chi\) are the residue at \(s=1\) computed above; after the subtraction the Mellin transform is analytic at \(s=1\) and its only poles in \(\operatorname{Re}s>0\) are at zeros ([[mellin-transform-chebyshev]]). The archive's `Formalism.Gz` is exactly \(S_\zeta(x)-x\log x+(1+\gamma)x\) {{status:code-review}}.
-- **The criterion does not move the line.** The [[windowed-landau-criterion]] neither moves the line of integration past zeros nor uses the explicit formula {{status:paper}}. It expands the Mellin transform at a real point, subtracts the principal part \(R/(s-\rho)\) of the pole nearest to that point, and controls the rest with [[cauchy-estimates]]: a local version of the residue calculus. If the nearest pole is real, what matters is the sign of its residue ([[positive-residue-real-zeros]]). The field `pole` of the archive's pole data `Deduction.PoleData` asks exactly that near every pole \(\rho\), \(\Phi(s)=c/(s-\rho)+h(s)\) with \(c\neq0\) and \(h\) analytic, and that \(c\) be a positive real number when \(\rho\) is real {{status:code-review}}.
-- **The explicit formula only as heuristic.** The equivalence of RH with \(G(x)=O(x^{1/2+\varepsilon})\) comes from the explicit formula above ([[chebyshev-normalisation-heuristic]]); the argument itself needs only the direction “an upper bound gives a zero-free region”.
+The shift explains why the [[smoothed-chebyshev-functions|smoothed error]] \(G(x)\) subtracts \(x(\log x-1-\gamma)\) from \(S_\zeta(x)\). Under the [[riemann-hypothesis|Riemann Hypothesis]], the absolutely convergent sum of the remaining non-trivial zero terms is \(O(x^{1/2})\).
 
-## Common pitfalls
-
-- **The horizontal segments must avoid zeros.** There are zeros at all heights; the \(T_k\) must be chosen far enough from zeros, or the horizontal integrals cannot be estimated.
-- **The order of the sum over zeros.** In the explicit formula for \(\psi(x)\), \(\sum_\rho x^\rho/\rho\) converges only conditionally and must be truncated symmetrically at \(|\operatorname{Im}\rho|<T\); only for \(G\) can it be summed in any order.
-- **The residue of a product is not the product of residues.** At a double pole the Laurent expansions must be multiplied to the next term; dropping \(-\gamma\) or \(-1\) gives a wrong constant in place of \(1+\gamma\).
-- **Crossing \(\operatorname{Re}s=0\) needs growth bounds.** On \(\operatorname{Re}s<0\), \(\zeta\) grows like \(|t|^{1/2-\sigma}\), and only the functional equation gives this bound.
+The [[mellin-transform-chebyshev|normalisation of the transforms]] in [the proof route](#/book/part-statement) uses the same principal-part calculation to cancel the pole at \(s=1\). The [[windowed-landau-criterion|windowed criterion]] uses the local principal parts of the remaining poles to compute high-order coefficients. The next section explains why those poles are simple.
 
 ## Sources
 
-- Davenport 2000 (*Multiplicative Number Theory*, 3rd ed.): the explicit formula for \(\psi(x)\) and the estimates for moving the line.
-- Ahlfors 1979 (L. V. Ahlfors, *Complex Analysis*, 3rd ed., McGraw-Hill): the residue theorem.
-- Titchmarsh 1986 (*The Theory of the Riemann Zeta-Function*, 2nd ed.): \(\zeta'(0)/\zeta(0)=\log2\pi\).
-- Zeta-case guide (paper-rubinstein-zeta) §I.1 (values of \(G(x)\)).
-- Main-line paper (paper-adriazola-route) §2.1 (definition and Mellin transform of \(G\)), proof of Theorem 2.4 in §2.3 (subtracting the principal part of the nearest pole), §2.6 (explicit formula and numerics).
-- Archive: `src/Formalism/StatementOC.lean` (`Formalism.Gz`); `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean` (`Deduction.PoleData`).
+Ahlfors 1979, *Complex Analysis*, for the residue theorem. Davenport 2000, *Multiplicative Number Theory*, for the explicit formula and the logarithmic derivative bounds needed for the shift, Chapter 17. Titchmarsh 1986, *The Theory of the Riemann Zeta-Function*, for zero counts and the values at the origin. paper-adriazola-route §2.1 and §2.6 for the main term and explicit formula of the smoothed sum.

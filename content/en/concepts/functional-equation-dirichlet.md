@@ -1,68 +1,80 @@
 ## Statement
 
-Let \(\chi\) be a **primitive** Dirichlet character modulo \(N\) with parity index \(\mathfrak a\), [[gauss-sum|Gauss sum]] \(\tau(\chi)\) and root number \(\varepsilon(\chi)=\tau(\chi)/(i^{\mathfrak a}\sqrt N)\). With the classically normalised [[completed-dirichlet-l-function|completed L-function]] \(\Lambda(s,\chi)=(N/\pi)^{(s+\mathfrak a)/2}\Gamma(\tfrac{s+\mathfrak a}2)L(s,\chi)\), for all \(s\):
-
+Let \(\chi\) be a [[primitive-character-conductor|primitive character]] modulo \(N\) with parity index \(\mathfrak a\) ([[character-parity]]), let \(\tau(\chi)\) be its [[gauss-sum|Gauss sum]], and let \(\varepsilon(\chi)=\tau(\chi)/(i^{\mathfrak a}\sqrt N)\) be its root number. With the symmetric normalisation of the [[completed-dirichlet-l-function|completed L-function]]
 \[
-\Lambda(s,\chi)=\varepsilon(\chi)\,\Lambda(1-s,\bar\chi),\qquad |\varepsilon(\chi)|=1 .
+\xi(s,\chi)=\Bigl(\frac N\pi\Bigr)^{(s+\mathfrak a)/2}\Gamma\Bigl(\frac{s+\mathfrak a}2\Bigr)L(s,\chi),
+\]
+one has, as an identity of meromorphic functions on \(\mathbb C\),
+\[
+\xi(s,\chi)=\varepsilon(\chi)\,\xi(1-s,\bar\chi),\qquad|\varepsilon(\chi)|=1 .
+\]
+For \(N>1\) both sides are entire, and the equation holds at every \(s\). For \(N=1\) it is the functional equation \(\Lambda(s)=\Lambda(1-s)\) of \(\zeta\) ([[functional-equation-zeta]]); both sides have poles at \(s=0,1\) and are equal at every other point.
+
+From \(\tau(\chi)\tau(\bar\chi)=\chi(-1)N\) ([[gauss-sum]]) one gets \(\varepsilon(\chi)\varepsilon(\bar\chi)=1\); moreover \(\varepsilon(\bar\chi)=\overline{\varepsilon(\chi)}\), so the equation is symmetric in \(\chi\) and \(\bar\chi\). In the normalisation \(\Lambda(s,\chi)=\gamma_\chi(s)L(s,\chi)\) without the conductor it reads \(\Lambda(1-s,\chi)=\varepsilon(\chi)N^{s-1/2}\Lambda(s,\bar\chi)\). Simplifying the ratio of gamma factors with the duplication and reflection formulas (as for \(\zeta\)) gives the asymmetric form
+\[
+L(1-s,\chi)=\varepsilon(\chi)\,N^{s-1/2}\,2(2\pi)^{-s}\,\Gamma(s)\cos\Bigl(\frac{\pi(s-\mathfrak a)}2\Bigr)L(s,\bar\chi).
 \]
 
-Since \(\varepsilon(\chi)\varepsilon(\bar\chi)=\tau(\chi)\tau(\bar\chi)/\bigl((-1)^{\mathfrak a}N\bigr)=1\), an equivalent form is \(\Lambda(1-s,\bar\chi)=\varepsilon(\bar\chi)\Lambda(s,\chi)\). In Mathlib's normalisation \(\Lambda_{\mathrm M}=\gamma_\chi L\), the same identity reads
+The reflection of zeros is an immediate consequence. Let \(0<\operatorname{Re}\rho<1\) and \(L(\rho,\chi)=0\). The gamma factor is finite and non-zero on the right half-plane, so \(\xi(\rho,\chi)=0\), hence \(\xi(1-\rho,\bar\chi)=0\), that is, \(L(1-\rho,\bar\chi)=0\); and by \(L(\bar s,\bar\chi)=\overline{L(s,\chi)}\), \(L(1-\bar\rho,\chi)=0\). So \(s\mapsto1-s\) exchanges the zeros of \(\chi\) and of \(\bar\chi\), while the composite \(s\mapsto1-\bar s\) (the mirror in the critical line) preserves the zero set of one and the same \(L\)-function, with multiplicities.
 
+## Proof
+
+Suppose first that \(\chi\) is even and \(N>1\). For \(t>0\) put \(\theta_\chi(t)=\sum_{n\in\mathbb Z}\chi(n)e^{-\pi n^2t/N}\).
+
+The first step is the transformation formula of the theta series. By [[gauss-sum]], primitivity gives \(\chi(n)\tau(\bar\chi)=\sum_{a\bmod N}\bar\chi(a)e(an/N)\). For each \(a\), apply the Poisson summation formula \(\sum_nf(n)=\sum_m\hat f(m)\) (with \(\hat f(y)=\int_{\mathbb R}f(x)e^{-2\pi ixy}\,dx\)) to \(f(x)=e(ax/N)e^{-\pi x^2t/N}\):
 \[
-\Lambda_{\mathrm M}(1-s,\chi)=N^{\,s-1/2}\,\varepsilon(\chi)\,\Lambda_{\mathrm M}(s,\chi^{-1})
-\qquad(\texttt{IsPrimitive.completedLFunction\_one\_sub}),
+\sum_{n\in\mathbb Z}e\Bigl(\frac{an}N\Bigr)e^{-\pi n^2t/N}=\Bigl(\frac Nt\Bigr)^{1/2}\sum_{m\in\mathbb Z}e^{-\pi(a-mN)^2/(Nt)} .
 \]
-
-where `rootNumber χ` is \(\varepsilon(\chi)\) and \(\chi^{-1}=\bar\chi\). For real primitive characters \(\varepsilon(\chi)=1\) (Gauss's theorem on the sign of quadratic Gauss sums). For modulus 1 this is the functional equation of \(\zeta\) ([[functional-equation-zeta]]).
-
-**Sketch of proof (even character, \(N>1\)).** Put \(\theta_\chi(t)=\sum_{n\in\mathbb Z}\chi(n)e^{-\pi n^2t/N}\).
-
-1. Primitivity gives \(\chi(n)\tau(\bar\chi)=\sum_{a\bmod N}\bar\chi(a)e(an/N)\) (property 2 of Gauss sums), which writes \(\chi\) as a combination of additive characters; Poisson summation applied to each term, together with \(\tau(\chi)\tau(\bar\chi)=N\), gives
+Multiplying by \(\bar\chi(a)\) and summing over \(a\), with \(k=a-mN\) running through all integers, gives \(\theta_\chi(t)=\tau(\bar\chi)^{-1}(N/t)^{1/2}\theta_{\bar\chi}(1/t)\). For an even character \(\tau(\chi)\tau(\bar\chi)=N\), so
 \[
 \theta_\chi(1/t)=\frac{\tau(\chi)}{\sqrt N}\,t^{1/2}\,\theta_{\bar\chi}(t).
 \]
-2. Integrating term by term, \(\int_0^\infty e^{-\pi n^2t/N}t^{s/2}\tfrac{dt}t=(N/\pi n^2)^{s/2}\Gamma(s/2)\), gives \(\Lambda(s,\chi)=\tfrac12\int_0^\infty\theta_\chi(t)t^{s/2}\tfrac{dt}t\) (\(\chi(0)=0\), so there is no constant term).
-3. Split the integral at \(t=1\) and treat the part over \((0,1)\) with \(t\mapsto1/t\) and step 1:
+
+The second step is the Mellin transform. For \(\operatorname{Re}s>1\), integrating term by term with \(\int_0^\infty e^{-\pi n^2t/N}t^{s/2}\tfrac{dt}t=(N/\pi n^2)^{s/2}\Gamma(s/2)\), and using \(\chi(-n)=\chi(n)\) and \(\chi(0)=0\), gives \(\xi(s,\chi)=\tfrac12\int_0^\infty\theta_\chi(t)t^{s/2}\tfrac{dt}t\). Split the integral at \(t=1\), substitute \(t\mapsto1/t\) on \((0,1)\) and use the first step:
 \[
-\Lambda(s,\chi)=\frac12\int_1^\infty\Bigl(\theta_\chi(t)\,t^{s/2}+\frac{\tau(\chi)}{\sqrt N}\,\theta_{\bar\chi}(t)\,t^{(1-s)/2}\Bigr)\frac{dt}t .
+\xi(s,\chi)=\frac12\int_1^\infty\Bigl(\theta_\chi(t)\,t^{s/2}+\varepsilon(\chi)\,\theta_{\bar\chi}(t)\,t^{(1-s)/2}\Bigr)\frac{dt}t .
 \]
-The right side converges for all \(s\) and is entire; replacing \(\chi\) by \(\bar\chi\) and \(s\) by \(1-s\) and multiplying by \(\tau(\chi)/\sqrt N\) gives back the same expression. For odd characters one uses \(\sum_n\chi(n)\,n\,e^{-\pi n^2t/N}\), and the extra factor \(-i\) produces \(i^{\mathfrak a}\).
+\(\theta_\chi(t)\) has no constant term and decays like \(e^{-\pi t/N}\) as \(t\to\infty\), so the right-hand side converges for every \(s\); it continues \(\xi(s,\chi)\) to the whole plane as an entire function. Replacing \(\chi\) by \(\bar\chi\) and \(s\) by \(1-s\), then multiplying by \(\varepsilon(\chi)\) and using \(\varepsilon(\chi)\varepsilon(\bar\chi)=1\), leaves the right-hand side unchanged; this is the functional equation.
+
+For an odd character \(\theta_\chi\) vanishes identically, and one uses \(\theta^1_\chi(t)=\sum_nn\chi(n)e^{-\pi n^2t/N}\) instead, whose Mellin transform produces \(\Gamma((s+1)/2)\). The Fourier transform of \(xe^{-\pi x^2t/N}\) is \(-i\,(N/t)^{3/2}\,y\,e^{-\pi y^2N/t}\); the extra phase \(-i=i^{-1}\), together with \(\tau(\chi)\tau(\bar\chi)=-N\), gives \(\theta^1_\chi(1/t)=-i\,\tau(\chi)N^{-1/2}t^{3/2}\theta^1_{\bar\chi}(t)\). The rest is the same, with the constant \(-i\,\tau(\chi)/\sqrt N=\tau(\chi)/(i\sqrt N)\), that is, \(\varepsilon(\chi)=i^{-\mathfrak a}\tau(\chi)/\sqrt N\).
 
 ## Intuition
 
-The functional equation is Poisson summation: the transformation of a theta function under \(t\leftrightarrow1/t\) becomes \(s\leftrightarrow1-s\) after the Mellin transform. The Fourier transform of \(\chi\) is \(\bar\chi\) times a Gauss sum, so the symmetry exchanges \(\chi\) and \(\bar\chi\) and brings out the root number.
+The functional equation is the Mellin image of Poisson summation: the transformation of the theta series under \(t\leftrightarrow1/t\) becomes \(s\leftrightarrow1-s\). The Gaussian is its own Fourier transform, and the Fourier transform of a primitive character on \(\mathbb Z/N\mathbb Z\) is \(\tau(\chi)\bar\chi\); so the transformation replaces \(\chi\) by \(\bar\chi\) and brings out the root number.
 
-Symmetry of the zeros: if \(L(\rho,\chi)=0\) with \(0<\operatorname{Re}\rho<1\), then \(L(1-\rho,\bar\chi)=0\); with \(L(\bar s,\bar\chi)=\overline{L(s,\chi)}\) this gives \(L(1-\bar\rho,\chi)=0\). So the zeros in the strip of **one and the same** L-function are symmetric about the line \(\operatorname{Re}s=\tfrac12\) (\(\rho\mapsto1-\bar\rho\) is the reflection in this line). This is why “no zeros in \(\operatorname{Re}s>\tfrac12\) for every character” is already equivalent to GRH ([[grh-dirichlet]]).
-
-**Counting zeros.** Apply the argument principle to \(\Lambda(s,\chi)\) along the boundary of a rectangle: the functional equation makes the contributions of the left and right sides equal, and Stirling's formula gives that of the Gamma factor. The result: the number of zeros of \(L(s,\chi)\) with \(0<\operatorname{Re}s<1\), \(|\operatorname{Im}s|<T\) is \(\tfrac T\pi\log\tfrac{NT}{2\pi e}+O(\log NT)\) (for \(N=1\) this corresponds to [[zero-counting-riemann-von-mangoldt]]). The conductor \(N\) enters the main term: it measures the “complexity” of the L-function.
+The conductor is the scale of this symmetry. In the variable \(u=t/N\) the theta series is \(\sum_n\chi(n)e^{-\pi n^2u}\), and its Mellin transform in \(u\) gives \(\Lambda(s,\chi)\), without the conductor; but the transformation formula relates \(u\) and \(1/(N^2u)\), with centre of symmetry \(u=1/N\). Passing to the variable \(t=Nu\), whose centre is \(1\), the Mellin transform acquires the factor \(N^{s/2}\); this is the power of the conductor in \(\xi\). The conductor also governs how many zeros there are: applying the argument principle to \(\xi(s,\chi)\) on the boundary of a rectangle, the functional equation makes the left and right sides contribute equally, and Stirling's formula gives the contribution of the gamma factor. The result is that the number of zeros of \(L(s,\chi)\) with \(0<\operatorname{Re}s<1\) and \(|\operatorname{Im}s|\le T\) is \(\tfrac T\pi\log\tfrac{NT}{2\pi e}+O(\log NT)\) (\(T\ge2\)). Near height \(T\) the zeros have density about \(\tfrac1{2\pi}\log\tfrac{NT}{2\pi}\); for \(N=1\) this is [[zero-counting-riemann-von-mangoldt]].
 
 ## Examples
 
-**\(\chi_1\) modulo 5** (odd, \(\chi_1(2)=i\)). By [[gauss-sum]], \(\varepsilon(\chi_1)=\tau(\chi_1)/(i\sqrt5)\approx0.850651+0.525731i\). At \(s=\tfrac12\) the functional equation says \(\Lambda(\tfrac12,\chi_1)=\varepsilon\,\Lambda(\tfrac12,\bar\chi_1)=\varepsilon\,\overline{\Lambda(\tfrac12,\chi_1)}\), so the argument of \(\Lambda(\tfrac12,\chi_1)\) must be half the argument of \(\varepsilon\) (modulo \(\pi\)), about \(15.86^\circ\). Numerically \(L(\tfrac12,\chi_1)\approx0.763748+0.216965i\), \(\Lambda(\tfrac12,\chi_1)=(5/\pi)^{3/4}\Gamma(\tfrac34)L(\tfrac12,\chi_1)\approx1.326169+0.376737i\), and \(\Lambda/\bar\Lambda\approx0.850651+0.525731i=\varepsilon\).
+The odd character \(\chi_1\) modulo \(5\) (\(\chi_1(2)=i\); the table of characters is in [[dirichlet-character]]). By [[gauss-sum]], \(\varepsilon(\chi_1)\approx0.850651+0.525731\,i\), with argument about \(31.72^\circ\). At \(s=\tfrac12\), the functional equation and \(\xi(\tfrac12,\bar\chi)=\overline{\xi(\tfrac12,\chi)}\) give \(\xi(\tfrac12,\chi_1)=\varepsilon(\chi_1)\,\overline{\xi(\tfrac12,\chi_1)}\). So if the central value is non-zero, its argument must be \(\tfrac12\arg\varepsilon(\chi_1)\) (modulo \(\pi\)). Numerically \(L(\tfrac12,\chi_1)\approx0.763748+0.216965\,i\) and
+\[
+\xi(\tfrac12,\chi_1)=\Bigl(\frac5\pi\Bigr)^{3/4}\Gamma(\tfrac34)L(\tfrac12,\chi_1)\approx1.326169+0.376737\,i ,
+\]
+with argument about \(15.86^\circ\), and \(\xi/\bar\xi\approx0.850651+0.525731\,i=\varepsilon(\chi_1)\). The root number can also be written with a [[jacobi-sum]]: \(\tau(\chi_1)^2=\sqrt5\,J(\chi_1,\chi_1)\) with \(J(\chi_1,\chi_1)=-1-2i\), so \(\varepsilon(\chi_1)^2=-\tau(\chi_1)^2/5=(1+2i)/\sqrt5\).
 
-**\(\chi_{-3}\)** (real, \(\varepsilon=1\)): \(\Lambda(0)=\Lambda(1)=1/\sqrt3\); see the example in [[completed-dirichlet-l-function]].
+The character \(\chi_{-4}\) modulo \(4\) (odd, \(\varepsilon=1\)) and the asymmetric form. Take \(s=3\), \(\mathfrak a=1\):
+\[
+L(-2,\chi_{-4})=4^{5/2}\cdot2(2\pi)^{-3}\cdot\Gamma(3)\cos\pi\cdot L(3,\chi_{-4})=32\cdot\frac1{4\pi^3}\cdot2\cdot(-1)\cdot\frac{\pi^3}{32}=-\frac12 ,
+\]
+where \(L(3,\chi_{-4})=1-3^{-3}+5^{-3}-\cdots=\pi^3/32\); this agrees with \(L(-2,\chi_{-4})=-B_{3,\chi_{-4}}/3\), \(B_{3,\chi_{-4}}=\tfrac32\). Taking \(s=2\), \(\cos\tfrac\pi2=0\) gives the trivial zero \(L(-1,\chi_{-4})=0\).
 
-**Root numbers and Jacobi sums.** \(\varepsilon(\chi_1)^2=-\tau(\chi_1)^2/5=(1+2i)/\sqrt5\), where \(\tau(\chi_1)^2=\sqrt5\,J(\chi_1,\chi_1)\) and \(J(\chi_1,\chi_1)=-1-2i\) ([[jacobi-sum]]).
-
-A numerical check for all 167 non-trivial primitive characters of modulus at most 30, at 501 random points, is in the [Computations section](#/computations?at=functional-equations); the largest relative error is \(3\times10^{-30}\).
+A numerical check for all \(167\) non-trivial primitive characters of modulus at most \(30\), at \(501\) random points, is in the [computations](#/computations?at=functional-equations); the largest relative error is \(3\times10^{-30}\).
 
 ## Role in this problem
 
-- **The endgame: the critical line for primitive characters (S4).** Let \(\psi\) be primitive, \(0<\operatorname{Re}s<\tfrac12\), \(L(s,\psi)=0\). This site's certified `RHAudit.prim_reflect` first gets \(\Lambda_{\mathrm M}(s,\psi)=0\) (the Gamma factor is non-zero), then learns from `conductor_inv` that \(\psi^{-1}\) is primitive and applies the functional equation to it at \(s\): \(\Lambda_{\mathrm M}(1-s,\psi^{-1})=N^{s-1/2}\varepsilon(\psi^{-1})\Lambda_{\mathrm M}(s,\psi)=0\), so \(L(1-s,\psi^{-1})=0\) with \(\operatorname{Re}(1-s)>\tfrac12\), contradicting half-plane non-vanishing ([[critical-line-primitive]], [[final-statement-critical-line-primitive]]) {{status:certified}}. The proof uses only that the right side is a multiple of \(\Lambda_{\mathrm M}(s,\psi)\): zero gives zero, and neither the value of the root number nor its being non-zero nor \(|\varepsilon|=1\) is used.
-- **(S1) uses the asymmetric functional equation of \(\zeta\)** ([[functional-equation-zeta]], [[rh-from-right-half-plane]]), not the form on this page.
-- **Faithfulness of the statement.** Issue #34 of the community repository reports a machine-checked proof that the development's statement (S4) for primitive characters is equivalent to the GRH written independently in formal-conjectures, using the functional equation to cover \(\operatorname{Re}s\le0\) {{status:third-party}} ([[formal-conjectures-statements]]).
-- **Why only primitive characters.** The extra Euler factors of imprimitive characters break the symmetry ([[l-function-imprimitive-factors]]), so the endgame passes to the primitive character first, and the deep statement (ZF) is stated for primitive characters only ([[zf-statement]]).
+The functional equation lets the generalised Riemann Hypothesis be written as non-vanishing on a half-plane: for every character, \(L(s,\chi)\) has no zeros with \(\operatorname{Re}s>\tfrac12\) (excluding \(s=1\) for principal characters) if and only if all non-trivial zeros lie on the critical line ([[grh-dirichlet]]).
+
+The endgame of [the proof route](#/book/part-statement) uses it in exactly this way ([[critical-line-primitive]]). Let \(\psi\) be primitive, \(0<\operatorname{Re}s<\tfrac12\) and \(L(s,\psi)=0\). \(\bar\psi\) has the same conductor as \(\psi\) and is also primitive; by the reflection above, \(L(1-s,\bar\psi)=0\), while \(\operatorname{Re}(1-s)>\tfrac12\), contradicting non-vanishing on the half-plane. This step uses only that one side vanishes when the other does; the value of the root number, its being non-zero, or its having modulus \(1\) are never needed. An imprimitive character is first replaced by the primitive character inducing it, since the two have the same zeros in the critical strip ([[l-function-imprimitive-factors]], [[critical-line-all]]). The same reflection serves to compare different formulations of the generalised Riemann Hypothesis: the form stated only for the critical strip, together with the description of \(\operatorname{Re}s\le0\) given by the functional equation, is equivalent to the form stated for all non-trivial zeros ([[formal-conjectures-statements]]).
 
 ## Common pitfalls
 
-- **Which \(\Lambda\) is on the left.** The classical form is \(\Lambda(s,\chi)=\varepsilon(\chi)\Lambda(1-s,\bar\chi)\); exchanging \(\chi\) and \(\bar\chi\) turns the constant into \(\varepsilon(\bar\chi)=\overline{\varepsilon(\chi)}\). If one only records \(|\varepsilon|=1\) the difference does not matter, but it does when computing root numbers.
-- **Mathlib's form has \(N^{s-1/2}\)** because its completed L-function does not contain \(N^{s/2}\); the two forms are equivalent.
-- **The root number of a real character is 1, but this is not trivial.** For real \(\chi\), \(\Lambda(s,\chi)=\varepsilon\Lambda(1-s,\chi)\) at \(s=\tfrac12\) only gives \(\varepsilon=1\) or \(\Lambda(\tfrac12,\chi)=0\); excluding \(\varepsilon=-1\) needs Gauss's determination of the sign of quadratic Gauss sums (property 6 in [[gauss-sum]]).
+The functional equation has this shape only for primitive characters. Under \(s\mapsto1-s\) the extra factors \(1-\chi^*(p)p^{-s}\) of an imprimitive character become \(1-\chi^*(p)p^{s-1}\), and the two sides no longer match; but these factors vanish only on the imaginary axis and do not affect the critical strip.
+
+That real primitive characters have root number \(1\) is not a consequence of the functional equation. For real \(\chi\), the equation at \(s=\tfrac12\) gives only \(\varepsilon(\chi)=1\) or \(L(\tfrac12,\chi)=0\); excluding \(\varepsilon(\chi)=-1\) requires Gauss's determination of the sign of the quadratic Gauss sum. The root number of a complex character is a general complex number of modulus \(1\), and it is replaced by its conjugate when \(\chi\) and \(\bar\chi\) are exchanged.
 
 ## Sources
 
-- Davenport 2000 (*Multiplicative Number Theory*): theta functions, Poisson summation and the functional equation for primitive characters; the sign of quadratic Gauss sums.
-- Mathlib (pinned version, tag v4.33.1): `Mathlib/NumberTheory/LSeries/DirichletContinuation.lean` (`rootNumber`, `rootNumber_modOne`, `IsPrimitive.completedLFunction_one_sub`); `Mathlib/NumberTheory/DirichletCharacter/Basic.lean` (`conductor_inv`).
-- repo-community-issue34 (equivalence of (S4) with the GRH of formal-conjectures).
-- Archive: `src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean` (`Claim.prim_reflect`).
-- This repository: `lean/Solution/Endgame.lean` (`RHAudit.prim_reflect`, `RHAudit.endgame_zeros_on_line_primitive`), `lean/comparator/endgame.json`.
+- Davenport 2000: theta series, Poisson summation and the functional equation for primitive characters, the sign of the quadratic Gauss sum, the asymptotic formula for \(N(T,\chi)\).
+- Washington 1997: \(L(1-n,\chi)=-B_{n,\chi}/n\).
+- repo-community-issue34: the equivalence of the primitive-character form stated for the critical strip with an independently written statement of the generalised Riemann Hypothesis.
+- The values of the central value and the root number: computed with mpmath; the check of the functional equation: the computation functional-equations.

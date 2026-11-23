@@ -1,47 +1,53 @@
 ## Statement
 
-Let \(c\in\mathbb C\) and \(R>0\), let \(f\) be holomorphic on the open disc \(|z-c|<R\) and continuous on the closed disc, and suppose \(|f(z)|\le M\) on the circle \(|z-c|=R\). Then for every \(k\ge0\),
+Let \(R>0\). Suppose \(f\) is holomorphic in the open disc \(|s-c|<R\), continuous on the closed disc, and bounded by \(M\) on \(|s-c|=R\). The Cauchy estimates give, for every integer \(k\ge0\),
 \[
-\frac{|f^{(k)}(c)|}{k!}\le\frac{M}{R^k}.
+\frac{|f^{(k)}(c)|}{k!}\le \frac{M}{R^k}.
 \]
-Proof: by Cauchy's integral formula \(\dfrac{f^{(k)}(c)}{k!}=\dfrac1{2\pi i}\oint_{|z-c|=R}\dfrac{f(z)}{(z-c)^{k+1}}\,dz\); the integrand has modulus at most \(MR^{-k-1}\) and the path has length \(2\pi R\).
+The values on a single circle control coefficients of every order. For high-order coefficients, the size of the largest circle available is especially important.
 
-**The corollary in common use.** If \(f\) is holomorphic on \(|z-c|<r\), then for every \(0<r'<r\) there is a constant \(M\) with \(|f^{(k)}(c)/k!|\le Mr'^{-k}\) for all \(k\) (take \(M=\max|f|\) on the circle of radius \(r'\)). So the Taylor coefficients decay exponentially at least at the rate given by the distance to the nearest singularity: this is one half of the Cauchy–Hadamard formula for the radius of convergence.
+## Proof
 
-In Mathlib this is `Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le`: the conclusion reads \(\|f^{(n)}(c)\|\le n!\,C/R^n\), and the hypothesis `DiffContOnCl ℂ f (ball c R)` means “differentiable on the open disc and continuous on its closure” {{status:mathlib}}.
+First choose \(0<r<R\). Cauchy's formula for derivatives gives
+\[
+\frac{f^{(k)}(c)}{k!}
+=\frac{1}{2\pi i}\int_{|s-c|=r}\frac{f(s)}{(s-c)^{k+1}}\,ds.
+\]
+By the maximum modulus principle, \(|f|\le M\) inside the disc as well. Multiplying the bound on the integrand by the circle length \(2\pi r\) gives \(M/r^k\). Let \(r\) increase to \(R\).
 
-## Intuition
+Suppose \(A\) is meromorphic on a neighbourhood of \(|s-c|\le R\), with just one pole in the closed disc, a simple pole \(p\) of residue \(b\) with \(0<|c-p|<R\). Then \(Q(s)=A(s)-b/(s-p)\) is holomorphic on the disc and
+\[
+\frac{(-1)^kA^{(k)}(c)}{k!}
+=\frac{b}{(c-p)^{k+1}}+E_k,\qquad
+|E_k|\le \frac{\max_{|s-c|=R}|Q(s)|}{R^k}.
+\]
+The first term is the geometric expansion of the principal part. Relative to its modulus, the error decreases at the rate \((|c-p|/R)^k\). If two poles are tied for nearest, one can subtract both principal parts before estimating the remainder.
 
-Expanding at \(c\), the \(k\)-th Taylor coefficient is about \(d^{-k}\), where \(d\) is the distance from \(c\) to the nearest singularity: a pole \(R_0/(z-p)\) contributes exactly \(R_0(p-c)^{-k-1}\), and singularities farther away contribute exponentially less. So high Taylor coefficients “see” only the nearest singularity; the Cauchy estimate is the half of this sentence that says the rest is negligible, and the exact computation of the principal part is the other half.
+For a meromorphic function that is real on the real axis, a nearest conjugate pair has conjugate residues. Write one pole as \(p\), put \(c-p=d e^{i\varphi}\) and \(b=|b|e^{i\alpha}\), and take \(c\) real. Adding the two principal contributions gives
+\[
+2|b|d^{-k-1}\cos\bigl(\alpha-(k+1)\varphi\bigr).
+\]
+The exponential factor has the same size as for a single pole, but the cosine can be small and can change sign. A one-sided lower bound thus needs both control of the remainder and a choice of orders on which the cosine is positive and bounded away from zero. The circle estimate supplies control of the remainder.
 
 ## Examples
 
-**\(e^z\) at \(0\).** The true value is \(f^{(k)}(0)/k!=1/k!\). With \(R\) the radius of the circle and \(M=e^R\), the estimate gives \(e^R/R^k\); optimising, \(R=k\), it gives \(e^k/k^k\). For \(k=5\) this is \(148.41/3125=0.0475\), against \(1/120=0.00833\), a ratio of \(5.70\); by Stirling's formula the ratio is about \(\sqrt{2\pi k}\) in general (\(5.60\) for \(k=5\)). The estimate loses only a polynomial factor.
-
-**A single pole.** \(f(s)=1/(s-p)\), expanded at a real point \(\sigma\), with \(r=|\sigma-p|\). Directly, \(\tfrac{(-1)^k}{k!}f^{(k)}(\sigma)=(\sigma-p)^{-k-1}\), of modulus exactly \(r^{-k-1}\). On the circle of radius \(R<r\), \(|f|\le1/(r-R)\), and the Cauchy estimate gives \(R^{-k}/(r-R)\); with \(r=1\), \(R=\tfrac12\), \(k=3\) the true value is \(1\) and the bound \(16\). The bound is correct but not sharp: a **lower** bound like \(r^{-k-1}\) requires writing the principal part out separately.
-
-**After subtracting the principal part.** If \(A\) is meromorphic near \(\sigma\), the pole nearest to \(\sigma\) is a simple pole \(p\) (at distance \(r\), residue \(R_0\)), and all other poles are at distance at least \(r''>r\), then \(Q(s)=A(s)-R_0/(s-p)\) is holomorphic on the disc of radius \(r''\), hence
+Take \(A(s)=\zeta(s)\) and \(c=2\). From \(\zeta(s)=s\int_1^\infty\lfloor x\rfloor x^{-s-1}\,dx\) for \(\operatorname{Re}s>1\), one obtains
 \[
-\frac{(-1)^k}{k!}A^{(k)}(\sigma)=R_0(\sigma-p)^{-k-1}+O\bigl(r'''^{-k}\bigr)\qquad(r<r'''<r''),
+Q(s)=\zeta(s)-\frac1{s-1}
+=1-s\int_1^\infty \{x\}x^{-s-1}\,dx ,
 \]
-and the error decays relative to the main term like \((r/r''')^k\).
+where \(\{x\}=x-\lfloor x\rfloor\). The right side is holomorphic for \(\operatorname{Re}s>0\) and gives \(|Q(s)|\le1+|s|/\operatorname{Re}s\). On \(|s-2|=3/2\) we have \(\operatorname{Re}s\ge1/2\) and \(|s|\le7/2\), so \(M=8\) suffices.
+
+Each Taylor coefficient of \(\zeta(2-w)\) receives a contribution of \(1\) from \((1-w)^{-1}\), and the remaining contribution is at most \(8(2/3)^k\) in modulus. For example, the coefficient of order \(10\) differs from \(1\) by less than \(0.139\), and the coefficient of order \(12\) differs by less than \(0.062\). Removing the known pole makes the larger circle available.
+
+The Dirichlet series gives a second view of the example. For \(|w|<1\), expand \(n^{-2+w}=n^{-2}e^{w\log n}\) term by term. This gives \(\sum_{n\ge1}n^{-2}(\log n)^k/k!\) as the coefficient of order \(k\), with absolute convergence on compact subsets justifying the expansion. The coefficients are non-negative, and the bound after subtracting the principal part shows that they approach \(1\), with an explicit error. Applying the circle estimate directly to \(\zeta(2-w)\) would require a radius less than \(1\), which makes the radius factor in the upper bound grow with the order.
 
 ## Role in this problem
 
-- **The lower bound in the windowed Landau criterion.** The proof of the criterion (main-line paper Theorem 2.4) looks at the \(k\)-th Taylor coefficient \(T_k\) of the Mellin transform at a real point \(\sigma_1\). After subtracting the principal part of the nearest real pole or the nearest conjugate pair, the rest is holomorphic on a larger disc, and the Cauchy estimate says its contribution is negligible against the main term \(r^{-k-1}\); hence \(T_k\ge\tfrac12|R_1|r^{-k-1}\) for a real pole, and for a conjugate pair for those \(k\) where the cosine factor is at least \(\tfrac12\) ([[taylor-window-lemmas]], [[pole-location-lemmas]]) {{status:paper}}. The one-sided bound on windows gives an upper bound for \(T_k\), and the two contradict each other ([[windowed-landau-criterion]]).
-- **What it replaces.** The classical Landau theorem ([[landau-nonnegative-coefficients]]) adds up **all** Taylor coefficients and uses the non-negativity of the integrand to interchange sum and integral by monotone convergence. In the windowed case there is no non-negativity everywhere, so the sum is not available; the proof looks at a **single** large \(k\) instead, and the size of a single coefficient is decided by the nearest singularity. The Cauchy estimate is the tool that controls the others.
-- **The counterpart in the archive.** The archive's `Deduction.landau_cauchy` is the corollary above: if \(\Phi\) is differentiable on the disc of radius \(r\) around \(z\) and \(0<r'<r\), there is \(M\) with \(\|\Phi^{(k)}(z)/k!\|\le M/r'^k\) for all \(k\). It is called in `Deduction.landau_window` and `Deduction.landau_pole_asym` {{status:code-review}}.
+In the [[mellin-transform-chebyshev|Mellin transforms of the smoothed sums]], the principal part at \(s=1\) has already been cancelled, so the remaining poles record zeros of the \(L\)-functions. The [[taylor-window-lemmas|high-order coefficient estimates]] in [the proof route](#/book/part-statement) choose a real centre so that the nearest poles consist of a real pole or a conjugate pair. After their principal parts are removed, the Cauchy estimates bound the remainder on a smaller exponential scale. For a real pole the residue determines the sign of the leading term. For a conjugate pair the leading term oscillates with \(k\), and the proof selects orders where it is positive and large enough to compare with the one-sided bound on the window. This comparison enters the [[windowed-landau-criterion|windowed criterion]].
 
-## Common pitfalls
-
-- **The whole closed disc must lie in the domain.** If the circle touches a singularity the estimate fails; one can only take radii strictly smaller than the distance to the nearest singularity.
-- **It gives only upper bounds.** The Cauchy estimate cannot show that a Taylor coefficient is **large**; lower bounds come from the explicit principal part \(R_0(\sigma-p)^{-k-1}\).
-- **The distance is measured from the base point.** In the criterion, “the nearest pole” is the pole nearest to the real point \(\sigma_1\), not the pole of largest real part; Lemma 2.3 of the main-line paper relates the two when \(\sigma_1\) is large.
+The radius must also keep the closed disc inside the domain of meromorphic continuation. Once the remainder is holomorphic there, it has a finite bound on the circle. This bound can depend on the centre and radius but is independent of the order of the coefficient. As the order grows, the strict difference in radii determines which contribution is larger.
 
 ## Sources
 
-- Ahlfors 1979 (*Complex Analysis*, 3rd ed.): Cauchy's integral formula and the Cauchy estimates.
-- Stein–Shakarchi 2003 (*Complex Analysis*): the same.
-- Main-line paper (paper-adriazola-route) proof of Theorem 2.4 in §2.3 (the Cauchy estimate after subtracting the principal parts of the nearest poles), §2.2 Lemma 2.3.
-- Mathlib (the version pinned here, tag v4.33.1): `Mathlib/Analysis/Complex/Liouville.lean` (`Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le`, `Complex.norm_deriv_le_of_forall_mem_sphere_norm_le`).
-- Archive: `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauCauchy.lean` (`Deduction.landau_cauchy`), `landauWindow.lean` (`Deduction.landau_window`), `LandauPoleAsym.lean` (`Deduction.landau_pole_asym`).
+Ahlfors 1979, *Complex Analysis*, for the derivative formula and Cauchy estimates. Titchmarsh 1986, *The Theory of the Riemann Zeta-Function*, for the integral representation after removing the pole. paper-adriazola-route §2.3 for nearest principal parts and high-order coefficients.

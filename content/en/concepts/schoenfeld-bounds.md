@@ -1,52 +1,40 @@
 ## Statement
 
-**Theorem (Schoenfeld 1976, conditional on RH).** If RH holds, then
+The [[rh-and-prime-error|prime-counting error bounds]] admit explicit constants. If the Riemann Hypothesis holds, then
 \[
-|\psi(x)-x|<\frac1{8\pi}\sqrt x\log^2x\quad(x\ge73.2),\qquad
-|\theta(x)-x|<\frac1{8\pi}\sqrt x\log^2x\quad(x\ge599),
+\begin{aligned}
+|\psi(x)-x|&<\frac{\sqrt x\log^2x}{8\pi} &&(x\ge 73.2),\\
+|\theta(x)-x|&<\frac{\sqrt x\log^2x}{8\pi} &&(x\ge 599),\\
+|\pi(x)-\operatorname{li}(x)|&<\frac{\sqrt x\log x}{8\pi} &&(x\ge 2657).
+\end{aligned}
 \]
-\[
-|\pi(x)-\operatorname{li}(x)|<\frac1{8\pi}\sqrt x\log x\quad(x\ge2657).
-\]
-Here \(\psi,\theta\) are Chebyshev's functions ([[chebyshev-functions]]) and \(\operatorname{li}(x)=\int_0^x dt/\log t\) (principal value).
+The prime sums are right-continuous at jumps, and \(\operatorname{li}\) has the principal-value normalization. Any one of the three inequalities, if it holds throughout its stated range, implies the Riemann Hypothesis. For the second bound, restoring higher prime powers gives the asymptotic error bound for \(\psi\). For the third, first apply partial summation to \(\pi\).
 
-**Conversely.** Each of the three implies RH: it implies \(\psi(x)=x+O(x^{1/2+\varepsilon})\) (the third through partial summation), and (2) of [[rh-and-prime-error]] gives RH. So each is an equivalent form of RH, written with elementary objects only and with an explicit constant.
+## Proof
 
-**Structure of the proof.** With RH, explicit zero counting and the truncated explicit formula, the zero sum is estimated in ranges of height, giving the inequality for large \(x\); the finite range below the threshold is computed directly. The constant \(1/(8\pi)\) and the thresholds are explicit, and the proof uses RH only as a hypothesis: any proof of RH yields the same constants.
+An explicit constant requires simultaneous control of the low zeros, the high zeros, and the truncation error. Integrate \(\psi\) first so that the zero terms in the [[explicit-formula|explicit formula]] acquire a denominator \(\rho(\rho+1)\). The resulting zero sum is absolutely convergent. Put \(F(x)=\int_1^x\psi(t)\,dt\). As \(\psi\) is nondecreasing, backward and forward difference quotients of \(F\) bound \(\psi(x)\) from below and above. The main term gives \(x-h/2\) and \(x+h/2\), respectively, for a step of length \(h\).
 
-## Intuition
+Under the Riemann Hypothesis each low zero contributes at most \(\sqrt{x+h}/|\rho|\) to the difference quotient in absolute value. Differentiating \(t^{\rho+1}\) cancels the factor \(\rho+1\). For zeros above \(x/h\), estimate the two endpoints directly and keep both denominator factors. The two-sided sum \(\sum_{|\operatorname{Im}\rho|\le T}|\rho|^{-1}\), counting multiplicities, has leading term \(\log^2 T/(2\pi)\). With \(h\) on a scale close to \(\sqrt x\), the logarithm of the truncation height has leading term \(\tfrac12\log x\), which accounts for the coefficient \(1/(8\pi)\). To obtain the strict inequalities at the stated thresholds, one needs explicit remainders in the zero count, a choice of step, and finite checks below the range of the analytic estimates. The bound for \(\theta\) also requires estimates for higher prime powers, and the bound for \(\pi\) retains the integral from partial summation. The sources give the full estimates.
 
-Under RH, each zero contributes a term of size \(\sqrt x/|\rho|\) to the explicit formula, and the zeros have density about \(\tfrac1{2\pi}\log\tfrac T{2\pi}\); adding them up to a height \(T\approx\sqrt x\) gives the order \(\sqrt x\log^2x\), and \(1/(8\pi)\) is the constant that survives this computation. The threshold for \(\theta\) is larger because \(\theta(x)-x\) carries, compared with \(\psi(x)-x\), an extra offset of about \(-\sqrt x\) (the missing squares of primes), which is relatively large for small \(x\).
-
-The two constants have the same origin. The constant \(2+\gamma-\log4\pi\) for \(G\) is the exact value of \(\sum_\rho1/|\rho|^2\), since after smoothing the zero sum converges absolutely; the zero sum for \(\psi\) converges only conditionally and must be truncated at some height, and the constant \(1/(8\pi)\) comes from the main term of \(\sum_{|\operatorname{Im}\rho|\le T}1/|\rho|\approx\tfrac1{2\pi}\log^2T\), at the price of the extra \(\log^2x\). The reason for the thresholds is also clear: for small \(x\), \(\sqrt x\log^2x/(8\pi)\) is only a few units, while a single jump of \(\psi\) or \(\theta\) is as large as \(\log x\).
+For the high zeros, the estimate is \(\sum_{|\operatorname{Im}\rho|>T}|\rho(\rho+1)|^{-1}=O((\log T)/T)\). Their contribution to the difference quotient is consequently \(O(x^{3/2}\log T/(hT))\). For \(T=x/h\) this is on the scale \(\sqrt x\log T\). It is lower order in the leading-term calculation. The strict bound also requires its coefficient and the remainder from the low zeros.
 
 ## Examples
 
-**\(x=100\).** \(\psi(100)\approx94.045\), so \(|\psi(100)-100|\approx5.955\); the bound is \(\tfrac1{8\pi}\cdot10\cdot\log^2100\approx\tfrac{212.08}{25.133}\approx8.44\). It holds.
+There are \(25\) primes up to \(100\). The higher prime powers in this range are \(4,8,16,32,64,9,27,81,25,49\). Adding the logarithms of their bases to \(\theta(100)\) gives
+\[
+\psi(100)=\theta(100)+5\log2+3\log3+\log5+\log7\approx94.0453.
+\]
+The absolute error is about \(5.9547\) and the bound is about \(8.4382\).
 
-**\(x=10^4\).** \(\pi(10^4)=1229\) and \(\operatorname{li}(10^4)\approx1246.14\), a difference of \(-17.14\); the bound is \(\tfrac1{8\pi}\cdot100\cdot\log10^4\approx36.65\).
+At a jump, the inequality can behave differently on the two sides. Adding logarithms of primes up to \(598\) gives \(\theta(598)\approx556.5859\). As \(x\) approaches \(599\) from below, the absolute error tends to \(42.4141\), whereas the bound tends to \(39.8282\). At \(599\) the jump adds \(\log599\approx6.3953\), reducing the error to about \(36.0189\). See the [computation](#/computations?at=psi-bound) for a larger range of values of \(\psi\).
 
-**Where the thresholds come from** (a direct computation, not a proof). Checking every integer \(x\le2\cdot10^4\) and the right end of every interval between integers:
-- the inequality for \(\psi\) fails for the last time just below \(x=59\), so it holds from \(59\) on, and Schoenfeld's \(73.2\) is a conservative threshold;
-- the inequality for \(\theta\) fails for the last time just below \(x=599\);
-- the inequality for \(\pi\) (\(x\le10^4\)) fails for the last time just below \(x=2657\).
-
-The last two thresholds are sharp, as can be checked by hand: \(\theta(598)\approx556.59\), so as \(x\) tends to \(599\), \(|\theta(x)-x|\to42.41\), more than the bound \(\tfrac1{8\pi}\sqrt{599}\log^2599\approx39.83\); \(599\) is prime, \(\theta\) jumps there by \(\log599\approx6.40\), the difference drops to \(36.02\), and in the computed range it does not exceed the bound again. Likewise \(\pi(2656)=383\) and \(\operatorname{li}(2657)\approx399.60\), a difference of \(16.60\), more than the bound \(16.17\); \(2657\) is prime, \(\pi\) jumps to \(384\), and the difference drops to \(15.60\). At \(x=10^6\), \(|\psi(x)-x|\approx413\) while the bound is about \(7594\): for large \(x\) the actual error is far inside the bound.
+For the third inequality, sieving up to \(x=10^4\) gives \(1229\) primes. The principal value is \(\operatorname{li}(10^4)\approx1246.1372\), so the absolute error is about \(17.1372\) and the explicit bound is about \(36.6468\). Just below \(2657\), one has \(\pi(x)=383\) and \(\operatorname{li}(2657)\approx399.59682\). The limiting error from the left is \(16.59682\), against a bound of \(16.17168\). Including the prime \(2657\) reduces the error to \(15.59682\). The normalization of \(\operatorname{li}\) matters here. Starting the integral at \(2\) changes the value by about \(1.0452\), enough to affect checks near the threshold.
 
 ## Role in this problem
 
-- **Not part of the argument.** The route neither proves nor uses these bounds; Part I proves the zero-free region implied by a one-sided upper bound for \(G_\Lambda\) on windows ([[windowed-landau-criterion]]) {{status:paper}}.
-- **As a test of the statement.** In the discussion it was pointed out that the explicit constants implied by RH do not depend on how RH is proved, so Schoenfeld's \(1/(8\pi)\) can be taken as it is; it was also suggested to use \(|\psi(x)-x|<\tfrac1{8\pi}\sqrt x\log^2x\) as a test of the final statement: it obviously implies RH, is a well-known consequence of RH, and \(\zeta\) does not appear in it. This is an independent check of the faithfulness of the statement ([[statement-faithfulness]], [[mathlib-riemann-hypothesis]]). We have not looked for such a derivation in the archive {{status:unverified}}.
-- **Comparison with the computation.** For the smoothed function \(G\), RH gives \(|G(x)-\log2\pi|\le(2+\gamma-\log4\pi)\sqrt x+O(x^{-2})\), with a constant of about \(0.0462\) and no logarithmic factor. The computations section computes it up to \(10^7\); the maximum is only \(49\%\) of the bound ([computation](#/computations?at=g-function-bound)).
-
-## Common pitfalls
-
-- **This is a conditional result.** Schoenfeld's bounds assume RH; unconditionally one only knows bounds like \(\psi(x)-x=O\bigl(x\exp(-c(\log x)^{3/5}(\log\log x)^{-1/5})\bigr)\).
-- **The threshold cannot be dropped.** For small \(x\) the inequalities really fail (for \(\theta\) before \(599\), for \(\pi\) before \(2657\)), so the statement needs its threshold; a weaker constant (the discussion also mentions the form without \(1/(8\pi)\)) lowers the threshold but cannot remove it: just below \(x=2\), \(\psi(x)=0\) and \(|\psi(x)-x|\approx2\), while \(\sqrt x\log^2x\approx0.68\).
-- **Do not confuse it with the bound for \(G\).** The bound for \(\psi\) has \(\log^2x\), the bound for \(G\) does not, because after smoothing the zero sum converges absolutely ([[smoothed-prime-sums]]).
+An explicit bound makes the prime error criterion testable at individual points. A single violation in the stated range would disprove the Riemann Hypothesis. The thresholds matter, since at a small integer the size of a jump can exceed the allowed error. A check on a finite interval certifies that interval alone. [the proof route](#/book/part-statement) starts from a [[window-inequality|bound for smoothed prime sums on windows]] and uses the [[windowed-landau-criterion|window criterion]] to exclude zeros. The three inequalities here apply once the Riemann Hypothesis is available as a premise.
 
 ## Sources
 
-- Schoenfeld 1976 (L. Schoenfeld, Sharper bounds for the Chebyshev functions \(\theta(x)\) and \(\psi(x)\). II, Math. Comp. 30): the three bounds and thresholds.
-- Ingham 1932 (*The Distribution of Prime Numbers*): deriving the error term under RH.
-- zulip-main: the discussion of “the constants implied by RH do not depend on the proof” and of Schoenfeld's bound as a test of the statement.
+- Schoenfeld 1976, *Sharper bounds for the Chebyshev functions \(\theta(x)\) and \(\psi(x)\). II*, for the explicit bounds and their thresholds.
+- Ingham 1932 and Davenport 2000 for the integrated explicit formula, sums over zeros, and prime counting.

@@ -36,7 +36,7 @@ theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine := 
 
 \(- **\zeta\) 在 \(s=1\) 的值。** Mathlib 在极点 \(s=1\) 给 \(\zeta\) 一个非零的约定值（Mathlib 的引理 `riemannZeta_one` 给出它等于 \((\gamma-\log4\pi)/2\)），所以 (S1) 中的条件 \(s\neq1\) 无害，实际上是多余的 {{status:code-review}}。
 - **\(N=1\)。** 模 1 的唯一特征的 \(L\) 函数就是 \(\zeta\) {{status:code-review}}。
-- **非本原特征。** 对模 \(N\) 的 \(\chi\)，设 \(\chi^*\) 是诱导它的本原特征，则 \(L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}\bigl(1-\chi^*(p)p^{-s}\bigr)\)。多出的欧拉因子只在 \(\operatorname{Re}s=0\) 上为零，所以对全体特征的临界线陈述既没有变弱也没有变强 {{status:code-review}}。
+- **非本原特征。** 对模 \(N\) 的 \(\chi\)，设 \(\chi^*\) 是诱导它的本原特征，则 \(L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}\bigl(1-\chi^*(p)p^{-s}\bigr)\)。多出的 Euler 因子只在 \(\operatorname{Re}s=0\) 上为零，所以对全体特征的临界线陈述既没有变弱也没有变强 {{status:code-review}}。
 - **平凡特征。** 对 \(N>1\)，平凡特征的 \(L\) 函数是 \(\zeta(s)\prod_{p\mid N}(1-p^{-s})\)；条件“\(\chi\neq1\) 或 \(s\neq1\)”只排除极点 {{status:code-review}}。
 
 ## 范围

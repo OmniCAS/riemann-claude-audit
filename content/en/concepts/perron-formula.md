@@ -1,65 +1,55 @@
 ## Statement
 
-**The step kernel.** For \(c>0\), \(y>0\) and \(T>0\) put
+Suppose the [[dirichlet-series|Dirichlet series]] \(F(s)=\sum_{n\ge1}a_n n^{-s}\) converges absolutely on \(\operatorname{Re}s=c>0\). For \(x>0\), write \(\sum_{n\le x}'\) for the sum in which the last term has half weight when \(x\) is an integer. Perron's formula gives
 \[
-I(y,T)=\frac1{2\pi i}\int_{c-iT}^{c+iT}y^s\,\frac{ds}{s},\qquad
-\delta(y)=\begin{cases}0,&0<y<1,\\ \tfrac12,&y=1,\\ 1,&y>1.\end{cases}
+\sum_{n\le x}'a_n=\lim_{T\to\infty}\frac{1}{2\pi i}
+ \int_{c-iT}^{c+iT}F(s)\frac{x^s}{s}\,ds .
 \]
-Then \(|I(y,T)-\delta(y)|<y^c\min\bigl(1,\ (T|\log y|)^{-1}\bigr)\) for \(y\neq1\), and \(|I(1,T)-\tfrac12|<c/T\).
-
-**Truncated Perron formula.** Let the [[dirichlet-series|Dirichlet series]] \(F(s)=\sum_{n\ge1}a_nn^{-s}\) converge absolutely on the line \(\operatorname{Re}s=c>0\), and let \(x>0\), \(T>0\). Applying the estimate to \(y=x/n\) and summing over \(n\) (absolute convergence allows the sum and the integral to be interchanged) gives
+The upper and lower endpoints tend to infinity together. For \(T>0\), the error in using the truncated integral is at most
 \[
-{\sum_{n\le x}}'a_n=\frac1{2\pi i}\int_{c-iT}^{c+iT}F(s)\,\frac{x^s}{s}\,ds+R(x,T),\qquad
-|R(x,T)|\le\sum_{n\neq x}|a_n|\Bigl(\frac xn\Bigr)^c\min\Bigl(1,\frac1{T|\log(x/n)|}\Bigr)+\frac cT\,|a_x| ,
+C\sum_{n\ne x}|a_n|\Bigl(\frac{x}{n}\Bigr)^c
+\min\!\left(1,\frac{1}{T|\log(x/n)|}\right)
+ +\frac{c}{\pi T}|a_x|,
 \]
-where \(\sum'\) means that, for integer \(x\), the term \(n=x\) is counted with weight \(\tfrac12\), and the last term occurs only for integer \(x\). As \(T\to\infty\), \(R\to0\); along the whole line the integral converges only conditionally.
+where \(C\) is an absolute constant and the final term occurs only when \(x\) is a positive integer. The logarithm is small for integers close to \(x\), so those terms are the hardest to control.
 
-**Smoothed form.** For \(c>1\) and \(y>0\),
+If \(c>1\), ramp weights give an absolutely convergent integral
 \[
-\frac1{2\pi i}\int_{(c)}y^s\,\frac{ds}{s(s-1)}=(y-1)_+ ,
+\sum_{n\le x}a_n(x/n-1)
+=\frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty}
+ F(s)\frac{x^s}{s(s-1)}\,ds .
 \]
-with an absolutely convergent integral, since \(|s(s-1)|^{-1}\asymp|t|^{-2}\) (the check by residues is on [[dirichlet-series]]). Hence, if \(F\) converges absolutely on \(\operatorname{Re}s=c>1\), then for all \(x>0\)
-\[
-\sum_{n\le x}a_n\Bigl(\frac xn-1\Bigr)=\frac1{2\pi i}\int_{(c)}F(s)\,\frac{x^s}{s(s-1)}\,ds ,
-\]
-with no truncation and no error term. With \(a_n=\Lambda(n)\) and \(F=-\zeta'/\zeta\) the left side is the ramp sum inside the [[smoothed-chebyshev-functions|smoothed Chebyshev function]] \(G\).
+The ramp is continuous at the endpoint and has weight zero there, so no half-weight convention is needed.
 
-## Intuition
+## Proof
 
-The integral of the kernel \(y^s/s\) along a vertical line is a switch: for \(y>1\) one moves the line to the left and crosses the pole at \(s=0\), of residue 1; for \(y<1\) one moves it to the right and crosses nothing. Truncating at height \(T\) blurs the switch over the range \(|\log y|\lesssim1/T\), so the error comes from the coefficients with \(n\) close to \(x\).
+Expanding \(F\) gives an integral kernel for each \(y=x/n\). Write \(v=\log y\). On the real line, the Fourier transform of \(e^{-cv}\mathbf 1_{[0,\infty)}(v)\) is \(1/(c+it)\). Fourier inversion with symmetric truncation gives the function value at a continuity point and the average of the one-sided limits at the jump. Multiplication by \(y^c\) now shows that the vertical integral of \(y^s/s\) gives \(0\), \(1/2\), or \(1\) according as \(y<1\), \(y=1\), or \(y>1\).
 
-The step function \(\mathbf 1_{n\le x}\) jumps, so its Mellin transform decays only like \(1/|t|\) and the integral converges only conditionally. The ramp \((x/n-1)_+\) is continuous, the kernel decays like \(1/|t|^2\), the integral converges absolutely, and moving the line later needs no truncation. The price is that the left side is no longer the partial sum itself but an integral of it: with \(A(u)=\sum_{n\le u}a_n\), the identity \(x\int_n^x u^{-2}\,du=x/n-1\) gives
-\[
-\sum_{n\le x}a_n\Bigl(\frac xn-1\Bigr)=x\int_1^xA(u)\,\frac{du}{u^2}.
-\]
+If \(T|v|\ge1\), integrate by parts against \(e^{itv}\) on each tail. The boundary term is at most \(1/(T|v|)\), and the integral from differentiating \(1/(c+it)\) has the same bound in order of magnitude. If \(0<T|v|<1\), divide the truncated integral by \(y^c\) and compare it with the integral for \(v=0\). The inequality \(|e^{itv}-1|\le |tv|\) bounds the difference by \(T|v|/\pi\). At \(v=0\) the integral is exactly \(\pi^{-1}\arctan(T/c)\), within \(c/(\pi T)\) of \(1/2\). Together these estimates give the stated uniform truncation bound for the kernel. Absolute convergence on the line permits termwise integration. As \(T\) tends to infinity, the summable terms \(|a_n|(x/n)^c\) dominate the error sum.
+
+More precisely, for \(x/2\le n\le2x\), the mean value theorem puts \(|\log(x/n)|\) between \(|x-n|/(2x)\) and \(2|x-n|/x\). Terms within about \(x/T\) of the endpoint typically have to be bounded by the size of their coefficients in the error sum. Even at large \(T\), a term can still matter if \(x\) is sufficiently close to an integer.
+
+For \(n<x/2\) or \(n>2x\), we have \(|\log(x/n)|\ge\log 2\). All these terms together contribute at most \(Cx^c\sum_n|a_n|n^{-c}/(T\log 2)\). Absolute convergence thus controls the distant terms together, while the terms near the endpoint depend on the positions of the integers and the size of the coefficients.
+
+The ramp formula follows by inverting the [[mellin-transform|Mellin transform of the ramp weight]]. Extending the ramp by zero preserves continuity at the endpoint. The kernel decays like \(O(|t|^{-2})\) on the vertical line, which permits exchanging the integral and the series over the whole line.
 
 ## Examples
 
-**\(a_n=1\), step kernel.** Here \(F=\zeta\). Moving the line from \(c=2\) to the left, the pole at \(s=1\) gives \(x\) and the one at \(s=0\) gives \(\zeta(0)=-\tfrac12\); the main term is \(x-\tfrac12\). But \(\lfloor x\rfloor-(x-\tfrac12)=\tfrac12-\{x\}\) is a sawtooth that does not decay: the remaining integral has to represent it, and no shift of the line can make it small.
-
-**\(a_n=1\), smooth kernel.** \(\sum_{n\le x}(x/n-1)=\frac1{2\pi i}\int_{(2)}\zeta(s)x^s\,\frac{ds}{s(s-1)}\). At \(s=1\), \(\zeta(s)=\tfrac1{s-1}+\gamma+O(s-1)\) and \(\tfrac{x^s}{s(s-1)}=\tfrac{x}{s-1}\bigl(1+(s-1)\log x\bigr)\bigl(1-(s-1)\bigr)+O(1)\), so the residue at the double pole is \(x\log x-(1-\gamma)x\); at \(s=0\) the residue is \(\zeta(0)\cdot\tfrac1{0-1}=\tfrac12\). Moving the line on to \(\operatorname{Re}s=c'\in(-\tfrac12,0)\), where \(\zeta(c'+it)\ll|t|^{1/2-c'}\) by the functional equation, the remaining integral is \(O(x^{c'})\):
+Take \(F=-\zeta'/\zeta\), whose coefficients are \(\Lambda(n)\). At \(x=4\), the limiting step integral is
 \[
-\sum_{n\le x}\Bigl(\frac xn-1\Bigr)=x\log x-(1-\gamma)x+\tfrac12+O(x^{c'}).
+\Lambda(2)+\Lambda(3)+\tfrac12\Lambda(4)
+=\tfrac32\log 2+\log 3\approx 2.1383 .
 \]
-Check at \(x=10\): the left side is \(10H_{10}-10=19.28968\), the main terms are \(23.02585-4.22784+0.5=19.29801\), and the difference \(-0.00833\) is the next Euler–Maclaurin term \(-1/(12x)\).
+The right-continuous [[chebyshev-functions|Chebyshev function]] has value \(\psi(4)=2\log 2+\log 3\approx2.4849\). For \(3<x<4\), both counts include only the contributions at \(2\) and \(3\), giving \(\log 6\). At \(x=4\), the ramp formula gives \(\log 2+\tfrac13\log 3\approx1.0594\). The weight at \(4\) is zero, and the earlier prime powers enter with their respective ramp weights.
 
-**\(a_n=\Lambda(n)\).** The same computation gives the explicit formula for \(G\), see [[contour-shift-residues]]; numerical values of \(G(x)\) are in the Computations section.
+For the same \(F\), take \(x=4\) and \(c=2\). The endpoint term contributes at most \(2\log 2/(\pi T)\) to the truncation error. At \(T=100\), this is less than \(0.0045\). The remaining terms in the error sum still account for the earlier and later prime powers.
 
 ## Role in this problem
 
-- **Why the ramp weight.** Part I weights \(G\) and \(G_\chi\) with the ramp \((x/n-1)_+\) precisely so that the smoothed form holds: the kernel \(1/(s(s-1))\) makes the inverse Mellin integral absolutely convergent, and so is the sum over zeros in the explicit formula ([[explicit-formula]]). The heuristic “RH is equivalent to \(G(x)=O(x^{1/2+\varepsilon})\)” goes this way ([[chebyshev-normalisation-heuristic]]).
-- **The criterion uses only the forward direction.** The [[windowed-landau-criterion]] does not invert: it computes the Mellin transform of \(G\) and studies its poles, and the argument never uses the explicit formula {{status:paper}}. In the archive this forward identity is `Deduction.mellin_ramp`: for \(n\ge1\) and \(\operatorname{Re}s>1\), \(\int_1^\infty\max(y/n-1,0)\,y^{-s-1}dy=n^{-s}/(s(s-1))\) {{status:code-review}}.
-- **The truncated form elsewhere in the archive.** The directory `Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/` contains the step-kernel lemma `GlobalTheory.PerronKernel.truncated_perron_kernel` (the first inequality above, with an unspecified constant) and a truncated explicit formula for primitive characters, `GlobalTheory.ExplicitFormula.truncated_explicit_formula`, which `ExplicitFormulaAndWindowCount.lean` in the same directory uses {{status:code-review}}. Whether they lie in the dependency cone of the final theorems, this site has not traced {{status:unverified}}.
+Perron's formula expresses \(\psi\) and its smoothed counterpart as vertical integrals. The next section uses [[contour-shift-residues|contour shifts and residues]] to extract the main term and the zero terms, producing an [[explicit-formula|explicit formula]]. Under the Riemann Hypothesis, the factors \(x^\rho\) in the non-trivial zero terms all have modulus \(x^{1/2}\).
 
-## Common pitfalls
-
-- **The term \(n=x\).** The step kernel gives \(\tfrac12\) at \(y=1\), so in Perron's formula the term at an integer \(x\) counts half; the smoothed form has no such issue, since the ramp vanishes at \(n=x\).
-- **Taking the smoothed form for “Perron's formula with a smaller error”.** It is an exact identity for a different sum (an integral of the partial sums); to return to the partial sums one differences once more, and the error reappears there.
-- **Ignoring absolute convergence.** Interchanging sum and integral needs absolute convergence of \(F\) on the line of integration; for \(-\zeta'/\zeta\) this means \(c>1\), so the line must start in the region of convergence and be moved left by continuation.
+The ramp formula gives the inverse transform for the smooth weight in [the proof route](#/book/part-statement). The [[mellin-transform-chebyshev|calculation of the smoothed transforms]] uses the forward integral for the same kernel. This puts the arithmetic upper bound in the form needed to draw conclusions about the poles via the [[windowed-landau-criterion|windowed criterion]].
 
 ## Sources
 
-- Davenport 2000 (H. Davenport, *Multiplicative Number Theory*, 3rd ed., Springer): the estimate for the step kernel and the truncated Perron formula.
-- Montgomery–Vaughan 2007 (H. L. Montgomery, R. C. Vaughan, *Multiplicative Number Theory I*, Cambridge): Perron's formula and its smoothed variants.
-- Main-line paper (paper-adriazola-route) §2.1 (definitions of \(G\), \(G_\chi\) and the Mellin transforms (2.3)–(2.5)).
-- Archive: `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/MellinRamp.lean` (`Deduction.mellin_ramp`); `src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedPerronKernel.lean` (`GlobalTheory.PerronKernel.truncated_perron_kernel`), `TruncatedExplicitFormula.lean` (`GlobalTheory.ExplicitFormula.truncated_explicit_formula`), `PerronIntegralShiftPrimitiveLFunctionStatement.lean`, `ExplicitFormulaAndWindowCount.lean`.
+Titchmarsh 1986, *The Theory of the Riemann Zeta-Function*, for the truncated formula. Montgomery–Vaughan 2007, *Multiplicative Number Theory I*, for Dirichlet series inversion and its error. paper-adriazola-route §2.1 for the forward transform of the ramp.

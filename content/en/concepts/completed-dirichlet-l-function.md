@@ -1,65 +1,67 @@
 ## Definition
 
-Write \(\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)\) ([[gamma-function]]). Let \(\chi\) be a Dirichlet character modulo \(N\) with parity index \(\mathfrak a\) (\(\chi(-1)=(-1)^{\mathfrak a}\), [[character-parity]]). The **Gamma factor** is
-
+Write \(\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)\) ([[gamma-function]]). Let \(\chi\) be a [[dirichlet-character|Dirichlet character]] modulo \(N\) with parity index \(\mathfrak a\) (\(\chi(-1)=(-1)^{\mathfrak a}\), [[character-parity]]). The **gamma factor** of \(\chi\) is
 \[
-\gamma_\chi(s)=\Gamma_{\mathbb R}(s+\mathfrak a)=\begin{cases}\pi^{-s/2}\,\Gamma(s/2),&\chi\ \text{even},\\ \pi^{-(s+1)/2}\,\Gamma((s+1)/2),&\chi\ \text{odd}.\end{cases}
+\gamma_\chi(s)=\Gamma_{\mathbb R}(s+\mathfrak a)=\pi^{-(s+\mathfrak a)/2}\,\Gamma\Bigl(\frac{s+\mathfrak a}2\Bigr),
+\]
+and the **completed L-function** of \(\chi\) is
+\[
+\Lambda(s,\chi)=\gamma_\chi(s)\,L(s,\chi).
+\]
+This definition makes sense for every character of every modulus; the gamma factor depends only on the parity. For the character of modulus \(1\), \(\Lambda(s,\mathbf 1_1)=\Gamma_{\mathbb R}(s)\zeta(s)\) is the [[completed-zeta|completed zeta function]].
+
+For a primitive character (so that \(N\) is the conductor) one usually takes the symmetric normalisation
+\[
+\xi(s,\chi)=\Bigl(\frac N\pi\Bigr)^{(s+\mathfrak a)/2}\Gamma\Bigl(\frac{s+\mathfrak a}2\Bigr)L(s,\chi)=N^{(s+\mathfrak a)/2}\,\Lambda(s,\chi).
+\]
+The two differ by the entire factor \(N^{(s+\mathfrak a)/2}\), which vanishes nowhere, so they have the same zeros and poles. The [[functional-equation-dirichlet|functional equation]] reads, in the two normalisations,
+\[
+\xi(s,\chi)=\varepsilon(\chi)\,\xi(1-s,\bar\chi),\qquad
+\Lambda(1-s,\chi)=\varepsilon(\chi)\,N^{s-1/2}\,\Lambda(s,\bar\chi),
+\]
+where \(\varepsilon(\chi)\) is the root number ([[gauss-sum]]). To pass from the form for \(\xi\) to the form for \(\Lambda\), replace \(s\) by \(1-s\), use \(\varepsilon(\chi)\varepsilon(\bar\chi)=1\), and substitute \(\xi=N^{(s+\mathfrak a)/2}\Lambda\).
+
+The zeros and poles of the completed L-function can be described exactly in terms of local orders.
+
+First, \(\Gamma\) has no zeros and \(1/\Gamma\) is entire, so \(1/\gamma_\chi\) is entire, and its zeros are exactly the points \(s=-\mathfrak a-2k\) (\(k\ge0\)), all simple. Hence \(L(s,\chi)=\Lambda(s,\chi)\cdot\gamma_\chi(s)^{-1}\) is an identity between meromorphic functions, and at every point \(s_0\)
+\[
+\operatorname{ord}_{s_0}L(s,\chi)=\operatorname{ord}_{s_0}\Lambda(s,\chi)+\begin{cases}1,&s_0\in\{-\mathfrak a,-\mathfrak a-2,\dots\},\\0,&\text{otherwise}.\end{cases}
 \]
 
-The **completed L-function** has two common normalisations:
+Second, on the right half-plane \(\operatorname{Re}s>0\) the real part of \((s+\mathfrak a)/2\) is positive, so it is not a pole of \(\Gamma\), and \(\gamma_\chi(s)\) is finite and non-zero ([[gamma-factor-nonvanishing]]). Therefore on \(\operatorname{Re}s>0\) the functions \(L(s,\chi)\) and \(\Lambda(s,\chi)\) have the same zeros, with the same orders; the simple pole of the \(L\)-function of a principal character at \(s=1\) is kept unchanged in \(\Lambda\).
 
-\[
-\Lambda(s,\chi)=\Bigl(\frac N\pi\Bigr)^{(s+\mathfrak a)/2}\Gamma\Bigl(\frac{s+\mathfrak a}2\Bigr)L(s,\chi)=N^{(s+\mathfrak a)/2}\,\gamma_\chi(s)\,L(s,\chi)
-\qquad(\text{classical}),
-\]
-\[
-\Lambda_{\mathrm M}(s,\chi)=\gamma_\chi(s)\,L(s,\chi)\qquad(\text{Mathlib's }\texttt{completedLFunction}).
-\]
+Third, if \(\chi\) is a non-principal primitive character, \(\Lambda(s,\chi)\) is entire (it is the Mellin transform of a theta series, see [[functional-equation-dirichlet]]), and by the functional equation it does not vanish on \(\operatorname{Re}s<0\) or on \(\operatorname{Re}s=0\). Inserting this into the first point: the zeros of \(L(s,\chi)\) in the left half-plane are exactly the points \(s=-\mathfrak a-2k\), all simple; these are the trivial zeros. The zeros of \(\Lambda\) are exactly the non-trivial zeros of \(L\).
 
-They differ by the entire factor \(N^{(s+\mathfrak a)/2}\) and have the same zeros. In the classical normalisation the functional equation has no factor \(N^{s-1/2}\) ([[functional-equation-dirichlet]]). For modulus 1, \(\Lambda_{\mathrm M}\) is the [[completed-zeta|completed zeta function]].
-
-**Properties.**
-
-1. **Entireness.** For \(\chi\neq\mathbf 1_N\), \(\Lambda_{\mathrm M}(s,\chi)\) is entire: the poles \(s=-\mathfrak a,-\mathfrak a-2,\dots\) of \(\gamma_\chi\) are cancelled by the trivial zeros of \(L(s,\chi)\). Mathlib's `differentiable_completedLFunction` states this for every non-trivial character (not necessarily primitive). For \(\chi=\mathbf 1_N\) the only pole is at \(s=1\) (and also at \(s=0\) when \(N=1\)).
-2. **The Gamma factor has no zeros**, because \(\Gamma\) has none. So the zeros of \(\Lambda\) are the zeros of \(L\) minus the trivial zeros.
-3. **The right half-plane.** For \(\operatorname{Re}s>0\), \((s+\mathfrak a)/2\) has positive real part and is not a pole of \(\Gamma\), so \(\gamma_\chi(s)\) is finite and non-zero; hence on \(\operatorname{Re}s>0\), \(L(s,\chi)=0\) if and only if \(\Lambda(s,\chi)=0\), with the same order ([[gamma-factor-nonvanishing]]).
-
-In Mathlib, `completedLFunction χ` is constructed from `ZMod.completedLFunction` (a combination of completed even and odd Hurwitz zeta functions), and `LFunction_eq_completed_div_gammaFactor` says that \(L=\Lambda_{\mathrm M}/\gamma_\chi\) when \(s\neq0\) or \(N\neq1\); it is written as a quotient so that it holds at the poles of the Gamma factor too.
+Fourth, the remaining cases follow from this. If \(\chi\) is non-principal but not primitive, \(\Lambda(s,\chi)=\Lambda(s,\chi^*)\prod_{p\mid N}(1-\chi^*(p)p^{-s})\) (\(\chi\) and \(\chi^*\) have the same parity, [[l-function-imprimitive-factors]]); it is still entire and has additional zeros only on the imaginary axis. The character of modulus \(1\) is the exception: \(\zeta(0)=-\tfrac12\neq0\), the pole of \(\Gamma_{\mathbb R}(s)\) at \(s=0\) is not cancelled, and so \(\Lambda(s,\mathbf 1_1)\) has simple poles at both \(s=0\) and \(s=1\). For \(N>1\), \(\Lambda(s,\mathbf 1_N)=\Lambda(s,\mathbf 1_1)\prod_{p\mid N}(1-p^{-s})\); the zero of the product at \(s=0\) cancels this pole, and only the pole at \(s=1\) remains.
 
 ## Intuition
 
-\(\Gamma_{\mathbb R}(s)=\int_{\mathbb R}e^{-\pi x^2}|x|^{s}\,\tfrac{dx}{|x|}\) is the “local zeta integral” of the real numbers and can be regarded as the Euler factor at the infinite place: the finite places contribute \((1-\chi(p)p^{-s})^{-1}\), the infinite place contributes \(\Gamma_{\mathbb R}(s+\mathfrak a)\), and \(N^{s/2}\) comes from the conductor. Once the factor at infinity is included, \(\Lambda\) is a Mellin transform of a theta function, and only then does the functional equation become a clean symmetry \(s\leftrightarrow1-s\).
+\(\Gamma_{\mathbb R}(s)=\int_{\mathbb R}e^{-\pi x^2}|x|^{s}\,\tfrac{dx}{|x|}\) is the local zeta integral of the real numbers and can be regarded as the Euler factor at the infinite place: a finite place \(p\) contributes \((1-\chi(p)p^{-s})^{-1}\), the infinite place contributes \(\Gamma_{\mathbb R}(s+\mathfrak a)\), and the conductor contributes \(N^{s/2}\). Once the factor at infinity is included, the completed L-function is the Mellin transform of a theta series, and only then does the functional equation become a clean symmetry \(s\leftrightarrow1-s\).
 
 ## Examples
 
-**\(\chi_{-3}\) (odd, \(N=3\)).** In the classical normalisation \(\Lambda(s,\chi_{-3})=(3/\pi)^{(s+1)/2}\Gamma(\tfrac{s+1}2)L(s,\chi_{-3})\).
+\(\chi_{-3}\) (odd, \(N=3\)). \(\xi(s,\chi_{-3})=(3/\pi)^{(s+1)/2}\Gamma(\tfrac{s+1}2)L(s,\chi_{-3})\). At \(s=1\), \(L(1,\chi_{-3})=\tfrac{\pi}{3\sqrt3}\), so \(\xi(1)=\tfrac3\pi\cdot\Gamma(1)\cdot\tfrac{\pi}{3\sqrt3}=\tfrac1{\sqrt3}\). At \(s=0\), \(L(0,\chi_{-3})=-\tfrac13\bigl(1\cdot1+2\cdot(-1)\bigr)=\tfrac13\), so \(\xi(0)=\bigl(\tfrac3\pi\bigr)^{1/2}\Gamma(\tfrac12)\cdot\tfrac13=\tfrac1{\sqrt3}\). \(\xi(0)=\xi(1)\) is exactly what the functional equation requires, since \(\chi_{-3}\) is real with root number \(1\). In the normalisation without the conductor, \(\Lambda(1)=\pi^{-1}\Gamma(1)\cdot\tfrac{\pi}{3\sqrt3}=\tfrac1{3\sqrt3}\) and \(\Lambda(0)=\pi^{-1/2}\Gamma(\tfrac12)\cdot\tfrac13=\tfrac13\); they satisfy \(\Lambda(0)=3^{1/2}\,\Lambda(1)\), which is \(\Lambda(1-s,\chi)=\varepsilon(\chi)N^{s-1/2}\Lambda(s,\bar\chi)\) at \(s=1\).
 
-- \(s=1\): \(L(1,\chi_{-3})=\tfrac{\pi}{3\sqrt3}\), so \(\Lambda(1)=\tfrac3\pi\cdot\Gamma(1)\cdot\tfrac{\pi}{3\sqrt3}=\tfrac1{\sqrt3}\).
-- \(s=0\): \(L(0,\chi_{-3})=-\tfrac13\bigl(1\cdot1+2\cdot(-1)\bigr)=\tfrac13\), so \(\Lambda(0)=\bigl(\tfrac3\pi\bigr)^{1/2}\Gamma(\tfrac12)\cdot\tfrac13=\tfrac{\sqrt3}{\sqrt\pi}\cdot\sqrt\pi\cdot\tfrac13=\tfrac1{\sqrt3}\).
+\(\chi_5=(\cdot/5)\) (even, \(N=5\)). \(\xi(s,\chi_5)=(5/\pi)^{s/2}\Gamma(s/2)L(s,\chi_5)\). At \(s=1\), \(\xi(1)=(5/\pi)^{1/2}\Gamma(\tfrac12)L(1,\chi_5)=\sqrt5\,L(1,\chi_5)=2\log\tfrac{1+\sqrt5}2\approx0.962424\) (the class number formula, [[quadratic-character-field]]). At \(s=0\), \(\Gamma(s/2)\sim2/s\) has a simple pole while \(L(0,\chi_5)=0\) (the example in [[character-parity]]); the two cancel, and \(\xi(0)=2L'(0,\chi_5)\). The root number is \(1\), so the functional equation gives \(\xi(0)=\xi(1)\), that is, \(L'(0,\chi_5)=\log\tfrac{1+\sqrt5}2\approx0.481212\); differentiating \(L(s,\chi_5)\) numerically gives the same value.
 
-\(\Lambda(0)=\Lambda(1)\), exactly as the functional equation \(\Lambda(s)=\Lambda(1-s)\) requires when the root number is \(\varepsilon(\chi_{-3})=1\) and \(\bar\chi_{-3}=\chi_{-3}\). In Mathlib's normalisation, \(\Lambda_{\mathrm M}(1)=\pi^{-1}\Gamma(1)\cdot\tfrac{\pi}{3\sqrt3}=\tfrac1{3\sqrt3}\) and \(\Lambda_{\mathrm M}(0)=\pi^{-1/2}\Gamma(\tfrac12)\cdot\tfrac13=\tfrac13\), which satisfy Mathlib's form \(\Lambda_{\mathrm M}(0)=3^{1/2}\,\varepsilon\,\Lambda_{\mathrm M}(1)\).
+Trivial zeros. For an odd character, \(\Gamma((s+1)/2)\) has poles at \(s=-1,-3,\dots\) while \(\xi\) is finite there, so \(L(-1,\chi_{-3})=L(-3,\chi_{-3})=\dots=0\).
 
-**\((\cdot/5)\) (even, \(N=5\)).** \(\Lambda(s,\chi_5)=(5/\pi)^{s/2}\Gamma(s/2)L(s,\chi_5)\). At \(s=1\): \(\Lambda(1)=(5/\pi)^{1/2}\Gamma(\tfrac12)L(1,\chi_5)=\sqrt5\,L(1,\chi_5)=2\log\tfrac{1+\sqrt5}2\approx0.962424\) (class number formula, [[quadratic-character-field]]). At \(s=0\): \(\Gamma(s/2)\sim2/s\) has a pole while \(L(0,\chi_5)=0\) (the example in [[character-parity]]); the two cancel and \(\Lambda(0)=2L'(0,\chi_5)\). The root number is 1, so the functional equation gives \(\Lambda(0)=\Lambda(1)\), i.e. \(L'(0,\chi_5)=\log\tfrac{1+\sqrt5}2\approx0.481212\); differentiating directly with mpmath gives the same value. This shows that the poles of the Gamma factor and the trivial zeros must cancel exactly for \(\Lambda\) to be entire.
-
-**Trivial zeros.** For an odd character, \(\Gamma((s+1)/2)\) has poles at \(s=-1,-3,\dots\) while \(\Lambda\) is finite there, so \(L(-1,\chi_{-3})=L(-3,\chi_{-3})=\dots=0\).
-
-A numerical check of the functional equation for all primitive characters of modulus at most 30 (in the classical normalisation) is in the [Computations section](#/computations?at=functional-equations).
+A numerical check of the functional equation for all primitive characters of modulus at most \(30\) (in the normalisation \(\xi\)) is in the [computations](#/computations?at=functional-equations).
 
 ## Role in this problem
 
-- **The first step of the endgame.** This site's certified `RHAudit.prim_reflect` first uses `LFunction_eq_completed_div_gammaFactor` (here \(s\neq0\)) to write a zero \(L(\psi,s)=0\) in the strip as \(\Lambda_{\mathrm M}(\psi,s)/\gamma_\psi(s)=0\), then gets \(\Lambda_{\mathrm M}(\psi,s)=0\) from `RHAudit.gamma_ne_zero` (\(\gamma_\psi(s)\neq0\) for \(\operatorname{Re}s>0\)), reflects with the functional equation, and finally returns to \(L\) with the same identity at \(1-s\) ([[critical-line-primitive]], [[endgame-reduction]]) {{status:certified}}.
-- **Why \(s=0\) is excluded.** For modulus 1, \(\Lambda_{\mathrm M}\) has a pole at \(s=0\) while \(\zeta(0)=-\tfrac12\) is finite, so \(L=\Lambda/\gamma\) fails there; the endgame works inside the strip and avoids this automatically.
-- **The Mellin transforms of Part I.** The Mellin transform of the smoothed function \(G_\chi\) is \(-\tfrac{L'}{L}(s,\chi)\cdot\tfrac1{s(s-1)}\) plus a correction ([[smoothed-chebyshev-functions]], [[mellin-transform]]); its poles in \(\operatorname{Re}s>0\) are exactly at the zeros of \(L(s,\chi)\), and this uses precisely property 3: in the right half-plane the Gamma factor creates no extra poles or zeros {{status:paper}}.
+The endgame of the proof route uses the completed L-function in the critical strip. Let \(\psi\) be primitive, \(0<\operatorname{Re}s<1\) and \(L(s,\psi)=0\). By the second point, \(\Lambda(s,\psi)=0\); the functional equation gives \(\Lambda(1-s,\bar\psi)=0\); \(1-s\) also lies in the right half-plane, and the second point once more gives \(L(1-s,\bar\psi)=0\). If \(\operatorname{Re}s<\tfrac12\), then \(\operatorname{Re}(1-s)>\tfrac12\), which contradicts non-vanishing on the half-plane \(\operatorname{Re}s>\tfrac12\). So non-vanishing on the half-plane implies that all zeros in the critical strip lie on the critical line ([[critical-line-primitive]], [[endgame-reduction]]). This uses only that the gamma factor does not vanish on the right half-plane, and no cancellation in the left half-plane.
+
+The Mellin transform of the smoothed Chebyshev functions uses the ordinary logarithmic derivative \(L'/L\), not the completed L-function; its poles in \(\operatorname{Re}s>0\) come directly from the zeros of \(L(s,\chi)\) and \(L(s,\bar\chi)\) ([[dirichlet-l-function]], [[smoothed-chebyshev-functions]]).
 
 ## Common pitfalls
 
-- **Do not mix the two normalisations.** The functional equation of the classical \(\Lambda\) is \(\Lambda(s,\chi)=\varepsilon(\chi)\Lambda(1-s,\bar\chi)\); Mathlib's \(\Lambda_{\mathrm M}\) has an extra factor \(N^{s-1/2}\). Applying the functional equation of one normalisation to the other is off by a power of \(N\).
-- **The Gamma factor is not harmless in the left half-plane.** On \(\operatorname{Re}s\le0\), \(\gamma_\chi\) has poles and \(L=\Lambda/\gamma_\chi\) vanishes there; so the zeros of the completed L-function correspond only to the non-trivial zeros of the L-function, and property 3 holds only in the right half-plane.
+Do not mix the two normalisations: the functional equation of \(\xi\) has no power of the conductor, while that of \(\Lambda\) has the extra factor \(N^{s-1/2}\); applying the formula of one normalisation to the other is off by a power of \(N\).
+
+The gamma factor is not harmless in the left half-plane: at \(s=-\mathfrak a-2k\), \(\gamma_\chi\) has a pole, and the order of \(L\) is one more than that of \(\Lambda\). So “\(L\) and \(\Lambda\) have the same zeros” holds only in the right half-plane.
 
 ## Sources
 
-- Davenport 2000 (*Multiplicative Number Theory*): Gamma factors, completed L-functions and theta functions.
-- Mathlib (pinned version, tag v4.33.1): `Mathlib/NumberTheory/LSeries/DirichletContinuation.lean` (`gammaFactor`, `completedLFunction`, `completedLFunction_modOne_eq`, `differentiable_completedLFunction`, `LFunction_eq_completed_div_gammaFactor`).
-- Main-line paper (paper-adriazola-route) §2.1 (the Mellin transforms of \(G_\chi\) in (2.4)–(2.5)).
-- Archive: `src/Formalism/GammaFactorNonvanishing/CritLine.lean`.
-- This repository: `lean/Solution/Endgame.lean` (`RHAudit.gamma_ne_zero`, `RHAudit.prim_reflect`), `lean/comparator/endgame.json`.
+- Davenport 2000: gamma factors, \(\xi(s,\chi)\) and theta series, trivial zeros.
+- Iwaniec–Kowalski 2004: completed L-functions and the local factor at infinity.
+- Tate 1967: local zeta integrals.

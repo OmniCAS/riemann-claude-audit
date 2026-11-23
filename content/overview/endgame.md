@@ -11,9 +11,9 @@
 
 ## 用到的标准事实
 
-\(\zeta\) 的函数方程 \(\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\tfrac{\pi s}{2})\zeta(s)\)（\(s\notin\{0,-1,-2,\dots\}\)，\(s\neq1\)）；\(\zeta(0)=-\tfrac12\) 且 \(\zeta\) 在 \(\operatorname{Re}s\ge1\) 上不为零；\(\Gamma(s)\) 与 \(\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)\) 在 \(\operatorname{Re}s>0\) 上不为零；模 1 的特征给出 \(\zeta\)；诱导特征的欧拉因子关系；本原特征的完全 \(L\) 函数 \(\Lambda(s,\chi)=\gamma_\chi(s)L(s,\chi)\) 满足 \(\Lambda(1-s,\chi)=\epsilon(\chi)N^{s-1/2}\Lambda(s,\chi^{-1})\)，其中 \(\gamma_\chi\) 是 \(\Gamma_{\mathbb R}(s)\) 或 \(\Gamma_{\mathbb R}(s+1)\)；\(\chi^{-1}\) 本原当且仅当 \(\chi\) 本原；\(\lvert\chi(n)\rvert\le1\)。这些都在 Mathlib 中 {{status:code-review}}。
+\(\zeta\) 的函数方程 \(\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\tfrac{\pi s}{2})\zeta(s)\)（\(s\notin\{0,-1,-2,\dots\}\)，\(s\neq1\)）；\(\zeta(0)=-\tfrac12\) 且 \(\zeta\) 在 \(\operatorname{Re}s\ge1\) 上不为零；\(\Gamma(s)\) 与 \(\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)\) 在 \(\operatorname{Re}s>0\) 上不为零；模 1 的特征给出 \(\zeta\)；诱导特征的 Euler 因子关系；本原特征的完全 \(L\) 函数 \(\Lambda(s,\chi)=\gamma_\chi(s)L(s,\chi)\) 满足 \(\Lambda(1-s,\chi)=\epsilon(\chi)N^{s-1/2}\Lambda(s,\chi^{-1})\)，其中 \(\gamma_\chi\) 是 \(\Gamma_{\mathbb R}(s)\) 或 \(\Gamma_{\mathbb R}(s+1)\)；\(\chi^{-1}\) 本原当且仅当 \(\chi\) 本原；\(\lvert\chi(n)\rvert\le1\)。这些都在 Mathlib 中 {{status:code-review}}。
 
-## 欧拉因子与伽马因子
+## Euler 因子与伽马因子
 
 **引理 1.** 若 \(\operatorname{Re}s>0\)，则对每个特征 \(\psi\) 与素数 \(p\)，\(1-\psi(p)p^{-s}\neq0\)。因为 \(\lvert\psi(p)p^{-s}\rvert\le p^{-\operatorname{Re}s}<1\) {{status:certified}}。
 
@@ -45,7 +45,7 @@
 
 **命题 6（全体特征）.** 设 \((\mathrm{ZF}\ast)\)。对任意 Dirichlet 特征 \(\chi\)，若 \(L(s,\chi)=0\) 且 \(0<\operatorname{Re}s<1\)，则 \(\operatorname{Re}s=\tfrac12\) {{status:certified}}。
 
-*证明.* 设 \(\psi\) 是诱导 \(\chi\) 的本原特征。\(s\neq1\)，所以 \(0=L(s,\chi)=L(s,\psi)\prod_{p\mid N}(1-\psi(p)p^{-s})\)；由引理 1，各欧拉因子不为零，故 \(L(s,\psi)=0\)，再用命题 5。∎
+*证明.* 设 \(\psi\) 是诱导 \(\chi\) 的本原特征。\(s\neq1\)，所以 \(0=L(s,\chi)=L(s,\psi)\prod_{p\mid N}(1-\psi(p)p^{-s})\)；由引理 1，各 Euler 因子不为零，故 \(L(s,\psi)=0\)，再用命题 5。∎
 
 ## Lean 中的核验
 

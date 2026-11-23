@@ -1,57 +1,47 @@
 ## 陈述
 
-**Dedekind \(\zeta\) 函数。** 设 \(K\) 是数域，\(n=[K:\mathbb Q]=r_1+2r_2\)（\(r_1\) 个实嵌入、\(r_2\) 对复嵌入），\(\mathcal O_K\) 是整数环，\(d_K\) 是判别式。对 \(\operatorname{Re}s>1\)，
+把有理数域换成数域 \(K\) 时，素理想取代素数。记 \(\mathcal O_K\) 为整数环，\(N\mathfrak a=|\mathcal O_K/\mathfrak a|\) 为非零整理想的范数。**数域的泽塔函数**（Dedekind zeta function）在 \(\operatorname{Re}s>1\) 上可写成理想和或素理想乘积。
 \[
-\zeta_K(s)=\sum_{\mathfrak a\neq0}N\mathfrak a^{-s}=\prod_{\mathfrak p}\bigl(1-N\mathfrak p^{-s}\bigr)^{-1},
+\zeta_K(s)=\sum_{\mathfrak a\ne0}(N\mathfrak a)^{-s}
+=\prod_{\mathfrak p}(1-(N\mathfrak p)^{-s})^{-1}.
 \]
-和遍历 \(\mathcal O_K\) 的非零理想，积遍历非零素理想。经典结果：\(\zeta_K\) 延拓为 \(\mathbb C\) 上的亚纯函数，只在 \(s=1\) 有单极点；完全函数 \(\Lambda_K(s)=|d_K|^{s/2}\Gamma_{\mathbb R}(s)^{r_1}\Gamma_{\mathbb C}(s)^{r_2}\zeta_K(s)\)（\(\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)\)，\(\Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s)\)）满足 \(\Lambda_K(1-s)=\Lambda_K(s)\)。\(\Lambda_K\) 的零点称为 \(\zeta_K\) 的非平凡零点，都在开带 \(0<\operatorname{Re}s<1\) 内。\(K=\mathbb Q\) 时 \(\zeta_K=\zeta\)。
+乘积遍历非零素理想。同一个有理素数上方可以有多个素理想，它们的范数也可能是该素数的不同次幂。这里的局部因子因此记录了素数在 \(K\) 中的分解信息。
 
-**扩展黎曼猜想（Extended Riemann Hypothesis，ERH）。** 对每个数域 \(K\)，\(\zeta_K\) 的非平凡零点都在 \(\operatorname{Re}s=\tfrac12\) 上。更一般的形式：对 \(K\) 的每个本原 Hecke 特征 \(\xi\)，Hecke \(L\) 函数 \(L(s,\xi)\)（[[hecke-l-functions]]）的非平凡零点都在 \(\operatorname{Re}s=\tfrac12\) 上；\(\xi\) 平凡时就是 \(\zeta_K\)。
-
-**自守 \(L\) 函数的 GRH。** 对 \(\mathrm{GL}_n(\mathbb A_K)\) 的每个酉尖自守表示 \(\pi\)，标准 \(L\) 函数 \(L(s,\pi)\)（[[automorphic-l-functions]]）的非平凡零点都在 \(\operatorname{Re}s=\tfrac12\) 上。三层陈述依次包含：\(\mathbb Q\) 上的 Dirichlet \(L\) 函数是 \(\mathrm{GL}_1\) 的情形，数域上的 Hecke \(L\) 函数是 \(\mathrm{GL}_1(\mathbb A_K)\) 的情形。
-
-这些都是公开问题 {{status:unverified}}。开发的最终陈述只涉及 Mathlib 的 `riemannZeta` 与 `DirichletCharacter.LFunction`，即 \(\zeta\) 与 Dirichlet \(L\) 函数（[[grh-dirichlet]]、[[final-statement-critical-line-all]]），没有任何数域或 Hecke 特征 {{status:code-review}}。公告说方法“很容易”推广到 GRH，并预期“假以时日”也能得到 ERH；那只是预期，没有陈述，更没有证明 {{status:unverified}}。
-
-## 直观理解
-
-Dirichlet \(L\) 函数描述 \(\mathbb Q\) 上的素数在剩余类中的分布；\(\zeta_K\) 与 Hecke \(L\) 函数描述 \(K\) 的素理想按范数与“方向”的分布。它们各自的零点控制各自的误差项：ERH 给出 Chebotarev 密度定理（[[chebotarev-density]]）的平方根误差与“最小的分裂素数”一类的有效界。
-
-**Dirichlet 的 GRH 覆盖的部分。** 若 \(K/\mathbb Q\) 是 Abel 扩张，由 Kronecker–Weber 定理与导子—判别式公式，\(K\) 对应一个 Dirichlet 特征群 \(X(K)\)，并且
+记 \(d_K\) 为判别式，\(r_1\) 为实嵌入个数，\(r_2\) 为共轭复嵌入对数。把 \(\zeta_K\) 乘上
 \[
-\zeta_K(s)=\prod_{\chi\in X(K)}L(s,\chi^*),
+|d_K|^{s/2}\bigl(\pi^{-s/2}\Gamma(s/2)\bigr)^{r_1}
+\bigl(2(2\pi)^{-s}\Gamma(s)\bigr)^{r_2}
 \]
-\(\chi^*\) 是诱导 \(\chi\) 的本原特征（[[primitive-character-conductor]]）。所以 Dirichlet \(L\) 函数的 GRH 推出一切 Abel 数域的 ERH。对非 Abel 的 \(K\)，\(\zeta_K/\zeta\) 是 Artin \(L\) 函数的乘积，其中不可约高维表示的因子不是 Dirichlet \(L\) 函数的乘积；Dirichlet 的 GRH 对它们什么也不说。
+得到完备函数 \(\Lambda_K(s)\)。它亚纯延拓到全平面，在 \(s=0,1\) 处有单极点，并满足 \(\Lambda_K(s)=\Lambda_K(1-s)\)。其零点就是 \(\zeta_K\) 的非平凡零点，位于 \(0<\operatorname{Re}s<1\)。
 
-**术语不统一。** 有的文献把 Dirichlet \(L\) 函数的情形叫 ERH，有的把 Dedekind \(\zeta\) 的情形叫 GRH。本站约定：GRH 指 Dirichlet \(L\) 函数（与开发的陈述一致），ERH 指数域的 Dedekind \(\zeta\) 与 Hecke \(L\) 函数。
+**扩展黎曼猜想**（extended Riemann hypothesis，简称 ERH）在数域的泽塔函数这一层次上断言，每个数域 \(K\) 的上述零点都满足 \(\operatorname{Re}s=\tfrac12\)。还可以对 \(K\) 的酉[[hecke-l-functions|赫克 \(L\) 函数]]提出同样的猜想。平凡特征对应 \(\zeta_K\)。再往外一层，可以对一般线性群上的酉尖[[automorphic-l-functions|自守 \(L\) 函数]]的标准非平凡零点提出临界线猜想。各层次的名称在文献中有不同用法，具体的函数族决定了陈述的范围。
+
+## 证明
+
+若 \(K/\mathbb Q\) 是有限阿贝尔扩张，类域论把 \(\operatorname{Gal}(K/\mathbb Q)\) 的一维特征对应到一组本原 Dirichlet 特征 \(\chi^*\)，并给出
+\[
+\zeta_K(s)=\prod_{\chi^*}L(s,\chi^*).
+\]
+在未分歧素数处，这可以逐个局部因子理解。若该素数的弗罗贝尼乌斯元阶为 \(f\)，各特征在这个元上的值取遍 \(f\) 次单位根，每个值出现 \([K:\mathbb Q]/f\) 次。将这些值代入 Euler 因子，得到 \((1-p^{-fs})^{-[K:\mathbb Q]/f}\)，正好对应 \([K:\mathbb Q]/f\) 个范数为 \(p^f\) 的素理想。在分歧素数处只取在惯性子群上平凡的特征，同样的计算在惯性商群中进行。等式先在绝对收敛半平面成立，再由亚纯延拓推广。各因子在开临界带内全纯，因此[[grh-dirichlet|Dirichlet 情形的 GRH]]若成立，便推出阿贝尔数域的 ERH。
 
 ## 例子
 
-**\(K=\mathbb Q(i)\)。** 这里 \(X(K)=\{1,\chi_{-4}\}\)，\(\chi_{-4}\) 是模 4 的非平凡特征，\(\zeta_{\mathbb Q(i)}(s)=\zeta(s)L(s,\chi_{-4})\)。逐个 Euler 因子核对：
-- \(p=2\) 分歧，\((2)=(1+i)^2\)，左边因子 \((1-2^{-s})^{-1}\)，右边 \(\chi_{-4}(2)=0\)，相同；
-- \(p\equiv1\pmod 4\) 分裂为两个范数为 \(p\) 的素理想，左边 \((1-p^{-s})^{-2}\)，右边 \((1-p^{-s})^{-1}(1-\chi_{-4}(p)p^{-s})^{-1}\)，\(\chi_{-4}(p)=1\)；
-- \(p\equiv3\pmod 4\) 惰性，一个范数为 \(p^2\) 的素理想，左边 \((1-p^{-2s})^{-1}=(1-p^{-s})^{-1}(1+p^{-s})^{-1}\)，\(\chi_{-4}(p)=-1\)。
+取 \(K=\mathbb Q(i)\)，则 \(\zeta_K(s)=\zeta(s)L(s,\chi_{-4})\)，其中 \(\chi_{-4}\) 在模 \(4\) 的两个可逆类上分别取 \(1\) 与 \(-1\)。素数 \(5\) 分解为两个范数为 \(5\) 的素理想，所以其局部因子为
+\[
+(1-5^{-s})^{-2}=1+2\cdot 5^{-s}+3\cdot 25^{-s}+\cdots .
+\]
+范数为 \(25\) 的三个理想正是 \((2+i)^2\)、\((5)\) 和 \((2-i)^2\)。素数 \(3\) 惰性，只有一个范数为 \(9\) 的素理想。两个 Dirichlet 因子相乘也给出 \((1-3^{-s})^{-1}(1+3^{-s})^{-1}=(1-9^{-s})^{-1}\)。在分歧的素数 \(2\) 处，\(\chi_{-4}(2)=0\)，局部因子仅由 \(\zeta\) 提供。
 
-系数上：范数为 \(n\) 的理想个数是 \(\sum_{d\mid n}\chi_{-4}(d)\)。\(n=25\) 时是 \(1+1+1=3\)，对应 \((2+i)^2,(2-i)^2,(5)\)。所以 \(\mathbb Q(i)\) 的 ERH 恰好是 RH 加上 \(\chi_{-4}\) 的 GRH，落在开发的陈述之内。
-
-**\(K=\mathbb Q(\sqrt[3]2)\)。** 它的 Galois 闭包的群是 \(S_3\)，\(\zeta_K(s)=\zeta(s)L(s,\rho)\)，\(\rho\) 是 \(S_3\) 的二维不可约表示。看三个素数：\(5\equiv2\pmod 3\) 时 \(x^3-2\equiv(x-3)(x^2+3x+4)\pmod 5\)，\(5\) 分成范数 \(5\) 与 \(25\) 的两个素理想，\(L(s,\rho)\) 的因子是 \((1-5^{-2s})^{-1}\)，Frobenius 的特征值是 \(\pm1\)（对换）；\(2\) 不是模 \(7\) 的立方，\(7\) 惰性，因子是 \((1+7^{-s}+7^{-2s})^{-1}\)，特征值是两个三次单位根（三阶元）；\(4^3=64\equiv2\pmod{31}\) 且 \(31\equiv1\pmod3\)，\(31\) 完全分裂，因子是 \((1-31^{-s})^{-2}\)。\(L(s,\rho)\) 等于 \(\mathbb Q(\sqrt{-3})\) 上一个三次 Hecke 特征的 \(L\) 函数，但不是 Dirichlet \(L\) 函数的乘积，所以 \(\mathbb Q(\sqrt[3]2)\) 的 ERH 不在开发的陈述之内。
+作为对照，取 \(K=\mathbb Q(\sqrt[3]{2})\)。模 \(5\) 时有分解
+\[
+X^3-2\equiv(X-3)(X^2+3X+4)\pmod5 .
+\]
+二次因子的判别式是 \(3\) 模 \(5\)，不是平方。由于 \(5\) 不整除多项式的判别式，这两个因子给出范数分别为 \(5,25\) 的素理想。于是该处的局部因子为 \((1-5^{-s})^{-1}(1-25^{-s})^{-1}\)。这个非 Galois 三次域的泽塔函数在除去 \(\zeta\) 后，剩下的是 Galois 闭包的二维表示所对应的因子，恰好在这里留下 \((1-25^{-s})^{-1}\)。
 
 ## 在本问题中的作用
 
-这一页的作用是划清范围。最终陈述 (S1)–(S5) 是 RH 与一切 Dirichlet 特征的 GRH（[[deep-statement-every-character]]）{{status:code-review}}；它们在 Lean 内核下成立只有第三方报告 {{status:third-party}}。若它们成立，上面的因子分解给出一切 Abel 数域的 ERH；这一推导是经典的，开发中没有写出 {{status:code-review}}。非 Abel 数域的 ERH 与 \(\mathrm{GL}_n\) 的 GRH 都不在陈述之内。
-
-路线内部要用到数域上的对象：虚二次域上的 Hecke 特征与它们的 \(L\) 函数、宿主域等（第三、四、八部）。它们以经典性质进入，例如开发从文献引入的陈述“Hecke \(L\) 函数是整函数且在 \(s=1\) 处不为零”（[[lit-hecke-l-entire-nonzero]]），而不是以关于它们零点位置的假设进入；这类文献陈述与原文的对照见第十部 {{status:unverified}}。公告的推广预期见[[announcement-claim]]。
-
-## 常见误区
-
-- **“GRH 推出 ERH”。** 只对 Abel 数域成立。一般数域需要 Artin \(L\) 函数乃至自守 \(L\) 函数的零点信息。
-- **名字。** 读文献时先看清“ERH”“GRH”指哪一类 \(L\) 函数；开发的陈述中只有 Dirichlet 特征。
-- **Mathlib 里还写不出 ERH。** 本站固定版本的 `NumberField.dedekindZeta` 是 \(L\) 级数本身（级数不收敛处取 0），没有解析延拓，所以 \(\zeta_K\) 的临界带零点在 Mathlib 中尚无对象可指；RH 与 Dirichlet 的 GRH 则可以直接陈述。
+阿贝尔分解说明上一节的猜想同时约束一批数域的素理想分布。一般数域的分解中会出现高维表示的因子，需要相应的零点信息来控制[[chebotarev-density|素理想的分解类型]]。在[证明路线](#/book/part-statement)的末端，[[endgame-reduction]]处理的是 Dirichlet 函数。路线内部用到数域上的赫克函数，例如[[lit-hecke-l-entire-nonzero|整性与在一点的非零性]]，使用的是经典解析性质。
 
 ## 出处
 
-- Neukirch 1999（*Algebraic Number Theory*）：Dedekind \(\zeta\) 与 Hecke \(L\) 函数的延拓与函数方程，Abel 域的 \(\zeta_K\) 分解。
-- Iwaniec–Kowalski 2004（*Analytic Number Theory*）：自守 \(L\) 函数的 GRH 与术语。
-- Lagarias–Odlyzko 1977（Effective versions of the Chebotarev density theorem）：ERH 下的有效 Chebotarev。
-- 公告（alpoge-remark）第 1 页：方法推广到 GRH、预期推广到 ERH 的说法。
-- Mathlib（本站固定版本）：`Mathlib/NumberTheory/NumberField/DedekindZeta.lean`（`NumberField.dedekindZeta`）。
-- 归档：`src/Statements.lean`、`src/Main.lean`（五条最终陈述）。
+Neukirch 1999（《Algebraic Number Theory》）。Iwaniec–Kowalski 2004（《Analytic Number Theory》）。有效素数分解估计见 Lagarias–Odlyzko 1977。

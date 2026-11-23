@@ -1,57 +1,46 @@
 ## 内容
 
-**方法。** 设 \(f\) 在带形 \(a\le\operatorname{Re}s\le c\) 的一个邻域上亚纯，在两条竖线上可积，并且有一列高度 \(T_k\to\infty\)，使水平线段 \([a\pm iT_k,\ c\pm iT_k]\) 上不含极点且 \(\int|f|\to0\)。对矩形 \([a,c]\times[-T_k,T_k]\) 用留数定理，再令 \(k\to\infty\)：
+[[perron-formula|竖线反演]]的积分线起初位于绝对收敛半平面内。若被积函数在这条线的左侧有亚纯延拓，就可以用留数定理把积分线向左移。具体地，设 \(a<c\)，\(f\) 在闭带 \(a\le\operatorname{Re}s\le c\) 的一个开邻域上亚纯，两条边界线上都没有极点。取 \(T>0\)，使高度为 \(\pm T\) 的两条水平边也没有极点。沿矩形右边向上、左边向下积分，留数定理给出
 \[
-\frac1{2\pi i}\int_{(c)}f(s)\,ds=\sum_{a<\operatorname{Re}\rho<c}\operatorname*{Res}_{s=\rho}f+\frac1{2\pi i}\int_{(a)}f(s)\,ds ,
+\frac{1}{2\pi i}\int_{c-iT}^{c+iT} f(s)\,ds
+=\frac{1}{2\pi i}\int_{a-iT}^{a+iT} f(s)\,ds
++\sum_{\substack{a<\operatorname{Re}\rho<c\\|\operatorname{Im}\rho|<T}}
+  \operatorname{Res}_{s=\rho}f(s)
++\frac{1}{2\pi i}\sum_{\pm}(\pm 1)
+ \int_{a\pm iT}^{c\pm iT} f(s)\,ds .
 \]
-若极点无穷多，右边的和按 \(|\operatorname{Im}\rho|<T_k\) 截断后取极限。左边是要研究的量（通常来自 [[perron-formula|Perron 公式]]），留数之和是主项，剩下的竖线积分是误差，或者再继续左移。
+这里的和遍及矩形内不同的极点，每个极点只取一次留数。
 
-**留数怎么算。** \(m\) 阶极点处 \(\operatorname*{Res}_\rho f=\frac1{(m-1)!}\lim_{s\to\rho}\frac{d^{m-1}}{ds^{m-1}}\bigl((s-\rho)^mf(s)\bigr)\)；实际中把各因子的 Laurent 展开相乘，读出 \((s-\rho)^{-1}\) 的系数。被积函数是 \(F(s)x^s\cdot(\text{核})\) 时，\(x^s=x^\rho e^{(s-\rho)\log x}=x^\rho\bigl(1+(s-\rho)\log x+\dots\bigr)\)：单极点给出 \(x^\rho\) 乘常数，二阶极点多出一个 \(\log x\)。
-
-## 直观理解
-
-每个奇点 \(\rho\) 贡献一项大小约 \(x^{\operatorname{Re}\rho}\) 的项；把积分线左移到 \(\operatorname{Re}s=a\)，就把积分换成了“越过的奇点之和加上一个 \(O(x^a)\) 的积分”。所以函数的奇点在哪里，系数的部分和就怎样增长：最右边的奇点给主项，零点给振荡的次要项。极点的阶反映为对数因子，留数的符号决定这一项是正是负。
+若两条竖线上的积分收敛，并且有一列 \(T\) 趋向无穷，使水平边的积分趋于零，便可沿这一列高度取极限。此时留数和按同一列矩形取极限。若还要任意改变求和顺序，则可另外证明留数和绝对收敛。保留有限高度的恒等式也很有用，此时水平积分和左边界积分可以直接列入误差。
 
 ## 例子
 
-**\(S_\zeta(x)=\sum_{n\le x}\Lambda(n)(x/n-1)\)。** 由 Perron 公式的光滑形式，对 \(c>1\)，
+对斜坡和 \(S_\zeta(x)=\sum_{n\le x}\Lambda(n)(x/n-1)\)，反演的被积函数为
 \[
-S_\zeta(x)=\frac1{2\pi i}\int_{(c)}\Bigl(-\frac{\zeta'}{\zeta}(s)\Bigr)\frac{x^s}{s(s-1)}\,ds .
+f(s)=-\frac{\zeta'(s)}{\zeta(s)}\frac{x^s}{s(s-1)}.
 \]
-被积函数在 \(s=1\) 处有二阶极点（\(-\zeta'/\zeta\) 的极点与 \(1/(s-1)\) 叠加），在 \(s=0\) 处有单极点，在 \(\zeta\) 的每个零点处有极点。
+在 \(s=1\) 处，令 \(w=s-1\)。对数导数的负值展开为 \(w^{-1}-\gamma+O(w)\)，而 \(x^s/[s(s-1)]=x[w^{-1}+\log x-1+O(w)]\)。相乘可得二阶极点的留数 \(x(\log x-1-\gamma)\)。例如在 \(x=4\) 时，这一项约为 \(-0.7637\)，而斜坡和本身约为 \(1.0594\)。这两个数的差约为 \(1.8230\)，其中还包括 \(s=0\) 处的留数 \(\zeta'(0)/\zeta(0)=\log(2\pi)\)。
 
-- **\(s=1\)。** \(-\tfrac{\zeta'}{\zeta}(s)=\tfrac1{s-1}-\gamma+O(s-1)\)，\(\tfrac1{s(s-1)}=\tfrac1{s-1}-1+O(s-1)\)，\(x^s=x\bigl(1+(s-1)\log x+O((s-1)^2)\bigr)\)。三者相乘，
-\[
-\frac{x}{(s-1)^2}\bigl(1-\gamma(s-1)\bigr)\bigl(1-(s-1)\bigr)\bigl(1+(s-1)\log x\bigr)+O(1),
-\]
-\((s-1)^{-1}\) 的系数是 \(x(\log x-1-\gamma)\)。所以留数是 \(x\log x-(1+\gamma)x\)，恰好是 \(G\) 从 \(S_\zeta\) 中减去的项：\(G(x)=S_\zeta(x)-x\log x+(1+\gamma)x\)（[[smoothed-chebyshev-functions]]；同一展开在 [[euler-mascheroni-constant]] 中以 Mellin 变换的形式出现）。
-- **\(s=0\)。** 留数是 \(-\tfrac{\zeta'}{\zeta}(0)\cdot\tfrac1{0-1}=\tfrac{\zeta'(0)}{\zeta(0)}=\log2\pi\)，因为 \(\zeta(0)=-\tfrac12\)、\(\zeta'(0)=-\tfrac12\log2\pi\)。
-- **零点 \(\rho\)（阶 \(m\)）。** \(-\zeta'/\zeta\) 在 \(\rho\) 的留数是 \(-m\)（[[identity-theorem-isolated-zeros]]），所以这一项是 \(-m\,x^\rho/(\rho(\rho-1))=m\,x^\rho/(\rho(1-\rho))\)；平凡零点 \(-2k\) 给出 \(-x^{-2k}/(2k(2k+1))\)。
+若 \(\rho\ne0,1\) 是 \(\zeta\) 的 \(m\) 重零点，则 \(f\) 在那里的留数为 \(mx^\rho/[\rho(1-\rho)]\)。特别地，第一个平凡零点 \(s=-2\) 在 \(x=4\) 时贡献 \(-4^{-2}/6=-1/96\)。这一项的符号与 \(s=0\) 处的常数项相反。
 
-把线一直左移（在零点之间选取高度 \(T_k\)，并用函数方程控制 \(\zeta'/\zeta\) 在左边的增长），得到 \(G\) 的[[explicit-formula|显式公式]]
+要得到完整的[[explicit-formula|显式公式]]，先把左边界固定在负奇数处。利用单位高度区间内的零点计数，可以选取与所有零点纵坐标相隔至少 \(c_0/\log T\) 的高度，其中 \(c_0>0\)。做法是从一个单位区间中删去各零点纵坐标附近的小区间，取足够小的 \(c_0\)，使删掉的总长度不到整个区间的长度。对数导数在这些水平边上的标准界为 \(O(\log^2 T)\)，分母则是 \(T^2\) 的量级。最后一节的[[borel-caratheodory|实部估计]]给出了在直线 \(\operatorname{Re}s=1\) 附近推导这类对数导数界的方法。非平凡零点的留数按重数求和，绝对收敛性来自 \(\sum_\rho|\rho|^{-2}<\infty\)。
+
+左边界取 \(a=-2N-1\)，就能与每个平凡零点相隔至少一个单位。函数方程的对数导数在该直线上给出 \(O(\log(2+N+|t|))\) 的界，分母的模则不小于 \((2N+1)^2+t^2\)。积分后再乘 \(x^{-2N-1}\)，就可先沿竖线积分，再让 \(N\) 趋于无穷。
+
+合在一起，所得公式对每个 \(x>1\) 成立，写成
 \[
-G(x)=\log2\pi+\sum_\rho\frac{x^\rho}{\rho(1-\rho)}-\sum_{k\ge1}\frac{x^{-2k}}{2k(2k+1)} ,
+S_\zeta(x)=x(\log x-1-\gamma)+\log(2\pi)
++\sum_\rho \frac{x^\rho}{\rho(1-\rho)}
+-\sum_{j\ge1}\frac{x^{-2j}}{2j(2j+1)}.
 \]
-零点按重数计。因为 \(\sum_\rho|\rho|^{-2}<\infty\)，这个级数绝对收敛，这正是斜坡加权的好处。数值上 \(G(10^4)\approx1.749\)，与 \(\log2\pi\approx1.838\) 只差零点的振荡项；更多数值见计算一栏。
+这里 \(\rho\) 遍及非平凡零点，按重数计。末尾的级数来自负偶整数处的平凡零点。因 \(x>1\)，末尾各项的模随 \(j\) 至少按几何级数下降。在 \(x=4\) 时，用斜坡和的直接计算减去主项和 \(\log(2\pi)\)，得到两个零点级数的合计约为 \(-0.01484\)。例如，第二个平凡零点还贡献 \(-4^{-4}/20=-1/5120\)，其余平凡零点的贡献依次更小。
 
 ## 在本问题中的作用
 
-- **\(G\) 的归一化。** 第一部定义 \(G\) 与 \(G_\chi\) 时减去的项，就是上面 \(s=1\) 处的留数；减去后 Mellin 变换在 \(s=1\) 处解析，在 \(\operatorname{Re}s>0\) 中只剩零点处的极点（[[mellin-transform-chebyshev]]）。归档的 `Formalism.Gz` 正是 \(S_\zeta(x)-x\log x+(1+\gamma)x\) {{status:code-review}}。
-- **判据不移线。** 带窗口的 Landau 判据（[[windowed-landau-criterion]]）不把积分线移过零点，也不用显式公式 {{status:paper}}。它在一个实点处展开 Mellin 变换，减去离展开点最近的极点的主部 \(R/(s-\rho)\)，再用 [[cauchy-estimates|Cauchy 估计]]控制余下的部分：这是留数计算的局部版本。最近的极点若是实的，起作用的就是它的留数的符号（[[positive-residue-real-zeros]]）。归档的极点数据 `Deduction.PoleData` 的字段 `pole` 正是要求在每个极点 \(\rho\) 附近 \(\Phi(s)=c/(s-\rho)+h(s)\)，\(c\neq0\)，\(h\) 解析，且 \(\rho\) 为实数时 \(c\) 是正实数 {{status:code-review}}。
-- **显式公式只作启发。** RH 与 \(G(x)=O(x^{1/2+\varepsilon})\) 的等价性来自上面的显式公式（[[chebyshev-normalisation-heuristic]]），论证本身只需要“上界推出零点自由”这一方向。
+这次移线说明为什么[[smoothed-chebyshev-functions|平滑误差]] \(G(x)\) 要从 \(S_\zeta(x)\) 中减去 \(x(\log x-1-\gamma)\)。在[[riemann-hypothesis|黎曼猜想]]的假设下，剩余的非平凡零点项绝对求和后为 \(O(x^{1/2})\)。
 
-## 常见误区
-
-- **水平线段要避开零点。** 零点在任意高处都有，\(T_k\) 必须选在离零点足够远的高度，否则水平积分无法估计。
-- **零点和的顺序。** 对 \(\psi(x)\) 的显式公式，\(\sum_\rho x^\rho/\rho\) 只条件收敛，必须按 \(|\operatorname{Im}\rho|<T\) 对称截断；对 \(G\) 才可以随意求和。
-- **乘积的留数不是留数的乘积。** 在二阶极点处必须把 Laurent 展开相乘到下一项；漏掉 \(-\gamma\) 或 \(-1\) 就得到错误的常数 \(1+\gamma\)。
-- **越过 \(\operatorname{Re}s=0\) 需要增长估计。** 在 \(\operatorname{Re}s<0\) 上 \(\zeta\) 按 \(|t|^{1/2-\sigma}\) 增长，只有函数方程才能给出这一估计。
+[证明路线](#/book/part-statement)在[[mellin-transform-chebyshev|变换的归一化]]中使用同一个主部计算，消去 \(s=1\) 处的极点。[[windowed-landau-criterion|窗口判据]]从剩余极点的局部主部计算高阶系数。下一节说明为何这些极点都是单极点。
 
 ## 出处
 
-- Davenport 2000（*Multiplicative Number Theory*, 3rd ed.）：\(\psi(x)\) 的显式公式与移线时的估计。
-- Ahlfors 1979（L. V. Ahlfors, *Complex Analysis*, 3rd ed., McGraw-Hill）：留数定理。
-- Titchmarsh 1986（*The Theory of the Riemann Zeta-Function*, 2nd ed.）：\(\zeta'(0)/\zeta(0)=\log2\pi\)。
-- \(\zeta\) 情形导读（paper-rubinstein-zeta）§I.1（\(G(x)\) 的数值）。
-- 主线论文（paper-adriazola-route）§2.1（\(G\) 的定义与 Mellin 变换）、§2.3 Theorem 2.4 的证明（减去最近极点的主部）、§2.6（显式公式与数值）。
-- 归档：`src/Formalism/StatementOC.lean`（`Formalism.Gz`）；`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean`（`Deduction.PoleData`）。
+Ahlfors 1979，*Complex Analysis*，留数定理。Davenport 2000，*Multiplicative Number Theory*，显式公式及移线所需的对数导数估计，第 17 章。Titchmarsh 1986，*The Theory of the Riemann Zeta-Function*，零点计数及原点处的值。paper-adriazola-route §2.1、§2.6，平滑和的主项与显式公式。
