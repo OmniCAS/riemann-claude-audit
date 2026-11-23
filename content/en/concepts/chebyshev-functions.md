@@ -59,7 +59,7 @@ Sieving the prime powers and adding up gives
 
 The prime number theorem is \(\psi(x)\sim x\) ([[prime-number-theorem]]); the Riemann Hypothesis is equivalent to \(\psi(x)=x+O(x^{1/2+\varepsilon})\) ([[rh-and-prime-error]]), with explicit constants in [[schoenfeld-bounds]]. The error \(\psi(x)-x\) is controlled by the zeros; this is the content of the [[explicit-formula]].
 
-the proof route uses the version integrated once. By partial summation \(\sum_{n\le x}\Lambda(n)(x/n-1)=x\int_1^x\psi(t)t^{-2}\,dt\), so the function \(G\) of the [[smoothed-chebyshev-functions]] can be written
+The proof route uses the version integrated once. By partial summation \(\sum_{n\le x}\Lambda(n)(x/n-1)=x\int_1^x\psi(t)t^{-2}\,dt\), so the function \(G\) of the [[smoothed-chebyshev-functions]] can be written
 \[
 G(x)=x\int_1^x\frac{\psi(t)-t}{t^2}\,dt+(1+\gamma)x .
 \]

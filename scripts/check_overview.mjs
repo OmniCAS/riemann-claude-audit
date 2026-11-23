@@ -40,24 +40,48 @@ const PAGES = {
     zh: ["两个版本的对照", "出处"],
     en: ["The two versions side by side", "Sources"],
   },
-  "ideas-problem.md": {
-    zh: ["零点与素数", "为什么难", "有限域上为什么能证明", "出处"],
-    en: ["Zeros and primes", "Why it is hard", "Why the finite-field case could be proved", "Sources"],
+  "ideas-primes-zeros.md": {
+    zh: ["误差的大小就是零点的实部", "平滑的素数和", "数值", "一侧的界就够", "出处"],
+    en: ["The size of the error is the real part of the zeros", "The smoothed prime sum", "The numbers", "One side is enough", "Sources"],
   },
-  "ideas-route.md": {
-    zh: ["一条单侧的界就够", "可除性对大小", "用一条 theta 提升链代替重数", "零点对极点：Bost 斜率不等式", "平衡给出二分之一", "出处"],
-    en: ["A one-sided bound is enough", "Divisibility against size", "A chain of theta lifts in place of multiplicity", "Zeros against poles: Bost's slope inequality", "The balance gives one half", "Sources"],
+  "ideas-why-hard.md": {
+    zh: ["已知结果离二分之一有多远", "为什么人们认为解析方法不够", "函数域里为什么能做", "椭圆曲线上的数", "出处"],
+    en: ["How far the known results are from one half", "Why analytic methods are thought not to be enough", "Why it can be done over function fields", "Numbers on elliptic curves", "Sources"],
   },
-  "ideas-extensions.md": {
-    zh: ["这一页在整理中", "出处"],
-    en: ["This page is being compiled", "Sources"],
+  "ideas-stepanov.md": {
+    zh: ["五个步骤", "重数必须便宜", "一个可以算的例子", "整数上缺什么", "出处"],
+    en: ["Five steps", "Multiplicity has to be cheap", "A computable example", "What the integers lack", "Sources"],
+  },
+  "ideas-chebyshev.md": {
+    zh: ["一个整数的两种信息", "数值", "卡在哪里", "更好的“整数”要满足什么", "出处"],
+    en: ["Two pieces of information about one integer", "The numbers", "Where it stalls", "What a better “integer” has to satisfy", "Sources"],
+  },
+  "ideas-cm-integers.md": {
+    zh: ["惰性素数处的形式群", "可除的指数恰好是平滑素数和的核", "一个数为什么不够", "换成格之间的映射", "出处"],
+    en: ["The formal group at an inert prime", "The exponent is exactly the kernel of the smoothed prime sum", "Why a single number is not enough", "Maps between lattices instead", "Sources"],
+  },
+  "ideas-chain-slopes.md": {
+    zh: ["逐项对照", "一次提升，一条链", "零点对极点：斜率不等式", "平衡给出二分之一", "类比的边界", "出处"],
+    en: ["Term by term", "One lift, and a chain of them", "Zeros against poles: the slope inequality", "The balance gives one half", "Where the analogy stops", "Sources"],
+  },
+  "ideas-family.md": {
+    zh: ["归约的五层", "单侧、带窗口的判据", "正组合：零点只相加", "辅助素数与宿主域", "分母与 Tate–Shafarevich 群", "出处"],
+    en: ["The five layers of the reduction", "A one-sided criterion on windows", "A positive combination: zeros only add up", "Auxiliary primes and the host field", "Denominators and Tate–Shafarevich groups", "Sources"],
+  },
+  "ideas-novelty.md": {
+    zh: ["各方一致认为新的", "标准的部分", "有争议的判断", "一览", "专家的态度与批评", "出处"],
+    en: ["What all accounts call new", "What is standard", "Disputed judgements", "At a glance", "Expert positions and criticism", "Sources"],
+  },
+  "ideas-explorations.md": {
+    zh: ["公告脚注里的有限域玩具", "K 理论的副产品", "Robin 型判据", "推广到其他 L 函数", "尚未回答的问题", "出处"],
+    en: ["The finite-field toy of the announcement's footnote", "A by-product in K-theory", "A Robin-type criterion", "Extensions to other L-functions", "Open questions", "Sources"],
   },
   "deep-statement.md": {
     zh: ["陈述", "顶层依赖链", "三个输入", "核验状态", "最终组装多载入的文件", "出处"],
     en: ["The statement", "The top of the dependency chain", "Its three inputs", "Status", "Files the final assembly loads in addition", "Sources"],
   },
   "endgame.md": {
-    zh: ["要推出什么", "用到的标准事实", "欧拉因子与伽马因子", "从本原特征到全部特征", "右半平面推出 RH", "临界线", "Lean 中的核验", "出处"],
+    zh: ["要推出什么", "用到的标准事实", "Euler 因子与伽马因子", "从本原特征到全部特征", "右半平面推出 RH", "临界线", "Lean 中的核验", "出处"],
     en: ["What is to be derived", "Standard facts used", "Euler factors and Gamma factors", "From primitive characters to all characters", "RH from the right half-plane", "The critical line", "The check in Lean", "Sources"],
   },
   "final-statements.md": {

@@ -1,5 +1,5 @@
 // Stable thread identifiers; view filters and reading positions are not new discussions.
-const sections = new Set(['statuses','final-statements','endgame','deep-statement','provenance','build-config','risk-scan','code-graph','community-version','third-party','our-check','timeline','open-questions','lean-reading','results','list','graph','papers','book','computations','ideas-problem','ideas-route','ideas-extensions']);
+const sections = new Set(['statuses','final-statements','endgame','deep-statement','provenance','build-config','risk-scan','code-graph','community-version','third-party','our-check','timeline','open-questions','lean-reading','results','list','graph','papers','book','computations','ideas-primes-zeros','ideas-why-hard','ideas-stepanov','ideas-chebyshev','ideas-cm-integers','ideas-chain-slopes','ideas-family','ideas-novelty','ideas-explorations']);
 export function commentPage(hash = '') {
   const raw=hash.replace(/^#/, '') || '/';
   const path=raw.split('?')[0];

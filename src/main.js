@@ -88,9 +88,15 @@ function siteNav() {
     { id: "home", href: "#/", label: tr("总览", "Home"), route: "home" },
     { id: "book", href: "#/book", label: tr("正文", "Text"), route: "book" },
     { id: "ideas", label: tr("核心思路", "Key ideas"), items: [
-      { route: "ideas-problem", href: "#/ideas-problem", label: tr("认识问题", "Understanding the problem"), hint: tr("零点决定素数；为什么难；有限域上为什么能证明", "Zeros govern primes; why it is hard; why the finite-field case could be proved") },
-      { route: "ideas-route", href: "#/ideas-route", label: tr("这条路线的核心洞见", "The core insights of this route"), hint: tr("可除性对大小、theta 提升链、斜率不等式、平衡出的二分之一", "Divisibility against size, a chain of theta lifts, the slope inequality, the balance that gives one half") },
-      { route: "ideas-extensions", href: "#/ideas-extensions", label: tr("延伸与探索", "Extensions and explorations"), hint: tr("由这次证明引出的发挥（整理中）", "Developments prompted by this proof (being compiled)") },
+      { route: "ideas-primes-zeros", href: "#/ideas-primes-zeros", label: tr("1. 素数的误差与零点", "1. The error in counting primes, and the zeros"), hint: tr("误差的大小就是零点的实部；平滑的素数和与一侧的界", "The size of the error is the real part of the zeros; the smoothed prime sum and a one-sided bound") },
+      { route: "ideas-why-hard", href: "#/ideas-why-hard", label: tr("2. 为什么难，以及函数域里为什么能做", "2. Why it is hard, and why it can be done over function fields"), hint: tr("已知结果离二分之一有多远；函数域上的证明", "How far the known results are from one half; the proof over function fields") },
+      { route: "ideas-stepanov", href: "#/ideas-stepanov", label: tr("3. Stepanov：用重数换精度", "3. Stepanov: precision bought with multiplicity"), hint: tr("辅助多项式、重数与平方根处的平衡", "The auxiliary polynomial, multiplicity and the balance at the square root") },
+      { route: "ideas-chebyshev", href: "#/ideas-chebyshev", label: tr("4. Chebyshev：可除性对大小", "4. Chebyshev: divisibility against size"), hint: tr("二项式系数的可除性与大小，以及为什么只给常数", "Divisibility and size of binomial coefficients, and why they give only constants") },
+      { route: "ideas-cm-integers", href: "#/ideas-cm-integers", label: tr("5. 新的“整数”：CM 曲线与惰性素数", "5. New “integers”: CM curves and inert primes"), hint: tr("惰性素数处的可除性正是平滑素数和的核", "Divisibility at inert primes is exactly the kernel of the smoothed prime sum") },
+      { route: "ideas-chain-slopes", href: "#/ideas-chain-slopes", label: tr("6. 用 theta 提升链代替重数", "6. A chain of theta lifts in place of multiplicity"), hint: tr("链长代替重数，斜率不等式代替零点计数，平衡给出二分之一", "Chain length for multiplicity, the slope inequality for counting zeros, the balance that gives one half") },
+      { route: "ideas-family", href: "#/ideas-family", label: tr("7. 从 zeta 函数到整个特征族", "7. From the zeta function to the whole family of characters"), hint: tr("窗口判据、正组合、辅助素数与宿主域、分母与 Ш", "The windowed criterion, positive combinations, auxiliary primes and host fields, denominators and Ш") },
+      { route: "ideas-novelty", href: "#/ideas-novelty", label: tr("8. 什么是新的，专家怎么看", "8. What is new, and how experts see it"), hint: tr("新的、标准的与有争议的成分，以及专家的态度", "The new, the standard and the disputed ingredients, and how experts see them") },
+      { route: "ideas-explorations", href: "#/ideas-explorations", label: tr("9. 由此往下：玩具模型、副产品与推广", "9. Further: toy models, by-products and generalisations"), hint: tr("有限域玩具、K 理论副产品、Robin 型判据与推广（均未经审阅）", "The finite-field toy, a K-theory by-product, a Robin-type criterion and generalisations (none reviewed)") },
     ] },
     { id: "concepts", label: tr("概念", "Concepts"), items: [
       { route: "list", href: "#/list", label: tr("概念检索", "Browse concepts"), hint: tr("按层级、类型、状态筛选全部概念，含尚未写成的", "All concepts, filtered by layer, kind and status, the unwritten ones included") },
@@ -154,9 +160,15 @@ document.addEventListener("keydown", event => { if (event.key === "Escape") clos
  */
 const guide = (file, title, subtitle, other, concepts = []) => ({ file, get title() { return tr(...title); }, get crumb() { return tr(...title); }, get subtitle() { return tr(...subtitle); }, get other() { return other.map(([route, label]) => [route, tr(...label)]); }, concepts });
 const L = {
-  ideasProblem: ["认识问题", "Understanding the problem"],
-  ideasRoute: ["这条路线的核心洞见", "The core insights of this route"],
-  ideasExtensions: ["延伸与探索", "Extensions and explorations"],
+  "ideas-primes-zeros": ["素数的误差与零点", "The error in counting primes, and the zeros"],
+  "ideas-why-hard": ["为什么难，以及函数域里为什么能做", "Why it is hard, and why it can be done over function fields"],
+  "ideas-stepanov": ["Stepanov：用重数换精度", "Stepanov: precision bought with multiplicity"],
+  "ideas-chebyshev": ["Chebyshev：可除性对大小", "Chebyshev: divisibility against size"],
+  "ideas-cm-integers": ["新的“整数”：CM 曲线与惰性素数", "New “integers”: CM curves and inert primes"],
+  "ideas-chain-slopes": ["用 theta 提升链代替重数", "A chain of theta lifts in place of multiplicity"],
+  "ideas-family": ["从 zeta 函数到整个特征族", "From the zeta function to the whole family of characters"],
+  "ideas-novelty": ["什么是新的，专家怎么看", "What is new, and how experts see it"],
+  "ideas-explorations": ["由此往下：玩具模型、副产品与推广", "Further: toy models, by-products and generalisations"],
   statuses: ["状态标签与读法", "Status labels and how to read the site"],
   final: ["五个最终定理", "The five final statements"],
   endgame: ["末端推导", "The endgame"],
@@ -174,9 +186,15 @@ const L = {
   reading: ["怎么读 Lean 陈述", "How to read the Lean statements"],
 };
 const OVERVIEW_DOCS = {
-  "ideas-problem": guide("ideas-problem", L.ideasProblem, ["零点决定素数；为什么难；有限域上为什么能证明", "Zeros govern primes; why it is hard; why the finite-field case could be proved"], [["ideas-route", L.ideasRoute], ["ideas-extensions", L.ideasExtensions]], ["riemann-hypothesis", "explicit-formula", "stepanov-method"]),
-  "ideas-route": guide("ideas-route", L.ideasRoute, ["单侧界、可除性对大小、theta 提升链、斜率不等式与平衡出的二分之一", "A one-sided bound, divisibility against size, a chain of theta lifts, the slope inequality, and the balance that gives one half"], [["ideas-problem", L.ideasProblem], ["ideas-extensions", L.ideasExtensions]], ["windowed-landau-criterion", "iterated-theta-lifts", "bost-slope-inequality", "three-error-shapes"]),
-  "ideas-extensions": guide("ideas-extensions", L.ideasExtensions, ["由这次证明引出的发挥与探索（整理中）", "Developments and explorations prompted by this proof (being compiled)"], [["ideas-problem", L.ideasProblem], ["ideas-route", L.ideasRoute]], ["stepanov-method", "cost-of-lifts-idea"]),
+  "ideas-primes-zeros": guide("ideas-primes-zeros", L["ideas-primes-zeros"], ["误差的大小就是零点的实部；平滑的素数和与一侧的界", "The size of the error is the real part of the zeros; the smoothed prime sum and a one-sided bound"], [["ideas-why-hard", L["ideas-why-hard"]]], ["explicit-formula", "smoothed-chebyshev-functions", "windowed-landau-criterion"]),
+  "ideas-why-hard": guide("ideas-why-hard", L["ideas-why-hard"], ["已知结果离二分之一有多远；函数域上的证明", "How far the known results are from one half; the proof over function fields"], [["ideas-primes-zeros", L["ideas-primes-zeros"]], ["ideas-stepanov", L["ideas-stepanov"]]], ["zero-free-region-zeta", "weil-conjectures", "hasse-weil-bound"]),
+  "ideas-stepanov": guide("ideas-stepanov", L["ideas-stepanov"], ["辅助多项式、重数与平方根处的平衡", "The auxiliary polynomial, multiplicity and the balance at the square root"], [["ideas-why-hard", L["ideas-why-hard"]], ["ideas-chebyshev", L["ideas-chebyshev"]]], ["stepanov-method", "bombieri-stepanov", "hasse-weil-bound"]),
+  "ideas-chebyshev": guide("ideas-chebyshev", L["ideas-chebyshev"], ["二项式系数的可除性与大小，以及为什么只给常数", "Divisibility and size of binomial coefficients, and why they give only constants"], [["ideas-stepanov", L["ideas-stepanov"]], ["ideas-cm-integers", L["ideas-cm-integers"]]], ["chebyshev-erdos-divisibility", "chebyshev-functions"]),
+  "ideas-cm-integers": guide("ideas-cm-integers", L["ideas-cm-integers"], ["惰性素数处的可除性正是平滑素数和的核", "Divisibility at inert primes is exactly the kernel of the smoothed prime sum"], [["ideas-chebyshev", L["ideas-chebyshev"]], ["ideas-chain-slopes", L["ideas-chain-slopes"]]], ["inert-prime-identity", "inert-prime-credit", "complex-multiplication"]),
+  "ideas-chain-slopes": guide("ideas-chain-slopes", L["ideas-chain-slopes"], ["链长代替重数，斜率不等式代替零点计数，平衡给出二分之一", "Chain length for multiplicity, the slope inequality for counting zeros, the balance that gives one half"], [["ideas-cm-integers", L["ideas-cm-integers"]], ["ideas-family", L["ideas-family"]]], ["iterated-theta-lifts", "bost-slope-inequality", "three-error-shapes"]),
+  "ideas-family": guide("ideas-family", L["ideas-family"], ["窗口判据、正组合、辅助素数与宿主域、分母与 Ш", "The windowed criterion, positive combinations, auxiliary primes and host fields, denominators and Ш"], [["ideas-chain-slopes", L["ideas-chain-slopes"]], ["ideas-novelty", L["ideas-novelty"]]], ["windowed-landau-criterion", "argument-architecture", "sha-window-bound-v"]),
+  "ideas-novelty": guide("ideas-novelty", L["ideas-novelty"], ["新的、标准的与有争议的成分，以及专家的态度", "The new, the standard and the disputed ingredients, and how experts see them"], [["ideas-family", L["ideas-family"]], ["ideas-explorations", L["ideas-explorations"]]], ["iterated-lifts-multiplicity-idea", "vandiver-weakening-idea"]),
+  "ideas-explorations": guide("ideas-explorations", L["ideas-explorations"], ["有限域玩具、K 理论副产品、Robin 型判据与推广（均未经审阅）", "The finite-field toy, a K-theory by-product, a Robin-type criterion and generalisations (none reviewed)"], [["ideas-novelty", L["ideas-novelty"]]], ["stepanov-method", "robin-criterion"]),
   statuses: guide("statuses", L.statuses, ["八个状态标签、它们的强弱、出处的写法与尚未写成的页面", "The eight status labels, their order of strength, how sources are cited, and pages not yet written"], [["timeline", L.timeline], ["open-questions", L.open]], ["final-statement-rh", "endgame-reduction", "three-state-summary"]),
   "final-statements": guide("final-statements", L.final, ["Main.lean 的五个定理读成数学：只用 Mathlib 的定义，没有偷换名字", "The five theorems of Main.lean as mathematics: Mathlib's definitions only, no name swapped"], [["endgame", L.endgame], ["lean-reading", L.reading], ["third-party", L.third]], ["final-statement-rh", "final-statement-nonvanishing", "mathlib-riemann-hypothesis", "riemann-zeta-function", "dirichlet-character", "dirichlet-l-function"]),
   endgame: guide("endgame", L.endgame, ["从半平面非零推出五个最终陈述：完整的短证明，Lean 版本经本站 comparator 认证", "The five final statements from half-plane non-vanishing: a complete short proof, whose Lean version is certified by our comparator check"], [["deep-statement", L.deep], ["our-check", L.ours]], ["endgame-reduction", "functional-equation-zeta", "dirichlet-l-function", "deep-statement-every-character"]),
@@ -478,7 +496,7 @@ function viewHome() {
       ${entry("#/book/g-intro", tr("导读", "Guide"), tr("黎曼猜想说什么，怎样读这本书", "What the hypothesis says, and how to read this book"), tr("问题的陈述与意义、全书的组织，以及不同背景的读者从哪里读起。", "The statement and its meaning, how the book is organised, and where readers of different backgrounds can start."))}
       ${entry("#/book/part-problem", tr("问题本身", "The problem itself"), tr("zeta 函数、黎曼猜想与素数", "The zeta function, the hypothesis and the primes"), tr("zeta 函数与 L 函数、素数定理与显式公式、等价形式、已知结果、有限域上的类比与历史上的思路，按教材的方式写。", "The zeta function and L-functions, the prime number theorem and the explicit formula, equivalent forms, known results, the analogue over finite fields and the historical approaches, written as a textbook."))}
       ${entry("#/book/part-event", tr("核验与代码", "Verification and code"), tr("2026 年的 Lean 证明：陈述与核验现状", "The 2026 Lean proof: statements and the state of verification"), tr("声称了什么、最终陈述是什么、谁核验了什么、代码有多大。", "What is claimed, what the final statements are, who checked what, and how large the code is."))}
-      ${entry("#/ideas-route", tr("核心思路", "Key ideas"), tr("这条路线的核心洞见", "The core insights of this route"), tr("单侧界、可除性对大小、theta 提升链、斜率不等式，以及平衡出的二分之一；每一条都链接到正文。", "A one-sided bound, divisibility against size, a chain of theta lifts, the slope inequality, and the balance that gives one half; each linked into the text."))}
+      ${entry("#/ideas-chain-slopes", tr("核心思路", "Key ideas"), tr("这条路线的核心洞见", "The core insights of this route"), tr("单侧界、可除性对大小、theta 提升链、斜率不等式，以及平衡出的二分之一；每一条都链接到正文。", "A one-sided bound, divisibility against size, a chain of theta lifts, the slope inequality, and the balance that gives one half; each linked into the text."))}
       ${entry("#/computations", tr("计算", "Computations"), tr("把书中的数学算出来", "The mathematics of the book, computed"), tr("零点、素数和、显式公式与有限域上的点数等计算，标为计算，不是证明。", "Computations of zeros, prime sums, the explicit formula, point counts over finite fields and more; labelled as computations, not proofs."))}
       ${entry("#/path", tr("阅读路径", "Reading path"), tr("初读者的阅读路径", "The beginner's reading path"), tr(`${readingPath.steps.length} 步，每一步写明为什么此时读它。`, `${readingPath.steps.length} steps, each saying why to read it now.`))}
     </section>`;
@@ -566,7 +584,7 @@ function viewHome() {
             <div class="actions">
               <a class="button primary" href="#/book/g-intro">${tr("从导读读起", "Start with the guide")}</a>
               <a class="button" href="#/book/part-problem">${tr("问题本身", "The problem itself")}</a>
-              <a class="button" href="#/ideas-route">${tr("核心思路", "Key ideas")}</a>
+              <a class="button" href="#/ideas-chain-slopes">${tr("核心思路", "Key ideas")}</a>
               <a class="button" href="#/book/part-statement">${tr("证明路线", "The proof route")}</a>
               <a class="button" href="#/book/ap-status">${tr("核验现状", "State of verification")}</a>
               <a class="button" href="#/computations">${tr("计算", "Computations")}</a>

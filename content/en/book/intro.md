@@ -13,6 +13,6 @@ The chapters are numbered continuously from 0 and the appendices by letter; the 
 - [Verification and code](#/book/part-event): what happened, the five final statements, the state of verification (how far the checks done by others have got, and how the parties word it), and the background on Lean and Mathlib needed to read the statements.
 - [The appendices](#/book/part-appendix): results and Lean anchors, the reconstructions compared, statements without a known reference, and the internal packages not yet read; then the timeline, the third-party checks and ours, the conventions for status labels, and the provenance, size and structure of the code.
 
-Besides the text, the three short pages of [Key ideas](#/ideas-route) present an understanding of the problem itself, the core insights of this route, and the extensions and explorations prompted by this proof.
+Besides the text, the nine short pages of [Key ideas](#/ideas-primes-zeros) present an understanding of the problem itself, the core insights of this route, and the extensions and explorations prompted by this proof.
 
 A first reader can start with the introduction; a reader who wants to go straight to the proof route can follow the [reading path](#/path) through the smallest set of concepts needed for the main line.
