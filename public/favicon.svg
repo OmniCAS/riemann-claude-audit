@@ -1,20 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-labelledby="favicon-title">
+  <title id="favicon-title">Riemann Hypothesis critical strip</title>
   <style>
-    .bg { fill: #dcefea; }
-    .edge { stroke: #0d6b63; stroke-width: 1.6; fill: none; }
-    .line { stroke: #0d6b63; stroke-width: 2; stroke-dasharray: 2.2 1.8; }
-    .zero { fill: #a14f1a; }
+    .bg { fill: #f3eee4; }
+    .strip { fill: #d7eee9; }
+    .edge { stroke: #123d48; stroke-width: 1.4; fill: none; }
+    .line { stroke: #123d48; stroke-width: 1.8; stroke-dasharray: 2.1 1.6; }
+    .orbit { stroke: #0b7772; stroke-width: 1.25; fill: none; opacity: .8; }
+    .zero { fill: #d96743; }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: #16302d; }
-      .edge, .line { stroke: #5fc4b6; }
-      .zero { fill: #f0a66b; }
+      .bg { fill: #10272f; }
+      .strip { fill: #1a4145; }
+      .edge, .line { stroke: #8bd1c4; }
+      .orbit { stroke: #54c0b0; }
+      .zero { fill: #f1a06e; }
     }
   </style>
   <rect class="bg" x="1" y="1" width="30" height="30" rx="7" />
-  <path class="edge" d="M9 5.5V26.5M23 5.5V26.5" />
+  <path class="strip" d="M8.5 5.5H23.5V26.5H8.5Z" />
+  <path class="edge" d="M8.5 5.5V26.5M23.5 5.5V26.5" />
+  <path class="orbit" d="M4.7 12.1C8.1 8.4 11.7 7.2 16 8.1C20.3 9 23.9 10.7 27.3 14.1" />
+  <path class="orbit" d="M4.7 19.9C8.1 23.6 11.7 24.8 16 23.9C20.3 23 23.9 21.3 27.3 17.9" />
   <path class="line" d="M16 4V28" />
-  <circle class="zero" cx="16" cy="8.5" r="2" />
-  <circle class="zero" cx="16" cy="14" r="2" />
-  <circle class="zero" cx="16" cy="18.5" r="2" />
-  <circle class="zero" cx="16" cy="24.5" r="2" />
+  <circle class="zero" cx="16" cy="8.5" r="1.8" />
+  <circle class="zero" cx="16" cy="14" r="1.8" />
+  <circle class="zero" cx="16" cy="18.5" r="1.8" />
+  <circle class="zero" cx="16" cy="24.5" r="1.8" />
 </svg>

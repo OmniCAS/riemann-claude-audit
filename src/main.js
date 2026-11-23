@@ -110,8 +110,8 @@ function siteNav() {
 
 /** The text of the page frame outside #app (brand, search box, buttons) in the current language. */
 function localizeChrome() {
-  document.querySelector(".brand-text strong").textContent = tr("黎曼猜想：一份声称的 Lean 证明", "The Riemann Hypothesis: a claimed Lean proof");
-  document.querySelector(".brand-text small").textContent = tr("导读 · 核验 · 计算", "a guide · verification · computations");
+  document.querySelector(".brand-text strong").textContent = tr("黎曼猜想：Lean 路线与核验", "The Riemann Hypothesis: a Lean route and verification");
+  document.querySelector(".brand-text small").textContent = tr("路线 · 证据 · 计算", "route · evidence · computations");
   searchInput.placeholder = tr("搜索概念、条目、正文…", "Search concepts, items, text…");
   themeButton.title = tr("切换明暗主题", "Light / dark theme");
   const langButton = document.querySelector("#lang");
@@ -193,7 +193,7 @@ const OVERVIEW_DOCS = {
 };
 
 const app = document.querySelector("#app");
-const siteName = () => tr("黎曼猜想：一份声称的 Lean 证明", "The Riemann Hypothesis: a claimed Lean proof");
+const siteName = () => tr("黎曼猜想：Lean 路线与核验", "The Riemann Hypothesis: a Lean route and verification");
 // The default focus of the dependency graph.
 const MAIN_CONCEPT = byId.has("deep-statement-every-character") ? "deep-statement-every-character" : concepts[0]?.id;
 
