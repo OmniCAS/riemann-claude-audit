@@ -1,58 +1,41 @@
 ## 定义
 
-设 \(M\mid N\)，\(\chi'\) 是模 \(M\) 的 [[dirichlet-character|Dirichlet 特征]]。**由 \(\chi'\) 诱导的模 \(N\) 特征**（也说把 \(\chi'\) 提升到模 \(N\)、改变模数）是复合 \((\mathbb Z/N)^\times\to(\mathbb Z/M)^\times\xrightarrow{\chi'}\mathbb C^\times\)，作为 \(\mathbb Z\) 上的函数：
-
+设 \(M\mid N\)，\(\chi'\) 是模 \(M\) 的 [[dirichlet-character|Dirichlet 特征]]。复合映射 \((\mathbb Z/N\mathbb Z)^\times\to(\mathbb Z/M\mathbb Z)^\times\xrightarrow{\ \chi'\ }\mathbb C^\times\) 是模 \(N\) 的特征，称为**由 \(\chi'\) 诱导的模 \(N\) 特征**（the character modulo \(N\) induced by \(\chi'\)）；把 \(\chi'\) 换成它，也叫把模数从 \(M\) 提升到 \(N\)。作为整数上的函数，
 \[
 \chi(n)=\begin{cases}\chi'(n), & \gcd(n,N)=1,\\ 0, & \gcd(n,N)>1.\end{cases}
 \]
 
-于是 \(\chi\) 与 \(\chi'\) 只在这样的整数 \(n\) 上不同：\(n\) 与 \(M\) 互素，但被某个整除 \(N\)、不整除 \(M\) 的素数 \(p\) 整除；在那里 \(\chi'(n)\neq0=\chi(n)\)。特别地，若 \(M\) 与 \(N\) 的素因子相同，则 \(\chi=\chi'\) 作为 \(\mathbb Z\) 上的函数。
+所以 \(\chi\) 与 \(\chi'\) 只在这样的整数 \(n\) 上不同：\(n\) 与 \(M\) 互素，但被某个整除 \(N\)、不整除 \(M\) 的素数整除。在那里 \(\chi'(n)\neq0\)，而 \(\chi(n)=0\)。提升模数时，新加入的素数的倍数不再是单位，从剩余类中被拿掉，特征在它们上的值只能是 \(0\)。特别地，若 \(M\) 与 \(N\) 的素因子相同，则 \(\chi\) 与 \(\chi'\) 是同一个函数。
 
-**性质。**
+提升有下面这些性质。它是特征群之间的单同态：约化映射是满射，所以不同的 \(\chi'\) 提升后仍不同；特别地，\(\chi'\) 提升为主特征 \(\mathbf 1_N\) 当且仅当 \(\chi'=\mathbf 1_M\)。提升可以复合：\(M\mid M'\mid N\) 时，先提升到 \(M'\) 再提升到 \(N\)，等于直接提升到 \(N\)。提升不改变[[primitive-character-conductor|导子]]，不改变诱导它的本原特征，也不改变[[character-parity|奇偶性]]。每个模 \(N\) 的特征 \(\chi\) 都由唯一的本原特征 \(\chi^*\)（模 \(f(\chi)\)）诱导。
 
-- 提升是群同态，并且是单射：不同的 \(\chi'\) 提升后仍不同（约化映射是满射）。平凡特征提升为平凡特征，反之，提升后是平凡特征的只有平凡特征：\(\chi'\) 提升为 \(\mathbf 1_N\) 当且仅当 \(\chi'=\mathbf 1_M\)。
-- 提升可以复合：\(M\mid M'\mid N\) 时，先提升到 \(M'\) 再到 \(N\) 等于直接提升到 \(N\)。
-- 提升不改变[[primitive-character-conductor|导子]]，也不改变诱导它的本原特征；不改变[[character-parity|奇偶性]]。
-- 每个模 \(N\) 的特征 \(\chi\) 都是由唯一的本原特征 \(\chi^*\)（模 \(f(\chi)\)）诱导的。
-- 不同模数的特征相乘：\(\chi_1\) 模 \(N_1\)、\(\chi_2\) 模 \(N_2\)，先都提升到 \(\operatorname{lcm}(N_1,N_2)\) 再相乘；乘积的本原特征只依赖于 \(\chi_1^*,\chi_2^*\)。
-
-Mathlib 中提升是 `changeLevel (hm : n ∣ m) : DirichletCharacter R n →* DirichletCharacter R m`，相关的有 `changeLevel_eq_one_iff`、`changeLevel_trans`、`conductor_changeLevel`、`primitiveCharacter_changeLevel_apply`；`FactorsThrough χ d` 说 \(\chi\) 是某个模 \(d\) 特征的提升。
-
-## 直观理解
-
-改变模数只是记账：额外的素数 \(p\mid N\)、\(p\nmid M\) 被宣布为“不允许的”，\(\chi\) 在它们的倍数上取 0。全部的数学信息都在本原特征里；同一个本原特征在不同模数下有许多副本，彼此相差有限个 Euler 因子（[[l-function-imprimitive-factors]]）。
+不同模数的特征相乘时，先把两者都提升到模数的最小公倍数再相乘。乘积诱导自的本原特征只依赖于两个因子的本原特征。若两个本原特征的导子互素，乘积本身就是本原的，导子为两者之积。
 
 ## 例子
 
-**模 3 提升到模 15。** \(\chi_{-3}(n)=1,-1,0\) 对应 \(n\equiv1,2,0\pmod3\)。提升到模 15 后，在 \((\mathbb Z/15)^\times=\{1,2,4,7,8,11,13,14\}\) 上的值依次为
+模 \(3\) 提升到模 \(15\)。\(\chi_{-3}(n)\) 在 \(n\equiv1,2,0\pmod3\) 时分别为 \(1,-1,0\)。提升后，在 \((\mathbb Z/15\mathbb Z)^\times=\{1,2,4,7,8,11,13,14\}\) 上的值依次为
 \[
 1,\ -1,\ 1,\ 1,\ -1,\ -1,\ 1,\ -1,
 \]
-与 \(\chi_{-3}\) 相同；不同之处只在 5 的倍数：例如 \(\chi_{-3}(5)=\chi_{-3}(2)=-1\)，而提升后的特征在 5 处取 0。
+与 \(\chi_{-3}\) 相同；不同之处只在 \(5\) 的倍数上。例如 \(\chi_{-3}(5)=\chi_{-3}(2)=-1\)，而提升后的特征在 \(5\) 处取 \(0\)。
 
-**模 4 提升到模 8。** \(\chi_4\) 提升为模 8 的 \(\chi_{-4}\)（见 [[dirichlet-character]] 的表）。4 与 8 的素因子都只有 2，所以两者在 \(\mathbb Z\) 上是同一个函数，\(L\) 函数也相同。
+模 \(4\) 提升到模 \(8\)。\(4\) 与 \(8\) 的素因子都只有 \(2\)，所以模 \(4\) 的非主特征与它提升到模 \(8\) 得到的 \(\chi_{-4}\) 是同一个函数，两者的 \(L\) 函数也相同。同理，模 \(9\) 的 \(6\) 阶本原特征 \(\psi\) 的立方 \(\psi^3\) 是 \(\chi_{-3}\) 提升到模 \(9\)（[[character-order-subgroup]]），两者在整数上是同一个函数。
 
-**平凡特征。** \(\mathbf 1_1\) 提升到模 6 得到 \(\mathbf 1_6\)：\(\mathbf 1_6(n)=1\) 当且仅当 \(\gcd(n,6)=1\)。
+主特征。\(\mathbf 1_1\) 提升到模 \(6\) 得到 \(\mathbf 1_6\)：\(\mathbf 1_6(n)=1\) 当且仅当 \(\gcd(n,6)=1\)。
 
-**一个幂的提升。** 模 9 的 6 阶本原特征 \(\psi\) 的立方 \(\psi^3\) 是 \(\chi_{-3}\) 提升到模 9（[[character-order-subgroup]]）；3 与 9 的素因子相同，所以 \(\psi^3\) 与 \(\chi_{-3}\) 在 \(\mathbb Z\) 上是同一个函数，但在 Mathlib 中前者是 `DirichletCharacter ℂ 9`，后者是 `DirichletCharacter ℂ 3`。
-
-**不同模数之积。** \(\chi_{-3}\)（模 3）与 \(\chi_{-4}\)（模 4）都提升到模 12 再相乘，得到模 12 唯一的本原特征（见 [[primitive-character-conductor]] 的表）：导子互素时，乘积的导子是导子之积。同理，若素数 \(q\) 不整除本原特征 \(\xi\) 的导子 \(f\)，则扭 \(\xi\cdot(\cdot/q)\) 的导子是 \(fq\)；宿主给出的扭的导子含有 \(q\)、\(d\)，原因就在这里。
+不同模数之积。\(\chi_{-3}\)（模 \(3\)）与 \(\chi_{-4}\)（模 \(4\)）都提升到模 \(12\) 再相乘，得到模 \(12\) 唯一的本原特征（见 [[primitive-character-conductor]] 的表）。同理，设 \(\xi\) 是导子为 \(f\) 的本原特征，\(q\) 与 \(d\) 是不整除 \(f\) 的两个不同奇素数，\(i,j\in\{0,1\}\)。则 \((\cdot/q)\) 与 \((\cdot/d)\) 是导子为 \(q\)、\(d\) 的本原特征，乘积 \(\xi\,(\cdot/q)^i(\cdot/d)^j\)（在模 \(fqd\) 上）由导子为 \(f\,q^i\,d^j\) 的本原特征诱导：素数 \(q\) 只在 \(i=1\) 时出现在导子中，\(d\) 只在 \(j=1\) 时出现。
 
 ## 在本问题中的作用
 
-- **从本原到一切特征。** 若 \(\chi\neq\mathbf 1_N\)，则诱导它的 \(\chi^*\neq\mathbf 1_1\)，因为提升是单射。这一点是必要的：(ZF) 对平凡本原特征只排除 \(s=1\)，而 (S2) 的条件是“\(\chi\neq1\) 或 \(s\neq1\)”，两边的例外必须对得上（[[zf-implies-zf-star]]、[[final-statement-nonvanishing]]）。归档的 `UpperTheory.Top.imprimitive` 完成这一步 {{status:code-review}}；本站认证的 `RHAudit.prim_zero` 用 `changeLevel_primitiveCharacter` 把一切特征的带内零点转到本原特征（[[critical-line-all]]）{{status:certified}}。
-- **Mathlib 的 Euler 因子关系**：`LFunction_changeLevel` 对提升 `changeLevel hMN χ` 陈述，假设“\(\chi\neq1\) 或 \(s\neq1\)”，排除平凡特征在极点处的约定值（[[l-function-imprimitive-factors]]）。
-- **扭。** 宿主域给出的特征是 \(\xi(a)(a/q)^i(a/d)^j\) 这样的乘积，三个因子的模数不同，都要提升到公共模数 \(N\)（[[twists-zero-free-boxes]]）。归档写成 `χ (a : ZMod ψ.N) * ((jacobiSym (a : ℤ) q : ℤ) : ℂ) ^ (i : ℕ) * ((jacobiSym (a : ℤ) d : ℤ) : ℂ) ^ (j : ℕ)`（`TwistAny.lean`）{{status:code-review}}。改变水平不改变诱导的本原特征（[[level-change]]）{{status:paper}}。
-- **循环层级。** \(\psi\) 的幂可能是更小模数特征的提升，所以层级用的是诱导它们的本原特征（[[cyclotomic-level]]）。
+从本原特征推到一切特征时，要求两边关于极点的例外对得上。陈述 (ZF) 对本原特征只在 \(\psi=\mathbf 1_1\) 时除去 \(s=1\)（[[zf-statement]]）；对一切特征的陈述在 \(\chi=\mathbf 1_N\) 时除去 \(s=1\)。因为提升是单射，\(\chi\neq\mathbf 1_N\) 时诱导它的 \(\chi^*\neq\mathbf 1_1\)，于是对非主的 \(\chi\)，\(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 中的零点就是 \(L(s,\chi^*)\) 的零点，(ZF) 排除它们（[[zf-implies-zf-star]]、[[l-function-imprimitive-factors]]）。
+
+第三编后面各部的特征通常是不同模数的特征之积，例如宿主域给出的扭 \(\xi\,(\cdot/q)^i(\cdot/d)^j\)，都要先提升到公共的模数（[[twists-zero-free-boxes]]、[[twist-form]]）。由上面的导子公式，这些扭的导子由 \(f\)、\(i\)、\(j\) 决定；更换模数不改变诱导的本原特征，因而不改变 \(L\) 函数在临界带中的零点（[[level-change]]）。
 
 ## 常见误区
 
-- **“诱导”的方向。** 诱导是从小模数到大模数；每个特征都由唯一的本原特征诱导，但同一个本原特征诱导出无穷多个模数下的特征。
-- **提升后可能多出零值，从而多出 Euler 因子之差。** 这只影响 \(\operatorname{Re}s=0\) 上的零点，不影响临界带（[[l-function-imprimitive-factors]]）。
+诱导的方向是从小模数到大模数。每个特征都由唯一的本原特征诱导，而同一个本原特征可以诱导出无穷多个模数下的特征。提升后可能多出零值，从而 \(L\) 函数多出 Euler 因子之差；这些因子只在 \(\operatorname{Re}s=0\) 上为零，不影响临界带（[[l-function-imprimitive-factors]]）。
 
 ## 出处
 
-- Davenport 2000（*Multiplicative Number Theory*）：诱导特征与本原特征。
-- Mathlib（固定版本 tag v4.33.1）：`Mathlib/NumberTheory/DirichletCharacter/Basic.lean`（`changeLevel`、`changeLevel_eq_one_iff`、`changeLevel_trans`、`FactorsThrough`、`conductor_changeLevel`、`primitiveCharacter_changeLevel_apply`、`primitive_mul`）；`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`（`LFunction_changeLevel`）。
-- 归档：`src/Development/AutomorphicArithmetic/CharacterBoxes/Imprimitive.lean`（`UpperTheory.Top.imprimitive`）；`src/Development/AutomorphicArithmetic/CharacterBoxes/TwistAny.lean`（扭的写法）。
-- 本仓库：`lean/Solution/Endgame.lean`（`RHAudit.prim_zero`）、`lean/comparator/endgame.json`。
+- Davenport 2000：诱导特征与本原特征。
+- Montgomery–Vaughan 2007：特征之积的导子。

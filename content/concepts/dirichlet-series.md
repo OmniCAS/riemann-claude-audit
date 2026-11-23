@@ -1,83 +1,88 @@
 ## 内容
 
-**定义。** 给定数列 \(a:\mathbb N_{\ge1}\to\mathbb C\)，它的 **Dirichlet 级数**是
+给定复数列 \((a_n)_{n\ge1}\)，形如
 \[
-D_a(s)=\sum_{n\ge1}a_n\,n^{-s},\qquad n^{-s}=e^{-s\log n},\quad s=\sigma+it .
+D(s)=\sum_{n\ge1}a_n\,n^{-s},\qquad n^{-s}=e^{-s\log n},\quad s=\sigma+it,
 \]
-由于 \(|n^{-s}|=n^{-\sigma}\)，收敛性只取决于 \(\sigma=\operatorname{Re}s\)。
+的级数称为 **Dirichlet 级数**（Dirichlet series）。黎曼 zeta 函数与一切 Dirichlet \(L\) 函数都从这样的级数出发。
 
-**收敛横坐标。** 若级数在 \(s_0\) 处收敛，则它在每个 \(\operatorname{Re}s>\operatorname{Re}s_0\) 处收敛，且在每个扇形 \(|\arg(s-s_0)|\le\theta<\tfrac\pi2\) 上一致收敛（分部求和）。所以存在 \(\sigma_c\in[-\infty,\infty]\)（**收敛横坐标**），级数在 \(\operatorname{Re}s>\sigma_c\) 收敛、在 \(\operatorname{Re}s<\sigma_c\) 发散；同样有**绝对收敛横坐标** \(\sigma_a\)，且
+### 收敛的半平面
+
+由于 \(|a_nn^{-s}|=|a_n|\,n^{-\sigma}\)，级数在 \(s\) 处是否绝对收敛只取决于 \(\sigma=\operatorname{Re}s\)。因此存在 \(\sigma_a\in[-\infty,+\infty]\)，称为**绝对收敛横坐标**，使级数在 \(\operatorname{Re}s>\sigma_a\) 时绝对收敛，在 \(\operatorname{Re}s<\sigma_a\) 时不绝对收敛。
+
+普通收敛也以半平面为界，但这需要论证，而且在边界直线上收敛与否可以随 \(t\) 变化。设级数在 \(s_0=\sigma_0+it_0\) 处收敛，记 \(R(u)=\sum_{n>u}a_nn^{-s_0}\)，它在 \(u\to\infty\) 时趋于 0。对 \(\operatorname{Re}s>\sigma_0\)，分部求和给出
+\[
+\sum_{M<n\le N}a_nn^{-s}=R(M)M^{s_0-s}-R(N)N^{s_0-s}-(s-s_0)\int_M^NR(u)\,u^{s_0-s-1}\,du ,
+\]
+若 \(|R(u)|\le\varepsilon\) 对 \(u\ge M\) 成立，右边不超过 \(\varepsilon\bigl(2+|s-s_0|/(\sigma-\sigma_0)\bigr)\)。所以级数在每个 \(\operatorname{Re}s>\sigma_0\) 处收敛，并且在每个扇形 \(|\arg(s-s_0)|\le\theta<\tfrac\pi2\) 上一致收敛。由此得到**收敛横坐标** \(\sigma_c\)：级数在 \(\operatorname{Re}s>\sigma_c\) 时收敛，在 \(\operatorname{Re}s<\sigma_c\) 时发散。若级数在 \(s_0\) 收敛，它的项有界，于是在 \(\operatorname{Re}s>\sigma_0+1\) 上绝对收敛；所以
 \[
 \sigma_c\le\sigma_a\le\sigma_c+1 .
 \]
-在 \(\operatorname{Re}s>\sigma_c\) 上 \(D_a\) 全纯，可以逐项求导：\(D_a'(s)=-\sum a_n\log n\,n^{-s}\)。系数由函数唯一决定：若 \(D_a(\sigma)=0\) 对一列 \(\sigma\to+\infty\) 成立，则所有 \(a_n=0\)。
+半平面 \(\operatorname{Re}s>\sigma_c\) 的每个紧子集都落在某个这样的扇形里，所以 \(D\) 在这个半平面上全纯，并且可以逐项求导：\(D'(s)=-\sum_na_n\log n\,n^{-s}\)。
 
-**乘积与卷积。** 在两个级数共同的绝对收敛半平面里，
+系数由函数决定。设级数在某点收敛（即 \(\sigma_c<+\infty\)），且 \(D(\sigma)=0\) 对一列趋于 \(+\infty\) 的实数 \(\sigma\) 成立。若有非零系数，取最小的 \(m\) 使 \(a_m\neq0\)；则 \(m^\sigma D(\sigma)=a_m+\sum_{n>m}a_n(m/n)^\sigma\to a_m\)，矛盾。所以全部 \(a_n=0\)。
+
+### 乘积与 Dirichlet 卷积
+
+在两个级数都绝对收敛的半平面里，把 \((dm)^{-s}=d^{-s}m^{-s}\) 按 \(n=dm\) 重新分组，得到
 \[
-D_a(s)\,D_b(s)=D_{a*b}(s),\qquad (a*b)(n)=\sum_{d\mid n}a(d)\,b(n/d),
+D_a(s)\,D_b(s)=D_{a*b}(s),\qquad (a*b)(n)=\sum_{d\mid n}a(d)\,b(n/d).
 \]
-这是把 \((dm)^{-s}=d^{-s}m^{-s}\) 按乘积 \(n=dm\) 重新分组。Dirichlet 卷积是数论函数的乘法，单位元是 \(\delta(n)=[n=1]\)。
-
-**三个基本例子。**
+\(a*b\) 称为 **Dirichlet 卷积**，它的单位元是 \(\delta(n)=[n=1]\)。三个基本例子如下，其中 \(\chi\) 是非主的 [[dirichlet-character|Dirichlet 特征]]，\(\Lambda\) 是 [[von-mangoldt-function]]：
 
 | 系数 | 级数 | \(\sigma_c\) | \(\sigma_a\) |
 |---|---|---|---|
 | \(a_n=1\) | \(\zeta(s)\) | 1 | 1 |
-| \(a_n=\chi(n)\)，\(\chi\) 非平凡 | \(L(s,\chi)\) | 0 | 1 |
+| \(a_n=\chi(n)\) | \(L(s,\chi)\) | 0 | 1 |
 | \(a_n=\Lambda(n)\) | \(-\zeta'(s)/\zeta(s)\) | 1 | 1 |
 
-第二行：部分和 \(\sum_{n\le x}\chi(n)\) 有界，分部求和给出 \(\sigma>0\) 时收敛；而 \(\sum|\chi(n)|n^{-\sigma}\) 在 \(\sigma\le1\) 时发散。第三行来自 [[euler-product|Euler 乘积]]取对数导数，\(\Lambda\) 是 [[von-mangoldt-function|von Mangoldt 函数]]。
+第二行中，部分和 \(\sum_{n\le x}\chi(n)\) 有界，分部求和给出 \(\sigma>0\) 时的收敛，而 \(\sum_n|\chi(n)|n^{-\sigma}\) 在 \(\sigma\le1\) 时发散。第三行来自 [[euler-product]] 的对数导数。
 
-**从函数回到系数（Perron 公式）。** 对 \(c>\max(0,\sigma_a)\) 与非整数 \(x>0\)，
+### 从函数回到系数
+
+对 \(c>\max(0,\sigma_a)\) 与不是整数的 \(x>0\)，[[perron-formula]] 给出
 \[
-\sum_{n\le x}a_n=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}D_a(s)\,\frac{x^s}{s}\,ds ,
+\sum_{n\le x}a_n=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}D(s)\,\frac{x^s}{s}\,ds ,
 \]
-积分条件收敛（[[perron-formula]]）。把 \(1/s\) 换成 \(1/(s(s-1))\)，核衰减得更快，积分绝对收敛，左边换成带斜坡权重的和 \(\sum_n a_n(x/n-1)_+\)。这正是第一部选择斜坡权重的原因。
+积分只是条件收敛（按对称的截断取极限）。若改用核 \(1/(s(s-1))\)，并取 \(c>\max(1,\sigma_a)\)，则
+\[
+\sum_{n\le x}a_n\Bigl(\frac xn-1\Bigr)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}D(s)\,\frac{x^s}{s(s-1)}\,ds ,
+\]
+这时积分绝对收敛，左边是带“斜坡”权重 \((x/n-1)_+\) 的和。
 
 ## 直观理解
 
-Dirichlet 级数之于乘法，就像幂级数之于加法：幂级数的乘积对应系数的加法卷积 \(\sum_{i+j=n}\)，Dirichlet 级数的乘积对应乘法卷积 \(\sum_{dm=n}\)。所以积性函数的级数分解成素数上的乘积，算术基本定理变成函数恒等式。
+Dirichlet 级数对乘法的作用，相当于幂级数对加法的作用：幂级数相乘时系数作加法卷积 \(\sum_{i+j=n}\)，Dirichlet 级数相乘时系数作乘法卷积 \(\sum_{dm=n}\)。积性函数的级数因此分解为对素数的乘积，算术基本定理变成函数恒等式。
 
-令 \(u=\log n\)，\(n^{-s}=e^{-su}\)：Dirichlet 级数是一个阶梯函数的 Laplace 变换（[[laplace-transform]]）。\(\operatorname{Re}s\) 控制衰减，\(\operatorname{Im}s\) 是频率。收敛区域是半平面而不是圆盘；系数非负时，函数在实轴上的收敛横坐标处必有奇点（[[landau-nonnegative-coefficients]]），这是第一部判据的出发点。
+令 \(u=\log n\)，则 \(n^{-s}=e^{-su}\)。记 \(A(u)=\sum_{\log n\le u}a_n\)，它是在 \(u=\log n\) 处跳跃 \(a_n\) 的阶梯函数，于是 \(D(s)=\int_0^\infty e^{-su}\,dA(u)\) 是 \(A\) 的 Laplace–Stieltjes 变换；在 \(\operatorname{Re}s>\max(0,\sigma_c)\) 上，普通的 [[laplace-transform]] \(\int_0^\infty A(u)e^{-su}\,du\) 等于 \(D(s)/s\)。实部 \(\sigma\) 是衰减率，虚部 \(t\) 是频率，所以收敛区域是半平面而不是圆盘。
+
+与幂级数不同，收敛的边界上可以没有任何奇点：\(L(s,\chi)\) 的收敛横坐标是 0，函数却是整函数。系数非负时情况不同：若 \(a_n\ge0\) 且 \(\sigma_c\) 有限，则实点 \(\sigma_c\) 必是奇点，这是 [[landau-nonnegative-coefficients]]。
 
 ## 例子
 
-**条件收敛与绝对收敛不同。** 对模 4 的非平凡特征 \(\chi_4\)，\(s=\tfrac12\) 处的级数 \(1-\tfrac1{\sqrt3}+\tfrac1{\sqrt5}-\tfrac1{\sqrt7}+\cdots\) 是项递减趋于 0 的交错级数，收敛；但 \(\sum n^{-1/2}\) 发散，所以不绝对收敛。这就是 \(\sigma_c=0<1=\sigma_a\)。在 \(s=1\) 处级数收敛到 \(\pi/4\)。
+对模 4 的非主特征 \(\chi_4\)（\(\chi_4(n)=1,-1,0\) 分别对应 \(n\equiv1,3\) 与偶数 \(n\)），\(s=\tfrac12\) 处的级数 \(1-\tfrac1{\sqrt3}+\tfrac1{\sqrt5}-\tfrac1{\sqrt7}+\cdots\) 的项交错、递减并趋于 0，所以收敛；而 \(\sum n^{-1/2}\) 发散，所以不绝对收敛。这正是 \(\sigma_c=0<1=\sigma_a\)。在 \(s=1\) 处级数收敛到 \(\pi/4\)。
 
-**\(\zeta^2\) 的系数是除数个数。** \((1*1)(n)=\sum_{d\mid n}1=d(n)\)，所以 \(\zeta(s)^2=\sum d(n)n^{-s}\)。取 \(n=12\)：分解 \(12=dm\) 有 \((1,12),(2,6),(3,4),(4,3),(6,2),(12,1)\) 六种，\(d(12)=6\)。
-
-**\(\Lambda*1=\log\)。** \(n=12\) 的因子是 \(1,2,3,4,6,12\)，
+由 \((1*1)(n)=\sum_{d\mid n}1=d(n)\) 得 \(\zeta(s)^2=\sum_nd(n)n^{-s}\)，\(d(n)\) 是除数个数。取 \(n=12\)：分解 \(12=dm\) 有 \((1,12),(2,6),(3,4),(4,3),(6,2),(12,1)\) 六种，\(d(12)=6\)。同样，\(12\) 的因子 \(1,2,3,4,6,12\) 中只有 \(2,3,4\) 是素数幂，所以
 \[
-\sum_{d\mid12}\Lambda(d)=\Lambda(2)+\Lambda(3)+\Lambda(4)=\log2+\log3+\log2=\log12 ,
+\sum_{d\mid12}\Lambda(d)=\log2+\log3+\log2=\log12 .
 \]
-其余因子不是素数幂，\(\Lambda\) 为 0。写成级数就是 \(\zeta(s)\cdot\bigl(-\zeta'(s)/\zeta(s)\bigr)=-\zeta'(s)=\sum\log n\,n^{-s}\)。同理 \(\mu*1=\delta\) 给出 \(\zeta(s)\sum\mu(n)n^{-s}=1\)。
+一般地 \(\Lambda*1=\log\)，写成级数就是 \(\zeta(s)\cdot\bigl(-\zeta'(s)/\zeta(s)\bigr)=-\zeta'(s)=\sum_n\log n\,n^{-s}\)。
 
-**斜坡权重。** 对 \(n\ge1\)、\(\operatorname{Re}s>1\)，
+斜坡权重的 Mellin 变换可以直接算出。对 \(n\ge1\) 与 \(\operatorname{Re}s>1\)，
 \[
 \int_n^\infty\Bigl(\frac xn-1\Bigr)x^{-s-1}\,dx=\frac1n\cdot\frac{n^{1-s}}{s-1}-\frac{n^{-s}}{s}=\frac{n^{-s}}{s(s-1)} .
 \]
-所以把 \(\Lambda(n)\) 乘以斜坡 \((x/n-1)_+\) 再求和，Mellin 变换就是 Dirichlet 级数 \(-\zeta'/\zeta\) 除以 \(s(s-1)\)。
-
-**反过来验证。** 对 \(c>1\)、\(y>0\)，\(\frac1{2\pi i}\int_{(c)}y^s\frac{ds}{s(s-1)}=(y-1)_+\)。当 \(y>1\) 时把积分线左移：被积函数在 \(s=1\) 的留数是 \(y\)，在 \(s=0\) 的留数是 \(y^0/(0-1)=-1\)，合计 \(y-1\)；当 \(y<1\) 时右移，\(|y^s|\to0\) 且没有极点，积分为 0。\(y=1\) 两边都是 0，斜坡连续，这是它比 Perron 公式中的阶跃函数好的地方。
+反过来，对 \(c>1\) 与 \(y>0\) 有 \(\frac1{2\pi i}\int_{(c)}y^s\frac{ds}{s(s-1)}=(y-1)_+\)。当 \(y>1\) 时把积分线左移，被积函数在 \(s=1\) 的留数是 \(y\)，在 \(s=0\) 的留数是 \(-1\)，合计 \(y-1\)；当 \(y<1\) 时右移，\(|y^s|\to0\) 且没有极点，积分为 0。斜坡在 \(y=1\) 处连续，这是它比 Perron 公式中的阶跃函数好的地方。
 
 ## 在本问题中的作用
 
-- **平滑 Chebyshev 函数。** 第一部的 \(G\) 与 \(G_\chi\) 是带斜坡权重的素数和（[[smoothed-chebyshev-functions]]）；上面的积分把它们的 Mellin 变换化为 \(-\tfrac{L'}{L}(s,\chi)\big/\bigl(s(s-1)\bigr)\) 加上抵消 \(s=1\) 处主部的项（[[mellin-transform-chebyshev]]），这一恒等式由主线论文 §2.1 在文中证明 {{status:paper}}。[带窗口的 Landau 判据](#/book/s-landau)就是在这个 Mellin 变换上工作的（[[windowed-landau-criterion]]）。
-- **对数导数。** \(-\zeta'/\zeta=\sum\Lambda(n)n^{-s}\) 与 \(-L'/L=\sum\Lambda(n)\chi(n)n^{-s}\)（[[log-derivative-l]]）把零点变成极点，零点就是这样进入判据的。
-- **最终陈述不用级数。** (S1)–(S4) 用的是 `riemannZeta` 与 `DirichletCharacter.LFunction` {{status:code-review}}。它们是[[analytic-continuation|解析延拓]]，不是级数 `LSeries`；后者只在 \(\operatorname{Re}s>1\) 上与它们相等（[[dirichlet-l-function]]）{{status:mathlib}}。
+\(\zeta(s)\) 与 \(L(s,\chi)\) 只在 \(\operatorname{Re}s>1\) 上由绝对收敛的 Dirichlet 级数给出。黎曼猜想谈论的零点全在 \(\zeta\) 的级数发散的地方，那里的值由 [[analytic-continuation]] 定义；对非主特征，\(L(s,\chi)\) 的级数在临界带里虽然条件收敛，零点的位置也无法从级数直接看出。级数在这一问题里的主要用处是对数导数：\(-\zeta'/\zeta=\sum_n\Lambda(n)n^{-s}\) 把素数编成系数，把零点变成极点，[[explicit-formula]] 就是由此得到的。
 
-## 常见误区
-
-- **Mathlib 的 `LSeries` 在不绝对收敛处取 0。** `LSeries f s` 定义为 \(\sum'\) 求和，而 \(\mathbb C\) 中的可和就是绝对可和；不可和时值为 0（`LSeries.eq_zero_of_not_LSeriesSummable`）。所以即使级数在 \(s=1\) 处条件收敛到 \(\pi/4\)，`LSeries χ₄ 1` 也是 0，而 `LFunction χ₄ 1` 才是 \(\pi/4\)。
-- **Mathlib 在 \(n=0\) 处放一个 0 项。** `LSeries.term f s 0 = 0`，所以数列 \(f\) 在 0 处的值无关紧要。
-- **横坐标可以是 \(\pm\infty\)。** Mathlib 的 `abscissaOfAbsConv` 取值在扩展实数 `EReal` 中。
-- **收敛横坐标处不一定有奇点。** \(L(s,\chi_4)\) 的 \(\sigma_c=0\)，函数却是整函数；与幂级数不同，Dirichlet 级数的收敛边界上可以没有任何奇点。只有系数非负时，Landau 定理才保证实点 \(\sigma_c\) 是奇点；第一部的判据正是绕开这一条件的版本。
-- **级数的收敛域不是函数的定义域。** \(\zeta\) 的级数只在 \(\operatorname{Re}s>1\) 收敛，函数却延拓到 \(\mathbb C\setminus\{1\}\)。
+[第三编](#/book/part-statement)的解析框架正是建立在上面的斜坡积分上。[[smoothed-chebyshev-functions]] 是带斜坡权重的素数和，它们的 Mellin 变换是 \(-\tfrac{L'}{L}(s,\chi)\big/\bigl(s(s-1)\bigr)\) 加上抵消 \(s=1\) 处主部的项（[[mellin-transform-chebyshev]]）。[[windowed-landau-criterion]] 是 Landau 定理的一个变形：它不要求系数非负，而是从这些函数在一列窗口上的单侧上界推出 Mellin 变换在某个半平面里没有极点，也就是 \(L\) 函数没有零点。
 
 ## 出处
 
-- Davenport 2000（*Multiplicative Number Theory*）：特征的 \(L\) 级数与收敛性。
-- Montgomery–Vaughan 2007（*Multiplicative Number Theory I*）：Dirichlet 级数的收敛横坐标、唯一性与卷积。
-- Mathlib（本站固定版本：提交 `0df444a360eaa60ab8c11dca51a86af692955474`）：`Mathlib/NumberTheory/LSeries/Basic.lean`（`LSeries.term`、`LSeries`、`LSeriesSummable`、`LSeries.eq_zero_of_not_LSeriesSummable`）；`Mathlib/NumberTheory/LSeries/Convergence.lean`（`LSeries.abscissaOfAbsConv`）；`Mathlib/NumberTheory/LSeries/Convolution.lean`（`LSeries.convolution`、`LSeries_convolution`）；`Mathlib/NumberTheory/LSeries/Dirichlet.lean`（`ArithmeticFunction.LSeries_zeta_eq_riemannZeta`、`ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div`、`ArithmeticFunction.LSeries_zeta_mul_Lseries_moebius`）。
-- 主线论文（paper-adriazola-route）§2.1（斜坡的 Mellin 积分与 (2.3)–(2.4)）。
-- 本仓库 `paper/parts/01-analytic/03-background.tex`（斜坡及其 Mellin 反演）。
+- Davenport 2000：特征的 \(L\) 级数及其收敛性。
+- Montgomery–Vaughan 2007：Dirichlet 级数的收敛横坐标、唯一性、Dirichlet 卷积与 Perron 公式。
+- landau-1905：系数非负的 Dirichlet 级数在实的收敛横坐标处有奇点。
+- paper-adriazola-route §2.1：斜坡的 Mellin 积分与式 (2.3)–(2.4)。

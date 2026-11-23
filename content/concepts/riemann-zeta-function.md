@@ -1,85 +1,88 @@
 ## 定义
 
-对 \(\operatorname{Re}s>1\)，**黎曼 \(\zeta\) 函数**（Riemann zeta function）由绝对收敛的 [[dirichlet-series|Dirichlet 级数]]定义：
-
+对 \(\operatorname{Re}s>1\)，**黎曼 zeta 函数**（Riemann zeta function）是绝对收敛的 [[dirichlet-series]]
 \[
 \zeta(s)=\sum_{n\ge1}n^{-s}\qquad(\operatorname{Re}s>1).
 \]
+它在这个半平面上全纯。这一章的出发点是下面的定理：\(\zeta\) 延拓为 \(\mathbb C\) 上的亚纯函数，它在 \(\mathbb C\setminus\{1\}\) 上全纯，在 \(s=1\) 有单极点，留数为 1。
 
-它在 \(\operatorname{Re}s>1\) 上全纯，并且[[analytic-continuation|解析延拓]]为 \(\mathbb C\) 上的亚纯函数，唯一的极点是 \(s=1\) 处的单极点，留数为 1。在收敛域之外，“\(\zeta(s)\) 的值”一律指这个延拓的值。
+由 [[analytic-continuation]] 的唯一性，这样的延拓只有一个。在 \(\operatorname{Re}s\le1\)、\(s\neq1\) 处写 \(\zeta(s)\)，指的都是这个延拓的值；在 \(s=1\) 处 \(\zeta\) 没有值。
 
-**两种标准的延拓。**
+### 到 \(\operatorname{Re}s>0\) 的延拓
 
-1. 初等的延拓（到 \(\operatorname{Re}s>0\)）。对 \(\operatorname{Re}s>1\) 作分部求和，记 \(\{x\}\) 为小数部分：
+设 \(\operatorname{Re}s>1\)。由于 \(\lfloor x\rfloor\) 在 \(x=n\) 处跳跃 1，分部求和给出
 \[
-\zeta(s)=s\int_1^\infty\lfloor x\rfloor x^{-s-1}\,dx=\frac{s}{s-1}-s\int_1^\infty\{x\}\,x^{-s-1}\,dx .
+\zeta(s)=s\int_1^\infty\lfloor x\rfloor\,x^{-s-1}\,dx=\frac{s}{s-1}-s\int_1^\infty\{x\}\,x^{-s-1}\,dx ,
 \]
-右端的积分对 \(\operatorname{Re}s>0\) 绝对收敛，所以右端给出 \(\operatorname{Re}s>0\) 上除 \(s=1\) 外全纯的延拓。由 \(\tfrac{s}{s-1}=1+\tfrac1{s-1}\) 直接读出极点与留数，并得到 Laurent 展开
+其中 \(\{x\}=x-\lfloor x\rfloor\in[0,1)\)。右边的积分对 \(\operatorname{Re}s>0\) 绝对收敛，并且在那里全纯，所以右边给出 \(\zeta\) 到 \(\operatorname{Re}s>0\) 的延拓，除 \(s=1\) 外全纯。由 \(\tfrac{s}{s-1}=1+\tfrac1{s-1}\) 读出 \(s=1\) 处的单极点与留数 1，并得到
 \[
-\zeta(s)=\frac1{s-1}+\gamma+O(s-1),\qquad \gamma=1-\int_1^\infty\{x\}x^{-2}\,dx ,
+\zeta(s)=\frac1{s-1}+\gamma+O(s-1),\qquad \gamma=1-\int_1^\infty\{x\}\,x^{-2}\,dx ,
 \]
-其中 \(\gamma\) 是 [[euler-mascheroni-constant|Euler 常数]]。
+\(\gamma=0.5772\ldots\) 是 [[euler-mascheroni-constant]] 中的 Euler 常数。
 
-2. Riemann 的 \(\theta\) 函数方法（到整个复平面）。令 \(\omega(x)=\sum_{n\ge1}e^{-\pi n^2x}\)。Poisson 求和给出 \(1+2\omega(1/x)=\sqrt x\,\bigl(1+2\omega(x)\bigr)\)，由此对 \(\operatorname{Re}s>1\) 有
+### 到整个复平面的延拓
+
+令 \(\omega(x)=\sum_{n\ge1}e^{-\pi n^2x}\)。Poisson 求和给出 \(1+2\omega(1/x)=\sqrt x\,\bigl(1+2\omega(x)\bigr)\)，由此对 \(\operatorname{Re}s>1\) 有
 \[
-\Lambda(s):=\pi^{-s/2}\Gamma(s/2)\,\zeta(s)=\frac1{s(s-1)}+\int_1^\infty\bigl(x^{s/2}+x^{(1-s)/2}\bigr)\,\omega(x)\,\frac{dx}{x}.
+\pi^{-s/2}\Gamma(s/2)\,\zeta(s)=\frac1{s(s-1)}+\int_1^\infty\bigl(x^{s/2}+x^{(1-s)/2}\bigr)\,\omega(x)\,\frac{dx}{x}.
 \]
-右端的积分是整函数，所以 \(\Lambda\)（[[completed-zeta|完全 \(\zeta\) 函数]]）在 \(\mathbb C\) 上亚纯，只在 \(s=0,1\) 有单极点，并且右端在 \(s\mapsto1-s\) 下不变。Mathlib 走的是同一条路：`riemannZeta` 定义为偶 [[hurwitz-zeta|Hurwitz \(\zeta\) 函数]]在参数 \(a=0\) 处的值，后者由 Jacobi \(\theta\) 函数的 Mellin 变换构造。
+由于 \(\omega(x)\le e^{-\pi x}/(1-e^{-\pi})\)（\(x\ge1\)），右边的积分是 \(s\) 的整函数，所以左边延拓为 \(\mathbb C\) 上只在 \(s=0,1\) 有单极点的亚纯函数，并且在 \(s\mapsto1-s\) 下不变。[[gamma-function]] \(\Gamma(s/2)\) 没有零点，\(1/\Gamma(s/2)\) 是整函数，在 \(s=0\) 有单零点；所以 \(\zeta(s)=\pi^{s/2}\cdot\tfrac1{\Gamma(s/2)}\cdot(\text{右边})\) 在 \(\mathbb C\) 上亚纯，\(s=0\) 处的极点被抵消，唯一的极点是 \(s=1\)。推导的细节在 [[functional-equation-zeta]]，左边的函数是 [[completed-zeta]]。
 
-**基本性质。**
+### 基本性质
 
-- **Euler 乘积**（[[euler-product]]）。对 \(\operatorname{Re}s>1\)，\(\zeta(s)=\prod_p(1-p^{-s})^{-1}\)，乘积绝对收敛，所以 \(\zeta(s)\neq0\)；取对数导数得 \(-\zeta'(s)/\zeta(s)=\sum_n\Lambda(n)n^{-s}\)，\(\Lambda\) 是 [[von-mangoldt-function|von Mangoldt 函数]]。
-- **函数方程**（[[functional-equation-zeta]]）。对称形式 \(\Lambda(1-s)=\Lambda(s)\)；非对称形式（Mathlib 的写法，要求 \(s\notin\{0,-1,-2,\dots\}\) 且 \(s\neq1\)）
+在 \(\operatorname{Re}s>1\) 上 \(\zeta\) 有 [[euler-product]] \(\zeta(s)=\prod_p(1-p^{-s})^{-1}\)，所以那里 \(\zeta(s)\neq0\)，并且 \(-\zeta'(s)/\zeta(s)=\sum_n\Lambda(n)n^{-s}\)，\(\Lambda\) 是 [[von-mangoldt-function]]。上面积分表示的对称性就是函数方程
 \[
-\zeta(1-s)=2(2\pi)^{-s}\,\Gamma(s)\cos\!\bigl(\tfrac{\pi s}{2}\bigr)\,\zeta(s).
+\zeta(1-s)=2(2\pi)^{-s}\,\Gamma(s)\cos\Bigl(\frac{\pi s}{2}\Bigr)\zeta(s),
 \]
-- **[[trivial-zeros|平凡零点]]**。\(\zeta(-2)=\zeta(-4)=\dots=0\)：在 \(s=-2n\)（\(n\ge1\)）处 \(\Gamma(s/2)\) 有极点而 \(\Lambda(-2n)=\Lambda(1+2n)\) 有限非零，所以 \(\zeta=\Lambda/\bigl(\pi^{-s/2}\Gamma(s/2)\bigr)\) 为零。\(s=0\) 不是零点。
-- **[[critical-strip-line|临界带]]**。\(\zeta\) 在 \(\operatorname{Re}s\ge1\) 上没有零点（[[zeta-nonvanishing-re-one]]），由函数方程在 \(\operatorname{Re}s\le0\) 上只有平凡零点。其余的零点称为**非平凡零点**，都在开带 \(0<\operatorname{Re}s<1\) 内，关于实轴（因为 \(\zeta(\bar s)=\overline{\zeta(s)}\)）与直线 \(\operatorname{Re}s=\tfrac12\)（因为函数方程）对称。[[riemann-hypothesis|黎曼猜想]]断言它们都在这条直线上。
+这是 \(\mathbb C\) 上亚纯函数的恒等式。系数是实数，所以 \(\zeta(\bar s)=\overline{\zeta(s)}\)。
+
+\(\zeta\) 在 \(s=-2,-4,-6,\dots\) 处有单零点，称为 [[trivial-zeros]]。\(\zeta\) 在直线 \(\operatorname{Re}s=1\) 上不为零（[[zeta-nonvanishing-re-one]]），由函数方程，它在 \(\operatorname{Re}s\le0\) 上除平凡零点外也不为零。其余的零点称为**非平凡零点**，它们都在开带 \(0<\operatorname{Re}s<1\) 中，即 [[critical-strip-line]]。非平凡零点的集合在 \(s\mapsto\bar s\) 与 \(s\mapsto1-s\) 下不变，因而在两者的合成 \(s\mapsto1-\bar s\) 下也不变，即关于临界线 \(\operatorname{Re}s=\tfrac12\) 成镜像对称。[[riemann-hypothesis]] 断言它们全在这条直线上。
 
 ## 直观理解
 
-Dirichlet 级数把整数的乘法结构变成函数：算术基本定理就是 Euler 乘积，素数的分布就藏在 \(-\zeta'/\zeta=\sum\Lambda(n)n^{-s}\) 的奇点里。\(-\zeta'/\zeta\) 在 \(s=1\) 处有留数 \(+1\) 的极点，在阶为 \(m_\rho\) 的零点 \(\rho\) 处有留数 \(-m_\rho\) 的极点；把 \(\sum_{n\le x}\Lambda(n)\) 写成 Perron 积分并左移积分线，极点 \(s=1\) 给出主项 \(x\)，每个零点给出一项 \(-m_\rho x^\rho/\rho\)。所以“零点的实部不超过 \(\tfrac12\)”与“素数计数的误差不超过 \(x^{1/2+\varepsilon}\)”是同一件事的两面（[[explicit-formula|显式公式]]）。
+零点为什么决定素数的分布，可以从 \(-\zeta'/\zeta=\sum\Lambda(n)n^{-s}\) 看出。这个函数在 \(s=1\) 有留数为 \(+1\) 的极点，在 \(m\) 重零点 \(\rho\) 处有留数为 \(-m\) 的极点。用 Perron 公式把 \(\psi(x)=\sum_{n\le x}\Lambda(n)\) 写成 \(-\tfrac{\zeta'}{\zeta}(s)\tfrac{x^s}{s}\) 的积分，再把积分线左移，极点 \(s=1\) 给出主项 \(x\)，每个非平凡零点给出一项 \(-x^\rho/\rho\)，这就是 [[explicit-formula]]。一项 \(x^\rho\) 的大小是 \(x^{\operatorname{Re}\rho}\)。精确地说，若 \(\Theta\) 是非平凡零点实部的上确界，则对每个 \(\varepsilon>0\) 有 \(\psi(x)=x+O(x^{\Theta+\varepsilon})\)，而且指数 \(\Theta\) 不能再减小；所以黎曼猜想等价于 \(\psi(x)=x+O(x^{1/2+\varepsilon})\)（[[rh-and-prime-error]]）。
 
-函数方程说明 \(\zeta\) 只有“一半”是新信息：\(\operatorname{Re}s>1\) 由级数控制，\(\operatorname{Re}s<0\) 由反射控制，难点全在临界带里。由对称性，“\(\operatorname{Re}s>\tfrac12\) 上没有零点”已经等价于黎曼猜想；这份开发正是证明右半平面形式，再用函数方程反射。
+函数方程把复平面分成三块：\(\operatorname{Re}s>1\) 由级数与 Euler 乘积控制，\(\operatorname{Re}s<0\) 由反射控制，困难全在临界带里，而带的左右两半互为镜像。由此，“\(\zeta\) 在 \(\operatorname{Re}s>\tfrac12\) 上没有零点”已经等价于黎曼猜想。
 
 ## 例子
 
-**\(\zeta(2)=\pi^2/6\)。** 这是 Basel 问题；Mathlib 中是 `riemannZeta_two` {{status:mathlib}}。与 Euler 乘积合起来，\(\prod_p(1-p^{-2})=6/\pi^2\)，即两个“随机”整数互素的概率。
+\(\zeta(2)=\pi^2/6\) 是 Basel 问题的答案。与 Euler 乘积合起来，\(\prod_p(1-p^{-2})=6/\pi^2\approx0.6079\)，这是两个整数互素的密度（见 [[euler-product]]）。
 
-**\(\zeta(0)=-\tfrac12\)。** 在 \(s=0\) 附近，\(\Lambda(s)=\Lambda(1-s)\) 的主部来自 \(s=1\) 处的极点：\(\Lambda(s)\sim\tfrac{1}{(1-s)-1}=-\tfrac1s\)；而 \(\pi^{-s/2}\Gamma(s/2)\sim\tfrac2s\)。两者相除，\(\zeta(0)=(-\tfrac1s)/(\tfrac2s)=-\tfrac12\)。Mathlib 中是 `riemannZeta_zero` {{status:mathlib}}。
+\(\zeta(0)=-\tfrac12\)。记 \(\Lambda(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)\)。在 \(s=0\) 附近，由对称性 \(\Lambda(s)=\Lambda(1-s)\)，主部来自 \(1-s\) 靠近 1 时的极点：\(\Lambda(s)=-\tfrac1s+O(1)\)；而 \(\pi^{-s/2}\Gamma(s/2)=\tfrac2s+O(1)\)。两者相除得 \(\zeta(0)=-\tfrac12\)。
 
-**\(\zeta(-1)=-\tfrac1{12}\)。** 在非对称函数方程中取 \(s=2\)：
+\(\zeta(-1)=-\tfrac1{12}\)。在函数方程中取 \(s=2\)：
 \[
 \zeta(-1)=2(2\pi)^{-2}\,\Gamma(2)\cos(\pi)\,\zeta(2)=\frac{2}{4\pi^2}\cdot1\cdot(-1)\cdot\frac{\pi^2}{6}=-\frac1{12}.
 \]
-一般地 \(\zeta(-k)=(-1)^kB_{k+1}/(k+1)\)（[[bernoulli-numbers|Bernoulli 数]]），Mathlib 中是 `riemannZeta_neg_nat_eq_bernoulli` {{status:mathlib}}。取 \(s=3\) 则 \(\cos(3\pi/2)=0\)，得到平凡零点 \(\zeta(-2)=0\)。这些值属于延拓，不是发散级数 \(1+2+3+\cdots\) 的“和”。
+一般地，对 \(k\ge0\) 有 \(\zeta(-k)=(-1)^kB_{k+1}/(k+1)\)，这里的 [[bernoulli-numbers]] 取 \(B_1=-\tfrac12\) 的约定；等价地 \(\zeta(-k)=-B_{k+1}(1)/(k+1)\)，\(B_{k+1}(x)\) 是 Bernoulli 多项式（见 [[hurwitz-zeta]]）。取 \(s=3\)，则 \(\cos(3\pi/2)=0\)，得到平凡零点 \(\zeta(-2)=0\)。这些都是延拓的值，不是发散级数 \(1+2+3+\cdots\) 的“和”。
 
-**极点。** \((s-1)\zeta(s)\to1\)（\(s\to1\)），Mathlib 中是 `riemannZeta_residue_one` {{status:mathlib}}；更精确地 \(\zeta(s)-\tfrac1{s-1}\to\gamma\)。
+\(\zeta\) 在实区间 \((0,1)\) 上没有零点。对实数 \(0<s<1\)，交错级数 \((1-2^{1-s})\zeta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}\) 的项单调递减，和在 \(1-2^{-s}\) 与 1 之间，是正数；而 \(1-2^{1-s}<0\)，所以 \(\zeta(s)<0\)。数值上 \(\zeta(\tfrac12)\approx-1.460355\)。
 
-**\((0,1)\) 上没有实零点。** 对实数 \(0<s<1\)，交错级数 \((1-2^{1-s})\zeta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}\) 的项单调递减，和在 \(1-2^{-s}\) 与 \(1\) 之间，是正数；而 \(1-2^{1-s}<0\)，所以 \(\zeta(s)<0\)。经典的 Landau 论证（假设对一切大 \(x\) 成立的单侧界）要用到这一点，主线论文 §2.1 也把它列为所用的经典事实之一。
-
-**零点的规模。** 第一个非平凡零点约为 \(\tfrac12+14.1347\,i\)；虚部在 \((0,T]\) 内的非平凡零点个数为 \(\tfrac{T}{2\pi}\log\tfrac{T}{2\pi}-\tfrac{T}{2\pi}+O(\log T)\)（[[zero-counting-riemann-von-mangoldt]]）。这两条是经典结果，Mathlib 中没有 {{status:classical}}。
+第一个非平凡零点约为 \(\tfrac12+14.134725\,i\)，接下来是 \(\tfrac12+21.022040\,i\) 与 \(\tfrac12+25.010858\,i\)。虚部在 \((0,T]\) 内的非平凡零点按重数计共有 \(\tfrac{T}{2\pi}\log\tfrac{T}{2\pi}-\tfrac{T}{2\pi}+O(\log T)\) 个（[[zero-counting-riemann-von-mangoldt]]）；高度 1000 以下有 649 个，见[计算一栏](#/computations?at=zeta-zeros-1000)。
 
 ## 在本问题中的作用
 
-- **最终陈述 (S1)。** 开发的第一个最终定理 `riemannHypothesis` 的类型是 Mathlib 的 `RiemannHypothesis`，其中的 \(\zeta\) 就是 Mathlib 的 `riemannZeta`（[[mathlib-riemann-hypothesis]]、[[final-statement-rh]]）。名字没有被重定义或遮蔽 {{status:code-review}}；这条定理在 Lean 内核下成立只有第三方报告 {{status:third-party}}。
-- **末端推导。** 模 1 的唯一特征的 \(L\) 函数就是 \(\zeta\)（Mathlib 的 `LFunction_modOne_eq`）。于是深部陈述（[[deep-statement-every-character]]）取 \(N=1\) 给出“\(\zeta\) 在 \(\operatorname{Re}s>\tfrac12\)、\(s\neq1\) 上不为零”，再用函数方程把 \(\operatorname{Re}s<\tfrac12\) 的零点 \(\rho\) 反射为 \(1-\rho\)，得到 RH（[[rh-from-right-half-plane]]）。反射时要排除余弦因子的零点，它们恰好落在平凡零点与 \(s=0\) 上，而 \(\zeta(0)=-\tfrac12\neq0\)。这一推导本站用 comparator 核验过（`RHAudit.rh_of_right` 与 `RHAudit.endgame_riemannHypothesis`）{{status:certified}}；它以深部陈述为假设，不检查深部陈述本身。
-- **解析归约。** \(\zeta\) 进入第一部的平滑 Chebyshev 函数 \(G(x)=\sum_{n\le x}\Lambda(n)(x/n-1)-x\log x+(1+\gamma)x\)（[[smoothed-chebyshev-functions]]）。它的 Mellin 变换是 \(-\zeta'(s)/\zeta(s)\cdot\tfrac{1}{s(s-1)}\) 减去 \(s=1\) 处的主部，所以在 \(s=1\) 处解析，极点恰好在 \(\zeta\) 的零点。减去的 \(x\log x-(1+\gamma)x\) 用到的正是上面的 Laurent 展开 {{status:paper}}。在归档里它是 `Formalism.Gz`（以及 `Deduction.G`）{{status:code-review}}；在层级函数 \(G_\Lambda\) 中它是权重为 1 的那一项（[[weighted-g-lambda]]）。
+黎曼猜想是关于这个函数的非平凡零点的命题，它的意义在于上面的显式公式：零点的实部控制素数计数的误差。后面各章讲的等价形式、已知的零点区域与临界线上的零点，都是关于 \(\zeta\) 的陈述。
+
+2026 年那份声称的 Lean 证明，其第一条最终陈述就是关于这个 \(\zeta\) 的黎曼猜想（[[final-statement-rh]]）。[第三编](#/book/part-statement)的末端推导把它归结为一条深部陈述：对每个 Dirichlet 特征 \(\chi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\chi)\neq0\)，其中 \(\chi\) 为主特征时排除 \(s=1\)（[[deep-statement-every-character]]）。模 1 的唯一特征的 \(L\) 函数就是 \(\zeta\)，所以这条陈述包含“\(\zeta(s)\neq0\)，\(\operatorname{Re}s>\tfrac12\)，\(s\neq1\)”；再用函数方程把 \(\operatorname{Re}s<\tfrac12\) 的零点 \(\rho\) 反射为 \(1-\rho\)，就得到黎曼猜想（[[rh-from-right-half-plane]]）。这一步是经典的短推导；证明的全部困难都在深部陈述上，它的核验情况见[第二编](#/book/part-event)。
+
+深部陈述的论证从 \(\zeta\) 的另一侧进入：平滑 Chebyshev 函数
+\[
+G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x
+\]
+的 Mellin 变换是 \(-\tfrac{\zeta'}{\zeta}(s)\tfrac1{s(s-1)}-\tfrac1{(s-1)^2}+\tfrac{1+\gamma}{s-1}\)（[[smoothed-chebyshev-functions]]、[[mellin-transform-chebyshev]]）。由上面的 Laurent 展开，它在 \(s=1\) 处解析；在 \(\operatorname{Re}s>0\) 中，它的极点恰好是 \(\zeta\) 的零点 \(\rho\)，留数为 \(-m_\rho/(\rho(\rho-1))\)。在 \(s=0\) 处它还有一个留数为 \(\log2\pi\) 的极点，这是显式公式中常数项 \(\log2\pi\) 的来源。[[windowed-landau-criterion]] 正是从 \(G\) 的上界推出这些极点不存在。
 
 ## 常见误区
 
-- **Mathlib 在 \(s=1\) 也给 \(\zeta\) 一个值。** `riemannZeta` 是 \(\mathbb C\to\mathbb C\) 的全函数，在极点处取约定值 \(\zeta(1)=(\gamma-\log4\pi)/2\approx-0.9769\)（`riemannZeta_one`，[[mathlib-junk-values]]）{{status:mathlib}}。因为它不为零（`riemannZeta_one_ne_zero`），陈述中的条件 \(s\neq1\) 是多余的；而 `riemannZeta_ne_zero_of_one_le_re` 这样的引理连 \(s=1\) 也成立，那只是约定值的性质，不是数学内容。
-- **“零点”包括平凡零点。** 在 Mathlib 里 \(\{s:\ \texttt{riemannZeta}\ s=0\}\) 包含 \(-2,-4,-6,\dots\)；陈述 RH 时必须把它们排除，否则命题为假。Mathlib 写作 \(\neg\exists n\in\mathbb N,\ s=-2(n+1)\)，\(n=0\) 对应 \(-2\)。\(s=0\) 不必排除，因为它不是零点。
-- **零点的重数。** RH 只关心零点的位置；零点计数 \(N(T)\) 按重数计。窗口判据中零点以“阶数乘权重”的方式进入留数，阶数为 0 时那一项消失。
-- **级数只在 \(\operatorname{Re}s>1\) 收敛。** 在 Mathlib 中，`LSeries` 在级数不收敛处取 0，不是延拓；最终陈述用的是 `riemannZeta`（以及 `DirichletCharacter.LFunction`），不是 `LSeries`。
-- **临界带是开带。** 边界线 \(\operatorname{Re}s=0,1\) 上没有零点，这是素数定理级别的事实，不是定义。
+“零点”包括平凡零点。陈述黎曼猜想时必须把 \(-2,-4,\dots\) 排除，否则命题因 \(\zeta(-2)=0\) 而不成立；\(s=0\) 不必排除，因为 \(\zeta(0)=-\tfrac12\)。
+
+临界带的边界直线 \(\operatorname{Re}s=0\) 与 \(\operatorname{Re}s=1\) 上没有零点，这是与素数定理同等深度的定理，不是定义的一部分。
 
 ## 出处
 
-\(- E\). C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., revised by D. R. Heath-Brown, Oxford 1986（Titchmarsh 1986）：延拓与函数方程、\(\operatorname{Re}s=1\) 上不为零；第一个零点的数值。
-- Davenport 2000（*Multiplicative Number Theory*）：\(\theta\) 函数与函数方程、\(N(T)\)。
-- Washington 1997（*Introduction to Cyclotomic Fields*）：\(\zeta(1-n)\) 与 Bernoulli 数。
-- Mathlib（本站固定版本：提交 `0df444a360eaa60ab8c11dca51a86af692955474`，tag v4.33.1）：`Mathlib/NumberTheory/LSeries/RiemannZeta.lean`（`riemannZeta`、`riemannZeta_zero`、`riemannZeta_neg_two_mul_nat_add_one`、`riemannZeta_one_sub`、`zeta_eq_tsum_one_div_nat_cpow`、`riemannZeta_residue_one`）；`Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean`（由 Jacobi \(\theta\) 函数的 Mellin 变换构造）；`Mathlib/NumberTheory/LSeries/HurwitzZetaValues.lean`（`riemannZeta_two`、`riemannZeta_neg_nat_eq_bernoulli`）；`Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean`（`riemannZeta_one`、`riemannZeta_one_ne_zero`）；`Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean`（`riemannZeta_eulerProduct_tprod`）；`Mathlib/NumberTheory/LSeries/Nonvanishing.lean`（`riemannZeta_ne_zero_of_one_le_re`）；`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`（`LFunction_modOne_eq`）。
-- 主线论文（paper-adriazola-route）§2.1（\(G\) 的定义 (2.1)、Mellin 变换 (2.3)–(2.4) 与所用的四条经典事实）、§2.6（显式公式与数值图）。
-- 归档：`src/Statements.lean`、`src/Main.lean`；`src/Formalism/GammaFactorNonvanishing/RhOfRight.lean`（`Formalism.VW.rh_of_right`）；`src/Formalism/StatementOC.lean`（`Formalism.Gz`）；`src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean`（`Deduction.G`）。
-- 本仓库：`lean/Solution/Endgame.lean`（`RHAudit.rh_of_right`、`RHAudit.endgame_riemannHypothesis`）、`lean/comparator/endgame.json`。
+- Titchmarsh 1986（E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., revised by D. R. Heath-Brown）：两种延拓、函数方程、\(\operatorname{Re}s=1\) 上的非零性、零点的数值。
+- Davenport 2000：\(\theta\) 函数与函数方程、显式公式、\(N(T)\) 的渐近式。
+- Edwards 1974（H. M. Edwards, *Riemann's Zeta Function*）：Riemann 原文中的延拓与 \(\psi(x)\) 的公式。
+- Washington 1997：\(\zeta(1-n)\) 与 Bernoulli 数。
+- paper-adriazola-route §2.1：\(G\) 的定义 (2.1)、Mellin 变换 (2.3)–(2.4)、留数 (2.5) 与所用的经典事实；§2.6：显式公式。
+- 零点的数值：计算一栏 zeta-zeros-1000（mpmath）。

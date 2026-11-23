@@ -1,75 +1,79 @@
 ## Statement
 
-**Theorem.** For \(\operatorname{Re}s>1\),
+Let \(\operatorname{Re}s=\sigma>1\). Then
 \[
 \zeta(s)=\prod_p\bigl(1-p^{-s}\bigr)^{-1},
 \]
-the product running over all primes and converging absolutely. More generally, for every Dirichlet character \(\chi\) modulo \(N\), \(L(s,\chi)=\prod_p(1-\chi(p)p^{-s})^{-1}\) for \(\operatorname{Re}s>1\). Consequences:
-
-1. \(\zeta(s)\neq0\) and \(L(s,\chi)\neq0\) for \(\operatorname{Re}s>1\); more precisely \(|\zeta(s)|\ge\zeta(2\sigma)/\zeta(\sigma)\) with \(\sigma=\operatorname{Re}s\).
-2. \(\log\zeta(s)=\sum_p\sum_{k\ge1}\dfrac{p^{-ks}}{k}\), and termwise differentiation gives \(-\dfrac{\zeta'(s)}{\zeta(s)}=\sum_{n\ge1}\Lambda(n)n^{-s}\) ([[log-derivative-l]]).
-3. When two Euler products differ at finitely many primes only, the functions differ by finitely many Euler factors; for imprimitive characters see [[l-function-imprimitive-factors]].
-
-More generally, if \(f\) is multiplicative and \(\sum|f(n)|n^{-\sigma}<\infty\), then \(\sum_nf(n)n^{-s}=\prod_p\bigl(\sum_{k\ge0}f(p^k)p^{-ks}\bigr)\); when \(f\) is completely multiplicative each local factor is the geometric series \((1-f(p)p^{-s})^{-1}\).
-
-**Proof.** Let \(\sigma=\operatorname{Re}s>1\). Each factor is a convergent geometric series \((1-p^{-s})^{-1}=\sum_{k\ge0}p^{-ks}\). For \(P\ge2\), multiply the finitely many such series with \(p\le P\) and expand (absolute convergence allows any rearrangement); by unique factorisation, every \(n\) all of whose prime factors are at most \(P\) occurs exactly once:
+where the product runs over all primes and converges absolutely, that is, \(\sum_p|p^{-s}|<\infty\). In particular \(\zeta(s)\neq0\), and
 \[
-\prod_{p\le P}\bigl(1-p^{-s}\bigr)^{-1}=\sum_{n:\ p\mid n\Rightarrow p\le P}n^{-s}.
+|\zeta(s)|\ge\frac{\zeta(2\sigma)}{\zeta(\sigma)} .
 \]
-So the difference from \(\zeta(s)\) is at most \(\sum_{n>P}n^{-\sigma}\to0\). The product converges absolutely because \(\sum_p|p^{-s}|\le\sum_n n^{-\sigma}<\infty\).
+More generally, if \(f\) is multiplicative and \(\sum_n|f(n)|n^{-\sigma}<\infty\), then \(\sum_nf(n)n^{-s}=\prod_p\bigl(\sum_{k\ge0}f(p^k)p^{-ks}\bigr)\); when \(f\) is completely multiplicative each factor is the sum of a geometric series, \((1-f(p)p^{-s})^{-1}\). For a [[dirichlet-character]] \(\chi\), treated later, this gives \(L(s,\chi)=\prod_p(1-\chi(p)p^{-s})^{-1}\) for \(\operatorname{Re}s>1\). Each factor \((1-p^{-s})^{-1}\) is called the **local factor** (Euler factor) at \(p\).
 
-Non-vanishing: an absolutely convergent infinite product with non-zero factors is non-zero. Concretely,
+On \(\operatorname{Re}s>1\) define
 \[
-\Bigl|\frac1{\zeta(s)}\Bigr|=\prod_p|1-p^{-s}|\le\prod_p\bigl(1+p^{-\sigma}\bigr)=\frac{\zeta(\sigma)}{\zeta(2\sigma)} ,
+\log\zeta(s)=\sum_p\sum_{k\ge1}\frac{p^{-ks}}{k}=-\sum_p\operatorname{Log}\bigl(1-p^{-s}\bigr),
 \]
-using \(1+x=(1-x^2)/(1-x)\) in the last step. The case of characters is identical: \(\chi\) is completely multiplicative and \(|\chi(p)|\le1\).
+each term taken with the principal value. The double series converges absolutely, and uniformly on \(\operatorname{Re}s\ge1+\delta\), so it is a holomorphic function; its exponential is \(\zeta(s)\), and it is real on the real axis \(s>1\). It is therefore the logarithm of \(\zeta\) on \(\operatorname{Re}s>1\) that is real on the real axis. Differentiating term by term,
+\[
+-\frac{\zeta'(s)}{\zeta(s)}=\sum_p\sum_{k\ge1}\frac{\log p}{p^{ks}}=\sum_{n\ge1}\Lambda(n)n^{-s},
+\]
+where \(\Lambda\) is the [[von-mangoldt-function]]: \(\Lambda(n)=\log p\) if \(n=p^k\), and 0 otherwise.
+
+## Proof
+
+Each factor is a convergent geometric series, \((1-p^{-s})^{-1}=\sum_{k\ge0}p^{-ks}\). For \(P\ge2\), multiply the finitely many such series with \(p\le P\) and expand (absolute convergence allows any rearrangement). By the fundamental theorem of arithmetic every positive integer \(n\) all of whose prime factors are at most \(P\) occurs exactly once, so
+\[
+\prod_{p\le P}\bigl(1-p^{-s}\bigr)^{-1}=\sum_{n:\ p\mid n\Rightarrow p\le P}n^{-s},
+\]
+which differs from \(\zeta(s)\) by at most \(\sum_{n>P}n^{-\sigma}\), and this tends to 0 as \(P\to\infty\). Moreover \(\sum_p|p^{-s}|\le\sum_nn^{-\sigma}<\infty\), so the product converges absolutely. The case of a multiplicative function is the same.
+
+An absolutely convergent infinite product whose factors are all non-zero is non-zero. Explicitly,
+\[
+\Bigl|\frac1{\zeta(s)}\Bigr|=\prod_p\bigl|1-p^{-s}\bigr|\le\prod_p\bigl(1+p^{-\sigma}\bigr)=\prod_p\frac{1-p^{-2\sigma}}{1-p^{-\sigma}}=\frac{\zeta(\sigma)}{\zeta(2\sigma)} .
+\]
+The case of a character is the same, since \(\chi\) is completely multiplicative and \(|\chi(p)|\le1\).
 
 ## Intuition
 
-The Euler product is the analytic form of unique factorisation: every integer factors uniquely into prime powers, so summing over all integers is the same as summing over each prime independently and multiplying. The primes are built into \(\zeta\) "one at a time": the factor \((1-p^{-s})^{-1}\) is the zeta function of the numbers made only of powers of \(p\), the local factor.
+The Euler product is the analytic form of the fundamental theorem of arithmetic: every positive integer factors uniquely into prime powers, so summing over all integers is the same as summing over each prime independently and multiplying. The factor at \(p\) is the zeta function of the numbers made only of powers of \(p\).
 
-Non-vanishing comes from convergence: on \(\operatorname{Re}s>1\) the product converges and no factor vanishes. In the critical strip the product does not converge and this reason disappears; \(\zeta\) does have zeros there, and where they are is exactly the question of RH.
+The product also shows directly that there are infinitely many primes. From the series for \(\log\zeta\), as \(\sigma\to1^+\) we have \(\log\zeta(\sigma)=\sum_pp^{-\sigma}+O(1)\), because the terms with \(k\ge2\) add up to at most \(\sum_p\sum_{k\ge2}p^{-k}<1\); and \(\zeta(\sigma)\ge\tfrac1{\sigma-1}\to\infty\), so \(\sum_p1/p\) diverges. This is Euler's argument, and the first form of the principle that the pole of \(\zeta\) at \(s=1\) encodes the density of the primes.
 
-The product also shows directly that there are many primes. By consequence 2, \(\log\zeta(\sigma)=\sum_pp^{-\sigma}+O(1)\) as \(\sigma\to1^+\) (the terms with \(k\ge2\) have a bounded sum), while \(\zeta(\sigma)\sim\tfrac1{\sigma-1}\to\infty\); so \(\sum_p1/p\) diverges and there are infinitely many primes. This is Euler's argument, and the first form of "the pole of \(\zeta\) at \(s=1\) encodes the density of the primes".
+The product converges absolutely exactly for \(\operatorname{Re}s>1\). On the line \(\operatorname{Re}s=1\) (\(s\neq1\)) the partial products still converge to \(\zeta(s)\), but this fact is as deep as the prime number theorem. In \(\tfrac12<\operatorname{Re}s<1\) the partial products do not converge to a non-zero limit: there the logarithm of a partial product is \(\sum_{p\le P}p^{-s}\) plus a convergent part, and \(\sum_pp^{-s}\) diverges. To see the latter, note that \(\sum_pp^{-s}\) is a Dirichlet series, so if it converged at some \(s_0\) it would converge at every real \(\sigma>\operatorname{Re}s_0\), whereas \(\sum_pp^{-\sigma}\) diverges for \(\sigma\le1\). So where the zeros of \(\zeta\) can occur, the product cannot be used to compute \(\zeta\), and the argument "every factor is non-zero" is no longer available.
 
 ## Examples
 
-**Partial products at \(s=2\).**
+Take \(s=2\). The first partial products are
 \[
-\prod_{p\le5}\bigl(1-p^{-2}\bigr)^{-1}=\frac43\cdot\frac98\cdot\frac{25}{24}=\frac{900}{576}=1.5625,\qquad \times\frac{49}{48}\ \Rightarrow\ 1.59505 ,
+\prod_{p\le5}\bigl(1-p^{-2}\bigr)^{-1}=\frac43\cdot\frac98\cdot\frac{25}{24}=1.5625,\qquad \prod_{p\le7}\bigl(1-p^{-2}\bigr)^{-1}=1.5625\cdot\frac{49}{48}\approx1.59505 ,
 \]
-while \(\zeta(2)=\pi^2/6\approx1.64493\). The product over \(p\le5\) is exactly the sum of the terms of \(\sum n^{-2}\) with prime factors among 2, 3, 5 only: \(1+\tfrac14+\tfrac19+\tfrac1{16}+\tfrac1{25}+\tfrac1{36}+\cdots\); terms such as \(\tfrac1{49}\) are missing, so convergence is slow.
+and up to \(p\le100\) the product is about \(1.64195\), while \(\zeta(2)=\pi^2/6\approx1.64493\). The product over \(p\le5\) is exactly the sum of the terms of \(\sum n^{-2}\) with no prime factors other than 2, 3, 5; it misses \(\tfrac1{49}\) and others, which is why the convergence is slow.
 
-**Local factors of a character.** For the character \(\chi_4\) modulo 4, the factor at \(p=2\) is 1, the factor at \(p\equiv1\pmod4\) is \((1-p^{-s})^{-1}\), and the factor at \(p\equiv3\pmod4\) is \((1+p^{-s})^{-1}\). At \(s=2\):
+For the non-principal character \(\chi_4\) modulo 4, the factor at \(p=2\) is 1, the factor at \(p\equiv1\pmod4\) is \((1-p^{-s})^{-1}\) and the factor at \(p\equiv3\pmod4\) is \((1+p^{-s})^{-1}\). At \(s=2\):
 \[
 \prod_{p\le7}\bigl(1-\chi_4(p)p^{-2}\bigr)^{-1}=\frac9{10}\cdot\frac{25}{24}\cdot\frac{49}{50}=0.91875 ,
 \]
 while \(L(2,\chi_4)=1-\tfrac19+\tfrac1{25}-\cdots\approx0.91597\).
 
-**The probability of coprimality.** \(1/\zeta(2)=\prod_p(1-p^{-2})=6/\pi^2\approx0.6079\): the "probability" that two integers are both divisible by \(p\) is \(p^{-2}\), and multiplying the probabilities of not both being divisible by each \(p\) gives the probability of being coprime.
+\(1/\zeta(2)=\prod_p(1-p^{-2})=6/\pi^2\approx0.60793\) is the density of coprime pairs of integers, in the following precise sense. Since \(\sum_{d\mid m}\mu(d)=[m=1]\),
+\[
+\#\{(m,n)\in[1,X]^2:\gcd(m,n)=1\}=\sum_{d\le X}\mu(d)\Bigl\lfloor\frac Xd\Bigr\rfloor^2=X^2\sum_{d\le X}\frac{\mu(d)}{d^2}+O(X\log X)=\frac{X^2}{\zeta(2)}+O(X\log X),
+\]
+where the last step uses \(\sum_d\mu(d)d^{-2}=\prod_p(1-p^{-2})=1/\zeta(2)\) and the tail bound \(\sum_{d>X}d^{-2}\le1/X\). Counting directly: there are 63 such pairs for \(X=10\), 6087 for \(X=100\) and 608383 for \(X=1000\), proportions \(0.63\), \(0.6087\) and \(0.608383\).
 
-**The lower bound.** For \(s=2+100i\): \(|\zeta(s)|\ge\zeta(4)/\zeta(2)=(\pi^4/90)/(\pi^2/6)=\pi^2/15\approx0.658\). However large the imaginary part, \(|\zeta|\) is at least this number on \(\sigma=2\).
-
-**Coefficients of the logarithmic derivative.** Differentiating \(\log\zeta(s)=\sum_{p,k}p^{-ks}/k\), the coefficient at \(n=p^k\) is \(\tfrac1k\cdot k\log p=\log p=\Lambda(p^k)\): this is how the von Mangoldt function appears ([[von-mangoldt-function]]).
+The lower bound for \(|\zeta|\) does not depend on the imaginary part: for \(\sigma=2\), \(|\zeta(s)|\ge\zeta(4)/\zeta(2)=\pi^2/15\approx0.658\), for instance also at \(s=2+100i\).
 
 ## Role in this problem
 
-- **Half of (M2).** Non-vanishing on \(\operatorname{Re}s>1\) is part of the [[standard-facts-m1-m10|standard facts used in the endgame]]; Mathlib derives `riemannZeta_ne_zero_of_one_lt_re` from the Euler product {{status:mathlib}}.
-- **Euler factors.** An imprimitive character and the primitive character inducing it differ by \(\prod_{p\mid N}(1-\chi^*(p)p^{-s})\), and these factors do not vanish on \(\operatorname{Re}s>0\) ([[euler-factor-nonvanishing]]). The endgame certified by this site uses Mathlib's `LFunction_changeLevel` and `RHAudit.factor_ne_zero` to move a zero in the critical strip to the primitive character {{status:certified}}.
-- **Prime sums and zeros.** Consequence 2, \(-\zeta'/\zeta=\sum\Lambda(n)n^{-s}\), is the starting point for the Mellin transform of the smoothed Chebyshev functions of Part I ([[mellin-transform-chebyshev]]); through it zeros become poles and enter the [[windowed-landau-criterion|windowed Landau criterion]] {{status:paper}}.
-- **Non-vanishing on \(\operatorname{Re}s=1\).** The product does not converge there, but positivity of the logarithm of the Euler product at \(\sigma>1\) still gives non-vanishing ([[zeta-nonvanishing-re-one]]).
+That \(\zeta\) does not vanish for \(\operatorname{Re}s>1\) is the trivial part of the problem of the zeros; it comes straight from the convergence of the product. The product still matters in two deeper places. First, the series of \(\log\zeta\) has non-negative coefficients, and the resulting argument with \(3+4\cos\theta+\cos2\theta\ge0\) shows that \(\zeta\) does not vanish on \(\operatorname{Re}s=1\) ([[zeta-nonvanishing-re-one]]). Second, the logarithmic derivative \(-\zeta'/\zeta=\sum\Lambda(n)n^{-s}\) links sums over primes to the zeros ([[log-derivative-l]], [[explicit-formula]]).
 
-## Common pitfalls
-
-- **The product does not converge for \(\operatorname{Re}s\le1\).** Writing \(\zeta(s)=\prod_p(1-p^{-s})^{-1}\) in the critical strip is meaningless; \(\zeta\) there is the continuation.
-- **"No zeros on \(\operatorname{Re}s>1\)" is the trivial part.** It follows directly from convergence; the hard zero-free regions are in \(\operatorname{Re}s\le1\).
-- **Mathlib's product is unconditional.** `riemannZeta_eulerProduct_hasProd` uses `HasProd`, convergence along the net of finite sets of primes; `riemannZeta_eulerProduct` gives in addition the limit of the products truncated at \(p<n\).
-- **The branch of \(\log\zeta\).** The \(\log\zeta(s)\) of consequence 2 means \(\sum_p-\log(1-p^{-s})\) (principal value in each term), which converges on \(\operatorname{Re}s>1\) and gives a logarithm of \(\zeta\); Mathlib's `riemannZeta_eulerProduct_exp_log` is exactly \(\exp\bigl(\sum_p-\log(1-p^{-s})\bigr)=\zeta(s)\), and the 3–4–1 proof takes real parts from there.
-- **The extra factors of imprimitive characters.** They have zeros on the imaginary axis \(\operatorname{Re}s=0\), but none in the critical strip ([[dirichlet-l-function]]).
+[Volume III](#/book/part-statement) uses the local factors in two places. The Mellin transforms of the prime sums with the ramp weight are given by \(-\tfrac{L'}{L}(s,\chi)=\sum\Lambda(n)\chi(n)n^{-s}\) ([[mellin-transform-chebyshev]]). The \(L\)-function of an imprimitive character modulo \(N\) differs from that of the primitive character \(\chi^*\) inducing it by finitely many factors \(1-\chi^*(p)p^{-s}\) with \(p\mid N\), see [[l-function-imprimitive-factors]]; these factors do not vanish for \(\operatorname{Re}s>0\) ([[euler-factor-nonvanishing]]), so zeros in the critical strip can be moved back and forth between primitive and imprimitive characters ([[zf-implies-zf-star]], [[critical-line-all]]).
 
 ## Sources
 
-- Davenport 2000 (*Multiplicative Number Theory*): Euler products of \(\zeta\) and \(L(s,\chi)\).
-- Titchmarsh 1986: the Euler product and non-vanishing on \(\operatorname{Re}s>1\).
-- Mathlib (commit `0df444a360eaa60ab8c11dca51a86af692955474`): `Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean` (`riemannZeta_eulerProduct_hasProd`, `riemannZeta_eulerProduct_tprod`, `riemannZeta_eulerProduct`, `DirichletCharacter.LSeries_eulerProduct_hasProd`, `riemannZeta_eulerProduct_exp_log`); `Mathlib/NumberTheory/LSeries/Dirichlet.lean` (`riemannZeta_ne_zero_of_one_lt_re`); `Mathlib/NumberTheory/LSeries/DirichletContinuation.lean` (`DirichletCharacter.LFunction_changeLevel`).
-- This repository: `lean/Solution/Endgame.lean` (`RHAudit.factor_ne_zero`, `RHAudit.prim_zero`).
+- Davenport 2000: the Euler products of \(\zeta\) and \(L(s,\chi)\); Euler's argument for the infinitude of primes.
+- Titchmarsh 1986: the Euler product and non-vanishing for \(\operatorname{Re}s>1\).
+- Montgomery–Vaughan 2007: Euler products of multiplicative functions; abscissae of convergence of Dirichlet series.
+- Hardy–Wright 2008 (G. H. Hardy, E. M. Wright, *An Introduction to the Theory of Numbers*, 6th ed.): the density \(6/\pi^2\) of coprime pairs.
+- The number of coprime pairs and the values of partial products: computed directly in Python.

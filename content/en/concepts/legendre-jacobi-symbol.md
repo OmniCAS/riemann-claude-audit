@@ -1,65 +1,55 @@
 ## Definition
 
-**Legendre symbol.** Let \(p\) be an odd prime and \(a\in\mathbb Z\):
-
+Let \(p\) be an odd prime and \(a\) an integer. The **Legendre symbol** is
 \[
 \Bigl(\frac ap\Bigr)=\begin{cases}0,& p\mid a,\\ 1,& a\ \text{is a non-zero square modulo }p,\\ -1,&\text{otherwise}.\end{cases}
 \]
+Euler's criterion says \((a/p)\equiv a^{(p-1)/2}\pmod p\). The group \((\mathbb Z/p\mathbb Z)^\times\) is cyclic of even order, and the non-zero squares form exactly the subgroup of index \(2\), so \(a\mapsto(a/p)\) is the unique [[dirichlet-character|Dirichlet character]] of order \(2\) modulo \(p\), called the quadratic character modulo \(p\). It is primitive, with conductor \(p\), and its [[character-parity|parity]] is given by \((-1/p)=(-1)^{(p-1)/2}\).
 
-**Euler's criterion**: \((a/p)\equiv a^{(p-1)/2}\pmod p\). Since \((\mathbb Z/p)^\times\) is cyclic of even order, the squares form exactly the subgroup of index 2, so \(a\mapsto(a/p)\) is the unique [[dirichlet-character|Dirichlet character]] of order 2 modulo \(p\), the quadratic character modulo \(p\); its conductor is \(p\), and its parity is given by \((-1/p)=(-1)^{(p-1)/2}\).
-
-**Jacobi symbol.** Let \(n\) be a positive odd integer, \(n=\prod_ip_i^{e_i}\):
+Let \(n\) be a positive odd integer, \(n=\prod_ip_i^{e_i}\). The **Jacobi symbol** is
 \[
 \Bigl(\frac an\Bigr)=\prod_i\Bigl(\frac a{p_i}\Bigr)^{e_i},\qquad\Bigl(\frac a1\Bigr)=1 .
 \]
-It is multiplicative in \(a\) and in \(n\), depends only on \(a\bmod n\), takes values in \(\{0,\pm1\}\), and \((a/n)=0\) if and only if \(\gcd(a,n)>1\). As a function of \(a\) it is a real character modulo \(n\).
+It is completely multiplicative in \(a\) and in \(n\), depends only on \(a\bmod n\), takes values in \(\{0,\pm1\}\), and \((a/n)=0\) if and only if \(\gcd(a,n)>1\). As a function of \(a\) it is a real character modulo \(n\).
 
-**[[quadratic-reciprocity|Quadratic reciprocity]] (Jacobi form).** For coprime positive odd \(m,n\):
+The law of [[quadratic-reciprocity|quadratic reciprocity]] holds for the Jacobi symbol: for coprime positive odd integers \(m,n\),
 \[
 \Bigl(\frac mn\Bigr)\Bigl(\frac nm\Bigr)=(-1)^{\frac{m-1}2\cdot\frac{n-1}2},\qquad
-\Bigl(\frac{-1}n\Bigr)=(-1)^{\frac{n-1}2}=\chi_4(n),\qquad
-\Bigl(\frac2n\Bigr)=(-1)^{\frac{n^2-1}8}=\chi_8(n).
+\Bigl(\frac{-1}n\Bigr)=(-1)^{\frac{n-1}2},\qquad
+\Bigl(\frac2n\Bigr)=(-1)^{\frac{n^2-1}8}.
 \]
-
-In Mathlib, `legendreSym p a` (note the order: the prime first) is defined as `quadraticChar (ZMod p) a`; `jacobiSym a b` is the product of Legendre symbols over the list of prime factors of `b`, with notation `J(a | b)`; reciprocity is `legendreSym.quadratic_reciprocity` and `jacobiSym.quadratic_reciprocity`, the supplementary laws `jacobiSym.at_neg_one` and `jacobiSym.at_two`.
+The right-hand sides of the last two formulas are the characters \(\chi_{-4}(n)\) and \(\chi_8(n)\) modulo \(8\) of [[dirichlet-character]].
 
 ## Intuition
 
-The Legendre symbol is the simplest non-trivial real character; it records whether \(a\) is a square. The Jacobi symbol gives up this meaning (see the example below) in exchange for convenience: with reciprocity one computes \((a/n)\) like the Euclidean algorithm, without factoring \(a\). More important is the other side of reciprocity: for fixed \(a\), \(n\mapsto(a/n)\) is also a character, of modulus dividing \(4|a|\). This is the character of a quadratic field: how a prime \(p\) splits in \(\mathbb Q(\sqrt a)\) depends only on the class of \(p\) modulo \(4|a|\) ([[quadratic-character-field]]).
+The Legendre symbol is the simplest non-principal real character; it records whether \(a\) is a square modulo \(p\). The Jacobi symbol gives up this meaning (see the examples below) and gains computational convenience in exchange: with reciprocity one computes \((a/n)\) like the Euclidean algorithm, without factoring either \(a\) or \(n\). Each step reduces the numerator modulo the denominator, removes the powers of \(2\) from the numerator by the second supplementary law, and swaps numerator and denominator by reciprocity, until the numerator becomes \(1\).
+
+The other side of reciprocity matters more: fix \(a\) and regard \(n\) as the variable. Let \(a\neq0\) be a non-square and \(D\) the discriminant of the quadratic field \(\mathbb Q(\sqrt a)\). Then \(4a/D\) is the square of an integer, and reciprocity gives \((a/n)=(D/n)\) for positive odd \(n\) prime to \(2a\), where \(n\mapsto(D/n)\) depends only on \(n\bmod|D|\). So on positive odd integers, \(n\mapsto(a/n)\) agrees with a Dirichlet character, which is induced by the [[quadratic-character-field|character of a quadratic field]] \(\chi_D\); square factors of \(a\) only add zero values at extra primes. If \(a\) is a square, \(n\mapsto(a/n)\) is identically \(1\) on \(n\) prime to \(a\) and is a principal character. The extension of this function to all integers (including even and negative ones) is the Kronecker symbol, defined in the next section.
 
 ## Examples
 
-**Modulo 7.** The non-zero squares are \(1,2,4\) (\(1^2,3^2\equiv2,2^2\)). Euler's criterion: \(3^3=27\equiv-1\pmod7\), so \((3/7)=-1\). Reciprocity gives the same: \((3/7)(7/3)=(-1)^{1\cdot3}=-1\) and \((7/3)=(1/3)=1\).
+Modulus \(7\). The non-zero squares are \(1,2,4\) (\(1^2\), \(3^2\equiv2\), \(2^2\)). Euler's criterion: \(3^3=27\equiv-1\pmod7\), so \((3/7)=-1\). Reciprocity gives the same: \((3/7)(7/3)=(-1)^{1\cdot3}=-1\), and \((7/3)=(1/3)=1\).
 
-**The Jacobi symbol does not mean “is a square”.** \((2/15)=(2/3)(2/5)=(-1)(-1)=1\), but \(x^2\equiv2\pmod{15}\) has no solution, since it has none modulo 3.
+A Jacobi symbol equal to \(1\) does not mean a square. \((2/15)=(2/3)(2/5)=(-1)(-1)=1\), but \(x^2\equiv2\pmod{15}\) has no solution, since it has none modulo \(3\). On the other hand, \(7\) and \(15\) are both \(\equiv3\pmod4\), so \((7/15)=-(15/7)=-(1/7)=-1\); the direct computation \((7/3)(7/5)=(1/3)(2/5)=-1\) gives the same.
 
-**Computing with reciprocity.** \(7\) and \(15\) are both \(\equiv3\pmod4\), so \((7/15)=-(15/7)=-(1/7)=-1\). Directly: \((7/3)(7/5)=(1/3)(2/5)=1\cdot(-1)=-1\).
-
-**Computing without factoring.** \(219\) and \(383\) are both \(\equiv3\pmod4\), so
+Computing without factoring. Both \(219\) and \(383\) are \(\equiv3\pmod4\), so
 \[
-\Bigl(\frac{219}{383}\Bigr)=-\Bigl(\frac{164}{219}\Bigr)=-\Bigl(\frac{41}{219}\Bigr)=-\Bigl(\frac{14}{41}\Bigr)=-\Bigl(\frac{7}{41}\Bigr)=-\Bigl(\frac{6}{7}\Bigr)=1 .
+\Bigl(\frac{219}{383}\Bigr)=-\Bigl(\frac{164}{219}\Bigr)=-\Bigl(\frac{41}{219}\Bigr)=-\Bigl(\frac{14}{41}\Bigr)=-\Bigl(\frac{2}{41}\Bigr)\Bigl(\frac{7}{41}\Bigr)=-\Bigl(\frac{6}{7}\Bigr)=1 .
 \]
-The steps use: \(383\equiv164\pmod{219}\); \(164=4\cdot41\); \(41\equiv1\pmod4\), so the symbol flips without sign, and \(219\equiv14\pmod{41}\); \(41\equiv1\pmod8\), so \((2/41)=1\); flip again, \(41\equiv6\pmod7\); \((6/7)=(-1/7)=-1\). Check by factoring \(219=3\cdot73\): \((3/383)=-(383/3)=-(2/3)=1\) and \((73/383)=(383/73)=(18/73)=(2/73)=1\), with product 1.
-
-**Supplementary law.** \((2/n)\) for \(n\equiv1,3,5,7\pmod8\) is \(1,-1,-1,1\), which is \(\chi_8\) in the table of [[dirichlet-character]].
+The steps are: \(383\equiv164\pmod{219}\); \(164=4\cdot41\) and \((4/219)=1\); \(41\equiv1\pmod4\), so the symbol can be swapped directly, and \(219\equiv14\pmod{41}\); \(41\equiv1\pmod8\), so \((2/41)=1\); swapping again, \(41\equiv6\pmod7\); finally \((6/7)=(-1/7)=-1\). Euler's criterion confirms it: \(219^{191}\equiv1\pmod{383}\).
 
 ## Role in this problem
 
-- **Twists.** The characters coming from host fields are the twists \(\operatorname{tw}(\xi,q,d,i,j)(a)=\xi(a)(a/q)^i(a/d)^j\) ([[twists-zero-free-boxes]]). The archive writes the two Legendre-symbol factors with Mathlib's `jacobiSym` (`TwistAny.lean`) {{status:code-review}}.
-- **The primes of a host.** Host data require primes \(q\equiv3\pmod8\) and \(d\equiv7\pmod{16}\) with \((-d/q)=1\) ([[host]]); Proposition 9.5 of the main-line paper builds the host field from them ([[host-field-existence]]) {{status:paper}}.
-- **Inert primes.** A prime \(\ell\nmid 2d\) is inert in \(\mathbb Q(\sqrt{-d})\) if and only if \((-d/\ell)=-1\). The archive's `GlobalTheory.Survey.InertPlacesGoodSet.inert_jacobi` derives `jacobiSym (-(D.host.d : ℤ)) l ≠ 1` from inertness {{status:code-review}}. In the inert-prime identity of Part III, the quadratic character modulo \(d\) is \((n/d)\) ([[inert-prime-identity]], [[local-excess-ask]]).
-- **Auxiliary primes.** Proposition 8.7 (§8.6) of the main-line paper bounds sums of Legendre symbols over candidate primes \(q\equiv3\pmod8\); its proof uses reciprocity for the Jacobi symbol and detects the class of \(q\) modulo 8 with the four characters modulo 8 ([[jacobi-sums-over-primes]]) {{status:paper}}. §9.4 also lists quadratic reciprocity among the classical facts on which the size lemmas of the host construction depend {{status:unverified}}.
+In the choice of auxiliary primes, Volume III estimates sums of the Legendre symbol \((s/q)\) over a set of candidate primes \(q\equiv3\pmod8\). Here \(q\) is in the denominator, so reciprocity is used first to move it to the numerator: writing \(s=2^es_1\) with \(s_1\) odd, one has \((2/q)=-1\) and \((s_1/q)=(-1)^{(s_1-1)/2}(q/s_1)\); after the residue class of \(q\) is detected with the characters modulo \(8\), the sum becomes a sum of non-principal real characters over primes, governed by the zeros of the corresponding \(L\)-functions ([[jacobi-sums-over-primes]], [[character-orthogonality]]).
+
+The inert-prime identity works in the imaginary quadratic field \(\mathbb Q(\sqrt{-d})\), where \(d\equiv3\pmod4\) is prime. A prime \(\ell\nmid2d\) is inert in it if and only if \((-d/\ell)=-1\), which by reciprocity is equivalent to \((\ell/d)=-1\); so the character appearing in the identity is the quadratic character \((\cdot/d)\) modulo \(d\) ([[inert-prime-identity]]). The twists \(\xi\,(\cdot/q)^i(\cdot/d)^j\) produced by the host field are also written with Legendre symbols ([[twists-zero-free-boxes]]).
 
 ## Common pitfalls
 
-- **Mathlib's argument order.** `legendreSym p a` is \((a/p)\) and `jacobiSym a b` is \((a/b)\): the orders are opposite.
-- **\((a/n)=1\) does not imply that \(a\) is a square modulo \(n\)** (for composite \(n\)); see \((2/15)\) above.
-- **“Jacobi sums over primes” are not [[jacobi-sum|Jacobi sums]].** The former are sums of Legendre symbols over a set of primes, the latter a convolution of two characters over a finite field.
-- **A character in the numerator; in the denominator only through reciprocity.** \(a\mapsto(a/p)\) is a character modulo \(p\); \(p\mapsto(a/p)\) is at first defined only on primes and becomes a Dirichlet character, the Kronecker symbol, only through reciprocity ([[quadratic-character-field]]).
+In the numerator the symbol is a character; in the denominator one needs reciprocity. \(a\mapsto(a/p)\) is a character modulo \(p\); \(p\mapsto(a/p)\) is at first defined only on odd primes, and only reciprocity shows that it agrees with a Dirichlet character. For composite \(n\), \((a/n)=1\) does not imply that \(a\) is a square modulo \(n\); see \((2/15)\) above.
 
 ## Sources
 
-- Ireland–Rosen 1990 (*A Classical Introduction to Modern Number Theory*): Legendre and Jacobi symbols and quadratic reciprocity.
-- Mathlib (pinned version, tag v4.33.1): `Mathlib/NumberTheory/LegendreSymbol/Basic.lean` (`legendreSym`, `legendreSym.eq_pow`, `legendreSym.eq_one_iff`); `Mathlib/NumberTheory/LegendreSymbol/QuadraticReciprocity.lean` (`legendreSym.quadratic_reciprocity`, `legendreSym.at_two`); `Mathlib/NumberTheory/LegendreSymbol/JacobiSymbol.lean` (`jacobiSym`, `jacobiSym.quadratic_reciprocity`, `jacobiSym.quadratic_reciprocity_three_mod_four`, `jacobiSym.at_neg_one`, `jacobiSym.at_two`).
-- Main-line paper (paper-adriazola-route) §8.6 Proposition 8.7, §9.4, Proposition 9.5.
-- Archive: `src/Development/AutomorphicArithmetic/CharacterBoxes/TwistAny.lean`; `src/Development/AbelianVarietyTheory/Counterexamples/HeckeCharacterExamples/InertPlacesGoodSet.lean` (`inert_jacobi`).
+- Ireland–Rosen 1990: Legendre and Jacobi symbols and quadratic reciprocity.
+- Davenport 2000: the Jacobi symbol and real characters.
+- paper-adriazola-route §8.6, proof of Proposition 8.7 (sums of Legendre symbols over the candidate primes).

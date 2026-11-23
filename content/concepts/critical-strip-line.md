@@ -1,66 +1,50 @@
 ## 定义
 
-**临界带**是开带 \(\{s\in\mathbb C:\ 0<\operatorname{Re}s<1\}\)，**临界线**是直线 \(\operatorname{Re}s=\tfrac12\)。\(\zeta\) 在临界带中的零点称为**非平凡零点**。
+记 \(s=\sigma+it\)。**临界带**（critical strip）是开带 \(0<\operatorname{Re}s<1\)，**临界线**（critical line）是它的中线 \(\operatorname{Re}s=\tfrac12\)。[[riemann-zeta-function]]在[[trivial-zeros]] \(-2,-4,-6,\dots\) 之外的零点称为**非平凡零点**（non-trivial zeros），习惯上记作 \(\rho=\beta+i\gamma\)。
 
-**为什么零点都在带里。** 把复平面分成五块，每块由一条已知的事实控制：
+研究非平凡零点的基本工具是 Riemann 的 \(\xi\) 函数（[[completed-zeta]]）
+\[
+\xi(s)=\tfrac12\,s(s-1)\,\pi^{-s/2}\,\Gamma(s/2)\,\zeta(s).
+\]
+它是整函数，在实轴上取实值，并满足函数方程 \(\xi(1-s)=\xi(s)\)（[[functional-equation-zeta]]）。下面两个命题说明，非平凡零点恰好是 \(\zeta\) 在临界带中的零点，也恰好是 \(\xi\) 的零点，并且它们的位置有两重对称。
 
-| 区域 | 控制它的事实 | \(\zeta\) 的零点 |
-|---|---|---|
-| \(\operatorname{Re}s>1\) | 绝对收敛的 Euler 乘积（[[euler-product]]） | 无 |
-| \(\operatorname{Re}s=1\) | 3–4–1 不等式（[[zeta-nonvanishing-re-one]]） | 无（\(s=1\) 是极点） |
-| \(0<\operatorname{Re}s<1\) | 未知 | 非平凡零点 |
-| \(\operatorname{Re}s=0\) | 函数方程把它映到 \(\operatorname{Re}s=1\) | 无（\(\zeta(0)=-\tfrac12\)） |
-| \(\operatorname{Re}s<0\) | 函数方程把它映到 \(\operatorname{Re}s>1\) | 只有平凡零点 \(-2,-4,\dots\)（[[trivial-zeros]]） |
+命题 1（零点的范围）。(a) \(\operatorname{Re}s>1\) 中 \(\zeta(s)\neq0\)。(b) 若 \(\operatorname{Re}s\le0\) 且 \(\zeta(s)=0\)，则 \(s\) 是平凡零点，并且是单零点。(c) 对 \(0<\sigma<1\) 有 \(\zeta(\sigma)<0\)。因此非平凡零点都在临界带中，都不是实数；在临界带中 \(\zeta\) 与 \(\xi\) 的零点相同，重数也相同，而 \(\xi\) 在带外没有零点。
 
-**对称性。** 非平凡零点的集合在两个反射下不变：
+命题 2（对称性）。若 \(\rho\) 是 \(m\) 重的非平凡零点，则 \(\bar\rho\)、\(1-\rho\)、\(1-\bar\rho\) 也是 \(m\) 重的非平凡零点。
 
-- 关于实轴：\(\zeta(\bar s)=\overline{\zeta(s)}\)，所以 \(\rho\mapsto\bar\rho\)；
-- 关于点 \(\tfrac12\)：\(\Lambda(1-s)=\Lambda(s)\)（[[functional-equation-zeta]]），而 \(\Lambda\) 在带中与 \(\zeta\) 零点相同，所以 \(\rho\mapsto1-\rho\)。
+## 证明
 
-两者复合得到关于临界线的反射 \(\rho\mapsto1-\bar\rho\)。所以零点成四元组 \(\{\rho,\bar\rho,1-\rho,1-\bar\rho\}\)；在临界线上，\(1-\bar\rho=\rho\)，四元组退化为一对 \(\{\rho,\bar\rho\}\)。零点是离散的，每个紧集里只有有限个，按重数计，虚部在 \((0,T]\) 内的个数约为 \(\tfrac T{2\pi}\log\tfrac T{2\pi}-\tfrac T{2\pi}\)（[[zero-counting-riemann-von-mangoldt]]）。
+(a) 当 \(\sigma>1\) 时，由 [[euler-product]] 与 \(|1-p^{-s}|\le1+p^{-\sigma}\)，
+\[
+|\zeta(s)|=\prod_p|1-p^{-s}|^{-1}\ge\prod_p(1+p^{-\sigma})^{-1}=\prod_p\frac{1-p^{-\sigma}}{1-p^{-2\sigma}}=\frac{\zeta(2\sigma)}{\zeta(\sigma)}>0 .
+\]
 
-**右半带形式。** 由 \(\rho\mapsto1-\rho\) 的对称，下面三个命题等价：(a) 所有非平凡零点都在临界线上（[[riemann-hypothesis|黎曼猜想]]）；(b) \(\tfrac12<\operatorname{Re}s<1\) 中没有零点；(c) \(\operatorname{Re}s>\tfrac12\)、\(s\neq1\) 时 \(\zeta(s)\neq0\)。证明 \((b)\Rightarrow(a)\)：若 \(\rho\) 是零点且 \(\operatorname{Re}\rho<\tfrac12\)，则 \(1-\rho\) 也是零点，且 \(\operatorname{Re}(1-\rho)>\tfrac12\)，与 (b) 矛盾。
+(b) 设 \(\operatorname{Re}s\le0\)，\(s\neq0\)，令 \(s'=1-s\)，则 \(\operatorname{Re}s'\ge1\) 且 \(s'\neq1\)。因子 \(\tfrac12s'(s'-1)\)、\(\pi^{-s'/2}\)、\(\Gamma(s'/2)\) 在 \(s'\) 处有限且不为零，而 \(\zeta(s')\neq0\)：\(\operatorname{Re}s'>1\) 时由 (a)，\(\operatorname{Re}s'=1\) 时由下一节的 [[zeta-nonvanishing-re-one]]。所以 \(\xi(s)=\xi(s')\neq0\)。若 \(s\) 不是负偶数，\(\Gamma(s/2)\) 在 \(s\) 处有限，于是 \(\zeta(s)\neq0\)。若 \(s=-2n\)（\(n\ge1\)），\(\Gamma(s/2)\) 有单极点而 \(\xi(s)\) 有限且非零，所以 \(\zeta\) 在 \(s\) 处恰有单零点。最后 \(\zeta(0)=-\tfrac12\)。
 
-## 直观理解
+(c) 交错级数 \(\eta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}\) 在 \(\operatorname{Re}s>0\) 上收敛，并且 \(\eta(s)=(1-2^{1-s})\zeta(s)\)：两边在 \(\operatorname{Re}s>1\) 上相等，由[[analytic-continuation]]的唯一性在 \(\operatorname{Re}s>0\) 上相等。对 \(0<\sigma<1\)，\(\eta(\sigma)\) 的各项绝对值单调递减，所以 \(\eta(\sigma)\ge1-2^{-\sigma}>0\)，而 \(1-2^{1-\sigma}<0\)，故 \(\zeta(\sigma)<0\)。
 
-临界带是 \(\zeta\) 的"未知区"：右边由素数的乘积公式控制，左边是右边的镜像，只有中间这一条带子里零点的位置不受已知结构的约束。临界线是镜像对称的轴，所以是零点"最对称"的位置；黎曼猜想说零点都恰好落在对称轴上。
+由 (a)、(b) 与下一节，零点不在 \(\operatorname{Re}s\ge1\) 中，带外只有平凡零点；由 (c)，带中的零点不是实数。在临界带中，\(\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\) 全纯且不为零，所以 \(\xi\) 与 \(\zeta\) 的零点及重数相同；在带外，\(\xi\) 在平凡零点处是 \(\zeta\) 的单零点与 \(\Gamma(s/2)\) 的单极点相消，在 \(s=0,1\) 处等于 \(\tfrac12\)。
 
-对称性的直接后果是：要证明 RH，只需要排除带的右半边 \(\tfrac12<\operatorname{Re}s<1\) 的零点。这正是开发采取的形式：深部陈述只说右半平面不为零，左半边由函数方程反射得到。
+命题 2：\(\zeta\) 在 \((1,\infty)\) 上取实值，由 Schwarz 反射原理 \(\zeta(\bar s)=\overline{\zeta(s)}\)，所以 \(\rho\) 与 \(\bar\rho\) 的重数相同；由 \(\xi(1-s)=\xi(s)\)，\(\rho\) 与 \(1-\rho\) 的重数相同。两者复合得到 \(\rho\mapsto1-\bar\rho\)，即关于临界线的反射。
 
 ## 例子
 
-**前三个零点。** 数值上前三个非平凡零点是 \(\tfrac12+14.134725\,i\)、\(\tfrac12+21.022040\,i\)、\(\tfrac12+25.010858\,i\)，各自与共轭配成一对，都在临界线上。
+命题 2 说明，不在临界线上的零点四个一组：若 \(\rho=\beta+i\gamma\) 且 \(\beta\neq\tfrac12\)，则 \(\rho,\bar\rho,1-\rho,1-\bar\rho\) 是四个不同的点（\(\gamma\neq0\) 由命题 1 (c) 保证）。例如一个假想的零点 \(0.6+100i\) 会带来 \(0.6-100i\)、\(0.4+100i\)、\(0.4-100i\)，其中两个在临界线左侧，两个在右侧。在临界线上 \(1-\bar\rho=\rho\)，四元组退化为一对 \(\rho,\bar\rho\)。按虚部从小到大，\(\gamma>0\) 的前三个非平凡零点的虚部约为 \(14.134725\)、\(21.022040\)、\(25.010858\)，实部都是 \(\tfrac12\)。
 
-**用变号数零点。** 在临界线上 \(\Lambda(\tfrac12+it)\) 是实数（[[completed-zeta]]），与 Hardy 函数 \(Z(t)=e^{i\vartheta(t)}\zeta(\tfrac12+it)\) 同号。数值上
-\[
-Z(14)\approx-0.106,\quad Z(14.5)\approx0.297;\qquad Z(21)\approx0.025,\quad Z(21.5)\approx-0.521;\qquad Z(25)\approx-0.015,\quad Z(25.2)\approx0.265 .
-\]
-每一对之间有一次变号，所以在每个区间里临界线上至少有一个零点。变号直接证明零点在直线上；再与 \(N(T)\) 的计数比较，若直线上找到的零点个数已等于带内的总数，就确认了这一高度以下的零点全在直线上。这就是数值验证 RH 的基本方法（[[riemann-hypothesis]]）。
+命题 1 (a) 的下界可以直接算：在 \(\sigma=2\) 上，\(|\zeta(2+it)|\ge\zeta(4)/\zeta(2)=(\pi^4/90)/(\pi^2/6)=\pi^2/15\approx0.658\)。命题 1 (c) 在 \(\sigma=\tfrac12\) 处给出 \(\eta(\tfrac12)=1-\tfrac1{\sqrt2}+\tfrac1{\sqrt3}-\cdots\approx0.604899\)，\(1-\sqrt2\approx-0.414214\)，所以 \(\zeta(\tfrac12)\approx-1.460355\)。
 
-**计数。** 虚部在 \((0,30]\) 内的零点恰好是上面三个。公式的主项加上常数项 \(\tfrac78\)：
-\[
-\frac{30}{2\pi}\log\frac{30}{2\pi}-\frac{30}{2\pi}+\frac78\approx4.775\times1.563-4.775+0.875\approx3.56 ,
-\]
-与 3 相差的部分在误差 \(O(\log T)\) 之内。
+平凡零点的重数也可以由函数方程读出。在 \(s=-2\) 附近 \(\Gamma(s/2)\sim-2/(s+2)\)，\(\zeta(s)=\zeta'(-2)(s+2)+O((s+2)^2)\)，所以 \(\xi(s)\to3\cdot\pi\cdot(-2)\,\zeta'(-2)=-6\pi\zeta'(-2)\)；另一方面 \(\xi(-2)=\xi(3)=3\pi^{-3/2}\Gamma(\tfrac32)\zeta(3)=\tfrac{3}{2\pi}\zeta(3)\)。于是 \(\zeta'(-2)=-\zeta(3)/(4\pi^2)\approx-0.030448\neq0\)，\(-2\) 是单零点。
 
 ## 在本问题中的作用
 
-- **深部陈述的形式。** 开发中唯一的深部陈述 (ZF*) 是 \(\operatorname{Re}s>\tfrac12\) 上的非零性（[[deep-statement-every-character]]），它在归档中的 Lean 证明只有第三方核验 {{status:third-party}}。由上面的等价，它推出 RH；这一反射推导本站用 comparator 核验过 {{status:certified}}（[[rh-from-right-half-plane]]）。
-- **(S3)、(S4) 的范围。** Dirichlet L 函数的两条最终陈述只对开带 \(0<\operatorname{Re}s<1\) 中的零点断言 \(\operatorname{Re}s=\tfrac12\)，所以不需要讨论平凡零点与非本原特征在虚轴上的额外零点 {{status:code-review}}。对 \(L\) 函数，反射 \(s\mapsto1-s\) 把 \(L(s,\chi)\) 的零点送到 \(L(s,\bar\chi)\) 的零点，所以带内的对称是对一对特征而言的（[[critical-line-primitive]]）。
-- **解析框架中的 \(\tfrac12\)。** 带窗口的 Landau 判据排除 \(\operatorname{Re}s>\theta\) 中的零点；取 \(\theta=\tfrac12+C\varepsilon\)、令 \(\varepsilon\to0\)，得到的正是右半带形式（[[windowed-landau-criterion]]）{{status:paper}}。窗口不等式中的指数 \(x^{1/2+\varepsilon}\) 就是临界线的位置。
+非平凡零点的全部问题都在临界带里。命题 2 说明零点关于临界线对称，所以“全部在临界线上”是对称性允许的最强结论；它也说明[[riemann-hypothesis]]等价于临界带的右半 \(\tfrac12<\operatorname{Re}s<1\) 中没有零点：若有零点 \(\rho\) 满足 \(\operatorname{Re}\rho<\tfrac12\)，则 \(1-\rho\) 是右半带中的零点。由 \(\xi(\tfrac12+it)=\xi(\tfrac12-it)=\overline{\xi(\tfrac12+it)}\)，\(\xi\) 在临界线上取实值，临界线上的零点因此可以由变号找到，这是[[hardy-z-function]]的出发点；[[zero-counting-riemann-von-mangoldt]]给出带中零点的个数。
 
-## 常见误区
+对 Dirichlet L 函数，对称性的形式不同。对本原特征 \(\chi\)，函数方程把 \(L(s,\chi)\) 的零点 \(\rho\) 送到 \(L(s,\bar\chi)\) 的零点 \(1-\rho\)（[[functional-equation-dirichlet]]），取共轭又把 \(\rho\) 送到 \(L(s,\bar\chi)\) 的零点 \(\bar\rho\)；两者复合，\(\rho\mapsto1-\bar\rho\) 保持 \(L(s,\chi)\) 自己的零点集。所以一个固定的 \(L\) 函数的零点关于临界线对称，但当 \(\chi\) 不是实特征时不一定关于实轴对称。非本原特征的 \(L\) 函数与诱导它的本原特征只差有限个因子 \(1-\chi^*(p)p^{-s}\)，这些因子只在 \(\operatorname{Re}s=0\) 上为零，所以两者在临界带中的零点相同。
 
-- **临界带是开带。** 边界直线 \(\operatorname{Re}s=0,1\) 上没有零点是一条定理（与素数定理同级），不是定义的一部分。
-- **非平凡零点不一定是单零点。** 已知的零点在数值上都是单的，但这是另一个猜想；RH 只关心位置。
-\(- **L\) 函数的零点关于实轴不一定对称。** 对复特征 \(\chi\)，\(L(s,\chi)\) 的零点 \(\rho\) 对应 \(L(s,\bar\chi)\) 的零点 \(\bar\rho\)，不是 \(L(s,\chi)\) 自己的。
-- **Mathlib 的零点集合包括平凡零点。** `riemannZetaZeros` 是 \(\zeta^{-1}(0)\)，含 \(-2,-4,\dots\)；陈述 RH 时必须把它们排除（[[mathlib-riemann-hypothesis]]）。
+第三编的证明路线要证明的正是右半平面形式：每个 Dirichlet L 函数在 \(\operatorname{Re}s>\tfrac12\) 中没有零点（主特征除去 \(s=1\)），即 [[deep-statement-every-character]]；再由上面的反射得到临界线上的结论（[[rh-from-right-half-plane]]、[[critical-line-primitive]]）。[[windowed-landau-criterion]]从素数和的单侧上界推出半平面 \(\operatorname{Re}s>\theta\) 中没有零点，它用到 \(\zeta\) 与 \(L(s,\chi)\) 在 \(\operatorname{Re}s\ge1\) 上不为零，对 \(\zeta\) 的抽样形式还用到命题 1 (c)。
 
 ## 出处
 
-- Titchmarsh 1986：零点的对称性、临界线上的实值函数、\(N(T)\)。
-- Davenport 2000：非平凡零点与 Riemann–von Mangoldt 公式。
-- 前三个零点、\(Z(t)\) 与 \(N(30)\) 的数值：本站用 mpmath 计算（计算，不是证明）。
-- Mathlib（提交 `0df444a360eaa60ab8c11dca51a86af692955474`）：`Mathlib/NumberTheory/LSeries/ZetaZeros.lean`（`riemannZetaZeros`、`isDiscrete_riemannZetaZeros`、`IsCompact.inter_riemannZetaZeros_finite`）；`Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean`（`riemannZeta_conj`）；`Mathlib/NumberTheory/LSeries/RiemannZeta.lean`（`completedRiemannZeta_one_sub`）。
-- 主线论文（paper-adriazola-route）§1.1 Result 1（窗口上的单侧界推出 \(\operatorname{Re}s>\theta\) 上不为零）、§2.4 Corollary 2.5。
-- 本仓库 `paper/parts/01-analytic/04-endgame.tex`；`lean/Solution/Endgame.lean`。
+- Titchmarsh 1986；Davenport 2000；Edwards 1974：非平凡零点、\(\xi\) 函数与零点的对称性。
+- paper-adriazola-route §2.1（所用的四条经典事实，其中包括 \(\zeta\) 在 \((0,1)\) 上没有零点）、§2.5 Proposition 2.8（等距伸缩的抽样形式）。
+- 前三个零点的虚部、\(\zeta(\tfrac12)\) 与 \(\zeta'(-2)\) 的数值用 mpmath 计算。

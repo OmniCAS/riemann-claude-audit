@@ -1,83 +1,88 @@
 ## Content
 
-**Definition.** Given a sequence \(a:\mathbb N_{\ge1}\to\mathbb C\), its **Dirichlet series** is
+Given a sequence of complex numbers \((a_n)_{n\ge1}\), a series of the form
 \[
-D_a(s)=\sum_{n\ge1}a_n\,n^{-s},\qquad n^{-s}=e^{-s\log n},\quad s=\sigma+it .
+D(s)=\sum_{n\ge1}a_n\,n^{-s},\qquad n^{-s}=e^{-s\log n},\quad s=\sigma+it,
 \]
-Since \(|n^{-s}|=n^{-\sigma}\), convergence depends only on \(\sigma=\operatorname{Re}s\).
+is called a **Dirichlet series**. The Riemann zeta function and all Dirichlet \(L\)-functions start from such series.
 
-**Abscissae.** If the series converges at \(s_0\), it converges at every \(s\) with \(\operatorname{Re}s>\operatorname{Re}s_0\), uniformly on every sector \(|\arg(s-s_0)|\le\theta<\tfrac\pi2\) (partial summation). So there is \(\sigma_c\in[-\infty,\infty]\), the **abscissa of convergence**, such that the series converges for \(\operatorname{Re}s>\sigma_c\) and diverges for \(\operatorname{Re}s<\sigma_c\); likewise there is an **abscissa of absolute convergence** \(\sigma_a\), and
+### The half-planes of convergence
+
+Since \(|a_nn^{-s}|=|a_n|\,n^{-\sigma}\), whether the series converges absolutely at \(s\) depends only on \(\sigma=\operatorname{Re}s\). Hence there is \(\sigma_a\in[-\infty,+\infty]\), the **abscissa of absolute convergence**, such that the series converges absolutely for \(\operatorname{Re}s>\sigma_a\) and not absolutely for \(\operatorname{Re}s<\sigma_a\).
+
+Ordinary convergence is also bounded by a half-plane, but this needs an argument, and on the boundary line convergence may depend on \(t\). Suppose the series converges at \(s_0=\sigma_0+it_0\) and put \(R(u)=\sum_{n>u}a_nn^{-s_0}\), which tends to 0 as \(u\to\infty\). For \(\operatorname{Re}s>\sigma_0\), partial summation gives
+\[
+\sum_{M<n\le N}a_nn^{-s}=R(M)M^{s_0-s}-R(N)N^{s_0-s}-(s-s_0)\int_M^NR(u)\,u^{s_0-s-1}\,du ,
+\]
+and if \(|R(u)|\le\varepsilon\) for \(u\ge M\), the right side is at most \(\varepsilon\bigl(2+|s-s_0|/(\sigma-\sigma_0)\bigr)\). So the series converges at every point with \(\operatorname{Re}s>\sigma_0\), uniformly in every sector \(|\arg(s-s_0)|\le\theta<\tfrac\pi2\). This gives the **abscissa of convergence** \(\sigma_c\): the series converges for \(\operatorname{Re}s>\sigma_c\) and diverges for \(\operatorname{Re}s<\sigma_c\). If the series converges at \(s_0\), its terms are bounded, so it converges absolutely for \(\operatorname{Re}s>\sigma_0+1\); hence
 \[
 \sigma_c\le\sigma_a\le\sigma_c+1 .
 \]
-On \(\operatorname{Re}s>\sigma_c\), \(D_a\) is holomorphic and may be differentiated termwise: \(D_a'(s)=-\sum a_n\log n\,n^{-s}\). The coefficients are determined by the function: if \(D_a(\sigma)=0\) along a sequence \(\sigma\to+\infty\), then all \(a_n=0\).
+Every compact subset of the half-plane \(\operatorname{Re}s>\sigma_c\) lies in such a sector, so \(D\) is holomorphic there and may be differentiated term by term: \(D'(s)=-\sum_na_n\log n\,n^{-s}\).
 
-**Products and convolution.** In the common half-plane of absolute convergence,
+The function determines the coefficients. Suppose the series converges somewhere (that is, \(\sigma_c<+\infty\)) and \(D(\sigma)=0\) for a sequence of real \(\sigma\) tending to \(+\infty\). If some coefficient is non-zero, let \(m\) be the least index with \(a_m\neq0\); then \(m^\sigma D(\sigma)=a_m+\sum_{n>m}a_n(m/n)^\sigma\to a_m\), a contradiction. So all \(a_n=0\).
+
+### Products and Dirichlet convolution
+
+In the half-plane where both series converge absolutely, regrouping \((dm)^{-s}=d^{-s}m^{-s}\) by \(n=dm\) gives
 \[
-D_a(s)\,D_b(s)=D_{a*b}(s),\qquad (a*b)(n)=\sum_{d\mid n}a(d)\,b(n/d),
+D_a(s)\,D_b(s)=D_{a*b}(s),\qquad (a*b)(n)=\sum_{d\mid n}a(d)\,b(n/d).
 \]
-which is the regrouping of \((dm)^{-s}=d^{-s}m^{-s}\) by the product \(n=dm\). Dirichlet convolution is the multiplication of arithmetic functions, with unit \(\delta(n)=[n=1]\).
+The operation \(a*b\) is **Dirichlet convolution**; its identity is \(\delta(n)=[n=1]\). Three basic examples follow, where \(\chi\) is a non-principal [[dirichlet-character|Dirichlet character]] and \(\Lambda\) is the [[von-mangoldt-function]]:
 
-**Three basic examples.**
-
-| coefficients | series | \(\sigma_c\) | \(\sigma_a\) |
+| Coefficients | Series | \(\sigma_c\) | \(\sigma_a\) |
 |---|---|---|---|
 | \(a_n=1\) | \(\zeta(s)\) | 1 | 1 |
-| \(a_n=\chi(n)\), \(\chi\) non-trivial | \(L(s,\chi)\) | 0 | 1 |
+| \(a_n=\chi(n)\) | \(L(s,\chi)\) | 0 | 1 |
 | \(a_n=\Lambda(n)\) | \(-\zeta'(s)/\zeta(s)\) | 1 | 1 |
 
-Second row: the partial sums \(\sum_{n\le x}\chi(n)\) are bounded, so partial summation gives convergence for \(\sigma>0\), while \(\sum|\chi(n)|n^{-\sigma}\) diverges for \(\sigma\le1\). The third row comes from the logarithmic derivative of the [[euler-product|Euler product]]; \(\Lambda\) is the [[von-mangoldt-function|von Mangoldt function]].
+In the second row the partial sums \(\sum_{n\le x}\chi(n)\) are bounded, and partial summation gives convergence for \(\sigma>0\), while \(\sum_n|\chi(n)|n^{-\sigma}\) diverges for \(\sigma\le1\). The third row is the logarithmic derivative of the [[euler-product]].
 
-**From the function back to the coefficients (Perron's formula).** For \(c>\max(0,\sigma_a)\) and non-integral \(x>0\),
+### From the function back to the coefficients
+
+For \(c>\max(0,\sigma_a)\) and \(x>0\) not an integer, [[perron-formula]] gives
 \[
-\sum_{n\le x}a_n=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}D_a(s)\,\frac{x^s}{s}\,ds ,
+\sum_{n\le x}a_n=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}D(s)\,\frac{x^s}{s}\,ds ,
 \]
-the integral converging conditionally ([[perron-formula]]). Replacing \(1/s\) by \(1/(s(s-1))\), the kernel decays faster, the integral converges absolutely, and the left side becomes the ramp-weighted sum \(\sum_n a_n(x/n-1)_+\). This is why Part I uses the ramp weight.
+where the integral converges only conditionally (as a limit of symmetric truncations). With the kernel \(1/(s(s-1))\) instead, and \(c>\max(1,\sigma_a)\),
+\[
+\sum_{n\le x}a_n\Bigl(\frac xn-1\Bigr)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}D(s)\,\frac{x^s}{s(s-1)}\,ds ;
+\]
+now the integral converges absolutely, and the left side is a sum with the "ramp" weight \((x/n-1)_+\).
 
 ## Intuition
 
-Dirichlet series are to multiplication what power series are to addition: the product of power series corresponds to the additive convolution \(\sum_{i+j=n}\), the product of Dirichlet series to the multiplicative convolution \(\sum_{dm=n}\). So the series of a multiplicative function factors as a product over primes, and unique factorisation becomes an identity of functions.
+Dirichlet series do for multiplication what power series do for addition: multiplying power series convolves the coefficients additively, \(\sum_{i+j=n}\), and multiplying Dirichlet series convolves them multiplicatively, \(\sum_{dm=n}\). The series of a multiplicative function therefore factors as a product over primes, and the fundamental theorem of arithmetic becomes an identity between functions.
 
-With \(u=\log n\), \(n^{-s}=e^{-su}\): a Dirichlet series is the Laplace transform of a step function ([[laplace-transform]]). \(\operatorname{Re}s\) controls decay and \(\operatorname{Im}s\) is a frequency. The region of convergence is a half-plane, not a disc; when the coefficients are non-negative, the function has a singularity at the real point of the abscissa of convergence ([[landau-nonnegative-coefficients]]), the starting point of the criterion of Part I.
+Put \(u=\log n\), so that \(n^{-s}=e^{-su}\). Let \(A(u)=\sum_{\log n\le u}a_n\), the step function that jumps by \(a_n\) at \(u=\log n\); then \(D(s)=\int_0^\infty e^{-su}\,dA(u)\) is the Laplace–Stieltjes transform of \(A\), and for \(\operatorname{Re}s>\max(0,\sigma_c)\) the ordinary [[laplace-transform]] \(\int_0^\infty A(u)e^{-su}\,du\) equals \(D(s)/s\). The real part \(\sigma\) is a rate of decay and the imaginary part \(t\) a frequency, which is why the regions of convergence are half-planes rather than discs.
+
+Unlike for power series, the boundary of convergence may carry no singularity at all: \(L(s,\chi)\) has abscissa of convergence 0 and is nevertheless entire. Non-negative coefficients change this: if \(a_n\ge0\) and \(\sigma_c\) is finite, then the real point \(\sigma_c\) is a singularity, which is [[landau-nonnegative-coefficients]].
 
 ## Examples
 
-**Conditional and absolute convergence differ.** For the non-trivial character \(\chi_4\) modulo 4, the series at \(s=\tfrac12\), \(1-\tfrac1{\sqrt3}+\tfrac1{\sqrt5}-\tfrac1{\sqrt7}+\cdots\), is alternating with terms decreasing to 0, so it converges; but \(\sum n^{-1/2}\) diverges, so it does not converge absolutely. This is \(\sigma_c=0<1=\sigma_a\). At \(s=1\) the series converges to \(\pi/4\).
+For the non-principal character \(\chi_4\) modulo 4 (\(\chi_4(n)=1,-1,0\) for \(n\equiv1\), \(n\equiv3\) and even \(n\)), the series at \(s=\tfrac12\), \(1-\tfrac1{\sqrt3}+\tfrac1{\sqrt5}-\tfrac1{\sqrt7}+\cdots\), has alternating terms decreasing to 0 and so converges; but \(\sum n^{-1/2}\) diverges, so the convergence is not absolute. This is \(\sigma_c=0<1=\sigma_a\). At \(s=1\) the series converges to \(\pi/4\).
 
-**The coefficients of \(\zeta^2\) count divisors.** \((1*1)(n)=\sum_{d\mid n}1=d(n)\), so \(\zeta(s)^2=\sum d(n)n^{-s}\). For \(n=12\) the factorisations \(12=dm\) are \((1,12),(2,6),(3,4),(4,3),(6,2),(12,1)\), six of them, and \(d(12)=6\).
-
-**\(\Lambda*1=\log\).** The divisors of \(12\) are \(1,2,3,4,6,12\), and
+From \((1*1)(n)=\sum_{d\mid n}1=d(n)\) we get \(\zeta(s)^2=\sum_nd(n)n^{-s}\), where \(d(n)\) is the number of divisors. For \(n=12\) the factorisations \(12=dm\) are \((1,12),(2,6),(3,4),(4,3),(6,2),(12,1)\), so \(d(12)=6\). Likewise, among the divisors \(1,2,3,4,6,12\) of 12 only \(2,3,4\) are prime powers, so
 \[
-\sum_{d\mid12}\Lambda(d)=\Lambda(2)+\Lambda(3)+\Lambda(4)=\log2+\log3+\log2=\log12 ;
+\sum_{d\mid12}\Lambda(d)=\log2+\log3+\log2=\log12 .
 \]
-the other divisors are not prime powers, where \(\Lambda\) vanishes. As series: \(\zeta(s)\cdot\bigl(-\zeta'(s)/\zeta(s)\bigr)=-\zeta'(s)=\sum\log n\,n^{-s}\). Likewise \(\mu*1=\delta\) gives \(\zeta(s)\sum\mu(n)n^{-s}=1\).
+In general \(\Lambda*1=\log\), which as series reads \(\zeta(s)\cdot\bigl(-\zeta'(s)/\zeta(s)\bigr)=-\zeta'(s)=\sum_n\log n\,n^{-s}\).
 
-**The ramp weight.** For \(n\ge1\) and \(\operatorname{Re}s>1\),
+The Mellin transform of the ramp weight can be computed directly. For \(n\ge1\) and \(\operatorname{Re}s>1\),
 \[
 \int_n^\infty\Bigl(\frac xn-1\Bigr)x^{-s-1}\,dx=\frac1n\cdot\frac{n^{1-s}}{s-1}-\frac{n^{-s}}{s}=\frac{n^{-s}}{s(s-1)} .
 \]
-So weighting \(\Lambda(n)\) by the ramp \((x/n-1)_+\) and summing has as Mellin transform the Dirichlet series \(-\zeta'/\zeta\) divided by \(s(s-1)\).
-
-**The check in the other direction.** For \(c>1\) and \(y>0\), \(\frac1{2\pi i}\int_{(c)}y^s\frac{ds}{s(s-1)}=(y-1)_+\). For \(y>1\) move the line to the left: the integrand has residue \(y\) at \(s=1\) and residue \(y^0/(0-1)=-1\) at \(s=0\), in total \(y-1\); for \(y<1\) move it to the right, where \(|y^s|\to0\) and there are no poles, so the integral is 0. At \(y=1\) both sides are 0: the ramp is continuous, which is its advantage over the step function of Perron's formula.
+Conversely, \(\frac1{2\pi i}\int_{(c)}y^s\frac{ds}{s(s-1)}=(y-1)_+\) for \(c>1\) and \(y>0\). For \(y>1\) shift the line to the left: the residue at \(s=1\) is \(y\) and at \(s=0\) it is \(-1\), in total \(y-1\). For \(y<1\) shift to the right: \(|y^s|\to0\) and there are no poles, so the integral is 0. The ramp is continuous at \(y=1\), which is its advantage over the step function of Perron's formula.
 
 ## Role in this problem
 
-- **Smoothed Chebyshev functions.** The functions \(G\) and \(G_\chi\) of Part I are prime sums with the ramp weight ([[smoothed-chebyshev-functions]]); the integral above turns their Mellin transforms into \(-\tfrac{L'}{L}(s,\chi)\big/\bigl(s(s-1)\bigr)\) plus terms that cancel the principal part at \(s=1\) ([[mellin-transform-chebyshev]]), an identity proved in the text of §2.1 of the main-line paper {{status:paper}}. The [windowed Landau criterion](#/book/s-landau) works on this Mellin transform ([[windowed-landau-criterion]]).
-- **Logarithmic derivatives.** \(-\zeta'/\zeta=\sum\Lambda(n)n^{-s}\) and \(-L'/L=\sum\Lambda(n)\chi(n)n^{-s}\) ([[log-derivative-l]]) turn zeros into poles; this is how zeros enter the criterion.
-- **The final statements do not use series.** (S1)–(S4) use `riemannZeta` and `DirichletCharacter.LFunction` {{status:code-review}}. These are [[analytic-continuation|analytic continuations]], not the series `LSeries`, which agrees with them only on \(\operatorname{Re}s>1\) ([[dirichlet-l-function]]) {{status:mathlib}}.
+\(\zeta(s)\) and \(L(s,\chi)\) are given by absolutely convergent Dirichlet series only for \(\operatorname{Re}s>1\). The zeros that the Riemann Hypothesis is about all lie where the series of \(\zeta\) diverges, and the values there are defined by [[analytic-continuation]]; for a non-principal character the series of \(L(s,\chi)\) converges conditionally in the critical strip, but the location of the zeros cannot be read off from it either. The main use of the series in this problem is the logarithmic derivative: \(-\zeta'/\zeta=\sum_n\Lambda(n)n^{-s}\) puts the primes into the coefficients and turns zeros into poles, and the [[explicit-formula]] comes from this.
 
-## Common pitfalls
-
-- **Mathlib's `LSeries` is 0 where the series does not converge absolutely.** `LSeries f s` is defined as a \(\sum'\), and summable in \(\mathbb C\) means absolutely summable; when the series is not summable the value is 0 (`LSeries.eq_zero_of_not_LSeriesSummable`). So although the series converges conditionally to \(\pi/4\) at \(s=1\), `LSeries χ₄ 1` is 0, while `LFunction χ₄ 1` is \(\pi/4\).
-- **Mathlib puts a zero term at \(n=0\).** `LSeries.term f s 0 = 0`, so the value of the sequence \(f\) at 0 does not matter.
-- **Abscissae can be \(\pm\infty\).** Mathlib's `abscissaOfAbsConv` takes values in the extended reals `EReal`.
-- **There need not be a singularity at the abscissa of convergence.** \(L(s,\chi_4)\) has \(\sigma_c=0\) and is entire; unlike a power series, a Dirichlet series may have no singularity at all on its boundary of convergence. Only for non-negative coefficients does Landau's theorem guarantee a singularity at the real point \(\sigma_c\); the criterion of Part I is a version that avoids this condition.
-- **The region of convergence of the series is not the domain of the function.** The series of \(\zeta\) converges only for \(\operatorname{Re}s>1\), but the function continues to \(\mathbb C\setminus\{1\}\).
+The analytic frame of [Volume III](#/book/part-statement) rests on the ramp integral above. The [[smoothed-chebyshev-functions]] are prime sums with the ramp weight, and their Mellin transforms are \(-\tfrac{L'}{L}(s,\chi)\big/\bigl(s(s-1)\bigr)\) plus terms that cancel the principal part at \(s=1\) ([[mellin-transform-chebyshev]]). The [[windowed-landau-criterion]] is a variant of Landau's theorem: it does not need non-negative coefficients, and from a one-sided upper bound for these functions on a sequence of windows it concludes that the Mellin transform has no poles in a half-plane, that is, that the \(L\)-functions have no zeros there.
 
 ## Sources
 
-- Davenport 2000 (*Multiplicative Number Theory*): L-series of characters and their convergence.
-- Montgomery–Vaughan 2007 (*Multiplicative Number Theory I*): abscissae of Dirichlet series, uniqueness and convolution.
-- Mathlib (the version pinned here: commit `0df444a360eaa60ab8c11dca51a86af692955474`): `Mathlib/NumberTheory/LSeries/Basic.lean` (`LSeries.term`, `LSeries`, `LSeriesSummable`, `LSeries.eq_zero_of_not_LSeriesSummable`); `Mathlib/NumberTheory/LSeries/Convergence.lean` (`LSeries.abscissaOfAbsConv`); `Mathlib/NumberTheory/LSeries/Convolution.lean` (`LSeries.convolution`, `LSeries_convolution`); `Mathlib/NumberTheory/LSeries/Dirichlet.lean` (`ArithmeticFunction.LSeries_zeta_eq_riemannZeta`, `ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div`, `ArithmeticFunction.LSeries_zeta_mul_Lseries_moebius`).
-- Main-line paper (paper-adriazola-route) §2.1 (the Mellin integral of the ramp and (2.3)–(2.4)).
-- This repository, `paper/parts/01-analytic/03-background.tex` (the ramp and its inverse Mellin transform).
+- Davenport 2000: the \(L\)-series of characters and their convergence.
+- Montgomery–Vaughan 2007: abscissae of convergence of Dirichlet series, uniqueness, Dirichlet convolution and Perron's formula.
+- landau-1905: a Dirichlet series with non-negative coefficients has a singularity at the real abscissa of convergence.
+- paper-adriazola-route §2.1: the Mellin integrals of the ramp and the formulas (2.3)–(2.4).

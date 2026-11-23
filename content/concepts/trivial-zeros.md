@@ -1,62 +1,64 @@
 ## 陈述
 
-**定理。** \(\zeta(-2n)=0\) 对每个整数 \(n\ge1\) 成立，而且都是单零点。在 \(\operatorname{Re}s<0\) 中 \(\zeta\) 没有别的零点。在其余的非正整数处 \(\zeta\) 不为零：\(\zeta(0)=-\tfrac12\)，\(\zeta(1-2n)=-\dfrac{B_{2n}}{2n}\neq0\)（\(n\ge1\)）。这些 \(-2,-4,-6,\dots\) 称为**平凡零点**。
+对每个整数 \(n\ge1\)，\(\zeta(-2n)=0\)，并且是单零点。这些点 \(-2,-4,-6,\dots\) 称为 \(\zeta\) 的**平凡零点**（trivial zeros）。在闭半平面 \(\operatorname{Re}s\le0\) 中 \(\zeta\) 没有别的零点；特别地 \(\zeta(0)=-\tfrac12\)，并且对 \(n\ge1\)
+\[
+\zeta(1-2n)=-\frac{B_{2n}}{2n}\neq0 ,
+\]
+\(B_{2n}\) 是 [[bernoulli-numbers]]。
 
-**证明。** 用[[completed-zeta|完全 \(\zeta\) 函数]] \(\Lambda(s)=\Gamma_{\mathbb R}(s)\zeta(s)\)，\(\zeta(s)=\Lambda(s)/\Gamma_{\mathbb R}(s)\)（\(s\neq0\)）。
+## 证明
 
-- 在 \(s=-2n\)（\(n\ge1\)）：\(\Lambda(-2n)=\Lambda(1+2n)=\Gamma_{\mathbb R}(1+2n)\zeta(1+2n)\) 有限且不为零（\(\operatorname{Re}=1+2n>1\)，[[euler-product|Euler 乘积]]），而 \(\Gamma_{\mathbb R}\) 在 \(-2n\) 有单极点，所以 \(\zeta\) 在 \(-2n\) 有单零点。
-- 在 \(\operatorname{Re}s<0\)、\(s\neq-2n\)：\(\Gamma_{\mathbb R}(s)\) 有限，\(\Lambda(s)=\Lambda(1-s)=\Gamma_{\mathbb R}(1-s)\zeta(1-s)\neq0\)（\(\operatorname{Re}(1-s)>1\)），所以 \(\zeta(s)\neq0\)。
+记 \(\Lambda(s)=\Gamma_{\mathbb R}(s)\zeta(s)\) 为 [[completed-zeta]]，并把 \(\zeta\) 写成亚纯函数的乘积 \(\zeta(s)=\Lambda(s)\cdot\bigl(1/\Gamma_{\mathbb R}(s)\bigr)\)。这里 \(1/\Gamma_{\mathbb R}\) 是整函数，零点恰为 \(0,-2,-4,\dots\)，都是单零点。
 
-**Bernoulli 数的写法。** \(\zeta(-k)=(-1)^k\dfrac{B_{k+1}}{k+1}\)（\(k\ge0\)，\(B_1=-\tfrac12\)）。由于 \(B_3=B_5=\dots=0\)，偶数 \(k\ge2\) 给出零点；奇数 \(k\) 给出 \(-B_{k+1}/(k+1)\neq0\)（[[bernoulli-numbers]]）。
+在 \(s=-2n\)（\(n\ge1\)）处，\(\Lambda(-2n)=\Lambda(1+2n)=\Gamma_{\mathbb R}(1+2n)\zeta(1+2n)\)，这是有限的非零数，因为 \(\operatorname{Re}(1+2n)>1\)（[[euler-product]]）。所以 \(\zeta\) 在 \(-2n\) 处的零点阶等于 \(1/\Gamma_{\mathbb R}\) 的零点阶，即 1。“\(\Lambda(-2n)\) 有限且不为零”这一条不能省：若 \(\Lambda\) 在那里也为零，零点阶就会升高。
 
-**Mathlib 中的写法。** `riemannZeta_neg_two_mul_nat_add_one (n : ℕ) : riemannZeta (-2 * (n + 1)) = 0`。自然数 \(n\) 从 0 开始，所以 \(-2(n+1)\) 依次是 \(-2,-4,\dots\)；最终陈述 (S1) 的条件 `¬∃ n : ℕ, s = -2 * (n + 1)` 用的是同一个写法（[[mathlib-riemann-hypothesis]]）。
+设 \(\operatorname{Re}s<0\) 且 \(s\) 不是负偶数。则 \(1/\Gamma_{\mathbb R}(s)\neq0\)，而 \(\Lambda(s)=\Lambda(1-s)=\Gamma_{\mathbb R}(1-s)\zeta(1-s)\neq0\)，因为 \(\operatorname{Re}(1-s)>1\)。在虚轴上、\(s\neq0\) 处同样有 \(\Lambda(s)=\Lambda(1-s)\neq0\)，这里用到 \(\zeta\) 在 \(\operatorname{Re}s=1\) 上不为零（[[zeta-nonvanishing-re-one]]）。在 \(s=0\) 处，\(\Lambda\) 的单极点（留数 \(-1\)）抵消 \(1/\Gamma_{\mathbb R}\) 的单零点，\(\zeta(0)=\lim_{s\to0}(-1/s)/(2/s)=-\tfrac12\)。
+
+负奇数处的值来自 [[functional-equation-zeta]]。在非对称形式中取 \(s=2n\)，并用 \(\zeta(2n)=(-1)^{n+1}B_{2n}(2\pi)^{2n}/\bigl(2(2n)!\bigr)\)：
+\[
+\zeta(1-2n)=2(2\pi)^{-2n}(2n-1)!\cos(\pi n)\,\zeta(2n)=(-1)^n\frac{2(2n-1)!}{(2\pi)^{2n}}\cdot(-1)^{n+1}\frac{B_{2n}(2\pi)^{2n}}{2(2n)!}=-\frac{B_{2n}}{2n}.
+\]
 
 ## 直观理解
 
-平凡零点来自阿基米德因子：\(\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)\) 在 \(-2n\) 有极点，而 \(\Lambda\) 在那里有限，所以 \(\zeta=\Lambda/\Gamma_{\mathbb R}\) 必须为零。换一种说法：\(1/\Gamma_{\mathbb R}\) 是整函数，零点在 \(0,-2,-4,\dots\)；\(\zeta=\Lambda\cdot(1/\Gamma_{\mathbb R})\) 继承了其中 \(-2,-4,\dots\) 这些零点，而在 0 处 \(\Lambda\) 的极点恰好抵消了 \(1/\Gamma_{\mathbb R}\) 的零点。它们与素数无关，位置完全由 \(\Gamma\) 函数决定，所以叫"平凡"。对奇的 Dirichlet 特征，\(\Gamma\) 因子换成 \(\Gamma_{\mathbb R}(s+1)\)，极点在 \(-1,-3,\dots\)，平凡零点随之移到负奇数：特征在 \(-1\) 处的值决定阿基米德因子，阿基米德因子决定平凡零点的位置。
+平凡零点来自阿基米德因子：\(\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)\) 在 \(-2n\) 处有极点，而对称的 \(\Lambda\) 在那里有限，所以 \(\zeta=\Lambda/\Gamma_{\mathbb R}\) 必须为零。它们的位置完全由 \(\Gamma\) 函数决定，与素数无关，所以叫“平凡”。函数方程把 \(-2n\) 映到 \(1+2n\)，那里 \(\zeta\) 不为零；平凡零点没有对称的伙伴，因为它们属于 \(\Gamma_{\mathbb R}\)，而不属于 \(\Lambda\)。
 
-在素数和里它们的贡献也微不足道。\(\psi\) 的显式公式是
+对 Dirichlet 特征，阿基米德因子随特征的奇偶性而变（[[character-parity]]）：偶特征用 \(\Gamma_{\mathbb R}(s)\)，奇特征用 \(\Gamma_{\mathbb R}(s+1)\)，后者的极点在 \(-1,-3,\dots\)，所以奇特征的平凡零点在负奇数处。
+
+在素数和里，平凡零点的贡献很小。设 \(x>1\)，\(\psi_0(x)\) 是 \(\psi\) 在 \(x\) 处左右极限的平均。则
 \[
-\psi(x)=x-\sum_\rho\frac{x^\rho}\rho-\log2\pi-\frac12\log\bigl(1-x^{-2}\bigr)\qquad(x>1,\ x\ \text{不是素数幂}),
+\psi_0(x)=x-\lim_{T\to\infty}\sum_{|\operatorname{Im}\rho|<T}\frac{x^\rho}\rho-\log2\pi-\frac12\log\bigl(1-x^{-2}\bigr),
 \]
-最后一项正是平凡零点之和 \(-\sum_{k\ge1}x^{-2k}/(-2k)\) 的闭合形式。平滑 Chebyshev 函数的显式公式中，平凡零点 \(-2k\) 贡献 \(-\dfrac{x^{-2k}}{2k(2k+1)}\)，总和是 \(O(x^{-2})\)；非平凡零点贡献 \(x^\rho/(\rho(1-\rho))\)，大小约 \(x^{\operatorname{Re}\rho}\)（[[explicit-formula]]）。
+其中 \(\rho\) 遍历非平凡零点并按重数计，求和按高度对称地截断再取极限（[[explicit-formula]]）。最后一项是平凡零点之和 \(-\sum_{k\ge1}x^{-2k}/(-2k)\) 的闭合形式。对平滑 Chebyshev 函数，平凡零点 \(-2k\) 贡献 \(-x^{-2k}/\bigl(2k(2k+1)\bigr)\)，总和是 \(O(x^{-2})\)。
 
 ## 例子
 
-**\(\zeta(-2)\) 与 \(\zeta(-3)\)。** \(B_3=0\)，所以 \(\zeta(-2)=(+1)\cdot0/3=0\)。\(B_4=-\tfrac1{30}\)，所以 \(\zeta(-3)=(-1)^3B_4/4=\tfrac1{120}\neq0\)。由函数方程 \(\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\zeta(s)\) 在 \(s=3\) 也可以看出：\(\cos(3\pi/2)=0\)，其余因子有限非零，于是 \(\zeta(-2)=0\)（[[functional-equation-zeta]]）。
+\(B_3=0\)，所以 \(\zeta(-2)=0\)；\(B_4=-\tfrac1{30}\)，所以 \(\zeta(-3)=-B_4/4=\tfrac1{120}\)。由非对称函数方程在 \(s=3\) 也能看出 \(\zeta(-2)=0\)：\(\cos(3\pi/2)=0\)，其余因子有限且不为零。
 
-**零点是单的。** 经典公式 \(\zeta'(-2n)=(-1)^n\dfrac{(2n)!}{2(2\pi)^{2n}}\zeta(2n+1)\) 在 \(n=1\) 给出
+零点是单的，可以从导数直接看出。经典公式 \(\zeta'(-2n)=(-1)^n\dfrac{(2n)!}{2(2\pi)^{2n}}\zeta(2n+1)\) 在 \(n=1\) 给出
 \[
-\zeta'(-2)=-\frac{2}{2\cdot4\pi^2}\,\zeta(3)=-\frac{\zeta(3)}{4\pi^2}\approx-\frac{1.2020569}{39.4784}\approx-0.0304485\neq0 .
+\zeta'(-2)=-\frac{\zeta(3)}{4\pi^2}\approx-\frac{1.2020569}{39.4784}\approx-0.0304485\neq0 ,
 \]
+在 \(n=2\) 给出 \(\zeta'(-4)\approx0.0079838>0\)，斜率的符号交替。
 
-**负实轴上的符号。** 由 Bernoulli 数，\(\zeta(-1)=-\tfrac1{12}\)、\(\zeta(-3)=\tfrac1{120}\)、\(\zeta(-5)=-B_6/6=-\tfrac1{252}\)：在相邻两个平凡零点之间 \(\zeta\) 变号，与零点是单零点一致。由上面的导数公式，\(\zeta'(-4)=\tfrac{4!}{2(2\pi)^4}\zeta(5)\approx0.00798>0\)，斜率的符号也交替。再往左，\(|\zeta(1-2n)|=|B_{2n}|/(2n)\) 按阶乘增长（\(\zeta(-11)=\tfrac{691}{32760}\approx0.021\)，\(\zeta(-13)=-\tfrac1{12}\)），振荡越来越大。
+负奇数处的值依次是
+\[
+\zeta(-1)=-\tfrac1{12},\quad \zeta(-3)=\tfrac1{120},\quad \zeta(-5)=-\tfrac1{252},\quad \zeta(-7)=\tfrac1{240},\quad \zeta(-9)=-\tfrac1{132},\quad \zeta(-11)=\tfrac{691}{32760},\quad \zeta(-13)=-\tfrac1{12}.
+\]
+相邻两个平凡零点之间 \(\zeta\) 变号，与零点是单零点一致。这些值的绝对值先变小，在 \(\zeta(-5)\) 处最小，然后增大：由 \(|B_{2n}|=2(2n)!\zeta(2n)/(2\pi)^{2n}\)，当 \(n\to\infty\) 时 \(|\zeta(1-2n)|=2(2n-1)!\,\zeta(2n)/(2\pi)^{2n}\) 按阶乘增长。
 
-**在显式公式中的贡献。** 在 \(\psi\) 的公式里，\(x=10\) 时平凡零点的总贡献是 \(-\tfrac12\log(1-10^{-2})\approx0.00503\)；在 \(G\) 的公式里，\(k=1\) 的项是 \(-\tfrac{x^{-2}}{6}\)，在 \(x=10\) 处为 \(-0.00167\)，而同一点 \(G(10)\approx1.86\)（[[smoothed-chebyshev-functions]]）。
-
-**\(s=0\) 不是零点。** \(\zeta(0)=-\tfrac12\)：\(\Gamma_{\mathbb R}\) 在 0 也有极点，但 \(\Lambda\) 在 0 同样有极点（留数 \(-1\)），两者相除得 \(-\tfrac12\)。
+在 \(\psi\) 的公式里，\(x=10\) 时平凡零点的总贡献是 \(-\tfrac12\log(1-10^{-2})\approx0.00503\)；在平滑 Chebyshev 函数的公式里，\(k=1\) 的项在 \(x=10\) 处是 \(-\tfrac{10^{-2}}6\approx-0.00167\)。负偶数处的零点与负奇数处的 Bernoulli 值在数值上都核对过，见[计算一栏](#/computations?at=functional-equations)。
 
 ## 在本问题中的作用
 
-- **(S1) 的排除条件。** Mathlib 的 `RiemannHypothesis` 必须排除平凡零点，否则命题因 \(\zeta(-2)=0\) 而为假。末端推导 `rh_of_right` 中余弦因子的零点 \(t=2k+1\) 对应 \(s=-2k\)：\(k>0\) 的情形正是平凡零点，由这一条件排除；\(k=0\) 的情形由 \(\zeta(0)=-\tfrac12\) 排除。这一推导本站用 comparator 核验过 {{status:certified}}（[[rh-from-right-half-plane]]）。
-- **第二条推导。** 归档的 `Claim.zeta` 用 `Complex.Gammaℝ_eq_zero_iff`：\(\Gamma_{\mathbb R}(s)=0\) 推出 \(s=-2n\)，\(n=0\) 时与 \(s\neq0\) 矛盾，\(n=m+1\) 时 \(s=-2(m+1)\) 是平凡零点，与假设矛盾 {{status:code-review}}。
-- **Dirichlet L 函数的平凡零点。** 它们随特征的奇偶性而定：偶特征在 \(-2,-4,\dots\)（非平凡的偶本原特征还在 0），奇特征在 \(-1,-3,\dots\)（[[dirichlet-l-function]]）。(S3)、(S4) 只对 \(0<\operatorname{Re}s<1\) 陈述，所以不需要逐一排除。
+黎曼猜想只谈非平凡零点，所以任何陈述都必须把平凡零点排除；否则命题因 \(\zeta(-2)=0\) 而不成立。2026 年那份 Lean 证明的第一条最终陈述正是这样写的：\(\zeta(s)=0\)、\(s\) 不是 \(-2,-4,\dots\) 且 \(s\neq1\) 时 \(\operatorname{Re}s=\tfrac12\)（[[final-statement-rh]]）。\(s=0\) 不必排除，因为 \(\zeta(0)=-\tfrac12\)。
 
-## 常见误区
-
-- **\(s=0\) 没有被排除，但它不是零点。** 条件 `¬∃ n : ℕ, s = -2 * (n + 1)` 不包括 0；这没有问题，因为 \(\zeta(0)=-\tfrac12\)。
-- **"平凡零点"不包括负奇数。** \(\zeta(-1)=-\tfrac1{12}\)、\(\zeta(-3)=\tfrac1{120}\) 都不为零。
-- **Mathlib 的证明用的是约定值，结论却是真的。** Mathlib 把 \(\zeta\) 逐点定义为 \(\Lambda(s)/\Gamma_{\mathbb R}(s)\)（\(s\neq0\)），而 `Gammaℝ (-2n) = 0` 是极点处的约定值；于是 `riemannZeta_neg_two_mul_nat_add_one` 的证明只是"分母为 0，按 \(x/0=0\) 得 0"（`hurwitzZetaEven_neg_two_mul_nat_add_one`）。这个值之所以是 \(\zeta\) 的真实值，是因为 Mathlib 另外证明了 `riemannZeta` 在 \(s\neq1\) 处可微：函数在 \(-2n\) 处连续，极限正是 0。约定值碰巧给出正确答案，不能推广成"约定值总是对的"（例如 \(s=1\)）。
-- **平凡零点都是单零点。** 它们的阶由 \(\Gamma_{\mathbb R}\) 的单极点决定。
-- **显式公式余项的写法不同，并不矛盾。** 对 \(G\)，平凡零点给出 \(O(x^{-2})\) 的余项；对非平凡的偶特征 \(\chi\)，\(L(s,\chi)\) 在 \(s=0\) 也为零，\(G_\chi\) 的 Mellin 变换在 0 处的极点升为二阶，余项出现 \(\log y\) 一项。各份重构分别写 \(O(x^{-2})\) 与 \(O(\log y)\)，各自对自己的函数正确；论证本身只用 Mellin 恒等式，不用余项。
-- **平凡零点不在临界带的镜像里。** 函数方程把 \(-2n\) 映到 \(1+2n\)，那里 \(\zeta\) 不为零；平凡零点没有"对称伙伴"，因为它们是 \(\Gamma_{\mathbb R}\) 而不是 \(\Lambda\) 的特征。
+[第三编](#/book/part-statement)的末端推导中，平凡零点恰好是余弦因子的零点留下的情形（[[rh-from-right-half-plane]]）：把 \(\operatorname{Re}s<\tfrac12\) 的零点 \(s\) 反射到 \(t=1-s\) 时，若 \(\cos(\pi t/2)=0\)，则 \(s=-2k\)；\(k>0\) 正是平凡零点，由陈述的条件排除，\(k=0\) 由 \(\zeta(0)=-\tfrac12\) 排除。关于 Dirichlet \(L\) 函数的最终陈述只谈 \(0<\operatorname{Re}s<1\) 中的零点，平凡零点不在其中，不需要逐一排除。
 
 ## 出处
 
-- Titchmarsh 1986：平凡零点与函数方程。
-- Washington 1997（*Introduction to Cyclotomic Fields*）：\(\zeta(1-n)=-B_n/n\)。
-- Davenport 2000：含 \(-\tfrac12\log(1-x^{-2})\) 项的 \(\psi\) 的显式公式。
-- Mathlib（提交 `0df444a360eaa60ab8c11dca51a86af692955474`）：`Mathlib/NumberTheory/LSeries/RiemannZeta.lean`（`riemannZeta_neg_two_mul_nat_add_one`、`riemannZeta_zero`、`RiemannHypothesis`）；`Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean`（`HurwitzZeta.hurwitzZetaEven`、`HurwitzZeta.hurwitzZetaEven_neg_two_mul_nat_add_one`）；`Mathlib/NumberTheory/LSeries/HurwitzZetaValues.lean`（`riemannZeta_neg_nat_eq_bernoulli`）；`Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean`（`Complex.Gammaℝ_eq_zero_iff`）。
-- repo-community-issue34：开发的本原特征陈述与独立写成的 GRH 陈述等价，用函数方程补上 \(\operatorname{Re}s\le0\) 的情形。
-- 本仓库 `paper/parts/01-analytic/05-chebyshev.tex`（\(G\) 的显式公式中平凡零点的项）。
-- 本仓库：`lean/Solution/Endgame.lean`（`RHAudit.rh_of_right`）。归档：`src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`（`Claim.zeta`）。
+- Titchmarsh 1986：平凡零点与函数方程，\(\zeta'(-2n)\) 的公式。
+- Davenport 2000：含 \(-\tfrac12\log(1-x^{-2})\) 一项的 \(\psi\) 的显式公式。
+- Washington 1997：\(\zeta(1-n)=-B_n/n\)。
+- paper-adriazola-route §2.6：平滑 Chebyshev 函数的显式公式与平凡零点的项。
+- \(\zeta'(-2)\)、\(\zeta'(-4)\) 的数值：mpmath 计算；负整数处的值的核对：计算一栏 functional-equations。

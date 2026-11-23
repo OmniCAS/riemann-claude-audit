@@ -4,79 +4,80 @@ For \(0<a\le1\) and \(\operatorname{Re}s>1\), the **Hurwitz zeta function** is
 \[
 \zeta(s,a)=\sum_{n\ge0}(n+a)^{-s}.
 \]
-For \(a=1\) it is \(\zeta(s)\). It continues to a meromorphic function on \(\mathbb C\) whose only pole is a simple pole at \(s=1\) with residue 1 ([[analytic-continuation|analytic continuation]]). At negative integers its values are given by Bernoulli polynomials:
+For \(a=1\) it is \(\zeta(s)\). It continues to a meromorphic function on \(\mathbb C\) whose only pole is a simple pole at \(s=1\) with residue 1; its values at the non-positive integers are given by the Bernoulli polynomials \(B_k(x)\):
 \[
-\zeta(-k,a)=-\frac{B_{k+1}(a)}{k+1}\quad(k\ge0),\qquad\text{in particular}\quad \zeta(0,a)=\tfrac12-a .
+\zeta(-k,a)=-\frac{B_{k+1}(a)}{k+1}\quad(k\ge0),\qquad\text{in particular}\quad\zeta(0,a)=\tfrac12-a .
 \]
 
-**Continuation and values at negative integers (a proof).** For \(\operatorname{Re}s>1\), summing \(\Gamma(s)(n+a)^{-s}=\int_0^\infty t^{s-1}e^{-(n+a)t}dt\) over \(n\) gives
-\[
-\Gamma(s)\,\zeta(s,a)=\int_0^\infty t^{s-1}\frac{e^{(1-a)t}}{e^t-1}\,dt .
-\]
-The part over \((1,\infty)\) converges for every \(s\) and is entire. On \((0,1)\), use the generating function of the Bernoulli polynomials \(\dfrac{te^{xt}}{e^t-1}=\sum_{n\ge0}B_n(x)\dfrac{t^n}{n!}\) (with \(x=1-a\)) and integrate termwise: the result is \(\sum_{n\ge0}\dfrac{B_n(1-a)}{n!\,(s+n-1)}\), with a simple pole at \(s=1-n\) of residue \(B_n(1-a)/n!\). Now divide by \(\Gamma(s)\): \(n=0\) gives the pole at \(s=1\) with residue 1; for \(n\ge1\), \(\Gamma\) has residue \((-1)^{n-1}/(n-1)!\) at \(1-n\), the poles cancel, and \(\zeta(1-n,a)=(-1)^{n-1}B_n(1-a)/n=-B_n(a)/n\) (using \(B_n(1-x)=(-1)^nB_n(x)\)). This is the formula above.
+### Proof of the continuation
 
-**Decomposing Dirichlet L-functions.** Let \(\chi\) be a Dirichlet character modulo \(N\). Grouping \(n\) by residue classes modulo \(N\), \(n=a+mN\) with \(1\le a\le N\) and \(m\ge0\):
+For \(\operatorname{Re}s>1\), summing \(\Gamma(s)(n+a)^{-s}=\int_0^\infty t^{s-1}e^{-(n+a)t}\,dt\) over \(n\) gives
+\[
+\Gamma(s)\,\zeta(s,a)=\int_0^\infty t^{s-1}\,\frac{e^{(1-a)t}}{e^t-1}\,dt .
+\]
+The integral over \((1,\infty)\) converges for every \(s\) and is entire. On \((0,1)\), integrate term by term using the generating function of the Bernoulli polynomials, \(\dfrac{te^{xt}}{e^t-1}=\sum_{n\ge0}B_n(x)\dfrac{t^n}{n!}\) with \(x=1-a\) (the series converges for \(|t|<2\pi\)):
+\[
+\int_0^1t^{s-1}\frac{e^{(1-a)t}}{e^t-1}\,dt=\sum_{n\ge0}\frac{B_n(1-a)}{n!\,(s+n-1)} .
+\]
+So \(\Gamma(s)\zeta(s,a)\) is meromorphic on \(\mathbb C\), with at most a simple pole at \(s=1-n\) (\(n\ge0\)), of residue \(B_n(1-a)/n!\); when \(B_n(1-a)=0\) there is no pole. Now multiply by the entire function \(1/\Gamma(s)\). The case \(n=0\) gives the simple pole at \(s=1\) with residue \(B_0/\Gamma(1)=1\). For \(n\ge1\), \(1/\Gamma\) has a simple zero at \(1-n\) which cancels the at most simple pole, so \(\zeta(s,a)\) is holomorphic at \(1-n\), and its value is the ratio of the two residues: the residue of \(\Gamma\) at \(1-n\) is \((-1)^{n-1}/(n-1)!\), hence
+\[
+\zeta(1-n,a)=\frac{B_n(1-a)/n!}{(-1)^{n-1}/(n-1)!}=(-1)^{n-1}\frac{B_n(1-a)}n=-\frac{B_n(a)}n ,
+\]
+using \(B_n(1-x)=(-1)^nB_n(x)\) in the last step. When the residue is zero, the formula gives the value 0 and remains correct.
+
+### The decomposition of Dirichlet \(L\)-functions
+
+Let \(\chi\) be a [[dirichlet-character]] modulo \(N\). Grouping \(n\) by residue classes modulo \(N\), \(n=a+mN\) with \(1\le a\le N\) and \(m\ge0\), we get for \(\operatorname{Re}s>1\)
 \[
 L(s,\chi)=\sum_{a=1}^{N}\chi(a)\sum_{m\ge0}(a+mN)^{-s}=N^{-s}\sum_{a=1}^{N}\chi(a)\,\zeta\Bigl(s,\frac aN\Bigr).
 \]
-The right side is a linear combination of finitely many meromorphic functions, so \(L(s,\chi)\) continues to \(\mathbb C\). At \(s=1\) the term of \(a\) has residue \(N^{-1}\chi(a)\), so the total residue is \(N^{-1}\sum_a\chi(a)\); for non-trivial \(\chi\) it is 0 and \(L(s,\chi)\) is entire ([[dirichlet-l-function]]). More precisely, \(\zeta(s,a)=\tfrac1{s-1}-\psi(a)+O(s-1)\) with \(\psi=\Gamma'/\Gamma\) (for \(a=1\) the constant term is \(-\psi(1)=\gamma\)). So for non-trivial \(\chi\),
+The right side is a linear combination of finitely many meromorphic functions, so \(L(s,\chi)\) continues to \(\mathbb C\). Each term has residue \(N^{-1}\chi(a)\) at \(s=1\), and the total residue is \(N^{-1}\sum_{a=1}^N\chi(a)\): it equals \(\varphi(N)/N\) for the principal character and 0 for a non-principal one, in which case \(L(s,\chi)\) is entire ([[dirichlet-l-function]]). More precisely, \(\zeta(s,a)=\tfrac1{s-1}-\psi(a)+O(s-1)\) with \(\psi=\Gamma'/\Gamma\) (for \(a=1\) the constant term is \(-\psi(1)=\gamma\)). So for a non-principal character
 \[
 L(1,\chi)=-\frac1N\sum_{a=1}^{N}\chi(a)\,\psi\Bigl(\frac aN\Bigr).
 \]
 
-**Conjugation.** For real \(a\), \(\overline{\zeta(\bar s,a)}=\zeta(s,a)\): this holds termwise on \(\operatorname{Re}s>1\) and extends to the whole domain by the identity theorem. Substituting into the decomposition and using \(\overline{\chi(a)}=\bar\chi(a)\),
+For real \(a\) the coefficients of the series are real, and the argument of [[analytic-continuation]] gives \(\zeta(\bar s,a)=\overline{\zeta(s,a)}\). Substituting into the decomposition and using \(\overline{\chi(a)}=\bar\chi(a)\),
 \[
-L(\bar s,\bar\chi)=\overline{L(s,\chi)}\qquad(s\neq1\ \text{or}\ \chi\neq1).
+L(\bar s,\bar\chi)=\overline{L(s,\chi)} ,
 \]
-So a zero \(\rho\) of \(L(s,\chi)\) corresponds to a zero \(\bar\rho\) of \(L(s,\bar\chi)\); for a real character the zeros are symmetric about the real axis.
-
-**How Mathlib writes it.** The parameter \(a\) lives on the circle \(\mathbb R/\mathbb Z\) (`UnitAddCircle`), and `hurwitzZeta a s = hurwitzZetaEven a s + hurwitzZetaOdd a s`, the even and odd parts being built from Mellin transforms of Jacobi theta functions; for \(a\in[0,1]\) and \(\operatorname{Re}s>1\) it equals \(\sum_{n\ge0}(n+a)^{-s}\) (`hasSum_hurwitzZeta_of_one_lt_re`). `riemannZeta` is defined as `hurwitzZetaEven 0`, and L-functions are defined as `ZMod.LFunction`: \(N^{-s}\sum_{j\in\mathbb Z/N}\Phi(j)\,\zeta(s,j/N)\).
+with \(s\neq1\) when \(\chi\) is principal. So \(\rho\) is a zero of \(L(s,\chi)\) if and only if \(\bar\rho\) is a zero of \(L(s,\bar\chi)\); the zeros of a real character are symmetric about the real axis.
 
 ## Intuition
 
-A Dirichlet character only sees \(n\bmod N\), so \(L(s,\chi)\) is a \(\chi\)-weighted sum of "the zeta functions of the residue classes". The Hurwitz zeta function is the zeta function of one residue class: \(\sum n^{-s}\) over the progression \(a,a+N,a+2N,\dots\), which after scaling by \(N\) becomes \(\sum(m+a/N)^{-s}\).
+A Dirichlet character only sees \(n\bmod N\), so \(L(s,\chi)\) is a sum of "zeta functions of residue classes" weighted by \(\chi\), and the Hurwitz zeta function is the zeta function of one residue class: \(\sum n^{-s}\) over the progression \(a,a+N,a+2N,\dots\), which after scaling by \(N\) becomes \(\sum_m(m+a/N)^{-s}\). Each residue class contributes a pole with the same residue, and the weighted sum for a non-principal character makes these poles cancel.
 
-Every residue class contributes a pole with the same residue (each class contains "equally many" integers); orthogonality of characters makes these poles cancel, which is why L-functions of non-trivial characters are entire.
+The functional equation of a single Hurwitz zeta function does not return to itself. Hurwitz's formula relates \(\zeta(1-s,a)\) to the periodic zeta function \(F(s,a)=\sum_{n\ge1}e^{2\pi ina}n^{-s}\):
+\[
+\zeta(1-s,a)=\frac{\Gamma(s)}{(2\pi)^s}\Bigl(e^{-\pi is/2}F(s,a)+e^{\pi is/2}F(s,-a)\Bigr).
+\]
+In terms of theta functions, Poisson summation turns the theta function of the shifted lattice \(a+\mathbb Z\) into a series with phases \(e^{2\pi ina}\): the shift becomes a phase. For a primitive character \(\chi\), summing these phases with weights \(\chi\) gives the Gauss sum times \(\bar\chi\), and this yields the standard functional equation relating \(L(1-s,\chi)\) to \(L(s,\bar\chi)\) ([[functional-equation-dirichlet]]); this step uses primitivity.
 
-Mathlib's construction has an intuitive meaning too: by Poisson summation, the theta function \(\sum_ne^{-\pi(n+a)^2t}\) of the shifted lattice \(a+\mathbb Z\) becomes \(t^{-1/2}\sum_ne^{2\pi ina}e^{-\pi n^2/t}\): the shift turns into a phase. So under \(s\mapsto1-s\) the Mellin transform of the Hurwitz zeta function lands on a series with the phases \(e^{2\pi ina}\), not on itself; treating the even and odd parts separately corresponds to the two phases \(\cos\) and \(\sin\).
-
-The Hurwitz zeta function itself has no Euler product (the numbers \(n+a\) carry no multiplicative structure), and so no Riemann hypothesis: for rational \(a\neq\tfrac12,1\), \(\zeta(s,a)\) already has zeros in \(\operatorname{Re}s>1\). Arithmetic appears only in the weighted combinations \(L(s,\chi)\).
+A Hurwitz zeta function has in general no Euler product, and its zeros obey no law of the kind of the Riemann Hypothesis. Davenport and Heilbronn proved that if \(a\) is a rational number in \((0,1)\) other than \(\tfrac12\), or a transcendental number, then \(\zeta(s,a)\) has infinitely many zeros in \(\operatorname{Re}s>1\). The two exceptions \(a=1\) and \(a=\tfrac12\) both reduce to \(\zeta\): \(\zeta(s,1)=\zeta(s)\), and \(\zeta(s,\tfrac12)=(2^s-1)\zeta(s)\), whose zeros are those of \(\zeta\) together with the points \(2\pi ik/\log2\) on the imaginary axis. By contrast, the weighted combination \(L(s,\chi)\) has an Euler product, and the generalised Riemann Hypothesis asserts that its non-trivial zeros all lie on the critical line.
 
 ## Examples
 
-**\(a=\tfrac12\).** \(\sum_{n\ge0}(n+\tfrac12)^{-s}=2^s\sum_{n\ge0}(2n+1)^{-s}=2^s(1-2^{-s})\zeta(s)\), that is,
-\[
-\zeta\bigl(s,\tfrac12\bigr)=(2^s-1)\,\zeta(s).
-\]
-At \(s=0\): the left side is \(\tfrac12-\tfrac12=0\) and the right side \((1-1)\zeta(0)=0\). At \(s=-1\): the right side is \((\tfrac12-1)\cdot(-\tfrac1{12})=\tfrac1{24}\); the left side is \(-B_2(\tfrac12)/2\) with \(B_2(x)=x^2-x+\tfrac16\), \(B_2(\tfrac12)=\tfrac14-\tfrac12+\tfrac16=-\tfrac1{12}\), giving \(\tfrac1{24}\). The two sides agree.
+Take \(a=\tfrac12\): \(\sum_{n\ge0}(n+\tfrac12)^{-s}=2^s\sum_{n\ge0}(2n+1)^{-s}=2^s(1-2^{-s})\zeta(s)\), that is, \(\zeta(s,\tfrac12)=(2^s-1)\zeta(s)\). At \(s=0\): the left side is \(\tfrac12-\tfrac12=0\) and the right side \((1-1)\zeta(0)=0\). At \(s=-1\): the right side is \((\tfrac12-1)\cdot(-\tfrac1{12})=\tfrac1{24}\); the left side is \(-B_2(\tfrac12)/2\), where \(B_2(x)=x^2-x+\tfrac16\) and \(B_2(\tfrac12)=-\tfrac1{12}\), which also gives \(\tfrac1{24}\).
 
-**The character modulo 4.** \(\chi_4(1)=1\) and \(\chi_4(3)=-1\), so
+The non-principal character \(\chi_4\) modulo 4 has \(\chi_4(1)=1\) and \(\chi_4(3)=-1\), so
 \[
 L(s,\chi_4)=4^{-s}\Bigl(\zeta\bigl(s,\tfrac14\bigr)-\zeta\bigl(s,\tfrac34\bigr)\Bigr).
 \]
-Both Hurwitz zeta functions have residue 1 at \(s=1\), and the poles cancel in the difference. By the formula above and the reflection formula \(\psi(1-x)-\psi(x)=\pi\cot\pi x\) for \(\psi\),
+Both Hurwitz zeta functions have residue 1 at \(s=1\), and the pole disappears in the difference. By the formula above and the reflection formula \(\psi(1-x)-\psi(x)=\pi\cot\pi x\),
 \[
 L(1,\chi_4)=-\tfrac14\bigl(\psi(\tfrac14)-\psi(\tfrac34)\bigr)=\tfrac14\,\pi\cot\tfrac\pi4=\frac\pi4 ,
 \]
-which is Leibniz's series \(1-\tfrac13+\tfrac15-\cdots\). At \(s=0\): \(\zeta(0,\tfrac14)-\zeta(0,\tfrac34)=\tfrac14-(-\tfrac14)=\tfrac12\), so \(L(0,\chi_4)=\tfrac12\). At \(s=2\) the right side is numerically Catalan's constant \(0.915966\ldots=1-\tfrac19+\tfrac1{25}-\cdots\).
+which is \(1-\tfrac13+\tfrac15-\cdots=\tfrac\pi4\). At \(s=0\): \(\zeta(0,\tfrac14)-\zeta(0,\tfrac34)=\tfrac14-(-\tfrac14)=\tfrac12\), so \(L(0,\chi_4)=\tfrac12\). At \(s=2\) the right side is numerically Catalan's constant \(0.9159656\ldots=1-\tfrac19+\tfrac1{25}-\cdots\).
 
 ## Role in this problem
 
-- **The functions of the final statements are built from it.** `riemannZeta` and `DirichletCharacter.LFunction` in (S1)–(S4) are functions that Mathlib defines through Hurwitz zeta functions {{status:code-review}}; their continuation, functional equations and non-vanishing on \(\operatorname{Re}s\ge1\) are all proved in Mathlib from this construction {{status:mathlib}}.
-- **Conjugation in the windowed criterion.** The function \(G_\chi=\operatorname{Re}\widehat G_\chi\) of Part I pairs \(\chi\) with \(\bar\chi\) ([[smoothed-chebyshev-functions]]), which needs \(L(\bar s,\bar\chi)=\overline{L(s,\chi)}\). We did not find this lemma in Mathlib; the archive proves it itself: `Deduction.LFunctionConjugation.hurwitz_conj` gives the conjugation relation for Hurwitz zeta functions, and `Deduction.LFunction_conj` derives \(L(\bar s,\chi^{-1})=\overline{L(s,\chi)}\) from the decomposition above; it is used in the pole data of the [[windowed-landau-criterion|windowed Landau criterion]] {{status:code-review}}.
-- **The endgame does not use it directly.** The endgame uses only ready-made properties of `LFunction` (functional equation, Euler factor relation) and never unfolds to Hurwitz zeta functions {{status:certified}}.
+The decomposition above gives the continuation of every Dirichlet \(L\)-function, imprimitive ones included, and a closed formula for \(L(1,\chi)\). The generalised Riemann Hypothesis is about the zeros of exactly these continuations.
 
-## Common pitfalls
-
-- **Mathlib's parameter is taken modulo 1.** `hurwitzZeta (a + 1) = hurwitzZeta a`, while classically \(\zeta(s,a+1)=\zeta(s,a)-a^{-s}\). The two agree for \(a\in(0,1]\).
-- **The term for \(a=0\).** For \(a=0\), Mathlib's series \(\sum_{n\ge0}(n+a)^{-s}\) contains the term \(n=0\), \(0^{-s}\), and Mathlib's convention is \(0^{-s}=0\) for \(s\neq0\); hence `hurwitzZeta 0 = riemannZeta` (`HurwitzZeta.hurwitzZeta_zero`).
-- **Discontinuity as \(a\to0^+\).** The classical \(\zeta(s,a)\) contains the term \(a^{-s}\) for \(n=0\), which tends to infinity as \(a\to0^+\) (for \(\operatorname{Re}s>0\)); in Mathlib, `hurwitzZeta 0` is \(\zeta\). The parameter on the circle \(\mathbb R/\mathbb Z\) takes \(\zeta(s,1)=\zeta(s)\) as the value at \(0\), which is consistent with continuity at \(a=1\) but not at \(a=0^+\).
-- **The Hurwitz zeta function has no self-symmetric functional equation.** Its functional equation relates \(\zeta(1-s,a)\) to the periodic zeta function \(\sum e^{2\pi ina}n^{-s}\), not to itself; a symmetry holds only for the combinations of primitive characters.
-- **Conjugation requires the conjugate character.** In general \(L(\bar s,\chi)\neq\overline{L(s,\chi)}\); \(\chi\) must be replaced by \(\bar\chi=\chi^{-1}\) at the same time.
+[Volume III](#/book/part-statement) uses the conjugation relation \(L(\bar s,\bar\chi)=\overline{L(s,\chi)}\). The smoothed Chebyshev function \(G_\chi\) is the real part of the complex function \(\widehat G_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n)(x/n-1)+\tfrac{L'}{L}(1,\chi)\,x\). By the conjugation relation \(\overline{\tfrac{L'}{L}(1,\chi)}=\tfrac{L'}{L}(1,\bar\chi)\), so \(\overline{\widehat G_\chi}=\widehat G_{\bar\chi}\) and \(G_\chi=\tfrac12(\widehat G_\chi+\widehat G_{\bar\chi})\); hence the Mellin transform of \(G_\chi\) is the average of the Mellin transforms for the two characters, and its poles lie at the zeros of \(L(s,\chi)\) and of \(L(s,\bar\chi)\) ([[smoothed-chebyshev-functions]], [[chebyshev-growth-conjugation]]). When the [[windowed-landau-criterion]] excludes these poles, it excludes the zeros of \(\chi\) and of \(\bar\chi\) at the same time.
 
 ## Sources
 
-- Davenport 2000: the Hurwitz zeta function and the decomposition of \(L(s,\chi)\); T. M. Apostol, *Introduction to Analytic Number Theory* (Apostol 1976): continuation of the Hurwitz zeta function and \(\zeta(-k,a)\).
-\(- H\). Davenport, H. Heilbronn, J. London Math. Soc. 11 (1936): for rational \(a\neq\tfrac12,1\) or transcendental \(a\), \(\zeta(s,a)\) has zeros in \(\operatorname{Re}s>1\).
-- Mathlib (commit `0df444a360eaa60ab8c11dca51a86af692955474`): `Mathlib/NumberTheory/LSeries/HurwitzZeta.lean` (`HurwitzZeta.hurwitzZeta`, `HurwitzZeta.hasSum_hurwitzZeta_of_one_lt_re`, `HurwitzZeta.hurwitzZeta_residue_one`); `Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean` (`HurwitzZeta.hurwitzZetaEven`); `Mathlib/NumberTheory/LSeries/RiemannZeta.lean` (`riemannZeta`, `HurwitzZeta.hurwitzZeta_zero`); `Mathlib/NumberTheory/LSeries/ZMod.lean` (`ZMod.LFunction`); `Mathlib/NumberTheory/LSeries/DirichletContinuation.lean` (`DirichletCharacter.LFunction`); `Mathlib/NumberTheory/LSeries/HurwitzZetaValues.lean` (`HurwitzZeta.hurwitzZeta_neg_nat`).
-- Archive: `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LFunctionConj.lean` (`Deduction.LFunctionConjugation.hurwitz_conj`, `Deduction.LFunction_conj`); `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean`.
+- Apostol 1976 (T. M. Apostol, *Introduction to Analytic Number Theory*): the continuation of the Hurwitz zeta function, \(\zeta(-k,a)\) and Hurwitz's formula.
+- Davenport 2000: the decomposition of \(L(s,\chi)\) into Hurwitz zeta functions; the functional equation for primitive characters.
+- Davenport–Heilbronn 1936 (H. Davenport, H. Heilbronn, J. London Math. Soc. 11): for rational \(a\neq\tfrac12,1\) and for transcendental \(a\), \(\zeta(s,a)\) has infinitely many zeros in \(\operatorname{Re}s>1\).
+- paper-adriazola-route §2.1: the definition (2.2) of \(G_\chi\) and the Mellin transform (2.3).
+- The value of Catalan's constant and \(L(2,\chi_4)\): computed with mpmath.

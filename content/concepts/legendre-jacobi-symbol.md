@@ -1,65 +1,55 @@
 ## 定义
 
-**Legendre 符号。** 设 \(p\) 是奇素数，\(a\in\mathbb Z\)：
-
+设 \(p\) 是奇素数，\(a\) 是整数。**Legendre 符号**定义为
 \[
 \Bigl(\frac ap\Bigr)=\begin{cases}0,& p\mid a,\\ 1,& a\ \text{是模 }p\text{ 的非零平方},\\ -1,&\text{其他}.\end{cases}
 \]
+Euler 判别法说 \((a/p)\equiv a^{(p-1)/2}\pmod p\)。\((\mathbb Z/p\mathbb Z)^\times\) 是偶数阶循环群，非零平方恰好组成指数为 \(2\) 的子群，所以 \(a\mapsto(a/p)\) 是模 \(p\) 唯一的 \(2\) 阶 [[dirichlet-character|Dirichlet 特征]]，称为模 \(p\) 的二次特征。它是本原的，导子为 \(p\)；它的[[character-parity|奇偶性]]由 \((-1/p)=(-1)^{(p-1)/2}\) 给出。
 
-**Euler 判别法**：\((a/p)\equiv a^{(p-1)/2}\pmod p\)。因为 \((\mathbb Z/p)^\times\) 是偶数阶循环群，平方恰好构成指数 2 的子群，所以 \(a\mapsto(a/p)\) 是模 \(p\) 唯一的 2 阶 [[dirichlet-character|Dirichlet 特征]]，称为模 \(p\) 的二次特征；它的导子是 \(p\)，奇偶性由 \((-1/p)=(-1)^{(p-1)/2}\) 给出。
-
-**Jacobi 符号。** 设 \(n\) 是正奇数，\(n=\prod_ip_i^{e_i}\)：
+设 \(n\) 是正奇数，\(n=\prod_ip_i^{e_i}\)。**Jacobi 符号**定义为
 \[
 \Bigl(\frac an\Bigr)=\prod_i\Bigl(\frac a{p_i}\Bigr)^{e_i},\qquad\Bigl(\frac a1\Bigr)=1 .
 \]
-它对 \(a\) 与对 \(n\) 都是积性的，只依赖于 \(a\bmod n\)，取值在 \(\{0,\pm1\}\)，\((a/n)=0\) 当且仅当 \(\gcd(a,n)>1\)。作为 \(a\) 的函数它是模 \(n\) 的实特征。
+它对 \(a\) 与对 \(n\) 都是完全积性的，只依赖于 \(a\bmod n\)，取值在 \(\{0,\pm1\}\) 中，并且 \((a/n)=0\) 当且仅当 \(\gcd(a,n)>1\)。作为 \(a\) 的函数，它是模 \(n\) 的实特征。
 
-**[[quadratic-reciprocity|二次互反律]]（Jacobi 形式）。** 对互素的正奇数 \(m,n\)：
+[[quadratic-reciprocity|二次互反律]]对 Jacobi 符号成立：对互素的正奇数 \(m,n\)，
 \[
 \Bigl(\frac mn\Bigr)\Bigl(\frac nm\Bigr)=(-1)^{\frac{m-1}2\cdot\frac{n-1}2},\qquad
-\Bigl(\frac{-1}n\Bigr)=(-1)^{\frac{n-1}2}=\chi_4(n),\qquad
-\Bigl(\frac2n\Bigr)=(-1)^{\frac{n^2-1}8}=\chi_8(n).
+\Bigl(\frac{-1}n\Bigr)=(-1)^{\frac{n-1}2},\qquad
+\Bigl(\frac2n\Bigr)=(-1)^{\frac{n^2-1}8}.
 \]
-
-Mathlib 中 `legendreSym p a`（注意参数顺序：素数在前）定义为 `quadraticChar (ZMod p) a`；`jacobiSym a b` 是 `b` 的素因子列表上 Legendre 符号之积，记号 `J(a | b)`；互反律是 `legendreSym.quadratic_reciprocity` 与 `jacobiSym.quadratic_reciprocity`，补充律是 `jacobiSym.at_neg_one`、`jacobiSym.at_two`。
+后两个式子的右边就是 [[dirichlet-character]] 中模 \(8\) 的特征 \(\chi_{-4}(n)\) 与 \(\chi_8(n)\)。
 
 ## 直观理解
 
-Legendre 符号是最简单的非平凡实特征，记录“\(a\) 是不是平方”。Jacobi 符号放弃了这个含义（见下面的例子），换来的是计算上的便利：借助互反律可以像辗转相除一样算 \((a/n)\)，不必分解 \(a\)。更重要的是互反律的另一面：固定 \(a\)，\(n\mapsto(a/n)\) 也是一个特征，模数是 \(4|a|\) 的因子。这正是二次域的特征：素数 \(p\) 在 \(\mathbb Q(\sqrt a)\) 中如何分解只依赖于 \(p\) 模 \(4|a|\) 的同余类（[[quadratic-character-field]]）。
+Legendre 符号是最简单的非主实特征，记录 \(a\) 是不是模 \(p\) 的平方。Jacobi 符号放弃了这个含义（见下面的例子），换来的是计算上的便利：用互反律可以像辗转相除那样计算 \((a/n)\)，既不必分解 \(a\)，也不必分解 \(n\)。每一步先把分子对分母取余，再用第二补充律提出分子中 \(2\) 的幂，最后用互反律交换分子与分母，直到分子变成 \(1\)。
+
+互反律的另一面更重要：固定 \(a\)，把 \(n\) 看成变量。设 \(a\neq0\) 不是平方数，\(D\) 是二次域 \(\mathbb Q(\sqrt a)\) 的判别式，则 \(4a/D\) 是整数的平方，由互反律，对与 \(2a\) 互素的正奇数 \(n\) 有 \((a/n)=(D/n)\)，而 \(n\mapsto(D/n)\) 只依赖于 \(n\bmod|D|\)。所以在正奇数上，\(n\mapsto(a/n)\) 与一个 Dirichlet 特征一致，这个特征诱导自[[quadratic-character-field|二次域的特征]] \(\chi_D\)；\(a\) 的平方因子只在额外的素数处添上零值。若 \(a\) 是平方数，\(n\mapsto(a/n)\) 在与 \(a\) 互素的 \(n\) 上恒为 \(1\)，是主特征。把这个函数延拓到全部整数（包括偶数与负数）就是 Kronecker 符号，下一节定义。
 
 ## 例子
 
-**模 7。** 非零平方是 \(1,2,4\)（\(1^2,3^2\equiv2,2^2\)）。Euler 判别法：\(3^3=27\equiv-1\pmod7\)，所以 \((3/7)=-1\)。互反律给出同样的结果：\((3/7)(7/3)=(-1)^{1\cdot3}=-1\)，而 \((7/3)=(1/3)=1\)。
+模 \(7\)。非零平方是 \(1,2,4\)（\(1^2\)、\(3^2\equiv2\)、\(2^2\)）。Euler 判别法：\(3^3=27\equiv-1\pmod7\)，所以 \((3/7)=-1\)。互反律给出同样的结果：\((3/7)(7/3)=(-1)^{1\cdot3}=-1\)，而 \((7/3)=(1/3)=1\)。
 
-**Jacobi 符号不等于“是平方”。** \((2/15)=(2/3)(2/5)=(-1)(-1)=1\)，但 \(x^2\equiv2\pmod{15}\) 无解，因为模 3 已经无解。
+Jacobi 符号为 \(1\) 不意味着是平方。\((2/15)=(2/3)(2/5)=(-1)(-1)=1\)，但 \(x^2\equiv2\pmod{15}\) 无解，因为模 \(3\) 已经无解。另一方面，\(7\) 与 \(15\) 都 \(\equiv3\pmod4\)，所以 \((7/15)=-(15/7)=-(1/7)=-1\)；直接计算 \((7/3)(7/5)=(1/3)(2/5)=-1\)，结果相同。
 
-**用互反律计算。** \(7\) 与 \(15\) 都 \(\equiv3\pmod4\)，所以 \((7/15)=-(15/7)=-(1/7)=-1\)。直接算：\((7/3)(7/5)=(1/3)(2/5)=1\cdot(-1)=-1\)。
-
-**不分解也能算。** \(219\) 与 \(383\) 都 \(\equiv3\pmod4\)，所以
+不分解地计算。\(219\) 与 \(383\) 都 \(\equiv3\pmod4\)，于是
 \[
-\Bigl(\frac{219}{383}\Bigr)=-\Bigl(\frac{164}{219}\Bigr)=-\Bigl(\frac{41}{219}\Bigr)=-\Bigl(\frac{14}{41}\Bigr)=-\Bigl(\frac{7}{41}\Bigr)=-\Bigl(\frac{6}{7}\Bigr)=1 .
+\Bigl(\frac{219}{383}\Bigr)=-\Bigl(\frac{164}{219}\Bigr)=-\Bigl(\frac{41}{219}\Bigr)=-\Bigl(\frac{14}{41}\Bigr)=-\Bigl(\frac{2}{41}\Bigr)\Bigl(\frac{7}{41}\Bigr)=-\Bigl(\frac{6}{7}\Bigr)=1 .
 \]
-依次用了：\(383\equiv164\pmod{219}\)；\(164=4\cdot41\)；\(41\equiv1\pmod4\)，可以直接翻转，\(219\equiv14\pmod{41}\)；\(41\equiv1\pmod8\)，所以 \((2/41)=1\)；再翻转，\(41\equiv6\pmod7\)；\((6/7)=(-1/7)=-1\)。分解 \(219=3\cdot73\) 来核对：\((3/383)=-(383/3)=-(2/3)=1\)，\((73/383)=(383/73)=(18/73)=(2/73)=1\)，乘积为 1。
-
-**补充律。** \((2/n)\) 在 \(n\equiv1,3,5,7\pmod8\) 上依次为 \(1,-1,-1,1\)，就是 [[dirichlet-character]] 的表中的 \(\chi_8\)。
+依次用了：\(383\equiv164\pmod{219}\)；\(164=4\cdot41\)，\((4/219)=1\)；\(41\equiv1\pmod4\)，可以直接交换，\(219\equiv14\pmod{41}\)；\(41\equiv1\pmod8\)，所以 \((2/41)=1\)；再交换，\(41\equiv6\pmod7\)；最后 \((6/7)=(-1/7)=-1\)。用 Euler 判别法核对：\(219^{191}\equiv1\pmod{383}\)。
 
 ## 在本问题中的作用
 
-- **扭。** 宿主域给出的特征是扭 \(\operatorname{tw}(\xi,q,d,i,j)(a)=\xi(a)(a/q)^i(a/d)^j\)（[[twists-zero-free-boxes]]）。归档用 Mathlib 的 `jacobiSym` 写这两个 Legendre 符号因子（`TwistAny.lean`）{{status:code-review}}。
-- **宿主的素数。** 宿主数据要求素数 \(q\equiv3\pmod8\)、\(d\equiv7\pmod{16}\) 满足 \((-d/q)=1\)（[[host]]）；主线论文 Proposition 9.5 用它们构造宿主域（[[host-field-existence]]）{{status:paper}}。
-- **惰性素数。** 素数 \(\ell\nmid 2d\) 在 \(\mathbb Q(\sqrt{-d})\) 中惯性当且仅当 \((-d/\ell)=-1\)。归档的 `GlobalTheory.Survey.InertPlacesGoodSet.inert_jacobi` 由惯性推出 `jacobiSym (-(D.host.d : ℤ)) l ≠ 1` {{status:code-review}}。第三部的惰性素数恒等式中，模 \(d\) 的二次特征就是 \((n/d)\)（[[inert-prime-identity]]、[[local-excess-ask]]）。
-- **辅助素数。** 主线论文 §8.6 Proposition 8.7 估计 Legendre 符号在候选素数 \(q\equiv3\pmod8\) 上的和，证明中用到 Jacobi 符号的互反律，并用模 8 的四个特征检测 \(q\) 的同余类（[[jacobi-sums-over-primes]]）{{status:paper}}。§9.4 也把二次互反律列为宿主构造中大小引理所依赖的经典事实之一 {{status:unverified}}。
+第三编选取辅助素数时，要估计 Legendre 符号 \((s/q)\) 在一组候选素数 \(q\equiv3\pmod8\) 上的和。这里 \(q\) 在分母上，所以要先用互反律把它变成分子：写 \(s=2^es_1\)，\(s_1\) 为奇数，则 \((2/q)=-1\)，\((s_1/q)=(-1)^{(s_1-1)/2}(q/s_1)\)；再用模 \(8\) 的特征检测 \(q\) 的剩余类，这个和就成为非主实特征在素数上的和，由相应 \(L\) 函数的零点控制（[[jacobi-sums-over-primes]]、[[character-orthogonality]]）。
+
+惰性素数恒等式在虚二次域 \(\mathbb Q(\sqrt{-d})\) 上工作，\(d\equiv3\pmod4\) 是素数。素数 \(\ell\nmid2d\) 在其中惯性当且仅当 \((-d/\ell)=-1\)，由互反律这等价于 \((\ell/d)=-1\)，所以恒等式中出现的是模 \(d\) 的二次特征 \((\cdot/d)\)（[[inert-prime-identity]]）。宿主域给出的扭 \(\xi\,(\cdot/q)^i(\cdot/d)^j\) 也是用 Legendre 符号写出的（[[twists-zero-free-boxes]]）。
 
 ## 常见误区
 
-- **Mathlib 的参数顺序。** `legendreSym p a` 是 \((a/p)\)，`jacobiSym a b` 是 \((a/b)\)，两者顺序相反。
-- **\((a/n)=1\) 不推出 \(a\) 是模 \(n\) 的平方**（\(n\) 不是素数时），见上面的 \((2/15)\)。
-- **“素数上的 Jacobi 和”不是 [[jacobi-sum|Jacobi 和]]。** 前者是 Legendre 符号在一组素数上的求和，后者是有限域上两个特征的卷积。
-- **对分子是特征，对分母要靠互反律。** \(a\mapsto(a/p)\) 是模 \(p\) 的特征；\(p\mapsto(a/p)\) 起初只在素数上有定义，要借助互反律才延拓成一个 Dirichlet 特征，即 Kronecker 符号（[[quadratic-character-field]]）。
+对分子是特征，对分母要靠互反律。\(a\mapsto(a/p)\) 是模 \(p\) 的特征；\(p\mapsto(a/p)\) 起初只在奇素数上有定义，要借助互反律才看出它与一个 Dirichlet 特征一致。合数 \(n\) 时 \((a/n)=1\) 也不推出 \(a\) 是模 \(n\) 的平方，见上面的 \((2/15)\)。
 
 ## 出处
 
-- Ireland–Rosen 1990（*A Classical Introduction to Modern Number Theory*）：Legendre 符号、Jacobi 符号与二次互反律。
-- Mathlib（固定版本 tag v4.33.1）：`Mathlib/NumberTheory/LegendreSymbol/Basic.lean`（`legendreSym`、`legendreSym.eq_pow`、`legendreSym.eq_one_iff`）；`Mathlib/NumberTheory/LegendreSymbol/QuadraticReciprocity.lean`（`legendreSym.quadratic_reciprocity`、`legendreSym.at_two`）；`Mathlib/NumberTheory/LegendreSymbol/JacobiSymbol.lean`（`jacobiSym`、`jacobiSym.quadratic_reciprocity`、`jacobiSym.quadratic_reciprocity_three_mod_four`、`jacobiSym.at_neg_one`、`jacobiSym.at_two`）。
-- 主线论文（paper-adriazola-route）§8.6 Proposition 8.7、§9.4、Proposition 9.5。
-- 归档：`src/Development/AutomorphicArithmetic/CharacterBoxes/TwistAny.lean`；`src/Development/AbelianVarietyTheory/Counterexamples/HeckeCharacterExamples/InertPlacesGoodSet.lean`（`inert_jacobi`）。
+- Ireland–Rosen 1990：Legendre 符号、Jacobi 符号与二次互反律。
+- Davenport 2000：Jacobi 符号与实特征。
+- paper-adriazola-route §8.6 Proposition 8.7 的证明（候选素数上的 Legendre 符号之和）。

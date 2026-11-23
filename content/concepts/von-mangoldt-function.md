@@ -2,64 +2,66 @@
 
 **von Mangoldt 函数**（von Mangoldt function）是算术函数
 \[
-\Lambda(n)=\begin{cases}\log p,& n=p^k,\ p\ \text{素数},\ k\ge1,\\ 0,&\text{其他}\ n\ \text{（包括}\ n=1\text{）。}\end{cases}
+\Lambda(n)=\begin{cases}\log p,& n=p^k,\ p\ \text{为素数},\ k\ge1,\\ 0,&\text{其他情形（包括}\ n=1\text{）}.\end{cases}
 \]
-它非负，只在素数幂上不为零，在 \(p^k\) 上取的是底数的对数 \(\log p\)，不是 \(\log p^k\)。
+它非负，只在素数幂上不为零，并且在 \(p^k\) 处取的是底数的对数 \(\log p\)，而不是 \(\log p^k\)。它不是积性函数：\(\Lambda(6)=0\)，而 \(\Lambda(2)\Lambda(3)\neq0\)。
 
-**基本恒等式。** 对每个 \(n\ge1\)，
+命题 1。对每个正整数 \(n\)，
 \[
 \sum_{d\mid n}\Lambda(d)=\log n ,
 \]
-即 Dirichlet 卷积 \(\Lambda*1=\log\)。证明：写 \(n=\prod_ip_i^{a_i}\)，使 \(\Lambda(d)\neq0\) 的因子只有 \(d=p_i^j\)（\(1\le j\le a_i\)），每个贡献 \(\log p_i\)，合计 \(\sum_ia_i\log p_i=\log n\)。由 Möbius 反演，
+即 Dirichlet 卷积 \(\Lambda*1=\log\)。等价地，\(\Lambda(n)=\sum_{d\mid n}\mu(d)\log\frac nd=-\sum_{d\mid n}\mu(d)\log d\)，\(\mu\) 是 Möbius 函数。
+
+命题 2。对 \(\operatorname{Re}s>1\)，
 \[
-\Lambda(n)=\sum_{d\mid n}\mu(d)\log\frac nd=-\sum_{d\mid n}\mu(d)\log d .
+\sum_{n\ge1}\frac{\Lambda(n)}{n^s}=-\frac{\zeta'(s)}{\zeta(s)} .
 \]
 
-**生成函数。** 对 \(\operatorname{Re}s>1\)，\(\sum_n\Lambda(n)n^{-s}=-\zeta'(s)/\zeta(s)\)（[[log-derivative-l]]）；在 Dirichlet 级数（[[dirichlet-series]]）的层面上，这就是 \(\Lambda*1=\log\) 乘以 \(\zeta\) 的写法：\(\bigl(\sum\Lambda(n)n^{-s}\bigr)\zeta(s)=\sum\log n\cdot n^{-s}=-\zeta'(s)\)。部分和 \(\psi(x)=\sum_{n\le x}\Lambda(n)\) 是 Chebyshev 函数（[[chebyshev-functions]]），对正整数 \(N\) 有 \(\psi(N)=\log\operatorname{lcm}(1,2,\dots,N)\)。
+命题 3。对正整数 \(N\)，\(\sum_{n\le N}\Lambda(n)=\log\operatorname{lcm}(1,2,\dots,N)\)。
+
+## 证明
+
+命题 1：写 \(n=\prod_ip_i^{a_i}\)。使 \(\Lambda(d)\neq0\) 的因子 \(d\mid n\) 恰是 \(p_i^j\)（\(1\le j\le a_i\)），每个贡献 \(\log p_i\)，合计 \(\sum_ia_i\log p_i=\log n\)。由 Möbius 反演得 \(\Lambda(n)=\sum_{d\mid n}\mu(d)\log(n/d)\)；又 \(\sum_{d\mid n}\mu(d)\) 在 \(n>1\) 时为零，而 \(n=1\) 时 \(\log n=0\)，所以第二种写法也成立。
+
+命题 2：由 \(0\le\Lambda(n)\le\log n\)，左边的级数在 \(\operatorname{Re}s>1\) 上绝对收敛。两个绝对收敛的 Dirichlet 级数相乘，系数做 Dirichlet 卷积（[[dirichlet-series]]），所以由命题 1，
+\[
+\Bigl(\sum_{n}\frac{\Lambda(n)}{n^s}\Bigr)\zeta(s)=\sum_n\frac{\log n}{n^s}=-\zeta'(s).
+\]
+由 [[euler-product]]，\(\zeta(s)\neq0\)（\(\operatorname{Re}s>1\)），两边除以 \(\zeta(s)\) 即得。
+
+命题 3：\(\operatorname{lcm}(1,\dots,N)\) 中素数 \(p\) 的指数是满足 \(p^k\le N\) 的最大的 \(k\)，也就是满足 \(p^k\le N\) 的 \(k\ge1\) 的个数；每个这样的 \(p^k\) 恰给左边贡献一个 \(\log p\)。
 
 ## 直观理解
 
-**为什么取对数权重。** 大小在 \(x\) 附近的整数是素数的“概率”约为 \(1/\log x\)；给每个素数 \(p\) 加权 \(\log p\)，期望密度就变成 1。素数定理（[[prime-number-theorem]]）于是写成最干净的形式 \(\psi(x)\sim x\)，而不是 \(\pi(x)\sim x/\log x\)。
+按素数定理，\(x\) 附近的整数是素数的“概率”约为 \(1/\log x\)。给每个素数加权 \(\log p\)，加权后的密度就是 1，素数定理（[[prime-number-theorem]]）于是写成 \(\sum_{n\le x}\Lambda(n)\sim x\)，比 \(\pi(x)\sim x/\log x\) 干净。
 
-**为什么要带上素数幂。** 带上 \(p^k\) 之后，生成函数恰好是对数导数：由 Euler 乘积（[[euler-product]]）\(\log\zeta(s)=\sum_p\sum_{k\ge1}p^{-ks}/k\)，求导时每个 \(p^k\) 带出一个 \(\log p\)。对数导数的极点都是单极点，在 \(\zeta\) 的 \(m\) 阶零点处留数为 \(-m\)，这正是用留数定理把素数和与零点联系起来所需要的。只数素数的生成函数 \(\sum_pp^{-s}=\sum_{k\ge1}\tfrac{\mu(k)}k\log\zeta(ks)\) 在零点处是对数分支点，没有留数可言。代价很小：\(k\ge2\) 的素数幂对 \(\psi(x)\) 只贡献 \(O(\sqrt x\log x)\)。
-
-**读恒等式。** \(\log n=\sum_{d\mid n}\Lambda(d)\) 可以读成：\(\log n\) 是整除 \(n\) 的所有素数幂 \(p^k\) 各贡献一个 \(\log p\) 之和。\(n=72=2^3\cdot3^2\) 时，整除它的素数幂是 \(2,4,8,3,9\)，合计 \(3\log2+2\log3=\log72\)。所以 \(\Lambda\) 是把 \(\log\) 按素数幂“拆开”后的那一份。
-
-**不是积性函数。** \(\Lambda(6)=0\neq\Lambda(2)\Lambda(3)\)。可乘的结构藏在 \(\Lambda*1=\log\) 与对数导数里，而不在 \(\Lambda\) 本身。
+把素数幂也算进来，是为了命题 2。对数导数把 \(\zeta\) 的每个零点变成一个单极点，留数是负的重数（[[log-derivative-l]]），留数定理因此能把素数和与零点联系起来。只数素数的生成函数 \(\sum_pp^{-s}=\sum_{k\ge1}\frac{\mu(k)}k\log\zeta(ks)\) 在零点处是对数分支点，没有留数可用。代价很小：\(k\ge2\) 的素数幂对部分和的贡献只有 \(O(\sqrt x)\)（[[chebyshev-functions]]）。
 
 ## 例子
 
-**前十二项。**
+前十二个值是
 
 | \(n\) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | \(\Lambda(n)\) | 0 | \(\log2\) | \(\log3\) | \(\log2\) | \(\log5\) | 0 | \(\log7\) | \(\log2\) | \(\log3\) | 0 | \(\log11\) | 0 |
 
-**核对恒等式。** \(12\) 的因子是 \(1,2,3,4,6,12\)，其中 \(\Lambda\) 非零的是 \(2,3,4\)：\(\log2+\log3+\log2=\log12\)。Möbius 形式：\(\mu\) 非零的因子是 \(1,2,3,6\)，\(-\bigl(\mu(2)\log2+\mu(3)\log3+\mu(6)\log6\bigr)=\log2+\log3-\log6=0=\Lambda(12)\)；对 \(n=8\) 只剩 \(-\mu(2)\log2=\log2=\Lambda(8)\)。
+在 \(n=12\) 处验证命题 1：因子 \(1,2,3,4,6,12\) 中 \(\Lambda\) 非零的是 \(2,3,4\)，和为 \(\log2+\log3+\log2=\log12\)。Möbius 形式中 \(\mu\) 非零的因子是 \(1,2,3,6\)，于是 \(-\bigl(\mu(2)\log2+\mu(3)\log3+\mu(6)\log6\bigr)=\log2+\log3-\log6=0=\Lambda(12)\)。在 \(n=72=2^3\cdot3^2\) 处，整除 72 的素数幂是 \(2,4,8,3,9\)，和为 \(3\log2+2\log3=\log72\)。
 
-**部分和。** \(\psi(12)=3\log2+2\log3+\log5+\log7+\log11=\log(8\cdot9\cdot5\cdot7\cdot11)=\log27720\approx10.230\)，而 \(27720\) 正是 \(1,\dots,12\) 的最小公倍数。再大一些：\(\psi(100)\approx94.045\)，\(\psi(10^6)\approx999586.6\)，比值趋于 1。
+部分和 \(\sum_{n\le12}\Lambda(n)=3\log2+2\log3+\log5+\log7+\log11=\log27720\approx10.230\)，而 \(27720=\operatorname{lcm}(1,\dots,12)\)，与命题 3 相符。
 
-**为什么 \(\psi(N)=\log\operatorname{lcm}(1,\dots,N)\)。** 最小公倍数中 \(p\) 的指数是满足 \(p^k\le N\) 的最大 \(k\)，也就是满足 \(p^k\le N\) 的 \(k\) 的个数；每个这样的 \(p^k\) 恰好给 \(\psi(N)\) 贡献一个 \(\log p\)。这个等式把素数和变成一个整数的大小，于是可以用“整数至少是 1”来估计素数。例如对 \(P(x)=x^n(1-x)^n\)，\(I=\int_0^1P(x)\,dx\) 是若干 \(c_k/(k+1)\)（\(c_k\in\mathbb Z\)，\(k\le2n\)）之和，所以 \(\operatorname{lcm}(1,\dots,2n+1)\cdot I\) 是正整数；又 \(x(1-x)\le\tfrac14\)，\(I\le4^{-n}\)。合起来 \(\operatorname{lcm}(1,\dots,2n+1)\ge4^n\)，即 \(\psi(2n+1)\ge n\log4\)：这是 Chebyshev 下界的一种证明。
+命题 3 把素数和变成一个整数的对数，于是可以用“正整数至少是 1”来估计素数。令 \(I_n=\int_0^1x^n(1-x)^n\,dx\)。展开被积函数，\(I_n\) 是若干 \(c_k/(k+1)\)（\(c_k\in\mathbb Z\)，\(n\le k\le2n\)）之和，所以 \(\operatorname{lcm}(1,\dots,2n+1)\,I_n\) 是正整数；又 \(x(1-x)\le\tfrac14\)，故 \(I_n\le4^{-n}\)。两者合起来给出 \(\operatorname{lcm}(1,\dots,2n+1)\ge4^n\)，即 \(\sum_{m\le2n+1}\Lambda(m)\ge n\log4\)。\(n=1\) 时 \(I_1=\tfrac16\)，\(\operatorname{lcm}(1,2,3)\,I_1=1\)；\(n=2\) 时 \(I_2=\tfrac1{30}\)，\(\operatorname{lcm}(1,\dots,5)\,I_2=2\)。这是 Chebyshev 下界的一种证明。
 
 ## 在本问题中的作用
 
-- **平滑 Chebyshev 函数。** 第一部的 \(G(x)=\sum_{n\le x}\Lambda(n)(x/n-1)-x\log x+(1+\gamma)x\) 与 \(G_\chi\)（[[smoothed-chebyshev-functions]]）都以 \(\Lambda\) 为权。在归档里，`Formalism.Sz` 与 `Formalism.Gz` 直接用 Mathlib 的 `Λ` 写出这个和 {{status:code-review}}。
-- **零点进入的方式。** \(-\zeta'/\zeta\) 与 \(-L'/L\) 的系数是 \(\Lambda(n)\) 与 \(\Lambda(n)\chi(n)\)，所以 \(G\) 的 Mellin 变换的极点恰在零点（[[mellin-transform-chebyshev]]），这是[[windowed-landau-criterion|带窗口的 Landau 判据]]的起点。
-- **初等估计。** 由 \(\Lambda*1=\log\) 得到 Mertens 估计 \(\sum_{n\le x}\Lambda(n)/n=\log x+O(1)\)（[[mertens-estimates]]），它给出 \(G\) 的 Lipschitz 界。
-- **要证明的上界。** 第三至第九部最终控制的，是层级函数 \(G_\Lambda\) 在窗口上的上界（[[window-inequality]]），其系数是 \(\Lambda(n)\bigl(1+\sum_{\psi\neq1}w(\psi)\operatorname{Re}\psi(n)\bigr)\) {{status:paper}}。公告把这个对象称作长度为 \(X\) 的 von Mangoldt 和，并说 theta 提升链的长度取 \(\sqrt X\)（[[iterated-lifts-multiplicity-idea]]）{{status:unverified}}。
-- **第二部。** 上面“整数至少是 1、而积分很小”的论证，是第二部 Chebyshev 一章的原型：主线论文 §3.3 用 Hilbert 矩阵的行列式做同样的比较，作为“零点对极点”的最简单模型（[[chebyshev-erdos-divisibility]]）{{status:paper}}。
+素数分布的问题，在解析数论里几乎总是以 \(\Lambda\) 为权来问。命题 2 是关键：\(\sum_{n\le x}\Lambda(n)\) 的 Mellin 变换就是 \(-\zeta'/\zeta\) 除以 \(s\)，它的极点在 \(\zeta\) 的零点处，误差 \(\sum_{n\le x}\Lambda(n)-x\) 的大小因此由零点的实部决定（[[explicit-formula]]）。黎曼猜想等价于这个误差是 \(O(x^{1/2+\varepsilon})\)（[[rh-and-prime-error]]）。对 Dirichlet 特征 \(\chi\)，以 \(\Lambda(n)\chi(n)\) 为系数的级数是 \(-L'/L(s,\chi)\)，起同样的作用。
+
+第三编的证明路线从[[smoothed-chebyshev-functions]] \(G\) 与 \(G_\chi\) 出发，它们是以 \(\Lambda(n)\) 与 \(\Lambda(n)\operatorname{Re}\chi(n)\) 为系数的光滑和；由命题 2，它们的 Mellin 变换的极点恰在零点处（[[mellin-transform-chebyshev]]），这是[[windowed-landau-criterion]]的出发点。路线最后要证明的[[window-inequality]]，控制的是这类和的一个系数非负的组合（[[weighted-g-lambda]]）。命题 3 后面“整数对大小”的论证，是第三编第二部 Chebyshev 一章的原型（[[chebyshev-erdos-divisibility]]）。
 
 ## 常见误区
 
-- **记号冲突。** \(\Lambda\) 在本书里还表示完全 \(\zeta\) 函数 \(\Lambda(s)\)（[[completed-zeta]]）和层级 \(\Lambda\)（\(G_\Lambda\) 中的下标）；靠自变量与上下文区分。
-- **\(\Lambda(p^k)=\log p\)，不是 \(k\log p\)。** 带 \(k\) 的版本是 \(\log\) 本身在素数幂上的值。
-- **\(\sum\Lambda(n)/n\) 发散。** 它的部分和约为 \(\log x\)（[[mertens-estimates]]），对应 \(-\zeta'/\zeta\) 在 \(s=1\) 的极点；对非主特征，\(\sum\Lambda(n)\chi(n)/n\) 才收敛到 \(-\tfrac{L'}{L}(1,\chi)\)，而这一步要用到特征的素数定理。
-- **Mathlib 中是实值函数。** `ArithmeticFunction.vonMangoldt` 取值在 \(\mathbb R\)，素数由 `minFac` 取出；用于复 \(L\) 级数时要先转成复数（`↗Λ`）。
+\(\Lambda\) 在本书中还表示完全 zeta 函数 \(\Lambda(s)\)（[[completed-zeta]]），以及第三编里的层级（\(G_\Lambda\) 的下标）；靠自变量与上下文区分。另外 \(\sum_n\Lambda(n)/n\) 发散，部分和约为 \(\log x\)（[[mertens-estimates]]），对应 \(-\zeta'/\zeta\) 在 \(s=1\) 处的极点。
 
 ## 出处
 
-- Davenport 2000（*Multiplicative Number Theory*）；Apostol 1976（*Introduction to Analytic Number Theory*）：定义、\(\Lambda*1=\log\) 与对数导数。
-- Mathlib（本站固定版本）：`Mathlib/NumberTheory/ArithmeticFunction/VonMangoldt.lean`（`ArithmeticFunction.vonMangoldt`、`vonMangoldt_sum`、`vonMangoldt_mul_zeta`）；`Mathlib/NumberTheory/Chebyshev.lean`（`Chebyshev.psi_eq_log_lcmUpto`）。
-- 主线论文（paper-adriazola-route）§2.1（\(G\) 的定义 (2.1) 与所用的经典事实）。
-- 公告（alpoge-remark）第 1 页（von Mangoldt 和与链长 \(\sqrt X\)）。
-- 归档：`src/Formalism/StatementOC.lean`（`Formalism.Sz`、`Formalism.Gz`）。
+- Davenport 2000；Apostol 1976：定义、\(\Lambda*1=\log\) 与对数导数。
+- paper-adriazola-route §2.1，式 (2.1)、(2.2)（\(G\) 与 \(G_\chi\) 的定义）；§3.3（由整数行列式得到素数的下界）。
