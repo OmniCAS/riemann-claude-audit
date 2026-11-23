@@ -8,7 +8,7 @@
 L(s,\chi_N)=L(s,\chi)\prod_{p\mid N}\bigl(1-\chi(p)p^{-s}\bigr)
 \]
 （`LFunction_changeLevel`；整除 \(M\) 的素数处因子等于 1）。
-3. **完全 \(L\) 函数。** \(\Gamma\) 因子 `gammaFactor χ s` 对偶（even）特征是 \(\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)\)，对奇特征是 \(\Gamma_{\mathbb R}(s+1)\)。完全 \(L\) 函数 \(\Lambda(s,\chi)\)（`completedLFunction`）满足：若 \(s\neq0\) 或 \(N\neq1\)，则 \(L(s,\chi)=\Lambda(s,\chi)/\gamma_\chi(s)\)（`LFunction_eq_completed_div_gammaFactor`）。
+3. **完全 \(L\) 函数。** \(\Gamma\) 因子 `gammaFactor χ s` 对于偶特征是 \(\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)\)，对奇特征是 \(\Gamma_{\mathbb R}(s+1)\)。完全 \(L\) 函数 \(\Lambda(s,\chi)\)（`completedLFunction`）满足：若 \(s\neq0\) 或 \(N\neq1\)，则 \(L(s,\chi)=\Lambda(s,\chi)/\gamma_\chi(s)\)（`LFunction_eq_completed_div_gammaFactor`）。
 4. **函数方程。** 若 \(\chi\) 本原，则对一切 \(s\)
 \[
 \Lambda(1-s,\chi)=N^{s-1/2}\,\varepsilon(\chi)\,\Lambda(s,\chi^{-1}),\qquad \varepsilon(\chi)=\frac{\tau(\chi)}{i^{\mathfrak a}\sqrt N},
