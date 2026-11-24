@@ -171,7 +171,9 @@ def main():
             mark = ' (new)' if r['new'] else ''
             out.append('%s~\\ref{%s}%s & %s & %s & %s; %s\\\\' % (
                 SHORT[r['env']], r['label'], mark, r['state'], anchor, status_label(meta), texts))
-    out += ['\\bottomrule', '\\end{longtable}}', '']
+    out += ['\\bottomrule', '\\end{longtable}}', '',
+            '% the formal artefacts omitted from the text, a section of this appendix',
+            '\\input{parts/99-appendices/A-artefacts}', '']
     (ROOT / 'parts/99-appendices/A-results.tex').write_text('\n'.join(out), encoding='utf-8')
 
     # totals
