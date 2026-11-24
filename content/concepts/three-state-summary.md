@@ -76,6 +76,6 @@
 - 本站审查报告（2026-11-22，未公开）：§0 结论、§3 陈述、§4 风险构造扫描、§8 本站的 comparator 核验、§9 三态汇总；本仓库 `lean/Challenge/Endgame.lean`、`lean/Solution/Endgame.lean`、`lean/comparator/endgame.json`、`lean/comparator/endgame-axioms.txt`。
 - MIT 的核验记录（verify-mit-sutherland）：2026-11-22 04:35 UTC 与 16:20 UTC 的状态；社区仓库的核验笔记（repo-community-notes）。
 - 主线论文（paper-adriazola-route）§1.1（Results 1–5）、§1.3（七个内部包）、§10（各结果的状态）、§11 Table 1（重构边界）。
-\(- \zeta\) 情形导读（paper-rubinstein-zeta）Part II §1（窗口判据的证明）、§III.1–III.2（辅助素数的估计）。
+- \(\zeta\) 情形导读（paper-rubinstein-zeta）Part II §1（窗口判据的证明）、§III.1–III.2（辅助素数的估计）。
 - 代码地图导读（paper-jaswal-zenodo）§7 Table 3（公告二十步与代码的对照）。
 - 本站导读：状态标签与读法；核验现状：措辞、争议与三种状态；时间线与核验现状。

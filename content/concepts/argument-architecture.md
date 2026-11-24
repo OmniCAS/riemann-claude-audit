@@ -97,7 +97,7 @@ G_\Lambda=G+\tfrac1{13}\bigl(\operatorname{Re}G_\psi+G_{\psi^2}+\operatorname{Re
 ## 出处
 
 - 主线论文（paper-adriazola-route）§1.2（论证概述）、§1.1（Results 1–5）、§2.3 Theorem 2.4 与 §2.4 Corollary 2.5（判据）、§4.1 Proposition 4.1（七个不等式与误差形状）、§5.1 Proposition 5.1、§6（R1–R6）、§7 Theorem 7.2、§8、§9、§11。
-\(- \zeta\) 情形导读（paper-rubinstein-zeta）Part I（\(\zeta\) 情形的整条想法：可除性与大小、链长与指数 \(\tfrac12\)）。
+- \(\zeta\) 情形导读（paper-rubinstein-zeta）Part I（\(\zeta\) 情形的整条想法：可除性与大小、链长与指数 \(\tfrac12\)）。
 - 代码地图导读（paper-jaswal-zenodo）§3–§5（逐步的文件与声明名）。
 - 归档：`src/Main.lean`、`src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean`、`src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean`（顶层依赖链，本站读过）。
 - 本站导读：唯一的深部陈述；末端推导。

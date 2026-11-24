@@ -5,7 +5,7 @@ This chapter reduces the final statements to one statement: no Dirichlet L-funct
 Write
 
 - (ZF): for every primitive character \(\psi\) and \(\operatorname{Re}s>\tfrac12\), \(L(s,\psi)\neq0\) (\(s\neq1\) when \(\psi=1\));
-\(- (\mathrm{ZF}\ast)\): for every Dirichlet character \(\chi\), primitive or not, and \(\operatorname{Re}s>\tfrac12\), \(L(s,\chi)\neq0\) unless \(\chi=1\) and \(s=1\).
+- \((\mathrm{ZF}\ast)\): for every Dirichlet character \(\chi\), primitive or not, and \(\operatorname{Re}s>\tfrac12\), \(L(s,\chi)\neq0\) unless \(\chi=1\) and \(s=1\).
 
 \((\mathrm{ZF}\ast)\) is literally the third final theorem (S2) {{status:code-review}}. We prove (ZF) \(\Rightarrow (\mathrm{ZF}\ast)\), and \((\mathrm{ZF}\ast) \Rightarrow\) (S1), (S3), (S4).
 

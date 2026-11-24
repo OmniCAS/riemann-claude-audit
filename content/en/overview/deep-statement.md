@@ -47,6 +47,6 @@ This statement is the substance of the whole argument. That it holds in the sens
 
 - The archive: `src/Main.lean` and the modules it imports from `src/Supplements/Kernels/`; the top of the dependency chain is read off the source (section 5 of our audit report, not published).
 - Main-line paper: §6 (interface statements R1–R6), §4.6 (automorphy for `VWin`), §9 (the existence statement R5 and its inputs), §1 (the Galois-representation statement of the archive asks for local–global compatibility only in two restricted cases); J. Adriazola, <https://github.com/jimjamzola/RH-Alpoge-Reconstruction>, commit `932c30f8c4d7eb5f36fd2f87438cd984bf7e553c`.
-\(- A\) map of local parameters need not be the local Langlands correspondence: M. Jaswal, *The Riemann hypothesis for Dirichlet L-functions [after Levent Alpöge]*, <https://doi.org/10.5281/zenodo.24410057> (`RecTExists`, `IsRecT`).
+- A map of local parameters need not be the local Langlands correspondence: M. Jaswal, *The Riemann hypothesis for Dirichlet L-functions [after Levent Alpöge]*, <https://doi.org/10.5281/zenodo.24410057> (`RecTExists`, `IsRecT`).
 - The bound on small class numbers only in the unused branch: Lean Zulip main thread, 2026-11-21 19:51 UTC (<https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642541775>).
 - The community repository: <https://github.com/leanprover-community/riemann-hypothesis>, the imports of `Main.lean` at commit `7cce738ba719a32964ca3822d0994f4c6952c7ae`.

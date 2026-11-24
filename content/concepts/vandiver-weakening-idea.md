@@ -53,13 +53,13 @@ v_{691}\Bigl(\prod_{p\le13}p\cdot B_{12}\Bigr)=v_{691}\Bigl(30030\cdot\frac{-691
 - **这里的 \(\text{Ш}\) 不是椭圆曲线的 Tate–Shafarevich 群。** 它是分圆 Tate 扭 \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\) 的局部平凡类。
 - **"弱化"不等于"容易"。** 它不要求消失，但要求对次数约 \(4x^{2+8\varepsilon}\) 的域、到 \(x^{401}\) 的全部扭一致成立。
 - **界是 \(\exp(\tfrac12x^\varepsilon)\)，不是 \(\tfrac12x^\varepsilon\)。** 被界定的和本身已经带着 \(\log\ell\)；形式陈述的右边是 \(\sqrt{\exp(x^\varepsilon)}\)（[[sha-bound-size-correction]]）{{status:code-review}}。
-\(- **(V)\) 不推出 \(K\) 群为零。** (V) 只给总长度的上界，不断言任何一个群为零。脚注说的 \(K\) 群消失与循环性不是 (V) 的字面推论，本站也没有在任何文本中找到这样的推导 {{status:unverified}}。
+- **(V) 不推出 \(K\) 群为零。** (V) 只给总长度的上界，不断言任何一个群为零。脚注说的 \(K\) 群消失与循环性不是 (V) 的字面推论，本站也没有在任何文本中找到这样的推导 {{status:unverified}}。
 
 ## 出处
 
 - 公告（alpoge-remark）第 4 页时间线第 17 条与脚注 6（\(K\) 群、Lichtenbaum）。
 - 主线论文（paper-adriazola-route）§1（弱化的 Vandiver 陈述作为没有先例的想法；Kurihara、Lichtenbaum 的联系）、§1.2（R4：扭位处的局部项由分圆域 \(\text{Ш}\) 群的长度界定）、§4.2（`LinkN` 与 `DIVinN`）、§4.6（R4 的两个界 `LinkN`、`VWin` 及其机制）、§6（接口陈述 R4）、§9.4（`supplyChi` 以 `VWinAt` 为唯一假设）、§11（内部包）。
-\(- \zeta\) 情形导读（paper-rubinstein-zeta）§I.9（第 17 步对应 §I.7 “Denominators”）、§III.9（陈述、用法、证明结构、\(\mathbb Q\) 与 \(\mathbb Q(i)\) 的最简单情形，命题 G3）。
+- \(\zeta\) 情形导读（paper-rubinstein-zeta）§I.9（第 17 步对应 §I.7 “Denominators”）、§III.9（陈述、用法、证明结构、\(\mathbb Q\) 与 \(\mathbb Q(i)\) 的最简单情形，命题 G3）。
 - 代码地图导读（paper-jaswal-zenodo）§5.1（陈述）、Table 1（`LinkN`、`CorGK`、Lemma K 无文献）、Table 3（公告第 17 步对应 `VWin` 与 `vwin_of_row`）。
 - Washington 1997（*Introduction to Cyclotomic Fields*）：Kummer 判别法、Vandiver 猜想、Herbrand–Ribet 定理；M. Kurihara, Compositio Math. 81 (1992)（Vandiver 猜想与 \(\mathbb Z\) 的 \(K\) 群）；S. Lichtenbaum, LNM 342 (1973)（\(\zeta\) 值与 \(K\) 群）；B. Mazur, A. Wiles, Invent. Math. 76 (1984)（主猜想）；C. Soulé 1979（\(K\) 群的有限性）。
 - 本仓库 `paper/parts/06-galois/24-sha.tex`（PDF 总稿中的窗口界与负部定理）。

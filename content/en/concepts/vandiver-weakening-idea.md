@@ -53,7 +53,7 @@ So these groups may vanish or not; Vandiver's conjecture predicts only that the 
 - **This \(\text{Ш}\) is not the Tate–Shafarevich group of an elliptic curve.** It consists of the locally trivial classes of cyclotomic Tate twists \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\).
 - **"Weakening" does not mean "easy".** It does not ask for vanishing, but it must hold uniformly for fields of degree about \(4x^{2+8\varepsilon}\) and for all twists up to \(x^{401}\).
 - **The bound is \(\exp(\tfrac12x^\varepsilon)\), not \(\tfrac12x^\varepsilon\).** The bounded sum already carries the factor \(\log\ell\); the right side of the formal statement is \(\sqrt{\exp(x^\varepsilon)}\) ([[sha-bound-size-correction]]) {{status:code-review}}.
-\(- **(V)\) does not imply that K-groups vanish.** (V) bounds a total length and does not assert that any group is zero. The vanishing and cyclicity of K-groups mentioned in the footnote are not literal consequences of (V), and we have found no text with such a deduction {{status:unverified}}.
+- **(V) does not imply that K-groups vanish.** (V) bounds a total length and does not assert that any group is zero. The vanishing and cyclicity of K-groups mentioned in the footnote are not literal consequences of (V), and we have found no text with such a deduction {{status:unverified}}.
 
 ## Sources
 

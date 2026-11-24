@@ -19,7 +19,7 @@ A regular-expression search over all 175,187 files of the library, comments incl
 
 - There is no `sorry`, no `axiom`, no `native_decide`, nor any keyword by which a development can leave a proof unfinished, postulate a new axiom, replace a proof by unverified computation or switch off the kernel's type checking {{status:code-review}}.
 - Every metaprogramming hit was read in [build configuration and metaprogramming](#/build-config): these change elaboration or copy declarations, but the final proof terms all go to the kernel {{status:code-review}}.
-\(- A\) regular-expression scan can only rule out the presence of these constructs; it does not replace a build and a kernel check {{status:code-review}}.
+- A regular-expression scan can only rule out the presence of these constructs; it does not replace a build and a kernel check {{status:code-review}}.
 
 ## Consistent with the axiom output
 

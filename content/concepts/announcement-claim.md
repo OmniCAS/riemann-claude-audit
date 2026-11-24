@@ -59,6 +59,6 @@
 
 - 公告（alpoge-remark）第 1–4 页，脚注 1–7。
 - 代码地图导读（paper-jaswal-zenodo）§7 Table 3（二十条与链的逐条对照，“In part”“By role”“Not found”的含义）。
-\(- \zeta\) 情形导读（paper-rubinstein-zeta）§I.9（与公告的对照）。
+- \(\zeta\) 情形导读（paper-rubinstein-zeta）§I.9（与公告的对照）。
 - 主线论文（paper-adriazola-route）§1（公告的内容与想法的归属）。
 - 归档：`src/Formalism/StatementOC.lean`（`Formalism.Gz`）、`src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean`（`RankVal`）、`src/Formalism/HarderNarasimhan/Statement.lean`（`SlopeIneq`），本站读过。

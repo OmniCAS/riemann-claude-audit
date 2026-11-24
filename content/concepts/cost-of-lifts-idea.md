@@ -7,7 +7,7 @@
 **两份重构的算术.** 这一条在代码中没有直接的对应，两份重构各自给出一种算术来解释它：
 
 - *主线论文 §4.1.* 簿记给出的单个样本误差是 \(x\ell/m+mx^{c\varepsilon}\)（另有一项可以忽略）。若每次提升的代价是 \(x^\delta\) 而不是 \(x^{c\varepsilon}\)，误差变成 \(x/m+mx^\delta\)，在 \(m=x^{(1-\delta)/2}\) 处平衡，大小是 \(x^{(1+\delta)/2}\)；\(\delta=\tfrac13\) 时就是 \(\tfrac23\)。手稿明说这是它自己的算术，没有在归档中找到对应的陈述 {{status:unverified}}。
-\(- *\zeta\) 情形导读 §I.8.* 若归一化之后第二项误差是 \(m^2\) 而不是 \(m\)，误差 \(x/m+m^2\) 在 \(m\approx x^{1/3}\) 处平衡，得到 \(\tfrac23\)；导读说，同样的解析论证就只能给出 \(\zeta\) 在 \(\operatorname{Re}s>\tfrac23\) 上无零点，前提是对应的不等式能在其余误差低于 \(x^{2/3+\varepsilon}\) 时证明 {{status:unverified}}。
+- *\(\zeta\) 情形导读 §I.8.* 若归一化之后第二项误差是 \(m^2\) 而不是 \(m\)，误差 \(x/m+m^2\) 在 \(m\approx x^{1/3}\) 处平衡，得到 \(\tfrac23\)；导读说，同样的解析论证就只能给出 \(\zeta\) 在 \(\operatorname{Re}s>\tfrac23\) 上无零点，前提是对应的不等式能在其余误差低于 \(x^{2/3+\varepsilon}\) 时证明 {{status:unverified}}。
 
 代码地图导读把这一条标为“按角色”：起这一条作用的是点和界 `StepThmBG`，其中有一个 \(b\,C_B\,m^5f\) 的因子；\(\tfrac23\) 与向函数域的转移都没有找到 {{status:unverified}}。
 
@@ -59,6 +59,6 @@ E(m)=\frac xm+m^{a}x^{\delta}\qquad(a>0,\ \delta\ge0).
 
 - 公告（alpoge-remark）第 4 页，时间线第 14 条与第 17 条。
 - 主线论文（paper-adriazola-route）§4.1（Proposition 4.1 之后的误差形状与 \(\tfrac23\) 的算术；Proposition 4.2）。
-\(- \zeta\) 情形导读（paper-rubinstein-zeta）§I.8（误差 \(x/m+m^2\) 的模型）、§I.9（第 14 条）。
+- \(\zeta\) 情形导读（paper-rubinstein-zeta）§I.8（误差 \(x/m+m^2\) 的模型）、§I.9（第 14 条）。
 - 代码地图导读（paper-jaswal-zenodo）§7 Table 3 第 14 条（`StepThmBG`）。
 - Davenport 2000、Montgomery–Vaughan 2007：零点自由区与素数定理的误差项；\(\operatorname{Re}s>\sigma_0\) 上无零点与 \(\psi(x)-x=O(x^{\sigma_0+\varepsilon})\) 的等价。

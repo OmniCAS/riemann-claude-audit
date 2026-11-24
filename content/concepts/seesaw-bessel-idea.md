@@ -72,7 +72,7 @@ r_2(5)=\sum_{a+b=5}r_1(a)\,r_1(b)=r_1(1)r_1(4)+r_1(4)r_1(1)=2\cdot2+2\cdot2=8 ,
 - 公告（alpoge-remark）第 3–4 页时间线第 12 条（seesaw、Bessel 周期、Rallis）与第 15 条（跨 Hecke 特征粘合整结构）。
 - 主线论文（paper-adriazola-route）§1（Kudla 的 seesaw 与 Rallis 的塔作为先例）、§1.2（记录由定号酉群上 theta 积分的 seesaw 恒等式构造）、§4.2（`BesselId` 把周期等同于 Bessel 周期）、§4.6（次序 `LinkS`、`PuNZ`、`MIstar2`、`BesselId`、`LinkDIV`、`FrameF`）、§4.7（seesaw 值、六个恒等式、常数 \(c_V\)、有限位 seesaw 包）、§11（内部包清单）。
 - 代码地图导读（paper-jaswal-zenodo）§4.3（一步提升与 seesaw；`unfoldings_of_chain`、`iter_colPer`、`lastSeeSaw_thetaIdentity`、`MIUnit2`）、Table 1（沿整条链的 seesaw 恒等式无文献）、Table 3（公告第 12 步的对应）。
-\(- \zeta\) 情形导读（paper-rubinstein-zeta）§I.9（公告各步与导读的对照，第 12 步对应 §I.7 “Denominators”）。
+- \(\zeta\) 情形导读（paper-rubinstein-zeta）§I.9（公告各步与导读的对照，第 12 步对应 §I.7 “Denominators”）。
 - S. S. Kudla, Seesaw dual reductive pairs, 1984；S. Rallis, On the Howe duality conjecture, 1984，与 Rallis 1987（内积公式）；W. T. Gan, B. H. Gross, D. Prasad, Astérisque 346, 2012（Bessel 周期）。
 - 归档：`src/Formalism/SharpRestriction/GlobalTheoremInputs.lean`（`Formalism.MainNotions.BesselId`、`LinkDIV_at`）；`src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/UnfoldingsOfChain.lean`（`GlobalTheory.Unf.unfoldings_of_chain`）；`src/Development/AbelianVarietyTheory/Proofs/TwistedOperators/QEqColPer.lean`（`GlobalTheory.RowChain.iter_colPer`）；`src/Formalism/LocalToGlobal/IndefiniteReal/IsometricPeriodsOfUnitHypotheses.lean`（`MIstar2`）。
 - 各文本对这一项的出入：本仓库 `paper/` 附录 \(C\)（各文本对照）。

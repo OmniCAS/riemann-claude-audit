@@ -5,7 +5,7 @@
 记
 
 - (ZF)：对每个本原特征 \(\psi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\psi)\neq0\)（\(\psi=1\) 时 \(s\neq1\)）；
-\(- (\mathrm{ZF}\ast)\)：对每个 Dirichlet 特征 \(\chi\)（本原与否）与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\chi)\neq0\)，除非 \(\chi=1\) 且 \(s=1\)。
+- \((\mathrm{ZF}\ast)\)：对每个 Dirichlet 特征 \(\chi\)（本原与否）与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\chi)\neq0\)，除非 \(\chi=1\) 且 \(s=1\)。
 
 \((\mathrm{ZF}\ast)\) 字面上就是第三个最终定理 (S2) {{status:code-review}}。下面证明 (ZF) \(\Rightarrow (\mathrm{ZF}\ast)\)，以及 \((\mathrm{ZF}\ast) \Rightarrow\) (S1)、(S3)、(S4)。
 

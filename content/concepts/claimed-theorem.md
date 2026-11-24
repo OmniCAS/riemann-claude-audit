@@ -3,7 +3,7 @@
 **声称的定理.** 记 \(\zeta\) 为 [[riemann-zeta-function|黎曼 \(\zeta\) 函数]]，\(L(s,\chi)\) 为 [[dirichlet-l-function|Dirichlet L 函数]]的解析延拓（对一切特征定义，本原与否均可，在 \(\operatorname{Re}s>1\) 上等于级数 \(\sum\chi(n)n^{-s}\)）。开发声称证明了下面三条：
 
 - **(RH)** 对每个复数 \(s\)：若 \(\zeta(s)=0\)，\(s\notin\{-2,-4,-6,\dots\}\)，且 \(s\neq1\)，则 \(\operatorname{Re}s=\tfrac12\)。
-\(- **(\mathrm{GRH}>)\)** 对每个 \(N\ge1\)、每个模 \(N\) 的 Dirichlet 特征 \(\chi\) 与每个满足 \(\operatorname{Re}s>\tfrac12\) 的 \(s\)：若 \(\chi\neq1\) 或 \(s\neq1\)，则 \(L(s,\chi)\neq0\)。
+- **\((\mathrm{GRH}>)\)** 对每个 \(N\ge1\)、每个模 \(N\) 的 Dirichlet 特征 \(\chi\) 与每个满足 \(\operatorname{Re}s>\tfrac12\) 的 \(s\)：若 \(\chi\neq1\) 或 \(s\neq1\)，则 \(L(s,\chi)\neq0\)。
 - **(GRH)** 对每个 \(N\ge1\) 与每个模 \(N\) 的 Dirichlet 特征 \(\chi\)：若 \(L(s,\chi)=0\) 且 \(0<\operatorname{Re}s<1\)，则 \(\operatorname{Re}s=\tfrac12\)。限于本原特征的同一陈述单列为一条。
 
 (RH) 就是[[riemann-hypothesis|黎曼猜想]]；(GRH>) 与 (GRH) 是 [[grh-dirichlet|Dirichlet L 函数的广义黎曼猜想]]的两种写法。条件 \(s\neq1\) 只排除 \(\zeta\) 的极点；在 Mathlib 中 \(\zeta\) 在 \(s=1\) 取一个非零的约定值，所以这一条件不排除任何零点。
@@ -22,8 +22,8 @@
 
 **三条之间的逻辑关系.** (GRH>) 推出其余各条，推导只用经典事实：
 
-\(- *(\mathrm{GRH}>) \Rightarrow\) (RH).* 取 \(N=1\)，得 \(\zeta\) 在 \(\operatorname{Re}s>\tfrac12\)、\(s\neq1\) 上无零点。设 \(\zeta(s)=0\)、\(\operatorname{Re}s<\tfrac12\)，\(s\) 不是平凡零点；因 \(\zeta(0)=-\tfrac12\)，\(s\neq0\)。令 \(t=1-s\)，则 \(\operatorname{Re}t>\tfrac12\)，函数方程给出 \(0=\zeta(1-t)=2(2\pi)^{-t}\Gamma(t)\cos(\pi t/2)\zeta(t)\)。右边前两个因子不为零，\(\zeta(t)\neq0\)；余弦因子只在 \(t\) 为奇整数时为零，那时 \(s=1-t\) 是 \(0\)、平凡零点或实部 \(\ge2\) 的点，都已排除。矛盾。
-\(- *(\mathrm{GRH}>) \Rightarrow\) (GRH)，本原特征.* 若 \(\chi\) 本原、\(L(s,\chi)=0\)、\(0<\operatorname{Re}s<\tfrac12\)，则 \(\Gamma\) 因子在 \(\operatorname{Re}s>0\) 上全纯，完全 \(L\) 函数在 \(s\) 处为零；对 \(\bar\chi\)（也本原）用函数方程，又因 \(\Gamma\) 没有零点，得 \(L(1-s,\bar\chi)=0\)，而 \(\operatorname{Re}(1-s)>\tfrac12\)，与 (GRH>) 对 \(\bar\chi\) 矛盾。
+- *\((\mathrm{GRH}>) \Rightarrow\) (RH).* 取 \(N=1\)，得 \(\zeta\) 在 \(\operatorname{Re}s>\tfrac12\)、\(s\neq1\) 上无零点。设 \(\zeta(s)=0\)、\(\operatorname{Re}s<\tfrac12\)，\(s\) 不是平凡零点；因 \(\zeta(0)=-\tfrac12\)，\(s\neq0\)。令 \(t=1-s\)，则 \(\operatorname{Re}t>\tfrac12\)，函数方程给出 \(0=\zeta(1-t)=2(2\pi)^{-t}\Gamma(t)\cos(\pi t/2)\zeta(t)\)。右边前两个因子不为零，\(\zeta(t)\neq0\)；余弦因子只在 \(t\) 为奇整数时为零，那时 \(s=1-t\) 是 \(0\)、平凡零点或实部 \(\ge2\) 的点，都已排除。矛盾。
+- *\((\mathrm{GRH}>) \Rightarrow\) (GRH)，本原特征.* 若 \(\chi\) 本原、\(L(s,\chi)=0\)、\(0<\operatorname{Re}s<\tfrac12\)，则 \(\Gamma\) 因子在 \(\operatorname{Re}s>0\) 上全纯，完全 \(L\) 函数在 \(s\) 处为零；对 \(\bar\chi\)（也本原）用函数方程，又因 \(\Gamma\) 没有零点，得 \(L(1-s,\bar\chi)=0\)，而 \(\operatorname{Re}(1-s)>\tfrac12\)，与 (GRH>) 对 \(\bar\chi\) 矛盾。
 - *一切特征.* 由下面“直观理解”中的 Euler 因子关系，非本原特征在带内的零点就是诱导它的本原特征的零点。
 
 这一段[[endgame-reduction|末端推导]]本站用 comparator 认证过 {{status:certified}}。所以声称的定理的全部内容就是 (GRH>)，即[[deep-statement-every-character|唯一的深部陈述]]；在归档中它由 `UpperTheory.FinalTheorems.everyCharacter` 给出 {{status:code-review}}。

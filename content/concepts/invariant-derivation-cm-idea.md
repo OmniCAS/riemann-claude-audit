@@ -55,7 +55,7 @@ A_5=-12,\quad A_9=3024=2^4\cdot3^3\cdot7,\quad A_{13}=-4390848=-2^6\cdot3^4\cdot
 ## 出处
 
 - 公告（alpoge-remark）第 3 页，时间线第 2 条（PDF 中 \(D^p\) 的上标由字体位置确认）。
-\(- \zeta\) 情形导读（paper-rubinstein-zeta）§I.3（双纽线数、形式群模型与 (I.11)、三个缺陷）、§I.4.1（\(\mathbb Z[i]\) 的 theta 函数与指数的警告）、§I.9（第 2 条）、Part II §2（反级数赋值的归纳证明）、§III.5。
+- \(\zeta\) 情形导读（paper-rubinstein-zeta）§I.3（双纽线数、形式群模型与 (I.11)、三个缺陷）、§I.4.1（\(\mathbb Z[i]\) 的 theta 函数与指数的警告）、§I.9（第 2 条）、Part II §2（反级数赋值的归纳证明）、§III.5。
 - 主线论文（paper-adriazola-route）§4.4（CM 点处 \(E_4\) 的 Taylor 系数）、§4.5（赋值估计与信用）。
 - 代码地图导读（paper-jaswal-zenodo）§7 Table 3 第 2 条、Table 1（`IntInert`、`kernel_bounds_generic`）。
 - 经典结果按标准文献（本页不给章节）：超奇异性、Hasse 不变量与 Frobenius 核（Mumford 1970，*Abelian Varieties*；Silverman 1986，*The Arithmetic of Elliptic Curves*）；CM 曲线在惰性与分裂素数处的约化类型（Deuring 1941）；形式群的高与对数（Lubin–Tate 1965、Honda 1970）。

@@ -37,7 +37,7 @@ By the rule “take the weakest step”:
 
 - the derivation itself: text reconstruction {{status:paper}};
 - (C1)–(C6), (C8): classical, but the forms quoted by the manuscript still have to be compared with the sources;
-\(- (C7)\): not traced ([[dev-pnt-relative-error]]) {{status:unverified}};
+- (C7): not traced ([[dev-pnt-relative-error]]) {{status:unverified}};
 - so Result 5 as a mathematical conclusion is not traced until (C7) is checked.
 
 The table's entry “derivation text reconstruction, conclusion depends on (C7)” says these two things separately.

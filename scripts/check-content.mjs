@@ -116,19 +116,35 @@ for (const c of concepts) if (!state.get(c.id)) visit(c.id, []);
 const FIRST_HEADINGS = ["定义", "陈述", "内容"];
 const REQUIRED_HEADINGS = ["在本问题中的作用", "出处"];
 const ORDER = ["证明", "直观理解", "例子", "证据与范围", "在本问题中的作用", "常见误区", "出处"];
-// Pages of the guide and of Volume I are written as a textbook (content/AUTHORING.md, “写法”):
-// no status marks, meta-commentary, file paths, code or bold pseudo-headings in the text before
-// the sources. Warnings by default; errors with --textbook-strict (the rewrite checks its pages so).
+// Every page is written as a textbook (content/AUTHORING.md, “写法”): no meta-commentary, file
+// paths, code or bold pseudo-headings in the text before the sources. The guide, the preliminaries
+// and the chapters on the problem itself carry no status marks in the text; the proof route may
+// mark a claim where one page mixes statuses, sparingly; 核验与代码 is about the Lean code, so it may
+// also name files and declarations, and speak of the development. Warnings by default; errors with
+// --textbook-strict (writers check their pages so).
 const strictTextbook = args.includes("--textbook-strict");
-const TEXTBOOK_PARTS = new Set(["part-guide", "part-problem"]);
+const ROUTE_PARTS = ["part-statement", "part-origins", "part-chain", "part-inert", "part-archimedean", "part-galois", "part-seesaw", "part-host", "part-assembly", "part-literature"];
+const RULE_SETS = new Map([
+  ...["part-guide", "part-prelim", "part-problem"].map((id) => [id, "textbook"]),
+  ...ROUTE_PARTS.map((id) => [id, "route"]),
+  ["part-event", "event"],
+]);
+const MAX_ROUTE_MARKS = 3;
 const TEXTBOOK_RULES = [
-  [/\{\{status:/, "status marks belong in the page header, not in the text"],
-  [/本站|这份开发|这一开发|主线论文|配套导读|this site|this development|the development|main-line paper|companion guide/i, "no meta-commentary (本站/这份开发/主线论文…) in the text"],
-  [/(?:^|[\s(（`])(?:src|lean|content|paper|scripts)\/[\w./-]+|[\w-]+\.(?:lean|tex|yaml|json)\b/, "no file paths in the text"],
-  [/`[^`\n]+`/, "no code or Lean names in the text (Lean belongs in the final Lean section)"],
-  [/^\*\*[^*\n]{2,60}?[。．.:：]\*\*/m, "no bold sentences as headings; use a heading or plain prose"],
-  [/\[\[[^\]|]+\|([^\]]+)\]\]\s*[（(]\s*\1\s*[）)]/, "the same text twice (a link followed by its own label)"],
+  [/\{\{status:/, "status marks belong in the page header, not in the text", ["textbook"]],
+  [/本站|主线论文|配套导读|this site|main-line paper|companion guide/i, "no meta-commentary (本站/主线论文/配套导读…) in the text", ["textbook", "route", "event"]],
+  [/这份开发|这一开发|this development|the development/i, "no meta-commentary (这份开发/the development): state the mathematics, or say “这条路线 / the route”", ["textbook", "route"]],
+  [/(?:^|[\s(（`])(?:src|lean|content|paper|scripts)\/[\w./-]+|[\w-]+\.(?:lean|tex|yaml|json)\b/, "no file paths in the text", ["textbook", "route"]],
+  [/`[^`\n]+`/, "no code or Lean names in the text (Lean belongs in the final Lean section)", ["textbook", "route"]],
+  [/^\*\*[^*\n]{2,60}?[。．.:：]\*\*/m, "no bold sentences as headings; use a heading or plain prose", ["textbook", "route", "event"]],
+  [/\[\[[^\]|]+\|([^\]]+)\]\]\s*[（(]\s*\1\s*[）)]/, "the same text twice (a link followed by its own label)", ["textbook", "route", "event"]],
 ];
+const textbookProblems = (ruleSet, text) => {
+  const problems = TEXTBOOK_RULES.filter(([pattern, , sets]) => sets.includes(ruleSet) && pattern.test(text)).map(([, rule]) => rule);
+  const marks = (text.match(/\{\{status:/g) ?? []).length;
+  if (ruleSet !== "textbook" && marks > MAX_ROUTE_MARKS) problems.push(`${marks} status marks in the text; the header carries the status, mark at most ${MAX_ROUTE_MARKS} claims`);
+  return problems;
+};
 const mathPattern = /\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)/g;
 const wikiPattern = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
 
@@ -166,11 +182,12 @@ for (const c of concepts) {
   // Status marks: every mark names a status; a page that states something about the development marks its claims.
   const marks = statusMarks(body);
   for (const mark of marks) if (!registry.statuses[mark]) err(`${c.id}: {{status:${mark}}} is not a status`);
-  if (TEXTBOOK_PARTS.has(partOfConcept.get(c.id))) {
+  const ruleSet = RULE_SETS.get(partOfConcept.get(c.id));
+  if (ruleSet) {
     const english = path.join(contentDir, "en", "concepts", `${c.id}.md`);
     for (const [language, source] of [["zh", body], ["en", fs.existsSync(english) ? fs.readFileSync(english, "utf8") : ""]]) {
       const text = source.split(/^## (?:出处|Sources)\s*$/m)[0].replace(mathPattern, " ");
-      for (const [pattern, rule] of TEXTBOOK_RULES) if (pattern.test(text)) (strictTextbook ? err : warn)(`${c.id} (${language}): ${rule}`);
+      for (const rule of textbookProblems(ruleSet, text)) (strictTextbook ? err : warn)(`${c.id} (${language}): ${rule}`);
     }
   }
   for (const problem of sourceRuleProblems(c.id, body)) err(problem);
@@ -289,6 +306,24 @@ for (const part of book.parts ?? []) for (const language of ["zh", "en"]) {
 }
 for (const chapter of bookChapters) for (const language of ["zh", "en"]) {
   for (const problem of sourceRuleProblems(`book.yaml: chapter ${chapter.id} intro (${language})`, chapter.intro?.[language] ?? "")) err(problem);
+}
+// Titles and introductions of the parts and chapters follow the same rules as the pages (no status
+// marks in an introduction); titles are noun phrases, not “需要的背景：…”.
+const strictIntros = strictTextbook && !only;
+const introProblems = (ruleSet, text) => [
+  ...textbookProblems(ruleSet === "event" ? "event" : "textbook", text),
+  ...(ruleSet === "event" && /\{\{status:/.test(text) ? ["status marks belong in the page header, not in an introduction"] : []),
+];
+for (const part of book.parts ?? []) {
+  const ruleSet = RULE_SETS.get(part.id);
+  if (!ruleSet) continue;
+  for (const [where, entry] of [[`part ${part.id}`, part], ...(part.chapters ?? []).map((chapter) => [`chapter ${chapter.id}`, chapter])]) {
+    for (const language of ["zh", "en"]) {
+      const title = entry.title?.[language] ?? "";
+      if (/^(?:需要的背景|Background)\s*[:：]/.test(title)) (strictIntros ? err : warn)(`book.yaml: ${where} title (${language}): a noun phrase, not “需要的背景：… / Background: …”`);
+      for (const rule of introProblems(ruleSet, String(entry.intro?.[language] ?? "").replace(mathPattern, " "))) (strictIntros ? err : warn)(`book.yaml: ${where} intro (${language}): ${rule}`);
+    }
+  }
 }
 // Earlier ids of parts and chapters redirect to new ones.
 for (const [old, target] of Object.entries(book.aliases ?? {})) {

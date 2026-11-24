@@ -48,7 +48,7 @@
 
 - 公告（alpoge-remark）第 2 页（Siegel 型论证）、第 3 页（“天然自守”的行列式）、时间线第 1、4、7 条。
 - 代码地图导读（paper-jaswal-zenodo）§7 Table 3 第 1、4、7 条（`ch_top`、`comult_unitary`）。
-\(- \zeta\) 情形导读（paper-rubinstein-zeta）§I.2（不等式 (I.6)）、§I.9。
+- \(\zeta\) 情形导读（paper-rubinstein-zeta）§I.2（不等式 (I.6)）、§I.9。
 - 主线论文（paper-adriazola-route）§3.1 Theorem 3.1（Stepanov–Bombieri 的五步证明）、§3.3 Proposition 3.4（Hilbert 行列式）、§4.2 Proposition 4.3（Selberg 积分的检验）。
 - Stepanov 1969；Bombieri 对 Stepanov 方法的改写（1973）按标准文献。
 - 数值：本站用 sympy 计算 \(\det H_n\)。

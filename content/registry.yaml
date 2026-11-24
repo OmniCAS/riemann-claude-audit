@@ -197,7 +197,7 @@ concepts:
 - id: announcement-claim
   title: 公告的总体声称
   en: The overall claim of the announcement
-  layer: part-statement
+  layer: part-event
   kind: idea
   status: unverified
   summary: 作者声称与一个 AI 模型合作找到并无假设地形式化了 RH 与 Dirichlet GRH 的证明，并预期方法可推广到扩展黎曼猜想，但只发布了 Lean 代码而没有人类可读的证明。
@@ -208,7 +208,7 @@ concepts:
 - id: timeline-final-grh
   title: 时间线的终点：GRH
   en: 'The end of the timeline: GRH'
-  layer: part-statement
+  layer: part-event
   kind: idea
   status: unverified
   summary: 据称的思路时间线终于 2026 年 11 月 16 日得到 GRH，声称于 11 月 20 日公布，同时发布 14 个分卷的 Lean 源码。
@@ -1256,8 +1256,8 @@ concepts:
   code: [src/Supplements/Kernels/MainTheorems.lean]
   core: true
 - id: our-comparator-endgame
-  title: 本站的末端 comparator 核验
-  en: This site's comparator check of the endgame
+  title: 末端推导的 comparator 核验
+  en: The comparator check of the endgame
   layer: part-statement
   kind: result
   status: certified

@@ -37,7 +37,7 @@
 
 - 推导本身：文字重构 {{status:paper}}；
 - (C1)–(C6)、(C8)：经典，但手稿引用的形式还需与原文对照；
-\(- (C7)\)：未追踪（[[dev-pnt-relative-error]]）{{status:unverified}}；
+- (C7)：未追踪（[[dev-pnt-relative-error]]）{{status:unverified}}；
 - 所以 Result 5 作为数学结论，在 (C7) 被核对之前是未追踪。
 
 表中写成“推导 文字重构，结论依赖 (C7)”，就是把这两件事分开说。
@@ -55,7 +55,7 @@
 ## 出处
 
 - 主线论文（paper-adriazola-route）§10（各结果的状态，(C7) 的说明）、§11 Table 1（重构边界）、§1.3（内部包）、§8（Result 5 与 (C1)–(C8)）。
-\(- \zeta\) 情形导读（paper-rubinstein-zeta）Part II §1（窗口判据）、§III.1–III.2（辅助素数的估计）、§III.5（惰性素数处的可除性，条件于取自 Lean 的整性假设）。
+- \(\zeta\) 情形导读（paper-rubinstein-zeta）Part II §1（窗口判据）、§III.1–III.2（辅助素数的估计）、§III.5（惰性素数处的可除性，条件于取自 Lean 的整性假设）。
 - 文献陈述的审读：repo-community-issue39。
 - 形式核验的现状：MIT 的核验记录（verify-mit-sutherland），2026-11-22 16:20 UTC；联合声明：社区博客（blog-lean-joint-statement）。
 - 本站：`lean/comparator/endgame.json`（末端推导的认证）；导读“核验现状”。

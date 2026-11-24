@@ -459,8 +459,6 @@ parts:
         most of their counterparts in the code have not been traced.'
     sections:
     - argument-architecture
-    - announcement-claim
-    - timeline-final-grh
     - lambda-smoothing-idea
     - stepanov-determinant-idea
     - iterated-lifts-multiplicity-idea
@@ -2218,6 +2216,8 @@ parts:
         chapter keeps apart three things, the claim, the machine checks and the understanding of the mathematics, and says what the main-line paper is and is not.
     sections:
     - claimed-theorem
+    - announcement-claim
+    - timeline-final-grh
     - three-state-summary
     - what-a-build-establishes
     - main-line-paper

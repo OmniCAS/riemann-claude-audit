@@ -74,7 +74,7 @@
 
 - 公告（alpoge-remark）第 1 页（链长约 \(\sqrt X\) 与“模仿重数”）、第 3 页、时间线第 8–10 条。
 - 主线论文（paper-adriazola-route）§1.2（概述：重数、增益、阿基米德侧）、§3.1 Theorem 3.1（Stepanov–Bombieri）、§4.1 Proposition 4.1（簿记与三种误差形状）、§4.2 Proposition 4.3（Selberg 积分的检验）、§4.4（CM 点处 Taylor 系数的检验）、§4.5（增益、赋值估计、`LinkG`）、§6（R1–R3）、§9.1 Proposition 9.1（秩与大小）、§10（“每次提升贡献一份 \(\operatorname{ph}(a_t)\)”）。
-\(- \zeta\) 情形导读（paper-rubinstein-zeta）§I.7（提升与复合）、§I.8（\(m\approx\sqrt x\) 的平衡）、§I.9。
+- \(\zeta\) 情形导读（paper-rubinstein-zeta）§I.7（提升与复合）、§I.8（\(m\approx\sqrt x\) 的平衡）、§I.9。
 - 代码地图导读（paper-jaswal-zenodo）§4.2、§7 Table 3 第 8–10 条（`RankVal`、`LinkG`、`IntInert`、`LinkDIVt`、`SiegelMassRatioCM`）。
 - 归档：`src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean`（`RankVal`）、`src/Formalism/LocalRingCardinality/DataParams₂.lean`（`delta1`）、`src/Formalism/LocalRingCardinality/Params.lean`（`Ranks`），本站读过。
 - Stepanov 1969；Siegel 质量公式与 Chowla–Selberg 公式按标准文献。
