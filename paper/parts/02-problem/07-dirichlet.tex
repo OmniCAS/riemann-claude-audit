@@ -1,6 +1,6 @@
 \chapter{Dirichlet characters and \texorpdfstring{$L$}{L}-functions}\label{ch:bg-analytic}\SiteChapter{p-dirichlet}
 
-This chapter collects the facts on Dirichlet characters and their $L$-functions that Chapters~\ref{ch:idea}--\ref{ch:reduction} use. A reader who knows Davenport's book \cite{davenport} can skip it.
+Dirichlet characters separate the primes by their residue class modulo $N$, and their $L$-functions have the structure of the zeta function of Chapter~\ref{ch:p-zeta}: an Euler product, analytic continuation and a functional equation. This chapter collects the facts on Dirichlet characters and their $L$-functions that Chapters~\ref{ch:idea}--\ref{ch:reduction} use: $L(1,\chi)\ne0$ for the smoothed Chebyshev functions, the powers of one character for the cyclotomic level, and the functional equation for the endgame. The quadratic characters reappear in Chapters~\ref{ch:inert} and~\ref{ch:primes}. A reader who knows Davenport's book \cite{davenport} can skip it; see also \cite{montgomery-vaughan2007} and, for the algebraic part, \cite{ireland-rosen1990}.
 
 \section{Dirichlet characters}\label{sec:bg-characters}
 
@@ -10,6 +10,22 @@ A Dirichlet character modulo $N$ is a homomorphism $\chi\colon(\Zz/N)^\times\to\
 \]
 If $N^*\mid N$ and $\chi^*$ is a character modulo $N^*$, then $\chi(n)=\chi^*(n)$ for $(n,N)=1$, $\chi(n)=0$ otherwise, defines a character modulo $N$ \emph{induced} by $\chi^*$. Every character is induced by a unique \emph{primitive} character, one not induced from a smaller modulus; its modulus is the \emph{conductor} of $\chi$. The \emph{parity} $\mathfrak a\in\{0,1\}$ of $\chi$ is defined by $\chi(-1)=(-1)^{\mathfrak a}$. The quadratic character of an imaginary quadratic field $\Q(\sqrt{-d})$, $d\equiv3\pmod4$ prime, is the Legendre symbol $\chi(n)=(n/d)$ for $n$ prime to $d$; it is odd, and an odd prime $p\ne d$ is \emph{inert} in $\Q(\sqrt{-d})$ when $\chi(p)=-1$ and \emph{split} when $\chi(p)=1$.
 
+The extension by $0$ makes $\chi$ completely multiplicative; its non-zero values are roots of unity, and $\bar\chi=\chi^{-1}$. The identity is the \emph{principal character} $\mathbf 1_N$, equal to $1$ on the integers prime to $N$ and to $0$ elsewhere, so for $N>1$ it is not the constant $1$; $\chi$ is \emph{real} if $\chi^2=\mathbf 1_N$, that is, if its values lie in $\{0,\pm1\}$. For orthogonality: if $\chi(b)\ne1$, multiplication by $b$ permutes the units, so $\sum_a\chi(a)=0$; dually, for a unit $a\not\equiv1$ some $\psi$ has $\psi(a)\ne1$, and $\chi\mapsto\psi\chi$ permutes the characters. So for $(a,N)=1$, $\varphi(N)^{-1}\sum_\chi\bar\chi(a)\chi(n)$ is the indicator function of $n\equiv a\pmod N$; in a count over a residue class the principal character gives the main term.
+
+\emph{Order and cyclic subgroups.} The \emph{order} $o=o(\psi)$ of a character $\psi$ is the least $o\ge1$ with $\psi^o=\mathbf 1_N$. It divides $\varphi(N)$, $\psi$ maps the units onto the $o$-th roots of unity, and the characters of order $2$ are the non-principal real ones. For $b,n$ prime to $N$ a geometric sum gives
+\[
+\frac1o\sum_{j=0}^{o-1}\psi^j(n)\,\overline{\psi^j(b)}=\begin{cases}1,&\psi(n)=\psi(b),\\0,&\text{otherwise}.\end{cases}
+\]
+The powers of a primitive character need not be primitive, and one uses the family
+\[
+K_\psi=\{\text{the primitive character inducing }\psi^j:\ 0\le j<o\}
+\]
+of $o$ characters, which contains the character $\mathbf 1_1$ of modulus $1$, is closed under conjugation, and is the family of the cyclotomic level (Definition~\ref{def:level}); its members agree with the $\psi^j$ on the integers prime to $N$, so the relation above applies to them there. If $\psi$ modulo $9$ has $\psi(2)=e^{2\pi i/6}$, for example, $\psi$ is primitive of order $6$ and the members of $K_\psi$ have conductors $1,9,9,3,9,9$.
+
+\emph{Conductors.} A character $\chi$ modulo $N$ factors through $d\mid N$ exactly when $\chi(n)=1$ for all $n\equiv1\pmod d$ prime to $N$. These $d$ are closed under greatest common divisors, so the conductor $f(\chi)$ divides all of them. Moreover $f(\chi)=1$ only for $\chi=\mathbf 1_N$, $f(\bar\chi)=f(\chi)$, $f(\chi^j)\mid f(\chi)$, and $f$ is multiplicative over the prime-power components of $\chi$, so a product of primitive characters of coprime conductors is primitive. There are $P(N)=\sum_{d\mid N}\mu(N/d)\varphi(d)$ primitive characters modulo $N$; $P(p)=p-2$, and $P(N)=0$ for $N\equiv2\pmod4$. Raising the modulus is injective on characters and keeps the conductor, the inducing primitive character and the parity; so $\chi\ne\mathbf 1_N$ implies $\chi^*\ne\mathbf 1_1$, which makes the exceptions at $s=1$ match when a statement for primitive characters is extended to all characters (Definition~\ref{def:ZF}).
+
+\emph{Parity.} The map $\chi\mapsto\chi(-1)$ is a homomorphism to $\{\pm1\}$. For $N\ge3$, $-1\not\equiv1$, so by orthogonality exactly half of the characters modulo $N$ are odd. A character of odd order $o$ is even, since $\chi(-1)^o=1$. The parity determines the gamma factor of the completed $L$-function and the trivial zeros (Section~\ref{sec:bg-lfunctions}).
+
 \section{$L$-functions}\label{sec:bg-lfunctions}
 
 For $\Re s>1$ put $L(s,\chi)=\sum_{n\ge1}\chi(n)n^{-s}=\prod_p(1-\chi(p)p^{-s})^{-1}$; for the trivial character modulo $1$ this is $\zeta(s)$. Taking logarithmic derivatives,
@@ -17,6 +33,8 @@ For $\Re s>1$ put $L(s,\chi)=\sum_{n\ge1}\chi(n)n^{-s}=\prod_p(1-\chi(p)p^{-s})^
 -\frac{L'}{L}(s,\chi)=\sum_{n\ge1}\frac{\Lambda(n)\chi(n)}{n^s}\qquad(\Re s>1),
 \]
 where $\Lambda$ is the von Mangoldt function: $\Lambda(n)=\log p$ if $n$ is a power of a prime $p$, and $\Lambda(n)=0$ otherwise.
+
+The product has no vanishing factor, so $L(s,\chi)\ne0$ for $\Re s>1$. For non-principal $\chi$ the partial sums of $\chi(n)$ are bounded, so the series converges, not absolutely, for $\Re s>0$; thus $L(1,\chi)=\sum_n\chi(n)/n$. By Proposition~\ref{prop:zeta-hurwitz}, $L(s,\chi)=N^{-s}\sum_{a=1}^N\chi(a)\zeta(s,a/N)$ continues meromorphically to $\C$, with at most a simple pole at $s=1$, of residue $N^{-1}\sum_a\chi(a)$. So $L(s,\chi)$ is entire for non-principal $\chi$, $L(s,\mathbf 1_N)=\zeta(s)\prod_{p\mid N}(1-p^{-s})$, and $L(\bar s,\bar\chi)=\overline{L(s,\chi)}$.
 
 \begin{proposition}[imprimitive characters]\Std\label{prop:induced}
 If $\chi$ modulo $N$ is induced by $\chi^*$, then $L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}(1-\chi^*(p)p^{-s})$ for all $s$.
@@ -26,17 +44,136 @@ For $\Re s>1$ compare the Euler products: they differ exactly in the factors at 
 \end{proof}
 \meta{prop:induced}{std}{third}{nt}{}{Mathlib (\lean{DirichletCharacter.LFunction})}{\cite[Ch.~5]{davenport}}
 
+Only the primes $p\mid N$ with $p\nmid N^*$ give a factor $E_p(s)=1-\chi^*(p)p^{-s}\ne1$. Then $|\chi^*(p)p^{-s}|=p^{-\Re s}$, so $E_p$ vanishes only on the imaginary axis, at the simple zeros $s=i(\theta_p+2\pi k)/\log p$, $k\in\Zz$, where $\chi^*(p)=e^{i\theta_p}$. Off the line $\Re s=0$, therefore, $L(s,\chi)$ and $L(s,\chi^*)$ have the same zeros with the same multiplicities, in particular in the critical strip.
+
+Let $\chi$ have parity $\mathfrak a$. Its \emph{gamma factor} is $\gamma_\chi(s)=\Gamma_\R(s+\mathfrak a)=\pi^{-(s+\mathfrak a)/2}\Gamma(\frac{s+\mathfrak a}2)$, and we put $\widehat L(s,\chi)=\gamma_\chi(s)L(s,\chi)$, so that $\widehat L(s,\mathbf 1_1)=\widehat\zeta(s)$; for primitive $\chi$ modulo $N$ the symmetric normalisation is $\xi(s,\chi)=N^{(s+\mathfrak a)/2}\widehat L(s,\chi)$, which has the same zeros and poles. Since $1/\gamma_\chi$ is entire with simple zeros exactly at $s=-\mathfrak a-2k$, $k\ge0$ (Proposition~\ref{prop:zeta-gamma}),
+\[
+\ord_{s_0}L(s,\chi)=\ord_{s_0}\widehat L(s,\chi)+\begin{cases}1,&s_0\in\{-\mathfrak a,-\mathfrak a-2,-\mathfrak a-4,\dots\},\\0,&\text{otherwise,}\end{cases}
+\]
+and on $\Re s>0$, where $\gamma_\chi$ is finite and non-zero, $L$ and $\widehat L$ have the same zeros with the same orders.
+
 \begin{theorem}[functional equations and non-vanishing on $\Re s=1$]\Std\label{thm:fe}
 \leavevmode
 \begin{enumerate}[nosep,label=(\alph*)]
 \item $\zeta$ continues meromorphically to $\C$ with a single simple pole, at $s=1$ with residue $1$, and $\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\zeta(s)$; moreover $\zeta(0)=-\frac12$ and $\frac{\zeta'}{\zeta}(s)=-\frac1{s-1}+\gamma+O(s-1)$.
-\item For a primitive character $\chi$ modulo $N\ge3$ (that is, primitive and not the trivial character modulo $1$) of parity $\mathfrak a$, the completed function $\xi(s,\chi)=(N/\pi)^{(s+\mathfrak a)/2}\Gamma((s+\mathfrak a)/2)L(s,\chi)$ is entire and $\xi(1-s,\overline\chi)=\epsilon(\chi)\xi(s,\chi)$ with $|\epsilon(\chi)|=1$. (We write $\xi$ rather than the usual $\Lambda$, which in this book is the von Mangoldt function.)
+\item For a primitive character $\chi$ modulo $N\ge3$ (that is, primitive and not the trivial character modulo $1$) of parity $\mathfrak a$, the completed function $\xi(s,\chi)=(N/\pi)^{(s+\mathfrak a)/2}\Gamma((s+\mathfrak a)/2)L(s,\chi)$ is entire and $\xi(s,\chi)=\epsilon(\chi)\xi(1-s,\overline\chi)$ with $|\epsilon(\chi)|=1$, where $\epsilon(\chi)$ is the root number of Proposition~\ref{prop:dir-gauss}. (We write $\xi$ rather than the usual $\Lambda$, which in this book is the von Mangoldt function.)
 \item $\zeta(s)\ne0$ and $L(s,\chi)\ne0$ for $\Re s\ge1$, where $s=1$ is excluded for every principal character (there $L(s,\chi)$ has a pole); $\zeta$ has no zeros on the real interval $(0,1)$; and $\Gamma$ has no zeros and no poles in $\Re s>0$.
 \item (Mertens and Chebyshev) $\sum_{n\le x}\Lambda(n)/n=\log x+O(1)$ and $\psi(x)=\sum_{n\le x}\Lambda(n)=O(x)$. For a non-principal character $\chi$ the series $\sum_n\Lambda(n)\chi(n)/n$ converges to $-\frac{L'}{L}(1,\chi)$; this follows from the prime number theorem in arithmetic progressions by partial summation, the limit being identified by letting $s\downarrow1$.
 \end{enumerate}
 \end{theorem}
+\begin{proof}[Proof of the non-vanishing; references for the rest]
+For (a) see Theorem~\ref{thm:zeta-fe} and Propositions~\ref{prop:zeta-at-one}, \ref{prop:zeta-trivial}, \ref{prop:statement-where}, \ref{prop:zeta-gamma}; (b) is proved in Section~\ref{sec:dir-gauss}; for (d) see Theorem~\ref{thm:mertens} and Chapter~\ref{ch:p-grh}. For (c), let $s=\sigma+it$. If $\sigma>1$, the Euler product gives
+\[
+|L(s,\chi)|\ge\prod_p(1+p^{-\sigma})^{-1}=\zeta(2\sigma)/\zeta(\sigma)>0.
+\]
+Let $\sigma=1$, and suppose first that $\chi$ is not real or that $t\ne0$; then $L(s,\chi^2)$ has no pole at $1+2it$. For $\sigma>1$, writing $\chi(p)p^{-it}=e^{i\varphi_p}$ for $p\nmid N$,
+\[
+\log\bigl|L(\sigma,\mathbf 1_N)^3L(\sigma+it,\chi)^4L(\sigma+2it,\chi^2)\bigr|=\sum_{p\nmid N}\sum_{k\ge1}\frac{p^{-k\sigma}}k\bigl(3+4\cos k\varphi_p+\cos2k\varphi_p\bigr)\ge0,
+\]
+since $3+4\cos v+\cos2v=2(1+\cos v)^2$. A zero of order $m\ge1$ at $1+it$ would make the product $O((\sigma-1)^{4m-3})\to0$ as $\sigma\to1^+$, a contradiction. If $\chi\ne\mathbf 1_N$ is real and $s=1$, this fails ($3-4+1=0$), and one uses $F(s)=\zeta(s)L(s,\chi)=\sum_na_nn^{-s}$, $a_n=\sum_{d\mid n}\chi(d)$. The coefficients are multiplicative, and $a_{p^k}=k+1$ if $\chi(p)=1$, $a_{p^k}=1$ if $\chi(p)=0$, and, if $\chi(p)=-1$, $a_{p^k}$ is $1$ or $0$ as $k$ is even or odd; so $a_n\ge0$ and $a_{m^2}\ge1$. If $L(1,\chi)=0$, the zero cancels the pole of $\zeta$ and $F$ is entire, so by Landau's theorem (Theorem~\ref{thm:landau-classical}, in its form for Dirichlet series with non-negative coefficients) its series converges everywhere; but $\sum_na_nn^{-1/2}\ge\sum_m1/m=\infty$.
+\end{proof}
 \meta{thm:fe}{std}{third}{nt}{}{Mathlib (\lean{riemannZeta_one_sub}, \lean{DirichletCharacter.LFunction}); \lean{Formalism/GammaFactorNonvanishing/}}{\cite[Ch.~1, 4, 7, 9]{davenport}; \A~\S2.1}
 
 The zeros of $\zeta$ in $0<\Re s<1$ are the \emph{non-trivial} zeros; the others are the trivial zeros $-2,-4,\dots$. RH says that the non-trivial zeros lie on $\Re s=\frac12$; GRH for $L(s,\chi)$ says the same of its zeros in $0<\Re s<1$.
+
+For a primitive non-principal $\chi$ this describes all zeros. There are none in $\Re s\ge1$; by the functional equation $\xi(s,\chi)$ has none in $\Re s\le0$, so there $L(s,\chi)$ has exactly the \emph{trivial zeros} $-\mathfrak a,-\mathfrak a-2,\dots$, all simple; the non-trivial zeros lie in $0<\Re s<1$. There $s\mapsto1-s$ and $s\mapsto\bar s$ both exchange the zeros of $L(s,\chi)$ and $L(s,\bar\chi)$, so their composite, the reflection $s\mapsto1-\bar s$ in the critical line, preserves the zeros of $L(s,\chi)$ with multiplicities. The endgame uses only this, not the value of $\epsilon(\chi)$; by Proposition~\ref{prop:induced} it holds in the strip for imprimitive characters too. As for $\zeta$ (Theorem~\ref{thm:statement-rvm}), $L(s,\chi)$ has $\frac T\pi\log\frac{NT}{2\pi e}+O(\log NT)$ zeros with $0<\Re s<1$ and $|\Im s|\le T$, for $T\ge2$.
+
+\section{Quadratic characters}\label{sec:dir-quadratic}
+
+For an odd prime $p$ the \emph{Legendre symbol} $(a/p)$ is $0$ if $p\mid a$, $1$ if $a$ is a non-zero square modulo $p$, and $-1$ otherwise; Euler's criterion says $(a/p)\equiv a^{(p-1)/2}\pmod p$. The squares form the subgroup of index $2$ of the cyclic group $(\Zz/p)^\times$, so $a\mapsto(a/p)$ is the unique character of order $2$ modulo $p$; it is primitive, with $(-1/p)=(-1)^{(p-1)/2}$. For odd $n=\prod_ip_i^{e_i}>0$ the \emph{Jacobi symbol} $(a/n)=\prod_i(a/p_i)^{e_i}$ is a real character modulo $n$ in $a$, but $(a/n)=1$ does not make $a$ a square: $(2/15)=(2/3)(2/5)=1$.
+
+\begin{theorem}[quadratic reciprocity]\Std\label{thm:dir-reciprocity}
+For coprime positive odd integers $m,n$,
+\[
+\Bigl(\frac mn\Bigr)\Bigl(\frac nm\Bigr)=(-1)^{\frac{m-1}2\cdot\frac{n-1}2},\qquad\Bigl(\frac{-1}n\Bigr)=(-1)^{\frac{n-1}2},\qquad\Bigl(\frac2n\Bigr)=(-1)^{\frac{n^2-1}8}.
+\]
+\end{theorem}
+\meta{thm:dir-reciprocity}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{ireland-rosen1990}; \cite{davenport}}
+
+The last two right sides are the characters $\chi_{-4}(n)$ and $\chi_8(n)$ modulo $8$. Reciprocity turns the denominator into the variable: for a non-square $a$, $n\mapsto(a/n)$ on positive odd $n$ prime to $a$ agrees with a Dirichlet character, induced by the character of $\Q(\sqrt a)$ defined next. So Chapter~\ref{ch:primes}, detecting the class of $q$ modulo $8$ by the characters modulo $8$, turns sums of $(s/q)$ over primes $q\equiv3\pmod8$ into sums of non-principal real characters over primes.
+
+An integer $D\ne1$ is a \emph{fundamental discriminant} if either $D\equiv1\pmod4$ and $D$ is squarefree, or $D=4m$ with $m\equiv2,3\pmod4$ squarefree; these are the discriminants of the quadratic fields $K=\Q(\sqrt D)$. The \emph{Kronecker symbol} $\chi_D$ is the completely multiplicative function with $\chi_D(p)=(D/p)$ for odd primes $p$, $\chi_D(2)=0$, $1$ or $-1$ according as $D$ is even, $D\equiv\pm1\pmod8$ or $D\equiv\pm3\pmod8$, and $\chi_D(-1)=\operatorname{sgn}D$.
+
+\begin{theorem}[the character of a quadratic field]\Std\label{thm:dir-quadratic-field}
+Let $D$ be a fundamental discriminant and $K=\Q(\sqrt D)$.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $\chi_D$ is a real primitive character of conductor $|D|$ with $\chi_D(-1)=\operatorname{sgn}D$, and every non-principal real primitive character is $\chi_D$ for exactly one $D$.
+\item A prime $p$ splits, is inert or ramifies in $K$ according as $\chi_D(p)=1,-1,0$; hence $\zeta_K(s)=\zeta(s)L(s,\chi_D)$.
+\item (class number formula) Let $h$ be the class number of $K$, $w$ the number of roots of unity in $K$, and, for $D>0$, $\eps_D>1$ the fundamental unit. Then
+\[
+L(1,\chi_D)=\frac{2\pi h}{w\sqrt{|D|}}\quad(D<0),\qquad L(1,\chi_D)=\frac{2h\log\eps_D}{\sqrt D}\quad(D>0).
+\]
+\end{enumerate}
+\end{theorem}
+\meta{thm:dir-quadratic-field}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{davenport}; \cite{ireland-rosen1990}}
+
+Part (b) gives the factorisation by comparing Euler factors: a split prime contributes $(1-p^{-s})^{-2}$ to $\zeta_K$, an inert one $(1-p^{-2s})^{-1}=(1-p^{-s})^{-1}(1+p^{-s})^{-1}$, a ramified one $(1-p^{-s})^{-1}$. By (c), for $D<0$, $h\ge1$ and $w\le6$ give the effective bound $L(1,\chi_D)\ge\pi/(3\sqrt{|D|})$; a real zero of $L(s,\chi_D)$ close to $1$ would make $L(1,\chi_D)$ small (Section~\ref{sec:grh-exceptional}).
+
+For a prime $d\equiv3\pmod4$, $-d$ is a fundamental discriminant and $\chi_{-d}(n)=(n/d)$ for all $n$, by reciprocity at odd primes and the second supplementary law at $2$, and both sides are $-1$ at $-1$; this is the character of Section~\ref{sec:bg-characters}. Chapter~\ref{ch:inert} uses only the values of $1-\chi(p^i)$: $2$ for $p$ inert and $i$ odd, $0$ for $p$ inert and $i$ even and for $p$ split, and $1$ for $p=d$. For $d=7$, $h=1$ and $w=2$ give $L(1,\chi_{-7})=\pi/\sqrt7\approx1.187410$; the constant $\frac{L'}L(1,\chi_{-7})$ of the inert-prime identity is about $0.015636$. If $\xi$ is primitive of conductor $f$ and $q\ne d$ are odd primes not dividing $f$, the twist $\xi\,(\cdot/q)^i(\cdot/d)^j$, $i,j\in\{0,1\}$, of Chapter~\ref{ch:primes} is induced by a primitive character of conductor $fq^id^j$.
+
+\section{Gauss sums, Jacobi sums and the functional equation}\label{sec:dir-gauss}
+
+Write $e(x)=e^{2\pi ix}$. For a character $\chi$ modulo $N$ and $b\in\Zz$ put
+\[
+\tau(\chi,b)=\sum_{a\bmod N}\chi(a)e(ab/N);
+\]
+the \emph{Gauss sum} is $\tau(\chi)=\tau(\chi,1)$.
+
+\begin{proposition}[Gauss sums]\Std\label{prop:dir-gauss}
+Let $\chi$ be primitive modulo $N$, of parity $\mathfrak a$. Then $\tau(\chi,b)=\bar\chi(b)\tau(\chi)$ for every $b\in\Zz$, $|\tau(\chi)|=\sqrt N$, and $\tau(\chi)\tau(\bar\chi)=\chi(-1)N$; so the \emph{root number} $\epsilon(\chi)=\tau(\chi)/(i^{\mathfrak a}\sqrt N)$ has modulus $1$, and $\epsilon(\chi)\epsilon(\bar\chi)=1$. For an arbitrary character $\chi$ modulo $N$ induced by the primitive $\chi^*$ modulo $N^*$, $\tau(\chi)=\mu(N/N^*)\chi^*(N/N^*)\tau(\chi^*)$. For a fundamental discriminant $D$, $\tau(\chi_D)=\sqrt D$ if $D>0$ and $\tau(\chi_D)=i\sqrt{|D|}$ if $D<0$; in particular real primitive characters have root number $1$.
+\end{proposition}
+\begin{proof}
+For $(b,N)=1$ substitute $a\mapsto ab^{-1}$. If $(b,N)>1$, put $d=N/(b,N)<N$. Since $\chi$ does not factor through $d$, there is $c\equiv1\pmod d$ prime to $N$ with $\chi(c)\ne1$; then $e(acb/N)=e(ab/N)$, and $a\mapsto ac$ gives $\tau(\chi,b)=\chi(c)\tau(\chi,b)$, so both sides vanish. By this, $\sum_{b\bmod N}|\tau(\chi,b)|^2=\varphi(N)|\tau(\chi)|^2$, while expanding the square and summing over $b$ leaves $N\sum_a|\chi(a)|^2=N\varphi(N)$. Finally $\overline{\tau(\chi)}=\chi(-1)\tau(\bar\chi)$. For the imprimitive case see \cite{montgomery-vaughan2007}; the sign of the quadratic Gauss sum is Gauss's theorem \cite{davenport}.
+\end{proof}
+\meta{prop:dir-gauss}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{davenport}; \cite{montgomery-vaughan2007}; \cite{ireland-rosen1990}}
+
+So the transform $\hat g(b)=\sum_ag(a)e(ab/N)$ of a primitive character is $\hat\chi=\tau(\chi)\bar\chi$, and $|\tau(\chi)|=\sqrt N$ is an exact square-root cancellation; an imprimitive Gauss sum may vanish ($\chi$ modulo $25$ induced by $(\cdot/5)$). For real $\chi$ the functional equation at $s=\frac12$ gives only $\epsilon(\chi)=1$ or $L(\frac12,\chi)=0$; $\epsilon(\chi)=1$ is Gauss's determination of the sign.
+
+\emph{Proof of Theorem~\ref{thm:fe}(b), sketch.} Let $\chi$ be even and primitive modulo $N>1$, and $\theta_\chi(t)=\sum_{n\in\Zz}\chi(n)e^{-\pi n^2t/N}$ for $t>0$. By Proposition~\ref{prop:dir-gauss} for $\bar\chi$, $\chi(n)\tau(\bar\chi)=\sum_{a\bmod N}\bar\chi(a)e(an/N)$; Poisson summation applied for each $a$ to $e(ax/N)e^{-\pi x^2t/N}$, and $\tau(\chi)\tau(\bar\chi)=N$, give $\theta_\chi(1/t)=\tau(\chi)N^{-1/2}t^{1/2}\theta_{\bar\chi}(t)$. For $\Re s>1$, $\xi(s,\chi)=\frac12\int_0^\infty\theta_\chi(t)t^{s/2}\,dt/t$; splitting at $t=1$ and transforming the part over $(0,1)$,
+\[
+\xi(s,\chi)=\frac12\int_1^\infty\Bigl(\theta_\chi(t)\,t^{s/2}+\epsilon(\chi)\,\theta_{\bar\chi}(t)\,t^{(1-s)/2}\Bigr)\frac{dt}t .
+\]
+As $\theta_\chi$ has no constant term and decays like $e^{-\pi t/N}$, the right side is entire, and since $\epsilon(\chi)\epsilon(\bar\chi)=1$ it is unchanged when $(\chi,s)$ is replaced by $(\bar\chi,1-s)$ and the result multiplied by $\epsilon(\chi)$. For odd $\chi$ one uses $\sum_nn\chi(n)e^{-\pi n^2t/N}$, whose Mellin transform produces $\Gamma(\frac{s+1}2)$ and whose transformation formula carries the extra factor $i^{-1}$ of $\epsilon(\chi)$. As for $\zeta$, the functional equation is the Mellin image of Poisson summation, and $\hat\chi=\tau(\chi)\bar\chi$ exchanges $\chi$ and $\bar\chi$.
+
+This is the equation $\xi(s,\chi)=\epsilon(\chi)\,\xi(1-s,\bar\chi)$ of Theorem~\ref{thm:fe}(b), with the root number of Proposition~\ref{prop:dir-gauss}. In terms of $\widehat L$ it reads $\widehat L(1-s,\chi)=\epsilon(\chi)N^{s-1/2}\widehat L(s,\bar\chi)$, and the duplication and reflection formulas give the asymmetric form
+\[
+L(1-s,\chi)=\epsilon(\chi)\,N^{s-1/2}\,2(2\pi)^{-s}\,\Gamma(s)\cos\Bigl(\frac{\pi(s-\mathfrak a)}2\Bigr)L(s,\bar\chi).
+\]
+
+\emph{Jacobi sums.} Let $\chi_1,\chi_2$ be characters of $\F_q^\times$, extended by $0$ at $0$ (also the trivial character $\mathbf 1$); for $q=p$ these are the characters modulo $p$. Put $J(\chi_1,\chi_2)=\sum_{a\in\F_q}\chi_1(a)\chi_2(1-a)$, and, for a non-trivial additive character $\psi$ of $\F_q$, $\tau(\chi)=\sum_a\chi(a)\psi(a)$; as above, $|\tau(\chi)|=\sqrt q$ for non-trivial $\chi$.
+
+\begin{proposition}[Jacobi sums]\Std\label{prop:dir-jacobi}
+If $\chi_1$, $\chi_2$ and $\chi_1\chi_2$ are non-trivial, then $J(\chi_1,\chi_2)=\tau(\chi_1)\tau(\chi_2)/\tau(\chi_1\chi_2)$, so $|J(\chi_1,\chi_2)|=\sqrt q$. For non-trivial $\chi$, $J(\chi,\bar\chi)=-\chi(-1)$.
+\end{proposition}
+\begin{proof}
+Group the terms of $\tau(\chi_1)\tau(\chi_2)=\sum_{a,b}\chi_1(a)\chi_2(b)\psi(a+b)$ by $c=a+b$. The terms with $c=0$ give $\chi_2(-1)\sum_a(\chi_1\chi_2)(a)=0$; for $c\ne0$ the substitution $a=cx$, $b=c(1-x)$ gives $(\chi_1\chi_2)(c)\psi(c)J(\chi_1,\chi_2)$, and summing over $c$ gives $\tau(\chi_1)\tau(\chi_2)=J(\chi_1,\chi_2)\tau(\chi_1\chi_2)$. Finally, for $a\ne0,1$, $\chi(a)\bar\chi(1-a)=\chi(a/(1-a))$, where $a/(1-a)$ runs over $\F_q^\times\setminus\{-1\}$.
+\end{proof}
+\meta{prop:dir-jacobi}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{ireland-rosen1990}}
+
+Jacobi sums count points: for odd $q$ and the quadratic character $\eta$, $\#\{x:x^2=a\}=1+\eta(a)$, so $x^2+y^2=1$ has $q+J(\eta,\eta)=q-\eta(-1)$ solutions in $\F_q^2$; likewise, for $m,n\mid q-1$ the number of points of $x^m+y^n=1$ differs from $q$ by a sum of Jacobi sums, at most $(m-1)(n-1)\sqrt q$, which is the Riemann Hypothesis over finite fields (Chapter~\ref{ch:p-function-field}) for these curves.
+
+\section{The twisted Chebyshev function}\label{sec:dir-twisted}
+
+For a character $\chi$ modulo $N$ put $\psi(x,\chi)=\sum_{n\le x}\Lambda(n)\chi(n)=\sum_{p^k\le x}\chi(p)^k\log p$, and for $(a,N)=1$, $\psi(x;N,a)=\sum_{n\le x,\,n\equiv a\,(N)}\Lambda(n)$. For $\Re s>1$, partial summation gives $-\frac{L'}L(s,\chi)=s\int_1^\infty\psi(x,\chi)x^{-s-1}\,dx$, and orthogonality gives
+\[
+\psi(x;N,a)=\frac1{\varphi(N)}\sum_{\chi\bmod N}\bar\chi(a)\,\psi(x,\chi).
+\]
+Changing the modulus affects only powers of the primes dividing $N$: $0\le\psi(x)-\psi(x,\mathbf 1_N)\le\omega(N)\log x$ and $|\psi(x,\chi)-\psi(x,\chi^*)|\le\omega(N)\log x$, with $\omega(N)$ the number of prime factors of $N$. For non-principal $\chi$, $\psi(x,\chi)=o(x)$ is the prime number theorem in progressions (Chapter~\ref{ch:p-grh}).
+
+\begin{proposition}[twisted sums and the zeros]\Std\label{prop:dir-psi-grh}
+For a non-principal character $\chi$, $L(s,\chi)$ has no zeros in $\Re s>\frac12$ if and only if $\psi(x,\chi)=O_\eps(x^{1/2+\eps})$ for every $\eps>0$.
+\end{proposition}
+\begin{proof}
+If the bound holds, the integral above converges absolutely for $\Re s>\frac12+\eps$ and continues $-L'/L$ holomorphically there; since $L(s,\chi)$ is entire, it has no zeros there. Conversely, by the bound on $\psi(x,\chi)-\psi(x,\chi^*)$ we may take $\chi$ primitive, and the truncated explicit formula, (C4) of Theorem~\ref{thm:classical-inputs}, with all zeros on $\Re s\le\frac12$ gives $\psi(x,\chi)=O(x^{1/2}\log^2(Nx))$.
+\end{proof}
+\meta{prop:dir-psi-grh}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{davenport}; \cite{montgomery-vaughan2007}}
+
+A zero $\rho$ contributes $-x^\rho/\rho$ to $\psi(x,\chi)$, as in Theorem~\ref{thm:explicit-formula}. For non-principal $\chi$, partial summation of the tail of $\sum_n\Lambda(n)\chi(n)/n=-\frac{L'}L(1,\chi)$ (Theorem~\ref{thm:fe}(d)) gives, for the function $\widehat G_\chi$ of Definition~\ref{def:G},
+\[
+\widehat G_\chi(x)=-x\sum_{n>x}\frac{\Lambda(n)\chi(n)}n-\psi(x,\chi)=-x\int_x^\infty\frac{\psi(u,\chi)}{u^2}\,du ,
+\]
+smoother than $\psi(x,\chi)$ and of the same size; Chapter~\ref{ch:primes} controls the tail of $\widehat G_\chi$ through this formula.
+
+\emph{Example: the characters modulo $5$.} The residue $2$ generates $(\Zz/5)^\times$, so the characters are $\chi_k(2^m)=i^{km}$, $k=0,\dots,3$, with $\chi_k(-1)=\chi_k(4)=(-1)^k$: $\chi_2=(\cdot/5)$ is real and even, $\chi_1$ and $\chi_3=\bar\chi_1$ are complex and odd. With $\zeta_5=e^{2\pi i/5}$, $\tau(\chi_2)=\zeta_5-\zeta_5^2-\zeta_5^3+\zeta_5^4=2\cos72^\circ-2\cos144^\circ=\sqrt5$, so $\epsilon(\chi_2)=1$, while $\tau(\chi_1)=(\zeta_5-\zeta_5^4)+i(\zeta_5^2-\zeta_5^3)\approx-1.175571+1.902113\,i$ has modulus $\sqrt5$ and $\epsilon(\chi_1)=\tau(\chi_1)/(i\sqrt5)\approx0.850651+0.525731\,i$, of argument about $31.72^\circ$. The Jacobi sum $J(\chi_1,\chi_1)=\chi_1(2)\chi_1(4)+\chi_1(3)^2+\chi_1(4)\chi_1(2)=-1-2i$ has modulus $\sqrt5$, and Proposition~\ref{prop:dir-jacobi} gives $\tau(\chi_1)^2=\sqrt5\,J(\chi_1,\chi_1)$, so $\epsilon(\chi_1)^2=-\tau(\chi_1)^2/5=(1+2i)/\sqrt5$. At the centre the functional equation gives $\xi(\frac12,\chi_1)=\epsilon(\chi_1)\overline{\xi(\frac12,\chi_1)}$, since $\xi(\frac12,\bar\chi_1)=\overline{\xi(\frac12,\chi_1)}$; numerically $L(\frac12,\chi_1)\approx0.763748+0.216965\,i$ and $\xi(\frac12,\chi_1)=(5/\pi)^{3/4}\Gamma(\frac34)L(\frac12,\chi_1)\approx1.326169+0.376737\,i$, of argument about $15.86^\circ=\frac12\arg\epsilon(\chi_1)$. At $s=0$, $L(0,\chi)=-\frac1N\sum_{a=1}^Na\chi(a)$ gives $L(0,\chi_2)=0$, the trivial zero of the even character, and $L(0,\chi_1)=\frac{3+i}5\ne0$.
 
 \Concepts{dirichlet-character,character-orthogonality,character-order-subgroup,character-parity,primitive-character-conductor,induced-character,legendre-jacobi-symbol,quadratic-character-field,gauss-sum,jacobi-sum,dirichlet-l-function,l-function-imprimitive-factors,completed-dirichlet-l-function,functional-equation-dirichlet,l-nonvanishing-re-one,twisted-chebyshev}

@@ -1,6 +1,164 @@
 \chapter{The generalised Riemann Hypothesis and primes in progressions}\label{ch:p-grh}\SiteChapter{p-grh}
 
-The generalised Riemann Hypothesis asserts that the non-trivial zeros of Dirichlet L-functions also lie on the critical line. This chapter states it and explains what it means for primes in arithmetic progressions, together with the unconditional results, including the possible exceptional zero.
+The generalised Riemann Hypothesis asserts that the non-trivial zeros of Dirichlet L-functions also lie on the critical line. This chapter states it and explains what it means for primes in arithmetic progressions, together with the unconditional results, including the possible exceptional zero. Its half-plane form is the one from which the endgame (Chapter~\ref{ch:endgame}) derives the statements on the critical line, and the unconditional results, in the form collected in the last section, are the analytic inputs of the choice of auxiliary primes (Chapters~\ref{ch:primes} and~\ref{ch:hosts}). We use the notation of Chapter~\ref{ch:bg-analytic}, write $q$ for the modulus and $\pi(x;q,a)$ for the number of primes $p\le x$ with $p\equiv a\pmod q$, and put $\mathrm{li}(x)=\int_2^x dt/\log t$. The references are \cite{davenport}, \cite{montgomery-vaughan2007} and \cite{iwaniec-kowalski2004}.
+
+\section{The hypothesis}\label{sec:grh-statement}
+
+\begin{definition}\label{def:grh}
+The \emph{generalised Riemann Hypothesis} (GRH) is the statement: for every $q\ge1$ and every primitive character $\chi$ modulo $q$, every zero $\rho$ of $L(s,\chi)$ with $0<\Re\rho<1$ satisfies $\Re\rho=\frac12$.
+\end{definition}
+\meta{def:grh}{std}{third}{nt}{}{(background; not part of the formal chain)}{}
+
+For $q=1$ this is the Riemann Hypothesis (Definition~\ref{def:statement-rh}). Like RH, GRH is an open problem in the published, refereed literature. The Lean development discussed in Chapter~\ref{ch:g-claim} claims a proof of both; no complete written proof of that argument has been reviewed by a person.
+
+\begin{proposition}[equivalent forms]\Std\label{prop:grh-forms}
+The following are equivalent.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item GRH.
+\item For every Dirichlet character $\chi$, every zero of $L(s,\chi)$ in $0<\Re s<1$ lies on $\Re s=\frac12$.
+\item For every character $\chi$ modulo $q$, $L(s,\chi)\ne0$ for $\Re s>\frac12$, where $s=1$ is excluded for $\chi=\mathbf 1_q$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a)$\Leftrightarrow$(b): by Proposition~\ref{prop:induced}, $L(s,\chi)$ and $L(s,\chi^*)$ have the same zeros, with multiplicities, in the open strip, since $|\chi^*(p)p^{-s}|=p^{-\Re s}<1$ for $\Re s>0$. (b)$\Rightarrow$(c): in $\frac12<\Re s<1$ there are no zeros by (b), and on $\Re s\ge1$ non-vanishing at the regular points is unconditional (Theorem~\ref{thm:fe}(c)). (c)$\Rightarrow$(a): let $\chi$ be primitive, of modulus $q\ge3$, and $L(\rho,\chi)=0$ with $0<\Re\rho<\frac12$. The gamma factor is finite and non-zero in $\Re s>0$, so $\xi(\rho,\chi)=0$; by Theorem~\ref{thm:fe}(b), $\xi(1-\rho,\bar\chi)=0$, hence $L(1-\rho,\bar\chi)=0$, and conjugation gives $L(1-\bar\rho,\chi)=0$ with $\Re(1-\bar\rho)>\frac12$, contradicting (c). For $q=1$ argue in the same way with Theorem~\ref{thm:zeta-fe}.
+\end{proof}
+\meta{prop:grh-forms}{std}{third}{nt}{}{(background; the development's version of (c)$\Rightarrow$(b) is Proposition~\ref{prop:endgame})}{\cite{davenport}; \cite{montgomery-vaughan2007}}
+
+Symmetry about the critical line acts on one $L$-function, conjugation may exchange two: a zero $\frac35+10i$ of $L(s,\chi)$ would come with the zero $\frac25+10i$ of the same function and with the zero $\frac35-10i$ of $L(s,\bar\chi)$.
+
+\emph{Number fields.} For a number field $K$ with discriminant $d_K$ and $r_1$ real and $r_2$ pairs of complex embeddings, the Dedekind zeta function $\zeta_K(s)=\sum_{\mathfrak a\ne0}(N\mathfrak a)^{-s}=\prod_{\mathfrak p}(1-(N\mathfrak p)^{-s})^{-1}$ records the splitting of primes, and $\widehat\zeta_K(s)=|d_K|^{s/2}\Gamma_\R(s)^{r_1}\Gamma_\C(s)^{r_2}\zeta_K(s)$ continues meromorphically to $\C$ with simple poles at $s=0,1$ and satisfies $\widehat\zeta_K(s)=\widehat\zeta_K(1-s)$; its zeros are the non-trivial zeros of $\zeta_K$. The \emph{extended Riemann Hypothesis} (ERH) asserts that they lie on $\Re s=\frac12$ for every $K$; analogous statements are made for Hecke and automorphic $L$-functions, and the scope of a statement is fixed by the family it names \cite{neukirch1999,iwaniec-kowalski2004}. For abelian $K/\Q$, class field theory gives $\zeta_K(s)=\prod_{\chi^*}L(s,\chi^*)$ over the primitive characters attached to the characters of $\Gal(K/\Q)$, so GRH implies ERH for abelian fields, for example for $\zeta_{\Q(i)}(s)=\zeta(s)L(s,\chi_{-4})$; for non-abelian fields such as $\Q(\sqrt[3]2)$ higher-dimensional Galois representations occur. In this book GRH means Definition~\ref{def:grh}, for Dirichlet $L$-functions only.
+
+\section{Primes in arithmetic progressions}\label{sec:grh-primes}
+
+\begin{theorem}[Dirichlet]\Std\label{thm:grh-dirichlet}
+Let $(a,q)=1$. As $\sigma\to1^+$,
+\[
+\sum_{p\equiv a\bmod q}p^{-\sigma}=\frac1{\varphi(q)}\log\frac1{\sigma-1}+O_q(1);
+\]
+in particular the class of $a$ modulo $q$ contains infinitely many primes.
+\end{theorem}
+\begin{proof}
+For $\sigma>1$ the Euler product gives
+\[
+\log L(\sigma,\chi)=\sum_p\chi(p)p^{-\sigma}+\sum_p\sum_{m\ge2}\frac{\chi(p)^m}{mp^{m\sigma}},
+\]
+and the double sum is bounded by $\sum_pp^{-2}/(1-p^{-1})$. For $\chi=\mathbf 1_q$, $L(\sigma,\mathbf 1_q)$ is $\zeta(\sigma)$ times finitely many factors that are non-zero at $1$, so $\log L(\sigma,\mathbf 1_q)=\log\frac1{\sigma-1}+O(1)$. For $\chi\ne\mathbf 1_q$, $L(s,\chi)$ is holomorphic near $1$ and $L(1,\chi)\ne0$ (Theorem~\ref{thm:fe}(c)); the logarithm from the Euler product differs from an analytic logarithm near $1$ by a fixed multiple of $2\pi i$, so it stays bounded. Multiply by $\bar\chi(a)/\varphi(q)$ and sum over $\chi$: by orthogonality the weight of $p$ becomes the indicator function of $p\equiv a\pmod q$.
+\end{proof}
+\meta{thm:grh-dirichlet}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{davenport}; \cite{montgomery-vaughan2007}; \cite{apostol1976}}
+
+For complex $\chi$, $L(1,\chi)\ne0$ also follows from positivity: the product of all $L(\sigma,\chi)$ modulo $q$ is at least $1$ for $\sigma>1$, and its single pole cannot cancel zeros of both $L(s,\chi)$ and $L(s,\bar\chi)$. Real characters need the argument of Theorem~\ref{thm:fe}(c).
+
+\begin{theorem}[prime number theorem in progressions]\Std\label{thm:grh-pnt-ap}
+Let $(a,q)=1$.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item For fixed $q$, $\psi(x;q,a)\sim x/\varphi(q)$ and $\pi(x;q,a)\sim\mathrm{li}(x)/\varphi(q)$ as $x\to\infty$.
+\item If GRH holds, then $\psi(x;q,a)=x/\varphi(q)+O(\sqrt x\log^2x)$ uniformly for $x\ge2$ and $1\le q\le x$, with an absolute implied constant.
+\item Conversely, if $\psi(x;q,a)=x/\varphi(q)+O_q(\sqrt x\log^2x)$ for every $q$ and every $a$ prime to $q$, then GRH holds.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Sketch]
+(a) The function $\varphi(q)^{-1}\sum_\chi\bar\chi(a)\bigl(-\frac{L'}L(s,\chi)\bigr)$ has the coefficients $\Lambda(n)$ on the class of $a$ and $0$ elsewhere; by Theorem~\ref{thm:fe}(c), minus $1/(\varphi(q)(s-1))$ it is holomorphic on a neighbourhood of $\Re s\ge1$, and the analytic Tauberian theorem gives the first asymptotic. The prime powers contribute $O(\sqrt x\log^2x)$, and partial summation gives the second. (b) Apply the truncated explicit formula, (C4) of Theorem~\ref{thm:classical-inputs}, to each primitive $\chi^*\ne\mathbf 1_1$, and Theorem~\ref{thm:explicit-formula}(b) to $\zeta$. Each term $x^\rho/\rho$ has $|x^\rho|=\sqrt x$, and counting zeros in intervals of unit height and summing $1/|\rho|$ up to a height comparable to $x$ gives $O(\sqrt x\log^2(qx))$, the truncation error being within the same bound. Passing from $\chi^*$ to $\chi$ costs $O(\omega(q)\log x)$, and the coefficients $\bar\chi(a)/\varphi(q)$ have absolute values summing to $1$, so no factor $\varphi(q)$ is lost. (c) Multiplying by $\chi(a)$ and summing over $a$ gives $\psi(x,\chi)-\mathbf 1_{\chi=\mathbf 1_q}x=O_q(\sqrt x\log^2x)$. So $s\int_1^\infty(\psi(x,\chi)-\mathbf 1_{\chi=\mathbf 1_q}x)x^{-s-1}dx$, which equals $-\frac{L'}L(s,\chi)-\mathbf 1_{\chi=\mathbf 1_q}\frac s{s-1}$ for $\Re s>1$, is holomorphic in $\Re s>\frac12$, so $L(s,\chi)$ has no zeros there, and Proposition~\ref{prop:grh-forms} gives GRH.
+\end{proof}
+\meta{thm:grh-pnt-ap}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{davenport}; \cite{montgomery-vaughan2007}; \cite{iwaniec-kowalski2004}}
+
+Input (C6) of Theorem~\ref{thm:classical-inputs} is the case $q=8$ of (a), since $\mathrm{li}(U)/4\sim U/(4\log U)$. Even under GRH, (b) does not give a prime in every class for all $q\le x$, only an asymptotic when $x/\varphi(q)$ is large compared with $\sqrt x\log^2x$. Without GRH, an error term uniform in the modulus requires knowing how far to the left of $\Re s=1$ the zeros stay.
+
+\section{Zeros near the line \texorpdfstring{$\Re s=1$}{Re s=1}}\label{sec:grh-zero-free}
+
+\begin{theorem}[zero-free region]\Std\label{thm:grh-zero-free}
+There is an absolute, effectively computable $c>0$ such that for every primitive character $\chi$ modulo $q\ge3$ the region $\sigma\ge1-c/\log(q(|t|+2))$, $s=\sigma+it$, contains no zero of $L(s,\chi)$, with one possible exception: if $\chi$ is real, it may contain one simple real zero $\beta<1$.
+\end{theorem}
+\begin{proof}[Sketch]
+For $|z|=1$, $3+4\Re z+\Re(z^2)=2(1+\Re z)^2\ge0$. Insert $z=\chi(n)n^{-it}$, multiply by $\Lambda(n)n^{-\sigma}$ and sum: for $\sigma>1$,
+\[
+0\le-3\frac{\zeta'}{\zeta}(\sigma)-4\Re\frac{L'}L(\sigma+it,\chi)-\Re\frac{L'}L(\sigma+2it,\chi^2).
+\]
+In the partial-fraction expansion of $L'/L$ (Section~\ref{sec:zeta-hadamard}) a zero $\beta+it$ contributes $-4/(\sigma-\beta)$ to the middle term, the other zeros contribute non-positively, and the gamma factors, conductors and correction factors contribute $O(\log(q(|t|+2)))$; the pole of $\zeta$ contributes $3/(\sigma-1)$. If $\chi^2$ is non-principal, choosing $\sigma-1$ a small multiple of $1/\log(q(|t|+2))$, with $1-\beta$ smaller still, gives a contradiction, as for $\zeta$ (Theorem~\ref{thm:zero-free-zeta}). If $\chi^2$ is principal, the pole in the last term, of size $\Re(1/(\sigma-1+2it))$, is harmless unless $|t|$ is below a multiple of that scale; at low height the negative logarithmic derivative of $\zeta(s)L(s,\chi)$, with non-negative coefficients and a single pole, cannot accommodate two zeros very close to $1$, and non-real zeros come in conjugate pairs.
+\end{proof}
+\meta{thm:grh-zero-free}{std}{third}{nt}{}{(background; the form used later is (C2) of Theorem~\ref{thm:classical-inputs})}{\cite{davenport}; \cite{montgomery-vaughan2007}; \cite{iwaniec-kowalski2004}}
+
+For an imprimitive character one applies the theorem to the inducing primitive character; for modulus $1$ it is Theorem~\ref{thm:zero-free-zeta}. For $|t|\le T$ every zero other than the exceptional one satisfies $|x^\rho|\le x\exp(-c\log x/\log(q(T+2)))$. A larger $T$ reduces the truncation error of the explicit formula but weakens this decay; balancing the two gives the prime number theorem for characters, in the form (C2) of Theorem~\ref{thm:classical-inputs}, with the exceptional zero kept as a main term.
+
+\section{The exceptional zero}\label{sec:grh-exceptional}
+
+A possible real zero of Theorem~\ref{thm:grh-zero-free} is called \emph{exceptional}; which zeros qualify depends on the constant and on the conductor scale. Across a whole range of conductors there is still at most one.
+
+\begin{theorem}[Landau--Page]\Std\label{thm:grh-landau-page}
+There is an absolute effective $c_0>0$ such that for every $Q\ge3$ at most one primitive real non-principal character $\chi_E$ of conductor at most $Q$ has a real zero $\beta_E$ with $1-c_0/\log Q<\beta_E<1$. Such a zero is simple.
+\end{theorem}
+\begin{proof}
+Suppose that $\chi_1\ne\chi_2$ both have such zeros $\beta_1,\beta_2$. Their product, taken modulo the least common multiple of the conductors, is non-principal. The function
+\[
+F(s)=\zeta(s)L(s,\chi_1)L(s,\chi_2)L(s,\chi_1\chi_2)
+\]
+has
+\[
+-\frac{F'}F(s)=\sum_n\frac{\Lambda(n)(1+\chi_1(n))(1+\chi_2(n))}{n^s},
+\]
+with non-negative coefficients, and only $\zeta$ has a pole at $1$. For $1<\sigma\le2$, keeping the two zeros and dropping the other non-positive terms of the expansion,
+\[
+0\le-\frac{F'}F(\sigma)\le\frac1{\sigma-1}-\frac1{\sigma-\beta_1}-\frac1{\sigma-\beta_2}+C\log Q ,
+\]
+with $C$ absolute, since $\chi_1\chi_2$ has conductor at most $Q^2$. Put $\sigma=1+u/\log Q$ with $u>0$ small. For $c_0\le u/4$ the right side divided by $\log Q$ is at most $\frac1u-\frac2{u+u/4}+C=-\frac3{5u}+C<0$, a contradiction. Simplicity is part of Theorem~\ref{thm:grh-zero-free}.
+\end{proof}
+\meta{thm:grh-landau-page}{std}{third}{nt}{}{(background; the form used later is (C3) of Theorem~\ref{thm:classical-inputs})}{\cite{landau1918}; \cite{page1935}; \cite{davenport}}
+
+In the form used later this is (C3). Uniqueness is for primitive characters: all characters induced from $\chi_E$ share its zero, and moduli not divisible by its conductor are unaffected, whatever the distance of the zero from $1$. For $q$ divisible by that conductor the zero contributes $-\chi_E(a)x^{\beta_E}/(\beta_E\varphi(q))$ to $\psi(x;q,a)$, with $\chi_E$ induced to modulus $q$: it lowers half of the classes, raises the other half, and cancels over all classes. GRH would exclude it. In Chapter~\ref{ch:primes}, uniqueness means that in an average of quadratic characters over primes the squarefree classes needing separate treatment are controlled by one candidate conductor.
+
+\begin{theorem}[Siegel]\Std\label{thm:grh-siegel}
+For every $\eps>0$ there is $c(\eps)>0$ such that every primitive real non-principal character $\chi$ of conductor $q$ satisfies $L(1,\chi)\ge c(\eps)q^{-\eps}$, and every real zero $\beta\in(0,1)$ of $L(s,\chi)$ satisfies $1-\beta\ge c'(\eps)q^{-\eps}$. The constants are ineffective.
+\end{theorem}
+\begin{proof}[Sketch]
+Fix $\chi_1$ of conductor $q_1$ with a real zero $\beta_1>\frac34$, and for $\chi\ne\chi_1$ let $F(s)=\zeta(s)L(s,\chi_1)L(s,\chi)L(s,\chi_1\chi)$, whose coefficients $a_n$ are non-negative with $a_1=1$. Write $\sum_na_nn^{-\beta_1}e^{-n/X}$ as the integral of $\Gamma(w)F(w+\beta_1)X^w$ and shift to $\Re(w+\beta_1)=\frac12$; as $F(\beta_1)=0$ cancels the pole of $\Gamma$ at $w=0$, only the residue at $w=1-\beta_1$ is crossed. With $X=(Aq_1q)^B$ the new integral is less than half the sum, so the residue is bounded below: $L(1,\chi)\gg_{\chi_1}q^{-B(1-\beta_1)}/\log(2q_1q)$. If a zero with $B(1-\beta_1)<\eps/2$ exists, fix one; if none exists, the effective bound in the absence of such zeros gives the claim. The proof cannot tell which case occurs; this is the source of the ineffectivity. The bound for $\beta$ follows from $|L'(\sigma,\chi)|\ll\log^2q$ near $1$.
+\end{proof}
+\meta{thm:grh-siegel}{std}{third}{nt}{}{(background; the development proves the lower bound as \lean{siegelLower}, \lean{Formalism/LandauZeroFreeBounds/FinalSiegel.lean:17}, see Section~\ref{sec:classical-inputs})}{\cite{siegel1935}; \cite{davenport}; \cite{iwaniec-kowalski2004}}
+
+There is a weaker effective gap. A real primitive character is some $\chi_D$, and the class number formula (Theorem~\ref{thm:dir-quadratic-field}), with $h\ge1$, a regulator bounded below and boundedly many roots of unity, gives $L(1,\chi)\gg q^{-1/2}$ effectively; with the derivative bound, $1-\beta\gg q^{-1/2}(\log q)^{-2}$, which is (C8) of Theorem~\ref{thm:classical-inputs}.
+
+\begin{theorem}[Deuring--Heilbronn]\Std\label{thm:grh-deuring-heilbronn}
+Let $\chi_E$ be a primitive real non-principal character of conductor $q_E$ with a real zero $\beta_E$ near $1$, and $\delta=1-\beta_E$. There are effective absolute constants $c_1,c_2>0$ with the following property. Let $\chi$ be a primitive character of conductor $q$, possibly of modulus $1$, let $\rho=\beta+i\gamma\ne\beta_E$ be a non-trivial zero of $L(s,\chi)$, and $\mathcal L=\log(q_Eq(|\gamma|+2))$. If $\delta\mathcal L<c_1$, then
+\[
+1-\beta\ge c_2\min\Bigl\{1,\ \frac{\log(c_1/(\delta\mathcal L))}{\mathcal L}\Bigr\}.
+\]
+\end{theorem}
+\meta{thm:grh-deuring-heilbronn}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{deuring1933}; \cite{heilbronn1934}; \cite{iwaniec-kowalski2004}; \cite{montgomery-vaughan2007}}
+
+This is \emph{zero repulsion}: the closer $\beta_E$ is to $1$, the wider the region free of other zeros. With $F=\zeta(s)L(s,\chi_E)$, adding to $-F'/F$ the real part of its twist by $\chi(n)n^{-i\gamma}$ gives the coefficients $\Lambda(n)(1+\chi_E(n))(1+\Re(\chi(n)n^{-i\gamma}))\ge0$, and derivatives with alternating signs at real $\sigma>1$ keep them non-negative. In the expansion by zeros the pole and the exceptional zero nearly cancel, $0\le(\sigma-1)^{-m}-(\sigma-\beta_E)^{-m}\le m\delta(\sigma-1)^{-m-1}$, and a power-sum lower bound (Theorem~\ref{thm:turan}) makes the contribution of $\rho$ detectable for some $m$.
+
+\section{Uniformity in the modulus}\label{sec:grh-uniform}
+
+\begin{theorem}[Siegel--Walfisz]\Std\label{thm:grh-siegel-walfisz}
+For every $A>0$ there is $c_A>0$ such that, uniformly for $x\ge3$, $1\le q\le(\log x)^A$ and $(a,q)=1$,
+\[
+\psi(x;q,a)=\frac x{\varphi(q)}+O_A\bigl(xe^{-c_A\sqrt{\log x}}\bigr),
+\]
+and the same holds for $\pi(x;q,a)$ with the main term $\mathrm{li}(x)/\varphi(q)$, after reducing $c_A$. The constants are ineffective.
+\end{theorem}
+\begin{proof}[Sketch]
+Take the truncated explicit formula at height $T=\exp(\sqrt{\log x})$. In the permitted range $\log(q(T+2))\ll_A\sqrt{\log x}$, so by Theorem~\ref{thm:grh-zero-free} all zeros up to height $T$ except a possible $\beta_E$ have real part at most $1-c/\sqrt{\log x}$. This gives an effective estimate with the exceptional term $-\chi_E(a)x^{\beta_E}/(\beta_E\varphi(q))$ retained. By Theorem~\ref{thm:grh-siegel} with $\eps=1/(4A)$, $1-\beta_E\gg_A(\log x)^{-1/4}$, so $x^{\beta_E}\le x\exp(-c_A'(\log x)^{3/4})$, and the term is absorbed, at the cost of effectivity. Removing the prime powers and partial summation give the version for $\pi$.
+\end{proof}
+\meta{thm:grh-siegel-walfisz}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{siegel1935}; \cite{walfisz1936}; \cite{davenport}; \cite{montgomery-vaughan2007}}
+
+Since $\varphi(q)\le(\log x)^A$, this is a relative asymptotic in the whole range, with error $O_{A,B}(x/(\log x)^B)$ for every $B$. Keeping $A$ fixed matters: for $q=x^\theta$ the gap of Theorem~\ref{thm:grh-siegel} is only $x^{-\theta\eps}$, and $x^{-\theta\eps}\log x\to0$, so the exceptional term can no longer be absorbed.
+
+\begin{theorem}[Linnik]\Std\label{thm:grh-linnik}
+There are effective absolute constants $C,L>0$ such that for $q\ge2$ and $(a,q)=1$ the least prime $p(q,a)\equiv a\pmod q$ satisfies $p(q,a)\le Cq^L$.
+\end{theorem}
+\meta{thm:grh-linnik}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{linnik1944}; \cite{iwaniec-kowalski2004}}
+
+One weights the primes at the scale $x=q^L$ with a smooth non-negative weight; orthogonality gives the main term, and the explicit formula writes the rest as a sum over zeros. Counting the low zeros one function at a time costs powers of $\log q$, which a fixed power of $q$ cannot absorb; the log-free density estimate (Theorem~\ref{thm:log-free-density}) bounds the zeros near $\Re s=1$ by a power of $q^2T$ proportional to $1-\sigma$, which the factor $x^{\beta-1}$ outweighs for large $L$. With an exceptional zero the hardest classes have $\chi_E(a)=1$, where the main term is reduced to about $x-x^{\beta_E}/\beta_E$; repulsion (Theorem~\ref{thm:grh-deuring-heilbronn}) controls the other zeros relative to it, and the effective gap keeps it above the contribution of the prime powers. Under GRH, $x=Dq^2(\log2q)^4$ makes the main term, at least $x/q$, exceed the error $O(\sqrt x\log^2x)$ for large $D$, which gives an exponent close to $2$.
+
+\emph{Gallagher's theorem.} Many primes in one progression of large modulus require comparing the error with the actual main term, and when the exceptional term cannot be absorbed it is kept in the main term
+\[
+M(x;q,a)=\frac{\mathrm{li}(x)-\chi_E(a)\,\mathrm{li}(x^{\beta_E})}{\varphi(q)},
+\]
+where $\chi_E$ is an exceptional character induced to modulus $q$, the subtracted term being omitted if there is none. Gallagher deduced from his log-free density estimate a prime number theorem for large moduli with an error relative to such a main term \cite[Thm.~7]{gallagher1970}. The version used in Chapter~\ref{ch:primes}, for $8\mid q$, with the threshold $1-1/(8\log q)$ for the exceptional zero and the range $\log x\ge C_0\log q\log(\log q+2)$, is (C7) of Theorem~\ref{thm:classical-inputs}; its ranges differ from those of the original theorem. The pole gives the residue $x/\varphi(q)$ and the exceptional zero $-\chi_E(a)x^{\beta_E}/(\beta_E\varphi(q))$, which partial summation turns into $\mathrm{li}(x^{\beta_E})$, as $\frac d{dx}\mathrm{li}(x^{\beta_E})=x^{\beta_E-1}/\log x$. The log-free density estimate and, in the exceptional case, repulsion bring the other zeros below the reduced main term, and conductor and truncation height give the decay scale $\log x/(\log q+\sqrt{\log x})$, that is, the two exponentials of (C7). On $(X,2X]$ with $\chi_E(a)=1$ the main term $\varphi(q)^{-1}\int_X^{2X}(1-e^{-(1-\beta_E)\log t})\,dt/\log t$ is about $(1-\beta_E)X/\varphi(q)$ or $X/(\varphi(q)\log X)$ as $(1-\beta_E)\log X$ is small or large, and a relative estimate has to work at both scales.
+
+\emph{Example.} Take the hypothetical values $\beta_E=0.9999$ and $x=e^{1000}$. In the weighted count the exceptional term has, relative to the ordinary main term $x/\varphi(q)$, the size
+\[
+\frac{x^{\beta_E-1}}{\beta_E}=\frac{e^{-0.1}}{0.9999}\approx0.90493 .
+\]
+A class with $\chi_E(a)=1$ keeps about $0.09507$ of the ordinary main term, and a class with $\chi_E(a)=-1$ has about $1.90493$ of it. An error of a tenth of $x/\varphi(q)$ would be harmless in the second class and would swamp the whole main term of the first; an error relative to $M(x;q,a)$, as in (C7), is small in both. Over finite fields (Chapter~\ref{ch:p-function-field}) the corresponding square-root bound is a theorem.
 
 \section{The inputs in the form used later}\label{sec:classical-inputs}
 
@@ -37,4 +195,4 @@ with $\mathfrak m=(\mathrm{li}(X)-\chi_1(b)\,\mathrm{li}(X^{\beta_1}))/\varphi(M
 
 \emph{The code's inputs.} The code proves its analytic inputs and cites none of them, and its versions differ from (C5)--(C8). In place of (C8) it proves Siegel's theorem in full, $|L(1,\chi)|\ge c(\eps)M^{-\eps}$ for real non-principal $\chi$ modulo $M$ (\lean{siegelLower}, \lean{FinalSiegel.lean:17}), with the consequence $\beta\le1-c(\eps)M^{-\eps}$ for real zeros (\lean{excBound}). It uses this with $\eps=1$, that is $1-\beta\ge c/M$. In place of (C5) it proves the count $CQ^{1/4}$ just mentioned. Chapter~\ref{ch:primes} follows \A's reconstruction with the inputs as stated here, and says where the code's route differs.
 
-\Expansion{grh-dirichlet,extended-riemann-hypothesis,dirichlet-theorem-primes-ap,pnt-arithmetic-progressions,zero-free-region-dirichlet,exceptional-zero-landau-page,siegel-theorem,deuring-heilbronn,siegel-walfisz,linnik-theorem,gallagher-pnt-progressions}{the English pages of the website chapter \cid{p-grh}, to be condensed.}
+\Concepts{grh-dirichlet,extended-riemann-hypothesis,dirichlet-theorem-primes-ap,pnt-arithmetic-progressions,zero-free-region-dirichlet,exceptional-zero-landau-page,siegel-theorem,deuring-heilbronn,siegel-walfisz,linnik-theorem,gallagher-pnt-progressions}
