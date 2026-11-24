@@ -22,9 +22,9 @@
 
 ## 在本问题中的作用
 
-自守表示的 \(L\) 函数推广了 \(\zeta\) 与 Dirichlet \(L\) 函数，对它们的广义黎曼猜想是本问题最一般的形式（[[extended-riemann-hypothesis]]、[[automorphic-l-functions]]）。
+自守表示的 \(L\) 函数推广了 \(\zeta\) 与 Dirichlet \(L\) 函数，对它们的广义黎曼猜想是本问题最一般的形式（[[extended-riemann-hypothesis]]、[[regular-algebraic-representations]]）。
 
-在证明路线里，自守形式在三处出现。在[链的记账](#/book/part-chain)中，链在全定号酉群之间进行，自守形式是有限个格类上的取值于紧群表示的函数，theta 提升把一个群上的形式送到另一个群上（[[automorphic-forms-definite-unitary]]、[[global-theta-lift]]）。在[阿基米德侧](#/book/part-archimedean)，非定号酉群上的 Poincaré 级数是尖形式，它们的 Petersson 内积控制周期配对的大小（[[petersson-inner-product]]、[[frame-theorem]]）。在 [Galois 侧](#/book/part-galois)，用到 CM 域上 \(\mathrm{GL}_n\) 的正则代数尖自守表示的 Galois 表示，以及定号酉群到 \(\mathrm{GL}_n\) 的基变换（[[cuspidal-reps-dev]]、[[base-change-unitary-gl]]）。
+在证明路线里，自守形式在三处出现。在[链的记账](#/book/part-chain)中，链在全定号酉群之间进行，自守形式是有限个格类上的取值于紧群表示的函数，theta 提升把一个群上的形式送到另一个群上（[[automorphic-forms-definite-unitary]]、[[global-theta-lift]]）。在[阿基米德侧](#/book/part-archimedean)，非定号酉群上的 Poincaré 级数是尖形式，它们的 Petersson 内积控制周期配对的大小（[[pretrace-formula]]、[[frame-theorem]]）。在 [Galois 侧](#/book/part-galois)，用到 CM 域上 \(\mathrm{GL}_n\) 的正则代数尖自守表示的 Galois 表示，以及定号酉群到 \(\mathrm{GL}_n\) 的基变换（[[weak-local-global-lg]]、[[base-change-unitary-gl]]）。
 
 ## 出处
 

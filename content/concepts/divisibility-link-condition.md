@@ -18,7 +18,7 @@ s_u(w)=\sum_{j=1}^m\bigl(\operatorname{gain}_j(w)+F_j(w)-E_{u,j}(w)\bigr),\qquad
 8. 对每次提升 \(j\)，\(\bigl|\sum_w\sigma(w,E_{u,j}(w))-A\log(g_0g_1)\bigr|\le CB_0\)；
 9. 对任意两个词，\(\bigl|(h_u+A\log T_u)-(h_{u'}+A\log T_{u'})\bigr|\le C(|T|aL_a+mB_0)\)。
 
-条件要求对一切充分大的 \(x\) 与一切成员成立，常数一致。它的条件形式是：若扭位处的整性损失满足 \(\sum_w\ell_we_w\eta_j(w)\le D_0Cx^\varepsilon(B_0+N_c)\)（[[link-condition-ln]]），并且一个关于扭位的覆盖条件成立，则上述条件成立。这九条在数学上是不同的陈述，代码把 (A3) 的前提 1 与 (A4) 及其他几条装进了同一个条件。
+条件要求对一切充分大的 \(x\) 与一切成员成立，常数一致。它的条件形式是：若扭位处的整性损失满足 \(\sum_w\ell_we_w\eta_j(w)\le D_0Cx^\varepsilon(B_0+N_c)\)（[[loss-at-twisted-places]]），并且一个关于扭位的覆盖条件成立，则上述条件成立。这九条在数学上是不同的陈述，代码把 (A3) 的前提 1 与 (A4) 及其他几条装进了同一个条件。
 
 引理 1（除过之后的整性）。设 \(\langle\ ,\ \rangle\colon U\times U'\to\mathbb L\) 双线性，\(\Lambda\subset U\)、\(R\subset U'\) 是格，对每个位 \(w\) 取 \(R_w\) 在 \(\mathcal O_w\) 上的一组生成元 \(\mathrm{Gen}_w\)。若整数 \(z_w\)（几乎全为 \(0\)）使得对 \(y\in\Lambda\)、\(y'\in\mathrm{Gen}_w\)，\(\langle y,y'\rangle=0\) 或 \(v_w\langle y,y'\rangle\ge z_w\)，则对 \(I=\prod_w\mathfrak p_w^{-z_w}\)，\(\langle I\Lambda,R\rangle\subset\mathcal O_{\mathbb L}\)。若某处等号可以取到，\(\mathfrak p_{w_0}^{-1}I\Lambda\) 就没有这个性质。
 

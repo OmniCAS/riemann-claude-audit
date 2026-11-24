@@ -64,7 +64,7 @@ E(z,s)=\sum_{(m,n)\ne(0,0)}\frac{(\operatorname{Im}z)^s}{|mz+n|^{2s}}=\frac\pi{s
 
 可除性一侧（惰性素数）与大小一侧（CM 周期）给出同一个线性项，这是方法能够成立的原因。如果 \(\lambda_1\ne\operatorname{Re}\ell(\chi_C)\)，间隙会多出 \((\operatorname{Re}\ell(\chi_C)-\lambda_1)\,mA\)；除以样本的总权重 \(N_Tmb\) 之后，这一项约为 \((\operatorname{Re}\ell(\chi_C)-\lambda_1)\,x\)，与要证明的 \(x^{1/2+O(\varepsilon)}\) 相比是灾难性的。常数 \(v\) 也必须一致：它在 (A4) 中经 \(\log\Omega\)、在 (A6) 中经水平的计数以相反的符号出现，在结论中消去。所以大小估计中出现的必须是宿主域的周期 \(\Omega\)（\(v=\tfrac12\operatorname{rd}_E\)），而不只是 \(K_0\) 上 CM 曲线的周期（\(v=\tfrac12\sqrt d\)）：两者相差相对差积的贡献 \(\log(\operatorname{rd}_E/\sqrt d)\)，若只有一侧用了它，每次求导都会多出这个常数，同样留下 \(x\) 量级的误差。
 
-相消之后，记账的结论变成间隙的上界。在路线中，这个上界在尺度的大小之下被一个误差括号吸收（[[three-error-shapes]]）；核心不等式再对平移与顶平均，把间隙变成 \(G_{\operatorname{cyc}\psi}(x)\) 的上界（[[core-inequality]]、[[gap-bound-top-inequality]]）。大小一侧的周期在[周期映射的高度与 CM 周期](#/book/a-heights)一章（[[cm-mean-period]]、[[chowla-selberg-formula]]）。
+相消之后，记账的结论变成间隙的上界。在路线中，这个上界在尺度的大小之下被一个误差括号吸收（[[three-error-shapes]]）；核心不等式再对平移与顶平均，把间隙变成 \(G_{\operatorname{cyc}\psi}(x)\) 的上界（[[core-inequality]]、[[gap-bound-top-inequality]]）。命题 2 第一式的证明对任何基本判别式都成立（单位根的个数 \(w\) 在留数与常数项中同时出现而消去），与 Lerch 公式和函数方程合起来就是 [[chowla-selberg-formula]]；它在大小一侧给出的常数见 [[cm-mean-period]]。
 
 ## 出处
 

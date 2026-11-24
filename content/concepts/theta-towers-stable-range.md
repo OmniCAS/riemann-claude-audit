@@ -24,7 +24,7 @@
 
 Rallis 的塔是“沿一串群反复提升”最接近的经典先例。这条路线的链与它有两点不同。第一，链中的空间 \(X_0\subset X_1\subset\dots\subset X_m\) 都是全定号的，整体上没有迷向向量，维数每步增加 \(t+1\)，不是添加双曲平面，所以链不是 Witt 塔（在有限位上局部地看，增加的部分含有双曲平面）。第二，按上面的计算，链只有第一步在有限位处稳定，所以稳定范围的非零性定理不能直接用于链的每一步。路线中列与周期的非零性另有来源：Poincaré 级数的 Gram 矩阵对角占优，以及格对的 theta 函数本身不为零（[[frame-theorem]]、[[column-chain]]）。
 
-稳定范围的定理以另一种形式进入路线：从标准定号的 \(U(n)\) 到 \(U(d)\)（\(d\) 超过一个阈值）的提升存在，用于 [Galois 侧](#/book/part-galois) 的构造（[[theta-lift-nonvanishing]]）。记录一侧比较两个 theta 积分时，去掉一个双曲平面使比较常数乘上一个部分 \(L\) 值，这是塔上的步进关系，没有找到文献（[[theta-integral-agreement]]）。协体积与 theta 级数指数的计算、提升与形式之间的同余，也可能涉及这类关系（[[covolume-congruence-idea]]）。
+稳定范围的定理以另一种形式进入路线：从标准定号的 \(U(n)\) 到 \(U(d)\)（\(d\) 超过一个阈值）的提升存在，用于 [Galois 侧](#/book/part-galois) 的构造（[[theta-lift-nonvanishing]]）。记录一侧比较两个 theta 积分时，去掉一个双曲平面使比较常数乘上一个部分 \(L\) 值，这是塔上的步进关系，没有找到文献（[[theta-integral-agreement]]）。协体积与 theta 级数指数的计算、提升与形式之间的同余，也可能涉及这类关系（[[cusp-form-covolume-bound]]）。
 
 ## 出处
 

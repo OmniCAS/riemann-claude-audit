@@ -1,10 +1,10 @@
 ## Definition
 
-Let \(E\) be a number field, \(\ell\) a prime and \(i\ge1\). \(\text{Ш}^1(E,\mathbb Q_\ell/\mathbb Z_\ell(i))\) is the Tate–Shafarevich group of the Tate twist \(\mathbb Q_\ell/\mathbb Z_\ell(i)\) ([[sha-of-tate-twist]]); when it is finite, \(\operatorname{len}\) denotes its length as a \(\mathbb Z_\ell\)-module, that is, the \(\ell\)-adic valuation of its order.
+Let \(E\) be a number field, \(\ell\) a prime and \(i\ge1\). \(\text{Ш}^1(E,\mathbb Q_\ell/\mathbb Z_\ell(-i))\) is the Tate–Shafarevich group of the Tate twist \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) ([[sha-of-tate-twist]]; the Galois group acts through \(\chi_{\mathrm{cyc}}^{-i}\)); when it is finite, \(\operatorname{len}\) denotes its length as a \(\mathbb Z_\ell\)-module, that is, the \(\ell\)-adic valuation of its order.
 
-Definition (\(\text{Ш}\) budget). Let \(t\ge1\) and \(B>0\). \(E\) satisfies the **\(\text{Ш}\) budget** with parameters \((t,B)\) if \(\text{Ш}^1(E,\mathbb Q_\ell/\mathbb Z_\ell(i))\) is finite for every prime \(\ell\) and \(0<i<t\), and
+Definition (\(\text{Ш}\) budget). Let \(t\ge1\) and \(B>0\). \(E\) satisfies the **\(\text{Ш}\) budget** with parameters \((t,B)\) if \(\text{Ш}^1(E,\mathbb Q_\ell/\mathbb Z_\ell(-i))\) is finite for every prime \(\ell\) and \(0<i<t\), and
 \[
-\sum_\ell\log\ell\sum_{1\le i<t}\operatorname{len}\text{Ш}^1\bigl(E,\mathbb Q_\ell/\mathbb Z_\ell(i)\bigr)\le B ,
+\sum_\ell\log\ell\sum_{1\le i<t}\operatorname{len}\text{Ш}^1\bigl(E,\mathbb Q_\ell/\mathbb Z_\ell(-i)\bigr)\le B ,
 \]
 the sum running over all primes \(\ell\) (equivalently, the sum over every finite set of primes is at most \(B\)).
 
@@ -14,7 +14,7 @@ At a scale \(x\), the host requirement \(R_\psi\) ([[supply-theorem]]) asks this
 
 Proposition (how the budget is absorbed). Suppose the host field satisfies the \(\text{Ш}\) budget with parameters \((t,\sqrt b)\), and put \(B_0=2nmb\,x^{\varepsilon}\). For every lift \(j\) (\(1\le j\le m\)) the loss condition (LN) bounds the loss of integrality \(\eta_j\) at the twisted places by
 \[
-\eta_j\le D_0\Bigl(C\bigl(x^{\varepsilon}B_0+\log^2x\cdot N_c\bigr)+\sum_\ell\log\ell\sum_{1\le i<t}\operatorname{len}\text{Ш}^1\bigl(E,\mathbb Q_\ell/\mathbb Z_\ell(i)\bigr)\Bigr),
+\eta_j\le D_0\Bigl(C\bigl(x^{\varepsilon}B_0+\log^2x\cdot N_c\bigr)+\sum_\ell\log\ell\sum_{1\le i<t}\operatorname{len}\text{Ш}^1\bigl(E,\mathbb Q_\ell/\mathbb Z_\ell(-i)\bigr)\Bigr),
 \]
 where \(D_0\) is a positive integer of the data and \(C\) a constant: the \(\text{Ш}\) term occurs once per lift, multiplied by the same \(D_0\) as the other terms. When \(\log^2x\le x^\varepsilon\), the budget gives the defect bound (DB): \(\eta_j\le D_0(|C|+1)\,x^{\varepsilon}(B_0+N_c)\). In each lift the \(\text{Ш}\) term is at most \(D_0\sqrt b\), while the allowance is at least \(D_0x^{\varepsilon}B_0=D_0\cdot2nmb\,x^{2\varepsilon}\), a margin of a factor \(2nm\,x^{2\varepsilon}\sqrt b\).
 
@@ -26,7 +26,7 @@ which is [[three-error-shapes|the third error shape]] and is compatible with the
 
 ## Proof
 
-Proposition. By the budget, the \(\text{Ш}\) term is at most \(\sqrt b\). \(b=e^{x^\varepsilon}\ge1\) gives \(\sqrt b\le b\), and \(n,m\ge1\) give \(b\le B_0\le x^\varepsilon(B_0+N_c)\); \(\log^2x\le x^\varepsilon\) gives \(C(x^\varepsilon B_0+\log^2x\,N_c)\le|C|\,x^\varepsilon(B_0+N_c)\). Adding gives (DB); the full proof is on [[defect-bound-from-hv]]. Summed over the \(m\) lifts, the \(\text{Ш}\) terms total at most \(mD_0\sqrt b\); the bound (DB) has the shape of the term \(c_Dm(B_0+N_c)x^{e_D\varepsilon}\) of the error of (A4), and how \(D_0\) is absorbed into the constant and the exponent \(e_D\) is not traced here.
+Proposition. By the budget, the \(\text{Ш}\) term is at most \(\sqrt b\). \(b=e^{x^\varepsilon}\ge1\) gives \(\sqrt b\le b\), and \(n,m\ge1\) give \(b\le B_0\le x^\varepsilon(B_0+N_c)\); \(\log^2x\le x^\varepsilon\) gives \(C(x^\varepsilon B_0+\log^2x\,N_c)\le|C|\,x^\varepsilon(B_0+N_c)\). Adding gives (DB); the full proof is on [[loss-at-twisted-places]]. Summed over the \(m\) lifts, the \(\text{Ш}\) terms total at most \(mD_0\sqrt b\); the bound (DB) has the shape of the term \(c_Dm(B_0+N_c)x^{e_D\varepsilon}\) of the error of (A4), and how \(D_0\) is absorbed into the constant and the exponent \(e_D\) is not traced here.
 
 Corollary. By the choice of the scale, \(N_T\ge\tfrac12\delta_1n=\tfrac12x^{-\varepsilon/8}n\), so \(2nm\,x^\varepsilon/N_T\le4m\,x^{9\varepsilon/8}\); then use \(m\le2\sqrt{x\delta_1}\le x^{1/2+\varepsilon/2}\) for large \(x\). The size of \(B_0/a\) follows from \(a=xb\), \(n\approx x^{2+8\varepsilon}\) and \(m\approx x^{1/2}\).
 

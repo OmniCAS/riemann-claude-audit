@@ -37,7 +37,7 @@ h(\varphi)=\frac1{|P|}\sum_{v\in P}\log\|\varphi\|_v^2 .
 
 ## 在本问题中的作用
 
-[[frame-theorem]] 证明的第二步用的就是它：源格中斜率高于 \(s-\tau\) 的 Harder–Narasimhan 段，经周期配对送进目标格 \(R^\vee\) 中斜率至少为 \(s-\tau\) 的台阶。框架定理给出[链的记账](#/book/part-chain)中的不等式 (A3)（[[seven-inequalities]]），对实际格的应用见 [[slope-inequality-actual-lattices]]。
+[[frame-theorem]] 证明的第二步用的就是它：源格中斜率高于 \(s-\tau\) 的 Harder–Narasimhan 段，经周期配对送进目标格 \(R^\vee\) 中斜率至少为 \(s-\tau\) 的台阶。框架定理给出[链的记账](#/book/part-chain)中的不等式 (A3)（[[seven-inequalities]]），对实际格的应用见 [[frame-theorem]]。
 
 ## 出处
 

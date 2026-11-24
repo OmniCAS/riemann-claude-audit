@@ -1,0 +1,22 @@
+Descent cost S(H) = sum_(k<=H) v_l(u^k - 1), u a generator of (Z/l^2)^*, H <= 3000
+
+l =   3: least generator u = 2, three more u = [405533, 529454, 647093]; formula and bound hold for all H; max S(H)/(H l/(l-1)^2) = 0.9995 (u = 2, H = 1458, S = 1093); gamma(pi^k) = u^k pi^k mod pi^(k+1) for k <= 12: True
+l =   5: least generator u = 2, three more u = [237862, 457967, 843242]; formula and bound hold for all H; max S(H)/(H l/(l-1)^2) = 0.9997 (u = 2, H = 2500, S = 781); gamma(pi^k) = u^k pi^k mod pi^(k+1) for k <= 12: True
+l =   7: least generator u = 3, three more u = [379858, 457649, 793294]; formula and bound hold for all H; max S(H)/(H l/(l-1)^2) = 0.9996 (u = 3, H = 2058, S = 400); gamma(pi^k) = u^k pi^k mod pi^(k+1) for k <= 12: True
+l =  11: least generator u = 2, three more u = [222340, 229863, 611014]; formula and bound hold for all H; max S(H)/(H l/(l-1)^2) = 0.9992 (u = 2, H = 1210, S = 133); gamma(pi^k) = u^k pi^k mod pi^(k+1) for k <= 12: True
+l =  13: least generator u = 2, three more u = [106398, 701825, 805261]; formula and bound hold for all H; max S(H)/(H l/(l-1)^2) = 0.9995 (u = 2, H = 2028, S = 183); gamma(pi^k) = u^k pi^k mod pi^(k+1) for k <= 12: True
+l =  17: least generator u = 3, three more u = [191349, 480103, 793481]; formula and bound hold for all H; max S(H)/(H l/(l-1)^2) = 0.9965 (u = 3, H = 272, S = 18); gamma(pi^k) = u^k pi^k mod pi^(k+1) for k <= 12: True
+l =  29: least generator u = 2, three more u = [277578, 564213, 959984]; formula and bound hold for all H; max S(H)/(H l/(l-1)^2) = 0.9988 (u = 2, H = 812, S = 30); gamma(pi^k) = u^k pi^k mod pi^(k+1) for k <= 12: True
+l = 101: least generator u = 2, three more u = [228614, 594558, 765931]; formula and bound hold for all H; max S(H)/(H l/(l-1)^2) = 0.9901 (u = 2, H = 100, S = 1); gamma(pi^k) = u^k pi^k mod pi^(k+1) for k <= 12: True
+
+Sample values for l = 11, u = 2:
+  H =     9: M =    0, S(H) =    0 = 0 + v_11(0!) = 0 + 0; bound H*11/100 = 0.99
+  H =    10: M =    1, S(H) =    1 = 1 + v_11(1!) = 1 + 0; bound H*11/100 = 1.10
+  H =    20: M =    2, S(H) =    2 = 2 + v_11(2!) = 2 + 0; bound H*11/100 = 2.20
+  H =   100: M =   10, S(H) =   10 = 10 + v_11(10!) = 10 + 0; bound H*11/100 = 11.00
+  H =   110: M =   11, S(H) =   12 = 11 + v_11(11!) = 11 + 1; bound H*11/100 = 12.10
+  H =  1000: M =  100, S(H) =  109 = 100 + v_11(100!) = 100 + 9; bound H*11/100 = 110.00
+  H =  1100: M =  110, S(H) =  120 = 110 + v_11(110!) = 110 + 10; bound H*11/100 = 121.00
+  H =  2000: M =  200, S(H) =  219 = 200 + v_11(200!) = 200 + 19; bound H*11/100 = 220.00
+
+96000 pairs (u, H) checked; all identities exact.

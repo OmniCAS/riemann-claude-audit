@@ -42,7 +42,7 @@ Conclusion: the conditions of all five statements make the conventional values h
 ## Role in this problem
 
 - **The endgame.** This site's `rh_of_right` reflects a zero with \(\operatorname{Re}s<\tfrac12\) to \(1-s\); the functional equation `riemannZeta_one_sub` requires \(s\notin\{0,-1,-2,\dots\}\) and \(s\neq1\), because \(\Gamma\) and \(\zeta\) take conventional values at these points. The proof excludes them one by one (\(\zeta(0)=-\tfrac12\neq0\)), and comparator accepted it ([[endgame-reduction]]) {{status:certified}}.
-- **Elsewhere in the development.** Intermediate definitions of the development may also reach conventional values; Part VI discusses one example, where placeholder values play no role in (LG) ([[junk-values-inert]]) {{status:paper}}.
+- **Elsewhere in the development.** Intermediate definitions of the development may also reach conventional values; Part VI discusses one example, where placeholder values play no role in (LG) ([[partial-llc]]) {{status:paper}}.
 - **The general rule for reading.** For every division, logarithm, derivative or continuation, first ask what value it takes at the boundary, then check whether the conditions of the statement exclude the boundary ([[statement-faithfulness]]).
 
 ## Common pitfalls

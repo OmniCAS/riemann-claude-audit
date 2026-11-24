@@ -32,7 +32,7 @@ U(V)=\{g\in\mathrm{GL}_E(V):\ h(gx,gy)=h(x,y)\},
 
 ## 在本问题中的作用
 
-这条路线中的 theta 提升是 CM 扩张 \(E/F\) 上 Hermite 空间的酉群之间的提升（[[iterated-theta-lifts]]）。路线用五族空间：提升链用全定的 \(X_j\)，\(\dim X_j=k+j(t+1)\)；记录的 Weil 数据用 \(Y_j\)（在每个实位上的符号差为 \((r+jt-\lfloor\tfrac{m-j}2\rfloor,\lfloor\tfrac{m-j}2\rfloor)\)，\(r=k+m-1\)）、\(W_j\)（秩 \(r\)，符号差 \((k+j-1,m-j)\)）、全定的 \(V_j\)（秩 \(r+t\)）与 \(X'\)；每个空间都带一个幺模格（[[hermitian-lattices]]）。Weil 表示作用在 (b) 中辛空间的极化上，对偶对是 \((Y_j,Y_{j+1})\)、\((Y_{m-1},X')\) 与 \((V_j,W_j)\)（[[reductive-dual-pairs]]、[[weil-representation]]）。分裂位处 \(U\cong\mathrm{GL}_n\) 是 Satake 参数与 Hecke 算子所在之处（[[unramified-satake]]）；实位处的符号差决定实群是紧的 \(U(n)\) 还是 \(U(p,q)\)，前者给出[[definite-unitary-groups|全定酉群]]。
+这条路线中的 theta 提升是 CM 扩张 \(E/F\) 上 Hermite 空间的酉群之间的提升（[[iterated-theta-lifts]]）。路线用五族空间：提升链用全定的 \(X_j\)，\(\dim X_j=k+j(t+1)\)；记录的 Weil 数据用 \(Y_j\)（在每个实位上的符号差为 \((r+jt-\lfloor\tfrac{m-j}2\rfloor,\lfloor\tfrac{m-j}2\rfloor)\)，\(r=k+m-1\)）、\(W_j\)（秩 \(r\)，符号差 \((k+j-1,m-j)\)）、全定的 \(V_j\)（秩 \(r+t\)）与 \(X'\)；每个空间都带一个幺模格（[[hermitian-lattices]]）。Weil 表示作用在 (b) 中辛空间的极化上，对偶对是 \((Y_j,Y_{j+1})\)、\((Y_{m-1},X')\) 与 \((V_j,W_j)\)（[[reductive-dual-pairs]]、[[weil-representation]]）。分裂位处 \(U\cong\mathrm{GL}_n\) 是 Satake 参数与 Hecke 算子所在之处（[[smooth-representations]]）；实位处的符号差决定实群是紧的 \(U(n)\) 还是 \(U(p,q)\)，前者给出[[definite-unitary-groups|全定酉群]]。
 
 ## 出处
 

@@ -30,7 +30,7 @@ K\otimes_{\mathbb Q}\mathbb R\;\cong\;\mathbb R^{r_1}\times\mathbb C^{r_2}.
 
 ## 在本问题中的作用
 
-这条路线中的格都定义在某个数域的整数环上。记账所比较的格（[[seven-inequalities]]）放在一个包含宿主域的全复 Galois 数域 \(K\) 上。格在每个无穷位上带一个 Hermite 度量；全复时无穷位都是复位，共 \(n_K/2\) 个，每个复位一个框架矩阵（[[hermitian-frames-realisation]]）。斜率按 \(n_K\) 归一化（[[normalised-slopes]]），所以在次数随尺度增长的数域上，格的斜率仍可以互相比较。路线中具体出现的数域是虚二次域 \(\mathbb Q(\sqrt{-d})\)（[[quadratic-fields]]）、分圆域的子域（[[cyclotomic-fields]]）以及作为宿主的 CM 域（[[chi-field]]）。
+这条路线中的格都定义在某个数域的整数环上。记账所比较的格（[[seven-inequalities]]）放在一个包含宿主域的全复 Galois 数域 \(K\) 上。格在每个无穷位上带一个 Hermite 度量；全复时无穷位都是复位，共 \(n_K/2\) 个，每个复位一个框架矩阵（[[hermitian-frames-realisation]]）。斜率按 \(n_K\) 归一化（[[normalised-slopes]]），所以在次数随尺度增长的数域上，格的斜率仍可以互相比较。路线中具体出现的数域是虚二次域 \(\mathbb Q(\sqrt{-d})\)（[[quadratic-fields]]）、分圆域的子域（[[cyclotomic-fields]]）以及作为宿主的 CM 域（[[sha-window-bound-v]]）。
 
 ## 出处
 

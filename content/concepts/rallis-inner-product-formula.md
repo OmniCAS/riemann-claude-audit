@@ -15,7 +15,7 @@ Z(s,f_1,f_2,\Phi)=\int_{G(\mathbb A)}\Phi\bigl(\delta\,(g,1),s\bigr)\,\langle\pi
 \[
 Z(s,f_1,f_2,\Phi)=\frac{L^S(s+\tfrac12,\pi\times\chi)}{d^S(s)}\prod_{v\in S}Z_v(s),
 \]
-这是 \(\pi\) 的标准 \(L\) 函数（即 \(\pi\) 到 \(\mathrm{GL}_n(\mathbb A_E)\) 的基变换的 \(L\) 函数，用 \(\chi\) 扭）的积分表示（[[automorphic-l-functions]]）。
+这是 \(\pi\) 的标准 \(L\) 函数（即 \(\pi\) 到 \(\mathrm{GL}_n(\mathbb A_E)\) 的基变换的 \(L\) 函数，用 \(\chi\) 扭）的积分表示（[[regular-algebraic-representations]]）。
 
 ### Rallis 内积公式
 

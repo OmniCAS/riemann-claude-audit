@@ -8,7 +8,7 @@ In the formal statements, (LG) and \((\mathrm{LLC}^-)\) are themselves proved (i
 
 The chain. From the inputs upwards there are nine steps:
 
-1. (LG) implies (V): the bound on windows for the Tate–Shafarevich groups of Tate twists ([[sha-window-bound-v]]). (LG) is used here once more ([[lg-used-twice]]).
+1. (LG) implies (V): the bound on windows for the Tate–Shafarevich groups of Tate twists ([[sha-window-bound-v]]). (LG) is used here once more ([[weak-local-global-lg]]).
 2. The literature statements, (LG) and \((\mathrm{LLC}^-)\) fill two bundles of inputs: the bundle \(P\) of unitary-group hypotheses ([[unitary-group-hypotheses]]) and the local theta inputs; from them come the agreement of theta integrals in towers and the local matching ([[theta-integral-agreement]]), and the covolume bound.
 3. The statement on Green's regular characters in \(P\) implies Green's parametrisation (G) ([[statement-g-green]]).
 4. The items of Step 2 and \((\mathrm{LLC}^-)\) imply that the master list \(H(N_{\mathrm{LN}},\mathrm{DS})\) has an element ([[master-hypothesis-list]]).

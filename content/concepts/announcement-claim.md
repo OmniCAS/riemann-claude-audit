@@ -27,9 +27,9 @@
 | 13 | Bost 斜率不等式 | 有 | [[bost-slope-idea]] |
 | 14 | 每次提升的“代价”，先验停在 \(\tfrac23\) | 按角色 | [[iterated-lifts-multiplicity-idea]] |
 | 15 | 跨 Hecke 特征粘合整结构 | 有 | [[descent-integral-forms]] |
-| 16 | 相对迹公式与投影 Poincaré 级数 | 部分 | [[relative-trace-formula-idea]] |
+| 16 | 相对迹公式与投影 Poincaré 级数 | 部分 | [[near-orthogonality-theorem-s]] |
 | 17 | 无法用扭消去的上同调类，Vandiver 的弱化 | 有 | [[vandiver-weakening-idea]] |
-| 18 | 协体积、theta 级数的指数、提升间的同余 | 有 | [[covolume-congruence-idea]] |
+| 18 | 协体积、theta 级数的指数、提升间的同余 | 有 | [[cusp-form-covolume-bound]] |
 | 19 | 用 Behrend 构造选取 Iwasawa 塔 | 有 | [[host]] |
 | 20 | GRH | 有 | [[timeline-final-grh]] |
 

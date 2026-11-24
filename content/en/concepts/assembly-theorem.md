@@ -4,7 +4,7 @@ The assembly theorem combines "each link condition holds for families that are l
 
 Link conditions. The following nine are conditions on a family \(\mathcal F\) (and a parameter \(C_H\)); "eventually" means for all large \(x\) and all members at \(x\); \(\ell_w=\log N(w)/[\mathbb L:\mathbb Q]\), \(e_w\) is the ramification index, \(\eta_j(w)\) is the defect of the \(j\)-th lift at a twisted place \(w\), and \(D_0\) is the common dimension.
 
-1. (LN) ([[link-condition-ln]]): eventually, whenever the Tate–Shafarevich groups of the host are finite, the twisting defect of every lift \(j\) satisfies
+1. (LN) ([[loss-at-twisted-places]]): eventually, whenever the Tate–Shafarevich groups of the host are finite, the twisting defect of every lift \(j\) satisfies
 \[
 \sum_{w\ \text{twisted}}\ell_we_w\eta_j(w)\le d_{Z_0}(j)\Bigl(C\bigl(fmbL^2+(\log x)^2N_c\bigr)+\sum_l\log l\sum_{1\le e<t}\operatorname{length}\text{Ш}_l(E,e)\Bigr).
 \]
@@ -14,7 +14,7 @@ Link conditions. The following nine are conditions on a family \(\mathcal F\) (a
 5. \((L_{\mathrm{DIV}})_t\): under (Tu) and (D), \((L\eta)\) and (DB) imply \((L_{\mathrm{DIV}})\) with error exponent \(C_{\mathrm{abs}}\varepsilon\) ([[divisibility-link-condition]]); here (DB) says that eventually \(\sum_{w\ \text{twisted}}\ell_we_w\eta_j(w)\le D_0\,C\,x^{\varepsilon}(B_0+N_c)\).
 6. \((L\nu)\) and the \(\mu\)-rank condition: under the choice conditions \(\mathrm{Ch}(C_0,C_H)\), the lattices have full rank and the \(\mu\)-rank condition holds.
 7. (LG) ([[link-condition-lg]]): the gain estimates.
-8. (LS) ([[link-condition-ls]]): under (Tu), Hilbert–Schmidt near-orthogonality with parameters at most \(\exp(-x^{\varepsilon/8})\).
+8. (LS) ([[near-orthogonality-theorem-s]]): under (Tu), Hilbert–Schmidt near-orthogonality with parameters at most \(\exp(-x^{\varepsilon/8})\).
 9. (Lgl) ([[global-link-proof]]): under (Tu) and (D), the choice conditions and the global inputs \((\mathrm{LG})\wedge(\mathrm{LS})\wedge(\mathrm{LIRR})\wedge(L_{\mathrm{DIV}})\wedge(L\mu)\) imply that there are constants with which (TC) holds, with exponents \(e_D,e_L\), at all large \(x\) in \(\mathcal W(\mathcal F)\).
 
 Here \((L\mu)\) is R1: \(\bigl|\mu(N_u)-\mu(N_u^H)-\sum_w\sigma(w,\mathrm{sg}_u(w))\bigr|\le C\,X''\).
@@ -41,7 +41,7 @@ Step 3, the defect bound (DB). By (b), \(\mathcal F\in\mathcal E\), so by (c) it
 \[
 \sum_w\ell_we_w\eta_j(w)\le D_0\bigl(C(fmb\,y^2+(\log x)^2N_c)+V\bigr)\le D_0\bigl(|C|\,y(B_0+N_c)+V\bigr).
 \]
-Moreover \(V\le\sqrt b\le b\le B_0\le y(B_0+N_c)\), since \(b\ge1\), \(fmy\ge1\) and \(N_c\ge0\). So (DB) holds with constant \(|C|+1\). This is [[defect-bound-from-hv]].
+Moreover \(V\le\sqrt b\le b\le B_0\le y(B_0+N_c)\), since \(b\ge1\), \(fmy\ge1\) and \(N_c\ge0\). So (DB) holds with constant \(|C|+1\). This is [[loss-at-twisted-places]].
 
 Step 4, divisibility and slopes. From \((L_{\mathrm{DIV}})_t\), (Tu), (D), \((L\eta)\) and (DB) we get \((L_{\mathrm{DIV}})\). From \((L_{\mathrm{DIV}})\), full rank, the \(\mu\)-rank condition, the bound for \(\log T_u\) that follows from (Tu) and the bound for \(\log D_\Gamma\) that follows from (D), we get \((L\mu)\): the lattice \(N_u\) is defined as \(N_u^H\) times the fractional ideal \(\prod_w\mathfrak P_w^{-\lfloor e_w\mathrm{sg}_u(w)\rfloor}\), and by the formula for modifications at finite places ([[slope-modification-finite-places]]) its slope differs from \(\mu(N_u^H)+\sum_w\sigma(w,\mathrm{sg}_u(w))\) only through rounding; the gains vanish at primes above \(X''\), and \(\log T_u\), \(\log D_\Gamma(u)\) are at most a constant times \(X''\), so the difference is at most \(C\,X''\).
 

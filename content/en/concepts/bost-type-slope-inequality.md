@@ -37,7 +37,7 @@ The effect of averaging shows only with several places. \(K=\mathbb Q(\zeta_8)\)
 
 ## Role in this problem
 
-The second step of the proof of [[frame-theorem]] is exactly this: the Harder–Narasimhan pieces of the source lattices with slope above \(s-\tau\) are sent by the period pairings into the step of the target lattice \(R^\vee\) of slope at least \(s-\tau\). The frame theorem gives inequality (A3) of [the accounting of the chain](#/book/part-chain) ([[seven-inequalities]]); its application to the actual lattices is [[slope-inequality-actual-lattices]].
+The second step of the proof of [[frame-theorem]] is exactly this: the Harder–Narasimhan pieces of the source lattices with slope above \(s-\tau\) are sent by the period pairings into the step of the target lattice \(R^\vee\) of slope at least \(s-\tau\). The frame theorem gives inequality (A3) of [the accounting of the chain](#/book/part-chain) ([[seven-inequalities]]); its application to the actual lattices is [[frame-theorem]].
 
 ## Sources
 

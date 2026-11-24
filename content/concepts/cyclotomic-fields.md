@@ -28,7 +28,7 @@ U=\Bigl\{a\bmod1104:\ a\equiv\pm1\pmod{16},\ \Bigl(\frac a3\Bigr)=\Bigl(\frac a{
 
 ## 在本问题中的作用
 
-宿主域是分圆域 \(\mathbb Q(\zeta_N)\) 的子域，\(N=Q_Sqd\)，\(2^{e+2}\mid Q_S\)，由形如上面的子群 \(U\) 定义（[[host-field-existence]]、[[chi-field]]）。所以它不需要 Kronecker–Weber 定理：Galois 群、Frobenius 元与惯性群都由定理 1 从 \((\mathbb Z/N)^\times\) 读出。路线用的正是这个读法：\((\mathbb Z/N)^\times\) 到 Galois 群的满同态与 \(\sigma_a\) 相容，把 \(-1\) 送到复共轭，并把模 \(Q_Sq\) 为 \(1\) 的类送进 \(d\) 处的二阶惯性群（[[host]]）。对 \(\zeta\)，惯性素数的表按 Frobenius 的两个分量排列：列是 \(p\) 模 \(N\) 的 \(2\) 幂部分的类（模 \(\pm1\)），行是 \((p/q)\)（[[balance-identity]]）。宿主域的特征经定理 2 成为本原 Dirichlet 特征，对 Galois 群平均后出现的 \(G_\chi\) 就是这些特征的平滑 Chebyshev 函数；保留的是 \(\psi\) 的幂，其余是扭 \(\xi(\cdot/q)^a(\cdot/d)^b\)，要由辅助素数的选取控制（[[good-pair-of-primes]]）。
+宿主域是分圆域 \(\mathbb Q(\zeta_N)\) 的子域，\(N=Q_Sqd\)，\(2^{e+2}\mid Q_S\)，由形如上面的子群 \(U\) 定义（[[host-field-existence]]、[[sha-window-bound-v]]）。所以它不需要 Kronecker–Weber 定理：Galois 群、Frobenius 元与惯性群都由定理 1 从 \((\mathbb Z/N)^\times\) 读出。路线用的正是这个读法：\((\mathbb Z/N)^\times\) 到 Galois 群的满同态与 \(\sigma_a\) 相容，把 \(-1\) 送到复共轭，并把模 \(Q_Sq\) 为 \(1\) 的类送进 \(d\) 处的二阶惯性群（[[host]]）。对 \(\zeta\)，惯性素数的表按 Frobenius 的两个分量排列：列是 \(p\) 模 \(N\) 的 \(2\) 幂部分的类（模 \(\pm1\)），行是 \((p/q)\)（[[balance-identity]]）。宿主域的特征经定理 2 成为本原 Dirichlet 特征，对 Galois 群平均后出现的 \(G_\chi\) 就是这些特征的平滑 Chebyshev 函数；保留的是 \(\psi\) 的幂，其余是扭 \(\xi(\cdot/q)^a(\cdot/d)^b\)，要由辅助素数的选取控制（[[good-pair-of-primes]]）。
 
 ## 出处
 

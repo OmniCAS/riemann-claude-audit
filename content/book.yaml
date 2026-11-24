@@ -914,30 +914,18 @@ parts:
     zh: 阿基米德侧
     en: The archimedean side
   intro:
-    zh: '这一部讲大小一侧：格映射的高度、目标格的协体积与斜率的平均。theta 级数是 Gauss 型的，它们的范数由 Gauss 积分算出（\(\|z^a\|^2=a!\)），所以每次提升的范数对数可以精确到线性项；[[period-map-height|周期映射的高度]]不超过 \(m\) 次提升的范数对数之和，每次提升在大小一侧只付一次代价，这是不等式 (A4) 的阿基米德一侧。线性项的常数是
-      CM 曲线的平均周期，由 Chowla–Selberg 公式给出，其中的 \(\tfrac{L''}{L}(1,\chi)\) 恰与惰性素数恒等式中的项相消（[[cm-mean-period]]）：可除性一侧与大小一侧给出同一个线性项，这是方法能够成立的原因。
-
-
-      目标格是酉 Shimura 簇上尖点形式的格，它的斜率由一条有效的算术 Hilbert–Samuel 不等式与深覆盖上平均高度的一致下界控制（[[cusp-form-covolume-bound]]）。经典的算术 Hilbert–Samuel 定理是渐近的，误差依赖于簇，这里需要的是对水平一致的形式。单个映射只控制目标的最大斜率，所以论证用许多映射，每个词一个，并证明不同词的投影 Poincaré
-      级数近乎正交；[[frame-theorem|框架定理]]把这种近正交变成平均斜率的下界，即不等式 (A3)。
-
-
-      需要的背景在本部开头三章：酉群上的自守形式、离散序列与迹公式，Shimura 簇与阿贝尔簇，Hilbert–Schmidt 框架与算术相交理论。在整条路线中，协体积界是最依赖尚未还原到已发表定理的算术几何的一处。'
-    en: 'This part treats the size side: heights of lattice maps, the covolume of the target lattice, and averages of slopes. Theta series are Gaussian, so their norms are computed by Gaussian integrals
-      (\(\|z^a\|^2=a!\)), and the logarithm of the norm of each lift is known through its linear term; [[period-map-height|the height of the period map]] is at most the sum of the logarithms of the norms
-      of the \(m\) lifts, so each lift is paid for once on the size side, and this is the archimedean side of the inequality (A4). The constant of the linear term is the mean period of the CM curve, given
-      by the Chowla–Selberg formula, and its term \(\tfrac{L''}{L}(1,\chi)\) cancels exactly against the term of the inert-prime identity ([[cm-mean-period]]): the divisibility side and the size side produce
-      the same linear term, and this is why the method can work at all.
-
-
-      The target lattice is a lattice of cusp forms on a unitary Shimura variety, and its slope is controlled by an effective arithmetic Hilbert–Samuel inequality and a lower bound for mean heights on deep
-      covers that is uniform in the level ([[cusp-form-covolume-bound]]). The classical arithmetic Hilbert–Samuel theorem is asymptotic, with an error that depends on the variety; what is needed here is
-      a form uniform in the level. One map controls only the largest slope of its target, so the argument uses many maps, one for each word, and shows that the projected Poincaré series of different words
-      are nearly orthogonal; [[frame-theorem|the frame theorem]] turns this near-orthogonality into a lower bound for the mean slope, the inequality (A3).
-
-
-      The background is in the first three chapters of this part: automorphic forms on unitary groups, the discrete series and trace formulas; Shimura varieties and abelian varieties; Hilbert–Schmidt frames
-      and arithmetic intersection theory. Of the whole route, the covolume bound is the place that rests most on arithmetic geometry not yet reduced to published theorems.'
+    zh: 这一部讲记账的大小一侧：周期映射的高度、形式格的协体积与目标格的平均斜率。每次提升在大小一侧只付一次代价：一个词的周期配对的高度不超过 \(m\) 次提升范数对数之和，而单项式的 Gauss 范数 \(\|z^a\|^2=a!\) 使每次的贡献为 \(\operatorname{ph}(a_t)-a_t\log\Omega\)。常数 \(\log\Omega\) 是由 Chowla–Selberg
+      公式给出的 CM 周期，其中的 \(\frac{L'}L(1,\chi_{-d})\) 与惰性素数恒等式中的同一项相消（[[cm-mean-period]]）：可除性一侧与大小一侧给出同一个线性项。目标的斜率上方由酉 Shimura 簇上尖点形式格的协体积界封顶，路线声称它在对水平一致的形式下成立，而经典的算术 Hilbert–Samuel 定理给不出这种形式（[[cusp-form-covolume-bound]]）；下方由[[frame-theorem|框架定理]]在平均意义下控制，路线由酉群上
+      Poincaré 级数的近正交这一声称的陈述推出它的假设（[[near-orthogonality-theorem-s]]）。近正交中的常数 \(\Gamma_P=\exp(C_\Gamma m^5fx^\varepsilon)\) 确定了词的个数，并经由它确定整个构造的大小 \(k\approx x^{9/2}\)、\(n\approx x^2\)。需要的背景在本部开头三章。协体积界依赖未读的内部包
+      PC-1 与 PC-2，近正交背后的计数依赖未读的 PC-5 包。
+    en: 'This part treats the size side of the accounting: the heights of the period maps, the covolumes of the lattices of forms, and the mean slope of the target lattice. Each lift is paid for once on
+      the size side: the height of the period pairing of a word is at most the sum over the \(m\) lifts of the logarithms of their norms, and the Gaussian norms of monomials, \(\|z^a\|^2=a!\), make each
+      contribution \(\operatorname{ph}(a_t)-a_t\log\Omega\). The constant \(\log\Omega\) is the CM period given by the Chowla–Selberg formula, and its term \(\frac{L''}L(1,\chi_{-d})\) cancels against the
+      inert-prime identity ([[cm-mean-period]]): the divisibility side and the size side produce the same linear term. The slope of the target is capped by a covolume bound for lattices of cusp forms on
+      unitary Shimura varieties, which the route claims in a form uniform in the level that the classical arithmetic Hilbert–Samuel theorem does not give ([[cusp-form-covolume-bound]]); it is bounded below
+      on average by the [[frame-theorem]], whose hypotheses the route derives from a claimed near-orthogonality of Poincaré series on a unitary group ([[near-orthogonality-theorem-s]]). The constant \(\Gamma_P=\exp(C_\Gamma
+      m^5fx^\varepsilon)\) of that near-orthogonality fixes the number of words and through it the sizes \(k\approx x^{9/2}\) and \(n\approx x^2\) of the whole construction. The background is in the first
+      three chapters. The covolume bound rests on the unread internal packages PC-1 and PC-2, and the counting behind the near-orthogonality on the unread package PC-5.'
   chapters:
   - id: a-bg-automorphic
     title:
@@ -946,23 +934,16 @@ parts:
     background: true
     spine: parts/05-archimedean/19-background.tex
     intro:
-      zh: 这一章讲 \(\mathrm U(p,q)\) 的表示、最低 \(K\) 型与全纯离散序列、形式维数、Petersson 内积，以及迹公式、相对迹公式与预迹公式。框架定理一章中 Poincaré 级数的 Gram 矩阵就用这些来算：把内积展开后，单位元给出与形式维数成比例的主项，其余双陪集是误差项。
-      en: 'This chapter covers representations of \(\mathrm U(p,q)\), lowest \(K\)-types and the holomorphic discrete series, formal degrees, the Petersson inner product, and the trace formula, the relative
-        trace formula and the pre-trace formula. The Gram matrices of Poincaré series in the chapter on the frame theorem are computed with these: after unfolding the inner product, the identity element
-        gives a main term proportional to the formal degree, and the other double cosets are error terms.'
+      zh: 这一章收集阿基米德侧用到的实酉群表示论与自守形式：群 \(\mathrm U(p,q)\) 及其对称域，离散序列及其 Harish-Chandra 参数、最低 \(K\) 型与形式维数，以及 Poincaré 级数的展开，由它得到 Petersson 公式、预迹公式与相对迹公式。在框架定理一章中，不同词的 Poincaré 级数的 Gram 算子就这样计算：单位陪集给出主项，其中一个质量与形式维数相消，其余陪集是误差项。记账中的词本身就是离散序列的
+        Harish-Chandra 参数。
+      en: 'This chapter collects what the archimedean side uses from the representation theory of real unitary groups and from automorphic forms: the groups \(\mathrm U(p,q)\) and their symmetric domains,
+        the discrete series with their Harish-Chandra parameters, lowest \(K\)-types and formal degrees, and the unfolding of Poincaré series, which leads to Petersson''s formula, the pre-trace formula
+        and the relative trace formula. In the chapter on the frame theorem the Gram operators of the Poincaré series of different words are computed in this way: the identity coset gives a main term in
+        which a mass cancels against the formal degree, and the other cosets are error terms. The words of the accounting are themselves Harish-Chandra parameters of discrete series.'
     sections:
-    - petersson-inner-product
     - unitary-groups-upq
-    - lowest-k-type
-    - holomorphic-discrete-series
-    - formal-degree
-    - arthur-selberg-trace-formula
-    - relative-trace-formula
-    - pretrace-formula
-    - real-reductive-groups
-    - harish-chandra-modules
-    - infinitesimal-character
     - discrete-series
+    - pretrace-formula
   - id: a-bg-shimura
     title:
       zh: Shimura 簇与阿贝尔簇
@@ -970,24 +951,17 @@ parts:
     background: true
     spine: parts/05-archimedean/19-background.tex
     intro:
-      zh: 这一章讲 Chowla–Selberg 公式与 CM 阿贝尔簇，阿贝尔簇与阿贝尔概形、Grothendieck–Messing 理论与晶体比较，Shimura 簇、酉 Shimura 簇与 Siegel 模空间、环面紧化，以及 nef 与 big 线丛、Kawamata–Viehweg 消没与奇点解消。尖点形式的格与它的协体积就在这些簇上。
-      en: This chapter covers the Chowla–Selberg formula and CM abelian varieties, abelian varieties and abelian schemes, Grothendieck–Messing theory and crystalline comparison, Shimura varieties, unitary
-        Shimura varieties and the Siegel moduli space, toroidal compactifications, and nef and big line bundles, Kawamata–Viehweg vanishing and resolution of singularities. The lattices of cusp forms and
-        their covolumes live on these varieties.
+      zh: 这一章讲 Chowla–Selberg 公式，带复乘的阿贝尔簇与阿贝尔概形，形变与晶体比较，Siegel 与酉的 Shimura 簇及其环面紧化，以及 Kawamata–Viehweg 消没定理与奇点解消。Chowla–Selberg 公式在这里由 Kronecker 极限公式与 Lerch 公式证明，用的正是主项抵消中的那个计算；它算出大小一侧的 CM 周期。路线界定其协体积的尖点形式格位于酉
+        Shimura 簇上，这些簇是阿贝尔簇的模空间；消没定理是那里所用的有效 Hilbert–Samuel 不等式的工具。
+      en: This chapter covers the Chowla–Selberg formula, abelian varieties and abelian schemes with complex multiplication, deformations and the crystalline comparison, Shimura varieties, Siegel and unitary,
+        with their toroidal compactifications, and the vanishing theorem of Kawamata and Viehweg together with resolution of singularities. The Chowla–Selberg formula is proved here from Kronecker's limit
+        formula and Lerch's formula, by the same computation that cancels the main terms; it evaluates the CM period of the size side. The lattices of cusp forms whose covolumes the route bounds live on
+        unitary Shimura varieties, which are moduli spaces of abelian varieties, and the vanishing theorems are tools of the effective Hilbert–Samuel inequality used there.
     sections:
     - chowla-selberg-formula
-    - cm-abelian-varieties
     - abelian-varieties
-    - abelian-schemes
-    - grothendieck-messing
-    - crystalline-comparison-abelian
     - shimura-varieties
-    - unitary-shimura-varieties
-    - siegel-moduli-space
-    - toroidal-compactification
-    - nef-big-line-bundles
     - kawamata-viehweg-vanishing
-    - resolution-of-singularities
   - id: a-bg-arakelov
     title:
       zh: Hilbert–Schmidt 框架与算术相交理论
@@ -995,32 +969,28 @@ parts:
     background: true
     spine: parts/05-archimedean/19-background.tex
     intro:
-      zh: 这一章讲 Hilbert–Schmidt 范数与近紧框架，以及算术簇、算术 Chow 群与循环的高度、Chow 形式、算术 Hilbert–Samuel 定理与算术体积。前者是框架定理的语言，后者控制尖点形式格的协体积。
-      en: This chapter covers Hilbert–Schmidt norms and near-tight frames, and arithmetic varieties, arithmetic Chow groups and heights of cycles, Chow forms, the arithmetic Hilbert–Samuel theorem and arithmetic
-        volumes. The former is the language of the frame theorem; the latter controls the covolumes of lattices of cusp forms.
+      zh: 这一章讲 Hilbert–Schmidt 范数与近紧框架，以及路线用到的那部分 Arakelov 几何：算术簇、算术 Chow 群、高度、Chow 形式、算术体积与算术 Hilbert–Samuel 定理。前者是框架定理的语言，其证明核心的秩引理在这里证明。后者控制尖点形式格的协体积；路线需要对水平一致的 Hilbert–Samuel 定理，而经典的定理是渐近的，误差依赖于簇，给不出这种形式。
+      en: 'This chapter covers Hilbert–Schmidt norms and near-tight frames, and the parts of Arakelov geometry the route uses: arithmetic varieties, arithmetic Chow groups, heights, Chow forms, arithmetic
+        volumes and the arithmetic Hilbert–Samuel theorem. The first is the language of the frame theorem, and the rank lemma at the core of its proof is proved here. The second controls the covolumes of
+        lattices of cusp forms; the route needs a form of the Hilbert–Samuel theorem uniform in the level, which the classical theorem, asymptotic with an error that depends on the variety, does not give.'
     sections:
     - hilbert-schmidt-frames
-    - arithmetic-varieties
-    - arithmetic-chow-groups
-    - arithmetic-degree-heights
-    - chow-forms
     - arithmetic-hilbert-samuel
-    - arithmetic-volume
   - id: a-heights
     title:
       zh: 周期映射的高度与 CM 周期
       en: Heights of the period maps and the CM period
     spine: parts/05-archimedean/20-heights.tex
     intro:
-      zh: 一个词的周期配对是链上 \(m\) 次提升的复合再接上与另一个酉群上形式的配对，所以它的高度不超过各次提升范数对数之和：每次提升在大小一侧贡献一次，链长在这一侧也扮演重数的角色。这给出 (A4) 中的项 \(m\,\mathrm{ph}(a_t)\)，其中 \(\mathrm{ph}(y)=y\log y-y\)。常数 \(\log\Omega\) 是 CM 椭圆曲线的平均对数周期，由
-        Chowla–Selberg 公式给出，其中的 \(\tfrac{L'}{L}(1,\chi_{-d})\) 与惰性素数恒等式中的同一项相消。
+      zh: 一个词的周期配对是链上 \(m\) 次提升的复合，再接上与第二个酉群上形式的配对，所以它的高度不超过这些映射范数对数之和。由在 \(0\) 处导数的 Gauss 大小，每次提升贡献 \(\operatorname{ph}(a_t)-a_t\log\Omega\)，\(\operatorname{ph}(y)=y\log y-y\)，这给出 (A4) 中的 \(m\,\operatorname{ph}(a_t)\)：链长在大小一侧同样起重数的作用。常数
+        \(\log\Omega\) 是 CM 周期，即 Kronecker 极限公式的类平均按宿主域的根判别式修正，由 Chowla–Selberg 公式也是 \(\Gamma\) 值的组合；其中的 \(\frac{L'}L(1,\chi_{-d})\) 与惰性素数恒等式中的同一项相消。经典的估计在这里证明；路线的高度不等式是代码中的定理，它的证明有书面重构，但没有读完。
       en: 'The period pairing of a word is the composite of the \(m\) lifts of its chain followed by a pairing with forms on a second unitary group, so its height is at most the sum of the logarithms of
-        the norms of the lifts: each lift contributes once on the size side, and the chain length plays the role of the multiplicity here too. This gives the term \(m\,\mathrm{ph}(a_t)\) of (A4), where
-        \(\mathrm{ph}(y)=y\log y-y\). The constant \(\log\Omega\) is the mean logarithmic period of the CM elliptic curve, given by the Chowla–Selberg formula, and its term \(\tfrac{L''}{L}(1,\chi_{-d})\)
-        cancels against the same term of the inert-prime identity.'
+        the norms of these maps. By the Gaussian size of derivatives at \(0\) each lift contributes \(\operatorname{ph}(a_t)-a_t\log\Omega\), with \(\operatorname{ph}(y)=y\log y-y\), and this gives the
+        term \(m\,\operatorname{ph}(a_t)\) of (A4): the length of the chain acts as a multiplicity on the size side as well. The constant \(\log\Omega\) is the CM period, the class mean of Kronecker''s
+        limit formula corrected by the root discriminant of the host field, and by the Chowla–Selberg formula a combination of values of \(\Gamma\); its term \(\frac{L''}L(1,\chi_{-d})\) cancels against
+        the inert-prime identity. The classical estimates are proved here; the height inequality of the route is a theorem in the code whose proof has been reconstructed in writing but not read through.'
     sections:
     - cm-mean-period
-    - image-height
     - period-map-height
   - id: a-covolume
     title:
@@ -1028,68 +998,84 @@ parts:
       en: Covolumes of lattices of cusp forms
     spine: parts/05-archimedean/21-covolume.tex
     intro:
-      zh: 目标格是酉 Shimura 簇上深水平尖点形式的格，它的斜率由线丛的算术体积控制。这一章陈述所需的两条输入：一条常数与水平无关的有效算术 Hilbert–Samuel 不等式，以及签名 \((p,q)\) 的深覆盖上平均高度的一致下界。两者都不是经典定理，因为经典的算术 Hilbert–Samuel 定理只是渐近的。
-      en: 'The target lattice is a lattice of cusp forms of deep level on a unitary Shimura variety, and its slope is controlled by arithmetic volumes of line bundles. This chapter states the two inputs
-        that are needed: an effective arithmetic Hilbert–Samuel inequality with constants independent of the level, and a uniform lower bound for mean heights on deep covers in signature \((p,q)\). Neither
-        is a classical theorem, since the classical arithmetic Hilbert–Samuel theorem is only asymptotic.'
+      zh: 目标格是深水平酉 Shimura 簇上尖点形式的格，它的最大斜率需要上界，seesaw 中间各层形式格的斜率需要下界。路线声称这些界由两条不是经典定理的陈述推出：常数与水平无关的有效算术 Hilbert–Samuel 不等式，以及签名 \((p,q)\)（\(q\ge1\)，\(p\ge2q+1\)）的深覆盖上平均体积斜率的下界；后者对水平的一致性来自好素数处的一个精确局部恒等式与素数截断的极限。书面重构追到两个无人读过的内部包，\(q\ge2\)
+        时没有已知文献；在整条路线中，这一步最依赖尚未还原到已发表定理的算术几何。
+      en: 'The target lattice is a lattice of cusp forms on a unitary Shimura variety of deep level; its largest slope must be bounded above, and the slopes of the lattices of forms at the intermediate
+        levels of the seesaw bounded below. The route claims these bounds from two statements that are not classical theorems: an effective arithmetic Hilbert–Samuel inequality with constants independent
+        of the level, and a lower bound for mean volume slopes on deep covers in signature \((p,q)\) with \(q\ge1\) and \(p\ge2q+1\), made uniform in the level by an exact local identity at good primes
+        and a limit in a prime cut-off. The written reconstruction reaches two internal packages that nobody has read, and for \(q\ge2\) no reference is known; of the whole route, this step rests most on
+        arithmetic geometry not yet reduced to published theorems.'
     sections:
     - cusp-form-covolume-bound
-    - covolume-congruence-idea
   - id: a-frame
     title:
       zh: 近正交与框架定理
       en: Near-orthogonality and the frame theorem
     spine: parts/05-archimedean/22-frame.tex
     intro:
-      zh: 许多源格 \(N_u\)（每个词一个）映入同一个目标格；框架定理说，只要这些映射在一个复位处联合起来近乎等距，目标格的斜率就不会比源格的平均斜率低很多，这就是记账中的 (A3)。所需的近等距是酉群上投影 Poincaré 级数 Gram 算子的 Hilbert–Schmidt 估计：对角块接近单位，非对角块很小。注意像并不近乎正交，因为它们的维数之和超过目标的维数；被控制的是每一块
-        \(B_u^*B_{u'}\)。
-      en: 'Many source lattices \(N_u\), one for each word, map into the same target lattice; the frame theorem says that if the maps are jointly almost isometric at one complex place, the slope of the
-        target cannot be much below the mean slope of the sources, and this is (A3) of the accounting. The near-isometry needed is a Hilbert–Schmidt estimate for the Gram operators of projected Poincaré
-        series on a unitary group: the diagonal blocks are close to the identity and the off-diagonal blocks are small. The images are not nearly orthogonal, since their dimensions add up to more than the
-        dimension of the target; what is controlled is every block \(B_u^*B_{u''}\).'
+      zh: 许多源格（每个词一个）映入同一个目标格。框架定理说，只要这些映射在一个复位处合起来近乎等距，目标的斜率就不会比源格的平均斜率低很多，这就是记账中的 (A3)；它在这里由 Harder–Narasimhan 理论、Bost 不等式、一个位处的秩引理与分层公式证明。近等距由 Theorem S 提供，即酉群上投影 Poincaré 级数近正交这一声称的陈述：每一块 \(B_u^*B_{u'}\)
+        都与一般位置的子空间中一样小，但这些像并不近乎正交，因为它们的维数之和超过目标的维数。Theorem S 中的常数 \(\Gamma_P=\exp(C_\Gamma m^5fx^\varepsilon)\) 必须盖过一个轨道计数常数；它确定词的个数，并迫使基秩 \(k\approx x^{9/2}\) 与 \(n\approx x^2\)（宿主域次数的四分之一）。Theorem S 背后的计数被重构到一个无人读过的格计数包。
+      en: 'Many source lattices, one for each word, map into the same target lattice. The frame theorem says that if the maps are jointly almost isometric at one complex place, the slope of the target is
+        not much below the mean slope of the sources, and this is (A3) of the accounting; it is proved here from Harder–Narasimhan theory, Bost''s inequality, a rank lemma at one place and the layer-cake
+        formula. The near-isometry is supplied by Theorem S, the claimed near-orthogonality of projected Poincaré series on a unitary group: each block \(B_u^*B_{u''}\) is as small as for subspaces in general
+        position, although the images are not nearly orthogonal, since their dimensions add up to more than that of the target. The constant \(\Gamma_P=\exp(C_\Gamma m^5fx^\varepsilon)\) of Theorem S must
+        dominate an orbit-counting constant; it fixes the number of words and forces the base rank \(k\approx x^{9/2}\) and \(n\approx x^2\), a quarter of the degree of the host field. The counting behind
+        Theorem S is reconstructed down to a lattice-counting package that nobody has read.'
     sections:
-    - relative-trace-formula-idea
     - frame-theorem
     - near-orthogonality-theorem-s
-    - slope-inequality-actual-lattices
-    - link-condition-ls
 - id: part-galois
   title:
     zh: Tate–Shafarevich 群与 Galois 表示
     en: Tate–Shafarevich groups and Galois representations
   intro:
-    zh: '提升不一定保持整结构：在形式的局部类型被扭的位处，格会失去整性，出现分母。不能靠扭去掉的部分由宿主域上 Tate 扭 \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\) 的 Tate–Shafarevich 群度量，所以论证需要它们的长度在窗口上有一致的界：对一切 \(\ell\) 与 \(1\le e<x^{401}\)，以 \(\log\ell\) 加权的总长度不超过
-      \(\exp(\tfrac12x^\varepsilon)\)。这就是 [[sha-window-bound-v|\(\text{Ш}\) 窗口界 (V)]]。它可以看作 Vandiver 猜想的一种弱形式：它不断言任何群为零，只界定加权的总长度；但域的次数约为 \(4x^{2+8\varepsilon}\)，扭一直到 \(x^{401}\)，在这一方向上它又比原猜想要求更多。
+    zh: '提升不一定保持整结构：在形式的局部类型被扭的位处，格会失去整性。不能靠扭去掉的损失由宿主域上 Tate 扭 \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\) 的 Tate–Shafarevich 群度量，所以这条路线需要并且声称一个在窗口上一致的界，即 \(\text{Ш}\) 窗口界 (V)：在窗口中的每个尺度 \(x\)，对一切 \(\ell\) 与 \(1\le
+      e<\lfloor x^{401}\rfloor\)，这些群有限，并且以 \(\log\ell\) 加权的总长度不超过 \(\exp(\tfrac12x^\varepsilon)\)。它不断言任何群为零，在这个方向上比 Vandiver 猜想弱得多；但宿主域的次数约为 \(4x^{2+8\varepsilon}\)，扭一直到 \(x^{401}\)，在一致性上它又要求得多得多；两者之间在哪个方向上都没有已知的推出关系。(V)
+      在代码中是由弱局部–整体陈述推出的定理，但它没有完整的书面证明。
 
 
-      对奇数 \(\ell\)，复共轭把这些群分成加部与减部。减部由 Bernoulli 数、Stickelberger 定理与有效有限性控制。加部是 Vandiver 部分，Bernoulli 数管不到它；它被化为 Dirichlet 特征上的 Selmer 长度，再经 Euler 系、Eisenstein 同余与残余可约表示的自守性（\(R=\mathbb T\) 型）控制。有限个小素数处的例外扭由
-      Iwasawa 理论与 Ferrero–Washington 定理给出，窗口的自由选择用来避开它们。扭位处的整性损失由这些长度控制，其局部计算经过 Wach 模。
+      证明先按复共轭的符号分解。减部由广义 Bernoulli 数控制，代码中经 Gauss 和的 Euler 系论证得到。在 \(\ell=2\) 与有限个小素数处，Iwasawa 理论与 Ferrero–Washington 定理给出至多 \(R\) 个例外扭，长度只在它们附近变大；窗口并不避开这些例外扭，而是使窗口上每个不超过 \(x^C\) 的例外扭都不超过 \(x^\eta\)，于是有效有限性界
+      (K) 能够处理它们。加部是 Vandiver 部分：化为 \(\mathbb Q\) 上的特征 Selmer 长度后分情形计数，主情形用 CM 域上三维共轭自对偶表示的 Eisenstein 同余，其余情形用 \(\mathrm{GSp}_4\) 的自守性与秩三的 \(R=\mathbb T\) 陈述；它们都以剩余可约表示的自守性提升为前提，这是承重点 (D)。符号分解、窗口引理与最后的组装有完整的书面证明；加部的初等约化也写出了，只有小素数处的一个损失估计是从代码中读到的；本征空间界、(K)、Iwasawa
+      界与加部的深的计数在代码中有证明，没有读过。
 
 
-      这些界都从 CM 域上正则代数极化尖表示的 Galois 表示出发。路线不直接引用经典的构造定理，而是使用自己证明的弱形式：弱局部–整体陈述 (LG)、部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 与同构基变换 (BC)。它们足以满足论证的需要，但不能当作经典定理来读。
+      扭位处的损失由链接条件 (LN) 界住：不超过一个显式项加上 \(\text{Ш}\) 长度的加权和，配合 (V) 给出记账所需的缺陷界。这条路线声称所构造的族满足 (LN)；它的机制经 Wach 模把一个泛上闭链提升到整晶体格上，这一层计算没有读完。
 
 
-      需要的背景在本部开头五章：Galois 上同调与对偶，分圆域与 Iwasawa 理论，\(p\) 进群的表示与自守表示，Galois 表示、\(p\) 进 Hodge 理论与局部 Langlands，以及 Selmer 群、Euler 系与代数 \(K\) 理论。'
-    en: 'The lifts need not preserve integral structures: at the places where the local type of the forms is twisted, the lattices lose integrality and denominators appear. What cannot be removed by twisting
-      is measured by Tate–Shafarevich groups of the Tate twists \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\) over the host field, so the argument needs a bound for their lengths that is uniform on windows: over
-      all \(\ell\) and \(1\le e<x^{401}\), the total length weighted by \(\log\ell\) is at most \(\exp(\tfrac12x^\varepsilon)\). This is [[sha-window-bound-v|the \(\text{Ш}\) window bound (V)]]. It can
-      be seen as a weak form of Vandiver''s conjecture: it asserts no vanishing and bounds only a weighted total length; but the field has degree about \(4x^{2+8\varepsilon}\) and the twists go up to \(x^{401}\),
-      and in this direction it asks for more than the conjecture.
+      这些界都从 CM 域上正则代数极化尖表示的 Galois 表示出发。路线不引用经典的构造定理，而是使用自己证明的弱形式：弱局部–整体陈述 (LG)、部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 与同构基变换 (BC)。它们弱于同名的文献定理；在 Lean 内核的意义下它们是定理，但各阶段的证明与和文献之间的规范化字典还没有可读的书面形式，这是承重点 (E)。
 
 
-      For odd \(\ell\), complex conjugation splits these groups into plus and minus parts. The minus parts are controlled by Bernoulli numbers, Stickelberger''s theorem and effective finiteness. The plus
-      parts are the Vandiver part, beyond the reach of Bernoulli numbers; they are reduced to Selmer lengths over Dirichlet characters and controlled through Euler systems, Eisenstein congruences and automorphy
-      of residually reducible representations (of \(R=\mathbb T\) type). A finite number of exceptional twists at small primes come from Iwasawa theory and the Ferrero–Washington theorem, and the freedom
-      in the choice of the window is used to avoid them. The loss of integrality at the twisted places is bounded by these lengths, with a local computation through Wach modules.
+      需要的背景在本部开头五章：Galois 上同调与对偶；分圆域与 Iwasawa 理论；\(p\) 进群的表示与自守表示；Galois 表示、\(p\) 进 Hodge 理论与局部 Langlands；Selmer 群、Euler 系与代数 \(K\) 理论。'
+    en: 'The lifts need not preserve integral structures: at the places where the local type of the forms is twisted, the lattices lose integrality. The loss that cannot be removed by twisting is measured
+      by Tate–Shafarevich groups of the Tate twists \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\) over the host field, so the route needs, and claims, a bound for them that is uniform on windows: the \(\text{Ш}\)
+      window bound (V). For every scale \(x\) of a window, these groups are finite for all \(\ell\) and \(1\le e<\lfloor x^{401}\rfloor\), and their total length weighted by \(\log\ell\) is at most \(\exp(\tfrac12x^\varepsilon)\).
+      It asserts no vanishing, and in this direction it is far weaker than Vandiver''s conjecture; but the host field has degree about \(4x^{2+8\varepsilon}\) and the twists go up to \(x^{401}\), so in
+      uniformity it asks for far more; no implication between the two is known in either direction. In the code (V) is a theorem derived from the weak local–global statement, but it has no complete written
+      proof.
 
 
-      All these bounds start from the Galois representations attached to regular algebraic polarised cuspidal representations over CM fields. The route does not quote the classical construction theorems;
-      it uses weak forms that it proves itself: a weak local–global statement (LG), a partial local Langlands statement \((\mathrm{LLC}^{-})\) and isobaric base change (BC). They suffice for the argument,
-      but they cannot be read as the classical theorems.
+      The proof begins with the split by the sign of complex conjugation. The minus parts are controlled by generalised Bernoulli numbers, obtained in the code by a Gauss-sum Euler system argument. At \(\ell=2\)
+      and at finitely many small primes, Iwasawa theory and the Ferrero–Washington theorem give at most \(R\) exceptional twists, near which alone the lengths become large; the windows do not avoid these
+      exceptional twists, but on a window every exceptional twist up to \(x^C\) is at most \(x^\eta\), so that the effective finiteness bound (K) can handle them. The plus parts are the Vandiver part: they
+      are reduced to character Selmer lengths over \(\mathbb Q\) and counted case by case, the main case through Eisenstein congruences for three-dimensional conjugate self-dual representations over CM
+      fields, the other cases through automorphy for \(\mathrm{GSp}_4\) and an \(R=\mathbb T\) statement in rank three; all of these presuppose automorphy lifting for residually reducible representations,
+      and this is the load-bearing point (D). The sign split, the window lemma and the final assembly have complete written proofs; the elementary reductions of the plus parts are written out too, with
+      only a loss estimate at the small primes read from the code; the eigenspace bound, (K), the Iwasawa bound and the deep counts of the plus parts have proofs in the code that have not been read.
+
+
+      The loss at the twisted places is bounded by the link condition (LN): it is at most an explicit term plus a weighted sum of lengths of \(\text{Ш}\), and with (V) this gives the defect bound the accounting
+      needs. The route claims that the families it constructs satisfy (LN); its mechanism lifts a universal cocycle to integral crystalline lattices through Wach modules, and this layer of computation has
+      not been read to the end.
+
+
+      All these bounds start from Galois representations of regular algebraic polarised cuspidal representations over CM fields. The route does not quote the classical construction theorems; it uses weak
+      forms that it proves itself: the weak local–global statement (LG), the partial local Langlands statement \((\mathrm{LLC}^{-})\) and isobaric base change (BC). They are weaker than the literature theorems
+      of the same names; in the sense of the Lean kernel they are theorems, but the proofs of their stages and the dictionary of normalisations with the literature do not yet have a readable written form,
+      and this is the load-bearing point (E).
 
 
       The background is in the first five chapters of this part: Galois cohomology and duality; cyclotomic fields and Iwasawa theory; representations of \(p\)-adic groups and automorphic representations;
-      Galois representations, \(p\)-adic Hodge theory and local Langlands; and Selmer groups, Euler systems and algebraic K-theory.'
+      Galois representations, \(p\)-adic Hodge theory and local Langlands; and Selmer groups, Euler systems and algebraic \(K\)-theory.'
   chapters:
   - id: gal-bg-cohomology
     title:
@@ -1098,21 +1084,18 @@ parts:
     background: true
     spine: parts/06-galois/23-background.tex
     intro:
-      zh: 这一章讲射有限群的连续上同调、膨胀–限制序列与 Shapiro 引理、Kummer 理论、局部 Tate 对偶、整体 Euler 示性数、Poitou–Tate 对偶与 Tate–Shafarevich 群。\(\text{Ш}\) 窗口界讨论的正是 Tate 扭 \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\) 的 \(\text{Ш}^1\)：在 \(\ell\)
-        之外不分歧、在 \(\ell\) 上方的位处局部平凡的上同调类。
-      en: 'This chapter covers continuous cohomology of profinite groups, the inflation–restriction sequence and Shapiro''s lemma, Kummer theory, local Tate duality, the global Euler characteristic, Poitou–Tate
-        duality and Tate–Shafarevich groups. The \(\text{Ш}\) window bound concerns exactly \(\text{Ш}^1\) of the Tate twists \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\): the cohomology classes unramified outside
-        \(\ell\) and locally trivial at the places above \(\ell\).'
+      zh: 这一章讲这一部要用的 Galois 上同调：射有限群的连续上同调与 Tate 扭 \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\)、\(\mathbb Z_\ell(e+1)\)，膨胀–限制、Shapiro 引理、按特征分解与 Kummer 理论；局部 Tate 对偶、Euler 示性数与不分歧正交性；整体 Euler 示性数与 Poitou–Tate 对偶；以及
+        Tate–Shafarevich 群。在路线中，Poitou–Tate 对偶把 \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\) 的 \(\text{Ш}^1\) 放进 \(H^2(\cdot,\mathbb Z_\ell(e+1))\)，有效有限性界在那里起作用；不分歧正交性与 Poitou–Tate 对偶又是减部的 Bernoulli 界的输入。在 \(\mathbb
+        Q\) 上，奇数次扭的 \(\text{Ш}^1\) 对应分圆域类群的减部，由 Bernoulli 数控制；偶数次扭对应 Vandiver 猜想所说的加部。
+      en: 'This chapter covers the Galois cohomology used in this part: continuous cohomology of profinite groups and the Tate twists \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\) and \(\mathbb Z_\ell(e+1)\), inflation–restriction,
+        Shapiro''s lemma, the decomposition by characters and Kummer theory; local Tate duality, the Euler characteristic and unramified orthogonality; the global Euler characteristic and Poitou–Tate duality;
+        and Tate–Shafarevich groups. On the route, Poitou–Tate duality places \(\text{Ш}^1\) of \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\) inside \(H^2(\cdot,\mathbb Z_\ell(e+1))\), where the effective finiteness
+        bound applies, and unramified orthogonality together with Poitou–Tate duality is the input of the Bernoulli bound for the minus parts. Over \(\mathbb Q\), \(\text{Ш}^1\) of odd twists corresponds
+        to minus parts of cyclotomic class groups, controlled by Bernoulli numbers, and even twists correspond to the plus parts that Vandiver''s conjecture is about.'
     sections:
     - continuous-group-cohomology
-    - inflation-restriction-shapiro
-    - kummer-theory
-    - local-tate-duality
-    - global-euler-characteristic
     - poitou-tate-duality
     - tate-shafarevich-groups
-    - unramified-orthogonality
-    - cyclotomic-character-tate-twists
   - id: gal-bg-iwasawa
     title:
       zh: 分圆域与 Iwasawa 理论
@@ -1120,31 +1103,23 @@ parts:
     background: true
     spine: parts/06-galois/23-background.tex
     intro:
-      zh: 这一章讲单位定理与虚二次域的类数，Bernoulli 数、Kummer 同余与 Stickelberger 定理，分圆域类群的加部、减部与 Vandiver 猜想，分圆单位，\(\mathbb Z_p\) 扩张、Iwasawa 模与不变量、Ferrero–Washington 定理、Kida 公式与控制定理，以及 Kubota–Leopoldt \(p\) 进 \(L\) 函数。Behrend
-        关于不含三项等差数列的大集合的构造也放在这里，宿主域上厚集的选取用到它。
-      en: This chapter covers the unit theorem and class numbers of imaginary quadratic fields, Bernoulli numbers, Kummer congruences and Stickelberger's theorem, the plus and minus parts of cyclotomic
-        class groups and Vandiver's conjecture, cyclotomic units, \(\mathbb Z_p\)-extensions, Iwasawa modules and invariants, the Ferrero–Washington theorem, Kida's formula and control theorems, and the
-        Kubota–Leopoldt \(p\)-adic L-function. Behrend's construction of large sets without three-term arithmetic progressions is placed here too, since the choice of the thick set over a host field uses
-        it.
+      zh: 这一章讲 \(\text{Ш}\) 窗口界的证明所用的分圆域与 Iwasawa 理论：单位定理与类数，Hensel 引理，Bernoulli 数、Kummer 同余与 \(p\) 进 \(L\) 函数，分圆域类群的加部与减部（Stickelberger 定理、Herbrand–Ribet 定理与反射定理），Vandiver 猜想与分圆单位，\(\mathbb Z_p\) 扩张、Iwasawa
+        模与控制定理，以及 Ferrero–Washington 定理。减部由 Bernoulli 数控制，加部是 Vandiver 猜想所说的部分；固定一个素数时，Tate 扭的长度只在有限个 \(p\) 进中心附近变大，这正是路线中例外扭与窗口的来源。Behrend 关于不含三项等差数列的大集合的构造也放在这里，路线用它选取宿主域上的厚集。
+      en: 'This chapter covers the cyclotomic fields and the Iwasawa theory used in the proof of the \(\text{Ш}\) window bound: the unit theorem and class numbers, Hensel''s lemma, Bernoulli numbers, Kummer
+        congruences and \(p\)-adic L-functions, the plus and minus parts of cyclotomic class groups (Stickelberger''s theorem, the Herbrand–Ribet theorem and the reflection theorem), Vandiver''s conjecture
+        and cyclotomic units, \(\mathbb Z_p\)-extensions, Iwasawa modules and control theorems, and the Ferrero–Washington theorem. The minus parts are controlled by Bernoulli numbers, and the plus parts
+        are the part that Vandiver''s conjecture is about; for a fixed prime, the lengths for Tate twists become large only near finitely many \(p\)-adic centres, which is the source of the exceptional
+        twists and of the windows on the route. Behrend''s construction of large sets without three-term arithmetic progressions is placed here too, since the route uses it to choose the thick set over
+        a host field.'
     sections:
-    - behrend-construction
     - dirichlet-unit-theorem
-    - class-numbers-imaginary-quadratic
     - hensel-lemma
     - bernoulli-numbers
-    - generalised-bernoulli
-    - kummer-congruences
-    - stickelberger-theorem
     - cyclotomic-class-groups-plus-minus
     - vandiver-conjecture
-    - cyclotomic-units
     - zp-extensions
-    - iwasawa-modules
-    - iwasawa-invariants
     - ferrero-washington
-    - kida-formula
-    - control-theorems
-    - kubota-leopoldt
+    - behrend-construction
   - id: gal-bg-automorphic
     title:
       zh: \(p\) 进群的表示与自守表示
@@ -1152,42 +1127,24 @@ parts:
     background: true
     spine: parts/06-galois/23-background.tex
     intro:
-      zh: 这一章讲新形式、Hilbert 模形式与四元数代数，有限 \(\mathrm{GL}_n\) 的尖特征与 Deligne–Lusztig 理论，\(\mathrm{GL}_n\) 的 Langlands 分类、非分歧表示与 Satake 同构、深度与深度零超尖表示，以及上同调型、正则代数与共轭自对偶的自守表示、函子性、扭迹公式与基变换。局部 Langlands 对应与 Galois
-        表示的构造都要用这些。
-      en: This chapter covers newforms, Hilbert modular forms and quaternion algebras, cuspidal characters of finite \(\mathrm{GL}_n\) and Deligne–Lusztig theory, the Langlands classification for \(\mathrm{GL}_n\),
-        unramified representations and the Satake isomorphism, depth and depth-zero supercuspidal representations, and cohomological, regular algebraic and conjugate self-dual automorphic representations,
-        functoriality, the twisted trace formula and base change. The local Langlands correspondence and the construction of Galois representations use all of these.
+      zh: 这一章收集路线所用的 \(p\) 进群的表示与自守表示，深浅以用到的程度为准。前三页是局部的：\(p\) 进 \(\mathrm{GL}_n\) 的光滑表示、抛物诱导、尖支集、几何引理与 Satake 同构；片段、Zelevinsky 分类与 Langlands 分类、一般表示、Speh 表示与 Rankin–Selberg 局部因子；深度零表示、Green 的尖特征与有限群的特征。后三页是整体的：\(\mathrm{GL}_n\)
+        的自守表示（有限性、强重数一、同构和、\(L\) 函数、正则代数与共轭自对偶表示）；函子性、扭迹公式与基变换；新形式、Hilbert 模形式与四元数代数。其中许多定理在代码中有自己的形式并被证明，进入秩 \(n\) 文献假设、扩展假设表、部分局部 Langlands 陈述与 Green 参数化 (G)；它们是否忠实于文献，在形式化的经典定理一部逐项判定。另一些只作背景：Deligne–Lusztig
+        理论与 Rankin–Selberg 因子对局部 Langlands 对应的刻画不进入路线，Jacquet–Langlands 对应只作为代码较早的假设束中的一项出现。
+      en: 'This chapter collects the representation theory of \(p\)-adic groups and the theory of automorphic representations that the route uses, at the depth to which it uses them. The first three pages
+        are local: smooth representations of \(p\)-adic \(\mathrm{GL}_n\), parabolic induction, cuspidal support, the geometric lemma and the Satake isomorphism; segments, the Zelevinsky and Langlands classifications,
+        generic representations, Speh representations and Rankin–Selberg local factors; depth-zero representations, Green''s cuspidal characters and characters of finite groups. The last three pages are
+        global: automorphic representations of \(\mathrm{GL}_n\) (finiteness, strong multiplicity one, isobaric sums, \(L\)-functions, regular algebraic and conjugate self-dual representations); functoriality,
+        the twisted trace formula and base change; newforms, Hilbert modular forms and quaternion algebras. Many of these theorems have their own forms in the code and are proved there; they enter the rank-\(n\)
+        literature hypothesis, the extended hypothesis list, the partial local Langlands statement and Green''s parametrisation (G). Whether they are faithful to the literature is decided item by item in
+        the part on the formalised classical theorems. Others are background only: Deligne–Lusztig theory and the characterisation of the local Langlands correspondence by Rankin–Selberg factors do not
+        enter the route, and the Jacquet–Langlands correspondence occurs only as an item of earlier hypothesis bundles of the code.'
     sections:
-    - newforms
-    - hilbert-modular-forms
-    - quaternion-algebras
-    - cuspidal-characters-gl-finite
-    - deligne-lusztig-theory
-    - algebraic-group-representations
-    - langlands-classification-gln
-    - unramified-satake
-    - depth-moy-prasad
-    - depth-zero-supercuspidals
-    - cohomological-representations
-    - harish-chandra-finiteness
-    - multiplicity-one
-    - isobaric-representations
-    - regular-algebraic-representations
-    - conjugate-self-dual
-    - langlands-functoriality
-    - twisted-trace-formula
-    - base-change-cyclic
-    - base-change-unitary-gl
-    - finite-group-characters
     - smooth-representations
-    - parabolic-induction
-    - cuspidal-representations-local
-    - bernstein-zelevinsky-geometric-lemma
     - zelevinsky-segments
-    - generic-representations
-    - rankin-selberg-local-factors
-    - speh-representations
-    - automorphic-l-functions
+    - depth-zero-supercuspidals
+    - regular-algebraic-representations
+    - base-change-unitary-gl
+    - hilbert-modular-forms
   - id: gal-bg-reps
     title:
       zh: Galois 表示、\(p\) 进 Hodge 理论与局部 Langlands
@@ -1195,45 +1152,25 @@ parts:
     background: true
     spine: parts/06-galois/23-background.tex
     intro:
-      zh: 这一章讲 Weil–Deligne 表示与 Grothendieck 单值性定理、伪特征与剩余表示、模形式与自守表示的 Galois 表示、弱容许模与 Wach 模、\(\mathrm{GL}_n\) 的局部 Langlands 对应与局部–整体相容性，以及形变理论、\(R=\mathbb T\) 与自守性提升、残余可约表示的自守性、Kuga–Sato 簇与 Eichler–Shimura
-        关系。加部的界与扭位处的局部计算都建立在这些之上。
-      en: This chapter covers Weil–Deligne representations and Grothendieck's monodromy theorem, pseudo-characters and residual representations, Galois representations of modular forms and of automorphic
-        representations, weakly admissible modules and Wach modules, the local Langlands correspondence for \(\mathrm{GL}_n\) and local–global compatibility, and deformation theory, \(R=\mathbb T\) and
-        automorphy lifting, automorphy of residually reducible representations, Kuga–Sato varieties and the Eichler–Shimura relation. The bound for the plus parts and the local computation at the twisted
-        places rest on these.
+      zh: 这一章收集 Galois 侧所用的经典理论，深浅以路线用到的程度为准。前三页是语言：Weil–Deligne 表示与 Grothendieck 的单值定理，\(\ell\) 进表示、剩余表示与伪特征，以及 Fontaine 的周期环与 de Rham、晶体、半稳定表示。接着是整的 \(p\) 进 Hodge 理论：Wach 模、棱镜 \(F\) 晶体与 \(p\) 可除群，扭位处的损失界就在这里计算。然后是
+        \(\mathrm{GL}_n\) 的局部 Langlands 对应与 CM 域上极化尖表示的 Galois 表示，它们是路线的弱局部–整体陈述 (LG) 与部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 的原型。最后三页是形变与 \(R=\mathbb T\)、Ribet 方法与剩余可约的自守性（\(\text{Ш}\) 加部所需输入的经典原型），以及
+        Kuga–Sato 簇、Hecke 对应与 Eichler–Shimura 关系（几何陈述 (Geo) 的语言）。
+      en: 'This chapter collects the classical theory used on the Galois side, at the depth to which the route uses it. The first three pages are the language: Weil–Deligne representations and Grothendieck''s
+        monodromy theorem; \(\ell\)-adic representations, residual representations and pseudo-characters; and Fontaine''s period rings with de Rham, crystalline and semistable representations. Next comes
+        integral \(p\)-adic Hodge theory: Wach modules, prismatic \(F\)-crystals and \(p\)-divisible groups, where the loss bound at the twisted places is computed. Then the local Langlands correspondence
+        for \(\mathrm{GL}_n\) and the Galois representations of polarised cuspidal representations over CM fields, the models of the weak local–global statement (LG) and the partial local Langlands statement
+        \((\mathrm{LLC}^{-})\) of the route. The last three pages are deformations and \(R=\mathbb T\), Ribet''s method and residually reducible automorphy (the classical prototypes of the inputs of the
+        plus parts of \(\text{Ш}\)), and Kuga–Sato varieties, Hecke correspondences and the Eichler–Shimura relation (the language of the geometric statement (Geo)).'
     sections:
     - weil-deligne-representations
-    - grothendieck-monodromy
-    - pseudo-characters
-    - residual-representations
-    - galois-reps-modular-forms
-    - galois-reps-automorphic
-    - weakly-admissible-modules
-    - local-langlands-gln
-    - inertial-types
-    - tame-llc-depth-zero
-    - zelevinsky-to-wd
-    - global-langlands-reciprocity
-    - local-global-compatibility
-    - galois-deformation-theory
-    - r-equals-t
-    - automorphy-lifting
-    - ribet-method
-    - residually-reducible-automorphy
-    - gsp4-galois-representations
-    - kuga-sato-varieties
-    - hecke-correspondences-cohomology
-    - eichler-shimura-relation
-    - holomorphic-lefschetz-formula
-    - wach-modules
-    - weil-group
-    - local-ramification
     - l-adic-galois-representations
-    - period-rings
-    - hodge-tate-weights
     - de-rham-crystalline-semistable
-    - prismatic-f-crystals
-    - p-divisible-groups
+    - wach-modules
+    - local-langlands-gln
+    - galois-reps-automorphic
+    - r-equals-t
+    - residually-reducible-automorphy
+    - kuga-sato-varieties
   - id: gal-bg-selmer
     title:
       zh: Selmer 群、Euler 系与代数 \(K\) 理论
@@ -1241,113 +1178,73 @@ parts:
     background: true
     spine: parts/06-galois/23-background.tex
     intro:
-      zh: 这一章讲 Selmer 群与 Greenberg–Wiles 公式、Bloch–Kato Selmer 群与 Bloch–Kato 猜想、Euler 系（Kato 的 Euler 系、Gauss 和的 Euler 系与虚二次域上的 Euler 系）、Herbrand–Ribet 定理与 Iwasawa 主猜想，以及代数 \(K\) 理论、Borel 的秩定理与调节子、Soulé 的有限性与
-        Quillen–Lichtenbaum 猜想。经 Poitou–Tate 对偶，\(\text{Ш}\) 的长度与 \(K_{2e}\) 的 \(\ell\) 部分联系起来；加部的计数与有效有限性界都用到这里的结果。
-      en: This chapter covers Selmer groups and the Greenberg–Wiles formula, Bloch–Kato Selmer groups and the Bloch–Kato conjecture, Euler systems (Kato's Euler system, the Euler system of Gauss sums and
-        Euler systems for imaginary quadratic fields), the Herbrand–Ribet theorem and the Iwasawa main conjecture, and algebraic K-theory, Borel's rank theorem and regulator, Soulé's finiteness and the
-        Quillen–Lichtenbaum conjecture. Through Poitou–Tate duality the lengths of \(\text{Ш}\) are related to the \(\ell\)-parts of \(K_{2e}\); the counts for the plus parts and the effective finiteness
-        bound use the results of this chapter.
+      zh: 这一章讲 \(\text{Ш}\) 窗口界所用的算术：带局部条件的 Selmer 群、Greenberg–Wiles 公式与 Bloch–Kato Selmer 群；Euler 系、Herbrand–Ribet 定理、Iwasawa 主猜想与 Kato 的 Euler 系；数域的代数 \(K\) 理论：Borel 的秩定理与调节子、Soulé 的有限性与 Quillen–Lichtenbaum
+        同构。Bloch–Kato 猜想与 Lichtenbaum 猜想以注记出现，一般情形仍是猜想。经典理论中，减部由 Bernoulli 数与 Gauss 和的 Euler 系控制，加部由分圆单位的指标控制，没有关于扭与导子一致的多项式界；这条路线的减部界属于主猜想给出的那一类，加部则改用自守同余。经 Poitou–Tate 对偶，\(\text{Ш}\) 的长度还可以读作偶数次 \(K\)
+        群的界；有效有限性 (K) 在 Soulé 的定量界之外的小素数处起作用。
+      en: 'This chapter covers the arithmetic used for the \(\text{Ш}\) window bound: Selmer groups with local conditions, the Greenberg–Wiles formula and Bloch–Kato Selmer groups; Euler systems, the Herbrand–Ribet
+        theorem, the Iwasawa main conjecture and Kato''s Euler system; and algebraic \(K\)-theory of number fields: Borel''s rank theorem and regulator, Soulé''s finiteness and the Quillen–Lichtenbaum isomorphism.
+        The Bloch–Kato and Lichtenbaum conjectures appear as remarks; in general they remain conjectures. In the classical theory the minus parts are controlled by Bernoulli numbers and the Euler system
+        of Gauss sums, and the plus parts by indices of cyclotomic units, with no bound polynomial uniformly in the twist and the conductor; the route''s bound for the minus parts is of the kind the main
+        conjecture gives, while for the plus parts it turns to automorphic congruences. Through Poitou–Tate duality the lengths of \(\text{Ш}\) can also be read as bounds for even \(K\)-groups; effective
+        finiteness (K) works at the small primes outside the range of Soulé''s quantitative bound.'
     sections:
     - selmer-groups
-    - greenberg-wiles-formula
-    - bloch-kato-selmer
-    - bloch-kato-conjecture
     - euler-systems
-    - kato-euler-system
-    - gauss-sum-euler-system
-    - rubin-imaginary-quadratic
-    - herbrand-ribet
-    - iwasawa-main-conjecture
     - algebraic-k-theory
-    - stable-cohomology-arithmetic-groups
-    - borel-rank-theorem
-    - borel-regulator
-    - soule-finiteness
-    - quillen-lichtenbaum
-    - lichtenbaum-conjecture
   - id: gal-sha
     title:
       zh: Tate–Shafarevich 群的窗口界
       en: The window bound for Tate–Shafarevich groups
     spine: parts/06-galois/24-sha.tex
     intro:
-      zh: 这一章陈述 \(\text{Ш}\) 窗口界 (V)：对窗口中的每个尺度 \(x\)，宿主域上一切 \(\ell\) 与 \(1\le e<x^{401}\) 的 Tate 扭的 \(\text{Ш}^1\) 都有限，且以 \(\log\ell\) 加权的总长度不超过 \(\exp(\tfrac12x^\varepsilon)\)。这一界经由宿主的供给与扭位处的损失进入论证。证明先按复共轭的符号分解：减部由
-        Bernoulli 数与有效有限性控制，加部留给下一章，有限个小素数处的例外扭由 Iwasawa 理论给出，并由窗口的选取避开。
-      en: 'This chapter states the \(\text{Ш}\) window bound (V): for every scale \(x\) in a window, \(\text{Ш}^1\) of the Tate twists over the host field is finite for all \(\ell\) and \(1\le e<x^{401}\),
-        and the total length weighted by \(\log\ell\) is at most \(\exp(\tfrac12x^\varepsilon)\). The bound enters the argument through the supply of hosts and through the loss at the twisted places. The
-        proof begins with the split by the sign of complex conjugation: the minus parts are controlled by Bernoulli numbers and effective finiteness, the plus parts are left to the next chapter, and finitely
-        many exceptional twists at small primes come from Iwasawa theory and are avoided by the choice of the window.'
+      zh: 这一章陈述这条路线声称的 \(\text{Ш}\) 窗口界 (V)：对窗口中的每个尺度 \(x\)，宿主域上一切 \(\ell\) 与 \(1\le e<\lfloor x^{401}\rfloor\) 的 Tate 扭 \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\) 的 \(\text{Ш}^1\) 都有限，且以 \(\log\ell\) 加权的总长度不超过
+        \(\exp(\tfrac12x^\varepsilon)\)。(V) 是宿主供给的唯一假设，整个论证的窗口就是它的窗口；它又经 \(\text{Ш}\) 预算控制扭位处的整性损失。它与 Vandiver 猜想之间在哪个方向上都没有已知的推出关系。证明先按复共轭的符号分解：减部由 Bernoulli 数控制；在 \(\ell=2\) 与有限个小素数处，Iwasawa 理论给出至多 \(R\)
+        个例外扭，窗口引理选出的窗口使这些扭在窗口上都很小，它们再由有效有限性界处理；加部留给下一章。符号分解、窗口引理与最后的组装有完整的书面证明，由 (A)、(K) 与窗口引理推出窗口定理的证明则是相对于两个未读引理的；本征空间界、有效有限性、Iwasawa 界与加部在代码中有证明，没有读过。
+      en: 'This chapter states the \(\text{Ш}\) window bound (V) that the route claims: for every scale \(x\) of a window, \(\text{Ш}^1\) of the Tate twists \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\) over the
+        host field is finite for all \(\ell\) and \(1\le e<\lfloor x^{401}\rfloor\), and its total length weighted by \(\log\ell\) is at most \(\exp(\tfrac12x^\varepsilon)\). (V) is the only hypothesis
+        of the supply of hosts, and the windows of the whole argument are its windows; through the \(\text{Ш}\) budget it also controls the loss of integrality at the twisted places. No implication between
+        it and Vandiver''s conjecture is known in either direction. The proof begins with the split by the sign of complex conjugation: the minus parts are controlled by Bernoulli numbers; at \(\ell=2\)
+        and finitely many small primes, Iwasawa theory gives at most \(R\) exceptional twists, the window lemma chooses windows on which all of them are small, and they are then handled by the effective
+        finiteness bound; the plus parts are left to the next chapter. The sign split, the window lemma and the final assembly have complete written proofs, and the proof of the window theorem from (A),
+        (K) and the window lemma is relative to two unread lemmas; the eigenspace bound, effective finiteness, the Iwasawa bound and the plus parts have proofs in the code that have not been read.'
     sections:
-    - behrend-iwasawa-tower-idea
-    - galois-cohomology-formal
-    - cyclotomic-datum
     - sha-of-tate-twist
-    - sha-size-condition
-    - chi-field
-    - exponent-condition
     - sha-window-bound-v
-    - v-from-lg
-    - sha-bound-size-correction
-    - poitou-tate-formal
-    - k-theory-reading
     - sign-decomposition
-    - window-theorem-w
     - minus-part-bound-m
-    - joint-window-statement
-    - eigenspace-bound-psi
-    - prime-bound
-    - stickelberger-bound-dev
-    - effective-finiteness-k
-    - borel-rank-bound-bo
-    - iwasawa-bound-a
-    - tower-condition
-    - statement-fw
-    - exceptional-twists
     - window-lemma
-    - window-theorem-proof
-    - uniformity-of-r0
+    - effective-finiteness-k
+    - window-theorem-w
+    - joint-window-statement
   - id: gal-plus
     title:
       zh: 加部与自守同余
       en: The plus parts and automorphic congruences
     spine: parts/06-galois/25-plus.tex
     intro:
-      zh: 加部是 Vandiver 部分，Bernoulli 数管不到它。这一章把加部化为 Dirichlet 特征上的 Selmer 长度并分五种情形计数。在主情形中，长度由与 \(1\oplus\Psi\oplus\Psi^{-1}\) 同余的三维 Galois 表示的迹的赋值界定；这些赋值对一切 \(\ell\) 的和是一个非零整数的对数，它的大小由自守形式的个数控制；Kato 的定理去掉
-        CM 情形中本会出现的 Selmer 群，其余情形用 \(\mathrm{GSp}_4\) 的形变问题与秩三的 \(R=\mathbb T\) 陈述。Ribet 方法用同余构造 Selmer 类，这里方向相反，同余用来界定 Selmer 类；这是 \(\text{Ш}\) 窗口界最深的部分。
-      en: The plus parts are the Vandiver part, beyond the reach of Bernoulli numbers. This chapter reduces them to Selmer lengths over Dirichlet characters and counts them in five cases. In the main case
-        the length is bounded by valuations of traces of three-dimensional Galois representations congruent to \(1\oplus\Psi\oplus\Psi^{-1}\); the sum of these valuations over all \(\ell\) is the logarithm
-        of a non-zero integer, whose size is controlled by the number of automorphic forms; Kato's theorem removes the Selmer groups that would otherwise contribute in the CM case, and the other cases use
-        a deformation problem for \(\mathrm{GSp}_4\) and an \(R=\mathbb T\) statement in rank three. Ribet's method uses congruences to construct Selmer classes; here they are used in the opposite direction,
-        to bound them, and this is the deepest part of the \(\text{Ш}\) window bound.
+      zh: 加部是 \(\text{Ш}\) 窗口界中 Vandiver 型的部分，Bernoulli 数管不到它。这条路线声称，在窗口定理的窗口上，加部之和满足加部界 (P)：不超过 \((\operatorname{cond}(E)\,t)^C+C\exp(x^{4\varepsilon/5})\)。论证先把加部化为 \(\mathbb Q\) 上带扭系数的特征 Selmer 长度，再按素数、扭与特征分成六种情形；这些约化（在
+        \(\ell\nmid[E:\mathbb Q]\) 时）、平凡特征的情形、对素数的外和，以及在窗口上由逐点界得到 (P) 的一步，都有完整证明；内和与逐点界的推导也写出了，但用到小素数处的一个损失估计，它只从代码中读到。主情形的计数依赖单特征同余界 (OC)：Selmer 长度被可容许三维表示的迹与 Eisenstein 迹之差的赋值控制，这些赋值对一切 \(\ell\) 的和是一个非零整数的对数，其大小由自守形式的个数控制；Ribet
+        用同余构造 Selmer 类，这里方向相反。其余情形用 \(\mathrm{GSp}_4\) 的自守性陈述与秩三的 \(R=\mathbb T\) 陈述。这些深的陈述以剩余可约形变环的每个点都自守为前提，经一串假设从弱局部–整体陈述 (LG) 推出；它们在代码中是定理，但没有书面证明，也没有找到覆盖它们的已发表定理，这就是承重点 (D)。
+      en: 'The plus parts are the Vandiver-type part of the \(\text{Ш}\) window bound, beyond the reach of Bernoulli numbers. The route claims that on the windows of the window theorem the sum of the plus
+        parts satisfies the plus-part bound (P): it is at most \((\operatorname{cond}(E)\,t)^C+C\exp(x^{4\varepsilon/5})\). The argument first reduces the plus parts to character Selmer lengths over \(\mathbb
+        Q\) with twisted coefficients, then splits them into six cases by prime, twist and character; these reductions (for \(\ell\nmid[E:\mathbb Q]\)), the case of the trivial character, the outer sum
+        over primes, and the step from the pointwise bound to (P) on the windows have complete proofs; the deductions of the inner sum and of the pointwise bound are written out too, but they use a loss
+        estimate at the small primes that is read only from the code. The count of the main case rests on the one-character congruence bound (OC): a Selmer length is controlled by the valuations of the
+        differences between traces of admissible three-dimensional representations and the Eisenstein trace, the sum of these valuations over all \(\ell\) is the logarithm of one non-zero integer, and its
+        size is controlled by the number of automorphic forms; Ribet''s method uses congruences to construct Selmer classes, and here they are used in the opposite direction. The other cases use an automorphy
+        statement for \(\mathrm{GSp}_4\) and an \(R=\mathbb T\) statement in rank three. These deep statements presuppose that every point of a residually reducible deformation ring is automorphic, and
+        they are derived from the weak local–global statement (LG) through a chain of hypotheses; they are theorems in the code, but they have no written proof and no published theorem covering them has
+        been found. This is the load-bearing point (D).'
     sections:
-    - rank-n-literature-hypothesis
-    - extended-hypothesis-list
-    - lg-to-counting-chain
     - plus-part-bound-p
-    - v-from-k-w-m-counts
-    - bad-set-b-chi
-    - host-tuple-t-large
-    - character-selmer-lengths
     - plus-part-to-characters
     - case-split
-    - layer-bound
-    - count-civ
     - case-z-trivial
-    - case-i-conditions
-    - one-character-congruence-oc
-    - kato-vanishing-ka
-    - summed-congruence
-    - count-ci
-    - gsp4-automorphy-sp4
-    - count-cii-ciii
-    - outer-sum
-    - r-equals-t-rt3
-    - count-cv
-    - count-cv-prime-inner
     - pointwise-plus-bound
-    - residually-reducible-crux
-    - deep-inputs-sha
-    - sha-assessment
+    - one-character-congruence-oc
+    - gsp4-automorphy-sp4
+    - r-equals-t-rt3
+    - lg-to-counting-chain
     - load-bearing-d-sha-plus
   - id: gal-wach
     title:
@@ -1355,68 +1252,44 @@ parts:
       en: The loss at the twisted places and Wach modules
     spine: parts/06-galois/26-wach.tex
     intro:
-      zh: 在形式的局部类型被扭的位处，有限位上的可除性不适用，格失去整性，第 \(j\) 次提升的损失是一个同余模的长度。这一章证明扭位处损失的加权和不超过一个显式项加上 \(\text{Ш}\) 长度的加权和。证明把一个泛上闭链提升到整晶体格上，这些格由 Wach 模描述，晶体扩张的挠以 Hodge–Tate 权的对数为界；配合 \(\text{Ш}\) 窗口界，这一损失被吸收进记账的误差。
-      en: At a place where the local type of the forms is twisted, the divisibility at the finite places does not apply, the lattices lose integrality, and the loss of the \(j\)-th lift is the length of
-        a congruence module. This chapter proves that the weighted sum of the losses at the twisted places is at most an explicit term plus a weighted sum of lengths of \(\text{Ш}\). The proof lifts a universal
-        cocycle to integral crystalline lattices, which are described by Wach modules, and bounds the torsion of crystalline extensions by the logarithm of the Hodge–Tate weights; with the \(\text{Ш}\)
-        window bound the loss is absorbed in the errors of the accounting.
+      zh: 在形式的局部类型被扭的位处，有限位上的可除性不适用，提升失去整性。这一章陈述扭位处加权损失的链接条件 (LN)：损失不超过一个秩乘以一个显式项与 Tate 扭的 \(\text{Ш}\) 长度加权和之和；并完整证明，配合 \(\text{Ш}\) 窗口界 \(V\le\sqrt b\)，它推出记账所需的缺陷界。这条路线声称所构造的族满足 (LN)。已有的重构把它的机制追到 Wach
+        模：泛上闭链被提升到整的晶体格上，沿分圆生成元下降的代价是 \(\lfloor H/(\ell-1)\rfloor+v_\ell(\lfloor H/(\ell-1)\rfloor!)\le H\ell/(\ell-1)^2\)（书中证明并作数值核对），两条局部提升定理处理交错的 Hodge 跳跃；这一层计算尚未读完。
+      en: 'At a place where the local type of the forms is twisted, the divisibility at finite places does not apply and the lifts lose integrality. This chapter states the link condition (LN) for the weighted
+        loss at the twisted places: the loss is at most a rank times an explicit term plus the weighted sum of the lengths of \(\text{Ш}\) of Tate twists; and it proves in full that, with the \(\text{Ш}\)
+        window bound \(V\le\sqrt b\), this gives the defect bound the accounting needs. The route claims that the families it constructs satisfy (LN). The existing reconstructions trace the mechanism to
+        Wach modules: a universal cocycle is lifted to integral crystalline lattices, the descent along a cyclotomic generator costs \(\lfloor H/(\ell-1)\rfloor+v_\ell(\lfloor H/(\ell-1)\rfloor!)\le H\ell/(\ell-1)^2\)
+        (proved and checked numerically in the book), and two local lifting theorems treat alternating Hodge jumps; this layer of computation has not been read to the end.'
     sections:
-    - sha-terms
-    - link-condition-ln
-    - defect-bound-from-hv
     - loss-at-twisted-places
-    - period-ring-models
   - id: gal-reps
     title:
       zh: Galois 表示与基变换的弱形式
       en: Weak forms of Galois representations and base change
     spine: parts/06-galois/27-galois-reps.tex
     intro:
-      zh: 前几章的界都从 CM 域上正则代数极化尖表示的 Galois 表示出发。路线不直接引用经典定理，而是陈述并证明自己的弱形式：弱局部–整体陈述 (LG) 只在参数有阿贝尔像或驯分歧且单值为零时断言局部比较，部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 不涉及 \(L\) 因子与 \(\varepsilon\) 因子，另有由定号酉群出发的同构基变换
-        (BC)。这一章陈述它们，说明它们由经典定理蕴含、却不能当作经典定理来读，并给出构造的路线：Kuga–Sato 簇的上同调与定号酉群之间的 theta 提升代替了内窥转移。
-      en: 'The bounds of the preceding chapters start from the Galois representations of regular algebraic polarised cuspidal representations over CM fields. The route does not quote the classical theorems;
-        it states and proves weak forms of its own: the weak local–global statement (LG) asserts the local comparison only when the parameter has abelian image or is tame with zero monodromy, the partial
-        local Langlands statement \((\mathrm{LLC}^{-})\) involves no \(L\)- or \(\varepsilon\)-factors, and there is isobaric base change (BC) from definite unitary groups. This chapter states them, explains
-        why they are implied by the classical theorems but cannot be read as those theorems, and gives the route of their construction: the cohomology of Kuga–Sato varieties and theta lifts between definite
-        unitary groups take the place of endoscopic transfer.'
+      zh: 这一部前几章的界与主假设清单的构造，都用到 CM 域上自守表示的 Galois 表示，以及定号酉群与 \(\mathrm{GL}_n\) 之间的转移。路线不引用经典定理，而是使用三个自己证明的弱形式：弱局部–整体陈述 (LG) 只在参数交换、或驯且无平方、且单值为零时断言局部比较；部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 只在“好”表示上与真正的对应一致，其余取占位值；同构基变换
+        (BC) 在 \(\pi\) 分歧的惰性位处没有信息。这一章陈述它们，逐项与文献比较，证明占位值无害、在好表示上的唯一性、减法原理的 Frobenius 部分与 (BC) 证明的最外层，并按七个阶段说明 (LG) 在代码中的构造：(1) 几何陈述给出初始形式的 Galois 表示；(2) 缺项权同余给出同余陈述；(3) 两者给出奇秩的极限陈述；(4) 加上闭性、定号酉群之间的 theta
+        提升与下降，得到球表示位处的相容；(5) 推广到一切作用域与一切位；(6) 坏位处的两条相容陈述；(7) 合成更强的形式并减弱为 (LG)。在 Lean 内核的意义下这些都是定理；各阶段的证明与和文献之间的归一化字典还没有可读的书面形式，这就是承重点 (E)。
+      en: 'The bounds of the earlier chapters of this part and the construction of the master list all use Galois representations of automorphic representations over CM fields and transfers between definite
+        unitary groups and \(\mathrm{GL}_n\). The route does not quote the classical theorems; it uses three weak forms that it proves itself: the weak local–global statement (LG) asserts the local comparison
+        only when the parameter is abelian, or tame and squarefree, with zero monodromy; the partial local Langlands statement \((\mathrm{LLC}^{-})\) agrees with the true correspondence only on the “good”
+        representations and takes placeholder values elsewhere; and isobaric base change (BC) gives no information at inert places where \(\pi\) is ramified. This chapter states them, compares them item
+        by item with the literature, proves that the placeholder values are harmless, the uniqueness on good representations, the Frobenius part of the subtraction principle and the outer layer of the proof
+        of (BC), and explains the construction of (LG) in the code in seven stages: (1) the geometric statement gives the Galois representations of initial forms; (2) lacunary congruences give the congruence
+        statement; (3) together they give the limit statement in odd rank; (4) with closedness, theta lifts between definite unitary groups and descent, this gives the compatibility at spherical places;
+        (5) it is extended to all scopes and all places; (6) the two compatibility statements at bad places; (7) the stronger form is assembled and weakened to (LG). In the sense of the Lean kernel these
+        are all theorems; the proofs of the stages and the dictionary of normalisations with the literature do not yet have a readable written form, and this is the load-bearing point (E).'
     sections:
-    - cuspidal-reps-dev
-    - local-components-dev
-    - polarised-pairs-dev
-    - wd-representations-dev
-    - weak-compatibility
-    - lg-conditions
     - weak-local-global-lg
-    - lg-vs-literature
-    - lg-used-twice
-    - good-representations
-    - type-law
-    - partial-reciprocity-laws
     - partial-llc
-    - uniqueness-on-good
-    - agreement-with-htt
-    - placeholder-values
-    - junk-values-inert-prereq
-    - junk-values-inert
+    - lg-vs-literature
     - lg-construction-architecture
-    - definite-unitary-forms-dev
-    - hecke-towers
-    - holomorphic-lefschetz-dev
-    - theta-lift-nonvanishing
-    - descent-statement-desc
-    - isobaric-bc-datum
-    - isobaric-base-change-bc
     - geometric-statement-geo
-    - initial-form-statement
-    - congruence-statement-cong
     - limit-statement-lim
-    - subtraction-principle
-    - scopes-core
+    - theta-lift-nonvanishing
+    - isobaric-base-change-bc
     - bad-places-r1-r2
-    - bc-proof-structure
-    - bc-analytic-method
     - load-bearing-e-galois-bc
-    - bc-ramified-inert
 - id: part-seesaw
   title:
     zh: Seesaw 恒等式与整结构

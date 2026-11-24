@@ -10,13 +10,13 @@ T_pf=\sum_{n\ge0}\bigl(a_{np}+p^{k-1}a_{n/p}\bigr)q^n,
 \]
 即对 \(\Lambda\) 的 \(p+1\) 个指数为 \(p\) 的子格求和。
 
-定理。(a) \(T_p\) 保持模形式空间 \(M_k\) 与尖形式空间 \(S_k\)，不同的 \(T_p\) 两两交换；在 \(S_k\) 上它们关于 Petersson 内积自伴（[[petersson-inner-product]]）。(b) \(S_k\) 有一组由同时本征形式组成的基。规范化（\(a_1=1\)）的本征形式满足 \(T_pf=a_pf\)，系数是乘性的：\(a_{mn}=a_ma_n\)（\(\gcd(m,n)=1\)），\(a_{p^{r+1}}=a_pa_{p^r}-p^{k-1}a_{p^{r-1}}\)。
+定理。(a) \(T_p\) 保持模形式空间 \(M_k\) 与尖形式空间 \(S_k\)，不同的 \(T_p\) 两两交换；在 \(S_k\) 上它们关于 Petersson 内积自伴（[[pretrace-formula]]）。(b) \(S_k\) 有一组由同时本征形式组成的基。规范化（\(a_1=1\)）的本征形式满足 \(T_pf=a_pf\)，系数是乘性的：\(a_{mn}=a_ma_n\)（\(\gcd(m,n)=1\)），\(a_{p^{r+1}}=a_pa_{p^r}-p^{k-1}a_{p^{r-1}}\)。
 
 同样的构造适用于有限的类集合。设群 \(G\) 的类集合 \(G(F)\backslash G(\mathbb A_{F,f})/\mathcal K\) 是有限集 \(\{L_1,\dots,L_c\}\)，例如定号酉群的一个亏格中格的类（[[genus-and-class]]、[[automorphic-forms-definite-unitary]]）。对一个位 \(v\) 与双陪集 \(\mathcal K_vg\mathcal K_v\)，Hecke 算子作用在类上的函数上：
 \[
 (T\varphi)(L)=\sum_{L'}m(L,L')\,\varphi(L'),
 \]
-\(L'\) 取遍在 \(v\) 处与 \(L\) 处于相对位置 \(g\) 的格（\(v\) 处的“邻居”），\(m(L,L')\) 是计数。不分歧位处的 Hecke 代数交换，它的特征由 Satake 参数描述（[[unramified-satake]]）。
+\(L'\) 取遍在 \(v\) 处与 \(L\) 处于相对位置 \(g\) 的格（\(v\) 处的“邻居”），\(m(L,L')\) 是计数。不分歧位处的 Hecke 代数交换，它的特征由 Satake 参数描述（[[smooth-representations]]）。
 
 ## 证明
 

@@ -4,7 +4,7 @@ Let \(g\) be a prime, \(\mathbb F_g\) the field with \(g\) elements and \(\overl
 
 Definition (label data). A **Teichmüller label datum** consists of a multiplicative map \(\tau\colon\overline{\mathbb F}_g\to\mathbb C\) that is injective on non-zero elements, and for every \(d\ge1\) an element \(\gamma_d\in\overline{\mathbb F}_g\) of order \(g^d-1\) (a generator of \(\mathbb F_{g^d}^\times\)), compatible under norms: \(\gamma_{de}^{(g^{de}-1)/(g^d-1)}=\gamma_d\). For \(x\in\mathbb F_{g^d}^\times\), let \(\theta_x\) be the character of \(\mathbb F_{g^d}^\times\) with \(\theta_x(\gamma_d^k)=\tau(x)^k\); it is well defined because \(x^{g^d-1}=1\) and \(\tau\) is multiplicative, so \(\tau(x)^{g^d-1}=1\).
 
-An irreducible character \(\chi\) of \(\mathrm{GL}_d(\mathbb F_g)\) is **cuspidal** if for every \(0<a<d\) the mean of \(\chi\) over the unipotent radical of the parabolic subgroup with blocks \((a,d-a)\) vanishes ([[cuspidal-characters-gl-finite]]).
+An irreducible character \(\chi\) of \(\mathrm{GL}_d(\mathbb F_g)\) is **cuspidal** if for every \(0<a<d\) the mean of \(\chi\) over the unipotent radical of the parabolic subgroup with blocks \((a,d-a)\) vanishes ([[depth-zero-supercuspidals]]).
 
 Statement (G) (Green's parametrisation). For every prime \(g\), every Teichmüller label datum and every \(d\ge1\), there is a map \(P\mapsto\chi_P\) from the monic irreducible polynomials in \(\mathbb F_g[X]\) of degree \(d\) with non-zero constant term to class functions on \(\mathrm{GL}_d(\mathbb F_g)\) such that:
 

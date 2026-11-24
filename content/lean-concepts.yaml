@@ -326,7 +326,7 @@ concepts:
         (1 / (nPl K : ℝ)) * ∑ v, Real.log (opNormAt b X b' X' v φ ^ 2)
       ```
 
-      归一化斜率 `muDef` 是 `2 * slope … - Real.log 2 + logDisc K / (Module.finrank ℚ K : ℝ)`，与 Bost 的 \(\hat\mu\) 相差因子 2 与一个常数。像高度不等式是同一文件中的 `HtImage`（[[image-height]]）。
+      归一化斜率 `muDef` 是 `2 * slope … - Real.log 2 + logDisc K / (Module.finrank ℚ K : ℝ)`，与 Bost 的 \(\hat\mu\) 相差因子 2 与一个常数。像高度不等式是同一文件中的 `HtImage`（[[period-map-height]]）。
 
   iterated-lifts-multiplicity-idea:
     note: |-

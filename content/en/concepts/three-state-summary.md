@@ -26,7 +26,7 @@ Separately, our static reading of the source is labelled “code review” {{sta
 
 **Two rules.**
 
-- *Take the weakest step.* A conclusion carries the weakest label among the steps it depends on, in the order certified > third-party > code review > text reconstruction > not traced. The endgame is certified, but the five final theorems as a whole are only third-party checked, because the endgame takes the deep statement as hypothesis.
+- *Take the weakest step.* On each axis a conclusion carries the weakest label among the steps it depends on: certified > third-party on the machine-checking axis, text reconstruction > code review > not traced on the written-proof axis ([statuses](#/statuses)). The endgame is certified, but on the machine-checking axis the five final theorems as a whole are only third-party checked, because the endgame takes the deep statement as hypothesis.
 - *Machine checking and mathematical tracing are reported separately.* The third-party build and kernel replay cover every declaration of the development, so every intermediate statement of the deep part has a third-party check in the sense of Lean's kernel {{status:third-party}}; but as long as its mathematics has not been traced to the code by some reconstruction, we label it “not traced” on the mathematical side.
 
 ## Intuition

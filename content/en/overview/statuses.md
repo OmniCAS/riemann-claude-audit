@@ -7,7 +7,7 @@ Every substantive claim on this site carries a status label that says how far it
 | {{status:certified}} | Checked by a comparator run of our own: the Lean kernel accepts the proof, the statements match a challenge file that imports only Mathlib, and the only axioms are `propext`, `Classical.choice`, `Quot.sound`. Used only for our own runs. |
 | {{status:third-party}} | Machine checks reported by others (build, kernel replay, independent checkers, statement comparison), not reproduced here. |
 | {{status:code-review}} | Our static reading of the source code, without compiling or running it. |
-| {{status:paper}} | Text reconstruction: one or more natural-language reconstructions give the argument for this step. The page's “Sources” section names which reconstruction supports it (the main-line paper, the zeta-case guide, the code-map guide, the long exposition, the attribution note, the architecture guide, …), and the accounts are cross-compared with the code where possible; not checked by a machine or by us. |
+| {{status:paper}} | Text reconstruction: this book gives a readable proof of this step, or one or more natural-language reconstructions give the argument for it. The page's “Sources” section names which reconstruction supports it (the main-line paper, the zeta-case guide, the code-map guide, the long exposition, the attribution note, the architecture guide, …), and the accounts are cross-compared with the code where possible; not checked by a machine or by us. |
 | {{status:unverified}} | Not traced: no reconstruction traces this step to the code, or the accounts disagree and the code has not settled it. Also used for checks not yet completed and for open questions. |
 | {{status:classical}} | A classical result of the standard literature, independent of this development; the source is in the page's “Sources” section. |
 | {{status:conjecture}} | An open conjecture: the Riemann Hypothesis, the generalized Riemann Hypothesis and the other conjectures the book discusses. They are the problem itself, not a step of the development; the text says what the proof route claims about them. |
@@ -20,11 +20,12 @@ Machine checking and mathematical tracing are reported separately. Every stateme
 
 ## Order of strength
 
-The five labels about this development are ordered by the strength of the evidence:
+The five labels about this development lie on two axes, which are compared separately and not on one line.
 
-Certified ＞ Third-party checked ＞ Code review ＞ Text reconstruction ＞ Not traced.
+- Machine checking: Certified ＞ Third-party checked. Code review is this site's static reading and is not a machine check.
+- Written proof and tracing: Text reconstruction (a readable written argument exists) ＞ Code review (the derivation was read in the code but not written as a mathematical proof) ＞ Not traced.
 
-A conclusion gets the weakest label among the steps it depends on. The endgame, for instance, is certified, but the final statements as a whole are third-party checked only, because the endgame takes the deep statement as its hypothesis.
+On each axis, a conclusion gets the weakest label among the steps it depends on. The endgame, for instance, is certified, but on the machine-checking axis the final statements as a whole are third-party checked only, because the endgame takes the deep statement as its hypothesis; on the written-proof axis the final statements are not traced, because the deep statement has no complete written proof yet.
 
 ## How claims are marked
 

@@ -15,7 +15,7 @@ with \(\delta\) a representative of the open orbit. For factorisable data this i
 \[
 Z(s,f_1,f_2,\Phi)=\frac{L^S(s+\tfrac12,\pi\times\chi)}{d^S(s)}\prod_{v\in S}Z_v(s),
 \]
-an integral representation of the standard \(L\)-function of \(\pi\) (the \(L\)-function of the base change of \(\pi\) to \(\mathrm{GL}_n(\mathbb A_E)\), twisted by \(\chi\)) ([[automorphic-l-functions]]).
+an integral representation of the standard \(L\)-function of \(\pi\) (the \(L\)-function of the base change of \(\pi\) to \(\mathrm{GL}_n(\mathbb A_E)\), twisted by \(\chi\)) ([[regular-algebraic-representations]]).
 
 ### The Rallis inner product formula
 

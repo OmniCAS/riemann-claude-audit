@@ -42,7 +42,7 @@
 ## 在本问题中的作用
 
 - **末端推导。** 本站的 `rh_of_right` 在 \(\operatorname{Re}s<\tfrac12\) 时把零点反射到 \(1-s\)；函数方程 `riemannZeta_one_sub` 要求 \(s\notin\{0,-1,-2,\dots\}\) 且 \(s\neq1\)，因为在这些点上 \(\Gamma\) 与 \(\zeta\) 取的是约定值。证明逐一排除了这些点（\(\zeta(0)=-\tfrac12\neq0\)），comparator 接受了它（[[endgame-reduction]]）{{status:certified}}。
-- **开发中的其他位置。** 开发的中间定义也可能触及约定值；第六部讨论了一个例子：占位值在 (LG) 中不起作用（[[junk-values-inert]]）{{status:paper}}。
+- **开发中的其他位置。** 开发的中间定义也可能触及约定值；第六部讨论了一个例子：占位值在 (LG) 中不起作用（[[partial-llc]]）{{status:paper}}。
 - **读法的一般原则。** 每遇到一个除法、对数、导数或延拓，先问它在边界上取什么值，再看陈述的条件是否排除了边界（[[statement-faithfulness]]）。
 
 ## 常见误区

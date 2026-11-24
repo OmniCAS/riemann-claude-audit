@@ -248,8 +248,8 @@
     "frame-theorem",
     "package-pc1-local-hodge-tate",
     "package-pc2-tower-covolume",
-    "link-condition-ln",
-    "link-condition-ls",
+    "loss-at-twisted-places",
+    "near-orthogonality-theorem-s",
     "package-pc3-wach-modules",
     "package-pc5-lattice-counting",
     "statement-g-green",
@@ -280,7 +280,7 @@
     "seven-inequalities",
     "tied-chain-condition",
     "divisibility-link-condition",
-    "link-condition-ln",
+    "loss-at-twisted-places",
     "supply-theorem",
     "sha-window-bound-v"
    ],
@@ -670,7 +670,7 @@
     "iterated-lifts-multiplicity-idea"
    ],
    "item 11": [
-    "behrend-iwasawa-tower-idea"
+    "window-lemma"
    ],
    "item 12": [
     "rallis-inner-product-formula",
@@ -688,9 +688,9 @@
     "descent-integral-forms"
    ],
    "item 16": [
-    "relative-trace-formula",
+    "pretrace-formula",
     "descent-integral-forms",
-    "relative-trace-formula-idea"
+    "near-orthogonality-theorem-s"
    ],
    "item 17": [
     "vandiver-conjecture",
@@ -699,11 +699,11 @@
     "load-bearing-d-sha-plus"
    ],
    "item 18": [
-    "covolume-congruence-idea"
+    "cusp-form-covolume-bound"
    ],
    "item 19": [
     "behrend-construction",
-    "behrend-iwasawa-tower-idea"
+    "window-lemma"
    ],
    "item 20": [
     "timeline-final-grh"

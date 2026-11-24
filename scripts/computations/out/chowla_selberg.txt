@@ -1,0 +1,84 @@
+-D = -3: h = 1 (Dirichlet: 1.0), w = 6, reduced forms [(1, 1, 1)]
+   prod y|eta|^4 = 0.3557527627828589689751343
+   Gamma product = 0.3557527627828589689751343
+   L(1, chi) = 0.604599788078073, L'/L(1, chi) = 0.36828161597014784263
+   class mean of log(4 pi y |eta|^4) = 1.4975049710066756558;  Omega_K = exp(class mean) = 4.4705210642116085813
+-D = -4: h = 1 (Dirichlet: 1.0), w = 4, reduced forms [(1, 0, 1)]
+   prod y|eta|^4 = 0.3483009824214192147960616
+   Gamma product = 0.3483009824214192147960616
+   L(1, chi) = 0.785398163397448, L'/L(1, chi) = 0.24560958477731417239
+   class mean of log(4 pi y |eta|^4) = 1.4763359659736188624;  Omega_K = exp(class mean) = 4.3768792304529532777
+-D = -7: h = 1 (Dirichlet: 1.0), w = 2, reduced forms [(1, 1, 2)]
+   prod y|eta|^4 = 0.3313691460449652908413292
+   Gamma product = 0.3313691460449652908413292
+   L(1, chi) = 1.18741041172373, L'/L(1, chi) = 0.015635689993720378957
+   class mean of log(4 pi y |eta|^4) = 1.4265019667895013127;  Omega_K = exp(class mean) = 4.1641074993647449885
+-D = -8: h = 1 (Dirichlet: 1.0), w = 2, reduced forms [(1, 0, 2)]
+   prod y|eta|^4 = 0.3214411241472288740993628
+   Gamma product = 0.3214411241472288740993628
+   L(1, chi) = 1.11072073453959, L'/L(1, chi) = -0.020711405799290958871
+   class mean of log(4 pi y |eta|^4) = 1.3960833662702513389;  Omega_K = exp(class mean) = 4.0393482967303156911
+-D = -15: h = 2 (Dirichlet: 2.0), w = 2, reduced forms [(1, 1, 4), (2, 1, 2)]
+   prod y|eta|^4 = 0.08953072888999126434504079
+   Gamma product = 0.08953072888999126434504079
+   L(1, chi) = 1.62231147038944, L'/L(1, chi) = -0.26336992967157300863
+   class mean of log(4 pi y |eta|^4) = 1.3244375604313463198;  Omega_K = exp(class mean) = 3.7600699480417030555
+-D = -20: h = 2 (Dirichlet: 2.0), w = 2, reduced forms [(1, 0, 5), (2, 2, 3)]
+   prod y|eta|^4 = 0.07482775450066330893817761
+   Gamma product = 0.07482775450066330893817761
+   L(1, chi) = 1.40496294620815, L'/L(1, chi) = -0.3175144457606931826
+   class mean of log(4 pi y |eta|^4) = 1.23474104029457603;  Omega_K = exp(class mean) = 3.4374882344953692216
+-D = -23: h = 3 (Dirichlet: 3.0), w = 2, reduced forms [(1, 1, 6), (2, -1, 3), (2, 1, 3)]
+   prod y|eta|^4 = 0.02271628918136669422346519
+   Gamma product = 0.02271628918136669422346519
+   L(1, chi) = 1.96520205410786, L'/L(1, chi) = -0.42212094803844732551
+   class mean of log(4 pi y |eta|^4) = 1.2694665713847508243;  Omega_K = exp(class mean) = 3.5589536082273405787
+-D = -24: h = 2 (Dirichlet: 2.0), w = 2, reduced forms [(1, 0, 6), (2, 0, 3)]
+   prod y|eta|^4 = 0.06387296334417961602876524
+   Gamma product = 0.06387296334417961602876524
+   L(1, chi) = 1.28254983016186, L'/L(1, chi) = -0.32952887283776775553
+   class mean of log(4 pi y |eta|^4) = 1.1555946889746732899;  Omega_K = exp(class mean) = 3.1759115356252211979
+-D = -39: h = 4 (Dirichlet: 4.0), w = 2, reduced forms [(1, 1, 10), (2, -1, 5), (2, 1, 5), (3, 3, 4)]
+   prod y|eta|^4 = 0.003870740283511189173795165
+   Gamma product = 0.003870740283511189173795165
+   L(1, chi) = 2.01222972650783, L'/L(1, chi) = -0.55913496309708016435
+   class mean of log(4 pi y |eta|^4) = 1.1424468713431352948;  Omega_K = exp(class mean) = 3.1344285329962012501
+-D = -47: h = 5 (Dirichlet: 5.0), w = 2, reduced forms [(1, 1, 12), (2, -1, 6), (2, 1, 6), (3, -1, 4), '...']
+   prod y|eta|^4 = 0.0009125834854409620467622446
+   Gamma product = 0.0009125834854409620467622446
+   L(1, chi) = 2.29124192852862, L'/L(1, chi) = -0.64115911935374991146
+   class mean of log(4 pi y |eta|^4) = 1.1311780498095989622;  Omega_K = exp(class mean) = 3.0993054865971710641
+-D = -56: h = 4 (Dirichlet: 4.0), w = 2, reduced forms [(1, 0, 14), (2, 0, 7), (3, -2, 5), (3, 2, 5)]
+   prod y|eta|^4 = 0.002242287559499454543391043
+   Gamma product = 0.002242287559499454543391043
+   L(1, chi) = 1.67925190836271, L'/L(1, chi) = -0.60354268545139749638
+   class mean of log(4 pi y |eta|^4) = 1.0059595713947012239;  Omega_K = exp(class mean) = 2.7345299910393490972
+-D = -71: h = 7 (Dirichlet: 7.0), w = 2, reduced forms [(1, 1, 18), (2, -1, 9), (2, 1, 9), (3, -1, 6), '...']
+   prod y|eta|^4 = 0.00003525605210075205293754284
+   Gamma product = 0.00003525605210075205293754284
+   L(1, chi) = 2.60986917715785, L'/L(1, chi) = -0.78257526094454178515
+   class mean of log(4 pi y |eta|^4) = 1.0663280537347624187;  Omega_K = exp(class mean) = 2.9046940133828024104
+-D = -84: h = 4 (Dirichlet: 4.0), w = 2, reduced forms [(1, 0, 21), (2, 2, 11), (3, 0, 7), (5, 4, 5)]
+   prod y|eta|^4 = 0.0008588507881077144882929891
+   Gamma product = 0.0008588507881077144882929891
+   L(1, chi) = 1.37110344169452, L'/L(1, chi) = -0.56636107626750017272
+   class mean of log(4 pi y |eta|^4) = 0.76604540815672170922;  Omega_K = exp(class mean) = 2.1512421256071136701
+-D = -163: h = 1 (Dirichlet: 1.0), w = 2, reduced forms [(1, 1, 41)]
+   prod y|eta|^4 = 0.007977471715557109071882427
+   Gamma product = 0.007977471715557109071882427
+   L(1, chi) = 0.24606852755296, L'/L(1, chi) = 2.1683271292835238039
+   class mean of log(4 pi y |eta|^4) = -2.3001094983760266267;  Omega_K = exp(class mean) = 0.10024786614325831416
+-D = -420: h = 8 (Dirichlet: 8.0), w = 2, reduced forms [(1, 0, 105), (2, 2, 53), (3, 0, 35), (5, 0, 21), '...']
+   prod y|eta|^4 = 1.383414632400274266931621e-9
+   Gamma product = 1.383414632400274266931621e-9
+   L(1, chi) = 1.22635219992514, L'/L(1, chi) = -0.58621999346099569707
+   class mean of log(4 pi y |eta|^4) = -0.018814630866832953729;  Omega_K = exp(class mean) = 0.98136125946921108418
+
+closed forms:
+   D = 4: 4 pi |eta(i)|^4 = 4.37687923045295327767354; Gamma(1/4)^4/(4 pi^2) = 4.37687923045295327767354
+   D = 3: |eta(rho)|^4 = 0.4107879067152734078915959; sqrt(3) Gamma(1/3)^6/(16 pi^4) = 0.4107879067152734078915959
+
+largest difference, CS: 5.51e-40
+largest difference, KLF: 3.88e-38
+largest difference, Lerch: 3.87e-38
+largest difference, CNF: 8.91e-39

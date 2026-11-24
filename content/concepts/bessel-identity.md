@@ -74,7 +74,7 @@ c=1+2\pi\sum_{c'\ge1}\frac{K(1,1;c')}{c'}J_{11}\Bigl(\frac{4\pi}{c'}\Bigr)=2.840
 
 ## 在本问题中的作用
 
-框架定理把目标格的斜率与各个词的斜率之平均联系起来，前提是映射 \(B_u\) 组成一个近似紧的框架（[[frame-theorem]]）。Bessel 恒等式把 \(B_u\) 换成映射 \(\varphi\mapsto\langle s(\cdot),P_u\varphi\rangle\)，相差一个公共等距 \(V\)、每个词的等距 \(U_u\) 与标量 \(a_u\)；后一族映射的 Gram 矩阵 \(P_u^*P_{u'}\) 可以展开成轨道积分之和，不同词之间几乎正交正是定理 \(S\)（[[link-condition-ls]]、[[master-hypothesis-list]]）。有理性那一款使 \(B_u\) 在格上取 \(\mathbb L\) 中的值，斜率与高度才有意义（[[seven-inequalities]] 的 (A3)）。沿链的 seesaw 恒等式以两种形式出现（[[seesaw-along-chain]]）：迭代积分的形式进入记录一侧行的构造；传递关系的形式（把线性关系沿链传到底端的 Bessel 周期）进入第 3 步的 theta 积分恒等式，从而进入 Bessel 恒等式。可除性一侧与记录一侧之间的桥则是第 2 步的数的相等。
+框架定理把目标格的斜率与各个词的斜率之平均联系起来，前提是映射 \(B_u\) 组成一个近似紧的框架（[[frame-theorem]]）。Bessel 恒等式把 \(B_u\) 换成映射 \(\varphi\mapsto\langle s(\cdot),P_u\varphi\rangle\)，相差一个公共等距 \(V\)、每个词的等距 \(U_u\) 与标量 \(a_u\)；后一族映射的 Gram 矩阵 \(P_u^*P_{u'}\) 可以展开成轨道积分之和，不同词之间几乎正交正是定理 \(S\)（[[near-orthogonality-theorem-s]]、[[master-hypothesis-list]]）。有理性那一款使 \(B_u\) 在格上取 \(\mathbb L\) 中的值，斜率与高度才有意义（[[seven-inequalities]] 的 (A3)）。沿链的 seesaw 恒等式以两种形式出现（[[seesaw-along-chain]]）：迭代积分的形式进入记录一侧行的构造；传递关系的形式（把线性关系沿链传到底端的 Bessel 周期）进入第 3 步的 theta 积分恒等式，从而进入 Bessel 恒等式。可除性一侧与记录一侧之间的桥则是第 2 步的数的相等。
 
 ## 常见误区
 

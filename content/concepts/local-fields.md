@@ -20,7 +20,7 @@
 
 ## 在本问题中的作用
 
-酉群的局部结构由二次扩张的局部类型决定：对 CM 扩张 \(E/F\) 与 \(F\) 的有限位 \(v\)，\(E\otimes_FF_v\) 或者是 \(F_v\times F_v\)（分裂），或者是非分歧二次扩张（惯性），或者是分歧二次扩张；分裂位处酉群同构于 \(\mathrm{GL}_n(F_v)\)（[[hermitian-spaces]]）。这条路线所用的 CM 扩张在一切有限位不分歧，所以只出现前两种（[[definite-unitary-groups]]）。在 \(\mathbb Q(\sqrt{-d})\) 中惯性的素数 \(p\) 处，整数环的完备化是 \(\mathbb Q_p\) 的非分歧二次扩张的整数环，记作 \(\mathbb Z_{p^2}\)，复共轭在其上作为 Frobenius 作用，复乘椭圆曲线的形式群在这里是高为 \(2\) 的 Lubin–Tate 群，这是惯性素数处信用的来源（[[formal-groups-height]]、[[inert-prime-credit]]）。\(p\) 进群的光滑表示定义在这些域上（[[smooth-representations]]）。局部域的分歧滤链、驯分歧与 Weil 群只在 Galois 一侧用到（[[local-ramification]]、[[weil-group]]）。
+酉群的局部结构由二次扩张的局部类型决定：对 CM 扩张 \(E/F\) 与 \(F\) 的有限位 \(v\)，\(E\otimes_FF_v\) 或者是 \(F_v\times F_v\)（分裂），或者是非分歧二次扩张（惯性），或者是分歧二次扩张；分裂位处酉群同构于 \(\mathrm{GL}_n(F_v)\)（[[hermitian-spaces]]）。这条路线所用的 CM 扩张在一切有限位不分歧，所以只出现前两种（[[definite-unitary-groups]]）。在 \(\mathbb Q(\sqrt{-d})\) 中惯性的素数 \(p\) 处，整数环的完备化是 \(\mathbb Q_p\) 的非分歧二次扩张的整数环，记作 \(\mathbb Z_{p^2}\)，复共轭在其上作为 Frobenius 作用，复乘椭圆曲线的形式群在这里是高为 \(2\) 的 Lubin–Tate 群，这是惯性素数处信用的来源（[[formal-groups-height]]、[[inert-prime-credit]]）。\(p\) 进群的光滑表示定义在这些域上（[[smooth-representations]]）。局部域的分歧滤链、驯分歧与 Weil 群只在 Galois 一侧用到（[[weil-deligne-representations]]、[[weil-deligne-representations]]）。
 
 ## 出处
 

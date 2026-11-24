@@ -25,7 +25,7 @@ L(s,\chi)\neq0 .
 
 最终组装从三个陈述出发，它们都在 [Galois 上同调与 \(p\) 进 Hodge 理论](#/book/part-galois)中讨论。
 
-弱局部–整体陈述 (LG)：对 CM 域上正则代数、极化的尖点自守表示，存在相应的 Galois 表示，但只在两种受限的情形下要求它与局部对应相容（[[weak-local-global-lg]]）。组装中它被用了两次（[[lg-used-twice]]）。
+弱局部–整体陈述 (LG)：对 CM 域上正则代数、极化的尖点自守表示，存在相应的 Galois 表示，但只在两种受限的情形下要求它与局部对应相容（[[weak-local-global-lg]]）。组装中它被用了两次（[[weak-local-global-lg]]）。
 
 部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\)：一个满足若干规则的局部参数映射。满足这些规则的映射不必是局部 Langlands 对应，所以不能把它当作经典定理来读（[[partial-llc]]）。
 

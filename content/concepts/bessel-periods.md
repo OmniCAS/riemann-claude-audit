@@ -32,7 +32,7 @@ Gan–Gross–Prasad 猜想有两种形式。按 Vogan 包的形式：局部上�
 
 对定号的群，局部 Hom 空间的维数只取 \(0\) 或 \(1\)，取 \(1\) 恰好当权交错，如上例所示。
 
-在这条路线中，格数据为每个词 \(u\) 存放一个配对 \(B_u\)，它把词格 \(N_u\) 与链顶端的形式格 \(R\) 配起来（[[seven-inequalities]]）。代码中的 Bessel 恒等式说：存在等距 \(T\)、\(T_u\) 与非零常数 \(a_u\)，使 \(B_u(\varphi,F)=a_u\langle s(TF),P_u(T_u\varphi)\rangle\)，右边是与一个 Poincaré 级数 \(P_u\) 的内积，\(s\) 是共轭线性等距；它由一条已证的 theta 积分恒等式推出（[[bessel-identity]]）{{status:code-review}}。代码把这个内积称为 Bessel 泛函；它与上面定义的 Bessel 周期的联系来自沿链的 seesaw 恒等式，即迭代提升的周期等于链顶端下降形式的 Bessel 周期（[[seesaw-along-chain]]、[[seesaw-bessel-idea]]），这些展开在最终定理的依赖闭包中，经由记录一侧行的构造进入；代码中的 Bessel 恒等式则另由 theta 积分恒等式得到。\(P_u\) 是不定号酉群 \(U(p,q)\) 上由实离散序列构造的 Poincaré 级数，所以这个 Bessel 泛函是与不定号群上一个尖形式的 Petersson 内积，是非紧商上的积分（[[frame-theorem]]）。只有定号塔中各群上的周期才是有限和，没有解析的收敛问题。研究这类周期的一般工具是相对迹公式（[[relative-trace-formula]]）。
+在这条路线中，格数据为每个词 \(u\) 存放一个配对 \(B_u\)，它把词格 \(N_u\) 与链顶端的形式格 \(R\) 配起来（[[seven-inequalities]]）。代码中的 Bessel 恒等式说：存在等距 \(T\)、\(T_u\) 与非零常数 \(a_u\)，使 \(B_u(\varphi,F)=a_u\langle s(TF),P_u(T_u\varphi)\rangle\)，右边是与一个 Poincaré 级数 \(P_u\) 的内积，\(s\) 是共轭线性等距；它由一条已证的 theta 积分恒等式推出（[[bessel-identity]]）{{status:code-review}}。代码把这个内积称为 Bessel 泛函；它与上面定义的 Bessel 周期的联系来自沿链的 seesaw 恒等式，即迭代提升的周期等于链顶端下降形式的 Bessel 周期（[[seesaw-along-chain]]、[[seesaw-bessel-idea]]），这些展开在最终定理的依赖闭包中，经由记录一侧行的构造进入；代码中的 Bessel 恒等式则另由 theta 积分恒等式得到。\(P_u\) 是不定号酉群 \(U(p,q)\) 上由实离散序列构造的 Poincaré 级数，所以这个 Bessel 泛函是与不定号群上一个尖形式的 Petersson 内积，是非紧商上的积分（[[frame-theorem]]）。只有定号塔中各群上的周期才是有限和，没有解析的收敛问题。研究这类周期的一般工具是相对迹公式（[[pretrace-formula]]）。
 
 ## 出处
 

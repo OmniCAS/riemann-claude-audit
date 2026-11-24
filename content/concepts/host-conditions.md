@@ -23,7 +23,7 @@ X^+=\{\theta:\theta|_{A_0}=1,\ \theta(\iota_d)=1\},\qquad X^-=\{\theta:\theta|_{
 
 (E6) 对每个有界的 \(\theta\)，\(|\tfrac{L'}L(1,\chi_\theta)|\le C\log x\)。
 
-定义 2（宿主要求）。在 \(\psi\) 的循环层级下，尺度 \(x\) 上的**宿主要求** \(R_\psi\) 是：宿主条件以常数 \(C=4\) 成立，并且 \(E\) 满足参数为 \(t\) 与 \(\sqrt b\) 的 \(\text{Ш}\) 大小条件（[[sha-size-condition]]），其中 \(t\) 是秩参数，\(b=e^{x^\varepsilon}\)。
+定义 2（宿主要求）。在 \(\psi\) 的循环层级下，尺度 \(x\) 上的**宿主要求** \(R_\psi\) 是：宿主条件以常数 \(C=4\) 成立，并且 \(E\) 满足参数为 \(t\) 与 \(\sqrt b\) 的 \(\text{Ш}\) 大小条件（[[sha-window-bound-v]]），其中 \(t\) 是秩参数，\(b=e^{x^\varepsilon}\)。
 
 定义 3（扭形式）。称宿主对 \(\psi\) 有**扭形式**（twist form），如果每个在 \(A_0\) 上平凡的 \(\theta\) 都满足：存在 \(\xi\in\langle\psi\rangle\) 与 \(i,j\in\{0,1\}\)，使 \(\theta(\iota_d)=(-1)^j\)，并且对一切与 \(N\) 互素的 \(a\)，\(\theta(\mathrm{art}(a))=\xi(a)(\tfrac aq)^i(\tfrac ad)^j\)。
 

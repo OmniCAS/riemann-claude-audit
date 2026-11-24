@@ -25,7 +25,7 @@ Steps 1–4 are classical-style analysis with complete written proofs. Steps 5 a
 
 The final assembly starts from three statements, all discussed in [Galois cohomology and p-adic Hodge theory](#/book/part-galois).
 
-The weak local–global statement (LG): for regular algebraic polarised cuspidal automorphic representations over CM fields there are attached Galois representations, but compatibility with the local correspondence is required only in two restricted cases ([[weak-local-global-lg]]). The assembly uses it twice ([[lg-used-twice]]).
+The weak local–global statement (LG): for regular algebraic polarised cuspidal automorphic representations over CM fields there are attached Galois representations, but compatibility with the local correspondence is required only in two restricted cases ([[weak-local-global-lg]]). The assembly uses it twice ([[weak-local-global-lg]]).
 
 The partial local Langlands statement \((\mathrm{LLC}^{-})\): a map of local parameters obeying certain rules. A map obeying these rules need not be the local Langlands correspondence, so it must not be read as the classical theorem ([[partial-llc]]).
 

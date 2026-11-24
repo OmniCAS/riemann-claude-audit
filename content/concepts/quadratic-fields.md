@@ -26,7 +26,7 @@
 
 ## 在本问题中的作用
 
-证明路线的基本域是 \(K_0=\mathbb Q(\sqrt{-d})\)，\(d>3\) 是模 \(4\) 余 \(3\) 的素数。这时 \(-d\equiv1\pmod4\) 是基本判别式，\(\mathcal O_{K_0}=\mathbb Z\bigl[\tfrac{1+\sqrt{-d}}2\bigr]\)，单位只有 \(\pm1\)，唯一分歧的素数是 \(d\)（构造中实际取 \(d\equiv7\pmod{16}\)）。素数 \(p\) 在 \(K_0\) 中惯性时，\(p\mathcal O_{K_0}\) 是素理想，\(\mathcal O_{K_0}\otimes\mathbb Z_p\) 是 \(\mathbb Z_p\) 的非分歧二次扩张的整数环，复共轭在剩余域 \(\mathbb F_{p^2}\) 上诱导 Frobenius；提升的可除性正是在这些素数上得到的（[[inert-prime-credit]]、[[formal-groups-height]]）。以 \(\mathcal O_{K_0}\) 为复乘的椭圆曲线有 \(h(-d)\) 条，它们周期的类平均由 Chowla–Selberg 公式给出，是阿基米德侧的主项（[[chowla-selberg-formula]]、[[cm-mean-period]]）。宿主域同时含有 \(\sqrt{-d}\) 与另一个辅助素数 \(q\equiv3\pmod4\) 的 \(\sqrt{-q}\)（[[chi-field]]）。
+证明路线的基本域是 \(K_0=\mathbb Q(\sqrt{-d})\)，\(d>3\) 是模 \(4\) 余 \(3\) 的素数。这时 \(-d\equiv1\pmod4\) 是基本判别式，\(\mathcal O_{K_0}=\mathbb Z\bigl[\tfrac{1+\sqrt{-d}}2\bigr]\)，单位只有 \(\pm1\)，唯一分歧的素数是 \(d\)（构造中实际取 \(d\equiv7\pmod{16}\)）。素数 \(p\) 在 \(K_0\) 中惯性时，\(p\mathcal O_{K_0}\) 是素理想，\(\mathcal O_{K_0}\otimes\mathbb Z_p\) 是 \(\mathbb Z_p\) 的非分歧二次扩张的整数环，复共轭在剩余域 \(\mathbb F_{p^2}\) 上诱导 Frobenius；提升的可除性正是在这些素数上得到的（[[inert-prime-credit]]、[[formal-groups-height]]）。以 \(\mathcal O_{K_0}\) 为复乘的椭圆曲线有 \(h(-d)\) 条，它们周期的类平均由 Chowla–Selberg 公式给出，是阿基米德侧的主项（[[chowla-selberg-formula]]、[[cm-mean-period]]）。宿主域同时含有 \(\sqrt{-d}\) 与另一个辅助素数 \(q\equiv3\pmod4\) 的 \(\sqrt{-q}\)（[[sha-window-bound-v]]）。
 
 ## 出处
 

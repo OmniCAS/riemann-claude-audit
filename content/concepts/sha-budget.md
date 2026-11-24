@@ -1,10 +1,10 @@
 ## 定义
 
-设 \(E\) 是数域，\(\ell\) 是素数，\(i\ge1\)。\(\text{Ш}^1(E,\mathbb Q_\ell/\mathbb Z_\ell(i))\) 是 Tate 扭 \(\mathbb Q_\ell/\mathbb Z_\ell(i)\) 的 Tate–Shafarevich 群（[[sha-of-tate-twist]]），当它有限时，\(\operatorname{len}\) 记它作为 \(\mathbb Z_\ell\) 模的长度，即阶的 \(\ell\) 进赋值。
+设 \(E\) 是数域，\(\ell\) 是素数，\(i\ge1\)。\(\text{Ш}^1(E,\mathbb Q_\ell/\mathbb Z_\ell(-i))\) 是 Tate 扭 \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) 的 Tate–Shafarevich 群（[[sha-of-tate-twist]]；Galois 群经 \(\chi_{\mathrm{cyc}}^{-i}\) 作用），当它有限时，\(\operatorname{len}\) 记它作为 \(\mathbb Z_\ell\) 模的长度，即阶的 \(\ell\) 进赋值。
 
-定义（\(\text{Ш}\) 预算）。设 \(t\ge1\)，\(B>0\)。称 \(E\) 满足参数为 \((t,B)\) 的 **\(\text{Ш}\) 预算**，如果对每个素数 \(\ell\) 与 \(0<i<t\)，\(\text{Ш}^1(E,\mathbb Q_\ell/\mathbb Z_\ell(i))\) 有限，并且
+定义（\(\text{Ш}\) 预算）。设 \(t\ge1\)，\(B>0\)。称 \(E\) 满足参数为 \((t,B)\) 的 **\(\text{Ш}\) 预算**，如果对每个素数 \(\ell\) 与 \(0<i<t\)，\(\text{Ш}^1(E,\mathbb Q_\ell/\mathbb Z_\ell(-i))\) 有限，并且
 \[
-\sum_\ell\log\ell\sum_{1\le i<t}\operatorname{len}\text{Ш}^1\bigl(E,\mathbb Q_\ell/\mathbb Z_\ell(i)\bigr)\le B ,
+\sum_\ell\log\ell\sum_{1\le i<t}\operatorname{len}\text{Ш}^1\bigl(E,\mathbb Q_\ell/\mathbb Z_\ell(-i)\bigr)\le B ,
 \]
 左边对一切素数 \(\ell\) 求和（等价地，对每个有限的素数集合求和都不超过 \(B\)）。
 
@@ -14,7 +14,7 @@
 
 命题（预算如何被吸收）。设宿主域满足参数为 \((t,\sqrt b)\) 的 \(\text{Ш}\) 预算，\(B_0=2nmb\,x^{\varepsilon}\)。损失条件 (LN) 对每次提升 \(j\)（\(1\le j\le m\)）给出扭位处整性损失 \(\eta_j\) 的界
 \[
-\eta_j\le D_0\Bigl(C\bigl(x^{\varepsilon}B_0+\log^2x\cdot N_c\bigr)+\sum_\ell\log\ell\sum_{1\le i<t}\operatorname{len}\text{Ш}^1\bigl(E,\mathbb Q_\ell/\mathbb Z_\ell(i)\bigr)\Bigr),
+\eta_j\le D_0\Bigl(C\bigl(x^{\varepsilon}B_0+\log^2x\cdot N_c\bigr)+\sum_\ell\log\ell\sum_{1\le i<t}\operatorname{len}\text{Ш}^1\bigl(E,\mathbb Q_\ell/\mathbb Z_\ell(-i)\bigr)\Bigr),
 \]
 其中 \(D_0\) 是数据中的一个正整数，\(C\) 是常数：\(\text{Ш}\) 项对每次提升出现一次，并与其余各项乘以同一个 \(D_0\)。当 \(\log^2x\le x^\varepsilon\) 时，由预算得缺陷界 (DB)：\(\eta_j\le D_0(|C|+1)\,x^{\varepsilon}(B_0+N_c)\)。每次提升中 \(\text{Ш}\) 项至多 \(D_0\sqrt b\)，而可用的量至少 \(D_0x^{\varepsilon}B_0=D_0\cdot2nmb\,x^{2\varepsilon}\)，余量是 \(2nm\,x^{2\varepsilon}\sqrt b\) 倍。
 
@@ -26,7 +26,7 @@
 
 ## 证明
 
-命题。由预算，\(\text{Ш}\) 项至多 \(\sqrt b\)。\(b=e^{x^\varepsilon}\ge1\) 给出 \(\sqrt b\le b\)，\(n,m\ge1\) 给出 \(b\le B_0\le x^\varepsilon(B_0+N_c)\)；\(\log^2x\le x^\varepsilon\) 给出 \(C(x^\varepsilon B_0+\log^2x\,N_c)\le|C|\,x^\varepsilon(B_0+N_c)\)。相加得 (DB)；完整的证明在 [[defect-bound-from-hv]]。对 \(m\) 次提升求和，\(\text{Ш}\) 项总共至多 \(mD_0\sqrt b\)；(DB) 的界与 (A4) 的误差中 \(c_Dm(B_0+N_c)x^{e_D\varepsilon}\) 一项同形，\(D_0\) 如何并入常数与指数 \(e_D\) 这里没有追踪。
+命题。由预算，\(\text{Ш}\) 项至多 \(\sqrt b\)。\(b=e^{x^\varepsilon}\ge1\) 给出 \(\sqrt b\le b\)，\(n,m\ge1\) 给出 \(b\le B_0\le x^\varepsilon(B_0+N_c)\)；\(\log^2x\le x^\varepsilon\) 给出 \(C(x^\varepsilon B_0+\log^2x\,N_c)\le|C|\,x^\varepsilon(B_0+N_c)\)。相加得 (DB)；完整的证明在 [[loss-at-twisted-places]]。对 \(m\) 次提升求和，\(\text{Ш}\) 项总共至多 \(mD_0\sqrt b\)；(DB) 的界与 (A4) 的误差中 \(c_Dm(B_0+N_c)x^{e_D\varepsilon}\) 一项同形，\(D_0\) 如何并入常数与指数 \(e_D\) 这里没有追踪。
 
 推论。由尺度的取法，\(N_T\ge\tfrac12\delta_1n=\tfrac12x^{-\varepsilon/8}n\)，所以 \(2nm\,x^\varepsilon/N_T\le4m\,x^{9\varepsilon/8}\)；再用 \(m\le2\sqrt{x\delta_1}\le x^{1/2+\varepsilon/2}\)（\(x\) 大时）。\(B_0/a\) 的量级由 \(a=xb\)、\(n\approx x^{2+8\varepsilon}\)、\(m\approx x^{1/2}\) 得到。
 

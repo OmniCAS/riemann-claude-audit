@@ -24,7 +24,7 @@
 
 ## 在本问题中的作用
 
-CM 曲线的 \(L\) 函数与 Galois 表示都来自 Hecke 特征，这是虚二次域上 Iwasawa 理论与 Selmer 群结果的出发点（[[rubin-imaginary-quadratic]]）；CM 阿贝尔簇的一般情形见 [[cm-abelian-varieties]]。在惰性素数处的增益中，上面的例子说明惰性素数处 Frobenius 等于 \(p\) 乘以单位，这是形式群高为 \(2\) 的算术形式。路线的 theta 核在构造中还带一个特征因子 \(\chi\)：它定义在宿主 CM 域 \(E\) 的范数为 \(1\) 的理想上，在乘法上相容，并且对 \(z\bar z=1\) 的 \(z\) 满足 \(\chi((z))=\prod_{\tau\in\Phi}\tau(z)^{-1}\)，也就是无穷型由 CM 型 \(\Phi\) 给出的代数特征（[[cm-fields]]）；核的整性定理对每个这样的 \(\chi\) 成立（[[theta-kernel-integrality-inert]]）。
+CM 曲线的 \(L\) 函数与 Galois 表示都来自 Hecke 特征，这是虚二次域上 Iwasawa 理论与 Selmer 群结果的出发点（[[euler-systems]]）；CM 阿贝尔簇的一般情形见 [[abelian-varieties]]。在惰性素数处的增益中，上面的例子说明惰性素数处 Frobenius 等于 \(p\) 乘以单位，这是形式群高为 \(2\) 的算术形式。路线的 theta 核在构造中还带一个特征因子 \(\chi\)：它定义在宿主 CM 域 \(E\) 的范数为 \(1\) 的理想上，在乘法上相容，并且对 \(z\bar z=1\) 的 \(z\) 满足 \(\chi((z))=\prod_{\tau\in\Phi}\tau(z)^{-1}\)，也就是无穷型由 CM 型 \(\Phi\) 给出的代数特征（[[cm-fields]]）；核的整性定理对每个这样的 \(\chi\) 成立（[[theta-kernel-integrality-inert]]）。
 
 ## 出处
 

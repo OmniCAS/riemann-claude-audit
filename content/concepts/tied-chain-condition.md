@@ -14,7 +14,7 @@
 x^{1/2-\varepsilon}\le m\le x^{1/2+\varepsilon/2},\quad xm\le k\le n^2x^{1/2-\varepsilon},\quad N_T\ge\tfrac12x^{-\varepsilon/8}n,\quad |T_2|\ge x^{-\varepsilon}n,\quad a\le2xb,
 \]
 并且 \(B_0\le2nmb\,x^{\varepsilon}\)，\(N_c\le|T_2|\,kb\,x^{2\varepsilon}/n^2\)（[[rank-scale-relation]]、[[three-error-shapes]]）。
-- R4（窗口界）：\(V:=\sum_l\log l\sum_{1\le e<t}\operatorname{length}\text{Ш}_l(E,e)\le\sqrt b\)，并且对每次提升 \(j\)，扭位处的缺陷满足 \(\sum_w\ell_we_w\eta_j(w)\le d_{Z_0}(j)\bigl(C(fmbL^2+N_c\log^2x)+V\bigr)\)，其中 \(\ell_w=\log N(w)/[\mathbb L:\mathbb Q]\)，\(e_w\) 是分歧指数，\(d_{Z_0}(j)\) 是第 \(j\) 次提升的一个维数（[[sha-window-bound-v]]、[[link-condition-ln]]）。
+- R4（窗口界）：\(V:=\sum_l\log l\sum_{1\le e<t}\operatorname{length}\text{Ш}_l(E,e)\le\sqrt b\)，并且对每次提升 \(j\)，扭位处的缺陷满足 \(\sum_w\ell_we_w\eta_j(w)\le d_{Z_0}(j)\bigl(C(fmbL^2+N_c\log^2x)+V\bigr)\)，其中 \(\ell_w=\log N(w)/[\mathbb L:\mathbb Q]\)，\(e_w\) 是分歧指数，\(d_{Z_0}(j)\) 是第 \(j\) 次提升的一个维数（[[sha-window-bound-v]]、[[loss-at-twisted-places]]）。
 - R5（供给）：这样的数据在指数 \(\tfrac32\) 的窗口的每个尺度上存在（[[supply-theorem]]）。
 - R6（窗口不等式）：在这些窗口上 \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+C\varepsilon}\)（[[window-inequality]]）。它由其余各条推出，不是独立的输入。
 - R7（细尺度与 \(x\) 处的值）：对 \(y\ge X'/3\)，\(|G_\chi(y)|\le\theta y\)；并且宿主的三个二阶特征 \(\chi_{-q},\chi_{-d},\chi_{qd}\) 满足 \(|G_\chi(x)|\le x^{1/2+\varepsilon}\)、\(|\tfrac{L'}L(1,\chi)|\le C\log x\)。

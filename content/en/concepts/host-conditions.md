@@ -23,7 +23,7 @@ Definition 1 (the host conditions (E1)–(E6)). Let \(x\) be a scale and \(\vare
 
 (E6) for every bounded \(\theta\), \(|\tfrac{L'}L(1,\chi_\theta)|\le C\log x\).
 
-Definition 2 (the host requirement). For the cyclic level of \(\psi\), the **host requirement** \(R_\psi\) at the scale \(x\) is: the host conditions hold with the constant \(C=4\), and \(E\) satisfies the \(\text{Ш}\) size condition with parameters \(t\) and \(\sqrt b\) ([[sha-size-condition]]), where \(t\) is the rank parameter and \(b=e^{x^\varepsilon}\).
+Definition 2 (the host requirement). For the cyclic level of \(\psi\), the **host requirement** \(R_\psi\) at the scale \(x\) is: the host conditions hold with the constant \(C=4\), and \(E\) satisfies the \(\text{Ш}\) size condition with parameters \(t\) and \(\sqrt b\) ([[sha-window-bound-v]]), where \(t\) is the rank parameter and \(b=e^{x^\varepsilon}\).
 
 Definition 3 (the twist form). The host has the **twist form** for \(\psi\) if every \(\theta\) trivial on \(A_0\) satisfies: there are \(\xi\in\langle\psi\rangle\) and \(i,j\in\{0,1\}\) with \(\theta(\iota_d)=(-1)^j\) and \(\theta(\mathrm{art}(a))=\xi(a)(\tfrac aq)^i(\tfrac ad)^j\) for every \(a\) prime to \(N\).
 

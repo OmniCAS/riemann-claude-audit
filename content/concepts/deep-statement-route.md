@@ -8,7 +8,7 @@
 
 链条。从输入往上，共九步：
 
-1. (LG) 推出 (V)：Tate 扭的 \(\text{Ш}\) 在窗口上的界（[[sha-window-bound-v]]）。(LG) 在这里又被用到一次（[[lg-used-twice]]）。
+1. (LG) 推出 (V)：Tate 扭的 \(\text{Ш}\) 在窗口上的界（[[sha-window-bound-v]]）。(LG) 在这里又被用到一次（[[weak-local-global-lg]]）。
 2. 文献陈述、(LG) 与 \((\mathrm{LLC}^-)\) 填满两个输入束：酉群假设束 \(P\)（[[unitary-group-hypotheses]]）与局部 theta 输入；由它们得到塔中 theta 积分的一致与局部匹配（[[theta-integral-agreement]]）与协体积界。
 3. \(P\) 中的 Green 正则特征陈述推出 Green 参数化 (G)（[[statement-g-green]]）。
 4. 第 2 步的各项与 \((\mathrm{LLC}^-)\) 推出主假设表 \(H(N_{\mathrm{LN}},\mathrm{DS})\) 有元素（[[master-hypothesis-list]]）。

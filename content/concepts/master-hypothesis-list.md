@@ -32,7 +32,7 @@
 
 一个分量怎样读。(M6) 的第一项是“\(c_T(\varepsilon,C_{YL})\le C_{Tu}\Rightarrow\)(Tu) 在 \(\mathcal A^{\mathrm{ch}}\) 的光滑、好扭部分上闭”。展开：有 \(\varepsilon_1>0\)，对每个 \(0<\varepsilon\le\varepsilon_1\) 有传送 \(K\)，凡参数为 \(\varepsilon\)、属于这个类、\((K,C_H)\) 大、且常数满足 \(c_T(\varepsilon,C_{YL})\le C_{Tu}\) 的族，最终都满足 \(\log T_u\le C_{Tu}\,mL\)。这里 \(L=x^\varepsilon\)；取 \(\varepsilon=\tfrac1{100}\)、\(m\approx x^{1/2}\)，在 \(x=10^{40}\) 处右边约为 \(C_{Tu}\cdot10^{20}\cdot2.5\)。
 
-定理 \(S\) 的意义：若 \(d(u)d(u')/D_*\) 是两个随机子空间之间核的期望大小，定理 \(S\) 说不同的词的列空间几乎正交，误差因子只有 \(1+b^{-6}\)，\(b=e^{x^\varepsilon}\)。这是框架定理所要的“近似紧框架”（[[link-condition-ls]]）。
+定理 \(S\) 的意义：若 \(d(u)d(u')/D_*\) 是两个随机子空间之间核的期望大小，定理 \(S\) 说不同的词的列空间几乎正交，误差因子只有 \(1+b^{-6}\)，\(b=e^{x^\varepsilon}\)。这是框架定理所要的“近似紧框架”（[[near-orthogonality-theorem-s]]）。
 
 ## 在本问题中的作用
 

@@ -6,9 +6,9 @@
 
 定义 2（循环层级的要求 \(R_\psi\)，[[host-conditions]]）。对本原特征 \(\psi\)，\(R_\psi\) 要求：循环层级 \(\operatorname{cyc}\psi\) 的[[host-conditions|宿主条件]] (E1)–(E6) 在 \(x\) 处以常数 \(4\) 成立；宿主域满足参数为 \(t\) 与 \(\sqrt b\) 的 \(\text{Ш}\) 预算（[[sha-budget]]）。
 
-假设 \((\mathrm V)_{\psi,401}\)（[[sha-window-bound-v]]）。对每个 \(0<\varepsilon<\tfrac1{52}\) 与每个满足 \(x^{2+8\varepsilon}\le2^{e(x)}\le2x^{2+8\varepsilon}\) 的函数 \(e(x)\)，存在 \(J\ge1\) 与 \(X_0\)，使得对每个 \(X\ge X_0\) 与尺度 \(X^{1/J}\) 上的每个[[window-pair|窗口对]] \((q,d)\)，有 \(W\) 满足 \(X^{1/J}\le W\)、\(W^2\le X\)，并且对每个 \(x'\in[W,W^2]\)，由 \((\psi,e(x'),q,d)\) 构造的每个域 \(E\)（[[host-field-existence]]）满足：对 \(0<i<t\)，\(\text{Ш}^1(E,\mathbb Q_\ell/\mathbb Z_\ell(i))\) 有限，并且
+假设 \((\mathrm V)_{\psi,401}\)（[[sha-window-bound-v]]）。对每个 \(0<\varepsilon<\tfrac1{52}\) 与每个满足 \(x^{2+8\varepsilon}\le2^{e(x)}\le2x^{2+8\varepsilon}\) 的函数 \(e(x)\)，存在 \(J\ge1\) 与 \(X_0\)，使得对每个 \(X\ge X_0\) 与尺度 \(X^{1/J}\) 上的每个[[window-pair|窗口对]] \((q,d)\)，有 \(W\) 满足 \(X^{1/J}\le W\)、\(W^2\le X\)，并且对每个 \(x'\in[W,W^2]\)，由 \((\psi,e(x'),q,d)\) 构造的每个域 \(E\)（[[host-field-existence]]）满足：对 \(0<i<t\)，\(\text{Ш}^1(E,\mathbb Q_\ell/\mathbb Z_\ell(-i))\) 有限，并且
 \[
-\sum_\ell\log\ell\sum_{1\le i<t}\operatorname{len}\text{Ш}^1\bigl(E,\mathbb Q_\ell/\mathbb Z_\ell(i)\bigr)\le\sqrt{\exp(x'^{\varepsilon})},\qquad t=\lfloor x'^{401}\rfloor .
+\sum_\ell\log\ell\sum_{1\le i<t}\operatorname{len}\text{Ш}^1\bigl(E,\mathbb Q_\ell/\mathbb Z_\ell(-i)\bigr)\le\sqrt{\exp(x'^{\varepsilon})},\qquad t=\lfloor x'^{401}\rfloor .
 \]
 
 定理（宿主的供给）。对每个本原特征 \(\psi\)，\((\mathrm V)_{\psi,401}\) 推出 \(\mathrm{Sup}_{3/2}(R_\psi)\)。

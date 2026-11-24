@@ -39,7 +39,7 @@
 \[
 (K\varphi)(L')=\sum_i\frac1{|\mathrm{Aut}(L_i)|}\,\rho\cdot\bigl(P_{\varphi(L_i)}(\partial)\,\Theta_{L_i,L'}\bigr)(0),
 \]
-其中 \(\rho=\rho(L_i,L')\) 是模为 \(1\) 的标量，\(P_{\varphi(L_i)}(\partial)\) 是多项式 \(\varphi(L_i)\) 对应的微分算子，\(\Theta_{L_i,L'}\) 是格对 \((L_i,L')\) 的 theta 函数。这是一个矩阵，矩阵元是格对的 theta 函数在原点的导数（[[column-chain]]、[[iterated-theta-lifts]]）。两次提升之间可以插入 Hecke 算子，代价是它们的分母；在惯性素数处的可除性论证里，Hecke 算子的非退化是损失一侧的一部分。Galois 一侧把这些自守形式看作定酉群的自守表示，在分裂位处读出 Satake 参数（[[definite-unitary-forms-dev]]）。
+其中 \(\rho=\rho(L_i,L')\) 是模为 \(1\) 的标量，\(P_{\varphi(L_i)}(\partial)\) 是多项式 \(\varphi(L_i)\) 对应的微分算子，\(\Theta_{L_i,L'}\) 是格对 \((L_i,L')\) 的 theta 函数。这是一个矩阵，矩阵元是格对的 theta 函数在原点的导数（[[column-chain]]、[[iterated-theta-lifts]]）。两次提升之间可以插入 Hecke 算子，代价是它们的分母；在惯性素数处的可除性论证里，Hecke 算子的非退化是损失一侧的一部分。Galois 一侧把这些自守形式看作定酉群的自守表示，在分裂位处读出 Satake 参数（[[lg-construction-architecture]]）。
 
 ## 出处
 

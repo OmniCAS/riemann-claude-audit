@@ -38,7 +38,7 @@ Step 3, the witness. Let \(\mathcal F\) satisfy the conditions of the theorem, a
 - (H5): the counting conditions and (Tu); (H6): the bounds for the base slopes;
 - (H7), that is (A2): the gains of (LG) and \((L\mu)\), through the formula for modifications at finite places;
 - (H8), that is (A1): the conditions on \(|T|\) and the bad tops, (LG), the small-share condition, and the identity saying that the sum of the record equals the sum of the local quadratic parts at the inert places; there is no power of \(x\) here, \(e_L=0\);
-- (H9), (H11): the frame theorem ([[slope-inequality-actual-lattices]]), with \(\delta\) from (LIRR) and \(\eta,e\) from (LS);
+- (H9), (H11): the frame theorem ([[frame-theorem]]), with \(\delta\) from (LIRR) and \(\eta,e\) from (LS);
 - (H1): positivity.
 
 The thin scales and the values at \(x\) come from the thin-scale bound and the bounds for the three characters of order two among the choice conditions; the sizes, the cost windows and the remaining sizes come from the density of the thick set, \(|T|\) and the ranks. These are the six groups of (TC). This construction has been read at the level of its statements and structure, not traced through to the end {{status:unverified}}; the part of it that concerns the identification is [[load-bearing-c-identification]].

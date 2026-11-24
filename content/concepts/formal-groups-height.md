@@ -68,7 +68,7 @@ v_p(g_a)=v_p(E_a)-\frac{a-1}{p^2-1}\ge-\frac{a-1}{p^2-1}.
 
 ## 在本问题中的作用
 
-推论 3 是[[inert-prime-credit]]中“直观理解”的精确形式：赋值的主项是 \(a\bigl(\tfrac1{p-1}-\tfrac1{p^2-1}\bigr)=\tfrac{ap}{p^2-1}\)，只出现 \(p\) 的奇数次幂。这条路线的 theta 核写在这个高为 \(2\) 的形式群的参数中：[[theta-kernel-integrality-inert]]说修正后的核是这个参数的整幂级数乘以显式的指数因子，[[valuation-estimate-inert]]是命题 2 与推论 3 的多变量形式（同样的 \(\varpi\) 替换，再加上指数因子与子式之积）。由此得到的可除性在记账中只通过周期配对的整性 \(B_u(N_u)\subset R^\vee\) 进入，它是 (A3) 的前提，与 (A4) 写在同一个条件中；(A1)、(A2) 不用它（[[seven-inequalities]]、[[divisibility-link-condition]]）。超奇异曲线的形式群就是它的整个 \(p\) 可除群，连通、高为 \(2\)；\(p\) 可除群的其余理论在别的部分使用（[[p-divisible-groups]]）。
+推论 3 是[[inert-prime-credit]]中“直观理解”的精确形式：赋值的主项是 \(a\bigl(\tfrac1{p-1}-\tfrac1{p^2-1}\bigr)=\tfrac{ap}{p^2-1}\)，只出现 \(p\) 的奇数次幂。这条路线的 theta 核写在这个高为 \(2\) 的形式群的参数中：[[theta-kernel-integrality-inert]]说修正后的核是这个参数的整幂级数乘以显式的指数因子，[[valuation-estimate-inert]]是命题 2 与推论 3 的多变量形式（同样的 \(\varpi\) 替换，再加上指数因子与子式之积）。由此得到的可除性在记账中只通过周期配对的整性 \(B_u(N_u)\subset R^\vee\) 进入，它是 (A3) 的前提，与 (A4) 写在同一个条件中；(A1)、(A2) 不用它（[[seven-inequalities]]、[[divisibility-link-condition]]）。超奇异曲线的形式群就是它的整个 \(p\) 可除群，连通、高为 \(2\)；\(p\) 可除群的其余理论在别的部分使用（[[wach-modules]]）。
 
 ## 出处
 

@@ -10,13 +10,13 @@ with \(a_{n/p}=0\) when \(p\nmid n\). Regard \(f\) as a function \(F\) on lattic
 \]
 a sum over the \(p+1\) sublattices of index \(p\) of \(\Lambda\).
 
-Theorem. (a) \(T_p\) preserves the space \(M_k\) of modular forms and the space \(S_k\) of cusp forms; the \(T_p\) commute with one another, and on \(S_k\) they are self-adjoint for the Petersson inner product ([[petersson-inner-product]]). (b) \(S_k\) has a basis of simultaneous eigenforms. A normalised eigenform (\(a_1=1\)) satisfies \(T_pf=a_pf\), and its coefficients are multiplicative: \(a_{mn}=a_ma_n\) for \(\gcd(m,n)=1\), \(a_{p^{r+1}}=a_pa_{p^r}-p^{k-1}a_{p^{r-1}}\).
+Theorem. (a) \(T_p\) preserves the space \(M_k\) of modular forms and the space \(S_k\) of cusp forms; the \(T_p\) commute with one another, and on \(S_k\) they are self-adjoint for the Petersson inner product ([[pretrace-formula]]). (b) \(S_k\) has a basis of simultaneous eigenforms. A normalised eigenform (\(a_1=1\)) satisfies \(T_pf=a_pf\), and its coefficients are multiplicative: \(a_{mn}=a_ma_n\) for \(\gcd(m,n)=1\), \(a_{p^{r+1}}=a_pa_{p^r}-p^{k-1}a_{p^{r-1}}\).
 
 The same construction works on finite class sets. Let the class set \(G(F)\backslash G(\mathbb A_{F,f})/\mathcal K\) of a group \(G\) be a finite set \(\{L_1,\dots,L_c\}\), for instance the classes of lattices in a genus for a definite unitary group ([[genus-and-class]], [[automorphic-forms-definite-unitary]]). For a place \(v\) and a double coset \(\mathcal K_vg\mathcal K_v\), the Hecke operator acts on functions on the classes:
 \[
 (T\varphi)(L)=\sum_{L'}m(L,L')\,\varphi(L'),
 \]
-where \(L'\) runs over the lattices in relative position \(g\) to \(L\) at \(v\) (the “neighbours” at \(v\)) and \(m(L,L')\) counts them. The Hecke algebra at an unramified place is commutative, and its characters are described by Satake parameters ([[unramified-satake]]).
+where \(L'\) runs over the lattices in relative position \(g\) to \(L\) at \(v\) (the “neighbours” at \(v\)) and \(m(L,L')\) counts them. The Hecke algebra at an unramified place is commutative, and its characters are described by Satake parameters ([[smooth-representations]]).
 
 ## Proof
 

@@ -4,7 +4,7 @@
 
 定义（标签数据）。一个 **Teichmüller 标签数据**由下面两样组成：一个乘法映射 \(\tau\colon\overline{\mathbb F}_g\to\mathbb C\)，在非零元上单射；以及对每个 \(d\ge1\) 一个元 \(\gamma_d\in\overline{\mathbb F}_g\)，阶为 \(g^d-1\)（即 \(\mathbb F_{g^d}^\times\) 的生成元），满足范数相容 \(\gamma_{de}^{(g^{de}-1)/(g^d-1)}=\gamma_d\)。对 \(x\in\mathbb F_{g^d}^\times\)，令 \(\theta_x\) 为 \(\mathbb F_{g^d}^\times\) 的特征 \(\theta_x(\gamma_d^k)=\tau(x)^k\)；它有定义，因为 \(x^{g^d-1}=1\) 而 \(\tau\) 是乘法的，所以 \(\tau(x)^{g^d-1}=1\)。
 
-\(\mathrm{GL}_d(\mathbb F_g)\) 的不可约特征 \(\chi\) 称为**尖的**（cuspidal），如果对每个 \(0<a<d\)，\(\chi\) 在分块 \((a,d-a)\) 的抛物子群的幂幺根上的平均为零（[[cuspidal-characters-gl-finite]]）。
+\(\mathrm{GL}_d(\mathbb F_g)\) 的不可约特征 \(\chi\) 称为**尖的**（cuspidal），如果对每个 \(0<a<d\)，\(\chi\) 在分块 \((a,d-a)\) 的抛物子群的幂幺根上的平均为零（[[depth-zero-supercuspidals]]）。
 
 陈述 (G)（Green 参数化）。对每个素数 \(g\)、每个 Teichmüller 标签数据与每个 \(d\ge1\)，有映射 \(P\mapsto\chi_P\)，把 \(\mathbb F_g[X]\) 中次数为 \(d\)、常数项非零的首一不可约多项式送到 \(\mathrm{GL}_d(\mathbb F_g)\) 上的类函数，使得：
 

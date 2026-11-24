@@ -44,7 +44,7 @@ G_\Lambda(x)=G(x)+\frac1{3o+1}\sum_{\xi\ne1}\operatorname{Re}G_\xi(x)
 \[
 \sum_{\ell}\log\ell\sum_{e}\operatorname{len}_{\mathbb Z_\ell}\text{Ш}^1_\ell(E,e)\le\sqrt{\exp(x^{\varepsilon})}
 \]
-（[[sha-window-bound-v]]）{{status:code-review}}。公告称之为 Vandiver 猜想的显著弱化（[[vandiver-weakening-idea]]）：只要上界、不要消失，而且只在适当的窗口里要；预算与链上其余各项相比极其宽松，但要对整族域一致成立。重构中写到的证明分两半：负部用 Stickelberger 型的界，正部用形变理论与 Kato 的 Euler 系，并在分圆塔上用 Ferrero–Washington 定理与一个窗口引理避开有限个例外扭（[[stickelberger-theorem]]、[[kato-euler-system]]、[[ferrero-washington]]、[[window-lemma]]）。这一部分只有文字描述，没有人核对 {{status:unverified}}；详见[Tate–Shafarevich 群的窗口界](#/book/gal-sha)与[扭位处的损失与 Wach 模](#/book/gal-wach)。
+（[[sha-window-bound-v]]）{{status:code-review}}。公告称之为 Vandiver 猜想的显著弱化（[[vandiver-weakening-idea]]）：只要上界、不要消失，而且只在适当的窗口里要；预算与链上其余各项相比极其宽松，但要对整族域一致成立。重构中写到的证明分两半：负部用 Stickelberger 型的界，正部用形变理论与 Kato 的 Euler 系，并在分圆塔上用 Ferrero–Washington 定理与一个窗口引理避开有限个例外扭（[[cyclotomic-class-groups-plus-minus]]、[[euler-systems]]、[[ferrero-washington]]、[[window-lemma]]）。这一部分只有文字描述，没有人核对 {{status:unverified}}；详见[Tate–Shafarevich 群的窗口界](#/book/gal-sha)与[扭位处的损失与 Wach 模](#/book/gal-wach)。
 
 > 说法不一。分母从哪里来，有两种讲法。一种说，投影到 Hecke 本征空间时整数环上的格未必分裂，投影引入分母、抵消一部分可除性，所以要用 Galois 表示研究 Hecke 同余；另一种说，分母是每次提升在扭位处的整性损失，由 \(\text{Ш}\) 长度的加权和界定。有一份导读两种都提，但没有哪一份把两种讲法对上。
 

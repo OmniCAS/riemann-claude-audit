@@ -27,9 +27,9 @@
 | 13 | Bost's slope inequality | yes | [[bost-slope-idea]] |
 | 14 | the “cost” of each lift; stopping at \(\tfrac23\) a priori | by role | [[iterated-lifts-multiplicity-idea]] |
 | 15 | gluing an integral structure across Hecke characters | yes | [[descent-integral-forms]] |
-| 16 | relative trace formula and projected Poincaré series | in part | [[relative-trace-formula-idea]] |
+| 16 | relative trace formula and projected Poincaré series | in part | [[near-orthogonality-theorem-s]] |
 | 17 | cohomology classes not killed by twisting; a weakening of Vandiver | yes | [[vandiver-weakening-idea]] |
-| 18 | covolumes, the index of theta series, congruences between lifts | yes | [[covolume-congruence-idea]] |
+| 18 | covolumes, the index of theta series, congruences between lifts | yes | [[cusp-form-covolume-bound]] |
 | 19 | choosing the Iwasawa tower with Behrend's construction | yes | [[host]] |
 | 20 | GRH | yes | [[timeline-final-grh]] |
 

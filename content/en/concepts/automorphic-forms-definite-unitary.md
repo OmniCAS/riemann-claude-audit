@@ -39,7 +39,7 @@ The chain of lifts of the route runs between the totally definite unitary groups
 \[
 (K\varphi)(L')=\sum_i\frac1{|\mathrm{Aut}(L_i)|}\,\rho\cdot\bigl(P_{\varphi(L_i)}(\partial)\,\Theta_{L_i,L'}\bigr)(0),
 \]
-where \(\rho=\rho(L_i,L')\) is a scalar of modulus \(1\), \(P_{\varphi(L_i)}(\partial)\) is the differential operator of the polynomial \(\varphi(L_i)\), and \(\Theta_{L_i,L'}\) is the theta function of the lattice pair \((L_i,L')\). This is a matrix whose entries are derivatives at the origin of theta functions of lattice pairs ([[column-chain]], [[iterated-theta-lifts]]). Hecke operators can be inserted between two lifts, at the cost of their denominators; in the divisibility argument at inert primes, the non-degeneracy of Hecke operators is part of the loss side. The Galois side views these automorphic forms as automorphic representations of definite unitary groups and reads off Satake parameters at split places ([[definite-unitary-forms-dev]]).
+where \(\rho=\rho(L_i,L')\) is a scalar of modulus \(1\), \(P_{\varphi(L_i)}(\partial)\) is the differential operator of the polynomial \(\varphi(L_i)\), and \(\Theta_{L_i,L'}\) is the theta function of the lattice pair \((L_i,L')\). This is a matrix whose entries are derivatives at the origin of theta functions of lattice pairs ([[column-chain]], [[iterated-theta-lifts]]). Hecke operators can be inserted between two lifts, at the cost of their denominators; in the divisibility argument at inert primes, the non-degeneracy of Hecke operators is part of the loss side. The Galois side views these automorphic forms as automorphic representations of definite unitary groups and reads off Satake parameters at split places ([[lg-construction-architecture]]).
 
 ## Sources
 

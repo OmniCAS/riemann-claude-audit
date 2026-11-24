@@ -6,9 +6,9 @@ Definition 1 (supply of hosts). A host requirement \(P\) is a property of a scal
 
 Definition 2 (the requirement \(R_\psi\) of the cyclotomic level, [[host-conditions]]). For a primitive character \(\psi\), \(R_\psi\) asks that the [[host-conditions|host conditions]] (E1)–(E6) of the cyclotomic level \(\operatorname{cyc}\psi\) hold at \(x\) with constant \(4\), and that the host field satisfies the \(\text{Ш}\) budget with parameters \(t\) and \(\sqrt b\) ([[sha-budget]]).
 
-Hypothesis \((\mathrm V)_{\psi,401}\) ([[sha-window-bound-v]]). For every \(0<\varepsilon<\tfrac1{52}\) and every function \(e(x)\) with \(x^{2+8\varepsilon}\le2^{e(x)}\le2x^{2+8\varepsilon}\) there are \(J\ge1\) and \(X_0\) such that for every \(X\ge X_0\) and every [[window-pair|window pair]] \((q,d)\) at the scale \(X^{1/J}\) there is \(W\) with \(X^{1/J}\le W\) and \(W^2\le X\) such that for every \(x'\in[W,W^2]\) every field \(E\) built from \((\psi,e(x'),q,d)\) ([[host-field-existence]]) satisfies: \(\text{Ш}^1(E,\mathbb Q_\ell/\mathbb Z_\ell(i))\) is finite for \(0<i<t\), and
+Hypothesis \((\mathrm V)_{\psi,401}\) ([[sha-window-bound-v]]). For every \(0<\varepsilon<\tfrac1{52}\) and every function \(e(x)\) with \(x^{2+8\varepsilon}\le2^{e(x)}\le2x^{2+8\varepsilon}\) there are \(J\ge1\) and \(X_0\) such that for every \(X\ge X_0\) and every [[window-pair|window pair]] \((q,d)\) at the scale \(X^{1/J}\) there is \(W\) with \(X^{1/J}\le W\) and \(W^2\le X\) such that for every \(x'\in[W,W^2]\) every field \(E\) built from \((\psi,e(x'),q,d)\) ([[host-field-existence]]) satisfies: \(\text{Ш}^1(E,\mathbb Q_\ell/\mathbb Z_\ell(-i))\) is finite for \(0<i<t\), and
 \[
-\sum_\ell\log\ell\sum_{1\le i<t}\operatorname{len}\text{Ш}^1\bigl(E,\mathbb Q_\ell/\mathbb Z_\ell(i)\bigr)\le\sqrt{\exp(x'^{\varepsilon})},\qquad t=\lfloor x'^{401}\rfloor .
+\sum_\ell\log\ell\sum_{1\le i<t}\operatorname{len}\text{Ш}^1\bigl(E,\mathbb Q_\ell/\mathbb Z_\ell(-i)\bigr)\le\sqrt{\exp(x'^{\varepsilon})},\qquad t=\lfloor x'^{401}\rfloor .
 \]
 
 Theorem (supply of hosts). For every primitive character \(\psi\), \((\mathrm V)_{\psi,401}\) implies \(\mathrm{Sup}_{3/2}(R_\psi)\).

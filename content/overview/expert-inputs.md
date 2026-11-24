@@ -83,7 +83,7 @@
 - 宿主与超出量：[惰性素数上的和](#/book/c-inert)，[[host]]、[[balance-identity]]；[超出量与单点处的界](#/book/x-excess)，[[core-inequality]]、[[kept-and-bounded-characters]]、[[kept-and-bounded-characters]]、[[core-inequality]]。
 - 辅助素数对：[辅助素数对](#/book/h-primes)，[[host-conditions]]、[[good-pair-of-primes]]、[[existence-of-good-pairs]]、[[load-bearing-a-twisted-bounds]]；背景见[大筛法与二次扭族](#/book/h-bg-progressions)。
 - 宿主的供给与窗口指数：[宿主域与窗口各尺度上的数据](#/book/h-hosts)，[[supply-theorem]]、[[supply-theorem]]。
-- Galois 一侧：[Tate–Shafarevich 群的窗口界](#/book/gal-sha)，[[sha-window-bound-v]]、[[minus-part-bound-m]]、[[effective-finiteness-k]]、[[window-lemma]]；[加部与自守同余](#/book/gal-plus)，[[plus-part-bound-p]]；[扭位处的损失与 Wach 模](#/book/gal-wach)，[[loss-at-twisted-places]]、[[link-condition-ln]]。
+- Galois 一侧：[Tate–Shafarevich 群的窗口界](#/book/gal-sha)，[[sha-window-bound-v]]、[[minus-part-bound-m]]、[[effective-finiteness-k]]、[[window-lemma]]；[加部与自守同余](#/book/gal-plus)，[[plus-part-bound-p]]；[扭位处的损失与 Wach 模](#/book/gal-wach)，[[loss-at-twisted-places]]、[[loss-at-twisted-places]]。
 - 阿基米德侧：[尖点形式格的协体积](#/book/a-covolume)，[[cusp-form-covolume-bound]]；[近正交与框架定理](#/book/a-frame)，[[frame-theorem]]、[[near-orthogonality-theorem-s]]。
 - 未读完的内部包：[未读完的内部包 PC-1…PC-7](#/book/ap-packages)。
 - 一般读者的版本：[从 zeta 函数到整个特征族](#/ideas-family)。

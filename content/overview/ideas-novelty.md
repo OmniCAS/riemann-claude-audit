@@ -8,15 +8,15 @@
 
 ## 标准的部分
 
-末端推导只用函数方程与 Euler 因子（[末端推导](#/book/s-endgame)）。Bost 斜率不等式、Harder–Narasimhan 滤过、Siegel 质量公式、Chowla–Selberg 公式、Stickelberger 定理与 Ferrero–Washington 定理都是经典的 {{status:classical}}。宿主域与辅助素数一步用的是均方估计与零密度估计这类标准工具，几份重构都说它不循环。Galois 一侧的深输入之一是 Kato 的 Euler 系：一位研究 Euler 系与 \(p\) 进 \(L\) 函数的数论学者在论坛上指出，开发中用到的形式是 Kato 定理的已知强度，相关的 \(L\) 值在 \(s=1\)，离中心足够远，不会为零（[[kato-euler-system]]、[[kato-vanishing-ka]]）。
+末端推导只用函数方程与 Euler 因子（[末端推导](#/book/s-endgame)）。Bost 斜率不等式、Harder–Narasimhan 滤过、Siegel 质量公式、Chowla–Selberg 公式、Stickelberger 定理与 Ferrero–Washington 定理都是经典的 {{status:classical}}。宿主域与辅助素数一步用的是均方估计与零密度估计这类标准工具，几份重构都说它不循环。Galois 一侧的深输入之一是 Kato 的 Euler 系：一位研究 Euler 系与 \(p\) 进 \(L\) 函数的数论学者在论坛上指出，开发中用到的形式是 Kato 定理的已知强度，相关的 \(L\) 值在 \(s=1\)，离中心足够远，不会为零（[[euler-systems]]、[[one-character-congruence-oc]]）。
 
 ## 有争议的判断
 
 带窗口的 Landau 判据属于 Landau、Guinand–Weil 与 Turán 幂和方法的经典传统，它的每一步都有来源（[[windowed-landau-criterion]]、[[turan-power-sum]]）。找不到整体文献的是另一步：把 \(2\) 幂分圆塔上一族 CM 域的“可除性不超过大小”，经一个恒等式与一次平均，变成 \(G_\psi\) 的单侧上界。
 
-> 说法不一。Vandiver 的弱化是否新。公告与两份重构认为这是没有先例的陈述；一份导读只说它在 Lean 中被证明，并提到已有部分发表的定量界（[[vandiver-weakening-idea]]、[[soule-finiteness]]）。
+> 说法不一。Vandiver 的弱化是否新。公告与两份重构认为这是没有先例的陈述；一份导读只说它在 Lean 中被证明，并提到已有部分发表的定量界（[[vandiver-weakening-idea]]、[[algebraic-k-theory]]）。
 
-> 说法不一。Behrend 集的作用。一位数论学者在论坛上说，证明中某一部分——据上下文是 Behrend 集那部分——可能是最原创的；公告本身却说 Behrend 的技巧显然不必要。几份重构说它被用来选取 Iwasawa 塔中的位置，一份依赖索引却显示开发自带的 Behrend 集不在实际用到的路径上。一种调和的读法是：用到的是 Mathlib 中的 Behrend 球面构造，开发自带的定义是早期的表述（[[behrend-construction]]、[[behrend-iwasawa-tower-idea]]）。
+> 说法不一。Behrend 集的作用。一位数论学者在论坛上说，证明中某一部分——据上下文是 Behrend 集那部分——可能是最原创的；公告本身却说 Behrend 的技巧显然不必要。几份重构说它被用来选取 Iwasawa 塔中的位置，一份依赖索引却显示开发自带的 Behrend 集不在实际用到的路径上。一种调和的读法是：用到的是 Mathlib 中的 Behrend 球面构造，开发自带的定义是早期的表述（[[behrend-construction]]、[[window-lemma]]）。
 
 此外还有公告与代码对不上的几处：公告第 1 步的 Stepanov 行列式与“\(\tfrac23\)”在代码中没有找到对应，第 3 步的路径二次型只找到部分计数恒等式；各方一致认为这些是早期的想法（[[announcement-comparison]]、[[accounts-discrepancies]]）。
 

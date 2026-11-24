@@ -42,7 +42,7 @@ v=(20,16,12,8,4),\qquad u=(25.5,\ 19.5,\ 15.5,\ 11.5,\ 7.5,\ -3.5),\qquad (\beta
 
 词是记账中求平均的指标：每个词 \(u\) 带一个格 \(N_u\)，其秩 \(d_u\) 是加权平均的权，水平 \(T_u\) 与斜率进入[[seven-inequalities|七个不等式]]，框架定理（[[frame-theorem]]）对全部词一起作斜率估计，误差中有一项 \(\log|W|\)。词数必须达到 \(\Gamma_P^2x^{C_F}\) 的量级，而大小条件要求 \(\log|W|\le(k-3)\log2\)（单射编码本身只给出 \(|W|\le2^{k-2}\)），这把基秩推到 \(k\approx x^{9/2}\)（[[rank-scale-relation]]的命题 2）。
 
-一种读法是：每个词对应最小酉群 \(U(X_0)\) 上一族自守形式中的一员，参数描述它在无穷位处的离散序列（[[discrete-series]]、[[harish-chandra-modules]]）。其中 \((u,v)\) 的交错是 \((U(k),U(k-1))\) 上一对离散序列参数的交错（\(k\) 为偶数，\(u\) 是半整数；\(k-1\) 为奇数，\(v\) 是整数），也就是 Gan–Gross–Prasad 意义下周期可以不为零的形状（[[bessel-periods]]）；整个序列混合了半整数 \(u_i\) 与整数 \(e_j\)，所以不是 \(U(r+1)\) 的参数。第 \(j\) 步把秩从 \(N_{j-1}\) 增加到 \(N_j=N_{j-1}+t+1\)，可读作在 Arthur 参数中加入一个 \(t+1\) 维的 Speh 型块（[[speh-representations]]、[[theta-towers-stable-range]]）。这些读法以 [[column-chain]] 中的假设 (W) 为前提，路线本身不使用这套词汇 {{status:unverified}}。
+一种读法是：每个词对应最小酉群 \(U(X_0)\) 上一族自守形式中的一员，参数描述它在无穷位处的离散序列（[[discrete-series]]、[[discrete-series]]）。其中 \((u,v)\) 的交错是 \((U(k),U(k-1))\) 上一对离散序列参数的交错（\(k\) 为偶数，\(u\) 是半整数；\(k-1\) 为奇数，\(v\) 是整数），也就是 Gan–Gross–Prasad 意义下周期可以不为零的形状（[[bessel-periods]]）；整个序列混合了半整数 \(u_i\) 与整数 \(e_j\)，所以不是 \(U(r+1)\) 的参数。第 \(j\) 步把秩从 \(N_{j-1}\) 增加到 \(N_j=N_{j-1}+t+1\)，可读作在 Arthur 参数中加入一个 \(t+1\) 维的 Speh 型块（[[zelevinsky-segments]]、[[theta-towers-stable-range]]）。这些读法以 [[column-chain]] 中的假设 (W) 为前提，路线本身不使用这套词汇 {{status:unverified}}。
 
 ## 出处
 

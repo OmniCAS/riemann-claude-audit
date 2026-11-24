@@ -157,7 +157,7 @@ computations:
     meaning: "第二部到第八部的宿主域是虚二次域与 CM 域，\\(L(1,\\chi)\\)、类数与周期通过这个公式联系在一起（[[quadratic-character-field]]）。下一项的惰性素数恒等式中出现的常数 \\(L'/L(1,\\chi)\\) 也在这里给出数值。"
     script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/class_numbers.py 2000"
     output: scripts/computations/out/class_numbers.txt
-    concepts: [quadratic-character-field, class-numbers-imaginary-quadratic, dirichlet-character]
+    concepts: [quadratic-character-field, dirichlet-unit-theorem, dirichlet-character]
 
   - id: inert-identity
     part: part-chain
@@ -315,3 +315,59 @@ computations:
     sources:
       - {id: paper-rubinstein-zeta, at: "§I.3，式 (I.10)–(I.11)；Part II §2，式 (II.4)–(II.5)；Part II §6.5（\\(\\sigma\\) 的导数）；§III.5 Lemma 1"}
       - {id: paper-adriazola-route, at: "§4.5（替换 \\(X\\mapsto\\varpi X\\)，\\(\\varpi^{p^2-1}=p\\)）"}
+  - id: chowla-selberg
+    part: part-archimedean
+    title: "Chowla–Selberg 公式：十五个虚二次域上的核对"
+    claim: "设 \\(-D\\) 是基本判别式，\\(K=\\mathbb Q(\\sqrt{-D})\\) 的类数为 \\(h\\)、单位根个数为 \\(w\\)，\\(\\chi=\\chi_{-D}\\)，\\((a,b,c)\\) 遍历判别式 \\(-D\\) 的约化型，\\(\\tau=\\frac{-b+i\\sqrt D}{2a}\\)，\\(y=\\operatorname{Im}\\tau\\)。则 \\(\\prod_\\tau y|\\eta(\\tau)|^4=(4\\pi\\sqrt D)^{-h}\\prod_{m=1}^{D-1}\\Gamma(m/D)^{w\\chi(m)/2}\\)。它由两个恒等式合成：类平均 \\(\\frac1h\\sum\\log(4\\pi y|\\eta(\\tau)|^4)=\\gamma+\\log\\frac{2\\pi}{\\sqrt D}-\\frac{L'}L(1,\\chi)\\)（Kronecker 极限公式），以及 \\(\\frac{L'}L(1,\\chi)=\\gamma+\\log2\\pi-\\frac w{2h}\\sum_m\\chi(m)\\log\\Gamma(m/D)\\)（Lerch 公式与函数方程）；同时核对 \\(L(1,\\chi)=\\frac{2\\pi h}{w\\sqrt D}\\) 与 \\(h=-\\frac w{2D}\\sum_mm\\chi(m)\\)。"
+    scale: "十五个基本判别式 \\(-D\\)：\\(D=3,4\\)（\\(w=6,4\\)），\\(7,8,15,20,23,24,39,47,56,71,84,163,420\\)；类数 \\(1\\) 到 \\(8\\)，其中九个 \\(D\\) 不是素数，\\(D=84\\) 与 \\(420\\) 的类群分别是 \\((\\mathbb Z/2)^2\\) 与 \\((\\mathbb Z/2)^3\\)。"
+    method: "枚举约化本原型；\\(\\eta(\\tau)=q^{1/24}\\prod(1-q^n)\\) 用 mpmath 的 \\(q\\)-Pochhammer 符号计算，\\(\\Gamma\\) 用 \\(\\log\\Gamma\\) 计算。\\(L(1,\\chi)\\) 与 \\(L'(1,\\chi)\\) 不经过 \\(\\Gamma\\) 值独立计算：\\(F(s)=\\sum_m\\chi(m)\\zeta(s,m/D)=D^sL(s,\\chi)\\) 是整函数（\\(\\chi\\) 的值之和为 \\(0\\)），\\(F(1)\\)、\\(F'(1)\\) 由 Cauchy 公式在圆 \\(|s-1|=\\tfrac12\\) 的 48 个点上用梯形公式取得，误差小于 \\(10^{-40}\\)。40 位有效数字。"
+    result: "十五例全部相符：(CS) 两边之差至多 \\(6\\times10^{-40}\\)，类平均恒等式与 Lerch 恒等式两边之差至多 \\(4\\times10^{-38}\\)，两个类数公式之差至多 \\(9\\times10^{-39}\\)。例如 \\(D=4\\)：\\(4\\pi|\\eta(i)|^4=\\Gamma(\\frac14)^4/(4\\pi^2)=4.3768792305\\)；\\(D=3\\)：\\(|\\eta(\\rho)|^4=\\sqrt3\\,\\Gamma(\\frac13)^6/(16\\pi^4)=0.4107879067\\)；\\(D=15\\)（\\(h=2\\)）：两边都是 \\(0.0895307289\\)；\\(D=420\\)（\\(h=8\\)）：两边都是 \\(1.3834146324\\times10^{-9}\\)。平均 CM 周期 \\(\\Omega_K=\\exp(\\text{类平均})\\) 在 \\(D=7\\) 时是 \\(4.1641075\\)，在 \\(D=163\\) 时是 \\(0.1002479\\)，那里 \\(\\frac{L'}L(1,\\chi)=2.1683271\\)。"
+    meaning: "这是 [[chowla-selberg-formula]] 中定理与证明里两个恒等式的数值核对，覆盖了 \\(w=4,6\\) 的两个域、类数大于 1 的域与 \\(D\\) 不是素数的情形；证明路线只在 \\(d\\equiv7\\pmod{16}\\) 的素数上用到类平均恒等式；素数 \\(d\\) 的情形（十二个素数 \\(7\\le d\\le83\\)，其中 \\(7,23,71\\) 满足这个同余）的核对另见[计算一栏中 CM 周期的类平均一项](#/computations?at=cm-period)（\\(7,23,47,71\\) 在两处都出现）；常数在路线中的作用见 [[cm-mean-period]]。这是经典恒等式，计算只核对式子与常数，不检验路线中与它相关的陈述。"
+    script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/chowla_selberg.py"
+    output: scripts/computations/out/chowla_selberg.txt
+    concepts: [chowla-selberg-formula, cm-mean-period, main-term-cancellation, quadratic-character-field, hurwitz-zeta]
+    sources:
+      - {id: paper-jaswal-zenodo, at: "§4.1（类平均恒等式与 \\(\\log\\Omega=\\frac{L'}L(0,\\chi_{-d})-\\log(\\operatorname{rd}_E/d)\\)）；Table 3 第 9 步"}
+      - {id: paper-rubinstein-zeta, at: "§I.7，式 (I.33)、(I.34)（\\(\\mathbb Q(i)\\) 的 \\(\\Omega=\\Gamma(\\frac14)^4/(4\\pi^2)\\)）"}
+  - id: sha-bernoulli
+    part: part-galois
+    title: "\\(\\mathbb Q\\) 上 Tate 扭的 \\(\\text{Ш}\\)：非正则对、减部之和与 \\(37\\) 进中心"
+    claim: "对奇素数 \\(\\ell\\) 与奇数 \\(e\\)，\\(\\text{Ш}^1_\\ell(\\mathbb Q,e)\\) 的长度是 \\(B_{e+1}/(e+1)\\) 的分子的 \\(\\ell\\) 进赋值（Mazur–Wiles 定理与 Poitou–Tate 对偶），它非零当且仅当 \\(\\ell\\mid B_k\\)，\\(k\\equiv e+1\\pmod{\\ell-1}\\)，\\(2\\le k\\le\\ell-3\\)（Herbrand–Ribet）。由此核对四件事：(1) \\(1000\\) 以下的非正则对；(2) 减部之和 \\(M(t)=\\sum_{e<t,\\ e\\ \\text{奇}}\\log\\bigl|\\text{分子}(B_{e+1}/(e+1))\\bigr|\\) 的增长是 \\(t^2\\log t\\) 的量级，与减部界 (M) 的形状一致；(3) 固定一个非正则对时，长度沿扭的剩余类只在一个 \\(\\ell\\) 进“中心”附近变大，这是 Iwasawa 界 (A) 与例外扭的形状；(4) 减部的多项式界与 \\(\\ell=2\\) 的项在多大的 \\(x\\) 上才小于 \\(\\sqrt b=\\exp(\\tfrac12x^\\varepsilon)\\)。"
+    scale: "(1) \\(5\\le\\ell<1000\\) 的全部素数与偶数 \\(2\\le k\\le\\ell-3\\)；(2) 精确的 \\(B_n\\)，\\(n\\le300\\)，\\(t\\le300\\)，并分解 \\(e<40\\) 的分子；(3) \\((\\ell,k_0)=(37,32)\\) 与 \\((59,44)\\)，\\(k\\equiv k_0\\pmod{\\ell-1}\\) 走过模 \\(\\ell(\\ell-1)\\) 的两个周期（\\(74\\) 与 \\(118\\) 个值）；(4) \\(\\varepsilon=\\tfrac1{53}\\) 与 \\(\\tfrac1{100}\\)。"
+    method: "只用 Python 标准库与精确整数运算。(1) 对 \\((\\ell-1)\\nmid k\\)，\\(\\sum_{j<\\ell}j^k\\equiv\\ell B_k\\pmod{\\ell^2}\\)，所以 \\(\\ell\\mid B_k\\) 当且仅当 \\(\\ell^2\\) 整除这个和。(2) 由递推得到有理数 \\(B_n\\)，分子用 Miller–Rabin 与 Pollard \\(\\rho\\) 分解。(3) 用 Voronoi 同余 \\((a^k-1)B_k\\equiv ka^{k-1}\\sum_{j<M}j^{k-1}\\lfloor ja/M\\rfloor\\pmod M\\)，\\(M=\\ell^3\\)，\\(a=2\\)，得到 \\(B_k\\bmod\\ell^3\\)，再取 \\(v_\\ell(B_k/k)\\)；\\(k\\le300\\) 的值与精确的 \\(B_k\\) 逐一核对。(4) 对 \\(\\log x\\) 二分：减部界取 \\([E:\\mathbb Q]=8x^{2+8\\varepsilon}\\)、\\(t=x^{401}\\)、\\(\\log(tN)=2x^{\\varepsilon/4}\\)。"
+    result: "(1) \\(1000\\) 以下 \\(167\\) 个奇素数中 \\(64\\) 个非正则，非正则对 \\(81\\) 个，最大非正则指数 \\(3\\)（\\(\\ell=491,617,647\\)）；\\(200\\) 以下的是 \\((37,32)\\)、\\((59,44)\\)、\\((67,58)\\)、\\((101,68)\\)、\\((103,24)\\)、\\((131,22)\\)、\\((149,130)\\)、\\((157,62)\\)、\\((157,110)\\)。(2) \\(e<40\\) 的分子与已知的表一致（\\(e=11\\)：\\(691\\)；\\(e=31\\)：\\(37\\cdot683\\cdot305065927\\)）；\\(M(100)=3699.9\\)，\\(M(300)=55241.5\\)，与 \\(\\tfrac14t^2\\log t\\) 之比从 \\(t=20\\) 的 \\(0.125\\) 增到 \\(t=300\\) 的 \\(0.430\\)，始终远小于 \\(3t^2\\log t\\)。(3) \\(\\ell=37\\)：\\(v_{37}(B_k/k)\\) 只取 \\(1,2\\)，取 \\(2\\) 恰在 \\(k=284,1616\\)，相差 \\(1332=37\\cdot36\\)；\\(\\ell=59\\)：取 \\(2\\) 恰在 \\(k=914,4336\\)，相差 \\(3422=59\\cdot58\\)；全部 \\(13\\) 个可核对的值与精确值相符。(4) \\(\\varepsilon=\\tfrac1{53}\\)：减部界从 \\(\\log x\\approx741.6\\)（\\(x\\approx10^{322}\\)）起、\\(\\ell=2\\) 的项从 \\(\\log x\\approx176.9\\) 起小于 \\(\\sqrt b\\)；\\(\\varepsilon=\\tfrac1{100}\\)：\\(1467.4\\) 与 \\(333.7\\)。"
+    meaning: "它把 [[tate-shafarevich-groups]] 中的对照落到数上：奇数次扭的 \\(\\text{Ш}\\) 是减部，由 Bernoulli 数控制；偶数次扭是 Vandiver 猜想所说的加部，这里不计算（猜想已验证到 \\(2^{31}\\)）。(2) 说明 \\(\\text{Ш}\\) 窗口界 (V) 的左边真的有 \\(t^2\\log t\\) 的量级，所以界必须是 \\(\\exp(\\tfrac12x^\\varepsilon)\\) 而不是 \\(\\tfrac12x^\\varepsilon\\)（[[sha-window-bound-v]]、[[minus-part-bound-m]]）。(3) 是 (A) 中“到中心的距离”的一个具体实例，例外扭由此而来（[[window-lemma]]、[[zp-extensions]]）。这些都是 \\(\\mathbb Q\\) 上的计算，不检验宿主域上的任何一步，也不检验代码。"
+    script: "python3 -I scripts/computations/sha_bernoulli.py"
+    output: scripts/computations/out/sha_bernoulli.txt
+    concepts: [tate-shafarevich-groups, bernoulli-numbers, sha-window-bound-v, minus-part-bound-m, window-lemma, zp-extensions, vandiver-conjecture]
+    sources:
+      - {id: paper-rubinstein-zeta, at: "§III.9.5（\\(\\mathbb Q\\) 与 \\(\\mathbb Q(i)\\) 的情形、Bernoulli 数表、尺度 \\(\\log x\\approx742\\)）"}
+      - {id: washington-1997, at: "非正则素数、Kummer 同余、Kubota–Leopoldt \\(p\\) 进 \\(L\\) 函数"}
+  - id: cyclotomic-descent
+    part: part-galois
+    title: "沿分圆生成元下降的代价：\\(\\sum_{k\\le H}v_\\ell(u^k-1)\\) 的精确公式与上界"
+    claim: "设 \\(\\ell\\) 是奇素数，\\(u\\) 是 \\((\\mathbb Z/\\ell^2)^\\times\\) 的生成元（于是是 \\(\\mathbb Z_\\ell^\\times\\) 的拓扑生成元），\\(M=\\lfloor H/(\\ell-1)\\rfloor\\)。则 \\(S(H)=\\sum_{k=1}^Hv_\\ell(u^k-1)=M+v_\\ell(M!)\\)，并且 \\(S(H)\\le M\\ell/(\\ell-1)\\le H\\ell/(\\ell-1)^2\\)。在 Wach 模上，\\(\\gamma\\) 在 \\(\\pi^kN/\\pi^{k+1}N\\) 上作用为乘以 \\(\\chi(\\gamma)^k\\)，所以 \\(S(H)\\) 是把 \\(\\pi^H\\) 去掉的代价；另外核对 \\(\\gamma(\\pi)=(1+\\pi)^u-1\\) 满足 \\(\\gamma(\\pi^k)\\equiv u^k\\pi^k\\pmod{\\pi^{k+1}}\\)。"
+    scale: "八个奇素数 \\(\\ell=3,5,7,11,13,17,29,101\\)；每个素数取最小的生成元与三个用固定随机数生成器选出的生成元（最大约 \\(10^6\\)）；\\(1\\le H\\le3000\\) 的每个 \\(H\\)，共 96,000 对 \\((u,H)\\)；幂级数的核对取 \\(k\\le12\\)。"
+    method: "\\(v_\\ell(u^k-1)\\) 在模 \\(\\ell^e\\) 的整数运算中精确计算，\\(e\\) 取得足够大，使 \\(\\ell^{e-2}>H\\)，从而 \\(u^k-1\\) 模 \\(\\ell^e\\) 不为零；\\(v_\\ell(M!)\\) 用 Legendre 公式；不等式用有理数精确比较。幂级数 \\((1+\\pi)^u-1\\) 的系数用二项式系数精确计算，再逐次乘方。只用 Python 标准库；随机数生成器取 random.Random(20261122)。"
+    result: "对全部 96,000 对，\\(S(H)=M+v_\\ell(M!)\\) 都精确成立，两个不等式都成立；幂级数的同余对全部素数与 \\(k\\le12\\) 成立。上界几乎取到：比值 \\(S(H)/(H\\ell/(\\ell-1)^2)\\) 的最大值在 \\(\\ell=3\\)、\\(u=2\\)、\\(H=1458=2\\cdot3^6\\) 处是 \\(0.9995\\)（\\(S=1093\\)，上界 \\(1093.5\\)），在 \\(\\ell=11\\)、\\(H=1210\\) 处是 \\(0.9992\\)。例如 \\(\\ell=11\\)、\\(u=2\\)：\\(H=110\\) 时 \\(S=12=11+v_{11}(11!)\\)；\\(H=1100\\) 时 \\(S=120\\)，上界 \\(121\\)；\\(H=2000\\) 时 \\(S=219\\)，上界 \\(220\\)。"
+    meaning: "这是 [[loss-at-twisted-places]] 中引理 2 的数值核对：扭位处损失界的指数主项 \\(H\\ell/(\\ell-1)^2\\) 来自沿 \\(\\gamma\\) 下降的代价，公式精确，上界在 \\(H=(\\ell-1)\\ell^r\\) 处渐近取到，不能改进。它只核对这一条初等的 \\(\\ell\\) 进计算，不检验 Wach 模层（内部包 PC-3）中的两条局部提升定理，也不检验损失界本身（[[wach-modules]]）。"
+    script: "python3 -I scripts/computations/cyclotomic_descent.py 3000"
+    output: scripts/computations/out/cyclotomic_descent.txt
+    concepts: [loss-at-twisted-places, wach-modules, de-rham-crystalline-semistable]
+    sources:
+      - {id: paper-adriazola-route, at: "§4.6（\\(\\pi^HN\\subset N'\\) 时去掉一次 \\(\\pi\\) 的代价是 \\(u^k-1\\)，\\(u=\\chi(\\gamma)\\)；总代价 \\(\\lfloor H/(\\ell-1)\\rfloor+v_\\ell(\\lfloor H/(\\ell-1)\\rfloor!)\\le H\\ell/(\\ell-1)^2\\)）"}
+  - id: eisenstein-congruence-count
+    part: part-galois
+    title: "一个整数控制一切素数处的 Eisenstein 同余：水平 \\(1\\) 的 \\(T_2\\)"
+    claim: "对水平 \\(1\\)、偶权 \\(k\\)，令 \\(\\lambda_k=1+2^{k-1}\\) 是 \\(T_2\\) 在 Eisenstein 级数 \\(E_k\\) 上的特征值，\\(D_k=\\det(\\lambda_k-T_2\\mid S_k)=\\prod_f(\\lambda_k-a_f(2))\\)。(1) \\(D_k\\) 是非零整数，并且 \\(\\dim S_k\\log(\\lambda_k-2^{(k+1)/2})\\le\\log|D_k|\\le\\dim S_k\\log(\\lambda_k+2^{(k+1)/2})\\)（Deligne 界）；(2) 整除 \\(B_k/k\\) 分子的每个素数 \\(\\ell>k+1\\) 都整除 \\(D_k\\)（尖形式与 \\(E_k\\) 的同余）。这是加部计数中“同余由一个非零整数控制，整数的大小由形式的个数控制”这一机制在经典情形中的样子。"
+    scale: "偶权 \\(12\\le k\\le60\\)，共 \\(25\\) 个权（\\(k=14\\) 时 \\(S_k=0\\)），\\(\\dim S_k\\) 从 \\(1\\) 到 \\(5\\)；\\(B_k/k\\) 分子中 \\(\\ell>k+1\\) 的素因子共 \\(51\\) 个。"
+    method: "只用 Python 标准库与精确整数、有理数运算。\\(S_k\\) 取上三角基 \\(\\Delta^iE_4^aE_6^b\\)（\\(q\\) 展开精确到 \\(q^{2\\dim S_k+2}\\)），由 \\(a_n(T_2f)=a_{2n}(f)+2^{k-1}a_{n/2}(f)\\) 得到 \\(T_2\\) 的整数矩阵，用无分数的 Bareiss 消去计算 \\(D_k\\)。Bernoulli 数由递推得到有理数，分子用试除、Miller–Rabin 与 Pollard \\(\\rho\\) 分解（随机数取 `random.Random(20261122)`）。"
+    result: "(1) 对每个 \\(k\\)，\\(D_k\\ne0\\)，\\(\\log|D_k|\\) 落在两个界之间（\\(k\\ge20\\) 时两界之差不超过 \\(0.01\\)）；\\(\\operatorname{tr}T_2\\) 与已知值相符（\\(k=12\\)：\\(-24\\)；\\(k=16\\)：\\(216\\)）。\\(D_{12}=2073=3\\cdot691\\)，\\(D_{16}=32553=3^2\\cdot3617\\)，\\(D_{18}=131601=3\\cdot43867\\)。(2) \\(51\\) 个素数 \\(\\ell>k+1\\) 全部整除 \\(D_k\\)，各自的赋值都是 \\(1\\)；例如 \\(k=32\\) 时 \\(37\\)、\\(683\\)、\\(305065927\\)，\\(k=44\\) 时 \\(59\\)、\\(8089\\)、\\(2947939\\)、\\(1798482437\\)。这些素数的 \\(\\log\\ell\\) 之和占 \\(\\log|D_k|\\) 的 \\(47\\%\\)（\\(k=52,60\\)）到 \\(92\\%\\)（\\(k=20\\)）。"
+    meaning: "加部界 (P) 的主情形把 Selmer 长度对一切 \\(\\ell\\) 的加权和界为一个非零整数的对数，而这个整数的大小由自守形式的个数控制（[[one-character-congruence-oc]]）。这里是同一形状在 \\(\\mathrm{GL}_2/\\mathbb Q\\) 上的经典版本：\\(\\ell\\mid D_k\\) 是 \\(\\ell\\) 处有 Eisenstein 同余的必要条件，非零性来自权（Deligne 界），大小来自 \\(\\dim S_k\\)。不同之处：这里的同余产生 \\(\\mathbb Q(\\zeta_\\ell)\\) 类群的减部（Herbrand–Ribet），路线是在虚二次域上的 \\(\\mathrm{GL}_3\\) 中用同余界住加部，并且需要剩余可约形变环的点都自守（(RT3) 及其姊妹陈述，[[r-equals-t-rt3]]）。计算不检验路线的任何一步，也不检验代码。"
+    script: "python3 -I scripts/computations/eisenstein_congruence_count.py 60"
+    output: scripts/computations/out/eisenstein_congruence_count.txt
+    concepts: [one-character-congruence-oc, load-bearing-d-sha-plus, euler-systems, plus-part-bound-p, hilbert-modular-forms]
+    sources:
+      - {id: paper-jaswal-zenodo, at: "§5.2（PropGK：Selmer 长度之和不超过一个非零整数的赋值的两倍，整数的大小由自守形式的计数控制）"}
+      - {id: paper-adriazola-route, at: "§4.6（迹的赋值之和是一个非零整数的高度，由自守形式的个数界住）"}
+      - {id: washington-1997, at: "非正则素数、Herbrand–Ribet 与 Bernoulli 数"}

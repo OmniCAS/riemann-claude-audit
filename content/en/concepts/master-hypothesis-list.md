@@ -32,7 +32,7 @@ The numbers of components of the seven groups are \(3+1+1+9+20+2+10=46\).
 
 How one component reads. The first item of (M6) is "\(c_T(\varepsilon,C_{YL})\le C_{Tu}\Rightarrow\)(Tu) is closed on the smooth, good-twist part of \(\mathcal A^{\mathrm{ch}}\)". Unfolded: there is \(\varepsilon_1>0\) and, for every \(0<\varepsilon\le\varepsilon_1\), a transport \(K\) such that every family with parameter \(\varepsilon\) in this class that is \((K,C_H)\)-large and whose constants satisfy \(c_T(\varepsilon,C_{YL})\le C_{Tu}\) eventually satisfies \(\log T_u\le C_{Tu}\,mL\). Here \(L=x^\varepsilon\); with \(\varepsilon=\tfrac1{100}\) and \(m\approx x^{1/2}\), at \(x=10^{40}\) the right side is about \(C_{Tu}\cdot10^{20}\cdot2.5\).
 
-What Theorem S means: if \(d(u)d(u')/D_*\) is the expected size of the kernel between two random subspaces, Theorem S says that the column spaces of different words are almost orthogonal, with an error factor of only \(1+b^{-6}\), \(b=e^{x^\varepsilon}\). This is the "nearly tight frame" that the frame theorem needs ([[link-condition-ls]]).
+What Theorem S means: if \(d(u)d(u')/D_*\) is the expected size of the kernel between two random subspaces, Theorem S says that the column spaces of different words are almost orthogonal, with an error factor of only \(1+b^{-6}\), \(b=e^{x^\varepsilon}\). This is the "nearly tight frame" that the frame theorem needs ([[near-orthogonality-theorem-s]]).
 
 ## Role in this problem
 

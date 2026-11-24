@@ -14,7 +14,7 @@ S(h)=\sum_{x\in\mathbb F_p^k}t(x_1)\cdots t(x_k)\,e_p\bigl(hQ(x)\bigr),\qquad N=
 
 ## K 理论的副产品
 
-开发中有一条声明，把一族 Selmer 群长度的对数加权和多项式地界住。有人注意到，若开发中的 Selmer 群与经典的一致，这个和等于 \(\log|K_{2e}(\mathbb Z)|\)，于是得到 \(\log|K_{4n}(\mathbb Z)|\) 的多项式界，而据这份笔记，已知文献给出的是指数型的界（[[k-theory-reading]]、[[algebraic-k-theory]]）。公告的脚注也说相信由此可推出 \(\mathbb Z\) 的若干 \(K\) 群为零。经典的事实是：\(K_{4n}(\mathbb Z)\) 都是有限群，并且它们对一切 \(n\ge1\) 为零等价于 Vandiver 猜想（[[vandiver-conjecture]]）{{status:classical}}。另有人在显式的比较假设下，在 Lean 中证明了 \(\log|K_{4m}(\mathbb Z)|\le C(m+1)^A\)，开发中的那条界在其中作为未证明的假设重述；作者写明，结果只与那条声明一样可靠。
+开发中有一条声明，把一族 Selmer 群长度的对数加权和多项式地界住。有人注意到，若开发中的 Selmer 群与经典的一致，这个和等于 \(\log|K_{2e}(\mathbb Z)|\)，于是得到 \(\log|K_{4n}(\mathbb Z)|\) 的多项式界，而据这份笔记，已知文献给出的是指数型的界（[[sha-of-tate-twist]]、[[algebraic-k-theory]]）。公告的脚注也说相信由此可推出 \(\mathbb Z\) 的若干 \(K\) 群为零。经典的事实是：\(K_{4n}(\mathbb Z)\) 都是有限群，并且它们对一切 \(n\ge1\) 为零等价于 Vandiver 猜想（[[vandiver-conjecture]]）{{status:classical}}。另有人在显式的比较假设下，在 Lean 中证明了 \(\log|K_{4m}(\mathbb Z)|\le C(m+1)^A\)，开发中的那条界在其中作为未证明的假设重述；作者写明，结果只与那条声明一样可靠。
 
 关键的保留是：那条声明只被两个汇总文件使用，而这两个文件不在五条最终定理的依赖里，所以针对最终定理的内核检查与陈述比对都不覆盖它；它是否在开发中被证明，需要单独检查 {{status:unverified}}。还有人称用 AI 辅助的脚本验证了 \(n\le15\) 时 \(K_{4n}(\mathbb Z)=0\)，没有形式化，也没有人核对。同一方向上，一份 AI 写成的笔记用 \(K\) 理论的论证替换开发中的一处同调论证，把一个一致指数从 150 降到 \(4709/300\approx15.70\)；改动的八个模块独立重放通过，完整构建与陈述比对没有做。
 
@@ -24,7 +24,7 @@ S(h)=\sum_{x\in\mathbb F_p^k}t(x_1)\cdots t(x_k)\,e_p\bigl(hQ(x)\bigr),\qquad N=
 
 ## 推广到其他 L 函数
 
-到 11 月 23 日，没有人把这条路线搬到 Dedekind zeta 函数、Hecke L 函数、椭圆曲线或一般的自守 L 函数上，只有社区的计划（[[hecke-characters]]、[[automorphic-l-functions]]）。核验覆盖的陈述只涉及 \(\zeta\) 与 \(\mathbb Q\) 上的 Dirichlet L 函数，也就是 \(\mathbb Q\) 上的有限阶 Hecke 特征（[[grh-dirichlet]]）。路线在几处用到这一特殊性，例如宿主域是分圆域的子域，特征平均靠的是它的交换 Galois 群。同一时期另有一份声称覆盖一切数域与一切酉 Hecke 特征的证明稿；此前另一个 AI 团队公布过一个 Siegel 型的论证，对 \(\mathbb Q\) 与 \(\mathbb Q(\sqrt{-3})\) 上的有限阶 Hecke 特征给出零点离临界线不超过 \(\tfrac38\)，公告把它称为“没有重数的 Stepanov”。这些对照都没有人核对。其余的讲解、交互页、依赖图网站与 AI 写成的科普书没有新的数学；其中一本科普书里“单个特征停在 \(\tfrac23\)、粘合后降到 \(\tfrac12\)”的曲线自标为示意，不是由代码算出。
+到 11 月 23 日，没有人把这条路线搬到 Dedekind zeta 函数、Hecke L 函数、椭圆曲线或一般的自守 L 函数上，只有社区的计划（[[hecke-characters]]、[[regular-algebraic-representations]]）。核验覆盖的陈述只涉及 \(\zeta\) 与 \(\mathbb Q\) 上的 Dirichlet L 函数，也就是 \(\mathbb Q\) 上的有限阶 Hecke 特征（[[grh-dirichlet]]）。路线在几处用到这一特殊性，例如宿主域是分圆域的子域，特征平均靠的是它的交换 Galois 群。同一时期另有一份声称覆盖一切数域与一切酉 Hecke 特征的证明稿；此前另一个 AI 团队公布过一个 Siegel 型的论证，对 \(\mathbb Q\) 与 \(\mathbb Q(\sqrt{-3})\) 上的有限阶 Hecke 特征给出零点离临界线不超过 \(\tfrac38\)，公告把它称为“没有重数的 Stepanov”。这些对照都没有人核对。其余的讲解、交互页、依赖图网站与 AI 写成的科普书没有新的数学；其中一本科普书里“单个特征停在 \(\tfrac23\)、粘合后降到 \(\tfrac12\)”的曲线自标为示意，不是由代码算出。
 
 ## 尚未回答的问题
 
