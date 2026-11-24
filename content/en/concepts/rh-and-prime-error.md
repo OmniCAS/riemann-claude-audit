@@ -45,7 +45,7 @@ At \(x=16\), the primes \(2,3,5,7,11,13\) contribute \(4\log2,2\log3,\log5,\log7
 
 The prime error bound is both a consequence of the Riemann Hypothesis and a criterion for it. In the converse, zeros leave poles in the integral transform, so there is no need to separate their individual contributions to the oscillating sum.
 
-The analytic part of [the proof route](#/book/part-statement) works with [[smoothed-prime-sums|smoothed prime sums]]. Its [[windowed-landau-criterion|window criterion]] uses a one-sided bound on a sequence of intervals to exclude zeros. For combinations involving real characters, the [[positive-residue-real-zeros|residue sign at real zeros]] is needed to handle singularities on the real axis.
+The analytic part of [the proof route](#/book/part-statement) works with [[smoothed-prime-sums|smoothed prime sums]]. Its [[windowed-landau-criterion|window criterion]] uses a one-sided bound on a sequence of intervals to exclude zeros. For combinations involving real characters, the [[windowed-landau-criterion|residue sign at real zeros]] is needed to handle singularities on the real axis.
 
 ## Sources
 

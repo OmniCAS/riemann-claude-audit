@@ -42,25 +42,25 @@ layers:
   title: 链的记账
   summary: theta 提升链给出的格族，惰性素数恒等式，七个不等式与 \(m\approx\sqrt{x}\) 的平衡。
 - id: part-inert
-  title: 有限位：惰性素数处的增益
+  title: 有限位上的可除性
   summary: CM 椭圆曲线与高为 2 的形式群，theta 核的整性，赋值估计与信用，Hecke 算子的非退化。
 - id: part-archimedean
   title: 阿基米德侧
   summary: 周期映射的高度与 CM 周期，酉 Shimura 簇上尖点形式格的余体积，框架定理与 Poincaré 级数的近正交。
 - id: part-galois
-  title: Galois 上同调与 \(p\) 进 Hodge 理论
+  title: Tate–Shafarevich 群与 Galois 表示
   summary: Tate–Shafarevich 群的窗口界（弱化的 Vandiver）、加部与自守同余、扭位处的损失与 Wach 模、开发中的 Galois 表示与局部 Langlands。
 - id: part-seesaw
-  title: 记录与 seesaw
+  title: Seesaw 恒等式与整结构
   summary: 定酉群上 theta 积分的 seesaw 恒等式，CM 点上的 theta 核，整形式沿覆叠的下降与记录的构造。
 - id: part-host
-  title: 宿主域与辅助素数
+  title: 辅助素数与宿主域
   summary: 辅助素数对 (q
 - id: part-assembly
   title: 组装
   summary: 超出量恒等式与从超出量到点上的界，接口陈述与联系链条件，回到判据。
 - id: part-literature
-  title: 形式化的文献
+  title: 形式化的经典定理
   summary: 开发引用并自行证明的经典定理目录（L1–L185），名字与原文的差异与初步判定。
 - id: part-event
   title: 核验与代码
@@ -102,8 +102,8 @@ targets:
   title: 最终陈述 (S3)：一切 Dirichlet 特征的临界线
 - id: final-statement-critical-line-primitive
   title: 最终陈述 (S4)：本原特征的临界线
-- id: deep-statement-every-character
-  title: 唯一的深部陈述：对每个 Dirichlet 特征的半平面非零
+- id: zf-statement
+  title: 唯一的深部陈述：半平面非零 (ZF) 与 (ZF*)
 - id: load-bearing-a-twisted-bounds
   title: 承重点 (A)：辅助素数对下扭特征的平方根界
 - id: load-bearing-b-divisibility
@@ -133,7 +133,7 @@ concepts:
   kind: result
   status: code-review
   summary: 末端推导由本站 comparator 认证；五个最终定理（含深部陈述）在 Lean 内核下成立是第三方多项检查报告的、本站未复现；最终陈述忠实于标准 RH 与 Dirichlet GRH 由本站静态审查确认，而承重点的数学没有人核验。
-  deps: [our-comparator-endgame, independent-checker-results, statement-resolution-check]
+  deps: [endgame-reduction, independent-checker-results, statement-resolution-check]
   sources: [本站导读：核验现状：措辞、争议与三种状态]
   plan: 用表格列出每一层内容及其状态，作为全站状态标签的总纲。
   spine: parts/00-guide/01-introduction.tex
@@ -184,13 +184,13 @@ concepts:
   plan: 用表格逐部列出核对状态，并与主线论文的边界表对照，说明两者的差异。
   spine: parts/00-guide/01-introduction.tex
 - id: argument-architecture
-  title: 论证的五层结构
-  en: The five-layer architecture of the argument
+  title: 论证的结构
+  en: The structure of the argument
   layer: part-statement
   kind: result
   status: paper
-  summary: 从上往下读，形式证明是五步归约：末端、带窗口的 Landau 判据、算术引擎（宿主、平衡恒等式、特征平均、斜率不等式）、数据族的存在（theta 对应）、算术输入（\(\text{Ш}\) 窗口界、Galois 表示、文献定理）。
-  deps: [deep-statement-route]
+  summary: 从最终陈述往回读，这条路线的论证是五层归约：末端推导、带窗口的 Landau 判据、算术引擎（宿主、平衡恒等式、特征平均、斜率不等式）、数据族的存在（theta 对应）与算术输入（\(\text{Ш}\) 窗口界、Galois 表示、文献定理）。
+  deps: [deep-statement-route, zf-statement, windowed-landau-criterion, window-inequality, seven-inequalities]
   sources: [Adriazola 2026 §1.2]
   plan: 逐层概述五步归约及其输入输出，说明每一层对应本书的哪一部，并标出四个承重点的位置。
   spine: parts/00-guide/02-idea.tex
@@ -218,93 +218,82 @@ concepts:
   plan: 记录时间线的日期与公告、代码发布的时间，说明后续的第三方核验时间线见附录。
   spine: parts/00-guide/02-idea.tex
 - id: lambda-smoothing-idea
-  title: 改用 \(\Lambda\) 的平滑和
-  en: Switching to the smoothed sum of \(\Lambda\)
+  title: 带窗口的单侧界
+  en: One-sided bounds on windows
   layer: part-statement
   kind: idea
-  status: unverified
-  summary: 思路中“确定地改用 \(\sum_{n\le X}\Lambda(n)(X/n-1)_+-X \log X+(1+\gamma)X\)”恰好就是开发的平滑 Chebyshev 函数 \(G_{\zeta}\)，这是在代码中得到确认的少数对应之一。
+  status: paper
+  summary: 用斜坡权平滑并减去主项的素数和 \(G\) 的 Mellin 变换把零点变成单极点；实部大于 \(\tfrac12\) 的零点使 \(G\) 正负振荡，所以稀疏窗口上的单侧上界就足以排除它。
   deps: [smoothed-chebyshev-functions, guinand-weil-explicit-formula]
   sources: [公告 item 5]
   code: [src/Formalism/StatementOC.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean]
   plan: 对照公告公式与开发的 \(G_{\zeta}\) 定义，说明这一对应已在代码中确认，而第 5 条其余部分（方差检验函数技巧等）未确认。
   spine: parts/00-guide/02-idea.tex
 - id: stepanov-determinant-idea
-  title: Stepanov 行列式与“乘性一”
-  en: The Stepanov determinant and “multiplicity one”
+  title: 整数上的可除性与大小
+  en: Divisibility and size over the integers
   layer: part-statement
   kind: idea
-  status: unverified
-  summary: 据称的思路是用一个“天然自守”的行列式实现 Stepanov 方法中的重数，并把 \(W(1_S)\ge0\) 解释为重数一的 Stepanov 论证再自举；在已核对的代码中没有找到这个行列式。
-  deps: [stepanov-method, weil-positivity-criterion]
+  status: classical
+  summary: 非零整数 \(\Delta\) 被每个 \(p^{e_p}\) 整除就给出 \(\sum_p e_p\log p\le\log|\Delta|\)；Chebyshev 取 \(\Delta=\binom{2n}{n}\) 得到素数和的上界，但每个素数只计一次，取整又付出与主项同阶的代价，所以单个整数只能精确到常数倍。
+  deps: [stepanov-method, divisibility-versus-size, chebyshev-erdos-divisibility]
   sources: [公告 item 1, 公告 item 4, 公告 item 7, 公告]
   plan: 复述时间线第 1、4、7 条与 p.3 的说明，解释与 Stepanov 方法和 Weil 正性的类比，并记录“未在代码中定位”。
   spine: parts/00-guide/02-idea.tex
 - id: iterated-lifts-multiplicity-idea
-  title: 迭代 theta 提升赢得重数，链长 \(\sqrt{X}\)
-  en: Iterated theta lifts win multiplicity, chain length \(\sqrt{X}\)
+  title: 以 theta 提升链代替重数
+  en: A chain of theta lifts in place of multiplicity
   layer: part-statement
   kind: idea
   status: unverified
-  summary: 据称在全定号酉群之间迭代 theta 提升 \(\pi\mapsto\pi\boxplus\mu_j[t]\)，每一步赢得一阶重数，取 \(m\approx\sqrt{X}\)，并用 Chowla–Selberg、Weyl 与 Siegel 质量证明可除性；开发中链长 \(m\asymp x^{1/2-\varepsilon/16}\)（秩–尺度关系）已得到确认。
+  summary: 整数不能在素数处高阶消失，把辅助对象升幂也不改变常数；这条路线改用 \(m\) 次 theta 提升组成的链，可除性的指数沿链相加，链长 \(m\approx\sqrt x\) 扮演 Stepanov 方法中消失阶 \(M\approx\sqrt q\) 的角色。
   deps: [iterated-theta-lifts, stepanov-method, siegel-mass-formula]
   sources: [公告 item 8, 公告 item 9, 公告 item 10, 公告, repo-community-issue5]
   code: [src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean]
   plan: 复述第 8–10 条，说明开发秩–尺度关系 (RV) 中 \(m\asymp x^{1/2-\varepsilon/16}\) 是对应的形式版本，而“每次提升赢得重数”的数学内容在可除性不等式 (DIV) 的上游、尚未核对。
   spine: parts/00-guide/02-idea.tex
   core: true
-- id: cost-of-lifts-idea
-  title: 每次提升的“代价”与 2/3 的障碍
-  en: The “cost” of each lift and the 2/3 barrier
-  layer: part-statement
-  kind: idea
-  status: unverified
-  summary: 据称精确计算每次提升的代价后先验只能做到 2/3，需要主项、转移到函数域或用扭消去，以及某种“除法”。
-  deps: [iterated-lifts-multiplicity-idea]
-  sources: [公告 item 14, zulip-main, Adriazola 2026 §4.1, ζ 情形导读 §I.8, 代码地图导读 Table 3]
-  plan: 复述第 14 条，解释“2/3”的含义（零点区域 \(\operatorname{Re} s>2/3\) 一类的结论），并说明初步审读未找到直接对应。
-  spine: parts/00-guide/02-idea.tex
 - id: invariant-derivation-cm-idea
-  title: CM 曲线上的不变导数与可除性
-  en: The invariant derivation on a CM curve and divisibility
+  title: 复乘给出的平滑指数
+  en: Smooth exponents from complex multiplication
   layer: part-statement
   kind: idea
-  status: unverified
-  summary: 据称在 \(K\) 中惰性的 \(p\) 处不变导数 \(D\) 满足 \(D^p\equiv0\)，且 \(D^a\cdot\theta(0)/\Omega^a\) 被 \(p\) 的高次幂整除，这是“可除性”思路在 CM 曲线上的玩具版本。
+  status: paper
+  summary: 在虚二次域中惰性的素数 \(p\) 处，复乘椭圆曲线的形式群高为 \(2\)；对双纽线正弦的计算显示，它的 \(a\) 阶 Taylor 系数被 \(p\) 整除的指数接近 \(ap/(p^2-1)\)，是 \(a\) 的平滑函数。这条路线要的正是这种平滑的指数。
   deps: [complex-multiplication, chowla-selberg-formula]
   sources: [公告 item 2]
   plan: 复述第 2 条并解释其中的 \(\theta\) 函数、周期 \(\Omega\) 与 \(p\) 进可除性，说明它与开发中“周期可除到 sg(u,w) 阶”的可能联系（未核验）。
   spine: parts/00-guide/02-idea.tex
 - id: bost-slope-idea
-  title: Bost 斜率不等式
-  en: Bost's slope inequality
+  title: 从数到格
+  en: From numbers to lattices
   layer: part-statement
   kind: idea
-  status: unverified
-  summary: 思路中用到 Bost 斜率不等式，开发证明了它的一个各位平均形式与像高度不等式，这是在代码中得到确认的对应之一。
+  status: paper
+  summary: 把一个整数换成格之间的映射：若映射被 \(p^e\) 整除，斜率不等式给出 \(e\log p\le\log\|T\|+\mu_{\max}(M)-\mu(L)\)；这样可以避开单个整数的两个缺陷，即取整的代价与大小上差一倍的主项。
   deps: [bost-slope-inequality]
   sources: [公告 item 13]
   code: [src/Formalism/HarderNarasimhan/Statement.lean, src/Formalism/HarderNarasimhan/StatementPl.lean]
   plan: 复述第 13 条，对照开发中的「Bost 型斜率不等式」与「像高度不等式」，并说明主链直接使用「Bost 型斜率不等式」与新的框架定理。
   spine: parts/00-guide/02-idea.tex
 - id: seesaw-bessel-idea
-  title: seesaw：迭代提升的周期是 Bessel 周期
-  en: 'Seesaw: the period of the iterated lift is a Bessel period'
+  title: 沿链的 seesaw 与 Bessel 周期
+  en: Seesaw and Bessel periods along the chain
   layer: part-statement
   kind: idea
   status: unverified
-  summary: 据称由 seesaw（Rallis）可知迭代提升的周期是与 Hecke 特征无关的 Bessel 周期；归档中有 `GlobalTheory.Unf.unfoldings_of_chain` 与 `GlobalTheory.RowChain.iter_colPer`，Bessel 恒等式 (BI) 是链接条件 `LinkDIV_at` 的第 4 个合取项；它们是否在最终定理的依赖锥中尚未确定。
+  summary: 可除性在链的第一次提升处证明，记账比较的格与周期配对却在最后一次提升处定义；沿链的 seesaw 恒等式把两端连起来，迭代提升的周期是 Bessel 周期，与用来扭的 Hecke 特征无关。
   deps: [seesaw-duality, bessel-periods]
   sources: [公告 item 12]
   plan: 复述第 12 条，对照开发中的「Bessel 恒等式 (BI)」，说明它只是可除性链接条件的一个合取项。
   spine: parts/00-guide/02-idea.tex
 - id: vandiver-weakening-idea
-  title: “Vandiver 的显著弱化”
-  en: “A significant weakening of Vandiver”
+  title: 分母与 Vandiver 猜想的弱形式
+  en: Denominators and a weak form of Vandiver's conjecture
   layer: part-statement
   kind: idea
   status: unverified
-  summary: 据称对无法用扭消去的 \(H^{1}(o_E[1/\ell],\mathbb{Q}_{\ell}/\mathbb{Z}_{\ell}(-e))\) 中的类需要证明 Vandiver 猜想的一个显著弱化；开发的 \(\text{Ш}\) 窗口界 (V) 正是控制这些类的陈述。
+  summary: 提升在局部类型被扭的位处失去整性；能靠换一个特征去扭消掉的分母之外，其余由 Tate 扭的 Tate–Shafarevich 群度量，这条路线需要它们在窗口上的一致界 (V)，这是 Vandiver 猜想的一个弱形式。
   deps: [vandiver-conjecture, sha-window-bound-v]
   sources: [公告 item 17, 公告 p.4, 公告]
   plan: 复述第 17 条及脚注（\(K\) 群消失、Lichtenbaum 余量），对照第六部的 (V) 与加部界 (P)，说明这一对应已确认而其证明的深部未核对。
@@ -1060,7 +1049,7 @@ concepts:
   kind: statement
   status: third-party
   summary: 对每个 \(N\ge1\)、每个模 \(N\) 的 Dirichlet 特征 \(\chi\)（不要求本原）与 \(\operatorname{Re} s>1/2\)，若 \(\chi\ne1\) 或 \(s\ne1\)，则 \(L(s,\chi)\ne0\)；它字面上就是深部陈述 (ZF*)。
-  deps: [mathlib-dirichlet-l-function, deep-statement-every-character, statements-file]
+  deps: [mathlib-dirichlet-l-function, zf-statement, statements-file]
   sources: [src/Main.lean, src/Statements.lean]
   plan: 给出 Lean 原文，说明平凡特征与非本原特征都被包含，“\(\chi\ne1\) 或 \(s\ne1\)”只排除极点，并指出 (S2)、半平面声明与深部目标三个名字是同一命题。
   spine: parts/00-guide/01-introduction.tex
@@ -1124,77 +1113,18 @@ concepts:
   plan: 列出这些导入并说明它们为何不影响逻辑，以及社区整理版如何删去它们。
   spine: parts/01-analytic/04-endgame.tex
   code: [src/Supplements/Kernels/MainTheoremsAll.lean, src/Supplements/Kernels/MainTheoremsCritical.lean]
-- id: standard-facts-m1-m10
-  title: 末端所用的标准事实 (M1)–(M10)
-  en: The standard facts (M1)–(M10) used in the endgame
-  layer: part-statement
-  kind: result
-  status: mathlib
-  summary: 末端推导只用十条 Mathlib 事实：\(\zeta\) 与完全 \(L\) 函数的函数方程、\(\zeta(0)=-1/2\) 与 \(\operatorname{Re} s\ge1\) 的非零性、\(\Gamma\) 因子的零点、模 1 的 \(L\) 函数、诱导特征的 Euler 因子与 \(|\chi(n)|\le1\)。
-  deps: [functional-equation-zeta, functional-equation-dirichlet, l-function-imprimitive-factors, mathlib-dirichlet-continuation]
-  sources: [待补出处]
-  plan: 逐条列出 (M1)–(M10) 并给出对应的 Mathlib 引理名，说明末端推导没有用到开发自己的任何定义。
-  spine: parts/01-analytic/04-endgame.tex
 - id: zf-statement
-  title: 陈述 (ZF)：本原特征的半平面非零
-  en: 'Statement (ZF): half-plane non-vanishing for primitive characters'
+  title: 半平面非零陈述 (ZF) 与 (ZF*)
+  en: The half-plane statements (ZF) and (ZF*)
   layer: part-statement
   kind: statement
   status: third-party
-  summary: (ZF) 断言对每个本原 Dirichlet 特征 \(\psi\) 与 \(\operatorname{Re} s>1/2\) 有 \(L(s,\psi)\ne0\)（\(\psi=1\) 时排除 \(s=1\)），这是整个深部论证要证明的唯一陈述。
+  core: true
+  summary: (ZF) 断言每个本原 Dirichlet 特征的 \(L\) 函数在 \(\operatorname{Re}s>\tfrac12\) 上不为零（平凡特征除去 \(s=1\)），(ZF*) 是对一切特征的同一陈述；由 Euler 因子不为零二者等价。(ZF) 是这条路线要证明的唯一深部陈述。
   deps: [primitive-character-conductor, dirichlet-l-function]
   sources: [待补出处]
   plan: 陈述 (ZF) 与它的形式版本（形式上不排除 \(s=1\)，但那里只涉及非零约定值 \(\zeta(1)\)），说明从第一部的解析框架到第十部都在为它服务。
   spine: parts/01-analytic/04-endgame.tex
-- id: deep-statement-every-character
-  title: 深部陈述 (ZF*)：每个 Dirichlet 特征的半平面非零
-  en: 'The deep statement (ZF*): half-plane non-vanishing for every Dirichlet character'
-  layer: part-statement
-  kind: statement
-  status: third-party
-  summary: '`UpperTheory.EveryCharacter` 断言对一切 \(N\)、\(\chi\) 与 \(\operatorname{Re} s>1/2\)（\(\chi\ne1\) 或 \(s\ne1\)）有 \(L(s,\chi)\ne0\)，它是五条最终陈述唯一的深部输入，在开发中由 everyCharacter 证明。'
-  deps: [zf-statement, l-function-imprimitive-factors]
-  sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean, src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean]
-  plan: 给出 (ZF*) 的 Lean 定义与证明链 `everyCharacter_of_row`，说明它的三块输入（两次 (LG)、\((\mathrm{LLC}^{-})\)、(V)），并强调本站只核验了从它到最终陈述的推导。
-  spine: parts/01-analytic/04-endgame.tex
-  code: [src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean, src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean]
-  core: true
-- id: euler-factor-nonvanishing
-  title: Euler 因子在右半平面不为零
-  en: Euler factors do not vanish on the right half-plane
-  layer: part-statement
-  kind: lemma
-  status: certified
-  summary: 对任意 Dirichlet 特征 \(\psi\)、素数 \(p\) 与 \(\operatorname{Re} s>0\)，\(1-\psi(p)p^{-s}\ne0\)，因为 \(|\psi(p)p^{-s}|\le p^{-\operatorname{Re} s}<1\)。
-  deps: [standard-facts-m1-m10]
-  sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean]
-  plan: 给出一行证明并说明它在「从本原特征到一切特征：\((\mathrm{ZF})\Rightarrow(\mathrm{ZF}*)\)」与「一切特征的临界线」中的两次使用。
-  spine: parts/01-analytic/04-endgame.tex
-  code: [src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean]
-- id: gamma-factor-nonvanishing
-  title: \(\Gamma\) 因子在右半平面不为零
-  en: Gamma factors do not vanish on the right half-plane
-  layer: part-statement
-  kind: lemma
-  status: certified
-  summary: 对每个 Dirichlet 特征与 \(\operatorname{Re} s>0\)，\(\gamma_{\chi}(s)\ne0\)，因为 \(\Gamma_{\mathbb{R}}(s)\) 与 \(\Gamma_{\mathbb{R}}(s+1)\) 的自变量实部为正。
-  deps: [standard-facts-m1-m10, completed-dirichlet-l-function]
-  sources: [src/Formalism/GammaFactorNonvanishing/CritLine.lean]
-  plan: 给出证明并说明它在临界线论证中把 \(L\) 的零点转成完全 \(L\) 函数的零点。
-  spine: parts/01-analytic/04-endgame.tex
-  code: [src/Formalism/GammaFactorNonvanishing/CritLine.lean]
-- id: zf-implies-zf-star
-  title: 从本原特征到一切特征：\((\mathrm{ZF})\Rightarrow(\mathrm{ZF}*)\)
-  en: 'From primitive to all characters: (ZF) \(\Rightarrow\) (ZF*)'
-  layer: part-statement
-  kind: proposition
-  status: paper
-  summary: 若每个本原特征在 \(\operatorname{Re} s>1/2\) 不为零，则由 \(L(s,\chi)=L(s,\chi*)\prod_{p|N}(1-\chi*(p)p^{-s})\) 与 Euler 因子非零，每个 Dirichlet 特征也如此。
-  deps: [zf-statement, euler-factor-nonvanishing, induced-character]
-  sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/Imprimitive.lean]
-  plan: 给出完整证明，指出平凡特征诱导平凡特征这一细节，并说明这一步只用 Mathlib 事实但不在本站 comparator 核验的范围内。
-  spine: parts/01-analytic/04-endgame.tex
-  code: [src/Development/AutomorphicArithmetic/CharacterBoxes/Imprimitive.lean]
 - id: rh-from-right-half-plane
   title: 由右半平面非零推出 RH
   en: RH from the right half-plane
@@ -1202,222 +1132,92 @@ concepts:
   kind: proposition
   status: certified
   summary: 若 \(\zeta\) 在 \(\operatorname{Re} s>1/2\)（\(s\ne1\)）不为零，则用函数方程把 \(\operatorname{Re} s<1/2\) 的零点反射过来得到矛盾，从而 RH 成立。
-  deps: [functional-equation-zeta, trivial-zeros, standard-facts-m1-m10]
+  deps: [functional-equation-zeta, trivial-zeros, zf-statement]
   sources: [src/Formalism/GammaFactorNonvanishing/RhOfRight.lean, src/Formalism/GammaFactorNonvanishing/CritLine.lean]
   plan: 给出完整证明（余弦因子零点的三种情形），说明取 \(N=1\) 的推论，以及本站 comparator 认证的对应定理。
   spine: parts/01-analytic/04-endgame.tex
   code: [src/Formalism/GammaFactorNonvanishing/RhOfRight.lean, src/Formalism/GammaFactorNonvanishing/CritLine.lean]
-- id: critical-line-primitive
-  title: 本原特征的临界线
-  en: The critical line for primitive characters
-  layer: part-statement
-  kind: proposition
-  status: certified
-  summary: 在 (ZF*) 下，本原特征在 \(0<\operatorname{Re} s<1\) 的零点若 \(\operatorname{Re} s<1/2\)，则由函数方程得到 \(\bar{\chi}\) 在 \(1-s\) 处为零，与 (ZF*) 矛盾，故 \(\operatorname{Re} s=1/2\)。
-  deps: [deep-statement-every-character, functional-equation-dirichlet, gamma-factor-nonvanishing]
-  sources: [src/Formalism/GammaFactorNonvanishing/CritLine.lean]
-  plan: 给出完整证明，指出它只用到函数方程右边是 \(\Lambda(s,\bar{\chi})\) 的非零倍数 (M8) 与 \(\bar{\chi}\) 也本原 (M9)。
-  spine: parts/01-analytic/04-endgame.tex
-  code: [src/Formalism/GammaFactorNonvanishing/CritLine.lean]
 - id: critical-line-all
-  title: 一切特征的临界线
-  en: The critical line for all characters
+  title: Dirichlet L 函数的临界线陈述
+  en: The critical line for Dirichlet L-functions
   layer: part-statement
   kind: proposition
   status: certified
-  summary: 对任意特征，临界带内 \(L(s,\chi)=0\) 推出诱导它的本原特征在 \(s\) 处为零（Euler 因子不为零），再用本原情形。
-  deps: [critical-line-primitive, euler-factor-nonvanishing, l-function-imprimitive-factors]
+  summary: 在 (ZF*) 下，本原特征在临界带中的零点由函数方程反射到 \(\operatorname{Re}s>\tfrac12\)，所以落在临界线上；非本原特征在临界带中的零点与诱导它的本原特征相同（多出的 Euler 因子不为零），所以一切特征的零点都在临界线上。
+  deps: [zf-statement, l-function-imprimitive-factors, completed-dirichlet-l-function, functional-equation-dirichlet]
   sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean]
   plan: 给出完整证明并说明 `ClaimStrip.lean` 只经 `HalfPlane.lean` 导入 Mathlib。
   spine: parts/01-analytic/04-endgame.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean]
-- id: rh-second-route
-  title: RH 的第二条推导
-  en: RH by a second route
-  layer: part-statement
-  kind: proposition
-  status: code-review
-  summary: (ZF*) 也可经模 1 特征的临界线陈述推出 RH：\(\operatorname{Re} s\le0\) 的零点由函数方程与 \(\zeta\) 在 \(\operatorname{Re} s\ge1\) 非零排除。
-  deps: [critical-line-all, zeta-nonvanishing-re-one]
-  sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean]
-  plan: 给出证明，说明开发用这条路线证明自己的 RH 副本，与 Mathlib 的命题字面相同。
-  spine: parts/01-analytic/04-endgame.tex
-  code: [src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean]
 - id: endgame-reduction
-  title: 末端推导：(ZF*) \(\Rightarrow\) (S1)–(S4)
-  en: 'The endgame reduction: (ZF*) \(\Rightarrow\) (S1)–(S4)'
+  title: 末端推导及其 comparator 核验
+  en: The endgame and its comparator check
   layer: part-statement
   kind: theorem
   status: certified
-  summary: 由 (ZF*) 推出四条最终陈述的推导只用 Mathlib 事实，本站在只含 Mathlib 的环境中用 comparator 认证了这一点，公理只有三条标准公理。
-  deps: [rh-from-right-half-plane, critical-line-primitive, critical-line-all, rh-second-route]
+  summary: 由 (ZF*) 推出最终陈述 (S1)–(S4) 只用十条 Mathlib 中的标准事实；本书在只含 Mathlib 的环境中用 comparator 认证了这一推导，公理只有三条标准公理，并核对了这四条陈述恰好给出开发的五个最终定理。
+  deps: [rh-from-right-half-plane, critical-line-all, zf-statement, comparator-tool]
   sources: [src/Supplements/Kernels/MainTheorems.lean]
   plan: 陈述末端推导链 \((\mathrm{ZF})\Rightarrow(\mathrm{ZF}*)\Rightarrow(S1)\text{–}(S4)\) 的第二个箭头，说明本站 comparator 的挑战与解答文件、运行结果与它覆盖开发五条最终陈述的确认。
   spine: parts/01-analytic/04-endgame.tex
   code: [src/Supplements/Kernels/MainTheorems.lean]
   core: true
-- id: our-comparator-endgame
-  title: 末端推导的 comparator 核验
-  en: The comparator check of the endgame
-  layer: part-statement
-  kind: result
-  status: certified
-  summary: comparator（v4.33.0，与开发同一工具链与 Mathlib）接受本站的末端解答，内核检查通过，四个定理的公理都只有三条标准公理。
-  deps: [endgame-reduction, comparator-tool]
-  sources: [本站导读：本站的 comparator 核验]
-  plan: 展示挑战与解答文件、运行命令与输出，说明沙箱用了直通替身以及为什么这在解答是本站代码时可以接受。
-  spine: parts/01-analytic/04-endgame.tex
-- id: endgame-covers-final
-  title: 末端四条覆盖五条最终陈述
-  en: The four endgame statements cover the five final statements
-  layer: part-statement
-  kind: result
-  status: certified
-  summary: 本站另用一个 Lean 文件确认：由“半平面非零”推出的四个已认证陈述恰好给出开发的五条最终陈述。
-  deps: [our-comparator-endgame, final-statement-rh, final-statement-critical-line-primitive]
-  sources: [本站导读：本站的 comparator 核验]
-  plan: 展示确认文件并说明它与 comparator 核验一起说明了什么。
-  spine: parts/01-analytic/04-endgame.tex
 - id: smoothed-chebyshev-functions
-  title: 平滑 Chebyshev 函数 \(G_{\zeta}\) 与 \(G_{\chi}\)
-  en: The smoothed Chebyshev functions \(G_{\zeta}\) and \(G_{\chi}\)
+  title: 平滑 Chebyshev 函数
+  en: Smoothed Chebyshev functions
   layer: part-statement
   kind: definition
   status: definition
-  summary: \(G_{\zeta}(x)=\sum_{n\le x}\Lambda(n)(x/n-1)-x \log x+(1+\gamma)x\)，\(G_{\chi}(x)=\sum_{n\le x}\Lambda(n)\operatorname{Re} \chi(n)(x/n-1)+x\cdot \operatorname{Re} L'/L(1,\chi)\)，减去的项恰好抵消 \(s=1\) 处的极点。
+  summary: \(G(x)=\sum_{n\le x}\Lambda(n)(x/n-1)-x\log x+(1+\gamma)x\)，\(G_\chi(x)=\sum_{n\le x}\Lambda(n)\operatorname{Re}\chi(n)(x/n-1)+x\operatorname{Re}\frac{L'}{L}(1,\chi)\)；减去的项恰好消去 Mellin 变换在 \(s=1\) 处的极点。
   deps: [smoothed-prime-sums, von-mangoldt-function, euler-mascheroni-constant, l-nonvanishing-re-one]
   sources: [Adriazola 2026 §2.1, ζ 情形导读]
   plan: 给出两个定义与 \(x\) 很小时的取值，计算前几项数值，并说明 \(\chi=1\) 时 \(L'/L(1,\chi)\) 涉及约定值但 \(G_{\chi}\) 只对 \(\chi\ne1\) 使用；指出开发另有一族以 \(\Lambda(n)(1+\operatorname{Re} \chi(n))\) 为权的函数不在主路径上。
   spine: parts/01-analytic/05-chebyshev.tex
   code: [src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean]
   core: true
-- id: chebyshev-three-copies
-  title: 平滑 Chebyshev 函数的三个副本
-  en: The three copies of the smoothed Chebyshev functions
-  layer: part-statement
-  kind: lemma
-  status: paper
-  summary: 开发中有三个写法不同的副本（截断、取正部、取实部的复值版本），它们在相关的特征上逐点相等。
-  deps: [smoothed-chebyshev-functions]
-  sources: [src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean]
-  plan: 列出三个定义并给出三个副本一致的证明（\(y\ge1\) 时 \((y/n-1)_+=y/n-1\)），提醒读者开发中这类重复定义很常见、容易混淆。
-  spine: parts/01-analytic/05-chebyshev.tex
-  code: [src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean]
 - id: chebyshev-normalisation-heuristic
-  title: 归一化的由来：GRH 下 \(G=O(x^{1/2})\)
-  en: 'Why these normalisations: \(G = O(x^{1/2})\) under GRH'
+  title: 平滑 Chebyshev 函数的增长与零点
+  en: Growth of the smoothed Chebyshev functions and the zeros
   layer: part-statement
   kind: result
-  status: paper
-  summary: 由 Perron 型积分与围道平移，\(G_{\zeta}(x)=-\sum_{\rho} x^{\rho}/(\rho(\rho-1))+O(1)\) 绝对收敛，故 RH 推出 \(G_{\zeta}=O(x^{1/2})\)，GRH 对 \(\chi\) 推出 \(G_{\chi}=O(x^{1/2})\)。
+  status: classical
+  summary: \(G(x)=\log2\pi+\sum_\rho x^\rho/(\rho(1-\rho))+O(x^{-2})\) 绝对收敛，所以 \(G\) 的增长阶恰是零点实部的上确界；黎曼猜想等价于对每个 \(\varepsilon>0\) 有 \(G(x)=O(x^{1/2+\varepsilon})\)，对 \(G_\chi\) 与 \(L(s,\chi)\) 同样。
   deps: [smoothed-chebyshev-functions, explicit-formula, contour-shift-residues]
-  sources: [待补出处]
+  sources: [Adriazola 2026 §2.6, ζ 情形导读, Ingham 1932, Montgomery–Vaughan 2007]
   plan: 推导平滑显式公式并说明逆方向（单侧界推出零点区域）才是开发需要的，强调这一说明是初步审读的解释而非开发内容。
   spine: parts/01-analytic/05-chebyshev.tex
 - id: mellin-transform-chebyshev
-  title: \(G_{\chi}\) 的 Mellin 变换
-  en: The Mellin transform of \(G_{\chi}\)
+  title: 平滑 Chebyshev 函数的 Mellin 变换
+  en: The Mellin transform of the smoothed Chebyshev functions
   layer: part-statement
   kind: proposition
-  status: paper
-  summary: 对 \(\operatorname{Re} s>1\)，\(\int_1^{\infty} \text{Ĝ}_{\chi}(y)y^{-s-1}dy=-(L'/L(s,\chi)-s\cdot L'/L(1,\chi))/(s(s-1))\)，模 1 时有类似公式，标准化项表现为 \(s=1\) 处无极点。
+  status: classical
+  summary: 对 \(\operatorname{Re}s>1\)，\(\int_1^\infty G(x)x^{-s-1}dx=-\frac{\zeta'}{\zeta}(s)\frac1{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1}\)，\(G_\chi\) 有类似的公式；变换在 \(s=1\) 处全纯，在 \(\operatorname{Re}s>0\) 中的极点恰是 \(L\) 函数的零点，都是单极点，\(m\) 阶零点 \(\rho\) 处的留数是 \(m/(\rho(1-\rho))\)。
   deps: [smoothed-chebyshev-functions, mellin-transform, log-derivative-l]
   sources: [Adriazola 2026 §2.1]
   plan: 给出 \((y/n-1)_+\) 的 Mellin 积分与 \(G_{\chi}\) 的 Mellin 变换公式的完整证明（逐项积分的合理性），并说明这一恒等式就是开发版本的“显式公式”。
   spine: parts/01-analytic/05-chebyshev.tex
   code: [src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/mellinGchiOfNeOne.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/mellinGchiModOne.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/MellinRamp.lean]
-- id: chebyshev-growth-conjugation
-  title: 粗增长与共轭对称
-  en: Crude growth and conjugation
-  layer: part-statement
-  kind: lemma
-  status: paper
-  summary: '|\(\text{Ĝ}_{\chi}(y)|\le Cy^{2}\) 保证 \(\operatorname{Re} s>2\) 时 Mellin 积分收敛，且 \(L(\bar{s},\bar{\chi})=\operatorname{conj} L(s,\chi)\) 使 \(\text{Ĝ}_{\chi}\) 与 \(\text{Ĝ}_{\bar{\chi}}\) 共轭。'
-  deps: [mellin-transform-chebyshev, hurwitz-zeta]
-  sources: [src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/GchiGrowth.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/GchiConj.lean]
-  plan: 给出两条引理的证明，说明共轭关系如何让实部 Re \(\text{Ĝ}_{\chi}\) 成为 \(\chi\) 与 \(\bar{\chi}\) 的平均。
-  spine: parts/01-analytic/05-chebyshev.tex
-  code: [src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/GchiGrowth.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/GchiConj.lean]
 - id: windows-of-exponent
-  title: 指数为 \(\lambda\) 的窗口
-  en: Windows of exponent \(\lambda\)
+  title: 窗口与窗口指数
+  en: Windows and their exponent
   layer: part-statement
   kind: definition
   status: definition
-  summary: 集合 \(S\subset\mathbb{R}\) 有指数 \(\lambda\) 的窗口，指对任意 \(y\) 存在 \(Y\ge y\) 使 \([Y,Y^{\lambda}]\subset S\)；窗口性对 \(S\) 单调，且指数 \(\lambda\) 的窗口推出更大指数的窗口。
+  summary: 集合 \(S\subset\mathbb R\) 有指数 \(\lambda\) 的窗口，指对每个 \(y\) 都有 \(Y\ge y\) 使 \([Y,Y^\lambda]\subset S\)；这一性质对 \(S\) 单调，指数 \(\lambda\) 的窗口给出每个更小指数 \(1<\lambda'\le\lambda\) 的窗口。
   deps: []
   sources: [ζ 情形导读]
   plan: 给出定义、两条简单性质与例子（\(S=\bigcup[2^{2^k},2^{2^{k+1}}]\)），说明为什么窗口比“一切大 x”弱得多。
   spine: parts/01-analytic/06-landau.tex
   code: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Window.lean]
-- id: pole-datum
-  title: 极点数据
-  en: Pole data
-  layer: part-statement
-  kind: definition
-  status: definition
-  summary: 三元组 \((g,\Phi,Z)\) 称为极点数据，若 \(g\) 可测且增长至多 \(e^{2u}\)、\(\Phi\) 是其 Laplace 变换的延拓、在 \(\operatorname{Re} s>0\) 除孤立集 \(Z\) 外全纯，且 \(Z\) 中每点是单极点，实点处留数为正。
-  deps: [laplace-transform, identity-theorem-isolated-zeros]
-  sources: [src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean]
-  plan: 给出定义与构造引理（由整函数 \(g\) 构造 \(\Phi\) 并计算其主部），说明“除差”技巧让 \(\Phi\) 在 \(s=1\) 处解析。
-  spine: parts/01-analytic/06-landau.tex
-  code: [src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean]
-- id: integrated-window-hypothesis
-  title: 积分窗口假设
-  en: The integrated window hypothesis
-  layer: part-statement
-  kind: definition
-  status: definition
-  summary: \((IW)_{F,\theta,\delta}\) 要求窗口 \([Y,Y^{1+\delta}]\) 上存在 \(G_F\) 的非负上界 \(R\) 使 \(\int R(y)y^{-\theta-1}dy\le Y^{\eta}\)，逐点窗口界推出它，换到对数变量得到 (IWlog)。
-  deps: [windows-of-exponent, character-family]
-  sources: [src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/WindowHypOfRpow.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/WindowHypUOfWindowHyp.lean]
-  plan: 给出定义与两条引理的证明，说明积分形式为何更便于后面的 Laplace 变换论证。
-  spine: parts/01-analytic/06-landau.tex
-  code: [src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/WindowHypOfRpow.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/WindowHypUOfWindowHyp.lean]
-- id: taylor-window-lemmas
-  title: Taylor 系数与窗口不等式
-  en: Taylor coefficients and the window inequality
-  layer: part-statement
-  kind: lemma
-  status: paper
-  summary: 在 \(\operatorname{Re} s>2\) 的点展开 \(\Phi\)，Taylor 系数是 \(\int g(u)u^k e^{-su}du/k\)!，单侧窗口假设经 \(|g|+g\le2g_+\) 控制它们，尾项另行估计。
-  deps: [pole-datum, integrated-window-hypothesis]
-  sources: [src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindowIneq.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauTails.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauKernelMax.lean]
-  plan: 逐条给出各条引理（核函数事实、单侧窗口不等式、尾项、关键界）的陈述与证明思路。
-  spine: parts/01-analytic/06-landau.tex
-  code: [src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindowIneq.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauTails.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauKernelMax.lean]
-- id: pole-location-lemmas
-  title: 极点位置、最近奇点与 Cauchy 界
-  en: Location of poles, nearest singularity and Cauchy bounds
-  layer: part-statement
-  kind: lemma
-  status: paper
-  summary: 极点都在 Re \(\rho\le2\)，有界区域内只有有限个极点，存在实部最大的“最近零点”，Cauchy 估计控制 Taylor 系数，增长比较给出矛盾。
-  deps: [pole-datum, cauchy-estimates]
-  sources: [src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauPoleReLe.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauFinite.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauDichotomy.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauNearest.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauCauchy.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauGrowthContra.lean]
-  plan: 逐条给出极点位置、有限性、二分法、最近零点、Cauchy 界与增长矛盾六条引理的陈述与证明，说明“二分法”与“最近零点”如何定位导致矛盾的奇点。
-  spine: parts/01-analytic/06-landau.tex
-  code: [src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauPoleReLe.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauFinite.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauDichotomy.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauNearest.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauCauchy.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauGrowthContra.lean]
-- id: positive-residue-real-zeros
-  title: 特征族的极点数据与实零点处的正留数
-  en: Pole data of character families and positive residues at real zeros
-  layer: part-statement
-  kind: proposition
-  status: paper
-  summary: 对每个特征族存在 \(\Phi\) 使 \((g_F,\Phi,Z_F)\) 是极点数据，零点 \(\rho\) 处留数为 \(-S/(\rho(\rho-1))\)，\(S\) 是加权零点阶数之和；实零点 \(\beta\in(0,1)\) 处留数 \(S/(\beta(1-\beta))>0\)。
-  deps: [pole-datum, mellin-transform-chebyshev, chebyshev-growth-conjugation]
-  sources: [Adriazola 2026 §2.1]
-  plan: 给出完整证明（\(\chi\ne1\) 与 \(N=1\) 两种情形），强调实零点处留数为正是整个窗口论证所用的唯一“正性”。
-  spine: parts/01-analytic/06-landau.tex
-  code: [src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean]
 - id: windowed-landau-pole-data
-  title: 极点数据与特征族的窗口 Landau 定理
-  en: The windowed Landau theorem for pole data and character families
+  title: 窗口上的单侧界定理
+  en: The theorem on one-sided bounds on windows
   layer: part-statement
   kind: theorem
   status: paper
-  summary: 若极点数据满足 \((\mathrm{IWlog})_{g,\theta,\delta}\)，则每个极点 \(\rho\) 满足 Re \(\rho\le\theta\)；对特征族，\((IW)_{F,\theta,\delta}\) 推出 \(F\) 在 \(\theta\) 之上零点自由。
-  deps: [taylor-window-lemmas, pole-location-lemmas, positive-residue-real-zeros]
+  summary: 若 \(H\) 的 Mellin 变换延拓到 \(\operatorname{Re}s>0\)，只有单极点且实极点处留数为正，而 \(H\) 在指数 \(\lambda\) 的窗口上满足积分形式的单侧界 \(\int_Y^{Y^\lambda}R(x)x^{-\theta-1}dx\le Y^\eta\)（对每个 \(\eta>0\)），则每个极点的实部都不超过 \(\theta\)。
+  deps: [laplace-transform, cauchy-estimates, landau-nonnegative-coefficients, windows-of-exponent]
   sources: [src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ZeroFreeOfRpowWindow.lean]
   plan: 给出极点数据版本的完整证明结构（假设有 Re \(\rho>\theta\) 的极点，取最近者，比较 Taylor 系数的增长与窗口界），并由它推出特征族的版本。
   spine: parts/01-analytic/06-landau.tex
@@ -1428,190 +1228,45 @@ concepts:
   layer: part-statement
   kind: theorem
   status: paper
-  summary: 设 \(\Lambda\) 为层级、\(\lambda>1\)、0<θ<1，若有任意大的 Y 使 G_Λ(x)≤x^θ 对一切 x∈[Y,Y^λ] 成立，则 K 中每个特征的 L 函数在 Re s>\(\theta\) 无零点。
-  deps: [windows-of-exponent, weighted-g-lambda, character-family, windowed-landau-pole-data, landau-nonnegative-coefficients]
+  summary: 设特征族的加权平滑 Chebyshev 函数 \(G_{\mathcal F}\) 的权重都为正，\(0<\theta<1\)，\(\lambda>1\)；若对任意大的 \(Y\)，\(G_{\mathcal F}(x)\le Cx^\theta\) 在整个窗口 \([Y,Y^\lambda]\) 上成立，则族中每个 \(L\) 函数在 \(\operatorname{Re}s>\theta\) 上不为零。
+  deps: [windowed-landau-pole-data, mellin-transform-chebyshev, windows-of-exponent, l-nonvanishing-re-one]
   sources: [Adriazola 2026 §2.3, Adriazola 2026 §1.1, 代码地图导读, repo-community-issue5]
   plan: 陈述定理及其“振荡形式”，给出由「特征族」、「积分窗口假设」、「极点数据与特征族的窗口 Landau 定理」组成的证明链，并用一个数值例子说明窗口假设的含义。
   spine: parts/01-analytic/06-landau.tex
   code: [src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems]
   core: true
-- id: sampled-window-criterion
-  title: 采样和的窗口判据
-  en: The window criterion for sampled sums
-  layer: part-statement
-  kind: result
-  status: paper
-  summary: 窗口判据也有对 \(x\) 附近有限个采样点的版本：只要采样和在任意大的窗口上满足单侧界，就排除相应的零点，主链的组装正需要这种形式。
-  deps: [windowed-landau-criterion]
-  sources: [Adriazola 2026 §2.5, Adriazola 2026 §1.1]
-  plan: 陈述采样形式并说明它与逐点窗口不等式的关系，以及为什么组装时得到的是采样和。
-  spine: parts/01-analytic/06-landau.tex
 - id: non-windowed-criterion
-  title: 不带窗口的 Landau 判据（不在主路径上）
-  en: The non-windowed Landau criterion (not on the main path)
+  title: 不带窗口的 Landau 判据
+  en: The Landau criterion without windows
   layer: part-statement
   kind: theorem
-  status: paper
+  status: classical
   summary: 若 \(G_{\Lambda}(y)\le y^{\theta}\) 对一切 \(y\ge y_0\) 成立则 \(\Lambda\) 在 \(\theta\) 之上零点自由；它用经典的单调收敛论证证明，是窗口定理“只有一个无穷窗口”的特例，但主路径不用它。
-  deps: [landau-nonnegative-coefficients, weighted-g-lambda]
+  deps: [landau-nonnegative-coefficients, level]
   sources: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Landau.lean]
   plan: 给出定理与证明，对比两种证明方法（单调收敛与 Taylor/Cauchy），说明它为何对窗口失效，并记录它只被一个未使用的变体引用。
   spine: parts/01-analytic/06-landau.tex
   code: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Landau.lean]
-- id: landau-entire-lemma
-  title: 整函数的 Landau 引理
-  en: Landau's lemma for entire functions
-  layer: part-statement
-  kind: lemma
-  status: paper
-  summary: 若 \(P\) 整且在 \(\operatorname{Re} s\ge1\) 不为零，非负函数 \(H\) 的 Mellin 积分等于 \((P'/P-(a+bs))/(s(s-1))+C/(s-\theta)\)，则 \(P\) 在 \(\operatorname{Re} s>\theta\) 无零点。
-  deps: [landau-nonnegative-coefficients, identity-theorem-isolated-zeros]
-  sources: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Landau.lean]
-  plan: 给出 Landau 引理的完整证明（先排除 \((\theta,1)\) 中的实零点，再用恒等定理延拓），作为经典论证的范例。
-  spine: parts/01-analytic/06-landau.tex
-  code: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Landau.lean]
-- id: multiset-zero-free-lemma
-  title: 在取逆下封闭的特征多重集
-  en: Multisets of characters closed under inversion
-  layer: part-statement
-  kind: lemma
-  status: paper
-  summary: 对在取逆下封闭的非平凡本原特征多重集 \(S\) 与整数 \(R\ge1\)，若 R \(G_{\zeta}+\sum_{\xi\in S}G_{\xi}\le C_0y^{\theta}\)，则 \(\zeta\) 与这些 \(L(s,\xi)\) 在 \(\operatorname{Re} s>\theta\) 无零点。
-  deps: [landau-entire-lemma]
-  sources: [待补出处]
-  plan: 给出证明（取 \(P=\zeta_1^R\prod L(\cdot,\xi)\)），说明乘以 3o+1 把层级权重变成整数重数的技巧。
-  spine: parts/01-analytic/06-landau.tex
-- id: oscillation-form-unused
-  title: 振荡形式只被陈述、未被使用
-  en: The oscillation form is stated but not used
-  layer: part-statement
-  kind: result
-  status: paper
-  summary: 判据的振荡形式（某个零点存在时每个足够远的窗口里都有 \(G_{\Lambda}(y)>y^{\theta}\)）在开发中被陈述但没有证明也没有被引用，实际使用的是逆否形式 (W)。
-  deps: [windowed-landau-criterion]
-  sources: [待补出处]
-  plan: 记录这一审查发现，说明它无害但不应把早期说明中的“已记录”读作“已证明”。
-  spine: parts/01-analytic/06-landau.tex
-- id: primitive-character-pair
-  title: 本原特征作为对 (N, \(\chi_{\psi}\))
-  en: Primitive characters as pairs (N, \(\chi_{\psi}\))
-  layer: part-statement
-  kind: definition
-  status: definition
-  summary: 开发把本原特征记为对 \((N,\chi_{\psi})\)，其中 \(\chi_{\psi}\) 是导子为 \(N\) 的模 \(N\) 特征，平凡本原特征是 (1,1)，取逆保持导子。
-  deps: [primitive-character-conductor]
-  sources: [待补出处]
-  plan: 给出定义与基本性质（\((\chi_{\psi})*=\psi\)、1*=1），说明“实本原特征”的定义及其在层级中的作用。
-  spine: parts/01-analytic/07-reduction.tex
 - id: level
-  title: 层级
-  en: Levels
+  title: 层级与加权平滑 Chebyshev 函数
+  en: Levels and the weighted smoothed Chebyshev function
   layer: part-statement
   kind: definition
   status: definition
-  summary: 层级 \(\Lambda\) 由一个含 1 且在取逆下封闭的有限本原特征集 \(K\)（保留特征）、一个可选的奇实特殊特征 \(\psi_K\) 与自然数 \(o\) 组成，非特殊特征权重为 \((3o+1)^{-1}\)。
-  deps: [primitive-character-pair, character-order-subgroup]
+  summary: 层级由含平凡特征、在取逆下封闭的有限本原特征集 \(K\)、至多一个奇实特殊特征与自然数 \(o\) 组成；它的加权平滑 Chebyshev 函数 \(G_\Lambda=G+\sum_{\xi\neq1}w(\xi)G_\xi\) 的权重都为正，非特殊特征的权重是 \((3o+1)^{-1}\)。本原特征 \(\psi\) 的循环层级取 \(K\) 为诱导 \(\psi\) 各次幂的本原特征。
+  deps: [primitive-character-conductor, induced-character, smoothed-chebyshev-functions, windowed-landau-criterion]
   sources: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean]
   plan: 给出定义与权重公式，举 \(\psi\) 为模 5 的四阶特征为例写出 \(K\) 与权重，说明 \(o\) 与 \(K\) 之间形式上不要求任何关系。
   spine: parts/01-analytic/07-reduction.tex
   code: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean]
-- id: weighted-g-lambda
-  title: 加权平滑 Chebyshev 函数 \(G_{\Lambda}\)
-  en: The weighted smoothed Chebyshev function \(G_{\Lambda}\)
-  layer: part-statement
-  kind: definition
-  status: definition
-  summary: \(G_{\Lambda}(y)=G_{\zeta}(y)+\sum_{\xi\in K\setminus\{1\}}w(\xi)G_{\xi}(y)\)，第三至第九部要证明的正是它在窗口上的平方根上界。
-  deps: [level, smoothed-chebyshev-functions]
-  sources: [文献归属笔记]
-  plan: 给出定义并对循环层级展开，说明它的 Dirichlet 系数非负，以及为什么要把 \(\zeta\) 与所有 \(\xi\in\langle\psi\rangle\) 放在一起处理。
-  spine: parts/01-analytic/07-reduction.tex
-- id: zero-freeness-notions
-  title: 零点自由的各种说法
-  en: Notions of zero-freeness
-  layer: part-statement
-  kind: definition
-  status: definition
-  summary: 本原特征在 \(\theta\) 之上零点自由指 \(L(s,\psi)\ne0\) 对 \(\operatorname{Re} s>\theta\)，层级零点自由指其中每个特征都在 1/2 之上零点自由，\((\mathrm{ZF})_Q\) 是对满足 \(Q\) 的特征都成立。
-  deps: [level, zf-statement]
-  sources: [待补出处]
-  plan: 给出四个定义并说明 (ZF) 是 \(Q\) 恒真时的情形，以及 \(\psi=1\) 时 \(s=1\) 处约定值的无害性。
-  spine: parts/01-analytic/07-reduction.tex
-- id: cyclotomic-level
-  title: 循环层级
-  en: Cyclotomic levels
-  layer: part-statement
-  kind: definition
-  status: definition
-  summary: 本原特征 \(\psi\) 的循环层级 cyc \(\psi\) 取 \(\langle\chi_{\psi}\rangle\) 中各特征诱导的本原特征为 \(K\)、\(o=|\langle\psi\rangle|\)、没有特殊特征，因此每个非平凡特征的权重都是 \((3o+1)^{-1}\)。
-  deps: [level, character-order-subgroup]
-  sources: [待补出处]
-  plan: 给出定义并说明 \(\psi\in K(\mathrm{cyc} \psi)\)，记录初步审读对早期说明的更正：循环层级没有权重为 1 的特殊特征。
-  spine: parts/01-analytic/07-reduction.tex
-- id: reduction-to-cyclotomic-levels
-  title: 归约到循环层级
-  en: Reduction to cyclotomic levels
-  layer: part-statement
-  kind: lemma
-  status: paper
-  summary: 若每个满足 \(Q\) 的 \(\psi\) 都属于某个零点自由的层级，则 \((\mathrm{ZF})_Q\) 成立，特别地只需证明每个循环层级零点自由。
-  deps: [cyclotomic-level, zero-freeness-notions]
-  sources: [待补出处]
-  plan: 给出一行证明，说明这一步把 (ZF) 变成对层级的陈述。
-  spine: parts/01-analytic/07-reduction.tex
-- id: character-family
-  title: 特征族
-  en: Character families
-  layer: part-statement
-  kind: definition
-  status: definition
-  summary: 特征族是有限个容许特征 \(\chi_i\)（模 \(N_i\)，\(N_i=1\) 或 \(\chi_i\ne1\)）配以正权 \(a_i\)，\(G_F=\sum a_i\) Re \(\text{Ĝ}_{\chi_i}\)；每个层级都可写成特征族且零点自由性相同。
-  deps: [level, chebyshev-three-copies]
-  sources: [src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean]
-  plan: 给出定义与“层级可写成特征族”的证明，说明带窗口的 Landau 定理是对特征族证明的。
-  spine: parts/01-analytic/07-reduction.tex
-  code: [src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean]
-- id: which-positivity-is-used
-  title: 论证用到的是哪种正性
-  en: Which positivity is used
-  layer: part-statement
-  kind: result
-  status: paper
-  summary: 带窗口的 Landau 定理不用 Dirichlet 系数的非负性，只用单侧假设 \(G_{\Lambda}\le x^{\theta}\)、权重 \(a_i>0\)，以及实零点给出正留数的极点。
-  deps: [weighted-g-lambda, character-family]
-  sources: [待补出处]
-  plan: 计算循环层级中 \(\Lambda(n)(x/n-1)_+\) 的系数 \(c(n)\ge(2o+2)/(3o+1)>0\)，说明这一正性虽成立但在第一部的证明中没有被用到，并指出初步审读未检查第三至第九部是否用到它。
-  spine: parts/01-analytic/07-reduction.tex
-- id: abstract-zero-freeness
-  title: 抽象归约：窗口不等式加联系族推出零点自由
-  en: 'The abstract reduction: window inequality plus tied families give zero-freeness'
-  layer: part-statement
-  kind: proposition
-  status: paper
-  summary: 若层级 \(\Lambda\) 满足窗口不等式与 \((W)_{\lambda}\) 并容许指数 \(\lambda\) 的联系族，则 \(\Lambda\) 零点自由：取 \(\theta=1/2+m/2\) 并选 \(\varepsilon\) 使 \((e_D+e_L+7)\varepsilon\le m/2\)。
-  deps: [abstract-tie-notions, windowed-landau-criterion]
-  sources: [待补出处]
-  plan: 给出完整证明，说明 \(\varepsilon\) 的选取如何把 \(x^{1/2+O(\varepsilon)}\) 变成任意接近 1/2 的 \(\theta\)。
-  spine: parts/01-analytic/07-reduction.tex
-- id: reduction-zf-q
-  title: 对满足 \(Q\) 的特征归约 \((\mathrm{ZF})_Q\)
-  en: Reduction of \((\mathrm{ZF})_Q\)
-  layer: part-statement
-  kind: theorem
-  status: paper
-  summary: 若对每个满足 \(Q\) 的 \(\psi\)，循环层级 cyc \(\psi\) 满足窗口不等式与 (W) 并容许联系族，则 \((\mathrm{ZF})_Q\) 成立。
-  deps: [abstract-zero-freeness, reduction-to-cyclotomic-levels]
-  sources: [待补出处]
-  plan: 由「抽象归约：窗口不等式加联系族推出零点自由」与「归约到循环层级」组合得到，说明 \(Q\) 恒真时即 (ZF)。
-  spine: parts/01-analytic/07-reduction.tex
 - id: main-theorem-analytic
-  title: 解析框架的主定理：窗口界推出 (ZF) 与 (ZF*)
-  en: 'Main theorem of the analytic frame: window bounds imply (ZF) and (ZF*)'
+  title: 解析框架的主定理
+  en: The main theorem of the analytic frame
   layer: part-statement
   kind: theorem
   status: paper
-  summary: 若对每个本原 \(\psi\) 与小 \(\varepsilon\)，存在有指数 \(\lambda\) 窗口的集合 \(W_{\varepsilon}\) 使 \(G_{\mathrm{cyc} \psi}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}\) 在其中的大 \(x\) 上成立，则 (ZF) 与 (ZF*) 成立。
-  deps: [reduction-zf-q, zf-implies-zf-star]
+  summary: 若对每个本原特征 \(\psi\) 与每个小的 \(\varepsilon\)，存在有窗口的集合 \(W_\varepsilon\) 使 \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}\) 在其中的大 \(x\) 上成立，则 (ZF) 成立，从而 (ZF*) 与五条最终陈述成立。
+  deps: [level, windowed-landau-criterion, zf-statement]
   sources: [Adriazola 2026 §2.4]
   plan: 陈述定理并展开 \(G_{\mathrm{cyc} \psi}\) 的显式形式，说明形式上它是「抽象归约：窗口不等式加联系族推出零点自由」、「带窗口的 Landau 判据」、「对满足 \(Q\) 的特征归约 \((\mathrm{ZF})_Q\)」与「从本原特征到一切特征：\((\mathrm{ZF})\Rightarrow(\mathrm{ZF}*)\)」的组合，且其假设在开发中不是假定而是由后续各部产生。
   spine: parts/01-analytic/07-reduction.tex
@@ -1620,8 +1275,8 @@ concepts:
   en: The window inequality
   layer: part-statement
   kind: statement
-  status: paper
-  summary: 对每个层级 \(\Lambda\) 与尺度 \(\varepsilon\) 的格数据族 \(F\)，若 \(F\) 满足宿主条件 \((H)_{\Lambda}\) 且在窗口上满足联系链条件 (TC)，则在窗口的大 \(x\) 上 \(G_{\Lambda}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}\)。
+  status: unverified
+  summary: 对每个本原特征 \(\psi\) 与每个足够小的 \(\varepsilon>0\)，存在有指数 \(\tfrac32\) 窗口的尺度集合 \(W_\varepsilon\)，使 \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+9\varepsilon}\) 对其中一切足够大的 \(x\) 成立。这是这条路线留给解析框架之外各部的唯一陈述，分为条件形式与数据族的供给两半。
   deps: [abstract-tie-notions, host-conditions, tied-chain-condition]
   sources: [Adriazola 2026 §6]
   plan: 陈述窗口不等式，说明它在第九部中作为定理被证明，而真正的数学重量在于其假设 (TC) 能否被实际的族满足。
@@ -3052,7 +2707,7 @@ concepts:
   layer: part-chain
   kind: definition
   status: definition
-  summary: 宿主由满足 \(q\equiv3\) (8)、\(d\equiv7\) (16)、\((-d/q)=1\) 的素数 q,d、模数 \(N=Q_S\) q d、带同构 \(\operatorname{Gal}(E/\mathbb{Q})\cong GG\) 的 Galois 数域 \(E\subset\mathbb{Q}(\zeta_N)\) 与相容的 Artin 映射组成，并附带一列导出公理。
+  summary: 宿主由满足 \(q\equiv3\) (8)、\(d\equiv7\) (16)、\(q\mid d+1\) 的素数 q,d、模数 \(N=Q_S\) q d、带同构 \(\operatorname{Gal}(E/\mathbb{Q})\cong GG\) 的 Galois 数域 \(E\subset\mathbb{Q}(\zeta_N)\) 与相容的 Artin 映射组成，并附带一列导出公理。
   deps: [frame, abelian-fields-and-characters, kronecker-weber, cm-fields]
   sources: [Adriazola 2026 §9.3]
   plan: 列出宿主的全部数据与导出公理，说明 \(E\) 是 \(4\cdot\operatorname{ord}\) 次 CM 域，以及“只在 {2,q,d} 外不分歧”实际上还包含 \(\psi\) 导子的素数。
@@ -3330,12 +2985,12 @@ concepts:
   plan: 给出定义并比较各项量级，说明为什么间隙界等价于“惰性素数超出量相对主项的平方根节省”。
   spine: parts/09-assembly/33-excess.tex
 - id: three-error-shapes
-  title: 三类误差与 \(m\approx\sqrt{x}\) 的平衡
-  en: The three error shapes and the balance \(m \approx \sqrt{x}\)
+  title: 误差的四种形状与 \(m\approx\sqrt{x}\) 的平衡
+  en: The four error shapes and the balance \(m\approx\sqrt{x}\)
   layer: part-chain
   kind: result
   status: paper
-  summary: 除以样本总权重后误差有 \(x\ell/m\)、\(m\cdot x^{c\varepsilon}\)、\(x\ell m/k\) 三种形状：第一种来自链两端格的大小（只付一次，增益却收 \(m\) 次），第二种来自每步提升的阿基米德代价（随 \(m\) 累加）；取 \(m\asymp x^{1/2-\varepsilon/16}\)、\(k\ge xm\)，三者都是 \(O(x^{1/2+O(\varepsilon)})\)，这就是指数 1/2 的来源。
+  summary: 除以样本总权重后误差有 \(x/m\)、\(xm/k\)、\(m\,x^{c\varepsilon}\)、\(k\,x^{c\varepsilon}/(nN_T)\) 四种形状：第一种来自链两端格的大小（只付一次，增益却收 \(m\) 次），第三种来自每步提升的预算（随 \(m\) 累加）；\(xm\le k\) 使第二种有界，\(k\le n^2x^{1/2-\varepsilon}\) 使第四种至多 \(x^{1/2+O(\varepsilon)}\)，第一、三种在 \(m\approx\sqrt x\) 处平衡，这就是指数 \(\tfrac12\) 的来源。
   deps: [seven-inequalities, rank-scale-relation]
   sources: [Adriazola 2026 §4.1, Adriazola 2026 §7.4, ζ 情形导读 §I.8, 文献归属笔记 Lemma 6.1]
   plan: 推导三种形状，用数值计算比较给定 \(x\) 时三项随 \(m\) 的变化并找出平衡点（计算）；与 Stepanov 方法中 \(M=\sqrt{q}\) 的平衡对照；说明若每步代价是 \(x^{1/3}\)，平衡给出指数 2/3（公告提到的第一次记账），这一推算来自重构，代码中没有找到那次记账。
@@ -7802,7 +7457,7 @@ concepts:
   kind: result
   status: paper
   summary: 最终组装把文献输入、(LG)、\((\mathrm{LLC}^{-})\) 与 (V) 合在一起，经 Green 参数化与主假设表 \(H\) 得到顶条件 (T)，再由带窗口的 Landau 判据得到 (ZF)，最后得到 (ZF*)。
-  deps: [deep-statement-every-character]
+  deps: [zf-statement]
   sources: [Adriazola 2026 §1.2]
   plan: 画出第一至第十部的总依赖图，标出每一步的核验状态，作为全书的早期说明。
   spine: parts/09-assembly/35-proof.tex
@@ -8224,7 +7879,7 @@ concepts:
   kind: definition
   status: definition
   summary: 文献模块依次包含开放文献陈述的定义、185 条形如 \(O\Rightarrow(L_k)\) 的定理、九个文献束定理与最终蕴含 \(O\wedge(V)\Rightarrow(\mathrm{ZF}*)\)，只有三条输入直接用到 \(O\)。
-  deps: [deep-statement-every-character]
+  deps: [zf-statement]
   sources: [src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean]
   plan: 说明模块的结构与“文献结果不是公理而是被证明的命题”这一事实，解释为什么这使最终定理无条件，以及为什么名称的忠实度仍需逐条审查。
   spine: parts/10-literature/36-literature.tex
@@ -10762,7 +10417,7 @@ concepts:
   kind: result
   status: code-review
   summary: riemannHypothesis:=rhOfAll，\(\mathrm{rhOfAll}:=rh_of_{\mathrm{every}}\) allChi，allChi:=everyCharacter，everyCharacter 由弱局部–整体陈述、部分局部 Langlands 与 \(\text{Ш}\) 窗口界组成。
-  deps: [main-file, deep-statement-every-character]
+  deps: [main-file, zf-statement]
   sources: [本站导读：唯一的深部陈述]
   plan: 逐行展示依赖链的 Lean 代码，并对应到本书各部。
   spine: parts/99-appendices/A-results.tex
@@ -11442,7 +11097,7 @@ concepts:
   kind: result
   status: unverified
   summary: 本站写好了对完整开发运行 comparator 的配置与保留 `Statements.lean` 定义的挑战文件，但没有运行，因为需要约 100 GB 内存与完整构建。
-  deps: [our-comparator-endgame]
+  deps: [endgame-reduction]
   sources: [本站导读：五个最终定理, 本站导读：本站的 comparator 核验]
   plan: 说明配置的内容与为什么需要保留四个定义（comparator 按语法比较类型），以及将来复现的计划。
 - id: quantitative-points
@@ -11602,3 +11257,34 @@ concepts:
   summary: '对黎曼猜想的主要进攻方向：解析方法（零点区域、零点密度、临界线上的比例）、算术类比（有限域上的证明）、谱的思路、正性判据与几何方法；各自走到了哪里、卡在哪里。'
   deps: [weil-conjectures, weil-positivity-criterion, hilbert-polya-idea, zero-free-region-zeta]
   sources: [待补出处]
+aliases:
+  abstract-zero-freeness: main-theorem-analytic
+  character-family: windowed-landau-criterion
+  chebyshev-growth-conjugation: smoothed-chebyshev-functions
+  chebyshev-three-copies: smoothed-chebyshev-functions
+  cost-of-lifts-idea: iterated-lifts-multiplicity-idea
+  critical-line-primitive: critical-line-all
+  cyclotomic-level: level
+  deep-statement-every-character: zf-statement
+  endgame-covers-final: endgame-reduction
+  euler-factor-nonvanishing: zf-statement
+  gamma-factor-nonvanishing: critical-line-all
+  integrated-window-hypothesis: windowed-landau-pole-data
+  landau-entire-lemma: non-windowed-criterion
+  multiset-zero-free-lemma: non-windowed-criterion
+  oscillation-form-unused: windowed-landau-criterion
+  our-comparator-endgame: endgame-reduction
+  pole-datum: windowed-landau-pole-data
+  pole-location-lemmas: windowed-landau-pole-data
+  positive-residue-real-zeros: windowed-landau-criterion
+  primitive-character-pair: level
+  reduction-to-cyclotomic-levels: main-theorem-analytic
+  reduction-zf-q: main-theorem-analytic
+  rh-second-route: rh-from-right-half-plane
+  sampled-window-criterion: windowed-landau-criterion
+  standard-facts-m1-m10: endgame-reduction
+  taylor-window-lemmas: windowed-landau-pole-data
+  weighted-g-lambda: level
+  which-positivity-is-used: windowed-landau-criterion
+  zero-freeness-notions: main-theorem-analytic
+  zf-implies-zf-star: zf-statement

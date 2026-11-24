@@ -1,67 +1,51 @@
-This chapter reduces the final statements to one statement: no Dirichlet L-function vanishes on \(\operatorname{Re}s>\tfrac12\). The reduction uses only classical facts, and the short proofs are given in full below. Its formal version in Lean passed our comparator check {{status:certified}}; what that shows concerns only the step from the deep statement to the final statements, and the deep statement itself is the subject of [the single deep statement](#/deep-statement).
+The whole route has a single statement to prove: no L-function of a primitive Dirichlet character vanishes on \(\operatorname{Re}s>\tfrac12\). This chapter shows how the final statements, which are forms of the Riemann Hypothesis and of the Generalized Riemann Hypothesis for Dirichlet L-functions, follow from it. Only classical properties of the functional equations, the Euler products and the \(\Gamma\) function are used, the proofs are short, and they are given in full below; details and examples are on the pages of this chapter. The Lean version of the part from (ZF*) to the final statements passed a comparator check; the step from (ZF) to (ZF*) is not part of that check. The check does not touch the deep statement itself, whose origin is described in [the single deep statement](#/deep-statement).
 
 ## What is to be derived
 
-Write
+(ZF) is the statement: for every primitive character \(\psi\) and \(\operatorname{Re}s>\tfrac12\), \(L(s,\psi)\neq0\), with \(s=1\) excluded when \(\psi\) is the trivial character modulo \(1\). (ZF*) is the same statement for all Dirichlet characters \(\chi\), primitive or not, with the case "\(\chi\) principal and \(s=1\)" excluded ([[zf-statement]]).
 
-- (ZF): for every primitive character \(\psi\) and \(\operatorname{Re}s>\tfrac12\), \(L(s,\psi)\neq0\) (\(s\neq1\) when \(\psi=1\));
-- \((\mathrm{ZF}\ast)\): for every Dirichlet character \(\chi\), primitive or not, and \(\operatorname{Re}s>\tfrac12\), \(L(s,\chi)\neq0\) unless \(\chi=1\) and \(s=1\).
-
-\((\mathrm{ZF}\ast)\) is literally the third final theorem (S2) {{status:code-review}}. We prove (ZF) \(\Rightarrow (\mathrm{ZF}\ast)\), and \((\mathrm{ZF}\ast) \Rightarrow\) (S1), (S3), (S4).
+There are four final statements: (S1) the Riemann Hypothesis, that the zeros of \(\zeta\) other than the trivial zeros and \(s=1\) lie on \(\operatorname{Re}s=\tfrac12\); (S2) is (ZF*); (S3) for every character, the zeros of \(L(s,\chi)\) in \(0<\operatorname{Re}s<1\) lie on \(\operatorname{Re}s=\tfrac12\); (S4) the same as (S3) for primitive characters. The five final theorems of the Lean code are these four, with (S1) written twice ([[endgame-reduction]]). This chapter proves (ZF) \(\Rightarrow\) (ZF*) and (ZF*) \(\Rightarrow\) (S1), (S3), (S4).
 
 ## Standard facts used
 
-The functional equation \(\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\tfrac{\pi s}{2})\zeta(s)\) (\(s\notin\{0,-1,-2,\dots\}\), \(s\neq1\)); \(\zeta(0)=-\tfrac12\) and \(\zeta\) does not vanish on \(\operatorname{Re}s\ge1\); \(\Gamma(s)\) and \(\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)\) do not vanish on \(\operatorname{Re}s>0\); the character modulo 1 gives \(\zeta\); the Euler-factor relation for induced characters; for primitive \(\chi\) the completed L-function \(\Lambda(s,\chi)=\gamma_\chi(s)L(s,\chi)\) satisfies \(\Lambda(1-s,\chi)=\epsilon(\chi)N^{s-1/2}\Lambda(s,\chi^{-1})\), where \(\gamma_\chi\) is \(\Gamma_{\mathbb R}(s)\) or \(\Gamma_{\mathbb R}(s+1)\); \(\chi^{-1}\) is primitive if and only if \(\chi\) is; \(\lvert\chi(n)\rvert\le1\). All of these are in Mathlib {{status:code-review}}.
+The deduction uses only ten classical facts, all of them in Mathlib, numbered (M1)–(M10) and listed in [[endgame-reduction]]: the asymmetric functional equation of \(\zeta\), \(\zeta(0)=-\tfrac12\), the absence of zeros of \(\zeta\) on \(\operatorname{Re}s\ge1\), the non-vanishing of \(\Gamma\) and of \(\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)\) on \(\operatorname{Re}s>0\), the zeros of the cosine, the fact that the character modulo \(1\) gives \(\zeta\), the Euler-factor relation for induced characters, the functional equation of the completed L-function \(\Lambda(s,\chi)=\gamma_\chi(s)L(s,\chi)\) of a primitive character,
+\[
+\Lambda(1-s,\chi)=\varepsilon(\chi)\,N^{s-1/2}\,\Lambda(s,\bar\chi),\qquad\gamma_\chi(s)=\Gamma_{\mathbb R}(s+\mathfrak a),
+\]
+the fact that \(\bar\chi\) is primitive when \(\chi\) is, and \(|\chi(n)|\le1\). The deduction uses none of the route's own definitions.
 
 ## Euler factors and Gamma factors
 
-**Lemma 1.** If \(\operatorname{Re}s>0\), then \(1-\psi(p)p^{-s}\neq0\) for every character \(\psi\) and prime \(p\), since \(\lvert\psi(p)p^{-s}\rvert\le p^{-\operatorname{Re}s}<1\) {{status:certified}}.
+Lemma 1. If \(\operatorname{Re}s>0\), then \(1-\psi(p)p^{-s}\neq0\) for every character \(\psi\) and every prime \(p\), since \(|\psi(p)p^{-s}|\le p^{-\operatorname{Re}s}<1\).
 
-**Lemma 2.** If \(\operatorname{Re}s>0\), then \(\gamma_\chi(s)\neq0\): it is \(\Gamma_{\mathbb R}(s)\) or \(\Gamma_{\mathbb R}(s+1)\), and both arguments have positive real part {{status:certified}}.
+Lemma 2. If \(\operatorname{Re}s>0\), then \(\gamma_\chi(s)\) is finite and non-zero: \(\Gamma\) has no zeros and its poles are at the non-positive integers, while \(\operatorname{Re}\tfrac{s+\mathfrak a}2>0\).
 
 ## From primitive characters to all characters
 
-**Proposition 3.** (ZF) \(\Rightarrow (\mathrm{ZF}\ast)\). Let \(\chi\) have modulus \(N\) and be induced by the primitive character \(\psi\) of conductor \(f\mid N\). If \(\chi\neq1\) then \(\psi\neq1\), so "\(\chi\neq1\) or \(s\neq1\)" implies "\(\psi\neq1\) or \(s\neq1\)". In \(L(s,\chi)=L(s,\psi)\prod_{p\mid N}(1-\psi(p)p^{-s})\) the first factor is non-zero by (ZF) and the others by Lemma 1 {{status:paper}}.
-
-In the development this step lies inside the deep argument (which delivers \((\mathrm{ZF}\ast)\) directly), outside the scope of our check. The development's (ZF) does not exclude \(s=1\) for \(\psi=1\) but asserts in addition \(\zeta(1)\neq0\) for the conventional value, which is true, so it is equivalent to the statement above {{status:paper}}.
+Let \(\chi\) be a character modulo \(N\) induced by the primitive character \(\chi^*\). Comparing Euler products, \(L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}(1-\chi^*(p)p^{-s})\). The character \(\chi\) is principal exactly when \(\chi^*\) is the trivial character modulo \(1\), so the pairs \((\chi,s)\) allowed in (ZF*) correspond to pairs \((\chi^*,s)\) allowed in (ZF); the first factor is non-zero by (ZF) and the others by Lemma 1. Hence (ZF) implies (ZF*); the converse is clear. In the Lean code this step lies inside the deep argument. The proof and an example modulo \(12\) are in [[zf-statement]].
 
 ## RH from the right half-plane
 
-**Proposition 4.** If \(\zeta\) does not vanish on \(\operatorname{Re}s>\tfrac12\), \(s\neq1\), then RH holds {{status:certified}}.
-
-*Proof.* Let \(\zeta(s)=0\) with \(s\neq1\) and \(s\) not a trivial zero. If \(\operatorname{Re}s>\tfrac12\) this contradicts the hypothesis; if \(\operatorname{Re}s=\tfrac12\) we are done. Suppose \(\operatorname{Re}s<\tfrac12\). Since \(\zeta(0)=-\tfrac12\), \(s\neq0\). Put \(t=1-s\); then \(\operatorname{Re}t>\tfrac12\), \(t\) is not a non-positive integer, and \(t\neq1\). The functional equation at \(t\) gives
-
-\[0=\zeta(s)=\zeta(1-t)=2(2\pi)^{-t}\,\Gamma(t)\cos\!\Bigl(\frac{\pi t}{2}\Bigr)\zeta(t).\]
-
-\(2(2\pi)^{-t}\neq0\); \(\Gamma(t)\neq0\); \(\zeta(t)\neq0\) by hypothesis. If \(\cos(\pi t/2)=0\) then \(t=2k+1\) and \(s=-2k\) with \(k\in\mathbb Z\): \(k<0\) gives \(\operatorname{Re}s\ge2\), a contradiction; \(k=0\) gives \(s=0\), excluded; \(k\ge1\) gives a trivial zero, excluded too. So the right-hand side is non-zero, a contradiction. ∎
-
-**Corollary.** Applying \((\mathrm{ZF}\ast)\) to \(N=1\) and the trivial character shows that \(\zeta\) does not vanish on \(\operatorname{Re}s>\tfrac12\), \(s\neq1\); Proposition 4 then gives (S1) {{status:certified}}.
+Suppose that \(\zeta\) does not vanish on \(\operatorname{Re}s>\tfrac12\), \(s\neq1\), and let \(\zeta(s)=0\) with \(s\neq1\), \(s\) not a trivial zero and \(\operatorname{Re}s<\tfrac12\). Since \(\zeta(0)=-\tfrac12\), \(s\neq0\). The functional equation at \(t=1-s\) gives
+\[
+0=\zeta(s)=2(2\pi)^{-t}\,\Gamma(t)\cos\Bigl(\frac{\pi t}2\Bigr)\zeta(t).
+\]
+Since \(\operatorname{Re}t>\tfrac12\) and \(t\neq1\), neither \(\Gamma(t)\) nor \(\zeta(t)\) vanishes, so \(\cos(\pi t/2)=0\) and \(s=-2k\); the cases \(k<0\), \(k=0\) and \(k>0\) contradict \(\operatorname{Re}s<\tfrac12\), \(s\neq0\) and the exclusion of trivial zeros. Hence \(\operatorname{Re}s=\tfrac12\). Applying (ZF*) to the character modulo \(1\) gives (S1). A second proof and a numerical example are in [[rh-from-right-half-plane]].
 
 ## The critical line
 
-**Proposition 5 (primitive characters).** Assume \((\mathrm{ZF}\ast)\). If \(\chi\) is primitive modulo \(N\), \(L(s,\chi)=0\) and \(0<\operatorname{Re}s<1\), then \(\operatorname{Re}s=\tfrac12\) {{status:certified}}.
-
-*Proof.* \(\operatorname{Re}s>\tfrac12\) contradicts \((\mathrm{ZF}\ast)\). Suppose \(\operatorname{Re}s<\tfrac12\). By Lemma 2, \(\gamma_\chi(s)\neq0\), so \(\Lambda(s,\chi)=\gamma_\chi(s)L(s,\chi)=0\). The character \(\chi^{-1}\) is primitive too; the functional equation for \(\chi^{-1}\) at \(s\) makes \(\Lambda(1-s,\chi^{-1})\) a multiple of \(\Lambda(s,\chi)=0\), hence \(L(1-s,\chi^{-1})=0\). But \(\operatorname{Re}(1-s)>\tfrac12\) and \(1-s\neq1\), contradicting \((\mathrm{ZF}\ast)\) for \(\chi^{-1}\). ∎
-
-**Proposition 6 (all characters).** Assume \((\mathrm{ZF}\ast)\). For every Dirichlet character \(\chi\), if \(L(s,\chi)=0\) and \(0<\operatorname{Re}s<1\) then \(\operatorname{Re}s=\tfrac12\) {{status:certified}}.
-
-*Proof.* Let \(\psi\) be the primitive character inducing \(\chi\). As \(s\neq1\), \(0=L(s,\chi)=L(s,\psi)\prod_{p\mid N}(1-\psi(p)p^{-s})\); the Euler factors are non-zero by Lemma 1, so \(L(s,\psi)=0\), and Proposition 5 applies. ∎
+Assume (ZF*), let \(\chi\) be primitive, \(L(s,\chi)=0\) and \(0<\operatorname{Re}s<\tfrac12\). By Lemma 2, \(\Lambda(s,\chi)=0\); the functional equation for \(\bar\chi\) gives \(\Lambda(1-s,\bar\chi)=0\), and Lemma 2 again gives \(L(1-s,\bar\chi)=0\), while \(\operatorname{Re}(1-s)>\tfrac12\), contradicting (ZF*). The case \(\operatorname{Re}s>\tfrac12\) contradicts (ZF*) directly. This is (S4). For a general \(\chi\), by Lemma 1 a zero in the open strip is a zero of \(L(s,\chi^*)\), which gives (S3). The full proof and examples are in [[critical-line-all]].
 
 ## The check in Lean
 
-We checked this derivation with comparator in the folder `lean/` {{status:certified}}:
-
-- Versions: comparator and lean4export at tag v4.33.0, built with Lean v4.33.1; Mathlib at tag v4.33.1, the same pin as the archive (commits in the sources of this page).
-- `Challenge/Endgame.lean` imports only Mathlib and states, in the namespace `RHAudit`, four theorems `endgame_riemannHypothesis`, `endgame_zeta_zeros_on_line`, `endgame_zeros_on_line_all`, `endgame_zeros_on_line_primitive`, each with the explicit hypothesis that no Dirichlet L-function vanishes on the half-plane \(\operatorname{Re}s>\tfrac12\); `Solution/Endgame.lean` proves them with Mathlib only, with proofs adapted from the development's `RhOfRight.lean`, `CritLine.lean` and `ClaimStrip.lean`.
-- comparator exits with status 0 and reports that the Lean default kernel accepts the solution; `#print axioms` gives `[propext, Classical.choice, Quot.sound]`.
-
-The fifth final theorem is that hypothesis itself. So this check certifies **only the reduction from the single deep statement to the final statements**; the deep statement itself has only third-party checks, which we have not reproduced {{status:third-party}}. Details of the check are in [our comparator check](#/our-check).
+A challenge file imports only Mathlib and states four theorems with (ZF*) as an explicit hypothesis, whose conclusions are the two forms of (S1), (S3) and (S4); a solution file proves them with Mathlib only. comparator confirmed that the statements on both sides are identical, that the Lean kernel accepts the proofs, and that the proofs use only the three standard axioms; a further file confirmed that, with (ZF*) as hypothesis, the four theorems give exactly the five final statements of the Lean code. So the check certifies only the deduction from (ZF*) to the final statements {{status:certified}}; it holds equally whether (ZF*) is true or false. (ZF*) itself has only third-party machine checks {{status:third-party}}. What the check shows and what it does not show is discussed in [[endgame-reduction]]; the files and how to rerun them are in [our comparator check](#/our-check).
 
 ## Sources
 
-- Classical facts: Davenport 2000, Chapter 5 (primitive characters) and Chapter 9 (the functional equation of the L-functions); the functional equations in Mathlib, `riemannZeta_one_sub` (`Mathlib/NumberTheory/LSeries/RiemannZeta.lean`) and `DirichletCharacter.IsPrimitive.completedLFunction_one_sub` (`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`).
-- Main-line paper: §2.4 (the window criterion gives non-vanishing of \(\zeta\) and of the L-functions on the half-plane; the endgame itself is not written out there).
-- The archive: `src/Formalism/GammaFactorNonvanishing/RhOfRight.lean`, `src/Formalism/GammaFactorNonvanishing/CritLine.lean`, `src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`.
-- This repository: `lean/Challenge/Endgame.lean`, `lean/Solution/Endgame.lean`, `lean/comparator/endgame.json`, `lean/comparator/endgame-axioms.txt`.
-- comparator: <https://github.com/leanprover/comparator>, tag v4.33.0, commit `3927ad38`; lean4export tag v4.33.0, commit `15f6055e`; both built with Lean v4.33.1.
-- Mathlib: commit `0df444a360eaa60ab8c11dca51a86af692955474` of the official repository (tag v4.33.1).
+- Davenport 2000; Montgomery–Vaughan 2007 (primitive characters, Euler products and the functional equation of L-functions); Titchmarsh 1986 (the functional equation of \(\zeta\)).
+- paper-jaswal-zenodo §2.1 (Lemma 2.1), §2.2 (Lemma 2.2); paper-adriazola-route §2.4.
+- The archive: `src/Main.lean`, `src/Statements.lean`, `src/Supplements/Kernels/MainTheorems.lean`, `src/Formalism/GammaFactorNonvanishing/RhOfRight.lean`, `src/Formalism/GammaFactorNonvanishing/CritLine.lean`, `src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`, `src/Development/AutomorphicArithmetic/CharacterBoxes/Imprimitive.lean`.
+- The functional equations in Mathlib: `riemannZeta_one_sub` (`Mathlib/NumberTheory/LSeries/RiemannZeta.lean`) and `DirichletCharacter.IsPrimitive.completedLFunction_one_sub` (`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`).
+- This repository: `lean/Challenge/Endgame.lean`, `lean/Solution/Endgame.lean`, `lean/comparator/endgame.json`, `lean/comparator/endgame-axioms.txt`, run on 2026-11-22.
+- comparator: <https://github.com/leanprover/comparator>, tag v4.33.0, commit 3927ad38; lean4export tag v4.33.0, commit 15f6055e; both built with Lean v4.33.1.
+- Mathlib: commit 0df444a360eaa60ab8c11dca51a86af692955474 of the official repository (tag v4.33.1).

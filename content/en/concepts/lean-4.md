@@ -26,7 +26,7 @@ The only trusted parts are the kernel and the axioms. Parser, elaborator, tactic
 ## Role in this problem
 
 - **The toolchain of the development.** The archive pins `leanprover/lean4:v4.33.1` and the Mathlib of the same version; this version contains the fixes for the kernel bugs found in summer 2026 ([[toolchain-mathlib-pin]], [[build-configuration]]) {{status:code-review}}.
-- **The toolchain of this site's check.** This site's `lean/` uses the same toolchain and the same Mathlib commit; comparator and lean4export are taken at tag v4.33.0 (neither tool repository has a v4.33.1 tag) and built with v4.33.1 {{status:code-review}}. In this environment comparator accepted the four endgame theorems ([[our-comparator-endgame]], [our check](#/our-check)) {{status:certified}}.
+- **The toolchain of this site's check.** This site's `lean/` uses the same toolchain and the same Mathlib commit; comparator and lean4export are taken at tag v4.33.0 (neither tool repository has a v4.33.1 tag) and built with v4.33.1 {{status:code-review}}. In this environment comparator accepted the four endgame theorems ([[endgame-reduction]], [our check](#/our-check)) {{status:certified}}.
 - **The community port.** The community ported the development to Lean and Mathlib v4.36 and to the module system; the port is different code and needs its own verification ([[lean-module-system]]) {{status:third-party}}.
 - **Other kernels.** Besides Lean's own kernel, third parties replayed the development with independently implemented checkers ([[independent-checkers]], [[independent-checker-results]]) {{status:third-party}}.
 

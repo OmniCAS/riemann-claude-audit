@@ -39,7 +39,7 @@ K_\psi=\{\mathbf 1_1,\ \psi,\ \psi^2,\ \chi_{-3},\ \psi^4,\ \psi^5\},\qquad\text
 
 ## 在本问题中的作用
 
-证明路线对一个本原特征 \(\psi\) 使用[[cyclotomic-level|循环层级]]：它把 \(\zeta\) 与 \(K_\psi\) 中各 \(L\) 函数的[[smoothed-chebyshev-functions|平滑 Chebyshev 函数]]相加，每个非主成员的权重都是 \((3o+1)^{-1}\)（[[weighted-g-lambda]]）。[[windowed-landau-criterion|带窗口的 Landau 判据]]对这个组合一次排除 \(K_\psi\) 中全部 \(L\) 函数在一个半平面中的零点，其中包括 \(L(s,\psi)\) 与 \(\zeta(s)\)。
+证明路线对一个本原特征 \(\psi\) 使用[[level|循环层级]]：它把 \(\zeta\) 与 \(K_\psi\) 中各 \(L\) 函数的[[smoothed-chebyshev-functions|平滑 Chebyshev 函数]]相加，每个非主成员的权重都是 \((3o+1)^{-1}\)（[[level]]）。[[windowed-landau-criterion|带窗口的 Landau 判据]]对这个组合一次排除 \(K_\psi\) 中全部 \(L\) 函数在一个半平面中的零点，其中包括 \(L(s,\psi)\) 与 \(\zeta(s)\)。
 
 上面的子群正交关系给出这个组合的系数。对与 \(N\) 互素的 \(n\)，\(\sum_{\xi\in K_\psi,\ \xi\neq\mathbf 1_1}\xi(n)=\sum_{j=1}^{o-1}\psi^j(n)\)，它在 \(\psi(n)=1\) 时等于 \(o-1\)，否则等于 \(-1\)。所以 \(\Lambda(n)(x/n-1)\) 的系数 \(1+(3o+1)^{-1}\sum_{\xi\neq\mathbf 1_1}\operatorname{Re}\xi(n)\) 只取两个值：\(n\in\ker\psi\) 时为 \(\tfrac{4o}{3o+1}\)，其余时为 \(\tfrac{3o}{3o+1}\)。模 \(7\) 的例子中 \(o=3\)，两个值是 \(\tfrac65\) 与 \(\tfrac9{10}\)。
 

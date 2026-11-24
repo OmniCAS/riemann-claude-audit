@@ -43,7 +43,7 @@
 
 ## 在本问题中的作用
 
-- **本站的认证。** comparator（[[comparator-tool]]）在只导入 Mathlib 的挑战环境中写出四个末端陈述，确认解答的陈述与之逐字相同，再让内核检查解答的证明，并核对公理只有三条标准公理。本站运行的结果是接受（[[our-comparator-endgame]]、[我们的核验](#/our-check)）{{status:certified}}。这只认证了从深部陈述到最终陈述的归约。
+- **本站的认证。** comparator（[[comparator-tool]]）在只导入 Mathlib 的挑战环境中写出四个末端陈述，确认解答的陈述与之逐字相同，再让内核检查解答的证明，并核对公理只有三条标准公理。本站运行的结果是接受（[[endgame-reduction]]、[我们的核验](#/our-check)）{{status:certified}}。这只认证了从深部陈述到最终陈述的归约。
 - **整个开发的内核检查。** 第三方报告：`leanchecker` 对全部 175,187 个模块逐模块重放通过，nanoda 与 con-leche 等独立检查器接受完整导出（[[third-party-build]]、[[independent-checker-results]]）{{status:third-party}}。Lean 官方内核对完整导出的检查，在本站引用的记录中仍在运行（[[official-kernel-pending]]）{{status:unverified}}。
 - **为整个开发准备的配置。** 本站写好了对归档 `Main` 运行 comparator 的配置，另开 nanoda 作为第二个内核；它需要约 100 GB 内存，本站没有运行 {{status:unverified}}。
 

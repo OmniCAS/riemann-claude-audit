@@ -20,9 +20,9 @@
 \[
 G_\Lambda(x)=G(x)+\frac1{3o+1}\sum_{\xi\ne1}\operatorname{Re}G_\xi(x)
 \]
-（[[weighted-g-lambda]]）。若对每个 \(\varepsilon>0\)，不等式 \(G_\Lambda(x)\le x^{1/2+C\varepsilon}\) 在任意远的窗口 \([Y,Y^{3/2}]\) 上成立，则这些特征的 \(L\) 函数在 \(\operatorname{Re}s>\tfrac12\) 上都没有零点（[[windowed-landau-criterion]]）{{status:paper}}。
+（[[level]]）。若对每个 \(\varepsilon>0\)，不等式 \(G_\Lambda(x)\le x^{1/2+C\varepsilon}\) 在任意远的窗口 \([Y,Y^{3/2}]\) 上成立，则这些特征的 \(L\) 函数在 \(\operatorname{Re}s>\tfrac12\) 上都没有零点（[[windowed-landau-criterion]]）{{status:paper}}。
 
-为什么上界就够：按显式公式，实部为 \(\beta\) 的零点贡献约 \(x^\beta\) 的项。实零点的贡献是正的，把 \(G_\Lambda\) 往上推；一对复零点的贡献在对数尺度上振荡，而窗口 \([Y,Y^{3/2}]\) 在对数尺度上的长度 \(\tfrac12\log Y\) 趋于无穷，振荡在每个足够远的窗口里都会到达正的峰值。两种情形中，零点都使上界在某个窗口里失败。Landau 的经典定理要求界对一切大 \(x\) 成立（[[landau-nonnegative-coefficients]]）；窗口版用 Mellin 变换在一个实点处的高阶导数，把论证定位到单个窗口。证明不用系数的非负性，只用实零点处留数为正（[[positive-residue-real-zeros]]、[[which-positivity-is-used]]）。要窗口版，是因为下游的辅助素数只在依赖于它们的有限区间上提供所需的界。
+为什么上界就够：按显式公式，实部为 \(\beta\) 的零点贡献约 \(x^\beta\) 的项。实零点的贡献是正的，把 \(G_\Lambda\) 往上推；一对复零点的贡献在对数尺度上振荡，而窗口 \([Y,Y^{3/2}]\) 在对数尺度上的长度 \(\tfrac12\log Y\) 趋于无穷，振荡在每个足够远的窗口里都会到达正的峰值。两种情形中，零点都使上界在某个窗口里失败。Landau 的经典定理要求界对一切大 \(x\) 成立（[[landau-nonnegative-coefficients]]）；窗口版用 Mellin 变换在一个实点处的高阶导数，把论证定位到单个窗口。证明不用系数的非负性，只用实零点处留数为正（[[windowed-landau-criterion]]、[[windowed-landau-criterion]]）。要窗口版，是因为下游的辅助素数只在依赖于它们的有限区间上提供所需的界。
 
 ![玩具函数的归一化 G 函数](figures/landau-toy.svg)
 

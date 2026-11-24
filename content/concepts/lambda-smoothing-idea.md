@@ -1,76 +1,56 @@
 ## 内容
 
-**公告第 5 条（10-20）.** 这一条说：确定地改用 \(\Lambda\)，也就是
+从素数到零点最直接的桥是[[explicit-formula]]。这条路线不直接用 \(\psi(x)\)，而用斜坡 \((x/n-1)_+\) 给素数幂加权、再减去主项：
 \[
-\sum_{n\le X}\Lambda(n)\Bigl(\frac Xn-1\Bigr)_+-X\log X+(1+\gamma)X ,
+G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x\qquad(x\ge1),
 \]
-其中 \(v_+=\max(v,0)\)、\(\gamma\) 是 Euler 常数；接着说 Guinand–Weil 公式“有符号”，并提到一个“方差检验函数的技巧”，一段关于二次型上特征和与迭代 Parseval 的长脚注，以及让式子“看起来像迹公式”的想法 {{status:unverified}}。
-
-**与开发的对照.** 这个函数逐项就是开发中的[[smoothed-chebyshev-functions|平滑 Chebyshev 函数]] \(G\)。归档中有两份逐字的定义：`Formalism.Gz` 对 \(1\le n\le\lfloor x\rfloor\) 求和 \(\Lambda(n)(x/n-1)\)；`Deduction.G` 用 `Deduction.ramp`，其中的权正是 `max (y / n - 1) 0`，即公告里的 \((X/n-1)_+\)；两者都减去 \(x\log x\)、加上 \((1+\gamma)x\)，\(\Lambda\) 与 \(\gamma\) 都是 Mathlib 的常量 {{status:code-review}}。这是公告与代码之间少数可以逐字确认的对应之一。第 5 条的其余部分——方差检验函数的技巧、对扭的积分、迹公式化——在通往五个定理的链上没有找到对应 {{status:unverified}}。
-
-**第 5 条的其余部分说什么.** 用本站的话概括：脚注 3 描述了一个有限域上的模型计算——对二次型 \(x_1x_2+x_2x_3+\cdots+x_{k-1}x_k\) 取加法特征和，先对参数 \(h\) 求和，用 Bertini 型的论证从中间上同调得到一个确定的符号，再迭代 \(k\) 次 Parseval 得到平方根质量的余项——这与第 3 条的恒等式 \(q^N=M^k+R\) 是同一个想法（[[path-quadric-idea]]）；正文接着说要把式子做得“像迹公式”，并提到对扭或在无穷远处的一个积分。这些描述是发现过程中的早期表述，作者自己说其中一些是在转述 AI 的总结 {{status:unverified}}。
-
-**这个函数的数学.** 以下是经典的事实。
-
-1. *积分形式.* 交换求和与积分，\(\sum_{n\le x}\Lambda(n)(x/n-1)=x\int_1^x\psi(t)\,t^{-2}\,dt\)，其中 \(\psi(t)=\sum_{n\le t}\Lambda(n)\)；又 \(x\int_1^xt\cdot t^{-2}\,dt=x\log x\)。由素数定理与 \(\sum_{n\le x}\Lambda(n)/n=\log x-\gamma+o(1)\)，\(\int_1^\infty(\psi(t)-t)\,t^{-2}\,dt=-1-\gamma\)，所以
+\(\gamma\) 是 Euler 常数（[[smoothed-chebyshev-functions]]）。交换求和与积分得 \(\sum_{n\le x}\Lambda(n)(x/n-1)=x\int_1^x\psi(t)t^{-2}\,dt\)，而 \(x\int_1^xt\cdot t^{-2}\,dt=x\log x\)，所以
 \[
-G(x)=x\int_1^x\frac{\psi(t)-t}{t^2}\,dt+(1+\gamma)x=-x\int_x^\infty\frac{\psi(t)-t}{t^2}\,dt .
+G(x)=x\int_1^x\frac{\psi(t)-t}{t^2}\,dt+(1+\gamma)x .
 \]
-\(G\) 是素数计数误差 \(\psi(t)-t\) 在 \(t\ge x\) 上按 \(x/t^2\) 加权的积分，取负号。
-2. *Mellin 变换.* 对 \(\operatorname{Re}s>1\)，
+除了一个线性项，\(G\) 就是素数计数的误差 \(\psi(t)-t\) 对 \(dt/t^2\) 积分一次。
+
+对 \(\operatorname{Re}s>1\)，逐项计算 Mellin 变换得
 \[
 \int_1^\infty G(x)\,x^{-s-1}\,dx=-\frac{\zeta'}{\zeta}(s)\,\frac1{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1}.
 \]
-因为 \(-\zeta'/\zeta(s)=\frac1{s-1}-\gamma+O(s-1)\)，第一项在 \(s=1\) 处的主部恰好是 \(\frac1{(s-1)^2}-\frac{1+\gamma}{s-1}\)，被后两项完全抵消。所以变换在 \(s=1\) 处解析，在 \(\operatorname{Re}s>0\) 中的极点恰在 \(\zeta\) 的零点。
-3. *显式公式.* 移动积分线得
+由 \(-\zeta'/\zeta(s)=\frac1{s-1}-\gamma+O(s-1)\) 与 \(\frac1{s(s-1)}=\frac1{s-1}-1+O(s-1)\)，第一项在 \(s=1\) 处的主部恰是 \(\frac1{(s-1)^2}-\frac{1+\gamma}{s-1}\)，被后两项消去。所以变换延拓到 \(s=1\) 处解析，在 \(\operatorname{Re}s>0\) 中的极点恰在 \(\zeta\) 的零点；\(m\) 重零点 \(\rho\) 处的留数是 \(m/(\rho(1-\rho))\)，在实零点 \(\rho\in(0,1)\) 处为正（[[mellin-transform-chebyshev]]）。移动积分线给出绝对收敛的显式公式
 \[
-G(x)=\log2\pi+\sum_\rho\frac{x^\rho}{\rho(1-\rho)}+O(x^{-2}),
+G(x)=\log2\pi+\sum_\rho\frac{x^\rho}{\rho(1-\rho)}-\sum_{k\ge1}\frac{x^{-2k}}{2k(2k+1)} .
 \]
-和遍历非平凡零点（按重数）。因 \(\sum_\rho|\rho|^{-2}<\infty\)，级数绝对收敛。若 RH 成立，\(|x^\rho|=\sqrt x\)，而 \(\sum_\rho\frac1{\rho(1-\rho)}=2+\gamma-\log4\pi\approx0.0462\)，所以 \(|G(x)-\log2\pi|\le0.0462\sqrt x\)（略去 \(O(x^{-2})\)）。
+在黎曼猜想下 \(|x^\rho|=\sqrt x\)，而 \(\sum_\rho\frac1{\rho(1-\rho)}=2+\gamma-\log4\pi\approx0.0462\)，所以 \(|G(x)-\log2\pi|\le0.0462\sqrt x+O(x^{-2})\)。反过来，一个零点 \(\rho=\beta+i\gamma_\rho\)（\(\beta>\tfrac12\)）与它的共轭一起贡献
+\[
+2\operatorname{Re}\frac{x^\rho}{\rho(1-\rho)}=\frac{2x^\beta}{|\rho(1-\rho)|}\cos\bigl(\gamma_\rho\log x-\alpha_\rho\bigr),\qquad\alpha_\rho=\arg\bigl(\rho(1-\rho)\bigr),
+\]
+振幅是 \(x^\beta\)，正负交替。所以应当只用 \(G\) 的上界就能排除它。
 
-## 直观理解
+经典的论证如下。设 \(0\le\theta<1\)，且对 \(x\ge x_0\) 有 \(G(x)\le Cx^\theta\)。函数 \(Cx^\theta-G(x)\) 在 \(x\ge x_0\) 上非负，由 [[landau-nonnegative-coefficients]]，它的 Mellin 变换 \(F(s)=\frac C{s-\theta}-A(s)\)（\(A\) 是上面的变换）在收敛横坐标 \(\sigma_c\) 这个实点处有奇点，并且 \(F(\sigma)\) 对实数 \(\sigma>\sigma_c\) 有下界。若 \(\sigma_c>\theta\)，这个奇点只能是 \(\zeta\) 的一个实零点 \(\beta\)，\(A\) 在那里有正留数，于是 \(\sigma\downarrow\beta\) 时 \(F(\sigma)\to-\infty\)，矛盾。所以积分在 \(\operatorname{Re}s>\theta\) 上收敛，\(A\) 在那里全纯，\(\zeta\) 在 \(\operatorname{Re}s>\theta\) 上没有零点 {{status:classical}}。
 
-\(\psi(x)-x\) 在每个素数幂处跳一次，显式公式中零点的项是 \(x^\rho/\rho\)，级数只条件收敛。对 \(dx/x^2\) 积分一次（即乘以 \((x/n-1)_+\) 这个“斜坡”）把跳跃抹平，把每个零点的项再除以一个 \(\rho\)，于是显式公式绝对收敛，而且在 RH 下 \(G\) 的大小是不带对数因子的 \(O(\sqrt x)\)。减去的 \(x\log x-(1+\gamma)x\) 是主项，它让 \(G\) 在 RH 下停在 \(\log2\pi\) 附近；其中的常数 \(1+\gamma\) 正是 \(\zeta\) 在 \(s=1\) 处 Laurent 展开 \(\zeta(s)=\frac1{s-1}+\gamma+\cdots\) 留下的痕迹。
+这条路线的算术部分声称的上界只在一列稀疏的窗口 \([Y,Y^{3/2}]\) 上成立。带窗口的 Landau 判据说这也够了：它不对全部 Taylor 系数求和，而只看变换在一点处的一个高阶 Taylor 系数，这个系数基本上只看见一个窗口里的 \(G\)。最近的极点是实的时取实轴上的点；最近的是一对共轭复极点时，可以把这一点竖直平移，使最近的极点唯一（[[windowed-landau-pole-data]]、[[windowed-landau-criterion]]）。于是对 \(\zeta\) 的情形，任务变成：
 
-反过来，由显式公式与 Mellin 反演，RH 等价于对每个 \(\varepsilon>0\) 有 \(G(x)=O(x^{1/2+\varepsilon})\)；带窗口的判据进一步说明，只要上界、只要在一列窗口上就够了。所以第 5 条“改用这个函数”实际上确定了整个论证要证明的不等式的形状：一个关于素数的、可以从一侧去估计的量。
+对每个 \(\varepsilon>0\)，有任意大的 \(Y\)，使 \(G(x)\le x^{1/2+\varepsilon}\) 对一切 \(x\in[Y,Y^{3/2}]\) 成立。
 
-关于“符号”，本站的读法是：在这个核下，零点 \(\rho\) 的系数是 \(1/(\rho(1-\rho))\)；对临界线上的零点它等于 \(1/|\rho|^2>0\)，对 \((0,1)\) 中的实零点也为正。[[windowed-landau-criterion|带窗口的 Landau 判据]]用到的唯一符号正是实零点处留数为正 {{status:unverified}}。
-
-斜坡也是论证的另一端自然产生的形状：惰性素数处的可除指数带截断 \(w\) 时是 \((a/p^i-w)_+=w\,(y/p^i-1)_+\)，\(y=a/w\)，恰好是 \(G\) 的核放大 \(w\) 倍（[[inert-prime-credit]]）。所以“改用 \(\Lambda\) 的平滑和”把待证的不等式与几何一侧能产生的东西对上了。
+这是素数和的一个上界，而 Chebyshev 的方法给出的正是素数和的上界（[[stepanov-determinant-idea]]）。斜坡还有第二个好处：几何一侧在惰性素数处产生的可除指数带一个截断 \(w\) 时形如 \((a/p^i-w)_+=w\,(x/p^i-1)_+\)，\(x=a/w\)，恰好是 \(G\) 的核放大 \(w\) 倍（[[invariant-derivation-cm-idea]]）。
 
 ## 例子
 
-**手算 \(G(10)\).** \(n\le10\) 中 \(\Lambda(n)\neq0\) 的是 \(2,3,4,5,7,8,9\)：
-
-| \(n\) | 2 | 3 | 4 | 5 | 7 | 8 | 9 |
-|---|---|---|---|---|---|---|---|
-| \(\Lambda(n)\) | \(\log2\) | \(\log3\) | \(\log2\) | \(\log5\) | \(\log7\) | \(\log2\) | \(\log3\) |
-| \(\Lambda(n)(10/n-1)\) | 2.77259 | 2.56343 | 1.03972 | 1.60944 | 0.83396 | 0.17329 | 0.12207 |
-
-和为 \(9.11449\)。于是
+\(n\le10\) 中 \(\Lambda(n)\neq0\) 的是 \(2,3,4,5,7,8,9\)，各项 \(\Lambda(n)(10/n-1)\) 依次约为 \(2.7726\)、\(2.5634\)、\(1.0397\)、\(1.6094\)、\(0.8340\)、\(0.1733\)、\(0.1221\)，和为 \(9.1145\)。于是
 \[
-G(10)=9.11449-10\log10+(1+\gamma)\cdot10=9.11449-23.02585+15.77216=1.86080 .
+G(10)=9.1145-10\log10+10(1+\gamma)=9.1145-23.0259+15.7722=1.8608 .
 \]
-它与常数项 \(\log2\pi=1.83788\) 只差 \(0.0229\)，在 RH 下的界 \(0.0462\sqrt{10}=0.146\) 之内。再往后，\(G(100)=1.7217\)、\(G(1000)=1.5309\)，与 \(\log2\pi\) 之差分别是 \(-0.116\) 与 \(-0.307\)，对应的界是 \(0.462\) 与 \(1.461\)（本站的数值计算）。
+它与常数项 \(\log2\pi=1.8379\) 只差 \(0.0229\)，在黎曼猜想下的界 \(0.0462\sqrt{10}=0.146\) 之内。同样算得 \(G(100)=1.7217\)、\(G(1000)=1.5309\)，与 \(\log2\pi\) 之差 \(-0.116\)、\(-0.307\)，对应的界是 \(0.462\)、\(1.461\)。
 
-**极点的抵消.** 在 \(s=2\) 处，变换等于 \(-\frac{\zeta'}{\zeta}(2)\cdot\frac12-1+(1+\gamma)\)。用 \(-\frac{\zeta'}{\zeta}(2)\approx0.5700\)，得 \(0.2850-1+1.5772=0.8622\)，可以与 \(\int_1^\infty G(x)x^{-3}dx\) 的数值积分对照；若去掉后两项，\(s\to1\) 时的二阶极点就会留下来。
+假设 \(\zeta\) 在 \(\rho=0.6+10i\) 处有零点，看它对 \(G\) 做什么。\(|\rho(1-\rho)|=|0.6+10i|\,|0.4-10i|\approx100.26\)，所以 \(\rho\) 与 \(\bar\rho\) 贡献振幅约为 \(0.01995\,x^{0.6}\) 的振荡。取 \(\varepsilon=0.01\)，要证的上界是 \(x^{0.51}\)；振幅超过它当且仅当 \(x^{0.09}>50.1\)，即 \(x>10^{18.9}\)。余弦作为 \(\log x\) 的函数周期是 \(2\pi/10\approx0.63\)，而窗口 \([Y,Y^{3/2}]\) 在对数尺度上的长度 \(\tfrac12\log Y\) 在 \(Y>4\) 时就超过一个周期。所以在 \(10^{19}\) 以外的每个窗口里，这一项都会在某处把 \(G\) 推到 \(x^{0.51}\) 以上，除非别的零点恰好把它压下去；判据的证明正是排除这种可能。
 
 ## 在本问题中的作用
 
-这是第一部的出发点：判据的假设与结论都用 \(G\) 与它的扭 \(G_\chi\) 写成（[[windowed-landau-criterion]]、[[weighted-g-lambda]]），而全书要证明的[[window-inequality|窗口不等式]]就是 \(G_\Lambda\) 在窗口上的单侧上界。第三部的惰性素数恒等式说明几何一侧控制的正是 \(G-G_\chi\)（[[inert-prime-identity]]）：对模 \(d\) 的二次特征，\(1-\chi(p^i)\) 在惰性素数的奇次幂处为 2、偶次幂处为 0、分裂素数处为 0、在 \(d\) 的幂处为 1，所以惰性素数上的截断和加上 \(d\) 处的一项恰好是 \(w(G-G_\chi)(a/w)\) 加上一个显式的主项 {{status:paper}}。第一部的[平滑 Chebyshev 函数](#/book/s-chebyshev)一章给出 \(G\) 与 \(G_\chi\) 的定义与 Mellin 变换的完整推导。
-
-## 常见误区
-
-- **以为第 5 条整条都在代码里.** 只有公式与 \(G\) 一致；方差检验函数的技巧等没有找到。
-- **混淆 \(G\) 与 \(\psi(x)-x\).** \(G\) 是积分过一次的版本，在 RH 下是 \(O(\sqrt x)\) 而不是 \(O(\sqrt x\log^2x)\)。
-- **以为两份 Lean 定义不同.** `Formalism.Gz` 从 \(n=1\) 求和，`Deduction.G` 的 `ramp` 从 \(n=0\) 求和并带 `max (y / n - 1) 0`；因 \(\Lambda(0)=\Lambda(1)=0\)，而 \(n\le\lfloor y\rfloor\) 时 \(y/n-1\ge0\)，两者对 \(x\ge1\) 相等 {{status:code-review}}。归档中还有第三份写法，见[[chebyshev-three-copies]]。
-- **以为正性来自系数.** 起作用的是实零点处留数的符号，不是 \(\Lambda(n)\ge0\)；判据对系数为负的例子同样成立。
+\(G\) 与它对特征的扭 \(G_\chi\) 的定义、Mellin 变换与增长估计在[平滑 Chebyshev 函数](#/book/s-chebyshev)一章，带窗口的判据及其完整证明在[带窗口的 Landau 判据](#/book/s-landau)一章。对一般的本原特征 \(\psi\)，上界要对正组合 \(G_{\mathrm{cyc}\,\psi}\) 证明（[[level]]），指数是 \(\tfrac12+9\varepsilon\)，这就是[[window-inequality]]，是这条路线要证明的不等式，后面各部讲路线怎样声称证明它；由它推出 (ZF) 的一步是 [[main-theorem-analytic]]。
 
 ## 出处
 
-- 公告（alpoge-remark）第 3–4 页，时间线第 5 条与脚注 3。
-- 归档：`src/Formalism/StatementOC.lean`（`Formalism.Sz`、`Formalism.Gz`）；`src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean`（`Deduction.ramp`、`Deduction.G`），本站读过。
-- 代码地图导读（paper-jaswal-zenodo）§7 Table 3 第 5 条；\(\zeta\) 情形导读（paper-rubinstein-zeta）§I.1（\(G\) 与它的 Mellin 变换）、§I.9。
-- 主线论文（paper-adriazola-route）§2.1（\(G\) 的定义与 Mellin 变换）、§2.6（数值图与常数 \(2+\gamma-\log4\pi\)）。
-- Davenport 2000：显式公式、\(\sum_\rho1/(\rho(1-\rho))\) 与 \(\zeta'(0)/\zeta(0)=\log2\pi\)。
-- 数值：本站用 mpmath 计算。
+- Landau 1905（非负系数的 Dirichlet 积分在收敛横坐标的实点处有奇点）；Montgomery–Vaughan 2007；Davenport 2000（显式公式与 \(\sum_\rho1/(\rho(1-\rho))\)）。
+- paper-adriazola-route §2.1（\(G\) 与它的 Mellin 变换）、§2.3 Theorem 2.4、§2.4 Corollary 2.5（窗口判据）、§2.6（数值）。
+- paper-rubinstein-zeta §I.1；§I.9 的对照表第 5 条。
+- alpoge-remark，时间线第 5 条（“改用 \(\Lambda\)”的公式）。
+- alpoge-lean-archive：`src/Formalism/StatementOC.lean`（`Formalism.Sz`、`Formalism.Gz`）；`src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean`（`Deduction.ramp`、`Deduction.G`）；`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean`（`landau_window`）。
+- 数值用 mpmath 计算。

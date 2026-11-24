@@ -29,7 +29,7 @@ As of 23 November nobody has carried the route over to Dedekind zeta functions, 
 ## Open questions
 
 - Whether each theta lift really brings the required divisibility. The main inequality ([[main-inequality-m-exposition]]) and load-bearing point (B) have no conventional proof yet.
-- Which accounting the “\(\tfrac23\)” refers to, and whether there is a simpler argument that reaches only \(\tfrac23\) ([[cost-of-lifts-idea]]).
+- Which accounting the “\(\tfrac23\)” refers to, and whether there is a simpler argument that reaches only \(\tfrac23\) ([[iterated-lifts-multiplicity-idea]]).
 - Whether a chain of theta lifts has a counterpart over function fields; nobody has found one so far ([[function-field-analogy]]).
 - Whether the sign statement of the finite-field toy can be proved without weights.
 - Whether the \(K\)-theoretic bound is proved in the development, and whether the development's Selmer groups are the classical ones.

@@ -26,7 +26,7 @@ The last four types are defined in `src/Statements.lean`, a file that imports on
 - *\((\mathrm{GRH}>) \Rightarrow\) (GRH), primitive characters.* If \(\chi\) is primitive, \(L(s,\chi)=0\) and \(0<\operatorname{Re}s<\tfrac12\), then the gamma factor is holomorphic on \(\operatorname{Re}s>0\), so the completed L-function vanishes at \(s\); the functional equation for \(\bar\chi\) (also primitive), together with the fact that \(\Gamma\) has no zeros, gives \(L(1-s,\bar\chi)=0\), while \(\operatorname{Re}(1-s)>\tfrac12\), contradicting (GRH>) for \(\bar\chi\).
 - *All characters.* By the Euler-factor relation in “Intuition” below, the zeros of an imprimitive character in the strip are those of the primitive character inducing it.
 
-We have certified this [[endgame-reduction|endgame]] with the comparator {{status:certified}}. So the whole content of the claimed theorem is (GRH>), the [[deep-statement-every-character|single deep statement]]; in the archive it is supplied by `UpperTheory.FinalTheorems.everyCharacter` {{status:code-review}}.
+We have certified this [[endgame-reduction|endgame]] with the comparator {{status:certified}}. So the whole content of the claimed theorem is (GRH>), the [[zf-statement|single deep statement]]; in the archive it is supplied by `UpperTheory.FinalTheorems.everyCharacter` {{status:code-review}}.
 
 **Three levels of status.** The sentence “this development proves RH and Dirichlet GRH” has to be read on three levels:
 

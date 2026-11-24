@@ -43,7 +43,7 @@ Adding gives \(W(g)\approx0.12711\). With wider support, prime powers enter the 
 
 ## Role in this problem
 
-The explicit formula turns a condition on all the zeros into positivity of a form given by prime powers and the gamma factor. The coefficient criterion in [Equivalent forms and consequences](#/book/p-equivalents) also requires a family of nonnegative quantities. Here one can translate the test functions, and boundedness under translation constrains the location of the zeros. [the proof route](#/book/part-statement) excludes zeros by the [[windowed-landau-criterion|window criterion]], where the relevant sign is that of the [[positive-residue-real-zeros|residue at a real zero]]. The next chapter starts with the width of the zero-free region that can be obtained unconditionally on the right.
+The explicit formula turns a condition on all the zeros into positivity of a form given by prime powers and the gamma factor. The coefficient criterion in [Equivalent forms and consequences](#/book/p-equivalents) also requires a family of nonnegative quantities. Here one can translate the test functions, and boundedness under translation constrains the location of the zeros. [the proof route](#/book/part-statement) excludes zeros by the [[windowed-landau-criterion|window criterion]], where the relevant sign is that of the [[windowed-landau-criterion|residue at a real zero]]. The next chapter starts with the width of the zero-free region that can be obtained unconditionally on the right.
 
 ## Common pitfalls
 

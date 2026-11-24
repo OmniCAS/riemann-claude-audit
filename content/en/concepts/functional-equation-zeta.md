@@ -69,7 +69,7 @@ The endgame of [the proof route](#/book/part-statement) uses the asymmetric form
 \[
 0=\zeta(s)=2(2\pi)^{-t}\,\Gamma(t)\cos\Bigl(\frac{\pi t}2\Bigr)\zeta(t),
 \]
-where \(\Gamma(t)\neq0\) and \(\zeta(t)\neq0\). So \(\cos(\pi t/2)=0\), \(t=2k+1\) and \(s=-2k\): \(k<0\) contradicts \(\operatorname{Re}s<\tfrac12\), \(k=0\) contradicts \(s\neq0\), and \(k>0\) gives a trivial zero, again a contradiction. The [[functional-equation-dirichlet]] of a primitive Dirichlet character is used in the same way, except that \(s\mapsto1-s\) exchanges \(\chi\) and \(\bar\chi\) ([[critical-line-primitive]]).
+where \(\Gamma(t)\neq0\) and \(\zeta(t)\neq0\). So \(\cos(\pi t/2)=0\), \(t=2k+1\) and \(s=-2k\): \(k<0\) contradicts \(\operatorname{Re}s<\tfrac12\), \(k=0\) contradicts \(s\neq0\), and \(k>0\) gives a trivial zero, again a contradiction. The [[functional-equation-dirichlet]] of a primitive Dirichlet character is used in the same way, except that \(s\mapsto1-s\) exchanges \(\chi\) and \(\bar\chi\) ([[critical-line-all]]).
 
 ## Sources
 

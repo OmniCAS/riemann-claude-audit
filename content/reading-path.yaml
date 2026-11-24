@@ -79,7 +79,7 @@ steps:
   why:
     zh: 只在稀疏窗口上成立的单侧界已足以排除零点。
     en: A one-sided bound on sparse windows already excludes zeros.
-- id: weighted-g-lambda
+- id: level
   why:
     zh: 对一般的本原 \(\psi\)，要估计的是正组合 \(G_{\Lambda}\)。
     en: For a general primitive \(\psi\), the quantity to bound is the positive combination \(G_{\Lambda}\).

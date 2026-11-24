@@ -25,7 +25,7 @@
 | 11 | an Iwasawa tower by analogy with a pigeonhole on \(\mathbb F_{q^n}/\mathbb F_q\) | yes | [[host]] |
 | 12 | seesaw: the period of the iterated lift is a Bessel period | in part | [[seesaw-bessel-idea]] |
 | 13 | Bost's slope inequality | yes | [[bost-slope-idea]] |
-| 14 | the “cost” of each lift; stopping at \(\tfrac23\) a priori | by role | [[cost-of-lifts-idea]] |
+| 14 | the “cost” of each lift; stopping at \(\tfrac23\) a priori | by role | [[iterated-lifts-multiplicity-idea]] |
 | 15 | gluing an integral structure across Hecke characters | yes | [[integral-structure-gluing-idea]] |
 | 16 | relative trace formula and projected Poincaré series | in part | [[relative-trace-formula-idea]] |
 | 17 | cohomology classes not killed by twisting; a weakening of Vandiver | yes | [[vandiver-weakening-idea]] |

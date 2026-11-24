@@ -54,6 +54,11 @@ scripts/comparator/run.sh comparator/endgame.json   # or scripts/comparator/run-
 lake env lean scripts/PrintAxioms.lean              # expected output: comparator/endgame-axioms.txt
 ```
 
+`lake build Checks` also builds `Checks/EndgameCoversFinal.lean`, which shows that the four
+certified theorems, with the archive's deep statement `DirichletLNonvanishingRightOfHalf` (copied
+verbatim in `Challenge/Final.lean`) as hypothesis, give exactly the archive's five final statements;
+the fifth is the hypothesis itself.
+
 Success is exit status 0 and the final line `Your solution is okay!`. Without `landrun` (macOS),
 `run.sh` uses `scripts/comparator/landrun-passthrough`, which does **no** sandboxing; that is
 acceptable here only because the Solution is this repository's own code.

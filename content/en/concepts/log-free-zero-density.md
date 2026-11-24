@@ -28,7 +28,7 @@ Set \(Q^2T=e^{100}\) and \(\sigma=0.99\). Then \(1-\sigma=1/100\), so the right 
 
 ## Role in this problem
 
-This estimate controls the aggregate contribution from rightmost zeros in explicit formulas involving many characters. Any real zero in the region is included in the count. [the proof route](#/book/part-statement) combines characters in a smoothed prime sum and uses the [[windowed-landau-criterion|window criterion]] to handle poles of its transform. There the [[positive-residue-real-zeros|residue sign]] handles real zeros.
+This estimate controls the aggregate contribution from rightmost zeros in explicit formulas involving many characters. Any real zero in the region is included in the count. [the proof route](#/book/part-statement) combines characters in a smoothed prime sum and uses the [[windowed-landau-criterion|window criterion]] to handle poles of its transform. There the [[windowed-landau-criterion|residue sign]] handles real zeros.
 
 ## Sources
 

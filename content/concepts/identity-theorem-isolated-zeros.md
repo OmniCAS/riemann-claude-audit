@@ -32,9 +32,9 @@ f(s)=(s-\rho)^m h(s),\qquad h(\rho)\ne0,
 
 ## 在本问题中的作用
 
-[[explicit-formula|显式公式]]的零点项按重数计入，因为移线时遇到的是对数导数的极点。在[证明路线](#/book/part-statement)的[[mellin-transform-chebyshev|平滑和变换]]中，零点 \(\rho\) 的重数 \(m\) 变成留数 \(-m/[\rho(\rho-1)]\)。当 \(0<\rho<1\) 为实数时，这个值为正。对各变换取正权组合，共有零点的留数也按同号相加，见[[positive-residue-real-zeros]]。
+[[explicit-formula|显式公式]]的零点项按重数计入，因为移线时遇到的是对数导数的极点。在[证明路线](#/book/part-statement)的[[mellin-transform-chebyshev|平滑和变换]]中，零点 \(\rho\) 的重数 \(m\) 变成留数 \(-m/[\rho(\rho-1)]\)。当 \(0<\rho<1\) 为实数时，这个值为正。对各变换取正权组合，共有零点的留数也按同号相加，见[[windowed-landau-criterion]]。
 
-极点的孤立性还用于[[pole-location-lemmas|选择最近的极点]]。在解析域内部，只要找到一个含有极点的闭圆盘，其中距离圆心最近的极点就可从有限集合中选出。这给下一节估计去掉主部后的 Taylor 系数留出了增大圆盘的余地。
+极点的孤立性还用于[[windowed-landau-pole-data|选择最近的极点]]。在解析域内部，只要找到一个含有极点的闭圆盘，其中距离圆心最近的极点就可从有限集合中选出。这给下一节估计去掉主部后的 Taylor 系数留出了增大圆盘的余地。
 
 ## 出处
 

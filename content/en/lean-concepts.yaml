@@ -418,7 +418,7 @@ concepts:
     note: |-
       This site's pinned Mathlib version has no separate Laplace transform. `mellin_eq_fourier` writes the Mellin transform at \(s=\sigma+it\) as the Fourier transform of \(u\mapsto e^{-\sigma u}f(e^{-u})\) (at the frequency \(t/2\pi\)), which is the value of a two-sided Laplace transform on a vertical line; Mathlib uses it to reduce Mellin inversion to Fourier inversion.
 
-      The archive states the windowed criterion in the logarithmic variable, and the Laplace transform is written directly into the definition of a pole datum (`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean`, read by us, not run, [[pole-datum]]):
+      The archive states the windowed criterion in the logarithmic variable, and the Laplace transform is written directly into the definition of a pole datum (`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean`, read by us, not run, [[windowed-landau-pole-data]]):
 
       ```lean
       structure PoleData (g : ℝ → ℝ) (Φ : ℂ → ℂ) (Z : Set ℂ) : Prop where

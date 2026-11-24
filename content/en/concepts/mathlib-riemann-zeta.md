@@ -46,7 +46,7 @@ which is Mathlib's \(\zeta(1)\). It differs from the Laurent constant \(\gamma\a
 ## Role in this problem
 
 - **The \(\zeta\) of (S1).** Mathlib's `RiemannHypothesis` uses exactly `riemannZeta` ([[mathlib-riemann-hypothesis]]); the type of the development's (S1) is this constant, and the name is not shadowed ([[final-statement-rh]], [[statement-resolution-check]]) {{status:code-review}}. Since \(\zeta(1)\neq0\), the condition \(s\neq1\) in (S1) excludes no zero ([[statement-conventions]]) {{status:code-review}}.
-- **The endgame.** This site's `endgame_riemannHypothesis` specialises the half-plane hypothesis to \(\zeta\) with `LFunction_modOne_eq` (the \(L\)-function modulo 1 is `riemannZeta`), and `rh_of_right` reflects to the left half-plane with `riemannZeta_one_sub` and `riemannZeta_zero`; comparator accepted this deduction ([[our-comparator-endgame]]) {{status:certified}}.
+- **The endgame.** This site's `endgame_riemannHypothesis` specialises the half-plane hypothesis to \(\zeta\) with `LFunction_modOne_eq` (the \(L\)-function modulo 1 is `riemannZeta`), and `rh_of_right` reflects to the left half-plane with `riemannZeta_one_sub` and `riemannZeta_zero`; comparator accepted this deduction ([[endgame-reduction]]) {{status:certified}}.
 - **The analytic framework.** Part I's \(G\) is written in the archive directly with Mathlib's von Mangoldt function and Euler's constant (`Formalism.Gz`), and \(\zeta\) itself enters the character families as the `DirichletCharacter.LFunction` modulo 1 {{status:code-review}}.
 
 ## Common pitfalls

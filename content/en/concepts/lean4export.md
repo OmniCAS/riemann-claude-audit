@@ -44,7 +44,7 @@ Read line by line: name 1 is `Nat` (prefix 0 is the empty name); level 1 is the 
 
 ## Role in this problem
 
-- **This site's check.** Our comparator run uses lean4export tag v4.33.0 (built with Lean v4.33.1) to export the four endgame theorems of `Challenge.Endgame` and `Solution.Endgame` with their dependencies, then compares and replays; the result is acceptance {{status:certified}} ([[our-comparator-endgame]]).
+- **This site's check.** Our comparator run uses lean4export tag v4.33.0 (built with Lean v4.33.1) to export the four endgame theorems of `Challenge.Endgame` and `Solution.Endgame` with their dependencies, then compares and replays; the result is acceptance {{status:certified}} ([[endgame-reduction]]).
 - **Third-party checks.** Among the independent checkers' results on the whole development ([[independent-checker-results]]), those that use the full export check that export; the agreement of the exports shows that these checkers checked the same object {{status:third-party}}. The check that reads the `.olean` files directly does not go through lean4export, so this does not apply to it.
 - **What it does not check.** Byte-identical exports show that the build is reproducible, not that the proof is correct; correctness comes from the checkers that read the export, and the faithfulness of the statements from a human reading ([[statement-faithfulness]]).
 

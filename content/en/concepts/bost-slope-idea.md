@@ -1,55 +1,50 @@
 ## Content
 
-**Step 13 of the announcement (10-06).** The step consists only of the words “Bost slope inequality” {{status:unverified}}. It is one of the few steps of the timeline with a clear counterpart in the code.
+The integers \(A_n\) of the previous section have two more defects. The first is rounding: an error of \(1\) in the exponent at each prime costs \(\sum_{p\le n}\log p\approx n\) in the divisibility inequality, again as large as the linear term. The second is size: \(\log|A_n|\) is about \(n\log n\), while the inert primes contribute only about \(\tfrac12n\log n\); the inequality is true but useless, wrong by a factor of two in its main term.
 
-**The classical inequality.** A Euclidean lattice \(\bar E=(E,\|\cdot\|)\) is a free \(\mathbb Z\)-module of rank \(n\ge1\) with a Euclidean norm on \(E\otimes\mathbb R\). Put
+The cure is to replace a number by a map between lattices. Let \(T\colon L\to M\) be an injective map between Euclidean lattices of the same rank \(r\), with slope \(\mu=\widehat\deg/r\), \(\widehat\deg=-\log(\text{covolume})\), and let \(\mu_{\max}(M)\) be the largest slope of a sublattice of \(M\) ([[normalised-slopes]]). If \(T(L)\subset p^eM\), then \(T=p^eT'\) with \(T'\) still injective and \(\|T'\|=p^{-e}\|T\|\). The slope inequality \(\widehat\deg L\le r\bigl(\mu_{\max}(M)+\log\|T'\|\bigr)\) then gives
 \[
-\widehat{\deg}\,\bar E=-\log\operatorname{covol}(\bar E),\qquad\hat\mu(\bar E)=\frac{\widehat{\deg}\,\bar E}{n},\qquad\hat\mu_{\max}(\bar E)=\sup_{0\neq E'\subset E}\hat\mu(\bar E'),
+e\log p\le\log\|T\|+\mu_{\max}(M)-\mu(L) .
 \]
-and define \(\hat\mu_{\min}\) similarly as an infimum over quotient lattices ([[arakelov-slope]]). [[bost-slope-inequality|Bost's slope inequality]] says: if \(\varphi\colon E\to F\) is injective, then
+In rank \(1\) this says that a non-zero integer divisible by \(p^e\) is at least \(p^e\). Over a number field the divisibility at the finite places enters the height of the map; this is [[bost-slope-inequality]], known in transcendence theory as the slope method {{status:classical}}.
+
+Which lattices? The objects of the route are lifts between totally definite unitary groups. For these groups an automorphic form is a function on finitely many lattice classes, a lift is a matrix, and its entries are derivatives at the origin of the theta functions of pairs of lattices. A theta series is a sum over a lattice, so its coefficients are integers with arithmetic meaning; it is also Gaussian, so its size is computed by Gaussian integrals: for the weight \(\pi^{-1}e^{-|z|^2}\) the monomials are orthogonal and
 \[
-\hat\mu_{\max}(\bar E)\le\hat\mu_{\max}(\bar F)+\log\|\varphi\| .
+\|z^a\|^2=\int_{\mathbb C}|z|^{2a}\,\pi^{-1}e^{-|z|^2}\,dz=\int_0^\infty t^ae^{-t}\,dt=a! .
 \]
-For hermitian lattices over the ring of integers of a number field \(K\) it has the same form, with \(\log\|\varphi\|\) replaced by the height of the map, \(h(\varphi)=\frac1{[K:\mathbb Q]}\sum_v\log\|\varphi\|_v\), summed over all places; at a finite place \(v\), \(\log\|\varphi\|_v\) is divisibility (if \(\varphi\) is divisible by \(p^e\) it is at most \(-e\log p\)). The filtered form stratifies \(E\) by the “order of vanishing” of \(\varphi\) and applies the inequality layer by layer; this is the form of “zeros at most poles” in transcendence arguments. §3.2 of the main-line paper proves, for lattices over \(\mathbb Z\), \(\widehat{\deg}\,\bar E\le n\,\hat\mu_{\max}(\bar F)+\log\|\Lambda^n\varphi\|\le n\bigl(\hat\mu_{\max}(\bar F)+\log\|\varphi\|\bigr)\) and the filtered form completely; it does not write out the proof over number fields {{status:paper}}.
+By the Cauchy–Schwarz inequality (see the examples below), the logarithm of the size of an \(a\)-th derivative is at most \(\tfrac12\log a!\) plus the logarithm of a Gaussian norm of a theta function. Its main term \(\tfrac12a\log a\) agrees with the divisibility at inert primes, \(\sum_{p\le a\ \text{inert}}\frac ap\log p\), which by Mertens' theorem in arithmetic progressions is \(\tfrac12a\log a+O(a)\); the factor of two from the previous paragraph disappears, and the comparison moves to the linear term. The constant in the linear term is the class mean of the periods of the CM curve. Let \(h\) be the class number of \(\mathbb Q(\sqrt{-d})\), \(\tau_{\mathfrak a}\) the reduced CM point of the ideal class \([\mathfrak a]\), and \(\eta\) Dedekind's eta function, and put \(\log\Omega=\frac1h\sum_{[\mathfrak a]}\log\bigl(4\pi\operatorname{Im}\tau_{\mathfrak a}\,|\eta(\tau_{\mathfrak a})|^4\bigr)\). By Kronecker's limit formula, the formula of Chowla and Selberg in Kronecker's form ([[chowla-selberg-formula]]),
+\[
+\log\Omega=\gamma+\log\frac{2\pi}{\sqrt d}-\frac{L'}{L}(1,\chi) .
+\]
+The identity for the inert primes contains the same \(\frac{L'}{L}(1,\chi)\), and the two cancel in the comparison. That the divisibility side and the size side produce the same linear term is the reason the method can work at all. The actual accounting uses a version normalised by the host field, in which \(\sqrt d\) is replaced by the root discriminant of the host field; the difference is the contribution of a relative different, and it cancels in the conclusion of the accounting.
 
-**In the development.** We have read three statements in the archive's `src/Formalism/HarderNarasimhan/` {{status:code-review}}:
-
-- `SlopeIneq`: for a map \(\varphi\neq0\) between Euclidean lattices with operator norm at most \(C\), \(\mu_{\min}(L)-\log C\le\mu_{\min}(\varphi(L))\) and \(\mu_{\min}(L)\le\mu_{\max}(M)+\log C\); if \(\varphi\) is injective, also \(\mu_{\max}(L)\le\mu_{\max}(M)+\log C\). Proved as `slope_inequality_general`.
-- `SlopeIneqMean`: over a totally complex number field \(K\), with lattices carrying invertible “frame” matrices at each infinite place, the height of a map averaged over the infinite places, \(h(\varphi)=\frac1{n_{\mathrm{Pl}}}\sum_v\log\|\varphi\|_v^2\), and the normalised slope \(2\mu-\log2+\log|d_K|/[K:\mathbb Q]\); the conclusion is the place-averaged form of the same three inequalities. Proved as `slope_inequality_mean`.
-- `HtImage` (the [[image-height|image height inequality]]): \(A\cap\ker\varphi\) is saturated in \(A\), and the height of the image is at most \(\prod_v\|\varphi\|_v^{2\operatorname{rk}\varphi(A)}\) times the quotient height of \(A\) by \(A\cap\ker\varphi\). Proved as `height_image_formula`.
-
-These Lean proofs are covered by the third-party check of the whole {{status:third-party}}. The code-map guide says that step 13 corresponds exactly to `slope_inequality_general`, Bost's classical inequality, and that the covolume bound uses a separate statement {{status:unverified}}. The main-line paper says that hypothesis (A3) of the chain is a “frame theorem” of slope theory ([[frame-theorem]]), whose external boundary is the Harder–Narasimhan filtration and Bost's slope inequality; a slope bound “of Bost's type” for Lie algebras is also used in the lower bound for heights, and has not yet been matched with a printed source {{status:unverified}}.
-
-## Intuition
-
-This is “zeros at most poles” for lattices: if a lattice with many short vectors (large degree) injects into a lattice with no short vectors, the norm of the map cannot be small; if the map is moreover highly divisible at some primes (small norm at finite places), its archimedean norm must be larger still. Behind it is the product formula: for a non-zero integer \(k\), \(\sum_v\log|k|_v=0\), i.e. \(\log|k|=\sum_pv_p(k)\log p\ge0\). The slope inequality extends this from one number to maps between lattices, so that “divisibility at most size” ([[divisibility-versus-size]]) can be used for a whole family of numbers at once, with errors averaged over the rank rather than rounded once per prime.
-
-**How it is used in transcendence.** Bost's slope method uses it like this: \(E\) is a lattice of auxiliary polynomials, whose degree is large by arithmetic Riemann–Roch (it has many elements of small norm); \(\varphi\) is evaluation at the points under study, split by the filtration by order of vanishing into Taylor coefficients \(\varphi_i\) of each order; a Schwarz lemma makes \(\|\varphi_i\|\) small for large \(i\). The filtered inequality is “zeros at most poles”, and the shrinking of \(\|\varphi_i\|\) with \(i\) is the form that “multiplicity” takes over a number field ([[bost-method-transcendence]]). §3.2 of the main-line paper matches this point by point with the five steps of Stepanov's proof: the lattice \(E\) corresponds to the auxiliary space, the evaluation map to the auxiliary function, the filtration to the order of vanishing, and the inequality to step 4 {{status:paper}}. The difficulty for the route is that a sum over the primes needs such a “multiplicity” at every prime, while the Schwarz lemma of transcendence theory acts only at the archimedean places; in the route's design, the chain of lifts is meant to supply this “multiplicity” at the finite places ([[iterated-lifts-multiplicity-idea]]).
+Then there is the rank. A single map controls only the largest slope of its target, which may be far above the average slope. The route uses one map \(B_u\colon N_u\to R^\vee\) for each word \(u\) of a large set, shows through a Hilbert–Schmidt bound on their Gram operators that the images are spread evenly through the target, and controls the mean slope by an averaged slope inequality, the frame theorem ([[frame-theorem]], [[hilbert-schmidt-frames]]) {{status:unverified}}.
 
 ## Examples
 
-**Rank 1.** Take \(E=\mathbb Z\) with \(\|1\|=r\), so \(\widehat{\deg}\,\bar E=-\log r\); take \(F=\mathbb Z\) with the standard norm, \(\hat\mu_{\max}(\bar F)=0\); let \(\varphi(1)=k\neq0\), so \(\|\varphi\|=|k|/r\). The inequality reads
-\[
--\log r\le0+\log\frac{|k|}r\iff|k|\ge1 ,
-\]
-which is exactly “a non-zero integer has absolute value at least 1”. If in addition \(p^e\mid k\), the contribution \(-e\log p\) of the finite place enters the height, and we get \(e\log p\le\log|k|\): divisibility at most size.
+The two defects of the lemniscate numbers can be computed directly. For \(n=101\), \(401\), \(1001\):
 
-**The Hilbert matrix, \(n=2\).** Let \(E\) be the integer polynomials of degree less than 2 with the norm of \(L^2(0,1)\). The Gram matrix is \(H_2=\begin{pmatrix}1&1/2\\1/2&1/3\end{pmatrix}\), \(\det H_2=\tfrac1{12}\), so \(\widehat{\deg}\,\bar E=\tfrac12\log12\approx1.2425\). Let \(\varphi(P)=\bigl(6\int_0^1P,\ 6\int_0^1xP\bigr)\in\mathbb Z^2\); its matrix is \(6H_2\) and \(\operatorname{covol}\varphi(E)=36/12=3\), so \(\log\|\Lambda^2\varphi\|=\log3+\tfrac12\log12\approx2.3411\). The inequality \(1.2425\le2\cdot0+2.3411\) holds; it is equivalent to the integer \(6^2\det H_2=3\) being at least 1, that is, to \(2\psi(3)=2\log6\ge\log12\). For general \(n\) the same argument gives Chebyshev's lower bound \(\psi(N)\ge(\log2)N-O(1)\) (main-line paper, Proposition 3.4).
+| \(n\) | \(\log\lvert A_n\rvert\) | inert primes \(p\le n\) | without floors (\(\sum np\log p/(p^2-1)\)) | \(p=2\) |
+|---|---|---|---|---|
+| \(101\) | \(306.8\) | \(167.7\) | \(180.6\) | \(34.7\) |
+| \(401\) | \(1759.7\) | \(920.0\) | \(995.1\) | \(138.6\) |
+| \(1001\) | \(5301.8\) | \(2753.8\) | \(2952.3\) | \(346.6\) |
+
+The inert primes explain only about half of the size; the split primes up to \(n\) have exponent \(0\) in all three \(A_n\), and the rest comes from primes larger than \(n\). The difference between the third and the fourth column is the cost of rounding, of the order of \(n\).
+
+Gaussian norms: \(\|z^3\|^2=\int_0^\infty t^3e^{-t}dt=6=3!\). For polynomials \(P=\sum_aP_az^a\) and \(\Theta=\sum_ac_az^a\) one has \(P(\partial)\Theta(0)=\sum_aa!\,P_ac_a\), and the Cauchy–Schwarz inequality gives \(|P(\partial)\Theta(0)|^2\le\|P\|^2\sum_aa!\,|c_a|^2\): the squared size of an entry is at most \(a!\) times a Gaussian norm.
+
+The formula for the CM period can be checked at \(d=7\). Here \(h=1\) and \(\tau=(1+\sqrt{-7})/2\); the left side is \(\log\bigl(4\pi\operatorname{Im}\tau\,|\eta(\tau)|^4\bigr)=1.426502\), and the right side is \(\gamma+\log(2\pi/\sqrt7)-\frac{L'}{L}(1,\chi)=0.577216+0.864922-0.015636=1.426502\), and the two sides agree. For \(d=11,19,43\), all of class number \(1\), the two sides agree to \(10^{-11}\) as well.
 
 ## Role in this problem
 
-The chapter [Slopes of lattices and Bost's slope inequality](#/book/o-slopes) of Part II treats the classical inequality and its use in transcendence ([[bost-method-transcendence]]). In the accounting of the chain, the slope inequality is the tool that puts “divisibility” and “size” into one inequality: the integrality and height bound of the period pairing \(B_u\colon N_u\to R^\vee\) give (A3) and (A4), and the product formula forces the gain at the finite places — that is, the sum over primes — below the archimedean size ([[seven-inequalities]]). One map controls only the largest slope of its target, while what is needed is the mean slope; the development therefore uses many maps and near-orthogonality, and controls the mean slope through the frame theorem (Part V). The effect of modifying lattices at finite places is in [[slope-modification-finite-places]], and the development's form with frames in [[bost-type-slope-inequality]].
-
-## Common pitfalls
-
-- **Thinking the slope inequality by itself gives multiplicity.** Used once it is a “multiplicity one” argument and gives only Chebyshev-type bounds; multiplicity comes from the high-order Taylor coefficients of the filtered form, or on this route from the chain of lifts.
-- **Ignoring normalisations.** The archive computes slopes with squared norms, and its normalised slope is \(2\mu-\log2+\log|d_K|/[K:\mathbb Q]\), differing from Bost's \(\hat\mu\) by a factor 2 and a constant.
-- **Thinking the development proves Bost's inequality over number fields in full generality.** What the development proves is the place-averaged form with frames at the infinite places and the form for Euclidean lattices; the main-line paper does not write out the proof over number fields either.
+Slopes and the complete proof of the slope inequality are in the chapter [slopes of lattices and Bost's slope inequality](#/book/o-slopes), and the background on lattices in [lattices, Hermitian bundles and the Arakelov degree](#/book/o-bg-lattices). The seven inequalities (A1)–(A7) of the accounting are this comparison for a family of lattices ([[seven-inequalities]]): (A3) is the frame theorem and (A4) is the archimedean size of the lifts. The precise estimates for the size and the CM period are in [the archimedean side](#/book/part-archimedean).
 
 ## Sources
 
-- Announcement (alpoge-remark), p. 4, timeline step 13.
-- Main-line paper (paper-adriazola-route) §3.2 (Lemma 3.2, Theorem 3.3: the slope inequality over \(\mathbb Z\) and its correspondence with step 4 of Stepanov's proof), §3.3 Proposition 3.4, §4.6 (the slope bound of Bost's type in the covolume bound), §10 (the form of the frame theorem `FrameF`), §11 (external boundary).
-- Code-map guide (paper-jaswal-zenodo) §4.1 (\(\mu=2\hat\mu\); `slope_inequality_general` as Bost's Prop. 4.3(1)), §7 Table 3, step 13.
-- Archive: `src/Formalism/HarderNarasimhan/Statement.lean` (`SlopeIneq`), `src/Formalism/HarderNarasimhan/StatementPl.lean` (`SlopeIneqMean`, `HtImage`, `htMap`, `muDef`), `src/Formalism/HarderNarasimhan/HarderNarasimhanProofs/SlopeIneq.lean` (`slope_inequality_general`), `src/Formalism/HarderNarasimhan/HarderNarasimhanProofs/SlopeIneqMean.lean` (`slope_inequality_mean`), `src/Formalism/HarderNarasimhan/HarderNarasimhanProofs/HtImage.lean` (`height_image_formula`), read by us.
-- Bost 1996 (the slope inequality and the slope method).
+- Bost 1996 (the slope inequality); Stuhler 1976, Grayson 1984 (slopes of lattices and the Harder–Narasimhan filtration); Chowla–Selberg 1967; Kronecker's limit formula as in Siegel 1961.
+- paper-adriazola-route §3.2 (the slope inequality over the integers), §4.3, §4.6 (the archimedean side).
+- paper-rubinstein-zeta §I.3 (the defects (D1)–(D3), the numbers at \(n=101\)), §I.4, §I.7 (the cancellation of the CM period).
+- alpoge-remark, item 13 of the timeline (Bost's slope inequality).
+- alpoge-lean-archive: `src/Formalism/HarderNarasimhan/Statement.lean`, `src/Formalism/HarderNarasimhan/StatementPl.lean` (the Bost-type slope inequality).
+- Numerics: \(A_n\) computed exactly in rationals in Python; the CM periods and \(\frac{L'}{L}(1,\chi)\) with mpmath, the latter through Hurwitz zeta values.

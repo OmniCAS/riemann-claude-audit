@@ -35,7 +35,7 @@
 ## 在本问题中的作用
 
 - **为什么“在导入图里”说明不了什么。** 导入闭包包含一切，所以网站的代码图中“主链”标记只说明子树里有主链上的文件（[代码图](#/code-graph)）；判断死代码要用依赖锥（[[dependency-cone]]、[[dead-code]]）。
-- **为什么检查要重放或导出。** 只加载 `.olean` 不重新检查，所以第三方的核验分为逐模块重放（`leanchecker`，175,187 个模块全部通过）与完整导出的独立检查（[[third-party-build]]、[[independent-checker-results]]）{{status:third-party}}。本站的 comparator 运行把挑战与解答各自导出，再交给内核检查（[[our-comparator-endgame]]）{{status:certified}}。
+- **为什么检查要重放或导出。** 只加载 `.olean` 不重新检查，所以第三方的核验分为逐模块重放（`leanchecker`，175,187 个模块全部通过）与完整导出的独立检查（[[third-party-build]]、[[independent-checker-results]]）{{status:third-party}}。本站的 comparator 运行把挑战与解答各自导出，再交给内核检查（[[endgame-reduction]]）{{status:certified}}。
 - **`.olean` 的可复现性。** `.olean` 中存有构建目录的绝对路径，所以清单的哈希只能在相同目录复现；沙箱重建中 175,186 个与清单一致，唯一不一致的 `LocModel.olean` 差 38 字节的约束变量名，导出不受影响（[[nondeterministic-olean]]）{{status:third-party}}。Mathlib 的 `.olean` 与官方缓存逐字节一致 {{status:third-party}}。
 
 ## 常见误区

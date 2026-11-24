@@ -69,7 +69,7 @@
 \[
 0=\zeta(s)=2(2\pi)^{-t}\,\Gamma(t)\cos\Bigl(\frac{\pi t}2\Bigr)\zeta(t),
 \]
-其中 \(\Gamma(t)\neq0\)，\(\zeta(t)\neq0\)。所以 \(\cos(\pi t/2)=0\)，\(t=2k+1\)，\(s=-2k\)：\(k<0\) 与 \(\operatorname{Re}s<\tfrac12\) 矛盾，\(k=0\) 与 \(s\neq0\) 矛盾，\(k>0\) 是平凡零点，也与假设矛盾。本原 Dirichlet 特征的 [[functional-equation-dirichlet]] 以同样的方式使用，只是 \(s\mapsto1-s\) 把 \(\chi\) 换成 \(\bar\chi\)（[[critical-line-primitive]]）。
+其中 \(\Gamma(t)\neq0\)，\(\zeta(t)\neq0\)。所以 \(\cos(\pi t/2)=0\)，\(t=2k+1\)，\(s=-2k\)：\(k<0\) 与 \(\operatorname{Re}s<\tfrac12\) 矛盾，\(k=0\) 与 \(s\neq0\) 矛盾，\(k>0\) 是平凡零点，也与假设矛盾。本原 Dirichlet 特征的 [[functional-equation-dirichlet]] 以同样的方式使用，只是 \(s\mapsto1-s\) 把 \(\chi\) 换成 \(\bar\chi\)（[[critical-line-all]]）。
 
 ## 出处
 

@@ -37,7 +37,7 @@ In total \(4+1+1+2+2+1+8+1=20\). The first and last entries are 41 days apart; b
 
 The table sorted by date also suggests an order of reading: the October entries mostly correspond to Parts I and II of this book (the criterion, the smoothed sum, the classical models of Stepanov and Bost, divisibility on a CM curve), the group of 11-15 to Parts III to VII (the chain of lifts, the gain, the archimedean side, the \(\text{Ш}\) window bound, seesaw and integral structures), and entries 11 and 19 to the host fields of Part VIII. On a first reading one can follow this order from the classical models to the new mechanisms.
 
-This page gives the timeline a definite end point and scope: “obtaining GRH” means in the development the deep statement \((\mathrm{ZF}\ast)\) and its consequences, which Part I treats in the [[deep-statement-every-character|deep statement]] and [the endgame](#/book/s-endgame). Where each entry of the timeline sits in this book is in [[announcement-claim]]; the timeline of checks after the release belongs to the appendices.
+This page gives the timeline a definite end point and scope: “obtaining GRH” means in the development the deep statement \((\mathrm{ZF}\ast)\) and its consequences, which Part I treats in the [[zf-statement|deep statement]] and [the endgame](#/book/s-endgame). Where each entry of the timeline sits in this book is in [[announcement-claim]]; the timeline of checks after the release belongs to the appendices.
 
 ## Common pitfalls
 

@@ -68,7 +68,7 @@
 
 在黎曼猜想的理论里，\(\psi(x,\chi)\) 是广义黎曼猜想的算术形式：把模 \(N\) 的全部特征合起来，广义黎曼猜想给出 \(\psi(x;N,a)=x/\varphi(N)+O\bigl(\sqrt x\log^2(Nx)\bigr)\)，对 \(N\le x\) 一致成立。没有它时，能对模数一致的只有 \(N\) 不超过 \(\log x\) 的某个幂的范围（[[siegel-walfisz]]），瓶颈是实特征可能的实零点（[[exceptional-zero-landau-page]]）。
 
-[证明路线](#/book/part-statement)通过上面的积分公式使用它。\(G_\chi\) 进入层级函数 \(G_\Lambda=G+\sum_{\xi\neq1}w(\xi)G_\xi\)（[[weighted-g-lambda]]），再进入[[windowed-landau-criterion|带窗口的 Landau 判据]]。在相邻整数之间，\(G_\chi\) 的导数是 \(\operatorname{Re}\sum_{n\le x}\Lambda(n)\chi(n)/n+\operatorname{Re}\tfrac{L'}{L}(1,\chi)\)，对非主特征有界（[[mertens-estimates]]），这给出判据要求的 \(|G_\chi(x)|\le Bx\)。选取辅助素数时（[宿主域与辅助素数](#/book/part-host)），论证直接估计 \(\psi(u,\chi)\)：经典输入是带可能的例外零点的特征的素数定理与截断的显式公式，在一个没有零点的方盒下界定 \(\psi(u,\chi)\)，再用上面的积分公式控制 \(\widehat G_\chi\) 的尾项（[[tail-and-log-derivative]]）。
+[证明路线](#/book/part-statement)通过上面的积分公式使用它。\(G_\chi\) 进入层级函数 \(G_\Lambda=G+\sum_{\xi\neq1}w(\xi)G_\xi\)（[[level]]），再进入[[windowed-landau-criterion|带窗口的 Landau 判据]]。在相邻整数之间，\(G_\chi\) 的导数是 \(\operatorname{Re}\sum_{n\le x}\Lambda(n)\chi(n)/n+\operatorname{Re}\tfrac{L'}{L}(1,\chi)\)，对非主特征有界（[[mertens-estimates]]），这给出判据要求的 \(|G_\chi(x)|\le Bx\)。选取辅助素数时（[宿主域与辅助素数](#/book/part-host)），论证直接估计 \(\psi(u,\chi)\)：经典输入是带可能的例外零点的特征的素数定理与截断的显式公式，在一个没有零点的方盒下界定 \(\psi(u,\chi)\)，再用上面的积分公式控制 \(\widehat G_\chi\) 的尾项（[[tail-and-log-derivative]]）。
 
 ## 常见误区
 
@@ -76,7 +76,7 @@
 
 取实部是为了能谈上界。复特征的 \(\widehat G_\chi\) 是复值函数，“\(\le Cx^\theta\)”对它没有意义；实部 \(G_\chi=\tfrac12(\widehat G_\chi+\widehat G_{\bar\chi})\) 同时看见 \(L(s,\chi)\) 与 \(L(s,\bar\chi)\) 的零点；相应地，证明路线中层级的特征集取成在 \(\xi\mapsto\bar\xi\) 下封闭的（[[level]]）。
 
-单侧界的方向要看清。与广义黎曼猜想等价的是双侧界 \(|\psi(x,\chi)|\ll x^{1/2+\varepsilon}\)。单侧的上界 \(\psi(x,\chi)\le Cx^\theta\) 排除不了实零点 \(\beta>\theta\)：它的贡献 \(-x^\beta/\beta\) 是负的。平滑成 \(\widehat G_\chi\) 后，零点 \(\rho\) 的贡献是 \(x^\rho/\bigl(\rho(1-\rho)\bigr)\)，实零点的贡献 \(x^\beta/\bigl(\beta(1-\beta)\bigr)\) 是正的，上界才能排除它（[[positive-residue-real-zeros]]）。
+单侧界的方向要看清。与广义黎曼猜想等价的是双侧界 \(|\psi(x,\chi)|\ll x^{1/2+\varepsilon}\)。单侧的上界 \(\psi(x,\chi)\le Cx^\theta\) 排除不了实零点 \(\beta>\theta\)：它的贡献 \(-x^\beta/\beta\) 是负的。平滑成 \(\widehat G_\chi\) 后，零点 \(\rho\) 的贡献是 \(x^\rho/\bigl(\rho(1-\rho)\bigr)\)，实零点的贡献 \(x^\beta/\bigl(\beta(1-\beta)\bigr)\) 是正的，上界才能排除它（[[windowed-landau-criterion]]）。
 
 ## 出处
 

@@ -24,31 +24,31 @@ layers:
     title: The analytic frame
     summary: The statements of RH and GRH, the endgame, the smoothed Chebyshev functions and the windowed Landau criterion.
   part-origins:
-    title: Where the idea comes from
+    title: Origins of the idea
     summary: The Stepanov–Bombieri method for curves over finite fields, Chebyshev's divisibility argument, slopes of lattices and Bost's slope inequality.
   part-chain:
     title: The accounting of the chain
     summary: The lattices given by a chain of theta lifts, the inert-prime identity, the seven inequalities and the balance \(m \approx \sqrt{x}\).
   part-inert:
-    title: 'IV Finite places: the gain at inert primes'
+    title: Divisibility at the finite places
     summary: Elliptic curves with complex multiplication and formal groups of height two, integrality of the theta kernels, the valuation estimate and the credit, non-degeneracy of Hecke operators.
   part-archimedean:
     title: The archimedean side
     summary: Heights of the period maps and the CM period, covolumes of lattices of cusp forms on unitary Shimura varieties, the frame theorem and the near-orthogonality of Poincaré series.
   part-galois:
-    title: Galois cohomology and p-adic Hodge theory
+    title: Tate–Shafarevich groups and Galois representations
     summary: The window bound for Tate–Shafarevich groups (a weak Vandiver), the plus parts and automorphic congruences, the loss at the twisted places and Wach modules, Galois representations and local Langlands in the development.
   part-seesaw:
-    title: Records and seesaw identities
+    title: Seesaw identities and integral structures
     summary: Seesaw identities for theta integrals on definite unitary groups, theta kernels at CM points, descent of integral forms and the construction of the records.
   part-host:
-    title: Host fields and auxiliary primes
+    title: Auxiliary primes and host fields
     summary: The existence of the auxiliary prime pair (q, d) and the mean-square estimate, primes in progressions, Landau–Page and zero density, the host field and the data at every scale.
   part-assembly:
-    title: Assembly
+    title: The assembly
     summary: The excess identity and the passage from the excess to a bound at a point, the interface statements and the tied-chain condition, back to the criterion.
   part-literature:
-    title: The formalised literature
+    title: The formalised classical theorems
     summary: The catalogue of classical theorems the development cites and proves for itself (L1–L185), how they differ from the originals, and a preliminary verdict.
   part-appendix:
     title: Appendices
@@ -82,7 +82,7 @@ targets:
   final-statement-nonvanishing: 'Final statement (S2): L(s,χ) ≠ 0 for Re s > 1/2'
   final-statement-critical-line-all: 'Final statement (S3): the critical line for all Dirichlet characters'
   final-statement-critical-line-primitive: 'Final statement (S4): the critical line for primitive characters'
-  deep-statement-every-character: 'The single deep statement: half-plane non-vanishing for every Dirichlet character'
+  zf-statement: 'The single deep statement: half-plane non-vanishing, (ZF) and (ZF*)'
   load-bearing-a-twisted-bounds: 'Load-bearing point (A): square-root bounds for the characters twisted by the auxiliary prime pair'
   load-bearing-b-divisibility: 'Load-bearing point (B): the divisibility inequality (DIV) and the loss bounds'
   load-bearing-c-identification: 'Load-bearing point (C): the identification hypothesis (Id)'
@@ -133,7 +133,7 @@ concepts:
     summary: "How far each step is checked, part by part: the endgame is certified by our comparator check; the windowed Landau criterion, the Stepanov model and the slope inequality over the integers, the accounting of the chain and the inert-prime identity are proved in the main-line paper; the gain at inert primes, the archimedean side and the geometric core are reconstructed only above several packages not yet read; the \\(\\text{Ш}\\) bound and the Galois inputs stop at the statements of the deep inputs."
     plan: Tabulate the check status part by part against the boundary table of the main-line paper, and explain the differences between the two.
   argument-architecture:
-    summary: 'Read from top to bottom, the formal proof is a five-step reduction: the endgame, the windowed Landau criterion, the arithmetic engine (host, balance identity, character averaging, slope inequality), the existence of the data families (theta correspondence), and the arithmetic inputs (\(\text{Ш}\) window bound, Galois representations, literature theorems).'
+    summary: 'Read back from the final statements, the argument of the route is a reduction in five layers: the endgame, the windowed Landau criterion, the arithmetic engine (host, balance identity, character averaging, slope inequality), the existence of the data families (theta correspondence) and the arithmetic inputs (the \(\text{Ш}\) window bound, Galois representations, literature theorems).'
     plan: Outline the five reductions with their inputs and outputs, say which part of this book covers each layer, and mark the positions of the four load-bearing points.
   announcement-claim:
     summary: The author claims to have found, in collaboration with an AI model, and formalised without hypotheses a proof of RH and Dirichlet GRH, and expects the method to generalise to the extended Riemann hypothesis, but has released only Lean code and no human-readable proof.
@@ -142,28 +142,25 @@ concepts:
     summary: The purported timeline of the idea ends on 16 November 2026 with GRH, which is claimed to have been announced on 20 November, together with the release of the Lean source in 14 volumes.
     plan: Record the dates of the timeline and of the publication of the announcement and code, and point to the appendices for the timeline of third-party checks.
   lambda-smoothing-idea:
-    summary: The “definite switch to \(\sum_{n\le X}\Lambda(n)(X/n-1)_+-X \log X+(1+\gamma)X\)” in the idea is exactly the development's smoothed Chebyshev function \(G_{\zeta}\), which is one of the few correspondences confirmed in the code.
+    summary: The prime sum \(G\), smoothed by a ramp weight and with its main term removed, has a Mellin transform in which zeros become simple poles; a zero with real part above \(\tfrac12\) makes \(G\) oscillate in sign, so a one-sided upper bound on sparse windows suffices to exclude it.
     plan: Compare the announcement's formula with the development's definition of \(G_{\zeta}\), and explain that this match is confirmed in the code while the rest of item 5 (the variance test-function trick and so on) is not.
   stepanov-determinant-idea:
-    summary: The purported idea is to use a “naturally automorphic” determinant to realise the multiplicity in Stepanov's method, and to interpret \(W(1_S) \ge 0\) as a multiplicity-one Stepanov argument followed by bootstrapping; this determinant was not found in the code that has been checked.
+    summary: A non-zero integer \(\Delta\) divisible by every \(p^{e_p}\) gives \(\sum_p e_p\log p\le\log|\Delta|\); Chebyshev's choice \(\Delta=\binom{2n}{n}\) bounds the prime sum from above, but each prime counts only once and rounding costs as much as the main term, so a single integer gives accuracy only up to a constant factor.
     plan: Restate items 1, 4 and 7 of the timeline and the explanation on p. 3, explain the analogy with Stepanov's method and Weil positivity, and record that it was not located in the code.
   iterated-lifts-multiplicity-idea:
-    summary: It is claimed that iterating the theta lift \(\pi\mapsto\pi\boxplus\mu_j[t]\) between unitary groups of all signatures wins one order of multiplicity at each step, taking \(m \approx \sqrt{X}\), and that divisibility is proved using Chowla–Selberg, Weyl and Siegel masses; in the development the chain length \(m \asymp x^{1/2-\varepsilon/16}\) (the rank–scale relation) is confirmed.
+    summary: An integer cannot vanish to high order at a prime, and raising the auxiliary object to a power does not change the constant; the route instead uses a chain of \(m\) theta lifts, along which the exponents of divisibility add up, and the chain length \(m\approx\sqrt x\) plays the role of the order of vanishing \(M\approx\sqrt q\) in Stepanov's method.
     plan: Restate items 8–10, explain that \(m \asymp x^{1/2-\varepsilon/16}\) in the development's rank–scale relation (RV) is the formal counterpart, and that the mathematical content “each lift wins multiplicity” lies upstream of the divisibility inequality (DIV) and is not checked.
-  cost-of-lifts-idea:
-    summary: It is claimed that after computing exactly the cost of each lift, a priori only 2/3 can be reached, and that one needs a main term, a transfer to function fields or twist cancellation, and some kind of “division”.
-    plan: Restate item 14, explain the meaning of “2/3” (a conclusion of the type “no zeros in \(\operatorname{Re} s > 2/3\)”), and note that a preliminary reading found no direct counterpart.
   invariant-derivation-cm-idea:
-    summary: It is claimed that at a prime p inert in K the invariant derivation D satisfies \(D^p \equiv 0\) and that \(D^a\cdot\theta(0)/\Omega^a\) is divisible by a high power of p, which is a toy version on a CM curve of the “divisibility” idea.
+    summary: At a prime \(p\) inert in an imaginary quadratic field the formal group of an elliptic curve with complex multiplication has height \(2\); computations for the lemniscatic sine show that the exponent of \(p\) in its \(a\)-th Taylor coefficient is close to \(ap/(p^2-1)\), a smooth function of \(a\). Smooth exponents of this kind are what the route needs.
     plan: Restate item 2 and explain its theta function, period \(\Omega\) and p-adic divisibility, and the possible connection with the development's “periods divisible to order sg(u,w)” (not verified).
   bost-slope-idea:
-    summary: The idea uses Bost's slope inequality; the development proves a place-averaged form of it together with an image-height inequality, which is one of the correspondences confirmed in the code.
+    summary: 'Replace an integer by a map between lattices: if the map is divisible by \(p^e\), the slope inequality gives \(e\log p\le\log\|T\|+\mu_{\max}(M)-\mu(L)\); this avoids the two defects of a single integer, the cost of rounding and a main term that is off by a factor of two.'
     plan: Restate item 13, compare with the development's “Bost-type slope inequality” and “image height inequality”, and explain that the main chain uses the Bost-type slope inequality and the new frame theorem directly.
   seesaw-bessel-idea:
-    summary: It is claimed that by the seesaw (Rallis) the period of the iterated lift is a Bessel period independent of the Hecke character; the archive contains `GlobalTheory.Unf.unfoldings_of_chain` and `GlobalTheory.RowChain.iter_colPer`, and the Bessel identity (BI) is the fourth conjunct of the link condition `LinkDIV_at`; whether these lie in the dependency cone of the final theorems is not yet settled.
+    summary: Divisibility is proved at the first lift of the chain, while the lattices and the period pairings compared by the accounting are defined at the last lift; seesaw identities along the chain connect the two ends, and the period of the iterated lift is a Bessel period, independent of the Hecke character used to twist.
     plan: Restate item 12, compare with the development's “Bessel identity (BI)”, and explain that it is only one conjunct of the divisibility link condition.
   vandiver-weakening-idea:
-    summary: It is claimed that for the classes in \(H^{1}(o_E[1/\ell],\mathbb{Q}_{\ell}/\mathbb{Z}_{\ell}(-e))\) that cannot be removed by twist cancellation one needs to prove a significant weakening of the Vandiver conjecture; the development's \(\text{Ш}\) window bound (V) is exactly the statement that controls these classes.
+    summary: The lifts lose integrality at the places where the local type is twisted; apart from the denominators that a change of twisting character removes, the rest is measured by Tate–Shafarevich groups of Tate twists, and the route needs a uniform bound (V) for them on windows, a weak form of Vandiver's conjecture.
     plan: Restate item 17 and its footnotes (vanishing of K-groups, slack from Lichtenbaum), compare with (V) and the plus-part bound (P) of Part VI, and explain that the correspondence is confirmed while the deep part of its proof is not checked.
   dirichlet-series:
     summary: A series of the form \(\sum a_n n^{-s}\), absolutely convergent in some right half-plane and defining a holomorphic function there; it is the starting point of \(\zeta\) and of every L-function.
@@ -387,134 +384,47 @@ concepts:
   unused-final-imports:
     summary: MainTheoremsAll and MainTheoremsCritical additionally import four files about small class numbers, which the final proof does not use, so the build is slightly larger than the proof requires.
     plan: List these imports, explain why they do not affect the logic, and how the community version removed them.
-  standard-facts-m1-m10:
-    summary: 'The endgame derivation uses only ten Mathlib facts: the functional equations of \(\zeta\) and of the completed L-function, \(\zeta(0) = -1/2\) and non-vanishing for \(\operatorname{Re} s \ge 1\), the zeros of the \(\Gamma\) factors, the L-function modulo 1, the Euler factors of induced characters, and \(|\chi(n)| \le 1\).'
-    plan: List (M1)–(M10) with the corresponding Mathlib lemma names, and note that the endgame uses none of the development's own definitions.
   zf-statement:
-    summary: (ZF) asserts that \(L(s,\psi) \ne 0\) for every primitive Dirichlet character \(\psi\) and \(\operatorname{Re} s > 1/2\) (excluding \(s = 1\) when \(\psi = 1\)); this is the only statement the whole deep argument has to prove.
+    summary: (ZF) asserts that the \(L\)-function of every primitive Dirichlet character has no zero with \(\operatorname{Re}s>\tfrac12\) (for the trivial character, \(s=1\) excluded), and (ZF*) is the same statement for all characters; they are equivalent because the Euler factors do not vanish. (ZF) is the single deep statement the route has to prove.
     plan: State (ZF) and its formal version (which formally does not exclude \(s = 1\), where only the non-zero conventional value \(\zeta(1)\) is involved), and explain that everything from the analytic frame of Part I to Part X serves to prove it.
-  deep-statement-every-character:
-    summary: '`UpperTheory.EveryCharacter` asserts that \(L(s,\chi) \ne 0\) for all N, \(\chi\) and \(\operatorname{Re} s > 1/2\) (\(\chi \ne 1\) or \(s \ne 1\)); it is the only deep input of the five final statements, and in the development it is proved by everyCharacter.'
-    plan: Give the Lean definition of (ZF*) and the proof chain `everyCharacter_of_row`, explain its three blocks of input (LG twice, \(\mathrm{LLC}^{-}\), V), and stress that this site has checked only the deduction from it to the final statements.
-  euler-factor-nonvanishing:
-    summary: For any Dirichlet character \(\psi\), prime p and \(\operatorname{Re} s > 0, 1-\psi(p)p^{-s} \ne 0\), because \(|\psi(p)p^{-s}| \le p^{-\operatorname{Re} s} < 1\).
-    plan: 'Give the one-line proof and its two uses in “From primitive to all characters: (ZF) \(\Rightarrow\) (ZF*)” and “The critical line for all characters”.'
-  gamma-factor-nonvanishing:
-    summary: For every Dirichlet character and \(\operatorname{Re} s > 0, \gamma_{\chi}(s) \ne 0\), because the arguments of \(\Gamma_{\mathbb{R}}(s)\) and \(\Gamma_{\mathbb{R}}(s+1)\) have positive real part.
-    plan: Give the proof and explain how it turns zeros of L into zeros of the completed L-function in the critical-line argument.
-  zf-implies-zf-star:
-    summary: If every primitive character is non-zero for \(\operatorname{Re} s > 1/2\), then so is every Dirichlet character, by \(L(s,\chi) = L(s,\chi*)\prod_{p|N}(1-\chi*(p)p^{-s})\) and the non-vanishing of the Euler factors.
-    plan: Give the full proof, point out the detail that the trivial character induces the trivial character, and note that this step uses only Mathlib facts but lies outside this site's comparator check.
   rh-from-right-half-plane:
     summary: If \(\zeta\) is non-zero for \(\operatorname{Re} s > 1/2\) \((s \ne 1)\), then reflecting the zeros with \(\operatorname{Re} s < 1/2\) by the functional equation gives a contradiction, whence RH follows from this hypothesis.
     plan: Give the full proof (the three cases for zeros of the cosine factor), explain the corollary obtained by taking \(N = 1\), and the corresponding theorem certified by this site's comparator.
-  critical-line-primitive:
-    summary: Under (ZF*), if a zero of a primitive character in \(0 < \operatorname{Re} s < 1\) had \(\operatorname{Re} s < 1/2\), the functional equation would give a zero of \(\bar{\chi}\) at \(1-s\), contradicting (ZF*); hence \(\operatorname{Re} s = 1/2\).
-    plan: Give the full proof, noting that it uses only that the right side of the functional equation is a non-zero multiple of \(\Lambda(s, \bar{\chi})\) (M8) and that \(\bar{\chi}\) is primitive (M9).
   critical-line-all:
-    summary: For an arbitrary character, \(L(s,\chi) = 0\) in the critical strip implies that the primitive character inducing it vanishes at s (the Euler factors are non-zero), and then the primitive case applies.
+    summary: Under (ZF*), a zero of a primitive character in the critical strip is reflected by the functional equation into \(\operatorname{Re}s>\tfrac12\), so it lies on the critical line; an imprimitive character has the same zeros in the critical strip as the primitive character inducing it (the extra Euler factors do not vanish), so the zeros of every character lie on the critical line.
     plan: Give the full proof and note that `ClaimStrip.lean` imports Mathlib only through `HalfPlane.lean`.
-  rh-second-route:
-    summary: '(ZF*) also yields RH via the critical-line statement for the character modulo 1: zeros with \(\operatorname{Re} s \le 0\) are excluded by the functional equation and the non-vanishing of \(\zeta\) for \(\operatorname{Re} s \ge 1\).'
-    plan: Give the proof, and explain that the development uses this route for its own copy of RH, literally the same proposition as Mathlib's.
   endgame-reduction:
-    summary: The derivation of the four final statements from (ZF*) uses only Mathlib facts; this site certified this with the comparator in an environment containing only Mathlib, with only the three standard axioms.
+    summary: The derivation of the final statements (S1)–(S4) from (ZF*) uses only ten standard facts from Mathlib; this book certified it with the comparator in an environment containing only Mathlib, with only the three standard axioms, and checked that the four statements give exactly the five final theorems of the development.
     plan: State the second arrow of the endgame chain (ZF) \(\Rightarrow\) (ZF*) \(\Rightarrow\) (S1)–(S4), and explain this site's comparator challenge and solution files, the run's result and the confirmation that it covers the development's five final statements.
-  our-comparator-endgame:
-    summary: The comparator (v4.33.0, with the same toolchain and Mathlib as the development) accepted this site's endgame solution, the kernel check passed, and the axioms of the four theorems are only the three standard axioms.
-    plan: Show the challenge and solution files, the command and its output, and explain the pass-through sandbox substitute and why it is acceptable when the solution is this site's own code.
-  endgame-covers-final:
-    summary: This site also used a Lean file to confirm that the four certified statements deduced from “non-vanishing on the half-plane” give exactly the five final statements of the development.
-    plan: Show the confirmation file and explain what it shows together with the comparator check.
   smoothed-chebyshev-functions:
-    summary: \(G_{\zeta}(x) = \sum_{n\le x}\Lambda(n)(x/n-1)-x \log x+(1+\gamma)x\) and \(G_{\chi}(x) = \sum_{n\le x}\Lambda(n)\operatorname{Re} \chi(n)(x/n-1)+x\cdot \operatorname{Re} L'/L(1,\chi)\), where the subtracted terms exactly cancel the pole at \(s = 1\).
+    summary: \(G(x)=\sum_{n\le x}\Lambda(n)(x/n-1)-x\log x+(1+\gamma)x\) and \(G_\chi(x)=\sum_{n\le x}\Lambda(n)\operatorname{Re}\chi(n)(x/n-1)+x\operatorname{Re}\frac{L'}{L}(1,\chi)\); the subtracted terms exactly cancel the pole of the Mellin transform at \(s=1\).
     plan: Give both definitions with their values for small x, compute the first few terms numerically, and explain that for \(\chi = 1\) the quantity \(L'/L(1,\chi)\) involves conventional values but \(G_{\chi}\) is only used for \(\chi \ne 1\); note that the development has another family with weights \(\Lambda(n)(1 +\) Re \(\chi(n)\)) that is not on the main path.
-  chebyshev-three-copies:
-    summary: The development contains three differently written copies (truncated, positive-part, and a real-part version of a complex-valued one), which agree pointwise on the relevant characters.
-    plan: List the three definitions and give the proof that the three copies agree (\((y/n - 1)_+ = y/n - 1\) for \(y \ge 1\)), warning readers that such duplicate definitions are common in the development and easily confused.
   chebyshev-normalisation-heuristic:
-    summary: By a Perron-type integral and contour shifting, \(G_{\zeta}(x) = -\sum_{\rho} x^{\rho}/(\rho(\rho-1))+O(1)\) converges absolutely, so RH implies \(G_{\zeta} = O(x^{1/2})\), and GRH implies \(G_{\chi} = O(x^{1/2})\) for \(\chi\).
+    summary: \(G(x)=\log2\pi+\sum_\rho x^\rho/(\rho(1-\rho))+O(x^{-2})\) converges absolutely, so the order of growth of \(G\) is exactly the supremum of the real parts of the zeros; the Riemann Hypothesis is equivalent to \(G(x)=O(x^{1/2+\varepsilon})\) for every \(\varepsilon>0\), and likewise for \(G_\chi\) and \(L(s,\chi)\).
     plan: Derive the smoothed explicit formula and explain that the converse direction (a one-sided bound implies a zero-free region) is what the development needs, stressing that this explanation is the preliminary, not part of the development.
   mellin-transform-chebyshev:
-    summary: For \(\operatorname{Re} s > 1, \int_1^{\infty} \text{Ĝ}_{\chi}(y)y^{-s-1}dy = -(L'/L(s,\chi)-s\cdot L'/L(1,\chi))/(s(s-1))\), with an analogous formula at modulus 1, and the normalising term shows up as the absence of a pole at \(s = 1\).
+    summary: For \(\operatorname{Re}s>1\), \(\int_1^\infty G(x)x^{-s-1}dx=-\frac{\zeta'}{\zeta}(s)\frac1{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1}\), and \(G_\chi\) has a similar formula; the transform is holomorphic at \(s=1\), and its poles in \(\operatorname{Re}s>0\) are exactly the zeros of the \(L\)-function, all simple, with residue \(m/(\rho(1-\rho))\) at a zero \(\rho\) of order \(m\).
     plan: Give full proofs of the Mellin integral of \((y/n - 1)_+\) and of the Mellin transform formula for \(G_{\chi}\) (justifying termwise integration), and explain that this identity is the development's version of the “explicit formula”.
-  chebyshev-growth-conjugation:
-    summary: '|\(\text{Ĝ}_{\chi}(y)| \le Cy^{2}\) guarantees convergence of the Mellin integral for \(\operatorname{Re} s > 2\), and \(L(\bar{s},\bar{\chi}) =\) conj \(L(s,\chi)\) makes \(\text{Ĝ}_{\chi}\) and \(\text{Ĝ}_{\bar{\chi}}\) complex conjugates.'
-    plan: Prove both lemmas, and explain how conjugation makes Re \(\text{Ĝ}_{\chi}\) the average of \(\chi\) and \(\bar{\chi}\).
   windows-of-exponent:
-    summary: A set \(S\subset\mathbb{R}\) has a window of exponent \(\lambda\) if for every y there is \(Y \ge y\) with \([Y,Y^{\lambda}]\subset S\); having a window is monotone in S, and a window of exponent \(\lambda\) implies a window of any larger exponent.
+    summary: A set \(S\subset\mathbb R\) has windows of exponent \(\lambda\) if for every \(y\) there is \(Y\ge y\) with \([Y,Y^\lambda]\subset S\); the property is monotone in \(S\), and windows of exponent \(\lambda\) give windows of every smaller exponent \(1<\lambda'\le\lambda\).
     plan: Give the definition, the two easy properties and an example (S \(= \bigcup[2^{2^k}, 2^{2^{k+1}}]\)), and explain why windows are much weaker than “all large x”.
-  pole-datum:
-    summary: A triple \((g,\Phi,Z)\) is called pole data if g is measurable with growth at most \(e^{2u}, \Phi\) is the continuation of its Laplace transform, holomorphic on \(\operatorname{Re} s > 0\) except on a discrete set Z, and every point of Z is a simple pole, with positive residue at real points.
-    plan: Give the definition and the construction lemma (constructing \(\Phi\) from an entire g and computing its principal parts), and explain how the divided-difference trick makes \(\Phi\) analytic at \(s = 1\).
-  integrated-window-hypothesis:
-    summary: \((IW)_{F,\theta,\delta}\) requires a non-negative upper bound R of \(G_F\) on the window \([Y,Y^{1+\delta}]\) with \(\int R(y)y^{-\theta-1}dy \le Y^{\eta}\); a pointwise window bound implies it, and passing to the logarithmic variable gives (IWlog).
-    plan: Give the definition and the proofs of both lemmas, and explain why the integrated form suits the later Laplace transform argument.
-  taylor-window-lemmas:
-    summary: Expanding \(\Phi\) at a point with \(\operatorname{Re} s > 2\), the Taylor coefficients are \(\int g(u)u^k e^{-su}du/k\)!; the one-sided window hypothesis controls them through |g|+g \(\le 2g_+\), and the tail terms are estimated separately.
-    plan: Give the statements and proof ideas of the lemmas (kernel facts, the one-sided window inequality, tails, the key bound).
-  pole-location-lemmas:
-    summary: All poles satisfy Re \(\rho \le 2\), a bounded region contains only finitely many poles, there is a “nearest zero” with maximal real part, Cauchy estimates control the Taylor coefficients, and a growth comparison gives a contradiction.
-    plan: Give the statements and proofs of the six lemmas (location of poles, finiteness, dichotomy, nearest zero, Cauchy bounds, growth contradiction), and explain how the dichotomy and the nearest zero locate the singularity that yields the contradiction.
-  positive-residue-real-zeros:
-    summary: For every character family there is a \(\Phi\) such that \((g_F,\Phi,Z_F)\) is pole data, the residue at a zero \(\rho\) is \(-S/(\rho(\rho-1))\) where S is the sum of the weighted zero orders, and at a real zero \(\beta\in(0,1)\) the residue \(S/(\beta(1-\beta))\) is positive.
-    plan: Give the full proof (the cases \(\chi \ne 1\) and \(N = 1\)), stressing that the positivity of residues at real zeros is the only “positivity” the whole windowed argument uses.
   windowed-landau-pole-data:
-    summary: If the pole data satisfy \((\mathrm{IWlog})_{g,\theta,\delta}\), then every pole \(\rho\) satisfies Re \(\rho \le \theta\); for character families, \((IW)_{F,\theta,\delta}\) implies that F is zero-free above \(\theta\).
+    summary: If the Mellin transform of \(H\) continues to \(\operatorname{Re}s>0\) with only simple poles and positive residues at real poles, and \(H\) satisfies on windows of exponent \(\lambda\) the integrated one-sided bound \(\int_Y^{Y^\lambda}R(x)x^{-\theta-1}dx\le Y^\eta\) (for every \(\eta>0\)), then every pole has real part at most \(\theta\).
     plan: Give the full structure of the proof of the pole-data version (assume a pole with Re \(\rho > \theta\), take the nearest, compare growth of Taylor coefficients with the window bound), and deduce the version for character families from it.
   windowed-landau-criterion:
-    summary: Let \(\Lambda\) be a level, \(\lambda > 1\) and 0 < θ < 1; if there are arbitrarily large Y such that G_Λ(x) ≤ x^θ holds for all x∈[Y,Y^λ], then the L-function of every character in K has no zeros in Re s > \(\theta\).
+    summary: Let \(G_{\mathcal F}\) be the weighted smoothed Chebyshev function of a character family with positive weights, \(0<\theta<1\) and \(\lambda>1\); if for arbitrarily large \(Y\) the bound \(G_{\mathcal F}(x)\le Cx^\theta\) holds on the whole window \([Y,Y^\lambda]\), then every \(L\)-function of the family has no zero with \(\operatorname{Re}s>\theta\).
     plan: State the theorem and its “oscillation form”, give the proof chain through “Character families”, “The integrated window hypothesis”, “The windowed Landau theorem for pole data and character families”, and illustrate the window hypothesis with a numerical example.
-  sampled-window-criterion:
-    summary: 'The window criterion also has a version for finitely many sample points near x: as long as the sampled sums satisfy a one-sided bound on arbitrarily large windows, the corresponding zeros are excluded, and the assembly of the main chain needs exactly this form.'
-    plan: State the sampled form and its relation to the pointwise window inequality, and why the assembly produces sampled sums.
   non-windowed-criterion:
     summary: If \(G_{\Lambda}(y) \le y^{\theta}\) for all \(y \ge y_0\), then \(\Lambda\) is zero-free above \(\theta\); it is proved by the classical monotone convergence argument and is the special case of the windowed theorem with “a single infinite window”, but the main path does not use it.
     plan: Give the theorem and proof, compare the two methods (monotone convergence versus Taylor/Cauchy), explain why it fails for windows, and record that it is referenced only by an unused variant.
-  landau-entire-lemma:
-    summary: If P is entire and non-zero for \(\operatorname{Re} s \ge 1\), and the Mellin integral of a non-negative function H equals \((P'/P-(a+bs))/(s(s-1))+C/(s-\theta)\), then P has no zeros in \(\operatorname{Re} s > \theta\).
-    plan: Give the full proof of Landau's lemma (first exclude real zeros in \((\theta,1)\), then extend by the identity theorem) as the model classical argument.
-  multiset-zero-free-lemma:
-    summary: For a multiset S of non-trivial primitive characters closed under inversion and an integer \(R \ge 1\), if R \(G_{\zeta}+\sum_{\xi\in S}G_{\xi} \le C_0y^{\theta}\), then \(\zeta\) and these \(L(s,\xi)\) have no zeros in \(\operatorname{Re} s > \theta\).
-    plan: Give the proof (taking \(P = \zeta_1^R \prod L(\cdot,\xi)\)), and explain the trick of multiplying by 3o \(+ 1\) to turn the weights of a level into integer multiplicities.
-  oscillation-form-unused:
-    summary: The oscillation form of the criterion (if some zero exists, then every sufficiently far window contains \(G_{\Lambda}(y) > y^{\theta}\)) is stated in the development but neither proved nor cited; what is actually used is the contrapositive form (W).
-    plan: Record this finding, and explain that it is harmless but that an earlier account's “recorded” should not be read as “proved”.
-  primitive-character-pair:
-    summary: The development writes a primitive character as a pair \((N,\chi_{\psi})\), where \(\chi_{\psi}\) is a character modulo N of conductor N, the trivial primitive character is (1,1), and inversion preserves the conductor.
-    plan: Give the definition and basic properties \(((\chi_{\psi})* = \psi, 1* = 1)\), and explain real primitive characters and their role in levels.
   level:
-    summary: A level \(\Lambda\) consists of a finite set K of primitive characters (the kept characters) containing 1 and closed under inversion, an optional odd real special character \(\psi_K\), and a natural number o; non-special characters have weight \((3o+1)^{-1}\).
+    summary: A level consists of a finite set \(K\) of primitive characters containing the trivial one and closed under inversion, at most one odd real special character and a natural number \(o\); its weighted smoothed Chebyshev function \(G_\Lambda=G+\sum_{\xi\neq1}w(\xi)G_\xi\) has positive weights, \((3o+1)^{-1}\) for the non-special characters. The cyclotomic level of a primitive character \(\psi\) takes for \(K\) the primitive characters inducing the powers of \(\psi\).
     plan: Give the definition and the weight formula, with \(\psi\) of order 4 modulo 5 as the example of K and the weights, and note that formally no relation between o and K is required.
-  weighted-g-lambda:
-    summary: \(G_{\Lambda}(y) = G_{\zeta}(y)+\sum_{\xi\in K\setminus\{1\}}w(\xi)G_{\xi}(y)\), and what Parts III to IX set out to prove is precisely its square-root upper bound on windows.
-    plan: Give the definition and expand it for a cyclotomic level, explain that its Dirichlet coefficients are non-negative, and why \(\zeta\) and all \(\xi \in \langle\psi\rangle\) are treated together.
-  zero-freeness-notions:
-    summary: A primitive character is zero-free above \(\theta\) if \(L(s,\psi) \ne 0\) for \(\operatorname{Re} s > \theta\), a level is zero-free if each of its characters is zero-free above 1/2, and \((\mathrm{ZF})_Q\) means that this holds for all characters satisfying Q.
-    plan: Give the four definitions, explain that (ZF) is the case Q always true, and that the conventional value at \(s = 1\) for \(\psi = 1\) is harmless.
-  cyclotomic-level:
-    summary: The cyclic level cyc \(\psi\) of a primitive character \(\psi\) takes as K the primitive characters induced by the characters in \(\langle\chi_{\psi}\rangle\), with \(o = |\langle\psi\rangle|\) and no special character, so every non-trivial character has weight \((3o+1)^{-1}\).
-    plan: 'Give the definition with \(\psi \in\) K(cyc \(\psi\)), and record the preliminary correction to an earlier account: cyclotomic levels have no distinguished character of weight 1.'
-  reduction-to-cyclotomic-levels:
-    summary: If every \(\psi\) satisfying Q belongs to some zero-free level, then \((\mathrm{ZF})_Q\) holds; in particular it suffices to prove that every cyclic level is zero-free.
-    plan: Give the one-line proof and explain that this step turns (ZF) into a statement about levels.
-  character-family:
-    summary: A character family is a finite collection of admissible characters \(\chi_i\) (modulo \(N_i\), with \(N_i = 1\) or \(\chi_i \ne 1\)) with positive weights \(a_i, G_F = \sum a_i\) Re \(\text{Ĝ}_{\chi_i}\); every level can be written as a character family with the same zero-freeness.
-    plan: Give the definition and the proof that levels can be written as character families, and explain that the windowed Landau theorem is proved for character families.
-  which-positivity-is-used:
-    summary: The windowed Landau theorem does not use non-negativity of the Dirichlet coefficients, only the one-sided hypothesis \(G_{\Lambda} \le x^{\theta}\), positive weights \(a_i\), and the fact that real zeros give poles with positive residue.
-    plan: Compute the coefficient \(c(n) \ge\) (2o+2)/(3o+1) \(> 0\) of \(\Lambda(n)(x/n - 1)_+\) in a cyclotomic level, explain that this positivity holds but is not used in the proofs of Part I, and note that a preliminary reading did not check whether Parts III–IX use it.
-  abstract-zero-freeness:
-    summary: 'If a level \(\Lambda\) satisfies the window inequality and \((W)_{\lambda}\) and admits tied families of exponent \(\lambda\), then \(\Lambda\) is zero-free: take \(\theta =\) 1/2+m/2 and choose \(\varepsilon\) so that \((e_D+e_L+7)\varepsilon \le m/2\).'
-    plan: Give the full proof, and explain how the choice of \(\varepsilon\) turns \(x^{1/2+O(\varepsilon)}\) into a \(\theta\) arbitrarily close to 1/2.
-  reduction-zf-q:
-    summary: If for every \(\psi\) satisfying Q the cyclic level cyc \(\psi\) satisfies the window inequality and (W) and admits tied families, then \((\mathrm{ZF})_Q\) holds.
-    plan: 'Combine “The abstract reduction: window inequality plus tied families give zero-freeness” and “Reduction to cyclotomic levels”, and note that Q always true gives (ZF).'
   main-theorem-analytic:
-    summary: If for every primitive \(\psi\) and small \(\varepsilon\) there is a set \(W_{\varepsilon}\) with a window of exponent \(\lambda\) such that \(G_{\mathrm{cyc} \psi}(x) \le x^{1/2+(e_D+e_L+7)\varepsilon}\) holds for large x in it, then (ZF) and (ZF*) hold.
+    summary: If for every primitive character \(\psi\) and every small \(\varepsilon\) there is a set \(W_\varepsilon\) with windows on whose large elements \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}\), then (ZF) holds, and with it (ZF*) and the five final statements.
     plan: 'State the theorem with the explicit form of \(G_{\mathrm{cyc} \psi}\), explain that formally it is the composite of “The abstract reduction: window inequality plus tied families give zero-freeness”, “The windowed Landau criterion”, “Reduction of \((\mathrm{ZF})_Q\)” and “From primitive to all characters: (ZF) \(\Rightarrow\) (ZF*)”, and that its hypotheses are not assumed in the development but produced by later parts.'
   window-inequality:
-    summary: For every level \(\Lambda\) and every family F of lattice data at scale \(\varepsilon\), if F satisfies the host condition \((H)_{\Lambda}\) and, on the window, the tie-chain condition (TC), then \(G_{\Lambda}(x) \le x^{1/2+(e_D+e_L+7)\varepsilon}\) for large x in the window.
+    summary: For every primitive character \(\psi\) and every sufficiently small \(\varepsilon>0\) there is a set of scales \(W_\varepsilon\) with windows of exponent \(\tfrac32\) such that \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+9\varepsilon}\) for all sufficiently large \(x\) in it. It is the one statement the route leaves to the parts beyond the analytic frame, in two halves, a conditional form and the supply of data families.
     plan: State the window inequality, explain that Part IX proves it as a theorem, and that the real mathematical weight lies in whether its hypothesis (TC) can be met by actual families.
   curves-over-finite-fields:
     summary: 'Smooth projective curves over a finite field \(F_q\) and their function fields are analogues of number fields, and the number of rational points \(\#C(F_{q^n})\) is encoded in the \(\zeta\)-function of the curve.'
@@ -898,7 +808,7 @@ concepts:
     summary: The credit of an inert prime p at weight a is \(\sum_{i \mathrm{odd}} a/p^i = ap/(p^{2}-1)\), the odd half of the p-adic valuation of a! with the floors removed; with a cut-off w it is \(\sum_{i \mathrm{odd}} \max(a/p^i-w,0)\).
     plan: Start from Legendre's formula \(v_p(a!)=\Sigma\lfloor a/p^i\rfloor\), remove the floors and split off the odd and even halves; compute the credit for \(p=3\), 7 and a few values of a; explain why the appearance of odd powers only is the signature of an inert prime, and how the cut-off w produces the ramp \((y/p^i-1)_+\).
   host:
-    summary: A host consists of primes q, d with \(q \equiv 3 (8), d \equiv 7 (16), (-d/q) = 1\), the modulus \(N = Q_S\) q d, a Galois number field \(E\subset\mathbb{Q}(\zeta_N)\) with an isomorphism \(\operatorname{Gal}(E/\mathbb{Q}) \cong\) GG, and a compatible Artin map, together with a list of derived axioms.
+    summary: A host consists of primes q, d with \(q \equiv 3 (8), d \equiv 7 (16), q \mid d+1\), the modulus \(N = Q_S\) q d, a Galois number field \(E\subset\mathbb{Q}(\zeta_N)\) with an isomorphism \(\operatorname{Gal}(E/\mathbb{Q}) \cong\) GG, and a compatible Artin map, together with a list of derived axioms.
     plan: List all data and derived axioms of a host, explain that E is a CM field of degree \(4\cdot\operatorname{ord}\), and that “unramified outside {2, q, d}” in fact also allows the primes of the conductor of \(\psi\).
   partner-bijection:
     summary: The map \(g \mapsto\) cconj+g+top(t) is a bijection from the complement of \(\Phi\) to \(\Phi\), and \(\sum_{g\notin\Phi}\psi(g)\) is non-zero only for \(\psi = 0\) and \(\psi = \omega\) (equal to \(\pm|\Phi|\) respectively).
@@ -973,7 +883,7 @@ concepts:
     summary: The gap is \(\sum_t\sum_j(\mathrm{ASK}-\mathrm{MAIN})\), and the error bracket \(E = |T|a(1+m^{2}/k)+m(2|H|\mathrm{mbx}^{\varepsilon}+|T_2|\mathrm{kbx}^{\varepsilon}/(|H|^{2}x^{-\varepsilon}))\) is the size of error allowed by the gap bound.
     plan: Give the definition and compare the orders of the terms, explaining why the gap bound amounts to a square-root saving of the inert-prime excess against its main term.
   three-error-shapes:
-    summary: After division by the total weight of the samples the errors have three shapes, \(x\ell/m, m\cdot x^{c\varepsilon}\) and \(x\ell m/k\); the first comes from the sizes of the lattices at the two ends of the chain (paid once, while the gain is collected m times), the second from the archimedean cost of each lift (added up over m steps); with \(m\asymp x^{1/2-\varepsilon/16}\) and \(k\ge xm\) all three are \(O(x^{1/2+O(\varepsilon)})\), and this is where the exponent 1/2 comes from.
+    summary: 'After division by the total weight of the samples the errors have four shapes, \(x/m\), \(xm/k\), \(m\,x^{c\varepsilon}\) and \(k\,x^{c\varepsilon}/(nN_T)\): the first comes from the sizes of the lattices at the two ends of the chain (paid once, while the gain is collected \(m\) times), the third from the budget of each lift (accumulating over \(m\) steps); \(xm\le k\) keeps the second bounded and \(k\le n^2x^{1/2-\varepsilon}\) keeps the fourth at most \(x^{1/2+O(\varepsilon)}\), and the first and third balance at \(m\approx\sqrt x\), which is where the exponent \(\tfrac12\) comes from.'
     plan: Derive the three shapes, compare numerically how the three terms vary with m for a given x and locate the balance (a computation); compare with the balance \(M=\sqrt{q}\) of Stepanov's method; explain that if each step cost \(x^{1/3}\) the balance would give the exponent 2/3 (the first accounting mentioned in the announcement); this arithmetic comes from the reconstructions, and that accounting has not been found in the code.
   engine-square-root-saving:
     summary: Tracking magnitudes shows that the gap hypothesis is equivalent to \((|T|m)^{-1}\sum\Sigma(\mathrm{ASK}-\mathrm{MAIN}) \lesssim x^{1/2+O(\varepsilon)}b\), while ASK and MAIN are each about x b log(xb), so the gap bound must supply a square-root saving.

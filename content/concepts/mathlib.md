@@ -26,7 +26,7 @@ Mathlib 是陈述的公共词汇表。一个形式化陈述的含义取决于它
 
 - **同一个提交。** 归档固定的 Mathlib 是官方仓库 tag v4.33.1 对应的提交，传递依赖都指向官方仓库（[[toolchain-mathlib-pin]]、[构建配置](#/build-config)）{{status:code-review}}；本站的 `lean/` 用同一提交 {{status:code-review}}。MIT 的记录称，Mathlib `.olean` 与官方缓存的比对中 \(8{,}322+378\) 个文件逐字节一致 {{status:third-party}}。
 - **最终陈述只用 Mathlib。** 五个最终陈述与 `Statements.lean` 中的四个定义只用 Mathlib 的常量，名字没有被遮蔽（[[statement-resolution-check]]）{{status:code-review}}。
-- **末端证明只用 Mathlib。** 本站的 `Solution/Endgame.lean` 只导入 Mathlib，用到的是十条 Mathlib 事实（[[standard-facts-m1-m10]]）；comparator 接受了它（[[our-comparator-endgame]]）{{status:certified}}。
+- **末端证明只用 Mathlib。** 本站的 `Solution/Endgame.lean` 只导入 Mathlib，用到的是十条 Mathlib 事实（[[endgame-reduction]]）；comparator 接受了它（[[endgame-reduction]]）{{status:certified}}。
 - **社区移植版。** 移植版改用 Mathlib v4.36.0，许多名字与 API 已经改变；结论要在新版本上重新核验（[[lean-module-system]]）{{status:third-party}}。
 
 ## 常见误区

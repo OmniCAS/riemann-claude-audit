@@ -26,7 +26,7 @@ Mathlib is the public vocabulary of the statements. The meaning of a formal stat
 
 - **The same commit.** The Mathlib pinned by the archive is the commit of tag v4.33.1 of the official repository, and the transitive dependencies all point to official repositories ([[toolchain-mathlib-pin]], [build configuration](#/build-config)) {{status:code-review}}; this site's `lean/` uses the same commit {{status:code-review}}. The MIT record reports that, comparing Mathlib's `.olean` files with the official cache, \(8{,}322+378\) files are byte-identical {{status:third-party}}.
 - **The final statements use only Mathlib.** The five final statements and the four definitions of `Statements.lean` use only Mathlib's constants, and no name is shadowed ([[statement-resolution-check]]) {{status:code-review}}.
-- **The endgame proof uses only Mathlib.** This site's `Solution/Endgame.lean` imports only Mathlib and uses ten Mathlib facts ([[standard-facts-m1-m10]]); comparator accepted it ([[our-comparator-endgame]]) {{status:certified}}.
+- **The endgame proof uses only Mathlib.** This site's `Solution/Endgame.lean` imports only Mathlib and uses ten Mathlib facts ([[endgame-reduction]]); comparator accepted it ([[endgame-reduction]]) {{status:certified}}.
 - **The community port.** The port moves to Mathlib v4.36.0, where many names and APIs have changed; the conclusions must be verified again on the new version ([[lean-module-system]]) {{status:third-party}}.
 
 ## Common pitfalls

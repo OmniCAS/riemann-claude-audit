@@ -64,7 +64,7 @@
 
 黎曼猜想是关于这个函数的非平凡零点的命题，它的意义在于上面的显式公式：零点的实部控制素数计数的误差。后面各章讲的等价形式、已知的零点区域与临界线上的零点，都是关于 \(\zeta\) 的陈述。
 
-2026 年那份声称的 Lean 证明，其第一条最终陈述就是关于这个 \(\zeta\) 的黎曼猜想（[[final-statement-rh]]）。[证明路线](#/book/part-statement)的末端推导把它归结为一条深部陈述：对每个 Dirichlet 特征 \(\chi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\chi)\neq0\)，其中 \(\chi\) 为主特征时排除 \(s=1\)（[[deep-statement-every-character]]）。模 1 的唯一特征的 \(L\) 函数就是 \(\zeta\)，所以这条陈述包含“\(\zeta(s)\neq0\)，\(\operatorname{Re}s>\tfrac12\)，\(s\neq1\)”；再用函数方程把 \(\operatorname{Re}s<\tfrac12\) 的零点 \(\rho\) 反射为 \(1-\rho\)，就得到黎曼猜想（[[rh-from-right-half-plane]]）。这一步是经典的短推导；证明的全部困难都在深部陈述上，它的核验情况见[核验与代码](#/book/part-event)。
+2026 年那份声称的 Lean 证明，其第一条最终陈述就是关于这个 \(\zeta\) 的黎曼猜想（[[final-statement-rh]]）。[证明路线](#/book/part-statement)的末端推导把它归结为一条深部陈述：对每个 Dirichlet 特征 \(\chi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\chi)\neq0\)，其中 \(\chi\) 为主特征时排除 \(s=1\)（[[zf-statement]]）。模 1 的唯一特征的 \(L\) 函数就是 \(\zeta\)，所以这条陈述包含“\(\zeta(s)\neq0\)，\(\operatorname{Re}s>\tfrac12\)，\(s\neq1\)”；再用函数方程把 \(\operatorname{Re}s<\tfrac12\) 的零点 \(\rho\) 反射为 \(1-\rho\)，就得到黎曼猜想（[[rh-from-right-half-plane]]）。这一步是经典的短推导；证明的全部困难都在深部陈述上，它的核验情况见[核验与代码](#/book/part-event)。
 
 深部陈述的论证从 \(\zeta\) 的另一侧进入：平滑 Chebyshev 函数
 \[

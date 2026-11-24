@@ -1,54 +1,51 @@
 ## Content
 
-**What the announcement says.** Three steps of the timeline concern determinants: step 1 (10-06) just says “Stepanov determinant”; step 4 (from 10-06) says that a determinant gives the positivity \(W(1_S)\ge0\) of some Weil functional, interpreted as “Stepanov's argument with multiplicity one”, followed by bootstrapping; step 7 (10-14) speaks of determinants of the \(W(\cdot)\) containing the desired periods (GGP periods), with values 0 and 1 corresponding to interlacing weights. Page 3 adds: once a “natively automorphic” determinant showed multiplicity two on \(O(2,n)\) — a determinant sought by analogy with the definite sign of the left side of the identity \(q^N=M^k+R\) over a function field — and more theta lifts won more multiplicity, they knew they would succeed. Page 2 also says that the author recognised a Siegel-type auxiliary-function argument in another piece of work as “Stepanov's argument without multiplicity” {{status:unverified}}.
-
-**In the code.** The code-map guide marks steps 1 and 4 as “not found”: the sign on the chain comes from the top inequality `ch_top` — divisibility minus size is at most an error, with ramp test functions — and not from the positivity of some determinant; step 7 has only a partial counterpart: `comult_unitary` says that the space of intertwiners for \(U(n)\subset U(n+1)\) is one-dimensional for interlacing weights and zero otherwise {{status:unverified}}. The zeta-case guide matches step 1 with a principle: a non-zero integer divisible by \(\prod p^{e_p}\) is at least that large, with Stepanov's count of points as the model; steps 4 and 6 were not found in Lean and are read as an early form of the first step (“an upper bound excludes zeros”) {{status:unverified}}. So no reconstruction has located “the Stepanov determinant” as a specific object; what remains is the principle behind it, which appears in the development in the form of the slope inequality for lattices ([[bost-slope-idea]]).
-
-**The classical mathematics.** The following two things are classical.
-
-1. *Stepanov's method* ([[stepanov-method]], [[bombieri-stepanov]]). Let \(X\) be a curve of genus \(g\) over \(\mathbb F_q\) and \(N\) its number of rational points. In an auxiliary space choose \(f=\sum_ia_i^Mb_i^q\neq0\) that the linear map \(\delta(f)=\sum_ia_i^Mb_i\) sends to 0; such an \(f\) exists when there are more unknowns than equations, which is a determinant (linear algebra) argument. At a rational point \(P\) we have \(b_i(P)^q=b_i(P)\), so \(f(P)=\delta(f)(P)=0\); and \(f\) is an \(M\)-th power, so it vanishes to order \(M\) at every rational point. Zeros are at most poles, which gives \(M(N-1)\le\ell M+nq\), i.e. \(N-1\le\ell+nq/M\), and the two terms balance at \(M\approx\sqrt q\).
-2. *The “determinant principle” over the integers* ([[divisibility-versus-size]]). If a non-zero integer \(\Delta\) is divisible by \(p^{e_p}\) for every prime \(p\) in a set \(S\), then
+A non-zero integer has absolute value at least \(1\). Together with divisibility, this trivial remark gives an upper bound for a sum over primes: if a non-zero integer \(\Delta\) is divisible by \(p^{e_p}\) for every prime \(p\) in a set \(S\), then \(\prod_{p\in S}p^{e_p}\) divides \(\Delta\), and so
 \[
 \sum_{p\in S}e_p\log p\le\log|\Delta| .
 \]
-\(\Delta\) is often the determinant of an integer matrix; being non-zero means \(|\Delta|\ge1\), the arithmetic version of “zeros at most poles”. Each prime contributes its divisibility once, without amplification: this is “multiplicity one”.
+Divisibility is a statement about each prime separately, size is a statement about real numbers; the inequality connects the two, and it always bounds the primes from above, which is the direction the previous section needs ([[divisibility-versus-size]]). Often \(\Delta\) is the determinant of an integer matrix, and "non-zero" comes from the invertibility of the matrix. This is the arithmetic version of "the number of zeros does not exceed the number of poles" over a finite field, except that each prime is counted once: multiplicity one.
 
-The [[weil-positivity-criterion|Weil positivity criterion]] says that RH is equivalent to the non-negativity of the Weil functional of the explicit formula on all test functions of the form \(f*\tilde f\). Our reading of step 4's “\(W(1_S)\ge0\) from a determinant” is: write the Weil functional at some test function as the logarithm of a non-zero determinant, and deduce its sign from that {{status:unverified}}.
+Chebyshev took \(\Delta=\binom{2n}n\): every prime in \((n,2n]\) divides \((2n)!\) and not \((n!)^2\), and \(\binom{2n}n\le4^n\), so \(\sum_{n<p\le2n}\log p\le2n\log2\) ([[chebyshev-erdos-divisibility]]). For \(\Delta=n!\) both sides of the inequality can be computed exactly. By Legendre's formula the exponent of \(p\) in \(n!\) is \(\sum_{i\ge1}\lfloor n/p^i\rfloor\), so
+\[
+\log n!=\sum_{r\le n}\Lambda(r)\Bigl\lfloor\frac nr\Bigr\rfloor .
+\]
+Without the floors the right side would be \(n\sum_{r\le n}\Lambda(r)/r=\sum_{r\le n}\Lambda(r)(n/r-1)+\psi(n)\), which is \(G(n)+\psi(n)\) up to the main terms. The floors cost \(\sum_{r\le n}\Lambda(r)\{n/r\}\). By Stirling's formula \(\log n!=n\log n-n+O(\log n)\) and by \(\sum_{r\le n}\Lambda(r)/r=\log n-\gamma+o(1)\), a consequence of the prime number theorem, this cost is \((1-\gamma+o(1))\,n\): as large as \(\psi(n)\) itself, so that all information about \(\psi(n)-n\) drowns in the fractional parts. This is why Chebyshev's method gives \(c_1n\le\psi(n)\le c_2n\) and no more.
 
-## Intuition
+To get past this obstacle, a better "integer" \(\Delta\) should satisfy three conditions:
 
-The determinant of an integer matrix is an integer; if it is non-zero, its absolute value is at least 1. If one also knows that it is divisible by many prime powers, one gets an upper bound for a sum over primes, in exactly the direction RH needs. The difficulty is strength: with “non-zero” alone each prime contributes to first order, the error is as large as the main term, and only Chebyshev-type constant precision results. Stepanov's trick is in step 3: the Frobenius map makes \(f\) agree at rational points with the much smaller \(\delta(f)\), so vanishing to order \(M\) is paid for by the dimension of a space rather than by \(M\) times the degree. Over the integers there is no Frobenius and no differentiation in the arithmetic direction, which is why the announcement says that multiplicity is hard to find over the integers; the route's answer is to win multiplicity with a chain of theta lifts ([[iterated-lifts-multiplicity-idea]]).
+(W1) the exponent of \(p^h\) in \(\Delta\) is a smooth function of \(p^h\), such as the ramp \((x/p^h-1)_+\), with no floors, or with a negligible cost of rounding;
+
+(W2) \(\log|\Delta|\) is known with an error smaller than its linear term by a factor of about \(x^{-1/2}\), where \(x\) is the scale at which the primes are tested;
+
+(W3) the primes that occur are all primes, or a set of primes that can be related to all primes.
+
+The object the route claims to construct satisfies all three, but it is not an integer: it is a family of linear maps between lattices. The next section treats (W1): complex-multiplication curves give smooth exponents of divisibility at inert primes, and summing them over the primes produces exactly \(G\) and its twists, while (W3) comes from averaging over characters ([[invariant-derivation-cm-idea]]). The section after it replaces numbers by lattices; the inequality above becomes Bost's slope inequality, and the precision in the size that (W2) asks for comes from there ([[bost-slope-idea]]). What is still missing is amplification: an argument with multiplicity one gives only constant precision; how multiplicity is won is the subject of [[iterated-lifts-multiplicity-idea]].
 
 ## Examples
 
-**Multiplicity one: Hilbert determinants.** Let \(H_n=\bigl(1/(i+j+1)\bigr)_{0\le i,j<n}\) and \(d_n=\operatorname{lcm}(1,\dots,2n-1)\). Then \(d_nH_n\) is an integer matrix with non-zero determinant, so \(d_n^n\det H_n\) is a positive integer:
+For \(n=10\): \(\binom{20}{10}=184756=2^2\cdot11\cdot13\cdot17\cdot19\). The product of the primes in \((10,20]\) is \(46189\), and \(\log46189=10.74\) does not exceed \(\log184756=12.13\), which in turn does not exceed \(20\log2=13.86\). By Kummer's rule on carries, \(3\), \(5\) and \(7\) do not divide \(\binom{20}{10}\): adding \(10\) to itself produces no carry in these bases.
 
-| \(n\) | \(\det H_n\) | \(d_n\) | \(d_n^n\det H_n\) |
+The cost of the floors can be computed directly:
+
+| \(n\) | \(\sum_{r\le n}\Lambda(r)\{n/r\}\) | \(\psi(n)-n\) | cost \(/n\) |
 |---|---|---|---|
-| 2 | \(1/12\) | 6 | 3 |
-| 3 | \(1/2160\) | 60 | 100 |
-| 4 | \(1/6048000\) | 420 | 5145 |
-| 5 | \(1/266716800000\) | 2520 | 381024 |
+| \(10\) | \(1.84\) | \(-2.17\) | \(0.184\) |
+| \(10^2\) | \(34.8\) | \(-5.95\) | \(0.348\) |
+| \(10^3\) | \(416.6\) | \(-3.32\) | \(0.417\) |
+| \(10^4\) | \(4237.5\) | \(13.40\) | \(0.424\) |
+| \(10^5\) | \(42327.0\) | \(51.56\) | \(0.423\) |
 
-From “at least 1” we get \(n\log d_n\ge\log(1/\det H_n)\); since \(\log d_n=\psi(2n-1)\), for example \(4\psi(7)=24.16\ge15.62\) at \(n=4\). With the classical formula for \(\det H_n\) this gives \(\psi(N)\ge(\log2)N-O(1)\): a lower bound, with the constant \(\log2\), smaller than the constant 1 of the prime number theorem. §4.2 of the main-line paper tests further that raising the auxiliary polynomial to the \(m\)-th power does not improve this constant, because the degree and the order of vanishing grow in the same proportion.
-
-**The balance over a finite field.** Take an elliptic curve (\(g=1\)) and \(q=7^4=2401\), \(q_0=49>(g+1)^2\). Stepanov–Bombieri with \(M=q_0\) gives \(N\le q+3\sqrt q=2548\) (the sharp Hasse–Weil bound is \(q+1+2\sqrt q=2500\)). With multiplicity one only (\(M=1\)), the same argument gives \(N-1\le3q+2=7205\), and the main term is already too large.
+The last column tends to \(1-\gamma=0.4228\). For \(n=10\) and \(n=100\) the quantity one wants to see, \(\psi(n)-n\), is of the same order as the cost of the floors (a factor of about six at \(n=100\)); from \(n=10^3\) on it is two to three orders of magnitude smaller.
 
 ## Role in this problem
 
-This is the starting point of Part II, “Where the idea comes from”: the chapters [Stepanov's method over finite fields](#/book/o-stepanov) and [Chebyshev's divisibility argument and integer determinants](#/book/o-chebyshev) treat the two pieces of classical mathematics above, and the chapter [Slopes of lattices and Bost's slope inequality](#/book/o-slopes) generalises “a non-zero determinant” to maps between lattices. In the development this role is played by the slope inequality and the top inequality, not by any named determinant.
-
-## Common pitfalls
-
-- **Thinking “the Stepanov determinant” is an object of the development.** No reconstruction has found it; it is a phrase from the process of discovery.
-- **Taking “multiplicity one” for a useless argument.** It gives Chebyshev-type bounds, correct but not strong enough; the question is how to amplify it.
-- **Taking Weil positivity for a step of the proof.** The positivity of steps 4 and 6 is replaced in the final proof by the windowed Landau criterion.
+The two pieces of classical mathematics of this section are developed in the chapter [Chebyshev's divisibility argument and integer determinants](#/book/o-chebyshev), and their model over finite fields in the chapter [Stepanov's method over finite fields](#/book/o-stepanov). On the route, "a non-zero integer is at least \(1\)" is replaced by the slope inequality for injective maps between lattices ([slopes of lattices and Bost's slope inequality](#/book/o-slopes)), and the inequalities (A1)–(A7) of the accounting chapter are its form for a family of lattices ([[seven-inequalities]]).
 
 ## Sources
 
-- Announcement (alpoge-remark), p. 2 (the Siegel-type argument), p. 3 (the “natively automorphic” determinant), timeline steps 1, 4, 7.
-- Code-map guide (paper-jaswal-zenodo) §7 Table 3, steps 1, 4, 7 (`ch_top`, `comult_unitary`).
-- Zeta-case guide (paper-rubinstein-zeta) §I.2 (inequality (I.6)), §I.9.
-- Main-line paper (paper-adriazola-route) §3.1 Theorem 3.1 (the five-step proof of Stepanov–Bombieri), §3.3 Proposition 3.4 (Hilbert determinant), §4.2 Proposition 4.3 (the test with Selberg integrals).
-- Stepanov 1969; Bombieri's reformulation of Stepanov's method (1973), by the standard literature.
-- Numerical values: \(\det H_n\) computed by us with sympy.
+- Chebyshev 1852; Legendre 1808 (the exponent of a prime in \(n!\)); Davenport 2000 (Chebyshev's estimates).
+- paper-rubinstein-zeta §I.2 (the inequalities (I.6), (I.7) and (W1)–(W3)).
+- paper-adriazola-route §3.3 (primes from an integer determinant, Proposition 3.4).
+- alpoge-remark, items 1 and 4 of the timeline ("Stepanov determinant"); paper-rubinstein-zeta §I.9 and paper-jaswal-zenodo Table 3 for the correspondence of these items.
+- Numerics computed exactly in Python.

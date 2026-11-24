@@ -38,7 +38,7 @@ Mathlib 不是从级数出发、一步步延拓，而是先对 \(\mathbb Z/N\mat
 
 ## 在本问题中的作用
 
-**末端只用这些事实。** 本站在 comparator 中核验的末端推导（[[endgame-reduction]]）只导入 Mathlib，用到的 \(L\) 函数事实全部来自上面几条：模 1 给出 \(\zeta\)、改变模数的 Euler 因子关系、\(L=\Lambda/\gamma_\chi\)、本原特征的函数方程 {{status:certified}}。它们连同 \(\zeta\) 的函数方程与 \(\Gamma\) 的性质，编号为[[standard-facts-m1-m10|标准事实 (M1)–(M10)]]。第 5 条不在本站的证明中；它对 \(\zeta\) 的形式 `riemannZeta_ne_zero_of_one_le_re`（同一文件）被归档中 RH 的第二条推导用到（[[rh-second-route]]）{{status:code-review}}。
+**末端只用这些事实。** 本站在 comparator 中核验的末端推导（[[endgame-reduction]]）只导入 Mathlib，用到的 \(L\) 函数事实全部来自上面几条：模 1 给出 \(\zeta\)、改变模数的 Euler 因子关系、\(L=\Lambda/\gamma_\chi\)、本原特征的函数方程 {{status:certified}}。它们连同 \(\zeta\) 的函数方程与 \(\Gamma\) 的性质，编号为[[endgame-reduction|标准事实 (M1)–(M10)]]。第 5 条不在本站的证明中；它对 \(\zeta\) 的形式 `riemannZeta_ne_zero_of_one_le_re`（同一文件）被归档中 RH 的第二条推导用到（[[rh-from-right-half-plane]]）{{status:code-review}}。
 
 **最终陈述只需要这一个文件。** 四个最终命题（[[statements-file]]）用到的 Mathlib 名字 `riemannZeta`、`DirichletCharacter`、`DirichletCharacter.LFunction`、`DirichletCharacter.IsPrimitive` 都可经由这个文件得到：它导入 `LSeries.ZMod`，后者导入 `LSeries.RiemannZeta`。归档的 `Statements.lean` 写的是 `import Mathlib`；社区仓库的一个合并请求说明，把这一行收窄为 `import Mathlib.NumberTheory.LSeries.DirichletContinuation`，定义一字不改。本站没有逐行核对社区版的文件 {{status:unverified}}。
 

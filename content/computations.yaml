@@ -41,12 +41,12 @@ computations:
     scale: "\\(\\zeta\\) 与模 3 到 13 的全部 37 个非平凡本原特征，共 38 个函数；每个方盒的高度范围是 \\([-30,30]\\)；边界上共计算了 227,088 个函数值。"
     method: "辐角原理：沿方盒的边界追踪 \\(\\arg f\\)，绕数就是盒中零点的个数；\\(\\zeta\\) 取 \\(f(s)=(s-1)\\zeta(s)\\) 以去掉极点。步长自适应，保证每一步辐角的变化小于 0.4，并记录边界上 \\(|f|\\) 的最小值。作为对照，同一个程序在包含临界线的方盒 \\([0.49,3]\\times[-30,30]\\) 中数出线上的零点，说明它确实看得见零点。mpmath，15 位有效数字。"
     result: "38 个函数在 \\([0.51,3]\\times[-30,30]\\) 中的零点个数全是 0，绕数离最近整数的距离不超过 \\(6\\times10^{-14}\\)。包含临界线的方盒中共数出 998 个零点：\\(\\zeta\\) 是 6 个（\\(\\pm14.13\\)、\\(\\pm21.02\\)、\\(\\pm25.01\\)），各个 \\(L\\) 函数在 16 到 31 个之间。边界上 \\(|f|\\) 的最小值约为 0.011。"
-    meaning: "这是开发的深部陈述（[[deep-statement-every-character]]：\\(\\operatorname{Re}s>\\tfrac12\\) 中不为零）在有限方盒中的数值样本。盒子之外的高度、\\(0.5<\\operatorname{Re}s<0.51\\) 的窄条和更大的模数都没有覆盖。它让陈述的含义具体化，不检验开发的任何一步，也不是 GRH 的证据：这个范围内的 GRH 早已被严格的计算验证过。"
+    meaning: "这是开发的深部陈述（[[zf-statement]]：\\(\\operatorname{Re}s>\\tfrac12\\) 中不为零）在有限方盒中的数值样本。盒子之外的高度、\\(0.5<\\operatorname{Re}s<0.51\\) 的窄条和更大的模数都没有覆盖。它让陈述的含义具体化，不检验开发的任何一步，也不是 GRH 的证据：这个范围内的 GRH 早已被严格的计算验证过。"
     script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/dirichlet_checks.py boxes 13 30"
     output: scripts/computations/out/dirichlet_boxes.txt
     figure: figures/l-functions-line.svg
     figure_caption: "\\(|L(\\tfrac12+it,\\chi)|\\) 在 \\(0\\le t\\le30\\) 上，\\(\\chi\\) 取模 4、模 5（实）与模 3 的本原特征：降到 0 的地方就是临界线上的零点。"
-    concepts: [grh-dirichlet, deep-statement-every-character, dirichlet-l-function, zf-statement]
+    concepts: [grh-dirichlet, zf-statement, dirichlet-l-function, zf-statement]
 
   - id: g-function-bound
     part: part-statement
@@ -71,12 +71,12 @@ computations:
     scale: "一个周期 \\([2^{40},2^{41}]\\)，在 \\(\\log_2x\\) 上取 200,000 步；闭式与定义式在 3 个点上对照。"
     method: "按定义 \\(G_f(x)=\\sum_{n\\le x}b_n(x/n-1)+x\\,\\tfrac{f'}{f}(1)\\)（\\(-f'/f(s)=\\sum_kb_{2^k}2^{-ks}\\)，\\(b_{2^k}=-2^{3k/4}\\log2\\)）直接求和，与闭式比较；在一个周期上用梯形法求 \\(\\log_2x\\) 上的平均值。双精度浮点。"
     result: "闭式与定义式一致（相对差小于 \\(10^{-14}\\)）。最小值 5.313387，最大值 5.373232，平均值 5.333333，与 \\(16/3\\) 相符；处处为正。"
-    meaning: "系数 \\(b_n\\) 全是负的，\\(G_f\\) 却处处为正并且像 \\(x^{3/4}\\) 那样增长：起作用的是实零点处留数的符号，不是系数的符号（[[positive-residue-real-zeros]]）。所以对任何 \\(\\theta<\\tfrac34\\)，上界 \\(G_f(x)\\le Cx^\\theta\\) 在足够远的每个窗口上都不成立，与判据一致。这是对 [[windowed-landau-criterion]] 一页中例子的数值核对。"
+    meaning: "系数 \\(b_n\\) 全是负的，\\(G_f\\) 却处处为正并且像 \\(x^{3/4}\\) 那样增长：起作用的是实零点处留数的符号，不是系数的符号（[[windowed-landau-criterion]]）。所以对任何 \\(\\theta<\\tfrac34\\)，上界 \\(G_f(x)\\le Cx^\\theta\\) 在足够远的每个窗口上都不成立，与判据一致。这是对 [[windowed-landau-criterion]] 一页中例子的数值核对。"
     script: "python3 -I scripts/computations/landau_toy.py"
     output: scripts/computations/out/landau_toy.txt
     figure: figures/landau-toy.svg
     figure_caption: "\\(G_f(x)/x^{3/4}\\) 在三个周期 \\(2^{40}\\le x\\le2^{43}\\) 上：以 \\(\\log_2x\\) 为周期地在 5.31 与 5.37 之间摆动，平均值是实零点处的留数 \\(16/3\\)。"
-    concepts: [windowed-landau-criterion, landau-nonnegative-coefficients, positive-residue-real-zeros]
+    concepts: [windowed-landau-criterion, landau-nonnegative-coefficients, windowed-landau-criterion]
 
   - id: hasse-weil
     part: part-origins

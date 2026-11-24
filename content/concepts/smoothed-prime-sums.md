@@ -29,7 +29,7 @@ G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x .
 
 在 \(x\) 一侧平滑，等于在 \(s\) 一侧让核衰减得更快。截断用的是衰减最慢的核 \(1/s\)，代价是零点和只条件收敛、函数有跳跃；积分一次换来 \(|s|^{-2}\) 的衰减，零点和绝对收敛，函数 Lipschitz 连续。斜坡权与 Riesz 权同样光滑，区别只在核的第二个极点放在 \(s=1\) 还是 \(s=-1\)。放在 \(s=1\)，零点项就带上因子 \(\frac1{1-\rho}\)，实零点 \(\beta\in(0,1)\) 的项 \(x^\beta/\bigl(\beta(1-\beta)\bigr)\) 变为正。对 \(\zeta\) 这无关紧要，它在 \((0,1)\) 上没有实零点；对实特征的 \(L\) 函数以及它们的正组合，这正是单侧判据需要的：一个实零点会把斜坡和往上推，所以一个上界就能排除它，而在另外三种权重下需要的是下界。
 
-为什么只积分一次？再积分一次，核衰减得更快，函数更光滑，但离 \(\psi\) 越远，从加权和的界回到逐点信息就越间接。一阶光滑已经给出判据要的三样东西：零点和绝对收敛、\(|G(x)|\le Bx\)、Lipschitz 界。Lipschitz 常数是 \(O(1)\)，所以 \(G\) 在相距不超过 \(\sqrt x\) 的两点上取值相差 \(O(\sqrt x)\)，逐点的上界 \(G(x)\le Cx^{1/2+\varepsilon}\) 因此可以换成 \(x\) 附近采样点上的加权平均的上界。另一种写法是在 \([x/2,x]\) 上取间距约 \(\sqrt x\) 的等距采样点，共约 \(\sqrt x\) 个：它们的平均与 \(G\) 的一个积分平均只差 \(O(\sqrt x)\)，而这个积分平均的 Mellin 变换与 \(G\) 的有相同的极点，留数只乘上一个在实轴上为正的因子（[[sampled-window-criterion]]）。
+为什么只积分一次？再积分一次，核衰减得更快，函数更光滑，但离 \(\psi\) 越远，从加权和的界回到逐点信息就越间接。一阶光滑已经给出判据要的三样东西：零点和绝对收敛、\(|G(x)|\le Bx\)、Lipschitz 界。Lipschitz 常数是 \(O(1)\)，所以 \(G\) 在相距不超过 \(\sqrt x\) 的两点上取值相差 \(O(\sqrt x)\)，逐点的上界 \(G(x)\le Cx^{1/2+\varepsilon}\) 因此可以换成 \(x\) 附近采样点上的加权平均的上界。另一种写法是在 \([x/2,x]\) 上取间距约 \(\sqrt x\) 的等距采样点，共约 \(\sqrt x\) 个：它们的平均与 \(G\) 的一个积分平均只差 \(O(\sqrt x)\)，而这个积分平均的 Mellin 变换与 \(G\) 的有相同的极点，留数只乘上一个在实轴上为正的因子（[[windowed-landau-criterion]]）。
 
 ## 例子
 
@@ -53,7 +53,7 @@ G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x .
 
 在素数分布的理论中，平滑是推导显式公式与误差项的标准手段：它让零点和绝对收敛，把跳跃的问题与零点的问题分开。平滑不改变问题的强度。黎曼猜想等价于 \(\psi(x)=x+O(x^{1/2+\varepsilon})\)（[[rh-and-prime-error]]），也等价于 \(G(x)=O(x^{1/2+\varepsilon})\)：一个方向由 \(G\) 的显式公式，另一个方向是因为这个界使 \(G\) 的 Mellin 变换在 \(\operatorname{Re}s>\tfrac12+\varepsilon\) 上绝对收敛，于是 \(-\zeta'/\zeta\) 在那里除 \(s=1\) 外没有极点。
 
-证明路线选的是斜坡权。[[smoothed-chebyshev-functions|平滑 Chebyshev 函数]] \(G\) 与 \(G_\chi\) 的 Mellin 变换是 \(-L'/L\) 除以 \(s(s-1)\) 再加上抵消 \(s=1\) 处极点的项，在零点处有显式的留数（[[mellin-transform-chebyshev]]）。[[windowed-landau-criterion]] 要求 \(|H(x)|\le Bx\) 与实极点处留数为正，斜坡权同时给出这两条（[[positive-residue-real-zeros]]）；此后的工作都是为了证明加权组合 \(G_\Lambda\)（[[weighted-g-lambda]]）在窗口上的上界（[[window-inequality]]）。这条路线怎样选定了这个权重，见[[lambda-smoothing-idea]]。
+证明路线选的是斜坡权。[[smoothed-chebyshev-functions|平滑 Chebyshev 函数]] \(G\) 与 \(G_\chi\) 的 Mellin 变换是 \(-L'/L\) 除以 \(s(s-1)\) 再加上抵消 \(s=1\) 处极点的项，在零点处有显式的留数（[[mellin-transform-chebyshev]]）。[[windowed-landau-criterion]] 要求 \(|H(x)|\le Bx\) 与实极点处留数为正，斜坡权同时给出这两条（[[windowed-landau-criterion]]）；此后的工作都是为了证明加权组合 \(G_\Lambda\)（[[level]]）在窗口上的上界（[[window-inequality]]）。这条路线怎样选定了这个权重，见[[lambda-smoothing-idea]]。
 
 ## 常见误区
 

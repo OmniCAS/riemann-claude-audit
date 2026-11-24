@@ -55,7 +55,7 @@
 
 素数分布的问题，在解析数论里几乎总是以 \(\Lambda\) 为权来问。命题 2 是关键：\(\sum_{n\le x}\Lambda(n)\) 的 Mellin 变换就是 \(-\zeta'/\zeta\) 除以 \(s\)，它的极点在 \(\zeta\) 的零点处，误差 \(\sum_{n\le x}\Lambda(n)-x\) 的大小因此由零点的实部决定（[[explicit-formula]]）。黎曼猜想等价于这个误差是 \(O(x^{1/2+\varepsilon})\)（[[rh-and-prime-error]]）。对 Dirichlet 特征 \(\chi\)，以 \(\Lambda(n)\chi(n)\) 为系数的级数是 \(-L'/L(s,\chi)\)，起同样的作用。
 
-证明路线从[[smoothed-chebyshev-functions|平滑 Chebyshev 函数]] \(G\) 与 \(G_\chi\) 出发，它们是以 \(\Lambda(n)\) 与 \(\Lambda(n)\operatorname{Re}\chi(n)\) 为系数的光滑和；由命题 2，它们的 Mellin 变换的极点恰在零点处（[[mellin-transform-chebyshev]]），这是[[windowed-landau-criterion]]的出发点。路线最后要证明的[[window-inequality]]，控制的是这类和的一个系数非负的组合（[[weighted-g-lambda]]）。命题 3 后面“整数对大小”的论证，是讲思想来源的各章 Chebyshev 一章的原型（[[chebyshev-erdos-divisibility]]）。
+证明路线从[[smoothed-chebyshev-functions|平滑 Chebyshev 函数]] \(G\) 与 \(G_\chi\) 出发，它们是以 \(\Lambda(n)\) 与 \(\Lambda(n)\operatorname{Re}\chi(n)\) 为系数的光滑和；由命题 2，它们的 Mellin 变换的极点恰在零点处（[[mellin-transform-chebyshev]]），这是[[windowed-landau-criterion]]的出发点。路线最后要证明的[[window-inequality]]，控制的是这类和的一个系数非负的组合（[[level]]）。命题 3 后面“整数对大小”的论证，是讲思想来源的各章 Chebyshev 一章的原型（[[chebyshev-erdos-divisibility]]）。
 
 ## 常见误区
 

@@ -31,7 +31,7 @@ More generally, take \(n\) equally spaced points \(z_j=2e^{2\pi ij/n}\) for \(1\
 
 ## Role in this problem
 
-In [[log-free-zero-density|log-free density estimation]], take \(z_j=(s-\rho_j)^{-1}\), so that a nearest zero gives the largest modulus. The power-sum bound controls a derivative of some order, allowing large-value estimates on the series side to be used. The [[taylor-window-lemmas|window derivative estimates]] in [the proof route](#/book/part-statement) compare the nearest-pole contribution with the window bound. The signs for real poles and conjugate pairs enter through the [[pole-location-lemmas|pole analysis]]. Both arguments raise the order to magnify contributions from close poles. The power-sum bound gives a modulus, as needed for density estimates based on absolute values. A one-sided window bound requires the selected derivative to be large with the appropriate sign.
+In [[log-free-zero-density|log-free density estimation]], take \(z_j=(s-\rho_j)^{-1}\), so that a nearest zero gives the largest modulus. The power-sum bound controls a derivative of some order, allowing large-value estimates on the series side to be used. The [[windowed-landau-pole-data|window derivative estimates]] in [the proof route](#/book/part-statement) compare the nearest-pole contribution with the window bound. The signs for real poles and conjugate pairs enter through the [[windowed-landau-pole-data|pole analysis]]. Both arguments raise the order to magnify contributions from close poles. The power-sum bound gives a modulus, as needed for density estimates based on absolute values. A one-sided window bound requires the selected derivative to be large with the appropriate sign.
 
 ## Sources
 

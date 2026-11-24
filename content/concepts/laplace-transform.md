@@ -41,7 +41,7 @@ F(s)=\frac12\left(\frac{1}{s-1-i}+\frac{1}{s-1+i}\right)
 
 若 \(\psi(x)-x=O(x^\theta)\)，上式左边便在 \(\operatorname{Re}s>\theta\) 内全纯。这给出由素数误差推出无零点区域的一个方向，见[[rh-and-prime-error]]。
 
-[证明路线](#/book/part-statement)的[[taylor-window-lemmas|窗口估计]]取 \(g(u)=H(e^u)\)，其中 \(H\) 是平滑素数幂和的组合。实点 \(\sigma\) 处带交错符号的第 \(k\) 个 Taylor 系数，是 \(g(u)e^{-\sigma u}u^k/k!\) 的积分。若 \(|g(u)|\le B e^{au}\)，取 \(\sigma>a\)，用于控制尾部的核为 \(e^{-(\sigma-a)u}u^k/k!\)。将它归一化为密度后，均值为 \((k+1)/(\sigma-a)\)，标准差为 \(\sqrt{k+1}/(\sigma-a)\)。因此可以选取一段阶数，使核的主要质量落在给定的对数窗口内，再用[[windowed-landau-criterion|窗口判据]]把系数的积分估计与极点给出的估计相比较。
+[证明路线](#/book/part-statement)的[[windowed-landau-pole-data|窗口估计]]取 \(g(u)=H(e^u)\)，其中 \(H\) 是平滑素数幂和的组合。实点 \(\sigma\) 处带交错符号的第 \(k\) 个 Taylor 系数，是 \(g(u)e^{-\sigma u}u^k/k!\) 的积分。若 \(|g(u)|\le B e^{au}\)，取 \(\sigma>a\)，用于控制尾部的核为 \(e^{-(\sigma-a)u}u^k/k!\)。将它归一化为密度后，均值为 \((k+1)/(\sigma-a)\)，标准差为 \(\sqrt{k+1}/(\sigma-a)\)。因此可以选取一段阶数，使核的主要质量落在给定的对数窗口内，再用[[windowed-landau-criterion|窗口判据]]把系数的积分估计与极点给出的估计相比较。
 
 这些位置和宽度可以直接由积分算出。对 \(\lambda>0\)，逐次分部积分给出 \(\int_0^\infty u^ke^{-\lambda u}\,du=k!/\lambda^{k+1}\)。分别把次数提高一和二，就得到归一化后的前两个矩。比如当 \(\sigma-a=2\)、\(k=99\) 时，核的均值是 \(50\)，标准差是 \(5\)。窗口两端若分别在 \(35\) 和 \(65\)，它至少容纳这份密度的 \(8/9\)，这是由方差直接给出的界。
 

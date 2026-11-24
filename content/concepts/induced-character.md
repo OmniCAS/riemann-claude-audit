@@ -27,7 +27,7 @@
 
 ## 在本问题中的作用
 
-从本原特征推到一切特征时，要求两边关于极点的例外对得上。陈述 (ZF) 对本原特征只在 \(\psi=\mathbf 1_1\) 时除去 \(s=1\)（[[zf-statement]]）；对一切特征的陈述在 \(\chi=\mathbf 1_N\) 时除去 \(s=1\)。因为提升是单射，\(\chi\neq\mathbf 1_N\) 时诱导它的 \(\chi^*\neq\mathbf 1_1\)，于是对非主的 \(\chi\)，\(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 中的零点就是 \(L(s,\chi^*)\) 的零点，(ZF) 排除它们（[[zf-implies-zf-star]]、[[l-function-imprimitive-factors]]）。
+从本原特征推到一切特征时，要求两边关于极点的例外对得上。陈述 (ZF) 对本原特征只在 \(\psi=\mathbf 1_1\) 时除去 \(s=1\)（[[zf-statement]]）；对一切特征的陈述在 \(\chi=\mathbf 1_N\) 时除去 \(s=1\)。因为提升是单射，\(\chi\neq\mathbf 1_N\) 时诱导它的 \(\chi^*\neq\mathbf 1_1\)，于是对非主的 \(\chi\)，\(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 中的零点就是 \(L(s,\chi^*)\) 的零点，(ZF) 排除它们（[[zf-statement]]、[[l-function-imprimitive-factors]]）。
 
 证明路线后面各章的特征通常是不同模数的特征之积，例如宿主域给出的扭 \(\xi\,(\cdot/q)^i(\cdot/d)^j\)，都要先提升到公共的模数（[[twists-zero-free-boxes]]、[[twist-form]]）。由上面的导子公式，这些扭的导子由 \(f\)、\(i\)、\(j\) 决定；更换模数不改变诱导的本原特征，因而不改变 \(L\) 函数在临界带中的零点（[[level-change]]）。
 

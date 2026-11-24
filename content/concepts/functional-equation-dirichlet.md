@@ -64,7 +64,7 @@ L(-2,\chi_{-4})=4^{5/2}\cdot2(2\pi)^{-3}\cdot\Gamma(3)\cos\pi\cdot L(3,\chi_{-4}
 
 函数方程使广义黎曼猜想可以写成半平面上的非零性：对每个特征，\(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 上没有零点（主特征除去 \(s=1\)），等价于全部非平凡零点在临界线上（[[grh-dirichlet]]）。
 
-[证明路线](#/book/part-statement)的末端推导正是这样使用它（[[critical-line-primitive]]）。设 \(\psi\) 本原，\(0<\operatorname{Re}s<\tfrac12\)，\(L(s,\psi)=0\)。\(\bar\psi\) 与 \(\psi\) 导子相同，也是本原的；由上面的反射，\(L(1-s,\bar\psi)=0\)，而 \(\operatorname{Re}(1-s)>\tfrac12\)，与半平面上的非零性矛盾。这一步只用到“一边为零推出另一边为零”，根数的值、它不为零或模为 \(1\) 都用不到。非本原特征先换成诱导它的本原特征，因为两者在临界带中零点相同（[[l-function-imprimitive-factors]]、[[critical-line-all]]）。同一个反射也用来比较不同写法的广义黎曼猜想：只对临界带陈述的形式，加上函数方程对 \(\operatorname{Re}s\le0\) 的描述，等价于对全部非平凡零点陈述的形式（[[formal-conjectures-statements]]）。
+[证明路线](#/book/part-statement)的末端推导正是这样使用它（[[critical-line-all]]）。设 \(\psi\) 本原，\(0<\operatorname{Re}s<\tfrac12\)，\(L(s,\psi)=0\)。\(\bar\psi\) 与 \(\psi\) 导子相同，也是本原的；由上面的反射，\(L(1-s,\bar\psi)=0\)，而 \(\operatorname{Re}(1-s)>\tfrac12\)，与半平面上的非零性矛盾。这一步只用到“一边为零推出另一边为零”，根数的值、它不为零或模为 \(1\) 都用不到。非本原特征先换成诱导它的本原特征，因为两者在临界带中零点相同（[[l-function-imprimitive-factors]]、[[critical-line-all]]）。同一个反射也用来比较不同写法的广义黎曼猜想：只对临界带陈述的形式，加上函数方程对 \(\operatorname{Re}s\le0\) 的描述，等价于对全部非平凡零点陈述的形式（[[formal-conjectures-statements]]）。
 
 ## 常见误区
 

@@ -54,7 +54,7 @@
 
 Mertens 估计是素数和的初等上界，在解析数论中随处可用；第三个估计的常数 \(e^{\gamma}\) 也出现在黎曼猜想的等价形式里，例如 Robin 的除数和不等式（[[robin-criterion]]）。
 
-在证明路线中，(1) 是[[smoothed-chebyshev-functions]]所用的四条经典事实之一。在相邻两个整数之间，\(G'(x)=\sum_{n\le x}\Lambda(n)/n-\log x+\gamma\)，由 (1) 有界，所以 \(|G(x)-G(y)|\le K|x-y|\)，并与 Chebyshev 估计一起给出 \(|G(x)|\le Bx\)。对 \(G_\chi\) 用的是特征版本的有界性。前者是[[windowed-landau-criterion]]的假设 \(|H(x)|\le Bx\) 的来源，后者让窗口上的上界可以只在稀疏的采样点上检验（[[sampled-window-criterion]]）。同一个导数公式还说明 \(G\) 在每个区间 \([n,n+1)\) 上是凹函数，若有内部极大点就在 \(x=e^{A(n)+\gamma}\)，\(A(n)=\sum_{m\le n}\Lambda(m)/m\)；[计算一栏](#/computations?at=g-function-bound)正是用这一点把 \(G\) 的极值算到 \(10^7\)。
+在证明路线中，(1) 是[[smoothed-chebyshev-functions]]所用的四条经典事实之一。在相邻两个整数之间，\(G'(x)=\sum_{n\le x}\Lambda(n)/n-\log x+\gamma\)，由 (1) 有界，所以 \(|G(x)-G(y)|\le K|x-y|\)，并与 Chebyshev 估计一起给出 \(|G(x)|\le Bx\)。对 \(G_\chi\) 用的是特征版本的有界性。前者是[[windowed-landau-criterion]]的假设 \(|H(x)|\le Bx\) 的来源，后者让窗口上的上界可以只在稀疏的采样点上检验（[[windowed-landau-criterion]]）。同一个导数公式还说明 \(G\) 在每个区间 \([n,n+1)\) 上是凹函数，若有内部极大点就在 \(x=e^{A(n)+\gamma}\)，\(A(n)=\sum_{m\le n}\Lambda(m)/m\)；[计算一栏](#/computations?at=g-function-bound)正是用这一点把 \(G\) 的极值算到 \(10^7\)。
 
 ## 常见误区
 

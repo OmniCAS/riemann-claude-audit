@@ -28,7 +28,7 @@
 \operatorname{ord}_{s_0}L(s,\chi)=\operatorname{ord}_{s_0}\Lambda(s,\chi)+\begin{cases}1,&s_0\in\{-\mathfrak a,-\mathfrak a-2,\dots\},\\0,&\text{其他}.\end{cases}
 \]
 
-第二，在右半平面 \(\operatorname{Re}s>0\) 上，\((s+\mathfrak a)/2\) 的实部为正，不是 \(\Gamma\) 的极点，所以 \(\gamma_\chi(s)\) 有限且不为零（[[gamma-factor-nonvanishing]]）。因此在 \(\operatorname{Re}s>0\) 上 \(L(s,\chi)\) 与 \(\Lambda(s,\chi)\) 的零点相同、阶数相同；主特征的 \(L\) 函数在 \(s=1\) 的单极点也原样保留在 \(\Lambda\) 中。
+第二，在右半平面 \(\operatorname{Re}s>0\) 上，\((s+\mathfrak a)/2\) 的实部为正，不是 \(\Gamma\) 的极点，所以 \(\gamma_\chi(s)\) 有限且不为零（[[critical-line-all]]）。因此在 \(\operatorname{Re}s>0\) 上 \(L(s,\chi)\) 与 \(\Lambda(s,\chi)\) 的零点相同、阶数相同；主特征的 \(L\) 函数在 \(s=1\) 的单极点也原样保留在 \(\Lambda\) 中。
 
 第三，若 \(\chi\) 是非主的本原特征，\(\Lambda(s,\chi)\) 是整函数（它是 \(\theta\) 级数的 Mellin 变换，见[[functional-equation-dirichlet]]），并且由函数方程，它在 \(\operatorname{Re}s<0\) 与 \(\operatorname{Re}s=0\) 上都不为零。代入第一条：\(L(s,\chi)\) 在左半平面的零点恰是 \(s=-\mathfrak a-2k\)，都是单零点，这就是平凡零点；\(\Lambda\) 的零点恰是 \(L\) 的非平凡零点。
 
@@ -50,7 +50,7 @@
 
 ## 在本问题中的作用
 
-证明路线的末端推导在临界带中使用完全 L 函数。设 \(\psi\) 本原，\(0<\operatorname{Re}s<1\)，\(L(s,\psi)=0\)。由第二条 \(\Lambda(s,\psi)=0\)；函数方程给出 \(\Lambda(1-s,\bar\psi)=0\)；\(1-s\) 也在右半平面中，再用一次第二条得 \(L(1-s,\bar\psi)=0\)。若 \(\operatorname{Re}s<\tfrac12\)，则 \(\operatorname{Re}(1-s)>\tfrac12\)，这与半平面 \(\operatorname{Re}s>\tfrac12\) 上的非零性矛盾。所以半平面上的非零性推出临界带中的零点都在临界线上（[[critical-line-primitive]]、[[endgame-reduction]]）。这里只用到 \(\Gamma\) 因子在右半平面不为零，不涉及左半平面中的抵消。
+证明路线的末端推导在临界带中使用完全 L 函数。设 \(\psi\) 本原，\(0<\operatorname{Re}s<1\)，\(L(s,\psi)=0\)。由第二条 \(\Lambda(s,\psi)=0\)；函数方程给出 \(\Lambda(1-s,\bar\psi)=0\)；\(1-s\) 也在右半平面中，再用一次第二条得 \(L(1-s,\bar\psi)=0\)。若 \(\operatorname{Re}s<\tfrac12\)，则 \(\operatorname{Re}(1-s)>\tfrac12\)，这与半平面 \(\operatorname{Re}s>\tfrac12\) 上的非零性矛盾。所以半平面上的非零性推出临界带中的零点都在临界线上（[[critical-line-all]]、[[endgame-reduction]]）。这里只用到 \(\Gamma\) 因子在右半平面不为零，不涉及左半平面中的抵消。
 
 平滑 Chebyshev 函数的 Mellin 变换用的是普通的对数导数 \(L'/L\)，而不是完全 L 函数；它在 \(\operatorname{Re}s>0\) 中的极点直接来自 \(L(s,\chi)\) 与 \(L(s,\bar\chi)\) 的零点（[[dirichlet-l-function]]、[[smoothed-chebyshev-functions]]）。
 

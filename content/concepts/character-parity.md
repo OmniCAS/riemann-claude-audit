@@ -33,7 +33,7 @@
 
 ## 在本问题中的作用
 
-对 \(\operatorname{Re}s>0\)，\(\Gamma_{\mathbb R}(s+\mathfrak a)\) 的自变量 \((s+\mathfrak a)/2\) 实部为正，不是 \(\Gamma\) 的极点，而 \(\Gamma\) 没有零点，所以 \(\gamma_\chi(s)\) 有限且不为零（[[gamma-factor-nonvanishing]]）。因此在临界带中 \(L(s,\chi)\) 与完全 \(L\) 函数的零点相同，可以用函数方程把 \(\operatorname{Re}s<\tfrac12\) 的零点反射到 \(\operatorname{Re}s>\tfrac12\)；证明路线的末端推导正是这样从半平面上的非零性得到临界线上的结论（[[critical-line-primitive]]、[[endgame-reduction]]）。
+对 \(\operatorname{Re}s>0\)，\(\Gamma_{\mathbb R}(s+\mathfrak a)\) 的自变量 \((s+\mathfrak a)/2\) 实部为正，不是 \(\Gamma\) 的极点，而 \(\Gamma\) 没有零点，所以 \(\gamma_\chi(s)\) 有限且不为零（[[critical-line-all]]）。因此在临界带中 \(L(s,\chi)\) 与完全 \(L\) 函数的零点相同，可以用函数方程把 \(\operatorname{Re}s<\tfrac12\) 的零点反射到 \(\operatorname{Re}s>\tfrac12\)；证明路线的末端推导正是这样从半平面上的非零性得到临界线上的结论（[[critical-line-all]]、[[endgame-reduction]]）。
 
 奇偶性还在证明路线的其他地方出现。层级允许至多一个权重为 \(1\) 的特殊特征，它必须是奇的实特征（[[level]]）。惰性素数恒等式所用的虚二次域 \(\mathbb Q(\sqrt{-d})\)（\(d\equiv3\pmod4\) 为素数）的特征 \((\cdot/d)\) 是奇的（[[inert-prime-identity]]）。Galois 一侧按复共轭的特征值把模分成两部分，每部分由相应奇偶的特征控制（[[sign-decomposition]]、[[plus-part-to-characters]]）。
 

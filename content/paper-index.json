@@ -190,7 +190,6 @@
    "chapter 1": [],
    "section 1.1": [
     "windowed-landau-criterion",
-    "sampled-window-criterion",
     "balance-identity",
     "core-inequality",
     "bookkeeping-lemma",
@@ -215,7 +214,7 @@
    "section 2.1": [
     "smoothed-chebyshev-functions",
     "mellin-transform-chebyshev",
-    "positive-residue-real-zeros"
+    "windowed-landau-criterion"
    ],
    "section 2.2": [],
    "section 2.3": [
@@ -225,7 +224,7 @@
     "main-theorem-analytic"
    ],
    "section 2.5": [
-    "sampled-window-criterion"
+    "windowed-landau-criterion"
    ],
    "section 2.6": [],
    "chapter 3": [],
@@ -719,7 +718,7 @@
     "bost-slope-idea"
    ],
    "item 14": [
-    "cost-of-lifts-idea"
+    "iterated-lifts-multiplicity-idea"
    ],
    "item 15": [
     "integral-structure-gluing-idea"

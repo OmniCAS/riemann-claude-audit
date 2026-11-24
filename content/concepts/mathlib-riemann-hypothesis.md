@@ -67,9 +67,9 @@ def RiemannZetaZerosOnLine : Prop :=
   1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0
 ```
 
-comparator 确认解答的陈述与挑战逐字相同、Lean 内核接受证明、公理只有 `propext`、`Classical.choice`、`Quot.sound` {{status:certified}}（[[our-comparator-endgame]]、[[endgame-reduction]]）。另一个 Lean 文件确认这四个定理恰好给出归档的五条最终陈述 {{status:certified}}（[[endgame-covers-final]]）。这只认证了从深部陈述到最终陈述的归约；无论深部陈述真假，这项检查都同样成立。
+comparator 确认解答的陈述与挑战逐字相同、Lean 内核接受证明、公理只有 `propext`、`Classical.choice`、`Quot.sound` {{status:certified}}（[[endgame-reduction]]、[[endgame-reduction]]）。另一个 Lean 文件确认这四个定理恰好给出归档的五条最终陈述 {{status:certified}}（[[endgame-reduction]]）。这只认证了从深部陈述到最终陈述的归约；无论深部陈述真假，这项检查都同样成立。
 
-**只有第三方核验的部分。** 深部陈述本身，即归档中的 `LFunction_ne_zero_of_half_lt_re`（[[deep-statement-every-character]]），以及由它得到的五个最终定理整体：全部模块的构建、逐模块内核重放、若干独立检查器与 `#print axioms` 由他人报告通过 {{status:third-party}}（[[third-party-build]]、[[independent-checker-results]]、[[print-axioms-result]]）。官方内核对完整导出的检查在本站引用的记录中仍在运行 {{status:unverified}}（[[official-kernel-pending]]）。本站为整个开发准备的 comparator 配置写好了，没有运行 {{status:unverified}}。
+**只有第三方核验的部分。** 深部陈述本身，即归档中的 `LFunction_ne_zero_of_half_lt_re`（[[zf-statement]]），以及由它得到的五个最终定理整体：全部模块的构建、逐模块内核重放、若干独立检查器与 `#print axioms` 由他人报告通过 {{status:third-party}}（[[third-party-build]]、[[independent-checker-results]]、[[print-axioms-result]]）。官方内核对完整导出的检查在本站引用的记录中仍在运行 {{status:unverified}}（[[official-kernel-pending]]）。本站为整个开发准备的 comparator 配置写好了，没有运行 {{status:unverified}}。
 
 **所以 (S1) 的状态是“第三方核验”。** 一条结论的标签取它所依赖的各步中最弱的一个：末端推导是认证的，深部陈述只有第三方核验，合起来只能标第三方核验。RH 仍是一个公开问题，开发给出的是一个声称的证明。
 

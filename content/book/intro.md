@@ -9,7 +9,7 @@
 - [导读](#/book/part-guide)（第 0 章）：[[guide-what-is-rh]]、[[guide-book-plan]]与[[guide-how-to-read]]。
 - [预备知识](#/book/part-prelim)：复分析与积分变换，后面各章反复用到的工具。
 - [问题本身](#/book/part-problem)：\(\zeta\) 函数与函数方程、临界线与零点计数、素数定理与显式公式、等价形式、已知的部分结果、Dirichlet L 函数与广义黎曼猜想、有限域上的类比，以及历史上的思路。这几章按教材写，不依赖后面讲证明路线的各章。
-- 证明路线：十组，对应证明的五步。末端推导与带窗口的 Landau 判据在[解析框架](#/book/part-statement)；算术引擎在[思想来源](#/book/part-origins)、[链的记账](#/book/part-chain)、[宿主域与辅助素数](#/book/part-host)与[组装](#/book/part-assembly)；由 theta 提升得到的格族在[有限位](#/book/part-inert)、[阿基米德侧](#/book/part-archimedean)、[Galois 上同调与 \(p\) 进 Hodge 理论](#/book/part-galois)与[记录与 seesaw](#/book/part-seesaw)；算术输入在 Galois 上同调与 \(p\) 进 Hodge 理论以及[形式化的文献](#/book/part-literature)。除解析框架外，每一组开头先讲本组需要的背景。
+- 证明路线：十组，对应证明的五步。末端推导与带窗口的 Landau 判据在[解析框架](#/book/part-statement)；算术引擎在[思想来源](#/book/part-origins)、[链的记账](#/book/part-chain)、[辅助素数与宿主域](#/book/part-host)与[组装](#/book/part-assembly)；由 theta 提升得到的格族在[有限位上的可除性](#/book/part-inert)、[阿基米德侧](#/book/part-archimedean)、[Tate–Shafarevich 群与 Galois 表示](#/book/part-galois)与[Seesaw 恒等式与整结构](#/book/part-seesaw)；算术输入在 Tate–Shafarevich 群与 Galois 表示以及[形式化的经典定理](#/book/part-literature)。除解析框架外，每一组开头先讲本组需要的背景。
 - [核验与代码](#/book/part-event)：发生了什么、五条最终陈述、核验现状（他人所做的各项检查进行到哪里，以及各方的措辞），以及读这些陈述所需的 Lean 与 Mathlib 背景。
 - [附录](#/book/part-appendix)：结果与 Lean 锚点、各份重构的对照、找不到文献的陈述与未读完的内部包，以及时间线、第三方与本书的核验、状态标签的约定、代码的来源、规模与结构。
 

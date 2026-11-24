@@ -37,7 +37,7 @@ The last three rows show that extra assumptions are listed wherever they come fr
 
 ## Role in this problem
 
-- **comparator's allow-list.** In this site's configuration `lean/comparator/endgame.json`, `permitted_axioms` is exactly these three; the `#print axioms` of all four endgame theorems is `[propext, Classical.choice, Quot.sound]`, and comparator checked this as well ([[our-comparator-endgame]]) {{status:certified}}.
+- **comparator's allow-list.** In this site's configuration `lean/comparator/endgame.json`, `permitted_axioms` is exactly these three; the `#print axioms` of all four endgame theorems is `[propext, Classical.choice, Quot.sound]`, and comparator checked this as well ([[endgame-reduction]]) {{status:certified}}.
 - **The archive's five final theorems.** Third parties report that their `#print axioms` likewise lists only these three ([[print-axioms-result]]) {{status:third-party}}; a static scan reports that the library contains no `sorry` and no `axiom` declaration ([[import-closure]]) {{status:third-party}}.
 - **Questions beyond the axioms.** Using only standard axioms says nothing about the faithfulness of the statements ([[statement-faithfulness]]), nor does it answer the question of the universe strength needed: Lean's universe hierarchy is itself stronger than ZFC, and whether this proof really uses it is unsettled ([[universes-zfc-strength]]) {{status:unverified}}.
 

@@ -26,7 +26,7 @@
 - *\((\mathrm{GRH}>) \Rightarrow\) (GRH)，本原特征.* 若 \(\chi\) 本原、\(L(s,\chi)=0\)、\(0<\operatorname{Re}s<\tfrac12\)，则 \(\Gamma\) 因子在 \(\operatorname{Re}s>0\) 上全纯，完全 \(L\) 函数在 \(s\) 处为零；对 \(\bar\chi\)（也本原）用函数方程，又因 \(\Gamma\) 没有零点，得 \(L(1-s,\bar\chi)=0\)，而 \(\operatorname{Re}(1-s)>\tfrac12\)，与 (GRH>) 对 \(\bar\chi\) 矛盾。
 - *一切特征.* 由下面“直观理解”中的 Euler 因子关系，非本原特征在带内的零点就是诱导它的本原特征的零点。
 
-这一段[[endgame-reduction|末端推导]]本站用 comparator 认证过 {{status:certified}}。所以声称的定理的全部内容就是 (GRH>)，即[[deep-statement-every-character|唯一的深部陈述]]；在归档中它由 `UpperTheory.FinalTheorems.everyCharacter` 给出 {{status:code-review}}。
+这一段[[endgame-reduction|末端推导]]本站用 comparator 认证过 {{status:certified}}。所以声称的定理的全部内容就是 (GRH>)，即[[zf-statement|唯一的深部陈述]]；在归档中它由 `UpperTheory.FinalTheorems.everyCharacter` 给出 {{status:code-review}}。
 
 **三层状态.** “这份开发证明了 RH 与 Dirichlet GRH”这句话要拆成三层来读：
 

@@ -66,7 +66,7 @@ Stirling 公式在 \(x=5\) 给出 \(\sqrt{2\pi/5}\,(5/e)^5\approx1.1210\times21.
 
 \(\Gamma_{\mathbb R}\) 把 \(\zeta\) 补成完全 zeta 函数 \(\Lambda(s)=\Gamma_{\mathbb R}(s)\zeta(s)\)，使函数方程成为对称的形式。它的极点 \(-2,-4,\dots\) 造成 \(\zeta\) 的 [[trivial-zeros]]；它没有零点，并且在 \(\operatorname{Re}s>0\) 上全纯，所以在临界带中 \(\zeta\) 与 \(\Lambda\) 的零点相同，重数也相同。
 
-[证明路线](#/book/part-statement)的末端推导需要的正是“\(\operatorname{Re}s>0\) 时 \(\Gamma(s)\)、\(\Gamma_{\mathbb R}(s)\) 有限且不为零”（[[gamma-factor-nonvanishing]]）。把 \(\operatorname{Re}s<\tfrac12\) 的零点 \(s\) 反射到 \(1-s\) 时，函数方程两边的 \(\Gamma\) 因子都取在实部为正的点上，所以零点被原样搬过去（[[rh-from-right-half-plane]]、[[critical-line-primitive]]）。[[windowed-landau-criterion]] 的证明也用到 \(\Gamma\) 积分：它看 Mellin 变换在实点 \(\sigma\) 处的第 \(k\) 个 Taylor 系数，核是 \(e^{-\sigma u}u^k/k!\)，而 \(\int_0^\infty e^{-\sigma u}u^k\,du/k!=\sigma^{-k-1}\)；这个积分的尾部估计是判据证明所用的引理之一（[[taylor-window-lemmas]]）。
+[证明路线](#/book/part-statement)的末端推导需要的正是“\(\operatorname{Re}s>0\) 时 \(\Gamma(s)\)、\(\Gamma_{\mathbb R}(s)\) 有限且不为零”（[[critical-line-all]]）。把 \(\operatorname{Re}s<\tfrac12\) 的零点 \(s\) 反射到 \(1-s\) 时，函数方程两边的 \(\Gamma\) 因子都取在实部为正的点上，所以零点被原样搬过去（[[rh-from-right-half-plane]]、[[critical-line-all]]）。[[windowed-landau-criterion]] 的证明也用到 \(\Gamma\) 积分：它看 Mellin 变换在实点 \(\sigma\) 处的第 \(k\) 个 Taylor 系数，核是 \(e^{-\sigma u}u^k/k!\)，而 \(\int_0^\infty e^{-\sigma u}u^k\,du/k!=\sigma^{-k-1}\)；这个积分的尾部估计是判据证明所用的引理之一（[[windowed-landau-pole-data]]）。
 
 ## 出处
 

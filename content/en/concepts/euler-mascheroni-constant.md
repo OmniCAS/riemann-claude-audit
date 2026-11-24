@@ -72,7 +72,7 @@ In [the proof route](#/book/part-statement), \(\gamma\) fixes the normalisation 
 \[
 F(s)=-\frac{\zeta'}{\zeta}(s)\frac1{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1},
 \]
-is analytic at \(s=1\) ([[mellin-transform-chebyshev]]). This is necessary: the [[windowed-landau-criterion]] requires every pole of the Mellin transform in \(\operatorname{Re}s>\theta\) to have real part less than 1. The bound \(|G(x)|\le Bx\) obtained from Mertens' estimate is the growth hypothesis of the criterion on the integrand, and the Lipschitz bound is used in the sampled form of the criterion ([[sampled-window-criterion]]). The same linear term \(-1-\gamma\) appears in the main term \(a\bigl(\log\tfrac aw-1-\gamma+\tfrac{L'}{L}(1,\chi)\bigr)\) of the [[inert-prime-identity]], where in the accounting of the chain it cancels against the main term of the other side ([[main-term-cancellation]]).
+is analytic at \(s=1\) ([[mellin-transform-chebyshev]]). This is necessary: the [[windowed-landau-criterion]] requires every pole of the Mellin transform in \(\operatorname{Re}s>\theta\) to have real part less than 1. The bound \(|G(x)|\le Bx\) obtained from Mertens' estimate is the growth hypothesis of the criterion on the integrand, and the Lipschitz bound is used in the sampled form of the criterion ([[windowed-landau-criterion]]). The same linear term \(-1-\gamma\) appears in the main term \(a\bigl(\log\tfrac aw-1-\gamma+\tfrac{L'}{L}(1,\chi)\bigr)\) of the [[inert-prime-identity]], where in the accounting of the chain it cancels against the main term of the other side ([[main-term-cancellation]]).
 
 ## Sources
 

@@ -1,5 +1,5 @@
 name = "RiemannClaudeAudit"
-defaultTargets = ["Challenge", "Solution"]
+defaultTargets = ["Challenge", "Solution", "Checks"]
 
 [leanOptions]
 autoImplicit = false
@@ -17,3 +17,8 @@ globs = ["Challenge.+"]
 [[lean_lib]]
 name = "Solution"
 globs = ["Solution.+"]
+
+# Checks on the certified statements: the endgame covers the five final statements.
+[[lean_lib]]
+name = "Checks"
+globs = ["Checks.+"]

@@ -39,7 +39,7 @@ M=\max_{|s-c|=R}\operatorname{Re}f(s)-\operatorname{Re}f(c).
 
 例如，利用对数导数的素数幂展开和非负三角多项式 \(3+4\cos v+\cos(2v)=2(1+\cos v)^2\)，可以把实点 \(\sigma>1\) 与 \(\sigma+it,\sigma+2it\) 处的估计合在一起。若 \(\beta+it\) 是靠近直线 \(\operatorname{Re}s=1\) 的零点，则极点与零点分别贡献 \(3/(\sigma-1)\) 和 \(-4/(\sigma-\beta)\)，其余零点项均非正。所以 \(4/(\sigma-\beta)\le3/(\sigma-1)+C\log|t|\)，其中 \(C>0\)。取 \(\sigma-1\) 为 \(1/\log|t|\) 的一个充分小的正倍数，使得 \(C(\sigma-1)\log|t|\le1/2\)，便可得到 \(1-\beta\) 的正下界，其数量级为 \(1/\log|t|\)。
 
-[证明路线](#/book/part-statement)以[[l-nonvanishing-re-one|直线上的不消失]]为经典输入，并在[[mellin-transform-chebyshev|平滑和的变换]]中使用 \(L'/L\) 的亚纯分解。窗口论证的圆盘估计则直接作用于减去最近极点后的 Mellin 变换，见[[taylor-window-lemmas]]。本节给出同类局部问题的另一种起点，即只有某个解析对数的实部上界时，怎样先取得可用于导数估计的模上界。
+[证明路线](#/book/part-statement)以[[l-nonvanishing-re-one|直线上的不消失]]为经典输入，并在[[mellin-transform-chebyshev|平滑和的变换]]中使用 \(L'/L\) 的亚纯分解。窗口论证的圆盘估计则直接作用于减去最近极点后的 Mellin 变换，见[[windowed-landau-pole-data]]。本节给出同类局部问题的另一种起点，即只有某个解析对数的实部上界时，怎样先取得可用于导数估计的模上界。
 
 ## 出处
 

@@ -25,7 +25,7 @@
 | 11 | 类比 \(\mathbb F_{q^n}/\mathbb F_q\) 上抽屉原理的 Iwasawa 塔 | 有 | [[host]] |
 | 12 | seesaw：迭代提升的周期是 Bessel 周期 | 部分 | [[seesaw-bessel-idea]] |
 | 13 | Bost 斜率不等式 | 有 | [[bost-slope-idea]] |
-| 14 | 每次提升的“代价”，先验停在 \(\tfrac23\) | 按角色 | [[cost-of-lifts-idea]] |
+| 14 | 每次提升的“代价”，先验停在 \(\tfrac23\) | 按角色 | [[iterated-lifts-multiplicity-idea]] |
 | 15 | 跨 Hecke 特征粘合整结构 | 有 | [[integral-structure-gluing-idea]] |
 | 16 | 相对迹公式与投影 Poincaré 级数 | 部分 | [[relative-trace-formula-idea]] |
 | 17 | 无法用扭消去的上同调类，Vandiver 的弱化 | 有 | [[vandiver-weakening-idea]] |

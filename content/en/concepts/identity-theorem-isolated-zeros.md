@@ -32,9 +32,9 @@ For discreteness, consider the entire function \((s-1)\zeta(s)\). It has value \
 
 ## Role in this problem
 
-Zeros enter the [[explicit-formula|explicit formula]] with multiplicity because the contour shift picks up poles of the logarithmic derivative. In the [[mellin-transform-chebyshev|transforms of the smoothed sums]] in [the proof route](#/book/part-statement), a zero \(\rho\) of multiplicity \(m\) gives the residue \(-m/[\rho(\rho-1)]\). For a real zero \(0<\rho<1\) this is positive. In a positively weighted combination of transforms, residues at a shared zero add without cancellation, as in [[positive-residue-real-zeros]].
+Zeros enter the [[explicit-formula|explicit formula]] with multiplicity because the contour shift picks up poles of the logarithmic derivative. In the [[mellin-transform-chebyshev|transforms of the smoothed sums]] in [the proof route](#/book/part-statement), a zero \(\rho\) of multiplicity \(m\) gives the residue \(-m/[\rho(\rho-1)]\). For a real zero \(0<\rho<1\) this is positive. In a positively weighted combination of transforms, residues at a shared zero add without cancellation, as in [[windowed-landau-criterion]].
 
-Isolation is also used in [[pole-location-lemmas|choosing the nearest pole]]. Once a closed disc inside the domain contains a pole, the poles nearest to its centre can be selected from a finite set. This allows the disc to be enlarged slightly after their principal parts have been removed, as needed for the estimates in the next section.
+Isolation is also used in [[windowed-landau-pole-data|choosing the nearest pole]]. Once a closed disc inside the domain contains a pole, the poles nearest to its centre can be selected from a finite set. This allows the disc to be enlarged slightly after their principal parts have been removed, as needed for the estimates in the next section.
 
 ## Sources
 

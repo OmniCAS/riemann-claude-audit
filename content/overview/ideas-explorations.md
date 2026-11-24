@@ -29,7 +29,7 @@ S(h)=\sum_{x\in\mathbb F_p^k}t(x_1)\cdots t(x_k)\,e_p\bigl(hQ(x)\bigr),\qquad N=
 ## 尚未回答的问题
 
 - 每一次 theta 提升是否真的带来所需的可除性。主不等式（[[main-inequality-m-exposition]]）与承重点 (B) 还没有常规证明。
-- “\(\tfrac23\)”指的是哪一次记账，是否存在一个更简单、只到 \(\tfrac23\) 的论证（[[cost-of-lifts-idea]]）。
+- “\(\tfrac23\)”指的是哪一次记账，是否存在一个更简单、只到 \(\tfrac23\) 的论证（[[iterated-lifts-multiplicity-idea]]）。
 - 函数域上是否有 theta 链的对应物；目前没有人找到（[[function-field-analogy]]）。
 - 有限域玩具中的符号陈述能否不用权来证明。
 - \(K\) 理论的界在开发中是否被证明，开发中的 Selmer 群是否就是经典的。

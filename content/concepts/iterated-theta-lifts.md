@@ -64,7 +64,7 @@ U(X_0)\longrightarrow U(X_1)\longrightarrow\cdots\longrightarrow U(X_m),
 - **链上的映射是否真是 theta 提升的复合。** `ColumnChain` 的定义允许任意核；主路径上的核由 theta 函数构造，这一说法来自配套导读与主线论文的重构，本站没有核对 {{status:unverified}}。
 - **“每一步赢得一阶重数”。** 这是公告的说法；归档中与之对应的是惰性素数处的赋值估计与核定律（主线论文 §4.5 的重构），从 Lean 文本读出，没有人类写成的证明，也没有被本站核对 {{status:unverified}}。主线论文同时指出，链接条件 `LinkG` 的证明是对一个映射全为零的链验证 `admG1`，不用这一可除性 {{status:unverified}}。
 - **沿整条链的 seesaw 恒等式。** “迭代提升的周期是 Bessel 周期”在开发中对应 `unfoldings_of_chain`、`iter_colPer`、`MainX` 等声明，代码地图导读把它们列为找不到文献的陈述；各家说明对 Bessel 恒等式从何而来说法不一（[[bessel-identity]]）{{status:unverified}}。
-- **\(\tfrac23\) 的障碍如何被越过。** 若每次提升的代价是 \(x^\delta\) 而不是 \(x^{c\varepsilon}\)，同样的平衡给出指数 \((1+\delta)/2\)，\(\delta=\tfrac13\) 时为 \(\tfrac23\)；这是主线论文自己的算术，它没有在归档中找到对应的陈述（[[cost-of-lifts-idea]]）{{status:unverified}}。
+- **\(\tfrac23\) 的障碍如何被越过。** 若每次提升的代价是 \(x^\delta\) 而不是 \(x^{c\varepsilon}\)，同样的平衡给出指数 \((1+\delta)/2\)，\(\delta=\tfrac13\) 时为 \(\tfrac23\)；这是主线论文自己的算术，它没有在归档中找到对应的陈述（[[iterated-lifts-multiplicity-idea]]）{{status:unverified}}。
 - **未读完的内部包。** 主线论文列出的七个包中，有限位 seesaw 调和分析包（首个未读的步骤是 `GlobalTheory.TriStep.tri`，[[package-pc4-finite-place-seesaw]]）与“小叶子”包中的七个 theta 级数整性生成器（[[package-pc7-small-leaves]]）直接关系到链 {{status:unverified}}。
 
 ## 常见误区

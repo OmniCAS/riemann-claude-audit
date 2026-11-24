@@ -28,7 +28,7 @@
 
 ## 在本问题中的作用
 
-这种估计适用于含许多特征的显式公式，可统一控制右端零点的累积贡献。对带实零点的族，计数中也包含那个实零点。[证明路线](#/book/part-statement)把特征组合进一个平滑素数和，再用 [[windowed-landau-criterion|窗口判据]] 处理其变换的极点。其中实零点由 [[positive-residue-real-zeros|留数符号]] 来控制。
+这种估计适用于含许多特征的显式公式，可统一控制右端零点的累积贡献。对带实零点的族，计数中也包含那个实零点。[证明路线](#/book/part-statement)把特征组合进一个平滑素数和，再用 [[windowed-landau-criterion|窗口判据]] 处理其变换的极点。其中实零点由 [[windowed-landau-criterion|留数符号]] 来控制。
 
 ## 出处
 

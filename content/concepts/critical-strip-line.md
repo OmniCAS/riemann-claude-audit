@@ -41,7 +41,7 @@
 
 对 Dirichlet L 函数，对称性的形式不同。对本原特征 \(\chi\)，函数方程把 \(L(s,\chi)\) 的零点 \(\rho\) 送到 \(L(s,\bar\chi)\) 的零点 \(1-\rho\)（[[functional-equation-dirichlet]]），取共轭又把 \(\rho\) 送到 \(L(s,\bar\chi)\) 的零点 \(\bar\rho\)；两者复合，\(\rho\mapsto1-\bar\rho\) 保持 \(L(s,\chi)\) 自己的零点集。所以一个固定的 \(L\) 函数的零点关于临界线对称，但当 \(\chi\) 不是实特征时不一定关于实轴对称。非本原特征的 \(L\) 函数与诱导它的本原特征只差有限个因子 \(1-\chi^*(p)p^{-s}\)，这些因子只在 \(\operatorname{Re}s=0\) 上为零，所以两者在临界带中的零点相同。
 
-证明路线要证明的正是右半平面形式：每个 Dirichlet L 函数在 \(\operatorname{Re}s>\tfrac12\) 中没有零点（主特征除去 \(s=1\)），即 [[deep-statement-every-character]]；再由上面的反射得到临界线上的结论（[[rh-from-right-half-plane]]、[[critical-line-primitive]]）。[[windowed-landau-criterion]]从素数和的单侧上界推出半平面 \(\operatorname{Re}s>\theta\) 中没有零点，它用到 \(\zeta\) 与 \(L(s,\chi)\) 在 \(\operatorname{Re}s\ge1\) 上不为零，对 \(\zeta\) 的抽样形式还用到命题 1 (c)。
+证明路线要证明的正是右半平面形式：每个 Dirichlet L 函数在 \(\operatorname{Re}s>\tfrac12\) 中没有零点（主特征除去 \(s=1\)），即 [[zf-statement]]；再由上面的反射得到临界线上的结论（[[rh-from-right-half-plane]]、[[critical-line-all]]）。[[windowed-landau-criterion]]从素数和的单侧上界推出半平面 \(\operatorname{Re}s>\theta\) 中没有零点，它用到 \(\zeta\) 与 \(L(s,\chi)\) 在 \(\operatorname{Re}s\ge1\) 上不为零，对 \(\zeta\) 的抽样形式还用到命题 1 (c)。
 
 ## 出处
 

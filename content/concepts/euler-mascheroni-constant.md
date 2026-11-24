@@ -72,7 +72,7 @@ G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x
 \[
 F(s)=-\frac{\zeta'}{\zeta}(s)\frac1{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1}
 \]
-在 \(s=1\) 处解析（[[mellin-transform-chebyshev]]）。这是必要的：[[windowed-landau-criterion]] 要求 Mellin 变换在 \(\operatorname{Re}s>\theta\) 中的每个极点实部都小于 1。由 Mertens 估计得到的 \(|G(x)|\le Bx\) 是判据对被积函数的增长假设，Lipschitz 界则用于判据的取样形式（[[sampled-window-criterion]]）。同一个线性项 \(-1-\gamma\) 也出现在 [[inert-prime-identity]] 的主项 \(a\bigl(\log\tfrac aw-1-\gamma+\tfrac{L'}{L}(1,\chi)\bigr)\) 中，在链的记账里与另一侧的主项相抵（[[main-term-cancellation]]）。
+在 \(s=1\) 处解析（[[mellin-transform-chebyshev]]）。这是必要的：[[windowed-landau-criterion]] 要求 Mellin 变换在 \(\operatorname{Re}s>\theta\) 中的每个极点实部都小于 1。由 Mertens 估计得到的 \(|G(x)|\le Bx\) 是判据对被积函数的增长假设，Lipschitz 界则用于判据的取样形式（[[windowed-landau-criterion]]）。同一个线性项 \(-1-\gamma\) 也出现在 [[inert-prime-identity]] 的主项 \(a\bigl(\log\tfrac aw-1-\gamma+\tfrac{L'}{L}(1,\chi)\bigr)\) 中，在链的记账里与另一侧的主项相抵（[[main-term-cancellation]]）。
 
 ## 出处
 

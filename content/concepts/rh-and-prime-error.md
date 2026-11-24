@@ -45,7 +45,7 @@
 
 素数误差界同时提供了黎曼猜想的推论和反向判据。后者的关键是零点在积分变换中留下极点，因此无需从振荡和中逐个分辨零点。
 
-[证明路线](#/book/part-statement)的解析部分采用 [[smoothed-prime-sums|平滑素数和]]。[[windowed-landau-criterion|窗口判据]]借助这类和的单侧上界排除零点，上界只要求在一列区间上成立。对含实特征的组合，还需用 [[positive-residue-real-zeros|实零点处的留数符号]] 处理实轴上的奇点。
+[证明路线](#/book/part-statement)的解析部分采用 [[smoothed-prime-sums|平滑素数和]]。[[windowed-landau-criterion|窗口判据]]借助这类和的单侧上界排除零点，上界只要求在一列区间上成立。对含实特征的组合，还需用 [[windowed-landau-criterion|实零点处的留数符号]] 处理实轴上的奇点。
 
 ## 出处
 

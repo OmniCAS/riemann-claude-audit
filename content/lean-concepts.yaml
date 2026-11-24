@@ -169,7 +169,7 @@ concepts:
   endgame-reduction:
     items: [endgame-rh, endgame-zeta, endgame-all, endgame-primitive, endgame-lemmas]
 
-  deep-statement-every-character:
+  zf-statement:
     items: [final-nonvanishing]
 
   windowed-landau-criterion:
@@ -1308,7 +1308,7 @@ concepts:
     note: |-
       本站固定的 Mathlib 版本没有单独的 Laplace 变换。`mellin_eq_fourier` 把 Mellin 变换在 \(s=\sigma+it\) 处的值写成 \(u\mapsto e^{-\sigma u}f(e^{-u})\) 的 Fourier 变换（在频率 \(t/2\pi\) 处），这正是双边 Laplace 变换在竖线上的值；Mathlib 用它把 Mellin 反演归结为 Fourier 反演。
 
-      归档在对数变量下陈述带窗口的判据，Laplace 变换直接写在极点数据的定义里（`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean`，本站只读过源码，[[pole-datum]]）：
+      归档在对数变量下陈述带窗口的判据，Laplace 变换直接写在极点数据的定义里（`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean`，本站只读过源码，[[windowed-landau-pole-data]]）：
 
       ```lean
       structure PoleData (g : ℝ → ℝ) (Φ : ℂ → ℂ) (Z : Set ℂ) : Prop where
