@@ -259,11 +259,8 @@ manuscript:
     parts/99-appendices/D-packages.tex:
       number: D
       title: 'The internal packages not yet read: PC-1 to PC-7'
-    parts/99-appendices/F-artefacts.tex:
-      number: F
-      title: Formal artefacts omitted from the text
-    parts/99-appendices/G-notation.tex:
-      number: G
+    parts/00-guide/notation.tex:
+      number: ''
       title: Notation
 
 chapter_start: 0

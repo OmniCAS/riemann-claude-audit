@@ -271,7 +271,8 @@ if (registry.layers.map(layer => layer.id).join(",") !== partIds.join(",")) err(
 const manuscript = book.manuscript?.chapters ?? {};
 for (const [file, entry] of Object.entries(manuscript)) {
   if (!/^parts\/[^/]+\/[^/]+\.tex$/.test(file)) err(`book.yaml: manuscript chapter ${file} must be a path parts/<part>/<chapter>.tex`);
-  if (!entry?.number || !entry?.title) err(`book.yaml: manuscript chapter ${file} needs a number and a title`);
+  // Unnumbered front matter (the list of notation) has number "".
+  if (entry?.number === undefined || entry?.number === null || !entry?.title) err(`book.yaml: manuscript chapter ${file} needs a number and a title`);
 }
 for (const c of concepts) {
   if (c.spine !== undefined && (typeof c.spine !== "string" || !manuscript[c.spine])) err(`${c.id}: spine ${c.spine} is not a chapter of the manuscript (book.yaml manuscript.chapters)`);
