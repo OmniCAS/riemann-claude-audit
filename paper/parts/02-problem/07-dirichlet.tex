@@ -1,6 +1,6 @@
-\chapter{Background: Dirichlet $L$-functions and Mellin transforms}\label{ch:bg-analytic}\SiteChapter{p-dirichlet}
+\chapter{Dirichlet characters and \texorpdfstring{$L$}{L}-functions}\label{ch:bg-analytic}\SiteChapter{p-dirichlet}
 
-This chapter collects the classical facts that Chapters~\ref{ch:idea}--\ref{ch:reduction} use. A reader who knows Davenport's book \cite{davenport} can skip it; we prove only Landau's theorem, because the windowed version of Chapter~\ref{ch:landau} is a variation on its proof.
+This chapter collects the facts on Dirichlet characters and their $L$-functions that Chapters~\ref{ch:idea}--\ref{ch:reduction} use. A reader who knows Davenport's book \cite{davenport} can skip it.
 
 \section{Dirichlet characters}\label{sec:bg-characters}
 
@@ -39,38 +39,4 @@ For $\Re s>1$ compare the Euler products: they differ exactly in the factors at 
 
 The zeros of $\zeta$ in $0<\Re s<1$ are the \emph{non-trivial} zeros; the others are the trivial zeros $-2,-4,\dots$. RH says that the non-trivial zeros lie on $\Re s=\frac12$; GRH for $L(s,\chi)$ says the same of its zeros in $0<\Re s<1$.
 
-\section{Mellin transforms and Landau's theorem}\label{sec:bg-mellin}
-
-For a locally integrable function $H$ on $[1,\infty)$ the Mellin transform $A(s)=\int_1^\infty H(x)x^{-s-1}dx$ is, after the substitution $x=e^u$, the Laplace transform $\int_0^\infty H(e^u)e^{-su}du$. If $|H(x)|\le Bx$, it converges absolutely and is holomorphic for $\Re s>1$, and
-\[
-\frac{(-1)^k}{k!}A^{(k)}(\sigma)=\int_0^\infty H(e^u)\,e^{-\sigma u}\,\frac{u^k}{k!}\,du\qquad(\sigma>1).
-\]
-The basic kernel of this book is the ramp. For $n\ge1$ and $\Re s>1$,
-\[
-\int_1^\infty\Bigl(\frac xn-1\Bigr)_+x^{-s-1}\,dx=\int_n^\infty\Bigl(\frac xn-1\Bigr)x^{-s-1}\,dx=\frac{n^{-s}}{s(s-1)},
-\]
-so weighting $\Lambda(n)$ by $(x/n-1)_+$ corresponds to dividing $-\zeta'/\zeta$ by $s(s-1)$. Inverting, $(y-1)_+=\frac1{2\pi i}\int_{(c)}y^s\frac{ds}{s(s-1)}$ for $c>1$ and $y>0$.
-
-\begin{theorem}[Landau]\Std\label{thm:landau-classical}
-Let $f\ge0$ be locally integrable on $[0,\infty)$, and let $F(s)=\int_0^\infty f(u)e^{-su}\,du$ have a finite abscissa of convergence $\sigma_c\in\R$. Then $F$ cannot be continued analytically to any neighbourhood of $s=\sigma_c$.
-\end{theorem}
-\begin{proof}
-Suppose $F$ continues holomorphically to a disc $D(\sigma_c,2\delta)$ with $0<\delta<\frac12$. Together with the half-plane $\Re s>\sigma_c$, where $F$ is holomorphic, this covers the open disc around $\sigma_0=\sigma_c+1$ of radius $1+\eta$ with $\eta=\delta^2$: a point of that disc with real part at most $\sigma_c$ lies within $\sqrt{2\eta+\eta^2}<2\delta$ of $\sigma_c$. So the Taylor series of $F$ at $\sigma_0$ converges at $s_1=\sigma_c-\frac\eta2$, at distance $1+\frac\eta2<1+\eta$:
-\[
-F(s_1)=\sum_{k\ge0}\frac{F^{(k)}(\sigma_0)}{k!}\Bigl(-1-\frac\eta2\Bigr)^k=\sum_{k\ge0}\int_0^\infty f(u)e^{-\sigma_0u}\frac{((1+\eta/2)u)^k}{k!}\,du .
-\]
-Every term is non-negative because $f\ge0$, so by monotone convergence the sum may be taken inside the integral, and it gives $\int_0^\infty f(u)e^{-s_1u}\,du<\infty$. The integral therefore converges at $s_1<\sigma_c$, which contradicts the definition of $\sigma_c$.
-\end{proof}
-\meta{thm:landau-classical}{std}{third}{rec}{Ru}{used inside the windowed version, \lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/}}{\cite{landau1905}; \Ru~\S I.1; \A~\S2}
-
-\begin{corollary}[one-sided criterion]\label{cor:one-sided}
-Let $0<\theta<1$. If $G(x)\le Cx^\theta$ for all large $x$, then $\zeta(s)\ne0$ for $\Re s>\theta$.
-\end{corollary}
-\begin{proof}
-This uses the Mellin transform $F_G$ of $G$, computed in Proposition~\ref{prop:mellin} of Chapter~\ref{ch:chebyshev}: it is meromorphic on $\C$, and its poles in $\Re s>0$ are at the zeros of $\zeta$. Apply Theorem~\ref{thm:landau-classical} to $f(u)=Ce^{\theta u}-G(e^u)$, which is non-negative for large $u$ (the finite initial segment changes the transform by an entire function). Its transform $C/(s-\theta)-F_G(s)$ converges for $\Re s>1$, so its abscissa $\sigma_c$ is finite and at least $\theta$ (because of the term $C/(s-\theta)$). It is holomorphic near every real point $\sigma>\theta$, since $\zeta$ has no real zeros in $(0,1)$ and $F_G$ is holomorphic at $s=1$. If $\sigma_c>\theta$, Theorem~\ref{thm:landau-classical} would make $\sigma_c$ a singular point; so $\sigma_c=\theta$. The integral therefore converges, and is holomorphic, for $\Re s>\theta$, and a zero of $\zeta$ there would be a pole of $F_G$.
-\end{proof}
-\meta{cor:one-sided}{std}{third}{rec}{Ru}{---}{\Ru~\S I.1}
-
-The windowed version needed in this book cannot use the full half-line of $u$, and its proof replaces the monotone convergence argument by an estimate for single Taylor coefficients (Chapter~\ref{ch:landau}).
-
-\Concepts{dirichlet-series,dirichlet-character,character-orthogonality,primitive-character-conductor,induced-character,character-parity,quadratic-character-field,dirichlet-l-function,l-function-imprimitive-factors,completed-dirichlet-l-function,functional-equation-dirichlet,functional-equation-zeta,gamma-function,l-nonvanishing-re-one,mertens-estimates,von-mangoldt-function,log-derivative-l,mellin-transform,laplace-transform,perron-formula,landau-nonnegative-coefficients,riemann-hypothesis,grh-dirichlet}
+\Concepts{dirichlet-character,character-orthogonality,character-order-subgroup,character-parity,primitive-character-conductor,induced-character,legendre-jacobi-symbol,quadratic-character-field,gauss-sum,jacobi-sum,dirichlet-l-function,l-function-imprimitive-factors,completed-dirichlet-l-function,functional-equation-dirichlet,l-nonvanishing-re-one,twisted-chebyshev}
