@@ -8,7 +8,9 @@ The whole argument proves one statement: no $L(s,\psi)$ with $\psi$ primitive va
 (ZF) is the statement: for every primitive Dirichlet character $\psi$ and every $s$ with $\Re s>\frac12$, $L(s,\psi)\ne0$, where $s=1$ is excluded when $\psi$ is the trivial character modulo $1$ (so that $L(s,\psi)=\zeta(s)$). (ZF$^*$) is the same statement for all Dirichlet characters $\chi$ modulo any $N\ge1$, primitive or not, where $s=1$ is excluded whenever $\chi$ is principal; at that point $L(s,\chi)$ has a pole, and Mathlib's conventional value there plays no role.
 \end{definition}
 
-The development states four propositions about Mathlib's $\zeta$ and $L$: (S1) RH in Mathlib's form, which excludes $s=1$ because of the conventional value at the pole; (S2) = (ZF$^*$); (S3) the critical-line statement for all characters; (S4) the critical-line statement for primitive characters. Part~(a) of the Main Theorem is (S1), part~(b) is (S2), part~(c) is (S3).
+The development states five theorems about Mathlib's $\zeta$ and $L$ (\lean{src/Main.lean}). \lean{riemannHypothesis} and \lean{riemannZeta_eq_zero_re} both state (S1), RH in Mathlib's form, which excludes $s=1$ because of the conventional value at the pole: once as Mathlib's \lean{RiemannHypothesis}, once written out. \lean{LFunction_ne_zero_of_half_lt_re} is (S2) = (ZF$^*$). \lean{LFunction_eq_zero_re} is (S3), the critical-line statement for all characters. \lean{LFunction_eq_zero_re_of_isPrimitive} is (S4), the critical-line statement for primitive characters. Part~(a) of the Main Theorem is (S1), part~(b) is (S2), part~(c) is (S3).
+
+\emph{The code's form of (ZF).} The deep statement of the code, \lean{ZeroFreeAll}, asserts $L(s,\psi)\ne0$ for every primitive $\psi$ and every $\Re s>\frac12$, without excluding $s=1$. For the character modulo $1$ the value at $s=1$ is Mathlib's convention $\zeta(1)=\frac12(\gamma-\log4\pi)\ne0$, so the statement is equivalent to (ZF).
 \meta{def:ZF}{core}{third}{rec}{A, J}{\lean{src/Main.lean}, \lean{src/Statements.lean}; \lean{UpperTheory.EveryCharacter} (\lean{CharacterBoxes/EveryCharacter.lean}) is (ZF*) literally}{\A~\S2.4; \J~\S2.1}
 
 \section{The reductions}\label{sec:reductions}
@@ -31,6 +33,8 @@ Let $\chi$ modulo $N$ be induced by the primitive $\chi^*$. Then $\chi$ is princ
 
 (S3). If $L(s,\chi)=0$ with $0<\Re s<1$, the Euler factors of Proposition~\ref{prop:induced} do not vanish there (and there is no pole), so $L(s,\chi^*)=0$, and (S4) applies to $\chi^*$.
 \end{proof}
+
+The code argues slightly differently in two places. Its proof of (S4), \lean{Formalism.VW.critLine}, treats all primitive characters, the character modulo $1$ included, in one argument: Mathlib's completed $L$-function and Gamma factor are defined for every modulus, the Gamma factor does not vanish for $\Re s>0$, and the functional equation of the completed function for a primitive character is applied at $1-s$. For (S1) the final theorem uses the derivation \lean{rhOfAll}, through \lean{Formalism.VW.rh_of_every} and \lean{rh_of_right}. The code contains a second derivation, \lean{Claim.zeta} (\lean{CharacterBoxes/ClaimStrip.lean}), which passes through the critical-strip statement for the character modulo $1$ and uses the non-vanishing of $\Gamma_\R$ to exclude zeros with $\Re s\le0$ other than the trivial ones; Jaswal describes it \cite[Lemma~2.1(a)]{jaswal}.
 \meta{prop:endgame}{std}{ours}{rec}{J}{\lean{Formalism.VW.rh_of_every}, \lean{Formalism.VW.critLine} (\lean{Formalism/GammaFactorNonvanishing/}), \lean{Claim.strip}, \lean{Claim.zeta} (\lean{CharacterBoxes/ClaimStrip.lean}, \lean{HalfPlane.lean}); our comparator check: \lean{lean/Solution/Endgame.lean}}{\J~\S2.2; \N}
 
 So everything rests on (ZF), and the rest of the book is its proof.

@@ -1,6 +1,6 @@
 \chapter{The windowed Landau criterion}\label{ch:landau}
 
-Landau's theorem (Theorem~\ref{thm:landau-classical}) needs the one-sided bound for all large $x$: its proof sums all Taylor coefficients of the transform at a point and uses positivity on the whole half-line. The arithmetic argument proves the bound only on a sparse sequence of windows $[Y,Y^\lambda]$, with $\lambda=\frac32$. This chapter proves that this suffices. The idea is that a single high Taylor coefficient of the Mellin transform at a real point $\sigma_1$ sees the function essentially on one window: since $|H(e^u)|\le Be^u$, the relevant kernel is $e^{-(\sigma_1-1)u}u^k/k!$, which concentrates near $u=(k+1)/(\sigma_1-1)$ with relative width about $k^{-1/2}$, and $k$ is chosen so that this point lies in the logarithmic window $[\log Y,\lambda\log Y]$. On the other hand, the size of the $k$-th Taylor coefficient is governed by the nearest singularity. If there were a zero to the right of $\theta$, the nearest singularity of a suitable base point would lie closer than the one-sided bound allows. We follow Adriazola's proof \cite[\S\S2.2--2.4]{adriazola}.
+Landau's theorem (Theorem~\ref{thm:landau-classical}) needs the one-sided bound for all large $x$: its proof sums all Taylor coefficients of the transform at a point and uses positivity on the whole half-line. The arithmetic argument proves the bound only on a sparse sequence of windows $[Y,Y^\lambda]$, with $\lambda=\frac32$. This chapter proves that this suffices. The idea is that a single high Taylor coefficient of the Mellin transform at a real point $\sigma_1$ sees the function essentially on one window: since $|H(e^u)|\le Be^u$, the relevant kernel is $e^{-(\sigma_1-1)u}u^k/k!$, which concentrates near $u=(k+1)/(\sigma_1-1)$ with relative width about $k^{-1/2}$, and $k$ is chosen so that this point lies in the logarithmic window $[\log Y,\lambda\log Y]$. On the other hand, the size of the $k$-th Taylor coefficient is governed by the nearest singularity. If there were a zero to the right of $\theta$, the nearest singularity of a suitable base point would lie closer than the one-sided bound allows. We follow Adriazola's proof \cite[\S\S2.2--2.4]{adriazola}. The code proves a more general form, with an integrated window hypothesis and weaker growth, by a different route; Section~\ref{sec:landau-code} states it.
 
 \section{Three lemmas}\label{sec:landau-lemmas}
 
@@ -10,7 +10,7 @@ Let $k\ge0$ be an integer, $U\ge0$ and $a>0$. If $b>a$, then $\int_0^Ue^{-au}\fr
 \begin{proof}
 For $b>a$ and $0\le u\le U$, $e^{-au}=e^{-bu}e^{(b-a)u}\le e^{(b-a)U}e^{-bu}$; for $b<a$ and $u\ge U$, $e^{-au}=e^{-bu}e^{-(a-b)u}\le e^{-(a-b)U}e^{-bu}$. In both cases $\int_0^\infty e^{-bu}u^k/k!\,du=b^{-k-1}$ finishes the proof.
 \end{proof}
-\meta{lem:gamma-tails}{std}{third}{rec}{A}{used inside \lean{landau_window}}{\A~Lemma~2.1}
+\meta{lem:gamma-tails}{std}{third}{rec}{A}{(not in the development; the code's proof uses \lean{landau_tails}, \lean{landau_dichotomy} and \lean{landau_nearest}, Theorem~\ref{thm:landau-code})}{\A~Lemma~2.1}
 
 \begin{lemma}[a rotation meets a fixed arc]\label{lem:rotation}
 Let $0<\varphi<\pi/2$ and $\alpha\in\R$. Among any $\lceil2\pi/\varphi\rceil$ consecutive integers there is an integer $j$ with $\cos(\alpha+j\varphi)\ge\frac12$.
@@ -18,7 +18,7 @@ Let $0<\varphi<\pi/2$ and $\alpha\in\R$. Among any $\lceil2\pi/\varphi\rceil$ co
 \begin{proof}
 The set where $\cos\ge\frac12$ is the union of the arcs $[-\pi/3,\pi/3]+2\pi\Zz$, of length $2\pi/3$, separated by gaps of length $4\pi/3$. The angles $\alpha+j\varphi$ advance in steps $\varphi<2\pi/3$, so they cannot jump over an arc. Starting in a gap, at most $\lceil4\pi/(3\varphi)\rceil$ steps leave it, and the first point outside lies in an arc. Finally $\lceil4\pi/(3\varphi)\rceil+1\le\lceil2\pi/\varphi\rceil$ because $2\pi/\varphi-4\pi/(3\varphi)=2\pi/(3\varphi)>1$.
 \end{proof}
-\meta{lem:rotation}{std}{third}{rec}{A}{used inside \lean{landau_window}}{\A~Lemma~2.2}
+\meta{lem:rotation}{std}{third}{rec}{A}{(not in the development; the code's proof uses \lean{landau_tails}, \lean{landau_dichotomy} and \lean{landau_nearest}, Theorem~\ref{thm:landau-code})}{\A~Lemma~2.2}
 
 \begin{lemma}[the nearest pole]\label{lem:nearest}
 Let $P\subset\C$ be a closed discrete set, closed under complex conjugation. Let $\theta<1$, let $\rho_0=\beta_0+i\gamma_0\in P$ with $\theta<\beta_0<1$, and put $\theta'=(\theta+\beta_0)/2$. Let $\sigma_1>1+(|\rho_0|^2+\gamma_0^2)/(\beta_0-\theta)$ be real and let $r$ be the distance from $\sigma_1$ to $P$. Then $r<\sigma_1-\theta'$, and every $p\in P$ with $|\sigma_1-p|=r$ has $\Re p>\theta'$. For all but countably many such $\sigma_1$, the points of $P$ at distance $r$ from $\sigma_1$ are a single real point or a single pair of complex conjugates.
@@ -34,7 +34,7 @@ so $p$ is farther from $\sigma_1$ than $\rho_0$. Next,
 \]
 so $r\le|\sigma_1-\rho_0|<\sigma_1-\theta'$. Finally, $p,p'\in P$ are equidistant from $\sigma_1$ exactly when $2\sigma_1(\Re p'-\Re p)=|p'|^2-|p|^2$. If $\Re p\ne\Re p'$ this holds for one value of $\sigma_1$, and if $\Re p=\Re p'$ it forces $p'\in\{p,\overline p\}$. Since $P$ is countable, the exceptional values of $\sigma_1$ are countable.
 \end{proof}
-\meta{lem:nearest}{std}{third}{rec}{A}{used inside \lean{landau_window}}{\A~Lemma~2.3}
+\meta{lem:nearest}{std}{third}{rec}{A}{(not in the development; the code's proof uses \lean{landau_tails}, \lean{landau_dichotomy} and \lean{landau_nearest}, Theorem~\ref{thm:landau-code})}{\A~Lemma~2.3}
 
 \section{The criterion}\label{sec:landau-thm}
 
@@ -90,10 +90,32 @@ The statement is agreed by all the texts. Zhang \cite[Prop.~2.1, Lemma~2.2]{zhan
 \[
 \Bigl|\frac{A^{(k)}(\sigma+it)}{k!}\Bigr|+\Re\frac{(-1)^kA^{(k)}(\sigma)}{k!}\le2\int_0^\infty\max\bigl(H(e^u),0\bigr)e^{-\sigma u}\frac{u^k}{k!}\,du,
 \]
-which holds uniformly in real $t$ and needs only the one-sided bound. If the nearest pole to $\sigma$ is real, the contradiction comes at $\sigma$; otherwise they move the centre vertically to $\sigma+it$, where the nearest pole is unique, while the real part at $\sigma$ stays controlled. The proof above avoids the vertical shift by the rotation lemma. Jaswal's description of the code's proof, which separates the two cases in the same way, is recorded in Appendix~\ref{app:results}.
+which holds uniformly in real $t$ and needs only the one-sided bound. If the nearest pole to $\sigma$ is real, the contradiction comes at $\sigma$; otherwise they move the centre vertically to $\sigma+it$, where the nearest pole is unique, while the real part at $\sigma$ stays controlled. This is the route of the code (Theorem~\ref{thm:landau-code}). The proof above avoids the vertical shift by the rotation lemma.
 \end{remark}
 
-\meta{thm:landau-general}{core}{third}{rec}{A, Z, Ru}{\lean{landau_window} (\lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean:83}), \lean{lemmaL} (\lean{lemmaL.lean:13}), \lean{zeroFree_of_rpow_window} (\lean{ZeroFreeOfRpowWindow.lean:11}); \lean{PoleData}, \lean{WindowHypU} (\lean{LandauZeroFreeCriterion.lean:15, 25}); the code's route, per \J: \lean{landau_window_key}, \lean{landau_dichotomy} (real or complex nearest singularity), \lean{landau_nearest}}{\A~Thm.~2.4; \Z~Prop.~2.1; \Ru~Part~II~\S1; \J~\S3.3, Remark~3.7 (no reference for the whole)}
+\meta{thm:landau-general}{core}{third}{rec}{A, Z, Ru}{a variant of the code's \lean{landau_window} (Theorem~\ref{thm:landau-code}); not itself in the development}{\A~Thm.~2.4; \Z~Prop.~2.1; \Ru~Part~II~\S1; \J~\S3.3, Remark~3.7 (no reference for the whole)}
+
+\section{The form in the code}\label{sec:landau-code}
+
+Theorem~\ref{thm:landau-general} is a correct variant, and we keep it because its proof is short. It is not the theorem of the development. The code works in the variable $u=\log x$, with $g(u)=H(e^u)$ and $\Phi(s)=\int_0^\infty g(u)e^{-su}\,du=A(s)$.
+
+\begin{theorem}[windowed Landau theorem, the code's form]\label{thm:landau-code}
+Let $g\colon[0,\infty)\to\R$ be measurable with $|g(u)|\le Ce^{2u}$, and let $\Phi(s)=\int_0^\infty g(u)e^{-su}du$ for $\Re s>2$. Suppose that $\Phi$ extends holomorphically to $\{\Re s>0\}\setminus Z$, where $Z$ is discrete in $\Re s>0$; that every $\rho\in Z$ is a simple pole with residue $c_\rho\ne0$; and that $c_\rho>0$ when $\rho$ is real. Let $0<\theta<1$ and $\delta>0$. Suppose that for every $\eta>0$ and every $U_0$ there are $U\ge U_0$ and $R\ge0$ on $[U,(1+\delta)U]$ with $g\le R$ there and
+\[
+\int_U^{(1+\delta)U}R(u)\,e^{-\theta u}\,du\le e^{\eta U}.
+\]
+Then every $\rho\in Z$ has $\Re\rho\le\theta$.
+\end{theorem}
+\begin{proof}[Sketch (the code's proof)]
+The proof chooses the base point $\sigma=M(l+2)$ with $l=2+6/\delta$, $M=l(1+\delta)$, and the order $k=\lceil(1+\delta/2)\sigma U\rceil$ of the Taylor coefficient. It bounds
+\[
+\Bigl\|\frac{(-1)^k\Phi^{(k)}(\sigma+i\gamma)}{k!}\Bigr\|+\Re\frac{(-1)^k\Phi^{(k)}(\sigma)}{k!}\le\frac{C'e^{\eta U}}{(\sigma-\theta)^k}
+\]
+uniformly in $\gamma$ by the positive-part inequality of Remark~\ref{rem:landau-other} (\lean{landau_window_key}). It then separates the cases of a real nearest pole and of a nearest pole off the real axis, in which the centre is shifted vertically so that the nearest pole is unique (\lean{landau_dichotomy}, \lean{landau_nearest}). Neither the rotation lemma nor the symmetry under conjugation is used.
+\end{proof}
+\meta{thm:landau-code}{core}{third}{rec}{Ru, Z, K}{\lean{landau_window}, \lean{PoleData}, \lean{WindowHypU} (\lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean:83}, \lean{LandauZeroFreeCriterion.lean:15--29}); \lean{landau_window_key}, \lean{landau_dichotomy}, \lean{landau_nearest}, \lean{landau_tails}}{\Ru~Part~II~\S1; \Z~Prop.~2.1; \K~\S\S2.3--2.7; \J~\S3.3}
+
+In terms of $x=e^u$ the hypotheses are $|H(x)|\le Cx^2$, a Mellin integral for $\Re s>2$, poles anywhere in $\Re s>0$, and windows $[Y,Y^{1+\delta}]$ on which $\int_Y^{Y^{1+\delta}}R(x)x^{-\theta-1}dx\le Y^\eta$ for a majorant $R\ge\max(H,0)$, for every $\eta>0$. A pointwise bound $H\le Cx^\theta$ on the windows implies this, with $R=Cx^\theta$ and $\int=C\delta\log Y\le Y^\eta$ for large $Y$ (\lean{windowHyp_of_rpow}). We read the statement and the structure of the proof in the code.
 
 \section{Positive combinations}\label{sec:positive}
 
@@ -111,7 +133,7 @@ Apply Theorem~\ref{thm:landau-general} to $H=G+\sum_iw_iG_{\chi_i}$. By Lemma~\r
 \]
 At a real $\rho\in(\theta,1)$, $\rho(\rho-1)<0$, so the residue is positive when $c_\rho>0$. Theorem~\ref{thm:landau-general} shows that $A$ has no pole with $\Re s>\theta$, so $c_\rho=0$ there. All terms of $c_\rho$ are non-negative and all $w_i>0$, so every multiplicity vanishes.
 \end{proof}
-\meta{thm:landau}{core}{third}{rec}{A, Z, Ru}{\lean{landau_window}; \lean{UpperTheory.Comparison}$_2$\lean{.formB} (\lean{PrimitiveCosets/Imports.lean:8}); \lean{charFamily_LFunction_ne_zero_of_one_le_re}}{\A~Cor.~2.5; \J~Thm.~3.2; \K~Part~I; \N~\S3}
+\meta{thm:landau}{core}{third}{rec}{A, Z, Ru}{\lean{lemmaL}, \lean{zeroFree_of_rpow_window} (\lean{LandauTheorems/lemmaL.lean:13}, \lean{ZeroFreeOfRpowWindow.lean:11}); \lean{CharFamily}, \lean{Gm}, \lean{WindowHyp} (\lean{DedekindLFunctions/CharFamily.lean:24--45}); \lean{charFamily_LFunction_ne_zero_of_one_le_re}}{\A~Cor.~2.5; \J~Thm.~3.2; \K~Part~I; \N~\S3}
 
 \begin{corollary}[positivity at real zeros]\label{cor:positive}
 For every positive combination as in Theorem~\ref{thm:landau}, the hypothesis of Theorem~\ref{thm:landau-general} on real poles holds automatically.
@@ -125,7 +147,7 @@ If $E$ is an abelian number field and $X$ is its group of Dirichlet characters (
 
 \section{Sampled sums}\label{sec:sampled}
 
-The argument produces the bound not at a point but for averages of $G$ over nodes near $x$. Such averages suffice.
+The argument produces the bound not at a point but for averages of $G$ over nodes near $x$. The two propositions of this section show that such averages suffice for $\zeta$. They are not in the development: Adriazola states them \cite[Props.~2.7, 2.8]{adriazola}, and we give complete proofs. The route does not use them; it passes from the averages to a point through Theorem~\ref{thm:core} (Chapter~\ref{ch:accounting}).
 
 \begin{proposition}[samples near $x$]\label{prop:samples}
 Let $0\le\theta<1$ and $\lambda>1$. Suppose that for every $0<\eps<1-\theta$ there is $C_\eps$ such that for arbitrarily large $Y$ and every $x\in[Y,Y^\lambda]$ there are points $x_1,\dots,x_M\ge1$ and weights $\omega_j\ge0$ with $\sum_j\omega_j=1$, $|x_j/x-1|\le\min(\frac12,x^{\theta-1+\eps})$ and $\sum_j\omega_j\frac x{x_j}G(x_j)\le C_\eps x^{\theta+\eps}$. Then $\zeta(s)\ne0$ for $\Re s>\theta$.
@@ -137,7 +159,7 @@ By Lemma~\ref{lem:G-bounds}, and since $x/x_j\le2$,
 \]
 Averaging over $j$ gives $G(x)\le(C_\eps+3B+K)x^{\theta+\eps}$ on the windows, and Theorem~\ref{thm:landau} with $N=0$ and $\theta+\eps<1$ in place of $\theta$ gives $\zeta(s)\ne0$ for $\Re s>\theta+\eps$, $s\ne1$; $\eps$ is arbitrary.
 \end{proof}
-\meta{prop:samples}{std}{third}{rec}{A}{\lean{samp}, \lean{dil} (per \A)}{\A~Prop.~2.7}
+\meta{prop:samples}{std}{third}{rec}{A}{(not in the development; the book's supplement)}{\A~Prop.~2.7}
 
 \begin{proposition}[equally spaced dilations]\label{prop:dilations}
 For $M\ge1$ and $x\ge2$ put $S_M(x)=\frac1M\sum_{j=1}^Mu_jG(x/u_j)$ with $u_j=1+j/M$. If for every $0<\eps<1-\theta$ there is $C_\eps$ such that for arbitrarily large $Y$ and every $x\in[Y,Y^\lambda]$ there is $M\ge x^{1-\theta-\eps}$ with $S_M(x)\le C_\eps x^{\theta+\eps}$, then $\zeta(s)\ne0$ for $\Re s>\theta$.
@@ -150,8 +172,11 @@ Put $\overline G(x)=\int_1^2uG(x/u)\,du$ for $x\ge2$ and $\overline G(x)=0$ for 
 with $m(s)=\int_1^2u^{1-s}du=(2^{2-s}-1)/(2-s)$.
 The last term is entire. $m$ is entire, its zeros lie on $\Re s=2$, and $m(s)>0$ for real $s$. So the transform of $\overline G$ is meromorphic, its poles in $\Re s>0$ are the zeros of $\zeta$, simple with residues $-m(\rho)m_\zeta(\rho)/(\rho(\rho-1))$, and $\zeta$ has no real zeros in $(0,1)$. Theorem~\ref{thm:landau-general} applies with $\theta+\eps$.
 \end{proof}
-\meta{prop:dilations}{std}{third}{rec}{A}{---}{\A~Prop.~2.8}
+\meta{prop:dilations}{std}{third}{rec}{A}{(not in the development; the book's supplement)}{\A~Prop.~2.8}
 
 At $\theta=\frac12$, Proposition~\ref{prop:dilations} asks for about $\sqrt x$ sample points, the scale of the chain length in Chapter~\ref{ch:accounting}. The development also proves an older criterion without windows, which is not used; a version with windows of ratio $\lambda\to1$ is not proved \cite[\S10]{adriazola}.
 
 \Concepts{windows-of-exponent,pole-datum,integrated-window-hypothesis,taylor-window-lemmas,pole-location-lemmas,positive-residue-real-zeros,windowed-landau-pole-data,windowed-landau-criterion,sampled-window-criterion,non-windowed-criterion,landau-entire-lemma,multiset-zero-free-lemma,cauchy-estimates,contour-shift-residues,identity-theorem-isolated-zeros}
+
+
+\emph{The code's form.} In the code the combination is a \emph{character family}: finitely many characters $\chi_i$, each primitive of modulus $1$ or non-trivial, with arbitrary positive weights $a_i$, and $G_{\mathcal F}=\sum_ia_i\Re\widehat G_{\chi_i}$. The trivial character is allowed but not required, and its weight need not be $1$. The criterion (\lean{lemmaL}) assumes $0<\theta<1$ and the integrated window hypothesis \lean{WindowHyp}, and \lean{zeroFree_of_rpow_window} derives that hypothesis from a pointwise bound $G_{\mathcal F}(y)\le Cy^\theta$ on windows $[Y,Y^{1+\delta}]$. The conclusion is $L(s,\chi_i)\ne0$ for every $i$ and every $\Re s>\theta$, with Mathlib's value at $s=1$ for the character modulo $1$ (Section~\ref{sec:final}). Theorem~\ref{thm:landau} is the special case with weight $1$ on $G$, stated for $\theta\ge0$, which our variant allows.

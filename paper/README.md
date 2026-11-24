@@ -19,12 +19,12 @@ Where they disagree in the written parts, a footnote says so. Appendix C compare
 
 ## Status: draft
 
-`main.pdf` has **151 pages**. It is compiled from `main.tex` with Tectonic 0.17.0. The build has no overfull or underfull boxes, no undefined references, no font warnings and no BibTeX warnings.
+`main.pdf` has **153 pages**. It is compiled from `main.tex` with Tectonic 0.17.0. The build has no overfull or underfull boxes, no undefined references, no font warnings and no BibTeX warnings.
 
 | Part | Chapters | State | Results | With proof | Sketched | Proof to be written |
 |---|---|---|---|---|---|---|
 | 0 Guide | 2 | written | 0 | 0 | 0 | 0 |
-| I Statements and the analytic frame | 5 | written | 18 | 16 | 0 | 1 |
+| I Statements and the analytic frame | 5 | written | 19 | 16 | 1 | 1 |
 | II Where the idea comes from | 4 | written | 10 | 7 | 0 | 0 |
 | III The accounting of the chain | 4 | written | 7 | 6 | 0 | 0 |
 | IV Finite places: the gain at inert primes | 3 | written | 7 | 0 | 5 | 0 |

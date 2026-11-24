@@ -17,27 +17,33 @@ The weight $\frac1{3o+1}$ is not a choice of convenience. It is what the averagi
 \section{The reduction}\label{sec:reduction}
 
 \begin{theorem}[reduction to a window inequality]\label{thm:reduction}
-Suppose that for every primitive $\psi$ there are constants $e_D,e_L$ and $\eps_1>0$ such that for every $\eps\in(0,\eps_1)$ there is a set $W_\eps$ containing windows $[Y,Y^{3/2}]$ with $Y$ arbitrarily large, on which
+Suppose that for every primitive $\psi$ there are $\lambda>1$, constants $e_D,e_L$ and $\eps_1>0$ such that for every $\eps\in(0,\eps_1)$ there is a set $W_\eps$ containing windows $[Y,Y^\lambda]$ with $Y$ arbitrarily large, on which
 \[
 G_{\cyc\psi}(x)\le x^{1/2+(e_D+e_L+7)\eps}\qquad(x\in W_\eps,\ x\ge x_1(\eps)).
 \]
 Then (ZF) holds, and hence the Main Theorem.
 \end{theorem}
 \begin{proof}
-Let $\Re s>\frac12$, with $s\ne1$ if $\psi$ is trivial. Choose $\eps<\eps_1$ so small that $0\le\theta=\frac12+(e_D+e_L+7)\eps<\min(\Re s,1)$, and apply Theorem~\ref{thm:landau} to $G_{\cyc\psi}$ on the windows of $W_\eps$, with $\lambda=\frac32$ and $C=1$; for $o=1$ the family of characters is empty and $G_{\cyc\psi}=G$. Since $\psi\in K_\psi$, $L(s,\psi)\ne0$. Propositions~\ref{prop:prim-all} and~\ref{prop:endgame} give the Main Theorem.
+Let $\Re s>\frac12$, with $s\ne1$ if $\psi$ is trivial. Choose $\eps<\eps_1$ so small that $0\le\theta=\frac12+(e_D+e_L+7)\eps<\min(\Re s,1)$, and apply Theorem~\ref{thm:landau} to $G_{\cyc\psi}$ on the windows of $W_\eps$, with $C=1$; for $o=1$ the family of characters is empty and $G_{\cyc\psi}=G$. Since $\psi\in K_\psi$, $L(s,\psi)\ne0$. Propositions~\ref{prop:prim-all} and~\ref{prop:endgame} give the Main Theorem.
 \end{proof}
 \meta{thm:reduction}{core}{third}{rec}{A, J}{\lean{zeroFreeOn_of_tiedWin_cyc}, \lean{zeroFreeOn_of_tiedAll}, \lean{ChebyshevInequalityOnWindows} (\lean{Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean:91--134}); \lean{UpperTheory.Top.zeroFreeAll_of_topG} (\lean{CharacterBoxes/ZeroFreeAllOfTopG.lean:26})}{\A~R6, \S7.4; \J~\S3.9}
 
-In the code the order of choices is: first $\theta=\frac12+\frac12\min(\Re s-\frac12,\frac12)$, then $\eps$ with $(e_D+e_L+7)\eps\le\frac12\min(\Re s-\frac12,\frac12)$ \cite[\S3.9]{jaswal}. The construction gives $e_D=2$ and $e_L=0$, so the exponent is $\frac12+9\eps$.
+In the code the order of choices is: first $\theta=\frac12+\frac12\min(\Re s-\frac12,\frac12)$, then $\eps$ with $(e_D+e_L+7)\eps\le\frac12\min(\Re s-\frac12,\frac12)$ \cite[\S3.9]{jaswal}. The construction gives $e_D=2$ and $e_L=0$, so the exponent is $\frac12+9\eps$. In the code $\lambda>1$ is arbitrary in this step (\lean{zeroFreeOn_of_tiedWin_cyc} takes any $\lambda>1$), $\eps_1$ is not specified, and the character family behind $G_{\cyc\psi}$ is a family in the sense of Section~\ref{sec:landau-code}, with $\theta>0$. The exponent $\frac32$ enters only in the final assembly, through the supply of hosts.
 
 \section{What remains to prove}\label{sec:window-statement}
 
-The rest of the book proves the hypothesis of Theorem~\ref{thm:reduction}, in this form.
+The rest of the book proves the hypothesis of Theorem~\ref{thm:reduction}. The code states it in two parts.
 
 \begin{theorem}[the window inequality]\label{thm:window-target}
-Let $\psi$ be primitive and $0<\eps<\frac1{52}$. There is a set of scales containing windows $[Y,Y^{3/2}]$ with $Y$ arbitrarily large, such that $G_{\cyc\psi}(x)\le x^{1/2+9\eps}$ at every large scale $x$ in it.
+\begin{enumerate}[nosep,label=(\Roman*)]
+\item \emph{Conditional form.} For every primitive $\psi$ and every $\lambda>1$: if host fields with the data of the construction exist at the scales of windows $[Y,Y^\lambda]$, and the window bound for Tate--Shafarevich groups holds for them, then there are $e_D,e_L$ and $\eps_1>0$ such that for every $\eps\in(0,\eps_1)$ there are windows $[Y,Y^\lambda]$ with $Y$ arbitrarily large on which $G_{\cyc\psi}(x)\le x^{1/2+(e_D+e_L+7)\eps}$ at every large scale $x$.
+\item \emph{Supply.} For every primitive $\psi$ and every $0<\eps<\frac1{52}$, such host fields exist on windows $[Y,Y^{3/2}]$ with $Y$ arbitrarily large.
+\end{enumerate}
+In the construction $e_D=2$ and $e_L=0$, so the bound is $x^{1/2+9\eps}$.
 \end{theorem}
-\meta{thm:window-target}{core}{third}{rec}{A, J, K}{\lean{UpperTheory.Top.TopG} (\lean{CharacterBoxes/ZeroFreeAllOfTopG.lean:12})}{\A~R6; \J~\S3.9; \K~Part~IV}
+\meta{thm:window-target}{core}{third}{rec}{A, J, K}{(I) \lean{UpperTheory.Top.TopG} (\lean{CharacterBoxes/ZeroFreeAllOfTopG.lean:12}), with \lean{ChebyshevInequalityAtWindowScale}; (II) \lean{HostExW} (\lean{ThinScalesIffHostBound.lean:120}) at $\lambda=\frac32$, from \lean{UpperTheory.Top.supplyChi}; assembled in \lean{zeroFreeAll_of_topG}}{\A~R6; \J~\S3.9; \K~Part~IV}
+
+The bound $\eps<\frac1{52}$ occurs only in part~(II) and in the lemmas of the construction (the host supply \lean{HostExW}, the window bound \lean{VWinAt} and the rank lemmas). It does not occur in part~(I) or in the criterion.
 
 Its proof has three layers. At each scale $x$ of a window there are arithmetic data: a host field, a chain of lattices and a set of auxiliary characters (Parts~\ref{part:accounting} and~\ref{part:hosts}). The data satisfy a list of inequalities between slopes, heights and sizes, the accounting of Chapter~\ref{ch:accounting}, which bounds a sum over inert primes. Character averaging turns that sum into $G_{\cyc\psi}(x)$ plus auxiliary twists (Chapter~\ref{ch:excess}). The window exponent $\frac32$ comes from the window bound for Tate--Shafarevich groups (Chapter~\ref{ch:sha}), through the supply of hosts (Theorem~\ref{thm:supply}). The proof of Theorem~\ref{thm:window-target} is assembled in Chapter~\ref{ch:proof}.
 

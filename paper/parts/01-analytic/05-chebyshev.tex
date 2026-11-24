@@ -29,7 +29,9 @@ There are constants $B,K$ such that for $x,y\ge1$ and every non-principal $\chi$
 \begin{proof}
 $G$ is continuous, since the term of index $n$ vanishes at $x=n$. Away from the integers, $G'(x)=\sum_{n\le x}\Lambda(n)/n-\log x+\gamma$, which is bounded by Mertens' estimate (Theorem~\ref{thm:fe}(d)); this gives the Lipschitz bound, and $|G(x)|\le|G(1)|+K(x-1)$. For $G_\chi$ the derivative is $\Re\sum_{n\le x}\Lambda(n)\chi(n)/n+\Re\frac{L'}{L}(1,\chi)$, bounded by Theorem~\ref{thm:fe}(d).
 \end{proof}
-\meta{lem:G-bounds}{std}{third}{rec}{A}{\lean{GchiGrowth.lean} (\lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/})}{\A~(2.6), (2.7)}
+\meta{lem:G-bounds}{std}{third}{rec}{A}{(not in the development; \lean{Gchi_growth} in \lean{LandauTheorems/GchiGrowth.lean} proves only $\|\widehat G_\chi(y)\|\le Cy^2$)}{\A~(2.6), (2.7)}
+
+The code never uses the linear bound. Its form of the Landau criterion (Theorem~\ref{thm:landau-code}) needs only the coarse bound $\|\widehat G_\chi(y)\|\le Cy^2$, which is what its growth file proves (\lean{Gchi_growth}). The linear and Lipschitz bounds of Lemma~\ref{lem:G-bounds} serve the variant of Theorem~\ref{thm:landau-general} and the propositions of Section~\ref{sec:sampled}.
 
 \section{The Mellin transform}\label{sec:mellin}
 

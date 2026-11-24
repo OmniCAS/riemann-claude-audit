@@ -132,7 +132,7 @@ By \eqref{eq:mellin} the residue of the transform at a zero $\rho$ is $-c_\rho/(
 
 \emph{Why one side is enough.} A zero to the right of $\theta$ produces oscillation of size $x^{\Re\rho}$ in both directions. An upper bound alone cannot be beaten by cancellation between zeros, because in a positive combination the residues of shared zeros add with non-negative multiplicities. At real zeros the sign of the residue is the dangerous one, $-1/(\rho(\rho-1))>0$, and it is exactly the sign that the criterion assumes. So a possible Siegel zero is covered without extra work. A \emph{difference} $G-G_\chi$, which is what a single inert-prime computation produces (Section~\ref{sec:integer}), would need real zeros excluded separately; this is why the route works with positive combinations.
 
-\emph{Why windows are enough.} One high Taylor coefficient of the Mellin transform at a real point sees the function on a single logarithmic window, and its size is governed by the nearest singularity. So one window $[Y,Y^\lambda]$, with $Y$ large enough for the base point, already contradicts a zero. The route needs this because its arithmetic data exist only at scales $x$ in windows $[Y,Y^{3/2}]$ (Section~\ref{sec:inputs}).
+\emph{Why windows are enough.} One high Taylor coefficient of the Mellin transform at a real point sees the function on a single logarithmic window, and its size is governed by the nearest singularity. So one window $[Y,Y^\lambda]$, with $Y$ large enough for the base point, already contradicts a zero. The route needs this because its arithmetic data exist only at scales $x$ in windows, of the form $[Y,Y^{3/2}]$ in the final assembly (Section~\ref{sec:inputs}).
 
 \emph{The target.} For a primitive $\psi$ of order $o$, let $K_\psi$ be the set of primitive characters inducing the powers $\psi^j$. Put
 \[
@@ -141,10 +141,12 @@ G_{\cyc\psi}=G+\frac1{3o+1}\sum_{1\ne\xi\in K_\psi}G_\xi .
 The weight $\frac1{3o+1}$ is what averaging over a host field produces (Section~\ref{sec:inputs}).
 
 \begin{theorem}[what remains to prove]\label{thm:target}\Scd
-Let $\psi$ be primitive and $0<\eps<\frac1{52}$. There are windows $[Y,Y^{3/2}]$ with $Y$ arbitrarily large on which $G_{\cyc\psi}(x)\le x^{1/2+9\eps}$ for all large $x$.
+Let $\psi$ be primitive. There are $\lambda>1$ and $\eps_1>0$ such that for every $\eps\in(0,\eps_1)$ there are windows $[Y,Y^\lambda]$ with $Y$ arbitrarily large on which $G_{\cyc\psi}(x)\le x^{1/2+9\eps}$ for all large $x$.
 \end{theorem}
 
-By Corollary~\ref{cor:positive}, Theorem~\ref{thm:target} for every $\psi$ and every small $\eps$ gives GRH for Dirichlet $L$-functions; the passage from primitive characters to all characters is the endgame. In the code the exponent is $\frac12+(e_D+e_L+7)\eps$ with $e_D=2$ and $e_L=0$. The windowed criterion is \lean{landau_window}; Jaswal knows no reference for the derivation as a whole \cite[\S3]{jaswal}, and Zhang places it in the tradition of Landau, Guinand, Turán and Weil \cite[\S2]{zhang}.
+In the code this is stated in two parts. The conditional part holds for every $\lambda>1$: if host fields with the data of the construction exist at the scales of windows $[Y,Y^\lambda]$ and satisfy the window bound for Tate--Shafarevich groups, the inequality holds for all $\eps$ below some unspecified $\eps_1$ (\lean{TopG}). The supply part provides the host fields on windows $[Y,Y^{3/2}]$ for every $0<\eps<\frac1{52}$ (\lean{HostExW}). So $\frac32$ appears only in the final assembly, and $\frac1{52}$ only in the lemmas of the construction.
+
+By Corollary~\ref{cor:positive}, Theorem~\ref{thm:target} for every $\psi$ and every small $\eps$ gives GRH for Dirichlet $L$-functions; the passage from primitive characters to all characters is the endgame. In the code the exponent is $\frac12+(e_D+e_L+7)\eps$ with $e_D=2$ and $e_L=0$. Theorem~\ref{thm:landau} is the pointwise variant that the book proves. The code proves a more general integrated form, \lean{landau_window}. Its hypotheses are $|H(x)|\le Cx^2$, a Mellin integral for $\Re s>2$, poles anywhere in $\Re s>0$, and, for every $\eta>0$, windows $[Y,Y^{1+\delta}]$ with a majorant $R\ge H$ satisfying $\int_Y^{Y^{1+\delta}}R(x)x^{-\theta-1}dx\le Y^\eta$. Its conclusion is that all poles have real part $\le\theta$, for $0<\theta<1$. The proof uses a positive-part inequality and a vertical shift of the base point. In its positive combinations the weights are arbitrary and positive, and the trivial character is optional \cite[Ch.~6]{book}. Jaswal knows no reference for the derivation as a whole \cite[\S3]{jaswal}, and Zhang places it in the tradition of Landau, Guinand, Turán and Weil \cite[\S2]{zhang}.
 
 \Book{Ch.~5 (the functions $G,G_\chi$), Ch.~6 (the criterion, with all constants), Ch.~7 (the reduction)}
 
@@ -467,6 +469,8 @@ where $\Sha^1_\ell(E,e)$ is the kernel of localisation on $H^1(G_{E,S_\ell},\Q_\
 \begin{theorem}[window bound]\label{thm:sha}\Scd
 For every primitive $\psi$ and $0<\eps<\frac1{52}$ there are $J$ and $X_0$ such that for $X\ge X_0$ and every good pair at the scale $X^{1/J}$, there is a window $[Y,Y^2]\subset[X^{1/J},X]$ on which $V\le\exp(\frac12x^\eps)=\sqrt b$ at every scale $x$, where $b=e^L$ and $L=x^\eps$ are the node and the scale parameter of Section~\ref{sec:accounting}.
 \end{theorem}
+
+The hypothesis $\eps<\frac1{52}$ is the code's: it is part of \lean{VWinAt}, which also fixes the exponent $401$ of the twists and the size $x^{2+8\eps}\le2^e\le2x^{2+8\eps}$ of the $2$-power $2^{e+2}$ in the conductor of the host, which fixes its degree.
 
 This is the announcement's ``weakening of Vandiver's conjecture''. It is a bound for a total length weighted by $\log\ell$, not a vanishing statement, and it is large in absolute terms. It is strong in another way: $[E:\Q]\approx4x^{2+8\eps}$ and the twists go up to $x^{401}$. The mechanism has three parts.
 \begin{itemize}[nosep]
