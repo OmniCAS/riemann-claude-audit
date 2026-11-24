@@ -1,5 +1,58 @@
 \chapter{Seesaw duality}\label{ch:w-bg}\SiteChapter{w-bg}
 
-This chapter covers seesaw duality: when two reductive dual pairs form a ``seesaw'', the periods of the two theta lifts are exchanged. This is the classical prototype of the seesaw identities along the chain; Howe duality is in The local theta correspondence.
+This chapter covers seesaw duality: when two reductive dual pairs form a ``seesaw'', the periods of the two theta lifts are exchanged. It is the classical prototype of the seesaw identities along the chain in Chapter~\ref{ch:seesaw}, which applies it to the chain only under hypothesis~(W) of Remark~\ref{rem:classical-theta}. This chapter keeps to the classical statement, due to Kudla \cite{kudla1984}; for the kernels of the code see Chapter~\ref{ch:seesaw}. The Weil representation, dual pairs, theta lifts and the Rallis inner product formula are in Section~\ref{sec:bg-weil}; seesaw duality is also the source of the doubling method behind the non-vanishing of theta lifts in the stable range (Theorem~\ref{thm:theta-nonvanishing}).
 
-\Expansion{seesaw-duality}{the English pages of the website chapter \cid{w-bg}, to be condensed.}
+\section{Seesaw pairs}\label{sec:ssw-pairs}
+
+Let $F$ be a number field, $\mathbb W$ a symplectic space over $F$ with a Lagrangian subspace $\mathbb X$, and $\omega_\psi$ the Weil representation of the metaplectic group $\mathrm{Mp}(\mathbb W)(\mathbb A)$ on $\mathcal S(\mathbb X(\mathbb A))$ (Section~\ref{sec:bg-weil}). A pair $(G,G')$ of reductive subgroups of $\mathrm{Sp}(\mathbb W)$ that are each other's centralisers is a reductive dual pair.
+
+\begin{definition}\label{def:ssw-pair}
+Two reductive dual pairs $(G,G')$ and $(H,H')$ in $\mathrm{Sp}(\mathbb W)$ form a \emph{seesaw pair} if $H\subset G$ and $G'\subset H'$.
+\end{definition}
+\meta{def:ssw-pair}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{kudla1984}}
+The inclusions go in opposite directions; drawn with the dual pairs on the diagonals and the inclusions vertical, the picture is a seesaw:
+\[
+\begin{array}{ccc}
+G & & H'\\
+\big| & \times & \big|\\
+H & & G'
+\end{array}
+\]
+Two examples are the most common. Let $E/F$ be a quadratic extension and $W$ a skew-Hermitian space, and let $\mathbb W=\mathrm{Res}_{E/F}(V_G\otimes_EW)$, where $V_G$ is the Hermitian space of $G$. In the \emph{seesaw of a subspace}, $V=V_1\oplus V_2$ is an orthogonal sum of Hermitian spaces, $G=\U(V)$, $G'=\U(W)$, $H=\U(V_1)\times\U(V_2)$ and $H'=\U(W)\times\U(W)$, with $G'$ diagonal in $H'$. In the \emph{doubling seesaw}, $V^\square=V\oplus(-V)$, $G=\U(V^\square)$, $H=\U(V)\times\U(V)$, $G'=\U(W)$ and $H'=\U(W)\times\U(W)$; it turns the inner product of two theta lifts into a theta integral on $\U(V^\square)$, the starting point of the Rallis inner product formula.
+
+\section{The seesaw identity}\label{sec:ssw-identity}
+
+For $\phi\in\mathcal S(\mathbb X(\mathbb A))$ the theta kernel $\theta_\phi(x,y)=\sum_{\xi\in\mathbb X(F)}(\omega_\psi(x,y)\phi)(\xi)$ is defined on the product of a dual pair. The lift of a cusp form $f$ on $G'$ to $G$ is $\theta_\phi(f)(x)=\int_{[G']}\theta_\phi(x,y)f(y)\,dy$, and the lift of a cusp form $g$ on $H$ to $H'$ is $\theta_\phi(g)(y)=\int_{[H]}\theta_\phi(x,y)g(x)\,dx$.
+
+\begin{theorem}[seesaw duality]\Std\label{thm:ssw-identity}
+Let $(G,G')$, $(H,H')$ be a seesaw pair, with splittings of the metaplectic cover over $G\times G'$ and over $H\times H'$ that agree on $H\times G'$.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item For a cusp form $f$ on $G'$ and a cusp form $g$ on $H$,
+\[
+\int_{[H]}\theta_\phi(f)\big|_H(x)\,g(x)\,dx=\int_{[G']}\theta_\phi(g)\big|_{G'}(y)\,f(y)\,dy .
+\]
+\item Locally, for irreducible representations $\pi'$ of $G'$ and $\sigma$ of $H$, let $\Theta(\pi')$ be the big theta lift, the representation of $G$ such that the maximal $\pi'$-isotypic quotient of $\omega_\psi$ is $\pi'\otimes\Theta(\pi')$, and define $\Theta(\sigma)$ in the same way. Then $\operatorname{Hom}_H(\Theta(\pi'),\sigma)\cong\operatorname{Hom}_{G'}(\Theta(\sigma),\pi')$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) The subgroup $H\times G'$ lies in both $G\times G'$ and $H\times H'$. The two dual pairs use the same $\omega_\psi$ and the same theta distribution $\phi\mapsto\sum_{\xi\in\mathbb X(F)}\phi(\xi)$, and the splittings agree on $H\times G'$, so on $H\times G'$ the two theta kernels are the same function. Hence both sides are iterated forms of
+\[
+I=\int_{[H]}\int_{[G']}\theta_\phi(x,y)\,f(y)\,g(x)\,dy\,dx:
+\]
+integrating first over $y$ gives the left side, first over $x$ the right side, and by Fubini's theorem it remains to check absolute convergence. The theta kernel has moderate growth on Siegel sets, $|\theta_\phi(x,y)|\ll\|x\|^N\|y\|^N$ for some $N$ \cite{weil1965}, while cusp forms decay rapidly there; so the integrand is integrable on $[H]\times[G']$. If $H$ and $G'$ are compact at infinity, $[H]$ and $[G']$ modulo open compact subgroups are finite sets, both sides are finite sums weighted by the inverse orders of the automorphism groups, and the identity is the exchange of two finite sums.
+
+(b) Both sides are isomorphic to $\operatorname{Hom}_{H\times G'}(\omega_\psi,\sigma\otimes\pi')$: decomposing $\omega_\psi$ first along $G'$ gives $\operatorname{Hom}_H(\Theta(\pi'),\sigma)$, first along $H$ gives $\operatorname{Hom}_{G'}(\Theta(\sigma),\pi')$.
+\end{proof}
+\meta{thm:ssw-identity}{std}{third}{nt}{}{(background; the identities of seesaw type that the code states and proves, such as \lean{GlobalTheory.T.lastSeeSaw_thetaIdentity}, are the subject of Chapter~\ref{ch:seesaw})}{\cite{kudla1984}; \cite{harris-kudla-sweet1996} for the splittings; \A~\S4.7}
+
+The left side of (a) is a period of the lift on $G$ along $H$, the right side a period of the lift on $H'$ along $G'$. Written with Petersson inner products, one kernel must be conjugated: $\langle\theta_\phi(f)|_H,g\rangle_H=\langle f,\bar\theta_\phi(g)|_{G'}\rangle_{G'}$ with $\bar\theta_\phi(g)(y)=\int_{[H]}\overline{\theta_\phi(x,y)}\,g(x)\,dx$; conventions on conjugation vary in the literature.
+
+\emph{Example: the $(\GL_n,\GL_k)$ duality.} The cleanest check is the algebraic form of the principle \cite{howe1989,goodman-wallach2009}. The group $\GL_n\times\GL_k$ acts on the polynomial ring $\C[M_{n\times k}]$ by $((g,h)P)(X)=P(g^tXh)$, and the Cauchy formula gives
+\[
+\C[M_{n\times k}]=\bigoplus_\lambda\rho^n_\lambda\otimes\rho^k_\lambda ,
+\]
+over the partitions $\lambda$ with at most $\min(n,k)$ rows, $\rho^n_\lambda$ being the polynomial representation of $\GL_n$ of highest weight $\lambda$. Let $k=k_1+k_2$. Since $\C[M_{n\times k}]=\C[M_{n\times k_1}]\otimes\C[M_{n\times k_2}]$, the pairs $(\GL_n,\GL_k)$ and $(\GL_n\times\GL_n,\GL_{k_1}\times\GL_{k_2})$ form a seesaw, with $\GL_{k_1}\times\GL_{k_2}\subset\GL_k$ and $\GL_n$ diagonal in $\GL_n\times\GL_n$. Count the multiplicity of $\rho^n_\lambda\otimes\rho^{k_1}_\mu\otimes\rho^{k_2}_\nu$ in $\C[M_{n\times k}]$ in two ways. Along $(\GL_n,\GL_k)$ it is the multiplicity of $\rho^{k_1}_\mu\otimes\rho^{k_2}_\nu$ in the restriction of $\rho^k_\lambda$ to $\GL_{k_1}\times\GL_{k_2}$; decomposing the two factors separately and restricting to the diagonal $\GL_n$, it is the multiplicity of $\rho^n_\lambda$ in $\rho^n_\mu\otimes\rho^n_\nu$. A branching coefficient on one side equals a tensor product coefficient on the other; both are the Littlewood--Richardson coefficient $c^\lambda_{\mu\nu}$. For $n=2$, $k_1=k_2=1$ and quadratic polynomials, the quadratic part of $\C[M_{2\times2}]$ has dimension $\binom52=10=3\cdot3+1\cdot1$, the sum $\rho^2_{(2)}\otimes\rho^2_{(2)}\oplus\rho^2_{(1,1)}\otimes\rho^2_{(1,1)}$. Under $\GL_1\times\GL_1$, $\rho^2_{(2)}=\mathrm{Sym}^2\C^2$ has the weights $(2,0),(1,1),(0,2)$ once each and $\rho^2_{(1,1)}=\det$ the weight $(1,1)$; on the other side $\C^2\otimes\C^2=\mathrm{Sym}^2\oplus\Lambda^2$ and $\mathrm{Sym}^2\C^2\otimes\mathbf 1=\mathrm{Sym}^2$. So both multiplicities are $1$ for $\lambda=(2)$ and $(\mu,\nu)=((2),\varnothing),((1),(1)),(\varnothing,(2))$, and for $\lambda=(1,1)$ they are $1$ for $((1),(1))$ and $0$ for $((2),\varnothing)$.
+
+On the route, this $(\GL_a,\GL_b)$ duality is one of the inputs of the seesaw laws at the finite places (Chapter~\ref{ch:lit-theta}); Adriazola lists it with multiplicity-one branching from $\U(n+1)$ to $\U(n)$ (Proposition~\ref{prop:branching}) among the inputs of the seesaw identities \cite[\S4.7]{adriazola}. Seesaw identities one step at a time are in the literature; for the identity along the whole chain no reference is known \cite[\S4.3]{jaswal}.
+
+\Concepts{seesaw-duality}

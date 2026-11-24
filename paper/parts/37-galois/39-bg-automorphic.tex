@@ -1,5 +1,150 @@
 \chapter{Representations of \texorpdfstring{$p$}{p}-adic groups and automorphic representations}\label{ch:gal-bg-automorphic}\SiteChapter{gal-bg-automorphic}
 
-This chapter collects the representation theory of \(p\)-adic groups and the theory of automorphic representations that the route uses, at the depth to which it uses them. The first three pages are local: smooth representations of \(p\)-adic \(\mathrm{GL}_n\), parabolic induction, cuspidal support, the geometric lemma and the Satake isomorphism; segments, the Zelevinsky and Langlands classifications, generic representations, Speh representations and Rankin–Selberg local factors; depth-zero representations, Green's cuspidal characters and characters of finite groups. The last three pages are global: automorphic representations of \(\mathrm{GL}_n\) (finiteness, strong multiplicity one, isobaric sums, \(L\)-functions, regular algebraic and conjugate self-dual representations); functoriality, the twisted trace formula and base change; newforms, Hilbert modular forms and quaternion algebras. Many of these theorems have their own forms in the code and are proved there; they enter the rank-\(n\) literature hypothesis, the extended hypothesis list, the partial local Langlands statement and Green's parametrisation (G). Whether they are faithful to the literature is decided item by item in the part on the formalised classical theorems. Others are background only: Deligne–Lusztig theory and the characterisation of the local Langlands correspondence by Rankin–Selberg factors do not enter the route, and the Jacquet–Langlands correspondence occurs only as an item of earlier hypothesis bundles of the code.
+This chapter collects the representation theory of \(p\)-adic groups and the automorphic representations that the Galois side of the route (Chapters~\ref{ch:sha}--\ref{ch:galois-reps}) uses. Chapter~\ref{ch:galois-reps} uses the local Sections~\ref{sec:aut-smooth}--\ref{sec:aut-depth-zero} for the partial local Langlands statement $(\mathrm{LLC}^-)$ (Section~\ref{sec:llc}) and the global ones for Theorem~\ref{thm:lg} and base change (Section~\ref{sec:bc}); Chapter~\ref{ch:plus} counts automorphic forms to bound the plus parts of Chapter~\ref{ch:sha}; Green's parametrisation is the statement (G) of the assembly (Chapter~\ref{ch:interface}). Adelic automorphic forms are in Chapter~\ref{ch:c-bg-reps}, the discrete series in Section~\ref{sec:bg-discrete}. Many theorems below have forms in the code, proved there and judged in Chapters~\ref{ch:lit-p-adic-gln-classification}, \ref{ch:lit-finite-groups} and~\ref{ch:lit-global-automorphic}. Deligne--Lusztig theory (where $\chi_\theta$ of Theorem~\ref{thm:aut-green} is $(-1)^{n-1}R_T^\theta$ for the Coxeter torus) and the Rankin--Selberg characterisation of local Langlands do not enter the route; the Jacquet--Langlands correspondence occurs only in earlier hypothesis bundles of the code.
 
-\Expansion{smooth-representations,zelevinsky-segments,depth-zero-supercuspidals,regular-algebraic-representations,base-change-unitary-gl,hilbert-modular-forms}{the English pages of the website chapter \cid{gal-bg-automorphic}, to be condensed.}
+\section{Smooth representations and the Satake isomorphism}\label{sec:aut-smooth}
+
+Let $F$ be a non-archimedean local field with ring of integers $\mathcal O_F$, uniformiser $\varpi$ and residue field of order $q$; let $G=\GL_n(F)$ and $K=\GL_n(\mathcal O_F)$; see \cite{bernstein-zelevinsky1977,bushnell-henniart2006}. A representation $\pi$ of $G$ on a complex vector space $V$ is \emph{smooth} if every vector has an open stabiliser, and \emph{admissible} if $V^{K'}$ is finite-dimensional for every open compact subgroup $K'$. Let $P=MU$ be a standard parabolic subgroup with Levi subgroup $M=\GL_{n_1}\times\dots\times\GL_{n_r}$ and modulus character $\delta_P$. The \emph{normalised induction} $i_P^G\sigma$ of a smooth representation $\sigma$ of $M$ is the space of smooth $f\colon G\to V_\sigma$ with $f(mug)=\delta_P(m)^{1/2}\sigma(m)f(g)$, with $G$ acting by right translation; for $\sigma=\sigma_1\otimes\dots\otimes\sigma_r$ it is written $\sigma_1\times\dots\times\sigma_r$. The \emph{Jacquet module} $r_P\pi$ is the space $V/\langle\pi(u)v-v\rangle$ of $U$-coinvariants, twisted by $\delta_P^{-1/2}$. An irreducible $\pi$ is \emph{cuspidal} if $r_P\pi=0$ for every proper $P$.
+
+\begin{theorem}[Jacquet, Bernstein--Zelevinsky]\Std\label{thm:aut-bz}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item Irreducible smooth representations are admissible. The functors $i_P^G$ and $r_P$ are exact, preserve admissibility and finite length, and $\operatorname{Hom}_G(\pi,i_P^G\sigma)=\operatorname{Hom}_M(r_P\pi,\sigma)$.
+\item Every irreducible $\pi$ is a subrepresentation of some $\rho_1\times\dots\times\rho_r$ with all $\rho_i$ cuspidal, and the multiset $\{\rho_1,\dots,\rho_r\}$, the \emph{cuspidal support} of $\pi$, is determined by $\pi$.
+\item (Geometric lemma) For standard $P=MU$ and $Q=LV$, the functor $r_Q\circ i_P^G$ has a filtration indexed by $W_L\backslash W/W_M$, with subquotients $i^L_{L\cap wPw^{-1}}\circ w\circ r^M_{M\cap w^{-1}Qw}$. In particular, for cuspidal $\rho_i$ the semisimplified Jacquet module of $\rho_1\times\dots\times\rho_r$ is the sum of the rearrangements $\rho_{w(1)}\otimes\dots\otimes\rho_{w(r)}$ compatible with the block sizes.
+\end{enumerate}
+\end{theorem}
+\meta{thm:aut-bz}{std}{third}{nt}{}{\lean{BernsteinZelevinskyFiniteness}, \lean{GeometricLemma} (the code's forms; Chapter~\ref{ch:lit-p-adic-gln-classification})}{\cite{bernstein-zelevinsky1977}}
+
+An irreducible $\pi$ is \emph{unramified} if $\pi^K\ne0$.
+
+\begin{theorem}[Satake]\Std\label{thm:aut-satake}
+An irreducible $\pi$ is unramified if and only if it is the unique unramified subquotient of an unramified principal series $\chi_1\times\dots\times\chi_n$, with $\chi_i$ unramified characters of $F^\times$. Then $\dim\pi^K=1$, and $\pi$ is determined by the multiset $\{\chi_1(\varpi),\dots,\chi_n(\varpi)\}$ of its \emph{Satake parameters}. The spherical Hecke algebra satisfies $\mathcal H(G,K)\cong\C[X_1^{\pm1},\dots,X_n^{\pm1}]^{S_n}$, and its character on $\pi^K$ is evaluation at the Satake parameters.
+\end{theorem}
+\meta{thm:aut-satake}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{cartier1979}}
+
+On the route, (LG) asks that the Frobenius eigenvalues at unramified places be the normalised Satake parameters (Theorem~\ref{thm:lg}), and cuspidal support decides which representations are ``good'' for $(\mathrm{LLC}^-)$ (Remark~\ref{rem:llc-weak}). In the code, Theorem~\ref{thm:aut-bz}(a), (c) and \lean{BernsteinUnitaryProductIrreducible} (products of unitary representations are irreducible) are items of the rank-$n$ literature hypothesis.
+
+\section{Segments and the classifications}\label{sec:aut-zelevinsky}
+
+Let $\nu=|\det|$. For a cuspidal representation $\rho$ of $\GL_m(F)$ and real $a\le b$ with $b-a\in\Zz$, the \emph{segment} $\Delta=[\rho\nu^a,\rho\nu^b]=\{\rho\nu^a,\rho\nu^{a+1},\dots,\rho\nu^b\}$ has length $b-a+1$. Two segments are \emph{linked} if their union is a segment and neither contains the other; $\Delta$ \emph{precedes} $\Delta'$ if they are linked and $\Delta'$ starts to the right of $\Delta$. A \emph{multisegment} is a finite multiset of segments, ordered so that $\Delta_i$ does not precede $\Delta_j$ for $i<j$. A \emph{Whittaker functional} for a non-degenerate character $\psi_U$ of the upper triangular unipotent group is a linear form with $\lambda(\pi(u)v)=\psi_U(u)\lambda(v)$; it is unique up to a constant (Gelfand--Kazhdan, Shalika), and $\pi$ is \emph{generic} if it has a non-zero one.
+
+\begin{theorem}[Bernstein--Zelevinsky, Zelevinsky, Langlands]\Std\label{thm:aut-zelevinsky}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $\rho\nu^a\times\dots\times\rho\nu^b$ has a unique irreducible subrepresentation $Z(\Delta)$ and a unique irreducible quotient $L(\Delta)$. $L(\Delta)$ is essentially square-integrable, every essentially square-integrable irreducible representation is $L(\Delta)$ for exactly one $\Delta$, and $L(\Delta)$ is square-integrable when $\rho$ is unitary and $a=-b$. $L(\Delta_1)\times\dots\times L(\Delta_r)$ is irreducible if and only if the $\Delta_i$ are pairwise unlinked, and the same holds for $Z$.
+\item (Zelevinsky) For a multisegment $\mathfrak m=\{\Delta_1,\dots,\Delta_r\}$, $Z(\Delta_1)\times\dots\times Z(\Delta_r)$ has a unique irreducible subrepresentation $Z(\mathfrak m)$, and $\mathfrak m\mapsto Z(\mathfrak m)$ is a bijection onto the irreducible representations. The Grothendieck ring $\bigoplus_nK_0(\GL_n(F))$, with product $\times$, is the polynomial ring in the classes $Z(\Delta)$.
+\item (Langlands) The \emph{standard module} $L(\Delta_1)\times\dots\times L(\Delta_r)$ has a unique irreducible quotient $L(\mathfrak m)$, and every irreducible representation is $L(\mathfrak m)$ for exactly one $\mathfrak m$. The tempered representations are exactly the products of square-integrable representations, and such products are irreducible.
+\item (Zelevinsky) $\pi$ is generic if and only if $\pi\cong L(\Delta_1)\times\dots\times L(\Delta_r)$ with pairwise unlinked $\Delta_i$, that is, if its standard module is irreducible. The local components of cuspidal automorphic representations of $\GL_n$ are generic.
+\end{enumerate}
+\end{theorem}
+\meta{thm:aut-zelevinsky}{std}{third}{nt}{}{\lean{ZelevinskyPolynomialRing} and further items of the code (Chapter~\ref{ch:lit-p-adic-gln-classification})}{\cite{zelevinsky1980}}
+
+For a unitary essentially square-integrable $\delta=L(\Delta)$ and $t\ge1$, the \emph{Speh representation} $\operatorname{Sp}(\delta,t)$ is the unique irreducible quotient $L(\mathfrak m)$ of $\delta\nu^{(t-1)/2}\times\delta\nu^{(t-3)/2}\times\dots\times\delta\nu^{-(t-1)/2}$; it is unitary (Tadi\'c). For generic $\pi,\pi'$ of $\GL_n\times\GL_m$, Jacquet, Piatetski-Shapiro and Shalika define $L(s,\pi\times\pi')$ and $\eps(s,\pi\times\pi',\psi)$ by zeta integrals of Whittaker functions; for unramified $\pi,\pi'$ with Satake parameters $\alpha_i$, $\beta_j$, $L(s,\pi\times\pi')=\prod_{i,j}(1-\alpha_i\beta_jq^{-s})^{-1}$.
+
+\begin{theorem}[local converse theorem, Henniart]\Std\label{thm:aut-converse}
+If two cuspidal representations $\pi_1,\pi_2$ of $\GL_n(F)$ with the same central character satisfy $\eps(s,\pi_1\times\tau,\psi)=\eps(s,\pi_2\times\tau,\psi)$ for every $1\le r\le n-1$ and every irreducible $\tau$ of $\GL_r(F)$, then $\pi_1\cong\pi_2$.
+\end{theorem}
+\meta{thm:aut-converse}{std}{third}{nt}{}{\lean{LocalConverseGL.lean} (a different form; Chapter~\ref{ch:lit-p-adic-gln-classification})}{\cite{henniart1993}}
+
+In the code, the local converse theorem uses only twists by $\GL_{n-1}$ and does not assume equal central characters. $(\mathrm{LLC}^-)$ sends segments to $\mathrm{rec}(\rho)\otimes\mathrm{Sp}(k)$ compatibly with the Langlands classification and has no $L$- or $\eps$-factors (Section~\ref{sec:llc}); isobaric base change (BC) uses Speh ascents (Section~\ref{sec:bc}).
+
+\emph{Example: $\GL_2$.} Let $\nu=|\cdot|$. Then $\chi_1\times\chi_2$ is irreducible if and only if $\chi_1\chi_2^{-1}\ne\nu^{\pm1}$. The space of $\nu^{-1/2}\times\nu^{1/2}$ contains the constants, so the trivial representation $\mathbf 1$ is a subrepresentation, with quotient the Steinberg representation $\mathrm{St}$; $\nu^{1/2}\times\nu^{-1/2}$ has $\mathrm{St}$ as sub and $\mathbf 1$ as quotient. By the geometric lemma $r_B(\chi_1\times\chi_2)^{\mathrm{ss}}=\chi_1\otimes\chi_2+\chi_2\otimes\chi_1$; $r_B\mathbf 1=\nu^{-1/2}\otimes\nu^{1/2}$ and $r_B\mathrm{St}=\nu^{1/2}\otimes\nu^{-1/2}$. $\mathbf 1$ has Satake parameters $\{q^{1/2},q^{-1/2}\}$; $\mathrm{St}$ is not unramified. For $\Delta=[\nu^{-1/2},\nu^{1/2}]$, $Z(\Delta)=\mathbf 1$ and $L(\Delta)=\mathrm{St}$. The segments of $\{[\nu^{1/2}],[\nu^{-1/2}]\}$ are linked, and $L$ of this multisegment is the quotient $\mathbf 1$ of $\nu^{1/2}\times\nu^{-1/2}$, so $\operatorname{Sp}(\mathbf 1,2)=\mathbf 1$. $\mathrm{St}$ is generic, $\mathbf 1$ (reducible standard module) is not.
+
+\section{Depth zero and finite general linear groups}\label{sec:aut-depth-zero}
+
+Let $k=\mathcal O_F/\varpi$ and $K(1)=1+\varpi M_n(\mathcal O_F)$, so that $K/K(1)\cong\GL_n(k)$. An irreducible character of $\GL_n(k)$ is \emph{cuspidal} if its mean over the unipotent radical of every proper parabolic subgroup vanishes. A character $\theta$ of $\F_{q^n}^\times$ is \emph{regular} if $\theta^{q^i}\ne\theta$ for $0<i<n$.
+
+\begin{theorem}[Brauer, Green]\Std\label{thm:aut-green}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item (Brauer, degree zero) For a representation $\rho$ of a finite group $\Gamma$, $\chi_\rho-\dim\rho=\sum_ic_i\bigl(\operatorname{Ind}_{H_i}^\Gamma\chi_i-\operatorname{Ind}_{H_i}^\Gamma1\bigr)$, $c_i\in\Zz$, $\chi_i$ one-dimensional characters of subgroups $H_i$.
+\item (Green) The cuspidal irreducible characters of $\GL_n(k)$ correspond bijectively to the Frobenius orbits of regular characters $\theta$ of $\F_{q^n}^\times$. The character $\chi_\theta$ has degree $\prod_{i=1}^{n-1}(q^i-1)$, and on an elliptic regular element with eigenvalues $z,z^q,\dots,z^{q^{n-1}}$, $z$ a generator of $\F_{q^n}$, it takes the value $(-1)^{n-1}\sum_{i=0}^{n-1}\theta(z^{q^i})$.
+\end{enumerate}
+\end{theorem}
+\meta{thm:aut-green}{std}{third}{nt}{}{\lean{BrauerDegreeZero}, \lean{GreenRegularCharacters} (Chapter~\ref{ch:lit-finite-groups})}{\cite{green1955}}
+
+The Moy--Prasad filtrations give every irreducible representation of $G$ a \emph{depth}; for $\GL_n$, $\pi$ has depth zero if and only if $\pi^{K(1)}\ne0$.
+
+\begin{theorem}[Moy--Prasad, Morris]\Std\label{thm:aut-depth-zero}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item The depth-zero cuspidal representations of $G$ are exactly the $\operatorname{c-Ind}_{F^\times K}^G\Lambda$ with $\Lambda|_K$ inflated from a cuspidal representation of $\GL_n(k)$, and such compact inductions are irreducible and cuspidal.
+\item If every member of the cuspidal support of $\pi$ has depth zero, then $\pi$ has depth zero.
+\item For a standard parabolic $P=MU$, the vectors fixed by $K(1)(U\cap K)$ map bijectively onto the vectors of the Jacquet module fixed by the corresponding subgroup of $M$.
+\end{enumerate}
+\end{theorem}
+\meta{thm:aut-depth-zero}{std}{third}{nt}{}{\lean{DepthZeroInduction}, \lean{MoyPrasadJacquetIso} (Chapter~\ref{ch:lit-p-adic-gln-classification})}{\cite{moy-prasad1994}}
+
+Green's parametrisation is the statement (G) of the assembly, used for the irreducibility link condition (Chapter~\ref{ch:interface}), and the source of the depth-zero law of $(\mathrm{LLC}^-)$: twisted depth-zero cuspidal representations over $\Q_p$ count as ``good'' (Remark~\ref{rem:llc-weak}). Integral structures also use Jantzen's linkage principle \cite{jantzen2003}: for dominant $\lambda$ in the lowest $p$-alcove, $H^0(\lambda)$ is simple, equal to the Weyl module (\lean{InducedSimpleLowestAlcove}).
+
+For instance, the $6$ characters $\theta$ of $\F_9^\times$ with $\theta^2\ne1$ are regular, in $3$ orbits, so $\GL_2(\F_3)$ has $3$ cuspidal characters, of degree $2$. For $\theta$ of order $8$ and $z$ a generator, $\chi_\theta(z)=-(\zeta_8+\zeta_8^3)=-i\sqrt2$, and compact induction gives a depth-zero cuspidal representation of $\GL_2(\Q_3)$ with tame parameter $\theta\oplus\theta^3$ on inertia.
+
+\section{Automorphic representations of \texorpdfstring{$\GL_n$}{GL(n)}}\label{sec:aut-global}
+
+Let $F$ be a number field (automorphic representations as in Chapter~\ref{ch:c-bg-reps}). Automorphic forms of fixed level, $K_\infty$-type and $Z(\mathfrak g)$-ideal of finite codimension form a finite-dimensional space (Harish-Chandra) \cite{borel-jacquet1979}. For cuspidal $\pi_i$ of $\GL_{n_i}$, the \emph{isobaric sum} $\pi_1\boxplus\dots\boxplus\pi_r$ is the automorphic representation of $\GL_{\sum n_i}$ whose local components at almost all places are the unramified subquotients of $\pi_{1,v}\times\dots\times\pi_{r,v}$ (Langlands).
+
+\begin{theorem}[multiplicity one and rigidity]\Std\label{thm:aut-mult-one}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item (Shalika, Piatetski-Shapiro) Every cuspidal representation occurs in the cuspidal spectrum of $\GL_n$ with multiplicity one.
+\item (Strong multiplicity one; Jacquet--Shalika, Piatetski-Shapiro) Two cuspidal representations whose local components are isomorphic at almost all places are equal.
+\item (Jacquet--Shalika) If two families of cuspidal representations have the same sums of multisets of Satake parameters at almost all places, they agree up to a permutation; so an isobaric sum is determined by its Satake parameters at almost all places.
+\end{enumerate}
+\end{theorem}
+\meta{thm:aut-mult-one}{std}{third}{nt}{}{\lean{JacquetShalikaRigidity}; over totally real fields \lean{StrongMultOneReal} (Chapter~\ref{ch:lit-global-automorphic})}{\cite{jacquet-shalika1981}}
+
+The discrete spectrum of $\GL_n$ consists of the Speh representations $\operatorname{Sp}(\pi,t)$, residues of Eisenstein series for $t>1$ (M\oe glin--Waldspurger). $L(s,\pi)=\prod_vL(s,\pi_v)$ converges absolutely for $\Re s>1$ (unitary normalisation), continues meromorphically with $L(s,\pi)=\eps(s,\pi)L(1-s,\pi^\vee)$, and is entire for cuspidal $\pi$ unless $n=1$ and $\pi=|\cdot|^{it}$ \cite{godement-jacquet1972}. $L(s,\pi\times\pi')$ continues likewise, has a pole at $s=1$ exactly when $\pi'\cong\pi^\vee$, and has no zero on $\Re s=1$. These $L$-functions are the natural setting of the generalised Riemann Hypothesis (Chapter~\ref{ch:p-grh}). Cuspidal $\pi$ satisfy $\pi^\vee\cong\pi\circ\iota$, $\iota(g)={}^tg^{-1}$ (Gelfand--Kazhdan).
+
+Let $F$ be totally real or CM. $\pi$ is \emph{regular algebraic} if at each embedding $\tau\colon F\to\C$ the infinitesimal character of $\pi_\infty$, shifted by $\frac{n-1}2$, consists of $n$ distinct integers. Let $F$ be CM with complex conjugation $c$ and totally real subfield $F^+$. $\pi$ is \emph{conjugate self-dual} if $\pi^c\cong\pi^\vee$, and $(\pi,\chi)$ is a \emph{polarised pair} if $\chi$ is a Hecke character of $F^+$ satisfying a sign condition at the real places and $\pi^\vee\cong\pi^c\otimes(\chi\circ N_{F/F^+}\circ\det)$. These are the representations that come from unitary groups (Section~\ref{sec:aut-bc}), and the regular algebraic polarised cuspidal ones have Galois representations (Theorem~\ref{thm:lg}).
+
+\begin{theorem}[Clozel, Borel]\Std\label{thm:aut-clozel}
+Let $F$ be totally real or CM and $\pi$ a regular algebraic cuspidal representation of $\GL_n(\mathbb A_F)$.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $\pi$ is cohomological: $H^\ast(\mathfrak g,K_\infty;\pi_\infty\otimes W)\ne0$ for some irreducible algebraic representation $W$.
+\item (Purity) There is an integer $w$ such that the infinitesimal character at $\tau\circ c$ is $w$ minus that at $\tau$.
+\item For $\sigma\in\operatorname{Aut}(\C)$, $\sigma\pi_f$ is again the finite part of a regular algebraic cuspidal representation.
+\item (Borel) Cuspidal cohomology injects into the cohomology of the locally symmetric space $S_{K_f}$; so the number of cohomological cuspidal representations with coefficients $W$ and with $K_f$-fixed vectors is at most $\dim H^\ast(S_{K_f},V_W)$.
+\end{enumerate}
+\end{theorem}
+\meta{thm:aut-clozel}{std}{third}{nt}{}{\lean{ClozelCohomological}, \lean{ClozelPurity}, \lean{ClozelConjC}, \lean{BorelInjC} (Chapter~\ref{ch:lit-global-automorphic})}{\cite{clozel1990}; \cite{borel1983}}
+
+For $F=\Q$, a newform of even weight $k\ge2$ gives $\pi_f$ with infinitesimal character $\{\frac{k-1}2,-\frac{k-1}2\}$, $\{\frac k2,1-\frac k2\}$ after the shift: regular algebraic, with $W=\mathrm{Sym}^{k-2}$; and (d) is Eichler--Shimura, $\dim H^1(\mathrm{SL}_2(\Zz),\mathrm{Sym}^{k-2}\C)=2\dim S_k+1$ for $k\ge4$. Borel's injectivity is the source of ``the number of automorphic forms controls the size of an integer'' in the counts of the plus parts (Chapter~\ref{ch:plus}). In the code, Theorem~\ref{thm:aut-mult-one}(c), Theorem~\ref{thm:aut-clozel}(a), (b), Harish-Chandra finiteness and Gelfand--Kazhdan are items of the rank-$n$ literature hypothesis; the extended list $H'$ adds (c) and (d).
+
+\section{Functoriality and base change}\label{sec:aut-bc}
+
+For reductive groups $G,H$ over $F$ and an $L$-homomorphism ${}^LH\to{}^LG$, Langlands's \emph{functoriality} predicts for every automorphic $\pi$ of $H$ an automorphic $\Pi$ of $G$ whose Satake parameters at almost all places are the images of those of $\pi$. The route uses proved cases of it. Cyclic base change comes from the \emph{twisted trace formula}, which compares a twisted trace on $\GL_n(\mathbb A_E)\rtimes\Gal(E/F)$ with the trace on $\GL_n(\mathbb A_F)$.
+
+\begin{theorem}[Arthur--Clozel]\Std\label{thm:aut-cyclic-bc}
+Let $E/F$ be cyclic of prime degree $\ell$, $\Gal(E/F)=\langle\sigma\rangle$.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item For a cuspidal $\pi$ of $\GL_n(\mathbb A_F)$ there is an automorphic representation $\operatorname{BC}(\pi)$ of $\GL_n(\mathbb A_E)$ that is the local base change at almost all places: in the unramified case its Satake parameters at the places inert in $E$ are the $\ell$-th powers of those of $\pi_v$, and at split places those of $\pi_v$. $\operatorname{BC}(\pi)$ is cuspidal unless $\pi\cong\pi\otimes(\eta\circ\det)$ for a non-trivial character $\eta$ of $E/F$; then it is an isobaric sum of $\ell$ conjugate cuspidal representations.
+\item Every cuspidal $\Pi$ of $\GL_n(\mathbb A_E)$ with $\Pi^\sigma\cong\Pi$ is some $\operatorname{BC}(\pi)$.
+\end{enumerate}
+\end{theorem}
+\meta{thm:aut-cyclic-bc}{std}{third}{nt}{}{\lean{CycC} (the code's form, over CM fields); \lean{QuadBC0} (quadratic base change for $\GL_2$)}{\cite{arthur-clozel1989}}
+
+For instance, the newform $f$ of $y^2=x^3-x$ has CM by $\Q(i)$, $\pi_f\cong\pi_f\otimes\chi_4$, and its base change to $\Q(i)$ is $\chi\boxplus\chi^c$, not cuspidal, $\chi$ the Hecke character of the curve \cite{silverman1994}: at an inert $p$ the normalised Satake parameters $\{i,-i\}$ square to $\{-1,-1\}$, the normalised values of $\chi,\chi^c$ at $(p)=(-p)$.
+
+With the stabilised twisted trace formula, Labesse, Mok and Kaletha--Minguez--Shin--White prove weak base change from unitary groups to $\GL_n$ (Theorem~\ref{thm:bc} for definite groups) \cite{labesse2011,mok2015}: Mok in the quasi-split case, Labesse for inner forms with discrete series at infinity. Conversely (descent \cite{clozel-harris-labesse2011}), regular algebraic conjugate self-dual cuspidal representations satisfying a sign condition come from definite unitary groups, matching at the split places and the unramified inert places.
+
+In the code these theorems have their own forms, all proved: (BC), a weaker form of weak base change from definite unitary groups, enters the rank-$n$ literature hypothesis; descent (Desc) enters $H'$ and is used to construct (LG) (Chapter~\ref{ch:galois-reps}); $H'$ also contains \lean{CycC}, \lean{QuadBC0} and \lean{Desc2}. No stabilised twisted trace formula was found in the statements read.
+
+\section{Newforms, Hilbert modular forms and quaternion algebras}\label{sec:aut-hilbert}
+
+A \emph{newform} of weight $k\ge2$ and level $N$ is a Hecke eigenform with $a_1=1$ in the new part of $S_k(\Gamma_1(N))$, the complement of the forms $f(dz)$ from lower levels (Atkin--Lehner, Li). It gives a cuspidal $\pi_f$ of conductor $N$, discrete series of weight $k$ at infinity and unramified at $p\nmid N$ with Hecke polynomial $X^2-a_pX+\chi(p)p^{k-1}$, the characteristic polynomial of $\rho_f(\mathrm{Frob}_p)$ for its Galois representation $\rho_f$ (Eichler--Shimura, Deligne; Chapter~\ref{ch:gal-bg-reps}). For $F$ totally real and weights $k_v\ge2$ of equal parity, Hilbert modular forms are the cuspidal $\pi$ of $\GL_2(\mathbb A_F)$ that are discrete series of weight $k_v$ at the real places; their Galois representations are unramified outside $\ell$ and the conductor and locally--globally compatible (Carayol, Taylor, Blasius--Rogawski, Wiles).
+
+\begin{theorem}[Hasse--Brauer--Noether; Jacquet--Langlands]\Std\label{thm:aut-quaternion}
+Let $F$ be a number field.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item A quaternion algebra $B$ over $F$ ramifies at finitely many places, never complex, at an even number of them, and the set of ramified places determines $B$; every set of an even number of real or finite places is the ramification set of some $B$. So a totally real field of even degree has a \emph{totally definite} one, ramified exactly at the real places.
+\item The automorphic representations $\pi'$ of $B^\times(\mathbb A_F)$ of dimension greater than $1$ correspond bijectively to the cuspidal representations $\pi$ of $\GL_2(\mathbb A_F)$ that are discrete series at every place where $B$ ramifies; $\pi'_v\cong\pi_v$ where $B$ is unramified, and at the ramified places they correspond by the local Jacquet--Langlands correspondence.
+\end{enumerate}
+\end{theorem}
+\meta{thm:aut-quaternion}{std}{third}{nt}{}{(a) \lean{DefQuatExists}; (b) \lean{JacquetLanglands}, a field of the earlier bundle \lean{HypothesesV}, not on the final route}{\cite{voight2021}; \cite{jacquet-langlands1970}}
+
+For totally definite $B$, automorphic forms on $B^\times$ are weighted functions on the finite set $B^\times\backslash\widehat B^\times/U$. Hamilton's $(-1,-1)_\Q$ ramifies at $\{2,\infty\}$; over $F=\Q(\sqrt5)$, where $2$ is inert, $(-1,-1)_{F_2}=(-1,-1)_{\Q_2}^2=1$, so $(-1,-1)_F$ is totally definite and unramified at all finite places.
+
+In the code, $H'$ contains \lean{NewformRep} (newforms, twisted to infinitesimal character $\{\frac12+j,\frac32-k+j\}$), \lean{GaloisRepExistsTotallyRealGL2} (derived from (LG) and quadratic base change), \lean{DefQuatExists} (its use on the final route not traced), \lean{StrongMultOneReal}, \lean{AdmissibleReal} and \lean{CuspSemisimpleReal}. Case~I of the plus parts uses newforms of weight $2i+1$ (Theorem~\ref{thm:kato}).
+
+\Concepts{smooth-representations,zelevinsky-segments,depth-zero-supercuspidals,regular-algebraic-representations,base-change-unitary-gl,hilbert-modular-forms}
