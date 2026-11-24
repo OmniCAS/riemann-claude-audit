@@ -1,4 +1,4 @@
-\chapter{The loss}\label{ch:loss}
+\chapter{The loss}\label{ch:loss}\SiteChapter{i-loss}
 
 The divisibility of Chapter~\ref{ch:gain} holds on a sublattice of the base lattice, not on all of it. If the sublattice had large colength, the index would eat the gain. The colength is controlled by a non-degeneracy statement for Hecke operators attached to Frobenius orbits. Separately, the excess at the inert primes must be bounded by the gains, inequality (A1) of Theorem~\ref{thm:accounting}, and the link condition \lean{LinkG} does this with explicit losses. The slope relation \lean{LinkMu} gives (A2). In the code the five link conditions form one conjunction, \lean{GlobalTheoremInputs}, of \lean{LinkG}, \lean{LinkS}, \lean{LinkIRR}, \lean{LinkDIV} and \lean{LinkMu} (\lean{Formalism/SharpRestriction/GlobalTheoremInputs.lean:158--160}). This chapter treats \lean{LinkG} and \lean{LinkMu}; Chapter~\ref{ch:gain} treated \lean{LinkDIV}, and Chapter~\ref{ch:frame} treats \lean{LinkS} and \lean{LinkIRR}.
 

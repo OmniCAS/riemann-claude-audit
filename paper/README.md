@@ -19,7 +19,7 @@ Where they disagree in the written parts, a footnote says so. Appendix C compare
 
 ## Status: draft
 
-`main.pdf` has **159 pages**. It is compiled from `main.tex` with Tectonic 0.17.0. The build has no overfull or underfull boxes, no undefined references, no font warnings and no BibTeX warnings.
+`main.pdf` has **160 pages**. It is compiled from `main.tex` with Tectonic 0.17.0. The build has no overfull or underfull boxes, no undefined references, no font warnings and no BibTeX warnings.
 
 | Part | Chapters | State | Results | With proof | Sketched | Proof to be written |
 |---|---|---|---|---|---|---|
@@ -58,10 +58,11 @@ Appendices:
 | `parts/99-appendices/A-results.tex` | Appendix A, generated; do not edit |
 | `parts/99-appendices/B-verification.tex` … `G-notation.tex` | Appendices B–G |
 | `tools/build_tables.py` | regenerates the chapter table and Appendix A from the chapter files |
+| `tools/check_concepts.py` | checks the concept ids of `\Concepts`, `\Expansion` and `\cid` against `content/registry.yaml` and compares each chapter's list with the sections of its website chapter (`\SiteChapter{id}`, `content/book.yaml`); `--strict` makes old ids and differences errors |
 | `refs.bib` | bibliography (BibTeX, style `amsalpha`) |
 | `main.pdf` | the compiled book |
 
-Each numbered result carries `\meta{label}{class}{machine}{prose}{texts}{Lean anchor}{cross-checks}`. The command prints nothing; the generator collects it for Appendix A.
+Each numbered result carries `\meta{label}{class}{machine}{prose}{texts}{Lean anchor}{cross-checks}`. The command prints nothing; the generator collects it for Appendix A. Each chapter line ends with `\SiteChapter{id}`, the website chapter it corresponds to; it also prints nothing.
 
 ## Building
 
@@ -69,6 +70,10 @@ From this directory:
 
 ```bash
 python3 tools/build_tables.py
+```
+
+```bash
+python3 tools/check_concepts.py
 ```
 
 ```bash

@@ -1,4 +1,4 @@
-\chapter{Host fields and the data at every scale of a window}\label{ch:hosts}
+\chapter{Host fields and the data at every scale of a window}\label{ch:hosts}\SiteChapter{h-hosts}
 
 The quadratic field of Chapter~\ref{ch:inert} detects only $G-G_\chi$. To reach the powers of an arbitrary primitive $\psi$, the construction works over an abelian CM ``host'' field $E$ whose Galois group contains them, ramified only at $2$, at the conductor of $\psi$ and at the auxiliary primes $q,d$. Its degree $4n$ grows with the scale, $n\approx x^{2+8\eps}$, because the averaging of Chapter~\ref{ch:excess} needs a large group of translations. At every scale $x$ of a window, the host comes with the other data of the construction: the ranks, a set of tops with prescribed shares, a thick set from Behrend's construction, two primes for the levels and three auxiliary primes from Linnik's theorem. This chapter constructs them, following \cite[\S9]{adriazola}; the code's statement is \lean{HostExW}, derived in \lean{supplyChi} from the window bound of Chapter~\ref{ch:sha} as its single hypothesis. The theta lifts do not enter it.
 

@@ -42,11 +42,13 @@ def chapter_files():
     for line in (ROOT / 'main.tex').read_text(encoding='utf-8').splitlines():
         if line.strip() == '\\appendix':
             part = None
-        m = re.match(r'\\part\{(.*)\}\\label\{([^}]*)\}', line)
+        # a group of chapters: \part, \part* or \part[short]{title}, followed by its label;
+        # groups may be unnumbered, chapters may start at 0 (all numbers are printed with \ref)
+        m = re.match(r'\s*\\part\*?(?:\[[^\]]*\])?\{(.*)\}\\label\{([^}]*)\}', line)
         if m:
             part = m.group(2)
             continue
-        m = re.match(r'\\input\{(parts/[^}]*)\}', line)
+        m = re.match(r'\s*\\input\{(parts/[^}]*)\}', line)
         if m and not m.group(1).endswith(SKIP) and part is not None:
             out.append((part, ROOT / (m.group(1) + '.tex')))
     return out
@@ -108,6 +110,7 @@ def main():
     for part, path in chapter_files():
         text = path.read_text(encoding='utf-8')
         mt = re.search(r'\\chapter\{(.*?)\}\\label\{([^}]*)\}', text)
+        site = re.search(r'\\SiteChapter\{([^}]*)\}', text)
         if not mt:
             continue
         ms = metas(text)
@@ -115,6 +118,7 @@ def main():
         for r in rs:
             r['meta'] = ms.get(r['label'])
         chapters.append(dict(part=part, label=mt.group(2), title=mt.group(1), res=rs,
+                             site=site.group(1) if site else None,
                              expansion='\\Expansion' in text))
         allres.extend(rs)
 
@@ -181,6 +185,7 @@ def main():
     for st in ('proof', 'sketch', 'to write', 'cited'):
         print(' ', st, tot(lambda r, st=st: r['state'] == st),
               ' (core: %d)' % tot(lambda r, st=st: r['state'] == st and r['cls'] == 'core'))
+    print('chapters without \\SiteChapter:', [c['label'] for c in chapters if not c['site']])
     missing = [r['label'] for r in allres if r['label'] and r['meta'] is None]
     print('results without metadata:', missing)
 
