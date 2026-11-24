@@ -1,0 +1,93 @@
+\chapter{The idea of the proof}\label{ch:idea}\SiteChapter{g-idea}
+
+This chapter tells the whole argument in one piece. Every statement in it is made precise, and proved or located, later; the references say where. We follow the case of $\zeta$ first, as Rubinstein does \cite[Part~I]{rubinstein}, and then say what changes for Dirichlet $L$-functions.
+
+\section{A one-sided bound on windows is enough}\label{sec:idea-landau}
+
+Weight the prime powers $n\le x$ by the ramp $(x/n-1)_+$ and subtract the main terms:
+\[
+G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x .
+\]
+Up to a linear term it is $x$ times $\psi(t)-t$ integrated once against $dt/t^2$: $G(x)=x\int_1^x(\psi(t)-t)t^{-2}\,dt+(1+\gamma)x$ (Chapter~\ref{ch:chebyshev}). Its Mellin transform is $-\frac{\zeta'}{\zeta}(s)/(s(s-1))$ plus two terms that remove the pole at $s=1$. Shifting the contour gives
+\[
+G(x)=\log2\pi+\sum_\rho\frac{x^\rho}{\rho(1-\rho)}+O(x^{-2}),
+\]
+summed over the non-trivial zeros. The series converges absolutely, and under RH $|G(x)-\log2\pi|\le(2+\gamma-\log4\pi)\sqrt x+O(x^{-2})$, with $2+\gamma-\log4\pi\approx0.0462$. A zero with real part $\beta>\frac12$ contributes a term of size $x^\beta$. Together with the term of the conjugate zero, it oscillates and takes both signs. So one expects that an \emph{upper} bound for $G$ already excludes such a zero, and Landau's theorem on Dirichlet integrals with coefficients of one sign says exactly this. The arithmetic argument proves the upper bound only for $x$ in a sparse sequence of windows $[Y,Y^{3/2}]$. A windowed form of Landau's theorem, whose proof looks at high Taylor coefficients of the Mellin transform, shows that this is still enough (Theorem~\ref{thm:landau}). The task becomes:
+\begin{quote}
+\emph{for every $\eps>0$ there are arbitrarily large $Y$ with $G(x)\le x^{1/2+\eps}$ for all $x\in[Y,Y^{3/2}]$.}
+\end{quote}
+This is an upper bound for a sum over primes, and upper bounds for sums over primes are what Chebyshev's method gives.
+
+\section{Divisibility against size, and why Chebyshev stalls}\label{sec:idea-chebyshev}
+
+Every prime in $(n,2n]$ divides $\binom{2n}{n}$, and $\binom{2n}{n}\le4^n$, so $\sum_{n<p\le2n}\log p\le2n\log2$. In general, if a non-zero integer $\Delta$ is divisible by $p^{e_p}$ for every $p$ in some set, then
+\[
+\sum_pe_p\log p\le\log|\Delta| .
+\]
+Divisibility is a statement about each prime separately, size a statement about real numbers, and the inequality bounds primes from above, which is the direction we need. For $\Delta=n!$ both sides are known exactly: Legendre's formula gives $\log n!=\sum_{r\le n}\Lambda(r)\lfloor n/r\rfloor$. Without the floor the right side would be $n\sum_{r\le n}\Lambda(r)/r$, essentially $G$. With the floor, the fractional parts cost a quantity of size $n$, as large as the term $-n$ on the left, and all information about $\psi(n)-n$ is lost in them. This is why Chebyshev's method gives $c_1n\le\psi(n)\le c_2n$ and no more. Rubinstein lists what a better ``integer'' $\Delta$ would need \cite[\S I.2]{rubinstein}:
+\begin{enumerate}[nosep,label=(W\arabic*)]
+\item the exponent of $p^h$ should be a smooth function of $p^h$, like the ramp $(x/p^h-1)_+$, without floors;
+\item $\log|\Delta|$ should be known with an error smaller than its linear term by a factor of about $x^{-1/2}$;
+\item the primes that occur should be all primes, or a set of primes that can be related to all primes.
+\end{enumerate}
+The argument constructs such an object. It is not an integer but a family of linear maps between lattices, and the inequality above becomes Bost's slope inequality (Chapter~\ref{ch:slopes}).
+
+\section{Smooth exponents from complex multiplication}\label{sec:idea-inert}
+
+Derivatives of functions attached to an elliptic curve with complex multiplication are divisible by primes to smooth exponents. A computed example of Rubinstein's is the lemniscate sine $\mathrm{sl}$, the inverse of $t\mapsto\int_0^t du/\sqrt{1-u^4}$. The integers $A_n=\mathrm{sl}^{(n)}(0)$ begin $1,-12,3024,-4390848,\dots$ The curve $y^2=1-x^4$ has complex multiplication by $\Zz[i]$. For each inert prime $p\equiv3\pmod4$ that was tested, the exponent of $p$ in $A_n$ is close to
+\[
+\frac{np}{p^2-1}=n\Bigl(\frac1p+\frac1{p^3}+\frac1{p^5}+\cdots\Bigr),
+\]
+while split primes need not divide $A_n$ at all \cite[\S I.3]{rubinstein}. The reason is the formal group. At an inert prime the formal group of a CM curve has height two, and its logarithm behaves like $X+X^{p^2}/p+X^{p^4}/p^2+\cdots$. The inverse series loses about $a/(p^2-1)$ in valuation, an $a$-th derivative multiplies by $a!$, which has valuation about $a/(p-1)$, and the difference is $a\bigl(\frac1{p-1}-\frac1{p^2-1}\bigr)=\frac{ap}{p^2-1}$. Only odd powers of $p$ appear, and that is the signature of an inert prime.\footnote{These are computations, not proofs; another computed example, Taylor coefficients of $E_4$ at the CM point $i$, does not show this rate (Section~\ref{sec:computed}).}
+
+Now subtract a large weight $w$. Each term $a/p^i$ becomes $(a/p^i-w)_+=w\,(y/p^i-1)_+$ with $y=a/w$, which is exactly the ramp of $G$, magnified by $w$. Summing over the inert primes of $\Q(\sqrt{-d})$ with the weights $2\log p$ gives an exact identity (Proposition~\ref{prop:inert}):
+\[
+2\!\!\sum_{\chi(p)=-1}\ \sum_{i\ \mathrm{odd}}\log p\Bigl(\frac a{p^i}-w\Bigr)_+ +\log d\sum_{i\ge1}\Bigl(\frac a{d^i}-w\Bigr)_+
+=a\Bigl(\log\frac aw-1-\gamma+\frac{L'}{L}(1,\chi)\Bigr)+w\bigl(G-G_\chi\bigr)\Bigl(\frac aw\Bigr),
+\]
+where $\chi$ is the quadratic character of $\Q(\sqrt{-d})$ and $G_\chi$ the analogue of $G$ twisted by $\chi$. The proof is one line: $1-\chi(p^i)$ is $2$ for an inert $p$ and odd $i$, $0$ for even $i$ and for split $p$, and $1$ for the ramified prime $d$, where $\chi(d^i)=0$. So the divisibility that a CM curve produces at inert primes measures $G-G_\chi$. This answers (W1) and, up to the character $\chi$, (W3).
+
+\section{From numbers to lattices}\label{sec:idea-lattices}
+
+Two defects remain. Rounding an exponent by $1$ at every prime costs $\sum_{p\le n}\log p\approx n$, again as large as the linear term. And the size of $A_n$ is about $n\log n$, while the inert primes account only for $\frac12n\log n$: the inequality is true and useless, off by a factor two in its leading term \cite[\S I.3]{rubinstein}. The cure is to replace one number by an injective linear map $T\colon L\to M$ between lattices of the same positive rank. If $T(L)\subset p^eM$, comparing volumes gives
+\[
+e\log p\le\log\|T\|+\mu_{\max}(M)-\mu(L),
+\]
+where $\mu$ is the slope, minus the logarithm of the covolume per unit of rank. The objects of the argument are lifts between \emph{definite} unitary groups. For these groups an automorphic form is a function on a finite set of lattice classes, so a lift is a matrix, and in the code its entries are derivatives, at the origin, of theta functions attached to pairs of lattices (Section~\ref{sec:definite}). Theta series are sums over lattices, so their coefficients are integers with arithmetic meaning, and they are Gaussian, so their norms are computed by Gaussian integrals: $\|z^a\|^2=a!$. The size is then known through its linear term. The constant in that term is a period of the CM curve,
+\[
+\log\Omega=\gamma+\log\frac{2\pi}{\sqrt d}-\frac{L'}{L}(1,\chi)
+\]
+by Kronecker's limit formula and the formula of Chowla and Selberg (the accounting uses a version normalised by the host field, Section~\ref{sec:readings}). The same $\frac{L'}{L}(1,\chi)$ appears in the identity for the inert primes, and the two cancel \cite[\S I.7]{rubinstein}. That the divisibility side and the size side produce the same linear term is the reason the method can work at all.
+
+\section{Multiplicity: a chain of theta lifts}\label{sec:idea-stepanov}
+
+Stepanov proved the Riemann hypothesis for curves over $\F_q$ with an auxiliary function that vanishes to order $M$ at every rational point. Counting its zeros with multiplicity against its poles gives $N-1\le\ell+nq/M$, and the two errors balance at $M=\sqrt q$ (Chapter~\ref{ch:stepanov}). Over $\Zz$ there is no derivation, so no number can be made to vanish to high order at a prime. The argument obtains multiplicity by composing $m$ theta lifts along a tower of definite unitary groups of growing rank. The matrices multiply, so the exponents of divisibility add: each lift gains the same credit at every inert prime and costs the same archimedean size. After dividing by the total weight the errors have two competing shapes:
+\begin{itemize}[nosep]
+\item $x/m$, from the sizes of the lattices at the two ends of the chain, which are paid once while the gain is collected $m$ times;
+\item $m$, from the budget of each step, which accumulates over the $m$ steps.
+\end{itemize}
+They balance at $m\approx\sqrt x$, where both are $\sqrt x$, and this is where the exponent $\frac12$ comes from (Chapter~\ref{ch:accounting}). The announcement says that Claude proposed the chain length $\sqrt x$, and that a first accounting stopped at the exponent $\frac23$.\footnote{This is the announcement's heuristic, not part of the proof; the reconstructions explain it in two ways and none finds that first accounting in the code (Section~\ref{sec:twothirds}).}
+
+\section{From one quadratic field to all characters}\label{sec:idea-hosts}
+
+The identity of Section~\ref{sec:idea-inert} controls $G-G_\chi$, and we need $G$ alone, or, for a Dirichlet character $\psi$, a positive combination of $G$ and the $G_\xi$ for the powers $\xi$ of $\psi$. For $\zeta$ the construction works with two auxiliary primes $q\equiv3\pmod8$ and $d\equiv7\pmod{16}$ with $q\mid d+1$. It sorts the prime powers into the cells of a table: two rows, according to $\chi_q(r)$, and $n\approx x^{2+8\eps}$ columns, according to the odd residue class of $r$ modulo $4n$ taken up to sign. Each cell carries a weight, and the cells of one row in a set of columns of density $\delta$ are ``distinguished'', with weight about $b=\exp(x^\eps)$; the others have tiny weights. Averaging over the translates of the distinguished columns removes the dependence on the column, and what remains is weighted by $(1+\chi_q(r))(1-\chi_d(r))$ \cite[\S I.6]{rubinstein}. Since $(1+\chi_q)(1-\chi_d)=1+\chi_q-\chi_d-\chi_q\chi_d$, this gives
+\[
+G(x)+G_{\chi_q}(x)-G_{\chi_d}(x)-G_{\chi_q\chi_d}(x)\le x^{1/2+O(\eps)} .
+\]
+The three twisted terms are small because $q$ and $d$ are chosen well: their logarithms are powers of $x$, so for all but a tiny proportion of candidates a mean square over the family of quadratic twists shows that the sums up to $x$ are of size about $\sqrt x$. This uses no hypothesis about zeros near $\Re s=\frac12$, and it is not circular (Chapter~\ref{ch:primes}). For a general primitive $\psi$ the columns are replaced by the Galois group of an abelian CM ``host'' field containing the powers of $\psi$, and the shares of a set of tops give the powers of $\psi$ the positive weight $\frac1{3o+1}$, where $o$ is the order of $\psi$ (Chapters~\ref{ch:reduction} and~\ref{ch:excess}).
+
+\section{What the construction must still deliver}\label{sec:idea-inputs}
+
+Three things can spoil the comparison of a lattice map with the volumes, and each is a part of the book.
+\begin{itemize}[nosep]
+\item \emph{Divisibility.} The integrality of the theta kernels at inert primes, and the valuation estimate that gives the credit $ap/(p^2-1)$, with the losses from non-degeneracy of Hecke operators (Chapters~\ref{ch:bg-cm}--\ref{ch:loss}).
+\item \emph{Rank.} A single map controls only the largest slope of its target, which may be far from the average. The argument uses many maps, one for each word $u$ of a large set, and shows that their images are spread evenly through a Hilbert--Schmidt bound on their Gram operators. An averaged slope inequality, the frame theorem, then controls the mean slope (Chapters~\ref{ch:bg-archimedean}--\ref{ch:frame}).
+\item \emph{Denominators.} The lifts need not preserve integral structures. What cannot be removed by twisting is measured by Tate--Shafarevich groups of Tate twists over the host field, and a uniform bound for their lengths on windows, a weak form of Vandiver's conjecture, is proved from Iwasawa theory, Euler systems and automorphy for residually reducible Galois representations (Chapters~\ref{ch:bg-galois}--\ref{ch:galois-reps}).
+\end{itemize}
+Seesaw identities tie the period pairings at the top of the chain to the divisibility at the bottom (Chapters~\ref{ch:w-bg}--\ref{ch:records}).
+
+\section{What is new and what is classical}\label{sec:new}
+
+The reconstructions agree that three ideas have no precedent they could find: a chain of theta lifts as a substitute for multiplicity, the choice of its length, and the weak form of Vandiver's conjecture \cite{adriazola}. Jaswal lists ten statements of the chain for which he knows no reference \cite[Table~1]{jaswal}; Appendix~\ref{app:noref} reproduces them. The results marked \New\ in this book are these. Everything else is classical, or a special case of a classical theorem that the development proves for itself: the functional equations, Landau's theorem, zero-free regions and zero-density estimates, class field theory and complex multiplication, Harder--Narasimhan theory and Bost's slope inequality, the theta correspondence and the Siegel--Weil formula, Galois representations of automorphic representations, Iwasawa theory and Euler systems (Chapters~\ref{ch:literature}--\ref{ch:lit-shimura-arakelov}).
+
+\Concepts{argument-architecture,lambda-smoothing-idea,stepanov-determinant-idea,invariant-derivation-cm-idea,bost-slope-idea,iterated-lifts-multiplicity-idea,seesaw-bessel-idea,vandiver-weakening-idea}

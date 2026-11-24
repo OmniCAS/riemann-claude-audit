@@ -3,7 +3,6 @@
 % Tables: python3 tools/build_tables.py   (before building)
 \documentclass[11pt,oneside]{amsbook}
 \input{preamble.tex}
-\renewcommand{\thepart}{\ifnum\value{part}=0 0\else\Roman{part}\fi}
 
 \begin{document}
 
@@ -23,71 +22,112 @@ This is phase~1 of two: the spine. For each chapter it gives the core idea, the 
 \maketitle
 \tableofcontents
 
-\setcounter{part}{-1}
-\part{Guide}\label{part:guide}
-\input{parts/00-guide/01-introduction}
-\input{parts/00-guide/02-idea}
+\setcounter{chapter}{-1}
+\Group{Guide}{part:guide}
+\input{parts/00-guide/00-intro}
 
-\part{Statements and the analytic frame}\label{part:analytic}
-\input{parts/01-analytic/03-background}
-\input{parts/01-analytic/04-endgame}
-\input{parts/01-analytic/05-chebyshev}
-\input{parts/01-analytic/06-landau}
-\input{parts/01-analytic/07-reduction}
+\Group{Preliminaries}{part:prelim}
+\input{parts/01-prelim/01-tools}
 
-\part{Where the idea comes from}\label{part:ideas}
-\input{parts/02-ideas/08-background}
-\input{parts/02-ideas/09-stepanov}
-\input{parts/02-ideas/10-chebyshev-div}
-\input{parts/02-ideas/11-slopes}
+\Group{The problem itself}{part:problem}
+\input{parts/02-problem/02-zeta}
+\input{parts/02-problem/03-statement}
+\input{parts/02-problem/04-primes}
+\input{parts/02-problem/05-equivalents}
+\input{parts/02-problem/06-known}
+\input{parts/02-problem/07-dirichlet}
+\input{parts/02-problem/08-grh}
+\input{parts/02-problem/09-function-field}
+\input{parts/02-problem/10-approaches}
 
-\part{The accounting of the chain}\label{part:accounting}
-\input{parts/03-accounting/12-background}
-\input{parts/03-accounting/13-chain}
-\input{parts/03-accounting/14-inert}
-\input{parts/03-accounting/15-accounting}
+\Group{The analytic frame}{part:statement}
+\input{parts/11-statement/11-idea}
+\input{parts/11-statement/12-endgame}
+\input{parts/11-statement/13-chebyshev}
+\input{parts/11-statement/14-landau}
+\input{parts/11-statement/15-reduction}
 
-\part{Finite places: the gain at inert primes}\label{part:finite}
-\input{parts/04-finite/16-background}
-\input{parts/04-finite/17-gain}
-\input{parts/04-finite/18-loss}
+\Group{Origins of the idea}{part:origins}
+\input{parts/16-origins/16-bg-fields}
+\input{parts/16-origins/17-bg-lattices}
+\input{parts/16-origins/18-stepanov}
+\input{parts/16-origins/19-chebyshev}
+\input{parts/16-origins/20-slopes}
 
-\part{The archimedean side}\label{part:archimedean}
-\input{parts/05-archimedean/19-background}
-\input{parts/05-archimedean/20-heights}
-\input{parts/05-archimedean/21-covolume}
-\input{parts/05-archimedean/22-frame}
+\Group{The accounting of the chain}{part:chain}
+\input{parts/21-chain/21-bg-fields}
+\input{parts/21-chain/22-bg-reps}
+\input{parts/21-chain/23-bg-unitary}
+\input{parts/21-chain/24-bg-theta}
+\input{parts/21-chain/25-chain}
+\input{parts/21-chain/26-inert}
+\input{parts/21-chain/27-accounting}
 
-\part{Galois cohomology and \texorpdfstring{$p$}{p}-adic Hodge theory}\label{part:galois}
-\input{parts/06-galois/23-background}
-\input{parts/06-galois/24-sha}
-\input{parts/06-galois/25-plus}
-\input{parts/06-galois/26-wach}
-\input{parts/06-galois/27-galois-reps}
+\Group{Divisibility at the finite places}{part:inert}
+\input{parts/28-inert/28-bg-cm}
+\input{parts/28-inert/29-gain}
+\input{parts/28-inert/30-loss}
 
-\part{Records and seesaw identities}\label{part:seesaw}
-\input{parts/07-seesaw/28-seesaw}
-\input{parts/07-seesaw/29-records}
+\Group{The archimedean side}{part:archimedean}
+\input{parts/31-archimedean/31-bg-automorphic}
+\input{parts/31-archimedean/32-bg-shimura}
+\input{parts/31-archimedean/33-bg-arakelov}
+\input{parts/31-archimedean/34-heights}
+\input{parts/31-archimedean/35-covolume}
+\input{parts/31-archimedean/36-frame}
 
-\part{Host fields and auxiliary primes}\label{part:hosts}
-\input{parts/08-hosts/30-background}
-\input{parts/08-hosts/31-primes}
-\input{parts/08-hosts/32-hosts}
+\Group{Tate--Shafarevich groups and Galois representations}{part:galois}
+\input{parts/37-galois/37-bg-cohomology}
+\input{parts/37-galois/38-bg-iwasawa}
+\input{parts/37-galois/39-bg-automorphic}
+\input{parts/37-galois/40-bg-reps}
+\input{parts/37-galois/41-bg-selmer}
+\input{parts/37-galois/42-sha}
+\input{parts/37-galois/43-plus}
+\input{parts/37-galois/44-wach}
+\input{parts/37-galois/45-reps}
 
-\part{Assembly}\label{part:assembly}
-\input{parts/09-assembly/33-excess}
-\input{parts/09-assembly/34-interface}
-\input{parts/09-assembly/35-proof}
+\Group{Seesaw identities and integral structures}{part:seesaw}
+\input{parts/46-seesaw/46-bg}
+\input{parts/46-seesaw/47-seesaw}
+\input{parts/46-seesaw/48-records}
 
-\part{The formalised literature}\label{part:literature}
-\input{parts/10-literature/36-literature}
+\Group{Auxiliary primes and host fields}{part:host}
+\input{parts/49-host/49-bg-progressions}
+\input{parts/49-host/50-primes}
+\input{parts/49-host/51-hosts}
+
+\Group{The assembly}{part:assembly}
+\input{parts/52-assembly/52-bg}
+\input{parts/52-assembly/53-excess}
+\input{parts/52-assembly/54-interface}
+\input{parts/52-assembly/55-proof}
+
+\Group{The formalised classical theorems}{part:literature}
+\input{parts/56-literature/56-module}
+\input{parts/56-literature/57-class-field}
+\input{parts/56-literature/58-l-functions}
+\input{parts/56-literature/59-cm-abelian}
+\input{parts/56-literature/60-hodge-cohomology}
+\input{parts/56-literature/61-galois-reps}
+\input{parts/56-literature/62-p-adic-gln-classification}
+\input{parts/56-literature/63-finite-groups}
+\input{parts/56-literature/64-real-groups}
+\input{parts/56-literature/65-theta}
+\input{parts/56-literature/66-global-automorphic}
+\input{parts/56-literature/67-shimura-arakelov}
+
+\Group{Verification and code}{part:event}
+\input{parts/68-event/68-claim}
+\input{parts/68-event/69-statements}
+\input{parts/68-event/70-status}
+\input{parts/68-event/71-bg-lean}
 
 \appendix
 \input{parts/99-appendices/A-results}
-\input{parts/99-appendices/B-verification}
-\input{parts/99-appendices/C-comparison}
-\input{parts/99-appendices/D-noref}
-\input{parts/99-appendices/E-packages}
+\input{parts/99-appendices/B-comparison}
+\input{parts/99-appendices/C-noref}
+\input{parts/99-appendices/D-packages}
 \input{parts/99-appendices/F-artefacts}
 \input{parts/99-appendices/G-notation}
 

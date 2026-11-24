@@ -68,6 +68,16 @@
 \newcommand{\Expansion}[2]{\par\bigskip\noindent\fcolorbox{teal!60!black}{teal!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small\raggedright\textbf{What this chapter will explain (\daibu).}\par\smallskip
 \textit{Concepts} (ids of the concept registry):\par\cids{#1}\par\smallskip
 \textit{Background:} #2}}\par\medskip}
+% ---- an unnumbered group of chapters, as on the website: \Group{title}{label} ----
+% a title page and a contents line as for \part*; \ref and \nameref of the label give the title
+\makeatletter
+\newcommand{\Group}[2]{\cleardoublepage\thispagestyle{empty}\null\vfil\markboth{}{}%
+  \phantomsection\addcontentsline{toc}{part}{\protect\noindent#1}%
+  \def\@currentlabel{#1}\def\@currentlabelname{#1}\label{#2}%
+  \begingroup\centering\fontsize{\@xxpt}{25}\bfseries #1\vfil\vfil\endgroup
+  \newpage\thispagestyle{empty}}
+\makeatother
+
 % the chapter of the website that a chapter corresponds to (content/book.yaml); prints nothing.
 % tools/check_concepts.py compares the concept list of the chapter with the sections of that chapter.
 \newcommand{\SiteChapter}[1]{\ignorespaces}

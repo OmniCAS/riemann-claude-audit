@@ -1,0 +1,200 @@
+\chapter{The auxiliary pair of primes}\label{ch:primes}\SiteChapter{h-primes}
+
+Character averaging (Chapter~\ref{ch:excess}) leaves, besides $G_{\cyc\psi}(x)$, a few twisted characters $\xi\,(\cdot/q)^a(\cdot/d)^b$, and they must be bounded at the scale $x$ by $x^{1/2+\eps}$. For one character such a bound is as strong as GRH. But $q$ and $d$ are ours to choose, from sets of primes whose logarithms are powers of $Y$, enormously larger than the range $Y\le y\le Y^K$ where the bound is needed. A mean square over the family of quadratic twists shows that for all but a tiny proportion of candidates the sums up to $y$ are about as small as random sums, of size $\sqrt y$. A crude zero-density estimate gives the zero-free boxes that control the tails beyond $y^{400}$. Nothing is assumed about the zeros of any individual character near $\Re s=\frac12$, so there is no circularity. This chapter proves this, following Adriazola \cite[\S8]{adriazola}, whose proofs we adapt; Rubinstein proves the corresponding estimates for $\zeta$ from cited theorems \cite[\S\S III.1--III.2]{rubinstein}. The code's statements are \lean{stage1} and \lean{stage2}.
+
+For a primitive character $\chi$ modulo $N\ge3$ and $y\ge1$ put
+\[
+G^*_\chi(y)=\sum_{n\le y}\Lambda(n)\chi(n)\Bigl(\frac yn-1\Bigr)+\frac{L'}{L}(1,\chi)\,y,
+\]
+so that $G_\chi=\Re G^*_\chi$ and $|G_\chi|\le|G^*_\chi|$.
+
+\section{Good pairs}\label{sec:goodpairs}
+
+\begin{definition}[good pair]\label{def:goodpair}
+Let $M\ge1$ be odd, $N_0=8M$, $0<\eps<\frac1{52}$, $K\ge1$, $0<\tau\le\frac12$ and $Y$ large; put $z=Y^{\eps/5}$. A pair of primes $(q,d)$ is \emph{good} if $q\equiv3\pmod8$ with $\frac12z<\log q\le z$; $d\equiv7\pmod{16}$, $d\equiv-1$ modulo $q$ and modulo every odd prime $p\le z$, with $\frac12z'<\log d\le z'$ for some $z\log^2Y\le z'\le K^2z\log^2Y$; and for every primitive $\xi$ of conductor dividing $N_0$ and every $(a,b)\ne(0,0)$, the character $\chi=\xi\,(\cdot/q)^a(\cdot/d)^b$ satisfies
+\begin{enumerate}[nosep,label=(\roman*)]
+\item $L(s,\chi)\ne0$ for $\Re s>1-\frac1{400}$ and $|\Im s|\le N_0e^{z}$ if $b=0$, $|\Im s|\le N_0e^{z+z'}$ if $b=1$;
+\item $\bigl|\frac{L'}{L}(1,\chi)\bigr|\le401\,c_0K\log Y$;
+\item $|G^*_\chi(y)|\le y^{1/2+\tau}$ for all $Y\le y\le Y^K$.
+\end{enumerate}
+\end{definition}
+\meta{def:goodpair}{core}{third}{rec}{A, J}{\lean{PairGood} (\lean{CharacterBoxes/PairGood.lean:18}), \lean{WinPair}, \lean{PairEx}, \lean{BoxH}}{\A~Result~5, \S8; \J~\S3.8; \Ru~Thm.~III.1.1}
+
+\emph{The code's form.} The code's notion is \lean{PairGood}, with $X=Y^K$. It differs from Definition~\ref{def:goodpair} in four ways.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item The congruences and sizes are \lean{WinPair}, which fixes $z'=z\log^2Y$. The range $z\log^2Y\le z'\le K^2z\log^2Y$ occurs only in the existence theorem for the second prime, which is proved for the whole range (\lean{pair_exists}).
+\item The character $\xi$ runs over all Dirichlet characters modulo $M$, and the twists $\xi(\cdot/q)^a(\cdot/d)^b$ are taken at level $2Mqd$.
+\item In place of (ii) and (iii) the bounds are $|G^*_\chi(y)|\le y^{1/2+\eps/2}$ and $\bigl|\frac{L'}{L}(1,\chi)\bigr|\le4\log y$ for $Y\le y\le Y^K$.
+\item The zero-free boxes are asked only for the twists of the real characters whose conductor divides $8M$, up to the height $8Me^{z}$ if $b=0$ and $8Me^{z+z'}$ if $b=1$.
+\end{enumerate}
+The code's bound for $G^*_\chi$ is (iii) with $\tau=\frac\eps2$. Its bound for $\frac{L'}{L}(1,\chi)$ is stronger than (ii), and the argument of this chapter does not give it; we have not read how the code proves it.
+
+The congruences on $d$ have a purpose. For $d\equiv a_0\pmod{m_0}$ with $m_0=16q\prod_{2<p\le z}p$, quadratic reciprocity gives $(-d/p)=1$ for every odd $p\le z$ and for $p=q$, and $(2/d)=1$. So in the construction of Chapter~\ref{ch:excess} the primes $2$ and $q$ do not occur among the inert primes (their coefficient $1-\chi_d$ vanishes), and the symbols $(s/d)$ are fixed for all $s$ whose prime factors are at most $z$ \cite[\S8.10]{adriazola}, \cite[\S I.5]{rubinstein}. These arguments use only $d\equiv7\pmod8$ of the congruence modulo $16$. The condition modulo $16$ is a hypothesis of the code's statements on CM theta series (for instance in \lean{JetHarmonics/CmEvenThetaSeriesChartCoeffIntegral.lean}), and we have not traced its role there. Of $q\equiv3\pmod8$, this book uses $q\equiv3\pmod4$, so that $\Q(\sqrt{-q})$ is imaginary of conductor $q$, and $(2/q)=-1$ in the proof of Proposition~\ref{prop:legendre}, which is not the code's proof (Section~\ref{sec:stages}). We have not traced another use of the condition modulo $8$ in the code.
+
+\section{Identities}\label{sec:identities}
+
+\begin{lemma}\label{lem:gchisplit}
+Let $\chi$ be primitive modulo $N\ge3$ and $1\le y\le y'\le Z$. With $S_Z(y)=\sum_{n\le Z}\Lambda(n)\chi(n)\min(1,y/n)$ and $T_Z=\sum_{n>Z}\Lambda(n)\chi(n)/n$,
+\begin{gather*}
+G^*_\chi(y)=-\psi(y,\chi)-y\sum_{n>y}\frac{\Lambda(n)\chi(n)}n=-y\int_y^\infty\frac{\psi(u,\chi)}{u^2}\,du,\qquad G^*_\chi(y)=-S_Z(y)-y\,T_Z,\\
+\frac{S_Z(y')}{y'}-\frac{S_Z(y)}y=-\int_y^{y'}\frac{\psi(u,\chi)}{u^2}\,du,
+\end{gather*}
+and the last identity holds for arbitrary coefficients in place of $\Lambda(n)\chi(n)$. Similarly $G(y)=-y\int_y^\infty(\psi(u)-u)u^{-2}\,du$.
+\end{lemma}
+\begin{proof}
+By (C2), $\sum_n\Lambda(n)\chi(n)/n=-\frac{L'}{L}(1,\chi)$, which gives the first equality. Summation by parts, $\sum_{y<n\le V}\Lambda(n)\chi(n)/n=\psi(V,\chi)/V-\psi(y,\chi)/y+\int_y^V\psi(u,\chi)u^{-2}du$, and $\psi(V,\chi)/V\to0$ give the second, and with $y=Z$ the formula $T_Z=-\psi(Z,\chi)/Z+\int_Z^\infty\psi(u,\chi)u^{-2}du$. Splitting the sum over $n>y$ at $Z$ gives the identity for $S_Z$, because $\min(1,y/n)$ is $1$ for $n\le y$ and $y/n$ for $y<n\le Z$. The same splitting gives $S_Z(y)/y=\psi(Z,\chi)/Z+\int_y^Z\psi(u,\chi)u^{-2}du$, whose difference at $y'$ and $y$ is the last identity. For $G$ the same summation by parts and $\int_1^\infty(\psi(u)-u)u^{-2}du=-1-\gamma$ give the claim.
+\end{proof}
+\meta{lem:gchisplit}{std}{third}{rec}{A}{---}{\A~Lemma~8.2}
+
+\section{The thin scales}\label{sec:thin}
+
+The construction also needs every $G_\chi$, for all the characters of the host field, to be tiny at the enormous scales $y\ge\frac13\exp(x^{\eps/3})$ tested by the cells of small weight. This follows from the classical zero-free region.
+
+\begin{proposition}[decay at large scales]\label{prop:thin}
+Let $\chi$ be primitive modulo $N\ge3$, let $\lambda\ge\max(1,\log N)$ and $0<c_*\le\frac12$, and suppose that $\chi$ is not real, or that $L(\beta,\chi)\ne0$ for every real $\beta$ with $1-c_*<\beta<1$. Then for every $y\ge2$, with $t_0=\log y$,
+\[
+\frac{|G^*_\chi(y)|}y\le\frac{2e^{-c_*t_0}}{c_*}+C_1\lambda^4\Bigl(\frac{2\lambda}{c_1}e^{-c_1t_0/(2\lambda)}+\frac8{c_1^2}\Bigl(1+\frac{c_1\sqrt{t_0}}2\Bigr)e^{-c_1\sqrt{t_0}/2}\Bigr).
+\]
+\end{proposition}
+\begin{proof}
+An exceptional $\beta$ of (C2), if present, satisfies $\frac12\le\beta\le1-c_*$, so $u^\beta/\beta\le2u^{1-c_*}$. Since $t/(\sqrt t+\lambda)$ is at least $\sqrt t/2$ when $\sqrt t\ge\lambda$ and at least $t/(2\lambda)$ otherwise, (C2) gives $|\psi(u,\chi)|\le2u^{1-c_*}+C_1u\lambda^4(e^{-c_1t/(2\lambda)}+e^{-c_1\sqrt t/2})$ with $t=\log u$. Insert this in $|G^*_\chi(y)|/y\le\int_y^\infty|\psi(u,\chi)|u^{-2}du$ (Lemma~\ref{lem:gchisplit}) and integrate.
+\end{proof}
+\meta{prop:thin}{core}{third}{rec}{A}{\lean{psi_thin}, \lean{QH.thinH}, \lean{ThinScales}}{\A~Prop.~8.3}
+
+For the characters of the host field $\log N\le Ax^{\eps/5}\log^2x$, and the scales in question have $t_0\ge\frac12x^{\eps/3}$. Since $\frac13-\frac15>\frac18$ and $\frac16>\frac18$, both exponents exceed $2x^{\eps/8}$ for large $x$, so $|G_\chi(y)|\le\theta y$ with $\theta=\exp(-x^{\eps/8})$, under the hypothesis on real zeros \cite[\S8.3]{adriazola}. That hypothesis is part of the definition of a good pair for the real characters whose conductor involves $q$ or $d$ (Corollary~\ref{cor:realbox}), and it holds with a constant $c_*$ depending on $N_0$ for the finitely many others.
+
+\section{A mean square over prime moduli}\label{sec:meansquare}
+
+\begin{proposition}[mean square with exceptional classes]\label{prop:meansquare}
+Let $Z\ge1$, $\eta\ge0$, $P$ a finite set of primes $q>Z$, $E$ a finite set of squarefree integers $s>1$, and $c_n$ ($n\le Z$) complex numbers. Suppose $\bigl|\sum_{q\in P}(s/q)\bigr|\le\eta|P|$ for every squarefree $1<s\le Z^2$ with $s\notin E$. Then
+\[
+\sum_{q\in P}\Bigl|\sum_{n\le Z}c_n\Bigl(\frac nq\Bigr)\Bigr|^2\le|P|\Bigl(\sum_{nn'=\square}|c_nc_{n'}|+\sum_{s\in E}\ \sum_{nn'/s=\square}|c_nc_{n'}|+\eta\Bigl(\sum_n|c_n|\Bigr)^2\Bigr).
+\]
+\end{proposition}
+\begin{proof}
+Expanding the square gives $\sum_{n,n'}c_n\overline{c_{n'}}\sum_{q\in P}(nn'/q)$. Write $nn'=sr^2$ with $s$ squarefree; then $s\le Z^2$, $q\nmid nn'$, and the symbol is $(s/q)$. The inner sum is $|P|$ if $s=1$, at most $|P|$ in absolute value if $s\in E$, and at most $\eta|P|$ otherwise.
+\end{proof}
+\meta{prop:meansquare}{core}{third}{rec}{A}{\lean{Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/}}{\A~(1.4), Prop.~8.4; \Ru~\S III.2}
+
+The exceptional classes have a specific shape. For $z\ge2$ and $s^*\ge1$ without prime factors $p\le z$, let $\mathcal S(z,s^*)$ be the set of squarefree $s>1$ whose largest divisor without prime factors $\le z$ is $1$ or $s^*$.
+
+\begin{lemma}[the coefficients]\label{lem:coef}
+Let $3\le y\le Z$, $|\kappa(n)|\le1$, $c_n=\Lambda(n)\kappa(n)\min(1,y/n)$, $z\ge2$ with $z\log y\le\sqrt y$, and $s^*$ as above. Then
+\[
+\sum_{nn'=\square}|c_nc_{n'}|\le60c_0^2y\log y,\qquad\sum_{s\in\mathcal S(z,s^*)}\ \sum_{nn'/s=\square}|c_nc_{n'}|\le81c_0^2y,\qquad\sum_{n\le Z}|c_n|\le3c_0y\log Z .
+\]
+\end{lemma}
+\begin{proof}[Sketch]
+Put $W_p=\sum_{a\ge1}\log p\min(1,y/p^a)$; then $W_p\le3\log y$ for every $p$, and by (C1) $\sum_pW_p^2\le49c_0y\log y$, grouping the primes $p>y$ dyadically. The sum of $|c_n|$ over squares is at most $3c_0\sqrt y$. If $nn'$ is a square, either $n,n'$ are powers of the same prime or both are squares, which gives the first bound. For the second, the pairs whose odd part $s$ has only prime factors $\le z$ lie in a set of total weight at most $6c_0\sqrt y$, contributing $36c_0^2y$; the others have $s$ determined by $s^*$, so one of $n,n'$ is an odd power of a prime factor of $s^*$, contributing at most $36c_0^2y$. So the proof gives the constant $72$; we keep \A's $81$, which only enlarges the constants below. The third bound is summation by parts \cite[Lemma~8.5]{adriazola}.
+\end{proof}
+\meta{lem:coef}{core}{third}{rec}{A}{---}{\A~Lemma~8.5 (the proof gives $72$ in place of $81$)}
+
+\section{Uniformity on a window}\label{sec:window-dyadic}
+
+A mean square bounds a sum at one point $y$ for most $q$, and we need all $y$ in $[Y,Y^K]$. The last identity of Lemma~\ref{lem:gchisplit} controls a dyadic block by its left end-point and one integral.
+
+\begin{proposition}[a window from dyadic blocks]\label{prop:window-dyadic}
+Let $0<\tau\le\frac12$, $8\le Y\le X$, $Z\ge2X$, $\eta\ge0$ with $\eta X\log^2Z\le1$, $z\ge2$ with $z\log Y\le\sqrt Y$, and $s^*$ as above. Let $P$ be a finite set of primes $q>Z$ with $\bigl|\sum_{q\in P}(s/q)\bigr|\le\eta|P|$ for every squarefree $1<s\le Z^2$, $s\notin\mathcal S(z,s^*)$. For $|\kappa(n)|\le1$ and $q\in P$ put $S_q(y)=\sum_{n\le Z}\Lambda(n)\kappa(n)(n/q)\min(1,y/n)$. Then the number of $q\in P$ with $|S_q(y)|>\frac12y^{1/2+\tau}$ for some $Y\le y\le X$ is at most
+\[
+\frac{16000\,c_0^2}{(1-4^{-\tau})^2}\,|P|\,Y^{-2\tau}\log(2Y).
+\]
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:meansquare} and Lemma~\ref{lem:coef}, for $Y\le y\le2X$,
+\[
+\sum_{q\in P}|S_q(y)|^2\le|P|c_0^2\bigl(60y\log y+81y+9\eta y^2\log^2Z\bigr)\le159c_0^2|P|\,y\log y,
+\]
+and likewise $\sum_q|\psi_q(u)|^2\le159c_0^2|P|u\log u$ for $\psi_q(u)=\sum_{n\le u}\Lambda(n)\kappa(n)(n/q)$. Put $J_q(y)=\int_y^{2y}|\psi_q(u)|^2u^{-2}du$, so that $\sum_qJ_q(y)\le159c_0^2|P|\log(2y)$. For $y\le y'\le2y$, Lemma~\ref{lem:gchisplit} and Cauchy--Schwarz give
+\[
+|S_q(y')|\le2|S_q(y)|+\sqrt{2y}\,J_q(y)^{1/2}.
+\]
+By Chebyshev's inequality, at most $64\cdot159c_0^2|P|y^{-2\tau}\log y$ of the $q$ have $|S_q(y)|>\frac18y^{1/2+\tau}$, and at most $32\cdot159c_0^2|P|y^{-2\tau}\log(2y)$ have $J_q(y)>\frac1{32}y^{2\tau}$. For every other $q$, $|S_q(y')|\le\frac14y^{1/2+\tau}+\sqrt{2y}\,y^\tau/\sqrt{32}=\frac12y^{1/2+\tau}$ on the whole block. Summing over the blocks $[2^iY,2^{i+1}Y]$ covering $[Y,X]$ gives the bound, with $\sum_i(r^i+ir^i)=(1-r)^{-2}$ for $r=4^{-\tau}$.
+\end{proof}
+\meta{prop:window-dyadic}{core}{third}{rec}{A}{---}{\A~Prop.~8.6 (the proof gives $15264$ in place of $16000$)}
+
+\section{The Legendre symbols over the candidates}\label{sec:legendre}
+
+The hypothesis of Proposition~\ref{prop:window-dyadic} is that the symbols $(s/q)$ cancel over the candidates for all $s$ outside one exceptional class. This is the prime number theorem for real characters, with Page's theorem accounting for at most one exceptional character.
+
+\begin{proposition}[first candidates]\label{prop:legendre}
+There are $c_3>0$ and $z_0$ such that for $z\ge z_0$, $P=\{q\equiv3\ (8)\text{ prime}:e^{z/2}<q\le e^z\}$ and $R\ge3$ with $\log(8R)\le\sqrt{z/2}$, there is an odd $s^*\ge1$ with $\bigl|\sum_{q\in P}(s/q)\bigr|\le e^{-c_3\sqrt z}|P|$ for every squarefree $1<s\le R$, $s\notin\mathcal S(2,s^*)$.
+\end{proposition}
+\begin{proof}
+Let $s^*$ be the odd part of the conductor of the character excluded by (C3) at the level $8R$ ($s^*=1$ if there is none). Write $s=2^es_1$ with $s_1$ odd, $s_1\ne1,s^*$. For $q\equiv3\pmod8$, $(2/q)=-1$ and reciprocity gives $(s_1/q)=\pm(q/s_1)$. Detecting the class of $q$ modulo $8$ with the four characters $\omega$ modulo $8$ writes $\sum_{q\in P}(s/q)$ as $\pm\frac14\sum_\omega\omega(3)\sum_q\chi'_\omega(q)$, where $\chi'_\omega$ is the primitive real character inducing $\omega\cdot(\cdot/s_1)$, of conductor between $3$ and $8R$ and not the excluded one. By (C3) its real zero, if any, is at most $1-c_2/\log(8R)$, and (C2) with $\log V\ge z/2\ge(\log8R)^2$ gives $|\psi(V,\chi')|\le V\eps_1$ with $\eps_1=2e^{-c_2\sqrt{z/2}}+\frac14C_1z^2e^{-c_1\sqrt z/3}$ for $e^{z/2}\le V\le e^z$. Removing prime powers and summing by parts, and using $|P|\ge e^z/(5z)$ from (C6), gives the claim with $c_3=\frac14\min(c_1,c_2)$.
+\end{proof}
+\meta{prop:legendre}{core}{third}{rec}{A}{---}{\A~Prop.~8.7}
+
+\begin{proposition}[second candidates]\label{prop:legendre2}
+Let $z\ge2$, $R\ge3$, $q>\max(z,R)$ prime, $m_0=16q\prod_{2<p\le z}p$, and $a_0$ the class modulo $m_0$ with $a_0\equiv7\pmod{16}$ and $a_0\equiv-1$ modulo $q$ and every odd $p\le z$. Put $\ell=\log(m_0R)$, and let $U$ be large with $\log U\ge16\ell$ and $\log U\ge C_0\ell\log(\ell+2)$. Let $P$ be the primes $d\equiv a_0\pmod{m_0}$ in $(\sqrt U,U]$, and
+\[
+\eta=4\log U\,e^{-c_2\log U/\ell}+2A_0\bigl(e^{-c_6\log U/\ell}+e^{-\sqrt{c_6\log U}}\bigr)+2U^{-3/8},
+\]
+assuming $A_0(e^{-c_6\log U/\ell}+e^{-\sqrt{c_6\log U}})\le\frac14$. Then $|P|\ge U^{3/4}$, and there is $s^*\ge1$ without prime factors $\le z$ such that $\bigl|\sum_{d\in P}(s/d)\bigr|\le\eta|P|$ for every squarefree $1<s\le R$, $s\notin\mathcal S(z,s^*)$.
+\end{proposition}
+\begin{proof}[Sketch]
+For $d\in P$ the congruences give $(2/d)=1$ and $(p/d)=1$ for odd $p\le z$, so $(s/d)=\pm\chi(d)$ with $\chi=(\cdot/s_b)$, $s_b$ the part of $s$ prime to the primes $\le z$. Let $s^*$ be the part prime to $m_0$ of the conductor of the character excluded by (C3) at the level $m_0R$. For $s\notin\mathcal S(z,s^*)$ the modulus $M=m_0s_b$ has $\log M\le\ell$, and (C7) counts the primes in each class modulo $M$ lying over $a_0$, with relative error $\delta=A_0(e^{-c_6\log U/\ell}+e^{-\sqrt{c_6\log U}})$. The main terms sum against $\chi$ to $0$ unless the exceptional character of (C7) has component $\chi$ modulo $s_b$; then it is not the one excluded by (C3), so its zero is at most $1-c_2/\ell$, and its contribution is at most $2\log U\,e^{-c_2\log U/\ell}$ times the total. (C8) gives the lower bound $|P|\ge U^{3/4}$ \cite[Prop.~8.11]{adriazola}.
+\end{proof}
+\meta{prop:legendre2}{core}{third}{rec}{A}{\lean{PNTAPRelW}}{\A~Prop.~8.11}
+
+\section{The tail and the zero-free boxes}\label{sec:tails}
+
+\begin{proposition}[the tail under a zero-free box]\label{prop:tails}
+Let $\chi$ be primitive modulo $N\ge3$, $\lambda=\log N$, $Q\ge N$, and suppose $L(s,\chi)\ne0$ for $\Re s>1-\frac1{400}$, $|\Im s|\le Q$. Then for $e^{800}\le Z\le\exp(\lambda^4)$,
+\[
+|T_Z|\le C_5\lambda^{12}\bigl(Z^{-1/400}+Q^{-1}+e^{-c_1\lambda^2/2}\bigr),\qquad\Bigl|\frac{L'}{L}(1,\chi)\Bigr|\le c_0(1+\log Z)+|T_Z| .
+\]
+\end{proposition}
+\begin{proof}
+Use $T_Z=-\psi(Z,\chi)/Z+\int_Z^\infty\psi(u,\chi)u^{-2}du$. For $Z\le u\le\exp(\lambda^4)$, Lemma~\ref{lem:boxpsi} with $T=\min(u^{1/400},Q)$ gives $|\psi(u,\chi)|\le4C_4\lambda^8(2u^{1-1/400}+u/Q)$; for larger $u$, (C2) gives $|\psi(u,\chi)|\le2u^{1-1/400}+C_1u\lambda^4e^{-c_1\sqrt{\log u}/2}$. Integrating gives the first bound. The second follows from $-\frac{L'}{L}(1,\chi)=\sum_{n\le Z}\Lambda(n)\chi(n)/n+T_Z$ and (C1).
+\end{proof}
+\meta{prop:tails}{core}{third}{rec}{A}{---}{\A~Prop.~8.8}
+
+The exponent $400$ is chosen so that the box saves $Z^{-1/400}=X^{-1}$ at the truncation point $Z=X^{400}$.
+
+\begin{proposition}[most candidates have a box]\label{prop:zerobox}
+Let $N_0\ge1$, $Q\ge2$, and let $B$ be a set of odd primes $q>N_0$ with $N_0q\le Q$ such that for each $q\in B$ some $L(s,\xi\cdot(\cdot/q))$, $\xi$ primitive of conductor dividing $N_0$, has a zero with $\Re s>1-\frac1{400}$, $|\Im s|\le Q$. Then $|B|\le C_3Q^{3/160}(2\log Q)^{14}$.
+\end{proposition}
+\begin{proof}
+The characters $\xi\cdot(\cdot/q)$ are primitive of conductor at most $Q$, and distinct $q$ give distinct characters since $q$ is the largest prime factor of the conductor. (C5) with $T=Q$, $\sigma=1-\frac1{400}$ bounds their number.
+\end{proof}
+\meta{prop:zerobox}{std}{third}{rec}{A}{the development proves its own density estimate}{\A~Prop.~8.9}
+
+\section{The two stages}\label{sec:stages}
+
+\begin{theorem}[the first auxiliary prime]\label{thm:stage1}
+Let $N_0\ge1$, $K\ge1$, $0<\eps<\frac1{52}$, $0<\tau\le\frac12$. For $Y\ge Y_0$, with $z=Y^{\eps/5}$ and $P$ the primes $q\equiv3\pmod8$ in $(e^{z/2},e^z]$, $P$ is non-empty, and for all $q\in P$ outside a set of at most $Y^{-\tau}|P|$ elements, every $\chi=\xi\cdot(\cdot/q)$ with $\xi$ primitive of conductor dividing $N_0$ satisfies (i) $L(s,\chi)\ne0$ for $\Re s>1-\frac1{400}$, $|\Im s|\le N_0e^z$; (ii) $|\frac{L'}{L}(1,\chi)|\le401c_0K\log Y$; (iii) $|G^*_\chi(y)|\le y^{1/2+\tau}$ for $Y\le y\le Y^K$.
+\end{theorem}
+\begin{proof}
+Put $X=Y^K$, $Z=X^{400}$, $Q=N_0e^z$. For large $Y$, $e^{z/2}>Z^2$ and $\log(8Z^2)\le\sqrt{z/2}$, so Proposition~\ref{prop:legendre} with $R=Z^2$ gives the hypothesis of Proposition~\ref{prop:window-dyadic} with $\eta=e^{-c_3\sqrt z}$, and $\eta X\log^2Z\le1$. For $\chi=\xi\cdot(\cdot/q)$ the sum $S_Z(y)$ of Lemma~\ref{lem:gchisplit} is $S_q(y)$ with $\kappa=\xi$; over the at most $N_0$ characters $\xi$, Proposition~\ref{prop:window-dyadic} excludes at most $\frac12Y^{-\tau}|P|$ candidates. Proposition~\ref{prop:zerobox} excludes at most $Q^{1/4}\le\frac12Y^{-\tau}|P|$ more, since $|P|\ge e^z/(5z)$. For the remaining $q$, the conductor $N$ has $\frac z2<\log N\le2z$, and Proposition~\ref{prop:tails} gives $|T_Z|\le2^{13}C_5Y^{12\eps/5}/X$. Since $\frac{12\eps}5<\frac12$, $y|T_Z|\le\frac12y^{1/2+\tau}$ on $[Y,X]$, and $G^*_\chi=-S_Z-yT_Z$ gives (iii); $|T_Z|\le1$ and the second bound of Proposition~\ref{prop:tails} give (ii).
+\end{proof}
+\meta{thm:stage1}{core}{third}{rec}{A, Ru}{\lean{stage1}}{\A~Thm.~8.10; \Ru~Thm.~III.1.1}
+
+\begin{theorem}[the second auxiliary prime]\label{thm:stage2}
+With the notation of Theorem~\ref{thm:stage1}, let $q$ be a good first prime, $z\log^2Y\le z'\le K^2z\log^2Y$, and $P$ the primes $d\in(e^{z'/2},e^{z'}]$ with $d\equiv7\pmod{16}$ and $d\equiv-1$ modulo $q$ and every odd $p\le z$. Then $P$ is non-empty, and for all $d\in P$ outside a set of at most $Y^{-\tau}|P|$ elements, every $\chi=\xi\cdot(\cdot/q)^a(\cdot/d)$ with $a\in\{0,1\}$ satisfies (i) with $|\Im s|\le N_0e^{z+z'}$, (ii) and (iii).
+\end{theorem}
+\begin{proof}[Sketch]
+Put $R=Z^2$, $U=e^{z'}$. By (C1), $\log m_0\le(1+c_0)z+\log16$, so $\ell\le(2+c_0)z$ and $\log U/\ell\ge\log^2Y/(2+c_0)$. Proposition~\ref{prop:legendre2} applies with $\eta\le\exp(-c\log^2Y)$, and the rest is as for Theorem~\ref{thm:stage1}, with $2N_0$ pairs $(\xi,a)$. The ratio between $\log m_0\approx z$ and $\log d\approx z\log^2Y$ is the source of the saving $\exp(-c\log^2Y)$, and it is where the argument leaves the range of (C2) and (C3) and uses (C7) \cite[\S8.10]{adriazola}.
+\end{proof}
+\meta{thm:stage2}{core}{third}{rec}{A}{\lean{stage2}}{\A~Thm.~8.12}
+
+\emph{The code's route.} The code proves the existence of good pairs differently (\lean{pair_exists}, with \lean{StagePow.lean}, \lean{twistK.lean}, \lean{meanSqK.lean}, \lean{box_of_S}).
+\begin{itemize}[nosep]
+\item Both stages run through one engine, the mean square over the candidates, with the cancellation of the symbols obtained from (C7) and a single exceptional squarefree $n^*$ in place of the class $\mathcal S(z,s^*)$. So the first stage uses neither the prime number theorem for single characters with Page's theorem (Proposition~\ref{prop:legendre}) nor (C6).
+\item The exceptional zero is handled by Siegel's theorem with $\eps=1$, $1-\beta\ge c/M$, not by (C8).
+\item The candidates are at least $U^{9/10}$ in number, not $U^{3/4}$ as in Proposition~\ref{prop:legendre2}.
+\item The candidates without a zero-free box are at most $CQ^{1/4}$ (\lean{CountBad}), not the bound of Proposition~\ref{prop:zerobox}.
+\item The tail is bounded by another argument, which we have not read, for $\eps\le\frac14$ (\lean{box_of_S}). So the condition $\frac{12\eps}5<\frac12$ of the proof of Theorem~\ref{thm:stage1} does not occur.
+\end{itemize}
+The proofs of this chapter follow \A's reconstruction and prove the statements as given here. They are not the code's proofs, and the code's statement differs as described after Definition~\ref{def:goodpair}.
+
+\begin{corollary}[existence of good pairs; boxes for real characters]\label{cor:realbox}\label{thm:goodpairs}
+For large $Y$ a good pair $(q,d)$ exists: all but a proportion $Y^{-\tau}$ of the first candidates are good, and for each of them all but a proportion $Y^{-\tau}$ of the second. Moreover every real primitive character whose conductor $N$ divides $2^jMqd$ satisfies $L(s,\chi)\ne0$ for $\Re s>1-\frac1{400}$ and $|\Im s|\le N_0e^{z+z'}$ if $d\mid N$, and $|\Im s|\le N_0e^z$ if $q\mid N$, $d\nmid N$.
+\end{corollary}
+\begin{proof}
+The first claim is Theorems~\ref{thm:stage1} and~\ref{thm:stage2}. A real primitive character is a product of real primitive characters of prime-power conductor, so $\chi=\xi\cdot(\cdot/q)^a(\cdot/d)^b$ with $\xi$ of conductor dividing $8M=N_0$, and the boxes of the theorems give the second claim.
+\end{proof}
+\meta{cor:realbox}{core}{third}{rec}{A}{\lean{BoxH}, \lean{PairEx}}{\A~Cor.~8.13}
+
+The proof uses the classical zero-free region through (C2), the possible exceptional character through (C3), the density of zeros through (C5), and primes in progressions of large modulus through (C7), which the code proves. The square root in (iii) comes from the mean square over the family, not from any hypothesis on zeros near the critical line.
+
+\Concepts{window-pair,good-pair-of-primes,dev-pnt-relative-error,jacobi-sums-over-primes,mean-square-prime-family,zero-density-box,tail-and-log-derivative,engine-theorem,existence-of-good-pairs,host-conditions,real-box-thin-scale,load-bearing-a-twisted-bounds}

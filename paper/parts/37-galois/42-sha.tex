@@ -1,0 +1,79 @@
+\chapter{The window bound for Tate--Shafarevich groups}\label{ch:sha}\SiteChapter{gal-sha}
+
+At the places where the local type of the forms is twisted, the lattices of the chain lose integrality. The loss is a congruence module, and it is bounded by the lengths of Tate--Shafarevich groups of Tate twists $\Q_\ell/\Zz_\ell(-e)$ over the host field (Chapter~\ref{ch:wach}). Vandiver's conjecture would make the relevant groups vanish. What is needed is far weaker: a bound for the \emph{total} length, weighted by $\log\ell$, over all $\ell$ and all twists $e<x^{401}$, by $\sqrt b=\exp(\frac12x^\eps)$, and only for scales $x$ in suitable windows. For odd $\ell$ the groups split under complex conjugation. The minus parts are controlled by Bernoulli numbers. The plus parts, the Vandiver part, need automorphic congruences (Chapter~\ref{ch:plus}). The freedom to choose the window is used once, to avoid a bounded number of exceptional twists supplied by Iwasawa theory.
+
+\section{The statement}\label{sec:V}
+
+\begin{theorem}[the window bound (V)]\Core\New\label{thm:sha}
+Let $\psi$ be primitive, $0<\eps<\frac1{52}$, and $e(x)$ with $x^{2+8\eps}\le2^{e(x)}\le2x^{2+8\eps}$. There are $J\ge1$ and $X_0$ such that for every $X\ge X_0$ and every good pair $(q,d)$ at the scale $X^{1/J}$ (Definition~\ref{def:goodpair}) there is $Y$ with $X^{1/J}\le Y$ and $Y^2\le X$ with the following property. For all $x\in[Y,Y^2]$, with $t=\lfloor x^{401}\rfloor$ and $E$ the host field at the scale $x$, the groups $\Sha^1_\ell(E,e)$ are finite for all $\ell$ and $1\le e<t$, and
+\[
+\sum_\ell\log\ell\sum_{1\le e<t}\len_{\Zz_\ell}\Sha^1_\ell(E,e)\le\exp\bigl(\tfrac12x^\eps\bigr)=\sqrt b .
+\]
+\end{theorem}
+\begin{proof}[Outline]
+By the sign split (Proposition~\ref{prop:sign-split}) the sum is bounded by the part at $\ell=2$, the odd minus parts and the odd plus parts. The minus parts are polynomially bounded (Theorem~\ref{thm:minus}), and so are the plus parts away from a finite set of small primes (Theorem~\ref{thm:plus}). At the remaining primes the bound holds outside at most $R$ exceptional twists, by Iwasawa theory, and a window that avoids them exists (Lemma~\ref{lem:window}). The minus parts are polynomial in $[E:\Q]$ and $t$. The plus parts are at most $(N_Et)^C$ with $N_E$ the conductor of $E$. Since $\log N_E\le Cx^{\eps/5}\log^2x$, this is $\exp(O(x^{\eps/4}))$, not a polynomial in $x$. With the term $\exp(x^{4\eps/5})$ of the small primes, all are far below $\exp(\frac12x^\eps)$. Here $[E:\Q]=4c\,2^{e(x)}\le8c\,x^{2+8\eps}$, with $c\le o$ the order of the kernel in Proposition~\ref{prop:host}(iii), so the bound $8x^{2+8\eps}$ holds when $c=1$.
+\end{proof}
+\emph{Code and status.} In the code the theorem is \lean{VWin}, in the form \lean{VWinAt} with the exponent $401$, and the bound is the predicate \lean{VVle}$(E,t,V_0)$: the lengths $h_{\ell,e}$ are finite for $1\le e<t$ and $\sum_{\ell\in S}\log\ell\sum_{e<t}h_{\ell,e}\le V_0$ for every finite set $S$ of primes \cite[\S III.9]{rubinstein}. It is proved as \lean{vwin_of_row}, whose only hypothesis is the Galois-representation statement \lean{Row0b} of Chapter~\ref{ch:galois-reps} \cite[\S5.1]{jaswal}; Rubinstein checks that \lean{vwin_of_row} depends only on the three standard axioms of Lean \cite[\S III.9]{rubinstein}. Since \lean{Row0b} is itself proved in the code (\lean{galoisLocalGlobalStrong_recParameter}), the theorem is a theorem of the development. The texts differ in what they read. Jaswal reconstructs the statement and the structure of the proof and marks the result as having no reference. Rubinstein quotes the statement, gives no proof, and classes it as apparently new; he proves the step from the bound to the denominators (his Proposition~G2, with \lean{LinkN_at}). Adriazola reconstructs the generic part and leaves the rank-four and patching leaves (package~7) and the Wach layer (PC-3) unread. The constants in the assembly are not explicit in any of the texts.
+
+\emph{The exponents.} Rubinstein explains the $401$. The window of the theorem is $[Y,Y^2]$; the rescaling by $\kappa$ with $c\psi=\kappa^{2+8\eps}$ turns it into $[Z,Z^{3/2}]$ with $Z=\kappa Y$, using $\kappa^3\le Y$, and the bound at the rescaled point is needed for twists up to $x^{400}$. The number $t$ of twists is fixed by \lean{RankVal}, which gives $t\le x^{400}$ for large $x$ once $\eps<\frac1{52}$ \cite[\S III.9]{rubinstein}. This is where the hypothesis $\eps<\frac1{52}$ of Theorem~\ref{thm:window-target} comes from.
+\meta{thm:sha}{core}{third}{rec}{J, Ru, A}{\lean{VWin}, \lean{VWinAt} (\lean{CharacterBoxes/ExistsPageN.lean:12--49}); \lean{vwin_of_row} (\lean{AbelianVarietyTheory/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean:4}); \lean{VVle}, \lean{vvle_of_parts}}{\A~R4; \J~\S5.1, Table~1; \Ru~\S III.9 (Theorem~G, quoted); \Z~\S5; \K~Ch.~9; \N~\S6}
+
+\begin{remark}
+The announcement calls this a significant weakening of Vandiver's conjecture \cite{alpoge-remark}. It is weaker because it bounds a weighted total length by a large quantity and asserts no vanishing. It is stronger in another direction, because the field has degree about $4x^{2+8\eps}$ and the twists go up to $x^{401}$ \cite[\S III.9]{rubinstein}. The groups are attached to cyclotomic Tate twists; they are not the Tate--Shafarevich groups of an elliptic curve \cite[Ch.~9]{kramer}. The exponent $401$ is $400$ plus one, after a rescaling of the scale \cite[Lemma~9.4]{kramer}.
+\end{remark}
+
+\section{How the bound enters}\label{sec:V-entry}
+
+The bound is used in two places. Its windows are the source of the supply of hosts. The bound itself is the budget for the loss at the places of twisted local type, through Theorem~\ref{thm:linkN}, which feeds \lean{LinkDIV}. In the code \lean{VWinAt} is the single hypothesis of the theorem \lean{supplyChi}, which turns it into the supply of hosts with window exponent $\frac32$ (Theorem~\ref{thm:supply}); the hypothesis \lean{HypV} with the threshold $\sqrt b$ then gives \lean{DIVinN} through \lean{divinN_of_hypV}. In the existence of tied data (Theorem~\ref{thm:existence}) it is the only input from this part \cite[\S\S6, 9]{adriazola}.
+
+\section{The sign split and the minus part}\label{sec:minus}
+
+\begin{proposition}[sign split]\Core\label{prop:sign-split}
+For odd $\ell$, $\len\Sha^1_\ell(E,e)=s^+_\ell(E,e)+s^-_\ell(E,e)$, the lengths of the eigenspaces of complex conjugation with eigenvalue $(-1)^e$ and $(-1)^{e+1}$. Consequently the sum in Theorem~\ref{thm:sha} is at most the part at $\ell=2$ plus the sums of the minus parts and of the plus parts over odd $\ell$.
+\end{proposition}
+\begin{proof}
+Complex conjugation $c$ acts on $\Sha^1_\ell(E,e)$, since $E$ is CM and Galois over $\Q$; for odd $\ell$ the projectors $\frac12(1\pm c)$ split it.
+\end{proof}
+\meta{prop:sign-split}{core}{third}{rec}{Z, J, Ru}{\lean{shaLen_eq_add}, \lean{vvle_of_parts} (\lean{AbelianVarietyTheory/LengthEqAddEigen.lean})}{\Z~(5.3); \J~\S5.2; \Ru~\S III.9}
+
+\begin{theorem}[minus parts]\Std\label{thm:minus}
+For odd $\ell\nmid[E:\Q]$ and a character $\eta$ of $\Gal(E/\Q)$ with $\eta(-1)=(-1)^{e+1}$, the length of the $\eta$-part of $\Sha^1_\ell(E,e)$ is at most $v_\ell\bigl(N_E\prod_{p\le e+2}p\cdot B_{e+1,\eta}\bigr)$, with the generalised Bernoulli number $B_{e+1,\eta}$. Summed, $\sum_{\ell\nmid[E:\Q]}\log\ell\sum_{e<t}s^-_\ell(E,e)\le3[E:\Q]\,t^2\log(tN_E)$. At $\ell\mid[E:\Q]$ a higher Stickelberger element gives a cruder polynomial bound.
+\end{theorem}
+\noindent The code states the eigenspace bound with the primitive character $\eta^*$ that induces $\eta$, that is with $B_{e+1,\eta^*}$, not with the imprimitive $B_{e+1,\eta}$ and the factor $N_E$.
+\ProofToWrite{The eigenspace bound is of the kind given by the Iwasawa main conjecture (Mazur--Wiles) or by the Euler system of Gauss sums (Kolyvagin, Rubin); which argument the development follows, and in what normalisation, is to be checked (\Z~\S5; \J~\S5.2; \Ru~\S III.9).}
+\meta{thm:minus}{std}{third}{rec}{Z, J}{\lean{PsiBound} (\lean{ZeroMemUnrHom.lean:97}), \lean{StickBound}, \lean{ThmBcFree}}{\Z~\S5; \J~\S5.2; \Ru~\S III.9 (class B: published counterpart covers less)}
+
+\emph{Code and status.} The eigenspace bound is \lean{PsiBound}, the cruder bound at $\ell\mid[E:\Q]$ is \lean{StickBound}, and the summed bound, for $n\ge4$ and $t\ge2$, is \lean{ThmBcFree}, with an additional term for primes dividing the order of $\psi$ (none for $\zeta$). Rubinstein did not find the main conjecture stated under that name in the code; what is there is a bound by valuations of Bernoulli numbers, which corresponds to a consequence of it, and he did not compare the two \cite[\S III.9]{rubinstein}. Jaswal describes the bound as of the kind that the Iwasawa main conjecture gives \cite[\S5.2]{jaswal}. We read the statements only.
+
+\section{The exceptional twists and the window}\label{sec:window-lemma}
+
+\begin{lemma}[window lemma]\Core\label{lem:window}
+Suppose that for the primes $\ell$ of a finite set $B$ and for $\ell=2$ the lengths along the cyclotomic tower are bounded by $\sum_{i\le R}v_\ell(c_i-e)$ plus layer terms, for centres $c_1,\dots,c_R\in\Zz_\ell$. Then for every $X$ at most $R$ twists $e\le X^{401}$ are exceptional, and by pigeonhole over $R+1$ blocks of scales there is $Y\in[X^{1/J},X^{1/2}]$, with $J$ depending only on $R$, $B$, $\eps$ and the constant of Lemma~K (Theorem~\ref{thm:lemmaK}), such that no exceptional twist matters for $x\in[Y,Y^2]$.
+\end{lemma}
+\begin{proof}[Sketch]
+A twist is expensive only if it is $\ell$-adically very close to a centre. If $\ell^k\le X^{401}<\ell^{k+1}$, two exceptional twists at the same centre differ by a multiple of $\ell^{k+1}>X^{401}$, so they are equal. Hence there are at most $R$ exceptional twists, whatever $X$, and among $R+1$ disjoint blocks of scales one contains none \cite[\S6]{naskrecki}.
+\end{proof}
+\meta{lem:window}{core}{third}{rec}{N, Z}{\lean{window1}; \lean{ThmBab}; \lean{ABound} (\lean{SecondBound.lean:19--25})}{\N~\S6 ($J=4(2B)^R$); \Z~Lemma~5.5; \Ru~\S III.9}
+
+\emph{The form in the code.} Rubinstein reads the window statement as \lean{ABound}: for $\ell=2$ or $\ell$ in the finite set $B$, a base field $L_0$ and $R\ge0$, $h_{\ell,e}\le R'(\max(\vartheta,j_0)+c_0+\varrho)$ whenever $|s_i-e|_\ell\ge\ell^{-\varrho}$ for all the exceptional centres $s_i$, with $j_0=3+\lfloor\log_\ell\max(1,R)\rfloor$ \cite[\S III.9]{rubinstein}. The window is a range of scales in which no exceptional $e$ lies between a small power of $x$ and $x^{401}$, and $J$ grows with $R$. The theorem \lean{ThmBab}, derived from Lemma~K, Ferrero--Washington and a bound along the towers (\lean{thmBab_of_lemmaK}), gives $Y\in[X^{1/J},X^{1/2}]$ with the part at $\ell=2$ over $E$ and the parts at the small primes over one layer of the $\ell$-cyclotomic tower each at most $\exp(x^{4\eps/5})$ \cite[\S5]{jaswal}. This is where the windows of Theorem~\ref{thm:sha} come from.
+
+\begin{proposition}[centres from Iwasawa theory]\Std\label{prop:centres}
+By Theorem~\ref{thm:fw}, the Iwasawa modules of the cyclotomic $\Zz_\ell$-towers of the relevant abelian fields are finitely generated over $\Zz_\ell$, and the lengths of the twisted coinvariants are bounded as in Lemma~\ref{lem:window} with $R$ the number of generators of the Iwasawa module over $\Zz_\ell$.
+\end{proposition}
+\ProofToWrite{The deduction from the bounded-rank form of Ferrero--Washington, and the uniformity of $R$ in the auxiliary primes $(q,d)$, which grow with $X$. If $R$ depended on them, $J$ would depend on $X$ (\N~\S6; \Ru~\S III.9). The code does not identify the centres $s_i$ with zeros of an Iwasawa power series; they are data of the statement \lean{ABound} \cite[\S III.9]{rubinstein}.}
+\meta{prop:centres}{std}{third}{rec}{N}{\lean{FerreroWashington}; \lean{ThmBab}}{\N~\S6; \Ru~\S III.9; \Z~\S5}
+
+\section{Effective finiteness}\label{sec:borel}
+
+\begin{theorem}[Lemma K]\Core\New\label{thm:lemmaK}
+For a prime $\ell$, a totally complex field $L$ containing $\mu_\ell$ ($\mu_4$ if $\ell=2$) and $e\ge1$, $H^2(G_{L,S_\ell},\Zz_\ell(e+1))$ is finite and
+\[
+\log\#H^2(G_{L,S_\ell},\Zz_\ell(e+1))\le\exp\bigl((2e[L:\Q])^{C}\log(2|d_L|)\bigr).
+\]
+\end{theorem}
+\ProofToWrite{From a Borel-type rank bound for the homology of $\GL_s(\mathcal O_L)$ proved in the development (\lean{BOdd}) \cite[\S III.9]{rubinstein}. We have not read the proof.}
+
+\emph{Code and status.} The statement is the code's \lean{lemmaK}. Jaswal prints the bound as $\log\#H^2\le(2|d_L|)^{(2e[L:\Q])^{C_K}}$ with an absolute $C_K$, and Rubinstein as $\exp((2e[L:\Q])^C\log(2|d_L|))$; the two are the same. Because $\mu_\ell\subset L$, the lemma concerns only $\ell\le[L:\Q]+1$, while Soulé's bounds require $\ell\ge[L:\Q]+2$ (and $\ell\ge4n'-1$); so Lemma~K is not Soulé's bound \cite[\S5]{jaswal}. Neither text knows a published estimate in the range of small primes, which includes $\ell=2$ \cite[\S III.9]{rubinstein}. Lemma~K is needed for \lean{ThmBab}, hence for the windows of Theorem~\ref{thm:sha}, and for the counts I, II, III and V of Chapter~\ref{ch:plus}.
+\meta{thm:lemmaK}{core}{third}{nt}{}{\lean{lemmaK} (\lean{LemmaK.lean:13}), \lean{thmBab_of_lemmaK}}{\J~Table~1 (no reference); \Ru~\S III.9 (class C)}
+
+\Concepts{sha-of-tate-twist,sha-window-bound-v,sign-decomposition,minus-part-bound-m,window-lemma,effective-finiteness-k,window-theorem-w,joint-window-statement}

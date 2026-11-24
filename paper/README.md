@@ -19,23 +19,28 @@ Where they disagree in the written parts, a footnote says so. Appendix C compare
 
 ## Status: draft
 
-`main.pdf` has **160 pages**. It is compiled from `main.tex` with Tectonic 0.17.0. The build has no overfull or underfull boxes, no undefined references, no font warnings and no BibTeX warnings.
+`main.pdf` has **200 pages**. It is compiled from `main.tex` with Tectonic 0.17.0. The build has no overfull or underfull boxes, no undefined references, no font warnings and no BibTeX warnings.
 
-| Part | Chapters | State | Results | With proof | Sketched | Proof to be written |
+| Group | Chapters | State | Results | With proof | Sketched | Proof to be written |
 |---|---|---|---|---|---|---|
-| 0 Guide | 2 | written | 0 | 0 | 0 | 0 |
-| I Statements and the analytic frame | 5 | written | 19 | 16 | 1 | 1 |
-| II Where the idea comes from | 4 | written | 10 | 7 | 0 | 0 |
-| III The accounting of the chain | 4 | written | 7 | 6 | 0 | 0 |
-| IV Finite places: the gain at inert primes | 3 | written | 7 | 0 | 5 | 0 |
-| V The archimedean side | 4 | written | 7 | 1 | 3 | 2 |
-| VI Galois cohomology and p-adic Hodge theory | 5 | written | 19 | 1 | 2 | 9 |
-| VII Records and seesaw identities | 2 | written | 7 | 0 | 3 | 3 |
-| VIII Host fields and auxiliary primes | 3 | written | 21 | 15 | 4 | 1 |
-| IX Assembly | 3 | written | 8 | 7 | 0 | 1 |
-| X The formalised literature | 1 | skeleton | 0 | 0 | 0 | 0 |
+| Guide | 0 | written | 0 | 0 | 0 | 0 |
+| Preliminaries | 1 | skeleton | 0 | 0 | 0 | 0 |
+| The problem itself | 2–10 | 1 written, 8 skeleton | 4 | 3 | 0 | 0 |
+| The analytic frame | 11–15 | written | 15 | 13 | 1 | 1 |
+| Origins of the idea | 16–20 | 4 written, 1 skeleton | 10 | 7 | 0 | 0 |
+| The accounting of the chain | 21–27 | 4 written, 3 skeleton | 7 | 6 | 0 | 0 |
+| Divisibility at the finite places | 28–30 | written | 7 | 0 | 5 | 0 |
+| The archimedean side | 31–36 | 4 written, 2 skeleton | 7 | 1 | 3 | 2 |
+| Tate–Shafarevich groups and Galois representations | 37–45 | 5 written, 4 skeleton | 19 | 1 | 2 | 9 |
+| Seesaw identities and integral structures | 46–48 | 2 written, 1 skeleton | 7 | 0 | 3 | 3 |
+| Auxiliary primes and host fields | 49–51 | written | 21 | 15 | 4 | 1 |
+| The assembly | 52–55 | 3 written, 1 skeleton | 8 | 7 | 0 | 1 |
+| The formalised classical theorems | 56–67 | skeleton | 0 | 0 | 0 | 0 |
+| Verification and code | 68–71 | 1 written, 3 skeleton | 0 | 0 | 0 | 0 |
 
-The written parts give explanations, precise statements, proofs where the sources and the code give them, and background chapters. Results not counted in the last three columns are classical results stated with a reference. In the written parts, the results marked "to be written" are statements proved in the later, skeleton parts (for instance the window inequality and the existence of tied data), and the spreading condition on the tops, which no written account proves yet. The skeleton parts give the main statements, sketches where available, and a box saying what each chapter will explain. Each chapter ends with the concept ids of the website's registry (967 concepts), so book and site share one vocabulary.
+The chapters correspond one to one to the chapters of the website (`content/book.yaml`) and have the same numbers; the groups are not numbered. The restructure is in progress (plan: `projects/11-22-riemann-claude-audit/reports/pdf-restructure-sketch.md` in the workspace): nine written chapters still hold material that will move to other chapters (step 5), and the skeleton chapters give the website's chapter introduction and the concepts they will explain (steps 6 and 7).
+
+The written parts give explanations, precise statements, proofs where the sources and the code give them, and background chapters. Results not counted in the last three columns are classical results stated with a reference. In the written parts, the results marked "to be written" are statements proved in the later, skeleton parts (for instance the window inequality and the existence of tied data), and the spreading condition on the tops, which no written account proves yet. The skeleton parts give the main statements, sketches where available, and a box saying what each chapter will explain. Each chapter ends with the concept ids of the website's registry (420 concepts), so book and site share one vocabulary.
 
 Appendices:
 
@@ -51,12 +56,12 @@ Appendices:
 
 | File | Content |
 | --- | --- |
-| `main.tex` | the book (`amsbook`, one-sided): the `\part` lines and an `\input` per chapter |
+| `main.tex` | the book (`amsbook`, one-sided): a `\Group` line per group of chapters and an `\input` per chapter; chapters start at 0 |
 | `preamble.tex` | packages, theorem environments, `\New`, the metadata command `\meta`, the boxes `\ProofToWrite` and `\Expansion`, the footer `\Concepts`, the status labels |
-| `parts/00-guide/` … `parts/10-literature/` | Parts 0–X, one file per chapter (`NN-<name>.tex`, chapters 1–36) |
+| `parts/00-guide/` … `parts/68-event/` | the fourteen groups, in the order of the website; one file per chapter, `NN-<name>.tex` with the chapter number `NN` (chapters 0–71); a group's directory starts with the number of its first chapter |
 | `parts/00-guide/chapter-table.tex` | generated; do not edit |
 | `parts/99-appendices/A-results.tex` | Appendix A, generated; do not edit |
-| `parts/99-appendices/B-verification.tex` … `G-notation.tex` | Appendices B–G |
+| `parts/99-appendices/B-comparison.tex` … `G-notation.tex` | Appendices B–F (`F-artefacts` and `G-notation` move in step 5 of the restructure) |
 | `tools/build_tables.py` | regenerates the chapter table and Appendix A from the chapter files |
 | `tools/check_concepts.py` | checks the concept ids of `\Concepts`, `\Expansion` and `\cid` against `content/registry.yaml` and compares each chapter's list with the sections of its website chapter (`\SiteChapter{id}`, `content/book.yaml`); `--strict` makes old ids and differences errors |
 | `refs.bib` | bibliography (BibTeX, style `amsalpha`) |

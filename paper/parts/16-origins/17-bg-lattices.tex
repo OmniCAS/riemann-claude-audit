@@ -1,0 +1,53 @@
+\chapter{Background: curves over finite fields and lattices}\label{ch:bg-ideas}\SiteChapter{o-bg-lattices}
+
+Chapters~\ref{ch:o-bg-fields}--\ref{ch:slopes} use two classical theories: curves over finite fields, for the model of the argument, and the geometry of lattices with Arakelov slopes, for its arithmetic analogue. Standard references are \cite{bombieri1974} for the first and \cite{bost1996} for the second.
+
+\section{Curves over finite fields}\label{sec:bg-curves}
+
+Let $X$ be a smooth projective geometrically irreducible curve of genus $g$ over $\F_q$. Its zeta function $Z(X,T)=\exp\bigl(\sum_{r\ge1}\#X(\F_{q^r})T^r/r\bigr)$ is a rational function $P(T)/((1-T)(1-qT))$ with $P$ of degree $2g$. Weil's theorem, the Riemann hypothesis for $X$, says that the roots of $P$ have absolute value $q^{-1/2}$; it is equivalent to the bounds $|\#X(\F_{q^r})-q^r-1|\le2gq^{r/2}$ for all $r$.
+
+\begin{theorem}[Riemann--Roch]\Std\label{thm:riemann-roch}
+For a divisor $D$ on $X$ and a canonical divisor $K$,
+\[
+\dim H^0(X,\mathcal O(D))-\dim H^0(X,\mathcal O(K-D))=\deg D+1-g ;
+\]
+in particular $\dim H^0(X,\mathcal O(D))=\deg D+1-g$ if $\deg D>2g-2$.
+\end{theorem}
+\meta{thm:riemann-roch}{std}{third}{nt}{}{(motivation; not part of the formal chain)}{\A~\S3.1}
+
+The Frobenius $F\colon X\to X$ fixes exactly the $\F_q$-points; Stepanov's auxiliary functions are polynomials in functions $f$ and $f\circ F=f^q$ (Chapter~\ref{ch:stepanov}).
+
+\section{Lattices, Hermitian bundles and slopes}\label{sec:bg-lattices}
+
+A Euclidean lattice $\overline E=(E,\|\cdot\|)$ is a free $\Zz$-module of finite rank with a Euclidean norm on $E_\R$. Its Arakelov degree is $\widehat\deg\,\overline E=-\log\mathrm{covol}(\overline E)$ and its slope is $\widehat\mu(\overline E)=\widehat\deg\,\overline E/\mathrm{rk}\,E$. More generally, a Hermitian vector bundle over $\mathcal O_K$, for a number field $K$, is a projective $\mathcal O_K$-module $E$ with Hermitian norms on $E\otimes_\sigma\C$ for the embeddings $\sigma$, invariant under complex conjugation; its normalised degree is
+\[
+\widehat\deg_n\overline E=\frac1{[K:\Q]}\Bigl(\log\#\bigl(E/(\mathcal O_Ks_1+\dots+\mathcal O_Ks_r)\bigr)-\sum_\sigma\log\|s_1\wedge\dots\wedge s_r\|_\sigma\Bigr)
+\]
+for any $K$-basis $s_1,\dots,s_r$ of $E_K$ contained in $E$; the sum runs over all embeddings $\sigma\colon K\to\C$, so each complex place is counted twice. The normalised slope is $\widehat\mu(\overline E)=\widehat\deg_n\overline E/\mathrm{rk}\,E$. For a non-zero saturated submodule $E'\subseteq E$ (one with $E/E'$ torsion-free) with the restricted metrics, and the quotient $E/E'$ with the quotient metrics, $\widehat\deg_n$ is additive. The \emph{maximal slope} $\widehat\mu_{\max}(\overline E)$ is the largest slope of a non-zero submodule and the \emph{minimal slope} $\widehat\mu_{\min}(\overline E)$ the smallest slope of a non-zero torsion-free quotient; $\overline E$ is \emph{semistable} when $\widehat\mu_{\max}(\overline E)=\widehat\mu(\overline E)$.
+
+The height of a $K$-linear map $\varphi\colon E_K\to F_K$ is $h(\varphi)=\frac1{[K:\Q]}\sum_vn_v\log\|\varphi\|_v$. At a finite place $v$, $\|\varphi\|_v$ is the operator norm for the norms defined by the lattices $E_v,F_v$ and the absolute value normalised by $|\pi_v|_v=(\#k_v)^{-1}$, with $n_v=1$; at an archimedean place it is the operator norm for the Hermitian norms, with $n_v=1$ for a real and $n_v=2$ for a complex place. With these conventions the product formula holds and the slope inequality of Chapter~\ref{ch:slopes} takes the form stated there \cite{bost1996}.
+
+\emph{The code's normalisation.} The development works over a totally complex field $K$, with the metric at each complex place $v$ given by a positive Hermitian matrix (\lean{majAt}); let $r_2=[K:\Q]/2$ be the number of places at infinity. Its slope of a lattice, \lean{muDef}, is twice the normalised slope above:
+\[
+\mu(\overline E)=2\,\widehat\mu(\overline E),\qquad\mu_{\max}(\overline E)=2\,\widehat\mu_{\max}(\overline E),\qquad\mu_{\min}(\overline E)=2\,\widehat\mu_{\min}(\overline E).
+\]
+Indeed, the code's covolume formula (\lean{LcvFormula}, proved as \lean{covolume_formula}) gives, for a $K$-basis $s_1,\dots,s_r$ of $E_K$ contained in $E$,
+\[
+\mu(\overline E)=\frac1{r_2\,r}\Bigl(\log\#\bigl(E/(\mathcal O_Ks_1+\dots+\mathcal O_Ks_r)\bigr)-\sum_{v\mid\infty}\log\det\bigl(\langle s_a,s_b\rangle_v\bigr)_{a,b}\Bigr),
+\]
+and $\sum_\sigma\log\|s_1\wedge\dots\wedge s_r\|_\sigma=\sum_v\log\det(\langle s_a,s_b\rangle_v)$, because each complex place carries two conjugate embeddings. So the factor $2$ comes from dividing by the number $r_2$ of places instead of the number $[K:\Q]$ of embeddings; equivalently, the code computes slopes with squared norms. In the same way the code's height of a map, \lean{htMap}, is
+\[
+\frac1{r_2}\sum_{v\mid\infty}\log\|\varphi\|_v^2=2h_\infty(\varphi),\qquad h_\infty(\varphi)=\frac1{[K:\Q]}\sum_{v\mid\infty}n_v\log\|\varphi\|_v ,
+\]
+twice the archimedean part of $h(\varphi)$; it has no finite part. Two degree formulas of the code describe a change of lattice at finitely many places. For a non-zero fractional ideal $I$, and for a sublattice $E'\subseteq E$ of the same rank $r$,
+\[
+\mu(IE)=\mu(E)-\frac{2\log N(I)}{[K:\Q]},\qquad\mu(E')=\mu(E)-\frac2r\sum_w\ell_w\,\mathrm{len}_w(E/E'),\qquad\ell_w=\frac{\log Nw}{[K:\Q]},
+\]
+where $\mathrm{len}_w$ is the length as a module over the local ring at $w$ (\lean{IdealScale} and \lean{IndexMu}, proved as \lean{ideal_scaling_holds} and \lean{index_slope_formula}; the length is \lean{locLen}). From Chapter~\ref{ch:c-bg-fields} on, a slope $\mu$ without a hat is the code's, $\mu=2\widehat\mu$.
+
+\begin{theorem}[Harder--Narasimhan filtration; Stuhler, Grayson]\Std\label{thm:hn}
+Every Hermitian vector bundle $\overline E$ over $\mathcal O_K$ has a unique filtration $0=E_0\subset E_1\subset\dots\subset E_s=E$ by saturated submodules such that the quotients $\overline{E_i/E_{i-1}}$ are semistable with strictly decreasing slopes. Its first and last slopes are $\widehat\mu_{\max}(\overline E)$ and $\widehat\mu_{\min}(\overline E)$.
+\end{theorem}
+\meta{thm:hn}{std}{third}{nt}{}{\lean{Formalism/HarderNarasimhan/}}{\cite{bost1996}; \A~\S3.2}
+
+\Concepts{curves-over-finite-fields,zeta-function-of-curve,hasse-weil-bound,weil-conjectures,euclidean-lattice,covolume-gram-determinant,successive-minima,dual-lattice,hermitian-lattices,hermitian-vector-bundles,arakelov-degree,arakelov-slope,harder-narasimhan-filtration,height-of-linear-map}

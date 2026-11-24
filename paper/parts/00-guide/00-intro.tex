@@ -1,0 +1,49 @@
+\chapter{What is claimed, and what has been checked}\label{ch:intro}\SiteChapter{g-intro}
+
+\section{The claim}\label{sec:theorem}
+
+\begin{maintheorem}[claimed]
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item Every zero of the Riemann zeta function other than $-2,-4,-6,\dots$ has real part $\frac12$.
+\item For every $N\ge1$, every Dirichlet character $\chi$ modulo $N$ and every $s$ with $\Re s>\frac12$, $L(s,\chi)\ne0$; for the trivial character, $s=1$ is excluded.
+\item Consequently every zero of $L(s,\chi)$ in $0<\Re s<1$ lies on $\Re s=\frac12$, for every Dirichlet character $\chi$, primitive or not.
+\end{enumerate}
+\end{maintheorem}
+
+These are the final theorems of a Lean~4 development released by L.~Alpöge on 20 November 2026 \cite{alpoge-remark,alpoge-lean}. They are stated there with Mathlib's \lean{RiemannHypothesis} and Mathlib's Dirichlet $L$-functions. The development has 175{,}187 files and about 17 million lines. Apart from a four-page announcement there is no written account by its authors. The announcement mentions a machine-generated text of about 250{,}000 pages, which has not been released.
+
+\section{What has been checked}\label{sec:status}
+
+The development contains no \lean{sorry} and no axiom beyond the three standard ones. Third parties report that it compiles, that several independent kernels accept its export and that two independent statement comparisons agree. At the time of writing (22 November 2026) the full \texttt{lake comparator} run and the replay of the complete export by Lean's official kernel were still running \cite{mit-verification,lean-blog}. This project has itself checked with the comparator only the final deduction of Chapter~\ref{ch:endgame} \cite{audit}.
+
+None of these checks is a reading of the mathematics by a person. No complete written proof of the argument has been reviewed, and this book does not claim that the Riemann Hypothesis has been proved. It describes a claimed proof, explains its mathematics and says, step by step, what has been understood. Chapter~\ref{app:verification} records the checks and how the parties have worded them.
+
+\section{Who this book is for, and how it is made}\label{sec:sources}
+
+The book is written for a mathematician at the level of a graduate student who knows one of the fields involved well and the others hardly at all. Its chapters correspond one to one to those of the companion website and have the same numbers. After this guide, Chapter~\ref{ch:p-tools} collects tools from complex analysis and Chapters~\ref{ch:p-zeta}--\ref{ch:p-approaches} present the problem itself. Chapter~\ref{ch:idea} then gives the whole route in a few pages, and the book follows it from the analytic statements to the geometric core; each group of chapters begins with the background it needs. In this draft the chapters from the analytic frame to the accounting of the chain are written out with proofs, the later ones state the main results and say what each chapter will explain, and the chapters marked as skeletons in Table~\ref{tab:chapters} are still to be written.
+
+The book is not a translation of the code. It removes what belongs to the formalisation, which Appendix~\ref{app:artefacts} lists, and explains the mathematics that carries the weight. The code is the final authority on what is proved. Our understanding comes from the written reconstructions, which we read side by side: Adriazola's end-to-end reconstruction \cite{adriazola}, whose route this book follows; Rubinstein's account of the case of $\zeta$ \cite{rubinstein}, written by an analytic number theorist; Jaswal's account, which maps every step to the files and lists the statements that have no known reference \cite{jaswal}; Kramer's thematic exposition \cite{kramer}; Zhang's note on where the ideas come from \cite{zhang}; and Naskręcki's guide to the architecture \cite{naskrecki}. In the text we abbreviate them as \A, \Ru, \J, \K, \Z\ and \N. Where they disagree in the written parts, a footnote says so. Appendix~\ref{app:comparison} compares them step by step, and Appendix~\ref{app:results} gives every numbered result with its Lean anchor and its status.
+
+\section{A map of the book}\label{sec:map}
+
+The chapters are arranged in groups, which are not numbered.
+\begin{itemize}[nosep]
+\item \emph{Guide} (Chapter~\ref{ch:intro}): what is claimed, what has been checked, and how the book is made.
+\item \emph{Preliminaries} and \emph{The problem itself} (Chapters~\ref{ch:p-tools}--\ref{ch:p-approaches}): tools from complex analysis; the zeta function and the Riemann Hypothesis, primes and the explicit formula, equivalent forms, what is known, Dirichlet $L$-functions and the generalised hypothesis, the analogue over finite fields and the main historical approaches.
+\item \emph{The analytic frame} (Chapters~\ref{ch:idea}--\ref{ch:reduction}): the idea of the proof; the endgame from zero-freeness to the final statements; the smoothed Chebyshev functions $G$ and $G_\chi$; a windowed form of Landau's theorem, which shows that an upper bound on sparse windows suffices.
+\item \emph{Origins of the idea} (Chapters~\ref{ch:o-bg-fields}--\ref{ch:slopes}): Stepanov's method over finite fields, Chebyshev's divisibility argument, and Bost's slope inequality, the number-field form of ``zeros against poles''.
+\item \emph{The accounting of the chain} (Chapters~\ref{ch:c-bg-fields}--\ref{ch:accounting}): theta lifts between definite unitary groups; the identity for the primes inert in an imaginary quadratic field; seven inequalities that turn divisibility and size into a bound for a sum over primes; and the balance $m\approx\sqrt x$.
+\item \emph{The mechanisms} (Chapters~\ref{ch:bg-cm}--\ref{ch:records}): the gain at inert primes from an elliptic curve with complex multiplication; the archimedean side (heights, periods, covolumes, the frame theorem); Tate--Shafarevich groups and Galois representations (the window bound); seesaw identities and integral structures.
+\item \emph{Auxiliary primes and host fields} and \emph{The assembly} (Chapters~\ref{ch:bg-progressions}--\ref{ch:proof}).
+\item \emph{The formalised classical theorems} (Chapters~\ref{ch:literature}--\ref{ch:lit-shimura-arakelov}): the classical theorems that the development proves for itself.
+\item \emph{Verification and code} (Chapters~\ref{ch:g-claim}--\ref{ch:s-bg-lean}): the claim and the checks, the five final statements, the state of verification, and Lean.
+\end{itemize}
+
+\input{parts/00-guide/chapter-table}
+
+\section{Conventions}\label{sec:conventions}
+
+Throughout, $\Lambda$ is the von Mangoldt function, $\gamma$ Euler's constant, $\Gamma_\R(s)=\pi^{-s/2}\Gamma(s/2)$, $v_+=\max(v,0)$, and $0<\eps<\frac1{52}$ is a small parameter. A Dirichlet character $\chi$ modulo $N$ is extended by $\chi(n)=0$ for $(n,N)>1$, and $L(s,\chi)=\sum\chi(n)n^{-s}$ is continued analytically, without assuming $\chi$ primitive. As in Mathlib, $\zeta$ is given the value $(\gamma-\log4\pi)/2$ at its pole; this changes no statement. Appendix~\ref{app:notation} collects the notation.
+
+\Concepts{claimed-theorem,final-statement-rh,final-statement-nonvanishing,final-statement-critical-line-all,final-statement-critical-line-primitive,statement-conventions,what-a-build-establishes,three-state-summary,main-line-paper,accounts-discrepancies,no-human-proof}

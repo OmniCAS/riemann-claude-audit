@@ -1,0 +1,57 @@
+\chapter{Chebyshev's divisibility argument and integer determinants}\label{ch:chebyshev-div}\SiteChapter{o-chebyshev}
+
+Over $\Zz$ the simplest form of ``divisibility against size'' is Chebyshev's: an integer divisible by many primes is large. It gives upper bounds for sums over primes, but only up to constants. This chapter explains why, following Rubinstein's analysis \cite[\S I.2]{rubinstein}, and gives the form of the argument, through an integer determinant, that generalises to lattices.
+
+\section{Chebyshev's bound}\label{sec:chebyshev}
+
+\begin{proposition}[Chebyshev, Erdős]\label{prop:erdos}
+$\sum_{n<p\le2n}\log p\le2n\log2$ for every integer $n\ge1$.
+\end{proposition}
+\begin{proof}
+Every prime $p\in(n,2n]$ divides $(2n)!$ and not $(n!)^2$, so it divides $\binom{2n}n$, and $\binom{2n}n\le(1+1)^{2n}=4^n$. A positive integer divisible by distinct primes is at least their product.
+\end{proof}
+\meta{prop:erdos}{std}{third}{rec}{Ru}{---}{\Ru~\S I.2}
+
+The principle is the inequality
+\begin{equation}\label{eq:div-size}
+\sum_pe_p\log p\le\log|\Delta|\qquad\text{if }\Delta\in\Zz\setminus\{0\}\text{ and }p^{e_p}\mid\Delta\text{ for every }p .
+\end{equation}
+Divisibility is a statement about each prime separately, size a statement about real numbers, and \eqref{eq:div-size} always bounds primes from above. By Chapter~\ref{ch:landau}, an upper bound is what we need.
+
+\section{Why it stalls}\label{sec:stalls}
+
+For $\Delta=n!$ both sides of \eqref{eq:div-size} are known exactly. Legendre's formula $v_p(n!)=\sum_{h\ge1}\lfloor n/p^h\rfloor$ gives
+\[
+\log n!=\sum_{r\le n}\Lambda(r)\Bigl\lfloor\frac nr\Bigr\rfloor .
+\]
+The left side is $n\log n-n+O(\log n)$. Without the floor, the right side would be $n\sum_{r\le n}\Lambda(r)/r$, which is $S(n)+\psi(n)$, essentially the function $G$ of Chapter~\ref{ch:chebyshev}. With the floor, the fractional parts contribute $\sum_{r\le n}\Lambda(r)\{n/r\}$, which lies between $0$ and $\psi(n)=O(n)$ and is genuinely of size $n$, as large as the term $-n$ on the left. So this identity determines $\psi(n)$ only up to a quantity of size $n$; the information about $\psi(n)-n$ is lost in the fractional parts. This is why the classical method gives $c_1n\le\psi(n)\le c_2n$ and no more. What would be needed is listed in Section~\ref{sec:idea-chebyshev}: smooth exponents (W1), a size known to a precision $x^{-1/2}$ of its linear term (W2), and primes related to all primes (W3).
+
+At an inert prime $p$ the valuation of $n!$ splits into an odd and an even half,
+\[
+v_p(n!)=O_p(n)+E_p(n),\qquad O_p(n)=\sum_{i\ \mathrm{odd}}\Bigl\lfloor\frac n{p^i}\Bigr\rfloor\approx\frac{np}{p^2-1},\qquad E_p(n)=\sum_{i\ \mathrm{even}}\Bigl\lfloor\frac n{p^i}\Bigr\rfloor\approx\frac n{p^2-1} .
+\]
+The divisibility produced by complex multiplication at inert primes is the smooth version of the odd half $O_p$ (Section~\ref{sec:idea-inert}), and Chapter~\ref{ch:inert} shows that their smooth versions, the ramps $(a/p^i-w)_+$ over odd $i$, summed over the inert primes together with a ramified term, are an explicit main term plus $w(G-G_\chi)(a/w)$ (Proposition~\ref{prop:inert}).
+
+\section{Primes from an integer determinant}\label{sec:hilbert}
+
+Gelfond and Schnirelmann obtained Chebyshev's bounds from integrals of polynomials with integer coefficients, and Nair gave a short form of the method. One form uses the Hilbert matrix $H_n=(1/(i+j+1))_{0\le i,j<n}$ \cite[\S3.3]{adriazola}.
+
+\begin{proposition}\label{prop:hilbert}
+For every $n\ge1$, $n\,\psi(2n-1)\ge\log(1/\det H_n)$.
+\end{proposition}
+\begin{proof}
+Let $d$ be the least common multiple of $1,\dots,2n-1$, so that $\log d=\psi(2n-1)$. $H_n$ is the Gram matrix of $1,x,\dots,x^{n-1}$ in $L^2(0,1)$, so $\det H_n>0$. The matrix $dH_n$ has integer entries, so $d^n\det H_n=[\Zz^n:dH_n\Zz^n]$ is a positive integer, hence at least $1$.
+\end{proof}
+\meta{prop:hilbert}{std}{third}{rec}{A}{(not in the development)}{\A~Prop.~3.4; \Ru~\S I.2}
+
+The classical evaluation $\det H_n=c_n^4/c_{2n}$ with $c_n=\prod_{i<n}i!$ gives $\log(1/\det H_n)=2n^2\log2-n\log2\pi+O(\log n)$, hence
+\[
+\psi(2n-1)\ge2n\log2-\log2\pi+O\Bigl(\frac{\log n}n\Bigr),
+\]
+which is Chebyshev's lower bound $\psi(N)\ge(\log2)N-O(1)$. Chapter~\ref{ch:slopes} reads this proof as a slope inequality: the lattice of integer polynomials of degree $<n$ with the norm of $L^2(0,1)$ has Gram matrix $H_n$, and the integer $d^n\det H_n$ is the index of a lattice map. Polynomials on the unit interval do not reach the constant $1$ by this method, as Montgomery explains \cite[\S3.3]{adriazola}. The example has the three features of the route in miniature: a lattice with large arithmetic degree, an evaluation map whose denominators have a sum over primes as logarithm, and an integer determinant that gives an inequality in one direction.
+
+\section{Siegel's argument}\label{sec:siegel}
+
+Siegel's auxiliary-function method in transcendence theory constructs, by the pigeonhole principle, a polynomial with small integer coefficients that vanishes at many points, and compares an integer that it produces with its size. The announcement credits Alpöge with the observation that this argument is Stepanov's method with vanishing of order one, and the whole route as the passage from order one to order $m$ \cite{alpoge-remark,adriazola}. Over a number field, Bost's slope inequality is the general form of Siegel's lemma together with the count of zeros (Chapter~\ref{ch:slopes}).
+
+\Concepts{chebyshev-erdos-divisibility,divisibility-versus-size}

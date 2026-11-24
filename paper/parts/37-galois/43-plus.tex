@@ -1,0 +1,59 @@
+\chapter{The plus parts and automorphic congruences}\label{ch:plus}\SiteChapter{gal-plus}
+
+The plus parts of the Tate--Shafarevich groups are the Vandiver part, and no bound for them follows from Bernoulli numbers. The development bounds them through automorphic forms. A Selmer class of a Tate twist produces a residually reducible Galois representation, and its length is bounded by the valuations of $\mathrm{tr}\,\rho(\sigma)-t_\sigma$ at the automorphic points $\rho$ of a deformation ring, where $t_\sigma$ is the trace of the reducible representation. The sum of these valuations over all primes is bounded by the height of one non-zero integer, and the number of automorphic forms bounds that height. This needs every point of the deformation ring to be automorphic, an $R=\mathbb T$ statement for residually reducible representations. Bellaïche and Chenevier used congruences between forms on $\U(3)$ to \emph{construct} Selmer classes; here such congruences \emph{bound} them \cite[\S5]{jaswal}.
+
+\section{Reduction to characters and the case split}\label{sec:plus-split}
+
+\begin{proposition}\Core\label{prop:plus-split}
+By Shapiro's lemma and inflation--restriction, the plus part of $\Sha^1_\ell(E,e)$ is bounded by a sum over characters $\eta$ of $\Gal(E/\Q)$ of the lengths of the $\eta$-parts, up to an explicit loss. Every triple $(\ell,e,\eta)$ falls into one of five cases, according to whether $\ell$ lies in a finite set $B_\psi$ of small primes, whether $e=1$ or $e\ge2$, whether $\ell-1$ divides $2e$, and the order and the components of $\eta$.
+\end{proposition}
+\meta{prop:plus-split}{core}{third}{rec}{J, Ru}{\lean{HV.redPrime}, \lean{HV.redAll}, \lean{Host.CaseI}--\lean{Host.CaseV}}{\J~\S5.2; \Ru~\S III.9}
+
+\section{The bound for the plus parts}\label{sec:corgk}
+
+\begin{theorem}[plus parts]\Core\New\label{thm:plus}
+With $t=\lfloor x^{401}\rfloor$,
+\[
+\sum_\ell\log\ell\sum_{e<t}s^+_\ell(E,e)\le(\cond(E)\,t)^C+C\exp(x^{4\eps/5}),
+\]
+where the sum runs over odd $\ell$ and the second term collects the small primes of $B_\psi$ (Lemma~\ref{lem:window}). In the code this bound concerns odd $\ell$ only; the part at $\ell=2$ belongs to the window statement (\lean{ThmBab}, Chapter~\ref{ch:sha}).
+In the main case the contribution of the characters with a given kernel is at most $2c_5\,\varphi([(\Zz/N)^\times:H])\,(N(e+1))^A(\log p+\log p')$ for two auxiliary primes $p,p'$.
+\end{theorem}
+\begin{proof}[Sketch]
+In the main case (Case~I), the length of the $\eta$-part is bounded by $2\sum_{\rho}v_\ell(\mathrm{tr}\,\rho(\sigma)-\Psi(\sigma)-1-\Psi(\sigma)^{-1})$ over the three-dimensional representations $\rho$ attached to regular algebraic conjugate self-dual cuspidal representations of $\GL_3$ over an imaginary quadratic field that are congruent to $1\oplus\Psi\oplus\Psi^{-1}$ (\lean{OneCharU_s}). The sum of the valuations over all $\ell$ is the logarithm of a non-zero integer, bounded by counting the automorphic forms. Kato's theorem removes two Selmer groups that would otherwise contribute (Theorem~\ref{thm:kato}). The other cases use a four-dimensional deformation problem for $\GSp_4$ and an $R=\mathbb T$ statement in rank three (Theorem~\ref{thm:rt3}).
+\end{proof}
+\ProofToWrite{All five cases, with the counts of automorphic eigensystems, the two auxiliary primes and the explicit constants; $c_5$ and $C$ are not explicit in the code (\J~\S5.2; \Ru~\S III.9, where \lean{CountI}--\lean{CountV}, \lean{SumIn}, \lean{SumOut} and \lean{ABound} are listed as apparently new).}
+\emph{The five cases in the code.} Jaswal reads the case split as follows \cite[\S5.2]{jaswal}. Count~I, the main case ($\ell\notin B_\psi$, $\ell-1\nmid2e$), comes from \lean{CorGK} through \lean{U3.countI}; the counts also require two auxiliary primes $r_1,r_2$, chosen from $\psi$ alone, to be less than $\min(q,d)$ (\lean{HeightAndVanishing/Counts.lean:54}). Counts~II and~III come from the rank-four input \lean{SymplecticFourImageDense} (Theorem~\ref{thm:sp4}); Case~III is empty for $\zeta$ \cite[\S III.9]{rubinstein}. Count~V branches into a unitary lift and Lemma~K, and the subcase $\eta=1$, $\ell\notin B_\psi$, $\ell-1\mid2e$ is the statement \lean{PropZ}: vanishing over $\Q$ for $\ell\ge5$ and even $e\ge2$, which Rubinstein proves in its classical form from class numbers. Count~IV, at the primes of $B_\psi$, is bounded by $B+(Nt)^C$. The assembled bound is \lean{ThmHV} (\lean{HVAt}). Rubinstein notes that Case~I needs a comparison of a deformation ring with a Hecke algebra of $R=\mathbb T$ type (\lean{adjoint_lifting_of_cohomology}, \lean{published_hypotheses_from_patching_alt}) \cite[\S III.9]{rubinstein}.
+
+\meta{thm:plus}{core}{third}{rec}{J, A}{\lean{CorGK} (\lean{AbelianVarietyTheory/UnitaryThreeGroups/KatoUse.lean:44}), \lean{PropGK}, \lean{U3.countI}, \lean{OneCharU_s} (\lean{NumberU3US.lean:49})}{\J~\S5.2, Table~1 (no reference); \Ru~\S III.9 (class C); \A~\S4.6; \Z~\S5}
+
+\emph{Code and status.} We read the statements of \lean{CorGK} and \lean{OneCharU_s} as the texts give them, not their proofs. Jaswal reconstructs the statements and the proof structure and knows of no reference for \lean{CorGK}; its constant $c_5$ is not explicit. Rubinstein quotes them and classes \lean{CountI}--\lean{CountV}, \lean{SumIn}, \lean{SumOut}, \lean{PropGK} and \lean{SymplecticFourImageDense} as apparently new, and \lean{OneCharU_s} as having a published counterpart that covers less. He also lists declarations named \lean{OneChar}, \lean{Adm3}, \lean{Adm2}, \lean{Sp4In} and \lean{KatoUse} as present but not used by the final theorem, while Jaswal places \lean{CorGK} in a file \lean{KatoUse.lean}; we did not resolve whether these refer to the same object. Adriazola reconstructs the generic mechanism and does not treat the case split.
+
+\begin{remark}[a specialisation]
+Jaswal notes a consequence off the route \cite[\S5.4]{jaswal}: \lean{CorGK} with $K=\Q(\sqrt{-3})$, $N=2$, $\eta=1$ gives $\sum_\ell\log\ell\cdot\len S_\ell(e)\le C(e+1)^A$ for even $e>0$, $\ell\ge5$, $\ell-1\nmid2e$ (\lean{UpperTheory.V.SmallClassNumbers.bound}). So the $\omega^{-e}$-eigenspace of the class group of $\Q(\zeta_\ell)$ vanishes modulo $\ell$ once $\log\ell>C(e+1)^A$. Since $C$ is not explicit, this says nothing at a given prime. It is the precise sense in which the code contains a weakening of Vandiver's conjecture.
+\end{remark}
+
+\section{The automorphic inputs of the plus part}\label{sec:plus-inputs}
+
+\begin{theorem}[Kato]\Std\label{thm:kato}
+In the case that is used, the Bloch--Kato Selmer groups $H^1_f(\Q,W)$ and $H^1_f(\Q,W\otimes\theta)$ vanish, where $W$ is the two-dimensional representation attached to a newform and is irreducible on $G_{K(\mu_{\ell^\infty})}$; it is not of CM type. The statement has the form of Kato's theorem \cite[Thm.~14.2(1)]{kato2004}: the relevant $L$-values do not vanish.
+\end{theorem}
+\meta{thm:kato}{std}{third}{nt}{}{\lean{KatoTwoW} (\lean{KatoTwoW.lean:10--14})}{\Ru~\S III.9 (class B); \J~\S5.2}
+
+In the code the statement is \lean{KatoTwoW}, derived from \lean{zetaUr}; Jaswal compares it with \cite[Thm.~14.2(1)]{kato2004} and labels it ``Different'', since it is stated with cocycles \cite[\S5.2]{jaswal}. Rubinstein reports that several statements named after Kato occur and that one of them, which he tested, is not used by the final theorem \cite[\S III.9]{rubinstein}.
+
+\begin{theorem}[$R=\mathbb T$ for residually reducible representations in rank three]\Std\label{thm:rt3}
+For $K=\Q(i)$ and a deformation problem for three-dimensional representations of residual Eisenstein type, the weight-zero part of the universal deformation ring is a finite $\mathcal O$-module, and every point of type~I is automorphic, attached to a cuspidal representation of $\GL_3(\mathbb A_K)$.
+\end{theorem}
+\noindent The statement that the route uses requires $K=\Q(i)$, and it enters the count of Case~V; Case~I uses its companion adjoint statement (\lean{adjoint_lifting_of_cohomology}, \lean{published_hypotheses_from_patching_alt}). The names \lean{P3core}, \lean{x1}, \lean{red} and \lean{V0ok} come from a reconstruction, not from the statement that is used.
+\ProofToWrite{Adriazola reconstructs a proof with Greenberg--Wiles first-order deformations, Mazur's presentation, generalised matrix algebras (Bellaïche--Chenevier) and Chebotarev (\A~\S4.6). The closest published result is Thorne's \cite{thorne2015}; whether it covers the case used is to be checked.}
+\meta{thm:rt3}{std}{third}{rec}{A}{\lean{adjoint_lifting_of_cohomology}, \lean{published_hypotheses_from_patching_alt} (\lean{ModularityArgument/ThresholdArguments/DenseThresholdCases/}); not \lean{P3core}, \lean{x1}, \lean{red}, \lean{V0ok}}{\A~\S4.6}
+
+\begin{theorem}[automorphy in rank four]\Core\label{thm:sp4}
+For every good deformation datum of the cases II and III, the deformation ring is finite over $\mathcal O$ in weight zero, no reducible point with block-diagonal image spans the full matrix algebra of the first block, and all irreducible points are automorphic, attached to cuspidal representations of $\GSp_4$.
+\end{theorem}
+\noindent In the code the deformation problem is $\GSp_4$-valued, for lifts of a residual sum of four characters (\lean{Raw.IsPt}); the statement includes the finiteness of a coefficient algebra and automorphy, through $\GL_4$, over each imaginary quadratic field over which the representation stays irreducible (\lean{IsAutQA}, \lean{sp4In0_alt}) \cite[\S5.2]{jaswal}.
+\ProofToWrite{A Hida family in characteristic $\ell$ has constant pseudo-character, and automorphy propagates along irreducible curves of the deformation space; a tangent-space bound controls the dimension (\A~\S4.6). The image density statement \lean{SymplecticFourImageDense} is listed as apparently new (\Ru~\S III.9).}
+\meta{thm:sp4}{core}{third}{rec}{A}{\lean{SymplecticFourImageDense}, \lean{sp4In0_alt}}{\A~\S4.6; \Ru~\S III.9}
+
+\Concepts{plus-part-bound-p,plus-part-to-characters,case-split,case-z-trivial,pointwise-plus-bound,one-character-congruence-oc,gsp4-automorphy-sp4,r-equals-t-rt3,lg-to-counting-chain,load-bearing-d-sha-plus}

@@ -44,7 +44,8 @@ def chapter_files():
             part = None
         # a group of chapters: \part, \part* or \part[short]{title}, followed by its label;
         # groups may be unnumbered, chapters may start at 0 (all numbers are printed with \ref)
-        m = re.match(r'\s*\\part\*?(?:\[[^\]]*\])?\{(.*)\}\\label\{([^}]*)\}', line)
+        m = (re.match(r'\s*\\part\*?(?:\[[^\]]*\])?\{(.*)\}\\label\{([^}]*)\}', line)
+             or re.match(r'\s*\\Group\{(.*)\}\{([^}]*)\}', line))
         if m:
             part = m.group(2)
             continue
