@@ -4,10 +4,10 @@ The lower bound for the slope of the target lattice $R^\vee$, which comes from d
 
 \section{The statements}\label{sec:covolume}
 
-Let $W_j$ be the Hermitian space of the seesaw at level $j$, of signature $(k+j-1,m-j)$ at one real place and definite at the others (Chapter~\ref{ch:seesaw}). For $q=m-j\ge1$ its Shimura variety has dimension $(k+j-1)(m-j)$, and the lattice $M_j$ of integral forms on it, with the Petersson metric, is a Hermitian lattice. For $j=m$ the group is definite and $M_m$ is a lattice of forms on a finite set.
+Let $W_j$ be the Hermitian space of the seesaw at level $j$, of signature $(p,q)=(k+j-1,m-j)$ at every embedding of the CM type (Chapter~\ref{ch:seesaw}). For $q=m-j\ge1$ its Shimura variety has dimension $f\,pq$, with $f$ the number of real places of the totally real subfield, and it is not compact (the code works with toroidal compactifications). The lattice $M_j$ of integral forms on it, with the Petersson metric, is a Hermitian lattice. For $j=m$ the group is definite and $M_m$ is a lattice of forms on a finite set.
 
 \begin{theorem}[covolume bound]\Core\New\label{thm:covolume}
-For every family of data satisfying the hypotheses of the construction and every $j<m$,
+For every family of data satisfying the hypotheses of the construction and every $j=1,\dots,m$,
 \[
 -\mu(M_j)\le\sum_\rho(p_j-q_j)\,e_j(\rho)\log\Omega+C\,f\,m\,b\,x^\eps\log\log x,
 \]
@@ -22,7 +22,7 @@ with $C$ independent of the field, the level and the weight $u$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}[Sketch]
-For $j<m$, $M_j$ is compared with the sections of automorphic bundles on integral toroidal models of the Shimura variety at deep level, and Bost's slope inequality transfers the lower bound for their mean slope to $M_j$ (\lean{DescentSlope}). Slopes are computed with squared norms, so the code's slope is twice the normalised one (Section~\ref{sec:bg-lattices}). The flat sections contribute the arithmetic degree $\frac{p-q}2\log\Omega+q(\log d-\log\mathrm{rd}_E)$ (\lean{FlatDegree}), whose second term is at most $3qx^\eps$; this is the source of the term in $\log\Omega$ \cite[\S4.6]{jaswal}.
+The deep-cover argument below concerns $j<m$; for $j=m$ the forms live on a finite set. For $j<m$, $M_j$ is compared with the sections of automorphic bundles on integral toroidal models of the Shimura variety at deep level, and Bost's slope inequality transfers the lower bound for their mean slope to $M_j$ (\lean{DescentSlope}). Slopes are computed with squared norms, so the code's slope is twice the normalised one (Section~\ref{sec:bg-lattices}). The flat sections contribute the arithmetic degree $\frac{p-q}2\log\Omega+q(\log d-\log\mathrm{rd}_E)$ (\lean{FlatDegree}), whose second term is at most $3qx^\eps$; this is the source of the term in $\log\Omega$ \cite[\S4.6]{jaswal}.
 
 For (a), Adriazola reconstructs a Chow-form determinant argument in the style of Nesterenko and Philippon, with Kawamata--Viehweg vanishing, Bertini's theorem and a Bergman sub-mean-value bound \cite[\S4.6]{adriazola}. For (b), the mechanism is a tower of integral models indexed by the prime cut-off $B$; the height slope is a polynomial $P_B(u)$ in the weight, Zhang's theorem on successive minima and antisymmetry give it the form $\mathrm{vol}\cdot h_{\mathrm{Fl}}-\alpha\,\mathrm{Sh}-\beta\,\mathrm{Tot}$, and an exact identity at the good primes (below) makes the level-dependent constants disappear as $B\to\infty$. So the uniformity in the level comes from the limit in the cut-off and from good primes, not from an analysis of the bad primes.
 \end{proof}
