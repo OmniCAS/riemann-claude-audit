@@ -21,7 +21,7 @@ and $\psi(x)=x+O_\eps(x^{1/2+\eps})$ for every $\eps>0$.
 \begin{proof}
 \emph{Upper bounds.} At a half-integer $x\ge\frac52$ take $T$ comparable to $x$ in Theorem~\ref{thm:explicit-formula}(b): $\psi(x)-x=-\sum_{|\Im\rho|\le T}x^\rho/\rho+O(\log^2x)$. Each numerator has modulus at most $x^\Theta$, and since there are $O(\log(k+2))$ zeros with ordinates in $[k,k+1]$, $\sum_{|\Im\rho|\le T}|\rho|^{-1}=O(\log^2T)$. For general $x$, $\psi$ takes the same value at $x$ and at $\lfloor x\rfloor+\frac12$, and the main terms differ by at most $\frac12$. This proves the first half of (a), and under the hypothesis ($\Theta=\frac12$) the two estimates for $\psi$ in (b).
 
-\emph{Lower bounds.} For $\Re s>1$, partial summation gives
+\emph{Lower bounds.} As in the proof of Theorem~\ref{thm:statement-equivalent}, for $\Re s>1$ partial summation gives
 \[
 \int_1^\infty(\psi(x)-x)x^{-s-1}\,dx=-\frac{\zeta'(s)}{s\,\zeta(s)}-\frac1{s-1}.
 \]

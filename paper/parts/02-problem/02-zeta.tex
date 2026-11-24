@@ -102,7 +102,7 @@ $\widehat\zeta$ continues to a meromorphic function on $\C$ whose only poles are
 Riemann's function $\xi(s)=\frac12s(s-1)\widehat\zeta(s)$ is entire, real on the real axis, $\xi(1-s)=\xi(s)$, and $\xi(0)=\xi(1)=\frac12$.
 \end{theorem}
 \begin{proof}
-Let $\omega(t)=\sum_{n\ge1}e^{-\pi n^2t}$ and $\vartheta=1+2\omega$. The Fourier transform of $e^{-\pi x^2t}$ is $t^{-1/2}e^{-\pi y^2/t}$, and Poisson summation gives $\vartheta(1/t)=\sqrt t\,\vartheta(t)$, that is, $\omega(1/t)=\sqrt t\,\omega(t)+\frac12(\sqrt t-1)$. For $\Re s>1$, $\int_0^\infty e^{-\pi n^2t}t^{s/2}\,dt/t=\Gamma_\R(s)n^{-s}$, so $\widehat\zeta(s)=\int_0^\infty\omega(t)t^{s/2}\,dt/t$. Split at $t=1$, substitute $t\mapsto1/t$ on $(0,1)$ and use the transformation formula:
+Let $\omega(t)=\sum_{n\ge1}e^{-\pi n^2t}$, so that $1+2\omega(t)=\sum_{n\in\Zz}e^{-\pi n^2t}$. The Fourier transform of $e^{-\pi x^2t}$ is $t^{-1/2}e^{-\pi y^2/t}$, and Poisson summation gives $1+2\omega(1/t)=\sqrt t\,(1+2\omega(t))$, that is, $\omega(1/t)=\sqrt t\,\omega(t)+\frac12(\sqrt t-1)$. For $\Re s>1$, $\int_0^\infty e^{-\pi n^2t}t^{s/2}\,dt/t=\Gamma_\R(s)n^{-s}$, so $\widehat\zeta(s)=\int_0^\infty\omega(t)t^{s/2}\,dt/t$. Split at $t=1$, substitute $t\mapsto1/t$ on $(0,1)$ and use the transformation formula:
 \[
 \widehat\zeta(s)=\frac1{s(s-1)}+\int_1^\infty\bigl(t^{s/2}+t^{(1-s)/2}\bigr)\,\omega(t)\,\frac{dt}t .
 \]

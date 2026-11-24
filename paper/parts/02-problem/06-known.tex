@@ -94,7 +94,7 @@ In log-free density estimates one takes $z_j=(s-\rho_j)^{-1}$, so that the neare
 
 \section{Zeros on the critical line}\label{sec:known-critical-line}
 
-Let $N_0(T)$ be the number of zeros of $\zeta$ on $\Re s=\frac12$ with $0<\Im s\le T$, and $N(T)$ the number of all non-trivial zeros in the same range, both with multiplicity. Hardy proved that there are infinitely many zeros on the line \cite{hardy1914}, and Levinson and Conrey that a positive proportion lies there \cite{levinson1974,conrey1989}.
+Let $N_0(T)$ be the number of zeros of $\zeta$ on $\Re s=\frac12$ with $0<\Im s\le T$, and $N(T)$ the number of all non-trivial zeros in the same range, both with multiplicity. Hardy proved that there are infinitely many zeros on the line \cite{hardy1914}, Selberg (1942) that a positive proportion lies there, and Levinson and Conrey that this proportion exceeds $\frac13$ and $\frac25$ \cite{levinson1974,conrey1989}.
 
 \begin{theorem}[Pratt, Robles, Zaharescu, Zeindler]\Std\label{thm:critical-line-proportion}
 $\displaystyle\liminf_{T\to\infty}\frac{N_0(T)}{N(T)}>\frac5{12}$.
@@ -112,7 +112,7 @@ Every non-trivial zero $\rho$ of $\zeta$ with $0<\Im\rho\le3\cdot10^{12}$ has $\
 \end{theorem}
 \meta{thm:numerical-verification}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{platt-trudgian2021}; \cite{turing1953}}
 
-By conjugation the same holds for $-3\cdot10^{12}\le\Im\rho<0$. A rigorous verification needs two counts. The first evaluates $Z(t)$ at a sequence of heights with interval arithmetic, which accounts for truncation and rounding errors; strict sign changes on subintervals with disjoint interiors give a lower bound for the zeros on the line. The second counts all zeros in the strip by the argument principle: at a height $T$ that is not an ordinate,
+By conjugation the same holds for $-3\cdot10^{12}\le\Im\rho<0$. A rigorous verification needs two counts. The first evaluates $Z(t)$ at a sequence of heights with interval arithmetic, which accounts for truncation and rounding errors; strict sign changes on subintervals with disjoint interiors give a lower bound for the zeros on the line. The second counts all zeros in the strip by the argument principle: at a height $T$ that is not an ordinate, by Theorem~\ref{thm:statement-rvm},
 \[
 N(T)=1+\frac{\vartheta(T)}\pi+S(T),
 \]
