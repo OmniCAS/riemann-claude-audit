@@ -7,8 +7,8 @@
 \begin{definition}[R1--R7]\label{def:R}
 Data at a scale $x$, as in Section~\ref{sec:chain-def}, satisfy:
 \begin{enumerate}[nosep,label=(R\arabic*)]
-\item (\emph{slopes}) there is a second lattice $N^H_u$ with $\bigl|\mu(N_u)-\mu(N^H_u)-\sum_w\sigma\bigl(w,\sum_j(\gain_j+F_j-E_{u,j})(w)\bigr)\bigr|\le CX''$ (Theorem~\ref{thm:linkdiv});
-\item (\emph{divisibility and height}) $B_u(N_u)\subset R^\vee$, $\hgt(B_u)\le h_u$, the inequality (A4) with error $CN_Ta\ell+Cm(B_0+N_c)x^{C'\eps}$, and two comparisons of indices: $|\sum_w\sigma(w,E_{u,j}(w))-A\log(g_0g_1)|\le CB_0$ and $|(h_u+A\log T_u)-(h_{u'}+A\log T_{u'})|\le C(N_Ta\ell+mB_0)$;
+\item (\emph{slopes}) for the lattice $N^H_u=\Lambda_u$, $\bigl|\mu(N_u)-\mu(N^H_u)-\sum_w\sigma\bigl(w,\sum_j(\gain_j+F_j-E_{u,j})(w)\bigr)\bigr|\le CX''$ (Theorem~\ref{thm:linkdiv});
+\item (\emph{divisibility and height}) $B_u(N_u)\subset R^\vee$, $\hgt(B_u)\le h_u$, and the inequality (A4) with error $CN_Ta\ell+Cm(B_0+N_c)x^{C'\eps}$;
 \item (\emph{sizes}) the inequalities of Proposition~\ref{prop:sizes}, with one choice of $m,k,T,T_2$;
 \item (\emph{the window bound}) Theorem~\ref{thm:sha} and the loss bound of Theorem~\ref{thm:linkN};
 \item (\emph{supply}) Theorem~\ref{thm:supply};
@@ -16,6 +16,7 @@ Data at a scale $x$, as in Section~\ref{sec:chain-def}, satisfy:
 \item (\emph{thin scales and values at $x$}) $|G_\psi(y)|\le\theta y$ for $y\ge X'/3$, and $|G_\psi(x)|\le x^{1/2+\eps}$, $|\frac{L'}{L}(1,\psi)|\le C\log x$ for the three characters of order two of the host.
 \end{enumerate}
 \end{definition}
+In the code R2 is \lean{WordFacts}, the first, sixth and seventh clauses of \lean{LinkDIV}. The same conjunction also asks two comparisons of indices, $|\sum_w\sigma(w,E_{u,j}(w))-A\log(g_0g_1)|\le CB_0$ and $|(h_u+A\log T_u)-(h_{u'}+A\log T_{u'})|\le C(N_Ta\ell+mB_0)$, as its eighth and ninth clauses; they are not part of R2.
 \meta{def:R}{core}{third}{rec}{A}{\lean{LinkMu}, \lean{WordFacts}, \lean{LinkDIV}, \lean{RestSize}, \lean{ErrWindows0}, \lean{BNBounds}, \lean{GrowthInequalitySizes}, \lean{VWin}, \lean{LinkN}, \lean{HostExW}, \lean{ChebyshevInequalityOnWindows}, \lean{ThinScales}, \lean{ValuesAtX}}{\A~\S6; \J~\S\S3--4; \K~Part~IV}
 
 \section{The tied-chain condition}\label{sec:tc}
