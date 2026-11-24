@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { commentPage, commentPages, commentConfig } from '../src/comment-routing.js';
+import { commentPage, commentPages, commentConfig, setCommentChapters } from '../src/comment-routing.js';
+
+// Concept pages share their chapter's thread: a and riemann-zeta in a chapter without a guide,
+// b in a chapter that opens with the guide endgame.
+const CHAPTERS=[{id:'p-zeta',sections:['riemann-zeta','a']},{id:'endgame-chapter',guide:'endgame',sections:['b']}];
+setCommentChapters(CHAPTERS);
 import { createCommentController, interceptCommentAnchor } from '../src/comments.js';
 
 test('encoded Lean source filenames use the same canonical discussion as nested paths',()=>{
@@ -26,7 +31,9 @@ test('book introduction and chapter routes keep independent stable discussions',
 test('thread keys ignore filters, language and paper positions but preserve route identity', () => {
   assert.equal(commentPage('#/'), '/');
   assert.equal(commentPage(''), '/');
-  assert.equal(commentPage('#/c/riemann-zeta?lang=en'), '/c/riemann-zeta');
+  assert.equal(commentPage('#/c/riemann-zeta?lang=en'), '/book/p-zeta');
+  assert.equal(commentPage('#/c/b'), '/endgame');
+  assert.equal(commentPage('#/c/not-in-the-book'), null);
   assert.equal(commentPage('#/paper/paper-adriazola-route?p=12&at=section%204.5'), '/papers');
   assert.equal(commentPage('#/lean/src/Challenge/Final.lean?L=17'), '/lean/src/Challenge/Final.lean');
   assert.equal(commentPage('#/graph?open=part-engine&focus=riemann-zeta'), '/graph');
@@ -44,8 +51,9 @@ test('config is optional, HTTPS-only and contains no credentials', () => {
   assert.equal(commentConfig('https://example.test','bad/id'),null);
 });
 test('manifest enumerates stable public threads deterministically without duplicates', () => {
-  const pages=commentPages({concepts:[{id:'c'},{id:'c'}],papers:[{id:'p'}],items:[{id:'theorem'}],files:['Challenge/Endgame.lean']});
-  for (const p of ['/','/c/c','/papers','/lean/item/theorem','/lean/src/Challenge/Endgame.lean','/timeline','/code-graph','/statuses']) assert.ok(pages.includes(p),p);
+  const pages=commentPages({concepts:[{id:'a'},{id:'a'}],papers:[{id:'p'}],items:[{id:'theorem'}],files:['Challenge/Endgame.lean'],bookChapters:CHAPTERS});
+  for (const p of ['/','/book/p-zeta','/endgame','/papers','/lean/item/theorem','/lean/src/Challenge/Endgame.lean','/timeline','/code-graph','/statuses']) assert.ok(pages.includes(p),p);
+  assert.ok(!pages.includes('/c/a'),'concept pages share the thread of their chapter');
   assert.ok(!pages.includes('/paper/p'),'sources share the thread of the literature list');
   assert.equal(pages.length,new Set(pages).size);
   assert.deepEqual(pages,[...pages].sort());
@@ -57,11 +65,11 @@ function fixture(loader) {
   return {host,shells,mounted,render};
 }
 test('same thread survives query changes; a different route gets a distinct mount',async()=>{
-  const f=fixture();await f.render('#/c/a?lang=zh','zh');await f.render('#/c/a?p=2','zh');assert.equal(f.mounted.length,1);await f.render('#/c/b','zh');assert.equal(f.mounted.length,2);assert.equal(f.mounted[1].page,'/c/b');
+  const f=fixture();await f.render('#/c/a?lang=zh','zh');await f.render('#/c/a?p=2','zh');assert.equal(f.mounted.length,1);await f.render('#/c/b','zh');assert.equal(f.mounted.length,2);assert.equal(f.mounted[1].page,'/endgame');
 });
 test('a delayed script load cannot mount an abandoned route',async()=>{
   let finish;const gate=new Promise(r=>{finish=r;});const f=fixture(async()=>{await gate;return {mount:async x=>f.mounted.push(x)};});
-  const first=f.render('#/c/a','zh');const second=f.render('#/c/b','zh');finish();await Promise.all([first,second]);assert.deepEqual(f.mounted.map(x=>x.page),['/c/b']);
+  const first=f.render('#/c/a','zh');const second=f.render('#/c/b','zh');finish();await Promise.all([first,second]);assert.deepEqual(f.mounted.map(x=>x.page),['/endgame']);
 });
 test('failed load shows a retry and can recover without duplicate mounts',async()=>{
   let calls=0;const f=fixture(async()=>{if(++calls===1)throw Error('offline');return {mount:async x=>f.mounted.push(x)};});await f.render('#/','zh');assert.ok(f.shells[0].failure);await f.shells[0].retry();assert.equal(f.mounted.length,1);

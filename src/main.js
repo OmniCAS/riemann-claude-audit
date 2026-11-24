@@ -2,6 +2,7 @@ import "katex/dist/katex.min.css";
 import "./styles.css";
 import yaml from "js-yaml";
 import { setupComments } from "./comments.js";
+import { setCommentChapters } from "./comment-routing.js";
 
 const renderComments = setupComments({
   host: document.querySelector("#site-comments"),
@@ -35,6 +36,7 @@ import {
   pageHeading, pageLink, pageOfChapter, pageOfConcept, pageOfGuide, pageOfPart, pagerHTML, parts as bookParts, partCounts,
   setStatusLabels, statusDot,
 } from "./book.js";
+setCommentChapters(bookChapters);
 import readingPathSource from "../content/reading-path.yaml?raw";
 import introSource from "../content/book/intro.md?raw";
 import introEnglish from "../content/en/book/intro.md?raw";
