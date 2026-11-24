@@ -24,7 +24,7 @@
 
 定理（\(H\) 的元素的构造）。设下列各项成立：酉群假设束 \(P\)（[[unitary-group-hypotheses]]）；局部 theta 输入；塔中 theta 积分的一致与局部匹配（[[theta-integral-agreement]]）；协体积界；部分局部 Langlands 陈述 \((\mathrm{LLC}^-)\)（[[partial-llc]]）；以及对每个参数 \(c\)，由 \(\ell=2,3\) 处的界给出的链接条件。则 \(H(N_{\mathrm{LN}},\mathrm{DS})\) 有元素。
 
-证明分五步：(1) 由局部 theta 输入、不分歧的 Howe 对偶与酉群 Siegel–Weil 积分的收敛，得到泛函的分离（[[separation-of-functionals]]）；(2) 由测试向量的组装（用 Siegel 集、实 Howe 对偶、Green 的尖特征、文献中的函数方程、theta 积分的一致与局部匹配、泛函的分离），得到行的有理性；(3) Fourier 系数的拟合与求值网格，给出两个常数；(4) 由 \(P\) 与 \((\mathrm{LLC}^-)\) 得到依赖于参数的开放参数陈述，由协体积界得到第三层的链接束；(5) 由不分歧指数组装出表的元素，这一步是类的选择（[[filling-the-list]]）。这个构造只读到陈述与五步的结构 {{status:unverified}}。
+证明分五步：(1) 由局部 theta 输入、不分歧的 Howe 对偶与酉群 Siegel–Weil 积分的收敛，得到泛函的分离（[[separation-of-functionals]]）；(2) 由测试向量的组装（用 Siegel 集、实 Howe 对偶、Green 的尖特征、文献中的函数方程、theta 积分的一致与局部匹配、泛函的分离），得到行的有理性；(3) Fourier 系数的拟合与求值网格，给出两个常数；(4) 由 \(P\) 与 \((\mathrm{LLC}^-)\) 得到依赖于参数的开放参数陈述，由协体积界得到第三层的链接束；(5) 由不分歧指数组装出表的元素，这一步是类的选择（[[kits-and-family-assembly]]）。这个构造只读到陈述与五步的结构 {{status:unverified}}。
 
 ## 例子
 

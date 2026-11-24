@@ -52,7 +52,7 @@ Contributions of finite places. By (d), the route's slope of \(\mathfrak p^{-k}E
 \[
 \mu(N_u)=\mu(M)+\sum_w\frac{2\log N(\mathfrak p_w)}{n_K}\Bigl(k_w-\frac{\operatorname{len}_u(w)}{\operatorname{rk}M}\Bigr),
 \]
-which is the starting point of inequality (A2): the divisibility of the lifts is put into the lattice \(N_u\), where it becomes an increase of slope ([[slope-modification-finite-places]], [[twisted-lattice-slopes]]).
+which is the starting point of inequality (A2): the divisibility of the lifts is put into the lattice \(N_u\), where it becomes an increase of slope ([[slope-modification-finite-places]], [[slope-modification-finite-places]]).
 
 ## Sources
 

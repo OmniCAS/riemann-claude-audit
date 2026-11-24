@@ -1,9 +1,10 @@
-Averaging over translates and tops: two hosts
+Averaging over translates and tops: three hosts
    check: L'/L(1, (./23)) = -0.42212095
 == zeta host: psi = 1, q = 3, d = 23, e = 2: N1 = 16, N = 1104
    |H| = n = 4 = 1 * 2^2 (c = 1 divides o = 1: True); f = 8; 16 characters of G
    A0: order 4, index 1, cyclic: True, injective into (Z/16)^x/{+-1}: True
    characters of H trivial on A0: 1, all of the form psi^j: True; |Psi0| = 4 = 4o: True
+   complex conjugation (a = -1): twisted map gives (1, 1, [1]), equal to (1, 1, 0) = (1, 1, [1]): True; untwisted map gives (1, 1, [1]), equal to (1, 1, 0): True; [-1] = 0 in H: True; odd powers psi^j: j = []
    dictionary: max |coset mean - chi*(p^i)| over the 16 characters and all p^i <= 100000: 1.1e-16
    tops T: N_T = 4, all in A0 = H (o = 1: the share of A0 is 4/4 = 1)
       (1/N_T) sum_t psi^0(t) = +1.000000000000+0.0e+00i   (expected 1.000000000000)
@@ -22,6 +23,7 @@ Averaging over translates and tops: two hosts
    |H| = n = 24 = 3 * 2^3 (c = 3 divides o = 3: True); f = 48; 96 characters of G
    A0: order 8, index 3, cyclic: True, injective into (Z/32)^x/{+-1}: True
    characters of H trivial on A0: 3, all of the form psi^j: True; |Psi0| = 12 = 4o: True
+   complex conjugation (a = -1): twisted map gives (1, 1, [1]), equal to (1, 1, 0) = (1, 1, [1]): True; untwisted map gives (1, 1, [1]), equal to (1, 1, 0): True; [-1] = 0 in H: True; odd powers psi^j: j = []
    dictionary: max |coset mean - chi*(p^i)| over the 96 characters and all p^i <= 100000: 1.3e-15
    tops T: N_T = 20 = 8 in A0 + 6 in each of the other 2 cosets (shares 0.4000 = 4/10, 0.3000 = 3/10)
       (1/N_T) sum_t psi^0(t) = +1.000000000000+0.0e+00i   (expected 1.000000000000)
@@ -48,3 +50,50 @@ Averaging over translates and tops: two hosts
       combination sum_Psi0 eps * coefficient * G(x): -419.698559 (imaginary part +2.7e-11)
       formula sum_xi c_xi (G_xi + G_xi.chi_q - G_xi.chi_d - G_xi.chi_q.chi_d)(x): -419.698559
       kept part G_cyc psi(x) = +8.668206; sqrt(x) = 316.228; max |G| over the 9 bounded characters: 1151.564
+== psi of order 6 mod 7 (psi(3) = exp(2 pi i/6), odd), q = 3, d = 167, e = 2: N1 = 112, N = 56112
+   |H| = n = 24 = 6 * 2^2 (c = 6 divides o = 6: True); f = 48; 96 characters of G
+   A0: order 4, index 6, cyclic: True, injective into (Z/16)^x/{+-1}: True
+   characters of H trivial on A0: 6, all of the form psi^j: True; |Psi0| = 24 = 4o: True
+   complex conjugation (a = -1): twisted map gives (1, 1, [1]), equal to (1, 1, 0) = (1, 1, [1]): True; untwisted map gives (1, 1, [97]), equal to (1, 1, 0): False; [-1] = 0 in H: False; odd powers psi^j: j = [1, 3, 5]
+   dictionary: max |coset mean - chi*(p^i)| over the 96 characters and all p^i <= 100000: 2.4e-15
+      48 characters (alpha, beta', eta) have eta odd; with the labelling without the parity (exponent of (./q) = beta') the difference reaches 2.000, so the twisted labelling is the right one
+   tops T: N_T = 19 = 4 in A0 + 3 in each of the other 5 cosets (shares 0.2105 = 4/19, 0.1579 = 3/19)
+      (1/N_T) sum_t psi^0(t) = +1.000000000000+0.0e+00i   (expected 1.000000000000)
+      (1/N_T) sum_t psi^1(t) = +0.052631578947+8.9e-17i   (expected 0.052631578947)
+      (1/N_T) sum_t psi^2(t) = +0.052631578947+9.0e-17i   (expected 0.052631578947)
+      (1/N_T) sum_t psi^3(t) = +0.052631578947+3.4e-16i   (expected 0.052631578947)
+      (1/N_T) sum_t psi^4(t) = +0.052631578947+1.7e-16i   (expected 0.052631578947)
+      (1/N_T) sum_t psi^5(t) = +0.052631578947+4.4e-16i   (expected 0.052631578947)
+      the other 18 characters of H: |(1/N_T) sum_t eta(t)| between 0.0526 and 0.1642
+      equal shares 1/6 (24 tops): |(1/N_T) sum_t psi^j(t)| = 4.9e-16  (no positive weight)
+      perturbed shares [3, 4, 3, 3, 3, 3] (N_T = 19, delta = 0.0526): |sum_t psi^j(t) - N_T/19| = 2.0000 <= o delta N_T = 6.0000: True
+   averaging identity (|T2| = 3, delta2 = 0.1250, random G_psi): max relative difference over t in T: 1.9e-15
+      characters outside Psi0: largest contribution for one u0 0.143; after the mean over u0 7.3e-17
+   at x = 100000: the characters of Psi0 (alpha = exponent of (./167), beta = exponent of (./3), j = power of psi)
+      alpha=0 beta=0 j=0 (kept   ): eps = +1, share coefficient 1.0000; Re G = +3.671, |G| = 3.671
+      alpha=0 beta=1 (beta'=0) j=1 (bounded): eps = +1, share coefficient 0.0526; conductor    21, L'/L(1) = +0.268496+0.183918i, |prime part (coset) - (Dirichlet)| = 8.9e-11, Re G = +37.438, |G| = 50.187
+      alpha=0 beta=0 j=2 (kept   ): eps = +1, share coefficient 0.0526; conductor     7, L'/L(1) = +0.689970+0.072253i, |prime part (coset) - (Dirichlet)| = 1.0e-10, Re G = +24.984, |G| = 27.611
+      alpha=0 beta=1 (beta'=0) j=3 (bounded): eps = +1, share coefficient 0.0526; conductor    21, L'/L(1) = +0.338972+0.000000i, |prime part (coset) - (Dirichlet)| = 4.3e-10, Re G = +5.197, |G| = 5.197
+      alpha=0 beta=0 j=4 (kept   ): eps = +1, share coefficient 0.0526; conductor     7, L'/L(1) = +0.689970-0.072253i, |prime part (coset) - (Dirichlet)| = 2.9e-11, Re G = +24.984, |G| = 27.611
+      alpha=0 beta=1 (beta'=0) j=5 (bounded): eps = +1, share coefficient 0.0526; conductor    21, L'/L(1) = +0.268496-0.183918i, |prime part (coset) - (Dirichlet)| = 4.2e-10, Re G = +37.438, |G| = 50.187
+      alpha=0 beta=1 j=0 (bounded): eps = +1, share coefficient 1.0000; conductor     3, L'/L(1) = +0.368282+0.000000i, |prime part (coset) - (Dirichlet)| = 1.6e-10, Re G = -5.795, |G| = 5.795
+      alpha=0 beta=0 (beta'=1) j=1 (kept   ): eps = +1, share coefficient 0.0526; conductor     7, L'/L(1) = +0.057401-0.244435i, |prime part (coset) - (Dirichlet)| = 9.0e-11, Re G = -57.016, |G| = 67.655
+      alpha=0 beta=1 j=2 (bounded): eps = +1, share coefficient 0.0526; conductor    21, L'/L(1) = -0.289422-0.426911i, |prime part (coset) - (Dirichlet)| = 1.6e-11, Re G = +94.716, |G| = 116.031
+      alpha=0 beta=0 (beta'=1) j=3 (kept   ): eps = +1, share coefficient 0.0526; conductor     7, L'/L(1) = +0.015636-0.000000i, |prime part (coset) - (Dirichlet)| = 4.1e-10, Re G = -6.853, |G| = 6.853
+      alpha=0 beta=1 j=4 (bounded): eps = +1, share coefficient 0.0526; conductor    21, L'/L(1) = -0.289422+0.426911i, |prime part (coset) - (Dirichlet)| = 7.3e-12, Re G = +94.716, |G| = 116.031
+      alpha=0 beta=0 (beta'=1) j=5 (kept   ): eps = +1, share coefficient 0.0526; conductor     7, L'/L(1) = +0.057401+0.244435i, |prime part (coset) - (Dirichlet)| = 3.6e-10, Re G = -57.016, |G| = 67.655
+      alpha=1 beta=0 j=0 (bounded): eps = -1, share coefficient 1.0000; conductor   167, L'/L(1) = -0.953436+0.000000i, |prime part (coset) - (Dirichlet)| = 4.9e-10, Re G = +102.173, |G| = 102.173
+      alpha=1 beta=1 (beta'=0) j=1 (bounded): eps = -1, share coefficient 0.0526; conductor  3507, L'/L(1) = -0.633813+0.188916i, |prime part (coset) - (Dirichlet)| = 7.3e-12, Re G = +273.900, |G| = 403.895
+      alpha=1 beta=0 j=2 (bounded): eps = -1, share coefficient 0.0526; conductor  1169, L'/L(1) = +0.369876-0.105544i, |prime part (coset) - (Dirichlet)| = 5.4e-11, Re G = -549.495, |G| = 766.208
+      alpha=1 beta=1 (beta'=0) j=3 (bounded): eps = -1, share coefficient 0.0526; conductor  3507, L'/L(1) = +1.440495-0.000000i, |prime part (coset) - (Dirichlet)| = 5.5e-11, Re G = -1221.013, |G| = 1221.013
+      alpha=1 beta=0 j=4 (bounded): eps = -1, share coefficient 0.0526; conductor  1169, L'/L(1) = +0.369876+0.105544i, |prime part (coset) - (Dirichlet)| = 9.9e-11, Re G = -549.495, |G| = 766.208
+      alpha=1 beta=1 (beta'=0) j=5 (bounded): eps = -1, share coefficient 0.0526; conductor  3507, L'/L(1) = -0.633813-0.188916i, |prime part (coset) - (Dirichlet)| = 6.3e-11, Re G = +273.900, |G| = 403.895
+      alpha=1 beta=1 j=0 (bounded): eps = -1, share coefficient 1.0000; conductor   501, L'/L(1) = -0.320424+0.000000i, |prime part (coset) - (Dirichlet)| = 2.2e-11, Re G = +490.831, |G| = 490.831
+      alpha=1 beta=0 (beta'=1) j=1 (bounded): eps = -1, share coefficient 0.0526; conductor  1169, L'/L(1) = -0.137162-0.188260i, |prime part (coset) - (Dirichlet)| = 1.5e-11, Re G = +555.651, |G| = 843.662
+      alpha=1 beta=1 j=2 (bounded): eps = -1, share coefficient 0.0526; conductor  3507, L'/L(1) = +0.227466-0.341267i, |prime part (coset) - (Dirichlet)| = 5.3e-11, Re G = -207.954, |G| = 1151.564
+      alpha=1 beta=0 (beta'=1) j=3 (bounded): eps = -1, share coefficient 0.0526; conductor  1169, L'/L(1) = -0.772881+0.000000i, |prime part (coset) - (Dirichlet)| = 3.2e-11, Re G = -334.026, |G| = 334.026
+      alpha=1 beta=1 j=4 (bounded): eps = -1, share coefficient 0.0526; conductor  3507, L'/L(1) = +0.227466+0.341267i, |prime part (coset) - (Dirichlet)| = 9.8e-11, Re G = -207.954, |G| = 1151.564
+      alpha=1 beta=0 (beta'=1) j=5 (bounded): eps = -1, share coefficient 0.0526; conductor  1169, L'/L(1) = -0.137162+0.188260i, |prime part (coset) - (Dirichlet)| = 2.9e-11, Re G = +555.651, |G| = 843.662
+      combination sum_Psi0 eps * coefficient * G(x): -510.421689 (imaginary part +6.5e-11)
+      formula sum_xi c_xi (G_xi + G_xi.chi_q - G_xi.chi_d - G_xi.chi_q.chi_d)(x): -510.421689
+      kept part G_cyc psi(x) = -0.060989; sqrt(x) = 316.228; max |G| over the 18 bounded characters: 1221.013

@@ -169,7 +169,7 @@ concepts:
           ∀ D : D7, UnfBF D ∧ EvalBF D ∧ UnfFB D ∧ DoubleStep D ∧ LastLaw D ∧ IT D ∧ ContrLaw D ∧ SeeLast D := by
       ```
 
-      `GlobalTheory.RowChain.iter_colPer` (`.../TwistedOperators/QEqColPer.lean`) uses it. Whether these declarations lie in the dependency cone of the final theorems is not yet confirmed ([[seesaw-statement-question]]).
+      `GlobalTheory.RowChain.iter_colPer` (`.../TwistedOperators/QEqColPer.lean`) uses it. Whether these declarations lie in the dependency cone of the final theorems is not yet confirmed ([[seesaw-along-chain]]).
 
   vandiver-weakening-idea:
     note: |-

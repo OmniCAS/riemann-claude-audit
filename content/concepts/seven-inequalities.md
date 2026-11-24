@@ -103,7 +103,7 @@ R_u+E_u&\le m\sum_\tau a_\tau\bigl(\log a_\tau-1-\log\Omega\bigr)-A\log T_u+mAg+
 定理本身只是实数之间的加权平均与代入，在这里完整证明；引理 1 是 Arakelov 次数的经典计算。抽象地看这七个不等式没有内容，内容全在于其中的数是一条真实的 theta 提升链的格不变量。这条路线声称在后面各部对实际的格证明它们；在这里它们是接口陈述中的假设（[接口陈述与联系数据的存在](#/book/x-interface)）：
 
 1. (A1) 损失：惰性素数处的局部超出量至多比增益多出显式的损失，即增益在每个惰性位处支配截断信用之和（[损失与 Hecke 算子的非退化](#/book/i-loss)，[[link-condition-lg]]）。
-2. (A2) 除过的格的斜率：\(N_u\) 的斜率比基格多出增益与局部项，这是引理 1 对除过的格的应用加上余长度的估计（[惰性素数处的增益](#/book/i-gain)，[[hecke-nondegeneracy]]）。
+2. (A2) 除过的格的斜率：\(N_u\) 的斜率比基格多出增益与局部项，这是引理 1 对除过的格的应用（[[divisibility-link-condition]] 的引理 2）加上余长度的估计；其中的增益是闭公式定义的数，不用提升的可除性（[损失与 Hecke 算子的非退化](#/book/i-loss)，[[hecke-nondegeneracy]]）。
 3. (A3) 框架定理：周期配对是整的，\(B_u(N_u)\subset R^\vee\)，并对全部词满足一个平均的斜率不等式，形式上是 [[bost-slope-inequality]] 的平均（[近正交与框架定理](#/book/a-frame)，[[frame-theorem]]）；整性来自惰性素数处 theta 核的可除性（[惰性素数处的增益](#/book/i-gain)），配对 \(B_u\) 等于一个非零常数乘以与一个 Poincaré 级数的内积（[[bessel-identity]]），这由 theta 积分的恒等式推出（[沿链的 seesaw 恒等式](#/book/w-seesaw)）；在 [[column-chain]] 的假设 (W) 之下，它读作 Bessel 周期。
 4. (A4) 高度与目标：配对的阿基米德大小至多是 \(m\) 倍接近 \(\sum_\tau \log\Gamma(a_\tau)\) 的量，用 CM 周期度量，连同目标格斜率的上界（[周期映射的高度与 CM 周期](#/book/a-heights)，[尖点形式格的协体积](#/book/a-covolume)）。\(\operatorname{ph}(a_\tau)\) 前的因子 \(m\) 是 \(m\) 次提升各在周期映射的高度中贡献一份；误差 \(e_4\) 中扭位处的损失由 Tate–Shafarevich 群的窗口界控制（[Tate–Shafarevich 群的窗口界](#/book/gal-sha)）。
 5. (A5)–(A7) 局部项、水平与基格的簿记，由记录的构造提供（[整结构与记录](#/book/w-records)）。

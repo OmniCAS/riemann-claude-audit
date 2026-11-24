@@ -51,7 +51,7 @@ T_m\circ\cdots\circ T_1(\Lambda_0)\subset p^{e_1+\cdots+e_m}\Lambda_m .
 
 ## 在本问题中的作用
 
-链是[链的记账](#/book/part-chain)的主角（[[column-chain]]）。可除性沿链相加，给出七个不等式中关于增益的一侧；每一步在周期映射的高度中贡献一份 \(\operatorname{ph}(a_t)\)，其中 \(\operatorname{ph}(y)=y\log y-y\)，与 \(\log\Gamma(y+1)\) 只差低阶项，两侧的主项因此同时乘以 \(m\) 而相消，误差的两种形状 \(x/m\) 与 \(m\) 在 \(m\approx\sqrt x\) 处平衡，链长 \(m\) 扮演 Stepanov 方法中消失阶的角色（[[seven-inequalities]]、[[iterated-lifts-multiplicity-idea]]）。单次提升在惰性素数处的可除性是[有限位上的可除性](#/book/part-inert)一部的内容（[[theta-kernel-integrality-inert]]），链两端的联系是沿链的 seesaw 恒等式（[[seesaw-along-chain]]、[[theta-in-construction]]）。
+链是[链的记账](#/book/part-chain)的主角（[[column-chain]]）。可除性沿链复合（[[column-chain]] 的命题 1 是它的初等形式），给出周期配对的整性 \(B_u(N_u)\subset R^\vee\)，即七个不等式中 (A3) 的前提；关于增益的 (A1)、(A2) 不用它（[[divisibility-link-condition]]）；每一步在周期映射的高度中贡献一份 \(\operatorname{ph}(a_t)\)，其中 \(\operatorname{ph}(y)=y\log y-y\)，与 \(\log\Gamma(y+1)\) 只差低阶项，两侧的主项因此同时乘以 \(m\) 而相消，误差的两种形状 \(x/m\) 与 \(m\) 在 \(m\approx\sqrt x\) 处平衡，链长 \(m\) 扮演 Stepanov 方法中消失阶的角色（[[seven-inequalities]]、[[iterated-lifts-multiplicity-idea]]）。单次提升在惰性素数处的可除性是[有限位上的可除性](#/book/part-inert)一部的内容（[[theta-kernel-integrality-inert]]），链两端的联系是沿链的 seesaw 恒等式（[[seesaw-along-chain]]、[[separation-of-functionals]]）。
 
 ## 常见误区
 

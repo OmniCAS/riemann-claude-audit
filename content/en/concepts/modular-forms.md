@@ -4,7 +4,7 @@ Let \(k\) be an integer and \(\Gamma\subset\mathrm{SL}_2(\mathbb Z)\) a congruen
 \[
 f\Bigl(\frac{a\tau+b}{c\tau+d}\Bigr)=(c\tau+d)^k f(\tau)\qquad\text{for all }\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma,
 \]
-and \(f\) is holomorphic at every cusp: for every \(\gamma\in\mathrm{SL}_2(\mathbb Z)\), \((c\tau+d)^{-k}f(\gamma\tau)\) has an expansion \(\sum_{n\ge0}a_nq^{n/h}\) with non-negative powers only, \(q=e^{2\pi i\tau}\). If the constant term vanishes at every cusp, \(f\) is a **cusp form** ([[cusp-forms]]). A modular form with character \(\chi\) has \(\chi(d)(c\tau+d)^kf(\tau)\) on the right; in half-integral weight \((c\tau+d)^k\) is replaced by the automorphy factor of the theta function ([[theta-series]]). The modular forms of weight \(k\) form a finite-dimensional space \(M_k(\Gamma)\), and multiplication makes \(\bigoplus_kM_k(\Gamma)\) a graded ring.
+and \(f\) is holomorphic at every cusp: for every \(\gamma\in\mathrm{SL}_2(\mathbb Z)\), \((c\tau+d)^{-k}f(\gamma\tau)\) has an expansion \(\sum_{n\ge0}a_nq^{n/h}\) with non-negative powers only, \(q=e^{2\pi i\tau}\). If the constant term vanishes at every cusp, \(f\) is a **cusp form** ([[modular-forms]]). A modular form with character \(\chi\) has \(\chi(d)(c\tau+d)^kf(\tau)\) on the right; in half-integral weight \((c\tau+d)^k\) is replaced by the automorphy factor of the theta function ([[theta-series]]). The modular forms of weight \(k\) form a finite-dimensional space \(M_k(\Gamma)\), and multiplication makes \(\bigoplus_kM_k(\Gamma)\) a graded ring.
 
 For \(\Gamma=\mathrm{SL}_2(\mathbb Z)\) and even \(k\ge4\), the **Eisenstein series**
 \[

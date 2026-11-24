@@ -68,7 +68,7 @@ a\Bigl(\frac1{p-1}-\frac1{p^2-1}\Bigr)=\frac{ap}{p^2-1}=a\Bigl(\frac1p+\frac1{p^
 
 ## 在本问题中的作用
 
-信用是这条路线中可除性的主项。惰性素数处修正的 theta 核是整的（[[theta-kernel-integrality-inert]]），赋值估计给出以信用为主项的整除指数（[[valuation-estimate-inert]]）；沿提升链复合时这些指数相加（[[column-chain]]）。命题 3 把截断信用对惰性素数的和换成 \(\Lambda(n)(1-\chi(n))\) 加权的斜坡和，这就是[[inert-prime-identity]]把可除性变成函数 \(G-G_\chi\) 的第一步；在宿主域上，节点随位处变化，同样的计算给出[[balance-identity|平衡恒等式]]。记账中的不等式 (A1) 说可除性的增益在每个惰性位处支配这些截断信用之和，只差显式的损失（[[seven-inequalities]]、[[link-condition-lg]]）。
+信用是这条路线中可除性的主项。惰性素数处修正的 theta 核是整的（[[theta-kernel-integrality-inert]]），赋值估计给出以信用为主项的整除指数（[[valuation-estimate-inert]]）；复合映射的可除性在惰性位处整条链的一个模型上一次得到，指数是各次提升之和减去损失，[[column-chain]] 的命题 1 是它的初等形式（[[divisibility-link-condition]]）。命题 3 把截断信用对惰性素数的和换成 \(\Lambda(n)(1-\chi(n))\) 加权的斜坡和，这就是[[inert-prime-identity]]把可除性变成函数 \(G-G_\chi\) 的第一步；在宿主域上，节点随位处变化，同样的计算给出[[balance-identity|平衡恒等式]]。记账中的不等式 (A1) 说可除性的增益在每个惰性位处支配这些截断信用之和，只差显式的损失（[[seven-inequalities]]、[[link-condition-lg]]）。
 
 ## 出处
 

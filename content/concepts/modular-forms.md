@@ -4,7 +4,7 @@
 \[
 f\Bigl(\frac{a\tau+b}{c\tau+d}\Bigr)=(c\tau+d)^k f(\tau)\qquad\text{对一切 }\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma,
 \]
-并且 \(f\) 在每个尖点全纯：对每个 \(\gamma\in\mathrm{SL}_2(\mathbb Z)\)，\((c\tau+d)^{-k}f(\gamma\tau)\) 有只含非负幂的展开 \(\sum_{n\ge0}a_nq^{n/h}\)，\(q=e^{2\pi i\tau}\)。若在每个尖点常数项都为 \(0\)，\(f\) 称为**尖形式**（[[cusp-forms]]）。带特征 \(\chi\) 的模形式把右边换成 \(\chi(d)(c\tau+d)^kf(\tau)\)；半整数权要把 \((c\tau+d)^k\) 换成 theta 函数的自守因子（[[theta-series]]）。权 \(k\) 的模形式构成有限维空间 \(M_k(\Gamma)\)，乘法使 \(\bigoplus_kM_k(\Gamma)\) 成为分次环。
+并且 \(f\) 在每个尖点全纯：对每个 \(\gamma\in\mathrm{SL}_2(\mathbb Z)\)，\((c\tau+d)^{-k}f(\gamma\tau)\) 有只含非负幂的展开 \(\sum_{n\ge0}a_nq^{n/h}\)，\(q=e^{2\pi i\tau}\)。若在每个尖点常数项都为 \(0\)，\(f\) 称为**尖形式**（[[modular-forms]]）。带特征 \(\chi\) 的模形式把右边换成 \(\chi(d)(c\tau+d)^kf(\tau)\)；半整数权要把 \((c\tau+d)^k\) 换成 theta 函数的自守因子（[[theta-series]]）。权 \(k\) 的模形式构成有限维空间 \(M_k(\Gamma)\)，乘法使 \(\bigoplus_kM_k(\Gamma)\) 成为分次环。
 
 对 \(\Gamma=\mathrm{SL}_2(\mathbb Z)\) 与偶数 \(k\ge4\)，**Eisenstein 级数**
 \[

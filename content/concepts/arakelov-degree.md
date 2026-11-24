@@ -52,7 +52,7 @@
 \[
 \mu(N_u)=\mu(M)+\sum_w\frac{2\log N(\mathfrak p_w)}{n_K}\Bigl(k_w-\frac{\operatorname{len}_u(w)}{\operatorname{rk}M}\Bigr),
 \]
-这是不等式 (A2) 的出发点：提升的可除性被放进格 \(N_u\)，变成斜率的增加（[[slope-modification-finite-places]]、[[twisted-lattice-slopes]]）。
+这是不等式 (A2) 的出发点：提升的可除性被放进格 \(N_u\)，变成斜率的增加（[[slope-modification-finite-places]]、[[slope-modification-finite-places]]）。
 
 ## 出处
 

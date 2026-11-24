@@ -836,12 +836,12 @@ parts:
       \(a/(p-1)\)，二者之差就是信用 \(ap/(p^2-1)\)。其中只出现 \(p\) 的奇数次幂，这是惰性素数的标志。
 
 
-      路线在 theta 核上实现这一点。在惰性素数 \(p\ge5\) 处，提升的 theta 核是一个 \(p\) 整幂级数乘以一个显式的指数因子；其中的配对对 \(\mathbb Q_{p^2}\) 的 Frobenius 是半线性的，这迫使只出现奇数次移位（[[theta-kernel-integrality-inert]]）。[[valuation-estimate-inert|赋值估计]]给出以信用为主项的整除指数；沿链复合之后，除过的格被周期配对整地映入目标格的对偶，这给出记账中的不等式
-      (A4)。可除性只在一个子格上成立，子格的余长度由 [[hecke-nondegeneracy|Hecke 算子的非退化]]控制；增益在每个惰性位处支配局部的超出量，只差显式的损失，这给出 (A1) 与 (A2)。
+      路线在 theta 核上实现这一点。在惰性素数 \(p\ge5\) 处，提升的 theta 核是一个 \(p\) 整幂级数乘以一个显式的指数因子；其中的配对对 \(\mathbb Q_{p^2}\) 的 Frobenius 是半线性的，这迫使只出现奇数次移位（[[theta-kernel-integrality-inert]]）。[[valuation-estimate-inert|赋值估计]]给出以信用为主项的整除指数；沿链复合之后，除过的格被周期配对整地映入目标格的对偶：这正是记账中
+      (A3) 背后的整性假设，链接条件把它与 (A4) 打包在一起。可除性只在一个子格上成立，子格的余长度由 [[hecke-nondegeneracy|Hecke 算子的非退化]]控制；增益在每个惰性位处支配局部的超出量，只差显式的损失，这给出 (A1) 与 (A2)；增益的链接条件是在全部核映射为零时证明的，所以 (A1)、(A2) 不用赋值估计。
 
 
-      需要的背景在本部开头两章：复乘、Hecke 特征与 Hecke 算子，形式群与 \(p\) 可除群，以及一点 \(p\) 进 Hodge 理论。修正 theta 核的整性没有已知的先例。计算的例子也提醒人小心：双纽线正弦的导数显示出奇数半部分，而 \(E_4\) 在 CM 点 \(i\) 处的 Taylor 系数只有 \(2n/(p^2-1)\) 的速率；路线中的增益来自大权重下 theta
-      核的赋值估计，而不是来自一个 CM 点上的单个导数。'
+      需要的背景在本部开头一章：复乘、Hecke 特征与 Hecke 算子，以及高为 2 的形式群；\(p\) 进 Hodge 理论只在 Galois 一侧用到。修正 theta 核的整性在多变量的情形没有已知的先例。计算的例子也提醒人小心：双纽线正弦的导数显示出奇数半部分，而 \(E_4\) 在 CM 点 \(i\) 处的 Taylor 系数只有 \(2n/(p^2-1)\) 的速率；路线中的增益来自大权重下
+      theta 核的赋值估计，而不是来自一个 CM 点上的单个导数。'
     en: 'This part explains where the divisibility comes from. Derivatives of functions on an elliptic curve with complex multiplication are divisible by primes to smooth exponents. At a prime \(p\) inert
       in \(\mathbb Q(\sqrt{-d})\) the CM curve has supersingular reduction, its formal group has height two, and its logarithm looks like \(X+X^{p^2}/p+X^{p^4}/p^2+\cdots\). The inverse series loses about
       \(a/(p^2-1)\) in valuation, an \(a\)-th derivative multiplies by \(a!\), whose valuation is about \(a/(p-1)\), and the difference is the credit \(ap/(p^2-1)\). Only odd powers of \(p\) occur, and
@@ -850,93 +850,65 @@ parts:
 
       The route realises this on theta kernels. At an inert prime \(p\ge5\) the theta kernel of a lift is a \(p\)-integral power series times an explicit exponential factor; the pairing in that factor is
       semilinear for the Frobenius of \(\mathbb Q_{p^2}\), and this forces only odd shifts to occur ([[theta-kernel-integrality-inert]]). [[valuation-estimate-inert|The valuation estimate]] gives divisibility
-      exponents whose main term is the credit; after composition along the chain, the period pairing maps the divided lattices integrally into the dual of the target lattice, which gives the inequality
-      (A4) of the accounting. The divisibility holds only on a sublattice, whose colength is controlled by [[hecke-nondegeneracy|the non-degeneracy of Hecke operators]]; at every inert place the gains dominate
-      the local excess up to explicit losses, which gives (A1) and (A2).
+      exponents whose main term is the credit; after composition along the chain, the period pairing maps the divided lattices integrally into the dual of the target lattice: this is the integrality hypothesis
+      behind (A3) of the accounting, which the link condition packages together with (A4). The divisibility holds only on a sublattice, whose colength is controlled by [[hecke-nondegeneracy|the non-degeneracy
+      of Hecke operators]]; at every inert place the gains dominate the local excess up to explicit losses, which gives (A1) and (A2); the link condition of the gains is proved with all kernel maps zero,
+      so (A1) and (A2) do not use the valuation estimate.
 
 
-      The background is in the first two chapters of this part: complex multiplication, Hecke characters and Hecke operators, formal groups and \(p\)-divisible groups, and a little \(p\)-adic Hodge theory.
-      The integrality of the corrected theta kernel has no known precedent. The computed examples call for care: the derivatives of the lemniscate sine show the odd half, whereas the Taylor coefficients
-      of \(E_4\) at the CM point \(i\) only grow at the rate \(2n/(p^2-1)\); in the route the gain comes from the valuation estimate for theta kernels at large weights, not from a single derivative at one
-      CM point.'
+      The background is in the first chapter of this part: complex multiplication, Hecke characters and Hecke operators, and formal groups of height two; \(p\)-adic Hodge theory is used only on the Galois
+      side. The integrality of the corrected theta kernel has no known precedent in several variables. The computed examples call for care: the derivatives of the lemniscate sine show the odd half, whereas
+      the Taylor coefficients of \(E_4\) at the CM point \(i\) only grow at the rate \(2n/(p^2-1)\); in the route the gain comes from the valuation estimate for theta kernels at large weights, not from
+      a single derivative at one CM point.'
   chapters:
   - id: i-bg-cm
     title:
-      zh: 复乘与 Hecke 算子
-      en: Complex multiplication and Hecke operators
+      zh: 复乘与形式群
+      en: Complex multiplication and formal groups
     background: true
     spine: parts/04-finite/16-background.tex
     intro:
-      zh: 这一章讲绝对 Galois 群与 CM 类型、代数 Hecke 特征与射线类域、复乘与复乘主定理、奇异模与 CM 椭圆曲线的 Hecke 特征，以及尖点形式与 Hecke 算子。CM 曲线在惰性素数处的约化是超奇异的，这正是信用只出现在惰性素数处的原因；椭圆曲线本身在[椭圆曲线、模形式与自守形式](#/book/c-bg-reps)一章。
-      en: This chapter covers the absolute Galois group and CM types, algebraic Hecke characters and ray class fields, complex multiplication and its main theorem, singular moduli and the Hecke characters
-        of CM elliptic curves, and cusp forms and Hecke operators. A CM curve has supersingular reduction at the inert primes, and this is why the credit appears only at inert primes; elliptic curves themselves
-        are in the chapter on [elliptic curves, modular forms and automorphic forms](#/book/c-bg-reps).
+      zh: 这一章讲绝对 Galois 群、复乘与复乘主定理（含奇异模）、代数 Hecke 特征与 CM 曲线、Hecke 算子，以及形式群与它的高。CM 曲线在惰性素数处的约化是超奇异的，形式群的高为 2，这正是信用只出现在惰性素数处的原因。CM 类型、射线类域与尖点形式分别在 [[cm-fields]]、[[global-class-field-theory]] 与 [[modular-forms]]；椭圆曲线本身在[椭圆曲线、模形式与自守形式](#/book/c-bg-reps)一章。
+      en: This chapter covers absolute Galois groups, complex multiplication and its main theorem (with singular moduli), algebraic Hecke characters and CM curves, Hecke operators, and formal groups and
+        their height. A CM curve has supersingular reduction at the inert primes and its formal group has height two, which is why the credit appears only at inert primes. CM types, ray class fields and
+        cusp forms are in [[cm-fields]], [[global-class-field-theory]] and [[modular-forms]]; elliptic curves themselves are in the chapter on [elliptic curves, modular forms and automorphic forms](#/book/c-bg-reps).
     sections:
     - absolute-galois-group
-    - cm-types
-    - algebraic-hecke-characters
-    - ray-class-fields
     - complex-multiplication
     - main-theorem-cm
-    - singular-moduli
     - cm-hecke-characters
-    - cusp-forms
     - hecke-operators
-    - infinite-galois-theory
-  - id: i-bg-formal
-    title:
-      zh: 形式群与 \(p\) 可除群
-      en: Formal groups and p-divisible groups
-    background: true
-    spine: parts/04-finite/16-background.tex
-    intro:
-      zh: 这一章讲形式群与它的高，\(\ell\) 进 Galois 表示与分圆特征，Fontaine 的周期环，Hodge–Tate 权与 de Rham、晶体、半稳定表示，棱镜 \(F\) 晶体，以及 \(p\) 可除群与 Dieudonné 理论。惰性素数处的信用 \(ap/(p^2-1)\) 来自高为 2 的形式群；后面 Tate–Shafarevich 群的局部计算也要用到这里的
-        \(p\) 进 Hodge 理论。
-      en: This chapter covers formal groups and their height, \(\ell\)-adic Galois representations and the cyclotomic character, Fontaine's period rings, Hodge–Tate weights and de Rham, crystalline and
-        semistable representations, prismatic \(F\)-crystals, and \(p\)-divisible groups with their Dieudonné theory. The credit \(ap/(p^2-1)\) at an inert prime comes from a formal group of height two;
-        the local computations for Tate–Shafarevich groups later use the \(p\)-adic Hodge theory of this chapter as well.
-    sections:
     - formal-groups-height
-    - l-adic-galois-representations
-    - cyclotomic-character-tate-twists
-    - period-rings
-    - hodge-tate-weights
-    - de-rham-crystalline-semistable
-    - prismatic-f-crystals
-    - p-divisible-groups
   - id: i-gain
     title:
       zh: 惰性素数处的增益
       en: The gain at inert primes
     spine: parts/04-finite/17-gain.tex
     intro:
-      zh: 这一章解释记账中信用的来源。在惰性素数 \(p\ge5\) 处，一次提升的 theta 核是 \(\exp(-\Upsilon)\) 乘以一个 \(p\) 整幂级数，其中 \(\Upsilon\) 由一个对 Frobenius 半线性的配对构成；因此在权为 \(\alpha\) 的顶上取值时，核被 \(p\) 整除到以 \(\alpha p/(p^2-1)\) 为主项的指数。提升复合时指数相加，除过的格
-        \(N_u\) 被周期配对整地映入目标格的对偶，这就是不等式 (A4)。
+      zh: 这一章解释记账中信用的来源。在惰性素数 \(p\ge5\) 处，一次提升的 theta 核是 \(\exp(-\Upsilon)\) 乘以一个 \(p\) 整幂级数，其中 \(\Upsilon\) 由一个对 Frobenius 半线性的配对构成；因此在权为 \(\alpha\) 的顶上取值时，核被 \(p\) 整除到以 \(\alpha p/(p^2-1)\) 为主项的指数。这条路线在链的一个模型上一次证明复合映射的可除性，指数是各次提升的贡献之和；除过的格
+        \(N_u\) 被周期配对整地映入目标格的对偶：这是记账中 (A3) 背后的整性假设，链接条件把它与 (A4) 打包在一起。
       en: 'This chapter explains the source of the credit in the accounting. At an inert prime \(p\ge5\) the theta kernel of a lift is \(\exp(-\Upsilon)\) times a \(p\)-integral power series, where \(\Upsilon\)
         is built from a pairing that is semilinear for the Frobenius; so when it is evaluated at a top of weight \(\alpha\), the kernel is divisible by \(p\) to an exponent with main term \(\alpha p/(p^2-1)\).
-        The exponents add up when the lifts are composed, and the period pairing maps the divided lattice \(N_u\) integrally into the dual of the target lattice: this is the inequality (A4).'
+        The route proves the divisibility of the composite in one step, on a model of the chain, with exponent the sum of the contributions of the lifts, and the period pairing maps the divided lattice
+        \(N_u\) integrally into the dual of the target lattice: this is the integrality hypothesis behind (A3) of the accounting, which the link condition packages together with (A4).'
     sections:
     - theta-kernel-integrality-inert
     - valuation-estimate-inert
     - divisibility-link-condition
     - load-bearing-b-divisibility
-    - twisted-lattice-slopes
-    - division-package
-    - division-package-construction
   - id: i-loss
     title:
       zh: 损失与 Hecke 算子的非退化
       en: The loss and the non-degeneracy of Hecke operators
     spine: parts/04-finite/18-loss.tex
     intro:
-      zh: 可除性只在基格的一个子格上成立；若这个子格的余长度很大，指标就会吃掉增益。这一章证明余长度由 Frobenius 轨道上 Hecke 算子的非退化控制，并证明增益在每个惰性位处支配局部的超出量，只差显式的对数损失，这给出记账中的 (A1)；除过的格的斜率关系给出 (A2)。
-      en: The divisibility holds only on a sublattice of the base lattice, and if that sublattice had large colength the index would eat up the gain. This chapter shows that the colength is controlled by
-        the non-degeneracy of Hecke operators on Frobenius orbits, and that at every inert place the gains dominate the local excess up to explicit logarithmic losses, which gives (A1) of the accounting;
-        the relation between the slopes of the divided lattices gives (A2).
+      zh: 可除性只在基格的一个子格上成立；若这个子格的余长度很大，指标就会吃掉增益。这一章写出两条陈述：余长度由 Frobenius 轨道上 Hecke 算子的非退化控制；增益在每个惰性位处支配局部的超出量，只差显式的对数损失。它们给出记账中的 (A1) 与 (A2)。增益的链接条件是在全部核映射为零时证明的，所以 (A1)、(A2) 不用赋值估计；赋值估计只经由 (A3) 背后的整性进入。
+      en: 'The divisibility holds only on a sublattice of the base lattice, and if that sublattice had large colength the index would eat up the gain. This chapter states two things: the colength is controlled
+        by the non-degeneracy of Hecke operators on Frobenius orbits, and at every inert place the gains dominate the local excess up to explicit logarithmic losses. They give (A1) and (A2) of the accounting.
+        The link condition of the gains is proved with all kernel maps zero, so (A1) and (A2) do not use the valuation estimate; the valuation estimate enters only through the integrality behind (A3).'
     sections:
     - hecke-nondegeneracy
     - link-condition-lg
-    - loss-condition-from-lg
 - id: part-archimedean
   title:
     zh: 阿基米德侧
@@ -1140,6 +1112,7 @@ parts:
     - poitou-tate-duality
     - tate-shafarevich-groups
     - unramified-orthogonality
+    - cyclotomic-character-tate-twists
   - id: gal-bg-iwasawa
     title:
       zh: 分圆域与 Iwasawa 理论
@@ -1255,6 +1228,12 @@ parts:
     - wach-modules
     - weil-group
     - local-ramification
+    - l-adic-galois-representations
+    - period-rings
+    - hodge-tate-weights
+    - de-rham-crystalline-semistable
+    - prismatic-f-crystals
+    - p-divisible-groups
   - id: gal-bg-selmer
     title:
       zh: Selmer 群、Euler 系与代数 \(K\) 理论
@@ -1443,8 +1422,8 @@ parts:
     zh: Seesaw 恒等式与整结构
     en: Seesaw identities and integral structures
   intro:
-    zh: '链的两端要接起来：可除性在链的第一步证明，而格 \(N_u\) 与周期配对 \(B_u\) 是用链最后一步的周期定义的。连接两端的是一族 seesaw 恒等式。由 Kudla 的 seesaw 原理，\(m\) 次迭代提升的 Bessel 周期等于各列周期的迭代积分，每步差一个显式常数（[[seesaw-along-chain]]），于是周期之间的线性关系可以从链顶传到链底；在非拟分裂的酉群上，两个空间的
-      theta 积分成比例。对定号群，所有周期积分都是有限和；由分支律的重数一，这些恒等式自然取“相差一个非零常数”的形式。
+    zh: '链的两端要接起来：可除性在链的第一步证明，而格 \(N_u\) 与周期配对 \(B_u\) 是用链最后一步的周期定义的。连接两端的是一族 seesaw 恒等式。由 seesaw 原理，记录一侧 theta 链的 \(m\) 次迭代提升的 Bessel 周期等于各列周期的迭代积分，每两步差一个显式常数（[[seesaw-along-chain]]）；对可除性一侧的链，这一读法以核的认同
+      (W) 为条件。于是周期之间的线性关系可以从链顶传到链底；在非拟分裂的酉群上，两个空间的 theta 积分成比例。对定号塔上的周期，积分都是有限和；由分支律的重数一，这些恒等式自然取“相差一个非零常数”的形式。
 
 
       记账中的不等式比较格的斜率，所以链中每个自守形式空间都要有整结构，提升与配对都要保持它。因为塔中的群是定号的，整性可以在 CM 点上检验：在好的 CM 点处，theta 核是格的一个陪集上的经典短 theta 级数，乘以一个与水平无关的 \(\ell\) 的幂后是整的（[[cm-point-theta-kernels]]）；系数再从大的 Galois 域下降到定义域。记录把每个尺度上的格、高度、水平与局部项连同它们之间的关系收集在一起，记账所需的数据就从这些记录中读出。
@@ -1452,10 +1431,11 @@ parts:
 
       需要的背景是 Howe 对偶与 seesaw 对偶，在本部第一章；周期、Bessel 周期与 GGP 周期在[椭圆曲线、模形式与自守形式](#/book/c-bg-reps)一章。'
     en: 'The two ends of the chain must be joined: the divisibility is proved at the first step of the chain, whereas the lattice \(N_u\) and the period pairing \(B_u\) are defined through the periods at
-      the last step. What connects the two ends is a family of seesaw identities. By Kudla''s seesaw principle, the Bessel period of the \(m\)-fold iterated lift equals an iterated integral of the periods
-      of the columns, up to an explicit constant at each step ([[seesaw-along-chain]]), so linear relations between periods pass from the top of the chain to the bottom; on a unitary group that is not quasi-split,
-      the theta integrals attached to two spaces are proportional. For definite groups all period integrals are finite sums, and by the multiplicity one of the branching law these identities naturally take
-      the form “equal up to a non-zero constant”.
+      the last step. What connects the two ends is a family of seesaw identities. By the seesaw principle, the Bessel period of the \(m\)-fold iterated lift of the theta chain on the records side equals
+      an iterated integral of the periods of the columns, up to an explicit constant at every double step ([[seesaw-along-chain]]); for the chain on the divisibility side this reading is conditional on
+      the identification of kernels (W). So linear relations between periods pass from the top of the chain to the bottom; on a unitary group that is not quasi-split, the theta integrals attached to two
+      spaces are proportional. For periods along the definite tower the integrals are finite sums, and by the multiplicity one of the branching law these identities naturally take the form “equal up to
+      a non-zero constant”.
 
 
       The inequalities of the accounting compare slopes of lattices, so every space of automorphic forms in the chain needs an integral structure, which the lifts and pairings must respect. Since the groups
@@ -1469,14 +1449,14 @@ parts:
   chapters:
   - id: w-bg
     title:
-      zh: Howe 对偶与 seesaw 对偶
-      en: Howe duality and seesaw duality
+      zh: Seesaw 对偶
+      en: Seesaw duality
     background: true
     spine: parts/07-seesaw/28-seesaw.tex
     intro:
-      zh: 这一章讲 Howe 对偶与 seesaw 对偶：两对约化对偶对排成“跷跷板”时，两种 theta 提升的内积相等。这是沿链的 seesaw 恒等式的经典原型。
-      en: 'This chapter covers Howe duality and seesaw duality: when two reductive dual pairs form a “seesaw”, the inner products of the two theta lifts are equal. This is the classical prototype of the
-        seesaw identities along the chain.'
+      zh: 这一章讲 seesaw 对偶：两对约化对偶对排成“跷跷板”时，两种 theta 提升的周期互相交换。这是沿链的 seesaw 恒等式的经典原型；Howe 对偶见[[local-theta-correspondence]]。
+      en: 'This chapter covers seesaw duality: when two reductive dual pairs form a “seesaw”, the periods of the two theta lifts are exchanged. This is the classical prototype of the seesaw identities along
+        the chain; Howe duality is in [[local-theta-correspondence]].'
     sections:
     - seesaw-duality
   - id: w-seesaw
@@ -1485,38 +1465,32 @@ parts:
       en: Seesaw identities along the chain
     spine: parts/07-seesaw/28-seesaw.tex
     intro:
-      zh: 由 seesaw 原理，迭代提升的 Bessel 周期是各列周期的迭代积分。这一章沿整条链陈述这一恒等式，每两步差一个显式常数，并由此得到 Bessel 恒等式：一个词的周期配对与基数据的 Bessel 泛函只差等距与非零标量。另一条输入是非拟分裂酉群上 theta 积分的比例关系；两者都没有已知的先例，最后一节讨论 seesaw 陈述在论证中的确切位置。
+      zh: 由 seesaw 原理，迭代提升的 Bessel 周期是各列周期的迭代积分。这一章沿整条链陈述这一恒等式，每两步差一个显式常数，另写 Bessel 恒等式：一个词的周期配对等于非零常数乘以与一个 Poincaré 级数的内积，读作 Bessel 周期以 (W) 为条件。另一条输入是非拟分裂酉群上 theta 积分的比例关系；两者都没有已知的先例。seesaw 恒等式以两种形式进入最终定理的依赖闭包：迭代积分的形式经由记录一侧行的构造进入，关系传递的形式进入
+        theta 积分恒等式，从而进入 Bessel 恒等式。
       en: 'By the seesaw principle, the Bessel period of an iterated lift is an iterated integral of the periods of the columns. This chapter states the identity along the whole chain, with an explicit
-        constant at every double step, and derives the Bessel identity: the period pairing of a word and the Bessel functional of the base data differ only by isometries and a non-zero scalar. The other
-        input is the proportionality of theta integrals on unitary groups that are not quasi-split; neither has a known precedent, and the last section discusses where exactly the seesaw statement sits
-        in the argument.'
+        constant at every double step, and states the Bessel identity: the period pairing of a word is a non-zero constant times an inner product with a Poincaré series, whose reading as a Bessel period
+        is conditional on (W). The other input is the proportionality of theta integrals on unitary groups that are not quasi-split; neither has a known precedent. The seesaw identity enters the dependency
+        closure of the final theorems in two forms: the iterated-integral form through the construction of the rows on the records side, and the relation-transport form through the theta-integral identity
+        and hence the Bessel identity.'
     sections:
     - bessel-identity
     - seesaw-along-chain
     - theta-integral-agreement
-    - seesaw-statement-question
   - id: w-records
     title:
       zh: 整结构与记录
       en: Integral structures and the records
     spine: parts/07-seesaw/29-records.tex
     intro:
-      zh: 这一章讲链中自守形式空间的整结构：CM 点上 theta 核的整性、系数的 Galois 下降、泛函的分离与行的有理性。然后说明记录与数据族怎样在窗口的每个尺度上由“套件”组装起来，以及记账所需的全部假设怎样被逐一满足。
+      zh: 这一章讲链中自守形式空间的整结构：CM 点上 theta 核的整性、系数的 Galois 下降、泛函的分离与行的有理性。然后说明记录与数据族怎样在窗口的每个尺度上由“套件”组装起来，以及这条路线怎样声称记账所需的假设被逐一满足。
       en: 'This chapter treats the integral structures on the spaces of automorphic forms of the chain: the integrality of theta kernels at CM points, the Galois descent of the coefficients, the separation
-        of functionals and the rationality of rows. It then explains how records and families are assembled from “kits” at every scale of a window, and how the hypotheses that the accounting needs are met
-        one by one.'
+        of functionals and the rationality of rows. It then explains how records and families are assembled from “kits” at every scale of a window, and how the route claims that the hypotheses the accounting
+        needs are met one by one.'
     sections:
     - cm-point-theta-kernels
     - descent-integral-forms
-    - integral-structure-gluing-idea
     - separation-of-functionals
-    - bundle-points
-    - generating-conditions
-    - filling-the-list
-    - row-rationality-grid
-    - existence-of-points
     - kits-and-family-assembly
-    - theta-in-construction
     - unitary-group-hypotheses
 - id: part-host
   title:
@@ -2492,6 +2466,7 @@ parts:
     - universes-zfc-strength
 
 aliases:
+  i-bg-formal: i-bg-cm
   an-chebyshev: s-chebyshev
   an-levels: s-reduction
   an-reduction: s-reduction
@@ -2552,7 +2527,7 @@ aliases:
   pgal-deformation: gal-bg-reps
   pgal-galois-reps: gal-bg-reps
   pgal-llc: gal-bg-reps
-  pgal-p-adic-hodge: i-bg-formal
+  pgal-p-adic-hodge: gal-bg-reps
   pgal-shimura: a-bg-shimura
   pgeo-arakelov: o-bg-lattices
   pgeo-arith-intersection: a-bg-arakelov

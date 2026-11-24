@@ -67,7 +67,7 @@ So the inert-prime identity is the exact bridge, the lemma on the credit is the 
 ## Where this is in the book
 
 - [The sum over inert primes](#/book/c-inert): [[inert-prime-credit]], [[inert-prime-identity]], [[balance-identity]].
-- [Formal groups and p-divisible groups](#/book/i-bg-formal): [[formal-groups-height]]; [complex multiplication and Hecke operators](#/book/i-bg-cm): [[complex-multiplication]].
+- [Complex multiplication and formal groups](#/book/i-bg-cm): [[formal-groups-height]], [[complex-multiplication]].
 - [The gain at inert primes](#/book/i-gain): [[theta-kernel-integrality-inert]], [[valuation-estimate-inert]], [[load-bearing-b-divisibility]].
 - [Heights of the period maps and the CM period](#/book/a-heights): [[cm-mean-period]].
 - The idea in outline: [[invariant-derivation-cm-idea]]; for a general reader: [new “integers”: CM curves and inert primes](#/ideas-cm-integers).

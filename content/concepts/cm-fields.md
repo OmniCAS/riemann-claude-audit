@@ -1,6 +1,6 @@
 ## 定义
 
-一切嵌入都是实嵌入的数域称为**全实域**（totally real field）。数域 \(E\) 称为 **CM 域**（CM field），如果它是某个全实域 \(F\) 的二次扩张，并且是全复域（[[number-field]]）。这时 \(F\) 是 \(E\) 的最大全实子域，记作 \(E^+\)。等价地，\(E=F(\sqrt{-\delta})\)，其中 \(\delta\in F\) **全正**：对 \(F\) 的每个嵌入 \(\tau\)，\(\tau(\delta)>0\)。\(E\) 的一个 **CM 型**是一半嵌入的集合 \(\Phi\)，使 \(\Phi\) 与它的复共轭 \(\bar\Phi\) 恰好分拆全部嵌入（[[cm-types]]）。
+一切嵌入都是实嵌入的数域称为**全实域**（totally real field）。数域 \(E\) 称为 **CM 域**（CM field），如果它是某个全实域 \(F\) 的二次扩张，并且是全复域（[[number-field]]）。这时 \(F\) 是 \(E\) 的最大全实子域，记作 \(E^+\)。等价地，\(E=F(\sqrt{-\delta})\)，其中 \(\delta\in F\) **全正**：对 \(F\) 的每个嵌入 \(\tau\)，\(\tau(\delta)>0\)。\(E\) 的一个 **CM 型**是一半嵌入的集合 \(\Phi\)，使 \(\Phi\) 与它的复共轭 \(\bar\Phi\) 恰好分拆全部嵌入（[[cm-fields]]）。
 
 命题 1（复共轭居中）。设 \(E\) 是 CM 域，\(c\) 是 \(E/E^+\) 的非平凡自同构。则对 \(E\) 的每个嵌入 \(\sigma\colon E\to\mathbb C\) 与每个 \(x\in E\)，
 \[
@@ -32,7 +32,7 @@ CM 域上可以谈 Hermite 型。设 \(a_1,\dots,a_n\in F\)，令 \(h(x,y)=\sum_
 
 ## 在本问题中的作用
 
-这条路线中的 theta 提升在 CM 扩张 \(E/E^+\) 上的 Hermite 空间的酉群之间进行；这些空间是全正定的，所以酉群在每个实位上紧，自守形式只是有限个格类上的函数（[[hermitian-spaces]]、[[definite-unitary-groups]]、[[iterated-theta-lifts]]）。正定性也让格在每个复位上有一个 Hermite 度量，这是斜率的出发点（[[hermitian-lattices]]）。宿主域是交换 CM 域，次数 \(4n\) 随尺度增长（\(n=c\,2^e\)，\(c\) 整除 \(\psi\) 的阶；对 \(\zeta\)，\(c=1\)），复共轭对应 \((\mathbb Z/N)^\times\) 中的 \(-1\)；提升的核是定义在 \(\operatorname{Hom}(\mathbb C^{N_j},\mathbb C^{N_{j+1}})^\Phi\) 上的 theta 函数，\(\Phi\) 是一个 CM 型（[[chi-field]]、[[cm-types]]）。
+这条路线中的 theta 提升在 CM 扩张 \(E/E^+\) 上的 Hermite 空间的酉群之间进行；这些空间是全正定的，所以酉群在每个实位上紧，自守形式只是有限个格类上的函数（[[hermitian-spaces]]、[[definite-unitary-groups]]、[[iterated-theta-lifts]]）。正定性也让格在每个复位上有一个 Hermite 度量，这是斜率的出发点（[[hermitian-lattices]]）。宿主域是交换 CM 域，次数 \(4n\) 随尺度增长（\(n=c\,2^e\)，\(c\) 整除 \(\psi\) 的阶；对 \(\zeta\)，\(c=1\)），复共轭对应 \((\mathbb Z/N)^\times\) 中的 \(-1\)；提升的核是定义在 \(\operatorname{Hom}(\mathbb C^{N_j},\mathbb C^{N_{j+1}})^\Phi\) 上的 theta 函数，\(\Phi\) 是一个 CM 型（[[chi-field]]、[[cm-fields]]）。
 
 ## 出处
 

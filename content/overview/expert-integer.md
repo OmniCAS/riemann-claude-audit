@@ -67,7 +67,7 @@ v_p\bigl(a!\,c_a\bigr)\ \ge\ \frac{a-s_p(a)}{p-1}-\frac{a-1}{p^2-1}\ =\ \frac{ap
 ## 书中对应的章节
 
 - [惰性素数上的和](#/book/c-inert)：[[inert-prime-credit]]、[[inert-prime-identity]]、[[balance-identity]]。
-- [形式群与 \(p\) 可除群](#/book/i-bg-formal)：[[formal-groups-height]]；[复乘与 Hecke 算子](#/book/i-bg-cm)：[[complex-multiplication]]。
+- [复乘与形式群](#/book/i-bg-cm)：[[formal-groups-height]]、[[complex-multiplication]]。
 - [惰性素数处的增益](#/book/i-gain)：[[theta-kernel-integrality-inert]]、[[valuation-estimate-inert]]、[[load-bearing-b-divisibility]]。
 - [周期映射的高度与 CM 周期](#/book/a-heights)：[[cm-mean-period]]。
 - 思想的概述：[[invariant-derivation-cm-idea]]；一般读者的版本：[新的“整数”：CM 曲线与惰性素数](#/ideas-cm-integers)。

@@ -36,7 +36,7 @@ l(X)=X+\frac{X^{p^2}}p+\frac{X^{p^4}}{p^2}+\cdots .
 
 路线的修补逐一针对这三个缺陷 {{status:paper}}。针对取整，把单个数换成格之间的线性映射，可除性按秩平均，不再对每个素数各取整一次；映射的矩阵元是定号酉群上 theta 级数在原点的导数（[[theta-series]]、[[iterated-theta-lifts]]）。针对只有惰性素数，在宿主域上对特征求平均，把 \(G-G_\chi\) 换成所需的正组合（[从 zeta 函数到整个特征族](#/ideas-family)）。针对大小，theta 级数是 Gauss 型的，范数由 Gauss 积分算出，例如 Fock 模型中 \(\|z^a\|^2=a!\)，于是大小约为 \(\sqrt{a!}\)；格的体积由 [[siegel-mass-formula|Siegel 质量公式]]与 CM 周期控制。可除性与大小的比较由斜率不等式完成，重数由提升的链提供，见[用 theta 提升链代替重数](#/ideas-chain-slopes)。一份只讲 \(\zeta\) 的导读把这一比较写成一条主不等式（[[seven-inequalities]]），它本身仍取自 Lean（[[load-bearing-b-divisibility]]）{{status:unverified}}。
 
-这些机制在第四部展开：[需要的背景：复乘与 Hecke 算子](#/book/i-bg-cm)、[需要的背景：形式群与 \(p\) 可除群](#/book/i-bg-formal)、[惰性素数处的可除性](#/book/i-gain)；惰性素数上的和见[惰性素数上的和](#/book/c-inert)，CM 周期与高度见[周期映射的高度与 CM 周期](#/book/a-heights)。
+这些机制在第四部展开：[复乘与形式群](#/book/i-bg-cm)、[惰性素数处的增益](#/book/i-gain)；惰性素数上的和见[惰性素数上的和](#/book/c-inert)，CM 周期与高度见[周期映射的高度与 CM 周期](#/book/a-heights)。
 
 ## 出处
 

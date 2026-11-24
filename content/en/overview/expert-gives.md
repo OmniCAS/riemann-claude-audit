@@ -58,7 +58,7 @@ The exponent is then decided by a balance. If the problem has size \(x\), the on
 - The prototype over finite fields and the path quadric of the announcement: [Stepanov's method over finite fields](#/book/o-stepanov), [[stepanov-method]], [[function-field-analogy]], [[path-quadric-idea]].
 - The balance: [the seven inequalities and the exponent one half](#/book/c-accounting), [[three-error-shapes]]; [[iterated-lifts-multiplicity-idea]] in [the idea of the proof](#/book/g-idea).
 - The plus part and its specialisation: [the plus parts and automorphic congruences](#/book/gal-plus), [[plus-part-bound-p]]; the reading in \(K\)-theory: [the window bound for Tate–Shafarevich groups](#/book/gal-sha), [[k-theory-reading]], [[sha-window-bound-v]].
-- The identification of the kernels: [seesaw identities along the chain](#/book/w-seesaw), [[seesaw-along-chain]], [[seesaw-statement-question]].
+- The identification of the kernels: [seesaw identities along the chain](#/book/w-seesaw), [[seesaw-along-chain]], [[seesaw-along-chain]].
 - Open questions: [assessment and open questions](#/book/ap-assessment), [[open-questions]].
 - For a general reader: [further: toy models, by-products and generalisations](#/ideas-explorations), [what is new, and how experts see it](#/ideas-novelty).
 

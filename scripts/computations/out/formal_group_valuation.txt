@@ -1,0 +1,34 @@
+1. The inverse g of the model logarithm l(X) = sum_j X^(p^(2j)) / p^j
+   p = 3: degrees a = 1 + k(p^2 - 1) <= 1201 (151 non-zero coefficients); v_p(g_a) + (a - 1)/(p^2 - 1) = v_p(E_a) >= 0, with equality exactly at a = [1, 9, 81, 729]
+      E = sum_j (-1)^j W^(p^(2j)) mod p: True (E_a is a p-adic unit only at a = p^(2j), where it is (-1)^j mod p)
+      direct rational computation of g up to degree 201 agrees with E_a / p^k: True
+      g_1, g_9, g_17, g_25 = 1, -1/3, 1, -13/3; g_81 = 70625246302/59049
+   p = 5: degrees a = 1 + k(p^2 - 1) <= 1201 (51 non-zero coefficients); v_p(g_a) + (a - 1)/(p^2 - 1) = v_p(E_a) >= 0, with equality exactly at a = [1, 25, 625]
+      E = sum_j (-1)^j W^(p^(2j)) mod p: True (E_a is a p-adic unit only at a = p^(2j), where it is (-1)^j mod p)
+   p = 7: degrees a = 1 + k(p^2 - 1) <= 1201 (26 non-zero coefficients); v_p(g_a) + (a - 1)/(p^2 - 1) = v_p(E_a) >= 0, with equality exactly at a = [1, 49]
+      E = sum_j (-1)^j W^(p^(2j)) mod p: True (E_a is a p-adic unit only at a = p^(2j), where it is (-1)^j mod p)
+2. Derivatives T_a = t^(a)(0) of the formal exponential t(z), a <= 601
+   C1: y^2 = x^3 - x, CM by Z[i]: 151 non-zero T_a (a = 1 mod 4); T_1.. = T_1 = 1, T_5 = 48, T_9 = 48384, T_13 = 281014272; agrees with t = -2P/P' (g2 = 4, g3 = 0) up to degree 61: True
+   inert p =  3: (i) min of v_p(c_a) + (a-1)/(p^2-1) = +0.0000 (attained at a = [1, 9, 81]); (ii) min slack of the credit lemma over a > 1 = +0.0000 (a = 9); v_p(T_a) - a p/(p^2-1) in [-0.8750 (a = 5), +2.6250 (a = 433)]; a = 101: v_p(T_a) = 37, bound 35.50, credit 37.88
+   inert p =  7: (i) min of v_p(c_a) + (a-1)/(p^2-1) = +0.0000 (attained at a = [1, 49]); (ii) min slack of the credit lemma over a > 1 = +0.0000 (a = 49); v_p(T_a) - a p/(p^2-1) in [-0.9792 (a = 41), +0.9375 (a = 453)]; a = 101: v_p(T_a) = 14, bound 13.92, credit 14.73
+   inert p = 11: (i) min of v_p(c_a) + (a-1)/(p^2-1) = +0.0000 (attained at a = [1, 121]); (ii) min slack of the credit lemma over a > 1 = +0.0000 (a = 121); v_p(T_a) - a p/(p^2-1) in [-0.9917 (a = 109), +1.1083 (a = 577)]; a = 101: v_p(T_a) = 9, bound 8.17, credit 9.26
+   inert p = 19: (i) min of v_p(c_a) + (a-1)/(p^2-1) = +0.0000 (attained at a = [1, 361]); (ii) min slack of the credit lemma over a > 1 = +0.0000 (a = 361); v_p(T_a) - a p/(p^2-1) in [-0.9972 (a = 341), +0.9028 (a = 305)]; a = 101: v_p(T_a) = 5, bound 4.72, credit 5.33
+   inert p = 23: (i) min of v_p(c_a) + (a-1)/(p^2-1) = +0.0000 (attained at a = [1, 529]); (ii) min slack of the credit lemma over a > 1 = +0.0000 (a = 529); v_p(T_a) - a p/(p^2-1) in [-0.9981 (a = 505), +1.6458 (a = 77)]; a = 101: v_p(T_a) = 4, bound 3.81, credit 4.40
+   split p =  5: min of v_p(c_a) + (a-1)/(p-1) = +0.0000 (height-one bound holds); min of v_p(c_a) + (a-1)/(p^2-1) = -123.0000 (height-two bound fails); p | T_a for 0 of 151 a, max v_p(T_a) = 0 (a = 601)
+   split p = 13: min of v_p(c_a) + (a-1)/(p-1) = +0.0000 (height-one bound holds); min of v_p(c_a) + (a-1)/(p^2-1) = -45.4286 (height-two bound fails); p | T_a for 0 of 151 a, max v_p(T_a) = 0 (a = 601)
+   split p = 17: min of v_p(c_a) + (a-1)/(p-1) = +0.0000 (height-one bound holds); min of v_p(c_a) + (a-1)/(p^2-1) = -34.9306 (height-two bound fails); p | T_a for 0 of 151 a, max v_p(T_a) = 0 (a = 601)
+   C2: y^2 = x^3 + 1, CM by Z[zeta_3]: 101 non-zero T_a (a = 1 mod 6); T_1.. = T_1 = 1, T_7 = -2160, T_13 = 821145600, T_19 = -5005309427712000; agrees with t = -2P/P' (g2 = 0, g3 = -4) up to degree 61: True
+   inert p =  5: (i) min of v_p(c_a) + (a-1)/(p^2-1) = +0.0000 (attained at a = [1, 25]); (ii) min slack of the credit lemma over a > 1 = +0.0000 (a = 25); v_p(T_a) - a p/(p^2-1) in [-0.9583 (a = 19), +1.7917 (a = 601)]; a = 103: v_p(T_a) = 21, bound 19.75, credit 21.46
+   inert p = 11: (i) min of v_p(c_a) + (a-1)/(p^2-1) = +0.0000 (attained at a = [1, 121]); (ii) min slack of the credit lemma over a > 1 = +0.0000 (a = 121); v_p(T_a) - a p/(p^2-1) in [-0.9917 (a = 109), +0.9583 (a = 415)]; a = 103: v_p(T_a) = 9, bound 8.15, credit 9.44
+   inert p = 17: (i) min of v_p(c_a) + (a-1)/(p^2-1) = +0.0000 (attained at a = [1, 289]); (ii) min slack of the credit lemma over a > 1 = +0.0000 (a = 289); v_p(T_a) - a p/(p^2-1) in [-0.9965 (a = 271), +1.9618 (a = 475)]; a = 103: v_p(T_a) = 6, bound 5.65, credit 6.08
+   inert p = 23: (i) min of v_p(c_a) + (a-1)/(p^2-1) = +0.0000 (attained at a = [1, 529]); (ii) min slack of the credit lemma over a > 1 = +0.0000 (a = 529); v_p(T_a) - a p/(p^2-1) in [-0.9981 (a = 505), +1.6610 (a = 421)]; a = 103: v_p(T_a) = 4, bound 3.81, credit 4.49
+   inert p = 29: (i) min of v_p(c_a) + (a-1)/(p^2-1) = +0.0000 (attained at a = [1]); (ii) min slack of the credit lemma over a > 1 = +0.0071 (a = 7); v_p(T_a) - a p/(p^2-1) in [-0.9845 (a = 463), +1.1512 (a = 517)]; a = 103: v_p(T_a) = 3, bound 2.88, credit 3.56
+   split p =  7: min of v_p(c_a) + (a-1)/(p-1) = +0.0000 (height-one bound holds); min of v_p(c_a) + (a-1)/(p^2-1) = -85.6250 (height-two bound fails); p | T_a for 0 of 101 a, max v_p(T_a) = 0 (a = 601)
+   split p = 13: min of v_p(c_a) + (a-1)/(p-1) = +0.0000 (height-one bound holds); min of v_p(c_a) + (a-1)/(p^2-1) = -45.4286 (height-two bound fails); p | T_a for 0 of 101 a, max v_p(T_a) = 0 (a = 601)
+   split p = 19: min of v_p(c_a) + (a-1)/(p-1) = +0.0000 (height-one bound holds); min of v_p(c_a) + (a-1)/(p^2-1) = -30.3667 (height-two bound fails); p | T_a for 0 of 101 a, max v_p(T_a) = 0 (a = 601)
+3. The sigma function of C1 (g2 = 4, g3 = 0; s2 = 0, so it is the normalised theta function), a <= 241
+   sigma^(a)(0) for a = 1, 5, 9, 13, 17, 21: 1, -2, -36, 552, 5136, 5146848
+   p =  3: a = 101: v_p(sigma^(a)(0)) = 13, v_p(T_a) = 37, credit 37.9; a = 241: v_p(sigma^(a)(0)) = 28, v_p(T_a) = 91, credit 90.4; min of v_p(sigma^(a)(0)) - credit = -62.38 (a = 241)
+   p =  7: a = 101: v_p(sigma^(a)(0)) = 3, v_p(T_a) = 14, credit 14.7; a = 241: v_p(sigma^(a)(0)) = 4, v_p(T_a) = 35, credit 35.1; min of v_p(sigma^(a)(0)) - credit = -31.15 (a = 241)
+   p = 11: a = 101: v_p(sigma^(a)(0)) = 1, v_p(T_a) = 9, credit 9.3; a = 241: v_p(sigma^(a)(0)) = 1, v_p(T_a) = 22, credit 22.1; min of v_p(sigma^(a)(0)) - credit = -21.09 (a = 241)
+   sigma is t e^(-phi(t)): its derivatives fall short of the credit; t itself satisfies the credit lemma.

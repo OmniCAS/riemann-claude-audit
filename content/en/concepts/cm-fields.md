@@ -1,6 +1,6 @@
 ## Definition
 
-A number field all of whose embeddings are real is **totally real**. A number field \(E\) is a **CM field** if it is a quadratic extension of a totally real field \(F\) and is itself totally complex ([[number-field]]). Then \(F\) is the largest totally real subfield of \(E\), written \(E^+\). Equivalently, \(E=F(\sqrt{-\delta})\) with \(\delta\in F\) **totally positive**: \(\tau(\delta)>0\) for every embedding \(\tau\) of \(F\). A **CM type** of \(E\) is a set \(\Phi\) of half of the embeddings such that \(\Phi\) and its complex conjugate \(\bar\Phi\) partition all embeddings ([[cm-types]]).
+A number field all of whose embeddings are real is **totally real**. A number field \(E\) is a **CM field** if it is a quadratic extension of a totally real field \(F\) and is itself totally complex ([[number-field]]). Then \(F\) is the largest totally real subfield of \(E\), written \(E^+\). Equivalently, \(E=F(\sqrt{-\delta})\) with \(\delta\in F\) **totally positive**: \(\tau(\delta)>0\) for every embedding \(\tau\) of \(F\). A **CM type** of \(E\) is a set \(\Phi\) of half of the embeddings such that \(\Phi\) and its complex conjugate \(\bar\Phi\) partition all embeddings ([[cm-fields]]).
 
 Proposition 1 (complex conjugation is central). Let \(E\) be a CM field and \(c\) the non-trivial automorphism of \(E/E^+\). Then for every embedding \(\sigma\colon E\to\mathbb C\) and every \(x\in E\),
 \[
@@ -32,7 +32,7 @@ A non-example: \(\mathbb Q(\sqrt[3]2,\sqrt{-3})\) is a totally complex Galois ex
 
 ## Role in this problem
 
-The theta lifts of the route take place between unitary groups of Hermitian spaces over a CM extension \(E/E^+\). These spaces are totally positive definite, so the unitary groups are compact at every real place and automorphic forms are functions on finitely many classes of lattices ([[hermitian-spaces]], [[definite-unitary-groups]], [[iterated-theta-lifts]]). Definiteness also gives every lattice a Hermitian metric at each complex place, which is where slopes start ([[hermitian-lattices]]). The host field is an abelian CM field of degree \(4n\) growing with the scale (\(n=c\,2^e\) with \(c\) dividing the order of \(\psi\); \(c=1\) for \(\zeta\)), with complex conjugation corresponding to \(-1\in(\mathbb Z/N)^\times\); the kernels of the lifts are theta functions on \(\operatorname{Hom}(\mathbb C^{N_j},\mathbb C^{N_{j+1}})^\Phi\) for a CM type \(\Phi\) ([[chi-field]], [[cm-types]]).
+The theta lifts of the route take place between unitary groups of Hermitian spaces over a CM extension \(E/E^+\). These spaces are totally positive definite, so the unitary groups are compact at every real place and automorphic forms are functions on finitely many classes of lattices ([[hermitian-spaces]], [[definite-unitary-groups]], [[iterated-theta-lifts]]). Definiteness also gives every lattice a Hermitian metric at each complex place, which is where slopes start ([[hermitian-lattices]]). The host field is an abelian CM field of degree \(4n\) growing with the scale (\(n=c\,2^e\) with \(c\) dividing the order of \(\psi\); \(c=1\) for \(\zeta\)), with complex conjugation corresponding to \(-1\in(\mathbb Z/N)^\times\); the kernels of the lifts are theta functions on \(\operatorname{Hom}(\mathbb C^{N_j},\mathbb C^{N_{j+1}})^\Phi\) for a CM type \(\Phi\) ([[chi-field]], [[cm-fields]]).
 
 ## Sources
 

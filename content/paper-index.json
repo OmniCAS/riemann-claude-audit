@@ -243,7 +243,7 @@
    "section 4.2": [],
    "section 4.3": [],
    "section 4.4": [],
-   "section 4.5": ["seven-inequalities", "divisibility-link-condition", "loss-condition-from-lg", "load-bearing-b-divisibility", "link-condition-lg", "theta-kernel-integrality-inert", "valuation-estimate-inert", "hecke-nondegeneracy"],
+   "section 4.5": ["seven-inequalities", "divisibility-link-condition", "link-condition-lg", "load-bearing-b-divisibility", "theta-kernel-integrality-inert", "valuation-estimate-inert", "hecke-nondegeneracy"],
    "section 4.6": [
     "frame-theorem",
     "package-pc1-local-hodge-tate",
@@ -263,20 +263,7 @@
     "near-orthogonality-theorem-s",
     "loss-at-twisted-places"
    ],
-   "section 4.7": [
-    "top-condition",
-    "bessel-identity",
-    "theta-integral-agreement",
-    "master-hypothesis-list",
-    "package-pc4-finite-place-seesaw",
-    "package-pc7-small-leaves",
-    "theta-in-construction",
-    "seesaw-statement-question",
-    "package-pc6-record-construction",
-    "seesaw-along-chain",
-    "cm-point-theta-kernels",
-    "descent-integral-forms"
-   ],
+   "section 4.7": ["top-condition", "bessel-identity", "theta-integral-agreement", "master-hypothesis-list", "package-pc4-finite-place-seesaw", "package-pc7-small-leaves", "separation-of-functionals", "seesaw-along-chain", "package-pc6-record-construction", "cm-point-theta-kernels", "descent-integral-forms"],
    "chapter 5": [
     "balance-identity",
     "load-bearing-c-identification"
@@ -698,11 +685,11 @@
     "iterated-lifts-multiplicity-idea"
    ],
    "item 15": [
-    "integral-structure-gluing-idea"
+    "descent-integral-forms"
    ],
    "item 16": [
     "relative-trace-formula",
-    "integral-structure-gluing-idea",
+    "descent-integral-forms",
     "relative-trace-formula-idea"
    ],
    "item 17": [
