@@ -1,6 +1,151 @@
 \chapter{Complex analysis and integral transforms}\label{ch:p-tools}\SiteChapter{p-tools}
 
-This chapter collects the tools from complex analysis and integral transforms used in the later chapters: the Mellin and Laplace transforms, Perron's formula, moving contours, isolated zeros and Cauchy's estimates.
+This chapter collects the tools from complex analysis and integral transforms used in the later chapters: the Mellin and Laplace transforms, Perron's formula, moving contours, isolated zeros and Cauchy's estimates. Perron's formula and the shift of contours produce the explicit formula of Chapter~\ref{ch:p-primes}; the Borel--Carath\'eodory inequality gives the local estimates for $\zeta'/\zeta$ behind the zero-free region of Chapter~\ref{ch:p-known}; the Mellin transform of the ramp weight is the starting point of the smoothed Chebyshev functions of Chapter~\ref{ch:chebyshev}; and Landau's theorem, the Cauchy estimates and the choice of a nearest pole are the ingredients of the windowed criterion of Chapter~\ref{ch:landau}. Standard references are \cite{ahlfors1979} for complex analysis, \cite{widder1941} for the Laplace transform, and \cite{montgomery-vaughan2007} and \cite{titchmarsh1986} for Dirichlet series and their inversion.
+
+\section{The Mellin and Laplace transforms}\label{sec:tools-transforms}
+
+Let $f$ be locally integrable on $(0,\infty)$. Its \emph{Mellin transform} is $\mathcal Mf(s)=\int_0^\infty f(y)y^{s-1}\,dy$, at every $s$ where the integral converges absolutely. If $f(y)=O(y^{-a})$ as $y\to0$ and $f(y)=O(y^{-b})$ as $y\to\infty$, with $a<b$, it converges absolutely and is holomorphic in the strip $a<\Re s<b$: on a compact subset of the strip the bounds at the two ends give an integrable majorant even after multiplication by a power of $\log y$, which allows differentiation under the integral sign. For $d>0$ the substitution $v=dy$ gives $\mathcal M[f(d\,\cdot)](s)=d^{-s}\mathcal Mf(s)$, so a sum of dilates becomes a Dirichlet series $\sum_na_nn^{-s}$ whenever absolute convergence permits termwise integration; for instance, $\sum_{n\ge1}e^{-ny}=(e^y-1)^{-1}$ gives $\mathcal M[(e^y-1)^{-1}](s)=\Gamma(s)\zeta(s)$ for $\Re s>1$. The multiplicative convolution $(f\star g)(y)=\int_0^\infty f(y/t)g(t)\,dt/t$ has transform $\mathcal Mf\cdot\mathcal Mg$ wherever both converge absolutely.
+
+For a function $H$ on $[1,\infty)$ we use the form $A(s)=\int_1^\infty H(x)x^{-s-1}\,dx$, the Mellin transform of $H(1/y)$ extended by zero to $y>1$. If $H(x)=O(x^\alpha)$, it converges absolutely for $\Re s>\alpha$. The function $x^\alpha$ has transform $1/(s-\alpha)$, and multiplying $H$ by $\log x$ amounts to applying $-d/ds$, so $x^\alpha\log x$ has transform $1/(s-\alpha)^2$: removing a double pole of a transform means subtracting a power times a logarithm from the function, which is why the smoothed Chebyshev function of Chapter~\ref{ch:chebyshev} subtracts $x\log x$. On a line $\Re s=c>\alpha$ the substitution $x=e^u$ makes $A(c+it)$ the Fourier transform of $H(e^u)e^{-cu}$, extended by zero to $u<0$. If $t\mapsto A(c+it)$ is integrable, Fourier inversion gives, at every continuity point $x>1$ of $H$,
+\[
+H(x)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}A(s)\,x^s\,ds .
+\]
+Under $x=e^u$ dilation becomes translation, and $A$ becomes a one-sided Laplace transform.
+
+\begin{definition}\label{def:tools-laplace}
+Let $g$ be locally integrable on $[0,\infty)$. Its \emph{Laplace transform} is $F(s)=\lim_{V\to\infty}\int_0^Vg(u)e^{-su}\,du$, wherever the limit exists. The \emph{abscissa of convergence} $\sigma_c\in[-\infty,\infty]$ is the infimum of the real parts of the points of convergence; the \emph{abscissa of absolute convergence} $\sigma_a\ge\sigma_c$ is defined in the same way with $|g|$ in place of $g$.
+\end{definition}
+\meta{def:tools-laplace}{std}{third}{nt}{}{(background; not part of the formal chain)}{}
+
+With $g(u)=H(e^u)$ we have $F=A$; the interval $[Y,Y^\lambda]$ becomes $[\log Y,\lambda\log Y]$, and $x^\theta$ becomes $e^{\theta u}$. If $g(u)=O(e^{au})$, then $\sigma_a\le a$.
+
+\begin{proposition}[the half-plane of convergence]\Std\label{prop:tools-laplace}
+If the Laplace integral of $g$ converges at $s_0$, it converges at every $s$ with $\Re s>\Re s_0$. Hence it converges for $\Re s>\sigma_c$ and diverges for $\Re s<\sigma_c$; $F$ is holomorphic in $\Re s>\sigma_c$, and there $F^{(k)}(s)=\int_0^\infty(-u)^kg(u)e^{-su}\,du$.
+\end{proposition}
+\begin{proof}
+The primitive $B(v)=\int_0^vg(u)e^{-s_0u}\,du$ is bounded. Integration by parts on $[0,V]$, followed by $V\to\infty$, gives
+\[
+F(s)=(s-s_0)\int_0^\infty B(u)\,e^{-(s-s_0)u}\,du\qquad(\Re s>\Re s_0),
+\]
+an integral that converges absolutely and locally uniformly; so $F$ is holomorphic in $\Re s>\Re s_0$, hence in $\Re s>\sigma_c$. The same integration by parts with the extra factor $(-u)^k$ (a polynomial times a decaying exponential is integrable) gives locally uniform convergence of the differentiated integral, and so the formula for $F^{(k)}$.
+\end{proof}
+\meta{prop:tools-laplace}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{widder1941}}
+
+The two abscissae can differ: for $g(u)=\sin(e^u)$, that is $\int_1^\infty v^{-s-1}\sin v\,dv$, integration by parts gives $\sigma_c=-1$, while $\sigma_a=0$. The continuation can also be holomorphic at the real boundary point: for $g(u)=e^u\cos u$, $F(s)=(s-1)/((s-1)^2+1)$ for $\Re s>1$, and $\sigma_c=1$ (at $s=1$ the truncated integral is $\sin V$), while $F$ is holomorphic at $1$ and has its poles at $1\pm i$. Landau's theorem (Section~\ref{sec:bg-mellin}) says that this cannot happen when $g\ge0$.
+
+Two uses recur. First, $\psi(e^u)=\sum_n\Lambda(n)\mathbf 1_{[\log n,\infty)}(u)$, and termwise integration gives, for $\Re s>1$,
+\[
+\int_0^\infty\bigl(\psi(e^u)-e^u\bigr)e^{-su}\,du=-\frac{\zeta'(s)}{s\,\zeta(s)}-\frac1{s-1},
+\]
+so a bound $\psi(x)-x=O(x^\theta)$ makes the right side holomorphic in $\Re s>\theta$: an error bound for the primes gives a zero-free half-plane (Chapter~\ref{ch:p-equivalents}). Second, $(-1)^k$ times the $k$-th Taylor coefficient of $F$ at a real $\sigma$ is $\int_0^\infty g(u)e^{-\sigma u}u^k/k!\,du$. If $|g(u)|\le Be^{au}$ and $\sigma>a$, the tails are controlled by the kernel $e^{-(\sigma-a)u}u^k/k!$, which, normalised to a density, has mean $(k+1)/(\sigma-a)$ and standard deviation $\sqrt{k+1}/(\sigma-a)$, since $\int_0^\infty u^ke^{-\lambda u}\,du=k!/\lambda^{k+1}$; for $\sigma-a=2$ and $k=99$ these are $50$ and $5$, and the window $[35,65]$ carries at least $\frac89$ of the mass. So a single high coefficient sees $g$ essentially on one logarithmic window: this is the mechanism of Chapter~\ref{ch:landau}.
+
+\section{Perron's formula}\label{sec:tools-perron}
+
+\begin{theorem}[Perron's formula]\Std\label{thm:tools-perron}
+Let the Dirichlet series $F(s)=\sum_{n\ge1}a_nn^{-s}$ converge absolutely on the line $\Re s=c>0$, and let $x>0$. Write $\sum'_{n\le x}$ for the sum in which the term $n=x$, if $x$ is an integer, has weight $\frac12$. Then
+\[
+\sideset{}{'}\sum_{n\le x}a_n=\lim_{T\to\infty}\frac1{2\pi i}\int_{c-iT}^{c+iT}F(s)\,\frac{x^s}s\,ds ,
+\]
+and for $T>0$ the truncated integral differs from the sum by at most
+\[
+C\sum_{n\ne x}|a_n|\Bigl(\frac xn\Bigr)^c\min\Bigl(1,\frac1{T|\log(x/n)|}\Bigr)+\frac c{\pi T}\,|a_x| ,
+\]
+with an absolute constant $C$, the last term occurring only when $x$ is an integer. If $c>1$, then with an absolutely convergent integral
+\[
+\sum_{n\le x}a_n\Bigl(\frac xn-1\Bigr)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}F(s)\,\frac{x^s}{s(s-1)}\,ds .
+\]
+\end{theorem}
+\begin{proof}
+Expanding $F$, it suffices to study the kernel $\frac1{2\pi i}\int_{c-iT}^{c+iT}y^s\,ds/s$ for $y=x/n$. With $v=\log y$, $1/(c+it)$ is the Fourier transform of $e^{-cv}\mathbf 1_{[0,\infty)}(v)$, and Fourier inversion with symmetric truncation shows that the kernel tends to $1$, $\frac12$ or $0$ according as $y>1$, $y=1$ or $y<1$. If $T|v|\ge1$, an integration by parts against $e^{itv}$ on each tail bounds the error by $O(y^c/(T|v|))$. If $0<T|v|<1$, compare the integral divided by $y^c$ with the case $v=0$, where it equals $\pi^{-1}\arctan(T/c)$, within $c/(\pi T)$ of $\frac12$; the inequality $|e^{itv}-1|\le|tv|$ bounds the difference by $T|v|/\pi$. Absolute convergence on the line allows integrating term by term, and as $T\to\infty$ the summable terms $|a_n|(x/n)^c$ dominate the error. For the ramp, $\frac1{2\pi i}\int_{(c)}y^s\,\frac{ds}{s(s-1)}=(y-1)_+$ for $y>0$: if $y>1$, shift the line to the left and collect the residues $y$ at $s=1$ and $-1$ at $s=0$; if $y<1$, shift it to the right, where $|y^s|\to0$ and there are no poles. The kernel is $O(|t|^{-2})$ on the line, which allows exchanging the integral and the series.
+\end{proof}
+\meta{thm:tools-perron}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{titchmarsh1986}; \cite{montgomery-vaughan2007}}
+
+In the error, the terms with $n<x/2$ or $n>2x$ contribute together at most
+\[
+\frac{Cx^c}{T\log2}\sum_n|a_n|n^{-c},
+\]
+while the terms within about $x/T$ of $x$ can only be bounded by the size of their coefficients. The ramp weight is continuous and vanishes at $n=x$, so its formula needs no half-weight convention; it inverts the Mellin transform of the ramp (Section~\ref{sec:bg-mellin}), on which the smoothed functions of Chapter~\ref{ch:chebyshev} are built.
+
+\section{Shifting contours}\label{sec:tools-contour}
+
+\begin{proposition}[shifting the line of integration]\Std\label{prop:tools-shift}
+Let $a<c$, let $f$ be meromorphic on a neighbourhood of the closed strip $a\le\Re s\le c$ with no poles on its two edges, and let $T>0$ be such that no pole has imaginary part $\pm T$. Then
+\[
+\frac1{2\pi i}\int_{c-iT}^{c+iT}f(s)\,ds=\frac1{2\pi i}\int_{a-iT}^{a+iT}f(s)\,ds+\sum_{\substack{a<\Re\rho<c\\|\Im\rho|<T}}\operatorname*{Res}_{s=\rho}f+\frac1{2\pi i}\Bigl(\int_{a+iT}^{c+iT}-\int_{a-iT}^{c-iT}\Bigr)f(s)\,ds ,
+\]
+the sum running over the distinct poles inside the rectangle.
+\end{proposition}
+\meta{prop:tools-shift}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{ahlfors1979}}
+
+This is the residue theorem for the rectangle. If the horizontal integrals tend to zero along a sequence of heights $T\to\infty$, one may pass to the limit along that sequence; the residue sum is then ordered by the expanding rectangles, and may be rearranged only if it converges absolutely.
+
+\emph{Example.} Take $F=-\zeta'/\zeta=\sum_n\Lambda(n)n^{-s}$ and $x=4$. The ramp sum is $S_\zeta(4)=\sum_{n\le4}\Lambda(n)(4/n-1)=\log2+\frac13\log3\approx1.0594$; the prime power $4$ has weight zero. The step version of Perron's formula gives instead $\Lambda(2)+\Lambda(3)+\frac12\Lambda(4)=\frac32\log2+\log3\approx2.1383$, against $\psi(4)=2\log2+\log3\approx2.4849$. Now shift the ramp integral, with integrand $f(s)=-\frac{\zeta'}{\zeta}(s)\frac{x^s}{s(s-1)}$, to the left. At $s=1$, with $w=s-1$, $-\zeta'/\zeta=w^{-1}-\gamma+O(w)$ (Chapter~\ref{ch:p-zeta}) and $x^s/(s(s-1))=x\,[w^{-1}+\log x-1+O(w)]$, so the double pole has residue $x(\log x-1-\gamma)$, about $-0.7637$ at $x=4$. At $s=0$ the residue is $\zeta'(0)/\zeta(0)=\log2\pi$. At a zero $\rho\ne0,1$ of multiplicity $m$ the residue is $m\,x^\rho/(\rho(1-\rho))$; the first trivial zero $s=-2$ gives $-4^{-2}/6=-\frac1{96}$. For the full shift one takes the left edge at $a=-2N-1$, at distance at least $1$ from the trivial zeros, where the logarithmic derivative of the functional equation gives $\zeta'/\zeta=O(\log(2+N+|t|))$, and heights $T$ at distance at least $c_0/\log T$ from all ordinates of zeros, where $\zeta'/\zeta=O(\log^2T)$ against a denominator of order $T^2$. Letting $T\to\infty$ and then $N\to\infty$ gives, for $x>1$,
+\[
+S_\zeta(x)=x(\log x-1-\gamma)+\log2\pi+\sum_\rho\frac{x^\rho}{\rho(1-\rho)}-\sum_{j\ge1}\frac{x^{-2j}}{2j(2j+1)},
+\]
+summed over the non-trivial zeros with multiplicity; the sum converges absolutely since $\sum_\rho|\rho|^{-2}<\infty$ \cite[Ch.~17]{davenport}. At $x=4$ the ramp sum minus the main term and $\log2\pi$ is about $-0.01484$: this is the total of the two sums over zeros, of which the first two trivial zeros contribute $-\frac1{96}$ and $-\frac1{5120}$. This is the explicit formula for $G$ quoted in Section~\ref{sec:explicit}.
+
+\section{Zeros and poles of holomorphic functions}\label{sec:tools-zeros}
+
+\begin{theorem}[identity theorem; multiplicities]\Std\label{thm:tools-identity}
+Let $U\subset\C$ be open and connected and $f$ holomorphic on $U$. If $f$ vanishes on a set with an accumulation point in $U$, then $f=0$ on $U$; so two holomorphic functions that agree on such a set agree on $U$. If $f\not\equiv0$ and $f(\rho)=0$, there are a unique integer $m\ge1$, the multiplicity, and a function $h$ holomorphic near $\rho$ with $h(\rho)\ne0$ and $f(s)=(s-\rho)^mh(s)$; hence
+\[
+\frac{f'}{f}(s)=\frac m{s-\rho}+\frac{h'}{h}(s).
+\]
+The same factorisation holds at a pole of a meromorphic function, with $m$ the negative of the order of the pole.
+\end{theorem}
+\begin{proof}
+At a zero $\rho$ let $m$ be the index of the first non-zero Taylor coefficient; factoring out $(s-\rho)^m$ gives $h$, which is non-zero on a small disc, so $\rho$ is isolated. If all Taylor coefficients vanish, $f=0$ near $\rho$. The set of points of $U$ near which $f$ vanishes identically is open; it is relatively closed, because at a limit point every derivative vanishes by continuity; so by connectedness it is empty or $U$. Differentiating the factorisation gives the formula for $f'/f$.
+\end{proof}
+\meta{thm:tools-identity}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{ahlfors1979}}
+
+So every compact subset of $U$ contains only finitely many zeros of $f\not\equiv0$, and analytic continuation is unique (Chapter~\ref{ch:p-zeta}). A zero of any multiplicity gives a \emph{simple} pole of the logarithmic derivative, with residue equal to the multiplicity, and the pole of $\zeta$ at $s=1$ gives $-\zeta'/\zeta$ the residue $+1$. This is why the zeros enter the explicit formula with their multiplicities, and why in Chapter~\ref{ch:chebyshev} a zero $\rho$ of multiplicity $m$ gives a simple pole with residue $-m/(\rho(\rho-1))$, which is positive for a real zero $0<\rho<1$; in a positive combination of transforms such residues add up without cancellation (Corollary~\ref{cor:positive}). Isolation also allows one to pick, in a closed disc, the poles nearest to its centre from a finite set (Lemma~\ref{lem:nearest}).
+
+\section{Cauchy's estimates}\label{sec:tools-cauchy}
+
+\begin{proposition}[Cauchy's estimates]\Std\label{prop:tools-cauchy}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item Let $f$ be holomorphic on $|s-c|<R$, continuous on the closed disc, and $|f|\le M$ on $|s-c|=R$. Then $|f^{(k)}(c)|/k!\le M/R^k$ for every $k\ge0$.
+\item Let $A$ be meromorphic on a neighbourhood of $|s-c|\le R$, with a single pole in the closed disc, a simple pole $p$ of residue $b$ with $0<|c-p|<R$, and put $Q(s)=A(s)-b/(s-p)$. Then
+\[
+\frac{(-1)^kA^{(k)}(c)}{k!}=\frac b{(c-p)^{k+1}}+E_k,\qquad|E_k|\le\frac{\max_{|s-c|=R}|Q(s)|}{R^k}.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) For $0<r<R$, Cauchy's formula $f^{(k)}(c)/k!=\frac1{2\pi i}\int_{|s-c|=r}f(s)(s-c)^{-k-1}\,ds$, the maximum principle ($|f|\le M$ inside the disc) and the length $2\pi r$ of the circle give the bound $M/r^k$; let $r\to R$. (b) The $k$-th derivative of $b/(s-p)$ at $c$ is $(-1)^kk!\,b/(c-p)^{k+1}$, and (a) applies to the holomorphic function $Q$.
+\end{proof}
+\meta{prop:tools-cauchy}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{ahlfors1979}}
+
+Relative to the main term, the error in (b) decreases like $(|c-p|/R)^k$: the size of the largest circle available decides the high-order coefficients. If two poles are tied for nearest, one subtracts both principal parts. If $A$ is real on the real axis, $c$ is real and the nearest poles are a conjugate pair $p,\overline p$ with residues $b,\overline b$, write $c-p=de^{i\varphi}$ and $b=|b|e^{i\alpha}$; the two principal parts contribute
+\[
+2|b|\,d^{-k-1}\cos\bigl(\alpha-(k+1)\varphi\bigr),
+\]
+of the same exponential size as a single pole, but with a cosine that can be small or negative. A one-sided lower bound therefore needs, besides the remainder bound, a choice of orders $k$ at which the cosine is positive and bounded away from zero; this is Lemma~\ref{lem:rotation}. For example, for $A=\zeta$ and $c=2$, $Q(s)=\zeta(s)-\frac1{s-1}=1-s\int_1^\infty\{x\}x^{-s-1}\,dx$ is holomorphic in $\Re s>0$ with $|Q(s)|\le1+|s|/\Re s$, so $M=8$ on $|s-2|=\frac32$. The $k$-th Taylor coefficient of $\zeta(2-w)$, which is $\sum_nn^{-2}(\log n)^k/k!\ge0$, therefore differs from $1$ by at most $8(\frac23)^k$, for instance by less than $0.139$ for $k=10$; removing the known pole makes the larger circle available.
+
+\section{The Borel--Carath\'eodory inequality}\label{sec:tools-bc}
+
+\begin{theorem}[Borel--Carath\'eodory]\Std\label{thm:tools-bc}
+Let $f$ be holomorphic on $|s-c|<R$ and continuous on the closed disc, and put $M=\max_{|s-c|=R}\Re f(s)-\Re f(c)$, so that $M\ge0$. Then for $0<r<R$
+\[
+\max_{|s-c|\le r}|f(s)-f(c)|\le\frac{2r}{R-r}\,M .
+\]
+\end{theorem}
+\begin{proof}
+Put $h=f-f(c)$, so that $h(c)=0$ and, by the maximum principle for $\Re h$, $\Re h\le M$ on the disc. If $M=0$, $\Re h$ attains its maximum at the interior point $c$, so $h$ is constant, hence $0$. If $M>0$, put $q=h/(2M-h)$. The denominator has real part at least $M$, and $|2M-h|^2-|h|^2=4M(M-\Re h)\ge0$ gives $|q|\le1$. Since $q(c)=0$, Schwarz's lemma gives $|q(s)|\le|s-c|/R$. Finally $h=2Mq/(1+q)$ and $|1+q|\ge1-|q|$ give $|h(s)|\le2M\frac{r/R}{1-r/R}=\frac{2r}{R-r}M$ for $|s-c|\le r$.
+\end{proof}
+\meta{thm:tools-bc}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{titchmarsh1939}}
+
+So an upper bound for the real part alone controls the whole function: if $f=\log L$ for a zero-free holomorphic $L$, then $\Re f=\log|L|$, and an upper bound for $|L|$ controls the change of $\log L$ on a smaller disc; Cauchy's estimate then bounds $L'/L$. For instance, on $|s-3|\le1$ the function $\zeta$ is holomorphic and zero-free with $|\zeta(s)|\le\zeta(2)$, so for the branch of $\log\zeta$ real at $3$,
+\[
+\max_{|s-3|\le1/2}|\log\zeta(s)-\log\zeta(3)|\le2\log\frac{\zeta(2)}{\zeta(3)}\approx0.6273,
+\]
+and Cauchy's estimate at radius $\frac12$ gives $|\zeta'(3)/\zeta(3)|\le4\log(\zeta(2)/\zeta(3))\approx1.2547$. When the disc contains zeros, one first divides by the factors $s-\rho$. For $c=2+it$ with $|t|\ge3$, applied to $\zeta(s)/\prod_{|\rho-c|\le3/2}(s-\rho)$ with the bound $O(\log(2+|t|))$ for the number of these zeros, the inequality and Cauchy's estimate yield
+\[
+\frac{\zeta'}{\zeta}(s)=\sum_{|\rho-c|\le3/2}\frac1{s-\rho}+O\bigl(\log(2+|t|)\bigr)\qquad(|s-c|\le\tfrac98).
+\]
+Combined with $3+4\cos v+\cos2v=2(1+\cos v)^2\ge0$, this local formula gives the classical zero-free region of width of order $1/\log|t|$ (Chapter~\ref{ch:p-known}); it is also the source of the bounds for $\zeta'/\zeta$ used in shifting contours, and it enters the proof of Hadamard's product theorem (Chapter~\ref{ch:p-zeta}).
 
 \section{Mellin transforms and Landau's theorem}\label{sec:bg-mellin}
 
@@ -34,6 +179,8 @@ This uses the Mellin transform $F_G$ of $G$, computed in Proposition~\ref{prop:m
 \end{proof}
 \meta{cor:one-sided}{std}{third}{rec}{Ru}{---}{\Ru~\S I.1}
 
+The proof works for any non-negative locally finite measure in place of $f(u)\,du$. For a Dirichlet series $\sum_na_nn^{-s}$ with $a_n\ge0$, put the mass $a_n$ at $u=\log n$: on the real axis convergence is then absolute, and a series with finite abscissa is singular at the real point $\sigma_c$. For example, if $\chi_4$ is the non-principal character modulo $4$, then $\zeta(s)L(s,\chi_4)=\sum_nb_nn^{-s}$ with $b_n=\sum_{d\mid n}\chi_4(d)\ge0$ and $b_{m^2}\ge1$, so the series diverges at $s=\frac12$. If $L(1,\chi_4)$ were $0$, it would cancel the pole of $\zeta$, the product would be entire, and the abscissa would be $-\infty$, a contradiction; so $L(1,\chi_4)\ne0$. Positivity is essential: $\sum_n(-1)^{n-1}n^{-s}$ has abscissa $0$, but its continuation $(1-2^{1-s})\zeta(s)$ is holomorphic at $0$, with value $\frac12$.
+
 The windowed version needed in this book cannot use the full half-line of $u$, and its proof replaces the monotone convergence argument by an estimate for single Taylor coefficients (Chapter~\ref{ch:landau}).
 
-\Expansion{mellin-transform,laplace-transform,perron-formula,contour-shift-residues,identity-theorem-isolated-zeros,cauchy-estimates,landau-nonnegative-coefficients,borel-caratheodory}{the English pages of the website chapter \cid{p-tools}, to be condensed.}
+\Concepts{mellin-transform,laplace-transform,perron-formula,contour-shift-residues,identity-theorem-isolated-zeros,cauchy-estimates,landau-nonnegative-coefficients,borel-caratheodory}

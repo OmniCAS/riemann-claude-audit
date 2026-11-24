@@ -1,5 +1,164 @@
 \chapter{The Riemann Hypothesis and the critical line}\label{ch:p-statement}\SiteChapter{p-statement}
 
-The zeros split into the trivial ones and the non-trivial zeros in the critical strip. This chapter states the Riemann Hypothesis, describes how the number of zeros grows, and introduces the tool for counting zeros on the critical line.
+The zeros split into the trivial ones and the non-trivial zeros in the critical strip. This chapter states the Riemann Hypothesis, describes how the number of zeros grows, and introduces the tool for counting zeros on the critical line. We first show that $\zeta$ does not vanish on $\Re s=1$, which confines the non-trivial zeros to the open strip, and then state the hypothesis with its first equivalent forms; further forms are in Chapter~\ref{ch:p-equivalents}, and the partial results in Chapter~\ref{ch:p-known}. The form ``no zeros in $\Re s>\frac12$'' is the one that the route sets out to prove for all Dirichlet $L$-functions (Definition~\ref{def:ZF}), and the reflection argument of Section~\ref{sec:statement-strip} reappears in the endgame (Chapter~\ref{ch:endgame}). We use the notation of Chapter~\ref{ch:p-zeta}; in particular $\xi(s)=\frac12s(s-1)\Gamma_\R(s)\zeta(s)$. The references are \cite{titchmarsh1986}, \cite{davenport} and \cite{edwards1974}.
 
-\Expansion{critical-strip-line,zeta-nonvanishing-re-one,riemann-hypothesis,zero-counting-riemann-von-mangoldt,hardy-z-function}{the English pages of the website chapter \cid{p-statement}, to be condensed.}
+\section{Non-vanishing on the line \texorpdfstring{$\Re s=1$}{Re s=1}}\label{sec:statement-re-one}
+
+For $\Re s>1$ the Euler product shows that $\zeta(s)\ne0$ (Theorem~\ref{thm:zeta-euler}). On the line $\Re s=1$ the product no longer converges, and a genuine argument is needed. The following one, due to Mertens, uses only the Euler product at $\sigma>1$ and a limit $\sigma\to1^+$.
+
+\begin{theorem}[non-vanishing on $\Re s=1$]\Std\label{thm:statement-re-one}
+$\zeta(1+it)\ne0$ for every real $t\ne0$. Consequently $\zeta$ has no zeros in the closed half-plane $\Re s\ge1$.
+\end{theorem}
+\begin{proof}
+For every real $v$, $3+4\cos v+\cos2v=2(1+\cos v)^2\ge0$. Let $\sigma>1$. Taking real parts in the series for $\log\zeta$ of Theorem~\ref{thm:zeta-euler}, $\log|\zeta(\sigma+it)|=\sum_p\sum_{k\ge1}\frac{p^{-k\sigma}}k\cos(kt\log p)$, so
+\[
+\log\bigl(\zeta(\sigma)^3|\zeta(\sigma+it)|^4|\zeta(\sigma+2it)|\bigr)=\sum_p\sum_{k\ge1}\frac{p^{-k\sigma}}k\bigl(3+4\cos(kt\log p)+\cos(2kt\log p)\bigr)\ge0,
+\]
+that is, $\zeta(\sigma)^3|\zeta(\sigma+it)|^4|\zeta(\sigma+2it)|\ge1$. Suppose that $\zeta(1+it)=0$ with $t\ne0$, and let $\sigma\to1^+$. Since $(\sigma-1)\zeta(\sigma)\to1$, $\zeta(\sigma)^3\le2(\sigma-1)^{-3}$ for $\sigma$ close to $1$; $\zeta$ is holomorphic at $1+it$ and vanishes there, so $|\zeta(\sigma+it)|\le C(\sigma-1)$; and $1+2it\ne1$, so $|\zeta(\sigma+2it)|\le C'$. The product is therefore at most $2C^4C'(\sigma-1)\to0$, a contradiction.
+\end{proof}
+\meta{thm:statement-re-one}{std}{third}{nt}{}{Mathlib (\lean{riemannZeta_ne_zero_of_one_le_re})}{\cite{titchmarsh1986}; \cite{davenport}}
+
+The weights $3,4,1$ can be understood as follows. A zero of order $m$ at $1+it$ would make the average of $\cos(t\log p)$ with weights $p^{-\sigma}$ tend to $-m$; since a cosine is at least $-1$, $m=1$ and almost all the weight sits on primes with $p^{-it}\approx-1$. Then $\cos(2t\log p)\approx1$ on average, and $\log|\zeta(\sigma+2it)|\to+\infty$, as if $1+2it$ were a pole. Any non-negative $a_0+a_1\cos v+a_2\cos2v$ with $a_2\ge0$ and $a_1>a_0$ would serve.
+
+The theorem is the key input of the prime number theorem: the transform $-\zeta'(s)/(s\zeta(s))-1/(s-1)$ of $\psi(x)-x$ (Section~\ref{sec:tools-transforms}) extends continuously to $\Re s=1$ exactly when $\zeta$ has no zeros there, and a Tauberian theorem (Wiener--Ikehara) then gives $\psi(x)\sim x$ (Chapter~\ref{ch:p-primes}). The same inequality, combined with the partial fractions of Theorem~\ref{thm:zeta-hadamard}, gives a zero-free region $\sigma\ge1-c/\log(|t|+2)$ (Chapter~\ref{ch:p-known}), whose width still tends to zero with $|t|$; it also gives $1/\zeta(1+it)=O(\log|t|)$ for $|t|\ge2$. For a Dirichlet character $\chi$ one uses $L(\sigma,\chi_0)^3|L(\sigma+it,\chi)|^4|L(\sigma+2it,\chi^2)|$ with $\chi_0$ principal; the argument fails only for real non-principal $\chi$ at $t=0$, where $\chi^2$ is principal, and $L(1,\chi)\ne0$ must be proved otherwise (Theorem~\ref{thm:fe}(c)). In the route, non-vanishing on $\Re s=1$ makes the Mellin transforms of the smoothed Chebyshev functions regular at $s=1$ (Proposition~\ref{prop:mellin}) and keeps every pole of these transforms in $\Re s<1$, as the windowed criterion of Chapter~\ref{ch:landau} requires.
+
+\section{The critical strip}\label{sec:statement-strip}
+
+\begin{definition}\label{def:statement-strip}
+Write $s=\sigma+it$. The \emph{critical strip} is $0<\Re s<1$ and the \emph{critical line} is $\Re s=\frac12$. The zeros of $\zeta$ other than the trivial zeros $-2,-4,-6,\dots$ are its \emph{non-trivial zeros}.
+\end{definition}
+\meta{def:statement-strip}{std}{third}{nt}{}{(background; not part of the formal chain)}{}
+
+\begin{proposition}[where the zeros are]\Std\label{prop:statement-where}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $\zeta(s)\ne0$ for $\Re s\ge1$.
+\item If $\Re s\le0$ and $\zeta(s)=0$, then $s$ is a trivial zero, and the zero is simple.
+\item $\zeta(\sigma)<0$ for $0<\sigma<1$.
+\end{enumerate}
+Consequently every non-trivial zero lies in the critical strip and is not real, and the zeros of $\xi$ are exactly the non-trivial zeros of $\zeta$, with the same multiplicities.
+\end{proposition}
+\begin{proof}
+(a) is Theorems~\ref{thm:zeta-euler} and~\ref{thm:statement-re-one}. (b) For $\Re s<0$ this is Proposition~\ref{prop:zeta-trivial}, and $\zeta(0)=-\frac12$. If $\Re s=0$ and $s\ne0$, put $s'=1-s$: then $\Re s'=1$, $s'\ne1$, so $\zeta(s')\ne0$ by (a), and the factors $\frac12s'(s'-1)$ and $\Gamma_\R(s')$ are finite and non-zero; hence $\xi(s)=\xi(s')\ne0$, and since $\Gamma_\R$ is finite at $s$, $\zeta(s)\ne0$. (c) For $\Re s>0$, $\eta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}=(1-2^{1-s})\zeta(s)$ (Section~\ref{sec:zeta-continuation}). For $0<\sigma<1$ the terms of $\eta(\sigma)$ decrease in absolute value, so $\eta(\sigma)\ge1-2^{-\sigma}>0$, while $1-2^{1-\sigma}<0$. Finally, in the strip $\frac12s(s-1)\Gamma_\R(s)$ is holomorphic and non-zero, so $\xi$ and $\zeta$ have the same zeros with the same multiplicities there; outside the strip $\xi$ has no zeros, by (a), $\xi(1)=\frac12$ and $\xi(s)=\xi(1-s)$.
+\end{proof}
+\meta{prop:statement-where}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{titchmarsh1986}; \cite{davenport}}
+
+\begin{proposition}[symmetry of the zeros]\Std\label{prop:statement-symmetry}
+If $\rho$ is a non-trivial zero of multiplicity $m$, then $\bar\rho$, $1-\rho$ and $1-\bar\rho$ are non-trivial zeros of multiplicity $m$.
+\end{proposition}
+\begin{proof}
+$\zeta(\bar s)=\overline{\zeta(s)}$ (Section~\ref{sec:zeta-continuation}) gives the statement for $\bar\rho$; $\xi(1-s)=\xi(s)$ and Proposition~\ref{prop:statement-where} give it for $1-\rho$; and composing the two gives $1-\bar\rho$, the reflection in the critical line.
+\end{proof}
+\meta{prop:statement-symmetry}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{titchmarsh1986}; \cite{edwards1974}}
+
+So zeros off the critical line come in groups of four: a hypothetical zero $0.6+100i$ would bring $0.6-100i$, $0.4+100i$ and $0.4-100i$ with it, two on each side of the line. On the line $1-\bar\rho=\rho$, and the group degenerates to a pair $\rho,\bar\rho$. The first three non-trivial zeros in the upper half-plane are approximately $\frac12+14.134725i$, $\frac12+21.022040i$ and $\frac12+25.010858i$. Since $\xi(\frac12+it)=\xi(\frac12-it)=\overline{\xi(\frac12+it)}$, $\xi$ is real on the critical line, and zeros on the line can be found as sign changes (Section~\ref{sec:statement-hardy}). For a primitive Dirichlet character $\chi$ the functional equation sends a zero $\rho$ of $L(s,\chi)$ to the zero $1-\rho$ of $L(s,\bar\chi)$ (Theorem~\ref{thm:fe}(b)), and conjugation sends it to the zero $\bar\rho$ of $L(s,\bar\chi)$; so $\rho\mapsto1-\bar\rho$ preserves the zeros of $L(s,\chi)$, while the symmetry about the real axis holds only for real $\chi$. An imprimitive $L$-function differs from the primitive one by finitely many factors $1-\chi^*(p)p^{-s}$ (Proposition~\ref{prop:induced}), which vanish only on $\Re s=0$, so both have the same zeros in the critical strip.
+
+\section{The Riemann Hypothesis}\label{sec:statement-rh}
+
+\begin{definition}\label{def:statement-rh}
+The \emph{Riemann Hypothesis} (RH) asserts that every non-trivial zero $\rho$ of $\zeta$ satisfies $\Re\rho=\frac12$. By Proposition~\ref{prop:statement-where}, an equivalent statement that does not mention the critical strip is: for every $s\in\C$, if $\zeta(s)=0$ and $s\notin\{-2,-4,-6,\dots\}$, then $\Re s=\frac12$.
+\end{definition}
+\meta{def:statement-rh}{std}{third}{nt}{}{(background; not part of the formal chain)}{}
+
+The conjecture comes from Riemann's paper of 1859 \cite{riemann1859}; it is part of Hilbert's eighth problem and one of the Clay Millennium Problems. In the published, refereed literature it is an open problem. The Lean development discussed in Chapter~\ref{ch:g-claim} claims a proof of it and of the generalised hypothesis for Dirichlet $L$-functions; no complete written proof of that argument has been reviewed by a person. Its first final statement is RH in the second form above.
+
+\begin{theorem}[first equivalent forms]\Std\label{thm:statement-equivalent}
+Let $\psi(x)=\sum_{n\le x}\Lambda(n)$, $M(x)=\sum_{n\le x}\mu(n)$ with $\mu$ the M\"obius function, and $\Xi(z)=\xi(\frac12+iz)$, an even entire function of $z\in\C$ that is real on the real axis. The following are equivalent:
+\begin{enumerate}[nosep,label=(\roman*)]
+\item RH;
+\item $\zeta(s)\ne0$ for every $s$ with $\Re s>\frac12$, $s\ne1$;
+\item all zeros of $\Xi$ are real;
+\item $\psi(x)=x+O_\eps(x^{1/2+\eps})$ for every $\eps>0$.
+\end{enumerate}
+Moreover, $M(x)=O_\eps(x^{1/2+\eps})$ for every $\eps>0$ implies (ii).
+\end{theorem}
+\begin{proof}
+(i)$\Leftrightarrow$(ii): the non-trivial zeros lie in the strip, and by Proposition~\ref{prop:statement-symmetry} $\rho$ and $1-\rho$ are zeros together, so the left half of the strip contains a zero if and only if the right half does. (i)$\Leftrightarrow$(iii): $\Xi$ is entire, $\Xi(-z)=\Xi(z)$ by $\xi(1-s)=\xi(s)$, and $\overline{\Xi(z)}=\xi(\frac12-iz)=\Xi(z)$ for real $z$ by $\xi(\bar s)=\overline{\xi(s)}$. By Proposition~\ref{prop:statement-where} the zeros of $\Xi$ are the points $z=-i(\rho-\frac12)$, and such a point is real exactly when $\Re\rho=\frac12$. (iv)$\Rightarrow$(ii): for $\Re s>1$, $-\frac{\zeta'}{\zeta}(s)=\sum_n\Lambda(n)n^{-s}=s\int_1^\infty\psi(x)x^{-s-1}\,dx$, so
+\[
+\int_1^\infty\bigl(\psi(x)-x\bigr)x^{-s-1}\,dx=-\frac{\zeta'(s)}{s\,\zeta(s)}-\frac1{s-1}.
+\]
+Under (iv) the left side converges absolutely and is holomorphic in $\Re s>\frac12+\eps$, while a zero $\rho$ of multiplicity $m$ is a pole of the right side with residue $-m/\rho\ne0$. So there are no zeros in $\Re s>\frac12+\eps$, for every $\eps>0$. (ii)$\Rightarrow$(iv): by the truncated explicit formula (Chapter~\ref{ch:p-primes}), for $x\ge2$ and $2\le T\le x$,
+\[
+\psi(x)=x-\sum_{|\Im\rho|\le T}\frac{x^\rho}\rho+O\Bigl(\frac{x\log^2x}T+\log x\Bigr),
+\]
+summed over the non-trivial zeros with multiplicity. Under (ii), hence (i), $|x^\rho|=\sqrt x$, and since there are $O(\log k)$ zeros with $|\Im\rho|\in[k,k+1]$ (Section~\ref{sec:statement-counting}), $\sum_{|\Im\rho|\le T}1/|\rho|=O(\log^2T)$; taking $T=x$ gives $\psi(x)-x=O(\sqrt x\log^2x)$. Finally, $1/\zeta(s)=\sum_n\mu(n)n^{-s}=s\int_1^\infty M(x)x^{-s-1}\,dx$ for $\Re s>1$; if $M(x)=O(x^{1/2+\eps})$, the integral is holomorphic in $\Re s>\frac12+\eps$, so $1/\zeta$ has no poles there.
+\end{proof}
+\meta{thm:statement-equivalent}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{titchmarsh1986}; \cite{davenport}}
+
+The converse of the last statement also holds; its proof uses the bound $1/\zeta(\sigma+it)\ll|t|^\eps$ for $\sigma\ge\frac12+\eps$ under RH together with Perron's formula (Littlewood, 1912; see \cite{titchmarsh1986}). Under RH the proof gives $\psi(x)=x+O(\sqrt x\log^2x)$, and partial summation gives $\pi(x)=\mathrm{li}(x)+O(\sqrt x\log x)$ (von Koch, 1901). Schoenfeld made this explicit: if RH holds, $|\psi(x)-x|<\frac1{8\pi}\sqrt x\log^2x$ for $x\ge73.2$ \cite{schoenfeld1976}. Directly, $\psi(100)\approx94.045$ and $\psi(10^4)\approx10013.40$, with errors $-5.95$ and $13.40$ against the bounds $8.44$ and $337.5$; these values are consistent with RH, and a single $x\ge73.2$ violating the bound would disprove it, but no finite computation can prove it.
+
+The explicit formula explains why the real parts of the zeros matter. A pair of conjugate zeros contributes $-2\Re(x^\rho/\rho)$ to $\psi(x)-x$, an oscillation in $\log x$ with frequency $\Im\rho$ and amplitude of order $x^{\Re\rho}/|\rho|$. With $\Theta=\sup\Re\rho$, $\psi(x)-x=O(x^{\Theta+\eps})$ for every $\eps>0$ and not $O(x^\theta)$ for $\theta<\Theta$; by symmetry $\Theta\ge\frac12$, and RH says that $\Theta=\frac12$, so that the error is as small as the symmetry allows. Heuristically, $M(x)$ behaves like a random walk of $x$ steps, of size about $\sqrt x$; indeed $M(10^k)$ for $k=1,\dots,6$ is $-1,1,2,-23,-48,212$. This is an analogy, not an argument. Three warnings. Numerical evidence is not proof: $\pi(x)<\mathrm{li}(x)$ for every $x$ for which it has been computed, yet the difference changes sign infinitely often. RH says nothing about the multiplicity of the zeros; simplicity is a separate conjecture. And RH does not give $\psi(x)-x=O(\sqrt x)$: unconditionally, $\psi(x)-x$ exceeds $c\sqrt x\log\log\log x$, and falls below its negative, infinitely often (Littlewood, 1914).
+
+RH implies the Lindel\"of hypothesis, the bound $p_{n+1}-p_n=O(\sqrt{p_n}\log p_n)$ for prime gaps (Cram\'er, 1920) and $S(T)=O(\log T/\log\log T)$ in Section~\ref{sec:statement-counting}. The unconditional results are far from it: the zero-free region shrinks with the height, more than two fifths of the zeros are known to lie on the line (Conrey, 1989), and the zeros up to height $3\cdot10^{12}$ have been verified to lie on it (Platt--Trudgian, 2021); see Chapter~\ref{ch:p-known}. The generalisation to Dirichlet $L$-functions is the subject of Chapter~\ref{ch:p-grh}; the analogue for curves over finite fields is a theorem (Chapter~\ref{ch:p-function-field}). In the route, the deep statement (ZF) of Definition~\ref{def:ZF} is form (ii) for every primitive Dirichlet $L$-function; the character modulo $1$ gives (ii) for $\zeta$, and the reflection of the proof of (i)$\Leftrightarrow$(ii) gives RH (Proposition~\ref{prop:endgame}). The deep statement is in turn reduced, through the windowed criterion of Chapter~\ref{ch:landau}, to an upper bound of size $x^{1/2+C\eps}$ for a positive combination of smoothed prime sums that always contains $G$, on a sequence of windows $[Y,Y^\lambda]$. This is the direction (iv)$\Rightarrow$(ii) above, with only an upper bound and only on windows.
+
+\section{Counting the zeros}\label{sec:statement-counting}
+
+For $T>0$ let $N(T)$ be the number of non-trivial zeros $\rho$ with $0<\Im\rho\le T$, counted with multiplicity. Let $\vartheta(t)$ be the argument of $\pi^{-it/2}\Gamma(\frac14+\frac{it}2)$, varying continuously with $\vartheta(0)=0$ (the Riemann--Siegel theta function).
+
+\begin{theorem}[Riemann--von Mangoldt]\Std\label{thm:statement-rvm}
+For $T\ge2$,
+\[
+N(T)=\frac T{2\pi}\log\frac T{2\pi}-\frac T{2\pi}+\frac78+S(T)+O\Bigl(\frac1T\Bigr),\qquad S(T)=O(\log T),
+\]
+where, for $T$ not the imaginary part of a zero, $S(T)=\pi^{-1}\arg\zeta(\frac12+iT)$, the argument obtained by continuous variation along the path $2\to2+iT\to\frac12+iT$ starting from $\arg\zeta(2)=0$. More precisely, $N(T)=\vartheta(T)/\pi+1+S(T)$ for every such $T>0$.
+\end{theorem}
+\begin{proof}
+Let $R$ be the rectangle with vertices $2$, $2+iT$, $-1+iT$, $-1$. By Proposition~\ref{prop:statement-where} the zeros of $\xi$ inside $R$ are the non-trivial zeros with $0<\Im\rho<T$, and $\xi$ is positive on the real axis (it is real, has no real zeros, and $\xi(0)=\frac12$). By the argument principle $2\pi N(T)$ is the change of $\arg\xi$ around $\partial R$. It does not change on the bottom side, and since $\xi(s)=\xi(1-s)=\overline{\xi(1-\bar s)}$, the change along $\frac12+iT\to-1+iT\to-1$ equals the change along $L\colon2\to2+iT\to\frac12+iT$; so $\pi N(T)=\Delta_L\arg\xi$. Write $\xi(s)=(s-1)\pi^{-s/2}\Gamma(\frac s2+1)\zeta(s)$. Along $L$, $\Delta\arg(s-1)=\frac\pi2+O(1/T)$, $\Delta\arg\pi^{-s/2}=-\frac T2\log\pi$, Stirling's formula gives $\Delta\arg\Gamma(\frac s2+1)=\Im\log\Gamma(\frac54+\frac{iT}2)=\frac T2\log\frac T2-\frac T2+\frac{3\pi}8+O(1/T)$, and $\Delta\arg\zeta=\pi S(T)$; adding and dividing by $\pi$ gives the formula. At $s=\frac12+iT$, $(s-1)\frac s2=-\frac12(\frac14+T^2)<0$, so the argument of the first three factors is $\vartheta(T)+\pi$, which gives the second form. For $S(T)$: on $2\to2+iT$, $\Re\zeta(2+it)\ge1-\sum_{n\ge2}n^{-2}=2-\zeta(2)>0$, so the argument changes by less than $\frac\pi2$. On the horizontal segment, the partial fractions of Theorem~\ref{thm:zeta-hadamard} give, for $-1\le\sigma\le2$,
+\[
+\frac{\zeta'}{\zeta}(\sigma+iT)=\sum_{|\Im\rho-T|<1}\frac1{\sigma+iT-\rho}+O(\log T),
+\]
+with $O(\log T)$ terms in the sum. Integrating the imaginary part from $\sigma=2$ to $\sigma=\frac12$, each term changes the argument by at most $\pi$, and the remainder contributes $O(\log T)$.
+\end{proof}
+\meta{thm:statement-rvm}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{titchmarsh1986}; \cite{davenport}; \cite{edwards1974}}
+
+Riemann stated the formula and von Mangoldt proved it (1895, 1905). It follows that $N(T+1)-N(T)=O(\log T)$, that the average spacing of the zeros near height $T$ is $2\pi/\log\frac T{2\pi}$, and, by partial summation, that $\sum_\rho|\rho|^{-1}$ diverges while $\sum_\rho|\rho|^{-1-\eps}$ converges for every $\eps>0$, as the Hadamard product requires (Theorem~\ref{thm:zeta-hadamard}). The remainder grows extremely slowly; computing $S(T)=N(T)-\vartheta(T)/\pi-1$ gives
+\[
+\begin{array}{c|cccc}
+T&30&50&100&1000\\\hline
+\vartheta(T)/\pi+1&3.565&9.423&29.002&648.616\\
+N(T)&3&10&29&649\\
+S(T)&-0.565&0.577&-0.002&0.384
+\end{array}
+\]
+For a primitive character $\chi$ modulo $q$ the same method gives $\frac T\pi\log\frac{qT}{2\pi}-\frac T\pi+O(\log qT)$ zeros with $|\Im\rho|\le T$, and the local count: $O(\log(q(|t|+2)))$ zeros with $|\Im\rho-t|\le1$. The local count is the form used in the choice of the auxiliary primes (Theorem~\ref{thm:classical-inputs}); the analytic frame of the route itself does not count zeros.
+
+\section{Hardy's function}\label{sec:statement-hardy}
+
+\begin{definition}\label{def:statement-hardy}
+\emph{Hardy's function} is $Z(t)=e^{i\vartheta(t)}\zeta(\frac12+it)$ for real $t$, with $\vartheta$ as in Section~\ref{sec:statement-counting}.
+\end{definition}
+\meta{def:statement-hardy}{std}{third}{nt}{}{(background; not part of the formal chain)}{}
+
+\begin{proposition}[Hardy's function]\Std\label{prop:statement-hardy}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $Z$ is real-valued, even and real-analytic, and $|Z(t)|=|\zeta(\frac12+it)|$.
+\item The zeros of $Z$ are the real $t$ with $\zeta(\frac12+it)=0$, with the same multiplicities; $Z$ changes sign at such a $t$ if and only if the multiplicity is odd.
+\item $\vartheta$ is odd, and $\vartheta(t)=\frac t2\log\frac t{2\pi}-\frac t2-\frac\pi8+\frac1{48t}+O(t^{-3})$ as $t\to\infty$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+At $s=\frac12+it$, $\Gamma_\R(s)=\pi^{-1/4}|\Gamma(\frac14+\frac{it}2)|e^{i\vartheta(t)}$, and $s(s-1)=-(t^2+\frac14)$, so
+\[
+\xi(\tfrac12+it)=-\tfrac12\bigl(t^2+\tfrac14\bigr)\,\pi^{-1/4}\,\bigl|\Gamma(\tfrac14+\tfrac{it}2)\bigr|\,Z(t).
+\]
+The factor in front of $Z$ is negative and real-analytic, because $|\Gamma(\frac14+\frac{it}2)|^2=\Gamma(\frac14+\frac{it}2)\Gamma(\frac14-\frac{it}2)$ is positive and real-analytic. Since $\xi$ is real on the critical line, $Z$ is real and has the same zeros as $t\mapsto\xi(\frac12+it)$, with the same multiplicities, which gives (b). Since $\Gamma(\bar z)=\overline{\Gamma(z)}$, $\vartheta$ is odd, and $\zeta(\frac12-it)=\overline{\zeta(\frac12+it)}$ then gives $Z(-t)=\overline{Z(t)}=Z(t)$. Part (c) is Stirling's expansion of $\log\Gamma$ at $\frac14+\frac{it}2$.
+\end{proof}
+\meta{prop:statement-hardy}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{titchmarsh1986}; \cite{edwards1974}}
+
+The functional equation says that the argument of $\zeta(\frac12+it)$ differs from $-\vartheta(t)$ by a multiple of $\pi$; multiplying by $e^{i\vartheta(t)}$ removes this phase, and finding zeros on the line becomes finding sign changes of a real function. The practical formula is the Riemann--Siegel formula: with $a=\sqrt{t/2\pi}$, $m=\lfloor a\rfloor$ and $p=a-m$,
+\[
+Z(t)=2\sum_{n\le m}\frac{\cos(\vartheta(t)-t\log n)}{\sqrt n}+(-1)^{m-1}a^{-1/2}\,\frac{\cos2\pi(p^2-p-\frac1{16})}{\cos2\pi p}+O(t^{-3/4}),
+\]
+whose main sum has only about $\sqrt{t/2\pi}$ terms. Its first term is $2\cos\vartheta(t)$, so at the Gram points $g_n$, defined by $\vartheta(g_n)=n\pi$, $(-1)^nZ(g_n)$ is usually positive (Gram's law); the first failure is at $n=126$. Hardy proved in 1914 that there are infinitely many zeros on the critical line: $\int_T^{2T}|Z(t)|\,dt\ge|\int_T^{2T}\zeta(\frac12+it)\,dt|=T+O(T^{1/2})$, while the oscillation of $e^{i\vartheta(t)}$ makes $\int_T^{2T}Z(t)\,dt=O(T^c)$ for some $c<1$, so $Z$ changes sign in $[T,2T]$ for large $T$. Comparing smoothed averages of $Z$ and $|Z|$ gives a positive proportion of zeros on the line (Chapter~\ref{ch:p-known}). In numerical verification the sign changes of $Z$ give a lower bound for the number of zeros on the line and Theorem~\ref{thm:statement-rvm} the total number in the strip; when the two agree, all zeros up to that height lie on the line and are simple. The route excludes zeros in $\Re s>\frac12$ and does not use $Z$.
+
+\emph{Example.} Numerically,
+\[
+\begin{array}{lll}
+Z(14)\approx-0.1056,&Z(21)\approx0.0251,&Z(25)\approx-0.0149,\\
+Z(14.5)\approx0.2974,&Z(21.5)\approx-0.5214,&Z(25.2)\approx0.2651.
+\end{array}
+\]
+So each of the intervals $(14,14.5)$, $(21,21.5)$ and $(25,25.2)$ contains the ordinate of a zero on the critical line of odd multiplicity. Since $N(30)=3$ by the table of Section~\ref{sec:statement-counting}, these are all the non-trivial zeros with $0<\Im\rho\le30$: all three lie on the critical line and are simple. At the first Gram points $g_{-1}\approx9.667$, $g_0\approx17.846$, $g_1\approx23.170$ and $g_2\approx27.670$ the values $Z(g_{-1})\approx-1.532$, $Z(g_0)\approx2.340$, $Z(g_1)\approx-1.457$ and $Z(g_2)\approx2.845$ alternate in sign, and each Gram interval contains exactly one zero. These signs come from a floating-point computation; a rigorous verification must bound the error of every value. In the same way the $649$ zeros with $0<\Im\rho\le1000$ are all found as sign changes of $Z$, in agreement with $N(1000)=649$.
+
+\Concepts{critical-strip-line,zeta-nonvanishing-re-one,riemann-hypothesis,zero-counting-riemann-von-mangoldt,hardy-z-function}

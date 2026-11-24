@@ -1,5 +1,179 @@
 \chapter{The Riemann zeta function}\label{ch:p-zeta}\SiteChapter{p-zeta}
 
-The Riemann zeta function is defined for \(\operatorname{Re}s>1\) by a series and an Euler product, continues to a meromorphic function on the whole plane with a single pole at \(s=1\), and satisfies a functional equation relating \(s\) and \(1-s\). This chapter establishes these properties in preparation for stating the Riemann Hypothesis.
+The Riemann zeta function is defined for \(\operatorname{Re}s>1\) by a series and an Euler product, continues to a meromorphic function on the whole plane with a single pole at \(s=1\), and satisfies a functional equation relating \(s\) and \(1-s\). This chapter establishes these properties in preparation for stating the Riemann Hypothesis. Chapter~\ref{ch:p-statement} uses them to locate the zeros; the expansion at $s=1$ fixes the normalisation of the smoothed Chebyshev function of Chapter~\ref{ch:chebyshev}; and the functional equation is the tool of the endgame (Chapter~\ref{ch:endgame}). The corresponding facts for Dirichlet $L$-functions are collected in Chapter~\ref{ch:bg-analytic}. The standard references are \cite{titchmarsh1986}, \cite{davenport} and \cite{edwards1974}.
 
-\Expansion{dirichlet-series,riemann-zeta-function,euler-product,analytic-continuation,gamma-function,functional-equation-zeta,completed-zeta,trivial-zeros,euler-mascheroni-constant,hurwitz-zeta,hadamard-product}{the English pages of the website chapter \cid{p-zeta}, to be condensed.}
+\section{Dirichlet series}\label{sec:zeta-dirichlet}
+
+A \emph{Dirichlet series} is a series $D(s)=\sum_{n\ge1}a_nn^{-s}$ with $a_n\in\C$, $n^{-s}=e^{-s\log n}$ and $s=\sigma+it$. Since $|a_nn^{-s}|=|a_n|n^{-\sigma}$, absolute convergence depends only on $\sigma$, which defines the \emph{abscissa of absolute convergence} $\sigma_a\in[-\infty,\infty]$.
+
+\begin{proposition}[half-planes of convergence]\Std\label{prop:zeta-dirichlet}
+There is $\sigma_c\in[-\infty,\infty]$, the abscissa of convergence, such that $D(s)$ converges for $\Re s>\sigma_c$ and diverges for $\Re s<\sigma_c$. The convergence is uniform on compact subsets of $\Re s>\sigma_c$, so $D$ is holomorphic there, with $D'(s)=-\sum_na_n\log n\,n^{-s}$; and $\sigma_c\le\sigma_a\le\sigma_c+1$. If $\sigma_c<\infty$ and $D(\sigma)=0$ for a sequence of real $\sigma\to+\infty$, then all $a_n$ vanish.
+\end{proposition}
+\begin{proof}
+Let the series converge at $s_0=\sigma_0+it_0$ and put $R(u)=\sum_{n>u}a_nn^{-s_0}$. For $\Re s>\sigma_0$ partial summation gives
+\[
+\sum_{M<n\le N}a_nn^{-s}=R(M)M^{s_0-s}-R(N)N^{s_0-s}-(s-s_0)\int_M^NR(u)\,u^{s_0-s-1}\,du ,
+\]
+and if $|R(u)|\le\eps$ for $u\ge M$, the right side is at most $\eps(2+|s-s_0|/(\sigma-\sigma_0))$. So the series converges for $\Re s>\sigma_0$, uniformly in every sector $|\arg(s-s_0)|\le\phi<\frac\pi2$, and every compact subset of $\Re s>\sigma_c$ lies in such a sector for a suitable $s_0$. Convergence at $s_0$ makes the terms bounded, hence the series converges absolutely for $\Re s>\sigma_0+1$. For the last statement, if $m$ is the least index with $a_m\ne0$, then $m^\sigma D(\sigma)=a_m+\sum_{n>m}a_n(m/n)^\sigma\to a_m$.
+\end{proof}
+\meta{prop:zeta-dirichlet}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{montgomery-vaughan2007}}
+
+Where both series converge absolutely, $D_a(s)D_b(s)=D_{a*b}(s)$ with the \emph{Dirichlet convolution} $(a*b)(n)=\sum_{d\mid n}a(d)b(n/d)$. Three basic examples, with $\chi$ a non-principal Dirichlet character and $\Lambda$ the von Mangoldt function: $\zeta(s)=\sum n^{-s}$ has $\sigma_c=\sigma_a=1$; $L(s,\chi)=\sum\chi(n)n^{-s}$ has $\sigma_c=0$ (its partial sums of coefficients are bounded) and $\sigma_a=1$; and $-\zeta'(s)/\zeta(s)=\sum\Lambda(n)n^{-s}$ has $\sigma_c=\sigma_a=1$. The identity $\Lambda*1=\log$ reads $\zeta\cdot(-\zeta'/\zeta)=-\zeta'$. The boundary of convergence need carry no singularity ($L(s,\chi)$ is entire), unless the coefficients are non-negative (Theorem~\ref{thm:landau-classical}). Perron's formula and its ramp version (Theorem~\ref{thm:tools-perron}) recover the coefficients from the function.
+
+\section{The zeta function and the Euler product}\label{sec:zeta-euler}
+
+For $\Re s>1$ the \emph{Riemann zeta function} is the absolutely convergent series $\zeta(s)=\sum_{n\ge1}n^{-s}$, holomorphic in this half-plane.
+
+\begin{theorem}[Euler product]\Std\label{thm:zeta-euler}
+For $\sigma=\Re s>1$, $\zeta(s)=\prod_p(1-p^{-s})^{-1}$, the product over all primes converging absolutely. Hence $\zeta(s)\ne0$, $|\zeta(s)|\ge\zeta(2\sigma)/\zeta(\sigma)$, and
+\[
+\log\zeta(s)=\sum_p\sum_{k\ge1}\frac{p^{-ks}}k,\qquad-\frac{\zeta'}{\zeta}(s)=\sum_{n\ge1}\Lambda(n)\,n^{-s},
+\]
+where $\log\zeta$ is the logarithm of $\zeta$ on $\Re s>1$ that is real on $(1,\infty)$. More generally, $\sum_nf(n)n^{-s}=\prod_p\sum_{k\ge0}f(p^k)p^{-ks}$ for every multiplicative $f$ with $\sum_n|f(n)|n^{-\sigma}<\infty$.
+\end{theorem}
+\begin{proof}
+Multiplying the finitely many geometric series $(1-p^{-s})^{-1}=\sum_{k\ge0}p^{-ks}$ with $p\le P$ and using unique factorisation, $\prod_{p\le P}(1-p^{-s})^{-1}$ is the sum of $n^{-s}$ over the $n$ all of whose prime factors are at most $P$; it differs from $\zeta(s)$ by at most $\sum_{n>P}n^{-\sigma}\to0$. Since $\sum_p|p^{-s}|<\infty$, the product converges absolutely, and an absolutely convergent product of non-zero factors is non-zero; explicitly,
+\[
+\Bigl|\frac1{\zeta(s)}\Bigr|=\prod_p|1-p^{-s}|\le\prod_p(1+p^{-\sigma})=\prod_p\frac{1-p^{-2\sigma}}{1-p^{-\sigma}}=\frac{\zeta(\sigma)}{\zeta(2\sigma)} .
+\]
+The double series for $\log\zeta$ converges absolutely and uniformly on $\Re s\ge1+\delta$, its exponential is $\zeta$, and termwise differentiation gives $-\zeta'/\zeta$. The case of a multiplicative $f$ is the same.
+\end{proof}
+\meta{thm:zeta-euler}{std}{third}{nt}{}{Mathlib (\lean{riemannZeta_eulerProduct_tprod})}{\cite{davenport}; \cite{titchmarsh1986}}
+
+The Euler product proves at once that there are infinitely many primes: as $\sigma\to1^+$, $\log\zeta(\sigma)=\sum_pp^{-\sigma}+O(1)$, because the terms with $k\ge2$ add up to less than $1$, while $\zeta(\sigma)\ge1/(\sigma-1)$; so $\sum_p1/p$ diverges. For a Dirichlet character the same proof gives $L(s,\chi)=\prod_p(1-\chi(p)p^{-s})^{-1}$ (Chapter~\ref{ch:bg-analytic}). In $\frac12<\Re s<1$ the partial products do not converge to a non-zero limit, since $\sum_pp^{-s}$ diverges there; so where the zeros can lie, the product says nothing.
+
+The first continuation uses partial summation. For $\Re s>1$, since $\lfloor x\rfloor$ jumps by $1$ at each integer,
+\[
+\zeta(s)=s\int_1^\infty\lfloor x\rfloor x^{-s-1}\,dx=\frac s{s-1}-s\int_1^\infty\{x\}\,x^{-s-1}\,dx ,
+\]
+with $\{x\}=x-\lfloor x\rfloor\in[0,1)$. The last integral converges absolutely and is holomorphic for $\Re s>0$.
+
+\begin{proposition}[the expansion at $s=1$]\Std\label{prop:zeta-at-one}
+The limit $\gamma=\lim_{N\to\infty}(H_N-\log N)$, with $H_N=\sum_{k\le N}1/k$, exists and equals $1-\int_1^\infty\{x\}x^{-2}\,dx=0.5772156649\ldots$ (Euler's constant). The formula above continues $\zeta$ meromorphically to $\Re s>0$, with a single simple pole, at $s=1$ with residue $1$, and
+\[
+\zeta(s)=\frac1{s-1}+\gamma+O(s-1),\qquad-\frac{\zeta'}{\zeta}(s)=\frac1{s-1}-\gamma+O(s-1).
+\]
+\end{proposition}
+\begin{proof}
+$H_N-\log(N+1)=\sum_{k\le N}\int_k^{k+1}(\frac1k-\frac1x)\,dx$ is a sum of positive terms, the $k$-th at most $\frac1k-\frac1{k+1}$, so the limit exists. From $\int_1^N\lfloor x\rfloor x^{-2}\,dx=H_N-1$ we get $\int_1^N\{x\}x^{-2}\,dx=\log N-H_N+1$, which gives the integral formula. Writing $\frac s{s-1}=1+\frac1{s-1}$, the value of the integral at $s=1$, namely $1-\gamma$, gives $\zeta(s)=\frac1{s-1}+1-(1-\gamma)+O(s-1)$. Finally $(s-1)\zeta(s)=1+\gamma(s-1)+O((s-1)^2)$, and taking logarithmic derivatives gives the second formula.
+\end{proof}
+\meta{prop:zeta-at-one}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{titchmarsh1986}; \cite{davenport}}
+
+The same constant appears as $\Gamma'(1)=-\gamma$. In sums over primes it is the constant term: Mertens' estimate gives $\sum_{n\le x}\Lambda(n)/n=\log x+O(1)$, and the improvement to $\log x-\gamma+o(1)$ is equivalent to the prime number theorem (Chapter~\ref{ch:p-primes}). It also fixes the linear term of the smoothed Chebyshev function $G$ of Chapter~\ref{ch:chebyshev}: multiplying the expansion by $\frac1{s(s-1)}=\frac1{s-1}-1+O(s-1)$ gives
+\[
+-\frac{\zeta'}{\zeta}(s)\,\frac1{s(s-1)}=\frac1{(s-1)^2}-\frac{1+\gamma}{s-1}+O(1),
+\]
+and $(s-1)^{-2}$ and $(s-1)^{-1}$ are the Mellin transforms of $x\log x$ and $x$; so the main term of the ramp sum is $x\log x-(1+\gamma)x$, which is exactly what $G$ subtracts.
+
+\section{Analytic continuation}\label{sec:zeta-continuation}
+
+Let $V\subset U$ be non-empty open sets, $U$ connected, and $f$ holomorphic on $V$. A holomorphic (or meromorphic) $F$ on $U$ with $F|_V=f$ is an \emph{analytic continuation} of $f$ to $U$. By the identity theorem (Theorem~\ref{thm:tools-identity}) there is at most one: two continuations agree on $V$, hence on $U$ minus the discrete set of their poles, which is still connected. Uniqueness does not give existence (the principal logarithm on $|z-1|<1$ has no holomorphic continuation to $\C\setminus\{0\}$, since $\oint_{|z|=1}dz/z\ne0$), so to continue $\zeta$ one must exhibit a representation valid on a larger domain, as above and in Section~\ref{sec:zeta-fe}. For $\Re s\le1$, $s\ne1$, the symbol $\zeta(s)$ means the value of the continuation; at $s=1$ there is no value.
+
+Uniqueness carries identities across the plane: an identity proved for $\Re s>1$ from the series or the Euler product holds wherever both sides are meromorphic. For example, $s\mapsto\overline{\zeta(\bar s)}$ is holomorphic on $\C\setminus\{1\}$ and equals $\zeta(s)$ for $\Re s>1$ because the coefficients are real, so $\zeta(\bar s)=\overline{\zeta(s)}$ everywhere, and the zeros are symmetric about the real axis. The values of the continuation are not sums of divergent series: $\zeta(-1)=-\frac1{12}$ no more makes $1+2+3+\cdots$ converge than the value $-1$ of $1/(1-z)$ at $z=2$ makes $1+2+4+\cdots$ converge. A second continuation to $\Re s>0$ comes from $\eta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}=(1-2^{1-s})\zeta(s)$, whose series converges for $\Re s>0$; by uniqueness the points $s=1+2\pi ik/\log2$, $k\ne0$, where $1-2^{1-s}=0$, are removable, so $\eta$ vanishes there. At $s=1$ this gives $\eta(1)=\log2$, and at $s=\frac12$, $\eta(\frac12)\approx0.604899$ and $1-\sqrt2\approx-0.414214$ give $\zeta(\frac12)\approx-1.460355$.
+
+\section{The Gamma function}\label{sec:zeta-gamma}
+
+For $\Re s>0$ put $\Gamma(s)=\int_0^\infty e^{-t}t^{s-1}\,dt$. Integration by parts gives $\Gamma(s+1)=s\Gamma(s)$ and $\Gamma(n+1)=n!$, and $\Gamma(s)=\Gamma(s+k)/(s(s+1)\cdots(s+k-1))$ continues $\Gamma$ strip by strip.
+
+\begin{proposition}[the Gamma function]\Std\label{prop:zeta-gamma}
+$\Gamma$ is meromorphic on $\C$, with simple poles at $s=0,-1,-2,\dots$, the residue at $-n$ being $(-1)^n/n!$, and without zeros; so $1/\Gamma$ is entire with zeros exactly at $0,-1,-2,\dots$. It satisfies
+\[
+\Gamma(s)\Gamma(1-s)=\frac\pi{\sin\pi s},\qquad\Gamma(s)\Gamma(s+\tfrac12)=2^{1-2s}\sqrt\pi\,\Gamma(2s),
+\]
+and, for $\sigma$ in a fixed compact interval and $|t|\to\infty$, $|\Gamma(\sigma+it)|\sim\sqrt{2\pi}\,|t|^{\sigma-1/2}e^{-\pi|t|/2}$ (Stirling).
+\end{proposition}
+\meta{prop:zeta-gamma}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{whittaker-watson1927}}
+
+The absence of zeros follows from the reflection formula: if $\Gamma(s_0)=0$, then $\Gamma(1-s)$ would have a pole at $s_0$, so $s_0\in\{1,2,3,\dots\}$, where $\Gamma(s_0)=(s_0-1)!\ne0$. We use the archimedean factors
+\[
+\Gamma_\R(s)=\pi^{-s/2}\Gamma(s/2),\qquad\Gamma_\C(s)=2(2\pi)^{-s}\Gamma(s).
+\]
+$\Gamma_\R$ has simple poles only at $0,-2,-4,\dots$, residue $2$ at $s=0$, no zeros, and $\Gamma_\R(1)=1$ because $\Gamma(\frac12)=\sqrt\pi$; for $\Re s>0$, $\Gamma$ and $\Gamma_\R$ are holomorphic and non-zero, which is what the endgame needs (Proposition~\ref{prop:endgame}). The duplication formula gives $\Gamma_\R(s)\Gamma_\R(s+1)=\Gamma_\C(s)$, and $\frac{\Gamma'}{\Gamma}(s)=-\gamma-\frac1s+\sum_{n\ge1}(\frac1n-\frac1{s+n})$. The factor $\Gamma_\R(s)=\int_{\R^\times}e^{-\pi x^2}|x|^s\,d^\times x$ is the Euler factor at the infinite place.
+
+\section{The functional equation}\label{sec:zeta-fe}
+
+We write $\widehat\zeta(s)=\Gamma_\R(s)\zeta(s)$ for the \emph{completed zeta function}; the website and many texts write $\Lambda(s)$, which in this book is the von Mangoldt function.
+
+\begin{theorem}[functional equation]\Std\label{thm:zeta-fe}
+$\widehat\zeta$ continues to a meromorphic function on $\C$ whose only poles are simple poles at $s=1$, with residue $1$, and at $s=0$, with residue $-1$, and $\widehat\zeta(1-s)=\widehat\zeta(s)$. Equivalently, $\zeta$ continues to $\C$ with a single simple pole, at $s=1$, and as meromorphic functions
+\[
+\zeta(1-s)=2(2\pi)^{-s}\,\Gamma(s)\cos\Bigl(\frac{\pi s}2\Bigr)\zeta(s).
+\]
+Riemann's function $\xi(s)=\frac12s(s-1)\widehat\zeta(s)$ is entire, real on the real axis, $\xi(1-s)=\xi(s)$, and $\xi(0)=\xi(1)=\frac12$.
+\end{theorem}
+\begin{proof}
+Let $\omega(t)=\sum_{n\ge1}e^{-\pi n^2t}$ and $\vartheta=1+2\omega$. The Fourier transform of $e^{-\pi x^2t}$ is $t^{-1/2}e^{-\pi y^2/t}$, and Poisson summation gives $\vartheta(1/t)=\sqrt t\,\vartheta(t)$, that is, $\omega(1/t)=\sqrt t\,\omega(t)+\frac12(\sqrt t-1)$. For $\Re s>1$, $\int_0^\infty e^{-\pi n^2t}t^{s/2}\,dt/t=\Gamma_\R(s)n^{-s}$, so $\widehat\zeta(s)=\int_0^\infty\omega(t)t^{s/2}\,dt/t$. Split at $t=1$, substitute $t\mapsto1/t$ on $(0,1)$ and use the transformation formula:
+\[
+\widehat\zeta(s)=\frac1{s(s-1)}+\int_1^\infty\bigl(t^{s/2}+t^{(1-s)/2}\bigr)\,\omega(t)\,\frac{dt}t .
+\]
+Since $\omega(t)\le e^{-\pi t}/(1-e^{-\pi})$ for $t\ge1$, the integral is entire, and the right side is invariant under $s\mapsto1-s$; this gives the continuation, the poles with their residues, and the symmetry. As $1/\Gamma_\R$ is entire with simple zeros at $0,-2,-4,\dots$, $\zeta=\widehat\zeta\cdot(1/\Gamma_\R)$ is meromorphic, and its only pole is $s=1$. For the asymmetric form, $\zeta(1-s)/\zeta(s)=\Gamma_\R(s)/\Gamma_\R(1-s)$; multiplying numerator and denominator by $\Gamma_\R(1+s)$, the duplication formula turns the numerator into $\Gamma_\C(s)$ and the reflection formula turns the denominator into $\pi^{-1}\Gamma(\frac{1-s}2)\Gamma(\frac{1+s}2)=1/\cos(\pi s/2)$. Finally, near $s=1$, $\widehat\zeta(s)=\frac1{s-1}+O(1)$, and near $s=0$, $\widehat\zeta(s)=\widehat\zeta(1-s)=-\frac1s+O(1)$, which give $\xi(1)=\xi(0)=\frac12$.
+\end{proof}
+\meta{thm:zeta-fe}{std}{third}{nt}{}{Mathlib (\lean{riemannZeta_one_sub}, \lean{completedRiemannZeta_eq})}{\cite{riemann1859}; \cite{titchmarsh1986}; \cite{davenport}}
+
+Part (a) of Theorem~\ref{thm:fe} restates this. Two maps are involved: $s\mapsto1-s$, the half-turn about $\frac12$, which fixes $\widehat\zeta$, and $s\mapsto\bar s$, under which $\widehat\zeta(\bar s)=\overline{\widehat\zeta(s)}$; their composite $s\mapsto1-\bar s$ is the reflection in the critical line $\Re s=\frac12$. The functional equation also governs growth: by Stirling's formula the factor in the asymmetric form has modulus about $(|t|/2\pi)^{\sigma-1/2}$, so $\zeta$ is bounded on $\Re s=1+\delta$ but of size about $|t|^{1/2+\delta}$ on $\Re s=-\delta$, and the Phragm\'en--Lindel\"of principle interpolates to the convexity bound $\zeta(\frac12+it)=O_\eps((1+|t|)^{1/4+\eps})$; the Lindel\"of hypothesis (Chapter~\ref{ch:p-equivalents}) replaces $\frac14$ by $0$. The functional equation alone does not force the zeros onto the line: a combination of two $L$-functions found by Davenport and Heilbronn has a functional equation of this kind, no Euler product, and infinitely many zeros in $\Re s>1$ \cite{titchmarsh1986}.
+
+\begin{proposition}[trivial zeros]\Std\label{prop:zeta-trivial}
+For every integer $n\ge1$, $\zeta(-2n)=0$, and the zero is simple; $\zeta$ has no other zeros in $\Re s<0$; $\zeta(0)=-\frac12$; and $\zeta(1-2n)=-B_{2n}/(2n)\ne0$, where $B_{2n}$ are the Bernoulli numbers.
+\end{proposition}
+\begin{proof}
+Write $\zeta=\widehat\zeta\cdot(1/\Gamma_\R)$. At $s=-2n$, $\widehat\zeta(-2n)=\widehat\zeta(1+2n)=\Gamma_\R(1+2n)\zeta(1+2n)$ is finite and non-zero by Theorem~\ref{thm:zeta-euler}, so $\zeta$ vanishes there to the order of the zero of $1/\Gamma_\R$, namely $1$. If $\Re s<0$ and $s$ is not a negative even integer, then $1/\Gamma_\R(s)\ne0$ and $\widehat\zeta(s)=\Gamma_\R(1-s)\zeta(1-s)\ne0$, because $\Re(1-s)>1$. At $s=0$ the simple pole of $\widehat\zeta$, with residue $-1$, meets the simple zero of $1/\Gamma_\R$, and $\zeta(0)=\lim_{s\to0}(-1/s)/(2/s)=-\frac12$. Finally, the asymmetric form at $s=2n$ together with $\zeta(2n)=(-1)^{n+1}B_{2n}(2\pi)^{2n}/(2(2n)!)$ gives $\zeta(1-2n)=-B_{2n}/(2n)$.
+\end{proof}
+\meta{prop:zeta-trivial}{std}{third}{nt}{}{Mathlib (\lean{riemannZeta_neg_two_mul_nat_add_one}, \lean{riemannZeta_zero})}{\cite{titchmarsh1986}}
+
+The points $-2,-4,-6,\dots$ are the \emph{trivial zeros}. They come from the poles of the archimedean factor, not from the primes, and they have no symmetric partners: $-2n$ is reflected to $1+2n$, where $\zeta\ne0$. For an odd Dirichlet character the factor is $\Gamma_\R(s+1)$, and the trivial zeros are at the negative odd integers. The zeros on the line $\Re s=0$ are excluded in Chapter~\ref{ch:p-statement}, once $\zeta$ is known not to vanish on $\Re s=1$. In the explicit formula for $\psi$ their total contribution is only $-\frac12\log(1-x^{-2})$.
+
+\emph{Example.} The asymmetric form computes the values at the negative integers. At $s=2$,
+\[
+\zeta(-1)=2(2\pi)^{-2}\,\Gamma(2)\cos(\pi)\,\zeta(2)=\frac2{4\pi^2}\cdot1\cdot(-1)\cdot\frac{\pi^2}6=-\frac1{12},
+\]
+and at $s=4$, $\zeta(-3)=2(2\pi)^{-4}\cdot6\cdot\cos(2\pi)\cdot\frac{\pi^4}{90}=\frac1{120}$, in agreement with $-B_4/4$, $B_4=-\frac1{30}$. At $s=3$ the cosine vanishes and the other factors are finite and non-zero, which gives the trivial zero $\zeta(-2)=0$; at $s=1$ the zero of the cosine meets the pole of $\zeta$, and the product is $\zeta(0)=-\frac12$. The zero at $-2$ is simple: from the functional equation, $\zeta'(-2)=-\zeta(3)/(4\pi^2)\approx-0.0304485$. The values at the negative odd integers,
+\begin{gather*}
+\zeta(-1)=-\tfrac1{12},\quad\zeta(-3)=\tfrac1{120},\quad\zeta(-5)=-\tfrac1{252},\\
+\zeta(-7)=\tfrac1{240},\quad\zeta(-9)=-\tfrac1{132},\quad\zeta(-11)=\tfrac{691}{32760},
+\end{gather*}
+alternate in sign, consistent with simple zeros in between; their absolute values are smallest at $\zeta(-5)$ and then grow factorially, since $|\zeta(1-2n)|=2(2n-1)!\,\zeta(2n)/(2\pi)^{2n}$.
+
+\section{The Hurwitz zeta function}\label{sec:zeta-hurwitz}
+
+For $0<a\le1$ and $\Re s>1$ put $\zeta(s,a)=\sum_{n\ge0}(n+a)^{-s}$, so that $\zeta(s,1)=\zeta(s)$; it is the zeta function of one residue class.
+
+\begin{proposition}[Hurwitz zeta function]\Std\label{prop:zeta-hurwitz}
+$\zeta(s,a)$ continues to a meromorphic function on $\C$ whose only pole is a simple pole at $s=1$ with residue $1$, and $\zeta(-k,a)=-B_{k+1}(a)/(k+1)$ for $k\ge0$, where $B_k(x)$ are the Bernoulli polynomials; in particular $\zeta(0,a)=\frac12-a$. For a Dirichlet character $\chi$ modulo $N$,
+\[
+L(s,\chi)=N^{-s}\sum_{a=1}^N\chi(a)\,\zeta\Bigl(s,\frac aN\Bigr),
+\]
+so $L(s,\chi)$ continues meromorphically to $\C$, entire when $\chi$ is non-principal, and $L(\bar s,\bar\chi)=\overline{L(s,\chi)}$.
+\end{proposition}
+\begin{proof}
+For $\Re s>1$, summing $\Gamma(s)(n+a)^{-s}=\int_0^\infty t^{s-1}e^{-(n+a)t}\,dt$ gives $\Gamma(s)\zeta(s,a)=\int_0^\infty t^{s-1}e^{(1-a)t}(e^t-1)^{-1}\,dt$. The integral over $(1,\infty)$ is entire. On $(0,1)$, integrate term by term the expansion $te^{xt}/(e^t-1)=\sum_{n\ge0}B_n(x)t^n/n!$ (valid for $|t|<2\pi$) with $x=1-a$; this gives $\sum_{n\ge0}B_n(1-a)/(n!\,(s+n-1))$. So $\Gamma(s)\zeta(s,a)$ is meromorphic with at most simple poles at $s=1-n$, of residue $B_n(1-a)/n!$. Multiplying by the entire function $1/\Gamma$: the pole at $s=1$ keeps the residue $B_0=1$; for $n\ge1$ the simple zero of $1/\Gamma$ at $1-n$ cancels the pole, and the value is the ratio of the residues, $\frac{B_n(1-a)/n!}{(-1)^{n-1}/(n-1)!}=-\frac{B_n(a)}n$ by $B_n(1-x)=(-1)^nB_n(x)$. The decomposition of $L(s,\chi)$ follows by writing $n=a+mN$; the residues at $s=1$ add up to $N^{-1}\sum_{a=1}^N\chi(a)$, which is $0$ for non-principal $\chi$. For real $a$ the coefficients are real, so $\zeta(\bar s,a)=\overline{\zeta(s,a)}$ by the argument of Section~\ref{sec:zeta-continuation}, and the conjugation formula follows.
+\end{proof}
+\meta{prop:zeta-hurwitz}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{apostol1976}; \cite{davenport}}
+
+So $\rho$ is a zero of $L(s,\chi)$ exactly when $\bar\rho$ is a zero of $L(s,\bar\chi)$; this is why the smoothed functions $G_\chi=\frac12(\widehat G_\chi+\widehat G_{\bar\chi})$ of Chapter~\ref{ch:chebyshev} see the zeros of $\chi$ and $\bar\chi$ together. The expansion $\zeta(s,a)=\frac1{s-1}-\frac{\Gamma'}\Gamma(a)+O(s-1)$ gives, for non-principal $\chi$, $L(1,\chi)=-\frac1N\sum_{a=1}^N\chi(a)\frac{\Gamma'}\Gamma(\frac aN)$; for $\chi_4$ modulo $4$ this is $\frac\pi4=1-\frac13+\frac15-\cdots$. A single Hurwitz zeta function has no Euler product, and for rational $a\ne\frac12,1$, and for transcendental $a$, it has infinitely many zeros in $\Re s>1$ (Davenport--Heilbronn); the generalised hypothesis (Chapter~\ref{ch:p-grh}) concerns the combinations $L(s,\chi)$, which have Euler products.
+
+\section{The Hadamard product}\label{sec:zeta-hadamard}
+
+An entire function $f$ has \emph{order at most $1$} if for every $\eps>0$, $|f(z)|\le\exp(|z|^{1+\eps})$ for large $|z|$. Hadamard's theorem says that if $f(0)\ne0$ and $a_1,a_2,\dots$ are its zeros with multiplicity, then $\sum_n|a_n|^{-1-\eps}<\infty$ for every $\eps>0$ and $f(z)=e^{A+Bz}\prod_n(1-z/a_n)e^{z/a_n}$, the product converging absolutely and uniformly on compact sets \cite{ahlfors1979}. The proof bounds the number of zeros by Jensen's formula, writes $f$ divided by the canonical product as $e^{g}$, and shows with the Borel--Carath\'eodory inequality (Theorem~\ref{thm:tools-bc}) that $g$ is a polynomial of degree at most one.
+
+\begin{theorem}[Hadamard product for $\xi$]\Std\label{thm:zeta-hadamard}
+$\xi$ is an entire function of order $1$ whose zeros are the non-trivial zeros $\rho$ of $\zeta$, and
+\[
+\xi(s)=e^{A+Bs}\prod_\rho\Bigl(1-\frac s\rho\Bigr)e^{s/\rho},
+\]
+the product converging absolutely and locally uniformly, with $e^A=\xi(0)=\frac12$ and
+\[
+B=-\frac\gamma2-1+\frac12\log4\pi=-\frac12\sum_\rho\frac1{\rho(1-\rho)}=-\sum_\rho\Re\frac1\rho\approx-0.0230957 .
+\] The series $\sum_\rho|\rho|^{-1-\eps}$ converges for every $\eps>0$ and $\sum_\rho|\rho|^{-1}$ diverges; in particular $\zeta$ has infinitely many non-trivial zeros. As meromorphic functions,
+\[
+\frac{\zeta'}{\zeta}(s)=B-\frac1{s-1}+\frac12\log\pi-\frac12\frac{\Gamma'}{\Gamma}\Bigl(\frac s2+1\Bigr)+\sum_\rho\Bigl(\frac1{s-\rho}+\frac1\rho\Bigr).
+\]
+\end{theorem}
+\meta{thm:zeta-hadamard}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{davenport}; \cite{titchmarsh1986}}
+
+For the order: on $\Re s\ge\frac12$, $|s|\ge2$, Stirling's formula and $\zeta(s)=O(|s|)$ (Section~\ref{sec:zeta-euler}) give $|\xi(s)|\le\exp(C|s|\log|s|)$, and by symmetry this holds everywhere. On the real axis $\log\xi(\sigma)\sim\frac12\sigma\log\sigma$, whereas $\sum_\rho|\rho|^{-1}<\infty$ would give $|\xi(s)|\le e^{C'|s|}$. The constant $B=\xi'(0)/\xi(0)$ follows from $\zeta(0)=-\frac12$, $\zeta'(0)=-\frac12\log2\pi$ and $\Gamma'(1)=-\gamma$; and $\frac{\xi'}\xi(s)=-\frac{\xi'}\xi(1-s)$ at $s=0$ gives $B=-B-\sum_\rho(\frac1{1-\rho}+\frac1\rho)$, the first expression of $B$ as a sum over zeros; since $\rho\mapsto1-\bar\rho$ permutes the zeros, taking real parts gives the second. The factors $e^{s/\rho}$ cannot be dropped, since $\sum_\rho|\rho|^{-1}$ diverges. For a primitive non-principal $\chi$ modulo $N$ of parity $\mathfrak a$, the same argument applied to the entire function $\xi(s,\chi)$ of Theorem~\ref{thm:fe} gives
+\[
+\frac{L'}L(s,\chi)=-\frac12\log\frac N\pi-\frac12\frac{\Gamma'}\Gamma\Bigl(\frac{s+\mathfrak a}2\Bigr)+B(\chi)+\sum_\rho\Bigl(\frac1{s-\rho}+\frac1\rho\Bigr),\qquad\Re B(\chi)=-\sum_\rho\Re\frac1\rho .
+\]
+These partial fractions are used in two ways. Integrated, they supply the bounds needed to shift contours in the explicit formula (Chapter~\ref{ch:p-primes}). Taken in real parts, $B$ and $\sum_\rho\Re(1/\rho)$ cancel, and for $\Re s>1$ every term $\Re\frac1{s-\rho}$ is positive, which with the inequality $3+4\cos v+\cos2v\ge0$ gives the zero-free regions (Chapter~\ref{ch:p-known}). The constant also gives $\sum_\rho\frac1{\rho(1-\rho)}=2+\gamma-\log4\pi\approx0.0461914$, the constant in the bound $|G(x)-\log2\pi|\le0.0462\sqrt x+O(x^{-2})$ under RH (Section~\ref{sec:explicit}).
+
+\Concepts{dirichlet-series,riemann-zeta-function,euler-product,analytic-continuation,gamma-function,functional-equation-zeta,completed-zeta,trivial-zeros,euler-mascheroni-constant,hurwitz-zeta,hadamard-product}
