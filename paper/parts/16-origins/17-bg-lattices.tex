@@ -1,21 +1,6 @@
-\chapter{Background: curves over finite fields and lattices}\label{ch:bg-ideas}\SiteChapter{o-bg-lattices}
+\chapter{Lattices, Hermitian bundles and the Arakelov degree}\label{ch:bg-ideas}\SiteChapter{o-bg-lattices}
 
-Chapters~\ref{ch:o-bg-fields}--\ref{ch:slopes} use two classical theories: curves over finite fields, for the model of the argument, and the geometry of lattices with Arakelov slopes, for its arithmetic analogue. Standard references are \cite{bombieri1974} for the first and \cite{bost1996} for the second.
-
-\section{Curves over finite fields}\label{sec:bg-curves}
-
-Let $X$ be a smooth projective geometrically irreducible curve of genus $g$ over $\F_q$. Its zeta function $Z(X,T)=\exp\bigl(\sum_{r\ge1}\#X(\F_{q^r})T^r/r\bigr)$ is a rational function $P(T)/((1-T)(1-qT))$ with $P$ of degree $2g$. Weil's theorem, the Riemann hypothesis for $X$, says that the roots of $P$ have absolute value $q^{-1/2}$; it is equivalent to the bounds $|\#X(\F_{q^r})-q^r-1|\le2gq^{r/2}$ for all $r$.
-
-\begin{theorem}[Riemann--Roch]\Std\label{thm:riemann-roch}
-For a divisor $D$ on $X$ and a canonical divisor $K$,
-\[
-\dim H^0(X,\mathcal O(D))-\dim H^0(X,\mathcal O(K-D))=\deg D+1-g ;
-\]
-in particular $\dim H^0(X,\mathcal O(D))=\deg D+1-g$ if $\deg D>2g-2$.
-\end{theorem}
-\meta{thm:riemann-roch}{std}{third}{nt}{}{(motivation; not part of the formal chain)}{\A~\S3.1}
-
-The Frobenius $F\colon X\to X$ fixes exactly the $\F_q$-points; Stepanov's auxiliary functions are polynomials in functions $f$ and $f\circ F=f^q$ (Chapter~\ref{ch:stepanov}).
+Chapters~\ref{ch:stepanov}--\ref{ch:slopes} use the geometry of lattices with Arakelov slopes, the arithmetic analogue of the curves over finite fields of Chapter~\ref{ch:p-function-field}. A standard reference is \cite{bost1996}.
 
 \section{Lattices, Hermitian bundles and slopes}\label{sec:bg-lattices}
 
@@ -50,4 +35,4 @@ Every Hermitian vector bundle $\overline E$ over $\mathcal O_K$ has a unique fil
 \end{theorem}
 \meta{thm:hn}{std}{third}{nt}{}{\lean{Formalism/HarderNarasimhan/}}{\cite{bost1996}; \A~\S3.2}
 
-\Concepts{curves-over-finite-fields,zeta-function-of-curve,hasse-weil-bound,weil-conjectures,euclidean-lattice,covolume-gram-determinant,successive-minima,dual-lattice,hermitian-lattices,hermitian-vector-bundles,arakelov-degree,arakelov-slope,harder-narasimhan-filtration,height-of-linear-map}
+\Concepts{euclidean-lattice,covolume-gram-determinant,minkowski-convex-body,successive-minima,dual-lattice,smith-normal-form,hermitian-lattices,hermitian-vector-bundles,arakelov-degree,arakelov-slope,harder-narasimhan-filtration,height-of-linear-map}
