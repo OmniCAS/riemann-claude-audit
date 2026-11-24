@@ -196,10 +196,10 @@ balance at $M=\sqrt q$ & balance at $m=\sqrt x$\\
 
 \section{Zeros against poles over a number field}\label{sec:bost}
 
-Over $\Z$ the counterpart of ``zeros $\le$ poles'' is the product formula: if an integer $\Delta\neq0$ is divisible by $p^{e_p}$ for every $p$, then $\sum_pe_p\log p\le\log|\Delta|$. The lattice form is Bost's slope inequality. We use the notation of Hermitian vector bundles $\overline E$ over $\mathcal O_K$: $\hdeg$ and $\hmu=\hdeg/\mathrm{rk}$ normalised by $[K:\Q]$, maximal slope $\hmu_{\max}$, and the height $h(\varphi)=[K:\Q]^{-1}\sum_vn_v\log\|\varphi\|_v$ of a $K$-linear map.
+Over $\Z$ the counterpart of ``zeros $\le$ poles'' is the product formula: if an integer $\Delta\neq0$ is divisible by $p^{e_p}$ for every $p$, then $\sum_pe_p\log p\le\log|\Delta|$. The lattice form is Bost's slope inequality. We use the notation of Hermitian vector bundles $\overline E$ over the ring of integers $\mathcal O_k$ of a number field $k$: $\hdeg$ and $\hmu=\hdeg/\mathrm{rk}$ normalised by $[k:\Q]$, maximal slope $\hmu_{\max}$, and the height $h(\varphi)=[k:\Q]^{-1}\sum_vn_v\log\|\varphi\|_v$ of a $k$-linear map.
 
 \begin{theorem}[Bost]\label{thm:bost}\Scl
-Let $\varphi\colon E_K\to F_K$ be injective. Then $\hmu_{\max}(\overline E)\le\hmu_{\max}(\overline F)+h(\varphi)$. More generally, let $F_K=F_0\supset F_1\supset\dots\supset F_J$ be subspaces with $\varphi^{-1}(F_J)=0$, $E_i=E\cap\varphi^{-1}(F_i)$ saturated, and $\varphi_i\colon E_i/E_{i+1}\to F_i/F_{i+1}$ the induced maps with quotient metrics. Then
+Let $\varphi\colon E_k\to F_k$ be injective. Then $\hmu_{\max}(\overline E)\le\hmu_{\max}(\overline F)+h(\varphi)$. More generally, let $F_k=F_0\supset F_1\supset\dots\supset F_J$ be subspaces with $\varphi^{-1}(F_J)=0$, $E_i=E\cap\varphi^{-1}(F_i)$ saturated, and $\varphi_i\colon E_i/E_{i+1}\to F_i/F_{i+1}$ the induced maps with quotient metrics. Then
 \[
 \hdeg\,\overline E\le\sum_{i:\,E_i\ne E_{i+1}}\mathrm{rk}(E_i/E_{i+1})\bigl(\hmu_{\max}(\overline{F_i/F_{i+1}})+h(\varphi_i)\bigr).
 \]
@@ -327,7 +327,7 @@ Let $E/F$ be a CM field and $X_0\subset X_1\subset\dots\subset X_m$ totally defi
 \emph{The cost is additive.} At each archimedean place the norm of the composite is at most the product of the norms, so its logarithm, the height, grows additively along the chain. Each step contributes $\sum_i(\ph(\nu_i)-\nu_i\log\Omega)$, with $\nu_i$ the kernel degrees, and the total compares with $\sum_tm\,(\ph(a_t)-a_t\log\Omega)$ (\lean{height_chain_atR}). The divisibility and the size both scale with $m$, as in Stepanov's comparison map. What does \emph{not} scale with $m$ is the one-time cost at the two ends of the chain. Divided by $m$ it gives the error $x/m$ of Section~\ref{sec:accounting}. The budget of each step, which accumulates, gives the error $m$.\Ecd
 
 \subsection{The period pairing and the seesaw}
-For each word $u$ in a large finite set $W$ there is a Hermitian lattice $N_u$ of forms at the bottom, and a pairing $B_u$ of $N_u\otimes K$ with a lattice $R\otimes K$ of forms at the top on a second unitary group. Here $K$ is a Galois CM field containing the host. $B_u$ is the composite of the $m$ lifts of the chain of $u$ followed by a period pairing. The divisibility is proved at the bottom and the pairing is taken at the top. If the lifts are theta lifts in the sense of the Weil representation, Kudla's seesaw principle expresses the Bessel period of the iterated lift as an iterated integral of the periods of the columns \cite{kudla1984}, so relations between periods pass along the chain.\Ecl
+For each word $u$ in a large finite set $W$ there is a Hermitian lattice $N_u$ of forms at the bottom, and a pairing $B_u$ of $N_u\otimes\mathbb L$ with a lattice $R\otimes\mathbb L$ of forms at the top on a second unitary group. Here $\mathbb L$ is a Galois CM field containing the host field (not the quadratic field $K$ of Section~\ref{sec:integer}). $B_u$ is the composite of the $m$ lifts of the chain of $u$ followed by a period pairing. The divisibility is proved at the bottom and the pairing is taken at the top. If the lifts are theta lifts in the sense of the Weil representation, Kudla's seesaw principle expresses the Bessel period of the iterated lift as an iterated integral of the periods of the columns \cite{kudla1984}, so relations between periods pass along the chain.\Ecl
 
 In the code the corresponding statement is the Bessel identity \lean{BesselId}, derived from the theta-integral identity \lean{MIstar2}; Section~\ref{sec:chain-new} says what that does and does not identify.\Ecd
 
@@ -379,7 +379,7 @@ After the sizes of the construction are inserted, the code bounds all errors by 
 \[
 e_1+\dots+e_5+Ae_6+e_7\le x^{(e_D+e_L+3)\eps}\Bigl(N_Ta\bigl(1+\tfrac{m^2}k\bigr)+m(B_0+N_c)\Bigr),
 \]
-with $B_0=fmb\,x^\eps$ and $N_c=|T_2|\,k\,b\,x^{2\eps}/n^2$. Here $a\le2xb$ is the weight, $b$ the node, $k$ the rank of the base group, $n$ the number of columns and $T_2$ the thick set.\Ecd
+with $B_0=fmb\,x^\eps$ and $N_c=|T_2|\,k\,b\,x^{2\eps}/n^2$. Here $a\le2xb$ is the weight, $b=e^L$ with $L=x^\eps$ the node, $k$ the rank of the base group, $n$ the number of columns and $T_2$ the thick set.\Ecd
 
 Dividing by the weight $N_Tmb$ of the samples is elementary once the parameter conditions of the construction are used. These are $a\le2xb$; $f\le2n$, so that $B_0\le2nmb\,x^\eps$; $N_T\ge\frac12x^{-\eps/8}n$, so that $f/N_T\le4x^{\eps/8}$; $|T_2|\le n$; and $xm\le k\le n^2x^{1/2-\eps}$. They are stated in the code (\lean{BNBounds}, \lean{RestSize}) and assembled in \cite[Ch.~13, ``ranks and sizes''; Ch.~32, ``the data at a scale''; Ch.~33, ``the arithmetic of the sizes''; Ch.~15]{book}. With them the four terms of the bracket become
 \[
@@ -465,7 +465,7 @@ At a place where the local type of the forms is twisted, the lattices lose integ
 where $\Sha^1_\ell(E,e)$ is the kernel of localisation on $H^1(G_{E,S_\ell},\Q_\ell/\Z_\ell(-e))$ and $t=\lfloor x^{401}\rfloor$ (\lean{LinkN}).\Ecd
 
 \begin{theorem}[window bound]\label{thm:sha}\Scd
-For every primitive $\psi$ and $0<\eps<\frac1{52}$ there are $J$ and $X_0$ such that for $X\ge X_0$ and every good pair at the scale $X^{1/J}$, there is a window $[Y,Y^2]\subset[X^{1/J},X]$ on which $V\le\exp(\frac12x^\eps)=\sqrt b$ at every scale $x$.
+For every primitive $\psi$ and $0<\eps<\frac1{52}$ there are $J$ and $X_0$ such that for $X\ge X_0$ and every good pair at the scale $X^{1/J}$, there is a window $[Y,Y^2]\subset[X^{1/J},X]$ on which $V\le\exp(\frac12x^\eps)=\sqrt b$ at every scale $x$, where $b=e^L$ and $L=x^\eps$ are the node and the scale parameter of Section~\ref{sec:accounting}.
 \end{theorem}
 
 This is the announcement's ``weakening of Vandiver's conjecture''. It is a bound for a total length weighted by $\log\ell$, not a vanishing statement, and it is large in absolute terms. It is strong in another way: $[E:\Q]\approx4x^{2+8\eps}$ and the twists go up to $x^{401}$. The mechanism has three parts.
@@ -524,12 +524,14 @@ The verified statements concern $\zeta$ and Dirichlet $L$-functions only. Nobody
 \end{enumerate}
 
 \subsection{A by-product in $K$-theory}
-The plus-part bound specialises, for $K=\Q(\sqrt{-3})$ and the trivial twist, to a polynomial bound for weighted Selmer lengths over $\Q$. For even $e>0$, $\ell\ge5$ and $\ell-1\nmid2e$, $\sum_\ell\log\ell\cdot\mathrm{len}\,S_\ell(e)\le C(e+1)^A$ (\lean{UpperTheory.V.SmallClassNumbers.bound}). Two consequences have been drawn from it publicly.
+The plus-part bound specialises, for the imaginary quadratic field $\Q(\sqrt{-3})$, the modulus $2$ and the trivial twist, to a polynomial bound for weighted Selmer lengths over $\Q$. For even $e>0$, $\ell\ge5$ and $\ell-1\nmid2e$, $\sum_\ell\log\ell\cdot\mathrm{len}\,S_\ell(e)\le C(e+1)^A$ (\lean{UpperTheory.V.SmallClassNumbers.bound}). Here $S_\ell(e)$ is the code's Selmer group with coefficients $\Q_\ell/\Z_\ell(-e)$, as Rubinstein reads it \cite[\S III.9]{rubinstein}. Two consequences have been drawn from it.
 \begin{itemize}[nosep]
-\item If the Selmer groups of the code agree with the classical ones, this bounds $\log|K_{4m}(\Z)|$ polynomially in $m$, where the known bounds are exponential. A Lean development proves the bound under explicit comparison hypotheses.
-\item The $\omega^{-e}$-eigenspace of the class group of $\Q(\zeta_\ell)$ vanishes modulo $\ell$ once $\log\ell>C(e+1)^A$, with $C$ not explicit.
+\item If the Selmer groups of the code agree with the classical ones, the sum bounds $\log|K_{4m}(\Z)|$ polynomially in $m$; the note that observes this says that the bounds in the literature are exponential \cite{salmons}. A Lean development proves the bound for $K_{4m}(\Z)$ under explicit comparison hypotheses, with the archive's statement entered as an unproved input \cite{gross-k4m}.
+\item The $\omega^{-e}$-eigenspace of the class group of $\Q(\zeta_\ell)$ vanishes modulo $\ell$ once $\log\ell>C(e+1)^A$. Since $C$ is not explicit, this says nothing at a given prime \cite[\S5.4]{jaswal}.
 \end{itemize}
-The announcement's footnote~6 expresses the belief that some $K$-groups of $\Z$ vanish. A check of imports reported on the Lean Zulip found that the declaration is used only by files outside the dependency closure of the five main theorems. So no verification of the main theorems covers it.\Ecd
+The convention behind the second item is the following. Let $\Delta=\Gal(\Q(\zeta_\ell)/\Q)$, let $\omega\colon\Delta\to\Z_\ell^\times$ be the Teichmüller character, and for a $\Z_\ell[\Delta]$-module $A$ let $A(\omega^i)$ be the part on which $\delta$ acts by $\omega(\delta)^i$. Take a non-zero class of $\Sha^1_\ell(\Q,e)$ killed by $\ell$ and restrict it to $\Q(\zeta_\ell)$; the restriction is injective because $\ell\nmid|\Delta|$. The result is a $\Delta$-equivariant homomorphism to $\mu_\ell^{\otimes(-e)}$, on which $\Delta$ acts by $\omega^{-e}$. Its source is the Galois group of the maximal unramified abelian $\ell$-extension in which the prime above $\ell$ splits; that prime, generated by $1-\zeta_\ell$, is principal, so this group is the $\ell$-class group $A$. An equivariant map to $\mu_\ell^{\otimes(-e)}$ factors through $A(\omega^{-e})$. For even $e$ the character $\omega^{-e}$ is even, so $A(\omega^{-e})$ lies in the plus part, the part that Vandiver's conjecture concerns.
+
+The announcement's footnote~6 expresses the belief that some $K$-groups of $\Z$ vanish. A check of imports on the Lean Zulip found that the declaration is used only by files outside the dependency closure of the five main theorems \cite{zulip-imports}. So no verification of the main theorems covers it.\Ecd
 
 \subsection{A general principle}
 The design can be stated abstractly.\Eex
@@ -548,7 +550,7 @@ The exponent is then decided by a balance. If the problem has size $x$, the one-
 \item \emph{The exponent $\frac23$.} What was the first accounting? None of the readings of the code finds it, and the three explanations in circulation disagree.
 \item \emph{Simplification.} Which inputs are necessary? The window bound for Tate--Shafarevich groups, the covolume bound and the near-orthogonality each control one loss. Is there a version of the chain for which some of these losses vanish, as the per-step cost vanishes over a finite field?
 \item \emph{Other $L$-functions.} Is there a source of divisibility weighted by Hecke eigenvalues (Section~\ref{sec:gives-other})?
-\item \emph{Over finite fields.} Does the Hexagon proof survive a human reading, in particular its use of the cited weak Lefschetz theorem? Its estimate is elementary, but it is not a Stepanov-type proof for hypersurfaces in the sense of Scholl's question.
+\item \emph{Over finite fields.} Does the Hexagon proof survive a human reading, in particular its use of the cited weak Lefschetz theorem? Its estimate is elementary, but it is not a Stepanov-type proof of the point count for hypersurfaces, which Scholl, after reducing the Riemann hypothesis for smooth projective varieties to hypersurfaces, called of great interest \cite{scholl}; we take this description from the preprint and have not read Scholl's article.
 \end{enumerate}
 
 \Book{Ch.~9 (Stepanov), Ch.~15 (the balance), Ch.~25 (the plus parts and the specialisation), Ch.~28 (the kernels)}
