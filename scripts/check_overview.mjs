@@ -76,6 +76,46 @@ const PAGES = {
     zh: ["公告脚注里的有限域玩具", "K 理论的副产品", "Robin 型判据", "推广到其他 L 函数", "尚未回答的问题", "出处"],
     en: ["The finite-field toy of the announcement's footnote", "A by-product in K-theory", "A Robin-type criterion", "Extensions to other L-functions", "Open questions", "Sources"],
   },
+  "expert-intro.md": {
+    zh: ["声称了什么，核验到哪里", "写给谁", "状态记号", "各页的安排", "书中对应的章节", "出处"],
+    en: ["The claim and how far it is checked", "Who these pages are for", "The status marks", "Plan", "Where this is in the book", "Sources"],
+  },
+  "expert-criterion.md": {
+    zh: ["平滑 Chebyshev 函数与 Mellin 变换", "窗口上的单侧界", "正组合", "为什么一侧就够", "为什么窗口就够", "剩下要证的不等式", "书中对应的章节", "出处"],
+    en: ["Smoothed Chebyshev functions and Mellin transforms", "A one-sided bound on windows", "Positive combinations", "Why one side is enough", "Why windows are enough", "What remains to prove", "Where this is in the book", "Sources"],
+  },
+  "expert-stepanov.md": {
+    zh: ["Stepanov–Bombieri 定理", "三个要素", "平衡给出平方根", "对照表", "书中对应的章节", "出处"],
+    en: ["The theorem of Stepanov and Bombieri", "Three ingredients", "The balance gives the square root", "The dictionary", "Where this is in the book", "Sources"],
+  },
+  "expert-bost.md": {
+    zh: ["Bost 斜率不等式", "可除性对大小", "为什么比较必须精确到一次项", "幂不是重数", "书中对应的章节", "出处"],
+    en: ["Bost's slope inequality", "Divisibility against size", "Why the comparison must be exact to the linear term", "Powers are not multiplicity", "Where this is in the book", "Sources"],
+  },
+  "expert-integer.md": {
+    zh: ["惰性素数恒等式", "可除性从哪里来", "模型与实际用到的对象", "书中对应的章节", "出处"],
+    en: ["The inert-prime identity", "Where the divisibility comes from", "The model, and what is used", "Where this is in the book", "Sources"],
+  },
+  "expert-chain.md": {
+    zh: ["一个对象为什么不够", "提升链", "周期配对与 seesaw", "新在哪里，什么没有写出", "书中对应的章节", "出处"],
+    en: ["Why one object is not enough", "The chain", "The period pairing and the seesaw", "What is new, and what is not written", "Where this is in the book", "Sources"],
+  },
+  "expert-accounting.md": {
+    zh: ["七个不等式", "误差与平衡", "指数三分之二", "书中对应的章节", "出处"],
+    en: ["Seven inequalities", "The errors and the balance", "The exponent two thirds", "Where this is in the book", "Sources"],
+  },
+  "expert-inputs.md": {
+    zh: ["宿主域：从差到正组合", "辅助素数对", "扭位与 Tate–Shafarevich 群的窗口界", "阿基米德侧的输入", "一览", "书中对应的章节", "出处"],
+    en: ["Host fields: from a difference to a positive combination", "The auxiliary pair of primes", "Twisted places and the window bound for Tate–Shafarevich groups", "Archimedean inputs", "At a glance", "Where this is in the book", "Sources"],
+  },
+  "expert-gives.md": {
+    zh: ["有限域上", "其他 L 函数", "K 理论中的副产品", "一般原则", "公开问题", "书中对应的章节", "出处"],
+    en: ["Over a finite field", "Other L-functions", "A by-product in K-theory", "A general principle", "Open questions", "Where this is in the book", "Sources"],
+  },
+  "expert-hexagon.md": {
+    zh: ["检查了什么", "逐步检查", "结论", "与这条路线的关系", "书中对应的章节", "出处"],
+    en: ["What was checked", "Step by step", "Verdict", "Relation to the route", "Where this is in the book", "Sources"],
+  },
   "deep-statement.md": {
     zh: ["陈述", "顶层依赖链", "三个输入", "核验状态", "最终组装多载入的文件", "出处"],
     en: ["The statement", "The top of the dependency chain", "Its three inputs", "Status", "Files the final assembly loads in addition", "Sources"],

@@ -20,7 +20,7 @@ G_{\operatorname{cyc}\psi}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}.
 
 (II) 供给。对每个足够小的 \(\varepsilon\)，存在满足 (I) 的假设的数据族 \(\mathcal D\)，其窗口集有指数 \(\tfrac32\) 的窗口，参数为 \(e_D=2\)、\(e_L=0\)。
 
-由 (I) 与 (II)，取 \(W_\varepsilon=\operatorname{Win}(\mathcal D)\)，即得上面的陈述，指数 \(\tfrac12+(2+0+7)\varepsilon=\tfrac12+9\varepsilon\)。这条路线声称 (I) 与 (II) 都成立；它们在归档中的 Lean 证明为独立的核验程序所接受 {{status:third-party}}，但还没有经人审阅的完整书面证明。
+由 (I) 与 (II)，取 \(W_\varepsilon=\operatorname{Win}(\mathcal D)\)，即得上面的陈述，指数 \(\tfrac12+(2+0+7)\varepsilon=\tfrac12+9\varepsilon\)。这条路线声称 (I) 与 (II) 都成立；它们在归档中的 Lean 证明为独立的核验程序所接受，但还没有经人审阅的完整书面证明。
 
 ## 直观理解
 

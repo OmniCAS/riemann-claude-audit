@@ -305,10 +305,10 @@ parts:
     - chebyshev-functions
     - partial-summation
     - mertens-estimates
-    - prime-number-theorem
     - log-derivative-l
     - smoothed-prime-sums
     - explicit-formula
+    - prime-number-theorem
     - guinand-weil-explicit-formula
   - id: p-equivalents
     title:
@@ -597,20 +597,18 @@ parts:
     background: true
     spine: parts/02-ideas/08-background.tex
     intro:
-      zh: 这一章讲 Euclid 格与协体积、逐次极小与 Minkowski 定理、对偶格与饱和子格、Hermite 格，以及 Hermite 向量丛的 Arakelov 次数、斜率、Harder–Narasimhan 滤链与线性映射的高度。这是 Bost 斜率不等式的语言，也是[链的记账](#/book/part-chain)所用的语言。
-      en: This chapter covers Euclidean lattices and covolumes, successive minima and Minkowski's theorem, dual lattices and saturated sublattices, Hermitian lattices, and the Arakelov degree, slopes and
-        Harder–Narasimhan filtration of Hermitian vector bundles together with heights of linear maps. This is the language of Bost's slope inequality and of [the accounting of the chain](#/book/part-chain).
+      zh: 这一章讲 Euclid 格、协体积与饱和子格、Minkowski 定理与逐次极小、对偶格与 Smith 标准形、Hermite 格与幺模格，以及 Hermite 向量丛的 Arakelov 次数、斜率、Harder–Narasimhan 滤链与线性映射的高度。这是 Bost 斜率不等式的语言，也是[链的记账](#/book/part-chain)所用的语言。
+      en: This chapter covers Euclidean lattices, covolumes and saturated sublattices, Minkowski's theorem and successive minima, dual lattices and the Smith normal form, Hermitian and unimodular lattices,
+        and the Arakelov degree, slopes and Harder–Narasimhan filtration of Hermitian vector bundles together with heights of linear maps. This is the language of Bost's slope inequality and of [the accounting
+        of the chain](#/book/part-chain).
     sections:
     - euclidean-lattice
-    - saturated-sublattice
     - covolume-gram-determinant
     - minkowski-convex-body
     - successive-minima
     - dual-lattice
     - smith-normal-form
     - hermitian-lattices
-    - unimodular-lattices
-    - vector-bundles-on-curves
     - hermitian-vector-bundles
     - arakelov-degree
     - arakelov-slope
@@ -622,10 +620,12 @@ parts:
       en: Stepanov's method over finite fields
     spine: parts/02-ideas/09-stepanov.tex
     intro:
-      zh: Stepanov 用一个在每个有理点处高阶消失的辅助函数给出有限域上曲线的 Hasse–Weil 界：按重数数零点、与极点比较，两项误差在消失阶 \(M=\sqrt q\) 处平衡。这一章按 Bombieri 的形式完整地给出这一证明，它的五步在后面的论证中各有对应。整条路线是这一平衡在整数上的类比，链长 \(m\approx\sqrt x\) 扮演 \(M\) 的角色。
+      zh: Stepanov 用一个在每个有理点处高阶消失的辅助函数给出有限域上曲线的 Hasse–Weil 界：按重数数零点、与极点比较，两项误差在消失阶 \(M=\sqrt q\) 处平衡。这一章先用 Stepanov 自己的多项式形式完整地证明超椭圆曲线的情形，再给出 Bombieri 形式的关键步骤，它的五步在后面的论证中各有对应。整条路线是这一平衡在整数上的类比，链长 \(m\approx\sqrt
+        x\) 扮演 \(M\) 的角色。
       en: 'Stepanov obtains the Hasse–Weil bound for curves over finite fields from an auxiliary function vanishing to high order at every rational point: counting zeros with multiplicity against poles,
-        the two errors balance at the order of vanishing \(M=\sqrt q\). This chapter gives the proof in full, in Bombieri''s form; each of its five steps has a counterpart later in the argument. The whole
-        route is an analogue of this balance over the integers, with the chain length \(m\approx\sqrt x\) in the role of \(M\).'
+        the two errors balance at the order of vanishing \(M=\sqrt q\). This chapter first proves the case of hyperelliptic curves in full, in Stepanov''s own polynomial form, then gives the key steps of
+        Bombieri''s form; each of its five steps has a counterpart later in the argument. The whole route is an analogue of this balance over the integers, with the chain length \(m\approx\sqrt x\) in the
+        role of \(M\).'
     sections:
     - stepanov-method
     - bombieri-stepanov
@@ -645,24 +645,21 @@ parts:
     sections:
     - chebyshev-erdos-divisibility
     - divisibility-versus-size
-    - robin-lagarias-inequalities
   - id: o-slopes
     title:
       zh: 格的斜率与 Bost 斜率不等式
       en: Slopes of lattices and Bost's slope inequality
     spine: parts/02-ideas/11-slopes.tex
     intro:
-      zh: Bost 斜率不等式是 Stepanov 证明中“按重数数零点”一步的算术对应：若格映射 \(T\colon L\to M\) 满足 \(T(L)\subset p^eM\)，比较体积就给出 \(e\log p\le\log\|T\|+\mu_{\max}(M)-\mu(L)\)。这一章先给出路线所用的 Hermite 框架、格不变量、规范化的斜率与高度（恰为 Bost 规范化的两倍）以及相应的
-        Harder–Narasimhan 理论，再陈述 Bost 斜率不等式与它的一个各位平均的形式。最后讲斜率方法在超越论中的来历，以及在有限位处修改格时斜率怎样变化：可除性提高斜率。
-      en: 'Bost''s slope inequality is the arithmetic counterpart of the step of Stepanov''s proof that counts zeros with multiplicity: if a map of lattices \(T\colon L\to M\) satisfies \(T(L)\subset p^eM\),
-        comparing volumes gives \(e\log p\le\log\|T\|+\mu_{\max}(M)-\mu(L)\). This chapter first sets out the Hermitian frames, lattice invariants and normalised slopes and heights used by the route (exactly
-        twice Bost''s normalisation), with their Harder–Narasimhan theory, and then states Bost''s slope inequality and a form of it averaged over the places. It ends with the origin of the slope method
-        in transcendence theory and with how slopes change when a lattice is modified at finite places: divisibility raises the slope.'
+      zh: Bost 斜率不等式是 Stepanov 证明中“按重数数零点”一步的算术对应：若格之间的单射 \(T\colon L\to M\) 满足 \(T(L)\subset p^eM\)，比较体积就给出 \(e\log p\le\log\|T\|+\widehat\mu_{\max}(M)-\widehat\mu(L)\)。这一章先给出路线所用的 Hermite 框架、格不变量、规范化的斜率与高度（恰为
+        Bost 规范化的两倍）以及相应的 Harder–Narasimhan 理论，再陈述 Bost 斜率不等式与它的一个各位平均的形式。最后讲斜率方法在超越论中的来历，以及在有限位处修改格时斜率怎样变化：可除性提高斜率。
+      en: 'Bost''s slope inequality is the arithmetic counterpart of the step of Stepanov''s proof that counts zeros with multiplicity: if an injective map of lattices \(T\colon L\to M\) satisfies \(T(L)\subset
+        p^eM\), comparing volumes gives \(e\log p\le\log\|T\|+\widehat\mu_{\max}(M)-\widehat\mu(L)\). This chapter first sets out the Hermitian frames, lattice invariants and normalised slopes and heights
+        used by the route (exactly twice Bost''s normalisation), with their Harder–Narasimhan theory, and then states Bost''s slope inequality and a form of it averaged over the places. It ends with the
+        origin of the slope method in transcendence theory and with how slopes change when a lattice is modified at finite places: divisibility raises the slope.'
     sections:
     - hermitian-frames-realisation
-    - lattice-invariants-dev
     - normalised-slopes
-    - hn-theory-dev
     - bost-slope-inequality
     - bost-type-slope-inequality
     - bost-method-transcendence
@@ -675,7 +672,7 @@ parts:
     zh: '这一部是论证的主干：它说明格与 theta 提升怎样给出素数和的上界，以及误差为什么恰好是 \(\sqrt x\) 的量级。对象是全定酉群之间的 theta 提升。对这样的群，自守形式只是有限个格类上的函数，一次提升是一个矩阵，矩阵元是格对的 theta 函数在原点的导数；把 \(m\) 次提升沿秩递增的酉群塔复合，就得到一条链（[[iterated-theta-lifts]]）。矩阵相乘时可除性的指数相加，这就是整数上“高阶消失”的替代品。
 
 
-      可除性落在虚二次域 \(\mathbb Q(\sqrt{-d})\) 中惰性的素数上。惰性素数 \(p\) 在权 \(a\) 处的信用 \(ap/(p^2-1)\) 是 \(a!\) 的 \(p\) 进赋值去掉取整后的奇数半部分。减去节点 \(w\) 后对惰性素数求和（连同分歧素数 \(d\) 处的一项），恰好等于一个显式主项加上 \(w(G-G_\chi)(a/w)\)，这是[[inert-prime-identity|惰性素数恒等式]]。链的记账把可除性一侧（增益）与大小一侧（高度、余体积）写成[[seven-inequalities|七个不等式
+      可除性落在虚二次域 \(\mathbb Q(\sqrt{-d})\) 中惰性的素数上。惰性素数 \(p\) 在权 \(a\) 处的信用 \(ap/(p^2-1)\) 是 \(a!\) 的 \(p\) 进赋值去掉取整后的奇数半部分。减去节点 \(w\) 后对惰性素数求和（连同分歧素数 \(d\) 处的一项），恰好等于一个显式主项加上 \(w(G-G_\chi)(a/w)\)，这是[[inert-prime-identity|惰性素数恒等式]]。链的记账把可除性一侧（增益）与大小一侧（高度、协体积）写成[[seven-inequalities|七个不等式
       (A1)–(A7)]]，由它们推出惰性素数上的和不超过主项加误差；主项中的 \(\tfrac{L''}{L}(1,\chi)\) 与 CM 周期中的同一项相消。误差除以样本总权重后主要有 \(x/m\) 与 \(m\) 两种形状，在 \(m\approx\sqrt x\) 处平衡：这就是 Stepanov 的平衡，链长代替了消失的阶。
 
 
@@ -1009,7 +1006,7 @@ parts:
     zh: 阿基米德侧
     en: The archimedean side
   intro:
-    zh: '这一部讲大小一侧：格映射的高度、目标格的余体积与斜率的平均。theta 级数是 Gauss 型的，它们的范数由 Gauss 积分算出（\(\|z^a\|^2=a!\)），所以每次提升的范数对数可以精确到线性项；[[period-map-height|周期映射的高度]]不超过 \(m\) 次提升的范数对数之和，每次提升在大小一侧只付一次代价，这是不等式 (A4) 的阿基米德一侧。线性项的常数是
+    zh: '这一部讲大小一侧：格映射的高度、目标格的协体积与斜率的平均。theta 级数是 Gauss 型的，它们的范数由 Gauss 积分算出（\(\|z^a\|^2=a!\)），所以每次提升的范数对数可以精确到线性项；[[period-map-height|周期映射的高度]]不超过 \(m\) 次提升的范数对数之和，每次提升在大小一侧只付一次代价，这是不等式 (A4) 的阿基米德一侧。线性项的常数是
       CM 曲线的平均周期，由 Chowla–Selberg 公式给出，其中的 \(\tfrac{L''}{L}(1,\chi)\) 恰与惰性素数恒等式中的项相消（[[cm-mean-period]]）：可除性一侧与大小一侧给出同一个线性项，这是方法能够成立的原因。
 
 
@@ -1017,7 +1014,7 @@ parts:
       级数近乎正交；[[frame-theorem|框架定理]]把这种近正交变成平均斜率的下界，即不等式 (A3)。
 
 
-      需要的背景在本部开头三章：酉群上的自守形式、离散序列与迹公式，Shimura 簇与阿贝尔簇，Hilbert–Schmidt 框架与算术相交理论。在整条路线中，余体积界是最依赖尚未还原到已发表定理的算术几何的一处。'
+      需要的背景在本部开头三章：酉群上的自守形式、离散序列与迹公式，Shimura 簇与阿贝尔簇，Hilbert–Schmidt 框架与算术相交理论。在整条路线中，协体积界是最依赖尚未还原到已发表定理的算术几何的一处。'
     en: 'This part treats the size side: heights of lattice maps, the covolume of the target lattice, and averages of slopes. Theta series are Gaussian, so their norms are computed by Gaussian integrals
       (\(\|z^a\|^2=a!\)), and the logarithm of the norm of each lift is known through its linear term; [[period-map-height|the height of the period map]] is at most the sum of the logarithms of the norms
       of the \(m\) lifts, so each lift is paid for once on the size side, and this is the archimedean side of the inequality (A4). The constant of the linear term is the mean period of the CM curve, given
@@ -1061,7 +1058,7 @@ parts:
     background: true
     spine: parts/05-archimedean/19-background.tex
     intro:
-      zh: 这一章讲 Chowla–Selberg 公式与 CM 阿贝尔簇，阿贝尔簇与阿贝尔概形、Grothendieck–Messing 理论与晶体比较，Shimura 簇、酉 Shimura 簇与 Siegel 模空间、环面紧化，以及 nef 与 big 线丛、Kawamata–Viehweg 消没与奇点解消。尖点形式的格与它的余体积就在这些簇上。
+      zh: 这一章讲 Chowla–Selberg 公式与 CM 阿贝尔簇，阿贝尔簇与阿贝尔概形、Grothendieck–Messing 理论与晶体比较，Shimura 簇、酉 Shimura 簇与 Siegel 模空间、环面紧化，以及 nef 与 big 线丛、Kawamata–Viehweg 消没与奇点解消。尖点形式的格与它的协体积就在这些簇上。
       en: This chapter covers the Chowla–Selberg formula and CM abelian varieties, abelian varieties and abelian schemes, Grothendieck–Messing theory and crystalline comparison, Shimura varieties, unitary
         Shimura varieties and the Siegel moduli space, toroidal compactifications, and nef and big line bundles, Kawamata–Viehweg vanishing and resolution of singularities. The lattices of cusp forms and
         their covolumes live on these varieties.
@@ -1086,7 +1083,7 @@ parts:
     background: true
     spine: parts/05-archimedean/19-background.tex
     intro:
-      zh: 这一章讲 Hilbert–Schmidt 范数与近紧框架，以及算术簇、算术 Chow 群与循环的高度、Chow 形式、算术 Hilbert–Samuel 定理与算术体积。前者是框架定理的语言，后者控制尖点形式格的余体积。
+      zh: 这一章讲 Hilbert–Schmidt 范数与近紧框架，以及算术簇、算术 Chow 群与循环的高度、Chow 形式、算术 Hilbert–Samuel 定理与算术体积。前者是框架定理的语言，后者控制尖点形式格的协体积。
       en: This chapter covers Hilbert–Schmidt norms and near-tight frames, and arithmetic varieties, arithmetic Chow groups and heights of cycles, Chow forms, the arithmetic Hilbert–Samuel theorem and arithmetic
         volumes. The former is the language of the frame theorem; the latter controls the covolumes of lattices of cusp forms.
     sections:
@@ -1115,7 +1112,7 @@ parts:
     - period-map-height
   - id: a-covolume
     title:
-      zh: 尖点形式格的余体积
+      zh: 尖点形式格的协体积
       en: Covolumes of lattices of cusp forms
     spine: parts/05-archimedean/21-covolume.tex
     intro:
@@ -1998,7 +1995,7 @@ parts:
     spine: parts/10-literature/36-literature.tex
     intro:
       zh: 这一章是 2 条关于复乘、11 条关于阿贝尔簇与阿贝尔概形的文献输入：椭圆曲线的复乘主定理、在 \(p\) 之外有好约化的 CM 曲线、挠点、de Rham 上同调、提升与 Grothendieck 形变理论、Grothendieck–Messing 理论、主极化的截面、半阿贝尔同态的延拓与 Lie 代数的半负性、半稳定约化、对偶阿贝尔概形与 Zarhin 技巧。它们主要服务于 Shimura
-        簇与余体积界。
+        簇与协体积界。
       en: 'This chapter lists the 2 literature inputs on complex multiplication and the 11 on abelian varieties and abelian schemes: the main theorem of complex multiplication for elliptic curves, a CM
         curve with good reduction outside \(p\), torsion points, de Rham cohomology, lifting and Grothendieck''s deformation theory, Grothendieck–Messing theory, sections of principal polarisations, extension
         of semi-abelian homomorphisms and seminegativity of Lie algebras, semistable reduction, dual abelian schemes and Zarhin''s trick. They mainly serve Shimura varieties and the covolume bound.'
@@ -2244,7 +2241,7 @@ parts:
     spine: parts/10-literature/36-literature.tex
     intro:
       zh: 这一章是 4 条关于 Shimura 簇及其紧化、9 条关于 Arakelov 几何的文献输入：好 Chern 形式、Siegel 环面紧化的整性、酉 PEL Shimura 簇的环面紧化与扇的图卡（只在特征零，是特殊情形），以及算术相交演算、算术次数、算术 Hilbert–Samuel 定理、Chow 形式、循环的高度、体积下界、nef 丛的体积、nef 丛的算术 Riemann–Roch
-        与 Poincaré–Lelong 公式。它们都进入 Shimura 簇的余体积界。
+        与 Poincaré–Lelong 公式。它们都进入 Shimura 簇的协体积界。
       en: 'This chapter lists the 4 literature inputs on Shimura varieties and their compactifications and the 9 on Arakelov geometry: good Chern forms, integrality of Siegel toroidal compactifications,
         toroidal compactifications of unitary PEL Shimura varieties and charts for fans (in characteristic zero only, special cases), and the arithmetic intersection calculus, arithmetic degrees, the arithmetic
         Hilbert–Samuel theorem, Chow forms, heights of cycles, the volume lower bound, volumes of nef bundles, arithmetic Riemann–Roch for nef bundles and the Poincaré–Lelong formula. All of them enter

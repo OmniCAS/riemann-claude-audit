@@ -343,6 +343,41 @@ select {
   background: var(--accent-soft);
 }
 
+/* A menu in columns (核心思路: the nine essays, and the pages for experts). */
+.nav-item.open > .nav-menu-columns,
+.nav-menu-columns {
+  grid-template-columns: minmax(250px, 1fr) minmax(220px, 1fr);
+  gap: 4px 10px;
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+}
+
+.nav-col {
+  display: grid;
+  align-content: start;
+  gap: 1px;
+}
+
+.nav-menu-heading {
+  padding: 6px 10px 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted, #667);
+}
+
+.nav-col.compact a {
+  padding: 5px 10px;
+}
+
+@media (max-width: 720px) {
+  .nav-item.open > .nav-menu-columns,
+  .nav-menu-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .nav-menu a.active strong {
   color: var(--accent);
 }

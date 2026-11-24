@@ -88,16 +88,30 @@ function siteNav() {
   return [
     { id: "home", href: "#/", label: tr("总览", "Home"), route: "home" },
     { id: "book", href: "#/book", label: tr("正文", "Text"), route: "book" },
-    { id: "ideas", label: tr("核心思路", "Key ideas"), items: [
-      { route: "ideas-primes-zeros", href: "#/ideas-primes-zeros", label: tr("1. 素数的误差与零点", "1. The error in counting primes, and the zeros"), hint: tr("误差的大小就是零点的实部；平滑的素数和与一侧的界", "The size of the error is the real part of the zeros; the smoothed prime sum and a one-sided bound") },
-      { route: "ideas-why-hard", href: "#/ideas-why-hard", label: tr("2. 为什么难，以及函数域里为什么能做", "2. Why it is hard, and why it can be done over function fields"), hint: tr("已知结果离二分之一有多远；函数域上的证明", "How far the known results are from one half; the proof over function fields") },
-      { route: "ideas-stepanov", href: "#/ideas-stepanov", label: tr("3. Stepanov：用重数换精度", "3. Stepanov: precision bought with multiplicity"), hint: tr("辅助多项式、重数与平方根处的平衡", "The auxiliary polynomial, multiplicity and the balance at the square root") },
-      { route: "ideas-chebyshev", href: "#/ideas-chebyshev", label: tr("4. Chebyshev：可除性对大小", "4. Chebyshev: divisibility against size"), hint: tr("二项式系数的可除性与大小，以及为什么只给常数", "Divisibility and size of binomial coefficients, and why they give only constants") },
-      { route: "ideas-cm-integers", href: "#/ideas-cm-integers", label: tr("5. 新的“整数”：CM 曲线与惰性素数", "5. New “integers”: CM curves and inert primes"), hint: tr("惰性素数处的可除性正是平滑素数和的核", "Divisibility at inert primes is exactly the kernel of the smoothed prime sum") },
-      { route: "ideas-chain-slopes", href: "#/ideas-chain-slopes", label: tr("6. 用 theta 提升链代替重数", "6. A chain of theta lifts in place of multiplicity"), hint: tr("链长代替重数，斜率不等式代替零点计数，平衡给出二分之一", "Chain length for multiplicity, the slope inequality for counting zeros, the balance that gives one half") },
-      { route: "ideas-family", href: "#/ideas-family", label: tr("7. 从 zeta 函数到整个特征族", "7. From the zeta function to the whole family of characters"), hint: tr("窗口判据、正组合、辅助素数与宿主域、分母与 Ш", "The windowed criterion, positive combinations, auxiliary primes and host fields, denominators and Ш") },
-      { route: "ideas-novelty", href: "#/ideas-novelty", label: tr("8. 什么是新的，专家怎么看", "8. What is new, and how experts see it"), hint: tr("新的、标准的与有争议的成分，以及专家的态度", "The new, the standard and the disputed ingredients, and how experts see them") },
-      { route: "ideas-explorations", href: "#/ideas-explorations", label: tr("9. 由此往下：玩具模型、副产品与推广", "9. Further: toy models, by-products and generalisations"), hint: tr("有限域玩具、K 理论副产品、Robin 型判据与推广（均未经审阅）", "The finite-field toy, a K-theory by-product, a Robin-type criterion and generalisations (none reviewed)") },
+    { id: "ideas", label: tr("核心思路", "Key ideas"), groups: [
+      { heading: tr("九篇短文", "Nine short essays"), items: [
+        { route: "ideas-primes-zeros", href: "#/ideas-primes-zeros", label: tr("1. 素数的误差与零点", "1. The error in counting primes, and the zeros"), hint: tr("误差的大小就是零点的实部；平滑的素数和与一侧的界", "The size of the error is the real part of the zeros; the smoothed prime sum and a one-sided bound") },
+        { route: "ideas-why-hard", href: "#/ideas-why-hard", label: tr("2. 为什么难，以及函数域里为什么能做", "2. Why it is hard, and why it can be done over function fields"), hint: tr("已知结果离二分之一有多远；函数域上的证明", "How far the known results are from one half; the proof over function fields") },
+        { route: "ideas-stepanov", href: "#/ideas-stepanov", label: tr("3. Stepanov：用重数换精度", "3. Stepanov: precision bought with multiplicity"), hint: tr("辅助多项式、重数与平方根处的平衡", "The auxiliary polynomial, multiplicity and the balance at the square root") },
+        { route: "ideas-chebyshev", href: "#/ideas-chebyshev", label: tr("4. Chebyshev：可除性对大小", "4. Chebyshev: divisibility against size"), hint: tr("二项式系数的可除性与大小，以及为什么只给常数", "Divisibility and size of binomial coefficients, and why they give only constants") },
+        { route: "ideas-cm-integers", href: "#/ideas-cm-integers", label: tr("5. 新的“整数”：CM 曲线与惰性素数", "5. New “integers”: CM curves and inert primes"), hint: tr("惰性素数处的可除性正是平滑素数和的核", "Divisibility at inert primes is exactly the kernel of the smoothed prime sum") },
+        { route: "ideas-chain-slopes", href: "#/ideas-chain-slopes", label: tr("6. 用 theta 提升链代替重数", "6. A chain of theta lifts in place of multiplicity"), hint: tr("链长代替重数，斜率不等式代替零点计数，平衡给出二分之一", "Chain length for multiplicity, the slope inequality for counting zeros, the balance that gives one half") },
+        { route: "ideas-family", href: "#/ideas-family", label: tr("7. 从 zeta 函数到整个特征族", "7. From the zeta function to the whole family of characters"), hint: tr("窗口判据、正组合、辅助素数与宿主域、分母与 Ш", "The windowed criterion, positive combinations, auxiliary primes and host fields, denominators and Ш") },
+        { route: "ideas-novelty", href: "#/ideas-novelty", label: tr("8. 什么是新的，专家怎么看", "8. What is new, and how experts see it"), hint: tr("新的、标准的与有争议的成分，以及专家的态度", "The new, the standard and the disputed ingredients, and how experts see them") },
+        { route: "ideas-explorations", href: "#/ideas-explorations", label: tr("9. 由此往下：玩具模型、副产品与推广", "9. Further: toy models, by-products and generalisations"), hint: tr("有限域玩具、K 理论副产品、Robin 型判据与推广（均未经审阅）", "The finite-field toy, a K-theory by-product, a Robin-type criterion and generalisations (none reviewed)") },
+      ] },
+      { heading: tr("给专家：核心构造与收获", "For experts: the core constructions and what they give"), compact: true, items: [
+        { route: "expert-intro", href: "#/expert-intro", label: tr("0. 导言：读法与状态", "0. Introduction: how to read it, and the status tags") },
+        { route: "expert-criterion", href: "#/expert-criterion", label: tr("1. 要证明的不等式", "1. The inequality to prove") },
+        { route: "expert-stepanov", href: "#/expert-stepanov", label: tr("2. 模板：Stepanov 方法", "2. The template: Stepanov's method") },
+        { route: "expert-bost", href: "#/expert-bost", label: tr("3. 数域上的零点对极点", "3. Zeros against poles over a number field") },
+        { route: "expert-integer", href: "#/expert-integer", label: tr("4. 新的整数", "4. The new integer") },
+        { route: "expert-chain", href: "#/expert-chain", label: tr("5. 提升链给出的重数", "5. Multiplicity from a chain of lifts") },
+        { route: "expert-accounting", href: "#/expert-accounting", label: tr("6. 记账与指数二分之一", "6. The accounting and the exponent one half") },
+        { route: "expert-inputs", href: "#/expert-inputs", label: tr("7. 控制损失的输入", "7. The inputs that control the losses") },
+        { route: "expert-gives", href: "#/expert-gives", label: tr("8. 这一机制给出什么", "8. What the mechanism gives") },
+        { route: "expert-hexagon", href: "#/expert-hexagon", label: tr("A. Hexagon 预印本的检查", "A. A check of the Hexagon preprint") },
+      ] },
     ] },
     { id: "concepts", label: tr("概念", "Concepts"), items: [
       { route: "list", href: "#/list", label: tr("概念检索", "Browse concepts"), hint: tr("按层级、类型、状态筛选全部概念，含尚未写成的", "All concepts, filtered by layer, kind and status, the unwritten ones included") },
@@ -124,10 +138,14 @@ function localizeChrome() {
 }
 
 function navHTML(entries) {
-  return entries.map(entry => entry.items
+  const link = item => `<a href="${item.href}" data-route="${item.route}"><strong>${escapeHTML(item.label)}</strong>${item.hint ? `<small>${escapeHTML(item.hint)}</small>` : ""}</a>`;
+  const menu = entry => entry.groups
+    ? `<div class="nav-menu nav-menu-columns">${entry.groups.map(group => `<div class="nav-col${group.compact ? " compact" : ""}"><div class="nav-menu-heading">${escapeHTML(group.heading)}</div>${group.items.map(link).join("")}</div>`).join("")}</div>`
+    : `<div class="nav-menu">${entry.items.map(link).join("")}</div>`;
+  return entries.map(entry => entry.items || entry.groups
     ? `<div class="nav-item" data-nav="${entry.id}">
         <button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false">${escapeHTML(entry.label)}${NAV_CARET}</button>
-        <div class="nav-menu">${entry.items.map(item => `<a href="${item.href}" data-route="${item.route}"><strong>${escapeHTML(item.label)}</strong>${item.hint ? `<small>${escapeHTML(item.hint)}</small>` : ""}</a>`).join("")}</div>
+        ${menu(entry)}
       </div>`
     : `<div class="nav-item" data-nav="${entry.id}"><a class="nav-top" href="${entry.href}" data-route="${entry.route}">${escapeHTML(entry.label)}</a></div>`).join("");
 }
@@ -170,6 +188,16 @@ const L = {
   "ideas-family": ["从 zeta 函数到整个特征族", "From the zeta function to the whole family of characters"],
   "ideas-novelty": ["什么是新的，专家怎么看", "What is new, and how experts see it"],
   "ideas-explorations": ["由此往下：玩具模型、副产品与推广", "Further: toy models, by-products and generalisations"],
+  "expert-intro": ["导言：读法与状态", "Introduction: how to read it, and the status tags"],
+  "expert-criterion": ["要证明的不等式", "The inequality to prove"],
+  "expert-stepanov": ["模板：Stepanov 方法", "The template: Stepanov's method"],
+  "expert-bost": ["数域上的零点对极点", "Zeros against poles over a number field"],
+  "expert-integer": ["新的整数：theta 函数在 CM 点的 Taylor 系数", "The new integer: Taylor coefficients of theta at CM points"],
+  "expert-chain": ["提升链给出的重数", "Multiplicity from a chain of lifts"],
+  "expert-accounting": ["记账与指数二分之一", "The accounting and the exponent one half"],
+  "expert-inputs": ["控制损失的输入", "The inputs that control the losses"],
+  "expert-gives": ["这一机制给出什么", "What the mechanism gives"],
+  "expert-hexagon": ["Hexagon 预印本的检查", "A check of the Hexagon preprint"],
   statuses: ["状态标签与读法", "Status labels and how to read the site"],
   final: ["五个最终定理", "The five final statements"],
   endgame: ["末端推导", "The endgame"],
@@ -196,6 +224,16 @@ const OVERVIEW_DOCS = {
   "ideas-family": guide("ideas-family", L["ideas-family"], ["窗口判据、正组合、辅助素数与宿主域、分母与 Ш", "The windowed criterion, positive combinations, auxiliary primes and host fields, denominators and Ш"], [["ideas-chain-slopes", L["ideas-chain-slopes"]], ["ideas-novelty", L["ideas-novelty"]]], ["windowed-landau-criterion", "argument-architecture", "sha-window-bound-v"]),
   "ideas-novelty": guide("ideas-novelty", L["ideas-novelty"], ["新的、标准的与有争议的成分，以及专家的态度", "The new, the standard and the disputed ingredients, and how experts see them"], [["ideas-family", L["ideas-family"]], ["ideas-explorations", L["ideas-explorations"]]], ["iterated-lifts-multiplicity-idea", "vandiver-weakening-idea"]),
   "ideas-explorations": guide("ideas-explorations", L["ideas-explorations"], ["有限域玩具、K 理论副产品、Robin 型判据与推广（均未经审阅）", "The finite-field toy, a K-theory by-product, a Robin-type criterion and generalisations (none reviewed)"], [["ideas-novelty", L["ideas-novelty"]]], ["stepanov-method", "robin-criterion"]),
+  "expert-intro": guide("expert-intro", L["expert-intro"], ["为已有背景的读者讲这条路线的设计：要证明什么、重数从哪里来、二分之一从哪里来；四类状态标签", "The design of the route for readers who know the background: what is to be proved, where the multiplicity and the one half come from; four status tags"], [["expert-criterion", L["expert-criterion"]]], ["windowed-landau-criterion", "window-inequality"]),
+  "expert-criterion": guide("expert-criterion", L["expert-criterion"], ["窗口上的单侧界与积分窗口假设；循环层级与指数 1/2+9ε", "One-sided bounds on windows and the integrated window hypothesis; the cyclotomic level and the exponent 1/2+9ε"], [["expert-intro", L["expert-intro"]], ["expert-stepanov", L["expert-stepanov"]]], ["windowed-landau-pole-data", "windowed-landau-criterion", "window-inequality", "level"]),
+  "expert-stepanov": guide("expert-stepanov", L["expert-stepanov"], ["高阶消失、零点对极点与 M≈√q 处的平衡", "Vanishing to high order, zeros against poles and the balance at M≈√q"], [["expert-criterion", L["expert-criterion"]], ["expert-bost", L["expert-bost"]]], ["stepanov-method"]),
+  "expert-bost": guide("expert-bost", L["expert-bost"], ["可除性对大小在格上的形式：Bost 斜率不等式", "Divisibility against size for lattices: Bost's slope inequality"], [["expert-stepanov", L["expert-stepanov"]], ["expert-integer", L["expert-integer"]]], ["bost-slope-inequality", "normalised-slopes"]),
+  "expert-integer": guide("expert-integer", L["expert-integer"], ["惰性素数处的平滑指数从何而来，用到的是什么", "Where the smooth exponents at inert primes come from, and what is used"], [["expert-bost", L["expert-bost"]], ["expert-chain", L["expert-chain"]]], ["inert-prime-identity", "balance-identity"]),
+  "expert-chain": guide("expert-chain", L["expert-chain"], ["为什么一个对象不够；提升链、周期配对与 seesaw；什么是新的、什么还没写出", "Why one object is not enough; the chain, the period pairing and the seesaw; what is new and what is not written"], [["expert-integer", L["expert-integer"]], ["expert-accounting", L["expert-accounting"]]], ["iterated-theta-lifts"]),
+  "expert-accounting": guide("expert-accounting", L["expert-accounting"], ["七个不等式、误差的四种形状与 m≈√x 的平衡；三分之二的指数", "The seven inequalities, the four error shapes and the balance at m≈√x; the exponent two thirds"], [["expert-chain", L["expert-chain"]], ["expert-inputs", L["expert-inputs"]]], ["seven-inequalities", "three-error-shapes"]),
+  "expert-inputs": guide("expert-inputs", L["expert-inputs"], ["宿主域、辅助素数、扭位处的 Ш 窗口界与阿基米德输入：各控制什么、要多大、状态如何", "Host fields, auxiliary primes, the Ш window bound at twisted places and the archimedean inputs: what each controls, how large it may be, its status"], [["expert-accounting", L["expert-accounting"]], ["expert-gives", L["expert-gives"]]], ["sha-window-bound-v"]),
+  "expert-gives": guide("expert-gives", L["expert-gives"], ["有限域上的情形、其他 L 函数、K 理论的副产品、一般原理与未解决的问题", "The finite-field case, other L-functions, a by-product in K-theory, a general principle and open questions"], [["expert-inputs", L["expert-inputs"]], ["expert-hexagon", L["expert-hexagon"]]], []),
+  "expert-hexagon": guide("expert-hexagon", L["expert-hexagon"], ["逐步检查 2611.00789 按公告脚注 3 写出的 Deligne 界短证明", "A step-by-step check of the short proof of Deligne's bound in 2611.00789, along footnote 3 of the announcement"], [["expert-gives", L["expert-gives"]]], ["stepanov-method"]),
   statuses: guide("statuses", L.statuses, ["九个状态标签、它们的强弱、出处的写法与尚未写成的页面", "The nine status labels, their order of strength, how sources are cited, and pages not yet written"], [["timeline", L.timeline], ["open-questions", L.open]], ["final-statement-rh", "endgame-reduction", "three-state-summary"]),
   "final-statements": guide("final-statements", L.final, ["Main.lean 的五个定理读成数学：只用 Mathlib 的定义，没有偷换名字", "The five theorems of Main.lean as mathematics: Mathlib's definitions only, no name swapped"], [["endgame", L.endgame], ["lean-reading", L.reading], ["third-party", L.third]], ["final-statement-rh", "final-statement-nonvanishing", "mathlib-riemann-hypothesis", "riemann-zeta-function", "dirichlet-character", "dirichlet-l-function"]),
   endgame: guide("endgame", L.endgame, ["从半平面非零推出五个最终陈述：完整的短证明，Lean 版本经本站 comparator 认证", "The five final statements from half-plane non-vanishing: a complete short proof, whose Lean version is certified by our comparator check"], [["deep-statement", L.deep], ["our-check", L.ours]], ["endgame-reduction", "functional-equation-zeta", "dirichlet-l-function", "zf-statement"]),
@@ -1791,7 +1829,7 @@ function render() {
   const name = routes[route.name] ? route.name : "home";
   // Concept pages and the guides of the book are pages of the book ("正文"); a guide that is also
   // in a menu of the top bar (核验) keeps that menu.
-  const inMenu = siteNav().some((entry) => entry.route === name || entry.items?.some((item) => item.route === name));
+  const inMenu = siteNav().some((entry) => entry.route === name || [...(entry.items ?? []), ...(entry.groups ?? []).flatMap((group) => group.items)].some((item) => item.route === name));
   setActiveTab({ c: "book", paper: "papers" }[name] ?? (!inMenu && pageOfGuide(name) ? "book" : name));
   if (name === "list") {
     const query = route.params.get("q") ?? "";

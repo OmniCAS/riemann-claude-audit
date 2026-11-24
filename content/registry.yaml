@@ -46,7 +46,7 @@ layers:
   summary: CM 椭圆曲线与高为 2 的形式群，theta 核的整性，赋值估计与信用，Hecke 算子的非退化。
 - id: part-archimedean
   title: 阿基米德侧
-  summary: 周期映射的高度与 CM 周期，酉 Shimura 簇上尖点形式格的余体积，框架定理与 Poincaré 级数的近正交。
+  summary: 周期映射的高度与 CM 周期，酉 Shimura 簇上尖点形式格的协体积，框架定理与 Poincaré 级数的近正交。
 - id: part-galois
   title: Tate–Shafarevich 群与 Galois 表示
   summary: Tate–Shafarevich 群的窗口界（弱化的 Vandiver）、加部与自守同余、扭位处的损失与 Wach 模、开发中的 Galois 表示与局部 Langlands。
@@ -1275,7 +1275,7 @@ concepts:
   en: The window inequality
   layer: part-statement
   kind: statement
-  status: unverified
+  status: third-party
   summary: 对每个本原特征 \(\psi\) 与每个足够小的 \(\varepsilon>0\)，存在有指数 \(\tfrac32\) 窗口的尺度集合 \(W_\varepsilon\)，使 \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+9\varepsilon}\) 对其中一切足够大的 \(x\) 成立。这是这条路线留给解析框架之外各部的唯一陈述，分为条件形式与数据族的供给两半。
   deps: [abstract-tie-notions, host-conditions, tied-chain-condition]
   sources: [Adriazola 2026 §6]
@@ -1444,29 +1444,18 @@ concepts:
   layer: part-origins
   kind: definition
   status: mathlib
-  summary: Euclid 格是 \(\mathbb{R}^n\) 中的离散子群，满秩时由一组基生成，其几何由 Gram 矩阵描述。
+  summary: Euclid 格是有限维实内积空间中的离散子群；它总是由一组线性无关的向量自由生成，几何由 Gram 矩阵描述。
   deps: []
   sources: [标准教材, Mathlib ZLattice]
   plan: 定义格、基与秩，给出 \(\mathbb{Z}^n\) 与 \(O_K\) 的嵌入像为例，为协体积与斜率做准备。
   spine: parts/02-ideas/08-background.tex
-- id: saturated-sublattice
-  title: 饱和子格与商格
-  en: Saturated sublattices and quotients
-  layer: part-origins
-  kind: definition
-  status: classical
-  summary: 子格 \(N\subset L\) 若满足 \((N\otimes\mathbb{Q})\cap L=N\) 则称饱和，此时 L/N 无挠，商格用正交投影实现。
-  deps: [euclidean-lattice]
-  sources: [标准教材]
-  plan: 定义饱和与商格的正交投影实现，说明最小斜率 \(\mu_{\min}\) 对饱和真子格取下确界的定义。
-  spine: parts/02-ideas/11-slopes.tex
 - id: covolume-gram-determinant
-  title: 协体积与 Gram 行列式
-  en: Covolume and the Gram determinant
+  title: 协体积、子格与商格
+  en: Covolume, sublattices and quotient lattices
   layer: part-origins
   kind: definition
   status: mathlib
-  summary: 格的协体积是基的 Gram 行列式的平方根，度 \(\deg L=-\log\operatorname{covol}(L)\) 与斜率 deg L/rk L 是 Arakelov 语言的起点。
+  summary: 格的协体积是基的 Gram 行列式的平方根；次数 \(\widehat\deg L=-\log\operatorname{covol}(L)\) 与斜率 \(\widehat\deg L/\operatorname{rk}L\) 是 Arakelov 语言的起点；饱和子格与商格的次数满足可加性。
   deps: [euclidean-lattice]
   sources: [标准教材]
   plan: 定义协体积，证明子格与商格的协体积乘法公式，说明开发中「开发中的格不变量」一节对 deg、rk、slope 的定义。
@@ -1477,7 +1466,7 @@ concepts:
   layer: part-origins
   kind: theorem
   status: mathlib
-  summary: 体积大于 \(2^n\) covol(L) 的中心对称凸体必含非零格点，由此得到类数有限与单位定理。
+  summary: 体积大于 \(2^n\operatorname{covol}(L)\) 的中心对称凸体必含非零格点；由此得到 Minkowski 界、类群有限以及 \(K\neq\mathbb Q\) 时 \(|d_K|>1\)。
   deps: [covolume-gram-determinant]
   sources: [标准教材, Mathlib MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure]
   plan: 陈述并证明凸体定理，演示它在类群有限性中的用法，引出逐次极小。
@@ -1488,7 +1477,7 @@ concepts:
   layer: part-origins
   kind: theorem
   status: classical
-  summary: 格的逐次极小 \(\lambda_1\le\dots\le\lambda_n\) 满足 \(\prod\lambda_i\) 与 covol(L)/vol(B) 在常数倍内相当，是斜率滤链的“经典版本”。
+  summary: 格的逐次极小 \(\lambda_1\le\dots\le\lambda_n\) 满足 Minkowski 第二定理：\(\prod\lambda_i\) 与 \(\operatorname{covol}(L)/\operatorname{vol}(B)\) 在只依赖 \(n\) 的常数倍内相当；它是斜率滤链的经典版本。
   deps: [minkowski-convex-body]
   sources: [标准教材]
   plan: 定义逐次极小并陈述第二定理，说明它与 Harder–Narasimhan 斜率的关系（斜率近似 \(-\log \lambda_i\)）。
@@ -1512,45 +1501,23 @@ concepts:
   kind: theorem
   status: mathlib
   summary: 主理想整环上的矩阵可化为对角形，初等因子计算子模指数 [M:N]，局部长度 \(\mathrm{len}_w\) 由此定义。
-  deps: [euclidean-lattice]
+  deps: [euclidean-lattice, ring-of-integers]
   sources: [标准教材, Mathlib Module.Basis.SmithNormalForm]
   plan: 陈述 Smith 标准形与初等因子定理，说明“局部修改”的指数 \(\log[a^{\tau} M:N]=\sum \log N(w) \mathrm{len}_w\) 的计算。
   spine: parts/02-ideas/08-background.tex
 - id: hermitian-lattices
-  title: 数域上的 Hermite 格
-  en: Hermitian lattices over number fields
+  title: Hermite 格与幺模格
+  en: Hermitian and unimodular lattices
   layer: part-origins
   kind: definition
   status: classical
-  summary: Hermite \(O_K\) 格是有限生成 \(O_K\) 模，在每个无穷位上配一个 Hermite 度量，是 Euclid 格在数域上的推广。
+  summary: CM 扩张 \(E/F\) 上 Hermite 空间 \(V\) 中的 Hermite 格是张成 \(V\) 的有限生成 \(\mathcal O_E\) 子模 \(L\)；对偶 \(L^\sharp=\{x:h(x,L)\subset\mathcal O_E\}\)，\(L\subset L^\sharp\) 时称为整的，\(L=L^\sharp\) 时称为幺模的；这些条件都是局部的，局部等距的格构成亏格。
   deps: [euclidean-lattice, cm-fields]
   sources: [标准教材]
   plan: 定义 Hermite \(O_K\) 格及其在全复域上的实现，说明开发用“基与框架矩阵”描述度量的方式。
   spine: parts/02-ideas/08-background.tex
   code: [src/Formalism/HermitianLattices]
   core: true
-- id: unimodular-lattices
-  title: 幺模格与自对偶格
-  en: Unimodular and self-dual lattices
-  layer: part-origins
-  kind: definition
-  status: classical
-  summary: 与对偶格相等的格称为幺模格，Hermite 情形下由局部不变量刻画，其分类与质量公式密切相关。
-  deps: [hermitian-lattices, dual-lattice]
-  sources: [标准教材]
-  plan: 定义幺模与自对偶 Hermite 格，给出 \(O_E^n\) 的例子，说明开发“标准格”的取法。
-  spine: parts/02-ideas/08-background.tex
-- id: vector-bundles-on-curves
-  title: 曲线上的向量丛与稳定性
-  en: Vector bundles on curves and stability
-  layer: part-origins
-  kind: background
-  status: classical
-  summary: 曲线上向量丛的斜率 deg/rk、半稳定性与 Harder–Narasimhan 滤链是 Arakelov 斜率理论的几何原型。
-  deps: []
-  sources: [标准教材]
-  plan: 回顾曲线上向量丛的度、斜率与半稳定性，给出 HN 滤链存在唯一性的论证，作为算术版本的模板。
-  spine: parts/02-ideas/08-background.tex
 - id: hermitian-vector-bundles
   title: Hermite 向量丛
   en: Hermitian vector bundles
@@ -1558,17 +1525,17 @@ concepts:
   kind: definition
   status: classical
   summary: Spec \(O_K\) 上的 Hermite 向量丛是带各无穷位 Hermite 度量的有限生成投射 \(O_K\) 模，是曲线上向量丛的算术类比。
-  deps: [hermitian-lattices, vector-bundles-on-curves]
+  deps: [hermitian-lattices]
   sources: [Bost 1996, 标准教材]
   plan: 定义 Hermite 向量丛与态射，说明它与 Hermite \(O_K\) 格的等价及开发中“度量化向量空间的实现”。
   spine: parts/02-ideas/08-background.tex
 - id: arakelov-degree
-  title: Arakelov 度
+  title: Arakelov 次数
   en: The Arakelov degree
   layer: part-origins
   kind: definition
   status: classical
-  summary: Hermite 向量丛的 Arakelov 度是 log 协体积的相反数并按判别式归一化，满足子丛的超模性 deg A+deg \(B\le \deg(A+B)+\deg(A\cap B)\)。
+  summary: 数域 \(K\) 上 Hermite 向量丛的 Arakelov 次数是 \(\log\#(E/\sum\mathcal O_Ks_i)-\sum_\sigma\log\|s_1\wedge\dots\wedge s_r\|_\sigma\)，与基的选取无关；对 \(\mathbb Z\) 上的格它是 \(-\log\) 协体积。规范化次数除以 \(n_K\)；这条路线的斜率与高度是 Bost 规范化的 \(2\) 倍。
   deps: [hermitian-vector-bundles, covolume-gram-determinant, discriminant-different]
   sources: [Bost 1996]
   plan: 定义 Arakelov 度及归一化 deĝ \(O_K=0\)，说明开发的归一化斜率 \(\mu\) 恰为 Bost 归一化斜率的 2 倍。
@@ -1580,7 +1547,7 @@ concepts:
   kind: definition
   status: classical
   summary: 斜率 \(\mu=\deg/\operatorname{rk}\)，最大斜率 \(\mu_{\max}\) 是子丛斜率的上确界，最小斜率 \(\mu_{\min}\) 是商丛斜率的下确界。
-  deps: [arakelov-degree, saturated-sublattice]
+  deps: [arakelov-degree, covolume-gram-determinant]
   sources: [Bost 1996]
   plan: 定义三种斜率并证明 \(\mu_{\min}\le\mu\le\mu_{\max}\) 与上确界可达，说明它们在开发的斜率记录中出现为 \(\mu_N\)、\(\mu_N^{\max}\)、\(\mu_CC^{\min}\) 等字段。
   spine: parts/02-ideas/08-background.tex
@@ -1590,8 +1557,8 @@ concepts:
   layer: part-origins
   kind: theorem
   status: classical
-  summary: 每个 Hermite 向量丛有唯一的滤链，其逐次商半稳定且斜率严格递减，斜率列表之和等于度。
-  deps: [arakelov-slope, vector-bundles-on-curves]
+  summary: 每个 Hermite 向量丛有唯一的滤链，其逐次商半稳定且斜率严格递减；按各段的秩重复各段斜率得到斜率序列 \(\mu_1\ge\dots\ge\mu_r\)，其和等于规范化次数。
+  deps: [arakelov-slope, hermitian-vector-bundles]
   sources: [标准教材]
   plan: 证明 HN 滤链的存在唯一与斜率多边形的凸性，对照「开发中的 Harder–Narasimhan 理论」的五条性质。
   spine: parts/02-ideas/08-background.tex
@@ -1602,7 +1569,7 @@ concepts:
   layer: part-origins
   kind: definition
   status: classical
-  summary: 对 \(K\) 线性映射 \(\varphi:E\to F\)，高度 \(h(\varphi)\) 是各无穷位算子范数对数的平均，度量 \(\varphi\) 离“整的等距”有多远。
+  summary: 对数域上 Hermite 向量丛之间的非零线性映射 \(\varphi\)，高度 \(h(\varphi)\) 是各位（有限位与无穷位）上算子范数对数的规范化和；\(\varphi\) 保持整结构时有限位的项都不超过 \(0\)。
   deps: [hermitian-vector-bundles]
   sources: [Bost 1996]
   plan: 定义算子范数与高度，说明开发 \(h(\varphi)=(1/r)\sum \log\|\varphi\|_v^{2}\) 是 Bost 高度的 2 倍。
@@ -1613,7 +1580,7 @@ concepts:
   layer: part-origins
   kind: method
   status: classical
-  summary: 'Stepanov 构造在所有有理点上消失到 \(m\) 阶的非零辅助多项式，比较零点重数与次数得到 \(\#C(F_q)\) 的上界，最优选择约为 \(m\approx\sqrt{q}\)。'
+  summary: Stepanov 构造在所有有理点上消失到 \(M\) 阶的非零辅助多项式，比较零点重数与次数得到有理点个数的上界；两项误差在 \(M\approx\sqrt q\) 处平衡，给出 \(|N-q|=O(\sqrt q)\)。
   deps: [hasse-weil-bound]
   sources: [Stepanov 1969, 公告 p.1, Adriazola 2026 §3.1, ζ 情形导读]
   plan: 以超椭圆曲线为例完整演示 Stepanov 论证，解释“重数”与 \(m\approx\sqrt{q}\) 的来由，并对照公告“沿 \(\sqrt{X}\) 长的 theta 提升链模仿重数”的说法（本站未核验其对应）。
@@ -1626,7 +1593,7 @@ concepts:
   kind: method
   status: classical
   summary: Bombieri 用 Riemann–Roch 空间把 Stepanov 方法推广到一般曲线，给出 Hasse–Weil 界的初等证明。
-  deps: [stepanov-method]
+  deps: [stepanov-method, riemann-roch-curves, curves-over-finite-fields]
   sources: [标准教材, Adriazola 2026 §3.1]
   plan: 勾勒 Bombieri 的论证（Frobenius 与辅助函数的构造），说明它在“无需上同调”意义上的初等性。
   spine: parts/02-ideas/09-stepanov.tex
@@ -1642,19 +1609,19 @@ concepts:
   plan: 对照数域与函数域的词典（素数–闭点、\(\zeta\text{–}Z(T)\)、Frobenius 缺失），解释公告“乘性在整数上难以找到”的说法。
   spine: parts/02-ideas/09-stepanov.tex
 - id: path-quadric-idea
-  title: 路径二次型与 \(q^N=M_k+R\)
-  en: The path quadric and \(q^N = M_k + R\)
+  title: 路径二次型
+  en: The path quadric
   layer: part-origins
   kind: idea
   status: unverified
-  summary: 据称用二次型 \(x_1x_2+\dots+x_{k-1}x_k\) 上的特征和、六重覆盖 \(\mathrm{GL}_5\) 上 \(\mu\) 的自守性与迭代 Parseval 得到确定符号的恒等式 \(q^N=M_k+R\)。
+  summary: 公告的有限域思路：对二次型 \(x_1x_2+\dots+x_{k-1}x_k\) 上的特征和用正交关系得到恒等式 \(qN=M^k+R\)；恒等式本身只是有限的正交关系，余项 \(R\) 的符号才是未经证明的断言。
   deps: [weil-bound-character-sums, katz-equidistribution, gauss-sum]
   sources: [公告 item 3, 公告 item 5]
   plan: 复述第 3、5 条及脚注，解释“路径二次型”“中间上同调给出确定符号”“迭代 Parseval k 次”的含义，并说明它们未在代码中定位。
   spine: parts/02-ideas/09-stepanov.tex
 - id: chebyshev-erdos-divisibility
-  title: Chebyshev–Erdős 论证：可除性与大小
-  en: 'The Chebyshev–Erdős argument: divisibility and size'
+  title: Chebyshev 估计的整除证明
+  en: Chebyshev's bounds by divisibility
   layer: part-origins
   kind: method
   status: classical
@@ -1662,10 +1629,10 @@ concepts:
   deps: [chebyshev-functions]
   sources: [标准教材, ζ 情形导读, Adriazola 2026 §3.3]
   plan: 给出 Chebyshev 与 Erdős 的论证，并用 Hilbert 矩阵行列式得到 Chebyshev 下界的变体，说明导读把新论证描述为“用更好的整数跑 Chebyshev 论证”。
-  spine: parts/00-guide/02-idea.tex
+  spine: parts/02-ideas/10-chebyshev-div.tex
 - id: divisibility-versus-size
-  title: “可除性不超过大小”
-  en: “Divisibility at most size”
+  title: 可除性与大小
+  en: Divisibility against size
   layer: part-origins
   kind: background
   status: classical
@@ -1673,7 +1640,7 @@ concepts:
   deps: [chebyshev-erdos-divisibility]
   sources: [标准教材, 代码地图导读, 文献归属笔记]
   plan: 由乘积公式推出这一不等式，给出 Liouville 与 Chebyshev 的例子，并说明它在格之间映射的版本就是斜率不等式，开发中的可除性不等式是它的形式。
-  spine: parts/00-guide/02-idea.tex
+  spine: parts/02-ideas/10-chebyshev-div.tex
   core: true
 - id: prime-number-theorem
   title: 素数定理
@@ -1682,21 +1649,10 @@ concepts:
   kind: theorem
   status: classical
   summary: \(\pi(x)\sim x/\log x\)，等价地 \(\psi(x)\sim x\)；带 de la Vallée Poussin 误差项 \(\psi(x)=x+O(x e^{-c\sqrt{\log x}})\)。
-  deps: [chebyshev-functions, zeta-nonvanishing-re-one]
+  deps: [chebyshev-functions, zeta-nonvanishing-re-one, zero-free-region-zeta, explicit-formula, zero-counting-riemann-von-mangoldt]
   sources: [Davenport 2000]
   plan: 陈述素数定理及经典误差项，勾勒复分析证明，说明误差项如何由零点区域决定。
-  spine: parts/02-ideas/10-chebyshev-div.tex
-- id: robin-lagarias-inequalities
-  title: Robin 不等式与 Lagarias 不等式
-  en: The Robin and Lagarias inequalities
-  layer: part-origins
-  kind: theorem
-  status: classical
-  summary: RH 等价于 \(\sigma(n)\)<e^γ n log log n 对 n>5040 成立（Robin），也等价于 \(\sigma(n)\le H_n+e^{H_n}\log H_n\)（Lagarias），二者都不涉及 \(\zeta\)。
-  deps: [riemann-hypothesis, euler-mascheroni-constant]
-  sources: [标准教材, repo-robin1984, MIT 记录]
-  plan: 陈述两个等价形式及其证明思路，说明第三方把开发与一个独立形式化的 Robin 定理合并得到不含 \(\zeta\) 的推论。
-  spine: parts/02-ideas/10-chebyshev-div.tex
+  spine: parts/01-analytic/03-background.tex
 - id: hermitian-frames-realisation
   title: Hermite 框架与实现
   en: Hermitian frames and realisations
@@ -1705,64 +1661,40 @@ concepts:
   status: definition
   summary: 对带基 \(b\) 的 \(K\) 向量空间 \(V\)，框架是每个无穷位一个复矩阵 \(X_v\)，范数 \(\|x\|_v=\|X_v^{-1}\mathrm{vec}_v(x)\|\)，实现映射 \(V\to\oplus_v \mathbb{C}^{\iota}\) 把 \(O_K\) 格变成 Euclid 格。
   deps: [hermitian-lattices]
-  sources: [待补出处]
+  sources: [Neukirch 1999, Bost 1996]
   plan: 给出定义并说明框架就是各无穷位 Hermite 度量的矩阵形式，\(X_v\) 的列是度量的正交基。
-  spine: parts/07-seesaw/29-records.tex
-- id: lattice-invariants-dev
-  title: 开发中的格不变量
-  en: Lattice invariants in the development
-  layer: part-origins
-  kind: definition
-  status: definition
-  summary: 对 Euclid 空间的 \(\mathbb{Z}\) 子模，协体积是 Gram 行列式的平方根（非离散时取 0），\(\deg=-\log\operatorname{covol}\)、斜率 deg/rk，\(\mu_{\max}\)、\(\mu_{\min}\) 与 HN 台阶按标准方式定义。
-  deps: [covolume-gram-determinant, saturated-sublattice, hermitian-frames-realisation]
-  sources: [src/Formalism/LatticeSlopes/Statement.lean]
-  plan: 给出定义并对照标准 Arakelov 定义，说明“非离散时协体积取 0”这一约定的影响。
   spine: parts/02-ideas/11-slopes.tex
-  code: [src/Formalism/LatticeSlopes/Statement.lean]
 - id: normalised-slopes
-  title: 归一化斜率与映射的高度
-  en: Normalised slopes and heights of maps
+  title: 斜率与高度的规范化
+  en: Normalised slopes and heights
   layer: part-origins
   kind: definition
   status: definition
-  summary: 开发的 \(\mu(N)=2 \mathrm{slope}_{\rho}(N)-\log 2+\log|d_K|/n_K\) 恰为 Bost 归一化斜率的 2 倍，映射高度 \(h(\varphi)=(1/r)\sum_v \log\|\varphi\|_v^{2}\) 也是 Bost 高度的 2 倍。
-  deps: [lattice-invariants-dev, arakelov-degree, height-of-linear-map]
-  sources: [待补出处]
+  summary: 这条路线的斜率恰是 Bost 规范化斜率的 \(2\) 倍，\(\mu=2\widehat\mu\)；映射的高度是各无穷位上平方算子范数对数的平均 \(h(\varphi)=\frac1{|P|}\sum_v\log\|\varphi\|_v^2\)，同样是 Bost 高度（只计无穷位）的 \(2\) 倍。
+  deps: [hermitian-frames-realisation, covolume-gram-determinant, harder-narasimhan-filtration, arakelov-degree, height-of-linear-map]
+  sources: [Bost 1996, Bost 2001, 代码地图导读, ζ 情形导读]
   plan: 给出定义并复核 \(\mu(O_K)=0\) 与 \(\mu=(2/n_K)de\text{ĝ}/\operatorname{rk}\)，说明可以手工验证这一对应而开发没有陈述它。
-  spine: parts/05-archimedean/22-frame.tex
-- id: hn-theory-dev
-  title: 开发中的 Harder–Narasimhan 理论
-  en: Harder–Narasimhan theory in the development
-  layer: part-origins
-  kind: theorem
-  status: paper
-  summary: 开发证明了度的超模性、\(\mu_{\max}\) 与 \(\mu_{\min}\) 的刻画与可达性、HN 台阶的饱和性与极大性、斜率列表的单调性与和等于度。
-  deps: [lattice-invariants-dev, harder-narasimhan-filtration]
-  sources: [src/Formalism/HarderNarasimhan/Statement.lean]
-  plan: 陈述五条性质，说明初步审读只读了陈述层面，并与第二部背景中的经典证明对照。
-  spine: parts/05-archimedean/22-frame.tex
-  code: [src/Formalism/HarderNarasimhan/Statement.lean]
+  spine: parts/02-ideas/11-slopes.tex
 - id: bost-slope-inequality
   title: Bost 斜率不等式
   en: Bost's slope inequality
   layer: part-origins
   kind: theorem
   status: classical
-  summary: 若 \(\varphi:E\to F\) 在 \(E\) 上单射，则 \(\hat{\mu}_{\min}(E)\le\hat{\mu}_{\max}(F)+h(\varphi)\)；它把高度下界转化为斜率比较，是超越证明中“斜率方法”的核心。
+  summary: 若 \(\varphi\colon E\to F\) 是 Hermite 向量丛之间的单射，则 \(\widehat\mu_{\max}(E)\le\widehat\mu_{\max}(F)+h(\varphi)\)，在 \(\mathbb Z\) 上由比较体积得到；可除性使高度变小，这就是“可除性对大小”在格上的形式，也是超越论中斜率方法的核心。
   deps: [arakelov-slope, height-of-linear-map]
   sources: [Bost 1996, Bost 2001, 公告 item 13, Adriazola 2026 §3.2]
   plan: 证明斜率不等式及其像高度形式，说明开发中「Bost 型斜率不等式」的“各位平均”版本与公告时间线第 13 条的对应（这是初步审读在代码中找到的少数对应之一）。
   spine: parts/02-ideas/11-slopes.tex
   core: true
 - id: bost-type-slope-inequality
-  title: Bost 型斜率不等式
-  en: The Bost-type slope inequality
+  title: 各位平均的斜率不等式
+  en: The slope inequality averaged over places
   layer: part-origins
   kind: theorem
   status: paper
   summary: 对全复域 \(K\) 上带可逆框架的空间之间的 \(K\) 线性映射 \(\varphi\) 与 \(\varphi(A)\ne0\)，\(\mu_{\min}(A)-h(\varphi)\le\mu_{\min}(\varphi(A))\)，且 \(\mu_{\min}(A)\le\mu_{\max}(B)+h(\varphi)\)（单射时对 \(\mu_{\max}\) 亦然）。
-  deps: [normalised-slopes, hn-theory-dev, bost-slope-inequality]
+  deps: [normalised-slopes, hermitian-frames-realisation, bost-slope-inequality]
   sources: [代码地图导读 §4.1]
   code: [src/Formalism/HarderNarasimhan/StatementPl.lean]
   plan: 陈述定理并读其证明的顶层结构，说明“各位平均”是因为可以在每个位分别缩放框架，以及一般 Euclid 版本。
@@ -1785,7 +1717,7 @@ concepts:
   kind: theorem
   status: classical
   summary: 在有限位 \(w\) 处把格按 \(\mathfrak{p}_w^{\sigma(w)}\) 修改，斜率按 \(\sum2\ell(w)(\sigma(w)-\tau(w))\) 平移并减去指数项，这是“可除性提高斜率”的初等关系。
-  deps: [arakelov-slope, smith-normal-form]
+  deps: [arakelov-slope, smith-normal-form, normalised-slopes]
   sources: [标准教材]
   plan: 推导修改后的斜率公式，说明开发中「有限位处扭格的斜率」里 \(\ell(w)=\log N(w)/n_K\) 的作用，以及“周期在 \(w\) 处可除到 sg(u,w) 阶”如何提高目标格的斜率。
   spine: parts/02-ideas/11-slopes.tex
@@ -3659,7 +3591,7 @@ concepts:
   plan: 写出高度的次可加性与每步范数的 Gauss 积分计算（\(\|z^a\|^{2}=a\)!），说明 \(ph(a)=a \log a-a\) 的来历，以及“所有 \(m\) 次提升的代价”这一界为什么被列为无文献陈述。
   spine: parts/05-archimedean/20-heights.tex
 - id: cusp-form-covolume-bound
-  title: 尖点形式格的余体积界
+  title: 尖点形式格的协体积界
   en: The covolume bound for lattices of cusp forms
   layer: part-archimedean
   kind: theorem
@@ -3698,7 +3630,7 @@ concepts:
   kind: theorem
   status: paper
   summary: 若目标格 cc 从源格 \(N_i\) 经映射 \(B_i\) 接收数据，且这些映射在一个复位处满足框架偏差与迹比条件（联合近似紧框架），则 \(s-\log|W|-(1-\delta)^{-1}(4u \log(1+HH/u)+(\eta+4\sqrt{e})HH)\le\mu(cc)\)。
-  deps: [bost-type-slope-inequality, hilbert-schmidt-frames, hn-theory-dev]
+  deps: [bost-type-slope-inequality, hilbert-schmidt-frames, normalised-slopes]
   sources: [Adriazola 2026 §4.6]
   plan: 陈述框架定理，解释每一项（u log 项为源格 HN 斜率的分散付费，\(\eta\)、\(e\)、\(\delta\) 为偏离紧框架付费），并说明在应用中源格是词的格、映射是 Bessel 泛函、近似等距来自 Bessel 周期的 Hilbert–Schmidt 估计。
   spine: parts/05-archimedean/22-frame.tex
@@ -11087,7 +11019,7 @@ concepts:
   kind: result
   status: third-party
   summary: 第三方把证明与一个独立形式化的 Robin 定理合并，得到不含 \(\zeta\) 定义的 Robin 不等式与 Lagarias 不等式，作为不依赖 \(\zeta\) 定义的旁证。
-  deps: [robin-lagarias-inequalities, print-axioms-result]
+  deps: [robin-criterion, print-axioms-result]
   sources: [MIT 记录, repo-robin1984]
   plan: 说明为什么这类推论能排除“\(\zeta\) 的定义被误解”这一类担心。
 - id: full-development-config
@@ -11211,7 +11143,7 @@ concepts:
   status: classical
   summary: '黎曼猜想等价于对一切 \(n>5040\) 有 \(\sigma(n)<e^{\gamma}n\log\log n\)：一个只关于除数和的初等不等式。'
   deps: [riemann-hypothesis, euler-mascheroni-constant]
-  sources: [待补出处]
+  sources: [Robin 1984, Gronwall 1913, Lagarias 2002, Montgomery–Vaughan 2007]
 - id: li-criterion
   title: Li 判据
   en: 'Li''s criterion'
@@ -11269,8 +11201,10 @@ aliases:
   endgame-covers-final: endgame-reduction
   euler-factor-nonvanishing: zf-statement
   gamma-factor-nonvanishing: critical-line-all
+  hn-theory-dev: normalised-slopes
   integrated-window-hypothesis: windowed-landau-pole-data
   landau-entire-lemma: non-windowed-criterion
+  lattice-invariants-dev: normalised-slopes
   multiset-zero-free-lemma: non-windowed-criterion
   oscillation-form-unused: windowed-landau-criterion
   our-comparator-endgame: endgame-reduction
@@ -11281,9 +11215,13 @@ aliases:
   reduction-to-cyclotomic-levels: main-theorem-analytic
   reduction-zf-q: main-theorem-analytic
   rh-second-route: rh-from-right-half-plane
+  robin-lagarias-inequalities: robin-criterion
   sampled-window-criterion: windowed-landau-criterion
+  saturated-sublattice: covolume-gram-determinant
   standard-facts-m1-m10: endgame-reduction
   taylor-window-lemmas: windowed-landau-pole-data
+  unimodular-lattices: hermitian-lattices
+  vector-bundles-on-curves: hermitian-vector-bundles
   weighted-g-lambda: level
   which-positivity-is-used: windowed-landau-criterion
   zero-freeness-notions: main-theorem-analytic

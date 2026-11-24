@@ -12,7 +12,7 @@ The endgame uses only functional equations and Euler factors ([the endgame](#/bo
 
 ## Disputed judgements
 
-> Accounts differ. Is the windowed Landau criterion new? One view places it in the classical tradition of Landau, Guinand–Weil and Turán's power-sum method; another says that each step of the criterion has a source but that no reference exists for the deduction as a whole ([[windowed-landau-criterion]], [[turan-power-sum]]).
+The windowed Landau criterion belongs to the classical tradition of Landau, Guinand–Weil and Turán's power-sum method, and each of its steps has a source ([[windowed-landau-criterion]], [[turan-power-sum]]). What has no known reference as a whole is a different step: turning “divisibility at most size” for a family of CM fields along the \(2\)-power cyclotomic tower, through an identity and one averaging, into a one-sided upper bound for \(G_\psi\).
 
 > Accounts differ. Is the weakening of Vandiver new? The announcement and two reconstructions regard it as a statement without precedent; one guide says only that it is proved in Lean and mentions partial published quantitative bounds ([[vandiver-weakening-idea]], [[soule-finiteness]]).
 
@@ -25,7 +25,8 @@ There are also places where announcement and code do not match: no counterpart w
 | Ingredient | Judgement |
 |---|---|
 | The endgame | standard |
-| The windowed Landau criterion | disputed: classical tradition, or no reference for the deduction as a whole |
+| The windowed Landau criterion | a tool of the classical tradition, each step with a source |
+| From divisibility along the tower to a one-sided bound for \(G_\psi\) | no known reference for the deduction as a whole |
 | The inert-prime identity and the balance identity | elementary orthogonality of characters, new in its use |
 | Bost's slope inequality and the Harder–Narasimhan filtration | standard |
 | A chain of theta lifts in place of multiplicity, with a real gain | new, all accounts agree |
@@ -47,7 +48,7 @@ Criticism also points at specific places {{status:unverified}}. The exponent of 
 ## Sources
 
 - Main-line paper (paper-adriazola-route) §1 and §10 (Rallis's tower of lifts as the closest precedent; “We could not find a precedent for the chain of theta lifts”; no precedent for the choice of chain length or for the weakening of Vandiver).
-- Code-map guide (paper-jaswal-zenodo) Table 1 (the ten statements without reference), Remark 3.7 (“We know of no reference for the deduction as a whole”, about the windowed criterion); Row0b and RecTExists weaker than the literature, the latter not a local Langlands correspondence.
+- Code-map guide (paper-jaswal-zenodo) Table 1 (the ten statements without reference), Remark 3.7 (“We know of no reference for the deduction as a whole”, about turning divisibility at most size along the \(2\)-power cyclotomic tower into a one-sided bound for \(G_\psi\), not about the windowed criterion); Row0b and RecTExists weaker than the literature, the latter not a local Langlands correspondence.
 - Zeta-case guide (paper-rubinstein-zeta) §I.9 (the reconciling reading on Behrend), §I.11 (the novelty is a combination; the weakening of Vandiver proved in Lean, partial published quantitative bounds by Soulé).
 - Attribution note (paper-zhang-ihes) §0 and Figures 1–4 (only traces sources; the windowed criterion in the tradition of Landau, Guinand, Turán and Weil); long exposition (paper-kramer-unpacking) makes no judgement of old and new.
 - Behrend: post by Bartosz Naskręcki in the Lean Zulip #general main thread, 2026-11-20 22:18 (zulip-main; the part meant is given as a screenshot, not seen by this book); announcement (alpoge-remark) timeline item 19 and footnote 7 (the Behrend trick “evidently unnecessary”); the dependency index of Jinho Noh (data-noh-backbone) shows that the development's own Behrend sets are unused.

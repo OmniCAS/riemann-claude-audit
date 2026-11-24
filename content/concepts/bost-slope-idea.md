@@ -2,7 +2,7 @@
 
 上一节的整数 \(A_n\) 还有两个缺陷。第一是取整：每个素数处的指数差 \(1\)，在可除性不等式里就要付 \(\sum_{p\le n}\log p\approx n\)，又和线性项一样大。第二是大小：\(\log|A_n|\) 约为 \(n\log n\)，而惰性素数只贡献约 \(\tfrac12n\log n\)，不等式成立却没有用，主项就差了一倍。
 
-补救的办法是把一个数换成格之间的映射。设 \(T\colon L\to M\) 是同秩 \(r\) 的 Euclid 格之间的单射，斜率 \(\mu=\widehat\deg/r\)，\(\widehat\deg=-\log(\text{余体积})\)，\(\mu_{\max}(M)\) 是 \(M\) 的子格的最大斜率（[[normalised-slopes]]）。若 \(T(L)\subset p^eM\)，则 \(T=p^eT'\)，\(T'\) 仍是单射，\(\|T'\|=p^{-e}\|T\|\)。斜率不等式 \(\widehat\deg L\le r\bigl(\mu_{\max}(M)+\log\|T'\|\bigr)\) 于是给出
+补救的办法是把一个数换成格之间的映射。设 \(T\colon L\to M\) 是同秩 \(r\) 的 Euclid 格之间的单射，斜率 \(\mu=\widehat\deg/r\)，\(\widehat\deg=-\log(\text{协体积})\)，\(\mu_{\max}(M)\) 是 \(M\) 的子格的最大斜率（[[normalised-slopes]]）。若 \(T(L)\subset p^eM\)，则 \(T=p^eT'\)，\(T'\) 仍是单射，\(\|T'\|=p^{-e}\|T\|\)。斜率不等式 \(\widehat\deg L\le r\bigl(\mu_{\max}(M)+\log\|T'\|\bigr)\) 于是给出
 \[
 e\log p\le\log\|T\|+\mu_{\max}(M)-\mu(L) .
 \]

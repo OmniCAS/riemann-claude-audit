@@ -9,7 +9,7 @@
 | 二 | Stepanov 模型、整数格上的斜率不等式、Hilbert 行列式 | 主线论文 §3 完整证明，内容经典；数域上的 Bost 斜率不等式手稿没有写出证明 | {{status:paper}} |
 | 三 | 链的簿记 (Result 2)、惰性素数恒等式 (Result 3) | 文中证明；三种误差形状是手稿对归档误差项的读法 | {{status:paper}} |
 | 四 | 惰性素数处的增益、损失 `LPprime` | 从 Lean 文本重构，没有剩下的包；\(\zeta\) 情形导读在一条取自 Lean 的整性假设下写出可除性 | {{status:unverified}} |
-| 五 | 高度与 CM 周期、有效 Hilbert–Samuel、框架定理 | 已重构；好素数处的精确恒等式、塔与余体积、离散序列计数只重构到包 PC-1、PC-2、PC-5 之上 | {{status:unverified}} |
+| 五 | 高度与 CM 周期、有效 Hilbert–Samuel、框架定理 | 已重构；好素数处的精确恒等式、塔与协体积、离散序列计数只重构到包 PC-1、PC-2、PC-5 之上 | {{status:unverified}} |
 | 六 | \(\text{Ш}\) 窗口界的自守性部分、挠界与 Wach 实现、定理 \(B\) 与 C | 已重构；定理 \(B\) 与 \(C\) 只到包 PC-3 之上 | {{status:unverified}} |
 | 七 | seesaw 恒等式、theta 级数的整性、记录 | 只重构到包 PC-4、PC-7、PC-6 之上 | {{status:unverified}} |
 | 八 | 辅助素数与宿主域 (Result 5、R5) | 由经典输入 (C1)–(C8) 在文中证明；(C7) 引自归档；组合条件 `BadOK` 只读过 | 推导 {{status:paper}}，结论依赖 (C7) |

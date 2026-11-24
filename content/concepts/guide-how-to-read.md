@@ -10,6 +10,8 @@
 
 第三条路径是为想了解证明路线的读者准备的。[核心思路](#/ideas-chain-slopes)一栏中的“这条路线的核心洞见”一页概括这条路线的主要想法，每一条都链接到详细讲它的章，可以在这条路径之前读。先读问题本身中路线直接用到的部分：[[riemann-zeta-function]]、[[functional-equation-zeta]]、[[explicit-formula]]、[[smoothed-prime-sums]]、[[dirichlet-character]]、[[dirichlet-l-function]]与[[functional-equation-dirichlet]]。然后读[证明路线](#/book/part-statement)的第一组，解析框架：[证明的想法](#/book/g-idea)一章用一章的篇幅讲完整个论证，接着是[末端推导](#/book/s-endgame)、[平滑 Chebyshev 函数](#/book/s-chebyshev)、[带窗口的 Landau 判据](#/book/s-landau)与[剩下要证的陈述](#/book/s-reduction)。[思想来源](#/book/part-origins)中的[Stepanov 方法](#/book/o-stepanov)与[Chebyshev 的整除论证](#/book/o-chebyshev)是算术引擎的模型，应当在[链的记账](#/book/part-chain)之前读。从[有限位](#/book/part-inert)到[记录与 seesaw](#/book/part-seesaw)的四组需要自守形式、Shimura 簇与 Galois 表示，每一组开头的背景章节提供了这些知识。[阅读路径](#/path)按阅读顺序列出了读懂这条路线所需的最少概念，每一步写明为什么此时读它。
 
+已经熟悉显式公式、Landau 定理、Stepanov 方法、Hermite 格的 Arakelov 次数、theta 对应与 Galois 上同调的读者，可以不走这三条路径，直接读“核心思路”一栏中的“给专家：核心构造与收获”一组，从[这一组的开篇](#/expert-intro)读起。这一组十页按论证的顺序讲这条路线的设计：要证明的不等式、Stepanov 的模板、数域上的零点对极点、新的整数、提升链给出的重数、记账与指数二分之一、控制损失的输入，以及这一机制还能给出什么，最后一页检查一份有限域上的短证明。每页末尾指出正文中完整讲述同一内容的章节。
+
 ### 页头的状态标签
 
 每个概念页的页头有一个状态标签，说明这一页的主要内容核验到什么程度。标签共有八个值。其中三个与 2026 年的形式化无关：“经典结果”表示标准文献中已发表并被接受的定理，问题本身的大部分页面属于这一类；“Mathlib 中已形式化”表示这个定义或定理已经在 Mathlib 中形式化；“开发中的定义”用于 Lean 代码里引入的定义，定义无所谓真假，要问的只是它是否忠实于它的名字所指的经典对象。
@@ -22,7 +24,7 @@
 
 ## 例子
 
-以最终定理中的黎曼猜想为例，看标签怎样逐层组合。第一层是陈述：Lean 中的最终定理用的是 Mathlib 对黎曼猜想的定义，它与经典陈述等价，这一点来自对源码的阅读，标“代码审查”。第二层是末端推导：从“每个本原特征的 \(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 上不为零”推出最终定理，本书的 comparator 运行通过，标“认证”。第三层是深部陈述本身在 Lean 内核下成立，这来自第三方对整个形式化的检查，标“第三方机器核验”。于是最终定理作为一个 Lean 定理的状态取三者中最弱的，是“第三方机器核验”。数学上的理解是另一条线：把深部陈述归结为窗口不等式的那一步有文字论证，标“文字重构”；而 Tate–Shafarevich 群的窗口界这一步还没有人追踪到代码，标“未追踪”。所以就“被人读懂的证明”而言，整条链目前的状态是“未追踪”。
+以最终定理中的黎曼猜想为例，看标签怎样逐层组合。第一层是陈述：Lean 中的最终定理用的是 Mathlib 对黎曼猜想的定义，它与经典陈述等价，这一点来自对源码的阅读，标“代码审查”。第二层是末端推导：从“每个 Dirichlet 特征（本原与否）的 \(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 上不为零”推出最终定理，本书的 comparator 运行通过，标“认证”。第三层是深部陈述本身在 Lean 内核下成立，这来自第三方对整个形式化的检查，标“第三方机器核验”。于是最终定理作为一个 Lean 定理的状态取三者中最弱的，是“第三方机器核验”。数学上的理解是另一条线：把深部陈述归结为窗口不等式的那一步有文字论证，标“文字重构”；而 Tate–Shafarevich 群的窗口界这一步还没有人追踪到代码，标“未追踪”。所以就“被人读懂的证明”而言，整条链目前的状态是“未追踪”。
 
 再给一个具体的阅读顺序。一位熟悉复分析、想在一周内弄清猜想与这次事件的读者，可以依次读[[riemann-zeta-function]]、[[functional-equation-zeta]]、[[critical-strip-line]]、[[riemann-hypothesis]]、[[explicit-formula]]、[[rh-and-prime-error]]、[[critical-line-zeros-proportion]]，然后读核验与代码一组中的[[claimed-theorem]]、[[three-state-summary]]与[[no-human-proof]]。前七页属于第一条路径，后三页属于第二条路径。
 

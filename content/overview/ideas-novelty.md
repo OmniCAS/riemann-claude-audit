@@ -12,7 +12,7 @@
 
 ## 有争议的判断
 
-> 说法不一。带窗口的 Landau 判据是否新。一种看法把它归入 Landau、Guinand–Weil 与 Turán 幂和方法的经典传统；另一种说判据的每一步都有来源，但找不到整体推导的文献（[[windowed-landau-criterion]]、[[turan-power-sum]]）。
+带窗口的 Landau 判据属于 Landau、Guinand–Weil 与 Turán 幂和方法的经典传统，它的每一步都有来源（[[windowed-landau-criterion]]、[[turan-power-sum]]）。找不到整体文献的是另一步：把 \(2\) 幂分圆塔上一族 CM 域的“可除性不超过大小”，经一个恒等式与一次平均，变成 \(G_\psi\) 的单侧上界。
 
 > 说法不一。Vandiver 的弱化是否新。公告与两份重构认为这是没有先例的陈述；一份导读只说它在 Lean 中被证明，并提到已有部分发表的定量界（[[vandiver-weakening-idea]]、[[soule-finiteness]]）。
 
@@ -25,7 +25,8 @@
 | 成分 | 判断 |
 |---|---|
 | 末端推导 | 标准 |
-| 带窗口的 Landau 判据 | 有争议：经典传统，或整体推导无文献 |
+| 带窗口的 Landau 判据 | 经典传统中的工具，各步有来源 |
+| 从塔上的可除性到 \(G_\psi\) 的单侧界 | 整体推导找不到文献 |
 | 惰性素数恒等式与平衡恒等式 | 初等的特征正交性，用法是新的 |
 | Bost 斜率不等式与 Harder–Narasimhan 滤过 | 标准 |
 | 以 theta 提升链代替重数，并产生收益 | 新，各方一致 |
@@ -47,7 +48,7 @@
 ## 出处
 
 - 主线论文（paper-adriazola-route）§1 与 §10（Rallis 的提升塔是最接近的先例；“We could not find a precedent for the chain of theta lifts”；链长的选取与 Vandiver 的弱化无先例）。
-- 代码地图导读（paper-jaswal-zenodo）表 1（十条无文献陈述）、Remark 3.7（“We know of no reference for the deduction as a whole”，指窗口判据的整体推导）；Row0b 与 RecTExists 弱于文献，后者不是局部 Langlands 对应。
+- 代码地图导读（paper-jaswal-zenodo）表 1（十条无文献陈述）、Remark 3.7（“We know of no reference for the deduction as a whole”，指把 \(2\) 幂分圆塔上的“可除性不超过大小”变成 \(G_\psi\) 单侧界的整体推导，不是窗口判据）；Row0b 与 RecTExists 弱于文献，后者不是局部 Langlands 对应。
 - \(\zeta\) 情形导读（paper-rubinstein-zeta）§I.9（Behrend 的调和读法）、§I.11（新的是组合；Vandiver 的弱化在 Lean 中证明，Soulé 有部分已发表的定量界）。
 - 文献归属笔记（paper-zhang-ihes）§0 与图 1–4（只追溯出处，窗口判据归入 Landau、Guinand、Turán、Weil 的传统）；长篇讲解（paper-kramer-unpacking）不作新旧判断。
 - Behrend：Bartosz Naskręcki 在 Lean Zulip #general 主帖 2026-11-20 22:18 的帖子（zulip-main；所指部分以截图给出，本书未见）；公告（alpoge-remark）时间线第 19 条与脚注 7（Behrend 技巧“显然不必要”）；Jinho Noh 的依赖索引（data-noh-backbone）显示开发自带的 Behrend 集未被使用。

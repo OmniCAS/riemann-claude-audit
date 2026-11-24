@@ -1,0 +1,22 @@
+1. Stepanov's polynomial for y^2 = f(x) over F_p
+   p = 53, f = x^3 + x + 1: M = 7, K = 25, J = 5; 250 unknowns, 245 linear conditions
+   F != 0: True; deg F = 240 (bound K - 1 + cd + (J-1)p = 314)
+   |S| = 28 points with f(x) a non-zero square; least order of vanishing of F on S: 7 (needed >= M = 7); total order on S: 196 <= deg F
+   bound |S| <= floor(deg F / M) = 34; p/2 = 26.5; N = #{y^2 = f(x)} = 2|S| + #roots = 57  (0.3 s)
+   p = 101, f = x^3 + x + 1: M = 10, K = 49, J = 7; 686 unknowns, 640 linear conditions
+   F != 0: True; deg F = 648 (bound K - 1 + cd + (J-1)p = 804)
+   |S| = 52 points with f(x) a non-zero square; least order of vanishing of F on S: 10 (needed >= M = 10); total order on S: 520 <= deg F
+   bound |S| <= floor(deg F / M) = 64; p/2 = 50.5; N = #{y^2 = f(x)} = 2|S| + #roots = 104  (4.6 s)
+2. Bombieri's form over F_q, q = q0^2, q0 > (g+1)^2
+   genus 1, y^2 = [1, 1, 0, 1] (coefficients from x^0), over F_25: l = 4, n = 7, M = 5; dim V = 28, dim L(lM+n) = 27
+   h != 0: True; h vanishes at 26 of the 26 affine rational points; pole order of h at P0 = 38 (bound l + nq/M = 39)
+   N = 27; Stepanov-Bombieri bound q + (2g+1) q0 = 40; Hasse-Weil q + 1 + 2g q0 = 36
+   genus 2, y^2 = [1, 1, 0, 0, 0, 1] (coefficients from x^0), over F_121: l = 10, n = 15, M = 11; dim V = 126, dim L(lM+n) = 124
+   h != 0: True; h vanishes at 133 of the 133 affine rational points; pole order of h at P0 = 172 (bound l + nq/M = 175)
+   N = 134; Stepanov-Bombieri bound q + (2g+1) q0 = 176; Hasse-Weil q + 1 + 2g q0 = 166
+   (0.0 s)
+3. The balance, p = 10007, d = 3, sqrt p = 100.0: (bound(M) - p/2)/sqrt p
+   M=2: 100.02, M=5: 30.00, M=10: 20.00, M=25: 6.00, M=50: 4.00, M=75: 3.33, M=100: 3.00, M=150: 3.33, M=200: 4.00, M=400: 6.50, M=1000: 16.81, M=2500: 50.02
+   best M = 80, value 2.500
+4. f = x^3 + x + 1, the 2228 primes 144 < p < 20000: (|S| - p/2)/sqrt p is at most 0.991 (p = 9887); for the Step-4 bound with Step-5 parameters, (bound - p/2)/sqrt p is at most 3.205 (p = 167), below Theorem 1's simplified 1.5(d+1) = 6
+time 7.3 s

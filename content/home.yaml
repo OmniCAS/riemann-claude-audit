@@ -133,7 +133,7 @@ parts:
     zh: CM 椭圆曲线与高为 2 的形式群，惰性素数处修正 theta 核的整性、赋值估计与信用 \(ap/(p^2-1)\)，Hecke 算子的非退化与损失界：承重点 (B)。
     en: 'Elliptic curves with complex multiplication and formal groups of height two, the integrality of the corrected theta kernels at inert primes, the valuation estimate and the credit \(ap/(p^2-1)\), non-degeneracy of Hecke operators and the loss bound: load-bearing point (B).'
   part-archimedean:
-    zh: 周期映射的高度与 Chowla–Selberg 的 CM 周期，酉 Shimura 簇上尖点形式格的余体积界，框架定理与不同词的 Poincaré 级数的近正交。
+    zh: 周期映射的高度与 Chowla–Selberg 的 CM 周期，酉 Shimura 簇上尖点形式格的协体积界，框架定理与不同词的 Poincaré 级数的近正交。
     en: The height of the period map and the Chowla–Selberg CM period, the covolume bound for lattices of cusp forms on unitary Shimura varieties, the frame theorem and the near-orthogonality of the Poincaré series of different words.
   part-galois:
     zh: \(\text{Ш}\) 窗口界（弱化的 Vandiver，承重点 (D)）：减部与加部、Iwasawa 理论与例外的扭、扭位处的损失与 Wach 模；开发中 Galois 表示、局部 Langlands 与基变换的弱形式。

@@ -19,7 +19,7 @@
 | 整个开发在内核下成立 | 全量构建、`#print axioms`、`leanchecker` 逐模块重放 \(175,187 / 175,187\)、nanoda、con-leche、lean4lean 等 | {{status:third-party}} |
 | 最后两项机器检查 | 官方内核对完整导出、`lake comparator` 全流程：16:20 UTC 时仍在运行 | {{status:unverified}} |
 | 解析框架 | 带窗口的 Landau 判据、链的簿记、惰性素数恒等式、从超出量到点上的界、辅助素数：主线论文在文中证明 | {{status:paper}} |
-| 几何核心 | 惰性素数处的增益、损失、高度与 CM 周期、余体积、框架定理、\(\text{Ш}\) 窗口界、seesaw 与记录：主线论文从 Lean 文本重构 | {{status:unverified}} |
+| 几何核心 | 惰性素数处的增益、损失、高度与 CM 周期、协体积、框架定理、\(\text{Ш}\) 窗口界、seesaw 与记录：主线论文从 Lean 文本重构 | {{status:unverified}} |
 | 内部包与文献边界 | 七个内部包 PC-1…PC-7 未读完；开发引用的文献陈述未与原文对照 | {{status:unverified}} |
 | 公告中的部分思路 | Stepanov 行列式、\(W(1_S)\ge0\)、恒等式 \(q^N=M^k+R\)、六重覆盖、\(\tfrac23\) 的记账：在已读的代码中未找到对应 | {{status:unverified}} |
 | 范围之外 | Dedekind \(\zeta\)、Hecke L 函数、一般自守 \(L\) 函数的 GRH：不在陈述之内 | {{status:code-review}} |

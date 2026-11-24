@@ -193,7 +193,7 @@ steps:
     en: The height of the period map gives the term \(m\cdot\mathrm{ph}(a)\) in (A4).
 - id: cusp-form-covolume-bound
   why:
-    zh: 目标格不能太大：尖点形式格的余体积界。
+    zh: 目标格不能太大：尖点形式格的协体积界。
     en: 'The target lattice cannot be too large: the covolume bound for lattices of cusp forms.'
 - id: frame-theorem
   why:

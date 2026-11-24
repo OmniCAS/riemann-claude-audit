@@ -1771,6 +1771,20 @@ papers:
     note: "另起炉灶的工作稿（Arakelov 与谱几何），不是这份开发的导读；自称链的构造仍未解决；CC BY 4.0。"
     checked: "indirect"
 
+  - id: paper-hexagon-deligne
+    group: "other"
+    type: "paper"
+    research_id: "paper-hexagon-deligne"
+    cite: ["paper-hexagon-deligne", "Hexagon 2611.00789"]
+    authors: "Hexagon preprint 2611.00789v1 (AI-generated, not checked by a human)"
+    title: "A short proof of Deligne's bound for Frobenius eigenvalues, after Alpöge"
+    date: "2026-11-21（v1）"
+    venue: "2026-11-21（v1） · 预印本"
+    url: "https://hexagonmath.org/2611.00789v1"
+    license: "CC0 1.0"
+    note: "按公告脚注 3 的路线写出的有限域上 Deligne 界的短证明，由 AI 生成，未经人审阅；不是这份开发的一部分。"
+    checked: "indirect"
+
 
   # ---------------------------------------------------------------- classical
   - id: davenport-2000
