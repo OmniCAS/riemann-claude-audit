@@ -19,24 +19,24 @@ Where they disagree in the written parts, a footnote says so. Appendix C compare
 
 ## Status: draft
 
-`main.pdf` has **199 pages**. It is compiled from `main.tex` with Tectonic 0.17.0. The build has no overfull or underfull boxes, no undefined references, no font warnings and no BibTeX warnings.
+`main.pdf` has **289 pages**. It is compiled from `main.tex` with Tectonic 0.17.0. The build has no overfull or underfull boxes, no undefined references, no font warnings and no BibTeX warnings.
 
 | Group | Chapters | State | Results | With proof | Sketched | Proof to be written |
 |---|---|---|---|---|---|---|
 | Guide | 0 | written | 0 | 0 | 0 | 0 |
-| Preliminaries | 1 | skeleton | 2 | 2 | 0 | 0 |
-| The problem itself | 2–10 | 1 written, 8 skeleton | 4 | 1 | 0 | 0 |
+| Preliminaries | 1 | written | 8 | 7 | 0 | 0 |
+| The problem itself | 2–10 | written | 60 | 31 | 16 | 0 |
 | The analytic frame | 11–15 | written | 15 | 13 | 1 | 1 |
-| Origins of the idea | 16–20 | 4 written, 1 skeleton | 9 | 7 | 0 | 0 |
-| The accounting of the chain | 21–27 | 4 written, 3 skeleton | 7 | 6 | 0 | 0 |
+| Origins of the idea | 16–20 | written | 14 | 12 | 0 | 0 |
+| The accounting of the chain | 21–27 | 6 written, 1 skeleton | 23 | 14 | 2 | 0 |
 | Divisibility at the finite places | 28–30 | written | 7 | 0 | 5 | 0 |
 | The archimedean side | 31–36 | 4 written, 2 skeleton | 7 | 1 | 3 | 2 |
-| Tate–Shafarevich groups and Galois representations | 37–45 | 5 written, 4 skeleton | 19 | 1 | 2 | 9 |
-| Seesaw identities and integral structures | 46–48 | 2 written, 1 skeleton | 7 | 0 | 3 | 3 |
+| Tate–Shafarevich groups and Galois representations | 37–45 | 6 written, 3 skeleton | 29 | 1 | 2 | 9 |
+| Seesaw identities and integral structures | 46–48 | written | 8 | 1 | 3 | 3 |
 | Auxiliary primes and host fields | 49–51 | 2 written, 1 skeleton | 20 | 15 | 4 | 1 |
-| The assembly | 52–55 | 3 written, 1 skeleton | 8 | 7 | 0 | 1 |
+| The assembly | 52–55 | written | 9 | 8 | 0 | 1 |
 | The formalised classical theorems | 56–67 | skeleton | 0 | 0 | 0 | 0 |
-| Verification and code | 68–71 | 1 written, 3 skeleton | 0 | 0 | 0 | 0 |
+| Verification and code | 68–71 | 2 written, 2 skeleton | 4 | 3 | 0 | 0 |
 
 The chapters correspond one to one to the chapters of the website (`content/book.yaml`) and have the same numbers; the groups are not numbered. The restructure is in progress (plan: `projects/11-22-riemann-claude-audit/reports/pdf-restructure-sketch.md` in the workspace): each chapter's concept list equals the sections of its website chapter; a skeleton chapter gives the website's chapter introduction, any sections already moved into it, and a box with the concepts it will explain (steps 6 and 7). Chapters marked skeleton may contain written sections.
 
