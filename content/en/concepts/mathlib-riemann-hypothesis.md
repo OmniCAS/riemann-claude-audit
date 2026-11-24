@@ -1,6 +1,6 @@
 ## Definition
 
-In the Mathlib version pinned by this site (the same version the archive uses, see Sources), the file `Mathlib/NumberTheory/LSeries/RiemannZeta.lean` reads, verbatim:
+In the Mathlib version pinned by this book (the same version the archive uses, see Sources), the file `Mathlib/NumberTheory/LSeries/RiemannZeta.lean` reads, verbatim:
 
 ```lean
 def RiemannHypothesis : Prop :=
@@ -35,7 +35,7 @@ The value of this definition is that it is **public**: it is written in Mathlib,
 
 ## Examples
 
-**The five final statements side by side.** The development ends in the five theorems of `src/Main.lean`; the types of the last four are definitions in `src/Statements.lean` written with Mathlib only ([[statements-file]], [[main-file]]). The left column gives the archive's names, the right column the corresponding theorem checked here under the explicit hypothesis \(h\) (which is the proposition (S2) itself):
+**The five final statements side by side.** The development ends in the five theorems of `src/Main.lean`; the types of the last four are definitions in `src/Statements.lean` written with Mathlib only ([[main-file]]). The left column gives the archive's names, the right column the corresponding theorem checked here under the explicit hypothesis \(h\) (which is the proposition (S2) itself):
 
 | | Archive theorem : type | Mathlib names used | Theorem certified here (hypothesis \(h\)) |
 |---|---|---|---|
@@ -52,7 +52,7 @@ def RiemannZetaZerosOnLine : Prop :=
   ∀ s : ℂ, riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) → s ≠ 1 → s.re = 1 / 2
 ```
 
-It differs from `RiemannHypothesis` only in notation: arrows instead of anonymous binders, and the cast `(n : ℂ)` written out. This site's solution proves `endgame_zeta_zeros_on_line` simply as `endgame_riemannHypothesis h`, which the kernel accepts, so the two are definitionally equal {{status:certified}}. The development also has a copy of its own, `Claim.Zeta`, and proves `Claim.zeta_iff : Zeta ↔ RiemannHypothesis` by `Iff.rfl` {{status:code-review}}. So the five theorems state only four distinct propositions.
+It differs from `RiemannHypothesis` only in notation: arrows instead of anonymous binders, and the cast `(n : ℂ)` written out. This book's solution proves `endgame_zeta_zeros_on_line` simply as `endgame_riemannHypothesis h`, which the kernel accepts, so the two are definitionally equal {{status:certified}}. The development also has a copy of its own, `Claim.Zeta`, and proves `Claim.zeta_iff : Zeta ↔ RiemannHypothesis` by `Iff.rfl` {{status:code-review}}. So the five theorems state only four distinct propositions.
 
 **Name resolution.** `Main.lean` has no `open` and no namespace; its `RiemannHypothesis` resolves to Mathlib's `_root_.RiemannHypothesis`, and no declaration, `export`, `notation`, `macro` or `syntax` anywhere in the archive introduces an identifier of the same name {{status:code-review}} ([[statement-resolution-check]]).
 
@@ -60,22 +60,22 @@ It differs from `RiemannHypothesis` only in notation: arrows instead of anonymou
 
 **The type of (S1) is this definition.** The exact meaning of “the development's claimed RH” is: the archive contains a theorem `riemannHypothesis` whose type is Mathlib's `RiemannHypothesis` and whose proof term is `rhOfAll` {{status:code-review}} ([[final-statement-rh]], [[claimed-theorem]]).
 
-**What this site has certified.** In a challenge file that imports only Mathlib, this site states four statements, each with the half-plane non-vanishing as the explicit hypothesis \(h\):
+**What this book has certified.** In a challenge file that imports only Mathlib, this book states four statements, each with the half-plane non-vanishing as the explicit hypothesis \(h\):
 
 ```lean
 ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
   1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0
 ```
 
-The comparator confirms that the solution states exactly the challenge statements, that the Lean kernel accepts the proofs, and that the only axioms are `propext`, `Classical.choice`, `Quot.sound` {{status:certified}} ([[endgame-reduction]], [[endgame-reduction]]). A further Lean file confirms that these four theorems give exactly the archive's five final statements {{status:certified}} ([[endgame-reduction]]). This certifies only the reduction from the deep statement to the final statements; the check holds equally whether the deep statement is true or false.
+The comparator confirms that the solution states exactly the challenge statements, that the Lean kernel accepts the proofs, and that the only axioms are `propext`, `Classical.choice`, `Quot.sound` {{status:certified}} ([[endgame-reduction]]). A further Lean file confirms that these four theorems give exactly the archive's five final statements {{status:certified}} ([[endgame-reduction]]). This certifies only the reduction from the deep statement to the final statements; the check holds equally whether the deep statement is true or false.
 
-**What rests on third-party checks only.** The deep statement itself, the archive's `LFunction_ne_zero_of_half_lt_re` ([[zf-statement]]), and with it the five final theorems as a whole: the build of all modules, the module-by-module kernel replay, several independent checkers and `#print axioms` are reported to pass by others {{status:third-party}} ([[third-party-build]], [[independent-checker-results]], [[print-axioms-result]]). The official kernel's check of the full export was still running in the record cited here {{status:unverified}} ([[official-kernel-pending]]). The comparator configuration this site prepared for the whole development is written but has not been run {{status:unverified}}.
+**What rests on third-party checks only.** The deep statement itself, the archive's `LFunction_ne_zero_of_half_lt_re` ([[zf-statement]]), and with it the five final theorems as a whole: the build of all modules, the module-by-module kernel replay, several independent checkers and `#print axioms` are reported to pass by others {{status:third-party}} ([[third-party-build]], [[independent-checker-results]], [[print-axioms]]). The official kernel's check of the full export was still running in the record cited here {{status:unverified}} ([[official-kernel-pending]]). The comparator configuration this book prepared for the whole development is written but has not been run {{status:unverified}}.
 
 **So the status of (S1) is “third-party”.** A conclusion carries the weakest label among the steps it depends on: the endgame is certified, the deep statement has third-party checks only, so together they can only be labelled third-party. RH remains an open problem, and what the development offers is a claimed proof.
 
 ## Common pitfalls
 
-- **Reading “third-party” as “certified”.** Checks reported by others, even kernel replays, are labelled third-party here; certified is reserved for this site's own comparator runs.
+- **Reading “third-party” as “certified”.** Checks reported by others, even kernel replays, are labelled third-party here; certified is reserved for this book's own comparator runs.
 - **Taking \(s\neq1\) as substantive.** In this Mathlib version \(\zeta(1)\neq0\), so this clause excludes no zero; it only insures against the convention.
 - **Thinking that `-2 * (n + 1)` misses a trivial zero.** \(n\) starts at 0, so the excluded points are \(-2,-4,\dots\), exactly all the trivial zeros; \(s=0\) is not a zero.
 - **Thinking that the statement is only about the critical strip.** The definition quantifies over every complex \(s\); that there are no other zeros outside the strip is a property of \(\zeta\), not an assumption of the definition.
@@ -87,6 +87,6 @@ The comparator confirms that the solution states exactly the challenge statement
 - Mathlib: commit `0df444a360eaa60ab8c11dca51a86af692955474` (tag v4.33.1, the archive's pinned version). `Mathlib/NumberTheory/LSeries/RiemannZeta.lean` (`RiemannHypothesis`, `riemannZeta`, `riemannZeta_neg_two_mul_nat_add_one`, `riemannZeta_zero`); `Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean` (`riemannZeta_one`, `riemannZeta_one_ne_zero`).
 - Titchmarsh 1986 (E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., Oxford): functional equation and trivial zeros.
 - Archive: `src/Main.lean` (the five theorems), `src/Statements.lean` (the four definitions), `src/Supplements/Kernels/MainTheorems.lean` (`rhOfAll`, `allChi`, `critAll`, `claimAll`), `src/Development/AutomorphicArithmetic/CharacterBoxes/HalfPlane.lean` (`Claim.Zeta`), `src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean` (`Claim.zeta_iff`).
-- This repository: `lean/Challenge/Endgame.lean`, `lean/Solution/Endgame.lean`, `lean/comparator/endgame.json`, `lean/comparator/endgame-axioms.txt`, `lean/Challenge/Final.lean`, `lean/comparator/full-development.json`; the coverage file `projects/11-22-riemann-claude-audit/playground/EndgameCoversFinal.lean`; this site's run on 2026-11-22.
+- This repository: `lean/Challenge/Endgame.lean`, `lean/Solution/Endgame.lean`, `lean/comparator/endgame.json`, `lean/comparator/endgame-axioms.txt`, `lean/Challenge/Final.lean`, `lean/comparator/full-development.json`; the coverage file `projects/11-22-riemann-claude-audit/playground/EndgameCoversFinal.lean`; this book's run on 2026-11-22.
 - The MIT verification record (Andrew Sutherland, verify-mit-sutherland, <https://math.mit.edu/~drew/grh/>), as of 2026-11-22 04:35 UTC: build, `leanchecker`, nanoda, lean4lean, `--compare` of con-leche and con-ron, official kernel still running.
 - Discussion of the change to the docstring of `RiemannHypothesis` in Mathlib: repo-mathlib-rh-doc.

@@ -1,6 +1,6 @@
 ## 内容
 
-**全函数约定。** 在 Lean 中，类型为 `ℝ → ℝ` 或 `ℂ → ℂ` 的函数必须对**每个**输入给出一个值。数学上无定义的地方，Mathlib 选一个方便的值，通常是 0，称为约定值（社区俗称 junk value）。下面每一条，本站都在固定的工具链上运行过或在 Mathlib 源码中找到了对应的引理：
+**全函数约定。** 在 Lean 中，类型为 `ℝ → ℝ` 或 `ℂ → ℂ` 的函数必须对**每个**输入给出一个值。数学上无定义的地方，Mathlib 选一个方便的值，通常是 0，称为约定值（社区俗称 junk value）。下面每一条，本书都在固定的工具链上运行过或在 Mathlib 源码中找到了对应的引理：
 
 | Lean | 值 | 说明 |
 |---|---|---|
@@ -41,7 +41,7 @@
 
 ## 在本问题中的作用
 
-- **末端推导。** 本站的 `rh_of_right` 在 \(\operatorname{Re}s<\tfrac12\) 时把零点反射到 \(1-s\)；函数方程 `riemannZeta_one_sub` 要求 \(s\notin\{0,-1,-2,\dots\}\) 且 \(s\neq1\)，因为在这些点上 \(\Gamma\) 与 \(\zeta\) 取的是约定值。证明逐一排除了这些点（\(\zeta(0)=-\tfrac12\neq0\)），comparator 接受了它（[[endgame-reduction]]）{{status:certified}}。
+- **末端推导。** 本书的 `rh_of_right` 在 \(\operatorname{Re}s<\tfrac12\) 时把零点反射到 \(1-s\)；函数方程 `riemannZeta_one_sub` 要求 \(s\notin\{0,-1,-2,\dots\}\) 且 \(s\neq1\)，因为在这些点上 \(\Gamma\) 与 \(\zeta\) 取的是约定值。证明逐一排除了这些点（\(\zeta(0)=-\tfrac12\neq0\)），comparator 接受了它（[[endgame-reduction]]）{{status:certified}}。
 - **开发中的其他位置。** 开发的中间定义也可能触及约定值；第六部讨论了一个例子：占位值在 (LG) 中不起作用（[[partial-llc]]）{{status:paper}}。
 - **读法的一般原则。** 每遇到一个除法、对数、导数或延拓，先问它在边界上取什么值，再看陈述的条件是否排除了边界（[[statement-faithfulness]]）。
 
@@ -54,6 +54,6 @@
 
 ## 出处
 
-- Mathlib（本站固定版本 tag v4.33.1）：`Mathlib/Algebra/GroupWithZero/Basic.lean`（`div_zero`）、`Mathlib/Algebra/GroupWithZero/Units/Basic.lean`（`div_self`）、`Mathlib/Analysis/SpecialFunctions/Log/Basic.lean`（`Real.log_zero`）、`Mathlib/Analysis/Real/Sqrt.lean`（`Real.sqrt_eq_zero'`）、`Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean`（`Complex.Gamma_neg_nat_eq_zero`）、`Mathlib/Analysis/Calculus/Deriv/Basic.lean`（`deriv_zero_of_not_differentiableAt`）、`Mathlib/Analysis/Analytic/Order.lean`（`analyticOrderAt`）、`Mathlib/NumberTheory/LSeries/RiemannZeta.lean`（`completedRiemannZeta_eq`、`riemannZeta_def_of_ne_zero`）、`Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean`（`riemannZeta_one`、`riemannZeta_one_ne_zero`）、`Mathlib/NumberTheory/LSeries/Nonvanishing.lean`（`riemannZeta_ne_zero_of_one_le_re`）、`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`（`differentiableAt_LFunction`）。
-- 本仓库：`lean/Challenge/Final.lean`（五个最终陈述的副本）、`lean/Solution/Endgame.lean`（`RHAudit.rh_of_right`）；本站的检查文件 `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean`（2026-11-22）。
+- Mathlib（本书固定版本 tag v4.33.1）：`Mathlib/Algebra/GroupWithZero/Basic.lean`（`div_zero`）、`Mathlib/Algebra/GroupWithZero/Units/Basic.lean`（`div_self`）、`Mathlib/Analysis/SpecialFunctions/Log/Basic.lean`（`Real.log_zero`）、`Mathlib/Analysis/Real/Sqrt.lean`（`Real.sqrt_eq_zero'`）、`Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean`（`Complex.Gamma_neg_nat_eq_zero`）、`Mathlib/Analysis/Calculus/Deriv/Basic.lean`（`deriv_zero_of_not_differentiableAt`）、`Mathlib/Analysis/Analytic/Order.lean`（`analyticOrderAt`）、`Mathlib/NumberTheory/LSeries/RiemannZeta.lean`（`completedRiemannZeta_eq`、`riemannZeta_def_of_ne_zero`）、`Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean`（`riemannZeta_one`、`riemannZeta_one_ne_zero`）、`Mathlib/NumberTheory/LSeries/Nonvanishing.lean`（`riemannZeta_ne_zero_of_one_le_re`）、`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`（`differentiableAt_LFunction`）。
+- 本仓库：`lean/Challenge/Final.lean`（五个最终陈述的副本）、`lean/Solution/Endgame.lean`（`RHAudit.rh_of_right`）；本书的检查文件 `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean`（2026-11-22）。
 - 归档：`src/Statements.lean`、`src/Main.lean`。

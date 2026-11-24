@@ -11,7 +11,7 @@ A regular-expression search over all 175,187 files of the library, comments incl
 | `debug.skipKernelTC` and any `debug.` option | 0 |
 | `syntax`, top-level `notation` | 0 |
 | `partial def` | 2 (both in the metaprogramming files) |
-| `run_cmd`, `run_tac` | 21 (see [build configuration and metaprogramming](#/build-config)) |
+| `run_cmd`, `run_tac` | 37 uses in 21 files: `run_tac` 32, `run_cmd` 5 (see [build configuration and metaprogramming](#/build-config)) |
 | `import Lean…` | 7 (BuildAid 5, metaprogramming 2) |
 | `addDecl`, `modifyEnv` | 6 places, in BuildAid and `CutCptCopy` |
 

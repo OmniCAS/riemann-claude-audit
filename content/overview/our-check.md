@@ -1,8 +1,8 @@
-本站只核验了一段：从唯一的深部陈述到五个最终陈述的末端推导。本章给出核验的结果、它核验的到底是什么、所用的文件，以及为整个开发写好但没有运行的配置。
+本书只核验了一段：从唯一的深部陈述到五个最终陈述的末端推导。本章给出核验的结果、它核验的到底是什么、所用的文件，以及为整个开发写好但没有运行的配置。
 
 ## 结果
 
-本站用 comparator 核验了末端推导，结果是接受 {{status:certified}}：
+本书用 comparator 核验了末端推导，结果是接受 {{status:certified}}：
 
 | 项目 | 值 |
 |---|---|
@@ -27,7 +27,7 @@
 
 结论分别是 Mathlib 的 `RiemannHypothesis`、\(\zeta\) 非平凡零点的展开写法、全体 Dirichlet 特征的临界线、本原特征的临界线。第五个最终陈述就是这个假设本身 {{status:code-review}}。`Challenge/Endgame.lean` 只导入 Mathlib，写出陈述；`Solution/Endgame.lean` 只用 Mathlib 证明，证明改写自开发中的 `RhOfRight.lean`、`CritLine.lean` 与 `ClaimStrip.lean`（后者本身只导入 Mathlib）。comparator 检查 Solution 的陈述与 Challenge 完全一致、内核接受证明、只用三条标准公理 {{status:certified}}。
 
-**这只认证了从唯一的深部陈述到最终陈述的归约。** 它不检查深部陈述本身；无论深部陈述真假，这项检查都同样成立。深部陈述仍然只有第三方核验，本站没有复现 {{status:third-party}}。数学上的推导见[末端推导](#/endgame)。
+**这只认证了从唯一的深部陈述到最终陈述的归约。** 它不检查深部陈述本身；无论深部陈述真假，这项检查都同样成立。深部陈述仍然只有第三方核验，本书没有复现 {{status:third-party}}。数学上的推导见[末端推导](#/endgame)。
 
 ## 文件
 
@@ -35,7 +35,7 @@
 
 ## 整个开发的配置（未运行）
 
-`lean/comparator/full-development.json` 针对归档的 `Main` 模块运行完整开发的检查：挑战文件逐字抄录归档的四个定义与五个定理陈述，公理相同，另开 nanoda 作为第二个独立内核。它需要约 100 GB 内存，且归档是不可信代码，应在一次性的 Linux 虚拟机或容器中、用真正的 `landrun` 运行。本站没有运行它 {{status:unverified}}。
+`lean/comparator/full-development.json` 针对归档的 `Main` 模块运行完整开发的检查：挑战文件逐字抄录归档的四个定义与五个定理陈述，公理相同，另开 nanoda 作为第二个独立内核。它需要约 170 GB 以上 内存，且归档是不可信代码，应在一次性的 Linux 虚拟机或容器中、用真正的 `landrun` 运行。本书没有运行它 {{status:unverified}}。
 
 ## 出处
 

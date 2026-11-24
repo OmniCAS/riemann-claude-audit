@@ -21,7 +21,7 @@ L(1,\chi_D)=\frac{2\pi h}{w\sqrt{|D|}}\quad(D<0),\qquad L(1,\chi_D)=\frac{2h\log
 
 ## 直观理解
 
-\(K/\mathbb Q\) 的 Galois 群是 \(\{\pm1\}\)，素数 \(p\nmid D\) 的 Frobenius 元就是 \(\chi_D(p)\)：\(p\) 分裂时 Frobenius 平凡，惯性时是非平凡元。深刻之处在于这个符号只依赖于 \(p\bmod|D|\)，也就是说它是一个 Dirichlet 特征。这是二次互反律，也是 Kronecker–Weber 定理最简单的情形（[[cyclotomic-fields]]、[[cyclotomic-fields]]）。
+\(K/\mathbb Q\) 的 Galois 群是 \(\{\pm1\}\)，素数 \(p\nmid D\) 的 Frobenius 元就是 \(\chi_D(p)\)：\(p\) 分裂时 Frobenius 平凡，惯性时是非平凡元。深刻之处在于这个符号只依赖于 \(p\bmod|D|\)，也就是说它是一个 Dirichlet 特征。这是二次互反律，也是 Kronecker–Weber 定理最简单的情形（[[cyclotomic-fields]]）。
 
 类数公式说明 \(L(1,\chi_D)\) 记录了 \(K\) 的算术：它小，意味着类数小，或者（实二次域时）基本单位小。\(L(1,\chi_D)\) 的大小又与 \(1\) 附近的实零点相连。若 \(L(\beta,\chi_D)=0\)，\(\beta\) 是靠近 \(1\) 的实数，由中值定理 \(L(1,\chi_D)=(1-\beta)L'(\sigma,\chi_D)\)，其中 \(\beta<\sigma<1\)；而在 \(1-1/\log|D|\le\sigma\le1\) 上 \(|L'(\sigma,\chi_D)|\ll\log^2|D|\)。所以零点越靠近 \(1\)，\(L(1,\chi_D)\) 越小。已知的下界有两种。\(D<0\) 时由 \(h\ge1\)、\(w\le6\) 得到可计算的 \(L(1,\chi_D)\ge\pi/(3\sqrt{|D|})\)。Siegel 定理给出：对每个 \(\varepsilon>0\) 存在 \(c(\varepsilon)>0\)，使 \(L(1,\chi_D)>c(\varepsilon)|D|^{-\varepsilon}\)，相应地实零点满足 \(\beta<1-c'(\varepsilon)|D|^{-\varepsilon}\)，但常数 \(c(\varepsilon)\) 无法有效计算（[[siegel-theorem]]）。实零点能否真的这样靠近 \(1\)，是[[exceptional-zero-landau-page|例外零点]]问题。
 

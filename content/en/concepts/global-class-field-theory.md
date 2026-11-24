@@ -6,9 +6,11 @@ Theorem 2 (global reciprocity and existence). Let \(K\) be a number field and \(
 
 Corollary (quadratic extensions). Let \(E/F\) be a quadratic extension of number fields. There is a unique character \(\eta=\eta_{E/F}\colon C_F\to\{\pm1\}\) with kernel \(N_{E/F}C_E\), and \(\eta=\prod_v\eta_v\): the kernel of \(\eta_v\) is the local norm group; \(\eta_v=1\) when \(v\) splits in \(E\); \(\eta_v(x)=(-1)^{v(x)}\) when \(v\) is inert; \(\eta_v\) is the sign at a real place that becomes complex in \(E\). \(\eta\) is trivial on \(F^\times\), that is, \(\prod_v\eta_v(x)=1\).
 
+Theorem 3 (the Chebotarev density theorem). Let \(L/K\) be a finite Galois extension of number fields and \(C\subset\operatorname{Gal}(L/K)\) stable under conjugation. The prime ideals unramified in \(L\) whose Frobenius lies in \(C\) have Dirichlet density \(\#C/[L:K]\); in particular every element is the Frobenius of infinitely many prime ideals.
+
 ## Proof
 
-The proofs of the two theorems are long (local: Lubin–Tate theory or Galois cohomology; global: the two fundamental inequalities) and are in the textbooks of the sources. Corollary: take \(L=E\), \(\operatorname{Gal}(E/F)\cong\{\pm1\}\), and let \(\eta\) be \(\operatorname{Art}\) composed with this isomorphism; the description of the local components is Theorem 1 together with part (c) on [[local-fields]]. ∎
+The proofs of Theorems 1 and 2 are long (local: Lubin–Tate theory or Galois cohomology; global: the two fundamental inequalities); Theorem 3 is reduced by Theorem 2 to cyclic extensions and then follows from the non-vanishing of Hecke \(L\)-functions on \(\operatorname{Re}s=1\). The proofs are in the textbooks of the sources. Corollary: take \(L=E\), \(\operatorname{Gal}(E/F)\cong\{\pm1\}\), and let \(\eta\) be \(\operatorname{Art}\) composed with this isomorphism; the description of the local components is Theorem 1 together with part (c) on [[local-fields]]. ∎
 
 ## Examples
 
@@ -18,9 +20,9 @@ The proofs of the two theorems are long (local: Lubin–Tate theory or Galois co
 
 ## Role in this problem
 
-The route uses class field theory in three places. The host field is a subfield of a cyclotomic field, its Artin map is the explicit form over \(\mathbb Q\) above, and its Frobenius elements and inertia groups are read off from \((\mathbb Z/N)^\times\) directly ([[cyclotomic-fields]], [[host]]). The quadratic character \(\eta_{E/F}\) of the CM extension appears in the local invariants of Hermitian forms (discriminants modulo local norms), in the splitting characters of the theta correspondence (Hecke characters whose restriction to \(\mathbb A_F^\times\) is \(\eta^n\)) and in the \(L\)-values of the mass formula ([[hermitian-forms-local-global]], [[metaplectic-splitting-unitary]], [[siegel-mass-formula]]). The gain at inert primes rests on three published inputs: global Artin reciprocity, good reduction of CM elliptic curves and the theory of formal groups ([[lit-global-artin-reciprocity]], [[complex-multiplication]], [[formal-groups-height]]). Local reciprocity is compatible with the local Langlands correspondence on the Galois side ([[local-langlands-gln]]).
+The route uses class field theory in three places. The host field is a subfield of a cyclotomic field, its Artin map is the explicit form over \(\mathbb Q\) above, and its Frobenius elements and inertia groups are read off from \((\mathbb Z/N)^\times\) directly ([[cyclotomic-fields]], [[host]]). The quadratic character \(\eta_{E/F}\) of the CM extension appears in the local invariants of Hermitian forms (discriminants modulo local norms), in the splitting characters of the theta correspondence (Hecke characters whose restriction to \(\mathbb A_F^\times\) is \(\eta^n\)) and in the \(L\)-values of the mass formula ([[hermitian-forms-local-global]], [[lit-metaplectic-representation]], [[siegel-mass-formula]]). The gain at inert primes rests on three published inputs: global Artin reciprocity, good reduction of CM elliptic curves and the theory of formal groups ([[lit-global-artin-reciprocity]], [[complex-multiplication]], [[formal-groups-height]]). Local reciprocity is compatible with the local Langlands correspondence on the Galois side ([[local-langlands-gln]]).
 
 ## Sources
 
-- Neukirch 1999; Cassels–Fröhlich 1967 (local and global class field theory, reciprocity and existence in idelic form); Serre 1979 (local class field theory).
+- Neukirch 1999 (local and global class field theory, the Chebotarev density theorem); Cassels–Fröhlich 1967 (local and global class field theory, reciprocity and existence in idelic form); Serre 1979 (local class field theory); Chebotarev 1926 (the density theorem).
 - paper-adriazola-route §4.5, last paragraph (the published inputs of the gain side: global Artin reciprocity, good reduction of CM curves, formal groups).

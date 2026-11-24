@@ -47,10 +47,10 @@ L_p(1-n,\chi)=-\bigl(1-\chi\omega^{-n}(p)p^{n-1}\bigr)\frac{B_{n,\chi\omega^{-n}
 
 ## 在本问题中的作用
 
-经 Poitou–Tate 对偶与主猜想（Mazur–Wiles 定理），\(\mathbb Q\) 上奇数次 Tate 扭的 \(\text{Ш}\) 的长度就是 \(B_{e+1}/(e+1)\) 的分子的赋值（[[tate-shafarevich-groups]]、[[euler-systems]]）。在路线中，减部界 (M) 用 (5) 中的整数 \(N\prod_{p\le e+2}p\cdot B_{e+1,\eta}\) 的赋值界住宿主域上减部的特征分量，再用 (5) 的大小估计对 \(\ell\) 求和（[[minus-part-bound-m]]）。(3) 与 (4) 解释了固定 \(\ell\) 时长度只在少数“中心”附近变大，这就是 Iwasawa 界 (A) 与例外扭的形状（[[window-theorem-w]]、[[window-lemma]]）。
+经 Poitou–Tate 对偶与主猜想（Mazur–Wiles 定理），\(\mathbb Q\) 上奇数次 Tate 扭的 \(\text{Ш}\) 的长度就是 \(B_{i+1}/(i+1)\) 的分子的赋值（[[tate-shafarevich-groups]]、[[euler-systems]]）。在路线中，减部界 \((\mathrm M^-)\) 用 (5) 中的整数 \(N\prod_{p\le i+2}p\cdot B_{i+1,\eta}\) 的赋值界住宿主域上减部的特征分量，再用 (5) 的大小估计对 \(\ell\) 求和（[[minus-part-bound-m]]）。(3) 与 (4) 解释了固定 \(\ell\) 时长度只在少数“中心”附近变大，这就是 Iwasawa 界 \((\mathrm{Iw})\) 与例外扭的形状（[[window-theorem-w]]、[[window-lemma]]）。
 
 ## 出处
 
 - Washington 1997（Bernoulli 数、广义 Bernoulli 数、von Staudt–Clausen、Kummer 同余、Kubota–Leopoldt \(p\) 进 \(L\) 函数、Kummer 判据）；Kubota–Leopoldt 1964；Iwasawa 1969。
-- (5) 中的大小估计与常数 \(16N^{e+2}(e+1)!\)：paper-zhang-ihes §5.4；alpoge-lean-archive：`src/Development/AutomorphicArithmetic/AutomorphicVarieties/GaloisLibrary/BernoulliNumbers/MapGenBChar.lean`（`genB`、`Bprim`、`den`、`bnd`）。代码中 \(B_{1,1}=+\tfrac12\) 的约定：paper-rubinstein-zeta §III.9.5。
+- (5) 中的大小估计与常数 \(16N^{i+2}(i+1)!\)：paper-zhang-ihes §5.4；alpoge-lean-archive：`src/Development/AutomorphicArithmetic/AutomorphicVarieties/GaloisLibrary/BernoulliNumbers/MapGenBChar.lean`（`genB`、`Bprim`、`den`、`bnd`）。代码中 \(B_{1,1}=+\tfrac12\) 的约定：paper-rubinstein-zeta §III.9.5。
 - 非正则素数的表：Washington 1997；数值与 \(37\)、\(59\) 处的赋值：本书的计算，用 Voronoi 同余模 \(\ell^3\)（Ireland–Rosen 1990）并与精确的 Bernoulli 数核对。

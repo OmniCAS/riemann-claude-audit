@@ -10,11 +10,11 @@ Fix a member of a family of lattice data at the scale \(x\), and put \(X'=\exp(x
 \]
 where \(\operatorname{base}_j(p,o)\) is the right side of the valuation estimate on the orbit \(o\), \(\operatorname{impr}_j\) the improved bound at a served orbit, and \(\operatorname{price}_j\) the price of moving a Hecke operator from the target to the source, all written in terms of the top weights and the nodes ([[valuation-estimate-inert]]); the gain is zero for \(p>X''\), and also at primes of the inert class whose Frobenius has trivial image in the frame group. The terms \(\omega(w)\) and \(\iota(w)\) are the two colength terms of [[hecke-nondegeneracy]].
 
-At \(p\), the **local credit** of the top \(t\) and the \(j\)-th lift is the truncated ramp sum
+At \(p\), the **local credit** of the top \(\tau\) and the \(j\)-th lift is the truncated ramp sum
 \[
-V(j,t,p)=\sum_{\substack{i\ \text{odd},\ i<\lfloor\log_pa_t\rfloor+2}}\max\Bigl(0,\ \frac{a_t}{p^i}-w_{j,t,p,i}\Bigr),
+V(j,\tau,p)=\sum_{\substack{i\ \text{odd},\ i<\lfloor\log_pa_\tau\rfloor+2}}\max\Bigl(0,\ \frac{a_\tau}{p^i}-w_{j,\tau,p,i}\Bigr),
 \]
-with real numbers \(w_{j,t,p,i}\ge1\) given with the record. It is at most \(\sum_{i\ \text{odd}}a_t/p^i=a_tp/(p^2-1)\), the credit of an inert prime ([[balance-identity]]). The two explicit logarithmic losses are
+with real numbers \(w_{j,\tau,p,i}\ge1\) given with the record. It is at most \(\sum_{i\ \text{odd}}a_\tau/p^i=a_\tau p/(p^2-1)\), the credit of an inert prime ([[balance-identity]]). The two explicit logarithmic losses are
 \[
 \mathrm{fl}(p)=Cf\,N_m^2\log_pa+Cf(\log_pa)^2,\qquad \mathrm{lo}(p)=C(S_c+k+\eta)\log_p(2a)+\mathrm{pr}(p)+\mathrm{or}(p),
 \]
@@ -22,13 +22,13 @@ where the last two terms are non-zero only at primes of the inert class, and are
 
 ### The condition
 
-Definition (the link condition (LG) for the gains). A family \(\mathcal F\) of lattice data satisfies **(LG)** if there are a constant \(C\), a threshold \(x_0\) and a function \(\delta(x)\to0\) such that for every \(x\ge x_0\) and every member at the scale \(x\) the following four clauses hold; one case of \(\mathrm{pr}(p)\) contains the extra term \(b^{\delta(x)}\).
+Definition (the link condition \((L_G)\) for the gains). A family \(\mathcal F\) of lattice data satisfies **\((L_G)\)** if there are a constant \(C\), a threshold \(x_0\) and a function \(\delta(x)\to0\) such that for every \(x\ge x_0\) and every member at the scale \(x\) the following four clauses hold; one case of \(\mathrm{pr}(p)\) contains the extra term \(b^{\delta(x)}\).
 
 1. The lattice clause: for every word \(u\) and every place \(w\) not above the level prime \(T_u\) of \(u\), the sublattice \(\Lambda_u\) is locally at \(w\) contained in \(\mathfrak p_w^{\lfloor e_w\omega(w)\rfloor}M_u^{\mathrm{ram}}\), and its colength satisfies \(\operatorname{length}_w(M_u^{\mathrm{ram}}/\Lambda_u)\le e_wd_u\bigl(\omega(w)+\iota(w)\bigr)\); if no orbit at \(p\) is served, all three vanish.
 2. The orbit clause: the surplus of gain at each served orbit \(o\) is at most \(2mN_oa/p\).
 3. The gain clause: at every place \(w\) above a prime \(p\le X''\) of the inert or the signal class, \(0\le\operatorname{gain}_j(w)\le4|T|a/p\), and
 \[
-\sum_{j=1}^m\sum_{t\in T_w}\bigl(V(j,t,p)-\mathrm{lo}(p)\bigr)-m\,\mathrm{fl}(p)\le\sum_{j=1}^m\operatorname{gain}_j(w)-\omega(w),
+\sum_{j=1}^m\sum_{\tau\in T_w}\bigl(V(j,\tau,p)-\mathrm{lo}(p)\bigr)-m\,\mathrm{fl}(p)\le\sum_{j=1}^m\operatorname{gain}_j(w)-\omega(w),
 \]
 where \(T_w\subset T\) is the set of tops counted at \(w\) (all of \(T\) when \(p\) is in the signal class or \(p\ge X'\)).
 4. The defect clause: the set of served orbits is as defined, and the bound on the mean defect holds (the theorem of [[hecke-nondegeneracy]]).
@@ -39,17 +39,17 @@ Its companion is the slope relation **\((L\mu)\)**: there is a constant \(C\) su
 \]
 with the gain set to zero at a set of dropped primes. The divided lattice is defined as \(N_u=\prod_w\mathfrak p_w^{-\lfloor e_ws_u(w)\rfloor}\Lambda_u\), so the gains enter the slope of \(N_u\) by definition; by the lemma on modifications at finite places, the left side of \((L\mu)\) comes only from the integer parts.
 
-The abbreviation (LG) also denotes the weak local–global statement of [the Galois side](#/book/part-galois) ([[weak-local-global-lg]]); the two have nothing to do with each other.
+\((L_G)\) is not the weak local–global statement (LG) of [the Galois side](#/book/part-galois) ([[weak-local-global-lg]]): the former is a condition on families of lattice data, the latter a statement about Galois representations, and the two have nothing to do with each other.
 
 ## Proof
 
-We explain in turn how (LG) is proved on the route, how it gives (A2), and how it gives (A1).
+We explain in turn how \((L_G)\) is proved on the route, how it gives (A2), and how it gives (A1).
 
 ### All kernel maps set to zero
 
-Proposition 1 (the proof of (LG) on the route). On the final route, (LG) holds for the family classes of the construction, and the proof uses the chain with all kernel maps set to zero {{status:code-review}}. Hence neither the lower bound for the gains needed in (A1) nor the colength bound in (A2) uses the valuation estimate.
+Proposition 1 (the proof of \((L_G)\) on the route). On the final route, \((L_G)\) holds for the family classes of the construction, and the proof uses the chain with all kernel maps set to zero {{status:code-review}}. Hence neither the lower bound for the gains needed in (A1) nor the colength bound in (A2) uses the valuation estimate.
 
-The reason is the following. (LG) is derived from an "admissibility" statement whose clauses are of two kinds: numerical inequalities between gains, colength terms and local credits, and statements that the composite of the chain at \(w\) maps a lattice into \(p^{s}\) times the target lattice. The second kind holds trivially for the zero map, because \(0\) lies in every lattice. The proof applies the general statement to the chain whose kernel maps are all zero. So (LG) consists of inequalities between the numbers \(\operatorname{gain}_j(w)\), \(\omega(w)\), \(\iota(w)\) defined by closed formulas, together with the colength bound for \(\Lambda_u\); it does not say that these numbers are valuations of any theta kernel. What gives the gains their meaning is something else: after \(N_u\) has been enlarged by the gains, the period pairing still satisfies the integrality \(B_u(N_u)\subset R^\vee\). Only this integrality uses the divisibility of the lifts, that is, the valuation estimate ([[divisibility-link-condition]], [[load-bearing-b-divisibility]]).
+The reason is the following. \((L_G)\) is derived from an "admissibility" statement whose clauses are of two kinds: numerical inequalities between gains, colength terms and local credits, and statements that the composite of the chain at \(w\) maps a lattice into \(p^{s}\) times the target lattice. The second kind holds trivially for the zero map, because \(0\) lies in every lattice. The proof applies the general statement to the chain whose kernel maps are all zero. So \((L_G)\) consists of inequalities between the numbers \(\operatorname{gain}_j(w)\), \(\omega(w)\), \(\iota(w)\) defined by closed formulas, together with the colength bound for \(\Lambda_u\); it does not say that these numbers are valuations of any theta kernel. What gives the gains their meaning is something else: after \(N_u\) has been enlarged by the gains, the period pairing still satisfies the integrality \(B_u(N_u)\subset R^\vee\). Only this integrality uses the divisibility of the lifts, that is, the valuation estimate ([[divisibility-link-condition]], [[load-bearing-b-divisibility]]).
 
 ### (A2) from the lattice clause
 
@@ -65,7 +65,7 @@ Proof. For a sublattice of full rank \(\Lambda\subset M\), the Arakelov degree d
 \]
 By the lattice clause the second term is at most \(\omega(w)+\iota(w)\); moreover \(\lfloor e_ws\rfloor/e_w\ge s-1/e_w\) and \(\sigma(w,1/e_w)=2\ell_w\). Since \(\sigma(w,\cdot)\) is linear, inserting the definition of \(s_u(w)\) gives the claim. ∎
 
-This has the shape of (A2): the terms in \(\iota\), the integer parts and the places above the level prime go into the error \(e_2\) ((H7b) of [[bookkeeping-lemma]] and the slope loss \(\mathcal L_u\)). But \(\mu^M_u\) in (A2) is the slope of the base lattice \(M_u\) of the word \(u\) at level \(0\), whereas Proposition 2 uses its pullback \(M_u^{\mathrm{ram}}\) to the space of \(N_u\); the passage from \(\mu(M_u^{\mathrm{ram}})\) to \(\mu^M_u\) belongs to the step of the formal statements that derives (H7) from (LG) and \((L\mu)\), and has not been traced here. Together with \((L\mu)\) one also gets the upper bound (H7a) for the maximal slope of \(N_u\).
+This has the shape of (A2): the terms in \(\iota\), the integer parts and the places above the level prime go into the error \(e_2\) ((H7b) of [[bookkeeping-lemma]] and the slope loss \(\mathcal L_u\)). But \(\mu^M_u\) in (A2) is the slope of the base lattice \(M_u\) of the word \(u\) at level \(0\), whereas Proposition 2 uses its pullback \(M_u^{\mathrm{ram}}\) to the space of \(N_u\); the passage from \(\mu(M_u^{\mathrm{ram}})\) to \(\mu^M_u\) belongs to the step of the formal statements that derives (H7) from \((L_G)\) and \((L\mu)\), and has not been traced here. Together with \((L\mu)\) one also gets the upper bound (H7a) for the maximal slope of \(N_u\).
 
 ### (A1) from the gain clause
 
@@ -86,7 +86,7 @@ In the route, \(\Omega\) is the window of top weights, \(S_p=\Sigma(p)\) and \(\
 
 ## Examples
 
-The local credit and its truncation. For \(a=1000\) and \(p=5\) the full credit is \(1000\cdot5/24=208.333\); truncated to the odd \(i<\lfloor\log_51000\rfloor+2=6\), that is \(i\in\{1,3,5\}\), it is \(200+8+0.32=208.32\). With \(w_{j,t,p,i}=1\) the ramp sum is \(199+7+0=206\). The upper bound \(4|T|a/p\) for a single lift is \(800\) for one top, far above the credit of one top; a single lift is bounded only by this coarse bound, and the lower bound concerns the \(m\) lifts together. For \(a=1000\) and \(p=7\) the full credit is \(145.833\) and the truncation (\(i\in\{1,3\}\)) gives \(145.773\).
+The local credit and its truncation. For \(a=1000\) and \(p=5\) the full credit is \(1000\cdot5/24=208.333\); truncated to the odd \(i<\lfloor\log_51000\rfloor+2=6\), that is \(i\in\{1,3,5\}\), it is \(200+8+0.32=208.32\). With \(w_{j,\tau,p,i}=1\) the ramp sum is \(199+7+0=206\). The upper bound \(4|T|a/p\) for a single lift is \(800\) for one top, far above the credit of one top; a single lift is bounded only by this coarse bound, and the lower bound concerns the \(m\) lifts together. For \(a=1000\) and \(p=7\) the full credit is \(145.833\) and the truncation (\(i\in\{1,3\}\)) gives \(145.773\).
 
 A toy case of the small-share lemma. Let \(\Omega=\{o_1,o_2,o_3,o_4\}\), \(P=\{5,7\}\), \(S_5=(0,0,0.8,0)\), \(S_7=(0.3,0,0,0)\); both means are at most \(s_0=0.2\), and take \(\theta=0.5\). For \(o_2\) and \(o_4\) the left side is \(0\); for \(o_3\) it is \(\tfrac{\log5}5(2+3.2)=1.674\); for \(o_1\) it is \(\tfrac{\log7}7\cdot4\cdot0.3=0.334\). The right side is \((4+4)\cdot0.2\cdot(\tfrac{\log5}5+\tfrac{\log7}7)=1.6\cdot0.5999=0.960\): \(o_1,o_2,o_4\) satisfy the inequality, \(o_3\) does not.
 
@@ -94,12 +94,12 @@ The scales of the route. Take \(\varepsilon=\tfrac1{100}\), \(m\le x^{1/2+\varep
 
 ## Role in this problem
 
-(LG) is one of the five inputs of the [[global-link-proof|global link condition]]; it gives (H8), that is (A1), and (H7), that is (A2) together with \((L\mu)\), in the [[bookkeeping-lemma|bookkeeping lemma]]. On the route neither (A1) nor (A2) uses the valuation estimate: (LG) is proved with all kernel maps set to zero, and the gains are here just numbers defined by closed formulas. The divisibility of the lifts enters the accounting only through the integrality \(B_u(N_u)\subset R^\vee\), which together with the inequality (A4) is the content of the divisibility link condition ([[divisibility-link-condition]], [the gain at inert primes](#/book/i-gain)). So the claim that the gains really come from the divisibility of theta kernels rests, in the formal statements, on the integrality and not on (LG).
+\((L_G)\) is one of the five inputs of the [[global-link-proof|global link condition]]; it gives (H8), that is (A1), and (H7), that is (A2) together with \((L\mu)\), in the [[bookkeeping-lemma|bookkeeping lemma]]. On the route neither (A1) nor (A2) uses the valuation estimate: \((L_G)\) is proved with all kernel maps set to zero, and the gains are here just numbers defined by closed formulas. The divisibility of the lifts enters the accounting only through the integrality \(B_u(N_u)\subset R^\vee\), which together with the inequality (A4) is the content of the divisibility link condition ([[divisibility-link-condition]], [the gain at inert primes](#/book/i-gain)). So the claim that the gains really come from the divisibility of theta kernels rests, in the formal statements, on the integrality and not on \((L_G)\).
 
 ## Common pitfalls
 
-- Thinking that (LG) is empty because it is proved with zero kernels. The numerical clauses (inequalities between gains and local credits, losses and colengths) and the colength bound for the lattices have content; only the clause about the chain maps is trivial.
-- Thinking that (LG) says that the gains are valuations of theta kernels. It does not; what links the gains to valuations is the integrality \(B_u(N_u)\subset R^\vee\), where \(N_u\) is exactly the lattice enlarged by the gains.
+- Thinking that \((L_G)\) is empty because it is proved with zero kernels. The numerical clauses (inequalities between gains and local credits, losses and colengths) and the colength bound for the lattices have content; only the clause about the chain maps is trivial.
+- Thinking that \((L_G)\) says that the gains are valuations of theta kernels. It does not; what links the gains to valuations is the integrality \(B_u(N_u)\subset R^\vee\), where \(N_u\) is exactly the lattice enlarged by the gains.
 - Reading the bound \(0\le\operatorname{gain}_j(w)\le4|T|a/p\) for a single lift as a lower bound for the gain. The lower bound holds only for the sum over the \(m\) lifts, minus the colength term \(\omega(w)\).
 
 ## Sources

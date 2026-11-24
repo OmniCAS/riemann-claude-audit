@@ -31,7 +31,7 @@
 (d) 九条链接条件在 \(D_3(\mathcal A)=\mathrm{Des}(\mathcal A^{\mathrm{ch}},3)\) 上闭：
 
 - (LN)：就是 (M5) 的分量 \(N_{\mathrm{LN}}(D_3(\mathcal A))\)；
-- \((L\eta)\) 与 (LG)：由 (M1) 的选择与 (M3) 的义务；
+- \((L\eta)\) 与 \((L_G)\)：由 (M1) 的选择与 (M3) 的义务；
 - (LIRR)：由 (G)、(M1) 的选择与 (M5) 的不可约性行（[[statement-g-green]]的命题）；
 - 秩等式：由 (M1) 的选择，(M4) 中关于本原行、行的 \(\lambda\) 条件与除法行的条件，以及 (M5) 中水平投影的满射性；
 - \((L_{\mathrm{DIV}})_t\)，\(C_{\mathrm{abs}}=2\)：由 (M4) 的全部行条件（包括可除性一侧周期的联系、行的连接与链的格的稳定性），(M5) 中的定号行、点与周期的整性、列的界、关于选择的条件与 (RP)，以及 (M7) 中间隙的衰减与行空间的有限维，经除法核的常数界；
@@ -54,7 +54,7 @@
 |---|---|
 | 设计存在 | (M1)、(M2)、Minkowski 定理、宿主的供给、(M3)、(M6)、(M7) |
 | (LN) | (M5) |
-| \((L\eta)\)、(LG) | (M1)、(M3) |
+| \((L\eta)\)、\((L_G)\) | (M1)、(M3) |
 | (LIRR) | (G)、(M1)、(M5) |
 | 秩等式 | (M1)、(M4)、(M5) |
 | \((L_{\mathrm{DIV}})_t\) | (M4)、(M5)、(M7) |
@@ -64,7 +64,7 @@
 
 ## 在本问题中的作用
 
-形状定理是从主假设表到顶条件的一步：(G) 与表的非空推出 (T)，再由[[top-condition-implies-zf]]与宿主的供给推出 (ZF)。它本身只是逻辑，把表的分量分派给九条链接条件；每条链接条件的数学内容在别的部分：(LG) 与 \((L_{\mathrm{DIV}})\) 在[有限位上的可除性](#/book/part-inert)，(LS) 与框架定理在[阿基米德侧](#/book/part-archimedean)，(LN) 在[Galois 侧](#/book/part-galois)，定号行与周期在[记录](#/book/w-records)。
+形状定理是从主假设表到顶条件的一步：(G) 与表的非空推出 (T)，再由[[top-condition-implies-zf]]与宿主的供给推出 (ZF)。它本身只是逻辑，把表的分量分派给九条链接条件；每条链接条件的数学内容在别的部分：\((L_G)\) 与 \((L_{\mathrm{DIV}})\) 在[有限位上的可除性](#/book/part-inert)，(LS) 与框架定理在[阿基米德侧](#/book/part-archimedean)，(LN) 在[Galois 侧](#/book/part-galois)，定号行与周期在[记录](#/book/w-records)。
 
 ## 出处
 

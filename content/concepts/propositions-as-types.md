@@ -21,7 +21,7 @@
 
 ## 例子
 
-**本站末端证明中的一个定理。** `lean/Solution/Endgame.lean` 中逐字是
+**本书末端证明中的一个定理。** `lean/Solution/Endgame.lean` 中逐字是
 
 ```lean
 theorem endgame_riemannHypothesis
@@ -37,7 +37,7 @@ theorem endgame_riemannHypothesis
 
 - `h` 是一个函数。依次喂给它 \(N=1\)、模 1 的平凡特征 `1`、复数 `s`、不等式 \(\tfrac12<\operatorname{Re}s\) 的证明 `hs`，以及析取 `χ ≠ 1 ∨ s ≠ 1` 的证明 `Or.inr hs1`（由 \(s\neq1\) 的证明 `hs1` 放进右边），得到 `LFunction 1 s ≠ 0` 的证明。
 - `rwa […] at this` 用 Mathlib 的等式 `LFunction χ = riemannZeta`（模 1）改写，得到 \(\zeta(s)\neq0\)。
-- `fun s hs hs1 => …` 于是是命题“对一切 \(s\)，若 \(\tfrac12<\operatorname{Re}s\) 且 \(s\neq1\)，则 \(\zeta(s)\neq0\)”的证明，正是本站的引理 `rh_of_right` 所要的假设；把它传给 `rh_of_right`，就得到类型为 `RiemannHypothesis` 的项。
+- `fun s hs hs1 => …` 于是是命题“对一切 \(s\)，若 \(\tfrac12<\operatorname{Re}s\) 且 \(s\neq1\)，则 \(\zeta(s)\neq0\)”的证明，正是本书的引理 `rh_of_right` 所要的假设；把它传给 `rh_of_right`，就得到类型为 `RiemannHypothesis` 的项。
 
 **定义等同也是证明。** 同一文件中
 
@@ -50,12 +50,12 @@ theorem endgame_zeta_zeros_on_line
 
 （`h` 的类型同上，此处略写。）证明就是上一个定理的项本身：内核把 `RiemannHypothesis` 展开成它的定义，看到两个类型相同，于是接受。
 
-**几个小例子**（本站在固定工具链上检查过）：`example : ∃ n : ℕ, n * n = 9 := ⟨3, rfl⟩`，见证是 3，`rfl` 让内核算出 \(3\cdot3=9\)；`example (A : Prop) (a : A) : ¬¬A := fun h => h a`，\(\neg\neg A\) 是 `(A → False) → False`，证明就是“把 `a` 喂给 `h`”。
+**几个小例子**（本书在固定工具链上检查过）：`example : ∃ n : ℕ, n * n = 9 := ⟨3, rfl⟩`，见证是 3，`rfl` 让内核算出 \(3\cdot3=9\)；`example (A : Prop) (a : A) : ¬¬A := fun h => h a`，\(\neg\neg A\) 是 `(A → False) → False`，证明就是“把 `a` 喂给 `h`”。
 
 ## 在本问题中的作用
 
 - **“内核接受了定理 \(X\)”的含义。** 环境中存在一个类型为 \(X\) 的项，仅此而已。开发声称的 (S1) 就是环境中的常量 `riemannHypothesis : RiemannHypothesis`；这一点在内核下成立只有第三方报告（[[final-statement-rh]]）{{status:third-party}}。
-- **本站认证的定理是函数。** 四个末端定理都以半平面非零 `h` 为参数，所以它们是从 `h` 的证明到最终陈述的证明的函数。comparator 确认了它们的类型与挑战文件一致、内核接受、只用三条标准公理（[[endgame-reduction]]）{{status:certified}}；它们不提供 `h` 的证明，`h` 就是深部陈述（[[zf-statement]]）{{status:third-party}}。
+- **本书认证的定理是函数。** 四个末端定理都以半平面非零 `h` 为参数，所以它们是从 `h` 的证明到最终陈述的证明的函数。comparator 确认了它们的类型与挑战文件一致、内核接受、只用三条标准公理（[[endgame-reduction]]）{{status:certified}}；它们不提供 `h` 的证明，`h` 就是深部陈述（[[zf-statement]]）{{status:third-party}}。
 - **证明的质量无关紧要。** 由证明无关性，同一命题的任何两个证明在类型论里相等；一个冗长、重复、难以阅读的证明项与一个简短的证明项同样有效。这正是 1700 万行的开发也能被机器检查的原因，也是机器检查不能代替阅读的原因（[[what-a-build-establishes]]）。
 
 ## 常见误区
@@ -68,6 +68,6 @@ theorem endgame_zeta_zeros_on_line
 
 - Howard 1980（W. A. Howard, The formulae-as-types notion of construction, in *To H. B. Curry*）：命题即类型的对应。
 - Avigad–de Moura–Kong–Ullrich（*Theorem Proving in Lean 4*）：命题与证明、定理声明与策略。
-- 本仓库：`lean/Solution/Endgame.lean`（`RHAudit.endgame_riemannHypothesis`、`RHAudit.endgame_zeta_zeros_on_line`、`RHAudit.rh_of_right`）、`lean/Challenge/Endgame.lean`、`lean/comparator/endgame.json`；本站的检查文件 `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean`（2026-11-22）。
-- Mathlib（本站固定版本 tag v4.33.1）：`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`（`DirichletCharacter.LFunction_modOne_eq`）。
+- 本仓库：`lean/Solution/Endgame.lean`（`RHAudit.endgame_riemannHypothesis`、`RHAudit.endgame_zeta_zeros_on_line`、`RHAudit.rh_of_right`）、`lean/Challenge/Endgame.lean`、`lean/comparator/endgame.json`；本书的检查文件 `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean`（2026-11-22）。
+- Mathlib（本书固定版本 tag v4.33.1）：`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`（`DirichletCharacter.LFunction_modOne_eq`）。
 - 讨论：zt-carneiro-irrelevance（证明无关性与写得差的证明）。

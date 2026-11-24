@@ -20,9 +20,9 @@ Definition 3 (families of lattice data). A **family of lattice data** is a famil
 
 Definition 4 (family classes and host requirements). A **family class** is a predicate on families of lattice data of every parameter \(\varepsilon\). A **host requirement** \(G\) is a predicate on (scale, frame, host, set of tops, rank parameter \(t\)). For \(\lambda>1\), the family class \(C_G(\lambda)\) consists of the families of lattice data that have windows of exponent \(\lambda\) and satisfy \(G\) at every member for every \(x>x_1\). For a primitive character \(\psi\), the host requirement \(R_\psi\) is the conjunction of two conditions: the host conditions of the cyclotomic level \(\operatorname{cyc}\psi\) hold with constant \(4\) ([[host-conditions]]), and the host field \(E\) satisfies the Tate–Shafarevich size condition with parameters \(t\) and \(\sqrt b\) ([[sha-window-bound-v]]).
 
-Definition 5 (the Tate–Shafarevich hypothesis of a family). A family satisfies **(HV)** if there is \(x_0\) such that for every member at every \(x\ge x_0\) the host field satisfies the size condition \(\mathrm{SZ}(E,t,\sqrt b)\): for every prime \(l\) and \(1\le e<t\) the group \(\text{Ш}_l(E,e)\) is finite, and
+Definition 5 (the Tate–Shafarevich hypothesis of a family). A family satisfies **(HV)** if there is \(x_0\) such that for every member at every \(x\ge x_0\) the host field satisfies the size condition \(\mathrm{SZ}(E,t,\sqrt b)\): for every prime \(l\) and \(1\le i<t\) the group \(\text{Ш}_l(E,i)\) is finite, and
 \[
-\sum_l\log l\sum_{1\le e<t}\operatorname{length}\text{Ш}_l(E,e)\le\sqrt b=\exp\bigl(\tfrac12x^{\varepsilon}\bigr).
+\sum_l\log l\sum_{1\le i<t}\operatorname{length}\text{Ш}_l(E,i)\le\sqrt b=\exp\bigl(\tfrac12x^{\varepsilon}\bigr).
 \]
 
 Definition 6 (host conditions on a family). Let \(\Lambda\) be a [[level]]. A family satisfies the host conditions of \(\Lambda\) if there are \(C\) and \(x_0\) such that for every member at every \(x\ge x_0\) the host conditions hold with constant \(C\).

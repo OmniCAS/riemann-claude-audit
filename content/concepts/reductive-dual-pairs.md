@@ -6,7 +6,7 @@
 
 定理（在酉对偶对上分裂）。设 \(\eta\) 是 \(E/F\) 的二次特征，\(\chi_V,\chi_W\) 是 \(\mathbb A_E^\times/E^\times\) 的特征，满足 \(\chi_V|_{\mathbb A_F^\times}=\eta^{\dim V}\)、\(\chi_W|_{\mathbb A_F^\times}=\eta^{\dim W}\)。则亚辛覆盖在 \(U(V)\times U(W)\) 上有由 \((\chi_V,\chi_W)\) 决定的分裂，局部与整体都如此。
 
-于是 Weil 表示 \(\omega_{\psi,\chi_V,\chi_W}\)（[[weil-representation]]）成为 \(U(V)(\mathbb A)\times U(W)(\mathbb A)\) 的真表示（[[metaplectic-splitting-unitary]]）。
+于是 Weil 表示 \(\omega_{\psi,\chi_V,\chi_W}\)（[[weil-representation]]）成为 \(U(V)(\mathbb A)\times U(W)(\mathbb A)\) 的真表示（[[lit-metaplectic-representation]]）。
 
 ### 紧对偶对
 
@@ -30,7 +30,7 @@
 
 theta 对应总是对一对偶对说的；Rallis 内积公式与 Siegel–Weil 公式用到的倍化，也是一个 seesaw（[[rallis-inner-product-formula]]、[[siegel-weil-formula]]）。
 
-在这条路线的链里，相邻的两个定号空间 \(X_j\)、\(X_{j+1}\)（维数 \(N_j\)、\(N_{j+1}\)，[[rank-scale-relation]]）若把后者的型乘以纯虚数 \(\delta\) 变成斜 Hermite 的，就构成酉对偶对 \((U(X_j),U(X_{j+1}))\)；代码中稳定范围的提升定理正是对 Gram 矩阵为 \(\delta\cdot1\) 的斜 Hermite 空间陈述的（[[theta-lift-nonvanishing]]）。在每个无穷位它是紧对偶对，Fock 模型的变量恰好是 \(N_j\times N_{j+1}\) 矩阵，而链的核正定义在这样的矩阵变量上（每个 CM 型中的嵌入一份）。因此，若链的核是这对偶对的 Weil 表示的 theta 核，则提升的权由上面的 \((\mathrm{GL}_n,\mathrm{GL}_m)\) 对偶决定；代码没有写出这一等同 {{status:code-review}}。在记录一侧，代码对 \((Y_j,Y_{j+1})\)、\((Y_{m-1},X')\) 与 \((V_j,W_j)\) 这几对空间给出 Weil 表示；在分裂位处 \(U(V)\cong\mathrm{GL}_n\)，对偶对变成第二型，Weil 表示有线性模型 \(\omega(g,h)\Phi(x)=\mu(\det g,\det h)\Phi(h^{-1}xg)\)，沿链的 seesaw 恒等式在那里归结为一个局部的双步恒等式（[[seesaw-along-chain]]）。
+在这条路线的链里，相邻的两个定号空间 \(X_j\)、\(X_{j+1}\)（维数 \(N_j\)、\(N_{j+1}\)，[[rank-scale-relation]]）若把后者的型乘以纯虚数 \(\delta\) 变成斜 Hermite 的，就构成酉对偶对 \((U(X_j),U(X_{j+1}))\)；代码中稳定范围的提升定理正是对 Gram 矩阵为 \(\delta\cdot1\) 的斜 Hermite 空间陈述的（[[theta-lift-nonvanishing]]）。在每个无穷位它是紧对偶对，Fock 模型的变量恰好是 \(N_j\times N_{j+1}\) 矩阵，而链的核正定义在这样的矩阵变量上（每个 CM 型中的嵌入一份）。因此，若链的核是这对偶对的 Weil 表示的 theta 核，则提升的权由上面的 \((\mathrm{GL}_n,\mathrm{GL}_m)\) 对偶决定；代码没有写出这一等同 {{status:code-review}}。在记录一侧，代码对 \((Y_j,Y_{j+1})\)、\((Y_{m-1},\widetilde X)\) 与 \((V_j,W_j)\) 这几对空间给出 Weil 表示；在分裂位处 \(U(V)\cong\mathrm{GL}_n\)，对偶对变成第二型，Weil 表示有线性模型 \(\omega(g,h)\Phi(x)=\mu(\det g,\det h)\Phi(h^{-1}xg)\)，沿链的 seesaw 恒等式在那里归结为一个局部的双步恒等式（[[seesaw-along-chain]]）。
 
 ## 出处
 

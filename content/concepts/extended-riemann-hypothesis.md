@@ -40,7 +40,7 @@ X^3-2\equiv(X-3)(X^2+3X+4)\pmod5 .
 
 ## 在本问题中的作用
 
-阿贝尔分解说明上一节的猜想同时约束一批数域的素理想分布。一般数域的分解中会出现高维表示的因子，需要相应的零点信息来控制[[chebotarev-density|素理想的分解类型]]。在[证明路线](#/book/part-statement)的末端，[[endgame-reduction]]处理的是 Dirichlet 函数。路线内部用到数域上的赫克函数，例如[[lit-hecke-l-entire-nonzero|整性与在一点的非零性]]，使用的是经典解析性质。
+阿贝尔分解说明上一节的猜想同时约束一批数域的素理想分布。一般数域的分解中会出现高维表示的因子，需要相应的零点信息来控制[[global-class-field-theory|素理想的分解类型]]。在[证明路线](#/book/part-statement)的末端，[[endgame-reduction]]处理的是 Dirichlet 函数。路线内部用到数域上的赫克函数，例如[[lit-hecke-tate-functional-equation|整性与在一点的非零性]]，使用的是经典解析性质。
 
 ## 出处
 

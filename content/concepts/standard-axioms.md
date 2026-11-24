@@ -20,11 +20,11 @@ axiom sound : ∀ {α : Sort u} {r : α → α → Prop} {a b : α}, r a b → Q
 
 ## 例子
 
-本站在固定的工具链上运行 `#print axioms`，得到：
+本书在固定的工具链上运行 `#print axioms`，得到：
 
 | 声明 | 依赖的公理 |
 |---|---|
-| `two_add_two : (2 : ℕ) + 2 = 4`（本站写的） | 无 |
+| `two_add_two : (2 : ℕ) + 2 = 4`（本书写的） | 无 |
 | `div_zero`（Mathlib） | 无 |
 | `funext`（核心库） | `[Quot.sound]` |
 | `Classical.em`（核心库） | `[propext, Classical.choice, Quot.sound]` |
@@ -37,8 +37,8 @@ axiom sound : ∀ {α : Sort u} {r : α → α → Prop} {a b : α}, r a b → Q
 
 ## 在本问题中的作用
 
-- **comparator 的允许列表。** 本站的配置 `lean/comparator/endgame.json` 中 `permitted_axioms` 恰好是这三条；四个末端定理的 `#print axioms` 都是 `[propext, Classical.choice, Quot.sound]`，comparator 也核对了这一点（[[endgame-reduction]]）{{status:certified}}。
-- **归档的五个最终定理。** 第三方报告它们的 `#print axioms` 同样只有这三条（[[print-axioms-result]]）{{status:third-party}}；静态扫描报告全库没有 `sorry` 与 `axiom` 声明（[[import-closure]]）{{status:third-party}}。
+- **comparator 的允许列表。** 本书的配置 `lean/comparator/endgame.json` 中 `permitted_axioms` 恰好是这三条；四个末端定理的 `#print axioms` 都是 `[propext, Classical.choice, Quot.sound]`，comparator 也核对了这一点（[[endgame-reduction]]）{{status:certified}}。
+- **归档的五个最终定理。** 第三方报告它们的 `#print axioms` 同样只有这三条（[[print-axioms]]）{{status:third-party}}；静态扫描报告全库没有 `sorry` 与 `axiom` 声明（[[import-closure]]）{{status:third-party}}。
 - **公理之外的问题。** 只用标准公理不说明陈述忠实（[[statement-faithfulness]]），也不回答所需的宇宙强度：Lean 的宇宙层级本身强于 ZFC，这一证明是否真的用到它，尚无定论（[[universes-zfc-strength]]）{{status:unverified}}。
 
 ## 常见误区
@@ -53,6 +53,6 @@ axiom sound : ∀ {α : Sort u} {r : α → α → Prop} {a b : α}, r a b → Q
 - Lean 核心库（工具链 v4.33.1）：`src/lean/Init/Core.lean`（`propext`、`Quot.sound`、`funext` 的证明）、`src/lean/Init/Prelude.lean`（`Classical.choice`、`sorryAx`）、`src/lean/Init/Classical.lean`（`Classical.em`）。
 - Lean 语言参考手册（*The Lean Language Reference*）：公理与 `#print axioms`。
 - Carneiro 2019（*The Type Theory of Lean*）：三条公理下的元理论与模型。
-- 本仓库：`lean/comparator/endgame.json`、`lean/comparator/endgame-axioms.txt`；本站的检查文件 `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean`、`Core.lean`（2026-11-22）。
+- 本仓库：`lean/comparator/endgame.json`、`lean/comparator/endgame-axioms.txt`；本书的检查文件 `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean`、`Core.lean`（2026-11-22）。
 - MIT 的核验记录（verify-mit-sutherland）：五个定理的 `#print axioms`；社区仓库 repo-community-issue2：没有 `sorry` 与 `axiom`。
 - 讨论：zm-carneiro-universes（宇宙与所需公理强度）。

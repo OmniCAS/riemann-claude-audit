@@ -2,11 +2,11 @@
 
 [[bookkeeping-lemma|簿记引理]]是关于一个抽象斜率记录的实数不等式：它的“素数和” \(S_u\) 只是记录中的一个数。要让它成为惰性素数上的和，必须把记录中的量与宿主的算术数据等同起来。这一页给出这个等同 (Id)，并由簿记引理与误差的吸收推出每个平移上的间隙界。
 
-记号同 [[balance-identity]] 与 [[bookkeeping-lemma]]：算术数据 \((q,d,I_p,\sigma_p)\) 满足宿主事实 \((\mathrm{HF})_S\)，\(\ell\) 是非平凡特征上的常数，\(T\subseteq H\) 是顶的集合，\(a_t>0\) 是顶的权，\(w(u_0,j,\cdot)\colon\Phi\to(0,\infty)\) 是平移 \(u_0\) 处第 \(j\) 次提升的节点。斜率记录以基指标 \(u\) 为索引，每个 \(u\) 有平移 \(\operatorname{tr}(u)\in H\)、词集、顶 \(\tau\) 的权 \(a_\tau\)、\(m\) 次提升在 \(f\) 个位处的节点 \(w_{u,j,\rho}\)、Euler 常数的位置上的数 \(\gamma_D\)、常数 \(\lambda_1\) 与素数和 \(S_u\)。
+记号同 [[balance-identity]] 与 [[bookkeeping-lemma]]：算术数据 \((q,d,I_p,\sigma_p)\) 满足宿主事实 \((\mathrm{HF})_S\)，\(\ell\) 是非平凡特征上的常数，\(T\subseteq H\) 是顶的集合，\(a_\tau>0\) 是顶的权，\(w(u_0,j,\cdot)\colon\Phi\to(0,\infty)\) 是平移 \(u_0\) 处第 \(j\) 次提升的节点。斜率记录以基指标 \(u\) 为索引，每个 \(u\) 有平移 \(\operatorname{tr}(u)\in H\)、词集、顶 \(\iota\) 的权 \(a_\iota\)、\(m\) 次提升在 \(f\) 个位处的节点 \(w_{u,j,\rho}\)、Euler 常数的位置上的数 \(\gamma_D\)、常数 \(\lambda_1\) 与素数和 \(S_u\)。
 
 定义（识别假设 (Id)）。称记录与算术数据由**识别假设**（identification hypothesis）联系，如果有双射 \(e_T\colon\{\text{顶}\}\to T\) 与 \(e_P\colon\{1,\dots,f\}\to\Phi\)，使得
 
-(Id1) \(a_\tau=a_{e_T(\tau)}\)；
+(Id1) \(a_\iota=a_{e_T(\iota)}\)；
 
 (Id2) \(w_{u,j,\rho}=w\bigl(\operatorname{tr}(u),j,e_P(\rho)\bigr)\)；
 
@@ -14,11 +14,11 @@
 
 (Id4) \(\lambda_1=\operatorname{Re}\ell(\chi_C)\)；
 
-(Id5) \(S_u=\sum_{t\in T}\sum_{j=1}^m\mathrm{ASK}\bigl(a_t,t,w(\operatorname{tr}(u),j)\bigr)\)。
+(Id5) \(S_u=\sum_{\tau\in T}\sum_{j=1}^m\mathrm{ASK}\bigl(a_\tau,\tau,w(\operatorname{tr}(u),j)\bigr)\)。
 
 平移 \(u_0\) 处的**间隙**是
 \[
-\operatorname{gap}(u_0)=\sum_{t\in T}\sum_{j=1}^m\bigl(\mathrm{ASK}-\operatorname{Re}\mathrm{MAIN}\bigr)\bigl(a_t,t,w(u_0,j)\bigr)=\sum_{t\in T}\sum_{j=1}^m\operatorname{Re}\mathrm{De}\bigl(a_t,t,w(u_0,j)\bigr),
+\operatorname{gap}(u_0)=\sum_{\tau\in T}\sum_{j=1}^m\bigl(\mathrm{ASK}-\operatorname{Re}\mathrm{MAIN}\bigr)\bigl(a_\tau,\tau,w(u_0,j)\bigr)=\sum_{\tau\in T}\sum_{j=1}^m\operatorname{Re}\mathrm{De}\bigl(a_\tau,\tau,w(u_0,j)\bigr),
 \]
 第二个等号是平衡恒等式。
 
@@ -35,11 +35,11 @@ B_0\le2nmb\,x^{\varepsilon},\qquad N_c\le\frac{|T_2|\,kb\,x^{2\varepsilon}}{n^2}
 
 第一步，主项。由 \(\mathrm{MAIN}\) 的定义（[[balance-identity]]），
 \[
-\sum_{t,j}\operatorname{Re}\mathrm{MAIN}\bigl(a_t,w(u_0,j)\bigr)=\sum_{j=1}^m\sum_ta_t\Bigl(\log a_t-1-\gamma+\operatorname{Re}\ell(\chi_C)-\frac1f\sum_{\rho\in\Phi}\log w(u_0,j,\rho)\Bigr).
+\sum_{\tau,j}\operatorname{Re}\mathrm{MAIN}\bigl(a_\tau,w(u_0,j)\bigr)=\sum_{j=1}^m\sum_\tau a_\tau\Bigl(\log a_\tau-1-\gamma+\operatorname{Re}\ell(\chi_C)-\frac1f\sum_{\rho\in\Phi}\log w(u_0,j,\rho)\Bigr).
 \]
 由 (Id1)–(Id4)，取 \(u_0=\operatorname{tr}u\)，右边就是记录的主项 \(\mathrm{Main}_u\)（[[main-term-cancellation]] 的命题 1）：\(e_T\) 与 \(e_P\) 是双射，所以对顶与对位处的求和只是换了指标。
 
-第二步，素数和。由 (Id5)，\(\sum_{t,j}\mathrm{ASK}=S_u\)，所以 \(\operatorname{gap}(\operatorname{tr}u)=S_u-\mathrm{Main}_u\)。
+第二步，素数和。由 (Id5)，\(\sum_{\tau,j}\mathrm{ASK}=S_u\)，所以 \(\operatorname{gap}(\operatorname{tr}u)=S_u-\mathrm{Main}_u\)。
 
 第三步，簿记引理给出 \(S_u\le\mathrm{Main}_u+\mathcal R\)，\(\mathcal R\) 是八项误差之和。
 

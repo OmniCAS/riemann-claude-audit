@@ -6,9 +6,9 @@ Notation. \(M\) is a finite discrete Galois module, \(M^\vee(1)=\operatorname{Ho
 
 Let \(F\) be a finite extension of \(\mathbb Q_p\), \(G_F\) its absolute Galois group and \(I\subset G_F\) the inertia group.
 
-Theorem 1 (local Tate duality). The groups \(H^i(F,M)\) are finite and vanish for \(i\ge3\); the cup product and the invariant \(H^2(F,\mu)\cong\mathbb Q/\mathbb Z\) give perfect pairings
+Theorem 1 (local Tate duality). The groups \(H^n(F,M)\) are finite and vanish for \(n\ge3\); the cup product and the invariant \(H^2(F,\mu)\cong\mathbb Q/\mathbb Z\) give perfect pairings
 \[
-H^i(F,M)\times H^{2-i}(F,M^\vee(1))\to\mathbb Q/\mathbb Z\qquad(0\le i\le2).
+H^n(F,M)\times H^{2-n}(F,M^\vee(1))\to\mathbb Q/\mathbb Z\qquad(0\le n\le2).
 \]
 
 Theorem 2 (local Euler characteristic). \(\dfrac{\#H^0(F,M)\,\#H^2(F,M)}{\#H^1(F,M)}=|\#M|_F\), with \(|\cdot|_F\) the normalised absolute value of \(F\); in particular the ratio is \(1\) when \(p\nmid\#M\).
@@ -17,13 +17,13 @@ Theorem 3 (unramified orthogonality). Suppose \(p\nmid\#M\) and \(I\) acts trivi
 
 ### Global
 
-Let \(K\) be a number field, \(S\) a finite set of places of \(K\) containing the infinite places and the places above the prime factors of \(\#M\), \(G_{K,S}\) the Galois group of the maximal extension of \(K\) unramified outside \(S\), and \(M\) a \(G_{K,S}\)-module. For \(i=1,2\) put
+Let \(K\) be a number field, \(S\) a finite set of places of \(K\) containing the infinite places and the places above the prime factors of \(\#M\), \(G_{K,S}\) the Galois group of the maximal extension of \(K\) unramified outside \(S\), and \(M\) a \(G_{K,S}\)-module. For \(n=1,2\) put
 \[
-\text{Ш}^i(K,S,M)=\ker\Bigl(H^i(G_{K,S},M)\to\prod_{v\in S}H^i(K_v,M)\Bigr)
+\text{Ш}^n(K,S,M)=\ker\Bigl(H^n(G_{K,S},M)\to\prod_{v\in S}H^n(K_v,M)\Bigr)
 \]
 (with Tate's modified cohomology at the real places; when \(\#M\) is odd the terms at the real and complex places vanish).
 
-Theorem 4 (global finiteness and Euler characteristic). The groups \(H^i(G_{K,S},M)\) are finite, and
+Theorem 4 (global finiteness and Euler characteristic). The groups \(H^n(G_{K,S},M)\) are finite, and
 \[
 \frac{\#H^0(G_{K,S},M)\,\#H^2(G_{K,S},M)}{\#H^1(G_{K,S},M)}=\prod_{v\mid\infty}\frac{\#H^0(K_v,M)}{|\#M|_v} .
 \]
@@ -36,7 +36,7 @@ Theorem 5 (Poitou–Tate duality). The cup product gives a perfect pairing \(\te
 &\to H^2(G_{K,S},M)\to\textstyle\bigoplus_{v\in S}H^2(K_v,M)\to H^0(G_{K,S},M^\vee(1))^\vee\to0 .
 \end{aligned}
 \]
-Passing to the limits \(\mathbb Q_\ell/\mathbb Z_\ell(-e)=\varinjlim\mathbb Z/\ell^r(-e)\) and \(\mathbb Z_\ell(e+1)=\varprojlim\mathbb Z/\ell^r(e+1)\) gives the form used in this part: if \(\ell\) is odd or \(K\) is totally imaginary, \(\text{Ш}^1(K,S,\mathbb Q_\ell/\mathbb Z_\ell(-e))\) and \(\text{Ш}^2(K,S,\mathbb Z_\ell(e+1))\) are Pontryagin dual to each other.
+Passing to the limits \(\mathbb Q_\ell/\mathbb Z_\ell(-i)=\varinjlim\mathbb Z/\ell^r(-i)\) and \(\mathbb Z_\ell(i+1)=\varprojlim\mathbb Z/\ell^r(i+1)\) gives the form used in this part: if \(\ell\) is odd or \(K\) is totally imaginary, \(\text{Ш}^1(K,S,\mathbb Q_\ell/\mathbb Z_\ell(-i))\) and \(\text{Ш}^2(K,S,\mathbb Z_\ell(i+1))\) are Pontryagin dual to each other.
 
 ## Proof
 
@@ -50,10 +50,10 @@ A global example: \(K=\mathbb Q\), \(S=\{\ell,\infty\}\), \(M=\mathbb Z/\ell\). 
 
 ## Role in this problem
 
-Theorem 5 turns the objects of this part, \(\text{Ш}^1\bigl(F,\mathbb Q_\ell/\mathbb Z_\ell(-e)\bigr)\), into subgroups of \(H^2(G_{F,S},\mathbb Z_\ell(e+1))\), which are exactly the groups treated by the effective finiteness bound (K) and by K-theory; this gives the length inequality “the length of \(\text{Ш}\) is at most that of \(H^2\)” ([[sha-of-tate-twist]], [[effective-finiteness-k]]). Theorem 3 together with Theorem 5 gives the reciprocity law used by the Euler-system argument behind the minus-part bound ([[minus-part-bound-m]]); local duality and the Euler characteristics are also used in the counts for the plus parts ([[selmer-groups]], [[plus-part-bound-p]]) and in the proof of the Iwasawa bound (A) ([[window-theorem-w]]). In the code, local finiteness, local duality, the local and global Euler characteristics, unramified orthogonality and Poitou–Tate duality first appear as statements passed as inputs, and are then filled in by theorems proved in the code; Poitou–Tate duality is stated for \(\ell\ne2\) or \(K\) without real places {{status:code-review}}.
+Theorem 5 turns the objects of this part, \(\text{Ш}^1\bigl(F,\mathbb Q_\ell/\mathbb Z_\ell(-i)\bigr)\), into subgroups of \(H^2(G_{F,S},\mathbb Z_\ell(i+1))\), which are exactly the groups treated by the effective finiteness bound (K) and by K-theory; this gives the length inequality “the length of \(\text{Ш}\) is at most that of \(H^2\)” ([[sha-of-tate-twist]], [[effective-finiteness-k]]). Theorem 3 together with Theorem 5 gives the reciprocity law used by the Euler-system argument behind the minus-part bound ([[minus-part-bound-m]]); local duality and the Euler characteristics are also used in the counts for the plus parts ([[selmer-groups]], [[plus-part-bound-p]]) and in the proof of the Iwasawa bound \((\mathrm{Iw})\) ([[window-theorem-w]]). In the code, local finiteness, local duality, the local and global Euler characteristics, unramified orthogonality and Poitou–Tate duality first appear as statements passed as inputs, and are then filled in by theorems proved in the code; Poitou–Tate duality is stated for \(\ell\ne2\) or \(K\) without real places {{status:code-review}}.
 
 ## Sources
 
 - Local duality, the local Euler characteristic, unramified orthogonality: Serre 1979 (*Local Fields*) and Serre 1994 (*Cohomologie galoisienne*), Chapter II; Milne 2006 (*Arithmetic Duality Theorems*), Chapter I; Neukirch–Schmidt–Wingberg 2008, Chapter VII.
-- The global Euler characteristic and Poitou–Tate duality: Tate 1962 (report to the Stockholm ICM); Neukirch–Schmidt–Wingberg 2008, Chapter VIII; Milne 2006, Chapter I §§4–5. The limit form for \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\) and \(\mathbb Z_\ell(e+1)\), with the theorem numbers of the first edition: paper-rubinstein-zeta §III.9.3.
+- The global Euler characteristic and Poitou–Tate duality: Tate 1962 (report to the Stockholm ICM); Neukirch–Schmidt–Wingberg 2008, Chapter VIII; Milne 2006, Chapter I §§4–5. The limit form for \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) and \(\mathbb Z_\ell(i+1)\), with the theorem numbers of the first edition: paper-rubinstein-zeta §III.9.3.
 - The statements in the code: alpoge-lean-archive: `src/ReciprocityTheory/Hypotheses/GalCoh.lean` (`LocalTateDualityAt`, `LocalEulerCharAt`, `UnramifiedOrthogonalityAt`, `GlobalEulerCharAt`, `ShaDualityAt`); `src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/ExistsPrimitiveRootPow.lean` (`PoitouTateDuality`); `src/Formalism/GaloisCohomology/Statement.lean` (`PTCase`, `PTShaAt`); the theorem that fills them: `src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/TemperedProductOfSquareIntegrable.lean` (`galois_cohomology_from_literature`). paper-rubinstein-zeta §III.9.4 (these statements are proved in the code); paper-jaswal-zenodo §5.2.

@@ -1,4 +1,4 @@
-下表取自 MIT 的核验记录（2026-11-22 04:35 UTC 的状态）。记录核验的归档 SHA-256 与本站下载的一致（[来源、版本与哈希](#/provenance)）；表中各项本站都没有复现 {{status:third-party}}。
+下表取自 MIT 的核验记录（2026-11-22 04:35 UTC 的状态）。记录核验的归档 SHA-256 与本书下载的一致（[来源、版本与哈希](#/provenance)）；表中各项本书都没有复现 {{status:third-party}}。
 
 | 步骤 | 状态 |
 |---|---|
@@ -17,7 +17,7 @@
 
 ## 措辞的差别
 
-社区博客（2026-11-21）称开发已由“包括 Lean 官方内核在内”的多个检查器核验。MIT 记录更晚，列出官方内核对完整导出的检查仍在运行；记录中通过的 `leanchecker` 是逐模块重放。两者措辞不一致，本站以记录为准 {{status:third-party}}。
+社区博客（2026-11-21）称开发已由“包括 Lean 官方内核在内”的多个检查器核验。MIT 记录更晚，列出官方内核对完整导出的检查仍在运行；记录中通过的 `leanchecker` 是逐模块重放。两者措辞不一致，本书以记录为准 {{status:third-party}}。
 
 ## 这些检查说明什么
 
@@ -25,5 +25,5 @@
 
 ## 出处
 
-- MIT 的核验记录：Andrew Sutherland，<https://math.mit.edu/~drew/grh/>，本站引用的是 2026-11-22 04:35 UTC 的状态（其中 lean4lean 取提交 `67f63b0c`，`lake comparator` 取 v4.36.0）。
+- MIT 的核验记录：Andrew Sutherland，<https://math.mit.edu/~drew/grh/>，本书引用的是 2026-11-22 04:35 UTC 的状态（其中 lean4lean 取提交 `67f63b0c`，`lake comparator` 取 v4.36.0）。
 - 社区博客：Lean 社区博客文章，2026-11-21，<https://leanprover-community.github.io/blog/posts/riemann-hypothesis/>。

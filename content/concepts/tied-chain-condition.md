@@ -8,13 +8,13 @@
 \[
 \Bigl|\mu(N_u)-\mu(N_u^H)-\sum_w\sigma\Bigl(w,\sum_{j=1}^m\bigl(\operatorname{gain}_j+F_j-E_{u,j}\bigr)(w)\Bigr)\Bigr|\le C\,X'' .
 \]
-- R2（可除性与高度）：\(B_u(N_u)\subset R^\vee\)，\(\operatorname{ht}(B_u)\le h_u\)，不等式 (A4) 成立且误差为 \(C\,N_TaL_a+C\,m(B_0+N_c)x^{C'\varepsilon}\)，并有两条指标比较 \(\bigl|\sum_w\sigma(w,E_{u,j}(w))-A\log(g_0g_1)\bigr|\le C B_0\) 与 \(\bigl|(h_u+A\log T_u)-(h_{u'}+A\log T_{u'})\bigr|\le C(N_TaL_a+mB_0)\)，其中 \(A=\sum_t a_t\)，\(g_0,g_1\) 是宿主带的两个素数。
+- R2（可除性与高度）：\(B_u(N_u)\subset R^\vee\)，\(\operatorname{ht}(B_u)\le h_u\)，不等式 (A4) 成立且误差为 \(C\,N_TaL_a+C\,m(B_0+N_c)x^{C'\varepsilon}\)。这是可除性链接条件 \((L_{\mathrm{DIV}})\)（[[divisibility-link-condition]]）的第 1、6、7 条；同一个链接条件的第 8、9 条是两条指标比较 \(\bigl|\sum_w\sigma(w,E_{u,j}(w))-A\log(g_0g_1)\bigr|\le C B_0\) 与 \(\bigl|(h_u+A\log T_u)-(h_{u'}+A\log T_{u'})\bigr|\le C(N_TaL_a+mB_0)\)，其中 \(A=\sum_\tau a_\tau\)，\(g_0,g_1\) 是宿主带的两个素数；它们不属于 R2。
 - R3（大小）：对同一组 \(m,k,T,T_2\)，
 \[
 x^{1/2-\varepsilon}\le m\le x^{1/2+\varepsilon/2},\quad xm\le k\le n^2x^{1/2-\varepsilon},\quad N_T\ge\tfrac12x^{-\varepsilon/8}n,\quad |T_2|\ge x^{-\varepsilon}n,\quad a\le2xb,
 \]
 并且 \(B_0\le2nmb\,x^{\varepsilon}\)，\(N_c\le|T_2|\,kb\,x^{2\varepsilon}/n^2\)（[[rank-scale-relation]]、[[three-error-shapes]]）。
-- R4（窗口界）：\(V:=\sum_l\log l\sum_{1\le e<t}\operatorname{length}\text{Ш}_l(E,e)\le\sqrt b\)，并且对每次提升 \(j\)，扭位处的缺陷满足 \(\sum_w\ell_we_w\eta_j(w)\le d_{Z_0}(j)\bigl(C(fmbL^2+N_c\log^2x)+V\bigr)\)，其中 \(\ell_w=\log N(w)/[\mathbb L:\mathbb Q]\)，\(e_w\) 是分歧指数，\(d_{Z_0}(j)\) 是第 \(j\) 次提升的一个维数（[[sha-window-bound-v]]、[[loss-at-twisted-places]]）。
+- R4（窗口界）：\(V:=\sum_l\log l\sum_{1\le i<t}\operatorname{length}\text{Ш}_l(E,i)\le\sqrt b\)，并且对每次提升 \(j\)，扭位处的缺陷满足 \(\sum_w\ell_we_w\eta_j(w)\le d_{Z_0}(j)\bigl(C(fmbL^2+N_c\log^2x)+V\bigr)\)，其中 \(\ell_w=\log N(w)/[\mathbb L:\mathbb Q]\)，\(e_w\) 是分歧指数，\(d_{Z_0}(j)\) 是第 \(j\) 次提升的一个维数（[[sha-window-bound-v]]、[[loss-at-twisted-places]]）。
 - R5（供给）：这样的数据在指数 \(\tfrac32\) 的窗口的每个尺度上存在（[[supply-theorem]]）。
 - R6（窗口不等式）：在这些窗口上 \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+C\varepsilon}\)（[[window-inequality]]）。它由其余各条推出，不是独立的输入。
 - R7（细尺度与 \(x\) 处的值）：对 \(y\ge X'/3\)，\(|G_\chi(y)|\le\theta y\)；并且宿主的三个二阶特征 \(\chi_{-q},\chi_{-d},\chi_{qd}\) 满足 \(|G_\chi(x)|\le x^{1/2+\varepsilon}\)、\(|\tfrac{L'}L(1,\chi)|\le C\log x\)。
@@ -27,9 +27,9 @@ x^{1/2-\varepsilon}\le m\le x^{1/2+\varepsilon/2},\quad xm\le k\le n^2x^{1/2-\va
 2. 全局联系：记录中的标量 \(a,b,b',k,L,L_a,B_0,N_c\)，Euler 常数 \(\gamma\)，\(\tfrac{L'}L(1,\cdot)\) 的值，\(v\)，\(\log(g_0g_1)\)，\(\log\Gamma\)，以及 \(X''\)、节点宽度 \(\eta'\)、\(X'\) 等于每个成员 \(pt(u_0)\) 的相应量。
 3. 局部联系：对每个 \(u_0\) 与 \(pt(u_0)\) 的每个词 \(u\)，记录中的秩 \(d_u\)、水平 \(T_u\)、斜率 \(\mu^N_u,\mu^N_{\max,u}\)、高度 \(h_u\)、基格斜率 \(\mu^M_u,\mu^M_{\max,u}\)、局部项 \(E_{u,j}\)，以及 \(\mu_C=\mu(R^\vee)\)、\(\mu_{\min,C}\)、\(\Phi\)、\(\Gamma\)、余长度与局部项之和、缺陷 \(\delta\)，都是成员 \(pt(u_0)\) 的实际格 \(N_u,M_u,R\) 的不变量。
 4. 算术联系：\(T\) 与 \(T_2\) 是宿主的顶集与厚集；顶权重 \(a(h)\) 由整值权重给出；系数域中代码为 \(g\in\{\pm1\}^2\times A\) 的位上的节点等于成员在同一代码处的节点 \(w_{u_0,j}\)（位与 Galois 群元素的等同）；对每个非零的加法特征 \(\psi\)，\(\ell(\psi)=\tfrac{L'}L(1,\chi)\)，\(\chi\) 是取值与 \(\psi\) 一致的本原特征。
-5. 识别 (Id)：记录的顶权重与节点就是 \(a\) 与 \(w\)，\(\gamma_{\mathcal D}=\gamma\)，\(L_{pL}=\operatorname{Re}\ell(\chi_C)\)，并且
+5. 识别 (Id)：记录的顶权重与节点就是 \(a\) 与 \(w\)，\(\gamma_{\mathcal D}=\gamma\)，\(\lambda_1=\operatorname{Re}\ell(\chi_C)\)，并且
 \[
-\mathrm{ASK}_{\mathcal D}(u_0)=\sum_{t\in T}\sum_{j=1}^m\mathrm{ASK}\bigl(a_t,t,w_{u_0,j}\bigr),
+\mathrm{ASK}_{\mathcal D}(u_0)=\sum_{\tau\in T}\sum_{j=1}^m\mathrm{ASK}\bigl(a_\tau,\tau,w_{u_0,j}\bigr),
 \]
 右边是宿主的类域论数据给出的惰性素数上的和（[[gap-bound-top-inequality]]、[[balance-identity]]）。
 6. 数的条件：记录的尺度是 \(x\)、\(\varepsilon\)；簿记引理的十一条假设 (H1)–(H11) 以常数 \(\mathcal C\) 成立；误差窗口（参数 \(e_K,K\)）；\(B_0,N_c\) 的界；节点大小、细尺度与 \(x\) 处的值（R7，常数 \(C_L\)）；成本窗口 \(2f(x+1)\theta\le1/x\)、\(6f(x+1)(\eta'+1)\le b/x\)；以及 R3 中关于 \(a,N_T,|T_2|,m,k\) 的界。

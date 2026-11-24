@@ -29,13 +29,13 @@ Split into parts, trusting a Lean proof needs three things: the statement and th
 
 ## Examples
 
-**Unfolding a definition.** In this site's solution, the proof of `endgame_zeta_zeros_on_line` is just `endgame_riemannHypothesis h`. The type of the latter is `RiemannHypothesis`, and the claimed type of the former is
+**Unfolding a definition.** In this book's solution, the proof of `endgame_zeta_zeros_on_line` is just `endgame_riemannHypothesis h`. The type of the latter is `RiemannHypothesis`, and the claimed type of the former is
 
 ```lean
 ∀ s : ℂ, riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) → s ≠ 1 → s.re = 1 / 2
 ```
 
-The kernel unfolds `RiemannHypothesis` by \(\delta\)-reduction and sees the same type on both sides: the anonymous constraint `(_ : P)` in Mathlib's definition and the arrow `P →` are the same kind of dependent function type, and `-2 * (n + 1)` already had the coercion to \(\mathbb C\) inserted during elaboration. In the comparator run the kernel accepted this proof {{status:certified}}. This site also checked on the pinned toolchain that `example : RiemannHypothesis = (∀ s : ℂ, …) := rfl` is accepted.
+The kernel unfolds `RiemannHypothesis` by \(\delta\)-reduction and sees the same type on both sides: the anonymous constraint `(_ : P)` in Mathlib's definition and the arrow `P →` are the same kind of dependent function type, and `-2 * (n + 1)` already had the coercion to \(\mathbb C\) inserted during elaboration. In the comparator run the kernel accepted this proof {{status:certified}}. This book also checked on the pinned toolchain that `example : RiemannHypothesis = (∀ s : ℂ, …) := rfl` is accepted.
 
 **Computation.** `example : (2 : ℕ) + 2 = 4 := rfl` is accepted, because the kernel can compute \(2+2\) to \(4\); with 5 in place of 4 it is rejected. `example (p : Prop) (h₁ h₂ : p) : h₁ = h₂ := rfl` is accepted, because proof irrelevance is a rule of the kernel.
 
@@ -43,9 +43,9 @@ The kernel unfolds `RiemannHypothesis` by \(\delta\)-reduction and sees the same
 
 ## Role in this problem
 
-- **This site's certification.** comparator ([[comparator-tool]]) writes the four endgame statements in a challenge environment that imports only Mathlib, confirms that the solution's statements are literally the same, has the kernel check the solution's proofs, and checks that the only axioms are the three standard ones. This site's run accepted ([[endgame-reduction]], [our check](#/our-check)) {{status:certified}}. This certifies only the reduction from the deep statement to the final statements.
-- **The kernel check of the whole development.** Third parties report that `leanchecker` replayed all 175,187 modules one by one successfully, and that independent checkers such as nanoda and con-leche accepted the full export ([[third-party-build]], [[independent-checker-results]]) {{status:third-party}}. The check of the full export by Lean's official kernel was still running in the record this site cites ([[official-kernel-pending]]) {{status:unverified}}.
-- **The configuration prepared for the whole development.** This site wrote a configuration that runs comparator against the archive's `Main`, with nanoda as a second kernel; it needs about 100 GB of memory and this site has not run it {{status:unverified}}.
+- **This book's certification.** comparator ([[comparator-tool]]) writes the four endgame statements in a challenge environment that imports only Mathlib, confirms that the solution's statements are literally the same, has the kernel check the solution's proofs, and checks that the only axioms are the three standard ones. This book's run accepted ([[endgame-reduction]], [our check](#/our-check)) {{status:certified}}. This certifies only the reduction from the deep statement to the final statements.
+- **The kernel check of the whole development.** Third parties report that `leanchecker` replayed all 175,187 modules one by one successfully, and that independent checkers such as nanoda and con-leche accepted the full export ([[third-party-build]], [[independent-checker-results]]) {{status:third-party}}. The check of the full export by Lean's official kernel was still running in the record this book cites ([[official-kernel-pending]]) {{status:unverified}}.
+- **The configuration prepared for the whole development.** This book wrote a configuration that runs comparator against the archive's `Main`, with nanoda as a second kernel; it needs more than about 170 GB of memory and this book has not run it {{status:unverified}}.
 
 ## Common pitfalls
 
@@ -60,4 +60,4 @@ The kernel unfolds `RiemannHypothesis` by \(\delta\)-reduction and sees the same
 - *The Lean Language Reference*: declarations, definitional equality and axioms.
 - Discussions and blogs: zt-carneiro-impossible (an export file cannot rewrite the definition of an established constant); zt-carneiro-irrelevance (proof irrelevance); blog-hales-lean-reliability (kernel checking and human review of statements); blog-demoura-postmortem (the kernel bugs of summer 2026); blog-demoura-verified-kernels (several independent kernels).
 - MIT verification record (verify-mit-sutherland), as of 2026-11-22 04:35 UTC; the community repository's verification notes (repo-community-notes).
-- This repository: `lean/Challenge/Endgame.lean`, `lean/Solution/Endgame.lean`, `lean/comparator/endgame.json`, `lean/comparator/full-development.json`; this site's check file `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean` (2026-11-22).
+- This repository: `lean/Challenge/Endgame.lean`, `lean/Solution/Endgame.lean`, `lean/comparator/endgame.json`, `lean/comparator/full-development.json`; this book's check file `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean` (2026-11-22).

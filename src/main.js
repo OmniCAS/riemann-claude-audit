@@ -210,7 +210,7 @@ const L = {
   code: ["目录层导入图", "The directory-level import graph"],
   community: ["原始代码与社区精简版", "The original code and the community version"],
   third: ["第三方核验", "Third-party checks"],
-  ours: ["本站的 comparator 核验", "Our comparator check"],
+  ours: ["本书的 comparator 核验", "Our comparator check"],
   timeline: ["时间线与核验现状", "Timeline and state of the checks"],
   wording: ["核验现状", "The state of verification"],
   open: ["未解决的问题", "Open questions"],
@@ -238,17 +238,17 @@ const OVERVIEW_DOCS = {
   "expert-hexagon": guide("expert-hexagon", L["expert-hexagon"], ["逐步检查 2611.00789 按公告脚注 3 写出的 Deligne 界短证明", "A step-by-step check of the short proof of Deligne's bound in 2611.00789, along footnote 3 of the announcement"], [["expert-gives", L["expert-gives"]]], ["stepanov-method"]),
   statuses: guide("statuses", L.statuses, ["九个状态标签、它们的强弱、出处的写法与尚未写成的页面", "The nine status labels, their order of strength, how sources are cited, and pages not yet written"], [["timeline", L.timeline], ["open-questions", L.open]], ["final-statement-rh", "endgame-reduction", "three-state-summary"]),
   "final-statements": guide("final-statements", L.final, ["Main.lean 的五个定理读成数学：只用 Mathlib 的定义，没有偷换名字", "The five theorems of Main.lean as mathematics: Mathlib's definitions only, no name swapped"], [["endgame", L.endgame], ["lean-reading", L.reading], ["third-party", L.third]], ["final-statement-rh", "final-statement-nonvanishing", "mathlib-riemann-hypothesis", "riemann-zeta-function", "dirichlet-character", "dirichlet-l-function"]),
-  endgame: guide("endgame", L.endgame, ["从半平面非零推出五个最终陈述：完整的短证明，Lean 版本经本站 comparator 认证", "The five final statements from half-plane non-vanishing: a complete short proof, whose Lean version is certified by our comparator check"], [["deep-statement", L.deep], ["our-check", L.ours]], ["endgame-reduction", "functional-equation-zeta", "dirichlet-l-function", "zf-statement"]),
+  endgame: guide("endgame", L.endgame, ["从半平面非零推出五个最终陈述：完整的短证明，Lean 版本经本书 comparator 认证", "The five final statements from half-plane non-vanishing: a complete short proof, whose Lean version is certified by our comparator check"], [["deep-statement", L.deep], ["our-check", L.ours]], ["endgame-reduction", "functional-equation-zeta", "dirichlet-l-function", "zf-statement"]),
   "deep-statement": guide("deep-statement", L.deep, ["开发的深部交出的唯一一条陈述、顶层依赖链与三个输入", "The one statement the deep part of the development delivers, the top of the dependency chain and the three inputs"], [["endgame", L.endgame], ["open-questions", L.open]], ["zf-statement", "windowed-landau-criterion", "sha-window-bound-v", "partial-llc"]),
   provenance: guide("provenance", L.provenance, ["取得与固定源码的步骤；全部网址与哈希在本页出处", "How the source was obtained and pinned; all addresses and hashes are in the sources of this page"], [["build-config", L.build], ["community-version", L.community], ["timeline", L.timeline]]),
-  "build-config": guide("build-config", L.build, ["声明式的 Lake 配置、各库的规模与全部会执行代码的元编程", "The declarative Lake configuration, the size of the libraries, and all metaprogramming that runs code"], [["risk-scan", L.risk], ["provenance", L.provenance]], ["build-configuration", "metaprogramming-review", "lean-kernel"]),
-  "risk-scan": guide("risk-scan", L.risk, ["全部 175,187 个文件的正则扫描：不完整证明、新公理、关闭内核检查的构造", "A regular-expression scan of all 175,187 files: unfinished proofs, new axioms, constructs that switch off kernel checking"], [["build-config", L.build], ["third-party", L.third]], ["risky-construct-scan", "lean-kernel"]),
+  "build-config": guide("build-config", L.build, ["声明式的 Lake 配置、各库的规模与全部会执行代码的元编程", "The declarative Lake configuration, the size of the libraries, and all metaprogramming that runs code"], [["risk-scan", L.risk], ["provenance", L.provenance]], ["build-configuration", "metaprogramming-lean", "lean-kernel"]),
+  "risk-scan": guide("risk-scan", L.risk, ["全部 175,187 个文件的正则扫描：不完整证明、新公理、关闭内核检查的构造", "A regular-expression scan of all 175,187 files: unfinished proofs, new axioms, constructs that switch off kernel checking"], [["build-config", L.build], ["third-party", L.third]], ["print-axioms", "lean-kernel"]),
   "code-graph": guide("code-graph", L.code, ["归档按目录聚合的导入图：逐层下钻，叶目录列出文件并链接到原始代码", "The archive's imports aggregated by directory: drill down level by level; leaf directories list their files with links to the original code"], [["community-version", L.community], ["build-config", L.build]]),
   "community-version": guide("community-version", L.community, ["社区仓库删除了证明用不到的 10,905 个文件，五个陈述逐字不变", "The community repository deleted 10,905 files the proof does not use; the five statements are unchanged"], [["code-graph", L.code], ["provenance", L.provenance]]),
-  "third-party": guide("third-party", L.third, ["MIT 核验记录的各步骤与状态（2026-11-22 04:35 UTC），本站未复现", "The steps of the MIT verification record and their states (2026-11-22 04:35 UTC), not reproduced by us"], [["our-check", L.ours], ["timeline", L.timeline]], ["third-party-build", "independent-checker-results", "lean-kernel", "comparator-tool"]),
-  "our-check": guide("our-check", L.ours, ["本站唯一的认证：末端推导；它不检查深部陈述本身", "Our only certification: the endgame; it does not check the deep statement itself"], [["endgame", L.endgame], ["third-party", L.third], ["lean-reading", L.reading]], ["endgame-reduction", "comparator-tool"]),
+  "third-party": guide("third-party", L.third, ["MIT 核验记录的各步骤与状态（2026-11-22 04:35 UTC），本书未复现", "The steps of the MIT verification record and their states (2026-11-22 04:35 UTC), not reproduced by us"], [["our-check", L.ours], ["timeline", L.timeline]], ["third-party-build", "independent-checker-results", "lean-kernel", "comparator-tool"]),
+  "our-check": guide("our-check", L.ours, ["本书唯一的认证：末端推导；它不检查深部陈述本身", "Our only certification: the endgame; it does not check the deep statement itself"], [["endgame", L.endgame], ["third-party", L.third], ["lean-reading", L.reading]], ["endgame-reduction", "comparator-tool"]),
   timeline: guide("timeline", L.timeline, ["谁在何时做了哪项核验、怎样表述、结论是什么", "Who checked what and when, in which words, with which conclusion"], [["verification-status", L.wording], ["third-party", L.third], ["our-check", L.ours], ["provenance", L.provenance]], ["verification-timeline", "third-party-build", "endgame-reduction"]),
-  "verification-status": guide("verification-status", L.wording, ["跟踪他人所做的核验：各项检查的现状与记录链接；本书只认证了末端推导", "Tracking the checks run by others: the state of each check and links to its record; this book certified only the endgame"], [["timeline", L.timeline], ["third-party", L.third], ["our-check", L.ours], ["statuses", L.statuses]], ["three-state-summary", "wording-differences", "comparator-tool"]),
+  "verification-status": guide("verification-status", L.wording, ["跟踪他人所做的核验：各项检查的现状与记录链接；本书只认证了末端推导", "Tracking the checks run by others: the state of each check and links to its record; this book certified only the endgame"], [["timeline", L.timeline], ["third-party", L.third], ["our-check", L.ours], ["statuses", L.statuses]], ["three-state-summary", "joint-statement", "comparator-tool"]),
   "open-questions": guide("open-questions", L.open, ["机器层面的核验、四个承重点与其他要检查的点", "Machine-level checks, the four load-bearing points and other points to check"], [["timeline", L.timeline], ["deep-statement", L.deep]], ["load-bearing-a-twisted-bounds", "load-bearing-b-divisibility", "load-bearing-c-identification", "load-bearing-d-sha-plus", "open-questions"]),
   "lean-reading": guide("lean-reading", L.reading, ["写给不读 Lean 的读者：五个最终陈述、三个 Mathlib 定义与要人来读的文件", "For readers who do not read Lean: the five final statements, three Mathlib definitions and the files a human reads"], [["final-statements", L.final], ["our-check", L.ours]], ["mathlib-riemann-hypothesis", "riemann-zeta-function", "dirichlet-character", "dirichlet-l-function", "lean-kernel", "comparator-tool"]),
 };
@@ -636,7 +636,7 @@ function viewHome() {
             <div><dt>${writtenCount}</dt><dd>${tr(`已写成正文（共 ${concepts.length}）`, `With a written page (of ${concepts.length})`)}</dd></div>
             <div><dt>${edgeCount}</dt><dd>${tr("依赖关系", "Dependencies")}</dd></div>
             <div><dt>${bookParts.length}</dt><dd>${tr("部（含导读与附录）", "Parts (guide and appendices included)")}</dd></div>
-            <div class="stat-lean"><dt>${certifiedTotal}</dt><dd>${tr("本站认证的陈述", "Statements certified by us")}</dd></div>
+            <div class="stat-lean"><dt>${certifiedTotal}</dt><dd>${tr("本书认证的陈述", "Statements certified by us")}</dd></div>
             <div class="stat-stated"><dt>${thirdPartyTotal}</dt><dd>${tr("第三方核验的陈述", "Statements checked by third parties")}</dd></div>
           </dl>
         </section>
@@ -915,7 +915,7 @@ function viewResults(params) {
     <div class="page">
       <div class="page-head">
         <h1>${tr("结论总表", "Results")}</h1>
-        <p class="section-note">${tr("全部定理、陈述、命题与结果，按核验状态分组：先是本站认证、第三方核验、代码审查、文字重构与未追踪，最后是经典结果与 Mathlib 中已有的结果。定义不在表中。", "All theorems, statements, propositions and results, grouped by how far they are checked: first certified by us, third-party checked, code review, text reconstruction and not traced, then classical results and results already in Mathlib. Definitions are not listed.")} <a href="#/statuses">${tr("状态的定义", "What the statuses mean")}</a></p>
+        <p class="section-note">${tr("全部定理、陈述、命题与结果，按核验状态分组：先是本书认证、第三方核验、代码审查、文字重构与未追踪，最后是经典结果与 Mathlib 中已有的结果。定义不在表中。", "All theorems, statements, propositions and results, grouped by how far they are checked: first certified by us, third-party checked, code review, text reconstruction and not traced, then classical results and results already in Mathlib. Definitions are not listed.")} <a href="#/statuses">${tr("状态的定义", "What the statuses mean")}</a></p>
         <div class="chip-row">${chip("", tr("全部", "All"))}${RESULT_STATUSES.filter(key => statuses[key]).map((key) => chip(key, statuses[key])).join("")}</div>
       </div>
       ${groups.length ? groups.map((group) => `
@@ -1203,8 +1203,8 @@ for (const item of formalizationItems) for (const entry of item.lean ?? []) {
   if (!leanDeclarations.has(shortName(entry.name))) leanDeclarations.set(shortName(entry.name), { state, item, file: entry.file });
 }
 const DECLARATION_STATE = {
-  get certified() { return tr("本站 comparator 认证", "certified by our comparator check"); },
-  get "third-party"() { return tr("第三方核验，本站未复现", "third-party checked, not reproduced"); },
+  get certified() { return tr("本书 comparator 认证", "certified by our comparator check"); },
+  get "third-party"() { return tr("第三方核验，本书未复现", "third-party checked, not reproduced"); },
   get stated() { return tr("只有陈述（未证）", "stated only, not proved"); },
   get proved() { return tr("已证明（不是单独的认证目标）", "proved (not a comparator target of its own)"); },
   get definition() { return tr("定义（代码审查）", "definition (code review)"); },
@@ -1244,8 +1244,8 @@ function fillConceptLean(id, root, toc = null) {
 /** How the site states the status of a formalization item outside the formalization pages. */
 function leanState(item) {
   if (item.kind === "definition") return tr("定义（代码审查）", "definition (code review)");
-  if (item.certified === true || item.certified?.length) return tr("本站 comparator 认证", "certified by our comparator check");
-  if (item.status === "third-party") return tr("第三方核验，本站未复现", "third-party checked, not reproduced");
+  if (item.certified === true || item.certified?.length) return tr("本书 comparator 认证", "certified by our comparator check");
+  if (item.status === "third-party") return tr("第三方核验，本书未复现", "third-party checked, not reproduced");
   if (item.status === "stated") return tr("只有陈述（未证）", "stated only, not proved");
   if (item.status === "proved") return tr("已证明", "proved");
   return tr("未形式化", "not formalized");
@@ -1413,7 +1413,7 @@ function viewPapers() {
     <div class="page">
       <div class="page-head">
         <h1>${tr("文献", "Papers")}</h1>
-        <p class="section-note">${tr(`本站引用的全部 ${papers.length} 份来源：公告与源码、核验记录、讨论、新闻、重构与导读、其他尝试与经典文献。只有许可允许的文件才托管在本站（署名、许可、原处、提交与哈希写在它的阅读页上）；其余只给书目信息与原处链接。每份文献都有按章节排列的索引：哪些概念引用了哪一节。`, `All ${papers.length} sources cited on this site: the announcement and the source, verification records, discussions, news, reconstructions and guides, other attempts and classical literature. Only files whose licence allows it are hosted here (attribution, licence, source, commit and hash on its reader page); the others get the bibliographic entry and a link to the source. Every document has an index by section: which concepts cite which section.`)}</p>
+        <p class="section-note">${tr(`本书引用的全部 ${papers.length} 份来源：公告与源码、核验记录、讨论、新闻、重构与导读、其他尝试与经典文献。只有许可允许的文件才托管在本书（署名、许可、原处、提交与哈希写在它的阅读页上）；其余只给书目信息与原处链接。每份文献都有按章节排列的索引：哪些概念引用了哪一节。`, `All ${papers.length} sources cited on this site: the announcement and the source, verification records, discussions, news, reconstructions and guides, other attempts and classical literature. Only files whose licence allows it are hosted here (attribution, licence, source, commit and hash on its reader page); the others get the bibliographic entry and a link to the source. Every document has an index by section: which concepts cite which section.`)}</p>
         <p class="section-note">${mainline ? tr(`主线论文：<a href="#/paper/${mainline.id}">${escapeHTML(mainline.titleText)}</a>（${escapeHTML(mainline.authors.split(";")[0])}）。它由 AI 起草，未经审阅，七个内部包未读完；不是经人审阅的完整证明。`, `Main-line paper: <a href="#/paper/${mainline.id}">${escapeHTML(mainline.titleText)}</a> (${escapeHTML(mainline.authors.split(";")[0])}). It was drafted by AI, has not been reviewed, and seven internal packages are not yet read; it is not a human-reviewed complete proof.`) : tr("主线论文还没有设定。", "No main-line paper is set yet.")}</p>
       </div>
       ${PAPER_GROUPS.map(group => {
@@ -1478,7 +1478,7 @@ function viewPaper(id, params) {
     </aside>`;
   const index = `
       <section class="reader-main reader-empty reader-index">
-        <p class="muted-text">${paper.file ? "" : tr("本站没有这份文献的文件（只托管许可允许的文件）。下面是它按章节排列的索引：每一节被哪些概念引用、对应哪些代码位置。", "This site has no file of this document (only files whose licence allows it are hosted). Below is its index by section: which concepts cite each section and which code anchors belong to it.")}${external ? ` ${tr("原文见右侧的原处链接。", "The original is behind the source link on the right.")}` : ""}</p>
+        <p class="muted-text">${paper.file ? "" : tr("本书没有这份文献的文件（只托管许可允许的文件）。下面是它按章节排列的索引：每一节被哪些概念引用、对应哪些代码位置。", "This site has no file of this document (only files whose licence allows it are hosted). Below is its index by section: which concepts cite each section and which code anchors belong to it.")}${external ? ` ${tr("原文见右侧的原处链接。", "The original is behind the source link on the right.")}` : ""}</p>
         <h2>${tr("章节索引", "Index by section")}</h2>
         ${sectionIndexHTML(paper, at)}
       </section>`;

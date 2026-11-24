@@ -36,7 +36,7 @@ U(F)\backslash U(\mathbb A_F)/K_f\ \cong\ \bigsqcup_{i=1}^c\Gamma_i\backslash U(
 
 ## 在本问题中的作用
 
-这条路线的提升链只用全定酉群 \(U(X_j)\)（[[iterated-theta-lifts]]）。由 (c)，\(U(X_j)\) 上的自守形式由有限多个类上的向量决定，群上的积分是按 \(1/|\Gamma_i|\) 加权的有限和，于是一次 theta 提升是可以写出来的矩阵（[[automorphic-forms-definite-unitary]]、[[column-chain]]）。在这样的群上 theta 积分是有限和，没有收敛问题；Siegel–Weil 公式在这里把有限和等同于 Eisenstein 级数的值，收敛的问题都留在 Eisenstein 级数一侧（[[global-theta-lift]]、[[lit-siegel-weil-definite]]）。路线取 CM 扩张 \(E/F\) 在一切有限位不分歧；宿主域含 \(\sqrt{-q}\) 与 \(\sqrt{-d}\)，\(q\equiv d\equiv3\pmod4\)，由命题 2 满足这一条件，由命题 1 它的最大全实子域的次数是偶数，与 \([E^+:\mathbb Q]=2n\) 一致（[[host]]）。这个条件使幺模格在每个有限位上局部唯一，质量公式不含局部修正因子（[[siegel-mass-formula]]）。
+这条路线的提升链只用全定酉群 \(U(X_j)\)（[[iterated-theta-lifts]]）。由 (c)，\(U(X_j)\) 上的自守形式由有限多个类上的向量决定，群上的积分是按 \(1/|\Gamma_i|\) 加权的有限和，于是一次 theta 提升是可以写出来的矩阵（[[automorphic-forms-definite-unitary]]、[[column-chain]]）。在这样的群上 theta 积分是有限和，没有收敛问题；Siegel–Weil 公式在这里把有限和等同于 Eisenstein 级数的值，收敛的问题都留在 Eisenstein 级数一侧（[[global-theta-lift]]、[[lit-siegel-weil-convergent]]）。路线取 CM 扩张 \(E/F\) 在一切有限位不分歧；宿主域含 \(\sqrt{-q}\) 与 \(\sqrt{-d}\)，\(q\equiv d\equiv3\pmod4\)，由命题 2 满足这一条件，由命题 1 它的最大全实子域的次数是偶数，与 \([E^+:\mathbb Q]=2n\) 一致（[[host]]）。这个条件使幺模格在每个有限位上局部唯一，质量公式不含局部修正因子（[[siegel-mass-formula]]）。
 
 ## 出处
 

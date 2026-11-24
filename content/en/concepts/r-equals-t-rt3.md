@@ -1,12 +1,12 @@
 ## Statement
 
-Notation as on [[plus-part-to-characters]], with \(\Psi=\eta\chi_{\mathrm{cyc}}^e\).
+Notation as on [[plus-part-to-characters]], with \(\Psi=\eta\chi_{\mathrm{cyc}}^i\).
 
 ### Host frames and (RT3)
 
-Let \(K=\mathbb Q(i)\), \(S\) the set of places dividing \(\ell N\) (with the infinite place), and \(\Gamma_S\) the quotient of \(G_{\mathbb Q}\) unramified outside \(S\). Consider representations with values in \(\mathrm{GL}_3\rtimes\{\pm1\}\): the group used to extend conjugate self-dual three-dimensional representations of \(G_K\) to \(G_{\mathbb Q}\), the sign part being given by the quadratic character \(\chi_4\) of \(K\). A **host frame** is a deformation problem of this kind whose residual object is the Eisenstein-type \(1\oplus\bar\Psi\oplus\bar\Psi^{-1}\), with chosen decomposition groups and local conditions at the places of \(S\) and a complex conjugation ([[l-adic-galois-representations]]). Points are sorted into types by their residual structure; points of type I are those whose residual structure is the one obtained from a Selmer class in Case I.
+Let \(K=\mathbb Q(\sqrt{-1})\), \(S\) the set of places dividing \(\ell N\) (with the infinite place), and \(\Gamma_S\) the quotient of \(G_{\mathbb Q}\) unramified outside \(S\). Consider representations with values in \(\mathrm{GL}_3\rtimes\{\pm1\}\): the group used to extend conjugate self-dual three-dimensional representations of \(G_K\) to \(G_{\mathbb Q}\), the sign part being given by the quadratic character \(\chi_4\) of \(K\). A **host frame** is a deformation problem of this kind whose residual object is the Eisenstein-type \(1\oplus\bar\Psi\oplus\bar\Psi^{-1}\), with chosen decomposition groups and local conditions at the places of \(S\) and a complex conjugation ([[l-adic-galois-representations]]). Points are sorted into types by their residual structure; points of type I are those whose residual structure is the one obtained from a Selmer class in Case I.
 
-(RT3): for an odd prime \(\ell\), \(\iota\colon\bar{\mathbb Q}_\ell\cong\mathbb C\), a coefficient ring \(\mathcal O\), \(N\), \(e\), \(\eta\) and data satisfying the host conditions, and for every host frame, there is a **marked element** \(g_1\in\Gamma_S\) such that for every universal deformation \((R,u)\):
+(RT3): for an odd prime \(\ell\), \(\iota\colon\bar{\mathbb Q}_\ell\cong\mathbb C\), a coefficient ring \(\mathcal O\), \(N\), \(i\), \(\eta\) and data satisfying the host conditions, and for every host frame, there is a **marked element** \(g_1\in\Gamma_S\) such that for every universal deformation \((R,u)\):
 
 1. the weight-zero part of \(R\) is finite over \(\mathcal O\);
 2. every \(\bar{\mathbb Q}_\ell\)-point \(r\) of type I is automorphic: \(r|_{G_K}\), twisted by \(\chi_{\mathrm{cyc}}^{-1}\), is attached to a regular algebraic conjugate self-dual cuspidal representation of \(\mathrm{GL}_3(\mathbb A_K)\).
@@ -15,7 +15,7 @@ This is a conclusion of \(R=\mathbb T\) type: the deformation ring is finite and
 
 ### Deriving (CV)
 
-Proposition. The extended hypothesis list \(H'\) ([[lg-to-counting-chain]]), effective finiteness (K) ([[effective-finiteness-k]]) and (RT3) imply the count (CV): there is \(C\) such that for \(t\)-large host data, \(\ell\in B_\psi\), \(e=1\) and \(\eta\in X_1\) with \(R_1(\ell,\eta)\le2^{c_2(\eta)}\), \(\log\ell\cdot V(1,\eta)\le(\ell N_h)^C\).
+Proposition. The extended hypothesis list \(H'\) ([[lg-to-counting-chain]]), effective finiteness (K) ([[effective-finiteness-k]]) and (RT3) imply the count (CV): there is \(C\) such that for \(t\)-large host data, \(\ell\in B_\psi\), \(i=1\) and \(\eta\in X_1\) with \(R_1(\ell,\eta)\le2^{c_2(\eta)}\), \(\log\ell\cdot V(1,\eta)\le(\ell N_h)^C\).
 
 The other branch, \(2^{c_2(\eta)}<R_1(\ell,\eta)\), is \((\mathrm C'\mathrm V)\); it uses only (K) and Poitou–Tate duality and is proved as Proposition 2 of [[pointwise-plus-bound]]. (RT3) and this proposition are theorems in the code {{status:code-review}}.
 
@@ -27,7 +27,7 @@ Judging from the statements of the lemmas in the code, the proof of (RT3) is org
 
 ## Examples
 
-Where the two branches of Case V divide. Take \(\psi=1\), so \(B_\psi=\{3,7\}\). For \(\ell=3\): \(\theta'\) has order at most \(2\), \(f\) is the order \(2\) of \(3\) modulo \(4\), \(n_0=v_2(3^2-1)=3\), and \(R_1=16\cdot3^2\cdot4^3=9216\); so (CV) treats the characters whose \(2\)-component has conductor at least \(2^{14}\). For \(\ell=7\): \(n_0=v_2(7^2-1)=4\), \(R_1=16\cdot7^2\cdot4^4=200704\), and the threshold is \(2^{18}\). The \(2\)-part of the conductor of a \(\chi\)-field goes up to \(2^{k+2}\), and on the windows \(2^k\approx x^{2+8\varepsilon}\); so most characters fall into the branch (CV), and \((\mathrm C'\mathrm V)\) only treats the finitely many characters with bounded \(2\)-conductor.
+Where the two branches of Case V divide. Take \(\psi=1\), so \(B_\psi=\{3,7\}\). For \(\ell=3\): \(\theta'\) has order at most \(2\), \(f\) is the order \(2\) of \(3\) modulo \(4\), \(n_0=v_2(3^2-1)=3\), and \(R_1=16\cdot3^2\cdot4^3=9216\); so (CV) treats the characters whose \(2\)-component has conductor at least \(2^{14}\). For \(\ell=7\): \(n_0=v_2(7^2-1)=4\), \(R_1=16\cdot7^2\cdot4^4=200704\), and the threshold is \(2^{18}\). The \(2\)-part of the conductor of a \(\chi\)-field goes up to \(2^{e+2}\), and on the windows \(2^e\approx x^{2+8\varepsilon}\); so most characters fall into the branch (CV), and \((\mathrm C'\mathrm V)\) only treats the finitely many characters with bounded \(2\)-conductor.
 
 ## Role in this problem
 

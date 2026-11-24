@@ -6,7 +6,7 @@ G^\Psi(\psi,y)=\sum_{n\le y}\Lambda(n)\,\psi(n)\Bigl(\frac yn-1\Bigr)+y\,\ell(\p
 \]
 其中 \(\psi(p^i)=|I_p|^{-1}\sum_{x\in I_p}\psi(i\sigma_p+x)\) 是陪集平均，\(\ell(\psi)\) 是任意常数。这一页说明这些函数何时就是 Dirichlet \(L\) 函数的平滑 Chebyshev 函数。
 
-设宿主满足 [[host-field-existence]] 中的 (R1)–(R4)，\(N=Q_Sqd\)，\(\mathrm{art}\colon(\mathbb Z/N)^\times\to\mathcal G\)。对 \(\mathcal G\) 的特征 \(\psi\)，\(\psi\circ\mathrm{art}\) 是模 \(N\) 的 Dirichlet 特征，记 \(\chi_\psi\) 为诱导它的唯一本原特征（[[primitive-character-conductor]]、[[induced-character]]）。
+设宿主满足 [[host-field-existence]] 中的 (HR1)–(HR4)，\(N=Q_Sqd\)，\(\mathrm{art}\colon(\mathbb Z/N)^\times\to\mathcal G\)。对 \(\mathcal G\) 的特征 \(\psi\)，\(\psi\circ\mathrm{art}\) 是模 \(N\) 的 Dirichlet 特征，记 \(\chi_\psi\) 为诱导它的唯一本原特征（[[primitive-character-conductor]]、[[induced-character]]）。
 
 定义（\(\ell\) 的相容性）。称常数族 \(\ell\) 与宿主**相容**，如果对每个非平凡特征 \(\psi\)，
 \[
@@ -17,7 +17,7 @@ G^\Psi(\psi,y)=\sum_{n\le y}\Lambda(n)\,\psi(n)\Bigl(\frac yn-1\Bigr)+y\,\ell(\p
 
 ## 陈述
 
-命题（Fourier 字典）。设宿主满足 (R1)–(R4)，\(I_p\) 与 \(\sigma_p\) 是惯性群与 Frobenius 元（\(\sigma_p\) 在模 \(I_p\) 的意义下确定）。对 \(\mathcal G\) 的每个特征 \(\psi\)：
+命题（Fourier 字典）。设宿主满足 (HR1)–(HR4)，\(I_p\) 与 \(\sigma_p\) 是惯性群与 Frobenius 元（\(\sigma_p\) 在模 \(I_p\) 的意义下确定）。对 \(\mathcal G\) 的每个特征 \(\psi\)：
 
 (a) 对每个 \(n\ge1\)，\(\psi(n)=\chi_\psi(n)\)；特别地，\(p\) 整除 \(\chi_\psi\) 的导子当且仅当 \(\psi\) 在 \(I_p\) 上非平凡；
 

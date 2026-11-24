@@ -28,15 +28,15 @@
 
 ### 扭与“中心”
 
-这一部用到的是带 Tate 扭的余不变量。设 \(\mu=0\)，\(X\cong\mathbb Z_p^\lambda\)，\(\gamma\) 在 \(X\) 上作用为矩阵 \(g\)，其特征值为 \(\alpha_1,\dots,\alpha_\lambda\)。对 \(u\in\mathbb Z_p^\times\)，\(X/(\gamma-u)X\) 有限时其长度是 \(v_p(\det(g-u))=\sum_iv_p(\alpha_i-u)\)（Smith 标准形）。把 \(u=\kappa^e\) 换成扭 \(e\)，\(\kappa=\chi_{\mathrm{cyc}}(\gamma)\in1+p\mathbb Z_p\)，并设 \(\alpha_i=\kappa^{s_i}\)，\(s_i\in\mathbb Z_p\)，则 \(v_p(\alpha_i-\kappa^e)=v_p(\log_p\kappa)+v_p(e-s_i)\)。所以长度是常数加上 \(\sum_iv_p(e-s_i)\)：只有当 \(e\) 在 \(p\) 进意义下靠近某个 \(s_i\) 时它才变大。这些 \(s_i\) 称为“中心”。
+这一部用到的是带 Tate 扭的余不变量。设 \(\mu=0\)，\(X\cong\mathbb Z_p^\lambda\)，\(\gamma\) 在 \(X\) 上作用为矩阵 \(g\)，其特征值为 \(\alpha_1,\dots,\alpha_\lambda\)。对 \(u\in\mathbb Z_p^\times\)，\(X/(\gamma-u)X\) 有限时其长度是 \(v_p(\det(g-u))=\sum_jv_p(\alpha_j-u)\)（Smith 标准形）。把 \(u=\kappa^i\) 换成扭 \(i\)，\(\kappa=\chi_{\mathrm{cyc}}(\gamma)\in1+p\mathbb Z_p\)，并设 \(\alpha_j=\kappa^{s_j}\)，\(s_j\in\mathbb Z_p\)，则 \(v_p(\alpha_j-\kappa^i)=v_p(\log_p\kappa)+v_p(i-s_j)\)。所以长度是常数加上 \(\sum_jv_p(i-s_j)\)：只有当 \(i\) 在 \(p\) 进意义下靠近某个 \(s_j\) 时它才变大。这些 \(s_j\) 称为“中心”。
 
 ## 例子
 
-\(K=\mathbb Q(\zeta_{37})\)，\(p=37\)。由 Kubota–Leopoldt \(p\) 进 \(L\) 函数与主猜想（Mazur–Wiles 定理），\(A_n\) 的 \(\omega^5\) 分量由 \(L_{37}(s,\omega^{32})\) 控制；它在 \(\mathbb Z_{37}\) 上有一个单零点，\(\lambda=1\)。计算一栏显示了这一点在扭上的影子：\(\mathbb Q\) 上 \(e\equiv31\pmod{36}\) 的 \(\text{Ш}^1_{37}(\mathbb Q,e)\) 的长度（由 Mazur–Wiles 定理，它是 \(v_{37}(B_{e+1}/(e+1))\)）在 \(e\le2659\) 中都是 \(1\)，只有 \(e\equiv283\pmod{1332}\) 时是 \(2\)，正是“常数加 \(v_p(e-s)\)”、只有一个中心的形状（[计算一栏](#/computations?at=sha-bernoulli)）。\(p\) 正则时（例如 \(p<37\)），\(\mathbb Q(\zeta_{p^{n+1}})\) 的类数都与 \(p\) 互素，\(\mu=\lambda=\nu=0\)。
+\(K=\mathbb Q(\zeta_{37})\)，\(p=37\)。由 Kubota–Leopoldt \(p\) 进 \(L\) 函数与主猜想（Mazur–Wiles 定理），\(A_n\) 的 \(\omega^5\) 分量由 \(L_{37}(s,\omega^{32})\) 控制；它在 \(\mathbb Z_{37}\) 上有一个单零点，\(\lambda=1\)。计算一栏显示了这一点在扭上的影子：\(\mathbb Q\) 上 \(i\equiv31\pmod{36}\) 的 \(\text{Ш}^1_{37}(\mathbb Q,i)\) 的长度（由 Mazur–Wiles 定理，它是 \(v_{37}(B_{i+1}/(i+1))\)）在 \(i\le2659\) 中都是 \(1\)，只有 \(i\equiv283\pmod{1332}\) 时是 \(2\)，正是“常数加 \(v_p(i-s)\)”、只有一个中心的形状（[计算一栏](#/computations?at=sha-bernoulli)）。\(p\) 正则时（例如 \(p<37\)），\(\mathbb Q(\zeta_{p^{n+1}})\) 的类数都与 \(p\) 互素，\(\mu=\lambda=\nu=0\)。
 
 ## 在本问题中的作用
 
-\(\text{Ш}\) 窗口界的证明在 \(\ell=2\) 与有限个小素数 \(\ell\) 处用分圆 \(\mathbb Z_\ell\) 塔。塔条件要求塔的 Iwasawa 模由至多 \(R\) 个元素生成（由 Ferrero–Washington 定理得到，[[ferrero-washington]]），由它推出 Iwasawa 界 (A)：扭 \(e\) 的长度不超过层的项加上一个与 \(\max_iv_\ell(e-s_i)\) 成正比的项，\(s_i\) 是至多 \(R\) 个中心（[[window-theorem-w]]）。这正是上面“中心”的形状，只是代码不把中心等同于特征幂级数的零点，而把它们当作陈述中的数据。至多 \(R\) 个中心给出至多 \(R\) 个例外扭；窗口引理选出的窗口使这些扭在窗口上都很小（不超过 \(x^\eta\)），它们再由有效有限性界处理（[[window-lemma]]、[[effective-finiteness-k]]）。中心的个数 \(R\) 必须与辅助素数 \(q,d\) 无关，Kida 公式是估计 \(\lambda\) 在扩张中如何变化的标准工具；代码用另一个论证得到这一一致性。
+\(\text{Ш}\) 窗口界的证明在 \(\ell=2\) 与有限个小素数 \(\ell\) 处用分圆 \(\mathbb Z_\ell\) 塔。塔条件要求塔的 Iwasawa 模由至多 \(R\) 个元素生成（由 Ferrero–Washington 定理得到，[[ferrero-washington]]），由它推出 Iwasawa 界 \((\mathrm{Iw})\)：扭 \(i\) 的长度不超过层的项加上一个与 \(\max_jv_\ell(i-s_j)\) 成正比的项，\(s_j\) 是至多 \(R\) 个中心（[[window-theorem-w]]）。这正是上面“中心”的形状，只是代码不把中心等同于特征幂级数的零点，而把它们当作陈述中的数据。至多 \(R\) 个中心给出至多 \(R\) 个例外扭；窗口引理选出的窗口使这些扭在窗口上都很小（不超过 \(x^\eta\)），它们再由有效有限性界处理（[[window-lemma]]、[[effective-finiteness-k]]）。中心的个数 \(R\) 必须与辅助素数 \(q,d\) 无关，Kida 公式是估计 \(\lambda\) 在扩张中如何变化的标准工具；代码用另一个论证得到这一一致性。
 
 ## 出处
 

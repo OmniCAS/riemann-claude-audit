@@ -72,7 +72,7 @@
 \[
 F(s)=-\frac{\zeta'}{\zeta}(s)\frac1{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1},
 \]
-命题 2 的展开式与 \(\frac1{s(s-1)}=\frac1{s-1}-1+O(s-1)\) 使它在 \(s=1\) 处全纯；对非主特征，\(-\frac{L'}{L}(s,\chi)\frac1{s(s-1)}+\frac{L'}{L}(1,\chi)\frac1{s-1}\) 由命题 3 在 \(s=1\) 处全纯（[[mellin-transform-chebyshev]]）。在 \(m\) 阶零点 \(\rho\) 处留数是 \(-m/\bigl(\rho(\rho-1)\bigr)\)，于是在实零点 \(\beta\in(0,1)\) 处留数是 \(m/\bigl(\beta(1-\beta)\bigr)>0\)（[[windowed-landau-criterion]]）。极点恰在零点处、都是单极点、实极点处留数为正，这正是 [[windowed-landau-criterion]] 所要的全部极点信息。选取辅助素数时（[宿主域与辅助素数](#/book/part-host)），\(G_\chi\) 的线性项 \(\frac{L'}{L}(1,\chi)x\) 的大小要单独估计（[[tail-and-log-derivative]]），所用的文献输入把 \(\frac{L'}{L}(1,\chi)\) 与零点和 \(\sum_\rho1/(1-\rho)\) 相比较（[[lit-log-derivative-at-one]]）。
+命题 2 的展开式与 \(\frac1{s(s-1)}=\frac1{s-1}-1+O(s-1)\) 使它在 \(s=1\) 处全纯；对非主特征，\(-\frac{L'}{L}(s,\chi)\frac1{s(s-1)}+\frac{L'}{L}(1,\chi)\frac1{s-1}\) 由命题 3 在 \(s=1\) 处全纯（[[mellin-transform-chebyshev]]）。在 \(m\) 阶零点 \(\rho\) 处留数是 \(-m/\bigl(\rho(\rho-1)\bigr)\)，于是在实零点 \(\beta\in(0,1)\) 处留数是 \(m/\bigl(\beta(1-\beta)\bigr)>0\)（[[windowed-landau-criterion]]）。极点恰在零点处、都是单极点、实极点处留数为正，这正是 [[windowed-landau-criterion]] 所要的全部极点信息。选取辅助素数时（[宿主域与辅助素数](#/book/part-host)），\(G_\chi\) 的线性项 \(\frac{L'}{L}(1,\chi)x\) 的大小要单独估计（[[tail-and-log-derivative]]），所用的文献输入把 \(\frac{L'}{L}(1,\chi)\) 与零点和 \(\sum_\rho1/(1-\rho)\) 相比较（[[lit-hecke-tate-functional-equation]]）。
 
 ## 常见误区
 

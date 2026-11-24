@@ -28,7 +28,7 @@ Hasse–Minkowski 中局部条件不可省：\(x^2+y^2-3z^2\) 在 \(\mathbb R\) 
 
 ## 在本问题中的作用
 
-这条路线的数据要求一族指定维数与符号差的 Hermite 空间，每个空间都带一个幺模格（[[hermitian-lattices]]、[[iterated-theta-lifts]]）：全定的 \(X_j\) 与 \(V_j\)；符号差为 \((r+jt-\lfloor\tfrac{m-j}2\rfloor,\lfloor\tfrac{m-j}2\rfloor)\) 的 \(Y_j\)，它在 \(j\le m-2\) 时不定，在 \(j=m-1,m\) 时定号；符号差为 \((k+j-1,m-j)\) 的 \(W_j\)，它在 \(j\le m-1\) 时不定，\(W_m\) 定号（[[hermitian-spaces]]）。路线取 CM 扩张在一切有限位不分歧（[[definite-unitary-groups]]），这时有限位上的幺模格迫使局部判别式平凡；由定理 3 (b)，空间只由维数与各实位的符号差决定，而 (c) 要求 \(q_v\) 为奇数的实位个数是偶数，在每个实位上取同一个符号差时，这由 \([F:\mathbb Q]\) 为偶数保证。路线从这些定理中只用到两个推论：Landherr 定理，以及命题 (HR)；后者用在幺模定号格的质量比的证明中（[[hermitian-representation-hr]]、[[siegel-mass-formula]]）。两者都只依赖二次扩张的 Hasse 范数定理：由它得到至少五元情形的定理 1，再得到 (HR) 与 Landherr 定理（[[lit-hasse-norm-quadratic]]、[[lit-landherr-theorem]]）。
+这条路线的数据要求一族指定维数与符号差的 Hermite 空间，每个空间都带一个幺模格（[[hermitian-lattices]]、[[iterated-theta-lifts]]）：全定的 \(X_j\) 与 \(V_j\)；符号差为 \((r+jt-\lfloor\tfrac{m-j}2\rfloor,\lfloor\tfrac{m-j}2\rfloor)\) 的 \(Y_j\)，它在 \(j\le m-2\) 时不定，在 \(j=m-1,m\) 时定号；符号差为 \((k+j-1,m-j)\) 的 \(W_j\)，它在 \(j\le m-1\) 时不定，\(W_m\) 定号（[[hermitian-spaces]]）。路线取 CM 扩张在一切有限位不分歧（[[definite-unitary-groups]]），这时有限位上的幺模格迫使局部判别式平凡；由定理 3 (b)，空间只由维数与各实位的符号差决定，而 (c) 要求 \(q_v\) 为奇数的实位个数是偶数，在每个实位上取同一个符号差时，这由 \([F:\mathbb Q]\) 为偶数保证。路线从这些定理中只用到两个推论：Landherr 定理，以及命题 (HR)；后者用在幺模定号格的质量比的证明中（[[hermitian-representation-hr]]、[[siegel-mass-formula]]）。两者都只依赖二次扩张的 Hasse 范数定理：由它得到至少五元情形的定理 1，再得到 (HR) 与 Landherr 定理（[[lit-global-artin-reciprocity]]、[[lit-hermitian-hasse-principle]]）。
 
 ## 出处
 

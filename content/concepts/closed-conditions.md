@@ -12,21 +12,21 @@ c\ge K_{\mathrm{pre}}\ (c\in c_{\mathrm{pre}}),\qquad c\ge K_{\mathrm{mid}}\bigl
 
 定义 3（闭条件）。设 \(P\) 是关于 \((\mathcal F,C_H)\) 的谓词。称 \(P\) 在族类 \(\mathcal C\) 上**闭**（closed），如果有 \(\varepsilon_1>0\)，使对每个 \(0<\varepsilon\le\varepsilon_1\) 有传送 \(K\)，凡参数为 \(\varepsilon\)、属于 \(\mathcal C\) 且 \((K,C_H)\) 大的族都满足 \(P(\mathcal F,C_H)\)。
 
-定义 4（设计类）。设 \(C_0>0\)。族类 \(\mathcal C\) 的**设计类** \(\mathrm{Des}(\mathcal C,C_0)\) 由 \(\mathcal C\) 中满足下列条件的族组成：\(D_\Gamma\) 光滑，即最终每个 \(D_\Gamma(u)\) 的素因子都不超过 \(2fN_m+1\)；扭是好的，即扭位处的数据满足一组整性条件（[Galois 侧](#/book/part-galois)）；对某个 \(C_H\) 满足选择条件 \(\mathrm{Ch}(C_0,C_H)\)，并满足两条大小条件 (Tu) 与 (D)。选择条件是七条最终成立的条件：厚集的下界；\(\tfrac12\delta_1n\le|T|\le2\delta_1n\)；坏顶很少；宿主的三个二阶特征 \(\chi_{-q},\chi_{-d},\chi_{qd}\) 满足 \(|G_\chi(x)|\le x^{1/2+\varepsilon}\)、\(|\tfrac{L'}L(1,\chi)|\le C_5\log x\)；宿主特征在细尺度上的界；\(C_0^{-1}\le d_u\Gamma^2/D_*\le C_0\)；\(C_0\Gamma^2x^{C_H}\le|W|\)。(Tu) 说最终 \(\log T_u\le C_{Tu}\,mL\)（并有下界）；(D) 说最终 \(\log D_\Gamma(u)\le C\,fN_m\log(fN_m)\)，\(N_m\) 是链顶层的秩。
+定义 4（设计类）。设 \(C_0>0\)。族类 \(\mathcal C\) 的**设计类** \(\mathrm{Des}(\mathcal C,C_0)\) 由 \(\mathcal C\) 中满足下列条件的族组成：\(D_\Gamma\) 光滑，即最终每个 \(D_\Gamma(u)\) 的素因子都不超过 \(2fN_m+1\)；扭是好的，即扭位处的数据满足一组整性条件（[Galois 侧](#/book/part-galois)）；对某个 \(C_H\) 满足选择条件 \(\mathrm{Ch}(C_0,C_H)\)，并满足两条大小条件 (Tu) 与 (Sz)。选择条件是七条最终成立的条件：厚集的下界；\(\tfrac12\delta_1n\le|T|\le2\delta_1n\)；坏顶很少；宿主的三个二阶特征 \(\chi_{-q},\chi_{-d},\chi_{qd}\) 满足 \(|G_\chi(x)|\le x^{1/2+\varepsilon}\)、\(|\tfrac{L'}L(1,\chi)|\le C_5\log x\)；宿主特征在细尺度上的界；\(C_0^{-1}\le d_u\Gamma_P^2/D_*\le C_0\)（\(\Gamma_P\) 是近正交中的常数，[[near-orthogonality-theorem-s]]）；\(C_0\Gamma_P^2x^{C_H}\le|W|\)。(Tu) 说最终 \(\log T_u\le C_{Tu}\,mL\)（并有下界）；(Sz) 说最终 \(\log D_\Gamma(u)\le C\,fN_m\log(fN_m)\)，\(N_m\) 是链顶层的秩。
 
-定义 5（设计存在）。称 \(\mathrm{DE}(\mathcal C,C_0)\) 成立，如果有 \(\varepsilon_0>0\)，使对每个 \(0<\varepsilon\le\varepsilon_0\) 与每个传送 \(K\)，有参数为 \(\varepsilon\) 的族 \(\mathcal F\in\mathcal C\) 与 \(C_H\ge0\)，使 \(\mathcal F\) 是 \((K,C_H)\) 大的，并满足 \(\mathrm{Ch}(C_0,C_H)\)、(Tu) 与 (D)。
+定义 5（设计存在）。称 \(\mathrm{DE}(\mathcal C,C_0)\) 成立，如果有 \(\varepsilon_0>0\)，使对每个 \(0<\varepsilon\le\varepsilon_0\) 与每个传送 \(K\)，有参数为 \(\varepsilon\) 的族 \(\mathcal F\in\mathcal C\) 与 \(C_H\ge0\)，使 \(\mathcal F\) 是 \((K,C_H)\) 大的，并满足 \(\mathrm{Ch}(C_0,C_H)\)、(Tu) 与 (Sz)。
 
 定义 6（设计选择与 Minkowski 可除性）。**Minkowski 数**是
 \[
 M(n)=\prod_{p\le n+1}p^{\sum_{k\ge0}\lfloor n/(p^k(p-1))\rfloor}.
 \]
-**Minkowski 可除性** (MD) 断言：对每个 \(n\)，\(\mathrm{GL}_n(\mathbb Q)\) 的每个有限子群的阶整除 \(M(n)\)；这是[[minkowski-finite-subgroups]]。**设计选择** \(\mathrm{DC}(\mathcal C,C_0,c_T)\) 与 \(\mathrm{DE}\) 形状相同，但所要的不是选择条件本身，而是可以直接选出的数据。它们是：选择条件中的厚集、\(|T|\)、坏顶、三个二阶特征的界与 \(C_0\Gamma^2x^{C_H}\le|W|\le C_0\Gamma^2x^{C_H}+1\)；辅助素数的条件，即 \(q\equiv3\pmod 8\) 与 \(d\equiv7\pmod{16}\) 是给定范围中的素数，\((\tfrac{-d}q)=1\)，并且 \((\tfrac{-d}p)=1\) 对一切 \(p\le x^{\varepsilon/5}\)（[[good-pair-of-primes]]）；**零点方盒**，即由 \(q\)、\(d\) 与模 \(8\) 的特征组成的辅助特征的 \(L\) 函数在 \(\operatorname{Re}s>1-\tfrac1{400}\)、\(|\operatorname{Im}s|\) 不超过给定高度的方盒中没有零点；\(D_\Gamma(u)\mid M(2fN_m)\)；两个辅助水平素数处的局部类型驯顺且互异；以及常数之间的关系 \(c_T(\varepsilon,C_{YL})\le C_{Tu}\)、\(C_F=C_H\)、\(C_{YL}\le9\)。
+**Minkowski 可除性** (MD) 断言：对每个 \(n\)，\(\mathrm{GL}_n(\mathbb Q)\) 的每个有限子群的阶整除 \(M(n)\)；这是[[minkowski-finite-subgroups]]。**设计选择** \(\mathrm{DC}(\mathcal C,C_0,c_T)\) 与 \(\mathrm{DE}\) 形状相同，但所要的不是选择条件本身，而是可以直接选出的数据。它们是：选择条件中的厚集、\(|T|\)、坏顶、三个二阶特征的界与 \(C_0\Gamma_P^2x^{C_H}\le|W|\le C_0\Gamma_P^2x^{C_H}+1\)；辅助素数的条件，即 \(q\equiv3\pmod 8\) 与 \(d\equiv7\pmod{16}\) 是给定范围中的素数，\((\tfrac{-d}q)=1\)，并且 \((\tfrac{-d}p)=1\) 对一切 \(p\le x^{\varepsilon/5}\)（[[good-pair-of-primes]]）；**零点方盒**，即由 \(q\)、\(d\) 与模 \(8\) 的特征组成的辅助特征的 \(L\) 函数在 \(\operatorname{Re}s>1-\tfrac1{400}\)、\(|\operatorname{Im}s|\) 不超过给定高度的方盒中没有零点；\(D_\Gamma(u)\mid M(2fN_m)\)；两个辅助水平素数处的局部类型驯顺且互异；以及常数之间的关系 \(c_T(\varepsilon,C_{YL})\le C_{Tu}\)、族自己的词数指数等于 \(C_H\)、\(C_{YL}\le9\)。
 
 命题 1（闭性的运算）。(a) 若 \(P,Q\) 在 \(\mathcal C\) 上闭，则 \(P\wedge Q\) 闭。(b) 若 \(P\) 闭，且对 \(\varepsilon>0\) 有 \(P\Rightarrow Q\)，则 \(Q\) 闭。(c) 在 \(\mathcal C\) 上闭的谓词在 \(\mathcal C\) 的每个子类上闭。(d) 对 \(\mathcal C\) 的每个族都成立的谓词在 \(\mathcal C\) 上闭。
 
 引理 2。\(\log M(n)\le2n\log(2n)\)；因此对 \(y\ge2\)，\(\log M(2y)\le12\,y\log y\)。
 
-命题 3（由设计选择得到设计存在）。设 \(\mathrm{DC}(\mathcal C,C_0,c_T)\) 成立，并且下面三个条件在 \(\mathcal C\) 上闭：蕴含 \(c_T(\varepsilon,C_{YL})\le C_{Tu}\Rightarrow\)(Tu)；比例条件 \(C_0^{-1}\le d_u\Gamma^2/D_*\le C_0\)；蕴含“零点方盒、辅助素数的条件与三个二阶特征的界推出细尺度上的界”。则 \(\mathrm{DE}(\mathcal C,C_0)\) 成立。
+命题 3（由设计选择得到设计存在）。设 \(\mathrm{DC}(\mathcal C,C_0,c_T)\) 成立，并且下面三个条件在 \(\mathcal C\) 上闭：蕴含 \(c_T(\varepsilon,C_{YL})\le C_{Tu}\Rightarrow\)(Tu)；比例条件 \(C_0^{-1}\le d_u\Gamma_P^2/D_*\le C_0\)；蕴含“零点方盒、辅助素数的条件与三个二阶特征的界推出细尺度上的界”。则 \(\mathrm{DE}(\mathcal C,C_0)\) 成立。
 
 ## 证明
 
@@ -34,7 +34,7 @@ M(n)=\prod_{p\le n+1}p^{\sum_{k\ge0}\lfloor n/(p^k(p-1))\rfloor}.
 
 引理 2。先证 \(M(n)\mid(2n)!\)。由 Legendre 公式，\(p\) 在 \((2n)!\) 中的指数是 \(\sum_{k\ge0}\lfloor 2n/p^{k+1}\rfloor\)。因为 \(p/(p-1)\le2\)，\(n/(p^k(p-1))=\frac n{p^{k+1}}\cdot\frac p{p-1}\le\frac{2n}{p^{k+1}}\)，取整后逐项比较，\(p\) 在 \(M(n)\) 中的指数 \(\sum_{k\ge0}\lfloor n/(p^k(p-1))\rfloor\) 不超过它在 \((2n)!\) 中的指数。于是 \(\log M(n)\le\log(2n)!\le\log(2n)^{2n}=2n\log(2n)\)。第二个不等式：\(\log M(2y)\le4y\log(4y)=4y(2\log2+\log y)\le12\,y\log y\)，因为 \(y\ge2\) 时 \(\log2\le\log y\)。∎
 
-命题 3。设 \(\mathrm{DC}\) 的阈值是 \(\varepsilon_0\)，三个闭条件的合取（命题 1 (a)）的阈值是 \(\varepsilon_1\)。设 \(0<\varepsilon\le\min(\varepsilon_0,\varepsilon_1)\)，给定传送 \(K\)。三个闭条件给出传送 \(K'\)。把 \(\mathrm{DC}\) 用于 \(K\sqcup K'\)，得到族 \(\mathcal F\in\mathcal C\) 与 \(C_H\ge0\)，\(\mathcal F\) 是 \((K\sqcup K',C_H)\) 大的，并带有全部设计选择。由命题 1 (a) 的证明，\(\mathcal F\) 是 \((K,C_H)\) 大的，也是 \((K',C_H)\) 大的；后者使三个条件对 \(\mathcal F\) 成立。于是：由 \(c_T\le C_{Tu}\) 得 (Tu)；比例条件直接得到；由零点方盒、辅助素数的条件与三个二阶特征的界得细尺度上的界。这样选择条件的七条齐了。最后，\(D_\Gamma(u)\) 是正整数且整除 \(M(2fN_m)\)，所以 \(\log D_\Gamma(u)\le\log M(2fN_m)\le12\,fN_m\log(fN_m)\)（引理 2，\(y=fN_m\ge2\)），这是常数 \(12\) 的 (D)。∎
+命题 3。设 \(\mathrm{DC}\) 的阈值是 \(\varepsilon_0\)，三个闭条件的合取（命题 1 (a)）的阈值是 \(\varepsilon_1\)。设 \(0<\varepsilon\le\min(\varepsilon_0,\varepsilon_1)\)，给定传送 \(K\)。三个闭条件给出传送 \(K'\)。把 \(\mathrm{DC}\) 用于 \(K\sqcup K'\)，得到族 \(\mathcal F\in\mathcal C\) 与 \(C_H\ge0\)，\(\mathcal F\) 是 \((K\sqcup K',C_H)\) 大的，并带有全部设计选择。由命题 1 (a) 的证明，\(\mathcal F\) 是 \((K,C_H)\) 大的，也是 \((K',C_H)\) 大的；后者使三个条件对 \(\mathcal F\) 成立。于是：由 \(c_T\le C_{Tu}\) 得 (Tu)；比例条件直接得到；由零点方盒、辅助素数的条件与三个二阶特征的界得细尺度上的界。这样选择条件的七条齐了。最后，\(D_\Gamma(u)\) 是正整数且整除 \(M(2fN_m)\)，所以 \(\log D_\Gamma(u)\le\log M(2fN_m)\le12\,fN_m\log(fN_m)\)（引理 2，\(y=fN_m\ge2\)），这是常数 \(12\) 的 (Sz)。∎
 
 ## 例子
 
@@ -44,7 +44,7 @@ Minkowski 数的前几个值：\(M(1)=2\)，\(M(2)=24\)，\(M(3)=48\)，\(M(4)=5
 
 ## 在本问题中的作用
 
-闭条件与设计存在是[[assembly-theorem]]的语言：链接条件各自在设计类上闭，合取之后仍闭（命题 1），设计存在给出一个足够大的族，于是它同时满足全部链接条件。设计选择是[[master-hypothesis-list]]的一个分量；Minkowski 的定理在这里只用一次，给出 (D)。在[[shape-theorem]]中，设计选择对族类 \(\mathcal A\cap C_G(\lambda)\) 给出，宿主的供给在这里进入。
+闭条件与设计存在是[[assembly-theorem]]的语言：链接条件各自在设计类上闭，合取之后仍闭（命题 1），设计存在给出一个足够大的族，于是它同时满足全部链接条件。设计选择是[[master-hypothesis-list]]的一个分量；Minkowski 的定理在这里只用一次，给出 (Sz)。在[[shape-theorem]]中，设计选择对族类 \(\mathcal A\cap C_G(\lambda)\) 给出，宿主的供给在这里进入。
 
 ## 出处
 

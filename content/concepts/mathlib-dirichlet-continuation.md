@@ -1,6 +1,6 @@
 ## 陈述
 
-在本站固定的 Mathlib 版本中，文件 `Mathlib/NumberTheory/LSeries/DirichletContinuation.lean` 对每个 \(N\ge1\)（Lean 写作实例参数 `[NeZero N]`）与每个模 \(N\) 的 [[dirichlet-character|Dirichlet 特征]] \(\chi\)（本原与否均可）证明了下面几件事。记 \(L(s,\chi)\) 为 `DirichletCharacter.LFunction χ s`（[[mathlib-dirichlet-l-function]]）。
+在本书固定的 Mathlib 版本中，文件 `Mathlib/NumberTheory/LSeries/DirichletContinuation.lean` 对每个 \(N\ge1\)（Lean 写作实例参数 `[NeZero N]`）与每个模 \(N\) 的 [[dirichlet-character|Dirichlet 特征]] \(\chi\)（本原与否均可）证明了下面几件事。记 \(L(s,\chi)\) 为 `DirichletCharacter.LFunction χ s`（[[mathlib-dirichlet-l-function]]）。
 
 1. **延拓。** \(L(\cdot,\chi)\) 是 \(\mathbb C\to\mathbb C\) 的全函数，构造为 Hurwitz \(\zeta\) 函数的线性组合；当 \(\operatorname{Re}s>1\) 时它等于级数 \(\sum_{n\ge1}\chi(n)n^{-s}\)（`LFunction_eq_LSeries`）。若 \(\chi\neq1\)，它在 \(\mathbb C\) 上处处可微（`differentiable_LFunction`）；一般地，只要 \(s\neq1\) 或 \(\chi\neq1\)，它在 \(s\) 处可微（`differentiableAt_LFunction`）。模 1 时它就是 \(\zeta\)（`LFunction_modOne_eq`）。
 2. **改变模数。** 若 \(M\mid N\)，\(\chi\) 是模 \(M\) 的特征，\(\chi_N\) 是它诱导的模 \(N\) 的特征，则在 \(\chi\neq1\) 或 \(s\neq1\) 时
@@ -38,9 +38,9 @@ Mathlib 不是从级数出发、一步步延拓，而是先对 \(\mathbb Z/N\mat
 
 ## 在本问题中的作用
 
-**末端只用这些事实。** 本站在 comparator 中核验的末端推导（[[endgame-reduction]]）只导入 Mathlib，用到的 \(L\) 函数事实全部来自上面几条：模 1 给出 \(\zeta\)、改变模数的 Euler 因子关系、\(L=\Lambda/\gamma_\chi\)、本原特征的函数方程 {{status:certified}}。它们连同 \(\zeta\) 的函数方程与 \(\Gamma\) 的性质，编号为[[endgame-reduction|标准事实 (M1)–(M10)]]。第 5 条不在本站的证明中；它对 \(\zeta\) 的形式 `riemannZeta_ne_zero_of_one_le_re`（同一文件）被归档中 RH 的第二条推导用到（[[rh-from-right-half-plane]]）{{status:code-review}}。
+**末端只用这些事实。** 本书在 comparator 中核验的末端推导（[[endgame-reduction]]）只导入 Mathlib，用到的 \(L\) 函数事实全部来自上面几条：模 1 给出 \(\zeta\)、改变模数的 Euler 因子关系、\(L=\Lambda/\gamma_\chi\)、本原特征的函数方程 {{status:certified}}。它们连同 \(\zeta\) 的函数方程与 \(\Gamma\) 的性质，编号为[[endgame-reduction|标准事实 (M1)–(M10)]]。第 5 条不在本书的证明中；它对 \(\zeta\) 的形式 `riemannZeta_ne_zero_of_one_le_re`（同一文件）被归档中 RH 的第二条推导用到（[[rh-from-right-half-plane]]）{{status:code-review}}。
 
-**最终陈述只需要这一个文件。** 四个最终命题（[[statements-file]]）用到的 Mathlib 名字 `riemannZeta`、`DirichletCharacter`、`DirichletCharacter.LFunction`、`DirichletCharacter.IsPrimitive` 都可经由这个文件得到：它导入 `LSeries.ZMod`，后者导入 `LSeries.RiemannZeta`。归档的 `Statements.lean` 写的是 `import Mathlib`；社区仓库的一个合并请求说明，把这一行收窄为 `import Mathlib.NumberTheory.LSeries.DirichletContinuation`，定义一字不改。本站没有逐行核对社区版的文件 {{status:unverified}}。
+**最终陈述只需要这一个文件。** 四个最终命题（[[main-file]]）用到的 Mathlib 名字 `riemannZeta`、`DirichletCharacter`、`DirichletCharacter.LFunction`、`DirichletCharacter.IsPrimitive` 都可经由这个文件得到：它导入 `LSeries.ZMod`，后者导入 `LSeries.RiemannZeta`。归档的 `Statements.lean` 写的是 `import Mathlib`；社区仓库的一个合并请求说明，把这一行收窄为 `import Mathlib.NumberTheory.LSeries.DirichletContinuation`，定义一字不改。本书没有逐行核对社区版的文件 {{status:unverified}}。
 
 **它决定了陈述的含义。** 最终陈述 (S2)–(S4) 中的 \(L(s,\chi)\) 就是这里的 `LFunction`：对一切特征定义，在带内是真正的解析延拓，而不是在 \(\operatorname{Re}s\le1\) 上取 0 的 `LSeries`（[[statement-faithfulness]]）。
 
@@ -52,7 +52,7 @@ Mathlib 不是从级数出发、一步步延拓，而是先对 \(\mathbb Z/N\mat
 
 ## 出处
 
-- Mathlib（本站固定版本：提交 `0df444a360eaa60ab8c11dca51a86af692955474`，tag v4.33.1，与归档相同）：`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`（`LFunction`、`LFunction_eq_LSeries`、`differentiableAt_LFunction`、`differentiable_LFunction`、`LFunction_modOne_eq`、`LFunction_changeLevel`、`gammaFactor`、`completedLFunction`、`LFunction_eq_completed_div_gammaFactor`、`rootNumber`、`IsPrimitive.completedLFunction_one_sub`）；`Mathlib/NumberTheory/LSeries/Nonvanishing.lean`（`LFunction_ne_zero_of_one_le_re`、`riemannZeta_ne_zero_of_one_le_re`）；`Mathlib/NumberTheory/LSeries/ZMod.lean`（导入 `LSeries.RiemannZeta`）；`Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean`（`Gammaℝ`、`Gammaℝ_eq_zero_iff`）。
+- Mathlib（本书固定版本：提交 `0df444a360eaa60ab8c11dca51a86af692955474`，tag v4.33.1，与归档相同）：`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`（`LFunction`、`LFunction_eq_LSeries`、`differentiableAt_LFunction`、`differentiable_LFunction`、`LFunction_modOne_eq`、`LFunction_changeLevel`、`gammaFactor`、`completedLFunction`、`LFunction_eq_completed_div_gammaFactor`、`rootNumber`、`IsPrimitive.completedLFunction_one_sub`）；`Mathlib/NumberTheory/LSeries/Nonvanishing.lean`（`LFunction_ne_zero_of_one_le_re`、`riemannZeta_ne_zero_of_one_le_re`）；`Mathlib/NumberTheory/LSeries/ZMod.lean`（导入 `LSeries.RiemannZeta`）；`Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean`（`Gammaℝ`、`Gammaℝ_eq_zero_iff`）。
 - Davenport 2000（*Multiplicative Number Theory*）：本原特征的函数方程与根数；\(L(1,\chi_{-4})=\pi/4\)。
 - 本仓库：`lean/Solution/Endgame.lean`（末端推导所用的引理）。
 - 社区仓库（repo-community）合并请求 #8，<https://github.com/leanprover-community/riemann-hypothesis/pull/8>：把 `Statements.lean` 的导入收窄为 `Mathlib.NumberTheory.LSeries.DirichletContinuation`。

@@ -34,7 +34,7 @@
 - `Formalism/HermitianCurvature/…/CutCptCopy.lean`：命令 `cpt_copy_thms` 用 `addDecl` 把一批定义与定理改名复制（替换其中的常量名），只在 `CutMainCpt.lean` 调用一次；`addDecl` 把声明交给内核检查。
 - `Formalism/LocalToGlobal/NumberFieldFamilies/OwnStruct.lean`：策略 `kcopy` 按结构体字段重组证明项；`#kcopy_probe` 只打印信息。
 - `Formalism/LocalToGlobal/IndefiniteReal/HeckeNonvanishing/Imports.lean`：策略 `kexactB` 把阐释后的项直接赋给目标，跳过阐释器的类型检查；它经由 `kc%`、`kd%` 等小宏在 67 个文件中使用。
-- 约 30 处 `run_tac Lean.Elab.Tactic.liftMetaTactic (… revertAll …)` 与 2 处 `run_tac do`；两处中有一处把一个假设直接赋给目标。
+- 30 处 `run_tac Lean.Elab.Tactic.liftMetaTactic (… revertAll …)` 与 2 处 `run_tac do`，共 32 处；两处中有一处把一个假设直接赋给目标。
 - 一个 `@[positivity]` 扩展。
 
 对 `kexactB` 与直接赋值的证明，阐释器不检查，内核是唯一的检查；以上没有一处关闭或绕过内核检查 {{status:code-review}}。社区的审查笔记记下了同样的情况 {{status:code-review}}。

@@ -6,7 +6,7 @@
 
 定义（节点与参数的条件）。设 \(x\ge3\)，\(\eta',\theta\ge0\)，\(X',b'>0\)。
 
-(N1) 顶的权：\(|a_t/b-x|\le1\)（\(t\in T\)）。
+(N1) 顶的权：\(|a_\tau/b-x|\le1\)（\(\tau\in T\)）。
 
 (N2) 厚节点：对相对于 \(u_0\) 为厚的 \(\rho\)，\(b\le w(u_0,j,\rho)\le b+\eta'\)。
 
@@ -30,7 +30,7 @@
 
 (ii) 若 \(b_1=\lceil b'/(xn)\rceil\)，或 \(b'\le b_1-\lfloor b'/x\rfloor\le\tfrac54b'\)，则 \(0<w_j\le2b'\)；
 
-(iii) 若 \(a\le a_t\le a+a/(kx^{13})\)（\(k\ge1\)），则 \(|a_t/b-x|\le1\)；
+(iii) 若 \(a\le a_\tau\le a+a/(kx^{13})\)（\(k\ge1\)），则 \(|a_\tau/b-x|\le1\)；
 
 (iv) \(b'X'=xb\)，并且 \(\theta=\exp(-x^{\varepsilon/8})\) 满足 \(2f(x+1)\theta\le1/x\)。
 
@@ -44,7 +44,7 @@
 
 ## 证明
 
-命题 1。\(n,m,h_0,W\) 都以 \(x\) 的幂为界，而 \(b,b'\) 与 \(1/\theta\) 比 \(x\) 的任何幂增长都快；取 \(x_0\) 使下面用到的比较成立。(i) \(w_j\ge\lceil b\rceil\ge b\)，\(w_j\le\lceil b\rceil+W-1+(m-\tfrac12)h_0\le b+W+mh_0\)；\(12n(x+1)x\,\eta'\) 以 \(x\) 的幂为界，至多为 \(b\)。(ii) 第一种情形 \(w_j\le b'/(xn)+1+mh_0\le2b'\)；第二种情形 \(b_1\le\tfrac54b'+b'/x\)，\(w_j\le b'(\tfrac54+\tfrac1x)+mh_0\le2b'\)；两种情形 \(w_j>0\)。(iii) \(0\le a_t/b-x\le x/(kx^{13})\le1\)。(iv) 前者是 \(b'\) 的定义，后者因为 \(4n(x+1)x\le\exp(x^{\varepsilon/8})\) 对大的 \(x\) 成立。
+命题 1。\(n,m,h_0,W\) 都以 \(x\) 的幂为界，而 \(b,b'\) 与 \(1/\theta\) 比 \(x\) 的任何幂增长都快；取 \(x_0\) 使下面用到的比较成立。(i) \(w_j\ge\lceil b\rceil\ge b\)，\(w_j\le\lceil b\rceil+W-1+(m-\tfrac12)h_0\le b+W+mh_0\)；\(12n(x+1)x\,\eta'\) 以 \(x\) 的幂为界，至多为 \(b\)。(ii) 第一种情形 \(w_j\le b'/(xn)+1+mh_0\le2b'\)；第二种情形 \(b_1\le\tfrac54b'+b'/x\)，\(w_j\le b'(\tfrac54+\tfrac1x)+mh_0\le2b'\)；两种情形 \(w_j>0\)。(iii) \(0\le a_\tau/b-x\le x/(kx^{13})\le1\)。(iv) 前者是 \(b'\) 的定义，后者因为 \(4n(x+1)x\le\exp(x^{\varepsilon/8})\) 对大的 \(x\) 成立。
 
 \(W\) 是宿主域中单位根的个数：\(\mathbb Q(\zeta_W)\subseteq E\)，所以 \(\varphi(W)\le4n\)，又 \(\varphi(W)\ge\sqrt{W/2}\)，故 \(W\le32n^2\)。
 
@@ -68,7 +68,7 @@
 
 ## 在本问题中的作用
 
-这些条件是核心不等式的假设：(N1)–(N3) 让厚位处的样本点 \(a_t/w\) 落在 \(x\) 附近，(CW) 使细位处与厚节点移动的误差合起来不超过 \(2b/x\)，除以厚样本的权重后是 \(4x^{\varepsilon-1}\)，属于指数账目中的 \(\tfrac3{13}\) 部分（[[core-inequality]]、[[window-inequality-at-point]]）。命题 1 说明节点可以这样选；(TS) 由宿主的选取保证（[[good-host-conditions]] 的 (G4)）。
+这些条件是核心不等式的假设：(N1)–(N3) 让厚位处的样本点 \(a_\tau/w\) 落在 \(x\) 附近，(CW) 使细位处与厚节点移动的误差合起来不超过 \(2b/x\)，除以厚样本的权重后是 \(4x^{\varepsilon-1}\)，属于指数账目中的 \(\tfrac3{13}\) 部分（[[core-inequality]]、[[window-inequality-at-point]]）。命题 1 说明节点可以这样选；(TS) 由宿主的选取保证（[[good-host-conditions]] 的 (G4)）。
 
 命题 2 记录的是代价。成本窗口把 \(\theta\) 压到 \(x^{-4-8\varepsilon}\) 以下，细尺度条件因而要求对宿主的每个特征（包括平凡特征）在 \(\exp(x^{\varepsilon/3})\) 以上有相对误差极小的素数定理型估计；导子 \(Q_Sqd\) 的大小使经典方法在指数上只留出 \(\tfrac\varepsilon{120}\) 的余量。另一方面，细位处检验到 \(X''\) 的素数幂：记账中的局部超出量包括这些位处，损失的界 (A1) 必须对它们成立（[[seven-inequalities]]）。这些极端的参数能否与余项大小、误差窗口与斜率假设同时被实际的格满足，是几何核心的问题，这里只核对了算术上的相容性 {{status:unverified}}。
 

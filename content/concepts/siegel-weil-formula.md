@@ -31,7 +31,7 @@ E(g,s_0,\Phi_\phi)=\kappa\,I(g,\phi),\qquad \kappa=\begin{cases}1,&n<m,\\2,&m\le
 
 Siegel 公式说，一个亏格的平均表示数由局部数据决定：这是“局部决定整体”的典型，也是 theta 级数与 Eisenstein 级数之间最基本的联系。
 
-在证明路线里，上面的定理（定号的 \(V\)、\(U(n,n)\)、\(s_0=\tfrac{m-n}2\)、\(\kappa\in\{1,2\}\)）以这个形式作为文献定理出现（[[lit-siegel-weil-definite]]、[[lit-siegel-weil-convergent]]）。它有两个用处。其一是在 [Seesaw 恒等式与整结构](#/book/part-seesaw) 一部，作为比较两个 theta 积分的陈述的输入（[[theta-integral-agreement]]、[[unitary-group-hypotheses]]）；那个比较本身不是 Siegel–Weil 公式的特例，因为其中的群 \(U(W)\) 在无穷处近乎定号，不是拟分裂的。其二是通过 Rallis 内积公式得到定号酉群之间稳定范围内 theta 提升的非零性，用于 [Galois 侧](#/book/part-galois) 的构造（[[rallis-inner-product-formula]]、[[theta-lift-nonvanishing]]）。阿基米德侧的格点计数也把 Siegel 质量公式与 Siegel–Weil 公式列为预期的输入（[[package-pc5-lattice-counting]]）。
+在证明路线里，上面的定理（定号的 \(V\)、\(U(n,n)\)、\(s_0=\tfrac{m-n}2\)、\(\kappa\in\{1,2\}\)）以这个形式作为文献定理出现（[[lit-siegel-weil-convergent]]）。它有两个用处。其一是在 [Seesaw 恒等式与整结构](#/book/part-seesaw) 一部，作为比较两个 theta 积分的陈述的输入（[[theta-integral-agreement]]、[[unitary-group-hypotheses]]）；那个比较本身不是 Siegel–Weil 公式的特例，因为其中的群 \(U(W)\) 在无穷处近乎定号，不是拟分裂的。其二是通过 Rallis 内积公式得到定号酉群之间稳定范围内 theta 提升的非零性，用于 [Galois 侧](#/book/part-galois) 的构造（[[rallis-inner-product-formula]]、[[theta-lift-nonvanishing]]）。阿基米德侧的格点计数也把 Siegel 质量公式与 Siegel–Weil 公式列为预期的输入（[[package-pc5-lattice-counting]]）。
 
 ## 出处
 

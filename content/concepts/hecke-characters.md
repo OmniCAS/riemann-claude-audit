@@ -30,7 +30,7 @@ L_F(0,\eta)=\tfrac12\cdot\tfrac13=\tfrac16,\quad\zeta_F(-1)=\bigl(-\tfrac1{12}\b
 
 ## 在本问题中的作用
 
-酉对偶对的 Weil 表示要选取分裂特征：\(E\) 的 Hecke 特征 \(\chi\)，它在 \(\mathbb A_F^\times\) 上的限制等于 \(\eta_{E/F}\) 的某个幂（[[metaplectic-splitting-unitary]]、[[weil-representation]]）；路线中记录的扭按位记录这样的特征，seesaw 恒等式中的周期与所选的特征无关（[[seesaw-bessel-idea]]）。复乘椭圆曲线的 Galois 作用由 \(\mathbb Q(\sqrt{-d})\) 上的代数 Hecke 特征给出（[[cm-hecke-characters]]）。质量公式中的数是 \(L_F(1-j,\eta^j)\)（[[siegel-mass-formula]]）。宿主域的 Dedekind zeta 函数分解为 Dirichlet \(L\) 函数之积，路线只对这些因子作陈述；一般 Hecke \(L\) 函数的黎曼猜想不在路线声称的陈述之内（[[extended-riemann-hypothesis]]）。
+酉对偶对的 Weil 表示要选取分裂特征：\(E\) 的 Hecke 特征 \(\chi\)，它在 \(\mathbb A_F^\times\) 上的限制等于 \(\eta_{E/F}\) 的某个幂（[[lit-metaplectic-representation]]、[[weil-representation]]）；路线中记录的扭按位记录这样的特征，seesaw 恒等式中的周期与所选的特征无关（[[seesaw-bessel-idea]]）。复乘椭圆曲线的 Galois 作用由 \(\mathbb Q(\sqrt{-d})\) 上的代数 Hecke 特征给出（[[cm-hecke-characters]]）。质量公式中的数是 \(L_F(1-j,\eta^j)\)（[[siegel-mass-formula]]）。宿主域的 Dedekind zeta 函数分解为 Dirichlet \(L\) 函数之积，路线只对这些因子作陈述；一般 Hecke \(L\) 函数的黎曼猜想不在路线声称的陈述之内（[[extended-riemann-hypothesis]]）。
 
 ## 出处
 

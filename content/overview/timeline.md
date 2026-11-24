@@ -1,4 +1,4 @@
-按时间（UTC）排列的事件：公告与源码、第一天的编译与独立检查器、社区仓库与联合声明、导读与重构、MIT 的核验记录与本站的核验。本页只记录有记录的事实；三种状态严格分开：本站 comparator 认证、第三方核验（本站未复现）、尚未核验的数学（文字重构或未追踪）。各来源怎样表述同一件事，见[核验现状](#/verification-status)。每一条的原始来源按日期写在本页的出处里。
+按时间（UTC）排列的事件：公告与源码、第一天的编译与独立检查器、社区仓库与联合声明、导读与重构、MIT 的核验记录与本书的核验。本页只记录有记录的事实；机器检查与数学追踪严格分开：机器检查一轴是本书的 comparator 认证与第三方核验（本书未复现），书面证明一轴是文字重构、代码审查与未追踪。各来源怎样表述同一件事，见[核验现状](#/verification-status)。每一条的原始来源按日期写在本页的出处里。
 
 ## 一览
 
@@ -28,7 +28,7 @@
 | 11-22 02:29–04:16 | MIT：与 Robin 判据的独立形式化合并，得到不含 \(\zeta\) 的 Robin 与 Lagarias 不等式 | {{status:third-party}} |
 | 11-22 13:22 | 以独立写成的 RH 与 GRH 陈述为 challenge 的 con-leche `--compare` 通过（单一报告） | {{status:third-party}} |
 | 11-22 14:09 | 社区仓库升级到 Lean 与 Mathlib v4.36.0，删去 15,068 个不可达文件；陈述文件不变 | {{status:third-party}} |
-| 11-22 | 本站：下载并核对哈希、静态审查源码、用 comparator 核验末端推导 | {{status:certified}} |
+| 11-22 | 本书：下载并核对哈希、静态审查源码、用 comparator 核验末端推导 | {{status:certified}} |
 | 11-22 16:20 | MIT 记录最近一次更新：`lake comparator` 全流程与官方内核对完整导出仍在运行 | {{status:third-party}} |
 | 11-22 16:50 | 一位核验者：两次 `--compare` 通过可算更强的证据，跑 `lake comparator` 的理由主要是文化上的 | — |
 
@@ -48,11 +48,11 @@
 
 ## 导读与重构
 
-从 11-20 晚到 11-22，出现了十余份导读、重构与蓝图：一份 11 页的架构导读与一本中英双语的科普书（11-20），一份逐步给出代码位置的 54 页读者导读与一份 137 页的长篇讲解（11-21 至 22），只做 \(\zeta\) 的 164 页导读与 73 页的文献归属笔记（11-21 晚），以及本站的主线论文：一份 67 页的端到端重构，11-21 21:14 最后一次提交 {{status:paper}}。它们都由 AI 大量参与写成，都没有经过外部审阅；目前还没有经人审阅的完整自然语言证明 {{status:unverified}}。同日公布的另一份 940 页 GRH 证明尝试路线完全不同，不是这份开发的导读 {{status:unverified}}。各份文本与它们覆盖的部分见[文献](#/papers)。
+从 11-20 晚到 11-22，出现了十余份导读、重构与蓝图：一份 11 页的架构导读与一本中英双语的科普书（11-20），一份逐步给出代码位置的 54 页读者导读与一份 137 页的长篇讲解（11-21 至 22），只做 \(\zeta\) 的 164 页导读与 73 页的文献归属笔记（11-21 晚），以及本书的主线论文：一份 67 页的端到端重构，11-21 21:14 最后一次提交 {{status:paper}}。它们都由 AI 大量参与写成，都没有经过外部审阅；目前还没有经人审阅的完整自然语言证明 {{status:unverified}}。同日公布的另一份 940 页 GRH 证明尝试路线完全不同，不是这份开发的导读 {{status:unverified}}。各份文本与它们覆盖的部分见[文献](#/papers)。
 
 ## MIT 的核验记录（截至 2026-11-22 16:20 UTC）
 
-记录核验的归档哈希与本站下载的一致 {{status:code-review}}。各步骤当时的状态 {{status:third-party}}：
+记录核验的归档哈希与本书下载的一致 {{status:code-review}}。各步骤当时的状态 {{status:third-party}}：
 
 | 步骤 | 状态 |
 |---|---|
@@ -70,9 +70,9 @@
 
 更早的快照（2026-11-22 04:35 UTC）的逐项细节见[第三方核验](#/third-party)。
 
-## 本站的核验（2026-11-22）
+## 本书的核验（2026-11-22）
 
-本站下载公告与 14 个分卷，逐个计算哈希；拼接后的哈希与 MIT 记录给出的值一致 {{status:code-review}}。本站静态阅读了构建配置与全部元编程，扫描了全部文件中的风险构造，没有发现偷换定义、额外假设或可以跳过内核的构造 {{status:code-review}}。本站用 comparator 核验了末端推导：从半平面非零这一条陈述推出 RH 与两条临界线陈述；comparator 以退出码 0 接受，公理只有 `propext`、`Classical.choice`、`Quot.sound` {{status:certified}}。这项核验不检查深部陈述本身，深部陈述在内核意义下成立只有第三方的整体核验支持 {{status:third-party}}。详见[本站的 comparator 核验](#/our-check)。
+本书下载公告与 14 个分卷，逐个计算哈希；拼接后的哈希与 MIT 记录给出的值一致 {{status:code-review}}。本书静态阅读了构建配置与全部元编程，扫描了全部文件中的风险构造，没有发现偷换定义、额外假设或可以跳过内核的构造 {{status:code-review}}。本书用 comparator 核验了末端推导：从半平面非零这一条陈述推出 RH 与两条临界线陈述；comparator 以退出码 0 接受，公理只有 `propext`、`Classical.choice`、`Quot.sound` {{status:certified}}。这项核验不检查深部陈述本身，深部陈述在内核意义下成立只有第三方的整体核验支持 {{status:third-party}}。详见[本书的 comparator 核验](#/our-check)。
 
 ## 仍在等待的
 
@@ -90,4 +90,4 @@ Lean 官方内核对完整导出的检查与 `lake comparator` 全流程的最�
 - 导读与重构：主线论文 J. Adriazola，*An End-to-End Reconstruction of the Alpöge–Claude Route to the Riemann Hypothesis*（仓库 <https://github.com/jimjamzola/RH-Alpoge-Reconstruction>，提交 `932c30f8c4d7eb5f36fd2f87438cd984bf7e553c`，2026-11-21 21:14 UTC）；M. Rubinstein 等的 \(\zeta\) 情形导读；M. Jaswal 的读者导读（Zenodo）；B. Kramer 的长篇讲解（Zenodo）；Robin Zhang 的文献归属笔记（IHES）；B. Naskręcki 的架构导读；The Omega Institute 的科普书。书目见[文献](#/papers)“重构与导读”一组。
 - 另一份 GRH 尝试：A. M. Masullo，*The Music of the Primes*，2026-11-20，经 Ravi Vakil 的博客 “Hurried Announcement” 发布（<https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/>）。
 - 发现时间的新闻写法：Quanta Magazine 滚动更新，<https://www.quantamagazine.org/updates/transformation/>。
-- 本站：审查报告（2026-11-22，未公开）；本仓库 `lean/comparator/endgame.json` 与 `lean/comparator/endgame-axioms.txt`。
+- 本书：审查报告（2026-11-22，未公开）；本仓库 `lean/comparator/endgame.json` 与 `lean/comparator/endgame-axioms.txt`。

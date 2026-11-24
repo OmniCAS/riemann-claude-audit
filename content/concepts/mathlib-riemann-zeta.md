@@ -1,6 +1,6 @@
 ## 定义
 
-在本站固定的 Mathlib 版本中，\(\zeta\) 是一条定义链的末端。各定义逐字是（模块见出处）：
+在本书固定的 Mathlib 版本中，\(\zeta\) 是一条定义链的末端。各定义逐字是（模块见出处）：
 
 ```lean
 def riemannZeta := hurwitzZetaEven 0
@@ -39,14 +39,14 @@ Mathlib 不是先定义级数 \(\sum n^{-s}\) 再延拓，而是直接定义延�
 
 **为什么 \(s=0\) 要手工赋值。** 若不用 `Function.update`，通用公式在 \(s=0\) 处给出 \(\Lambda(0)/\Gamma_{\mathbb R}(0)\)：分子是 \(\Lambda_0(0)-\tfrac10-1=\Lambda_0(0)-1\)，分母是 \(\pi^0\,\Gamma(0)=0\)（\(\Gamma\) 在极点取约定值 0），商按约定是 \(0\)。那样 \(\zeta(0)=0\)，\(0\) 就会成为一个“零点”，(S1) 也会因 \(\operatorname{Re}0\neq\tfrac12\) 而为假。Mathlib 把这一点的值改成真实值 \(-\tfrac12\)，避免了这个问题。
 
-**定义上的相等。** 本站在固定的工具链上检查过 `example : riemannZeta = HurwitzZeta.hurwitzZetaEven 0 := rfl`；Mathlib 自己也有 `HurwitzZeta.hurwitzZetaEven_zero : hurwitzZetaEven 0 = riemannZeta := rfl`。
+**定义上的相等。** 本书在固定的工具链上检查过 `example : riemannZeta = HurwitzZeta.hurwitzZetaEven 0 := rfl`；Mathlib 自己也有 `HurwitzZeta.hurwitzZetaEven_zero : hurwitzZetaEven 0 = riemannZeta := rfl`。
 
 **常用引理。** \(\operatorname{Re}s>1\) 上的级数表示 `zeta_eq_tsum_one_div_nat_cpow`、\(s\neq1\) 处可微 `differentiableAt_riemannZeta`、函数方程 `riemannZeta_one_sub`、Euler 乘积 `riemannZeta_eulerProduct_tprod`、平凡零点 `riemannZeta_neg_two_mul_nat_add_one`、\(\operatorname{Re}s\ge1\) 上不为零 `riemannZeta_ne_zero_of_one_le_re`；它们的数学内容在 [[riemann-zeta-function]] 中讲 {{status:mathlib}}。
 
 ## 在本问题中的作用
 
 - **(S1) 的 \(\zeta\)。** Mathlib 的 `RiemannHypothesis` 用的就是 `riemannZeta`（[[mathlib-riemann-hypothesis]]）；开发的 (S1) 的类型是这个常量，名字没有被遮蔽（[[final-statement-rh]]、[[statement-resolution-check]]）{{status:code-review}}。由于 \(\zeta(1)\neq0\)，(S1) 中的条件 \(s\neq1\) 不排除任何零点（[[statement-conventions]]）{{status:code-review}}。
-- **末端推导。** 本站的 `endgame_riemannHypothesis` 用 `LFunction_modOne_eq`（模 1 的 \(L\) 函数就是 `riemannZeta`）把半平面非零的假设特化到 \(\zeta\)，再由 `rh_of_right` 借 `riemannZeta_one_sub` 与 `riemannZeta_zero` 反射到左半平面；comparator 接受了这一推导（[[endgame-reduction]]）{{status:certified}}。
+- **末端推导。** 本书的 `endgame_riemannHypothesis` 用 `LFunction_modOne_eq`（模 1 的 \(L\) 函数就是 `riemannZeta`）把半平面非零的假设特化到 \(\zeta\)，再由 `rh_of_right` 借 `riemannZeta_one_sub` 与 `riemannZeta_zero` 反射到左半平面；comparator 接受了这一推导（[[endgame-reduction]]）{{status:certified}}。
 - **解析框架。** 第一部的 \(G\) 在归档中用 Mathlib 的 von Mangoldt 函数与 Euler 常数直接写成（`Formalism.Gz`），\(\zeta\) 本身通过模 1 的 `DirichletCharacter.LFunction` 进入特征族 {{status:code-review}}。
 
 ## 常见误区
@@ -58,6 +58,6 @@ Mathlib 不是先定义级数 \(\sum n^{-s}\) 再延拓，而是直接定义延�
 
 ## 出处
 
-- Mathlib（本站固定版本：提交 `0df444a360eaa60ab8c11dca51a86af692955474`，tag v4.33.1）：`Mathlib/NumberTheory/LSeries/RiemannZeta.lean`（`riemannZeta`、`completedRiemannZeta`、`completedRiemannZeta_eq`、`riemannZeta_def_of_ne_zero`、`riemannZeta_zero`、`differentiableAt_riemannZeta`、`HurwitzZeta.hurwitzZetaEven_zero`、`zeta_eq_tsum_one_div_nat_cpow`、`riemannZeta_one_sub`、`riemannZeta_neg_two_mul_nat_add_one`）；`Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean`（`HurwitzZeta.hurwitzZetaEven`、`HurwitzZeta.completedHurwitzZetaEven`、`HurwitzZeta.hurwitzEvenFEPair`）；`Mathlib/NumberTheory/LSeries/AbstractFuncEq.lean`（`WeakFEPair.Λ`）；`Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean`（`Complex.Gammaℝ`）；`Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean`（`riemannZeta_one`、`riemannZeta_one_ne_zero`）；`Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean`（`riemannZeta_eulerProduct_tprod`）；`Mathlib/NumberTheory/LSeries/Nonvanishing.lean`（`riemannZeta_ne_zero_of_one_le_re`）。
-- 本仓库：`lean/Solution/Endgame.lean`（`RHAudit.endgame_riemannHypothesis`、`RHAudit.rh_of_right`）；本站的检查文件 `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean`（2026-11-22）。
+- Mathlib（本书固定版本：提交 `0df444a360eaa60ab8c11dca51a86af692955474`，tag v4.33.1）：`Mathlib/NumberTheory/LSeries/RiemannZeta.lean`（`riemannZeta`、`completedRiemannZeta`、`completedRiemannZeta_eq`、`riemannZeta_def_of_ne_zero`、`riemannZeta_zero`、`differentiableAt_riemannZeta`、`HurwitzZeta.hurwitzZetaEven_zero`、`zeta_eq_tsum_one_div_nat_cpow`、`riemannZeta_one_sub`、`riemannZeta_neg_two_mul_nat_add_one`）；`Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean`（`HurwitzZeta.hurwitzZetaEven`、`HurwitzZeta.completedHurwitzZetaEven`、`HurwitzZeta.hurwitzEvenFEPair`）；`Mathlib/NumberTheory/LSeries/AbstractFuncEq.lean`（`WeakFEPair.Λ`）；`Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean`（`Complex.Gammaℝ`）；`Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean`（`riemannZeta_one`、`riemannZeta_one_ne_zero`）；`Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean`（`riemannZeta_eulerProduct_tprod`）；`Mathlib/NumberTheory/LSeries/Nonvanishing.lean`（`riemannZeta_ne_zero_of_one_le_re`）。
+- 本仓库：`lean/Solution/Endgame.lean`（`RHAudit.endgame_riemannHypothesis`、`RHAudit.rh_of_right`）；本书的检查文件 `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean`（2026-11-22）。
 - 归档：`src/Main.lean`、`src/Formalism/StatementOC.lean`（`Formalism.Gz`）。

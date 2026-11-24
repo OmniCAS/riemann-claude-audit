@@ -50,7 +50,7 @@
 
 ## 在本问题中的作用
 
-这个常数在大小一侧出现两次。在 (A4) 中，各个顶经由周期映射的高度贡献 \(-m\,a_t\log\Omega\)（[[period-map-height]]）；在协体积界中，平坦截面在每个嵌入处贡献 \(\tfrac{p-q}2\log\Omega\)（[[cusp-form-covolume-bound]]）。可除性一侧，同一个数 \(\frac{L'}L(1,\chi)\) 出现在[[inert-prime-identity|惰性素数恒等式]]的主项中，两处相消（[[main-term-cancellation]]）：这次相消是方法能够成立的原因。数 \(v=\tfrac12\operatorname{rd}_E\) 经 \(\log\Omega\) 进入 (A4)，又以相反的符号进入水平的计数 (A6)，因而在结论中消去；但两侧必须是同一个 \(v\)，所以出现的是宿主域的周期，而不只是 \(K_0\) 的周期。阿基米德侧 Gram 估计中的常数 \(\Gamma_P\) 与 \(\Omega\) 无关（[[near-orthogonality-theorem-s]]）。
+这个常数在大小一侧出现两次。在 (A4) 中，各个顶经由周期映射的高度贡献 \(-m\,a_\tau\log\Omega\)（[[period-map-height]]）；在协体积界中，平坦截面在每个嵌入处贡献 \(\tfrac{p-q}2\log\Omega\)（[[cusp-form-covolume-bound]]）。可除性一侧，同一个数 \(\frac{L'}L(1,\chi)\) 出现在[[inert-prime-identity|惰性素数恒等式]]的主项中，两处相消（[[main-term-cancellation]]）：这次相消是方法能够成立的原因。数 \(v=\tfrac12\operatorname{rd}_E\) 经 \(\log\Omega\) 进入 (A4)，又以相反的符号进入水平的计数 (A6)，因而在结论中消去；但两侧必须是同一个 \(v\)，所以出现的是宿主域的周期，而不只是 \(K_0\) 的周期。阿基米德侧 Gram 估计中的常数 \(\Gamma_P\) 与 \(\Omega\) 无关（[[near-orthogonality-theorem-s]]）。
 
 ## 出处
 

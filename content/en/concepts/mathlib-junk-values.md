@@ -1,6 +1,6 @@
 ## Content
 
-**The convention of total functions.** In Lean a function of type `ℝ → ℝ` or `ℂ → ℂ` must give a value for **every** input. Where the mathematics is undefined, Mathlib chooses a convenient value, usually 0, called a conventional value (in community slang a junk value). This site ran each line below on the pinned toolchain or found the corresponding lemma in the Mathlib sources:
+**The convention of total functions.** In Lean a function of type `ℝ → ℝ` or `ℂ → ℂ` must give a value for **every** input. Where the mathematics is undefined, Mathlib chooses a convenient value, usually 0, called a conventional value (in community slang a junk value). This book ran each line below on the pinned toolchain or found the corresponding lemma in the Mathlib sources:
 
 | Lean | Value | Remark |
 |---|---|---|
@@ -41,7 +41,7 @@ Conclusion: the conditions of all five statements make the conventional values h
 
 ## Role in this problem
 
-- **The endgame.** This site's `rh_of_right` reflects a zero with \(\operatorname{Re}s<\tfrac12\) to \(1-s\); the functional equation `riemannZeta_one_sub` requires \(s\notin\{0,-1,-2,\dots\}\) and \(s\neq1\), because \(\Gamma\) and \(\zeta\) take conventional values at these points. The proof excludes them one by one (\(\zeta(0)=-\tfrac12\neq0\)), and comparator accepted it ([[endgame-reduction]]) {{status:certified}}.
+- **The endgame.** This book's `rh_of_right` reflects a zero with \(\operatorname{Re}s<\tfrac12\) to \(1-s\); the functional equation `riemannZeta_one_sub` requires \(s\notin\{0,-1,-2,\dots\}\) and \(s\neq1\), because \(\Gamma\) and \(\zeta\) take conventional values at these points. The proof excludes them one by one (\(\zeta(0)=-\tfrac12\neq0\)), and comparator accepted it ([[endgame-reduction]]) {{status:certified}}.
 - **Elsewhere in the development.** Intermediate definitions of the development may also reach conventional values; Part VI discusses one example, where placeholder values play no role in (LG) ([[partial-llc]]) {{status:paper}}.
 - **The general rule for reading.** For every division, logarithm, derivative or continuation, first ask what value it takes at the boundary, then check whether the conditions of the statement exclude the boundary ([[statement-faithfulness]]).
 
@@ -55,5 +55,5 @@ Conclusion: the conditions of all five statements make the conventional values h
 ## Sources
 
 - Mathlib (the version pinned here, tag v4.33.1): `Mathlib/Algebra/GroupWithZero/Basic.lean` (`div_zero`), `Mathlib/Algebra/GroupWithZero/Units/Basic.lean` (`div_self`), `Mathlib/Analysis/SpecialFunctions/Log/Basic.lean` (`Real.log_zero`), `Mathlib/Analysis/Real/Sqrt.lean` (`Real.sqrt_eq_zero'`), `Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean` (`Complex.Gamma_neg_nat_eq_zero`), `Mathlib/Analysis/Calculus/Deriv/Basic.lean` (`deriv_zero_of_not_differentiableAt`), `Mathlib/Analysis/Analytic/Order.lean` (`analyticOrderAt`), `Mathlib/NumberTheory/LSeries/RiemannZeta.lean` (`completedRiemannZeta_eq`, `riemannZeta_def_of_ne_zero`), `Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean` (`riemannZeta_one`, `riemannZeta_one_ne_zero`), `Mathlib/NumberTheory/LSeries/Nonvanishing.lean` (`riemannZeta_ne_zero_of_one_le_re`), `Mathlib/NumberTheory/LSeries/DirichletContinuation.lean` (`differentiableAt_LFunction`).
-- This repository: `lean/Challenge/Final.lean` (copy of the five final statements), `lean/Solution/Endgame.lean` (`RHAudit.rh_of_right`); this site's check file `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean` (2026-11-22).
+- This repository: `lean/Challenge/Final.lean` (copy of the five final statements), `lean/Solution/Endgame.lean` (`RHAudit.rh_of_right`); this book's check file `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean` (2026-11-22).
 - Archive: `src/Statements.lean`, `src/Main.lean`.

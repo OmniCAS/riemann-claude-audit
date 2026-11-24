@@ -2,7 +2,7 @@
 
 这一页把本章的结果合成一个陈述：在一个尺度 \(x\) 上，若宿主满足宿主条件，并且有满足核心假设的斜率记录，则 \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}\)，而且“\(x\) 足够大”的阈值不依赖于宿主。它是[[window-inequality|窗口不等式]]的条件形式 (I) 在单点处的内容。
 
-定义 1（核心假设 (K1)–(K8)）。设宿主（[[host-field-existence]]）的 Galois 群为 \(\mathcal G=(\mathbb Z/2)^2\times H\)，\(A_0\le H\)，\(T\subseteq H\) 是顶的集合，\(e_D,e_L,K_{\mathrm{err}},c_F,e_K\) 与 \(\varepsilon>0\) 是常数（\(K_{\mathrm{err}}\)、\(c_F\)、\(e_K\) 是 [[three-error-shapes]] 命题 1 中的 \(K\)、\(c_F\)、\(e_K\)）。称 \((K1)\)–\((K8)\) 在 \(x\) 处成立，如果存在基指标集 \(U\) 与平移映射 \(\operatorname{tr}\colon U\to H\)、提升次数 \(m\)、斜率记录及其常数系统、常数族 \(\ell\)、厚集 \(T_2\)、顶的权 \(a_t\)、节点 \(w(u_0,j,\rho)\) 与参数 \(\eta',X',\theta\)，使得：
+定义 1（核心假设 (K1)–(K8)）。设宿主（[[host-field-existence]]）的 Galois 群为 \(\mathcal G=(\mathbb Z/2)^2\times H\)，\(A_0\le H\)，\(T\subseteq H\) 是顶的集合，\(e_D,e_L,K_{\mathrm{err}},c_F,e_K\) 与 \(\varepsilon>0\) 是常数（\(K_{\mathrm{err}}\)、\(c_F\)、\(e_K\) 是 [[three-error-shapes]] 命题 1 中的 \(K\)、\(c_F\)、\(e_K\)）。称 \((K1)\)–\((K8)\) 在 \(x\) 处成立，如果存在基指标集 \(U\) 与平移映射 \(\operatorname{tr}\colon U\to H\)、提升次数 \(m\)、斜率记录及其常数系统、常数族 \(\ell\)、厚集 \(T_2\)、顶的权 \(a_\tau\)、节点 \(w(u_0,j,\rho)\) 与参数 \(\eta',X',\theta\)，使得：
 
 (K1) \(\ell\) 与宿主相容（[[fourier-dictionary]]）；
 
@@ -36,9 +36,9 @@ G_{\operatorname{cyc}\psi_0}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}.
 
 第一步，每个平移上的间隙。由 (K4)–(K6) 与间隙界（[[gap-bound-top-inequality]]），当 \(x\) 满足 [[three-error-shapes]] 命题 1 中的“足够大”（\(\log x\le x^\varepsilon\) 与 \(200(1+K_{\mathrm{err}})^2(1+c_F)(1+e_K)\le x^\varepsilon\)）时，对每个 \(u\)，\(\operatorname{gap}(\operatorname{tr}u)\le x^{(e_D+e_L+3)\varepsilon}\mathcal B\)。由 (K3)，这对每个 \(u_0\in A_0\) 成立，所以对 \(A_0\) 的平均也不超过 \(\mathrm{Err}=x^{C'\varepsilon}\mathcal B\)，\(C'=e_D+e_L+3\)。
 
-第二步，特征假设。宿主满足宿主事实（[[host]] 命题 2），平衡恒等式适用，间隙等于 \(\operatorname{Re}\mathrm{De}\) 之和。由 (K1) 与宿主条件，特征假设 (C) 以 \(c=\tfrac1{3o+1}\)、\(M_\Psi=4o\) 成立（[[kept-and-bounded-characters]] 命题 3）。
+第二步，特征假设。宿主满足宿主事实（[[host]] 命题 2），平衡恒等式适用，间隙等于 \(\operatorname{Re}\mathrm{De}\) 之和。由 (K1) 与宿主条件，特征假设 (KB) 以 \(c=\tfrac1{3o+1}\)、\(M_\Psi=4o\) 成立（[[kept-and-bounded-characters]] 命题 3）。
 
-第三步，核心不等式。由 (K7)、(K8) 与引理，[[core-inequality]] 的推论 2 适用，给出 \(G_{\operatorname{cyc}\psi_0}(x)\le x^{1/2+(C'+4)\varepsilon}=x^{1/2+(e_D+e_L+7)\varepsilon}\)，只要 \(x\) 超过推论 2 中只依赖于 \(\varepsilon,C',o\) 与 (C) 的常数的阈值。
+第三步，核心不等式。由 (K7)、(K8) 与引理，[[core-inequality]] 的推论 2 适用，给出 \(G_{\operatorname{cyc}\psi_0}(x)\le x^{1/2+(C'+4)\varepsilon}=x^{1/2+(e_D+e_L+7)\varepsilon}\)，只要 \(x\) 超过推论 2 中只依赖于 \(\varepsilon,C',o\) 与 (KB) 的常数的阈值。
 
 第四步，一致性。所用的阈值是：命题 1 的两条、\(x^{3\varepsilon/8}\ge26\)、推论 2 中 (R) 的阈值与 \(x^\varepsilon\ge1+4o\)。它们只涉及 \(\varepsilon\)、\(e_D,e_L,K_{\mathrm{err}},c_F,e_K,C\)、\(o\) 与 \(K_o=\sum_{\xi\in K_\psi,\xi\ne1}|\frac{L'}L(1,\xi)|\)，后两者由层级决定。取 \(x_1\) 为它们的最大值。
 

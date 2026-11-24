@@ -72,7 +72,7 @@ L(1,\chi_4)=-\tfrac14\bigl(\psi(\tfrac14)-\psi(\tfrac34)\bigr)=\tfrac14\,\pi\cot
 
 上面的分解给出每个 Dirichlet \(L\) 函数的延拓，包括非本原特征的 \(L\) 函数，并给出 \(L(1,\chi)\) 的闭合公式。广义黎曼猜想谈论的正是这些延拓的零点。
 
-[证明路线](#/book/part-statement)用到共轭关系 \(L(\bar s,\bar\chi)=\overline{L(s,\chi)}\)。平滑 Chebyshev 函数 \(G_\chi\) 是复函数 \(\widehat G_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n)(x/n-1)+\tfrac{L'}{L}(1,\chi)\,x\) 的实部。由共轭关系，\(\overline{\tfrac{L'}{L}(1,\chi)}=\tfrac{L'}{L}(1,\bar\chi)\)，所以 \(\overline{\widehat G_\chi}=\widehat G_{\bar\chi}\)，\(G_\chi=\tfrac12(\widehat G_\chi+\widehat G_{\bar\chi})\)；于是 \(G_\chi\) 的 Mellin 变换是两个特征的 Mellin 变换的平均，它的极点落在 \(L(s,\chi)\) 与 \(L(s,\bar\chi)\) 的零点上（[[smoothed-chebyshev-functions]]、[[smoothed-chebyshev-functions]]）。[[windowed-landau-criterion]] 排除这些极点，也就同时排除了 \(\chi\) 与 \(\bar\chi\) 的零点。
+[证明路线](#/book/part-statement)用到共轭关系 \(L(\bar s,\bar\chi)=\overline{L(s,\chi)}\)。平滑 Chebyshev 函数 \(G_\chi\) 是复函数 \(\widehat G_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n)(x/n-1)+\tfrac{L'}{L}(1,\chi)\,x\) 的实部。由共轭关系，\(\overline{\tfrac{L'}{L}(1,\chi)}=\tfrac{L'}{L}(1,\bar\chi)\)，所以 \(\overline{\widehat G_\chi}=\widehat G_{\bar\chi}\)，\(G_\chi=\tfrac12(\widehat G_\chi+\widehat G_{\bar\chi})\)；于是 \(G_\chi\) 的 Mellin 变换是两个特征的 Mellin 变换的平均，它的极点落在 \(L(s,\chi)\) 与 \(L(s,\bar\chi)\) 的零点上（[[smoothed-chebyshev-functions]]）。[[windowed-landau-criterion]] 排除这些极点，也就同时排除了 \(\chi\) 与 \(\bar\chi\) 的零点。
 
 ## 出处
 

@@ -62,7 +62,7 @@ A further Lean file confirms the coverage: with the (ZF*) copied verbatim from t
 
 What the check shows: the deduction from (ZF*) to the final statements is correct; the final statements mean what this chapter says they mean, provided that Mathlib's definitions of \(\zeta\), characters and L-functions are what the reader takes them to be ([[mathlib-riemann-hypothesis]]); and all the depth of the route lies in (ZF*).
 
-What it does not show is anything about (ZF*) itself. The check holds equally whether (ZF*) is true or false. (ZF*) has only third-party builds and kernel checks of the whole Lean code {{status:third-party}}. A configuration for running the same kind of check on the whole Lean code is written, but it needs about 100 GB of memory and has not been run ([[full-development-config]]) {{status:unverified}}. On macOS the sandbox that comparator expects is not available, and a stand-in without isolation was used; this is acceptable only because the solution file is one's own code.
+What it does not show is anything about (ZF*) itself. The check holds equally whether (ZF*) is true or false. (ZF*) has only third-party builds and kernel checks of the whole Lean code {{status:third-party}}. A configuration for running the same kind of check on the whole Lean code is written, but it needs more than about 170 GB of memory and has not been run ([[full-development-config]]) {{status:unverified}}. On macOS the sandbox that comparator expects is not available, and a stand-in without isolation was used; this is acceptable only because the solution file is one's own code.
 
 ## Role in this problem
 

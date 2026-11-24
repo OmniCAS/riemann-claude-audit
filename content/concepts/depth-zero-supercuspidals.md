@@ -30,7 +30,7 @@ Moy–Prasad 滤链给每个不可约表示一个**深度**；对 \(\mathrm{GL}_
 
 ## 在本问题中的作用
 
-Green 的参数化是最终组装的三个顶层假设之一 (G)，用于不可约性的联系条件（[[statement-g-green]]）；它也是部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 中深度零的类型律的来源：\(\mathbb Q_p\) 上扭过的深度零尖表示属于“好”的表示，它们的参数在惯性上由 Green 的正则特征给出（[[partial-llc]]）。深度零的诱导、Moy–Prasad 的 Jacquet 模同构、Brauer 诱导定理的零次形式与 Green 的正则特征都是秩 \(n\) 文献假设局部组中的项（[[lg-to-counting-chain]]、[[lit-depth-zero-induction]]、[[lit-moy-prasad-jacquet-isomorphism]]、[[lit-brauer-induction-degree-zero]]、[[lit-green-regular-characters]]）；同组还有一条不属于表示论的项，Chevalley 关于单位同余子群的定理（[[lit-chevalley-unit-theorem]]）。最低 alcove 的单性用于比较多项式表示中的整格，在整结构的论证中使用（[[lit-lowest-alcove-modules]]）。Deligne–Lusztig 理论本身不进入路线，它说明 Green 的特征在一般约化群中的位置。
+Green 的参数化是最终组装的三个顶层假设之一 (G)，用于不可约性的联系条件（[[statement-g-green]]）；它也是部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 中深度零的类型律的来源：\(\mathbb Q_p\) 上扭过的深度零尖表示属于“好”的表示，它们的参数在惯性上由 Green 的正则特征给出（[[partial-llc]]）。深度零的诱导、Moy–Prasad 的 Jacquet 模同构、Brauer 诱导定理的零次形式与 Green 的正则特征都是秩 \(n\) 文献假设局部组中的项（[[lg-to-counting-chain]]、[[lit-depth-zero-induction]]、[[lit-green-parametrisation]]）；同组还有一条不属于表示论的项，Chevalley 关于单位同余子群的定理（[[lit-global-artin-reciprocity]]）。最低 alcove 的单性用于比较多项式表示中的整格，在整结构的论证中使用（[[lit-green-parametrisation]]）。Deligne–Lusztig 理论本身不进入路线，它说明 Green 的特征在一般约化群中的位置。
 
 ## 出处
 

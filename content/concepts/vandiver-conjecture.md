@@ -2,7 +2,7 @@
 
 猜想（Vandiver）。对每个素数 \(p\)，\(p\) 不整除 \(\mathbb Q(\zeta_p)^+=\mathbb Q(\zeta_p+\zeta_p^{-1})\) 的类数 \(h_p^+\)。
 
-记号同[[cyclotomic-class-groups-plus-minus]]：\(A\) 是 \(\mathbb Q(\zeta_p)\) 的类群的 \(p\) 部分，\(A=\bigoplus_iA(\omega^i)\)。由那里的命题 1，猜想在 \(p\) 处等价于 \(A^+=0\)，即对一切偶数 \(i\)，\(A(\omega^i)=0\)。它有下面三种等价的说法。
+记号同[[cyclotomic-class-groups-plus-minus]]：\(A\) 是 \(\mathbb Q(\zeta_p)\) 的类群的 \(p\) 部分，\(A=\bigoplus_jA(\omega^j)\)。由那里的命题 1，猜想在 \(p\) 处等价于 \(A^+=0\)，即对一切偶数 \(j\)，\(A(\omega^j)=0\)。它有下面三种等价的说法。
 
 (i)（分圆单位）设 \(E^+\) 是 \(\mathbb Q(\zeta_p)^+\) 的单位群，\(C^+\) 是由 \(-1\) 与
 \[
@@ -10,9 +10,9 @@
 \]
 生成的**分圆单位**群。\([E^+:C^+]=h_p^+\)，所以猜想在 \(p\) 处等价于 \(p\nmid[E^+:C^+]\)。
 
-(ii)（Tate 扭的 \(\text{Ш}\)）猜想在奇素数 \(p\) 处等价于：对一切偶数 \(e\ge2\)，\((p-1)\nmid e\)，\(\text{Ш}^1_p(\mathbb Q,e)=0\)（[[tate-shafarevich-groups]] 的推论 (b)）。
+(ii)（Tate 扭的 \(\text{Ш}\)）猜想在奇素数 \(p\) 处等价于：对一切偶数 \(i\ge2\)，\((p-1)\nmid i\)，\(\text{Ш}^1_p(\mathbb Q,i)=0\)（[[tate-shafarevich-groups]] 的推论 (b)）。
 
-(iii)（\(K\) 理论）经 Poitou–Tate 对偶与范数剩余同构定理，\(\text{Ш}^1_p(\mathbb Q,e)\) 的阶与 \(K_{2e}(\mathbb Z)\otimes\mathbb Z_p\) 联系起来（[[sha-of-tate-twist]]）；猜想等价于 \(K_{4s}(\mathbb Z)\) 没有 \(p\) 挠（\(s\ge1\)）。
+(iii)（\(K\) 理论）经 Poitou–Tate 对偶与范数剩余同构定理，\(\text{Ш}^1_p(\mathbb Q,i)\) 的阶与 \(K_{2i}(\mathbb Z)\otimes\mathbb Z_p\) 联系起来（[[sha-of-tate-twist]]）；猜想等价于 \(K_{4s}(\mathbb Z)\) 没有 \(p\) 挠（\(s\ge1\)）。
 
 ## 证明
 

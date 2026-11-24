@@ -8,7 +8,7 @@
 &\text{(6)}\ (\mathrm{Core}_{\mathrm{all}})\Rightarrow(\mathrm{R1})\Rightarrow(\mathrm{R2}),\qquad\text{(7)}\ (\mathrm{Core}_{\mathrm{all}})\wedge(\mathrm{R1})\wedge(\mathrm{R2})\Rightarrow(\mathrm{LG}_0)\Rightarrow(\mathrm{LG}).
 \end{aligned}
 \]
-(Geo) 与 (Init) 见 [[geometric-statement-geo]]，(Lac)、(Cong)、(Lim)、(Cl) 见 [[limit-statement-lim]]，\((\theta)\) 是定号酉群之间 theta 提升的存在性（[[theta-lift-nonvanishing]]），(Desc) 见 [[isobaric-base-change-bc]]，坏位处的 (R1)、(R2) 见 [[bad-places-r1-r2]]；后两者不要与 \((\mathrm{LLC}^{-})\) 的律 (R1)–(R8) 混淆。七个阶段依次是：(1) 几何陈述给出初始形式的 Galois 表示；(2) 缺项权同余给出同余陈述；(3) 两者合起来给出奇秩的极限陈述；(4) 加上闭性、theta 提升与下降，得到作用域 csd 中球表示位处的相容 (Core)；(5) 推广到一切作用域与一切位；(6) 由此得到坏位处的 (R1)，再由 (R1) 得到 (R2)；(7) 三者合成 \((\mathrm{LG}_0)\)，再减弱为 (LG)。这个结构已在代码中逐个箭头读过；各阶段的证明只读到陈述。
+(Geo) 与 (Init) 见 [[geometric-statement-geo]]，(Lac)、(Cong)、(Lim)、(Cl) 见 [[limit-statement-lim]]，\((\theta)\) 是定号酉群之间 theta 提升的存在性（[[theta-lift-nonvanishing]]），(Desc) 见 [[isobaric-base-change-bc]]，坏位处的 (R1)、(R2) 见 [[bad-places-r1-r2]]；后两者不要与 \((\mathrm{LLC}^{-})\) 的律 1–律 8 混淆，它们也不是接口陈述 R1、R2。七个阶段依次是：(1) 几何陈述给出初始形式的 Galois 表示；(2) 缺项权同余给出同余陈述；(3) 两者合起来给出奇秩的极限陈述；(4) 加上闭性、theta 提升与下降，得到作用域 csd 中球表示位处的相容 (Core)；(5) 推广到一切作用域与一切位；(6) 由此得到坏位处的 (R1)，再由 (R1) 得到 (R2)；(7) 三者合成 \((\mathrm{LG}_0)\)，再减弱为 (LG)。这个结构已在代码中逐个箭头读过；各阶段的证明只读到陈述。
 
 ### 定号酉群上的自守形式
 

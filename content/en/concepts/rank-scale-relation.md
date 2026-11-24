@@ -38,7 +38,7 @@ Proposition 2 (the exponents are forced). If \(\log|W|\ge c\,m^5n\,x^\varepsilon
 n\ge\frac c{\log2}\,x^{2-3\varepsilon},\qquad k\ge\Bigl(\frac c{\log2}\Bigr)^2x^{9/2-7\varepsilon}.
 \]
 
-On the route \(|W|=\lceil C_0\Gamma_P^2/\sigma\rceil\) with \(x^{-C_F}/C_0^2\le\sigma\le x^{-C_F}\), and the constant \(\Gamma_P\) of the archimedean side satisfies \(\log\Gamma_P=C_\Gamma\,m^5f\,x^{\varepsilon}\), so the hypothesis of Proposition 2 holds.
+On the route the number of words satisfies the lower bound \(C_0\Gamma_P^2x^{C_H}\le|W|\), and the constant \(\Gamma_P\) of the archimedean side satisfies \(\log\Gamma_P=C_\Gamma\,m^5f\,x^{\varepsilon}\), so the hypothesis of Proposition 2 holds.
 
 ## Proof
 
@@ -64,13 +64,13 @@ N_2 & \ge x^{2.07} & \text{the size of the thick set}\\
 \log b & x^{0.01} & b\text{ exceeds every power of }x
 \end{array}
 \]
-The check on the words: \(m^5f\,x^\varepsilon\le2^5\cdot4\,x^{5/2-5\varepsilon/16+2+8\varepsilon+\varepsilon}=128\,x^{9/2+139\varepsilon/16}\), which falls short of \(k\ge x^{9/2+10\varepsilon}\) by a factor \(x^{21\varepsilon/16}/128\); and \(\log|W|\le2C_\Gamma m^5f\,x^\varepsilon+C_F\log x+O(1)\), so \(\log|W|\le(k-3)\log2\) holds once \(x\) is large. The condition \(m^2\le k+m(t+1)\) holds automatically, because \(m^2\le4x\le k\).
+The check on the words: \(m^5f\,x^\varepsilon\le2^5\cdot4\,x^{5/2-5\varepsilon/16+2+8\varepsilon+\varepsilon}=128\,x^{9/2+139\varepsilon/16}\), which falls short of \(k\ge x^{9/2+10\varepsilon}\) by a factor \(x^{21\varepsilon/16}/128\); and \(\log|W|\le2C_\Gamma m^5f\,x^\varepsilon+C_H\log x+O(1)\), so \(\log|W|\le(k-3)\log2\) holds once \(x\) is large. The condition \(m^2\le k+m(t+1)\) holds automatically, because \(m^2\le4x\le k\).
 
 These inequalities have content only for enormous \(x\). For \(x=10^4\): \(\delta_1=10^{-0.005}\approx0.98855\) and \(\sqrt{x\delta_1}\approx99.43\), so \(m\) is an even number in \([99.43,198.86]\), for instance \(m=100=\sqrt x\); \(n\) lies in \([2.09\times10^8,4.18\times10^8]\); \(k\ge10^{18.4}\approx2.5\times10^{18}\); but \(b=\exp(10^{0.04})\approx2.99\) and \(X'=\exp(10^{0.0133})\approx2.80\), far from exceeding every power of \(x\). The \(x_0\) of Proposition 1 must be so large that \(x^{3\varepsilon/8}\ge26\), that is \(x\ge26^{800/3}\approx10^{377}\).
 
 ## Role in this problem
 
-The length \(m\asymp x^{1/2-\varepsilon/16}\) is the route's Stepanov balance: the part of the error paid once decreases like \(x/m\), the cost of each step accumulates like \(m\), and the two are equal at \(m\approx\sqrt x\), which is where the exponent \(\tfrac12\) of the window inequality comes from ([[three-error-shapes]], [[stepanov-method]]). The base rank \(k\) is squeezed between two requirements: the error \(xm/k\) asks for \(k\ge xm\), and the error \(k\,x^{c\varepsilon}/(nN_T)\) asks for \(k\le n^2x^{1/2-\varepsilon}\); Proposition 2 shows that the number of words, with the condition \(|W|\le2^{k-3}\), pushes \(k\) to about \(x^{9/2}\), and with it the degree of the host to about \(x^{2}\). The host is constructed in the chapter on [host fields and the data at every scale of a window](#/book/h-hosts); the structure of \(n\) and \(H\) is on [[host]], and the shares of the tops on [[host-conditions]].
+The length \(m\asymp x^{1/2-\varepsilon/16}\) is the route's Stepanov balance: the part of the error paid once decreases like \(x/m\), the cost of each step accumulates like \(m\), and the two are equal at \(m\approx\sqrt x\), which is where the exponent \(\tfrac12\) of the window inequality comes from ([[three-error-shapes]], [[stepanov-method]]). The base rank \(k\) is squeezed between two requirements: the error \(xm/k\) asks for \(k\ge xm\), and the error \(k\,x^{c\varepsilon}/(nN_T)\) asks for \(k\le n^2x^{1/2-\varepsilon}\); Proposition 2 shows that the number of words, with the condition \(|W|\le2^{k-3}\), pushes \(k\) to about \(x^{9/2}\), and with it \(n=|H|\) to about \(x^{2}\) (the host field has degree \(4n\)). The host is constructed in the chapter on [host fields and the data at every scale of a window](#/book/h-hosts); the structure of \(n\) and \(H\) is on [[host]], and the shares of the tops on [[host-conditions]].
 
 ## Sources
 

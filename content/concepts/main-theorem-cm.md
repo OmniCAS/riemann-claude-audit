@@ -25,7 +25,7 @@ f(t)^\sigma=f'(s^{-1}t).
 
 ## 在本问题中的作用
 
-复乘主定理是虚二次域的显式类域论。在这条路线中它是一个引用的已发表定理（[[lit-main-theorem-cm-elliptic]]、[[lit-main-theorem-cm-j]]、[[lit-hilbert-class-field-j]]、[[lit-ray-class-weber]]），用在惰性素数处的增益：核的整性定理要求曲线 \(\mathcal C\) 在 \(\ell\ge5\)、\(\ell\nmid d\) 处有推论 (d) 中的好模型，它来自整体 Artin 互反律（[[lit-global-artin-reciprocity]]）与 Hilbert 类域的这一描述（[[theta-kernel-integrality-inert]]）。CM 曲线的 Hecke 特征也由主定理得到（[[cm-hecke-characters]]）。宿主域是分圆域的子域，由 \(\mathbb Q\) 上的类域论构造，不用复乘（[[host]]）。射线类域的定义与存在在[[global-class-field-theory]]中。
+复乘主定理是虚二次域的显式类域论。在这条路线中它是一个引用的已发表定理（[[lit-main-theorem-cm-j]]），用在惰性素数处的增益：核的整性定理要求曲线 \(\mathcal C\) 在 \(\ell\ge5\)、\(\ell\nmid d\) 处有推论 (d) 中的好模型，它来自整体 Artin 互反律（[[lit-global-artin-reciprocity]]）与 Hilbert 类域的这一描述（[[theta-kernel-integrality-inert]]）。CM 曲线的 Hecke 特征也由主定理得到（[[cm-hecke-characters]]）。宿主域是分圆域的子域，由 \(\mathbb Q\) 上的类域论构造，不用复乘（[[host]]）。射线类域的定义与存在在[[global-class-field-theory]]中。
 
 ## 出处
 

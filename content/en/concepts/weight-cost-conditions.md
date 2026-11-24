@@ -6,7 +6,7 @@ Notation as on [[good-host-conditions]]: \(b=e^{x^\varepsilon}\), \(a=xb\), \(X'
 
 Definition (conditions on the nodes and parameters). Let \(x\ge3\), \(\eta',\theta\ge0\) and \(X',b'>0\).
 
-(N1) Weights of the tops: \(|a_t/b-x|\le1\) for \(t\in T\).
+(N1) Weights of the tops: \(|a_\tau/b-x|\le1\) for \(\tau\in T\).
 
 (N2) Thick nodes: \(b\le w(u_0,j,\rho)\le b+\eta'\) for \(\rho\) thick with respect to \(u_0\).
 
@@ -30,7 +30,7 @@ Proposition 1 (the nodes). Let \(0<\varepsilon<\tfrac1{52}\) and \(c_h\ge0\). Th
 
 (ii) if \(b_1=\lceil b'/(xn)\rceil\), or \(b'\le b_1-\lfloor b'/x\rfloor\le\tfrac54b'\), then \(0<w_j\le2b'\);
 
-(iii) if \(a\le a_t\le a+a/(kx^{13})\) with \(k\ge1\), then \(|a_t/b-x|\le1\);
+(iii) if \(a\le a_\tau\le a+a/(kx^{13})\) with \(k\ge1\), then \(|a_\tau/b-x|\le1\);
 
 (iv) \(b'X'=xb\), and \(\theta=\exp(-x^{\varepsilon/8})\) satisfies \(2f(x+1)\theta\le1/x\).
 
@@ -44,7 +44,7 @@ Proposition 2 (the sizes of the parameters). (a) (CW) forces \(\theta\le\dfrac1{
 
 ## Proof
 
-Proposition 1. \(n,m,h_0,W\) are bounded by powers of \(x\), while \(b,b'\) and \(1/\theta\) grow faster than every power of \(x\); choose \(x_0\) so that the comparisons used below hold. (i) \(w_j\ge\lceil b\rceil\ge b\) and \(w_j\le\lceil b\rceil+W-1+(m-\tfrac12)h_0\le b+W+mh_0\); \(12n(x+1)x\,\eta'\) is bounded by a power of \(x\), hence at most \(b\). (ii) In the first case \(w_j\le b'/(xn)+1+mh_0\le2b'\); in the second, \(b_1\le\tfrac54b'+b'/x\) and \(w_j\le b'(\tfrac54+\tfrac1x)+mh_0\le2b'\); in both cases \(w_j>0\). (iii) \(0\le a_t/b-x\le x/(kx^{13})\le1\). (iv) The first claim is the definition of \(b'\), the second holds because \(4n(x+1)x\le\exp(x^{\varepsilon/8})\) for large \(x\).
+Proposition 1. \(n,m,h_0,W\) are bounded by powers of \(x\), while \(b,b'\) and \(1/\theta\) grow faster than every power of \(x\); choose \(x_0\) so that the comparisons used below hold. (i) \(w_j\ge\lceil b\rceil\ge b\) and \(w_j\le\lceil b\rceil+W-1+(m-\tfrac12)h_0\le b+W+mh_0\); \(12n(x+1)x\,\eta'\) is bounded by a power of \(x\), hence at most \(b\). (ii) In the first case \(w_j\le b'/(xn)+1+mh_0\le2b'\); in the second, \(b_1\le\tfrac54b'+b'/x\) and \(w_j\le b'(\tfrac54+\tfrac1x)+mh_0\le2b'\); in both cases \(w_j>0\). (iii) \(0\le a_\tau/b-x\le x/(kx^{13})\le1\). (iv) The first claim is the definition of \(b'\), the second holds because \(4n(x+1)x\le\exp(x^{\varepsilon/8})\) for large \(x\).
 
 \(W\) is the number of roots of unity in the host field: \(\mathbb Q(\zeta_W)\subseteq E\), so \(\varphi(W)\le4n\), and \(\varphi(W)\ge\sqrt{W/2}\), hence \(W\le32n^2\).
 
@@ -68,7 +68,7 @@ The scale at the thin places: at \(x=10^{1000}\), \(X''=xnX'\approx10^{3080}\cdo
 
 ## Role in this problem
 
-These conditions are hypotheses of the core inequality: (N1)–(N3) put the sample points \(a_t/w\) of the thick places near \(x\), and (CW) makes the errors from the thin places and from moving the thick nodes add up to at most \(2b/x\), which after division by the weight of the thick samples is \(4x^{\varepsilon-1}\), part of the share \(\tfrac3{13}\) of the exponent ledger ([[core-inequality]], [[window-inequality-at-point]]). Proposition 1 shows that such nodes can be chosen; (TS) is guaranteed by the choice of the host ((G4) of [[good-host-conditions]]).
+These conditions are hypotheses of the core inequality: (N1)–(N3) put the sample points \(a_\tau/w\) of the thick places near \(x\), and (CW) makes the errors from the thin places and from moving the thick nodes add up to at most \(2b/x\), which after division by the weight of the thick samples is \(4x^{\varepsilon-1}\), part of the share \(\tfrac3{13}\) of the exponent ledger ([[core-inequality]], [[window-inequality-at-point]]). Proposition 1 shows that such nodes can be chosen; (TS) is guaranteed by the choice of the host ((G4) of [[good-host-conditions]]).
 
 Proposition 2 records the price. The cost windows push \(\theta\) below \(x^{-4-8\varepsilon}\), so the thin-scale condition asks, for every character of the host including the trivial one, for an estimate of prime number theorem type with a tiny relative error above \(\exp(x^{\varepsilon/3})\); the size of the conductor \(Q_Sqd\) leaves the classical method a margin of only \(\tfrac\varepsilon{120}\) in the exponent. On the other side, the thin places test prime powers up to \(X''\): the local excess in the accounting includes these places, and the loss bound (A1) has to hold for them ([[seven-inequalities]]). Whether actual lattices can meet these extreme parameters together with the size of the rest, the error windows and the slope hypotheses is a question for the geometric core; only the arithmetic compatibility is checked here {{status:unverified}}.
 

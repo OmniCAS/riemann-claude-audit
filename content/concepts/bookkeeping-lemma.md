@@ -4,9 +4,9 @@
 
 ### 常数与数据
 
-常数系统由十个实数组成：可除性不等式的 \(c_D,e_D\)，局部项的 \(c_E\)，高度的 \(c_H\)，水平的 \(c_T\)，基格斜率的 \(c_M\)，除过的格的斜率的 \(c_N\)，损失的 \(c_L,e_L\)，框架参数的 \(c_F\)。除 [[seven-inequalities]] 中的量之外，数据还包括：
+常数系统由十个实数组成：不等式 (A4) 的 \(c_D,e_D\)，局部项的 \(c_E\)，高度的 \(c_H\)，水平的 \(c_T\)，基格斜率的 \(c_M\)，除过的格的斜率的 \(c_N\)，损失的 \(c_L,e_L\)，框架参数的 \(c_F\)。除 [[seven-inequalities]] 中的量之外，数据还包括：
 
-- 尺度 \(x,\varepsilon\) 与 \(a,b,b',k\)（[[rank-scale-relation]]）；两个对数大小 \(L=\log b=x^\varepsilon\) 与 \(L_a\)（路线中 \(L_a=\log a+x^{\varepsilon/3}\)）；
+- 尺度 \(x,\varepsilon\) 与 \(a,b,b',k\)（[[rank-scale-relation]]）；两个对数大小 \(L=\log b=x^\varepsilon\) 与 \(L_a\)（路线中 \(L_a=\log(a\,\mathrm{rd}_E)=\log a+\log\mathrm{rd}_E\)，其中 \(\mathrm{rd}_E\) 是宿主域 \(E\) 的根判别式（[[host]]、[[discriminant-different]]），在路线的参数选择下 \(\log\mathrm{rd}_E\le L\)）；
 - 两个大小参数 \(B_0\) 与 \(N_c\)：\(B_0\) 是每一步的预算，路线中 \(B_0=2nmb\,x^\varepsilon\)，\(N_c=N_2kb\,x^{2\varepsilon}/n^2\)；
 - \(X''\)，最小节点所检验的尺度，路线中 \(X''=xnX'\)；
 - 每个词的最大斜率 \(\mu^N_{\max,u}\ge\mu^N_u\) 与 \(\mu^M_{\max,u}\)，以及目标格的最小斜率 \(\mu_{\min,C}\)；
@@ -23,7 +23,7 @@
 
 (H1) 正性：\(x,b,k,v>0\)，\(a,b'\ge0\)，\(f>0\)，\(a_\tau\ge0\)，节点 \(>0\)，\(d_u,T_u>0\)，\(\mu^N_u\le\mu^N_{\max,u}\)，\(c_N\ge0\)，\(\bar\delta<1\)，\(\bar\eta\ge0\)，\(0\le\bar e\le\tfrac14\)。
 
-(H2) 可除性不等式：(A4)，其中 \(e_4=c_DN_TaL_a+c_Dm(B_0+N_c)x^{e_D\varepsilon}\)。
+(H2) 高度与目标的不等式：(A4)，其中 \(e_4=c_DN_TaL_a+c_Dm(B_0+N_c)x^{e_D\varepsilon}\)。形式陈述把这一条称为可除性不等式 (DIV)，常数的下标 \(D\) 由此而来；但 (A4) 本身比较的是周期配对的高度与目标格的斜率，可除性只通过 (A3) 的前提，即整性 \(B_u(N_u)\subset R^\vee\)，进入记账（[[seven-inequalities]]）。
 
 (H3) 局部项的比较：\(|E_u-mAg|\le c_EmB_0\)。
 
@@ -124,4 +124,4 @@ e_1=\mathcal L,\quad e_{2,u}=\mathcal L_u,\quad e_3=\log|W|+\frac1{1-\delta}\Big
 ## 出处
 
 - paper-adriazola-route §4.1（Proposition 4.1 之后对归档中十条假设的说明），§6（R1–R4 中的比较条件）。
-- alpoge-lean-archive：`Formalism/SizeWindowBrackets/SChain.lean`（`SizeData₂`、`DataCompletion`）；`Formalism/RankGapBounds/MeanBoundSecondForm.lean`（`Consts`、`Data`、`Data.HidaSetting`、`Data.DIV`、`Data.HComp`、`Data.Slopes`、`Data.SlopeIneq`、`Data.HHBound`、`Data.FParams`、`Data.LoP`、`Data.uF`、`Data.Vvar`；较早的变体 `MeanBoundSecondForm`）；`Formalism/SizeWindowBrackets/QuotientSlopeBoundsWith.lean`（`Lo5`、`QuotientSlopeBoundsWith`、`EComp5`、`Count5`、`LossBounds`、`MLo5`、`UBar5`、`ErrX5at`、`PointwiseBoundVariant`）；`Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean`（`each_unit_bound_statement`）；`Formalism/SizeWindowBrackets/ChainSlopeWindows/PChain.lean`（`exists_data_completion`）。
+- alpoge-lean-archive：`Formalism/LocalRingCardinality/DataParams₂.lean`（最终路线的尺度记录 `SizeData₂` 与 `SizeData₂.La`，即 \(L_a=\log(a\,\mathrm{rd}_E)\)）；`Formalism/LocalRingCardinality/CoeNeZeroOfNotMem.lean`（`log_rdE_le_scL`）；`Formalism/SizeWindowBrackets/SChain.lean`（`SizeData₂`、`DataCompletion`；其中的另一份尺度记录 `SizesTextAt` 取 \(L_a=\log a+x^{\varepsilon/3}\)）；`Formalism/RankGapBounds/MeanBoundSecondForm.lean`（`Consts`、`Data`、`Data.HidaSetting`、`Data.DIV`、`Data.HComp`、`Data.Slopes`、`Data.SlopeIneq`、`Data.HHBound`、`Data.FParams`、`Data.LoP`、`Data.uF`、`Data.Vvar`；较早的变体 `MeanBoundSecondForm`）；`Formalism/SizeWindowBrackets/QuotientSlopeBoundsWith.lean`（`Lo5`、`QuotientSlopeBoundsWith`、`EComp5`、`Count5`、`LossBounds`、`MLo5`、`UBar5`、`ErrX5at`、`PointwiseBoundVariant`）；`Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean`（`each_unit_bound_statement`）；`Formalism/SizeWindowBrackets/ChainSlopeWindows/PChain.lean`（`exists_data_completion`）。

@@ -4,7 +4,7 @@
 \[
 f\Bigl(\frac{a\tau+b}{c\tau+d}\Bigr)=(c\tau+d)^k f(\tau)\qquad\text{对一切 }\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma,
 \]
-并且 \(f\) 在每个尖点全纯：对每个 \(\gamma\in\mathrm{SL}_2(\mathbb Z)\)，\((c\tau+d)^{-k}f(\gamma\tau)\) 有只含非负幂的展开 \(\sum_{n\ge0}a_nq^{n/h}\)，\(q=e^{2\pi i\tau}\)。若在每个尖点常数项都为 \(0\)，\(f\) 称为**尖形式**（[[modular-forms]]）。带特征 \(\chi\) 的模形式把右边换成 \(\chi(d)(c\tau+d)^kf(\tau)\)；半整数权要把 \((c\tau+d)^k\) 换成 theta 函数的自守因子（[[theta-series]]）。权 \(k\) 的模形式构成有限维空间 \(M_k(\Gamma)\)，乘法使 \(\bigoplus_kM_k(\Gamma)\) 成为分次环。
+并且 \(f\) 在每个尖点全纯：对每个 \(\gamma\in\mathrm{SL}_2(\mathbb Z)\)，\((c\tau+d)^{-k}f(\gamma\tau)\) 有只含非负幂的展开 \(\sum_{n\ge0}a_nq^{n/h}\)，\(q=e^{2\pi i\tau}\)。若在每个尖点常数项都为 \(0\)，\(f\) 称为**尖形式**。带特征 \(\chi\) 的模形式把右边换成 \(\chi(d)(c\tau+d)^kf(\tau)\)；半整数权要把 \((c\tau+d)^k\) 换成 theta 函数的自守因子（[[theta-series]]）。权 \(k\) 的模形式构成有限维空间 \(M_k(\Gamma)\)，乘法使 \(\bigoplus_kM_k(\Gamma)\) 成为分次环。
 
 对 \(\Gamma=\mathrm{SL}_2(\mathbb Z)\) 与偶数 \(k\ge4\)，**Eisenstein 级数**
 \[
@@ -30,10 +30,10 @@ CM 点处的值。\(E_6(-1/\tau)=\tau^6E_6(\tau)\) 在 \(\tau=i\) 给出 \(E_6(i
 
 模形式是 \(\mathrm{GL}_2\) 上的自守形式（[[automorphic-forms-adelic]]）。Riemann 用权 \(\tfrac12\) 的 theta 函数证明 \(\zeta\) 的函数方程（[[functional-equation-zeta]]），这是它们与本问题最早的联系。
 
-在证明路线里，模形式以三种方式出现。第一，格的 theta 级数是模形式，这是 theta 提升最简单的情形；路线中的提升有同样的有限和形状，是否就是 theta 提升见 [[global-theta-lift]]（[[theta-series]]）。第二，它们是检验可除性的例子：对 \(E_4\) 在 CM 点 \(i\) 处直到 \(n=220\) 阶的导数，数值上观察到它在惰性素数 \(p\) 处的可除性增长速率约为 \(2n/(p^2-1)\)，远小于惰性素数处的信用 \(np/(p^2-1)\)；这一速率没有在文献中找到，只是计算的观察。所以单个模形式在一个 CM 点的导数看来给不出路线需要的增益（[[invariant-derivation-cm-idea]]、[[inert-prime-credit]]）。第三，尖形式、Hecke 算子与 Petersson 内积是有限位与阿基米德侧所用工具的原型（[[hecke-operators]]、[[pretrace-formula]]）。
+在证明路线里，模形式以三种方式出现。第一，格的 theta 级数是模形式，这是 theta 提升最简单的情形；路线中的提升有同样的有限和形状，是否就是 theta 提升见 [[global-theta-lift]]（[[theta-series]]）。第二，它们是检验可除性的例子：对 \(E_4\) 在 CM 点 \(i\) 处直到 \(a=220\) 阶的导数，数值上观察到 \(a\) 阶导数在惰性素数 \(p\) 处的可除性增长速率约为 \(2a/(p^2-1)\)，远小于惰性素数处的信用 \(ap/(p^2-1)\)；这一速率没有在文献中找到，只是计算的观察。所以单个模形式在一个 CM 点的导数看来给不出路线需要的增益（[[invariant-derivation-cm-idea]]、[[inert-prime-credit]]）。第三，尖形式、Hecke 算子与 Petersson 内积是有限位与阿基米德侧所用工具的原型（[[hecke-operators]]、[[pretrace-formula]]）。
 
 ## 出处
 
 - Serre 1973（模形式环、价公式与维数公式）；Diamond–Shurman 2005（同余子群、尖点与带特征的模形式）；Zagier 2008（CM 点处的值、导数与 Chowla–Selberg 公式）；Deligne 1974（\(|\tau(p)|\le2p^{11/2}\)）。
-- paper-adriazola-route §4.4（\(E_4\) 在 \(i\) 处 \(r\le110\) 阶 Taylor 系数的计算，数值上观察到的可除性速率 \(2n/(p^2-1)\)，没有找到文献中的陈述）。
+- paper-adriazola-route §4.4（\(E_4\) 在 \(i\) 处 \(r\le110\) 阶 Taylor 系数的计算，数值上观察到的可除性速率 \(2a/(p^2-1)\)，没有找到文献中的陈述）。
 - 数值：\(E_4(i)\) 由 \(q\) 展开计算；\(\sigma_7\) 的恒等式对 \(n\le5\) 逐项核对。

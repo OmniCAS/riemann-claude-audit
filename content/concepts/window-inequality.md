@@ -34,7 +34,7 @@ G_{\operatorname{cyc}\psi}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}.
 
 ## 在本问题中的作用
 
-此后的各部都在证明这一条。它的证明有三层。在窗口中的每个尺度 \(x\)，有一组算术数据：宿主域、长度约为 \(\sqrt x\) 的格链与一组辅助特征（[链的记账](#/book/part-chain)、[宿主域与辅助素数](#/book/part-host)）。这些数据满足斜率、高度与大小之间的一列不等式，记账由此控制一个惰性素数上的和：可除性不超过大小（[[balance-identity]]、[[core-inequality]]）。对宿主域作特征平均，把这个和变成 \(G_{\operatorname{cyc}\psi}(x)\) 加上辅助扭的项，后者由宿主条件控制（[[window-inequality-at-point]]、[组装](#/book/part-assembly)）。窗口的指数 \(\tfrac32\) 来自 Tate 扭的 Tate–Shafarevich 群的窗口界，经由宿主的供给进入（[[sha-window-bound-v]]、[[supply-theorem]]、[[supply-theorem]]）。导读[唯一的深部陈述](#/deep-statement)给出整条依赖链。
+此后的各部都在证明这一条。它的证明有三层。在窗口中的每个尺度 \(x\)，有一组算术数据：宿主域、长度约为 \(\sqrt x\) 的格链与一组辅助特征（[链的记账](#/book/part-chain)、[宿主域与辅助素数](#/book/part-host)）。这些数据满足斜率、高度与大小之间的一列不等式，记账由此控制一个惰性素数上的和：可除性不超过大小（[[balance-identity]]、[[core-inequality]]）。对宿主域作特征平均，把这个和变成 \(G_{\operatorname{cyc}\psi}(x)\) 加上辅助扭的项，后者由宿主条件控制（[[window-inequality-at-point]]、[组装](#/book/part-assembly)）。窗口的指数 \(\tfrac32\) 来自 Tate 扭的 Tate–Shafarevich 群的窗口界，经由宿主的供给进入（[[sha-window-bound-v]]、[[supply-theorem]]）。导读[唯一的深部陈述](#/deep-statement)给出整条依赖链。
 
 ## 常见误区
 

@@ -18,7 +18,7 @@ b=e^{x^\varepsilon},\qquad a=xb,\qquad X'=\exp\bigl(x^{\varepsilon/3}\bigr),\qqu
 
 (G4) 细尺度。对 \(\operatorname{Gal}(E/\mathbb Q)\) 的每个特征所诱导的本原特征 \(\chi\) 与每个 \(y\ge X'/3\)，\(|\widehat G_\chi(y)|\le y\exp(-c_6x^{\varepsilon/8})\)（[[real-box-thin-scale]]）。
 
-(G5) 顶。集合 \(T\subseteq H\)，\(\tfrac12\delta_1n\le|T|\le2\delta_1n\)，在误差 \(x^{-1+\varepsilon}\) 内有[[host-conditions|期望份额]]：\(T\) 落在 \(A_0\) 中的比例是 \(\tfrac4{3o+1}\)，落在其余每个陪集中的比例是 \(\tfrac3{3o+1}\)；并且满足条件 (Bad)：对某一类 \(p<X'\)、其 Frobenius 元在 \(H\) 中阶至少为 \(x^{\varepsilon/4}\) 的素数，沿 Frobenius 轨道不满足一个局部分布条件的 \(t\in T\) 的个数，按权 \(\log p/p\) 平均后至多是 \(4C_bx^{-2}\delta_1n\)。
+(G5) 顶。集合 \(T\subseteq H\)，\(\tfrac12\delta_1n\le|T|\le2\delta_1n\)，在误差 \(x^{-1+\varepsilon}\) 内有[[host-conditions|期望份额]]：\(T\) 落在 \(A_0\) 中的比例是 \(\tfrac4{3o+1}\)，落在其余每个陪集中的比例是 \(\tfrac3{3o+1}\)；并且满足条件 (Bad)：对某一类 \(p<X'\)、其 Frobenius 元在 \(H\) 中阶至少为 \(x^{\varepsilon/4}\) 的素数，沿 Frobenius 轨道不满足一个局部分布条件的 \(\tau\in T\) 的个数，按权 \(\log p/p\) 平均后至多是 \(4C_bx^{-2}\delta_1n\)。
 
 (G6) 厚集。非负整数集 \(T_2\)，\(4L_ws<n_0\)（\(s\in T_2\)，\(L_w\) 是 \(\log x\) 量级的整数），不存在互异的 \(s_1,s_2,s_3\in T_2\) 与整数 \(i\ne j\)、\(0<|i|,|j|\le L_w\) 使 \(j(s_2-s_1)=i(s_3-s_1)\)，并且 \(|T_2|\ge\frac{n_0}{L_w}\exp\bigl(-C_{T_2}\sqrt{\log n_0\log L_w}\bigr)\)，\(|T_2|\ge x^{-\varepsilon}n\)。厚位处是 \(s\,a_0+u_0\)，\(a_0\) 是 \(A_0\) 的生成元。
 

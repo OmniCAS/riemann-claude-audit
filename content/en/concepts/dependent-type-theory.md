@@ -31,7 +31,7 @@ It is a function from \(\mathbb N\) to the universe `Type`, defined by cases on 
 
 is a dependent function type: the type of the second variable depends on the first. The bracket `[NeZero N]` is an instance argument saying \(N\neq0\); it is needed because `ZMod N` has a `Fintype` instance only under `NeZero N`, and Mathlib's \(L\)-function sums over all elements of `ZMod N` ([[mathlib-dirichlet-l-function]]).
 
-**Lines this site checked on the pinned toolchain.**
+**Lines this book checked on the pinned toolchain.**
 
 ```lean
 def top : (n : ℕ) → Fin (n + 1) := fun n => Fin.last n
@@ -62,5 +62,5 @@ The return type `Fin (n + 1)` of the first line depends on the input `n`; the se
 - *The Lean Language Reference*: universes, inductive types, proof irrelevance and quotient types.
 - Mathlib (the version pinned here, tag v4.33.1): `Mathlib/Data/ZMod/Defs.lean` (`ZMod`, `ZMod.fintype`); `Mathlib/NumberTheory/DirichletCharacter/Basic.lean` (`DirichletCharacter`).
 - Lean core library (toolchain v4.33.1): `src/lean/Init/Prelude.lean` (`Nat`, `Or`, `And`, `Eq`).
-- This repository: `lean/Challenge/Endgame.lean`; this site's check file `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean` (2026-11-22).
+- This repository: `lean/Challenge/Endgame.lean`; this book's check file `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean` (2026-11-22).
 - Discussion: zm-carneiro-universes (universes and the strength of the axioms needed).

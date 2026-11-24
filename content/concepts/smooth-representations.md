@@ -18,7 +18,7 @@
 
 ## 在本问题中的作用
 
-这条路线用到这里的三类事实。第一，秩 \(n\) 文献假设的局部组：不可约光滑表示的容许性与有限长度、几何引理及其滤链形式、酉表示之积的不可约性，都以代码中的定理形式出现（[[lg-to-counting-chain]]、[[lit-bernstein-zelevinsky-finiteness]]、[[lit-geometric-lemma]]、[[lit-unitary-products-irreducible]]），酉群假设束 \(P\) 中也有同样的项（[[unitary-group-hypotheses]]）。第二，尖支集是部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 各条规律的出发点：哪些表示算“好”，按尖支集判断（[[partial-llc]]）。第三，Satake 参数是整体比较的语言：(LG) 在非分歧位处要求 Frobenius 特征值等于规范化的 Satake 参数（[[weak-local-global-lg]]），(BC) 在惰性位处比较 Satake 参数的基变换，Jacquet–Shalika 刚性比较几乎所有位处的 Satake 参数（[[isobaric-base-change-bc]]），Hecke 算子的特征值也由它们给出（[[hecke-operators]]）。分类本身见 [[zelevinsky-segments]]。
+这条路线用到这里的三类事实。第一，秩 \(n\) 文献假设的局部组：不可约光滑表示的容许性与有限长度、几何引理及其滤链形式、酉表示之积的不可约性，都以代码中的定理形式出现（[[lg-to-counting-chain]]、[[lit-bernstein-zelevinsky-finiteness]]、[[lit-unitary-products-irreducible]]），酉群假设束 \(P\) 中也有同样的项（[[unitary-group-hypotheses]]）。第二，尖支集是部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 各条规律的出发点：哪些表示算“好”，按尖支集判断（[[partial-llc]]）。第三，Satake 参数是整体比较的语言：(LG) 在非分歧位处要求 Frobenius 特征值等于规范化的 Satake 参数（[[weak-local-global-lg]]），(BC) 在惰性位处比较 Satake 参数的基变换，Jacquet–Shalika 刚性比较几乎所有位处的 Satake 参数（[[isobaric-base-change-bc]]），Hecke 算子的特征值也由它们给出（[[hecke-operators]]）。分类本身见 [[zelevinsky-segments]]。
 
 ## 出处
 

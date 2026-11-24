@@ -20,9 +20,9 @@
 
 定义 4（族类与宿主要求）。**族类**是对每个参数 \(\varepsilon\) 的格数据族的谓词。**宿主要求** \(G\) 是关于（尺度、框架、宿主、顶集、秩参数 \(t\)）的谓词。对 \(\lambda>1\)，族类 \(C_G(\lambda)\) 由有指数 \(\lambda\) 的窗口、并且在每个 \(x>x_1\) 的每个成员处满足 \(G\) 的格数据族组成。对本原特征 \(\psi\)，宿主要求 \(R_\psi\)是两个条件的合取：循环层级 \(\operatorname{cyc}\psi\) 的宿主条件以常数 \(4\) 成立（[[host-conditions]]），宿主域 \(E\) 满足参数为 \(t\) 与 \(\sqrt b\) 的 \(\text{Ш}\) 大小条件（[[sha-window-bound-v]]）。
 
-定义 5（族的 \(\text{Ш}\) 假设）。称族满足 **(HV)**，如果有 \(x_0\) 使对 \(x\ge x_0\) 的每个成员，宿主域满足 \(\text{Ш}\) 大小条件 \(\mathrm{SZ}(E,t,\sqrt b)\)：对每个素数 \(l\) 与 \(1\le e<t\)，\(\text{Ш}_l(E,e)\) 有限，并且
+定义 5（族的 \(\text{Ш}\) 假设）。称族满足 **(HV)**，如果有 \(x_0\) 使对 \(x\ge x_0\) 的每个成员，宿主域满足 \(\text{Ш}\) 大小条件 \(\mathrm{SZ}(E,t,\sqrt b)\)：对每个素数 \(l\) 与 \(1\le i<t\)，\(\text{Ш}_l(E,i)\) 有限，并且
 \[
-\sum_l\log l\sum_{1\le e<t}\operatorname{length}\text{Ш}_l(E,e)\le\sqrt b=\exp\bigl(\tfrac12x^{\varepsilon}\bigr).
+\sum_l\log l\sum_{1\le i<t}\operatorname{length}\text{Ш}_l(E,i)\le\sqrt b=\exp\bigl(\tfrac12x^{\varepsilon}\bigr).
 \]
 
 定义 6（族上的宿主条件）。设 \(\Lambda\) 是[[level]]。称族满足 \(\Lambda\) 的宿主条件，如果有 \(C\) 与 \(x_0\)，使对 \(x\ge x_0\) 的每个成员，宿主条件以常数 \(C\) 成立。

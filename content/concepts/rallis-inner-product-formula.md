@@ -38,7 +38,7 @@ Z(s,f_1,f_2,\Phi)=\frac{L^S(s+\tfrac12,\pi\times\chi)}{d^S(s)}\prod_{v\in S}Z_v(
 
 倍化方法是得到典型群标准 \(L\) 函数的解析延拓与函数方程的主要方法之一；Rallis 内积公式把 theta 提升的非零性与 \(L\) 值联系起来。
 
-在证明路线里，它们出现在三处。第一，[Galois 侧](#/book/part-galois) 用到定号酉群之间稳定范围内 theta 提升的存在：从标准定号的 \(U(n)\) 到 \(U(d)\)（\(d\) 超过一个阈值），每个权满足条件的自守表示都有提升（[[theta-lift-nonvanishing]]）。经典上这正是由 Rallis 内积公式与倍化方法证明的那类陈述。在代码中它是那里构造 Galois 表示的一个输入，有一条定理给出它；这条定理的证明由一组工具组装而成，其中有定号空间的 Siegel–Weil 公式、倍化恒等式与 Siegel Eisenstein 级数的延拓，与经典的路径一致，但这些工具本身的证明还没有往下读 {{status:code-review}}。第二，倍化方法与内积公式作为文献定理出现，倍化方法的陈述中间有一个平凡的合取项（[[lit-doubling-method]]、[[lit-rallis-inner-product]]、[[trivial-conjuncts]]）。第三，记录一侧比较两个 theta 积分时，去掉一个双曲平面使常数乘上一个部分 Hecke \(L\) 值，这是 Rallis 型的步进关系，但没有找到文献（[[theta-integral-agreement]]）。若链的各步确是 theta 提升，Rallis 公式会给出它们的 Petersson 范数；路线并不这样做，它用 Fock 模型中的 Cauchy–Schwarz 不等式从上方估计提升的范数（[[period-map-height]]）。
+在证明路线里，它们出现在三处。第一，[Galois 侧](#/book/part-galois) 用到定号酉群之间稳定范围内 theta 提升的存在：从标准定号的 \(U(n)\) 到 \(U(d)\)（\(d\) 超过一个阈值），每个权满足条件的自守表示都有提升（[[theta-lift-nonvanishing]]）。经典上这正是由 Rallis 内积公式与倍化方法证明的那类陈述。在代码中它是那里构造 Galois 表示的一个输入，有一条定理给出它；这条定理的证明由一组工具组装而成，其中有定号空间的 Siegel–Weil 公式、倍化恒等式与 Siegel Eisenstein 级数的延拓，与经典的路径一致，但这些工具本身的证明还没有往下读 {{status:code-review}}。第二，倍化方法与内积公式作为文献定理出现，倍化方法的陈述中间有一个平凡的合取项（[[lit-siegel-weil-convergent]]、[[trivial-literature-slots]]）。第三，记录一侧比较两个 theta 积分时，去掉一个双曲平面使常数乘上一个部分 Hecke \(L\) 值，这是 Rallis 型的步进关系，但没有找到文献（[[theta-integral-agreement]]）。若链的各步确是 theta 提升，Rallis 公式会给出它们的 Petersson 范数；路线并不这样做，它用 Fock 模型中的 Cauchy–Schwarz 不等式从上方估计提升的范数（[[period-map-height]]）。
 
 ## 出处
 

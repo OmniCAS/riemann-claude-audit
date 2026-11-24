@@ -28,7 +28,7 @@ Harish-Chandra 有限性：固定开紧子群 \(K_f\subset\mathrm{GL}_n(\mathbb 
 
 ## 在本问题中的作用
 
-弱局部–整体陈述 (LG) 的对象是 CM 域上正则代数的极化尖表示（[[weak-local-global-lg]]）；同构基变换 (BC) 的数据由共轭自对偶尖表示的 Speh 上升组成，其证明中的刚性就是 Jacquet–Shalika 的强重数一（[[isobaric-base-change-bc]]）。秩 \(n\) 文献假设的自守组含尖形式速降、Harish-Chandra 有限性、自守形式的有限性、Jacquet–Shalika 刚性、尖谱、Gelfand–Kazhdan、Clozel 的纯性与上同调性（[[lg-to-counting-chain]]、[[lit-jacquet-shalika-rigidity]]、[[lit-clozel-purity]]、[[lit-clozel-cohomological]]）；扩展假设表 \(H'\) 又加入 CM 域上的 Clozel 共轭陈述、Borel 单射性，以及全实域上的强重数一与 Gelfand–Kazhdan。Borel 单射性给出自守形式个数的上同调界，这是加部计数中“自守形式的个数控制一个整数的大小”的来源（[[one-character-congruence-oc]]）。\(L\) 函数在 \(\operatorname{Re}s=1\) 上不为零这类事实在 Kato 消失陈述的比较中出现；一般的自守 \(L\) 函数是广义黎曼猜想的自然框架（[[extended-riemann-hypothesis]]）。
+弱局部–整体陈述 (LG) 的对象是 CM 域上正则代数的极化尖表示（[[weak-local-global-lg]]）；同构基变换 (BC) 的数据由共轭自对偶尖表示的 Speh 上升组成，其证明中的刚性就是 Jacquet–Shalika 的强重数一（[[isobaric-base-change-bc]]）。秩 \(n\) 文献假设的自守组含尖形式速降、Harish-Chandra 有限性、自守形式的有限性、Jacquet–Shalika 刚性、尖谱、Gelfand–Kazhdan、Clozel 的纯性与上同调性（[[lg-to-counting-chain]]、[[lit-cuspidal-spectrum-gl]]、[[lit-galois-reps-polarised-pairs]]）；扩展假设表 \(H'\) 又加入 CM 域上的 Clozel 共轭陈述、Borel 单射性，以及全实域上的强重数一与 Gelfand–Kazhdan。Borel 单射性给出自守形式个数的上同调界，这是加部计数中“自守形式的个数控制一个整数的大小”的来源（[[one-character-congruence-oc]]）。\(L\) 函数在 \(\operatorname{Re}s=1\) 上不为零这类事实在 Kato 消失陈述的比较中出现；一般的自守 \(L\) 函数是广义黎曼猜想的自然框架（[[extended-riemann-hypothesis]]）。
 
 ## 出处
 

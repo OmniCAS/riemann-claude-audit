@@ -30,7 +30,7 @@ Bloch–Kato 的一个已知情形。由 Kummer 理论，\(H^1_f(F,\mathbb Q_p(1
 
 ## 在本问题中的作用
 
-加部计数的基本对象 \(V(e,\eta)\) 是一个 Selmer 群：\(p=\ell\)，\(\ell\) 之外取不分歧条件，\(\ell\) 处取 \(L_\ell=0\)（[[plus-part-to-characters]]）；\(\text{Ш}^1\) 本身也是（[[sha-of-tate-twist]]）。Greenberg–Wiles 公式是秩 \(n\) 文献假设上同调组的一项（[[lit-greenberg-wiles]]），用于秩三陈述中一阶形变的界（[[r-equals-t-rt3]]）；形变环的切空间就是伴随表示的 Selmer 群（[[r-equals-t]]）。Bloch–Kato Selmer 群出现在 Kato 消失陈述 (Ka) 中（[[one-character-congruence-oc]]）；局部 Bloch–Kato 定理也在上同调组中（[[lit-local-bloch-kato]]），并用于扭位处晶体扩张的挠界（[[wach-modules]]、[[loss-at-twisted-places]]）。Bloch–Kato 猜想本身不被路线使用，路线也没有证明它的任何情形。
+加部计数的基本对象 \(V(i,\eta)\) 是一个 Selmer 群：\(p=\ell\)，\(\ell\) 之外取不分歧条件，\(\ell\) 处取 \(L_\ell=0\)（[[plus-part-to-characters]]）；\(\text{Ш}^1\) 本身也是（[[sha-of-tate-twist]]）。Greenberg–Wiles 公式是秩 \(n\) 文献假设上同调组的一项（[[lit-poitou-tate-normalised]]），用于秩三陈述中一阶形变的界（[[r-equals-t-rt3]]）；形变环的切空间就是伴随表示的 Selmer 群（[[r-equals-t]]）。Bloch–Kato Selmer 群出现在 Kato 消失陈述 (Ka) 中（[[one-character-congruence-oc]]）；局部 Bloch–Kato 定理也在上同调组中（[[lit-poitou-tate-normalised]]），并用于扭位处晶体扩张的挠界（[[wach-modules]]、[[loss-at-twisted-places]]）。Bloch–Kato 猜想本身不被路线使用，路线也没有证明它的任何情形。
 
 ## 出处
 

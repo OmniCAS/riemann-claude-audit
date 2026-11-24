@@ -46,7 +46,7 @@ Do the same integral over the \(p\)-adic numbers: take the multiplicative Haar m
 \[
 \int_{\mathbb Z_p\setminus\{0\}}|x|_p^s\,d^\times x=\sum_{k\ge0}p^{-ks}=\bigl(1-p^{-s}\bigr)^{-1}.
 \]
-So the local factors of the Euler product and \(\Gamma_{\mathbb R}\) are values of the same kind of integral at different places ([[tate-thesis]]). Adding \(\Gamma_{\mathbb R}\) to the Euler product makes the functional equation symmetric, \(\Lambda(1-s)=\Lambda(s)\) ([[completed-zeta]]).
+So the local factors of the Euler product and \(\Gamma_{\mathbb R}\) are values of the same kind of integral at different places ([[hecke-characters]]). Adding \(\Gamma_{\mathbb R}\) to the Euler product makes the functional equation symmetric, \(\Lambda(1-s)=\Lambda(s)\) ([[completed-zeta]]).
 
 \(\Gamma\) decays exponentially in the vertical direction: \(|\Gamma_{\mathbb R}(\sigma+it)|\) is about \(|t|^{(\sigma-1)/2}e^{-\pi|t|/4}\). Since \(\zeta\) grows at most polynomially in vertical strips, the completed zeta function decays rapidly in the vertical direction, which is the analytic basis for shifting lines of integration. In the ratio \(\Gamma_{\mathbb R}(s)/\Gamma_{\mathbb R}(1-s)\) of the asymmetric functional equation the two exponential decays cancel, and its modulus is about \((|t|/2\pi)^{\sigma-1/2}\); this determines the growth of \(\zeta\) in the left half-plane ([[functional-equation-zeta]]).
 

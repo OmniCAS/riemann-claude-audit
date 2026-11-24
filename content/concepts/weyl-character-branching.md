@@ -29,10 +29,10 @@
 
 定号酉群上的自守形式在每个无穷位取值于紧群 \(U(n)\) 的一个不可约表示，这个表示的最高权就是形式的权（[[automorphic-forms-definite-unitary]]）。在这条路线的链里，向量是矩阵变量的多项式，\(U(N_j)\times U(N_{j+1})\) 在多项式上的分解由 \((\mathrm{GL}_n,\mathrm{GL}_m)\) 对偶给出，它的每一块都是这里的 \(\pi_\lambda\)（[[reductive-dual-pairs]]）。
 
-链携带一组参数：\(k\) 个半整数 \(u_1>\dots>u_k\) 与 \(k-1\) 个整数 \(v_1,\dots,v_{k-1}\)，严格交错 \(u_1>v_1>u_2>\dots>v_{k-1}>u_k\)，外加 \(m\) 对间隔至少 \(\tfrac{t+3}2\) 的整数（\(k\) 为偶数，[[words-and-codes]]）。由定理 2，前两组恰好是 \(U(k)\supset U(k-1)\) 的一对在分支中相连的表示 \(\pi_\lambda,\pi_\mu\) 的 Harish-Chandra 参数。记账中的权 \(a_t\) 绑在这组参数上：首末坐标是 \(a_t+\tfrac{k-1}2\) 与 \(-b_t-\tfrac{k-1}2\)，即最高权的首末坐标为 \(a_t\) 与 \(-b_t\)（[[seven-inequalities]]）。分支的无重数性说明，\(U(n)\supset U(n-1)\) 上的不变泛函在每对不可约表示上唯一到相差一个常数；这是经典上这类周期只能确定到一个标量的原因（[[bessel-periods]]）。代码中沿链的周期恒等式本身是从一条 theta 积分恒等式推出的，同样只精确到非零常数（[[seesaw-along-chain]]）。
+链携带一组参数：\(k\) 个半整数 \(u_1>\dots>u_k\) 与 \(k-1\) 个整数 \(v_1,\dots,v_{k-1}\)，严格交错 \(u_1>v_1>u_2>\dots>v_{k-1}>u_k\)，外加 \(m\) 对间隔至少 \(\tfrac{t+3}2\) 的整数（\(k\) 为偶数，[[words-and-codes]]）。由定理 2，前两组恰好是 \(U(k)\supset U(k-1)\) 的一对在分支中相连的表示 \(\pi_\lambda,\pi_\mu\) 的 Harish-Chandra 参数。记账中顶 \(\tau\) 的权 \(a_\tau\) 绑在这组参数上：首末坐标是 \(a_\tau+\tfrac{k-1}2\) 与 \(-c_\tau-\tfrac{k-1}2\)，即最高权的首末坐标为 \(a_\tau\) 与 \(-c_\tau\)，其中 \(c_\tau\ge b'\) 是整数（[[seven-inequalities]]）。分支的无重数性说明，\(U(n)\supset U(n-1)\) 上的不变泛函在每对不可约表示上唯一到相差一个常数；这是经典上这类周期只能确定到一个标量的原因（[[bessel-periods]]）。代码中沿链的周期恒等式本身是从一条 theta 积分恒等式推出的，同样只精确到非零常数（[[seesaw-along-chain]]）。
 
 ## 出处
 
 - Weyl 1925–1926（特征公式与积分公式）；Fulton–Harris 1991（\(U(n)\) 与 \(\mathrm{GL}_n\) 的最高权、维数公式）；Goodman–Wallach 2009（分支律与 Gelfand–Tsetlin 基）；Macdonald 1995（Schur 多项式的表格展开与分支）。
-- paper-adriazola-route §4.3（权 \(a_t\) 与秩 \(k\) 的酉群上形式的参数，首末坐标 \(a_t+\tfrac{k-1}2\)、\(-b_t-\tfrac{k-1}2\)）、§4.7（\(U(n+1)\) 到 \(U(n)\) 的无重数分支在 seesaw 中的作用）。
+- paper-adriazola-route §4.3（权 \(a_\tau\) 与秩 \(k\) 的酉群上形式的参数，首末坐标 \(a_\tau+\tfrac{k-1}2\)、\(-c_\tau-\tfrac{k-1}2\)，那里记作 \(a_t\)、\(b_t\)）、§4.7（\(U(n+1)\) 到 \(U(n)\) 的无重数分支在 seesaw 中的作用）。
 - alpoge-lean-archive：`src/Formalism/LocalRingCardinality/Params.lean`（`HCParam`：半整数 `u`、整数 `v` 的严格交错与 `b`、`e` 的间隔条件）。

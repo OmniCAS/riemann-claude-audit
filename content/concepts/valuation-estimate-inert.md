@@ -2,7 +2,7 @@
 
 ### 设定
 
-设 \(p\ge5\) 在 \(K\) 中惰性，考虑 \(p\) 处的一个 Frobenius 轨道，长度 \(2\nu\)，位置 \(s\in\mathbb Z/2\nu\)，从 \(s\) 经 Frobenius 再接复共轭到达 \(s+1\)（[[host]]）。从第 \(j\) 层到第 \(j+1\) 层的核 \(\Theta\) 是各位置上 \(N_j\times N_{j+1}\) 矩阵 \(X_s\) 的元素的幂级数（[[column-chain]]）。第 \(j+1\) 层的权在位置 \(s\) 处（平移成非负）是一个 Young 图。记 \(\mathcal T\) 为**顶**的集合（带有某个权 \(a_t\) 的位置）；\(s\in\mathcal T\) 时 \(\alpha_s\) 是图中高为 \(1\) 的列数，否则 \(\alpha_s=0\)；\(\mathrm{cap}_s\) 是其余的列数，\(\mathrm{box}_s\) 是其余列中的格数。\(P\) 是对各位置、各列取 \(Y_sX_s\) 的子式之积（\(Y_s\) 是 \(N_j\) 阶的辅助变量矩阵，高为 \(h\) 的列给出前 \(h\) 行与选定 \(h\) 列上的子式）。对 \(s\in\mathcal T\)，\(\mathcal E(s)\) 是奇偶性与 \(s\) 不同的顶 \(s'\) 的 \(s'-s\bmod2\nu\) 的集合。记 \(\operatorname{lg}_p(0)=0\)，\(\operatorname{lg}_p(y)=\lfloor\log_py\rfloor+1\)，\(\rho=\frac1{p^2-1}\)，\(\gamma=\frac p{p^2-1}\)。
+设 \(p\ge5\) 在 \(K\) 中惰性，考虑 \(p\) 处的一个 Frobenius 轨道，长度 \(2\nu\)，位置 \(s\in\mathbb Z/2\nu\)，从 \(s\) 经 Frobenius 再接复共轭到达 \(s+1\)（[[host]]）。从第 \(j\) 层到第 \(j+1\) 层的核 \(\Theta\) 是各位置上 \(N_j\times N_{j+1}\) 矩阵 \(X_s\) 的元素的幂级数（[[column-chain]]）。第 \(j+1\) 层的权在位置 \(s\) 处（平移成非负）是一个 Young 图。记 \(\mathcal T\) 为**顶**的集合（带有某个顶 \(\tau\) 的权 \(a_\tau\) 的位置）；\(s\in\mathcal T\) 时 \(\alpha_s\) 是图中高为 \(1\) 的列数，否则 \(\alpha_s=0\)；\(\mathrm{cap}_s\) 是其余的列数，\(\mathrm{box}_s\) 是其余列中的格数。\(P\) 是对各位置、各列取 \(Y_sX_s\) 的子式之积（\(Y_s\) 是 \(N_j\) 阶的辅助变量矩阵，高为 \(h\) 的列给出前 \(h\) 行与选定 \(h\) 列上的子式）。对 \(s\in\mathcal T\)，\(\mathcal E(s)\) 是奇偶性与 \(s\) 不同的顶 \(s'\) 的 \(s'-s\bmod2\nu\) 的集合。记 \(\operatorname{lg}_p(0)=0\)，\(\operatorname{lg}_p(y)=\lfloor\log_py\rfloor+1\)，\(\rho=\frac1{p^2-1}\)，\(\gamma=\frac p{p^2-1}\)。
 
 ### 命题
 
@@ -41,7 +41,7 @@ A(\gamma-\omega)-\sum_{j\ \text{奇}}c_j\,(1-p^j\omega)_+\ \ge\ \sum_{j\ \text{�
 
 一个顶，\(p=3\)，\(A=81\)，与顶行相连的位置 \(s+1\)、\(s+3\) 上各有 \(2\) 个子式：\(c_1=c_3=2\)。\(A/3=27\)、\(A/27=3\) 都大于 \(2\)，取 \(\omega=0\)，界是 \(A\gamma-c_1-c_3=30.375-4=26.375\)，等于 \(\sum_{j\ \text{奇}}(81/3^j-c_j)_+=25+1+\tfrac13+\tfrac1{27}+\cdots\)。若 \(c_1=30>27\)，则 \(j_0=1\)，\(\omega=\tfrac13\)，界是 \(30.375-27=3.375\)：一个容量很大的相连位置吃掉一整层信用。
 
-一个变量、没有指数因子时，第一步就是信用引理；曲线 \(y^2=x^3-x\) 的指数 \(t(z)\) 的导数在 \(a=101\) 处的 \(3\) 进指数是 \(37\)，信用是 \(37.9\)（[计算一栏](#/computations?at=formal-group-valuation)）。一个变量、指数因子含例外单项式时，代价 \(\kappa/(p+1)\) 是真实的：用最低允许赋值的 \(\beta\) 与随机的整 \(U\) 精确计算，\(\kappa=240\) 时 \(v(\kappa!\Theta_\kappa)\) 比 \(\kappa\gamma-\operatorname{lg}_p\kappa\) 低 \(57,37,28\)（\(p=3,5,7\)），与 \(240/(p+1)\) 同阶。这说明多个位置与半径的分配是必要的。对照：\(E_4\) 在 CM 点 \(i\) 处的单个 Taylor 系数只有 \(2n/(p^2-1)\) 的速率；路线中的增益来自大权重 \(\alpha_s\) 处的这一估计，而不是来自一个 CM 点上的单个导数。
+一个变量、没有指数因子时，第一步就是信用引理；曲线 \(y^2=x^3-x\) 的指数 \(t(z)\) 的导数在 \(a=101\) 处的 \(3\) 进指数是 \(37\)，信用是 \(37.9\)（[计算一栏](#/computations?at=formal-group-valuation)）。一个变量、指数因子含例外单项式时，代价 \(\kappa/(p+1)\) 是真实的：用最低允许赋值的 \(\beta\) 与随机的整 \(U\) 精确计算，\(\kappa=240\) 时 \(v(\kappa!\Theta_\kappa)\) 比 \(\kappa\gamma-\operatorname{lg}_p\kappa\) 低 \(57,37,28\)（\(p=3,5,7\)），与 \(240/(p+1)\) 同阶。这说明多个位置与半径的分配是必要的。对照：\(E_4\) 在 CM 点 \(i\) 处的单个 Taylor 系数，\(a\) 阶时可除性只有 \(2a/(p^2-1)\) 的速率（[[modular-forms]]）；路线中的增益来自大权重 \(\alpha_s\) 处的这一估计，而不是来自一个 CM 点上的单个导数。
 
 ## 在本问题中的作用
 

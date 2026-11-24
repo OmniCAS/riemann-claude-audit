@@ -38,7 +38,7 @@ a\le2xb,\quad N_T\ge\tfrac12x^{-\varepsilon/8}n,\quad x^{1/2-\varepsilon}\le m\l
 n\ge\frac c{\log2}\,x^{2-3\varepsilon},\qquad k\ge\Bigl(\frac c{\log2}\Bigr)^2x^{9/2-7\varepsilon}.
 \]
 
-在路线中，\(|W|=\lceil C_0\Gamma_P^2/\sigma\rceil\)，其中 \(x^{-C_F}/C_0^2\le\sigma\le x^{-C_F}\)，阿基米德侧的常数 \(\Gamma_P\) 满足 \(\log\Gamma_P=C_\Gamma\,m^5f\,x^{\varepsilon}\)，所以命题 2 的假设成立。
+在路线中，词数满足下界 \(C_0\Gamma_P^2x^{C_H}\le|W|\)，阿基米德侧的常数 \(\Gamma_P\) 满足 \(\log\Gamma_P=C_\Gamma\,m^5f\,x^{\varepsilon}\)，所以命题 2 的假设成立。
 
 ## 证明
 
@@ -64,13 +64,13 @@ N_2 & \ge x^{2.07} & \text{厚集的大小}\\
 \log b & x^{0.01} & b\text{ 比 }x\text{ 的任何幂都大}
 \end{array}
 \]
-词数的检验：\(m^5f\,x^\varepsilon\le2^5\cdot4\,x^{5/2-5\varepsilon/16+2+8\varepsilon+\varepsilon}=128\,x^{9/2+139\varepsilon/16}\)，与 \(k\ge x^{9/2+10\varepsilon}\) 相比少了因子 \(x^{21\varepsilon/16}/128\)，而 \(\log|W|\le2C_\Gamma m^5f\,x^\varepsilon+C_F\log x+O(1)\)，所以 \(x\) 足够大时 \(\log|W|\le(k-3)\log2\) 成立。条件 \(m^2\le k+m(t+1)\) 自动成立，因为 \(m^2\le4x\le k\)。
+词数的检验：\(m^5f\,x^\varepsilon\le2^5\cdot4\,x^{5/2-5\varepsilon/16+2+8\varepsilon+\varepsilon}=128\,x^{9/2+139\varepsilon/16}\)，与 \(k\ge x^{9/2+10\varepsilon}\) 相比少了因子 \(x^{21\varepsilon/16}/128\)，而 \(\log|W|\le2C_\Gamma m^5f\,x^\varepsilon+C_H\log x+O(1)\)，所以 \(x\) 足够大时 \(\log|W|\le(k-3)\log2\) 成立。条件 \(m^2\le k+m(t+1)\) 自动成立，因为 \(m^2\le4x\le k\)。
 
 这些不等式只在 \(x\) 极大时才有内容。取 \(x=10^4\)：\(\delta_1=10^{-0.005}\approx0.98855\)，\(\sqrt{x\delta_1}\approx99.43\)，所以 \(m\) 是 \([99.43,198.86]\) 中的偶数，例如 \(m=100=\sqrt x\)；\(n\) 在 \([2.09\times10^8,4.18\times10^8]\) 中；\(k\ge10^{18.4}\approx2.5\times10^{18}\)；但 \(b=\exp(10^{0.04})\approx2.99\)，\(X'=\exp(10^{0.0133})\approx2.80\)，离“比 \(x\) 的任何幂都大”还很远。命题 1 中的 \(x_0\) 要大到 \(x^{3\varepsilon/8}\ge26\)，即 \(x\ge26^{800/3}\approx10^{377}\)。
 
 ## 在本问题中的作用
 
-链长 \(m\asymp x^{1/2-\varepsilon/16}\) 是这条路线的 Stepanov 平衡：误差中一次性的部分按 \(x/m\) 下降，每步的代价按 \(m\) 累加，两者在 \(m\approx\sqrt x\) 处相等，这就是窗口不等式中指数 \(\tfrac12\) 的来源（[[three-error-shapes]]、[[stepanov-method]]）。基秩 \(k\) 被夹在两个要求之间：误差 \(xm/k\) 要求 \(k\ge xm\)，误差 \(k\,x^{c\varepsilon}/(nN_T)\) 要求 \(k\le n^2x^{1/2-\varepsilon}\)；命题 2 说明词的个数与条件 \(|W|\le2^{k-3}\) 把 \(k\) 推到 \(x^{9/2}\) 附近，从而把宿主的次数推到 \(x^{2}\) 附近。宿主的构造在[宿主域与窗口各尺度上的数据](#/book/h-hosts)一章；这里的 \(n\) 与 \(H\) 的结构见 [[host]]，顶的份额见 [[host-conditions]]。
+链长 \(m\asymp x^{1/2-\varepsilon/16}\) 是这条路线的 Stepanov 平衡：误差中一次性的部分按 \(x/m\) 下降，每步的代价按 \(m\) 累加，两者在 \(m\approx\sqrt x\) 处相等，这就是窗口不等式中指数 \(\tfrac12\) 的来源（[[three-error-shapes]]、[[stepanov-method]]）。基秩 \(k\) 被夹在两个要求之间：误差 \(xm/k\) 要求 \(k\ge xm\)，误差 \(k\,x^{c\varepsilon}/(nN_T)\) 要求 \(k\le n^2x^{1/2-\varepsilon}\)；命题 2 说明词的个数与条件 \(|W|\le2^{k-3}\) 把 \(k\) 推到 \(x^{9/2}\) 附近，从而把 \(n=|H|\) 推到 \(x^{2}\) 附近（宿主域的次数是 \(4n\)）。宿主的构造在[宿主域与窗口各尺度上的数据](#/book/h-hosts)一章；这里的 \(n\) 与 \(H\) 的结构见 [[host]]，顶的份额见 [[host-conditions]]。
 
 ## 出处
 

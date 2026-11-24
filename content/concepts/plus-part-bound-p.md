@@ -1,29 +1,29 @@
 ## 陈述
 
-记号同 [[sha-window-bound-v]] 与 [[plus-part-to-characters]]：\(\psi\) 本原，导子 \(M\)，阶 \(o\)；\(E=E_{\psi,k,q,d}\) 是 \(\chi\) 域；\(h^+_\ell(E,e)\) 是 \(\text{Ш}^1_\ell(E,e)\) 加部的长度（[[sign-decomposition]]）；\(p_K,h^\ast,p_1\) 与 \(B_\psi\) 见 [[case-split]]。
+记号同 [[sha-window-bound-v]] 与 [[plus-part-to-characters]]：\(\psi\) 本原，导子 \(M\)，阶 \(o\)；\(E=E_{\psi,e,q,d}\) 是 \(\chi\) 域；\(h^+_\ell(E,i)\) 是 \(\text{Ш}^1_\ell(E,i)\) 加部的长度（[[sign-decomposition]]）；\(p_K,h^\ast,p_1\) 与 \(B_\psi\) 见 [[case-split]]。
 
-加部界 (P)。对每个本原特征 \(\psi\)，存在常数 \(C\) 与素数 \(r_1,r_2\)，使得：对每个 \(0<\varepsilon<\tfrac1{52}\) 与 \(A_1\)，存在 \(X_0\)，对一切满足 \(k(x)\ge2\)、\(2^{k(x)}\le x^{A_1}\)、\(2\le t(x)\le x^{401}\)（\(x\ge2\)）的函数 \(k,t\)，一切 \(X\ge X_0\)，一切素数 \(q\equiv3\pmod8\)、\(d\equiv7\pmod{16}\)（与 \(M\) 互素），只要
+加部界 (P)。对每个本原特征 \(\psi\)，存在常数 \(C\) 与素数 \(r_1,r_2\)，使得：对每个 \(0<\varepsilon<\tfrac1{52}\) 与 \(A_1\)，存在 \(X_0\)，对一切满足 \(e(x)\ge2\)、\(2^{e(x)}\le x^{A_1}\)、\(2\le t(x)\le x^{401}\)（\(x\ge2\)）的函数 \(e,t\)，一切 \(X\ge X_0\)，一切素数 \(q\equiv3\pmod8\)、\(d\equiv7\pmod{16}\)（与 \(M\) 互素），只要
 \[
 2X^{401}+1<q,d,\qquad M,\,o,\,p_K,\,h^\ast,\,p_1,\,r_1,\,r_2<q,d,\qquad\log(qd)\le X^{\varepsilon/(4J)},
 \]
-那么对窗口定理 (W) 给出的每个窗口 \([Y,Y^2]\)（[[window-theorem-w]]）与每个 \(x\in[Y,Y^2]\)，\(\chi\) 域 \(E=E_{\psi,k(x),q,d}\) 的加部对奇素数 \(\ell\) 与 \(0<e<t(x)\) 有限，并且
+那么对窗口定理 \((\mathrm{Win})\) 给出的每个窗口 \([Y,Y^2]\)（[[window-theorem-w]]）与每个 \(x\in[Y,Y^2]\)，\(\chi\) 域 \(E=E_{\psi,e(x),q,d}\) 的加部对奇素数 \(\ell\) 与 \(0<i<t(x)\) 有限，并且
 \[
-\sum_{\ell\ \text{奇}}\log\ell\sum_{0<e<t(x)}h^+_\ell(E,e)\ \le\ \bigl(\operatorname{cond}(E)\,t(x)\bigr)^C+C\exp\bigl(x^{4\varepsilon/5}\bigr).
+\sum_{\ell\ \text{奇}}\log\ell\sum_{0<i<t(x)}h^+_\ell(E,i)\ \le\ \bigl(\operatorname{cond}(E)\,t(x)\bigr)^C+C\exp\bigl(x^{4\varepsilon/5}\bigr).
 \]
-这里 \(J\) 是 (W) 的指数。第二项来自 \(B_\psi\) 中的有限个小素数；没有它，界关于导子与扭的个数是多项式。
+这里 \(J\) 是 \((\mathrm{Win})\) 的指数。第二项来自 \(B_\psi\) 中的有限个小素数；没有它，界关于导子与扭的个数是多项式。
 
-定理（由计数推出 (V)）。Poitou–Tate 对偶、局部有限性与局部对偶、有效有限性 (K)、窗口定理 (W)（取 \(401\)）、减部界 (M) 以及计数陈述 (CI)、(CII)、(CIII)、(CV)、(CZ) 合起来推出 \(\text{Ш}\) 窗口界 (V)。
+定理（由计数推出 (V)）。Poitou–Tate 对偶、局部有限性与局部对偶、有效有限性 (K)、窗口定理 \((\mathrm{Win})\)（取 \(401\)）、减部界 \((\mathrm M^-)\) 以及计数陈述 (CI)、(CII)、(CIII)、(CV)、(CZ) 合起来推出 \(\text{Ш}\) 窗口界 (V)。
 
-推导分两段，都在代码中：计数推出 (P)，见下面的证明；(W)、(M)、(P) 推出 (V)，见 [[joint-window-statement]]。
+推导分两段，都在代码中：计数推出 (P)，见下面的证明；\((\mathrm{Win})\)、\((\mathrm M^-)\)、(P) 推出 (V)，见 [[joint-window-statement]]。
 
 ## 证明
 
 (P) 由五步得到，每一步都有单独的页面。
 
-1. 化为特征（[[plus-part-to-characters]]）：对 \(\ell\notin B_\psi\)，\(h^+_\ell(E,e)=\sum_{\eta\in X_e}V(e,\eta)\)，其中 \(V(e,\eta)\) 是 \(\mathbb Q\) 上扭系数 \(\eta^{-1}\chi_{\mathrm{cyc}}^{-e}\) 的 Selmer 长度；对 \(\ell\in B_\psi\) 多一个显式损失。前者有完整证明，后者的损失估计只从代码中读到。
-2. 分情形（[[case-split]]）：每个 \((\ell,e,\eta)\) 落入情形 \(\mathrm{I}\)、\(\mathrm{Z}\)、\(\mathrm{II}\)、\(\mathrm{III}\)、\(\mathrm{IV}\)、\(\mathrm{V}\) 之一。完整证明。
+1. 化为特征（[[plus-part-to-characters]]）：对 \(\ell\notin B_\psi\)，\(h^+_\ell(E,i)=\sum_{\eta\in X_i}V(i,\eta)\)，其中 \(V(i,\eta)\) 是 \(\mathbb Q\) 上扭系数 \(\eta^{-1}\chi_{\mathrm{cyc}}^{-i}\) 的 Selmer 长度；对 \(\ell\in B_\psi\) 多一个显式损失。前者有完整证明，后者的损失估计只从代码中读到。
+2. 分情形（[[case-split]]）：每个 \((\ell,i,\eta)\) 落入情形 \(\mathrm{I}\)、\(\mathrm{Z}\)、\(\mathrm{II}\)、\(\mathrm{III}\)、\(\mathrm{IV}\)、\(\mathrm{V}\) 之一。完整证明。
 3. 各情形的计数：(CZ) 有完整证明（[[case-z-trivial]]）；(CIV) 由层界、\((\mathrm C'\mathrm V)\) 由 (K) 与 Poitou–Tate 得到，推导完整（[[pointwise-plus-bound]]）；(CI) 由单特征同余界 (OC) 与形式计数 (NU) 推出，推导完整（[[one-character-congruence-oc]]）；\((\mathrm{CII})\wedge(\mathrm{CIII})\) 由 \(\mathrm{GSp}_4\) 自守性 (Sp4) 推出（[[gsp4-automorphy-sp4]]）；(CV) 由秩三的 \(R=\mathbb T\) 陈述 (RT3) 推出（[[r-equals-t-rt3]]）。
-4. 外和、内和与逐点加部界 (Ppt)，以及在 (W) 的窗口上由 (Ppt) 推出 (P)（[[pointwise-plus-bound]]）。外和与最后一步有完整证明；内和与 (Ppt) 的推导写出了，但用到第 1 步中只从代码读到的损失估计。
+4. 外和、内和与逐点加部界 (Ppt)，以及在 \((\mathrm{Win})\) 的窗口上由 (Ppt) 推出 (P)（[[pointwise-plus-bound]]）。外和与最后一步有完整证明；内和与 (Ppt) 的推导写出了，但用到第 1 步中只从代码读到的损失估计。
 5. 深的输入 (OC)、(NU)、(Ka)、(Sp4)、(RT3) 与 (K) 都由扩展假设表 \(H'\) 推出，而 \(H'\) 来自弱局部–整体陈述 (LG)、同构基变换 (BC)、下降 (Desc) 与代码中证明的文献定理（[[lg-to-counting-chain]]）。
 
 所以从计数陈述到 (P) 的推导已经写出，只有内和所用的损失估计是从代码中读到的 {{status:paper}}；(CI)、(CII)、(CIII)、(CV) 本身只作为代码中的陈述读过，它们的证明没有读。
@@ -38,13 +38,13 @@
 
 ## 例子
 
-\(\psi=1\)。\(B_\psi=\{3,7\}\)，情形 \(\mathrm{III}\) 是空的。在小宿主 \(N_h=4048\)、\(t=4\) 上，\(B_\psi\) 之外只有 \((\ell,e)=(5,2)\) 不在情形 \(\mathrm{I}\)（[[pointwise-plus-bound]] 的例子）。在窗口上，\(k(x)\approx(2+8\varepsilon)\log_2x\)，每个 \((\ell,e)\) 有约 \(2x^{2+8\varepsilon}\) 个特征 Selmer 群，\(e\) 一直到 \(x^{401}\)。
+\(\psi=1\)。\(B_\psi=\{3,7\}\)，情形 \(\mathrm{III}\) 是空的。在小宿主 \(N_h=4048\)、\(t=4\) 上，\(B_\psi\) 之外只有 \((\ell,i)=(5,2)\) 不在情形 \(\mathrm{I}\)（[[pointwise-plus-bound]] 的例子）。在窗口上，\(e(x)\approx(2+8\varepsilon)\log_2x\)，每个 \((\ell,i)\) 有约 \(2x^{2+8\varepsilon}\) 个特征 Selmer 群，\(i\) 一直到 \(x^{401}\)。
 
-大小。取 \(\varepsilon=\tfrac1{53}\)、\(\log x=742\)（减部的多项式界开始小于 \(\sqrt b\) 的尺度，见 [[joint-window-statement]]）：\(x^{\varepsilon/4}=e^{3.5}\approx33.1\)，\(x^{4\varepsilon/5}=e^{11.2}\approx73130\)，\(\tfrac12x^\varepsilon=\tfrac12e^{14}\approx601302\)。在窗口上 \(\log(\operatorname{cond}(E)t)\le2x^{\varepsilon/4}\)（[[joint-window-statement]]），所以第一项不超过 \(\exp(66C)\)，第二项约为 \(\exp(73130)\)，都要与 \(\sqrt b=\exp(601302)\) 比较。第二项的指数只有 \(\sqrt b\) 的指数的约八分之一；第一项是否也小于 \(\sqrt b\)，取决于代码没有给出的常数 \(C\)（需要 \(C\) 小于约 \(9000\)）。
+大小。取 \(\varepsilon=\tfrac1{53}\)、\(\log x=742\)（减部的多项式界开始小于 \(\sqrt b\) 的尺度，见 [[joint-window-statement]]）：\(x^{\varepsilon/4}=\exp(3.5)\approx33.1\)，\(x^{4\varepsilon/5}=\exp(11.2)\approx73130\)，\(\tfrac12x^\varepsilon=\tfrac12\exp(14)\approx601302\)。在窗口上 \(\log(\operatorname{cond}(E)t)\le2x^{\varepsilon/4}\)（[[joint-window-statement]]），所以第一项不超过 \(\exp(66C)\)，第二项约为 \(\exp(73130)\)，都要与 \(\sqrt b=\exp(601302)\) 比较。第二项的指数只有 \(\sqrt b\) 的指数的约八分之一；第一项是否也小于 \(\sqrt b\)，取决于代码没有给出的常数 \(C\)（需要 \(C\) 小于约 \(9000\)）。
 
 ## 在本问题中的作用
 
-(P) 是 \(\text{Ш}\) 窗口界 (V) 的三部分之一（另两部分是由 (W) 界住的 \(\ell=2\) 处的项，以及奇素数处的减部 (M)；\(B_\psi\) 中的小素数属于 (P)，经 (W) 给出的层界进入），(V) 经宿主的供给与扭位处的损失进入论证（[[sha-window-bound-v]]）。(P) 是 (V) 中 Vandiver 型的部分，是承重点 (D)（[[load-bearing-d-sha-plus]]）。它的一个副产品是：把其中的计数特化到 \(\mathbb Q\)，会得到一种弱化的 Vandiver 陈述（[[one-character-congruence-oc]] 的例子，[[vandiver-weakening-idea]]）。
+(P) 是 \(\text{Ш}\) 窗口界 (V) 的三部分之一（另两部分是由 \((\mathrm{Win})\) 界住的 \(\ell=2\) 处的项，以及奇素数处的减部 \((\mathrm M^-)\)；\(B_\psi\) 中的小素数属于 (P)，经 \((\mathrm{Win})\) 给出的层界进入），(V) 经宿主的供给与扭位处的损失进入论证（[[sha-window-bound-v]]）。(P) 是 (V) 中 Vandiver 型的部分，是承重点 (D)（[[load-bearing-d-sha-plus]]）。它的一个副产品是：把其中的计数特化到 \(\mathbb Q\)，会得到一种弱化的 Vandiver 陈述（[[one-character-congruence-oc]] 的例子，[[vandiver-weakening-idea]]）。
 
 ## 出处
 

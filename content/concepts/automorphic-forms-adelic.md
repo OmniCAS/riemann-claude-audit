@@ -10,7 +10,7 @@
 
 定理（尖谱的离散性）。固定中心特征 \(\omega\)。尖形式是速降的；它们在 \(L^2\) 中的闭包 \(L^2_{\mathrm{cusp}}(G,\omega)\) 分解为 \(G(\mathbb A)\) 的不可约酉表示的 Hilbert 直和，每个重数有限。
 
-出现在其中的不可约表示 \(\pi\) 称为**尖自守表示**（cuspidal automorphic representation）。由 Flath 定理，\(\pi\cong\bigotimes'_v\pi_v\) 是局部不可约表示的限制张量积，几乎所有 \(\pi_v\) 是不分歧的（[[flath-tensor-product]]）。一般的**自守表示**是自守形式空间作为 \((\mathfrak g,K_\infty)\times G(\mathbb A_f)\) 模的不可约子商。若 \(G\) 在 \(F\) 上没有真抛物子群（例如全定号酉群，它是各向异性的），常数项条件是空的，每个自守形式都是尖形式；当 \(G(F_\infty)\) 紧时，固定水平 \(K_f\) 与 \(G(F_\infty)\) 的一个不可约表示作为权，自守形式空间是有限维的（[[automorphic-forms-definite-unitary]]）。
+出现在其中的不可约表示 \(\pi\) 称为**尖自守表示**（cuspidal automorphic representation）。由 Flath 定理，\(\pi\cong\bigotimes'_v\pi_v\) 是局部不可约表示的限制张量积，几乎所有 \(\pi_v\) 是不分歧的（[[lit-flath-theorem]]）。一般的**自守表示**是自守形式空间作为 \((\mathfrak g,K_\infty)\times G(\mathbb A_f)\) 模的不可约子商。若 \(G\) 在 \(F\) 上没有真抛物子群（例如全定号酉群，它是各向异性的），常数项条件是空的，每个自守形式都是尖形式；当 \(G(F_\infty)\) 紧时，固定水平 \(K_f\) 与 \(G(F_\infty)\) 的一个不可约表示作为权，自守形式空间是有限维的（[[automorphic-forms-definite-unitary]]）。
 
 ## 例子
 

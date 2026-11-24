@@ -2,11 +2,11 @@
 
 [[bookkeeping-lemma|The bookkeeping lemma]] is an inequality between real numbers attached to an abstract slope record: its "sum over primes" \(S_u\) is just a number in the record. To make it a sum over inert primes, the quantities of the record must be identified with the arithmetic data of the host. This page states this identification (Id) and derives from the bookkeeping lemma and the absorption of the errors the bound for the gap at every translate.
 
-Notation as on [[balance-identity]] and [[bookkeeping-lemma]]: the arithmetic data \((q,d,I_p,\sigma_p)\) satisfy the host facts \((\mathrm{HF})_S\), \(\ell\) is a family of constants on the non-trivial characters, \(T\subseteq H\) is the set of tops, \(a_t>0\) are the weights of the tops, and \(w(u_0,j,\cdot)\colon\Phi\to(0,\infty)\) are the nodes of the \(j\)-th lift at the translate \(u_0\). The slope record is indexed by base indices \(u\); each \(u\) has a translate \(\operatorname{tr}(u)\in H\), a set of words, weights \(a_\tau\) of the tops \(\tau\), nodes \(w_{u,j,\rho}\) of the \(m\) lifts at the \(f\) places, a number \(\gamma_D\) in the place of Euler's constant, a constant \(\lambda_1\) and a sum over primes \(S_u\).
+Notation as on [[balance-identity]] and [[bookkeeping-lemma]]: the arithmetic data \((q,d,I_p,\sigma_p)\) satisfy the host facts \((\mathrm{HF})_S\), \(\ell\) is a family of constants on the non-trivial characters, \(T\subseteq H\) is the set of tops, \(a_\tau>0\) are the weights of the tops, and \(w(u_0,j,\cdot)\colon\Phi\to(0,\infty)\) are the nodes of the \(j\)-th lift at the translate \(u_0\). The slope record is indexed by base indices \(u\); each \(u\) has a translate \(\operatorname{tr}(u)\in H\), a set of words, weights \(a_\iota\) of the tops \(\iota\), nodes \(w_{u,j,\rho}\) of the \(m\) lifts at the \(f\) places, a number \(\gamma_D\) in the place of Euler's constant, a constant \(\lambda_1\) and a sum over primes \(S_u\).
 
 Definition (the identification hypothesis (Id)). The record and the arithmetic data are linked by the **identification hypothesis** if there are bijections \(e_T\colon\{\text{tops}\}\to T\) and \(e_P\colon\{1,\dots,f\}\to\Phi\) such that
 
-(Id1) \(a_\tau=a_{e_T(\tau)}\);
+(Id1) \(a_\iota=a_{e_T(\iota)}\);
 
 (Id2) \(w_{u,j,\rho}=w\bigl(\operatorname{tr}(u),j,e_P(\rho)\bigr)\);
 
@@ -14,11 +14,11 @@ Definition (the identification hypothesis (Id)). The record and the arithmetic d
 
 (Id4) \(\lambda_1=\operatorname{Re}\ell(\chi_C)\);
 
-(Id5) \(S_u=\sum_{t\in T}\sum_{j=1}^m\mathrm{ASK}\bigl(a_t,t,w(\operatorname{tr}(u),j)\bigr)\).
+(Id5) \(S_u=\sum_{\tau\in T}\sum_{j=1}^m\mathrm{ASK}\bigl(a_\tau,\tau,w(\operatorname{tr}(u),j)\bigr)\).
 
 The **gap** at the translate \(u_0\) is
 \[
-\operatorname{gap}(u_0)=\sum_{t\in T}\sum_{j=1}^m\bigl(\mathrm{ASK}-\operatorname{Re}\mathrm{MAIN}\bigr)\bigl(a_t,t,w(u_0,j)\bigr)=\sum_{t\in T}\sum_{j=1}^m\operatorname{Re}\mathrm{De}\bigl(a_t,t,w(u_0,j)\bigr),
+\operatorname{gap}(u_0)=\sum_{\tau\in T}\sum_{j=1}^m\bigl(\mathrm{ASK}-\operatorname{Re}\mathrm{MAIN}\bigr)\bigl(a_\tau,\tau,w(u_0,j)\bigr)=\sum_{\tau\in T}\sum_{j=1}^m\operatorname{Re}\mathrm{De}\bigl(a_\tau,\tau,w(u_0,j)\bigr),
 \]
 the second equality being the balance identity.
 
@@ -35,11 +35,11 @@ Then for every base index \(u\),
 
 Step 1, the main term. By the definition of \(\mathrm{MAIN}\) ([[balance-identity]]),
 \[
-\sum_{t,j}\operatorname{Re}\mathrm{MAIN}\bigl(a_t,w(u_0,j)\bigr)=\sum_{j=1}^m\sum_ta_t\Bigl(\log a_t-1-\gamma+\operatorname{Re}\ell(\chi_C)-\frac1f\sum_{\rho\in\Phi}\log w(u_0,j,\rho)\Bigr).
+\sum_{\tau,j}\operatorname{Re}\mathrm{MAIN}\bigl(a_\tau,w(u_0,j)\bigr)=\sum_{j=1}^m\sum_\tau a_\tau\Bigl(\log a_\tau-1-\gamma+\operatorname{Re}\ell(\chi_C)-\frac1f\sum_{\rho\in\Phi}\log w(u_0,j,\rho)\Bigr).
 \]
 By (Id1)–(Id4), with \(u_0=\operatorname{tr}u\), the right side is the main term \(\mathrm{Main}_u\) of the record (Proposition 1 of [[main-term-cancellation]]): \(e_T\) and \(e_P\) are bijections, so the sums over tops and places only change their indices.
 
-Step 2, the sum over primes. By (Id5), \(\sum_{t,j}\mathrm{ASK}=S_u\), so \(\operatorname{gap}(\operatorname{tr}u)=S_u-\mathrm{Main}_u\).
+Step 2, the sum over primes. By (Id5), \(\sum_{\tau,j}\mathrm{ASK}=S_u\), so \(\operatorname{gap}(\operatorname{tr}u)=S_u-\mathrm{Main}_u\).
 
 Step 3. The bookkeeping lemma gives \(S_u\le\mathrm{Main}_u+\mathcal R\), with \(\mathcal R\) the sum of the eight errors.
 

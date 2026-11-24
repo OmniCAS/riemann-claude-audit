@@ -31,7 +31,7 @@ def ZMod : ℕ → Type
 
 是一个依赖函数类型：第二个变量的类型依赖于第一个变量。方括号 `[NeZero N]` 是一个实例参数，内容是 \(N\neq0\)；它是必需的，因为 `ZMod N` 只有在 `NeZero N` 时才有 `Fintype` 实例，而 Mathlib 的 \(L\) 函数要对 `ZMod N` 的全部元素求和（[[mathlib-dirichlet-l-function]]）。
 
-**本站在固定的工具链上检查过的几行。**
+**本书在固定的工具链上检查过的几行。**
 
 ```lean
 def top : (n : ℕ) → Fin (n + 1) := fun n => Fin.last n
@@ -60,7 +60,7 @@ example (p : Prop) (h₁ h₂ : p) : h₁ = h₂ := rfl
 - Carneiro 2019（M. Carneiro, *The Type Theory of Lean*, CMU 硕士论文）：Lean 类型论的精确表述、元理论与强度。
 - Avigad–de Moura–Kong–Ullrich（*Theorem Proving in Lean 4*，Lean 官方教程）：依赖类型、归纳类型与宇宙。
 - Lean 语言参考手册（*The Lean Language Reference*）：宇宙、归纳类型、证明无关性与商类型。
-- Mathlib（本站固定版本 tag v4.33.1）：`Mathlib/Data/ZMod/Defs.lean`（`ZMod`、`ZMod.fintype`）；`Mathlib/NumberTheory/DirichletCharacter/Basic.lean`（`DirichletCharacter`）。
+- Mathlib（本书固定版本 tag v4.33.1）：`Mathlib/Data/ZMod/Defs.lean`（`ZMod`、`ZMod.fintype`）；`Mathlib/NumberTheory/DirichletCharacter/Basic.lean`（`DirichletCharacter`）。
 - Lean 核心库（工具链 v4.33.1）：`src/lean/Init/Prelude.lean`（`Nat`、`Or`、`And`、`Eq`）。
-- 本仓库：`lean/Challenge/Endgame.lean`；本站的检查文件 `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean`（2026-11-22）。
+- 本仓库：`lean/Challenge/Endgame.lean`；本书的检查文件 `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean`（2026-11-22）。
 - 讨论：zm-carneiro-universes（宇宙与所需公理强度）。

@@ -29,7 +29,7 @@
 
 ## 在本问题中的作用
 
-理想元是自守形式的定义域：约化群 \(G\) 的理想元点 \(G(\mathbb A_F)\) 含离散子群 \(G(F)\)，自守形式是 \(G(F)\backslash G(\mathbb A_F)\) 上的函数（[[automorphic-forms-adelic]]）。命题 (b) 是这一图景对 \(\mathrm{GL}_1\) 的特例：理想类就是双陪集 \(K^\times\backslash\mathbb A_{K,f}^\times/\widehat{\mathcal O}_K^\times\)，也就是秩 \(1\) 投射 \(\mathcal O_K\) 模的同构类。对定号酉群，类似的双陪集是一个亏格中 Hermite 格的类，自守形式是这有限个类上的函数（[[genus-and-class]]、[[automorphic-forms-definite-unitary]]）。\(C_K\) 的特征是 Hecke 特征，它们给出 theta 对应所需的分裂特征（[[hecke-characters]]、[[metaplectic-splitting-unitary]]）。宿主构造的级素数 \(g_0,g_1\) 取成 \(\mathbb Q(\sqrt{-d})\) 中 \(\pi\equiv1\) 模 \(Q_Sqd\) 的 \(\pi\bar\pi\)，即模 \(Q_Sqd\) 的平凡射线类中的素理想；路线需要的是区间中这类素数个数的下界，它来自射线类上的素理想定理（[[host]]）。
+理想元是自守形式的定义域：约化群 \(G\) 的理想元点 \(G(\mathbb A_F)\) 含离散子群 \(G(F)\)，自守形式是 \(G(F)\backslash G(\mathbb A_F)\) 上的函数（[[automorphic-forms-adelic]]）。命题 (b) 是这一图景对 \(\mathrm{GL}_1\) 的特例：理想类就是双陪集 \(K^\times\backslash\mathbb A_{K,f}^\times/\widehat{\mathcal O}_K^\times\)，也就是秩 \(1\) 投射 \(\mathcal O_K\) 模的同构类。对定号酉群，类似的双陪集是一个亏格中 Hermite 格的类，自守形式是这有限个类上的函数（[[genus-and-class]]、[[automorphic-forms-definite-unitary]]）。\(C_K\) 的特征是 Hecke 特征，它们给出 theta 对应所需的分裂特征（[[hecke-characters]]、[[lit-metaplectic-representation]]）。宿主构造的级素数 \(g_0,g_1\) 取成 \(\mathbb Q(\sqrt{-d})\) 中 \(\pi\equiv1\) 模 \(Q_Sqd\) 的 \(\pi\bar\pi\)，即模 \(Q_Sqd\) 的平凡射线类中的素理想；路线需要的是区间中这类素数个数的下界，它来自射线类上的素理想定理（[[host]]）。
 
 ## 出处
 

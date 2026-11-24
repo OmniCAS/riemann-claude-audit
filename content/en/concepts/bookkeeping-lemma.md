@@ -4,9 +4,9 @@ The [[seven-inequalities]] treat the errors \(e_1,\dots,e_7\) as symbols. In the
 
 ### Constants and data
 
-The system of constants consists of ten real numbers: \(c_D,e_D\) for the divisibility inequality, \(c_E\) for the local terms, \(c_H\) for the heights, \(c_T\) for the levels, \(c_M\) for the slopes of the base lattices, \(c_N\) for the slopes of the divided lattices, \(c_L,e_L\) for the loss, and \(c_F\) for the frame parameter. Besides the quantities of [[seven-inequalities]], the data include:
+The system of constants consists of ten real numbers: \(c_D,e_D\) for the inequality (A4), \(c_E\) for the local terms, \(c_H\) for the heights, \(c_T\) for the levels, \(c_M\) for the slopes of the base lattices, \(c_N\) for the slopes of the divided lattices, \(c_L,e_L\) for the loss, and \(c_F\) for the frame parameter. Besides the quantities of [[seven-inequalities]], the data include:
 
-- the scale \(x,\varepsilon\) and \(a,b,b',k\) ([[rank-scale-relation]]); two logarithmic sizes \(L=\log b=x^\varepsilon\) and \(L_a\) (on the route \(L_a=\log a+x^{\varepsilon/3}\));
+- the scale \(x,\varepsilon\) and \(a,b,b',k\) ([[rank-scale-relation]]); two logarithmic sizes \(L=\log b=x^\varepsilon\) and \(L_a\) (on the route \(L_a=\log(a\,\mathrm{rd}_E)=\log a+\log\mathrm{rd}_E\), where \(\mathrm{rd}_E\) is the root discriminant of the host field \(E\) ([[host]], [[discriminant-different]]); under the parameter choice of the route \(\log\mathrm{rd}_E\le L\));
 - two size parameters \(B_0\) and \(N_c\): \(B_0\) is the budget of one step, and on the route \(B_0=2nmb\,x^\varepsilon\) and \(N_c=N_2kb\,x^{2\varepsilon}/n^2\);
 - \(X''\), the scale tested by the smallest nodes, on the route \(X''=xnX'\);
 - the maximal slopes \(\mu^N_{\max,u}\ge\mu^N_u\) and \(\mu^M_{\max,u}\) of each word, and the minimal slope \(\mu_{\min,C}\) of the target;
@@ -23,7 +23,7 @@ Put
 
 (H1) Positivity: \(x,b,k,v>0\), \(a,b'\ge0\), \(f>0\), \(a_\tau\ge0\), nodes \(>0\), \(d_u,T_u>0\), \(\mu^N_u\le\mu^N_{\max,u}\), \(c_N\ge0\), \(\bar\delta<1\), \(\bar\eta\ge0\), \(0\le\bar e\le\tfrac14\).
 
-(H2) The divisibility inequality: (A4) with \(e_4=c_DN_TaL_a+c_Dm(B_0+N_c)x^{e_D\varepsilon}\).
+(H2) The inequality of height and target: (A4) with \(e_4=c_DN_TaL_a+c_Dm(B_0+N_c)x^{e_D\varepsilon}\). The formal statements call it the divisibility inequality (DIV), which is where the subscript \(D\) of the constants comes from; but (A4) itself compares the height of the period pairing with the slope of the target lattice, and divisibility enters the accounting only through the premise of (A3), the integrality \(B_u(N_u)\subset R^\vee\) ([[seven-inequalities]]).
 
 (H3) Comparison of the local terms: \(|E_u-mAg|\le c_EmB_0\).
 
@@ -124,4 +124,4 @@ Conversely, as soon as the sum over primes itself satisfies an inequality of the
 ## Sources
 
 - paper-adriazola-route §4.1 (the remark after Proposition 4.1 on the ten hypotheses of the archive), §6 (the comparison conditions among R1–R4).
-- alpoge-lean-archive: `Formalism/SizeWindowBrackets/SChain.lean` (`SizeData₂`, `DataCompletion`); `Formalism/RankGapBounds/MeanBoundSecondForm.lean` (`Consts`, `Data`, `Data.HidaSetting`, `Data.DIV`, `Data.HComp`, `Data.Slopes`, `Data.SlopeIneq`, `Data.HHBound`, `Data.FParams`, `Data.LoP`, `Data.uF`, `Data.Vvar`; the older variant `MeanBoundSecondForm`); `Formalism/SizeWindowBrackets/QuotientSlopeBoundsWith.lean` (`Lo5`, `QuotientSlopeBoundsWith`, `EComp5`, `Count5`, `LossBounds`, `MLo5`, `UBar5`, `ErrX5at`, `PointwiseBoundVariant`); `Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean` (`each_unit_bound_statement`); `Formalism/SizeWindowBrackets/ChainSlopeWindows/PChain.lean` (`exists_data_completion`).
+- alpoge-lean-archive: `Formalism/LocalRingCardinality/DataParams₂.lean` (the scale record `SizeData₂` of the final route and `SizeData₂.La`, that is \(L_a=\log(a\,\mathrm{rd}_E)\)); `Formalism/LocalRingCardinality/CoeNeZeroOfNotMem.lean` (`log_rdE_le_scL`); `Formalism/SizeWindowBrackets/SChain.lean` (`SizeData₂`, `DataCompletion`; the other scale record `SizesTextAt` there takes \(L_a=\log a+x^{\varepsilon/3}\)); `Formalism/RankGapBounds/MeanBoundSecondForm.lean` (`Consts`, `Data`, `Data.HidaSetting`, `Data.DIV`, `Data.HComp`, `Data.Slopes`, `Data.SlopeIneq`, `Data.HHBound`, `Data.FParams`, `Data.LoP`, `Data.uF`, `Data.Vvar`; the older variant `MeanBoundSecondForm`); `Formalism/SizeWindowBrackets/QuotientSlopeBoundsWith.lean` (`Lo5`, `QuotientSlopeBoundsWith`, `EComp5`, `Count5`, `LossBounds`, `MLo5`, `UBar5`, `ErrX5at`, `PointwiseBoundVariant`); `Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean` (`each_unit_bound_statement`); `Formalism/SizeWindowBrackets/ChainSlopeWindows/PChain.lean` (`exists_data_completion`).

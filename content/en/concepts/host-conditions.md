@@ -16,14 +16,14 @@ Definition 1 (the host conditions (E1)–(E6)). Let \(x\) be a scale and \(\vare
 
 (E4) (**expected shares**) for every \(\gamma\in H\),
 \[
-\Bigl|\#\{t\in T:t-\gamma\in A_0\}-\lambda(\gamma)|T|\Bigr|\le x^{-1+\varepsilon}|T|,\qquad\lambda(\gamma)=\begin{cases}\frac4{3o+1},&\gamma\in A_0,\\[2pt]\frac3{3o+1},&\gamma\notin A_0;\end{cases}
+\Bigl|\#\{\tau\in T:\tau-\gamma\in A_0\}-\lambda(\gamma)|T|\Bigr|\le x^{-1+\varepsilon}|T|,\qquad\lambda(\gamma)=\begin{cases}\frac4{3o+1},&\gamma\in A_0,\\[2pt]\frac3{3o+1},&\gamma\notin A_0;\end{cases}
 \]
 
 (E5) for every bounded \(\theta\), \(|\widehat G_{\chi_\theta}(x)|\le x^{1/2+\varepsilon}\);
 
 (E6) for every bounded \(\theta\), \(|\tfrac{L'}L(1,\chi_\theta)|\le C\log x\).
 
-Definition 2 (the host requirement). For the cyclic level of \(\psi\), the **host requirement** \(R_\psi\) at the scale \(x\) is: the host conditions hold with the constant \(C=4\), and \(E\) satisfies the \(\text{Ш}\) size condition with parameters \(t\) and \(\sqrt b\) ([[sha-window-bound-v]]), where \(t\) is the rank parameter and \(b=e^{x^\varepsilon}\).
+Definition 2 (the host requirement). For the cyclic level of \(\psi\), the **host requirement** \(R_\psi\) at the scale \(x\) is: the host conditions hold with the constant \(C=4\), and \(E\) satisfies the \(\text{Ш}\) size condition with parameters \(t\) and \(\sqrt b\) ([[sha-window-bound-v]]), where \(t\) is the rank parameter (the odd rank of the chain; the relation between ranks and scale gives \(t\le x^{400}\), [[good-host-conditions]]) and \(b=e^{x^\varepsilon}\). The cut-off in the \(\text{Ш}\) window bound (V) is \(\lfloor x'^{401}\rfloor\), where \(x'=x/\kappa\) is the rescaled scale; this cut-off is at least \(x^{400}\), so (V) gives this condition by monotonicity ([[supply-theorem]], Step 2).
 
 Definition 3 (the twist form). The host has the **twist form** for \(\psi\) if every \(\theta\) trivial on \(A_0\) satisfies: there are \(\xi\in\langle\psi\rangle\) and \(i,j\in\{0,1\}\) with \(\theta(\iota_d)=(-1)^j\) and \(\theta(\mathrm{art}(a))=\xi(a)(\tfrac aq)^i(\tfrac ad)^j\) for every \(a\) prime to \(N\).
 

@@ -45,7 +45,7 @@ The statements cover RH and GRH for Dirichlet L-functions; they do not include D
 
 ## Machine comparison of the statements
 
-"The statements are the standard ones" is settled mechanically by comparator: the standard statements are written in an environment that contains only Mathlib and compared constant by constant with the development. The MIT verification record reports that `--compare` of two independent checkers (con-leche and con-ron) accepts, and that the statement comparison and the axiom check of `lake comparator` passed in one run while its kernel stage was still running {{status:third-party}}. We wrote a ready-to-run configuration for the whole development (`lean/comparator/full-development.json`, with the statements copied verbatim from the archive's `Statements.lean` and `Main.lean`) but did not run it: it needs about 100 GB of memory and a complete build {{status:unverified}}.
+"The statements are the standard ones" is settled mechanically by comparator: the standard statements are written in an environment that contains only Mathlib and compared constant by constant with the development. The MIT verification record reports that `--compare` of two independent checkers (con-leche and con-ron) accepts, and that the statement comparison and the axiom check of `lake comparator` passed in one run while its kernel stage was still running {{status:third-party}}. We wrote a ready-to-run configuration for the whole development (`lean/comparator/full-development.json`, with the statements copied verbatim from the archive's `Statements.lean` and `Main.lean`) but did not run it: it needs more than about 170 GB of memory and a complete build {{status:unverified}}.
 
 ## Sources
 

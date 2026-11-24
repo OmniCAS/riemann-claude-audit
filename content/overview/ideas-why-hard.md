@@ -51,4 +51,4 @@
 - 传统看法的概括：T. Tao 在其 2026-11-20 博客帖下的评论 699598（[forum-tao-comments](#/paper/forum-tao-comments)），本页为转述。
 - 函数域一线：Hasse 1936；Weil 1948；Stepanov 1969；Bombieri 1974；W. M. Schmidt 1973；Deligne 1974。主线论文（[paper-adriazola-route](#/paper/paper-adriazola-route)）§1 与[代码地图导读](#/paper/paper-jaswal-zenodo) §1 有同样的历史叙述。
 - 有限扩张对应分圆塔：公告（[alpoge-remark](#/paper/alpoge-remark)）时间线第 11 项；[架构导读](#/paper/paper-naskrecki-guide)第 1 页的对照表。
-- 数值：本站的玩具计算 `scripts/computations/toy_finite_field.py` 第 1 部分；\(\mathbb F_{199}\) 上的分布：`scripts/computations/hasse_weil.py`。
+- 数值：本书的玩具计算 `scripts/computations/toy_finite_field.py` 第 1 部分；\(\mathbb F_{199}\) 上的分布：`scripts/computations/hasse_weil.py`。

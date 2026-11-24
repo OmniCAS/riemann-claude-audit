@@ -46,7 +46,7 @@ Stirling 公式描述 \(\Gamma\) 的大小。在实轴上 \(\Gamma(x)\sim\sqrt{2
 \[
 \int_{\mathbb Z_p\setminus\{0\}}|x|_p^s\,d^\times x=\sum_{k\ge0}p^{-ks}=\bigl(1-p^{-s}\bigr)^{-1}.
 \]
-所以 Euler 乘积的局部因子与 \(\Gamma_{\mathbb R}\) 是同一种积分在不同位上的值（[[tate-thesis]]）。把 \(\Gamma_{\mathbb R}\) 补到 Euler 乘积上，函数方程就成为对称的 \(\Lambda(1-s)=\Lambda(s)\)（[[completed-zeta]]）。
+所以 Euler 乘积的局部因子与 \(\Gamma_{\mathbb R}\) 是同一种积分在不同位上的值（[[hecke-characters]]）。把 \(\Gamma_{\mathbb R}\) 补到 Euler 乘积上，函数方程就成为对称的 \(\Lambda(1-s)=\Lambda(s)\)（[[completed-zeta]]）。
 
 \(\Gamma\) 沿竖直方向指数衰减：\(|\Gamma_{\mathbb R}(\sigma+it)|\) 约为 \(|t|^{(\sigma-1)/2}e^{-\pi|t|/4}\)。\(\zeta\) 在竖直带中至多多项式增长，所以完全 zeta 函数在竖直方向迅速衰减，这是移动积分线的分析基础。非对称函数方程中的比值 \(\Gamma_{\mathbb R}(s)/\Gamma_{\mathbb R}(1-s)\) 里两个指数衰减相互抵消，模约为 \((|t|/2\pi)^{\sigma-1/2}\)，这决定了 \(\zeta\) 在左半平面的增长（[[functional-equation-zeta]]）。
 

@@ -75,7 +75,7 @@ B=-\sum_\rho\operatorname{Re}\frac1\rho=-\frac12\sum_\rho\frac1{\rho(1-\rho)},
 
 在黎曼猜想的理论里，乘积公式与它的部分分式是许多经典结果的起点：显式公式（[[explicit-formula]]）、零点区域（[[zero-free-region-zeta]]、[[zero-free-region-dirichlet]]）、Landau–Page 定理（[[exceptional-zero-landau-page]]），以及与辐角原理一起给出的零点计数（[[zero-counting-riemann-von-mangoldt]]）。黎曼猜想的某些等价形式直接写成零点上的和，例如 Li 判据（[[li-criterion]]）。
 
-[证明路线](#/book/part-statement)的解析框架不用乘积公式：它只用 \(G\) 与 \(G_\chi\) 的 Mellin 恒等式与[[windowed-landau-criterion|带窗口的 Landau 判据]]。上面关于 \(G\) 的显式公式与常数 \(0.0462\) 只用来说明 \(G\) 的实际大小（[[smoothed-chebyshev-functions]]）。选取辅助素数时（[宿主域与辅助素数](#/book/part-host)）用到的经典输入，即带例外零点的特征的素数定理、截断的显式公式、Page 定理与零密度估计，标准证明都从 \(L'/L\) 的部分分式出发（[[zero-density-estimates]]）。其中把 \(\tfrac{L'}{L}(1,\chi)\) 写成零点上的和、误差为 \(O(\log3N)\) 的估计（[[lit-log-derivative-at-one]]），就是从上面的公式在 \(s=1\) 处得到的。
+[证明路线](#/book/part-statement)的解析框架不用乘积公式：它只用 \(G\) 与 \(G_\chi\) 的 Mellin 恒等式与[[windowed-landau-criterion|带窗口的 Landau 判据]]。上面关于 \(G\) 的显式公式与常数 \(0.0462\) 只用来说明 \(G\) 的实际大小（[[smoothed-chebyshev-functions]]）。选取辅助素数时（[宿主域与辅助素数](#/book/part-host)）用到的经典输入，即带例外零点的特征的素数定理、截断的显式公式、Page 定理与零密度估计，标准证明都从 \(L'/L\) 的部分分式出发（[[zero-density-estimates]]）。其中把 \(\tfrac{L'}{L}(1,\chi)\) 写成零点上的和、误差为 \(O(\log3N)\) 的估计（[[lit-hecke-tate-functional-equation]]），就是从上面的公式在 \(s=1\) 处得到的。
 
 ## 常见误区
 

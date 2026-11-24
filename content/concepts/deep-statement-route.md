@@ -2,7 +2,7 @@
 
 整个组装可以从输入一直走到最终陈述：哪些陈述被合在一起、怎样合在一起、每一步的输入由哪一部分提供。导读[唯一的深部陈述](#/deep-statement)从上往下走同一条链；这里从下往上走，并把纯组装的步骤都证完。
 
-定理（组装，按这条路线的声称）。设弱局部–整体陈述 (LG)（[[weak-local-global-lg]]）与部分局部 Langlands 陈述 \((\mathrm{LLC}^-)\)（[[partial-llc]]）成立，并设路线引用的文献陈述成立（[形式化的经典定理](#/book/part-literature)）。则 (ZF*) 成立（[[zf-statement]]），从而最终陈述 (S1)–(S4) 成立（[[endgame-reduction]]）。
+定理（组装，按这条路线的声称）。设弱局部–整体陈述 (LG)（[[weak-local-global-lg]]）与部分局部 Langlands 陈述 \((\mathrm{LLC}^-)\)（[[partial-llc]]）成立，并设路线引用的文献陈述成立（[形式化的经典定理](#/book/part-literature)）。则 (ZF*) 成立（[[zf-statement]]），从而最终陈述 (S1)–(S4) 成立（[[endgame-reduction]]）。本页的 (LG) 只指这条弱局部–整体陈述；增益的链接条件另记作 \((L_G)\)（[[link-condition-lg]]）。
 
 在形式陈述中，(LG) 与 \((\mathrm{LLC}^-)\) 本身也被证明（是比文献中的定理弱的形式），所以最终定理不带假设。这条路线由此声称黎曼猜想与 Dirichlet \(L\) 函数的广义黎曼猜想成立；在 Lean 内核的意义下，最终定理的整个依赖闭包已由他人检查 {{status:third-party}}，但下面不少步骤还没有经人审阅的完整书面证明。
 
@@ -20,7 +20,7 @@
 
 ## 证明
 
-第 6–9 步的蕴含，以及第 5 步的逻辑部分（组装定理与桥引理），在各自的页面上有完整证明。第 5 步还依赖于从主假设表的分量推出九条链接条件在设计类上闭，这一推导本书没有证明：(LG) 与 \((L\eta)\) 来自义务，\((L_{\mathrm{DIV}})_t\) 经由除法核的常数界得到，(Lgl) 中 (TC) 的见证在[[global-link-proof]]中标为未追踪。第 2–4 步更是只读到陈述。下面把这些步骤合起来。设 (LG)、\((\mathrm{LLC}^-)\) 与文献陈述成立。由第 1 步得 (V)；由第 2–4 步得 (G) 与 \(H(N_{\mathrm{LN}},\mathrm{DS})\neq\varnothing\)。由[[g-v-h-imply-zf]]（它就是第 5–8 步：形状与桥给出 (T)，(V) 给出 \(\lambda=\tfrac32\) 的供给，形式组装给出 (ZF)，Euler 因子给出 (ZF*)）得 (ZF*)。由末端推导得 (S1)–(S4)。∎
+第 6–9 步的蕴含，以及第 5 步的逻辑部分（组装定理与桥引理），在各自的页面上有完整证明。第 5 步还依赖于从主假设表的分量推出九条链接条件在设计类上闭，这一推导本书没有证明：\((L_G)\) 与 \((L\eta)\) 来自义务，\((L_{\mathrm{DIV}})_t\) 经由除法核的常数界得到，(Lgl) 中 (TC) 的见证在[[global-link-proof]]中标为未追踪。第 2–4 步更是只读到陈述。下面把这些步骤合起来。设 (LG)、\((\mathrm{LLC}^-)\) 与文献陈述成立。由第 1 步得 (V)；由第 2–4 步得 (G) 与 \(H(N_{\mathrm{LN}},\mathrm{DS})\neq\varnothing\)。由[[g-v-h-imply-zf]]（它就是第 5–8 步：形状与桥给出 (T)，(V) 给出 \(\lambda=\tfrac32\) 的供给，形式组装给出 (ZF)，Euler 因子给出 (ZF*)）得 (ZF*)。由末端推导得 (S1)–(S4)。∎
 
 第 7 步中量词的处理是整个组装唯一需要小心的地方：对给定的 \(s\)，先取 \(\theta=\tfrac12+\tfrac12\min(\operatorname{Re}s-\tfrac12,\tfrac12)\)，再取 \(\varepsilon\) 使 \(9\varepsilon\le\theta-\tfrac12\)，再由 (T) 取参数为 \(\varepsilon\) 的族，族的常数在尺度之前选定，最后用族自己的窗口集（[[top-condition-implies-zf]]）。
 
@@ -30,7 +30,7 @@
 
 | 输入 | 在组装中的位置 | 由哪里提供 | 状态 |
 |---|---|---|---|
-| 实际格的七个不等式 | 九条链接条件 (LG)、\((L\mu)\)、\((L_{\mathrm{DIV}})\)、(LS)、(LIRR)、(LN)，经 (Lgl) 合成 (TC) | [[seven-inequalities]]；[有限位上的可除性](#/book/part-inert)、[阿基米德侧](#/book/part-archimedean)、[记录](#/book/w-records) | 文字重构，部分未追踪 |
+| 实际格的七个不等式 | 九条链接条件 \((L_G)\)、\((L\mu)\)、\((L_{\mathrm{DIV}})\)、(LS)、(LIRR)、(LN)，经 (Lgl) 合成 (TC) | [[seven-inequalities]]；[有限位上的可除性](#/book/part-inert)、[阿基米德侧](#/book/part-archimedean)、[记录](#/book/w-records) | 文字重构，部分未追踪 |
 | 链的核与 theta 提升的认同 (W) | 不作为假设；只在把列读作迭代 theta 提升时需要 | [[column-chain]] | 未写出 |
 | 三条核的联系 | 第一条由构造成立；第二条（可除性一侧周期等于记录的列配对）是 \(H\) 的一个分量；第三条（Bessel 恒等式）是 \((L_{\mathrm{DIV}})\) 的一款 | [[column-chain]]、[[bessel-identity]]、[[seesaw-along-chain]] | 代码审查与文字重构 |
 | \(\text{Ш}\) 窗口界 (V) | 宿主的供给；经 (HV) 与 (LN) 控制扭位处的缺陷 | [Tate–Shafarevich 群的窗口界](#/book/gal-sha) | 未追踪 |
@@ -41,7 +41,7 @@
 | 主假设表的非空性 | 第 4 步 | [[master-hypothesis-list]]、[记录](#/book/w-records) | 只读到陈述与五步的结构，未追踪 |
 | 由表的分量推出九条闭的链接条件 | 第 5 步的输入 | [[shape-theorem]]、[[global-link-proof]] | 只读到陈述与调用，未追踪 |
 
-论证的重量集中在五处：辅助素数与扭特征的平方根界，沿链的可除性与损失界，格数据与素数和之间的识别，\(\text{Ш}\) 窗口界的正部，以及 Galois 表示与基变换的弱形式（[[load-bearing-a-twisted-bounds]]、[[load-bearing-b-divisibility]]、[[load-bearing-c-identification]]、[[load-bearing-d-sha-plus]]、[[load-bearing-e-galois-bc]]）。其中第一处有从经典输入出发的完整书面证明，其余各处只有从 Lean 文本的重构，部分到未读完的内部包为止。
+论证的重量集中在五处：辅助素数与扭特征的平方根界，沿链的可除性与损失界，格数据与素数和之间的识别，\(\text{Ш}\) 窗口界的加部，以及 Galois 表示与基变换的弱形式（[[load-bearing-a-twisted-bounds]]、[[load-bearing-b-divisibility]]、[[load-bearing-c-identification]]、[[load-bearing-d-sha-plus]]、[[load-bearing-e-galois-bc]]）。其中第一处有从经典输入出发的完整书面证明（所用的大模数算术级数素数定理 (C7) 由一条引述的已发表陈述推出，那条陈述没有与原文逐行对照，见[[dev-pnt-relative-error]]），其余各处只有从 Lean 文本的重构，部分到未读完的内部包为止。
 
 ## 例子
 

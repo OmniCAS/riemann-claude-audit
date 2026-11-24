@@ -33,7 +33,7 @@ The sixty components add up as \(9+11+2+7+9+8+9+3+2=60\).
 ## Common pitfalls
 
 - Taking the name of a component for its content. The simple-pole component is a counterexample.
-- Thinking that \(P\) is a hypothesis of the route. It is a premise of the construction, but on the final route it is filled by theorems; the only question is whether these theorems are the ones in the literature ([[trivial-conjuncts]]).
+- Thinking that \(P\) is a hypothesis of the route. It is a premise of the construction, but on the final route it is filled by theorems; the only question is whether these theorems are the ones in the literature ([[trivial-literature-slots]]).
 
 ## Sources
 

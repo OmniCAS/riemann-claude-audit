@@ -11,7 +11,7 @@
 | `debug.skipKernelTC` 及任何 `debug.` 选项 | 0 |
 | `syntax`、顶层 `notation` | 0 |
 | `partial def` | 2（都在元编程文件里） |
-| `run_cmd`、`run_tac` | 21（见[构建配置与元编程](#/build-config)） |
+| `run_cmd`、`run_tac` | 37 处，分布在 21 个文件：`run_tac` 32、`run_cmd` 5（见[构建配置与元编程](#/build-config)） |
 | `import Lean…` | 7（BuildAid 5、元编程 2） |
 | `addDecl`、`modifyEnv` | 6 处，在 BuildAid 与 `CutCptCopy` |
 
@@ -31,6 +31,6 @@ MIT 记录的 `#print axioms` 输出与此一致：五个最终定理只依赖 `
 
 ## 出处
 
-- 归档：全部 175,187 个 `.lean` 文件，本站的正则扫描（2026-11-22）。
+- 归档：全部 175,187 个 `.lean` 文件，本书的正则扫描（2026-11-22）。
 - MIT 的核验记录（<https://math.mit.edu/~drew/grh/>），2026-11-22 04:35 UTC 的状态：五个定理的 `#print axioms` 与整个环境的公理。
-- 平凡占位与名不副实的中间陈述：社区仓库 issue #39（<https://github.com/leanprover-community/riemann-hypothesis/issues/39>）；M. Jaswal，*The Riemann hypothesis for Dirichlet L-functions [after Levent Alpöge]*，<https://doi.org/10.5281/zenodo.24410057>；`def anyGeometry : GeoP := fun _ _ _ => True` 见归档 `src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/OverIx.lean` 第 19 行（本站读源码确认存在，是否在最终依赖锥中未核）。
+- 平凡占位与名不副实的中间陈述：社区仓库 issue #39（<https://github.com/leanprover-community/riemann-hypothesis/issues/39>）；M. Jaswal，*The Riemann hypothesis for Dirichlet L-functions [after Levent Alpöge]*，<https://doi.org/10.5281/zenodo.24410057>；`def anyGeometry : GeoP := fun _ _ _ => True` 见归档 `src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/OverIx.lean` 第 19 行（本书读源码确认存在，是否在最终依赖锥中未核）。

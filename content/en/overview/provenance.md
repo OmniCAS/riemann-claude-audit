@@ -28,7 +28,7 @@ The generic references of the body correspond one to one to the documents listed
 | The announcement | Levent Alpöge, 4-page announcement, 2026-11-20, <https://alpo.ge/remark.pdf> (downloaded 2026-11-22, etag `e447a79e04d634f9391306d44d3f1561`) | 245,114 B | `3fc97784b71ddd44ff8aa0a177e99622a1c61b13cfa843a0989ee4a7a0cfeb8d` |
 | The archive / original code | Levent Alpöge (with Claude), Lean 4 source `lean.tar.gz`, joined from 14 parts <https://alpo.ge/lean.tar.gz.part01> … `part14` | 239,275,554 B | `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc` |
 | The main-line paper | Jimmie Adriazola, *An End-to-End Reconstruction of the Alpöge–Claude Route to the Riemann Hypothesis*, 67 pages, CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>); `RH_Route_Notes.pdf` in the repository <https://github.com/jimjamzola/RH-Alpoge-Reconstruction>, commit `932c30f8c4d7eb5f36fd2f87438cd984bf7e553c` (2026-11-21 21:14 UTC); drafted by Claude under the author's direction, not reviewed; the site hosts an unchanged copy `public/papers/adriazola-reconstruction.pdf` | 737,342 B | `d6ec7f9e6bdfb7f7325c9e35af747f89546703e3d525994dda1bfc288e67d0e9` |
-| The MIT verification record | Andrew Sutherland, <https://math.mit.edu/~drew/grh/>; this site cites its state at 04:35 UTC on 2026-11-22 | | |
+| The MIT verification record | Andrew Sutherland, <https://math.mit.edu/~drew/grh/>; this book cites its state at 04:35 UTC on 2026-11-22 | | |
 | The community blog | A Lean community blog post, 2026-11-21, <https://leanprover-community.github.io/blog/posts/riemann-hypothesis/> | | |
 
 The joined hash agrees character for character with the value given in the MIT record {{status:code-review}}.

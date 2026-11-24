@@ -59,7 +59,7 @@ F(s)=\zeta(s)L(s,\chi)=\sum_{n\ge1}a_nn^{-s},\qquad a_n=\sum_{d\mid n}\chi(d).
 \[
 G_\chi(x)=\sum_{n\le x}\Lambda(n)\operatorname{Re}\chi(n)\Bigl(\frac xn-1\Bigr)+x\operatorname{Re}\frac{L'}{L}(1,\chi)
 \]
-的线性项要求 \(L(1,\chi)\neq0\)（[[smoothed-chebyshev-functions]]）。它的 Mellin 变换是 \(\tfrac12\bigl(F_\chi(s)+F_{\bar\chi}(s)\bigr)\)，其中 \(F_\chi(s)=-\tfrac{L'}{L}(s,\chi)\tfrac1{s(s-1)}+\tfrac{L'}{L}(1,\chi)\tfrac1{s-1}\)；线性项抵消了 \(s=1\) 处的极点，所以在 \(\operatorname{Re}s>0\) 中，变换的极点恰在 \(L(s,\chi)\) 与 \(L(s,\bar\chi)\) 的零点。惰性素数恒等式的主项也含 \(\tfrac{L'}{L}(1,\chi)\)，\(\chi\) 是模 \(d\) 的二次特征（[[inert-prime-identity]]）。最终陈述中的半平面非零性（[[final-statement-nonvanishing]]）在 \(\operatorname{Re}s\ge1\) 的部分就是本页的定理，排除的情形也完全相同。选取辅助素数时（[宿主域与辅助素数](#/book/part-host)）需要的是定量形式：零点区域、Landau–Page 定理与 Siegel 定理（[[zero-free-region-dirichlet]]、[[siegel-theorem]]），以及用零点表示 \(\tfrac{L'}{L}(1,\chi)\) 的界（[[lit-log-derivative-at-one]]）。
+的线性项要求 \(L(1,\chi)\neq0\)（[[smoothed-chebyshev-functions]]）。它的 Mellin 变换是 \(\tfrac12\bigl(F_\chi(s)+F_{\bar\chi}(s)\bigr)\)，其中 \(F_\chi(s)=-\tfrac{L'}{L}(s,\chi)\tfrac1{s(s-1)}+\tfrac{L'}{L}(1,\chi)\tfrac1{s-1}\)；线性项抵消了 \(s=1\) 处的极点，所以在 \(\operatorname{Re}s>0\) 中，变换的极点恰在 \(L(s,\chi)\) 与 \(L(s,\bar\chi)\) 的零点。惰性素数恒等式的主项也含 \(\tfrac{L'}{L}(1,\chi)\)，\(\chi\) 是模 \(d\) 的二次特征（[[inert-prime-identity]]）。最终陈述中的半平面非零性（[[final-statement-nonvanishing]]）在 \(\operatorname{Re}s\ge1\) 的部分就是本页的定理，排除的情形也完全相同。选取辅助素数时（[宿主域与辅助素数](#/book/part-host)）需要的是定量形式：零点区域、Landau–Page 定理与 Siegel 定理（[[zero-free-region-dirichlet]]、[[siegel-theorem]]），以及用零点表示 \(\tfrac{L'}{L}(1,\chi)\) 的界（[[lit-hecke-tate-functional-equation]]）。
 
 ## 常见误区
 

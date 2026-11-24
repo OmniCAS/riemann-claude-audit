@@ -1,6 +1,6 @@
 ## Statement
 
-The last step in the construction of the weak local–global statement (LG) extends the compatibility \((\mathrm{Core}_{\mathrm{all}})\), which holds only at places where the local component is spherical (definition on [[lg-construction-architecture]]), to the bad places that weak compatibility asks about. The code does this with two statements, called here (R1) and (R2) at bad places; they are neither the laws (R1)–(R8) of \((\mathrm{LLC}^{-})\) nor the interface statements R1–R6.
+The last step in the construction of the weak local–global statement (LG) extends the compatibility \((\mathrm{Core}_{\mathrm{all}})\), which holds only at places where the local component is spherical (definition on [[lg-construction-architecture]]), to the bad places that weak compatibility asks about. The code does this with two statements, called here (R1) and (R2) at bad places; they are neither laws 1–8 of \((\mathrm{LLC}^{-})\) nor the interface statements R1–R7.
 
 Two local notions. An irreducible representation \(x\) of \(\mathrm{GL}_n(F)\) is **plain toral** if its cuspidal support consists of characters that are pairwise unlinked; then \(x\) is the irreducible principal series induced from these characters ([[zelevinsky-segments]]). \(x\) has **depth zero** if it has non-zero vectors fixed by the principal congruence subgroup \(K(1)\).
 

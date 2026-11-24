@@ -17,16 +17,16 @@ The only trusted parts are the kernel and the axioms. Parser, elaborator, tactic
 
 ## Examples
 
-**The path of a one-line theorem.** `theorem two_add_two : (2 : ℕ) + 2 = 4 := rfl`: the parser reads the numerals and `+`; the elaborator resolves the numerals as `OfNat` instances and `+` as `HAdd.hAdd`; `rfl` is the proof of reflexivity `a = a` and requires the two sides to be definitionally equal; the kernel computes that \(2+2\) and \(4\) are definitionally equal (natural-number literals are accelerated with big-integer arithmetic) and accepts. Running `#print axioms two_add_two` on v4.33.1, this site gets `'two_add_two' does not depend on any axioms`.
+**The path of a one-line theorem.** `theorem two_add_two : (2 : ℕ) + 2 = 4 := rfl`: the parser reads the numerals and `+`; the elaborator resolves the numerals as `OfNat` instances and `+` as `HAdd.hAdd`; `rfl` is the proof of reflexivity `a = a` and requires the two sides to be definitionally equal; the kernel computes that \(2+2\) and \(4\) are definitionally equal (natural-number literals are accelerated with big-integer arithmetic) and accepts. Running `#print axioms two_add_two` on v4.33.1, this book gets `'two_add_two' does not depend on any axioms`.
 
-**What the compiler looks like inside a proof.** Proving the same proposition with `by native_decide` (`theorem t1 : 2 + 2 = 4 := by native_decide`), this site gets on v4.33.1 `'t1' depends on axioms: [t1._native.native_decide.ax_1_1]`: the result of the compiled computation is recorded as a new axiom, visible at once in the list of axioms.
+**What the compiler looks like inside a proof.** Proving the same proposition with `by native_decide` (`theorem t1 : 2 + 2 = 4 := by native_decide`), this book gets on v4.33.1 `'t1' depends on axioms: [t1._native.native_decide.ax_1_1]`: the result of the compiled computation is recorded as a new axiom, visible at once in the list of axioms.
 
-**This site's version files.** The file `lean/lean-toolchain` of this repository reads `leanprover/lean4:v4.33.1`; the `require` section of `lean/lakefile.toml` gives `name = "mathlib"`, the address of the official repository and a `rev`, the commit of tag v4.33.1, and `lean/lake-manifest.json` records the resolved commit and all transitive dependencies ([[mathlib]]).
+**This book's version files.** The file `lean/lean-toolchain` of this repository reads `leanprover/lean4:v4.33.1`; the `require` section of `lean/lakefile.toml` gives `name = "mathlib"`, the address of the official repository and a `rev`, the commit of tag v4.33.1, and `lean/lake-manifest.json` records the resolved commit and all transitive dependencies ([[mathlib]]).
 
 ## Role in this problem
 
 - **The toolchain of the development.** The archive pins `leanprover/lean4:v4.33.1` and the Mathlib of the same version; this version contains the fixes for the kernel bugs found in summer 2026 ([[toolchain-mathlib-pin]], [[build-configuration]]) {{status:code-review}}.
-- **The toolchain of this site's check.** This site's `lean/` uses the same toolchain and the same Mathlib commit; comparator and lean4export are taken at tag v4.33.0 (neither tool repository has a v4.33.1 tag) and built with v4.33.1 {{status:code-review}}. In this environment comparator accepted the four endgame theorems ([[endgame-reduction]], [our check](#/our-check)) {{status:certified}}.
+- **The toolchain of this book's check.** This book's `lean/` uses the same toolchain and the same Mathlib commit; comparator and lean4export are taken at tag v4.33.0 (neither tool repository has a v4.33.1 tag) and built with v4.33.1 {{status:code-review}}. In this environment comparator accepted the four endgame theorems ([[endgame-reduction]], [our check](#/our-check)) {{status:certified}}.
 - **The community port.** The community ported the development to Lean and Mathlib v4.36 and to the module system; the port is different code and needs its own verification ([[lean-module-system]]) {{status:third-party}}.
 - **Other kernels.** Besides Lean's own kernel, third parties replayed the development with independently implemented checkers ([[independent-checkers]], [[independent-checker-results]]) {{status:third-party}}.
 
@@ -40,7 +40,7 @@ The only trusted parts are the kernel and the axioms. Parser, elaborator, tactic
 
 - de Moura–Ullrich 2021 (L. de Moura, S. Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE-28): the architecture of Lean 4.
 - Avigad–de Moura–Kong–Ullrich (*Theorem Proving in Lean 4*); *The Lean Language Reference*.
-- This repository: `lean/lean-toolchain`, `lean/lakefile.toml`, `lean/README.md` (versions of comparator and lean4export); this site's check files `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean`, `Core.lean` (2026-11-22; `lean --version` reports 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`).
+- This repository: `lean/lean-toolchain`, `lean/lakefile.toml`, `lean/README.md` (versions of comparator and lean4export); this book's check files `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean`, `Core.lean` (2026-11-22; `lean --version` reports 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`).
 - Archive: `lean-toolchain`, `lakefile.toml`, `lake-manifest.json`.
 - Community repository: repo-community-pr66 (the v4.36 port).
 - Kernel bugs: blog-demoura-postmortem; checks with several kernels: blog-demoura-verified-kernels.

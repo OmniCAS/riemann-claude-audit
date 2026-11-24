@@ -36,7 +36,7 @@
 \[
 (K\varphi)(L')=\sum_i\frac1{|\operatorname{Stab}(L_i)|}\,\rho\cdot\bigl(P_{\varphi(L_i)}(\partial)\,\Theta_{L_i,L'}\bigr)(0),
 \]
-\(\rho\) 是标量，\(P_{\varphi(L_i)}\) 是矩阵变量的多项式，核 \(\Theta_{L,L'}\) 是用复乘椭圆曲线的规范化 \(\sigma\) 函数构造的、关于格对 \((L,L')\) 拟周期的显式 theta 函数（[[elliptic-curves]]）。代码写出的是三条联系：链的抽象映射就是这个核的导数算子（按构造成立）；可除性一侧的周期等于记录一侧的列配对（由构造证明）；存放的配对 \(B_u\) 在相差等距与非零常数的意义下等于与一个 Poincaré 级数的内积（由一条已证的 theta 积分恒等式推出，[[bessel-identity]]）。没有一条陈述说核 \(\Theta_{L,L'}\) 或这个配对就是某个 Weil 表示的 theta 核 {{status:code-review}}。所以“链的每一步是整体 theta 提升”是一个条件陈述：若 \(\Theta_{L,L'}\) 等于对偶对 \((U(X_j),U(X_{j+1}))\) 的 Weil 表示在 Fock 模型中的 theta 核，则上面的矩阵就是 theta 提升，Howe 对偶、Siegel–Weil 公式与 Rallis 内积公式都可以用来描述它的像。代码另有一个用公理刻画、并证明存在的 Weil 表示，带有 theta 核与 theta 积分，它出现在记录一侧（[[separation-of-functionals]]）。
+\(\rho\) 是标量，\(P_{\varphi(L_i)}\) 是矩阵变量的多项式，核 \(\Theta_{L,L'}\) 是用复乘椭圆曲线的规范化 \(\sigma\) 函数构造的、关于格对 \((L,L')\) 拟周期的显式 theta 函数（[[elliptic-curves]]）。代码写出的是三条联系：链的抽象映射就是这个核的导数算子（按构造成立）；可除性一侧的周期等于记录一侧的列配对（由构造中的一条引理提供，引理的证明尚未读过）；存放的配对 \(B_u\) 在相差等距与非零常数的意义下等于与一个 Poincaré 级数的内积（由一条在代码中是定理、证明未读的 theta 积分恒等式推出，[[bessel-identity]]）。没有一条陈述说核 \(\Theta_{L,L'}\) 或这个配对就是某个 Weil 表示的 theta 核 {{status:code-review}}。所以“链的每一步是整体 theta 提升”是一个条件陈述：若 \(\Theta_{L,L'}\) 等于对偶对 \((U(X_j),U(X_{j+1}))\) 的 Weil 表示在 Fock 模型中的 theta 核，则上面的矩阵就是 theta 提升，Howe 对偶、Siegel–Weil 公式与 Rallis 内积公式都可以用来描述它的像。代码另有一个用公理刻画、并证明存在的 Weil 表示，带有 theta 核与 theta 积分，它出现在记录一侧（[[separation-of-functionals]]）。
 
 ## 出处
 

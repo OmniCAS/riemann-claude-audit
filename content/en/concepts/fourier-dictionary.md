@@ -6,7 +6,7 @@ G^\Psi(\psi,y)=\sum_{n\le y}\Lambda(n)\,\psi(n)\Bigl(\frac yn-1\Bigr)+y\,\ell(\p
 \]
 where \(\psi(p^i)=|I_p|^{-1}\sum_{x\in I_p}\psi(i\sigma_p+x)\) is a coset mean and \(\ell(\psi)\) an arbitrary constant. This page explains when these functions are the smoothed Chebyshev functions of Dirichlet L-functions.
 
-Let the host satisfy (R1)–(R4) of [[host-field-existence]], with \(N=Q_Sqd\) and \(\mathrm{art}\colon(\mathbb Z/N)^\times\to\mathcal G\). For a character \(\psi\) of \(\mathcal G\), \(\psi\circ\mathrm{art}\) is a Dirichlet character modulo \(N\); let \(\chi_\psi\) be the unique primitive character inducing it ([[primitive-character-conductor]], [[induced-character]]).
+Let the host satisfy (HR1)–(HR4) of [[host-field-existence]], with \(N=Q_Sqd\) and \(\mathrm{art}\colon(\mathbb Z/N)^\times\to\mathcal G\). For a character \(\psi\) of \(\mathcal G\), \(\psi\circ\mathrm{art}\) is a Dirichlet character modulo \(N\); let \(\chi_\psi\) be the unique primitive character inducing it ([[primitive-character-conductor]], [[induced-character]]).
 
 Definition (compatibility of \(\ell\)). The family of constants \(\ell\) is **compatible** with the host if for every non-trivial character \(\psi\)
 \[
@@ -17,7 +17,7 @@ Multiplying the coset means over the factorisation into prime powers, put \(\psi
 
 ## Statement
 
-Proposition (the Fourier dictionary). Let the host satisfy (R1)–(R4), and let \(I_p\) and \(\sigma_p\) be the inertia groups and Frobenius elements (\(\sigma_p\) determined modulo \(I_p\)). For every character \(\psi\) of \(\mathcal G\):
+Proposition (the Fourier dictionary). Let the host satisfy (HR1)–(HR4), and let \(I_p\) and \(\sigma_p\) be the inertia groups and Frobenius elements (\(\sigma_p\) determined modulo \(I_p\)). For every character \(\psi\) of \(\mathcal G\):
 
 (a) \(\psi(n)=\chi_\psi(n)\) for every \(n\ge1\); in particular \(p\) divides the conductor of \(\chi_\psi\) if and only if \(\psi\) is non-trivial on \(I_p\);
 

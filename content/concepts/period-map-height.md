@@ -17,9 +17,9 @@
 
 命题 3（周期映射的高度）。对构造中的族，在每个足够大的尺度 \(x\)、每个成员与每个词 \(u\) 处，
 \[
-\mu_C+h_u-\Phi\le\sum_{t\in T}\Bigl(m\bigl(\operatorname{ph}(a_t)-a_t\log\Omega\bigr)-a_t\log T_u\Bigr)+C\,|T|\,a\,L_a+C\,m\,(B_0+N_c)\,x^{2\varepsilon},
+\mu_C+h_u-\Phi\le\sum_{\tau\in T}\Bigl(m\bigl(\operatorname{ph}(a_\tau)-a_\tau\log\Omega\bigr)-a_\tau\log T_u\Bigr)+C\,|T|\,a\,L_a+C\,m\,(B_0+N_c)\,x^{2\varepsilon},
 \]
-其中 \(\mu_C\) 是目标格的对偶 \(R^\vee\) 的斜率，\(h_u\) 是 \(B_u\) 的高度，\(\Phi\) 是有限位上的和，\(T\) 是顶的集合、权重为 \(a_t\)，\(T_u\) 是 \(u\) 的水平，\(m\) 是链长，\(a,L_a,B_0,N_c\) 是 [[bookkeeping-lemma]] 中的大小。这就是带有簿记引理误差 \(e_4\) 与指数 \(e_D=2\) 的 (A4)。
+其中 \(\mu_C\) 是目标格的对偶 \(R^\vee\) 的斜率，\(h_u\) 是 \(B_u\) 的高度，\(\Phi\) 是有限位上的和，\(T\) 是顶的集合、权重为 \(a_\tau\)，\(T_u\) 是 \(u\) 的水平，\(m\) 是链长，\(a,L_a,B_0,N_c\) 是 [[bookkeeping-lemma]] 中的大小。这就是带有簿记引理误差 \(e_4\) 与指数 \(e_D=2\) 的 (A4)。
 
 ## 证明
 
@@ -27,7 +27,7 @@
 
 命题 2。(a) 用极坐标 \(z=\varrho e^{i\theta}\)：\(a\ne b\) 时 \(\int_0^{2\pi}e^{i(a-b)\theta}d\theta=0\)，而 \(\pi^{-1}\int|z|^{2a}e^{-|z|^2}dA=2\int_0^\infty\varrho^{2a+1}e^{-\varrho^2}d\varrho=\Gamma(a+1)=a!\)。(b) 令 \(G(w)=F(w/\sqrt c)\)，则 \(|G(w)|\le Se^{|w|^2/2}\)。半径为 \(R\) 的圆上的 Cauchy 估计（[[cauchy-estimates]]）给出 \(|G^{(n)}(0)|\le n!\,R^{-n}Se^{R^2/2}\)；取 \(R=\sqrt n\)，再用 \(F^{(n)}(0)=c^{n/2}G^{(n)}(0)\)。(c) 是 Stirling 公式（[[gamma-function]]）。∎
 
-命题 3 的机制。配对 \(B_u\) 是链上 \(m\) 次提升（[[column-chain]]）的复合，再接上与第二个酉群上形式的配对。算子范数在每个位上次可乘，所以 \(B_u\) 的高度不超过这 \(m+1\) 个映射的高度之和（[[height-of-linear-map]] 的命题 (b)）。一次提升的核由 CM 曲线某个幂上 theta 函数在 \(0\) 处的导数构成，在各变量上的次数为 \(\nu_i\)；对导数逐个用命题 2，这次提升在每个嵌入处贡献 \(\sum_i(\operatorname{ph}(\nu_i)-\nu_i\log\Omega)\)，略去低阶项。链上的次数与各个顶的权重相联系，所以 \(m\) 次提升之和可以与 \(\sum_tm(\operatorname{ph}(a_t)-a_t\log\Omega)\) 比较，误差为 \(C|T|aL_a\)；水平以 \(-a_t\log T_u\) 进入，最后的配对以目标的斜率 \(\mu_C\) 进入。每次提升在大小一侧只付一次代价，所以 \(\operatorname{ph}(a_t)\) 前的因子 \(m\) 数的是提升的次数，正如可除性一侧的增益也按提升计数（[[inert-prime-credit]]）。
+命题 3 的机制。配对 \(B_u\) 是链上 \(m\) 次提升（[[column-chain]]）的复合，再接上与第二个酉群上形式的配对。算子范数在每个位上次可乘，所以 \(B_u\) 的高度不超过这 \(m+1\) 个映射的高度之和（[[height-of-linear-map]] 的命题 (b)）。一次提升的核由 CM 曲线某个幂上 theta 函数在 \(0\) 处的导数构成，在各变量上的次数为 \(\nu_i\)；对导数逐个用命题 2，这次提升在每个嵌入处贡献 \(\sum_i(\operatorname{ph}(\nu_i)-\nu_i\log\Omega)\)，略去低阶项。链上的次数与各个顶的权重相联系，所以 \(m\) 次提升之和可以与 \(\sum_\tau m(\operatorname{ph}(a_\tau)-a_\tau\log\Omega)\) 比较，误差为 \(C|T|aL_a\)；水平以 \(-a_\tau\log T_u\) 进入，最后的配对以目标的斜率 \(\mu_C\) 进入。每次提升在大小一侧只付一次代价，所以 \(\operatorname{ph}(a_\tau)\) 前的因子 \(m\) 数的是提升的次数，正如可除性一侧的增益也按提升计数（[[inert-prime-credit]]）。
 
 证明了什么，追踪到哪里。命题 1 与命题 2 是经典结果 {{status:classical}}。命题 3 的不等式是可除性链接条件 \((L_{\mathrm{DIV}})\)（[[divisibility-link-condition]]）的一款，对构造中的族在代码中是定理 {{status:code-review}}。代码里高度 \(h_u\) 由核的次数的闭公式给出，复合的界是单独的引理，与顶的权重的比较是数之间的不等式。这些陈述已经读过；复合的界与 Fock 空间诸引理的证明没有读，分析的步骤只在以代码中四个输入为条件的情况下写出 {{status:unverified}}。内部包 PC-1 到 PC-7 都不在这一侧。
 
@@ -41,7 +41,7 @@ Taylor 系数。\(\pi^{-1}\int|z|^6e^{-|z|^2}dA=3!=6\)。\(a=100\) 时 \(\log a!
 
 ## 在本问题中的作用
 
-命题 3 就是 [[bookkeeping-lemma]] 中假设 (H2) 形式的 (A4)，在[[global-link-proof|全局链接条件]]中由可除性链接条件提供。其中的 \(m\,a_t\log\Omega\) 是 [[main-term-cancellation]] 中相消的阿基米德一半：因子 \(m\) 与 \(\log\Omega\) 中的常数 \(\frac{L'}L(1,\chi)\) 与可除性一侧完全相同。与 (A4) 配合的目标斜率上界来自协体积（[[cusp-form-covolume-bound]]）与框架定理（[[frame-theorem]]）。阿基米德侧的常数 \(\Gamma_P=\exp(C_\Gamma m^5fx^\varepsilon)\) 不出现在这里：高度界对 \(m\) 是线性的；\(\Gamma_P\) 经 (A3) 中词的个数进入记账，它的来历是 [[near-orthogonality-theorem-s]] 中的轨道计数。
+命题 3 就是 [[bookkeeping-lemma]] 中假设 (H2) 形式的 (A4)，在[[global-link-proof|全局链接条件]]中由可除性链接条件提供。其中的 \(m\,a_\tau\log\Omega\) 是 [[main-term-cancellation]] 中相消的阿基米德一半：因子 \(m\) 与 \(\log\Omega\) 中的常数 \(\frac{L'}L(1,\chi)\) 与可除性一侧完全相同。与 (A4) 配合的目标斜率上界来自协体积（[[cusp-form-covolume-bound]]）与框架定理（[[frame-theorem]]）。阿基米德侧的常数 \(\Gamma_P=\exp(C_\Gamma m^5fx^\varepsilon)\) 不出现在这里：高度界对 \(m\) 是线性的；\(\Gamma_P\) 经 (A3) 中词的个数进入记账，它的来历是 [[near-orthogonality-theorem-s]] 中的轨道计数。
 
 ## 出处
 

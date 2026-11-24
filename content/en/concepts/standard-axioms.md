@@ -20,11 +20,11 @@ The three say “the logic of ordinary mathematics”, and none has anything to 
 
 ## Examples
 
-Running `#print axioms` on the pinned toolchain, this site gets:
+Running `#print axioms` on the pinned toolchain, this book gets:
 
 | Declaration | Axioms it depends on |
 |---|---|
-| `two_add_two : (2 : ℕ) + 2 = 4` (written by this site) | none |
+| `two_add_two : (2 : ℕ) + 2 = 4` (written by this book) | none |
 | `div_zero` (Mathlib) | none |
 | `funext` (core library) | `[Quot.sound]` |
 | `Classical.em` (core library) | `[propext, Classical.choice, Quot.sound]` |
@@ -37,8 +37,8 @@ The last three rows show that extra assumptions are listed wherever they come fr
 
 ## Role in this problem
 
-- **comparator's allow-list.** In this site's configuration `lean/comparator/endgame.json`, `permitted_axioms` is exactly these three; the `#print axioms` of all four endgame theorems is `[propext, Classical.choice, Quot.sound]`, and comparator checked this as well ([[endgame-reduction]]) {{status:certified}}.
-- **The archive's five final theorems.** Third parties report that their `#print axioms` likewise lists only these three ([[print-axioms-result]]) {{status:third-party}}; a static scan reports that the library contains no `sorry` and no `axiom` declaration ([[import-closure]]) {{status:third-party}}.
+- **comparator's allow-list.** In this book's configuration `lean/comparator/endgame.json`, `permitted_axioms` is exactly these three; the `#print axioms` of all four endgame theorems is `[propext, Classical.choice, Quot.sound]`, and comparator checked this as well ([[endgame-reduction]]) {{status:certified}}.
+- **The archive's five final theorems.** Third parties report that their `#print axioms` likewise lists only these three ([[print-axioms]]) {{status:third-party}}; a static scan reports that the library contains no `sorry` and no `axiom` declaration ([[import-closure]]) {{status:third-party}}.
 - **Questions beyond the axioms.** Using only standard axioms says nothing about the faithfulness of the statements ([[statement-faithfulness]]), nor does it answer the question of the universe strength needed: Lean's universe hierarchy is itself stronger than ZFC, and whether this proof really uses it is unsettled ([[universes-zfc-strength]]) {{status:unverified}}.
 
 ## Common pitfalls
@@ -53,6 +53,6 @@ The last three rows show that extra assumptions are listed wherever they come fr
 - Lean core library (toolchain v4.33.1): `src/lean/Init/Core.lean` (`propext`, `Quot.sound`, the proof of `funext`), `src/lean/Init/Prelude.lean` (`Classical.choice`, `sorryAx`), `src/lean/Init/Classical.lean` (`Classical.em`).
 - *The Lean Language Reference*: axioms and `#print axioms`.
 - Carneiro 2019 (*The Type Theory of Lean*): metatheory and models under the three axioms.
-- This repository: `lean/comparator/endgame.json`, `lean/comparator/endgame-axioms.txt`; this site's check files `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean`, `Core.lean` (2026-11-22).
+- This repository: `lean/comparator/endgame.json`, `lean/comparator/endgame-axioms.txt`; this book's check files `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean`, `Core.lean` (2026-11-22).
 - MIT verification record (verify-mit-sutherland): `#print axioms` of the five theorems; community repository repo-community-issue2: no `sorry` and no `axiom`.
 - Discussion: zm-carneiro-universes (universes and the strength of the axioms needed).

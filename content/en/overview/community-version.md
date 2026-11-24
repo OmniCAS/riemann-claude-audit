@@ -15,7 +15,7 @@ The table gives the size of the two versions. The subsections below are not writ
 - The 24 modified files and the shortened proofs
 - The added `Challenge.lean`
 - The import changes in `Main.lean` and `Statements.lean`
-- What changes for the conclusions of this site
+- What changes for the conclusions of this book
 
 ## Sources
 

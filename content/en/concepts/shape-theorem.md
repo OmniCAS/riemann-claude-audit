@@ -31,7 +31,7 @@ The four premises of the assembly theorem have to be checked.
 (d) The nine link conditions are closed on \(D_3(\mathcal A)=\mathrm{Des}(\mathcal A^{\mathrm{ch}},3)\):
 
 - (LN): this is the component \(N_{\mathrm{LN}}(D_3(\mathcal A))\) of (M5);
-- \((L\eta)\) and (LG): from the selection of (M1) and the duty of (M3);
+- \((L\eta)\) and \((L_G)\): from the selection of (M1) and the duty of (M3);
 - (LIRR): from (G), the selection of (M1) and the irreducibility rows of (M5) (the proposition of [[statement-g-green]]);
 - rank equality: from the selection of (M1), the conditions of (M4) on primitive rows, the \(\lambda\)-condition on rows and division rows, and the surjectivity of the level projection in (M5);
 - \((L_{\mathrm{DIV}})_t\) with \(C_{\mathrm{abs}}=2\): from all row conditions of (M4) (including the link of the periods on the divisibility side, the join of rows and the stability of the lattices of the chain), from the definite rows, integrality of points and periods, bounds for columns, conditions on the selections and (RP) in (M5), and from the decay of the gap and the finite dimensionality of the spaces of rows in (M7), through constant bounds for the division kernels;
@@ -54,7 +54,7 @@ The correspondence between the nine inputs and the groups of the list:
 |---|---|
 | design existence | (M1), (M2), Minkowski's theorem, the supply of hosts, (M3), (M6), (M7) |
 | (LN) | (M5) |
-| \((L\eta)\), (LG) | (M1), (M3) |
+| \((L\eta)\), \((L_G)\) | (M1), (M3) |
 | (LIRR) | (G), (M1), (M5) |
 | rank equality | (M1), (M4), (M5) |
 | \((L_{\mathrm{DIV}})_t\) | (M4), (M5), (M7) |
@@ -64,7 +64,7 @@ The correspondence between the nine inputs and the groups of the list:
 
 ## Role in this problem
 
-The shape theorem is the step from the master list to the top condition: (G) and the nonemptiness of the list imply (T), and then [[top-condition-implies-zf]] and the supply of hosts give (ZF). The theorem itself is only logic, distributing the components of the list among the nine link conditions; the mathematical content of each link condition lies elsewhere: (LG) and \((L_{\mathrm{DIV}})\) in [divisibility at finite places](#/book/part-inert), (LS) and the frame theorem on [the archimedean side](#/book/part-archimedean), (LN) on [the Galois side](#/book/part-galois), the definite rows and periods in [the records](#/book/w-records).
+The shape theorem is the step from the master list to the top condition: (G) and the nonemptiness of the list imply (T), and then [[top-condition-implies-zf]] and the supply of hosts give (ZF). The theorem itself is only logic, distributing the components of the list among the nine link conditions; the mathematical content of each link condition lies elsewhere: \((L_G)\) and \((L_{\mathrm{DIV}})\) in [divisibility at finite places](#/book/part-inert), (LS) and the frame theorem on [the archimedean side](#/book/part-archimedean), (LN) on [the Galois side](#/book/part-galois), the definite rows and periods in [the records](#/book/w-records).
 
 ## Sources
 

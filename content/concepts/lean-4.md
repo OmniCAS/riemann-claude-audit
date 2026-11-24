@@ -17,16 +17,16 @@ Lean 4 是一个开源的定理证明器，同时是一门函数式编程语言�
 
 ## 例子
 
-**一行定理走过的路。** `theorem two_add_two : (2 : ℕ) + 2 = 4 := rfl`：解析器读出数字与 `+`；阐释器把数字解析为 `OfNat` 实例、把 `+` 解析为 `HAdd.hAdd`，`rfl` 是自反性 `a = a` 的证明，要求等号两边在定义上相等；内核算出 \(2+2\) 与 \(4\) 在定义上相等（自然数字面量用大整数运算加速），接受。本站在 v4.33.1 上运行 `#print axioms two_add_two`，输出是 `'two_add_two' does not depend on any axioms`。
+**一行定理走过的路。** `theorem two_add_two : (2 : ℕ) + 2 = 4 := rfl`：解析器读出数字与 `+`；阐释器把数字解析为 `OfNat` 实例、把 `+` 解析为 `HAdd.hAdd`，`rfl` 是自反性 `a = a` 的证明，要求等号两边在定义上相等；内核算出 \(2+2\) 与 \(4\) 在定义上相等（自然数字面量用大整数运算加速），接受。本书在 v4.33.1 上运行 `#print axioms two_add_two`，输出是 `'two_add_two' does not depend on any axioms`。
 
-**编译器进入证明的样子。** 同样的命题改用 `by native_decide` 证明（`theorem t1 : 2 + 2 = 4 := by native_decide`），本站在 v4.33.1 上得到 `'t1' depends on axioms: [t1._native.native_decide.ax_1_1]`：编译代码的计算结果被记成一条新的公理，在公理列表里一眼可见。
+**编译器进入证明的样子。** 同样的命题改用 `by native_decide` 证明（`theorem t1 : 2 + 2 = 4 := by native_decide`），本书在 v4.33.1 上得到 `'t1' depends on axioms: [t1._native.native_decide.ax_1_1]`：编译代码的计算结果被记成一条新的公理，在公理列表里一眼可见。
 
-**本站的版本文件。** 本仓库 `lean/lean-toolchain` 的内容是 `leanprover/lean4:v4.33.1`；`lean/lakefile.toml` 的 `require` 一节写明 `name = "mathlib"`、官方仓库的地址与一个 `rev`，即 tag v4.33.1 对应的提交，`lean/lake-manifest.json` 记下解析出的提交与全部传递依赖（[[mathlib]]）。
+**本书的版本文件。** 本仓库 `lean/lean-toolchain` 的内容是 `leanprover/lean4:v4.33.1`；`lean/lakefile.toml` 的 `require` 一节写明 `name = "mathlib"`、官方仓库的地址与一个 `rev`，即 tag v4.33.1 对应的提交，`lean/lake-manifest.json` 记下解析出的提交与全部传递依赖（[[mathlib]]）。
 
 ## 在本问题中的作用
 
 - **开发的工具链。** 归档固定 `leanprover/lean4:v4.33.1` 与同版本的 Mathlib；这个版本包含 2026 年夏发现的内核漏洞的修复（[[toolchain-mathlib-pin]]、[[build-configuration]]）{{status:code-review}}。
-- **本站核验的工具链。** 本站的 `lean/` 用同一工具链与同一 Mathlib 提交；comparator 与 lean4export 取 tag v4.33.0（两个工具仓库都没有 v4.33.1 的 tag），用 v4.33.1 构建 {{status:code-review}}。在此环境中，comparator 接受了四个末端定理（[[endgame-reduction]]、[我们的核验](#/our-check)）{{status:certified}}。
+- **本书核验的工具链。** 本书的 `lean/` 用同一工具链与同一 Mathlib 提交；comparator 与 lean4export 取 tag v4.33.0（两个工具仓库都没有 v4.33.1 的 tag），用 v4.33.1 构建 {{status:code-review}}。在此环境中，comparator 接受了四个末端定理（[[endgame-reduction]]、[我们的核验](#/our-check)）{{status:certified}}。
 - **社区移植版。** 社区把开发移植到 Lean 与 Mathlib v4.36 并改用模块系统；移植版是另一份代码，需要另行核验（[[lean-module-system]]）{{status:third-party}}。
 - **其他内核。** 除了 Lean 自带的内核，第三方还用独立实现的检查器重放了开发（[[independent-checkers]]、[[independent-checker-results]]）{{status:third-party}}。
 
@@ -40,7 +40,7 @@ Lean 4 是一个开源的定理证明器，同时是一门函数式编程语言�
 
 - de Moura–Ullrich 2021（L. de Moura, S. Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE-28）：Lean 4 的架构。
 - Avigad–de Moura–Kong–Ullrich（*Theorem Proving in Lean 4*）；Lean 语言参考手册（*The Lean Language Reference*）。
-- 本仓库：`lean/lean-toolchain`、`lean/lakefile.toml`、`lean/README.md`（comparator 与 lean4export 的版本）；本站的检查文件 `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean`、`Core.lean`（2026-11-22，`lean --version` 报告 4.33.1，提交 `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`）。
+- 本仓库：`lean/lean-toolchain`、`lean/lakefile.toml`、`lean/README.md`（comparator 与 lean4export 的版本）；本书的检查文件 `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean`、`Core.lean`（2026-11-22，`lean --version` 报告 4.33.1，提交 `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`）。
 - 归档：`lean-toolchain`、`lakefile.toml`、`lake-manifest.json`。
 - 社区仓库：repo-community-pr66（v4.36 移植）。
 - 内核漏洞：blog-demoura-postmortem；多内核检查：blog-demoura-verified-kernels。

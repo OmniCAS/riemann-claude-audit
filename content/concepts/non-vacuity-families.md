@@ -6,7 +6,7 @@
 
 (i) 窗口集含有 \([Z,Z^{3/2}]\)，\(Z\) 任意大，所以非空且无界；
 
-(ii) 每个尺度上的算术数据是真实的：宿主域是 Galois 群为 \((\mathbb Z/2)^2\times H\) 的 CM 域，宿主条件 (E5)(E6) 是关于真实的本原 Dirichlet 特征 \(\xi(\tfrac\cdot q)^\beta(\tfrac\cdot d)^\alpha\) 在真实的点 \(x\) 处的陈述：\(|\widehat G_\chi(x)|\le x^{1/2+\varepsilon}\)，\(|\tfrac{L'}L(1,\chi)|\le4\log x\)；
+(ii) 每个尺度上的算术数据是真实的：宿主域是 Galois 群为 \((\mathbb Z/2)^2\times H\) 的 CM 域，宿主条件 (E5)(E6) 是关于真实的本原 Dirichlet 特征 \(\xi(\tfrac\cdot q)^i(\tfrac\cdot d)^j\)（\((i,j)\ne(0,0)\)）在真实的点 \(x\) 处的陈述：\(|\widehat G_\chi(x)|\le x^{1/2+\varepsilon}\)，\(|\tfrac{L'}L(1,\chi)|\le4\log x\)；
 
 (iii) 秩由尺度强制：\(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\)，\(\sqrt{x\delta_1}\le m\le2\sqrt{x\delta_1}\)（\(m\asymp x^{1/2-\varepsilon/16}\)），\(x^{9/2+10\varepsilon}\le k\le2x^{9/2+10\varepsilon}\)。
 

@@ -19,7 +19,7 @@
 
 ## 例子
 
-**本站的末端证明。** `lean/Challenge/Endgame.lean` 与 `lean/Solution/Endgame.lean` 都只有一行导入 `import Mathlib`。本站在固定的工具链上写了一个小的元程序，读入 Mathlib 与本站的解答之后数得：
+**本书的末端证明。** `lean/Challenge/Endgame.lean` 与 `lean/Solution/Endgame.lean` 都只有一行导入 `import Mathlib`。本书在固定的工具链上写了一个小的元程序，读入 Mathlib 与本书的解答之后数得：
 
 | 量 | 数目 |
 |---|---|
@@ -30,24 +30,24 @@
 
 依赖锥只占环境的约 7%；而且其中绝大部分来自陈述本身：`riemannZeta` 的定义要用到 Hurwitz \(\zeta\) 函数、Jacobi theta 函数的 Mellin 变换、测度与积分，证明只在此之外多用了约 4,600 个常量。Mathlib 自己的源码目录中有 8,311 个 `.lean` 文件，构建目录中有 8,322 个 `.olean`。
 
-**归档。** `Main` 的静态导入闭包覆盖全部 175,187 个模块（[[import-closure]]）{{status:code-review}}；而据社区数据，内核层的依赖闭包约 148 万个常量，其中被用到的项目声明约 80 万个（[[dependency-cone-data]]）{{status:third-party}}。完整导出文件有 61,570,595,788 字节，con-leche 从导出检查了 1,468,418 个声明 {{status:third-party}}。社区移植版删去了 15,068 个不可达文件而陈述不变（[[dead-code]]）{{status:third-party}}。
+**归档。** `Main` 的静态导入闭包覆盖全部 175,187 个模块（[[import-closure]]）{{status:code-review}}；而据社区数据，内核层的依赖闭包约 148 万个常量，其中被用到的项目声明约 80 万个（[[dependency-cone-data]]）{{status:third-party}}。完整导出文件有 61,570,595,788 字节，con-leche 从导出检查了 1,468,418 个声明 {{status:third-party}}。社区移植版删去了 15,068 个不可达文件而陈述不变（[[dependency-cone-data]]）{{status:third-party}}。
 
 ## 在本问题中的作用
 
-- **为什么“在导入图里”说明不了什么。** 导入闭包包含一切，所以网站的代码图中“主链”标记只说明子树里有主链上的文件（[代码图](#/code-graph)）；判断死代码要用依赖锥（[[dependency-cone]]、[[dead-code]]）。
-- **为什么检查要重放或导出。** 只加载 `.olean` 不重新检查，所以第三方的核验分为逐模块重放（`leanchecker`，175,187 个模块全部通过）与完整导出的独立检查（[[third-party-build]]、[[independent-checker-results]]）{{status:third-party}}。本站的 comparator 运行把挑战与解答各自导出，再交给内核检查（[[endgame-reduction]]）{{status:certified}}。
+- **为什么“在导入图里”说明不了什么。** 导入闭包包含一切，所以网站的代码图中“主链”标记只说明子树里有主链上的文件（[代码图](#/code-graph)）；判断死代码要用依赖锥（[[dependency-cone]]、[[dependency-cone-data]]）。
+- **为什么检查要重放或导出。** 只加载 `.olean` 不重新检查，所以第三方的核验分为逐模块重放（`leanchecker`，175,187 个模块全部通过）与完整导出的独立检查（[[third-party-build]]、[[independent-checker-results]]）{{status:third-party}}。本书的 comparator 运行把挑战与解答各自导出，再交给内核检查（[[endgame-reduction]]）{{status:certified}}。
 - **`.olean` 的可复现性。** `.olean` 中存有构建目录的绝对路径，所以清单的哈希只能在相同目录复现；沙箱重建中 175,186 个与清单一致，唯一不一致的 `LocModel.olean` 差 38 字节的约束变量名，导出不受影响（[[nondeterministic-olean]]）{{status:third-party}}。Mathlib 的 `.olean` 与官方缓存逐字节一致 {{status:third-party}}。
 
 ## 常见误区
 
 - **导入闭包的大小就是证明的大小。** 不是；末端的例子里两者相差十几倍，归档里也是如此。
 - **`.olean` 一致就等于检查过。** 逐字节一致说明产物相同，不说明有人重新运行了内核；检查要另做。
-- **依赖锥只有证明。** 依赖锥也包含陈述用到的全部定义；对本站的末端定理，陈述的部分反而是大头。
+- **依赖锥只有证明。** 依赖锥也包含陈述用到的全部定义；对本书的末端定理，陈述的部分反而是大头。
 
 ## 出处
 
 - Lean 语言参考手册（*The Lean Language Reference*）：模块、导入与环境。
-- 本仓库：`lean/Challenge/Endgame.lean`、`lean/Solution/Endgame.lean`；依赖锥的计数脚本 `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean`（本站 2026-11-22 运行，工具链 v4.33.1）。
+- 本仓库：`lean/Challenge/Endgame.lean`、`lean/Solution/Endgame.lean`；依赖锥的计数脚本 `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean`（本书 2026-11-22 运行，工具链 v4.33.1）。
 - 社区仓库：repo-community-issue2（导入锥覆盖全部模块）、repo-community-issue6（`.olean` 哈希依赖构建目录）、repo-community-pr66（删去不可达文件）。
 - MIT 的核验记录（verify-mit-sutherland）：导出的大小、Mathlib `.olean` 的比对、沙箱 `.olean` 与清单的比对、con-leche 的结果。
 - 依赖数据：data-shore-dependencies、zulip-depmap、data-kanani-explorer（内核层依赖闭包与被用到的声明）。

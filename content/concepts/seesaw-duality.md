@@ -70,7 +70,7 @@ I=\int_{[H]}\int_{[G']}\theta_\phi(x,y)\,f(y)\,g(x)\,dy\,dx .
 
 ## 在本问题中的作用
 
-seesaw 对偶是沿链的 seesaw 恒等式的经典原型（[[seesaw-along-chain]]）：每一步把“提升的周期”换成“周期的提升”，沿链反复使用，就把链顶的 Bessel 周期写成链底的迭代周期。它也是倍化方法与 Rallis 内积公式的来源（[[rallis-inner-product-formula]]），以及非拟分裂酉群上 theta 积分比例关系的背景（[[theta-integral-agreement]]）。这条路线在记录一侧用公理刻画的 Weil 表示陈述并证明了 seesaw 型的恒等式，包括最后一步的逐点 seesaw 恒等式；可除性一侧的核是否就是这个 Weil 表示的 theta 核，是 [[column-chain]] 中的假设 (W)，路线没有写出。上面例子里的 \((\mathrm{GL}_a,\mathrm{GL}_b)\) 对偶，在路线中是有限位处 seesaw 律的输入之一（[[lit-howe-duality-polynomial]]）。
+seesaw 对偶是沿链的 seesaw 恒等式的经典原型（[[seesaw-along-chain]]）：每一步把“提升的周期”换成“周期的提升”，沿链反复使用，就把链顶的 Bessel 周期写成链底的迭代周期。它也是倍化方法与 Rallis 内积公式的来源（[[rallis-inner-product-formula]]），以及非拟分裂酉群上 theta 积分比例关系的背景（[[theta-integral-agreement]]）。这条路线在记录一侧用公理刻画的 Weil 表示陈述并证明了 seesaw 型的恒等式，包括最后一步的逐点 seesaw 恒等式；可除性一侧的核是否就是这个 Weil 表示的 theta 核，是 [[column-chain]] 中的假设 (W)，路线没有写出。上面例子里的 \((\mathrm{GL}_a,\mathrm{GL}_b)\) 对偶，在路线中是有限位处 seesaw 律的输入之一（[[lit-metaplectic-representation]]）。
 
 ## 出处
 

@@ -5,19 +5,19 @@
 \bar\eta_j=\sum_{w\ \text{扭位}}\ell_w\,e_w\,\eta_j(w).
 \]
 
-\(\text{Ш}\) 项。设 \(E\) 是成员的宿主域，\(t\) 是扭的截断（路线中 \(t=\lfloor x^{401}\rfloor\)）。对素数 \(\ell\) 与 \(1\le e<t\)，\(\text{Ш}_\ell(E,e)\) 是 Tate 扭 \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\) 在 \(E\) 上的 Tate–Shafarevich 群（[[sha-of-tate-twist]]）。令
+\(\text{Ш}\) 项。设 \(E\) 是成员的宿主域，\(t\) 是链的秩参数（[[rank-scale-relation]]），它同时是扭的上限；秩的关系给出 \(t\le x^{400}\)，所以这些扭落在 \(\text{Ш}\) 窗口界 (V) 的范围 \(1\le i<\lfloor x^{401}\rfloor\) 之内（[[sha-budget]]）。对素数 \(\ell\) 与 \(1\le i<t\)，\(\text{Ш}_\ell(E,i)\) 是 Tate 扭 \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) 在 \(E\) 上的 Tate–Shafarevich 群（[[sha-of-tate-twist]]）。令
 \[
-vv(\ell)=\log\ell\sum_{1\le e<t}\operatorname{len}_{\mathbb Z_\ell}\text{Ш}_\ell(E,e),\qquad V=\sum_\ell vv(\ell).
+vv(\ell)=\log\ell\sum_{1\le i<t}\operatorname{len}_{\mathbb Z_\ell}\text{Ш}_\ell(E,i),\qquad V=\sum_\ell vv(\ell).
 \]
-**有限性条件** (SF) 要求这些群对一切素数 \(\ell\) 与 \(1\le e<t\) 都有限。
+**有限性条件** (SF) 要求这些群对一切素数 \(\ell\) 与 \(1\le i<t\) 都有限。
 
 定义（链接条件 (LN)）。称族满足 **(LN)**，如果有常数 \(C,x_0\)，使对每个 \(x\ge x_0\)、尺度 \(x\) 处满足 (SF) 的每个成员与每次提升 \(j\)：只要级数 \(V\) 收敛，就有
 \[
-\bar\eta_j\le d_{Z,0}(j)\Bigl(C\bigl(f\,m\,b\,L^2+N_c(\log x)^2\bigr)+V\Bigr),
+\bar\eta_j\le d_{Z_0}(j)\Bigl(C\bigl(f\,m\,b\,L^2+N_c(\log x)^2\bigr)+V\Bigr),
 \]
-其中 \(d_{Z,0}(j)\) 是第 \(j\) 步的一个秩。称族满足**缺陷界** (DB)，如果有常数 \(C',x_0\)，使在同样的范围内 \(\bar\eta_j\le D_0\,C'x^\varepsilon(B_0+N_c)\)，\(D_0\) 是第 \(0\) 层的秩。(HV) 是 \(\text{Ш}\) 窗口界在族上的形式：(SF) 成立且 \(V\le\sqrt b\)（[[sha-window-bound-v]]）。
+其中 \(d_{Z_0}(j)\) 是第 \(j\) 步的一个秩。称族满足**缺陷界** (DB)，如果有常数 \(C',x_0\)，使在同样的范围内 \(\bar\eta_j\le D_0\,C'x^\varepsilon(B_0+N_c)\)，\(D_0\) 是第 \(0\) 层的秩。(HV) 是 \(\text{Ш}\) 窗口界在族上的形式：(SF) 成立且 \(V\le\sqrt b\)（[[sha-window-bound-v]]）。
 
-命题 1（由 (HV) 得到缺陷界）。设 \(\varepsilon>0\)，族满足 (HV)，以常数 \(C\) 满足 (LN)，并且每次提升都有 \(d_{Z,0}(j)=D_0\)。则族以常数 \(|C|+1\) 满足 (DB)。
+命题 1（由 (HV) 得到缺陷界）。设 \(\varepsilon>0\)，族满足 (HV)，以常数 \(C\) 满足 (LN)，并且每次提升都有 \(d_{Z_0}(j)=D_0\)。则族以常数 \(|C|+1\) 满足 (DB)。
 
 定理（扭位处的损失，路线的声称）。路线构造的族满足 (LN)；更确切地说，(LN) 在设计类上是闭的，它是主假设清单中的分量 \(N_{\mathrm{LN}}\)（[[master-hypothesis-list]]）。这是代码中的定理，这里只追踪到它的陈述与证明结构 {{status:unverified}}。
 
@@ -27,7 +27,7 @@ vv(\ell)=\log\ell\sum_{1\le e<t}\operatorname{len}_{\mathbb Z_\ell}\text{Ш}_\el
 \[
 C\bigl(f\,m\,b\,L^2+N_c(\log x)^2\bigr)\le|C|\,y\,(B_0+N_c).
 \]
-又 \(f\,m\,y\ge1\)，所以 \(V\le b\le B_0\le y(B_0+N_c)\)。代入 (LN)，用 \(d_{Z,0}(j)=D_0\)，得 \(\bar\eta_j\le D_0(|C|+1)\,x^\varepsilon(B_0+N_c)\)。∎
+又 \(f\,m\,y\ge1\)，所以 \(V\le b\le B_0\le y(B_0+N_c)\)。代入 (LN)，用 \(d_{Z_0}(j)=D_0\)，得 \(\bar\eta_j\le D_0(|C|+1)\,x^\varepsilon(B_0+N_c)\)。∎
 
 ### 机制
 
@@ -44,7 +44,7 @@ C\bigl(f\,m\,b\,L^2+N_c(\log x)^2\bigr)\le|C|\,y\,(B_0+N_c).
 
 ### 在路线中的位置
 
-缺陷界 (DB) 进入可除性链接条件的条件形式：若 (DB) 与扭位的覆盖条件成立，则 \((L_{\mathrm{DIV}})\) 成立（[[divisibility-link-condition]]），从而支持记账中的 (A3) 与 (A4)（[[seven-inequalities]]）。命题 1 是 \(\text{Ш}\) 窗口界进入族论证的两个位置之一，另一个是宿主的供给（[[sha-budget]]）。(LN) 本身是主假设清单的分量：清单要求它在设计类上闭（[[master-hypothesis-list]]）。在最终的路线上，它由每个成员的一组“Galois 前提条件”、族的事实与 \(\ell=2,3\) 处的单独界推出；这一证明的文献输入是 Fontaine 关于 \(B_{\mathrm{cris}}\) 的基本性质、整体 Artin 互反、局部 Bloch–Kato、局部 Tate 对偶、局部 Euler 示性数、局部有限性，以及 Bhatt–Scholze 关于晶体格的定理（[[de-rham-crystalline-semistable]]、[[lit-bhatt-scholze-integral]]）。最终定理的这一半，也是开放文献陈述 \(O\) 被使用的地方，其中两个分量是弱局部–整体陈述 (LG)（[[weak-local-global-lg]]）。
+缺陷界 (DB) 进入可除性链接条件的条件形式：若 (DB) 与扭位的覆盖条件成立，则 \((L_{\mathrm{DIV}})\) 成立（[[divisibility-link-condition]]），从而支持记账中的 (A3) 与 (A4)（[[seven-inequalities]]）。命题 1 是 \(\text{Ш}\) 窗口界进入族论证的两个位置之一，另一个是宿主的供给（[[sha-budget]]）。(LN) 本身是主假设清单的分量：清单要求它在设计类上闭（[[master-hypothesis-list]]）。在最终的路线上，它由每个成员的一组“Galois 前提条件”、族的事实与 \(\ell=2,3\) 处的单独界推出；这一证明的文献输入是 Fontaine 关于 \(B_{\mathrm{cris}}\) 的基本性质、整体 Artin 互反、局部 Bloch–Kato、局部 Tate 对偶、局部 Euler 示性数、局部有限性，以及 Bhatt–Scholze 关于晶体格的定理（[[de-rham-crystalline-semistable]]、[[lit-de-rham-pst]]）。最终定理的这一半，也是开放文献陈述 \(O\) 被使用的地方，其中两个分量是弱局部–整体陈述 (LG)（[[weak-local-global-lg]]）。
 
 ### 追踪到哪里
 
@@ -66,4 +66,4 @@ C\bigl(f\,m\,b\,L^2+N_c(\log x)^2\bigr)\le|C|\,y\,(B_0+N_c).
 - paper-jaswal-zenodo §5、Table 1（没有找到这一界的文献出处）。
 - paper-rubinstein-zeta §III.9（式 (III.257)；\(\eta_j(w)\) 与格指标缺陷的等同在所读声明中没有建立）。
 - 同余模与 Selmer 群：Wiles 1995；Lenstra 1995。Wach 模：Wach 1996；Berger 2004。
-- alpoge-lean-archive：`src/Formalism/SharpRestriction/GlobalTheoremInputs.lean`（`etaSum`、`vvTerm`、`ShaFinOdd`、`LinkN_at`、`LinkN`、`DIVinN_at`、`DIVinN`、`LinkEta`）；`src/Development/AutomorphicArithmetic/CharacterBoxes/DivinNOfHypV.lean`（`HypV`、`vvRecord`、`divinN_at`、`divinN_of_hypV`）；`src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/LinkNFam.lean`（`linkN_of_twGood_galoisPreconditions`、`linkN_of_boundAtTwoThree_slot`）；`src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean`（`published_results_local`：这一证明的文献输入）；`src/Formalism/SharpRestriction/LevelLetterCocycles/LiftingTheory.lean`（`coreWA`）。
+- alpoge-lean-archive：`src/Formalism/SharpRestriction/GlobalTheoremInputs.lean`（`etaSum`、`vvTerm`（对 \(1\le i<t\) 求和，\(t\) 是秩数据中链的秩 `Ranks.t`）、`ShaFinOdd`、`LinkN_at`、`LinkN`、`DIVinN_at`、`DIVinN`、`LinkEta`）；`src/Development/AutomorphicArithmetic/CharacterBoxes/DivinNOfHypV.lean`（`HypV`、`vvRecord`、`divinN_at`、`divinN_of_hypV`）；`src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/LinkNFam.lean`（`linkN_of_twGood_galoisPreconditions`、`linkN_of_boundAtTwoThree_slot`）；`src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean`（`published_results_local`：这一证明的文献输入）；`src/Formalism/SharpRestriction/LevelLetterCocycles/LiftingTheory.lean`（`coreWA`）。

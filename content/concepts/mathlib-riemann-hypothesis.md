@@ -1,6 +1,6 @@
 ## 定义
 
-在本站固定的 Mathlib 版本（与归档所用的版本相同，见出处）中，文件 `Mathlib/NumberTheory/LSeries/RiemannZeta.lean` 逐字给出：
+在本书固定的 Mathlib 版本（与归档所用的版本相同，见出处）中，文件 `Mathlib/NumberTheory/LSeries/RiemannZeta.lean` 逐字给出：
 
 ```lean
 def RiemannHypothesis : Prop :=
@@ -35,9 +35,9 @@ def RiemannHypothesis : Prop :=
 
 ## 例子
 
-**五条最终陈述并列。** 开发的出口是 `src/Main.lean` 的五个定理，后四个的类型是 `src/Statements.lean` 中只用 Mathlib 写成的定义（[[statements-file]]、[[main-file]]）。下表左列是归档中的名字，右列是本站在显式假设 \(h\)（即 (S2) 的命题本身）下核验的对应定理：
+**五条最终陈述并列。** 开发的出口是 `src/Main.lean` 的五个定理，后四个的类型是 `src/Statements.lean` 中只用 Mathlib 写成的定义（[[main-file]]）。下表左列是归档中的名字，右列是本书在显式假设 \(h\)（即 (S2) 的命题本身）下核验的对应定理：
 
-| | 归档的定理 : 类型 | 用到的 Mathlib 名字 | 本站认证的定理（假设 \(h\)） |
+| | 归档的定理 : 类型 | 用到的 Mathlib 名字 | 本书认证的定理（假设 \(h\)） |
 |---|---|---|---|
 | (S1) | `riemannHypothesis : RiemannHypothesis` | `RiemannHypothesis`、`riemannZeta` | `RHAudit.endgame_riemannHypothesis` |
 | (S1′) | `riemannZeta_eq_zero_re : RiemannZetaZerosOnLine` | `riemannZeta` | `RHAudit.endgame_zeta_zeros_on_line` |
@@ -52,7 +52,7 @@ def RiemannZetaZerosOnLine : Prop :=
   ∀ s : ℂ, riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) → s ≠ 1 → s.re = 1 / 2
 ```
 
-它与 `RiemannHypothesis` 只差写法：箭头代替匿名约束，类型转换 `(n : ℂ)` 写了出来。本站的解答直接用 `endgame_riemannHypothesis h` 作为 `endgame_zeta_zeros_on_line` 的证明，内核接受，可见两者在定义上相等 {{status:certified}}。开发自己也有一个副本 `Claim.Zeta`，并以 `Iff.rfl` 证明 `Claim.zeta_iff : Zeta ↔ RiemannHypothesis` {{status:code-review}}。所以五个定理只有四个不同的命题。
+它与 `RiemannHypothesis` 只差写法：箭头代替匿名约束，类型转换 `(n : ℂ)` 写了出来。本书的解答直接用 `endgame_riemannHypothesis h` 作为 `endgame_zeta_zeros_on_line` 的证明，内核接受，可见两者在定义上相等 {{status:certified}}。开发自己也有一个副本 `Claim.Zeta`，并以 `Iff.rfl` 证明 `Claim.zeta_iff : Zeta ↔ RiemannHypothesis` {{status:code-review}}。所以五个定理只有四个不同的命题。
 
 **名字解析。** `Main.lean` 没有 `open` 与命名空间，其中的 `RiemannHypothesis` 解析为 Mathlib 的 `_root_.RiemannHypothesis`；全库没有声明、`export`、`notation`、`macro` 或 `syntax` 引入同名标识符 {{status:code-review}}（[[statement-resolution-check]]）。
 
@@ -60,22 +60,22 @@ def RiemannZetaZerosOnLine : Prop :=
 
 **(S1) 的类型就是这个定义。** “开发声称的 RH”的确切含义是：归档中有一个类型为 Mathlib 的 `RiemannHypothesis` 的定理 `riemannHypothesis`，其证明项是 `rhOfAll` {{status:code-review}}（[[final-statement-rh]]、[[claimed-theorem]]）。
 
-**本站认证了什么。** 本站在只导入 Mathlib 的挑战文件中写出四个陈述，每个都以半平面非零为显式假设 \(h\)：
+**本书认证了什么。** 本书在只导入 Mathlib 的挑战文件中写出四个陈述，每个都以半平面非零为显式假设 \(h\)：
 
 ```lean
 ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
   1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0
 ```
 
-comparator 确认解答的陈述与挑战逐字相同、Lean 内核接受证明、公理只有 `propext`、`Classical.choice`、`Quot.sound` {{status:certified}}（[[endgame-reduction]]、[[endgame-reduction]]）。另一个 Lean 文件确认这四个定理恰好给出归档的五条最终陈述 {{status:certified}}（[[endgame-reduction]]）。这只认证了从深部陈述到最终陈述的归约；无论深部陈述真假，这项检查都同样成立。
+comparator 确认解答的陈述与挑战逐字相同、Lean 内核接受证明、公理只有 `propext`、`Classical.choice`、`Quot.sound` {{status:certified}}（[[endgame-reduction]]）。另一个 Lean 文件确认这四个定理恰好给出归档的五条最终陈述 {{status:certified}}（[[endgame-reduction]]）。这只认证了从深部陈述到最终陈述的归约；无论深部陈述真假，这项检查都同样成立。
 
-**只有第三方核验的部分。** 深部陈述本身，即归档中的 `LFunction_ne_zero_of_half_lt_re`（[[zf-statement]]），以及由它得到的五个最终定理整体：全部模块的构建、逐模块内核重放、若干独立检查器与 `#print axioms` 由他人报告通过 {{status:third-party}}（[[third-party-build]]、[[independent-checker-results]]、[[print-axioms-result]]）。官方内核对完整导出的检查在本站引用的记录中仍在运行 {{status:unverified}}（[[official-kernel-pending]]）。本站为整个开发准备的 comparator 配置写好了，没有运行 {{status:unverified}}。
+**只有第三方核验的部分。** 深部陈述本身，即归档中的 `LFunction_ne_zero_of_half_lt_re`（[[zf-statement]]），以及由它得到的五个最终定理整体：全部模块的构建、逐模块内核重放、若干独立检查器与 `#print axioms` 由他人报告通过 {{status:third-party}}（[[third-party-build]]、[[independent-checker-results]]、[[print-axioms]]）。官方内核对完整导出的检查在本书引用的记录中仍在运行 {{status:unverified}}（[[official-kernel-pending]]）。本书为整个开发准备的 comparator 配置写好了，没有运行 {{status:unverified}}。
 
 **所以 (S1) 的状态是“第三方核验”。** 一条结论的标签取它所依赖的各步中最弱的一个：末端推导是认证的，深部陈述只有第三方核验，合起来只能标第三方核验。RH 仍是一个公开问题，开发给出的是一个声称的证明。
 
 ## 常见误区
 
-- **把“第三方核验”读成“认证”。** 他人报告的检查即使包括内核重放，本站也只标第三方核验；认证只用于本站自己的 comparator 运行。
+- **把“第三方核验”读成“认证”。** 他人报告的检查即使包括内核重放，本书也只标第三方核验；认证只用于本书自己的 comparator 运行。
 - **以为 \(s\neq1\) 是实质性的。** 在这个 Mathlib 版本里 \(\zeta(1)\neq0\)，这一条不排除任何零点；它只是对约定值的保险。
 - **以为 `-2 * (n + 1)` 漏掉了某个平凡零点。** \(n\) 从 0 开始，所以排除的是 \(-2,-4,\dots\)，恰好是全部平凡零点；\(s=0\) 不是零点。
 - **以为陈述只关心临界带。** 定义对一切复数 \(s\) 量化；带外没有其他零点是 \(\zeta\) 的性质，不是定义的假设。
@@ -87,6 +87,6 @@ comparator 确认解答的陈述与挑战逐字相同、Lean 内核接受证明�
 - Mathlib：提交 `0df444a360eaa60ab8c11dca51a86af692955474`（tag v4.33.1，与归档的固定版本相同）。`Mathlib/NumberTheory/LSeries/RiemannZeta.lean`（`RiemannHypothesis`、`riemannZeta`、`riemannZeta_neg_two_mul_nat_add_one`、`riemannZeta_zero`）；`Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean`（`riemannZeta_one`、`riemannZeta_one_ne_zero`）。
 - Titchmarsh 1986（E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., Oxford）：函数方程与平凡零点。
 - 归档：`src/Main.lean`（五个定理）、`src/Statements.lean`（四个定义）、`src/Supplements/Kernels/MainTheorems.lean`（`rhOfAll`、`allChi`、`critAll`、`claimAll`）、`src/Development/AutomorphicArithmetic/CharacterBoxes/HalfPlane.lean`（`Claim.Zeta`）、`src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`（`Claim.zeta_iff`）。
-- 本仓库：`lean/Challenge/Endgame.lean`、`lean/Solution/Endgame.lean`、`lean/comparator/endgame.json`、`lean/comparator/endgame-axioms.txt`、`lean/Challenge/Final.lean`、`lean/comparator/full-development.json`；覆盖确认文件 `projects/11-22-riemann-claude-audit/playground/EndgameCoversFinal.lean`；本站的运行日期 2026-11-22。
-- MIT 的核验记录（Andrew Sutherland，verify-mit-sutherland，<https://math.mit.edu/~drew/grh/>），本站引用 2026-11-22 04:35 UTC 的状态：构建、`leanchecker`、nanoda、lean4lean、con-leche 与 con-ron 的 `--compare`、官方内核仍在运行。
+- 本仓库：`lean/Challenge/Endgame.lean`、`lean/Solution/Endgame.lean`、`lean/comparator/endgame.json`、`lean/comparator/endgame-axioms.txt`、`lean/Challenge/Final.lean`、`lean/comparator/full-development.json`；覆盖确认文件 `projects/11-22-riemann-claude-audit/playground/EndgameCoversFinal.lean`；本书的运行日期 2026-11-22。
+- MIT 的核验记录（Andrew Sutherland，verify-mit-sutherland，<https://math.mit.edu/~drew/grh/>），本书引用 2026-11-22 04:35 UTC 的状态：构建、`leanchecker`、nanoda、lean4lean、con-leche 与 con-ron 的 `--compare`、官方内核仍在运行。
 - Mathlib 中 `RiemannHypothesis` 文档注释的修改讨论：repo-mathlib-rh-doc。

@@ -20,7 +20,7 @@ nef 且 big 但不丰沛：设 \(\pi\colon X\to\mathbb P^2\) 是在一点处的�
 
 ## 在本问题中的作用
 
-这些是阿基米德侧有效算术 Hilbert–Samuel 不等式的工具（[[arithmetic-hilbert-samuel]]、[[cusp-form-covolume-bound]]）。它的 Chow 形式行列式论证需要 Hodge 丛的高次幂的截面，并要控制上同调，这由 Kawamata–Viehweg 消没（代码中由 Nadel 定理得到）与一条 Bertini 定理提供 {{status:code-review}}；在 Shimura 簇上，相关的线丛是 nef 且 big 的，但不一定在每个模型上都丰沛。特征 \(0\) 的解消与主化在有名字的协体积输入之中，协体积界中的平坦次数陈述在路线上由嵌入解消与截面的 GAGA 推出 {{status:code-review}}。这些输入是否各自与同名的已发表定理一致，没有核对过。
+这些是阿基米德侧有效算术 Hilbert–Samuel 不等式的工具（[[arithmetic-hilbert-samuel]]、[[cusp-form-covolume-bound]]）。它的 Chow 形式行列式论证需要 Hodge 丛的高次幂的截面，并要控制上同调，这由 Kawamata–Viehweg 消没（代码中由 Nadel 定理得到）与一条 Bertini 定理提供 {{status:code-review}}；在 Shimura 簇上，相关的线丛是 nef 且 big 的，但不一定在每个模型上都丰沛。特征 \(0\) 的解消与主化在有名字的协体积输入之中，协体积界中的平坦次数陈述在路线上由嵌入解消与截面的 GAGA 推出 {{status:code-review}}。这些输入与同名已发表定理的逐条比较见 [[lit-kawamata-viehweg]] 与 [[lit-resolution-char-zero]]：Kawamata–Viehweg 消没（典范丛是代码自己的定义，没有展开）与带简单正规交叉边界的主化是忠实的；代码中的 Nadel 消没与点分离较弱；特征零的解消较弱，不断言中心光滑。
 
 ## 出处
 

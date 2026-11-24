@@ -1,12 +1,12 @@
 ## 陈述
 
-弱局部–整体陈述 (LG) 是这条路线使用自守表示的 Galois 表示的形式。它的原型是 CM 域上极化正则代数尖表示的 Galois 表示的定理（[[galois-reps-automorphic]]），但它断言的少得多。缩写 (LG) 在有限位一部另指增益的链接条件（[[link-condition-lg]]），两者无关。
+弱局部–整体陈述 (LG) 是这条路线使用自守表示的 Galois 表示的形式。它的原型是 CM 域上极化正则代数尖表示的 Galois 表示的定理（[[galois-reps-automorphic]]），但它断言的少得多。有限位一部中增益的链接条件记作 \((L_G)\)（[[link-condition-lg]]），与这里的 (LG) 无关。
 
 ### 对象
 
 设 \(E\) 是 CM 域，\(E^+\) 是其最大全实子域，\(c\) 是复共轭。\(A_0(E,a)\) 是 \(\mathrm{GL}_a(\mathbb A_E)\) 的尖自守表示：光滑、中等增长的尖形式空间中不可约的 \((\mathfrak g,K_\infty)\times\mathrm{GL}_a(\mathbb A_f)\) 稳定子空间，与标准的定义一致（[[automorphic-forms-adelic]]）。\(\pi\) 在有限位 \(w\) 处的**局部分量**是带非零交织映射到 \(\pi\) 的不可约光滑表示 \(\sigma\)；记 \(\sigma'=\sigma\otimes|\det|^{(1-a)/2}\)。\(\pi\) 在嵌入 \(\tau\colon E\to\mathbb C\) 处的无穷小特征是一个 \(a\) 元复数多重集。\((\pi,\chi)\) 称为**极化对**，如果 \(\chi\) 是 \(E^+\) 的 Hecke 特征，在每个实位 \(v\) 处 \(\chi_v(-1)=(-1)^a\)，并且 \(\pi^\vee\cong\pi^c\otimes(\chi\circ N_{E/E^+}\circ\det)\)（[[regular-algebraic-representations]]）。
 
-对连续表示 \(r\colon G_E\to\mathrm{GL}_a(\bar{\mathbb Q}_\ell)\) 与 \(\iota\colon\bar{\mathbb Q}_\ell\cong\mathbb C\)，在 \(w\nmid\ell\) 处令 \(x_w=\iota\,\mathrm{WD}(r|_{G_{E_w}})^{F\text{-ss}}\)（[[weil-deligne-representations]]）；在 \(w\mid\ell\) 处，\(x_w^{\mathrm{pst}}\) 是 \(D_{\mathrm{pst}}\) 给出的 Weil–Deligne 表示（[[de-rham-crystalline-semistable]]）。**部分互反映射**是满足部分局部 Langlands 陈述中律 (R1)–(R8) 的映射 \(\mathrm{rc}\)（[[partial-llc]]）。
+对连续表示 \(r\colon G_E\to\mathrm{GL}_a(\bar{\mathbb Q}_\ell)\) 与 \(\iota\colon\bar{\mathbb Q}_\ell\cong\mathbb C\)，在 \(w\nmid\ell\) 处令 \(x_w=\iota\,\mathrm{WD}(r|_{G_{E_w}})^{F\text{-ss}}\)（[[weil-deligne-representations]]）；在 \(w\mid\ell\) 处，\(x_w^{\mathrm{pst}}\) 是 \(D_{\mathrm{pst}}\) 给出的 Weil–Deligne 表示（[[de-rham-crystalline-semistable]]）。**部分互反映射**是满足部分局部 Langlands 陈述中律 1–律 8 的映射 \(\mathrm{rc}\)（[[partial-llc]]）。
 
 定义（弱相容）。称 Weil–Deligne 表示 \(x\) 与 \(y\) **弱相容**，如果：(i) \(\dim x=\dim y\)；(ii) 若 \(y\) 的 Weil 群像是交换的且 \(N_y=0\)，则 \(x\cong y\)；(iii) 若 \(E_w\cong\mathbb Q_p\)（连续同构）且 \(a=1\) 或 \(p>16a^2\)，\(y\) 是驯的，\(N_y=0\)，并且 \(y\) **无平方**（驯惯性生成元的重数 \(\ge2\) 的特征值都是 \(q-1\) 次单位根），则 \(N_x=0\)，并且 \(x\) 与 \(y\) 在惯性群的每个元素上有相同的特征多项式。
 
@@ -27,7 +27,7 @@
 
 ### 机制
 
-(LG) 在代码中由几何陈述 (Geo) 与定号酉群之间 theta 提升的存在性推出：奇秩的定号酉群形式的 Galois 表示来自上同调与 \(\ell\) 进极限，偶秩经 theta 提升化为奇秩，再由下降过渡到 \(\mathrm{GL}_a\)，最后在坏位处补上 (R1)、(R2)。七个阶段见 [[lg-construction-architecture]]。
+(LG) 在代码中由几何陈述 (Geo) 与定号酉群之间 theta 提升的存在性推出：奇秩的定号酉群形式的 Galois 表示来自上同调与 \(\ell\) 进极限，偶秩经 theta 提升化为奇秩，再由下降过渡到 \(\mathrm{GL}_a\)，最后在坏位处补上 (R1)、(R2)。这两条是坏位处的陈述（[[bad-places-r1-r2]]），不是律 1、律 2，也不是接口陈述 R1、R2。七个阶段见 [[lg-construction-architecture]]。
 
 ### 在路线中的位置
 
@@ -39,7 +39,7 @@
 
 ## 例子
 
-\(a=1\)。\(\pi\) 是 \(E\) 的 Hecke 特征，局部分量就是 \(\pi_w\)，\(\mathrm{rc}(\sigma')=\sigma'\circ\operatorname{Art}^{-1}\)（律 (R2)），交换且 \(N=0\)，所以 (ii) 在每个 \(w\nmid\ell\) 处给出完整的相容：\(r\) 就是代数 Hecke 特征所附的 \(\ell\) 进特征。
+\(a=1\)。\(\pi\) 是 \(E\) 的 Hecke 特征，局部分量就是 \(\pi_w\)，\(\mathrm{rc}(\sigma')=\sigma'\circ\operatorname{Art}^{-1}\)（律 2），交换且 \(N=0\)，所以 (ii) 在每个 \(w\nmid\ell\) 处给出完整的相容：\(r\) 就是代数 Hecke 特征所附的 \(\ell\) 进特征。
 
 \(a=2\) 的三种局部情形。在 \(\pi_w\) 不分歧的位处，\(\sigma'\) 是不分歧主序列，\(\mathrm{rc}(\sigma')\) 是两个不分歧特征之和，(ii) 给出 \(r\) 在 \(w\) 处不分歧、Frobenius 特征值就是归一化的 Satake 参数，与文献一样强。在 \(\pi_w\) 是 Steinberg 表示的扭的位处，\(\mathrm{rc}(\sigma')\) 是 \(\mathrm{Sp}(2)\) 的扭，\(N\ne0\)，(ii) 与 (iii) 都不适用，(LG) 只断言维数为 \(2\)；文献定理在这里断言 \(N\ne0\)（[[local-langlands-gln]]）。在 \(E_w\cong\mathbb Q_p\)、\(\pi_w\) 是深度零尖表示的位处，参数是驯的、无平方的、\(N=0\)；\(p=3\) 时 \(16a^2=64>3\)，(iii) 不适用，只断言维数；\(p=67\) 时 (iii) 适用，断言 \(N=0\) 且惯性特征多项式是 \((X-\theta(z))(X-\theta(z)^{67})\)。
 

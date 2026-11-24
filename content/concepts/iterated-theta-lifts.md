@@ -35,7 +35,7 @@ T_m\circ\cdots\circ T_1(\Lambda_0)\subset p^{e_1+\cdots+e_m}\Lambda_m .
 
 链中的空间 \(X_0\subset X_1\subset\dots\subset X_m\) 都是全定号的，\(\dim X_j=N_j=k+j(t+1)\)，第 \(j\) 步的权是 \(\kappa_j=\tfrac12\bigl(k+(2j-1)(t+1)\bigr)\)，每步增加 \(t+1\)（[[rank-scale-relation]]、[[words-and-codes]]）。一步提升是上面形状的有限和，系数是一个模为 \(1\) 的标量乘以一个非零的规范化因子，\(\varphi(L_i)\) 是矩阵变量的多项式 \(P_{\varphi(L_i)}\)，矩阵元是 \(\bigl(P_{\varphi(L_i)}(\partial)\Theta_{L_i,L'}\bigr)(0)\)；核 \(\Theta_{L,L'}\) 定义在 \(\operatorname{Hom}(\mathbb C^{N_{j-1}},\mathbb C^{N_j})^\Phi\) 上（\(\Phi\) 是 CM 型），由复乘椭圆曲线的规范化 \(\sigma\) 函数经张量积、陪集平均与有限 Heisenberg 群的扭构造，关于由曲线的格与 \(\operatorname{Hom}(L,L')\) 组成的格拟周期（[[elliptic-curves]]）。\(m\) 步的复合称为列。可除性相加在代码中是一条引理，带有 Hecke 算子的修正。
 
-代码写出三条联系，并且都在通往最终定理的路径上得到证明：链的抽象映射等于这个核的导数算子，按构造成立；可除性一侧的周期等于记录一侧的列配对，由构造证明；存放的周期配对在相差等距与非零常数的意义下等于与一个 Poincaré 级数的内积，由一条已证的 theta 积分恒等式推出（[[bessel-identity]]）。但没有一条陈述说 \(\Theta_{L,L'}\) 或这个配对是某个 Weil 表示的 theta 核 {{status:code-review}}。因此下面只能作为条件陈述：
+代码写出三条联系，它们在通往最终定理的路径上都是代码中的定理：链的抽象映射等于这个核的导数算子，按构造成立；可除性一侧的周期等于记录一侧的列配对，由构造中的一条引理提供，引理的证明尚未读过；存放的周期配对在相差等距与非零常数的意义下等于与一个 Poincaré 级数的内积，由一条在代码中是定理、证明未读的 theta 积分恒等式推出（[[bessel-identity]]）。但没有一条陈述说 \(\Theta_{L,L'}\) 或这个配对是某个 Weil 表示的 theta 核 {{status:code-review}}。因此下面只能作为条件陈述：
 
 若 \(\Theta_{L,L'}\) 等于对偶对 \((U(X_{j-1}),U(X_j))\) 的 Weil 表示的 theta 核（在无穷位取 Fock 模型，在有限位取格的特征函数），则链是上面意义下的迭代 theta 提升。那时每一步的像由 Howe 对偶描述；Rallis 内积公式会把各步的 Petersson 范数写成 \(L\) 值；Adams 的图景会给出列的 Arthur 参数：秩每步增加 \(t+1\)，每步添一块 \(\mu_j\boxtimes S_{t+1}\)（[[rallis-inner-product-formula]]）。链只有第一步在有限位处稳定，所以即使在这个条件下，塔的非零性定理也只直接适用于第一步（[[theta-towers-stable-range]]）。这些推论都不是路线所证明或使用的陈述。
 
@@ -51,7 +51,7 @@ T_m\circ\cdots\circ T_1(\Lambda_0)\subset p^{e_1+\cdots+e_m}\Lambda_m .
 
 ## 在本问题中的作用
 
-链是[链的记账](#/book/part-chain)的主角（[[column-chain]]）。可除性沿链复合（[[column-chain]] 的命题 1 是它的初等形式），给出周期配对的整性 \(B_u(N_u)\subset R^\vee\)，即七个不等式中 (A3) 的前提；关于增益的 (A1)、(A2) 不用它（[[divisibility-link-condition]]）；每一步在周期映射的高度中贡献一份 \(\operatorname{ph}(a_t)\)，其中 \(\operatorname{ph}(y)=y\log y-y\)，与 \(\log\Gamma(y+1)\) 只差低阶项，两侧的主项因此同时乘以 \(m\) 而相消，误差的两种形状 \(x/m\) 与 \(m\) 在 \(m\approx\sqrt x\) 处平衡，链长 \(m\) 扮演 Stepanov 方法中消失阶的角色（[[seven-inequalities]]、[[iterated-lifts-multiplicity-idea]]）。单次提升在惰性素数处的可除性是[有限位上的可除性](#/book/part-inert)一部的内容（[[theta-kernel-integrality-inert]]），链两端的联系是沿链的 seesaw 恒等式（[[seesaw-along-chain]]、[[separation-of-functionals]]）。
+链是[链的记账](#/book/part-chain)的主角（[[column-chain]]）。可除性沿链复合（[[column-chain]] 的命题 1 是它的初等形式），给出周期配对的整性 \(B_u(N_u)\subset R^\vee\)，即七个不等式中 (A3) 的前提；关于增益的 (A1)、(A2) 不用它（[[divisibility-link-condition]]）；每一步在周期映射的高度中贡献一份 \(\operatorname{ph}(a_\tau)\)，其中 \(\operatorname{ph}(y)=y\log y-y\)，与 \(\log\Gamma(y+1)\) 只差低阶项，两侧的主项因此同时乘以 \(m\) 而相消，误差的两种形状 \(x/m\) 与 \(m\,x^{c\varepsilon}\) 在 \(m\approx\sqrt x\) 处平衡，链长 \(m\) 扮演 Stepanov 方法中消失阶的角色（[[seven-inequalities]]、[[iterated-lifts-multiplicity-idea]]）。单次提升在惰性素数处的可除性是[有限位上的可除性](#/book/part-inert)一部的内容（[[theta-kernel-integrality-inert]]），链两端的联系是沿链的 seesaw 恒等式（[[seesaw-along-chain]]、[[separation-of-functionals]]）。
 
 ## 常见误区
 

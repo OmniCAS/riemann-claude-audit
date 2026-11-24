@@ -24,7 +24,7 @@
 
 ## 在本问题中的作用
 
-\(\text{Ш}\) 的加部（Vandiver 部分）用 Ribet 方法的反方向：不是由同余构造 Selmer 类，而是用同余界定它们（[[plus-part-bound-p]]）。Tate 扭的 Selmer 类给出一个剩余可约的表示；在主要情形，它是虚二次域上三维的、与 \(1\oplus\Psi\oplus\Psi^{-1}\) 同余的表示，长度由 \(\operatorname{tr}\rho(\sigma)-\Psi(\sigma)-1-\Psi(\sigma)^{-1}\) 在形变环的自守点上的赋值控制（[[one-character-congruence-oc]]）。这里用到的自守性来自 \(R=\mathbb T\) 型陈述 (RT3) 所在定理的伴随陈述，(RT3) 本身进入计数 (CV)（[[r-equals-t-rt3]]）；另两种情形要求 \(\mathrm{GSp}_4\) 值形变环的不可约点都是自守的（[[gsp4-automorphy-sp4]]）。最接近的已发表结果是 Thorne 关于剩余可约自守性提升的定理，它是否覆盖所用的情形尚待核对；这是承重点 (D) 的核心（[[load-bearing-d-sha-plus]]、[[load-bearing-d-sha-plus]]）。
+\(\text{Ш}\) 的加部（Vandiver 部分）用 Ribet 方法的反方向：不是由同余构造 Selmer 类，而是用同余界定它们（[[plus-part-bound-p]]）。Tate 扭的 Selmer 类给出一个剩余可约的表示；在主要情形，它是虚二次域上三维的、与 \(1\oplus\Psi\oplus\Psi^{-1}\) 同余的表示，长度由 \(\operatorname{tr}\rho(\sigma)-\Psi(\sigma)-1-\Psi(\sigma)^{-1}\) 在形变环的自守点上的赋值控制（[[one-character-congruence-oc]]）。这里用到的自守性来自 \(R=\mathbb T\) 型陈述 (RT3) 所在定理的伴随陈述，(RT3) 本身进入计数 (CV)（[[r-equals-t-rt3]]）；另两种情形要求 \(\mathrm{GSp}_4\) 值形变环的不可约点都是自守的（[[gsp4-automorphy-sp4]]）。最接近的已发表结果是 Thorne 关于剩余可约自守性提升的定理，它是否覆盖所用的情形尚待核对；这是承重点 (D) 的核心（[[load-bearing-d-sha-plus]]）。
 
 ## 出处
 

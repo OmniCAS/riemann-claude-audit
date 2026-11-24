@@ -8,7 +8,7 @@ lake env lean4export <模块名> -- <声明名…>
 
 不给声明名时导出整个环境；给出声明名时只导出这些声明以及它们（经由类型与证明项）传递依赖的全部声明。
 
-**格式。** 输出是 NDJSON：每行一个 JSON 对象。第一行是元数据（导出器版本、Lean 的版本与提交、格式版本；本站所用 tag v4.33.0 的格式说明是 3.1.0 版）。之后依次出现三类“原语”与各种声明：
+**格式。** 输出是 NDJSON：每行一个 JSON 对象。第一行是元数据（导出器版本、Lean 的版本与提交、格式版本；本书所用 tag v4.33.0 的格式说明是 3.1.0 版）。之后依次出现三类“原语”与各种声明：
 
 - **名字**（键 `in`）：`Nat`、`Nat.succ` 这样的层级名，每个由前缀名的编号加一段字符串构成；
 - **宇宙层级**（键 `il`）：零、后继、`max`、`imax`、参数；
@@ -44,7 +44,7 @@ lake env lean4export <模块名> -- <声明名…>
 
 ## 在本问题中的作用
 
-- **本站的核验。** 本站的 comparator 运行用 lean4export tag v4.33.0（用 Lean v4.33.1 构建）导出 `Challenge.Endgame` 与 `Solution.Endgame` 中的四个末端定理及其依赖，再比对与重放；结果接受 {{status:certified}}（[[endgame-reduction]]）。
+- **本书的核验。** 本书的 comparator 运行用 lean4export tag v4.33.0（用 Lean v4.33.1 构建）导出 `Challenge.Endgame` 与 `Solution.Endgame` 中的四个末端定理及其依赖，再比对与重放；结果接受 {{status:certified}}（[[endgame-reduction]]）。
 - **第三方的核验。** 对整个开发的独立检查器结果（[[independent-checker-results]]）中，采用完整导出的那些检查器，检查的都是这份导出；导出的一致性说明这些检查器检查的是同一份对象 {{status:third-party}}。直接读取 `.olean` 的检查不经过 lean4export，不适用这一点。
 - **它不检查什么。** 导出逐字节一致只说明构建可复现，不说明证明正确；正确性要由读导出的检查器给出，陈述是否忠实要由人来读（[[statement-faithfulness]]）。
 

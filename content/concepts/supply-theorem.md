@@ -13,19 +13,19 @@
 
 定理（宿主的供给）。对每个本原特征 \(\psi\)，\((\mathrm V)_{\psi,401}\) 推出 \(\mathrm{Sup}_{3/2}(R_\psi)\)。
 
-引理（缩放）。设 \(k\ge1\)，\(1<\lambda<2\)，\(x\in[kW,(kW)^\lambda]\)，\(x'=x/k\)。(a) 若 \(W\ge k^{(\lambda-1)/(2-\lambda)}\)，则 \(x'\in[W,W^2]\)，即 \([kW,(kW)^\lambda]\subseteq k\,[W,W^2]\)；\(\lambda=\tfrac32\) 时条件是 \(W\ge k\)。(b) 若 \(W\ge k^{\lambda/(2-\lambda)}\)，则还有 \(x\le W^2\)；\(\lambda=\tfrac32\) 时条件是 \(W\ge k^3\)。\(\lambda=2\) 而 \(k>1\) 时 (a) 已不成立。
+引理（缩放）。设 \(\kappa\ge1\)，\(1<\lambda<2\)，\(x\in[\kappa W,(\kappa W)^\lambda]\)，\(x'=x/\kappa\)。(a) 若 \(W\ge \kappa^{(\lambda-1)/(2-\lambda)}\)，则 \(x'\in[W,W^2]\)，即 \([\kappa W,(\kappa W)^\lambda]\subseteq \kappa\,[W,W^2]\)；\(\lambda=\tfrac32\) 时条件是 \(W\ge \kappa\)。(b) 若 \(W\ge \kappa^{\lambda/(2-\lambda)}\)，则还有 \(x\le W^2\)；\(\lambda=\tfrac32\) 时条件是 \(W\ge \kappa^3\)。\(\lambda=2\) 而 \(\kappa>1\) 时 (a) 已不成立。
 
 ## 证明
 
-引理。(a) \(x'=x/k\ge W\)；\(x'\le(kW)^\lambda/k=k^{\lambda-1}W^\lambda\le W^2\) 当且仅当 \(k^{\lambda-1}\le W^{2-\lambda}\)。(b) \(x\le(kW)^\lambda\le W^2\) 当且仅当 \(k^\lambda\le W^{2-\lambda}\)。\(\lambda=2\) 时 \(kW^2<(kW)^2\)。
+引理。(a) \(x'=x/\kappa\ge W\)；\(x'\le(\kappa W)^\lambda/\kappa=\kappa^{\lambda-1}W^\lambda\le W^2\) 当且仅当 \(\kappa^{\lambda-1}\le W^{2-\lambda}\)。(b) \(x\le(\kappa W)^\lambda\le W^2\) 当且仅当 \(\kappa^\lambda\le W^{2-\lambda}\)。\(\lambda=2\) 时 \(\kappa W^2<(\kappa W)^2\)。
 
-为什么要缩放。(V) 用 \(2^e\approx x'^{2+8\varepsilon}\) 给域定参数，而宿主域的群阶是 \(n=c\,2^e\)，其中 \(c\ge1\) 来自 [[host-field-existence]] 命题 1 (iii)；秩的关系要求 \(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\)。令 \(k=c^{1/(2+8\varepsilon)}\)、\(x=kx'\)，则 \(c\,x'^{2+8\varepsilon}=x^{2+8\varepsilon}\)，于是 \(x'^{2+8\varepsilon}\le2^{e(x')}\le2x'^{2+8\varepsilon}\) 恰好给出 \(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\)。代价是 (V) 的窗口 \([W,W^2]\) 在 \(x\) 的尺度上变成 \([kW,kW^2]\)，它不再是 \([Z,Z^2]\) 的形状，但包含 \([Z,Z^{3/2}]\)，\(Z=kW\)。
+为什么要缩放。(V) 用 \(2^e\approx x'^{2+8\varepsilon}\) 给域定参数，而宿主域的群阶是 \(n=c\,2^e\)，其中 \(c\ge1\) 来自 [[host-field-existence]] 命题 1 (iii)；秩的关系要求 \(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\)。令 \(\kappa=c^{1/(2+8\varepsilon)}\)、\(x=\kappa x'\)，则 \(c\,x'^{2+8\varepsilon}=x^{2+8\varepsilon}\)，于是 \(x'^{2+8\varepsilon}\le2^{e(x')}\le2x'^{2+8\varepsilon}\) 恰好给出 \(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\)。代价是 (V) 的窗口 \([W,W^2]\) 在 \(x\) 的尺度上变成 \([\kappa W,\kappa W^2]\)，它不再是 \([Z,Z^2]\) 的形状，但包含 \([Z,Z^{3/2}]\)，\(Z=\kappa W\)。
 
 定理。固定 \(\varepsilon\)，分四步。
 
-第一步，域的参数。由 [[host-field-existence]] 命题 3，取 \(c\ge1\) 与 \(e_0\)；令 \(k=c^{1/(2+8\varepsilon)}\)。
+第一步，域的参数。由 [[host-field-existence]] 命题 3，取 \(c\ge1\) 与 \(e_0\)；令 \(\kappa=c^{1/(2+8\varepsilon)}\)。
 
-第二步，窗口。由好素数对的存在（[[existence-of-good-pairs]]），有 \(Y_1\)，使每个 \(Y\ge Y_1\) 都有对 \((M,\varepsilon,Y,Y^J)\) 好的素数对。给定 \(y\)，取 \(M_0\ge\max(1,y,Y_1,k^3,k^{400})\)（\(k^3\) 是引理 (b) 的需要，\(k^{400}\) 是 \(\text{Ш}\) 界的参数的需要），再取 \(X\ge\max(X_0,M_0^J)\)，令 \(Y=X^{1/J}\ge M_0\)，取对 \((M,\varepsilon,Y,X)\) 好的素数对 \((q,d)\)；它是尺度 \(Y\) 上的窗口对，(V) 给出 \(W\ge Y\)、\(W^2\le X\)。令 \(Z=kW\ge y\)。对 \(x\in[Z,Z^{3/2}]\)，因为 \(W\ge M_0\ge k^3\)，引理 (a)(b) 给出 \(x'=x/k\in[W,W^2]\) 与 \(x\le W^2\)，所以 \(Y\le W\le x\le W^2\le X\)；所以 \(x^{1/J}\le Y\le x\)，素数对在 \([Y,x]\) 上是好的；取 \(e=e(x')\)，则 \(n=c\,2^e\in[x^{2+8\varepsilon},2x^{2+8\varepsilon}]\)。(V) 在 \(x'\) 处的界推出 \(x\) 处的界：\(k^{400}\le M_0\le x'\) 给出 \(\lfloor x^{400}\rfloor\le\lfloor x'^{401}\rfloor\)，\(x'\le x\) 给出 \(\sqrt{\exp(x'^\varepsilon)}\le\sqrt{\exp(x^\varepsilon)}=\sqrt b\)。
+第二步，窗口。由好素数对的存在（[[existence-of-good-pairs]]），有 \(Y_1\)，使每个 \(Y\ge Y_1\) 都有对 \((M,\varepsilon,Y,Y^J)\) 好的素数对。给定 \(y\)，取 \(M_0\ge\max(1,y,Y_1,\kappa^3,\kappa^{400})\)（\(\kappa^3\) 是引理 (b) 的需要，\(\kappa^{400}\) 是 \(\text{Ш}\) 界的参数的需要），再取 \(X\ge\max(X_0,M_0^J)\)，令 \(Y=X^{1/J}\ge M_0\)，取对 \((M,\varepsilon,Y,X)\) 好的素数对 \((q,d)\)；它是尺度 \(Y\) 上的窗口对，(V) 给出 \(W\ge Y\)、\(W^2\le X\)。令 \(Z=\kappa W\ge y\)。对 \(x\in[Z,Z^{3/2}]\)，因为 \(W\ge M_0\ge \kappa^3\)，引理 (a)(b) 给出 \(x'=x/\kappa\in[W,W^2]\) 与 \(x\le W^2\)，所以 \(Y\le W\le x\le W^2\le X\)；所以 \(x^{1/J}\le Y\le x\)，素数对在 \([Y,x]\) 上是好的；取 \(e=e(x')\)，则 \(n=c\,2^e\in[x^{2+8\varepsilon},2x^{2+8\varepsilon}]\)。(V) 在 \(x'\) 处的界推出 \(x\) 处的界：\(\kappa^{400}\le M_0\le x'\) 给出 \(\lfloor x^{400}\rfloor\le\lfloor x'^{401}\rfloor\)，\(x'\le x\) 给出 \(\sqrt{\exp(x'^\varepsilon)}\le\sqrt{\exp(x^\varepsilon)}=\sqrt b\)。
 
 第三步，宿主。窗口对推出 (HH) 与对 \(p\le Y^{\varepsilon/5}\) 的分裂条件（[[host-field-existence]] 命题 2）；对大的 \(Y\)，\(\log q>\tfrac12Y^{\varepsilon/5}>\log3\)，\(4M\le Y^{\varepsilon/5}\)，\(c\,2^e\ge x^{2+8\varepsilon}\) 迫使 \(e\ge e_0\)。命题 3 给出域；取满足尺度关系的容许秩；[[good-host-conditions]] 的命题把它扩充为好宿主，顶有期望份额。
 
@@ -33,7 +33,7 @@
 
 ## 例子
 
-取 \(\varepsilon=\tfrac1{100}\)。对 \(\psi=1\)，\(c=1\)，\(k=1\)，不需要缩放，(V) 的窗口 \([W,W^2]\) 本身就是 \(\zeta\) 的窗口。对模 \(7\) 的三阶特征，[[host-field-existence]] 的例子中 \(c=3\)，于是 \(k=3^{1/2.08}=1.696\)：(V) 在 \(x'\in[W,W^2]\) 上给出的宿主，在 \(x=1.696\,x'\) 处有 \(x^{2.08}\le n\le2x^{2.08}\)；窗口 \([1.696\,W,\,1.696\,W^2]\) 包含 \([Z,Z^{3/2}]\)，\(Z=1.696\,W\)，只要 \(W\ge1.696\)；这只是窗口的包含关系。证明还要求 \(x\le W^2\)（使 \(x\) 不超过素数对为好的范围 \(X\)），这需要 \(W\ge k^3=4.88\)；而对 \(W\) 最强的要求 \(W\ge k^{400}=10^{91.8}\) 来自 \(\text{Ш}\) 界的参数 \(t\)，不是来自窗口的形状。
+取 \(\varepsilon=\tfrac1{100}\)。对 \(\psi=1\)，\(c=1\)，\(\kappa=1\)，不需要缩放，(V) 的窗口 \([W,W^2]\) 本身就是 \(\zeta\) 的窗口。对模 \(7\) 的三阶特征，[[host-field-existence]] 的例子中 \(c=3\)，于是 \(\kappa=3^{1/2.08}=1.696\)：(V) 在 \(x'\in[W,W^2]\) 上给出的宿主，在 \(x=1.696\,x'\) 处有 \(x^{2.08}\le n\le2x^{2.08}\)；窗口 \([1.696\,W,\,1.696\,W^2]\) 包含 \([Z,Z^{3/2}]\)，\(Z=1.696\,W\)，只要 \(W\ge1.696\)；这只是窗口的包含关系。证明还要求 \(x\le W^2\)（使 \(x\) 不超过素数对为好的范围 \(X\)），这需要 \(W\ge \kappa^3=4.88\)；而对 \(W\) 最强的要求 \(W\ge \kappa^{400}=10^{91.8}\) 来自 \(\text{Ш}\) 界的参数 \(t\)，不是来自窗口的形状。
 
 指数 \(\tfrac32\) 只是一个方便的选择：任何 \(1<\lambda<2\) 都可以，带窗口的 Landau 判据对任意 \(\lambda>1\) 都适用（[[windowed-landau-criterion]]）。
 
@@ -48,4 +48,4 @@
 - paper-adriazola-route §6（R4、R5），§9.3 末段（供给的陈述），§9.4 第 1 项与末段（(V) 进入两次：作为界与作为窗口的来源）。
 - paper-jaswal-zenodo §3.4（\(c\,2^e\) 与尺度 \(x/c^{1/(2+8\varepsilon)}\) 的关系），§3.8（供给定理；(V) 的指数 \(401\) 在缩放后的点给出 \(400\)，\(t\le x^{400}\)）。
 - paper-kramer-unpacking Part III。
-- alpoge-lean-archive：`Development/AbelianVarietyTheory/Definitions/GlobalTwisting/ThinScalesIffHostBound.lean`（`HostExW`、`HostExP`、`HostReq`）；`Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean`（`GChi`、`FReq`）；`Development/AutomorphicArithmetic/CharacterBoxes/SupplyChi.lean`（`UpperTheory.Top.supplyChi`）；`Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean`（`UpperTheory.T3.supplyOfAdmOf`，四步的证明）；`Development/AutomorphicArithmetic/CharacterBoxes/WinPairs.lean`（`UpperTheory.Top.winPairs`：\(k=c^{1/(2+8\varepsilon)}\)，\(k^3\le W\) 推出 \((kW)^{3/2}\le W^2\)）；`Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean`（`VWinAt`、`VWin`、`VAt`、`VVle`、`PageN`、`exists_pageN`）。
+- alpoge-lean-archive：`Development/AbelianVarietyTheory/Definitions/GlobalTwisting/ThinScalesIffHostBound.lean`（`HostExW`、`HostExP`、`HostReq`）；`Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean`（`GChi`、`FReq`）；`Development/AutomorphicArithmetic/CharacterBoxes/SupplyChi.lean`（`UpperTheory.Top.supplyChi`）；`Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean`（`UpperTheory.T3.supplyOfAdmOf`，四步的证明）；`Development/AutomorphicArithmetic/CharacterBoxes/WinPairs.lean`（`UpperTheory.Top.winPairs`：\(\kappa=c^{1/(2+8\varepsilon)}\)，代码中记作 `k`；\(\kappa^3\le W\) 推出 \((\kappa W)^{3/2}\le W^2\)）；`Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean`（`VWinAt`、`VWin`、`VAt`、`VVle`、`PageN`、`exists_pageN`）。

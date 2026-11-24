@@ -58,7 +58,7 @@ G(x)=\log2\pi-\sum_\rho\frac{x^\rho}{\rho(\rho-1)}+O(x^{-2}).
 - 显式公式与误差的关系：Davenport 2000（*Multiplicative Number Theory*）第 17 章；Ingham 1932；Landau 关于符号固定的 Dirichlet 积分的定理：Landau 1905，Montgomery–Vaughan 2007 §15.1。
 - \(G\)、它的 Mellin 变换、显式公式、常数 \(0.0462\)、一侧判据与窗口判据的陈述，以及 \(G(10^4)\)、\(G(10^5)\)、\(G(10^6)\) 的数值：[\(\zeta\) 情形导读](#/paper/paper-rubinstein-zeta) §I.0–I.1（2026-11-21 工作稿，M. O. Rubinstein 主持，AI 执笔）。
 - 主线论文（[paper-adriazola-route](#/paper/paper-adriazola-route)）§1.1（\(G\) 的定义与单侧窗口界 Result 1）、§2.1 与 §2.6（显式公式与数值图）。
-- [架构导读](#/paper/paper-naskrecki-guide) §2：同一个显式公式，并报告 \(10\le y\le10^7\) 时 \(|G(y)-\log2\pi|<0.023\sqrt y\)，与本站的计算一致。
+- [架构导读](#/paper/paper-naskrecki-guide) §2：同一个显式公式，并报告 \(10\le y\le10^7\) 时 \(|G(y)-\log2\pi|<0.023\sqrt y\)，与本书的计算一致。
 - [文献归属笔记](#/paper/paper-zhang-ihes) §1.2 与 §2.1：\(G\) 作为一阶 Riesz 均值的来历，平滑显式公式归于 Guinand 与 Weil。
 - 偏离临界线的零点的高度下界：见 [[numerical-verification-rh]] 一页的出处。
-- 数值：本站的玩具计算 `scripts/computations/toy_finite_field.py` 第 3 部分；归一化的 \(G\) 算到 \(10^7\)：`scripts/computations/landau_g.py`；\(\psi\) 的误差：`scripts/computations/psi_bound.py`。
+- 数值：本书的玩具计算 `scripts/computations/toy_finite_field.py` 第 3 部分；归一化的 \(G\) 算到 \(10^7\)：`scripts/computations/landau_g.py`；\(\psi\) 的误差：`scripts/computations/psi_bound.py`。

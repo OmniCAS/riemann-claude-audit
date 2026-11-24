@@ -63,4 +63,4 @@ U(m)=\frac p2+d+\underbrace{\frac{p(d-1)}{2m}}_{A}+\underbrace{\frac{md}{2}}_{B}
 - 对照表：[架构导读](#/paper/paper-naskrecki-guide)第 1 页（B. Naskręcki）；主线论文摘要与 §1.2；公告（[alpoge-remark](#/paper/alpoge-remark)）第 1 页（重数在整数上难找、链长 \(\sqrt X\)）与第 2 页（Siegel 型论证）。
 - 说法不一框：把类比落实为指数相加的是 [\(\zeta\) 情形导读](#/paper/paper-rubinstein-zeta) §I.7 与 Part II §2，以及主线论文 §4.2（因子 \(m\)）；[文献归属笔记](#/paper/paper-zhang-ihes) §4 同样把提升次数看作消失阶；只作约束强度类比的是长篇讲解 §3.1–3.3。
 - Stepanov 行列式未在代码中找到：[代码地图导读](#/paper/paper-jaswal-zenodo) §7 表 3。
-- 数值：本站的玩具计算 `scripts/computations/toy_finite_field.py` 第 2 部分（启发式的参数计数）。
+- 数值：本书的玩具计算 `scripts/computations/toy_finite_field.py` 第 2 部分（启发式的参数计数）。

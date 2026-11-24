@@ -73,7 +73,7 @@ with these constants; comparator then also checks that the archive's definitions
 the ones in `Challenge/Final.lean`. `comparator/full-development.json` runs it against the archive's
 module `Main`, with the same axioms and `enable_nanoda: true` (a second, independent kernel).
 
-To run it (expect a machine with about 100 GB of RAM; the archive is untrusted code, so use Linux
+To run it (expect a machine with more than about 170 GB of RAM; the archive is untrusted code, so use Linux
 with the real `landrun`, in a disposable VM or container, never the pass-through shim):
 
 1. Check `sha256sum lean.tar.gz` against the hash above and extract it into a fresh directory;

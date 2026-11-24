@@ -45,6 +45,6 @@
 ## 出处
 
 - paper-adriazola-route §6（R4：\(\text{Ш}\) 长度的界 \(\sqrt b\)），§9.3 第 8 项。
-- paper-jaswal-zenodo §3.8（\(\text{Ш}\) 的加权长度在 \(1\le e<t\) 上以 \(\sqrt b\) 为界，\(t\le x^{400}\)），§5.1。
+- paper-jaswal-zenodo §3.8（\(\text{Ш}\) 的加权长度在 \(1\le i<t\) 上以 \(\sqrt b\) 为界，\(t\le x^{400}\)），§5.1。
 - paper-rubinstein-zeta §III.9。
 - alpoge-lean-archive：`Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean`（`VVle`、`VAt`）；`Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean`（`GChi` 中的 `VVle H.E t (Real.sqrt s.b)`）；`Formalism/GaloisCohomology/Statement.lean`（`shaLen`、`LData`）；`Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean`（\(t\le x^{400}\) 的使用）；`Formalism/SharpRestriction/GlobalTheoremInputs.lean`（`LinkN_at`，即 (LN)；`vvTerm`；`DIVinN_at`，即 (DB)）；`Development/AutomorphicArithmetic/CharacterBoxes/DivinNOfHypV.lean`（`HypV`、`divinN_at`、`divinN_of_hypV`）。

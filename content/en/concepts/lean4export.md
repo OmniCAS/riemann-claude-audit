@@ -8,7 +8,7 @@ lake env lean4export <module> -- <declaration names…>
 
 Without declaration names it exports the whole environment; with names it exports these declarations and every declaration they depend on, transitively, through their types and proof terms.
 
-**Format.** The output is NDJSON: one JSON object per line. The first line is metadata (version of the exporter, version and commit of Lean, version of the format; the format description at tag v4.33.0, the one this site uses, is version 3.1.0). Then come three kinds of “primitives” and the declarations:
+**Format.** The output is NDJSON: one JSON object per line. The first line is metadata (version of the exporter, version and commit of Lean, version of the format; the format description at tag v4.33.0, the one this book uses, is version 3.1.0). Then come three kinds of “primitives” and the declarations:
 
 - **names** (key `in`): hierarchical names such as `Nat`, `Nat.succ`, each made of the number of its prefix and one string;
 - **universe levels** (key `il`): zero, successor, `max`, `imax`, parameters;
@@ -44,7 +44,7 @@ Read line by line: name 1 is `Nat` (prefix 0 is the empty name); level 1 is the 
 
 ## Role in this problem
 
-- **This site's check.** Our comparator run uses lean4export tag v4.33.0 (built with Lean v4.33.1) to export the four endgame theorems of `Challenge.Endgame` and `Solution.Endgame` with their dependencies, then compares and replays; the result is acceptance {{status:certified}} ([[endgame-reduction]]).
+- **This book's check.** Our comparator run uses lean4export tag v4.33.0 (built with Lean v4.33.1) to export the four endgame theorems of `Challenge.Endgame` and `Solution.Endgame` with their dependencies, then compares and replays; the result is acceptance {{status:certified}} ([[endgame-reduction]]).
 - **Third-party checks.** Among the independent checkers' results on the whole development ([[independent-checker-results]]), those that use the full export check that export; the agreement of the exports shows that these checkers checked the same object {{status:third-party}}. The check that reads the `.olean` files directly does not go through lean4export, so this does not apply to it.
 - **What it does not check.** Byte-identical exports show that the build is reproducible, not that the proof is correct; correctness comes from the checkers that read the export, and the faithfulness of the statements from a human reading ([[statement-faithfulness]]).
 

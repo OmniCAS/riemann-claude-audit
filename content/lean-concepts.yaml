@@ -148,14 +148,11 @@ concepts:
 
       归档的第一个最终定理 `riemannHypothesis` 的类型就是这个常量；第二个 `riemannZeta_eq_zero_re` 的类型 `RiemannZetaZerosOnLine` 是同一命题的展开写法。两者在归档中由第三方报告核验，本站没有复现（[条目](#/item/final-rh)）。本站认证的 `endgame_riemannHypothesis` 在半平面非零的显式假设下推出它，`endgame_zeta_zeros_on_line` 直接以 `endgame_riemannHypothesis h` 为证明，可见两个命题在定义上相等（[条目](#/item/endgame-rh)、[条目](#/item/endgame-zeta)）。开发自己也以 `Iff.rfl` 证明了 `Claim.zeta_iff : Zeta ↔ RiemannHypothesis`（归档 `src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`）。
 
-  statements-file:
+  main-file:
     items: [final-definitions]
 
   final-statement-rh:
-    items: [final-rh]
-
-  final-statement-rh-expanded:
-    items: [final-zeta-zeros]
+    items: [final-rh, final-zeta-zeros]
 
   final-statement-nonvanishing:
     items: [final-nonvanishing]

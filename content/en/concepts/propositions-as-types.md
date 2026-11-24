@@ -21,7 +21,7 @@ Checking a proof becomes checking a type, a mechanical task that requires no und
 
 ## Examples
 
-**A theorem of this site's endgame proof.** `lean/Solution/Endgame.lean` contains, verbatim,
+**A theorem of this book's endgame proof.** `lean/Solution/Endgame.lean` contains, verbatim,
 
 ```lean
 theorem endgame_riemannHypothesis
@@ -37,7 +37,7 @@ Read it piece by piece:
 
 - `h` is a function. Feeding it, in order, \(N=1\), the trivial character `1` modulo 1, the complex number `s`, the proof `hs` of the inequality \(\tfrac12<\operatorname{Re}s\), and the proof `Or.inr hs1` of the disjunction `χ ≠ 1 ∨ s ≠ 1` (the proof `hs1` of \(s\neq1\) put on the right) gives a proof of `LFunction 1 s ≠ 0`.
 - `rwa […] at this` rewrites with Mathlib's equation `LFunction χ = riemannZeta` (modulo 1) and gives \(\zeta(s)\neq0\).
-- `fun s hs hs1 => …` is therefore a proof of the proposition “for all \(s\), if \(\tfrac12<\operatorname{Re}s\) and \(s\neq1\) then \(\zeta(s)\neq0\)”, exactly the hypothesis of this site's lemma `rh_of_right`; passing it to `rh_of_right` gives a term of type `RiemannHypothesis`.
+- `fun s hs hs1 => …` is therefore a proof of the proposition “for all \(s\), if \(\tfrac12<\operatorname{Re}s\) and \(s\neq1\) then \(\zeta(s)\neq0\)”, exactly the hypothesis of this book's lemma `rh_of_right`; passing it to `rh_of_right` gives a term of type `RiemannHypothesis`.
 
 **Definitional equality is a proof too.** In the same file
 
@@ -50,7 +50,7 @@ theorem endgame_zeta_zeros_on_line
 
 (the type of `h` is as above and abbreviated here). The proof is the term of the previous theorem itself: the kernel unfolds `RiemannHypothesis` to its definition, sees that the two types are the same, and accepts.
 
-**Small examples** (checked by this site on the pinned toolchain): `example : ∃ n : ℕ, n * n = 9 := ⟨3, rfl⟩`, with witness 3, where `rfl` lets the kernel compute \(3\cdot3=9\); `example (A : Prop) (a : A) : ¬¬A := fun h => h a`, where \(\neg\neg A\) is `(A → False) → False` and the proof is “feed `a` to `h`”.
+**Small examples** (checked by this book on the pinned toolchain): `example : ∃ n : ℕ, n * n = 9 := ⟨3, rfl⟩`, with witness 3, where `rfl` lets the kernel compute \(3\cdot3=9\); `example (A : Prop) (a : A) : ¬¬A := fun h => h a`, where \(\neg\neg A\) is `(A → False) → False` and the proof is “feed `a` to `h`”.
 
 ## Role in this problem
 
@@ -68,6 +68,6 @@ theorem endgame_zeta_zeros_on_line
 
 - Howard 1980 (W. A. Howard, The formulae-as-types notion of construction, in *To H. B. Curry*): the propositions-as-types correspondence.
 - Avigad–de Moura–Kong–Ullrich (*Theorem Proving in Lean 4*): propositions and proofs, theorem declarations and tactics.
-- This repository: `lean/Solution/Endgame.lean` (`RHAudit.endgame_riemannHypothesis`, `RHAudit.endgame_zeta_zeros_on_line`, `RHAudit.rh_of_right`), `lean/Challenge/Endgame.lean`, `lean/comparator/endgame.json`; this site's check file `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean` (2026-11-22).
+- This repository: `lean/Solution/Endgame.lean` (`RHAudit.endgame_riemannHypothesis`, `RHAudit.endgame_zeta_zeros_on_line`, `RHAudit.rh_of_right`), `lean/Challenge/Endgame.lean`, `lean/comparator/endgame.json`; this book's check file `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/Examples.lean` (2026-11-22).
 - Mathlib (the version pinned here, tag v4.33.1): `Mathlib/NumberTheory/LSeries/DirichletContinuation.lean` (`DirichletCharacter.LFunction_modOne_eq`).
 - Discussion: zt-carneiro-irrelevance (proof irrelevance and badly written proofs).

@@ -8,7 +8,7 @@ Definition 1 (the master list). Let \(N\) be a predicate on family classes and \
 
 (M2) Design, one component: Minkowski divisibility implies that whenever a host requirement \(G\) has a supply on windows of exponent \(\lambda\), the good-twist part of \(\mathcal A\cap C_G(\lambda)\) has design choices (Definition 6 of [[closed-conditions]], with \(C_0=3\)).
 
-(M3) Duty, one component: every family in \(\mathcal A\) satisfies its **duty**, a bundle of conditions on each family from which \((L\eta)\), (LG) and the small-share condition on the top weights follow.
+(M3) Duty, one component: every family in \(\mathcal A\) satisfies its **duty**, a bundle of conditions on each family from which \((L\eta)\), \((L_G)\) and the small-share condition on the top weights follow.
 
 (M4) Conditions at selected points, nine components: at every selected point (\(x>x_1\) and \(x\) at least the threshold of \(\sigma\)), conditions on the rows and periods used by the record. One of them matters most: the periods on the divisibility side equal the column pairings of the record, which is the second link of the kernels in [[column-chain]]. The others are technical conditions on the boundedness and primitivity of rows, the ties at twisted places, division rows, independence of volume and sign, and stability of the lattices of the chain under the coefficient ring; they belong to [the records](#/book/w-records) and to [divisibility at finite places](#/book/part-inert).
 

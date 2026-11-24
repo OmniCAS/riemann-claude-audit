@@ -62,4 +62,4 @@ D(a)-M(a)=G(a)-G_\chi(a).
 - 玩具模型 \(D(a)\)、\(M(a)\) 与恒等式 \(D(a)-M(a)=G(a)-G_\chi(a)\)：[代码地图导读](#/paper/paper-jaswal-zenodo) §1（M. Jaswal），该导读称之为“用周期代替阶乘之比的 Chebyshev 论证”。
 - Hilbert 行列式给出的下界与 Selberg 积分的检验：主线论文（[paper-adriazola-route](#/paper/paper-adriazola-route)）§3.3 Proposition 3.4、§4.2 Proposition 4.3。
 - 把核心归结为乘积公式：[架构导读](#/paper/paper-naskrecki-guide) §4；[长篇讲解](#/paper/paper-kramer-unpacking) §5.7；[文献归属笔记](#/paper/paper-zhang-ihes) §1.3。
-- 数值：本站的玩具计算 `scripts/computations/toy_finite_field.py` 第 4 部分；Hilbert 行列式：`scripts/computations/chebyshev_hilbert.py`。
+- 数值：本书的玩具计算 `scripts/computations/toy_finite_field.py` 第 4 部分；Hilbert 行列式：`scripts/computations/chebyshev_hilbert.py`。

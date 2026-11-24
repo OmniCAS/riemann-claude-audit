@@ -22,7 +22,7 @@
 
 ## 在本问题中的作用
 
-这些对象出现在扩展假设表 \(H'\) 中（[[lg-to-counting-chain]]）：新形式与 \(\mathrm{GL}_2(\mathbb A_{\mathbb Q})\) 尖表示的对应（代码给出无穷小特征 \(\{\tfrac12+j,\tfrac32-k+j\}\) 的扭）、全实域上 \(\mathrm{GL}_2\) 正则代数极化尖表示的 Galois 表示（代码由 (LG) 与二次基变换推出，而不是作为文献输入接受，见 [[base-change-unitary-gl]]）、偶数次全实域上定号四元数代数的存在，以及全实域上的强重数一、可容许性与尖形式的半单性。新形式还出现在加部的计数中：情形 \(\mathrm{I}\) 的可容许表示的第二类是 \(1\oplus W\)，其中 \(W\otimes\chi_{\mathrm{cyc}}^{-e}\) 附于权 \(2e+1\) 的新形式，Kato 消失陈述 (Ka) 就是关于这类 \(W\) 的（[[one-character-congruence-oc]]）。Jacquet–Langlands 对应作为代码较早的假设束中的一项出现；定号四元数代数在最终路线上的具体用处没有追踪。
+这些对象出现在扩展假设表 \(H'\) 中（[[lg-to-counting-chain]]）：新形式与 \(\mathrm{GL}_2(\mathbb A_{\mathbb Q})\) 尖表示的对应（代码给出无穷小特征 \(\{\tfrac12+j,\tfrac32-k+j\}\) 的扭）、全实域上 \(\mathrm{GL}_2\) 正则代数极化尖表示的 Galois 表示（代码由 (LG) 与二次基变换推出，而不是作为文献输入接受，见 [[base-change-unitary-gl]]）、偶数次全实域上定号四元数代数的存在，以及全实域上的强重数一、可容许性与尖形式的半单性。新形式还出现在加部的计数中：情形 \(\mathrm{I}\) 的可容许表示的第二类是 \(1\oplus W\)，其中 \(W\otimes\chi_{\mathrm{cyc}}^{-i}\) 附于权 \(2i+1\) 的新形式，Kato 消失陈述 (Ka) 就是关于这类 \(W\) 的（[[one-character-congruence-oc]]）。Jacquet–Langlands 对应作为代码较早的假设束中的一项出现；定号四元数代数在最终路线上的具体用处没有追踪。
 
 ## 出处
 

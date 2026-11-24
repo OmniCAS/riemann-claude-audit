@@ -68,7 +68,7 @@ H=(\mathbb Z/16)^\times/\{\pm1\}=\{[1],[3],[5],[7]\},
 
 ## 在本问题中的作用
 
-群模型是[[balance-identity|平衡恒等式]]所用的全部 Galois 信息：恒等式对满足 \((\mathrm{HF})_S\) 的任何算术数据成立，命题 2 说明宿主域的惯性群与 Frobenius 元满足它。伙伴映射是“\(p^i\) 的 Frobenius 再接复共轭”：一个惰性素数幂 \(p^i\) 落在 \(\Phi\) 之外的类 \(i\sigma_p\)，伙伴把它送回 CM 型中的一个位处，那里的节点决定这个素数幂在什么尺度上被检验（[[inert-prime-credit]]）。顶与厚位处用于对平移与顶的平均（[[core-inequality]]、[[core-inequality]]）；\(H\) 中在 \(A_0\) 上平凡的特征恰是 \(\psi\) 的各次幂，顶的份额（[[host-conditions]]）因而给出层级函数中的权重 \(\tfrac1{3o+1}\)（[[level]]）。宿主的次数 \(4n\) 随尺度增长，\(n\approx x^{2+8\varepsilon}\)（[[rank-scale-relation]]），各尺度上数据的存在在[宿主域与窗口各尺度上的数据](#/book/h-hosts)一章。
+群模型是[[balance-identity|平衡恒等式]]所用的全部 Galois 信息：恒等式对满足 \((\mathrm{HF})_S\) 的任何算术数据成立，命题 2 说明宿主域的惯性群与 Frobenius 元满足它。伙伴映射是“\(p^i\) 的 Frobenius 再接复共轭”：一个惰性素数幂 \(p^i\) 落在 \(\Phi\) 之外的类 \(i\sigma_p\)，伙伴把它送回 CM 型中的一个位处，那里的节点决定这个素数幂在什么尺度上被检验（[[inert-prime-credit]]）。顶与厚位处用于对平移与顶的平均（[[core-inequality]]）；\(H\) 中在 \(A_0\) 上平凡的特征恰是 \(\psi\) 的各次幂，顶的份额（[[host-conditions]]）因而给出层级函数中的权重 \(\tfrac1{3o+1}\)（[[level]]）。宿主的次数 \(4n\) 随尺度增长，\(n\approx x^{2+8\varepsilon}\)（[[rank-scale-relation]]），各尺度上数据的存在在[宿主域与窗口各尺度上的数据](#/book/h-hosts)一章。
 
 ## 出处
 

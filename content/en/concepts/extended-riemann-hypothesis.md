@@ -40,7 +40,7 @@ The quadratic discriminant is \(3\) modulo \(5\), a nonsquare. Since \(5\) does 
 
 ## Role in this problem
 
-Abelian factorisation shows how the hypothesis of the preceding section would also govern prime ideals in a class of number fields. For general number fields, higher-dimensional representations can occur, and the corresponding zero estimates are needed to control [[chebotarev-density|prime splitting types]]. In [the proof route](#/book/part-statement), the [[endgame-reduction|final reduction]] concerns Dirichlet functions. The route uses Hecke functions over number fields through classical properties such as [[lit-hecke-l-entire-nonzero|holomorphy and non-vanishing at one point]].
+Abelian factorisation shows how the hypothesis of the preceding section would also govern prime ideals in a class of number fields. For general number fields, higher-dimensional representations can occur, and the corresponding zero estimates are needed to control [[global-class-field-theory|prime splitting types]]. In [the proof route](#/book/part-statement), the [[endgame-reduction|final reduction]] concerns Dirichlet functions. The route uses Hecke functions over number fields through classical properties such as [[lit-hecke-tate-functional-equation|holomorphy and non-vanishing at one point]].
 
 ## Sources
 

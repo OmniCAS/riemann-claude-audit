@@ -14,7 +14,7 @@
 
 Speh 表示。对酉的本质平方可积 \(\delta=L(\Delta)\) 与 \(t\ge1\)，\(\operatorname{Sp}(\delta,t)=L(\mathfrak m)\)，\(\mathfrak m=\{\Delta\nu^{(t-1)/2},\Delta\nu^{(t-3)/2},\dots,\Delta\nu^{-(t-1)/2}\}\)，即 \(\delta\nu^{(t-1)/2}\times\dots\times\delta\nu^{-(t-1)/2}\) 的唯一不可约商。它是酉的（Tadić）。
 
-Rankin–Selberg 局部因子。对 \(\mathrm{GL}_n\times\mathrm{GL}_m\) 的一般表示 \(\pi,\pi'\)，Jacquet–Piatetski-Shapiro–Shalika 用 Whittaker 函数的 zeta 积分定义 \(L(s,\pi\times\pi')\) 与 \(\varepsilon(s,\pi\times\pi',\psi)\)。非分歧时，若 Satake 参数为 \(\alpha_i\)、\(\beta_j\)，则 \(L(s,\pi\times\pi')=\prod_{i,j}(1-\alpha_i\beta_jq^{-s})^{-1}\)。局部逆定理（Henniart）：\(\mathrm{GL}_n\) 的两个中心特征相同的尖表示 \(\pi_1,\pi_2\)，若对一切 \(1\le r\le n-1\) 与 \(\mathrm{GL}_r\) 的一切不可约 \(\tau\) 有 \(\varepsilon(s,\pi_1\times\tau,\psi)=\varepsilon(s,\pi_2\times\tau,\psi)\)，则 \(\pi_1\cong\pi_2\)。代码中的形式只用 \(\mathrm{GL}_{n-1}\) 的扭，也不假设中心特征相同；它与 Henniart 的陈述的关系在 [[lit-local-converse-theorem]] 一页判定。
+Rankin–Selberg 局部因子。对 \(\mathrm{GL}_n\times\mathrm{GL}_m\) 的一般表示 \(\pi,\pi'\)，Jacquet–Piatetski-Shapiro–Shalika 用 Whittaker 函数的 zeta 积分定义 \(L(s,\pi\times\pi')\) 与 \(\varepsilon(s,\pi\times\pi',\psi)\)。非分歧时，若 Satake 参数为 \(\alpha_i\)、\(\beta_j\)，则 \(L(s,\pi\times\pi')=\prod_{i,j}(1-\alpha_i\beta_jq^{-s})^{-1}\)。局部逆定理（Henniart）：\(\mathrm{GL}_n\) 的两个中心特征相同的尖表示 \(\pi_1,\pi_2\)，若对一切 \(1\le r\le n-1\) 与 \(\mathrm{GL}_r\) 的一切不可约 \(\tau\) 有 \(\varepsilon(s,\pi_1\times\tau,\psi)=\varepsilon(s,\pi_2\times\tau,\psi)\)，则 \(\pi_1\cong\pi_2\)。代码中的形式只用 \(\mathrm{GL}_{n-1}\) 的扭，也不假设中心特征相同；它与 Henniart 的陈述的关系在 [[lit-partial-llc]] 一页判定。
 
 ## 例子
 
@@ -22,7 +22,7 @@ Rankin–Selberg 局部因子。对 \(\mathrm{GL}_n\times\mathrm{GL}_m\) 的一�
 
 ## 在本问题中的作用
 
-这里的定理都以代码中定理的形式出现在秩 \(n\) 文献假设的局部组与酉群假设束 \(P\) 中（[[lg-to-counting-chain]]、[[unitary-group-hypotheses]]）：Zelevinsky 多项式环、完全不交的积的不可约性、片段与本质平方可积表示、缓增表示、一般表示与不相连的片段、Langlands 多重片段的唯一性与穷尽、标准模的余底、局部逆定理（[[lit-zelevinsky-polynomial-ring]]、[[lit-generic-unlinked]]、[[lit-langlands-multisegments]]、[[lit-local-converse-theorem]]）。部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 把片段送到 \(\operatorname{rec}(\rho)\otimes\mathrm{Sp}(k)\)，并与 Langlands 分类相容（[[partial-llc]]、[[local-langlands-gln]]）；它没有 \(L\) 因子与 \(\varepsilon\) 因子，所以 Rankin–Selberg 因子对真正的局部 Langlands 对应的刻画不进入路线。同构基变换 (BC) 的数据用尖表示的 Speh 上升（[[isobaric-base-change-bc]]）。
+这里的定理都以代码中定理的形式出现在秩 \(n\) 文献假设的局部组与酉群假设束 \(P\) 中（[[lg-to-counting-chain]]、[[unitary-group-hypotheses]]）：Zelevinsky 多项式环、完全不交的积的不可约性、片段与本质平方可积表示、缓增表示、一般表示与不相连的片段、Langlands 多重片段的唯一性与穷尽、标准模的余底、局部逆定理（[[lit-zelevinsky-polynomial-ring]]、[[lit-partial-llc]]）。部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 把片段送到 \(\operatorname{rec}(\rho)\otimes\mathrm{Sp}(k)\)，并与 Langlands 分类相容（[[partial-llc]]、[[local-langlands-gln]]）；它没有 \(L\) 因子与 \(\varepsilon\) 因子，所以 Rankin–Selberg 因子对真正的局部 Langlands 对应的刻画不进入路线。同构基变换 (BC) 的数据用尖表示的 Speh 上升（[[isobaric-base-change-bc]]）。
 
 ## 出处
 

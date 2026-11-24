@@ -1,61 +1,59 @@
-## Statement
+## Content
 
-By part of this book, how far each step of the argument has been checked (as of 2026-11-22):
+[[three-state-summary]] gives the status on the two axes part by part. This page takes another angle and goes through the units of the argument: an end-to-end written reconstruction sums up the analytic framework in five numbered results, the inputs from the geometric core in a few load-bearing points, and lists seven internal packages not yet read through; this book keeps these labels. The tables give the status of each unit on the axis of written proof (as of 2026-11-24); on the axis of machine checking they are, like every declaration of the development, third-party.
 
-| Part | Step | Checked to | Label here |
+### The five results
+
+| Unit | Content | Pages of this book | Written proof and tracing |
 |---|---|---|---|
-| I | Endgame \((\mathrm{ZF}\ast) \Rightarrow\) (S1)–(S4) | certified by our comparator run | {{status:certified}} |
-| I | Windowed Landau criterion | complete proof in the text of the main-line paper §2; another complete proof in the zeta-case guide; the development's statement read by us | {{status:paper}} |
-| II | Stepanov model, slope inequality for lattices over the integers, Hilbert determinant | complete proofs in the main-line paper §3, classical in substance; the manuscript does not write out Bost's slope inequality over number fields | {{status:paper}} |
-| III | Accounting of the chain (Result 2), inert-prime identity (Result 3) | proved in the text; the three error shapes are the manuscript's reading of the archive's error terms | {{status:paper}} |
-| IV | Gain at inert primes, loss `LPprime` | reconstructed from the Lean text with no package remaining; the zeta-case guide writes the divisibility conditionally on an integrality hypothesis taken from Lean | {{status:unverified}} |
-| V | Height and CM period, effective Hilbert–Samuel, frame theorem | reconstructed; the exact identity at good primes, the tower and covolumes, the discrete-series counting only above the packages PC-1, PC-2, PC-5 | {{status:unverified}} |
-| VI | Automorphy part of the \(\text{Ш}\) window bound, torsion bound and Wach realisation, Theorems B and C | reconstructed; Theorems B and C only above the package PC-3 | {{status:unverified}} |
-| VII | Seesaw identities, integrality of theta series, records | only above the packages PC-4, PC-7, PC-6 | {{status:unverified}} |
-| VIII | Auxiliary primes and host field (Result 5, R5) | proved in the text from the classical inputs (C1)–(C8); (C7) quoted from the archive; the combinatorial condition `BadOK` only read | derivation {{status:paper}}, conclusion depends on (C7) |
-| IX | From the excess to a bound at a point (Result 4) and the assembly | proved in the text | {{status:paper}} |
-| X | Literature statements of the development | not compared with the sources; one community member reviewed 105 of them, and 83 more remain unreviewed | {{status:unverified}} |
+| Result 1 | a one-sided bound on windows gives a zero-free region | [[windowed-landau-criterion]], [[windowed-landau-pole-data]] | text reconstruction; the book gives a complete proof |
+| Result 2 | the bookkeeping of the chain: seven lattice inequalities give an upper bound for a sum over primes | [[seven-inequalities]], [[bookkeeping-lemma]], [[three-error-shapes]] | text reconstruction; the book gives a complete proof (given the seven inequalities) |
+| Result 3 | the sum over inert primes equals the main term plus a \(G-G_\chi\) term exactly | [[inert-prime-identity]], [[balance-identity]] | text reconstruction; the book gives a complete proof |
+| Result 4 | from the excess to a bound at a point | [[core-inequality]], [[window-inequality-at-point]], [[fourier-dictionary]] | text reconstruction; the book gives a complete proof (given the identification hypothesis and the host conditions) |
+| Result 5 | auxiliary primes: almost all candidate pairs of primes give square-root bounds and zero-free regions for the twisted characters | [[engine-theorem]], [[existence-of-good-pairs]], [[mean-square-prime-family]], [[dev-pnt-relative-error]] | text reconstruction; the book gives a complete proof (from published classical inputs) |
 
-That the whole development holds in the sense of Lean's kernel is reported by third parties; this is the same for every row and is not repeated in the table {{status:third-party}}.
+### Load-bearing points and internal packages
 
-## Intuition
+| Unit | Content | Pages of this book | Written proof and tracing |
+|---|---|---|---|
+| (A) | square-root bounds for the twisted characters of the auxiliary pairs, holding pointwise for one chosen pair | [[load-bearing-a-twisted-bounds]] | text reconstruction: every step has a written argument from the classical inputs (C1)–(C8); the line-by-line comparison of the code's statements with the written proofs has not been done |
+| (B) | divisibility along the chain and the loss bounds | [[load-bearing-b-divisibility]] | not traced: the valuation estimate has a complete proof, the integrality of the modified theta kernels is reconstructed only in the structure of its proof |
+| (C) | the identification hypothesis: the quantity computed from the lattice data equals the arithmetic quantity over inert primes | [[load-bearing-c-identification]] | not traced |
+| (D) | the plus part of the \(\text{Ш}\) window bound | [[load-bearing-d-sha-plus]] | not traced: the sign decomposition, the reduction to characters and other deductions have complete proofs, the inputs of the plus-part bound are read only as statements |
+| (E) | weak forms of Galois representations and base change | [[load-bearing-e-galois-bc]] | not traced: the uniqueness in the partial local Langlands statement, the subtraction principle and the outer layer of (BC) have complete proofs, the stages of (LG) are read only as statements and as the structure of the proof |
+| PC-1…PC-7 | seven internal packages: statements, uses and mechanisms known, proofs not read down to classical statements | [[internal-packages-overview]] | not traced |
 
-**Compared with the boundary table of the main-line paper.** The table of §11 of the main-line paper marks each component as “proved here”, “reconstructed” or “reconstructed above a package”, and names its external boundary. Our labels differ from it in four ways:
+The complete proofs lie at the two ends: the five results cover the analytic end and the assembly; the geometric core in between enters through the five load-bearing points, all of which are not traced. The inputs and outputs of the layers of the argument are in [[argument-architecture]].
 
-1. **“Reconstructed” is labelled not traced.** The manuscript's “reconstructed” means: the Lean proof was read and written in ordinary mathematics down to classical statements or named published theorems. It is an account read off the Lean text, drafted by an AI model, not checked against a second independent reading, and not a kernel check. We label it “not traced”; only what is proved in the text is labelled “text reconstruction”.
-2. **The endgame.** The manuscript does not treat the endgame separately; for it we rely on our own comparator certification.
-3. **The proof of the frame and the proof in the archive are not the same.** The manuscript says that the frame it proves matches the statements it read in the archive, but it did not compare the proofs. Our “text reconstruction” refers to the mathematical argument; the archive's own Lean proofs have only the third-party check of the whole.
-4. **The state of the formal check.** The manuscript quotes the joint statement that the formal proof is certified correct; we follow the MIT verification record: at 16:20 UTC the official kernel's check of the full export and the full `lake comparator` run were still running.
+### Comparison with that reconstruction's table of boundaries
 
-**The distribution.** What can be proved completely are the two ends: the analytic end (Parts I to III) and the assembly end (Parts VIII and IX); the geometric core in between (Parts IV to VII) is not traced. Of the four load-bearing points, (A) lies in Part VIII and its derivation is proved in the text; (B) lies in Part IV, (C) in Part IX (the interface between lattice data and sums over primes), (D) in Part VI, and all three are not traced ([[argument-architecture]]).
+In its table of boundaries, the reconstruction marks each component as “proved in the text”, “reconstructed” or “reconstructed above a package”. The labels of this book differ from it in four ways.
 
-## Examples
+1. The reconstruction's “reconstructed” means: the Lean proof was read and written in conventional mathematics down to classical statements or named published theorems, but the proof is not written out in the text. It is an account read off the Lean text, not an argument one can check step by step. This book labels such steps “not traced”; only steps whose argument is written in a text, or proved by this book, are labelled “text reconstruction”.
+2. The reconstruction does not list the endgame separately; this book relies on its own comparator certification ([[endgame-reduction]]).
+3. The framework proved in the text and the Lean proof in the archive are not the same argument, and the statements do not fully agree either: the windowed Landau theorem, for example, assumes in the code only a coarse growth bound and a window hypothesis in integral form, with poles allowed anywhere in \(\operatorname{Re}s>0\). The pages of this book follow the code's statements and explain the differences on the page.
+4. The reconstruction quotes the joint statement as saying that the formal proof has been certified correct; this book follows the verification record: at 16:20 UTC on 2026-11-22, the official kernel's check of the full export and the kernel stage of `lake comparator` were still running ([[joint-statement]]).
 
-**How the label of one row is obtained.** Result 5 of Part VIII says: on large windows, almost all candidate primes \(q\), \(d\) make the twisted characters satisfy square-root bounds and zero-free regions. Its derivation is written out completely in §8 of the manuscript, from the inputs (C1)–(C8): (C1)–(C6) and (C8) are quoted from the literature, and (C7), a statement about primes in progressions of large modulus, is quoted from the archive. The manuscript calls (C7) the weakest of the quoted inputs: it did not find in the literature the relative form that the second stage needs, and the derivation from a theorem of Gallagher's type has not been compared with the original.
+## Example
 
-By the rule “take the weakest step”:
+Here is how the label of Result 5 is obtained. It says: on large windows, almost all candidate primes \(q\), \(d\) make the twisted characters satisfy square-root bounds and a zero-free region. The derivation has two stages, first choosing \(q\), then \(d\), and its inputs are six classical results: the dual form of the large sieve, the mean square over a family of quadratic twists, zero density in boxes, the Landau–Page theorem, a case of Siegel's theorem, and the prime number theorem in progressions to large moduli. The relative-error form needed for the last was not found stated as such in the literature; this book gives a checkable derivation from a published theorem ([[dev-pnt-relative-error]]). So the derivation together with its inputs is text reconstruction, and the book gives a complete proof.
 
-- the derivation itself: text reconstruction {{status:paper}};
-- (C1)–(C6), (C8): classical, but the forms quoted by the manuscript still have to be compared with the sources;
-- (C7): not traced ([[dev-pnt-relative-error]]) {{status:unverified}};
-- so Result 5 as a mathematical conclusion is not traced until (C7) is checked.
-
-The table's entry “derivation text reconstruction, conclusion depends on (C7)” says these two things separately.
+What the route actually uses, however, is load-bearing point (A): on one chosen pair of primes, the square-root bound holds pointwise. The step turning the “almost all” of Result 5 into this pointwise statement has a proof in the code, but the line-by-line comparison of the code's statements with the written proofs has not been done, so (A) is labelled not traced. By the rule of the weakest step, every conclusion depending on (A) is not traced on the axis of written proof, while Result 5 itself remains text reconstruction. The tables give the two on separate rows precisely to keep these two facts apart.
 
 ## Role in this problem
 
-The table tells the reader where to spend effort, and it decides how this book is written: Parts 0 to III are written as complete chapters, the provable parts of Parts VIII and IX are written with proofs as well, and Parts IV to VII are written as “statement — mechanism — location in the code — status”, saying explicitly where reading is unfinished. The master key of the statuses is [[three-state-summary]], the main-line paper itself is [[main-line-paper]], and the fact that there is no human-reviewed proof is [[no-human-proof]].
+The tables tell the reader where to spend effort, and they also determine how the book is written: the analytic framework, the bookkeeping of the chain, the hosts and the assembly are written with complete proofs; the parts on finite places, the archimedean side, Galois representations and seesaw are written as “statement, mechanism, use in the route, how far traced”, saying plainly what has not been read. The part-by-part table is [[three-state-summary]], the end-to-end reconstruction itself is described in [[main-line-paper]], and the fact that no complete proof has been reviewed by a person is the subject of [[no-human-proof]].
 
 ## Common pitfalls
 
-- **Taking “reconstructed” for “proved”.** We label only what is proved in the text as “text reconstruction”.
-- **Taking “no package remaining” for “fully read”.** When the manuscript says that a component has “no remaining internal package”, it means that its proof in the Lean text has been read down to the external boundary; every published statement on that boundary still needs a comparison with its source in both directions.
-- **Thinking the not-traced rows have not been machine-checked.** Like every other row, they are covered by the third-party check of the whole; “not traced” is about the mathematics.
+- **Taking “reconstructed” for “proved”.** Only an argument written out in a text is labelled text reconstruction.
+- **Taking “no internal package left” for “read through”.** It means the proof was read in the Lean text down to its outer boundary; every published statement on that boundary still has to be compared with the original.
+- **Thinking the rows that are not traced were not machine-checked.** Like all the others they lie within the third-party checks of the whole development; “not traced” is about the written proof.
 
 ## Sources
 
-- Main-line paper (paper-adriazola-route) §10 (status of the results, the remark on (C7)), §11 Table 1 (reconstruction boundary), §1.3 (internal packages), §8 (Result 5 and (C1)–(C8)).
-- Zeta-case guide (paper-rubinstein-zeta) Part II §1 (window criterion), §III.1–III.2 (estimates for the auxiliary primes), §III.5 (divisibility at inert primes, conditional on an integrality hypothesis taken from Lean).
-- Review of the literature statements: repo-community-issue39.
-- State of the formal check: MIT verification record (verify-mit-sutherland), 2026-11-22 16:20 UTC; joint statement: community blog (blog-lean-joint-statement).
-- This site: `lean/comparator/endgame.json` (certification of the endgame); the guide “The state of the checks”.
+- The end-to-end written reconstruction (paper-adriazola-route): §1.1 (Results 1–5), §1.3 (the seven internal packages), §8 (Result 5 and the classical inputs (C1)–(C8)), §10 (the status of each result), §11 Table 1 (the boundaries of the reconstruction).
+- The guide to the case of \(\zeta\) (paper-rubinstein-zeta): Part II §1 (the window criterion), §III.1–III.2 (the estimates for auxiliary primes), §III.5 (divisibility at inert primes).
+- The windowed Landau theorem as stated in the code: the archive's `Deduction.landau_window` (see the sources of [[windowed-landau-pole-data]]).
+- The state of formal verification: the MIT verification record (verify-mit-sutherland), 2026-11-22 16:20 UTC; the joint statement (blog-lean-joint-statement).
+- This repository: `lean/comparator/endgame.json` (the certification of the endgame).

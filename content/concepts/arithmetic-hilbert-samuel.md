@@ -31,7 +31,7 @@ Gillet 与 Soulé 的**算术 Chow 群** \(\widehat{\mathrm{CH}}^p(\mathcal X)\)
 
 ## 在本问题中的作用
 
-链的目标格与中间的格 \(M_j\) 都是酉 Shimura 簇（[[shimura-varieties]]）上自守线丛截面的格，它们的斜率是规范化的算术次数（[[arakelov-slope]]）。这个定理把这种次数与可以计算或估计的算术相交数联系起来。但路线需要的界要在 Shimura 簇塔的每一层都成立，常数与水平无关，而经典定理的误差依赖于簇，给不出这样的界。路线改用的是好的深覆盖上的有效不等式，代码用 Nesterenko–Philippon 式的 Chow 形式行列式论证来证明它，用到 Kawamata–Viehweg 消没（[[kawamata-viehweg-vanishing]]）、一条 Bertini 定理与一个 Bergman 界 {{status:code-review}}；它与平均体积斜率的下界一起给出协体积界（[[cusp-form-covolume-bound]]）。循环的高度出现在路线的文献输入之中（[[lit-heights-of-cycles]]）。
+链的目标格与中间的格 \(M_j\) 都是酉 Shimura 簇（[[shimura-varieties]]）上自守线丛截面的格，它们的斜率是规范化的算术次数（[[arakelov-slope]]）。这个定理把这种次数与可以计算或估计的算术相交数联系起来。但路线需要的界要在 Shimura 簇塔的每一层都成立，常数与水平无关，而经典定理的误差依赖于簇，给不出这样的界。路线改用的是好的深覆盖上的有效不等式，代码用 Nesterenko–Philippon 式的 Chow 形式行列式论证来证明它，用到 Kawamata–Viehweg 消没（[[kawamata-viehweg-vanishing]]）、一条 Bertini 定理与一个 Bergman 界 {{status:code-review}}；它与平均体积斜率的下界一起给出协体积界（[[cusp-form-covolume-bound]]）。循环的高度出现在路线的文献输入之中（[[lit-arithmetic-hilbert-samuel]]）。
 
 ## 出处
 

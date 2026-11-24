@@ -47,7 +47,7 @@ Weierstrass \(\sigma\) 函数
 
 这条路线中一次 theta 提升的核，是复乘椭圆曲线的某个幂上的一个 theta 函数在原点的展开。从以 \(\mathbb Q(\sqrt{-d})\) 的整数环为复乘的曲线 \(\mathcal C\) 出发，取它的规范化 \(\sigma\) 函数 \(\vartheta\)，对矩阵变量的各个分量作张量积，再对格的陪集取平均，并用有限 Heisenberg 群作扭（[[column-chain]]、[[iterated-theta-lifts]]）。矩阵元的可除性在 \(p\) 进一侧证明：在 \(\mathbb Q(\sqrt{-d})\) 中惰性的素数 \(p\) 处，\(\mathcal C\) 的约化是超奇异的，形式群的高为 \(2\)，复共轭在 \(p\) 进上变成 \(\mathbb Q_{p^2}\) 的 Frobenius（[[formal-groups-height]]、[[theta-kernel-integrality-inert]]）；上面 \(y^2=x^3-x\) 在 \(p\equiv3\pmod4\) 处的 \(a_p=0\) 是这一现象最简单的例子。大小一侧用到 \(\vartheta\) 的 Gauss 型增长与 \(\mathcal C\) 的周期，周期的平均对数由 Chowla–Selberg 公式给出（[[chowla-selberg-formula]]、[[cm-mean-period]]）。
 
-单个 \(\sigma\) 函数的导数并不带来所需的可除性。对上面的曲线，\(\sigma^{(101)}(0)\) 中 \(3\) 的指数是 \(13\)，\(\sigma^{(241)}(0)\) 中是 \(28\)，而信用 \(np/(p^2-1)=3n/8\) 分别是 \(37.9\) 与 \(90.4\)（[[inert-prime-credit]]）。可除性来自提升核在形式群参数下的特殊形状，而不只是 Gauss 型的大小（[[invariant-derivation-cm-idea]]、[[valuation-estimate-inert]]）。
+单个 \(\sigma\) 函数的导数并不带来所需的可除性。对上面的曲线，\(\sigma^{(101)}(0)\) 中 \(3\) 的指数是 \(13\)，\(\sigma^{(241)}(0)\) 中是 \(28\)，而 \(a\) 阶导数对应的信用 \(ap/(p^2-1)=3a/8\) 在 \(a=101,241\) 时分别是 \(37.9\) 与 \(90.4\)（[[inert-prime-credit]]）。可除性来自提升核在形式群参数下的特殊形状，而不只是 Gauss 型的大小（[[invariant-derivation-cm-idea]]、[[valuation-estimate-inert]]）。
 
 ## 出处
 

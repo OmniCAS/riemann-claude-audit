@@ -10,7 +10,7 @@
    - CM（十一项）：Grothendieck 形变、阿贝尔概形的 de Rham 理论、对偶晶体、周期比较、Gauss–Manin、Serre–Tate 好约化、复乘主定理、\(j\) 生成 Hilbert 类域、Siegel–Klingen 与 Deligne–Ribet、部分 \(\zeta\) 与 Hecke–Tate 的函数方程。
 3. 扩展假设表 \(H'\)。\(\mathcal L\) 与下降陈述 (Desc) 合成 \(H'\)，它在 \(\mathcal L\) 之上加入：CM 域上 Clozel 的上同调与共轭陈述、Borel 单射性（尖上同调嵌入整个上同调）、全实域上 \(\mathrm{GL}_2\) 正则代数极化尖表示的 Galois 表示、全实域上的强重数一、Gelfand–Kazhdan 与可容许性、全实域到 CM 域的 \(\mathrm{GL}_2\) 二次基变换、新形式与 \(\mathrm{GL}_2(\mathbb A_{\mathbb Q})\) 尖表示的对应、(Desc)、素数次循环基变换、秩二下降、偶数次全实域上定号四元数代数的存在、全实域上尖形式的半单性（[[hilbert-modular-forms]]、[[base-change-unitary-gl]]）。
 4. 由 \(H'\) 推出深的计数输入。有效有限性 (K)（[[effective-finiteness-k]]）；秩三的“端点”陈述与 (RT3)（[[r-equals-t-rt3]]）；(Sp4)（[[gsp4-automorphy-sp4]]）；Kato 消失陈述 (Ka)、带不分歧系数的自守性与形式计数 (NU)（[[one-character-congruence-oc]]）。由它们得到 (CI)、\((\mathrm{CII})\wedge(\mathrm{CIII})\)、(CV)。
-5. 组装。再加上由 (K)、Ferrero–Washington 定理与 Poitou–Tate 得到的窗口定理 (W)（[[window-theorem-w]]），由上同调组中的 Poitou–Tate 与不分歧正交性得到的减部界 (M)（[[minus-part-bound-m]]），以及情形 \(\mathrm{Z}\) 的 (CZ)（[[case-z-trivial]]），得到 (V)（[[plus-part-bound-p]]、[[joint-window-statement]]）。
+5. 组装。再加上由 (K)、Ferrero–Washington 定理与 Poitou–Tate 得到的窗口定理 \((\mathrm{Win})\)（[[window-theorem-w]]），由上同调组中的 Poitou–Tate 与不分歧正交性得到的减部界 \((\mathrm M^-)\)（[[minus-part-bound-m]]），以及情形 \(\mathrm{Z}\) 的 (CZ)（[[case-z-trivial]]），得到 (V)（[[plus-part-bound-p]]、[[joint-window-statement]]）。
 
 注记（开像条件是空的）。最终定理的依赖中没有对这个结构的投影或分情形，所以它的字段从未被读取，名字中的“开像”不对应任何数学内容。在 \(\mathcal L\) 的构造中，诸如“Bernstein–Zelevinsky 有限性”这样的项写成“由开像条件推出”，但证明项直接调用代码中无条件的定理，参数被忽略。所以“(LG) 推出 Bernstein–Zelevinsky 有限性”这样的读法是误读：这些局部定理与 (LG) 无关，(LG) 只经过自守组的一个字段与后面的 \(H'\) 进入。
 
@@ -26,7 +26,7 @@
 
 ## 在本问题中的作用
 
-这条链说明了加部界与 (V) 依赖什么：除了组装中的初等推导，一切深的输入都经 \(H'\) 来自 (LG)、(BC)、(Desc) 与代码中证明的文献定理（[[plus-part-bound-p]]）。(LG) 在最终定理中出现三次，这里是其中一次（[[weak-local-global-lg]]、[[open-literature-statements]]）；构造主假设表所用的酉群假设束 \(P\) 是另一组假设，其中部分项与 \(\mathcal L\) 的局部组相同（[[unitary-group-hypotheses]]、[[master-hypothesis-list]]）。“哪些假设是空的或不被读取”见 [[trivial-conjuncts]]。
+这条链说明了加部界与 (V) 依赖什么：除了组装中的初等推导，一切深的输入都经 \(H'\) 来自 (LG)、(BC)、(Desc) 与代码中证明的文献定理（[[plus-part-bound-p]]）。(LG) 在最终定理中出现三次，这里是其中一次（[[weak-local-global-lg]]、[[open-literature-statements]]）；构造主假设表所用的酉群假设束 \(P\) 是另一组假设，其中部分项与 \(\mathcal L\) 的局部组相同（[[unitary-group-hypotheses]]、[[master-hypothesis-list]]）。“哪些假设是空的或不被读取”见 [[trivial-literature-slots]]。
 
 ## 出处
 

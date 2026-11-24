@@ -43,7 +43,7 @@ E_k(\tau)=\frac12\sum_{\gcd(c,d)=1}(c\tau+d)^{-k}=1-\frac{2k}{B_k}\sum_{n\ge1}\s
 
 Siegel Eisenstein 级数是 theta 积分的另一面：Siegel–Weil 公式说 theta 函数在 \([U(V)]\) 上的积分是它在 \(s_0\) 处的值（[[siegel-weil-formula]]）；倍化方法把它限制到 \(U(V)\times U(V)\) 上，得到标准 \(L\) 函数的积分表示，进而得到 Rallis 内积公式（[[rallis-inner-product-formula]]）。
 
-在这条路线里，它出现在两处，都属于 [Seesaw 恒等式与整结构](#/book/part-seesaw) 一部用到的文献输入。关于酉群的文献假设束包含 Siegel–Weil 公式与 Siegel Eisenstein 级数的陈述，其中标作“Siegel Eisenstein 级数单极点”的那一个分量是平凡命题（[[unitary-group-hypotheses]]、[[trivial-literature-slots]]）。塔中 theta 积分一致的陈述以 \(U(n,n)\) 上 Siegel Eisenstein 级数的一个弱亚纯延拓与定号空间的 Siegel–Weil 公式为输入（[[theta-integral-agreement]]）。延拓与半平面上的收敛作为文献定理另行陈述（[[lit-siegel-eisenstein-continuation]]、[[lit-siegel-eisenstein-half-plane]]）。
+在这条路线里，它出现在两处，都属于 [Seesaw 恒等式与整结构](#/book/part-seesaw) 一部用到的文献输入。关于酉群的文献假设束包含 Siegel–Weil 公式与 Siegel Eisenstein 级数的陈述，其中标作“Siegel Eisenstein 级数单极点”的那一个分量是平凡命题（[[unitary-group-hypotheses]]、[[trivial-literature-slots]]）。塔中 theta 积分一致的陈述以 \(U(n,n)\) 上 Siegel Eisenstein 级数的一个弱亚纯延拓与定号空间的 Siegel–Weil 公式为输入（[[theta-integral-agreement]]）。延拓与半平面上的收敛作为文献定理另行陈述（[[lit-siegel-weil-convergent]]）。
 
 ## 出处
 

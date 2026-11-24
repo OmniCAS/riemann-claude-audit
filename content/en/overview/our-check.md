@@ -35,7 +35,7 @@ All in the `lean/` folder of this repository: `Challenge/Endgame.lean`, `Solutio
 
 ## The configuration for the whole development (not run)
 
-`lean/comparator/full-development.json` runs the check of the whole development against the archive's module `Main`: the challenge file copies the archive's four definitions and five theorem statements verbatim, with the same axioms and nanoda enabled as a second, independent kernel. It needs about 100 GB of memory, and since the archive is untrusted code it should be run in a disposable Linux VM or container with the real `landrun`. We have not run it {{status:unverified}}.
+`lean/comparator/full-development.json` runs the check of the whole development against the archive's module `Main`: the challenge file copies the archive's four definitions and five theorem statements verbatim, with the same axioms and nanoda enabled as a second, independent kernel. It needs more than about 170 GB of memory, and since the archive is untrusted code it should be run in a disposable Linux VM or container with the real `landrun`. We have not run it {{status:unverified}}.
 
 ## Sources
 

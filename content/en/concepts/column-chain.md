@@ -65,9 +65,9 @@ The side of the records uses further families of Hermitian spaces. Write \(r=k+m
 | \(Y_j\), \(0\le j\le m\) | \(r+jt\) | \(\bigl(r+jt-\lfloor\tfrac{m-j}2\rfloor,\lfloor\tfrac{m-j}2\rfloor\bigr)\) | Weil data of the records; \(X_j\hookrightarrow Y_j\) for \(j<m\) |
 | \(W_j\), \(1\le j\le m\) | \(r\) | \((k+j-1,m-j)\) | Weil data of the records |
 | \(V_j\), \(1\le j\le m\) | \(r+t\) | definite | Weil data of the records |
-| \(X'\) | \(r+mt\) | definite | \(X'\cong Y_m\), \(X'\subset X_m\) of codimension \(1\) |
+| \(\widetilde X\) | \(r+mt\) | definite | \(\widetilde X\cong Y_m\), \(\widetilde X\subset X_m\) of codimension \(1\) |
 
-The kernels of the lifts use the definite family \(X_j\); the Weil representations on the side of the records use the dual pairs \((Y_j,Y_{j+1})\), \((Y_{m-1},X')\) and \((V_j,W_j)\) ([integral structures and the records](#/book/w-records), [[cm-point-theta-kernels]]).
+The kernels of the lifts use the definite family \(X_j\); the Weil representations on the side of the records use the dual pairs \((Y_j,Y_{j+1})\), \((Y_{m-1},\widetilde X)\) and \((V_j,W_j)\) ([integral structures and the records](#/book/w-records), [[cm-point-theta-kernels]]).
 
 ## Proof
 

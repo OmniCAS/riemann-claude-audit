@@ -28,11 +28,11 @@ Kato 用模曲线 \(K_2\) 中的 Beilinson 元（Siegel 单位之积）构造模
 
 \(p=37\)。\(37\mid B_{32}\)，所以 \(A^{(1-32)}=A^{(5)}\ne0\)（Ribet）；由 Kummer 同余 \(B_{1,\omega^{-5}}\equiv B_{32}/32\pmod{37}\)，主猜想只说 \(\#A^{(5)}=37^{v_{37}(B_{1,\omega^{-5}})}\) 且指数至少是 \(1\)。\(\mathbb Q(\zeta_{37})\) 的类数是 \(37\)，这确定了 \(\#A^{(5)}=37\)，其余分量都为零。\(37\) 的加部为零（Vandiver 猜想在这里成立）。加部也可以非平凡：\(\mathbb Q(\zeta_{163})^+\) 的类数是 \(4\)，它与 \(163\) 互素，所以不违反 Vandiver 猜想。
 
-Kato 定理的输入是 \(L\) 值非零。对权 \(k\) 的新形式，非中心的临界整点要么落在绝对收敛区域及其边界上（酉规范化下 \(\operatorname{Re}s\ge1\)，那里 \(L\ne0\)，见 [[regular-algebraic-representations]]），要么是这些点在函数方程下的像，所以 \(L\) 值都不为零，定理无条件地适用；例如 \(k=2e+1\) 时 \(s=e+1\) 正在边界上。中心点 \(s=k/2\) 处 \(L\) 值可以为零，那里的 Selmer 群不在定理的范围内。
+Kato 定理的输入是 \(L\) 值非零。对权 \(k\) 的新形式，非中心的临界整点要么落在绝对收敛区域及其边界上（酉规范化下 \(\operatorname{Re}s\ge1\)，那里 \(L\ne0\)，见 [[regular-algebraic-representations]]），要么是这些点在函数方程下的像，所以 \(L\) 值都不为零，定理无条件地适用；例如 \(k\) 为奇数时，整点 \(s=(k+1)/2\) 正在边界上。中心点 \(s=k/2\) 处 \(L\) 值可以为零，那里的 Selmer 群不在定理的范围内。
 
 ## 在本问题中的作用
 
-减部界 (M) 的特征分量界 \((\Psi)\) 在代码中由一个 Gauss 和 Euler 系的论证证明：以 Poitou–Tate 对偶与不分歧正交性得到的互反律，加上 Kolyvagin 的导数构造与 Jacobi 和；它的结论是主猜想给出的那类 Bernoulli 数界（[[minus-part-bound-m]]）。代码中的这个论证没有读。Kato 消失陈述 (Ka) 是 Kato 定理在临界带边缘的标准强度的形式（[[one-character-congruence-oc]]）。Herbrand–Ribet 是加部计数所用同余方法的原型，只是方向相反（[[residually-reducible-automorphy]]）。经典理论中加部的界来自分圆单位的指标，没有关于扭与导子一致的多项式界；路线改用自守同余（[[plus-part-bound-p]]）。Rubin 的虚二次域主猜想不进入路线。
+减部界 \((\mathrm M^-)\) 的特征分量界 \((\Psi)\) 在代码中由一个 Gauss 和 Euler 系的论证证明：以 Poitou–Tate 对偶与不分歧正交性得到的互反律，加上 Kolyvagin 的导数构造与 Jacobi 和；它的结论是主猜想给出的那类 Bernoulli 数界（[[minus-part-bound-m]]）。代码中的这个论证没有读。Kato 消失陈述 (Ka) 是 Kato 定理在临界带边缘的标准强度的形式（[[one-character-congruence-oc]]）。Herbrand–Ribet 是加部计数所用同余方法的原型，只是方向相反（[[residually-reducible-automorphy]]）。经典理论中加部的界来自分圆单位的指标，没有关于扭与导子一致的多项式界；路线改用自守同余（[[plus-part-bound-p]]）。Rubin 的虚二次域主猜想不进入路线。
 
 ## 出处
 

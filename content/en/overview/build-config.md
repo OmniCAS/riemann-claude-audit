@@ -34,7 +34,7 @@ All metaprogramming code has been read {{status:code-review}}:
 - `Formalism/HermitianCurvature/…/CutCptCopy.lean`: the command `cpt_copy_thms` uses `addDecl` to copy a batch of definitions and theorems under new names (substituting constant names in them); it is invoked once, in `CutMainCpt.lean`, and `addDecl` hands the declarations to the kernel.
 - `Formalism/LocalToGlobal/NumberFieldFamilies/OwnStruct.lean`: the tactic `kcopy` reassembles proof terms field by field; `#kcopy_probe` only prints information.
 - `Formalism/LocalToGlobal/IndefiniteReal/HeckeNonvanishing/Imports.lean`: the tactic `kexactB` assigns the elaborated term to the goal directly, skipping the elaborator's type check; it is used through small macros such as `kc%` and `kd%` in 67 files.
-- About 30 uses of `run_tac Lean.Elab.Tactic.liftMetaTactic (… revertAll …)` and 2 `run_tac do` blocks; one of the two assigns a hypothesis to the goal directly.
+- 30 uses of `run_tac Lean.Elab.Tactic.liftMetaTactic (… revertAll …)` and 2 `run_tac do` blocks, 32 in all; one of the two assigns a hypothesis to the goal directly.
 - One `@[positivity]` extension.
 
 For proofs through `kexactB` or a direct assignment, the elaborator does not check, and the kernel is the only check; none of the above switches the kernel check off or bypasses it {{status:code-review}}. The community's review notes record the same findings {{status:code-review}}.

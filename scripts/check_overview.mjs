@@ -129,7 +129,7 @@ const PAGES = {
     en: ["The code", "What they say", "No name has been swapped", "Conventions", "Scope", "Machine comparison of the statements", "Sources"],
   },
   "lean-reading.md": {
-    zh: ["需要人来读的文件", "Mathlib 的三个定义", "五个最终陈述", "本站核验的四个陈述", "通用的读法", "需要人来读和信任的部分", "出处"],
+    zh: ["需要人来读的文件", "Mathlib 的三个定义", "五个最终陈述", "本书核验的四个陈述", "通用的读法", "需要人来读和信任的部分", "出处"],
     en: ["The files a human reads", "Three Mathlib definitions", "The five final statements", "The four statements we checked", "How to read", "What a human has to read and trust", "Sources"],
   },
   "open-questions.md": {
@@ -157,7 +157,7 @@ const PAGES = {
     en: ["A difference in wording", "What these checks show", "Sources"],
   },
   "timeline.md": {
-    zh: ["一览", "发现与公告", "第一天", "社区仓库与联合声明", "导读与重构", "MIT 的核验记录", "本站的核验", "仍在等待的", "出处"],
+    zh: ["一览", "发现与公告", "第一天", "社区仓库与联合声明", "导读与重构", "MIT 的核验记录", "本书的核验", "仍在等待的", "出处"],
     en: ["At a glance", "Discovery and announcement", "The first day", "The community repository and the joint statement", "Reconstructions and guides", "The MIT verification record", "Our checks", "Still awaited", "Sources"],
   },
   "verification-status.md": {

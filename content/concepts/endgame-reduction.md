@@ -62,7 +62,7 @@ Lean 代码的五个最终定理就是这四条陈述，其中 (S1) 出现两次
 
 这项核验说明：从 (ZF*) 到最终陈述的推导是对的；最终陈述的意思就是本章写出的意思，前提是 Mathlib 对 \(\zeta\)、特征与 \(L\) 函数的定义是读者所理解的那样（[[mathlib-riemann-hypothesis]]）；这条路线的全部深度都在 (ZF*) 里。
 
-它不说明 (ZF*) 本身。无论 (ZF*) 是真是假，这项检查都同样成立。(ZF*) 只有第三方对整个 Lean 代码的构建与内核检查 {{status:third-party}}。对整个 Lean 代码运行同样检查的配置已经写好，但需要约 100 GB 内存，没有运行（[[full-development-config]]）{{status:unverified}}。macOS 上没有 comparator 要求的沙箱，运行时用了一个不做隔离的替身；这只在解答文件是自己写的代码时可以接受。
+它不说明 (ZF*) 本身。无论 (ZF*) 是真是假，这项检查都同样成立。(ZF*) 只有第三方对整个 Lean 代码的构建与内核检查 {{status:third-party}}。对整个 Lean 代码运行同样检查的配置已经写好，但需要约 170 GB 以上 内存，没有运行（[[full-development-config]]）{{status:unverified}}。macOS 上没有 comparator 要求的沙箱，运行时用了一个不做隔离的替身；这只在解答文件是自己写的代码时可以接受。
 
 ## 在本问题中的作用
 

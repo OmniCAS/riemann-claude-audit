@@ -28,7 +28,7 @@ An instance of Step 4: the character \(\chi\) modulo \(12\) induced by \(\chi_{-
 
 ## Role in this problem
 
-This is the assembly from the three top-level hypotheses to (ZF*). After it comes the endgame ([[endgame-reduction]]), which derives the final statements (S1)–(S4) from (ZF*); before it, the three hypotheses themselves are obtained from the literature inputs, (LG) and \((\mathrm{LLC}^-)\) ([[deep-statement-route]]). The route claims that all three hypotheses hold, and hence claims (ZF*); none of the three has a complete written proof reviewed by a person.
+This is the assembly from the three top-level hypotheses to (ZF*). After it comes the endgame ([[endgame-reduction]]), which derives the final statements (S1)–(S4) from (ZF*); before it, the three hypotheses themselves are obtained from the literature inputs, the weak local–global statement (LG) ([[weak-local-global-lg]]) and \((\mathrm{LLC}^-)\) ([[deep-statement-route]]). The route claims that all three hypotheses hold, and hence claims (ZF*); none of the three has a complete written proof reviewed by a person.
 
 The formal statements contain a parallel pair of wrappers with the same conclusion, which use another form of the master list, another condition on definite rows and another version of the shape theorem; the route of the final theorem does not pass through them {{status:code-review}}.
 

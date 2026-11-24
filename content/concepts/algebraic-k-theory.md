@@ -8,15 +8,15 @@
 \[
 \operatorname{rk}K_n(\mathcal O_F)=\begin{cases}r_1+r_2-1,&n=1,\\ r_1+r_2,&n\equiv1\pmod4,\ n\ge5,\\ r_2,&n\equiv3\pmod4,\\ 0,&n\ge2\ \text{偶数}.\end{cases}
 \]
-特别地 \(K_{2e}(\mathcal O_F)\)（\(e\ge1\)）是有限群（[[effective-finiteness-k]]）。
+特别地 \(K_{2i}(\mathcal O_F)\)（\(i\ge1\)）是有限群（[[effective-finiteness-k]]）。
 
 Borel 调节子。存在调节子映射 \(K_{2m-1}(\mathcal O_F)\to\mathbb R^{d_m}\)（\(m\ge2\)，\(d_m\) 是上面的秩），像是满秩格；它的协体积 \(R_m(F)\) 与 \(\zeta_F\) 在 \(s=1-m\) 处的首项系数只差一个非零有理数（Borel）。\(m=1\) 时这就是 Dirichlet 调节子与解析类数公式。
 
-Soulé 的 Chern 类映射。对奇素数 \(\ell\)，Soulé 构造了满射 \(K_{2e}(\mathcal O_F)\otimes\mathbb Z_\ell\to H^2(\mathcal O_F[1/\ell],\mathbb Z_\ell(e+1))\)（\(e\ge1\)）与 \(K_{2e-1}(\mathcal O_F)\otimes\mathbb Z_\ell\to H^1(\mathcal O_F[1/\ell],\mathbb Z_\ell(e))\)（\(e\ge2\)；\(e=1\) 时右边还含 \(\ell\) 处的 \(S\) 单位，不是满射），并证明 \(H^2(\mathcal O_F[1/\ell],\mathbb Z_\ell(e+1))\) 有限。他后来给出这些有限群的阶在 \(\ell\ge\max(4e+3,[F:\mathbb Q]+2)\) 上的乘积的双指数界。
+Soulé 的 Chern 类映射。对奇素数 \(\ell\)，Soulé 构造了满射 \(K_{2i}(\mathcal O_F)\otimes\mathbb Z_\ell\to H^2(\mathcal O_F[1/\ell],\mathbb Z_\ell(i+1))\)（\(i\ge1\)）与 \(K_{2i-1}(\mathcal O_F)\otimes\mathbb Z_\ell\to H^1(\mathcal O_F[1/\ell],\mathbb Z_\ell(i))\)（\(i\ge2\)；\(i=1\) 时右边还含 \(\ell\) 处的 \(S\) 单位，不是满射），并证明 \(H^2(\mathcal O_F[1/\ell],\mathbb Z_\ell(i+1))\) 有限。他后来给出这些有限群的阶在 \(\ell\ge\max(4i+3,[F:\mathbb Q]+2)\) 上的乘积的双指数界。
 
-Quillen–Lichtenbaum 与 Rost–Voevodsky。由 Rost–Voevodsky 的范数剩余同构定理，对奇素数 \(\ell\) 与 \(e\ge1\)，Soulé 的映射是同构：
+Quillen–Lichtenbaum 与 Rost–Voevodsky。由 Rost–Voevodsky 的范数剩余同构定理，对奇素数 \(\ell\) 与 \(i\ge1\)，Soulé 的映射是同构：
 \[
-K_{2e}(\mathcal O_F)\otimes\mathbb Z_\ell\cong H^2(\mathcal O_F[1/\ell],\mathbb Z_\ell(e+1)),\qquad K_{2e-1}(\mathcal O_F)\otimes\mathbb Z_\ell\cong H^1(\mathcal O_F[1/\ell],\mathbb Z_\ell(e))\ (e\ge2).
+K_{2i}(\mathcal O_F)\otimes\mathbb Z_\ell\cong H^2(\mathcal O_F[1/\ell],\mathbb Z_\ell(i+1)),\qquad K_{2i-1}(\mathcal O_F)\otimes\mathbb Z_\ell\cong H^1(\mathcal O_F[1/\ell],\mathbb Z_\ell(i))\ (i\ge2).
 \]
 这原是 Quillen–Lichtenbaum 猜想。
 
@@ -32,10 +32,10 @@ K_{2e}(\mathcal O_F)\otimes\mathbb Z_\ell\cong H^2(\mathcal O_F[1/\ell],\mathbb 
 
 ## 在本问题中的作用
 
-经 Poitou–Tate 对偶，\(\text{Ш}^1_\ell(F,e)\) 的长度不超过 \(H^2(\mathcal O_F[1/\ell],\mathbb Z_\ell(e+1))\) 的长度，而后者对奇数 \(\ell\) 就是 \(K_{2e}(\mathcal O_F)\otimes\mathbb Z_\ell\)；所以 \(\text{Ш}\) 窗口界可以读成偶数次 \(K\) 群的界（[[sha-of-tate-twist]]）。有效有限性 (K) 是这种 \(H^2\) 在小素数 \(\ell\le[L:\mathbb Q]+1\) 处的显式界，正好在 Soulé 的定量界之外；代码从一个 Borel 型秩界 (BO)——\(\mathrm{GL}_n(\mathcal O_L)\) 整同调中本原部分的秩至多为 \(r_2\)——推出它（[[effective-finiteness-k]]）。Lichtenbaum 公式在交换域上把这些阶与 \(\zeta\) 值、调节子联系起来；要由它得到界，还需要调节子的下界，所以路线不用它。
+经 Poitou–Tate 对偶，\(\text{Ш}^1_\ell(F,i)\) 的长度不超过 \(H^2(\mathcal O_F[1/\ell],\mathbb Z_\ell(i+1))\) 的长度，而后者对奇数 \(\ell\) 就是 \(K_{2i}(\mathcal O_F)\otimes\mathbb Z_\ell\)；所以 \(\text{Ш}\) 窗口界可以读成偶数次 \(K\) 群的界（[[sha-of-tate-twist]]）。有效有限性 (K) 是这种 \(H^2\) 在小素数 \(\ell\le[L:\mathbb Q]+1\) 处的显式界，正好在 Soulé 的定量界之外；代码从一个 Borel 型秩界 (BO)——\(\mathrm{GL}_n(\mathcal O_L)\) 整同调中本原部分的秩至多为 \(r_2\)——推出它（[[effective-finiteness-k]]）。Lichtenbaum 公式在交换域上把这些阶与 \(\zeta\) 值、调节子联系起来；要由它得到界，还需要调节子的下界，所以路线不用它。
 
 ## 出处
 
 - Quillen 1973；Borel 1974（Ann. Sci. ENS 7，稳定实上同调与秩）；Borel 1977（调节子与 \(\zeta\) 值）；Garland 1971；Soulé 1979（Invent. Math. 55）；Soulé 2003（Doc. Math. 加藤和也五十寿辰专辑，761–788）；Voevodsky 2011，Rost；Weibel 2009（范数剩余定理）；Weibel 2013（The K-book，\(\mathbb Z\) 的 \(K\) 群）。
 - Lichtenbaum 1973；Wiles 1990；Huber–Kings 2003；Burns–Greither 2003；Kolster 2004（综述）。
-- paper-jaswal-zenodo §5.2（Soulé 的界与其范围；Huber–Kings 的公式要用于界还需要调节子的下界）；paper-rubinstein-zeta §III.9.3（\(K_{2e}\) 与 \(H^2\)，Kurihara 关于 Vandiver 与 \(K_{4s}(\mathbb Z)\) 的关系）。
+- paper-jaswal-zenodo §5.2（Soulé 的界与其范围；Huber–Kings 的公式要用于界还需要调节子的下界）；paper-rubinstein-zeta §III.9.3（\(K_{2i}\) 与 \(H^2\)，Kurihara 关于 Vandiver 与 \(K_{4s}(\mathbb Z)\) 的关系）。

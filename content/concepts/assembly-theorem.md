@@ -6,16 +6,16 @@
 
 1. (LN)（[[loss-at-twisted-places]]）：最终，只要宿主的 \(\text{Ш}\) 有限，每次提升 \(j\) 的扭缺陷满足
 \[
-\sum_{w\ \text{扭}}\ell_we_w\eta_j(w)\le d_{Z_0}(j)\Bigl(C\bigl(fmbL^2+(\log x)^2N_c\bigr)+\sum_l\log l\sum_{1\le e<t}\operatorname{length}\text{Ш}_l(E,e)\Bigr).
+\sum_{w\ \text{扭}}\ell_we_w\eta_j(w)\le d_{Z_0}(j)\Bigl(C\bigl(fmbL^2+(\log x)^2N_c\bigr)+\sum_l\log l\sum_{1\le i<t}\operatorname{length}\text{Ш}_l(E,i)\Bigr).
 \]
 2. \((L\eta)\)：最终，成员的局部数据覆盖全部扭位。
 3. (LIRR)：最终 \(0\le\delta\le\exp(-x^{\varepsilon/(7J)})\)，\(\delta\) 是斜率不等式的缺陷。
 4. 秩等式：最终 \(d_{Z_0}(j)=D_0\) 对每次提升成立。
-5. \((L_{\mathrm{DIV}})_t\)：在 (Tu) 与 (D) 之下，\((L\eta)\) 与 (DB) 推出 \((L_{\mathrm{DIV}})\)，误差指数为 \(C_{\mathrm{abs}}\varepsilon\)（[[divisibility-link-condition]]）；这里 (DB) 指最终 \(\sum_{w\ \text{扭}}\ell_we_w\eta_j(w)\le D_0\,C\,x^{\varepsilon}(B_0+N_c)\)。
+5. \((L_{\mathrm{DIV}})_t\)：在 (Tu) 与 (Sz) 之下，\((L\eta)\) 与 (DB) 推出 \((L_{\mathrm{DIV}})\)，误差指数为 \(C_{\mathrm{abs}}\varepsilon\)（[[divisibility-link-condition]]）；这里 (DB) 指最终 \(\sum_{w\ \text{扭}}\ell_we_w\eta_j(w)\le D_0\,C\,x^{\varepsilon}(B_0+N_c)\)。
 6. \((L\nu)\) 与 \(\mu\) 秩条件：在选择条件 \(\mathrm{Ch}(C_0,C_H)\) 之下，格的满秩与 \(\mu\) 秩条件成立。
-7. (LG)（[[link-condition-lg]]）：增益估计。
+7. \((L_G)\)（[[link-condition-lg]]）：增益估计。
 8. (LS)（[[near-orthogonality-theorem-s]]）：在 (Tu) 之下，Hilbert–Schmidt 近正交，参数至多 \(\exp(-x^{\varepsilon/8})\)。
-9. (Lgl)（[[global-link-proof]]）：在 (Tu) 与 (D) 之下，选择条件与全局输入 \((\mathrm{LG})\wedge(\mathrm{LS})\wedge(\mathrm{LIRR})\wedge(L_{\mathrm{DIV}})\wedge(L\mu)\) 推出：有常数使 (TC) 以指数 \(e_D,e_L\) 在 \(\mathcal W(\mathcal F)\) 的一切大 \(x\) 处成立。
+9. (Lgl)（[[global-link-proof]]）：在 (Tu) 与 (Sz) 之下，选择条件与全局输入 \((L_G)\wedge(\mathrm{LS})\wedge(\mathrm{LIRR})\wedge(L_{\mathrm{DIV}})\wedge(L\mu)\) 推出：有常数使 (TC) 以指数 \(e_D,e_L\) 在 \(\mathcal W(\mathcal F)\) 的一切大 \(x\) 处成立。
 
 其中 \((L\mu)\) 是 R1：\(\bigl|\mu(N_u)-\mu(N_u^H)-\sum_w\sigma(w,\mathrm{sg}_u(w))\bigr|\le C\,X''\)。
 
@@ -35,17 +35,17 @@
 
 第一步，合取。由[[closed-conditions]]的命题 1 (a)，九条链接条件的合取在 \(\mathrm{Des}(\mathcal C,C_0)\) 上闭：有 \(\varepsilon_1>0\)，对每个 \(0<\varepsilon\le\varepsilon_1\) 有传送 \(K_\varepsilon\)，使 \(\mathrm{Des}(\mathcal C,C_0)\) 中每个 \((K_\varepsilon,C_H)\) 大的族满足全部九条。设 (a) 的阈值是 \(\varepsilon_3\)，令 \(\varepsilon_*=\min(\varepsilon_1,\varepsilon_3)\)。
 
-第二步，取族。设 \(0<\varepsilon<\varepsilon_*\)。把 (a) 用于传送 \(K_\varepsilon\)：有 \(\mathcal F\in\mathcal C'_{\mathrm{sm,tw}}\) 与 \(C_H\ge0\)，\(\mathcal F\) 是 \((K_\varepsilon,C_H)\) 大的，满足 \(\mathrm{Ch}(C_0,C_H)\)、(Tu) 与 (D)。由 (b)，\(\mathcal F\in\mathcal C\)；它光滑、扭好、满足选择条件与两条大小条件，所以 \(\mathcal F\in\mathrm{Des}(\mathcal C,C_0)\)，九条链接条件对 \(\mathcal F\) 与这个 \(C_H\) 成立。
+第二步，取族。设 \(0<\varepsilon<\varepsilon_*\)。把 (a) 用于传送 \(K_\varepsilon\)：有 \(\mathcal F\in\mathcal C'_{\mathrm{sm,tw}}\) 与 \(C_H\ge0\)，\(\mathcal F\) 是 \((K_\varepsilon,C_H)\) 大的，满足 \(\mathrm{Ch}(C_0,C_H)\)、(Tu) 与 (Sz)。由 (b)，\(\mathcal F\in\mathcal C\)；它光滑、扭好、满足选择条件与两条大小条件，所以 \(\mathcal F\in\mathrm{Des}(\mathcal C,C_0)\)，九条链接条件对 \(\mathcal F\) 与这个 \(C_H\) 成立。
 
-第三步，缺陷界 (DB)。由 (b)，\(\mathcal F\in\mathcal E\)，由 (c) 它满足 (HV)：最终 \(\text{Ш}\) 有限，且 \(V:=\sum_l\log l\sum_{e<t}\operatorname{length}\text{Ш}_l(E,e)\le\sqrt b\)。记 \(y=x^\varepsilon=L\)，\(B_0=fmb\,y\)。取 \(x\) 大到使 \((\log x)^2\le y\)。由 (LN) 与秩等式，
+第三步，缺陷界 (DB)。由 (b)，\(\mathcal F\in\mathcal E\)，由 (c) 它满足 (HV)：最终 \(\text{Ш}\) 有限，且 \(V:=\sum_l\log l\sum_{i<t}\operatorname{length}\text{Ш}_l(E,i)\le\sqrt b\)。记 \(y=x^\varepsilon=L\)，\(B_0=fmb\,y\)。取 \(x\) 大到使 \((\log x)^2\le y\)。由 (LN) 与秩等式，
 \[
 \sum_w\ell_we_w\eta_j(w)\le D_0\bigl(C(fmb\,y^2+(\log x)^2N_c)+V\bigr)\le D_0\bigl(|C|\,y(B_0+N_c)+V\bigr).
 \]
 又 \(V\le\sqrt b\le b\le B_0\le y(B_0+N_c)\)，因为 \(b\ge1\)、\(fmy\ge1\)、\(N_c\ge0\)。所以 (DB) 以常数 \(|C|+1\) 成立。这是[[loss-at-twisted-places]]。
 
-第四步，可除性与斜率。由 \((L_{\mathrm{DIV}})_t\)、(Tu)、(D)、\((L\eta)\) 与 (DB) 得 \((L_{\mathrm{DIV}})\)。由 \((L_{\mathrm{DIV}})\)、满秩、\(\mu\) 秩条件、(Tu) 推出的 \(\log T_u\) 的界与 (D) 推出的 \(\log D_\Gamma\) 的界，得 \((L\mu)\)：格 \(N_u\) 定义为 \(N_u^H\) 乘以分式理想 \(\prod_w\mathfrak P_w^{-\lfloor e_w\mathrm{sg}_u(w)\rfloor}\)，由有限位处斜率的修改公式（[[slope-modification-finite-places]]），它的斜率与 \(\mu(N_u^H)+\sum_w\sigma(w,\mathrm{sg}_u(w))\) 之差来自取整；增益在 \(X''\) 以上的素数处为零，而 \(\log T_u\)、\(\log D_\Gamma(u)\) 至多是 \(X''\) 的常数倍，所以这个差至多 \(C\,X''\)。
+第四步，可除性与斜率。由 \((L_{\mathrm{DIV}})_t\)、(Tu)、(Sz)、\((L\eta)\) 与 (DB) 得 \((L_{\mathrm{DIV}})\)。由 \((L_{\mathrm{DIV}})\)、满秩、\(\mu\) 秩条件、(Tu) 推出的 \(\log T_u\) 的界与 (Sz) 推出的 \(\log D_\Gamma\) 的界，得 \((L\mu)\)：格 \(N_u\) 定义为 \(N_u^H\) 乘以分式理想 \(\prod_w\mathfrak P_w^{-\lfloor e_w\mathrm{sg}_u(w)\rfloor}\)，由有限位处斜率的修改公式（[[slope-modification-finite-places]]），它的斜率与 \(\mu(N_u^H)+\sum_w\sigma(w,\mathrm{sg}_u(w))\) 之差来自取整；增益在 \(X''\) 以上的素数处为零，而 \(\log T_u\)、\(\log D_\Gamma(u)\) 至多是 \(X''\) 的常数倍，所以这个差至多 \(C\,X''\)。
 
-第五步，联系。现在选择条件与全局输入 (LG)、(LS)（由 (Tu)）、(LIRR)、\((L_{\mathrm{DIV}})\)、\((L\mu)\) 都成立。由 (Lgl)（用 (Tu) 与 (D)），有常数 \(K,c_{HH},e_K,C_L,x_0\) 使 \(\mathcal F\) 在每个 \(x\ge x_0\)、\(x\in\mathcal W(\mathcal F)\) 处以指数 \(e_D,e_L\) 满足 (TC)。而 \(\mathcal F\in\mathcal E\)。\(\varepsilon\in(0,\varepsilon_*)\) 是任意的，这就是 \(\mathrm{Conn}(\mathcal E)\)。∎
+第五步，联系。现在选择条件与全局输入 \((L_G)\)、(LS)（由 (Tu)）、(LIRR)、\((L_{\mathrm{DIV}})\)、\((L\mu)\) 都成立。由 (Lgl)（用 (Tu) 与 (Sz)），有常数 \(K,c_{HH},e_K,C_L,x_0\) 使 \(\mathcal F\) 在每个 \(x\ge x_0\)、\(x\in\mathcal W(\mathcal F)\) 处以指数 \(e_D,e_L\) 满足 (TC)。而 \(\mathcal F\in\mathcal E\)。\(\varepsilon\in(0,\varepsilon_*)\) 是任意的，这就是 \(\mathrm{Conn}(\mathcal E)\)。∎
 
 证明本身只是量词与实数不等式的整理。数学内容在九条链接条件能否在设计类上闭，以及设计存在是否成立；它们由[[shape-theorem]]从[[master-hypothesis-list]]的分量与 Green 参数化提供。
 
@@ -57,7 +57,7 @@
 |---|---|
 | (LN)、秩等式与 (HV) | (DB)：扭位处的缺陷，进入 (H2) 即 (A4) 的误差 |
 | \((L\eta)\)、\((L_{\mathrm{DIV}})_t\) | (H2)、(H3)、(H4)、整性 \(B_u(N_u)\subset R^\vee\)、高度界、Bessel 恒等式、(H10) |
-| \((L\mu)\) 与 (LG) | (H7) 即 (A2)，以及损失 (H8) 即 (A1) |
+| \((L\mu)\) 与 \((L_G)\) | (H7) 即 (A2)，以及损失 (H8) 即 (A1) |
 | (LS)、(LIRR)、\((L_{\mathrm{DIV}})\)，以及选择条件中的比例与编码条件 | 框架定理 (H9) 与参数 (H11) |
 | 满秩、\(\mu\) 秩与 \((L_{\mathrm{DIV}})\) | 格条件：成员的格满秩，并满足 \(\mu\) 秩条件 |
 | (Lgl) | 把以上各条与大小、细尺度、\(x\) 处的值合成 (TC) |

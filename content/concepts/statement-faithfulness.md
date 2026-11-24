@@ -9,7 +9,7 @@
 3. **附加条件改变了含义吗？** 假设（包括 `[NeZero N]` 这样的实例参数）是否可满足、是否恰好是经典陈述的条件？矛盾的或过强的假设使陈述空洞，过弱的使它为假。量词的范围（对哪些 \(N\)、哪些特征、哪些 \(s\)）是否与经典陈述一致？
 4. **约定值是否被触及？** Lean 的函数是全函数：\(\zeta(1)\) 有值，`LSeries` 在级数不收敛处取 0，\(x/0=0\)，\(\Gamma\) 在极点取 0，自然数里 \(1/2=0\)（[[mathlib-junk-values]]）。陈述若在这些点上取值，含义就取决于约定。
 5. **与经典陈述等价吗？** 写法不同不要紧，但要能用经典事实证明两者等价，并且清楚等价用到了什么。
-6. **证明只用标准公理吗？** `#print axioms` 只应列出 `propext`、`Classical.choice`、`Quot.sound`。这一条不属于陈述本身，却是“证明了所写陈述”的前提（[[print-axioms-result]]）。
+6. **证明只用标准公理吗？** `#print axioms` 只应列出 `propext`、`Classical.choice`、`Quot.sound`。这一条不属于陈述本身，却是“证明了所写陈述”的前提（[[print-axioms]]）。
 
 **中间定义名不副实，不影响最终定理的正确性。** 内核检查证明项时不看名字。证明中途出现的一个定义，哪怕名字叫“局部 Langlands 对应”，内容是什么都无妨：只要最终定理的类型忠实，最终定理就是对的。名不副实影响的是**理解**：读者若照名字去理解中间步骤，就会误解论证的结构，也会高估或低估某一步的数学难度。所以忠实性审查只对最终陈述是必需的；对中间定义，它是读懂论证的工作，而不是核验正确性的工作。
 
@@ -35,11 +35,11 @@
 
 ## 在本问题中的作用
 
-**为什么它是审查的第一步。** 这份开发有 175,187 个文件，没有人能逐行读完。忠实性审查把需要人读的部分缩到三处：Mathlib 中被引用的几个定义（[[mathlib-riemann-hypothesis]]、[[mathlib-dirichlet-l-function]]）、`Statements.lean` 的四个定义（[[statements-file]]）与 `Main.lean` 的五行（[[main-file]]）。其余部分交给内核与独立检查器。逐条的读法见[怎么读 Lean 陈述](#/lean-reading)与[五条最终陈述](#/final-statements)。
+**为什么它是审查的第一步。** 这份开发有 175,187 个文件，没有人能逐行读完。忠实性审查把需要人读的部分缩到三处：Mathlib 中被引用的几个定义（[[mathlib-riemann-hypothesis]]、[[mathlib-dirichlet-l-function]]）、`Statements.lean` 的四个定义（[[main-file]]）与 `Main.lean` 的五行（[[main-file]]）。其余部分交给内核与独立检查器。逐条的读法见[怎么读 Lean 陈述](#/lean-reading)与[五条最终陈述](#/final-statements)。
 
 **边界情形。** 问题 4 在本问题中对应[[statement-conventions|陈述中的约定与边界情形]]：\(\zeta(1)\) 的约定值、模 1 的 \(L\) 函数、平凡特征、开发内部的 (ZF) 不排除 \(s=1\)。它们都不改变陈述的数学含义 {{status:code-review}}。
 
-**本站的检查分两层。** 忠实性由本站的人工阅读给出 {{status:code-review}}；本站用 comparator 认证的末端推导（[[endgame-reduction]]）把陈述放在只导入 Mathlib 的挑战文件中，机器确认解答证明的正是这些陈述 {{status:certified}}。为整个开发准备的挑战文件 `lean/Challenge/Final.lean` 逐字抄录归档的定义与陈述，供读者核对；那项检查没有运行 {{status:unverified}}。
+**本书的检查分两层。** 忠实性由本书的人工阅读给出 {{status:code-review}}；本书用 comparator 认证的末端推导（[[endgame-reduction]]）把陈述放在只导入 Mathlib 的挑战文件中，机器确认解答证明的正是这些陈述 {{status:certified}}。为整个开发准备的挑战文件 `lean/Challenge/Final.lean` 逐字抄录归档的定义与陈述，供读者核对；那项检查没有运行 {{status:unverified}}。
 
 **中间定义。** 深部论证里有许多名字暗示经典对象的定义，例如部分局部 Langlands 陈述中的参数映射，满足那些规则的映射不必是局部 Langlands 对应（见[唯一的深部陈述](#/deep-statement)）。这不影响最终定理在 Lean 中的正确性，但决定了论证在数学上说的是什么；本书对每个这样的定义单独判断它是否忠实于名字 {{status:code-review}}。
 

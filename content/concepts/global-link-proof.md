@@ -4,7 +4,7 @@
 
 定义（全局链接条件 (Lgl)）。设 \(\mathcal F\) 是格数据族，\(C_{\mathrm{abs}},C_H,C_0,e_D,e_L\) 是实数。**全局输入** (GI) 是五条链接条件的合取：
 \[
-(\mathrm{GI})=(\mathrm{LG})\wedge(\mathrm{LS})_{C_0}\wedge(\mathrm{LIRR})\wedge(L_{\mathrm{DIV}})_{C_{\mathrm{abs}},C_H}\wedge(L\mu).
+(\mathrm{GI})=(L_G)\wedge(\mathrm{LS})_{C_0}\wedge(\mathrm{LIRR})\wedge(L_{\mathrm{DIV}})_{C_{\mathrm{abs}},C_H}\wedge(L\mu).
 \]
 称 \(\mathcal F\) 满足 **(Lgl)**，如果由选择条件 \(\mathrm{Ch}(C_0,C_H)\) 与 (GI) 可以推出：有常数 \(K,c_{HH},e_K,C_L,x_0\)，使 \(\mathcal F\) 在每个 \(x\ge x_0\)、\(x\in\mathcal W(\mathcal F)\) 处以指数 \(e_D,e_L\) 满足 (TC)。
 
@@ -12,7 +12,7 @@
 
 命题（全局链接）。设 \(\mathcal A\) 是族类，并且
 
-(i) \(\mathcal A\) 中每个族满足它的义务：一束逐族的条件，由它推出 \((L\eta)\)、(LG) 与顶权重的小份额条件；
+(i) \(\mathcal A\) 中每个族满足它的义务：一束逐族的条件，由它推出 \((L\eta)\)、\((L_G)\) 与顶权重的小份额条件；
 
 (ii) 实位条件 (RP) 在 \(D_3(\mathcal A)\) 上闭：最终每个成员的数据在实位上联系，并有对称的、联系的列形式；
 
@@ -20,30 +20,30 @@
 
 (iv) 亏格质量 (GM)：对每组数据，秩 \(2\) 的全定 Hermite 格的质量等于给定的值。
 
-则在 \(D_3(\mathcal A)\) 上：(a) “\(\mathrm{Ch}(3,C_H)\Rightarrow(L\nu)\wedge\mu\) 秩条件”闭；(b) “(Tu) 与 (D) 推出 \(C_{\mathrm{abs}}=2\)、\(C_0=3\)、\(e_D=2\)、\(e_L=0\) 的 (Lgl)”闭。
+则在 \(D_3(\mathcal A)\) 上：(a) “\(\mathrm{Ch}(3,C_H)\Rightarrow(L\nu)\wedge\mu\) 秩条件”闭；(b) “(Tu) 与 (Sz) 推出 \(C_{\mathrm{abs}}=2\)、\(C_0=3\)、\(e_D=2\)、\(e_L=0\) 的 (Lgl)”闭。
 
 命题中的 (b) 依赖下面的构造。
 
-定理（由族条件推出 (TC)）。设族 \(\mathcal F\) 满足：计数条件；基格斜率的上下界；除过的格的斜率可由 (LG) 与 \((L\mu)\) 得到；格条件可由 \((L_{\mathrm{DIV}})\)、满秩与 \(\mu\) 秩得到；节点条件；框架条件可由比例条件、编码条件、(LS)、(LIRR)、\((L_{\mathrm{DIV}})\) 得到；损失条件可由 \(|T|\)、坏顶与 (LG) 得到；特征条件；厚集给出的大小窗口；覆盖条件。则 \(\mathcal F\) 满足以 \(e_D=C_{\mathrm{abs}}\)、给定 \(e_L\) 的 (Lgl)。
+定理（由族条件推出 (TC)）。设族 \(\mathcal F\) 满足：计数条件；基格斜率的上下界；除过的格的斜率可由 \((L_G)\) 与 \((L\mu)\) 得到；格条件可由 \((L_{\mathrm{DIV}})\)、满秩与 \(\mu\) 秩得到；节点条件；框架条件可由比例条件、编码条件、(LS)、(LIRR)、\((L_{\mathrm{DIV}})\) 得到；损失条件可由 \(|T|\)、坏顶与 \((L_G)\) 得到；特征条件；厚集给出的大小窗口；覆盖条件。则 \(\mathcal F\) 满足以 \(e_D=C_{\mathrm{abs}}\)、给定 \(e_L\) 的 (Lgl)。
 
 ## 证明
 
 第一步，质量、体积与基格。下面十一条在 \(D_3(\mathcal A)\) 上闭。四条对每个族都成立：相邻秩的幺模定号格的质量比（由[[hermitian-representation-hr]]，[[siegel-mass-formula]]），一个表示次数的双边界（由 Harish-Chandra 参数的间隙，属于[阿基米德侧](#/book/part-archimedean)），以及基格斜率的下界与上界。其余七条由 (RP) 推出：基础水平的体积等于质量（这一条另用 (MV) 与 (GM)），列值的存在，以及五条关于零水平格的自由性、斜率与 Hecke 算子整性的条件（[有限位上的可除性](#/book/part-inert)）。
 
-第二步，(a)。由第一步与 (Tu)，最终得到水平结构，于是满秩成立，再由比例条件 \(C_0^{-1}\le d_u\Gamma^2/D_*\le C_0\) 得 \(\mu\) 秩条件。闭性由命题 1 (a)（[[closed-conditions]]）。
+第二步，(a)。由第一步与 (Tu)，最终得到水平结构，于是满秩成立，再由比例条件 \(C_0^{-1}\le d_u\Gamma_P^2/D_*\le C_0\) 得 \(\mu\) 秩条件。闭性由命题 1 (a)（[[closed-conditions]]）。
 
 第三步，见证。设 \(\mathcal F\) 满足定理的条件，并设选择条件与 (GI) 成立。在每个大尺度 \(x\in\mathcal W(\mathcal F)\)，取基成员 \(i_0\)，由覆盖条件取 \(pt\colon A\to I_x\)，记录的各项取成员自己的格与宿主的数。[[bookkeeping-lemma]]的十一条假设分别来自：
 
 - (H2) 即 (A4)、(H3)、(H4) 与 (H10)：\((L_{\mathrm{DIV}})\) 的各款，常数 \(C\)，指数 \(C_{\mathrm{abs}}\)，所以 \(e_D=C_{\mathrm{abs}}\)；
 - (H5)：计数条件与 (Tu)；(H6)：基格斜率的上下界；
-- (H7) 即 (A2)：(LG) 的增益与 \((L\mu)\)，经有限位处斜率的修改公式；
-- (H8) 即 (A1)：\(|T|\) 与坏顶的条件、(LG)、小份额条件，以及记录的和等于惰性位处局部二次部分之和这一恒等式；这里没有 \(x\) 的幂，\(e_L=0\)；
+- (H7) 即 (A2)：\((L_G)\) 的增益与 \((L\mu)\)，经有限位处斜率的修改公式；
+- (H8) 即 (A1)：\(|T|\) 与坏顶的条件、\((L_G)\)、小份额条件，以及记录的和等于惰性位处局部二次部分之和这一恒等式；这里没有 \(x\) 的幂，\(e_L=0\)；
 - (H9)、(H11)：框架定理（[[frame-theorem]]），\(\delta\) 来自 (LIRR)，\(\eta,e\) 来自 (LS)；
 - (H1)：正性。
 
 细尺度与 \(x\) 处的值来自选择条件中的细尺度界与三个二阶特征的界；大小、成本窗口与余项大小来自厚集的密度、\(|T|\) 与秩。这就是 (TC) 的六组条件。这一步的构造只读到陈述与结构，没有逐条追踪到底 {{status:unverified}}；其中关于识别的部分是[[load-bearing-c-identification]]。
 
-第四步，(b)。由义务得到小份额条件；把第一步的十一条、计数与 \(C_H\) 的条件合取，由第三步得到 (Lgl) 在 \(D_3(\mathcal A)\) 上对 (Tu)、(D) 闭。∎
+第四步，(b)。由义务得到小份额条件；把第一步的十一条、计数与 \(C_H\) 的条件合取，由第三步得到 (Lgl) 在 \(D_3(\mathcal A)\) 上对 (Tu)、(Sz) 闭。∎
 
 ## 例子
 

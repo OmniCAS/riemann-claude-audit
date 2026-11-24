@@ -37,7 +37,7 @@
 
 ## 在本问题中的作用
 
-部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 从这一定理中只保留一部分：(1)、片段字典与“尖表示对应不可约参数”对一切表示要求；(3)、(4)、(5)、单射性与“深度零对应驯参数”只对“好”表示要求；中心特征只对绝对值普遍要求；深度零的惯性公式成为型律；(2) 完全不出现（[[partial-llc]]）。弱局部–整体陈述 (LG) 与满足这些律的任意映射比较，而不是与 \(\operatorname{rec}_F\) 比较（[[weak-local-global-lg]]）。真正的 \(\operatorname{rec}_F\) 满足这些律，所以在好表示上它与任何部分互反映射一致；完整的对应在代码中只作为以 \(41\) 条文献陈述（两张清单，分别有 \(23\) 与 \(18\) 条）为前提的条件陈述出现，其中包括对应本身的存在，最终定理不依赖它 {{status:code-review}}。片段的 Zelevinsky 理论、深度零表示的尖支集与 Green 的正则特征也是酉群假设束 \(P\) 的分量（[[unitary-group-hypotheses]]、[[statement-g-green]]）。
+部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 从这一定理中只保留一部分：(1)、片段字典与“尖表示对应不可约参数”对一切表示要求；(3)、(4)、(5)、单射性与“深度零对应驯参数”只对“好”表示要求；中心特征只对绝对值普遍要求；深度零的惯性公式成为型律；(2) 完全不出现（[[partial-llc]]）。弱局部–整体陈述 (LG) 与满足这些律的任意映射比较，而不是与 \(\operatorname{rec}_F\) 比较（[[weak-local-global-lg]]）。真正的 \(\operatorname{rec}_F\) 满足这些律，所以在好表示上它与任何部分互反映射一致；完整的对应在代码中只作为条件陈述出现：它由 \(13\) 条文献陈述推出，其中两条，即对应本身的存在与深度零尖表示的局部 Langlands 对应，在存档中从未被证明；常说的 \(41\) 条（\(23+18\)）是两张从未被构造的清单的字段，读取它们的引理还同时证明另一条陈述 PrN，最终定理不依赖完整的对应 {{status:code-review}}。片段的 Zelevinsky 理论、深度零表示的尖支集与 Green 的正则特征也是酉群假设束 \(P\) 的分量（[[unitary-group-hypotheses]]、[[statement-g-green]]）。
 
 ## 出处
 
@@ -45,4 +45,4 @@
 - 片段与分类：Bernstein–Zelevinsky 1977；Zelevinsky 1980。型：Bushnell–Kutzko 1993。
 - 有限一般线性群的特征标：Green 1955。本质驯对应：Bushnell–Henniart 2005（J. Amer. Math. Soc.）。
 - paper-jaswal-zenodo §5.3（完整对应只以文献陈述为前提给出）。
-- alpoge-lean-archive：`src/Development/AutomorphicArithmetic/Foundations/LocalLanglands/IsRecTOfIsRec.lean`（`LawsT`、`TypeLaw`、`isRecT_of_isRec`）；`src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/DepthZeroTypeInertia.lean`（`DepthZeroTypeInertia`）；`src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/LocalLanglandsOfLiterature.lean`（`localLanglandsGL_and_prN_of_lit`）；`src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/Brauer.lean`（`LitLoc` 的 \(23\) 个字段，其中 `llc` 是对应的存在；`LitAut` 的 \(18\) 个字段）。
+- alpoge-lean-archive：`src/Development/AutomorphicArithmetic/Foundations/LocalLanglands/IsRecTOfIsRec.lean`（`LawsT`、`TypeLaw`、`isRecT_of_isRec`）；`src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/DepthZeroTypeInertia.lean`（`DepthZeroTypeInertia`）；`src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/LocalLanglandsOfLiterature.lean`（`localLanglandsGL_and_prN_of_lit`：对应只用到两张清单中的 \(13\) 条，经 `GlobalTheory.T.local_langlands_of_published`，其余读到的 \(27\) 条用于 PrN）；`src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/Brauer.lean`（`LitLoc` 的 \(23\) 个字段，其中 `llc` 是对应的存在，`dzc` 是深度零尖表示的对应，两者在存档中都没有证明；`LitAut` 的 \(18\) 个字段）。

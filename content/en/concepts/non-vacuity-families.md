@@ -6,7 +6,7 @@ Proposition (what is forced). Let \(\psi\) be a primitive character, \(0<\vareps
 
 (i) the set of scales contains \([Z,Z^{3/2}]\) with \(Z\) arbitrarily large, so it is non-empty and unbounded;
 
-(ii) the arithmetic data at every scale are genuine: the host field is a CM field with Galois group \((\mathbb Z/2)^2\times H\), and the host conditions (E5)(E6) are statements about actual primitive Dirichlet characters \(\xi(\tfrac\cdot q)^\beta(\tfrac\cdot d)^\alpha\) at the actual point \(x\): \(|\widehat G_\chi(x)|\le x^{1/2+\varepsilon}\) and \(|\tfrac{L'}L(1,\chi)|\le4\log x\);
+(ii) the arithmetic data at every scale are genuine: the host field is a CM field with Galois group \((\mathbb Z/2)^2\times H\), and the host conditions (E5)(E6) are statements about actual primitive Dirichlet characters \(\xi(\tfrac\cdot q)^i(\tfrac\cdot d)^j\) with \((i,j)\ne(0,0)\) at the actual point \(x\): \(|\widehat G_\chi(x)|\le x^{1/2+\varepsilon}\) and \(|\tfrac{L'}L(1,\chi)|\le4\log x\);
 
 (iii) the ranks are forced by the scale: \(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\), \(\sqrt{x\delta_1}\le m\le2\sqrt{x\delta_1}\) (so \(m\asymp x^{1/2-\varepsilon/16}\)), \(x^{9/2+10\varepsilon}\le k\le2x^{9/2+10\varepsilon}\).
 

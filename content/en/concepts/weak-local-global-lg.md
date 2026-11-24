@@ -1,12 +1,12 @@
 ## Statement
 
-The weak local–global statement (LG) is the form in which the route uses Galois representations of automorphic representations. Its model is the theorem on Galois representations of polarised regular algebraic cuspidal representations over CM fields ([[galois-reps-automorphic]]), but it asserts much less. The abbreviation (LG) also names, in the part on finite places, the link condition for the gains ([[link-condition-lg]]); the two are unrelated.
+The weak local–global statement (LG) is the form in which the route uses Galois representations of automorphic representations. Its model is the theorem on Galois representations of polarised regular algebraic cuspidal representations over CM fields ([[galois-reps-automorphic]]), but it asserts much less. The link condition for the gains in the part on finite places is written \((L_G)\) ([[link-condition-lg]]); it is unrelated to the (LG) here.
 
 ### Objects
 
 Let \(E\) be a CM field with maximal totally real subfield \(E^+\) and complex conjugation \(c\). \(A_0(E,a)\) is the set of cuspidal automorphic representations of \(\mathrm{GL}_a(\mathbb A_E)\): irreducible \((\mathfrak g,K_\infty)\times\mathrm{GL}_a(\mathbb A_f)\)-stable subspaces of the space of smooth cusp forms of moderate growth, as in the standard definition ([[automorphic-forms-adelic]]). A **local component** of \(\pi\) at a finite place \(w\) is an irreducible smooth representation \(\sigma\) with a non-zero intertwining map to \(\pi\); write \(\sigma'=\sigma\otimes|\det|^{(1-a)/2}\). The infinitesimal character of \(\pi\) at an embedding \(\tau\colon E\to\mathbb C\) is a multiset of \(a\) complex numbers. \((\pi,\chi)\) is a **polarised pair** if \(\chi\) is a Hecke character of \(E^+\) with \(\chi_v(-1)=(-1)^a\) at every real place \(v\) and \(\pi^\vee\cong\pi^c\otimes(\chi\circ N_{E/E^+}\circ\det)\) ([[regular-algebraic-representations]]).
 
-For a continuous representation \(r\colon G_E\to\mathrm{GL}_a(\bar{\mathbb Q}_\ell)\) and \(\iota\colon\bar{\mathbb Q}_\ell\cong\mathbb C\), put \(x_w=\iota\,\mathrm{WD}(r|_{G_{E_w}})^{F\text{-ss}}\) at \(w\nmid\ell\) ([[weil-deligne-representations]]); at \(w\mid\ell\), \(x_w^{\mathrm{pst}}\) is the Weil–Deligne representation given by \(D_{\mathrm{pst}}\) ([[de-rham-crystalline-semistable]]). A **partial reciprocity map** is a map \(\mathrm{rc}\) satisfying the laws (R1)–(R8) of the partial local Langlands statement ([[partial-llc]]).
+For a continuous representation \(r\colon G_E\to\mathrm{GL}_a(\bar{\mathbb Q}_\ell)\) and \(\iota\colon\bar{\mathbb Q}_\ell\cong\mathbb C\), put \(x_w=\iota\,\mathrm{WD}(r|_{G_{E_w}})^{F\text{-ss}}\) at \(w\nmid\ell\) ([[weil-deligne-representations]]); at \(w\mid\ell\), \(x_w^{\mathrm{pst}}\) is the Weil–Deligne representation given by \(D_{\mathrm{pst}}\) ([[de-rham-crystalline-semistable]]). A **partial reciprocity map** is a map \(\mathrm{rc}\) satisfying laws 1–8 of the partial local Langlands statement ([[partial-llc]]).
 
 Definition (weak compatibility). Weil–Deligne representations \(x\) and \(y\) are **weakly compatible** if: (i) \(\dim x=\dim y\); (ii) if the Weil group image of \(y\) is abelian and \(N_y=0\), then \(x\cong y\); (iii) if \(E_w\cong\mathbb Q_p\) (a continuous isomorphism) with \(a=1\) or \(p>16a^2\), \(y\) is tame, \(N_y=0\), and \(y\) is **squarefree** (the eigenvalues of multiplicity \(\ge2\) of a tame inertia generator are roots of unity of order dividing \(q-1\)), then \(N_x=0\) and \(x\) and \(y\) have the same characteristic polynomial at every element of inertia.
 
@@ -27,7 +27,7 @@ The conditions at \(w\mid\ell\) are not written for Fontaine's concrete period r
 
 ### Mechanism
 
-In the code, (LG) is derived from the geometric statement (Geo) and the existence of theta lifts between definite unitary groups: the Galois representations of forms on definite unitary groups of odd rank come from cohomology and \(\ell\)-adic limits, even rank is reduced to odd rank by theta lifts, descent passes to \(\mathrm{GL}_a\), and (R1), (R2) are added at the bad places. The seven stages are on [[lg-construction-architecture]].
+In the code, (LG) is derived from the geometric statement (Geo) and the existence of theta lifts between definite unitary groups: the Galois representations of forms on definite unitary groups of odd rank come from cohomology and \(\ell\)-adic limits, even rank is reduced to odd rank by theta lifts, descent passes to \(\mathrm{GL}_a\), and (R1), (R2) are added at the bad places. These two are statements at the bad places ([[bad-places-r1-r2]]), neither laws 1 and 2 nor the interface statements R1, R2. The seven stages are on [[lg-construction-architecture]].
 
 ### Place in the route
 
@@ -39,7 +39,7 @@ The statement of (LG) has been read in full, and the above is its content; it is
 
 ## Examples
 
-\(a=1\). \(\pi\) is a Hecke character of \(E\), its local component is \(\pi_w\), and \(\mathrm{rc}(\sigma')=\sigma'\circ\operatorname{Art}^{-1}\) (law (R2)) is abelian with \(N=0\); so (ii) gives full compatibility at every \(w\nmid\ell\): \(r\) is the \(\ell\)-adic character attached to the algebraic Hecke character.
+\(a=1\). \(\pi\) is a Hecke character of \(E\), its local component is \(\pi_w\), and \(\mathrm{rc}(\sigma')=\sigma'\circ\operatorname{Art}^{-1}\) (law 2) is abelian with \(N=0\); so (ii) gives full compatibility at every \(w\nmid\ell\): \(r\) is the \(\ell\)-adic character attached to the algebraic Hecke character.
 
 Three local situations for \(a=2\). Where \(\pi_w\) is unramified, \(\sigma'\) is an unramified principal series, \(\mathrm{rc}(\sigma')\) is a sum of two unramified characters, and (ii) says that \(r\) is unramified at \(w\) with Frobenius eigenvalues the normalised Satake parameters, as strong as the literature. Where \(\pi_w\) is a twist of the Steinberg representation, \(\mathrm{rc}(\sigma')\) is a twist of \(\mathrm{Sp}(2)\) with \(N\ne0\); neither (ii) nor (iii) applies, and (LG) asserts only that the dimension is \(2\); the theorem of the literature asserts \(N\ne0\) there ([[local-langlands-gln]]). Where \(E_w\cong\mathbb Q_p\) and \(\pi_w\) is a depth-zero cuspidal representation, the parameter is tame, squarefree and has \(N=0\); for \(p=3\), \(16a^2=64>3\), (iii) does not apply and only the dimension is asserted; for \(p=67\), (iii) applies and asserts \(N=0\) with inertial characteristic polynomial \((X-\theta(z))(X-\theta(z)^{67})\).
 

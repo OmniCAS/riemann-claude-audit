@@ -5,19 +5,19 @@ The notation is that of [[seven-inequalities]] and [[divisibility-link-condition
 \bar\eta_j=\sum_{w\ \text{twisted}}\ell_w\,e_w\,\eta_j(w).
 \]
 
-The \(\text{Ш}\) terms. Let \(E\) be the host field of the member and \(t\) the cut-off of the twists (on the route \(t=\lfloor x^{401}\rfloor\)). For a prime \(\ell\) and \(1\le e<t\), \(\text{Ш}_\ell(E,e)\) is the Tate–Shafarevich group of the Tate twist \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\) over \(E\) ([[sha-of-tate-twist]]). Put
+The \(\text{Ш}\) terms. Let \(E\) be the host field of the member and \(t\) the rank parameter of the chain ([[rank-scale-relation]]), which is also the upper limit of the twists; the relation between ranks and scale gives \(t\le x^{400}\), so these twists lie in the range \(1\le i<\lfloor x^{401}\rfloor\) of the \(\text{Ш}\) window bound (V) ([[sha-budget]]). For a prime \(\ell\) and \(1\le i<t\), \(\text{Ш}_\ell(E,i)\) is the Tate–Shafarevich group of the Tate twist \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) over \(E\) ([[sha-of-tate-twist]]). Put
 \[
-vv(\ell)=\log\ell\sum_{1\le e<t}\operatorname{len}_{\mathbb Z_\ell}\text{Ш}_\ell(E,e),\qquad V=\sum_\ell vv(\ell).
+vv(\ell)=\log\ell\sum_{1\le i<t}\operatorname{len}_{\mathbb Z_\ell}\text{Ш}_\ell(E,i),\qquad V=\sum_\ell vv(\ell).
 \]
-The **finiteness condition** (SF) asks that these groups be finite for all primes \(\ell\) and \(1\le e<t\).
+The **finiteness condition** (SF) asks that these groups be finite for all primes \(\ell\) and \(1\le i<t\).
 
 Definition (the link condition (LN)). A family satisfies **(LN)** if there are constants \(C,x_0\) such that for every \(x\ge x_0\), every member at scale \(x\) satisfying (SF), and every lift \(j\): if the series \(V\) converges, then
 \[
-\bar\eta_j\le d_{Z,0}(j)\Bigl(C\bigl(f\,m\,b\,L^2+N_c(\log x)^2\bigr)+V\Bigr),
+\bar\eta_j\le d_{Z_0}(j)\Bigl(C\bigl(f\,m\,b\,L^2+N_c(\log x)^2\bigr)+V\Bigr),
 \]
-where \(d_{Z,0}(j)\) is a rank at step \(j\). A family satisfies the **defect bound** (DB) if there are constants \(C',x_0\) with \(\bar\eta_j\le D_0\,C'x^\varepsilon(B_0+N_c)\) in the same range, \(D_0\) being the rank at level \(0\). (HV) is the \(\text{Ш}\) window bound in the form used on families: (SF) holds and \(V\le\sqrt b\) ([[sha-window-bound-v]]).
+where \(d_{Z_0}(j)\) is a rank at step \(j\). A family satisfies the **defect bound** (DB) if there are constants \(C',x_0\) with \(\bar\eta_j\le D_0\,C'x^\varepsilon(B_0+N_c)\) in the same range, \(D_0\) being the rank at level \(0\). (HV) is the \(\text{Ш}\) window bound in the form used on families: (SF) holds and \(V\le\sqrt b\) ([[sha-window-bound-v]]).
 
-Proposition 1 (the defect bound from (HV)). Let \(\varepsilon>0\) and let the family satisfy (HV), (LN) with constant \(C\), and \(d_{Z,0}(j)=D_0\) for every lift. Then the family satisfies (DB) with constant \(|C|+1\).
+Proposition 1 (the defect bound from (HV)). Let \(\varepsilon>0\) and let the family satisfy (HV), (LN) with constant \(C\), and \(d_{Z_0}(j)=D_0\) for every lift. Then the family satisfies (DB) with constant \(|C|+1\).
 
 Theorem (the loss at the twisted places, as the route claims it). The families constructed by the route satisfy (LN); more precisely, (LN) is closed on the design class, and it is the component \(N_{\mathrm{LN}}\) of the master hypothesis list ([[master-hypothesis-list]]). This is a theorem in the code, traced here only to its statement and the structure of its proof {{status:unverified}}.
 
@@ -27,7 +27,7 @@ Proof of Proposition 1. By (HV), (SF) holds, \(V\) converges, and \(V\le\sqrt b\
 \[
 C\bigl(f\,m\,b\,L^2+N_c(\log x)^2\bigr)\le|C|\,y\,(B_0+N_c).
 \]
-Also \(f\,m\,y\ge1\), so \(V\le b\le B_0\le y(B_0+N_c)\). Substituting in (LN) and using \(d_{Z,0}(j)=D_0\) gives \(\bar\eta_j\le D_0(|C|+1)\,x^\varepsilon(B_0+N_c)\). ∎
+Also \(f\,m\,y\ge1\), so \(V\le b\le B_0\le y(B_0+N_c)\). Substituting in (LN) and using \(d_{Z_0}(j)=D_0\) gives \(\bar\eta_j\le D_0(|C|+1)\,x^\varepsilon(B_0+N_c)\). ∎
 
 ### Mechanism
 
@@ -44,7 +44,7 @@ On a Wach module, \(\gamma-1\) acts on \(\pi^kN/\pi^{k+1}N\) by \(\chi(\gamma)^k
 
 ### Place in the route
 
-The defect bound (DB) enters the conditional form of the divisibility link condition: if (DB) and a covering condition on the twisted places hold, then \((L_{\mathrm{DIV}})\) holds ([[divisibility-link-condition]]), which supports (A3) and (A4) of the accounting ([[seven-inequalities]]). Proposition 1 is one of the two places where the \(\text{Ш}\) window bound enters the family argument; the other is the supply of hosts ([[sha-budget]]). (LN) itself is a component of the master hypothesis list, which requires it to be closed on the design class ([[master-hypothesis-list]]). On the final route it is derived from a set of “Galois preconditions” of each member, facts of the family, and a separate bound at \(\ell=2,3\); the literature inputs of this proof are Fontaine's basic properties of \(B_{\mathrm{cris}}\), global Artin reciprocity, the local Bloch–Kato theory, local Tate duality, the local Euler characteristic, local finiteness, and the Bhatt–Scholze theorem on crystalline lattices ([[de-rham-crystalline-semistable]], [[lit-bhatt-scholze-integral]]). This half of the final theorem is also where the open literature statements \(O\) are used, two of whose components are the weak local–global statement (LG) ([[weak-local-global-lg]]).
+The defect bound (DB) enters the conditional form of the divisibility link condition: if (DB) and a covering condition on the twisted places hold, then \((L_{\mathrm{DIV}})\) holds ([[divisibility-link-condition]]), which supports (A3) and (A4) of the accounting ([[seven-inequalities]]). Proposition 1 is one of the two places where the \(\text{Ш}\) window bound enters the family argument; the other is the supply of hosts ([[sha-budget]]). (LN) itself is a component of the master hypothesis list, which requires it to be closed on the design class ([[master-hypothesis-list]]). On the final route it is derived from a set of “Galois preconditions” of each member, facts of the family, and a separate bound at \(\ell=2,3\); the literature inputs of this proof are Fontaine's basic properties of \(B_{\mathrm{cris}}\), global Artin reciprocity, the local Bloch–Kato theory, local Tate duality, the local Euler characteristic, local finiteness, and the Bhatt–Scholze theorem on crystalline lattices ([[de-rham-crystalline-semistable]], [[lit-de-rham-pst]]). This half of the final theorem is also where the open literature statements \(O\) are used, two of whose components are the weak local–global statement (LG) ([[weak-local-global-lg]]).
 
 ### How far it has been traced
 
@@ -66,4 +66,4 @@ The loss at the twisted places is part of the “loss bounds” of the load-bear
 - paper-jaswal-zenodo §5, Table 1 (no published source for the bound was found).
 - paper-rubinstein-zeta §III.9 (equation (III.257); the identification of \(\eta_j(w)\) with a defect of lattice indices is not established in the declarations read).
 - Congruence modules and Selmer groups: Wiles 1995; Lenstra 1995. Wach modules: Wach 1996; Berger 2004.
-- alpoge-lean-archive: `src/Formalism/SharpRestriction/GlobalTheoremInputs.lean` (`etaSum`, `vvTerm`, `ShaFinOdd`, `LinkN_at`, `LinkN`, `DIVinN_at`, `DIVinN`, `LinkEta`); `src/Development/AutomorphicArithmetic/CharacterBoxes/DivinNOfHypV.lean` (`HypV`, `vvRecord`, `divinN_at`, `divinN_of_hypV`); `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/LinkNFam.lean` (`linkN_of_twGood_galoisPreconditions`, `linkN_of_boundAtTwoThree_slot`); `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean` (`published_results_local`: the literature inputs of this proof); `src/Formalism/SharpRestriction/LevelLetterCocycles/LiftingTheory.lean` (`coreWA`).
+- alpoge-lean-archive: `src/Formalism/SharpRestriction/GlobalTheoremInputs.lean` (`etaSum`, `vvTerm` (the sum over \(1\le i<t\), where \(t\) is the chain rank `Ranks.t` of the rank data), `ShaFinOdd`, `LinkN_at`, `LinkN`, `DIVinN_at`, `DIVinN`, `LinkEta`); `src/Development/AutomorphicArithmetic/CharacterBoxes/DivinNOfHypV.lean` (`HypV`, `vvRecord`, `divinN_at`, `divinN_of_hypV`); `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/LinkNFam.lean` (`linkN_of_twGood_galoisPreconditions`, `linkN_of_boundAtTwoThree_slot`); `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean` (`published_results_local`: the literature inputs of this proof); `src/Formalism/SharpRestriction/LevelLetterCocycles/LiftingTheory.lean` (`coreWA`).

@@ -8,7 +8,7 @@
 
 ### 分圆特征与 Tate 扭
 
-设 \(K\) 是特征 \(0\) 的域，\(\ell\) 是素数。\(G_K\) 作用在 \(\ell\) 幂次单位根上，\(\sigma(\zeta)=\zeta^{\chi_{\mathrm{cyc}}(\sigma)}\)，这定义了连续同态 \(\chi_{\mathrm{cyc}}\colon G_K\to\mathbb Z_\ell^\times\)，称为 \(\ell\) 进**分圆特征**。对 \(n\in\mathbb Z\)，\(\mathbb Z_\ell(n)\) 是 \(\mathbb Z_\ell\) 带上作用 \(\sigma\cdot x=\chi_{\mathrm{cyc}}(\sigma)^nx\)；对 \(\mathbb Z_\ell\) 模 \(M\)，\(M(n)=M\otimes_{\mathbb Z_\ell}\mathbb Z_\ell(n)\) 称为 \(M\) 的 \(n\) 次 **Tate 扭**。于是 \(\mathbb Z/\ell^r(1)=\mu_{\ell^r}\)，\(\mathbb Q_\ell/\mathbb Z_\ell(1)=\mu_{\ell^\infty}\)，而这一部反复出现的离散模是 \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\)：\(\sigma\) 作用为乘以 \(\chi_{\mathrm{cyc}}(\sigma)^{-e}\)。它的 Pontryagin 对偶的 Tate 扭是 \(\operatorname{Hom}(\mathbb Q_\ell/\mathbb Z_\ell(-e),\mu_{\ell^\infty})=\mathbb Z_\ell(e+1)\)。
+设 \(K\) 是特征 \(0\) 的域，\(\ell\) 是素数。\(G_K\) 作用在 \(\ell\) 幂次单位根上，\(\sigma(\zeta)=\zeta^{\chi_{\mathrm{cyc}}(\sigma)}\)，这定义了连续同态 \(\chi_{\mathrm{cyc}}\colon G_K\to\mathbb Z_\ell^\times\)，称为 \(\ell\) 进**分圆特征**。对 \(n\in\mathbb Z\)，\(\mathbb Z_\ell(n)\) 是 \(\mathbb Z_\ell\) 带上作用 \(\sigma\cdot x=\chi_{\mathrm{cyc}}(\sigma)^nx\)；对 \(\mathbb Z_\ell\) 模 \(M\)，\(M(n)=M\otimes_{\mathbb Z_\ell}\mathbb Z_\ell(n)\) 称为 \(M\) 的 \(n\) 次 **Tate 扭**。于是 \(\mathbb Z/\ell^r(1)=\mu_{\ell^r}\)，\(\mathbb Q_\ell/\mathbb Z_\ell(1)=\mu_{\ell^\infty}\)，而这一部反复出现的离散模是 \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\)：\(\sigma\) 作用为乘以 \(\chi_{\mathrm{cyc}}(\sigma)^{-i}\)。它的 Pontryagin 对偶的 Tate 扭是 \(\operatorname{Hom}(\mathbb Q_\ell/\mathbb Z_\ell(-i),\mu_{\ell^\infty})=\mathbb Z_\ell(i+1)\)。
 
 ### 这一部用到的性质
 
@@ -30,13 +30,13 @@
 
 ## 例子
 
-设 \(\ell\) 是奇素数，\(\Gamma=\mathbb Z_\ell^\times\)，它是射有限循环群，取拓扑生成元 \(\gamma\)。对 \(W_e=\mathbb Q_\ell/\mathbb Z_\ell(-e)\)（\(\Gamma\) 经恒等映射作为 \(\chi_{\mathrm{cyc}}\) 作用），\(H^0(\Gamma,W_e)=\ker(\gamma^{-e}-1)\)，\(H^1(\Gamma,W_e)=W_e/(\gamma^{-e}-1)W_e\)。若 \(e\ne0\)，\(u=\gamma^{-e}-1\) 是 \(\mathbb Z_\ell\) 中的非零元，而 \(\mathbb Q_\ell/\mathbb Z_\ell\) 可除，所以 \(H^1=0\)；\(H^0\) 是 \(\mathbb Z/\ell^{v_\ell(u)}\)。若 \((\ell-1)\nmid e\)，\(u\) 是单位，\(H^0=0\)；若 \((\ell-1)\mid e\)，\(v_\ell(u)=1+v_\ell(e)\)，例如 \(\ell=5\)、\(e=4\) 时 \(H^0=\mathbb Z/5\)。这个区别决定了下面许多计算中 \((\ell-1)\mid e\) 的情形要单独处理（[[tate-shafarevich-groups]]）。
+设 \(\ell\) 是奇素数，\(\Gamma=\mathbb Z_\ell^\times\)，它是射有限循环群，取拓扑生成元 \(\gamma\)。对 \(W_i=\mathbb Q_\ell/\mathbb Z_\ell(-i)\)（\(\Gamma\) 经恒等映射作为 \(\chi_{\mathrm{cyc}}\) 作用），\(H^0(\Gamma,W_i)=\ker(\gamma^{-i}-1)\)，\(H^1(\Gamma,W_i)=W_i/(\gamma^{-i}-1)W_i\)。若 \(i\ne0\)，\(u=\gamma^{-i}-1\) 是 \(\mathbb Z_\ell\) 中的非零元，而 \(\mathbb Q_\ell/\mathbb Z_\ell\) 可除，所以 \(H^1=0\)；\(H^0\) 是 \(\mathbb Z/\ell^{v_\ell(u)}\)。若 \((\ell-1)\nmid i\)，\(u\) 是单位，\(H^0=0\)；若 \((\ell-1)\mid i\)，\(v_\ell(u)=1+v_\ell(i)\)，例如 \(\ell=5\)、\(i=4\) 时 \(H^0=\mathbb Z/5\)。这个区别决定了下面许多计算中 \((\ell-1)\mid i\) 的情形要单独处理（[[tate-shafarevich-groups]]）。
 
-Kummer 理论的一个例子：\(H^1(G_{\mathbb Q},\mu_2)=\mathbb Q^\times/\mathbb Q^{\times2}\)，\(-1\) 的类对应 \(\mathbb Q(i)\) 的二次特征，\(5\) 的类对应 \(\mathbb Q(\sqrt5)\)。
+Kummer 理论的一个例子：\(H^1(G_{\mathbb Q},\mu_2)=\mathbb Q^\times/\mathbb Q^{\times2}\)，\(-1\) 的类对应 \(\mathbb Q(\sqrt{-1})\) 的二次特征，\(5\) 的类对应 \(\mathbb Q(\sqrt5)\)。
 
 ## 在本问题中的作用
 
-[Tate–Shafarevich 群的窗口界](#/book/gal-sha)一章的对象是数域 \(F\) 在 \(\ell\) 之外不分歧的 Galois 群 \(G_{F,S_\ell}\) 系数在 \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\) 中的连续上同调（[[sha-of-tate-twist]]）；这条路线的代码也用连续上链定义上同调。(b) 用来把 \(\mathbb Q\) 上的类单射地送到宿主域上，(d) 与 (c) 把宿主域上的群分解成 \(\operatorname{Gal}(E/\mathbb Q)\) 的特征分量并化到 \(\mathbb Q\) 上（[[sign-decomposition]]、[[plus-part-bound-p]]），对偶 \(\mathbb Z_\ell(e+1)\) 是 Poitou–Tate 对偶的另一侧（[[poitou-tate-duality]]）。减部界的证明用到 Kummer 理论（[[minus-part-bound-m]]）。
+[Tate–Shafarevich 群的窗口界](#/book/gal-sha)一章的对象是数域 \(F\) 在 \(\ell\) 之外不分歧的 Galois 群 \(G_{F,S_\ell}\) 系数在 \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) 中的连续上同调（[[sha-of-tate-twist]]）；这条路线的代码也用连续上链定义上同调。(b) 用来把 \(\mathbb Q\) 上的类单射地送到宿主域上，(d) 与 (c) 把宿主域上的群分解成 \(\operatorname{Gal}(E/\mathbb Q)\) 的特征分量并化到 \(\mathbb Q\) 上（[[sign-decomposition]]、[[plus-part-bound-p]]），对偶 \(\mathbb Z_\ell(i+1)\) 是 Poitou–Tate 对偶的另一侧（[[poitou-tate-duality]]）。减部界的证明用到 Kummer 理论（[[minus-part-bound-m]]）。
 
 ## 出处
 

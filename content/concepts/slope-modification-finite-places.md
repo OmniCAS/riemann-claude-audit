@@ -52,7 +52,7 @@
 
 ## 在本问题中的作用
 
-这是记账中局部项的来源。[链的记账](#/book/part-chain)把有限位 \(w\) 处的指数 \(y\) 换算成斜率贡献 \(\sigma(w,y)=2\ell_we_wy\)，(d) 说明在 \(p\) 上方的各位合起来恰好是 \(2y\log p\)，与惰性素数恒等式中每个惰性素数的因子 \(2\log p\) 相配（[[inert-prime-identity]]）。路线把一个词 \(u\) 的源格定义为基本格的一个子格 \(\Lambda_u\) 在各个有增益的位处放大的结果，\(N_u=\prod_w\mathfrak p_w^{-\lfloor e_ws_u(w)\rfloor}\Lambda_u\)，于是增益按 (c) 直接进入 \(N_u\) 的斜率，这就是 [[slope-modification-finite-places]] 与不等式 (A2)（[[seven-inequalities]]）。推论 2 是“可除性对大小”（[[divisibility-versus-size]]）在路线单位下的形式。
+这是记账中局部项的来源。[链的记账](#/book/part-chain)把有限位 \(w\) 处的指数 \(y\) 换算成斜率贡献 \(\sigma(w,y)=2\ell_we_wy\)，(d) 说明在 \(p\) 上方的各位合起来恰好是 \(2y\log p\)，与惰性素数恒等式中每个惰性素数的因子 \(2\log p\) 相配（[[inert-prime-identity]]）。路线把一个词 \(u\) 的源格定义为基本格的一个子格 \(\Lambda_u\) 在各个有增益的位处放大的结果，\(N_u=\prod_w\mathfrak p_w^{-\lfloor e_ws_u(w)\rfloor}\Lambda_u\)，于是增益按 (c) 直接进入 \(N_u\) 的斜率，这就是[[divisibility-link-condition]]的引理 2 与不等式 (A2)（[[seven-inequalities]]）。推论 2 是“可除性对大小”（[[divisibility-versus-size]]）在路线单位下的形式。
 
 ## 出处
 

@@ -6,24 +6,24 @@
 
 1. 局部联系：记录中每个词的秩、水平、斜率、高度、局部项，以及 \(\mu(R^\vee)\)、增益 \(\Gamma\)、有限位上的和 \(\Phi\)、缺陷 \(\delta\)，是成员的实际格 \(N_u,M_u,R\) 的不变量；
 2. 节点的等同：系数域中代码为 \(g\in\{\pm1\}^2\times A\) 的位上的记录节点，等于成员 \(pt(u_0)\) 在同一代码处的节点 \(w_{u_0,j}\)，也就是把位与宿主的 Galois 群元素等同起来；
-3. 识别 (Id)（[[gap-bound-top-inequality]]）：记录的顶权重与节点就是算术联系中的 \(a\) 与 \(w\)，\(\gamma_{\mathcal D}=\gamma\)，\(L_{pL}=\operatorname{Re}\ell(\chi_C)\)，并且对每个平移 \(u_0\)，
+3. 识别 (Id)（[[gap-bound-top-inequality]]）：记录的顶权重与节点就是算术联系中的 \(a\) 与 \(w\)，\(\gamma_{\mathcal D}=\gamma\)，\(\lambda_1=\operatorname{Re}\ell(\chi_C)\)，并且对每个平移 \(u_0\)，
 \[
-\mathrm{ASK}_{\mathcal D}(u_0)=\sum_{t\in T}\sum_{j=1}^m\mathrm{ASK}\bigl(a_t,t,w_{u_0,j}\bigr).
+\mathrm{ASK}_{\mathcal D}(u_0)=\sum_{\tau\in T}\sum_{j=1}^m\mathrm{ASK}\bigl(a_\tau,\tau,w_{u_0,j}\bigr).
 \]
 
 此外，算术联系还说 \(T\) 是宿主的顶集、\(T_2\) 由 \(A_0\) 中的“数字”组成、\(\ell(\psi)=\tfrac{L'}L(1,\chi)\)；它们不属于识别，但 (Id) 通过 \(T\) 与 \(\ell\) 用到它们。
 
-命题（识别在哪里被使用）。(I) 的证明丢掉局部联系、节点的等同、点联系、全局联系、整值权重与 \(x\) 处的值，保留 \(T\)、\(T_2\) 与 \(\ell\) 的上述描述、(Id) 与其余数的条件（[[window-inequality-on-families]]的引理）。(Id) 恰好用在一步：簿记引理给出 \(\mathrm{ASK}_{\mathcal D}(u_0)\le\mathrm{Main}_{\mathcal D}(u_0)+\mathcal R\)，(Id) 把左边换成宿主的惰性素数上的和、把 \(\mathrm{Main}_{\mathcal D}\) 换成算术的主项，于是由[[balance-identity]]，左右之差就是间隙 \(\sum_{t,j}\operatorname{Re}\mathrm{De}(a_t,t,w_{u_0,j})\)（[[gap-bound-top-inequality]]）。此后只用到宿主的算术。
+命题（识别在哪里被使用）。(I) 的证明丢掉局部联系、节点的等同、点联系、全局联系、整值权重与 \(x\) 处的值，保留 \(T\)、\(T_2\) 与 \(\ell\) 的上述描述、(Id) 与其余数的条件（[[window-inequality-on-families]]的引理）。(Id) 恰好用在一步：簿记引理给出 \(\mathrm{ASK}_{\mathcal D}(u_0)\le\mathrm{Main}_{\mathcal D}(u_0)+\mathcal R\)，(Id) 把左边换成宿主的惰性素数上的和、把 \(\mathrm{Main}_{\mathcal D}\) 换成算术的主项，于是由[[balance-identity]]，左右之差就是间隙 \(\sum_{\tau,j}\operatorname{Re}\mathrm{De}(a_\tau,\tau,w_{u_0,j})\)（[[gap-bound-top-inequality]]）。此后只用到宿主的算术。
 
 证明：在单点处的窗口不等式中，簿记引理只涉及记录的数，平衡恒等式只涉及宿主的数；两者之间的连接是 (Id)，以及它所用的 \(T\) 与 \(\ell\) 与宿主一致。局部联系与节点的等同在这里都不出现。∎
 
 两件事都不能少。没有 (Id)，簿记引理界住的是一个与素数无关的数。有了 (Id) 而没有局部联系，由数据补全，只要惰性素数上的和满足 \(\mathrm{ASK}\le\mathrm{Main}+\)误差，就有满足全部十一条假设的记录，(I) 的假设就与它的结论一样强 {{status:code-review}}。论证的内容在于两者同时成立：满足十一条假设的数是实际格的不变量，而记录的和是实际的素数和。
 
-在哪里被声称兑现。路线在[[global-link-proof]]中构造 (TC) 的见证：记录取基成员自己的格与宿主的数，所以局部联系由构造成立；记录中的和取为惰性位处局部二次部分之和，归档对每个族证明了它等于宿主的惰性素数上的和；算术联系来自宿主框架的编码。识别真正起作用的地方是损失 (A1)：它把记录的和与格的增益 \(\Gamma\) 比较，需要增益在每个惰性位处支配局部的 von Mangoldt 类和，这是链接条件 (LG) 与小份额损失论证（[[link-condition-lg]]、[[link-condition-lg]]）。
+在哪里被声称兑现。路线在[[global-link-proof]]中构造 (TC) 的见证：记录取基成员自己的格与宿主的数，所以局部联系由构造成立；记录中的和取为惰性位处局部二次部分之和，归档对每个族证明了它等于宿主的惰性素数上的和；算术联系来自宿主框架的编码。识别真正起作用的地方是损失 (A1)：它把记录的和与格的增益 \(\Gamma\) 比较，需要增益在每个惰性位处支配局部的 von Mangoldt 类和，这是链接条件 \((L_G)\) 与小份额损失论证（[[link-condition-lg]]）。
 
 ## 例子
 
-二次情形：宿主取 \(\mathbb Q(\sqrt{-7})\)，\(a=10\)，节点 \(w=1\)。由[[inert-prime-identity]]的例子，左边的和（惰性素数，连同分歧素数 \(7\) 处的一项）是 \(S=9.1797\)，主项是 \(7.4101\)，两者之差 \(1.7696=w\,(G-G_\chi)(10)\)。若一个记录把自己的和写成 \(S_{\mathcal D}=7.4101\)，簿记引理的结论 \(S_{\mathcal D}\le\mathrm{Main}+\mathcal R\) 对任何 \(\mathcal R\ge0\) 都成立，什么也没说。(Id) 迫使 \(S_{\mathcal D}=9.1797\)，结论变成 \(w\,(G-G_\chi)(a/w)\le\mathcal R\)：这是一个关于素数的不等式，在这个例子里左边是 \(1.7696\)。路线中节点与顶有很多个，同一机制给出 \(G-G_\chi\) 在许多点 \(a_t/w\) 处取值的加权和的上界。
+二次情形：宿主取 \(\mathbb Q(\sqrt{-7})\)，\(a=10\)，节点 \(w=1\)。由[[inert-prime-identity]]的例子，左边的和（惰性素数，连同分歧素数 \(7\) 处的一项）是 \(S=9.1797\)，主项是 \(7.4101\)，两者之差 \(1.7696=w\,(G-G_\chi)(10)\)。若一个记录把自己的和写成 \(S_{\mathcal D}=7.4101\)，簿记引理的结论 \(S_{\mathcal D}\le\mathrm{Main}+\mathcal R\) 对任何 \(\mathcal R\ge0\) 都成立，什么也没说。(Id) 迫使 \(S_{\mathcal D}=9.1797\)，结论变成 \(w\,(G-G_\chi)(a/w)\le\mathcal R\)：这是一个关于素数的不等式，在这个例子里左边是 \(1.7696\)。路线中节点与顶有很多个，同一机制给出 \(G-G_\chi\) 在许多点 \(a_\tau/w\) 处取值的加权和的上界。
 
 ## 证据与范围
 
@@ -40,7 +40,7 @@
 
 ## 在本问题中的作用
 
-识别是格与素数之间唯一的桥：前面各部的不等式都是关于格的，[[balance-identity]]与特征平均都是关于素数的，(Id) 把两者接起来。它与扭特征的平方根界、可除性与损失界、\(\text{Ш}\) 窗口界的正部并列为论证的承重点（[[load-bearing-a-twisted-bounds]]、[[load-bearing-b-divisibility]]、[[load-bearing-d-sha-plus]]）。在 Lean 内核的意义下，整个依赖闭包已由他人检查；这里的“未追踪”指的是还没有一份可读的完整证明说明实际构造的数据满足识别。
+识别是格与素数之间唯一的桥：前面各部的不等式都是关于格的，[[balance-identity]]与特征平均都是关于素数的，(Id) 把两者接起来。它与扭特征的平方根界、可除性与损失界、\(\text{Ш}\) 窗口界的加部并列为论证的承重点（[[load-bearing-a-twisted-bounds]]、[[load-bearing-b-divisibility]]、[[load-bearing-d-sha-plus]]）。在 Lean 内核的意义下，整个依赖闭包已由他人检查；这里的“未追踪”指的是还没有一份可读的完整证明说明实际构造的数据满足识别。
 
 ## 出处
 

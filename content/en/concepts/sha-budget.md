@@ -45,6 +45,6 @@ The budget is generous on both sides. On one side, the allowance \(x^{\varepsilo
 ## Sources
 
 - paper-adriazola-route §6 (R4: the bound \(\sqrt b\) for the lengths of \(\text{Ш}\)), §9.3 item 8.
-- paper-jaswal-zenodo §3.8 (the weighted lengths of \(\text{Ш}\) over \(1\le e<t\) bounded by \(\sqrt b\), \(t\le x^{400}\)), §5.1.
+- paper-jaswal-zenodo §3.8 (the weighted lengths of \(\text{Ш}\) over \(1\le i<t\) bounded by \(\sqrt b\), \(t\le x^{400}\)), §5.1.
 - paper-rubinstein-zeta §III.9.
 - alpoge-lean-archive: `Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean` (`VVle`, `VAt`); `Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean` (`VVle H.E t (Real.sqrt s.b)` in `GChi`); `Formalism/GaloisCohomology/Statement.lean` (`shaLen`, `LData`); `Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean` (the use of \(t\le x^{400}\)); `Formalism/SharpRestriction/GlobalTheoremInputs.lean` (`LinkN_at`, that is (LN); `vvTerm`; `DIVinN_at`, that is (DB)); `Development/AutomorphicArithmetic/CharacterBoxes/DivinNOfHypV.lean` (`HypV`, `divinN_at`, `divinN_of_hypV`).

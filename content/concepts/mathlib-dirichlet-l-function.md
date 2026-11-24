@@ -1,6 +1,6 @@
 ## 定义
 
-在本站固定的 Mathlib 版本中，Dirichlet \(L\) 函数由三层定义给出（逐字，模块见出处）：
+在本书固定的 Mathlib 版本中，Dirichlet \(L\) 函数由三层定义给出（逐字，模块见出处）：
 
 ```lean
 abbrev DirichletCharacter (R : Type*) [CommMonoidWithZero R] (n : ℕ) := MulChar (ZMod n) R
@@ -42,7 +42,7 @@ L(s,\chi_4)=4^{-s}\Bigl(\zeta\bigl(s,\tfrac14\bigr)-\zeta\bigl(s,\tfrac34\bigr)\
 ## 在本问题中的作用
 
 - **(S2)–(S4) 的对象。** 后三条最终陈述都用 `DirichletCharacter.LFunction`，对一切 \(N\ge1\) 与一切模 \(N\) 的特征量化：包括平凡特征（于是 (S2) 含 \(\zeta\) 的半平面非零）与非本原特征（它们在临界带内与诱导它们的本原特征有相同的零点）{{status:code-review}}。数学上的含义与 Euler 因子的讨论在 [[dirichlet-l-function]]、[[final-statement-nonvanishing]] 与 [[final-statement-critical-line-all]] 中。
-- **末端推导用到的性质。** 本站的末端证明用 `LFunction_modOne_eq` 回到 \(\zeta\)，用 `LFunction_changeLevel` 把带内零点转到本原特征，用本原特征的函数方程反射；comparator 接受了这一推导（[[endgame-reduction]]、[[endgame-reduction]]）{{status:certified}}。
+- **末端推导用到的性质。** 本书的末端证明用 `LFunction_modOne_eq` 回到 \(\zeta\)，用 `LFunction_changeLevel` 把带内零点转到本原特征，用本原特征的函数方程反射；comparator 接受了这一推导（[[endgame-reduction]]）{{status:certified}}。
 - **深部陈述。** 开发的深部陈述就是对这个函数的半平面非零：对一切 \(N\ge1\)、一切 \(\chi\) 与 \(\operatorname{Re}s>\tfrac12\)，若 \(\chi\neq1\) 或 \(s\neq1\)，则 `LFunction χ s ≠ 0`（[[zf-statement]]）；它在内核下成立只有第三方报告 {{status:third-party}}。
 
 ## 常见误区
@@ -54,7 +54,7 @@ L(s,\chi_4)=4^{-s}\Bigl(\zeta\bigl(s,\tfrac14\bigr)-\zeta\bigl(s,\tfrac34\bigr)\
 
 ## 出处
 
-- Mathlib（本站固定版本：提交 `0df444a360eaa60ab8c11dca51a86af692955474`，tag v4.33.1）：`Mathlib/NumberTheory/DirichletCharacter/Basic.lean`（`DirichletCharacter`）；`Mathlib/NumberTheory/LSeries/ZMod.lean`（`ZMod.LFunction`、`ZMod.differentiableAt_LFunction`）；`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`（`DirichletCharacter.LFunction`、`LFunction_eq_LSeries`、`differentiableAt_LFunction`、`differentiable_LFunction`、`LFunction_modOne_eq`、`LFunctionTrivChar_eq_mul_riemannZeta`、`LFunction_changeLevel`）；`Mathlib/NumberTheory/LSeries/HurwitzZeta.lean`（`HurwitzZeta.hurwitzZeta`）；`Mathlib/NumberTheory/LSeries/Nonvanishing.lean`（`LFunction_apply_one_ne_zero`）；`Mathlib/Data/ZMod/Defs.lean`（`ZMod`、`ZMod.fintype`）。
+- Mathlib（本书固定版本：提交 `0df444a360eaa60ab8c11dca51a86af692955474`，tag v4.33.1）：`Mathlib/NumberTheory/DirichletCharacter/Basic.lean`（`DirichletCharacter`）；`Mathlib/NumberTheory/LSeries/ZMod.lean`（`ZMod.LFunction`、`ZMod.differentiableAt_LFunction`）；`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`（`DirichletCharacter.LFunction`、`LFunction_eq_LSeries`、`differentiableAt_LFunction`、`differentiable_LFunction`、`LFunction_modOne_eq`、`LFunctionTrivChar_eq_mul_riemannZeta`、`LFunction_changeLevel`）；`Mathlib/NumberTheory/LSeries/HurwitzZeta.lean`（`HurwitzZeta.hurwitzZeta`）；`Mathlib/NumberTheory/LSeries/Nonvanishing.lean`（`LFunction_apply_one_ne_zero`）；`Mathlib/Data/ZMod/Defs.lean`（`ZMod`、`ZMod.fintype`）。
 - Apostol 1976（T. M. Apostol, *Introduction to Analytic Number Theory*, Springer）：用 Hurwitz \(\zeta\) 函数表示与延拓 \(L\) 函数。
 - 本仓库：`lean/Challenge/Final.lean`、`lean/Solution/Endgame.lean`；数值核对脚本 `projects/11-22-riemann-claude-audit/playground/writing/b05-calc/lchi4.py`（mpmath 1.3.0）。
 - 归档：`src/Statements.lean`。

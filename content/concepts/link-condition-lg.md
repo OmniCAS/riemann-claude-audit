@@ -10,11 +10,11 @@
 \]
 其中 \(\operatorname{base}_j(p,o)\) 是轨道 \(o\) 上赋值估计的右边，\(\operatorname{impr}_j\) 是在被服务轨道上改进后的界，\(\operatorname{price}_j\) 是把 Hecke 算子从目标移到源的代价，都由顶的权重与节点写出（[[valuation-estimate-inert]]）；\(p>X''\) 时增益为零，在惰性类素数处若 Frobenius 在框架群中的像平凡，增益也为零。\(\omega(w)\) 与 \(\iota(w)\) 是 [[hecke-nondegeneracy]] 中的两个余长度项。
 
-在 \(p\) 处，顶 \(t\) 与第 \(j\) 次提升的**局部信用**是截断的斜坡和
+在 \(p\) 处，顶 \(\tau\) 与第 \(j\) 次提升的**局部信用**是截断的斜坡和
 \[
-V(j,t,p)=\sum_{\substack{i\ \text{奇},\ i<\lfloor\log_pa_t\rfloor+2}}\max\Bigl(0,\ \frac{a_t}{p^i}-w_{j,t,p,i}\Bigr),
+V(j,\tau,p)=\sum_{\substack{i\ \text{奇},\ i<\lfloor\log_pa_\tau\rfloor+2}}\max\Bigl(0,\ \frac{a_\tau}{p^i}-w_{j,\tau,p,i}\Bigr),
 \]
-\(w_{j,t,p,i}\ge1\) 是记录给定的实数。它不超过 \(\sum_{i\ \text{奇}}a_t/p^i=a_tp/(p^2-1)\)，这正是惰性素数的信用（[[balance-identity]]）。两个显式的对数损失是
+\(w_{j,\tau,p,i}\ge1\) 是记录给定的实数。它不超过 \(\sum_{i\ \text{奇}}a_\tau/p^i=a_\tau p/(p^2-1)\)，这正是惰性素数的信用（[[balance-identity]]）。两个显式的对数损失是
 \[
 \mathrm{fl}(p)=Cf\,N_m^2\log_pa+Cf(\log_pa)^2,\qquad \mathrm{lo}(p)=C(S_c+k+\eta)\log_p(2a)+\mathrm{pr}(p)+\mathrm{or}(p),
 \]
@@ -22,13 +22,13 @@ V(j,t,p)=\sum_{\substack{i\ \text{奇},\ i<\lfloor\log_pa_t\rfloor+2}}\max\Bigl(
 
 ### 条件
 
-定义（增益的链接条件 (LG)）。称格数据族 \(\mathcal F\) 满足 **(LG)**，如果有常数 \(C\)、阈值 \(x_0\) 与函数 \(\delta(x)\to0\)，使对每个 \(x\ge x_0\) 与尺度 \(x\) 处的每个成员，下面四款成立；其中 \(\mathrm{pr}(p)\) 的一种情形含有额外的一项 \(b^{\delta(x)}\)。
+定义（增益的链接条件 \((L_G)\)）。称格数据族 \(\mathcal F\) 满足 **\((L_G)\)**，如果有常数 \(C\)、阈值 \(x_0\) 与函数 \(\delta(x)\to0\)，使对每个 \(x\ge x_0\) 与尺度 \(x\) 处的每个成员，下面四款成立；其中 \(\mathrm{pr}(p)\) 的一种情形含有额外的一项 \(b^{\delta(x)}\)。
 
 1. 格的一款：对每个词 \(u\) 与不在 \(u\) 的水平素数 \(T_u\) 之上的位 \(w\)，子格 \(\Lambda_u\) 在 \(w\) 处局部地含于 \(\mathfrak p_w^{\lfloor e_w\omega(w)\rfloor}M_u^{\mathrm{ram}}\)，余长度满足 \(\operatorname{length}_w(M_u^{\mathrm{ram}}/\Lambda_u)\le e_wd_u\bigl(\omega(w)+\iota(w)\bigr)\)；\(p\) 处没有被服务的轨道时三者都为零。
 2. 轨道的一款：每个被服务轨道 \(o\) 上的增益盈余至多 \(2mN_oa/p\)。
 3. 增益的一款：对惰性类或信号类素数 \(p\le X''\) 之上的每个位 \(w\)，\(0\le\operatorname{gain}_j(w)\le4|T|a/p\)，并且
 \[
-\sum_{j=1}^m\sum_{t\in T_w}\bigl(V(j,t,p)-\mathrm{lo}(p)\bigr)-m\,\mathrm{fl}(p)\le\sum_{j=1}^m\operatorname{gain}_j(w)-\omega(w),
+\sum_{j=1}^m\sum_{\tau\in T_w}\bigl(V(j,\tau,p)-\mathrm{lo}(p)\bigr)-m\,\mathrm{fl}(p)\le\sum_{j=1}^m\operatorname{gain}_j(w)-\omega(w),
 \]
 \(T_w\subset T\) 是在 \(w\) 处被计入的顶（\(p\) 属于信号类或 \(p\ge X'\) 时是全部 \(T\)）。
 4. 缺陷的一款：被服务轨道的集合如定义所述，缺陷的平均界成立（[[hecke-nondegeneracy]] 的定理）。
@@ -39,17 +39,17 @@ V(j,t,p)=\sum_{\substack{i\ \text{奇},\ i<\lfloor\log_pa_t\rfloor+2}}\max\Bigl(
 \]
 在一组被舍去的素数处增益取作零。除过的格按定义是 \(N_u=\prod_w\mathfrak p_w^{-\lfloor e_ws_u(w)\rfloor}\Lambda_u\)，所以增益按定义进入 \(N_u\) 的斜率；由有限位处修改的引理，\((L\mu)\) 的左边只来自取整。
 
-缩写 (LG) 在 [Galois 侧](#/book/part-galois) 另指弱局部–整体陈述（[[weak-local-global-lg]]），两者内容无关。
+\((L_G)\) 不是 [Galois 侧](#/book/part-galois)的弱局部–整体陈述 (LG)（[[weak-local-global-lg]]）：前者是格数据族上的条件，后者是关于 Galois 表示的陈述，两者内容无关。
 
 ## 证明
 
-下面依次说明：(LG) 在这条路线上是怎样证明的；它怎样给出 (A2)；它怎样给出 (A1)。
+下面依次说明：\((L_G)\) 在这条路线上是怎样证明的；它怎样给出 (A2)；它怎样给出 (A1)。
 
 ### 全部核映射取零
 
-命题 1（这条路线中 (LG) 的证明）。在最终的路线上，(LG) 对构造中的族类成立，证明用的是全部核映射都取零的链 {{status:code-review}}。因此 (A1) 所需的增益下界与 (A2) 中的余长度界都不用赋值估计。
+命题 1（这条路线中 \((L_G)\) 的证明）。在最终的路线上，\((L_G)\) 对构造中的族类成立，证明用的是全部核映射都取零的链 {{status:code-review}}。因此 (A1) 所需的增益下界与 (A2) 中的余长度界都不用赋值估计。
 
-理由如下。(LG) 由一个“可容许性”陈述推出，后者的各款分两种：一种是增益、余长度项与局部信用之间的数值不等式，另一种说链在 \(w\) 处的复合映射把格送进目标格的 \(p^{s}\) 倍。第二种对零映射平凡成立，因为 \(0\) 属于每个格。证明正是把一般的陈述用在核映射全取零的链上。于是 (LG) 是关于闭公式定义的数 \(\operatorname{gain}_j(w)\)、\(\omega(w)\)、\(\iota(w)\) 的不等式，加上 \(\Lambda_u\) 的余长度界；它没有说这些数是任何 theta 核的赋值。让增益有意义的是另一件事：\(N_u\) 按增益放大之后，周期配对仍然满足整性 \(B_u(N_u)\subset R^\vee\)。这一整性才用到提升的可除性，也就是赋值估计（[[divisibility-link-condition]]、[[load-bearing-b-divisibility]]）。
+理由如下。\((L_G)\) 由一个“可容许性”陈述推出，后者的各款分两种：一种是增益、余长度项与局部信用之间的数值不等式，另一种说链在 \(w\) 处的复合映射把格送进目标格的 \(p^{s}\) 倍。第二种对零映射平凡成立，因为 \(0\) 属于每个格。证明正是把一般的陈述用在核映射全取零的链上。于是 \((L_G)\) 是关于闭公式定义的数 \(\operatorname{gain}_j(w)\)、\(\omega(w)\)、\(\iota(w)\) 的不等式，加上 \(\Lambda_u\) 的余长度界；它没有说这些数是任何 theta 核的赋值。让增益有意义的是另一件事：\(N_u\) 按增益放大之后，周期配对仍然满足整性 \(B_u(N_u)\subset R^\vee\)。这一整性才用到提升的可除性，也就是赋值估计（[[divisibility-link-condition]]、[[load-bearing-b-divisibility]]）。
 
 ### 由格的一款得到 (A2)
 
@@ -65,7 +65,7 @@ V(j,t,p)=\sum_{\substack{i\ \text{奇},\ i<\lfloor\log_pa_t\rfloor+2}}\max\Bigl(
 \]
 由格的一款，第二项至多 \(\omega(w)+\iota(w)\)；又 \(\lfloor e_ws\rfloor/e_w\ge s-1/e_w\)，而 \(\sigma(w,1/e_w)=2\ell_w\)。\(\sigma(w,\cdot)\) 是线性的，代入 \(s_u(w)\) 的定义即得。∎
 
-这是 (A2) 的形状：\(\iota\) 的各项、整数部分与水平素数之上的位都进了误差 \(e_2\)（[[bookkeeping-lemma]] 的 (H7b) 与斜率损失 \(\mathcal L_u\)）。但 (A2) 中的 \(\mu^M_u\) 是词 \(u\) 的第 \(0\) 层基格 \(M_u\) 的斜率，而命题 2 用的是它在 \(N_u\) 的空间中的拉回 \(M_u^{\mathrm{ram}}\)；从 \(\mu(M_u^{\mathrm{ram}})\) 到 \(\mu^M_u\) 的过渡属于形式陈述中由 (LG) 与 \((L\mu)\) 推出 (H7) 的那一步，这里没有追踪。与 \((L\mu)\) 合起来，还得到 \(N_u\) 的最大斜率的上界 (H7a)。
+这是 (A2) 的形状：\(\iota\) 的各项、整数部分与水平素数之上的位都进了误差 \(e_2\)（[[bookkeeping-lemma]] 的 (H7b) 与斜率损失 \(\mathcal L_u\)）。但 (A2) 中的 \(\mu^M_u\) 是词 \(u\) 的第 \(0\) 层基格 \(M_u\) 的斜率，而命题 2 用的是它在 \(N_u\) 的空间中的拉回 \(M_u^{\mathrm{ram}}\)；从 \(\mu(M_u^{\mathrm{ram}})\) 到 \(\mu^M_u\) 的过渡属于形式陈述中由 \((L_G)\) 与 \((L\mu)\) 推出 (H7) 的那一步，这里没有追踪。与 \((L\mu)\) 合起来，还得到 \(N_u\) 的最大斜率的上界 (H7a)。
 
 ### 由增益的一款得到 (A1)
 
@@ -86,7 +86,7 @@ S(u_0)-\Gamma\le c\,|T|\,m\,b\,x^{e_L\varepsilon},
 
 ## 例子
 
-局部信用与它的截断。取 \(a=1000\)、\(p=5\)：完整的信用是 \(1000\cdot5/24=208.333\)，截断到 \(i<\lfloor\log_51000\rfloor+2=6\) 的奇数 \(i\in\{1,3,5\}\) 得 \(200+8+0.32=208.32\)。若 \(w_{j,t,p,i}=1\)，斜坡和是 \(199+7+0=206\)。单次提升的增益上界 \(4|T|a/p\) 在一个顶时是 \(800\)，远大于一个顶的信用；单次提升只受这个粗的上界约束，下界是对 \(m\) 次提升合起来说的。\(a=1000\)、\(p=7\) 时完整信用是 \(145.833\)，截断（\(i\in\{1,3\}\)）得 \(145.773\)。
+局部信用与它的截断。取 \(a=1000\)、\(p=5\)：完整的信用是 \(1000\cdot5/24=208.333\)，截断到 \(i<\lfloor\log_51000\rfloor+2=6\) 的奇数 \(i\in\{1,3,5\}\) 得 \(200+8+0.32=208.32\)。若 \(w_{j,\tau,p,i}=1\)，斜坡和是 \(199+7+0=206\)。单次提升的增益上界 \(4|T|a/p\) 在一个顶时是 \(800\)，远大于一个顶的信用；单次提升只受这个粗的上界约束，下界是对 \(m\) 次提升合起来说的。\(a=1000\)、\(p=7\) 时完整信用是 \(145.833\)，截断（\(i\in\{1,3\}\)）得 \(145.773\)。
 
 小份额引理的玩具情形。\(\Omega=\{o_1,o_2,o_3,o_4\}\)，\(P=\{5,7\}\)，\(S_5=(0,0,0.8,0)\)，\(S_7=(0.3,0,0,0)\)，两者的平均都不超过 \(s_0=0.2\)，取 \(\theta=0.5\)。对 \(o_2\) 与 \(o_4\)，左边是 \(0\)；对 \(o_3\)，左边是 \(\tfrac{\log5}5(2+3.2)=1.674\)。对 \(o_1\)，左边是 \(\tfrac{\log7}7\cdot4\cdot0.3=0.334\)。右边是 \((4+4)\cdot0.2\cdot(\tfrac{\log5}5+\tfrac{\log7}7)=1.6\cdot0.5999=0.960\)：\(o_1,o_2,o_4\) 都满足不等式，\(o_3\) 不满足。
 
@@ -94,12 +94,12 @@ S(u_0)-\Gamma\le c\,|T|\,m\,b\,x^{e_L\varepsilon},
 
 ## 在本问题中的作用
 
-(LG) 是[[global-link-proof|全局链接条件]]的五个输入之一，它给出[[bookkeeping-lemma|簿记引理]]中的 (H8)（即 (A1)）与 (H7)（即 (A2)，连同 \((L\mu)\)）。在这条路线上，(A1) 与 (A2) 都不用赋值估计：(LG) 是在全部核映射取零的情形下证明的，增益在这里只是按闭公式定义的数。提升的可除性只经由整性 \(B_u(N_u)\subset R^\vee\) 进入记账，它与不等式 (A4) 一起是可除性链接条件的内容（[[divisibility-link-condition]]、[惰性素数处的增益](#/book/i-gain)）。所以“增益确实来自 theta 核的可除性”这件事，在形式陈述中落在整性上，而不在 (LG) 上。
+\((L_G)\) 是[[global-link-proof|全局链接条件]]的五个输入之一，它给出[[bookkeeping-lemma|簿记引理]]中的 (H8)（即 (A1)）与 (H7)（即 (A2)，连同 \((L\mu)\)）。在这条路线上，(A1) 与 (A2) 都不用赋值估计：\((L_G)\) 是在全部核映射取零的情形下证明的，增益在这里只是按闭公式定义的数。提升的可除性只经由整性 \(B_u(N_u)\subset R^\vee\) 进入记账，它与不等式 (A4) 一起是可除性链接条件的内容（[[divisibility-link-condition]]、[惰性素数处的增益](#/book/i-gain)）。所以“增益确实来自 theta 核的可除性”这件事，在形式陈述中落在整性上，而不在 \((L_G)\) 上。
 
 ## 常见误区
 
-- 以为 (LG) 在零核下证明就是空的。数值的那几款（增益与局部信用、损失与余长度之间的不等式）和格的余长度界都有内容；平凡的只是关于链映射的那一款。
-- 以为 (LG) 说明增益是 theta 核的赋值。它不说；把增益与赋值联系起来的是整性 \(B_u(N_u)\subset R^\vee\)，那里 \(N_u\) 正是按增益放大的。
+- 以为 \((L_G)\) 在零核下证明就是空的。数值的那几款（增益与局部信用、损失与余长度之间的不等式）和格的余长度界都有内容；平凡的只是关于链映射的那一款。
+- 以为 \((L_G)\) 说明增益是 theta 核的赋值。它不说；把增益与赋值联系起来的是整性 \(B_u(N_u)\subset R^\vee\)，那里 \(N_u\) 正是按增益放大的。
 - 把单次提升的界 \(0\le\operatorname{gain}_j(w)\le4|T|a/p\) 当作增益的下界。下界只对 \(m\) 次提升的和成立，并减去余长度项 \(\omega(w)\)。
 
 ## 出处

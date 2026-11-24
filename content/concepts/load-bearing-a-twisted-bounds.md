@@ -20,6 +20,8 @@
 
 (I6) 单个特征的素数定理（无例外零点时误差 \(\exp(-c\log u/(\lambda+\sqrt{\log u}))\)），Perron 公式与零点区域中 \(L'/L\) 的 Landau 引理。用于 \(Z=Y^{400K}\) 之后的尾项（[[tail-and-log-derivative]]）与细尺度。
 
+与本书沿用的经典输入编号 (C1)–(C8) 对照：(I1) 是 (C1) 及由它推出的 Mertens 估计；(I2) 是 (C3)，连同 (C2) 中的经典零点区域；(I3) 对应 (C8)，即实零点与 \(1\) 的距离，(C8) 的界更强；(I4) 是 (C7)；(I5) 是 (C5)；(I6) 是 (C2) 与 (C4)。(C6) 是模 \(8\) 余 \(3\) 的素数的个数，书面论证用它给出候选集合的大小，代码中这一步由 (I3) 与 (I4) 完成。
+
 ## 证明
 
 界从哪里来。取 \(Z=Y^{400K}\)，写 \(\widehat G_\chi(y)=-S_Z(y)-y\,t_\chi(Z)\)。前一项是长度 \(Z\) 的和；当 \(q\) 跑遍一个对数为 \(Y\) 的幂的素数集合时，符号 \((\tfrac nq)\)（\(n\le Z\)）像独立的随机符号，均方等于对角和 \(O(y\log y)\)，所以除极少数 \(q\) 外 \(|S_Z(y)|\le\tfrac12y^{1/2+\varepsilon/2}\)，并且对 \([Y,Y^K]\) 中一切 \(y\) 同时成立（[[mean-square-prime-family]]）。非对角项的抵消经二次互反律化为模 \(m_0s\ll q\) 的算术级数中的素数，由 (I2)–(I4) 处理。后一项由高度与导子相当的零点自由方盒控制，\(Y^K|t_\chi(Z)|\le Y^\varepsilon\)，方盒对除 \(CU^{3/8}\) 个以外的候选者成立，由 (I5)。第二个素数 \(d\) 用同样的论证选取（[[engine-theorem]]）。常数 \(4\) 来自方盒中的 Landau 引理，这里用到 \(\varepsilon<\tfrac1{52}\)（只需 \(\varepsilon<\tfrac1{50}\)）。
@@ -42,7 +44,7 @@
 
 ## 出处
 
-- paper-adriazola-route §8 末段（第二阶段中 \(\log d\) 与 \(\log m_0\) 之比给出 \(\exp(-c\log^2Y)\) 的节省，论证在这里离开 (C2)、(C3) 的范围而用到 (C7)），§10（(C7) 是最弱的输入）。
+- paper-adriazola-route §8.1（经典输入 (C1)–(C8) 的陈述），§8 末段（第二阶段中 \(\log d\) 与 \(\log m_0\) 之比给出 \(\exp(-c\log^2Y)\) 的节省，论证在这里离开 (C2)、(C3) 的范围而用到 (C7)），§10（(C7) 是最弱的输入）。
 - paper-rubinstein-zeta §I.6（Estimate B 之后“是否循环”），§III.1 Theorem III.1.1 之后的注记 (1)（没有循环：平方根是对 \(q\) 的均方大小）。
 - paper-jaswal-zenodo §3.8（PairEx 的证明结构与所用的解析输入）。
 - alpoge-lean-archive：`Development/AutomorphicArithmetic/MeanSquareBounds/pairEx.lean`（`QH.pairEx`，不带假设）；`Development/AutomorphicArithmetic/CharacterBoxes/PairGood.lean`（`PairEx`）；`Development/AutomorphicArithmetic/CharacterBoxes/WinPairs.lean`（`winPairs`）；`Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean`（以 `QH.pairEx` 与 (V) 调用 `winPairs`）；`Formalism/LandauZeroFreeBounds/NoZeroComplex.lean`（`zFRDirichlet`）；`Formalism/LandauZeroFreeBounds/FinalSiegel.lean`（`siegelLower`）；`Formalism/LandauZeroFreeBounds/SiegelWalfiszAPOfSiegelLower.lean`（`excBound`）；`Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/PNTFinal.lean`（`pnt_progressions_relative_weak_holds`）；`Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/CountZAll.lean`（`zero_density_box`）。

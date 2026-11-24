@@ -65,9 +65,9 @@
 | \(Y_j\)，\(0\le j\le m\) | \(r+jt\) | \(\bigl(r+jt-\lfloor\tfrac{m-j}2\rfloor,\lfloor\tfrac{m-j}2\rfloor\bigr)\) | 记录的 Weil 数据，\(j<m\) 时 \(X_j\hookrightarrow Y_j\) |
 | \(W_j\)，\(1\le j\le m\) | \(r\) | \((k+j-1,m-j)\) | 记录的 Weil 数据 |
 | \(V_j\)，\(1\le j\le m\) | \(r+t\) | 定号 | 记录的 Weil 数据 |
-| \(X'\) | \(r+mt\) | 定号 | \(X'\cong Y_m\)，\(X'\subset X_m\) 余维 \(1\) |
+| \(\widetilde X\) | \(r+mt\) | 定号 | \(\widetilde X\cong Y_m\)，\(\widetilde X\subset X_m\) 余维 \(1\) |
 
-提升的核用定号的一族 \(X_j\)；记录一侧的 Weil 表示用对偶对 \((Y_j,Y_{j+1})\)、\((Y_{m-1},X')\) 与 \((V_j,W_j)\)（[整结构与记录](#/book/w-records)，[[cm-point-theta-kernels]]）。
+提升的核用定号的一族 \(X_j\)；记录一侧的 Weil 表示用对偶对 \((Y_j,Y_{j+1})\)、\((Y_{m-1},\widetilde X)\) 与 \((V_j,W_j)\)（[整结构与记录](#/book/w-records)，[[cm-point-theta-kernels]]）。
 
 ## 证明
 

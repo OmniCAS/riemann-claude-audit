@@ -44,7 +44,7 @@ T_pG\otimes C_K\cong\bigl(\operatorname{Lie}G\otimes C_K(1)\bigr)\oplus\bigl(\om
 
 ## 在本问题中的作用
 
-扭位处的损失界是这一页的主要用户：路线把一个泛上闭链提升到整的晶体格上，这些格由 Wach 模描述，下降的主项正是上面的 \(\chi(\gamma)^k-1\)，两条带交错 Hodge 跳跃的局部提升定理也在 Wach 模上做（[[loss-at-twisted-places]]）。这一层计算是尚未读完的内部包 PC-3（[[package-pc3-wach-modules]]）。素数 \(2\) 与 \(3\) 单独处理；宿主域在 \(2\) 上方的完备化分歧指数无界，Wach 模与 Fontaine–Laffaille 模都不适用，而这一半证明的文献输入中正有任意有限扩张上晶体格的 Bhatt–Scholze 定理（[[lit-bhatt-scholze-integral]]）；只读陈述还看不出它在那里是否必需。闭性陈述 (Cl) 的经典对应，即权有界的晶体表示在极限下仍是晶体的，Berger 的证明正是用 Wach 模（[[limit-statement-lim]]）。\(p\) 可除群出现在两处：复乘椭圆曲线在惰性素数处的高为 \(2\) 的形式群（[有限位上的可除性](#/book/part-inert)），以及阿基米德侧的协体积界中的 Dieudonné 格与 Grothendieck–Messing 形变（[[covolume-bound-shimura]]、[[abelian-varieties]]、[[package-pc1-local-hodge-tate]]、[[lit-prismatic-dieudonne]]）。
+扭位处的损失界是这一页的主要用户：路线把一个泛上闭链提升到整的晶体格上，这些格由 Wach 模描述，下降的主项正是上面的 \(\chi(\gamma)^k-1\)，两条带交错 Hodge 跳跃的局部提升定理也在 Wach 模上做（[[loss-at-twisted-places]]）。这一层计算是尚未读完的内部包 PC-3（[[package-pc3-wach-modules]]）。素数 \(2\) 与 \(3\) 单独处理；宿主域在 \(2\) 上方的完备化分歧指数无界，Wach 模与 Fontaine–Laffaille 模都不适用，而这一半证明的文献输入中正有任意有限扩张上晶体格的 Bhatt–Scholze 定理（[[lit-de-rham-pst]]）；只读陈述还看不出它在那里是否必需。闭性陈述 (Cl) 的经典对应，即权有界的晶体表示在极限下仍是晶体的，Berger 的证明正是用 Wach 模（[[limit-statement-lim]]）。\(p\) 可除群出现在两处：复乘椭圆曲线在惰性素数处的高为 \(2\) 的形式群（[有限位上的可除性](#/book/part-inert)），以及阿基米德侧的协体积界中的 Dieudonné 格与 Grothendieck–Messing 形变（[[open-literature-statements]]、[[abelian-varieties]]、[[package-pc1-local-hodge-tate]]、[[lit-de-rham-pst]]）。
 
 ## 出处
 

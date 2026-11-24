@@ -1,4 +1,4 @@
-开发的出口是五个定理。本章读它们的代码与数学含义，确认它们只用 Mathlib 的标准定义，并说明几条约定与陈述的范围。陈述本身是否忠实由本站的代码审查确认 {{status:code-review}}；这些定理在 Lean 内核下是否成立是另一个问题，见[第三方核验](#/third-party)。
+开发的出口是五个定理。本章读它们的代码与数学含义，确认它们只用 Mathlib 的标准定义，并说明几条约定与陈述的范围。陈述本身是否忠实由本书的代码审查确认 {{status:code-review}}；这些定理在 Lean 内核下是否成立是另一个问题，见[第三方核验](#/third-party)。
 
 ## 代码
 
@@ -45,7 +45,7 @@ theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine := 
 
 ## 机器层面的陈述比对
 
-“陈述等同”在机器层面要靠 comparator：在只含 Mathlib 的环境里写出标准陈述，再与开发中的常量逐一比对。MIT 的核验记录称两个独立检查器（con-leche 与 con-ron）的 `--compare` 都接受，`lake comparator` 的陈述比对与公理检查也在一次运行中通过，内核阶段仍在运行 {{status:third-party}}。本站为整个开发写好了可以直接运行的配置（`lean/comparator/full-development.json`，陈述逐字抄自归档的 `Statements.lean` 与 `Main.lean`），但没有运行：它需要约 100 GB 内存与完整构建 {{status:unverified}}。
+“陈述等同”在机器层面要靠 comparator：在只含 Mathlib 的环境里写出标准陈述，再与开发中的常量逐一比对。MIT 的核验记录称两个独立检查器（con-leche 与 con-ron）的 `--compare` 都接受，`lake comparator` 的陈述比对与公理检查也在一次运行中通过，内核阶段仍在运行 {{status:third-party}}。本书为整个开发写好了可以直接运行的配置（`lean/comparator/full-development.json`，陈述逐字抄自归档的 `Statements.lean` 与 `Main.lean`），但没有运行：它需要约 170 GB 以上 内存与完整构建 {{status:unverified}}。
 
 ## 出处
 
@@ -53,4 +53,4 @@ theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine := 
 - Mathlib：`riemannZeta_one` 与 `riemannZeta_one_ne_zero`（`Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean`）；`RiemannHypothesis`（`Mathlib/NumberTheory/LSeries/RiemannZeta.lean`）。
 - 社区仓库的核验笔记 `verification/NOTES.md`（陈述的人工阅读），<https://github.com/leanprover-community/riemann-hypothesis/blob/main/verification/NOTES.md>。
 - MIT 的核验记录（Andrew Sutherland，<https://math.mit.edu/~drew/grh/>），2026-11-22 04:35 UTC 的状态：con-leche 与 con-ron 的 `--compare`、`lake comparator` 的陈述比对。
-- 本站的配置：`lean/comparator/full-development.json` 与 `lean/Challenge/Final.lean`（本仓库）。
+- 本书的配置：`lean/comparator/full-development.json` 与 `lean/Challenge/Final.lean`（本仓库）。

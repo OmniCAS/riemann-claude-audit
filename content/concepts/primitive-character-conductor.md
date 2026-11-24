@@ -53,7 +53,7 @@ P(N)=\sum_{d\mid N}\mu(N/d)\,\varphi(d).
 
 证明路线声称证明的陈述 (ZF) 只涉及本原特征：对每个本原特征 \(\psi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\psi)\neq0\)，其中 \(\psi=\mathbf 1_1\) 时除去极点 \(s=1\)（[[zf-statement]]）。经过 \(\chi\mapsto\chi^*\) 与 Euler 因子的比较，它推出对一切特征的同一陈述，其中主特征 \(\mathbf 1_N\) 除去 \(s=1\)（[[zf-statement]]）。两边的例外能对上，用的正是第三条：\(\chi\neq\mathbf 1_N\) 时 \(\chi^*\neq\mathbf 1_1\)。
 
-末端推导用函数方程把带内的零点从 \(L(s,\psi)\) 反射到 \(L(1-s,\bar\psi)\)，这要求 \(\bar\psi\) 也是本原的，这就是第四条（[[critical-line-all]]、[[critical-line-all]]）。
+末端推导用函数方程把带内的零点从 \(L(s,\psi)\) 反射到 \(L(1-s,\bar\psi)\)，这要求 \(\bar\psi\) 也是本原的，这就是第四条（[[critical-line-all]]）。
 
 ## 常见误区
 

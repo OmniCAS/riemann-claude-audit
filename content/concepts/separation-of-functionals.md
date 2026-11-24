@@ -18,7 +18,7 @@
 \]
 构造取 \(C_F=\max(C_{F,0},C_{F,1})\)。
 
-三者在形式陈述中都是定理 {{status:code-review}}。陈述 1 由局部的 theta 输入、不分歧位处的 Howe 对偶与酉群 Siegel–Weil 积分的收敛推出；陈述 2 由测试向量的组装推出，用到 Siegel 集、实 Howe 对偶、Green 的尖特征、文献中的函数方程、theta 积分的比例关系与局部匹配（[[theta-integral-agreement]]）以及陈述 1；陈述 3 用到同样的输入，以及迭代提升的尖形式性与沿链的 seesaw 恒等式（[[seesaw-along-chain]]）。这些证明只读到陈述与调用的结构。
+三者在形式陈述中都是定理 {{status:code-review}}。陈述 1 由局部的 theta 输入、不分歧位处的 Howe 对偶与酉群 Siegel–Weil 积分的收敛推出；陈述 2 由测试向量的组装推出，用到 Siegel 集、实 Howe 对偶、Green 的尖特征、文献中的函数方程、theta 积分的比例关系与局部匹配（[[theta-integral-agreement]]）以及陈述 1；陈述 3 用到同样的输入，以及迭代提升的尖形式性与沿链的 seesaw 恒等式（[[seesaw-along-chain]]）。这些证明只读到陈述与调用的结构。陈述 3 中目标格的斜率界属于记录构造的内部包 PC-6（[[package-pc6-record-construction]]），这个包尚未读完。
 
 ## 证明
 

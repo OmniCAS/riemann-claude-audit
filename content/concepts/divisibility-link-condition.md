@@ -6,7 +6,7 @@ s_u(w)=\sum_{j=1}^m\bigl(\operatorname{gain}_j(w)+F_j(w)-E_{u,j}(w)\bigr),\qquad
 \]
 \(N_u\) 称为**除过的格**（divided lattice）。\(R\) 是目标格（与列配对的形式的格），\(R^\vee\) 是它的对偶，\(B_u\) 是周期配对，把 \(N_u\) 的元素送到 \(R\otimes\mathbb L\) 上的线性函数（[[column-chain]]）。
 
-定义（可除性链接条件 (LDIV)）。在尺度 \(x\) 与族的一个成员处，带常数 \(C,C_{\mathrm{abs}},C_H\)，下面九条同时成立：
+定义（可除性链接条件 \((L_{\mathrm{DIV}})\)）。在尺度 \(x\) 与族的一个成员处，带常数 \(C,C_{\mathrm{abs}},C_H\)，下面九条同时成立：
 
 1. 对每个词 \(u\)，\(B_u(N_u)\subset R^\vee\)；
 2. 框架数 \(s=\sum_ud_u(\mu(N_u)-h_u)/\sum_ud_u\) 满足 \(s+\mu_{\max}(R)\le x^{C_H}b\)；
@@ -52,11 +52,11 @@ s_u(w)=\sum_{j=1}^m\bigl(\operatorname{gain}_j(w)+F_j(w)-E_{u,j}(w)\bigr),\qquad
 
 ## 在本问题中的作用
 
-它包含接口陈述 R2，即第 1、6、7 条（[接口陈述与联系数据的存在](#/book/x-interface)）。第 1 条使框架定理可以用于 \(B_u\colon N_u\to R^\vee\)，给出 (A3)（[[frame-theorem]]）；第 6、7 条是 (A4) 的高度与目标格一侧（[[period-map-height]]、[[cusp-form-covolume-bound]]）；第 8 条给出局部项 \(E_u\) 的大小，第 9 条比较不同词的高度与水平。斜率关系 R1 由产生这一条件的同一定理推出。它的证明在代码中依赖扭位处的损失界（[[loss-at-twisted-places]]）、Bessel 恒等式（[[seesaw-along-chain]]）与除法包的存在；后者没有读完，是承重点 (B) 的一部分（[[load-bearing-b-divisibility]]）。
+它包含接口陈述 R2，即第 1、6、7 条（[接口陈述与联系数据的存在](#/book/x-interface)）；第 8、9 两条指标比较写在同一个条件中，但不属于 R2。第 1 条使框架定理可以用于 \(B_u\colon N_u\to R^\vee\)，给出 (A3)（[[frame-theorem]]）；第 6、7 条是 (A4) 的高度与目标格一侧（[[period-map-height]]、[[cusp-form-covolume-bound]]）；第 8 条给出局部项 \(E_u\) 的大小，第 9 条比较不同词的高度与水平。斜率关系 R1 由产生这一条件的同一定理推出。它的证明在代码中依赖扭位处的损失界（[[loss-at-twisted-places]]）、Bessel 恒等式（[[seesaw-along-chain]]）与除法包的存在；后者没有读完，是承重点 (B) 的一部分（[[load-bearing-b-divisibility]]）。
 
 ## 出处
 
 - paper-adriazola-route §4.5（式 (4.11)、(4.14)、(4.15)；由核的界到链接条件的声明链与四步的追溯；可除性只进入 (A3) 的前提，三份重构在这一点上一致；“R1 由产生链接条件的定理推出”；可除性只进入 R2），§6（R2）。
 - paper-rubinstein-zeta §III.6（Lemma L1–L3、Theorem L4；陈述 (Val) 与 (Lat)；(Val) 在代码中依赖三条假设与一个字段，未判定它们在最终路线上是否兑现）。
 - paper-jaswal-zenodo §4.1、§4.4（链接条件的九款；整性经选择假设进入）。
-- alpoge-lean-archive：`Formalism/SharpRestriction/GlobalTheoremInputs.lean`（`LinkDIV_at`、`LinkDIV`、`LinkDIVt`、`DIVinN_at`、`LinkEta`、`BesselId`、`LinkMu`、`LinkG`）；`Formalism/LocalRingCardinality/DataArith.lean`（`OneMapIntoCC`、`sFrame`）；`Formalism/LocalRingCardinality/DataParams₂.lean`（`ZeroAbove`）；`Formalism/LocalRingCardinality/RhoDetPrimeEqMuTildeMulChiPow.lean`（`RRFull`、`BuRational`）；`Formalism/LocalToGlobal/Divisibility/RecBridge.lean`（`WordFacts`、`wordFacts_of`、`sgRec`、`DivisionPackage`、`DivisionPackageFace`、`linkDIVt_of_rowsF`）；`Formalism/LocalToGlobal/Divisibility/ConstantGeTwentyEight.lean`（`DivInputs0R`、`DivClausesR`）；`Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/DIVRecBridgeSel.lean`（`DivisionKernelConstantBounds`、`pkg_of_rowsK_alt`、`linkDIVt_of_bridge_kernel`）；`Formalism/SharpRestriction/SmoothDesignExistence/SumOverPrimesHypotheses.lean`（`sum_over_primes_service`、`SysTw`）；`Formalism/SharpRestriction/GrowthBounds/JointsTw.lean`（`unit_bound_of_sum_over_primes`）；`Formalism/SharpRestriction/GrowthBounds/WeilJacquetShalikaLaw.lean`（`CmpV`）；`Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/LevelChainSharpColumnValuationOfStability.lean`（`chain_into`：水平之上的位处分母的界）。
+- alpoge-lean-archive：`Formalism/SharpRestriction/GlobalTheoremInputs.lean`（`LinkDIV_at`、`LinkDIV`、`LinkDIVt`、`DIVinN_at`、`LinkEta`、`BesselId`、`LinkMu`、`LinkG`）；`Formalism/LocalRingCardinality/DataArith.lean`（`OneMapIntoCC`、`sFrame`）；`Formalism/LocalRingCardinality/DataParams₂.lean`（`ZeroAbove`）；`Formalism/LocalRingCardinality/RhoDetPrimeEqMuTildeMulChiPow.lean`（`RRFull`、`BuRational`）；`Formalism/LocalToGlobal/Divisibility/RecBridge.lean`（`WordFacts`，即第 1、6、7 条；`wordFacts_of`、`sgRec`、`DivisionPackage`、`DivisionPackageFace`、`linkDIVt_of_rowsF`）；`Formalism/LocalToGlobal/Divisibility/ConstantGeTwentyEight.lean`（`DivInputs0R`、`DivClausesR`）；`Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/DIVRecBridgeSel.lean`（`DivisionKernelConstantBounds`、`pkg_of_rowsK_alt`、`linkDIVt_of_bridge_kernel`）；`Formalism/SharpRestriction/SmoothDesignExistence/SumOverPrimesHypotheses.lean`（`sum_over_primes_service`、`SysTw`）；`Formalism/SharpRestriction/GrowthBounds/JointsTw.lean`（`unit_bound_of_sum_over_primes`）；`Formalism/SharpRestriction/GrowthBounds/WeilJacquetShalikaLaw.lean`（`CmpV`）；`Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/LevelChainSharpColumnValuationOfStability.lean`（`chain_into`：水平之上的位处分母的界）。
