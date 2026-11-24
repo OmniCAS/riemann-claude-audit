@@ -451,16 +451,16 @@ So the averaged accounting bounds $G_{\cyc\psi}(x)$, with the weights of Section
 \subsection{The auxiliary primes $(q,d)$}
 The twists must be bounded by $x^{1/2+\eps}$ at the scale $x$. For one character this is as strong as GRH. But $q$ and $d$ are ours to choose, from primes with $\log q\approx z=Y^{\eps/5}$ and $\log d\approx z\log^2Y$. These are enormously larger than the scales $Y\le y\le Y^K$ at which the bounds are needed. A pair is \emph{good} if three conditions hold.
 \begin{itemize}[nosep]
-\item \emph{Congruences.} $q\equiv3\pmod8$; $d\equiv7\pmod{16}$; and $d\equiv-1$ modulo $q$ and modulo every odd $p\le z$. By reciprocity the primes $2$, $q$ and all small primes then split in $\Q(\sqrt{-d})$, so they carry no ramp, and the symbols $(s/d)$ are fixed for all $s$ built from primes up to $z$.
-\item \emph{Square-root bounds.} For every twist $\chi$, $|G^*_\chi(y)|\le y^{1/2+\tau}$ on $[Y,Y^K]$, together with a bound $|L'/L(1,\chi)|\ll\log Y$.
-\item \emph{Zero-free boxes.} $L(s,\chi)\ne0$ for $\Re s>1-\frac1{400}$ up to height $e^{z+z'}$; these control the tails of the sums beyond $y^{400}$.
+\item \emph{Congruences.} $q\equiv3\pmod8$; $d\equiv7\pmod{16}$; and $d\equiv-1$ modulo $q$ and modulo every odd $p\le z$. By reciprocity the primes $2$, $q$ and all small primes then split in $\Q(\sqrt{-d})$, so they carry no ramp, and the symbols $(s/d)$ are fixed for all $s$ built from primes up to $z$. This uses $d\equiv7\pmod8$; the condition modulo $16$ is a hypothesis of the code's statements on CM theta series. In the code (\lean{WinPair}) $\log d$ lies in $(\frac12z',z']$ with $z'=z\log^2Y$ fixed.
+\item \emph{Square-root bounds.} For every twist $\chi=\xi(\cdot/q)^a(\cdot/d)^b$, $(a,b)\ne(0,0)$, with $\xi$ any character modulo $M$: $|G^*_\chi(y)|\le y^{1/2+\eps/2}$ and $|\frac{L'}L(1,\chi)|\le4\log y$ for $Y\le y\le Y^K$ (\lean{PairGood}).
+\item \emph{Zero-free boxes.} For the twists of the real characters of conductor dividing $8M$, $L(s,\chi)\ne0$ for $\Re s>1-\frac1{400}$ up to height $8Me^{z+z'}$ (or $8Me^z$ without $d$); these control the tails of the sums beyond $y^{400}$.
 \end{itemize}
 
 \begin{theorem}[good pairs exist]\label{thm:goodpairs}\Sbk
 For large $Y$, all but a proportion $Y^{-\tau}$ of the candidates $q$ are good, and for each of them all but a proportion $Y^{-\tau}$ of the candidates $d$.
 \end{theorem}
 
-The square root comes from a mean square over the family of quadratic twists. A large-sieve type estimate shows that for most moduli the sums up to $y$ are about as small as random sums. It does not come from any hypothesis on zeros near the critical line. The inputs are the classical zero-free region, Landau--Page for the possible exceptional character, a crude zero-density estimate, and primes in progressions to large moduli. So the argument is not circular \cite[Ch.~31]{book}.
+The square root comes from a mean square over the family of quadratic twists. A large-sieve type estimate shows that for most moduli the sums up to $y$ are about as small as random sums. It does not come from any hypothesis on zeros near the critical line. The inputs are the classical zero-free region, Siegel's theorem for the possible exceptional zero (used with $\eps=1$, $1-\beta\ge c/M$), a crude count of the candidates without a zero-free box ($CQ^{1/4}$), and a relative prime number theorem in progressions to large moduli. The code proves all of them itself; both stages of the choice run through the same mean-square engine, with one exceptional squarefree $n^*$. So the argument is not circular \cite[Ch.~31]{book}.
 
 \subsection{Twisted places and the window bound for Tate--Shafarevich groups}
 At a place where the local type of the forms is twisted, the lattices lose integrality. The loss $\eta_j(w)$ of the $j$-th lift is the length of a congruence module. In the code it is bounded by the weighted total length of Tate--Shafarevich groups of Tate twists over the host:

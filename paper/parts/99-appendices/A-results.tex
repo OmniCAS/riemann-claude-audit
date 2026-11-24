@@ -120,10 +120,10 @@ Prop.~\ref{prop:cm-kernel} & to write & \lean{exists_forms_of_transSum} (\lean{D
 Prop.~\ref{prop:descent} & sketch & \lean{DescIntAt} & \Tthird\newline \Trec{A, Ru}; \A~\S4.7; \Ru~\S III.7\\
 Def.~\ref{def:record} & -- & \lean{FUN}, \lean{fun0Fit_of_leaves}; \lean{SizeData}\textsubscript{2}, \lean{D7}, \lean{WinDatum}, \lean{Host} & \Tthird\newline \Trec{A, above PC-6}; \A~\S4.7, \S1.3 (package~6); \Ru\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:bg-progressions}}}\\
-Thm.~\ref{thm:classical-inputs} & cited & \lean{PNTAPRelW} for (C7) (\lean{Formalism/GL3MeanSquares/PrimePairOfPrimeNumberTheoremInProgressions.lean:26}); the others in \lean{Formalism/LandauZeroFreeBounds/} & \Tthird\newline \Trec{A}; \A~\S8.1; \Ru~\S\S III.1--III.2\\
+Thm.~\ref{thm:classical-inputs} & cited & \lean{PNTAPRelW} for (C7) (\lean{Formalism/GL3MeanSquares/PrimePairOfPrimeNumberTheoremInProgressions.lean:26}), proved as \lean{pnt_progressions_relative_weak_holds}; \lean{siegelLower} (\lean{Formalism/LandauZeroFreeBounds/FinalSiegel.lean:17}) in place of (C8); the others in \lean{Formalism/LandauZeroFreeBounds/} & \Tthird\newline \Trec{A}; \A~\S8.1; \Ru~\S\S III.1--III.2\\
 Lemma~\ref{lem:boxpsi} & proof & --- & \Tthird\newline \Trec{A}; \A~Lemma~8.1\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:primes}}}\\
-Def.~\ref{def:goodpair} & -- & \lean{WinPair}, \lean{PairRow}, \lean{PairEx}, \lean{BoxH} & \Tthird\newline \Trec{A, J}; \A~Result~5, \S8; \J~\S3.8; \Ru~Thm.~III.1.1\\
+Def.~\ref{def:goodpair} & -- & \lean{PairGood} (\lean{CharacterBoxes/PairGood.lean:18}), \lean{WinPair}, \lean{PairEx}, \lean{BoxH} & \Tthird\newline \Trec{A, J}; \A~Result~5, \S8; \J~\S3.8; \Ru~Thm.~III.1.1\\
 Lemma~\ref{lem:gchisplit} & proof & --- & \Tthird\newline \Trec{A}; \A~Lemma~8.2\\
 Prop.~\ref{prop:thin} & proof & \lean{psi_thin}, \lean{QH.thinH}, \lean{ThinScales} & \Tthird\newline \Trec{A}; \A~Prop.~8.3\\
 Prop.~\ref{prop:meansquare} & proof & \lean{Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/} & \Tthird\newline \Trec{A}; \A~(1.4), Prop.~8.4; \Ru~\S III.2\\
@@ -154,10 +154,10 @@ Prop.~\ref{prop:sizes} & proof & \lean{RestSize}, \lean{SizesA}, \lean{CostWindo
 Thm.~\ref{thm:window-ineq} & proof & \lean{core_gm} (\lean{PrimitiveCosets/CoreGm.lean:12}); \lean{ch_top} (\lean{LandauTheorems/ChTop.lean:37}); \lean{sigA_le}; \lean{UpperTheory.Top.TopG} (\lean{CharacterBoxes/ZeroFreeAllOfTopG.lean:12}) & \Tthird\newline \Trec{A, J, K}; \A~\S7.4, R6; \J~\S3.5; \K~Part~IV\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:interface}}}\\
 Def.~\ref{def:R} & -- & \lean{LinkMu}, \lean{WordFacts}, \lean{LinkDIV}, \lean{RestSize}, \lean{ErrWindows0}, \lean{BNBounds}, \lean{GrowthInequalitySizes}, \lean{VWin}, \lean{LinkN}, \lean{HostExW}, \lean{ChebyshevInequalityOnWindows}, \lean{ThinScales}, \lean{ValuesAtX} & \Tthird\newline \Trec{A}; \A~\S6; \J~\S\S3--4; \K~Part~IV\\
-Def.~\ref{def:tc} & -- & \lean{ChainTied} (\lean{Formalism/SharpRestriction/GlobalSchurBounds/TieGlobal.lean:97}); \lean{TieArith}; \lean{FamP} (\lean{Formalism/SharpRestriction/ParConsts.lean:31}) & \Tthird\newline \Trec{A}; \A~\S6, \S9.1, R3; \J~\S3.5\\
+Def.~\ref{def:tc} & -- & \lean{ChainTied} (\lean{Formalism/SharpRestriction/GlobalSchurBounds/TieGlobal.lean:97}); \lean{TiePts}, \lean{TieGlobal}, \lean{TieLocal}, \lean{TieArith}; \lean{LinkGLOBAL} (\lean{GlobalTheoremInputs.lean:162}); \lean{FamP} (\lean{Formalism/SharpRestriction/ParConsts.lean:31}) & \Tthird\newline \Trec{A}; \A~\S6, \S9.1, R3; \J~\S3.5\\
 Thm.~\ref{thm:existence} & to write & \lean{UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound} (\lean{ThirdPlaceSeries/SiegelEisensteinSecondTermHypotheses.lean:44}); \lean{UpperTheory.Top.shapeWin}, \lean{GlobalTheory.Fc.shape_of}, \lean{TopShape}, \lean{DRS}; \lean{HostExW} & \Tthird\newline \Trec{A, above PC-6}; \A~R5, \S\S4.7, 9; \J~\S4.5; \K~Part~IV\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:proof}}}\\
-Thm.~\ref{thm:assembly} & proof & \lean{UpperTheory.FinalTheorems.everyCharacter}; \lean{every_character_of_literature_of_vWin}; \lean{Main.lean} & \Tthird\newline \Trec{A, J, K}; \A~\S7.4, \S10; \J~\S\S2--3; \K~Part~IV, Thm.~12.1; \N\\
+Thm.~\ref{thm:assembly} & proof & \lean{UpperTheory.FinalTheorems.everyCharacter}; \lean{every_character_of_literature_of_vWin}; \lean{UpperTheory.Top.every_character_of_green_v_win} (\lean{ThirdPlaceSeries/TopPlug.lean:16}); \lean{Main.lean} & \Tthird\newline \Trec{A, J, K}; \A~\S7.4, \S10; \J~\S\S2--3; \K~Part~IV, Thm.~12.1; \N\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:literature}}}\\
 \bottomrule
 \end{longtable}}

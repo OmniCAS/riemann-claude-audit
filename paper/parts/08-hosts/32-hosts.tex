@@ -20,7 +20,7 @@ Let $\psi$ be a Dirichlet character of conductor $M$ and order $o$, $e\ge0$, and
 
 In the code $Q_S\mid N_1$ and $Q_S\le4Mn$. The code's theorem \lean{fieldChi} assumes that $-d$ is a square modulo every odd prime up to a bound, which holds for the $d$ of Chapter~\ref{ch:primes} because every such prime divides $d+1$. Adriazola compared the code's subgroup $A_0$ with the image of $\ker\psi$ through order and index only \cite[\S9.4]{adriazola}.
 
-\emph{Places and codes.} The code writes $\Gal(E/\Q)$ as $\{\pm1\}^2\times H$ with elements $(s_1,s_2,h)$, $s_1$ the sign on $\sqrt{-q}$, and identifies $(s_1,s_2,h)$ with $(e_1,e_2,h)\in\mathcal G=(\Zz/2)^2\times H$ by $(-1)^{e_1}=s_2$, $(-1)^{e_2}=s_1$. The CM type is the set of elements with $s_2=1$, whose codes form $\Phi=\{e_1=0\}$, of size $f=2n$. The places attached to the tops are $(1,1,t)$, with codes $(0,0,t)$; the thick places are $(-1,1,s\,a_0+u_0)$ with $a_0$ a generator of $A_0$ and $s\in T_2$ \cite[\S9.2]{adriazola}.
+\emph{Places and codes.} The code writes $\Gal(E/\Q)$ as $\{\pm1\}^2\times H$ with elements $(s_1,s_2,h)$, $s_1$ the sign on $\sqrt{-q}$. The isomorphism is the code's Artin map \lean{art} (\lean{InertiaGaloisSymmetry/AnyFrame.lean}): with $H$ written additively, the class of $a\in(\Zz/N)^\times$ goes to $\bigl((\frac aq),(\frac ad),[a\bmod N_1]+w((\frac aq))\bigr)$, where $w(\pm1)=[\pm1]$ is the class of $\pm1$ in $H$. This is the isomorphism of Proposition~\ref{prop:host}(i) followed by the automorphism $(s_1,s_2,h)\mapsto(s_1,s_2,h+w(s_1))$. The twist matters for odd $\psi$. Then $-1\notin U_1$, so $[-1]\ne0$, and without the twist complex conjugation, $a=-1$, would have $H$-component $[-1]$. With it, $a=-1$ goes to $(-1,-1,[-1]+[-1])=(-1,-1,0)$ for every $\psi$ (\lean{art_neg_one}). The code identifies $(s_1,s_2,h)$ with $(e_1,e_2,h)\in\mathcal G=(\Zz/2)^2\times H$ by $(-1)^{e_1}=s_2$, $(-1)^{e_2}=s_1$. The CM type is the set of elements with $s_2=1$, whose codes form $\Phi=\{e_1=0\}$, of size $f=2n$. So complex conjugation has the code $c=(1,1,0)$. The places attached to the tops are $(1,1,t)$, with codes $(0,0,t)$; the thick places are $(-1,1,s\,a_0+u_0)$ with $a_0$ a generator of $A_0$ and $s\in T_2$ \cite[\S9.2]{adriazola}.
 
 \section{The scale, the ranks and the nodes}\label{sec:scale}
 
@@ -44,7 +44,7 @@ $n,m,h_0,W$ are bounded by powers of $x$, while $b,b'$ and $1/\theta$ grow faste
 \end{proof}
 \meta{prop:nodes}{core}{third}{rec}{A}{\lean{Nodes_at} (\lean{Formalism/SharpRestriction/GlobalSchurBounds/QuadraticLogDerivCongr.lean:211}); \lean{TieArith}}{\A~Prop.~9.2}
 
-$W$ is the number of roots of unity in $E$; $W\le32n^2$ because $\varphi(W)\le4n$ and $\varphi(W)\ge\sqrt{W/2}$. The code's statement \lean{TieArith} sets the node $w_{u_0,j}(g)$ equal to the node of the place with code $g$, which identifies the places with the elements of $\mathcal G$.
+$W$ is the number of roots of unity in $E$; $W\le32n^2$ because $\varphi(W)\le4n$ and $\varphi(W)\ge\sqrt{W/2}$. The code's statement \lean{TieArith} sets the node $w_{u_0,j}(g)$ equal to the node of the place with code $g$, which identifies the places with the elements of $\mathcal G$. In the code the thick nodes satisfy $b\le w\le b+\eta+1$, with $\eta$ a parameter of the record (the field \lean{win_thick} of \lean{SizeData}$_2$, with \lean{etaSz}); this plays the role of (i).
 
 \section{The tops and the thick set}\label{sec:tops}
 

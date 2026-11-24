@@ -15,13 +15,15 @@ Let $\psi$ be primitive and $0<\eps<\frac1{52}$.
 \item Propositions~\ref{prop:prim-all} and~\ref{prop:endgame} give the Main Theorem.
 \end{enumerate}
 \end{proof}
-\meta{thm:assembly}{core}{third}{rec}{A, J, K}{\lean{UpperTheory.FinalTheorems.everyCharacter}; \lean{every_character_of_literature_of_vWin}; \lean{Main.lean}}{\A~\S7.4, \S10; \J~\S\S2--3; \K~Part~IV, Thm.~12.1; \N}
+\meta{thm:assembly}{core}{third}{rec}{A, J, K}{\lean{UpperTheory.FinalTheorems.everyCharacter}; \lean{every_character_of_literature_of_vWin}; \lean{UpperTheory.Top.every_character_of_green_v_win} (\lean{ThirdPlaceSeries/TopPlug.lean:16}); \lean{Main.lean}}{\A~\S7.4, \S10; \J~\S\S2--3; \K~Part~IV, Thm.~12.1; \N}
+
+\emph{The route in the code.} The final theorem is reached as \lean{UpperTheory.FinalTheorems.everyCharacter} $\to$ \lean{every_character_of_literature_of_vWin} $\to\dots\to$ \lean{UpperTheory.Top.every_character_of_green_v_win}. The last theorem takes only the statement (G) on Green's parametrisation and the window bound \lean{VWin} as hypotheses, together with a non-emptiness condition on the master list. It applies the windowed criterion with $\lambda=\frac32$ (\lean{zeroFreeAll_of_topG}). The theorem \lean{UpperTheory.Top.plugAll}, with the same two hypotheses, is not on this route.
 
 \section{Where the weight lies}\label{sec:loadbearing}
 
 The reconstructions agree on where the unwritten mathematics is concentrated. In the order of the proof:
 \begin{enumerate}[nosep,label=(\Alph*)]
-\item the square-root bounds for the twisted characters, from the choice of $(q,d)$ (Chapter~\ref{ch:primes}); this is written in full by \A\ and \Ru, from classical inputs, with (C7) as the weakest;
+\item the square-root bounds for the twisted characters, from the choice of $(q,d)$ (Chapter~\ref{ch:primes}); this is written in full by \A\ and \Ru, from classical inputs, with (C7) as the weakest; the code proves its own inputs, (C7) among them, by a different route (Section~\ref{sec:stages});
 \item the divisibility of the chain and the loss bounds (Part~\ref{part:finite} and Theorem~\ref{thm:linkN});
 \item the identification of the lattice data with the sum over primes (Definition~\ref{def:tc});
 \item the window bound for Tate--Shafarevich groups, especially the plus parts (Chapters~\ref{ch:sha}--\ref{ch:plus});

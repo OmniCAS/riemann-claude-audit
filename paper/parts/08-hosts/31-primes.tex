@@ -18,9 +18,18 @@ Let $M\ge1$ be odd, $N_0=8M$, $0<\eps<\frac1{52}$, $K\ge1$, $0<\tau\le\frac12$ a
 \item $|G^*_\chi(y)|\le y^{1/2+\tau}$ for all $Y\le y\le Y^K$.
 \end{enumerate}
 \end{definition}
-\meta{def:goodpair}{core}{third}{rec}{A, J}{\lean{WinPair}, \lean{PairRow}, \lean{PairEx}, \lean{BoxH}}{\A~Result~5, \S8; \J~\S3.8; \Ru~Thm.~III.1.1}
+\meta{def:goodpair}{core}{third}{rec}{A, J}{\lean{PairGood} (\lean{CharacterBoxes/PairGood.lean:18}), \lean{WinPair}, \lean{PairEx}, \lean{BoxH}}{\A~Result~5, \S8; \J~\S3.8; \Ru~Thm.~III.1.1}
 
-The congruences on $d$ have a purpose. For $d\equiv a_0\pmod{m_0}$ with $m_0=16q\prod_{2<p\le z}p$, quadratic reciprocity gives $(-d/p)=1$ for every odd $p\le z$ and for $p=q$, and $(2/d)=1$. So in the construction of Chapter~\ref{ch:excess} the primes $2$ and $q$ do not occur among the inert primes (their coefficient $1-\chi_d$ vanishes), and the symbols $(s/d)$ are fixed for all $s$ whose prime factors are at most $z$ \cite[\S8.10]{adriazola}, \cite[\S I.5]{rubinstein}.
+\emph{The code's form.} The code's notion is \lean{PairGood}, with $X=Y^K$. It differs from Definition~\ref{def:goodpair} in four ways.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item The congruences and sizes are \lean{WinPair}, which fixes $z'=z\log^2Y$. The range $z\log^2Y\le z'\le K^2z\log^2Y$ occurs only in the existence theorem for the second prime, which is proved for the whole range (\lean{pair_exists}).
+\item The character $\xi$ runs over all Dirichlet characters modulo $M$, and the twists $\xi(\cdot/q)^a(\cdot/d)^b$ are taken at level $2Mqd$.
+\item In place of (ii) and (iii) the bounds are $|G^*_\chi(y)|\le y^{1/2+\eps/2}$ and $\bigl|\frac{L'}{L}(1,\chi)\bigr|\le4\log y$ for $Y\le y\le Y^K$.
+\item The zero-free boxes are asked only for the twists of the real characters whose conductor divides $8M$, up to the height $8Me^{z}$ if $b=0$ and $8Me^{z+z'}$ if $b=1$.
+\end{enumerate}
+The code's bound for $G^*_\chi$ is (iii) with $\tau=\frac\eps2$. Its bound for $\frac{L'}{L}(1,\chi)$ is stronger than (ii), and the argument of this chapter does not give it; we have not read how the code proves it.
+
+The congruences on $d$ have a purpose. For $d\equiv a_0\pmod{m_0}$ with $m_0=16q\prod_{2<p\le z}p$, quadratic reciprocity gives $(-d/p)=1$ for every odd $p\le z$ and for $p=q$, and $(2/d)=1$. So in the construction of Chapter~\ref{ch:excess} the primes $2$ and $q$ do not occur among the inert primes (their coefficient $1-\chi_d$ vanishes), and the symbols $(s/d)$ are fixed for all $s$ whose prime factors are at most $z$ \cite[\S8.10]{adriazola}, \cite[\S I.5]{rubinstein}. These arguments use only $d\equiv7\pmod8$ of the congruence modulo $16$. The condition modulo $16$ is a hypothesis of the code's statements on CM theta series (for instance in \lean{JetHarmonics/CmEvenThetaSeriesChartCoeffIntegral.lean}), and we have not traced its role there. Of $q\equiv3\pmod8$, this book uses $q\equiv3\pmod4$, so that $\Q(\sqrt{-q})$ is imaginary of conductor $q$, and $(2/q)=-1$ in the proof of Proposition~\ref{prop:legendre}, which is not the code's proof (Section~\ref{sec:stages}). We have not traced another use of the condition modulo $8$ in the code.
 
 \section{Identities}\label{sec:identities}
 
@@ -76,7 +85,7 @@ Let $3\le y\le Z$, $|\kappa(n)|\le1$, $c_n=\Lambda(n)\kappa(n)\min(1,y/n)$, $z\g
 \]
 \end{lemma}
 \begin{proof}[Sketch]
-Put $W_p=\sum_{a\ge1}\log p\min(1,y/p^a)$; then $W_p\le3\log y$ for every $p$, and by (C1) $\sum_pW_p^2\le49c_0y\log y$, grouping the primes $p>y$ dyadically. The sum of $|c_n|$ over squares is at most $3c_0\sqrt y$. If $nn'$ is a square, either $n,n'$ are powers of the same prime or both are squares, which gives the first bound. For the second, the pairs whose odd part $s$ has only prime factors $\le z$ lie in a set of total weight at most $6c_0\sqrt y$, contributing $36c_0^2y$; the others have $s$ determined by $s^*$, so one of $n,n'$ is an odd power of a prime factor of $s^*$, contributing at most $36c_0^2y$. The third bound is summation by parts \cite[Lemma~8.5]{adriazola}.
+Put $W_p=\sum_{a\ge1}\log p\min(1,y/p^a)$; then $W_p\le3\log y$ for every $p$, and by (C1) $\sum_pW_p^2\le49c_0y\log y$, grouping the primes $p>y$ dyadically. The sum of $|c_n|$ over squares is at most $3c_0\sqrt y$. If $nn'$ is a square, either $n,n'$ are powers of the same prime or both are squares, which gives the first bound. For the second, the pairs whose odd part $s$ has only prime factors $\le z$ lie in a set of total weight at most $6c_0\sqrt y$, contributing $36c_0^2y$; the others have $s$ determined by $s^*$, so one of $n,n'$ is an odd power of a prime factor of $s^*$, contributing at most $36c_0^2y$. So the proof gives the constant $72$; we keep \A's $81$, which only enlarges the constants below. The third bound is summation by parts \cite[Lemma~8.5]{adriazola}.
 \end{proof}
 \meta{lem:coef}{core}{third}{rec}{A}{---}{\A~Lemma~8.5 (the proof gives $72$ in place of $81$)}
 
@@ -168,6 +177,16 @@ Put $R=Z^2$, $U=e^{z'}$. By (C1), $\log m_0\le(1+c_0)z+\log16$, so $\ell\le(2+c_
 \end{proof}
 \meta{thm:stage2}{core}{third}{rec}{A}{\lean{stage2}}{\A~Thm.~8.12}
 
+\emph{The code's route.} The code proves the existence of good pairs differently (\lean{pair_exists}, with \lean{StagePow.lean}, \lean{twistK.lean}, \lean{meanSqK.lean}, \lean{box_of_S}).
+\begin{itemize}[nosep]
+\item Both stages run through one engine, the mean square over the candidates, with the cancellation of the symbols obtained from (C7) and a single exceptional squarefree $n^*$ in place of the class $\mathcal S(z,s^*)$. So the first stage uses neither the prime number theorem for single characters with Page's theorem (Proposition~\ref{prop:legendre}) nor (C6).
+\item The exceptional zero is handled by Siegel's theorem with $\eps=1$, $1-\beta\ge c/M$, not by (C8).
+\item The candidates are at least $U^{9/10}$ in number, not $U^{3/4}$ as in Proposition~\ref{prop:legendre2}.
+\item The candidates without a zero-free box are at most $CQ^{1/4}$ (\lean{CountBad}), not the bound of Proposition~\ref{prop:zerobox}.
+\item The tail is bounded by another argument, which we have not read, for $\eps\le\frac14$ (\lean{box_of_S}). So the condition $\frac{12\eps}5<\frac12$ of the proof of Theorem~\ref{thm:stage1} does not occur.
+\end{itemize}
+The proofs of this chapter follow \A's reconstruction and prove the statements as given here. They are not the code's proofs, and the code's statement differs as described after Definition~\ref{def:goodpair}.
+
 \begin{corollary}[existence of good pairs; boxes for real characters]\label{cor:realbox}\label{thm:goodpairs}
 For large $Y$ a good pair $(q,d)$ exists: all but a proportion $Y^{-\tau}$ of the first candidates are good, and for each of them all but a proportion $Y^{-\tau}$ of the second. Moreover every real primitive character whose conductor $N$ divides $2^jMqd$ satisfies $L(s,\chi)\ne0$ for $\Re s>1-\frac1{400}$ and $|\Im s|\le N_0e^{z+z'}$ if $d\mid N$, and $|\Im s|\le N_0e^z$ if $q\mid N$, $d\nmid N$.
 \end{corollary}
@@ -176,6 +195,6 @@ The first claim is Theorems~\ref{thm:stage1} and~\ref{thm:stage2}. A real primit
 \end{proof}
 \meta{cor:realbox}{core}{third}{rec}{A}{\lean{BoxH}, \lean{PairEx}}{\A~Cor.~8.13}
 
-The proof uses the classical zero-free region through (C2), the possible exceptional character through (C3), the density of zeros through (C5), and primes in progressions of large modulus through (C7). The square root in (iii) comes from the mean square over the family, not from any hypothesis on zeros near the critical line.
+The proof uses the classical zero-free region through (C2), the possible exceptional character through (C3), the density of zeros through (C5), and primes in progressions of large modulus through (C7), which the code proves. The square root in (iii) comes from the mean square over the family, not from any hypothesis on zeros near the critical line.
 
 \Concepts{twists-zero-free-boxes,window-pair,twist-form,good-pair-of-primes,existence-of-good-pairs,parameter-sizes,bounded-characters-are-twists,real-box-thin-scale,analytic-host-conditions,box-estimates-prime-sets,admissible-parameters,tail-and-log-derivative,mean-square-bound,box-estimates-from-small-sums,jacobi-sums-over-primes,mean-square-prime-family,engine-theorem,stage-one-prime-q,stage-two-prime-d,selection-of-pair,pair-existence,constant-four,level-change,counting-bad-primes,no-circularity-good-pairs,good-pairs-scrutiny,load-bearing-a-twisted-bounds}
