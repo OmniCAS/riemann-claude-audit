@@ -15,7 +15,7 @@ None of the classical theorems used by the route is an axiom of the formalisatio
 | B2 | automorphy and Galois | 16 | rapid decay and finiteness of cusp forms, Jacquet–Shalika, the cuspidal spectrum, base change, Gelfand–Kazhdan, (LG) itself and L59, deduced from it, Clozel, Artin reciprocity, ray class fields, \(\ell\)-adic realisations of Hecke characters, Berger's theorem | B4 |
 | B3 | Galois cohomology | 12 | L44–L55: local Bloch–Kato, Poitou–Tate, local and global finiteness, duality and Euler characteristics, Greenberg–Wiles, unramified orthogonality | B4 |
 | B4 | non-endoscopic | 5 | B1, B2, B3, L19, and the Hecke–Tate functional equation L15 | B7 |
-| B5 | analytic | 12 | the Weil representation of a unitary dual pair, discrete series, Harish-Chandra analyticity, the cuspidal trace class, Dixmier–Malliavin, Flath, Siegel–Weil, the doubling method, partial Hecke \(L\)-functions, continuity in compatibility data | B7 |
+| B5 | analytic | 12 | the Weil representation of a unitary dual pair, discrete series, Harish-Chandra analyticity, the cuspidal trace class, Dixmier–Malliavin, Flath, Siegel–Weil, the doubling method, partial Hecke \(L\)-functions, the number of Hodge–Tate jumps | B7 |
 | B6 | local | 7 | \(B_{\mathrm{cris}}\), Artin reciprocity, local Bloch–Kato, local duality, Euler characteristic and finiteness over \(K\), Bhatt–Scholze | B7 |
 | B7 | unitary-group hypothesis bundle \(P\) | 60 | see [[unitary-group-hypotheses]]; three of its fields are B4, B5 and B6 | final implication |
 | B8 | theta local inputs | 53 | the Weil representation, Howe duality, Siegel–Weil, the Rallis inner product formula, real groups, cusp forms, Hermitian forms, Green series, Linnik's theorem and others | final implication |
@@ -45,21 +45,21 @@ Different numbers count different things. 185 is the number of literature theore
 
 ### Verdict statistics
 
-This part compares, for each literature theorem, the statement in the code with the published theorem its name refers to, and gives a verdict (criteria in [[bespoke-notions-caveat]]). The table counts the 185 items by verdict, and for each verdict the items that carry the flag “notions not unfolded”. It measures how many places of the route rest on the code's own statement rather than only on the literature: for the 178 items judged faithful, special case or weaker, a reader who accepts the literature can replace the proof in the code by a citation; for the 6 items judged bespoke or undetermined, the route rests on the code's own statement and proof; the 1 trivial slot carries no content.
+This part compares, for each literature theorem, the statement in the code with the published theorem its name refers to, and gives a verdict (criteria in [[bespoke-notions-caveat]]). The table counts the 185 items by verdict, and for each verdict the items that carry the flag “notions not unfolded”. It measures how many places of the route rest on the code's own statement rather than only on the literature: for the 181 items judged faithful, special case or weaker, a reader who accepts the literature can replace the proof in the code by a citation; for the 3 items judged bespoke, the route rests on the code's own statement and proof; the 1 trivial slot carries no content.
 
 | Verdict | Count | Of these, notions not unfolded | Items |
 |---|---|---|---|
-| faithful | 79 | 8 |  |
-| special case | 80 | 1 |  |
+| faithful | 80 | 8 |  |
+| special case | 82 | 2 |  |
 | weaker | 19 | 0 |  |
-| bespoke | 5 | 0 | [[lit-siegel-klingen-deligne-ribet|L19]], [[lit-hecke-l-adic-characters|L56]], [[lit-metaplectic-representation|L125]], [[lit-metaplectic-representation|L135]], [[lit-siegel-weil-convergent|L141]] |
+| bespoke | 3 | 0 | [[lit-siegel-klingen-deligne-ribet|L19]], [[lit-metaplectic-representation|L135]], [[lit-siegel-weil-convergent|L141]] |
 | trivial slot | 1 | 0 | [[lit-siegel-weil-convergent|L132]] |
-| undetermined | 1 | 0 | [[lit-semistable-reduction|L36]] |
-| Total | 185 | 9 | |
+| undetermined | 0 | 0 |  |
+| Total | 185 | 10 | |
 
-L107 is stated only for \(\mathrm U(p,q)\) and is also weaker in its bound on the other \(K\)-types; it is counted as weaker. The nine items with the flag “notions not unfolded” are L28, L38, L41, L44, L57, L64, L65, L178 (faithful) and L74 (special case); their verdicts presuppose that the code's definitions of the central notions are faithful.
+L107 is stated only for \(\mathrm U(p,q)\) and is also weaker in its bound on the other \(K\)-types; it is counted as weaker. The ten items with the flag “notions not unfolded” are L28, L38, L41, L44, L57, L64, L65, L178 (faithful) and L56, L74 (special case); their verdicts presuppose that the code's definitions of the central notions are faithful. L36, formerly undetermined, is judged faithful after a comparison of definitions: the code's dual is the classical dual ([[lit-semistable-reduction]]).
 
-The tables of the bundle pages have a status column, set by the verdict: faithful, special case and weaker items are marked classical; bespoke and undetermined items are marked not traced, since the book gives no written proof of them; trivial slots are not marked. The exception is the two copies L75, L85 of \((\mathrm{LLC}^{-})\): the argument deriving them from the local Langlands correspondence is written out in [[partial-llc]], so they are marked text reconstruction. The header of each page takes the weakest of its rows, counting classical as having a written proof. So the five pages with a bespoke or undetermined item, [[lit-siegel-klingen-deligne-ribet]], [[lit-hecke-l-adic-characters]], [[lit-metaplectic-representation]], [[lit-siegel-weil-convergent]] and [[lit-semistable-reduction]], have the header not traced; [[lit-partial-llc]] has text reconstruction; the other twenty-three pages have classical.
+The tables of the bundle pages have a status column, set by the verdict: faithful, special case and weaker items are marked classical; bespoke items are marked not traced, since the book gives no complete written proof of them; trivial slots are not marked. There are three exceptions. The two copies L75, L85 of \((\mathrm{LLC}^{-})\): the argument deriving them from the local Langlands correspondence is written out in [[partial-llc]], so they are marked text reconstruction. L56 is a special case and the book gives a complete proof of it ([[lit-hecke-l-adic-characters]]), so it is also marked text reconstruction. L125 is a special case of Howe duality, but the book has not yet written out all the steps that turn the code's statement into Howe duality, so it is still marked not traced ([[lit-metaplectic-representation]]). The header of each page takes the weakest of its rows, counting classical as having a written proof. So the three pages with a bespoke item, [[lit-siegel-klingen-deligne-ribet]], [[lit-metaplectic-representation]] and [[lit-siegel-weil-convergent]], have the header not traced; [[lit-partial-llc]] and [[lit-hecke-l-adic-characters]] have text reconstruction; the other twenty-four pages have classical.
 
 ### Citations in the code
 

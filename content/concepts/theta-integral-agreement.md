@@ -39,7 +39,7 @@ c=C\cdot\mathrm{stepFac}\cdot L^{S_0}\Bigl(\tfrac{a-a'}2,\ \nu\Bigr)\cdot c_1 .
 
 ## 证明
 
-完整的证明没有书面形式。在形式陈述中，比例关系与局部匹配在最终的路径上是定理：它们由一种 Siegel–Weil 公式（秩 \(m\) 的定号空间与秩 \(n\) 的空间，\(s_0=\tfrac{m-n}2\) 处的 Siegel Eisenstein 级数等于 theta 函数的平均乘以 \(1\) 或 \(2\)）和 Siegel Eisenstein 级数的一种弱的亚纯延拓推出，中间经过球面分裂、惰性位处的 Howe 对偶、分歧位处的重数一与有限性、局部提升、Siegel 核心与 Weil 表示的存在 {{status:code-review}}。这些证明尚未读过。
+完整的证明没有书面形式。在形式陈述中，比例关系与局部匹配在最终的路径上是定理：它们由一种 Siegel–Weil 公式（秩 \(m\) 的定号空间与秩 \(n\) 的空间，\(s_0=\tfrac{m-n}2\) 处的 Siegel Eisenstein 级数等于 theta 函数的平均乘以 \(1\) 或 \(2\)）和 Siegel Eisenstein 级数的一种弱的亚纯延拓推出，中间经过球面分裂、惰性位处的 Howe 对偶、分歧位处的重数一与有限性、局部提升、Siegel 核心与 Weil 表示的存在 {{status:code-review}}。推导的结构，即对 \(p+q\) 的归纳、定号情形与去掉一个平面那一步的收尾论证以及常数的来源，现在写在 [[lit-siegel-weil-convergent]] 的 L141 小节，那里也列出了书中仍未证明的各步。
 
 下面是步进关系中纯属经典的一点。
 

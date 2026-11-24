@@ -3587,7 +3587,7 @@ concepts:
   layer: part-literature
   kind: result
   status: code-review
-  summary: 每条文献定理判为忠实、特殊情形、较弱、定制或平凡槽位，个别未判定；限制到子类一律是特殊情形；前三种可以用文献引用代替代码中的证明，定制的不能；核心概念是代码自己的定义而没有展开的，另加“概念未展开”的标记。
+  summary: 每条文献定理判为忠实、特殊情形、较弱、定制或平凡槽位（另设“未判定”一类，目前没有条目）；限制到子类一律是特殊情形；前三种可以用文献引用代替代码中的证明，定制的不能；核心概念是代码自己的定义而没有展开的，另加“概念未展开”的标记。
   deps: [literature-module, statement-faithfulness, lg-vs-literature]
   sources: [repo-community-issue39, paper-jaswal-zenodo §6, paper-rubinstein-zeta §III.9]
   plan: 解释为什么这在 Mathlib 缺少这些概念时不可避免，以及判定“忠实、特例、较弱、定制”的标准。
@@ -3681,13 +3681,13 @@ concepts:
   en: Degenerations and duality of abelian schemes
   layer: part-literature
   kind: literature-input
-  status: unverified
-  summary: 半阿贝尔同态的延拓、Lie 代数的半负性、半稳定约化与 Zarhin 技巧（L33–L35、L37），以及对任意基的对偶阿贝尔概形（L36）；L36 比已知文献更一般，代码的对偶概念未与经典的比较，未判定。
+  status: classical
+  summary: 半阿贝尔概形同态的延拓、Lie 代数的半负性、半稳定约化、对偶阿贝尔概形与 Zarhin 技巧（L33–L37）。L36 断言任意基概形上的阿贝尔概形都有对偶阿贝尔概形，并且双对偶成立；代码的对偶表示本原线丛的函子，这就是经典的刚化 \(\operatorname{Pic}^0\)，判为忠实。
   deps: [abelian-varieties, literature-module]
-  sources: [Grothendieck 1972]
+  sources: [Grothendieck 1972, Faltings–Chai 1990, Mumford 1970, Raynaud 1970, Artin 1969, alpoge-lean-archive]
   plan: 陈述 (L35) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
   lit: L35
-  verdict: not-examined
+  verdict: special-case
 - id: lit-de-rham-pst
   title: \(p\) 进 Hodge 理论
   en: \(p\)-adic Hodge theory
@@ -3730,8 +3730,8 @@ concepts:
   en: \(\ell\)-adic realisations of Hecke characters
   layer: part-literature
   kind: literature-input
-  status: unverified
-  summary: 相容数据中的连续性（定制）、Hecke 特征的 \(\ell\) 进特征及其 de Rham、晶体与 Weil–Deligne 相容（L56、L57、L58、L63、L64、L65、L66）。
+  status: paper
+  summary: Hodge–Tate 权的个数（L56，特殊情形，书中给出完整证明）、Hecke 特征的 \(\ell\) 进特征及其 de Rham、晶体与 Weil–Deligne 相容（L57、L58、L63、L64、L65、L66）。
   deps: [cm-hecke-characters, l-adic-galois-representations, literature-module]
   sources: [Weil 1956, Serre 1968]
   plan: 陈述 (L63) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
@@ -3840,7 +3840,7 @@ concepts:
   layer: part-literature
   kind: literature-input
   status: unverified
-  summary: 多项式 Howe 对偶、Kudla 分裂、亚辛表示与实亚辛表示、Stone–von Neumann 定理、整体 Weil 表示与酉对偶对的 Weil 数据，以及两条定制陈述：阿基米德 Howe 对偶与 theta 函数的有理不变性（L124–L127、L131、L134–L137）。
+  summary: 多项式 Howe 对偶、Kudla 分裂、亚辛表示与实亚辛表示、Stone–von Neumann 定理、整体 Weil 表示与酉对偶对的 Weil 数据；阿基米德 Howe 对偶 L125 是平凡表示处的特殊情形，书面论证尚未写全；theta 函数的有理不变性 L135 是定制陈述（L124–L127、L131、L134–L137）。
   deps: [weil-representation, reductive-dual-pairs, local-theta-correspondence, literature-module]
   sources: [Weil 1964]
   plan: 陈述 (L127) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。

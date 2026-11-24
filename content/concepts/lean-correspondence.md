@@ -30,13 +30,13 @@
 
 | 关系 | 条数 |
 |---|---|
-| `exactMatch` | 217 |
-| `closeMatch` | 127 |
-| `misnamed` | 11 |
-| `relatedMatch` | 1 |
+| `exactMatch` | 218 |
+| `closeMatch` | 129 |
+| `misnamed` | 9 |
+| `relatedMatch` | 0 |
 | 合计 | 356 |
 
-按部分布，形式化的经典定理一部最多（29 页、185 条），Galois 表示一部其次（25 页、58 条），组装再次（20 页、36 条）。十一条名不副实中，六条在形式化的经典定理一部，即五条定制的文献陈述 L19、L56、L125、L135、L141 与平凡槽位 L132；唯一的 `relatedMatch` 是未判定的 L36（[[literature-module]] 的判定统计）。其余五条分布在四页：[[weak-local-global-lg]]（开放文献陈述中以两条文献定理命名的两个分量，陈述的都是路线自己的弱形式）、[[unitary-group-hypotheses]]、[[bessel-identity]] 与 [[fourier-dictionary]]。
+按部分布，形式化的经典定理一部最多（29 页、185 条），Galois 表示一部其次（25 页、58 条），组装再次（20 页、36 条）。九条名不副实中，四条在形式化的经典定理一部，即三条定制的文献陈述 L19、L135、L141 与平凡槽位 L132（[[literature-module]] 的判定统计）；没有 `relatedMatch`，曾经未判定的 L36 现判为忠实。其余五条分布在四页：[[weak-local-global-lg]]（开放文献陈述中以两条文献定理命名的两个分量，陈述的都是路线自己的弱形式）、[[unitary-group-hypotheses]]、[[bessel-identity]] 与 [[fourier-dictionary]]。
 
 没有收入的有两类。只讲定义或背景、页面上没有代码陈述的页。还有一条陈述 (Init)：它的 Lean 声明名含有本书不使用的一个词，所以不写入文件。
 

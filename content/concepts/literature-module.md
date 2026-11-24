@@ -15,7 +15,7 @@
 | B2 | 自守性与 Galois 束 | 16 | 尖形式的速降与有限性、Jacquet–Shalika、尖谱、基变换、Gelfand–Kazhdan、(LG) 本身与由它推出的 L59、Clozel、Artin 互反、射线类域、Hecke 特征的 \(\ell\) 进实现、Berger 定理 | B4 |
 | B3 | Galois 上同调束 | 12 | L44–L55：局部 Bloch–Kato、Poitou–Tate、局部与整体的有限性、对偶与 Euler 示性数、Greenberg–Wiles、不分歧正交性 | B4 |
 | B4 | 非内窥束 | 5 | B1、B2、B3，L19，Hecke–Tate 函数方程 L15 | B7 |
-| B5 | 解析束 | 12 | 酉对偶对的 Weil 表示、离散序列、Harish-Chandra 解析性、尖迹类、Dixmier–Malliavin、Flath、Siegel–Weil、倍化方法、部分 Hecke \(L\) 函数、相容数据的连续性 | B7 |
+| B5 | 解析束 | 12 | 酉对偶对的 Weil 表示、离散序列、Harish-Chandra 解析性、尖迹类、Dixmier–Malliavin、Flath、Siegel–Weil、倍化方法、部分 Hecke \(L\) 函数、Hodge–Tate 跳跃的个数 | B7 |
 | B6 | 局部束 | 7 | \(B_{\mathrm{cris}}\)、Artin 互反、局部 Bloch–Kato、\(K\) 上的局部对偶、Euler 示性数与有限性、Bhatt–Scholze | B7 |
 | B7 | 酉群假设束 \(P\) | 60 | 见 [[unitary-group-hypotheses]]；其中三个字段是 B4、B5、B6 | 最终蕴含 |
 | B8 | theta 局部输入束 | 53 | Weil 表示、Howe 对偶、Siegel–Weil、Rallis 内积公式、实群、尖形式、Hermite 型、Green 级数、Linnik 定理等 | 最终蕴含 |
@@ -45,21 +45,21 @@ B1–B6 只经由 B7 进入路线。最终蕴含的顶层参数是 B7、B8、协
 
 ### 判定统计
 
-本部把每条文献定理在代码中的陈述与名字所指的已发表定理比较，给出一个判定（标准见 [[bespoke-notions-caveat]]）。下表按判定数 185 条，并数出每种判定中带“概念未展开”标记的条数。它衡量的是路线有多少处依赖代码自己的陈述，而不只依赖文献：判为忠实、特殊情形或较弱的 178 条，接受文献的读者可以把代码中的证明换成一句引文；判为定制或未判定的 6 条，路线依赖的是代码自己的陈述与证明；平凡槽位的 1 条不携带内容。
+本部把每条文献定理在代码中的陈述与名字所指的已发表定理比较，给出一个判定（标准见 [[bespoke-notions-caveat]]）。下表按判定数 185 条，并数出每种判定中带“概念未展开”标记的条数。它衡量的是路线有多少处依赖代码自己的陈述，而不只依赖文献：判为忠实、特殊情形或较弱的 181 条，接受文献的读者可以把代码中的证明换成一句引文；判为定制的 3 条，路线依赖的是代码自己的陈述与证明；平凡槽位的 1 条不携带内容。
 
 | 判定 | 条数 | 其中概念未展开 | 条目 |
 |---|---|---|---|
-| 忠实 | 79 | 8 |  |
-| 特殊情形 | 80 | 1 |  |
+| 忠实 | 80 | 8 |  |
+| 特殊情形 | 82 | 2 |  |
 | 较弱 | 19 | 0 |  |
-| 定制 | 5 | 0 | [[lit-siegel-klingen-deligne-ribet|L19]]、[[lit-hecke-l-adic-characters|L56]]、[[lit-metaplectic-representation|L125]]、[[lit-metaplectic-representation|L135]]、[[lit-siegel-weil-convergent|L141]] |
+| 定制 | 3 | 0 | [[lit-siegel-klingen-deligne-ribet|L19]]、[[lit-metaplectic-representation|L135]]、[[lit-siegel-weil-convergent|L141]] |
 | 平凡槽位 | 1 | 0 | [[lit-siegel-weil-convergent|L132]] |
-| 未判定 | 1 | 0 | [[lit-semistable-reduction|L36]] |
-| 合计 | 185 | 9 | |
+| 未判定 | 0 | 0 |  |
+| 合计 | 185 | 10 | |
 
-L107 只对 \(\mathrm U(p,q)\) 陈述，对其余 \(K\) 型的界又较弱，计入较弱。带“概念未展开”标记的九条是 L28、L38、L41、L44、L57、L64、L65、L178（忠实）与 L74（特殊情形），它们的判定以代码对核心概念的定义忠实为前提。
+L107 只对 \(\mathrm U(p,q)\) 陈述，对其余 \(K\) 型的界又较弱，计入较弱。带“概念未展开”标记的十条是 L28、L38、L41、L44、L57、L64、L65、L178（忠实）与 L56、L74（特殊情形），它们的判定以代码对核心概念的定义忠实为前提。曾判为未判定的 L36 经比较定义后判为忠实：代码的对偶就是经典的对偶（[[lit-semistable-reduction]]）。
 
-各束页面的表格有一栏状态，按判定取值：忠实、特殊情形与较弱标经典结果；定制与未判定标未追踪，因为书中没有给出它们的书面证明；平凡槽位不标。例外是 \((\mathrm{LLC}^{-})\) 的两个副本 L75、L85：由局部 Langlands 对应推出它们的论证写在 [[partial-llc]]，所以标文字重构。每页页头取各行中最弱的一个，经典结果算作有书面证明。于是含定制或未判定条目的五页，即 [[lit-siegel-klingen-deligne-ribet]]、[[lit-hecke-l-adic-characters]]、[[lit-metaplectic-representation]]、[[lit-siegel-weil-convergent]] 与 [[lit-semistable-reduction]]，页头是未追踪；[[lit-partial-llc]] 是文字重构；其余二十三页是经典结果。
+各束页面的表格有一栏状态，按判定取值：忠实、特殊情形与较弱标经典结果；定制标未追踪，因为书中没有给出它们的完整书面证明；平凡槽位不标。例外有三处。\((\mathrm{LLC}^{-})\) 的两个副本 L75、L85：由局部 Langlands 对应推出它们的论证写在 [[partial-llc]]，所以标文字重构。L56 是特殊情形，书中给出它的完整证明（[[lit-hecke-l-adic-characters]]），也标文字重构。L125 是 Howe 对偶的特殊情形，但把代码的陈述化为 Howe 对偶的几步书中尚未写全，所以仍标未追踪（[[lit-metaplectic-representation]]）。每页页头取各行中最弱的一个，经典结果算作有书面证明。于是含定制条目的三页，即 [[lit-siegel-klingen-deligne-ribet]]、[[lit-metaplectic-representation]] 与 [[lit-siegel-weil-convergent]]，页头是未追踪；[[lit-partial-llc]] 与 [[lit-hecke-l-adic-characters]] 是文字重构；其余二十四页是经典结果。
 
 ### 代码中的文献引用
 

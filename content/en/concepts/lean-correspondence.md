@@ -30,13 +30,13 @@ As of 2026-11-24 the file has 356 annotations on 120 pages, pointing to 348 dist
 
 | Relation | Annotations |
 |---|---|
-| `exactMatch` | 217 |
-| `closeMatch` | 127 |
-| `misnamed` | 11 |
-| `relatedMatch` | 1 |
+| `exactMatch` | 218 |
+| `closeMatch` | 129 |
+| `misnamed` | 9 |
+| `relatedMatch` | 0 |
 | Total | 356 |
 
-By part, the part on classical theorems formalised has the most (29 pages, 185 annotations), followed by the part on Galois representations (25 pages, 58) and the assembly (20 pages, 36). Of the eleven misnamed ones, six are in the part on classical theorems formalised: the five bespoke literature statements L19, L56, L125, L135, L141 and the trivial slot L132; the only `relatedMatch` is the undetermined L36 (the verdict statistics on [[literature-module]]). The other five are on four pages: [[weak-local-global-lg]] (two components of the open literature statements, named after two theorems of the literature, which both state the route's own weak form), [[unitary-group-hypotheses]], [[bessel-identity]] and [[fourier-dictionary]].
+By part, the part on classical theorems formalised has the most (29 pages, 185 annotations), followed by the part on Galois representations (25 pages, 58) and the assembly (20 pages, 36). Of the nine misnamed ones, four are in the part on classical theorems formalised: the three bespoke literature statements L19, L135, L141 and the trivial slot L132 (the verdict statistics on [[literature-module]]); there is no `relatedMatch`, since L36, formerly undetermined, is now judged faithful. The other five are on four pages: [[weak-local-global-lg]] (two components of the open literature statements, named after two theorems of the literature, which both state the route's own weak form), [[unitary-group-hypotheses]], [[bessel-identity]] and [[fourier-dictionary]].
 
 Two kinds of statement are not covered. Pages that give only definitions or background and state no statement of the code. And one statement, (Init): the name of its Lean declaration contains a word this book does not use, so it is not written into the file.
 
