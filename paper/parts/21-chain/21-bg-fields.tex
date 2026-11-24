@@ -1,5 +1,181 @@
 \chapter{Splitting of primes and class field theory}\label{ch:c-bg-fields}\SiteChapter{c-bg-fields}
 
-This chapter covers quadratic reciprocity and the splitting of primes in number fields, decomposition and inertia groups and Frobenius elements, cyclotomic and abelian fields, places, completions and local fields, ideles and class groups, and class field theory and Hecke characters. Only what the route uses is covered: the inert-prime identity needs the splitting of primes in quadratic fields and Frobenius elements, and the construction of the host fields needs cyclotomic fields and class field theory.
+This chapter covers the splitting of primes, Frobenius elements, cyclotomic fields, places and local fields, ideles, class field theory and Hecke characters, as far as the route uses them. The sum over inert primes of Chapter~\ref{ch:inert} needs the splitting of primes in $\Q(\sqrt{-d})$; Chapters~\ref{ch:chain} and~\ref{ch:accounting} weigh divisibility at the finite places against size at the infinite places by the product formula and label places by Frobenius elements; and the host fields of Chapter~\ref{ch:hosts} are built inside cyclotomic fields. Quadratic reciprocity (Theorem~\ref{thm:dir-reciprocity}) and the character of a quadratic field (Theorem~\ref{thm:dir-quadratic-field}) are in Chapter~\ref{ch:bg-analytic}, and number fields and discriminants in Chapter~\ref{ch:o-bg-fields}. References: \cite{neukirch1999,ireland-rosen1990}, and \cite{washington1997} for cyclotomic fields.
 
-\Expansion{quadratic-reciprocity,prime-splitting-ramification,decomposition-inertia-groups,cyclotomic-fields,places-completions,local-fields,adeles-ideles,global-class-field-theory,hecke-characters}{the English pages of the website chapter \cid{c-bg-fields}, to be condensed.}
+\section{Reciprocity and the inert primes of \texorpdfstring{$\Q(\sqrt{-d})$}{Q(sqrt(-d))}}\label{sec:cft-reciprocity}
+
+\begin{proposition}[inert primes of $\Q(\sqrt{-d})$]\Std\label{prop:cft-inert}
+Let $d\equiv3\pmod4$ be prime and $\ell\ne d$ an odd prime. Then $(\ell/d)=(-d/\ell)$. Hence $\ell$ is inert in $\Q(\sqrt{-d})$ if and only if $\ell$ is a non-square modulo $d$; and if $d\equiv7\pmod8$, the prime $2$ splits in $\Q(\sqrt{-d})$.
+\end{proposition}
+\begin{proof}
+As $d\equiv3\pmod4$, Theorem~\ref{thm:dir-reciprocity} gives
+\[
+\Bigl(\frac{-d}\ell\Bigr)=(-1)^{\frac{\ell-1}2}\Bigl(\frac d\ell\Bigr)=(-1)^{\frac{\ell-1}2}(-1)^{\frac{\ell-1}2}\Bigl(\frac\ell d\Bigr)=\Bigl(\frac\ell d\Bigr).
+\]
+A prime splits, is inert or ramifies according as $\chi_{-d}$ is $1,-1,0$ there (Theorem~\ref{thm:dir-quadratic-field}(b)), with $\chi_{-d}(\ell)=(-d/\ell)$, and $\chi_{-d}(2)=1$ exactly when $-d\equiv1\pmod8$.
+\end{proof}
+\meta{prop:cft-inert}{std}{third}{nt}{}{Mathlib (\lean{legendreSym.quadratic_reciprocity}); \lean{kronSym_eq_one_of_dvd}, \lean{kronSym_two_eq_one}}{\cite{ireland-rosen1990}; \A~\S8.10}
+
+So the character of the sum over inert primes (Proposition~\ref{prop:inert}) is $(\cdot/d)$. The conditions $d\equiv7\pmod8$, $q\mid d+1$ and $d\equiv-1$ modulo every odd prime up to $z=Y^{\eps/5}$ make $2$, $q$ and these small primes split in $\Q(\sqrt{-d})$, so they drop out of that sum (Chapters~\ref{ch:primes} and~\ref{ch:hosts}).
+
+\section{Splitting of primes}\label{sec:cft-splitting}
+
+Let $K$ be a number field of degree $n$ and $p$ a prime. In $\mathcal O_K$ (Theorem~\ref{thm:nf-dedekind}), $p\mathcal O_K=\mathfrak p_1^{e_1}\cdots\mathfrak p_g^{e_g}$ with distinct $\mathfrak p_i$, \emph{ramification indices} $e_i$ and \emph{residue degrees} $f_i=[\mathcal O_K/\mathfrak p_i:\F_p]$, so $N(\mathfrak p_i)=p^{f_i}$. The prime $p$ \emph{ramifies} if some $e_i>1$, which happens exactly for $p\mid d_K$ (Theorem~\ref{thm:nf-discriminant}(b)); it \emph{splits completely} if $g=n$; it is \emph{inert} if $p\mathcal O_K$ is prime.
+
+\begin{proposition}[ramification indices and residue degrees]\Std\label{prop:cft-efg}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $\sum_{i=1}^ge_if_i=n$.
+\item If $K/\Q$ is Galois, $\Gal(K/\Q)$ acts transitively on the $\mathfrak p_i$; so all $e_i$ equal some $e$, all $f_i$ some $f$, and $efg=n$.
+\item (Dedekind--Kummer) If $p\nmid[\mathcal O_K:\Zz[\alpha]]$ and the minimal polynomial of $\alpha$ is $\prod_i\bar h_i^{e_i}$ modulo $p$, with distinct monic irreducible $\bar h_i$ and lifts $h_i$, then $p\mathcal O_K=\prod_i(p,h_i(\alpha))^{e_i}$ with $f_i=\deg\bar h_i$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[Proof of (a) and (b)]
+(a) $N(p\mathcal O_K)=p^n=\prod_iN(\mathfrak p_i)^{e_i}$. (b) If a prime $\mathfrak q\mid p$ is not any $\sigma(\mathfrak p_1)$, take $x\in\mathfrak q$ with $x\equiv1$ modulo every $\sigma(\mathfrak p_1)$; then $N_{K/\Q}(x)=\prod_\sigma\sigma(x)\in\mathfrak q\cap\Zz\subset\mathfrak p_1$, so $x\in\sigma^{-1}(\mathfrak p_1)$ for some $\sigma$, a contradiction. For (c) see \cite{neukirch1999}.
+\end{proof}
+\meta{prop:cft-efg}{std}{third}{nt}{}{Mathlib (\lean{Ideal.sum_ramification_inertia}, \lean{Ideal.ramificationIdx}, \lean{Ideal.inertiaDeg})}{\cite{neukirch1999}}
+
+At a prime inert in $\Q(\sqrt{-d})$ the residue field is $\F_{p^2}$, and complex conjugation induces $x\mapsto x^p$ on it; the ramified prime $d$ contributes a separate term to Proposition~\ref{prop:inert}, and split primes nothing (\lean{primeClass}). Divisibility at $\mathfrak P$ enters degrees with weight $\log N(\mathfrak P)=f\log p$.
+
+\section{Decomposition groups, inertia groups and Frobenius elements}\label{sec:cft-frobenius}
+
+Let $K/\Q$ be Galois with group $G$, and $\mathfrak p\mid p$ with residue field $k(\mathfrak p)\cong\F_{p^f}$. The \emph{decomposition group} $D_{\mathfrak p}=\{\sigma\in G:\sigma(\mathfrak p)=\mathfrak p\}$ acts on $k(\mathfrak p)$; the kernel $I_{\mathfrak p}$ of $D_{\mathfrak p}\to\Gal(k(\mathfrak p)/\F_p)$ is the \emph{inertia group}.
+
+\begin{proposition}[Frobenius elements]\Std\label{prop:cft-frobenius}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $|D_{\mathfrak p}|=ef$, $|I_{\mathfrak p}|=e$, and $1\to I_{\mathfrak p}\to D_{\mathfrak p}\to\Gal(k(\mathfrak p)/\F_p)\to1$ is exact, the right end being cyclic of order $f$, generated by $x\mapsto x^p$. Moreover $D_{\sigma\mathfrak p}=\sigma D_{\mathfrak p}\sigma^{-1}$ and $I_{\sigma\mathfrak p}=\sigma I_{\mathfrak p}\sigma^{-1}$.
+\item If $p$ is unramified, there is a unique $\mathrm{Frob}_{\mathfrak p}\in D_{\mathfrak p}$ with $\mathrm{Frob}_{\mathfrak p}(x)\equiv x^p\pmod{\mathfrak p}$ on $\mathcal O_K$, the \emph{Frobenius element}, of order $f$, and $\mathrm{Frob}_{\sigma\mathfrak p}=\sigma\,\mathrm{Frob}_{\mathfrak p}\sigma^{-1}$. So $p$ determines a conjugacy class, an element $\mathrm{Frob}_p$ if $G$ is abelian; and $p$ splits completely in $K^\Delta$, for a subgroup $\Delta$, if and only if that class lies in $\Delta$.
+\item (averages over inertia cosets) Let $G$ be abelian, $\psi$ a character of $G$ and $\sigma_p\in D_p$ any lift of the Frobenius of $D_p/I_p$. Then $\frac1{|I_p|}\sum_{h\in I_p}\psi(\sigma_p^ih)$ is $\psi(\sigma_p)^i$ if $\psi|_{I_p}=1$, and $0$ otherwise.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[Proof of (c); references for the rest]
+$h\mapsto\psi(h)$ is a character of $I_p$, and its sum over $I_p$ is $|I_p|$ or $0$. In (a), $|D_{\mathfrak p}|=n/g=ef$ by Proposition~\ref{prop:cft-efg}(b); for the rest see \cite{neukirch1999}.
+\end{proof}
+\meta{prop:cft-frobenius}{std}{third}{nt}{}{\lean{cosetMean}, \lean{primVal}, \lean{HostFacts} (definitions in the archive)}{\cite{neukirch1999}; \A~\S7.3}
+
+The host field $E$ is abelian, with group written $\{\pm1\}^2\times H$; with one embedding fixed, the elements fixing $\sqrt{-d}$ form a CM type $\Phi$ of index $2$, which labels the complex places. For $p\ne d$, $\sigma_p^i\notin\Phi$ if and only if $p$ is inert in $\Q(\sqrt{-d})$ and $i$ is odd. The route uses only $I_p$ and one lift $\sigma_p$ for each prime, with a finite set $S\ni2,q$ such that $I_p=1$ outside $S\cup\{d\}$, $|I_d|=2$, and $I_p,\sigma_p\subset\Phi$ for $p\in S$; the value $\psi(p^i)$ of the excess identity (Chapter~\ref{ch:excess}) is the average in (c).
+
+\emph{Example.} Let $K=\Q(\sqrt{-3},\sqrt{-23})$, with quadratic subfields $\Q(\sqrt{-3})$, $\Q(\sqrt{-23})$, $\Q(\sqrt{69})$, and write $\sigma\in G\cong\{\pm1\}^2$ as its pair of signs $(s_1,s_2)$ on $\sqrt{-3}$ and $\sqrt{-23}$. For $p\nmid2\cdot3\cdot23$, $\mathrm{Frob}_p=\bigl((p/3),(p/23)\bigr)$. So $\mathrm{Frob}_{13}=(1,1)$ and $13$ splits completely; $\mathrm{Frob}_7=(1,-1)$; $\mathrm{Frob}_5=(-1,-1)$ is complex conjugation, and $5$ has $e=1$, $f=2$, $g=2$; $\mathrm{Frob}_2=(-1,1)$, as $-3\equiv5$ and $-23\equiv1\pmod8$. The prime $23$ ramifies in $\Q(\sqrt{-23})$ and is inert in $\Q(\sqrt{-3})$, as $(-3/23)=-1$; so $e=f=2$, $g=1$, $D_{23}=G$ and $I_{23}=\{(1,\pm1)\}$. In (c), $\psi(s_1,s_2)=s_1$ is trivial on $I_{23}$ with average $-1=\chi_{-3}(23)$, while $\psi=s_2$ and $\psi=s_1s_2$ are not, with averages $0=\chi_{-23}(23)=\chi_{69}(23)$: the averages are the values of the corresponding primitive Dirichlet characters.
+
+\section{Cyclotomic and abelian fields}\label{sec:cft-cyclotomic}
+
+For $N\ge3$ and a primitive $N$-th root of unity $\zeta_N$, the \emph{cyclotomic field} $\Q(\zeta_N)$ has degree $\varphi(N)$, the minimal polynomial of $\zeta_N$ being the cyclotomic polynomial $\Phi_N$, and ring of integers $\Zz[\zeta_N]$. An \emph{abelian field} is a finite Galois extension of $\Q$ with abelian group.
+
+\begin{theorem}[cyclotomic and abelian fields]\Std\label{thm:cft-cyclotomic}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $a\mapsto\sigma_a$, $\sigma_a(\zeta_N)=\zeta_N^a$, is an isomorphism $(\Zz/N)^\times\cong\Gal(\Q(\zeta_N)/\Q)$. Complex conjugation is $\sigma_{-1}$, with fixed field $\Q(\zeta_N+\zeta_N^{-1})$ of degree $\varphi(N)/2$.
+\item (decomposition law) Write $N=p^kN'$ with $p\nmid N'$. The inertia group of $p$ is $\{\sigma_a:a\equiv1\pmod{N'}\}\cong(\Zz/p^k)^\times$, the Frobenius modulo inertia is $\sigma_a$ with $a\equiv p\pmod{N'}$, and $f$ is the order of $p$ modulo $N'$. For $p\nmid N$, $\mathrm{Frob}_p=\sigma_p$.
+\item The subfields $E$ of $\Q(\zeta_N)$ correspond to the subgroups $U\subset(\Zz/N)^\times$, $E$ being the fixed field of $\{\sigma_a:a\in U\}$, with $\Gal(E/\Q)\cong(\Zz/N)^\times/U$. Its characters are the Dirichlet characters $\psi$ modulo $N$ trivial on $U$; the value at $p$ of the primitive character $\chi_\psi$ inducing $\psi$ is the average of Proposition~\ref{prop:cft-frobenius}(c), and
+\[
+\zeta_E(s)=\prod_\psi L(s,\chi_\psi),\qquad|d_E|=\prod_\psi\mathfrak f(\chi_\psi)\quad\text{(conductor--discriminant formula)}.
+\]
+$E$ is totally real if $-1\in U$, and otherwise totally complex, hence CM (Proposition~\ref{prop:nf-cm}(b)).
+\item (Kronecker--Weber) Every abelian field is contained in a cyclotomic field.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof of (b) for $p\nmid N$; references for the rest]
+\[
+\sigma_p\Bigl(\sum c_i\zeta_N^i\Bigr)=\sum c_i\zeta_N^{pi}\equiv\Bigl(\sum c_i\zeta_N^i\Bigr)^p\pmod p,
+\]
+and $\Phi_N$ has no repeated root modulo $p$, so $p$ is unramified with Frobenius $\sigma_p$. For the rest see \cite{washington1997}.
+\end{proof}
+\meta{thm:cft-cyclotomic}{std}{third}{nt}{}{Mathlib (\lean{IsCyclotomicExtension}, \lean{IsPrimitiveRoot.autToPow}, \lean{Polynomial.cyclotomic.irreducible_rat}); \lean{IsChiField}, \lean{HostRaw}}{\cite{washington1997}; \A~\S9.3}
+
+The host field is the subfield of $\Q(\zeta_N)$, $N=Q_Sqd$ with $2^{e+2}\mid Q_S$, cut out by a subgroup $U$ (Proposition~\ref{prop:host}). So it needs no Kronecker--Weber theorem: its Galois group, Frobenius elements and inertia groups are read off from $(\Zz/N)^\times$, with $-1$ giving complex conjugation. Through (c) its characters become primitive Dirichlet characters: the powers of $\psi$, which are kept, and twists $\xi(\cdot/q)^i(\cdot/d)^j$, which the choice of the auxiliary primes must control (Chapter~\ref{ch:primes}).
+
+\section{Places, completions and local fields}\label{sec:cft-places}
+
+A \emph{place} of a field is a class of non-trivial absolute values up to positive powers; by Ostrowski's theorem those of $\Q$ are $|\cdot|_\infty$ and the $|x|_p=p^{-v_p(x)}$. For a number field $K$ the finite places correspond to the non-zero prime ideals, the infinite places to the real embeddings and the pairs of complex embeddings, and we normalise
+\[
+|x|_{\mathfrak p}=N(\mathfrak p)^{-v_{\mathfrak p}(x)},\qquad|x|_v=|\sigma(x)|\ (v\ \text{real}),\qquad|x|_v=|\sigma(x)|^2\ (v\ \text{complex}),
+\]
+the last being the square of an absolute value. The completion $K_v$ is $\R$, $\C$ or a finite extension of $\Q_p$.
+
+\begin{proposition}[the product formula]\Std\label{prop:cft-product}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $\prod_v|x|_v=1$ for $x\in K^\times$, with only finitely many factors different from $1$.
+\item $K\otimes_\Q\Q_p\cong\prod_{\mathfrak p\mid p}K_{\mathfrak p}$ with $[K_{\mathfrak p}:\Q_p]=e_{\mathfrak p}f_{\mathfrak p}$, and $K\otimes_\Q\R\cong\prod_{v\mid\infty}K_v$.
+\item (weak approximation) $K$ is dense in $\prod_iK_{v_i}$ for finitely many distinct places $v_i$.
+\item If $K$ is totally complex of degree $n$ and $\beta\in p^\nu\mathcal O_K$ is non-zero, then
+\[
+\frac1n\sum_{\sigma\colon K\to\C}\log|\sigma(\beta)|^2\ge2\nu\log p .
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}[Proof of (a) and (d)]
+(a) The infinite places give $\prod_\sigma|\sigma(x)|=|N_{K/\Q}(x)|$, the finite ones $\prod_{\mathfrak p}N(\mathfrak p)^{-v_{\mathfrak p}(x)}=N(x\mathcal O_K)^{-1}$. (d) All $|\beta|_{\mathfrak p}\le1$, and $v_{\mathfrak p}(\beta)\ge\nu e_{\mathfrak p}$ at $\mathfrak p\mid p$, so $-\sum_{\mathfrak p\mid p}\log|\beta|_{\mathfrak p}\ge\nu\log p\sum_{\mathfrak p\mid p}e_{\mathfrak p}f_{\mathfrak p}=\nu n\log p$. By (a) the sum of $\log|\beta|_v=\log|\sigma(\beta)|^2$ over the $n/2$ complex places is at least $\nu n\log p$, and each place carries two embeddings. For (b) and (c) see \cite{neukirch1999}.
+\end{proof}
+\meta{prop:cft-product}{std}{third}{nt}{}{Mathlib (\lean{NumberField.InfinitePlace}, \lean{IsDedekindDomain.HeightOneSpectrum.adicCompletion})}{\cite{neukirch1999}}
+
+The product formula is the exact form of ``divisibility at most size'', and (d) is the unit of the comparison (Chapters~\ref{ch:chain} and~\ref{ch:inert}): an entry of order $a$ divisible by about $p^{a/p}$ at an inert prime contributes about $2(a/p)\log p$, in total $a\log a+O(a)$ over the inert primes, while a monomial of order $a$ has squared norm $a!$ for the Gaussian weight and $\log a!=a\log a+O(a)$. The leading terms agree, so the comparison moves to the terms of order $a$. It also makes heights independent of bases (Chapter~\ref{ch:bg-ideas}).
+
+The completion $\Q_p$ of $\Q$ has valuation ring $\Zz_p=\varprojlim\Zz/p^k$. A \emph{non-archimedean local field} here is a finite extension $F/\Q_p$; its ring of integers $\mathcal O_F$ is a discrete valuation ring with maximal ideal $(\varpi)$, $\varpi$ a \emph{uniformiser}, finite residue field $k_F$, and $ef=[F:\Q_p]$.
+
+\begin{proposition}[local fields]\Std\label{prop:cft-local}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item (Hensel's lemma) If $h\in\mathcal O_F[X]$ and $a\in\mathcal O_F$ satisfy $|h(a)|<|h'(a)|^2$, then $h$ has a unique root $b$ with $|b-a|<|h'(a)|$. In particular, for odd $p$ a unit of $\Zz_p$ is a square if and only if it is one modulo $p$, and $u\in\Zz_2^\times$ is a square if and only if $u\equiv1\pmod8$.
+\item $F$ has a unique unramified extension of each degree $f$, $F(\zeta_{|k_F|^f-1})$, cyclic with group generated by the Frobenius.
+\item For a quadratic extension $E/F$, $N(E^\times)$ has index $2$ in $F^\times$; if $E/F$ is unramified, $x$ is a norm if and only if $v_F(x)$ is even.
+\end{enumerate}
+\end{proposition}
+\meta{prop:cft-local}{std}{third}{nt}{}{Mathlib (\lean{Padic}, \lean{PadicInt}, \lean{hensels_lemma})}{\cite{neukirch1999}}
+
+Part (a) is Newton's iteration, and (c) a case of local class field theory \cite{neukirch1999}. For a CM extension $E/F$ and a finite place $v$ of $F$, $E\otimes_FF_v$ is split, inert (unramified) or ramified; the route's CM extensions are unramified at all finite places, and at split places the unitary group is $\GL_n(F_v)$ (Chapter~\ref{ch:bg-theta}). At $p$ inert in $\Q(\sqrt{-d})$ the completed ring of integers is the ring $\Zz_{p^2}$ of integers of the unramified quadratic extension of $\Q_p$, with complex conjugation acting as the Frobenius (Section~\ref{sec:bg-formal}).
+
+\section{Adeles, ideles and class groups}\label{sec:cft-adeles}
+
+The \emph{adele ring} of $K$ is the restricted product $\mathbb A_K=\prod'_vK_v$ of the $(x_v)$ with $x_v\in\mathcal O_v$ for almost all finite $v$; $\mathbb A_K=K_\infty\times\mathbb A_{K,f}$ with $K_\infty=K\otimes_\Q\R$. Its unit group $\mathbb A_K^\times$ is the \emph{idele group}, $K$ embeds diagonally, and $C_K=\mathbb A_K^\times/K^\times$ is the \emph{idele class group}. The fractional ideals $I_K$ modulo the principal ones form the \emph{ideal class group} $\mathrm{Cl}(K)$, finite by Minkowski's convex body theorem (Chapter~\ref{ch:bg-ideas}), of order the \emph{class number} $h_K$. For a modulus $\mathfrak m=\mathfrak m_f\mathfrak m_\infty$ the \emph{ray class group} $\mathrm{Cl}_{\mathfrak m}(K)$ is the group of fractional ideals prime to $\mathfrak m_f$ modulo the $(\alpha)$ with $\alpha\equiv1\bmod^\times\mathfrak m_f$ and $\alpha$ positive at the real places in $\mathfrak m_\infty$.
+
+\begin{proposition}[ideles and class groups]\Std\label{prop:cft-ideles}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $K$ is discrete in $\mathbb A_K$ with compact quotient, and $K^\times$ is discrete in $\mathbb A_K^\times$.
+\item $(x_v)\mapsto\prod_{\mathfrak p}\mathfrak p^{v_{\mathfrak p}(x_{\mathfrak p})}$ maps $\mathbb A_K^\times$ onto $I_K$ with kernel $K_\infty^\times\widehat{\mathcal O}_K^\times$, $\widehat{\mathcal O}_K^\times=\prod_{\mathfrak p}\mathcal O_{\mathfrak p}^\times$; hence $\mathrm{Cl}(K)\cong K^\times\backslash\mathbb A_{K,f}^\times/\widehat{\mathcal O}_K^\times$.
+\item $\mathrm{Cl}_{\mathfrak m}(K)\cong\mathbb A_K^\times/K^\times U_{\mathfrak m}$, where $U_{\mathfrak m}$ has components $1+\mathfrak p^{m_{\mathfrak p}}$ at $\mathfrak p\mid\mathfrak m_f$, $\R_{>0}$ at the real places in $\mathfrak m_\infty$, and $\mathcal O_v^\times$ or $K_v^\times$ elsewhere. The open subgroups of finite index of $C_K$ are those containing the image of some $U_{\mathfrak m}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[Proof of (b)]
+The map is onto as every $\mathfrak p$ has a uniformiser, and the kernel is read off from the definition. A principal ideal $(\alpha)$ is the image of the diagonal $\alpha$, so $\mathrm{Cl}(K)\cong\mathbb A_K^\times/K^\times K_\infty^\times\widehat{\mathcal O}_K^\times$; then drop the infinite components. Part (c) is similar, with weak approximation; for (a) see \cite{neukirch1999}.
+\end{proof}
+\meta{prop:cft-ideles}{std}{third}{nt}{}{Mathlib (\lean{IsDedekindDomain.FiniteAdeleRing}, \lean{ClassGroup}, \lean{NumberField.classNumber})}{\cite{neukirch1999}}
+
+Adeles are the domain of automorphic forms (Section~\ref{sec:rep-automorphic}), and (b) is the case $\GL_1$; for a definite unitary group the double cosets are the classes of Hermitian lattices in a genus (Section~\ref{sec:bg-hermitian}). The level primes of the host construction are $\pi\bar\pi$ with $\pi\equiv1$ modulo $Q_Sqd$ in $\Q(\sqrt{-d})$, prime ideals in the trivial ray class, counted by the prime ideal theorem for ray classes (Chapter~\ref{ch:hosts}).
+
+\section{Class field theory and Hecke characters}\label{sec:cft-cft}
+
+\begin{theorem}[class field theory]\Std\label{thm:cft-reciprocity}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item (local reciprocity) For a non-archimedean local field $F$ there is a continuous $\operatorname{rec}_F\colon F^\times\to\Gal(F^{\mathrm{ab}}/F)$ inducing $F^\times/N_{L/F}(L^\times)\cong\Gal(L/F)$ for finite abelian $L/F$; a uniformiser maps to the Frobenius on the maximal unramified extension and $\mathcal O_F^\times$ onto inertia. The norm groups of finite abelian extensions are exactly the open subgroups of finite index.
+\item (global reciprocity and existence) There is a continuous surjection $\operatorname{Art}_K\colon C_K\to\Gal(K^{\mathrm{ab}}/K)$, equal to $\operatorname{rec}_{K_v}$ on each $K_v^\times$, inducing $C_K/N_{L/K}C_L\cong\Gal(L/K)$ for finite abelian $L/K$ and sending a uniformiser at an unramified $\mathfrak p$ to $\mathrm{Frob}_{\mathfrak p}$. Every open subgroup of finite index of $C_K$ is the norm group of exactly one abelian extension; so each $\mathrm{Cl}_{\mathfrak m}(K)$ is the Galois group of a ray class field, the Hilbert class field for $\mathfrak m=1$.
+\item (quadratic extensions) For a quadratic extension $E/F$ of number fields there is a unique character $\eta_{E/F}=\prod_v\eta_v\colon C_F\to\{\pm1\}$ with kernel $N_{E/F}C_E$; $\ker\eta_v$ is the local norm group, $\eta_v=1$ if $v$ splits, $\eta_v(x)=(-1)^{v(x)}$ if $v$ is inert, and $\eta_v$ is the sign at a real place that becomes complex. In particular $\prod_v\eta_v(x)=1$ for $x\in F^\times$.
+\item (Chebotarev) For finite Galois $L/K$ and a conjugation-stable $C\subset\Gal(L/K)$, the unramified prime ideals with Frobenius in $C$ have Dirichlet density $\#C/[L:K]$.
+\end{enumerate}
+\end{theorem}
+\meta{thm:cft-reciprocity}{std}{third}{nt}{}{(b): literature module (Chapter~\ref{ch:lit-class-field}); otherwise (background; not part of the formal chain)}{\cite{neukirch1999}; \A~\S4.5}
+
+For the proofs see \cite{neukirch1999}; (c) follows from (a), (b) and Proposition~\ref{prop:cft-local}(c), and (d) from (b) and the non-vanishing of Hecke $L$-functions on $\Re s=1$. For $E=\Q(\sqrt{-23})$, $\eta(\varpi_p)=\chi_{-23}(p)$ for $p\ne23$: $\eta_{E/\Q}$ is the Dirichlet character $\chi_{-23}$, and its triviality on $\Q^\times$ is exactly quadratic reciprocity.
+
+\begin{definition}\label{def:cft-hecke}
+A \emph{Hecke character} of $K$ is a continuous homomorphism $\chi=\prod_v\chi_v\colon C_K\to\C^\times$, \emph{unitary} if $|\chi|=1$; almost all $\chi_v$ are unramified, $\chi_v|_{\mathcal O_v^\times}=1$. Its \emph{conductor} is $\mathfrak f=\prod\mathfrak p^{a_{\mathfrak p}}$, $a_{\mathfrak p}$ the least $a$ with $\chi_{\mathfrak p}(1+\mathfrak p^a)=1$, and $\chi(\mathfrak p)=\chi_{\mathfrak p}(\varpi_{\mathfrak p})$ for $\mathfrak p\nmid\mathfrak f$. The Hecke characters of finite order are the characters of ray class groups. The \emph{Hecke $L$-function} of a unitary $\chi$ is $L(s,\chi)=\prod_{\mathfrak p\nmid\mathfrak f}(1-\chi(\mathfrak p)N(\mathfrak p)^{-s})^{-1}$, $\Re s>1$; for $\chi=1$ it is the \emph{Dedekind zeta function} $\zeta_K(s)=\sum_{\mathfrak a}N(\mathfrak a)^{-s}$.
+\end{definition}
+\meta{def:cft-hecke}{std}{third}{nt}{}{(background; not part of the formal chain)}{}
+
+\begin{theorem}[Hecke $L$-functions]\Std\label{thm:cft-hecke}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item (Hecke) With the gamma factors at the infinite places and the factor $(|d_K|N\mathfrak f)^{s/2}$, the completed $\widehat L(s,\chi)$ continues meromorphically to $\C$, with poles only when $\chi=|\cdot|^{it}$, and $\widehat L(s,\chi)=W(\chi)\widehat L(1-s,\bar\chi)$ with $|W(\chi)|=1$.
+\item For $K=\Q$ the Hecke characters of finite order correspond to the primitive Dirichlet characters, $\chi(p)$ being the value of the Dirichlet character at $p$.
+\item For a quadratic extension $E/F$, $\eta_{E/F}$ is a Hecke character of $F$ and $\zeta_E(s)=\zeta_F(s)L(s,\eta_{E/F})$; for an abelian field $E/\Q$, $\zeta_E$ is the product of the Dirichlet $L$-functions of the characters of $\Gal(E/\Q)$.
+\item (Siegel--Klingen) If $F$ is totally real, $\chi$ a Hecke character of finite order and $k\ge1$ with $\chi_v(-1)=(-1)^k$ at every real place, then $L(1-k,\chi)$ is a non-zero number in $\Q(\chi)$.
+\end{enumerate}
+\end{theorem}
+\meta{thm:cft-hecke}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{neukirch1999}; \cite{siegel1970}}
+
+Part (c) compares Euler factors as after Theorem~\ref{thm:dir-quadratic-field}; for (a) see \cite{neukirch1999}, for (d) \cite{siegel1970}. The Weil representation of a unitary dual pair needs splitting characters, Hecke characters of $E$ restricting to a power of $\eta_{E/F}$ on $\mathbb A_F^\times$ (Section~\ref{sec:bg-weil}); the periods of the seesaw identities do not depend on them (Chapter~\ref{ch:seesaw}). The Galois action on a CM elliptic curve is given by a Hecke character of $\Q(\sqrt{-d})$ (Section~\ref{sec:bg-cmcurves}), and the mass formula involves the values $L_F(1-j,\eta^j)$ of (d) (Chapter~\ref{ch:bg-theta}). By (c) the Dedekind zeta function of the host field is a product of Dirichlet $L$-functions, and the route makes statements only about these factors.
+
+\Concepts{quadratic-reciprocity,prime-splitting-ramification,decomposition-inertia-groups,cyclotomic-fields,places-completions,local-fields,adeles-ideles,global-class-field-theory,hecke-characters}

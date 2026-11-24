@@ -1,5 +1,133 @@
 \chapter{Elliptic curves, modular forms and automorphic forms}\label{ch:c-bg-reps}\SiteChapter{c-bg-reps}
 
-This chapter covers the part of representation theory the chain uses: elliptic curves and complex multiplication, modular forms and theta functions of lattices, the Weyl character formula and branching laws for compact unitary groups, automorphic forms and automorphic representations, and Bessel and Gan–Gross–Prasad periods. The representation theory of \(p\)-adic and real reductive groups is used only later, on the Galois side and the archimedean side, and is placed in the background chapters there.
+This chapter collects the general notions of representation theory that the chain uses: elliptic curves, modular forms and theta series, highest weights and branching for $\U(n)$, automorphic forms, and Bessel periods. Chapters~\ref{ch:chain} and~\ref{ch:accounting} build kernels from theta functions of CM curves and read parameters as highest weights, Chapters~\ref{ch:bg-theta}, \ref{ch:bg-archimedean} and~\ref{ch:gal-bg-automorphic} use automorphic forms, and Chapter~\ref{ch:seesaw} uses Bessel periods. Special topics are treated where they are used: CM elliptic curves in Section~\ref{sec:bg-cmcurves}, definite unitary groups in Section~\ref{sec:bg-hermitian}, theta lifts in Section~\ref{sec:bg-weil}, adelic automorphic forms and Poincaré series in Section~\ref{sec:bg-poincare}, and Bessel periods along the chain in Section~\ref{sec:bessel}.
 
-\Expansion{elliptic-curves,modular-forms,theta-series,weyl-character-branching,automorphic-forms-adelic,bessel-periods}{the English pages of the website chapter \cid{c-bg-reps}, to be condensed.}
+\section{Elliptic curves}\label{sec:rep-elliptic}
+
+An \emph{elliptic curve} over a field $k$ is a smooth projective curve $E$ of genus $1$ with a point $O\in E(k)$. By the Riemann--Roch theorem (Theorem~\ref{thm:riemann-roch}) it is isomorphic to a Weierstrass curve, and when $\operatorname{char}k\ne2,3$ it can be written
+\[
+y^2=4x^3-g_2x-g_3,\qquad\Delta=g_2^3-27g_3^2\ne0,
+\]
+with $O$ the point at infinity. Declaring three points collinear, with multiplicity, exactly when $P+Q+R=O$ makes $E(k)$ an abelian group. The \emph{$j$-invariant} $j(E)=1728\,g_2^3/\Delta$ determines $E$ up to isomorphism over $\bar k$. The \emph{isogenies}, non-constant morphisms fixing $O$, are homomorphisms and form with $0$ the ring $\operatorname{End}(E)$. Over $\F_q$, Hasse's theorem gives $|\#E(\F_q)-q-1|\le2\sqrt q$ (Theorem~\ref{thm:hasse-weil}).
+
+Over $\C$, let $\Lambda\subset\C$ be a lattice and $G_{2k}(\Lambda)=\sum_{\omega\in\Lambda\setminus0}\omega^{-2k}$ for $k\ge2$. The Weierstrass function $\wp(z)=z^{-2}+\sum_{\omega\ne0}\bigl((z-\omega)^{-2}-\omega^{-2}\bigr)$ is meromorphic with period lattice $\Lambda$, has double poles at the lattice points only, and satisfies $\wp'^2=4\wp^3-g_2\wp-g_3$ with $g_2=60\,G_4(\Lambda)$, $g_3=140\,G_6(\Lambda)$.
+
+\begin{theorem}[uniformisation]\Std\label{thm:rep-uniformisation}
+$z\mapsto(\wp(z),\wp'(z))$ is an isomorphism of complex Lie groups $\C/\Lambda\cong E_\Lambda(\C)$, where $E_\Lambda$ is the curve with coefficients $g_2(\Lambda),g_3(\Lambda)$. Every elliptic curve over $\C$ is isomorphic to some $E_\Lambda$, and $E_\Lambda\cong E_{\Lambda'}$ if and only if $\Lambda'=\alpha\Lambda$ with $\alpha\in\C^\times$.
+\end{theorem}
+\meta{thm:rep-uniformisation}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{silverman2009}}
+
+So the isomorphism classes correspond to $\mathrm{SL}_2(\Zz)\backslash\mathfrak H$, with $\Lambda\sim\Zz+\Zz\tau$, and $j(\tau)$ is a modular function. An isogeny $\C/\Lambda\to\C/\Lambda'$ is $z\mapsto\alpha z$ with $\alpha\Lambda\subset\Lambda'$, so $\operatorname{End}(E_\Lambda)=\{\alpha\in\C:\alpha\Lambda\subset\Lambda\}$. This ring is $\Zz$ or an order in an imaginary quadratic field; in the second case $E$ has \emph{complex multiplication}, the subject of Section~\ref{sec:bg-cmcurves}.
+
+The Weierstrass sigma function $\sigma(z)=z\prod_{\omega\ne0}(1-z/\omega)\exp(z/\omega+z^2/2\omega^2)$ has simple zeros at the lattice points, $\wp=-(\log\sigma)''$, and $\sigma(z+\omega)=\pm e^{\eta(\omega)(z+\omega/2)}\sigma(z)$ with $\eta$ additive. Let $A$ be the area of $\C/\Lambda$ and $s_2=\lim_{s\to0^+}\sum_{\omega\ne0}\omega^{-2}|\omega|^{-2s}$. The \emph{normalised sigma function} $\vartheta(z)=e^{-s_2z^2/2}\sigma(z)$ satisfies
+\[
+\vartheta(z+\omega)=\pm\exp\Bigl(\frac\pi A\,\bar\omega\Bigl(z+\frac\omega2\Bigr)\Bigr)\vartheta(z),
+\]
+so $|\vartheta(z)|^2e^{-\pi|z|^2/A}$ is $\Lambda$-periodic: $\vartheta$ is a section of the line bundle with divisor $O$, $e^{-\pi|z|^2/A}$ is a metric on it, and $|\vartheta(z)|\le Ce^{\pi|z|^2/(2A)}$. This is the theta function of the curve (Section~\ref{sec:bg-sigma}). The kernels of the lifts are built from $\vartheta$ for a curve with complex multiplication by the integers of $\Q(\sqrt{-d})$ (Chapter~\ref{ch:chain}); their divisibility comes from the supersingular reduction at inert primes (Sections~\ref{sec:bg-inert} and~\ref{sec:bg-formal}), their size from the Gaussian growth of $\vartheta$.
+
+\emph{Example: the lemniscatic curve.} Take $E\colon y^2=4x^3-4x$, obtained from $y^2=x^3-x$ by $y\mapsto y/2$; here $g_2=4$, $g_3=0$, $\Delta=64$, $j=1728$. Its lattice is $\varpi\,\Zz[i]$ with $\varpi=\Gamma(\frac14)^2/(2\sqrt{2\pi})\approx2.622058$: multiplication by $i$ turns $\omega^{-6}$ into $-\omega^{-6}$, so $G_6(\Zz[i])=0$, and $g_2(\Zz[i])\approx189.0727=\varpi^4\cdot4$. It gives the automorphism $(x,y)\mapsto(-x,iy)$, and $\operatorname{End}(E)=\Zz[i]$. Counting the points of $y^2=x^3-x$ over $\F_p$: for $p\equiv3\pmod4$, $\#E(\F_p)=p+1$; for $p\equiv1\pmod4$ write $p=a^2+b^2$ with $a$ odd, then $a_p=p+1-\#E(\F_p)=\pm2a$ ($p=5,13,17,29$ give $a_p=-2,6,2,-10$). So $a_p=0$ exactly at the primes inert in $\Q(i)$, a case of Deuring's theorem (Section~\ref{sec:bg-inert}). Here $\vartheta=\sigma$ and $\sigma(iz)=i\sigma(z)$, and Weierstrass's recursion gives integers $\sigma^{(n)}(0)$, non-zero only for $n\equiv1\pmod4$: $1,-2,-36,552,5136,5146848$ for $n=1,5,\dots,21$. They lack the divisibility the route needs: the exponent of $3$ in $\sigma^{(101)}(0)$ is $13$ and in $\sigma^{(241)}(0)$ it is $28$, while the credit $ap/(p^2-1)=3a/8$ of an inert prime (Chapter~\ref{ch:gain}) is $37.9$ and $90.4$ at $a=101,241$. The divisibility comes from the special shape of the lift kernels in the parameter of the formal group.
+
+\section{Modular forms}\label{sec:rep-modular}
+
+Let $k$ be an integer and $\Gamma\subset\mathrm{SL}_2(\Zz)$ a congruence subgroup, for instance $\Gamma_0(N)=\bigl\{\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)\in\mathrm{SL}_2(\Zz):N\mid c\bigr\}$. A holomorphic $f\colon\mathfrak H\to\C$ is a \emph{modular form} of weight $k$ for $\Gamma$ if $f\bigl(\frac{a\tau+b}{c\tau+d}\bigr)=(c\tau+d)^kf(\tau)$ for all $\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)\in\Gamma$ and $f$ is holomorphic at every cusp, that is, $(c\tau+d)^{-k}f(\gamma\tau)=\sum_{n\ge0}a_nq^{n/h}$, $q=e^{2\pi i\tau}$, for every $\gamma\in\mathrm{SL}_2(\Zz)$; it is a \emph{cusp form} if the constant terms vanish at every cusp. Forms with a character $\chi$ have $\chi(d)(c\tau+d)^k$ on the right, and in half-integral weight the automorphy factor is that of the theta function. The space $M_k(\Gamma)$ is finite-dimensional. For $\Gamma=\mathrm{SL}_2(\Zz)$ and even $k\ge4$ the \emph{Eisenstein series}
+\[
+E_k(\tau)=\frac12\sum_{\gcd(c,d)=1}(c\tau+d)^{-k}=1-\frac{2k}{B_k}\sum_{n\ge1}\sigma_{k-1}(n)q^n,\qquad\sigma_{k-1}(n)=\sum_{d\mid n}d^{k-1},
+\]
+is a modular form, with $B_k$ the Bernoulli number: $E_4=1+240\sum\sigma_3(n)q^n$ and $E_6=1-504\sum\sigma_5(n)q^n$. The cusp form $\Delta=(E_4^3-E_6^2)/1728=q\prod_{n\ge1}(1-q^n)^{24}$ has weight $12$, with coefficients Ramanujan's $\tau(n)$. The link with elliptic curves is $g_2(\Zz+\Zz\tau)=\frac{4\pi^4}3E_4(\tau)$, $g_3(\Zz+\Zz\tau)=\frac{8\pi^6}{27}E_6(\tau)$ and $j=1728E_4^3/(E_4^3-E_6^2)$.
+
+\begin{theorem}[modular forms of level one]\Std\label{thm:rep-modular}
+$\bigoplus_kM_k(\mathrm{SL}_2(\Zz))=\C[E_4,E_6]$, with $E_4,E_6$ algebraically independent. Hence for even $k\ge0$, $\dim M_k=\lfloor k/12\rfloor+1$ if $k\not\equiv2\pmod{12}$ and $\lfloor k/12\rfloor$ if $k\equiv2\pmod{12}$; in odd weight $M_k=0$.
+\end{theorem}
+\begin{proof}[Sketch]
+Integrating $f'/f$ around the boundary of the fundamental domain gives the valence formula $v_\infty(f)+\frac12v_i(f)+\frac13v_\rho(f)+\sum_pv_p(f)=k/12$, $\rho=e^{2\pi i/3}$. So $E_4$ has a single simple zero, at $\rho$, $E_6$ a single simple zero, at $i$, and $\Delta$ has no zero in $\mathfrak H$ and a simple zero at $\infty$. For $f\in M_k$, $f-a_0(f)E_k$ is a cusp form, and dividing it by $\Delta$ lands in $M_{k-12}$; induction on $k$ finishes the proof \cite{serre1973}.
+\end{proof}
+\meta{thm:rep-modular}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{serre1973}}
+
+Modular forms are the automorphic forms on $\GL_2$ (Section~\ref{sec:rep-automorphic}); Riemann proved the functional equation of $\zeta$ with a theta function of weight $\frac12$ (Theorem~\ref{thm:zeta-fe}). Cusp forms, Hecke operators and the Petersson product are the prototypes of the tools of Chapters~\ref{ch:loss} and~\ref{ch:bg-archimedean}. The derivatives of $E_4$ at $i$ up to order $a=220$ are observed to be divisible at an inert $p$ at a rate of only about $2a/(p^2-1)$, against the credit $ap/(p^2-1)$; this is a computational observation, not found in the literature \cite[\S4.4]{adriazola}.
+
+\section{Theta series of lattices}\label{sec:rep-theta}
+
+Let $L\subset\R^m$ be a lattice, $Q(x)=\frac12x\cdot x$, and suppose $Q(L)\subset\Zz$ (an even lattice). The \emph{theta series} of $L$ is
+\[
+\theta_L(\tau)=\sum_{x\in L}q^{Q(x)}=\sum_{n\ge0}r_L(n)q^n,\qquad r_L(n)=\#\{x\in L:Q(x)=n\},
+\]
+and for a polynomial $P$, $\theta_{L,P}(\tau)=\sum_{x\in L}P(x)q^{Q(x)}$. With a vector variable $w\in\C^m$ instead, $\Theta_L(w)=\sum_{x\in L}\exp(-\pi x\cdot x+2\pi x\cdot w)$ is entire, and for $\lambda\in L$ and $\mu$ in the dual lattice $L^\vee$,
+\[
+\Theta_L(w+\lambda)=e^{\pi\lambda\cdot\lambda+2\pi\lambda\cdot w}\,\Theta_L(w),\qquad\Theta_L(w+i\mu)=\Theta_L(w).
+\]
+So $\Theta_L$, the \emph{theta function} of $L$, is a section of a line bundle on the complex torus $\C^m/(L+iL^\vee)$. Its Taylor coefficients at the origin, $\partial^\nu\Theta_L(0)=\sum_{x\in L}(2\pi x)^\nu e^{-\pi x\cdot x}$, are values at $\tau=i$ of theta series weighted by polynomials.
+
+\begin{theorem}[modularity of theta series]\Std\label{thm:rep-theta}
+If $L$ is even unimodular ($L=L^\vee$) of rank $m$, then $8\mid m$ and $\theta_L$ is a modular form of weight $m/2$ for $\mathrm{SL}_2(\Zz)$. More generally, if $L$ is even, $m$ is even and $N$ is the least positive integer with $N\,Q(L^\vee)\subset\Zz$, then $\theta_L\in M_{m/2}(\Gamma_0(N),\chi_L)$, with $\chi_L$ the quadratic character of discriminant $(-1)^{m/2}\det L$; for a harmonic polynomial $P$ of degree $d$, $\theta_{L,P}$ has weight $m/2+d$ and is a cusp form when $d>0$.
+\end{theorem}
+\begin{proof}[Proof in the unimodular case]
+$\theta_L(\tau+1)=\theta_L(\tau)$ since $Q(L)\subset\Zz$. The Fourier transform of $x\mapsto e^{\pi i\tau x\cdot x}$ is $\xi\mapsto(-i\tau)^{-m/2}e^{\pi i(-1/\tau)\xi\cdot\xi}$, and Poisson summation over $L=L^\vee$, of covolume $1$, gives $\theta_L(-1/\tau)=(-i\tau)^{m/2}\theta_L(\tau)$. If $8\mid m$ then $(-i)^{m/2}=1$, and $\tau\mapsto\tau+1$, $\tau\mapsto-1/\tau$ generate the action of $\mathrm{SL}_2(\Zz)$. That $8\mid m$ follows from the same formula and $(ST)^3=-1$. The general case uses Poisson summation over the cosets of $L^\vee/L$; its natural formulation is the Weil representation (Section~\ref{sec:bg-weil}).
+\end{proof}
+\meta{thm:rep-theta}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{serre1973}}
+
+For the $E_8$ lattice the theorem and $\dim M_4=1$ give $\theta_{E_8}=E_4$, so $E_8$ has $240$, $2160$ and $6720$ vectors with $Q=1,2,3$. For Jacobi's $\theta=\sum_nq^{n^2}$, $\frac14\theta^2=\frac14\sum_{x\in\Zz[i]}q^{|x|^2}$ is the theta lift of the constant function on the definite group $\U(1)$. In general, theta series of the classes of a genus, summed with weights $1/|\mathrm{Aut}|$ times a function on the classes, give theta lifts (Section~\ref{sec:bg-weil}). The matrix entries of a lift of the route are derivatives at the origin of theta functions of pairs of Hermitian lattices, with $\operatorname{Hom}(L,L')$ in place of $L$ and the normalised sigma function of a CM curve in place of the Gaussian (Chapter~\ref{ch:chain}). Whether they are theta functionals of a Weil representation, as for $\Theta_L$, the code does not write out (Remark~\ref{rem:classical-theta}).
+
+\section{Highest weights and branching for \texorpdfstring{$\U(n)$}{U(n)}}\label{sec:rep-weyl}
+
+Let $T\subset\U(n)$ be the diagonal torus. A weight is $\lambda\in\Zz^n$, the character $t^\lambda=t_1^{\lambda_1}\cdots t_n^{\lambda_n}$ of $T$; it is \emph{dominant} if $\lambda_1\ge\dots\ge\lambda_n$. Put $\rho_n=\bigl(\frac{n-1}2,\frac{n-3}2,\dots,-\frac{n-1}2\bigr)$.
+
+\begin{theorem}[highest weights and Weyl's character formula]\Std\label{thm:rep-weyl}
+The irreducible continuous representations of $\U(n)$ correspond bijectively to the dominant weights: $\pi_\lambda$ has unique highest weight $\lambda$, and on $T$
+\[
+\chi_\lambda(t)=\frac{\det\bigl(t_i^{\lambda_j+n-j}\bigr)_{i,j}}{\det\bigl(t_i^{\,n-j}\bigr)_{i,j}},\qquad\dim\pi_\lambda=\prod_{1\le i<j\le n}\frac{\lambda_i-\lambda_j+j-i}{j-i}.
+\]
+The \emph{Harish-Chandra parameter} $\lambda+\rho_n$ has strictly decreasing coordinates, half-integers for even $n$ and integers for odd $n$; it is the parameter of the infinitesimal character of $\pi_\lambda$.
+\end{theorem}
+\begin{proof}[Sketch]
+By Weyl's integration formula $\int_{\U(n)}f=\frac1{n!}\int_Tf|\Delta|^2$ for class functions, $\Delta(t)=\prod_{i<j}(t_i-t_j)$, and Schur orthogonality, $\chi\Delta$ is an antisymmetric orthonormal Laurent polynomial with integer coefficients, hence $\pm\det(t_i^{\lambda_j+n-j})$; by Peter--Weyl every $\lambda$ occurs \cite{fulton-harris1991}.
+\end{proof}
+\meta{thm:rep-weyl}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{fulton-harris1991}}
+
+The \emph{branching law} (Proposition~\ref{prop:branching}) says, with $\U(n-1)$ in the upper left corner, that $\pi_\lambda|_{\U(n-1)}\cong\bigoplus_\mu\pi_\mu$ over the dominant $\mu$ with $\lambda_1\ge\mu_1\ge\lambda_2\ge\dots\ge\mu_{n-1}\ge\lambda_n$, each exactly once. In the Harish-Chandra parameters $a=\lambda+\rho_n$, $b=\mu+\rho_{n-1}$ the condition is strict interlacing, $a_1>b_1>a_2>\dots>b_{n-1}>a_n$, and branching is multiplicity free; for $\lambda_n\ge0$ it is the expansion of the Schur polynomial $s_\lambda$ by removing the boxes filled with $n$ from semistandard tableaux. For $\lambda=(2,1,0)$, of dimension $8$, the $\mu$ are $(2,1),(2,0),(1,1),(1,0)$, of dimensions $2,3,1,2$.
+
+An automorphic form on a definite unitary group takes values at each infinite place in some $\pi_\lambda$, whose highest weight is its weight (Section~\ref{sec:bg-hermitian}). The chain carries, for even $k$, half-integers $u_1>v_1>u_2>\dots>v_{k-1}>u_k$ with integers $v_i$, and $m$ further pairs of integers (\lean{HCParam}): by the branching law, the Harish-Chandra parameters of a pair $\pi_\lambda,\pi_\mu$ of $\U(k)\supset\U(k-1)$ linked by branching. Their first and last coordinates $a_\tau+\frac{k-1}2$ and $-c_\tau-\frac{k-1}2$ give the weight $a_\tau$ of a top (Chapter~\ref{ch:accounting}).
+
+\section{Automorphic forms and automorphic representations}\label{sec:rep-automorphic}
+
+Let $F$ be a number field with adeles $\mathbb A$ (Section~\ref{sec:cft-adeles}) and $G$ a reductive group over $F$, such as $\GL_n$ or the unitary group $\U(V)$ of a Hermitian space over a CM extension $E/F$. Then $G(\mathbb A)=G(F_\infty)\times G(\mathbb A_f)$, with $F_\infty=F\otimes\R$ and $G(\mathbb A_f)$ the restricted product of the $G(F_v)$ with respect to $G(\mathcal O_v)$. The diagonal $G(F)$ is a discrete subgroup, and $[G]=G(F)\backslash G(\mathbb A)$ is the \emph{automorphic quotient}. An \emph{automorphic form} is a function on $[G]$ that is invariant under an open compact $K_f\subset G(\mathbb A_f)$, smooth in the direction of $G(F_\infty)$, $K_\infty$-finite, $\mathfrak z$-finite and of moderate growth; it is a \emph{cusp form} if its constant terms along all proper parabolic $F$-subgroups vanish (Section~\ref{sec:bg-poincare}).
+
+\begin{theorem}[finiteness and the cuspidal spectrum]\Std\label{thm:rep-automorphic}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item (Borel) For every open compact $K_f\subset G(\mathbb A_f)$ the set $G(F)\backslash G(\mathbb A_f)/K_f$ is finite. If $G(F_\infty)$ is compact, $[G]$ is compact; in general $[G]$ has finite volume after the split part of the centre is removed (Borel--Harish-Chandra).
+\item (Gelfand--Graev--Piatetski-Shapiro) Fix a central character $\omega$. Cusp forms are rapidly decreasing, and their closure $L^2_{\mathrm{cusp}}(G,\omega)$ in $L^2$ is a Hilbert direct sum of irreducible unitary representations of $G(\mathbb A)$, each with finite multiplicity.
+\end{enumerate}
+\end{theorem}
+\meta{thm:rep-automorphic}{std}{third}{nt}{}{(b) for $\GL_n$: literature module (Chapter~\ref{ch:lit-global-automorphic}); otherwise (background; not part of the formal chain)}{\cite{borel-jacquet1979}}
+
+The irreducible $\pi$ in $L^2_{\mathrm{cusp}}$ are the \emph{cuspidal automorphic representations}, by Flath's theorem restricted tensor products $\bigotimes'_v\pi_v$, almost all $\pi_v$ unramified; an \emph{automorphic representation} is an irreducible subquotient of the space of automorphic forms as a $(\mathfrak g,K_\infty)\times G(\mathbb A_f)$-module. When $G(F_\infty)$ is compact, $[G]/K_f$ is a finite union of quotients of $G(F_\infty)$ by finite groups. A totally definite unitary group is anisotropic, so all its automorphic forms are cusp forms, of finite dimension for fixed level and weight, and at trivial weight they are functions on the finite set in (a) (Section~\ref{sec:bg-hermitian}). For $\GL_1$ over an imaginary quadratic field that set is the ideal class group (Proposition~\ref{prop:cft-ideles}(b)), and the automorphic representations are the Hecke characters. For $\GL_2$ over $\Q$, strong approximation turns $f\in S_k(\Gamma_0(N))$ into a cusp form on $\GL_2(\mathbb A)$; for $f=\Delta$ the Satake parameters satisfy $\alpha_p\beta_p=1$, $\alpha_p+\beta_p=\tau(p)p^{-11/2}$, and lie on the unit circle by Deligne's theorem, the Ramanujan conjecture \cite{deligne1974}.
+
+Their $L$-functions generalise $\zeta$ and the $L(s,\chi)$; the Riemann Hypothesis for them is the most general form of the problem. On the route automorphic forms appear on the definite unitary groups of the chain (Chapters~\ref{ch:bg-theta}--\ref{ch:chain}), as Poincaré series on indefinite unitary groups (Chapters~\ref{ch:bg-archimedean} and~\ref{ch:frame}), and on the Galois side through regular algebraic cuspidal representations of $\GL_n$ over CM fields and base change from definite unitary groups (Chapters~\ref{ch:gal-bg-automorphic} and~\ref{ch:galois-reps}).
+
+\section{Bessel and Gan--Gross--Prasad periods}\label{sec:rep-bessel}
+
+\begin{definition}\label{def:rep-bessel}
+Let $E/F$ be a quadratic extension, $V$ a Hermitian space over $E$ and $W\subset V$ a non-degenerate subspace whose orthogonal complement $W^\perp$ has odd dimension $2r+1$ and Witt index $r$. Choose a maximal isotropic flag in $W^\perp$, let $N$ be the unipotent radical of the parabolic subgroup of $\U(V)$ that stabilises it and acts trivially on $W$, and let $\nu$ be a character of $N$ in general position, invariant under conjugation by $\U(W)$; $H=\U(W)\ltimes N$ is the \emph{Bessel subgroup}. For cusp forms $\varphi$ on $\U(V)$ and $\varphi'$ on $\U(W)$, the \emph{Bessel period} is
+\[
+\mathcal P(\varphi,\varphi')=\int_{[\U(W)]}\int_{[N]}\varphi(nh)\,\overline{\varphi'(h)}\,\nu(n)^{-1}\,dn\,dh.
+\]
+In codimension one ($r=0$) $N$ is trivial, and $\mathcal P(\varphi,\varphi')=\int_{[\U(W)]}\varphi(h)\overline{\varphi'(h)}\,dh$ is the \emph{Gan--Gross--Prasad period} of $\U(n)\subset\U(n+1)$; for totally definite $\U(W)$ it is a finite sum over classes (Section~\ref{sec:bessel}).
+\end{definition}
+\meta{def:rep-bessel}{std}{third}{nt}{}{(background; not part of the formal chain)}{}
+
+\begin{theorem}[local multiplicity one]\Std\label{thm:rep-mult-one}
+For every place $v$ and all irreducible smooth representations $\pi_v$ of $\U(V)(F_v)$ and $\pi'_v$ of $\U(W)(F_v)$, $\dim\operatorname{Hom}_{H(F_v)}\bigl(\pi_v\otimes\overline{\pi'_v}\otimes\nu_v^{-1},\C\bigr)\le1$.
+\end{theorem}
+\meta{thm:rep-mult-one}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{agrs2010}; \cite{sun-zhu2012}; \cite{gan-gross-prasad2012}}
+
+So on $\pi\otimes\overline{\pi'}$ the global period is determined, up to a scalar, by the unique local functionals. Where both groups are compact this is the branching of Section~\ref{sec:rep-weyl}: for $\U(1)\subset\U(2)$ the invariant pairing $\operatorname{Sym}^a\C^2\otimes\overline{\pi_{(j)}}\to\C$ takes the coefficient of $x_1^jx_2^{a-j}$ if $0\le j\le a$. For definite groups the local Hom spaces have dimension $0$ or $1$, and $1$ occurs exactly when the weights interlace.
+
+The Gan--Gross--Prasad conjecture \cite{gan-gross-prasad2012} says that, for generic $L$-parameters of $\U(n+1)\times\U(n)$, exactly one pair in the Vogan packets over the relevant pure inner forms has a non-zero local Hom space, and that for tempered cuspidal representations $\mathcal P$ is non-zero on some relevant pair of inner forms and members of the packets if and only if $L(\frac12,\pi_E\times\pi'_E)\ne0$, with $\pi_E,\pi'_E$ the base changes to $\GL$. Its refined form, of Ichino--Ikeda type, says that for factorisable $\varphi,\varphi'$
+\[
+\frac{|\mathcal P(\varphi,\varphi')|^2}{\langle\varphi,\varphi\rangle\langle\varphi',\varphi'\rangle}=C\cdot\frac{L(\frac12,\pi_E\times\pi'_E)}{L(1,\pi,\mathrm{Ad})\,L(1,\pi',\mathrm{Ad})}\prod_v\alpha_v(\varphi_v,\varphi'_v),
+\]
+with $C$ an explicit constant and $\alpha_v$ normalised integrals of matrix coefficients, equal to $1$ for almost all $v$. For unitary groups in codimension one both the global conjecture and the refined form have been proved \cite{bplzz2021,bpcz2022}.
+
+On the route a pairing $B_u$ between the word lattice $N_u$ and the lattice $R$ of forms at the top of the chain is stored for each word $u$ (Chapter~\ref{ch:accounting}). The code's Bessel identity (Proposition~\ref{prop:besselid}) writes $B_u(\varphi,F)=a_u\langle s(VF),P_u(U_u\varphi)\rangle$ with isometries $V,U_u,s$ ($s$ conjugate-linear) and $a_u\ne0$; it is derived from a theorem of the code on theta integrals whose proof we have not read. Here $P_u$ is a Poincaré series on an indefinite $\U(p,q)$ built from a real discrete series, so this ``Bessel functional'' is a Petersson product over a non-compact quotient (Chapter~\ref{ch:frame}); it is linked to the Bessel periods above by the seesaw identities along the chain (Theorem~\ref{thm:seesaw}).
+
+\Concepts{elliptic-curves,modular-forms,theta-series,weyl-character-branching,automorphic-forms-adelic,bessel-periods}
