@@ -68,6 +68,8 @@ Lean 代码的五个最终定理就是这四条陈述，其中 (S1) 出现两次
 
 末端推导是这条路线与最终陈述相接的地方。它表明一切都归结为 (ZF)，书的其余部分讲这条路线怎样声称证明 (ZF)：从[平滑 Chebyshev 函数](#/book/s-chebyshev)开始的解析框架把它归结为[[window-inequality]]，后面各部讲路线对窗口不等式的论证。comparator 核验是本书唯一的认证；他人所做的各项检查见[核验现状](#/verification-status)，核验的文件与复现步骤见[本书的 comparator 核验](#/our-check)。
 
+在原始代码中，最终定理上方的依赖链只有三步：黎曼猜想由“每个特征的 \(L\) 函数在临界线右侧无零点”得到；后者由弱局部–整体陈述 (LG) 的一个证明 \(h\) 得到；再把文献模块的最终蕴含用于开放文献陈述 \(O=\langle h,\ \text{部分局部 Langlands 的存在},\ h\rangle\) 与由 \(h\) 推出的 (V)。所以最终定理不带任何假设；深部陈述、文献模块与 (V) 的推导都在这条链之下（[[zf-statement]]、[[literature-module]]、[[sha-window-bound-v]]）{{status:code-review}}。
+
 ## 出处
 
 - paper-jaswal-zenodo §2.1（Lemma 2.1）、§2.2（Lemma 2.2）。
@@ -75,3 +77,4 @@ Lean 代码的五个最终定理就是这四条陈述，其中 (S1) 出现两次
 - Mathlib（提交 0df444a360eaa60ab8c11dca51a86af692955474，tag v4.33.1）：`riemannZeta_one_sub`、`riemannZeta_zero`、`RiemannHypothesis`（`Mathlib/NumberTheory/LSeries/RiemannZeta.lean`）；`riemannZeta_ne_zero_of_one_le_re`（`Mathlib/NumberTheory/LSeries/Nonvanishing.lean`）；`Complex.Gamma_ne_zero_of_re_pos`（`Mathlib/Analysis/SpecialFunctions/Gamma/Beta.lean`）；`Complex.Gammaℝ_ne_zero_of_re_pos`（`Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean`）；`Complex.cos_eq_zero_iff`；`DirichletCharacter.LFunction_modOne_eq`、`LFunction_changeLevel`、`LFunction_eq_completed_div_gammaFactor`、`IsPrimitive.completedLFunction_one_sub`（`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`）；`DirichletCharacter.conductor_inv`（`Mathlib/NumberTheory/DirichletCharacter/Basic.lean`）；`DirichletCharacter.norm_le_one`（`Mathlib/NumberTheory/DirichletCharacter/Bounds.lean`）。
 - 本仓库：`lean/Challenge/Endgame.lean`（命名空间 `RHAudit` 中的 `endgame_riemannHypothesis`、`endgame_zeta_zeros_on_line`、`endgame_zeros_on_line_all`、`endgame_zeros_on_line_primitive`）、`lean/Solution/Endgame.lean`、`lean/comparator/endgame.json`、`lean/comparator/endgame-axioms.txt`（输出 `[propext, Classical.choice, Quot.sound]`）、`lean/Challenge/Final.lean`、`lean/comparator/full-development.json`、`lean/README.md`。覆盖检查是 `lean/Checks/EndgameCoversFinal.lean`：导入 `Challenge.Final` 与 `Solution.Endgame`，写出五个 example；2026-11-22 首次检查通过，2026-11-24 收入本仓库，用 `lake build Checks` 重跑。
 - comparator：tag v4.33.0（提交 3927ad38）；lean4export：tag v4.33.0（提交 15f6055e）；均用 Lean v4.33.1 构建。
+- 原始代码中最终定理上方的链：`UpperTheory.FinalTheorems.riemannHypothesis := riemannHypothesis_of_everyCharacter everyCharacter`；`everyCharacter := everyCharacter_of_row galoisLocalGlobalStrong_recParameter`；`everyCharacter_of_row h := every_character_of_literature_of_vWin ⟨h, recTExists, h⟩ (vwin_of_row h)`（`src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean`）。

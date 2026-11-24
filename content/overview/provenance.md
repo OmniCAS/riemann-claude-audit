@@ -11,7 +11,7 @@
 
 ## 没有提交号
 
-源码以 tar 包发布，没有 git 提交号；tar 内的时间戳统一为 epoch 0 {{status:code-review}}。社区仓库的第一个提交与归档逐字一致，此后的提交是精简（[原始代码与社区精简版](#/community-version)）{{status:code-review}}。
+源码以 tar 包发布，没有 git 提交号；tar 内的时间戳统一为 epoch 0 {{status:code-review}}。社区仓库的第一个提交与归档逐字一致，此后的提交是精简（[原始代码与社区精简版](#/community-version)）{{status:code-review}}。源码发布时没有附许可证；社区讨论中说已联系作者，作者在准备许可证，所以在此之前再分发存在法律上的疑问。本书因此只链接源码，不托管它。
 
 ## 已知镜像
 
@@ -79,3 +79,5 @@
 | 本书的 lean4export | tag v4.33.0，提交 `15f6055e` |
 | MIT 记录中的 lean4lean | `67f63b0c` |
 | MIT 记录中的 `lake comparator` | v4.36.0 |
+
+- 许可证的现状：Zulip 上的主讨论串（[zulip-main](#/paper/zulip-main)）。

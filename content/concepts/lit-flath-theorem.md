@@ -2,12 +2,12 @@
 
 这一束是酉群 \(\mathrm U(J)\) 的整体表示的两件基本事实：不可约酉表示分解为局部表示的限制张量积，以及特殊酉群的强逼近（[[automorphic-forms-adelic]]、[[genus-and-class]]）。设 \(E/F\) 为 CM 扩张，\(J\in M_n(E)\) 为非退化 Hermite 矩阵，\(G=\mathrm U(J)\)，\(G_v\) 为它在 \(F\) 的位 \(v\) 处的点。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L156 酉推出容许 | 有限位 \(v\)：\(G_v\) 的不可约酉表示对每个紧开子群 \(K\) 有有限维的 \(K\) 不动向量 | 经 L157 | 特殊情形（\(\mathrm U(J)\)） |
-| L155 Flath 定理 | \(G(\mathbb A_F)\) 的不可约酉表示 \(\pi\) 分解为局部不可约酉表示 \(\pi_v\) 对一族向量 \(\xi_v\) 的限制张量积 | 经 L157 | 特殊情形（\(\mathrm U(J)\)） |
-| L157 归一化的 Flath 分解 | 同 L155，并且几乎所有 \(\pi_v\) 不分歧，\(\xi_v\) 取为不分歧向量 | B5、B7、B8 | 特殊情形（\(\mathrm U(J)\)） |
-| L162 强逼近 | \(M\ge2\)，\(S=S_\infty\cup S_f\) 为一组位，若 \(\mathrm{SU}(J)\) 在 \(S\) 上的分量不是紧的，则 \(\mathrm{SU}(J)(F)\cdot\mathrm{SU}(J)(F_S)\) 在 \(\mathrm{SU}(J)(\mathbb A_F)\) 中稠密 | B7、B8、B9 | 特殊情形（\(\mathrm{SU}(J)\)） |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L156 酉推出容许 | 有限位 \(v\)：\(G_v\) 的不可约酉表示对每个紧开子群 \(K\) 有有限维的 \(K\) 不动向量 | 经 L157 | 特殊情形（\(\mathrm U(J)\)） | {{status:classical}} |
+| L155 Flath 定理 | \(G(\mathbb A_F)\) 的不可约酉表示 \(\pi\) 分解为局部不可约酉表示 \(\pi_v\) 对一族向量 \(\xi_v\) 的限制张量积 | 经 L157 | 特殊情形（\(\mathrm U(J)\)） | {{status:classical}} |
+| L157 归一化的 Flath 分解 | 同 L155，并且几乎所有 \(\pi_v\) 不分歧，\(\xi_v\) 取为不分歧向量 | B5、B7、B8 | 特殊情形（\(\mathrm U(J)\)） | {{status:classical}} |
+| L162 强逼近 | \(M\ge2\)，\(S=S_\infty\cup S_f\) 为一组位，若 \(\mathrm{SU}(J)\) 在 \(S\) 上的分量不是紧的，则 \(\mathrm{SU}(J)(F)\cdot\mathrm{SU}(J)(F_S)\) 在 \(\mathrm{SU}(J)(\mathbb A_F)\) 中稠密 | B7、B8、B9 | 特殊情形（\(\mathrm{SU}(J)\)） | {{status:classical}} |
 
 ### 与原陈述的差别
 

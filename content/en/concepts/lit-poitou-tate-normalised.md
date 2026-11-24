@@ -2,20 +2,20 @@
 
 This bundle holds twelve items on the cohomology of finite Galois modules, and they make up exactly the Galois cohomology bundle B3 ([[poitou-tate-duality]], [[selmer-groups]]). Let \(F\) be a number field, \(S\) a finite set of primes containing all primes above \(\ell\), \(G_{F,S}\) the Galois group of the maximal extension unramified outside \(S\); let \(M\) be a finite discrete module killed by \(\ell^r\) with continuous action, and \(M^\vee(1)=\operatorname{Hom}(M,\mu_{\ell^r})\). \(K\) denotes a finite extension of \(\mathbb Q_\ell\), and \(F_v\) the completion of \(F\) at \(v\).
 
-| Item | Statement in the code | Enters the route | Verdict |
-|---|---|---|---|
-| L44 local Bloch–Kato | for period data tied to Fontaine's period rings: \(\dim H^1_f(K,V)=\dim H^0(K,V)+\dim D_{\mathrm{dR}}(V)/\operatorname{Fil}^0\); \(H^1_f(V)\) and \(H^1_f(V^\vee(1))\) are each other's annihilators under the local Tate pairing; and an integral form | B3, B6 | faithful; notions not unfolded |
-| L45 normalised Poitou–Tate | let \(\ell\) be odd or \(F\) totally complex. There are bijective local invariants \(H^2(F_v,\mu_{\ell^r})\to\mathbb Z/\ell^r\), normalised by \(\zeta_{\ell^r}\), such that the nine-term Poitou–Tate sequence is exact, \(\text{Ш}^1(M)\cong\text{Ш}^2(M^\vee(1))^\vee\), and \(H^n(G_{F,S},M)=0\) for \(n\ge3\) | B3; through L51 | special case |
-| L46 global Euler characteristic | \(\#H^0\,\#H^2\,(\#M)^{[F:\mathbb Q]}=\#H^1\prod_{v\mid\infty}\#H^0(F_v,M)\), the cohomology being that of \(G_{F,S}\) | B3; through L51 | special case (modules killed by \(\ell^r\)) |
-| L47 global finiteness | \(H^0,H^1,H^2(G_{F,S},M)\) are finite; for \(\ell\neq2\), \(H^n=0\) for \(n\ge3\) | B3 | special case (modules killed by \(\ell^r\)) |
-| L48 local Euler characteristic | for \(v\mid\ell\), \(\#H^1(F_v,M)=\#H^0\,\#H^2\,(\#M)^{[F_v:\mathbb Q_\ell]}\); for \(v\nmid\ell\), \(\#H^1=\#H^0\,\#H^2\) | B3, B7; through L51 | special case (modules killed by \(\ell^r\)) |
-| L49 local finiteness | \(H^0,H^1,H^2(F_v,M)\) are finite, \(H^n=0\) for \(n\ge3\) | B3, B7; through L51 | special case (modules killed by \(\ell^r\)) |
-| L50 local Tate duality | \(H^2(F_v,\mu_{\ell^r})\cong\mathbb Z/\ell^r\), and the cup products \(H^0\times H^2\) and \(H^1\times H^1\) into \(H^2(\mu_{\ell^r})\) are perfect pairings | B3, B7; through L51 | special case (modules killed by \(\ell^r\)) |
-| L51 the Greenberg–Wiles formula | \(\ell\) odd, local conditions \(L=(L_v)_{v\in S}\) with dual conditions \(L^\perp\): \(\dfrac{\#H^1_L(M)}{\#H^1_{L^\perp}(M^\vee(1))}=\dfrac{\#H^0(M)}{\#H^0(M^\vee(1))}\prod_{v\in S}\dfrac{\#L_v}{\#H^0(F_v,M)}\prod_{v\mid\infty}\dfrac1{\#H^0(F_v,M)}\) | B3 | special case (modules killed by \(\ell^r\)) |
-| L52 unramified orthogonality | \(v\nmid\ell\), \(M\) unramified at \(v\): the unramified classes \(H^1_{\mathrm{ur}}(M)\) and \(H^1_{\mathrm{ur}}(M^\vee(1))\) are each other's annihilators under the local Tate pairing | B3 | special case (modules killed by \(\ell^r\)) |
-| L53 local Euler characteristic over \(K\) | \(\#H^1(K,M)=\#H^0\,\#H^2\,(\#M)^{[K:\mathbb Q_\ell]}\) | B3, B6 | special case (modules killed by \(\ell^r\)) |
-| L54 local finiteness over \(K\) | as L49, for \(G_K\) | B3, B6 | special case (modules killed by \(\ell^r\)) |
-| L55 local Tate duality over \(K\) | as L50, for \(G_K\), including perfectness of the transposed pairing | B3, B6 | special case (modules killed by \(\ell^r\)) |
+| Item | Statement in the code | Enters the route | Verdict | Status |
+|---|---|---|---|---|
+| L44 local Bloch–Kato | for period data tied to Fontaine's period rings: \(\dim H^1_f(K,V)=\dim H^0(K,V)+\dim D_{\mathrm{dR}}(V)/\operatorname{Fil}^0\); \(H^1_f(V)\) and \(H^1_f(V^\vee(1))\) are each other's annihilators under the local Tate pairing; and an integral form | B3, B6 | faithful; notions not unfolded | {{status:classical}} |
+| L45 normalised Poitou–Tate | let \(\ell\) be odd or \(F\) totally complex. There are bijective local invariants \(H^2(F_v,\mu_{\ell^r})\to\mathbb Z/\ell^r\), normalised by \(\zeta_{\ell^r}\), such that the nine-term Poitou–Tate sequence is exact, \(\text{Ш}^1(M)\cong\text{Ш}^2(M^\vee(1))^\vee\), and \(H^n(G_{F,S},M)=0\) for \(n\ge3\) | B3; through L51 | special case | {{status:classical}} |
+| L46 global Euler characteristic | \(\#H^0\,\#H^2\,(\#M)^{[F:\mathbb Q]}=\#H^1\prod_{v\mid\infty}\#H^0(F_v,M)\), the cohomology being that of \(G_{F,S}\) | B3; through L51 | special case (modules killed by \(\ell^r\)) | {{status:classical}} |
+| L47 global finiteness | \(H^0,H^1,H^2(G_{F,S},M)\) are finite; for \(\ell\neq2\), \(H^n=0\) for \(n\ge3\) | B3 | special case (modules killed by \(\ell^r\)) | {{status:classical}} |
+| L48 local Euler characteristic | for \(v\mid\ell\), \(\#H^1(F_v,M)=\#H^0\,\#H^2\,(\#M)^{[F_v:\mathbb Q_\ell]}\); for \(v\nmid\ell\), \(\#H^1=\#H^0\,\#H^2\) | B3, B7; through L51 | special case (modules killed by \(\ell^r\)) | {{status:classical}} |
+| L49 local finiteness | \(H^0,H^1,H^2(F_v,M)\) are finite, \(H^n=0\) for \(n\ge3\) | B3, B7; through L51 | special case (modules killed by \(\ell^r\)) | {{status:classical}} |
+| L50 local Tate duality | \(H^2(F_v,\mu_{\ell^r})\cong\mathbb Z/\ell^r\), and the cup products \(H^0\times H^2\) and \(H^1\times H^1\) into \(H^2(\mu_{\ell^r})\) are perfect pairings | B3, B7; through L51 | special case (modules killed by \(\ell^r\)) | {{status:classical}} |
+| L51 the Greenberg–Wiles formula | \(\ell\) odd, local conditions \(L=(L_v)_{v\in S}\) with dual conditions \(L^\perp\): \(\dfrac{\#H^1_L(M)}{\#H^1_{L^\perp}(M^\vee(1))}=\dfrac{\#H^0(M)}{\#H^0(M^\vee(1))}\prod_{v\in S}\dfrac{\#L_v}{\#H^0(F_v,M)}\prod_{v\mid\infty}\dfrac1{\#H^0(F_v,M)}\) | B3 | special case (modules killed by \(\ell^r\)) | {{status:classical}} |
+| L52 unramified orthogonality | \(v\nmid\ell\), \(M\) unramified at \(v\): the unramified classes \(H^1_{\mathrm{ur}}(M)\) and \(H^1_{\mathrm{ur}}(M^\vee(1))\) are each other's annihilators under the local Tate pairing | B3 | special case (modules killed by \(\ell^r\)) | {{status:classical}} |
+| L53 local Euler characteristic over \(K\) | \(\#H^1(K,M)=\#H^0\,\#H^2\,(\#M)^{[K:\mathbb Q_\ell]}\) | B3, B6 | special case (modules killed by \(\ell^r\)) | {{status:classical}} |
+| L54 local finiteness over \(K\) | as L49, for \(G_K\) | B3, B6 | special case (modules killed by \(\ell^r\)) | {{status:classical}} |
+| L55 local Tate duality over \(K\) | as L50, for \(G_K\), including perfectness of the transposed pairing | B3, B6 | special case (modules killed by \(\ell^r\)) | {{status:classical}} |
 
 ### Differences from the original statements
 

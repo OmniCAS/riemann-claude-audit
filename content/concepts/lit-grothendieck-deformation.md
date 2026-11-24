@@ -2,14 +2,14 @@
 
 这一束是阿贝尔簇与阿贝尔概形的六条基本事实：挠点的个数、de Rham 上同调、主极化的截面，以及沿除幂加厚的形变理论（[[abelian-varieties]]）。设 \(R\to R_0\) 是满射，核 \(I\) 带幂零的除幂结构，\(A_0\) 是 \(R_0\) 上相对维数 \(g\) 的阿贝尔概形，\(H^1_{\mathrm{dR}}\) 是第一 de Rham 上同调，\(\operatorname{Fil}\) 是 Hodge 滤过。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L27 阿贝尔簇的挠点 | \(k\) 代数闭，\(A/k\) 是 \(g\) 维阿贝尔簇，\(n\) 在 \(k\) 中可逆：\(\#A[n](k)=n^{2g}\) | B9 | 忠实 |
-| L28 阿贝尔概形的 de Rham 上同调 | 五部分：\(H^1_{\mathrm{dR}}(A/R)\) 局部自由、秩 \(2g\)；\(\operatorname{Fil}\) 是秩 \(g\) 的直和项，Lie 代数的序列正合；与基变换相容；沿幂零除幂加厚的晶体刚性；极化给出的配对使 \(\operatorname{Fil}\) 迷向 | B9；经 L30 | 忠实；概念未展开 |
-| L29 阿贝尔概形的提升 | 对 \(A_0\) 的任一提升 \(A'\) 与 \(H^1_{\mathrm{dR}}(A'/R)\) 中提升 \(\operatorname{Fil}(A_0)\) 的直和项 \(F\)，存在提升 \(A\) 使其 Hodge 滤过经晶体同构对应 \(F\)；同态 \(f_0\colon A_0\to B_0\) 若保持提升的滤过，则唯一地提升 | 经 L30 | 忠实 |
-| L30 Grothendieck 形变理论 | 上一条，再加上：晶体同构 \(H^1_{\mathrm{dR}}(A/R)\cong H^1_{\mathrm{cris}}(A_0/R)\) 是双射，且 \(\operatorname{Fil}(A)\) 是 \(\operatorname{Fil}(A_0)\) 的容许提升 | 协体积界；经 L31 | 忠实 |
-| L31 Grothendieck–Messing | L30 在 \(p\) 于 \(R\) 中幂零时的情形 | B9 | 忠实 |
-| L32 主极化的截面 | \(k\) 代数闭，\((A,L)\) 是主极化阿贝尔簇：\(\dim H^0(A,L)=1\) | B9 | 忠实 |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L27 阿贝尔簇的挠点 | \(k\) 代数闭，\(A/k\) 是 \(g\) 维阿贝尔簇，\(n\) 在 \(k\) 中可逆：\(\#A[n](k)=n^{2g}\) | B9 | 忠实 | {{status:classical}} |
+| L28 阿贝尔概形的 de Rham 上同调 | 五部分：\(H^1_{\mathrm{dR}}(A/R)\) 局部自由、秩 \(2g\)；\(\operatorname{Fil}\) 是秩 \(g\) 的直和项，Lie 代数的序列正合；与基变换相容；沿幂零除幂加厚的晶体刚性；极化给出的配对使 \(\operatorname{Fil}\) 迷向 | B9；经 L30 | 忠实；概念未展开 | {{status:classical}} |
+| L29 阿贝尔概形的提升 | 对 \(A_0\) 的任一提升 \(A'\) 与 \(H^1_{\mathrm{dR}}(A'/R)\) 中提升 \(\operatorname{Fil}(A_0)\) 的直和项 \(F\)，存在提升 \(A\) 使其 Hodge 滤过经晶体同构对应 \(F\)；同态 \(f_0\colon A_0\to B_0\) 若保持提升的滤过，则唯一地提升 | 经 L30 | 忠实 | {{status:classical}} |
+| L30 Grothendieck 形变理论 | 上一条，再加上：晶体同构 \(H^1_{\mathrm{dR}}(A/R)\cong H^1_{\mathrm{cris}}(A_0/R)\) 是双射，且 \(\operatorname{Fil}(A)\) 是 \(\operatorname{Fil}(A_0)\) 的容许提升 | 协体积界；经 L31 | 忠实 | {{status:classical}} |
+| L31 Grothendieck–Messing | L30 在 \(p\) 于 \(R\) 中幂零时的情形 | B9 | 忠实 | {{status:classical}} |
+| L32 主极化的截面 | \(k\) 代数闭，\((A,L)\) 是主极化阿贝尔簇：\(\dim H^0(A,L)=1\) | B9 | 忠实 | {{status:classical}} |
 
 ### 与原陈述的差别
 

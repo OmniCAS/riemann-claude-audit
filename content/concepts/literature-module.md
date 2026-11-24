@@ -43,6 +43,28 @@ B1–B6 只经由 B7 进入路线。最终蕴含的顶层参数是 B7、B8、协
 
 不同的数数的是不同的东西。185 是模块中文献定理的条数；其中 155 条的结论在代码的“已发表定理”命名空间里。内核层的依赖数据在最终定理的依赖闭包中列出 446 个属于这一命名空间的声明；它数的是闭包中这一命名空间的全部声明，不是模块的条目，所以与 185 或 155 不可直接比较。社区仓库的一张表审读了 105 条具名文献陈述，另有 83 条未审。本书以模块的 185 条为骨架。
 
+### 判定统计
+
+本部把每条文献定理在代码中的陈述与名字所指的已发表定理比较，给出一个判定（标准见 [[bespoke-notions-caveat]]）。下表按判定数 185 条，并数出每种判定中带“概念未展开”标记的条数。它衡量的是路线有多少处依赖代码自己的陈述，而不只依赖文献：判为忠实、特殊情形或较弱的 178 条，接受文献的读者可以把代码中的证明换成一句引文；判为定制或未判定的 6 条，路线依赖的是代码自己的陈述与证明；平凡槽位的 1 条不携带内容。
+
+| 判定 | 条数 | 其中概念未展开 | 条目 |
+|---|---|---|---|
+| 忠实 | 79 | 8 |  |
+| 特殊情形 | 80 | 1 |  |
+| 较弱 | 19 | 0 |  |
+| 定制 | 5 | 0 | [[lit-siegel-klingen-deligne-ribet|L19]]、[[lit-hecke-l-adic-characters|L56]]、[[lit-metaplectic-representation|L125]]、[[lit-metaplectic-representation|L135]]、[[lit-siegel-weil-convergent|L141]] |
+| 平凡槽位 | 1 | 0 | [[lit-siegel-weil-convergent|L132]] |
+| 未判定 | 1 | 0 | [[lit-semistable-reduction|L36]] |
+| 合计 | 185 | 9 | |
+
+L107 只对 \(\mathrm U(p,q)\) 陈述，对其余 \(K\) 型的界又较弱，计入较弱。带“概念未展开”标记的九条是 L28、L38、L41、L44、L57、L64、L65、L178（忠实）与 L74（特殊情形），它们的判定以代码对核心概念的定义忠实为前提。
+
+各束页面的表格有一栏状态，按判定取值：忠实、特殊情形与较弱标经典结果；定制与未判定标未追踪，因为书中没有给出它们的书面证明；平凡槽位不标。例外是 \((\mathrm{LLC}^{-})\) 的两个副本 L75、L85：由局部 Langlands 对应推出它们的论证写在 [[partial-llc]]，所以标文字重构。每页页头取各行中最弱的一个，经典结果算作有书面证明。于是含定制或未判定条目的五页，即 [[lit-siegel-klingen-deligne-ribet]]、[[lit-hecke-l-adic-characters]]、[[lit-metaplectic-representation]]、[[lit-siegel-weil-convergent]] 与 [[lit-semistable-reduction]]，页头是未追踪；[[lit-partial-llc]] 是文字重构；其余二十三页是经典结果。
+
+### 代码中的文献引用
+
+代码不引用任何文献：归档中没有注释，也没有文档字符串，一条文献陈述与已发表定理之间的联系只有它的名字。补上引文的工作在代码之外进行：一份文献归属笔记用经典语言叙述论证的各部分，并指出它们来自哪些已有文献；社区仓库的一个合并请求按 Mathlib 的惯例在代码中加入引文与参考文献表；社区仓库的一张表逐条审读具名的文献陈述，就是上面计数中提到的那张。本部的判定与这些工作相互独立，各页的出处一节为每条文献陈述给出原始文献。
+
 ## 例子
 
 跟踪一条文献定理。L2 是整体 Artin 互反律。代码的陈述是：对每个数域 \(E\)，存在同态 \(\mathrm{art}\colon\mathbb A_E^\times\to\operatorname{Gal}(\bar E/E)^{\mathrm{ab}}\)，它是开的满射，核是 \(E^\times\) 与无穷部分单位连通分支之积的闭包，每个有限位处的局部单位恰好映满惯性群的像，一致化元映到几何 Frobenius，局部理想元的像在分解群的像中稠密（[[global-class-field-theory]]、[[lit-global-artin-reciprocity]]）。它在模块中的证明不用 \(O\)。它被直接放进 B2、B6、B7 三个束，又被 L11（射线类特征作为 Galois 特征）、L58（代数特征的 Weil–Deligne 相容）与 L85 的证明引用。B2 经 B4 进入 B7，B6 也进入 B7，B7 是最终蕴含的第一个参数。所以 L2 作为字段在 B7 里出现三处：B7 自己的字段、B4 内 B2 的字段、B6 的字段；此外它还经 L11、L58 间接进入 B7。它也是产生 L85 的引理的一个假设，但那个引理丢弃了它，所以 L2 并不经 L85 进入最终蕴含（[[trivial-literature-slots]]）。
@@ -62,3 +84,5 @@ B1–B6 只经由 B7 进入路线。最终蕴含的顶层参数是 B7、B8、协
 - 模块中的证明项调用的定理分布在归档的几个目录里，例如 `src/PositivityTheory`、`src/CompanionTheory`、`src/GroundTheory`、`src/Development/DiscreteGroups`；B3 的陈述在 `ReciprocityTheory.Gal` 与 `Formalism.GaloisCohomology` 命名空间中。
 - paper-jaswal-zenodo §5.3（完整局部 Langlands 只在两个束上条件地证明，较大的束约 65 条）、§6 表 2（经典输入与归档形式的比较）。
 - data-kanani-explorer、zulip-depmap（446 条已发表定理陈述）；repo-community-issue39（105 条已审，83 条未审）。
+- 判定统计：本部 29 个束页面判定栏的逐行统计，每条恰在一页，与本书的条目归属表一致；状态栏与页头按上文的规则由判定得出。
+- 代码中的文献引用：归档中没有注释与文档字符串，这是本书对全部源码的文本搜索结果；文献归属笔记（paper-zhang-ihes）；repo-community-pr78（`docs/references.bib` 与文档字符串中的引文）；repo-community-issue39（具名文献陈述的审读表）。

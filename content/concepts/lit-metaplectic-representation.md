@@ -2,17 +2,17 @@
 
 这一束是 Weil 表示与 Howe 对偶的九条：实与非阿基米德的 Weil（亚辛）表示、Stone–von Neumann 定理、亚辛覆盖在酉群上的分裂、整体 Weil 表示、Howe 对偶，以及一条定制的 theta 有理性陈述（[[weil-representation]]、[[reductive-dual-pairs]]、[[local-theta-correspondence]]）。设 \((W,\langle\,,\rangle)\) 为辛空间，\(H(W)\) 为 Heisenberg 群，\(\psi\) 为非平凡加法特征。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L134 Stone–von Neumann | 非阿基米德、特征不是 \(2\)：中心特征为 \(\psi\) 的 \(H(W)\) 的光滑不可约表示存在，且在同构下唯一 | B8 | 忠实 |
-| L127 亚辛表示 | 存在 \(\mathrm{Sp}_{2m}(\mathbb R)\) 的二重覆盖 \(\mathrm{Mp}\) 与 \(L^2(\mathbb R^m)\) 上的酉表示 \(\Omega\)：保持 Schwartz 空间，与 Heisenberg 作用相容，覆盖的非平凡中心元作用为 \(-1\)；Gauss 函数 \(e^{-\pi\lvert x\rvert^2}\) 是极大紧子群的特征向量，特征值 \(c\) 满足 \(c^2\det(\text{全纯部分})=1\) | B8 | 忠实 |
-| L131 实亚辛表示 | 同 L127，并且光滑向量上 \(\mathfrak{sp}\) 的作用由二次微分算子给出 | B8 | 忠实 |
-| L126 Kudla 分裂 | 非阿基米德、特征零，\(E/F\) 二次，\(Q\) 为 \(\alpha\) 维 Hermite 型，\(\chi\) 为 \(E^\times\) 的特征且 \(\chi|_{F^\times}=\eta_{E/F}^{\alpha}\)：在 \(S(\mathrm{Mat}_{\alpha\times\nu}(E))\) 上存在分裂的 \(\mathrm U(\nu,\nu)\) 的光滑酉表示，与 Heisenberg 作用相容，在 Levi 上 \(\omega(m(a))\varphi(x)=\chi(\det a)\lvert N\det a\rvert^{\alpha/2}\varphi(xa)\) | B8 | 特殊情形 |
-| L136 整体 Weil 表示 | CM 扩张 \(E/F\)、Hermite 空间 \(X\)、斜 Hermite 空间 \(W\)、满足 \(\chi_X|_{\mathbb A_F^\times}=\eta^{\dim X}\)、\(\chi_W|_{\mathbb A_F^\times}=\eta^{\dim W}\) 的 Hecke 特征：存在 \(\mathrm U(X)\times\mathrm U(W)\) 的 Weil 表示 | B8 | 忠实 |
-| L137 酉对偶对的 Weil 数据 | 对路线的数据中的两个 Hermite 空间与满足同样限制条件的特征，存在相应的 Weil 表示 | B5、B7、B8 | 特殊情形 |
-| L124 多项式 Howe 对偶 | \((\mathrm{GL}_n(\mathbb C),\mathrm{GL}_{n'}(\mathbb C))\) 在 \(\mathbb C[M_{n\times n'}]\) 上、\((\mathrm U(n),\mathrm U(n'))\) 在相应空间上的作用满足 Howe 对偶：分解为 \(\bigoplus_\lambda V_\lambda\otimes V'_\lambda\)，\(\lambda\mapsto\lambda'\) 单射 | B8 | 忠实 |
-| L125 阿基米德 Howe 对偶 | 在 CM 扩张的无穷位，Fock 模型中“theta 子空间”的严格递增链长度有界，两个真 theta 子空间之和仍是真子空间 | B8 | 定制 |
-| L135 theta 函数的有理不变性 | 用路线的数据（CM 曲线、标准格、Weil 数据）写成：存在整数 \(a,a'\)，满足由符号与无穷型给出的线性关系，以及陈述中列出的不变性条件 | B8 | 定制 |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L134 Stone–von Neumann | 非阿基米德、特征不是 \(2\)：中心特征为 \(\psi\) 的 \(H(W)\) 的光滑不可约表示存在，且在同构下唯一 | B8 | 忠实 | {{status:classical}} |
+| L127 亚辛表示 | 存在 \(\mathrm{Sp}_{2m}(\mathbb R)\) 的二重覆盖 \(\mathrm{Mp}\) 与 \(L^2(\mathbb R^m)\) 上的酉表示 \(\Omega\)：保持 Schwartz 空间，与 Heisenberg 作用相容，覆盖的非平凡中心元作用为 \(-1\)；Gauss 函数 \(e^{-\pi\lvert x\rvert^2}\) 是极大紧子群的特征向量，特征值 \(c\) 满足 \(c^2\det(\text{全纯部分})=1\) | B8 | 忠实 | {{status:classical}} |
+| L131 实亚辛表示 | 同 L127，并且光滑向量上 \(\mathfrak{sp}\) 的作用由二次微分算子给出 | B8 | 忠实 | {{status:classical}} |
+| L126 Kudla 分裂 | 非阿基米德、特征零，\(E/F\) 二次，\(Q\) 为 \(\alpha\) 维 Hermite 型，\(\chi\) 为 \(E^\times\) 的特征且 \(\chi|_{F^\times}=\eta_{E/F}^{\alpha}\)：在 \(S(\mathrm{Mat}_{\alpha\times\nu}(E))\) 上存在分裂的 \(\mathrm U(\nu,\nu)\) 的光滑酉表示，与 Heisenberg 作用相容，在 Levi 上 \(\omega(m(a))\varphi(x)=\chi(\det a)\lvert N\det a\rvert^{\alpha/2}\varphi(xa)\) | B8 | 特殊情形 | {{status:classical}} |
+| L136 整体 Weil 表示 | CM 扩张 \(E/F\)、Hermite 空间 \(X\)、斜 Hermite 空间 \(W\)、满足 \(\chi_X|_{\mathbb A_F^\times}=\eta^{\dim X}\)、\(\chi_W|_{\mathbb A_F^\times}=\eta^{\dim W}\) 的 Hecke 特征：存在 \(\mathrm U(X)\times\mathrm U(W)\) 的 Weil 表示 | B8 | 忠实 | {{status:classical}} |
+| L137 酉对偶对的 Weil 数据 | 对路线的数据中的两个 Hermite 空间与满足同样限制条件的特征，存在相应的 Weil 表示 | B5、B7、B8 | 特殊情形 | {{status:classical}} |
+| L124 多项式 Howe 对偶 | \((\mathrm{GL}_n(\mathbb C),\mathrm{GL}_{n'}(\mathbb C))\) 在 \(\mathbb C[M_{n\times n'}]\) 上、\((\mathrm U(n),\mathrm U(n'))\) 在相应空间上的作用满足 Howe 对偶：分解为 \(\bigoplus_\lambda V_\lambda\otimes V'_\lambda\)，\(\lambda\mapsto\lambda'\) 单射 | B8 | 忠实 | {{status:classical}} |
+| L125 阿基米德 Howe 对偶 | 在 CM 扩张的无穷位，Fock 模型中“theta 子空间”的严格递增链长度有界，两个真 theta 子空间之和仍是真子空间 | B8 | 定制 | {{status:unverified}} |
+| L135 theta 函数的有理不变性 | 用路线的数据（CM 曲线、标准格、Weil 数据）写成：存在整数 \(a,a'\)，满足由符号与无穷型给出的线性关系，以及陈述中列出的不变性条件 | B8 | 定制 | {{status:unverified}} |
 
 ### 与原陈述的差别
 

@@ -14,9 +14,7 @@
 # sentence), deps (direct dependencies only), sources (short references; the prefix names a paper
 # of content/papers.yaml, e.g. "Adriazola 2026 §4.5", "公告 item 8", "MIT 记录", or a path of the
 # original source "src/…"; "待补出处" marks a concept whose public source is still to be added).
-# Optional: plan (what the page will cover), spine (the chapter of the manuscript paper/ that uses
-# the concept, a path relative to paper/, e.g. "parts/03-accounting/14-inert.tex"; content/book.yaml
-# lists the manuscript's chapters), code (original-source paths, relative to src/, directories
+# Optional: plan (what the page will cover), code (original-source paths, relative to src/, directories
 # ending in "/"; each must exist in public/graph/tree.json), lit (L-number of a formalised
 # literature theorem), verdict (faithful | special-case | weaker | bespoke | not-examined; a
 # preliminary verdict), core (a core concept: a long page).
@@ -116,12 +114,12 @@ concepts:
   en: The claimed theorem (RH and Dirichlet GRH)
   layer: part-event
   kind: statement
-  status: third-party
+  status: unverified
+  machine: third-party
   summary: 开发声称证明：\(\zeta\) 的非平凡零点都在 \(\operatorname{Re} s=1/2\) 上，每个 Dirichlet L 函数在 \(\operatorname{Re} s>1/2\) 不为零，且其临界带内的零点都在临界线上。
   deps: [riemann-hypothesis, grh-dirichlet, zf-statement, endgame-reduction]
   sources: [公告 p.1, 公告, 社区仓库 NOTES]
   plan: 用常规数学语言陈述所声称定理的三部分 (RH)(GRH>)(GRH)，说明它与五条 Lean 定理的对应，以及“声称”“第三方核验”“未经人类审阅”三层状态的区别。
-  spine: parts/00-guide/01-introduction.tex
   code: [src/Main.lean, src/Supplements/Kernels/MainTheorems.lean, src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean]
   core: true
 - id: three-state-summary
@@ -134,7 +132,6 @@ concepts:
   deps: [claimed-theorem, endgame-reduction, zf-statement, statement-faithfulness, comparator-tool]
   sources: [本书导读：核验现状：措辞、争议与三种状态]
   plan: 用表格列出每一层内容及其状态，作为全站状态标签的总纲。
-  spine: parts/00-guide/01-introduction.tex
   core: true
 - id: what-a-build-establishes
   title: 一次构建能证明什么
@@ -146,7 +143,6 @@ concepts:
   deps: [three-state-summary, statement-faithfulness]
   sources: [verify-mit-sutherland, repo-community-issue3, data-shore-dependencies, repo-community-issue39]
   plan: 逐条说明构建能与不能确立的内容。
-  spine: parts/00-guide/01-introduction.tex
 - id: main-line-paper
   title: 端到端的文字重构
   en: An end-to-end written reconstruction
@@ -157,7 +153,6 @@ concepts:
   deps: [argument-architecture]
   sources: [Adriazola 2026, 主线论文]
   plan: 介绍这篇论文的结构（结果 1–5、接口陈述 R1–R6、第 2–9 节与第 11 节的边界表）、它与本书各部的对应，以及首页需要写明的局限（AI 起草、未经审阅、七个包未完成）。
-  spine: parts/00-guide/01-introduction.tex
   core: true
 - id: no-human-proof
   title: 没有经人审阅的自然语言证明
@@ -169,7 +164,6 @@ concepts:
   deps: [main-line-paper]
   sources: [news-nature, zulip-main, 公告 p.2]
   plan: 说明这一现状及其对“理解证明”的意义，指出本书以主线论文为骨架、以状态标签区分可信程度。
-  spine: parts/00-guide/01-introduction.tex
 - id: status-by-step
   title: 论证各步的核对状态
   en: Check status of each step of the argument
@@ -180,7 +174,6 @@ concepts:
   deps: [three-state-summary, argument-architecture, main-line-paper]
   sources: [Adriazola 2026 §10, Adriazola 2026 §11]
   plan: 用表格逐部列出核对状态，并与主线论文的边界表对照，说明两者的差异。
-  spine: parts/00-guide/01-introduction.tex
 - id: argument-architecture
   title: 论证的结构
   en: The structure of the argument
@@ -191,7 +184,6 @@ concepts:
   deps: [deep-statement-route, zf-statement, windowed-landau-criterion, window-inequality, seven-inequalities]
   sources: [Adriazola 2026 §1.2]
   plan: 逐层概述五步归约及其输入输出，说明每一层对应本书的哪一部，并标出四个承重点的位置。
-  spine: parts/00-guide/02-idea.tex
   core: true
 - id: announcement-claim
   title: 公告的总体声称
@@ -203,7 +195,6 @@ concepts:
   deps: [claimed-theorem]
   sources: [公告 p.1, 公告 p.2]
   plan: 概述公告的内容与定位，说明它不是证明文本，并把后续各条思路与本书的部、章对应起来。
-  spine: parts/00-guide/02-idea.tex
 - id: timeline-final-grh
   title: 时间线的终点：GRH
   en: 'The end of the timeline: GRH'
@@ -214,7 +205,6 @@ concepts:
   deps: [announcement-claim]
   sources: [公告 item 20, 公告 p.1]
   plan: 记录时间线的日期与公告、代码发布的时间，说明后续的第三方核验时间线见附录。
-  spine: parts/00-guide/02-idea.tex
 - id: lambda-smoothing-idea
   title: 带窗口的单侧界
   en: One-sided bounds on windows
@@ -226,7 +216,6 @@ concepts:
   sources: [公告 item 5]
   code: [src/Formalism/StatementOC.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean]
   plan: 对照公告公式与开发的 \(G_{\zeta}\) 定义，说明这一对应已在代码中确认，而第 5 条其余部分（方差检验函数技巧等）未确认。
-  spine: parts/00-guide/02-idea.tex
 - id: stepanov-determinant-idea
   title: 整数上的可除性与大小
   en: Divisibility and size over the integers
@@ -237,7 +226,6 @@ concepts:
   deps: [stepanov-method, divisibility-versus-size, chebyshev-erdos-divisibility]
   sources: [公告 item 1, 公告 item 4, 公告 item 7, 公告]
   plan: 复述时间线第 1、4、7 条与 p.3 的说明，解释与 Stepanov 方法和 Weil 正性的类比，并记录“未在代码中定位”。
-  spine: parts/00-guide/02-idea.tex
 - id: iterated-lifts-multiplicity-idea
   title: 以 theta 提升链代替重数
   en: A chain of theta lifts in place of multiplicity
@@ -249,7 +237,6 @@ concepts:
   sources: [公告 item 8, 公告 item 9, 公告 item 10, 公告, repo-community-issue5]
   code: [src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean]
   plan: 复述第 8–10 条，说明开发秩–尺度关系 (RV) 中 \(m\asymp x^{1/2-\varepsilon/16}\) 是对应的形式版本，而“每次提升赢得重数”的数学内容在可除性不等式 (DIV) 的上游、尚未核对。
-  spine: parts/00-guide/02-idea.tex
   core: true
 - id: invariant-derivation-cm-idea
   title: 复乘给出的平滑指数
@@ -261,7 +248,6 @@ concepts:
   deps: [complex-multiplication, chowla-selberg-formula]
   sources: [公告 item 2]
   plan: 复述第 2 条并解释其中的 \(\theta\) 函数、周期 \(\Omega\) 与 \(p\) 进可除性，说明它与开发中“周期可除到 sg(u,w) 阶”的可能联系（未核验）。
-  spine: parts/00-guide/02-idea.tex
 - id: bost-slope-idea
   title: 从数到格
   en: From numbers to lattices
@@ -273,7 +259,6 @@ concepts:
   sources: [公告 item 13]
   code: [src/Formalism/HarderNarasimhan/Statement.lean, src/Formalism/HarderNarasimhan/StatementPl.lean]
   plan: 复述第 13 条，对照开发中的「Bost 型斜率不等式」与「像高度不等式」，并说明主链直接使用「Bost 型斜率不等式」与新的框架定理。
-  spine: parts/00-guide/02-idea.tex
 - id: seesaw-bessel-idea
   title: 沿链的 seesaw 与 Bessel 周期
   en: Seesaw and Bessel periods along the chain
@@ -284,7 +269,6 @@ concepts:
   deps: [seesaw-duality, bessel-periods]
   sources: [公告 item 12]
   plan: 复述第 12 条，对照开发中的「Bessel 恒等式 (BI)」，说明它只是可除性链接条件的一个合取项。
-  spine: parts/00-guide/02-idea.tex
 - id: vandiver-weakening-idea
   title: 分母与 Vandiver 猜想的弱形式
   en: Denominators and a weak form of Vandiver's conjecture
@@ -295,7 +279,6 @@ concepts:
   deps: [vandiver-conjecture, sha-window-bound-v]
   sources: [公告 item 17, 公告 p.4, 公告]
   plan: 复述第 17 条及脚注（\(K\) 群消失、Lichtenbaum 余量），对照第六部的 (V) 与加部界 (P)，说明这一对应已确认而其证明的深部未核对。
-  spine: parts/00-guide/02-idea.tex
 - id: dirichlet-series
   title: Dirichlet 级数
   en: Dirichlet series
@@ -306,7 +289,6 @@ concepts:
   deps: []
   sources: [标准教材, Mathlib LSeries]
   plan: 定义收敛横坐标与绝对收敛横坐标，给出系数为 1、\(\chi(n)\)、\(\Lambda(n)\) 的例子，并说明 Dirichlet 级数的乘积对应系数的 Dirichlet 卷积。
-  spine: parts/01-analytic/03-background.tex
 - id: gamma-function
   title: 'Gamma 函数'
   en: 'The Gamma function'
@@ -317,7 +299,6 @@ concepts:
   deps: []
   sources: [标准教材]
   plan: 列出 \(\Gamma\) 的极点、无零点、反射公式与倍元公式，说明 \(\Gamma_{\mathbb{R}}\) 在 \(s=-2n\) 处有极点，以及 Mathlib 在极点处取值 0 的约定 (M4) 如何用于末端推导。
-  spine: parts/01-analytic/03-background.tex
 - id: analytic-continuation
   title: 解析延拓
   en: Analytic continuation
@@ -328,7 +309,6 @@ concepts:
   deps: []
   sources: [标准教材]
   plan: 用恒等定理说明延拓的唯一性，以 \(\zeta\) 为例说明“级数之外的值”的含义，并提示形式化中在极点处取约定值的做法。
-  spine: parts/01-analytic/03-background.tex
 - id: riemann-zeta-function
   title: '黎曼 zeta 函数'
   en: The Riemann zeta function
@@ -339,7 +319,6 @@ concepts:
   deps: [dirichlet-series, analytic-continuation]
   sources: [Titchmarsh 1986]
   plan: 给出 \(\zeta\) 的定义与延拓（经 Hurwitz \(\zeta\) 或 \(\theta\) 函数），在 \(s=1\) 的单极点与留数 1，并说明 Mathlib 的 riemannZeta 在 \(s=1\) 取约定值 \((\gamma-\log 4\pi)/2\)。
-  spine: parts/01-analytic/03-background.tex
   core: true
 - id: euler-product
   title: Euler 乘积
@@ -351,7 +330,6 @@ concepts:
   deps: [riemann-zeta-function]
   sources: [Davenport 2000, Mathlib riemannZeta_eulerProduct]
   plan: 证明 Euler 乘积，说明它如何给出 \(\operatorname{Re} s>1\) 的非零性，并引出 Dirichlet L 函数的 Euler 乘积与非本原特征多出的 Euler 因子。
-  spine: parts/01-analytic/03-background.tex
 - id: euler-mascheroni-constant
   title: 'Euler 常数'
   en: 'Euler''s constant'
@@ -362,7 +340,6 @@ concepts:
   deps: [riemann-zeta-function]
   sources: [标准教材]
   plan: 推导 \(\zeta\) 在 \(s=1\) 的 Laurent 展开，说明 \((s-1)\zeta(s)\) 在 1 处可去且导数为 \(\gamma\)，以及这一事实在平滑 Chebyshev 函数归一化中的作用。
-  spine: parts/01-analytic/05-chebyshev.tex
 - id: hurwitz-zeta
   title: 'Hurwitz zeta 函数'
   en: The Hurwitz zeta function
@@ -373,7 +350,6 @@ concepts:
   deps: [riemann-zeta-function]
   sources: [标准教材]
   plan: 定义 Hurwitz \(\zeta\) 并给出其延拓，说明由它构造 \(L(s,\chi)\) 的方式与共轭关系 \(L(\bar{s},\bar{\chi})=\operatorname{conj} L(s,\chi)\)。
-  spine: parts/01-analytic/03-background.tex
 - id: functional-equation-zeta
   title: 'zeta 函数的函数方程'
   en: 'The functional equation of the zeta function'
@@ -384,7 +360,6 @@ concepts:
   deps: [riemann-zeta-function, gamma-function]
   sources: [Titchmarsh 1986, Mathlib riemannZeta_one_sub]
   plan: 用 \(\theta\) 函数的 Poisson 求和证明函数方程，写出对称形式与非对称形式 (M1)(M3)，并说明末端推导如何用它把左半平面的零点反射到右半平面。
-  spine: parts/01-analytic/03-background.tex
 - id: completed-zeta
   title: '完全 zeta 函数'
   en: The completed zeta function
@@ -395,7 +370,6 @@ concepts:
   deps: [functional-equation-zeta, gamma-function]
   sources: [标准教材]
   plan: 给出 \(\Lambda\) 的定义、极点与对称性，说明 \(\zeta(s)=\Lambda(s)/\Gamma_{\mathbb{R}}(s)\) 的使用条件 \(s\ne0\)。
-  spine: parts/01-analytic/03-background.tex
 - id: trivial-zeros
   title: 平凡零点
   en: The trivial zeros
@@ -406,7 +380,6 @@ concepts:
   deps: [functional-equation-zeta]
   sources: [Titchmarsh 1986, repo-community-issue34]
   plan: 由函数方程推出平凡零点，说明 \(s=0\) 不是零点（\(\zeta(0)=-1/2\)），并对照 (S1) 中 “s 不是 \(-2(n+1)\)” 的写法。
-  spine: parts/01-analytic/04-endgame.tex
 - id: zeta-nonvanishing-re-one
   title: 'zeta 函数在 \(\operatorname{Re}s=1\) 上没有零点'
   en: 'No zeros of the zeta function on \(\operatorname{Re}s=1\)'
@@ -417,7 +390,6 @@ concepts:
   deps: [euler-product]
   sources: [Titchmarsh 1986, Mathlib riemannZeta_ne_zero_of_one_le_re]
   plan: 给出 3+4cos \(\theta+\cos 2\theta\ge0\) 的经典证明，说明它在形式化中由 Mathlib 提供并用于「RH 的第二条推导」的论证。
-  spine: parts/01-analytic/03-background.tex
 - id: critical-strip-line
   title: 临界带与临界线
   en: The critical strip and the critical line
@@ -428,7 +400,6 @@ concepts:
   deps: [functional-equation-zeta, zeta-nonvanishing-re-one]
   sources: [标准教材]
   plan: 说明零点的对称性来源（函数方程与共轭），画出临界带，并解释为什么“右半平面 \(\operatorname{Re} s>1/2\) 无零点”已等价于 RH。
-  spine: parts/01-analytic/04-endgame.tex
 - id: riemann-hypothesis
   title: 黎曼猜想
   en: The Riemann Hypothesis
@@ -439,7 +410,6 @@ concepts:
   deps: [critical-strip-line, trivial-zeros]
   sources: [Titchmarsh 1986, MIT 记录, 社区仓库 NOTES]
   plan: 精确陈述 RH 与几种等价形式（右半平面形式、素数误差项形式），说明它的地位是公开问题，并指向第一部中开发的形式陈述 (S1)。
-  spine: parts/01-analytic/03-background.tex
   core: true
 - id: hadamard-product
   title: Hadamard 乘积
@@ -451,7 +421,6 @@ concepts:
   deps: [completed-zeta, completed-dirichlet-l-function, borel-caratheodory]
   sources: [Davenport 2000]
   plan: 陈述 \(\xi(s)\) 与 \(\xi(s,\chi)\) 的乘积展开，导出 \(L'/L\) 的部分分式公式，为显式公式与 \(L'/L(1,\chi)\) 的界做准备。
-  spine: parts/01-analytic/03-background.tex
 - id: dirichlet-character
   title: Dirichlet 特征
   en: Dirichlet character
@@ -462,7 +431,6 @@ concepts:
   deps: []
   sources: [Davenport 2000, Mathlib DirichletCharacter]
   plan: 定义特征与平凡特征，给出模 4、模 8 与二次特征的例子，并说明 Mathlib 中 DirichletCharacter \(\mathbb{C}\) N 的含义。
-  spine: parts/01-analytic/03-background.tex
 - id: character-orthogonality
   title: 特征的正交关系
   en: Orthogonality of characters
@@ -473,7 +441,6 @@ concepts:
   deps: [dirichlet-character]
   sources: [标准教材]
   plan: 陈述两组正交关系，说明用它们从和式中挑出同余类或子群的方法，这正是第九部特征平均的出发点。
-  spine: parts/01-analytic/03-background.tex
 - id: character-order-subgroup
   title: 特征的阶与生成的子群
   en: Order of a character and the subgroup it generates
@@ -484,7 +451,6 @@ concepts:
   deps: [dirichlet-character, character-orthogonality]
   sources: [标准教材]
   plan: 说明特征的阶、循环子群与其上的正交关系，为第一部“循环层级”与正系数组合 \(G_{\Lambda}\) 做准备。
-  spine: parts/01-analytic/03-background.tex
 - id: character-parity
   title: 特征的奇偶性
   en: Parity of a character
@@ -495,7 +461,6 @@ concepts:
   deps: [dirichlet-character]
   sources: [Davenport 2000]
   plan: 定义奇偶性，说明它与 \(\Gamma_{\mathbb{R}}(s)\) 或 \(\Gamma_{\mathbb{R}}(s+1)\) 的对应，以及在 \(\text{Ш}\) 窗口界中按奇偶分解 Galois 模的用法。
-  spine: parts/01-analytic/03-background.tex
 - id: primitive-character-conductor
   title: 本原特征与导子
   en: Primitive characters and the conductor
@@ -506,7 +471,6 @@ concepts:
   deps: [dirichlet-character]
   sources: [Davenport 2000, Mathlib DirichletCharacter.IsPrimitive]
   plan: 定义导子与本原性，证明诱导特征的存在唯一，并说明开发把本原特征记作对 (N, \(\chi_{\psi}\)) 的做法以及 \(\chi^{-1}\) 与 \(\chi\) 同导子的事实 (M9)。
-  spine: parts/01-analytic/03-background.tex
 - id: induced-character
   title: 诱导特征与改变模数
   en: Induced characters and change of modulus
@@ -517,7 +481,6 @@ concepts:
   deps: [primitive-character-conductor]
   sources: [标准教材]
   plan: 说明改变模数的操作，平凡特征提升后仍是平凡特征，以及这一事实在「从本原特征到一切特征：\((\mathrm{ZF})\Rightarrow(\mathrm{ZF}*)\)」中的作用。
-  spine: parts/01-analytic/03-background.tex
 - id: legendre-jacobi-symbol
   title: Legendre 符号与 Jacobi 符号
   en: Legendre and Jacobi symbols
@@ -528,7 +491,6 @@ concepts:
   deps: [dirichlet-character]
   sources: [标准教材, Mathlib jacobiSym]
   plan: 定义两种符号并给出计算规则，说明开发中“扭” \(\xi\cdot(\cdot/q)^i(\cdot/d)^j\) 正是用 Jacobi 符号写的。
-  spine: parts/03-accounting/14-inert.tex
 - id: quadratic-character-field
   title: 二次域的特征
   en: The character of a quadratic field
@@ -539,7 +501,6 @@ concepts:
   deps: [legendre-jacobi-symbol, primitive-character-conductor]
   sources: [标准教材]
   plan: 定义 Kronecker 符号与二次域判别式，说明 “p 在 \(\mathbb{Q}(\sqrt{-d})\) 中惯性” 等价于 \((p/d)=-1\) 的用法以及 \(L'/L(1,\chi_{-d})\) 出现在主项中的方式。
-  spine: parts/01-analytic/03-background.tex
 - id: gauss-sum
   title: Gauss 和
   en: Gauss sums
@@ -550,7 +511,6 @@ concepts:
   deps: [dirichlet-character, primitive-character-conductor]
   sources: [Davenport 2000, Mathlib gaussSum]
   plan: 定义 Gauss 和并证明本原情形的绝对值公式，说明它与根数 \(\varepsilon(\chi)\) 的关系，并提及公告中“归一化 Gauss 和”与 Kolyvagin–Rubin 的 Gauss 和 Euler 系。
-  spine: parts/01-analytic/03-background.tex
 - id: jacobi-sum
   title: Jacobi 和
   en: Jacobi sums
@@ -561,7 +521,6 @@ concepts:
   deps: [gauss-sum]
   sources: [标准教材]
   plan: 定义 Jacobi 和并给出 \(J=\tau(\chi_1)\tau(\chi_2)/\tau(\chi_1\chi_2)\)，说明开发在选取辅助素数对时所说的“素数上的 Jacobi 和”指的是什么。
-  spine: parts/01-analytic/03-background.tex
 - id: dirichlet-l-function
   title: Dirichlet L 函数
   en: Dirichlet L-functions
@@ -572,7 +531,6 @@ concepts:
   deps: [dirichlet-character, dirichlet-series, hurwitz-zeta]
   sources: [Davenport 2000, Mathlib DirichletCharacter.LFunction]
   plan: 给出定义、Euler 乘积与延拓，强调 Mathlib 的 LFunction 对非本原特征去掉了整除 \(N\) 的素数处的 Euler 因子，并说明模 1 时 \(L(s,1)=\zeta(s)\) (M5)。
-  spine: parts/01-analytic/03-background.tex
   core: true
 - id: l-function-imprimitive-factors
   title: 非本原特征的 Euler 因子
@@ -584,7 +542,6 @@ concepts:
   deps: [dirichlet-l-function, induced-character, euler-product]
   sources: [Davenport 2000, Mathlib DirichletCharacter.LFunction_changeLevel, 代码地图导读 §2.2]
   plan: 由 Euler 乘积推出这一关系 (M6)，说明多出的因子只在 \(\operatorname{Re} s=0\) 上为零，因此临界带内的零点与本原特征相同。
-  spine: parts/01-analytic/03-background.tex
 - id: completed-dirichlet-l-function
   title: 完全 Dirichlet L 函数
   en: Completed Dirichlet L-functions
@@ -595,7 +552,6 @@ concepts:
   deps: [dirichlet-l-function, character-parity, gamma-function]
   sources: [Davenport 2000]
   plan: 定义 \(\Gamma\) 因子与完全 \(L\) 函数，说明 (M7) 中 \(L=\Lambda/\gamma_{\chi}\) 的条件，以及「\(\Gamma\) 因子在右半平面不为零」（\(\Gamma\) 因子在右半平面不为零）。
-  spine: parts/01-analytic/03-background.tex
 - id: functional-equation-dirichlet
   title: Dirichlet L 函数的函数方程
   en: The functional equation of Dirichlet L-functions
@@ -606,7 +562,6 @@ concepts:
   deps: [completed-dirichlet-l-function, gauss-sum, primitive-character-conductor]
   sources: [Davenport 2000, repo-community-issue34]
   plan: 用 \(\theta\) 函数证明函数方程，给出根数公式，并说明末端推导只把它用作“零点对应零点”（`RHAudit.prim_reflect`），不需要根数非零或模为 1。
-  spine: parts/01-analytic/03-background.tex
 - id: l-nonvanishing-re-one
   title: '\(L\) 函数在 \(\operatorname{Re}s=1\) 上没有零点'
   en: 'No zeros of L-functions on \(\operatorname{Re}s=1\)'
@@ -617,7 +572,6 @@ concepts:
   deps: [dirichlet-l-function, landau-nonnegative-coefficients]
   sources: [Davenport 2000, Mathlib DirichletCharacter.LFunction_ne_zero_of_one_le_re]
   plan: 给出 \(L(1,\chi)\ne0\) 的证明（复特征与实特征分开），说明它在平滑 Chebyshev 函数定义中 \(L'/L(1,\chi)\) 有意义的作用。
-  spine: parts/01-analytic/03-background.tex
 - id: grh-dirichlet
   title: Dirichlet L 函数的广义黎曼猜想
   en: GRH for Dirichlet L-functions
@@ -628,7 +582,6 @@ concepts:
   deps: [dirichlet-l-function, functional-equation-dirichlet, riemann-hypothesis]
   sources: [标准教材, zm-loeffler-grh-statement, repo-community-issue34]
   plan: 陈述 GRH 的本原与非本原两种形式及其与“\(\operatorname{Re} s>1/2\) 无零点”的等价性，并说明开发陈述的范围不含 Dedekind \(\zeta\) 与 Hecke L 函数。
-  spine: parts/01-analytic/03-background.tex
   core: true
 - id: extended-riemann-hypothesis
   title: 扩展黎曼猜想与更广的 GRH
@@ -640,7 +593,6 @@ concepts:
   deps: [grh-dirichlet]
   sources: [标准教材, 公告 p.1, zm-first-post]
   plan: 陈述 ERH 与自守 \(L\) 函数的 GRH，说明公告声称方法“容易推广”但开发只陈述了 Dirichlet 情形，二者需要区分。
-  spine: parts/01-analytic/03-background.tex
 - id: von-mangoldt-function
   title: von Mangoldt 函数
   en: The von Mangoldt function
@@ -651,7 +603,6 @@ concepts:
   deps: []
   sources: [Davenport 2000, Mathlib ArithmeticFunction.vonMangoldt, 文献归属笔记]
   plan: 定义 \(\Lambda\) 并证明恒等式 \(\Lambda*1=\log\)，说明它为何比素数指示函数更适合解析方法。
-  spine: parts/01-analytic/03-background.tex
 - id: log-derivative-l
   title: '对数导数'
   en: 'Logarithmic derivatives'
@@ -662,7 +613,6 @@ concepts:
   deps: [von-mangoldt-function, euler-product, dirichlet-l-function, l-nonvanishing-re-one]
   sources: [Davenport 2000]
   plan: 由 Euler 乘积取对数导数，说明零点在 \(-L'/L\) 中产生留数为阶数的极点，这是窗口 Landau 判据的核心机制。
-  spine: parts/01-analytic/03-background.tex
 - id: chebyshev-functions
   title: 'Chebyshev 函数'
   en: 'Chebyshev''s functions'
@@ -673,7 +623,6 @@ concepts:
   deps: [von-mangoldt-function]
   sources: [Davenport 2000]
   plan: 定义 \(\psi\) 与 \(\theta\)，给出 Chebyshev 的上下界与它们和 \(\pi(x)\) 的转换，说明 RH 的误差项形式。
-  spine: parts/01-analytic/05-chebyshev.tex
 - id: twisted-chebyshev
   title: 特征扭的 Chebyshev 函数
   en: Twisted Chebyshev functions
@@ -684,7 +633,6 @@ concepts:
   deps: [chebyshev-functions, dirichlet-character, character-orthogonality, l-nonvanishing-re-one, explicit-formula]
   sources: [Davenport 2000]
   plan: 定义 \(\psi(x,\chi)\)，用特征正交把它与算术级数中的素数计数联系，并说明 \(G_{\chi}\) 与 \(\psi(u,\chi)\) 的部分求和关系。
-  spine: parts/01-analytic/05-chebyshev.tex
 - id: partial-summation
   title: 部分求和（Abel 求和）
   en: Partial summation (Abel summation)
@@ -695,7 +643,6 @@ concepts:
   deps: []
   sources: [标准教材]
   plan: 给出 Abel 求和公式，演示 \(G_{\chi}(y)=-y\int_y^{\infty}\psi(u,\chi)u^{-2}du\) 一类恒等式的推导。
-  spine: parts/01-analytic/05-chebyshev.tex
 - id: smoothed-prime-sums
   title: 光滑权重下的素数和
   en: Smoothed sums over primes
@@ -706,7 +653,6 @@ concepts:
   deps: [chebyshev-functions, partial-summation, log-derivative-l, mellin-transform]
   sources: [公告 item 5]
   plan: 比较截断和、Cesàro/Riesz 平均与 \((x/n-1)_+\) 权重，计算其 Mellin 核，并指出公告时间线第 5 条写下的函数正是开发的 \(G_{\zeta}\)。
-  spine: parts/01-analytic/05-chebyshev.tex
 - id: mertens-estimates
   title: Mertens 估计
   en: Mertens' estimates
@@ -717,7 +663,6 @@ concepts:
   deps: [chebyshev-functions, von-mangoldt-function, partial-summation]
   sources: [标准教材]
   plan: 陈述 Mertens 三个估计并给出初等证明，说明开发在选取辅助素数对时引用它们的位置。
-  spine: parts/01-analytic/03-background.tex
 - id: explicit-formula
   title: 显式公式
   en: The explicit formula
@@ -728,7 +673,6 @@ concepts:
   deps: [log-derivative-l, hadamard-product, chebyshev-functions, smoothed-prime-sums, zero-counting-riemann-von-mangoldt]
   sources: [Davenport 2000, Montgomery–Vaughan 2007, 文献归属笔记]
   plan: 推导 \(\psi(x)\) 与平滑版本的显式公式，说明平滑 \(G_{\zeta}(x)=-\sum_{\rho} x^{\rho}/(\rho(\rho-1))+O(1)\) 的形式，并指出开发本身没有证明显式公式，只证明了所需的 Mellin 恒等式。
-  spine: parts/01-analytic/05-chebyshev.tex
 - id: guinand-weil-explicit-formula
   title: Guinand–Weil 显式公式
   en: The Guinand–Weil explicit formula
@@ -739,7 +683,6 @@ concepts:
   deps: [explicit-formula, completed-zeta, log-derivative-l, gamma-function]
   sources: [标准教材, 公告 item 5, 文献归属笔记]
   plan: 陈述 Weil 形式的显式公式与检验函数类，说明公告提到的“Guinand–Weil 有正确的符号”以及方差检验函数技巧的含义。
-  spine: parts/01-analytic/03-background.tex
 - id: weil-positivity-criterion
   title: Weil 正性判据
   en: Weil's positivity criterion
@@ -750,7 +693,6 @@ concepts:
   deps: [guinand-weil-explicit-formula, riemann-hypothesis]
   sources: [标准教材, 公告 item 4, 公告 item 6]
   plan: 陈述 Weil 判据并解释为什么正性等价于 RH，对照公告时间线第 4、6 条“用行列式得到 \(W(1_S)\ge0\)”的思路（本书未核验）。
-  spine: parts/01-analytic/03-background.tex
 - id: rh-and-prime-error
   title: RH 与素数误差项
   en: RH and the error term for primes
@@ -761,7 +703,6 @@ concepts:
   deps: [explicit-formula, riemann-hypothesis, mellin-transform-chebyshev]
   sources: [Titchmarsh 1986]
   plan: 证明 RH 推出平方根误差，再证明逆向（误差界推出零点区域），并强调后者只需单侧界，这正是第一部解析框架的切入点。
-  spine: parts/01-analytic/05-chebyshev.tex
 - id: schoenfeld-bounds
   title: Schoenfeld 显式界
   en: Schoenfeld's explicit bounds
@@ -772,7 +713,6 @@ concepts:
   deps: [rh-and-prime-error]
   sources: [标准教材, zulip-main]
   plan: 陈述 Schoenfeld 界，说明讨论中有人建议把它作为“显然等价”的推论形式来检验陈述。
-  spine: parts/01-analytic/03-background.tex
 - id: mellin-transform
   title: Mellin 变换
   en: The Mellin transform
@@ -783,7 +723,6 @@ concepts:
   deps: []
   sources: [标准教材, Mathlib mellin]
   plan: 定义 Mellin 变换与反演，计算 \(\int_1^{\infty}(y/n-1)_+ y^{-s-1}dy=n^{-s}/(s(s-1))\)，说明 \(G_{\chi}\) 的 Mellin 变换公式。
-  spine: parts/01-analytic/03-background.tex
 - id: laplace-transform
   title: Laplace 变换
   en: The Laplace transform
@@ -794,7 +733,6 @@ concepts:
   deps: [mellin-transform]
   sources: [Widder 1941]
   plan: 定义 Laplace 变换、收敛横坐标与解析性，说明开发在对数变量下把窗口问题写成 Laplace 变换的极点问题。
-  spine: parts/01-analytic/03-background.tex
 - id: perron-formula
   title: Perron 公式
   en: Perron's formula
@@ -805,7 +743,6 @@ concepts:
   deps: [dirichlet-series, mellin-transform]
   sources: [Davenport 2000]
   plan: 陈述截断 Perron 公式，比较带 \(1/(s(s-1))\) 核的光滑版本，说明开发中两者的用途。
-  spine: parts/01-analytic/03-background.tex
 - id: contour-shift-residues
   title: 围道平移与留数
   en: Contour shifting and residues
@@ -816,7 +753,6 @@ concepts:
   deps: [perron-formula, analytic-continuation]
   sources: [标准教材]
   plan: 以 \(S_{\zeta}(x)\) 为例演示围道平移，计算 \(s=1\) 的二阶极点留数，说明这正是 \(G_{\zeta}\) 减去的项。
-  spine: parts/01-analytic/06-landau.tex
 - id: identity-theorem-isolated-zeros
   title: 恒等定理与孤立零点
   en: The identity theorem and isolated zeros
@@ -827,7 +763,6 @@ concepts:
   deps: [analytic-continuation]
   sources: [标准教材]
   plan: 陈述恒等定理与零点阶，说明开发如何用它得到“极点数据”中留数为正的结论。
-  spine: parts/01-analytic/06-landau.tex
 - id: cauchy-estimates
   title: Cauchy 估计
   en: Cauchy estimates
@@ -838,7 +773,6 @@ concepts:
   deps: [identity-theorem-isolated-zeros]
   sources: [标准教材]
   plan: 陈述 Cauchy 估计，说明它在带窗口 Landau 定理中替代单调收敛论证的方式。
-  spine: parts/01-analytic/06-landau.tex
 - id: landau-nonnegative-coefficients
   title: 非负系数 Dirichlet 级数的 Landau 定理
   en: Landau's theorem on Dirichlet series with non-negative coefficients
@@ -849,7 +783,6 @@ concepts:
   deps: [dirichlet-series, mellin-transform, laplace-transform]
   sources: [Landau 1905, Widder 1941]
   plan: 陈述 Landau 定理并给出 Taylor 系数非负的证明，说明它如何把 “\(G\le Cx^{\theta}\)” 变成 “\(\operatorname{Re} s>\theta\) 无零点”，以及为什么在窗口情形必须换一种论证。
-  spine: parts/01-analytic/03-background.tex
   core: true
 - id: dependent-type-theory
   title: 依赖类型论
@@ -1009,48 +942,48 @@ concepts:
   en: 'Final statement (S1): the Riemann Hypothesis'
   layer: part-event
   kind: statement
-  status: third-party
+  status: unverified
+  machine: third-party
   summary: 定理 riemannHypothesis 与 `riemannZeta_eq_zero_re` 的类型分别是 Mathlib 的 RiemannHypothesis 与它的展开写法 RiemannZetaZerosOnLine，按定义展开后是同一个命题 (S1)：\(\zeta\) 的非平凡零点都在临界线上；陈述只在 \(s=1\) 处触及约定值，条件 \(s\ne1\) 使它无关。
   deps: [mathlib-riemann-hypothesis, claimed-theorem, endgame-reduction]
   sources: [src/Main.lean, src/Statements.lean, src/Supplements/Kernels/MainTheorems.lean, MIT 记录]
   plan: 给出 Lean 原文与逐项解读，说明它由深部陈述经「由右半平面非零推出 RH」得到，且这条推导本书已用 comparator 认证。
-  spine: parts/00-guide/01-introduction.tex
   code: [src/Main.lean, src/Statements.lean, src/Supplements/Kernels/MainTheorems.lean]
 - id: final-statement-nonvanishing
   title: 最终陈述 (S2)：右半平面上不为零
   en: 'Final statement (S2): non-vanishing on the right half-plane'
   layer: part-event
   kind: statement
-  status: third-party
+  status: unverified
+  machine: third-party
   summary: 对每个 \(N\ge1\)、每个模 \(N\) 的 Dirichlet 特征 \(\chi\)（不要求本原）与 \(\operatorname{Re} s>1/2\)，若 \(\chi\ne1\) 或 \(s\ne1\)，则 \(L(s,\chi)\ne0\)；它字面上就是深部陈述 (ZF*)。
   deps: [mathlib-dirichlet-l-function, zf-statement, endgame-reduction]
   sources: [src/Main.lean, src/Statements.lean, MIT 记录]
   plan: 给出 Lean 原文，说明平凡特征与非本原特征都被包含，“\(\chi\ne1\) 或 \(s\ne1\)”只排除极点，并指出 (S2)、半平面声明与深部目标三个名字是同一命题。
-  spine: parts/00-guide/01-introduction.tex
   code: [src/Main.lean, src/Statements.lean, src/Supplements/Kernels/MainTheorems.lean]
 - id: final-statement-critical-line-all
   title: 最终陈述 (S3)：一切特征的临界线
   en: 'Final statement (S3): the critical line for all characters'
   layer: part-event
   kind: statement
-  status: third-party
+  status: unverified
+  machine: third-party
   summary: 对每个 Dirichlet 特征（本原或不本原），若 \(0<\operatorname{Re} s<1\) 且 \(L(s,\chi)=0\)，则 \(\operatorname{Re} s=1/2\)；写成开带内的零点，是为了排除非本原特征的 Euler 因子在 \(\operatorname{Re} s=0\) 上的零点，所以它与本原特征的陈述等价；证明项是 Claim.strip 作用于 (S2)。
   deps: [mathlib-dirichlet-l-function, final-statement-nonvanishing, critical-line-all]
   sources: [src/Main.lean, src/Statements.lean]
   plan: 给出 Lean 原文并说明非本原特征多出的 Euler 因子只在 \(\operatorname{Re} s=0\) 上为零，因此 (S3) 既不变弱也不变强。
-  spine: parts/00-guide/01-introduction.tex
   code: [src/Main.lean, src/Statements.lean, src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean]
 - id: final-statement-critical-line-primitive
   title: 最终陈述 (S4)：本原特征的临界线
   en: 'Final statement (S4): the critical line for primitive characters'
   layer: part-event
   kind: statement
-  status: third-party
+  status: unverified
+  machine: third-party
   summary: 对本原 Dirichlet 特征（本原指导子等于模数，模 1 的平凡特征也算），若 \(0<\operatorname{Re} s<1\) 且 \(L(s,\chi)=0\)，则 \(\operatorname{Re} s=1/2\)；这是 Dirichlet L 函数的 GRH 的标准形式，证明项 critAll 经 Formalism.VW.critLine 由 (S2) 与函数方程得到。
   deps: [final-statement-critical-line-all, critical-line-all]
   sources: [src/Main.lean, src/Supplements/Kernels/MainTheorems.lean]
   plan: 给出 Lean 原文，说明它由「本原特征的临界线」用完全 \(L\) 函数的函数方程得到。
-  spine: parts/00-guide/01-introduction.tex
   code: [src/Main.lean, src/Statements.lean, src/Formalism/GammaFactorNonvanishing/CritLine.lean]
 - id: main-file
   title: 最终陈述的源文件
@@ -1062,7 +995,6 @@ concepts:
   deps: [statement-faithfulness, mathlib-riemann-hypothesis]
   sources: [src/Main.lean, src/Statements.lean, src/Supplements/Kernels/MainTheorems.lean, src/Supplements/Kernels/MainTheoremsAll.lean, src/Supplements/Kernels/MainTheoremsCritical.lean, 社区仓库]
   plan: 展示 `Main.lean` 全文，说明名字解析、export/notation/syntax 的扫描结果，以及最终组装额外载入四个小类数文件但不使用。
-  spine: parts/01-analytic/04-endgame.tex
   code: [src/Main.lean, src/Statements.lean, src/Supplements/Kernels/MainTheorems.lean, src/Supplements/Kernels/MainTheoremsCritical.lean, src/Supplements/Kernels/MainTheoremsAll.lean]
 - id: statement-conventions
   title: 陈述中的约定与边界情形
@@ -1075,19 +1007,18 @@ concepts:
   deps: [final-statement-rh, final-statement-nonvanishing, mathlib-junk-values]
   sources: [src/Statements.lean, Davenport 2000]
   plan: 逐条讨论三个边界情形与 (ZF) 不排除 \(s=1\) 的约定，说明每一处约定值是否被触及。
-  spine: parts/00-guide/01-introduction.tex
 - id: zf-statement
   title: 半平面非零陈述 (ZF) 与 (ZF*)
   en: The half-plane statements (ZF) and (ZF*)
   layer: part-statement
   kind: statement
   status: unverified
+  machine: third-party
   core: true
   summary: (ZF) 断言每个本原 Dirichlet 特征的 \(L\) 函数在 \(\operatorname{Re}s>\tfrac12\) 上不为零（平凡特征除去 \(s=1\)），(ZF*) 是对一切特征的同一陈述；由 Euler 因子不为零二者等价。(ZF) 是这条路线要证明的唯一深部陈述。
   deps: [primitive-character-conductor, dirichlet-l-function]
   sources: [待补出处]
   plan: 陈述 (ZF) 与它的形式版本（形式上不排除 \(s=1\)，但那里只涉及非零约定值 \(\zeta(1)\)），说明从第一部的解析框架到第十部都在为它服务。
-  spine: parts/01-analytic/04-endgame.tex
 - id: rh-from-right-half-plane
   title: 由右半平面非零推出 RH
   en: RH from the right half-plane
@@ -1098,7 +1029,6 @@ concepts:
   deps: [functional-equation-zeta, trivial-zeros, zf-statement]
   sources: [src/Formalism/GammaFactorNonvanishing/RhOfRight.lean, src/Formalism/GammaFactorNonvanishing/CritLine.lean]
   plan: 给出完整证明（余弦因子零点的三种情形），说明取 \(N=1\) 的推论，以及本书 comparator 认证的对应定理。
-  spine: parts/01-analytic/04-endgame.tex
   code: [src/Formalism/GammaFactorNonvanishing/RhOfRight.lean, src/Formalism/GammaFactorNonvanishing/CritLine.lean]
 - id: critical-line-all
   title: Dirichlet L 函数的临界线陈述
@@ -1110,7 +1040,6 @@ concepts:
   deps: [zf-statement, l-function-imprimitive-factors, completed-dirichlet-l-function, functional-equation-dirichlet]
   sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean]
   plan: 给出完整证明并说明 `ClaimStrip.lean` 只经 `HalfPlane.lean` 导入 Mathlib。
-  spine: parts/01-analytic/04-endgame.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean]
 - id: endgame-reduction
   title: 末端推导及其 comparator 核验
@@ -1122,8 +1051,7 @@ concepts:
   deps: [rh-from-right-half-plane, critical-line-all, zf-statement, comparator-tool]
   sources: [src/Supplements/Kernels/MainTheorems.lean]
   plan: 陈述末端推导链 \((\mathrm{ZF})\Rightarrow(\mathrm{ZF}*)\Rightarrow(S1)\text{–}(S4)\) 的第二个箭头，说明本书 comparator 的挑战与解答文件、运行结果与它覆盖开发五条最终陈述的确认。
-  spine: parts/01-analytic/04-endgame.tex
-  code: [src/Supplements/Kernels/MainTheorems.lean]
+  code: [src/Supplements/Kernels/MainTheorems.lean, src/Main.lean, src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean, src/Formalism/GammaFactorNonvanishing/CritLine.lean]
   core: true
 - id: smoothed-chebyshev-functions
   title: 平滑 Chebyshev 函数
@@ -1135,7 +1063,6 @@ concepts:
   deps: [smoothed-prime-sums, von-mangoldt-function, euler-mascheroni-constant, l-nonvanishing-re-one]
   sources: [Adriazola 2026 §2.1, ζ 情形导读]
   plan: 给出两个定义与 \(x\) 很小时的取值，计算前几项数值，并说明 \(\chi=1\) 时 \(L'/L(1,\chi)\) 涉及约定值但 \(G_{\chi}\) 只对 \(\chi\ne1\) 使用；指出开发另有一族以 \(\Lambda(n)(1+\operatorname{Re} \chi(n))\) 为权的函数不在主路径上。
-  spine: parts/01-analytic/05-chebyshev.tex
   code: [src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean]
   core: true
 - id: chebyshev-normalisation-heuristic
@@ -1148,7 +1075,6 @@ concepts:
   deps: [smoothed-chebyshev-functions, explicit-formula, contour-shift-residues]
   sources: [Adriazola 2026 §2.6, ζ 情形导读, Ingham 1932, Montgomery–Vaughan 2007]
   plan: 推导平滑显式公式并说明逆方向（单侧界推出零点区域）才是开发需要的，强调这一说明是初步审读的解释而非开发内容。
-  spine: parts/01-analytic/05-chebyshev.tex
 - id: mellin-transform-chebyshev
   title: 平滑 Chebyshev 函数的 Mellin 变换
   en: The Mellin transform of the smoothed Chebyshev functions
@@ -1159,7 +1085,6 @@ concepts:
   deps: [smoothed-chebyshev-functions, mellin-transform, log-derivative-l]
   sources: [Adriazola 2026 §2.1]
   plan: 给出 \((y/n-1)_+\) 的 Mellin 积分与 \(G_{\chi}\) 的 Mellin 变换公式的完整证明（逐项积分的合理性），并说明这一恒等式就是开发版本的“显式公式”。
-  spine: parts/01-analytic/05-chebyshev.tex
   code: [src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/mellinGchiOfNeOne.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/mellinGchiModOne.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/MellinRamp.lean]
 - id: windows-of-exponent
   title: 窗口与窗口指数
@@ -1171,7 +1096,6 @@ concepts:
   deps: []
   sources: [ζ 情形导读]
   plan: 给出定义、两条简单性质与例子（\(S=\bigcup[2^{2^k},2^{2^{k+1}}]\)），说明为什么窗口比“一切大 x”弱得多。
-  spine: parts/01-analytic/06-landau.tex
   code: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Window.lean]
 - id: windowed-landau-pole-data
   title: 窗口上的单侧界定理
@@ -1183,7 +1107,6 @@ concepts:
   deps: [laplace-transform, cauchy-estimates, landau-nonnegative-coefficients, windows-of-exponent]
   sources: [src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ZeroFreeOfRpowWindow.lean]
   plan: 给出极点数据版本的完整证明结构（假设有 Re \(\rho>\theta\) 的极点，取最近者，比较 Taylor 系数的增长与窗口界），并由它推出特征族的版本。
-  spine: parts/01-analytic/06-landau.tex
   code: [src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ZeroFreeOfRpowWindow.lean]
 - id: windowed-landau-criterion
   title: 带窗口的 Landau 判据
@@ -1195,7 +1118,6 @@ concepts:
   deps: [windowed-landau-pole-data, mellin-transform-chebyshev, windows-of-exponent, l-nonvanishing-re-one]
   sources: [Adriazola 2026 §2.3, Adriazola 2026 §1.1, 代码地图导读, repo-community-issue5]
   plan: 陈述定理及其“振荡形式”，给出由「特征族」、「积分窗口假设」、「极点数据与特征族的窗口 Landau 定理」组成的证明链，并用一个数值例子说明窗口假设的含义。
-  spine: parts/01-analytic/06-landau.tex
   code: [src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems]
   core: true
 - id: non-windowed-criterion
@@ -1208,7 +1130,6 @@ concepts:
   deps: [landau-nonnegative-coefficients, level]
   sources: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Landau.lean]
   plan: 给出定理与证明，对比两种证明方法（单调收敛与 Taylor/Cauchy），说明它为何对窗口失效，并记录它只被一个未使用的变体引用。
-  spine: parts/01-analytic/06-landau.tex
   code: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Landau.lean]
 - id: level
   title: 层级与加权平滑 Chebyshev 函数
@@ -1220,7 +1141,6 @@ concepts:
   deps: [primitive-character-conductor, induced-character, smoothed-chebyshev-functions, windowed-landau-criterion]
   sources: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean]
   plan: 给出定义与权重公式，举 \(\psi\) 为模 5 的四阶特征为例写出 \(K\) 与权重，说明 \(o\) 与 \(K\) 之间形式上不要求任何关系。
-  spine: parts/01-analytic/07-reduction.tex
   code: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean]
 - id: main-theorem-analytic
   title: 解析框架的主定理
@@ -1232,18 +1152,17 @@ concepts:
   deps: [level, windowed-landau-criterion, zf-statement]
   sources: [Adriazola 2026 §2.4]
   plan: 陈述定理并展开 \(G_{\mathrm{cyc} \psi}\) 的显式形式，说明形式上它是「抽象归约：窗口不等式加联系族推出零点自由」、「带窗口的 Landau 判据」、「对满足 \(Q\) 的特征归约 \((\mathrm{ZF})_Q\)」与「从本原特征到一切特征：\((\mathrm{ZF})\Rightarrow(\mathrm{ZF}*)\)」的组合，且其假设在开发中不是假定而是由后续各部产生。
-  spine: parts/01-analytic/07-reduction.tex
 - id: window-inequality
   title: 窗口不等式
   en: The window inequality
   layer: part-statement
   kind: statement
   status: unverified
+  machine: third-party
   summary: 对每个本原特征 \(\psi\) 与每个足够小的 \(\varepsilon>0\)，存在有指数 \(\tfrac32\) 窗口的尺度集合 \(W_\varepsilon\)，使 \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+9\varepsilon}\) 对其中一切足够大的 \(x\) 成立。这是这条路线留给解析框架之外各部的唯一陈述，分为条件形式与数据族的供给两半。
   deps: [families-of-lattice-data, host-conditions, tied-chain-condition]
   sources: [Adriazola 2026 §6]
   plan: 陈述窗口不等式，说明它在第九部中作为定理被证明，而真正的数学重量在于其假设 (TC) 能否被实际的族满足。
-  spine: parts/01-analytic/07-reduction.tex
   code: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopDefs.lean]
   core: true
 - id: curves-over-finite-fields
@@ -1256,7 +1175,6 @@ concepts:
   deps: []
   sources: [标准教材]
   plan: 介绍曲线、函数域、亏格与有理点，说明 Weil 的“罗塞塔石碑”式类比与公告中“\(F_1\)”式的联想。
-  spine: parts/02-ideas/08-background.tex
 - id: riemann-roch-curves
   title: 曲线的 Riemann–Roch 定理
   en: The Riemann–Roch theorem for curves
@@ -1267,7 +1185,6 @@ concepts:
   deps: [curves-over-finite-fields]
   sources: [标准教材]
   plan: 陈述定理与它的推论 \(\ell(D)\ge \deg D+1-g\)，在射影直线与椭圆曲线上验证，说明 Stepanov 方法怎样用它数出辅助函数空间的维数，从而在给定极点阶下强加高阶零点。
-  spine: parts/02-ideas/08-background.tex
 - id: zeta-function-of-curve
   title: '曲线的 zeta 函数'
   en: The zeta function of a curve
@@ -1278,7 +1195,6 @@ concepts:
   deps: [curves-over-finite-fields, riemann-zeta-function, riemann-roch-curves]
   sources: [标准教材]
   plan: 定义曲线的 \(\zeta\) 函数，证明有理性与函数方程（Riemann–Roch），说明其 RH 是 \(P\) 的根的绝对值为 \(q^{-1/2}\)。
-  spine: parts/02-ideas/08-background.tex
 - id: hasse-weil-bound
   title: Hasse–Weil 界
   en: The Hasse–Weil bound
@@ -1289,7 +1205,6 @@ concepts:
   deps: [zeta-function-of-curve]
   sources: [标准教材]
   plan: 陈述 Hasse–Weil 界及其与曲线 RH 的等价性，回顾 Hasse（椭圆曲线）与 Weil（一般曲线）的证明。
-  spine: parts/02-ideas/08-background.tex
 - id: weil-bound-character-sums
   title: Weil 对特征和的界
   en: Weil's bound for character sums
@@ -1300,7 +1215,6 @@ concepts:
   deps: [hasse-weil-bound, dirichlet-character]
   sources: [Iwaniec–Kowalski 2004]
   plan: 陈述 Weil 界的几种形式，说明公告中“沿路径二次型的特征和”与“迭代 Parseval 代替 Gauss 和抵消”的提法。
-  spine: parts/02-ideas/08-background.tex
 - id: etale-cohomology-basics
   title: 平展上同调初步
   en: Basics of étale cohomology
@@ -1311,7 +1225,6 @@ concepts:
   deps: [curves-over-finite-fields]
   sources: [标准教材]
   plan: 介绍平展层、\(\ell\) 进上同调、Tate 扭与比较定理，为 Lefschetz 迹公式、Shimura 簇上同调与第六部 Galois 表示的构造做准备。
-  spine: parts/02-ideas/08-background.tex
 - id: grothendieck-lefschetz-trace
   title: Grothendieck–Lefschetz 迹公式
   en: The Grothendieck–Lefschetz trace formula
@@ -1322,7 +1235,6 @@ concepts:
   deps: [etale-cohomology-basics]
   sources: [标准教材]
   plan: 陈述迹公式并由它推出 \(\zeta\) 函数的有理性，说明它与 Hecke 对应的 Eichler–Shimura 关系的联系。
-  spine: parts/02-ideas/08-background.tex
 - id: weil-conjectures
   title: Weil 猜想与 Deligne 定理
   en: The Weil conjectures and Deligne's theorem
@@ -1333,7 +1245,6 @@ concepts:
   deps: [grothendieck-lefschetz-trace, zeta-function-of-curve]
   sources: [标准教材]
   plan: 陈述 Weil 猜想四个部分与 Deligne 的权理论（Weil I、II），说明公告提到“Weil 与 Deligne 的仅用符号的证明”这一类比（本书未核验）。
-  spine: parts/02-ideas/08-background.tex
 - id: katz-equidistribution
   title: Katz 的等分布与单值群
   en: Katz's equidistribution and monodromy
@@ -1344,7 +1255,6 @@ concepts:
   deps: [weil-conjectures, grothendieck-lefschetz-trace]
   sources: [标准教材, 公告 item 5]
   plan: 陈述 Deligne 等分布定理，解释公告提到的 Katz、Gabber 超曲面与 Bertini 中间上同调符号的背景，并标明这些思路未在代码中定位。
-  spine: parts/02-ideas/08-background.tex
 - id: number-field
   title: 数域
   en: Number fields
@@ -1355,7 +1265,6 @@ concepts:
   deps: []
   sources: [Neukirch 1999, Mathlib NumberField]
   plan: 定义数域与嵌入，给出二次域与分圆域的例子，说明“全实”“全复”与签名 \((r_1,r_2)\)。
-  spine: parts/02-ideas/08-background.tex
 - id: ring-of-integers
   title: 整数环与 Dedekind 整环
   en: Rings of integers and Dedekind domains
@@ -1366,7 +1275,6 @@ concepts:
   deps: [number-field]
   sources: [Neukirch 1999, Mathlib NumberField.RingOfIntegers]
   plan: 定义整数环与 Dedekind 整环，证明理想的唯一分解，说明分式理想群与理想范数。
-  spine: parts/02-ideas/08-background.tex
 - id: discriminant-different
   title: 判别式与差分
   en: Discriminant and different
@@ -1377,7 +1285,6 @@ concepts:
   deps: [ring-of-integers]
   sources: [Neukirch 1999, Mathlib NumberField.discr]
   plan: 定义判别式与差分，说明它们与 \(O_K\) 作为格的协体积的关系（数的几何），以及在 Hermite 格斜率归一化中出现的 \(\log|d_K|/n_K\)。
-  spine: parts/02-ideas/08-background.tex
 - id: quadratic-fields
   title: 二次域
   en: Quadratic fields
@@ -1388,7 +1295,6 @@ concepts:
   deps: [number-field, quadratic-character-field]
   sources: [标准教材]
   plan: 计算二次域的整数环、判别式与分解规律，说明虚二次域 \(K*=\mathbb{Q}(\sqrt{-p_K})\) 在 \(\text{Ш}\) 窗口界中的用途。
-  spine: parts/04-finite/16-background.tex
 - id: cm-fields
   title: 全实域与 CM 域
   en: Totally real fields and CM fields
@@ -1399,7 +1305,6 @@ concepts:
   deps: [number-field, quadratic-fields]
   sources: [标准教材]
   plan: 定义全实域与 CM 域，证明交换 CM 域的复共轭居中，说明开发中宿主域、\(\chi\) 域都是 CM 域以及 \(E/E^+\) 不分歧的条件。
-  spine: parts/04-finite/16-background.tex
   core: true
 - id: euclidean-lattice
   title: Euclid 格
@@ -1411,7 +1316,6 @@ concepts:
   deps: []
   sources: [标准教材, Mathlib ZLattice]
   plan: 定义格、基与秩，给出 \(\mathbb{Z}^n\) 与 \(O_K\) 的嵌入像为例，为协体积与斜率做准备。
-  spine: parts/02-ideas/08-background.tex
 - id: covolume-gram-determinant
   title: 协体积、子格与商格
   en: Covolume, sublattices and quotient lattices
@@ -1422,7 +1326,6 @@ concepts:
   deps: [euclidean-lattice]
   sources: [标准教材]
   plan: 定义协体积，证明子格与商格的协体积乘法公式，说明开发中「开发中的格不变量」一节对 deg、rk、slope 的定义。
-  spine: parts/02-ideas/08-background.tex
 - id: minkowski-convex-body
   title: Minkowski 凸体定理
   en: Minkowski's convex body theorem
@@ -1433,7 +1336,6 @@ concepts:
   deps: [covolume-gram-determinant]
   sources: [标准教材, Mathlib MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure]
   plan: 陈述并证明凸体定理，演示它在类群有限性中的用法，引出逐次极小。
-  spine: parts/02-ideas/08-background.tex
 - id: successive-minima
   title: 逐次极小与 Minkowski 第二定理
   en: Successive minima and Minkowski's second theorem
@@ -1444,7 +1346,6 @@ concepts:
   deps: [minkowski-convex-body]
   sources: [标准教材]
   plan: 定义逐次极小并陈述第二定理，说明它与 Harder–Narasimhan 斜率的关系（斜率近似 \(-\log \lambda_i\)）。
-  spine: parts/02-ideas/08-background.tex
   code: [src/Formalism/SuccessiveMinima]
 - id: dual-lattice
   title: 对偶格
@@ -1456,7 +1357,6 @@ concepts:
   deps: [covolume-gram-determinant]
   sources: [标准教材]
   plan: 定义对偶格并证明 \(\mu_{\min}(L^{\vee})=-\mu_{\max}(L)\)，说明开发中“行格 \(R\) 与目标格 \(cc=R^{\vee}\)”的用法。
-  spine: parts/02-ideas/08-background.tex
 - id: smith-normal-form
   title: Smith 标准形与初等因子
   en: Smith normal form and elementary divisors
@@ -1467,7 +1367,6 @@ concepts:
   deps: [euclidean-lattice, ring-of-integers]
   sources: [标准教材, Mathlib Module.Basis.SmithNormalForm]
   plan: 陈述 Smith 标准形与初等因子定理，说明“局部修改”的指数 \(\log[a^{\tau} M:N]=\sum \log N(w) \mathrm{len}_w\) 的计算。
-  spine: parts/02-ideas/08-background.tex
 - id: hermitian-lattices
   title: Hermite 格与幺模格
   en: Hermitian and unimodular lattices
@@ -1478,7 +1377,6 @@ concepts:
   deps: [euclidean-lattice, cm-fields]
   sources: [标准教材]
   plan: 定义 Hermite \(O_K\) 格及其在全复域上的实现，说明开发用“基与框架矩阵”描述度量的方式。
-  spine: parts/02-ideas/08-background.tex
   code: [src/Formalism/HermitianLattices]
   core: true
 - id: hermitian-vector-bundles
@@ -1491,7 +1389,6 @@ concepts:
   deps: [hermitian-lattices]
   sources: [Bost 1996, 标准教材]
   plan: 定义 Hermite 向量丛与态射，说明它与 Hermite \(O_K\) 格的等价及开发中“度量化向量空间的实现”。
-  spine: parts/02-ideas/08-background.tex
 - id: arakelov-degree
   title: Arakelov 次数
   en: The Arakelov degree
@@ -1502,7 +1399,6 @@ concepts:
   deps: [hermitian-vector-bundles, covolume-gram-determinant, discriminant-different]
   sources: [Bost 1996]
   plan: 定义 Arakelov 度及归一化 deĝ \(O_K=0\)，说明开发的归一化斜率 \(\mu\) 恰为 Bost 归一化斜率的 2 倍。
-  spine: parts/02-ideas/08-background.tex
 - id: arakelov-slope
   title: 斜率与最大、最小斜率
   en: Slopes, maximal and minimal slopes
@@ -1513,7 +1409,6 @@ concepts:
   deps: [arakelov-degree, covolume-gram-determinant]
   sources: [Bost 1996]
   plan: 定义三种斜率并证明 \(\mu_{\min}\le\mu\le\mu_{\max}\) 与上确界可达，说明它们在开发的斜率记录中出现为 \(\mu_N\)、\(\mu_N^{\max}\)、\(\mu_CC^{\min}\) 等字段。
-  spine: parts/02-ideas/08-background.tex
 - id: harder-narasimhan-filtration
   title: Harder–Narasimhan 滤链
   en: The Harder–Narasimhan filtration
@@ -1524,7 +1419,6 @@ concepts:
   deps: [arakelov-slope, hermitian-vector-bundles]
   sources: [标准教材]
   plan: 证明 HN 滤链的存在唯一与斜率多边形的凸性，对照「开发中的 Harder–Narasimhan 理论」的五条性质。
-  spine: parts/02-ideas/08-background.tex
   code: [src/Formalism/HarderNarasimhan]
 - id: height-of-linear-map
   title: 线性映射的高度
@@ -1536,7 +1430,6 @@ concepts:
   deps: [hermitian-vector-bundles]
   sources: [Bost 1996]
   plan: 定义算子范数与高度，说明开发 \(h(\varphi)=(1/r)\sum \log\|\varphi\|_v^{2}\) 是 Bost 高度的 2 倍。
-  spine: parts/02-ideas/08-background.tex
 - id: stepanov-method
   title: Stepanov 方法
   en: Stepanov's method
@@ -1547,7 +1440,6 @@ concepts:
   deps: [hasse-weil-bound]
   sources: [Stepanov 1969, 公告 p.1, Adriazola 2026 §3.1, ζ 情形导读]
   plan: 以超椭圆曲线为例完整演示 Stepanov 论证，解释“重数”与 \(m\approx\sqrt{q}\) 的来由，并对照公告“沿 \(\sqrt{X}\) 长的 theta 提升链模仿重数”的说法（本书未核验其对应）。
-  spine: parts/02-ideas/09-stepanov.tex
   core: true
 - id: bombieri-stepanov
   title: Bombieri–Stepanov 证明
@@ -1559,7 +1451,6 @@ concepts:
   deps: [stepanov-method, riemann-roch-curves, curves-over-finite-fields]
   sources: [标准教材, Adriazola 2026 §3.1]
   plan: 勾勒 Bombieri 的论证（Frobenius 与辅助函数的构造），说明它在“无需上同调”意义上的初等性。
-  spine: parts/02-ideas/09-stepanov.tex
 - id: function-field-analogy
   title: 数域与函数域的类比
   en: The number field–function field analogy
@@ -1570,7 +1461,6 @@ concepts:
   deps: [weil-conjectures, stepanov-method]
   sources: [标准教材, 公告 p.1, 公告 p.3]
   plan: 对照数域与函数域的词典（素数–闭点、\(\zeta\text{–}Z(T)\)、Frobenius 缺失），解释公告“乘性在整数上难以找到”的说法。
-  spine: parts/02-ideas/09-stepanov.tex
 - id: path-quadric-idea
   title: 路径二次型
   en: The path quadric
@@ -1581,7 +1471,6 @@ concepts:
   deps: [weil-bound-character-sums, katz-equidistribution, gauss-sum]
   sources: [公告 item 3, 公告 item 5]
   plan: 复述第 3、5 条及脚注，解释“路径二次型”“中间上同调给出确定符号”“迭代 Parseval k 次”的含义，并说明它们未在代码中定位。
-  spine: parts/02-ideas/09-stepanov.tex
 - id: chebyshev-erdos-divisibility
   title: Chebyshev 估计的整除证明
   en: Chebyshev's bounds by divisibility
@@ -1592,7 +1481,6 @@ concepts:
   deps: [chebyshev-functions]
   sources: [标准教材, ζ 情形导读, Adriazola 2026 §3.3]
   plan: 给出 Chebyshev 与 Erdős 的论证，并用 Hilbert 矩阵行列式得到 Chebyshev 下界的变体，说明导读把新论证描述为“用更好的整数跑 Chebyshev 论证”。
-  spine: parts/02-ideas/10-chebyshev-div.tex
 - id: divisibility-versus-size
   title: 可除性与大小
   en: Divisibility against size
@@ -1603,7 +1491,6 @@ concepts:
   deps: [chebyshev-erdos-divisibility]
   sources: [标准教材, 代码地图导读, 文献归属笔记]
   plan: 由乘积公式推出这一不等式，给出 Liouville 与 Chebyshev 的例子，并说明它在格之间映射的版本就是斜率不等式，开发中的可除性不等式是它的形式。
-  spine: parts/02-ideas/10-chebyshev-div.tex
   core: true
 - id: prime-number-theorem
   title: 素数定理
@@ -1615,7 +1502,6 @@ concepts:
   deps: [chebyshev-functions, zeta-nonvanishing-re-one, zero-free-region-zeta, explicit-formula, zero-counting-riemann-von-mangoldt]
   sources: [Davenport 2000]
   plan: 陈述素数定理及经典误差项，勾勒复分析证明，说明误差项如何由零点区域决定。
-  spine: parts/01-analytic/03-background.tex
 - id: hermitian-frames-realisation
   title: Hermite 框架与实现
   en: Hermitian frames and realisations
@@ -1626,7 +1512,6 @@ concepts:
   deps: [hermitian-lattices]
   sources: [Neukirch 1999, Bost 1996]
   plan: 给出定义并说明框架就是各无穷位 Hermite 度量的矩阵形式，\(X_v\) 的列是度量的正交基。
-  spine: parts/02-ideas/11-slopes.tex
 - id: normalised-slopes
   title: 斜率与高度的规范化
   en: Normalised slopes and heights
@@ -1637,7 +1522,6 @@ concepts:
   deps: [hermitian-frames-realisation, covolume-gram-determinant, harder-narasimhan-filtration, arakelov-degree, height-of-linear-map]
   sources: [Bost 1996, Bost 2001, 代码地图导读, ζ 情形导读]
   plan: 给出定义并复核 \(\mu(O_K)=0\) 与 \(\mu=(2/n_K)de\text{ĝ}/\operatorname{rk}\)，说明可以手工验证这一对应而开发没有陈述它。
-  spine: parts/02-ideas/11-slopes.tex
 - id: bost-slope-inequality
   title: Bost 斜率不等式
   en: Bost's slope inequality
@@ -1648,7 +1532,6 @@ concepts:
   deps: [arakelov-slope, height-of-linear-map]
   sources: [Bost 1996, Bost 2001, 公告 item 13, Adriazola 2026 §3.2]
   plan: 证明斜率不等式及其像高度形式，说明开发中「Bost 型斜率不等式」的“各位平均”版本与公告时间线第 13 条的对应（这是初步审读在代码中找到的少数对应之一）。
-  spine: parts/02-ideas/11-slopes.tex
   core: true
 - id: bost-type-slope-inequality
   title: 各位平均的斜率不等式
@@ -1661,7 +1544,6 @@ concepts:
   sources: [代码地图导读 §4.1]
   code: [src/Formalism/HarderNarasimhan/StatementPl.lean]
   plan: 陈述定理并读其证明的顶层结构，说明“各位平均”是因为可以在每个位分别缩放框架，以及一般 Euclid 版本。
-  spine: parts/02-ideas/11-slopes.tex
 - id: bost-method-transcendence
   title: 斜率方法与超越论
   en: The slope method in transcendence theory
@@ -1672,7 +1554,6 @@ concepts:
   deps: [bost-slope-inequality]
   sources: [Bost 1996, Bost 2001]
   plan: 以周期定理为例概述斜率方法的结构（构造辅助空间、上下界比较），对照开发中“可除性给上界、框架定理给下界”的组织方式。
-  spine: parts/02-ideas/11-slopes.tex
 - id: slope-modification-finite-places
   title: 有限位处修改后的斜率
   en: Slopes after modification at finite places
@@ -1683,7 +1564,6 @@ concepts:
   deps: [arakelov-slope, smith-normal-form, normalised-slopes]
   sources: [标准教材]
   plan: 推导修改后的斜率公式，说明开发中「有限位处扭格的斜率」里 \(\ell(w)=\log N(w)/n_K\) 的作用，以及“周期在 \(w\) 处可除到 sg(u,w) 阶”如何提高目标格的斜率。
-  spine: parts/02-ideas/11-slopes.tex
 - id: quadratic-reciprocity
   title: 二次互反律
   en: Quadratic reciprocity
@@ -1694,7 +1574,6 @@ concepts:
   deps: [legendre-jacobi-symbol]
   sources: [标准教材, Mathlib legendreSym.quadratic_reciprocity]
   plan: 陈述互反律及补充律，以宿主事实 中 “\((p/d)=1\)” 的推导为例说明它在开发中的用法。
-  spine: parts/03-accounting/14-inert.tex
 - id: prime-splitting-ramification
   title: 素理想的分解与分歧
   en: Splitting and ramification of primes
@@ -1705,7 +1584,6 @@ concepts:
   deps: [ring-of-integers, discriminant-different]
   sources: [Neukirch 1999, Mathlib Ideal.sum_ramification_inertia]
   plan: 定义分歧指数与剩余次数，在二次域与分圆域中计算分解规律，说明“p 在 \(\mathbb{Q}(\sqrt{-d})\) 中惯性”的判别。
-  spine: parts/03-accounting/14-inert.tex
 - id: decomposition-inertia-groups
   title: 分解群、惯性群与 Frobenius 元
   en: Decomposition groups, inertia groups and Frobenius elements
@@ -1716,7 +1594,6 @@ concepts:
   deps: [prime-splitting-ramification]
   sources: [Neukirch 1999]
   plan: 定义两种子群并证明正合列，说明开发用赋值子环定义 Dec(A)、Ine(A) 的方式与标准定义一致。
-  spine: parts/03-accounting/12-background.tex
 - id: cyclotomic-fields
   title: 分圆域与交换域
   en: Cyclotomic and abelian fields
@@ -1727,7 +1604,6 @@ concepts:
   deps: [number-field, decomposition-inertia-groups]
   sources: [Washington 1997, Mathlib IsCyclotomicExtension]
   plan: 证明 \(\operatorname{Gal}(\mathbb{Q}(\zeta_N)/\mathbb{Q})\cong(\mathbb{Z}/N)^{\times}\) 与分解规律，说明 2 幂分圆域实子域 \(\mathbb{Q}(\zeta_{2^{e+2}})^+\) 在宿主框架中的角色。
-  spine: parts/03-accounting/12-background.tex
 - id: places-completions
   title: 位与完备化
   en: Places and completions
@@ -1738,7 +1614,6 @@ concepts:
   deps: [number-field]
   sources: [Neukirch 1999, Mathlib NumberField.InfinitePlace]
   plan: 定义位与完备化，说明“乘积公式”与局部–整体原理的思想，为理想元做准备。
-  spine: parts/03-accounting/12-background.tex
 - id: local-fields
   title: 局部域
   en: Local fields
@@ -1749,7 +1624,6 @@ concepts:
   deps: []
   sources: [Neukirch 1999]
   plan: 介绍局部域、整数环、一致化元与剩余域，计算不分歧扩张，说明开发中“\(E_w\cong\mathbb{Q}_p\)”这一条件的意义。
-  spine: parts/03-accounting/12-background.tex
 - id: adeles-ideles
   title: 理想元与类群
   en: Adeles, ideles and class groups
@@ -1760,7 +1634,6 @@ concepts:
   deps: [places-completions]
   sources: [Neukirch 1999, Cassels–Fröhlich 1967]
   plan: 定义理想元与理想元，证明 \(K\) 在 \(\mathbb{A}_K\) 中离散且余紧，说明有限理想元 \(\mathbb{A}_f\) 与自守形式定义域的关系。
-  spine: parts/03-accounting/12-background.tex
 - id: hecke-characters
   title: Hecke 特征与 Hecke L 函数
   en: Hecke characters and Hecke L-functions
@@ -1771,7 +1644,6 @@ concepts:
   deps: [adeles-ideles]
   sources: [Neukirch 1999]
   plan: 定义 Hecke 特征、导子与酉性，说明开发中「Hecke 特征与极化对」的定义与此一致。
-  spine: parts/03-accounting/12-background.tex
 - id: global-class-field-theory
   title: 类域论
   en: Class field theory
@@ -1782,7 +1654,6 @@ concepts:
   deps: [adeles-ideles]
   sources: [Neukirch 1999]
   plan: 陈述存在定理与互反律，说明整体 Artin 映射的四条刻画性质，以及开发中整体 Artin 映射作为文献输入 (L2) 的形式。
-  spine: parts/03-accounting/12-background.tex
 - id: hermitian-forms-local-global
   title: 二次型与 Hermite 型的局部–整体原理
   en: Local–global principles for quadratic and Hermitian forms
@@ -1793,7 +1664,6 @@ concepts:
   deps: [hermitian-spaces, cm-fields, global-class-field-theory, local-fields, places-completions]
   sources: [标准教材]
   plan: 陈述 Landherr 定理与 Jacobowitz 的局部分类，说明开发用它推出“全正 a,b,n 有 a s \(\bar{s}+b t \bar{t}=n\)”这一陈述 (HR)。
-  spine: parts/03-accounting/12-background.tex
 - id: elliptic-curves
   title: 椭圆曲线
   en: Elliptic curves
@@ -1804,7 +1674,6 @@ concepts:
   deps: []
   sources: [Silverman 2009]
   plan: 介绍 Weierstrass 方程、群律、同源与挠点，以及有限域上的点数（Hasse 界）。
-  spine: parts/03-accounting/12-background.tex
 - id: modular-forms
   title: 模形式
   en: Modular forms
@@ -1815,7 +1684,6 @@ concepts:
   deps: [elliptic-curves]
   sources: [标准教材]
   plan: 定义模形式与 \(q\) 展开，给出 Eisenstein 级数与判别式 \(\Delta\) 的例子，说明维数有限。
-  spine: parts/03-accounting/12-background.tex
 - id: theta-series
   title: theta 级数与格的 theta 函数
   en: Theta series and theta functions of lattices
@@ -1826,7 +1694,6 @@ concepts:
   deps: [modular-forms, euclidean-lattice]
   sources: [标准教材]
   plan: 用 Poisson 求和证明 \(\theta\) 级数的模性，给出 Jacobi 四平方定理等例子，引出 Siegel–Weil 公式（\(\theta\) 级数的亏格平均是 Eisenstein 级数）。
-  spine: parts/03-accounting/12-background.tex
 - id: weyl-character-branching
   title: Weyl 特征公式与分支律
   en: The Weyl character formula and branching
@@ -1837,7 +1704,6 @@ concepts:
   deps: []
   sources: [标准教材, 公告 item 7]
   plan: 陈述 Weyl 特征公式与 Gelfand–Tsetlin 分支律，说明公告中“交错权”与开发 Harish-Chandra 参数“交错的半整数与整数”的背景。
-  spine: parts/03-accounting/12-background.tex
 - id: smooth-representations
   title: \(p\) 进一般线性群的光滑表示
   en: Smooth representations of \(p\)-adic general linear groups
@@ -1849,7 +1715,6 @@ concepts:
   sources: [Bernstein–Zelevinsky 1976, Bernstein–Zelevinsky 1977, Cartier 1979, Bushnell–Henniart 2006, src/Development/AbelianVarietyTheory/PublishedTheorems/TwistedTraceFormula/ExistsCellOfIsSubquotient.lean]
   code: [src/Formalism/SatakeDualWeyl]
   plan: 定义光滑性与容许性，说明不可约光滑表示自动容许（Jacquet、Bernstein，(L86)），为一切局部表示论做准备。
-  spine: parts/03-accounting/12-background.tex
 - id: zelevinsky-segments
   title: 片段、Langlands 分类与一般表示
   en: Segments, the Langlands classification and generic representations
@@ -1860,7 +1725,6 @@ concepts:
   deps: [smooth-representations]
   sources: [Zelevinsky 1980, Bernstein–Zelevinsky 1977, Tadić 1986, Jacquet–Piatetski-Shapiro–Shalika 1983, Henniart 1993, src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/LanglandsMultisegments.lean]
   plan: 定义片段、连接关系与多重片段，陈述 Zelevinsky 分类与表示环结构，对照 (L76)(L79)(L80)。
-  spine: parts/03-accounting/12-background.tex
 - id: discrete-series
   title: 离散序列
   en: Discrete series
@@ -1872,7 +1736,6 @@ concepts:
   sources: [Harish-Chandra 1965, Harish-Chandra 1966, Schmid 1975, Knapp 1986, Wallach 1988, 代码地图导读 §4.1, ζ 情形导读 §III.8]
   code: [src/Formalism/FormalDegreeBessel]
   plan: 陈述 Harish-Chandra 的存在与分类定理，给出 \(\mathrm{SL}_2(\mathbb{R})\) 的例子，说明开发对 U(p,q) 形式化的 (L107)–(L113)。
-  spine: parts/05-archimedean/19-background.tex
 - id: automorphic-forms-adelic
   title: 自守形式与自守表示
   en: Automorphic forms and automorphic representations
@@ -1883,7 +1746,6 @@ concepts:
   deps: [modular-forms]
   sources: [Borel–Jacquet 1979]
   plan: 给出 Borel–Jacquet 定义与尖性条件，说明开发中「开发中的尖自守表示」的定义（光滑、中等增长的尖形式空间）与之一致。
-  spine: parts/05-archimedean/19-background.tex
 - id: bessel-periods
   title: Bessel 周期与 GGP 周期
   en: Bessel and Gan–Gross–Prasad periods
@@ -1894,7 +1756,6 @@ concepts:
   deps: [automorphic-forms-adelic, weyl-character-branching]
   sources: [标准教材, 文献归属笔记]
   plan: 定义 Bessel 子群与 Bessel 周期，说明开发“Bessel 恒等式 (BI)”要求储存的泛函与基本 Bessel 泛函只差等距与非零常数。
-  spine: parts/03-accounting/12-background.tex
 - id: genus-and-class
   title: 格的亏格与类
   en: Genera and classes of lattices
@@ -1905,7 +1766,6 @@ concepts:
   deps: [hermitian-lattices, hermitian-forms-local-global]
   sources: [标准教材]
   plan: 定义亏格与类，证明类数有限，说明定号酉群的自守形式为何是有限类集合上的函数，这正是“列链”中类集合 \(\mathrm{cls}_i\) 的含义。
-  spine: parts/03-accounting/12-background.tex
 - id: siegel-mass-formula
   title: Siegel 质量公式
   en: The Siegel mass formula
@@ -1916,7 +1776,6 @@ concepts:
   deps: [genus-and-class, hecke-characters, definite-unitary-groups]
   sources: [Prasad 1989, Gross 1997]
   plan: 陈述定号二次型与 Hermite 型的质量公式，说明公告提到用 Siegel 质量证明可除性，以及开发中质量比 (MV) 与亏格质量 (GM) 陈述的角色。
-  spine: parts/03-accounting/12-background.tex
 - id: hermitian-spaces
   title: Hermite 空间与酉群
   en: Hermitian spaces and unitary groups
@@ -1927,7 +1786,6 @@ concepts:
   deps: [cm-fields]
   sources: [标准教材]
   plan: 定义 Hermite 与斜 Hermite 空间、判别式与局部不变量，说明 \(X\otimes W\) 的辛结构与开发中“Gram 矩阵为 \(\delta\cdot1\) 的斜 Hermite 空间”。
-  spine: parts/03-accounting/12-background.tex
 - id: definite-unitary-groups
   title: 全定酉群
   en: Totally definite unitary groups
@@ -1938,7 +1796,6 @@ concepts:
   deps: [hermitian-spaces, cm-fields]
   sources: [标准教材, 文献归属笔记]
   plan: 定义全定号酉群，说明其存在条件（\(E/E^+\) 不分歧、\([E^+:\mathbb{Q}]\) 的奇偶），解释为什么在它们上面一切收敛问题都转移到 Eisenstein 级数一侧。
-  spine: parts/03-accounting/12-background.tex
   core: true
 - id: automorphic-forms-definite-unitary
   title: 定酉群上的自守形式与 Hecke 算子
@@ -1950,7 +1807,6 @@ concepts:
   deps: [definite-unitary-groups, weyl-character-branching]
   sources: [标准教材]
   plan: 说明定号酉群上自守形式、权与 Hecke 算子的具体模型，对照开发“列链”中类集合与稳定子的读法。
-  spine: parts/03-accounting/12-background.tex
 - id: siegel-eisenstein-series
   title: Siegel Eisenstein 级数
   en: Siegel Eisenstein series
@@ -1961,7 +1817,6 @@ concepts:
   deps: [hermitian-spaces]
   sources: [标准教材]
   plan: 定义 Siegel Eisenstein 级数与退化主序列，陈述其延拓与极点（Kudla–Rallis、Tan），并说明开发中“单极点”槽位是平凡命题。
-  spine: parts/03-accounting/12-background.tex
 - id: weil-representation
   title: Weil 表示
   en: The Weil representation
@@ -1972,7 +1827,6 @@ concepts:
   deps: []
   sources: [标准教材]
   plan: 定义 Weil 表示（振荡表示）及其公式，给出 \(\mathrm{SL}_2\) 的例子，说明它与 \(\theta\) 级数模性的关系，对照 (L127)(L131)(L136)。
-  spine: parts/03-accounting/12-background.tex
 - id: reductive-dual-pairs
   title: 约化对偶对
   en: Reductive dual pairs
@@ -1983,7 +1837,6 @@ concepts:
   deps: [weil-representation, hermitian-spaces]
   sources: [标准教材]
   plan: 定义对偶对与 Howe 的分类，说明酉对偶对来自 \(X\otimes W\) 的辛结构。
-  spine: parts/03-accounting/12-background.tex
 - id: local-theta-correspondence
   title: 局部 theta 对应
   en: The local theta correspondence
@@ -1994,7 +1847,6 @@ concepts:
   deps: [reductive-dual-pairs]
   sources: [标准教材]
   plan: 定义大 theta 与小 theta，给出分裂位处 \(\mathrm{GL}_n\times \mathrm{GL}_d\) 的例子，说明开发局部条件“存在非零交织算子”比 Howe 对偶弱。
-  spine: parts/03-accounting/13-chain.tex
 - id: global-theta-lift
   title: 整体 theta 提升
   en: Global theta lifts
@@ -2005,7 +1857,6 @@ concepts:
   deps: [weil-representation, automorphic-forms-adelic, local-theta-correspondence]
   sources: [标准教材, 文献归属笔记, 代码地图导读]
   plan: 定义 theta 核与整体提升，说明定号酉群上它是“以 1/|Aut| 加权的有限和”，与开发列链一步算子 \(K_i\) 的形状一致（一种解读）。
-  spine: parts/03-accounting/12-background.tex
   core: true
 - id: siegel-weil-formula
   title: Siegel–Weil 公式
@@ -2017,7 +1868,6 @@ concepts:
   deps: [global-theta-lift, siegel-eisenstein-series]
   sources: [Weil 1965]
   plan: 陈述收敛范围与正则化的 Siegel–Weil 公式（Kudla–Rallis、Ichino），说明开发 (L128)(L138)(L140)(L142) 的不同版本与“定号情形因子 1 或 2”。
-  spine: parts/03-accounting/12-background.tex
   core: true
 - id: rallis-inner-product-formula
   title: 倍化方法与 Rallis 内积公式
@@ -2029,7 +1879,6 @@ concepts:
   deps: [siegel-weil-formula, siegel-eisenstein-series, global-theta-lift]
   sources: [Rallis 1984, 公告 item 12, 文献归属笔记]
   plan: 由 seesaw 与 Siegel–Weil 推导 Rallis 内积公式，说明它在稳定范围内给出 theta 提升非零，以及开发 (L130) 与公告第 12 条“Rallis”的关系。
-  spine: parts/03-accounting/12-background.tex
   core: true
 - id: theta-towers-stable-range
   title: Witt 塔与稳定范围
@@ -2041,7 +1890,6 @@ concepts:
   deps: [rallis-inner-product-formula]
   sources: [Rallis 1984]
   plan: 陈述 Rallis 塔性质与守恒关系，说明开发“theta 积分在塔中一致”的输入 \(h_A\) 中去掉双曲平面的步进关系。
-  spine: parts/03-accounting/12-background.tex
 - id: iterated-theta-lifts
   title: 迭代 theta 提升
   en: Iterated theta lifts
@@ -2052,7 +1900,6 @@ concepts:
   deps: [global-theta-lift, theta-towers-stable-range]
   sources: [公告 item 8]
   plan: 说明迭代提升在 Arthur 参数上的效果 \(\pi\mapsto\pi\boxplus\mu_j[t]\)，对照开发“列链”的抽象模型，并强调“赢得重数”这一解读未经核验。
-  spine: parts/03-accounting/12-background.tex
 - id: rank-scale-relation
   title: 尺度与秩
   en: Scales and ranks
@@ -2063,7 +1910,6 @@ concepts:
   deps: []
   sources: [Adriazola 2026 §9.1, 公告 item 8, repo-community-issue5]
   plan: 写出 (RV) 并推导 \(m\) 的量级，对照公告“取 \(m\) 约为 \(\sqrt{X}\)”，并说明 \(k\) 的指数 9/2 来自“词注入 \(\{0,1\}^{k-2}\)”的需要。
-  spine: parts/03-accounting/13-chain.tex
 - id: column-chain
   title: 提升链
   en: The chain of lifts
@@ -2074,7 +1920,6 @@ concepts:
   deps: [genus-and-class, siegel-mass-formula, weil-representation, automorphic-forms-definite-unitary]
   sources: [src/Formalism/LocalRingCardinality/DataKernels.lean]
   plan: 给出定义与一步算子的公式，并说明初步审读式的读法：\(\mathrm{cls}_i\) 是 \(U(X_i)\) 的类集合、\(\mathrm{unf}_i\) 是 theta 核，列是迭代提升 \(U(X_0)\to\dots\to U(X_m)\) 的形式模型。
-  spine: parts/03-accounting/13-chain.tex
   code: [src/Formalism/LocalRingCardinality/DataKernels.lean]
   core: true
 - id: words-and-codes
@@ -2087,7 +1932,6 @@ concepts:
   deps: [rank-scale-relation, weyl-character-branching]
   sources: [Adriazola 2026 §6, Adriazola 2026 §9.1, ζ 情形导读]
   plan: 给出定义并说明一种读法：每个词对应最小酉群 \(U(X_0)\) 上一族自守表示中的一个成员。
-  spine: parts/03-accounting/13-chain.tex
 - id: inert-prime-credit
   title: 惰性素数处的信用
   en: The credit at an inert prime
@@ -2098,7 +1942,6 @@ concepts:
   deps: [prime-splitting-ramification, legendre-jacobi-symbol]
   sources: [Adriazola 2026 §5.2, ζ 情形导读 §I.3]
   plan: 从 Legendre 公式 \(v_p(a!)=\Sigma\lfloor a/p^i\rfloor\) 出发，去掉取整并分出奇偶两半；对 \(p=3\)、7 与几个 \(a\) 算出信用；说明为什么只有奇数次幂出现是惰性素数的标志，以及截断 \(w\) 怎样产生斜坡 \((y/p^i-1)_+\)。
-  spine: parts/03-accounting/14-inert.tex
 - id: host
   title: 宿主的 Galois 群与 Frobenius 数据
   en: The Galois group and Frobenius data of a host
@@ -2109,7 +1952,6 @@ concepts:
   deps: [quadratic-reciprocity, cm-fields]
   sources: [Adriazola 2026 §9.3]
   plan: 列出宿主的全部数据与导出公理，说明 \(E\) 是 \(4\cdot\operatorname{ord}\) 次 CM 域，以及“只在 {2,q,d} 外不分歧”实际上还包含 \(\psi\) 导子的素数。
-  spine: parts/03-accounting/14-inert.tex
   code: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ConjEMemHostFIff.lean]
 - id: inert-prime-identity
   title: 惰性素数恒等式
@@ -2121,7 +1963,6 @@ concepts:
   deps: [inert-prime-credit, smoothed-chebyshev-functions, quadratic-character-field, von-mangoldt-function]
   sources: [Adriazola 2026 Proposition 5.1, Adriazola 2026 §5.1, ζ 情形导读 Part II §2–3, 文献归属笔记 §3.1]
   plan: 写出恒等式并给出一行证明：惰性素数 \(p\) 的奇次幂上 \(1-\chi(p^i)=2\)、偶次幂上为 0，于是左边是 w \(\sum \Lambda(n)(1-\chi(n))(y/n-1)_+\)；对小的 \(d\) 逐项核对（计算，不是证明）；说明它怎样让 CM 曲线在惰性素数处产生的可除性去度量 \(G-G_{\chi}\)，以及主项中的 \(L'/L(1,\chi)\) 与 CM 周期中的同一项相消。
-  spine: parts/03-accounting/14-inert.tex
 - id: inert-difference-bound
   title: 差的上界
   en: The bound for the difference
@@ -2132,7 +1973,6 @@ concepts:
   deps: [inert-prime-identity, mellin-transform-chebyshev, windowed-landau-pole-data]
   sources: [Adriazola 2026 Corollary 5.2, Adriazola 2026 §5.1]
   plan: 说明这是带窗口判据对一个“差”的应用：差的单侧界只能把 \(\zeta\) 的零点与特征的零点配平，还不能排除零点；由此看出为什么之后要用辅助素数与宿主域把扭特征的项分开（第八部）。
-  spine: parts/03-accounting/14-inert.tex
 - id: balance-identity
   title: 平衡恒等式
   en: The balance identity
@@ -2143,7 +1983,6 @@ concepts:
   deps: [host, character-orthogonality]
   sources: [Adriazola 2026 §5, Adriazola 2026 §1.1, 代码地图导读]
   plan: 给出完整证明，用小例子（\(A\) 为 2 阶群）验证恒等式，并说明命名“显式公式”只是比喻（初步审读的命名批评 S5）。
-  spine: parts/03-accounting/14-inert.tex
   core: true
 - id: bookkeeping-lemma
   title: 簿记引理
@@ -2155,7 +1994,6 @@ concepts:
   deps: [seven-inequalities]
   sources: [Adriazola 2026 §4.1, Adriazola 2026 §1.1]
   plan: 给出完整证明（上下界合并得 \(Ga\lesssim \mathrm{Main}\)，再由 (H8) 得 \(\mathrm{ASK}\lesssim \mathrm{Main}\)），用表格核对 \(\mathrm{Err}_5\) 的八项来源。
-  spine: parts/03-accounting/15-accounting.tex
   core: true
 - id: seven-inequalities
   title: 七个不等式
@@ -2167,7 +2005,6 @@ concepts:
   deps: [balance-identity, normalised-slopes, arakelov-degree, inert-prime-credit, height-of-linear-map]
   sources: [Adriazola 2026 Proposition 4.1, Adriazola 2026 §4.1, ζ 情形导读 §I.5–I.7]
   plan: 逐条写出 (A1)–(A7) 与它们的来源（第四至七部各给出哪一条），按“对 \(u\) 加权平均 (A2) 代入 (A3)，再代入 (A4)”写出证明，标出哪些项相消（高度 \(h_u\)、\(\Phi\)、mAg）；说明开发中的十条不等式怎样压缩为这七条，以及抽象地看这些不等式本身没有内容，内容全在格数据是真实格不变量。
-  spine: parts/03-accounting/15-accounting.tex
 - id: main-term-cancellation
   title: 主项的抵消
   en: The cancellation of the main terms
@@ -2178,7 +2015,6 @@ concepts:
   deps: [seven-inequalities, inert-prime-identity, balance-identity, quadratic-character-field]
   sources: [Adriazola 2026 Proposition 4.2, Adriazola 2026 §4.2]
   plan: 写出代入的计算，指出可除性一侧（惰性素数）与大小一侧（CM 周期）给出同一个线性项是方法能够成立的原因；对一个小的数值例子核对主项确实相消（计算）。
-  spine: parts/03-accounting/15-accounting.tex
 - id: three-error-shapes
   title: 误差的形状与指数的账目
   en: The error shapes and the exponent ledger
@@ -2189,7 +2025,6 @@ concepts:
   deps: [bookkeeping-lemma, rank-scale-relation]
   sources: [Adriazola 2026 §4.1, Adriazola 2026 §7.4, ζ 情形导读 §I.8, 文献归属笔记 Lemma 6.1]
   plan: 推导三种形状，用数值计算比较给定 \(x\) 时三项随 \(m\) 的变化并找出平衡点（计算）；与 Stepanov 方法中 \(M=\sqrt{q}\) 的平衡对照；说明若每步代价是 \(x^{1/3}\)，平衡给出指数 2/3（公告提到的第一次记账），这一推算来自重构，代码中没有找到那次记账。
-  spine: parts/03-accounting/15-accounting.tex
 - id: absolute-galois-group
   title: 绝对 Galois 群
   en: Absolute Galois groups
@@ -2200,7 +2035,6 @@ concepts:
   deps: [decomposition-inertia-groups]
   sources: [Neukirch–Schmidt–Wingberg 2008]
   plan: 定义 \(G_K\) 与 \(G_{K,S}\)，说明开发用“由 \(S\) 外惯性群生成的闭正规子群”的商来定义 \(G_S\)。
-  spine: parts/04-finite/16-background.tex
 - id: complex-multiplication
   title: 复乘
   en: Complex multiplication
@@ -2211,7 +2045,6 @@ concepts:
   deps: [elliptic-curves, quadratic-fields]
   sources: [Silverman 1994]
   plan: 定义复乘曲线并给出 \(\mathbb{C}/\mathfrak{a}\) 的例子，说明公告中“CM 曲线 \(\mathbb{C}/\mathbb{Z}[\omega]\)”与“惯性素数 \(p\) 处不变导数 \(D_p\equiv0\)”的背景（本书未核验）。
-  spine: parts/04-finite/16-background.tex
 - id: main-theorem-cm
   title: 复乘主定理
   en: The main theorem of complex multiplication
@@ -2222,7 +2055,6 @@ concepts:
   deps: [complex-multiplication, global-class-field-theory]
   sources: [Silverman 1994, Shimura 1971]
   plan: 陈述复乘主定理（Shimura 形式），说明它如何给出虚二次域上的显式类域论，并对照文献输入 (L1)(L4)(L25)。
-  spine: parts/04-finite/16-background.tex
 - id: cm-hecke-characters
   title: 代数 Hecke 特征与 CM 曲线
   en: Algebraic Hecke characters and CM curves
@@ -2233,7 +2065,6 @@ concepts:
   deps: [complex-multiplication]
   sources: [Silverman 1994]
   plan: 陈述 Deuring 定理，说明 CM 情形的 Galois 表示、Hecke 特征与 Kato、Rubin 关于 CM 情形 Selmer 群结果的联系。
-  spine: parts/04-finite/16-background.tex
 - id: hecke-operators
   title: Hecke 算子
   en: Hecke operators
@@ -2244,7 +2075,6 @@ concepts:
   deps: [modular-forms]
   sources: [标准教材]
   plan: 定义 \(T_p\) 与 Hecke 代数，说明本征形式与系数的乘性，为 Satake 参数与 Galois 表示做准备。
-  spine: parts/04-finite/16-background.tex
 - id: formal-groups-height
   title: 形式群与高
   en: Formal groups and their height
@@ -2255,7 +2085,6 @@ concepts:
   deps: [elliptic-curves, complex-multiplication]
   sources: [标准教材]
   plan: 定义形式群律、[p] 级数与高，给出乘法群（高 1）与超奇异椭圆曲线（高 2）的例子；用对数 \(X+X^{p^{2}}/p+\cdots\) 说明逆级数的赋值损失约 \(a/(p^{2}-1)\)，与 a! 的赋值约 \(a/(p-1)\) 相减得到信用 \(ap/(p^{2}-1)\)；在双纽线正弦的 Taylor 系数上数值演示（计算）。
-  spine: parts/04-finite/16-background.tex
 - id: l-adic-galois-representations
   title: \(\ell\) 进 Galois 表示与伪特征
   en: \(\ell\)-adic Galois representations and pseudo-characters
@@ -2266,7 +2095,6 @@ concepts:
   deps: [absolute-galois-group, local-fields, global-class-field-theory]
   sources: [Serre 1968, Taylor 1991, Rouquier 1996, Chenevier 2014]
   plan: 定义 \(\ell\) 进表示、不分歧性与 Frobenius 特征多项式，给出分圆特征与椭圆曲线 Tate 模的例子。
-  spine: parts/06-galois/23-background.tex
 - id: de-rham-crystalline-semistable
   title: 周期环与 \(p\) 进 Hodge 理论
   en: Period rings and \(p\)-adic Hodge theory
@@ -2277,7 +2105,6 @@ concepts:
   deps: [local-fields, weil-deligne-representations]
   sources: [Fontaine 1994, Colmez–Fontaine 2000, Berger 2002, Brinon–Conrad 2009]
   plan: 定义三类表示与包含关系，给出 Tate 模与 Hecke 特征的例子，说明 (LG) 在 \(\pi\) 球时断言晶体性。
-  spine: parts/06-galois/23-background.tex
 - id: theta-kernel-integrality-inert
   title: 惰性素数处修正 theta 核的整性
   en: Integrality of the corrected theta kernel at inert primes
@@ -2288,7 +2115,6 @@ concepts:
   deps: [formal-groups-height, complex-multiplication, main-theorem-cm, column-chain]
   sources: [Adriazola 2026 §4.5, 代码地图导读 Table 1, ζ 情形导读 §III.5]
   plan: 陈述定理并说明它在 CM 域次数增长时的意义；解释为什么 \(\mathbb{Q}_{p^{2}}\) 的 Frobenius 是半线性的、只有奇数次移位保留下来；标明这是代码地图导读所列的无文献陈述之一，证明体的状态写清楚。
-  spine: parts/04-finite/17-gain.tex
 - id: valuation-estimate-inert
   title: 惰性素数处的赋值估计
   en: The valuation estimate at inert primes
@@ -2299,7 +2125,6 @@ concepts:
   deps: [theta-kernel-integrality-inert, inert-prime-credit]
   sources: [Adriazola 2026 §4.5, 代码地图导读 Table 3, ζ 情形导读 §III.5]
   plan: 写出估计与它的主项，说明它怎样把第三部的信用变成格映射的可除性；对照两个已算的例子（双纽线正弦的导数显示奇数半部分；\(E_4\) 在 CM 点 \(i\) 的 Taylor 系数只给出偶数半部分的两倍，不够用），说明开发中的增益来自大权重下 theta 核的赋值估计。
-  spine: parts/04-finite/17-gain.tex
 - id: divisibility-link-condition
   title: 除过的格与周期配对的整性
   en: Divided lattices and the integrality of the period pairing
@@ -2310,7 +2135,6 @@ concepts:
   deps: [seven-inequalities, valuation-estimate-inert, slope-modification-finite-places, bessel-identity]
   sources: [Adriazola 2026 §4.5, Adriazola 2026 §6]
   plan: 写出九项估计，指出第 5 款逐字就是 (H2)，并说明其条件形式 \((L^t_{\mathrm{DIV}})\)：\((L\eta)\wedge(\mathrm{DIV}\eta)\Rightarrow(\mathrm{LDIV})\)。
-  spine: parts/04-finite/17-gain.tex
 - id: load-bearing-b-divisibility
   title: 承重点 (B)：可除性与损失界
   en: 'Load-bearing point (B): divisibility and the loss bounds'
@@ -2321,7 +2145,6 @@ concepts:
   deps: [theta-kernel-integrality-inert, valuation-estimate-inert, divisibility-link-condition, hecke-nondegeneracy]
   sources: [Adriazola 2026 §4.5, 代码地图导读]
   plan: 陈述承重点 (B) 需要证明什么、已知什么（本层只是假设）、未知什么（除法包与小份额损失论证），以及它与公告“重数”思路的关系；列出将来核验的具体问题。
-  spine: parts/04-finite/17-gain.tex
   core: true
 - id: hecke-nondegeneracy
   title: Hecke 算子的非退化
@@ -2333,7 +2156,6 @@ concepts:
   deps: [hecke-operators]
   sources: [Adriazola 2026 §4.5]
   plan: 陈述非退化与缺陷，以及链接条件中与它并列的余长度界，说明损失为什么必须被控制（可除性只在一个子格上成立），以及它怎样进入不等式 (A2)；标明这一步只有文字重构。
-  spine: parts/04-finite/18-loss.tex
 - id: link-condition-lg
   title: 增益的链接条件与损失界
   en: The link condition for the gains and the loss bound
@@ -2344,7 +2166,6 @@ concepts:
   deps: [seven-inequalities, balance-identity, hecke-nondegeneracy]
   sources: [Adriazola 2026 §4.5]
   plan: 写出 (LG) 的各项，说明它经小份额损失论证给出损失界 (H8)，并注意它与第六部的弱局部–整体陈述同名缩写但内容不同。
-  spine: parts/04-finite/18-loss.tex
 - id: unitary-groups-upq
   title: 酉群 U(p,q)
   en: The unitary groups U(p,q)
@@ -2355,7 +2176,6 @@ concepts:
   deps: [hermitian-spaces, definite-unitary-groups]
   sources: [Knapp 2002, Helgason 1978, Harris–Taylor 2001, 代码地图导读 §4.6]
   plan: 定义 U(p,q) 及其极大紧子群 \(U(p)\times U(q)\)，说明签名在开发中 “sig \(W_j=(k+j-1,m-j)\)” 的出现。
-  spine: parts/05-archimedean/19-background.tex
 - id: pretrace-formula
   title: Poincaré 级数与预迹公式
   en: Poincaré series and the pre-trace formula
@@ -2366,7 +2186,6 @@ concepts:
   deps: [discrete-series, modular-forms, automorphic-forms-adelic]
   sources: [Petersson 1932, Iwaniec 1997, Iwaniec–Kowalski 2004, Selberg 1956, Arthur 2005, Jacquet 1986, DeGeorge–Wallach 1978, Adriazola 2026 §4.6, ζ 情形导读 §III.8, 公告 item 16]
   plan: 在上半平面上写出预迹公式与 Selberg/Harish-Chandra 变换，说明 Poincaré 级数的 Gram 矩阵怎样按轨道展开，以及离散序列的系数如何由 Bessel 型变换控制；作为框架定理一章近正交论证的背景。
-  spine: parts/05-archimedean/19-background.tex
 - id: chowla-selberg-formula
   title: Chowla–Selberg 公式
   en: The Chowla–Selberg formula
@@ -2377,7 +2196,6 @@ concepts:
   deps: [main-term-cancellation, complex-multiplication, main-theorem-cm, gamma-function, hurwitz-zeta, functional-equation-dirichlet, quadratic-character-field]
   sources: [Chowla–Selberg 1967, Siegel 1961, Lang 1987, Whittaker–Watson 1927, Gross 1978, 代码地图导读 §4.1, 代码地图导读 Table 3]
   plan: 陈述公式与例子，说明公告提到用它证明 theta 提升范数的可除性，以及开发的五部分 CM 陈述 (L19) 疑似与之相关（这一联系尚不确定）。
-  spine: parts/05-archimedean/20-heights.tex
 - id: abelian-varieties
   title: 阿贝尔簇与阿贝尔概形
   en: Abelian varieties and abelian schemes
@@ -2388,7 +2206,6 @@ concepts:
   deps: [elliptic-curves, cm-fields, complex-multiplication, main-theorem-cm, cm-hecke-characters]
   sources: [Mumford 1970, Milne 1986, Shimura 1998, Messing 1972, Katz 1981, Fontaine–Messing 1987, Adriazola 2026 §4.6, 代码地图导读 §4.6]
   plan: 介绍阿贝尔簇、挠点与 Tate 模，对照 (L27)。
-  spine: parts/05-archimedean/19-background.tex
 - id: shimura-varieties
   title: Shimura 簇
   en: Shimura varieties
@@ -2399,7 +2216,6 @@ concepts:
   deps: [unitary-groups-upq, abelian-varieties, modular-forms, automorphic-forms-adelic]
   sources: [Deligne 1979, Milne 2005, Kottwitz 1992, Harris–Taylor 2001, Faltings–Chai 1990, Lan 2013, Adriazola 2026 §4.6, 代码地图导读 §4.6]
   plan: 介绍 Shimura 数据、典范模型与 PEL 型，给出模曲线与 Siegel 模空间的例子。
-  spine: parts/05-archimedean/19-background.tex
 - id: kawamata-viehweg-vanishing
   title: Kawamata–Viehweg 消没与奇点解消
   en: Kawamata–Viehweg vanishing and resolution of singularities
@@ -2410,7 +2226,6 @@ concepts:
   deps: []
   sources: [Kawamata 1982, Viehweg 1982, Nadel 1990, Lazarsfeld 2004, Hironaka 1964, Włodarczyk 2005, Adriazola 2026 §4.6, 代码地图导读 §6]
   plan: 陈述定理与 Lefschetz 原理的归约路线，说明开发 (L178) 经 Nadel 消没证明。
-  spine: parts/05-archimedean/21-covolume.tex
 - id: hilbert-schmidt-frames
   title: Hilbert–Schmidt 范数与紧框架
   en: Hilbert–Schmidt norms and tight frames
@@ -2421,7 +2236,6 @@ concepts:
   deps: []
   sources: [Christensen 2016, Casazza–Kutyniok 2013, ζ 情形导读 Part II §6.9, ζ 情形导读 §III.8, Adriazola 2026 §4.6]
   plan: 定义 Hilbert–Schmidt 范数、框架偏差与迹比条件，说明开发“框架定理”的两个假设的几何意义。
-  spine: parts/05-archimedean/22-frame.tex
 - id: arithmetic-hilbert-samuel
   title: 算术 Hilbert–Samuel 定理
   en: The arithmetic Hilbert–Samuel theorem
@@ -2432,7 +2246,6 @@ concepts:
   deps: [hermitian-vector-bundles, arakelov-slope, kawamata-viehweg-vanishing]
   sources: [Gillet–Soulé 1990, Gillet–Soulé 1992, Abbes–Bouche 1995, Zhang 1995, Bost–Gillet–Soulé 1994, Philippon 1991, Moriwaki 2009, Adriazola 2026 §4.6]
   plan: 陈述 Gillet–Soulé 与 Abbes–Bouche 的形式，说明丰沛情形的分析核心（Bergman 核或算术 Riemann–Roch）尚未有人核对。
-  spine: parts/05-archimedean/19-background.tex
 - id: cm-mean-period
   title: CM 周期
   en: The CM period
@@ -2443,7 +2256,6 @@ concepts:
   deps: [main-term-cancellation, chowla-selberg-formula, inert-prime-identity, host, main-theorem-cm]
   sources: [Chowla–Selberg 1967, Neukirch 1999, Adriazola 2026 §4.6, 代码地图导读 §4.1, 代码地图导读 Table 3, ζ 情形导读 §I.7]
   plan: 由 Kronecker 极限公式推出平均周期的公式，对 \(d=3\)、4、7 数值核对（计算）；说明它是“大小”一侧的线性项，与“可除性”一侧（惰性素数恒等式）的线性项相同，这是主项能够抵消的原因。
-  spine: parts/05-archimedean/20-heights.tex
 - id: period-map-height
   title: 周期映射的高度
   en: The height of the period map
@@ -2455,7 +2267,6 @@ concepts:
   sources: [Adriazola 2026 §4.6, Adriazola 2026 §4.1, ζ 情形导读 §III.4, 代码地图导读 §4.1, Bost 2001, Bargmann 1961]
   code: [src/Formalism/HarderNarasimhan/StatementPl.lean]
   plan: 写出高度的次可加性与每步范数的 Gauss 积分计算（\(\|z^a\|^{2}=a\)!），说明 \(ph(a)=a \log a-a\) 的来历，以及“所有 \(m\) 次提升的代价”这一界为什么被列为无文献陈述。
-  spine: parts/05-archimedean/20-heights.tex
 - id: cusp-form-covolume-bound
   title: 尖点形式格的协体积界
   en: The covolume bound for lattices of cusp forms
@@ -2466,7 +2277,6 @@ concepts:
   deps: [arithmetic-hilbert-samuel, shimura-varieties, abelian-varieties, kawamata-viehweg-vanishing, cm-mean-period, bost-slope-inequality, normalised-slopes, divisibility-link-condition]
   sources: [Adriazola 2026 §4.6, Adriazola 2026 §1.3, 代码地图导读 §4.6, 代码地图导读 §6, ζ 情形导读 §III.7, 公告 item 18, Gillet–Soulé 1990, Zhang 1995]
   plan: 陈述界与它的两个组成部分，说明它在 (A4) 中的作用（目标格不能太“大”）；写清签名 (p,q)（\(q\ge2\)，\(p\ge2q+1\)）的平均高度下界是代码地图导读所列的无文献陈述，它所依赖的内部包 PC-1、PC-2、PC-6 尚未读完 {{status:unverified}}。
-  spine: parts/05-archimedean/21-covolume.tex
 - id: frame-theorem
   title: 框架定理
   en: The frame theorem
@@ -2477,7 +2287,6 @@ concepts:
   deps: [normalised-slopes, harder-narasimhan-filtration, bost-slope-inequality, hilbert-schmidt-frames, period-map-height, seven-inequalities, bookkeeping-lemma, divisibility-link-condition]
   sources: [Stuhler 1976, Grayson 1984, Bost 2001, Adriazola 2026 §4.6, 代码地图导读 §4.1, ζ 情形导读 Part II §6.9–6.10, ζ 情形导读 §III.8]
   plan: 陈述框架定理，解释每一项（u log 项为源格 HN 斜率的分散付费，\(\eta\)、\(e\)、\(\delta\) 为偏离紧框架付费），并说明在应用中源格是词的格、映射是 Bessel 泛函、近似等距来自 Bessel 周期的 Hilbert–Schmidt 估计。
-  spine: parts/05-archimedean/22-frame.tex
   code: [src/Formalism/HarderNarasimhan/StatementFrame.lean]
   core: true
 - id: near-orthogonality-theorem-s
@@ -2490,7 +2299,6 @@ concepts:
   deps: [frame-theorem, hilbert-schmidt-frames, pretrace-formula, discrete-series, words-and-codes, siegel-weil-formula, bessel-periods, rank-scale-relation]
   sources: [代码地图导读 §4.1, 代码地图导读 §4.5, 代码地图导读 Table 3, ζ 情形导读 §III.8, Adriazola 2026 §4.6, Adriazola 2026 §1.3, 公告 item 14, 公告 item 16]
   plan: 陈述定理，说明它为什么是框架定理的输入（单个映射只控制目标的最大斜率，许多近正交的映射才控制平均斜率）；用预迹公式解释 Gram 矩阵的轨道展开；写明其中的计数依赖内部包 PC-5，且这是无文献陈述之一。
-  spine: parts/05-archimedean/22-frame.tex
 - id: continuous-group-cohomology
   title: 连续上同调与 Tate 扭
   en: Continuous cohomology and Tate twists
@@ -2501,7 +2309,6 @@ concepts:
   deps: [absolute-galois-group]
   sources: [Neukirch–Schmidt–Wingberg 2008, Serre 1979, Milne 2006, ζ 情形导读 §III.9.1]
   plan: 定义连续上链、\(H^{0}\)、\(H^{1}\)、\(H^{2}\)，说明开发“连续上链上同调”的定义与 Mathlib 中离散群上同调的区别。
-  spine: parts/06-galois/23-background.tex
 - id: poitou-tate-duality
   title: 局部对偶与 Poitou–Tate 对偶
   en: Local duality and Poitou–Tate duality
@@ -2512,7 +2319,6 @@ concepts:
   deps: [continuous-group-cohomology, local-fields, global-class-field-theory]
   sources: [Neukirch–Schmidt–Wingberg 2008, Milne 2006, Tate 1962, ζ 情形导读 §III.9.3, src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/ExistsPrimitiveRootPow.lean]
   plan: 陈述 Poitou–Tate 九项序列与 \(\text{Ш}\) 对偶，推导开发所用的不等式 \(s_D(e)\le h_D(e)\)，说明 \(\ell=2\) 时实位的条件 PTCase。
-  spine: parts/06-galois/23-background.tex
   core: true
 - id: tate-shafarevich-groups
   title: Tate–Shafarevich 群
@@ -2524,7 +2330,6 @@ concepts:
   deps: [poitou-tate-duality, global-class-field-theory, cyclotomic-class-groups-plus-minus]
   sources: [Neukirch–Schmidt–Wingberg 2008, Milne 2006, Washington 1997, ζ 情形导读 §III.9.5]
   plan: 定义 \(\text{Ш}^{1}\) 与 \(\text{Ш}^{2}\)，给出椭圆曲线 \(\text{Ш}\) 的经典例子，说明开发 \(\text{Ш}_D(e)\) 只对 \(\ell\) 上方的位取局部条件、略去无穷位的做法为何在全虚域上无损。
-  spine: parts/06-galois/23-background.tex
   core: true
 - id: behrend-construction
   title: Behrend 构造
@@ -2536,7 +2341,6 @@ concepts:
   deps: []
   sources: [Behrend 1946, 代码地图导读 §7, Adriazola 2026 §9, 公告 item 19]
   plan: 给出 Behrend 的球面构造，说明公告声称用它精确选择 Iwasawa 塔，而初步审读只在主路径之外找到这类集合（本书未核验）。
-  spine: parts/08-hosts/32-hosts.tex
   code: [src/Formalism/BehrendSets]
 - id: dirichlet-unit-theorem
   title: 单位定理与类数
@@ -2548,7 +2352,6 @@ concepts:
   deps: [ring-of-integers, quadratic-character-field]
   sources: [Neukirch 1999, Washington 1997, Mathlib NumberField.Units.unitLattice_rank]
   plan: 陈述并证明单位定理，定义调节子，并与 Borel 关于高阶 \(K\) 群秩的定理作类比。
-  spine: parts/06-galois/23-background.tex
 - id: hensel-lemma
   title: Hensel 引理
   en: Hensel's lemma
@@ -2559,7 +2362,6 @@ concepts:
   deps: [local-fields]
   sources: [Neukirch 1999, Serre 1973, Mathlib hensels_lemma]
   plan: 陈述 Hensel 引理并给出 Newton 迭代证明，说明它在局部 Hermite 型分类与单位根判断中的用途。
-  spine: parts/06-galois/23-background.tex
 - id: bernoulli-numbers
   title: Bernoulli 数与 Kummer 同余
   en: Bernoulli numbers and Kummer congruences
@@ -2570,7 +2372,6 @@ concepts:
   deps: [riemann-zeta-function, dirichlet-l-function]
   sources: [Washington 1997, Kubota–Leopoldt 1964, 文献归属笔记 §5.4, ζ 情形导读 §III.9.5]
   plan: 定义 Bernoulli 数，证明 \(\zeta(1-k)=-B_k/k\)，给出正则素数的定义与 Kummer 判据。
-  spine: parts/06-galois/23-background.tex
 - id: cyclotomic-class-groups-plus-minus
   title: 分圆域类群的加部与减部
   en: Plus and minus parts of cyclotomic class groups
@@ -2581,7 +2382,6 @@ concepts:
   deps: [bernoulli-numbers, cm-fields, cyclotomic-fields, gauss-sum]
   sources: [Washington 1997, Herbrand 1932, Ribet 1976, Mazur–Wiles 1984]
   plan: 说明加减部分解、特征分量与“反射定理”，对照开发对 \(\text{Ш}^{1}\) 的符号分解 \(\text{Ш}^{\pm}\)。
-  spine: parts/06-galois/23-background.tex
 - id: vandiver-conjecture
   title: Vandiver 猜想
   en: The Vandiver conjecture
@@ -2592,7 +2392,6 @@ concepts:
   deps: [cyclotomic-class-groups-plus-minus, tate-shafarevich-groups, dirichlet-unit-theorem]
   sources: [Washington 1997, Hart–Harvey–Ong 2017, Kurihara 1992, 公告 item 17, ζ 情形导读 §III.9.3]
   plan: 陈述 Vandiver 猜想与其 \(K\) 理论表述，解释公告“Vandiver 的显著弱化”的含义与开发加部界 (P) 的形状（本书未核验）。
-  spine: parts/06-galois/23-background.tex
 - id: zp-extensions
   title: \(\mathbb Z_p\) 扩张与 Iwasawa 理论
   en: \(\mathbb Z_p\)-extensions and Iwasawa theory
@@ -2603,7 +2402,6 @@ concepts:
   deps: [cyclotomic-fields, cyclotomic-class-groups-plus-minus]
   sources: [Washington 1997, Iwasawa 1959, Kida 1980, ζ 情形导读 §III.9.4, paper-naskrecki-guide §6]
   plan: 定义 \(\mathbb{Z}_p\) 扩张与分圆塔，说明开发“分圆 \(\mathbb{Z}_{\ell}\) 塔中次数 \(\ell^j\) 的层 \(L_1/L_0\)”。
-  spine: parts/06-galois/23-background.tex
 - id: ferrero-washington
   title: Ferrero–Washington 定理
   en: The Ferrero–Washington theorem
@@ -2614,7 +2412,6 @@ concepts:
   deps: [zp-extensions]
   sources: [Ferrero–Washington 1979, Sinnott 1984, Washington 1997, ζ 情形导读 §III.9.4, repo-community-pr78, src/Development/AutomorphicArithmetic/AutomorphicVarieties/PublishedTheorems/FerreroWashington.lean]
   plan: 陈述定理与两种证明（\(p\) 进数字分布、\(\Gamma\) 变换），说明开发 (FW) 以“分圆塔中类群 \(\ell\) 秩有界”形式陈述并给出了形式证明，初步审读认为其关键代数陈述值得独立核查。
-  spine: parts/06-galois/23-background.tex
   code: [src/Development/AutomorphicArithmetic/AutomorphicVarieties/PublishedTheorems/FerreroWashington.lean]
   core: true
 - id: hilbert-modular-forms
@@ -2627,7 +2424,6 @@ concepts:
   deps: [modular-forms, hecke-operators, regular-algebraic-representations]
   sources: [Atkin–Lehner 1970, Carayol 1986, Taylor 1989, Jacquet–Langlands 1970, Voight 2021, src/Development/AutomorphicArithmetic/AutomorphicVarieties/PublishedTheorems/GelfandKazhdanReal.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/PublishedTheorems/CuspSemisimpleReal.lean]
   plan: 介绍 Hilbert 模形式与全实域上 \(\mathrm{GL}_2\) 的 Galois 表示，说明扩展假设表 \(H'\) 中“由 (LG) 经二次基变换得到”的条目。
-  spine: parts/06-galois/23-background.tex
 - id: depth-zero-supercuspidals
   title: 深度零表示与有限群的特征
   en: Depth zero and characters of finite groups
@@ -2638,7 +2434,6 @@ concepts:
   deps: [smooth-representations]
   sources: [Green 1955, Deligne–Lusztig 1976, Moy–Prasad 1996, Morris 1999, Serre 1977, Jantzen 2003, src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/GreenRegularCharacters.lean]
   plan: 说明深度零尖表示的构造与参数，解释开发“型律” (R8) 用 Green 特征公式规定惯性特征多项式的方式。
-  spine: parts/06-galois/23-background.tex
 - id: regular-algebraic-representations
   title: 正则代数与共轭自对偶的自守表示
   en: Regular algebraic and conjugate self-dual automorphic representations
@@ -2649,7 +2444,6 @@ concepts:
   deps: [automorphic-forms-adelic, discrete-series, zelevinsky-segments]
   sources: [Clozel 1990, Jacquet–Shalika 1981, Mœglin–Waldspurger 1989, Godement–Jacquet 1972, Borel 1983, Clozel–Harris–Taylor 2008, src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/StrongMultiplicityOne.lean]
   plan: 定义正则代数性（Clozel），说明“正则代数 \(\Rightarrow\) 上同调”与 Clozel 纯性 (L60)(L61)(L69)。
-  spine: parts/06-galois/23-background.tex
 - id: base-change-unitary-gl
   title: 函子性与基变换
   en: Functoriality and base change
@@ -2660,7 +2454,6 @@ concepts:
   deps: [regular-algebraic-representations, definite-unitary-groups, pretrace-formula]
   sources: [Arthur–Clozel 1989, Labesse 2011, Mok 2015, Kaletha–Minguez–Shin–White 2014, Clozel–Harris–Labesse 2011, src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/BaseChangeUnits/CycCOfCyclic.lean]
   plan: 陈述 Labesse 的弱基变换与 Mok 的端点分类，对照开发的同构基变换陈述 (BC) 的三处减弱（分歧惰性位无信息等）。
-  spine: parts/06-galois/23-background.tex
 - id: weil-deligne-representations
   title: Weil–Deligne 表示与单值定理
   en: Weil–Deligne representations and the monodromy theorem
@@ -2671,7 +2464,6 @@ concepts:
   deps: [local-fields, decomposition-inertia-groups]
   sources: [Tate 1979, Deligne 1973, Serre–Tate 1968, Taylor–Yoshida 2007]
   plan: 定义 Weil–Deligne 表示、Frobenius 半单化与 Sp(n)，说明开发「开发中的 Weil–Deligne 表示」中“交换、驯、无平方”条件与定义域外的垃圾默认值。
-  spine: parts/06-galois/23-background.tex
 - id: galois-reps-automorphic
   title: 自守表示的 Galois 表示
   en: Galois representations of automorphic representations
@@ -2682,7 +2474,6 @@ concepts:
   deps: [l-adic-galois-representations, weil-deligne-representations, de-rham-crystalline-semistable, local-langlands-gln, regular-algebraic-representations, hilbert-modular-forms]
   sources: [Harris–Taylor 2001, Shin 2011, Chenevier–Harris 2013, Caraiani 2012, Caraiani 2014, Barnet-Lamb–Gee–Geraghty–Taylor 2014]
   plan: 陈述文献定理的完整形式（极化、\(\ell\ne p\) 处 WD 匹配、\(\ell\) 处 de Rham 与晶体），作为对照开发 (LG) 的基准。
-  spine: parts/06-galois/23-background.tex
   core: true
 - id: local-langlands-gln
   title: \(\mathrm{GL}_n\) 的局部 Langlands 对应
@@ -2694,7 +2485,6 @@ concepts:
   deps: [weil-deligne-representations, smooth-representations, zelevinsky-segments, depth-zero-supercuspidals, global-class-field-theory]
   sources: [Harris–Taylor 2001, Henniart 2000, Zelevinsky 1980, Bushnell–Henniart 2005, Green 1955]
   plan: 陈述对应及其刻画性质，概述 Harris–Taylor 与 Henniart 的证明，说明开发 (R1)–(R8) 是这一刻画的严格减弱。
-  spine: parts/06-galois/23-background.tex
   core: true
 - id: r-equals-t
   title: 形变、\(R=\mathbb T\) 与自守性提升
@@ -2706,7 +2496,6 @@ concepts:
   deps: [l-adic-galois-representations, galois-reps-automorphic, hecke-operators, selmer-groups]
   sources: [Mazur 1989, Wiles 1995, Taylor–Wiles 1995, Clozel–Harris–Taylor 2008, Thorne 2012]
   plan: 陈述 \(R=T\) 的形状与 Taylor–Wiles–Kisin 补丁，说明开发 (RT3) 是虚二次域上三维剩余 Eisenstein 型表示的 \(R=T\)。
-  spine: parts/06-galois/23-background.tex
 - id: residually-reducible-automorphy
   title: Ribet 方法与剩余可约的自守性
   en: Ribet's method and residually reducible automorphy
@@ -2717,7 +2506,6 @@ concepts:
   deps: [r-equals-t, l-adic-galois-representations, galois-reps-automorphic, modular-forms]
   sources: [Ribet 1976, Skinner–Wiles 1999, Thorne 2015, Bellaïche–Chenevier 2004, Taylor 1991, Weissauer 2005]
   plan: 陈述剩余可约情形的已知定理及其假设，解释初步审读为何认为 \(\text{Ш}\) 加部所需的 U(3) 与 \(\mathrm{GSp}_4\) 一致版本是全文最关键、尚未核对的数学。
-  spine: parts/06-galois/23-background.tex
 - id: kuga-sato-varieties
   title: Kuga–Sato 簇、Hecke 对应与 Eichler–Shimura 关系
   en: Kuga–Sato varieties, Hecke correspondences and the Eichler–Shimura relation
@@ -2728,7 +2516,6 @@ concepts:
   deps: [shimura-varieties, abelian-varieties, etale-cohomology-basics, hecke-operators]
   sources: [Deligne 1969, Scholl 1990, Shimura 1971, Atiyah–Bott 1967]
   plan: 定义 Kuga–Sato 簇并说明 Deligne 用它构造高权模形式的 Galois 表示，对照开发“Kuga–Sato 塔是好的（光滑射影、对应有限平展）”的证明。
-  spine: parts/06-galois/23-background.tex
 - id: wach-modules
   title: 晶体格：Wach 模、棱镜 \(F\) 晶体与 \(p\) 可除群
   en: 'Crystalline lattices: Wach modules, prismatic \(F\)-crystals and \(p\)-divisible groups'
@@ -2739,7 +2526,6 @@ concepts:
   deps: [de-rham-crystalline-semistable]
   sources: [Wach 1996, Berger 2004, Bhatt–Scholze 2023, Tate 1967, Adriazola 2026 §4.6]
   plan: 定义 \((\varphi,\Gamma)\) 模与 Wach 模，给出 Tate 扭 \(\mathbb{Z}_p(k)\) 的例子；说明 Wach 模怎样把 Hodge 跳跃变成 \(\pi\) 进的整除条件，以及开发在扭位处的损失界为什么需要它（内部包 PC-3 的内容）。
-  spine: parts/06-galois/23-background.tex
 - id: selmer-groups
   title: Selmer 群与 Bloch–Kato Selmer 群
   en: Selmer groups and Bloch–Kato Selmer groups
@@ -2750,7 +2536,6 @@ concepts:
   deps: [tate-shafarevich-groups, poitou-tate-duality, de-rham-crystalline-semistable]
   sources: [Bloch–Kato 1990, Darmon–Diamond–Taylor 1997, Washington 1997, Huber–Kings 2003, ζ 情形导读 §III.9.4]
   plan: 定义 Selmer 结构与对偶 Selmer 群，说明开发 \(V_n(e,\eta)\)“处处不分歧且在 \(n\) 处平凡”的 Selmer 长度。
-  spine: parts/06-galois/23-background.tex
 - id: euler-systems
   title: Euler 系与主猜想
   en: Euler systems and main conjectures
@@ -2761,7 +2546,6 @@ concepts:
   deps: [selmer-groups, cyclotomic-class-groups-plus-minus, bernoulli-numbers, zp-extensions, vandiver-conjecture, gauss-sum]
   sources: [Rubin 2000, Kolyvagin 1990, Thaine 1988, Mazur–Wiles 1984, Ribet 1976, Rubin 1991, Kato 2004, 文献归属笔记 §5.4]
   plan: 介绍 Euler 系的公理与 Kolyvagin 导数类，说明“非零的底层类给出 Selmer 群上界”的机制。
-  spine: parts/06-galois/23-background.tex
 - id: algebraic-k-theory
   title: 数域的代数 \(K\) 理论
   en: Algebraic K-theory of number fields
@@ -2772,7 +2556,6 @@ concepts:
   deps: [dirichlet-unit-theorem, continuous-group-cohomology]
   sources: [Quillen 1973, Borel 1974, Borel 1977, Soulé 1979, Soulé 2003, Weibel 2009, Huber–Kings 2003, 代码地图导读 §5.2]
   plan: 介绍 \(K_0\)、\(K_1\) 与 Quillen 的高阶 \(K\) 理论，说明 \(K_n(O_K)\) 的有限生成与奇偶的差别。
-  spine: parts/06-galois/23-background.tex
 - id: sha-of-tate-twist
   title: Tate 扭的 \(\text{Ш}\) 及其长度
   en: \(\text{Ш}\) of a Tate twist and its length
@@ -2783,7 +2566,6 @@ concepts:
   deps: [continuous-group-cohomology, tate-shafarevich-groups, poitou-tate-duality]
   sources: [ζ 情形导读 §III.9.1, 代码地图导读 §5.1, src/Formalism/GaloisCohomology/Statement.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/AdditiveValuationNorms/ShaLeV.lean]
   plan: 给出定义并讨论三点：略去无穷位在全虚域上无损、与位的选取无关、数据集非空，从而它就是标准的 \(\text{Ш}^{1}(G_{F,S_{\ell}},\mathbb{Q}_{\ell}/\mathbb{Z}_{\ell}(-e))\)。
-  spine: parts/06-galois/24-sha.tex
 - id: sha-window-bound-v
   title: \(\text{Ш}\) 窗口界 (V)
   en: The Tate–Shafarevich window bound (V)
@@ -2794,7 +2576,6 @@ concepts:
   deps: [sha-of-tate-twist, window-pair, host-field-existence]
   sources: [Adriazola 2026 §6, Adriazola 2026 §9, 代码地图导读 §5.1, ζ 情形导读 §III.9, 文献归属笔记 §5.3, 公告 item 17, src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean]
   plan: 展开 (V) 的量词结构（\(J\) 在 \(X\)、\(q\)、\(d\) 之前选取），解释“窗口”的作用（避开有限个例外扭），并说明它在主线论文中是接口陈述 R4（VWin）。
-  spine: parts/06-galois/24-sha.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean, src/Development/AutomorphicArithmetic/CharacterBoxes/IsChiField.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean]
   core: true
 - id: sign-decomposition
@@ -2807,7 +2588,6 @@ concepts:
   deps: [sha-of-tate-twist, cm-fields]
   sources: [ζ 情形导读 §III.9.3, 代码地图导读 §5.2, src/Development/AutomorphicArithmetic/AutomorphicVarieties/LengthEqAddEigen.lean]
   plan: 给出定义与两条引理的证明，并说明加部对应偶的扭特征 \(\eta^{-1}\chi_{\mathrm{cyc}}^{-e}\)。
-  spine: parts/06-galois/24-sha.tex
 - id: window-theorem-w
   title: 窗口定理 \((\mathrm{Win})\)
   en: The window theorem \((\mathrm{Win})\)
@@ -2818,7 +2598,6 @@ concepts:
   deps: [window-lemma, effective-finiteness-k, ferrero-washington, zp-extensions, sha-of-tate-twist]
   sources: [ζ 情形导读 §III.9.4, 代码地图导读 §5.2, 文献归属笔记 §5.5, src/Development/AutomorphicArithmetic/AutomorphicVarieties/PrimeSetBoundDataOfPrimitiveChar.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/SecondBound.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/QuadraticExtensions/IsAlgClosureRat.lean]
   plan: 写出 (W2) 与 (WB) 两部分并说明它们由 Iwasawa 理论与窗口引理证明。
-  spine: parts/06-galois/24-sha.tex
 - id: minus-part-bound-m
   title: 减部界 \((\mathrm M^-)\)
   en: The minus-part bound \((\mathrm M^-)\)
@@ -2829,7 +2608,6 @@ concepts:
   deps: [sign-decomposition, bernoulli-numbers, poitou-tate-duality, cyclotomic-class-groups-plus-minus]
   sources: [ζ 情形导读 §III.9.4, 文献归属笔记 §5.4, 代码地图导读 §5.2, src/Development/AutomorphicArithmetic/AutomorphicVarieties/OddResidueBounds/ZeroMemUnrHom.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/OddResidueBounds/ThmBcOfPsiBound.lean]
   plan: 写出界的形式并说明它由本征空间界 \((\Psi)\) 与 Stickelberger 界得到。
-  spine: parts/06-galois/24-sha.tex
 - id: joint-window-statement
   title: 窗口界的组装
   en: Assembly of the window bound
@@ -2840,7 +2618,6 @@ concepts:
   deps: [sign-decomposition, window-theorem-w, minus-part-bound-m, plus-part-bound-p, sha-window-bound-v]
   sources: [文献归属笔记 §5.6, 代码地图导读 §5.2, src/Development/AutomorphicArithmetic/AutomorphicVarieties/CMFieldExponentialBounds/AdmissibleOfPageN.lean]
   plan: 给出证明的三步。
-  spine: parts/06-galois/24-sha.tex
 - id: effective-finiteness-k
   title: 有效有限性 (K) 与 Borel 秩定理
   en: Effective finiteness (K) and Borel's rank theorem
@@ -2851,7 +2628,6 @@ concepts:
   deps: [sha-of-tate-twist, algebraic-k-theory]
   sources: [Borel 1974, Soulé 2003, 代码地图导读 §5.2, ζ 情形导读 §III.9.4, src/Development/AutomorphicArithmetic/AutomorphicVarieties/GeneratorCountTuples/LemmaK.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ClassCounting/LemmaKOfSteps.lean]
   plan: 陈述 (K) 并对照 Soulé 的有限性，说明它“有效但很弱”。
-  spine: parts/06-galois/24-sha.tex
 - id: window-lemma
   title: 例外扭与窗口引理
   en: Exceptional twists and the window lemma
@@ -2863,7 +2639,6 @@ concepts:
   sources: [paper-naskrecki-guide §6, 文献归属笔记 §5.5, ζ 情形导读 §III.9.4, 公告 item 11, src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Window1.lean]
   code: [src/Formalism/BehrendSets]
   plan: 给出完整证明（取对数后在至多 \(R\) 个点之间用鸽笼原理找一段空隙），说明这是 (V) 中“窗口”与 \(J\) 的来源，并与公告“对 \(F_{q^n}/F_q\) 的鸽笼”的类比对照。
-  spine: parts/06-galois/24-sha.tex
 - id: lg-to-counting-chain
   title: 加部的假设链
   en: The chain of hypotheses of the plus part
@@ -2874,7 +2649,6 @@ concepts:
   deps: [weak-local-global-lg, isobaric-base-change-bc, smooth-representations, zelevinsky-segments, depth-zero-supercuspidals, regular-algebraic-representations, base-change-unitary-gl, hilbert-modular-forms, selmer-groups, poitou-tate-duality]
   sources: [ζ 情形导读 §III.9.4, 代码地图导读 §5.2, Adriazola 2026 §6, src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/TopMainZj.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/LitAut.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/AfDesc.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/PublishedHypothesesFromPatching.lean]
   plan: 按五步写出归约链，说明每一步用到的输入。
-  spine: parts/06-galois/25-plus.tex
 - id: plus-part-bound-p
   title: 加部界 (P)
   en: The plus-part bound (P)
@@ -2885,7 +2659,6 @@ concepts:
   deps: [sign-decomposition, plus-part-to-characters, case-split, pointwise-plus-bound, window-theorem-w, lg-to-counting-chain]
   sources: [代码地图导读 §5.2, ζ 情形导读 §III.9.4, Adriazola 2026 §4.6, 文献归属笔记 §5.4, src/Development/AutomorphicArithmetic/AutomorphicVarieties/PrimeSetBoundDataOfPrimitiveChar.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/JointWinOfCounts.lean]
   plan: 写出 (P) 并说明它是“Vandiver 型”的加部，由计数陈述 (CI)–(CV)、(CZ) 证明。
-  spine: parts/06-galois/25-plus.tex
 - id: plus-part-to-characters
   title: 加部化为特征 Selmer 群
   en: Reduction of the plus parts to character Selmer groups
@@ -2896,7 +2669,6 @@ concepts:
   deps: [continuous-group-cohomology, selmer-groups, sign-decomposition, sha-window-bound-v]
   sources: [代码地图导读 §5.2, ζ 情形导读 §III.9.3, Washington 1997, src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/RedPrime.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/RedAll.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/DirichletPrimeToLPartMulLPowerPart.lean]
   plan: 给出证明（Shapiro 引理与膨胀–限制），说明这是初步审读式路线的关键一步。
-  spine: parts/06-galois/25-plus.tex
 - id: case-split
   title: 加部的分情形
   en: The case split of the plus part
@@ -2907,7 +2679,6 @@ concepts:
   deps: [plus-part-to-characters, dirichlet-unit-theorem, quadratic-fields]
   sources: [代码地图导读 §5.2, ζ 情形导读 §III.9.4, src/Development/AutomorphicArithmetic/AutomorphicVarieties/StmtFields.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/Cases.lean]
   plan: 给出分情形表与引理（每个三元组落入某一情形）。
-  spine: parts/06-galois/25-plus.tex
 - id: case-z-trivial
   title: 平凡特征的情形
   en: The case of the trivial character
@@ -2918,7 +2689,6 @@ concepts:
   deps: [plus-part-to-characters, case-split, dirichlet-unit-theorem]
   sources: [ζ 情形导读 §III.9.5, 代码地图导读 §5.2, Washington 1997, src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/CountZ.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/LevelCohomology/PropZ.lean]
   plan: 给出经典论证（\(\chi_{\mathrm{cyc}}^{-e}\equiv1 \operatorname{mod} \ell\) 时处处不分歧类的消失）并标明二次情形未逐行核对。
-  spine: parts/06-galois/25-plus.tex
 - id: one-character-congruence-oc
   title: 主情形的同余界
   en: The congruence bound in the main case
@@ -2929,7 +2699,6 @@ concepts:
   deps: [case-split, selmer-groups, l-adic-galois-representations, residually-reducible-automorphy, regular-algebraic-representations, hilbert-modular-forms, euler-systems, r-equals-t-rt3, lg-to-counting-chain]
   sources: [代码地图导读 §5.2, 代码地图导读 §5.4, ζ 情形导读 §III.9.4, 文献归属笔记 §5.4, Adriazola 2026 §4.6, zm-loeffler-kato, Kato 2004, src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/KatoUse.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/NumberU3US.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/KatoQuadraticCharacters/SphericalDecomposition/KatoTwoW.lean]
   plan: 写出 (OC) 与“可容许表示”的两类，说明它是 U(3) 上 Ribet 型方法的新表述，以及非零性条件如何保证（经两个辅助素数 \(r_1,r_2\)）尚未核对。
-  spine: parts/06-galois/25-plus.tex
 - id: gsp4-automorphy-sp4
   title: 秩四的自守性
   en: Automorphy in rank four
@@ -2940,7 +2709,6 @@ concepts:
   deps: [case-split, residually-reducible-automorphy, r-equals-t, effective-finiteness-k, lg-to-counting-chain]
   sources: [代码地图导读 §5.2, ζ 情形导读 §III.9.4, Adriazola 2026 §4.6, src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/IsAut4.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/Sp4In0.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/AdjointLiftingOfCohomology.lean]
   plan: 陈述 (Sp4)，对照 Skinner–Urban 型的剩余可约自守性提升，说明其证明（由 Ferrero–Washington、上同调输入与“初始与生成”引理）尚未核对。
-  spine: parts/06-galois/25-plus.tex
 - id: r-equals-t-rt3
   title: 秩三的 \(R=\mathbb T\) 陈述
   en: The rank-three \(R=\mathbb T\) statement
@@ -2951,7 +2719,6 @@ concepts:
   deps: [r-equals-t, residually-reducible-automorphy, l-adic-galois-representations, case-split, selmer-groups, effective-finiteness-k, lg-to-counting-chain]
   sources: [Adriazola 2026 §4.6, 代码地图导读 §5.2, ζ 情形导读 §III.9.4, Thorne 2015, src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/ThmS6CoreS.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/AutEnd3AltAlt.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/LinkedUnlE.lean]
   plan: 陈述 (RT3)，对照 Thorne 的剩余可约 \(R=T\)，说明它限于宿主框架与 \(I\) 型点，证明尚未核对。
-  spine: parts/06-galois/25-plus.tex
 - id: pointwise-plus-bound
   title: 加部界的组装
   en: Assembling the plus-part bound
@@ -2962,7 +2729,6 @@ concepts:
   deps: [plus-part-to-characters, case-split, case-z-trivial, one-character-congruence-oc, gsp4-automorphy-sp4, r-equals-t-rt3, window-theorem-w, effective-finiteness-k, poitou-tate-duality]
   sources: [代码地图导读 §5.2, ζ 情形导读 §III.9.4, src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/SumOut.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/FinalLe.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/CountIV.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/CountVs.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/PointArith.lean, src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/ThmHV.lean]
   plan: 给出证明。
-  spine: parts/06-galois/25-plus.tex
 - id: load-bearing-d-sha-plus
   title: 承重点 (D)：\(\text{Ш}\) 窗口界的加部
   en: 'Load-bearing point (D): the plus part of the Tate–Shafarevich window bound'
@@ -2973,7 +2739,6 @@ concepts:
   deps: [plus-part-bound-p, one-character-congruence-oc, gsp4-automorphy-sp4, r-equals-t-rt3, residually-reducible-automorphy, window-theorem-w, ferrero-washington, lg-to-counting-chain]
   sources: [公告 item 17, Adriazola 2026 §4.6, 代码地图导读 §5.2, 代码地图导读 §5.4, ζ 情形导读 §III.9.4, 文献归属笔记 §5.4, paper-naskrecki-guide §6]
   plan: 陈述承重点 (D) 需要什么、已知什么（归约层完整）、未知什么（剩余可约提升的一致版本、\(R_0\) 的一致性），并列出将来核验的问题。
-  spine: parts/06-galois/25-plus.tex
   core: true
 - id: loss-at-twisted-places
   title: 扭位处的损失与链接条件 (LN)
@@ -2986,7 +2751,6 @@ concepts:
   sources: [Adriazola 2026 §4.6, Adriazola 2026 §6, 代码地图导读 §5, ζ 情形导读 §III.9, src/Formalism/SharpRestriction/GlobalTheoremInputs.lean, src/Development/AutomorphicArithmetic/CharacterBoxes/DivinNOfHypV.lean]
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/DivinNOfHypV.lean]
   plan: 陈述界，说明提升在扭位处为什么不保持整结构、不能靠扭去掉的部分为什么由 \(\text{Ш}\) 的长度度量；写明它是无文献陈述之一，Wach 模一层（内部包 PC-3）尚未读完。
-  spine: parts/06-galois/26-wach.tex
 - id: weak-local-global-lg
   title: 弱局部–整体陈述 (LG)
   en: The weak local–global statement (LG)
@@ -2997,7 +2761,6 @@ concepts:
   deps: [galois-reps-automorphic, weil-deligne-representations, de-rham-crystalline-semistable, partial-llc, regular-algebraic-representations, automorphic-forms-adelic]
   sources: [代码地图导读 §2.3, 代码地图导读 §5.3, ζ 情形导读 §III.9, src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TypeConditions/WeightsConjBis.lean, src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean]
   plan: 陈述 (LG) 与更强形式 \((\mathrm{LG}_0)\)，给出证明的七个阶段概览，并说明 (LG) 的证明在开发中完成但只核对到陈述层面。
-  spine: parts/06-galois/27-galois-reps.tex
   code: [src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TypeConditions/WeightsConjBis.lean, src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/RowSrc.lean, src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean]
   core: true
 - id: lg-vs-literature
@@ -3010,7 +2773,6 @@ concepts:
   deps: [weak-local-global-lg, partial-llc, isobaric-base-change-bc, galois-reps-automorphic, local-langlands-gln]
   sources: [代码地图导读 §5.3, 代码地图导读 Table 2, ζ 情形导读 §III.9, Harris–Taylor 2001, Chenevier–Harris 2013, Caraiani 2012, Labesse 2011]
   plan: 用对照表逐项比较 (LG) 与 Harris–Taylor/Shin/Chenevier–Harris/Caraiani 的结论，说明“名不副实”的含义：不影响最终定理的正确性，但中间名称不能当作经典定理来读。
-  spine: parts/06-galois/27-galois-reps.tex
 - id: partial-llc
   title: 部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\)
   en: The partial local Langlands statement \((\mathrm{LLC}^{-})\)
@@ -3021,7 +2783,6 @@ concepts:
   deps: [local-langlands-gln, weil-deligne-representations, depth-zero-supercuspidals, zelevinsky-segments]
   sources: [代码地图导读 §5.3, Harris–Taylor 2001, Henniart 2000, src/Development/AutomorphicArithmetic/Foundations/LocalLanglands/IsRecTOfIsRec.lean, src/Development/AutomorphicArithmetic/Foundations/LocalLanglands/LocalCentralUnits/RecTExists.lean]
   plan: 陈述 \((\mathrm{LLC}^{-})\) 并按三步给出构造，强调占位部分 \(J_n\otimes|\cdot|^{e(x)}\) 是有意为之，不是局部 Langlands 对应。
-  spine: parts/06-galois/27-galois-reps.tex
   code: [src/Development/AutomorphicArithmetic/Foundations/LocalLanglands/LocalCentralUnits/RecTExists.lean]
   core: true
 - id: lg-construction-architecture
@@ -3034,7 +2795,6 @@ concepts:
   deps: [weak-local-global-lg, definite-unitary-groups, automorphic-forms-definite-unitary, l-adic-galois-representations, geometric-statement-geo, limit-statement-lim, theta-lift-nonvanishing, isobaric-base-change-bc, bad-places-r1-r2]
   sources: [长篇讲解 Ch. 8, 代码地图导读 §5.3, src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/Development.lean, src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/CoreAtQIffRowQ.lean]
   plan: 画出七个阶段 (A)–(G) 的结构图，标出每一阶段的核对状态，并与 Harris–Taylor、Chenevier–Harris 路线对照。
-  spine: parts/06-galois/27-galois-reps.tex
 - id: theta-lift-nonvanishing
   title: 定号酉群之间 theta 提升的存在性
   en: Existence of theta lifts between definite unitary groups
@@ -3045,7 +2805,6 @@ concepts:
   deps: [global-theta-lift, rallis-inner-product-formula, siegel-weil-formula, definite-unitary-groups, weil-representation, theta-towers-stable-range]
   sources: [代码地图导读 §5.3, Rallis 1984, Li 1992, src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/ThetaKernels/TPGHolds.lean, src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/HalfIndexLattices/TLiftK.lean]
   plan: 陈述定理并强调局部条件不是 Howe 对偶，说明经典路线（Rallis 内积公式、稳定范围内的非零性）与开发先组装的工具包，为非零性证明保留位置。
-  spine: parts/06-galois/27-galois-reps.tex
 - id: isobaric-base-change-bc
   title: 同构基变换 (BC) 与下降 (Desc)
   en: Isobaric base change (BC) and descent (Desc)
@@ -3056,7 +2815,6 @@ concepts:
   deps: [base-change-unitary-gl, zelevinsky-segments, regular-algebraic-representations, automorphic-forms-definite-unitary]
   sources: [Labesse 2011, Mok 2015, 代码地图导读 §5.3, src/Development/WeilBound/RepresentationTheoryGL/ArchimedeanBaseChange/ArchimedeanBaseChangeProof/BaseChangeIsobaricNOf.lean, src/Development/AbelianVarietyTheory/Definitions/GaloisGeometry/MatchOfMatchOffTEmpty.lean]
   plan: 陈述 (BC) 并与 Labesse 的弱基变换、Mok 的分类对照，说明三处减弱（分歧惰性位无信息、对整体无断言、域的限制）。
-  spine: parts/06-galois/27-galois-reps.tex
   core: true
 - id: geometric-statement-geo
   title: 几何陈述 (Geo) 与初始形式陈述 (Init)
@@ -3068,7 +2826,6 @@ concepts:
   deps: [kuga-sato-varieties, automorphic-forms-definite-unitary, de-rham-crystalline-semistable, l-adic-galois-representations]
   sources: [代码地图导读 §5.3, src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/HodgeTrAt.lean, src/Development/AbelianVarietyTheory/Definitions/GaloisGeometry/LimWU4OfLimWU3.lean]
   plan: 陈述 (Geo) 的假设与结论，为其技术核心（全纯 Lefschetz、不动点计算、加权计数与迹恒等式、同余关系、“Hodge 出现推出 Hodge–Tate 权”）保留位置。
-  spine: parts/06-galois/27-galois-reps.tex
 - id: limit-statement-lim
   title: 同余陈述与极限陈述
   en: The congruence and limit statements
@@ -3079,7 +2836,6 @@ concepts:
   deps: [geometric-statement-geo, l-adic-galois-representations, de-rham-crystalline-semistable, wach-modules]
   sources: [Berger 2004, src/Development/AbelianVarietyTheory/Definitions/GaloisGeometry/LimWU4OfLimWU3.lean, src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/JointApproxOfMem.lean]
   plan: 陈述两者，说明“晶体性一般在极限下不保持、需要权与水平的界”这一需要核对的要点。
-  spine: parts/06-galois/27-galois-reps.tex
 - id: bad-places-r1-r2
   title: 坏位处的相容
   en: Compatibility at bad places
@@ -3090,7 +2846,6 @@ concepts:
   deps: [partial-llc, local-langlands-gln, zelevinsky-segments, base-change-unitary-gl]
   sources: [src/Development/AbelianVarietyTheory/Statements/EllipticCurveLevels/IsQg.lean, src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/SphericalGaloisCompatibility/PAdicSplitting/LocalGlobalCompatAtIwahoriFixedPlaces.lean]
   plan: 列出所需步骤并为其证明保留位置。
-  spine: parts/06-galois/27-galois-reps.tex
 - id: load-bearing-e-galois-bc
   title: 承重点 (E)：Galois 表示与基变换
   en: 'Load-bearing point (E): Galois representations and base change'
@@ -3101,7 +2856,6 @@ concepts:
   deps: [weak-local-global-lg, partial-llc, isobaric-base-change-bc, lg-construction-architecture, lg-vs-literature, theta-lift-nonvanishing]
   sources: [代码地图导读 §2.3, 代码地图导读 §5.3, ζ 情形导读 §III.9, Adriazola 2026 §1]
   plan: 总结本部的核对状态，列出将来需要阅读的证明（Geo、Init、Cong、theta 提升的非零性、Desc、BC 的候选存在）。
-  spine: parts/06-galois/27-galois-reps.tex
 - id: seesaw-duality
   title: seesaw 对偶
   en: Seesaw duality
@@ -3112,7 +2866,6 @@ concepts:
   deps: [global-theta-lift, reductive-dual-pairs]
   sources: [Kudla 1984, 代码地图导读]
   plan: 给出 seesaw 图与等式，说明公告第 12 条声称“迭代提升的周期是 Bessel 周期”，而初步审读没有找到这样的形式陈述。
-  spine: parts/07-seesaw/28-seesaw.tex
 - id: bessel-identity
   title: Bessel 恒等式
   en: The Bessel identity
@@ -3123,7 +2876,6 @@ concepts:
   deps: [seven-inequalities, column-chain, bessel-periods]
   sources: [Adriazola 2026 §4.7]
   plan: 给出定义，说明它是可除性链接条件的九项估计之一，以及“它是否由真正的 seesaw 恒等式推出”这一开放问题（各家说法不一）。
-  spine: parts/07-seesaw/28-seesaw.tex
 - id: seesaw-along-chain
   title: 沿链的 seesaw 恒等式
   en: The seesaw identity along the chain
@@ -3134,7 +2886,6 @@ concepts:
   deps: [seesaw-duality, bessel-periods, bessel-identity, column-chain]
   sources: [Adriazola 2026 §4.7, 代码地图导读 Table 1]
   plan: 从经典的 seesaw 对偶出发，写出一步的恒等式与它沿整条链的迭代；说明它把链首的周期配对与链末的可除性联系起来；记下各文本在此的出入（有的读法找不到形式陈述，有的给出了声明名），以及它依赖的有限位调和分析包 PC-4 尚未读完。
-  spine: parts/07-seesaw/28-seesaw.tex
 - id: theta-integral-agreement
   title: theta 积分的比例关系
   en: Proportionality of theta integrals
@@ -3145,7 +2896,6 @@ concepts:
   deps: [siegel-weil-formula, siegel-eisenstein-series, global-theta-lift, rallis-inner-product-formula]
   sources: [代码地图导读, Adriazola 2026 §4.7]
   plan: 写出步进关系并说明它是塔中 theta 积分的 Rallis 型关系，带扭特征的部分 \(L\) 值；在主线论文中属于“seesaw 恒等式”与“有限位 seesaw 包”。
-  spine: parts/07-seesaw/28-seesaw.tex
 - id: cm-point-theta-kernels
   title: CM 点上的 theta 核
   en: Theta kernels at CM points
@@ -3156,7 +2906,6 @@ concepts:
   deps: [theta-series, global-theta-lift, cm-fields]
   sources: [Adriazola 2026 §4.7]
   plan: 写出 CM 点上 theta 核的展开，说明一致性为什么关键（水平随尺度增长）；标明它依赖的标记与整性包 PC-7 尚未读完。
-  spine: parts/07-seesaw/29-records.tex
 - id: descent-integral-forms
   title: 整形式的下降
   en: Descent of integral forms
@@ -3167,7 +2916,6 @@ concepts:
   deps: [cm-point-theta-kernels, absolute-galois-group]
   sources: [Adriazola 2026 §4.7]
   plan: 用 Galois 下降的标准论证说明系数怎样下降，以及为什么整性在下降中保持；说明记录的各个字段为什么需要在定义域上整。
-  spine: parts/07-seesaw/29-records.tex
 - id: separation-of-functionals
   title: 泛函的分离与行的有理性
   en: Separation of functionals and rationality of rows
@@ -3178,7 +2926,6 @@ concepts:
   deps: [local-theta-correspondence, weil-representation, global-theta-lift]
   sources: [Adriazola 2026 §4.7, 代码地图导读]
   plan: 陈述 (SEP) 的形状并为其未核对的证明保留位置。
-  spine: parts/07-seesaw/29-records.tex
 - id: kits-and-family-assembly
   title: 点、套件与族的组装
   en: Points, kits and the assembly of families
@@ -3189,7 +2936,6 @@ concepts:
   deps: [words-and-codes, host-field-existence]
   sources: [Adriazola 2026 §9, 代码地图导读]
   plan: 按四步说明从点到族的链条（对象存在、带小素数的供给升级、套件、族组装），并说明词数 \(\lceil3\Gamma^{2}x^{C_F}\rceil\) 的来源。
-  spine: parts/07-seesaw/29-records.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/KitS.lean, src/Development/AutomorphicArithmetic/CharacterBoxes/DesignS.lean]
 - id: unitary-group-hypotheses
   title: 酉群假设束
@@ -3201,7 +2947,6 @@ concepts:
   deps: [siegel-weil-formula, siegel-eisenstein-series]
   sources: [代码地图导读]
   plan: 列出 \(P\) 的已知分量，说明名称与内容不一致的例子（单极点槽位为平凡命题），提醒读者这些名单中的名字不能当作内容描述。
-  spine: parts/07-seesaw/29-records.tex
 - id: zero-counting-riemann-von-mangoldt
   title: 零点计数 N(T)
   en: 'Counting zeros: N(T)'
@@ -3212,7 +2957,6 @@ concepts:
   deps: [critical-strip-line]
   sources: [Davenport 2000]
   plan: 陈述 Riemann–von Mangoldt 公式并勾勒辐角原理的证明，说明零点密度为何是对数级的。
-  spine: parts/08-hosts/30-background.tex
 - id: dirichlet-theorem-primes-ap
   title: 算术级数中的素数定理（Dirichlet）
   en: Dirichlet's theorem on primes in progressions
@@ -3223,7 +2967,6 @@ concepts:
   deps: [l-nonvanishing-re-one, character-orthogonality]
   sources: [Davenport 2000, Mathlib Nat.infinite_setOfPred_prime_and_eq_mod]
   plan: 用特征正交与 \(L(1,\chi)\ne0\) 证明 Dirichlet 定理，为算术级数中的素数定理与 Linnik 定理做铺垫。
-  spine: parts/08-hosts/30-background.tex
 - id: pnt-arithmetic-progressions
   title: 算术级数中的素数定理
   en: The prime number theorem in arithmetic progressions
@@ -3234,7 +2977,6 @@ concepts:
   deps: [prime-number-theorem, twisted-chebyshev, dirichlet-theorem-primes-ap]
   sources: [Davenport 2000]
   plan: 陈述带误差项的形式与 Siegel–Walfisz 范围，说明例外零点给出的副主项 \(-x^{\beta}/(\beta\varphi(q))\)。
-  spine: parts/08-hosts/30-background.tex
 - id: siegel-walfisz
   title: Siegel–Walfisz 定理
   en: The Siegel–Walfisz theorem
@@ -3245,7 +2987,6 @@ concepts:
   deps: [pnt-arithmetic-progressions]
   sources: [Davenport 2000]
   plan: 陈述定理及其不可有效性的来源（Siegel 定理），对照开发中“只用 Siegel 定理的弱形式”的做法。
-  spine: parts/08-hosts/30-background.tex
 - id: large-sieve
   title: 对偶原理与大筛法
   en: The duality principle and the large sieve
@@ -3256,7 +2997,6 @@ concepts:
   deps: [character-orthogonality]
   sources: [Iwaniec–Kowalski 2004, Davenport 2000]
   plan: 陈述加性与乘性大筛，说明它与零密度、Bombieri–Vinogradov 的关系，以及初步审读所说“与大筛启发一致”的含义。
-  spine: parts/08-hosts/30-background.tex
 - id: quadratic-twist-families
   title: 二次扭族上的均方
   en: Mean squares over families of quadratic twists
@@ -3267,7 +3007,6 @@ concepts:
   deps: [legendre-jacobi-symbol, large-sieve]
   sources: [标准教材]
   plan: 解释“几乎所有二次扭”的均方论证与例外集大小，说明开发为何把 \(q\)、\(d\) 取在 \(e^{Y^{\varepsilon/5}}\) 这样巨大的范围里。
-  spine: parts/08-hosts/30-background.tex
 - id: primorial-crt
   title: 素数阶乘界与中国剩余定理
   en: The primorial bound and the Chinese remainder theorem
@@ -3278,7 +3017,6 @@ concepts:
   deps: []
   sources: [标准教材, Mathlib primorial_le_4_pow]
   plan: 陈述两条事实，演示开发中的“中国剩余步”如何构造满足 q|d+1 且小奇素数都整除 d+1 的剩余类。
-  spine: parts/08-hosts/32-hosts.tex
 - id: zero-free-region-zeta
   title: 'zeta 函数的零点区域'
   en: 'The zero-free region of the zeta function'
@@ -3289,7 +3027,6 @@ concepts:
   deps: [zeta-nonvanishing-re-one, hadamard-product]
   sources: [Titchmarsh 1986, Davenport 2000]
   plan: 给出 de la Vallée Poussin 的证明（3+4cos+cos2 不等式与 \(L'/L\) 的部分分式），说明常数与形状。
-  spine: parts/08-hosts/30-background.tex
 - id: zero-free-region-dirichlet
   title: Dirichlet L 函数的零点区域
   en: Zero-free regions for Dirichlet L-functions
@@ -3300,7 +3037,6 @@ concepts:
   deps: [zero-free-region-zeta, dirichlet-l-function]
   sources: [Davenport 2000]
   plan: 陈述并证明带例外零点的零点区域，对照开发中的形式化版本及其跨模数形式。
-  spine: parts/08-hosts/30-background.tex
 - id: exceptional-zero-landau-page
   title: Landau–Page 定理与例外零点
   en: The Landau–Page theorem and exceptional zeros
@@ -3311,7 +3047,6 @@ concepts:
   deps: [zero-free-region-dirichlet, quadratic-character-field]
   sources: [Davenport 2000]
   plan: 陈述 Landau–Page 定理与例外零点的唯一性，说明开发如何用“跨模数唯一性”在均方中容忍恰好一个例外，以及它与 GRH 的关系。
-  spine: parts/08-hosts/30-background.tex
 - id: siegel-theorem
   title: Siegel 定理
   en: Siegel's theorem
@@ -3322,7 +3057,6 @@ concepts:
   deps: [exceptional-zero-landau-page, quadratic-character-field]
   sources: [Davenport 2000]
   plan: 陈述 Siegel 定理与不可有效性，说明开发只在 \(\varepsilon'=1\) 的弱形式下使用它（可有效、初等强度），并与类数下界联系。
-  spine: parts/08-hosts/30-background.tex
 - id: deuring-heilbronn
   title: Deuring–Heilbronn 现象
   en: The Deuring–Heilbronn phenomenon
@@ -3333,7 +3067,6 @@ concepts:
   deps: [exceptional-zero-landau-page]
   sources: [标准教材]
   plan: 陈述零点排斥的定量形式，说明它在 Gallagher 型素数定理与 Linnik 定理中的作用，以及开发经 Turán 方法证明它的记载。
-  spine: parts/08-hosts/30-background.tex
 - id: turan-power-sum
   title: Turán 幂和方法
   en: Turán's power sum method
@@ -3344,7 +3077,6 @@ concepts:
   deps: []
   sources: [标准教材]
   plan: 陈述 Turán 第一、第二主定理，演示它在 Deuring–Heilbronn 排斥中的用法，并提及公告中“Turán 型”的提问。
-  spine: parts/08-hosts/30-background.tex
 - id: zero-density-estimates
   title: 零密度估计
   en: Zero-density estimates
@@ -3355,7 +3087,6 @@ concepts:
   deps: [zero-counting-riemann-von-mangoldt, zero-free-region-dirichlet]
   sources: [Iwaniec–Kowalski 2004]
   plan: 陈述经典零密度定理（Montgomery、Huxley、Jutila 量级），说明开发在辅助素数对一节中的“方盒零密度”是故意很粗的 \(Q^{1/4}\) 形式，以及它由软化子与对偶不等式证明。
-  spine: parts/08-hosts/30-background.tex
 - id: log-free-zero-density
   title: 无对数零密度估计
   en: Log-free zero-density estimates
@@ -3366,7 +3097,6 @@ concepts:
   deps: [zero-density-estimates, large-sieve, turan-power-sum]
   sources: [Iwaniec–Kowalski 2004]
   plan: 陈述 Linnik 与 Gallagher 的无对数形式，说明它与大筛法的关系，以及尚未核对其形式证明的位置。
-  spine: parts/08-hosts/30-background.tex
 - id: linnik-theorem
   title: Linnik 定理
   en: Linnik's theorem
@@ -3377,7 +3107,6 @@ concepts:
   deps: [log-free-zero-density, deuring-heilbronn]
   sources: [Iwaniec–Kowalski 2004]
   plan: 陈述 Linnik 定理与已知的 \(L\) 值，勾勒三大输入，并对照形式化文献输入 (L23)。
-  spine: parts/08-hosts/30-background.tex
 - id: gallagher-pnt-progressions
   title: Gallagher 型算术级数素数定理
   en: Gallagher's prime number theorem in progressions
@@ -3388,7 +3117,6 @@ concepts:
   deps: [pnt-arithmetic-progressions, log-free-zero-density, deuring-heilbronn]
   sources: [标准教材]
   plan: 陈述 Gallagher 1970 的相对误差形式，说明开发中「带相对误差的算术级数素数定理」的形状及其三大依赖（光滑显式公式、零密度、Deuring–Heilbronn），并标明形式证明尚未核对。
-  spine: parts/08-hosts/30-background.tex
 - id: borel-caratheodory
   title: Borel–Carathéodory 引理
   en: The Borel–Carathéodory lemma
@@ -3399,7 +3127,6 @@ concepts:
   deps: [cauchy-estimates]
   sources: [标准教材]
   plan: 陈述引理与其推论（对数导数的局部估计），说明它在 “方盒内 \(L'/L\)” 估计中的作用。
-  spine: parts/08-hosts/30-background.tex
 - id: mollifier-method
   title: 软化子与零点检测
   en: Mollifiers and zero detection
@@ -3410,7 +3137,6 @@ concepts:
   deps: [dirichlet-series, zero-density-estimates]
   sources: [标准教材]
   plan: 写出软化子恒等式与零点检测步骤，说明开发的方盒零密度证明中软化子长度 \(Y=Q^4\) 的选择。
-  spine: parts/08-hosts/30-background.tex
 - id: host-conditions
   title: 宿主条件
   en: The host conditions
@@ -3421,7 +3147,6 @@ concepts:
   deps: [level, host]
   sources: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopDefs.lean]
   plan: 逐条解释 (E1)–(E6)，说明 (E5) 是对扭特征在单点 \(x\) 处的 GRH 强度界，由好素数对提供（承重点 (A)）。
-  spine: parts/09-assembly/34-interface.tex
   code: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopDefs.lean]
 - id: dev-pnt-relative-error
   title: 大模数的算术级数素数定理
@@ -3433,7 +3158,6 @@ concepts:
   deps: [gallagher-pnt-progressions, deuring-heilbronn, log-free-zero-density]
   sources: [Gallagher 1970, Thorner–Zaman 2021, Adriazola 2026 §8.1, ζ 情形导读]
   plan: 陈述形式版本，为未核对的证明保留位置：需要无对数零密度与 Deuring–Heilbronn（Gallagher 1970），将来对照形式证明。
-  spine: parts/08-hosts/30-background.tex
 - id: zero-density-box
   title: 方盒的零密度
   en: Zero density for the box
@@ -3444,7 +3168,6 @@ concepts:
   deps: [zero-density-estimates, large-sieve, mollifier-method]
   sources: [src/Formalism/GL3MeanSquares/ZeroDensityBox.lean]
   plan: 按初步审读的六步给出证明结构，说明这是一个故意很粗的估计（经典结果强得多）。
-  spine: parts/08-hosts/30-background.tex
   code: [src/Formalism/GL3MeanSquares/ZeroDensityBox.lean]
 - id: window-pair
   title: 窗口对与宿主假设
@@ -3456,7 +3179,6 @@ concepts:
   deps: [primorial-crt]
   sources: [Adriazola 2026 §8]
   plan: 给出定义并说明这些同余使 \((-d/p)=1\) 对小奇素数与 \(p=q\)、\(p=2\) 成立，从而 \(Q_S\) 的素数在 \(\mathbb{Q}(\sqrt{-d})\) 中分裂。
-  spine: parts/08-hosts/31-primes.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/WinPairs.lean]
 - id: good-pair-of-primes
   title: 好素数对
@@ -3468,7 +3190,6 @@ concepts:
   deps: [window-pair, smoothed-chebyshev-functions]
   sources: [Adriazola 2026 §8, ζ 情形导读]
   plan: 写出 (P1)–(P3)，解释 (P2) 对单个特征是 GRH 强度但只要求在有限范围 \([Y,Y^K]\) 上，并说明 \(G_{\chi}\) 中 \(yL'/L(1,\chi)\) 项带来的尾项要求。
-  spine: parts/08-hosts/31-primes.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/PairGood.lean]
 - id: real-box-thin-scale
   title: 细尺度条件与实特征的方盒
@@ -3480,7 +3201,6 @@ concepts:
   deps: [good-pair-of-primes, zero-free-region-dirichlet]
   sources: [Adriazola 2026 §8.3]
   plan: 陈述并给出证明梗概，说明尚未核对细尺度条件在 (TC) 内部何处被卸载。
-  spine: parts/08-hosts/31-primes.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/RealBox.lean, src/Development/AutomorphicArithmetic/CharacterBoxes/ThinChoice.lean]
 - id: tail-and-log-derivative
   title: 尾项与对数导数
@@ -3492,7 +3212,6 @@ concepts:
   deps: [good-pair-of-primes, contour-shift-residues, borel-caratheodory]
   sources: [Adriazola 2026 §8.7]
   plan: 逐条陈述尾项与 \(L'/L(1)\) 的各条估计并给出证明梗概，说明高度与导子相当的零点自由方盒为何足以控制尾项。
-  spine: parts/08-hosts/31-primes.tex
 - id: jacobi-sums-over-primes
   title: 候选素数上的 Legendre 符号和
   en: Sums of Legendre symbols over candidate primes
@@ -3503,7 +3222,6 @@ concepts:
   deps: [pnt-arithmetic-progressions, exceptional-zero-landau-page, dev-pnt-relative-error, siegel-theorem]
   sources: [Adriazola 2026 §8]
   plan: 陈述并说明唯一例外的来源（C4）与初步审读对数值的核对。
-  spine: parts/08-hosts/31-primes.tex
 - id: mean-square-prime-family
   title: 素数族上的均方
   en: The mean square over the prime family
@@ -3514,7 +3232,6 @@ concepts:
   deps: [jacobi-sums-over-primes]
   sources: [src/Development/AutomorphicArithmetic/MeanSquareBounds]
   plan: 陈述定理与两条引理并给出证明结构，说明对角项量级 y log y 的启发。
-  spine: parts/08-hosts/31-primes.tex
   code: [src/Development/AutomorphicArithmetic/MeanSquareBounds]
 - id: engine-theorem
   title: 引擎定理
@@ -3526,7 +3243,6 @@ concepts:
   deps: [jacobi-sums-over-primes, tail-and-log-derivative, mean-square-prime-family, zero-density-box]
   sources: [Adriazola 2026 §8, ζ 情形导读]
   plan: 陈述引擎定理与容许参数，给出它如何组合尾项估计、均方与零密度的证明结构。
-  spine: parts/08-hosts/31-primes.tex
 - id: existence-of-good-pairs
   title: 好素数对的存在 (GP)
   en: Existence of good pairs (GP)
@@ -3537,7 +3253,6 @@ concepts:
   deps: [good-pair-of-primes, tail-and-log-derivative]
   sources: [Adriazola 2026 §8, Adriazola 2026 §1.1]
   plan: 陈述定理及其无条件性，概述证明树（引擎、两个阶段、选择、尾项、均方、零密度），并说明它在宿主供给中的用法。
-  spine: parts/08-hosts/31-primes.tex
   core: true
 - id: load-bearing-a-twisted-bounds
   title: 承重点 (A)：扭特征的平方根界
@@ -3549,7 +3264,6 @@ concepts:
   deps: [existence-of-good-pairs, host-conditions]
   sources: [Adriazola 2026 §8, ζ 情形导读]
   plan: 陈述承重点 (A) 需要什么、已知什么（无循环、无条件、方法是预期的）与未知什么，列出将来核验的问题。
-  spine: parts/08-hosts/31-primes.tex
   core: true
 - id: host-field-existence
   title: 宿主域的存在
@@ -3561,7 +3275,6 @@ concepts:
   deps: [host, window-pair, cyclotomic-fields]
   sources: [Adriazola 2026 Proposition 9.5, Adriazola 2026 §9.3, 代码地图导读 §3.4]
   plan: 用显式的 \(\mathbb{Q}\) 上类域论（\((\mathbb{Z}/N)^{\times}\) 的子群）构造 \(E\)，读出 Frobenius 与惯性；说明宿主域的作用：把 \(\zeta\) 情形中的“列”换成 Galois 群，使 \(\psi\) 的各次幂得到正权重；它与宿主供给 R5（[[supply-theorem]]）的关系。
-  spine: parts/08-hosts/32-hosts.tex
 - id: good-host-conditions
   title: 好宿主
   en: Good hosts
@@ -3572,7 +3285,6 @@ concepts:
   deps: [host, host-field-existence, behrend-construction, linnik-theorem, good-pair-of-primes]
   sources: [Adriazola 2026 §9.1, Adriazola 2026 §9.3, 代码地图导读]
   plan: 逐条列出十二个条件并说明各自的用途。
-  spine: parts/08-hosts/32-hosts.tex
 - id: supply-theorem
   title: 宿主的供给
   en: The supply of hosts
@@ -3583,7 +3295,6 @@ concepts:
   deps: [sha-window-bound-v, existence-of-good-pairs, host-conditions, good-host-conditions]
   sources: [Adriazola 2026 §9.4]
   plan: 按四步给出证明（域数据、窗口、宿主、要求 \(R_{\psi}\)），说明它在主线论文中对应 supplyChi 与 hostOfFieldOf。
-  spine: parts/08-hosts/32-hosts.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/SupplyChi.lean]
 - id: sha-budget
   title: \(\text{Ш}\) 预算
@@ -3595,7 +3306,6 @@ concepts:
   deps: [supply-theorem, loss-at-twisted-places]
   sources: [Adriazola 2026 §6, Adriazola 2026 §9.3, 代码地图导读]
   plan: 写出这一定量输入，说明它如何经 (HV) 控制 (LN) 中的 \(\text{Ш}\) 项。
-  spine: parts/08-hosts/32-hosts.tex
 - id: non-vacuity-families
   title: 数据族的非空性与一致性
   en: Non-vacuity and uniformity of the families
@@ -3606,7 +3316,6 @@ concepts:
   deps: [top-condition, column-chain, window-inequality-on-families]
   sources: [Adriazola 2026 §9.3, Adriazola 2026 §10, ζ 情形导读]
   plan: 列出“被强制的”与“未被定义强制的”两组事实，指出应审查的位置（簿记引理的假设能否被与素数无关的数据满足）。
-  spine: parts/08-hosts/32-hosts.tex
 - id: minkowski-finite-subgroups
   title: Minkowski 关于有限子群阶的界
   en: Minkowski's bound for finite subgroups
@@ -3617,7 +3326,6 @@ concepts:
   deps: [euclidean-lattice]
   sources: [标准教材]
   plan: 陈述 Minkowski 定理并给出 M(n) 的公式，说明开发“设计选择”中稳定子指数 \(D_{\Gamma}(u)\) 被 Minkowski 数整除的条件 (MD)。
-  spine: parts/09-assembly/33-excess.tex
 - id: gap-bound-top-inequality
   title: 识别假设与间隙界
   en: The identification hypothesis and the gap bound
@@ -3628,7 +3336,6 @@ concepts:
   deps: [bookkeeping-lemma, three-error-shapes]
   sources: [Adriazola 2026 §7.4, Adriazola 2026 §4.1, 代码地图导读]
   plan: 陈述定理并给出由簿记引理推出的完整初等证明，说明它在核心不等式中对 \(A_0\) 的每个元素使用。
-  spine: parts/09-assembly/33-excess.tex
 - id: fourier-dictionary
   title: Fourier 字典
   en: The Fourier dictionary
@@ -3639,7 +3346,6 @@ concepts:
   deps: [balance-identity, host]
   sources: [Adriazola 2026 §7.2, Adriazola 2026 §7.3, 代码地图导读]
   plan: 陈述字典并给出证明梗概（Frobenius 与惯性由 Artin 映射读出），标明初步审读只在陈述层面核对了它。
-  spine: parts/09-assembly/33-excess.tex
 - id: kept-and-bounded-characters
   title: 保留特征与有界特征
   en: Kept and bounded characters
@@ -3650,7 +3356,6 @@ concepts:
   deps: [host, level]
   sources: [Adriazola 2026 §9.4, 代码地图导读]
   plan: 给出定义并在宿主中说明：4o 个对 \(A_0\) 平凡的特征是 \(\xi(\cdot/q)^i(\cdot/d)^j\)，其中 \(o\) 个保留（\(i=j=0\)），3o 个是真正的扭。
-  spine: parts/09-assembly/33-excess.tex
 - id: weight-cost-conditions
   title: 节点、成本窗口与细尺度
   en: Nodes, cost windows and the thin scale
@@ -3661,7 +3366,6 @@ concepts:
   deps: [real-box-thin-scale, balance-identity]
   sources: [Adriazola 2026 §9.1, 代码地图导读]
   plan: 逐条列出条件并给出典型取值，说明 \(\theta\approx x^{-4-8\varepsilon}\) 这一极小参数的来源。
-  spine: parts/09-assembly/33-excess.tex
 - id: core-inequality
   title: 核心不等式
   en: The core inequality
@@ -3672,7 +3376,6 @@ concepts:
   deps: [kept-and-bounded-characters, weight-cost-conditions, gap-bound-top-inequality, balance-identity, level]
   sources: [Adriazola 2026 §7, Adriazola 2026 §1.1, 代码地图导读]
   plan: 给出证明结构（对 \(A_0\)、\(T\)、\(j\) 平均，比较厚部与平移平均，孤立保留特征，再化为幂次界），用量级表说明每一步损失多少。
-  spine: parts/09-assembly/33-excess.tex
   core: true
 - id: window-inequality-at-point
   title: 单点处的窗口不等式
@@ -3684,7 +3387,6 @@ concepts:
   deps: [core-inequality, gap-bound-top-inequality, kept-and-bounded-characters, host-conditions]
   sources: [Adriazola 2026 §7.4]
   plan: 给出证明（组合「由宿主条件得到特征假设」、「读取保留特征与有界特征」、「核心不等式」与「间隙界（顶不等式）」），强调 \(x_1\) 与框架、宿主无关的一致性。
-  spine: parts/09-assembly/33-excess.tex
 - id: tied-chain-condition
   title: 接口陈述与联系链条件
   en: The interface statements and the tied-chain condition
@@ -3695,7 +3397,6 @@ concepts:
   deps: [seven-inequalities, bookkeeping-lemma, gap-bound-top-inequality]
   sources: [Adriazola 2026 §6]
   plan: 逐条写出 (TC) 的五组条件，说明哪些字段被绑定、哪些（HH、\(\eta\)、\(e\) 等）是自由参数，以及传给核心不等式时联系被“遗忘”。
-  spine: parts/09-assembly/34-interface.tex
   core: true
 - id: window-inequality-on-families
   title: 族上的窗口不等式
@@ -3707,7 +3408,6 @@ concepts:
   deps: [window-inequality-at-point, tied-chain-condition]
   sources: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean]
   plan: 给出证明（遗忘联系后应用「单点处的窗口不等式」），并说明它把第一部的假设 3.57 变成定理。
-  spine: parts/09-assembly/34-interface.tex
   code: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean]
 - id: families-of-lattice-data
   title: 格数据族
@@ -3719,7 +3419,6 @@ concepts:
   deps: []
   sources: [代码地图导读, Adriazola 2026 §9]
   plan: 给出定义，说明它与第三部格数据的关系。
-  spine: parts/09-assembly/34-interface.tex
 - id: closed-conditions
   title: 闭条件与设计存在
   en: Closed conditions and design existence
@@ -3730,7 +3429,6 @@ concepts:
   deps: []
   sources: [Minkowski 1887, 代码地图导读]
   plan: 给出定义与稳定性性质，举例说明“对一切成员成立的谓词总是闭的”。
-  spine: parts/09-assembly/34-interface.tex
 - id: top-condition
   title: 顶条件与联系数据的存在
   en: The top condition and the existence of tied data
@@ -3741,7 +3439,6 @@ concepts:
   deps: [shape-theorem, supply-theorem, master-hypothesis-list, statement-g-green, sha-window-bound-v, families-of-lattice-data]
   sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean]
   plan: 陈述 (T) 并解释它是“一致的族存在原理”：只要好宿主在窗口上存在，就有在窗口上满足 (TC) 的族。
-  spine: parts/09-assembly/34-interface.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean]
   core: true
 - id: master-hypothesis-list
@@ -3754,7 +3451,6 @@ concepts:
   deps: [closed-conditions, families-of-lattice-data]
   sources: [代码地图导读, Adriazola 2026 §4.7, Adriazola 2026 §9]
   plan: 按组列出 (M1)–(M7) 的全部分量，说明“在每个选中点”的含义与 \(D_3(A)\) 的定义，并标出其中一致输入 (M7) 的文献来源（质量比 (MV)、亏格质量 (GM)）。
-  spine: parts/09-assembly/34-interface.tex
   core: true
 - id: statement-g-green
   title: Green 参数化与不可约性链接
@@ -3766,7 +3462,6 @@ concepts:
   deps: [depth-zero-supercuspidals]
   sources: [src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/LabelDatum.lean]
   plan: 陈述 (G) 并对照 Green 1955，说明它由文献输入（正则特征）推出且只对素数 \(g\) 形式化。
-  spine: parts/09-assembly/34-interface.tex
   code: [src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/LabelDatum.lean]
 - id: shape-theorem
   title: 形状定理与桥引理
@@ -3778,7 +3473,6 @@ concepts:
   deps: [assembly-theorem, master-hypothesis-list, statement-g-green]
   sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/ShapeWin.lean]
   plan: 逐项说明九个输入各由 \(H\) 的哪些分量得到（设计存在、(LN)、\((L\eta)\)、(LIRR)、秩等式、\((L^t_{\mathrm{DIV}})\)、\((L\nu)\wedge(\mathrm{Lgl})\)、\((L_G)\)、(LS)），并记录形状的两个侧陈述取为平凡命题。
-  spine: parts/09-assembly/34-interface.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/ShapeWin.lean]
 - id: hermitian-representation-hr
   title: 二元 Hermite 型的表示 (HR)
@@ -3790,7 +3484,6 @@ concepts:
   deps: [hermitian-forms-local-global]
   sources: [Serre 1973, O'Meara 1963]
   plan: 陈述并证明 (HR)，说明它在全局链接证明中的用途。
-  spine: parts/09-assembly/34-interface.tex
 - id: global-link-proof
   title: 全局链接条件
   en: The global link condition
@@ -3801,7 +3494,6 @@ concepts:
   deps: [hermitian-representation-hr, master-hypothesis-list, siegel-mass-formula]
   sources: [代码地图导读, Adriazola 2026 §4.7, Adriazola 2026 §9]
   plan: 给出证明结构（(RP) 产生十一条闭条件：Siegel 质量比、体积与质量相等、间隙重数与斜率不等式等），并标出 (TC) 见证的构造未核对。
-  spine: parts/09-assembly/34-interface.tex
 - id: load-bearing-c-identification
   title: 承重点 (C)：识别假设
   en: 'Load-bearing point (C): the identification hypothesis'
@@ -3812,7 +3504,6 @@ concepts:
   deps: [gap-bound-top-inequality, tied-chain-condition, global-link-proof]
   sources: [Adriazola 2026 §5]
   plan: 陈述承重点 (C) 需要什么、初步审读核对了什么（模型记录用真实的 ASK）、尚未核对什么（(TC) 见证的构造），并列出将来核验的问题。
-  spine: parts/09-assembly/34-interface.tex
   core: true
 - id: deep-statement-route
   title: 深部陈述是怎样得到的
@@ -3824,7 +3515,6 @@ concepts:
   deps: [zf-statement, g-v-h-imply-zf, weak-local-global-lg, partial-llc, sha-window-bound-v, master-hypothesis-list, endgame-reduction]
   sources: [Adriazola 2026 §1.2]
   plan: 画出第一至第十部的总依赖图，标出每一步的核验状态，作为全书的早期说明。
-  spine: parts/09-assembly/35-proof.tex
 - id: top-condition-implies-zf
   title: 由顶条件推出 (ZF)
   en: From the top condition to (ZF)
@@ -3835,7 +3525,6 @@ concepts:
   deps: [top-condition, window-inequality-on-families, main-theorem-analytic, families-of-lattice-data, supply-theorem]
   sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean]
   plan: 给出证明，说明“族类中每个族满足 (HV)”由成员资格的 \(\text{Ш}\) 大小分量直接得到。
-  spine: parts/09-assembly/35-proof.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean]
 - id: g-v-h-imply-zf
   title: 由三个顶层假设推出 (ZF*)
@@ -3847,7 +3536,6 @@ concepts:
   deps: [top-condition-implies-zf, shape-theorem, supply-theorem]
   sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean]
   plan: 给出证明（取 \(\lambda=3/2\)，(T) 由桥引理与形状定理得到，宿主供给由 (V) 得到），这是数据族构造的主出口。
-  spine: parts/09-assembly/35-proof.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean]
 - id: assembly-theorem
   title: 组装定理
@@ -3859,7 +3547,6 @@ concepts:
   deps: [families-of-lattice-data, tied-chain-condition, closed-conditions, loss-at-twisted-places, global-link-proof, link-condition-lg, near-orthogonality-theorem-s]
   sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/DesWin.lean]
   plan: 给出证明（合取九个闭条件、取足够大的族、依次推出 (DB)、(LDIV)、\((L\mu)\)、(GI) 与 (TC)），并解释参数取值给出的最终指数 \(1/2+9\varepsilon\)。
-  spine: parts/09-assembly/34-interface.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/DesWin.lean]
 - id: literature-module
   title: 文献模块
@@ -3867,11 +3554,10 @@ concepts:
   layer: part-literature
   kind: definition
   status: code-review
-  summary: 最终蕴含所用的经典定理都写成命名命题，在一个模块里各证明一次：模块定义开放文献陈述 \(O\)，证明 185 条形如 \(O\Rightarrow S\) 的文献定理（只有 8 条用到 \(O\)），装进九个束，最后证明最终蕴含；(V) 一侧另由一个构造带入秩 \(n\) 文献假设与扩展假设表，其中大多重述这 185 条，CM 组另有四条不在其中；较早的局部、自守、复乘假设束及其合取从未被构造。
+  summary: 最终蕴含所用的经典定理都写成命名命题，在一个模块里各证明一次：模块定义开放文献陈述 \(O\)，证明 185 条形如 \(O\Rightarrow S\) 的文献定理（只有 8 条用到 \(O\)），装进九个束，最后证明最终蕴含；(V) 一侧另由一个构造带入秩 \(n\) 文献假设与扩展假设表。185 条中忠实 79、特殊情形 80、较弱 19、定制 5、平凡槽位 1、未判定 1，其中 9 条的概念没有展开。
   deps: [open-literature-statements, zf-statement]
   sources: [alpoge-lean-archive, paper-jaswal-zenodo §5.3, paper-jaswal-zenodo §6, data-kanani-explorer, repo-community-issue39]
   plan: 说明模块的结构与“文献结果不是公理而是被证明的命题”这一事实，解释为什么这使最终定理无条件，以及为什么名称的忠实度仍需逐条审查。
-  spine: parts/10-literature/36-literature.tex
   code: [src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean]
   core: true
 - id: open-literature-statements
@@ -3884,7 +3570,6 @@ concepts:
   deps: [weak-local-global-lg, partial-llc, sha-window-bound-v, unitary-group-hypotheses, theta-integral-agreement, cusp-form-covolume-bound, master-hypothesis-list, g-v-h-imply-zf]
   sources: [alpoge-lean-archive, paper-adriazola-route EXTERNAL_THEOREMS V7 V12, paper-jaswal-zenodo §4.6]
   plan: 给出 \(O\) 的定义，说明它在最终组装中如何由第六部的证明填入。
-  spine: parts/10-literature/36-literature.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean]
 - id: trivial-literature-slots
   title: 平凡槽位、平凡合取项与被丢弃的假设
@@ -3896,7 +3581,6 @@ concepts:
   deps: [literature-module, unitary-group-hypotheses, statement-faithfulness]
   sources: [alpoge-lean-archive]
   plan: 记录两个槽位及其下游，说明单极点性质（Kudla–Rallis、Tan）因此不是最终论证的输入。
-  spine: parts/10-literature/36-literature.tex
 - id: bespoke-notions-caveat
   title: 判定的标准与定制概念
   en: The verdicts and bespoke notions
@@ -3907,7 +3591,6 @@ concepts:
   deps: [literature-module, statement-faithfulness, lg-vs-literature]
   sources: [repo-community-issue39, paper-jaswal-zenodo §6, paper-rubinstein-zeta §III.9]
   plan: 解释为什么这在 Mathlib 缺少这些概念时不可避免，以及判定“忠实、特例、较弱、定制”的标准。
-  spine: parts/10-literature/36-literature.tex
 - id: lit-global-artin-reciprocity
   title: 类域论
   en: Class field theory
@@ -3918,7 +3601,6 @@ concepts:
   deps: [global-class-field-theory, literature-module]
   sources: [Artin 1927, Neukirch 1999, Chevalley 1951, Takagi 1920, alpoge-lean-archive]
   plan: 陈述形式版本的四条性质，说明它们唯一决定 Artin 映射，以及开发经类域论的第一、第二不等式与存在定理给出证明。
-  spine: parts/10-literature/36-literature.tex
   lit: L2
   verdict: faithful
 - id: lit-main-theorem-cm-j
@@ -3931,7 +3613,6 @@ concepts:
   deps: [complex-multiplication, main-theorem-cm, literature-module]
   sources: [Deuring 1958, Shimura 1971, Silverman 1994, Gross 1980, alpoge-lean-archive]
   plan: 陈述 (L4) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L4
   verdict: not-examined
 - id: lit-hermitian-hasse-principle
@@ -3944,7 +3625,6 @@ concepts:
   deps: [hermitian-forms-local-global, literature-module]
   sources: [Landherr 1936, Jacobowitz 1962, alpoge-lean-archive]
   plan: 陈述 (L6) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L6
   verdict: not-examined
 - id: lit-hecke-tate-functional-equation
@@ -3957,7 +3637,6 @@ concepts:
   deps: [hecke-characters, log-derivative-l, literature-module]
   sources: [Hecke 1918, Tate 1967, Neukirch 1999, Davenport 2000, alpoge-lean-archive]
   plan: 写出形式陈述（含“\(\Lambda\) 是 \((\chi,n)\) 的完全 \(L\) 函数”的定义），说明它是 CM 域上非平凡无穷型代数 Hecke 特征的特例，以及证明经开发的 Tate 论文形式化与伴随理论转移。
-  spine: parts/10-literature/36-literature.tex
   lit: L15
   verdict: special-case
 - id: lit-siegel-klingen-deligne-ribet
@@ -3965,12 +3644,11 @@ concepts:
   en: Rationality and congruences of L-values of totally real fields
   layer: part-literature
   kind: literature-input
-  status: classical
+  status: unverified
   summary: Siegel–Klingen 的有理性、模为 \(\ell\) 的幂时的 Deligne–Ribet 同余（L17、L18），以及由五条文献定理推出、没有已发表对应的定制陈述 L19。
   deps: [hecke-characters, bernoulli-numbers, literature-module]
   sources: [Klingen 1962, Siegel 1969, Deligne–Ribet 1980, alpoge-lean-archive]
   plan: 陈述 (L18) 的形式化内容与它所模仿的经典定理，对照两者的差别（初步判定为忠实），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L18
   verdict: faithful
 - id: lit-chebotarev-degree-one
@@ -3983,7 +3661,6 @@ concepts:
   deps: [global-class-field-theory, linnik-theorem, literature-module]
   sources: [Chebotarev 1926, Linnik 1944, Neukirch 1999, alpoge-lean-archive]
   plan: 写出形式陈述，说明它只是定性形式（存在一个素位）而非密度定理，以及证明经开发的解析 Chebotarev。
-  spine: parts/10-literature/36-literature.tex
   code: [src/GroundTheory/GlobalFields/TateThesis/Chebotarev.lean]
   lit: L20
   verdict: weaker
@@ -3997,7 +3674,6 @@ concepts:
   deps: [abelian-varieties, literature-module]
   sources: [Grothendieck 1970]
   plan: 陈述 (L30) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L30
   verdict: not-examined
 - id: lit-semistable-reduction
@@ -4005,12 +3681,11 @@ concepts:
   en: Degenerations and duality of abelian schemes
   layer: part-literature
   kind: literature-input
-  status: classical
+  status: unverified
   summary: 半阿贝尔同态的延拓、Lie 代数的半负性、半稳定约化与 Zarhin 技巧（L33–L35、L37），以及对任意基的对偶阿贝尔概形（L36）；L36 比已知文献更一般，代码的对偶概念未与经典的比较，未判定。
   deps: [abelian-varieties, literature-module]
   sources: [Grothendieck 1972]
   plan: 陈述 (L35) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L35
   verdict: not-examined
 - id: lit-de-rham-pst
@@ -4023,7 +3698,6 @@ concepts:
   deps: [de-rham-crystalline-semistable, literature-module]
   sources: [Berger 2002]
   plan: 陈述 (L38) 的形式化内容与它所模仿的经典定理，对照两者的差别（初步判定为忠实），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L38
   verdict: faithful
 - id: lit-poitou-tate-normalised
@@ -4036,7 +3710,6 @@ concepts:
   deps: [poitou-tate-duality, selmer-groups, literature-module]
   sources: [Poitou 1967, Tate 1962]
   plan: 写出形式陈述，说明它恰是第六部所需的情形，以及证明经开发的射有限上同调理论。
-  spine: parts/10-literature/36-literature.tex
   code: [src/GroundTheory/ProfiniteCohomology/PoitouTate]
   lit: L45
   verdict: faithful
@@ -4050,7 +3723,6 @@ concepts:
   deps: [galois-reps-automorphic, weak-local-global-lg, regular-algebraic-representations, literature-module]
   sources: [Chenevier–Harris 2013]
   plan: 说明这一输入直接取自 \(O\)，其内容是第六部的弱局部–整体陈述 (LG)，比文献定理弱得多。
-  spine: parts/10-literature/36-literature.tex
   lit: L59
   verdict: weaker
 - id: lit-hecke-l-adic-characters
@@ -4058,12 +3730,11 @@ concepts:
   en: \(\ell\)-adic realisations of Hecke characters
   layer: part-literature
   kind: literature-input
-  status: classical
+  status: unverified
   summary: 相容数据中的连续性（定制）、Hecke 特征的 \(\ell\) 进特征及其 de Rham、晶体与 Weil–Deligne 相容（L56、L57、L58、L63、L64、L65、L66）。
   deps: [cm-hecke-characters, l-adic-galois-representations, literature-module]
   sources: [Weil 1956, Serre 1968]
   plan: 陈述 (L63) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L63
   verdict: not-examined
 - id: lit-unitary-products-irreducible
@@ -4076,7 +3747,6 @@ concepts:
   deps: [zelevinsky-segments, literature-module]
   sources: [Bernstein 1984]
   plan: 陈述 (L70) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L70
   verdict: not-examined
 - id: lit-bernstein-zelevinsky-finiteness
@@ -4089,7 +3759,6 @@ concepts:
   deps: [smooth-representations, literature-module]
   sources: [Bernstein–Zelevinsky 1977]
   plan: 陈述 (L71) 的形式化内容与它所模仿的经典定理，对照两者的差别（初步判定为忠实），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   code: [src/CompanionTheory/SpectralGeometry/LocalGlobalProofs/GlobalTheory/BernsteinZelevinskyFiniteness.lean]
   lit: L71
   verdict: faithful
@@ -4103,7 +3772,6 @@ concepts:
   deps: [partial-llc, local-langlands-gln, zelevinsky-segments, literature-module]
   sources: [Harris–Taylor 2001, Henniart 2000]
   plan: 说明这一输入就是 \(O\) 的分量 \((\mathrm{LLC}^{-})\)，只在好表示上与真正的局部 Langlands 对应一致。
-  spine: parts/10-literature/36-literature.tex
   lit: L75
   verdict: weaker
 - id: lit-zelevinsky-polynomial-ring
@@ -4116,7 +3784,6 @@ concepts:
   deps: [zelevinsky-segments, literature-module]
   sources: [Zelevinsky 1980]
   plan: 陈述 (L80) 的形式化内容与它所模仿的经典定理，对照两者的差别（初步判定为忠实），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L80
   verdict: faithful
 - id: lit-depth-zero-induction
@@ -4129,7 +3796,6 @@ concepts:
   deps: [depth-zero-supercuspidals, literature-module]
   sources: [Moy–Prasad 1996]
   plan: 陈述 (L81) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L81
   verdict: not-examined
 - id: lit-green-parametrisation
@@ -4142,7 +3808,6 @@ concepts:
   deps: [depth-zero-supercuspidals, statement-g-green, weyl-character-branching, literature-module]
   sources: [Green 1955]
   plan: 写出形式陈述，说明它只对素数 \(q=p\) 形式化、素数幂情形未陈述（特例），以及它在形状定理中的用途。
-  spine: parts/10-literature/36-literature.tex
   lit: L101
   verdict: special-case
 - id: lit-casselman-wallach
@@ -4155,7 +3820,6 @@ concepts:
   deps: [discrete-series, literature-module]
   sources: [Casselman 1989, Wallach 1992]
   plan: 陈述 (L106) 的形式化内容与它所模仿的经典定理，对照两者的差别（初步判定为特例），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L106
   verdict: special-case
 - id: lit-discrete-series-classification
@@ -4168,7 +3832,6 @@ concepts:
   deps: [discrete-series, unitary-groups-upq, literature-module]
   sources: [Harish-Chandra 1966]
   plan: 陈述 (L107) 的形式化内容与它所模仿的经典定理，对照两者的差别（初步判定为忠实），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L107
   verdict: faithful
 - id: lit-metaplectic-representation
@@ -4176,12 +3839,11 @@ concepts:
   en: The Weil representation and Howe duality
   layer: part-literature
   kind: literature-input
-  status: classical
+  status: unverified
   summary: 多项式 Howe 对偶、Kudla 分裂、亚辛表示与实亚辛表示、Stone–von Neumann 定理、整体 Weil 表示与酉对偶对的 Weil 数据，以及两条定制陈述：阿基米德 Howe 对偶与 theta 函数的有理不变性（L124–L127、L131、L134–L137）。
   deps: [weil-representation, reductive-dual-pairs, local-theta-correspondence, literature-module]
   sources: [Weil 1964]
   plan: 陈述 (L127) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L127
   verdict: not-examined
 - id: lit-siegel-weil-convergent
@@ -4189,12 +3851,11 @@ concepts:
   en: The Siegel–Weil formula, the doubling method and the Rallis inner product formula
   layer: part-literature
   kind: literature-input
-  status: classical
+  status: unverified
   summary: Siegel Eisenstein 级数的延拓、倍化方法（含平凡合取项）与不分歧倍化积分、Siegel–Weil 公式的几种形式、theta 积分的收敛、Rallis 内积公式、平凡槽位 L132，以及最终蕴含直接读取的定制陈述 L141（L98、L122、L123、L128–L130、L132、L133、L138–L142）。
   deps: [siegel-weil-formula, siegel-eisenstein-series, rallis-inner-product-formula, theta-integral-agreement, literature-module]
   sources: [Kudla–Rallis 1988, Ichino 2004]
   plan: 陈述 (L128) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L128
   verdict: not-examined
 - id: lit-rapid-decay-cusp-forms
@@ -4207,7 +3868,6 @@ concepts:
   deps: [automorphic-forms-adelic, automorphic-forms-definite-unitary, literature-module]
   sources: [Harish-Chandra 1968, Mœglin–Waldspurger 1995, Gelfand–Graev–Piatetski-Shapiro 1969, Dixmier–Malliavin 1978, Borel 1969, alpoge-lean-archive]
   plan: 陈述 (L152) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L152
   verdict: not-examined
 - id: lit-cuspidal-spectrum-gl
@@ -4220,7 +3880,6 @@ concepts:
   deps: [automorphic-forms-adelic, isobaric-base-change-bc, base-change-unitary-gl, literature-module]
   sources: [Harish-Chandra 1968, Gelfand–Piatetski-Shapiro 1963, Shalika 1974, Jacquet–Shalika 1981, Gelfand–Kazhdan 1975, Labesse 2011, paper-jaswal-zenodo §6, alpoge-lean-archive]
   plan: 陈述 (L154) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L154
   verdict: not-examined
 - id: lit-flath-theorem
@@ -4233,7 +3892,6 @@ concepts:
   deps: [automorphic-forms-adelic, genus-and-class, literature-module]
   sources: [Flath 1979]
   plan: 陈述 (L155) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L155
   verdict: not-examined
 - id: lit-toroidal-compactification
@@ -4246,7 +3904,6 @@ concepts:
   deps: [shimura-varieties, literature-module]
   sources: [Lan 2013]
   plan: 陈述 (L165) 的形式化内容与它所模仿的经典定理，对照两者的差别（初步判定为特例），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L165
   verdict: special-case
 - id: lit-arithmetic-hilbert-samuel
@@ -4259,7 +3916,6 @@ concepts:
   deps: [arithmetic-hilbert-samuel, arakelov-degree, literature-module]
   sources: [Gillet–Soulé 1990, Bost–Gillet–Soulé 1994, Zhang 1995, Moriwaki 2009, Chow–van der Waerden 1937, paper-jaswal-zenodo §6, alpoge-lean-archive]
   plan: 陈述 (L169) 的形式化内容与它所模仿的经典定理，对照两者的差别（初步判定为忠实），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L169
   verdict: faithful
 - id: lit-kawamata-viehweg
@@ -4272,7 +3928,6 @@ concepts:
   deps: [kawamata-viehweg-vanishing, literature-module]
   sources: [Kawamata 1982, Viehweg 1982, Nadel 1990, Angehrn–Siu 1995, Kollár 1997, Lazarsfeld 2004, Demailly 2016, paper-jaswal-zenodo §6, alpoge-lean-archive]
   plan: 陈述 (L178) 的形式化内容与它所模仿的经典定理，对照两者的差别（初步判定为忠实），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   lit: L178
   verdict: faithful
 - id: lit-resolution-char-zero
@@ -4285,22 +3940,9 @@ concepts:
   deps: [kawamata-viehweg-vanishing, literature-module]
   sources: [Hironaka 1964, Grothendieck EGA III, Serre 1956, paper-jaswal-zenodo §6, alpoge-lean-archive]
   plan: 陈述 (L185) 的形式化内容与它所模仿的经典定理，对照两者的差别（初步判定为忠实），并说明它进入哪个文献束、在论证的哪一步被用到。
-  spine: parts/10-literature/36-literature.tex
   code: [src/Development/ResolutionOfSingularities/EmbeddedResolution/HironakaTheorem.lean]
   lit: L185
   verdict: faithful
-- id: top-level-chain
-  title: 顶层依赖链
-  en: The top-level dependency chain
-  layer: part-appendix
-  kind: result
-  status: code-review
-  summary: riemannHypothesis:=rhOfAll，\(\mathrm{rhOfAll}:=rh_of_{\mathrm{every}}\) allChi，allChi:=everyCharacter，everyCharacter 由弱局部–整体陈述、部分局部 Langlands 与 \(\text{Ш}\) 窗口界组成。
-  deps: [main-file, zf-statement]
-  sources: [本书导读：唯一的深部陈述]
-  plan: 逐行展示依赖链的 Lean 代码，并对应到本书各部。
-  spine: parts/99-appendices/A-results.tex
-  code: [src/Main.lean, src/Supplements/Kernels/MainTheorems.lean, src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean, src/Formalism/GammaFactorNonvanishing/CritLine.lean]
 - id: lean-correspondence
   title: 正文与 Lean 声明的对照表
   en: The table of correspondences between the text and Lean
@@ -4311,7 +3953,6 @@ concepts:
   deps: [statement-faithfulness]
   sources: [literature-links 1.0.2, 社区仓库]
   plan: 说明数据文件的格式、三种关系、覆盖范围与核对方法，给出按关系的条数；不重复文件中的逐条对应。
-  spine: parts/99-appendices/A-results.tex
 - id: official-kernel-pending
   title: 官方内核对完整导出与 lake comparator 全流程
   en: The official kernel on the full export and the full lake comparator run
@@ -4322,7 +3963,6 @@ concepts:
   deps: [independent-checkers, comparator-tool]
   sources: [MIT 记录, zm-breitner-best-abilities, zm-brasca-gold-standard, zm-sutherland-cultural, repo-community-notes]
   plan: 说明这些运行的意义与进度，以及在结果出来之前本书的措辞。
-  spine: parts/99-appendices/B-verification.tex
 - id: verification-timeline
   title: 核验的流程与耗时
   en: The sequence and cost of the checks
@@ -4333,7 +3973,6 @@ concepts:
   deps: [third-party-build, independent-checker-results, official-kernel-pending, lean4export]
   sources: [MIT 记录, repo-community-notes, zm-sutherland-nanoda, verify-dixit-reproduction, verify-arledge-receipts]
   plan: 按 UTC 时间列出每一项核验的时间、执行者与结果，并标出措辞不同的来源。
-  spine: parts/99-appendices/B-verification.tex
 - id: verified-compare-meaning
   title: 检查器的独立性与带正确性定理的比对
   en: Independent checkers and statement comparison with a correctness theorem
@@ -4344,7 +3983,6 @@ concepts:
   deps: [comparator-tool]
   sources: [zm-breitner-compare-meaning, zm-breitner-guarantees, forum-hn-mit, zt-breitner-checkers, MIT 记录]
   plan: 解释“陈述有模型”的含义与几种检查器各自依赖的可信基。
-  spine: parts/99-appendices/B-verification.tex
 - id: buzzard-four-questions
   title: 四问：陈述、编译、所证、内核漏洞
   en: 'The four questions: statement, compilation, what is proved, kernel bugs'
@@ -4355,7 +3993,6 @@ concepts:
   deps: [comparator-tool, statement-faithfulness]
   sources: [blog-xena-checked-in-lean]
   plan: 逐条解释四问及其工具，对照本书核验与第三方核验覆盖了哪几问。
-  spine: parts/99-appendices/B-verification.tex
 - id: joint-statement
   title: 联合声明及其争议
   en: The joint statement and the debate around it
@@ -4366,18 +4003,6 @@ concepts:
   deps: [buzzard-four-questions, verified-compare-meaning]
   sources: [社区博客, MIT 记录, zm-brasca-gold-standard, zm-breitner-best-abilities, zm-sutherland-cultural, zm-mellit-procedural]
   plan: 概述声明内容、背书方与讨论中的异议，不评判其结论。
-  spine: parts/99-appendices/B-verification.tex
-- id: other-expositions
-  title: 其他导读与还原稿
-  en: Other expositions and reconstructions
-  layer: part-appendix
-  kind: result
-  status: unverified
-  summary: 另有若干 AI 协助写成的导读与还原稿各管一段：只做 \(\zeta\) 情形的专家导读、逐步给出文件与行号并列出“无文献”陈述的导读、按数学逻辑讲解的长篇导读、文献归属笔记、架构导读与双语科普书，均未经审阅。
-  deps: [main-line-paper]
-  sources: [ζ 情形导读, 代码地图导读, 长篇讲解, 文献归属笔记, paper-naskrecki-guide, paper-omega-book]
-  plan: 用一张表列出各文本的覆盖、对照代码的方式、许可与用途，并说明各文本说法不一致之处如何并列呈现。
-  spine: parts/99-appendices/C-comparison.tex
 - id: accounts-discrepancies
   title: 分歧记录：手稿、导读与代码
   en: 'The divergence log: manuscript, expositions and code'
@@ -4388,7 +4013,6 @@ concepts:
   deps: [no-human-proof, main-line-paper, unpublished-long-text]
   sources: [本书各批审查报告（第 1–5b 批）, 本书手稿的提交, Adriazola 2026 (4.15), Adriazola 2026 引理 8.5]
   plan: 用对照表列出每一处出入及各方说法，标出本书尚未在源码中核实的项目。
-  spine: parts/00-guide/01-introduction.tex
 - id: announcement-comparison
   title: 公告与代码的对照
   en: The announcement compared with the code
@@ -4399,7 +4023,6 @@ concepts:
   deps: [announcement-claim, timeline-final-grh, invariant-derivation-cm-idea, seesaw-along-chain, near-orthogonality-theorem-s, behrend-construction, iterated-lifts-multiplicity-idea]
   sources: [公告 p.3–4, 代码地图导读 §7, ζ 情形导读 §I.9, data-noh-backbone]
   plan: 用对照表逐条列出公告的 20 步及其在代码中的状态（已确认、未找到、各方说法不一）。
-  spine: parts/99-appendices/C-comparison.tex
 - id: weakened-elements
   title: 减弱、定制或退化的元素
   en: Weakened, bespoke or degenerate elements
@@ -4410,7 +4033,6 @@ concepts:
   deps: [statement-faithfulness, partial-llc, lg-vs-literature, trivial-literature-slots, window-inequality-on-families]
   sources: [本书的正则扫描（2026-11-22）, 代码地图导读 §5, repo-community-issue39, paper-nielsen-philarchive]
   plan: 逐条列出九类元素及其所在位置，说明“名不副实”的确切含义。
-  spine: parts/99-appendices/C-comparison.tex
 - id: unpublished-long-text
   title: 未发布的长文本与自动非形式化
   en: The unpublished long text and autoinformalisation
@@ -4421,18 +4043,6 @@ concepts:
   deps: [announcement-claim, main-line-paper]
   sources: [公告 p.2, alpoge-unreleased-text, zulip-main, zulip-trust, paper-masullo-music, blog-vakil-masullo]
   plan: 记录这一事实与社区的推测，说明本书唯一的“官方完整证明”是 Lean 归档本身。
-  spine: parts/99-appendices/C-comparison.tex
-- id: attribution-citation
-  title: 引用与归属
-  en: Citation and attribution
-  layer: part-appendix
-  kind: result
-  status: unverified
-  summary: Lean 代码中没有任何引用，证明中用到的已有成果的署名需要补上，文献归属笔记与社区的文献链接规范正在做这件事。
-  deps: [literature-module]
-  sources: [文献归属笔记, repo-community-pr78, repo-community-issue39]
-  plan: 说明归属问题与已有的补救工作，以及本书在概念页“出处”中如何处理。
-  spine: parts/99-appendices/C-comparison.tex
 - id: ten-no-reference-statements
   title: 十条找不到文献的陈述
   en: Ten statements without a known reference
@@ -4443,7 +4053,6 @@ concepts:
   deps: [balance-identity, window-inequality-at-point, theta-integral-agreement, seesaw-along-chain, theta-kernel-integrality-inert, near-orthogonality-theorem-s, loss-at-twisted-places, cusp-form-covolume-bound, one-character-congruence-oc, effective-finiteness-k]
   sources: [代码地图导读 Table 1, 代码地图导读 Remark 3.7, Adriazola 2026 §1, ζ 情形导读 §III.9]
   plan: 逐条列出十条陈述、它们在本书中的位置与开发中的声明名，以及各自的状态；另记三个各重构一致认为没有先例的想法（以 theta 提升链代替重数、链长的选取、弱化的 Vandiver）。
-  spine: parts/99-appendices/D-noref.tex
 - id: package-pc1-local-hodge-tate
   title: 内部包 PC-1：局部 Hodge–Tate 与有限平坦包
   en: 'Internal package PC-1: the local Hodge–Tate and finite flat package'
@@ -4454,7 +4063,6 @@ concepts:
   deps: [cusp-form-covolume-bound, abelian-varieties, divisibility-link-condition]
   sources: [Adriazola 2026 §1.3, Adriazola 2026 §4.6, Adriazola 仓库 Post_Closure_Internal_Residuals PC-1, src/Development/AutomorphicSpectrum/Proofs/GeometryProofs/OrdinaryCurveHodgePrime.lean]
   plan: 记录主线论文对这一包的描述（机制为 Raynaud 对 \(F\) 向量空间概形的描述与 Fargues 的整 Hodge–Tate 序列；Lean 中最早未读的声明 `FamEx.TestPt.testFacts`），说明它在斜率论证中的位置，保留位置待补。
-  spine: parts/05-archimedean/21-covolume.tex
 - id: package-pc2-tower-covolume
   title: 内部包 PC-2：整体塔与协体积包
   en: 'Internal package PC-2: the global tower and covolume package'
@@ -4465,7 +4073,6 @@ concepts:
   deps: [cusp-form-covolume-bound, package-pc1-local-hodge-tate, shimura-varieties]
   sources: [Adriazola 2026 §1.3, Adriazola 2026 §4.6, Adriazola 仓库 Post_Closure_Internal_Residuals PC-2, src/Development/AutomorphicSpectrum/Proofs/GeometryProofs/ExistsGoodRootTower.lean]
   plan: 记录主线论文对这一包的描述（Lean 中最早未读的声明 `exists_good_tower`；外部边界为已发表的 Hodge 丛定理、环面紧化与 Bost 型斜率界），保留位置待补。
-  spine: parts/05-archimedean/21-covolume.tex
 - id: package-pc3-wach-modules
   title: 内部包 PC-3：定理 \(B\)、\(C\) 共用的 Wach 模层
   en: 'Internal package PC-3: the shared Wach-module package of Theorems B and C'
@@ -4476,7 +4083,6 @@ concepts:
   deps: [loss-at-twisted-places, wach-modules]
   sources: [Adriazola 2026 §1.3, Adriazola 2026 §4.6, Adriazola 仓库 Post_Closure_Internal_Residuals PC-3, src/Formalism/SharpRestriction/LevelLetterCocycles/SecCritAll.lean]
   plan: 记录主线论文对这一包的描述（机制已知，预期的文献输入为 Wach、Berger、Herr、Benois 等）与 Lean 中最早未读的声明（`LevC.secCrit_all`、`expCrit_D'`），保留位置待补。
-  spine: parts/06-galois/26-wach.tex
 - id: package-pc4-finite-place-seesaw
   title: 内部包 PC-4：有限位 seesaw 调和分析
   en: 'Internal package PC-4: finite-place seesaw harmonic analysis'
@@ -4487,7 +4093,6 @@ concepts:
   deps: [seesaw-along-chain, theta-integral-agreement, seesaw-duality, weil-representation, bessel-identity]
   sources: [Adriazola 2026 §1.3, Adriazola 2026 §4.7, Adriazola 仓库 Post_Closure_Internal_Residuals PC-4, src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/SplitPlaceDoubleStepTrilinearFormProperties.lean]
   plan: 记录主线论文对这一包的描述（外部边界为 Howe 对偶、分支律、Kudla seesaw 与 Rallis 常数项公式）与 Lean 中最早未读的声明（`GlobalTheory.TriStep.tri`），保留位置待补。
-  spine: parts/07-seesaw/28-seesaw.tex
 - id: package-pc5-lattice-counting
   title: 内部包 PC-5：格计数
   en: 'Internal package PC-5: lattice counting'
@@ -4498,7 +4103,6 @@ concepts:
   deps: [near-orthogonality-theorem-s, siegel-mass-formula, genus-and-class]
   sources: [Adriazola 2026 §1.3, Adriazola 2026 §4.6, Adriazola 仓库 Post_Closure_Internal_Residuals PC-5, Siegel 1945, Schmidt 1968]
   plan: 记录主线论文对这一包的描述（Siegel 均值定理与 Schmidt 子格计数为机制）与 Lean 中最早未读的声明，保留位置待补。
-  spine: parts/05-archimedean/22-frame.tex
 - id: package-pc6-record-construction
   title: 内部包 PC-6：记录的构造
   en: 'Internal package PC-6: construction of the records'
@@ -4509,7 +4113,6 @@ concepts:
   deps: [kits-and-family-assembly, master-hypothesis-list, cusp-form-covolume-bound, top-condition]
   sources: [Adriazola 2026 §1.3, Adriazola 2026 §4.7, Adriazola 2026 §9, Adriazola 仓库 Post_Closure_Internal_Residuals PC-6, src/Development/AbelianVarietyTheory/Definitions/Divisors/TwistedPlaceChoiceLiesOverPair.lean]
   plan: 记录主线论文对这一包的描述（FUN 斜率界与 `fun0Fit_of_leaves`），说明它与 (TC) 见证构造、承重点 (C) 的关系，保留位置待补。
-  spine: parts/07-seesaw/29-records.tex
 - id: package-pc7-small-leaves
   title: 内部包 PC-7：标记与整性生成器
   en: 'Internal package PC-7: markings and integrality producers'
@@ -4520,7 +4123,6 @@ concepts:
   deps: [cm-point-theta-kernels, loss-at-twisted-places]
   sources: [Adriazola 2026 §1.3, Adriazola 2026 §4.7, Adriazola 仓库 RECONSTRUCTION_STATUS §3, src/Development/AbelianVarietyTheory/Proofs/SiegelThetaTransformation/DualHalfLevelMarkingExistsAndMatch.lean]
   plan: 列出主线论文所述的各个小叶子（含 `Dict.DualMark.dual_marking`），说明它们为何被认为不含新机制，保留位置待补。
-  spine: parts/07-seesaw/29-records.tex
 - id: internal-packages-overview
   title: 七个尚未读完的内部包 PC-1…PC-7
   en: The seven internal packages not yet read, PC-1…PC-7
@@ -4531,7 +4133,6 @@ concepts:
   deps: [main-line-paper, package-pc1-local-hodge-tate, package-pc2-tower-covolume, package-pc3-wach-modules, package-pc4-finite-place-seesaw, package-pc5-lattice-counting, package-pc6-record-construction, package-pc7-small-leaves]
   sources: [Adriazola 2026 §1.3, Adriazola 2026 §11, Adriazola 仓库 RECONSTRUCTION_STATUS §3–4, Adriazola 仓库 Post_Closure_Internal_Residuals]
   plan: 用一张表列出七个包的数学角色、Lean 中最早未读的声明与它们在本书中的位置，说明“文献边界”是另一层尚未比对的内容。
-  spine: parts/99-appendices/E-packages.tex
 - id: elaborator-and-tactics
   title: 阐释器与策略
   en: The elaborator and tactics
@@ -4602,16 +4203,6 @@ concepts:
   deps: [olean-environment-imports, import-closure]
   sources: [Lean 官方文档, Lengauer–Tarjan 1979, data-shore-dependencies, repo-community-issue2]
   plan: 定义依赖锥并说明计算方法，解释为什么初步审读建议先计算它以缩小人工审查的范围。
-- id: proof-irrelevance
-  title: 证明无关性
-  en: Proof irrelevance
-  layer: part-appendix
-  kind: background
-  status: classical
-  summary: 在 Lean 中同一命题的任意两个证明定义相等，所以“证明再长再丑也是证明”，导出的去重也依赖于此。
-  deps: [dependent-type-theory]
-  sources: [Lean 官方文档, zt-carneiro-irrelevance, zc-clary-dedup]
-  plan: 解释证明无关性及其对“证明质量”讨论的含义。
 - id: kernel-soundness-bugs
   title: 内核可靠性漏洞及其修复
   en: Kernel soundness bugs and their fixes
@@ -4642,17 +4233,6 @@ concepts:
   deps: [comparator-tool, statement-faithfulness, mathlib-dirichlet-l-function]
   sources: [repo-formal-conjectures-grh, repo-community-issue34, repo-community-pr88, zm-floris-challenge, blog-xena-checked-in-lean]
   plan: 介绍这类库并记录用它的 GRH 陈述做挑战的比对结果。
-- id: source-archive
-  title: 源码归档与哈希
-  en: The source archive and its hashes
-  layer: part-appendix
-  kind: result
-  status: code-review
-  summary: 源码以 14 个分卷发布，拼接后 239,275,554 字节，SHA-256 与第三方核验记录给出的值逐字一致，tar 内时间戳统一为 epoch 0，没有 git 提交号与许可证。
-  deps: [lake-build-system]
-  sources: [本书导读：来源、版本与哈希, 归档, MIT 记录]
-  plan: 列出公告、归档与用户提供文件的大小与哈希，说明“逐字一致”意味着本书读到的就是被第三方检查的那份代码。
-  code: [src/Main.lean]
 - id: toolchain-mathlib-pin
   title: 工具链与 Mathlib 版本
   en: Toolchain and Mathlib version
@@ -4663,26 +4243,6 @@ concepts:
   deps: [lake-build-system, kernel-soundness-bugs, mathlib]
   sources: [src/lean-toolchain, src/lake-manifest.json, repo-community-notes, MIT 记录]
   plan: 列出全部依赖的提交号，说明内核漏洞与修复的时间线及其对本开发的意义。
-- id: license-status
-  title: 许可证的现状
-  en: The licensing status
-  layer: part-appendix
-  kind: result
-  status: unverified
-  summary: 源码发布时未附许可证，社区据称已联系作者、作者在准备许可证，因此再分发存在法律疑问。
-  deps: [source-archive]
-  sources: [zulip-main]
-  plan: 记录现状，说明本书因此只链接、不托管源码与 PDF。
-- id: community-repo-version
-  title: 社区整理版
-  en: The community version
-  layer: part-appendix
-  kind: result
-  status: code-review
-  summary: 社区仓库的首个提交就是归档的 lean 目录原样，之后合并的 PR 删除证明不用的文件、缩短证明，并升级到 Lean v4.36 与模块系统，五条陈述逐字不变。
-  deps: [source-archive]
-  sources: [本书导读：来源、版本与哈希, 社区仓库, repo-community-pr66]
-  plan: 给出提交与改动的统计，说明哪些版本被核验过、移植版为何需要重新核验，以及冻结原样仓库与清理仓库的区别。
 - id: build-configuration
   title: 构建配置与规模
   en: The build configuration and the size of the archive
@@ -4911,6 +4471,9 @@ concepts:
   deps: [weil-conjectures, weil-positivity-criterion, hilbert-polya-idea, zero-free-region-zeta]
   sources: [待补出处]
 aliases:
+  source-archive: "#/provenance"
+  license-status: "#/provenance"
+  community-repo-version: "#/community-version"
   abelian-fields-and-characters: cyclotomic-fields
   abelian-schemes: abelian-varieties
   abstract-tie-notions: families-of-lattice-data
@@ -4932,6 +4495,7 @@ aliases:
   arithmetic-volume: arithmetic-hilbert-samuel
   arthur-selberg-trace-formula: pretrace-formula
   artin-reciprocity: global-class-field-theory
+  attribution-citation: literature-module
   autoinformalisation: unpublished-long-text
   automorphic-l-functions: regular-algebraic-representations
   automorphy-lifting: r-equals-t
@@ -5348,6 +4912,7 @@ aliases:
   ohsawa-takegoshi: lit-kawamata-viehweg
   one-character-at-a-time: core-inequality
   oscillation-form-unused: windowed-landau-criterion
+  other-expositions: no-human-proof
   other-link-conditions: assembly-theorem
   our-comparator-endgame: endgame-reduction
   outer-sum: pointwise-plus-bound
@@ -5375,6 +4940,7 @@ aliases:
   primitive-character-pair: level
   print-axioms-result: print-axioms
   prismatic-f-crystals: wach-modules
+  proof-irrelevance: propositions-as-types
   pseudo-characters: l-adic-galois-representations
   published-theorems-count: literature-module
   purity-clozel: lit-galois-reps-polarised-pairs
@@ -5447,6 +5013,7 @@ aliases:
   theta-integrals-convergence: global-theta-lift
   thick-part-averaging: core-inequality
   thin-scale-condition: real-box-thin-scale
+  top-level-chain: endgame-reduction
   toroidal-compactification: shimura-varieties
   tower-condition: window-theorem-w
   trivial-conjuncts: trivial-literature-slots

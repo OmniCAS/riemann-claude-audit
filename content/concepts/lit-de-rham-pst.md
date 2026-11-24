@@ -2,14 +2,14 @@
 
 这一束是 \(p\) 进 Hodge 理论的六条：Fontaine 周期环 \(B_{\mathrm{cris}}\) 的基本性质、de Rham 表示的潜半稳定性、晶体表示的格与棱镜 \(F\) 晶体，以及 \(\mathcal O_C\) 上 \(p\) 可除群的 Dieudonné 理论与 Hodge–Tate 序列（[[de-rham-crystalline-semistable]]）。记 \(K/\mathbb Q_p\) 有限，\(C=\widehat{\bar K}\)，\(A_{\mathrm{inf}}=W(\mathcal O_{C^\flat})\)，\(\theta\colon A_{\mathrm{inf}}\to\mathcal O_C\)，\(\xi\) 生成 \(\ker\theta\)。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L38 de Rham 推出潜半稳定 | 对与 Fontaine 的 \(B_{\mathrm{cris}}\)、\(B_{\mathrm{dR}}\) 相联系的周期环：\(G_K\) 的每个 de Rham 表示都是潜半稳定的 | B2、B7；经 L58、L64、L65 | 忠实；概念未展开 |
-| L39 Bhatt–Scholze（整形式） | \(G_K\) 的晶体表示中每个稳定的 \(\mathbb Z_p\) 格 \(T\) 都由 \((\mathcal O_K)_{\Delta}\) 上的一个棱镜 \(F\) 晶体 \(\mathcal E\) 实现：\(\mathcal E(A_{\mathrm{inf}})\otimes W(C^\flat)\cong W(C^\flat)\otimes T\)，与 \(\varphi\) 和 \(G_K\) 相容；格之间的 \(G_K\) 同态唯一地来自 \(F\) 晶体的同态 | B6；经 L40 | 忠实 |
-| L40 Bhatt–Scholze（格变体） | L39 对系数在有限扩张 \(L/\mathbb Q_p\) 的整数环中的格 | B7 | 忠实 |
-| L41 \(B_{\mathrm{cris}}\) 的性质 | 张量映射、\(\varphi\) 与 \(B_{\mathrm{cris}}\to B_{\mathrm{dR}}\) 都是单射；基本正合序列 \(0\to\mathbb Q_p\to B_{\mathrm{cris}}^{\varphi=1}\to B_{\mathrm{dR}}/B_{\mathrm{dR}}^+\to0\)；\(\varphi-1\) 在 \(\operatorname{Fil}^0\) 上满；\(B_{\mathrm{cris}}\) 是 \((\mathbb Q_p,G_K)\) 正则的 | B6 | 忠实；概念未展开 |
-| L42 棱镜 Dieudonné 理论 | 存在 \(\mathcal O_C\) 上 \(p\) 可除群 \(G\) 的函子 \(M(G)\)（自由 \(A_{\mathrm{inf}}\) 模，秩为高）与 \(D(G)\)：\(\varphi(\xi)M\subset\varphi(M)\)，\(M\to D\) 是 \(\theta\) 线性满射、核为 \(\xi M\)，并有正合列 \(0\to\omega_G\to D(G)\to\operatorname{Lie}G^\vee\to0\) | B9 | 较弱 |
-| L43 Fargues 正合性 | 对 \(\mathcal O_C\) 上的 \(p\) 可除群 \(G\) 与 Weil 配对 \(B\)：\(x\in T_pG\otimes\mathcal O_C\) 在 Hodge–Tate 映射 \(T_pG\otimes\mathcal O_C\to\omega_{G^\vee}\) 下为零，当且仅当 \(x\) 与 \(T_pG^\vee\otimes\mathcal O_C\to\omega_G\) 的核正交 | 协体积界 | 忠实 |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L38 de Rham 推出潜半稳定 | 对与 Fontaine 的 \(B_{\mathrm{cris}}\)、\(B_{\mathrm{dR}}\) 相联系的周期环：\(G_K\) 的每个 de Rham 表示都是潜半稳定的 | B2、B7；经 L58、L64、L65 | 忠实；概念未展开 | {{status:classical}} |
+| L39 Bhatt–Scholze（整形式） | \(G_K\) 的晶体表示中每个稳定的 \(\mathbb Z_p\) 格 \(T\) 都由 \((\mathcal O_K)_{\Delta}\) 上的一个棱镜 \(F\) 晶体 \(\mathcal E\) 实现：\(\mathcal E(A_{\mathrm{inf}})\otimes W(C^\flat)\cong W(C^\flat)\otimes T\)，与 \(\varphi\) 和 \(G_K\) 相容；格之间的 \(G_K\) 同态唯一地来自 \(F\) 晶体的同态 | B6；经 L40 | 忠实 | {{status:classical}} |
+| L40 Bhatt–Scholze（格变体） | L39 对系数在有限扩张 \(L/\mathbb Q_p\) 的整数环中的格 | B7 | 忠实 | {{status:classical}} |
+| L41 \(B_{\mathrm{cris}}\) 的性质 | 张量映射、\(\varphi\) 与 \(B_{\mathrm{cris}}\to B_{\mathrm{dR}}\) 都是单射；基本正合序列 \(0\to\mathbb Q_p\to B_{\mathrm{cris}}^{\varphi=1}\to B_{\mathrm{dR}}/B_{\mathrm{dR}}^+\to0\)；\(\varphi-1\) 在 \(\operatorname{Fil}^0\) 上满；\(B_{\mathrm{cris}}\) 是 \((\mathbb Q_p,G_K)\) 正则的 | B6 | 忠实；概念未展开 | {{status:classical}} |
+| L42 棱镜 Dieudonné 理论 | 存在 \(\mathcal O_C\) 上 \(p\) 可除群 \(G\) 的函子 \(M(G)\)（自由 \(A_{\mathrm{inf}}\) 模，秩为高）与 \(D(G)\)：\(\varphi(\xi)M\subset\varphi(M)\)，\(M\to D\) 是 \(\theta\) 线性满射、核为 \(\xi M\)，并有正合列 \(0\to\omega_G\to D(G)\to\operatorname{Lie}G^\vee\to0\) | B9 | 较弱 | {{status:classical}} |
+| L43 Fargues 正合性 | 对 \(\mathcal O_C\) 上的 \(p\) 可除群 \(G\) 与 Weil 配对 \(B\)：\(x\in T_pG\otimes\mathcal O_C\) 在 Hodge–Tate 映射 \(T_pG\otimes\mathcal O_C\to\omega_{G^\vee}\) 下为零，当且仅当 \(x\) 与 \(T_pG^\vee\otimes\mathcal O_C\to\omega_G\) 的核正交 | 协体积界 | 忠实 | {{status:classical}} |
 
 ### 与原陈述的差别
 

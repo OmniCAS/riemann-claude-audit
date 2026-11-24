@@ -2,11 +2,11 @@
 
 这一束是全实域部分 \(\zeta\) 函数在负整数处的值：Siegel–Klingen 的有理性与 Deligne–Ribet 的 \(\ell\) 进同余（[[hecke-characters]]、[[bernoulli-numbers]]），以及用它们证明的一条定制陈述。设 \(F\) 全实，\(\varepsilon\) 是与模 \(\mathfrak f\) 互素的理想上、在射线类上取常值的有理值函数，\(L(s,\varepsilon)=\sum_{(\mathfrak a,\mathfrak f)=1}\varepsilon(\mathfrak a)N\mathfrak a^{-s}\)。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L17 Deligne–Ribet 同余 | 设 \(\ell\) 为素数，\(n\ge1\)，\(\mathfrak f=\ell^n\mathcal O_F\)，\(\varepsilon\) 的值都是 \(\ell\) 整的，\(\mathfrak c\) 与 \(\ell\) 互素，\(k\ge1\)。则 \(L(1-k,\varepsilon)-N\mathfrak c^{\,k}L(1-k,\varepsilon_{\mathfrak c})\in\mathbb Z_{(\ell)}\)，其中 \(\varepsilon_{\mathfrak c}(\mathfrak a)=\varepsilon(\mathfrak c\mathfrak a)\) | 经 L18 | 特殊情形 |
-| L18 Siegel–Klingen 与 Deligne–Ribet | Siegel–Klingen：对任意 \(\mathfrak f\neq0\)，\(L(s,\varepsilon)\) 延拓为 \(\mathbb C\setminus\{1\}\) 上的全纯函数，且对 \(k\ge1\)，\(L(1-k,\varepsilon)\in\mathbb Q\)；与 L17 合取 | 经 L19 | 忠实 |
-| L19 五部分 CM 陈述 | 五个路线自己的命题的合取：类 \(\zeta\) 值的环面分母界、格范数的传递、扭传递、\(\zeta\) 值理想的分母、一个反射性质 | B4 | 定制 |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L17 Deligne–Ribet 同余 | 设 \(\ell\) 为素数，\(n\ge1\)，\(\mathfrak f=\ell^n\mathcal O_F\)，\(\varepsilon\) 的值都是 \(\ell\) 整的，\(\mathfrak c\) 与 \(\ell\) 互素，\(k\ge1\)。则 \(L(1-k,\varepsilon)-N\mathfrak c^{\,k}L(1-k,\varepsilon_{\mathfrak c})\in\mathbb Z_{(\ell)}\)，其中 \(\varepsilon_{\mathfrak c}(\mathfrak a)=\varepsilon(\mathfrak c\mathfrak a)\) | 经 L18 | 特殊情形 | {{status:classical}} |
+| L18 Siegel–Klingen 与 Deligne–Ribet | Siegel–Klingen：对任意 \(\mathfrak f\neq0\)，\(L(s,\varepsilon)\) 延拓为 \(\mathbb C\setminus\{1\}\) 上的全纯函数，且对 \(k\ge1\)，\(L(1-k,\varepsilon)\in\mathbb Q\)；与 L17 合取 | 经 L19 | 忠实 | {{status:classical}} |
+| L19 五部分 CM 陈述 | 五个路线自己的命题的合取：类 \(\zeta\) 值的环面分母界、格范数的传递、扭传递、\(\zeta\) 值理想的分母、一个反射性质 | B4 | 定制 | {{status:unverified}} |
 
 ### 与原陈述的差别
 

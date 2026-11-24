@@ -2,11 +2,11 @@
 
 This bundle is the local–global theory of Hermitian forms; all three items are classical theorems ([[hermitian-forms-local-global]]). Let \(E/F\) be a quadratic extension of number fields or of local fields, \(\bar{\ }\) its non-trivial automorphism, and \(G,G'\in M_r(E)\) non-degenerate Hermitian matrices (\(\bar G^{\mathsf T}=G\)). Write \(G\simeq G'\) if \(G'=P^{\mathsf T}G\bar P\) for some invertible \(P\).
 
-| Item | Statement in the code | Enters the route | Verdict |
-|---|---|---|---|
-| L6 Hasse principle for Hermitian forms | \(E/F\) a quadratic extension of number fields. If \(G\simeq G'\) at every finite and every infinite place of \(F\), then \(G\simeq G'\) over \(E\) | B8 | faithful |
-| L7 local–global classification | (a) \(K\) a non-archimedean local field of characteristic not \(2\), \(L/K\) a quadratic field extension: \(G\simeq G'\) if and only if \(\det G/\det G'\in N_{L/K}(L^\times)\). (b) \(E\) a CM field with totally real subfield \(E^+\): if \(G,G'\) are locally equivalent at every finite place of \(E^+\) and \(\tau(G)\), \(\tau(G')\) are Hermitian-equivalent over \(\mathbb C\) for every complex embedding \(\tau\), then they are globally equivalent | B8 | special case ((b) only for CM fields) |
-| L9 Landherr's theorem | \(E\) a CM field. If \(G\) and \(G'\) have the same signature under every complex embedding and \(\det G'=z\bar z\det G\) with \(z\in E\), then some \(\gamma\in\mathrm{GL}_r(E)\) carries \(G\) to \(G'\) | B9 | special case (CM fields) |
+| Item | Statement in the code | Enters the route | Verdict | Status |
+|---|---|---|---|---|
+| L6 Hasse principle for Hermitian forms | \(E/F\) a quadratic extension of number fields. If \(G\simeq G'\) at every finite and every infinite place of \(F\), then \(G\simeq G'\) over \(E\) | B8 | faithful | {{status:classical}} |
+| L7 local–global classification | (a) \(K\) a non-archimedean local field of characteristic not \(2\), \(L/K\) a quadratic field extension: \(G\simeq G'\) if and only if \(\det G/\det G'\in N_{L/K}(L^\times)\). (b) \(E\) a CM field with totally real subfield \(E^+\): if \(G,G'\) are locally equivalent at every finite place of \(E^+\) and \(\tau(G)\), \(\tau(G')\) are Hermitian-equivalent over \(\mathbb C\) for every complex embedding \(\tau\), then they are globally equivalent | B8 | special case ((b) only for CM fields) | {{status:classical}} |
+| L9 Landherr's theorem | \(E\) a CM field. If \(G\) and \(G'\) have the same signature under every complex embedding and \(\det G'=z\bar z\det G\) with \(z\in E\), then some \(\gamma\in\mathrm{GL}_r(E)\) carries \(G\) to \(G'\) | B9 | special case (CM fields) | {{status:classical}} |
 
 ### Differences from the original statements
 

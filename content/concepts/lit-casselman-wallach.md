@@ -2,15 +2,15 @@
 
 这一束是实约化群表示论中把 Hilbert 空间表示、光滑表示与 Harish-Chandra 模连起来的七条：Casselman–Wallach 定理、Dixmier–Malliavin 分解、整体化、Harish-Chandra 的解析性与 Harish-Chandra 模、\(K\) 有限向量，以及 Schur 正交关系（[[discrete-series]]）。记号同 [[lit-discrete-series-classification]]；\(\mathfrak g\) 为 Lie 代数，\(V_K\) 为 \(K\) 有限向量。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L106 Casselman–Wallach | \(\sigma\) 为 \(\mathrm U_\varepsilon\) 的不可约酉表示，\(E\) 为中等增长的光滑 Fréchet 表示，\(T_0\colon\sigma_K\to E\) 为 \((\mathfrak g,K)\) 映射：\(T_0\) 唯一地延拓为光滑向量上的连续 \(G\) 映射，像闭，并有 Sobolev 范数的控制 | B7、B8 | 特殊情形 |
-| L114 Dixmier–Malliavin | \(G\) 是 \(\mathrm{GL}_n(\mathbb C)\) 的闭子群：每个 \(f\in C_c^\infty(G)\) 是有限个卷积 \(g_i*h_i\) 之和，\(g_i\) 的支集在给定的单位邻域内 | B5、B7、B8 | 特殊情形 |
-| L116 整体化 | \(\mathrm U(p,q)\) 的容许表示：闭子表示与 \((\mathfrak g,K)\) 子模对应；无穷小等价的刻画 | B8 | 特殊情形 |
-| L117 Harish-Chandra 解析性 | \(\mathrm U(p,q)\) 的容许表示： \(K\) 有限矩阵系数是解析的；相应的子模稠密 | B5、B7 | 特殊情形 |
-| L118 Harish-Chandra 模 | 对 \(\mathrm U(p,q)\) 的群数据：不可约酉表示的 \(K\) 有限向量构成 Harish-Chandra 模，\(K\) 有限向量的轨道映射解析 | B7、B8 | 特殊情形 |
-| L120 \(K\) 有限向量 | \(\mathrm U_\varepsilon\) 的不可约酉表示：容许；\(K\) 有限向量的轨道映射解析，\(V_K\) 稠密、\(\mathfrak g\) 稳定，作为 \((\mathfrak g,K)\) 模代数不可约 | B8 | 特殊情形 |
-| L121 Schur 正交 | \(G\) 局部紧、单模，\(\pi\) 不可约酉，且有一个非零的平方可积矩阵系数：则全部矩阵系数平方可积，存在 \(d>0\) 使 \(\int_G\langle w,\pi(g)v\rangle\overline{\langle w',\pi(g)v'\rangle}\,dg=\langle v',v\rangle\langle w,w'\rangle/d\) | B7、B8 | 忠实 |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L106 Casselman–Wallach | \(\sigma\) 为 \(\mathrm U_\varepsilon\) 的不可约酉表示，\(E\) 为中等增长的光滑 Fréchet 表示，\(T_0\colon\sigma_K\to E\) 为 \((\mathfrak g,K)\) 映射：\(T_0\) 唯一地延拓为光滑向量上的连续 \(G\) 映射，像闭，并有 Sobolev 范数的控制 | B7、B8 | 特殊情形 | {{status:classical}} |
+| L114 Dixmier–Malliavin | \(G\) 是 \(\mathrm{GL}_n(\mathbb C)\) 的闭子群：每个 \(f\in C_c^\infty(G)\) 是有限个卷积 \(g_i*h_i\) 之和，\(g_i\) 的支集在给定的单位邻域内 | B5、B7、B8 | 特殊情形 | {{status:classical}} |
+| L116 整体化 | \(\mathrm U(p,q)\) 的容许表示：闭子表示与 \((\mathfrak g,K)\) 子模对应；无穷小等价的刻画 | B8 | 特殊情形 | {{status:classical}} |
+| L117 Harish-Chandra 解析性 | \(\mathrm U(p,q)\) 的容许表示： \(K\) 有限矩阵系数是解析的；相应的子模稠密 | B5、B7 | 特殊情形 | {{status:classical}} |
+| L118 Harish-Chandra 模 | 对 \(\mathrm U(p,q)\) 的群数据：不可约酉表示的 \(K\) 有限向量构成 Harish-Chandra 模，\(K\) 有限向量的轨道映射解析 | B7、B8 | 特殊情形 | {{status:classical}} |
+| L120 \(K\) 有限向量 | \(\mathrm U_\varepsilon\) 的不可约酉表示：容许；\(K\) 有限向量的轨道映射解析，\(V_K\) 稠密、\(\mathfrak g\) 稳定，作为 \((\mathfrak g,K)\) 模代数不可约 | B8 | 特殊情形 | {{status:classical}} |
+| L121 Schur 正交 | \(G\) 局部紧、单模，\(\pi\) 不可约酉，且有一个非零的平方可积矩阵系数：则全部矩阵系数平方可积，存在 \(d>0\) 使 \(\int_G\langle w,\pi(g)v\rangle\overline{\langle w',\pi(g)v'\rangle}\,dg=\langle v',v\rangle\langle w,w'\rangle/d\) | B7、B8 | 忠实 | {{status:classical}} |
 
 ### 与原陈述的差别
 

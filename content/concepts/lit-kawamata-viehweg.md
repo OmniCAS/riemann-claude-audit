@@ -4,13 +4,13 @@
 
 设 \(X\) 是 \(\mathbb C\) 上 \(n\) 维正规射影簇，\(\Delta\) 是有效 \(\mathbb Q\) 除子，某个 \(m(K_X+\Delta)\) 是 Cartier 除子。对 \(X\) 之上的素除子 \(E\)（在某个双有理模型 \(f\colon Y\to X\) 上），由 \(K_Y=f^*(K_X+\Delta)+\sum_Ea(E)E\) 定义**偏差** \(a(E)\)。若中心经过 \(x\) 的每个 \(E\) 都有 \(a(E)>-1\)，称偶对 \((X,\Delta)\) 在 \(x\) 处 **klt**；若都有 \(a(E)\ge-1\)，称为 **lc**。不是 klt 的点构成闭集，即非 klt 轨迹；它是乘子理想 \(\mathcal J(X,\Delta)\) 的零点集。代数形式的 Nadel 消没定理说：若 \(N\) 是线丛，\(N-(K_X+\Delta)\) 是 nef 且 big 的，则对 \(i>0\) 有 \(H^i(X,N\otimes\mathcal J(X,\Delta))=0\)。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L178 Kawamata–Viehweg 消没 | \(k\) 代数闭、特征零，\(X/k\) 是 \(D\) 维光滑射影整概形，\(K\) 是典范丛，\(N\) nef 且 big：对 \(q>0\) 有 \(H^q(X,K\otimes N)=0\) | B9 | 忠实；概念未展开 |
-| L181 nef 线丛的数值性质 | \(k\) 代数闭，\(X/k\) 射影，维数 \(D\)：(i) nef 线丛 \(N_1,\dots,N_D\) 的相交数非负；(ii) \(X\) 整时，nef 的 \(N\) 为 big 当且仅当 \((N^D)>0\)；(iii) nef 的 \(L\) 满足 \(h^0(L^m)=\frac{(L^D)}{D!}m^D+O(m^{D-1})\) | B9；经 L172 | 忠实 |
-| L180 Nadel 消没与孤立的非 klt 点 | (i) \(X,\Delta,m\) 如上，\(M_0\) nef 且 big，\(r>0\)，线丛 \(N\) 与 \(K_X+\Delta+\tfrac1rM_0\) 数值等价：存在理想层 \(J\)，零点集恰为 \((X,\Delta)\) 的非 klt 轨迹，并且对 \(i>0\) 有 \(H^i(X,J\otimes N)=0\)。(ii) \((X,\Delta)\) 处处 klt，\(N_0\) nef 且 big，\(x\) 是闭点，\(c_e>0\)（\(1\le e\le n\)）使经过 \(x\) 的每个 \(e\) 维子簇 \(Z\) 都有 \((N_0^e\cdot Z)>(rc_e)^e\)，且 \(\sum_ee/c_e\le1\)：存在 \(m>0\) 与有效 Cartier 除子 \(D_0\equiv\tfrac mrN_0\)，使在 \(x\) 的某个邻域里 \((X,\Delta+\tfrac1mD_0)\) 是 lc 的，在 \(x\) 以外 klt，在 \(x\) 处不是 klt | B9 | 较弱（第一部分） |
-| L179 \(L^2\) 延拓 | \(Y\) 是 \(n\) 维紧复流形，带一个正线丛；\(L,E\) 是带度量的线丛，\(L\) 的截面 \(s_1,\dots,s_n\) 只有有限个公共零点 \(P\)，在那里 Jacobi 行列式 \(J_s(P)\neq0\)，且 \(|s|^2\le1\)；令 \(\psi=n\log|s|^2\)。若对 \(\alpha\in[1,1+\delta]\)，\(E\) 的度量的曲率加上 \(\alpha\,i\partial\bar\partial\psi\) 在零点之外半正，则零点上的每个函数 \(f\) 都延拓为 \(K_Y\otimes E\) 的截面 \(F\)，并且 \(\int_Y\frac{2^n}{1+\delta^2\psi^2}|F|^2e^{-\psi}\) 不超过 \(\frac{34}{\delta}\cdot\frac{2^{n+1}\pi^n}{(n-1)!}\) 乘以 \(f(P)/J_s(P)\) 的加权平方和 | B9 | 特殊情形 |
-| L182 点分离 | \(X\) 如上，\((X,\Delta)\) 处处 klt，\(N_0\) nef 且 big，线丛 \(M\) 与 \(K_X+\Delta+\tfrac1rN_0\) 数值等价，\(x_1\neq x_2\) 是闭点，\(c_e>0\) 使经过 \(x_1\) 或 \(x_2\) 的每个 \(e\) 维子簇 \(Z\) 都有 \((N_0^e\cdot Z)>(rc_e)^e\)，且 \(\sum_e2^{1/e}e/c_e\le1\)：\(M\) 有一个截面恰在 \(x_1,x_2\) 中的一个点为零 | 协体积界 | 较弱 |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L178 Kawamata–Viehweg 消没 | \(k\) 代数闭、特征零，\(X/k\) 是 \(D\) 维光滑射影整概形，\(K\) 是典范丛，\(N\) nef 且 big：对 \(q>0\) 有 \(H^q(X,K\otimes N)=0\) | B9 | 忠实；概念未展开 | {{status:classical}} |
+| L181 nef 线丛的数值性质 | \(k\) 代数闭，\(X/k\) 射影，维数 \(D\)：(i) nef 线丛 \(N_1,\dots,N_D\) 的相交数非负；(ii) \(X\) 整时，nef 的 \(N\) 为 big 当且仅当 \((N^D)>0\)；(iii) nef 的 \(L\) 满足 \(h^0(L^m)=\frac{(L^D)}{D!}m^D+O(m^{D-1})\) | B9；经 L172 | 忠实 | {{status:classical}} |
+| L180 Nadel 消没与孤立的非 klt 点 | (i) \(X,\Delta,m\) 如上，\(M_0\) nef 且 big，\(r>0\)，线丛 \(N\) 与 \(K_X+\Delta+\tfrac1rM_0\) 数值等价：存在理想层 \(J\)，零点集恰为 \((X,\Delta)\) 的非 klt 轨迹，并且对 \(i>0\) 有 \(H^i(X,J\otimes N)=0\)。(ii) \((X,\Delta)\) 处处 klt，\(N_0\) nef 且 big，\(x\) 是闭点，\(c_e>0\)（\(1\le e\le n\)）使经过 \(x\) 的每个 \(e\) 维子簇 \(Z\) 都有 \((N_0^e\cdot Z)>(rc_e)^e\)，且 \(\sum_ee/c_e\le1\)：存在 \(m>0\) 与有效 Cartier 除子 \(D_0\equiv\tfrac mrN_0\)，使在 \(x\) 的某个邻域里 \((X,\Delta+\tfrac1mD_0)\) 是 lc 的，在 \(x\) 以外 klt，在 \(x\) 处不是 klt | B9 | 较弱（第一部分） | {{status:classical}} |
+| L179 \(L^2\) 延拓 | \(Y\) 是 \(n\) 维紧复流形，带一个正线丛；\(L,E\) 是带度量的线丛，\(L\) 的截面 \(s_1,\dots,s_n\) 只有有限个公共零点 \(P\)，在那里 Jacobi 行列式 \(J_s(P)\neq0\)，且 \(|s|^2\le1\)；令 \(\psi=n\log|s|^2\)。若对 \(\alpha\in[1,1+\delta]\)，\(E\) 的度量的曲率加上 \(\alpha\,i\partial\bar\partial\psi\) 在零点之外半正，则零点上的每个函数 \(f\) 都延拓为 \(K_Y\otimes E\) 的截面 \(F\)，并且 \(\int_Y\frac{2^n}{1+\delta^2\psi^2}|F|^2e^{-\psi}\) 不超过 \(\frac{34}{\delta}\cdot\frac{2^{n+1}\pi^n}{(n-1)!}\) 乘以 \(f(P)/J_s(P)\) 的加权平方和 | B9 | 特殊情形 | {{status:classical}} |
+| L182 点分离 | \(X\) 如上，\((X,\Delta)\) 处处 klt，\(N_0\) nef 且 big，线丛 \(M\) 与 \(K_X+\Delta+\tfrac1rN_0\) 数值等价，\(x_1\neq x_2\) 是闭点，\(c_e>0\) 使经过 \(x_1\) 或 \(x_2\) 的每个 \(e\) 维子簇 \(Z\) 都有 \((N_0^e\cdot Z)>(rc_e)^e\)，且 \(\sum_e2^{1/e}e/c_e\le1\)：\(M\) 有一个截面恰在 \(x_1,x_2\) 中的一个点为零 | 协体积界 | 较弱 | {{status:classical}} |
 
 ### 与原陈述的差别
 

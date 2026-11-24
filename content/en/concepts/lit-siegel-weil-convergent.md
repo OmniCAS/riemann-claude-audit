@@ -2,21 +2,21 @@
 
 This bundle holds the global tools of the theta correspondence: continuation of Siegel Eisenstein series, the doubling method, several forms of the Siegel–Weil formula, convergence of theta integrals, the Rallis inner product formula, as well as the only trivial slot of the code and the bespoke statement L141 that the final implication reads directly ([[siegel-weil-formula]], [[siegel-eisenstein-series]], [[rallis-inner-product-formula]]). Let \(E/F\) be a CM extension, \(V\) a Hermitian space of rank \(m\) over \(E\), \(W\) a skew-Hermitian space of rank \(n\), \(r\) the Witt index of \(V\); let \(E(g,s,\Phi)\) be the Siegel Eisenstein series on \(\mathrm U(n,n)\) made from a section \(\Phi\) of the Weil representation, \(I(g,\Phi)\) the theta integral, and \(s_0=\tfrac{m-n}2\). Weil's convergence condition is \(r=0\) or \(m-r>n\).
 
-| Item | Statement in the code | Enters the route | Verdict |
-|---|---|---|---|
-| L122 continuation of Siegel Eisenstein series | for sections of a degenerate principal series on the doubled space, \(E(g,s)\) continues meromorphically and becomes regular at each point after multiplication by \((s-s_0)^k\) | B7; through L123 | weaker |
-| L139 Siegel Eisenstein series (half-plane) | \(E(g,s)\) converges and is holomorphic in some right half-plane; at each point, after multiplication by \((s-s_0)^k\), it is holomorphic against given growth functionals | through L141 | weaker |
-| L123 the doubling method | three conjuncts: the conclusion of L122; the true proposition; the unfolding identity of the doubling integral (for large \(\operatorname{Re}s\)) and continuation of the local zeta integrals | B5, B7, B8; through L130 | weaker (with a trivial conjunct) |
-| L98 the unramified doubling integral | characteristic zero, \(\pi\) an unramified representation of \(\mathrm{GL}_n\) with Satake parameter \(\alpha\): \(\int f_s(\iota(g,1))\omega_\pi(g)\,dg=L(s+\tfrac12,\pi)L(s+\tfrac12,\pi^\vee)/d_n(s)\) | B5, B7, B8 | faithful |
-| L129 convergence of theta integrals | under Weil's convergence condition the theta integral converges absolutely | through L130 | special case |
-| L128 Siegel–Weil in the convergent range | for \(m<\dim\le2m\) under the convergence condition, the theta integral is integrable and \(E(g,s_0,\Phi)=I(g,\Phi)\) | B7; through L130 | special case |
-| L142 Siegel–Weil in the convergent range (second form) | the same conclusion, in another notation | B7 | special case |
-| L133 Siegel–Weil in the Schrödinger model | in the convergent range, the holomorphic value at \(s_0\) of the Eisenstein series of a Fock vector equals the theta integral | B7 | special case |
-| L138 Siegel–Weil in Weil's range | the theta integral is bounded by a continuous seminorm; when \(2\dim V_A<\dim V_B\) the Eisenstein series converges absolutely and equals the theta mean | B5, B7, B8 | special case |
-| L140 definite Siegel–Weil | one side definite (\(\min(r,s)=0\)), \(K\)-finite sections: \(E(g,s_0,\Phi)=c\cdot I(g,\Phi)\) with \(c=1\) (\(n<m\)) or \(2\) | through L141 | special case |
-| L130 the Rallis inner product formula | in the convergent range, the Petersson inner product of theta lifts equals the value at \(s_0\) of the doubling zeta integral (divided by the volume of the quotient for \(\mathrm U(W)\)) | B8 | special case |
-| L132 the first trivial slot | named simple pole of the Siegel Eisenstein series; the statement is "true" | B7 | trivial slot |
-| L141 agreement of theta integrals and local matching | after removing a hyperbolic plane, matching theta integrals on the two unitary dual pairs differ by a non-zero constant, and the local data can be matched | final implication | bespoke |
+| Item | Statement in the code | Enters the route | Verdict | Status |
+|---|---|---|---|---|
+| L122 continuation of Siegel Eisenstein series | for sections of a degenerate principal series on the doubled space, \(E(g,s)\) continues meromorphically and becomes regular at each point after multiplication by \((s-s_0)^k\) | B7; through L123 | weaker | {{status:classical}} |
+| L139 Siegel Eisenstein series (half-plane) | \(E(g,s)\) converges and is holomorphic in some right half-plane; at each point, after multiplication by \((s-s_0)^k\), it is holomorphic against given growth functionals | through L141 | weaker | {{status:classical}} |
+| L123 the doubling method | three conjuncts: the conclusion of L122; the true proposition; the unfolding identity of the doubling integral (for large \(\operatorname{Re}s\)) and continuation of the local zeta integrals | B5, B7, B8; through L130 | weaker (with a trivial conjunct) | {{status:classical}} |
+| L98 the unramified doubling integral | characteristic zero, \(\pi\) an unramified representation of \(\mathrm{GL}_n\) with Satake parameter \(\alpha\): \(\int f_s(\iota(g,1))\omega_\pi(g)\,dg=L(s+\tfrac12,\pi)L(s+\tfrac12,\pi^\vee)/d_n(s)\) | B5, B7, B8 | faithful | {{status:classical}} |
+| L129 convergence of theta integrals | under Weil's convergence condition the theta integral converges absolutely | through L130 | special case | {{status:classical}} |
+| L128 Siegel–Weil in the convergent range | for \(m<\dim\le2m\) under the convergence condition, the theta integral is integrable and \(E(g,s_0,\Phi)=I(g,\Phi)\) | B7; through L130 | special case | {{status:classical}} |
+| L142 Siegel–Weil in the convergent range (second form) | the same conclusion, in another notation | B7 | special case | {{status:classical}} |
+| L133 Siegel–Weil in the Schrödinger model | in the convergent range, the holomorphic value at \(s_0\) of the Eisenstein series of a Fock vector equals the theta integral | B7 | special case | {{status:classical}} |
+| L138 Siegel–Weil in Weil's range | the theta integral is bounded by a continuous seminorm; when \(2\dim V_A<\dim V_B\) the Eisenstein series converges absolutely and equals the theta mean | B5, B7, B8 | special case | {{status:classical}} |
+| L140 definite Siegel–Weil | one side definite (\(\min(r,s)=0\)), \(K\)-finite sections: \(E(g,s_0,\Phi)=c\cdot I(g,\Phi)\) with \(c=1\) (\(n<m\)) or \(2\) | through L141 | special case | {{status:classical}} |
+| L130 the Rallis inner product formula | in the convergent range, the Petersson inner product of theta lifts equals the value at \(s_0\) of the doubling zeta integral (divided by the volume of the quotient for \(\mathrm U(W)\)) | B8 | special case | {{status:classical}} |
+| L132 the first trivial slot | named simple pole of the Siegel Eisenstein series; the statement is "true" | B7 | trivial slot |  |
+| L141 agreement of theta integrals and local matching | after removing a hyperbolic plane, matching theta integrals on the two unitary dual pairs differ by a non-zero constant, and the local data can be matched | final implication | bespoke | {{status:unverified}} |
 
 ### Differences from the original statements
 

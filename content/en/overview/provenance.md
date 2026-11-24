@@ -11,7 +11,7 @@ This chapter describes only how the source was obtained and pinned; the URLs and
 
 ## No commit identifier
 
-The source was published as a tar package without a git commit identifier; all timestamps inside the tar are epoch 0 {{status:code-review}}. The first commit of the community repository is identical to the archive, and later commits are a clean-up ([the original code and the community version](#/community-version)) {{status:code-review}}.
+The source was published as a tar package without a git commit identifier; all timestamps inside the tar are epoch 0 {{status:code-review}}. The first commit of the community repository is identical to the archive, and later commits are a clean-up ([the original code and the community version](#/community-version)) {{status:code-review}}. The source was released without a licence; the community discussion reports that the author has been contacted and is preparing one, so until then redistribution is legally doubtful. This book therefore links to the source and does not host it.
 
 ## Known mirrors
 
@@ -79,3 +79,5 @@ The joined hash agrees character for character with the value given in the MIT r
 | Our lean4export | tag v4.33.0, commit `15f6055e` |
 | lean4lean in the MIT record | `67f63b0c` |
 | `lake comparator` in the MIT record | v4.36.0 |
+
+- The state of the licence: the main thread on Zulip ([zulip-main](#/paper/zulip-main)).

@@ -2,11 +2,11 @@
 
 这一束是 \(p\) 进 \(\mathrm{GL}_n\) 的酉表示与缓增表示的三条：酉表示之积不可约，缓增表示是平方可积表示之积，以及一般酉表示的分类（[[zelevinsky-segments]]、[[smooth-representations]]）。记号同 [[lit-zelevinsky-polynomial-ring]]。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L70 酉乘积不可约 | \(\pi_1,\pi_2\) 光滑、不可约、可酉化：\(\pi_1\times\pi_2\) 不可约 | B1、B7、B8 | 忠实 |
-| L88 缓增表示 | \(\pi\) 不可约：\(\pi\) 缓增当且仅当 \(\pi\cong\delta_1\times\cdots\times\delta_h\)，诸 \(\delta_i\) 平方可积 | B1 | 特殊情形（特征零） |
-| L91 一般酉对偶 | \(\pi\) 不可约、可酉化且一般：\(\pi\) 是平方可积表示与补序列 \(\delta\nu^{\alpha}\times\delta\nu^{-\alpha}\)（\(0<\alpha<\tfrac12\)）之积 | B7 | 较弱（一个方向，特征零） |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L70 酉乘积不可约 | \(\pi_1,\pi_2\) 光滑、不可约、可酉化：\(\pi_1\times\pi_2\) 不可约 | B1、B7、B8 | 忠实 | {{status:classical}} |
+| L88 缓增表示 | \(\pi\) 不可约：\(\pi\) 缓增当且仅当 \(\pi\cong\delta_1\times\cdots\times\delta_h\)，诸 \(\delta_i\) 平方可积 | B1 | 特殊情形（特征零） | {{status:classical}} |
+| L91 一般酉对偶 | \(\pi\) 不可约、可酉化且一般：\(\pi\) 是平方可积表示与补序列 \(\delta\nu^{\alpha}\times\delta\nu^{-\alpha}\)（\(0<\alpha<\tfrac12\)）之积 | B7 | 较弱（一个方向，特征零） | {{status:classical}} |
 
 ### 与原陈述的差别
 

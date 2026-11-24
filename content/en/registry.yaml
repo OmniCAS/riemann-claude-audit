@@ -1113,7 +1113,7 @@ concepts:
     summary: If some subclass has design existence (with smoothness and good-twist conditions), the subclass satisfies (HV) and the nine link conditions are closed on the design class, then the family class contains tied families satisfying (TC), with \(C_{\mathrm{abs}}=2\), \(C_0=3\), \(e_D=2\), \(e_L=0\); the bound \(x^{1/2+9\varepsilon}\) on the window then follows from the conditional form (I).
     plan: Give the proof (conjoin the nine closed conditions, take a large enough family, derive (DB), (LDIV), \((L\mu)\), (GI) and (TC) in turn), and explain how the choice of parameters gives the final exponent \(1/2 + 9\varepsilon\).
   literature-module:
-    summary: The classical theorems used by the final implication are written as named propositions and proved once each in one module, which defines the open literature statements \(O\), proves 185 literature theorems of the form \(O\Rightarrow S\) (only 8 of which use \(O\)), packs them into nine bundles and finally proves the final implication; on the (V) side a separate construction brings in the rank-\(n\) literature hypothesis and the extended hypothesis list, mostly restating the 185, with four statements of the CM group that are not among them; the earlier local, automorphic and complex-multiplication hypothesis bundles and their conjunction are never built.
+    summary: 'The classical theorems used by the final implication are written as named propositions and each is proved once in one module: the module defines the open literature statements \(O\), proves 185 literature theorems of the form \(O\Rightarrow S\) (only 8 of which use \(O\)), packs them into nine bundles and proves the final implication; on the side of (V) a separate construction brings in the rank-\(n\) literature hypothesis and the extended list of hypotheses. Of the 185, 79 are faithful, 80 special cases, 19 weaker, 5 bespoke, 1 a trivial slot and 1 undetermined; 9 rest on notions that were not unfolded.'
     plan: Explain the structure of the module and the fact that literature results are proved propositions rather than axioms, why this makes the final theorem unconditional, and why the faithfulness of names still needs to be examined one by one.
   open-literature-statements:
     summary: \(O\) is the conjunction of (LG), \((\mathrm{LLC}^{-})\) and (LG); the proof of the final implication \(O\wedge(\mathrm V)\Rightarrow(\mathrm{ZF}^{*})\) applies a consumption lemma to seven arguments (the unitary-group hypothesis bundle, the theta local inputs, the two halves of L141, the covolume bound deduced from fifteen inputs, L85 and (V)), and on the final route \(O\) and (V) are filled by the proofs of (LG) and \((\mathrm{LLC}^{-})\).
@@ -1211,9 +1211,6 @@ concepts:
   lit-resolution-char-zero:
     summary: Resolution of singularities in characteristic zero without the assertion that the centres are smooth (L185, weaker), principalisation with a simple normal crossings boundary (L184, faithful) and for smooth projective varieties (L176, a special case), Grothendieck's formal algebraisation (L177) and GAGA for sections (L183); L184 and L185 enter the covolume bound directly, and L176 is used to prove arithmetic Hilbert–Samuel.
     plan: State the formal content of (L185) next to the classical theorem it models, compare the two (judged faithful in a preliminary reading), and say which bundle it enters and where the argument uses it.
-  top-level-chain:
-    summary: riemannHypothesis:=rhOfAll, \(\mathrm{rhOfAll}:=rh_of_{\mathrm{every}}\) allChi, allChi:=everyCharacter, and everyCharacter consists of the weak local–global statement, the partial local Langlands statement and the \(\text{Ш}\) window bound.
-    plan: Show the Lean code of the chain line by line and map it to the parts of this book.
   lean-correspondence:
     summary: "The data file content/lean-links.jsonl records line by line, in the literature-links format (version 1.0.2), the correspondence between statements of this book and Lean declarations of the original code, with the relations exactMatch, closeMatch and this book's extension misnamed (in name only); as of 2026-11-24 it has 171 annotations on 91 pages and 165 declarations."
     plan: State the format of the data file, the three relations, the coverage and the checks, and give the counts by relation; do not repeat the individual correspondences of the file.
@@ -1232,9 +1229,6 @@ concepts:
   joint-statement:
     summary: The joint statement on the community blog, endorsed by the Lean FRO and the Mathlib Initiative, reports the checks along the four questions and calls the proof correct; it lists the official kernel as having checked the full export and says many reproduced the export, saying more than the verification record (this book follows the record); whether to wait for lake comparator (the “gold standard”) and the use of the communities' name were both debated.
     plan: Summarise the statement, its endorsers and the objections raised in the discussion, without judging its conclusion.
-  other-expositions:
-    summary: 'There are also several AI-assisted guides and drafts, each covering one part: an expert guide for the \(\zeta\) case only, a guide that gives files and line numbers step by step and lists the “no literature” statements, a long guide explaining the mathematical logic, a literature attribution note, an architecture guide and a bilingual popular book, none of which has been reviewed.'
-    plan: Tabulate each text's coverage, how it refers to the code, its licence and its use, and explain how disagreements between texts are presented side by side.
   accounts-discrepancies:
     summary: 'All divergences between the manuscript, the public reconstructions and the code recorded while writing the proof route: 74 in batches 1–5 and 6 so far in batch 6. Each row records where it is, the declaration it rests on, who found it, whether it was checked in the code, the verdict from the code, and whether the manuscript was changed and in which commit; of the first 74 the manuscript was corrected for 69, item 5 of batch 3 (the partner map) was withdrawn, and batch 6 is not yet taken up. Verdicts on whether something is on the route are traces of callers by name, not computed dependency closures.'
     plan: Tabulate each discrepancy with each account's position, marking the items not yet verified in the source by this book.
@@ -1247,9 +1241,6 @@ concepts:
   unpublished-long-text:
     summary: The announcement says the AI-generated text exceeds 250,000 pages; the author released only the Lean, and the text has not been published. All existing natural-language texts were written afterwards by using AI to read the formal proof back; such readings can be wrong, and the guarantee of the formal proof does not transfer to them. A GRH proof attempt of about 940 pages released the same day follows an unrelated route.
     plan: Record this fact and the community's conjecture, and explain that the only “official complete proof” for this book is the Lean archive itself.
-  attribution-citation:
-    summary: There are no citations anywhere in the Lean code, the attribution of the existing results used in the proof needs to be supplied, and the literature attribution note and the community's literature-link convention are doing this.
-    plan: Explain the attribution problem and the existing remedies, and how this book handles it in the sources of concept pages.
   ten-no-reference-statements:
     summary: 'A code-map guide lists ten statements of the chain for which it knows no reference; this page gives the exact statement of each, its use on the route and its page in the book: the balance identity with the window inequality at a point, proportionality of theta integrals, the seesaw along the chain, integrality of the corrected theta kernels, near-orthogonality, the cost bound for all lifts of a word, the loss at the twisted places, mean heights in signature \((p,q)\), the summed congruence bound for plus parts, and effective finiteness of \(H^2\). Only item 1 has a complete proof in the book.'
     plan: List the ten statements one by one with their place in this book, their declaration names in the development and their status; record also the three ideas that the reconstructions agree have no precedent (a chain of theta lifts in place of multiplicity, the choice of its length, the weak form of Vandiver's conjecture).
@@ -1298,9 +1289,6 @@ concepts:
   dependency-cone:
     summary: The dependency cone of a theorem is the set of all constants used recursively by its type and value, unlike the file import closure; the dominator tree on it tells a reader which parts can be understood as wholes. What lies outside the cone is mathematically unneeded for this proof; whether it is deletable is another matter, since macros, tactics and simp sets lie in no cone but are needed to build.
     plan: Define the dependency cone and how to compute it, and explain why a preliminary reading recommends computing it first to narrow the human audit.
-  proof-irrelevance:
-    summary: In Lean any two proofs of the same proposition are definitionally equal, so “a proof, however long and ugly, is still a proof”, and deduplication in the export also relies on this.
-    plan: Explain proof irrelevance and what it means for discussions of proof quality.
   kernel-soundness-bugs:
     summary: In the summer of 2026 a bug hunt using AI found several soundness problems in Lean's kernel and runtime. The v4.33.1 pinned by the archive contains the kernel fixes but not the runtime fixes of 4.34.1, so a successful build with it counts only as limited evidence; the judging is left to the kernel of v4.36.0 and to independent checkers.
     plan: Outline the timeline of the bug and its fix, and explain why independent checkers reduce this kind of risk.
@@ -1310,18 +1298,9 @@ concepts:
   formal-conjectures-statements:
     summary: 'The comparator splits a check into a challenge that imports only Mathlib and an untrusted solution; only the challenge has to be read by a person. Using an independently written statement as the challenge cross-checks faithfulness: the primitive-character statement has a machine proof of equivalence with a GRH statement written a year earlier, and one report says a con-leche comparison with them as challenge passes.'
     plan: Introduce such libraries and record the result of a comparison using their GRH statement as the challenge.
-  source-archive:
-    summary: The source is released in 14 volumes, 239,275,554 bytes after concatenation, with the SHA-256 agreeing verbatim with the value given in the third-party verification record; all timestamps in the tar are set to epoch 0, and there is no git commit hash and no licence.
-    plan: List the sizes and hashes of the announcement, the archive and the user-supplied file, and explain that the match means this book read exactly the code checked by third parties.
   toolchain-mathlib-pin:
     summary: The archive pins Lean v4.33.1 and the Mathlib commit of tag v4.33.1 (one commit on v4.33.0 changing only the toolchain file), with all transitive dependencies on the official repositories; the Mathlib files built agree byte for byte with the official cache. The checking tools span two versions; the export tool is compiled with v4.33.1, while lake comparator and its bundled checkers belong to v4.36.0.
     plan: List the commits of all dependencies, and explain the timeline of the kernel bug and its fix and what it means for this development.
-  license-status:
-    summary: The source was released without a licence, the community reportedly contacted the author and the author is preparing a licence, so redistribution is legally in doubt.
-    plan: Record the status, and explain that this book therefore links to rather than hosts the source and the PDFs.
-  community-repo-version:
-    summary: The first commit of the community repository is the archived lean directory as it stands; the PRs merged afterwards delete files the proof does not use, shorten proofs, and upgrade to Lean v4.36 and the module system, with the five statements unchanged verbatim.
-    plan: Give the commits and statistics of the changes, explain which versions have been checked, why the port needs to be checked again, and the difference between the frozen original repository and the cleaned one.
   build-configuration:
     summary: 'The declarative lakefile.toml executes no code: moreLeanArgs has only --tstack, leanOptions turns off automatic implicits and raises resource limits, and the only dependency, Mathlib, is pinned at tag v4.33.1; eleven libraries are delimited by directory. The archive has 175,187 files and 17,374,215 lines without comments, with 818,755 theorem declarations and 242,067 definition-like declarations.'
     plan: Show the configuration file and explain why it executes no arbitrary code.
@@ -1360,8 +1339,6 @@ sources:
   Lean 社区文档: Lean community documentation
   Mathlib 文档: Mathlib documentation
   待补出处: Sources to be added
-  本书导读：唯一的深部陈述: 'Guide: The single deep statement'
-  本书导读：来源、版本与哈希: 'Guide: Sources, versions and hashes'
   本书导读：核验现状：措辞、争议与三种状态: 'Guide: State of the checks: wording, disputes and the three states'
   标准教材: Standard textbooks
 source_prefixes:

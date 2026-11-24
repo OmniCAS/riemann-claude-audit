@@ -32,9 +32,25 @@ On the axis of machine checking, all 175,187 modules of the development have bui
 | [seesaw identities and integral structures](#/book/part-seesaw) | the seesaw identity along the chain (given the internal package PC-4); theta kernels at CM points; descent of integral forms | | agreement of theta integrals; separation of functionals; kits and the assembly of families | not traced |
 | [auxiliary primes and host fields](#/book/part-host) | the prime number theorem in progressions to large moduli in relative-error form (derived from published statements); Jacobi sums; the mean square; zero density in boxes; the tail; the engine theorem; existence of good pairs of primes; the real box; existence of host fields; the supply of hosts and the \(\text{Ш}\) budget (given (V)) | | one combinatorial statement among the conditions for good hosts; the line-by-line comparison of load-bearing point (A) with the written proofs | not traced |
 | [assembly](#/book/part-assembly) | the gap bound; the Fourier dictionary; kept and bounded characters; the core inequality; the window inequality at a point and on families (I); the assembly theorem; the representation by Hermitian forms (HR); the top condition implies (ZF); (G), (V), (H) imply (ZF); the logic of the assembly of the deep statement | the shape theorem, read only as a dispatch to nine inputs | the construction of the tied-chain witnesses in the global link; load-bearing point (C); the top condition (T) | not traced |
-| [classical theorems formalised](#/book/part-literature) | | preliminary verdicts comparing names with the literature | the statement-by-statement comparison with the literature, mostly not yet done | not traced |
+| [classical theorems formalised](#/book/part-literature) | | preliminary verdicts on the 185 items, comparing names with the literature | the six bespoke and undetermined items (see the verdict statistics below); for the others, the full comparison with the literature (definitions unfolded to Mathlib) is not yet done | not traced |
 
 So on the axis of written proof the route as a whole is not traced; the complete proofs are concentrated at the two ends, the analytic end and the assembly, while the geometric core in between depends on statements not yet traced.
+
+### Classical theorems formalised: verdict statistics
+
+The part [classical theorems formalised](#/book/part-literature) gives a verdict on each of the 185 literature theorems ([[literature-module]], [[bespoke-notions-caveat]]). It measures how many places of the route rest on the code's own statement rather than only on the literature: for the 178 items judged faithful, special case or weaker, a reader who accepts the literature can replace the proof in the code by a citation; for the 6 items judged bespoke or undetermined, the route rests on the code's own statement and proof; the 1 trivial slot carries no content.
+
+| Verdict | Count | Of these, notions not unfolded | Items |
+|---|---|---|---|
+| faithful | 79 | 8 |  |
+| special case | 80 | 1 |  |
+| weaker | 19 | 0 |  |
+| bespoke | 5 | 0 | [[lit-siegel-klingen-deligne-ribet|L19]], [[lit-hecke-l-adic-characters|L56]], [[lit-metaplectic-representation|L125]], [[lit-metaplectic-representation|L135]], [[lit-siegel-weil-convergent|L141]] |
+| trivial slot | 1 | 0 | [[lit-siegel-weil-convergent|L132]] |
+| undetermined | 1 | 0 | [[lit-semistable-reduction|L36]] |
+| Total | 185 | 9 | |
+
+L107 is stated only for \(\mathrm U(p,q)\) and is also weaker in its bound on the other \(K\)-types; it is counted as weaker. The nine items with the flag “notions not unfolded” are L28, L38, L41, L44, L57, L64, L65, L178 (faithful) and L74 (special case); their verdicts presuppose that the code's definitions of the central notions are faithful.
 
 ### Items outside the chain of proof
 

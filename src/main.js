@@ -293,6 +293,13 @@ function kindBadge(kind) {
 function statusBadge(concept) {
   return statusBadgeById(statusOf(concept));
 }
+
+/** The header label of a concept page. Theorem-level pages (`machine` in the registry) carry two labels:
+ * the written-proof axis (the main status, which also colours lists and graphs) and the machine-checking axis. */
+function headerStatus(concept) {
+  if (!concept.machine) return statusBadge(concept);
+  return `<span class="badge-pair">${tr("书面证明：", "Written proof: ")}${statusBadge(concept)}<span class="badge-sep">·</span>${tr("机器检查：", "Machine check: ")}${statusBadgeById(concept.machine)}</span>`;
+}
 function stubBadge(concept) {
   return concept.written ? "" : `<span class="badge stub-badge" title="${escapeHTML(tr("这一页还没有正文，下面是由概念登记生成的提纲", "This page has no text yet; below is an outline built from the concept registry"))}">${tr("待展开", "To be written")}</span>`;
 }
@@ -1050,6 +1057,11 @@ function outlineHTML(concept) {
 }
 
 function viewConcept(id, params = new URLSearchParams()) {
+  const aliasTarget = conceptAliases.get(id);
+  if (!byId.has(id) && typeof aliasTarget === "string" && aliasTarget.startsWith("#/")) {
+    navigate(aliasTarget, true);  // a merged id whose content lives in a guide
+    return;
+  }
   if (!byId.has(id) && byId.has(conceptAliases.get(id))) {
     const rest = params.toString();
     navigate(`#/c/${conceptAliases.get(id)}${rest ? `?${rest}` : ""}`, true);
@@ -1083,7 +1095,7 @@ function viewConcept(id, params = new URLSearchParams()) {
         <header class="concept-head" style="--c:${layerColor(concept.layer)}">
           <h1>${page ? pageHeading(page) : renderMathText(concept.title)}</h1>
           <div class="concept-en">${renderMathText(concept.alt)} <code>${concept.id}</code></div>
-          <div class="badges">${layerPartBadges(concept)}${kindBadge(concept.kind)}${statusBadge(concept)}${stubBadge(concept)}<a class="badge link-badge" href="#/graph?focus=${id}">${tr("依赖图 →", "Dependency graph →")}</a></div>
+          <div class="badges">${layerPartBadges(concept)}${kindBadge(concept.kind)}${headerStatus(concept)}${stubBadge(concept)}<a class="badge link-badge" href="#/graph?focus=${id}">${tr("依赖图 →", "Dependency graph →")}</a></div>
           <p class="lead">${summaryHTML(concept)}</p>
           ${concept.translated ? "" : '<p class="untranslated">This page has not been translated into English yet; the text below is the Chinese original.</p>'}
         </header>

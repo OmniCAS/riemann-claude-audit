@@ -4,16 +4,16 @@
 
 记 \(E/F\) 为 CM 扩张，\(V\) 为 \(E\) 上的 Hermite 空间，\(G=\mathrm U(V)\)，在 \(F\) 的每个无穷位取定一个复嵌入。\(G(\mathbb A_F)\) 上的**高度** \(\|g\|\) 是各位处 \(\max(\|g_v\|,\|g_v^{-1}\|)\) 的乘积，**商高度**是 \(\|g\|_{G(F)}=\inf_{\gamma\in G(F)}\|\gamma g\|\)。\(G(\mathbb A_F)\) 上的**自守函数**是连续函数，在 \(G(F)\) 的左平移下不变，在 \(G(\mathbb A_{F,f})\) 的某个开子群的右平移下不变。若它在无穷处光滑，并且有 \(N\) 使对每个 \(X\in U(\mathfrak g_\infty)\) 有 \(|X\varphi(g)|\le C_X\|g\|^N\)，称它**一致中等增长**。若对每个非零的迷向子空间，\(\varphi\) 沿其稳定子群的幺幂根 \(N_P\) 的积分 \(\int_{N_P(F)\backslash N_P(\mathbb A_F)}\varphi(ng)\,dn\) 恒为零，称它是**尖**的。若对每个 \(N\)，\(|\varphi(g)|\,\|g\|_{G(F)}^N\) 有界，称它**速降**。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L152 尖形式的速降 | 一致中等增长的尖自守函数速降 | B2、B7、B8；经 L123 | 特殊情形（\(\mathrm U(V)\)） |
-| L149 尖函数有界 | 一致中等增长的尖自守函数的每个导数 \(X\varphi\)（\(X\in U(\mathfrak g_\infty)\)）有界 | B8 | 特殊情形（\(\mathrm U(V)\)） |
-| L150 一致衰减 | 对开子群 \(U\) 与整数 \(A,N\)，存在有限个 \(X_1,\dots,X_k\in U(\mathfrak g_\infty)\) 与常数 \(C\)：每个在 \(U\) 下不变、光滑、导数的增长指数不超过 \(A\) 的尖自守函数 \(\varphi\)，若 \(|X_l\varphi(g)|\le c_l\|g\|^A\)，则 \(|\varphi(g)|\,\|g\|_{G(F)}^N\le C\sum_lc_l\) | B8 | 特殊情形（\(\mathrm U(V)\)） |
-| L151 Sobolev 形式的衰减 | 对 \(U\) 与整数 \(N,M\)，存在 \(d\) 与 \(C\)：对上述 \(\varphi\)，\(\sup_g|\varphi(g)|\,\|g\|_{G(F)}^M\le C\sum_{\deg X\le d}\sup_g|X\varphi(g)|\,\|g\|^{-N}\) | B8 | 特殊情形（\(\mathrm U(V)\)） |
-| L146 \(\mathrm{GL}_a\) 尖形式的有界性 | \(E\) 全复：\(\mathrm{GL}_a(\mathbb A_E)\) 上的尖形式 \(\varphi\)，若 \(|\varphi|\) 在无穷处正实标量的平移下不变，则有界 | 经 L148 | 特殊情形（全复域） |
-| L153 尖谱的迹类性 | 对 \(G(\mathbb A_F)\) 上每个光滑紧支函数 \(f\)，\(R_{\mathrm{cusp}}(f)\) 是 \(L^2_{\mathrm{cusp}}(G(F)\backslash G(\mathbb A_F))\) 上的迹类算子 | B5、B7、B8 | 特殊情形（\(\mathrm U(V)\)） |
-| L158 \(\mathrm U(V)\) 上的 Harish-Chandra 有限性 | 给定开子群 \(U\)、每个无穷位处极大紧子群 \(K_v\cong\mathrm U(p_v)\times\mathrm U(q_v)\) 的有限维连续表示 \(\rho_v\)，以及中心元的特征值 \(c\)：在 \(U\) 下不变、\(K_v\) 型含于 \(\rho_v\)、中心以 \(c\) 作用的光滑自守形式张成有限维空间 | B2、B7、B8 | 特殊情形（\(\mathrm U(V)\)） |
-| L161 \(\mathrm U(J)\) 的约化理论 | \(J\) 是 \(E^n\) 上的非退化 Hermite 矩阵，取秩为 \(r\) 的 Witt 标架，\(P\) 是相应的极小抛物子群，\(A\) 是其分裂环面。存在紧子群 \(K\)、\(P(\mathbb A_F)^1\) 中的紧集 \(\Omega\) 与 \(c>0\)，使 Siegel 集 \(\mathfrak S=\Omega A_cK\) 满足：\(G(\mathbb A_F)=P(\mathbb A_F)^1A^{+}K\)；\(\mathfrak S\) 闭且 \(G(\mathbb A_F)=G(F)\mathfrak S\)；\(a^{-1}\Omega a\) 对 \(a\in A_c\) 含于一个固定的紧集；\(\mathfrak S\) 的 Haar 测度有限，\(\mathfrak S\) 上的积分由 \(A_c\) 上带模函数权的积分控制；对 \(g\in\mathfrak S\)、\(\gamma\in G(F)\) 有 \(\|g\|\le C\|\gamma g\|^{A}\)；光滑、中等增长的尖函数在 \(\mathfrak S\) 上速降 | B8 | 特殊情形（\(\mathrm U(J)\)） |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L152 尖形式的速降 | 一致中等增长的尖自守函数速降 | B2、B7、B8；经 L123 | 特殊情形（\(\mathrm U(V)\)） | {{status:classical}} |
+| L149 尖函数有界 | 一致中等增长的尖自守函数的每个导数 \(X\varphi\)（\(X\in U(\mathfrak g_\infty)\)）有界 | B8 | 特殊情形（\(\mathrm U(V)\)） | {{status:classical}} |
+| L150 一致衰减 | 对开子群 \(U\) 与整数 \(A,N\)，存在有限个 \(X_1,\dots,X_k\in U(\mathfrak g_\infty)\) 与常数 \(C\)：每个在 \(U\) 下不变、光滑、导数的增长指数不超过 \(A\) 的尖自守函数 \(\varphi\)，若 \(|X_l\varphi(g)|\le c_l\|g\|^A\)，则 \(|\varphi(g)|\,\|g\|_{G(F)}^N\le C\sum_lc_l\) | B8 | 特殊情形（\(\mathrm U(V)\)） | {{status:classical}} |
+| L151 Sobolev 形式的衰减 | 对 \(U\) 与整数 \(N,M\)，存在 \(d\) 与 \(C\)：对上述 \(\varphi\)，\(\sup_g|\varphi(g)|\,\|g\|_{G(F)}^M\le C\sum_{\deg X\le d}\sup_g|X\varphi(g)|\,\|g\|^{-N}\) | B8 | 特殊情形（\(\mathrm U(V)\)） | {{status:classical}} |
+| L146 \(\mathrm{GL}_a\) 尖形式的有界性 | \(E\) 全复：\(\mathrm{GL}_a(\mathbb A_E)\) 上的尖形式 \(\varphi\)，若 \(|\varphi|\) 在无穷处正实标量的平移下不变，则有界 | 经 L148 | 特殊情形（全复域） | {{status:classical}} |
+| L153 尖谱的迹类性 | 对 \(G(\mathbb A_F)\) 上每个光滑紧支函数 \(f\)，\(R_{\mathrm{cusp}}(f)\) 是 \(L^2_{\mathrm{cusp}}(G(F)\backslash G(\mathbb A_F))\) 上的迹类算子 | B5、B7、B8 | 特殊情形（\(\mathrm U(V)\)） | {{status:classical}} |
+| L158 \(\mathrm U(V)\) 上的 Harish-Chandra 有限性 | 给定开子群 \(U\)、每个无穷位处极大紧子群 \(K_v\cong\mathrm U(p_v)\times\mathrm U(q_v)\) 的有限维连续表示 \(\rho_v\)，以及中心元的特征值 \(c\)：在 \(U\) 下不变、\(K_v\) 型含于 \(\rho_v\)、中心以 \(c\) 作用的光滑自守形式张成有限维空间 | B2、B7、B8 | 特殊情形（\(\mathrm U(V)\)） | {{status:classical}} |
+| L161 \(\mathrm U(J)\) 的约化理论 | \(J\) 是 \(E^n\) 上的非退化 Hermite 矩阵，取秩为 \(r\) 的 Witt 标架，\(P\) 是相应的极小抛物子群，\(A\) 是其分裂环面。存在紧子群 \(K\)、\(P(\mathbb A_F)^1\) 中的紧集 \(\Omega\) 与 \(c>0\)，使 Siegel 集 \(\mathfrak S=\Omega A_cK\) 满足：\(G(\mathbb A_F)=P(\mathbb A_F)^1A^{+}K\)；\(\mathfrak S\) 闭且 \(G(\mathbb A_F)=G(F)\mathfrak S\)；\(a^{-1}\Omega a\) 对 \(a\in A_c\) 含于一个固定的紧集；\(\mathfrak S\) 的 Haar 测度有限，\(\mathfrak S\) 上的积分由 \(A_c\) 上带模函数权的积分控制；对 \(g\in\mathfrak S\)、\(\gamma\in G(F)\) 有 \(\|g\|\le C\|\gamma g\|^{A}\)；光滑、中等增长的尖函数在 \(\mathfrak S\) 上速降 | B8 | 特殊情形（\(\mathrm U(J)\)） | {{status:classical}} |
 
 ### 与原陈述的差别
 

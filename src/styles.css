@@ -3400,3 +3400,7 @@ a.wiki.stub { border-bottom-style: dotted; }
   font-size: 12.5px;
   letter-spacing: 0.04em;
 }
+
+/* Two labels on theorem-level pages: written proof · machine check. */
+.badge-pair { display: inline-flex; align-items: center; gap: 0.3em; flex-wrap: wrap; font-size: 0.85em; color: var(--muted, #666); }
+.badge-pair .badge-sep { margin: 0 0.2em; }

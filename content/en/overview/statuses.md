@@ -27,6 +27,8 @@ The five labels about this development lie on two axes, which are compared separ
 
 A step for which this book itself gives a complete proof is also labelled “Text reconstruction”, and the text says “the book gives a complete proof”, to distinguish it from steps supported only by external reconstructions.
 
+Pages at the level of the theorem (the claimed theorem, the five final statements, the deep statement (ZF) and the window inequality) carry two labels side by side in the header, “Written proof: not traced”, then “Machine check: third-party checked”. The first is the main label, which colours the contents, the lists and the dependency graph; every other page carries one label.
+
 On each axis, a conclusion gets the weakest label among the steps it depends on. The endgame, for instance, is certified, but on the machine-checking axis the final statements as a whole are third-party checked only, because the endgame takes the deep statement as its hypothesis; on the written-proof axis the final statements are not traced, because the deep statement has no complete written proof yet.
 
 ## How claims are marked

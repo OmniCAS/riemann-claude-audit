@@ -2,11 +2,11 @@
 
 This bundle holds three items on unitary and tempered representations of \(p\)-adic \(\mathrm{GL}_n\): products of unitary representations are irreducible, tempered representations are products of square-integrable ones, and the classification of generic unitary representations ([[zelevinsky-segments]], [[smooth-representations]]). Notation as in [[lit-zelevinsky-polynomial-ring]].
 
-| Item | Statement in the code | Enters the route | Verdict |
-|---|---|---|---|
-| L70 unitary products are irreducible | \(\pi_1,\pi_2\) smooth, irreducible and unitarisable: \(\pi_1\times\pi_2\) is irreducible | B1, B7, B8 | faithful |
-| L88 tempered representations | \(\pi\) irreducible: \(\pi\) is tempered if and only if \(\pi\cong\delta_1\times\cdots\times\delta_h\) with the \(\delta_i\) square-integrable | B1 | special case (characteristic zero) |
-| L91 the generic unitary dual | \(\pi\) irreducible, unitarisable and generic: \(\pi\) is a product of square-integrable representations and complementary series \(\delta\nu^{\alpha}\times\delta\nu^{-\alpha}\) (\(0<\alpha<\tfrac12\)) | B7 | weaker (one direction, characteristic zero) |
+| Item | Statement in the code | Enters the route | Verdict | Status |
+|---|---|---|---|---|
+| L70 unitary products are irreducible | \(\pi_1,\pi_2\) smooth, irreducible and unitarisable: \(\pi_1\times\pi_2\) is irreducible | B1, B7, B8 | faithful | {{status:classical}} |
+| L88 tempered representations | \(\pi\) irreducible: \(\pi\) is tempered if and only if \(\pi\cong\delta_1\times\cdots\times\delta_h\) with the \(\delta_i\) square-integrable | B1 | special case (characteristic zero) | {{status:classical}} |
+| L91 the generic unitary dual | \(\pi\) irreducible, unitarisable and generic: \(\pi\) is a product of square-integrable representations and complementary series \(\delta\nu^{\alpha}\times\delta\nu^{-\alpha}\) (\(0<\alpha<\tfrac12\)) | B7 | weaker (one direction, characteristic zero) | {{status:classical}} |
 
 ### Differences from the original statements
 

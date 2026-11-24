@@ -2,15 +2,15 @@
 
 This bundle is about Galois representations of regular algebraic cuspidal representations over CM fields: Clozel's cohomologicity and purity, Galois representations of polarised representations, and local–global compatibility at \(\ell\) ([[galois-reps-automorphic]], [[regular-algebraic-representations]]). Let \(E\) be a CM field with totally real subfield \(E^+\), \(\pi\) a cuspidal automorphic representation of \(\mathrm{GL}_a(\mathbb A_E)\), and \(\iota\colon\bar{\mathbb Q}_\ell\cong\mathbb C\).
 
-| Item | Statement in the code | Enters the route | Verdict |
-|---|---|---|---|
-| L60 Clozel: cohomologicity | \(E\) totally complex, \(\pi\) regular algebraic: \(\pi\) is cohomological | B2, B7; through L69 | faithful |
-| L61 Clozel: purity | \(E\) totally complex, the infinitesimal characters of \(\pi\) in \(\mathbb Z+\tfrac{a-1}2\): there is an integer \(w_0\) such that for every embedding \(\tau\) the infinitesimal character of \(\pi\) at \(\bar\tau\) is \(w_0\) minus the one at \(\tau\) | B2; through L69 | faithful |
-| L69 regular algebraic purity | \(E\) a CM field, \(\pi\) regular algebraic: the purity of L61 holds and \(\pi\) is cohomological | B7 | faithful |
-| L59 Galois representations of polarised pairs | \(\pi\) regular algebraic and \((\pi,\chi)\) a polarised pair (\(\chi\) a Hecke character of \(E^+\)): there are \(r\colon G_E\to\mathrm{GL}_a(\bar{\mathbb Q}_\ell)\), a weight \(w\) and Hodge–Tate multisets satisfying the comparison conditions of (LG) | B2; through L62 | weaker |
-| L62 Galois representations of polarised representations | as L59, with the hypothesis replaced by \(\pi\) being polarised with respect to \(\chi\) | B7 | weaker |
-| L67 local–global compatibility at \(\ell\) | \(a\ge2\), \(\pi\) conjugate self-dual and regular algebraic: there is an \(r\) satisfying the comparison conditions of (LG) (with polarising character \(\eta_{E/E^+}^a\)), and at places \(w\) above \(\ell\), for \(\pi_w\) and any map \(\mathrm{rc}\) satisfying the laws of \((\mathrm{LLC}^{-})\), when \(\mathrm{rc}(\pi_w)\) satisfies a monodromy condition, the Weil–Deligne representation of \(r|_{G_{E_w}}\) is compatible with \(\mathrm{rc}(\pi_w)\) | through L68 | weaker |
-| L68 local–global compatibility (repeated) | the same statement as L67, deduced again from L67, L85 and L143 | B7 | weaker |
+| Item | Statement in the code | Enters the route | Verdict | Status |
+|---|---|---|---|---|
+| L60 Clozel: cohomologicity | \(E\) totally complex, \(\pi\) regular algebraic: \(\pi\) is cohomological | B2, B7; through L69 | faithful | {{status:classical}} |
+| L61 Clozel: purity | \(E\) totally complex, the infinitesimal characters of \(\pi\) in \(\mathbb Z+\tfrac{a-1}2\): there is an integer \(w_0\) such that for every embedding \(\tau\) the infinitesimal character of \(\pi\) at \(\bar\tau\) is \(w_0\) minus the one at \(\tau\) | B2; through L69 | faithful | {{status:classical}} |
+| L69 regular algebraic purity | \(E\) a CM field, \(\pi\) regular algebraic: the purity of L61 holds and \(\pi\) is cohomological | B7 | faithful | {{status:classical}} |
+| L59 Galois representations of polarised pairs | \(\pi\) regular algebraic and \((\pi,\chi)\) a polarised pair (\(\chi\) a Hecke character of \(E^+\)): there are \(r\colon G_E\to\mathrm{GL}_a(\bar{\mathbb Q}_\ell)\), a weight \(w\) and Hodge–Tate multisets satisfying the comparison conditions of (LG) | B2; through L62 | weaker | {{status:classical}} |
+| L62 Galois representations of polarised representations | as L59, with the hypothesis replaced by \(\pi\) being polarised with respect to \(\chi\) | B7 | weaker | {{status:classical}} |
+| L67 local–global compatibility at \(\ell\) | \(a\ge2\), \(\pi\) conjugate self-dual and regular algebraic: there is an \(r\) satisfying the comparison conditions of (LG) (with polarising character \(\eta_{E/E^+}^a\)), and at places \(w\) above \(\ell\), for \(\pi_w\) and any map \(\mathrm{rc}\) satisfying the laws of \((\mathrm{LLC}^{-})\), when \(\mathrm{rc}(\pi_w)\) satisfies a monodromy condition, the Weil–Deligne representation of \(r|_{G_{E_w}}\) is compatible with \(\mathrm{rc}(\pi_w)\) | through L68 | weaker | {{status:classical}} |
+| L68 local–global compatibility (repeated) | the same statement as L67, deduced again from L67, L85 and L143 | B7 | weaker | {{status:classical}} |
 
 ### Differences from the original statements
 

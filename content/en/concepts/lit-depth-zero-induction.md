@@ -2,12 +2,12 @@
 
 This bundle holds four items on depth-zero representations: the passage of depth zero between cuspidal supports and induction, and the isomorphism of Jacquet modules in the sense of Moy–Prasad ([[depth-zero-supercuspidals]]). Let \(K=\mathrm{GL}_n(\mathcal O)\) and \(K_1=1+\varpi M_n(\mathcal O)\) its first congruence subgroup; an irreducible representation \(\pi\) has **depth zero** if \(\pi^{K_1}\neq0\). Let \(P=MN\) be a standard parabolic subgroup and \(V_N\) the Jacquet module.
 
-| Item | Statement in the code | Enters the route | Verdict |
-|---|---|---|---|
-| L81 depth-zero induction | if every representation in the cuspidal support of \(\pi\) has depth zero, then \(\pi\) has depth zero | B1; L85 (discarded) | special case (characteristic zero) |
-| L90 depth-zero support | if \(\pi\) has depth zero, then every representation in its cuspidal support has depth zero | B7 | faithful |
-| L93 the Jacquet isomorphism of Moy–Prasad | \(\pi\) admissible: the projection \(V\to V_N\) maps \(V^{K_1(N\cap K)}\) bijectively onto the corresponding fixed vectors in \(V_N\) | B1 | faithful |
-| L89 depth-zero Jacquet injectivity | if \(v\in V^{K_1(N\cap K)}\) has zero image in \(V_N\), then \(v=0\) | B7 | faithful |
+| Item | Statement in the code | Enters the route | Verdict | Status |
+|---|---|---|---|---|
+| L81 depth-zero induction | if every representation in the cuspidal support of \(\pi\) has depth zero, then \(\pi\) has depth zero | B1; L85 (discarded) | special case (characteristic zero) | {{status:classical}} |
+| L90 depth-zero support | if \(\pi\) has depth zero, then every representation in its cuspidal support has depth zero | B7 | faithful | {{status:classical}} |
+| L93 the Jacquet isomorphism of Moy–Prasad | \(\pi\) admissible: the projection \(V\to V_N\) maps \(V^{K_1(N\cap K)}\) bijectively onto the corresponding fixed vectors in \(V_N\) | B1 | faithful | {{status:classical}} |
+| L89 depth-zero Jacquet injectivity | if \(v\in V^{K_1(N\cap K)}\) has zero image in \(V_N\), then \(v=0\) | B7 | faithful | {{status:classical}} |
 
 ### Differences from the original statements
 

@@ -2,11 +2,11 @@
 
 This bundle holds three qualitative statements on the distribution of primes: two "there is one prime" forms of Chebotarev's theorem, and Linnik's theorem on the least prime in an arithmetic progression ([[global-class-field-theory]], [[linnik-theorem]]).
 
-| Item | Statement in the code | Enters the route | Verdict |
-|---|---|---|---|
-| L20 Chebotarev (degree-one primes) | let \(L/F\) be a finite Galois extension of number fields, \(g\in\operatorname{Gal}(L/F)\), \(S\) a finite set of primes. There is \(v\notin S\), unramified in \(L\), of residue degree \(1\) (over \(\mathbb Q\)), such that the Frobenius of some prime above \(v\) restricts to \(g\) on \(L\) | B7 | weaker |
-| L24 Chebotarev (open subgroups) | let \(U\subset G_F\) be an open normal subgroup, \(g\in G_F\), \(A\) a finite set of primes. There is \(v\notin A\) with residue degree and ramification index \(1\) (over \(\mathbb Q\)), such that some prime above \(v\) has inertia contained in \(U\) and a Frobenius \(\sigma\) with \(\sigma g^{-1}\in U\) | B7 | weaker |
-| L23 Linnik's theorem | there are \(C,A>0\) such that for all \(q\ge1\) and \(\gcd(a,q)=1\) the least prime \(p\equiv a\pmod q\) satisfies \(p\le Cq^{A}\) | B8 | faithful |
+| Item | Statement in the code | Enters the route | Verdict | Status |
+|---|---|---|---|---|
+| L20 Chebotarev (degree-one primes) | let \(L/F\) be a finite Galois extension of number fields, \(g\in\operatorname{Gal}(L/F)\), \(S\) a finite set of primes. There is \(v\notin S\), unramified in \(L\), of residue degree \(1\) (over \(\mathbb Q\)), such that the Frobenius of some prime above \(v\) restricts to \(g\) on \(L\) | B7 | weaker | {{status:classical}} |
+| L24 Chebotarev (open subgroups) | let \(U\subset G_F\) be an open normal subgroup, \(g\in G_F\), \(A\) a finite set of primes. There is \(v\notin A\) with residue degree and ramification index \(1\) (over \(\mathbb Q\)), such that some prime above \(v\) has inertia contained in \(U\) and a Frobenius \(\sigma\) with \(\sigma g^{-1}\in U\) | B7 | weaker | {{status:classical}} |
+| L23 Linnik's theorem | there are \(C,A>0\) such that for all \(q\ge1\) and \(\gcd(a,q)=1\) the least prime \(p\equiv a\pmod q\) satisfies \(p\le Cq^{A}\) | B8 | faithful | {{status:classical}} |
 
 ### Differences from the original statements
 

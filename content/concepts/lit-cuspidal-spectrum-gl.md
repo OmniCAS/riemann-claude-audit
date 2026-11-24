@@ -4,16 +4,16 @@
 
 记 \(E\) 为全复数域，\(\mathbb A_E\) 为它的 adele 环，\(K_\infty=\prod_{v\mid\infty}\mathrm U(a)\)。\(\mathrm{GL}_a(\mathbb A_E)\) 上的**自守形式**是光滑函数，在 \(\mathrm{GL}_a(E)\) 的左平移下不变，在某个开子群 \(L\subset\mathrm{GL}_a(\mathbb A_{E,f})\) 的右平移下不变，\(K_\infty\) 有限、包络代数的中心 \(\mathfrak Z\) 有限，并且中等增长；若沿每个标准极大抛物子群的常数项为零，称为**尖形式**。**尖表示**是尖形式空间中一个不可约的 \((\mathfrak g,K_\infty)\times\mathrm{GL}_a(\mathbb A_{E,f})\) 子模；这里不固定中心特征。若尖表示 \(\pi\) 在有限位 \(w\) 处不分歧，记 \(B_w(\pi)\) 为它的 Satake 参数（\(a\) 个非零复数的多重集）。\(\theta(g)={}^tg^{-1}\)。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L143 \(\mathrm{GL}_a\) 上自守形式的有限性 | 给定开子群 \(L\)、\(K_\infty\) 的有限维连续表示 \(\rho\) 与每个复嵌入 \(\tau\) 处的无穷小特征 \(c\)：在 \(L\) 下不变、\(K_\infty\) 型含于 \(\rho\)、在 \(\tau\) 处的 Capelli 元以 \(c\) 为特征值的自守形式张成有限维空间 | B2、B7；经 L68 | 特殊情形（全复域） |
-| L154 \(\mathrm{GL}_a\) 的尖谱 | 令 \(\Gamma\) 由 \(\mathrm{GL}_a(E)\) 与无穷处的标量 \(e\) 生成。(i) \(L^2_{\mathrm{cusp}}(\Gamma\backslash\mathrm{GL}_a(\mathbb A_E))\) 是不可约子表示的 Hilbert 直和，每个不可约酉表示出现有限次；(ii) 每个不可约子表示 \(H\) 的 \(K\) 有限向量恰好是一个尖表示，它在 \(H\) 中稠密；(iii) 若 \(|\varphi|\) 在无穷处正实标量的平移下不变，尖形式 \(\varphi\) 有界 | B2 | 特殊情形（全复域） |
-| L160 重数一 | 两个尖表示若作为 \((\mathfrak g,K_\infty)\times\mathrm{GL}_a(\mathbb A_{E,f})\) 模同构，就是尖形式空间中的同一个子空间 | 经 L67 | 特殊情形（全复域） |
-| L147 Jacquet–Shalika 刚性 | 设 \(\pi_1,\dots,\pi_r\) 与 \(\pi'_1,\dots,\pi'_s\) 是 \(\mathrm{GL}_{m_i}\)、\(\mathrm{GL}_{m'_j}\)（\(m_i,m'_j\ge1\)）的尖表示的同构类。若对几乎所有有限位 \(w\) 有多重集的等式 \(\sum_iB_w(\pi_i)=\sum_jB_w(\pi'_j)\)，则 \(r=s\)，且两族在相差一个排列的意义下相同 | 经 L67、L148 | 特殊情形（全复域） |
-| L159 Jacquet–Shalika | L147，并且：若 \(\pi\) 是酉的，则在每个不分歧有限位 \(w\) 上，\(B_w(\pi)\) 的每个元素满足 \(\mathrm Nw^{-1/2}<|\alpha|<\mathrm Nw^{1/2}\) | B2、B7 | 特殊情形（全复域） |
-| L148 Gelfand–Kazhdan | 对每个尖表示 \(\pi\)，存在 \(\pi\times\pi\) 上的非退化双线性型 \(B\)，满足 \(B(\pi(g)\varphi,\pi(\theta g)\psi)=B(\varphi,\psi)\)（在 \(K_\infty\) 与 Lie 代数上取 \(\theta\) 诱导的自同构），即 \(\pi^\vee\cong\pi\circ\theta\) | B2；经 L62 | 特殊情形（全复域） |
-| L144 同构基变换 (BC) | \(E\) 是 CM 域，\(E/E^+\) 在一切有限位不分歧：定号酉群 \(U_n\) 的每个自守表示 \(\pi\) 有同构基变换数据，即离散自守表示 \(V_i\)（\(\sum_iN_i=n\)）、它们的局部分量 \(\sigma_{i,w}\)，以及每个有限位上 \(\sigma_{1,w}\times\cdots\times\sigma_{c,w}\) 的一个不可约子商 \(P_w\)，在不分歧位、惰性位、分裂位与无穷处与 \(\pi\) 相容 | B2；经 L145 | 较弱 |
-| L145 定号酉群的基变换 | 同 L144 的假设：存在 \(V_i\) 与 \(\sigma_{i,w}\)，\(V_i\) 是共轭自对偶尖表示的 Speh 上升；在 \(\pi\) 不分歧的位上乘积 \(\sigma_{1,w}\times\cdots\times\sigma_{c,w}\) 是球表示，在不分歧惰性位上它的 Satake 参数是 \(\pi\) 的参数的基变换，在分裂位上 \(\pi\) 的局部分量是这个乘积；各 \(V_i\) 的无穷小特征之和由 \(\pi\) 的权决定 | B7 | 特殊情形 |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L143 \(\mathrm{GL}_a\) 上自守形式的有限性 | 给定开子群 \(L\)、\(K_\infty\) 的有限维连续表示 \(\rho\) 与每个复嵌入 \(\tau\) 处的无穷小特征 \(c\)：在 \(L\) 下不变、\(K_\infty\) 型含于 \(\rho\)、在 \(\tau\) 处的 Capelli 元以 \(c\) 为特征值的自守形式张成有限维空间 | B2、B7；经 L68 | 特殊情形（全复域） | {{status:classical}} |
+| L154 \(\mathrm{GL}_a\) 的尖谱 | 令 \(\Gamma\) 由 \(\mathrm{GL}_a(E)\) 与无穷处的标量 \(e\) 生成。(i) \(L^2_{\mathrm{cusp}}(\Gamma\backslash\mathrm{GL}_a(\mathbb A_E))\) 是不可约子表示的 Hilbert 直和，每个不可约酉表示出现有限次；(ii) 每个不可约子表示 \(H\) 的 \(K\) 有限向量恰好是一个尖表示，它在 \(H\) 中稠密；(iii) 若 \(|\varphi|\) 在无穷处正实标量的平移下不变，尖形式 \(\varphi\) 有界 | B2 | 特殊情形（全复域） | {{status:classical}} |
+| L160 重数一 | 两个尖表示若作为 \((\mathfrak g,K_\infty)\times\mathrm{GL}_a(\mathbb A_{E,f})\) 模同构，就是尖形式空间中的同一个子空间 | 经 L67 | 特殊情形（全复域） | {{status:classical}} |
+| L147 Jacquet–Shalika 刚性 | 设 \(\pi_1,\dots,\pi_r\) 与 \(\pi'_1,\dots,\pi'_s\) 是 \(\mathrm{GL}_{m_i}\)、\(\mathrm{GL}_{m'_j}\)（\(m_i,m'_j\ge1\)）的尖表示的同构类。若对几乎所有有限位 \(w\) 有多重集的等式 \(\sum_iB_w(\pi_i)=\sum_jB_w(\pi'_j)\)，则 \(r=s\)，且两族在相差一个排列的意义下相同 | 经 L67、L148 | 特殊情形（全复域） | {{status:classical}} |
+| L159 Jacquet–Shalika | L147，并且：若 \(\pi\) 是酉的，则在每个不分歧有限位 \(w\) 上，\(B_w(\pi)\) 的每个元素满足 \(\mathrm Nw^{-1/2}<|\alpha|<\mathrm Nw^{1/2}\) | B2、B7 | 特殊情形（全复域） | {{status:classical}} |
+| L148 Gelfand–Kazhdan | 对每个尖表示 \(\pi\)，存在 \(\pi\times\pi\) 上的非退化双线性型 \(B\)，满足 \(B(\pi(g)\varphi,\pi(\theta g)\psi)=B(\varphi,\psi)\)（在 \(K_\infty\) 与 Lie 代数上取 \(\theta\) 诱导的自同构），即 \(\pi^\vee\cong\pi\circ\theta\) | B2；经 L62 | 特殊情形（全复域） | {{status:classical}} |
+| L144 同构基变换 (BC) | \(E\) 是 CM 域，\(E/E^+\) 在一切有限位不分歧：定号酉群 \(U_n\) 的每个自守表示 \(\pi\) 有同构基变换数据，即离散自守表示 \(V_i\)（\(\sum_iN_i=n\)）、它们的局部分量 \(\sigma_{i,w}\)，以及每个有限位上 \(\sigma_{1,w}\times\cdots\times\sigma_{c,w}\) 的一个不可约子商 \(P_w\)，在不分歧位、惰性位、分裂位与无穷处与 \(\pi\) 相容 | B2；经 L145 | 较弱 | {{status:classical}} |
+| L145 定号酉群的基变换 | 同 L144 的假设：存在 \(V_i\) 与 \(\sigma_{i,w}\)，\(V_i\) 是共轭自对偶尖表示的 Speh 上升；在 \(\pi\) 不分歧的位上乘积 \(\sigma_{1,w}\times\cdots\times\sigma_{c,w}\) 是球表示，在不分歧惰性位上它的 Satake 参数是 \(\pi\) 的参数的基变换，在分裂位上 \(\pi\) 的局部分量是这个乘积；各 \(V_i\) 的无穷小特征之和由 \(\pi\) 的权决定 | B7 | 特殊情形 | {{status:classical}} |
 
 ### 与原陈述的差别
 

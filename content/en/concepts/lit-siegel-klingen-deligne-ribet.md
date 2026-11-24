@@ -2,11 +2,11 @@
 
 This bundle is about the values of partial \(\zeta\)-functions of totally real fields at negative integers: Siegel–Klingen rationality and the \(\ell\)-adic congruences of Deligne–Ribet ([[hecke-characters]], [[bernoulli-numbers]]), together with a bespoke statement proved from them. Let \(F\) be totally real, \(\varepsilon\) a rational-valued function on the ideals prime to a modulus \(\mathfrak f\), constant on ray classes, and \(L(s,\varepsilon)=\sum_{(\mathfrak a,\mathfrak f)=1}\varepsilon(\mathfrak a)N\mathfrak a^{-s}\).
 
-| Item | Statement in the code | Enters the route | Verdict |
-|---|---|---|---|
-| L17 Deligne–Ribet congruences | let \(\ell\) be prime, \(n\ge1\), \(\mathfrak f=\ell^n\mathcal O_F\), all values of \(\varepsilon\) \(\ell\)-integral, \(\mathfrak c\) prime to \(\ell\), \(k\ge1\). Then \(L(1-k,\varepsilon)-N\mathfrak c^{\,k}L(1-k,\varepsilon_{\mathfrak c})\in\mathbb Z_{(\ell)}\), where \(\varepsilon_{\mathfrak c}(\mathfrak a)=\varepsilon(\mathfrak c\mathfrak a)\) | through L18 | special case |
-| L18 Siegel–Klingen and Deligne–Ribet | Siegel–Klingen: for every \(\mathfrak f\neq0\), \(L(s,\varepsilon)\) continues holomorphically to \(\mathbb C\setminus\{1\}\), and \(L(1-k,\varepsilon)\in\mathbb Q\) for \(k\ge1\); in conjunction with L17 | through L19 | faithful |
-| L19 the five-part CM statement | a conjunction of five of the route's own propositions: a toric denominator bound for class \(\zeta\)-values, transport of lattice norms, twisted transport, denominators of \(\zeta\)-value ideals, a reflection property | B4 | bespoke |
+| Item | Statement in the code | Enters the route | Verdict | Status |
+|---|---|---|---|---|
+| L17 Deligne–Ribet congruences | let \(\ell\) be prime, \(n\ge1\), \(\mathfrak f=\ell^n\mathcal O_F\), all values of \(\varepsilon\) \(\ell\)-integral, \(\mathfrak c\) prime to \(\ell\), \(k\ge1\). Then \(L(1-k,\varepsilon)-N\mathfrak c^{\,k}L(1-k,\varepsilon_{\mathfrak c})\in\mathbb Z_{(\ell)}\), where \(\varepsilon_{\mathfrak c}(\mathfrak a)=\varepsilon(\mathfrak c\mathfrak a)\) | through L18 | special case | {{status:classical}} |
+| L18 Siegel–Klingen and Deligne–Ribet | Siegel–Klingen: for every \(\mathfrak f\neq0\), \(L(s,\varepsilon)\) continues holomorphically to \(\mathbb C\setminus\{1\}\), and \(L(1-k,\varepsilon)\in\mathbb Q\) for \(k\ge1\); in conjunction with L17 | through L19 | faithful | {{status:classical}} |
+| L19 the five-part CM statement | a conjunction of five of the route's own propositions: a toric denominator bound for class \(\zeta\)-values, transport of lattice norms, twisted transport, denominators of \(\zeta\)-value ideals, a reflection property | B4 | bespoke | {{status:unverified}} |
 
 ### Differences from the original statements
 

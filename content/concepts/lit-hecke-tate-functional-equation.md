@@ -2,13 +2,13 @@
 
 这一束是 Hecke \(L\) 函数的解析性质：亚纯延拓、函数方程与在 \(\operatorname{Re}s\ge1\) 上不为零，外加 Dirichlet \(L\) 函数在 \(s=1\) 处对数导数的经典估计（[[hecke-characters]]、[[log-derivative-l]]）。记 \(\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)\)。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L14 \(s=1\) 处的对数导数 | 存在 \(C\)，使对每个模 \(q>1\) 的本原 Dirichlet 特征 \(\chi\)，\(\Bigl|\dfrac{L'}{L}(1,\chi)-\sum_{\rho}\dfrac1{1-\rho}\Bigr|\le C\log(3q)\)，\(\rho\) 取遍 \(0<\operatorname{Re}\rho<1\)、\(\lvert\operatorname{Im}\rho\rvert\le1\) 的零点（计重数） | B8 | 特殊情形（只在 \(s=1\)） |
-| L15 Hecke–Tate 函数方程 | \(E\) 为 CM 域，\(\Phi\) 为 CM 型，\(\chi\) 为酉 Hecke 特征，关于 \(\Phi\) 的无穷型 \(n\neq0\)，导子指数为 \(a\)。则 \(\chi\) 与 \(\chi^{-1}\) 的完全 \(L\) 函数 \(\Lambda,\Lambda'\) 是整函数，且 \(\Lambda(s)=\varepsilon_\infty(n)\,\varepsilon_{\mathrm{fin}}(\chi,a,s)\,\Lambda'(1-s)\) | B4；经 L19 | 特殊情形 |
-| L16 部分 \(\zeta\) 函数的函数方程 | \(F\) 全实，\(n=[F:\mathbb Q]\)，\(\mathfrak d\) 为差分，理想类 \(C,C'\) 满足 \(CC'=[\mathfrak d]\)。则部分 \(\zeta\) 函数 \(Z_C,Z_{C'}\) 满足 \(d_F^{s/2}\Gamma_{\mathbb R}(s)^nZ_C(s)=d_F^{(1-s)/2}\Gamma_{\mathbb R}(1-s)^nZ_{C'}(1-s)\) | 经 L19 | 忠实 |
-| L21 Hecke \(L\) 函数为整函数且在 \(1\) 处非零 | \(\chi\) 为数域 \(K\) 的酉 Hecke 特征。若 \(\chi\) 不是 \(\lvert\cdot\rvert^{it}\)，则 \(L(s,\chi)\) 延拓为整函数；若 \(\chi\neq1\)，则 \(L(s,\chi)\) 在 \(s=1\) 处连续且 \(L(1,\chi)\neq0\) | B8 | 忠实 |
-| L22 部分 Hecke \(L\) 函数 | 对有限素位集 \(T\)：若酉的 \(\chi\) 不是 \(\lvert\cdot\rvert^{it}\)，则去掉 \(T\) 中 Euler 因子的 \(L^T(s,\chi)\) 延拓为整函数，在 \(\operatorname{Re}s\ge1\) 上不为零；\((s-1)\zeta_K^T(s)\) 也延拓为整函数，在 \(\operatorname{Re}s\ge1\) 上不为零 | B5、B8 | 忠实 |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L14 \(s=1\) 处的对数导数 | 存在 \(C\)，使对每个模 \(q>1\) 的本原 Dirichlet 特征 \(\chi\)，\(\Bigl|\dfrac{L'}{L}(1,\chi)-\sum_{\rho}\dfrac1{1-\rho}\Bigr|\le C\log(3q)\)，\(\rho\) 取遍 \(0<\operatorname{Re}\rho<1\)、\(\lvert\operatorname{Im}\rho\rvert\le1\) 的零点（计重数） | B8 | 特殊情形（只在 \(s=1\)） | {{status:classical}} |
+| L15 Hecke–Tate 函数方程 | \(E\) 为 CM 域，\(\Phi\) 为 CM 型，\(\chi\) 为酉 Hecke 特征，关于 \(\Phi\) 的无穷型 \(n\neq0\)，导子指数为 \(a\)。则 \(\chi\) 与 \(\chi^{-1}\) 的完全 \(L\) 函数 \(\Lambda,\Lambda'\) 是整函数，且 \(\Lambda(s)=\varepsilon_\infty(n)\,\varepsilon_{\mathrm{fin}}(\chi,a,s)\,\Lambda'(1-s)\) | B4；经 L19 | 特殊情形 | {{status:classical}} |
+| L16 部分 \(\zeta\) 函数的函数方程 | \(F\) 全实，\(n=[F:\mathbb Q]\)，\(\mathfrak d\) 为差分，理想类 \(C,C'\) 满足 \(CC'=[\mathfrak d]\)。则部分 \(\zeta\) 函数 \(Z_C,Z_{C'}\) 满足 \(d_F^{s/2}\Gamma_{\mathbb R}(s)^nZ_C(s)=d_F^{(1-s)/2}\Gamma_{\mathbb R}(1-s)^nZ_{C'}(1-s)\) | 经 L19 | 忠实 | {{status:classical}} |
+| L21 Hecke \(L\) 函数为整函数且在 \(1\) 处非零 | \(\chi\) 为数域 \(K\) 的酉 Hecke 特征。若 \(\chi\) 不是 \(\lvert\cdot\rvert^{it}\)，则 \(L(s,\chi)\) 延拓为整函数；若 \(\chi\neq1\)，则 \(L(s,\chi)\) 在 \(s=1\) 处连续且 \(L(1,\chi)\neq0\) | B8 | 忠实 | {{status:classical}} |
+| L22 部分 Hecke \(L\) 函数 | 对有限素位集 \(T\)：若酉的 \(\chi\) 不是 \(\lvert\cdot\rvert^{it}\)，则去掉 \(T\) 中 Euler 因子的 \(L^T(s,\chi)\) 延拓为整函数，在 \(\operatorname{Re}s\ge1\) 上不为零；\((s-1)\zeta_K^T(s)\) 也延拓为整函数，在 \(\operatorname{Re}s\ge1\) 上不为零 | B5、B8 | 忠实 | {{status:classical}} |
 
 ### 与原陈述的差别
 

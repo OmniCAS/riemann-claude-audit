@@ -2,13 +2,13 @@
 
 This bundle is about degenerations and duality of abelian schemes: extension of homomorphisms of semi-abelian schemes, semi-negativity of Lie algebras, semistable reduction, dual abelian schemes and Zarhin's trick ([[abelian-varieties]]). A **semi-abelian scheme** is a smooth commutative group scheme with connected fibres, each geometric fibre an extension of an abelian variety by a torus.
 
-| Item | Statement in the code | Enters the route | Verdict |
-|---|---|---|---|
-| L33 extension of semi-abelian homomorphisms | \(S\) a noetherian normal scheme, \(U\subset S\) a dense open subset, \(G,H\) semi-abelian schemes over \(S\): every group homomorphism \(G_U\to H_U\) extends uniquely to \(G\to H\) | B9 | faithful |
-| L34 semi-negativity of the Lie algebra | \(k\) of characteristic zero, \(C/k\) a smooth projective geometrically connected curve, \(G/C\) a semi-abelian scheme: every vector subbundle \(W\) of \(\operatorname{Lie}G\) has \(\deg\det W\le0\) | covolume bound | faithful |
-| L35 semistable reduction | \(K/\mathbb Q_p\) finite, \(A/K\) a principally polarised abelian variety: there are a finite extension \(K'/K\) and a semi-abelian scheme over \(\mathcal O_{K'}\) with generic fibre \(A_{K'}\) | B9 | special case |
-| L36 the dual abelian scheme | for every abelian scheme \(A\) over any scheme \(S\) there are an abelian scheme \(B\) of the same dimension and a line bundle \(P\) on \(A\times B\) such that \(B\) is dual to \(A\) and \(A\) is dual to \(B\) (with \(P\) and its transpose) | through L37 | undetermined (the code's notion of duality not compared) |
-| L37 Zarhin's trick | \(C\) an algebraically closed valued field with valuation ring \(R\), \(A/R\) an abelian scheme with a relatively ample line bundle: there are a principally polarised abelian scheme \(P/R\) and homomorphisms \(i\colon A\to P\), \(r\colon P\to A\) with \(r\circ i=\mathrm{id}_A\) | covolume bound | special case |
+| Item | Statement in the code | Enters the route | Verdict | Status |
+|---|---|---|---|---|
+| L33 extension of semi-abelian homomorphisms | \(S\) a noetherian normal scheme, \(U\subset S\) a dense open subset, \(G,H\) semi-abelian schemes over \(S\): every group homomorphism \(G_U\to H_U\) extends uniquely to \(G\to H\) | B9 | faithful | {{status:classical}} |
+| L34 semi-negativity of the Lie algebra | \(k\) of characteristic zero, \(C/k\) a smooth projective geometrically connected curve, \(G/C\) a semi-abelian scheme: every vector subbundle \(W\) of \(\operatorname{Lie}G\) has \(\deg\det W\le0\) | covolume bound | faithful | {{status:classical}} |
+| L35 semistable reduction | \(K/\mathbb Q_p\) finite, \(A/K\) a principally polarised abelian variety: there are a finite extension \(K'/K\) and a semi-abelian scheme over \(\mathcal O_{K'}\) with generic fibre \(A_{K'}\) | B9 | special case | {{status:classical}} |
+| L36 the dual abelian scheme | for every abelian scheme \(A\) over any scheme \(S\) there are an abelian scheme \(B\) of the same dimension and a line bundle \(P\) on \(A\times B\) such that \(B\) is dual to \(A\) and \(A\) is dual to \(B\) (with \(P\) and its transpose) | through L37 | undetermined (the code's notion of duality not compared) | {{status:unverified}} |
+| L37 Zarhin's trick | \(C\) an algebraically closed valued field with valuation ring \(R\), \(A/R\) an abelian scheme with a relatively ample line bundle: there are a principally polarised abelian scheme \(P/R\) and homomorphisms \(i\colon A\to P\), \(r\colon P\to A\) with \(r\circ i=\mathrm{id}_A\) | covolume bound | special case | {{status:classical}} |
 
 ### Differences from the original statements
 

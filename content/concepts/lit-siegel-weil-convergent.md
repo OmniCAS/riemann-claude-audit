@@ -2,21 +2,21 @@
 
 这一束是 theta 对应的整体工具：Siegel Eisenstein 级数的延拓、倍化方法、Siegel–Weil 公式的几种形式、theta 积分的收敛、Rallis 内积公式，以及代码中唯一的平凡槽位和最终蕴含直接读取的定制陈述 L141（[[siegel-weil-formula]]、[[siegel-eisenstein-series]]、[[rallis-inner-product-formula]]）。设 \(E/F\) 为 CM 扩张，\(V\) 为 \(E\) 上秩 \(m\) 的 Hermite 空间，\(W\) 为秩 \(n\) 的斜 Hermite 空间，\(r\) 为 \(V\) 的 Witt 指标；\(E(g,s,\Phi)\) 为由 Weil 表示的截面 \(\Phi\) 作成的 \(\mathrm U(n,n)\) 上的 Siegel Eisenstein 级数，\(I(g,\Phi)\) 为 theta 积分，\(s_0=\tfrac{m-n}2\)。Weil 的收敛条件是 \(r=0\) 或 \(m-r>n\)。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L122 Siegel Eisenstein 级数的延拓 | 对倍化空间上退化主序列的截面，\(E(g,s)\) 亚纯延拓，在每一点乘以 \((s-s_0)^k\) 后正则 | B7；经 L123 | 较弱 |
-| L139 Siegel Eisenstein 级数（半平面） | \(E(g,s)\) 在某个右半平面收敛且全纯；在每一点，乘以 \((s-s_0)^k\) 后对给定的增长泛函全纯 | 经 L141 | 较弱 |
-| L123 倍化方法 | 三个合取项：L122 的结论；平凡命题；倍化积分的展开恒等式（\(\operatorname{Re}s\) 大时）与局部 zeta 积分的延拓 | B5、B7、B8；经 L130 | 较弱（含平凡合取项） |
-| L98 不分歧倍化积分 | 特征零，\(\pi\) 为 \(\mathrm{GL}_n\) 的不分歧表示，Satake 参数 \(\alpha\)：\(\int f_s(\iota(g,1))\omega_\pi(g)\,dg=L(s+\tfrac12,\pi)L(s+\tfrac12,\pi^\vee)/d_n(s)\) | B5、B7、B8 | 忠实 |
-| L129 theta 积分的收敛 | 在 Weil 的收敛条件下，theta 积分绝对收敛 | 经 L130 | 特殊情形 |
-| L128 收敛范围的 Siegel–Weil | \(m<\dim\le2m\) 且满足收敛条件时，theta 积分可积，\(E(g,s_0,\Phi)=I(g,\Phi)\) | B7；经 L130 | 特殊情形 |
-| L142 收敛范围的 Siegel–Weil（第二形式） | 同一结论，写在另一套记号中 | B7 | 特殊情形 |
-| L133 Schrödinger 模型中的 Siegel–Weil | 收敛范围内，Fock 向量的 Eisenstein 级数在 \(s_0\) 处的全纯值等于 theta 积分 | B7 | 特殊情形 |
-| L138 Weil 范围的 Siegel–Weil | theta 积分由一个连续半范数控制；当 \(2\dim V_A<\dim V_B\) 时 Eisenstein 级数绝对收敛且等于 theta 均值 | B5、B7、B8 | 特殊情形 |
-| L140 定号的 Siegel–Weil | 一侧定号（\(\min(r,s)=0\)）、截面 \(K\) 有限时：\(E(g,s_0,\Phi)=c\cdot I(g,\Phi)\)，\(c=1\)（\(n<m\)）或 \(2\) | 经 L141 | 特殊情形 |
-| L130 Rallis 内积公式 | 收敛范围内，theta 提升的 Petersson 内积等于倍化 zeta 积分在 \(s_0\) 处的值（除以 \(\mathrm U(W)\) 商的体积） | B8 | 特殊情形 |
-| L132 第一个平凡槽位 | 名为 Siegel Eisenstein 级数的单极点；陈述是“真” | B7 | 平凡槽位 |
-| L141 theta 积分一致与局部匹配 | 去掉一个双曲平面后，两对酉对偶对上匹配的 theta 积分相差一个非零常数，且局部数据可以匹配 | 最终蕴含 | 定制 |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L122 Siegel Eisenstein 级数的延拓 | 对倍化空间上退化主序列的截面，\(E(g,s)\) 亚纯延拓，在每一点乘以 \((s-s_0)^k\) 后正则 | B7；经 L123 | 较弱 | {{status:classical}} |
+| L139 Siegel Eisenstein 级数（半平面） | \(E(g,s)\) 在某个右半平面收敛且全纯；在每一点，乘以 \((s-s_0)^k\) 后对给定的增长泛函全纯 | 经 L141 | 较弱 | {{status:classical}} |
+| L123 倍化方法 | 三个合取项：L122 的结论；平凡命题；倍化积分的展开恒等式（\(\operatorname{Re}s\) 大时）与局部 zeta 积分的延拓 | B5、B7、B8；经 L130 | 较弱（含平凡合取项） | {{status:classical}} |
+| L98 不分歧倍化积分 | 特征零，\(\pi\) 为 \(\mathrm{GL}_n\) 的不分歧表示，Satake 参数 \(\alpha\)：\(\int f_s(\iota(g,1))\omega_\pi(g)\,dg=L(s+\tfrac12,\pi)L(s+\tfrac12,\pi^\vee)/d_n(s)\) | B5、B7、B8 | 忠实 | {{status:classical}} |
+| L129 theta 积分的收敛 | 在 Weil 的收敛条件下，theta 积分绝对收敛 | 经 L130 | 特殊情形 | {{status:classical}} |
+| L128 收敛范围的 Siegel–Weil | \(m<\dim\le2m\) 且满足收敛条件时，theta 积分可积，\(E(g,s_0,\Phi)=I(g,\Phi)\) | B7；经 L130 | 特殊情形 | {{status:classical}} |
+| L142 收敛范围的 Siegel–Weil（第二形式） | 同一结论，写在另一套记号中 | B7 | 特殊情形 | {{status:classical}} |
+| L133 Schrödinger 模型中的 Siegel–Weil | 收敛范围内，Fock 向量的 Eisenstein 级数在 \(s_0\) 处的全纯值等于 theta 积分 | B7 | 特殊情形 | {{status:classical}} |
+| L138 Weil 范围的 Siegel–Weil | theta 积分由一个连续半范数控制；当 \(2\dim V_A<\dim V_B\) 时 Eisenstein 级数绝对收敛且等于 theta 均值 | B5、B7、B8 | 特殊情形 | {{status:classical}} |
+| L140 定号的 Siegel–Weil | 一侧定号（\(\min(r,s)=0\)）、截面 \(K\) 有限时：\(E(g,s_0,\Phi)=c\cdot I(g,\Phi)\)，\(c=1\)（\(n<m\)）或 \(2\) | 经 L141 | 特殊情形 | {{status:classical}} |
+| L130 Rallis 内积公式 | 收敛范围内，theta 提升的 Petersson 内积等于倍化 zeta 积分在 \(s_0\) 处的值（除以 \(\mathrm U(W)\) 商的体积） | B8 | 特殊情形 | {{status:classical}} |
+| L132 第一个平凡槽位 | 名为 Siegel Eisenstein 级数的单极点；陈述是“真” | B7 | 平凡槽位 |  |
+| L141 theta 积分一致与局部匹配 | 去掉一个双曲平面后，两对酉对偶对上匹配的 theta 积分相差一个非零常数，且局部数据可以匹配 | 最终蕴含 | 定制 | {{status:unverified}} |
 
 ### 与原陈述的差别
 

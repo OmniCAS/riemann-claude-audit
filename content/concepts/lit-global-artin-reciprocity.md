@@ -2,14 +2,14 @@
 
 这一束是类域论的六条，都是经典定理在数域上的直接形式（[[global-class-field-theory]]）。记 \(F\) 为数域，\(\mathcal O_F\) 为整数环，\(G_F=\operatorname{Gal}(\bar F/F)\)。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L2 整体 Artin 互反 | 存在 \(\mathrm{art}\colon\mathbb A_F^\times\to G_F^{\mathrm{ab}}\)：开满射，核是 \(F^\times\cdot(F\otimes\mathbb R)^\times_{0}\) 的闭包，局部单位映满惯性群的像，一致化元映到几何 Frobenius，局部理想元的像在分解群的像中稠密 | B2、B6、B7；经 L11、L58；L85（被丢弃） | 忠实 |
-| L3 Chevalley 单位定理 | 对 \(m,b\ge1\)，存在与 \(b\) 互素的正整数 \(a\)，使每个满足 \(u\equiv1\pmod{a\mathcal O_F}\) 的单位 \(u\) 是某个单位的 \(m\) 次幂 | B1；L85（被丢弃） | 忠实 |
-| L5 二次 Hasse 范数定理 | 设 \(\delta,x\in F^\times\)。若在每个实嵌入 \(\sigma\) 下 \(\sigma x=a^2-\sigma(\delta)b^2\) 有实解，在每个有限位 \(v\) 上 \(x=a^2-\delta b^2\) 在 \(F_v\) 中有解，则它在 \(F\) 中有解 | B9 | 特殊情形（二次扩张） |
-| L10 二次类域论 | 对二次扩张 \(L/K\)，令 \(\eta_v(x)=\pm1\) 按 \(x\) 是否为 \(K_v\) 中的局部范数。则 \(\eta_v\) 是特征；\(t\in K^\times\) 是整体范数当且仅当处处是局部范数；几乎处处是局部范数的理想元 \(x\) 模 \(K^\times\) 与局部范数后平凡当且仅当 \(\prod_v\eta_v(x_v)=1\)，且存在乘积为 \(-1\) 的；\(\prod_v\eta_v(t)=1\)。此外 \(\eta\) 与基变换相容：\(L=KE\) 时 \(\eta_{L/K}(x)=\eta_{E/F}(N x)\) | B8 | 忠实 |
-| L11 射线类特征作为 Galois 特征 | 设 \(\mathfrak m\neq0\)，\(f\) 是与 \(\mathfrak m\) 互素的分式理想群到交换群 \(A\) 的同态，在 \(x\equiv1\pmod{\mathfrak m}\) 生成的主理想上平凡。则有唯一的连续 \(\varphi\colon G_F\to A\)，在 \(\mathfrak m\) 外不分歧、\(\varphi(\operatorname{Frob}_v)=f(v)\)，并且在 \(v^n\Vert\mathfrak m\) 处惯性的像由 \(x\equiv1\pmod{\mathfrak m v^{-n}}\)、\(v\nmid x\) 的 \(f((x))\) 给出 | B7 | 忠实 |
-| L12 射线类域的存在 | 对 \(\mathfrak m\neq0\)，存在有限交换扩张 \(L/F\) 与同构 \(\mathrm{Cl}_{\mathfrak m}^{+}(F)\cong\operatorname{Gal}(L/F)\)（窄射线类群，模含全部实位），\(\mathfrak m\) 外的素理想在 \(L\) 中不分歧，Frobenius 是其类的像 | B2、B7、B9 | 忠实 |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L2 整体 Artin 互反 | 存在 \(\mathrm{art}\colon\mathbb A_F^\times\to G_F^{\mathrm{ab}}\)：开满射，核是 \(F^\times\cdot(F\otimes\mathbb R)^\times_{0}\) 的闭包，局部单位映满惯性群的像，一致化元映到几何 Frobenius，局部理想元的像在分解群的像中稠密 | B2、B6、B7；经 L11、L58；L85（被丢弃） | 忠实 | {{status:classical}} |
+| L3 Chevalley 单位定理 | 对 \(m,b\ge1\)，存在与 \(b\) 互素的正整数 \(a\)，使每个满足 \(u\equiv1\pmod{a\mathcal O_F}\) 的单位 \(u\) 是某个单位的 \(m\) 次幂 | B1；L85（被丢弃） | 忠实 | {{status:classical}} |
+| L5 二次 Hasse 范数定理 | 设 \(\delta,x\in F^\times\)。若在每个实嵌入 \(\sigma\) 下 \(\sigma x=a^2-\sigma(\delta)b^2\) 有实解，在每个有限位 \(v\) 上 \(x=a^2-\delta b^2\) 在 \(F_v\) 中有解，则它在 \(F\) 中有解 | B9 | 特殊情形（二次扩张） | {{status:classical}} |
+| L10 二次类域论 | 对二次扩张 \(L/K\)，令 \(\eta_v(x)=\pm1\) 按 \(x\) 是否为 \(K_v\) 中的局部范数。则 \(\eta_v\) 是特征；\(t\in K^\times\) 是整体范数当且仅当处处是局部范数；几乎处处是局部范数的理想元 \(x\) 模 \(K^\times\) 与局部范数后平凡当且仅当 \(\prod_v\eta_v(x_v)=1\)，且存在乘积为 \(-1\) 的；\(\prod_v\eta_v(t)=1\)。此外 \(\eta\) 与基变换相容：\(L=KE\) 时 \(\eta_{L/K}(x)=\eta_{E/F}(N x)\) | B8 | 忠实 | {{status:classical}} |
+| L11 射线类特征作为 Galois 特征 | 设 \(\mathfrak m\neq0\)，\(f\) 是与 \(\mathfrak m\) 互素的分式理想群到交换群 \(A\) 的同态，在 \(x\equiv1\pmod{\mathfrak m}\) 生成的主理想上平凡。则有唯一的连续 \(\varphi\colon G_F\to A\)，在 \(\mathfrak m\) 外不分歧、\(\varphi(\operatorname{Frob}_v)=f(v)\)，并且在 \(v^n\Vert\mathfrak m\) 处惯性的像由 \(x\equiv1\pmod{\mathfrak m v^{-n}}\)、\(v\nmid x\) 的 \(f((x))\) 给出 | B7 | 忠实 | {{status:classical}} |
+| L12 射线类域的存在 | 对 \(\mathfrak m\neq0\)，存在有限交换扩张 \(L/F\) 与同构 \(\mathrm{Cl}_{\mathfrak m}^{+}(F)\cong\operatorname{Gal}(L/F)\)（窄射线类群，模含全部实位），\(\mathfrak m\) 外的素理想在 \(L\) 中不分歧，Frobenius 是其类的像 | B2、B7、B9 | 忠实 | {{status:classical}} |
 
 ### 与原陈述的差别
 

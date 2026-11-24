@@ -80,6 +80,7 @@ for (const c of concepts) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(c.id)) err(`${c.id}: id must be kebab-case`);
   if (!layerIds.has(c.layer)) err(`${c.id}: unknown layer ${c.layer}`);
   if (!registry.kinds[c.kind]) err(`${c.id}: unknown kind ${c.kind}`);
+  if (c.machine && !["certified", "third-party"].includes(c.machine)) err(`${c.id}: machine must be certified or third-party (got ${c.machine})`);
   if (!c.status) err(`${c.id}: missing status`);
   else if (!registry.statuses[c.status]) err(`${c.id}: unknown status ${c.status}`);
   if (!Array.isArray(c.deps)) err(`${c.id}: deps must be a list`);
@@ -117,7 +118,10 @@ for (const c of concepts) if (!state.get(c.id)) visit(c.id, []);
 // rewrites them); the site still resolves and redirects the old ones.
 for (const [old, current] of Object.entries(registry.aliases ?? {})) {
   if (byId.has(old)) err(`registry.yaml: alias ${old} is a current concept id`);
-  if (!byId.has(current)) err(`registry.yaml: alias ${old} points to ${current}, which is not a concept`);
+  // An alias may also point to a guide route, e.g. "#/provenance", when a guide holds the content.
+  if (String(current).startsWith("#/")) {
+    if (!fs.existsSync(path.join(contentDir, "overview", `${current.slice(2)}.md`))) err(`registry.yaml: alias ${old} points to ${current}, which is not a guide`);
+  } else if (!byId.has(current)) err(`registry.yaml: alias ${old} points to ${current}, which is not a concept`);
 }
 
 // ---------------------------------------------------------------- written pages
@@ -149,7 +153,8 @@ const TEXTBOOK_RULES = [
 ];
 const textbookProblems = (ruleSet, text) => {
   const problems = TEXTBOOK_RULES.filter(([pattern, , sets]) => sets.includes(ruleSet) && pattern.test(text)).map(([, rule]) => rule);
-  const marks = (text.match(/\{\{status:/g) ?? []).length;
+  // Status marks in table rows (a status column, e.g. the literature bundles) are not counted.
+  const marks = text.split("\n").filter((line) => !line.trimStart().startsWith("|")).join("\n").match(/\{\{status:/g)?.length ?? 0;
   if (ruleSet !== "textbook" && marks > MAX_ROUTE_MARKS) problems.push(`${marks} status marks in the text; the header carries the status, mark at most ${MAX_ROUTE_MARKS} claims`);
   return problems;
 };

@@ -2,14 +2,14 @@
 
 This bundle holds six basic facts on abelian varieties and abelian schemes: the number of torsion points, de Rham cohomology, sections of principal polarisations, and deformation theory along divided-power thickenings ([[abelian-varieties]]). Let \(R\to R_0\) be surjective with kernel \(I\) carrying nilpotent divided powers, \(A_0\) an abelian scheme of relative dimension \(g\) over \(R_0\), \(H^1_{\mathrm{dR}}\) first de Rham cohomology and \(\operatorname{Fil}\) the Hodge filtration.
 
-| Item | Statement in the code | Enters the route | Verdict |
-|---|---|---|---|
-| L27 torsion of abelian varieties | \(k\) algebraically closed, \(A/k\) an abelian variety of dimension \(g\), \(n\) invertible in \(k\): \(\#A[n](k)=n^{2g}\) | B9 | faithful |
-| L28 de Rham cohomology of abelian schemes | five parts: \(H^1_{\mathrm{dR}}(A/R)\) is locally free of rank \(2g\); \(\operatorname{Fil}\) is a direct summand of rank \(g\) and the Lie algebra sequence is exact; compatibility with base change; crystalline rigidity along nilpotent divided-power thickenings; the pairing from a polarisation makes \(\operatorname{Fil}\) isotropic | B9; through L30 | faithful; notions not unfolded |
-| L29 lifting abelian schemes | for any lift \(A'\) of \(A_0\) and any direct summand \(F\) of \(H^1_{\mathrm{dR}}(A'/R)\) lifting \(\operatorname{Fil}(A_0)\), there is a lift \(A\) whose Hodge filtration corresponds to \(F\) under the crystalline isomorphism; a homomorphism \(f_0\colon A_0\to B_0\) that preserves the lifted filtrations lifts uniquely | through L30 | faithful |
-| L30 Grothendieck's deformation theory | the previous item together with: the crystalline isomorphism \(H^1_{\mathrm{dR}}(A/R)\cong H^1_{\mathrm{cris}}(A_0/R)\) is bijective and \(\operatorname{Fil}(A)\) is an admissible lift of \(\operatorname{Fil}(A_0)\) | covolume bound; through L31 | faithful |
-| L31 Grothendieck–Messing | L30 in the case where \(p\) is nilpotent in \(R\) | B9 | faithful |
-| L32 sections of a principal polarisation | \(k\) algebraically closed, \((A,L)\) a principally polarised abelian variety: \(\dim H^0(A,L)=1\) | B9 | faithful |
+| Item | Statement in the code | Enters the route | Verdict | Status |
+|---|---|---|---|---|
+| L27 torsion of abelian varieties | \(k\) algebraically closed, \(A/k\) an abelian variety of dimension \(g\), \(n\) invertible in \(k\): \(\#A[n](k)=n^{2g}\) | B9 | faithful | {{status:classical}} |
+| L28 de Rham cohomology of abelian schemes | five parts: \(H^1_{\mathrm{dR}}(A/R)\) is locally free of rank \(2g\); \(\operatorname{Fil}\) is a direct summand of rank \(g\) and the Lie algebra sequence is exact; compatibility with base change; crystalline rigidity along nilpotent divided-power thickenings; the pairing from a polarisation makes \(\operatorname{Fil}\) isotropic | B9; through L30 | faithful; notions not unfolded | {{status:classical}} |
+| L29 lifting abelian schemes | for any lift \(A'\) of \(A_0\) and any direct summand \(F\) of \(H^1_{\mathrm{dR}}(A'/R)\) lifting \(\operatorname{Fil}(A_0)\), there is a lift \(A\) whose Hodge filtration corresponds to \(F\) under the crystalline isomorphism; a homomorphism \(f_0\colon A_0\to B_0\) that preserves the lifted filtrations lifts uniquely | through L30 | faithful | {{status:classical}} |
+| L30 Grothendieck's deformation theory | the previous item together with: the crystalline isomorphism \(H^1_{\mathrm{dR}}(A/R)\cong H^1_{\mathrm{cris}}(A_0/R)\) is bijective and \(\operatorname{Fil}(A)\) is an admissible lift of \(\operatorname{Fil}(A_0)\) | covolume bound; through L31 | faithful | {{status:classical}} |
+| L31 Grothendieck–Messing | L30 in the case where \(p\) is nilpotent in \(R\) | B9 | faithful | {{status:classical}} |
+| L32 sections of a principal polarisation | \(k\) algebraically closed, \((A,L)\) a principally polarised abelian variety: \(\dim H^0(A,L)=1\) | B9 | faithful | {{status:classical}} |
 
 ### Differences from the original statements
 

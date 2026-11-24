@@ -2,12 +2,12 @@
 
 This bundle holds two basic facts on global representations of unitary groups \(\mathrm U(J)\): irreducible unitary representations factor as restricted tensor products of local representations, and special unitary groups satisfy strong approximation ([[automorphic-forms-adelic]], [[genus-and-class]]). Let \(E/F\) be a CM extension, \(J\in M_n(E)\) a non-degenerate Hermitian matrix, \(G=\mathrm U(J)\), and \(G_v\) its points at a place \(v\) of \(F\).
 
-| Item | Statement in the code | Enters the route | Verdict |
-|---|---|---|---|
-| L156 unitary implies admissible | \(v\) finite: an irreducible unitary representation of \(G_v\) has finite-dimensional \(K\)-fixed vectors for every compact open subgroup \(K\) | through L157 | special case (\(\mathrm U(J)\)) |
-| L155 Flath's theorem | an irreducible unitary representation \(\pi\) of \(G(\mathbb A_F)\) is the restricted tensor product of local irreducible unitary representations \(\pi_v\) with respect to a family of vectors \(\xi_v\) | through L157 | special case (\(\mathrm U(J)\)) |
-| L157 normalised Flath factorisation | as L155, with almost all \(\pi_v\) unramified and \(\xi_v\) taken to be unramified vectors | B5, B7, B8 | special case (\(\mathrm U(J)\)) |
-| L162 strong approximation | \(M\ge2\), \(S=S_\infty\cup S_f\) a set of places; if the component of \(\mathrm{SU}(J)\) at \(S\) is non-compact, then \(\mathrm{SU}(J)(F)\cdot\mathrm{SU}(J)(F_S)\) is dense in \(\mathrm{SU}(J)(\mathbb A_F)\) | B7, B8, B9 | special case (\(\mathrm{SU}(J)\)) |
+| Item | Statement in the code | Enters the route | Verdict | Status |
+|---|---|---|---|---|
+| L156 unitary implies admissible | \(v\) finite: an irreducible unitary representation of \(G_v\) has finite-dimensional \(K\)-fixed vectors for every compact open subgroup \(K\) | through L157 | special case (\(\mathrm U(J)\)) | {{status:classical}} |
+| L155 Flath's theorem | an irreducible unitary representation \(\pi\) of \(G(\mathbb A_F)\) is the restricted tensor product of local irreducible unitary representations \(\pi_v\) with respect to a family of vectors \(\xi_v\) | through L157 | special case (\(\mathrm U(J)\)) | {{status:classical}} |
+| L157 normalised Flath factorisation | as L155, with almost all \(\pi_v\) unramified and \(\xi_v\) taken to be unramified vectors | B5, B7, B8 | special case (\(\mathrm U(J)\)) | {{status:classical}} |
+| L162 strong approximation | \(M\ge2\), \(S=S_\infty\cup S_f\) a set of places; if the component of \(\mathrm{SU}(J)\) at \(S\) is non-compact, then \(\mathrm{SU}(J)(F)\cdot\mathrm{SU}(J)(F_S)\) is dense in \(\mathrm{SU}(J)(\mathbb A_F)\) | B7, B8, B9 | special case (\(\mathrm{SU}(J)\)) | {{status:classical}} |
 
 ### Differences from the original statements
 

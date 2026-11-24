@@ -2,11 +2,11 @@
 
 这一束是 Hermite 型的局部–整体理论，三条都是经典定理（[[hermitian-forms-local-global]]）。设 \(E/F\) 是数域或局部域的二次扩张，\(\bar{\ }\) 是非平凡的自同构，\(G,G'\in M_r(E)\) 是非退化的 Hermite 矩阵（\(\bar G^{\mathsf T}=G\)）。称 \(G\simeq G'\)，如果存在可逆的 \(P\) 使 \(G'=P^{\mathsf T}G\bar P\)。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L6 Hermite 型的 Hasse 原理 | \(E/F\) 为数域的二次扩张。若在 \(F\) 的每个有限位与无穷位上 \(G\simeq G'\)，则在 \(E\) 上 \(G\simeq G'\) | B8 | 忠实 |
-| L7 局部–整体分类 | (a) \(K\) 为特征不是 \(2\) 的非阿基米德局部域，\(L/K\) 为二次域扩张：\(G\simeq G'\) 当且仅当 \(\det G/\det G'\in N_{L/K}(L^\times)\)。(b) \(E\) 为 CM 域，\(E^+\) 为其全实子域：若在 \(E^+\) 的每个有限位上局部等价，在每个复嵌入 \(\tau\) 下 \(\tau(G)\) 与 \(\tau(G')\) 在 \(\mathbb C\) 上 Hermite 等价，则整体等价 | B8 | 特殊情形（(b) 只对 CM 域） |
-| L9 Landherr 定理 | \(E\) 为 CM 域。若在每个复嵌入下 \(G\) 与 \(G'\) 的符号差相同，且 \(\det G'=z\bar z\det G\)（\(z\in E\)），则存在 \(\gamma\in\mathrm{GL}_r(E)\) 使 \(G\) 经 \(\gamma\) 变为 \(G'\) | B9 | 特殊情形（CM 域） |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L6 Hermite 型的 Hasse 原理 | \(E/F\) 为数域的二次扩张。若在 \(F\) 的每个有限位与无穷位上 \(G\simeq G'\)，则在 \(E\) 上 \(G\simeq G'\) | B8 | 忠实 | {{status:classical}} |
+| L7 局部–整体分类 | (a) \(K\) 为特征不是 \(2\) 的非阿基米德局部域，\(L/K\) 为二次域扩张：\(G\simeq G'\) 当且仅当 \(\det G/\det G'\in N_{L/K}(L^\times)\)。(b) \(E\) 为 CM 域，\(E^+\) 为其全实子域：若在 \(E^+\) 的每个有限位上局部等价，在每个复嵌入 \(\tau\) 下 \(\tau(G)\) 与 \(\tau(G')\) 在 \(\mathbb C\) 上 Hermite 等价，则整体等价 | B8 | 特殊情形（(b) 只对 CM 域） | {{status:classical}} |
+| L9 Landherr 定理 | \(E\) 为 CM 域。若在每个复嵌入下 \(G\) 与 \(G'\) 的符号差相同，且 \(\det G'=z\bar z\det G\)（\(z\in E\)），则存在 \(\gamma\in\mathrm{GL}_r(E)\) 使 \(G\) 经 \(\gamma\) 变为 \(G'\) | B9 | 特殊情形（CM 域） | {{status:classical}} |
 
 ### 与原陈述的差别
 

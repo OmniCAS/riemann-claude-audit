@@ -2,14 +2,14 @@
 
 This bundle is the basic theory of smooth representations of \(p\)-adic \(\mathrm{GL}_n\): irreducible representations are admissible, Jacquet functors and parabolic induction preserve finite length, the geometric lemma, and the Borel–Casselman theorem on Iwahori-fixed vectors ([[smooth-representations]]). Let \(k\) be a non-archimedean local field, \(G=\mathrm{GL}_n(k)\), \(P=MN\) a standard parabolic subgroup, \(r_N\) the Jacquet functor, \(i_P\) (normalised) parabolic induction, \(I\) the Iwahori subgroup and \(B=TN_0\) the upper triangular Borel subgroup.
 
-| Item | Statement in the code | Enters the route | Verdict |
-|---|---|---|---|
-| L71 Bernstein–Zelevinsky finiteness | irreducible smooth representations are admissible; \(r_N\) and \(i_P\) preserve finite length; \(i_P\) commutes with taking contragredients | B1, B7, B8; through L81, L88; L85 (discarded) | faithful |
-| L72 Borel–Casselman | for an admissible representation \(V\), the natural projection \(V^{I}\to(V_{N_0})^{T(\mathcal O)}\) is bijective | B8 | faithful |
-| L77 the geometric lemma | \(r_N\circ i_P(\sigma)\) has a filtration indexed by the double cosets \(W_M\backslash W/W_{M'}\), whose graded pieces are of the form \(i\circ w\circ r(\sigma)\); hence the formula for the semisimplification | B1; through L81, L88; L85 (discarded) | faithful |
-| L86 irreducible implies admissible | smooth irreducible representations of \(\mathrm{GL}_n(k)\) are admissible | through L88 | faithful |
-| L87 finite length | for \(n=\sum d_a\), \(r_N\) takes smooth representations of finite length to ones of finite length, and so does \(i_P\) | through L88 | faithful |
-| L92 the geometric lemma (filtration part) | existence of the filtration of L77 and the description of its graded pieces | B7 | faithful |
+| Item | Statement in the code | Enters the route | Verdict | Status |
+|---|---|---|---|---|
+| L71 Bernstein–Zelevinsky finiteness | irreducible smooth representations are admissible; \(r_N\) and \(i_P\) preserve finite length; \(i_P\) commutes with taking contragredients | B1, B7, B8; through L81, L88; L85 (discarded) | faithful | {{status:classical}} |
+| L72 Borel–Casselman | for an admissible representation \(V\), the natural projection \(V^{I}\to(V_{N_0})^{T(\mathcal O)}\) is bijective | B8 | faithful | {{status:classical}} |
+| L77 the geometric lemma | \(r_N\circ i_P(\sigma)\) has a filtration indexed by the double cosets \(W_M\backslash W/W_{M'}\), whose graded pieces are of the form \(i\circ w\circ r(\sigma)\); hence the formula for the semisimplification | B1; through L81, L88; L85 (discarded) | faithful | {{status:classical}} |
+| L86 irreducible implies admissible | smooth irreducible representations of \(\mathrm{GL}_n(k)\) are admissible | through L88 | faithful | {{status:classical}} |
+| L87 finite length | for \(n=\sum d_a\), \(r_N\) takes smooth representations of finite length to ones of finite length, and so does \(i_P\) | through L88 | faithful | {{status:classical}} |
+| L92 the geometric lemma (filtration part) | existence of the filtration of L77 and the description of its graded pieces | B7 | faithful | {{status:classical}} |
 
 ### Differences from the original statements
 

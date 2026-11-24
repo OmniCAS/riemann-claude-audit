@@ -43,6 +43,28 @@ The 185 items are the literature of the final implication. The proof chain of th
 
 Different numbers count different things. 185 is the number of literature theorems in the module; 155 of them have their conclusion in the code's namespace of "published theorems". Kernel-level dependency data list 446 declarations of that namespace in the dependency closure of the final theorems; that number counts all declarations of the namespace in the closure, not the items of the module, so it cannot be compared directly with 185 or 155. A table in the community repository reviewed 105 named literature statements and left 83 unreviewed. This book takes the 185 items of the module as its skeleton.
 
+### Verdict statistics
+
+This part compares, for each literature theorem, the statement in the code with the published theorem its name refers to, and gives a verdict (criteria in [[bespoke-notions-caveat]]). The table counts the 185 items by verdict, and for each verdict the items that carry the flag “notions not unfolded”. It measures how many places of the route rest on the code's own statement rather than only on the literature: for the 178 items judged faithful, special case or weaker, a reader who accepts the literature can replace the proof in the code by a citation; for the 6 items judged bespoke or undetermined, the route rests on the code's own statement and proof; the 1 trivial slot carries no content.
+
+| Verdict | Count | Of these, notions not unfolded | Items |
+|---|---|---|---|
+| faithful | 79 | 8 |  |
+| special case | 80 | 1 |  |
+| weaker | 19 | 0 |  |
+| bespoke | 5 | 0 | [[lit-siegel-klingen-deligne-ribet|L19]], [[lit-hecke-l-adic-characters|L56]], [[lit-metaplectic-representation|L125]], [[lit-metaplectic-representation|L135]], [[lit-siegel-weil-convergent|L141]] |
+| trivial slot | 1 | 0 | [[lit-siegel-weil-convergent|L132]] |
+| undetermined | 1 | 0 | [[lit-semistable-reduction|L36]] |
+| Total | 185 | 9 | |
+
+L107 is stated only for \(\mathrm U(p,q)\) and is also weaker in its bound on the other \(K\)-types; it is counted as weaker. The nine items with the flag “notions not unfolded” are L28, L38, L41, L44, L57, L64, L65, L178 (faithful) and L74 (special case); their verdicts presuppose that the code's definitions of the central notions are faithful.
+
+The tables of the bundle pages have a status column, set by the verdict: faithful, special case and weaker items are marked classical; bespoke and undetermined items are marked not traced, since the book gives no written proof of them; trivial slots are not marked. The exception is the two copies L75, L85 of \((\mathrm{LLC}^{-})\): the argument deriving them from the local Langlands correspondence is written out in [[partial-llc]], so they are marked text reconstruction. The header of each page takes the weakest of its rows, counting classical as having a written proof. So the five pages with a bespoke or undetermined item, [[lit-siegel-klingen-deligne-ribet]], [[lit-hecke-l-adic-characters]], [[lit-metaplectic-representation]], [[lit-siegel-weil-convergent]] and [[lit-semistable-reduction]], have the header not traced; [[lit-partial-llc]] has text reconstruction; the other twenty-three pages have classical.
+
+### Citations in the code
+
+The code cites no literature: the archive has no comments and no docstrings, and the only link between a literature statement and a published theorem is its name. The citations are being added outside the code: an attribution note describes the parts of the argument in classical language and says which existing literature they come from; a pull request to the community repository adds citations and a bibliography to the code, following Mathlib's conventions; and a table in the community repository reviews the named literature statements one by one, the table mentioned under the counts above. The verdicts of this part are independent of this work; the sources section of each page gives the original literature for each statement.
+
 ## Example
 
 Follow one literature theorem. L2 is global Artin reciprocity. The code states: for every number field \(E\) there is a homomorphism \(\mathrm{art}\colon\mathbb A_E^\times\to\operatorname{Gal}(\bar E/E)^{\mathrm{ab}}\) that is an open surjection, whose kernel is the closure of the product of \(E^\times\) with the connected component of the units at infinity, which maps the local units at each finite place onto the image of inertia and uniformisers to geometric Frobenius elements, and under which the image of the local ideles is dense in the image of the decomposition group ([[global-class-field-theory]], [[lit-global-artin-reciprocity]]). Its proof in the module does not use \(O\). It is put directly into three bundles, B2, B6 and B7, and is cited in the proofs of L11 (ray class characters as Galois characters), L58 (Weil–Deligne compatibility of algebraic characters) and L85. B2 enters B7 through B4, B6 enters B7 as well, and B7 is the first argument of the final implication. So L2 occurs as a field at three places in B7: as a field of B7 itself, as a field of B2 inside B4, and as a field of B6; in addition it enters B7 indirectly through L11 and L58. It is also a hypothesis of the lemma that produces L85, but that lemma discards it, so L2 does not enter the final implication through L85 ([[trivial-literature-slots]]).
@@ -62,3 +84,5 @@ The literature module is the door through which classical theorems enter the fin
 - The theorems called by the proof terms of the module are spread over several directories of the archive, for instance `src/PositivityTheory`, `src/CompanionTheory`, `src/GroundTheory`, `src/Development/DiscreteGroups`; the statements of B3 are in the namespaces `ReciprocityTheory.Gal` and `Formalism.GaloisCohomology`.
 - paper-jaswal-zenodo §5.3 (full local Langlands is proved only conditionally on two bundles; the larger bundle has about 65 statements), §6, Table 2 (classical inputs against their forms in the archive).
 - data-kanani-explorer, zulip-depmap (446 published-theorem statements); repo-community-issue39 (105 reviewed, 83 not).
+- Verdict statistics: a row-by-row count of the verdict columns of the 29 bundle pages of this part, each item on exactly one page, in agreement with our table of item membership; the status column and the page headers follow from the verdicts by the rule above.
+- Citations in the code: that the archive has no comments and no docstrings is the result of our text search of the whole source; attribution note (paper-zhang-ihes); repo-community-pr78 (`docs/references.bib` and citations in docstrings); repo-community-issue39 (the review table of the named literature statements).

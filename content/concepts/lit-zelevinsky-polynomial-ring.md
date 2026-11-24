@@ -2,20 +2,20 @@
 
 这一束是 Zelevinsky 对 \(p\) 进 \(\mathrm{GL}_n\) 不可约表示的分类：片段表示、本质平方可积表示与片段、Grothendieck 环是片段上的多项式环、Langlands 分类的穷尽与唯一性、标准模的余基座、一般表示，以及乘积的不可约判据，外加一条关于洗牌代数的代数定理（[[zelevinsky-segments]]）。记号同 [[zelevinsky-segments]]：\(\nu=\lvert\det\rvert\)，片段 \(\Delta=[\rho,\rho\nu^{l-1}]\)，\(Z(\Delta)\)、\(L(\Delta)\)，多重片段 \(\mathfrak m\)，\(\times\) 为抛物诱导的乘积。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L79 片段表示 | \(\rho\) 尖，\(l\ge1\)：\(\rho\times\rho\nu\times\cdots\times\rho\nu^{l-1}\) 有唯一不可约子表示，它的（相应块的）Jacquet 模是 \(\rho\otimes\rho\nu\otimes\cdots\otimes\rho\nu^{l-1}\) | 经 L80 | 忠实 |
-| L73 本质平方可积等于片段 | \(\delta\) 不可约：某个扭平方可积当且仅当 \(\delta=L(\Delta)\) | B1；经 L88、L95 | 特殊情形（特征零） |
-| L95 平方可积推出片段 | \(\delta\) 平方可积 \(\Rightarrow\) \(\delta=L(\Delta)\) | B1 | 特殊情形（特征零） |
-| L78 任意片段类的 Grothendieck 环 | 对任意一组满足片段类条件的 \(Z(\Delta)\)：\(\bigoplus_nK_0(\mathrm{GL}_n)\cong\mathbb Z[X_\Delta]\)，\(\times\) 对应乘法，\(Z(\Delta)\mapsto X_\Delta\) | 经 L80 | 忠实 |
-| L80 Zelevinsky 多项式环 | 存在这样的片段类与环同构 | B1、B7、B8；经 L81；L85（被丢弃） | 忠实 |
-| L82 Langlands 穷尽 | 每个不可约表示是某个 \(L(\mathfrak m)\) | B1；经 L88；L85（被丢弃） | 特殊情形（特征零） |
-| L83 Langlands 多重片段 | \(\mathfrak m\) 由表示唯一决定；若 \(x_0=L(\mathfrak m)\)、\(x_1=L(\mathfrak n)\)、\(y=L(\mathfrak m+\mathfrak n)\)，则 \(y\) 是 \(x_0\times x_1\) 的子商 | B1；经 L88；L85（被丢弃） | 特殊情形（特征零） |
-| L84 标准模的余基座 | 按标准次序排列的 \(L(\Delta_1)\times\cdots\times L(\Delta_r)\) 的余基座是不可约的 | B1、B7；经 L88；L85（被丢弃） | 特殊情形（特征零） |
-| L76 一般表示是不连接片段之积 | \(\pi\) 一般 \(\Rightarrow\) \(\pi\cong L(\Delta_1)\times\cdots\times L(\Delta_h)\)，诸 \(\Delta_i\) 两两不相连 | B1 | 较弱（一个方向，特征零） |
-| L96 完全不交的乘积 | 若 \(\pi_1,\pi_2\) 的尖支集中没有 \(\sigma\cong\sigma'\nu^{j}\)（\(\lvert j\rvert\le1\)），则 \(\pi_1\times\pi_2\) 不可约 | B1；经 L97 | 忠实 |
-| L97 不连接的乘积 | 若尖支集中没有 \(\sigma\cong\sigma'\otimes\chi\)（\(\chi\) 不分歧），则 \(\pi_1\times\pi_2\) 不可约 | B7 | 忠实 |
-| L94 Radford 定理 | \(K\) 特征零，\(A\) 全序：\(A\) 上的洗牌代数是以 Lyndon 词为变元的多项式代数 | B8 | 忠实 |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L79 片段表示 | \(\rho\) 尖，\(l\ge1\)：\(\rho\times\rho\nu\times\cdots\times\rho\nu^{l-1}\) 有唯一不可约子表示，它的（相应块的）Jacquet 模是 \(\rho\otimes\rho\nu\otimes\cdots\otimes\rho\nu^{l-1}\) | 经 L80 | 忠实 | {{status:classical}} |
+| L73 本质平方可积等于片段 | \(\delta\) 不可约：某个扭平方可积当且仅当 \(\delta=L(\Delta)\) | B1；经 L88、L95 | 特殊情形（特征零） | {{status:classical}} |
+| L95 平方可积推出片段 | \(\delta\) 平方可积 \(\Rightarrow\) \(\delta=L(\Delta)\) | B1 | 特殊情形（特征零） | {{status:classical}} |
+| L78 任意片段类的 Grothendieck 环 | 对任意一组满足片段类条件的 \(Z(\Delta)\)：\(\bigoplus_nK_0(\mathrm{GL}_n)\cong\mathbb Z[X_\Delta]\)，\(\times\) 对应乘法，\(Z(\Delta)\mapsto X_\Delta\) | 经 L80 | 忠实 | {{status:classical}} |
+| L80 Zelevinsky 多项式环 | 存在这样的片段类与环同构 | B1、B7、B8；经 L81；L85（被丢弃） | 忠实 | {{status:classical}} |
+| L82 Langlands 穷尽 | 每个不可约表示是某个 \(L(\mathfrak m)\) | B1；经 L88；L85（被丢弃） | 特殊情形（特征零） | {{status:classical}} |
+| L83 Langlands 多重片段 | \(\mathfrak m\) 由表示唯一决定；若 \(x_0=L(\mathfrak m)\)、\(x_1=L(\mathfrak n)\)、\(y=L(\mathfrak m+\mathfrak n)\)，则 \(y\) 是 \(x_0\times x_1\) 的子商 | B1；经 L88；L85（被丢弃） | 特殊情形（特征零） | {{status:classical}} |
+| L84 标准模的余基座 | 按标准次序排列的 \(L(\Delta_1)\times\cdots\times L(\Delta_r)\) 的余基座是不可约的 | B1、B7；经 L88；L85（被丢弃） | 特殊情形（特征零） | {{status:classical}} |
+| L76 一般表示是不连接片段之积 | \(\pi\) 一般 \(\Rightarrow\) \(\pi\cong L(\Delta_1)\times\cdots\times L(\Delta_h)\)，诸 \(\Delta_i\) 两两不相连 | B1 | 较弱（一个方向，特征零） | {{status:classical}} |
+| L96 完全不交的乘积 | 若 \(\pi_1,\pi_2\) 的尖支集中没有 \(\sigma\cong\sigma'\nu^{j}\)（\(\lvert j\rvert\le1\)），则 \(\pi_1\times\pi_2\) 不可约 | B1；经 L97 | 忠实 | {{status:classical}} |
+| L97 不连接的乘积 | 若尖支集中没有 \(\sigma\cong\sigma'\otimes\chi\)（\(\chi\) 不分歧），则 \(\pi_1\times\pi_2\) 不可约 | B7 | 忠实 | {{status:classical}} |
+| L94 Radford 定理 | \(K\) 特征零，\(A\) 全序：\(A\) 上的洗牌代数是以 Lyndon 词为变元的多项式代数 | B8 | 忠实 | {{status:classical}} |
 
 ### 与原陈述的差别
 

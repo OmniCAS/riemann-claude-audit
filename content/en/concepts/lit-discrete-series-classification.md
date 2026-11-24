@@ -2,17 +2,17 @@
 
 This bundle holds nine items on the discrete series of the real unitary groups \(\mathrm U(p,q)\): existence, classification and parametrisation, lowest \(K\)-types, independence of the Hermitian form, formal degrees, and holomorphic discrete series ([[discrete-series]], [[unitary-groups-upq]]). Let \(n=p+q\), \(\varepsilon\in\{\pm\}^n\) a signature, \(\mathrm U_\varepsilon=\{g:g^{*}J_\varepsilon g=J_\varepsilon\}\), \(K=\mathrm U(p)\times\mathrm U(q)\). A **Harish-Chandra parameter** is a strictly decreasing \(\lambda\in\mathbb R^n\) with entries in \(\mathbb Z+\tfrac{n-1}2\); \(\rho_n,\rho_c\) are the half-sums of the non-compact and compact positive roots.
 
-| Item | Statement in the code | Enters the route | Verdict |
-|---|---|---|---|
-| L113 existence of discrete series of \(\mathrm U(p,q)\) | for every \(\varepsilon\) and parameter \(\lambda\) there is an irreducible unitary representation of \(\mathrm U_\varepsilon\) with square-integrable matrix coefficients, containing the \(K\)-type \(\lambda+\rho_n-\rho_c\), all of whose \(K\)-types \(\mu\) satisfy \(\lVert\mu+2\rho_c\rVert\ge\lVert\lambda+\rho_n-\rho_c+2\rho_c\rVert\) | B8 | special case |
-| L110 existence of discrete series | the same statement as L113 | B5, B7, B8 | special case |
-| L107 classification of discrete series | for every \(\varepsilon,\lambda\) there is a square-integrable irreducible unitary representation \(\pi_{\varepsilon,\lambda}\) with infinitesimal character \(\lambda\) and unique lowest \(K\)-type \(\lambda+\rho_n-\rho_c\), its other \(K\)-types being that plus non-negative integral combinations of positive roots; every square-integrable irreducible unitary representation is unitarily equivalent to some \(\pi_{\varepsilon\circ s,\mu}\) | B5, B7 | special case; weaker (bound on the other \(K\)-types) |
-| L108 parametrisation of discrete series | for the group data of \(\mathrm U(p,q)\) there is a map from parameters to discrete series such that every discrete series is unitarily equivalent to one of them | B7, B8 | special case |
-| L109 parametrisation (existence half) | every parameter is realised by some discrete series | B7, B8 | special case |
-| L111 Hermitian uniqueness | if two Hermitian forms are both equivalent to \(J_\varepsilon\), discrete series with the same parameter are unitarily equivalent after conjugation | B8 | special case |
-| L112 lowest \(K\)-type | a discrete series with parameter \(\lambda\) contains the lowest \(K\)-type; two discrete series with the same parameter are unitarily equivalent | B8 | special case |
-| L115 formal degree | with Haar measure normalised by the compact dual \(\mathrm U(n)\), the formal degree of \(\pi_{\varepsilon,\lambda}\) is \(\prod_{a<b}\lvert\lambda_a-\lambda_b\rvert\big/\prod_{a<b}(b-a)\) | B7, B8 | special case |
-| L119 holomorphic discrete series | when the parameter lies in the holomorphic Weyl chamber, the discrete series is a lowest weight representation | B8 | special case |
+| Item | Statement in the code | Enters the route | Verdict | Status |
+|---|---|---|---|---|
+| L113 existence of discrete series of \(\mathrm U(p,q)\) | for every \(\varepsilon\) and parameter \(\lambda\) there is an irreducible unitary representation of \(\mathrm U_\varepsilon\) with square-integrable matrix coefficients, containing the \(K\)-type \(\lambda+\rho_n-\rho_c\), all of whose \(K\)-types \(\mu\) satisfy \(\lVert\mu+2\rho_c\rVert\ge\lVert\lambda+\rho_n-\rho_c+2\rho_c\rVert\) | B8 | special case | {{status:classical}} |
+| L110 existence of discrete series | the same statement as L113 | B5, B7, B8 | special case | {{status:classical}} |
+| L107 classification of discrete series | for every \(\varepsilon,\lambda\) there is a square-integrable irreducible unitary representation \(\pi_{\varepsilon,\lambda}\) with infinitesimal character \(\lambda\) and unique lowest \(K\)-type \(\lambda+\rho_n-\rho_c\), its other \(K\)-types being that plus non-negative integral combinations of positive roots; every square-integrable irreducible unitary representation is unitarily equivalent to some \(\pi_{\varepsilon\circ s,\mu}\) | B5, B7 | special case; weaker (bound on the other \(K\)-types) | {{status:classical}} |
+| L108 parametrisation of discrete series | for the group data of \(\mathrm U(p,q)\) there is a map from parameters to discrete series such that every discrete series is unitarily equivalent to one of them | B7, B8 | special case | {{status:classical}} |
+| L109 parametrisation (existence half) | every parameter is realised by some discrete series | B7, B8 | special case | {{status:classical}} |
+| L111 Hermitian uniqueness | if two Hermitian forms are both equivalent to \(J_\varepsilon\), discrete series with the same parameter are unitarily equivalent after conjugation | B8 | special case | {{status:classical}} |
+| L112 lowest \(K\)-type | a discrete series with parameter \(\lambda\) contains the lowest \(K\)-type; two discrete series with the same parameter are unitarily equivalent | B8 | special case | {{status:classical}} |
+| L115 formal degree | with Haar measure normalised by the compact dual \(\mathrm U(n)\), the formal degree of \(\pi_{\varepsilon,\lambda}\) is \(\prod_{a<b}\lvert\lambda_a-\lambda_b\rvert\big/\prod_{a<b}(b-a)\) | B7, B8 | special case | {{status:classical}} |
+| L119 holomorphic discrete series | when the parameter lies in the holomorphic Weyl chamber, the discrete series is a lowest weight representation | B8 | special case | {{status:classical}} |
 
 ### Differences from the original statements
 

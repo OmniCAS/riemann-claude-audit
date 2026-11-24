@@ -2,15 +2,15 @@
 
 This bundle is about the \(\ell\)-adic realisations of algebraic Hecke characters and their local properties: there is a unique \(\ell\)-adic character, de Rham above \(\ell\) with Hodge–Tate weights given by the infinity type, crystalline where unramified, whose Weil–Deligne representation at every place is the local component; plus one continuity statement of the route's own ([[cm-hecke-characters]], [[l-adic-galois-representations]]). Let \(E\) be a number field, \(\chi\) a Hecke character of \(E\) with \(\chi_\infty(k)=\prod_{\varphi\colon E\to\mathbb C}\varphi(k)^{n_\varphi}\) on totally positive elements (algebraic, of infinity type \(n\)), and \(\iota\colon\bar{\mathbb Q}_\ell\cong\mathbb C\).
 
-| Item | Statement in the code | Enters the route | Verdict |
-|---|---|---|---|
-| L63 the \(\ell\)-adic character of a Hecke character | for every \(\ell\), \(\iota\) and algebraic \(\chi\) there is a unique continuous character \(r_\chi\colon G_E\to\bar{\mathbb Q}_\ell^\times\) which, through the global Artin map, differs from \(\chi\) by the \(\ell\)-adic algebraic factor determined by \(n\) | B7 | faithful |
-| L57 \(r_\chi\) is de Rham | for period data tied to Fontaine's rings: \(r_\chi\) is de Rham at every place \(w\) above \(\ell\), with Hodge–Tate jump \(-n_{\iota\tau}\) at the embedding \(\tau\) | through L58, L64, L65 | faithful; notions not unfolded |
-| L58 Weil–Deligne compatibility of algebraic characters | at every finite place \(w\), the Weil–Deligne representation of \(r_\chi|_{G_{E_w}}\) is \(\chi_w\circ\mathrm{rec}_w\) | B2; through L64, L66 | faithful |
-| L64 crystallinity of \(r_\chi\) | if \(\chi\) is unramified at \(w\mid\ell\), then \(r_\chi|_{G_{E_w}}\) is crystalline | through L65 | faithful; notions not unfolded |
-| L65 \(r_\chi\) above \(\ell\) | combined: at \(w\mid\ell\), de Rham, potentially crystalline, crystalline when \(\chi\) is unramified, with Hodge–Tate jump \(-n_{\iota\tau}\) | B2, B7 | faithful; notions not unfolded |
-| L66 Hecke parameters through reciprocity maps | at every finite place \(w\), the Weil–Deligne representation of \(r_\chi\) is \(\mathrm{rc}(\chi_w)\), for any map \(\mathrm{rc}\) satisfying the laws of \((\mathrm{LLC}^{-})\) | B7 | faithful |
-| L56 continuity in compatibility data | for every datum of the route, every \(\ell\)-adic representation \(r\colon G\to\mathrm{GL}_a(\bar{\mathbb Q}_\ell)\) occurring on the Weil–Deligne side attached to it is continuous | B5 | bespoke |
+| Item | Statement in the code | Enters the route | Verdict | Status |
+|---|---|---|---|---|
+| L63 the \(\ell\)-adic character of a Hecke character | for every \(\ell\), \(\iota\) and algebraic \(\chi\) there is a unique continuous character \(r_\chi\colon G_E\to\bar{\mathbb Q}_\ell^\times\) which, through the global Artin map, differs from \(\chi\) by the \(\ell\)-adic algebraic factor determined by \(n\) | B7 | faithful | {{status:classical}} |
+| L57 \(r_\chi\) is de Rham | for period data tied to Fontaine's rings: \(r_\chi\) is de Rham at every place \(w\) above \(\ell\), with Hodge–Tate jump \(-n_{\iota\tau}\) at the embedding \(\tau\) | through L58, L64, L65 | faithful; notions not unfolded | {{status:classical}} |
+| L58 Weil–Deligne compatibility of algebraic characters | at every finite place \(w\), the Weil–Deligne representation of \(r_\chi|_{G_{E_w}}\) is \(\chi_w\circ\mathrm{rec}_w\) | B2; through L64, L66 | faithful | {{status:classical}} |
+| L64 crystallinity of \(r_\chi\) | if \(\chi\) is unramified at \(w\mid\ell\), then \(r_\chi|_{G_{E_w}}\) is crystalline | through L65 | faithful; notions not unfolded | {{status:classical}} |
+| L65 \(r_\chi\) above \(\ell\) | combined: at \(w\mid\ell\), de Rham, potentially crystalline, crystalline when \(\chi\) is unramified, with Hodge–Tate jump \(-n_{\iota\tau}\) | B2, B7 | faithful; notions not unfolded | {{status:classical}} |
+| L66 Hecke parameters through reciprocity maps | at every finite place \(w\), the Weil–Deligne representation of \(r_\chi\) is \(\mathrm{rc}(\chi_w)\), for any map \(\mathrm{rc}\) satisfying the laws of \((\mathrm{LLC}^{-})\) | B7 | faithful | {{status:classical}} |
+| L56 continuity in compatibility data | for every datum of the route, every \(\ell\)-adic representation \(r\colon G\to\mathrm{GL}_a(\bar{\mathbb Q}_\ell)\) occurring on the Weil–Deligne side attached to it is continuous | B5 | bespoke | {{status:unverified}} |
 
 ### Differences from the original statements
 

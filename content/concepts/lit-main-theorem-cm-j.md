@@ -2,14 +2,14 @@
 
 这一束是虚二次域与 CM 椭圆曲线的复乘理论，六条都是经典定理（[[complex-multiplication]]、[[main-theorem-cm]]）。记 \(K\) 为虚二次域，\(h_K\) 为类数，\(j(\mathfrak a)\) 为格 \(\mathfrak a\subset\mathbb C\) 对应的椭圆曲线 \(\mathbb C/\mathfrak a\) 的 \(j\) 不变量。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L1 Hilbert 类域与 \(j\) | \(K(j(\mathcal O_K))\) 是 Hilbert 类域，\([K(j(\mathcal O_K)):K]=h_K\)；\(j(\mathfrak a)=j(\mathfrak b)\) 当且仅当 \(\mathfrak a,\mathfrak b\) 同类；\(\{j(\mathfrak a)\}\) 恰有 \(h_K\) 个元素，就是 \(j(\mathcal O_K)\) 在 \(\operatorname{Gal}(H/K)\) 下的全部共轭 | 经 L19 | 忠实 |
-| L4 \(j\) 的复乘主定理 | 存在 Hilbert 类域 \(H\) 与 Artin 同构 \(\mathrm{Cl}(K)\cong\operatorname{Gal}(H/K)\)，对每个 \(\mathfrak a\) 有 \(K(j(\mathfrak a))=H\)，且 \([\mathfrak b]\) 把 \(j(\mathfrak a)\) 映到 \(j(\mathfrak b^{-1}\mathfrak a)\) | B8 | 忠实 |
-| L8 奇异模的 Galois 轨道 | \(j(\mathfrak a)\) 在 \(K\) 上代数，它在 \(\operatorname{Aut}(\mathbb C/K)\) 下的轨道恰是 \(\{j(\mathfrak b)\}\) | B8 | 忠实 |
-| L13 由 Weber 函数得到射线类域 | 设 \(d_K<-4\)，\(n\ge1\)。\(K\) 添加 \(j(\mathcal O_K)\) 与 Weber 函数 \(\tfrac{g_2g_3}{\Delta}\wp(z)\) 在 \(\mathcal O_K\) 的 \(n\) 分点（不在格中的 \(z/n\)）处的值，所得的域是 \(K\) 的模 \(n\mathcal O_K\) 的射线类域 | B7 | 特殊情形 |
-| L25 椭圆曲线的复乘主定理 | 设 \(\sigma\in\operatorname{Aut}(\mathbb C/K)\)，理想元 \(s\) 满足 \(\sigma|_{K^{\mathrm{ab}}}=\mathrm{art}(s)\)。对复椭圆曲线 \(E\) 与解析同构 \(\xi\colon\mathbb C/\mathfrak a\to E\)，存在唯一的解析同构 \(\xi'\colon\mathbb C/s^{-1}\mathfrak a\to E^{\sigma}\)，使对一切 \(x\in K/\mathfrak a\) 有 \(\xi(x)^{\sigma}=\xi'(s^{-1}x)\) | 经 L19 | 忠实 |
-| L26 在 \(p\) 外好约化的 CM 曲线 | 对素数 \(p\equiv3\pmod4\)，\(p>3\)，存在 \(F=\mathbb Q(j(\mathcal O_K))\)（\(K=\mathbb Q(\sqrt{-p})\)）上的椭圆曲线 \(A\)，\(j(A)=j(\mathcal O_K)\)，在 \(p\) 之外处处好约化，极小判别式为 \(-p^3\) | B7 | 忠实 |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L1 Hilbert 类域与 \(j\) | \(K(j(\mathcal O_K))\) 是 Hilbert 类域，\([K(j(\mathcal O_K)):K]=h_K\)；\(j(\mathfrak a)=j(\mathfrak b)\) 当且仅当 \(\mathfrak a,\mathfrak b\) 同类；\(\{j(\mathfrak a)\}\) 恰有 \(h_K\) 个元素，就是 \(j(\mathcal O_K)\) 在 \(\operatorname{Gal}(H/K)\) 下的全部共轭 | 经 L19 | 忠实 | {{status:classical}} |
+| L4 \(j\) 的复乘主定理 | 存在 Hilbert 类域 \(H\) 与 Artin 同构 \(\mathrm{Cl}(K)\cong\operatorname{Gal}(H/K)\)，对每个 \(\mathfrak a\) 有 \(K(j(\mathfrak a))=H\)，且 \([\mathfrak b]\) 把 \(j(\mathfrak a)\) 映到 \(j(\mathfrak b^{-1}\mathfrak a)\) | B8 | 忠实 | {{status:classical}} |
+| L8 奇异模的 Galois 轨道 | \(j(\mathfrak a)\) 在 \(K\) 上代数，它在 \(\operatorname{Aut}(\mathbb C/K)\) 下的轨道恰是 \(\{j(\mathfrak b)\}\) | B8 | 忠实 | {{status:classical}} |
+| L13 由 Weber 函数得到射线类域 | 设 \(d_K<-4\)，\(n\ge1\)。\(K\) 添加 \(j(\mathcal O_K)\) 与 Weber 函数 \(\tfrac{g_2g_3}{\Delta}\wp(z)\) 在 \(\mathcal O_K\) 的 \(n\) 分点（不在格中的 \(z/n\)）处的值，所得的域是 \(K\) 的模 \(n\mathcal O_K\) 的射线类域 | B7 | 特殊情形 | {{status:classical}} |
+| L25 椭圆曲线的复乘主定理 | 设 \(\sigma\in\operatorname{Aut}(\mathbb C/K)\)，理想元 \(s\) 满足 \(\sigma|_{K^{\mathrm{ab}}}=\mathrm{art}(s)\)。对复椭圆曲线 \(E\) 与解析同构 \(\xi\colon\mathbb C/\mathfrak a\to E\)，存在唯一的解析同构 \(\xi'\colon\mathbb C/s^{-1}\mathfrak a\to E^{\sigma}\)，使对一切 \(x\in K/\mathfrak a\) 有 \(\xi(x)^{\sigma}=\xi'(s^{-1}x)\) | 经 L19 | 忠实 | {{status:classical}} |
+| L26 在 \(p\) 外好约化的 CM 曲线 | 对素数 \(p\equiv3\pmod4\)，\(p>3\)，存在 \(F=\mathbb Q(j(\mathcal O_K))\)（\(K=\mathbb Q(\sqrt{-p})\)）上的椭圆曲线 \(A\)，\(j(A)=j(\mathcal O_K)\)，在 \(p\) 之外处处好约化，极小判别式为 \(-p^3\) | B7 | 忠实 | {{status:classical}} |
 
 ### 与原陈述的差别
 

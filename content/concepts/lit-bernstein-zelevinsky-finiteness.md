@@ -2,14 +2,14 @@
 
 这一束是 \(p\) 进 \(\mathrm{GL}_n\) 的光滑表示的基本理论：不可约表示是容许的，Jacquet 函子与抛物诱导保持有限长度，几何引理，以及 Iwahori 不动向量的 Borel–Casselman 定理（[[smooth-representations]]）。记 \(k\) 为非阿基米德局部域，\(G=\mathrm{GL}_n(k)\)，\(P=MN\) 为标准抛物子群，\(r_{N}\) 为 Jacquet 函子，\(i_P\) 为（规范化的）抛物诱导，\(I\) 为 Iwahori 子群，\(B=TN_0\) 为上三角 Borel 子群。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L71 Bernstein–Zelevinsky 有限性 | 不可约光滑表示是容许的；\(r_N\) 与 \(i_P\) 保持有限长度；\(i_P\) 与取逆步表示交换 | B1、B7、B8；经 L81、L88；L85（被丢弃） | 忠实 |
-| L72 Borel–Casselman | 对容许表示 \(V\)，自然投影 \(V^{I}\to(V_{N_0})^{T(\mathcal O)}\) 是双射 | B8 | 忠实 |
-| L77 几何引理 | \(r_N\circ i_P(\sigma)\) 有一个以 \(W_M\backslash W/W_{M'}\) 的双陪集为指标的滤过，各分次块是 \(i\circ w\circ r(\sigma)\) 形的；由此得半单化的公式 | B1；经 L81、L88；L85（被丢弃） | 忠实 |
-| L86 不可约推出容许 | \(\mathrm{GL}_n(k)\) 的光滑不可约表示是容许的 | 经 L88 | 忠实 |
-| L87 有限长度 | 对 \(n=\sum d_a\)，\(r_N\) 把有限长度的光滑表示变为有限长度的，\(i_P\) 也如此 | 经 L88 | 忠实 |
-| L92 几何引理（滤链部分） | L77 中滤过的存在与分次块的描述 | B7 | 忠实 |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L71 Bernstein–Zelevinsky 有限性 | 不可约光滑表示是容许的；\(r_N\) 与 \(i_P\) 保持有限长度；\(i_P\) 与取逆步表示交换 | B1、B7、B8；经 L81、L88；L85（被丢弃） | 忠实 | {{status:classical}} |
+| L72 Borel–Casselman | 对容许表示 \(V\)，自然投影 \(V^{I}\to(V_{N_0})^{T(\mathcal O)}\) 是双射 | B8 | 忠实 | {{status:classical}} |
+| L77 几何引理 | \(r_N\circ i_P(\sigma)\) 有一个以 \(W_M\backslash W/W_{M'}\) 的双陪集为指标的滤过，各分次块是 \(i\circ w\circ r(\sigma)\) 形的；由此得半单化的公式 | B1；经 L81、L88；L85（被丢弃） | 忠实 | {{status:classical}} |
+| L86 不可约推出容许 | \(\mathrm{GL}_n(k)\) 的光滑不可约表示是容许的 | 经 L88 | 忠实 | {{status:classical}} |
+| L87 有限长度 | 对 \(n=\sum d_a\)，\(r_N\) 把有限长度的光滑表示变为有限长度的，\(i_P\) 也如此 | 经 L88 | 忠实 | {{status:classical}} |
+| L92 几何引理（滤链部分） | L77 中滤过的存在与分次块的描述 | B7 | 忠实 | {{status:classical}} |
 
 ### 与原陈述的差别
 

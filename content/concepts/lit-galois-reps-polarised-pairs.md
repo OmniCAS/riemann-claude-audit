@@ -2,15 +2,15 @@
 
 这一束是 CM 域上正则代数尖表示的 Galois 表示：Clozel 的上同调性与纯性，极化表示的 Galois 表示，以及 \(\ell\) 处的局部–整体相容（[[galois-reps-automorphic]]、[[regular-algebraic-representations]]）。设 \(E\) 为 CM 域，\(E^+\) 为其全实子域，\(\pi\) 为 \(\mathrm{GL}_a(\mathbb A_E)\) 的尖自守表示，\(\iota\colon\bar{\mathbb Q}_\ell\cong\mathbb C\)。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L60 Clozel：上同调性 | \(E\) 全复，\(\pi\) 正则代数：\(\pi\) 是上同调的 | B2、B7；经 L69 | 忠实 |
-| L61 Clozel：纯性 | \(E\) 全复，\(\pi\) 的无穷小特征在 \(\mathbb Z+\tfrac{a-1}2\) 中：存在整数 \(w_0\)，使对每个嵌入 \(\tau\)，\(\pi\) 在 \(\bar\tau\) 处的无穷小特征是 \(w_0\) 减去 \(\tau\) 处的 | B2；经 L69 | 忠实 |
-| L69 正则代数纯性 | \(E\) 为 CM 域，\(\pi\) 正则代数：L61 的纯性成立且 \(\pi\) 上同调 | B7 | 忠实 |
-| L59 极化对的 Galois 表示 | \(\pi\) 正则代数，\((\pi,\chi)\) 是极化对（\(\chi\) 为 \(E^+\) 的 Hecke 特征）：存在 \(r\colon G_E\to\mathrm{GL}_a(\bar{\mathbb Q}_\ell)\)、权 \(w\) 与 Hodge–Tate 多重集，满足 (LG) 的比较条件 | B2；经 L62 | 较弱 |
-| L62 极化表示的 Galois 表示 | 同 L59，假设换成 \(\pi\) 关于 \(\chi\) 极化 | B7 | 较弱 |
-| L67 \(\ell\) 处的局部–整体相容 | \(a\ge2\)，\(\pi\) 共轭自对偶、正则代数：存在满足 (LG) 比较条件的 \(r\)（极化特征为 \(\eta_{E/E^+}^a\)），并且在 \(\ell\) 之上的位 \(w\)，对 \(\pi_w\) 与任意满足 \((\mathrm{LLC}^{-})\) 诸律的映射 \(\mathrm{rc}\)，在 \(\mathrm{rc}(\pi_w)\) 满足一个单值性条件时，\(r|_{G_{E_w}}\) 的 Weil–Deligne 表示与 \(\mathrm{rc}(\pi_w)\) 相容 | 经 L68 | 较弱 |
-| L68 局部–整体相容（重复） | 与 L67 同一陈述，由 L67、L85 与 L143 重新推出 | B7 | 较弱 |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L60 Clozel：上同调性 | \(E\) 全复，\(\pi\) 正则代数：\(\pi\) 是上同调的 | B2、B7；经 L69 | 忠实 | {{status:classical}} |
+| L61 Clozel：纯性 | \(E\) 全复，\(\pi\) 的无穷小特征在 \(\mathbb Z+\tfrac{a-1}2\) 中：存在整数 \(w_0\)，使对每个嵌入 \(\tau\)，\(\pi\) 在 \(\bar\tau\) 处的无穷小特征是 \(w_0\) 减去 \(\tau\) 处的 | B2；经 L69 | 忠实 | {{status:classical}} |
+| L69 正则代数纯性 | \(E\) 为 CM 域，\(\pi\) 正则代数：L61 的纯性成立且 \(\pi\) 上同调 | B7 | 忠实 | {{status:classical}} |
+| L59 极化对的 Galois 表示 | \(\pi\) 正则代数，\((\pi,\chi)\) 是极化对（\(\chi\) 为 \(E^+\) 的 Hecke 特征）：存在 \(r\colon G_E\to\mathrm{GL}_a(\bar{\mathbb Q}_\ell)\)、权 \(w\) 与 Hodge–Tate 多重集，满足 (LG) 的比较条件 | B2；经 L62 | 较弱 | {{status:classical}} |
+| L62 极化表示的 Galois 表示 | 同 L59，假设换成 \(\pi\) 关于 \(\chi\) 极化 | B7 | 较弱 | {{status:classical}} |
+| L67 \(\ell\) 处的局部–整体相容 | \(a\ge2\)，\(\pi\) 共轭自对偶、正则代数：存在满足 (LG) 比较条件的 \(r\)（极化特征为 \(\eta_{E/E^+}^a\)），并且在 \(\ell\) 之上的位 \(w\)，对 \(\pi_w\) 与任意满足 \((\mathrm{LLC}^{-})\) 诸律的映射 \(\mathrm{rc}\)，在 \(\mathrm{rc}(\pi_w)\) 满足一个单值性条件时，\(r|_{G_{E_w}}\) 的 Weil–Deligne 表示与 \(\mathrm{rc}(\pi_w)\) 相容 | 经 L68 | 较弱 | {{status:classical}} |
+| L68 局部–整体相容（重复） | 与 L67 同一陈述，由 L67、L85 与 L143 重新推出 | B7 | 较弱 | {{status:classical}} |
 
 ### 与原陈述的差别
 

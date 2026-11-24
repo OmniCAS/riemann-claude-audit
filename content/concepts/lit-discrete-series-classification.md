@@ -2,17 +2,17 @@
 
 这一束是实酉群 \(\mathrm U(p,q)\) 的离散序列的九条：存在、分类与参数化、最低 \(K\) 型、对 Hermite 型的无关性、形式维数与全纯离散序列（[[discrete-series]]、[[unitary-groups-upq]]）。设 \(n=p+q\)，\(\varepsilon\in\{\pm\}^n\) 是符号差，\(\mathrm U_\varepsilon=\{g:g^{*}J_\varepsilon g=J_\varepsilon\}\)，\(K=\mathrm U(p)\times\mathrm U(q)\)。**Harish-Chandra 参数**是严格递减的 \(\lambda\in\mathbb R^n\)，各分量属于 \(\mathbb Z+\tfrac{n-1}2\)；\(\rho_n,\rho_c\) 是非紧与紧正根的半和。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L113 \(\mathrm U(p,q)\) 的离散序列存在 | 对每个 \(\varepsilon\) 与参数 \(\lambda\)，存在 \(\mathrm U_\varepsilon\) 的不可约酉表示，矩阵系数平方可积，含 \(K\) 型 \(\lambda+\rho_n-\rho_c\)，且每个 \(K\) 型 \(\mu\) 满足 \(\lVert\mu+2\rho_c\rVert\ge\lVert\lambda+\rho_n-\rho_c+2\rho_c\rVert\) | B8 | 特殊情形 |
-| L110 离散序列存在 | 与 L113 同一陈述 | B5、B7、B8 | 特殊情形 |
-| L107 离散序列的分类 | 对每个 \(\varepsilon,\lambda\) 有平方可积的不可约酉表示 \(\pi_{\varepsilon,\lambda}\)，无穷小特征为 \(\lambda\)，最低 \(K\) 型 \(\lambda+\rho_n-\rho_c\) 唯一，其余 \(K\) 型是它加正根的非负整组合；每个平方可积不可约酉表示都酉等价于某个 \(\pi_{\varepsilon\circ s,\mu}\) | B5、B7 | 特殊情形；较弱（其余 \(K\) 型的界） |
-| L108 离散序列的参数化 | 对 \(\mathrm U(p,q)\) 的群数据，参数到离散序列有一个映射，每个离散序列酉等价于其中之一 | B7、B8 | 特殊情形 |
-| L109 参数化（存在部分） | 每个参数都由某个离散序列实现 | B7、B8 | 特殊情形 |
-| L111 Hermite 唯一性 | 若两个 Hermite 型都等价于 \(J_\varepsilon\)，同一参数的离散序列经共轭后酉等价 | B8 | 特殊情形 |
-| L112 最低 \(K\) 型 | 参数为 \(\lambda\) 的离散序列含最低 \(K\) 型；参数相同的两个离散序列酉等价 | B8 | 特殊情形 |
-| L115 形式维数 | 以紧对偶 \(\mathrm U(n)\) 规范化 Haar 测度后，\(\pi_{\varepsilon,\lambda}\) 的形式维数是 \(\prod_{a<b}\lvert\lambda_a-\lambda_b\rvert\big/\prod_{a<b}(b-a)\) | B7、B8 | 特殊情形 |
-| L119 全纯离散序列 | 参数在全纯 Weyl 室中时，离散序列是最低权表示 | B8 | 特殊情形 |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L113 \(\mathrm U(p,q)\) 的离散序列存在 | 对每个 \(\varepsilon\) 与参数 \(\lambda\)，存在 \(\mathrm U_\varepsilon\) 的不可约酉表示，矩阵系数平方可积，含 \(K\) 型 \(\lambda+\rho_n-\rho_c\)，且每个 \(K\) 型 \(\mu\) 满足 \(\lVert\mu+2\rho_c\rVert\ge\lVert\lambda+\rho_n-\rho_c+2\rho_c\rVert\) | B8 | 特殊情形 | {{status:classical}} |
+| L110 离散序列存在 | 与 L113 同一陈述 | B5、B7、B8 | 特殊情形 | {{status:classical}} |
+| L107 离散序列的分类 | 对每个 \(\varepsilon,\lambda\) 有平方可积的不可约酉表示 \(\pi_{\varepsilon,\lambda}\)，无穷小特征为 \(\lambda\)，最低 \(K\) 型 \(\lambda+\rho_n-\rho_c\) 唯一，其余 \(K\) 型是它加正根的非负整组合；每个平方可积不可约酉表示都酉等价于某个 \(\pi_{\varepsilon\circ s,\mu}\) | B5、B7 | 特殊情形；较弱（其余 \(K\) 型的界） | {{status:classical}} |
+| L108 离散序列的参数化 | 对 \(\mathrm U(p,q)\) 的群数据，参数到离散序列有一个映射，每个离散序列酉等价于其中之一 | B7、B8 | 特殊情形 | {{status:classical}} |
+| L109 参数化（存在部分） | 每个参数都由某个离散序列实现 | B7、B8 | 特殊情形 | {{status:classical}} |
+| L111 Hermite 唯一性 | 若两个 Hermite 型都等价于 \(J_\varepsilon\)，同一参数的离散序列经共轭后酉等价 | B8 | 特殊情形 | {{status:classical}} |
+| L112 最低 \(K\) 型 | 参数为 \(\lambda\) 的离散序列含最低 \(K\) 型；参数相同的两个离散序列酉等价 | B8 | 特殊情形 | {{status:classical}} |
+| L115 形式维数 | 以紧对偶 \(\mathrm U(n)\) 规范化 Haar 测度后，\(\pi_{\varepsilon,\lambda}\) 的形式维数是 \(\prod_{a<b}\lvert\lambda_a-\lambda_b\rvert\big/\prod_{a<b}(b-a)\) | B7、B8 | 特殊情形 | {{status:classical}} |
+| L119 全纯离散序列 | 参数在全纯 Weyl 室中时，离散序列是最低权表示 | B8 | 特殊情形 | {{status:classical}} |
 
 ### 与原陈述的差别
 

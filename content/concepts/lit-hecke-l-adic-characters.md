@@ -2,15 +2,15 @@
 
 这一束是代数 Hecke 特征的 \(\ell\) 进实现及其局部性质：存在唯一的 \(\ell\) 进特征，它在 \(\ell\) 之上是 de Rham 的、Hodge–Tate 权由无穷型给出，在不分歧处是晶体的，每个位处的 Weil–Deligne 表示就是局部分量；另有一条路线自己的连续性陈述（[[cm-hecke-characters]]、[[l-adic-galois-representations]]）。设 \(E\) 为数域，\(\chi\) 为 \(E\) 的 Hecke 特征，在全正元上 \(\chi_\infty(k)=\prod_{\varphi\colon E\to\mathbb C}\varphi(k)^{n_\varphi}\)（代数的，无穷型 \(n\)），\(\iota\colon\bar{\mathbb Q}_\ell\cong\mathbb C\)。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L63 Hecke 特征的 \(\ell\) 进特征 | 对每个 \(\ell\)、\(\iota\) 与代数的 \(\chi\)，存在唯一的连续特征 \(r_\chi\colon G_E\to\bar{\mathbb Q}_\ell^\times\)，经整体 Artin 映射与 \(\chi\) 相差由 \(n\) 决定的 \(\ell\) 进代数因子 | B7 | 忠实 |
-| L57 \(r_\chi\) 是 de Rham 的 | 对与 Fontaine 环相联系的周期数据：\(r_\chi\) 在 \(\ell\) 之上每个位 \(w\) 处 de Rham，在嵌入 \(\tau\) 处的 Hodge–Tate 跳跃是 \(-n_{\iota\tau}\) | 经 L58、L64、L65 | 忠实；概念未展开 |
-| L58 代数特征的 Weil–Deligne 相容 | 在每个有限位 \(w\)，\(r_\chi|_{G_{E_w}}\) 的 Weil–Deligne 表示等于 \(\chi_w\circ\mathrm{rec}_w\) | B2；经 L64、L66 | 忠实 |
-| L64 \(r_\chi\) 的晶体性 | 若 \(\chi\) 在 \(w\mid\ell\) 处不分歧，则 \(r_\chi|_{G_{E_w}}\) 是晶体的 | 经 L65 | 忠实；概念未展开 |
-| L65 \(\ell\) 之上的 \(r_\chi\) | 合并：在 \(w\mid\ell\) 处 de Rham、潜晶体，\(\chi\) 不分歧时晶体，Hodge–Tate 跳跃为 \(-n_{\iota\tau}\) | B2、B7 | 忠实；概念未展开 |
-| L66 经互反映射的 Hecke 参数 | 在每个有限位 \(w\)，\(r_\chi\) 的 Weil–Deligne 表示等于 \(\mathrm{rc}(\chi_w)\)，\(\mathrm{rc}\) 是任意一个满足 \((\mathrm{LLC}^{-})\) 诸律的映射 | B7 | 忠实 |
-| L56 相容数据中的连续性 | 对路线的每个数据，与之相联系的 Weil–Deligne 一侧出现的每个 \(\ell\) 进表示 \(r\colon G\to\mathrm{GL}_a(\bar{\mathbb Q}_\ell)\) 都是连续的 | B5 | 定制 |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L63 Hecke 特征的 \(\ell\) 进特征 | 对每个 \(\ell\)、\(\iota\) 与代数的 \(\chi\)，存在唯一的连续特征 \(r_\chi\colon G_E\to\bar{\mathbb Q}_\ell^\times\)，经整体 Artin 映射与 \(\chi\) 相差由 \(n\) 决定的 \(\ell\) 进代数因子 | B7 | 忠实 | {{status:classical}} |
+| L57 \(r_\chi\) 是 de Rham 的 | 对与 Fontaine 环相联系的周期数据：\(r_\chi\) 在 \(\ell\) 之上每个位 \(w\) 处 de Rham，在嵌入 \(\tau\) 处的 Hodge–Tate 跳跃是 \(-n_{\iota\tau}\) | 经 L58、L64、L65 | 忠实；概念未展开 | {{status:classical}} |
+| L58 代数特征的 Weil–Deligne 相容 | 在每个有限位 \(w\)，\(r_\chi|_{G_{E_w}}\) 的 Weil–Deligne 表示等于 \(\chi_w\circ\mathrm{rec}_w\) | B2；经 L64、L66 | 忠实 | {{status:classical}} |
+| L64 \(r_\chi\) 的晶体性 | 若 \(\chi\) 在 \(w\mid\ell\) 处不分歧，则 \(r_\chi|_{G_{E_w}}\) 是晶体的 | 经 L65 | 忠实；概念未展开 | {{status:classical}} |
+| L65 \(\ell\) 之上的 \(r_\chi\) | 合并：在 \(w\mid\ell\) 处 de Rham、潜晶体，\(\chi\) 不分歧时晶体，Hodge–Tate 跳跃为 \(-n_{\iota\tau}\) | B2、B7 | 忠实；概念未展开 | {{status:classical}} |
+| L66 经互反映射的 Hecke 参数 | 在每个有限位 \(w\)，\(r_\chi\) 的 Weil–Deligne 表示等于 \(\mathrm{rc}(\chi_w)\)，\(\mathrm{rc}\) 是任意一个满足 \((\mathrm{LLC}^{-})\) 诸律的映射 | B7 | 忠实 | {{status:classical}} |
+| L56 相容数据中的连续性 | 对路线的每个数据，与之相联系的 Weil–Deligne 一侧出现的每个 \(\ell\) 进表示 \(r\colon G\to\mathrm{GL}_a(\bar{\mathbb Q}_\ell)\) 都是连续的 | B5 | 定制 | {{status:unverified}} |
 
 ### 与原陈述的差别
 

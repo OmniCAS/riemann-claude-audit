@@ -2,20 +2,20 @@
 
 This bundle is Zelevinsky's classification of irreducible representations of \(p\)-adic \(\mathrm{GL}_n\): segment representations, essentially square-integrable representations and segments, the Grothendieck ring as a polynomial ring on segments, exhaustion and uniqueness in the Langlands classification, the cosocle of standard modules, generic representations, and irreducibility criteria for products, plus one algebraic theorem on shuffle algebras ([[zelevinsky-segments]]). Notation as in [[zelevinsky-segments]]: \(\nu=\lvert\det\rvert\), segments \(\Delta=[\rho,\rho\nu^{l-1}]\), \(Z(\Delta)\), \(L(\Delta)\), multisegments \(\mathfrak m\), and \(\times\) the product given by parabolic induction.
 
-| Item | Statement in the code | Enters the route | Verdict |
-|---|---|---|---|
-| L79 segment representations | \(\rho\) cuspidal, \(l\ge1\): \(\rho\times\rho\nu\times\cdots\times\rho\nu^{l-1}\) has a unique irreducible subrepresentation, whose Jacquet module (for the corresponding blocks) is \(\rho\otimes\rho\nu\otimes\cdots\otimes\rho\nu^{l-1}\) | through L80 | faithful |
-| L73 essentially square-integrable means segment | \(\delta\) irreducible: some twist of \(\delta\) is square-integrable if and only if \(\delta=L(\Delta)\) | B1; through L88, L95 | special case (characteristic zero) |
-| L95 square-integrable implies segment | \(\delta\) square-integrable \(\Rightarrow\) \(\delta=L(\Delta)\) | B1 | special case (characteristic zero) |
-| L78 the Grothendieck ring for any segment class | for any choice of \(Z(\Delta)\) satisfying the conditions of a segment class: \(\bigoplus_nK_0(\mathrm{GL}_n)\cong\mathbb Z[X_\Delta]\), with \(\times\) corresponding to multiplication and \(Z(\Delta)\mapsto X_\Delta\) | through L80 | faithful |
-| L80 the Zelevinsky polynomial ring | such a segment class and ring isomorphism exist | B1, B7, B8; through L81; L85 (discarded) | faithful |
-| L82 Langlands exhaustion | every irreducible representation is some \(L(\mathfrak m)\) | B1; through L88; L85 (discarded) | special case (characteristic zero) |
-| L83 Langlands multisegments | \(\mathfrak m\) is determined by the representation; if \(x_0=L(\mathfrak m)\), \(x_1=L(\mathfrak n)\), \(y=L(\mathfrak m+\mathfrak n)\), then \(y\) is a subquotient of \(x_0\times x_1\) | B1; through L88; L85 (discarded) | special case (characteristic zero) |
-| L84 the cosocle of standard modules | \(L(\Delta_1)\times\cdots\times L(\Delta_r)\) in standard order has an irreducible cosocle | B1, B7; through L88; L85 (discarded) | special case (characteristic zero) |
-| L76 generic representations are products of unlinked segments | \(\pi\) generic \(\Rightarrow\) \(\pi\cong L(\Delta_1)\times\cdots\times L(\Delta_h)\) with the \(\Delta_i\) pairwise unlinked | B1 | weaker (one direction, characteristic zero) |
-| L96 totally disjoint products | if the cuspidal supports of \(\pi_1,\pi_2\) contain no \(\sigma\cong\sigma'\nu^{j}\) with \(\lvert j\rvert\le1\), then \(\pi_1\times\pi_2\) is irreducible | B1; through L97 | faithful |
-| L97 unlinked products | if the cuspidal supports contain no \(\sigma\cong\sigma'\otimes\chi\) with \(\chi\) unramified, then \(\pi_1\times\pi_2\) is irreducible | B7 | faithful |
-| L94 Radford's theorem | \(K\) of characteristic zero, \(A\) totally ordered: the shuffle algebra on \(A\) is the polynomial algebra on the Lyndon words | B8 | faithful |
+| Item | Statement in the code | Enters the route | Verdict | Status |
+|---|---|---|---|---|
+| L79 segment representations | \(\rho\) cuspidal, \(l\ge1\): \(\rho\times\rho\nu\times\cdots\times\rho\nu^{l-1}\) has a unique irreducible subrepresentation, whose Jacquet module (for the corresponding blocks) is \(\rho\otimes\rho\nu\otimes\cdots\otimes\rho\nu^{l-1}\) | through L80 | faithful | {{status:classical}} |
+| L73 essentially square-integrable means segment | \(\delta\) irreducible: some twist of \(\delta\) is square-integrable if and only if \(\delta=L(\Delta)\) | B1; through L88, L95 | special case (characteristic zero) | {{status:classical}} |
+| L95 square-integrable implies segment | \(\delta\) square-integrable \(\Rightarrow\) \(\delta=L(\Delta)\) | B1 | special case (characteristic zero) | {{status:classical}} |
+| L78 the Grothendieck ring for any segment class | for any choice of \(Z(\Delta)\) satisfying the conditions of a segment class: \(\bigoplus_nK_0(\mathrm{GL}_n)\cong\mathbb Z[X_\Delta]\), with \(\times\) corresponding to multiplication and \(Z(\Delta)\mapsto X_\Delta\) | through L80 | faithful | {{status:classical}} |
+| L80 the Zelevinsky polynomial ring | such a segment class and ring isomorphism exist | B1, B7, B8; through L81; L85 (discarded) | faithful | {{status:classical}} |
+| L82 Langlands exhaustion | every irreducible representation is some \(L(\mathfrak m)\) | B1; through L88; L85 (discarded) | special case (characteristic zero) | {{status:classical}} |
+| L83 Langlands multisegments | \(\mathfrak m\) is determined by the representation; if \(x_0=L(\mathfrak m)\), \(x_1=L(\mathfrak n)\), \(y=L(\mathfrak m+\mathfrak n)\), then \(y\) is a subquotient of \(x_0\times x_1\) | B1; through L88; L85 (discarded) | special case (characteristic zero) | {{status:classical}} |
+| L84 the cosocle of standard modules | \(L(\Delta_1)\times\cdots\times L(\Delta_r)\) in standard order has an irreducible cosocle | B1, B7; through L88; L85 (discarded) | special case (characteristic zero) | {{status:classical}} |
+| L76 generic representations are products of unlinked segments | \(\pi\) generic \(\Rightarrow\) \(\pi\cong L(\Delta_1)\times\cdots\times L(\Delta_h)\) with the \(\Delta_i\) pairwise unlinked | B1 | weaker (one direction, characteristic zero) | {{status:classical}} |
+| L96 totally disjoint products | if the cuspidal supports of \(\pi_1,\pi_2\) contain no \(\sigma\cong\sigma'\nu^{j}\) with \(\lvert j\rvert\le1\), then \(\pi_1\times\pi_2\) is irreducible | B1; through L97 | faithful | {{status:classical}} |
+| L97 unlinked products | if the cuspidal supports contain no \(\sigma\cong\sigma'\otimes\chi\) with \(\chi\) unramified, then \(\pi_1\times\pi_2\) is irreducible | B7 | faithful | {{status:classical}} |
+| L94 Radford's theorem | \(K\) of characteristic zero, \(A\) totally ordered: the shuffle algebra on \(A\) is the polynomial algebra on the Lyndon words | B8 | faithful | {{status:classical}} |
 
 ### Differences from the original statements
 

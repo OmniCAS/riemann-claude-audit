@@ -2,15 +2,15 @@
 
 This bundle holds seven items of the representation theory of real reductive groups that connect Hilbert space representations, smooth representations and Harish-Chandra modules: the Casselman–Wallach theorem, the Dixmier–Malliavin factorisation, globalisation, Harish-Chandra's analyticity and Harish-Chandra modules, \(K\)-finite vectors, and the Schur orthogonality relations ([[discrete-series]]). Notation as in [[lit-discrete-series-classification]]; \(\mathfrak g\) is the Lie algebra and \(V_K\) the \(K\)-finite vectors.
 
-| Item | Statement in the code | Enters the route | Verdict |
-|---|---|---|---|
-| L106 Casselman–Wallach | \(\sigma\) an irreducible unitary representation of \(\mathrm U_\varepsilon\), \(E\) a smooth Fréchet representation of moderate growth, \(T_0\colon\sigma_K\to E\) a \((\mathfrak g,K)\)-map: \(T_0\) extends uniquely to a continuous \(G\)-map on smooth vectors, with closed image and control of Sobolev norms | B7, B8 | special case |
-| L114 Dixmier–Malliavin | \(G\) a closed subgroup of \(\mathrm{GL}_n(\mathbb C)\): every \(f\in C_c^\infty(G)\) is a finite sum of convolutions \(g_i*h_i\) with the supports of the \(g_i\) inside a given neighbourhood of \(1\) | B5, B7, B8 | special case |
-| L116 globalisation | for admissible representations of \(\mathrm U(p,q)\): closed subrepresentations correspond to \((\mathfrak g,K)\)-submodules; the characterisation of infinitesimal equivalence | B8 | special case |
-| L117 Harish-Chandra analyticity | for admissible representations of \(\mathrm U(p,q)\): \(K\)-finite matrix coefficients are analytic; the corresponding submodule is dense | B5, B7 | special case |
-| L118 Harish-Chandra modules | for the group data of \(\mathrm U(p,q)\): the \(K\)-finite vectors of an irreducible unitary representation form a Harish-Chandra module, and orbit maps of \(K\)-finite vectors are analytic | B7, B8 | special case |
-| L120 \(K\)-finite vectors | an irreducible unitary representation of \(\mathrm U_\varepsilon\) is admissible; orbit maps of \(K\)-finite vectors are analytic; \(V_K\) is dense and \(\mathfrak g\)-stable, and algebraically irreducible as a \((\mathfrak g,K)\)-module | B8 | special case |
-| L121 Schur orthogonality | \(G\) locally compact and unimodular, \(\pi\) irreducible unitary with one non-zero square-integrable matrix coefficient: then all matrix coefficients are square-integrable and there is \(d>0\) with \(\int_G\langle w,\pi(g)v\rangle\overline{\langle w',\pi(g)v'\rangle}\,dg=\langle v',v\rangle\langle w,w'\rangle/d\) | B7, B8 | faithful |
+| Item | Statement in the code | Enters the route | Verdict | Status |
+|---|---|---|---|---|
+| L106 Casselman–Wallach | \(\sigma\) an irreducible unitary representation of \(\mathrm U_\varepsilon\), \(E\) a smooth Fréchet representation of moderate growth, \(T_0\colon\sigma_K\to E\) a \((\mathfrak g,K)\)-map: \(T_0\) extends uniquely to a continuous \(G\)-map on smooth vectors, with closed image and control of Sobolev norms | B7, B8 | special case | {{status:classical}} |
+| L114 Dixmier–Malliavin | \(G\) a closed subgroup of \(\mathrm{GL}_n(\mathbb C)\): every \(f\in C_c^\infty(G)\) is a finite sum of convolutions \(g_i*h_i\) with the supports of the \(g_i\) inside a given neighbourhood of \(1\) | B5, B7, B8 | special case | {{status:classical}} |
+| L116 globalisation | for admissible representations of \(\mathrm U(p,q)\): closed subrepresentations correspond to \((\mathfrak g,K)\)-submodules; the characterisation of infinitesimal equivalence | B8 | special case | {{status:classical}} |
+| L117 Harish-Chandra analyticity | for admissible representations of \(\mathrm U(p,q)\): \(K\)-finite matrix coefficients are analytic; the corresponding submodule is dense | B5, B7 | special case | {{status:classical}} |
+| L118 Harish-Chandra modules | for the group data of \(\mathrm U(p,q)\): the \(K\)-finite vectors of an irreducible unitary representation form a Harish-Chandra module, and orbit maps of \(K\)-finite vectors are analytic | B7, B8 | special case | {{status:classical}} |
+| L120 \(K\)-finite vectors | an irreducible unitary representation of \(\mathrm U_\varepsilon\) is admissible; orbit maps of \(K\)-finite vectors are analytic; \(V_K\) is dense and \(\mathfrak g\)-stable, and algebraically irreducible as a \((\mathfrak g,K)\)-module | B8 | special case | {{status:classical}} |
+| L121 Schur orthogonality | \(G\) locally compact and unimodular, \(\pi\) irreducible unitary with one non-zero square-integrable matrix coefficient: then all matrix coefficients are square-integrable and there is \(d>0\) with \(\int_G\langle w,\pi(g)v\rangle\overline{\langle w',\pi(g)v'\rangle}\,dg=\langle v',v\rangle\langle w,w'\rangle/d\) | B7, B8 | faithful | {{status:classical}} |
 
 ### Differences from the original statements
 

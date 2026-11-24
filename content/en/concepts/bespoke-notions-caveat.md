@@ -32,7 +32,7 @@ One example of each verdict, all taken from the chapters of this part.
 
 ## Role in this problem
 
-These are the criteria behind the column "verdict" on the pages of this part. A reader who accepts the classical literature need not read the code's proofs of the items judged faithful, special case or weaker; the items judged bespoke are the places where the route depends on the code's own proofs and not merely on the literature. The present verdicts are preliminary: we read the statements and the definitions they use directly, did not unfold every definition down to Mathlib, and did not read every proof; for the items judged weaker or special cases, one must also check that the route, where it uses them, needs only the weaker form, which the proofs in the code guarantee but no written argument does yet.
+These are the criteria behind the column "verdict" on the pages of this part. A reader who accepts the classical literature need not read the code's proofs of the items judged faithful, special case or weaker; the items judged bespoke are the places where the route depends on the code's own proofs and not merely on the literature. The number of items with each verdict, the list of bespoke and undetermined items, and how the status column of each page follows from the verdicts are in the verdict statistics on [[literature-module]]. The present verdicts are preliminary: we read the statements and the definitions they use directly, did not unfold every definition down to Mathlib, and did not read every proof; for the items judged weaker or special cases, one must also check that the route, where it uses them, needs only the weaker form, which the proofs in the code guarantee but no written argument does yet.
 
 ## Sources
 

@@ -2,20 +2,20 @@
 
 这一束是有限 Galois 模的上同调的十二条，恰好组成 Galois 上同调束 B3（[[poitou-tate-duality]]、[[selmer-groups]]）。设 \(F\) 为数域，\(S\) 为包含 \(\ell\) 之上全部素位的有限素位集，\(G_{F,S}\) 为 \(S\) 外不分歧的最大扩张的 Galois 群；\(M\) 是被 \(\ell^r\) 零化的有限离散模，连续作用，\(M^\vee(1)=\operatorname{Hom}(M,\mu_{\ell^r})\)。\(K\) 表示 \(\mathbb Q_\ell\) 的有限扩张，\(F_v\) 表示 \(F\) 在 \(v\) 处的完备化。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L44 局部 Bloch–Kato | 对与 Fontaine 周期环相联系的周期数据：\(\dim H^1_f(K,V)=\dim H^0(K,V)+\dim D_{\mathrm{dR}}(V)/\operatorname{Fil}^0\)；\(H^1_f(V)\) 与 \(H^1_f(V^\vee(1))\) 在局部 Tate 配对下互为零化子；以及整的形式 | B3、B6 | 忠实；概念未展开 |
-| L45 归一化的 Poitou–Tate | 设 \(\ell\) 奇或 \(F\) 全复。存在双射且按 \(\zeta_{\ell^r}\) 归一化的局部不变量 \(H^2(F_v,\mu_{\ell^r})\to\mathbb Z/\ell^r\)，使九项 Poitou–Tate 序列正合，\(\text{Ш}^1(M)\cong\text{Ш}^2(M^\vee(1))^\vee\)，且 \(n\ge3\) 时 \(H^n(G_{F,S},M)=0\) | B3；经 L51 | 特殊情形 |
-| L46 整体 Euler 示性数 | \(\#H^0\,\#H^2\,(\#M)^{[F:\mathbb Q]}=\#H^1\prod_{v\mid\infty}\#H^0(F_v,M)\)，上同调取 \(G_{F,S}\) 的 | B3；经 L51 | 特殊情形（被 \(\ell^r\) 零化的模） |
-| L47 整体有限性 | \(H^0,H^1,H^2(G_{F,S},M)\) 有限；\(\ell\neq2\) 时 \(n\ge3\) 的 \(H^n\) 为零 | B3 | 特殊情形（被 \(\ell^r\) 零化的模） |
-| L48 局部 Euler 示性数 | \(v\mid\ell\) 时 \(\#H^1(F_v,M)=\#H^0\,\#H^2\,(\#M)^{[F_v:\mathbb Q_\ell]}\)；\(v\nmid\ell\) 时 \(\#H^1=\#H^0\,\#H^2\) | B3、B7；经 L51 | 特殊情形（被 \(\ell^r\) 零化的模） |
-| L49 局部有限性 | \(H^0,H^1,H^2(F_v,M)\) 有限，\(n\ge3\) 时 \(H^n=0\) | B3、B7；经 L51 | 特殊情形（被 \(\ell^r\) 零化的模） |
-| L50 局部 Tate 对偶 | \(H^2(F_v,\mu_{\ell^r})\cong\mathbb Z/\ell^r\)，杯积 \(H^0\times H^2\) 与 \(H^1\times H^1\) 到 \(H^2(\mu_{\ell^r})\) 是完全配对 | B3、B7；经 L51 | 特殊情形（被 \(\ell^r\) 零化的模） |
-| L51 Greenberg–Wiles 公式 | \(\ell\) 奇，局部条件 \(L=(L_v)_{v\in S}\)，\(L^\perp\) 为对偶条件：\(\dfrac{\#H^1_L(M)}{\#H^1_{L^\perp}(M^\vee(1))}=\dfrac{\#H^0(M)}{\#H^0(M^\vee(1))}\prod_{v\in S}\dfrac{\#L_v}{\#H^0(F_v,M)}\prod_{v\mid\infty}\dfrac1{\#H^0(F_v,M)}\) | B3 | 特殊情形（被 \(\ell^r\) 零化的模） |
-| L52 不分歧正交性 | \(v\nmid\ell\)，\(M\) 在 \(v\) 处不分歧：不分歧类 \(H^1_{\mathrm{ur}}(M)\) 与 \(H^1_{\mathrm{ur}}(M^\vee(1))\) 在局部 Tate 配对下互为零化子 | B3 | 特殊情形（被 \(\ell^r\) 零化的模） |
-| L53 \(K\) 上的局部 Euler 示性数 | \(\#H^1(K,M)=\#H^0\,\#H^2\,(\#M)^{[K:\mathbb Q_\ell]}\) | B3、B6 | 特殊情形（被 \(\ell^r\) 零化的模） |
-| L54 \(K\) 上的局部有限性 | 同 L49，对 \(G_K\) | B3、B6 | 特殊情形（被 \(\ell^r\) 零化的模） |
-| L55 \(K\) 上的局部 Tate 对偶 | 同 L50，对 \(G_K\)，并包括配对的转置也是完全的 | B3、B6 | 特殊情形（被 \(\ell^r\) 零化的模） |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L44 局部 Bloch–Kato | 对与 Fontaine 周期环相联系的周期数据：\(\dim H^1_f(K,V)=\dim H^0(K,V)+\dim D_{\mathrm{dR}}(V)/\operatorname{Fil}^0\)；\(H^1_f(V)\) 与 \(H^1_f(V^\vee(1))\) 在局部 Tate 配对下互为零化子；以及整的形式 | B3、B6 | 忠实；概念未展开 | {{status:classical}} |
+| L45 归一化的 Poitou–Tate | 设 \(\ell\) 奇或 \(F\) 全复。存在双射且按 \(\zeta_{\ell^r}\) 归一化的局部不变量 \(H^2(F_v,\mu_{\ell^r})\to\mathbb Z/\ell^r\)，使九项 Poitou–Tate 序列正合，\(\text{Ш}^1(M)\cong\text{Ш}^2(M^\vee(1))^\vee\)，且 \(n\ge3\) 时 \(H^n(G_{F,S},M)=0\) | B3；经 L51 | 特殊情形 | {{status:classical}} |
+| L46 整体 Euler 示性数 | \(\#H^0\,\#H^2\,(\#M)^{[F:\mathbb Q]}=\#H^1\prod_{v\mid\infty}\#H^0(F_v,M)\)，上同调取 \(G_{F,S}\) 的 | B3；经 L51 | 特殊情形（被 \(\ell^r\) 零化的模） | {{status:classical}} |
+| L47 整体有限性 | \(H^0,H^1,H^2(G_{F,S},M)\) 有限；\(\ell\neq2\) 时 \(n\ge3\) 的 \(H^n\) 为零 | B3 | 特殊情形（被 \(\ell^r\) 零化的模） | {{status:classical}} |
+| L48 局部 Euler 示性数 | \(v\mid\ell\) 时 \(\#H^1(F_v,M)=\#H^0\,\#H^2\,(\#M)^{[F_v:\mathbb Q_\ell]}\)；\(v\nmid\ell\) 时 \(\#H^1=\#H^0\,\#H^2\) | B3、B7；经 L51 | 特殊情形（被 \(\ell^r\) 零化的模） | {{status:classical}} |
+| L49 局部有限性 | \(H^0,H^1,H^2(F_v,M)\) 有限，\(n\ge3\) 时 \(H^n=0\) | B3、B7；经 L51 | 特殊情形（被 \(\ell^r\) 零化的模） | {{status:classical}} |
+| L50 局部 Tate 对偶 | \(H^2(F_v,\mu_{\ell^r})\cong\mathbb Z/\ell^r\)，杯积 \(H^0\times H^2\) 与 \(H^1\times H^1\) 到 \(H^2(\mu_{\ell^r})\) 是完全配对 | B3、B7；经 L51 | 特殊情形（被 \(\ell^r\) 零化的模） | {{status:classical}} |
+| L51 Greenberg–Wiles 公式 | \(\ell\) 奇，局部条件 \(L=(L_v)_{v\in S}\)，\(L^\perp\) 为对偶条件：\(\dfrac{\#H^1_L(M)}{\#H^1_{L^\perp}(M^\vee(1))}=\dfrac{\#H^0(M)}{\#H^0(M^\vee(1))}\prod_{v\in S}\dfrac{\#L_v}{\#H^0(F_v,M)}\prod_{v\mid\infty}\dfrac1{\#H^0(F_v,M)}\) | B3 | 特殊情形（被 \(\ell^r\) 零化的模） | {{status:classical}} |
+| L52 不分歧正交性 | \(v\nmid\ell\)，\(M\) 在 \(v\) 处不分歧：不分歧类 \(H^1_{\mathrm{ur}}(M)\) 与 \(H^1_{\mathrm{ur}}(M^\vee(1))\) 在局部 Tate 配对下互为零化子 | B3 | 特殊情形（被 \(\ell^r\) 零化的模） | {{status:classical}} |
+| L53 \(K\) 上的局部 Euler 示性数 | \(\#H^1(K,M)=\#H^0\,\#H^2\,(\#M)^{[K:\mathbb Q_\ell]}\) | B3、B6 | 特殊情形（被 \(\ell^r\) 零化的模） | {{status:classical}} |
+| L54 \(K\) 上的局部有限性 | 同 L49，对 \(G_K\) | B3、B6 | 特殊情形（被 \(\ell^r\) 零化的模） | {{status:classical}} |
+| L55 \(K\) 上的局部 Tate 对偶 | 同 L50，对 \(G_K\)，并包括配对的转置也是完全的 | B3、B6 | 特殊情形（被 \(\ell^r\) 零化的模） | {{status:classical}} |
 
 ### 与原陈述的差别
 

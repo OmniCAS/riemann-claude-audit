@@ -2,11 +2,11 @@
 
 这一束是素数分布的三条定性陈述：Chebotarev 定理的两种“存在一个素位”的形式，以及 Linnik 关于算术级数中最小素数的定理（[[global-class-field-theory]]、[[linnik-theorem]]）。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L20 Chebotarev（一次素位） | 设 \(L/F\) 为数域的有限 Galois 扩张，\(g\in\operatorname{Gal}(L/F)\)，\(S\) 为有限素位集。存在 \(v\notin S\)，在 \(L\) 中不分歧，剩余次数（在 \(\mathbb Q\) 上）为 \(1\)，且 \(v\) 之上某个素位的 Frobenius 限制到 \(L\) 上等于 \(g\) | B7 | 较弱 |
-| L24 Chebotarev（开子群） | 设 \(U\subset G_F\) 为开正规子群，\(g\in G_F\)，\(A\) 为有限素位集。存在 \(v\notin A\)，剩余次数与分歧指数（在 \(\mathbb Q\) 上）都为 \(1\)，\(v\) 之上某个素位的惯性群含于 \(U\)，Frobenius \(\sigma\) 满足 \(\sigma g^{-1}\in U\) | B7 | 较弱 |
-| L23 Linnik 定理 | 存在 \(C,A>0\)，使对一切 \(q\ge1\) 与 \(\gcd(a,q)=1\)，满足 \(p\equiv a\pmod q\) 的最小素数 \(p\le Cq^{A}\) | B8 | 忠实 |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L20 Chebotarev（一次素位） | 设 \(L/F\) 为数域的有限 Galois 扩张，\(g\in\operatorname{Gal}(L/F)\)，\(S\) 为有限素位集。存在 \(v\notin S\)，在 \(L\) 中不分歧，剩余次数（在 \(\mathbb Q\) 上）为 \(1\)，且 \(v\) 之上某个素位的 Frobenius 限制到 \(L\) 上等于 \(g\) | B7 | 较弱 | {{status:classical}} |
+| L24 Chebotarev（开子群） | 设 \(U\subset G_F\) 为开正规子群，\(g\in G_F\)，\(A\) 为有限素位集。存在 \(v\notin A\)，剩余次数与分歧指数（在 \(\mathbb Q\) 上）都为 \(1\)，\(v\) 之上某个素位的惯性群含于 \(U\)，Frobenius \(\sigma\) 满足 \(\sigma g^{-1}\in U\) | B7 | 较弱 | {{status:classical}} |
+| L23 Linnik 定理 | 存在 \(C,A>0\)，使对一切 \(q\ge1\) 与 \(\gcd(a,q)=1\)，满足 \(p\equiv a\pmod q\) 的最小素数 \(p\le Cq^{A}\) | B8 | 忠实 | {{status:classical}} |
 
 ### 与原陈述的差别
 

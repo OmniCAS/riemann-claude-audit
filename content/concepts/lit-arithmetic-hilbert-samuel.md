@@ -12,17 +12,17 @@ dd^c\log\|s\|^2=\delta_{\operatorname{div}s}-c_1(\overline L),
 \]
 这里 \(d^c=\frac1{4\pi i}(\partial-\bar\partial)\)，所以 \(dd^c=\frac{i}{2\pi}\partial\bar\partial\)，Chern 形式的总质量是次数。算术 Riemann–Roch 定理计算上同调行列式（带含解析挠率的 Quillen 度量）的算术次数；算术 Hilbert–Samuel 定理最初由它推出。这一束中没有它。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 |
-|---|---|---|---|
-| L167 算术相交演算 | (i) 每个 Hermite 线丛有高度函数，每一族 \(\overline L_1,\dots,\overline L_r\) 有多重线性的算术相交形式（在 \(\sum_in_i\overline L_i\) 的 \(D+1\) 次幂上取自交数）与几何相交形式；(ii) 平凡丛带度量 \(e^{-u}\) 与 \(\overline L^D\) 的相交数是 \(\tfrac12\int u\,c_1(\overline L)^D\)，把一个丛的度量乘以 \(e^{-u}\)，相交数改变同样的量；(iii) 度量按常数 \(t\) 平移，自交数改变 \((D+1)t\deg L_{\mathbb Q}\)；(iv) 对一个丛的有理截面的除子的递推公式；(v) 投射公式：沿 \(\pi\) 拉回，相交数乘以 \(\pi\) 在一般点的次数；(vi) 在等距下不变 | B9；经 L172 | 忠实 |
-| L171 循环的高度 | L167 的 (i) 与 (iv)，以及高度的投射公式：对 \(\pi\colon Y\to X\)，\(\pi^*\overline L\) 在 \(Y\) 上的自交数等于 \(\pi(Y)\) 的高度乘以 \(\pi\) 在一般点的次数 | B9 | 忠实 |
-| L168 算术次数 | 双有理不变性：两个一般光滑的算术簇之间的态射 \(\pi\) 若在一个非空开集上是同构，则 \(\pi^*\overline L\) 与 \(\overline L\) 的自交数相同；Chern–Weil：光滑度量的第一 Chern 形式的 \(\dim Y\) 次幂在 \(Y(\mathbb C)\) 上的积分，等于相应除子的几何自交数 | 协体积界 | 忠实 |
-| L170 Chow 形式 | \(k\) 特征零，\(I\subset k[x_1,\dots,x_N]\) 是齐次理想，在 \(\bar k\) 上仍为素理想，商的 Krull 维数为 \(D+1\)：存在 Chow 形式，即 \(D+1\) 组变量的多项式 \(f\)，在 \(D+1\) 个超平面与 \(V(I)\) 有公共点的地方为零，并整除一切在那里为零的多项式；它在相差非零常数的意义下唯一 | B9 | 忠实 |
-| L169 算术 Hilbert–Samuel | \(\overline L\) nef，自交数为 \(a\)，\(\overline N\) 任意：对大的 \(m\)，\(L^{m}\otimes N\) 的小截面（在每个复嵌入处 \(\sup\|s\|\le1\)）只有有限个，并且 \(\log\#=\frac{a}{(D+1)!}m^{D+1}+o(m^{D+1})\) | B9；经 L172、L173 | 忠实 |
-| L173 nef 丛的体积 | \(\overline L\) nef，自交数为 \(a\)：\(\widehat{\operatorname{vol}}(\overline L)=a\) | B9 | 忠实 |
-| L172 体积的下界 | \(\overline L\) 在每条竖直曲线上次数非负，度量半正，自交数为 \(a\)：\(\widehat{\operatorname{vol}}(\overline L)\ge a\) | B9 | 忠实 |
-| L174 nef 权的渐近 Riemann–Roch | \(X\subset\prod_k\mathbb P^{n_k}_{\mathbb Z}\) 是算术子簇（由一般点的坐标给出），一般纤维 \(X_{\mathbb Q}\) 的维数为 \(D\)，权 \(a\) 使 \(\mathcal O(a)\) 在 \(X_{\mathbb Q}\) 的每条曲线上次数非负：\(H^0(X_{\mathbb Q},\mathcal O(\tau a))\) 有限维，且 \(D!\dim H^0(X_{\mathbb Q},\mathcal O(\tau a))/\tau^D\to(\mathcal O(a)^D\cdot X_{\mathbb Q})\) | 协体积界 | 特殊情形 |
-| L175 积分形式的 Poincaré–Lelong | \(X\subset\prod_k\mathbb P^{n_k}_{\mathbb Z}\) 是算术子簇，一般纤维维数为 \(n+1\)；\(\overline L_1,\dots,\overline L_n,\overline A\) 是光滑、共轭不变的 Hermite 线丛，\(h\) 是 \(X(\mathbb C)\) 上光滑、共轭不变的函数，\(s\) 是 \(A\) 的截面。记 \(\omega=c_1(\overline L_1)\wedge\cdots\wedge c_1(\overline L_n)\)：\(\log\|s\|^2\) 对 \(dd^ch\wedge\omega\) 的积分，等于 \(h\omega\) 在 \(\operatorname{div}s\) 的各水平分支上带重数的积分之和，减去 \(h\) 对 \(c_1(\overline A)\wedge\omega\) 的积分 | 协体积界 | 忠实 |
+| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
+|---|---|---|---|---|
+| L167 算术相交演算 | (i) 每个 Hermite 线丛有高度函数，每一族 \(\overline L_1,\dots,\overline L_r\) 有多重线性的算术相交形式（在 \(\sum_in_i\overline L_i\) 的 \(D+1\) 次幂上取自交数）与几何相交形式；(ii) 平凡丛带度量 \(e^{-u}\) 与 \(\overline L^D\) 的相交数是 \(\tfrac12\int u\,c_1(\overline L)^D\)，把一个丛的度量乘以 \(e^{-u}\)，相交数改变同样的量；(iii) 度量按常数 \(t\) 平移，自交数改变 \((D+1)t\deg L_{\mathbb Q}\)；(iv) 对一个丛的有理截面的除子的递推公式；(v) 投射公式：沿 \(\pi\) 拉回，相交数乘以 \(\pi\) 在一般点的次数；(vi) 在等距下不变 | B9；经 L172 | 忠实 | {{status:classical}} |
+| L171 循环的高度 | L167 的 (i) 与 (iv)，以及高度的投射公式：对 \(\pi\colon Y\to X\)，\(\pi^*\overline L\) 在 \(Y\) 上的自交数等于 \(\pi(Y)\) 的高度乘以 \(\pi\) 在一般点的次数 | B9 | 忠实 | {{status:classical}} |
+| L168 算术次数 | 双有理不变性：两个一般光滑的算术簇之间的态射 \(\pi\) 若在一个非空开集上是同构，则 \(\pi^*\overline L\) 与 \(\overline L\) 的自交数相同；Chern–Weil：光滑度量的第一 Chern 形式的 \(\dim Y\) 次幂在 \(Y(\mathbb C)\) 上的积分，等于相应除子的几何自交数 | 协体积界 | 忠实 | {{status:classical}} |
+| L170 Chow 形式 | \(k\) 特征零，\(I\subset k[x_1,\dots,x_N]\) 是齐次理想，在 \(\bar k\) 上仍为素理想，商的 Krull 维数为 \(D+1\)：存在 Chow 形式，即 \(D+1\) 组变量的多项式 \(f\)，在 \(D+1\) 个超平面与 \(V(I)\) 有公共点的地方为零，并整除一切在那里为零的多项式；它在相差非零常数的意义下唯一 | B9 | 忠实 | {{status:classical}} |
+| L169 算术 Hilbert–Samuel | \(\overline L\) nef，自交数为 \(a\)，\(\overline N\) 任意：对大的 \(m\)，\(L^{m}\otimes N\) 的小截面（在每个复嵌入处 \(\sup\|s\|\le1\)）只有有限个，并且 \(\log\#=\frac{a}{(D+1)!}m^{D+1}+o(m^{D+1})\) | B9；经 L172、L173 | 忠实 | {{status:classical}} |
+| L173 nef 丛的体积 | \(\overline L\) nef，自交数为 \(a\)：\(\widehat{\operatorname{vol}}(\overline L)=a\) | B9 | 忠实 | {{status:classical}} |
+| L172 体积的下界 | \(\overline L\) 在每条竖直曲线上次数非负，度量半正，自交数为 \(a\)：\(\widehat{\operatorname{vol}}(\overline L)\ge a\) | B9 | 忠实 | {{status:classical}} |
+| L174 nef 权的渐近 Riemann–Roch | \(X\subset\prod_k\mathbb P^{n_k}_{\mathbb Z}\) 是算术子簇（由一般点的坐标给出），一般纤维 \(X_{\mathbb Q}\) 的维数为 \(D\)，权 \(a\) 使 \(\mathcal O(a)\) 在 \(X_{\mathbb Q}\) 的每条曲线上次数非负：\(H^0(X_{\mathbb Q},\mathcal O(\tau a))\) 有限维，且 \(D!\dim H^0(X_{\mathbb Q},\mathcal O(\tau a))/\tau^D\to(\mathcal O(a)^D\cdot X_{\mathbb Q})\) | 协体积界 | 特殊情形 | {{status:classical}} |
+| L175 积分形式的 Poincaré–Lelong | \(X\subset\prod_k\mathbb P^{n_k}_{\mathbb Z}\) 是算术子簇，一般纤维维数为 \(n+1\)；\(\overline L_1,\dots,\overline L_n,\overline A\) 是光滑、共轭不变的 Hermite 线丛，\(h\) 是 \(X(\mathbb C)\) 上光滑、共轭不变的函数，\(s\) 是 \(A\) 的截面。记 \(\omega=c_1(\overline L_1)\wedge\cdots\wedge c_1(\overline L_n)\)：\(\log\|s\|^2\) 对 \(dd^ch\wedge\omega\) 的积分，等于 \(h\omega\) 在 \(\operatorname{div}s\) 的各水平分支上带重数的积分之和，减去 \(h\) 对 \(c_1(\overline A)\wedge\omega\) 的积分 | 协体积界 | 忠实 | {{status:classical}} |
 
 ### 与原陈述的差别
 
