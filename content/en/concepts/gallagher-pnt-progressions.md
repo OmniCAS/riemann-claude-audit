@@ -40,7 +40,7 @@ The example's two main terms sum to \(2x/\varphi(q)\), but their difference is a
 
 ## Role in this problem
 
-The relative estimate incorporates exceptional bias into the main term. The [part on host fields and auxiliary primes](#/book/part-host) of the proof route uses it to [[counting-primes-progression|count candidates subject to combined congruences]] and to track exceptional terms in quadratic character averages. Under [[grh-dirichlet|GRH]] there would be no real zero near \(1\). The unconditional input here allows for one. The chapter began with a conjecture about individual functions and ends with a prime count for varying moduli. Over finite fields, the setting of the next chapter, the corresponding square-root bound is a theorem.
+The relative estimate incorporates exceptional bias into the main term. The [part on host fields and auxiliary primes](#/book/part-host) of the proof route uses it to [[dev-pnt-relative-error|count candidates subject to combined congruences]] and to track exceptional terms in quadratic character averages. Under [[grh-dirichlet|GRH]] there would be no real zero near \(1\). The unconditional input here allows for one. The chapter began with a conjecture about individual functions and ends with a prime count for varying moduli. Over finite fields, the setting of the next chapter, the corresponding square-root bound is a theorem.
 
 ## Sources
 

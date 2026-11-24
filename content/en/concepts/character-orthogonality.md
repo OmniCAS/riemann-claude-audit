@@ -57,7 +57,7 @@ Let \(\Lambda\) be the [[von-mangoldt-function|von Mangoldt function]], \(\psi(x
 \]
 The principal character contributes the main term \(x/\varphi(N)\), and the contributions of the other characters are governed by the zeros of \(L(s,\chi)\). Thus \(L(1,\chi)\neq0\) ([[l-nonvanishing-re-one]]) implies that arithmetic progressions contain infinitely many primes ([[dirichlet-theorem-primes-ap]]), and the generalised Riemann Hypothesis implies a square-root error term for the count of primes in these progressions ([[grh-dirichlet]]).
 
-The proof route uses the same kind of averaging in several places. In the choice of auxiliary primes, the four characters modulo \(8\) detect the residue class of a candidate prime, which turns sums of Legendre symbols over primes into sums of real characters over primes ([[jacobi-sums-over-primes]]); averaging over the characters of the Galois group of the host field produces the weights of the weighted combination ([[expected-shares]], [[averaged-inequality]]).
+The proof route uses the same kind of averaging in several places. In the choice of auxiliary primes, the four characters modulo \(8\) detect the residue class of a candidate prime, which turns sums of Legendre symbols over primes into sums of real characters over primes ([[jacobi-sums-over-primes]]); averaging over the characters of the Galois group of the host field produces the weights of the weighted combination ([[host-conditions]], [[core-inequality]]).
 
 ## Sources
 

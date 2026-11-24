@@ -25,7 +25,7 @@ Two averages turn the excess into a positive combination. The mean over translat
 \]
 because the values of \(\xi\) on the \(o\) cosets sum to zero {{status:paper}}.
 
-So the averaged accounting bounds \(G_{\operatorname{cyc}\psi}(x)\), with the weights of [the inequality to prove](#/expert-criterion), plus the absolute values of a few auxiliary twists \(\xi\,(\cdot/q)^a(\cdot/d)^b\). The tops must also be spread along Frobenius orbits like a random set; this condition can be read in the code and is not yet proved in writing ([[host-field-construction]]) {{status:unverified}}. No reference has been found for the deduction as a whole, in which the one-sided inequality “divisibility at most size” is turned, through this identity and the two averages, into a one-sided bound for \(G_{\operatorname{cyc}\psi}\) (see the sources).
+So the averaged accounting bounds \(G_{\operatorname{cyc}\psi}(x)\), with the weights of [the inequality to prove](#/expert-criterion), plus the absolute values of a few auxiliary twists \(\xi\,(\cdot/q)^a(\cdot/d)^b\). The tops must also be spread along Frobenius orbits like a random set; this condition can be read in the code and is not yet proved in writing ([[good-host-conditions]]) {{status:unverified}}. No reference has been found for the deduction as a whole, in which the one-sided inequality “divisibility at most size” is turned, through this identity and the two averages, into a one-sided bound for \(G_{\operatorname{cyc}\psi}\) (see the sources).
 
 ## The auxiliary pair of primes
 
@@ -37,7 +37,7 @@ The twists must be bounded by \(x^{1/2+\varepsilon}\) at the scale \(x\). For on
 
 Theorem (good pairs exist). For large \(Y\), all but a proportion at most \(Y^{-\tau}\) of the candidates \(q\) are good, and for each of them all but a proportion at most \(Y^{-\tau}\) of the candidates \(d\) {{status:paper}}. The statement in the code asks only that at least half of the primes in the prescribed ranges and residue classes be good.
 
-The square root comes from a mean square over the family of quadratic twists: an estimate of large-sieve type shows that for most moduli the sums up to \(y\) are about as small as random sums. It does not come from any hypothesis on zeros near the critical line. The inputs are the classical zero-free region, the Landau–Page theorem for the possible exceptional character, a crude zero-density estimate, and primes in progressions to large moduli (input (C7)). The first three are classical. (C7) is needed in a form whose error is relative to a main term containing the exceptional zero; that form has not been found in the literature, and it can be derived from Gallagher's prime number theorem, but the derivation has not been compared line by line with the literature. None of these inputs concerns zeros near the critical line, so the argument is not circular ([[no-circularity-good-pairs]]).
+The square root comes from a mean square over the family of quadratic twists: an estimate of large-sieve type shows that for most moduli the sums up to \(y\) are about as small as random sums. It does not come from any hypothesis on zeros near the critical line. The inputs are the classical zero-free region, the Landau–Page theorem for the possible exceptional character, a crude zero-density estimate, and primes in progressions to large moduli (input (C7)). The first three are classical. (C7) is needed in a form whose error is relative to a main term containing the exceptional zero; that form has not been found in the literature, and it can be derived from Gallagher's prime number theorem, but the derivation has not been compared line by line with the literature. None of these inputs concerns zeros near the critical line, so the argument is not circular ([[load-bearing-a-twisted-bounds]]).
 
 ## Twisted places and the window bound for Tate–Shafarevich groups
 
@@ -80,9 +80,9 @@ the target lattice satisfies \(\mu_{\max}(R)\le x^{C_H}b-\operatorname{mean}_v\l
 
 ## Where this is in the book
 
-- Hosts and the excess: [the sum over inert primes](#/book/c-inert), [[host]], [[balance-identity]]; [the excess and the bound at a point](#/book/x-excess), [[thick-part-averaging]], [[kept-and-bounded-characters]], [[index-equidistribution]], [[core-inequality]].
-- The auxiliary pair of primes: [the auxiliary pair of primes](#/book/h-primes), [[expected-shares]], [[good-pair-of-primes]], [[existence-of-good-pairs]], [[no-circularity-good-pairs]]; background in [the large sieve and families of quadratic twists](#/book/h-bg-progressions).
-- The supply of hosts and the window exponent: [host fields and the data at every scale of a window](#/book/h-hosts), [[supply-theorem]], [[window-exponent-three-halves]].
+- Hosts and the excess: [the sum over inert primes](#/book/c-inert), [[host]], [[balance-identity]]; [the excess and the bound at a point](#/book/x-excess), [[core-inequality]], [[kept-and-bounded-characters]], [[kept-and-bounded-characters]], [[core-inequality]].
+- The auxiliary pair of primes: [the auxiliary pair of primes](#/book/h-primes), [[host-conditions]], [[good-pair-of-primes]], [[existence-of-good-pairs]], [[load-bearing-a-twisted-bounds]]; background in [the large sieve and families of quadratic twists](#/book/h-bg-progressions).
+- The supply of hosts and the window exponent: [host fields and the data at every scale of a window](#/book/h-hosts), [[supply-theorem]], [[supply-theorem]].
 - The Galois side: [the window bound for Tate–Shafarevich groups](#/book/gal-sha), [[sha-window-bound-v]], [[minus-part-bound-m]], [[effective-finiteness-k]], [[window-lemma]]; [the plus parts and automorphic congruences](#/book/gal-plus), [[plus-part-bound-p]]; [the loss at the twisted places and Wach modules](#/book/gal-wach), [[loss-at-twisted-places]], [[link-condition-ln]].
 - The archimedean side: [covolumes of lattices of cusp forms](#/book/a-covolume), [[cusp-form-covolume-bound]]; [near-orthogonality and the frame theorem](#/book/a-frame), [[frame-theorem]], [[near-orthogonality-theorem-s]].
 - The internal packages not yet read: [PC-1 to PC-7](#/book/ap-packages).

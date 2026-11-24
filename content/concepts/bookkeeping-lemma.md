@@ -119,7 +119,7 @@ e_1=\mathcal L,\quad e_{2,u}=\mathcal L_u,\quad e_3=\log|W|+\frac1{1-\delta}\Big
 
 簿记引理是记账在形式化中实际成立的形式：在十一条假设之下，对每个平移 \(u_0\)，惰性素数上的和不超过主项加 \(\mathcal R\)；证明只用实数运算，在这里完整给出。它的结论经[[balance-identity|平衡恒等式]]变成间隙 \(\sum_{\tau,j}\operatorname{Re}\mathrm{De}\) 的上界（[[main-term-cancellation]]），八项误差在尺度的大小之下被一个括号吸收（[[three-error-shapes]]）。这条路线声称在后面各部对实际的格证明这十一条假设；在这里它们是接口陈述中的假设（[接口陈述与联系数据的存在](#/book/x-interface)）。
 
-反过来，只要素数和本身满足与结论同形的不等式，就能补出满足全部十一条假设的数据，而且它们与原数据有相同的可见量（[[data-completion-scrutiny]]）{{status:code-review}}。所以抽象的假设并不比结论更强；力量全在于联系条件要求这些数是一条实际的提升链的格不变量（[[tied-chain-condition]]）。
+反过来，只要素数和本身满足与结论同形的不等式，就能补出满足全部十一条假设的数据，而且它们与原数据有相同的可见量（[[tied-chain-condition]]）{{status:code-review}}。所以抽象的假设并不比结论更强；力量全在于联系条件要求这些数是一条实际的提升链的格不变量（[[tied-chain-condition]]）。
 
 ## 出处
 

@@ -60,7 +60,7 @@ The nodes come in two sizes. At the distinguished places \(w\approx b=\exp(x^\va
 
 A node. \(a=81\), \(p=3\), \(w=2\): \(a/3-w=25\), \(a/27-w=1\), \(a/243-w<0\), so the truncated credit is \(26\), against the untruncated credit \(30.375\). In terms of the ramp, \(x=40.5\), \(w(x/3-1)=25\) and \(w(x/27-1)=1\): only the terms with \(p^i<40.5\) remain.
 
-An example that shows the credit. The lemniscate sine \(\operatorname{sl}\) satisfies \(\operatorname{sl}''=-2\operatorname{sl}^3\), \(\operatorname{sl}(0)=0\), \(\operatorname{sl}'(0)=1\); the curve \(y^2=1-x^4\) has complex multiplication by \(\mathbb Z[i]\), and the inert primes are \(p\equiv3\pmod4\). The derivatives \(A_n=\operatorname{sl}^{(n)}(0)\) are integers, non-zero only for \(n\equiv1\pmod4\): \(A_5=-12\), \(A_9=3024\), \(A_{13}=-4390848\). Computed exactly from the recursion up to \(n=201\): for \(p=3,7,11,19,23,31\) and \(5\le n\le201\),
+An example that shows the credit. The lemniscate sine \(\operatorname{sl}\) satisfies \(\operatorname{sl}''=-2\operatorname{sl}^3\), \(\operatorname{sl}(0)=0\), \(\operatorname{sl}'(0)=1\); the curve \(y^2=1-x^4\) has complex multiplication by \(\mathbb Z[i]\), and the inert primes are \(p\equiv3\pmod4\). The derivatives \(A_n=\operatorname{sl}^{(n)}(0)\) are integers, non-zero only for \(n\equiv1\pmod4\): \(A_5=-12\), \(A_9=3024\), \(A_{13}=-4390848\). Computed exactly from the recursion up to \(n=201\): for \(p=3,7,11,19,23,31\) and \(5\le n\le201\) with \(n\equiv1\pmod4\) (the other \(A_n\) vanish),
 \[
 \frac{np}{p^2-1}-1<v_p(A_n)\le\frac{np}{p^2-1}+1.65 ;
 \]

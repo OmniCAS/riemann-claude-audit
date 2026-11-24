@@ -41,7 +41,7 @@ f\longmapsto\Bigl(L'\mapsto\sum_{i=1}^r\frac{f(L_i)\,\theta(L_i,L')}{|\mathrm{Au
 
 链的记账把误差除以样本的总权重后写成四种形状（[[three-error-shapes]]）：\(x/m\) 来自链两端格的大小，它只付一次，而增益收了 \(m\) 次；\(mx^{c\varepsilon}\) 是每次提升自己的预算，随 \(m\) 累加；\(xm/k\) 来自辅助参数 \(k\)，取 \(k\ge xm\) 即有界；第四种 \(kx^{c\varepsilon}/(nN_T)\) 由 \(k\) 的上界控制在 \(x^{1/2+O(\varepsilon)}\) 以内 {{status:paper}}。\(x/m+m\) 在 \(m=\sqrt x\) 处取最小值 \(2\sqrt x\)：取 \(x=10^6\)，\(m=10^3\) 时是 2000，\(m=10^2\) 或 \(m=10^4\) 时都是 10100。误差于是是 \(x^{1/2+O(\varepsilon)}\)，再经[[windowed-landau-criterion|带窗口的 Landau 判据]]得到 \(\operatorname{Re}s>\tfrac12\) 上无零点。有限域上的同一个平衡见 [Stepanov 一页](#/ideas-stepanov)：玩具计算的最优重数是 26、39、41，都接近 \(\sqrt p\)。
 
-开发中的链长条件要求 \(\sqrt{x\delta_1}\le m\le2\sqrt{x\delta_1}\)，\(\delta_1=x^{-\varepsilon/8}\)，即 \(m\asymp x^{1/2-\varepsilon/16}\)（[[rank-scale-relation]]）{{status:code-review}}。重构中的写法不尽相同：有的写成 \(x^{1/2-\varepsilon/16}\)，有的写成 \(\delta_1\) 的形式，这是同一个量；有的只要求 \(x^{1/2-\varepsilon}\le m\le x^{1/2+\varepsilon/2}\)，开发的链长落在这个区间里（[[number-of-lifts-scrutiny]]）。
+开发中的链长条件要求 \(\sqrt{x\delta_1}\le m\le2\sqrt{x\delta_1}\)，\(\delta_1=x^{-\varepsilon/8}\)，即 \(m\asymp x^{1/2-\varepsilon/16}\)（[[rank-scale-relation]]）{{status:code-review}}。重构中的写法不尽相同：有的写成 \(x^{1/2-\varepsilon/16}\)，有的写成 \(\delta_1\) 的形式，这是同一个量；有的只要求 \(x^{1/2-\varepsilon}\le m\le x^{1/2+\varepsilon/2}\)，开发的链长落在这个区间里（[[tied-chain-condition]]）。
 
 ![误差随链长的变化](figures/error-balance.svg)
 

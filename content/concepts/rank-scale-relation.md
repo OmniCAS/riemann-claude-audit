@@ -70,7 +70,7 @@ N_2 & \ge x^{2.07} & \text{厚集的大小}\\
 
 ## 在本问题中的作用
 
-链长 \(m\asymp x^{1/2-\varepsilon/16}\) 是这条路线的 Stepanov 平衡：误差中一次性的部分按 \(x/m\) 下降，每步的代价按 \(m\) 累加，两者在 \(m\approx\sqrt x\) 处相等，这就是窗口不等式中指数 \(\tfrac12\) 的来源（[[three-error-shapes]]、[[stepanov-method]]）。基秩 \(k\) 被夹在两个要求之间：误差 \(xm/k\) 要求 \(k\ge xm\)，误差 \(k\,x^{c\varepsilon}/(nN_T)\) 要求 \(k\le n^2x^{1/2-\varepsilon}\)；命题 2 说明词的个数与条件 \(|W|\le2^{k-3}\) 把 \(k\) 推到 \(x^{9/2}\) 附近，从而把宿主的次数推到 \(x^{2}\) 附近。宿主的构造在[宿主域与窗口各尺度上的数据](#/book/h-hosts)一章；这里的 \(n\) 与 \(H\) 的结构见 [[host]]，顶的份额见 [[expected-shares]]。
+链长 \(m\asymp x^{1/2-\varepsilon/16}\) 是这条路线的 Stepanov 平衡：误差中一次性的部分按 \(x/m\) 下降，每步的代价按 \(m\) 累加，两者在 \(m\approx\sqrt x\) 处相等，这就是窗口不等式中指数 \(\tfrac12\) 的来源（[[three-error-shapes]]、[[stepanov-method]]）。基秩 \(k\) 被夹在两个要求之间：误差 \(xm/k\) 要求 \(k\ge xm\)，误差 \(k\,x^{c\varepsilon}/(nN_T)\) 要求 \(k\le n^2x^{1/2-\varepsilon}\)；命题 2 说明词的个数与条件 \(|W|\le2^{k-3}\) 把 \(k\) 推到 \(x^{9/2}\) 附近，从而把宿主的次数推到 \(x^{2}\) 附近。宿主的构造在[宿主域与窗口各尺度上的数据](#/book/h-hosts)一章；这里的 \(n\) 与 \(H\) 的结构见 [[host]]，顶的份额见 [[host-conditions]]。
 
 ## 出处
 

@@ -1542,18 +1542,9 @@ concepts:
   large-sieve:
     summary: The large sieve inequality \(\sum_{q\le Q}\sum_{\chi}* |\sum_n a_n\chi(n)|^{2}\le(N+Q^{2})\Sigma|a_n|^{2}\) controls the mean square of character sums and is central to zero density and to the average distribution of primes.
     plan: State the additive and multiplicative large sieve, relate it to zero density and Bombieri–Vinogradov, and explain the preliminary remark that the bounds are “consistent with large-sieve heuristics”.
-  duality-principle:
-    summary: A bilinear form has the same norm as its transpose, so inequalities of the type \(\sum_i|\sum_n b_n v_i(n)|^{2}\le(\Sigma|b_n|^{2})\max_i \sum_j|\langle v_i,v_j\rangle|\) allow the two variables to exchange roles.
-    plan: State the duality principle and Selberg-type inequalities, and show its form in step (4) of the development's zero-density proof.
   quadratic-twist-families:
     summary: When one takes the mean square over a family of quadratic twists \(\chi\cdot(\cdot/q)\), the diagonal terms dominate, so apart from very few q the character sums exhibit square-root cancellation.
     plan: Explain the “almost all quadratic twists” mean-square argument and the size of the exceptional set, and why the development takes q, d in ranges as large as \(e^{Y^{\varepsilon/5}}\).
-  character-sum-bounds:
-    summary: The Pólya–Vinogradov inequality gives \(|\sum_{n\le x}\chi(n)|\ll\sqrt{q} \log q\), and the Burgess bound gives non-trivial cancellation over shorter intervals.
-    plan: State the Pólya–Vinogradov and Burgess bounds and relate them to Weil's bound for character sums over finite fields.
-  divisor-bound:
-    summary: The divisor function satisfies \(d(n)\ll_{\varepsilon} n^{\varepsilon}\) and \(\sum_{n\le x}d(n)^{2}\ll x \log ^{3}x\), which are used to control the coefficients of the mollifier.
-    plan: State the divisor bound and its averages, and show its use in step (3), “coefficients”, of the zero-density proof.
   primorial-crt:
     summary: \(\prod_{p\le z}p\le4^z\), and a system of congruences to pairwise coprime moduli always has a solution; the development uses them to construct auxiliary primes in prescribed residue classes.
     plan: State both facts and demonstrate how the development's “Chinese remainder step” builds residue classes with q | \(d + 1\) and all small odd primes dividing \(d + 1\).
@@ -1593,341 +1584,125 @@ concepts:
   mollifier-method:
     summary: Multiplying \(L(s,\chi)\) by a truncated \(\sum \mu(d)\chi(d)d^{-s}\) cancels the main part and turns "having a zero" into the statement that some block of a Dirichlet polynomial is not small, the standard starting point of zero-density estimates.
     plan: Write the mollifier identity and the zero-detection step, and explain the choice of mollifier length \(Y = Q^4\) in the development's box zero-density proof.
-  thin-scale-condition:
-    summary: \(\mathrm{Thin}(D,\ell,X',\theta)\) requires that every host character (including the trivial one) satisfy \(|G^{\Psi}(\psi,y)| \le \theta y\) for \(y \ge X'/3\), that is, a prime-number-theorem-type estimate with extremely small relative error.
-    plan: Give the definition, explain that the development supplies it from a de la Vallée Poussin type zero-free region, and the size of \(\theta\) required.
-  expected-shares:
-    summary: A finite set \(T\subset A\) has expected shares \(Sh(T,\delta)\) with error \(\delta\) if its distribution over each coset or character of A differs from the uniform distribution by at most \(\delta\).
-    plan: Give the definition, explain that the main chain takes \(\delta = x^{-1+\varepsilon}\), and that it is produced by the host upgrade (not checked).
   host-conditions:
     summary: The host conditions require that the order parameter of the host equal o, that the kept characters come from \(X^{+}\), that T have the desired share, and that the primitive \(\chi\) induced by every “bounded” host character satisfy \(|\tilde{G}_{\chi}(x)| \le x^{1/2+\varepsilon}\) and \(|L'/L(1,\chi)| \le C \log x\).
     plan: Explain (E1)–(E6) one by one, and explain that (E5) is a GRH-strength bound for twisted characters at the single point x, supplied by good pairs of primes (load-bearing point (A)).
-  host-requirement:
-    summary: The host requirement \(R_{\psi}\) at scale s demands that the host condition of the cyclic level cyc \(\psi\) hold with constant 4, and that the host field E satisfy the \(\text{Ш}\) size condition with parameters t and \(\sqrt{b}\).
-    plan: Give the definition, explain that it is the only way the host conditions enter the main chain, and how it connects the Tate–Shafarevich bound of Part VI to the families of Part IX.
-  dev-zero-free-region:
-    summary: There is \(c > 0\) such that if \(L(s,\chi) = 0\) and \(\operatorname{Re} s \ge 1-c/\log(q(|\operatorname{Im}\) s|+2)), then \(\chi\) is a real non-principal character, s is real, \(L'(s,\chi) \ne 0\), and such a pair is unique modulo q.
-    plan: State the formal version against the classical theorem, and explain that the form across moduli follows by passing to the common modulus \(M_1M_2 \le Z^{2}\).
-  dev-siegel-weak:
-    summary: The development proves \(|L(1,\chi)| \ge c(\varepsilon')q^{-\varepsilon'}\), but uses it only for \(\varepsilon' = 1\), that is, the effective elementary form \(\beta \le 1-c/q\).
-    plan: State it and explain that ineffectivity plays no role here, large moduli being handled by Landau–Page uniqueness rather than Siegel.
   dev-pnt-relative-error:
-    summary: For 8 | M there is at most one exceptional pair \((\chi_1,\beta_1)\) such that \(\psi(X;M,b)\) equals the main term minus the exceptional term, with relative error \(e^{-c \log X/\log M}\) \((X \ge M^c)\); the development proves it, but the proof has not been checked.
+    summary: For \(8\mid M\) and the range \(C_0\log M\log(\log M+2)\le\log X\), there is at most one exceptional pair \((\chi_1,\beta_1)\) such that \(\pi(X;M,b)\) equals the main term minus the exceptional term, with relative error \(e^{-c\log X/\log M}\). This form is not in the literature; the page gives a checkable derivation from the published statement of Thorner–Zaman, and the route's code proves it itself.
     plan: 'State the formal version and reserve space for the unchecked proof: it needs log-free zero density and Deuring–Heilbronn (Gallagher 1970), to be compared with the formal proof later.'
-  counting-primes-progression:
-    summary: In the parameter range, the arithmetic progression \(a_0 \operatorname{mod} m_0\) contains at least \(X^{9/10}\) primes not exceeding X; the proof uses the prime number theorem in progressions with relative error and the weak Siegel bound.
-    plan: Give the proof sketch and explain that it guarantees enough candidate primes.
   zero-density-box:
     summary: For \(Q \ge 3\), at most \(CQ^{1/4}\) primitive characters of conductor at most Q have a zero in \(\operatorname{Re} s > 1-1/400, |\operatorname{Im} s| \le Q\); this is proved using the mollifier identity, zero detection, the divisor bound and the duality inequality.
     plan: Give the structure of the proof in the preliminary six steps, and explain that this is a deliberately crude estimate (the classical results are much stronger).
-  twists-zero-free-boxes:
-    summary: \(tw(\xi,q,d,i,j)(a) = \xi(a)(a/q)^i(a/d)^j\), and a zero-free box \(\mathrm{ZB}(Q,\chi)\) of height Q for \(\chi\) means that \(L(s,\chi)\) has no zeros in \(\operatorname{Re} s > 1-1/400, |\operatorname{Im} s| \le Q\).
-    plan: Give the three definitions and explain that the height ht(M, \(\varepsilon\), Y, j) is of the size of the conductor.
   window-pair:
-    summary: (q,d) is a window pair for \((\varepsilon,Y)\) if \(q \equiv 3 (8), \log q \asymp Y^{\varepsilon/5}, d \equiv 7 (16), \log d \asymp Y^{\varepsilon/5}\log ^{2}Y\), q | d+1, and every odd prime not exceeding \(Y^{\varepsilon/5}\) divides d+1.
+    summary: \((q,d)\) is a window pair for \((\varepsilon,Y)\) if \(q\equiv3\pmod8\), \(\log q\asymp Y^{\varepsilon/5}\), \(d\equiv7\pmod{16}\), \(\log d\asymp Y^{\varepsilon/5}\log^2Y\), \(q\mid d+1\), and every odd prime up to \(Y^{\varepsilon/5}\) divides \(d+1\); the host hypothesis asks only that \(q,d\) be primes with these two congruences and \((-d/q)=1\).
     plan: Give the definition and explain that these congruences make \((-d/p) = 1\) for small odd p and for \(p = q, p = 2\), so that the primes of \(Q_S\) split in \(Q(\sqrt{-d})\).
-  twist-form:
-    summary: A host has the twist form for \(\psi\) if every GG-character \(\theta\) trivial on \(\tau_1(A_0)\) satisfies \(\theta\circ \mathrm{art} = tw(\xi,q,d,i,j)\) on integers coprime to N, where \(\xi\in\langle\psi\rangle\) and \(\theta(\mathrm{iod}) = (-1)^j\).
-    plan: Give the definition, explaining how it translates host characters into concrete twists of Dirichlet characters.
   good-pair-of-primes:
     summary: (q,d) is a good pair of primes for \((M,\varepsilon,Y,X)\) if it is a window pair, coprime to M, and for every \(\xi\) mod M and \((i,j) \ne (0,0)\) the induced primitive \(\chi\) satisfies \(|G_{\chi}(y)| \le y^{1/2+\varepsilon/2}\) and \(|L'/L(1,\chi)| \le 4 \log y\) for \(y\in[Y,X]\), with a zero-free box for real twists.
     plan: Write out (P1)–(P3), explain that (P2) is of GRH strength for each single character but required only on the finite range [Y, \(Y^A\)], and the tail requirement coming from the term \(yL'/L(1,\chi)\) in \(G_{\chi}\).
-  parameter-sizes:
-    summary: The conductor of a twist is about \(\exp(Y^{\varepsilon/5}\log ^{2}Y)\) while \(y \le Y^A\), so y is only a polynomial in the logarithm of the conductor; (P2) is of GRH strength for a single character and also contains the tail statement for \(u > y\).
-    plan: Derive the orders and the partial summation formula \(G_{\chi}(y) = -y\int_y^{\infty} \psi(u,\chi)u^{-2}\) du, and explain why the tail requires zero-free boxes.
-  bounded-characters-are-twists:
-    summary: If a host has the twist form for \(\psi\) and (q,d) is a good pair of primes, then the primitive character induced by every bounded host character is a genuine twist \(\xi(\cdot/q)^i(\cdot/d)^j\) \(((i,j) \ne (0,0))\), so (E5) and (E6) hold with constant 4.
-    plan: Give the proof, and explain that “every prime factor of \(Q_S\) divides \(2N_{\psi}\)” ensures that inducing from modulus N to \(2N_{\psi} qd\) does not change the primitive character.
   real-box-thin-scale:
-    summary: A good pair of primes gives the real box condition (real host characters have no real zeros in \(\operatorname{Re} s > 1-1/400\)), and a de la Vallée Poussin-type estimate then gives the thin-scale bound, with constant \(c = 1\).
+    summary: A good pair of primes gives the real box condition (real host characters have no real zero in \(\operatorname{Re}s>1-1/400\)), and an estimate of de la Vallée Poussin type then gives the thin-scale bound; it holds for every constant \(c>0\), and the route takes \(c=\tfrac12\).
     plan: State them with proof sketches, and note that a preliminary reading did not trace where the thin-scale condition is discharged inside (TC).
-  analytic-host-conditions:
-    summary: An alternative interface requires the Chebyshev bound for host characters, the bound for \(L'/L(1)\) and (E5) and (E3); it implies the host conditions, and the proof is only a one-line rewriting (\(C \log X \le\) CJ log x when \(X \le x^J\)).
-    plan: State and prove it, and note that this step is labelled an “explicit-formula error” bound but contains no explicit formula.
-  box-estimates-prime-sets:
-    summary: The box estimate BE requires the character to be non-trivial, to have a zero-free box, \(|L'/L(1)| \le C \log Y\) and |G(y)| \(\le y^{1/2+\tau}\) on \([Y,Y^K]\); the prime sets and the good primes at each stage are defined from it.
-    plan: Give the three groups of definitions, and explain that Q-cleanness is zero information obtained by counting, not assumed.
-  admissible-parameters:
-    summary: A parameter tuple \((\varepsilon,Y,U,m_0,a_0)\) is admissible if the sizes of U, \(m_0\) and Y satisfy the inequalities needed by the engine, so that the prime number theorem error is smaller than \(Y^{-B}\).
-    plan: List the admissibility conditions and their role in the numerical check (C4).
   tail-and-log-derivative:
     summary: 'Splitting \(G_{\chi}\) at \(Z = Y^{400A}\): inside the box, contour shifting and short-interval differencing control the tail \(u > Z\) and give a crude bound for \(L''/L(1,\chi)\).'
     plan: State the estimates for the tail and for \(L'/L(1)\) one by one with proof sketches, and explain why a zero-free box of height comparable with the conductor suffices to control the tail.
-  mean-square-bound:
-    summary: The mean-square bound (MS) controls \(\sum_q|\sum_n \Lambda(n)\chi(n)(\cdot/q)c_n|^{2}\) for each y in the interval, from which it follows that all q outside a proportion \(\eta\) satisfy the bound uniformly over the whole range.
-    plan: Give the definition and the proof of this section (discretisation in y and a union bound).
-  box-estimates-from-small-sums:
-    summary: If the mean square of the prime sums is small, then apart from a few exceptions the character simultaneously satisfies the zero-free box, the bound for \(L'/L(1)\) and the square-root bound on \([Y,Y^K]\).
-    plan: State it and explain how it turns mean-square information into pointwise information.
   jacobi-sums-over-primes:
     summary: For \(\varepsilon,A,B > 0\) there is \(Y_0\) such that, in the prescribed range, \(\sum_{q\in P}(n/q)(n'/q)\) is smaller than \(Y^{-B}\) for all \(nn'\) except at most one exception \(s = n\star\), the exception being guaranteed by the Landau–Page uniqueness across moduli.
     plan: State it, explain the source of the unique exception (C4) and the preliminary check of the numerics.
   mean-square-prime-family:
     summary: Summing over the primes q in an arithmetic progression and expanding the square gives diagonal and cross terms, the cross terms being controlled by “separated pairs”, and the conclusion is that (MS) holds with constant C.
     plan: State the theorem and the two lemmas with the structure of proof, and explain the heuristic diagonal size y log y.
-  constant-four:
-    summary: Inside a zero-free box, \(|L'/L(1,\chi)| \le C \log Y\) can be improved to \(\le 4 \log Y\), which depends on the coupling \(1000\cdot\varepsilon/5 < 4\), that is, \(\varepsilon < 1/52\).
-    plan: State it with a proof sketch, and record the preliminary observation (C5) that the constant 4 is one reason why \(\varepsilon < 1/52\) runs through the development, a harmless coupling.
-  level-change:
-    summary: If \(\chi\) is induced by \(\xi\) modulo \(N_0\) and a twist by an odd prime q \(\nmid N_0\), then changing the level M does not change the induced primitive character, so the box estimates can be transferred between different levels.
-    plan: Give the proof and explain its use in passing box estimates from (\(\xi\), q) to (\(\xi\), q, d).
-  counting-bad-primes:
-    summary: If every bad prime \(q > F\) corresponds to a primitive character of conductor fq \(\le Q\) whose box fails, then the map \(q \mapsto \psi_q\) is injective, so there are at most \(CQ^{1/4}\) bad primes.
-    plan: Give the proof.
   engine-theorem:
     summary: For the primes \(\sqrt{U} < q \le U\) in the arithmetic progression \(a_0 \operatorname{mod} m_0\) and a bounded number of primitive characters \(\xi\) with conductor at most \(\sqrt{U}\), every q outside a proportion \(\eta\) makes all twists \(\xi(\cdot/q)\) satisfy the box estimates.
     plan: State the engine theorem and the admissible parameters, and give the structure of how its proof combines tail estimates, the mean square and zero density.
-  stage-one-prime-q:
-    summary: Taking \(m_0 = 8, a_0 = 3\) and \(U = e^z\) \((z = Y^{\varepsilon/5})\), the engine gives that almost all \(q \equiv 3\) (8) make the twists \(\xi(\cdot/q)\) satisfy the box estimates.
-    plan: State it and explain the choice of parameters.
-  stage-two-prime-d:
-    summary: Taking \(m_0 = 16q\prod_{3\le p\le z}p, a_0\) given by the Chinese remainder step, and \(U = e^{z'}\), the engine gives almost all admissible d for \(\xi_0\) and \(\xi_0(\cdot/q)\).
-    plan: State both and explain how the congruence conditions on d are realised by the Chinese remainder step.
-  selection-of-pair:
-    summary: First choose q from the good set of the first stage, then choose d from the good set of the second stage, each making up at least half of the primes in the prescribed range.
-    plan: State and prove it.
-  pair-existence:
-    summary: There is \(C > 0\) such that for \(0 < \varepsilon < 1/52\) and large Y a window pair (q,d) can be chosen so that all twists satisfy the box estimates and \(|L'/L(1)| \le C \log Y\).
-    plan: State it and derive it from the selection proposition, and explain that together with the improvement to the constant 4 it gives good pairs.
   existence-of-good-pairs:
     summary: For every \(M > 0, 0 < \varepsilon < 1/52\) and \(A \ge 1\), there is \(Y_1\) such that for every \(Y \ge Y_1\) there are good pairs of primes for \((M,\varepsilon,Y,Y^A)\), with q and d taken from at least half of the primes in the prescribed ranges and residue classes.
     plan: State the theorem and its unconditional nature, outline the proof tree (engine, two stages, selection, tails, mean square, zero density), and explain its use in the supply of hosts.
-  no-circularity-good-pairs:
-    summary: 'The existence of good pairs of primes involves no hypothesis: it uses none of (ZF), (ZF*), RH, (V), the host conditions or any literature input, \(\psi\) enters only through the conductor, and all the information on zeros comes from classical regions, the Siegel bound, or the cleanness obtained by counting.'
-    plan: Explain how a preliminary reading checked the dependencies down to the foundations, list the standard facts used, explain the statements that “occur as definitions but are not used”, and that the conclusion presupposes that the development builds.
-  good-pairs-scrutiny:
-    summary: Good pairs of primes are a strong but reasonable “almost all quadratic twists” conclusion; the points for scrutiny include the formal proofs of the three classical inputs, the fact that it is not GRH (only on \([Y,Y^A]\)), the uniqueness of the exceptional modulus, and the constant coupling \(\varepsilon < 1/52\).
-    plan: Restate (C2)–(C6), including the observation that no host condition asks for square-root cancellation in the intermediate range \((Y^A, e^{x^{\varepsilon/3}})\).
   load-bearing-a-twisted-bounds:
-    summary: The host conditions require \(|G_{\chi}(y)| \le y^{1/2+\varepsilon/2}\) on \([Y,Y^A]\) for all twists of (q,d); this is where an unconditional averaged statement is turned into a pointwise statement for a single chosen pair of primes, and its validity depends on three unchecked formalised analytic inputs.
+    summary: The host conditions require \(|G_\chi(y)|\le y^{1/2+\varepsilon/2}\) on \([Y,Y^A]\) for all twists of \((q,d)\); this is where an unconditional averaged statement is turned into a pointwise statement for one chosen pair of primes. The six classical inputs are all proved in the code; what has not been done is a line-by-line comparison with written proofs.
     plan: State what load-bearing point (A) requires, what is known (no circularity, unconditional, the expected method) and what is not (the formal proofs of “Gallagher's prime number theorem in progressions”, Landau–Page across moduli and box zero density), and list questions for future verification.
   host-field-existence:
-    summary: For a primitive \(\psi\) of conductor M and order o and primes \(q\equiv3 \pmod{8}, d\equiv7 \pmod{16}\) satisfying the congruence conditions, there is an abelian CM field \(E\subset\mathbb{Q}(\zeta_N)\) of degree 4n (\(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\), Galois group \(\{\pm1\}^{2}\times A\)), ramified only at 2, M, q and d, whose characters trivial on the 2-power cyclotomic part are exactly the 4o characters \(\xi(\cdot/q)^i(\cdot/d)^j\).
+    summary: For a primitive character \(\psi\) of conductor \(M\) and order \(o\) and primes \(q\equiv3\pmod 8\), \(d\equiv7\pmod{16}\) satisfying the congruence conditions, there is an abelian CM field \(E\subset\mathbb Q(\zeta_N)\) of degree \(4n\) (\(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\), Galois group \((\mathbb Z/2)^2\times H\)), ramified only at \(2\), \(M\), \(q\) and \(d\), whose characters trivial on \(\{0\}\times\{0\}\times A_0\) are exactly the \(4o\) characters \(\xi(\cdot/q)^i(\cdot/d)^j\).
     plan: Construct E by explicit class field theory over \(\mathbb{Q}\) (subgroups of \((\mathbb{Z}/N)^{\times}\)) and read off Frobenius and inertia; explain the role of the host field (it replaces the columns of the case of \(\zeta\) by a Galois group, so that the powers of \(\psi\) receive positive weights), and its relation to the supply of hosts R5 ([[supply-theorem]]).
-  host-field-construction:
-    summary: The construction of the frame and the host \(H_0\) (with the twist form and kernel conditions) from \(\psi\) and a window pair, its upgrade to a good host with expected shares T, and the construction of the derived axioms of the host have not been checked in the preliminary reading.
-    plan: 'Reserve space for the unchecked host construction: list the objects to be constructed (a frame with |A| \(= c\cdot2^e \approx x^{2+8\varepsilon}, Q_S\) | \(\operatorname{lcm}(2^{e+2}, N_{\psi})\), the twist form, expected shares) and the properties to be checked later.'
   good-host-conditions:
-    summary: A good host must satisfy the valuation and arithmetic conditions, the lower bound for the second torus set, the sizes of q and d, the box, \(|\mathrm{dlog}_H| \le x^{\varepsilon}\), the thinness and bad prime bounds, the disjointness of the cyclotomic sets of \(g_0\) and \(g_1\), the norms \(\pi\bar{\pi} = g_i\), the congruences of the auxiliary primes, and \(q_0 \le (Q_{\mathrm{Sqd}})^{C_8}\).
+    summary: 'Beyond the host data, a good host must satisfy: valuation and arithmetic conditions, a lower bound for the thick set, the sizes of \(q\) and \(d\), the box, \(|\mathrm{dlog}_H|\le x^\varepsilon\), the thinness and bad-prime bounds, disjoint cyclotomic sets for the two level primes \(g_0,g_1\), the norms \(\pi\bar\pi=g_i\), and the congruence and size conditions on the auxiliary primes.'
     plan: List the twelve conditions and explain the purpose of each.
-  supply-of-hosts:
-    summary: 'The host supply \(\mathrm{Sup}_{\lambda}(P)\) of exponent \(\lambda\): for every \(0 < \varepsilon < 1/52\) there are constants and a window system of exponent \(\lambda\) such that every scale in each window carries a rank satisfying (RV), a good host and a small prime \(q_0\), and satisfies the requirement P.'
-    plan: Give the definition and explain its correspondence with the interface statement R5 (HostExW) of the main-line account.
   supply-theorem:
     summary: For every primitive \(\psi\), the \(\text{Ш}\) window bound \((V)_{\psi,401}\) implies \(\mathrm{Sup}_{3/2}(R_{\psi})\).
     plan: Give the proof in four steps (field data, windows, hosts, the requirement \(R_{\psi}\)), and explain its correspondence with supplyChi and hostOfFieldOf in the main-line account.
-  window-exponent-three-halves:
-    summary: (V) provides a window \([W,W^{2}]\); to rescale the frame order by the constant \(k = c^{1/(2+8\varepsilon)}\), take \(Z =\) kW, because when \(k^{3} \le W\) we have \((kW)^{3/2} \le W^{2}\), so every x in \([Z,Z^{3/2}]\) can be written as \(kx'\) with \(x'\in[W,W^{2}]\).
-    plan: Derive the rescaling argument in full, explaining that \(3/2 < 2\) leaves room for the constant rescaling.
   sha-budget:
     summary: 'The \(\text{Ш}\) input actually needed by the main chain is: for an abelian host field E on the window \([Y,Y^{3/2}], \sum_{\ell} \log \ell \sum_{e<t}\mathrm{len} \text{Ш}^{1}(E,\mathbb{Q}_{\ell}/\mathbb{Z}_{\ell}(e)) \le \sqrt{b} = \exp(x^{\varepsilon}/2)\), with \(t \le x^{400}\).'
     plan: Write out this quantitative input and explain how it controls the \(\text{Ш}\) term in (LN) through (HV).
   non-vacuity-families:
     summary: The index sets and windows are non-empty and unbounded, the arithmetic content extracted in Part I (the host conditions for genuine Dirichlet characters) is genuine, and the rank is forced by the scale \((m \asymp \sqrt{x})\), but the lattice data, column chains and period maps themselves are abstract, the links are discarded downstream, and several lists contain trivial conjuncts.
     plan: List the facts that are forced and those not forced by the definitions, and point to the place to audit (whether the hypotheses of the bookkeeping lemmas can be met by data unrelated to primes).
-  uniformity-in-transports:
-    summary: Closedness and design existence are quantified over all transports K, and one needs to check whether the existence of kits holds uniformly for arbitrarily large constants, rather than the later hypotheses becoming vacuous because the thresholds grow with K.
-    plan: Explain this quantitative question, and reserve space for checking later the choice of standard large constants and the size-row bounds.
-  sha-budget-generosity:
-    summary: The \(\text{Ш}\) budget \(\exp(x^{\varepsilon}/2)\) is extremely generous, and the cost is paid by the factor \(x^{\varepsilon}(B_0+N_c)\) in (DB); since \(B_0 \approx fm\cdot \exp(x^{\varepsilon})x^{\varepsilon}\), compared with the length \(a = x\cdot \exp(x^{\varepsilon})\) we get \(fm/x \approx x^{3/2}\), and how the slope argument absorbs this ratio needs to be checked.
-    plan: Derive this comparison of orders, list it as a quantitative point to check, and explain its relation to the normalisations of Part III (\(k \asymp x^{9/2}\) and the number of words).
   minkowski-finite-subgroups:
     summary: The order of every finite subgroup of \(\mathrm{GL}_n(\mathbb{Q})\) divides an explicit Minkowski number M(n), whose logarithm is O(n log n).
     plan: State Minkowski's theorem with the formula for M(n), and explain the condition (MD) in the development's design choices that the stabiliser exponent \(D_{\Gamma}(u)\) be divisible by the Minkowski number.
-  identification-hypothesis:
-    summary: '(Id) requires the slope record and the arithmetic data to agree: the top weights, weight profile, \(\gamma_D = \gamma, L_{pL} =\) Re \(\ell(\chi_C)\), and in particular D.ASK(u) \(= \sum_t\sum_j \mathrm{ASK}_N(a_t,t,w(\operatorname{tr}\) u,j,·)).'
-    plan: Write out the components of (Id), explain that it is the only link between the slope inequality and the primes, and that if the record defines D.ASK as the arithmetic sum, the content moves into the hypotheses of the bookkeeping lemma.
   gap-bound-top-inequality:
     summary: If the slope record and the arithmetic data are linked by the identification hypothesis (Id), satisfy the eleven size hypotheses and the error windows, then for every u the gap satisfies \(\sum_t\sum_j(\mathrm{ASK}-\operatorname{Re}\) MAIN) \(\le x^{C_{\mathrm{Err}} \varepsilon}\cdot E\), where \(C_{\mathrm{Err}} = e_{\mathrm{Div}}+e_{\mathrm{Loss}}+3\).
     plan: State the theorem with the complete elementary proof from the bookkeeping lemma, and explain that the core inequality uses it for every element of \(A_0\).
-  compatibility-of-ell:
-    summary: The function \(\ell\) is compatible with the host if, for every non-trivial \(\psi\) and the primitive Dirichlet character \(\chi\) it induces, \(\ell(\psi) = L'/L(1,\chi)\).
-    plan: Give the definition, and explain that the balance identity holds for arbitrary \(\ell\) while \(G^{\Psi}\) is the genuine \(G_{\chi}\) only when \(\ell\) is compatible.
   fourier-dictionary:
     summary: If \(\ell\) is compatible with the host, then for every host character \(\psi, G^{\Psi}(\psi,y)\) equals \(G_{\chi}(y)\) for the primitive Dirichlet character \(\chi\) induced by \(\psi\circ \mathrm{art}\).
     plan: State the dictionary with a proof sketch (Frobenius and inertia read off from the Artin map), and mark that a preliminary reading checked it only at statement level.
-  g-psi-elementary-bounds:
-    summary: \(G^{\Psi}\) is Lipschitz in the weight, and there is an absolute constant \(C_d\) controlling its derivative in the argument, so that the argument can be moved when averaging.
-    plan: State both lemmas with proof sketches and explain their role in “moving the argument”.
   kept-and-bounded-characters:
-    summary: Given a subgroup \(A_0 \le A\) and a set K̃ of kept characters, among the host characters trivial on \(A_0\), those whose induced primitive character belongs to the level are called kept, and the rest (and those in \(X^{-}\)) are called bounded.
+    summary: Among the characters of the host's Galois group, those trivial on \(\{0\}\times\{0\}\times A_0\) whose attached Dirichlet character belongs to the level are called kept, and the others bounded; the shares \(\tfrac4{3o+1}\) and \(\tfrac3{3o+1}\) of the tops give the kept characters the weight \(\tfrac1{3o+1}\).
     plan: 'Give the definition and explain it in the host: the 4o characters trivial on \(A_0\) are \(\xi(\cdot/q)^i(\cdot/d)^j\), of which o are kept \((i = j = 0)\) and 3o are genuine twists.'
   weight-cost-conditions:
     summary: The weight conditions require thick weights to lie in \([b,b+\eta+1]\) and thin weights not to exceed \(2b'\), the cost window requires \(\theta \le (2fx(x+1))^{-1}\), and the size RS of the remainder requires \(m \approx x^{1/2}\), and so on.
     plan: List the conditions with typical values, and explain the origin of the very small parameter \(\theta \approx x^{-4-8\varepsilon}\).
-  character-hypotheses:
-    summary: 'The character hypotheses (C) collect the conditions needed for the core inequality: the partition into kept and bounded characters, the share and equidistribution, the pointwise bounds for bounded characters, and the bounds for \(L''/L(1)\).'
-    plan: List (C1)–(C5) and explain that they follow from the host conditions.
-  thick-part-averaging:
-    summary: Averaging over \(s\in A_0\) and \(t\in A\) reduces the thick part of De to a sum over characters trivial on \(A_0\) and compares it with the Fourier side, with the error controlled by the thin-scale and weight conditions.
-    plan: State the three lemmas with proof sketches, and explain that the crude estimate \(2f\cdot K\) is why \(\theta\) and \(\eta\) must be so small.
-  averaged-inequality:
-    summary: Under the host facts, \(x \ge 3\) and the weight, thin-scale and cost conditions, the averaged gap controls the sum of G over the kept characters minus the contribution \(\Sigma\) of the bounded characters.
-    plan: State and prove it, explaining that only the 3o bounded characters remain in \(\Sigma\).
-  one-character-at-a-time:
-    summary: By the derivative bound, the argument \(y_t\) of each character in the average can be moved to x with controlled error, which yields the inequality at the single point x.
-    plan: Prove both lemmas, and explain why host conditions are needed only at the single point x.
-  size-window-conditions:
-    summary: The size-window conditions SW turn the averaged inequality into the form \(G \le x^{1/2+(C+3)\varepsilon}\), and they follow from the remainder size condition RS.
-    plan: State the definition and proposition with the proof, marking that the derivation of SW from RS was checked only at statement level.
   core-inequality:
-    summary: Under the character hypotheses and the thin-scale and cost-window conditions, if for every \(u\in A_0\) the gap does not exceed \(x^{(e_D+e_L+3)\varepsilon}\cdot E\), then \(G_{\Lambda}(x) \le x^{1/2+(e_D+e_L+7)\varepsilon}\).
+    summary: Average over the translates \(u_0\in A_0\) and over the tops, discard the characters non-trivial on \(A_0\), and the shares of the tops give the weight \(1/(3o+1)\); if for every translate the gap is at most \(x^{(e_D+e_L+3)\varepsilon}\) times the error bracket, then under the thin-scale and cost-window conditions \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}\).
     plan: Give the structure of the proof (average over \(A_0\), T and j, compare the thick part with a translate-mean, isolate the kept characters, then convert to a power bound), with a table of orders showing what each step loses.
-  core-hypotheses:
-    summary: The core hypotheses assert the existence of a base index and a slope record satisfying (Id), the eleven size hypotheses, the error windows, the bounds for B and N, the weight geometry, the cost window, the thin scale and the size of the remainder; it is the form of (TC) after forgetting the links.
-    plan: List (K1)–(K8) against (TC) item by item, and say everything Parts IV–VIII must provide.
-  index-equidistribution:
-    summary: There are exactly 4o host characters trivial on \(A_0\), and if T has expected shares then the sum of the non-trivial characters over it is small relative to |T|.
-    plan: Give the proof, and explain that o of the 4o are kept and 3o are bounded.
-  character-hypotheses-from-host:
-    summary: If \(x > 0\) and the host conditions hold, then the character hypotheses (C) hold, each following respectively from (E1)–(E6) and the equidistribution lemma.
-    plan: Give the derivation item by item.
-  kept-bounded-characters:
-    summary: Under the host conditions and the compatibility of \(\ell\), the sum of G over the kept characters is \(G_{\Lambda}\), and the contribution \(\Sigma(x)\) of the bounded characters is at most \(4o\cdot x^{1/2+\varepsilon}\).
-    plan: Give the proof, explaining that (E5) is used here to control \(\Sigma\).
   window-inequality-at-point:
     summary: There is an \(x_1\) depending only on the level and the constants such that for all \(x \ge x_1\), frames, hosts and T, the host conditions and the core hypotheses imply \(G_{\Lambda}(x) \le x^{1/2+(e_D+e_L+7)\varepsilon}\).
     plan: Give the proof (combining “The character hypotheses from the host conditions”, “Reading the kept and bounded characters”, “The core inequality” and “The gap bound (the top inequality)”), stressing that \(x_1\) is uniform in the frame and the host.
-  explicit-formula-naming:
-    summary: The balance identity is named “balance” and the one-line rewriting from analytic host conditions to host conditions is named “explicit formula error”; both carry analytic names but contain no analytic content.
-    plan: Record the criticism of the naming, reminding readers that names in the formal development need not describe content.
-  cost-parameters-scrutiny:
-    summary: The cost window forces \(\theta \approx x^{-4-8\varepsilon}\), so the thin-scale condition requires \(|G^{\Psi}(\psi,y)| \le \theta y\) for all host characters (including the trivial one), and hence \(X'\) and \(b/b'\) must reach the order of exp(c \(\log ^{2}x\)) or even exp(c \(x^{\varepsilon/5}\log ^{3}x\)).
-    plan: Derive these orders, explain that Parts IV–VIII must show they can be met simultaneously with the size of the rest, the error windows and the slope hypotheses, and list this as a quantitative point to check.
-  other-link-conditions:
-    summary: \((L\eta)\) requires the local data to cover the twisting places, the rank equality requires \(d_{Z_0}(j) = D_0\), (LIRR) requires \(0 \le \delta_p \le \exp(-x^{\varepsilon_z/7})\), and (DB) requires \(tw(L,j) \le D_0\cdot Cx^{\varepsilon}(B_0+N_c)\).
-    plan: Write out these conditions one by one and explain the role of each in the assembly.
-  abstract-tie-notions:
-    summary: For each scale \(\varepsilon\) there is a class of families, and a family has a window set W(F) and a host condition; a level satisfies the window inequality if every family tied to it on a window has \(G_{\Lambda}(x) \le x^{1/2+(e_D+e_L+7)\varepsilon}\) on that window.
-    plan: Give the three definitions (tied on windows, the window inequality, admitting tied families), and note that the formal development has several variants not on the main path.
-  window-inequality-strength:
-    summary: By the main theorem of the analytic frame and the smoothed explicit formula, \(G_{\mathrm{cyc} \psi}(x) \le x^{1/2+O(\varepsilon)}\) on long windows is equivalent to GRH for the characters in \(\langle\psi\rangle\), so a reviewer should regard the hypotheses of the window inequality as the key claim.
-    plan: Explain what “equivalent in strength to GRH” means, lead to the analysis of the “square-root saving” needed in Part IX, and record the preliminary assessment that this chapter is a complete and correct reduction.
   tied-chain-condition:
     summary: '(TC) at x asserts the existence of a base member, a map pt: \(A \to I_x\), a slope record, constants and arithmetic data such that the point link, global link, local link, arithmetic link, the identification hypothesis, the eleven size hypotheses and the window conditions all hold simultaneously.'
     plan: Write out the five groups of conditions of (TC), say which fields are bound and which (HH, \(\eta\), e, …) are free parameters, and that the ties are “forgotten” when passing to the core inequality.
-  data-completion-scrutiny:
-    summary: Any record already satisfying ASK \(\le \mathrm{Main}+E_{\mathrm{Div}}+\mathrm{LoP}\) can be completed with zero lattice data to a record satisfying all eleven hypotheses, so the content of the bookkeeping lemma depends entirely on the local links binding the fields to the real lattice invariants.
-    plan: Explain this “completion” phenomenon and why it is harmless, and record that a preliminary reading checked that the model record on the main path does use the actual lattice invariants and the arithmetic ASK.
-  live-construction:
-    summary: If the family satisfies, for all members at every large x, the family conditions for counting, slope, lattice, nodes, frames, loss, characters and windows, the selection conditions, and the link conditions (LIRR) and (LDIV), then (TC) holds.
-    plan: List all family conditions and which size hypothesis each supplies, and explain the values HH \(= x^{C_H}b, \bar{\delta} = \exp(-x^{\varepsilon_z/7})\) and so on in the model record.
   division-package-construction:
     summary: The main condition that each member admit a division package, namely that the period along m lifts be divisible up to order sg and the norm bounds along the chain, is the real mathematical content of the divisibility inequality, and no one has yet checked its construction.
     plan: 'Reserve space for this unchecked part: state what is needed (integrality and divisibility of periods, norm bounds along the chain), to be filled from longer documents later.'
-  free-parameters-scrutiny:
-    summary: Fields such as HH, \(\eta\) and e are not bound by (TC) but are constrained by (H11) and the error windows so that \((\eta+4\sqrt{e})HH\) is at most of the order of the error bracket, hence (H9) does not become trivial when \(\eta\) is large.
-    plan: 'Explain this check and the preliminary conclusion: not degenerate, but the bound is sensitive to the Arakelov input only up to \(x^{O(\varepsilon)} n_T\) a.'
-  number-of-lifts-scrutiny:
-    summary: The bookkeeping lemma allows \(m = 0\), but the window conditions and the size of the remainder require \(x^{1/2-\varepsilon} \le m \le x^{1/2+\varepsilon/2}\), so \(m \approx \sqrt{x}\) on the main chain, as in “take m about \(\sqrt{X}\)”.
-    plan: Explain this check, and note that \(m \approx \sqrt{x}\) is a size hypothesis on family members whose realisability belongs to the construction of Parts IV–VII.
-  model-data-satisfiability:
-    summary: The development contains explicit models of slope records and lattice families (with 260 numerical witnesses), showing that the size and slope conditions can be satisfied simultaneously, but they are only satisfiability checks of the abstract chain, not (TC) inputs for the actual families.
-    plan: Explain the role and limits of these models, and note that a preliminary reading did not find them used on the main path.
-  family-core:
-    summary: A family core with parameter \(\varepsilon\) consists of a threshold \(x_1\), an index set \(I_x\) for each x, an unbounded set W of window scales, and the lattice data and size data of each member, and it requires members at the same x to share the rank, the host primes and the constants.
-    plan: Give the definition item by item, and explain what “uniform across the index set” means concretely, with the constants \(C_o, C_{\Gamma}, C_c, C_t\).
-  family-core-condition:
-    summary: For the family core of Part IX, the family core condition requires that at every large x in the window some member's host satisfy the host conditions and the core hypotheses hold.
-    plan: Give the definition, and explain that it is the input form of the window inequality on families.
   window-inequality-on-families:
-    summary: If a family of lattice data satisfies the family host condition and (TC) on the window, then \(G_{\Lambda}(x) \le x^{1/2+(e_D+e_L+7)\varepsilon}\) for large x in the window, which is exactly the proof of the window inequality of Part I.
+    summary: 'The conditional form (I) of the window inequality: if a family of lattice data satisfies the family host condition and the tied-chain condition (TC) on its window, then \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}\) for large \(x\) in the window.'
     plan: Give the proof (apply “The window inequality at a point” after forgetting the ties), and explain that it turns “The window inequality” of Part I into a theorem.
-  windows-of-family:
-    summary: A family core has a window of exponent \(\lambda\) if its set W of window scales has a window of exponent \(\lambda\); on the window one can always find a point \(x > x_1\) with \(I_x\) non-empty.
-    plan: Give the definition and the proof of the lemma.
-  family-class-of-requirement:
-    summary: For a host requirement R, the family class \(Cl_{\lambda}(R)\) consists of the families that have a window of exponent \(\lambda\) and satisfy R on the scale data of every member with \(x > x_1\).
-    plan: Give the definition, and explain that membership gives both the windows and the host conditions (with constant 4).
   families-of-lattice-data:
     summary: A family of lattice data with parameter \(\varepsilon\) requires, on top of the family core, that the lattice data and size data of every member satisfy a list of well-formedness conditions; write \(F_{\varepsilon}\) for the set of such families.
     plan: Give the definition and its relation to the lattice data of Part III.
-  family-sha-hypothesis:
-    summary: A family satisfies (HV) if there is \(x_0\) such that for every member with \(x \ge x_0\), the host field satisfies the \(\text{Ш}\) size condition with parameters t and \(\sqrt{b}\).
-    plan: Give the definition, and explain that it is where the Tate–Shafarevich bound enters the family argument.
-  admits-tied-families:
-    summary: A class E contains tied families Conn(E) if there are \(e_D, e_L, \varepsilon_1\) such that for every \(0 < \varepsilon < \varepsilon_1\) there is a family in E satisfying (TC) with some constants at all large x in the window.
-    plan: Give the definition and compare it with “admitting tied families” of Part I.
-  family-classes-transports:
-    summary: A family class is a predicate on families for all \(\varepsilon\), each family carries three columns of constants, a transport K prescribes lower bounds for them, and a family is \((K,C_H)\)-large if every column of constants is at least the threshold given by K.
-    plan: Give the definitions and explain the nested structure in which outer constants are chosen first and the middle and last thresholds follow.
   closed-conditions:
     summary: A predicate P is closed on a family class A if there is \(\varepsilon_1 > 0\) such that for every \(0 < \varepsilon \le \varepsilon_1\) there is a transport K such that every family in A that is \((K,C_H)\)-large satisfies P; closedness is stable under conjunction, implication and subclasses.
     plan: Give the definition and its stability properties, with the example that a predicate holding for all members is always closed.
-  design-existence:
-    summary: Design existence \(DE(A,C_0)\) asserts that for small \(\varepsilon\) and every transport K there is a family in A that is \((K,C_H)\)-large and satisfies the selection data conditions and the two size conditions (Tu) and (D).
-    plan: Give the definition and explain (Tu) (bounds for the primes \(T_u\)) and (D) (a bound for the stabiliser exponent \(D_{\Gamma}(u)\)).
-  design-choices:
-    summary: The design choices require the family's torus sets, bad primes, (q,d), coding, box conditions and so on to satisfy a list of concrete choices, and require \(D_{\Gamma}(u)\) to be divisible by the Minkowski number; Minkowski divisibility (MD) asserts that the order of a finite subgroup of \(\mathrm{GL}_n(\mathbb{Q})\) divides mink(n).
-    plan: List all items of the design choices, and explain the use of log mink(2y) \(\le\) 12y log y.
-  design-existence-from-choices:
-    summary: If the design choices hold and the three implications “conditions following from the choices” are closed on the family class, then design existence holds, and (D) follows from Minkowski divisibility.
-    plan: Give the proof (merging transports K \(\sqcup K'\)), and explain how closedness upgrades “choices” to “conditions”.
-  forgetting-the-ties:
-    summary: If a member satisfies the host facts and (TC) holds, then forgetting the point, global, local and arithmetic links yields the core hypotheses, and only the conditions on the family core are used downstream.
-    plan: Give the proof and record the point that the ties are dropped, so any link to actual theta lifts must come from the link conditions.
   top-condition:
     summary: 'The top condition (T): for every \(\lambda > 1\) and host requirement G, if the host supply \(\mathrm{Sup}_{\lambda}(G)\) holds and every family in \(C_G(\lambda)\) satisfies (HV), then \(\mathrm{Conn}(C_G(\lambda))\).'
     plan: 'State (T) and explain it as a uniform family-existence principle: whenever good hosts exist on windows, there are families satisfying (TC) on their windows.'
   master-hypothesis-list:
     summary: An element of H(N,DR) consists of the datum (H1) (the family class, the primitive selection, the function \(c_T\)) and the conditions (H2)–(H7) (design existence, obligations, selected rows, conditions on the design class, conditions on the smooth twist class, uniform inputs), 46 components in all.
     plan: List all components of (H1)–(H7) by group, explain “at every selected point” and the definition of \(D_3(A)\), and mark the literature sources of the uniform inputs (H7) (the mass ratio (MV), the genus mass (GM)).
-  construction-of-h:
-    summary: Given the bundle P of unitary-group hypotheses, the local theta inputs, the agreement of theta integrals in the tower and local matching, the covolume bound, partial local Langlands and a slot-norm link condition, H(N,DS) has an element.
-    plan: State the theorem and the five steps of its proof (separation, rationality of rows, Fourier coefficients and grids, open parameters and linked bundles, assembly), marking the check status of each step.
-  families-with-tied-chains:
-    summary: Assuming that Green's parametrisation (G), the \(\text{Ш}\) window bound (V) and the master hypothesis table H have elements, then for every primitive \(\psi\) and small \(\varepsilon\) there is a family of lattice data that has a window of exponent 3/2, satisfies the host condition of the cyclic level, and satisfies (TC) on the window.
-    plan: State the top-level theorem of this part and its three kinds of input, draw the dependency graph of the part (master list \(\to\) shape theorem \(\to\) top condition (T), \((V) \to\) supply of hosts, both \(\to (\mathrm{ZF})\)), and mark which links are checked and which only at statement level.
   statement-g-green:
-    summary: (G) asserts that for every prime g, Teichmüller label and \(d \ge 1\), there is an injection from the monic irreducible polynomials of degree d with non-zero constant term in \(F_g[X]\) to the cuspidal class functions of \(\mathrm{GL}_d(F_g)\), whose image consists of the corresponding cuspidal characters, with values given by Green's formula.
+    summary: (G) asserts that for every prime \(g\), Teichmüller label and \(d\ge1\) there is a map from the monic irreducible polynomials of degree \(d\) with non-zero constant term in \(\mathbb F_g[X]\) to the cuspidal class functions of \(\mathrm{GL}_d(\mathbb F_g)\) which is injective, whose image is exactly the cuspidal characters (surjective), and whose values are given by Green's formula.
     plan: State (G) against Green 1955, and explain that it is derived from the literature input on regular characters and is formalised only for prime g.
   shape-theorem:
     summary: Green's parametrisation (G) implies the shape statement S(⊤,⊤,N,(T)), where N(C) says that (LN) is closed on C; the proof applies the assembly theorem to every component value and supplies the nine inputs one by one.
     plan: Explain item by item which components of H supply each of the nine inputs (design existence, (LN), \((L\eta)\), (LIRR), rank equality, \((L^t_{\mathrm{DIV}}), (L\nu) \wedge\) (Lgl), (LG), (LS)), and record that the two side statements of the shape are taken to be trivial.
-  bridge-lemma:
-    summary: If the shape statement S(V,NR,N,G), V and NR hold and H(N,DS) has an element, then the target G holds, and the proof simply feeds the components of H to the shape.
-    plan: Give the proof and the only non-identity conversions (unpacking the raw selection, equivalent forms of two conditions, projecting the definite rows).
-  irreducibility-link:
-    summary: Under Green's parametrisation, if “every point eventually has a row system with injective good-label counting, connectivity properties and row-number bounds” is closed on \(D_3(A)\), then (LIRR) is also closed, that is, \(0 \le \delta_p \le \exp(-x^{\varepsilon_z/7})\).
-    plan: Give the structure of the proof, and explain that Green's parametrisation is used to show that the label weights of the selected types are admissible.
-  dead-alternative-route:
-    summary: The record constructed from abstract lattice families sets \(\log \Gamma = 0\), whereas the global link requires \(\log \Gamma = \log \Gamma_L > 0\); the development proves that this route can never satisfy the global link, and the main path does not pass through it.
-    plan: Record this dead route and its repaired variant, warning readers of the formal development not to stray into it.
-  definite-side-condition:
-    summary: DS asserts that once the indefinite realisations of the bundle are packaged, the “rows” on the definite side of every word satisfy the row inequality; it is a universally quantified condition, and the more data there is, the stronger it becomes.
-    plan: Give the definition and explain its use as the value of DR in the shape theorem.
   hermitian-representation-hr:
-    summary: Over a CM field with \(E/E^+\) unramified, for totally positive a, b, \(n \in E^+\) there are s, \(t \in E\) with a s \(\bar{s} + b t \bar{t} = n\); this is a consequence of the Landherr–Hasse principle (the ternary form \(\langle a,b,-n\rangle\) is locally isotropic everywhere).
+    summary: For a CM extension \(E/F\) and totally positive \(a,b,n\in F\) there are \(s,t\in E\) with \(as\bar s+bt\bar t=n\). The proof takes a skew element, reduces the question to the isotropy over \(F\) of the five-variable quadratic form \(ax_1^2-a\delta x_2^2+bx_3^2-b\delta x_4^2-nx_5^2\), obtained from the Hasse principle for quadratic forms and the Hasse norm theorem, then makes the fifth coordinate non-zero and divides; a second proof goes through Landherr's theorem. Neither uses the unramified hypothesis.
     plan: State and prove (HR), and explain its use in the proof of the global link.
   global-link-proof:
-    summary: If the members of the family class satisfy the obligation (H3), the real-place condition (RP) is closed, and the mass ratio and genus mass statements hold, then Ch \(\Rightarrow (L\nu) \wedge\) the \(\mu\) rank condition and \((Tu) \Rightarrow (D) \Rightarrow (\mathrm{Lgl})\) are all closed on \(D_3(A)\).
+    summary: If the members of the family class satisfy the duty, the real-place condition (RP) is closed on the design class, and the mass-ratio and genus-mass statements hold, then \(\mathrm{Ch}\) gives \((L\nu)\) and the \(\mu\)-rank condition, and the witness of the tied-chain condition is closed on the design class; together they give the global link condition \((\mathrm{Lgl})\). The construction of the witness of (TC) has not been traced step by step.
     plan: 'Give the structure of the proof ((RP) produces eleven closed conditions: the Siegel mass ratio, equality of volume and mass, gapped multiplicity and slope inequalities and so on), and mark that the construction of the witness of (TC) has not been checked.'
-  witness-tc-construction:
-    summary: The steps constructing the slope record and the constants K, \(c_{HH}, e_K, C_L\) from the family and the global inputs have not been checked by anyone; how the identification hypothesis, the error windows, the bounds for B and N, the cost window and the size of the remainder are verified is the crux of the whole argument.
-    plan: 'Reserve space for this unchecked construction: list the conditions to be verified and their relation to load-bearing point (C), to be filled later from the main-line account''s section on records and non-vacuity and from the Lean code.'
   load-bearing-c-identification:
     summary: The identification hypothesis (Id) asserts that the ASK computed from the lattice data equals the arithmetic ASK at inert primes, and it is the only bridge between the slope inequality and the primes; how it is proved for the actually constructed families requires a complete reading.
     plan: State what load-bearing point (C) requires, what a preliminary reading checked (the model record uses the actual ASK) and what it did not (the construction of the witness of (TC)), and list questions for future verification.
   deep-statement-route:
     summary: The final assembly combines the literature inputs, (LG), \((\mathrm{LLC}^{-})\) and (V), obtains the top condition (T) via the Green parametrisation and the master hypothesis table H, then obtains (ZF) from the windowed Landau criterion, and finally (ZF*).
     plan: Draw the overall dependency graph of Parts I–X with the verification status of each step, as the road map of the book.
-  formal-assembly-top:
-    summary: Let \(\lambda > 1\); if the top condition (T) holds and every primitive \(\psi\) has a supply of hosts of exponent \(\lambda\) for \(R_{\psi}\), then (ZF) holds; the three hypotheses are supplied by the window inequality, “the windowed Landau criterion” and the expansion of (T) respectively.
-    plan: Give the proof, and explain why the hypothesis that every family of the class eventually satisfies the \(\text{Ш}\) size condition holds automatically (it is the second component of \(R_{\psi}\)).
-  final-wrappers:
-    summary: Green's parametrisation (G), the \(\text{Ш}\) window bound (V) and the master hypothesis table H (the definite-sign side) together imply (ZF), and the reduction from primitive to all characters then gives (ZF*); the development also has a parallel pair of wrappers used only by an assembly that is not on the main path.
-    plan: Explain the choice \(\lambda = 3/2\), that (T) comes from the shape theorem of Part IX and the supply of hosts from (V) of Part VI, and record the existence of the parallel wrappers.
   top-condition-implies-zf:
     summary: 'Let \(\lambda > 1\); if (T) holds and every primitive \(\psi\) has \(\mathrm{Sup}_{\lambda}(R_{\psi})\), then (ZF) holds: the window inequality, the windowed Landau criterion and the expansion of (T) at \(R_{\psi}\) supply the three inputs.'
     plan: Give the proof, explaining that “every family of the class satisfies (HV)” follows directly from the \(\text{Ш}\) size component of membership.
   g-v-h-imply-zf:
     summary: If Green's parametrisation (G) and the \(\text{Ш}\) window bound (V) hold and the master hypothesis table H(N,DS) has an element, then (ZF) holds, and hence (ZF*) holds.
     plan: Give the proof (take \(\lambda = 3/2\), (T) from the bridge lemma and the shape theorem, the supply of hosts from (V)); this is the main exit of the construction of the families.
-  global-link-lgl:
-    summary: (Lgl) asserts that the selection data conditions together with the global input \((GI) = (\mathrm{LG})\wedge(LS)\wedge(\mathrm{LIRR})\wedge(\mathrm{LDIV})\wedge(L\mu)\) imply that there are constants such that (TC) holds at large x in the window.
-    plan: Write out (Lgl), and explain that \((L\mu)\) is an additional slope condition derived in the proof of the assembly theorem.
   assembly-theorem:
-    summary: If some subclass has design existence (with smoothness and good-twist conditions), the subclass satisfies (HV), and the nine link conditions are closed on the design class, then the family class contains tied families, and taking \(C_{\mathrm{abs}} = 2, C_0 = 3, e_D = 2, e_L = 0\) gives \(G_{\Lambda}(x) \le x^{1/2+9\varepsilon}\).
+    summary: If some subclass has design existence (with smoothness and good-twist conditions), the subclass satisfies (HV) and the nine link conditions are closed on the design class, then the family class contains tied families satisfying (TC), with \(C_{\mathrm{abs}}=2\), \(C_0=3\), \(e_D=2\), \(e_L=0\); the bound \(x^{1/2+9\varepsilon}\) on the window then follows from the conditional form (I).
     plan: Give the proof (conjoin the nine closed conditions, take a large enough family, derive (DB), (LDIV), \((L\mu)\), (GI) and (TC) in turn), and explain how the choice of parameters gives the final exponent \(1/2 + 9\varepsilon\).
   brauer-induction:
     summary: Every character is an integral combination of characters induced from one-dimensional characters of elementary subgroups, which allows many properties to be reduced to the one-dimensional case.

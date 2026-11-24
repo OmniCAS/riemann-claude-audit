@@ -252,7 +252,7 @@
     "link-condition-ls",
     "package-pc3-wach-modules",
     "package-pc5-lattice-counting",
-    "irreducibility-link",
+    "statement-g-green",
     "gsp4-automorphy-sp4",
     "r-equals-t-rt3",
     "load-bearing-d-sha-plus",
@@ -264,10 +264,10 @@
     "loss-at-twisted-places"
    ],
    "section 4.7": [
-    "families-with-tied-chains",
+    "top-condition",
     "bessel-identity",
     "theta-integral-agreement",
-    "construction-of-h",
+    "master-hypothesis-list",
     "package-pc4-finite-place-seesaw",
     "package-pc7-small-leaves",
     "theta-in-construction",
@@ -294,7 +294,7 @@
     "tied-chain-condition",
     "divisibility-link-condition",
     "link-condition-ln",
-    "supply-of-hosts",
+    "supply-theorem",
     "sha-window-bound-v"
    ],
    "chapter 7": [
@@ -320,14 +320,14 @@
    ],
    "section 8.4": [],
    "section 8.5": [
-    "mean-square-bound"
+    "mean-square-prime-family"
    ],
    "section 8.6": [],
    "section 8.7": [
     "tail-and-log-derivative"
    ],
    "section 8.8": [
-    "box-estimates-from-small-sums"
+    "tail-and-log-derivative"
    ],
    "section 8.9": [],
    "section 8.10": [],
@@ -336,7 +336,7 @@
    "section 9.2": [],
    "section 9.3": ["host", "host-field-existence"],
    "section 9.4": [
-    "host-field-construction",
+    "good-host-conditions",
     "supply-theorem"
    ],
    "chapter 10": [],

@@ -34,9 +34,9 @@ G_\Lambda(x)=G(x)+\frac1{3o+1}\sum_{\xi\ne1}\operatorname{Re}G_\xi(x)
 
 ## 辅助素数与宿主域
 
-在 \(\zeta\) 的情形，对两个辅助素数 \(q,d\) 取域 \(\mathbb Q(\zeta_N+\zeta_N^{-1},\sqrt{-q},\sqrt{-d})\)：素位排成两行 \(n\) 列，平均之后剩下 \(G\) 加三个二次扭的和；要分离出 \(G\)，需要这三个扭的和小 {{status:paper}}。对一般的 \(\psi\)，宿主域 \(E\) 是只在 2、\(\psi\) 的导子、\(q\)、\(d\) 处分歧的交换 CM 域，次数是 \(4n\)，\(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\)；在它的 2 幂分圆部分上平凡的特征恰有 \(4o\) 个，即 \(\xi\,(\tfrac\cdot q)^i(\tfrac\cdot d)^j\)（[[host-field-existence]]）。条件 \(q\equiv3\pmod8\)、\(d\equiv7\pmod{16}\)、\(q\mid d+1\) 保证 2 与 \(q\) 在 \(\mathbb Q(\sqrt{-d})\) 中分裂。对 Galois 群的一个子群平均之后，陪集的比例 \(4/(3o+1)\) 与 \(3/(3o+1)\) 给出 \(G_\Lambda\) 中的权 1 与 \(1/(3o+1)\)（[[balance-identity]]、[[thick-part-averaging]]）{{status:paper}}。
+在 \(\zeta\) 的情形，对两个辅助素数 \(q,d\) 取域 \(\mathbb Q(\zeta_N+\zeta_N^{-1},\sqrt{-q},\sqrt{-d})\)：素位排成两行 \(n\) 列，平均之后剩下 \(G\) 加三个二次扭的和；要分离出 \(G\)，需要这三个扭的和小 {{status:paper}}。对一般的 \(\psi\)，宿主域 \(E\) 是只在 2、\(\psi\) 的导子、\(q\)、\(d\) 处分歧的交换 CM 域，次数是 \(4n\)，\(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\)；在它的 2 幂分圆部分上平凡的特征恰有 \(4o\) 个，即 \(\xi\,(\tfrac\cdot q)^i(\tfrac\cdot d)^j\)（[[host-field-existence]]）。条件 \(q\equiv3\pmod8\)、\(d\equiv7\pmod{16}\)、\(q\mid d+1\) 保证 2 与 \(q\) 在 \(\mathbb Q(\sqrt{-d})\) 中分裂。对 Galois 群的一个子群平均之后，陪集的比例 \(4/(3o+1)\) 与 \(3/(3o+1)\) 给出 \(G_\Lambda\) 中的权 1 与 \(1/(3o+1)\)（[[balance-identity]]、[[core-inequality]]）{{status:paper}}。
 
-剩下的 \(3o\) 个扭特征需要 \(|G_\chi(y)|\le y^{1/2+\varepsilon/2}\) 这样的平方根界。对给定的一个特征，这与要证的定理一样难；但 \(q\)、\(d\) 可以自由选取，界也只需在有限区间 \([Y,X]\) 上成立，于是用均方估计、Markov 不等式与零密度估计就能证明大多数候选对都满足（[[good-pair-of-primes]]、[[mean-square-bound]]）。这一层不用任何关于零点位置的假设，没有循环（[[no-circularity-good-pairs]]）{{status:paper}}。一份重构指出，它引用的输入中最弱的一环是大模数算术级数中的素数（[[load-bearing-a-twisted-bounds]]）。详见[辅助素数对](#/book/h-primes)与[宿主域与窗口各尺度上的数据](#/book/h-hosts)。
+剩下的 \(3o\) 个扭特征需要 \(|G_\chi(y)|\le y^{1/2+\varepsilon/2}\) 这样的平方根界。对给定的一个特征，这与要证的定理一样难；但 \(q\)、\(d\) 可以自由选取，界也只需在有限区间 \([Y,X]\) 上成立，于是用均方估计、Markov 不等式与零密度估计就能证明大多数候选对都满足（[[good-pair-of-primes]]、[[mean-square-prime-family]]）。这一层不用任何关于零点位置的假设，没有循环（[[load-bearing-a-twisted-bounds]]）{{status:paper}}。一份重构指出，它引用的输入中最弱的一环是大模数算术级数中的素数（[[load-bearing-a-twisted-bounds]]）。详见[辅助素数对](#/book/h-primes)与[宿主域与窗口各尺度上的数据](#/book/h-hosts)。
 
 ## 分母与 Tate–Shafarevich 群
 

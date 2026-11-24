@@ -1277,7 +1277,7 @@ concepts:
   kind: statement
   status: unverified
   summary: 对每个本原特征 \(\psi\) 与每个足够小的 \(\varepsilon>0\)，存在有指数 \(\tfrac32\) 窗口的尺度集合 \(W_\varepsilon\)，使 \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+9\varepsilon}\) 对其中一切足够大的 \(x\) 成立。这是这条路线留给解析框架之外各部的唯一陈述，分为条件形式与数据族的供给两半。
-  deps: [abstract-tie-notions, host-conditions, tied-chain-condition]
+  deps: [families-of-lattice-data, host-conditions, tied-chain-condition]
   sources: [Adriazola 2026 §6]
   plan: 陈述窗口不等式，说明它在第九部中作为定理被证明，而真正的数学重量在于其假设 (TC) 能否被实际的族满足。
   spine: parts/01-analytic/07-reduction.tex
@@ -4739,7 +4739,7 @@ concepts:
   kind: lemma
   status: paper
   summary: 若族满足 (HV)、(LN) 与秩等式，则 (DB) 以常数 |C|+1 成立：\(\text{Ш}\) 项总和不超过 \(\sqrt{b}\le b\)，被 \(x^{\varepsilon}(B_0+N_c)\) 吸收。
-  deps: [family-sha-hypothesis, link-condition-ln, other-link-conditions]
+  deps: [families-of-lattice-data, link-condition-ln]
   sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/DivinNOfHypV.lean]
   plan: 给出完整证明，强调这是 \(\text{Ш}\) 界进入族论证的唯一位置：把带 \(\text{Ш}\) 项的 (LN) 化为干净的缺陷界。
   spine: parts/06-galois/26-wach.tex
@@ -5341,7 +5341,7 @@ concepts:
   kind: method
   status: paper
   summary: 由 (MD) 与 (EP)，在每个窗口尺度取宿主、单射编码与每个 \(u_0\) 的点构成套件，再选取足够大的标准常数把套件拼成族，验证设计选择的每一项。
-  deps: [existence-of-points, design-choices, words-and-codes]
+  deps: [existence-of-points, closed-conditions, words-and-codes]
   sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/KitS.lean, src/Development/AutomorphicArithmetic/CharacterBoxes/DesignS.lean]
   plan: 按四步说明从点到族的链条（对象存在、带小素数的供给升级、套件、族组装），并说明词数 \(\lceil3\Gamma^{2}x^{C_F}\rceil\) 的来源。
   spine: parts/07-seesaw/29-records.tex
@@ -5413,8 +5413,8 @@ concepts:
   plan: 陈述定理及其不可有效性的来源（Siegel 定理），对照开发中“只用 Siegel 定理的弱形式”的做法。
   spine: parts/08-hosts/30-background.tex
 - id: large-sieve
-  title: 大筛法
-  en: The large sieve
+  title: 对偶原理与大筛法
+  en: The duality principle and the large sieve
   layer: part-host
   kind: theorem
   status: classical
@@ -5423,20 +5423,9 @@ concepts:
   sources: [Iwaniec–Kowalski 2004, Davenport 2000]
   plan: 陈述加性与乘性大筛，说明它与零密度、Bombieri–Vinogradov 的关系，以及初步审读所说“与大筛启发一致”的含义。
   spine: parts/08-hosts/30-background.tex
-- id: duality-principle
-  title: 对偶原理
-  en: The duality principle
-  layer: part-host
-  kind: method
-  status: classical
-  summary: 双线性型的范数与其转置相同，因此 \(\sum_i|\sum_n b_n v_i(n)|^{2}\le(\Sigma|b_n|^{2})\max_i \sum_j|\langle v_i,v_j\rangle|\) 一类不等式可以互换角色。
-  deps: []
-  sources: [标准教材]
-  plan: 陈述对偶原理与 Selberg 型不等式，说明它在开发零密度证明第 (4) 步中的形式。
-  spine: parts/08-hosts/30-background.tex
 - id: quadratic-twist-families
-  title: 二次扭族上的平均
-  en: Averages over families of quadratic twists
+  title: 二次扭族上的均方
+  en: Mean squares over families of quadratic twists
   layer: part-host
   kind: method
   status: classical
@@ -5444,28 +5433,6 @@ concepts:
   deps: [legendre-jacobi-symbol, large-sieve]
   sources: [标准教材]
   plan: 解释“几乎所有二次扭”的均方论证与例外集大小，说明开发为何把 \(q\)、\(d\) 取在 \(e^{Y^{\varepsilon/5}}\) 这样巨大的范围里。
-  spine: parts/08-hosts/30-background.tex
-- id: character-sum-bounds
-  title: 特征和估计
-  en: Bounds for character sums
-  layer: part-host
-  kind: theorem
-  status: classical
-  summary: Pólya–Vinogradov 不等式给出 \(|\sum_{n\le x}\chi(n)|\ll\sqrt{q} \log q\)，Burgess 界在更短区间上给出非平凡抵消。
-  deps: [dirichlet-character, gauss-sum]
-  sources: [Davenport 2000]
-  plan: 陈述 Pólya–Vinogradov 与 Burgess 界，说明它们与 Weil 对有限域特征和的界的关系。
-  spine: parts/08-hosts/30-background.tex
-- id: divisor-bound
-  title: 除数函数的界
-  en: Bounds for the divisor function
-  layer: part-host
-  kind: theorem
-  status: classical
-  summary: 除数个数 \(d(n)\ll_{\varepsilon} n^{\varepsilon}\)，且 \(\sum_{n\le x}d(n)^{2}\ll x \log ^{3}x\)，用来控制软化子系数。
-  deps: []
-  sources: [标准教材]
-  plan: 陈述除数界与均值，说明它在零密度证明第 (3) 步“系数估计”中的用法。
   spine: parts/08-hosts/30-background.tex
 - id: primorial-crt
   title: 素数阶乘界与中国剩余定理
@@ -5600,8 +5567,8 @@ concepts:
   plan: 陈述引理与其推论（对数导数的局部估计），说明它在 “方盒内 \(L'/L\)” 估计中的作用。
   spine: parts/08-hosts/30-background.tex
 - id: mollifier-method
-  title: 软化子方法
-  en: Mollifiers
+  title: 软化子与零点检测
+  en: Mollifiers and zero detection
   layer: part-host
   kind: method
   status: classical
@@ -5610,97 +5577,28 @@ concepts:
   sources: [标准教材]
   plan: 写出软化子恒等式与零点检测步骤，说明开发的方盒零密度证明中软化子长度 \(Y=Q^4\) 的选择。
   spine: parts/08-hosts/30-background.tex
-- id: thin-scale-condition
-  title: 细尺度条件
-  en: The thin-scale condition
-  layer: part-host
-  kind: definition
-  status: definition
-  summary: \(\mathrm{Thin}(D,\ell,X',\theta)\) 要求每个宿主特征（包括平凡特征）在 \(y\ge X'/3\) 时 \(|G^{\Psi}(\psi,y)|\le\theta y\)，即一个相对误差极小的素数定理型估计。
-  deps: [balance-identity, prime-number-theorem]
-  sources: [待补出处]
-  plan: 给出定义并说明它在开发中由 de la Vallée Poussin 型零点区域提供，以及所需 \(\theta\) 的大小（S2）。
-  spine: parts/09-assembly/33-excess.tex
-- id: expected-shares
-  title: 期望份额
-  en: Expected shares
-  layer: part-host
-  kind: definition
-  status: definition
-  summary: 有限集 \(T\subset A\) 有误差 \(\delta\) 内的期望份额 \(Sh(T,\delta)\)，指它在 \(A\) 的每个陪集或特征下的分布与均匀分布相差至多 \(\delta\)。
-  deps: [host]
-  sources: [待补出处]
-  plan: 给出定义并说明主链取 \(\delta=x^{-1+\varepsilon}\)，以及它由宿主升级构造（未核对）。
-  spine: parts/09-assembly/33-excess.tex
 - id: host-conditions
-  title: 宿主条件 (E1)–(E6)
-  en: The host conditions (E1)–(E6)
+  title: 宿主条件
+  en: The host conditions
   layer: part-host
   kind: definition
   status: definition
   summary: 宿主条件要求宿主的阶参数等于 \(o\)、保留特征来自 \(X^{+}\)、\(T\) 有期望的份额，以及每个“有界”宿主特征诱导的本原 \(\chi\) 满足 \(|\tilde{G}_{\chi}(x)|\le x^{1/2+\varepsilon}\) 与 \(|L'/L(1,\chi)|\le C \log x\)。
-  deps: [level, host, expected-shares]
+  deps: [level, host]
   sources: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopDefs.lean]
   plan: 逐条解释 (E1)–(E6)，说明 (E5) 是对扭特征在单点 \(x\) 处的 GRH 强度界，由好素数对提供（承重点 (A)）。
   spine: parts/09-assembly/34-interface.tex
   code: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopDefs.lean]
-- id: host-requirement
-  title: 宿主要求 \(R_{\psi}\)
-  en: The host requirement \(R_{\psi}\)
-  layer: part-host
-  kind: definition
-  status: definition
-  summary: 宿主要求 \(R_{\psi}\) 在尺度 \(s\) 上要求：循环层级 cyc \(\psi\) 的宿主条件以常数 4 成立，且宿主域 \(E\) 满足参数为 \(t\) 与 \(\sqrt{b}\) 的 \(\text{Ш}\) 大小条件。
-  deps: [host-conditions, sha-size-condition]
-  sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean]
-  plan: 给出定义，说明这是宿主条件进入主链的唯一途径，以及它把第六部的 \(\text{Ш}\) 界接入第九部的族。
-  spine: parts/09-assembly/34-interface.tex
-  code: [src/Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean]
-- id: dev-zero-free-region
-  title: 开发中的零点区域与 Landau–Page
-  en: The zero-free region with Landau–Page in the development
-  layer: part-host
-  kind: theorem
-  status: paper
-  summary: 存在 \(c>0\)，若 \(L(s,\chi)=0\) 且 \(\operatorname{Re} s\ge1-c/\log(q(|\operatorname{Im}\) s|+2))，则 \(\chi\) 是实非主特征、\(s\) 是实数、\(L'(s,\chi)\ne0\)，且这样的对在模 \(q\) 下唯一。
-  deps: [exceptional-zero-landau-page, zero-free-region-dirichlet]
-  sources: [src/Formalism/LandauZeroFreeBounds/Statement.lean]
-  plan: 陈述形式版本并对照经典定理，说明跨模数形式由公共模数 \(M_1M_2\le Z^{2}\) 推出。
-  spine: parts/08-hosts/30-background.tex
-  code: [src/Formalism/LandauZeroFreeBounds/Statement.lean]
-- id: dev-siegel-weak
-  title: 开发中的 Siegel 定理（只用弱形式）
-  en: Siegel's theorem in the development (used only in a weak form)
-  layer: part-host
-  kind: theorem
-  status: paper
-  summary: 开发证明了 \(|L(1,\chi)|\ge c(\varepsilon')q^{-\varepsilon'}\)，但只在 \(\varepsilon'=1\) 时使用，即 \(\beta\le1-c/q\) 这一可有效的初等强度形式。
-  deps: [siegel-theorem]
-  sources: [src/Formalism/LandauZeroFreeBounds/FinalSiegel.lean]
-  plan: 陈述并说明不可有效性在这里不起作用，大模数由 Landau–Page 唯一性而非 Siegel 处理。
-  spine: parts/08-hosts/30-background.tex
-  code: [src/Formalism/LandauZeroFreeBounds/FinalSiegel.lean]
 - id: dev-pnt-relative-error
-  title: 带相对误差的算术级数素数定理
-  en: The prime number theorem in progressions with relative error
-  layer: part-host
-  kind: theorem
-  status: unverified
-  summary: 对 8|M 存在至多一个例外对 \((\chi_1,\beta_1)\)，使 \(\psi(X;M,b)\) 等于主项减去例外项，相对误差为 \(e^{-c \log X/\log M}\)（\(X\ge M^c\)），开发证明了它但证明尚未核对。
-  deps: [gallagher-pnt-progressions, deuring-heilbronn, log-free-zero-density]
-  sources: [待补出处]
-  plan: 陈述形式版本，为未核对的证明保留位置：需要无对数零密度与 Deuring–Heilbronn（Gallagher 1970），将来对照形式证明。
-  spine: parts/08-hosts/30-background.tex
-- id: counting-primes-progression
-  title: 级数中素数的计数
-  en: Counting primes in the progression
+  title: 大模数的算术级数素数定理
+  en: The prime number theorem in progressions to large moduli
   layer: part-host
   kind: theorem
   status: paper
-  summary: 在参数范围内，算术级数 \(a_0 \operatorname{mod} m_0\) 中不超过 \(X\) 的素数至少有 \(X^{9/10}\) 个，证明用带相对误差的算术级数素数定理与弱 Siegel 界。
-  deps: [dev-pnt-relative-error, dev-siegel-weak]
-  sources: [待补出处]
-  plan: 给出证明梗概，说明它保证候选素数足够多。
+  summary: 对 \(8\mid M\) 与范围 \(C_0\log M\log(\log M+2)\le\log X\)，至多有一个例外对 \((\chi_1,\beta_1)\)，使 \(\pi(X;M,b)\) 等于主项减去例外项，相对误差为 \(e^{-c\log X/\log M}\)。这一形式不在文献中；页面由 Thorner–Zaman 的已发表陈述给出可以核对的推导，这条路线的代码自己证明了它。
+  deps: [gallagher-pnt-progressions, deuring-heilbronn, log-free-zero-density]
+  sources: [Gallagher 1970, Thorner–Zaman 2021, Adriazola 2026 §8.1, ζ 情形导读]
+  plan: 陈述形式版本，为未核对的证明保留位置：需要无对数零密度与 Deuring–Heilbronn（Gallagher 1970），将来对照形式证明。
   spine: parts/08-hosts/30-background.tex
 - id: zero-density-box
   title: 方盒的零密度
@@ -5709,47 +5607,23 @@ concepts:
   kind: theorem
   status: paper
   summary: 对 \(Q\ge3\)，在 \(\operatorname{Re} s>1-1/400\)、\(|\operatorname{Im} s|\le Q\) 中有零点的导子不超过 \(Q\) 的本原特征至多 \(CQ^{1/4}\) 个，由软化子恒等式、零点检测、除数界与对偶不等式证明。
-  deps: [zero-density-estimates, mollifier-method, duality-principle, divisor-bound]
+  deps: [zero-density-estimates, large-sieve, mollifier-method]
   sources: [src/Formalism/GL3MeanSquares/ZeroDensityBox.lean]
   plan: 按初步审读的六步给出证明结构，说明这是一个故意很粗的估计（经典结果强得多）。
   spine: parts/08-hosts/30-background.tex
   code: [src/Formalism/GL3MeanSquares/ZeroDensityBox.lean]
-- id: twists-zero-free-boxes
-  title: 扭、零点自由方盒与高度
-  en: Twists, zero-free boxes and heights
-  layer: part-host
-  kind: definition
-  status: definition
-  summary: \(tw(\xi,q,d,i,j)(a)=\xi(a)(a/q)^i(a/d)^j\)，\(\chi\) 有高度 \(Q\) 的零点自由方盒 \(\mathrm{ZB}(Q,\chi)\) 指 \(L(s,\chi)\) 在 \(\operatorname{Re} s>1-1/400\)、\(|\operatorname{Im} s|\le Q\) 中无零点。
-  deps: [legendre-jacobi-symbol, zero-free-region-dirichlet]
-  sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/PairGood.lean]
-  plan: 给出三个定义并说明高度 \(\operatorname{ht}(M,\varepsilon,Y,j)\) 与导子同量级。
-  spine: parts/08-hosts/31-primes.tex
-  code: [src/Development/AutomorphicArithmetic/CharacterBoxes/PairGood.lean]
 - id: window-pair
-  title: 窗口对
-  en: Window pairs
+  title: 窗口对与宿主假设
+  en: Window pairs and the host hypothesis
   layer: part-host
   kind: definition
   status: definition
-  summary: (q,d) 是 \((\varepsilon,Y)\) 的窗口对，指 \(q\equiv3\) (8)、\(\log q\asymp Y^{\varepsilon/5}\)，\(d\equiv7\) (16)、\(\log d\asymp Y^{\varepsilon/5}\log ^{2}Y\)，q|d+1，且每个不超过 \(Y^{\varepsilon/5}\) 的奇素数都整除 d+1。
-  deps: [twists-zero-free-boxes, primorial-crt]
+  summary: \((q,d)\) 是 \((\varepsilon,Y)\) 的窗口对，指 \(q\equiv3\pmod8\)、\(\log q\asymp Y^{\varepsilon/5}\)，\(d\equiv7\pmod{16}\)、\(\log d\asymp Y^{\varepsilon/5}\log^2Y\)，\(q\mid d+1\)，且每个不超过 \(Y^{\varepsilon/5}\) 的奇素数都整除 \(d+1\)；宿主假设只要 \(q,d\) 为素数、上述两条同余与 \((-d/q)=1\)。
+  deps: [primorial-crt]
   sources: [Adriazola 2026 §8]
   plan: 给出定义并说明这些同余使 \((-d/p)=1\) 对小奇素数与 \(p=q\)、\(p=2\) 成立，从而 \(Q_S\) 的素数在 \(\mathbb{Q}(\sqrt{-d})\) 中分裂。
   spine: parts/08-hosts/31-primes.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/WinPairs.lean]
-- id: twist-form
-  title: 扭形式
-  en: The twist form
-  layer: part-host
-  kind: definition
-  status: definition
-  summary: 宿主对 \(\psi\) 有扭形式，指每个在 \(\tau_1(A_0)\) 上平凡的 GG 特征 \(\theta\) 在与 \(N\) 互素的整数上满足 \(\theta\circ \mathrm{art}=tw(\xi,q,d,i,j)\)，其中 \(\xi\in\langle\psi\rangle\) 且 \(\theta(\mathrm{iod})=(-1)^j\)。
-  deps: [host, twists-zero-free-boxes]
-  sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/TwistForm.lean]
-  plan: 给出定义并说明它把宿主特征翻译成具体的 Dirichlet 特征扭。
-  spine: parts/08-hosts/31-primes.tex
-  code: [src/Development/AutomorphicArithmetic/CharacterBoxes/TwistForm.lean]
 - id: good-pair-of-primes
   title: 好素数对
   en: Good pairs of primes
@@ -5757,122 +5631,43 @@ concepts:
   kind: definition
   status: definition
   summary: (q,d) 是 \((M,\varepsilon,Y,X)\) 的好素数对，指它是窗口对、与 \(M\) 互素，且对每个 \(\xi\) mod M 与 \((i,j)\ne(0,0)\) 的诱导本原 \(\chi\)，在 \(y\in[Y,X]\) 上 \(|G_{\chi}(y)|\le y^{1/2+\varepsilon/2}\)、\(|L'/L(1,\chi)|\le4 \log y\)，并对实扭有零点自由方盒。
-  deps: [window-pair, twists-zero-free-boxes, smoothed-chebyshev-functions]
+  deps: [window-pair, smoothed-chebyshev-functions]
   sources: [Adriazola 2026 §8, ζ 情形导读]
   plan: 写出 (P1)–(P3)，解释 (P2) 对单个特征是 GRH 强度但只要求在有限范围 \([Y,Y^A]\) 上，并说明 \(G_{\chi}\) 中 \(yL'/L(1,\chi)\) 项带来的尾项要求。
   spine: parts/08-hosts/31-primes.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/PairGood.lean]
-- id: parameter-sizes
-  title: 参数的量级
-  en: Sizes of the parameters
-  layer: part-host
-  kind: result
-  status: paper
-  summary: 扭的导子约为 \(\exp(Y^{\varepsilon/5}\log ^{2}Y)\)，而 \(y\le Y^A\)，因此 \(y\) 只是导子对数的多项式，(P2) 对单个特征是 GRH 强度，同时包含对 \(u>y\) 的尾项陈述。
-  deps: [good-pair-of-primes]
-  sources: [待补出处]
-  plan: 推导量级与部分求和公式 \(G_{\chi}(y)=-y\int_y^{\infty}\psi(u,\chi)u^{-2}du\)，说明尾项为何需要零点自由方盒。
-  spine: parts/08-hosts/31-primes.tex
-- id: bounded-characters-are-twists
-  title: 有界宿主特征就是扭
-  en: The bounded host characters are twists
-  layer: part-host
-  kind: theorem
-  status: paper
-  summary: 若宿主对 \(\psi\) 有扭形式且 (q,d) 是好素数对，则每个有界宿主特征诱导的本原特征是真正的扭 \(\xi(\cdot/q)^i(\cdot/d)^j\)（\((i,j)\ne(0,0)\)），从而 (E5)(E6) 以常数 4 成立。
-  deps: [twist-form, good-pair-of-primes, host-conditions]
-  sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/BoundedTw.lean]
-  plan: 给出证明，说明“\(Q_S\) 的素因子都整除 \(2N_{\psi}\)”保证从模 \(N\) 到模 \(2N_{\psi} qd\) 的诱导不改变本原特征。
-  spine: parts/08-hosts/31-primes.tex
-  code: [src/Development/AutomorphicArithmetic/CharacterBoxes/BoundedTw.lean]
 - id: real-box-thin-scale
-  title: 实方盒与细尺度界
-  en: The real box and the thin-scale bound
+  title: 细尺度条件与实特征的方盒
+  en: The thin-scale condition and boxes for real characters
   layer: part-host
   kind: theorem
   status: paper
-  summary: 好素数对给出实方盒条件（实宿主特征在 \(\operatorname{Re} s>1-1/400\) 无实零点），再由 de la Vallée Poussin 型估计得到细尺度界，常数 \(c=1\)。
-  deps: [good-pair-of-primes, thin-scale-condition, zero-free-region-dirichlet]
+  summary: 好素数对给出实方盒条件（实宿主特征在 \(\operatorname{Re}s>1-1/400\) 中没有实零点），再由 de la Vallée Poussin 型的估计得到细尺度的界；它对每个常数 \(c>0\) 成立，这条路线取 \(c=\tfrac12\)。
+  deps: [good-pair-of-primes, zero-free-region-dirichlet]
   sources: [Adriazola 2026 §8.3]
   plan: 陈述并给出证明梗概，说明尚未核对细尺度条件在 (TC) 内部何处被卸载。
   spine: parts/08-hosts/31-primes.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/RealBox.lean, src/Development/AutomorphicArithmetic/CharacterBoxes/ThinChoice.lean]
-- id: analytic-host-conditions
-  title: 解析宿主条件
-  en: Analytic host conditions
-  layer: part-host
-  kind: proposition
-  status: paper
-  summary: 另一种接口要求宿主特征的 Chebyshev 界、\(L'/L(1)\) 的界与 (E5)(E3)，它推出宿主条件，证明只是一行重写（\(X\le x^J\) 时 \(C \log X\le CJ \log x\)）。
-  deps: [host-conditions]
-  sources: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Analytic.lean, src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean]
-  plan: 陈述并证明，说明这一步被标为“显式公式误差”界但不含显式公式。
-  spine: parts/08-hosts/31-primes.tex
-  code: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Analytic.lean, src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean]
-- id: box-estimates-prime-sets
-  title: 方盒估计、干净特征与素数集
-  en: Box estimates, clean characters and prime sets
-  layer: part-host
-  kind: definition
-  status: definition
-  summary: 方盒估计 BE 要求特征非平凡、有零点自由方盒、\(|L'/L(1)|\le C \log Y\) 且在 \([Y,Y^K]\) 上 \(|G(y)|\le y^{1/2+\tau}\)，素数集与各阶段的好素数由它定义。
-  deps: [twists-zero-free-boxes, induced-character]
-  sources: [待补出处]
-  plan: 给出三组定义并说明“Q 干净”是由计数论证得到而非假定的零点信息。
-  spine: parts/08-hosts/31-primes.tex
-- id: admissible-parameters
-  title: 容许参数
-  en: Admissible parameters
-  layer: part-host
-  kind: definition
-  status: definition
-  summary: 参数组 \((\varepsilon,Y,U,m_0,a_0)\) 容许，指 \(U\)、\(m_0\) 与 \(Y\) 的大小关系满足引擎所需的不等式，使素数定理误差小于 \(Y^{-B}\)。
-  deps: [box-estimates-prime-sets]
-  sources: [待补出处]
-  plan: 列出容许条件并说明它们在 (C4) 数值核对中的作用。
-  spine: parts/08-hosts/31-primes.tex
 - id: tail-and-log-derivative
-  title: 尾项与 \(L'/L(1)\)
-  en: The tail and the value \(L'/L(1)\)
+  title: 尾项与对数导数
+  en: The tail and the logarithmic derivative
   layer: part-host
   kind: proposition
   status: paper
   summary: 把 \(G_{\chi}\) 在 \(Z=Y^{400A}\) 处分开：方盒内用围道平移与短区间差分控制 \(u>Z\) 的尾项，并给出 \(L'/L(1,\chi)\) 的粗界。
-  deps: [twists-zero-free-boxes, contour-shift-residues, borel-caratheodory]
+  deps: [good-pair-of-primes, contour-shift-residues, borel-caratheodory]
   sources: [Adriazola 2026 §8.7]
   plan: 逐条陈述尾项与 \(L'/L(1)\) 的各条估计并给出证明梗概，说明高度与导子相当的零点自由方盒为何足以控制尾项。
   spine: parts/08-hosts/31-primes.tex
-- id: mean-square-bound
-  title: 均方界与几乎所有 \(q\)
-  en: The mean-square bound and almost all q
-  layer: part-host
-  kind: theorem
-  status: paper
-  summary: 均方界 (MS) 对区间中的每个 \(y\) 控制 \(\sum_q|\sum_n \Lambda(n)\chi(n)(\cdot/q)c_n|^{2}\)，由它推出除比例 \(\eta\) 外的 \(q\) 在整个范围内一致满足界。
-  deps: [quadratic-twist-families]
-  sources: [Adriazola 2026 §8.5]
-  plan: 给出定义与本节的证明（对 \(y\) 的离散化与并集界）。
-  spine: parts/08-hosts/31-primes.tex
-- id: box-estimates-from-small-sums
-  title: 由小和得到方盒估计
-  en: Box estimates from small sums
-  layer: part-host
-  kind: theorem
-  status: paper
-  summary: 若素数和的均方小，则除少数例外，特征同时满足零点自由方盒、\(L'/L(1)\) 界与 \([Y,Y^K]\) 上的平方根界。
-  deps: [tail-and-log-derivative, mean-square-bound]
-  sources: [Adriazola 2026 §8.8]
-  plan: 陈述并说明它如何把均方信息转为逐点信息。
-  spine: parts/08-hosts/31-primes.tex
 - id: jacobi-sums-over-primes
-  title: 素数上的 Legendre 符号和（只有一个例外）
-  en: Sums of Legendre symbols over primes, with one exception
+  title: 候选素数上的 Legendre 符号和
+  en: Sums of Legendre symbols over candidate primes
   layer: part-host
   kind: theorem
   status: paper
   summary: 对 \(\varepsilon,A,B>0\)，存在 \(Y_0\) 使在规定范围内，\(\sum_{q\in P}(n/q)(n'/q)\) 对除至多一个例外 \(s=n\star\) 外的 \(nn'\) 都小于 \(Y^{-B}\)，例外由跨模数的 Landau–Page 唯一性保证。
-  deps: [pnt-arithmetic-progressions, exceptional-zero-landau-page]
-  sources: [待补出处]
+  deps: [pnt-arithmetic-progressions, exceptional-zero-landau-page, dev-pnt-relative-error, siegel-theorem]
+  sources: [Adriazola 2026 §8]
   plan: 陈述并说明唯一例外的来源（C4）与初步审读对数值的核对。
   spine: parts/08-hosts/31-primes.tex
 - id: mean-square-prime-family
@@ -5882,44 +5677,11 @@ concepts:
   kind: theorem
   status: paper
   summary: 对算术级数中的素数 \(q\) 求和，展开平方得到对角项与交叉项，交叉项由“分开的对”控制，结论是 (MS) 以常数 \(C\) 成立。
-  deps: [mean-square-bound, jacobi-sums-over-primes]
+  deps: [jacobi-sums-over-primes]
   sources: [src/Development/AutomorphicArithmetic/MeanSquareBounds]
   plan: 陈述定理与两条引理并给出证明结构，说明对角项量级 y log y 的启发。
   spine: parts/08-hosts/31-primes.tex
   code: [src/Development/AutomorphicArithmetic/MeanSquareBounds]
-- id: constant-four
-  title: 常数 4
-  en: The constant 4
-  layer: part-host
-  kind: theorem
-  status: paper
-  summary: 在零点自由方盒内，\(|L'/L(1,\chi)|\le C \log Y\) 可以改进为 \(\le4 \log Y\)，这依赖于 \(1000\cdot\varepsilon/5<4\)，即 \(\varepsilon<1/52\) 的耦合。
-  deps: [box-estimates-prime-sets, borel-caratheodory]
-  sources: [待补出处]
-  plan: 陈述并给出证明梗概，记录初步审读的观察 (C5)：常数 4 是 \(\varepsilon<1/52\) 贯穿全开发的原因之一，这一耦合无害。
-  spine: parts/08-hosts/31-primes.tex
-- id: level-change
-  title: 改变水平
-  en: Change of level
-  layer: part-host
-  kind: lemma
-  status: paper
-  summary: 若 \(\chi\) 由模 \(N_0\) 的 \(\xi\) 与奇素数 \(q\nmid N_0\) 的扭诱导，则改变水平 \(M\) 不改变诱导的本原特征，从而方盒估计可在不同水平间传递。
-  deps: [induced-character]
-  sources: [待补出处]
-  plan: 给出证明并说明它在把方盒估计从 \((\xi,q)\) 传到 \((\xi,q,d)\) 时的用法。
-  spine: parts/08-hosts/31-primes.tex
-- id: counting-bad-primes
-  title: 坏素数的计数
-  en: Counting bad primes
-  layer: part-host
-  kind: theorem
-  status: paper
-  summary: 若每个坏素数 \(q>F\) 都对应一个导子 \(fq\le Q\) 且方盒失败的本原特征，则映射 \(q\mapsto\psi_q\) 单射，因此坏素数至多 \(CQ^{1/4}\) 个。
-  deps: [zero-density-box]
-  sources: [待补出处]
-  plan: 给出证明。
-  spine: parts/08-hosts/31-primes.tex
 - id: engine-theorem
   title: 引擎定理
   en: The engine theorem
@@ -5927,53 +5689,9 @@ concepts:
   kind: theorem
   status: paper
   summary: 对算术级数 \(a_0 \operatorname{mod} m_0\) 中 \(\sqrt{U}<q\le U\) 的素数与有界个导子不超过 \(\sqrt{U}\) 的本原特征 \(\xi\)，除比例 \(\eta\) 外的每个 \(q\) 都使所有扭 \(\xi(\cdot/q)\) 满足方盒估计。
-  deps: [box-estimates-prime-sets, admissible-parameters, box-estimates-from-small-sums, mean-square-prime-family, counting-bad-primes]
-  sources: [待补出处]
+  deps: [jacobi-sums-over-primes, tail-and-log-derivative, mean-square-prime-family, zero-density-box]
+  sources: [Adriazola 2026 §8, ζ 情形导读]
   plan: 陈述引擎定理与容许参数，给出它如何组合尾项估计、均方与零密度的证明结构。
-  spine: parts/08-hosts/31-primes.tex
-- id: stage-one-prime-q
-  title: 第一阶段：选取 \(q\)
-  en: 'Stage 1: choosing q'
-  layer: part-host
-  kind: proposition
-  status: paper
-  summary: 取 \(m_0=8\)、\(a_0=3\)、\(U=e^z\)（\(z=Y^{\varepsilon/5}\)），引擎给出几乎所有 \(q\equiv3\) (8) 都使扭 \(\xi(\cdot/q)\) 满足方盒估计。
-  deps: [engine-theorem]
-  sources: [待补出处]
-  plan: 陈述并说明参数选择。
-  spine: parts/08-hosts/31-primes.tex
-- id: stage-two-prime-d
-  title: 第二阶段：选取 \(d\)
-  en: 'Stage 2: choosing d'
-  layer: part-host
-  kind: proposition
-  status: paper
-  summary: 取 \(m_0=16q\prod_{3\le p\le z}p\) 与中国剩余步给出的 \(a_0\)、\(U=e^{z'}\)，引擎对 \(\xi_0\) 与 \(\xi_0(\cdot/q)\) 给出几乎所有合格的 \(d\)。
-  deps: [engine-theorem, stage-one-prime-q, primorial-crt]
-  sources: [待补出处]
-  plan: 陈述两者并说明 \(d\) 的同余条件如何由中国剩余步实现。
-  spine: parts/08-hosts/31-primes.tex
-- id: selection-of-pair
-  title: 选择
-  en: Selection
-  layer: part-host
-  kind: proposition
-  status: paper
-  summary: 先从第一阶段的好集合选 \(q\)，再从第二阶段的好集合选 \(d\)，二者在规定范围的素数中都占至少一半。
-  deps: [stage-one-prime-q, stage-two-prime-d]
-  sources: [待补出处]
-  plan: 陈述并证明。
-  spine: parts/08-hosts/31-primes.tex
-- id: pair-existence
-  title: 素数对的存在
-  en: Existence of the pair
-  layer: part-host
-  kind: theorem
-  status: paper
-  summary: 存在 \(C>0\)，使对 \(0<\varepsilon<1/52\) 与大 \(Y\)，可以选出窗口对 (q,d)，使所有扭满足方盒估计且 \(|L'/L(1)|\le C \log Y\)。
-  deps: [box-estimates-prime-sets, selection-of-pair]
-  sources: [待补出处]
-  plan: 陈述并由选择命题推出，说明它与常数 4 的改进一起给出好素数对。
   spine: parts/08-hosts/31-primes.tex
 - id: existence-of-good-pairs
   title: 好素数对的存在 (GP)
@@ -5982,115 +5700,57 @@ concepts:
   kind: theorem
   status: paper
   summary: 对每个 \(M>0\)、\(0<\varepsilon<1/52\)、\(A\ge1\)，存在 \(Y_1\) 使对每个 \(Y\ge Y_1\) 都有 \((M,\varepsilon,Y,Y^A)\) 的好素数对，且 \(q\)、\(d\) 可取自规定范围与剩余类中至少一半的素数。
-  deps: [good-pair-of-primes, pair-existence, constant-four, level-change]
+  deps: [good-pair-of-primes, tail-and-log-derivative]
   sources: [Adriazola 2026 §8, Adriazola 2026 §1.1]
   plan: 陈述定理及其无条件性，概述证明树（引擎、两个阶段、选择、尾项、均方、零密度），并说明它在宿主供给中的用法。
   spine: parts/08-hosts/31-primes.tex
   core: true
-- id: no-circularity-good-pairs
-  title: 这一层没有循环
-  en: No circularity at this layer
-  layer: part-host
-  kind: result
-  status: paper
-  summary: 好素数对的存在无任何假设：它不用 (ZF)、(ZF*)、RH、(V)、宿主条件或任何文献输入，\(\psi\) 只通过导子进入，所有零点信息都来自经典区域、Siegel 界或计数得到的干净性。
-  deps: [existence-of-good-pairs, dev-zero-free-region, dev-siegel-weak, dev-pnt-relative-error, zero-density-box]
-  sources: [待补出处]
-  plan: 解释初步审读如何核对依赖到底层，列出用到的标准事实，说明“定义中出现但未使用”的那些陈述，以及这一结论以开发能构建为前提。
-  spine: parts/08-hosts/31-primes.tex
-- id: good-pairs-scrutiny
-  title: 好素数对的强度与审查点
-  en: Strength of good pairs and points for scrutiny
-  layer: part-host
-  kind: result
-  status: paper
-  summary: 好素数对是一个很强但合理的“几乎所有二次扭”结论，审查点包括三项经典输入的形式证明、它不是 GRH（只在 \([Y,Y^A]\) 上）、例外模数的唯一性与常数耦合 \(\varepsilon<1/52\)。
-  deps: [existence-of-good-pairs, parameter-sizes]
-  sources: [待补出处]
-  plan: 逐条复述 (C2)–(C6)，说明中间范围 \((Y^A,e^{x^{\varepsilon/3}})\) 内没有宿主条件要求平方根抵消这一观察。
-  spine: parts/08-hosts/31-primes.tex
 - id: load-bearing-a-twisted-bounds
   title: 承重点 (A)：扭特征的平方根界
   en: 'Load-bearing point (A): square-root bounds for twisted characters'
   layer: part-host
   kind: result
   status: unverified
-  summary: 宿主条件要求对 (q,d) 的一切扭在 \([Y,Y^A]\) 上有 \(|G_{\chi}(y)|\le y^{1/2+\varepsilon/2}\)，这是把无条件的平均陈述转为单个选定素数对的逐点陈述之处，其有效性依赖三项未核对的形式化解析输入。
-  deps: [existence-of-good-pairs, no-circularity-good-pairs, host-conditions]
+  summary: 宿主条件要求对 \((q,d)\) 的一切扭在 \([Y,Y^A]\) 上有 \(|G_\chi(y)|\le y^{1/2+\varepsilon/2}\)；这是把无条件的平均陈述转成对一个选定素数对的逐点陈述之处。所用的六项经典输入在代码中都有证明，尚未做的是与书面证明逐行对照。
+  deps: [existence-of-good-pairs, host-conditions]
   sources: [Adriazola 2026 §8, ζ 情形导读]
   plan: 陈述承重点 (A) 需要什么、已知什么（无循环、无条件、方法是预期的）与未知什么，列出将来核验的问题。
   spine: parts/08-hosts/31-primes.tex
   core: true
 - id: host-field-existence
-  title: 宿主域的存在（命题 9.5）
-  en: Existence of the host field (Proposition 9.5)
+  title: 宿主域的存在
+  en: Existence of host fields
   layer: part-host
   kind: proposition
   status: paper
-  summary: 对导子 \(M\)、阶 \(o\) 的本原 \(\psi\) 与满足同余条件的素数 \(q\equiv3 \pmod{8}\)、\(d\equiv7 \pmod{16}\)，存在 \(\mathbb{Q}(\zeta_N)\) 中次数 4n 的阿贝尔 CM 域 \(E\)（\(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\)，Galois 群 \(\{\pm1\}^{2}\times A\)），它只在 2、\(M\)、\(q\)、\(d\) 处分歧，在 2 幂分圆部分上平凡的特征恰为 4o 个 \(\xi(\cdot/q)^i(\cdot/d)^j\)。
+  summary: 对导子 \(M\)、阶 \(o\) 的本原特征 \(\psi\) 与满足同余条件的素数 \(q\equiv3\pmod 8\)、\(d\equiv7\pmod{16}\)，存在 \(\mathbb Q(\zeta_N)\) 中次数 \(4n\) 的交换 CM 域 \(E\)（\(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\)，Galois 群 \((\mathbb Z/2)^2\times H\)），只在 \(2\)、\(M\)、\(q\)、\(d\) 处分歧，在 \(\{0\}\times\{0\}\times A_0\) 上平凡的特征恰为 \(4o\) 个 \(\xi(\cdot/q)^i(\cdot/d)^j\)。
   deps: [host, window-pair, cyclotomic-fields]
   sources: [Adriazola 2026 Proposition 9.5, Adriazola 2026 §9.3, 代码地图导读 §3.4]
   plan: 用显式的 \(\mathbb{Q}\) 上类域论（\((\mathbb{Z}/N)^{\times}\) 的子群）构造 \(E\)，读出 Frobenius 与惯性；说明宿主域的作用：把 \(\zeta\) 情形中的“列”换成 Galois 群，使 \(\psi\) 的各次幂得到正权重；它与宿主供给 R5（[[supply-theorem]]）的关系。
   spine: parts/08-hosts/32-hosts.tex
-- id: host-field-construction
-  title: 宿主域的构造与宿主升级（未核对）
-  en: Construction of host fields and the host upgrade (not checked)
-  layer: part-host
-  kind: result
-  status: unverified
-  summary: 由 \(\psi\) 与窗口对构造框架与宿主 \(H_0\)（含扭形式与核条件）、再升级为带期望份额 \(T\) 的好宿主，以及构造宿主的导出公理，初步审读都没有核对。
-  deps: [host, twist-form, expected-shares]
-  sources: [Adriazola 2026 §9.4]
-  plan: 为未核对的宿主构造保留位置：列出需要构造的对象（\(|A|=c\cdot2^e\approx x^{2+8\varepsilon}\) 的框架、\(Q_S|\operatorname{lcm}(2^{e+2},N_{\psi})\)、扭形式、期望份额）与将来要核对的性质。
-  spine: parts/08-hosts/32-hosts.tex
-  code: [src/Development/AutomorphicArithmetic/CharacterBoxes/HostOfField.lean, src/Development/AutomorphicArithmetic/CharacterBoxes/FieldChi.lean]
 - id: good-host-conditions
-  title: 好宿主的十二个条件
-  en: The twelve conditions of a good host
+  title: 好宿主
+  en: Good hosts
   layer: part-host
   kind: definition
-  status: definition
-  summary: 好宿主要满足赋值与算术条件、第二环面集下界、\(q\) 与 \(d\) 的大小、方盒、\(|\mathrm{dlog}_H|\le x^{\varepsilon}\)、细度与坏素数界、\(g_0,g_1\) 分圆集互斥、范数 \(\pi\bar{\pi}=g_i\)、辅助素数的同余以及 \(q_0\le(Q_{\mathrm{Sqd}})^{C_8}\)。
-  deps: [host, box-estimates-prime-sets]
-  sources: [待补出处]
+  status: paper
+  summary: 好宿主在宿主数据之外还要满足：赋值与算术条件、厚集的下界、\(q\) 与 \(d\) 的大小、方盒、\(|\mathrm{dlog}_H|\le x^\varepsilon\)、细度与坏素数的界、两个水平素数 \(g_0,g_1\) 的分圆集互不相交、范数 \(\pi\bar\pi=g_i\)，以及辅助素数的同余与大小条件。
+  deps: [host, host-field-existence, behrend-construction, linnik-theorem, good-pair-of-primes]
+  sources: [Adriazola 2026 §9.1, Adriazola 2026 §9.3, 代码地图导读]
   plan: 逐条列出十二个条件并说明各自的用途。
   spine: parts/08-hosts/32-hosts.tex
-- id: supply-of-hosts
+- id: supply-theorem
   title: 宿主的供给
   en: The supply of hosts
-  layer: part-host
-  kind: definition
-  status: definition
-  summary: 指数 \(\lambda\) 的宿主供给 \(\mathrm{Sup}_{\lambda}(P)\)：对每个 \(0<\varepsilon<1/52\) 存在常数与指数 \(\lambda\) 的窗口系统，使每个窗口中的尺度都带有满足 (RV) 的秩、好宿主与小素数 \(q_0\)，并满足要求 \(P\)。
-  deps: [host-requirement, rank-scale-relation, good-host-conditions]
-  sources: [Adriazola 2026 §6]
-  plan: 给出定义并说明它与主线论文接口陈述 R5（HostExW）的对应。
-  spine: parts/08-hosts/32-hosts.tex
-  code: [src/Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean]
-- id: supply-theorem
-  title: 循环层级要求的宿主供给
-  en: The supply of hosts for the \(\psi\)-requirement
   layer: part-host
   kind: theorem
   status: paper
   summary: 对每个本原 \(\psi\)，\(\text{Ш}\) 窗口界 \((V)_{\psi,401}\) 推出 \(\mathrm{Sup}_{3/2}(R_{\psi})\)。
-  deps: [supply-of-hosts, sha-window-bound-v, existence-of-good-pairs, bounded-characters-are-twists, host-field-construction]
+  deps: [sha-window-bound-v, existence-of-good-pairs, host-conditions, good-host-conditions]
   sources: [Adriazola 2026 §9.4]
   plan: 按四步给出证明（域数据、窗口、宿主、要求 \(R_{\psi}\)），说明它在主线论文中对应 supplyChi 与 hostOfFieldOf。
   spine: parts/08-hosts/32-hosts.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/SupplyChi.lean]
-- id: window-exponent-three-halves
-  title: 窗口指数 3/2 的来源
-  en: Where the window exponent 3/2 comes from
-  layer: part-host
-  kind: result
-  status: paper
-  summary: (V) 提供窗口 \([W,W^{2}]\)，为了把框架阶缩放常数 \(k=c^{1/(2+8\varepsilon)}\)，取 \(Z=kW\)，因为 \(k^{3}\le W\) 时 \((kW)^{3/2}\le W^{2}\)，所以 \([Z,Z^{3/2}]\) 中的每个 \(x\) 都能写成 \(kx'\) 且 \(x'\in[W,W^{2}]\)。
-  deps: [supply-theorem]
-  sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/WinPairs.lean]
-  plan: 完整推导这一缩放论证，说明 \(3/2<2\) 留出了常数缩放的余地。
-  spine: parts/08-hosts/32-hosts.tex
-  code: [src/Development/AutomorphicArithmetic/CharacterBoxes/WinPairs.lean]
 - id: sha-budget
   title: \(\text{Ш}\) 预算
   en: The Tate–Shafarevich budget
@@ -6099,41 +5759,19 @@ concepts:
   status: paper
   summary: 主链实际需要的 \(\text{Ш}\) 输入是：对窗口 \([Y,Y^{3/2}]\) 上的交换宿主域 \(E\)，\(\sum_{\ell} \log \ell \sum_{e<t}\mathrm{len} \text{Ш}^{1}(E,\mathbb{Q}_{\ell}/\mathbb{Z}_{\ell}(e))\le\sqrt{b}=\exp(x^{\varepsilon}/2)\)，\(t\le x^{400}\)。
   deps: [supply-theorem, defect-bound-from-hv]
-  sources: [待补出处]
+  sources: [Adriazola 2026 §6, Adriazola 2026 §9.3, 代码地图导读]
   plan: 写出这一定量输入，说明它如何经 (HV) 控制 (LN) 中的 \(\text{Ш}\) 项。
   spine: parts/08-hosts/32-hosts.tex
 - id: non-vacuity-families
-  title: 数据族的非空性
-  en: Non-vacuity of the families
-  layer: part-host
+  title: 数据族的非空性与一致性
+  en: Non-vacuity and uniformity of the families
+  layer: part-assembly
   kind: result
   status: paper
   summary: 指标集与窗口非空且无界、第一部提取的算术内容（真实 Dirichlet 特征的宿主条件）真实、秩被尺度强制（\(m\asymp\sqrt{x}\)），但格数据、列链与周期映射本身是抽象的，联系在下游被丢弃，若干清单含平凡合取项。
-  deps: [families-with-tied-chains, column-chain, forgetting-the-ties]
-  sources: [待补出处]
+  deps: [top-condition, column-chain, window-inequality-on-families]
+  sources: [Adriazola 2026 §9.3, Adriazola 2026 §10, ζ 情形导读]
   plan: 列出“被强制的”与“未被定义强制的”两组事实，指出应审查的位置（簿记引理的假设能否被与素数无关的数据满足）。
-  spine: parts/08-hosts/32-hosts.tex
-- id: uniformity-in-transports
-  title: 对传送的一致性
-  en: Uniformity in the transports
-  layer: part-host
-  kind: result
-  status: unverified
-  summary: 闭性与设计存在对一切传送 \(K\) 量化，需要核对套件的存在是否对任意大的常数一致成立，而不是因阈值随 \(K\) 增长而使后续假设变空。
-  deps: [design-existence, kits-and-family-assembly]
-  sources: [待补出处]
-  plan: 说明这一定量问题，为将来核对“标准大常数的选择与大小行界”保留位置。
-  spine: parts/08-hosts/32-hosts.tex
-- id: sha-budget-generosity
-  title: \(\text{Ш}\) 预算的宽松与代价
-  en: Generosity of the Tate–Shafarevich budget and its cost
-  layer: part-host
-  kind: result
-  status: unverified
-  summary: \(\text{Ш}\) 预算 \(\exp(x^{\varepsilon}/2)\) 极其宽松，代价由 (DB) 中的因子 \(x^{\varepsilon}(B_0+N_c)\) 支付，而 \(B_0\approx fm\cdot \exp(x^{\varepsilon})x^{\varepsilon}\) 与长度 \(a=x\cdot \exp(x^{\varepsilon})\) 相比 \(fm/x\approx x^{3/2}\)，斜率论证如何吸收这一比例需要核对。
-  deps: [sha-budget, defect-bound-from-hv]
-  sources: [待补出处]
-  plan: 推导这一量级比较，列为待核的定量问题，并说明它与第三部的归一化（\(k\asymp x^{9/2}\) 与词数）有关。
   spine: parts/08-hosts/32-hosts.tex
 - id: minkowski-finite-subgroups
   title: Minkowski 关于有限子群阶的界
@@ -6146,38 +5784,16 @@ concepts:
   sources: [标准教材]
   plan: 陈述 Minkowski 定理并给出 M(n) 的公式，说明开发“设计选择”中稳定子指数 \(D_{\Gamma}(u)\) 被 Minkowski 数整除的条件 (MD)。
   spine: parts/09-assembly/33-excess.tex
-- id: identification-hypothesis
-  title: 识别假设 (Id)
-  en: The identification hypothesis (Id)
-  layer: part-assembly
-  kind: definition
-  status: definition
-  summary: (Id) 要求斜率记录与算术数据一致：顶权重、权重剖面、\(\gamma_D=\gamma\)、\(L_{pL}=\operatorname{Re} \ell(\chi_C)\)，尤其 \(D.\mathrm{ASK}(u)=\sum_t\sum_j \mathrm{ASK}_N(a_t,t,w(\operatorname{tr}\) u,j,·))。
-  deps: [seven-inequalities, balance-identity]
-  sources: [代码地图导读]
-  plan: 写出 (Id) 的各项，说明它是斜率不等式与素数之间唯一的联系，以及若记录直接把 D.ASK 定义为算术和，内容就转移到簿记引理的假设中。
-  spine: parts/09-assembly/34-interface.tex
 - id: gap-bound-top-inequality
-  title: 间隙界（顶不等式）
-  en: The gap bound (the top inequality)
+  title: 识别假设与间隙界
+  en: The identification hypothesis and the gap bound
   layer: part-assembly
   kind: theorem
   status: paper
   summary: 若斜率记录与算术数据由识别假设 (Id) 联系、满足十一条大小假设与误差窗口，则对每个 \(u\)，间隙 \(\sum_t\sum_j(\mathrm{ASK}-\operatorname{Re} \mathrm{MAIN})\le x^{C_{\mathrm{Err}} \varepsilon}\cdot E\)，其中 \(C_{\mathrm{Err}}=e_{\mathrm{Div}}+e_{\mathrm{Loss}}+3\)。
-  deps: [bookkeeping-lemma, identification-hypothesis, three-error-shapes]
-  sources: [待补出处]
+  deps: [bookkeeping-lemma, three-error-shapes]
+  sources: [Adriazola 2026 §7.4, Adriazola 2026 §4.1, 代码地图导读]
   plan: 陈述定理并给出由簿记引理推出的完整初等证明，说明它在核心不等式中对 \(A_0\) 的每个元素使用。
-  spine: parts/09-assembly/33-excess.tex
-- id: compatibility-of-ell
-  title: \(\ell\) 的相容性
-  en: Compatibility of \(\ell\)
-  layer: part-assembly
-  kind: definition
-  status: definition
-  summary: 函数 \(\ell\) 与宿主相容，指对每个非平凡 \(\psi\) 与它诱导的本原 Dirichlet 特征 \(\chi\)，\(\ell(\psi)=L'/L(1,\chi)\)。
-  deps: [balance-identity]
-  sources: [待补出处]
-  plan: 给出定义，说明平衡恒等式对任意 \(\ell\) 成立而只有在相容时 \(G^{\Psi}\) 才是真正的 \(G_{\chi}\)。
   spine: parts/09-assembly/33-excess.tex
 - id: fourier-dictionary
   title: Fourier 字典
@@ -6186,155 +5802,44 @@ concepts:
   kind: proposition
   status: paper
   summary: 若 \(\ell\) 与宿主相容，则对每个宿主特征 \(\psi\)，\(G^{\Psi}(\psi,y)\) 等于 \(\psi\circ \mathrm{art}\) 诱导的本原 Dirichlet 特征 \(\chi\) 的 \(G_{\chi}(y)\)。
-  deps: [balance-identity, compatibility-of-ell, host]
-  sources: [待补出处]
+  deps: [balance-identity, host]
+  sources: [Adriazola 2026 §7.2, Adriazola 2026 §7.3, 代码地图导读]
   plan: 陈述字典并给出证明梗概（Frobenius 与惯性由 Artin 映射读出），标明初步审读只在陈述层面核对了它。
-  spine: parts/09-assembly/33-excess.tex
-- id: g-psi-elementary-bounds
-  title: \(G^{\Psi}\) 的 Lipschitz 与导数界
-  en: Lipschitz and derivative bounds for \(G^{\Psi}\)
-  layer: part-assembly
-  kind: lemma
-  status: paper
-  summary: \(G^{\Psi}\) 对权重是 Lipschitz 的，且存在绝对常数 \(C_d\) 控制其关于自变量的导数，使平均时可以移动自变量。
-  deps: [balance-identity]
-  sources: [待补出处]
-  plan: 陈述两条引理并给出证明梗概，说明它们在“移动自变量”中的作用。
   spine: parts/09-assembly/33-excess.tex
 - id: kept-and-bounded-characters
   title: 保留特征与有界特征
   en: Kept and bounded characters
   layer: part-assembly
   kind: definition
-  status: definition
-  summary: 给定子群 \(A_0\le A\) 与保留特征集 K̃，对 \(A_0\) 平凡的宿主特征中，诱导本原特征属于层级的称为保留的，其余（以及 \(X^{-}\) 中的）称为有界的。
+  status: paper
+  summary: 宿主 Galois 群的特征中，在 \(\{0\}\times\{0\}\times A_0\) 上平凡、且所附 Dirichlet 特征属于层级的称为保留的，其余称为有界的；顶的份额 \(\tfrac4{3o+1}\) 与 \(\tfrac3{3o+1}\) 使保留特征得到权重 \(\tfrac1{3o+1}\)。
   deps: [host, level]
-  sources: [待补出处]
+  sources: [Adriazola 2026 §9.4, 代码地图导读]
   plan: 给出定义并在宿主中说明：4o 个对 \(A_0\) 平凡的特征是 \(\xi(\cdot/q)^i(\cdot/d)^j\)，其中 \(o\) 个保留（\(i=j=0\)），3o 个是真正的扭。
   spine: parts/09-assembly/33-excess.tex
 - id: weight-cost-conditions
-  title: 权重条件、成本窗口与余项大小
-  en: Weight conditions, cost windows and the size of the rest
+  title: 节点、成本窗口与细尺度
+  en: Nodes, cost windows and the thin scale
   layer: part-assembly
   kind: definition
-  status: definition
+  status: paper
   summary: 权重条件规定厚权重在 \([b,b+\eta+1]\) 中、细权重不超过 \(2b'\)，成本窗口要求 \(\theta\le(2fx(x+1))^{-1}\)，余项大小 RS 要求 \(m\approx x^{1/2}\) 等。
-  deps: [thin-scale-condition, balance-identity]
-  sources: [待补出处]
+  deps: [real-box-thin-scale, balance-identity]
+  sources: [Adriazola 2026 §9.1, 代码地图导读]
   plan: 逐条列出条件并给出典型取值，说明 \(\theta\approx x^{-4-8\varepsilon}\) 这一极小参数的来源。
   spine: parts/09-assembly/33-excess.tex
-- id: character-hypotheses
-  title: 特征假设 (C)
-  en: The character hypotheses (C)
-  layer: part-assembly
-  kind: definition
-  status: definition
-  summary: 特征假设 (C) 汇集核心不等式所需的条件：保留特征与有界特征的划分、份额与等分布、有界特征的逐点界以及 \(L'/L(1)\) 的界。
-  deps: [kept-and-bounded-characters, three-error-shapes]
-  sources: [待补出处]
-  plan: 列出 (C1)–(C5) 并说明它们由宿主条件推出。
-  spine: parts/09-assembly/33-excess.tex
-- id: thick-part-averaging
-  title: 厚部的陪集平均
-  en: Coset averaging of the thick part
-  layer: part-assembly
-  kind: lemma
-  status: paper
-  summary: 对 \(s\in A_0\) 与 \(t\in A\) 平均把 De 的厚部化为对 \(A_0\) 平凡的特征之和，并与 Fourier 侧比较，误差由细尺度条件与权重条件控制。
-  deps: [balance-identity, thin-scale-condition, weight-cost-conditions]
-  sources: [待补出处]
-  plan: 陈述三条引理并给出证明梗概，说明粗略的 \(2f\cdot K\) 估计正是要求 \(\theta\)、\(\eta\) 极小的原因。
-  spine: parts/09-assembly/33-excess.tex
-- id: averaged-inequality
-  title: 平均后的不等式
-  en: The averaged inequality
-  layer: part-assembly
-  kind: proposition
-  status: paper
-  summary: 在宿主事实、\(x\ge3\) 与权重、细尺度、成本条件下，平均后的间隙控制保留特征的 \(G\) 之和减去有界特征贡献 \(\Sigma\)。
-  deps: [thick-part-averaging]
-  sources: [待补出处]
-  plan: 陈述并证明，说明 \(\Sigma\) 中只剩 3o 个有界特征。
-  spine: parts/09-assembly/33-excess.tex
-- id: one-character-at-a-time
-  title: 移动自变量与逐个特征
-  en: Moving the argument and one character at a time
-  layer: part-assembly
-  kind: lemma
-  status: paper
-  summary: 由导数界可以把平均中各特征的自变量 \(y_t\) 移到 \(x\)，误差可控，从而得到单点 \(x\) 处的不等式。
-  deps: [averaged-inequality, g-psi-elementary-bounds]
-  sources: [待补出处]
-  plan: 给出两条引理的证明，说明为什么只需要单点 \(x\) 的宿主条件。
-  spine: parts/09-assembly/33-excess.tex
-- id: size-window-conditions
-  title: 大小窗口条件与幂次界
-  en: Size-window conditions and the power bound
-  layer: part-assembly
-  kind: proposition
-  status: paper
-  summary: 大小窗口条件 SW 把平均后的不等式化为 \(G\le x^{1/2+(C+3)\varepsilon}\) 的形式，它们由余项大小条件 RS 推出。
-  deps: [one-character-at-a-time, weight-cost-conditions]
-  sources: [src/Formalism/SizeWindowBrackets]
-  plan: 陈述定义与命题并给出证明，标明“由 RS 推出 SW”只在陈述层面核对。
-  spine: parts/09-assembly/33-excess.tex
-  code: [src/Formalism/SizeWindowBrackets]
 - id: core-inequality
   title: 核心不等式
   en: The core inequality
   layer: part-assembly
   kind: theorem
   status: paper
-  summary: 在特征假设、细尺度与成本窗口条件下，若对每个 \(u\in A_0\) 间隙不超过 \(x^{(e_D+e_L+3)\varepsilon}\cdot E\)，则 \(G_{\Lambda}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}\)。
-  deps: [character-hypotheses, balance-identity, thick-part-averaging, averaged-inequality, one-character-at-a-time, size-window-conditions]
+  summary: 对平移 \(u_0\in A_0\) 与顶取平均，去掉在 \(A_0\) 上不平凡的特征，顶的份额给出权重 \(1/(3o+1)\)；若对每个平移间隙不超过 \(x^{(e_D+e_L+3)\varepsilon}\) 倍的误差括号，则在细尺度与成本窗口条件下 \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}\)。
+  deps: [kept-and-bounded-characters, weight-cost-conditions, gap-bound-top-inequality, balance-identity, level]
   sources: [Adriazola 2026 §7, Adriazola 2026 §1.1, 代码地图导读]
   plan: 给出证明结构（对 \(A_0\)、\(T\)、\(j\) 平均，比较厚部与平移平均，孤立保留特征，再化为幂次界），用量级表说明每一步损失多少。
   spine: parts/09-assembly/33-excess.tex
   core: true
-- id: core-hypotheses
-  title: 核心假设 (K1)–(K8)
-  en: The core hypotheses (K1)–(K8)
-  layer: part-assembly
-  kind: definition
-  status: definition
-  summary: 核心假设断言存在基指标与斜率记录，满足 (Id)、十一条大小假设、误差窗口、\(B\) 与 \(N\) 的界、权重几何、成本窗口、细尺度与余项大小，是 (TC) 遗忘联系后的形式。
-  deps: [identification-hypothesis, bookkeeping-lemma, weight-cost-conditions, three-error-shapes]
-  sources: [待补出处]
-  plan: 列出 (K1)–(K8) 并与 (TC) 逐项对照，说明第四至八部必须提供的全部内容。
-  spine: parts/09-assembly/33-excess.tex
-- id: index-equidistribution
-  title: 指数与等分布
-  en: Index and equidistribution
-  layer: part-assembly
-  kind: lemma
-  status: paper
-  summary: 对 \(A_0\) 平凡的宿主特征恰有 4o 个，且若 \(T\) 有期望份额，则其上非平凡特征之和相对 |T| 很小。
-  deps: [expected-shares, kept-and-bounded-characters]
-  sources: [待补出处]
-  plan: 给出证明，说明 4o 中 \(o\) 个保留、3o 个有界。
-  spine: parts/09-assembly/33-excess.tex
-- id: character-hypotheses-from-host
-  title: 由宿主条件得到特征假设
-  en: The character hypotheses from the host conditions
-  layer: part-assembly
-  kind: proposition
-  status: paper
-  summary: 若 \(x>0\) 且宿主条件成立，则特征假设 (C) 成立，各条分别由 (E1)–(E6) 与等分布引理得到。
-  deps: [host-conditions, character-hypotheses, index-equidistribution]
-  sources: [待补出处]
-  plan: 逐条给出推导。
-  spine: parts/09-assembly/33-excess.tex
-- id: kept-bounded-characters
-  title: 读取保留特征与有界特征
-  en: Reading the kept and bounded characters
-  layer: part-assembly
-  kind: proposition
-  status: paper
-  summary: 在宿主条件与 \(\ell\) 的相容性下，保留特征的 \(G\) 之和就是 \(G_{\Lambda}\)，有界特征的贡献 \(\Sigma(x)\) 至多 \(4o\cdot x^{1/2+\varepsilon}\)。
-  deps: [character-hypotheses-from-host, fourier-dictionary]
-  sources: [待补出处]
-  plan: 给出证明，说明 (E5) 在这里被用来控制 \(\Sigma\)。
-  spine: parts/09-assembly/33-excess.tex
 - id: window-inequality-at-point
   title: 单点处的窗口不等式
   en: The window inequality at a point
@@ -6342,103 +5847,26 @@ concepts:
   kind: theorem
   status: paper
   summary: 存在仅依赖于层级与常数的 \(x_1\)，使对一切 \(x\ge x_1\)、框架、宿主与 \(T\)，宿主条件与核心假设推出 \(G_{\Lambda}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}\)。
-  deps: [core-inequality, gap-bound-top-inequality, core-hypotheses, kept-bounded-characters, host-conditions]
+  deps: [core-inequality, gap-bound-top-inequality, kept-and-bounded-characters, host-conditions]
   sources: [Adriazola 2026 §7.4]
   plan: 给出证明（组合「由宿主条件得到特征假设」、「读取保留特征与有界特征」、「核心不等式」与「间隙界（顶不等式）」），强调 \(x_1\) 与框架、宿主无关的一致性。
   spine: parts/09-assembly/33-excess.tex
-- id: explicit-formula-naming
-  title: “显式公式”命名的提醒
-  en: A caution about the name “explicit formula”
-  layer: part-assembly
-  kind: result
-  status: paper
-  summary: 平衡恒等式被命名为“平衡”、解析宿主条件到宿主条件的一行重写被命名为“显式公式误差”，两者都带解析名称而不含解析内容。
-  deps: [balance-identity, analytic-host-conditions]
-  sources: [待补出处]
-  plan: 记录关于命名的批评，提醒读者形式开发中的名字不一定描述内容。
-  spine: parts/09-assembly/33-excess.tex
-- id: cost-parameters-scrutiny
-  title: 极小的细尺度与成本参数
-  en: Extremely small thin-scale and cost parameters
-  layer: part-assembly
-  kind: result
-  status: paper
-  summary: 成本窗口迫使 \(\theta\approx x^{-4-8\varepsilon}\)，细尺度条件因此要求对一切宿主特征（含平凡特征）\(|G^{\Psi}(\psi,y)|\le\theta y\)，于是 \(X'\) 与 \(b/b'\) 必须达到 exp(c \(\log ^{2}x\)) 甚至 exp(c \(x^{\varepsilon/5}\log ^{3}x\)) 的量级。
-  deps: [weight-cost-conditions, thin-scale-condition]
-  sources: [待补出处]
-  plan: 推导这些量级，说明第四至八部必须证明它们能与余项大小、误差窗口和斜率假设同时满足，并列为待核的定量问题。
-  spine: parts/09-assembly/33-excess.tex
-- id: other-link-conditions
-  title: 其余链接条件：\((L\eta)\)、秩等式、(LIRR)、\((L\nu)\)、(DB)
-  en: 'The other link conditions: \((L\eta)\), rank equality, (LIRR), \((L\nu)\), (DB)'
-  layer: part-assembly
-  kind: definition
-  status: definition
-  summary: \((L\eta)\) 要求局部数据覆盖扭位，秩等式要求 \(d_{Z_0}(j)=D_0\)，(LIRR) 要求 \(0\le\delta_p\le \exp(-x^{\varepsilon_z/7})\)，(DB) 要求 \(tw(L,j)\le D_0\cdot Cx^{\varepsilon}(B_0+N_c)\)。
-  deps: [link-condition-ln]
-  sources: [待补出处]
-  plan: 逐条写出这些条件并说明各自在组装中的作用。
-  spine: parts/09-assembly/34-interface.tex
-- id: abstract-tie-notions
-  title: 抽象的族、联系谓词与窗口不等式
-  en: Abstract families, tie predicates and the window inequality
-  layer: part-assembly
-  kind: definition
-  status: definition
-  summary: 对每个尺度 \(\varepsilon\) 有一类族，族有窗口集 W(F) 与宿主条件；层级满足窗口不等式指：凡在窗口上联系的族都在窗口上有 \(G_{\Lambda}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}\)。
-  deps: [windows-of-exponent, level]
-  sources: [待补出处]
-  plan: 给出三条定义（窗口上联系、窗口不等式、容许联系族），说明形式开发还有若干变体不在主路径上。
-  spine: parts/09-assembly/34-interface.tex
-- id: window-inequality-strength
-  title: 窗口不等式的强度
-  en: The strength of the window inequality
-  layer: part-assembly
-  kind: result
-  status: paper
-  summary: 由解析框架的主定理与平滑显式公式，长窗口上 \(G_{\mathrm{cyc} \psi}(x)\le x^{1/2+O(\varepsilon)}\) 与 \(\langle\psi\rangle\) 中特征的 GRH 等价，因此审查者应把窗口不等式的假设视为关键声称。
-  deps: [window-inequality, chebyshev-normalisation-heuristic]
-  sources: [待补出处]
-  plan: 解释“等价于 GRH 强度”的含义，引出第九部“需要平方根节省”的分析，并说明初步审读对本章“完整正确的归约”的评价。
-  spine: parts/09-assembly/34-interface.tex
 - id: tied-chain-condition
-  title: 联系链条件 (TC)
-  en: The tied-chain condition (TC)
+  title: 接口陈述与联系链条件
+  en: The interface statements and the tied-chain condition
   layer: part-assembly
   kind: definition
   status: definition
   summary: (TC) 在 \(x\) 处断言存在基成员、映射 \(pt:A\to I_x\)、斜率记录、常数与算术数据，使点联系、全局联系、局部联系、算术联系、识别假设、十一条大小假设与各窗口条件同时成立。
-  deps: [seven-inequalities, bookkeeping-lemma, identification-hypothesis]
+  deps: [seven-inequalities, bookkeeping-lemma, gap-bound-top-inequality]
   sources: [Adriazola 2026 §6]
   plan: 逐条写出 (TC) 的五组条件，说明哪些字段被绑定、哪些（HH、\(\eta\)、\(e\) 等）是自由参数，以及传给核心不等式时联系被“遗忘”。
   spine: parts/09-assembly/34-interface.tex
   core: true
-- id: data-completion-scrutiny
-  title: 簿记假设与结论等价的问题
-  en: The bookkeeping hypotheses are equivalent to the conclusion
-  layer: part-assembly
-  kind: result
-  status: paper
-  summary: 任何已满足 \(\mathrm{ASK}\le \mathrm{Main}+E_{\mathrm{Div}}+\mathrm{LoP}\) 的记录都能用零格数据补全为满足全部十一条假设的记录，因此簿记引理的内容完全取决于局部联系把字段绑定到真实格不变量。
-  deps: [bookkeeping-lemma, tied-chain-condition]
-  sources: [待补出处]
-  plan: 解释这一“补全”现象及其无害的原因，说明初步审读核对过主路径上的模型记录确实使用真实的格不变量与算术 ASK。
-  spine: parts/09-assembly/34-interface.tex
-- id: live-construction
-  title: 实际构造：由族条件推出 (TC)
-  en: 'The live construction: (TC) from family conditions'
-  layer: part-assembly
-  kind: theorem
-  status: paper
-  summary: 若族在一切大 \(x\) 的所有成员上满足计数、斜率、格、节点、框架、损失、特征、窗口等族条件、选择条件与链接条件 (LIRR)(LDIV)，则 (TC) 成立。
-  deps: [tied-chain-condition, slope-inequality-actual-lattices, divisibility-link-condition, loss-condition-from-lg]
-  sources: [待补出处]
-  plan: 列出全部族条件及它们分别给出哪条大小假设，说明模型记录中 \(HH=x^{C_H}b\)、\(\bar{\delta}=\exp(-x^{\varepsilon_z/7})\) 等取值。
-  spine: parts/09-assembly/34-interface.tex
 - id: division-package-construction
   title: 除法包的构造（未核对）
   en: Construction of the division package (not checked)
-  layer: part-assembly
+  layer: part-inert
   kind: result
   status: unverified
   summary: 每个成员都容许一个除法包的主要条件，即沿 \(m\) 次提升的周期可除到 sg 阶、链上的范数界，是可除性不等式真正的数学内容，尚未有人核对其构造。
@@ -6446,96 +5874,18 @@ concepts:
   sources: [待补出处]
   plan: 为这一未核对部分保留位置：说明需要的陈述（周期的整性与可除性、链上范数界），将来由更长的文本填写。
   spine: parts/09-assembly/34-interface.tex
-- id: free-parameters-scrutiny
-  title: 自由参数的检查
-  en: Checking the free parameters
-  layer: part-assembly
-  kind: result
-  status: paper
-  summary: HH、\(\eta\)、\(e\) 等字段不被 (TC) 绑定，但受 (H11) 与误差窗口约束，使 \((\eta+4\sqrt{e})HH\) 至多为误差括号量级，因此 (H9) 不会因 \(\eta\) 很大而变平凡。
-  deps: [tied-chain-condition, seven-inequalities]
-  sources: [待补出处]
-  plan: 解释这一检查并说明初步审读的结论：不退化，但界对 Arakelov 输入的敏感度只到 \(x^{O(\varepsilon)}n_T\) a。
-  spine: parts/09-assembly/34-interface.tex
-- id: number-of-lifts-scrutiny
-  title: 提升次数 \(m\approx\sqrt{x}\) 由窗口强制
-  en: The number of lifts \(m \approx \sqrt{x}\) is forced by the windows
-  layer: part-assembly
-  kind: result
-  status: paper
-  summary: 簿记引理允许 \(m=0\)，但窗口条件与余项大小要求 \(x^{1/2-\varepsilon}\le m\le x^{1/2+\varepsilon/2}\)，所以主链中 \(m\approx\sqrt{x}\)，正如“取 \(m\) 约为 \(\sqrt{X}\)”。
-  deps: [tied-chain-condition, rank-scale-relation]
-  sources: [待补出处]
-  plan: 说明这一检查，指出 \(m\approx\sqrt{x}\) 是族成员的大小假设，其可实现性属于第四至七部的构造。
-  spine: parts/09-assembly/34-interface.tex
-- id: model-data-satisfiability
-  title: 模型数据与可满足性
-  en: Model data and satisfiability
-  layer: part-assembly
-  kind: result
-  status: paper
-  summary: 开发含有斜率记录与格族的显式模型（带 260 类数值见证），说明大小与斜率条件可同时满足，但它们只是抽象链的可满足性检查，不是实际族的 (TC) 输入。
-  deps: [seven-inequalities, bookkeeping-lemma]
-  sources: [待补出处]
-  plan: 说明这些模型的作用与界限，指出初步审读没有发现它们在主路径上被使用。
-  spine: parts/09-assembly/34-interface.tex
-- id: family-core
-  title: 族核
-  en: Family cores
-  layer: part-assembly
-  kind: definition
-  status: definition
-  summary: 参数为 \(\varepsilon\) 的族核由阈值 \(x_1\)、每个 \(x\) 的指标集 \(I_x\)、无界的窗口尺度集 \(W\)、每个成员的格数据与大小数据组成，并要求同一 \(x\) 的成员共享秩、宿主素数与常数。
-  deps: [seven-inequalities, windows-of-exponent]
-  sources: [src/Formalism/SharpRestriction/FamCore.lean]
-  plan: 逐项给出定义，说明“跨指标一致”的具体内容与常数 \(C_o\)、\(C_{\Gamma}\)、\(C_c\)、\(C_t\)。
-  spine: parts/09-assembly/34-interface.tex
-  code: [src/Formalism/SharpRestriction/FamCore.lean]
-- id: family-core-condition
-  title: 族核心条件
-  en: The family core condition
-  layer: part-assembly
-  kind: definition
-  status: definition
-  summary: 对第九部的族核心，族核心条件要求在窗口的每个大 \(x\) 上某个成员的宿主满足宿主条件且核心假设成立。
-  deps: [core-hypotheses, family-core]
-  sources: [待补出处]
-  plan: 给出定义并说明它是窗口不等式在族上的输入形式。
-  spine: parts/09-assembly/34-interface.tex
 - id: window-inequality-on-families
   title: 族上的窗口不等式
   en: The window inequality on families
   layer: part-assembly
   kind: theorem
   status: paper
-  summary: 若格数据族满足族宿主条件并在窗口上满足 (TC)，则在窗口的大 \(x\) 上 \(G_{\Lambda}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}\)，这正是第一部所述窗口不等式的证明。
-  deps: [window-inequality-at-point, tied-chain-condition, family-core-condition]
+  summary: 窗口不等式的条件形式 (I)：若格数据族满足族宿主条件，并在窗口上满足联系链条件 (TC)，则在窗口的大 \(x\) 上 \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}\)。
+  deps: [window-inequality-at-point, tied-chain-condition]
   sources: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean]
   plan: 给出证明（遗忘联系后应用「单点处的窗口不等式」），并说明它把第一部的假设 3.57 变成定理。
   spine: parts/09-assembly/34-interface.tex
   code: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean]
-- id: windows-of-family
-  title: 族的窗口
-  en: Windows of a family
-  layer: part-assembly
-  kind: definition
-  status: definition
-  summary: 族核有指数 \(\lambda\) 的窗口，指其窗口尺度集 \(W\) 有指数 \(\lambda\) 的窗口；在窗口上总能找到 \(x>x_1\) 且 \(I_x\) 非空的点。
-  deps: [family-core, windows-of-exponent]
-  sources: [待补出处]
-  plan: 给出定义与引理证明。
-  spine: parts/09-assembly/34-interface.tex
-- id: family-class-of-requirement
-  title: 宿主要求的族类 \(Cl_{\lambda}(R)\)
-  en: The family class \(Cl_{\lambda}(R)\) of a requirement
-  layer: part-assembly
-  kind: definition
-  status: definition
-  summary: 对宿主要求 \(R\)，族类 \(Cl_{\lambda}(R)\) 由有指数 \(\lambda\) 窗口、且在 \(x>x_1\) 的每个成员的尺度数据上满足 \(R\) 的族组成。
-  deps: [host-requirement, windows-of-family]
-  sources: [待补出处]
-  plan: 给出定义，说明成员资格同时给出窗口与宿主条件（常数 4）。
-  spine: parts/09-assembly/34-interface.tex
 - id: families-of-lattice-data
   title: 格数据族
   en: Families of lattice data
@@ -6543,166 +5893,61 @@ concepts:
   kind: definition
   status: definition
   summary: 参数为 \(\varepsilon\) 的格数据族在族核之上要求每个成员的格数据与大小数据满足一列良构条件，记 \(F_{\varepsilon}\) 为这些族的集合。
-  deps: [family-core]
-  sources: [待补出处]
+  deps: []
+  sources: [代码地图导读, Adriazola 2026 §9]
   plan: 给出定义，说明它与第三部格数据的关系。
   spine: parts/09-assembly/34-interface.tex
-- id: family-sha-hypothesis
-  title: 族的 \(\text{Ш}\) 假设 (HV)
-  en: The family Tate–Shafarevich hypothesis (HV)
-  layer: part-assembly
-  kind: definition
-  status: definition
-  summary: 族满足 (HV)，指存在 \(x_0\) 使对 \(x\ge x_0\) 的每个成员，宿主域满足参数为 \(t\) 与 \(\sqrt{b}\) 的 \(\text{Ш}\) 大小条件。
-  deps: [sha-size-condition, families-of-lattice-data]
-  sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/DivinNOfHypV.lean]
-  plan: 给出定义，说明它是 \(\text{Ш}\) 界进入数据族论证的入口。
-  spine: parts/09-assembly/34-interface.tex
-  code: [src/Development/AutomorphicArithmetic/CharacterBoxes/DivinNOfHypV.lean]
-- id: admits-tied-families
-  title: 族类含有联系族
-  en: A class contains tied families
-  layer: part-assembly
-  kind: definition
-  status: definition
-  summary: 族类 \(E\) 含有联系族 Conn(E)，指存在 \(e_D\)、\(e_L\)、\(\varepsilon_1\) 使对每个 \(0<\varepsilon<\varepsilon_1\) 有 \(E\) 中的族，在窗口的一切大 \(x\) 上满足带某组常数的 (TC)。
-  deps: [tied-chain-condition, families-of-lattice-data]
-  sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/DivinNOfHypV.lean]
-  plan: 给出定义并对照第一部的“容许联系族”。
-  spine: parts/09-assembly/34-interface.tex
-  code: [src/Development/AutomorphicArithmetic/CharacterBoxes/DivinNOfHypV.lean]
-- id: family-classes-transports
-  title: 族类、传送与 \(K\) 大
-  en: Family classes, transports and K-largeness
-  layer: part-assembly
-  kind: definition
-  status: definition
-  summary: 族类是对一切 \(\varepsilon\) 的族的谓词，每个族带三列常数，传送 \(K\) 规定它们的下界，族是 \((K,C_H)\) 大的指每列常数都不低于 \(K\) 给出的阈值。
-  deps: [families-of-lattice-data]
-  sources: [待补出处]
-  plan: 给出定义并说明“先选外层常数、再依次确定中层与末层阈值”的嵌套结构。
-  spine: parts/09-assembly/34-interface.tex
 - id: closed-conditions
-  title: 闭条件
-  en: Closed conditions
+  title: 闭条件与设计存在
+  en: Closed conditions and design existence
   layer: part-assembly
   kind: definition
   status: definition
   summary: 谓词 \(P\) 在族类 \(A\) 上闭，指存在 \(\varepsilon_1>0\) 使对每个 \(0<\varepsilon\le\varepsilon_1\) 存在传送 \(K\)，凡属于 \(A\) 且 \((K,C_H)\) 大的族都满足 \(P\)；闭性对合取、蕴含与子类稳定。
-  deps: [family-classes-transports]
-  sources: [待补出处]
+  deps: []
+  sources: [Minkowski 1887, 代码地图导读]
   plan: 给出定义与稳定性性质，举例说明“对一切成员成立的谓词总是闭的”。
   spine: parts/09-assembly/34-interface.tex
-- id: design-existence
-  title: 设计存在
-  en: Design existence
-  layer: part-assembly
-  kind: definition
-  status: definition
-  summary: 设计存在 \(DE(A,C_0)\) 断言对小 \(\varepsilon\) 与每个传送 \(K\)，存在 \(A\) 中 \((K,C_H)\) 大且满足选择数据条件与两条大小条件 (Tu)(D) 的族。
-  deps: [closed-conditions]
-  sources: [待补出处]
-  plan: 给出定义并说明 (Tu)（素数 \(T_u\) 的上下界）与 (D)（稳定子指数 \(D_{\Gamma}(u)\) 的界）。
-  spine: parts/09-assembly/34-interface.tex
-- id: design-choices
-  title: 设计选择与 Minkowski 可除性
-  en: Design choices and Minkowski divisibility
-  layer: part-assembly
-  kind: definition
-  status: definition
-  summary: 设计选择要求族的环面集、坏素数、(q,d)、编码、方盒条件等满足一列具体选择，并要求 \(D_{\Gamma}(u)\) 被 Minkowski 数整除，Minkowski 可除性 (MD) 断言 \(\mathrm{GL}_n(\mathbb{Q})\) 的有限子群阶整除 mink(n)。
-  deps: [design-existence, minkowski-finite-subgroups]
-  sources: [src/Formalism/SharpRestriction/DesignExistsOfChoices.lean]
-  plan: 列出设计选择的全部项目，说明 \(\log \mathrm{mink}(2y)\le12y \log y\) 的用途。
-  spine: parts/09-assembly/34-interface.tex
-  code: [src/Formalism/SharpRestriction/DesignExistsOfChoices.lean]
-- id: design-existence-from-choices
-  title: 由设计选择得到设计存在
-  en: Design existence from design choices
-  layer: part-assembly
-  kind: proposition
-  status: paper
-  summary: 若设计选择成立且三条“由选择推出条件”的蕴含在族类上闭，则设计存在成立，(D) 由 Minkowski 可除性推出。
-  deps: [design-choices]
-  sources: [src/Formalism/SharpRestriction/DesignExistsOfChoices.lean]
-  plan: 给出证明（合并传送 \(K\sqcup K'\)），说明闭性如何把“选择”升级为“条件”。
-  spine: parts/09-assembly/34-interface.tex
-  code: [src/Formalism/SharpRestriction/DesignExistsOfChoices.lean]
-- id: forgetting-the-ties
-  title: 遗忘联系
-  en: Forgetting the ties
-  layer: part-assembly
-  kind: lemma
-  status: paper
-  summary: 若成员满足宿主事实且 (TC) 成立，则遗忘点、全局、局部与算术联系后得到核心假设，只有族核上的条件被下游使用。
-  deps: [tied-chain-condition, core-hypotheses]
-  sources: [待补出处]
-  plan: 给出证明并记录审查要点：联系被丢弃，因此与真实 theta 提升的联系只能来自链接条件。
-  spine: parts/09-assembly/34-interface.tex
 - id: top-condition
-  title: 顶条件 (T)
-  en: The top condition (T)
+  title: 顶条件与联系数据的存在
+  en: The top condition and the existence of tied data
   layer: part-assembly
   kind: definition
-  status: definition
+  status: unverified
   summary: 顶条件 (T)：对每个 \(\lambda>1\) 与宿主要求 \(G\)，若宿主供给 \(\mathrm{Sup}_{\lambda}(G)\) 成立且 \(C_G(\lambda)\) 中每个族满足 (HV)，则 \(\mathrm{Conn}(C_G(\lambda))\)。
-  deps: [family-class-of-requirement, family-sha-hypothesis, admits-tied-families, supply-of-hosts]
+  deps: [shape-theorem, supply-theorem, master-hypothesis-list, statement-g-green, sha-window-bound-v, families-of-lattice-data]
   sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean]
   plan: 陈述 (T) 并解释它是“一致的族存在原理”：只要好宿主在窗口上存在，就有在窗口上满足 (TC) 的族。
   spine: parts/09-assembly/34-interface.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean]
   core: true
 - id: master-hypothesis-list
-  title: 主假设表 \(H\)
-  en: The master hypothesis list H
+  title: 主假设表及其非空性
+  en: The master hypothesis list and its nonemptiness
   layer: part-assembly
   kind: definition
   status: definition
   summary: H(N,DR) 的元素由数据 (H1)（族类、原始选择、函数 \(c_T\)）与条件 (H2)–(H7)（设计存在、义务、选中行、设计类上的条件、光滑扭类上的条件、一致输入）组成，共 46 个分量。
-  deps: [design-existence, families-of-lattice-data]
-  sources: [待补出处]
+  deps: [closed-conditions, families-of-lattice-data]
+  sources: [代码地图导读, Adriazola 2026 §4.7, Adriazola 2026 §9]
   plan: 按组列出 (H1)–(H7) 的全部分量，说明“在每个选中点”的含义与 \(D_3(A)\) 的定义，并标出其中一致输入 (H7) 的文献来源（质量比 (MV)、亏格质量 (GM)）。
   spine: parts/09-assembly/34-interface.tex
   core: true
-- id: construction-of-h
-  title: 主假设表元素的构造
-  en: Construction of an element of H
-  layer: part-assembly
-  kind: theorem
-  status: unverified
-  summary: 在酉群假设束 \(P\)、局部 theta 输入、塔中 theta 积分一致与局部匹配、协体积界、部分局部 Langlands 与一条槽范数链接条件下，H(N,DS) 有元素。
-  deps: [master-hypothesis-list, unitary-group-hypotheses, theta-integral-agreement, separation-of-functionals, partial-llc, filling-the-list]
-  sources: [Adriazola 2026 §4.7]
-  plan: 陈述定理及其五步证明结构（分离、行的有理性、Fourier 系数与网格、开放参数与链接束、组装），标出每一步的核对状态。
-  spine: parts/09-assembly/34-interface.tex
-  core: true
-- id: families-with-tied-chains
-  title: 有联系链的数据族存在
-  en: Families with tied chains exist
-  layer: part-assembly
-  kind: theorem
-  status: unverified
-  summary: 假设 Green 参数化 (G)、\(\text{Ш}\) 窗口界 (V) 与主假设表 \(H\) 有元素，则对每个本原 \(\psi\) 与小 \(\varepsilon\)，存在格数据族，它有指数 3/2 的窗口、满足循环层级的宿主条件，并在窗口上满足 (TC)。
-  deps: [g-v-h-imply-zf, construction-of-h]
-  sources: [Adriazola 2026 §4.7]
-  plan: 陈述本部的顶层定理与它的三类输入，画出本部的依赖图（主假设表 \(\to\) 形状定理 \(\to\) 顶条件 (T)，\((V) \to\) 宿主供给，二者 \(\to\) (ZF)），并标明哪些环节已核对、哪些只到陈述。
-  spine: parts/09-assembly/34-interface.tex
-  code: [src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean]
 - id: statement-g-green
-  title: Green 参数化陈述 (G)
-  en: Green's parametrisation statement (G)
+  title: Green 参数化与不可约性链接
+  en: Green's parametrisation and the irreducibility link
   layer: part-assembly
   kind: statement
   status: paper
-  summary: (G) 断言对每个素数 \(g\)、Teichmüller 标签与 \(d\ge1\)，存在从 \(F_g[X]\) 中次数 \(d\) 且常数项非零的首一不可约多项式到 \(\mathrm{GL}_d(F_g)\) 尖类函数的单射，像是对应的尖特征，取值由 Green 公式给出。
+  summary: (G) 断言对每个素数 \(g\)、Teichmüller 标签与 \(d\ge1\)，从 \(\mathbb F_g[X]\) 中次数 \(d\)、常数项非零的首一不可约多项式到 \(\mathrm{GL}_d(\mathbb F_g)\) 的尖类函数有一个映射，它是单射，像恰是尖特征（满射），取值由 Green 公式给出。
   deps: [cuspidal-characters-gl-finite]
   sources: [src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/LabelDatum.lean]
   plan: 陈述 (G) 并对照 Green 1955，说明它由文献输入（正则特征）推出且只对素数 \(g\) 形式化。
   spine: parts/09-assembly/34-interface.tex
   code: [src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/LabelDatum.lean]
 - id: shape-theorem
-  title: 形状定理
-  en: The shape theorem
+  title: 形状定理与桥引理
+  en: The shape theorem and the bridge lemma
   layer: part-assembly
   kind: theorem
   status: paper
@@ -6712,82 +5957,27 @@ concepts:
   plan: 逐项说明九个输入各由 \(H\) 的哪些分量得到（设计存在、(LN)、\((L\eta)\)、(LIRR)、秩等式、\((L^t_{\mathrm{DIV}})\)、\((L\nu)\wedge(\mathrm{Lgl})\)、(LG)、(LS)），并记录形状的两个侧陈述取为平凡命题。
   spine: parts/09-assembly/34-interface.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/ShapeWin.lean]
-- id: bridge-lemma
-  title: 桥引理
-  en: The bridge lemma
-  layer: part-assembly
-  kind: lemma
-  status: paper
-  summary: 若形状陈述 S(V,NR,N,G)、\(V\) 与 NR 成立且 H(N,DS) 有元素，则目标 \(G\) 成立，证明只是把 \(H\) 的分量喂给形状。
-  deps: [shape-theorem, master-hypothesis-list]
-  sources: [待补出处]
-  plan: 给出证明并说明唯一的非恒等转换（原始选择的拆包、两个条件的等价形式、定号行的投影）。
-  spine: parts/09-assembly/34-interface.tex
-- id: irreducibility-link
-  title: 不可约性链接
-  en: The irreducibility link
-  layer: part-assembly
-  kind: proposition
-  status: paper
-  summary: 在 Green 参数化下，若“每个点最终有带单射好标签计数、连接性质与行数界的行系统”在 \(D_3(A)\) 上闭，则 (LIRR) 也闭，即 \(0\le\delta_p\le \exp(-x^{\varepsilon_z/7})\)。
-  deps: [statement-g-green, other-link-conditions]
-  sources: [Adriazola 2026 §4.6]
-  plan: 给出证明结构，说明 Green 参数化用于证明选中类型的标签权重容许。
-  spine: parts/09-assembly/34-interface.tex
-- id: dead-alternative-route
-  title: 一条失败的替代路线
-  en: A failed alternative route
-  layer: part-assembly
-  kind: result
-  status: paper
-  summary: 由抽象格族构造的记录设 \(\log \Gamma=0\)，而全局联系要求 \(\log \Gamma=\log \Gamma_L>0\)，开发证明了这条路线永远不能满足全局联系，主路径不经过它。
-  deps: [tied-chain-condition]
-  sources: [待补出处]
-  plan: 记录这一死路线及其修补版本，提醒读形式开发的人不要误入。
-  spine: parts/09-assembly/34-interface.tex
-- id: definite-side-condition
-  title: 定号一侧条件 DS
-  en: The definite-side condition DS
-  layer: part-assembly
-  kind: definition
-  status: definition
-  summary: DS 断言：一旦束的不定实现被打包，每个词在定号一侧的“行”都满足行不等式；它是全称量化的条件，数据越多就越强。
-  deps: [master-hypothesis-list]
-  sources: [待补出处]
-  plan: 给出定义并说明它在形状定理中作为 DR 的取值。
-  spine: parts/09-assembly/34-interface.tex
 - id: hermitian-representation-hr
-  title: 陈述 (HR)：Hermite 型的表示
-  en: 'Statement (HR): representation by Hermitian forms'
+  title: 二元 Hermite 型的表示 (HR)
+  en: Representation by binary Hermitian forms (HR)
   layer: part-assembly
   kind: statement
   status: paper
-  summary: 在 \(E/E^+\) 不分歧的 CM 域上，对全正的 \(a,b,n\in E^+\) 存在 \(s,t\in E\) 使 a s \(\bar{s}+b t \bar{t}=n\)，这是 Landherr Hasse 原理的推论（三元型 \(\langle a,b,-n\rangle\) 处处局部迷向）。
+  summary: 对 CM 扩张 \(E/F\) 与全正的 \(a,b,n\in F\)，存在 \(s,t\in E\) 使 \(as\bar s+bt\bar t=n\)。证明取一个斜元，把问题化为 \(F\) 上五元二次型 \(ax_1^2-a\delta x_2^2+bx_3^2-b\delta x_4^2-nx_5^2\) 的迷向，由二次型的 Hasse 原理与 Hasse 范数定理得到，再使第五个坐标非零并相除；另有一个经 Landherr 定理的证明。两者都不用不分歧的假设。
   deps: [hermitian-forms-local-global]
-  sources: [待补出处]
+  sources: [Serre 1973, O'Meara 1963]
   plan: 陈述并证明 (HR)，说明它在全局链接证明中的用途。
   spine: parts/09-assembly/34-interface.tex
 - id: global-link-proof
-  title: 全局链接的证明
-  en: The proof of the global link
+  title: 全局链接条件
+  en: The global link condition
   layer: part-assembly
   kind: proposition
   status: paper
-  summary: 若族类成员满足义务 (H3)、实位条件 (RP) 闭且质量比与亏格质量陈述成立，则 \(Ch\Rightarrow(L\nu)\wedge\mu\) 秩条件与 \((Tu)\Rightarrow(D)\Rightarrow(\mathrm{Lgl})\) 都在 \(D_3(A)\) 上闭。
+  summary: 若族类成员满足义务、实位条件 (RP) 在设计类上闭，并且质量比与亏格质量的陈述成立，则 \(\mathrm{Ch}\) 推出 \((L\nu)\) 与 \(\mu\) 秩条件，联系链条件的见证也在设计类上闭；这些合起来给出全局链接条件 \((\mathrm{Lgl})\)。见证 (TC) 的构造尚未逐步追踪。
   deps: [hermitian-representation-hr, master-hypothesis-list, siegel-mass-formula]
-  sources: [待补出处]
+  sources: [代码地图导读, Adriazola 2026 §4.7, Adriazola 2026 §9]
   plan: 给出证明结构（(RP) 产生十一条闭条件：Siegel 质量比、体积与质量相等、间隙重数与斜率不等式等），并标出 (TC) 见证的构造未核对。
-  spine: parts/09-assembly/34-interface.tex
-- id: witness-tc-construction
-  title: (TC) 见证的构造（未核对）
-  en: Construction of the witness of (TC) (not checked)
-  layer: part-assembly
-  kind: result
-  status: unverified
-  summary: 由族与全局输入构造斜率记录与常数 \(K\)、\(c_{HH}\)、\(e_K\)、\(C_L\) 的步骤尚未有人核对，其中识别假设、误差窗口、\(B\) 与 \(N\) 的界、成本窗口与余项大小如何被验证是整个论证的关键。
-  deps: [global-link-proof, tied-chain-condition]
-  sources: [待补出处]
-  plan: 为这一未核对的构造保留位置：列出需要验证的条件及其与承重点 (C) 的关系，将来由主线论文的“记录与非空性”一节与 Lean 代码填写。
   spine: parts/09-assembly/34-interface.tex
 - id: load-bearing-c-identification
   title: 承重点 (C)：识别假设
@@ -6796,7 +5986,7 @@ concepts:
   kind: result
   status: unverified
   summary: 识别假设 (Id) 断言格数据计算的 ASK 等于惰性素数上的算术 ASK，是斜率不等式与素数之间唯一的桥，它在实际构造的族上如何被证明需要完整阅读。
-  deps: [identification-hypothesis, tied-chain-condition, witness-tc-construction]
+  deps: [gap-bound-top-inequality, tied-chain-condition, global-link-proof]
   sources: [Adriazola 2026 §5]
   plan: 陈述承重点 (C) 需要什么、初步审读核对了什么（模型记录用真实的 ASK）、尚未核对什么（(TC) 见证的构造），并列出将来核验的问题。
   spine: parts/09-assembly/34-interface.tex
@@ -6808,33 +5998,10 @@ concepts:
   kind: result
   status: paper
   summary: 最终组装把文献输入、(LG)、\((\mathrm{LLC}^{-})\) 与 (V) 合在一起，经 Green 参数化与主假设表 \(H\) 得到顶条件 (T)，再由带窗口的 Landau 判据得到 (ZF)，最后得到 (ZF*)。
-  deps: [zf-statement]
+  deps: [zf-statement, g-v-h-imply-zf, weak-local-global-lg, partial-llc, sha-window-bound-v, master-hypothesis-list, endgame-reduction]
   sources: [Adriazola 2026 §1.2]
   plan: 画出第一至第十部的总依赖图，标出每一步的核验状态，作为全书的早期说明。
   spine: parts/09-assembly/35-proof.tex
-- id: formal-assembly-top
-  title: 形式组装：(T) 与宿主供给推出 (ZF)
-  en: 'The formal assembly: (T) and the supply of hosts imply (ZF)'
-  layer: part-assembly
-  kind: theorem
-  status: paper
-  summary: 设 \(\lambda>1\)，若顶条件 (T) 成立且每个本原 \(\psi\) 都有对 \(R_{\psi}\) 的指数 \(\lambda\) 宿主供给，则 (ZF) 成立；三个假设分别由窗口不等式、「带窗口的 Landau 判据」与展开 (T) 提供。
-  deps: [main-theorem-analytic, top-condition, supply-of-hosts, host-requirement]
-  sources: [待补出处]
-  plan: 给出证明，说明“族类中每个族最终满足 \(\text{Ш}\) 大小条件”这一假设为何自动成立（\(R_{\psi}\) 的第二个分量就是它）。
-  spine: parts/09-assembly/35-proof.tex
-- id: final-wrappers
-  title: 最终包装：Green 参数化、(V) 与 \(H\) 推出 (ZF*)
-  en: 'The final wrappers: Green''s parametrisation, (V) and H imply (ZF*)'
-  layer: part-assembly
-  kind: proposition
-  status: paper
-  summary: Green 参数化 (G)、\(\text{Ш}\) 窗口界 (V) 与主假设表 \(H\)（定号一侧）一起推出 (ZF)，再由本原到一切特征的归约得到 (ZF*)；开发另有一对平行包装只被不在主路径上的组装使用。
-  deps: [formal-assembly-top, statement-g-green, sha-window-bound-v, master-hypothesis-list]
-  sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean]
-  plan: 说明 \(\lambda=3/2\) 的取法、(T) 来自第九部的形状定理、宿主供给来自第六部的 (V)，并记录平行包装的存在。
-  spine: parts/09-assembly/35-proof.tex
-  code: [src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean]
 - id: top-condition-implies-zf
   title: 由顶条件推出 (ZF)
   en: From the top condition to (ZF)
@@ -6842,45 +6009,34 @@ concepts:
   kind: theorem
   status: paper
   summary: 设 \(\lambda>1\)，若 (T) 成立且每个本原 \(\psi\) 都有 \(\mathrm{Sup}_{\lambda}(R_{\psi})\)，则 (ZF) 成立：窗口不等式、窗口 Landau 判据与对 \(R_{\psi}\) 展开 (T) 提供三项输入。
-  deps: [top-condition, formal-assembly-top, window-inequality-on-families]
+  deps: [top-condition, window-inequality-on-families, main-theorem-analytic, families-of-lattice-data, supply-theorem]
   sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean]
   plan: 给出证明，说明“族类中每个族满足 (HV)”由成员资格的 \(\text{Ш}\) 大小分量直接得到。
   spine: parts/09-assembly/35-proof.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean]
 - id: g-v-h-imply-zf
-  title: (G)、(V) 与 \(H\) 推出 (ZF)
-  en: (G), (V) and H imply (ZF)
+  title: 由三个顶层假设推出 (ZF*)
+  en: From the three top-level hypotheses to (ZF*)
   layer: part-assembly
   kind: theorem
   status: paper
   summary: 若 Green 参数化 (G) 与 \(\text{Ш}\) 窗口界 (V) 成立且主假设表 H(N,DS) 有元素，则 (ZF) 成立，进而 (ZF*) 成立。
-  deps: [top-condition-implies-zf, shape-theorem, bridge-lemma, supply-theorem]
+  deps: [top-condition-implies-zf, shape-theorem, supply-theorem]
   sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean]
   plan: 给出证明（取 \(\lambda=3/2\)，(T) 由桥引理与形状定理得到，宿主供给由 (V) 得到），这是数据族构造的主出口。
   spine: parts/09-assembly/35-proof.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean]
-- id: global-link-lgl
-  title: 全局链接条件 (Lgl)
-  en: The global link condition (Lgl)
-  layer: part-assembly
-  kind: definition
-  status: definition
-  summary: (Lgl) 断言选择数据条件与全局输入 \((GI)=(\mathrm{LG})\wedge(LS)\wedge(\mathrm{LIRR})\wedge(\mathrm{LDIV})\wedge(L\mu)\) 推出存在常数使 (TC) 在窗口的大 \(x\) 上成立。
-  deps: [link-condition-lg, link-condition-ls, other-link-conditions, divisibility-link-condition]
-  sources: [待补出处]
-  plan: 写出 (Lgl) 并说明 \((L\mu)\) 是组装定理证明中导出的附加斜率条件。
-  spine: parts/09-assembly/35-proof.tex
 - id: assembly-theorem
   title: 组装定理
   en: The assembly theorem
   layer: part-assembly
   kind: theorem
   status: paper
-  summary: 若某子类有（带光滑与好扭条件的）设计存在、子类满足 (HV)，且九个链接条件在设计类上闭，则族类含有联系族，参数取 \(C_{\mathrm{abs}}=2\)、\(C_0=3\)、\(e_D=2\)、\(e_L=0\) 时得到 \(G_{\Lambda}(x)\le x^{1/2+9\varepsilon}\)。
-  deps: [design-existence, closed-conditions, defect-bound-from-hv, global-link-lgl]
+  summary: 若某子类有（带光滑与好扭条件的）设计存在、子类满足 (HV)，且九个链接条件在设计类上闭，则族类含有满足 (TC) 的联系族，参数为 \(C_{\mathrm{abs}}=2\)、\(C_0=3\)、\(e_D=2\)、\(e_L=0\)；窗口上的界 \(x^{1/2+9\varepsilon}\) 再由条件形式 (I) 得到。
+  deps: [families-of-lattice-data, tied-chain-condition, closed-conditions, defect-bound-from-hv, global-link-proof, link-condition-lg, link-condition-ls, link-condition-ln]
   sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/DesWin.lean]
   plan: 给出证明（合取九个闭条件、取足够大的族、依次推出 (DB)、(LDIV)、\((L\mu)\)、(GI) 与 (TC)），并解释参数取值给出的最终指数 \(1/2+9\varepsilon\)。
-  spine: parts/09-assembly/35-proof.tex
+  spine: parts/09-assembly/34-interface.tex
   code: [src/Development/AutomorphicArithmetic/CharacterBoxes/DesWin.lean]
 - id: brauer-induction
   title: 诱导表示与 Brauer 诱导定理
@@ -9901,7 +9057,7 @@ concepts:
   kind: result
   status: paper
   summary: 部分局部 Langlands 的占位值、弱局部–整体相容、两个平凡文献槽位、被丢弃的假设、定制的 Howe 对偶等陈述、被丢弃的联系条件、缺席的 seesaw 陈述、死代码与循环层级的权重，都不影响构建的有效性，但说明代码中的名称不可靠。
-  deps: [placeholder-values, lg-vs-literature, trivial-literature-slots, discarded-hypotheses, forgetting-the-ties]
+  deps: [placeholder-values, lg-vs-literature, trivial-literature-slots, discarded-hypotheses, window-inequality-on-families]
   sources: [待补出处]
   plan: 逐条列出九类元素及其所在位置，说明“名不副实”的确切含义。
   spine: parts/99-appendices/C-comparison.tex
@@ -10022,7 +9178,7 @@ concepts:
   kind: result
   status: unverified
   summary: 目标格的斜率界经 \(\zeta\) 值与环面周期的分母得到（十六个叶子）、构造记录各阶段的核以及非空性路线的小叶子尚未写出，其中有一处常数相容性检查未完成。
-  deps: [witness-tc-construction, existence-of-points]
+  deps: [global-link-proof, existence-of-points]
   sources: [Adriazola 2026 §1.3, Adriazola 2026 §4.7]
   plan: 记录主线论文对这一包的描述（FUN 斜率界与 `fun0Fit_of_leaves`），说明它与 (TC) 见证构造、承重点 (C) 的关系，保留位置待补。
   spine: parts/07-seesaw/29-records.tex
@@ -10458,7 +9614,7 @@ concepts:
   kind: result
   status: unverified
   summary: 成本窗口迫使极小的参数、\(\text{Ш}\) 预算与它在 (LN) 中的代价之比，以及闭条件对任意大常数的一致性，都需要核对它们能否同时满足。
-  deps: [cost-parameters-scrutiny, sha-budget-generosity, uniformity-in-transports]
+  deps: [weight-cost-conditions, sha-budget, non-vacuity-families]
   sources: [待补出处]
   plan: 列出三项定量问题及其推导，说明它们为什么关键。
 - id: verification-plan
@@ -10610,24 +9766,53 @@ concepts:
   sources: [待补出处]
 aliases:
   abelian-fields-and-characters: cyclotomic-fields
+  abstract-tie-notions: families-of-lattice-data
   abstract-zero-freeness: main-theorem-analytic
   adelic-groups: automorphic-forms-adelic
+  admissible-parameters: jacobi-sums-over-primes
+  admits-tied-families: families-of-lattice-data
+  analytic-host-conditions: host-conditions
   arithmetic-datum: host
+  averaged-inequality: core-inequality
   bookkeeping-sublemmas: bookkeeping-lemma
+  bounded-characters-are-twists: host-conditions
+  box-estimates-from-small-sums: tail-and-log-derivative
+  box-estimates-prime-sets: engine-theorem
+  bridge-lemma: shape-theorem
   character-family: windowed-landau-criterion
+  character-hypotheses: kept-and-bounded-characters
+  character-hypotheses-from-host: kept-and-bounded-characters
+  character-sum-bounds: large-sieve
   chebyshev-growth-conjugation: smoothed-chebyshev-functions
   chebyshev-three-copies: smoothed-chebyshev-functions
   class-number-formula-dirichlet: quadratic-character-field
   column-chain-abstract: column-chain
+  compatibility-of-ell: fourier-dictionary
+  constant-four: tail-and-log-derivative
+  construction-of-h: master-hypothesis-list
+  core-hypotheses: window-inequality-at-point
   coset-means-g-psi: balance-identity
   coset-orthogonality: balance-identity
   cost-of-lifts-idea: iterated-lifts-multiplicity-idea
+  cost-parameters-scrutiny: weight-cost-conditions
+  counting-bad-primes: zero-density-box
+  counting-primes-progression: dev-pnt-relative-error
   critical-line-primitive: critical-line-all
   cuspidal-automorphic-representations: automorphic-forms-adelic
   cyclotomic-level: level
+  data-completion-scrutiny: tied-chain-condition
+  dead-alternative-route: tied-chain-condition
   deep-statement-every-character: zf-statement
+  definite-side-condition: master-hypothesis-list
+  design-choices: closed-conditions
+  design-existence: closed-conditions
+  design-existence-from-choices: closed-conditions
+  dev-siegel-weak: siegel-theorem
+  dev-zero-free-region: exceptional-zero-landau-page
   divisibility-inequality-div: seven-inequalities
+  divisor-bound: mollifier-method
   doubling-method: rallis-inner-product-formula
+  duality-principle: large-sieve
   eisenstein-series-adelic: siegel-eisenstein-series
   eisenstein-series-classical: modular-forms
   eleven-size-hypotheses: bookkeeping-lemma
@@ -10636,37 +9821,68 @@ aliases:
   engine-square-root-saving: three-error-shapes
   error-absorption: three-error-shapes
   euler-factor-nonvanishing: zf-statement
+  expected-shares: host-conditions
+  explicit-formula-naming: fourier-dictionary
+  families-with-tied-chains: top-condition
+  family-class-of-requirement: families-of-lattice-data
+  family-classes-transports: closed-conditions
+  family-core: families-of-lattice-data
+  family-core-condition: window-inequality-on-families
+  family-sha-hypothesis: families-of-lattice-data
+  final-wrappers: g-v-h-imply-zf
+  forgetting-the-ties: window-inequality-on-families
+  formal-assembly-top: top-condition-implies-zf
   frame: host
+  free-parameters-scrutiny: tied-chain-condition
   frobenius-element: decomposition-inertia-groups
+  g-psi-elementary-bounds: core-inequality
   gamma-factor-nonvanishing: critical-line-all
   gap-error-bracket: three-error-shapes
+  global-link-lgl: global-link-proof
+  good-pairs-scrutiny: load-bearing-a-twisted-bounds
   hasse-minkowski: hermitian-forms-local-global
   hasse-norm-theorem: hermitian-forms-local-global
   hecke-l-functions: hecke-characters
   heisenberg-stone-von-neumann: weil-representation
   hn-theory-dev: normalised-slopes
   host-facts: host
+  host-field-construction: good-host-conditions
+  host-requirement: host-conditions
   howe-duality: local-theta-correspondence
   ideal-class-group: adeles-ideles
   idele-class-group: adeles-ideles
+  identification-hypothesis: gap-bound-top-inequality
+  index-equidistribution: kept-and-bounded-characters
   integrated-window-hypothesis: windowed-landau-pole-data
+  irreducibility-link: statement-g-green
   iterated-lift-in-ranks: words-and-codes
+  kept-bounded-characters: kept-and-bounded-characters
   kronecker-weber: cyclotomic-fields
   landau-entire-lemma: non-windowed-criterion
   lattice-datum: seven-inequalities
   lattice-invariants-dev: normalised-slopes
   lattice-neighbours: automorphic-forms-definite-unitary
+  level-change: existence-of-good-pairs
+  live-construction: global-link-proof
   local-class-field-theory: global-class-field-theory
   local-excess-ask: balance-identity
   loss-bounds-h8: seven-inequalities
   main-inequality-m-exposition: seven-inequalities
   main-term-fourier-side: balance-identity
+  mean-square-bound: mean-square-prime-family
   metaplectic-group: weil-representation
+  model-data-satisfiability: tied-chain-condition
   multiset-zero-free-lemma: non-windowed-criterion
+  no-circularity-good-pairs: load-bearing-a-twisted-bounds
+  number-of-lifts-scrutiny: tied-chain-condition
   numerical-profile: rank-scale-relation
+  one-character-at-a-time: core-inequality
   oscillation-form-unused: windowed-landau-criterion
+  other-link-conditions: assembly-theorem
   our-comparator-endgame: endgame-reduction
   p-adic-numbers: local-fields
+  pair-existence: existence-of-good-pairs
+  parameter-sizes: good-pair-of-primes
   partner-bijection: host
   periods-ggp: bessel-periods
   pole-datum: windowed-landau-pole-data
@@ -10683,17 +9899,32 @@ aliases:
   saturated-sublattice: covolume-gram-determinant
   scale: rank-scale-relation
   schrodinger-fock-models: weil-representation
+  selection-of-pair: existence-of-good-pairs
+  sha-budget-generosity: sha-budget
   size-datum: seven-inequalities
+  size-window-conditions: window-inequality-at-point
   slope-inequality-h9: seven-inequalities
   slope-record: seven-inequalities
   slope-record-constants: bookkeeping-lemma
+  stage-one-prime-q: existence-of-good-pairs
+  stage-two-prime-d: existence-of-good-pairs
   standard-facts-m1-m10: endgame-reduction
+  supply-of-hosts: supply-theorem
   taylor-window-lemmas: windowed-landau-pole-data
   theta-integrals-convergence: global-theta-lift
+  thick-part-averaging: core-inequality
+  thin-scale-condition: real-box-thin-scale
+  twist-form: host-conditions
+  twists-zero-free-boxes: good-pair-of-primes
+  uniformity-in-transports: non-vacuity-families
   unimodular-lattices: hermitian-lattices
   unitary-groups: hermitian-spaces
   vector-bundles-on-curves: hermitian-vector-bundles
   weighted-g-lambda: level
   which-positivity-is-used: windowed-landau-criterion
+  window-exponent-three-halves: supply-theorem
+  window-inequality-strength: window-inequality
+  windows-of-family: families-of-lattice-data
+  witness-tc-construction: global-link-proof
   zero-freeness-notions: main-theorem-analytic
   zf-implies-zf-star: zf-statement

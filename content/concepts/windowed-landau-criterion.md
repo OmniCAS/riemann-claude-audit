@@ -64,7 +64,7 @@ G_f(x)=\log2\Bigl(\sum_{1\le k,\ 2^k\le x}2^{3k/4}+x\sum_{2^k>x}2^{-k/4}\Bigr)>0
 
 [证明路线](#/book/part-statement)对每个本原特征 \(\psi\) 取它的循环层级（[[level]]），一个以平凡特征与诱导 \(\psi\) 各次幂的本原特征为成员、权重为 \(1\) 与 \(\frac1{3o+1}\) 的特征族；判据把半平面上的非零性 (ZF)（[[zf-statement]]）归结为这个组合在指数 \(\tfrac32\) 的窗口上满足 \(G_\Lambda(x)\le x^{1/2+O(\varepsilon)}\)，即 [[window-inequality]]；组合在一起的论证是 [[main-theorem-analytic]]。层级中各 \(L\) 函数的零点只在这里出现：此后的各部都在为这个上界服务，只通过零点密度估计用到辅助特征的零点。
 
-需要窗口是因为下游的算术数据只在依赖于选择的尺度上存在：宿主域与辅助素数（[宿主域与辅助素数](#/book/part-host)）只在某些窗口上提供所需的界。要求一切大 \(x\) 的判据接不上这样的输入。判据只是转换，并不削弱问题：由于 \(\zeta\) 在 \(\operatorname{Re}s=\tfrac12\) 上有零点，对 \(\theta<\tfrac12\)，上界在每个足够远的窗口里都会失败；反过来，广义黎曼猜想加上显式公式给出对一切大 \(x\) 的界（[[chebyshev-normalisation-heuristic]]、[[window-inequality-strength]]）。
+需要窗口是因为下游的算术数据只在依赖于选择的尺度上存在：宿主域与辅助素数（[宿主域与辅助素数](#/book/part-host)）只在某些窗口上提供所需的界。要求一切大 \(x\) 的判据接不上这样的输入。判据只是转换，并不削弱问题：由于 \(\zeta\) 在 \(\operatorname{Re}s=\tfrac12\) 上有零点，对 \(\theta<\tfrac12\)，上界在每个足够远的窗口里都会失败；反过来，广义黎曼猜想加上显式公式给出对一切大 \(x\) 的界（[[chebyshev-normalisation-heuristic]]、[[window-inequality]]）。
 
 ## 常见误区
 

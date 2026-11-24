@@ -32,7 +32,7 @@ S_1=\bigcup_{k\ge1}\bigl[2^{4^k},\,2^{\frac32\cdot4^k}\bigr],\qquad S_2=\bigcup_
 
 ## 在本问题中的作用
 
-窗口是[证明路线](#/book/part-statement)中“上界只在一部分尺度上成立”的精确说法。带窗口的 Landau 定理（[[windowed-landau-pole-data]]、[[windowed-landau-criterion]]）说，加权平滑 Chebyshev 函数在指数为任意 \(\lambda>1\) 的窗口上的单侧上界，已经和在一切大 \(x\) 上的上界一样排除零点；由 (iii)，指数越小，判据越强。路线需要这一点，因为它的算术数据——宿主域、辅助素数与格的链——只在依赖于这些选择的尺度上存在：[[window-inequality]] 在指数 \(\tfrac32\) 的窗口上陈述，这个指数来自 Tate–Shafarevich 群的窗口界（[[sha-window-bound-v]]、[[window-exponent-three-halves]]）。由 (iv)，窗口不等式与宿主的供给必须在同一族窗口上成立；路线把窗口集做成数据族本身的一部分，不等式就在这个集合上陈述。
+窗口是[证明路线](#/book/part-statement)中“上界只在一部分尺度上成立”的精确说法。带窗口的 Landau 定理（[[windowed-landau-pole-data]]、[[windowed-landau-criterion]]）说，加权平滑 Chebyshev 函数在指数为任意 \(\lambda>1\) 的窗口上的单侧上界，已经和在一切大 \(x\) 上的上界一样排除零点；由 (iii)，指数越小，判据越强。路线需要这一点，因为它的算术数据——宿主域、辅助素数与格的链——只在依赖于这些选择的尺度上存在：[[window-inequality]] 在指数 \(\tfrac32\) 的窗口上陈述，这个指数来自 Tate–Shafarevich 群的窗口界（[[sha-window-bound-v]]、[[supply-theorem]]）。由 (iv)，窗口不等式与宿主的供给必须在同一族窗口上成立；路线把窗口集做成数据族本身的一部分，不等式就在这个集合上陈述。
 
 ## 出处
 

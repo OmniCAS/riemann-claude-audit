@@ -922,6 +922,7 @@ parts:
     - load-bearing-b-divisibility
     - twisted-lattice-slopes
     - division-package
+    - division-package-construction
   - id: i-loss
     title:
       zh: 损失与 Hecke 算子的非退化
@@ -1526,8 +1527,8 @@ parts:
       的值与模 \(4n\) 的奇剩余类（正负视为相同）排成两行 \(n\) 列的表格；对表格平均之后，剩下的权是 \((1+\chi_q)(1-\chi_d)\)，于是得到 \(G+G_{\chi_q}-G_{\chi_d}-G_{\chi_q\chi_d}\le x^{1/2+O(\varepsilon)}\)。
 
 
-      三个扭项很小，是因为 \(q\) 与 \(d\) 选得好（[[existence-of-good-pairs]]）：它们的对数是 \(x\) 的幂，远大于需要界的范围；对二次扭族求均方并结合零密度估计，可知除一小部分外的候选都使到 \(y\) 的和约为 \(\sqrt y\)。对单个特征，这样的界与 GRH 一样强；但这里不对任何一个特征在 \(\operatorname{Re}s=\tfrac12\)
-      附近的零点作假设，所以没有循环论证。
+      三个扭项很小，是因为 \(q\) 与 \(d\) 选得好（[[existence-of-good-pairs]]）：它们本身的大小是 \(\exp(x^{c})\) 的量级，远大于需要界的范围 \(y\le x^{O(1)}\)；对二次扭族求均方并结合零密度估计，可知除一小部分外的候选都使到 \(y\) 的和约为 \(\sqrt y\)。对单个特征，这样的界与 GRH 一样强；但这里不对任何一个特征在
+      \(\operatorname{Re}s=\tfrac12\) 附近的零点作假设，所以没有循环论证。
 
 
       对一般的本原 \(\psi\)，表格的列换成一个阿贝尔 CM 宿主域的 Galois 群（[[host-field-existence]]）。它包含于 \(\mathbb Q(\zeta_N)\)，只在 2、\(\psi\) 的导子与 \(q\)、\(d\) 处分歧，次数 \(4n\) 随尺度增长，\(n\approx x^{2+8\varepsilon}\)；顶集的份额使 \(\psi\)
@@ -1541,9 +1542,10 @@ parts:
       x^{1/2+O(\varepsilon)}\).
 
 
-      The three twisted terms are small because \(q\) and \(d\) are well chosen ([[existence-of-good-pairs]]): their logarithms are powers of \(x\), far larger than the range where the bound is needed,
-      and a mean square over the family of quadratic twists, together with zero-density estimates, shows that for all but a small proportion of candidates the sums up to \(y\) have size about \(\sqrt y\).
-      For a single character such a bound is as strong as GRH; but nothing is assumed here about the zeros of any individual character near \(\operatorname{Re}s=\tfrac12\), so there is no circularity.
+      The three twisted terms are small because \(q\) and \(d\) are well chosen ([[existence-of-good-pairs]]): they are themselves of size about \(\exp(x^{c})\), far larger than the range \(y\le x^{O(1)}\)
+      where the bound is needed, and a mean square over the family of quadratic twists, together with zero-density estimates, shows that for all but a small proportion of candidates the sums up to \(y\)
+      have size about \(\sqrt y\). For a single character such a bound is as strong as GRH; but nothing is assumed here about the zeros of any individual character near \(\operatorname{Re}s=\tfrac12\),
+      so there is no circularity.
 
 
       For a general primitive \(\psi\) the columns of the table are replaced by the Galois group of an abelian CM host field ([[host-field-existence]]). It lies in \(\mathbb Q(\zeta_N)\), is ramified only
@@ -1567,60 +1569,33 @@ parts:
         zero-free regions and the exceptional zero are in the chapter on [the generalised Riemann Hypothesis and primes in progressions](#/book/p-grh).
     sections:
     - large-sieve
-    - duality-principle
     - quadratic-twist-families
-    - character-sum-bounds
-    - divisor-bound
-    - primorial-crt
     - mollifier-method
+    - primorial-crt
   - id: h-primes
     title:
       zh: 辅助素数对
       en: The auxiliary pair of primes
     spine: parts/08-hosts/31-primes.tex
     intro:
-      zh: 特征平均之后，除 \(G_\Lambda\) 外还剩下几个扭特征 \(\xi(\cdot/q)^i(\cdot/d)^j\)，它们在尺度 \(x\) 处需要 \(x^{1/2+\varepsilon}\) 的界，对单个特征这与 GRH 一样强。但 \(q\) 与 \(d\) 由我们在规定的剩余类中选取，它们的对数是 \(Y\) 的幂：对二次扭族求均方可知，除一小部分外的候选都使到
-        \(y\) 的和约为 \(\sqrt y\)，粗糙的零密度估计给出控制尾项的无零点方盒。这一章证明好素数对的存在，并说明这一步不依赖任何关于单个特征零点的假设，没有循环论证。
+      zh: 特征平均之后，除 \(G_\Lambda\) 外还剩下几个扭特征 \(\xi(\cdot/q)^i(\cdot/d)^j\)，它们在尺度 \(x\) 处需要 \(x^{1/2+\varepsilon}\) 的界，对单个特征这与 GRH 一样强。但 \(q\) 与 \(d\) 可以在规定的剩余类中选取，它们的对数是 \(Y\) 的幂：对二次扭族求均方可知，除一小部分外的候选都使到 \(y\)
+        的和约为 \(\sqrt y\)，粗糙的零密度估计给出控制尾项的无零点方盒。这一章证明好素数对的存在，并说明这一步不依赖任何关于单个特征零点的假设，没有循环论证。
       en: 'After the averaging over characters, a few twisted characters \(\xi(\cdot/q)^i(\cdot/d)^j\) remain besides \(G_\Lambda\), and they need bounds of size \(x^{1/2+\varepsilon}\) at the scale \(x\);
-        for a single character this is as strong as GRH. But \(q\) and \(d\) are ours to choose in prescribed residue classes, and their logarithms are powers of \(Y\): a mean square over the family of
-        quadratic twists shows that for all but a small proportion of candidates the sums up to \(y\) have size about \(\sqrt y\), and a crude zero-density estimate gives the zero-free boxes that control
-        the tails. This chapter proves that good pairs of primes exist, and explains why this step assumes nothing about the zeros of any individual character, so that there is no circularity.'
+        for a single character this is as strong as GRH. But \(q\) and \(d\) can be chosen in prescribed residue classes, and their logarithms are powers of \(Y\): a mean square over the family of quadratic
+        twists shows that for all but a small proportion of candidates the sums up to \(y\) have size about \(\sqrt y\), and a crude zero-density estimate gives the zero-free boxes that control the tails.
+        This chapter proves that good pairs of primes exist, and explains why this step assumes nothing about the zeros of any individual character, so that there is no circularity.'
     sections:
-    - thin-scale-condition
-    - expected-shares
-    - host-conditions
-    - host-requirement
-    - dev-zero-free-region
-    - dev-siegel-weak
-    - dev-pnt-relative-error
-    - counting-primes-progression
-    - zero-density-box
-    - twists-zero-free-boxes
     - window-pair
-    - twist-form
     - good-pair-of-primes
-    - parameter-sizes
-    - bounded-characters-are-twists
-    - real-box-thin-scale
-    - analytic-host-conditions
-    - box-estimates-prime-sets
-    - admissible-parameters
-    - tail-and-log-derivative
-    - mean-square-bound
-    - box-estimates-from-small-sums
+    - dev-pnt-relative-error
     - jacobi-sums-over-primes
     - mean-square-prime-family
-    - constant-four
-    - level-change
-    - counting-bad-primes
+    - zero-density-box
+    - tail-and-log-derivative
     - engine-theorem
-    - stage-one-prime-q
-    - stage-two-prime-d
-    - selection-of-pair
-    - pair-existence
     - existence-of-good-pairs
-    - no-circularity-good-pairs
-    - good-pairs-scrutiny
+    - host-conditions
+    - real-box-thin-scale
     - load-bearing-a-twisted-bounds
   - id: h-hosts
     title:
@@ -1628,23 +1603,17 @@ parts:
       en: Host fields and the data at every scale of a window
     spine: parts/08-hosts/32-hosts.tex
     intro:
-      zh: 宿主域是 \(\mathbb Q(\zeta_N)\) 中的阿贝尔 CM 域，其 Galois 群的特征中包含 \(\psi\) 的各次幂，Frobenius 与惯性由显式的类域论读出。这一章构造它，并在窗口的每个尺度上给出其余数据：秩、带规定份额的顶集、由 Behrend 构造得到的厚集、用于水平的两个素数以及由 Linnik 定理得到的三个辅助素数。最后由 \(\text{Ш}\)
-        窗口界推出窗口指数 \(\tfrac32\) 的宿主供给：(V) 给出窗口 \([Y,Y^2]\)，缩放之后成为 \([Z,Z^{3/2}]\)。
+      zh: 宿主域是 \(\mathbb Q(\zeta_N)\) 中的阿贝尔 CM 域，其 Galois 群的特征中包含 \(\psi\) 的各次幂，Frobenius 与惯性由显式的类域论读出。这一章构造它，并在窗口的每个尺度上给出其余数据：秩、带规定份额的顶集、由 Behrend 构造得到的厚集、用于水平的两个素数以及由 Linnik 定理得到的三个辅助素数。最后在 \(\text{Ш}\)
+        窗口界 (V) 的假设下得到窗口指数 \(\tfrac32\) 的宿主供给：(V) 给出窗口 \([Y,Y^2]\)，缩放之后成为 \([Z,Z^{3/2}]\)。(V) 是这条路线的一个输入，在 [Tate–Shafarevich 群与 Galois 表示](#/book/part-galois)一部讨论。
       en: 'The host field is an abelian CM field inside \(\mathbb Q(\zeta_N)\) whose Galois group has the powers of \(\psi\) among its characters, and whose Frobenius elements and inertia groups are read
         off by explicit class field theory. This chapter constructs it and gives the other data at every scale of a window: the ranks, a set of tops with prescribed shares, a thick set from Behrend''s construction,
-        two primes for the levels and three auxiliary primes from Linnik''s theorem. Finally it derives from the \(\text{Ш}\) window bound the supply of hosts with window exponent \(\tfrac32\): (V) gives
-        windows \([Y,Y^2]\), which become \([Z,Z^{3/2}]\) after a rescaling.'
+        two primes for the levels and three auxiliary primes from Linnik''s theorem. Finally, assuming the \(\text{Ш}\) window bound (V), it obtains the supply of hosts with window exponent \(\tfrac32\):
+        (V) gives windows \([Y,Y^2]\), which become \([Z,Z^{3/2}]\) after a rescaling. (V) is an input of the route, discussed in the part on [Tate–Shafarevich groups and Galois representations](#/book/part-galois).'
     sections:
     - host-field-existence
-    - host-field-construction
     - good-host-conditions
-    - supply-of-hosts
     - supply-theorem
-    - window-exponent-three-halves
     - sha-budget
-    - non-vacuity-families
-    - uniformity-in-transports
-    - sha-budget-generosity
 - id: part-assembly
   title:
     zh: 组装
@@ -1654,7 +1623,8 @@ parts:
       \(G_\Lambda\)，其余有界特征的贡献由宿主条件控制。结论是[[core-inequality|核心不等式]]：只要每个词的间隙有平方根级的节省，就有 \(G_\Lambda(x)\le x^{1/2+O(\varepsilon)}\)。
 
 
-      解析框架与几何核心在一张简短的接口陈述表中相遇：框架把它们当作假设，核心证明它们。抽象地看它们只是实数之间的不等式；只有当这些数是一条真实 theta 提升链的格不变量时，它们才成为数学。这就是[[tied-chain-condition|联系链条件]]，其中把位与 Galois 群元素等同起来的识别假设，是格与素数之间唯一的桥。这条路线声称联系数据在每个窗口上存在，由此得到 (ZF) 与[[deep-statement-route|深部陈述]]。
+      解析框架与几何核心在一张简短的接口陈述表中相遇：框架把它们当作假设，几何核心声称证明它们。抽象地看它们只是实数之间的不等式；只有当这些数是一条真实 theta 提升链的格不变量时，它们才成为数学。这就是[[tied-chain-condition|联系链条件]]，其中把位与 Galois 群元素等同起来的识别假设，是格与素数之间唯一的桥。这条路线声称联系数据在每个窗口上存在，由此得到 (ZF)
+      与[[deep-statement-route|深部陈述]]。
 
 
       组装本身是关于实数与有限群的论证，它的内容全在于接口陈述能否被真实的格数据满足，而这取决于前面各部。这一部只需要一条新的背景：Minkowski 关于 \(\mathrm{GL}_n(\mathbb Z)\) 有限子群阶的定理。'
@@ -1664,10 +1634,10 @@ parts:
       by the host conditions. The conclusion is [[core-inequality|the core inequality]]: as soon as the gap of every word has a square-root saving, \(G_\Lambda(x)\le x^{1/2+O(\varepsilon)}\).
 
 
-      The analytic frame and the geometric core meet in a short list of interface statements: the frame uses them as hypotheses and the core proves them. Taken abstractly they are inequalities between real
-      numbers; they become mathematics only when the numbers are lattice invariants of a genuine chain of theta lifts. This is [[tied-chain-condition|the tied-chain condition]], and its identification hypothesis,
-      which identifies the places with the elements of a Galois group, is the only bridge between the lattices and the primes. The route claims that tied data exist on every window, which gives (ZF) and
-      [[deep-statement-route|the deep statement]].
+      The analytic frame and the geometric core meet in a short list of interface statements: the frame uses them as hypotheses and the geometric core claims to prove them. Taken abstractly they are inequalities
+      between real numbers; they become mathematics only when the numbers are lattice invariants of a genuine chain of theta lifts. This is [[tied-chain-condition|the tied-chain condition]], and its identification
+      hypothesis, which identifies the places with the elements of a Galois group, is the only bridge between the lattices and the primes. The route claims that tied data exist on every window, which gives
+      (ZF) and [[deep-statement-route|the deep statement]].
 
 
       The assembly itself is an argument about real numbers and finite groups; its content lies entirely in whether the interface statements can be met by genuine lattice data, and that depends on the preceding
@@ -1697,94 +1667,51 @@ parts:
         side, while the contribution of the other, bounded characters is controlled by the host conditions. The conclusion is the core inequality: a square-root saving in the gap implies \(G_\Lambda(x)\le
         x^{1/2+O(\varepsilon)}\).'
     sections:
-    - identification-hypothesis
     - gap-bound-top-inequality
-    - compatibility-of-ell
     - fourier-dictionary
-    - g-psi-elementary-bounds
     - kept-and-bounded-characters
     - weight-cost-conditions
-    - character-hypotheses
-    - thick-part-averaging
-    - averaged-inequality
-    - one-character-at-a-time
-    - size-window-conditions
     - core-inequality
-    - core-hypotheses
-    - index-equidistribution
-    - character-hypotheses-from-host
-    - kept-bounded-characters
     - window-inequality-at-point
-    - explicit-formula-naming
-    - cost-parameters-scrutiny
   - id: x-interface
     title:
       zh: 接口陈述与联系数据的存在
       en: The interface statements and the existence of tied data
     spine: parts/09-assembly/34-interface.tex
     intro:
-      zh: 解析框架与几何核心在接口陈述 R1–R7 上相遇：斜率，可除性与高度，大小，窗口界，宿主供给，窗口不等式，以及细尺度与单点处的值。联系链条件要求记账中的数是一条真实 theta 提升链的格不变量，并把位与 Galois 群的元素等同起来。这一章说明数据族、闭条件、设计存在与主假设表怎样组织，以及联系数据怎样在窗口上存在；全部深度在于联系链条件能否被实际的族满足。
+      zh: 解析框架与几何核心在接口陈述 R1–R7 上相遇：斜率，可除性与高度，大小，窗口界，宿主供给，窗口不等式，以及细尺度与单点处的值。联系链条件要求记账中的数是一条真实 theta 提升链的格不变量，并把位与 Galois 群的元素等同起来。这一章说明数据族、闭条件、设计存在与主假设表怎样组织，以及这条路线怎样声称联系数据在窗口上存在；全部深度在于联系链条件能否被实际的族满足。
       en: 'The analytic frame and the geometric core meet in the interface statements R1–R7: slopes; divisibility and heights; sizes; the window bound; the supply of hosts; the window inequality; and thin
         scales and values at the point \(x\). The tied-chain condition requires the numbers of the accounting to be lattice invariants of a genuine chain of theta lifts, and identifies the places with the
-        elements of a Galois group. This chapter explains how families, closed conditions, design existence and the master list of hypotheses are organised, and how tied data come to exist on windows; all
-        the depth lies in whether the tied-chain condition can be met by actual families.'
+        elements of a Galois group. This chapter explains how families, closed conditions, design existence and the master list of hypotheses are organised, and how the route claims that tied data exist
+        on windows; all the depth lies in whether the tied-chain condition can be met by actual families.'
     sections:
-    - other-link-conditions
-    - abstract-tie-notions
-    - window-inequality-strength
     - tied-chain-condition
-    - data-completion-scrutiny
-    - live-construction
-    - division-package-construction
-    - free-parameters-scrutiny
-    - number-of-lifts-scrutiny
-    - model-data-satisfiability
-    - family-core
-    - family-core-condition
-    - window-inequality-on-families
-    - windows-of-family
-    - family-class-of-requirement
     - families-of-lattice-data
-    - family-sha-hypothesis
-    - admits-tied-families
-    - family-classes-transports
+    - window-inequality-on-families
     - closed-conditions
-    - design-existence
-    - design-choices
-    - design-existence-from-choices
-    - forgetting-the-ties
-    - top-condition
-    - master-hypothesis-list
-    - construction-of-h
-    - families-with-tied-chains
-    - statement-g-green
-    - shape-theorem
-    - bridge-lemma
-    - irreducibility-link
-    - dead-alternative-route
-    - definite-side-condition
-    - hermitian-representation-hr
+    - assembly-theorem
     - global-link-proof
-    - witness-tc-construction
+    - hermitian-representation-hr
     - load-bearing-c-identification
+    - statement-g-green
+    - master-hypothesis-list
+    - shape-theorem
+    - top-condition
+    - non-vacuity-families
   - id: x-proof
     title:
       zh: 主定理的组装
       en: The assembly of the main theorem
     spine: parts/09-assembly/35-proof.tex
     intro:
-      zh: 这一章把前面的陈述按证明的顺序排在一起：联系数据在窗口上存在，记账给出平均超出量的界，特征平均给出 \(G_\Lambda(x)\le x^{1/2+9\varepsilon}\)，带窗口的 Landau 判据给出 (ZF)，末端推导再给出 (ZF*) 与最终陈述。它不含新的数学，只让依赖关系一目了然，并标出论证的重量集中在哪几处。
-      en: 'This chapter puts the statements of the preceding chapters together in the order of the proof: tied data exist on windows, the accounting bounds the averaged excess, the averaging over characters
-        gives \(G_\Lambda(x)\le x^{1/2+9\varepsilon}\), the windowed Landau criterion gives (ZF), and the endgame gives (ZF*) and the final statements. It contains no new mathematics; it makes the dependencies
-        visible in one place and marks where the weight of the argument lies.'
+      zh: 这一章把前面的陈述按证明的顺序排在一起：若联系数据在窗口上存在（这条路线的声称），则记账给出平均超出量的界，特征平均给出 \(G_\Lambda(x)\le x^{1/2+9\varepsilon}\)，带窗口的 Landau 判据给出 (ZF)，末端推导再给出 (ZF*) 与最终陈述。它不含新的数学，只让依赖关系一目了然，并标出论证的重量集中在哪几处。
+      en: 'This chapter puts the statements of the preceding chapters together in the order of the proof: if tied data exist on windows (the route''s claim), the accounting bounds the averaged excess, the
+        averaging over characters gives \(G_\Lambda(x)\le x^{1/2+9\varepsilon}\), the windowed Landau criterion gives (ZF), and the endgame gives (ZF*) and the final statements. It contains no new mathematics;
+        it makes the dependencies visible in one place and marks where the weight of the argument lies.'
     sections:
-    - deep-statement-route
-    - formal-assembly-top
-    - final-wrappers
     - top-condition-implies-zf
     - g-v-h-imply-zf
-    - global-link-lgl
-    - assembly-theorem
+    - deep-statement-route
 - id: part-literature
   title:
     zh: 形式化的经典定理

@@ -25,7 +25,7 @@
 \]
 因为 \(\xi\) 在 \(o\) 个陪集上的值之和为零 {{status:paper}}。
 
-所以平均之后的记账界住 \(G_{\operatorname{cyc}\psi}(x)\)，权重正是[要证明的不等式](#/expert-criterion)中的权重，再加上几个辅助扭 \(\xi\,(\cdot/q)^a(\cdot/d)^b\) 的绝对值。顶端还必须像随机集合那样沿 Frobenius 轨道分布；这一条件在代码中可以读到，还没有书面证明（[[host-field-construction]]）{{status:unverified}}。把“可除性不超过大小”的单侧不等式经过这个恒等式与两次平均变成 \(G_{\operatorname{cyc}\psi}\) 的单侧界，这一整体推导没有找到文献出处（见页末）。
+所以平均之后的记账界住 \(G_{\operatorname{cyc}\psi}(x)\)，权重正是[要证明的不等式](#/expert-criterion)中的权重，再加上几个辅助扭 \(\xi\,(\cdot/q)^a(\cdot/d)^b\) 的绝对值。顶端还必须像随机集合那样沿 Frobenius 轨道分布；这一条件在代码中可以读到，还没有书面证明（[[good-host-conditions]]）{{status:unverified}}。把“可除性不超过大小”的单侧不等式经过这个恒等式与两次平均变成 \(G_{\operatorname{cyc}\psi}\) 的单侧界，这一整体推导没有找到文献出处（见页末）。
 
 ## 辅助素数对
 
@@ -37,7 +37,7 @@
 
 定理（好的素数对存在）。对大的 \(Y\)，候选的 \(q\) 中除去比例至多 \(Y^{-\tau}\) 的一部分都是好的；对每个这样的 \(q\)，候选的 \(d\) 中除去比例至多 \(Y^{-\tau}\) 的一部分都是好的 {{status:paper}}。代码中的陈述只要求在规定的范围与剩余类中至少一半的素数是好的。
 
-平方根来自二次扭族上的均方：一个大筛法型的估计说明，对大多数模，到 \(y\) 为止的和与随机和差不多一样小。它不来自关于临界线附近零点的任何假设。用到的输入是：经典的零点自由区域、对可能的例外特征的 Landau–Page 定理、一个粗糙的零点密度估计，以及大模的算术级数中的素数（输入 (C7)）。前三个是经典的。(C7) 要的是误差相对于一个含例外零点的主项的形式，这一形式在文献中没有找到；它可以由 Gallagher 的素数定理推出，但这一推导没有与文献逐行对照过。这些输入都不涉及临界线附近的零点，所以论证没有循环（[[no-circularity-good-pairs]]）。
+平方根来自二次扭族上的均方：一个大筛法型的估计说明，对大多数模，到 \(y\) 为止的和与随机和差不多一样小。它不来自关于临界线附近零点的任何假设。用到的输入是：经典的零点自由区域、对可能的例外特征的 Landau–Page 定理、一个粗糙的零点密度估计，以及大模的算术级数中的素数（输入 (C7)）。前三个是经典的。(C7) 要的是误差相对于一个含例外零点的主项的形式，这一形式在文献中没有找到；它可以由 Gallagher 的素数定理推出，但这一推导没有与文献逐行对照过。这些输入都不涉及临界线附近的零点，所以论证没有循环（[[load-bearing-a-twisted-bounds]]）。
 
 ## 扭位与 Tate–Shafarevich 群的窗口界
 
@@ -80,9 +80,9 @@
 
 ## 书中对应的章节
 
-- 宿主与超出量：[惰性素数上的和](#/book/c-inert)，[[host]]、[[balance-identity]]；[超出量与单点处的界](#/book/x-excess)，[[thick-part-averaging]]、[[kept-and-bounded-characters]]、[[index-equidistribution]]、[[core-inequality]]。
-- 辅助素数对：[辅助素数对](#/book/h-primes)，[[expected-shares]]、[[good-pair-of-primes]]、[[existence-of-good-pairs]]、[[no-circularity-good-pairs]]；背景见[大筛法与二次扭族](#/book/h-bg-progressions)。
-- 宿主的供给与窗口指数：[宿主域与窗口各尺度上的数据](#/book/h-hosts)，[[supply-theorem]]、[[window-exponent-three-halves]]。
+- 宿主与超出量：[惰性素数上的和](#/book/c-inert)，[[host]]、[[balance-identity]]；[超出量与单点处的界](#/book/x-excess)，[[core-inequality]]、[[kept-and-bounded-characters]]、[[kept-and-bounded-characters]]、[[core-inequality]]。
+- 辅助素数对：[辅助素数对](#/book/h-primes)，[[host-conditions]]、[[good-pair-of-primes]]、[[existence-of-good-pairs]]、[[load-bearing-a-twisted-bounds]]；背景见[大筛法与二次扭族](#/book/h-bg-progressions)。
+- 宿主的供给与窗口指数：[宿主域与窗口各尺度上的数据](#/book/h-hosts)，[[supply-theorem]]、[[supply-theorem]]。
 - Galois 一侧：[Tate–Shafarevich 群的窗口界](#/book/gal-sha)，[[sha-window-bound-v]]、[[minus-part-bound-m]]、[[effective-finiteness-k]]、[[window-lemma]]；[加部与自守同余](#/book/gal-plus)，[[plus-part-bound-p]]；[扭位处的损失与 Wach 模](#/book/gal-wach)，[[loss-at-twisted-places]]、[[link-condition-ln]]。
 - 阿基米德侧：[尖点形式格的协体积](#/book/a-covolume)，[[cusp-form-covolume-bound]]；[近正交与框架定理](#/book/a-frame)，[[frame-theorem]]、[[near-orthogonality-theorem-s]]。
 - 未读完的内部包：[未读完的内部包 PC-1…PC-7](#/book/ap-packages)。

@@ -23,7 +23,7 @@
 
 命题 2（宿主域满足宿主事实）。设 \(\psi\) 是导子为 \(M\)、阶为 \(o\) 的 Dirichlet 特征，\(e\ge0\)，\(q\ne d\) 是不整除 \(M\) 的素数，\(q\equiv3\pmod8\)，\(d\equiv7\pmod{16}\)，并且对 \(qM\) 的每个奇素因子 \(p\)，\(-d\) 是模 \(p\) 的平方。令 \(N_1=\operatorname{lcm}(2^{e+2},M)\)，\(N=N_1qd\)，\(U_1=\{a\bmod N_1:\ a\equiv\pm1\pmod{2^{e+2}},\ \psi(a)=1\}\)，\(H=(\mathbb Z/N_1)^\times/U_1\)；\(E\subset\mathbb Q(\zeta_N)\) 是[[host-field-existence]]中的宿主域，即 \(\zeta_N\mapsto\zeta_N^a\)（\(a\bmod N_1\in U_1\)，\(a\) 是模 \(q\) 与模 \(d\) 的平方）的固定域。把 \(a\in(\mathbb Z/N)^\times\) 送到
 \[
-\Bigl(e_1,e_2,[a\bmod N_1]\Bigr),\qquad(-1)^{e_1}=\Bigl(\frac ad\Bigr),\qquad(-1)^{e_2}=\Bigl(\frac aq\Bigr),
+\Bigl(e_1,e_2,\bigl[(-1)^{e_2}a\bmod N_1\bigr]\Bigr),\qquad(-1)^{e_1}=\Bigl(\frac ad\Bigr),\qquad(-1)^{e_2}=\Bigl(\frac aq\Bigr),
 \]
 给出同构 \(\operatorname{Gal}(E/\mathbb Q)\cong\mathcal G\)，在其下 \(\Phi=\operatorname{Gal}(E/\mathbb Q(\sqrt{-d}))\)，它作为嵌入的集合是一个 CM 型。取 \(I_p\) 为惯性群、\(\sigma_p\) 为一个 Frobenius 元（在模 \(I_p\) 的意义下确定），\(S=\{2,q\}\cup\{p:p\mid M\}\)。则
 
@@ -37,7 +37,7 @@
 
 引理 1。\(p_t(e_1,e_2,h)=(e_1+1,e_2+1,h+t)\)，它是 \(\mathcal G\) 的双射（逆映射是减去 \(c+(0,0,t)\)），并且把 \(e_1=1\) 的元素送到 \(e_1=0\) 的元素。两边各有 \(f\) 个元素。
 
-命题 2。\(\mathbb Q(\sqrt{-d})\) 是 \(\mathbb Q(\zeta_d)\) 的二次子域（\(d\equiv3\pmod4\)），\(\zeta_N\mapsto\zeta_N^a\) 在 \(\sqrt{-d}\) 上的作用是乘以 \((a/d)\)；对 \(q\) 同样。所以 \(\Phi=\{e_1=0\}\) 是固定 \(\sqrt{-d}\) 的子群。复共轭是 \(a=-1\)，\((-1/d)=(-1/q)=-1\)，它的像是 \((1,1,[-1])\)，不在 \(\Phi\) 中；\(\Phi\) 的指数是 \(2\)，所以 \(g\in\Phi\) 当且仅当 \(g\) 与复共轭之和不在 \(\Phi\) 中，即 \(\Phi\) 从每对复共轭嵌入中恰取一个，是 CM 型。\(\psi\) 为偶特征时 \(-1\in U_1\)，复共轭就是 \(c\)；一般地两者只差 \(H\) 中的一个平移，伙伴映射是复共轭接一个平移。
+命题 2。\(\mathbb Q(\sqrt{-d})\) 是 \(\mathbb Q(\zeta_d)\) 的二次子域（\(d\equiv3\pmod4\)），\(\zeta_N\mapsto\zeta_N^a\) 在 \(\sqrt{-d}\) 上的作用是乘以 \((a/d)\)；对 \(q\) 同样。所以 \(\Phi=\{e_1=0\}\) 是固定 \(\sqrt{-d}\) 的子群。因为 \(a\mapsto(a/q)\,a\) 是乘法的，这个映射是同态，核与不加扭的映射相同，所以 \(E\) 不变。复共轭是 \(a=-1\)，\((-1/d)=(-1/q)=-1\)，第三个分量是 \([(-1)(-1)]=[1]\)，所以它的像是 \((1,1,0)=c\)，不在 \(\Phi\) 中；\(\Phi\) 的指数是 \(2\)，所以 \(g\in\Phi\) 当且仅当 \(g\) 与复共轭之和不在 \(\Phi\) 中，即 \(\Phi\) 从每对复共轭嵌入中恰取一个，是 CM 型。第三个分量乘以 \((a/q)\) 正是为了让复共轭对每个 \(\psi\) 都是 \(c\)：不加这个扭时复共轭的像是 \((1,1,[-1])\)，只有 \(\psi\) 为偶特征（\(-1\in U_1\)）时它才等于 \(c\)。于是伙伴映射 \(p_t\) 就是复共轭接平移 \((0,0,t)\)。
 
 (a) \(E\subset\mathbb Q(\zeta_N)\)，只有 \(N\) 的素因子分歧，\(N_1\) 的素因子是 \(2\) 与 \(M\) 的素因子，都在 \(S\) 中。所以 \(p\notin S\cup\{d\}\) 时 \(I_p=0\)。
 
@@ -68,7 +68,7 @@ H=(\mathbb Z/16)^\times/\{\pm1\}=\{[1],[3],[5],[7]\},
 
 ## 在本问题中的作用
 
-群模型是[[balance-identity|平衡恒等式]]所用的全部 Galois 信息：恒等式对满足 \((\mathrm{HF})_S\) 的任何算术数据成立，命题 2 说明宿主域的惯性群与 Frobenius 元满足它。伙伴映射是“\(p^i\) 的 Frobenius 再接复共轭”：一个惰性素数幂 \(p^i\) 落在 \(\Phi\) 之外的类 \(i\sigma_p\)，伙伴把它送回 CM 型中的一个位处，那里的节点决定这个素数幂在什么尺度上被检验（[[inert-prime-credit]]）。顶与厚位处用于对平移与顶的平均（[[thick-part-averaging]]、[[core-inequality]]）；\(H\) 中在 \(A_0\) 上平凡的特征恰是 \(\psi\) 的各次幂，顶的份额（[[expected-shares]]）因而给出层级函数中的权重 \(\tfrac1{3o+1}\)（[[level]]）。宿主的次数 \(4n\) 随尺度增长，\(n\approx x^{2+8\varepsilon}\)（[[rank-scale-relation]]），各尺度上数据的存在在[宿主域与窗口各尺度上的数据](#/book/h-hosts)一章。
+群模型是[[balance-identity|平衡恒等式]]所用的全部 Galois 信息：恒等式对满足 \((\mathrm{HF})_S\) 的任何算术数据成立，命题 2 说明宿主域的惯性群与 Frobenius 元满足它。伙伴映射是“\(p^i\) 的 Frobenius 再接复共轭”：一个惰性素数幂 \(p^i\) 落在 \(\Phi\) 之外的类 \(i\sigma_p\)，伙伴把它送回 CM 型中的一个位处，那里的节点决定这个素数幂在什么尺度上被检验（[[inert-prime-credit]]）。顶与厚位处用于对平移与顶的平均（[[core-inequality]]、[[core-inequality]]）；\(H\) 中在 \(A_0\) 上平凡的特征恰是 \(\psi\) 的各次幂，顶的份额（[[host-conditions]]）因而给出层级函数中的权重 \(\tfrac1{3o+1}\)（[[level]]）。宿主的次数 \(4n\) 随尺度增长，\(n\approx x^{2+8\varepsilon}\)（[[rank-scale-relation]]），各尺度上数据的存在在[宿主域与窗口各尺度上的数据](#/book/h-hosts)一章。
 
 ## 出处
 

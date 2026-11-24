@@ -73,11 +73,11 @@ R(x)=\frac{G(x)-\log2\pi+T(x)}{\sqrt x}=\sum_{\gamma_\rho>0}\frac{2\cos(\gamma_\
 
 显式公式是“零点控制素数”的精确形式。在定理 2 中取 \(T=\sqrt x\)：若黎曼猜想成立，则 \(\sum_{|\operatorname{Im}\rho|<T}|x^\rho/\rho|\ll\sqrt x\log^2T\)，于是 \(\psi(x)=x+O(\sqrt x\log^2x)\)；反过来，这样的误差界使 \(-\zeta'/\zeta\) 在 \(\operatorname{Re}s>\tfrac12\) 上除 \(s=1\) 外没有极点。所以黎曼猜想等价于 \(\psi(x)=x+O(x^{1/2+\varepsilon})\)（[[rh-and-prime-error]]）。带显式常数的形式是 \(|\psi(x)-x|<\sqrt x\log^2x/(8\pi)\)（\(x\ge73.2\)，[[schoenfeld-bounds]]），它在 \(10^7\) 以内的数值检验见[计算一栏](#/computations?at=psi-bound)。无条件地，把[[zero-free-region-zeta]]代入定理 2 给出带误差项的 [[prime-number-theorem]]；对特征的公式给出 [[pnt-arithmetic-progressions]]，并把 [[grh-dirichlet]] 与 \(\psi(x,\chi)\) 的误差联系起来。下一节的 [[guinand-weil-explicit-formula]] 把检验函数推广到一整类。
 
-证明路线中的 [[windowed-landau-criterion]] 不用显式公式，只用 \(G\) 的 Mellin 变换：它的极点在哪里，留数是什么（[[mellin-transform-chebyshev]]）。定理 3 说明了目标中指数 \(\tfrac12\) 的来历：在黎曼猜想下 \(G=O(\sqrt x)\)，在广义黎曼猜想下 \(G_\chi=O(\sqrt x)\)（[[chebyshev-normalisation-heuristic]]），所以窗口上的界 \(G_\Lambda(x)\le x^{1/2+\varepsilon}\) 与相应特征的广义黎曼猜想一样强（[[window-inequality-strength]]）。选取辅助素数时（[宿主域与辅助素数](#/book/part-host)），\(\psi(u,\chi)\) 的截断显式公式是经典输入之一：若 \(L(s,\chi)\) 在方盒 \(\operatorname{Re}s>1-\delta\)、\(|\operatorname{Im}s|\le Q\) 内没有零点，截断高度 \(T\le Q\) 以下的每个零点项至多是 \(u^{1-\delta}/|\rho|\)，于是除去截断误差 \(\frac uT\log^2(qu)\)，\(\psi(u,\chi)\) 比 \(u\) 小一个幂次。在形式化中，\(\psi\) 与 \(\psi(x,\chi)\) 的截断显式公式是作为引自文献的陈述出现的（[形式化的文献](#/book/part-literature)）。
+证明路线中的 [[windowed-landau-criterion]] 不用显式公式，只用 \(G\) 的 Mellin 变换：它的极点在哪里，留数是什么（[[mellin-transform-chebyshev]]）。定理 3 说明了目标中指数 \(\tfrac12\) 的来历：在黎曼猜想下 \(G=O(\sqrt x)\)，在广义黎曼猜想下 \(G_\chi=O(\sqrt x)\)（[[chebyshev-normalisation-heuristic]]），所以窗口上的界 \(G_\Lambda(x)\le x^{1/2+\varepsilon}\) 与相应特征的广义黎曼猜想一样强（[[window-inequality]]）。选取辅助素数时（[宿主域与辅助素数](#/book/part-host)），\(\psi(u,\chi)\) 的截断显式公式是经典输入之一：若 \(L(s,\chi)\) 在方盒 \(\operatorname{Re}s>1-\delta\)、\(|\operatorname{Im}s|\le Q\) 内没有零点，截断高度 \(T\le Q\) 以下的每个零点项至多是 \(u^{1-\delta}/|\rho|\)，于是除去截断误差 \(\frac uT\log^2(qu)\)，\(\psi(u,\chi)\) 比 \(u\) 小一个幂次。在形式化中，\(\psi\) 与 \(\psi(x,\chi)\) 的截断显式公式是作为引自文献的陈述出现的（[形式化的文献](#/book/part-literature)）。
 
 ## 常见误区
 
-两个公式的常数项符号相反：\(\psi\) 的公式里是 \(-\log2\pi\)，\(G\) 的公式里是 \(+\log2\pi\)，差别来自核 \(\frac1{s(s-1)}\) 在 \(s=0\) 的留数 \(-1\)。定理 1 中平凡零点的贡献 \(-\tfrac12\log(1-x^{-2})\) 是正的。定理 1 的零点和要成对地、对称地求和，重排可能改变它的值。最后，证明路线的组装中有一步带着“显式公式”的名字，它只是一行改写，不含显式公式的解析内容（[[explicit-formula-naming]]）。
+两个公式的常数项符号相反：\(\psi\) 的公式里是 \(-\log2\pi\)，\(G\) 的公式里是 \(+\log2\pi\)，差别来自核 \(\frac1{s(s-1)}\) 在 \(s=0\) 的留数 \(-1\)。定理 1 中平凡零点的贡献 \(-\tfrac12\log(1-x^{-2})\) 是正的。定理 1 的零点和要成对地、对称地求和，重排可能改变它的值。最后，证明路线的组装中有一步带着“显式公式”的名字，它只是一行改写，不含显式公式的解析内容（[[fourier-dictionary]]）。
 
 ## 出处
 

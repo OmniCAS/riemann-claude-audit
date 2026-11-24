@@ -24,7 +24,7 @@ G_{\operatorname{cyc}\psi}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}.
 
 ## 直观理解
 
-窗口不等式与相应的广义黎曼猜想一样强。一方面，若 \(K_\psi\) 中每个 \(L(s,\xi)\) 都满足广义黎曼猜想，平滑显式公式给出 \(G_{\operatorname{cyc}\psi}(x)=O(\sqrt x+\log x)\) 对一切 \(x\) 成立（[[chebyshev-normalisation-heuristic]]），窗口不等式对任何 \(\varepsilon>0\) 都成立。另一方面，由[[main-theorem-analytic]]，窗口不等式推出 \(K_\psi\) 中的 \(L\) 函数在 \(\operatorname{Re}s>\tfrac12\) 上没有零点。指数 \(\tfrac12\) 也不能再降：\(\zeta\) 在临界线上有零点，由判据的逆否形式，对 \(\theta<\tfrac12\)，上界 \(G_{\operatorname{cyc}\psi}(x)\le x^\theta\) 在每个足够远的窗口里都会失败。所以窗口形式与单侧形式只是让陈述适应路线能提供的东西，并没有让问题变容易（[[window-inequality-strength]]）。
+窗口不等式与相应的广义黎曼猜想一样强。一方面，若 \(K_\psi\) 中每个 \(L(s,\xi)\) 都满足广义黎曼猜想，平滑显式公式给出 \(G_{\operatorname{cyc}\psi}(x)=O(\sqrt x+\log x)\) 对一切 \(x\) 成立（[[chebyshev-normalisation-heuristic]]），窗口不等式对任何 \(\varepsilon>0\) 都成立。另一方面，由[[main-theorem-analytic]]，窗口不等式推出 \(K_\psi\) 中的 \(L\) 函数在 \(\operatorname{Re}s>\tfrac12\) 上没有零点。指数 \(\tfrac12\) 也不能再降：\(\zeta\) 在临界线上有零点，由判据的逆否形式，对 \(\theta<\tfrac12\)，上界 \(G_{\operatorname{cyc}\psi}(x)\le x^\theta\) 在每个足够远的窗口里都会失败。所以窗口形式与单侧形式只是让陈述适应路线能提供的东西，并没有让问题变容易（[[window-inequality]]）。
 
 指数 \(\tfrac12+(e_D+e_L+7)\varepsilon\) 汇总了记账中的损失，每一项都只是 \(x^{O(\varepsilon)}\)：\(e_D\) 界住数据族在可除性一侧的损失指数，\(e_L\) 界住其余各项的损失指数（[链的记账](#/book/part-chain)），常数 \(7\) 不依赖于数据族。
 
@@ -34,7 +34,7 @@ G_{\operatorname{cyc}\psi}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}.
 
 ## 在本问题中的作用
 
-此后的各部都在证明这一条。它的证明有三层。在窗口中的每个尺度 \(x\)，有一组算术数据：宿主域、长度约为 \(\sqrt x\) 的格链与一组辅助特征（[链的记账](#/book/part-chain)、[宿主域与辅助素数](#/book/part-host)）。这些数据满足斜率、高度与大小之间的一列不等式，记账由此控制一个惰性素数上的和：可除性不超过大小（[[balance-identity]]、[[core-inequality]]）。对宿主域作特征平均，把这个和变成 \(G_{\operatorname{cyc}\psi}(x)\) 加上辅助扭的项，后者由宿主条件控制（[[window-inequality-at-point]]、[组装](#/book/part-assembly)）。窗口的指数 \(\tfrac32\) 来自 Tate 扭的 Tate–Shafarevich 群的窗口界，经由宿主的供给进入（[[sha-window-bound-v]]、[[window-exponent-three-halves]]、[[supply-of-hosts]]）。导读[唯一的深部陈述](#/deep-statement)给出整条依赖链。
+此后的各部都在证明这一条。它的证明有三层。在窗口中的每个尺度 \(x\)，有一组算术数据：宿主域、长度约为 \(\sqrt x\) 的格链与一组辅助特征（[链的记账](#/book/part-chain)、[宿主域与辅助素数](#/book/part-host)）。这些数据满足斜率、高度与大小之间的一列不等式，记账由此控制一个惰性素数上的和：可除性不超过大小（[[balance-identity]]、[[core-inequality]]）。对宿主域作特征平均，把这个和变成 \(G_{\operatorname{cyc}\psi}(x)\) 加上辅助扭的项，后者由宿主条件控制（[[window-inequality-at-point]]、[组装](#/book/part-assembly)）。窗口的指数 \(\tfrac32\) 来自 Tate 扭的 Tate–Shafarevich 群的窗口界，经由宿主的供给进入（[[sha-window-bound-v]]、[[supply-theorem]]、[[supply-theorem]]）。导读[唯一的深部陈述](#/deep-statement)给出整条依赖链。
 
 ## 常见误区
 

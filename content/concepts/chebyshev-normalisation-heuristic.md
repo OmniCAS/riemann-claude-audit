@@ -46,7 +46,7 @@ G(x)=\log2\pi+\sum_\rho\frac{x^\rho}{\rho(1-\rho)}-\sum_{k\ge1}\frac{x^{-2k}}{2k
 
 ## 在本问题中的作用
 
-[证明路线](#/book/part-statement)中指数 \(\tfrac12\) 的来历就在这里：\(G\) 与 \(G_\chi\) 的增长阶就是零点实部的上确界，所以 \(x^{1/2+\varepsilon}\) 量级的上界与 RH、GRH 同样强。路线要证明的是这种上界的单侧、只在窗口上成立的形式（[[window-inequality]]），并由 [[windowed-landau-criterion]] 推出半平面上没有零点；它比 (b) 难的地方只在于只有上界、只在一列窗口上。反过来，由 (a)，相应特征的 GRH 推出窗口不等式，而且是对一切大 \(x\)；与带窗口的判据合起来，窗口不等式与这些特征的 GRH 等价（[[window-inequality-strength]]）。
+[证明路线](#/book/part-statement)中指数 \(\tfrac12\) 的来历就在这里：\(G\) 与 \(G_\chi\) 的增长阶就是零点实部的上确界，所以 \(x^{1/2+\varepsilon}\) 量级的上界与 RH、GRH 同样强。路线要证明的是这种上界的单侧、只在窗口上成立的形式（[[window-inequality]]），并由 [[windowed-landau-criterion]] 推出半平面上没有零点；它比 (b) 难的地方只在于只有上界、只在一列窗口上。反过来，由 (a)，相应特征的 GRH 推出窗口不等式，而且是对一切大 \(x\)；与带窗口的判据合起来，窗口不等式与这些特征的 GRH 等价（[[window-inequality]]）。
 
 ## 出处
 

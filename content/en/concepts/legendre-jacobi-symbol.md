@@ -42,7 +42,7 @@ The steps are: \(383\equiv164\pmod{219}\); \(164=4\cdot41\) and \((4/219)=1\); \
 
 In the choice of auxiliary primes, the proof route estimates sums of the Legendre symbol \((s/q)\) over a set of candidate primes \(q\equiv3\pmod8\). Here \(q\) is in the denominator, so reciprocity is used first to move it to the numerator: writing \(s=2^es_1\) with \(s_1\) odd, one has \((2/q)=-1\) and \((s_1/q)=(-1)^{(s_1-1)/2}(q/s_1)\); after the residue class of \(q\) is detected with the characters modulo \(8\), the sum becomes a sum of non-principal real characters over primes, governed by the zeros of the corresponding \(L\)-functions ([[jacobi-sums-over-primes]], [[character-orthogonality]]).
 
-The inert-prime identity works in the imaginary quadratic field \(\mathbb Q(\sqrt{-d})\), where \(d\equiv3\pmod4\) is prime. A prime \(\ell\nmid2d\) is inert in it if and only if \((-d/\ell)=-1\), which by reciprocity is equivalent to \((\ell/d)=-1\); so the character appearing in the identity is the quadratic character \((\cdot/d)\) modulo \(d\) ([[inert-prime-identity]]). The twists \(\xi\,(\cdot/q)^i(\cdot/d)^j\) produced by the host field are also written with Legendre symbols ([[twists-zero-free-boxes]]).
+The inert-prime identity works in the imaginary quadratic field \(\mathbb Q(\sqrt{-d})\), where \(d\equiv3\pmod4\) is prime. A prime \(\ell\nmid2d\) is inert in it if and only if \((-d/\ell)=-1\), which by reciprocity is equivalent to \((\ell/d)=-1\); so the character appearing in the identity is the quadratic character \((\cdot/d)\) modulo \(d\) ([[inert-prime-identity]]). The twists \(\xi\,(\cdot/q)^i(\cdot/d)^j\) produced by the host field are also written with Legendre symbols ([[good-pair-of-primes]]).
 
 ## Common pitfalls
 

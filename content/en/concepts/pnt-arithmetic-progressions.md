@@ -43,7 +43,7 @@ To compare precision across moduli, divide the error by the main term. Even unde
 
 ## Role in this problem
 
-As the modulus varies, boundary non-vanishing alone gives no size for the error. The [[zero-free-region-dirichlet|zero-free region]] of the next section supplies quantitative information. In the [part on host fields and auxiliary primes](#/book/part-host) of the proof route, twisted prime number estimates control the integral tails of smoothed prime sums. The [[twists-zero-free-boxes|zero-free boxes for the chosen characters]] provide the requisite control.
+As the modulus varies, boundary non-vanishing alone gives no size for the error. The [[zero-free-region-dirichlet|zero-free region]] of the next section supplies quantitative information. In the [part on host fields and auxiliary primes](#/book/part-host) of the proof route, twisted prime number estimates control the integral tails of smoothed prime sums. The [[good-pair-of-primes|zero-free boxes for the chosen characters]] provide the requisite control.
 
 ## Sources
 

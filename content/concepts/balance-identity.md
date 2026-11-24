@@ -81,7 +81,7 @@ c_g(n)=\frac1{|\mathcal G|}\sum_\psi\overline{\psi(g)}\,\psi(n),\qquad A_g=\sum_
 
 平衡恒等式把链给出的上界接到特征平均上。记账（[[seven-inequalities]]）中的素数和是 \(S=\sum_{\tau\in T}\sum_j\mathrm{ASK}(a_\tau,\tau,w_{u_0,j})\)，它的主项是 \(\sum_{\tau,j}\operatorname{Re}\mathrm{MAIN}(a_\tau,w_{u_0,j})\)；所以记账的结论“\(S\) 不超过主项加误差”等价于 \(\sum_{\tau,j}\operatorname{Re}\mathrm{De}(a_\tau,\tau,w_{u_0,j})\) 不超过误差（[[main-term-cancellation]]）。核心不等式再对平移 \(u_0\in A_0\) 平均、对顶 \(\tau\) 求和，去掉不在 \(A_0\) 上平凡的特征，使保留的特征带正权重，得到 \(G_{\operatorname{cyc}\psi}(x)\) 的上界（[[core-inequality]]、[[level]]）。
 
-恒等式对任意的常数 \(\ell(\psi)\) 成立，\(L\) 函数在 \(s=1\) 处的值并不出现。只有取 \(\ell(\psi)=\frac{L'}L(1,\chi_\psi)\)（[[compatibility-of-ell]]）时，\(G^\Psi(\psi,\cdot)\) 才是诱导本原 Dirichlet 特征 \(\chi_\psi\) 的 \(G_{\chi_\psi}\)（[[fourier-dictionary]]），恒等式才与零点发生联系；这个联系由[[windowed-landau-criterion|带窗口的 Landau 判据]]建立，不由恒等式建立。所以它是有限交换群上的正交关系，不是解析的显式公式（[[explicit-formula-naming]]）。它真正用到的算术是素数幂按 Frobenius 类分布、系数 \(\Lambda(n)\psi(n)\) 由陪集平均给出，这正是 Euler 乘积的形状。恒等式是精确的，不产生也不损失任何东西；全部的重量在 \(\mathrm{ASK}\) 的上界里（[[three-error-shapes]]）。
+恒等式对任意的常数 \(\ell(\psi)\) 成立，\(L\) 函数在 \(s=1\) 处的值并不出现。只有取 \(\ell(\psi)=\frac{L'}L(1,\chi_\psi)\)（[[fourier-dictionary]]）时，\(G^\Psi(\psi,\cdot)\) 才是诱导本原 Dirichlet 特征 \(\chi_\psi\) 的 \(G_{\chi_\psi}\)（[[fourier-dictionary]]），恒等式才与零点发生联系；这个联系由[[windowed-landau-criterion|带窗口的 Landau 判据]]建立，不由恒等式建立。所以它是有限交换群上的正交关系，不是解析的显式公式（[[fourier-dictionary]]）。它真正用到的算术是素数幂按 Frobenius 类分布、系数 \(\Lambda(n)\psi(n)\) 由陪集平均给出，这正是 Euler 乘积的形状。恒等式是精确的，不产生也不损失任何东西；全部的重量在 \(\mathrm{ASK}\) 的上界里（[[three-error-shapes]]）。
 
 ## 出处
 

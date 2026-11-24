@@ -60,7 +60,7 @@ a\Bigl(\frac1{p-1}-\frac1{p^2-1}\Bigr)=\frac{ap}{p^2-1}=a\Bigl(\frac1p+\frac1{p^
 
 节点。\(a=81\)，\(p=3\)，\(w=2\)：\(a/3-w=25\)，\(a/27-w=1\)，\(a/243-w<0\)，截断信用是 \(26\)，而不截断的信用是 \(30.375\)。用斜坡写，\(x=40.5\)，\(w(x/3-1)=25\)，\(w(x/27-1)=1\)：只有 \(p^i<40.5\) 的项留下。
 
-一个显示信用的例子。双纽线正弦 \(\operatorname{sl}\) 满足 \(\operatorname{sl}''=-2\operatorname{sl}^3\)，\(\operatorname{sl}(0)=0\)，\(\operatorname{sl}'(0)=1\)；曲线 \(y^2=1-x^4\) 有 \(\mathbb Z[i]\) 的复乘，惰性素数是 \(p\equiv3\pmod4\)。导数 \(A_n=\operatorname{sl}^{(n)}(0)\) 是整数，只在 \(n\equiv1\pmod4\) 时非零：\(A_5=-12\)，\(A_9=3024\)，\(A_{13}=-4390848\)。由递推精确算到 \(n=201\)：对 \(p=3,7,11,19,23,31\) 与 \(5\le n\le201\)，
+一个显示信用的例子。双纽线正弦 \(\operatorname{sl}\) 满足 \(\operatorname{sl}''=-2\operatorname{sl}^3\)，\(\operatorname{sl}(0)=0\)，\(\operatorname{sl}'(0)=1\)；曲线 \(y^2=1-x^4\) 有 \(\mathbb Z[i]\) 的复乘，惰性素数是 \(p\equiv3\pmod4\)。导数 \(A_n=\operatorname{sl}^{(n)}(0)\) 是整数，只在 \(n\equiv1\pmod4\) 时非零：\(A_5=-12\)，\(A_9=3024\)，\(A_{13}=-4390848\)。由递推精确算到 \(n=201\)：对 \(p=3,7,11,19,23,31\) 与 \(5\le n\le201\)、\(n\equiv1\pmod4\)（其余的 \(A_n\) 为零），
 \[
 \frac{np}{p^2-1}-1<v_p(A_n)\le\frac{np}{p^2-1}+1.65 ;
 \]

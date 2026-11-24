@@ -253,10 +253,10 @@ computations:
     scale: "\\(|d|\\le100\\) 的全部 61 个基本判别式（正负都有）；盒子高度 \\([-10,10]\\)；边界上共计算 25,986 个函数值。"
     method: "辐角原理，与临界线右侧方盒那一项用同一个程序：沿边界追踪 \\(\\arg L\\)，自适应步长使每步辐角变化小于 0.4。\\(\\chi_d\\) 由 Kronecker 符号给出，\\(L\\) 用 mpmath 经 Hurwitz \\(\\zeta\\) 求值，15 位有效数字。"
     result: "61 个方盒中的零点个数全是 0，绕数离整数最远 \\(3\\times10^{-16}\\)；边界上 \\(|L|\\) 的最小值是 0.373，离 0 很远。"
-    meaning: "例外零点（Siegel 零点）若存在，正会落在这种贴着 1 的薄盒里；这里的小模数都没有，与已知的计算一致（[[exceptional-zero-landau-page]]）。开发需要的是“大多数候选模数有零点自由方盒”这类统计陈述，并用零密度估计证明（[[twists-zero-free-boxes]]）；小模数上的这一计算只说明那种方盒的含义，不检验开发中的任何一步。"
+    meaning: "例外零点（Siegel 零点）若存在，正会落在这种贴着 1 的薄盒里；这里的小模数都没有，与已知的计算一致（[[exceptional-zero-landau-page]]）。开发需要的是“大多数候选模数有零点自由方盒”这类统计陈述，并用零密度估计证明（[[good-pair-of-primes]]）；小模数上的这一计算只说明那种方盒的含义，不检验开发中的任何一步。"
     script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/dirichlet_checks.py near1 100 10"
     output: scripts/computations/out/dirichlet_near1.txt
-    concepts: [twists-zero-free-boxes, exceptional-zero-landau-page, zero-free-region-dirichlet, quadratic-character-field]
+    concepts: [good-pair-of-primes, exceptional-zero-landau-page, zero-free-region-dirichlet, quadratic-character-field]
     sources:
       - {id: paper-adriazola-route, at: "§8（The auxiliary primes），其中 “Most candidates have a zero-free box” 一节"}
 
@@ -271,3 +271,32 @@ computations:
     script: "python3 -I scripts/computations/toy_finite_field.py"
     output: scripts/computations/out/toy_finite_field.txt
     concepts: [hasse-weil-bound, stepanov-method, chebyshev-erdos-divisibility, weil-bound-character-sums]
+
+  - id: aux-pairs
+    part: part-host
+    title: "辅助素数对：窗口对的搜索、扭特征的和与二次扭族上的均方"
+    claim: "在玩具参数下，满足窗口对同余条件的素数对 \\((q,d)\\) 大量存在，个数与算术级数素数定理的主项相符；对 \\(\\zeta\\) 情形的三个扭特征 \\((\\tfrac\\cdot q)\\)、\\((\\tfrac\\cdot d)\\)、\\((\\tfrac\\cdot{qd})\\)，截断和 \\(S_Z(y)=\\sum_{n\\le Z}\\Lambda(n)\\chi(n)\\min(1,y/n)\\) 的大小是 \\(\\sqrt{y\\log y}\\) 的量级；当 \\(q\\) 跑遍一族素数时，\\(|S_q(y)|^2\\) 的平均值等于对角和，大值极少。"
+    scale: "窗口对：\\(Y=e^2\\)、\\(\\varepsilon=\\tfrac52\\log5\\)（\\(z=5\\)、\\(z'=20\\)），\\(e^{2.5}<q\\le e^5\\) 中 \\(q\\equiv3\\pmod8\\) 的全部 8 个素数，\\((e^{10},e^{20}]\\) 中的全部 59,471 个窗口对；另取 \\(z=7\\)、\\(z'=112\\)，对 \\(q=43,59\\) 找出 \\(e^{56}\\) 之上的前三个 \\(d\\)。扭特征：4 个素数对、每对 3 个特征，\\(Z=10^7\\)，\\(10^2\\le y\\le10^5\\) 上 61 个点。均方：\\(10^{10}\\) 之上最小的 1000 个 \\(q\\equiv3\\pmod8\\) 的素数，\\(Z=10^5\\)，\\([10^2,10^4]\\) 上 21 个点；另有 \\((10^4,10^6]\\) 中全部 19,342 个这样的素数上 \\(n\\le10\\) 的小例子。"
+    method: "\\(d\\) 在模 \\(m_0=16q\\prod_{3\\le p\\le z}p\\) 的类 \\(a_0\\) 中逐个检验（中国剩余定理给出 \\(a_0\\)；\\(3.3\\cdot10^{24}\\) 以下用确定性的 Miller–Rabin 检验，以上是强概率素数检验），对每一对验证全部同余、大小窗口与 \\((\\tfrac{-d}p)=1\\) 等推论，并与 \\((\\operatorname{li}(e^{20})-\\operatorname{li}(e^{10}))/\\varphi(m_0)\\) 比较。扭特征的值用 Jacobi 符号计算，\\(S_Z(y)\\) 由 \\(\\sum\\Lambda\\chi\\) 与 \\(\\sum\\Lambda\\chi/n\\) 的前缀和得到；对 \\(\\chi=(\\tfrac\\cdot{19})\\) 与 \\((\\tfrac\\cdot{139})\\)，\\(L'/L(1,\\chi)\\) 由 Hurwitz \\(\\zeta\\) 函数的 Laurent 展开（digamma 与 Stieltjes 常数）精确算出，从而得到 \\(\\widehat G_\\chi(y)\\) 与尾项 \\(y\\,t_\\chi(Z)\\)。均方部分把 \\(|S_q(y)|^2\\) 的平均值与对角和 \\(D(y)=\\sum_{nn'=\\square}c_nc_{n'}\\) 比较，并数出 \\(|S_q(y)|>\\lambda\\sqrt{D(y)}\\) 的 \\(q\\)。纯 Python 与 mpmath（30 位），不用随机数。"
+    result: "8 个模数上窗口对的个数与主项之比在 0.996 与 1.018 之间（例如 \\(q=19\\)：22,212 对 22,233.6），全部 59,471 对都满足推论；按 \\(q\\) 排序最先的一对是 \\((19,43319)\\)。同一区间里 \\(d\\equiv7\\pmod{16}\\) 的 18,555 个素数中，满足宿主假设 \\((\\tfrac{-d}{19})=1\\) 的有 9,274 个，满足 \\(19\\cdot15\\mid d+1\\) 的只有 130 个。\\(z=7\\) 时第一个 \\(d\\) 是 2091659496012996154292039（\\(q=43\\)）。12 个（素数对，特征）组合中 \\(\\max|S_Z(y)|/\\sqrt{y\\log y}\\) 介于 0.34 与 3.99 之间；\\(\\tfrac{L'}L(1,(\\tfrac\\cdot{19}))\\approx-0.0849\\)，\\(\\max|\\widehat G_\\chi(y)|/\\sqrt y\\approx0.85\\)，而尾项约为 \\(0.07\\sqrt y\\)。均方与对角和之比在 0.96 与 1.01 之间，\\(D(y)/(y\\log y)\\) 从 2.61 降到 2.16；\\(r_q=\\max_y|S_q(y)|/\\sqrt{D(y)}\\) 大于 2、3、4 的 \\(q\\) 分别有 127、3、0 个。小例子的平均值 7.743，预言 7.748（对角和 12.716 加上类 \\(s=2\\) 的 \\(-4.968\\)）。"
+    meaning: "窗口对的同余（[[window-pair]]）与大模数的算术级数计数（[[dev-pnt-relative-error]]）在小范围内表现得正如预期；对 \\(q\\) 的平均确实只剩对角项（[[quadratic-twist-families]]、[[mean-square-prime-family]]），并且取遍许多 \\(y\\) 的最大值只多付出有限的代价，这正是好素数对存在（[[existence-of-good-pairs]]）的机制。\\(\\widehat G_\\chi=-S_Z-y\\,t_\\chi(Z)\\) 的分解在数值上也成立（[[tail-and-log-derivative]]）。参数远不在定理的范围内（那里 \\(\\varepsilon<\\tfrac1{52}\\)，\\(\\log q\\) 是 \\(Y\\) 的幂），所以这既不检验定理的常数，也不检验这条路线的任何一步。"
+    script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/aux_pairs.py"
+    output: scripts/computations/out/aux_pairs.txt
+    concepts: [window-pair, good-pair-of-primes, existence-of-good-pairs, quadratic-twist-families, mean-square-prime-family, jacobi-sums-over-primes, dev-pnt-relative-error, tail-and-log-derivative, primorial-crt]
+    sources:
+      - {id: paper-rubinstein-zeta, at: "§III.1（Theorem III.1.1 的证明：候选集合、均方与尾项）"}
+      - {id: paper-adriazola-route, at: "§8.4–§8.10"}
+
+  - id: host-averaging
+    part: part-assembly
+    title: "对平移与顶的平均：份额、Fourier 系数 \\(\\tfrac1{3o+1}\\) 与留下的组合"
+    claim: "设宿主的 Galois 群为 \\(\\mathcal G=(\\mathbb Z/2)^2\\times H\\)，\\(A_0\\le H\\) 的指数为 \\(o\\)，\\(T_2\\subseteq A_0\\)，\\(\\delta_2=|T_2|/|H|\\)，\\(\\Psi_0\\) 是在 \\(\\{0\\}\\times\\{0\\}\\times A_0\\) 上平凡的特征。(1) 厚节点都取 \\(b\\) 时，\\(\\mathrm{De}\\) 的厚部分对平移 \\(u_0\\in A_0\\) 的平均等于 \\(\\frac{\\delta_2}2b\\sum_{\\psi\\in\\Psi_0}\\psi(1,0,0)\\psi(0,0,t)G_\\psi(a_t/b)\\)，对任意的函数 \\(G_\\psi\\)；(2) 顶在 \\(A_0\\) 与其余陪集中的份额为 \\(\\tfrac4{3o+1}\\) 与 \\(\\tfrac3{3o+1}\\) 时，\\(\\psi\\) 的非平凡幂的 Fourier 系数 \\(\\frac1{N_T}\\sum_t\\psi^j(t)\\) 等于 \\(\\tfrac1{3o+1}\\)；(3) 由惯性群与 Frobenius 元得到的陪集平均等于诱导的本原 Dirichlet 特征的值；(4) 平均之后留下的组合是 \\(\\sum_{\\xi\\in\\langle\\psi\\rangle}c_\\xi\\bigl(G_\\xi+G_{\\xi(\\cdot/q)}-G_{\\xi(\\cdot/d)}-G_{\\xi(\\cdot/qd)}\\bigr)\\)，\\(c_1=1\\)，其余 \\(c_\\xi=\\tfrac1{3o+1}\\)，其中保留的部分是 \\(G_{\\operatorname{cyc}\\psi}\\)。"
+    scale: "两个宿主：\\(\\zeta\\) 的宿主 \\((q,d,e)=(3,23,2)\\)（\\(|H|=4\\)，\\(16\\) 个特征）；模 \\(7\\) 的三阶特征与 \\((q,d,e)=(3,167,3)\\)（\\(|H|=24\\)，\\(|A_0|=8\\)，\\(o=3\\)，\\(96\\) 个特征）。字典对全部特征与全部 \\(p^i\\le10^5\\) 核对；平均恒等式对每个顶核对；组合在 \\(x=10^5\\) 处计算。"
+    method: "由分圆域的描述构造 Galois 群：\\(a\\bmod N\\) 映到 \\(((a/d),(a/q),[a\\bmod N_1])\\)，惯性群与 Frobenius 元由中国剩余定理选代表元。\\(H\\) 的特征由模 \\(2^{e+2}\\) 的偶特征与 \\(\\psi\\) 的幂之积给出，保留在 \\(U_1\\) 上平凡的；本原特征的值由局部分量（模 \\(2^{e+2}\\) 的部分、\\(\\psi^j\\)、\\((\\cdot/q)\\)、\\((\\cdot/d)\\)）独立计算。顶取 \\(A_0\\) 中 \\(4k\\) 个元素、其余每个陪集中 \\(3k\\) 个；另取份额相等的顶与份额有偏差的顶作对照。平均恒等式的两边按定义计算，\\(G_\\psi\\) 用 Python 的 \\(\\texttt{random.Random(20261122)}\\) 取随机复数；顶与厚集也由它选取。真实的 \\(G^\\Psi\\) 取相容的 \\(\\ell(\\psi)=\\frac{L'}L(1,\\chi_\\psi)\\)，后者由 Hurwitz zeta 函数在 \\(s=1\\) 处的 Laurent 展开（双伽马函数与第一个广义 Stieltjes 常数）用 mpmath 计算。双精度浮点。"
+    result: "两个宿主的结构都与命题一致：\\(|H|=c\\,2^e\\)（\\(c=1\\) 与 \\(c=3\\)），\\(A_0\\) 是指数为 \\(o\\) 的循环群，在 \\(A_0\\) 上平凡的 \\(H\\) 的特征恰是 \\(\\psi\\) 的幂，\\(|\\Psi_0|=4o\\)。陪集平均与本原特征值之差不超过 \\(1.3\\times10^{-15}\\)。三阶特征的宿主上，\\(20\\) 个顶（\\(8+6+6\\)）给出 Fourier 系数 \\(1,\\ 0.1,\\ 0.1\\)，其余 \\(21\\) 个特征的系数绝对值至多 \\(0.141\\)；份额相等时 \\(\\psi\\) 的幂的系数为 \\(2.5\\times10^{-16}\\)；份额 \\(7,7,6\\)（\\(\\delta=0.05\\)）时 \\(|\\sum_t\\psi(t)-2|=1.732\\le o\\delta N_T=3\\)。平均恒等式的最大相对差是 \\(1.8\\times10^{-15}\\)（\\(\\zeta\\) 的宿主：\\(7\\times10^{-17}\\)）；\\(\\Psi_0\\) 以外的特征对单个平移的贡献可达 \\(0.204\\)，平均后不超过 \\(2.4\\times10^{-16}\\)。\\(x=10^5\\) 时，组合与公式都等于 \\(-419.698559\\)（\\(\\zeta\\) 的宿主：\\(-214.349362\\)）；保留部分 \\(G_{\\operatorname{cyc}\\psi}(10^5)=8.668\\)，\\(G(10^5)=3.671\\)；在 \\(A_0\\) 上平凡的特征的导子是 \\(1,7,7,3,21,21,167,1169,1169,501,3507,3507\\)，有界特征的 \\(|\\widehat G_\\chi(10^5)|\\) 从 \\(5.8\\) 到 \\(1151.6\\)；\\(\\frac{L'}L(1,(\\tfrac\\cdot{23}))=-0.42212095\\) 与已有的值一致。"
+    meaning: "核对的是[[core-inequality]]证明中第三、四步的式子与[[kept-and-bounded-characters]]中份额给出权重的引理：对平移平均去掉在 \\(A_0\\) 上非平凡的特征，对顶求和使 \\(\\psi\\) 的各次幂以 \\(\\tfrac1{3o+1}\\) 的权重留下，平均之后的组合在 \\(\\zeta\\) 的情形是 \\(G+G_{(\\cdot/q)}-G_{(\\cdot/d)}-G_{(\\cdot/qd)}\\)，即权 \\((1+\\chi_q)(1-\\chi_d)\\)。陪集平均与本原特征一致是[[fourier-dictionary]]。这两个宿主的 \\(q,d\\) 很小，有界特征的值因此可以超过 \\(\\sqrt x\\)；路线中的 \\(q,d\\) 是按好素数对选取的极大素数，有界特征的界由辅助素数一章提供。计算不涉及格与记账，只说明这一步本身是精确的有限群恒等式。"
+    script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/host_averaging.py"
+    output: scripts/computations/out/host_averaging.txt
+    concepts: [core-inequality, kept-and-bounded-characters, fourier-dictionary, host-field-existence, level]
+    sources:
+      - {id: paper-adriazola-route, at: "§7.2 Theorem 7.2；§9.4 Lemma 9.6"}

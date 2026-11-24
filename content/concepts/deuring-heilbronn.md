@@ -36,7 +36,7 @@ c_2\min\!\left\{1,\frac{\log(c_1/(\delta\mathcal L))}{\mathcal L}\right\}.
 
 ## 在本问题中的作用
 
-零点排斥使例外情形也能有效估计素数分布。把例外项单列后，更宽的无零区域会减小显式公式中的其余项。[[linnik-theorem|最小素数定理]]就要比较这两部分。在证明路线[宿主域与辅助素数](#/book/part-host)，与此相关的步骤是先用[[exceptional-zero-landau-page|跨模数唯一性]]隔离候选者，再用[[twists-zero-free-boxes|零密度筛选和方盒条件]]处理所选扭曲。这些条件的固定宽度由筛选得到。
+零点排斥使例外情形也能有效估计素数分布。把例外项单列后，更宽的无零区域会减小显式公式中的其余项。[[linnik-theorem|最小素数定理]]就要比较这两部分。在证明路线[宿主域与辅助素数](#/book/part-host)，与此相关的步骤是先用[[exceptional-zero-landau-page|跨模数唯一性]]隔离候选者，再用[[good-pair-of-primes|零密度筛选和方盒条件]]处理所选扭曲。这些条件的固定宽度由筛选得到。
 
 ## 出处
 

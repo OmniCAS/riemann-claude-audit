@@ -37,7 +37,7 @@ For several characters, compute the width from the conductor of each one. Induci
 
 ## Role in this problem
 
-The region unconditionally approximates the right boundary of the zero set by a strip whose width decreases with height and conductor. It gives effective prime number estimates, with the remaining possibility of a real zero subject to [[exceptional-zero-landau-page|uniqueness across moduli]]. The [part on host fields and auxiliary primes](#/book/part-host) in the proof route uses the classical region at very large scales and [[twists-zero-free-boxes|box conditions]] for selected characters. The fixed width of those boxes also depends on the choice of auxiliary primes.
+The region unconditionally approximates the right boundary of the zero set by a strip whose width decreases with height and conductor. It gives effective prime number estimates, with the remaining possibility of a real zero subject to [[exceptional-zero-landau-page|uniqueness across moduli]]. The [part on host fields and auxiliary primes](#/book/part-host) in the proof route uses the classical region at very large scales and [[good-pair-of-primes|box conditions]] for selected characters. The fixed width of those boxes also depends on the choice of auxiliary primes.
 
 ## Sources
 

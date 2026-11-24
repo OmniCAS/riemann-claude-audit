@@ -36,7 +36,7 @@ The example keeps the logarithmic conductor scale fixed. Increasing the height i
 
 ## Role in this problem
 
-Zero repulsion allows effective estimates for primes even in the exceptional case. The explicit formula singles out the exceptional term, and the wider zero-free region reduces the other terms. [[linnik-theorem|The least-prime theorem]] compares those two contributions. The related steps in the [part on host fields and auxiliary primes](#/book/part-host) of the proof route use [[exceptional-zero-landau-page|uniqueness across moduli]] to isolate a candidate and [[twists-zero-free-boxes|zero-density selection]] to obtain boxes of fixed width for the chosen twists.
+Zero repulsion allows effective estimates for primes even in the exceptional case. The explicit formula singles out the exceptional term, and the wider zero-free region reduces the other terms. [[linnik-theorem|The least-prime theorem]] compares those two contributions. The related steps in the [part on host fields and auxiliary primes](#/book/part-host) of the proof route use [[exceptional-zero-landau-page|uniqueness across moduli]] to isolate a candidate and [[good-pair-of-primes|zero-density selection]] to obtain boxes of fixed width for the chosen twists.
 
 ## Sources
 

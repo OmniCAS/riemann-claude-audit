@@ -57,7 +57,7 @@
 \]
 主特征贡献主项 \(x/\varphi(N)\)，其余特征的贡献由 \(L(s,\chi)\) 的零点控制。由此，\(L(1,\chi)\neq0\)（[[l-nonvanishing-re-one]]）推出算术级数中有无穷多素数（[[dirichlet-theorem-primes-ap]]），广义黎曼猜想推出这些级数中素数计数的平方根误差（[[grh-dirichlet]]）。
 
-证明路线多处用到同一种平均。选取辅助素数时，用模 \(8\) 的四个特征检测候选素数的剩余类，再把 Legendre 符号在素数上的和化为实特征在素数上的和（[[jacobi-sums-over-primes]]）；在宿主域的 Galois 群上作特征平均，得到加权组合中的权重（[[expected-shares]]、[[averaged-inequality]]）。
+证明路线多处用到同一种平均。选取辅助素数时，用模 \(8\) 的四个特征检测候选素数的剩余类，再把 Legendre 符号在素数上的和化为实特征在素数上的和（[[jacobi-sums-over-primes]]）；在宿主域的 Galois 群上作特征平均，得到加权组合中的权重（[[host-conditions]]、[[core-inequality]]）。
 
 ## 出处
 

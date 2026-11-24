@@ -42,7 +42,7 @@ s\int_1^\infty
 
 ## 在本问题中的作用
 
-随模数变化时，单凭边界上的非零性不能读出误差的大小。接下来的[[zero-free-region-dirichlet|无零区域]]给出定量信息。在[证明路线](#/book/part-statement)的[宿主域与辅助素数](#/book/part-host)中，扭曲的素数定理用于估计平滑素数和的积分尾部。[[twists-zero-free-boxes|为所选特征建立的无零方盒]]提供这一步所需的控制。
+随模数变化时，单凭边界上的非零性不能读出误差的大小。接下来的[[zero-free-region-dirichlet|无零区域]]给出定量信息。在[证明路线](#/book/part-statement)的[宿主域与辅助素数](#/book/part-host)中，扭曲的素数定理用于估计平滑素数和的积分尾部。[[good-pair-of-primes|为所选特征建立的无零方盒]]提供这一步所需的控制。
 
 ## 出处
 
