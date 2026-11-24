@@ -95,4 +95,32 @@ G(x)+G_{\chi_q}(x)-G_{\chi_d}(x)-G_{\chi_q\chi_d}(x)
 \]
 times $\frac12\delta b$, where $\delta$ is the density of the distinguished columns. The three twisted terms are small by the choice of $(q,d)$ (Chapter~\ref{ch:primes}), and the non-distinguished cells contribute negligibly because their scale is enormous \cite[\S I.6]{rubinstein}. For a general $\psi$ the same averaging over the Galois group of a host field produces $G_{\cyc\psi}$ (Chapter~\ref{ch:excess}).
 
+\section{The host: frames and the group model}\label{sec:host-model}
+
+One quadratic field controls only the difference $G-G_\chi$ (Section~\ref{sec:difference}). To reach the powers of an arbitrary primitive $\psi$ the accounting of inert primes is done over an abelian CM field $E$, the \emph{host}, whose construction is in Chapter~\ref{ch:hosts} (Proposition~\ref{prop:host}). What the accounting uses of it is a combinatorial model of its Galois group, with the inertia groups and Frobenius elements at every prime \cite[\S7.2, \S9.2]{adriazola}.
+
+\begin{definition}\label{def:frame}
+A \emph{frame} consists of an integer $e\ge0$, a finite abelian group $H$ of order $n$, written additively, a surjective homomorphism $h\colon H\to(\Zz/2^{e+2})^\times/\{\pm1\}$, a cyclic group of order $2^e$, and an element $a_0\in H$ such that $h$ is injective on $A_0=\langle a_0\rangle$. Its \emph{group model} is $\mathcal G=(\Zz/2)^2\times H$, with elements $g=(e_1,e_2,h)$, together with
+\[
+\Phi=\{g:e_1=0\},\qquad f=|\Phi|=2n,\qquad c=(1,1,0),\qquad p_t(g)=g+c+(0,0,t)\quad(t\in H).
+\]
+The element $c$ plays the role of complex conjugation, and $p_t$ is the \emph{partner map}.
+\end{definition}
+\meta{def:frame}{core}{third}{rec}{A}{\lean{Frame} (\lean{Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ZsmulGeneratorEqZeroOfProjection.lean}); \lean{E0}, \lean{InPhi}, \lean{cconj}, \lean{PhiSet} (\lean{Formalism/ThickAverageLoss/PartnersToFactorsAt.lean})}{\A~\S7.2}
+
+\begin{lemma}[the partner bijection]\Core\label{lem:partner}
+For every $t\in H$ the partner map $p_t$ is a bijection from $\mathcal G\setminus\Phi$ onto $\Phi$.
+\end{lemma}
+\begin{proof}
+$p_t(e_1,e_2,h)=(e_1+1,e_2+1,h+t)$ is a bijection of $\mathcal G$, with inverse $g\mapsto g-c-(0,0,t)$, and it maps the elements with $e_1=1$ to those with $e_1=0$.
+\end{proof}
+\meta{lem:partner}{core}{third}{rec}{A}{\lean{partner}, \lean{PartnerBij} (\lean{Formalism/SizeWindowBrackets/FirstPrimeNeSecondPrime.lean})}{\A~\S7.2}
+
+\begin{definition}\label{def:host-facts}
+\emph{Arithmetic data} consist of primes $q,d$ and, for every prime $p$, a subgroup $I_p\le\mathcal G$ (``inertia'') and an element $\sigma_p\in\mathcal G$ (``Frobenius''). For a finite set $S$ of primes they satisfy the \emph{host facts} $(\mathrm{HF})_S$ if $d$ is prime with $2,q\in S$ and $d\notin S$; $I_p=0$ for $p\notin S\cup\{d\}$; $I_p\subseteq\Phi$ and $\sigma_p\in\Phi$ for $p\in S$; and $I_d=\{0,(1,0,0)\}$. A prime $p\notin S\cup\{d\}$ is \emph{inert} in the group-theoretic sense if $\sigma_p\notin\Phi$.
+\end{definition}
+\meta{def:host-facts}{core}{third}{rec}{A}{\lean{ArithData}, \lean{HostFacts}, \lean{IsInert} (\lean{Formalism/SizeWindowBrackets/FirstPrimeNeSecondPrime.lean}); \lean{HostFactsS}, \lean{hostFactsS}}{\A~\S9.2}
+
+For the host fields of Chapter~\ref{ch:hosts}, the Artin map, with its third component twisted by $(a/q)$, identifies $\Gal(E/\Q)$ with $\mathcal G$; then $\Phi=\Gal(E/\Q(\sqrt{-d}))$ is a CM type (Definition~\ref{def:nf-cm}), complex conjugation is $c$ for every $\psi$, and the partner map is complex conjugation followed by a translation. With $I_p$ the inertia groups, $\sigma_p$ Frobenius elements and $S=\{2,q\}\cup\{p:p\mid M\}$, the host facts hold, and a prime outside $S\cup\{d\}$ is inert in the group-theoretic sense exactly when it is inert in $\Q(\sqrt{-d})$ (Section~\ref{sec:host}). So an inert prime power $p^i$ lies outside $\Phi$ exactly when $i$ is odd, and its partner brings it back to a place of the CM type, whose node decides at which scale it is tested. The balance identity holds for any arithmetic data satisfying $(\mathrm{HF})_S$ (Theorem~\ref{thm:balance}).
+
 \Concepts{inert-prime-credit,inert-prime-identity,inert-difference-bound,host,balance-identity}
