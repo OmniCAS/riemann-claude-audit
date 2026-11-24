@@ -19,7 +19,7 @@ Where they disagree in the written parts, a footnote says so. Appendix C compare
 
 ## Status: draft
 
-`main.pdf` has **153 pages**. It is compiled from `main.tex` with Tectonic 0.17.0. The build has no overfull or underfull boxes, no undefined references, no font warnings and no BibTeX warnings.
+`main.pdf` has **155 pages**. It is compiled from `main.tex` with Tectonic 0.17.0. The build has no overfull or underfull boxes, no undefined references, no font warnings and no BibTeX warnings.
 
 | Part | Chapters | State | Results | With proof | Sketched | Proof to be written |
 |---|---|---|---|---|---|---|

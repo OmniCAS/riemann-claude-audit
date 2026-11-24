@@ -39,7 +39,13 @@ the sum running over the indices with a non-zero quotient $E_i/E_{i+1}$ (for the
 \begin{proof}
 $\varphi(E)$ is a sublattice of $F$ of rank $n$, so $-\log\mathrm{covol}(\varphi(E))\le n\,\widehat\mu_{\max}(\overline F)$ by definition, and the left side is $\widehat\deg\,\overline E-\log\|\Lambda^n\varphi\|$; this is (i). The number $\|\Lambda^n\varphi\|$ is the product of the $n$ singular values of $\varphi\otimes\R$, each at most $\|\varphi\|$, so (ii) follows. For (iii), each $\varphi_i$ is injective by the definition of $E_{i+1}$, so $E_i/E_{i+1}$ is free, and $E_J=0$. Applying \eqref{eq:deg-additive}, with the degree of the zero lattice taken to be $0$, along $E=E_0\supset\dots\supset E_J=0$ gives $\widehat\deg\,\overline E=\sum_i\widehat\deg\,\overline{E_i/E_{i+1}}$, and (ii) applied to each $\varphi_i$ gives the claim.
 \end{proof}
-\meta{thm:slope-Z}{std}{third}{rec}{A}{\lean{slope_inequality_general} (\lean{Formalism/HarderNarasimhan/HarderNarasimhanProofs/SlopeIneq.lean:507}) proves the version over number fields}{\A~Lemma~3.2, Thm.~3.3}
+\meta{thm:slope-Z}{std}{third}{rec}{A}{\lean{slope_inequality_general} (\lean{Formalism/HarderNarasimhan/HarderNarasimhanProofs/SlopeIneq.lean:507}) proves a strengthened (ii), \lean{SlopeIneq} (\lean{Formalism/HarderNarasimhan/Statement.lean:91}), with one norm constant; (i) and (iii) not found in this form}{\A~Lemma~3.2, Thm.~3.3}
+
+\emph{The code's form.} The development proves part~(ii), strengthened, as \lean{SlopeIneq}, proved as \lean{slope_inequality_general}. Its lattices are modules over any ring embedded discretely in Euclidean spaces, its slopes are those of this section ($-\log\mathrm{covol}$ divided by the rank, with no factor $2$), and the map is controlled by one constant: if $\varphi\colon L\to M$ satisfies $\|\varphi(x)\|\le C\|x\|$ for all $x\in L$, with $C>0$, then
+\[
+\widehat\mu_{\max}(L)\le\widehat\mu_{\max}(M)+\log C\quad\text{if $\varphi$ is injective},
+\]
+and $\widehat\mu_{\min}(L)-\log C\le\widehat\mu_{\min}(\varphi(L))$ and $\widehat\mu_{\min}(L)\le\widehat\mu_{\max}(M)+\log C$ if $\varphi\ne0$. Since $\widehat\mu(L)\le\widehat\mu_{\max}(L)$, the first inequality implies (ii). The form over a number field, with heights, is a separate statement (Section~\ref{sec:bost}). The frame inequality of Chapter~\ref{ch:frame} is another declaration with the same name, \lean{SlopeIneq} in \lean{Formalism/RankGapBounds}.
 
 \begin{corollary}[divisibility against size]\label{cor:div-size-lattice}
 Let $T\colon L\to M$ be an injective map of Euclidean lattices of the same rank with $T(L)\subset D\,M$ for a positive integer $D$. Then
@@ -51,6 +57,7 @@ In particular, if $T(L)\subset p^{e_p}M$ for every prime $p$ of a set, then $D=\
 \begin{proof}
 $D^{-1}T$ maps $L$ injectively into $M$ and has norm $D^{-1}\|T\|$; apply Theorem~\ref{thm:slope-Z}(ii) to it and divide by the rank. For the second statement, the divisibilities by coprime prime powers combine to divisibility by their product.
 \end{proof}
+Equivalently, $T$ maps the larger lattice $D^{-1}L$, of slope $\widehat\mu(L)+\log D$, into $M$ with norm $\|T\|$. This second reading is the one the code uses: divisibility enlarges the source lattice, and the norm of the map is unchanged (Section~\ref{sec:bost}).
 \meta{cor:div-size-lattice}{std}{third}{rec}{A}{---}{\Ru~(I.32)}
 For $L=M=\Zz$ and $T$ multiplication by an integer $\Delta$ this is \eqref{eq:div-size}. It is the form in which Rubinstein states the comparison that the whole argument makes \cite[(I.32)]{rubinstein}.
 
@@ -67,9 +74,20 @@ Let $\overline E,\overline F$ be Hermitian vector bundles over $\mathcal O_K$ an
 \]
 and the filtered form of Theorem~\ref{thm:slope-Z}(iii) holds with $h(\varphi_i)$ in place of $\log\|\varphi_i\|$, for a filtration of $F_K$ by subspaces $F_{i,K}$, the saturated submodules $E_i=E\cap\varphi^{-1}(F_{i,K})$ and $F_i=F\cap F_{i,K}$, quotient metrics, and the conventions of Section~\ref{sec:bg-lattices} \cite{bost1996}.
 \end{theorem}
-\meta{thm:bost}{std}{third}{rec}{A}{\lean{slope_inequality_general} (\lean{Formalism/HarderNarasimhan/HarderNarasimhanProofs/SlopeIneq.lean:507})}{\A~Thm.~3.3 (over $\Zz$, proved); \K~Part~II; \Z~\S4}
+\meta{thm:bost}{std}{third}{rec}{A}{the code proves the form below, \lean{SlopeIneqMean} (\lean{Formalism/HarderNarasimhan/StatementPl.lean:148}), as \lean{slope_inequality_mean} (\lean{Formalism/HarderNarasimhan/HarderNarasimhanProofs/SlopeIneqMean.lean:249}), derived from \lean{slope_inequality_general}}{\A~Thm.~3.3 (over $\Zz$, proved); \K~Part~II; \Z~\S4}
+
 
 The parallel with Chapter~\ref{ch:stepanov} runs as follows. The lattice $E$ plays the role of the auxiliary space $V$; its arithmetic degree is large when it has many short vectors, which an arithmetic Riemann--Roch theorem or Siegel's lemma provides. The map $\varphi$ evaluates an auxiliary function at the points of interest. The filtration $F_i$ in (iii) is the filtration by order of vanishing, so $\varphi_i$ records the Taylor coefficients of order $i$, and (iii) is the count of zeros against poles. In transcendence proofs the norms $\|\varphi_i\|$ shrink as $i$ grows, by a Schwarz lemma, and this shrinking is the form that multiplicity takes over a number field \cite[\S3.2]{adriazola}.
+
+\emph{The code's form.} The development proves a form of Theorem~\ref{thm:bost} with a weaker height, \lean{SlopeIneqMean}, which adds two inequalities for minimal slopes. It is stated over a totally complex field $K$, in the code's normalisation $\mu=2\widehat\mu$ of Section~\ref{sec:bg-lattices}, and its height is the doubled archimedean height $2h_\infty(\varphi)$ (\lean{htMap}). Let $\varphi\colon V\to W$ be $K$-linear and $A\subseteq V$, $B\subseteq W$ lattices with
+\[
+\varphi(A)\subseteq B,\qquad\varphi(A)\ne0 .
+\]
+Then $\mu_{\min}(A)-2h_\infty(\varphi)\le\mu_{\min}(\varphi(A))$ and $\mu_{\min}(A)\le\mu_{\max}(B)+2h_\infty(\varphi)$, and, if $\varphi$ is injective on $A$,
+\[
+\mu_{\max}(A)\le\mu_{\max}(B)+2h_\infty(\varphi).
+\]
+Divided by $2$, the last inequality is Theorem~\ref{thm:bost} for $\varphi\colon A\to B$ with $h_\infty(\varphi)$ in place of $h(\varphi)$. Because $\varphi(A)\subseteq B$, every finite place has $\|\varphi\|_v\le1$, so $h(\varphi)\le h_\infty(\varphi)$: the code's form drops the finite part of the height, which is $\le0$. Divisibility therefore never enters the code through the height of a map. It enters by changing the lattice. If $\varphi(A)\subseteq IB$ for an integral ideal $I$, then $\varphi$ maps the larger lattice $I^{-1}A$ into $B$, and by the degree formula of Section~\ref{sec:bg-lattices} $\mu(I^{-1}A)=\mu(A)+2\log N(I)/[K:\Q]$. This is the bound that the finite part of $h(\varphi)$, at most $-\log N(I)/[K:\Q]$, would give in Theorem~\ref{thm:bost}. The divided lattices $N_u$ of the route are of this kind: ideal modifications of a base lattice whose slopes are computed by the degree formulas (Section~\ref{sec:degree-formula}).
 
 \section{Powers of a polynomial are not multiplicity}\label{sec:selberg-test}
 

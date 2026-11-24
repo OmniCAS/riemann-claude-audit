@@ -27,6 +27,24 @@ for any $K$-basis $s_1,\dots,s_r$ of $E_K$ contained in $E$; the sum runs over a
 
 The height of a $K$-linear map $\varphi\colon E_K\to F_K$ is $h(\varphi)=\frac1{[K:\Q]}\sum_vn_v\log\|\varphi\|_v$. At a finite place $v$, $\|\varphi\|_v$ is the operator norm for the norms defined by the lattices $E_v,F_v$ and the absolute value normalised by $|\pi_v|_v=(\#k_v)^{-1}$, with $n_v=1$; at an archimedean place it is the operator norm for the Hermitian norms, with $n_v=1$ for a real and $n_v=2$ for a complex place. With these conventions the product formula holds and the slope inequality of Chapter~\ref{ch:slopes} takes the form stated there \cite{bost1996}.
 
+\emph{The code's normalisation.} The development works over a totally complex field $K$, with the metric at each complex place $v$ given by a positive Hermitian matrix (\lean{majAt}); let $r_2=[K:\Q]/2$ be the number of places at infinity. Its slope of a lattice, \lean{muDef}, is twice the normalised slope above:
+\[
+\mu(\overline E)=2\,\widehat\mu(\overline E),\qquad\mu_{\max}(\overline E)=2\,\widehat\mu_{\max}(\overline E),\qquad\mu_{\min}(\overline E)=2\,\widehat\mu_{\min}(\overline E).
+\]
+Indeed, the code's covolume formula (\lean{LcvFormula}, proved as \lean{covolume_formula}) gives, for a $K$-basis $s_1,\dots,s_r$ of $E_K$ contained in $E$,
+\[
+\mu(\overline E)=\frac1{r_2\,r}\Bigl(\log\#\bigl(E/(\mathcal O_Ks_1+\dots+\mathcal O_Ks_r)\bigr)-\sum_{v\mid\infty}\log\det\bigl(\langle s_a,s_b\rangle_v\bigr)_{a,b}\Bigr),
+\]
+and $\sum_\sigma\log\|s_1\wedge\dots\wedge s_r\|_\sigma=\sum_v\log\det(\langle s_a,s_b\rangle_v)$, because each complex place carries two conjugate embeddings. So the factor $2$ comes from dividing by the number $r_2$ of places instead of the number $[K:\Q]$ of embeddings; equivalently, the code computes slopes with squared norms. In the same way the code's height of a map, \lean{htMap}, is
+\[
+\frac1{r_2}\sum_{v\mid\infty}\log\|\varphi\|_v^2=2h_\infty(\varphi),\qquad h_\infty(\varphi)=\frac1{[K:\Q]}\sum_{v\mid\infty}n_v\log\|\varphi\|_v ,
+\]
+twice the archimedean part of $h(\varphi)$; it has no finite part. Two degree formulas of the code describe a change of lattice at finitely many places. For a non-zero fractional ideal $I$, and for a sublattice $E'\subseteq E$ of the same rank $r$,
+\[
+\mu(IE)=\mu(E)-\frac{2\log N(I)}{[K:\Q]},\qquad\mu(E')=\mu(E)-\frac2r\sum_w\ell_w\,\mathrm{len}_w(E/E'),\qquad\ell_w=\frac{\log Nw}{[K:\Q]},
+\]
+where $\mathrm{len}_w$ is the length as a module over the local ring at $w$ (\lean{IdealScale} and \lean{IndexMu}, proved as \lean{ideal_scaling_holds} and \lean{index_slope_formula}; the length is \lean{locLen}). From Part~\ref{part:accounting} on, a slope $\mu$ without a hat is the code's, $\mu=2\widehat\mu$.
+
 \begin{theorem}[Harder--Narasimhan filtration; Stuhler, Grayson]\Std\label{thm:hn}
 Every Hermitian vector bundle $\overline E$ over $\mathcal O_K$ has a unique filtration $0=E_0\subset E_1\subset\dots\subset E_s=E$ by saturated submodules such that the quotients $\overline{E_i/E_{i-1}}$ are semistable with strictly decreasing slopes. Its first and last slopes are $\widehat\mu_{\max}(\overline E)$ and $\widehat\mu_{\min}(\overline E)$.
 \end{theorem}
