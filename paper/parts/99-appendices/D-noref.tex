@@ -1,6 +1,6 @@
 \chapter{Statements without a known reference}\label{app:noref}
 
-Jaswal lists ten statements of the chain for which he knows no reference \cite[Table~1]{jaswal}. They are the best single list of where the new mathematics is. We reproduce them with the place where this book states them.
+Jaswal lists ten statements of the chain for which no reference was found \cite[Table~1]{jaswal}. They are the best single list of where the new mathematics is. We reproduce them with the place where this book states them.
 
 {\small
 \begin{longtable}{@{}R{0.04\linewidth}R{0.44\linewidth}R{0.27\linewidth}R{0.17\linewidth}@{}}
@@ -13,7 +13,7 @@ Jaswal lists ten statements of the chain for which he knows no reference \cite[T
 3 & Seesaw identities along the whole chain & \lean{unfoldings_of_chain}, \lean{iter_colPer}, \lean{MainX} & Thm.~\ref{thm:seesaw}\\
 4 & Integrality of the corrected theta kernels at inert $p\ge5$, over CM fields of growing degree & \lean{IntInert} & Thm.~\ref{thm:kernel}\\
 5 & Near-orthogonality between different chains of lifts, off the degenerate orbits & \lean{TheoremSSelected} & Thm.~\ref{thm:theoremS}\\
-6 & A bound for the cost of all $m$ lifts of a word & \lean{StepThmBG} & Prop.~\ref{prop:height}\\
+6 & A bound for the cost of all $m$ lifts of a word & \lean{StepThmBG} & Thm.~\ref{thm:theoremS}, the diagonal term\\
 7 & A bound for the loss of integrality at the twisted places by lengths of Tate--Shafarevich groups & \lean{LinkN} & Thm.~\ref{thm:linkN}\\
 8 & A lower bound for mean heights in signature $(p,q)$, $q\ge2$, $p\ge2q+1$ & \lean{VolumeTheoremX} & Thm.~\ref{thm:covolume}\\
 9 & A bound for plus parts polynomial in the modulus and the twist & \lean{CorGK} & Thm.~\ref{thm:plus}\\
@@ -21,4 +21,6 @@ Jaswal lists ten statements of the chain for which he knows no reference \cite[T
 \bottomrule
 \end{longtable}}
 
-Beyond the list, the reconstructions agree that three ideas have no precedent they could find: the chain of theta lifts as a substitute for multiplicity, the choice of its length, and the weak form of Vandiver's conjecture \cite{adriazola}. Rubinstein marks further statements of the Galois-cohomology step as apparently new, provisionally and without a literature search \cite[\S III.9]{rubinstein}.
+Item~6 is placed by the code, not by Jaswal's description: \lean{StepThmBG} is a hypothesis of \lean{rowMainEqP_of_siegelWeil_of_stepChoice}, which gives the main term of a row, \lean{RowMainEqP}, and \lean{diagonal_positive_final} turns that main term into the positivity of the diagonal in the near-orthogonality theorem. It does not enter the height of the period map (Proposition~\ref{prop:height}).
+
+Beyond the list, Adriazola's reconstruction, the one that follows the route end to end, says that three ideas have no precedent it could find: the chain of theta lifts as a substitute for multiplicity, the choice of its length, and the weak form of Vandiver's conjecture \cite{adriazola}. The other reconstructions do not make this claim. Rubinstein marks further statements of the Galois-cohomology step as apparently new, provisionally and without a literature search \cite[\S III.9]{rubinstein}.
