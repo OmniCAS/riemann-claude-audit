@@ -27,7 +27,7 @@ test('thread keys ignore filters, language and paper positions but preserve rout
   assert.equal(commentPage('#/'), '/');
   assert.equal(commentPage(''), '/');
   assert.equal(commentPage('#/c/riemann-zeta?lang=en'), '/c/riemann-zeta');
-  assert.equal(commentPage('#/paper/paper-adriazola-route?p=12&at=section%204.5'), '/paper/paper-adriazola-route');
+  assert.equal(commentPage('#/paper/paper-adriazola-route?p=12&at=section%204.5'), '/papers');
   assert.equal(commentPage('#/lean/src/Challenge/Final.lean?L=17'), '/lean/src/Challenge/Final.lean');
   assert.equal(commentPage('#/graph?open=part-engine&focus=riemann-zeta'), '/graph');
   assert.equal(commentPage('#/code-graph?dir=Formalism'), '/code-graph');
@@ -45,7 +45,8 @@ test('config is optional, HTTPS-only and contains no credentials', () => {
 });
 test('manifest enumerates stable public threads deterministically without duplicates', () => {
   const pages=commentPages({concepts:[{id:'c'},{id:'c'}],papers:[{id:'p'}],items:[{id:'theorem'}],files:['Challenge/Endgame.lean']});
-  for (const p of ['/','/c/c','/paper/p','/lean/item/theorem','/lean/src/Challenge/Endgame.lean','/timeline','/code-graph','/statuses']) assert.ok(pages.includes(p),p);
+  for (const p of ['/','/c/c','/papers','/lean/item/theorem','/lean/src/Challenge/Endgame.lean','/timeline','/code-graph','/statuses']) assert.ok(pages.includes(p),p);
+  assert.ok(!pages.includes('/paper/p'),'sources share the thread of the literature list');
   assert.equal(pages.length,new Set(pages).size);
   assert.deepEqual(pages,[...pages].sort());
 });

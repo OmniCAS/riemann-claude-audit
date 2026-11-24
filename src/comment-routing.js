@@ -10,7 +10,10 @@ export function commentPage(hash = '') {
   if(parts[0]==='lean' && parts[1]==='src') parts.splice(2,parts.length-2,...parts.slice(2).join('/').split('/'));
   if (parts.some(p=>!p || p==='.' || p==='..' || !/^[A-Za-z0-9._-]+$/.test(p))) return null;
   if (parts.length===1 && sections.has(parts[0])) return '/'+parts[0];
-  if (parts.length===2 && ['c','paper','book'].includes(parts[0])) return '/'+parts.join('/');
+  // A source has no thread of its own: its page shares the thread of the literature list (the
+  // comment service allows at most 500 paths, and the discussion belongs to the concept pages).
+  if (parts.length===2 && parts[0]==='paper') return '/papers';
+  if (parts.length===2 && ['c','book'].includes(parts[0])) return '/'+parts.join('/');
   if (parts[0]==='lean') {
     if (parts.length===1 || (parts.length===2 && ['items','files','graph'].includes(parts[1])) || (parts.length===3 && parts[1]==='item') || (parts.length>=3 && parts[1]==='src' && parts.at(-1).endsWith('.lean'))) return '/'+parts.join('/');
   }
@@ -22,7 +25,7 @@ export function commentConfig(api,site) {
 }
 export function commentPages({concepts=[],papers=[],items=[],files=[],bookChapters=[]}={}) {
   const pages=['/',...Array.from(sections,s=>'/'+s),'/lean','/lean/items','/lean/files','/lean/graph'];
-  for(const [kind,rows] of [['c',concepts],['paper',papers],['lean/item',items]]) for(const row of rows) pages.push('/'+kind+'/'+row.id);
+  for(const [kind,rows] of [['c',concepts],['lean/item',items]]) for(const row of rows) pages.push('/'+kind+'/'+row.id);
   for(const chapter of bookChapters) if(!chapter.guide) pages.push('/book/'+chapter.id);
   for(const file of files) pages.push('/lean/src/'+file);
   for(const page of pages) if(commentPage('#'+page)!==page) throw Error('Invalid comment thread: '+page);
