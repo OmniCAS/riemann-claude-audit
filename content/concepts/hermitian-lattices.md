@@ -34,7 +34,7 @@ L'=\{(a,b)\in\mathbb Z[i]^2:\ a\equiv b\pmod{1+i}\},
 
 ## 在本问题中的作用
 
-定号酉群上的自守形式是一个亏格中有限多个 Hermite 格类上的函数（[[automorphic-forms-definite-unitary]]）；theta 提升的矩阵按格对 \((L,L')\) 编号，矩阵元来自格对的 theta 函数（[[iterated-theta-lifts]]、[[theta-series]]）。标准格 \(\mathcal O_E^n\)（\(h=\sum x_i\bar y_i\)）是幺模的；路线为了界住它的亏格的质量，在亏格中每个自对偶格里找 \(n\) 个线性无关的短向量（[[successive-minima]]、[[siegel-mass-formula]]）。命题 (b) 在路线中以对偶的形式出现：若 Hermite 格包含自己的对偶，则对偶是整的，其最大斜率不超过 \(0\)，这给出目标格斜率的上界。记账中所说的 Hermite 格 \(N_u\)、\(R\) 更一般：它们是自守形式空间中的 \(\mathcal O_K\) 格，度量来自 Petersson 内积，也就是 Hermite 向量丛（[[petersson-inner-product]]、[[lattice-datum]]）。
+定号酉群上的自守形式是一个亏格中有限多个 Hermite 格类上的函数（[[automorphic-forms-definite-unitary]]）；theta 提升的矩阵按格对 \((L,L')\) 编号，矩阵元来自格对的 theta 函数（[[iterated-theta-lifts]]、[[theta-series]]）。标准格 \(\mathcal O_E^n\)（\(h=\sum x_i\bar y_i\)）是幺模的；路线为了界住它的亏格的质量，在亏格中每个自对偶格里找 \(n\) 个线性无关的短向量（[[successive-minima]]、[[siegel-mass-formula]]）。命题 (b) 在路线中以对偶的形式出现：若 Hermite 格包含自己的对偶，则对偶是整的，其最大斜率不超过 \(0\)，这给出目标格斜率的上界。记账中所说的 Hermite 格 \(N_u\)、\(R\) 更一般：它们是自守形式空间中的 \(\mathcal O_K\) 格，度量来自 Petersson 内积，也就是 Hermite 向量丛（[[petersson-inner-product]]、[[seven-inequalities]]）。
 
 ## 出处
 

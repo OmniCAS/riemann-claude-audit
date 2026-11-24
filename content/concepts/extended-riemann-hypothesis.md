@@ -14,7 +14,7 @@
 \]
 得到完备函数 \(\Lambda_K(s)\)。它亚纯延拓到全平面，在 \(s=0,1\) 处有单极点，并满足 \(\Lambda_K(s)=\Lambda_K(1-s)\)。其零点就是 \(\zeta_K\) 的非平凡零点，位于 \(0<\operatorname{Re}s<1\)。
 
-**扩展黎曼猜想**（extended Riemann hypothesis，简称 ERH）在数域的泽塔函数这一层次上断言，每个数域 \(K\) 的上述零点都满足 \(\operatorname{Re}s=\tfrac12\)。还可以对 \(K\) 的酉[[hecke-l-functions|赫克 \(L\) 函数]]提出同样的猜想。平凡特征对应 \(\zeta_K\)。再往外一层，可以对一般线性群上的酉尖[[automorphic-l-functions|自守 \(L\) 函数]]的标准非平凡零点提出临界线猜想。各层次的名称在文献中有不同用法，具体的函数族决定了陈述的范围。
+**扩展黎曼猜想**（extended Riemann hypothesis，简称 ERH）在数域的泽塔函数这一层次上断言，每个数域 \(K\) 的上述零点都满足 \(\operatorname{Re}s=\tfrac12\)。还可以对 \(K\) 的酉[[hecke-characters|赫克 \(L\) 函数]]提出同样的猜想。平凡特征对应 \(\zeta_K\)。再往外一层，可以对一般线性群上的酉尖[[automorphic-l-functions|自守 \(L\) 函数]]的标准非平凡零点提出临界线猜想。各层次的名称在文献中有不同用法，具体的函数族决定了陈述的范围。
 
 ## 证明
 

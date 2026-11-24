@@ -26,7 +26,7 @@ This function is multiplicative: \(P(p)=p-2\), and \(P(p^k)=p^{k-2}(p-1)^2\) for
 
 ## Intuition
 
-The conductor is the true modulus of a character. Prime factors of \(N\) that do not divide the conductor carry no information; they only make \(\chi\) vanish at their multiples. On the Galois side, the prime factors of the conductor are exactly the primes that ramify in the abelian field attached to \(\chi\) ([[abelian-fields-and-characters]]).
+The conductor is the true modulus of a character. Prime factors of \(N\) that do not divide the conductor carry no information; they only make \(\chi\) vanish at their multiples. On the Galois side, the prime factors of the conductor are exactly the primes that ramify in the abelian field attached to \(\chi\) ([[cyclotomic-fields]]).
 
 On the side of \(L\)-functions, the [[functional-equation-dirichlet|functional equation]] in its standard form is stated for primitive characters, and the \(N\) appearing in it is the conductor. The \(L\)-function of an imprimitive character differs from the primitive one by finitely many Euler factors, which vanish only on the imaginary axis; so the zeros in the critical strip, their multiplicities, and the symmetry of the zeros about the critical line are all inherited unchanged ([[l-function-imprimitive-factors]]).
 

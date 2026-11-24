@@ -38,7 +38,7 @@ The name suggests the Hasse–Weil bound; the content is a trivial proposition. 
 abbrev GlobalTheory.Published.UnusedSlot72 : Prop := True
 ```
 
-It lies in the namespace `GlobalTheory.Published`, so a count by name of “literature theorems cited by the development” includes it, yet its content is `True` {{status:code-review}}. Another example is the column-chain structure: its type allows the kernel maps to be zero, and the archive itself constructs an instance with zero kernels ([[column-chain-abstract]]) {{status:code-review}}. None of this affects the correctness of the final theorems in the sense of the kernel; it only shows that intermediate names cannot be read as classical theorems.
+It lies in the namespace `GlobalTheory.Published`, so a count by name of “literature theorems cited by the development” includes it, yet its content is `True` {{status:code-review}}. Another example is the column-chain structure: its type allows the kernel maps to be zero, and the archive itself constructs an instance with zero kernels ([[column-chain]]) {{status:code-review}}. None of this affects the correctness of the final theorems in the sense of the kernel; it only shows that intermediate names cannot be read as classical theorems.
 
 **What a build does establish.** In `src/Main.lean`, the type of `theorem riemannHypothesis : RiemannHypothesis := rhOfAll` is Mathlib's `RiemannHypothesis`; the build plus axiom check shows that this type has a proof term, provided the kernel is sound {{status:third-party}}.
 

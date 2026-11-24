@@ -147,14 +147,10 @@ steps:
   why:
     zh: 同一恒等式在宿主上的一般形式 ASK \(-\) MAIN = De。
     en: The general form of the same identity over a host, ASK \(-\) MAIN = De.
-- id: slope-record
-  why:
-    zh: 记账的数据：每个词的格、斜率、高度与局部项。
-    en: 'The data of the accounting: lattices, slopes, heights and local terms of every word.'
 - id: seven-inequalities
   why:
-    zh: 七个不等式把可除性与大小变成素数和的上界（Result 2）。
-    en: Seven inequalities turn divisibility and size into a bound for the sum over primes (Result 2).
+    zh: 七个不等式把可除性与大小变成素数和的上界。
+    en: Seven inequalities turn divisibility and size into a bound for the sum over primes.
 - id: main-term-cancellation
   why:
     zh: 主项完全抵消，这是方法能够成立的原因。

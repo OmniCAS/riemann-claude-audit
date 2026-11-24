@@ -69,8 +69,8 @@ None of the reconstructions that read the code finds the first accounting in the
 
 ## Where this is in the book
 
-- [The seven inequalities and the exponent one half](#/book/c-accounting): [[seven-inequalities]], [[eleven-size-hypotheses]], [[bookkeeping-lemma]], [[main-term-cancellation]], [[gap-error-bracket]], [[three-error-shapes]], [[engine-square-root-saving]].
-- The chain length and the ranks: [the chain of theta lifts](#/book/c-chain), [[rank-scale-relation]], [[numerical-profile]].
+- [The seven inequalities and the exponent one half](#/book/c-accounting): [[seven-inequalities]], [[bookkeeping-lemma]], [[bookkeeping-lemma]], [[main-term-cancellation]], [[three-error-shapes]], [[three-error-shapes]], [[three-error-shapes]].
+- The chain length and the ranks: [the chain of theta lifts](#/book/c-chain), [[rank-scale-relation]], [[rank-scale-relation]].
 - From the accounting to the window inequality at a point: [the excess and the bound at a point](#/book/x-excess), [[core-inequality]], [[window-inequality-at-point]]; the data at each scale: [host fields and the data at every scale of a window](#/book/h-hosts).
 - The idea in outline: [[iterated-lifts-multiplicity-idea]]; a figure of the error against the chain length: [a chain of theta lifts in place of multiplicity](#/ideas-chain-slopes).
 

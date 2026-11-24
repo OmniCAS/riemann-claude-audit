@@ -22,7 +22,7 @@
 \[
 N(\mathfrak a)\le\Bigl(\frac4\pi\Bigr)^{r_2}\frac{n!}{n^n}\sqrt{|d_K|}.
 \]
-因此类数有限（[[ideal-class-group]]）；又因左边至少为 \(1\)，\(\sqrt{|d_K|}\ge(\pi/4)^{r_2}n^n/n!\)，而 \(n\ge2\) 时右边大于 \(1\)，所以 \(K\neq\mathbb Q\) 时 \(|d_K|>1\)，即 \(\mathbb Q\) 的每个非平凡扩张都有分歧素数（[[discriminant-different]]）。
+因此类数有限（[[adeles-ideles]]）；又因左边至少为 \(1\)，\(\sqrt{|d_K|}\ge(\pi/4)^{r_2}n^n/n!\)，而 \(n\ge2\) 时右边大于 \(1\)，所以 \(K\neq\mathbb Q\) 时 \(|d_K|>1\)，即 \(\mathbb Q\) 的每个非平凡扩张都有分歧素数（[[discriminant-different]]）。
 
 ## 证明
 

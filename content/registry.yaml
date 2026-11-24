@@ -1727,33 +1727,11 @@ concepts:
   layer: part-chain
   kind: theorem
   status: mathlib
-  summary: 对奇素数 \(p\ne q\)，\((p/q)(q/p)=(-1)^{(p-1)(q-1)/4}\)，并有关于 \((-1/p)\) 与 (2/p) 的补充律。
+  summary: 对奇素数 \(p\ne q\)，\((p/q)(q/p)=(-1)^{(p-1)(q-1)/4}\)，并有关于 \((-1/p)\) 与 \((2/p)\) 的补充律。
   deps: [legendre-jacobi-symbol]
   sources: [标准教材, Mathlib legendreSym.quadratic_reciprocity]
   plan: 陈述互反律及补充律，以宿主事实 中 “\((p/d)=1\)” 的推导为例说明它在开发中的用法。
   spine: parts/03-accounting/14-inert.tex
-- id: class-number-formula-dirichlet
-  title: Dirichlet 类数公式
-  en: Dirichlet's class number formula
-  layer: part-chain
-  kind: theorem
-  status: classical
-  summary: 对二次域，\(L(1,\chi_D)\) 等于类数乘以由单位与判别式给出的显式因子，因此实特征的 \(L(1,\chi)\) 与类数相连。
-  deps: [quadratic-character-field, l-nonvanishing-re-one]
-  sources: [Davenport 2000]
-  plan: 陈述虚二次与实二次情形的类数公式，说明它与 Siegel 定理、例外零点及小类数问题的关系。
-  spine: parts/03-accounting/14-inert.tex
-- id: ideal-class-group
-  title: 理想类群与类数
-  en: The ideal class group and the class number
-  layer: part-chain
-  kind: definition
-  status: mathlib
-  summary: 分式理想模主理想得到有限的类群 Cl(K)，其阶为类数 \(h_K\)，度量 \(O_K\) 偏离唯一分解的程度。
-  deps: [ring-of-integers]
-  sources: [Neukirch 1999, Mathlib ClassGroup]
-  plan: 定义类群并用 Minkowski 界证明有限性，给出类数与分圆域加部、减部的初步例子。
-  spine: parts/03-accounting/12-background.tex
 - id: prime-splitting-ramification
   title: 素理想的分解与分歧
   en: Splitting and ramification of primes
@@ -1768,7 +1746,7 @@ concepts:
 - id: infinite-galois-theory
   title: 无限 Galois 理论与 Krull 拓扑
   en: Infinite Galois theory and the Krull topology
-  layer: part-chain
+  layer: part-inert
   kind: background
   status: mathlib
   summary: 无限 Galois 扩张的 Galois 群带 Krull 拓扑成为射有限群，闭子群与中间域一一对应。
@@ -1777,48 +1755,26 @@ concepts:
   plan: 介绍射有限群与 Krull 拓扑，陈述无限 Galois 基本定理，为连续上同调与 Galois 表示做准备。
   spine: parts/03-accounting/12-background.tex
 - id: decomposition-inertia-groups
-  title: 分解群与惯性群
-  en: Decomposition and inertia groups
+  title: 分解群、惯性群与 Frobenius 元
+  en: Decomposition groups, inertia groups and Frobenius elements
   layer: part-chain
   kind: definition
   status: classical
   summary: 在 Galois 扩张中，素理想的稳定子是分解群，其中作用于剩余域平凡的部分是惯性群，二者的商是剩余域的 Galois 群。
-  deps: [prime-splitting-ramification, infinite-galois-theory]
+  deps: [prime-splitting-ramification]
   sources: [Neukirch 1999]
   plan: 定义两种子群并证明正合列，说明开发用赋值子环定义 Dec(A)、Ine(A) 的方式与标准定义一致。
   spine: parts/03-accounting/12-background.tex
-- id: frobenius-element
-  title: Frobenius 元
-  en: Frobenius elements
-  layer: part-chain
-  kind: definition
-  status: classical
-  summary: 在 \(p\) 不分歧时，分解群由唯一的 Frobenius 元 \(\operatorname{Frob}_p\) 生成，它在剩余域上作用为 \(x\mapsto x^p\)，在交换扩张中只依赖于 \(p\)。
-  deps: [decomposition-inertia-groups]
-  sources: [Neukirch 1999]
-  plan: 定义 Frobenius 元及其共轭类，在分圆域中计算 \(\operatorname{Frob}_p=\sigma_p\)，说明宿主数据中 \(Fr_p\) 由 \((\mathbb{Z}/N)^{\times}\) 上的“Frobenius 单位”读出。
-  spine: parts/03-accounting/14-inert.tex
 - id: cyclotomic-fields
-  title: 分圆域
-  en: Cyclotomic fields
+  title: 分圆域与交换域
+  en: Cyclotomic and abelian fields
   layer: part-chain
   kind: definition
   status: mathlib
   summary: \(\mathbb{Q}(\zeta_N)\) 的 Galois 群同构于 \((\mathbb{Z}/N)^{\times}\)，素数 \(p\nmid N\) 的 Frobenius 是 \(\zeta\mapsto\zeta^p\)，其最大实子域为 \(\mathbb{Q}(\zeta_N)^+\)。
-  deps: [number-field, frobenius-element]
+  deps: [number-field, decomposition-inertia-groups]
   sources: [Washington 1997, Mathlib IsCyclotomicExtension]
   plan: 证明 \(\operatorname{Gal}(\mathbb{Q}(\zeta_N)/\mathbb{Q})\cong(\mathbb{Z}/N)^{\times}\) 与分解规律，说明 2 幂分圆域实子域 \(\mathbb{Q}(\zeta_{2^{e+2}})^+\) 在宿主框架中的角色。
-  spine: parts/03-accounting/12-background.tex
-- id: abelian-fields-and-characters
-  title: 交换域与 Dirichlet 特征
-  en: Abelian fields and Dirichlet characters
-  layer: part-chain
-  kind: theorem
-  status: classical
-  summary: \(\mathbb{Q}(\zeta_N)\) 的子域与 \((\mathbb{Z}/N)^{\times}\) 的子群 \(H\) 一一对应，\(\operatorname{Gal}(E/\mathbb{Q})\) 的特征就是核包含 \(H\) 的 Dirichlet 特征。
-  deps: [cyclotomic-fields, dirichlet-character]
-  sources: [Washington 1997]
-  plan: 说明子域 \(E=\mathbb{Q}(\zeta_N)^H\) 与特征群的对应、导子与判别式的关系，并以开发的 \(\chi\) 域 \(E_{\psi,e,q,d}\) 为例。
   spine: parts/03-accounting/12-background.tex
 - id: places-completions
   title: 位与完备化
@@ -1831,32 +1787,21 @@ concepts:
   sources: [Neukirch 1999, Mathlib NumberField.InfinitePlace]
   plan: 定义位与完备化，说明“乘积公式”与局部–整体原理的思想，为理想元做准备。
   spine: parts/03-accounting/12-background.tex
-- id: p-adic-numbers
-  title: \(p\) 进数
-  en: p-adic numbers
-  layer: part-chain
-  kind: definition
-  status: mathlib
-  summary: \(\mathbb{Q}_p\) 是 \(\mathbb{Q}\) 关于 \(p\) 进绝对值的完备化，\(\mathbb{Z}_p\) 是其赋值环，\(\mathbb{Z}_p^{\times}\) 是单位群。
-  deps: [places-completions]
-  sources: [标准教材, Mathlib Padic]
-  plan: 定义 \(\mathbb{Q}_p\) 与 \(\mathbb{Z}_p\)，介绍 Hensel 引理与单位群结构，说明 \(\mathbb{Z}_{\ell}(n)\) 与 \(\mathbb{Q}_{\ell}/\mathbb{Z}_{\ell}\) 系数的由来。
-  spine: parts/03-accounting/12-background.tex
 - id: local-fields
-  title: 局部域及其扩张
-  en: Local fields and their extensions
+  title: 局部域
+  en: Local fields
   layer: part-chain
   kind: background
   status: classical
-  summary: 非阿基米德局部域是 \(\mathbb{Q}_p\) 的有限扩张或 \(F_q((t))\)，其扩张由剩余次数与分歧指数刻画。
-  deps: [p-adic-numbers]
+  summary: 非阿基米德局部域是 \(\mathbb Q_p\) 的有限扩张或 \(\mathbb F_q((t))\)；它的不分歧扩张由剩余次数决定，一般扩张的次数是剩余次数与分歧指数之积。
+  deps: []
   sources: [Neukirch 1999]
   plan: 介绍局部域、整数环、一致化元与剩余域，计算不分歧扩张，说明开发中“\(E_w\cong\mathbb{Q}_p\)”这一条件的意义。
   spine: parts/03-accounting/12-background.tex
 - id: local-ramification
   title: 局部分歧：驯分歧与野分歧
   en: 'Local ramification: tame and wild'
-  layer: part-chain
+  layer: part-galois
   kind: background
   status: classical
   summary: 惯性群有正规的野惯性子群（pro-p），其商是驯惯性群 \(\cong\prod_{\ell\ne p}\mathbb{Z}_{\ell}(1)\)，驯分歧表示是野惯性作用平凡的表示。
@@ -1867,28 +1812,17 @@ concepts:
 - id: weil-group
   title: Weil 群
   en: The Weil group
-  layer: part-chain
+  layer: part-galois
   kind: definition
   status: classical
   summary: 局部域的 Weil 群 \(W_F\) 是 Galois 群中由 Frobenius 的整数次幂与惯性群生成的稠密子群，带更细的拓扑。
-  deps: [local-ramification, frobenius-element]
+  deps: [local-ramification, decomposition-inertia-groups]
   sources: [标准教材]
   plan: 定义 Weil 群及其拓扑，说明它是 Weil–Deligne 表示与局部 Langlands 对应的 Galois 侧。
   spine: parts/03-accounting/12-background.tex
-- id: local-class-field-theory
-  title: 局部类域论
-  en: Local class field theory
-  layer: part-chain
-  kind: theorem
-  status: classical
-  summary: 局部 Artin 映射给出 \(F^{\times}\) 的完备化与 \(\operatorname{Gal}(F^{ab}/F)\)（或 \(W_F^{ab}\) 与 \(F^{\times}\)）的同构，单位群对应惯性群。
-  deps: [weil-group, local-fields]
-  sources: [Neukirch 1999]
-  plan: 陈述局部互反律与范数群对应，说明开发中“局部 Artin 映射”的四条性质与它的唯一性证明。
-  spine: parts/03-accounting/12-background.tex
 - id: adeles-ideles
-  title: 理想元环与理想元群
-  en: Adeles and ideles
+  title: 理想元与类群
+  en: Adeles, ideles and class groups
   layer: part-chain
   kind: definition
   status: classical
@@ -1897,102 +1831,36 @@ concepts:
   sources: [Neukirch 1999, Cassels–Fröhlich 1967]
   plan: 定义理想元与理想元，证明 \(K\) 在 \(\mathbb{A}_K\) 中离散且余紧，说明有限理想元 \(\mathbb{A}_f\) 与自守形式定义域的关系。
   spine: parts/03-accounting/12-background.tex
-- id: idele-class-group
-  title: 理想元类群
-  en: The idele class group
-  layer: part-chain
-  kind: definition
-  status: classical
-  summary: \(C_K=\mathbb{A}_K^{\times}/K^{\times}\) 是整体类域论的“乘法群”，它的开子群商对应射线类群。
-  deps: [adeles-ideles, ideal-class-group]
-  sources: [Neukirch 1999]
-  plan: 定义理想元类群，说明它与类群、射线类群的关系，以及其上连续特征就是 Hecke 特征。
-  spine: parts/03-accounting/12-background.tex
-- id: ray-class-group
-  title: 射线类群
-  en: Ray class groups
-  layer: part-chain
-  kind: definition
-  status: classical
-  summary: 模 \(\mathfrak{m}\) 的射线类群是与 \(\mathfrak{m}\) 互素的分式理想模“\(\equiv1 \operatorname{mod} \mathfrak{m}\) 的全正主理想”，Dirichlet 特征是 \(\mathbb{Q}\) 上的射线类特征。
-  deps: [ideal-class-group, idele-class-group]
-  sources: [Neukirch 1999]
-  plan: 定义射线类群并说明 \(\mathbb{Q}\) 上的射线类群就是 \((\mathbb{Z}/N)^{\times}/\{\pm1\}\) 或 \((\mathbb{Z}/N)^{\times}\)，为射线类域做准备。
-  spine: parts/03-accounting/12-background.tex
 - id: hecke-characters
-  title: Hecke 特征
-  en: Hecke characters
+  title: Hecke 特征与 Hecke L 函数
+  en: Hecke characters and Hecke L-functions
   layer: part-chain
   kind: definition
   status: classical
   summary: Hecke 特征是理想元类群上的连续特征，等价地是带无穷部分的射线类特征，推广了 Dirichlet 特征。
-  deps: [idele-class-group, ray-class-group]
+  deps: [adeles-ideles]
   sources: [Neukirch 1999]
   plan: 定义 Hecke 特征、导子与酉性，说明开发中「Hecke 特征与极化对」的定义与此一致。
   spine: parts/03-accounting/12-background.tex
-- id: hecke-l-functions
-  title: Hecke L 函数与 Dedekind \(\zeta\)
-  en: Hecke L-functions and the Dedekind zeta function
-  layer: part-chain
-  kind: definition
-  status: classical
-  summary: Hecke L 函数是对 Hecke 特征的 Euler 乘积，平凡特征给出 Dedekind \(\zeta_K\)，它们都有亚纯延拓与函数方程。
-  deps: [hecke-characters, dirichlet-l-function]
-  sources: [Neukirch 1999]
-  plan: 定义 Hecke L 函数与 Dedekind \(\zeta\)，说明 \(\zeta_E\) 对交换域分解为 Dirichlet L 函数之积，以及它们的 RH 不在开发的陈述范围内。
-  spine: parts/03-accounting/12-background.tex
 - id: global-class-field-theory
-  title: 整体类域论
-  en: Global class field theory
+  title: 类域论
+  en: Class field theory
   layer: part-chain
   kind: theorem
   status: classical
   summary: 数域 \(K\) 的交换扩张与 \(C_K\) 的有限指数开子群一一对应，对应由整体 Artin 映射 \(C_K\to \operatorname{Gal}(K^{ab}/K)\) 实现。
-  deps: [idele-class-group, local-class-field-theory]
+  deps: [adeles-ideles]
   sources: [Neukirch 1999]
   plan: 陈述存在定理与互反律，说明整体 Artin 映射的四条刻画性质，以及开发中整体 Artin 映射作为文献输入 (L2) 的形式。
   spine: parts/03-accounting/12-background.tex
-- id: kronecker-weber
-  title: Kronecker–Weber 定理与 \(\mathbb{Q}\) 上的显式类域论
-  en: The Kronecker–Weber theorem and explicit class field theory over Q
-  layer: part-chain
-  kind: theorem
-  status: classical
-  summary: \(\mathbb{Q}\) 的每个交换扩张都含于某个分圆域，\(\mathbb{Q}\) 上的 Artin 映射就是 \((\mathbb{Z}/N)^{\times}\cong \operatorname{Gal}(\mathbb{Q}(\zeta_N)/\mathbb{Q})\)。
-  deps: [cyclotomic-fields, global-class-field-theory]
-  sources: [Washington 1997]
-  plan: 陈述定理并说明 \(\mathbb{Q}\) 上显式类域论，强调开发的宿主数据正是用 \((\mathbb{Z}/N)^{\times}\) 上的 Artin 映射读出惯性群与 Frobenius 元。
-  spine: parts/03-accounting/12-background.tex
-- id: hasse-norm-theorem
-  title: Hasse 范数定理
-  en: Hasse's norm theorem
-  layer: part-chain
-  kind: theorem
-  status: classical
-  summary: 在循环扩张中，处处局部为范数的元素是整体范数；对二次扩张即 \(a^{2}-\delta b^{2}\) 的局部–整体原理。
-  deps: [global-class-field-theory]
-  sources: [标准教材]
-  plan: 陈述定理与证明思路（循环群上同调），说明它在 Hermite 型分类与 (L5) 中的作用。
-  spine: parts/03-accounting/12-background.tex
-- id: hasse-minkowski
-  title: Hasse–Minkowski 定理
-  en: The Hasse–Minkowski theorem
-  layer: part-chain
-  kind: theorem
-  status: classical
-  summary: \(\mathbb{Q}\) 上（或数域上）的二次型表示 0 当且仅当它在每个完备化上表示 0，这是局部–整体原理的原型。
-  deps: [places-completions]
-  sources: [标准教材]
-  plan: 陈述定理并给出三元型的例子，为 Hermite 型的 Landherr 原理与开发中 “(HR)” 陈述做准备。
-  spine: parts/03-accounting/12-background.tex
 - id: hermitian-forms-local-global
-  title: Hermite 型的局部–整体原理
-  en: Local–global principles for Hermitian forms
+  title: 二次型与 Hermite 型的局部–整体原理
+  en: Local–global principles for quadratic and Hermitian forms
   layer: part-chain
   kind: theorem
   status: classical
   summary: 二次扩张 E/F 上的非退化 Hermite 型由维数、判别式（模范数）与各实位的符号差决定（Landherr），局部分类由 Jacobowitz 给出。
-  deps: [hasse-minkowski, hasse-norm-theorem, cm-fields]
+  deps: [hermitian-spaces, cm-fields, global-class-field-theory, local-fields, places-completions]
   sources: [标准教材]
   plan: 陈述 Landherr 定理与 Jacobowitz 的局部分类，说明开发用它推出“全正 a,b,n 有 a s \(\bar{s}+b t \bar{t}=n\)”这一陈述 (HR)。
   spine: parts/03-accounting/12-background.tex
@@ -2003,35 +1871,24 @@ concepts:
   kind: background
   status: classical
   summary: 椭圆曲线是带一个有理点的亏格 1 光滑射影曲线，其点构成交换群，Weierstrass 方程给出具体模型。
-  deps: [curves-over-finite-fields]
+  deps: []
   sources: [Silverman 2009]
   plan: 介绍 Weierstrass 方程、群律、同源与挠点，以及有限域上的点数（Hasse 界）。
-  spine: parts/04-finite/16-background.tex
-- id: elliptic-curves-over-c
-  title: \(\mathbb{C}\) 上的椭圆曲线、格与 \(j\) 不变量
-  en: Elliptic curves over C, lattices and the j-invariant
-  layer: part-chain
-  kind: background
-  status: classical
-  summary: \(\mathbb{C}\) 上的椭圆曲线都同构于 \(\mathbb{C}/\Lambda\)，\(j\) 不变量把同构类参数化为上半平面模 \(\mathrm{SL}_2(\mathbb{Z})\)。
-  deps: [elliptic-curves]
-  sources: [Silverman 2009]
-  plan: 用 Weierstrass \(\wp\) 函数建立 \(\mathbb{C}/\Lambda\) 与椭圆曲线的对应，定义 \(j\) 函数，为复乘与模形式做准备。
-  spine: parts/04-finite/16-background.tex
+  spine: parts/03-accounting/12-background.tex
 - id: modular-forms
   title: 模形式
   en: Modular forms
   layer: part-chain
   kind: definition
   status: classical
-  summary: 权 \(k\) 水平 \(N\) 的模形式是上半平面上满足 \(f(\gamma z)=(cz+d)^k\) f(z) 并在尖点全纯的函数，由 \(q\) 展开系数编码算术信息。
-  deps: [elliptic-curves-over-c]
+  summary: 权 \(k\)、水平 \(N\) 的模形式是上半平面上满足 \(f(\gamma z)=(cz+d)^kf(z)\) 并在尖点全纯的函数，\(q\) 展开的系数编码算术信息。
+  deps: [elliptic-curves]
   sources: [标准教材]
   plan: 定义模形式与 \(q\) 展开，给出 Eisenstein 级数与判别式 \(\Delta\) 的例子，说明维数有限。
   spine: parts/03-accounting/12-background.tex
 - id: theta-series
-  title: \(\theta\) 级数
-  en: Theta series
+  title: theta 级数与格的 theta 函数
+  en: Theta series and theta functions of lattices
   layer: part-chain
   kind: definition
   status: classical
@@ -2043,7 +1900,7 @@ concepts:
 - id: finite-group-characters
   title: 有限群的特征理论
   en: Character theory of finite groups
-  layer: part-chain
+  layer: part-galois
   kind: background
   status: classical
   summary: 有限群的复表示由特征决定，不可约特征构成类函数空间的标准正交基。
@@ -2058,14 +1915,14 @@ concepts:
   kind: theorem
   status: classical
   summary: 紧群 U(n) 的不可约表示由最高权参数化，限制到 \(U(n-1)\) 时按交错的最高权无重数分解。
-  deps: [finite-group-characters]
+  deps: []
   sources: [标准教材, 公告 item 7]
   plan: 陈述 Weyl 特征公式与 Gelfand–Tsetlin 分支律，说明公告中“交错权”与开发 Harish-Chandra 参数“交错的半整数与整数”的背景。
   spine: parts/03-accounting/12-background.tex
 - id: smooth-representations
   title: 光滑表示与容许表示
   en: Smooth and admissible representations
-  layer: part-chain
+  layer: part-galois
   kind: definition
   status: classical
   summary: \(p\) 进群的表示称为光滑的，若每个向量被某个开紧子群固定；若每个开紧子群的不动向量有限维，则称容许。
@@ -2076,7 +1933,7 @@ concepts:
 - id: parabolic-induction
   title: 抛物诱导与 Jacquet 模
   en: Parabolic induction and Jacquet modules
-  layer: part-chain
+  layer: part-galois
   kind: definition
   status: classical
   summary: 正规化抛物诱导把 Levi 子群的表示 \(\sigma_1\otimes\dots\otimes\sigma_r\) 送到 \(\mathrm{GL}_n\) 的表示 \(\sigma_1\times\dots\times\sigma_r\)，Jacquet 函子是它的左伴随，二者都保持有限长度。
@@ -2087,7 +1944,7 @@ concepts:
 - id: cuspidal-representations-local
   title: 尖表示与尖支集
   en: Cuspidal representations and cuspidal support
-  layer: part-chain
+  layer: part-galois
   kind: definition
   status: classical
   summary: 所有真 Jacquet 模为零的不可约表示称为尖的，每个不可约表示都是某个尖表示乘积的子商，其尖支集唯一确定。
@@ -2098,7 +1955,7 @@ concepts:
 - id: bernstein-zelevinsky-geometric-lemma
   title: Bernstein–Zelevinsky 几何引理
   en: The Bernstein–Zelevinsky geometric lemma
-  layer: part-chain
+  layer: part-galois
   kind: theorem
   status: classical
   summary: 诱导表示的 Jacquet 模有一个按双陪集指标的滤链，其逐次商仍是诱导表示，是计算合成因子的基本工具。
@@ -2109,7 +1966,7 @@ concepts:
 - id: zelevinsky-segments
   title: Zelevinsky 片段与分类
   en: Zelevinsky segments and the classification
-  layer: part-chain
+  layer: part-galois
   kind: theorem
   status: classical
   summary: 片段是尖表示的一串扭 \([\rho,\rho\nu,\dots,\rho\nu^{l-1}]\)，不可约表示与多重片段一一对应，表示环同构于片段上的多项式环。
@@ -2120,7 +1977,7 @@ concepts:
 - id: generic-representations
   title: 一般表示与 Whittaker 模型
   en: Generic representations and Whittaker models
-  layer: part-chain
+  layer: part-galois
   kind: definition
   status: classical
   summary: 有非零 Whittaker 泛函的不可约表示称为一般的，Whittaker 模型唯一，一般表示是互不连接片段表示的乘积。
@@ -2131,7 +1988,7 @@ concepts:
 - id: rankin-selberg-local-factors
   title: Rankin–Selberg 局部因子
   en: Rankin–Selberg local factors
-  layer: part-chain
+  layer: part-galois
   kind: definition
   status: classical
   summary: 对 \(\mathrm{GL}_m\times \mathrm{GL}_n\) 的不可约表示对，Rankin–Selberg 积分定义 \(L(s,\pi\times\sigma)\) 与 \(\varepsilon(s,\pi\times\sigma,\psi)\)，是局部 Langlands 对应的刻画工具。
@@ -2142,7 +1999,7 @@ concepts:
 - id: speh-representations
   title: Speh 表示
   en: Speh representations
-  layer: part-chain
+  layer: part-galois
   kind: definition
   status: classical
   summary: Speh 表示是离散序列表示 \(\delta\) 的 Zelevinsky 型阶梯乘积的唯一不可约商，整体上对应 Moeglin–Waldspurger 剩余谱，记作 \(\delta[t]\)。
@@ -2153,7 +2010,7 @@ concepts:
 - id: real-reductive-groups
   title: 实约化群
   en: Real reductive groups
-  layer: part-chain
+  layer: part-archimedean
   kind: background
   status: classical
   summary: 实约化群 \(G(\mathbb{R})\) 有极大紧子群 \(K\) 与 Cartan 分解，其不可约酉表示通过 \((\mathfrak{g},K)\) 模代数地研究。
@@ -2164,7 +2021,7 @@ concepts:
 - id: harish-chandra-modules
   title: \((\mathfrak{g},K)\) 模与 Harish-Chandra 模
   en: (g,K)-modules and Harish-Chandra modules
-  layer: part-chain
+  layer: part-archimedean
   kind: definition
   status: classical
   summary: 酉表示的 \(K\) 有限向量构成 \((\mathfrak{g},K)\) 模，容许且有限生成的称为 Harish-Chandra 模，它们的系数是解析的。
@@ -2175,7 +2032,7 @@ concepts:
 - id: infinitesimal-character
   title: 无穷小特征
   en: Infinitesimal characters
-  layer: part-chain
+  layer: part-archimedean
   kind: definition
   status: classical
   summary: 泛包络代数中心在不可约表示上按标量作用，由 Harish-Chandra 同构记为 Weyl 群轨道中的一个参数，正则代数自守表示的无穷小特征是整的且正则。
@@ -2186,7 +2043,7 @@ concepts:
 - id: discrete-series
   title: 离散序列
   en: Discrete series
-  layer: part-chain
+  layer: part-archimedean
   kind: theorem
   status: classical
   summary: 当 \(G\) 有紧 Cartan 子群时存在离散序列表示，它们由正则的 Harish-Chandra 参数 \(\lambda\) 参数化，特征由 Harish-Chandra 公式给出。
@@ -2194,91 +2051,47 @@ concepts:
   sources: [Harish-Chandra 1966]
   plan: 陈述 Harish-Chandra 的存在与分类定理，给出 \(\mathrm{SL}_2(\mathbb{R})\) 的例子，说明开发对 U(p,q) 形式化的 (L107)–(L113)。
   spine: parts/05-archimedean/19-background.tex
-- id: adelic-groups
-  title: 理想元群与算术商
-  en: Adelic groups and arithmetic quotients
-  layer: part-chain
-  kind: background
-  status: classical
-  summary: 约化群 \(G\) 的理想元点 \(G(\mathbb{A})\) 含离散子群 G(F)，商 \(G(F)\backslash G(\mathbb{A})\) 在去掉中心后体积有限，是自守形式的定义域。
-  deps: [adeles-ideles]
-  sources: [标准教材]
-  plan: 介绍 \(G(\mathbb{A})\)、开紧子群与算术商，说明 \(\mathrm{GL}_n\) 与酉群的情形及有限体积（约化理论）。
-  spine: parts/03-accounting/12-background.tex
 - id: automorphic-forms-adelic
-  title: 自守形式
-  en: Automorphic forms
+  title: 自守形式与自守表示
+  en: Automorphic forms and automorphic representations
   layer: part-chain
   kind: definition
   status: classical
   summary: 自守形式是 \(G(F)\backslash G(\mathbb{A})\) 上光滑、\(K\) 有限、\(Z(\mathfrak{g})\) 有限且中等增长的函数（Borel–Jacquet），尖形式是所有常数项为零的自守形式。
-  deps: [adelic-groups, harish-chandra-modules]
+  deps: [modular-forms]
   sources: [Borel–Jacquet 1979]
   plan: 给出 Borel–Jacquet 定义与尖性条件，说明开发中「开发中的尖自守表示」的定义（光滑、中等增长的尖形式空间）与之一致。
-  spine: parts/05-archimedean/19-background.tex
-- id: cuspidal-automorphic-representations
-  title: 尖自守表示
-  en: Cuspidal automorphic representations
-  layer: part-chain
-  kind: definition
-  status: classical
-  summary: 尖自守表示是尖形式空间中不可约的 \((\mathfrak{g},K\infty)\times G(\mathbb{A}_f)\) 子表示，\(L^{2}_{\mathrm{cusp}}\) 离散分解且每个分量的重数有限。
-  deps: [automorphic-forms-adelic]
-  sources: [标准教材]
-  plan: 定义尖自守表示与局部分量，陈述 \(L^{2}_{\mathrm{cusp}}\) 的离散分解（Gelfand–Piatetski-Shapiro），对照 (L153)(L154)。
   spine: parts/05-archimedean/19-background.tex
 - id: reduction-theory
   title: 约化理论与 Siegel 集
   en: Reduction theory and Siegel sets
-  layer: part-chain
+  layer: part-literature
   kind: theorem
   status: classical
   summary: 有限个 Siegel 集覆盖算术商，尖形式在 Siegel 集上速降，这控制 theta 积分与 Eisenstein 级数的收敛。
-  deps: [adelic-groups]
+  deps: [automorphic-forms-adelic]
   sources: [标准教材]
   plan: 陈述 Borel 的约化理论、高度函数比较与尖形式的衰减，对照 (L150)(L152)(L161)。
   spine: parts/03-accounting/12-background.tex
-- id: eisenstein-series-adelic
-  title: 整体 Eisenstein 级数
-  en: Adelic Eisenstein series
-  layer: part-chain
-  kind: definition
-  status: classical
-  summary: 由抛物诱导表示中的截面平均得到的 Eisenstein 级数在右半平面收敛、亚纯延拓并满足函数方程（Langlands）。
-  deps: [automorphic-forms-adelic, parabolic-induction]
-  sources: [标准教材]
-  plan: 定义 Eisenstein 级数与常数项，陈述 Langlands 的延拓与函数方程，为 Siegel Eisenstein 级数做准备。
-  spine: parts/03-accounting/12-background.tex
-- id: periods-ggp
-  title: Gan–Gross–Prasad 周期
-  en: Gan–Gross–Prasad periods
-  layer: part-chain
-  kind: background
-  status: classical
-  summary: GGP 猜想把 \(U(n)\times U(n+1)\) 或 SO 上的周期积分非零与中心 \(L\) 值、局部 Hom 空间的交错条件联系起来，酉群情形已大体证明。
-  deps: [automorphic-forms-adelic, weyl-character-branching]
-  sources: [标准教材, 公告 item 7]
-  plan: 陈述局部与整体 GGP，解释公告中“周期为 GGP 周期，取值 0,1 意味着交错权”的说法（本站未核验）。
-  spine: parts/03-accounting/12-background.tex
 - id: bessel-periods
-  title: Bessel 周期
-  en: Bessel periods
+  title: Bessel 周期与 GGP 周期
+  en: Bessel and Gan–Gross–Prasad periods
   layer: part-chain
   kind: definition
   status: classical
   summary: Bessel 周期是沿 Bessel 子群（幂幺根与较小酉群的半直积）对自守形式与特征的积分，是 GGP 周期的一般形式。
-  deps: [periods-ggp]
+  deps: [automorphic-forms-adelic, weyl-character-branching]
   sources: [标准教材, 文献归属笔记]
   plan: 定义 Bessel 子群与 Bessel 周期，说明开发“Bessel 恒等式 (BI)”要求储存的泛函与基本 Bessel 泛函只差等距与非零常数。
   spine: parts/03-accounting/12-background.tex
 - id: automorphic-l-functions
   title: 自守 \(L\) 函数
   en: Automorphic L-functions
-  layer: part-chain
+  layer: part-galois
   kind: background
   status: classical
   summary: \(\mathrm{GL}_n\) 尖表示的标准 \(L\) 函数与 Rankin–Selberg L 函数有整体积分表示、亚纯延拓与函数方程（Godement–Jacquet、Jacquet–Piatetski-Shapiro–Shalika）。
-  deps: [cuspidal-automorphic-representations, rankin-selberg-local-factors]
+  deps: [automorphic-forms-adelic, rankin-selberg-local-factors]
   sources: [标准教材]
   plan: 介绍标准 \(L\) 函数与 Rankin–Selberg L 函数，说明自守 \(L\) 函数的 GRH 不在开发陈述的范围内。
   spine: parts/03-accounting/12-background.tex
@@ -2300,63 +2113,41 @@ concepts:
   kind: theorem
   status: classical
   summary: 亏格内各类按 1/|Aut| 加权的总和（质量）等于局部密度之积与 \(L\) 值的显式乘积。
-  deps: [genus-and-class, hecke-l-functions]
-  sources: [标准教材, 公告 item 9, 公告]
+  deps: [genus-and-class, hecke-characters, definite-unitary-groups]
+  sources: [Prasad 1989, Gross 1997]
   plan: 陈述定号二次型与 Hermite 型的质量公式，说明公告提到用 Siegel 质量证明可除性，以及开发中质量比 (MV) 与亏格质量 (GM) 陈述的角色。
   spine: parts/03-accounting/12-background.tex
-- id: lattice-neighbours
-  title: Kneser 邻格方法
-  en: Kneser's neighbour method
-  layer: part-chain
-  kind: method
-  status: classical
-  summary: 两个格若交为二者的指数 \(p\) 子格则称 \(p\) 邻格，亏格中的类可由逐次取邻格枚举，对应 Hecke 算子。
-  deps: [genus-and-class]
-  sources: [标准教材]
-  plan: 介绍邻格与 Hecke 算子的对应，说明它在定号酉群上构造自守形式与 Hecke 本征系的作用。
-  spine: parts/03-accounting/12-background.tex
 - id: hermitian-spaces
-  title: Hermite 空间与斜 Hermite 空间
-  en: Hermitian and skew-Hermitian spaces
+  title: Hermite 空间与酉群
+  en: Hermitian spaces and unitary groups
   layer: part-chain
   kind: definition
   status: classical
-  summary: CM 域 \(E\) 上的 Hermite 空间 \((X,\langle,\rangle)\) 与斜 Hermite 空间 \((W,\langle,\rangle)\) 的张量积是辛空间，这是酉对偶对的来源。
-  deps: [cm-fields, hermitian-forms-local-global]
+  summary: CM 域 \(E\) 上的 Hermite 空间 \((V,h)\) 与斜 Hermite 空间的张量积是辛空间，这是酉对偶对的来源；\(V\) 的等距群是酉群。
+  deps: [cm-fields]
   sources: [标准教材]
   plan: 定义 Hermite 与斜 Hermite 空间、判别式与局部不变量，说明 \(X\otimes W\) 的辛结构与开发中“Gram 矩阵为 \(\delta\cdot1\) 的斜 Hermite 空间”。
   spine: parts/03-accounting/12-background.tex
-- id: unitary-groups
-  title: 酉群
-  en: Unitary groups
-  layer: part-chain
-  kind: definition
-  status: classical
-  summary: 酉群 U(X) 是 E/F 上 Hermite 空间的等距群，在 \(E\) 中分裂的位处同构于 \(\mathrm{GL}_n\)，在惰性位处是非分裂的局部酉群。
-  deps: [hermitian-spaces]
-  sources: [标准教材]
-  plan: 定义酉群及其在分裂、惰性、分歧位的局部结构，说明 \(U(E_v^+)\cong \mathrm{GL}_n(E_w)\) 在分裂位处的使用。
-  spine: parts/03-accounting/12-background.tex
 - id: definite-unitary-groups
-  title: 全定号酉群
+  title: 全定酉群
   en: Totally definite unitary groups
   layer: part-chain
   kind: definition
   status: classical
   summary: 在每个无穷位都紧的酉群称为全定号的，其自守形式是有限个亏格类上的函数，theta 积分化为有限和。
-  deps: [unitary-groups, genus-and-class]
+  deps: [hermitian-spaces, cm-fields]
   sources: [标准教材, 文献归属笔记]
   plan: 定义全定号酉群，说明其存在条件（\(E/E^+\) 不分歧、\([E^+:\mathbb{Q}]\) 的奇偶），解释为什么在它们上面一切收敛问题都转移到 Eisenstein 级数一侧。
   spine: parts/03-accounting/12-background.tex
   core: true
 - id: automorphic-forms-definite-unitary
-  title: 定号酉群上的自守形式
-  en: Automorphic forms on definite unitary groups
+  title: 定酉群上的自守形式与 Hecke 算子
+  en: Automorphic forms and Hecke operators on definite unitary groups
   layer: part-chain
   kind: background
   status: classical
   summary: 定号酉群的自守形式是 \(U(F)\backslash U(\mathbb{A}_f)/K\) 这一有限集合上的函数，Hecke 算子由邻格对应给出，权由紧群的有限维表示给出。
-  deps: [definite-unitary-groups, lattice-neighbours, weyl-character-branching]
+  deps: [definite-unitary-groups, weyl-character-branching]
   sources: [标准教材]
   plan: 说明定号酉群上自守形式、权与 Hecke 算子的具体模型，对照开发“列链”中类集合与稳定子的读法。
   spine: parts/03-accounting/12-background.tex
@@ -2367,31 +2158,9 @@ concepts:
   kind: definition
   status: classical
   summary: 在倍化酉群 \(U(V\oplus-V)\) 的 Siegel 抛物子群上诱导的 Eisenstein 级数，是 Siegel–Weil 公式与倍化方法的核心对象。
-  deps: [eisenstein-series-adelic, unitary-groups]
+  deps: [hermitian-spaces]
   sources: [标准教材]
   plan: 定义 Siegel Eisenstein 级数与退化主序列，陈述其延拓与极点（Kudla–Rallis、Tan），并说明开发中“单极点”槽位是平凡命题。
-  spine: parts/03-accounting/12-background.tex
-- id: heisenberg-stone-von-neumann
-  title: Heisenberg 群与 Stone–von Neumann 定理
-  en: The Heisenberg group and the Stone–von Neumann theorem
-  layer: part-chain
-  kind: theorem
-  status: classical
-  summary: 对给定的非平凡中心特征 \(\psi\)，Heisenberg 群恰有一个不可约光滑表示，辛群通过它射影地作用。
-  deps: []
-  sources: [标准教材]
-  plan: 定义 Heisenberg 群与其表示，证明 Stone–von Neumann 定理的唯一性部分，引出亚辛群，对照 (L134)。
-  spine: parts/03-accounting/12-background.tex
-- id: metaplectic-group
-  title: 亚辛群
-  en: The metaplectic group
-  layer: part-chain
-  kind: definition
-  status: classical
-  summary: 辛群的二重覆盖 Mp(W) 是使 Stone–von Neumann 给出的射影表示成为真表示的群。
-  deps: [heisenberg-stone-von-neumann]
-  sources: [标准教材]
-  plan: 定义亚辛群与它的局部与整体形式，说明在酉对偶对上它可以分裂（Kudla）。
   spine: parts/03-accounting/12-background.tex
 - id: weil-representation
   title: Weil 表示
@@ -2400,22 +2169,10 @@ concepts:
   kind: definition
   status: classical
   summary: Weil 表示是亚辛群在 Schwartz 函数空间上的酉表示，其限制到对偶对 \(G\times G'\) 上给出 theta 对应。
-  deps: [metaplectic-group]
+  deps: []
   sources: [标准教材]
   plan: 定义 Weil 表示（振荡表示）及其公式，给出 \(\mathrm{SL}_2\) 的例子，说明它与 \(\theta\) 级数模性的关系，对照 (L127)(L131)(L136)。
   spine: parts/03-accounting/12-background.tex
-- id: schrodinger-fock-models
-  title: Schrödinger 模型与 Fock 模型
-  en: Schrödinger and Fock models
-  layer: part-chain
-  kind: definition
-  status: classical
-  summary: Weil 表示可以在 Lagrange 子空间上的 Schwartz 函数（Schrödinger 模型）或多项式空间（Fock 模型）上实现，后者便于阿基米德计算。
-  deps: [weil-representation]
-  sources: [标准教材]
-  plan: 给出两种模型与它们之间的交织，说明开发中局部 theta 关系用 Schrödinger 模型 \(S(M_{n\times d}(E_w))\) 表述。
-  spine: parts/03-accounting/12-background.tex
-  code: [src/Formalism/FockGram]
 - id: reductive-dual-pairs
   title: 约化对偶对
   en: Reductive dual pairs
@@ -2423,7 +2180,7 @@ concepts:
   kind: definition
   status: classical
   summary: 辛群中互为中心化子的一对约化子群 \((G,G')\)，例如酉对偶对 (U(X),U(W)) 与 (O(V),Sp(W))。
-  deps: [metaplectic-group, unitary-groups]
+  deps: [weil-representation, hermitian-spaces]
   sources: [标准教材]
   plan: 定义对偶对与 Howe 的分类，说明酉对偶对来自 \(X\otimes W\) 的辛结构。
   spine: parts/03-accounting/12-background.tex
@@ -2433,8 +2190,8 @@ concepts:
   layer: part-chain
   kind: definition
   status: classical
-  summary: 对不可约表示 \(\pi\) of G，Weil 表示的最大 \(\pi\) 迷向商为 \(\pi\otimes\Theta(\pi)\)，\(\Theta(\pi)\) 的唯一不可约商（若存在）称为 \(\theta(\pi)\)。
-  deps: [reductive-dual-pairs, smooth-representations]
+  summary: 对 \(G\) 的不可约光滑表示 \(\pi\)，Weil 表示的最大 \(\pi\) 迷向商为 \(\pi\otimes\Theta(\pi)\)；\(\Theta(\pi)\) 的唯一不可约商（若存在）记作 \(\theta(\pi)\)，Howe 对偶说 \(\pi\mapsto\theta(\pi)\) 是单射。
+  deps: [reductive-dual-pairs]
   sources: [标准教材]
   plan: 定义大 theta 与小 theta，给出分裂位处 \(\mathrm{GL}_n\times \mathrm{GL}_d\) 的例子，说明开发局部条件“存在非零交织算子”比 Howe 对偶弱。
   spine: parts/03-accounting/13-chain.tex
@@ -2444,23 +2201,12 @@ concepts:
   layer: part-chain
   kind: definition
   status: classical
-  summary: 整体 theta 提升把 \(G\) 上的尖形式 \(f\) 送到 \(\theta(f,\varphi)(h)=\int_{G(F)\backslash G(\mathbb{A})}\theta_{\varphi}(g,h)f(g)dg\)，定号情形下是对类集合的有限加权和。
+  summary: 整体 theta 提升把 \(G\) 上的尖形式 \(f\) 送到 \(\theta(f,\varphi)(h)=\int_{G(F)\backslash G(\mathbb A)}\theta_\varphi(g,h)\overline{f(g)}\,dg\)，定号情形下是对类集合的有限加权和。
   deps: [weil-representation, automorphic-forms-adelic, local-theta-correspondence]
   sources: [标准教材, 文献归属笔记, 代码地图导读]
   plan: 定义 theta 核与整体提升，说明定号酉群上它是“以 1/|Aut| 加权的有限和”，与开发列链一步算子 \(K_i\) 的形状一致（一种解读）。
   spine: parts/03-accounting/12-background.tex
   core: true
-- id: theta-integrals-convergence
-  title: theta 积分的收敛（Weil 范围）
-  en: Convergence of theta integrals (Weil's range)
-  layer: part-chain
-  kind: theorem
-  status: classical
-  summary: 在 Weil 收敛范围内 theta 积分绝对收敛，若群在无穷处紧，则商紧、积分为有限和，不存在收敛问题。
-  deps: [global-theta-lift, reduction-theory]
-  sources: [Weil 1965]
-  plan: 陈述 Weil 的收敛判据，说明定号情形的优点，对照 (L129)。
-  spine: parts/03-accounting/12-background.tex
 - id: siegel-weil-formula
   title: Siegel–Weil 公式
   en: The Siegel–Weil formula
@@ -2473,36 +2219,25 @@ concepts:
   plan: 陈述收敛范围与正则化的 Siegel–Weil 公式（Kudla–Rallis、Ichino），说明开发 (L128)(L138)(L140)(L142) 的不同版本与“定号情形因子 1 或 2”。
   spine: parts/03-accounting/12-background.tex
   core: true
-- id: doubling-method
-  title: 倍化方法（Piatetski-Shapiro–Rallis）
-  en: The doubling method (Piatetski-Shapiro–Rallis)
-  layer: part-chain
-  kind: method
-  status: classical
-  summary: 把 \(G\times G\) 嵌入倍化群并对 Siegel Eisenstein 级数积分，得到 \(\langle f_1,f_2\rangle\) 乘以标准 \(L\) 函数的积分表示。
-  deps: [siegel-eisenstein-series, automorphic-l-functions]
-  sources: [标准教材]
-  plan: 推导倍化积分的展开与不分歧计算 \(L(s+1/2,\pi)L(s+1/2,\pi^{\vee})/d(s)\)，说明开发 (L123) 中含一个平凡合取项。
-  spine: parts/03-accounting/12-background.tex
 - id: rallis-inner-product-formula
-  title: Rallis 内积公式
-  en: The Rallis inner product formula
+  title: 倍化方法与 Rallis 内积公式
+  en: The doubling method and the Rallis inner product formula
   layer: part-chain
   kind: theorem
   status: classical
   summary: theta 提升的 Petersson 范数等于倍化 \(\zeta\) 积分在特定点的值，因此提升非零当且仅当某个 \(L\) 值（及局部因子）非零。
-  deps: [doubling-method, siegel-weil-formula]
+  deps: [siegel-weil-formula, siegel-eisenstein-series, global-theta-lift]
   sources: [Rallis 1984, 公告 item 12, 文献归属笔记]
   plan: 由 seesaw 与 Siegel–Weil 推导 Rallis 内积公式，说明它在稳定范围内给出 theta 提升非零，以及开发 (L130) 与公告第 12 条“Rallis”的关系。
   spine: parts/03-accounting/12-background.tex
   core: true
 - id: theta-towers-stable-range
-  title: Rallis 塔与稳定范围
-  en: Rallis towers and the stable range
+  title: Witt 塔与稳定范围
+  en: Witt towers and the stable range
   layer: part-chain
   kind: theorem
   status: classical
-  summary: 沿 Witt 塔逐次增加双曲平面，theta 提升最终非零（Rallis），在稳定范围 \(\dim W\gg \dim\) X 内提升总是非零。
+  summary: 沿 Witt 塔逐次增加双曲平面，theta 提升最终非零（Rallis）；在 \(p\) 进域上的稳定范围内每个不可约表示都出现。全定的对在有限位处满足稳定条件，在实位处是紧对，只有满足权条件的表示出现。
   deps: [rallis-inner-product-formula]
   sources: [Rallis 1984]
   plan: 陈述 Rallis 塔性质与守恒关系，说明开发“theta 积分在塔中一致”的输入 \(h_A\) 中去掉双曲平面的步进关系。
@@ -2513,113 +2248,44 @@ concepts:
   layer: part-chain
   kind: background
   status: classical
-  summary: 把 theta 提升沿一串酉群 \(U(X_0)\to U(X_1)\to\dots\to U(X_m)\) 迭代，每一步在 Arthur 参数上加入一个 Speh 型块；“每一步赢得一阶重数”的解读未经核验。
-  deps: [global-theta-lift, theta-towers-stable-range, speh-representations]
+  summary: 把全定酉群之间的提升沿秩递增的塔复合 \(m\) 次：每次提升是一个矩阵，矩阵元是格对的 theta 函数在原点的导数，链是这些矩阵的乘积，可除性的指数沿链相加。把这些提升读成 Weil 表示的 theta 提升需要核的认同，代码中没有写出，相应的陈述都是条件陈述。
+  deps: [global-theta-lift, theta-towers-stable-range]
   sources: [公告 item 8]
   plan: 说明迭代提升在 Arthur 参数上的效果 \(\pi\mapsto\pi\boxplus\mu_j[t]\)，对照开发“列链”的抽象模型，并强调“赢得重数”这一解读未经核验。
   spine: parts/03-accounting/12-background.tex
-- id: frame
-  title: 框架
-  en: Frames
-  layer: part-chain
-  kind: definition
-  status: definition
-  summary: 框架由整数 \(e\ge0\)、阶为 ord 的有限交换群 \(A\)、满同态 \(h:A\to(\mathbb{Z}/2^{e+2})^{\times}/\{\pm1\}\) 与使 \(h\) 在 \(\langle a_0\rangle\) 上单射的 \(a_0\) 组成，Galois 模型为 \(GG=\{\pm1\}^{2}\times A\)。
-  deps: [cyclotomic-fields, character-orthogonality]
-  sources: [Adriazola 2026 §9.3]
-  plan: 给出定义、加法模型 \(E_0\times A\) 与其中的特殊元素（复共轭、\(\Phi\)、top、thick），说明 \(\vartheta_q\)、\(\vartheta_d\) 在宿主中对应 Jacobi 符号 (·/q)、(·/d)。
-  spine: parts/08-hosts/32-hosts.tex
-  code: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ZsmulGeneratorEqZeroOfProjection.lean, src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/FrameFacts.lean]
-- id: scale
-  title: 尺度
-  en: Scales
-  layer: part-chain
-  kind: definition
-  status: definition
-  summary: 尺度是三元组 \((x,\varepsilon,J)\)（\(x>1\)、\(0<\varepsilon<1/52\)、\(J\ge1\)），导出 \(L=x^{\varepsilon}\)、\(b=e^L\)、\(a=xb\)、\(X'=\exp(x^{\varepsilon/3})\)、\(b'=a/X'\)、\(\delta_1=x^{-\varepsilon/8}\) 等。
-  deps: []
-  sources: [Adriazola 2026 §9.1]
-  plan: 给出定义与全部导出量，用一张表列出 \(x=10^3\)、\(\varepsilon=1/100\) 时各量的数量级，说明 \(a\) 进入主项 \(\mathrm{MAIN}=a(\log a-1-\gamma+\dots)\)。
-  spine: parts/03-accounting/13-chain.tex
-  code: [src/Formalism/LocalRingCardinality/DataParams₂.lean]
-- id: rank-vector
-  title: 秩向量
-  en: Rank vectors
-  layer: part-chain
-  kind: definition
-  status: definition
-  summary: 秩向量在框架之上加上整数 k,m,t（k,m 偶、\(t\) 奇），满足 \(2\le m\)、\(m+3\le k\)、\(k+m+4\le t\)、\(3m<t\)、\(m\le2n\le k\) 与 \(m^{2}\le k+m(t+1)\)，并导出 \(f=2n\)、\(N(j)=k+j(t+1)\) 与签名 \((k+j-1,m-j)\)。
-  deps: [frame, scale]
-  sources: [Adriazola 2026 §9.1]
-  plan: 给出定义与导出秩，说明 \(N(0)<N(1)<\dots<N(m)\) 每步增加 t+1，对应酉群秩的增长。
-  spine: parts/03-accounting/13-chain.tex
-  code: [src/Formalism/LocalRingCardinality/Params.lean]
 - id: rank-scale-relation
-  title: 秩–尺度关系 (RV) 与 \(m\asymp\sqrt{x}\)
-  en: The rank–scale relation (RV) and \(m \asymp \sqrt{x}\)
+  title: 尺度与秩
+  en: Scales and ranks
   layer: part-chain
   kind: definition
   status: definition
   summary: (RV) 要求 \(x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon}\)、\(\sqrt{x\delta_1}\le m\le2\sqrt{x\delta_1}\)、\(x^{9/2+10\varepsilon}\le k\le2x^{9/2+10\varepsilon}\)，因此提升链长 \(m\asymp x^{1/2-\varepsilon/16}\)。
-  deps: [rank-vector, scale]
+  deps: []
   sources: [Adriazola 2026 §9.1, 公告 item 8, repo-community-issue5]
   plan: 写出 (RV) 并推导 \(m\) 的量级，对照公告“取 \(m\) 约为 \(\sqrt{X}\)”，并说明 \(k\) 的指数 9/2 来自“词注入 \(\{0,1\}^{k-2}\)”的需要。
-  spine: parts/03-accounting/15-accounting.tex
-- id: numerical-profile
-  title: 一个点的数值剖面
-  en: Numerical profile of a point
-  layer: part-chain
-  kind: result
-  status: paper
-  summary: 在尺度 \(x\) 处，框架阶 \(n\approx x^{2+8\varepsilon}\)、链长 \(m\approx x^{1/2}\)、基秩 \(k\approx x^{9/2}\)、\(\Gamma=\exp(C_{\Gamma} m^5fx^{\varepsilon})=\exp(x^{9/2+O(\varepsilon)})\)、词数 \(\lceil3\Gamma^{2}x^{C_F}\rceil\)、指标集大小 \(n\)。
-  deps: [rank-scale-relation]
-  sources: [待补出处]
-  plan: 给出量级表与两项一致性检查（词注入需要 \(k-2\ge \log_2|W|\)；\(m^{2}\le k+m(t+1)\) 自动成立）。
   spine: parts/03-accounting/13-chain.tex
 - id: column-chain
-  title: 列链
-  en: The column chain
+  title: 提升链
+  en: The chain of lifts
   layer: part-chain
   kind: definition
   status: definition
-  summary: 列链由类集合 \(\mathrm{cls}_i\)、阶整除 \(D_{\Gamma}\) 的稳定子、函数 \(de_i\)、单位标量与线性映射 \(\mathrm{unf}_i(c,c')\) 组成，一步算子 \(K_i\) 是按 1/|stab| 加权的核和，链的“列”是 \(m\) 步复合 \(K_{m-1}\circ\dots\circ K_0\)。
-  deps: [rank-vector, automorphic-forms-definite-unitary]
+  summary: 全定酉群上的自守形式是有限个格类上的函数，一次提升是按 \(1/|\operatorname{Stab}|\) 加权的核和，核是格对的显式 theta 函数在原点的导数；链是 \(m\) 次提升的复合。把核认作 Weil 表示的 theta 核是一条假设 (W)，代码中没有写出，依赖它的陈述都是条件陈述。
+  deps: [genus-and-class, siegel-mass-formula, weil-representation, automorphic-forms-definite-unitary]
   sources: [src/Formalism/LocalRingCardinality/DataKernels.lean]
   plan: 给出定义与一步算子的公式，并说明初步审读式的读法：\(\mathrm{cls}_i\) 是 \(U(X_i)\) 的类集合、\(\mathrm{unf}_i\) 是 theta 核，列是迭代提升 \(U(X_0)\to\dots\to U(X_m)\) 的形式模型。
   spine: parts/03-accounting/13-chain.tex
   code: [src/Formalism/LocalRingCardinality/DataKernels.lean]
   core: true
-- id: column-chain-abstract
-  title: 列链是抽象数据
-  en: The column chain is abstract data
-  layer: part-chain
-  kind: result
-  status: paper
-  summary: 定义中核 \(\mathrm{unf}_i\)、类集合与 \(de_i\) 都是任意数据，周期映射也只是任意双线性配对，与 theta 对应的联系只能来自后面对族施加的条件。
-  deps: [column-chain]
-  sources: [待补出处]
-  plan: 记录这一审查要点，说明第三部关于格数据的陈述应读作“受假设约束的抽象数据”的陈述。
-  spine: parts/03-accounting/13-chain.tex
-- id: iterated-lift-in-ranks
-  title: 秩中的迭代提升
-  en: The iterated lift in the ranks
-  layer: part-chain
-  kind: result
-  status: paper
-  summary: 秩向量附带的 Harish-Chandra 参数由 \(k\) 个半整数、与之交错的 \(k-1\) 个整数和 \(m\) 对间隔至少 (t+3)/2 的整数组成，第 \(j\) 步从秩 \(N(j-1)\) 走到 \(N(j)=N(j-1)+t+1\)，可读作加入一个 (t+1) 维 Speh 型块。
-  deps: [rank-vector, speh-representations, iterated-theta-lifts]
-  sources: [待补出处]
-  plan: 解释这一读法（\(\pi\mapsto\pi\boxplus\mu_j[t]\)），强调形式开发并不使用这套词汇，这只是一种解释。
-  spine: parts/03-accounting/13-chain.tex
 - id: words-and-codes
-  title: 词与编码
-  en: Words and codes
+  title: 词与 Harish-Chandra 参数
+  en: Words and Harish-Chandra parameters
   layer: part-chain
   kind: definition
   status: definition
-  summary: 尺度 \(x\) 处的词集恰有 \(\lceil3\Gamma^{2}x^{C_F}\rceil\) 个元素，经单射编码 \(c\) 嵌入 \(\{0,1\}^{k-2}\)，每个词按位扰动基表示的 \(k-2\) 个内部 Harish-Chandra 参数。
-  deps: [numerical-profile, discrete-series]
-  sources: [待补出处]
+  summary: 提升链底层的形式在每个无穷位处由一组交错的整数与半整数（Harish-Chandra 参数）描述；记账中的词是这组参数内部分量的小扰动，由 \(\{0,1\}^{k-2}\) 中的二进制串编码，词的个数随尺度增长。
+  deps: [rank-scale-relation, weyl-character-branching]
+  sources: [Adriazola 2026 §6, Adriazola 2026 §9.1, ζ 情形导读]
   plan: 给出定义并说明一种读法：每个词对应最小酉群 \(U(X_0)\) 上一族自守表示中的一个成员。
   spine: parts/03-accounting/13-chain.tex
 - id: inert-prime-credit
@@ -2634,66 +2300,20 @@ concepts:
   plan: 从 Legendre 公式 \(v_p(a!)=\Sigma\lfloor a/p^i\rfloor\) 出发，去掉取整并分出奇偶两半；对 \(p=3\)、7 与几个 \(a\) 算出信用；说明为什么只有奇数次幂出现是惰性素数的标志，以及截断 \(w\) 怎样产生斜坡 \((y/p^i-1)_+\)。
   spine: parts/03-accounting/14-inert.tex
 - id: host
-  title: 宿主数据与宿主
-  en: Raw host data and hosts
+  title: 宿主的 Galois 群与 Frobenius 数据
+  en: The Galois group and Frobenius data of a host
   layer: part-chain
   kind: definition
   status: definition
-  summary: 宿主由满足 \(q\equiv3\) (8)、\(d\equiv7\) (16)、\(q\mid d+1\) 的素数 q,d、模数 \(N=Q_S\) q d、带同构 \(\operatorname{Gal}(E/\mathbb{Q})\cong GG\) 的 Galois 数域 \(E\subset\mathbb{Q}(\zeta_N)\) 与相容的 Artin 映射组成，并附带一列导出公理。
-  deps: [frame, abelian-fields-and-characters, kronecker-weber, cm-fields]
+  summary: 宿主是一个交换的 CM 域 \(E\)，这条路线在它上面做惰性素数的记账；记账只用它的 Galois 群的组合模型 \((\mathbb Z/2)^2\times H\)、复共轭与伙伴映射，以及每个素数处的惯性群与 Frobenius 元。
+  deps: [quadratic-reciprocity, cm-fields]
   sources: [Adriazola 2026 §9.3]
   plan: 列出宿主的全部数据与导出公理，说明 \(E\) 是 \(4\cdot\operatorname{ord}\) 次 CM 域，以及“只在 {2,q,d} 外不分歧”实际上还包含 \(\psi\) 导子的素数。
-  spine: parts/08-hosts/32-hosts.tex
-  code: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ConjEMemHostFIff.lean]
-- id: partner-bijection
-  title: 伙伴双射与颜色和
-  en: The partner bijection and the colour sum
-  layer: part-chain
-  kind: lemma
-  status: paper
-  summary: 映射 \(g\mapsto \mathrm{cconj}+g+\mathrm{top}(t)\) 是 \(\Phi\) 的补集到 \(\Phi\) 的双射，且 \(\sum_{g\notin\Phi}\psi(g)\) 只在 \(\psi=0\)、\(\psi=\omega\) 时非零（分别为 \(\pm|\Phi|\)）。
-  deps: [frame]
-  sources: [待补出处]
-  plan: 给出证明并说明颜色和在平衡恒等式中如何挑出 \(\psi=0\) 与 \(\psi=\omega\) 两项。
-  spine: parts/08-hosts/32-hosts.tex
-- id: arithmetic-datum
-  title: 算术数据与类域数据
-  en: Arithmetic data and the class-field datum
-  layer: part-chain
-  kind: definition
-  status: definition
-  summary: 算术数据是无条件的四元组 \((q_1,d,I,Fr)\)，类域数据由 \((\mathbb{Z}/N)^{\times}\) 上的同态 \(r\) 定义 \(I_p\) 与 \(Fr_p\)，宿主的类域数据 \(D_H\) 才带有 Galois 含义。
-  deps: [host, frobenius-element, decomposition-inertia-groups]
-  sources: [src/Development/AutomorphicArithmetic/DedekindLFunctions/SplitInertia.lean]
-  plan: 给出定义与“Frobenius 单位” \(w_p\) 的构造，强调算术数据本身不带条件，其 Galois 含义只来自类域数据与宿主事实。
-  spine: parts/08-hosts/32-hosts.tex
-  code: [src/Development/AutomorphicArithmetic/DedekindLFunctions/SplitInertia.lean]
-- id: host-facts
-  title: 宿主事实 \((HF)_S\)
-  en: The host facts \((HF)_S\)
-  layer: part-chain
-  kind: proposition
-  status: paper
-  summary: 对宿主的类域数据，\(d\) 是素数、\(2,q\in S\)、\(S\) 外 \(p\ne d\) 处惯性平凡、\(S\) 中素数的惯性与 Frobenius 落在 \(\Phi\) 内、\(d\) 处惯性为 \(\{0,\mathrm{sgc}_0\}\)。
-  deps: [arithmetic-datum, quadratic-reciprocity]
-  sources: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/HostFacts.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/SplitInertia.lean]
-  plan: 给出完整证明（用二次互反律与 \(d\equiv7\) mod 16 得 \((p/d)=1\)），说明这四条是平衡恒等式所需的全部 Galois 信息。
-  spine: parts/08-hosts/32-hosts.tex
-  code: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/HostFacts.lean, src/Development/AutomorphicArithmetic/DedekindLFunctions/SplitInertia.lean]
-- id: local-excess-ask
-  title: 局部超出量 ASK
-  en: The local excess ASK
-  layer: part-chain
-  kind: definition
-  status: definition
-  summary: 对惰性素数 \(p\)（\(Fr_p\notin\Phi\)，即 \((p/d)=-1\)），ASK 逐个素数幂度量“需求” \(a/p^i\) 超出伙伴类上权重剖面 \(w\) 的部分，并以 2 log p 加权求和。
-  deps: [arithmetic-datum, partner-bijection, quadratic-character-field]
-  sources: [Adriazola 2026 §5.1]
-  plan: 给出 ASK 的定义与在宿主中的解读（惰性素数、奇数次幂），说明它在第三部的记账一章作为斜率记录中的“局部重数”重新出现。
   spine: parts/03-accounting/14-inert.tex
+  code: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ConjEMemHostFIff.lean]
 - id: inert-prime-identity
-  title: 惰性素数恒等式（Result 3）
-  en: The inert-prime identity (Result 3)
+  title: 惰性素数恒等式
+  en: The inert-prime identity
   layer: part-chain
   kind: theorem
   status: paper
@@ -2703,182 +2323,48 @@ concepts:
   plan: 写出恒等式并给出一行证明：惰性素数 \(p\) 的奇次幂上 \(1-\chi(p^i)=2\)、偶次幂上为 0，于是左边是 w \(\sum \Lambda(n)(1-\chi(n))(y/n-1)_+\)；对小的 \(d\) 逐项核对（计算，不是证明）；说明它怎样让 CM 曲线在惰性素数处产生的可除性去度量 \(G-G_{\chi}\)，以及主项中的 \(L'/L(1,\chi)\) 与 CM 周期中的同一项相消。
   spine: parts/03-accounting/14-inert.tex
 - id: inert-difference-bound
-  title: 差的上界（推论 5.2）
-  en: An upper bound for a difference (Corollary 5.2)
+  title: 差的上界
+  en: The bound for the difference
   layer: part-chain
   kind: proposition
   status: paper
   summary: 若非平凡特征 \(\chi_i\) 在 \((\theta,1)\) 上没有实零点、权 \(w_i>0\) 之和为 1，且在任意大的窗口 \([Y,Y^{\lambda}]\) 上 \(G-\sum w_iG_{\chi_i}\le Cx^{\theta}\)，则在 \(\operatorname{Re} s>\theta\)（\(s\ne1\)）上 \(\zeta\) 的零点重数等于各 \(L(s,\chi_i)\) 与 \(L(s,\bar{\chi}_i)\) 零点重数的加权平均。
-  deps: [inert-prime-identity, windowed-landau-criterion]
+  deps: [inert-prime-identity, mellin-transform-chebyshev, windowed-landau-pole-data]
   sources: [Adriazola 2026 Corollary 5.2, Adriazola 2026 §5.1]
   plan: 说明这是带窗口判据对一个“差”的应用：差的单侧界只能把 \(\zeta\) 的零点与特征的零点配平，还不能排除零点；由此看出为什么之后要用辅助素数与宿主域把扭特征的项分开（第八部）。
   spine: parts/03-accounting/14-inert.tex
-- id: coset-means-g-psi
-  title: 陪集平均、本原值与 \(G^{\Psi}\)
-  en: Coset means, primitive values and \(G^{\Psi}\)
-  layer: part-chain
-  kind: definition
-  status: definition
-  summary: 对宿主特征 \(\psi\)，用陪集平均定义本原值 \(\nu_D(\psi,n)\) 与组合函数 \(G^{\Psi}(\psi,y)=\sum_n \Lambda(n)\nu_D(\psi,n)(y/n-1)+\ell(\psi)y\)，其中 \(\ell(\psi)\) 是代表 \(L'/L(1,\chi_{\psi})\) 的常数。
-  deps: [arithmetic-datum, smoothed-chebyshev-functions]
-  sources: [待补出处]
-  plan: 给出定义并说明 \(\nu_D\) 如何在惯性非平凡处取 0，从而 \(G^{\Psi}\) 是诱导本原特征的 \(G_{\chi}\) 的组合版本。
-  spine: parts/09-assembly/33-excess.tex
-- id: main-term-fourier-side
-  title: 主项 MAIN 与 Fourier 侧 De
-  en: The main term MAIN and the Fourier side De
-  layer: part-chain
-  kind: definition
-  status: definition
-  summary: \(\mathrm{MAIN}(a,w)=a(\log a-1-\gamma+\ell(\omega)-|\Phi|^{-1}\sum \log w(\rho))\)，其中在宿主中 \(\ell(\omega)=L'/L(1,\chi_{-d})\)，De 是 \(G^{\Psi}\) 在伙伴类上的 Fourier 平均。
-  deps: [local-excess-ask, coset-means-g-psi]
-  sources: [待补出处]
-  plan: 给出两个定义，说明 a log a 型主项的来源，以及 De 中哪些特征项会在后面被平均掉、哪些被保留。
-  spine: parts/03-accounting/14-inert.tex
-- id: coset-orthogonality
-  title: 陪集正交性
-  en: Coset orthogonality
-  layer: part-chain
-  kind: lemma
-  status: paper
-  summary: 对子群 \(I\) 与 \(h,g\in E_0\times A\)，\(\sum_{\psi} av(I,h,\psi)\cdot \operatorname{conj} \psi(g)\) 等于 \(|E_0\times A|/|I|\) 乘以“\(g-h\in I\)”的指示函数。
-  deps: [coset-means-g-psi, character-orthogonality]
-  sources: [待补出处]
-  plan: 给出证明并说明它在平衡恒等式中把对特征的和换回对素数幂的和。
-  spine: parts/03-accounting/14-inert.tex
 - id: balance-identity
-  title: 平衡恒等式 \(\mathrm{ASK}-\mathrm{MAIN}=De\)
-  en: The balance identity ASK \(-\) MAIN = De
+  title: 平衡恒等式
+  en: The balance identity
   layer: part-chain
   kind: theorem
   status: paper
-  summary: 若算术数据满足宿主事实，则对任意截断 \(N\)、\(a>0\)、\(t\in A\) 与正权重 \(w\)，有 \(\mathrm{ASK}_N(a,t,w)-\mathrm{MAIN}(a,w)=De(a,t,w)\)，这是有限正交恒等式而非解析显式公式。
-  deps: [local-excess-ask, main-term-fourier-side, coset-orthogonality, host-facts]
+  summary: 若算术数据满足宿主事实，则对任意截断 \(N\)、\(a>0\)、\(t\in H\) 与正权重 \(w\)，有 \(\mathrm{ASK}_N(a,t,w)-\mathrm{MAIN}(a,w)=De(a,t,w)\)；这是有限群上的正交恒等式，而不是解析的显式公式。
+  deps: [host, character-orthogonality]
   sources: [Adriazola 2026 §5, Adriazola 2026 §1.1, 代码地图导读]
   plan: 给出完整证明，用小例子（\(A\) 为 2 阶群）验证恒等式，并说明命名“显式公式”只是比喻（初步审读的命名批评 S5）。
   spine: parts/03-accounting/14-inert.tex
   core: true
-- id: slope-record-constants
-  title: 辅助函数与常数系统
-  en: Auxiliary functions and systems of constants
-  layer: part-chain
-  kind: definition
-  status: definition
-  summary: 记 \(\varphi(y)=y \log y-y\) 与加权平均 wmean，常数系统由十个实数 \(c_{\mathrm{Div}}\)、\(e_{\mathrm{Div}}\)、\(c_E\)、\(c_H\)、\(c_{\mathrm{Count}}\)、\(c_{\mathrm{Slope}}\)、\(c_{Sl}1\)、\(c_{\mathrm{Loss}}\)、\(e_{\mathrm{Loss}}\)、\(c_{HH}\) 组成。
-  deps: []
-  sources: [待补出处]
-  plan: 给出定义并说明每个常数在哪条假设中出现，其中两个指数 \(e_{\mathrm{Div}}\)、\(e_{\mathrm{Loss}}\) 进入最终的幂次。
-  spine: parts/03-accounting/15-accounting.tex
-- id: slope-record
-  title: 斜率记录
-  en: The slope record
-  layer: part-chain
-  kind: definition
-  status: definition
-  summary: 斜率记录以单位 \(u_0\in U_0\)、词 \(u\in W(u_0)\)、顶 \(t\) 与提升指标 \(j<m\) 为指标，记录全局实数、顶权重、权重剖面、每个词的秩、水平、格 \(N_u\) 与 \(M_u\) 的斜率与高度，以及每个单位的目标格斜率与 ASK 等。
-  deps: [slope-record-constants, arakelov-slope, local-excess-ask]
-  sources: [Adriazola 2026 §4.1]
-  plan: 列出全部字段及一种解读（\(N_u\) 是扭的 Hermite 格、CC 是列链的公共目标格、\(h\) 是周期映射的高度），并说明导出量 \(s(u_0)\)、\(u_F(u_0)\)、\(\mathrm{Main}(u_0)\)。
-  spine: parts/03-accounting/15-accounting.tex
-  code: [src/Formalism/SizeWindowBrackets]
-- id: lattice-datum
-  title: 格数据
-  en: Lattice data
-  layer: part-chain
-  kind: definition
-  status: definition
-  summary: 每个族成员携带约 130 个分量的格数据：秩与宿主、theta 数据（全复 Galois 域 \(L\)、词集、Bessel 泛函、\(\text{Ш}\) 长度）、除法数据（行格 \(R\)、词格 \(N_u\)、映射 \(B_u\)、高度）、成员（列链、水平）、联系与局部理论。
-  deps: [hermitian-lattices, host, bessel-periods]
-  sources: [待补出处]
-  plan: 按组列出格数据的分量及一种解读，说明“联系”条件把格与 Bessel 泛函所在的复空间、Petersson 型内积绑定。
-  spine: parts/07-seesaw/29-records.tex
-- id: size-datum
-  title: 大小数据
-  en: Size data
-  layer: part-chain
-  kind: definition
-  status: definition
-  summary: 大小数据包含尺度 \((x,\varepsilon)\) 与 \(b=\exp(x^{\varepsilon})\)、\(a=xb\)、整数顶权重 \(a\le a_t\le a+a/(kx^{A/2})\)、有限位支撑集，以及增益 \(\mathrm{gain}_j(w)\)、\(F_j(w)\)、\(E_{u,j}(w)\) 等函数，由它们定义 Ga、Fo、Ee 与 `MAIN_L`。
-  deps: [lattice-datum, scale]
-  sources: [待补出处]
-  plan: 给出定义并说明增益不是由公式定义的，只受支撑条件与链接条件约束，以及初步审读对 \(\mathrm{gain}_j(w)\) 的解读（第 \(j\) 次提升在 \(w\) 处赢得的可除性阶）。
-  spine: parts/07-seesaw/29-records.tex
-- id: eleven-size-hypotheses
-  title: 十一条大小假设 (H1)–(H11)
-  en: The eleven size hypotheses (H1)–(H11)
-  layer: part-chain
-  kind: definition
-  status: definition
-  summary: 十一条假设依次为正性、可除性不等式、提升指数比较、高度比较、计数界、斜率界、修改界、损失界、斜率不等式、HH 的界与框架参数界。
-  deps: [slope-record]
-  sources: [Adriazola 2026 §4.1]
-  plan: 逐条写出 (H1)–(H11)，按初步审读的四组（目标斜率上界、\(N_u\) 与 \(M_u\) 的比较、目标斜率下界、损失）解释，并说明开发中另有一套旧的归一化。
-  spine: parts/03-accounting/15-accounting.tex
-- id: divisibility-inequality-div
-  title: 可除性不等式 (DIV)
-  en: The divisibility inequality (DIV)
-  layer: part-chain
-  kind: definition
-  status: definition
-  summary: (H2) 断言 \(\mu_{CC}+h(u_0,u)-Fo\le\sum_t(m(\varphi(a_t)-a_t \log \Omega)-a_t \log T(u_0,u))+E_{\mathrm{Div}}\)，因子 \(m\) 意味着每次提升都赢得一个 \(a_t \log a_t\) 量级的量。
-  deps: [eleven-size-hypotheses]
-  sources: [Adriazola 2026 §4.5, Adriazola 2026 §6]
-  plan: 写出 (H2)，解释“因子 \(m\) 正是每次提升赢得一次”的读法，说明它是公告中“Stepanov 式重数”的形式对应，以及它在本层只是假设。
-  spine: parts/03-accounting/15-accounting.tex
-  core: true
-- id: loss-bounds-h8
-  title: 损失界 (H8)
-  en: The loss bounds (H8)
-  layer: part-chain
-  kind: definition
-  status: definition
-  summary: (H8) 断言 \(\mathrm{ASK}(u_0)-Ga(u_0)\le \mathrm{LoP}\) 与 \(IO(u_0)\le \mathrm{LoP}\)，其中 \(\mathrm{LoP}=c_{\mathrm{Loss}} n_T m b x^{e_{\mathrm{Loss}} \varepsilon}\)，即超出量至多比增益多出可控的损失。
-  deps: [eleven-size-hypotheses]
-  sources: [Adriazola 2026 §4.5]
-  plan: 写出 (H8)，说明它把格一侧的增益与素数一侧的 ASK 联系，并指出它在上游由链接条件 (LG) 经“小份额损失论证”得到。
-  spine: parts/03-accounting/15-accounting.tex
-- id: slope-inequality-h9
-  title: 斜率不等式假设 (H9)–(H11)
-  en: The slope inequality hypotheses (H9)–(H11)
-  layer: part-chain
-  kind: definition
-  status: definition
-  summary: (H9) 断言目标格斜率 \(\mu_{CC}\) 不低于源格平均斜率 \(s\) 减去熵型修正 \(4u_F \log(1+HH/u_F)\) 与框架偏差项，(H10)(H11) 约束 HH 与框架参数。
-  deps: [eleven-size-hypotheses, bost-slope-inequality]
-  sources: [待补出处]
-  plan: 写出 (H9)–(H11) 并说明这是 Arakelov 斜率不等式进入的地方，由框架定理对实际格数据证明。
-  spine: parts/03-accounting/15-accounting.tex
-- id: bookkeeping-sublemmas
-  title: 簿记的辅助引理
-  en: Auxiliary lemmas of the bookkeeping
-  layer: part-chain
-  kind: lemma
-  status: paper
-  summary: 平均的单调可加性、u log(1+H/u) 的估计、平均斜率的下界、最大斜率的分散与增益的上界是簿记引理的五个步骤。
-  deps: [slope-record]
-  sources: [待补出处]
-  plan: 陈述六条引理并给出证明，说明每条引理用到哪些假设。
-  spine: parts/03-accounting/15-accounting.tex
 - id: bookkeeping-lemma
   title: 簿记引理
   en: The bookkeeping lemma
   layer: part-chain
   kind: theorem
   status: paper
-  summary: 在十一条大小假设下，对每个单位 \(u_0\) 有 \(D.\mathrm{ASK}(u_0)\le D.\mathrm{Main}(u_0)+\mathrm{Err}_5(u_0)\)，证明只用实数运算。
-  deps: [eleven-size-hypotheses, divisibility-inequality-div, loss-bounds-h8, slope-inequality-h9, bookkeeping-sublemmas]
+  summary: 七个不等式按每个平移分别进行，误差是显式的表达式；在十一条假设下，惰性素数上的加权和不超过主项加一个显式的误差括号。证明只用实数运算。
+  deps: [seven-inequalities]
   sources: [Adriazola 2026 §4.1, Adriazola 2026 §1.1]
   plan: 给出完整证明（上下界合并得 \(Ga\lesssim \mathrm{Main}\)，再由 (H8) 得 \(\mathrm{ASK}\lesssim \mathrm{Main}\)），用表格核对 \(\mathrm{Err}_5\) 的八项来源。
   spine: parts/03-accounting/15-accounting.tex
   core: true
 - id: seven-inequalities
-  title: 七个不等式 (A1)–(A7)（Result 2）
-  en: The seven inequalities (A1)–(A7) (Result 2)
+  title: 七个不等式
+  en: The seven inequalities
   layer: part-chain
   kind: theorem
   status: paper
-  summary: 若对每个词 \(u\)，损失 (A1)、增益 (A2)、框架 (A3)、高度与目标 (A4)、局部项 (A5)、水平 (A6)、参照 (A7) 七个不等式以误差 \(e_1,\dots,e_7\) 成立，则惰性类上的素数和 \(S\) 不超过显式主项加上误差之和；证明只是实数不等式的加权平均与代入。
-  deps: [slope-record, inert-prime-credit, arakelov-slope, height-of-linear-map, bookkeeping-lemma]
+  summary: 提升链目标格的斜率有两个估计，一个来自有限位处的可除性，一个来自阿基米德侧的大小；记账把它们写成七个关于实数的不等式 (A1)–(A7)，并用加权平均推出惰性素数上的和不超过显式主项加误差。推导本身只用实数运算，各个不等式由后面各部提供。
+  deps: [balance-identity, normalised-slopes, arakelov-degree, inert-prime-credit, height-of-linear-map]
   sources: [Adriazola 2026 Proposition 4.1, Adriazola 2026 §4.1, ζ 情形导读 §I.5–I.7]
   plan: 逐条写出 (A1)–(A7) 与它们的来源（第四至七部各给出哪一条），按“对 \(u\) 加权平均 (A2) 代入 (A3)，再代入 (A4)”写出证明，标出哪些项相消（高度 \(h_u\)、\(\Phi\)、mAg）；说明开发中的十条不等式怎样压缩为这七条，以及抽象地看这些不等式本身没有内容，内容全在格数据是真实格不变量。
   spine: parts/03-accounting/15-accounting.tex
@@ -2889,65 +2375,20 @@ concepts:
   kind: proposition
   status: paper
   summary: 用惰性素数恒等式改写 (A1)–(A7) 的结论后，主项中的 \(L'/L(1,\chi)\) 与 CM 周期中的同一项相消，主项完全抵消，只剩 \(G-G_{\chi}\) 在各节点处的加权和不超过误差之和。
-  deps: [seven-inequalities, inert-prime-identity]
+  deps: [seven-inequalities, inert-prime-identity, balance-identity, quadratic-character-field, chowla-selberg-formula]
   sources: [Adriazola 2026 Proposition 4.2, Adriazola 2026 §4.2]
   plan: 写出代入的计算，指出可除性一侧（惰性素数）与大小一侧（CM 周期）给出同一个线性项是方法能够成立的原因；对一个小的数值例子核对主项确实相消（计算）。
   spine: parts/03-accounting/15-accounting.tex
-- id: error-absorption
-  title: 误差窗口与误差吸收
-  en: Error windows and error absorption
-  layer: part-chain
-  kind: definition
-  status: definition
-  summary: 误差窗口与 \(x\) 充分大的条件保证 \(\mathrm{Err}_5\) 被 \(x^{C_{\mathrm{Err}} \varepsilon}E\) 吸收，同时规定 \(B\) 与 \(N\) 的界。
-  deps: [bookkeeping-lemma]
-  sources: [src/Formalism/SizeWindowBrackets]
-  plan: 列出误差窗口的各个合取项，给出误差吸收引理的证明梗概。
-  spine: parts/03-accounting/15-accounting.tex
-  code: [src/Formalism/SizeWindowBrackets]
-- id: gap-error-bracket
-  title: 间隙与误差括号
-  en: The gap and the error bracket
-  layer: part-chain
-  kind: definition
-  status: definition
-  summary: 间隙是 \(\sum_t\sum_j(\mathrm{ASK}-\mathrm{MAIN})\)，误差括号 \(E=|T|a(1+m^{2}/k)+m(2|H|\mathrm{mbx}^{\varepsilon}+|T_2|\mathrm{kbx}^{\varepsilon}/(|H|^{2}x^{-\varepsilon}))\) 是间隙界允许的误差规模。
-  deps: [local-excess-ask, main-term-fourier-side]
-  sources: [待补出处]
-  plan: 给出定义并比较各项量级，说明为什么间隙界等价于“惰性素数超出量相对主项的平方根节省”。
-  spine: parts/09-assembly/33-excess.tex
 - id: three-error-shapes
-  title: 误差的四种形状与 \(m\approx\sqrt{x}\) 的平衡
-  en: The four error shapes and the balance \(m\approx\sqrt{x}\)
+  title: 误差的形状与指数的账目
+  en: The error shapes and the exponent ledger
   layer: part-chain
   kind: result
   status: paper
   summary: 除以样本总权重后误差有 \(x/m\)、\(xm/k\)、\(m\,x^{c\varepsilon}\)、\(k\,x^{c\varepsilon}/(nN_T)\) 四种形状：第一种来自链两端格的大小（只付一次，增益却收 \(m\) 次），第三种来自每步提升的预算（随 \(m\) 累加）；\(xm\le k\) 使第二种有界，\(k\le n^2x^{1/2-\varepsilon}\) 使第四种至多 \(x^{1/2+O(\varepsilon)}\)，第一、三种在 \(m\approx\sqrt x\) 处平衡，这就是指数 \(\tfrac12\) 的来源。
-  deps: [seven-inequalities, rank-scale-relation]
+  deps: [bookkeeping-lemma, rank-scale-relation]
   sources: [Adriazola 2026 §4.1, Adriazola 2026 §7.4, ζ 情形导读 §I.8, 文献归属笔记 Lemma 6.1]
   plan: 推导三种形状，用数值计算比较给定 \(x\) 时三项随 \(m\) 的变化并找出平衡点（计算）；与 Stepanov 方法中 \(M=\sqrt{q}\) 的平衡对照；说明若每步代价是 \(x^{1/3}\)，平衡给出指数 2/3（公告提到的第一次记账），这一推算来自重构，代码中没有找到那次记账。
-  spine: parts/03-accounting/15-accounting.tex
-- id: engine-square-root-saving
-  title: 引擎的强度：需要平方根节省
-  en: 'Where the strength lies: a square-root saving'
-  layer: part-chain
-  kind: result
-  status: paper
-  summary: 跟踪量级可见，间隙假设等价于 \((|T|m)^{-1}\sum\Sigma(\mathrm{ASK}-\mathrm{MAIN})\lesssim x^{1/2+O(\varepsilon)}b\)，而 ASK 与 MAIN 各自约为 x b log(xb)，因此间隙界必须提供平方根节省。
-  deps: [core-inequality, gap-error-bracket]
-  sources: [待补出处]
-  plan: 用量级表推导这一等价，说明本部只证明“这样的节省推出窗口不等式”，而不使节省本身更可信。
-  spine: parts/00-guide/02-idea.tex
-- id: main-inequality-m-exposition
-  title: 主不等式 (M)：“可除性对大小”的具体形式
-  en: 'The main inequality (M): a concrete form of divisibility versus size'
-  layer: part-chain
-  kind: result
-  status: unverified
-  summary: 一份只做 \(\zeta\) 情形的导读把论证写成一条“可除性对大小”的主不等式 (M)，RH 由 (M) 与两条特征估计推出，而 (M) 本身仍取自 Lean、没有常规证明。
-  deps: [divisibility-versus-size, bookkeeping-lemma]
-  sources: [ζ 情形导读]
-  plan: 介绍这一表述并与开发的簿记引理和可除性不等式对照，说明它把承重点 (B) 集中到一条不等式上。
   spine: parts/03-accounting/15-accounting.tex
 - id: absolute-galois-group
   title: 绝对 Galois 群与限制分歧的 Galois 群
@@ -2989,7 +2430,7 @@ concepts:
   kind: theorem
   status: classical
   summary: 对每个模 \(\mathfrak{m}\) 存在射线类域，其 Galois 群同构于射线类群；\(\mathfrak{m}=1\) 时是 Hilbert 类域，即最大不分歧交换扩张。
-  deps: [global-class-field-theory, ray-class-group]
+  deps: [global-class-field-theory, adeles-ideles]
   sources: [Neukirch 1999]
   plan: 陈述射线类域的存在，说明虚二次域上用 \(j\) 函数与 Weber 函数构造它们（复乘），并对照文献输入 (L1)(L12)(L13)。
   spine: parts/04-finite/16-background.tex
@@ -3000,7 +2441,7 @@ concepts:
   kind: background
   status: classical
   summary: 若椭圆曲线的自同态环比 \(\mathbb{Z}\) 大，它就是虚二次序的复乘曲线，例如 \(\mathbb{C}/\mathbb{Z}[i]\) 与 \(\mathbb{C}/\mathbb{Z}[\omega]\)。
-  deps: [elliptic-curves-over-c, quadratic-fields]
+  deps: [elliptic-curves, quadratic-fields]
   sources: [Silverman 1994]
   plan: 定义复乘曲线并给出 \(\mathbb{C}/\mathfrak{a}\) 的例子，说明公告中“CM 曲线 \(\mathbb{C}/\mathbb{Z}[\omega]\)”与“惯性素数 \(p\) 处不变导数 \(D_p\equiv0\)”的背景（本站未核验）。
   spine: parts/04-finite/16-background.tex
@@ -3077,7 +2518,7 @@ concepts:
   kind: definition
   status: classical
   summary: \(\ell\) 进 Galois 表示是连续同态 \(r:G_K\to \mathrm{GL}_n(\bar{\mathbb{Q}}_{\ell})\)，在几乎所有素位不分歧，Frobenius 的特征多项式是其主要不变量。
-  deps: [absolute-galois-group, p-adic-numbers]
+  deps: [absolute-galois-group, local-fields]
   sources: [标准教材]
   plan: 定义 \(\ell\) 进表示、不分歧性与 Frobenius 特征多项式，给出分圆特征与椭圆曲线 Tate 模的例子。
   spine: parts/06-galois/23-background.tex
@@ -3176,7 +2617,7 @@ concepts:
   kind: definition
   status: definition
   summary: (LDIV) 是九项估计的合取：Bessel 映射把 \(N_u\) 送入 \(R^{\vee}\)、Bessel 恒等式、高度界、增益在大剩余特征处消失，以及第 5 款 \(\mu(R^{\vee})+h_u-Fo\le \mathrm{MAIN}_L(u)+\)误差，即 (H2) 本身。
-  deps: [tied-chain-condition, bessel-identity, divisibility-inequality-div]
+  deps: [tied-chain-condition, bessel-identity, seven-inequalities]
   sources: [Adriazola 2026 §4.5, Adriazola 2026 §6]
   plan: 写出九项估计，指出第 5 款逐字就是 (H2)，并说明其条件形式 \((L^t_{\mathrm{DIV}})\)：\((L\eta)\wedge(\mathrm{DIV}\eta)\Rightarrow(\mathrm{LDIV})\)。
   spine: parts/04-finite/17-gain.tex
@@ -3187,7 +2628,7 @@ concepts:
   kind: result
   status: unverified
   summary: 沿 \(m\asymp x^{1/2}\) 次提升的周期可除到使移位格整的阶、从而给出高度下界的可除性不等式 (DIV)，以及损失界，是簿记引理的两条承重假设，其上游构造尚未核对，初步审读认为这是最需要理解的部分。
-  deps: [divisibility-inequality-div, loss-bounds-h8, division-package-construction, loss-condition-from-lg, package-pc1-local-hodge-tate]
+  deps: [seven-inequalities, division-package-construction, loss-condition-from-lg, package-pc1-local-hodge-tate]
   sources: [Adriazola 2026 §4.5, 代码地图导读]
   plan: 陈述承重点 (B) 需要证明什么、已知什么（本层只是假设）、未知什么（除法包与小份额损失论证），以及它与公告“重数”思路的关系；列出将来核验的具体问题。
   spine: parts/04-finite/17-gain.tex
@@ -3232,7 +2673,7 @@ concepts:
   kind: definition
   status: definition
   summary: (LG) 断言存在常数与 \(\delta(x)\to0\) 使增益估计成立：局部长度界、惰性位的增益界、von Mangoldt 类和被增益支配、被服务的轨道与平均 \(\kappa\) 界。
-  deps: [size-datum, local-excess-ask]
+  deps: [seven-inequalities, balance-identity]
   sources: [Adriazola 2026 §4.5]
   plan: 写出 (LG) 的各项，说明它经小份额损失论证给出损失界 (H8)，并注意它与第六部的弱局部–整体陈述同名缩写但内容不同。
   spine: parts/04-finite/18-loss.tex
@@ -3243,7 +2684,7 @@ concepts:
   kind: result
   status: unverified
   summary: 损失条件 \(\sum\sum \mathrm{ASK}-Ga\le C|T|\mathrm{mbx}^{e_L\varepsilon}\) 由链接条件 (LG)（增益支配局部 von Mangoldt 类和）经小份额损失论证得到，尚未有人核对这一论证与 (LG) 的证明。
-  deps: [loss-bounds-h8, link-condition-lg]
+  deps: [seven-inequalities, link-condition-lg]
   sources: [Adriazola 2026 §4.5]
   plan: 写出 (LG) 在惰性位处的不等式与求和得到 \(\mathrm{ASK}\le Ga+\mathrm{loss}\) 的方式，为未核对的论证保留位置。
   spine: parts/04-finite/18-loss.tex
@@ -3321,7 +2762,7 @@ concepts:
   kind: method
   status: classical
   summary: 相对迹公式把核函数沿两个子群积分，谱侧是周期的乘积，是研究周期与 \(L\) 值的工具（Jacquet）。
-  deps: [arthur-selberg-trace-formula, periods-ggp]
+  deps: [arthur-selberg-trace-formula, bessel-periods]
   sources: [标准教材, 公告 item 16]
   plan: 介绍相对迹公式的构造与例子，说明公告时间线第 16 条提到它，而初步审读未在已核对部分找到对应。
   spine: parts/05-archimedean/19-background.tex
@@ -3409,7 +2850,7 @@ concepts:
   kind: background
   status: classical
   summary: Shimura 簇是对称域的算术商构成的代数簇族，在反射域上有典范模型，其上同调同时承载 Hecke 作用与 Galois 作用。
-  deps: [adelic-groups, real-reductive-groups]
+  deps: [automorphic-forms-adelic, real-reductive-groups]
   sources: [标准教材]
   plan: 介绍 Shimura 数据、典范模型与 PEL 型，给出模曲线与 Siegel 模空间的例子。
   spine: parts/05-archimedean/19-background.tex
@@ -3654,7 +3095,7 @@ concepts:
   kind: theorem
   status: paper
   summary: 若格数据族满足矩阵实现、格条件 (FLat) 与两条维数选择条件，则框架条件 (FFrame) 成立，即每个成员满足参数受控的框架不等式。
-  deps: [frame-theorem, lattice-datum]
+  deps: [frame-theorem, seven-inequalities]
   sources: [待补出处]
   plan: 陈述定理与各条件，说明它如何给出 (H9)，以及另一条未使用路线上 (H1)(H7)(H9)–(H11) 对抽象格族也被证明。
   spine: parts/05-archimedean/22-frame.tex
@@ -3709,7 +3150,7 @@ concepts:
   kind: theorem
   status: classical
   summary: 对局部域 \(F\) 与有限 \(G_F\) 模 \(M\)，杯积给出完美配对 \(H^i(F,M)\times H^{2-i}(F,M^{\vee}(1))\to\mathbb{Q}/\mathbb{Z}\)。
-  deps: [continuous-group-cohomology, local-class-field-theory]
+  deps: [continuous-group-cohomology, global-class-field-theory]
   sources: [Neukirch–Schmidt–Wingberg 2008]
   plan: 陈述局部对偶与 \(H^{2}\) 的计算，说明开发 (TD) 与文献输入 (L50)(L55) 的形式。
   spine: parts/06-galois/23-background.tex
@@ -3789,7 +3230,7 @@ concepts:
   kind: theorem
   status: classical
   summary: 虚二次域的类数随判别式趋于无穷，类数为 1、2、3 的域已被完全列出（Heegner–Baker–Stark 及其推广）。
-  deps: [quadratic-fields, ideal-class-group, class-number-formula-dirichlet]
+  deps: [quadratic-fields, adeles-ideles, quadratic-character-field]
   sources: [标准教材]
   plan: 陈述 Gauss 类数问题及其解决，说明开发最终组装额外载入的“小类数”文件不被最终证明使用。
   spine: parts/06-galois/23-background.tex
@@ -3800,7 +3241,7 @@ concepts:
   kind: theorem
   status: mathlib
   summary: 模 \(p\) 的单根可以唯一提升为 \(\mathbb{Z}_p\) 中的根，是局部计算与 \(p\) 进逼近的基本工具。
-  deps: [p-adic-numbers]
+  deps: [local-fields]
   sources: [标准教材, Mathlib hensels_lemma]
   plan: 陈述 Hensel 引理并给出 Newton 迭代证明，说明它在局部 Hermite 型分类与单位根判断中的用途。
   spine: parts/06-galois/23-background.tex
@@ -3844,7 +3285,7 @@ concepts:
   kind: theorem
   status: classical
   summary: Stickelberger 元 \(\theta=\Sigma(a/N)\sigma_a^{-1}\) 的适当倍数零化分圆域的类群，由 Gauss 和的素理想分解证明。
-  deps: [gauss-sum, ideal-class-group, cyclotomic-fields]
+  deps: [gauss-sum, adeles-ideles, cyclotomic-fields]
   sources: [Washington 1997]
   plan: 陈述并证明 Stickelberger 定理，说明开发“Stickelberger 界”在 \(\ell\) 整除 \([E:\mathbb{Q}]\) 时给出减部的显式指数界。
   spine: parts/06-galois/23-background.tex
@@ -3970,17 +3411,6 @@ concepts:
   deps: [hecke-operators]
   sources: [标准教材]
   plan: 定义旧形式与新形式（Atkin–Lehner），说明 Kato 消失陈述 (Ka) 中“附于 \(W\otimes\chi^{-e}\) 的权 2e+1 新形式”的含义。
-  spine: parts/06-galois/23-background.tex
-- id: eisenstein-series-classical
-  title: 经典 Eisenstein 级数
-  en: Classical Eisenstein series
-  layer: part-galois
-  kind: definition
-  status: classical
-  summary: Eisenstein 级数 \(\Sigma(cz+d)^{-k}\) 张成尖形式的正交补，其 Fourier 系数是除数函数，常数项涉及 \(\zeta\) 值。
-  deps: [modular-forms]
-  sources: [标准教材]
-  plan: 定义 Eisenstein 级数并计算其 Fourier 展开，说明 Eisenstein 同余（Ramanujan、Ribet）的来源。
   spine: parts/06-galois/23-background.tex
 - id: hilbert-modular-forms
   title: Hilbert 模形式
@@ -4111,7 +3541,7 @@ concepts:
   kind: theorem
   status: classical
   summary: \(\mathrm{GL}_n\) 的尖表示在 \(L^{2}_{\mathrm{cusp}}\) 中重数为 1（Shalika、Piatetski-Shapiro），且由几乎所有局部分量决定（Jacquet–Shalika 对同构和推广）。
-  deps: [cuspidal-automorphic-representations]
+  deps: [automorphic-forms-adelic]
   sources: [标准教材]
   plan: 陈述重数一与强重数一（含同构和的 Jacquet–Shalika 刚性），说明基变换证明中“两个完整数据有相同局部成分”的推理。
   spine: parts/06-galois/23-background.tex
@@ -4122,7 +3552,7 @@ concepts:
   kind: definition
   status: classical
   summary: 同构和 \(\pi_1\boxplus\dots\boxplus\pi_r\) 是由尖表示经 Eisenstein 级数得到的自守表示，\(\mathrm{GL}_n\) 的离散谱由尖表示的 Speh 表示组成（Moeglin–Waldspurger）。
-  deps: [cuspidal-automorphic-representations, speh-representations]
+  deps: [automorphic-forms-adelic, speh-representations]
   sources: [标准教材]
   plan: 定义同构和与 Moeglin–Waldspurger 剩余谱，说明开发“同构基变换数据”要求每个成分是共轭自对偶尖表示的 Speh 上升。
   spine: parts/06-galois/23-background.tex
@@ -4133,7 +3563,7 @@ concepts:
   kind: definition
   status: classical
   summary: 无穷小特征整且正则的自守表示称为正则代数的，它们的阿基米德分量是上同调的，猜想上对应 Hodge–Tate 权两两不同的 Galois 表示。
-  deps: [cuspidal-automorphic-representations, cohomological-representations]
+  deps: [automorphic-forms-adelic, cohomological-representations]
   sources: [标准教材]
   plan: 定义正则代数性（Clozel），说明“正则代数 \(\Rightarrow\) 上同调”与 Clozel 纯性 (L60)(L61)(L69)。
   spine: parts/06-galois/23-background.tex
@@ -4155,7 +3585,7 @@ concepts:
   kind: background
   status: classical
   summary: Langlands 纲领预言对偶群之间的同态诱导自守表示之间的转移，基变换与自守诱导是已证明的情形。
-  deps: [cuspidal-automorphic-representations]
+  deps: [automorphic-forms-adelic]
   sources: [标准教材]
   plan: 概述 \(L\) 群与函子性猜想，说明基变换、自守诱导与 theta 提升在其中的位置。
   spine: parts/06-galois/23-background.tex
@@ -4277,7 +3707,7 @@ concepts:
   kind: theorem
   status: classical
   summary: 存在唯一的双射 rec：\(\mathrm{GL}_n(F)\) 的不可约光滑表示 \(\leftrightarrow\) n 维 Frobenius 半单 Weil–Deligne 表示，保持成对 \(L\) 与 \(\varepsilon\) 因子、中心特征与扭（Harris–Taylor、Henniart）。
-  deps: [weil-deligne-representations, zelevinsky-segments, rankin-selberg-local-factors, local-class-field-theory]
+  deps: [weil-deligne-representations, zelevinsky-segments, rankin-selberg-local-factors, global-class-field-theory]
   sources: [Harris–Taylor 2001]
   plan: 陈述对应及其刻画性质，概述 Harris–Taylor 与 Henniart 的证明，说明开发 (R1)–(R8) 是这一刻画的严格减弱。
   spine: parts/06-galois/23-background.tex
@@ -4377,7 +3807,7 @@ concepts:
   kind: method
   status: classical
   summary: Ribet 用尖形式与 Eisenstein 级数的同余构造非平凡的 Galois 扩张，从而证明 Herbrand 定理的逆，并开创了“由同余构造 Selmer 类”的方法。
-  deps: [eisenstein-series-classical, galois-reps-modular-forms]
+  deps: [modular-forms, galois-reps-modular-forms]
   sources: [标准教材]
   plan: 讲解 Ribet 证明 Herbrand 逆定理的论证，说明开发 Case I 的 \((OC)/(\sum C)\) 是 U(3) 上 Eisenstein 同余的“新表述”（高度/迹论证）。
   spine: parts/06-galois/23-background.tex
@@ -4575,7 +4005,7 @@ concepts:
   kind: background
   status: classical
   summary: Quillen 定义的 \(K\) 群 \(K_n(O_K)\) 推广了 \(K_0\)（类群与秩）与 \(K_1\)（单位群），它们是有限生成的，偶数次的高阶 \(K\) 群是有限的。
-  deps: [ideal-class-group, dirichlet-unit-theorem]
+  deps: [adeles-ideles, dirichlet-unit-theorem]
   sources: [标准教材]
   plan: 介绍 \(K_0\)、\(K_1\) 与 Quillen 的高阶 \(K\) 理论，说明 \(K_n(O_K)\) 的有限生成与奇偶的差别。
   spine: parts/06-galois/23-background.tex
@@ -4709,7 +4139,7 @@ concepts:
   kind: definition
   status: definition
   summary: \(\chi\) 域是 \(\mathbb{Q}(\zeta_N)\) 中由 \(H=\{a:a\equiv\pm1 (2^{e+2}),\psi(a)=1,(a/q)=(a/d)=1\}\) 固定的子域，\(q\equiv3\) (4) 时它是 CM 域，其导子整除 \(2^{e+2}N_{\psi} qd\)、次数整除 \(2^{e+2}\operatorname{ord} \psi\)。
-  deps: [abelian-fields-and-characters, cm-fields, legendre-jacobi-symbol]
+  deps: [cyclotomic-fields, cm-fields, legendre-jacobi-symbol]
   sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/IsChiField.lean, src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean]
   plan: 给出定义与两条引理的证明，说明 \(\chi\) 域与宿主域的关系（宿主域就是一个 \(\chi\) 域）。
   spine: parts/06-galois/24-sha.tex
@@ -5287,7 +4717,7 @@ concepts:
   kind: definition
   status: definition
   summary: \(vv_D(\ell)=\log \ell\cdot\sum_{e=1}^{t-1}\mathrm{len} \text{Ш}_{\ell}(e)\)，有限性条件 (SF) 要求这些长度对一切 \(p\) 与 \(1\le e<t\) 有限。
-  deps: [sha-of-tate-twist, lattice-datum]
+  deps: [sha-of-tate-twist, seven-inequalities]
   sources: [待补出处]
   plan: 给出定义并说明格数据中储存的 \(\text{Ш}\) 长度与宿主域的一致性条件。
   spine: parts/06-galois/26-wach.tex
@@ -5298,7 +4728,7 @@ concepts:
   kind: definition
   status: definition
   summary: (LN) 断言大 \(x\) 处每个成员的扭缺陷 tw(L,j) 不超过 \(d_{Z_0}(j)(C(\mathrm{fmbL}^{2}+(\log x)^{2}N_c)+\sum_{\ell} vv_D(\ell))\)，即缺陷由一个显式项加上 \(\text{Ш}\) 项控制。
-  deps: [sha-terms, size-datum]
+  deps: [sha-terms, seven-inequalities]
   sources: [Adriazola 2026 §4.6, Adriazola 2026 §6]
   plan: 写出 (LN)，说明左边是带分歧指数权的扭位缺陷之和，以及它在主线论文中由“扭界、coreWA 与 Wach 实现”及“交错弧上的定理 \(B\)、C”给出指数。
   spine: parts/06-galois/26-wach.tex
@@ -5343,7 +4773,7 @@ concepts:
   kind: definition
   status: definition
   summary: 尖自守表示是光滑、中等增长的尖形式空间 S(E,a) 中不可约的 \((\mathfrak{g},K_{\infty})\times \mathrm{GL}_a(\mathbb{A}_f)\) 稳定子空间。
-  deps: [cuspidal-automorphic-representations]
+  deps: [automorphic-forms-adelic]
   sources: [待补出处]
   plan: 给出形式定义并与 Borel–Jacquet 定义对照。
   spine: parts/06-galois/27-galois-reps.tex
@@ -5467,7 +4897,7 @@ concepts:
   kind: definition
   status: definition
   summary: 给定局部 Artin 映射 \(a\)，\(rc:\mathrm{Irr}(\mathrm{GL}(F))\to WD(w)\) 满足维数、特征 \(rc(\chi)=\chi\circ a\)、Langlands 分类、尖表示到不可约、不分歧扭、绝对中心特征、仅对好表示的扭/行列式/对偶/单射/驯性，以及型律。
-  deps: [good-representations, type-law, zelevinsky-to-wd, local-class-field-theory]
+  deps: [good-representations, type-law, zelevinsky-to-wd, global-class-field-theory]
   sources: [待补出处]
   plan: 逐条写出 (R1)–(R8)，说明它们是 Harris–Taylor–Henniart 刻画的严格减弱，且开发证明了完整刻画推出这些律。
   spine: parts/06-galois/27-galois-reps.tex
@@ -5749,17 +5179,6 @@ concepts:
   sources: [待补出处]
   plan: 说明这一审查要点及其对下游的影响。
   spine: parts/06-galois/27-galois-reps.tex
-- id: howe-duality
-  title: Howe 对偶
-  en: Howe duality
-  layer: part-seesaw
-  kind: theorem
-  status: classical
-  summary: Howe 对偶断言 \(\theta(\pi)\) 至多一个且对应是单射（Howe、Waldspurger、Gan–Takeda），阿基米德情形由 Howe 证明。
-  deps: [local-theta-correspondence]
-  sources: [Howe 1989]
-  plan: 陈述 Howe 对偶猜想及其证明的历史，说明开发的“阿基米德 Howe 对偶” (L125) 只断言有限长度与唯一极大真 theta 子模，被初步判为定制陈述。
-  spine: parts/07-seesaw/28-seesaw.tex
 - id: seesaw-duality
   title: seesaw 对偶
   en: Seesaw duality
@@ -5778,7 +5197,7 @@ concepts:
   kind: definition
   status: definition
   summary: 格数据满足 Bessel 恒等式，指其 Bessel 泛函是有理的，且存在等距 \(V\)、\(U_u\) 与非零常数 \(a_u\) 使 \(B_u(\varphi,F)=a_u\cdot \mathrm{bes}_S(U_u\varphi,VF)\) 对每个词成立。
-  deps: [lattice-datum, bessel-periods]
+  deps: [seven-inequalities, bessel-periods]
   sources: [Adriazola 2026 §4.7]
   plan: 给出定义，说明它是可除性链接条件的九项估计之一，以及“它是否由真正的 seesaw 恒等式推出”这一开放问题（各家说法不一）。
   spine: parts/07-seesaw/28-seesaw.tex
@@ -5855,7 +5274,7 @@ concepts:
   kind: statement
   status: unverified
   summary: 由局部 theta 输入、不分歧 Howe 对偶与酉 Siegel–Weil 积分的收敛得到：对足够大的尺度与每个满足条件的点、Weil 表示与非零 \(w\)，存在实向量与 theta 系数空间上的泛函把 \(w\) 分离出来。
-  deps: [howe-duality, weil-representation, theta-integrals-convergence]
+  deps: [local-theta-correspondence, weil-representation, global-theta-lift]
   sources: [待补出处]
   plan: 陈述 (SEP) 的形状并为其未核对的证明保留位置。
   spine: parts/07-seesaw/29-records.tex
@@ -5866,7 +5285,7 @@ concepts:
   kind: definition
   status: definition
   summary: 束点打包阶段（基、列及其形式、余行、除法阶段等）、框架、扭数据、核、层与账本，它们组装成一个格数据，族类由“每个点都是某个束点”定义。
-  deps: [lattice-datum, column-chain]
+  deps: [seven-inequalities, column-chain]
   sources: [待补出处]
   plan: 给出定义，说明对象性质 QO 与“构造出的”束的含义。
   spine: parts/07-seesaw/29-records.tex
@@ -5933,7 +5352,7 @@ concepts:
   layer: part-seesaw
   kind: result
   status: paper
-  summary: 迭代提升在格数据中是列链，它与 theta 提升的等同通过列形式、实位联系与槽性质强制；Weil 表示出现在 (SEP)，Rallis 型关系出现在 \(h_A\)，Bessel 周期出现在 (BI)。
+  summary: 迭代提升在格数据中是列链；把它等同于 Weil 表示的 theta 提升是一条假设，代码只写出列形式、实位联系与槽性质这几条联系。Weil 表示出现在 (SEP)，Rallis 型关系出现在 \(h_A\)，Bessel 周期出现在 (BI)。
   deps: [column-chain, theta-integral-agreement, bessel-identity]
   sources: [Adriazola 2026 §4.7]
   plan: 汇总 theta 对应在构造中出现的四处，作为读者对照公告“迭代 theta 提升”思路的索引。
@@ -6099,7 +5518,7 @@ concepts:
   kind: theorem
   status: classical
   summary: 对任意 \(\varepsilon>0\) 有 \(L(1,\chi)\gg_{\varepsilon} q^{-\varepsilon}\)（实非主特征），从而实零点满足 \(\beta\le1-c(\varepsilon)q^{-\varepsilon}\)，但常数不可有效。
-  deps: [exceptional-zero-landau-page, class-number-formula-dirichlet]
+  deps: [exceptional-zero-landau-page, quadratic-character-field]
   sources: [Davenport 2000]
   plan: 陈述 Siegel 定理与不可有效性，说明开发只在 \(\varepsilon'=1\) 的弱形式下使用它（可有效、初等强度），并与类数下界联系。
   spine: parts/08-hosts/30-background.tex
@@ -6198,7 +5617,7 @@ concepts:
   kind: definition
   status: definition
   summary: \(\mathrm{Thin}(D,\ell,X',\theta)\) 要求每个宿主特征（包括平凡特征）在 \(y\ge X'/3\) 时 \(|G^{\Psi}(\psi,y)|\le\theta y\)，即一个相对误差极小的素数定理型估计。
-  deps: [coset-means-g-psi, prime-number-theorem]
+  deps: [balance-identity, prime-number-theorem]
   sources: [待补出处]
   plan: 给出定义并说明它在开发中由 de la Vallée Poussin 型零点区域提供，以及所需 \(\theta\) 的大小（S2）。
   spine: parts/09-assembly/33-excess.tex
@@ -6209,7 +5628,7 @@ concepts:
   kind: definition
   status: definition
   summary: 有限集 \(T\subset A\) 有误差 \(\delta\) 内的期望份额 \(Sh(T,\delta)\)，指它在 \(A\) 的每个陪集或特征下的分布与均匀分布相差至多 \(\delta\)。
-  deps: [frame]
+  deps: [host]
   sources: [待补出处]
   plan: 给出定义并说明主链取 \(\delta=x^{-1+\varepsilon}\)，以及它由宿主升级构造（未核对）。
   spine: parts/09-assembly/33-excess.tex
@@ -6690,7 +6109,7 @@ concepts:
   kind: result
   status: paper
   summary: 指标集与窗口非空且无界、第一部提取的算术内容（真实 Dirichlet 特征的宿主条件）真实、秩被尺度强制（\(m\asymp\sqrt{x}\)），但格数据、列链与周期映射本身是抽象的，联系在下游被丢弃，若干清单含平凡合取项。
-  deps: [families-with-tied-chains, column-chain-abstract, forgetting-the-ties]
+  deps: [families-with-tied-chains, column-chain, forgetting-the-ties]
   sources: [待补出处]
   plan: 列出“被强制的”与“未被定义强制的”两组事实，指出应审查的位置（簿记引理的假设能否被与素数无关的数据满足）。
   spine: parts/08-hosts/32-hosts.tex
@@ -6734,7 +6153,7 @@ concepts:
   kind: definition
   status: definition
   summary: (Id) 要求斜率记录与算术数据一致：顶权重、权重剖面、\(\gamma_D=\gamma\)、\(L_{pL}=\operatorname{Re} \ell(\chi_C)\)，尤其 \(D.\mathrm{ASK}(u)=\sum_t\sum_j \mathrm{ASK}_N(a_t,t,w(\operatorname{tr}\) u,j,·))。
-  deps: [slope-record, local-excess-ask]
+  deps: [seven-inequalities, balance-identity]
   sources: [代码地图导读]
   plan: 写出 (Id) 的各项，说明它是斜率不等式与素数之间唯一的联系，以及若记录直接把 D.ASK 定义为算术和，内容就转移到簿记引理的假设中。
   spine: parts/09-assembly/34-interface.tex
@@ -6745,7 +6164,7 @@ concepts:
   kind: theorem
   status: paper
   summary: 若斜率记录与算术数据由识别假设 (Id) 联系、满足十一条大小假设与误差窗口，则对每个 \(u\)，间隙 \(\sum_t\sum_j(\mathrm{ASK}-\operatorname{Re} \mathrm{MAIN})\le x^{C_{\mathrm{Err}} \varepsilon}\cdot E\)，其中 \(C_{\mathrm{Err}}=e_{\mathrm{Div}}+e_{\mathrm{Loss}}+3\)。
-  deps: [bookkeeping-lemma, identification-hypothesis, error-absorption, gap-error-bracket]
+  deps: [bookkeeping-lemma, identification-hypothesis, three-error-shapes]
   sources: [待补出处]
   plan: 陈述定理并给出由簿记引理推出的完整初等证明，说明它在核心不等式中对 \(A_0\) 的每个元素使用。
   spine: parts/09-assembly/33-excess.tex
@@ -6756,7 +6175,7 @@ concepts:
   kind: definition
   status: definition
   summary: 函数 \(\ell\) 与宿主相容，指对每个非平凡 \(\psi\) 与它诱导的本原 Dirichlet 特征 \(\chi\)，\(\ell(\psi)=L'/L(1,\chi)\)。
-  deps: [coset-means-g-psi]
+  deps: [balance-identity]
   sources: [待补出处]
   plan: 给出定义，说明平衡恒等式对任意 \(\ell\) 成立而只有在相容时 \(G^{\Psi}\) 才是真正的 \(G_{\chi}\)。
   spine: parts/09-assembly/33-excess.tex
@@ -6767,7 +6186,7 @@ concepts:
   kind: proposition
   status: paper
   summary: 若 \(\ell\) 与宿主相容，则对每个宿主特征 \(\psi\)，\(G^{\Psi}(\psi,y)\) 等于 \(\psi\circ \mathrm{art}\) 诱导的本原 Dirichlet 特征 \(\chi\) 的 \(G_{\chi}(y)\)。
-  deps: [coset-means-g-psi, compatibility-of-ell, host-facts]
+  deps: [balance-identity, compatibility-of-ell, host]
   sources: [待补出处]
   plan: 陈述字典并给出证明梗概（Frobenius 与惯性由 Artin 映射读出），标明初步审读只在陈述层面核对了它。
   spine: parts/09-assembly/33-excess.tex
@@ -6778,7 +6197,7 @@ concepts:
   kind: lemma
   status: paper
   summary: \(G^{\Psi}\) 对权重是 Lipschitz 的，且存在绝对常数 \(C_d\) 控制其关于自变量的导数，使平均时可以移动自变量。
-  deps: [coset-means-g-psi]
+  deps: [balance-identity]
   sources: [待补出处]
   plan: 陈述两条引理并给出证明梗概，说明它们在“移动自变量”中的作用。
   spine: parts/09-assembly/33-excess.tex
@@ -6789,7 +6208,7 @@ concepts:
   kind: definition
   status: definition
   summary: 给定子群 \(A_0\le A\) 与保留特征集 K̃，对 \(A_0\) 平凡的宿主特征中，诱导本原特征属于层级的称为保留的，其余（以及 \(X^{-}\) 中的）称为有界的。
-  deps: [frame, level]
+  deps: [host, level]
   sources: [待补出处]
   plan: 给出定义并在宿主中说明：4o 个对 \(A_0\) 平凡的特征是 \(\xi(\cdot/q)^i(\cdot/d)^j\)，其中 \(o\) 个保留（\(i=j=0\)），3o 个是真正的扭。
   spine: parts/09-assembly/33-excess.tex
@@ -6800,7 +6219,7 @@ concepts:
   kind: definition
   status: definition
   summary: 权重条件规定厚权重在 \([b,b+\eta+1]\) 中、细权重不超过 \(2b'\)，成本窗口要求 \(\theta\le(2fx(x+1))^{-1}\)，余项大小 RS 要求 \(m\approx x^{1/2}\) 等。
-  deps: [thin-scale-condition, local-excess-ask]
+  deps: [thin-scale-condition, balance-identity]
   sources: [待补出处]
   plan: 逐条列出条件并给出典型取值，说明 \(\theta\approx x^{-4-8\varepsilon}\) 这一极小参数的来源。
   spine: parts/09-assembly/33-excess.tex
@@ -6811,7 +6230,7 @@ concepts:
   kind: definition
   status: definition
   summary: 特征假设 (C) 汇集核心不等式所需的条件：保留特征与有界特征的划分、份额与等分布、有界特征的逐点界以及 \(L'/L(1)\) 的界。
-  deps: [kept-and-bounded-characters, gap-error-bracket]
+  deps: [kept-and-bounded-characters, three-error-shapes]
   sources: [待补出处]
   plan: 列出 (C1)–(C5) 并说明它们由宿主条件推出。
   spine: parts/09-assembly/33-excess.tex
@@ -6879,7 +6298,7 @@ concepts:
   kind: definition
   status: definition
   summary: 核心假设断言存在基指标与斜率记录，满足 (Id)、十一条大小假设、误差窗口、\(B\) 与 \(N\) 的界、权重几何、成本窗口、细尺度与余项大小，是 (TC) 遗忘联系后的形式。
-  deps: [identification-hypothesis, eleven-size-hypotheses, weight-cost-conditions, error-absorption]
+  deps: [identification-hypothesis, bookkeeping-lemma, weight-cost-conditions, three-error-shapes]
   sources: [待补出处]
   plan: 列出 (K1)–(K8) 并与 (TC) 逐项对照，说明第四至八部必须提供的全部内容。
   spine: parts/09-assembly/33-excess.tex
@@ -6989,7 +6408,7 @@ concepts:
   kind: definition
   status: definition
   summary: (TC) 在 \(x\) 处断言存在基成员、映射 \(pt:A\to I_x\)、斜率记录、常数与算术数据，使点联系、全局联系、局部联系、算术联系、识别假设、十一条大小假设与各窗口条件同时成立。
-  deps: [slope-record, lattice-datum, eleven-size-hypotheses, identification-hypothesis]
+  deps: [seven-inequalities, bookkeeping-lemma, identification-hypothesis]
   sources: [Adriazola 2026 §6]
   plan: 逐条写出 (TC) 的五组条件，说明哪些字段被绑定、哪些（HH、\(\eta\)、\(e\) 等）是自由参数，以及传给核心不等式时联系被“遗忘”。
   spine: parts/09-assembly/34-interface.tex
@@ -7034,7 +6453,7 @@ concepts:
   kind: result
   status: paper
   summary: HH、\(\eta\)、\(e\) 等字段不被 (TC) 绑定，但受 (H11) 与误差窗口约束，使 \((\eta+4\sqrt{e})HH\) 至多为误差括号量级，因此 (H9) 不会因 \(\eta\) 很大而变平凡。
-  deps: [tied-chain-condition, slope-inequality-h9]
+  deps: [tied-chain-condition, seven-inequalities]
   sources: [待补出处]
   plan: 解释这一检查并说明初步审读的结论：不退化，但界对 Arakelov 输入的敏感度只到 \(x^{O(\varepsilon)}n_T\) a。
   spine: parts/09-assembly/34-interface.tex
@@ -7056,7 +6475,7 @@ concepts:
   kind: result
   status: paper
   summary: 开发含有斜率记录与格族的显式模型（带 260 类数值见证），说明大小与斜率条件可同时满足，但它们只是抽象链的可满足性检查，不是实际族的 (TC) 输入。
-  deps: [slope-record, eleven-size-hypotheses]
+  deps: [seven-inequalities, bookkeeping-lemma]
   sources: [待补出处]
   plan: 说明这些模型的作用与界限，指出初步审读没有发现它们在主路径上被使用。
   spine: parts/09-assembly/34-interface.tex
@@ -7067,7 +6486,7 @@ concepts:
   kind: definition
   status: definition
   summary: 参数为 \(\varepsilon\) 的族核由阈值 \(x_1\)、每个 \(x\) 的指标集 \(I_x\)、无界的窗口尺度集 \(W\)、每个成员的格数据与大小数据组成，并要求同一 \(x\) 的成员共享秩、宿主素数与常数。
-  deps: [lattice-datum, size-datum, windows-of-exponent]
+  deps: [seven-inequalities, windows-of-exponent]
   sources: [src/Formalism/SharpRestriction/FamCore.lean]
   plan: 逐项给出定义，说明“跨指标一致”的具体内容与常数 \(C_o\)、\(C_{\Gamma}\)、\(C_c\)、\(C_t\)。
   spine: parts/09-assembly/34-interface.tex
@@ -7558,7 +6977,7 @@ concepts:
   kind: theorem
   status: classical
   summary: 对单连通群（如 SU），G(F) 在去掉一个非紧位后的有限理想元点中稠密，从而类数为 1 一类结论成立。
-  deps: [adeles-ideles, unitary-groups]
+  deps: [adeles-ideles, hermitian-spaces]
   sources: [标准教材]
   plan: 陈述强逼近定理（Kneser、Platonov），说明 SU 与 \(U\) 的差别（行列式），对照 (L162)。
   spine: parts/10-literature/36-literature.tex
@@ -7569,7 +6988,7 @@ concepts:
   kind: theorem
   status: classical
   summary: \(G(\mathbb{A})\) 的不可约容许表示分解为局部不可约表示的限制张量积，几乎处处的分量不分歧。
-  deps: [cuspidal-automorphic-representations, unramified-satake]
+  deps: [automorphic-forms-adelic, unramified-satake]
   sources: [标准教材]
   plan: 陈述 Flath 定理与不分歧向量的归一化，对照 (L155)(L157)。
   spine: parts/10-literature/36-literature.tex
@@ -7591,7 +7010,7 @@ concepts:
   kind: theorem
   status: classical
   summary: Tate 用理想元上的 Poisson 求和与局部 \(\zeta\) 积分证明 Hecke L 函数的延拓与函数方程，并把根数分解为局部 \(\varepsilon\) 因子之积。
-  deps: [hecke-l-functions, adeles-ideles]
+  deps: [hecke-characters, adeles-ideles]
   sources: [Cassels–Fröhlich 1967]
   plan: 介绍局部 \(\zeta\) 积分、整体 \(\zeta\) 积分与理想元 Poisson 求和，说明局部 \(\varepsilon\) 因子，并对照开发中 Hecke–Tate 函数方程 (L15) 的形式化版本。
   spine: parts/10-literature/36-literature.tex
@@ -7602,7 +7021,7 @@ concepts:
   kind: theorem
   status: classical
   summary: 对交换扩张 L/K，Frobenius 映射 \(\mathfrak{p}\mapsto \operatorname{Frob}_{\mathfrak{p}}\) 经射线类群分解，且与局部 Artin 映射相容。
-  deps: [global-class-field-theory, frobenius-element]
+  deps: [global-class-field-theory, decomposition-inertia-groups]
   sources: [Neukirch 1999]
   plan: 陈述 Artin 互反律与局部–整体相容性，说明二次互反律是其特例。
   spine: parts/10-literature/36-literature.tex
@@ -7613,7 +7032,7 @@ concepts:
   kind: theorem
   status: classical
   summary: 在 Galois 扩张中，Frobenius 落在给定共轭类 \(C\) 的素数的密度为 |C|/|G|，特别地每个元素都是无穷多个素数的 Frobenius。
-  deps: [frobenius-element, hecke-l-functions]
+  deps: [decomposition-inertia-groups, hecke-characters]
   sources: [Neukirch 1999]
   plan: 陈述密度形式与定性形式，说明开发的文献输入 (L20)(L24) 只形式化了“存在一次素位”的定性形式，比密度定理弱。
   spine: parts/10-literature/36-literature.tex
@@ -7800,7 +7219,7 @@ concepts:
   kind: theorem
   status: classical
   summary: 全实域部分 \(\zeta\) 函数在负整数处的值是有理数（Siegel–Klingen），且满足 \(p\) 进同余，存在 \(p\) 进 \(L\) 函数（Deligne–Ribet、Cassou-Noguès）。
-  deps: [hecke-l-functions, kummer-congruences]
+  deps: [hecke-characters, kummer-congruences]
   sources: [Deligne–Ribet 1980]
   plan: 陈述两个定理与 Hilbert 模形式的证明思路，对照开发 (L17)(L18)（初步判为忠实）。
   spine: parts/10-literature/36-literature.tex
@@ -7892,7 +7311,7 @@ concepts:
   kind: result
   status: paper
   summary: 文献输入中唯一的平凡合取项在倍化方法 (L123) 中，此外在关于 Grassmann 簇高度、乘积收敛、族的大小条件、驯惯性、晶体 Selmer 上链等的定义中也有平凡合取项，它们都不携带信息。
-  deps: [literature-module, doubling-method]
+  deps: [literature-module, rallis-inner-product-formula]
   sources: [待补出处]
   plan: 列出出现平凡合取项的位置，并与本站在源码中找到的 12 处 “Prop := True” 对照。
   spine: parts/10-literature/36-literature.tex
@@ -7989,7 +7408,7 @@ concepts:
   kind: literature-input
   status: third-party
   summary: 对 \(F(\sqrt{\delta})/F\)，处处局部为范数的元素是整体范数 \(a^{2}-\delta b^{2}\)。
-  deps: [hasse-norm-theorem]
+  deps: [hermitian-forms-local-global]
   sources: [Hasse 1931]
   plan: 陈述 (L5) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
   spine: parts/10-literature/36-literature.tex
@@ -8067,7 +7486,7 @@ concepts:
   kind: literature-input
   status: third-party
   summary: 模 \(\mathfrak{m}\) 的射线类特征 \(f\) 由唯一的开核特征 \(\varphi:G_F\to A\) 实现，\(\varphi(\operatorname{Frob}_v)=f(v)\) 并有规定的惯性像。
-  deps: [ray-class-group, artin-reciprocity]
+  deps: [adeles-ideles, artin-reciprocity]
   sources: [Artin 1927]
   plan: 陈述 (L11) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
   spine: parts/10-literature/36-literature.tex
@@ -8132,7 +7551,7 @@ concepts:
   kind: literature-input
   status: third-party
   summary: 对全实域 \(F\)，部分 \(\zeta\) 函数满足 \(d_F^{s/2}\Gamma_{\mathbb{R}}(s)^nZ_C(s)=d_F^{(1-s)/2}\Gamma_{\mathbb{R}}(1-s)^nZ_{C'}(1-s)\)，其中 \(CC'=[\mathfrak{d}]\)。
-  deps: [hecke-l-functions]
+  deps: [hecke-characters]
   sources: [Hecke 1917]
   plan: 陈述 (L16) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
   spine: parts/10-literature/36-literature.tex
@@ -8198,7 +7617,7 @@ concepts:
   kind: literature-input
   status: third-party
   summary: 对 \(\chi\ne|\cdot|^{it}\) 的酉 Hecke 特征，完全 \(L\) 函数为整函数，\(\chi\ne1\) 时 \(L(1,\chi)\ne0\)。
-  deps: [hecke-l-functions, l-nonvanishing-re-one]
+  deps: [hecke-characters, l-nonvanishing-re-one]
   sources: [Hecke 1918, Landau]
   plan: 陈述 (L21) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
   spine: parts/10-literature/36-literature.tex
@@ -8211,7 +7630,7 @@ concepts:
   kind: literature-input
   status: third-party
   summary: 去掉有限个 Euler 因子的部分 Hecke L 函数与 \((s-1)\zeta\) 全纯延拓，并在 \(\operatorname{Re} s\ge1\) 不为零。
-  deps: [hecke-l-functions]
+  deps: [hecke-characters]
   sources: [Hecke 1918]
   plan: 陈述 (L22) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
   spine: parts/10-literature/36-literature.tex
@@ -9203,7 +8622,7 @@ concepts:
   kind: literature-input
   status: third-party
   summary: 不分歧倍化 \(\zeta\) 积分等于 \(L(s+1/2,\pi)L(s+1/2,\pi^{\vee})/d(s)\)。
-  deps: [doubling-method]
+  deps: [rallis-inner-product-formula]
   sources: [Piatetski-Shapiro–Rallis 1987]
   plan: 陈述 (L98) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
   spine: parts/10-literature/36-literature.tex
@@ -9528,7 +8947,7 @@ concepts:
   kind: literature-input
   status: third-party
   summary: 延拓、平凡命题与倍化方法基本恒等式三者的合取，中间的合取项是平凡命题。
-  deps: [doubling-method, lit-siegel-eisenstein-continuation, lit-rapid-decay-cusp-forms]
+  deps: [rallis-inner-product-formula, lit-siegel-eisenstein-continuation, lit-rapid-decay-cusp-forms]
   sources: [Piatetski-Shapiro–Rallis 1987]
   plan: 写出三个合取项，说明中间项是原来单极点性质所在的槽位，(a) 由 (L122)、(c) 由 (L152) 经展开引理得到，以及 (L123) 在 Rallis 内积公式中的使用。
   spine: parts/10-literature/36-literature.tex
@@ -9541,7 +8960,7 @@ concepts:
   kind: literature-input
   status: third-party
   summary: 多项式函数上 \((\mathrm{GL}_n,\mathrm{GL}_{n'})\) 与 \((U(n),U(n'))\) 的对偶。
-  deps: [howe-duality]
+  deps: [local-theta-correspondence]
   sources: [Howe 1989]
   plan: 陈述 (L124) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
   spine: parts/10-literature/36-literature.tex
@@ -9554,7 +8973,7 @@ concepts:
   kind: literature-input
   status: third-party
   summary: 阿基米德 theta 的有限长度与唯一的极大真 theta 子模（Fock 空间中）。
-  deps: [howe-duality, schrodinger-fock-models]
+  deps: [local-theta-correspondence, weil-representation]
   sources: [Howe 1989]
   plan: 写出形式陈述并与 Howe 对偶的通常陈述对照，说明它更接近最低 \(K\) 型 theta 对应但无法与已发表定理匹配（定制陈述），以及它被主假设表实例按名读取。
   spine: parts/10-literature/36-literature.tex
@@ -9580,7 +8999,7 @@ concepts:
   kind: literature-input
   status: third-party
   summary: 二重覆盖 \(Mp\to \mathrm{Sp}(2n,\mathbb{R})\) 在 \(L^{2}\) 上有酉 Weil 表示，保持 Schwartz 空间。
-  deps: [metaplectic-group, weil-representation]
+  deps: [weil-representation]
   sources: [Weil 1964]
   plan: 陈述 (L127) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
   spine: parts/10-literature/36-literature.tex
@@ -9606,7 +9025,7 @@ concepts:
   kind: literature-input
   status: third-party
   summary: Weil 收敛范围内的绝对收敛。
-  deps: [theta-integrals-convergence]
+  deps: [global-theta-lift]
   sources: [Weil 1965]
   plan: 陈述 (L129) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
   spine: parts/10-literature/36-literature.tex
@@ -9659,7 +9078,7 @@ concepts:
   kind: literature-input
   status: third-party
   summary: Schrödinger 模型与 Fock 向量中的 Siegel–Weil。
-  deps: [siegel-weil-formula, schrodinger-fock-models]
+  deps: [siegel-weil-formula, weil-representation]
   sources: [Kudla–Rallis 1988]
   plan: 陈述 (L133) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
   spine: parts/10-literature/36-literature.tex
@@ -9672,7 +9091,7 @@ concepts:
   kind: literature-input
   status: third-party
   summary: \(2\ne0\) 时 \(p\) 进 Heisenberg 群对给定中心特征 \(\psi\) 有唯一不可约光滑表示。
-  deps: [heisenberg-stone-von-neumann]
+  deps: [weil-representation]
   sources: [Stone 1930, von Neumann 1931]
   plan: 陈述 (L134) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
   spine: parts/10-literature/36-literature.tex
@@ -9919,7 +9338,7 @@ concepts:
   kind: literature-input
   status: third-party
   summary: 对 \(f\in C_c\)，\(R_{\mathrm{cusp}}(f)\) 是迹类算子。
-  deps: [cuspidal-automorphic-representations]
+  deps: [automorphic-forms-adelic]
   sources: [Gelfand–Piatetski-Shapiro 1963]
   plan: 陈述 (L153) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
   spine: parts/10-literature/36-literature.tex
@@ -9932,7 +9351,7 @@ concepts:
   kind: literature-input
   status: third-party
   summary: \(L^{2}_{\mathrm{cusp}}\) 的离散分解、有限性与有界性。
-  deps: [cuspidal-automorphic-representations]
+  deps: [automorphic-forms-adelic]
   sources: [Gelfand–Piatetski-Shapiro 1963]
   plan: 陈述 (L154) 的形式化内容与它所模仿的经典定理，对照两者的差别（目前只有一行转述，尚未逐条审查），并说明它进入哪个文献束、在论证的哪一步被用到。
   spine: parts/10-literature/36-literature.tex
@@ -11190,37 +10609,89 @@ concepts:
   deps: [weil-conjectures, weil-positivity-criterion, hilbert-polya-idea, zero-free-region-zeta]
   sources: [待补出处]
 aliases:
+  abelian-fields-and-characters: cyclotomic-fields
   abstract-zero-freeness: main-theorem-analytic
+  adelic-groups: automorphic-forms-adelic
+  arithmetic-datum: host
+  bookkeeping-sublemmas: bookkeeping-lemma
   character-family: windowed-landau-criterion
   chebyshev-growth-conjugation: smoothed-chebyshev-functions
   chebyshev-three-copies: smoothed-chebyshev-functions
+  class-number-formula-dirichlet: quadratic-character-field
+  column-chain-abstract: column-chain
+  coset-means-g-psi: balance-identity
+  coset-orthogonality: balance-identity
   cost-of-lifts-idea: iterated-lifts-multiplicity-idea
   critical-line-primitive: critical-line-all
+  cuspidal-automorphic-representations: automorphic-forms-adelic
   cyclotomic-level: level
   deep-statement-every-character: zf-statement
+  divisibility-inequality-div: seven-inequalities
+  doubling-method: rallis-inner-product-formula
+  eisenstein-series-adelic: siegel-eisenstein-series
+  eisenstein-series-classical: modular-forms
+  eleven-size-hypotheses: bookkeeping-lemma
+  elliptic-curves-over-c: elliptic-curves
   endgame-covers-final: endgame-reduction
+  engine-square-root-saving: three-error-shapes
+  error-absorption: three-error-shapes
   euler-factor-nonvanishing: zf-statement
+  frame: host
+  frobenius-element: decomposition-inertia-groups
   gamma-factor-nonvanishing: critical-line-all
+  gap-error-bracket: three-error-shapes
+  hasse-minkowski: hermitian-forms-local-global
+  hasse-norm-theorem: hermitian-forms-local-global
+  hecke-l-functions: hecke-characters
+  heisenberg-stone-von-neumann: weil-representation
   hn-theory-dev: normalised-slopes
+  host-facts: host
+  howe-duality: local-theta-correspondence
+  ideal-class-group: adeles-ideles
+  idele-class-group: adeles-ideles
   integrated-window-hypothesis: windowed-landau-pole-data
+  iterated-lift-in-ranks: words-and-codes
+  kronecker-weber: cyclotomic-fields
   landau-entire-lemma: non-windowed-criterion
+  lattice-datum: seven-inequalities
   lattice-invariants-dev: normalised-slopes
+  lattice-neighbours: automorphic-forms-definite-unitary
+  local-class-field-theory: global-class-field-theory
+  local-excess-ask: balance-identity
+  loss-bounds-h8: seven-inequalities
+  main-inequality-m-exposition: seven-inequalities
+  main-term-fourier-side: balance-identity
+  metaplectic-group: weil-representation
   multiset-zero-free-lemma: non-windowed-criterion
+  numerical-profile: rank-scale-relation
   oscillation-form-unused: windowed-landau-criterion
   our-comparator-endgame: endgame-reduction
+  p-adic-numbers: local-fields
+  partner-bijection: host
+  periods-ggp: bessel-periods
   pole-datum: windowed-landau-pole-data
   pole-location-lemmas: windowed-landau-pole-data
   positive-residue-real-zeros: windowed-landau-criterion
   primitive-character-pair: level
+  rank-vector: rank-scale-relation
+  ray-class-group: adeles-ideles
   reduction-to-cyclotomic-levels: main-theorem-analytic
   reduction-zf-q: main-theorem-analytic
   rh-second-route: rh-from-right-half-plane
   robin-lagarias-inequalities: robin-criterion
   sampled-window-criterion: windowed-landau-criterion
   saturated-sublattice: covolume-gram-determinant
+  scale: rank-scale-relation
+  schrodinger-fock-models: weil-representation
+  size-datum: seven-inequalities
+  slope-inequality-h9: seven-inequalities
+  slope-record: seven-inequalities
+  slope-record-constants: bookkeeping-lemma
   standard-facts-m1-m10: endgame-reduction
   taylor-window-lemmas: windowed-landau-pole-data
+  theta-integrals-convergence: global-theta-lift
   unimodular-lattices: hermitian-lattices
+  unitary-groups: hermitian-spaces
   vector-bundles-on-curves: hermitian-vector-bundles
   weighted-g-lambda: level
   which-positivity-is-used: windowed-landau-criterion

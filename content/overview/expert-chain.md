@@ -37,7 +37,7 @@
 
 ## 书中对应的章节
 
-- [theta 提升链](#/book/c-chain)：[[column-chain]]、[[iterated-lift-in-ranks]]、[[rank-scale-relation]]。
+- [theta 提升链](#/book/c-chain)：[[column-chain]]、[[words-and-codes]]、[[rank-scale-relation]]。
 - 背景：[Weil 表示与 theta 对应](#/book/c-bg-theta)，[[global-theta-lift]]、[[iterated-theta-lifts]]、[[theta-towers-stable-range]]；[Howe 对偶与 seesaw 对偶](#/book/w-bg)，[[seesaw-duality]]。
 - 每一步的可除性：[惰性素数处的增益](#/book/i-gain)，[[valuation-estimate-inert]]、[[divisibility-link-condition]]。
 - 高度沿链相加：[周期映射的高度与 CM 周期](#/book/a-heights)，[[period-map-height]]。

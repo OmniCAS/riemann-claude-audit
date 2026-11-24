@@ -18,7 +18,7 @@
 | 4 | 由行列式得 \(W(1_S)\ge0\)，读作重数为一的 Stepanov | 未找到 | [[stepanov-determinant-idea]] |
 | 5 | 改用 \(\Lambda\) 的平滑和 | 部分 | [[lambda-smoothing-idea]] |
 | 6 | 一个 Weil 泛函的正性给出零点自由区 | 按角色 | [[weil-positivity-criterion]] |
-| 7 | 含 GGP 周期的行列式，交错权 | 部分 | [[periods-ggp]] |
+| 7 | 含 GGP 周期的行列式，交错权 | 部分 | [[bessel-periods]] |
 | 8 | 定号酉群之间的迭代 theta 提升，链长约 \(\sqrt X\) | 有 | [[iterated-lifts-multiplicity-idea]] |
 | 9 | 提升的范数；Chowla–Selberg、Weyl 与 Siegel 质量 | 有 | [[cm-mean-period]] |
 | 10 | \(m\) 次迭代提升的可除性下界 | 有 | [[load-bearing-b-divisibility]] |

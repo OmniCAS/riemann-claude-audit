@@ -12,7 +12,7 @@ Let \(D\) be a fundamental discriminant and \(K=\mathbb Q(\sqrt D)\). The follow
 1. \(\chi_D\) is a real primitive [[dirichlet-character|Dirichlet character]] of conductor \(|D|\), with \(\chi_D(-1)=\operatorname{sgn}D\). Conversely, every non-principal real primitive character is \(\chi_D\) for exactly one fundamental discriminant \(D\).
 2. A prime \(p\) splits, is inert or ramifies in \(K\) according as \(\chi_D(p)=1,-1,0\) ([[prime-splitting-ramification]]).
 3. For \(\operatorname{Re}s>1\), the Dedekind zeta function of \(K\) satisfies \(\zeta_K(s)=\zeta(s)L(s,\chi_D)\).
-4. Let \(h\) be the class number of \(K\), \(w\) the number of roots of unity in \(K\), and, for \(D>0\), \(\varepsilon_D>1\) the fundamental unit. Then ([[class-number-formula-dirichlet]])
+4. Let \(h\) be the class number of \(K\), \(w\) the number of roots of unity in \(K\), and, for \(D>0\), \(\varepsilon_D>1\) the fundamental unit. Then ([[quadratic-character-field]])
 \[
 L(1,\chi_D)=\frac{2\pi h}{w\sqrt{|D|}}\quad(D<0),\qquad L(1,\chi_D)=\frac{2h\log\varepsilon_D}{\sqrt D}\quad(D>0).
 \]
@@ -21,7 +21,7 @@ Item 3 follows from item 2 by comparing Euler factors. The factor of the right-h
 
 ## Intuition
 
-The Galois group of \(K/\mathbb Q\) is \(\{\pm1\}\), and the Frobenius element of a prime \(p\nmid D\) is \(\chi_D(p)\): it is trivial when \(p\) splits and the non-trivial element when \(p\) is inert. The deep point is that this sign depends only on \(p\bmod|D|\), that is, it is a Dirichlet character. This is quadratic reciprocity, and it is the simplest case of the Kronecker–Weber theorem ([[abelian-fields-and-characters]], [[kronecker-weber]]).
+The Galois group of \(K/\mathbb Q\) is \(\{\pm1\}\), and the Frobenius element of a prime \(p\nmid D\) is \(\chi_D(p)\): it is trivial when \(p\) splits and the non-trivial element when \(p\) is inert. The deep point is that this sign depends only on \(p\bmod|D|\), that is, it is a Dirichlet character. This is quadratic reciprocity, and it is the simplest case of the Kronecker–Weber theorem ([[cyclotomic-fields]], [[cyclotomic-fields]]).
 
 The class number formula shows that \(L(1,\chi_D)\) records the arithmetic of \(K\): if it is small, the class number is small, or (for real quadratic fields) the fundamental unit is small. The size of \(L(1,\chi_D)\) is in turn tied to real zeros near \(1\). If \(L(\beta,\chi_D)=0\) for a real \(\beta\) close to \(1\), the mean value theorem gives \(L(1,\chi_D)=(1-\beta)L'(\sigma,\chi_D)\) with \(\beta<\sigma<1\), and \(|L'(\sigma,\chi_D)|\ll\log^2|D|\) for \(1-1/\log|D|\le\sigma\le1\). So the closer the zero is to \(1\), the smaller \(L(1,\chi_D)\) is. Two kinds of lower bound are known. For \(D<0\), \(h\ge1\) and \(w\le6\) give the effective bound \(L(1,\chi_D)\ge\pi/(3\sqrt{|D|})\). Siegel's theorem gives, for every \(\varepsilon>0\), a constant \(c(\varepsilon)>0\) with \(L(1,\chi_D)>c(\varepsilon)|D|^{-\varepsilon}\), and correspondingly real zeros satisfy \(\beta<1-c'(\varepsilon)|D|^{-\varepsilon}\); but the constant \(c(\varepsilon)\) cannot be computed effectively ([[siegel-theorem]]). Whether real zeros can really come this close to \(1\) is the problem of the [[exceptional-zero-landau-page|exceptional zero]].
 

@@ -41,7 +41,7 @@ E^\vee=\{y\in E_{\mathbb R}:\ \langle y,x\rangle\in\mathbb Z\ \text{对一切}\ 
 
 ## 在本问题中的作用
 
-在记账中，周期配对 \(B_u\) 的目标是形式格 \(R\) 的对偶 \(R^\vee\)：配对在 \(N_u\times R\) 上取整值，当且仅当 \(\varphi\mapsto B_u(\varphi,\cdot)\) 把 \(N_u\) 映进 \(R^\vee\)。不等式 (A3) 是这些映射的平均斜率不等式，(A4) 给出 \(R^\vee\) 的斜率的上界；框架定理中出现的是 \(R^\vee\) 的最小斜率（[[seven-inequalities]]、[[frame-theorem]]、[[lattice-datum]]）。对整数环上的格，对偶取 \(\operatorname{Hom}(E,\mathcal O_K)\) 配以对偶度量，命题 (a)–(c) 照样成立（[[hermitian-vector-bundles]]）。转移定理在路线中用来在自对偶 Hermite 格中找 \(n\) 个线性无关的短向量（不一定构成格的基），进而界住亏格的质量（[[successive-minima]]、[[hermitian-lattices]]）。
+在记账中，周期配对 \(B_u\) 的目标是形式格 \(R\) 的对偶 \(R^\vee\)：配对在 \(N_u\times R\) 上取整值，当且仅当 \(\varphi\mapsto B_u(\varphi,\cdot)\) 把 \(N_u\) 映进 \(R^\vee\)。不等式 (A3) 是这些映射的平均斜率不等式，(A4) 给出 \(R^\vee\) 的斜率的上界；框架定理中出现的是 \(R^\vee\) 的最小斜率（[[seven-inequalities]]、[[frame-theorem]]、[[seven-inequalities]]）。对整数环上的格，对偶取 \(\operatorname{Hom}(E,\mathcal O_K)\) 配以对偶度量，命题 (a)–(c) 照样成立（[[hermitian-vector-bundles]]）。转移定理在路线中用来在自对偶 Hermite 格中找 \(n\) 个线性无关的短向量（不一定构成格的基），进而界住亏格的质量（[[successive-minima]]、[[hermitian-lattices]]）。
 
 ## 出处
 

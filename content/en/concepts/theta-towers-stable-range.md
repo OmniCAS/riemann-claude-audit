@@ -1,0 +1,33 @@
+## Statement
+
+Let \(V\) be a Hermitian space of dimension \(n\) and \(G=U(V)\); let \(W_0\) be an anisotropic skew-Hermitian space, \(H\) the hyperbolic plane, and \(W_r=W_0\oplus H^r\). The sequence of dual pairs \((U(V),U(W_r))\), \(r=0,1,2,\dots\), is a **Witt tower** ([[reductive-dual-pairs]]). For an irreducible representation \(\pi\) of \(G\), write \(\Theta_r(\pi)\) for its big theta lift to \(U(W_r)\) ([[local-theta-correspondence]]).
+
+Theorem 1 (local towers; Kudla). Let \(F\) be a \(p\)-adic field. If \(\Theta_r(\pi)\ne0\), then \(\Theta_{r+1}(\pi)\ne0\). So there is a **first occurrence index** \(r_0(\pi)=\min\{r:\Theta_r(\pi)\ne0\}\). If the Witt index \(r\) of \(W_r\) is at least \(n\) (the **stable range**), every irreducible representation of \(G\) occurs, that is, \(r_0(\pi)\le n\). For unitary groups, the first occurrence dimensions \(m^\pm(\pi)\) in the two Witt towers of the same parity satisfy the conservation relation \(m^+(\pi)+m^-(\pi)=2n+2\).
+
+Theorem 2 (global towers; Rallis). Let \(\pi\) be a cuspidal automorphic representation of \(G\), and take the global theta lifts \(\theta_r(\pi)\) along a global Witt tower ([[global-theta-lift]]). The constant term of \(\theta_r(f)\) along the maximal parabolic subgroup stabilising an isotropic line is \(\theta_{r-1}(f)\) (up to the action of the Weil representation). Hence the first non-zero \(\theta_r(\pi)\) is cuspidal and all later ones are not; in the stable range \(\theta_r(\pi)\ne0\).
+
+Non-vanishing in the stable range can also be seen from the Rallis inner product formula: there the \(L\)-value lies in a region where it does not vanish, and non-vanishing of the global lift reduces to non-vanishing of the local lifts ([[rallis-inner-product-formula]]).
+
+Definite dual pairs. Let \(V\) and \(W\) both be totally definite (\(W\) skew-Hermitian), \(\dim V=n\), \(\dim W=m\). Globally \(W\) has no isotropic vectors, so Witt towers and Witt indices make sense only place by place. At a finite place \(v\) not split in \(E\), the anisotropic kernel of a Hermitian space has dimension at most \(2\), so the Witt index of \(W_v\) is at least \(\tfrac{m-2}2\); when \(m\ge2n+2\) it is at least \(n\) at every such place, that is, the dual pair is in the stable range at every finite place (at split places the dual pair is of type II). At the infinite places the dual pair is compact and there is no stable range: whether a representation of \(U(n)\) lifts is decided by its weight, and every coordinate of the highest weight \(\lambda\) must be at least \(\tfrac m2\), up to the shift coming from the splitting characters ([[local-theta-correspondence]]). When this book says that a definite dual pair is “stable at the finite places”, it means the first condition; the weight condition at the infinite places is required separately.
+
+## Examples
+
+The constant term along the tower. Take \(V=\mathbb Q^8\) with the positive definite form of the \(E_8\) lattice, consider the orthogonal–symplectic tower \((O(V),\mathrm{Sp}_{2r})\), and lift the constant function \(1\) on the genus (the genus of \(E_8\) has a single class). For \(r=0\) one gets a constant; for \(r=1\) one gets (up to a normalising constant) \(\theta_{E_8}=E_4=1+240q+2160q^2+\cdots\), which is not a cusp form, and its constant term \(1\) corresponds exactly to the lift for \(r=0\), as Theorem 2 says ([[theta-series]], [[siegel-weil-formula]]).
+
+The ranks of the chain and the stable range. The \(j\)-th space of the chain of this route has dimension \(N_j=k+j(t+1)\), with parameters satisfying \(t\ge k+m+4\) ([[rank-scale-relation]]). The first step goes from \(N_0=k\) to \(N_1=k+t+1\ge2k+m+5\ge2N_0+2\) and is in the stable range at every finite place. But for \(j\ge2\),
+\[
+2N_{j-1}-N_j=k+(j-2)(t+1)>0,
+\]
+that is \(N_j<2N_{j-1}\): the Witt index of \(X_j\) at any place is at most \(\tfrac{N_j}2<N_{j-1}\), and none of the later steps is in the stable range at any finite place. For example \(m=2\), \(k=6\), \(t=13\) satisfy all the rank conditions, with ranks \(6,20,34\): \(20\ge2\cdot6+2\), but \(34<40\).
+
+## Role in this problem
+
+Rallis's towers are the closest classical precedent for “lifting repeatedly along a sequence of groups”. The chain of this route differs from them in two ways. First, the spaces \(X_0\subset X_1\subset\dots\subset X_m\) of the chain are all totally definite, with no isotropic vectors globally, and the dimension grows by \(t+1\) at each step; this is not adding hyperbolic planes, so the chain is not a Witt tower (locally at a finite place, the added part does contain hyperbolic planes). Second, by the computation above only the first step of the chain is stable at the finite places, so the stable-range non-vanishing theorem cannot be applied directly to every step of the chain. The non-vanishing of the columns and periods of the route has other sources: the diagonal dominance of the Gram matrix of Poincaré series, and the non-vanishing of the theta function of a lattice pair itself ([[frame-theorem]], [[column-chain]]).
+
+The stable-range theorem enters the route in another form: lifts exist from the standard definite \(U(n)\) to \(U(d)\) (\(d\) beyond a threshold), and they are used in the construction on [the Galois side](#/book/part-galois) ([[theta-lift-nonvanishing]]). When the records side compares two theta integrals, removing a hyperbolic plane multiplies the comparison constant by a partial \(L\)-value; this is a step relation along a tower, for which no reference was found ([[theta-integral-agreement]]). The computation of covolumes and of the index of theta series, and congruences between lifts and forms, may also involve relations of this kind ([[covolume-congruence-idea]]).
+
+## Sources
+
+- Rallis 1984 (global towers, cuspidality of the first occurrence, the stable range); Kudla 1986 (local persistence and first occurrence); Mœglin–Vignéras–Waldspurger 1987; Harris–Kudla–Sweet 1996 (theta dichotomy for unitary groups); Sun–Zhu 2015 (conservation relations); Li 1992 (non-vanishing in the stable range).
+- alpoge-remark p. 4, item 18 of the timeline (covolumes, the index of theta series, congruences between lifts and forms).
+- paper-adriazola-route §1 (Rallis's towers as the closest precedent for lifting repeatedly along a chain), §4.2 (the weight \(\kappa_j=\tfrac12(k+(2j-1)(t+1))\) of step \(j\); the rank grows by \(t+1\) at each step); paper-rubinstein-zeta Part II §6.2 (\(m=2\), \(k=6\), \(\tau_0=13\) give ranks \(6,20,34\)); paper-jaswal-zenodo §4 (the theta function of a lattice pair is non-zero while single derivatives may vanish), §4.3 (the change of the constant when a hyperbolic plane is removed), §5.3 (stable-range lifts).

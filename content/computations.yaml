@@ -154,10 +154,10 @@ computations:
     scale: "\\(3\\le D\\le2000\\) 的全部 611 个基本判别式 \\(-D\\)；其中 \\(D\\equiv3\\pmod4\\) 的素数全部检查类数的奇偶；\\(D\\le100\\) 的这类素数给出 \\(L'/L(1,\\chi)\\)。"
     method: "\\(h(-D)\\) 由约化二元二次型精确计数。\\(L(1,\\chi)=-\\tfrac1D\\sum_{a=1}^{D}\\chi(a)\\,\\psi(a/D)\\)（\\(\\psi\\) 是双 \\(\\Gamma\\) 函数）与 \\(L'(1,\\chi)=-\\log D\\cdot L(1,\\chi)-\\tfrac1D\\sum_a\\chi(a)\\gamma_1(a/D)\\)（\\(\\gamma_1\\) 是广义 Stieltjes 常数，来自 Hurwitz \\(\\zeta\\) 在 \\(s=1\\) 的 Laurent 展开）用 mpmath 以 25 位有效数字计算；对 \\(D=23\\) 再与级数 \\(\\sum_{n\\le2\\cdot10^6}\\chi(n)/n\\) 的部分和对照。"
     result: "\\(L(1,\\chi_{-D})\\) 与 \\(2\\pi h/(w\\sqrt D)\\) 的最大相对差是 \\(6\\times10^{-26}\\)，611 个都相符。\\(D\\equiv3\\pmod4\\) 的素数 \\(D>3\\) 的类数全是奇数。类数为 1 的恰好是 \\(D=3,4,7,8,11,19,43,67,163\\)；范围内最大的类数是 \\(h(-1991)=56\\)。\\(D=23\\)（\\(h=3\\)）：公式给出 \\(L(1,\\chi)=1.96520205\\)，级数到 \\(2\\cdot10^6\\) 的部分和是 \\(1.96520255\\)，差 \\(5\\times10^{-7}\\) 是截断的尾项。\\(L'/L(1,\\chi)\\) 例如 \\(d=7\\) 时 \\(0.01564\\)、\\(d=23\\) 时 \\(-0.42212\\)；用 Stieltjes 常数的公式与中心差分在 \\(D=43\\) 上相差 \\(2\\times10^{-14}\\)。"
-    meaning: "第二部到第八部的宿主域是虚二次域与 CM 域，\\(L(1,\\chi)\\)、类数与周期通过这个公式联系在一起（[[class-number-formula-dirichlet]]）。下一项的惰性素数恒等式中出现的常数 \\(L'/L(1,\\chi)\\) 也在这里给出数值。"
+    meaning: "第二部到第八部的宿主域是虚二次域与 CM 域，\\(L(1,\\chi)\\)、类数与周期通过这个公式联系在一起（[[quadratic-character-field]]）。下一项的惰性素数恒等式中出现的常数 \\(L'/L(1,\\chi)\\) 也在这里给出数值。"
     script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/class_numbers.py 2000"
     output: scripts/computations/out/class_numbers.txt
-    concepts: [class-number-formula-dirichlet, class-numbers-imaginary-quadratic, dirichlet-character]
+    concepts: [quadratic-character-field, class-numbers-imaginary-quadratic, dirichlet-character]
 
   - id: inert-identity
     part: part-chain
@@ -172,6 +172,49 @@ computations:
     concepts: [inert-prime-identity, inert-prime-credit, smoothed-chebyshev-functions, balance-identity]
     sources:
       - {id: paper-adriazola-route, at: "§1 Result 3；§5 Proposition 5.1"}
+
+  - id: inert-credit
+    part: part-chain
+    title: "惰性素数处的信用：\\(a!\\) 的赋值的奇数半部分"
+    claim: "对素数 \\(p\\) 与整数 \\(a\\)，\\(v_p(a!)=\\sum_i\\lfloor a/p^i\\rfloor=(a-s_p(a))/(p-1)\\)；奇数半部分 \\(O_p(a)=\\sum_{i\\text{ 奇}}\\lfloor a/p^i\\rfloor\\) 去掉取整是信用 \\(ap/(p^2-1)\\)，偶数半部分去掉取整是 \\(a/(p^2-1)\\)。对 CM 曲线 \\(y^2=1-x^4\\)，双纽线正弦的导数 \\(A_n=\\operatorname{sl}^{(n)}(0)\\) 在惰性素数 \\(p\\equiv3\\pmod4\\) 处的赋值接近信用 \\(np/(p^2-1)\\)，分裂素数不整除它们。"
+    scale: "Legendre 公式：\\(p\\in\\{2,3,5,7,11,13,101\\}\\)，\\(a\\in\\{10^2,10^3,10^4,10^6\\}\\)。双纽线正弦：\\(n\\le201\\) 的全部 \\(A_n\\)（\\(51\\) 个非零），惰性素数 \\(3,7,11,19,23,31\\)，分裂素数 \\(5,13,17,29\\)。"
+    method: "\\(v_p(a!)\\) 由 Legendre 公式与数字和两种方式计算并比较。\\(A_n\\) 由 \\(\\operatorname{sl}''=-2\\operatorname{sl}^3\\) 的整数递推精确计算：\\(A_{n+2}=-2\\sum_i\\binom ni A_iB_{n-i}\\)，\\(B_n=\\sum_i\\binom ni A_iA_{n-i}\\) 是 \\(\\operatorname{sl}^2\\) 的导数。精确整数运算。"
+    result: "两种方式算出的 \\(v_p(a!)\\) 处处相等。例如 \\(v_3(100!)=48\\)，奇数半部分 \\(36\\) 对信用 \\(37.5\\)，偶数半部分 \\(12\\) 对 \\(12.5\\)；\\(v_7(100!)=16\\)，奇数半部分 \\(14\\) 对 \\(14.58\\)。\\(A_5=-12\\)，\\(A_9=3024\\)，\\(A_{13}=-4390848\\)。对六个惰性素数与 \\(5\\le n\\le201\\)，\\(v_p(A_n)-np/(p^2-1)\\) 落在 \\([-0.992,\\,1.646]\\) 中；\\(n=101\\) 时 \\(v_3,v_7,v_{11}\\) 是 \\(37,14,9\\)，信用是 \\(37.88,14.73,9.26\\)。四个分裂素数不整除任何一个非零的 \\(A_n\\)。"
+    meaning: "信用是 [[inert-prime-credit]] 中定义的量：\\(a!\\) 的赋值去掉取整之后只保留 \\(p\\) 的奇数次幂。双纽线正弦的例子说明，具有复乘的对象的导数在惰性素数处确实有这样的可除性，而且只差有界的量；分裂素数处没有。这条路线中的可除性来自 theta 核在大权重下的赋值估计，而不是来自这个单一的例子（[[valuation-estimate-inert]]）。"
+    script: "python3 -I scripts/computations/inert_credit.py 201"
+    output: scripts/computations/out/inert_credit.txt
+    concepts: [inert-prime-credit, valuation-estimate-inert, inert-prime-identity]
+    sources:
+      - {id: paper-rubinstein-zeta, at: "§I.3，式 (I.8)–(I.11)"}
+
+  - id: balance-identity
+    part: part-chain
+    title: "宿主域上的平衡恒等式与 \\(\\zeta\\) 的表"
+    claim: "对宿主域的算术数据（惯性群 \\(I_p\\) 与 Frobenius 元 \\(\\sigma_p\\)），宿主事实 \\((\\mathrm{HF})_S\\) 成立，\\(\\sigma_p\\notin\\Phi\\) 当且仅当 \\((p/d)=-1\\)；并且对任意正节点 \\(w\\colon\\Phi\\to(0,\\infty)\\)、任意 \\(t\\in H\\) 与任意复常数 \\(\\ell(\\psi)\\)，\\(\\mathrm{ASK}(a,t,w)-\\mathrm{MAIN}(a,w)=\\mathrm{De}(a,t,w)\\)。"
+    scale: "五个宿主：\\(\\psi=1\\) 与 \\((q,d,e)=(3,23,2),(11,263,1),(3,71,3)\\)；\\(\\psi=(\\tfrac\\cdot5)\\) 与 \\((3,359,2)\\)；模 \\(7\\) 的三阶特征与 \\((3,167,1)\\)，\\(|H|=4,2,8,8,6\\)。宿主事实对 \\(p\\le2000\\) 检查；恒等式每个宿主三组，\\(a\\in\\{500,1500,3000\\}\\)。\\(\\zeta\\) 的表：\\(q=3\\)，\\(d=23\\)，\\(a=10^4\\)，素数幂到 \\(2\\times10^5\\)。"
+    method: "由分圆域的描述直接构造 Galois 群 \\((\\mathbb Z/2)^2\\times H\\)：\\(a\\bmod N\\) 映到 \\(((a/d),(a/q),[a\\bmod N_1])\\)；惯性群与 Frobenius 元由中国剩余定理选代表元。\\(H\\) 的特征由 \\((\\mathbb Z/N_1)^\\times\\) 的生成元枚举，保留在 \\(U_1\\) 上平凡的。两边按定义计算，节点、\\(t\\) 与 \\(\\ell\\) 用 Python 的 \\(\\texttt{random.Random(20261122)}\\) 随机选取。\\(L'/L(1,(\\tfrac\\cdot{23}))\\) 用 mpmath 计算。双精度浮点。"
+    result: "五个宿主的宿主事实与 \\((p/d)\\) 的判别全部成立；恒等式两边的最大相对差是 \\(2.6\\times10^{-15}\\)。\\(\\zeta\\) 的表中，不超过 \\(61\\) 的惰性素数落在伙伴位处 \\((0,0,[1])\\colon17\\)；\\((0,0,[5])\\colon5,11,53\\)；\\((0,0,[7])\\colon23\\)；\\((0,1,[3])\\colon19,61\\)；\\((0,1,[5])\\colon37,43\\)；\\((0,1,[7])\\colon7\\)。节点 \\(10\\) 放在 \\((0,1,[1])\\)、其余为 \\(0.05\\) 时，\\(\\mathrm{ASK}=95461.616\\)，\\(\\mathrm{MAIN}=95444.464\\)，差 \\(17.152\\)；把节点 \\(10\\) 移到列 \\([3],[5],[7]\\)，差分别是 \\(368.208\\)、\\(-129.255\\)、\\(-204.653\\)，平均 \\(12.863\\)。"
+    meaning: "[[balance-identity]] 是有限交换群上的正交关系，对满足宿主事实的任何算术数据成立；这里核对的是印出的式子（因子 \\(2\\)、\\(d\\) 处的一项、颜色和、伙伴双射）以及实际宿主域确实满足宿主事实（[[host]]）。\\(\\ell\\) 取随机值也成立，说明恒等式与 \\(L\\) 函数无关。\\(\\zeta\\) 的表显示主项约为 \\(10^5\\) 时 Fourier 侧只有十几到几百。"
+    script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/balance_identity.py"
+    output: scripts/computations/out/balance_identity.txt
+    concepts: [balance-identity, host, inert-prime-identity]
+    sources:
+      - {id: paper-adriazola-route, at: "§7.3 Proposition 7.3"}
+      - {id: paper-rubinstein-zeta, at: "§I.5，式 (I.24)–(I.27)"}
+
+  - id: cm-period
+    part: part-chain
+    title: "CM 周期的类平均与 \\(L'/L(1,\\chi_{-d})\\)"
+    claim: "对素数 \\(d\\equiv3\\pmod4\\)，\\(d>3\\)：\\(\\frac1h\\sum\\log\\bigl(4\\pi\\operatorname{Im}\\tau\\,|\\eta(\\tau)|^4\\bigr)=\\gamma+\\log\\frac{2\\pi}{\\sqrt d}-\\frac{L'}L(1,\\chi_{-d})\\)，和遍历判别式 \\(-d\\) 的约化二次型 \\((a,b,c)\\)，\\(\\tau=\\frac{-b+i\\sqrt d}{2a}\\)；同时 \\(L(1,\\chi_{-d})=\\frac{2\\pi h}{2\\sqrt d}\\)。"
+    scale: "十二个素数 \\(d=7,11,19,23,31,43,47,59,67,71,79,83\\)，类数 \\(1\\) 到 \\(7\\)。"
+    method: "枚举约化二次型；\\(\\eta(\\tau)=q^{1/24}\\prod(1-q^n)\\) 用 mpmath 的 \\(q\\)-Pochhammer 符号计算；\\(L(1,\\chi)\\) 与 \\(L'(1,\\chi)\\) 由 Hurwitz zeta 函数在 \\(s=1\\) 处的 Laurent 展开（双伽马函数与第一个广义 Stieltjes 常数）计算。30 位有效数字。"
+    result: "十二个 \\(d\\) 中两边之差都不超过 \\(9\\times10^{-31}\\)，类数公式也都相符。例如 \\(d=7\\)：两边都是 \\(1.4265019667895\\)，\\(\\frac{L'}L(1,\\chi_{-7})=0.01563569\\)；\\(d=23\\)（\\(h=3\\)）：两边都是 \\(1.26946657138475\\)；\\(d=71\\)（\\(h=7\\)）：两边都是 \\(1.06632805373476\\)。"
+    meaning: "这是 Kronecker 第一极限公式在理想类上的平均，[[main-term-cancellation]] 给出它的证明。它说明大小一侧的 CM 周期中恰好含有 \\(-\\frac{L'}L(1,\\chi_{-d})\\)，与可除性一侧[[inert-prime-identity]]主项中的 \\(+\\frac{L'}L(1,\\chi_{-d})\\) 相消；这是经典恒等式，计算只核对式子与常数。"
+    script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/cm_period.py"
+    output: scripts/computations/out/cm_period.txt
+    concepts: [main-term-cancellation, chowla-selberg-formula, cm-mean-period, quadratic-character-field]
+    sources:
+      - {id: paper-rubinstein-zeta, at: "§I.7，式 (I.33)、(I.34)"}
 
   - id: error-shapes
     part: part-chain

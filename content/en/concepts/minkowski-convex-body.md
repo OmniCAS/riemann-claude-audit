@@ -22,7 +22,7 @@ Corollary 3 (number fields). Let \(K\) be a number field of degree \(n\). Every 
 \[
 N(\mathfrak a)\le\Bigl(\frac4\pi\Bigr)^{r_2}\frac{n!}{n^n}\sqrt{|d_K|}.
 \]
-Hence the class number is finite ([[ideal-class-group]]); and since the left side is at least \(1\), \(\sqrt{|d_K|}\ge(\pi/4)^{r_2}n^n/n!\), which exceeds \(1\) for \(n\ge2\), so \(|d_K|>1\) for \(K\neq\mathbb Q\): every non-trivial extension of \(\mathbb Q\) has a ramified prime ([[discriminant-different]]).
+Hence the class number is finite ([[adeles-ideles]]); and since the left side is at least \(1\), \(\sqrt{|d_K|}\ge(\pi/4)^{r_2}n^n/n!\), which exceeds \(1\) for \(n\ge2\), so \(|d_K|>1\) for \(K\neq\mathbb Q\): every non-trivial extension of \(\mathbb Q\) has a ramified prime ([[discriminant-different]]).
 
 ## Proof
 

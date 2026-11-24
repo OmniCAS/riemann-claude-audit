@@ -1,0 +1,30 @@
+1. The host fields
+   psi = 1, q = 3, d = 23, e = 2: |H| = n = 4, f = 8, |G| = 16 characters, S = [2, 3]; (HF)_S and 'sigma_p outside Phi iff (p/d) = -1' for p <= 2000: True
+      a = 3000: ASK = 12961.4328, |ASK - MAIN - De|/ASK = 1.4e-16
+      a = 500: ASK = 1261.1634, |ASK - MAIN - De|/ASK = 2.0e-16
+      a = 500: ASK = 1049.5946, |ASK - MAIN - De|/ASK = 5.8e-16
+   psi = 1, q = 11, d = 263, e = 1: |H| = n = 2, f = 4, |G| = 8 characters, S = [2, 11]; (HF)_S and 'sigma_p outside Phi iff (p/d) = -1' for p <= 2000: True
+      a = 500: ASK = 794.7765, |ASK - MAIN - De|/ASK = 5.7e-16
+      a = 500: ASK = 815.9595, |ASK - MAIN - De|/ASK = 2.5e-16
+      a = 500: ASK = 1028.1822, |ASK - MAIN - De|/ASK = 2.2e-16
+   psi = 1, q = 3, d = 71, e = 3: |H| = n = 8, f = 16, |G| = 32 characters, S = [2, 3]; (HF)_S and 'sigma_p outside Phi iff (p/d) = -1' for p <= 2000: True
+      a = 1500: ASK = 4871.4404, |ASK - MAIN - De|/ASK = 2.6e-15
+      a = 3000: ASK = 11697.9280, |ASK - MAIN - De|/ASK = 5.3e-16
+      a = 3000: ASK = 12492.9694, |ASK - MAIN - De|/ASK = 1.5e-15
+   psi = (./5), q = 3, d = 359, e = 2: |H| = n = 8, f = 16, |G| = 32 characters, S = [2, 3, 5]; (HF)_S and 'sigma_p outside Phi iff (p/d) = -1' for p <= 2000: True
+      a = 3000: ASK = 12641.4712, |ASK - MAIN - De|/ASK = 4.2e-16
+      a = 1500: ASK = 4408.1062, |ASK - MAIN - De|/ASK = 1.2e-15
+      a = 1500: ASK = 4041.1376, |ASK - MAIN - De|/ASK = 1.7e-15
+   psi of order 3 mod 7, q = 3, d = 167, e = 1: |H| = n = 6, f = 12, |G| = 24 characters, S = [2, 3, 7]; (HF)_S and 'sigma_p outside Phi iff (p/d) = -1' for p <= 2000: True
+      a = 1500: ASK = 4596.3399, |ASK - MAIN - De|/ASK = 4.4e-16
+      a = 1500: ASK = 4759.7943, |ASK - MAIN - De|/ASK = 7.8e-16
+      a = 500: ASK = 1025.8736, |ASK - MAIN - De|/ASK = 8.7e-16
+   largest relative difference over all cases: 2.6e-15
+2. The table for zeta: q = 3, d = 23, N = 16
+   row 0: [1]: [17]; [3]: []; [5]: [5, 11, 53]; [7]: [23]
+   row 1: [1]: []; [3]: [19, 61]; [5]: [37, 43]; [7]: [7]
+   distinguished cell (row 1, column [1]), weight 10, other cells 0.05, a = 10^4: P = 95461.616, M = 95444.464, P - M = 17.152
+   distinguished cell (row 1, column [3]), weight 10, other cells 0.05, a = 10^4: P = 95812.672, M = 95444.464, P - M = 368.208
+   distinguished cell (row 1, column [5]), weight 10, other cells 0.05, a = 10^4: P = 95315.209, M = 95444.464, P - M = -129.255
+   distinguished cell (row 1, column [7]), weight 10, other cells 0.05, a = 10^4: P = 95239.811, M = 95444.464, P - M = -204.653
+   L'/L(1, (./23)) = -0.42212095

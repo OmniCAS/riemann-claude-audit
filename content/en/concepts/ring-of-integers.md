@@ -10,7 +10,7 @@ Theorem 2. \(\mathcal O_K\) is a Dedekind domain. In a Dedekind domain every non
 
 This gives the local language used later. Every non-zero prime ideal \(\mathfrak p\) lies over a unique prime number \(p\) (\(\mathfrak p\cap\mathbb Z=p\mathbb Z\)), and the residue field \(\mathcal O_K/\mathfrak p\) is finite with \(N(\mathfrak p)=p^{f}\) elements. In general the **norm** \(N(\mathfrak a)=\#(\mathcal O_K/\mathfrak a)\) of a non-zero ideal is multiplicative, and \(N(x\mathcal O_K)=|N_{K/\mathbb Q}(x)|\). The valuation \(v_{\mathfrak p}(x)\) is the exponent of \(\mathfrak p\) in the factorisation of \(x\mathcal O_K\), and the normalised \(\mathfrak p\)-adic absolute value is \(|x|_{\mathfrak p}=N(\mathfrak p)^{-v_{\mathfrak p}(x)}\).
 
-Finitely generated torsion-free \(\mathcal O_K\)-modules are projective, and such a module of rank \(r\) is isomorphic to \(\mathcal O_K^{\,r-1}\oplus\mathfrak a\) for a fractional ideal \(\mathfrak a\), whose class in the ideal class group ([[ideal-class-group]]) determines the module up to isomorphism (Steinitz's theorem). So when the class number exceeds \(1\), projective \(\mathcal O_K\)-modules need not be free.
+Finitely generated torsion-free \(\mathcal O_K\)-modules are projective, and such a module of rank \(r\) is isomorphic to \(\mathcal O_K^{\,r-1}\oplus\mathfrak a\) for a fractional ideal \(\mathfrak a\), whose class in the ideal class group ([[adeles-ideles]]) determines the module up to isomorphism (Steinitz's theorem). So when the class number exceeds \(1\), projective \(\mathcal O_K\)-modules need not be free.
 
 ## Proof
 

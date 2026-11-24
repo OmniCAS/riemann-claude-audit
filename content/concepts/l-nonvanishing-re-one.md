@@ -27,7 +27,7 @@ F(s)=\zeta(s)L(s,\chi)=\sum_{n\ge1}a_nn^{-s},\qquad a_n=\sum_{d\mid n}\chi(d).
 \]
 \(a_n\) 是积性的；在素数幂 \(p^k\) 处，\(\chi(p)=1\) 时 \(a_{p^k}=k+1\)，\(\chi(p)=0\) 时 \(a_{p^k}=1\)，\(\chi(p)=-1\) 时 \(k\) 偶取 \(1\)、\(k\) 奇取 \(0\)。所以 \(a_n\ge0\)，并且 \(a_{m^2}\ge1\)。若 \(L(1,\chi)=0\)，\(\zeta\) 在 \(s=1\) 的极点被抵消，\(F\) 是整函数。由 [[landau-nonnegative-coefficients|Landau 定理]]，系数非负的 Dirichlet 级数在它的收敛横坐标的实点处有奇点；\(F\) 没有奇点，所以它的级数对一切 \(s\) 收敛，特别地 \(\sum_na_nn^{-1/2}<\infty\)。但这个非负项级数的平方项部分已经发散：\(\sum_ma_{m^2}/m\ge\sum_m1/m=\infty\)，矛盾。
 
-非本原特征也可以先换成诱导它的本原特征，因为多出的 Euler 因子在 \(\operatorname{Re}s>0\) 上不为零（[[l-function-imprimitive-factors]]）。实本原特征都是二次域的特征 \(\chi_D\)（[[quadratic-character-field]]），对它们[[class-number-formula-dirichlet|类数公式]]把 \(L(1,\chi_D)\) 表成类数与调节子的正的倍数，也给出第三种情形。
+非本原特征也可以先换成诱导它的本原特征，因为多出的 Euler 因子在 \(\operatorname{Re}s>0\) 上不为零（[[l-function-imprimitive-factors]]）。实本原特征都是二次域的特征 \(\chi_D\)（[[quadratic-character-field]]），对它们[[quadratic-character-field|类数公式]]把 \(L(1,\chi_D)\) 表成类数与调节子的正的倍数，也给出第三种情形。
 
 ## 直观理解
 

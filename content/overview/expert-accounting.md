@@ -69,8 +69,8 @@ m\approx\sqrt x
 
 ## 书中对应的章节
 
-- [七个不等式与指数二分之一](#/book/c-accounting)：[[seven-inequalities]]、[[eleven-size-hypotheses]]、[[bookkeeping-lemma]]、[[main-term-cancellation]]、[[gap-error-bracket]]、[[three-error-shapes]]、[[engine-square-root-saving]]。
-- 链长与秩：[theta 提升链](#/book/c-chain)，[[rank-scale-relation]]、[[numerical-profile]]。
+- [七个不等式与指数二分之一](#/book/c-accounting)：[[seven-inequalities]]、[[bookkeeping-lemma]]、[[bookkeeping-lemma]]、[[main-term-cancellation]]、[[three-error-shapes]]、[[three-error-shapes]]、[[three-error-shapes]]。
+- 链长与秩：[theta 提升链](#/book/c-chain)，[[rank-scale-relation]]、[[rank-scale-relation]]。
 - 从记账到单点处的窗口不等式：[超出量与单点处的界](#/book/x-excess)，[[core-inequality]]、[[window-inequality-at-point]]；尺度上的数据：[宿主域与窗口各尺度上的数据](#/book/h-hosts)。
 - 思想的概述：[[iterated-lifts-multiplicity-idea]]；误差随链长变化的图：[用 theta 提升链代替重数](#/ideas-chain-slopes)。
 

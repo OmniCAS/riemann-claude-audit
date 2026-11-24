@@ -37,7 +37,7 @@ a sum of the powers of a root of unity over a finite cyclic group, which equals 
 
 ## Intuition
 
-By the proof of Proposition 2, \(\sum_{\xi\in K_\psi}\Lambda(n)\xi(n)\) is exactly the von Mangoldt coefficient of the Dedekind zeta function of the cyclic field \(E\) of degree \(o\) cut out by the kernel of \(\psi\): \(\zeta_E(s)=\prod_{\xi\in K_\psi}L(s,\xi)\), and the coefficients are sums over the prime ideal powers of \(E\) ([[abelian-fields-and-characters]]). So
+By the proof of Proposition 2, \(\sum_{\xi\in K_\psi}\Lambda(n)\xi(n)\) is exactly the von Mangoldt coefficient of the Dedekind zeta function of the cyclic field \(E\) of degree \(o\) cut out by the kernel of \(\psi\): \(\zeta_E(s)=\prod_{\xi\in K_\psi}L(s,\xi)\), and the coefficients are sums over the prime ideal powers of \(E\) ([[cyclotomic-fields]]). So
 \[
 G_{\operatorname{cyc}\psi}=(1-w)\,G+w\Bigl(G+\sum_{\xi\in K_\psi,\xi\neq1}G_\xi\Bigr)
 \]

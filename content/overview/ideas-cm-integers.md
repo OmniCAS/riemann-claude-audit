@@ -22,7 +22,7 @@ l(X)=X+\frac{X^{p^2}}p+\frac{X^{p^4}}{p^2}+\cdots .
 \]
 其中 \(G_\chi(y)=\sum_{n\le y}\Lambda(n)\chi(n)(y/n-1)+y\,\tfrac{L'}L(1,\chi)\)（[[inert-prime-identity]]）。这是一个初等恒等式，[计算一栏](#/computations?at=inert-identity)对 12 个 \(d\) 与 108 组参数逐项核对过。
 
-左边是可除性，右边的主项是大小量级的项，二者之差恰好是 \(w(G-G_\chi)\)。所以只要有一个对象在惰性素数处恰好被这么多整除、大小又恰好是右边的主项，比较两者就给出 \(G-G_\chi\) 的上界。大小一侧的一次项来自 CM 周期：按 Chowla–Selberg 公式，平均对数周期是 \(\log\Omega=\gamma+\log(2\pi/\sqrt d)-\tfrac{L'}L(1,\chi)\)（[[cm-mean-period]]），同一个常数 \(\tfrac{L'}L(1,\chi)\) 在两侧出现并相消 {{status:paper}}。主项是 \(a\log a\) 量级，要证的误差是 \(\sqrt a\) 量级，所以比较必须精确到 \(a\) 的一次项（[[engine-square-root-saving]]）。
+左边是可除性，右边的主项是大小量级的项，二者之差恰好是 \(w(G-G_\chi)\)。所以只要有一个对象在惰性素数处恰好被这么多整除、大小又恰好是右边的主项，比较两者就给出 \(G-G_\chi\) 的上界。大小一侧的一次项来自 CM 周期：按 Chowla–Selberg 公式，平均对数周期是 \(\log\Omega=\gamma+\log(2\pi/\sqrt d)-\tfrac{L'}L(1,\chi)\)（[[cm-mean-period]]），同一个常数 \(\tfrac{L'}L(1,\chi)\) 在两侧出现并相消 {{status:paper}}。主项是 \(a\log a\) 量级，要证的误差是 \(\sqrt a\) 量级，所以比较必须精确到 \(a\) 的一次项（[[three-error-shapes]]）。
 
 ## 一个数为什么不够
 
@@ -34,7 +34,7 @@ l(X)=X+\frac{X^{p^2}}p+\frac{X^{p^4}}{p^2}+\cdots .
 
 ## 换成格之间的映射
 
-路线的修补逐一针对这三个缺陷 {{status:paper}}。针对取整，把单个数换成格之间的线性映射，可除性按秩平均，不再对每个素数各取整一次；映射的矩阵元是定号酉群上 theta 级数在原点的导数（[[theta-series]]、[[iterated-theta-lifts]]）。针对只有惰性素数，在宿主域上对特征求平均，把 \(G-G_\chi\) 换成所需的正组合（[从 zeta 函数到整个特征族](#/ideas-family)）。针对大小，theta 级数是 Gauss 型的，范数由 Gauss 积分算出，例如 Fock 模型中 \(\|z^a\|^2=a!\)，于是大小约为 \(\sqrt{a!}\)；格的体积由 [[siegel-mass-formula|Siegel 质量公式]]与 CM 周期控制。可除性与大小的比较由斜率不等式完成，重数由提升的链提供，见[用 theta 提升链代替重数](#/ideas-chain-slopes)。一份只讲 \(\zeta\) 的导读把这一比较写成一条主不等式（[[main-inequality-m-exposition]]），它本身仍取自 Lean（[[load-bearing-b-divisibility]]）{{status:unverified}}。
+路线的修补逐一针对这三个缺陷 {{status:paper}}。针对取整，把单个数换成格之间的线性映射，可除性按秩平均，不再对每个素数各取整一次；映射的矩阵元是定号酉群上 theta 级数在原点的导数（[[theta-series]]、[[iterated-theta-lifts]]）。针对只有惰性素数，在宿主域上对特征求平均，把 \(G-G_\chi\) 换成所需的正组合（[从 zeta 函数到整个特征族](#/ideas-family)）。针对大小，theta 级数是 Gauss 型的，范数由 Gauss 积分算出，例如 Fock 模型中 \(\|z^a\|^2=a!\)，于是大小约为 \(\sqrt{a!}\)；格的体积由 [[siegel-mass-formula|Siegel 质量公式]]与 CM 周期控制。可除性与大小的比较由斜率不等式完成，重数由提升的链提供，见[用 theta 提升链代替重数](#/ideas-chain-slopes)。一份只讲 \(\zeta\) 的导读把这一比较写成一条主不等式（[[seven-inequalities]]），它本身仍取自 Lean（[[load-bearing-b-divisibility]]）{{status:unverified}}。
 
 这些机制在第四部展开：[需要的背景：复乘与 Hecke 算子](#/book/i-bg-cm)、[需要的背景：形式群与 \(p\) 可除群](#/book/i-bg-formal)、[惰性素数处的可除性](#/book/i-gain)；惰性素数上的和见[惰性素数上的和](#/book/c-inert)，CM 周期与高度见[周期映射的高度与 CM 周期](#/book/a-heights)。
 

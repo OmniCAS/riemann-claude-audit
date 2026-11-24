@@ -24,11 +24,11 @@ S(h)=\sum_{x\in\mathbb F_p^k}t(x_1)\cdots t(x_k)\,e_p\bigl(hQ(x)\bigr),\qquad N=
 
 ## 推广到其他 L 函数
 
-到 11 月 23 日，没有人把这条路线搬到 Dedekind zeta 函数、Hecke L 函数、椭圆曲线或一般的自守 L 函数上，只有社区的计划（[[hecke-l-functions]]、[[automorphic-l-functions]]）。核验覆盖的陈述只涉及 \(\zeta\) 与 \(\mathbb Q\) 上的 Dirichlet L 函数，也就是 \(\mathbb Q\) 上的有限阶 Hecke 特征（[[grh-dirichlet]]）。路线在几处用到这一特殊性，例如宿主域是分圆域的子域，特征平均靠的是它的交换 Galois 群。同一时期另有一份声称覆盖一切数域与一切酉 Hecke 特征的证明稿；此前另一个 AI 团队公布过一个 Siegel 型的论证，对 \(\mathbb Q\) 与 \(\mathbb Q(\sqrt{-3})\) 上的有限阶 Hecke 特征给出零点离临界线不超过 \(\tfrac38\)，公告把它称为“没有重数的 Stepanov”。这些对照都没有人核对。其余的讲解、交互页、依赖图网站与 AI 写成的科普书没有新的数学；其中一本科普书里“单个特征停在 \(\tfrac23\)、粘合后降到 \(\tfrac12\)”的曲线自标为示意，不是由代码算出。
+到 11 月 23 日，没有人把这条路线搬到 Dedekind zeta 函数、Hecke L 函数、椭圆曲线或一般的自守 L 函数上，只有社区的计划（[[hecke-characters]]、[[automorphic-l-functions]]）。核验覆盖的陈述只涉及 \(\zeta\) 与 \(\mathbb Q\) 上的 Dirichlet L 函数，也就是 \(\mathbb Q\) 上的有限阶 Hecke 特征（[[grh-dirichlet]]）。路线在几处用到这一特殊性，例如宿主域是分圆域的子域，特征平均靠的是它的交换 Galois 群。同一时期另有一份声称覆盖一切数域与一切酉 Hecke 特征的证明稿；此前另一个 AI 团队公布过一个 Siegel 型的论证，对 \(\mathbb Q\) 与 \(\mathbb Q(\sqrt{-3})\) 上的有限阶 Hecke 特征给出零点离临界线不超过 \(\tfrac38\)，公告把它称为“没有重数的 Stepanov”。这些对照都没有人核对。其余的讲解、交互页、依赖图网站与 AI 写成的科普书没有新的数学；其中一本科普书里“单个特征停在 \(\tfrac23\)、粘合后降到 \(\tfrac12\)”的曲线自标为示意，不是由代码算出。
 
 ## 尚未回答的问题
 
-- 每一次 theta 提升是否真的带来所需的可除性。主不等式（[[main-inequality-m-exposition]]）与承重点 (B) 还没有常规证明。
+- 每一次 theta 提升是否真的带来所需的可除性。主不等式（[[seven-inequalities]]）与承重点 (B) 还没有常规证明。
 - “\(\tfrac23\)”指的是哪一次记账，是否存在一个更简单、只到 \(\tfrac23\) 的论证（[[iterated-lifts-multiplicity-idea]]）。
 - 函数域上是否有 theta 链的对应物；目前没有人找到（[[function-field-analogy]]）。
 - 有限域玩具中的符号陈述能否不用权来证明。

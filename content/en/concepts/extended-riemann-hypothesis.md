@@ -14,7 +14,7 @@ Let \(d_K\) be the discriminant, \(r_1\) the number of real embeddings and \(r_2
 \]
 gives the completed function \(\Lambda_K(s)\). It continues meromorphically to the plane, has simple poles at \(s=0,1\), and satisfies \(\Lambda_K(s)=\Lambda_K(1-s)\). Its zeros are the non-trivial zeros of \(\zeta_K\) and lie in \(0<\operatorname{Re}s<1\).
 
-For Dedekind zeta functions, the **extended Riemann hypothesis** (ERH) asserts that those zeros satisfy \(\operatorname{Re}s=\tfrac12\) for every number field \(K\). One can ask the same question for unitary [[hecke-l-functions|Hecke \(L\)-functions]] over \(K\). The trivial character gives \(\zeta_K\). More generally, there is a critical-line conjecture for the non-trivial zeros of the standard \(L\)-functions of unitary cuspidal [[automorphic-l-functions|automorphic representations]] of general linear groups. Terminology varies, so the scope of a statement is determined by the family it specifies.
+For Dedekind zeta functions, the **extended Riemann hypothesis** (ERH) asserts that those zeros satisfy \(\operatorname{Re}s=\tfrac12\) for every number field \(K\). One can ask the same question for unitary [[hecke-characters|Hecke \(L\)-functions]] over \(K\). The trivial character gives \(\zeta_K\). More generally, there is a critical-line conjecture for the non-trivial zeros of the standard \(L\)-functions of unitary cuspidal [[automorphic-l-functions|automorphic representations]] of general linear groups. Terminology varies, so the scope of a statement is determined by the family it specifies.
 
 ## Proof
 

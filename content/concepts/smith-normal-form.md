@@ -33,7 +33,7 @@ Dedekind 情形：\(M=\mathbb Z[i]^2\)，\(N=(1+i)\mathbb Z[i]\oplus3\mathbb Z[i
 
 ## 在本问题中的作用
 
-在记账中，格在有限位处的修改写成 \(N_u=\prod_w\mathfrak p_w^{-k_w}\Lambda_u\)，其中 \(\Lambda_u\) 是基格中在各位 \(w\) 处余长为 \(\operatorname{len}_u(w)\) 的子格。次数公式里的 \(\log\#(M/\Lambda)=\sum_w\operatorname{len}_u(w)\log N(\mathfrak p_w)\) 就是定理 3，它给出 (A2) 中斜率的变化（[[arakelov-degree]]、[[slope-modification-finite-places]]、[[twisted-lattice-slopes]]）。可除性 \(T(L)\subset p^eM\) 是关于第一个初等因子的陈述：沿链复合时，若每次提升把 \(\Lambda_{j-1}\) 映进 \(p^{e_j}\Lambda_j\)，复合就把 \(\Lambda_0\) 映进 \(p^{e_1+\dots+e_m}\Lambda_m\)，指数相加（[[iterated-theta-lifts]]）。指数为 \(p\) 的子格也是 Kneser 邻格方法的出发点（[[lattice-neighbours]]）。
+在记账中，格在有限位处的修改写成 \(N_u=\prod_w\mathfrak p_w^{-k_w}\Lambda_u\)，其中 \(\Lambda_u\) 是基格中在各位 \(w\) 处余长为 \(\operatorname{len}_u(w)\) 的子格。次数公式里的 \(\log\#(M/\Lambda)=\sum_w\operatorname{len}_u(w)\log N(\mathfrak p_w)\) 就是定理 3，它给出 (A2) 中斜率的变化（[[arakelov-degree]]、[[slope-modification-finite-places]]、[[twisted-lattice-slopes]]）。可除性 \(T(L)\subset p^eM\) 是关于第一个初等因子的陈述：沿链复合时，若每次提升把 \(\Lambda_{j-1}\) 映进 \(p^{e_j}\Lambda_j\)，复合就把 \(\Lambda_0\) 映进 \(p^{e_1+\dots+e_m}\Lambda_m\)，指数相加（[[iterated-theta-lifts]]）。指数为 \(p\) 的子格也是 Kneser 邻格方法的出发点（[[automorphic-forms-definite-unitary]]）。
 
 ## 出处
 

@@ -10,7 +10,7 @@
 
 由此得到后文常用的局部语言。每个非零素理想 \(\mathfrak p\) 位于唯一的素数 \(p\) 之上（\(\mathfrak p\cap\mathbb Z=p\mathbb Z\)），剩余域 \(\mathcal O_K/\mathfrak p\) 是有限域，元素个数 \(N(\mathfrak p)=p^{f}\)。一般地，非零理想的**范数** \(N(\mathfrak a)=\#(\mathcal O_K/\mathfrak a)\) 是乘性的，主理想满足 \(N(x\mathcal O_K)=|N_{K/\mathbb Q}(x)|\)。\(\mathfrak p\) 处的赋值 \(v_{\mathfrak p}\) 是 \(x\mathcal O_K\) 的分解中 \(\mathfrak p\) 的指数，规范化的 \(\mathfrak p\) 进绝对值是 \(|x|_{\mathfrak p}=N(\mathfrak p)^{-v_{\mathfrak p}(x)}\)。
 
-有限生成的无挠 \(\mathcal O_K\) 模都是投射模，并且同构于 \(\mathcal O_K^{\,r-1}\oplus\mathfrak a\)，其中 \(r\) 是秩，\(\mathfrak a\) 是分式理想；\(\mathfrak a\) 在理想类群（[[ideal-class-group]]）中的类决定这个模的同构类（Steinitz 定理）。所以类数大于 \(1\) 时，投射 \(\mathcal O_K\) 模不一定是自由模。
+有限生成的无挠 \(\mathcal O_K\) 模都是投射模，并且同构于 \(\mathcal O_K^{\,r-1}\oplus\mathfrak a\)，其中 \(r\) 是秩，\(\mathfrak a\) 是分式理想；\(\mathfrak a\) 在理想类群（[[adeles-ideles]]）中的类决定这个模的同构类（Steinitz 定理）。所以类数大于 \(1\) 时，投射 \(\mathcal O_K\) 模不一定是自由模。
 
 ## 证明
 

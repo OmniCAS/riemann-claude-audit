@@ -37,7 +37,7 @@ c(p^k)\ge\frac{3o}{3o+1}\,\Lambda(p^k)>0 .
 
 ## 直观理解
 
-由命题 2 的证明，\(\sum_{\xi\in K_\psi}\Lambda(n)\xi(n)\) 正是 \(\psi\) 的核所对应的 \(o\) 次循环域 \(E\) 的 Dedekind zeta 函数的 von Mangoldt 系数：\(\zeta_E(s)=\prod_{\xi\in K_\psi}L(s,\xi)\)，系数是对 \(E\) 的素理想幂求和（[[abelian-fields-and-characters]]）。所以
+由命题 2 的证明，\(\sum_{\xi\in K_\psi}\Lambda(n)\xi(n)\) 正是 \(\psi\) 的核所对应的 \(o\) 次循环域 \(E\) 的 Dedekind zeta 函数的 von Mangoldt 系数：\(\zeta_E(s)=\prod_{\xi\in K_\psi}L(s,\xi)\)，系数是对 \(E\) 的素理想幂求和（[[cyclotomic-fields]]）。所以
 \[
 G_{\operatorname{cyc}\psi}=(1-w)\,G+w\Bigl(G+\sum_{\xi\in K_\psi,\xi\neq1}G_\xi\Bigr)
 \]

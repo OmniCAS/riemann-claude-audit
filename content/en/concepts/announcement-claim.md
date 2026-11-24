@@ -18,7 +18,7 @@
 | 4 | \(W(1_S)\ge0\) from a determinant, read as Stepanov with multiplicity one | not found | [[stepanov-determinant-idea]] |
 | 5 | switch to the smoothed sum of \(\Lambda\) | in part | [[lambda-smoothing-idea]] |
 | 6 | positivity of a Weil functional gives a zero-free region | by role | [[weil-positivity-criterion]] |
-| 7 | determinants containing GGP periods, interlacing weights | in part | [[periods-ggp]] |
+| 7 | determinants containing GGP periods, interlacing weights | in part | [[bessel-periods]] |
 | 8 | iterated theta lifts between definite unitary groups, chain length about \(\sqrt X\) | yes | [[iterated-lifts-multiplicity-idea]] |
 | 9 | norms of the lifts; Chowla–Selberg, Weyl and Siegel masses | yes | [[cm-mean-period]] |
 | 10 | lower bound for the divisibility of the \(m\)-fold lift | yes | [[load-bearing-b-divisibility]] |

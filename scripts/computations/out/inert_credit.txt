@@ -1,0 +1,25 @@
+1. Legendre's formula and the two halves
+   p =  3, a =  100: v_p(a!) =  48 = (a - s_p(a))/(p-1), s_p(a) = 4; odd half  36 vs credit ap/(p^2-1) = 37.500; even half 12 vs a/(p^2-1) = 12.500
+   p =  3, a = 1000: v_p(a!) = 498 = (a - s_p(a))/(p-1), s_p(a) = 4; odd half 374 vs credit ap/(p^2-1) = 375.000; even half 124 vs a/(p^2-1) = 125.000
+   p =  7, a =  100: v_p(a!) =  16 = (a - s_p(a))/(p-1), s_p(a) = 4; odd half  14 vs credit ap/(p^2-1) = 14.583; even half  2 vs a/(p^2-1) = 2.083
+   p =  7, a = 1000: v_p(a!) = 164 = (a - s_p(a))/(p-1), s_p(a) = 16; odd half 144 vs credit ap/(p^2-1) = 145.833; even half 20 vs a/(p^2-1) = 20.833
+   p = 11, a =  100: v_p(a!) =   9 = (a - s_p(a))/(p-1), s_p(a) = 10; odd half   9 vs credit ap/(p^2-1) = 9.167; even half  0 vs a/(p^2-1) = 0.833
+   p = 11, a = 1000: v_p(a!) =  98 = (a - s_p(a))/(p-1), s_p(a) = 20; odd half  90 vs credit ap/(p^2-1) = 91.667; even half  8 vs a/(p^2-1) = 8.333
+   Legendre = digit formula in all cases; max |credit - odd half| / log_p(a) = 0.990
+2. The ramp and the truncated credit
+   p = 3, a = 100, w = 5, x = a/w = 20: sum_(i odd) (a/p^i - w)_+ = 28.3333 = sum_(i odd) w (x/p^i - 1)_+ = 28.3333; untruncated credit 37.5000
+   p = 7, a = 100, w = 5, x = a/w = 20: sum_(i odd) (a/p^i - w)_+ = 9.2857 = sum_(i odd) w (x/p^i - 1)_+ = 9.2857; untruncated credit 14.5833
+   p = 3, a = 10000, w = 10, x = a/w = 1000: sum_(i odd) (a/p^i - w)_+ = 3714.8560 = sum_(i odd) w (x/p^i - 1)_+ = 3714.8560; untruncated credit 3750.0000
+3. The lemniscate sine: A_n = sl^(n)(0) for n <= 201
+   A_1, A_5, A_9, A_13 = 1, -12, 3024, -4390848; A_n = 0 unless n = 1 (mod 4)
+   inert p =  3: v_p(A_n) - n p/(p^2-1) lies in [-0.875 (n = 5), +1.625 (n = 145)] for 5 <= n <= 201
+   inert p =  7: v_p(A_n) - n p/(p^2-1) lies in [-0.979 (n = 137), +0.938 (n = 117)] for 5 <= n <= 201
+   inert p = 11: v_p(A_n) - n p/(p^2-1) lies in [-0.992 (n = 109), +0.808 (n = 133)] for 5 <= n <= 201
+   inert p = 19: v_p(A_n) - n p/(p^2-1) lies in [-0.975 (n = 189), +0.825 (n = 117)] for 5 <= n <= 201
+   inert p = 23: v_p(A_n) - n p/(p^2-1) lies in [-0.968 (n = 137), +1.646 (n = 77)] for 5 <= n <= 201
+   inert p = 31: v_p(A_n) - n p/(p^2-1) lies in [-0.974 (n = 185), +0.930 (n = 157)] for 5 <= n <= 201
+   split p =  5: divides A_n for 0 of the 51 non-zero A_n
+   split p = 13: divides A_n for 0 of the 51 non-zero A_n
+   split p = 17: divides A_n for 0 of the 51 non-zero A_n
+   split p = 29: divides A_n for 0 of the 51 non-zero A_n
+   at n = 101: v_3(A_n) = 37 (credit 37.88), v_7(A_n) = 14 (credit 14.73), v_11(A_n) = 9 (credit 9.26)

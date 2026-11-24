@@ -239,26 +239,11 @@
     "chebyshev-erdos-divisibility"
    ],
    "chapter 4": [],
-   "section 4.1": [
-    "slope-record",
-    "eleven-size-hypotheses",
-    "bookkeeping-lemma",
-    "seven-inequalities"
-   ],
+   "section 4.1": ["seven-inequalities", "bookkeeping-lemma"],
    "section 4.2": [],
    "section 4.3": [],
    "section 4.4": [],
-   "section 4.5": [
-    "divisibility-inequality-div",
-    "loss-bounds-h8",
-    "divisibility-link-condition",
-    "loss-condition-from-lg",
-    "load-bearing-b-divisibility",
-    "link-condition-lg",
-    "theta-kernel-integrality-inert",
-    "valuation-estimate-inert",
-    "hecke-nondegeneracy"
-   ],
+   "section 4.5": ["seven-inequalities", "divisibility-link-condition", "loss-condition-from-lg", "load-bearing-b-divisibility", "link-condition-lg", "theta-kernel-integrality-inert", "valuation-estimate-inert", "hecke-nondegeneracy"],
    "section 4.6": [
     "frame-theorem",
     "package-pc1-local-hodge-tate",
@@ -297,7 +282,7 @@
     "load-bearing-c-identification"
    ],
    "section 5.1": [
-    "local-excess-ask",
+    "balance-identity",
     "inert-prime-identity"
    ],
    "section 5.2": [
@@ -305,7 +290,7 @@
    ],
    "chapter 6": [
     "window-inequality",
-    "divisibility-inequality-div",
+    "seven-inequalities",
     "tied-chain-condition",
     "divisibility-link-condition",
     "link-condition-ln",
@@ -347,17 +332,9 @@
    "section 8.9": [],
    "section 8.10": [],
    "chapter 9": [],
-   "section 9.1": [
-    "scale",
-    "rank-vector",
-    "rank-scale-relation"
-   ],
+   "section 9.1": ["rank-scale-relation"],
    "section 9.2": [],
-   "section 9.3": [
-    "frame",
-    "host",
-    "host-field-existence"
-   ],
+   "section 9.3": ["host", "host-field-existence"],
    "section 9.4": [
     "host-field-construction",
     "supply-theorem"
@@ -689,7 +666,7 @@
    ],
    "item 7": [
     "weyl-character-branching",
-    "periods-ggp",
+    "bessel-periods",
     "stepanov-determinant-idea"
    ],
    "item 8": [

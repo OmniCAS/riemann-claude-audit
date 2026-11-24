@@ -36,7 +36,7 @@ Hermite 向量丛是曲线上向量丛的算术类比。设 \(X\) 是域 \(k\) �
 
 ## 在本问题中的作用
 
-记账所比较的格 \(N_u\)、\(R\) 与 \(R^\vee\) 都是全复 Galois 数域 \(K\) 的整数环上的 Hermite 向量丛：它们是自守形式空间中的 \(\mathcal O_K\) 格，各复位上的度量来自 Petersson 内积（[[lattice-datum]]、[[seven-inequalities]]、[[petersson-inner-product]]）。路线用一个复位一个框架矩阵来记录度量，并通过只在每个复位取一次的实现把它们变成 Euclid 格；这个实现是 \(\pi_*\overline E\) 缩小 \(\sqrt2\) 倍（[[hermitian-frames-realisation]]）。上面的类比也是整条路线的类比：Stepanov 方法中的辅助函数空间对应格 \(N_u\)，Riemann–Roch 提供的大量截面对应格中的大量短向量（[[stepanov-method]]、[[function-field-analogy]]）。
+记账所比较的格 \(N_u\)、\(R\) 与 \(R^\vee\) 都是全复 Galois 数域 \(K\) 的整数环上的 Hermite 向量丛：它们是自守形式空间中的 \(\mathcal O_K\) 格，各复位上的度量来自 Petersson 内积（[[seven-inequalities]]、[[seven-inequalities]]、[[petersson-inner-product]]）。路线用一个复位一个框架矩阵来记录度量，并通过只在每个复位取一次的实现把它们变成 Euclid 格；这个实现是 \(\pi_*\overline E\) 缩小 \(\sqrt2\) 倍（[[hermitian-frames-realisation]]）。上面的类比也是整条路线的类比：Stepanov 方法中的辅助函数空间对应格 \(N_u\)，Riemann–Roch 提供的大量截面对应格中的大量短向量（[[stepanov-method]]、[[function-field-analogy]]）。
 
 ## 出处
 

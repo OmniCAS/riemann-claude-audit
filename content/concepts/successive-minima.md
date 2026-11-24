@@ -37,7 +37,7 @@ Gram 矩阵为 \(\begin{pmatrix}1&0.9\\0.9&1\end{pmatrix}\) 的秩 \(2\) 格：�
 
 ## 在本问题中的作用
 
-逐次极小是 Harder–Narasimhan 斜率的经典对应物：斜率由次数（协体积）定义，逐次极小由短向量定义，命题说二者只差一个只依赖于秩的量。阿基米德侧需要的是短向量本身。例如，路线为了界住标准 Hermite 格的亏格的质量，用逐次极小与对偶格的转移定理（[[dual-lattice]]）在每个自对偶 Hermite 格中找 \(n\) 个线性无关的短向量（它们构成 \(V\) 的 \(E\) 基，但不一定是格的基）：在数域 \(E\) 上，它们两两的 Hermite 内积在各个嵌入下的值不超过 \(2[E:\mathbb Q]\,n^2\,\mathrm{rd}_E^{\,2}\)（[[siegel-mass-formula]]、[[hermitian-lattices]]）。路线的格库里证明了第二定理的右边。在超越论中，同样的角色由 Siegel 引理扮演（[[bost-method-transcendence]]）。
+逐次极小是 Harder–Narasimhan 斜率的经典对应物：斜率由次数（协体积）定义，逐次极小由短向量定义，命题说二者只差一个只依赖于秩的量。阿基米德侧需要的是短向量本身。例如，路线为了界住标准 Hermite 格的亏格的质量，用逐次极小与对偶格的转移定理（[[dual-lattice]]）在每个自对偶 Hermite 格中找 \(n\) 个线性无关的短向量（它们构成 \(V\) 的 \(E\) 基，但不一定是格的基）：在数域 \(E\) 上，它们两两的 Hermite 内积在各个嵌入下的值不超过 \([E:\mathbb Q]\,n^2\,\mathrm{rd}_E^{\,2}\)（[[siegel-mass-formula]]、[[hermitian-lattices]]）。路线的格库里证明了第二定理的右边。在超越论中，同样的角色由 Siegel 引理扮演（[[bost-method-transcendence]]）。
 
 ## 出处
 

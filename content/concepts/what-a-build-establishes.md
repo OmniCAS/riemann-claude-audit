@@ -38,7 +38,7 @@ theorem hasseWeil : HasseWeilBound := trivial
 abbrev GlobalTheory.Published.UnusedSlot72 : Prop := True
 ```
 
-它位于命名空间 `GlobalTheory.Published` 中，按名字计数“开发引用的文献定理”时会被算进去，内容却是 `True` {{status:code-review}}。另一个例子是列链结构：类型本身允许核为零，归档自己就构造了核为零的实例（[[column-chain-abstract]]）{{status:code-review}}。这些都不影响最终定理在内核意义下的正确性，只说明中间名称不能当作经典定理来读。
+它位于命名空间 `GlobalTheory.Published` 中，按名字计数“开发引用的文献定理”时会被算进去，内容却是 `True` {{status:code-review}}。另一个例子是列链结构：类型本身允许核为零，归档自己就构造了核为零的实例（[[column-chain]]）{{status:code-review}}。这些都不影响最终定理在内核意义下的正确性，只说明中间名称不能当作经典定理来读。
 
 **构建确实确立的东西.** `src/Main.lean` 中 `theorem riemannHypothesis : RiemannHypothesis := rhOfAll` 的类型就是 Mathlib 的 `RiemannHypothesis`；构建加公理检查说明这个类型有证明项，前提是内核可靠 {{status:third-party}}。
 

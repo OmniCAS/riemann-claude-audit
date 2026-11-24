@@ -37,7 +37,7 @@ So “theta lift” is a reading, and an apt one. The texts agree on the shape: 
 
 ## Where this is in the book
 
-- [The chain of theta lifts](#/book/c-chain): [[column-chain]], [[iterated-lift-in-ranks]], [[rank-scale-relation]].
+- [The chain of theta lifts](#/book/c-chain): [[column-chain]], [[words-and-codes]], [[rank-scale-relation]].
 - Background: [the Weil representation and the theta correspondence](#/book/c-bg-theta), [[global-theta-lift]], [[iterated-theta-lifts]], [[theta-towers-stable-range]]; [Howe duality and seesaw duality](#/book/w-bg), [[seesaw-duality]].
 - The divisibility at each step: [the gain at inert primes](#/book/i-gain), [[valuation-estimate-inert]], [[divisibility-link-condition]].
 - Heights adding along the chain: [heights of the period maps and the CM period](#/book/a-heights), [[period-map-height]].

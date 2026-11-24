@@ -20,7 +20,7 @@ To write down all characters one uses the structure of \((\mathbb Z/N\mathbb Z)^
 
 Characters are the basic functions of Fourier analysis on \((\mathbb Z/N\mathbb Z)^\times\). The [[character-orthogonality|orthogonality relations]] of the next section show that every function that depends only on \(n\bmod N\) and vanishes at integers not prime to \(N\) is a linear combination of the \(\chi\); in particular, for \(\gcd(a,N)=1\) the indicator function of \(n\equiv a\pmod N\) is \(\varphi(N)^{-1}\sum_\chi\bar\chi(a)\chi(n)\). Unlike Fourier analysis on an additive group, these basic functions are completely multiplicative, so \(\sum_n\chi(n)n^{-s}\) has an Euler product. Together, these two facts turn the problem of primes in arithmetic progressions into a problem about a family of [[dirichlet-l-function|L-functions]].
 
-Characters also have a Galois interpretation. The Galois group of the cyclotomic field \(\mathbb Q(\zeta_N)\) is isomorphic to \((\mathbb Z/N\mathbb Z)^\times\), and the Frobenius element of a prime \(p\nmid N\) corresponds to \(p\bmod N\) ([[cyclotomic-fields]]). So a Dirichlet character modulo \(N\) is a one-dimensional representation of this Galois group, and \(\chi(p)\) is its value at the Frobenius element; the fixed field of the kernel of \(\chi\) is a subfield of \(\mathbb Q(\zeta_N)\), and \(\chi\) records how primes decompose in this abelian field ([[abelian-fields-and-characters]]).
+Characters also have a Galois interpretation. The Galois group of the cyclotomic field \(\mathbb Q(\zeta_N)\) is isomorphic to \((\mathbb Z/N\mathbb Z)^\times\), and the Frobenius element of a prime \(p\nmid N\) corresponds to \(p\bmod N\) ([[cyclotomic-fields]]). So a Dirichlet character modulo \(N\) is a one-dimensional representation of this Galois group, and \(\chi(p)\) is its value at the Frobenius element; the fixed field of the kernel of \(\chi\) is a subfield of \(\mathbb Q(\zeta_N)\), and \(\chi\) records how primes decompose in this abelian field ([[cyclotomic-fields]]).
 
 ## Examples
 
@@ -48,7 +48,7 @@ The subscripts are the discriminants of the corresponding quadratic fields \(\ma
 
 ## Role in this problem
 
-The generalised Riemann Hypothesis asserts for the \(L\)-functions of all Dirichlet characters that the non-trivial zeros lie on the critical line ([[grh-dirichlet]]); for \(N=1\) it is the Riemann Hypothesis itself, since \(L(s,\mathbf 1_1)=\zeta(s)\). The statement (ZF) that the proof route claims to prove concerns only primitive characters ([[zf-statement]], [[primitive-character-conductor]]) and is then extended to all characters ([[zf-statement]]). The later parts of the route work on the Galois group of a host field, whose characters become explicit Dirichlet characters through the Galois interpretation above ([[abelian-fields-and-characters]], [[host-field-existence]]).
+The generalised Riemann Hypothesis asserts for the \(L\)-functions of all Dirichlet characters that the non-trivial zeros lie on the critical line ([[grh-dirichlet]]); for \(N=1\) it is the Riemann Hypothesis itself, since \(L(s,\mathbf 1_1)=\zeta(s)\). The statement (ZF) that the proof route claims to prove concerns only primitive characters ([[zf-statement]], [[primitive-character-conductor]]) and is then extended to all characters ([[zf-statement]]). The later parts of the route work on the Galois group of a host field, whose characters become explicit Dirichlet characters through the Galois interpretation above ([[cyclotomic-fields]], [[host-field-existence]]).
 
 ## Common pitfalls
 

@@ -673,10 +673,11 @@ parts:
 
 
       可除性落在虚二次域 \(\mathbb Q(\sqrt{-d})\) 中惰性的素数上。惰性素数 \(p\) 在权 \(a\) 处的信用 \(ap/(p^2-1)\) 是 \(a!\) 的 \(p\) 进赋值去掉取整后的奇数半部分。减去节点 \(w\) 后对惰性素数求和（连同分歧素数 \(d\) 处的一项），恰好等于一个显式主项加上 \(w(G-G_\chi)(a/w)\)，这是[[inert-prime-identity|惰性素数恒等式]]。链的记账把可除性一侧（增益）与大小一侧（高度、协体积）写成[[seven-inequalities|七个不等式
-      (A1)–(A7)]]，由它们推出惰性素数上的和不超过主项加误差；主项中的 \(\tfrac{L''}{L}(1,\chi)\) 与 CM 周期中的同一项相消。误差除以样本总权重后主要有 \(x/m\) 与 \(m\) 两种形状，在 \(m\approx\sqrt x\) 处平衡：这就是 Stepanov 的平衡，链长代替了消失的阶。
+      (A1)–(A7)]]，由它们推出惰性素数上的和不超过主项加误差；主项中的 \(\tfrac{L''}{L}(1,\chi)\) 与 CM 周期中的同一项相消。误差除以样本总权重后有四种形状，其中主要的两种 \(x/m\) 与 \(m\,x^{c\varepsilon}\) 在 \(m\approx\sqrt x\) 处平衡：这就是 Stepanov 的平衡，链长代替了消失的阶。
 
 
-      需要的背景在本部开头四章：局部域与类域论，约化群的表示与自守形式，Hermite 空间与定酉群，Weil 表示与 theta 对应。记账本身只是实数之间的不等式。抽象地看这些不等式没有内容，内容全在于其中的数是一条真实的 theta 提升链的格不变量，这由后面各部提供。'
+      需要的背景在本部开头四章：素数的分解与类域论，椭圆曲线、模形式与自守形式，Hermite 空间与定酉群，Weil 表示与 theta 对应。把链中的提升读成 Weil 表示的 theta 提升，需要把核认作 Weil 表示的 theta 核；这条路线没有写出这一认同，书中依赖它的陈述都写成条件陈述。记账本身只是实数之间的不等式。抽象地看这些不等式没有内容，内容全在于其中的数是一条真实的 theta
+      提升链的格不变量，这由后面各部提供。'
     en: 'This part is the backbone of the argument: it shows how lattices and theta lifts bound a sum over primes, and why the error is exactly of size \(\sqrt x\). The objects are theta lifts between totally
       definite unitary groups. For such groups an automorphic form is a function on finitely many classes of lattices, a lift is a matrix, and its entries are derivatives at the origin of theta functions
       of pairs of lattices; composing \(m\) lifts along a tower of unitary groups of growing rank gives a chain ([[iterated-theta-lifts]]). When the matrices are multiplied the exponents of divisibility
@@ -687,89 +688,54 @@ parts:
       valuation of \(a!\) with the floors removed. Subtracting a node \(w\) and summing over the inert primes, together with a term at the ramified prime \(d\), gives exactly an explicit main term plus
       \(w(G-G_\chi)(a/w)\): this is [[inert-prime-identity|the inert-prime identity]]. The accounting writes the divisibility side (the gain) and the size side (heights, covolumes) as [[seven-inequalities|seven
       inequalities (A1)–(A7)]], which imply that the sum over the inert primes is at most the main term plus errors; the term \(\tfrac{L''}{L}(1,\chi)\) of the main term cancels against the same term of
-      the CM period. After division by the total weight of the samples the errors have two main shapes, \(x/m\) and \(m\), which balance at \(m\approx\sqrt x\): this is Stepanov''s balance, with the length
-      of the chain in place of the order of vanishing.
+      the CM period. After division by the total weight of the samples the errors have four shapes, of which the two main ones, \(x/m\) and \(m\,x^{c\varepsilon}\), balance at \(m\approx\sqrt x\): this
+      is Stepanov''s balance, with the length of the chain in place of the order of vanishing.
 
 
-      The background is in the first four chapters of this part: local fields and class field theory, representations of reductive groups and automorphic forms, Hermitian spaces and definite unitary groups,
-      and the Weil representation and the theta correspondence. The accounting itself consists of inequalities between real numbers. Taken abstractly they say nothing; all their content lies in the numbers
-      being lattice invariants of a genuine chain of theta lifts, which the later parts provide.'
+      The background is in the first four chapters of this part: splitting of primes and class field theory; elliptic curves, modular forms and automorphic forms; Hermitian spaces and definite unitary groups;
+      and the Weil representation and the theta correspondence. Reading the lifts of the chain as theta lifts of the Weil representation requires identifying their kernel with the theta kernel of the Weil
+      representation; the route does not write this identification out, and the statements of the book that depend on it are conditional. The accounting itself consists of inequalities between real numbers.
+      Taken abstractly they say nothing; all their content lies in the numbers being lattice invariants of a genuine chain of theta lifts, which the later parts provide.'
   chapters:
   - id: c-bg-fields
     title:
-      zh: 局部域与类域论
-      en: Local fields and class field theory
+      zh: 素数的分解与类域论
+      en: Splitting of primes and class field theory
     background: true
     spine: parts/03-accounting/12-background.tex
     intro:
-      zh: 这一章讲素数在虚二次域中的分解、二次互反律与类数公式，分解群、惯性群与 Frobenius 元，分圆域与阿贝尔域，局部域与局部类域论，理想元、Hecke 特征与整体类域论，以及 Hermite 型的局部–整体原理。惰性素数恒等式与宿主域的构造都建立在这些之上。
-      en: This chapter covers the splitting of primes in imaginary quadratic fields, quadratic reciprocity and the class number formula, decomposition and inertia groups and Frobenius elements, cyclotomic
-        and abelian fields, local fields and local class field theory, ideles, Hecke characters and global class field theory, and the local–global principle for Hermitian forms. The inert-prime identity
-        and the construction of the host fields rest on these.
+      zh: 这一章讲二次互反律与素数在数域中的分解，分解群、惯性群与 Frobenius 元，分圆域与交换域，位、完备化与局部域，理想元与类群、类域论与 Hecke 特征。只讲路线用到的部分：惰性素数恒等式要用二次域中素数的分解与 Frobenius 元，宿主域的构造要用分圆域与类域论。
+      en: 'This chapter covers quadratic reciprocity and the splitting of primes in number fields, decomposition and inertia groups and Frobenius elements, cyclotomic and abelian fields, places, completions
+        and local fields, ideles and class groups, and class field theory and Hecke characters. Only what the route uses is covered: the inert-prime identity needs the splitting of primes in quadratic fields
+        and Frobenius elements, and the construction of the host fields needs cyclotomic fields and class field theory.'
     sections:
     - quadratic-reciprocity
-    - class-number-formula-dirichlet
-    - ideal-class-group
     - prime-splitting-ramification
-    - infinite-galois-theory
     - decomposition-inertia-groups
-    - frobenius-element
     - cyclotomic-fields
-    - abelian-fields-and-characters
     - places-completions
-    - p-adic-numbers
     - local-fields
-    - local-ramification
-    - weil-group
-    - local-class-field-theory
     - adeles-ideles
-    - idele-class-group
-    - ray-class-group
-    - hecke-characters
-    - hecke-l-functions
     - global-class-field-theory
-    - kronecker-weber
-    - hasse-norm-theorem
-    - hasse-minkowski
-    - hermitian-forms-local-global
+    - hecke-characters
   - id: c-bg-reps
     title:
-      zh: 约化群的表示与自守形式
-      en: Representations of reductive groups and automorphic forms
+      zh: 椭圆曲线、模形式与自守形式
+      en: Elliptic curves, modular forms and automorphic forms
     background: true
     spine: parts/03-accounting/12-background.tex
     intro:
-      zh: 这一章从椭圆曲线、模形式与 theta 级数出发，讲有限群、\(p\) 进群与实约化群的表示（光滑表示、抛物诱导、尖表示、Speh 表示、离散序列），再讲整体自守表示、Eisenstein 级数、自守 \(L\) 函数与周期（GGP 周期与 Bessel 周期）。theta 对应与迭代提升的参数都用这种语言来说。
-      en: Starting from elliptic curves, modular forms and theta series, this chapter covers representations of finite, \(p\)-adic and real reductive groups (smooth representations, parabolic induction,
-        cuspidal representations, Speh representations, discrete series), and then global automorphic representations, Eisenstein series, automorphic L-functions and periods (GGP periods and Bessel periods).
-        The theta correspondence and the parameters of iterated lifts are stated in this language.
+      zh: 这一章讲链用到的这部分表示论：椭圆曲线与复乘，模形式与格的 theta 函数，紧酉群的 Weyl 特征公式与分支律，自守形式与自守表示，以及 Bessel 周期与 Gan–Gross–Prasad 周期。\(p\) 进群与实约化群的表示论只在后面的 Galois 一侧与阿基米德一侧用到，放在那里的背景章中。
+      en: 'This chapter covers the part of representation theory the chain uses: elliptic curves and complex multiplication, modular forms and theta functions of lattices, the Weyl character formula and
+        branching laws for compact unitary groups, automorphic forms and automorphic representations, and Bessel and Gan–Gross–Prasad periods. The representation theory of \(p\)-adic and real reductive
+        groups is used only later, on the Galois side and the archimedean side, and is placed in the background chapters there.'
     sections:
     - elliptic-curves
-    - elliptic-curves-over-c
     - modular-forms
     - theta-series
-    - finite-group-characters
     - weyl-character-branching
-    - smooth-representations
-    - parabolic-induction
-    - cuspidal-representations-local
-    - bernstein-zelevinsky-geometric-lemma
-    - zelevinsky-segments
-    - generic-representations
-    - rankin-selberg-local-factors
-    - speh-representations
-    - real-reductive-groups
-    - harish-chandra-modules
-    - infinitesimal-character
-    - discrete-series
-    - adelic-groups
     - automorphic-forms-adelic
-    - cuspidal-automorphic-representations
-    - reduction-theory
-    - eisenstein-series-adelic
-    - periods-ggp
     - bessel-periods
-    - automorphic-l-functions
   - id: c-bg-unitary
     title:
       zh: Hermite 空间与定酉群
@@ -777,17 +743,16 @@ parts:
     background: true
     spine: parts/03-accounting/12-background.tex
     intro:
-      zh: 这一章讲 Hermite 空间、酉群与全定酉群，格的亏格与类、邻格以及 Siegel 质量公式。对全定酉群，自守形式只是有限个格类上的函数，群上的积分变成按稳定子阶加权的有限和，这使一次 theta 提升成为可以写出来的矩阵。
-      en: This chapter covers Hermitian spaces, unitary groups and totally definite unitary groups, genera and classes of lattices, neighbouring lattices and the Siegel mass formula. For a totally definite
-        unitary group an automorphic form is just a function on finitely many lattice classes, and an integral over the group becomes a finite sum weighted by the orders of the stabilisers; this makes a
-        theta lift a matrix that can be written down.
+      zh: 这一章讲 Hermite 空间与酉群、二次型与 Hermite 型的局部–整体原理、全定酉群，格的亏格与类、邻格以及 Siegel 质量公式。对全定酉群，自守形式只是有限个格类上的函数，群上的积分变成按稳定子阶加权的有限和，这使一次 theta 提升成为可以写出来的矩阵。
+      en: This chapter covers Hermitian spaces and unitary groups, the local–global principle for quadratic and Hermitian forms, totally definite unitary groups, genera and classes of lattices, neighbouring
+        lattices and the Siegel mass formula. For a totally definite unitary group an automorphic form is just a function on finitely many lattice classes, and an integral over the group becomes a finite
+        sum weighted by the orders of the stabilisers; this makes a theta lift a matrix that can be written down.
     sections:
+    - hermitian-spaces
+    - hermitian-forms-local-global
+    - definite-unitary-groups
     - genus-and-class
     - siegel-mass-formula
-    - lattice-neighbours
-    - hermitian-spaces
-    - unitary-groups
-    - definite-unitary-groups
     - automorphic-forms-definite-unitary
   - id: c-bg-theta
     title:
@@ -796,22 +761,17 @@ parts:
     background: true
     spine: parts/03-accounting/12-background.tex
     intro:
-      zh: 这一章从 Heisenberg 群与 Stone–von Neumann 定理讲到 metaplectic 群与 Weil 表示，再讲约化对偶对、局部与整体 theta 对应、theta 积分的收敛、Siegel–Weil 公式、doubling 方法与 Rallis 内积公式，最后是 theta 塔与迭代 theta 提升。链中的每一步都是这样一次提升。
-      en: This chapter goes from the Heisenberg group and the Stone–von Neumann theorem to the metaplectic group and the Weil representation, and then covers reductive dual pairs, the local and global theta
-        correspondence, convergence of theta integrals, the Siegel–Weil formula, the doubling method and the Rallis inner product formula, ending with theta towers and iterated theta lifts. Every step of
-        the chain is such a lift.
+      zh: 这一章从 Heisenberg 群与 Stone–von Neumann 定理讲到 Weil 表示，再讲约化对偶对、局部与整体 theta 对应、Siegel Eisenstein 级数与 Siegel–Weil 公式、倍化方法与 Rallis 内积公式、Witt 塔与稳定范围，最后是迭代的提升。这些都是经典定理。把路线中链的每一步读成这样的一次 theta 提升，需要一条这条路线没有写出的核的认同，所以书中由此得到的陈述都是条件陈述。
+      en: This chapter goes from the Heisenberg group and the Stone–von Neumann theorem to the Weil representation, and then covers reductive dual pairs, the local and global theta correspondence, Siegel
+        Eisenstein series and the Siegel–Weil formula, the doubling method and the Rallis inner product formula, Witt towers and the stable range, and finally iterated lifts. These are classical theorems.
+        Reading each step of the route's chain as such a theta lift requires an identification of kernels that the route does not write out, so the statements the book derives from it are conditional.
     sections:
-    - siegel-eisenstein-series
-    - heisenberg-stone-von-neumann
-    - metaplectic-group
     - weil-representation
-    - schrodinger-fock-models
     - reductive-dual-pairs
     - local-theta-correspondence
     - global-theta-lift
-    - theta-integrals-convergence
+    - siegel-eisenstein-series
     - siegel-weil-formula
-    - doubling-method
     - rallis-inner-product-formula
     - theta-towers-stable-range
     - iterated-theta-lifts
@@ -821,21 +781,15 @@ parts:
       en: The chain of theta lifts
     spine: parts/03-accounting/13-chain.tex
     intro:
-      zh: 这一章描述代替 Chebyshev 整数的对象：由 theta 提升复合而成的格之间的线性映射族。一次提升是 theta 函数在原点的导数组成的矩阵，\(m\) 次提升复合之后可除性的指数相加，这是整数上“高阶消失”的类比。章中给出框架、尺度与秩向量，列链与一步算子，词与编码，以及链长 \(m\asymp x^{1/2-\varepsilon/16}\)、基秩 \(k\asymp
-        x^{9/2+10\varepsilon}\) 等各个量的大小。
-      en: 'This chapter describes the object that replaces Chebyshev''s integer: a family of linear maps between lattices, built by composing theta lifts. A lift is a matrix of derivatives at the origin
-        of theta functions, and when \(m\) lifts are composed the exponents of divisibility add up, the analogue over the integers of vanishing to high order. The chapter gives the frame, the scale and
-        the rank vector, column chains and one-step operators, words and codes, and the sizes of the quantities involved, such as the chain length \(m\asymp x^{1/2-\varepsilon/16}\) and the base rank \(k\asymp
-        x^{9/2+10\varepsilon}\).'
+      zh: 这一章描述代替 Chebyshev 整数的对象：由提升复合而成的格之间的线性映射族。一次提升是格对的 theta 函数在原点的导数组成的矩阵，\(m\) 次提升复合之后可除性的指数相加，这是整数上“高阶消失”的类比。章中给出提升链的定义（把核认作 Weil 表示的 theta 核是一条假设），尺度与秩，词与 Harish-Chandra 参数，以及链长 \(m\asymp x^{1/2-\varepsilon/16}\)
+        等各个量的大小。
+      en: 'This chapter describes the object that replaces Chebyshev''s integer: a family of linear maps between lattices, built by composing lifts. A lift is a matrix of derivatives at the origin of theta
+        functions of pairs of lattices, and when \(m\) lifts are composed the exponents of divisibility add up, the analogue over the integers of vanishing to high order. The chapter gives the definition
+        of the chain (identifying its kernel with the theta kernel of the Weil representation is a hypothesis), scales and ranks, words and Harish-Chandra parameters, and the sizes of the quantities involved,
+        such as the chain length \(m\asymp x^{1/2-\varepsilon/16}\).'
     sections:
-    - frame
-    - scale
-    - rank-vector
-    - rank-scale-relation
-    - numerical-profile
     - column-chain
-    - column-chain-abstract
-    - iterated-lift-in-ranks
+    - rank-scale-relation
     - words-and-codes
   - id: c-inert
     title:
@@ -843,24 +797,17 @@ parts:
       en: The sum over inert primes
     spine: parts/03-accounting/14-inert.tex
     intro:
-      zh: 惰性素数 \(p\) 处的信用是 \(a!\) 的 \(p\) 进赋值的奇数半部分 \(ap/(p^2-1)\)。这一章证明，减去节点 \(w\) 后对惰性素数求和（连同分歧素数 \(d\) 处的一项），恰好等于 \(a\bigl(\log\frac aw-1-\gamma+\frac{L'}{L}(1,\chi)\bigr)+w(G-G_\chi)(a/w)\)：格的可除性在这里变成了函数
+      zh: 惰性素数 \(p\) 处的信用 \(ap/(p^2-1)\) 是 \(a!\) 的 \(p\) 进赋值去掉取整后的奇数半部分。这一章证明，减去节点 \(w\) 后对惰性素数求和（连同分歧素数 \(d\) 处的一项），恰好等于 \(a\bigl(\log\frac aw-1-\gamma+\frac{L'}{L}(1,\chi)\bigr)+w(G-G_\chi)(a/w)\)：格的可除性在这里变成了函数
         \(G\)。在宿主域上，同一恒等式的一般形式是平衡恒等式，它说局部超出量减去主项等于 Fourier 一侧的平均；这是有限群上的正交关系，而不是解析的显式公式。
-      en: 'The credit at an inert prime \(p\) is the odd half \(ap/(p^2-1)\) of the \(p\)-adic valuation of \(a!\). This chapter proves that subtracting a node \(w\) and summing over the inert primes, together
-        with a term at the ramified prime \(d\), gives exactly \(a\bigl(\log\frac aw-1-\gamma+\frac{L''}{L}(1,\chi)\bigr)+w(G-G_\chi)(a/w)\): here the divisibility of lattices becomes the function \(G\).
-        Over a host field the general form of the same identity is the balance identity, which says that the local excess minus the main term equals an average on the Fourier side; it is an orthogonality
-        relation on a finite group, not an analytic explicit formula.'
+      en: 'The credit \(ap/(p^2-1)\) at an inert prime \(p\) is the odd half of the \(p\)-adic valuation of \(a!\) with the rounding removed. This chapter proves that subtracting a node \(w\) and summing
+        over the inert primes, together with a term at the ramified prime \(d\), gives exactly \(a\bigl(\log\frac aw-1-\gamma+\frac{L''}{L}(1,\chi)\bigr)+w(G-G_\chi)(a/w)\): here the divisibility of lattices
+        becomes the function \(G\). Over a host field the general form of the same identity is the balance identity, which says that the local excess minus the main term equals an average on the Fourier
+        side; it is an orthogonality relation on a finite group, not an analytic explicit formula.'
     sections:
     - inert-prime-credit
-    - host
-    - partner-bijection
-    - arithmetic-datum
-    - host-facts
-    - local-excess-ask
     - inert-prime-identity
     - inert-difference-bound
-    - coset-means-g-psi
-    - main-term-fourier-side
-    - coset-orthogonality
+    - host
     - balance-identity
   - id: c-accounting
     title:
@@ -868,31 +815,18 @@ parts:
       en: The seven inequalities and the exponent one half
     spine: parts/03-accounting/15-accounting.tex
     intro:
-      zh: 目标格的斜率有两个估计，一个来自可除性，一个来自阿基米德侧的计算。这一章先给出斜率记录、格数据、大小数据与记账完整形式中的十一条大小假设，再把核心写成七个不等式 (A1)–(A7)，证明它们推出惰性素数上的和不超过主项加误差：每次提升在两边贡献同一个主项，主项完全相消，只剩误差。误差除以样本总权重后的形状是 \(x/m\)、\(xm/k\)、\(m\,x^{c\varepsilon}\)
-        等，在 \(m\approx\sqrt x\) 处平衡，这就是指数 \(\tfrac12\) 的来源；证明只用实数之间的不等式，全部深度在于对实际的格证明这些不等式。
-      en: 'The slope of the target lattice has two estimates, one from divisibility and one from an archimedean computation. This chapter first sets out the slope records, the lattice data, the size data
-        and the eleven size hypotheses of the full form of the accounting, and then writes its core as seven inequalities (A1)–(A7), proving that they bound the sum over inert primes by the main term plus
-        errors: every lift contributes the same main term to both sides, the main terms cancel completely and only the errors remain. After division by the total weight of the samples the errors have shapes
-        such as \(x/m\), \(xm/k\) and \(m\,x^{c\varepsilon}\), which balance at \(m\approx\sqrt x\), and this is where the exponent \(\tfrac12\) comes from; the proof uses only inequalities between real
-        numbers, and all the depth lies in proving these inequalities for actual lattices.'
+      zh: 目标格的斜率有两个估计，一个来自可除性，一个来自阿基米德侧的计算。这一章把它们写成七个不等式 (A1)–(A7)，证明它们推出惰性素数上的和不超过主项加误差；然后给出记账的完整形式（十一条假设下的簿记引理）、主项的抵消（每次提升在两边贡献同一个主项，\(\frac{L'}{L}(1,\chi)\) 与 CM 周期中的同一项相消），以及误差的四种形状 \(x/m\)、\(xm/k\)、\(m\,x^{c\varepsilon}\)、\(k\,x^{c\varepsilon}/(nN_T)\)
+        与指数的账目。第一、三种在 \(m\approx\sqrt x\) 处平衡，这就是指数 \(\tfrac12\) 的来源。推导只用实数之间的不等式，全部深度在于对实际的格证明这些不等式。
+      en: The slope of the target lattice has two estimates, one from divisibility and one from an archimedean computation. This chapter writes them as seven inequalities (A1)–(A7) and proves that they
+        bound the sum over inert primes by the main term plus errors; it then gives the full form of the accounting (the bookkeeping lemma under eleven hypotheses), the cancellation of the main terms (every
+        lift contributes the same main term to both sides, and \(\frac{L'}{L}(1,\chi)\) cancels against the same term in the CM period), and the four error shapes \(x/m\), \(xm/k\), \(m\,x^{c\varepsilon}\),
+        \(k\,x^{c\varepsilon}/(nN_T)\) with the exponent ledger. The first and third balance at \(m\approx\sqrt x\), which is where the exponent \(\tfrac12\) comes from. The deduction uses only inequalities
+        between real numbers; all the depth lies in proving these inequalities for actual lattices.
     sections:
-    - slope-record-constants
-    - slope-record
-    - lattice-datum
-    - size-datum
-    - eleven-size-hypotheses
-    - divisibility-inequality-div
-    - loss-bounds-h8
-    - slope-inequality-h9
-    - bookkeeping-sublemmas
-    - bookkeeping-lemma
     - seven-inequalities
+    - bookkeeping-lemma
     - main-term-cancellation
-    - error-absorption
-    - gap-error-bracket
     - three-error-shapes
-    - engine-square-root-saving
-    - main-inequality-m-exposition
 - id: part-inert
   title:
     zh: 有限位上的可除性
@@ -933,10 +867,10 @@ parts:
     background: true
     spine: parts/04-finite/16-background.tex
     intro:
-      zh: 这一章讲绝对 Galois 群与 CM 类型、代数 Hecke 特征与射线类域、复乘与复乘主定理、奇异模与 CM 椭圆曲线的 Hecke 特征，以及尖点形式与 Hecke 算子。CM 曲线在惰性素数处的约化是超奇异的，这正是信用只出现在惰性素数处的原因；椭圆曲线本身在[约化群的表示与自守形式](#/book/c-bg-reps)一章。
+      zh: 这一章讲绝对 Galois 群与 CM 类型、代数 Hecke 特征与射线类域、复乘与复乘主定理、奇异模与 CM 椭圆曲线的 Hecke 特征，以及尖点形式与 Hecke 算子。CM 曲线在惰性素数处的约化是超奇异的，这正是信用只出现在惰性素数处的原因；椭圆曲线本身在[椭圆曲线、模形式与自守形式](#/book/c-bg-reps)一章。
       en: This chapter covers the absolute Galois group and CM types, algebraic Hecke characters and ray class fields, complex multiplication and its main theorem, singular moduli and the Hecke characters
         of CM elliptic curves, and cusp forms and Hecke operators. A CM curve has supersingular reduction at the inert primes, and this is why the credit appears only at inert primes; elliptic curves themselves
-        are in the chapter on [representations of reductive groups and automorphic forms](#/book/c-bg-reps).
+        are in the chapter on [elliptic curves, modular forms and automorphic forms](#/book/c-bg-reps).
     sections:
     - absolute-galois-group
     - cm-types
@@ -948,6 +882,7 @@ parts:
     - cm-hecke-characters
     - cusp-forms
     - hecke-operators
+    - infinite-galois-theory
   - id: i-bg-formal
     title:
       zh: 形式群与 \(p\) 可除群
@@ -1051,6 +986,10 @@ parts:
     - arthur-selberg-trace-formula
     - relative-trace-formula
     - pretrace-formula
+    - real-reductive-groups
+    - harish-chandra-modules
+    - infinitesimal-character
+    - discrete-series
   - id: a-bg-shimura
     title:
       zh: Shimura 簇与阿贝尔簇
@@ -1246,7 +1185,6 @@ parts:
         functoriality, the twisted trace formula and base change. The local Langlands correspondence and the construction of Galois representations use all of these.
     sections:
     - newforms
-    - eisenstein-series-classical
     - hilbert-modular-forms
     - quaternion-algebras
     - cuspidal-characters-gl-finite
@@ -1266,6 +1204,16 @@ parts:
     - twisted-trace-formula
     - base-change-cyclic
     - base-change-unitary-gl
+    - finite-group-characters
+    - smooth-representations
+    - parabolic-induction
+    - cuspidal-representations-local
+    - bernstein-zelevinsky-geometric-lemma
+    - zelevinsky-segments
+    - generic-representations
+    - rankin-selberg-local-factors
+    - speh-representations
+    - automorphic-l-functions
   - id: gal-bg-reps
     title:
       zh: Galois 表示、\(p\) 进 Hodge 理论与局部 Langlands
@@ -1304,6 +1252,8 @@ parts:
     - eichler-shimura-relation
     - holomorphic-lefschetz-formula
     - wach-modules
+    - weil-group
+    - local-ramification
   - id: gal-bg-selmer
     title:
       zh: Selmer 群、Euler 系与代数 \(K\) 理论
@@ -1499,7 +1449,7 @@ parts:
       记账中的不等式比较格的斜率，所以链中每个自守形式空间都要有整结构，提升与配对都要保持它。因为塔中的群是定号的，整性可以在 CM 点上检验：在好的 CM 点处，theta 核是格的一个陪集上的经典短 theta 级数，乘以一个与水平无关的 \(\ell\) 的幂后是整的（[[cm-point-theta-kernels]]）；系数再从大的 Galois 域下降到定义域。记录把每个尺度上的格、高度、水平与局部项连同它们之间的关系收集在一起，记账所需的数据就从这些记录中读出。
 
 
-      需要的背景是 Howe 对偶与 seesaw 对偶，在本部第一章；周期、Bessel 周期与 GGP 周期在[约化群的表示与自守形式](#/book/c-bg-reps)一章。'
+      需要的背景是 Howe 对偶与 seesaw 对偶，在本部第一章；周期、Bessel 周期与 GGP 周期在[椭圆曲线、模形式与自守形式](#/book/c-bg-reps)一章。'
     en: 'The two ends of the chain must be joined: the divisibility is proved at the first step of the chain, whereas the lattice \(N_u\) and the period pairing \(B_u\) are defined through the periods at
       the last step. What connects the two ends is a family of seesaw identities. By Kudla''s seesaw principle, the Bessel period of the \(m\)-fold iterated lift equals an iterated integral of the periods
       of the columns, up to an explicit constant at each step ([[seesaw-along-chain]]), so linear relations between periods pass from the top of the chain to the bottom; on a unitary group that is not quasi-split,
@@ -1513,7 +1463,7 @@ parts:
       heights, levels and local terms at each scale together with the relations between them, and the data of the accounting are read off from them.
 
 
-      The background is Howe duality and seesaw duality, in the first chapter of this part; periods, Bessel periods and GGP periods are in the chapter on [representations of reductive groups and automorphic
+      The background is Howe duality and seesaw duality, in the first chapter of this part; periods, Bessel periods and GGP periods are in the chapter on [elliptic curves, modular forms and automorphic
       forms](#/book/c-bg-reps).'
   chapters:
   - id: w-bg
@@ -1527,7 +1477,6 @@ parts:
       en: 'This chapter covers Howe duality and seesaw duality: when two reductive dual pairs form a “seesaw”, the inner products of the two theta lifts are equal. This is the classical prototype of the
         seesaw identities along the chain.'
     sections:
-    - howe-duality
     - seesaw-duality
   - id: w-seesaw
     title:
@@ -1882,6 +1831,7 @@ parts:
     - strong-approximation
     - flath-tensor-product
     - metaplectic-splitting-unitary
+    - reduction-theory
   - id: lit-bg-geometry
     title:
       zh: 几何与算术补充
