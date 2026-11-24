@@ -39,7 +39,7 @@ The rest of the book proves the hypothesis of Theorem~\ref{thm:reduction}. The c
 \item \emph{Conditional form.} For every primitive $\psi$ and every $\lambda>1$: if host fields with the data of the construction exist at the scales of windows $[Y,Y^\lambda]$, and the window bound for Tate--Shafarevich groups holds for them, then there are $e_D,e_L$ and $\eps_1>0$ such that for every $\eps\in(0,\eps_1)$ there are windows $[Y,Y^\lambda]$ with $Y$ arbitrarily large on which $G_{\cyc\psi}(x)\le x^{1/2+(e_D+e_L+7)\eps}$ at every large scale $x$.
 \item \emph{Supply.} For every primitive $\psi$ and every $0<\eps<\frac1{52}$, such host fields exist on windows $[Y,Y^{3/2}]$ with $Y$ arbitrarily large.
 \end{enumerate}
-In the construction $e_D=2$ and $e_L=0$, so the bound is $x^{1/2+9\eps}$.
+In the construction $e_D+e_L=2$: some instances of the code take $(e_D,e_L)=(2,0)$, and the size model takes $e_D\le1$ and $e_L\le1$ (Section~\ref{sec:onehalf}). So the bound is $x^{1/2+9\eps}$.
 \end{theorem}
 \meta{thm:window-target}{core}{third}{rec}{A, J, K}{(I) \lean{UpperTheory.Top.TopG} (\lean{CharacterBoxes/ZeroFreeAllOfTopG.lean:12}), with \lean{ChebyshevInequalityAtWindowScale}; (II) \lean{HostExW} (\lean{ThinScalesIffHostBound.lean:120}) at $\lambda=\frac32$, from \lean{UpperTheory.Top.supplyChi}; assembled in \lean{zeroFreeAll_of_topG}}{\A~R6; \J~\S3.9; \K~Part~IV}
 

@@ -1,6 +1,6 @@
 \chapter{The accounting of the chain}\label{ch:accounting}
 
-This chapter is the heart of the analytic frame. It shows how seven inequalities between the slopes, heights and local terms of the lattices of a chain bound a sum over inert primes by its main term, why the main terms then cancel exactly, and why the errors that remain balance at $m\approx\sqrt x$. The proofs are inequalities between real numbers. All the depth of the argument lies in proving the seven inequalities for actual lattices, which Parts~\ref{part:finite}--\ref{part:seesaw} do. We follow Adriazola \cite[\S4.1]{adriazola}.\footnote{The code states the bookkeeping as a bundle of ten inequalities, proved to imply the bound for the sum over primes; Section~\ref{sec:ten} maps them to the seven below. \Ru\ quotes the result as a single ``main inequality'' (M) for the table of Section~\ref{sec:table} \cite[\S I.5]{rubinstein}.}
+This chapter is the heart of the analytic frame. It shows how seven inequalities between the slopes, heights and local terms of the lattices of a chain bound a sum over inert primes by its main term, why the main terms then cancel exactly, and why the errors that remain balance at $m\approx\sqrt x$. The proofs are inequalities between real numbers. All the depth of the argument lies in proving the seven inequalities for actual lattices, which Parts~\ref{part:finite}--\ref{part:seesaw} do. We follow Adriazola \cite[\S4.1]{adriazola}.\footnote{The code states the bookkeeping as a bundle of eleven conditions, ten inequalities and a positivity clause, proved to imply the bound for the sum over primes; Section~\ref{sec:ten} maps them to the seven below. \Ru\ quotes the result as a single ``main inequality'' (M) for the table of Section~\ref{sec:table} \cite[\S I.5]{rubinstein}.}
 
 \section{The seven inequalities}\label{sec:accounting}
 
@@ -42,27 +42,28 @@ The terms $mAg$ cancel, and $-\log\Omega-\log(v/\pi)=-\gamma+\lambda_1$, so the 
 
 \section{The seven inequalities and the ten of the code}\label{sec:ten}
 
-The code states the bookkeeping as a bundle \lean{SizeData}$_2$ of ten inequalities (and a positivity clause), required by the tied-chain condition, whose conclusion is that for every translate $u_0$ the sum over primes is at most its main term plus an explicit error \lean{ErrX5at}. We checked the bundle in the code. Adriazola's seven inequalities are one half of each of seven of the ten; the material he leaves out serves only to bound his error terms $e_2$ and $e_3$, which in the code are explicit quantities rather than symbols.
+The code states the bookkeeping as a bundle \lean{SizeData}$_2$ of eleven conjuncts, ten inequalities and the positivity clause \lean{HidaSetting}, required by the tied-chain condition, whose conclusion is that for every translate $u_0$ the sum over primes is at most its main term plus an explicit error \lean{ErrX5at}. We checked the bundle in the code. Adriazola's seven inequalities are one half of each of seven of the ten; the material he leaves out serves only to bound his error terms $e_2$ and $e_3$, which in the code are explicit quantities rather than symbols.
 \begin{center}
 \small
 \begin{tabular}{@{}R{0.24\linewidth}R{0.13\linewidth}R{0.53\linewidth}@{}}
 \toprule
 Code & Here & What is kept, and what the rest does in the code\\
 \midrule
-\lean{Losses} (a), (b) & (A1) & (a) kept; in the code it holds for every $u_0$. (b) bounds a term of $e_2$.\\
-\lean{SlopesN} (a), (b) & (A2) & (b) kept, with $e_2$ an explicit $u$-dependent loss. (a), an upper bound for $\mu_{\max}(N_u)$, bounds the spread in $e_3$.\\
+\lean{LossBounds} (a), (b) & (A1) & (a) kept, for every translate $u_0$, with $e_1=c\,N_Tm\,b\,x^{e_L\eps}$. (b) bounds a term of $e_2$.\\
+\lean{QuotientSlope}\allowbreak\lean{BoundsWith} (a), (b) & (A2) & (b) kept, with $e_2$ an explicit $u$-dependent loss (\lean{Lo5}) that contains a term $c\,X''$. (a), an upper bound for $\mu_{\max}(N_u)$, bounds the spread in $e_3$.\\
 \lean{SlopeIneq} & (A3) & kept: it is the frame theorem (Theorem~\ref{thm:frame}), with $e_3=\log|W|+(1-\delta)^{-1}\bigl(4u_*\log(1+H/u_*)+(\eta+4\sqrt e)H\bigr)$.\\
 \lean{DIV} & (A4) & kept, with $e_4=c\,N_Ta\,L_a+c\,m(B_0+N_c)x^{e_D\eps}$.\\
-\lean{EComp} & (A5) & the upper half of $|E_u-mAg|\le c\,mB_0$ kept; the lower half bounds the spread in $e_3$.\\
-\lean{Count} & (A6) & the lower bound for $\log T_u$ kept; an upper bound and a comparison across words bound terms of $e_2$, $e_3$.\\
+\lean{EComp5} & (A5) & the upper half of $|E_u-mAg|\le c\,mB_0$ kept; the lower half bounds the spread in $e_3$.\\
+\lean{Count5} & (A6) & the lower bound for $\log T_u$ kept, with $e_6=c\,(L_a+m^2L_a/k)$ and no $\log\Gamma$ term; an upper bound and a comparison across words bound terms of $e_2$, $e_3$.\\
 \lean{Slopes} (a), (b) & (A7) & (a) kept; (b), an upper bound for $\mu_{\max}(M_u)$, bounds the spread.\\
 \lean{HComp} & --- & comparison of $h_u+A\log T_u$ across words; bounds the spread.\\
 \lean{HHBound} & --- & the parameter $H$ of the frame theorem: $0<H\le x^{c_H}b$.\\
 \lean{FParams} & --- & the bounds for the frame parameters $\delta,\eta,e$.\\
+\lean{HidaSetting} & --- & positivity and ranges of the data and constants, and $\mu(N_u)\le\mu_{\max}(N_u)$.\\
 \bottomrule
 \end{tabular}
 \end{center}
-Here $s=\sum_ud_u(\mu^N_u-h_u)/\sum_ud_u$ is the weighted mean of (A3), and the \emph{spread} is $u_*=\max_u(\mu_{\max}(N_u)-h_u)-s$, the quantity of the frame theorem; the frame parameters $\delta,\eta,e$ and $H$ are those of Theorem~\ref{thm:frame}. In the code several errors depend on the word $u$, $e_2$ in particular. Theorem~\ref{thm:accounting} holds as well with $e_2,e_4,e_5,e_6,e_7$ depending on $u$, each replaced in the conclusion by its weighted mean over $u$ (the proof uses (A2) and (A4)--(A7) only through weighted means). In the code the accounting is done separately for every translate $u_0$ of Chapter~\ref{ch:excess}, with its own $\Gamma$ and $S$. An older form of the bundle, \lean{MeanBoundSecondForm}, has the same ten hypotheses with means over $u_0$; it is defined in the code but neither proved nor used.
+Here $s=\sum_ud_u(\mu^N_u-h_u)/\sum_ud_u$ is the weighted mean of (A3), and the \emph{spread} is $u_*=\max_u(\mu_{\max}(N_u)-h_u)-s$, the quantity of the frame theorem; the frame parameters $\delta,\eta,e$ and $H$ are those of Theorem~\ref{thm:frame}. In the code several errors depend on the word $u$, $e_2$ in particular. Theorem~\ref{thm:accounting} holds as well with $e_2,e_4,e_5,e_6,e_7$ depending on $u$, each replaced in the conclusion by its weighted mean over $u$ (the proof uses (A2) and (A4)--(A7) only through weighted means). In the code the accounting is done separately for every translate $u_0$ of Chapter~\ref{ch:excess}, with its own $\Gamma$ and $S$. Here $L_a=\log a+x^{\eps/3}$ and $X''=x\,n\exp(x^{\eps/3})$ are sizes of the scale. An older form of the bundle, \lean{MeanBoundSecondForm}, has \lean{Losses}, \lean{SlopesN}, \lean{EComp} and \lean{Count} in place of the four conditions named above. \lean{Losses} bounds means over $u_0$. \lean{SlopesN} has another loss in $e_2$, with $c\,mB_0$ and a term depending on $T_u$ in place of $c\,X''$. \lean{EComp} compares each lift separately. \lean{Count} has $L$ in place of $L_a$ and an extra term $2\log\Gamma/(fk)$. The older form is defined in the code but neither proved nor used.
 
 \section{What the inequalities say}\label{sec:readings}
 
@@ -75,7 +76,7 @@ where $\gain_j(w)$ is the gain of the $j$-th lift at $w$, which vanishes unless 
 \begin{itemize}[nosep]
 \item (A1): the sum over primes is at most the total gain in divisibility that the $m$ lifts produce at the finite places, up to losses (Chapter~\ref{ch:loss});
 \item (A2): the slope of $N_u$ exceeds the slope of a base lattice by that gain, up to the local terms (Chapter~\ref{ch:gain});
-\item (A3): the period pairings are integral, $B_u(N_u)\subset R^\vee$, and an averaged slope inequality holds for them (the frame theorem, Chapter~\ref{ch:frame}); it has the form of Theorem~\ref{thm:slope-Z};
+\item (A3): the period pairings are integral, $B_u(N_u)\subset R^\vee$ (in the code a clause of \lean{LinkDIV}, Chapter~\ref{ch:gain}), and an averaged slope inequality holds for them (the frame theorem, Chapter~\ref{ch:frame}); it has the form of Theorem~\ref{thm:slope-Z};
 \item (A4): the archimedean size of the pairing is at most $m$ times a quantity close to $\sum_t\log\Gamma(a_t)$, measured against the CM period, together with an upper bound for the slope of the target (Chapters~\ref{ch:archimedean} and~\ref{ch:covolume}); the factor $m$ in front of $\mathrm{ph}(a_t)$ is the multiplicity that the $m$ lifts produce, since each lift contributes one copy of this term to the height of the period map;
 \item (A5)--(A7): bookkeeping for the local terms, the levels and the base lattices.
 \end{itemize}
@@ -110,7 +111,7 @@ In the code the errors $e_1,\dots,e_7$ are explicit expressions, and after the s
 \[
 e_1+e_2+e_3+e_4+e_5+Ae_6+e_7\ \le\ x^{(e_D+e_L+3)\eps}\,\mathcal B,\qquad\mathcal B=N_T\,a\Bigl(1+\frac{m^2}k\Bigr)+m\,(B_0+N_c),
 \]
-with $B_0=f\,m\,b\,x^\eps\le2nmb\,x^\eps$ and $N_c=|T_2|\,k\,b\,x^{2\eps}/n^2$, where $n=|H|$ and $T_2$ is the thick set of Chapter~\ref{ch:excess}. The logarithmic sizes that occur ($L=x^\eps$, $\log(a\,\mathrm{rd}_E)\le2x^\eps$, $\log k$) are absorbed into the power of $x^\eps$; on the route $e_D=2$ and $e_L=0$.
+with $B_0=f\,m\,b\,x^\eps\le2nmb\,x^\eps$ and $N_c=|T_2|\,k\,b\,x^{2\eps}/n^2$, where $n=|H|$ and $T_2$ is the thick set of Chapter~\ref{ch:excess}. The logarithmic sizes that occur ($L=x^\eps$, $\log(a\,\mathrm{rd}_E)\le2x^\eps$, $\log k$) are absorbed into the power of $x^\eps$. In the code $e_D$ and $e_L$ are parameters of the final estimate \lean{core_gm}, which gives the bound $x^{1/2+(e_D+e_L+7)\eps}$. Some instances take $(e_D,e_L)=(2,0)$; the size model of the route (\lean{SChain.lean}) takes $e_D\le1$ and $e_L\le1$. In both cases $e_D+e_L=2$, and the exponent is $\frac12+9\eps$.
 
 \begin{corollary}[the error shapes]\label{cor:onehalf}
 After division by the total weight $N_Tmb$ of the samples, the four terms of $\mathcal B$ have the shapes
