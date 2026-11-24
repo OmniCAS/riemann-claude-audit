@@ -45,7 +45,7 @@ L(s,\chi)=\prod_{p\nmid N}\bigl(1-\chi^*(p)p^{-s}\bigr)^{-1}=L(s,\chi^*)\prod_{p
 
 ## 在本问题中的作用
 
-(ZF) 是整条路线要证明的唯一陈述。[[main-theorem-analytic]] 把它归结为对每个本原 \(\psi\) 在窗口上界住 \(G_{\mathrm{cyc}\,\psi}\)，即[[window-inequality]]；全书从[平滑 Chebyshev 函数](#/book/s-chebyshev)一章到[组装](#/book/part-assembly)都在为它服务。在 Lean 代码中，深部论证对一切本原特征给出 (ZF)，再用上面的论证得到 (ZF*)，即最终陈述 (S2)；其余四条最终陈述由[[rh-from-right-half-plane]]与[[critical-line-all]]推出，汇总在[[endgame-reduction]]。(ZF*) 本身只有第三方对整个 Lean 代码的机器检查。
+(ZF) 是整条路线要证明的唯一陈述。[[main-theorem-analytic]] 把它归结为对每个本原 \(\psi\) 在窗口上界住 \(G_{\mathrm{cyc}\,\psi}\)，即[[window-inequality]]；全书从[平滑 Chebyshev 函数](#/book/s-chebyshev)一章到[组装](#/book/part-assembly)都在为它服务。在 Lean 代码中，深部论证对一切本原特征给出 (ZF)，再用上面的论证得到 (ZF*)，即最终陈述 (S2)；其余四条最终陈述由[[rh-from-right-half-plane]]与[[critical-line-all]]推出，汇总在[[endgame-reduction]]。(ZF) 与 (ZF*) 在归档中的 Lean 证明已由他人用独立内核检查过，但还没有完整的书面证明；页头的“未追踪”指的是后者。
 
 ## 常见误区
 

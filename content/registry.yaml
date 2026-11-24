@@ -1118,7 +1118,7 @@ concepts:
   en: The half-plane statements (ZF) and (ZF*)
   layer: part-statement
   kind: statement
-  status: third-party
+  status: unverified
   core: true
   summary: (ZF) 断言每个本原 Dirichlet 特征的 \(L\) 函数在 \(\operatorname{Re}s>\tfrac12\) 上不为零（平凡特征除去 \(s=1\)），(ZF*) 是对一切特征的同一陈述；由 Euler 因子不为零二者等价。(ZF) 是这条路线要证明的唯一深部陈述。
   deps: [primitive-character-conductor, dirichlet-l-function]
@@ -1275,7 +1275,7 @@ concepts:
   en: The window inequality
   layer: part-statement
   kind: statement
-  status: third-party
+  status: unverified
   summary: 对每个本原特征 \(\psi\) 与每个足够小的 \(\varepsilon>0\)，存在有指数 \(\tfrac32\) 窗口的尺度集合 \(W_\varepsilon\)，使 \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+9\varepsilon}\) 对其中一切足够大的 \(x\) 成立。这是这条路线留给解析框架之外各部的唯一陈述，分为条件形式与数据族的供给两半。
   deps: [abstract-tie-notions, host-conditions, tied-chain-condition]
   sources: [Adriazola 2026 §6]

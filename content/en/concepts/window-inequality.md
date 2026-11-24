@@ -20,7 +20,7 @@ G_{\operatorname{cyc}\psi}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}.
 
 (II) The supply. For every sufficiently small \(\varepsilon\) there is a data family \(\mathcal D\) satisfying the hypotheses of (I) whose window set has windows of exponent \(\tfrac32\), with parameters \(e_D=2\), \(e_L=0\).
 
-(I) and (II), with \(W_\varepsilon=\operatorname{Win}(\mathcal D)\), give the statement above with exponent \(\tfrac12+(2+0+7)\varepsilon=\tfrac12+9\varepsilon\). The route claims that (I) and (II) both hold; their Lean proofs in the archive are accepted by independent checkers, but there is no complete written proof reviewed by people yet.
+(I) and (II), with \(W_\varepsilon=\operatorname{Win}(\mathcal D)\), give the statement above with exponent \(\tfrac12+(2+0+7)\varepsilon=\tfrac12+9\varepsilon\). The route claims that (I) and (II) both hold; their Lean proofs in the archive have been checked by others with independent kernels, but there is no complete written proof yet; the label “Not traced” in the header refers to the latter.
 
 ## Intuition
 

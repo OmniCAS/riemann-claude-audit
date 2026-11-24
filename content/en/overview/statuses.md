@@ -16,7 +16,7 @@ Every substantive claim on this site carries a status label that says how far it
 
 “Certified” is used only for comparator runs of our own. Checks reported by others, even kernel replays, are labelled “Third-party checked” only.
 
-**Machine checking and mathematical tracing are reported separately.** The whole-build check and kernel replay reported by third parties cover every declaration of the development, so every intermediate deep statement is third-party checked in the sense of the Lean kernel {{status:third-party}}. Even so, a deep statement that no reconstruction has traced to the code is labelled “Not traced” {{status:unverified}}: the label is about whether the mathematics of that step has been understood, traced and checked by people, while the machine check of the whole development is reported separately, in [third-party checks](#/third-party) and [the state of the checks](#/verification-status).
+Machine checking and mathematical tracing are reported separately. Every statement in the dependency closure of the final theorems has been machine-checked by others with independent kernels {{status:third-party}}; so the label in a page header records whether the step has a readable written proof and how far it has been traced, not whether it has been checked. Readers should not read “Not traced” as “nobody has checked it”: a deep statement without a complete written proof is labelled “Not traced” {{status:unverified}}. The machine checks of the whole development are reported separately, in [third-party checks](#/third-party) and [the state of the checks](#/verification-status). Only the endgame, certified by this book's own comparator run, is labelled “Certified”.
 
 ## Order of strength
 

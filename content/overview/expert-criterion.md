@@ -79,7 +79,7 @@ G_{\operatorname{cyc}\psi}=G+\frac1{3o+1}\sum_{1\neq\xi\in K_\psi}G_\xi .
 \]
 权重 \(\frac1{3o+1}\) 是对宿主域作特征平均时自然出现的系数（[控制损失的输入](#/expert-inputs)）。
 
-陈述（窗口不等式）。对每个本原特征 \(\psi\) 与每个足够小的 \(\varepsilon>0\)（构造中 \(0<\varepsilon<\tfrac1{52}\)），存在一个有指数 \(\tfrac32\) 窗口的尺度集合 \(W_\varepsilon\)，即对任意大的 \(Y\) 包含某个 \([Y,Y^{3/2}]\)，使 \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+9\varepsilon}\) 对 \(W_\varepsilon\) 中一切足够大的 \(x\) 成立 {{status:third-party}}。
+陈述（窗口不等式）。对每个本原特征 \(\psi\) 与每个足够小的 \(\varepsilon>0\)（构造中 \(0<\varepsilon<\tfrac1{52}\)），存在一个有指数 \(\tfrac32\) 窗口的尺度集合 \(W_\varepsilon\)，即对任意大的 \(Y\) 包含某个 \([Y,Y^{3/2}]\)，使 \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+9\varepsilon}\) 对 \(W_\varepsilon\) 中一切足够大的 \(x\) 成立 {{status:unverified}}。
 
 代码中的指数是 \(\tfrac12+(e_D+e_L+7)\varepsilon\)，取 \(e_D=2\)、\(e_L=0\)；证明分为两半：在满足宿主条件与联系链条件的数据族的窗口集上成立的条件形式，以及这样的数据族的存在。由正组合的判据（取 \(\theta=\tfrac12+9\varepsilon\)，再令 \(\varepsilon\to0\)），窗口不等式对每个 \(\psi\) 成立时推出 (ZF)，因为 \(\psi\in K_\psi\)；由多出的 Euler 因子不为零，(ZF) 推出 (ZF*)；末端推导再由 (ZF*) 推出最终定理。所以这条路线对黎曼猜想与广义黎曼猜想的声称，全部落在窗口不等式上。
 

@@ -45,7 +45,7 @@ The second row uses \(\chi_{-4}(3)=-1\), the third \(\chi_{-3}(2)=-1\). The extr
 
 ## Role in this problem
 
-(ZF) is the one statement the route has to prove. [[main-theorem-analytic]] reduces it to bounding \(G_{\mathrm{cyc}\,\psi}\) on windows for each primitive \(\psi\), that is, to the [[window-inequality]]; everything from the chapter [smoothed Chebyshev functions](#/book/s-chebyshev) to [the assembly](#/book/part-assembly) serves it. In the Lean code, the deep argument gives (ZF) for all primitive characters, and the argument above turns it into (ZF*), which is the final statement (S2); the other four final statements follow by [[rh-from-right-half-plane]] and [[critical-line-all]], collected in [[endgame-reduction]]. (ZF*) itself has only third-party machine checks of the whole Lean code.
+(ZF) is the one statement the route has to prove. [[main-theorem-analytic]] reduces it to bounding \(G_{\mathrm{cyc}\,\psi}\) on windows for each primitive \(\psi\), that is, to the [[window-inequality]]; everything from the chapter [smoothed Chebyshev functions](#/book/s-chebyshev) to [the assembly](#/book/part-assembly) serves it. In the Lean code, the deep argument gives (ZF) for all primitive characters, and the argument above turns it into (ZF*), which is the final statement (S2); the other four final statements follow by [[rh-from-right-half-plane]] and [[critical-line-all]], collected in [[endgame-reduction]]. The Lean proofs of (ZF) and (ZF*) in the archive have been checked by others with independent kernels, but there is no complete written proof yet; the label “Not traced” in the header refers to the latter.
 
 ## Common pitfalls
 
