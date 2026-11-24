@@ -1,6 +1,6 @@
 \chapter{The auxiliary pair of primes}\label{ch:primes}\SiteChapter{h-primes}
 
-Character averaging (Chapter~\ref{ch:excess}) leaves, besides $G_{\cyc\psi}(x)$, a few twisted characters $\xi\,(\cdot/q)^a(\cdot/d)^b$, and they must be bounded at the scale $x$ by $x^{1/2+\eps}$. For one character such a bound is as strong as GRH. But $q$ and $d$ are ours to choose, from sets of primes whose logarithms are powers of $Y$, enormously larger than the range $Y\le y\le Y^K$ where the bound is needed. A mean square over the family of quadratic twists shows that for all but a tiny proportion of candidates the sums up to $y$ are about as small as random sums, of size $\sqrt y$. A crude zero-density estimate gives the zero-free boxes that control the tails beyond $y^{400}$. Nothing is assumed about the zeros of any individual character near $\Re s=\frac12$, so there is no circularity. This chapter proves this, following Adriazola \cite[\S8]{adriazola}, whose proofs we adapt; Rubinstein proves the corresponding estimates for $\zeta$ from cited theorems \cite[\S\S III.1--III.2]{rubinstein}. The code's statements are \lean{stage1} and \lean{stage2}.
+Character averaging (Chapter~\ref{ch:excess}) leaves, besides $G_{\cyc\psi}(x)$, a few twisted characters $\xi\,(\cdot/q)^a(\cdot/d)^b$, and they must be bounded at the scale $x$ by $x^{1/2+\eps}$. For one character such a bound is as strong as GRH. But $q$ and $d$ are ours to choose, from sets of primes whose logarithms are powers of $Y$, enormously larger than the range $Y\le y\le Y^K$ where the bound is needed. A mean square over the family of quadratic twists shows that for all but a tiny proportion of candidates the sums up to $y$ are about as small as random sums, of size $\sqrt y$. A crude zero-density estimate gives the zero-free boxes that control the tails beyond $y^{400}$. Nothing is assumed about the zeros of any individual character near $\Re s=\frac12$, so there is no circularity. This chapter proves this, following Adriazola \cite[\S8]{adriazola}, whose proofs we adapt; Rubinstein proves the corresponding estimates for $\zeta$ from cited theorems \cite[\S\S III.1--III.2]{rubinstein}. The code's statements are \lean{stage1} and \lean{stage2}. The classical inputs (C1)--(C8) are listed in Section~\ref{sec:classical-inputs}.
 
 For a primitive character $\chi$ modulo $N\ge3$ and $y\ge1$ put
 \[
@@ -137,6 +137,17 @@ For $d\in P$ the congruences give $(2/d)=1$ and $(p/d)=1$ for odd $p\le z$, so $
 \meta{prop:legendre2}{core}{third}{rec}{A}{\lean{PNTAPRelW}}{\A~Prop.~8.11}
 
 \section{The tail and the zero-free boxes}\label{sec:tails}
+
+\begin{lemma}[$\psi$ under a zero-free box]\label{lem:boxpsi}
+Let $\chi$ be primitive modulo $N\ge3$ and $Q\ge2$, and suppose $L(s,\chi)\ne0$ for $\Re s>1-\frac1{400}$, $|\Im s|\le Q$. Then for $u\ge2$ and $2\le T\le\min(u,Q)$,
+\[
+|\psi(u,\chi)|\le C_4\Bigl(u^{1-1/400}\log^2(NT)+\frac{u\log^2(Nu)}T\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+A zero with $|\gamma|<T$ has $\beta\le1-\frac1{400}$ by hypothesis and $\beta\ge\frac1{400}$ by the symmetry $\rho\mapsto1-\overline\rho$, so $|u^\rho/\rho|\le u^{1-1/400}/\max(\frac1{400},|\gamma|)$. By the zero count of (C4), $\sum_{|\gamma|<T}1/\max(\frac1{400},|\gamma|)\le400C_2\log(3N)+\sum_{1\le k\le T}2C_2\log(N(k+3))/k\le C\log^2(NT)$. An exceptional $\beta_1$, if present, lies in $[\frac12,1-\frac1{400}]$, so $u^{\beta_1}/\beta_1\le2u^{1-1/400}$; and $u^{1/4}\log u\le Cu^{1-1/400}$. The explicit formula of (C4) gives the claim.
+\end{proof}
+\meta{lem:boxpsi}{std}{third}{rec}{A}{---}{\A~Lemma~8.1}
 
 \begin{proposition}[the tail under a zero-free box]\label{prop:tails}
 Let $\chi$ be primitive modulo $N\ge3$, $\lambda=\log N$, $Q\ge N$, and suppose $L(s,\chi)\ne0$ for $\Re s>1-\frac1{400}$, $|\Im s|\le Q$. Then for $e^{800}\le Z\le\exp(\lambda^4)$,
