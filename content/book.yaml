@@ -305,6 +305,7 @@ parts:
     - chebyshev-functions
     - partial-summation
     - mertens-estimates
+    - prime-number-theorem
     - log-derivative-l
     - smoothed-prime-sums
     - explicit-formula
@@ -648,7 +649,6 @@ parts:
     sections:
     - chebyshev-erdos-divisibility
     - divisibility-versus-size
-    - prime-number-theorem
     - robin-lagarias-inequalities
   - id: o-slopes
     title:
@@ -1740,7 +1740,6 @@ parts:
     title:
       zh: 主定理的组装
       en: The proof of the Main Theorem
-      assembled: null
     spine: parts/09-assembly/35-proof.tex
     intro:
       zh: 主定理的组装：顶条件 (T) 与宿主供给推出 (ZF)，再推出 (ZF*) 与最终陈述；这里说明各承重点落在哪里，以及深部陈述是怎样得到的。
@@ -2299,8 +2298,7 @@ parts:
   - id: ap-anchors
     title:
       zh: 结果、Lean 锚点与状态
-      en: Results
-      Lean anchors and status: null
+      en: Results, Lean anchors and status
     spine: parts/99-appendices/A-results.tex
     intro:
       zh: 正文中每一条编号结果都对应开发中的一个或几个 Lean 声明。逐条的锚点、陈述与状态见[形式化条目](#/lean/items)与[结论总表](#/results)；这里收录最终定理之上的顶层依赖链。
@@ -2340,8 +2338,7 @@ parts:
   - id: ap-packages
     title:
       zh: 未读完的内部包 PC-1…PC-7
-      en: The internal packages not yet read
-      PC-1 to PC-7: null
+      en: 'The internal packages not yet read: PC-1 to PC-7'
     spine: parts/99-appendices/E-packages.tex
     intro:
       zh: 主线论文自己列出七个尚未读完的内部包：陈述、使用位置与机制已知，证明体还没有读到经典陈述或有名字的已发表定理。它们分别支撑第五至七部的几个结果。

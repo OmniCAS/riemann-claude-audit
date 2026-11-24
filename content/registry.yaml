@@ -88,6 +88,7 @@ statuses:
   paper: 文字重构
   unverified: 未追踪
   classical: 经典结果（标准文献）
+  conjecture: 猜想（未解决）
   mathlib: Mathlib 中已形式化
   definition: 开发中的定义（无真假，只问是否忠实）
 targets:
@@ -446,7 +447,7 @@ concepts:
   en: The Riemann Hypothesis
   layer: part-problem
   kind: conjecture
-  status: unverified
+  status: conjecture
   summary: 黎曼猜想断言 \(\zeta\) 的每个非平凡零点都满足 \(\operatorname{Re} s=1/2\)；本站讨论的开发声称证明了它：它的最终定理只有第三方的机器核验，没有经人审阅的完整书面证明。
   deps: [critical-strip-line, trivial-zeros]
   sources: [Titchmarsh 1986, MIT 记录, 社区仓库 NOTES]
@@ -635,7 +636,7 @@ concepts:
   en: GRH for Dirichlet L-functions
   layer: part-problem
   kind: conjecture
-  status: unverified
+  status: conjecture
   summary: 广义黎曼猜想断言每个 Dirichlet L 函数在临界带内的零点都在 \(\operatorname{Re} s=1/2\) 上；开发声称证明它，本站只核验了末端推导。
   deps: [dirichlet-l-function, functional-equation-dirichlet, riemann-hypothesis]
   sources: [标准教材, zm-loeffler-grh-statement, repo-community-issue34]
@@ -647,7 +648,7 @@ concepts:
   en: The Extended Riemann Hypothesis and wider GRH
   layer: part-problem
   kind: conjecture
-  status: unverified
+  status: conjecture
   summary: 扩展黎曼猜想把同一断言推广到数域的 Dedekind \(\zeta\) 与 Hecke L 函数，乃至一般自守 \(L\) 函数，均不在开发的陈述范围内。
   deps: [grh-dirichlet]
   sources: [标准教材, 公告 p.1, zm-first-post]
@@ -2022,10 +2023,10 @@ concepts:
 - id: prime-number-theorem
   title: 素数定理
   en: The prime number theorem
-  layer: part-origins
+  layer: part-problem
   kind: theorem
   status: classical
-  summary: \(\pi(x)\sim x/\log x\)，等价地 \(\psi(x)\sim x\)；带 de la Vallée Poussin 误差项 \(\psi(x)=x+O(x e^{-c\sqrt{\log} x})\)。
+  summary: \(\pi(x)\sim x/\log x\)，等价地 \(\psi(x)\sim x\)；带 de la Vallée Poussin 误差项 \(\psi(x)=x+O(x e^{-c\sqrt{\log x}})\)。
   deps: [chebyshev-functions, zeta-nonvanishing-re-one]
   sources: [Davenport 2000]
   plan: 陈述素数定理及经典误差项，勾勒复分析证明，说明误差项如何由零点区域决定。
@@ -4276,7 +4277,7 @@ concepts:
   en: The Vandiver conjecture
   layer: part-galois
   kind: conjecture
-  status: unverified
+  status: conjecture
   summary: Vandiver 猜想断言 \(p\) 不整除 \(\mathbb{Q}(\zeta_p)^+\) 的类数，至今未证；它等价于某些上同调群与 \(K\) 群的 \(p\) 部分为零。
   deps: [cyclotomic-class-groups-plus-minus]
   sources: [Washington 1997, 公告 item 17]
@@ -4908,7 +4909,7 @@ concepts:
   en: The Bloch–Kato conjecture
   layer: part-galois
   kind: conjecture
-  status: unverified
+  status: conjecture
   summary: Bloch–Kato 猜想把 Selmer 群的阶与 \(L\) 函数特殊值的 \(\ell\) 部分联系起来（Tamagawa 数猜想），一般情形未证。
   deps: [bloch-kato-selmer]
   sources: [Bloch–Kato 1990]
@@ -5051,7 +5052,7 @@ concepts:
   en: The Lichtenbaum conjecture
   layer: part-galois
   kind: conjecture
-  status: unverified
+  status: conjecture
   summary: Lichtenbaum 猜想把 \(\zeta_K\) 在负整数处的值表示为 \(K\) 群阶之比乘以调节子（差一个 2 幂），全实交换域情形已由主猜想得到。
   deps: [borel-regulator, quillen-lichtenbaum, iwasawa-main-conjecture]
   sources: [标准教材, 公告 p.4]
@@ -6400,7 +6401,7 @@ concepts:
   layer: part-problem
   kind: theorem
   status: classical
-  summary: 对任意 \(A\)，当 \(q\le(\log x)^A\) 时 \(\psi(x;q,a)=x/\varphi(q)+O(x e^{-c\sqrt{\log} x})\)，常数不可有效计算。
+  summary: 对任意 \(A\)，当 \(q\le(\log x)^A\) 时 \(\psi(x;q,a)=x/\varphi(q)+O(x e^{-c\sqrt{\log x}})\)，常数不可有效计算。
   deps: [pnt-arithmetic-progressions]
   sources: [Davenport 2000]
   plan: 陈述定理及其不可有效性的来源（Siegel 定理），对照开发中“只用 Siegel 定理的弱形式”的做法。
@@ -11543,7 +11544,7 @@ concepts:
   en: 'The Lindelöf hypothesis'
   layer: part-problem
   kind: conjecture
-  status: classical
+  status: conjecture
   summary: 'Lindelöf 猜想断言对每个 \(\varepsilon>0\) 有 \(\zeta(\tfrac12+it)\ll|t|^{\varepsilon}\)；它是黎曼猜想的推论，等价于零点在临界带中的某种均匀分布。'
   deps: [riemann-hypothesis]
   sources: [待补出处]

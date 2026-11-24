@@ -11,7 +11,7 @@ cytoscape.use(dagre);
 /** Text colours of the status badges (src/styles.css), for node fills and outlines. */
 export const STATUS_COLORS = {
   certified: "#1d4ed8", "third-party": "#b45309", "code-review": "#0f766e", paper: "#15803d",
-  unverified: "#b91c1c", classical: "#475569", mathlib: "#6d28d9", definition: "#be185d",
+  unverified: "#b91c1c", classical: "#475569", conjecture: "#a21caf", mathlib: "#6d28d9", definition: "#be185d",
 };
 
 function mix(a, b, share) {

@@ -519,6 +519,7 @@ select {
 .status-paper { background: #dcfce7; color: #15803d; }
 .status-unverified { background: #fee2e2; color: #b91c1c; }
 .status-classical { background: #e7ecf3; color: #475569; }
+.status-conjecture { background: #fae8ff; color: #a21caf; }
 .status-mathlib { background: #ede9fe; color: #6d28d9; }
 .status-definition { background: #fce7f3; color: #be185d; }
 /* Not a status: the label of the computations (#/computations). */

@@ -73,6 +73,7 @@ statuses:
   paper: Text reconstruction
   unverified: Not traced
   classical: Classical result (standard literature)
+  conjecture: Conjecture (open)
   mathlib: Formalised in Mathlib
   definition: Definition of the development (only its faithfulness is in question)
 targets:
@@ -621,7 +622,7 @@ concepts:
     summary: If a non-zero algebraic integer is highly divisible at finite places, its archimedean absolute values cannot all be small (by the product formula); this is the basic inequality shared by Liouville's method, Chebyshev's method and the slope method.
     plan: Derive the inequality from the product formula, give the examples of Liouville and Chebyshev, and explain that its version for maps between lattices is the slope inequality, of which the development's divisibility inequality is a form.
   prime-number-theorem:
-    summary: \(\pi(x)\sim x/\log x\), or equivalently \(\psi(x)\sim x\); with the de la Vallée Poussin error term, \(\psi(x)=x+O(x e^{-c\sqrt{\log} x})\).
+    summary: \(\pi(x)\sim x/\log x\), or equivalently \(\psi(x)\sim x\); with the de la Vallée Poussin error term, \(\psi(x)=x+O(x e^{-c\sqrt{\log x}})\).
     plan: State the prime number theorem with the classical error term, sketch the complex-analytic proof, and explain how the error term is governed by the zero-free region.
   robin-lagarias-inequalities:
     summary: RH is equivalent to \(\sigma(n)\)<e^γ n log log n holding for n>5040 (Robin), and also to \(\sigma(n)\le H_n+e^{H_n}\log H_n\) (Lagarias); neither involves \(\zeta\).
@@ -1800,7 +1801,7 @@ concepts:
     summary: For \((a,q)=1, \psi(x;q,a)\sim x/\varphi(q)\), where the error term depends on the zero-free region of \(L(s,\chi)\) and a possible exceptional zero has to be treated separately.
     plan: State the form with an error term and the Siegel–Walfisz range, and explain the secondary main term \(-x^{\beta}/(\beta\varphi(q))\) coming from an exceptional zero.
   siegel-walfisz:
-    summary: For any A, \(\psi(x;q,a)=x/\varphi(q)+O(x e^{-c\sqrt{\log} x})\) when \(q\le(\log x)^A\), with a constant that cannot be effectively computed.
+    summary: For any A, \(\psi(x;q,a)=x/\varphi(q)+O(x e^{-c\sqrt{\log x}})\) when \(q\le(\log x)^A\), with a constant that cannot be effectively computed.
     plan: State the theorem and the source of its ineffectivity (Siegel's theorem), and contrast with the development's use of only a weak form of Siegel's theorem.
   large-sieve:
     summary: The large sieve inequality \(\sum_{q\le Q}\sum_{\chi}* |\sum_n a_n\chi(n)|^{2}\le(N+Q^{2})\Sigma|a_n|^{2}\) controls the mean square of character sums and is central to zero density and to the average distribution of primes.

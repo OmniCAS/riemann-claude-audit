@@ -12,6 +12,7 @@ const renderComments = setupComments({
 import {
   ancestors,
   byId,
+  conceptAliases,
   concepts,
   descendants,
   edgeCount,
@@ -30,7 +31,7 @@ import {
 import { escapeHTML, renderMarkdown, renderMathText, setStatusRenderer } from "./markdown.js";
 import { plainMath } from "./plain-math.js";
 import {
-  bookAlias, bookFrame, chapterSectionsHTML, chapters as bookChapters, crumbsHTML, introPage, manuscriptChapter, manuscriptLabel,
+  bookAlias, bookFrame, chapterSectionsHTML, chapters as bookChapters, crumbsHTML, introPage,
   pageHeading, pageLink, pageOfChapter, pageOfConcept, pageOfGuide, pageOfPart, pagerHTML, parts as bookParts, partCounts,
   setStatusLabels, statusDot,
 } from "./book.js";
@@ -158,7 +159,7 @@ document.addEventListener("keydown", event => { if (event.key === "Escape") clos
  * names them (`guide:`), standalone pages otherwise. `concepts`: key concepts shown beside the
  * guide (ids that are not in the registry are skipped).
  */
-const guide = (file, title, subtitle, other, concepts = []) => ({ file, get title() { return tr(...title); }, get crumb() { return tr(...title); }, get subtitle() { return tr(...subtitle); }, get other() { return other.map(([route, label]) => [route, tr(...label)]); }, concepts });
+const guide = (file, title, subtitle, other, concepts = []) => ({ file, get title() { return tr(...title); }, get crumb() { return tr(...title); }, get subtitle() { return tr(...subtitle); }, get other() { return other.map(([route, label]) => [route, tr(...label)]); }, concepts: [...new Set(concepts)] });
 const L = {
   "ideas-primes-zeros": ["素数的误差与零点", "The error in counting primes, and the zeros"],
   "ideas-why-hard": ["为什么难，以及函数域里为什么能做", "Why it is hard, and why it can be done over function fields"],
@@ -195,7 +196,7 @@ const OVERVIEW_DOCS = {
   "ideas-family": guide("ideas-family", L["ideas-family"], ["窗口判据、正组合、辅助素数与宿主域、分母与 Ш", "The windowed criterion, positive combinations, auxiliary primes and host fields, denominators and Ш"], [["ideas-chain-slopes", L["ideas-chain-slopes"]], ["ideas-novelty", L["ideas-novelty"]]], ["windowed-landau-criterion", "argument-architecture", "sha-window-bound-v"]),
   "ideas-novelty": guide("ideas-novelty", L["ideas-novelty"], ["新的、标准的与有争议的成分，以及专家的态度", "The new, the standard and the disputed ingredients, and how experts see them"], [["ideas-family", L["ideas-family"]], ["ideas-explorations", L["ideas-explorations"]]], ["iterated-lifts-multiplicity-idea", "vandiver-weakening-idea"]),
   "ideas-explorations": guide("ideas-explorations", L["ideas-explorations"], ["有限域玩具、K 理论副产品、Robin 型判据与推广（均未经审阅）", "The finite-field toy, a K-theory by-product, a Robin-type criterion and generalisations (none reviewed)"], [["ideas-novelty", L["ideas-novelty"]]], ["stepanov-method", "robin-criterion"]),
-  statuses: guide("statuses", L.statuses, ["八个状态标签、它们的强弱、出处的写法与尚未写成的页面", "The eight status labels, their order of strength, how sources are cited, and pages not yet written"], [["timeline", L.timeline], ["open-questions", L.open]], ["final-statement-rh", "endgame-reduction", "three-state-summary"]),
+  statuses: guide("statuses", L.statuses, ["九个状态标签、它们的强弱、出处的写法与尚未写成的页面", "The nine status labels, their order of strength, how sources are cited, and pages not yet written"], [["timeline", L.timeline], ["open-questions", L.open]], ["final-statement-rh", "endgame-reduction", "three-state-summary"]),
   "final-statements": guide("final-statements", L.final, ["Main.lean 的五个定理读成数学：只用 Mathlib 的定义，没有偷换名字", "The five theorems of Main.lean as mathematics: Mathlib's definitions only, no name swapped"], [["endgame", L.endgame], ["lean-reading", L.reading], ["third-party", L.third]], ["final-statement-rh", "final-statement-nonvanishing", "mathlib-riemann-hypothesis", "riemann-zeta-function", "dirichlet-character", "dirichlet-l-function"]),
   endgame: guide("endgame", L.endgame, ["从半平面非零推出五个最终陈述：完整的短证明，Lean 版本经本站 comparator 认证", "The five final statements from half-plane non-vanishing: a complete short proof, whose Lean version is certified by our comparator check"], [["deep-statement", L.deep], ["our-check", L.ours]], ["endgame-reduction", "functional-equation-zeta", "dirichlet-l-function", "deep-statement-every-character"]),
   "deep-statement": guide("deep-statement", L.deep, ["开发的深部交出的唯一一条陈述、顶层依赖链与三个输入", "The one statement the deep part of the development delivers, the top of the dependency chain and the three inputs"], [["endgame", L.endgame], ["open-questions", L.open]], ["deep-statement-every-character", "windowed-landau-criterion", "sha-window-bound-v", "partial-llc"]),
@@ -217,7 +218,7 @@ const siteName = () => tr("黎曼猜想", "The Riemann Hypothesis");
 // The default focus of the dependency graph.
 const MAIN_CONCEPT = byId.has("deep-statement-every-character") ? "deep-statement-every-character" : concepts[0]?.id;
 
-const resolve = (id) => byId.get(id);
+const resolve = (id) => byId.get(id) ?? byId.get(conceptAliases.get(id));
 
 const renderCache = new Map();
 function rendered(concept) {
@@ -659,7 +660,6 @@ function viewOverviewDoc(route) {
         <h1>${page ? pageHeading(page) : escapeHTML(doc.title)}</h1>
         <p class="lead doc-subtitle">${escapeHTML(doc.subtitle)}</p>
         ${page?.chapter.intro ? `<div class="prose book-chapter-intro guide-chapter-intro">${renderMarkdown(page.chapter.intro, resolve, { leanBadge }).html}</div>` : ""}
-        ${page ? spineLine(page.chapter.spine, tr("总稿中的对应章", "In the manuscript")) : ""}
         ${untranslated ? '<p class="untranslated">This page has not been translated into English yet; the text below is the Chinese original.</p>' : ""}
         <div class="prose">${html || `<p class="muted-text">${tr("正文撰写中。", "This page is being written.")}</p>`}</div>
         ${page ? chapterSectionsHTML(page.chapter) : ""}
@@ -733,12 +733,6 @@ function viewBookIntro() {
   app.innerHTML = bookFrame(introPage, main, aside);
 }
 
-/** "总稿中的位置：第 14 章 The sum over inert primes · parts/03-accounting/14-inert.tex" (content/book.yaml `manuscript`). */
-function spineLine(path, label = tr("总稿中的位置", "In the manuscript")) {
-  const entry = manuscriptChapter(path);
-  if (!entry) return "";
-  return `<p class="spine-line" title="${escapeHTML(tr("总稿 PDF（paper/main.pdf）中讲它的一章", "The chapter of the manuscript PDF (paper/main.pdf) that treats it"))}"><span class="spine-label">${escapeHTML(label)}</span> ${escapeHTML(manuscriptLabel(path))}</p>`;
-}
 
 /** The opening page of a part (#/book/<part id>): its introduction and its chapters, background first. */
 function viewBookPart(id) {
@@ -750,7 +744,6 @@ function viewBookPart(id) {
           <li class="${chapter.background ? "background" : ""}">
             <div class="part-chapter-head">${pageLink(pageOfChapter(chapter.id))}${chapter.sections.length ? ` <small class="toc-count">${chapter.written}/${chapter.sections.length}</small>` : ""}${chapter.guide ? ` <span class="tag">${tr("导读", "Guide")}</span>` : ""}</div>
             ${chapter.intro ? `<div class="part-chapter-intro">${inlineMath(chapter.intro)}</div>` : ""}
-            ${chapter.spine && !chapter.background ? spineLine(chapter.spine, tr("总稿", "Manuscript")) : ""}
           </li>`;
   const background = list.filter(chapter => chapter.background);
   const development = list.filter(chapter => !chapter.background);
@@ -804,9 +797,7 @@ function viewBookChapter(id) {
       <article class="article">
         ${crumbsHTML(page)}
         <h1>${pageHeading(page)}</h1>
-        ${chapter.background ? `<p class="background-note">${tr(`需要的背景：「${chapter.part.title}」用到的预备知识，放在第一次需要它的这一部；后面的部链接回来。`, `Background: preliminary knowledge used by “${chapter.part.title}”, placed in the first part that needs it; later parts link back.`)}</p>` : ""}
         <div class="prose book-chapter-intro">${renderMarkdown(chapter.intro, resolve, { leanBadge }).html}</div>
-        ${spineLine(chapter.spine, tr("总稿中的对应章", "In the manuscript"))}
         ${chapterSectionsHTML(chapter)}
         ${pagerHTML(page)}
       </article>`;
@@ -1019,6 +1010,11 @@ function outlineHTML(concept) {
 }
 
 function viewConcept(id, params = new URLSearchParams()) {
+  if (!byId.has(id) && byId.has(conceptAliases.get(id))) {
+    const rest = params.toString();
+    navigate(`#/c/${conceptAliases.get(id)}${rest ? `?${rest}` : ""}`, true);
+    return;
+  }
   const concept = byId.get(id);
   if (!concept) {
     app.innerHTML = `<div class="page narrow"><h1>${tr("未找到概念", "Concept not found")}</h1><p>${tr(`没有 id 为 <code>${escapeHTML(id)}</code> 的概念。`, `There is no concept with id <code>${escapeHTML(id)}</code>. `)}<a href="#/list">${tr("回到目录", "Back to the concepts")}</a></p></div>`;
@@ -1049,7 +1045,6 @@ function viewConcept(id, params = new URLSearchParams()) {
           <div class="concept-en">${renderMathText(concept.alt)} <code>${concept.id}</code></div>
           <div class="badges">${layerPartBadges(concept)}${kindBadge(concept.kind)}${statusBadge(concept)}${stubBadge(concept)}<a class="badge link-badge" href="#/graph?focus=${id}">${tr("依赖图 →", "Dependency graph →")}</a></div>
           <p class="lead">${summaryHTML(concept)}</p>
-          ${spineLine(concept.spine)}
           ${concept.translated ? "" : '<p class="untranslated">This page has not been translated into English yet; the text below is the Chinese original.</p>'}
         </header>
         <div class="prose">${html}</div>

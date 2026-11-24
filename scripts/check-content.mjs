@@ -112,6 +112,14 @@ function visit(id, stack) {
 }
 for (const c of concepts) if (!state.get(c.id)) visit(c.id, []);
 
+// Earlier ids merged into the page they served (registry `aliases`): each points to a current
+// concept, and none is a current id. Links in the content use current ids (the merge script
+// rewrites them); the site still resolves and redirects the old ones.
+for (const [old, current] of Object.entries(registry.aliases ?? {})) {
+  if (byId.has(old)) err(`registry.yaml: alias ${old} is a current concept id`);
+  if (!byId.has(current)) err(`registry.yaml: alias ${old} points to ${current}, which is not a concept`);
+}
+
 // ---------------------------------------------------------------- written pages
 const FIRST_HEADINGS = ["定义", "陈述", "内容"];
 const REQUIRED_HEADINGS = ["在本问题中的作用", "出处"];
@@ -281,6 +289,7 @@ for (const chapter of bookChapters) {
   if (PART_IDS.includes(chapter.id)) err(`${where}: a chapter id cannot be a part id`);
   chapterIds.add(chapter.id);
   if (!chapter.title?.zh || !chapter.title?.en) err(`${where} needs a title in both languages`);
+  for (const field of ["title", "intro"]) if (chapter[field] && Object.keys(chapter[field]).some((key) => key !== "zh" && key !== "en")) err(`${where}: ${field} has keys other than zh and en (a colon in an unquoted YAML value?)`);
   if (chapter.background !== undefined && typeof chapter.background !== "boolean") err(`${where}: background must be true or false`);
   if (chapter.spine !== undefined && !manuscript[chapter.spine]) err(`${where}: spine ${chapter.spine} is not a chapter of the manuscript`);
   if (chapter.intro && (!chapter.intro.zh || !chapter.intro.en)) err(`${where}: the introduction needs both languages`);

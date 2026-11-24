@@ -109,8 +109,8 @@ const PAGES = {
     en: ["Reading the table", "Consistent with the axiom output", "Trivial propositions", "Sources"],
   },
   "statuses.md": {
-    zh: ["八个状态", "强弱顺序", "怎么标", "出处的写法", "原始代码与社区版", "代码位置", "尚未写成的页面", "常用记号", "出处"],
-    en: ["The eight statuses", "Order of strength", "How claims are marked", "How sources are cited", "Original code and community version", "Code anchors", "Pages not yet written", "Notation used throughout", "Sources"],
+    zh: ["九个状态", "强弱顺序", "怎么标", "出处的写法", "原始代码与社区版", "代码位置", "尚未写成的页面", "常用记号", "出处"],
+    en: ["The nine statuses", "Order of strength", "How claims are marked", "How sources are cited", "Original code and community version", "Code anchors", "Pages not yet written", "Notation used throughout", "Sources"],
   },
   "third-party.md": {
     zh: ["措辞的差别", "这些检查说明什么", "出处"],

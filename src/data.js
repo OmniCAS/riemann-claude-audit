@@ -153,6 +153,9 @@ export const concepts = registry.concepts.map(prepareConcept);
 
 export const byId = new Map(concepts.map((concept) => [concept.id, concept]));
 
+/** Earlier concept ids merged into the page they served (registry `aliases`): old id -> current id. */
+export const conceptAliases = new Map(Object.entries(registry.aliases ?? {}));
+
 for (const concept of byId.values()) {
   for (const dep of concept.deps) byId.get(dep)?.dependents.push(concept.id);
 }

@@ -1,6 +1,6 @@
-Every substantive claim on this site carries a status label that says how far it is checked. The labels take only the eight values below; concept pages, the table of contents, the lists, the results table and the dependency graph use the same colours. This page also explains how sources are cited, how the original code differs from the community version, and how pages that are not yet written are shown.
+Every substantive claim on this site carries a status label that says how far it is checked. The labels take only the nine values below; concept pages, the table of contents, the lists, the results table and the dependency graph use the same colours. This page also explains how sources are cited, how the original code differs from the community version, and how pages that are not yet written are shown.
 
-## The eight statuses
+## The nine statuses
 
 | Label | Meaning |
 |---|---|
@@ -10,6 +10,7 @@ Every substantive claim on this site carries a status label that says how far it
 | {{status:paper}} | Text reconstruction: one or more natural-language reconstructions give the argument for this step. The page's “Sources” section names which reconstruction supports it (the main-line paper, the zeta-case guide, the code-map guide, the long exposition, the attribution note, the architecture guide, …), and the accounts are cross-compared with the code where possible; not checked by a machine or by us. |
 | {{status:unverified}} | Not traced: no reconstruction traces this step to the code, or the accounts disagree and the code has not settled it. Also used for checks not yet completed and for open questions. |
 | {{status:classical}} | A classical result of the standard literature, independent of this development; the source is in the page's “Sources” section. |
+| {{status:conjecture}} | An open conjecture: the Riemann Hypothesis, the generalized Riemann Hypothesis and the other conjectures the book discusses. They are the problem itself, not a step of the development; the text says what the proof route claims about them. |
 | {{status:mathlib}} | A definition or theorem formalised in Mathlib, the part that the five final statements use directly. |
 | {{status:definition}} | A definition of the development: it is neither true nor false; the only question is whether it is faithful to the classical object its name refers to. |
 
