@@ -123,6 +123,13 @@ Def.~\ref{def:level} & -- & \lean{Level.cyc}, \lean{Level.Gm}, \lean{Level.wt} (
 Thm.~\ref{thm:reduction} & proof & \lean{zeroFreeOn_of_tiedWin_cyc}, \lean{zeroFreeOn_of_tiedAll}, \lean{ChebyshevInequalityOnWindows} (\lean{Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean:91--134}); \lean{UpperTheory.Top.zeroFreeAll_of_topG} (\lean{CharacterBoxes/ZeroFreeAllOfTopG.lean:26}) & \Tthird\newline \Trec{A, J}; \A~R6, \S7.4; \J~\S3.9\\
 Thm.~\ref{thm:window-target} & to write & (I) \lean{UpperTheory.Top.TopG} (\lean{CharacterBoxes/ZeroFreeAllOfTopG.lean:12}), with \lean{ChebyshevInequalityAtWindowScale}; (II) \lean{HostExW} (\lean{ThinScalesIffHostBound.lean:120}) at $\lambda=\frac32$, from \lean{UpperTheory.Top.supplyChi}; assembled in \lean{zeroFreeAll_of_topG} & \Tthird\newline \Trec{A, J, K}; \A~R6; \J~\S3.9; \K~Part~IV\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:o-bg-fields}}}\\
+Prop.~\ref{prop:nf-minkowski} & proof & Mathlib (\lean{NumberField.mixedEmbedding}, \lean{NumberField.InfinitePlace}) & \Tthird\newline \Tnt; \cite{neukirch1999}\\
+Thm.~\ref{thm:nf-dedekind} & proof & Mathlib (\lean{NumberField.RingOfIntegers}, \lean{IsDedekindDomain}, \lean{Ideal.absNorm}) & \Tthird\newline \Tnt; \cite{neukirch1999}\\
+Def.~\ref{def:nf-discriminant} & -- & (background; not part of the formal chain) & \Tthird\newline \Tnt; \\
+Thm.~\ref{thm:nf-discriminant} & proof & Mathlib (\lean{NumberField.discr}, \lean{differentIdeal}, \lean{NumberField.absNorm_differentIdeal}) & \Tthird\newline \Tnt; \cite{neukirch1999}\\
+Prop.~\ref{prop:nf-quadratic} & proof & (background; not part of the formal chain) & \Tthird\newline \Tnt; \cite{ireland-rosen1990}; \cite{neukirch1999}\\
+Def.~\ref{def:nf-cm} & -- & (background; not part of the formal chain) & \Tthird\newline \Tnt; \\
+Prop.~\ref{prop:nf-cm} & proof & Mathlib (\lean{NumberField.IsCMField}, \lean{NumberField.IsCMField.of_isAbelianGalois}) & \Tthird\newline \Tnt; \cite{washington1997}; \A~Prop.~9.5(ii)\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:bg-ideas}}}\\
 Thm.~\ref{thm:hn} & cited & \lean{Formalism/HarderNarasimhan/} & \Tthird\newline \Tnt; \cite{bost1996}; \A~\S3.2\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:stepanov}}}\\
@@ -137,7 +144,24 @@ Cor.~\ref{cor:div-size-lattice} & proof & --- & \Tthird\newline \Trec{A}; \Ru~(I
 Thm.~\ref{thm:bost} & cited & the code proves the form below, \lean{SlopeIneqMean} (\lean{Formalism/HarderNarasimhan/StatementPl.lean:148}), as \lean{slope_inequality_mean} (\lean{Formalism/HarderNarasimhan/HarderNarasimhanProofs/SlopeIneqMean.lean:249}), derived from \lean{slope_inequality_general} & \Tthird\newline \Trec{A}; \A~Thm.~3.3 (over $\Zz$, proved); \K~Part~II; \Z~\S4\\
 Prop.~\ref{prop:selberg} & proof & (not in the development) & \Tthird\newline \Trec{A}; \A~Prop.~4.3\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:c-bg-fields}}}\\
+Prop.~\ref{prop:cft-inert} & proof & Mathlib (\lean{legendreSym.quadratic_reciprocity}); \lean{kronSym_eq_one_of_dvd}, \lean{kronSym_two_eq_one} & \Tthird\newline \Tnt; \cite{ireland-rosen1990}; \A~\S8.10\\
+Prop.~\ref{prop:cft-efg} & proof & Mathlib (\lean{Ideal.sum_ramification_inertia}, \lean{Ideal.ramificationIdx}, \lean{Ideal.inertiaDeg}) & \Tthird\newline \Tnt; \cite{neukirch1999}\\
+Prop.~\ref{prop:cft-frobenius} & proof & \lean{cosetMean}, \lean{primVal}, \lean{HostFacts} (definitions in the archive) & \Tthird\newline \Tnt; \cite{neukirch1999}; \A~\S7.3\\
+Thm.~\ref{thm:cft-cyclotomic} & proof & Mathlib (\lean{IsCyclotomicExtension}, \lean{IsPrimitiveRoot.autToPow}, \lean{Polynomial.cyclotomic.irreducible_rat}); \lean{IsChiField}, \lean{HostRaw} & \Tthird\newline \Tnt; \cite{washington1997}; \A~\S9.3\\
+Prop.~\ref{prop:cft-product} & proof & Mathlib (\lean{NumberField.InfinitePlace}, \lean{IsDedekindDomain.HeightOneSpectrum.adicCompletion}) & \Tthird\newline \Tnt; \cite{neukirch1999}\\
+Prop.~\ref{prop:cft-local} & cited & Mathlib (\lean{Padic}, \lean{PadicInt}, \lean{hensels_lemma}) & \Tthird\newline \Tnt; \cite{neukirch1999}\\
+Prop.~\ref{prop:cft-ideles} & proof & Mathlib (\lean{IsDedekindDomain.FiniteAdeleRing}, \lean{ClassGroup}, \lean{NumberField.classNumber}) & \Tthird\newline \Tnt; \cite{neukirch1999}\\
+Thm.~\ref{thm:cft-reciprocity} & cited & (b): literature module (Chapter~\ref{ch:lit-class-field}); otherwise (background; not part of the formal chain) & \Tthird\newline \Tnt; \cite{neukirch1999}; \A~\S4.5\\
+Def.~\ref{def:cft-hecke} & -- & (background; not part of the formal chain) & \Tthird\newline \Tnt; \\
+Thm.~\ref{thm:cft-hecke} & cited & (background; not part of the formal chain) & \Tthird\newline \Tnt; \cite{neukirch1999}; \cite{siegel1970}\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:c-bg-reps}}}\\
+Thm.~\ref{thm:rep-uniformisation} & cited & (background; not part of the formal chain) & \Tthird\newline \Tnt; \cite{silverman2009}\\
+Thm.~\ref{thm:rep-modular} & sketch & (background; not part of the formal chain) & \Tthird\newline \Tnt; \cite{serre1973}\\
+Thm.~\ref{thm:rep-theta} & proof & (background; not part of the formal chain) & \Tthird\newline \Tnt; \cite{serre1973}\\
+Thm.~\ref{thm:rep-weyl} & sketch & (background; not part of the formal chain) & \Tthird\newline \Tnt; \cite{fulton-harris1991}\\
+Thm.~\ref{thm:rep-automorphic} & cited & (b) for $\GL_n$: literature module (Chapter~\ref{ch:lit-global-automorphic}); otherwise (background; not part of the formal chain) & \Tthird\newline \Tnt; \cite{borel-jacquet1979}\\
+Def.~\ref{def:rep-bessel} & -- & (background; not part of the formal chain) & \Tthird\newline \Tnt; \\
+Thm.~\ref{thm:rep-mult-one} & cited & (background; not part of the formal chain) & \Tthird\newline \Tnt; \cite{agrs2010}; \cite{sun-zhu2012}; \cite{gan-gross-prasad2012}\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:bg-theta}}}\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:c-bg-theta}}}\\
 Thm.~\ref{thm:siegel-weil} & cited & literature module (Chapter~\ref{ch:literature}) & \Tthird\newline \Tnt; \Z~\S4; \K~\S\S5.2--5.4\\
@@ -179,6 +203,16 @@ Thm.~\ref{thm:poitou-tate} & cited & \lean{poitouTateNormalised_holds} & \Tthird
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:gal-bg-iwasawa}}}\\
 Thm.~\ref{thm:fw} & cited & \lean{FerreroWashington}, \lean{ferreroWashington} (the bounded-rank form, equivalent to $\mu=0$) & \Tthird\newline \Tnt; \Z~\S5; \N~\S6; \Ru~\S III.9; \K~Ch.~9\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:gal-bg-automorphic}}}\\
+Thm.~\ref{thm:aut-bz} & cited & \lean{BernsteinZelevinskyFiniteness}, \lean{GeometricLemma} (the code's forms; Chapter~\ref{ch:lit-p-adic-gln-classification}) & \Tthird\newline \Tnt; \cite{bernstein-zelevinsky1977}\\
+Thm.~\ref{thm:aut-satake} & cited & (background; not part of the formal chain) & \Tthird\newline \Tnt; \cite{cartier1979}\\
+Thm.~\ref{thm:aut-zelevinsky} & cited & \lean{ZelevinskyPolynomialRing} and further items of the code (Chapter~\ref{ch:lit-p-adic-gln-classification}) & \Tthird\newline \Tnt; \cite{zelevinsky1980}\\
+Thm.~\ref{thm:aut-converse} & cited & \lean{LocalConverseGL.lean} (a different form; Chapter~\ref{ch:lit-p-adic-gln-classification}) & \Tthird\newline \Tnt; \cite{henniart1993}\\
+Thm.~\ref{thm:aut-green} & cited & \lean{BrauerDegreeZero}, \lean{GreenRegularCharacters} (Chapter~\ref{ch:lit-finite-groups}) & \Tthird\newline \Tnt; \cite{green1955}\\
+Thm.~\ref{thm:aut-depth-zero} & cited & \lean{DepthZeroInduction}, \lean{MoyPrasadJacquetIso} (Chapter~\ref{ch:lit-p-adic-gln-classification}) & \Tthird\newline \Tnt; \cite{moy-prasad1994}\\
+Thm.~\ref{thm:aut-mult-one} & cited & \lean{JacquetShalikaRigidity}; over totally real fields \lean{StrongMultOneReal} (Chapter~\ref{ch:lit-global-automorphic}) & \Tthird\newline \Tnt; \cite{jacquet-shalika1981}\\
+Thm.~\ref{thm:aut-clozel} & cited & \lean{ClozelCohomological}, \lean{ClozelPurity}, \lean{ClozelConjC}, \lean{BorelInjC} (Chapter~\ref{ch:lit-global-automorphic}) & \Tthird\newline \Tnt; \cite{clozel1990}; \cite{borel1983}\\
+Thm.~\ref{thm:aut-cyclic-bc} & cited & \lean{CycC} (the code's form, over CM fields); \lean{QuadBC0} (quadratic base change for $\GL_2$) & \Tthird\newline \Tnt; \cite{arthur-clozel1989}\\
+Thm.~\ref{thm:aut-quaternion} & cited & (a) \lean{DefQuatExists}; (b) \lean{JacquetLanglands}, a field of the earlier bundle \lean{HypothesesV}, not on the final route & \Tthird\newline \Tnt; \cite{voight2021}; \cite{jacquet-langlands1970}\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:gal-bg-reps}}}\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:gal-bg-selmer}}}\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:sha}}}\\
@@ -203,6 +237,8 @@ Thm.~\ref{thm:llc} & cited & \lean{RecTExists}, \lean{IsRecT} (\lean{Foundations
 Thm.~\ref{thm:bc} & cited & \lean{baseChangeN} (a field of \lean{LiteratureAutomorphyHypothesis}) & \Tthird\newline \Trec{Z, Ru}; \Z~\S4.2 (Labesse, Cor.~5.3); \Ru~\S III.9\\
 Thm.~\ref{thm:theta-nonvanishing} & cited & the doubling statements of the literature module; the code's \lean{TLiftK}, proved as \lean{tLift_holds_k} (\lean{ThetaParseval/ThetaKernels/TPGHolds.lean:58}), is a different statement & \Tthird\newline \Tnt; \J~\S5.3; \A~\S4.6 (\lean{PuNZ} on the archimedean side)\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:w-bg}}}\\
+Def.~\ref{def:ssw-pair} & -- & (background; not part of the formal chain) & \Tthird\newline \Tnt; \cite{kudla1984}\\
+Thm.~\ref{thm:ssw-identity} & proof & (background; the identities of seesaw type that the code states and proves, such as \lean{GlobalTheory.T.lastSeeSaw_thetaIdentity}, are the subject of Chapter~\ref{ch:seesaw}) & \Tthird\newline \Tnt; \cite{kudla1984}; \cite{harris-kudla-sweet1996} for the splittings; \A~\S4.7\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:seesaw}}}\\
 Prop.~\ref{prop:branching} & cited & \lean{comult_unitary} (\lean{Development/AbelianVarietyTheory/Proofs/FoundationProofs/BranchesAlongOfIrreducible.lean:123}) & \Tthird\newline \Tnt; \J~Table~3, step~7; \K~\S5.5\\
 Thm.~\ref{thm:thetaagree} (new) & to write & \lean{ThetaIntegralsAgree}, \lean{LocalMatching}, \lean{StepBeta}, \lean{StepAlpha} (\lean{Development/AbelianVarietyTheory/BlockTheory/DivisorBase/WeilTensorModels.lean:559--590}); \lean{theoremK_head2} (\lean{Development/WeilBound/ThetaLifts/Reductions/FiniteClosure/TheoremKOfMod.lean:26}); not the declaration of the same name in \lean{Statements/HeckeThetaIntegrals/ThetaIntegralsAgree.lean} & \Tthird\newline \Trec{J}; \J~\S4.3, Table~1 (no reference)\\
@@ -239,6 +275,8 @@ Lemma~\ref{lem:disjoint} & proof & \lean{BBCount}, \lean{ChoiceCount} & \Tthird\
 Prop.~\ref{prop:scale-data} & to write & \lean{HostEx}, \lean{hostOfFieldOf}, \lean{PairEx}, \lean{RankVal}, \lean{Shares}, \lean{BadOK}, \lean{TopsChoice}, \lean{EAtH} & \Tthird\newline \Trec{A}; \A~\S9.3; \J~\S3.8; \K~Ch.~7\\
 Thm.~\ref{thm:supply} & sketch & \lean{HostExW} (\lean{AbelianVarietyTheory/Definitions/GlobalTwisting/ThinScalesIffHostBound.lean:120}); \lean{UpperTheory.Top.supplyChi} (\lean{CharacterBoxes/SupplyChi.lean:8}) & \Tthird\newline \Trec{A, J}; \A~R5, \S9; \J~\S3.8; \K~Ch.~7\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:x-bg}}}\\
+Def.~\ref{def:mink-number} & -- & \lean{minkM} & \Tthird\newline \Tnt; \cite{minkowski1887}\\
+Thm.~\ref{thm:mink} & proof & \lean{MinkowskiFiniteSubgroupOrder}; as a hypothesis, (MD) = \lean{MinkDiv}; $M(n)$ is \lean{minkM} & \Tthird\newline \Tnt; \cite{minkowski1887}; \cite{serre2007}\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:excess}}}\\
 Prop.~\ref{prop:link} & proof & \lean{GrowthInequalityForm} & \Tthird\newline \Trec{A}; \A~Prop.~7.1\\
 Thm.~\ref{thm:balance} (new) & proof & \lean{AskMainBalance}; \lean{ch_balance} (\lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean:200}) & \Tthird\newline \Trec{A, J}; \A~Prop.~7.3; \J~\S3.6, Table~1 (no reference); \K~Part~III\\
@@ -268,6 +306,18 @@ Thm.~\ref{thm:assembly} & proof & \lean{UpperTheory.FinalTheorems.everyCharacter
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:s-statements}}}\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{app:verification}}}\\
 \multicolumn{4}{@{}l}{\textit{Chapter~\ref{ch:s-bg-lean}}}\\
+Def.~\ref{def:lean-dtt} & -- & (background; not part of the formal chain) & \Tthird\newline \Tnt; \\
+Def.~\ref{def:lean-pat} & -- & (background; not part of the formal chain) & \Tthird\newline \Tnt; \\
+Def.~\ref{def:lean-kernel} & -- & (background; not part of the formal chain) & \Tthird\newline \Tnt; \\
+Def.~\ref{def:lean-axioms} & -- & (background; not part of the formal chain) & \Tthird\newline \Tnt; \\
+Def.~\ref{def:lean-junk} & -- & (background; not part of the formal chain) & \Tthird\newline \Tnt; \\
+Prop.~\ref{prop:lean-zeta-classical} & proof & Mathlib (\lean{zeta_eq_tsum_one_div_nat_cpow}, \lean{analyticOn_riemannZeta}) & \Tthird\newline \Tnt; \\
+Prop.~\ref{prop:lean-zeta-one} & proof & Mathlib (\lean{riemannZeta_one}, \lean{riemannZeta_one_ne_zero}) & \Tthird\newline \Tnt; \\
+Prop.~\ref{prop:lean-rh} & proof & Mathlib (\lean{RiemannHypothesis}) & \Tthird\newline \Tnt; \cite{titchmarsh1986}\\
+Thm.~\ref{thm:lean-dirichlet} & cited & Mathlib (\lean{LFunction_eq_LSeries}, \lean{differentiableAt_LFunction}, \lean{LFunction_modOne_eq}, \lean{LFunction_changeLevel}, \lean{LFunction_eq_completed_div_gammaFactor}, \lean{IsPrimitive.completedLFunction_one_sub}, \lean{rootNumber}, \lean{LFunction_ne_zero_of_one_le_re}) & \Tthird\newline \Tnt; \cite{davenport}; \cite{apostol1976}\\
+Def.~\ref{def:lean-export} & -- & (background; not part of the formal chain) & \Tthird\newline \Tnt; \\
+Def.~\ref{def:lean-comparator} & -- & (background; not part of the formal chain) & \Tthird\newline \Tnt; \\
+Def.~\ref{def:lean-faithful} & -- & (background; not part of the formal chain) & \Tthird\newline \Tnt; \\
 \bottomrule
 \end{longtable}}
 
