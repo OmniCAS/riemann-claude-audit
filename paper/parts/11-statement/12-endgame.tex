@@ -1,14 +1,14 @@
-\chapter{The statements and the endgame}\label{ch:endgame}\SiteChapter{s-endgame}
+\chapter{The endgame}\label{ch:endgame}\SiteChapter{s-endgame}
 
-The whole argument proves one statement: no $L(s,\psi)$ with $\psi$ primitive vanishes in $\Re s>\frac12$. This chapter shows, with complete proofs, that this implies the Main Theorem. The tools are the functional equations and the Euler products (Theorem~\ref{thm:fe}). Nothing here is new, but this step decides what the final theorems mean, and it is the step that this project has certified with the comparator, from (ZF$^*$) on (Proposition~\ref{prop:endgame}; the reduction of Proposition~\ref{prop:prim-all} is the code's and is not covered): a machine check that the Lean statements of the endgame and of the final theorems are the ones displayed here, and that the deduction is correct.
+The whole argument proves one statement: no $L(s,\psi)$ with $\psi$ primitive vanishes in $\Re s>\frac12$. This chapter shows, with complete proofs, that this implies the claimed Main Theorem (Section~\ref{sec:theorem}). The tools are the functional equations and the Euler products (Theorem~\ref{thm:fe}). Nothing here is new, but this step decides what the final theorems mean, and it is the step that this project has certified with the comparator, from (ZF$^*$) on (Proposition~\ref{prop:endgame}; the reduction of Proposition~\ref{prop:prim-all} is the code's and is not covered): a machine check that the Lean statements of the endgame and of the final theorems are the ones displayed here, and that the deduction is correct.
 
-\section{The final statements}\label{sec:final}
+\section{The deep statement and the final statements}\label{sec:final}
 
 \begin{definition}\label{def:ZF}
 (ZF) is the statement: for every primitive Dirichlet character $\psi$ and every $s$ with $\Re s>\frac12$, $L(s,\psi)\ne0$, where $s=1$ is excluded when $\psi$ is the trivial character modulo $1$ (so that $L(s,\psi)=\zeta(s)$). (ZF$^*$) is the same statement for all Dirichlet characters $\chi$ modulo any $N\ge1$, primitive or not, where $s=1$ is excluded whenever $\chi$ is principal; at that point $L(s,\chi)$ has a pole, and Mathlib's conventional value there plays no role.
 \end{definition}
 
-The development states five theorems about Mathlib's $\zeta$ and $L$ (\lean{src/Main.lean}). \lean{riemannHypothesis} and \lean{riemannZeta_eq_zero_re} both state (S1), RH in Mathlib's form, which excludes $s=1$ because of the conventional value at the pole: once as Mathlib's \lean{RiemannHypothesis}, once written out. \lean{LFunction_ne_zero_of_half_lt_re} is (S2) = (ZF$^*$). \lean{LFunction_eq_zero_re} is (S3), the critical-line statement for all characters. \lean{LFunction_eq_zero_re_of_isPrimitive} is (S4), the critical-line statement for primitive characters. Part~(a) of the Main Theorem is (S1), part~(b) is (S2), part~(c) is (S3).
+The endgame derives three statements from (ZF$^*$). (S1) is the Riemann Hypothesis: every zero of $\zeta$ other than $-2,-4,-6,\dots$ has real part $\frac12$ (in Mathlib's form $s=1$ is excluded, because of the conventional value at the pole). (S3) says that for every Dirichlet character $\chi$ every zero of $L(s,\chi)$ in $0<\Re s<1$ has real part $\frac12$, and (S4) says the same for primitive $\chi$. (S2) is (ZF$^*$) itself. These are the mathematical contents of the five final theorems of the development (Chapter~\ref{ch:s-statements}), and parts~(a), (b) and~(c) of the claimed Main Theorem (Section~\ref{sec:theorem}) are (S1), (S2) and (S3).
 
 \emph{The code's form of (ZF).} The deep statement of the code, \lean{ZeroFreeAll}, asserts $L(s,\psi)\ne0$ for every primitive $\psi$ and every $\Re s>\frac12$, without excluding $s=1$. For the character modulo $1$ the value at $s=1$ is Mathlib's convention $\zeta(1)=\frac12(\gamma-\log4\pi)\ne0$, so the statement is equivalent to (ZF).
 \meta{def:ZF}{core}{third}{rec}{A, J}{\lean{src/Main.lean}, \lean{src/Statements.lean}; \lean{UpperTheory.EveryCharacter} (\lean{CharacterBoxes/EveryCharacter.lean}) is (ZF*) literally}{\A~\S2.4; \J~\S2.1}
@@ -39,4 +39,4 @@ The code argues slightly differently in two places. Its proof of (S4), \lean{For
 
 So everything rests on (ZF), and the rest of the book is its proof.
 
-\Concepts{endgame-reduction,zf-statement,critical-line-all,rh-from-right-half-plane,main-file,critical-strip-line,trivial-zeros}
+\Concepts{zf-statement,rh-from-right-half-plane,critical-line-all,endgame-reduction}
