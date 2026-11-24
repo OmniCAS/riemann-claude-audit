@@ -1,5 +1,125 @@
 \chapter{What is known}\label{ch:p-known}\SiteChapter{p-known}
 
-This chapter collects the partial results that have been proved: zero-free regions near \(\operatorname{Re}s=1\), zero-density estimates, the proportion of zeros on the critical line, and the height to which the hypothesis has been verified numerically.
+This chapter collects the partial results that have been proved: zero-free regions near \(\operatorname{Re}s=1\), zero-density estimates, the proportion of zeros on the critical line, and the height to which the hypothesis has been verified numerically. Each falls short of the hypothesis in its own way: the zero-free regions shrink to the line $\Re s=1$ as the height grows, density estimates leave room for single zeros, the proportion on the line is less than one, and a computation reaches only a finite height. The zero-free region gives the error term in the prime number theorem (Section~\ref{sec:primes-pnt}). Zero-free regions and zero-density estimates for Dirichlet $L$-functions, in the form of Theorem~\ref{thm:classical-inputs}, are inputs of the reconstruction followed in Chapter~\ref{ch:primes} for the choice of the auxiliary primes. Turán's power sums detect a zero through a large derivative of high order, as the windowed criterion of Chapter~\ref{ch:landau} does with a sign.
 
-\Expansion{zero-free-region-zeta,zero-density-estimates,log-free-zero-density,turan-power-sum,critical-line-zeros-proportion,numerical-verification-rh}{the English pages of the website chapter \cid{p-known}, to be condensed.}
+\section{Zero-free regions}\label{sec:known-zero-free}
+
+Write $s=\sigma+it$. The width of a zero-free region at height $t$ is measured leftwards from $\Re s=1$.
+
+\begin{theorem}[zero-free regions for $\zeta$]\Std\label{thm:zero-free-zeta}
+There are absolute constants $c_1,c_2>0$ such that $\zeta(\sigma+it)\ne0$ whenever $|t|\ge3$ and
+\begin{enumerate}[nosep,label=(\alph*)]
+\item (de la Vallée Poussin) $\sigma\ge1-c_1/\log|t|$, or
+\item (Korobov, Vinogradov) $\sigma\ge1-c_2(\log|t|)^{-2/3}(\log\log|t|)^{-1/3}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof of (a)]
+For $\sigma>1$, the inequality $3+4\cos v+\cos2v=2(1+\cos v)^2\ge0$ at $v=t\log n$, weighted by $\Lambda(n)n^{-\sigma}\ge0$, gives (Section~\ref{sec:primes-logderiv})
+\[
+0\le-\Re\Bigl(3\frac{\zeta'}{\zeta}(\sigma)+4\frac{\zeta'}{\zeta}(\sigma+it)+\frac{\zeta'}{\zeta}(\sigma+2it)\Bigr).
+\]
+Let $\beta+it$ be a zero with $|t|\ge3$ and $1<\sigma\le2$. The Hadamard product of the completed function gives $-\Re\frac{\zeta'}{\zeta}(s)=\Re\frac1{s-1}-\sum_\rho\Re\frac1{s-\rho}+O(\log|t|)$, the error coming from the $\Gamma$-factor, and every $\Re\frac1{s-\rho}$ is positive for $\Re s>1$. At $\sigma+it$ keep only the term $1/(\sigma-\beta)$ of the chosen zero, at $\sigma+2it$ drop all zero terms, and use $-\frac{\zeta'}{\zeta}(\sigma)\le\frac1{\sigma-1}+O(1)$:
+\[
+\frac4{\sigma-\beta}\le\frac3{\sigma-1}+C\log|t| .
+\]
+Put $\sigma-1=d/\log|t|$. If $1-\beta\le(\sigma-1)/10$, then $\frac4{\sigma-\beta}-\frac3{\sigma-1}\ge\frac7{11(\sigma-1)}=\frac{7\log|t|}{11d}$, which exceeds $C\log|t|$ once $d<7/(11C)$. So $\beta<1-d/(10\log|t|)$.
+\end{proof}
+\meta{thm:zero-free-zeta}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{vallee-poussin1899}; \cite{davenport}; \cite{korobov1958}; \cite{vinogradov1958}; \cite{ford2002}}
+
+The coefficients $3,4,1$ matter: at $v=\pi$ the polynomial is $3-4+1=0$, and the chosen zero enters with weight $4$ against $3$ for the pole; equal weights would leave the leading terms cancelling as $\sigma\downarrow1$. For a fixed $t\ne0$ the same inequality excludes $\beta=1$ (Section~\ref{sec:primes-logderiv}), and at bounded heights this and compactness give a zero-free region of fixed width. The wider region (b) rests on a sharper growth estimate in the strip: bounds for short exponential sums give $|\zeta(\sigma+it)|\ll|t|^{C(1-\sigma)^{3/2}}(\log|t|)^{2/3}$ for $\frac12\le\sigma\le1$ and $|t|\ge3$; a local expansion at radius $r=(\log\log|t|/\log|t|)^{2/3}$ then has logarithmic growth $O(\log\log|t|)$, and the error scale $(\log\log|t|)/r$ in the local estimate for the logarithmic derivative gives the denominator \cite{ford2002}.
+
+In a prime error estimate, if all zeros up to height $T$ satisfy $\Re\rho\le1-\eta(T)$, the truncated zero sum of Theorem~\ref{thm:explicit-formula}(b) is $O(x^{1-\eta(T)}\log^2T)$. With region (b), taking $\log T$ of size $(\log x)^{3/5}(\log\log x)^{-1/5}$ makes $\eta(T)\log x$ comparable to $\log T$, which gives the error $\exp(-c(\log x)^{3/5}(\log\log x)^{-1/5})$ in the prime number theorem. At height $t=10^{12}$ the two denominators are about $27.63$ and $13.63$; the logarithmic factors alone give a width ratio of about $2.03$, though the constants $c_1,c_2$ differ. Both widths tend to $0$ with the height, so no vertical strip $\Re s>1-\delta$ is known to be free of zeros. The zero-free regions for $L(s,\chi)$, with the possible exceptional real zero, are in Chapter~\ref{ch:p-grh}.
+
+\section{Zero-density estimates}\label{sec:known-density}
+
+\begin{definition}\label{def:zero-density}
+For $\frac12\le\sigma\le1$ and $T\ge2$, $N(\sigma,T)$ is the number of non-trivial zeros $\rho$ of $\zeta$ with $\Re\rho\ge\sigma$ and $0<\Im\rho\le T$, counted with multiplicity.
+\end{definition}
+\meta{def:zero-density}{std}{third}{nt}{}{(background; not part of the formal chain)}{}
+
+Always $N(\sigma,T)\le N(T)\ll T\log T$ (Chapter~\ref{ch:p-statement}), and under the Riemann Hypothesis $N(\sigma,T)=0$ for every $\sigma>\frac12$.
+
+\begin{theorem}[zero-density estimates]\Std\label{thm:zero-density}
+Uniformly for $\frac12\le\sigma\le1$ and $T\ge2$:
+\begin{enumerate}[nosep,label=(\alph*)]
+\item (Ingham) $N(\sigma,T)\ll T^{3(1-\sigma)/(2-\sigma)}(\log T)^5$;
+\item (Guth--Maynard) $N(\sigma,T)\ll_\eps T^{30(1-\sigma)/13+\eps}$ for every $\eps>0$.
+\end{enumerate}
+\end{theorem}
+\meta{thm:zero-density}{std}{third}{nt}{}{(background; the form for families of characters used later is (C5) of Theorem~\ref{thm:classical-inputs})}{\cite{ingham1940}; \cite{guth-maynard2024}; \cite{titchmarsh1986}; \cite{ivic1985}}
+
+To detect zeros one approximates $1/\zeta(s)$ by the mollifier $M_X(s)=\sum_{n\le X}\mu(n)n^{-s}$. The series of $\zeta(s)M_X(s)$ begins with $1$, and its coefficients vanish from $2$ to $X$. At a zero $\rho$, smooth this series with the weight $e^{-n/Y}$ and shift the line of integration to the left; the residue at the pole of the smoothing kernel contains $\zeta(\rho)M_X(\rho)=0$, and at large heights the decay of the kernel controls the residue from the pole of $\zeta$. Since the smoothed series starts with a term close to $1$, either its remaining sum or the shifted integral must be large. Zero detection thus becomes a question of how often Dirichlet polynomials take large values: one selects well-spaced ordinates, using the count of zeros in unit intervals to handle clusters, and applies mean-value and large-value estimates, choosing $X$ and $Y$ to balance the contributions. The exponent of (b) comes from new large-value estimates in a particular range of lengths \cite{guth-maynard2024}. Density bounds control sums over zeros through the identity, obtained by partial summation,
+\[
+\sum_{\substack{0<\Im\rho\le T\\\Re\rho\ge\sigma_0}}x^{\Re\rho}=x^{\sigma_0}N(\sigma_0,T)+(\log x)\int_{\sigma_0}^1x^uN(u,T)\,du\qquad(\tfrac12<\sigma_0<1).
+\]
+
+At $\sigma=\frac34$ the exponents are $\frac35$ and $\frac{15}{26}+\eps\approx0.57692+\eps$; at $\sigma=\frac35$ they are $\frac67$ and $\frac{12}{13}+\eps$; the leading exponents cross at $\sigma=\frac7{10}$, where $3/(2-\sigma)=30/13$. For fixed $\sigma>\frac12$ these bounds show that zeros so far to the right form a vanishing proportion of all zeros. They cannot exclude a single zero, and this is the essential difference from a zero-free statement: the criterion of Chapter~\ref{ch:landau} must exclude every zero to the right of its threshold. For families of Dirichlet $L$-functions the estimate in the form used later is input (C5) of Theorem~\ref{thm:classical-inputs}.
+
+\section{Log-free zero-density estimates}\label{sec:known-log-free}
+
+For a primitive character $\chi$, let $N(\sigma,T,\chi)$ be the number of non-trivial zeros of $L(s,\chi)$ with $\Re\rho\ge\sigma$ and $|\Im\rho|\le T$, with multiplicity; real zeros are included, and for the primitive character of modulus $1$ the function is $\zeta$. Let $\sum^*$ denote a sum over primitive characters.
+
+\begin{theorem}[Gallagher]\Std\label{thm:log-free-density}
+There are absolute constants $A,C>0$ such that for $Q,T\ge2$ and $\frac12\le\sigma\le1$
+\[
+\sum_{q\le Q}\ \sideset{}{^*}\sum_{\chi\bmod q}N(\sigma,T,\chi)\le C(Q^2T)^{A(1-\sigma)} .
+\]
+\end{theorem}
+\meta{thm:log-free-density}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{gallagher1970}; \cite{montgomery1971}; \cite{thorner-zaman2019}}
+
+The bound is \emph{log-free}: no factor $(\log QT)^B$ appears. Such a factor cannot be absorbed near $\sigma=1$, which is where the estimate is needed. With $Q^2T=e^{100}$ and $\sigma=0.99$ the right side is $Ce^A$, and more generally $\sigma=1-1/\log(Q^2T)$ always gives $Ce^A$: the number of zeros in this narrow strip stays bounded across the whole family, whereas an extra factor $(\log(Q^2T))^5$ would insert $10^{10}$ in the example and keep growing. Each count is non-negative, so the bound also holds for a single modulus or a single character.
+
+The proof detects zeros by high derivatives of the logarithmic derivative. Let $r$ be comparable to $1-\sigma$. Differentiating $k$ times at $1+r+it$ and dividing by $k!$ turns the contribution of a zero $\rho$ into $(1+r+it-\rho)^{-k-1}$, so distant zeros decay as $k$ grows, while nearby zeros may cancel; Turán's power-sum inequality (Section~\ref{sec:known-turan}) shows that a close zero forces a large derivative for some order in a suitable range. On the series side,
+\[
+\frac{(-1)^k}{k!}\Bigl(\frac d{ds}\Bigr)^k\Bigl(-\frac{L'}{L}(s,\chi)\Bigr)=\sum_{n\ge2}\frac{\Lambda(n)\chi(n)}{n^s}\,\frac{(\log n)^k}{k!}\qquad(\Re s>1),
+\]
+and with $u=\log n$ the weight $e^{-ru}u^k/k!$ peaks at $u=k/r$, which localises the primes involved. Large-sieve and mean-value bounds over primitive characters and separated heights then control these values; the range of orders depends on $1+r\log(Q^2T)$, and all losses are absorbed into $(Q^2T)^{O(1-\sigma)}$. At a fixed positive distance from $1$ the exponent is bounded below, and a large $A$ absorbs a crude count; the detailed argument is needed only in the narrowing region near $\sigma=1$.
+
+\section{Turán's power sums}\label{sec:known-turan}
+
+\begin{theorem}[Turán]\Std\label{thm:turan}
+Let $z_1,\dots,z_n\in\C$ with $n\ge1$ and $|z_1|=\max_j|z_j|$, and put $P_k=\sum_{j=1}^nz_j^k$. For every integer $M\ge0$ some $k\in\{M+1,\dots,M+n\}$ satisfies
+\[
+|P_k|\ge|z_1|^k\Bigl(\frac n{4e(M+n)}\Bigr)^n .
+\]
+\end{theorem}
+\begin{proof}[Proof for $M=0$]
+We may assume $z_1\ne0$ and, dividing by $|z_1|$, that $|z_1|=1$. Let $e_j$ be the elementary symmetric functions of the $z_j$, $e_0=1$. Suppose $|P_k|\le\frac1{2n}$ for $1\le k\le n$. Newton's identities $je_j=\sum_{k=1}^j(-1)^{k-1}e_{j-k}P_k$ give inductively $|e_j|\le\frac1{2n}$ for $1\le j\le n$: if the earlier $e_i$ have modulus at most $1$, the right side has modulus at most $j/(2n)$. Now $\prod_j(1-z_jw)=\sum_j(-1)^je_jw^j$ vanishes at $w=1/z_1$, where $|w|=1$; but its constant term is $1$ and its other terms have total modulus at most $\frac12$. So some $|P_k|>\frac1{2n}$, which after rescaling is $|P_k|>|z_1|^k/(2n)\ge|z_1|^k(4e)^{-n}$.
+\end{proof}
+\meta{thm:turan}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{turan1984}; \cite{kolesnik-straus1983}}
+
+For $M>0$ the recursion cannot simply be shifted. The identity $\sum_{k\ge0}P_{M+1+k}w^k=\sum_j z_j^{M+1}/(1-z_jw)$ writes the shifted sums as the coefficients of a rational function whose numerator, over the common denominator $\prod_j(1-z_jw)$, has degree less than $n$; the first $n$ coefficients therefore determine it, and since the pole of a largest $z_j$ is present (a value repeated $m$ times multiplies its numerator by $m$), a whole block cannot vanish. The quantitative lemma bounds how small these coefficients can be when the poles are close together \cite{kolesnik-straus1983}; uniformity in the $z_j$ is what is needed when the zeros vary with the parameters. The block length $n$ cannot be shortened: for $z_1=2$, $z_2=-2$ and $M=4$, $P_5=0$ while $P_6=128$, and for $z_j=2e^{2\pi ij/n}$, $P_k=0$ unless $n\mid k$.
+
+In log-free density estimates one takes $z_j=(s-\rho_j)^{-1}$, so that the nearest zero has the largest modulus. The windowed criterion of Chapter~\ref{ch:landau} also raises the order of differentiation to magnify the nearest pole, but a one-sided bound needs the selected derivative to be large with the right sign, not only in modulus.
+
+\section{Zeros on the critical line}\label{sec:known-critical-line}
+
+Let $N_0(T)$ be the number of zeros of $\zeta$ on $\Re s=\frac12$ with $0<\Im s\le T$, and $N(T)$ the number of all non-trivial zeros in the same range, both with multiplicity. Hardy proved that there are infinitely many zeros on the line \cite{hardy1914}, and Levinson and Conrey that a positive proportion lies there \cite{levinson1974,conrey1989}.
+
+\begin{theorem}[Pratt, Robles, Zaharescu, Zeindler]\Std\label{thm:critical-line-proportion}
+$\displaystyle\liminf_{T\to\infty}\frac{N_0(T)}{N(T)}>\frac5{12}$.
+\end{theorem}
+\meta{thm:critical-line-proportion}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{pratt-robles-zaharescu-zeindler2020}; \cite{levinson1974}; \cite{conrey1989}}
+
+The Riemann Hypothesis would give $N_0(T)=N(T)$. The method expresses the count on the line through an auxiliary function. Since $\xi(\frac12+it)$ is real for real $t$, so is its derivative in $t$, and $\xi'(\frac12+it)$ is purely imaginary; hence for real $c$ the function $\xi(s)+c\,\xi'(s)$ has real part $\xi(\frac12+it)$ on the line. The proof uses combinations of this kind with tuned derivatives and coefficients. Each time the argument of the auxiliary function passes a direction with zero real part, $\xi$ has a zero on the line, and in the argument-principle count the zeros of the auxiliary function to the right of the line reduce the lower bound. These are bounded by multiplying with a \emph{mollifier}, a short Dirichlet polynomial approximating the reciprocal, and applying a logarithmic integral formula on a rectangle together with a mean-square estimate; diagonal terms give the main contribution, and longer mollifiers with several pieces need sharper estimates for the off-diagonal terms.
+
+The function $Z(t)$, real on the critical line (Chapter~\ref{ch:p-statement}), takes the approximate values $-0.10563$, $0.71994$, $0.02508$ and $-0.98392$ at $t=14,15,21,22$. So each of $(14,15)$ and $(21,22)$ contains a zero on the line of odd multiplicity. Sign changes alone may miss pairs of zeros or zeros of even multiplicity, so they give only a lower bound; completeness needs the count over the whole strip, which is the subject of the next section.
+
+\section{Numerical verification}\label{sec:known-numerical}
+
+\begin{theorem}[Platt, Trudgian]\Std\label{thm:numerical-verification}
+Every non-trivial zero $\rho$ of $\zeta$ with $0<\Im\rho\le3\cdot10^{12}$ has $\Re\rho=\frac12$.
+\end{theorem}
+\meta{thm:numerical-verification}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{platt-trudgian2021}; \cite{turing1953}}
+
+By conjugation the same holds for $-3\cdot10^{12}\le\Im\rho<0$. A rigorous verification needs two counts. The first evaluates $Z(t)$ at a sequence of heights with interval arithmetic, which accounts for truncation and rounding errors; strict sign changes on subintervals with disjoint interiors give a lower bound for the zeros on the line. The second counts all zeros in the strip by the argument principle: at a height $T$ that is not an ordinate,
+\[
+N(T)=1+\frac{\vartheta(T)}\pi+S(T),
+\]
+where $\vartheta$ is the phase that makes $Z$ real and $\pi S(T)$ is the argument of $\zeta$, continued along the path from $2$ to $2+iT$ and then to $\frac12+iT$. On the vertical segment $|\zeta(2+it)-1|\le\zeta(2)-1<1$, so the argument stays in $(-\pi/2,\pi/2)$; on the horizontal segment one encloses the values on short intervals, and as long as each enclosure avoids the origin no full turn is lost. At large heights Turing's method replaces this by integral bounds for $S$: an omitted zero leaves a persistent integer discrepancy, which the integral of the discrepancy over a checking interval would detect \cite{turing1953}. When the number of disjoint sign changes equals $N(T)$, every zero up to $T$ is accounted for, and each sign-change interval contains exactly one simple zero.
+
+\emph{Example.} Take $T=1000$. Then $\vartheta(T)\approx2034.54643$ and $1+\vartheta(T)/\pi\approx648.61624$. On the horizontal segment a mesh of spacing $10^{-4}$ and a summation formula with five correction terms give a minimum real part of about $0.35633$; summing to $5000$ bounds the analytic remainder by $10^{-12}$, and the bound $|\zeta'|\le3000$ between mesh points, from Cauchy's estimate at radius $0.1$ with $|\zeta|<300$ on the discs, shows that the real part drops by at most $0.15$ over half a step. So the argument can be followed in the right half-plane. Its continuous value at the end of the path is about $1.20561$ radians, so $S(T)\approx0.38376$ and $N(1000)=649$. Up to height $1000$ one finds $649$ disjoint sign-change intervals of $Z$, so all $649$ zeros lie on the line and are simple. The principal argument of the endpoint value alone would leave an integer ambiguity; the certificate follows the continuous branch.
+
+A computation, however long, covers only a finite height. The zero-freeness statement on $\Re s>\frac12$ that the argument studied in this book aims to establish (Chapter~\ref{ch:endgame}) has no height restriction.
+
+\Concepts{zero-free-region-zeta,zero-density-estimates,log-free-zero-density,turan-power-sum,critical-line-zeros-proportion,numerical-verification-rh}

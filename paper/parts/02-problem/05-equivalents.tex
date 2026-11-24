@@ -1,5 +1,173 @@
 \chapter{Equivalent forms and consequences}\label{ch:p-equivalents}\SiteChapter{p-equivalents}
 
-The Riemann Hypothesis has many equivalent forms: a bound for the error in counting primes, an inequality for sums of divisors, positivity conditions on the zeros, and an approximation problem in functional analysis; it also implies consequences such as the Lindelöf hypothesis.
+The Riemann Hypothesis has many equivalent forms: a bound for the error in counting primes, an inequality for sums of divisors, positivity conditions on the zeros, and an approximation problem in functional analysis; it also implies consequences such as the Lindelöf hypothesis. This chapter proves the first equivalence from the explicit formula of Chapter~\ref{ch:p-primes}, together with its one-sided form, which is the prototype of the criterion on which the argument of this book is built (Chapters~\ref{ch:chebyshev} and~\ref{ch:landau}). It then gives the explicit constants, derives the Lindelöf hypothesis, and states four further criteria, by Robin, Li, Nyman and Beurling, and Weil, with the main steps of their proofs. These criteria are not used later; they show the same problem from other sides.
 
-\Expansion{rh-and-prime-error,schoenfeld-bounds,lindelof-hypothesis,robin-criterion,li-criterion,nyman-beurling-criterion,weil-positivity-criterion}{the English pages of the website chapter \cid{p-equivalents}, to be condensed.}
+\section{The error in counting primes}\label{sec:equiv-prime-error}
+
+Let $\psi,\theta,\pi$ and $\mathrm{li}$ be as in Chapter~\ref{ch:p-primes}, and let $\Theta$ be the supremum of the real parts of the non-trivial zeros of $\zeta$. By the symmetry $\rho\mapsto1-\overline\rho$ of the zeros, $\frac12\le\Theta\le1$.
+
+\begin{theorem}\Std\label{thm:rh-prime-error}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $\psi(x)-x=O(x^\Theta\log^2x)$, and for no $b<\Theta$ is $\psi(x)-x=O(x^b)$.
+\item The Riemann Hypothesis is equivalent to each of the estimates, as $x\to\infty$,
+\[
+\psi(x)=x+O(\sqrt x\log^2x),\qquad\pi(x)=\mathrm{li}(x)+O(\sqrt x\log x),
+\]
+and $\psi(x)=x+O_\eps(x^{1/2+\eps})$ for every $\eps>0$.
+\item Let $0<a<1$. If $\psi(x)-x\le Cx^a$ for all sufficiently large $x$, or $\psi(x)-x\ge-Cx^a$ for all sufficiently large $x$, then $\zeta(s)\ne0$ for $\Re s>a$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Upper bounds.} At a half-integer $x\ge\frac52$ take $T$ comparable to $x$ in Theorem~\ref{thm:explicit-formula}(b): $\psi(x)-x=-\sum_{|\Im\rho|\le T}x^\rho/\rho+O(\log^2x)$. Each numerator has modulus at most $x^\Theta$, and since there are $O(\log(k+2))$ zeros with ordinates in $[k,k+1]$, $\sum_{|\Im\rho|\le T}|\rho|^{-1}=O(\log^2T)$. For general $x$, $\psi$ takes the same value at $x$ and at $\lfloor x\rfloor+\frac12$, and the main terms differ by at most $\frac12$. This proves the first half of (a), and under the hypothesis ($\Theta=\frac12$) the two estimates for $\psi$ in (b).
+
+\emph{Lower bounds.} For $\Re s>1$, partial summation gives
+\[
+\int_1^\infty(\psi(x)-x)x^{-s-1}\,dx=-\frac{\zeta'(s)}{s\,\zeta(s)}-\frac1{s-1}.
+\]
+If $\psi(x)-x=O(x^b)$, the left side converges and is holomorphic on $\Re s>b$, uniformly on compact sets, while the right side has residue $-m/\rho$ at a zero $\rho$ of order $m$. So no zero has real part greater than $b$, that is, $\Theta\le b$. This proves the second half of (a), and that the estimate with $\eps$ in (b) implies the hypothesis.
+
+\emph{The form with $\pi$.} By Proposition~\ref{prop:chebyshev-bounds}, $\psi(x)-\theta(x)=O(\sqrt x)$. Inserting $\theta(t)=t+E(t)$ with $E(t)=O(\sqrt t\log^2t)$ into $\pi(x)=\theta(x)/\log x+\int_2^x\theta(t)\,dt/(t\log^2t)$, the main term gives $\mathrm{li}(x)$ up to a constant and the error gives $O(\sqrt x\log x)$. Conversely, partial summation recovers $\theta$ from $\pi$; it multiplies the error at the endpoint by $\log x$, the integral contributes $O(\sqrt x\log x)$, and restoring the prime powers gives the first estimate for $\psi$.
+
+\emph{One-sided bounds.} In the first case, the function $f(u)=Ce^{au}-(\psi(e^u)-e^u)$ is non-negative for large $u$; removing an initial interval changes its Laplace transform by an entire function. Its transform is $\frac C{s-a}+\frac{\zeta'(s)}{s\,\zeta(s)}+\frac1{s-1}$, whose poles at $s=1$ cancel. It has no other real singularity to the right of $a$, because $\zeta$ has no zeros in $(0,1)$: for $0<s<1$, $(1-2^{1-s})\zeta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}$, which is positive by pairing terms. By Landau's theorem (Theorem~\ref{thm:landau-classical}) the abscissa of convergence is at most $a$, so the transform is holomorphic on $\Re s>a$, and a zero there would be a pole. The second case is the same with $f(u)=Ce^{au}+\psi(e^u)-e^u$.
+\end{proof}
+\meta{thm:rh-prime-error}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{ingham1932}; \cite{titchmarsh1986}; \cite{davenport}; \cite{landau1905}}
+
+The converse direction uses the residue of a single pole of the transform; selecting one large oscillating term of the explicit formula would leave open its cancellation by other terms. Part (c) is the argument of Corollary~\ref{cor:one-sided} for $\psi$ in place of $G$. The argument of this book replaces the bound for all large $x$ by an upper bound for a positive combination of the smoothed sums $G$ and $G_\chi$ on a sparse sequence of windows, and needs, for combinations of real characters, the sign of the residues at real zeros (Chapter~\ref{ch:landau}). The exponent cannot be pushed below $\frac12$: $\psi(x)-x$ is not $O(\sqrt x)$ (Section~\ref{sec:primes-chebyshev}).
+
+\section{Explicit constants}\label{sec:equiv-schoenfeld}
+
+In the following theorem $\psi$, $\theta$ and $\pi$ are right-continuous at their jumps and $\mathrm{li}$ is the principal value.
+
+\begin{theorem}[Schoenfeld]\Std\label{thm:schoenfeld}
+If the Riemann Hypothesis holds, then
+\begin{align*}
+|\psi(x)-x|&<\frac{\sqrt x\log^2x}{8\pi}&&(x\ge73.2),\\
+|\theta(x)-x|&<\frac{\sqrt x\log^2x}{8\pi}&&(x\ge599),\\
+|\pi(x)-\mathrm{li}(x)|&<\frac{\sqrt x\log x}{8\pi}&&(x\ge2657).
+\end{align*}
+Conversely, each of the three inequalities, if it holds throughout its range, implies the Riemann Hypothesis.
+\end{theorem}
+\meta{thm:schoenfeld}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{schoenfeld1976}}
+
+The converse is Theorem~\ref{thm:rh-prime-error}(b), after restoring the prime powers for $\theta$ and after partial summation for $\pi$. For the direct statement one integrates $\psi$ once, so that the zero terms acquire the denominator $\rho(\rho+1)$ and the zero sum converges absolutely. With $F(x)=\int_1^x\psi(t)\,dt$, the backward and forward difference quotients of $F$ with step $h$ bound $\psi(x)$ from below and from above, because $\psi$ is non-decreasing; the main terms are $x\mp h/2$. Under the hypothesis each zero below height $x/h$ contributes at most $\sqrt{x+h}/|\rho|$, the higher zeros contribute $O(x^{3/2}\log T/(hT))$ with $T=x/h$, and $\sum_{|\Im\rho|\le T}|\rho|^{-1}$ has leading term $\log^2T/(2\pi)$. With $h$ close to $\sqrt x$, $\log T$ has leading term $\frac12\log x$, which accounts for the constant $\frac1{8\pi}$. The strict inequalities at the stated thresholds need explicit remainders in the count of zeros, a choice of the step and finite checks \cite{schoenfeld1976}. A single violation in the stated range would disprove the hypothesis, and the thresholds matter: as $x\uparrow599$ the error $|\theta(x)-x|$ tends to $42.4141$ while the bound tends to $39.8282$, and the jump $\log599\approx6.3953$ at $599$ brings the error down to about $36.0189$.
+
+\section{The Lindelöf hypothesis}\label{sec:equiv-lindelof}
+
+\begin{definition}\label{def:lindelof}
+The \emph{Lindelöf hypothesis} asserts that for every $\eps>0$ there is $C_\eps$ with $|\zeta(\frac12+it)|\le C_\eps(1+|t|)^\eps$ for every real $t$.
+\end{definition}
+\meta{def:lindelof}{std}{third}{nt}{}{(background; not part of the formal chain)}{}
+
+Unconditionally, $\zeta$ is bounded on $\Re s=1+\delta$ and, by the functional equation, grows with exponent $\frac12+\delta$ on $\Re s=-\delta$; the Phragmén--Lindelöf interpolation gives the convexity bound $\zeta(\frac12+it)\ll_\eps(1+|t|)^{1/4+\eps}$.
+
+\begin{theorem}\Std\label{thm:rh-lindelof}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item The Riemann Hypothesis implies the Lindelöf hypothesis.
+\item The Lindelöf hypothesis holds if and only if $\int_T^{2T}|\zeta(\frac12+it)|^{2k}\,dt\ll_{k,\eps}T^{1+\eps}$ for every integer $k\ge1$ and every $\eps>0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Sketch]
+(a) Fix $0<\delta<\frac12$ and let $t$ be large. Under the hypothesis, $\log\zeta$ has a holomorphic branch on $\Re s>\frac12$, $\Im s>1$, equal to the prime expansion on the right. In discs centred at $2+it$, $\Re\log\zeta=\log|\zeta|\le O(\log t)$ by the polynomial growth of $\zeta$, and the Borel--Carathéodory inequality (Chapter~\ref{ch:p-tools}) bounds $|\log\zeta|$ by $O(\log t)$ on a slightly smaller disc reaching $\Re s=\frac12+\frac\delta2$. Since $\log\zeta$ is bounded on $\Re s=2$, interpolation for $\log\zeta$ in a rectangle between the heights $t/2$ and $3t/2$ gives $\log\zeta=O_\delta((\log t)^{1-\eta})$ on $\Re s=\frac12+\delta$, with $\eta>0$ depending on $\delta$; hence $|\zeta|\ll_{\delta,\eps}t^\eps$ there. The functional equation gives $O(t^{\delta+\eps})$ on $\Re s=\frac12-\delta$, and interpolating $\zeta$ itself between the two lines gives the exponent $\delta/2+\eps$ on the critical line. The first interpolation stays to the right of the critical line because a zero on it prevents continuing the logarithm.
+(b) The Lindelöf hypothesis with exponent $\eps/(2k)$ gives the moment bound. Conversely, $|\zeta'(\frac12+it)|\ll T^B$ for a fixed $B$, so a value larger than $T^\eta$ persists, at least $T^\eta/2$, on an interval of length $\gg T^{-B}$; for $k$ large this contradicts the moment bound.
+\end{proof}
+\meta{thm:rh-lindelof}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{titchmarsh1986}; \cite{ivic1985}}
+
+Moments on the critical line are in turn used to bound the number of zeros to the right of it (Section~\ref{sec:known-density}).
+
+\section{Robin's criterion}\label{sec:equiv-robin}
+
+Let $\sigma(n)=\sum_{d\mid n}d$ and $H_n=\sum_{j\le n}1/j$. If $n=\prod_pp^{a_p}$, then
+\[
+\frac{\sigma(n)}n=\prod_{p\mid n}\frac{1-p^{-a_p-1}}{1-p^{-1}} .
+\]
+A small prime can increase this product considerably, while for a fixed prime the gain from raising the exponent decreases.
+
+\begin{theorem}[Robin; Lagarias]\Std\label{thm:robin}
+The following are equivalent:
+\begin{enumerate}[nosep,label=(\roman*)]
+\item the Riemann Hypothesis;
+\item $\sigma(n)<e^\gamma n\log\log n$ for every integer $n>5040$;
+\item $\sigma(n)\le H_n+e^{H_n}\log H_n$ for every integer $n\ge1$, with equality only for $n=1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Sketch]
+(i)$\Leftrightarrow$(ii). For $\eta>0$, maximise $\sigma(n)/n^{1+\eta}$. The problem separates over the primes: raising the exponent of $p$ from $a-1$ to $a$ multiplies the local factor by $p^{-\eta}(1-p^{-a-1})/(1-p^{-a})$, which decreases with $a$ and is below $1$ at the first step for large $p$, so only finitely many primes enter. Varying $\eta$ gives a sequence of integers on the upper envelope of the points $(u,v)=(\log n,\log(\sigma(n)/n))$ \cite{alaoglu-erdos1944}. Between two vertices $v$ is bounded by linear interpolation, and the boundary $\gamma+\log\log u$ is strictly concave for $u>1$, so it suffices to check the vertices. If all primes up to $y$ enter with large exponents, the product is close to $\prod_{p\le y}(1-1/p)^{-1}\sim e^\gamma\log y$ (Theorem~\ref{thm:mertens}(c)); for $n=\operatorname{lcm}(1,\dots,y)$, $\log n=\psi(y)\sim y$, which explains the normalisation by $\log\log n$. Under the hypothesis the explicit formula bounds the error in the prime product well enough to make the difference negative at large vertices, and a finite check gives the threshold. If the hypothesis fails, a zero off the line gives an oscillation estimate, with a sign, for that error, and hence infinitely many violations. Gronwall's theorem $\limsup\sigma(n)/(n\log\log n)=e^\gamma$ \cite{gronwall1913} alone does not decide from which side the limit superior is approached.
+
+(ii)$\Rightarrow$(iii). $H_n-\log n$ decreases to $\gamma$, so $e^{H_n}>e^\gamma n$ and $\log H_n>\log\log n$; hence $e^{H_n}\log H_n>e^\gamma n\log\log n$ for $n\ge2$ (trivially if $\log\log n\le0$). The cases $n\le5040$ are checked directly. (iii)$\Rightarrow$(i). From $H_n=\log n+\gamma+\frac1{2n}+O(n^{-2})$,
+\[
+e^{H_n}\log H_n=e^\gamma n\log\log n+\frac{\gamma e^\gamma n}{\log n}+O\Bigl(\frac n{\log^2n}\Bigr).
+\]
+If the hypothesis fails, the violations above exceed $e^\gamma n\log\log n$ by $n\log\log n$ times a power of $\log n$ with exponent greater than $-\frac12$, which outweighs the extra term.
+\end{proof}
+\meta{thm:robin}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{robin1984}; \cite{lagarias2002}}
+
+\emph{Example.} $5040=2^4\cdot3^2\cdot5\cdot7$ gives $\sigma(5040)=31\cdot13\cdot6\cdot8=19344$, so $\sigma(5040)/5040=403/105\approx3.8381$, against $e^\gamma\log\log5040\approx3.8169$: the endpoint violates Robin's inequality. The next integer $5041=71^2$ has $\sigma(5041)=5113$ and ratio about $1.0143$; one step changes the factorisation completely. Lagarias's form holds at $5040$: $H_{5040}\approx9.1025$ and the right side is about $19836.3>19344$.
+
+Both inequalities involve only divisor sums, harmonic numbers, the exponential and the logarithm, and not the definition of $\zeta$, so they test a formal statement of the Riemann Hypothesis from another side. Like the Mellin transform of the smoothed sums in Chapter~\ref{ch:chebyshev}, they connect the distribution of primes with the zeros.
+
+\section{Li's criterion}\label{sec:equiv-li}
+
+\begin{definition}\label{def:li-coefficients}
+Let $\xi(s)=\frac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$, so that $\xi(1)=\frac12$. The \emph{Li coefficients} $\lambda_n$ are defined by
+\[
+\log\bigl(2\xi(1/(1-z))\bigr)=\sum_{n\ge1}\frac{\lambda_n}nz^n
+\]
+near $z=0$, with the logarithm vanishing at $z=0$.
+\end{definition}
+\meta{def:li-coefficients}{std}{third}{nt}{}{(background; not part of the formal chain)}{}
+
+\begin{theorem}[Li]\Std\label{thm:li-criterion}
+$\lambda_n=\lim_{T\to\infty}\sum_{|\Im\rho|\le T}\bigl[1-(1-1/\rho)^n\bigr]$, with zeros counted with multiplicity, and the Riemann Hypothesis holds if and only if $\lambda_n\ge0$ for every $n\ge1$.
+\end{theorem}
+\begin{proof}
+Pair $\rho$ with $1-\rho$ in the Hadamard product of $\xi$ (Chapter~\ref{ch:p-zeta}). The product for $2\xi(s)$ with factors $(1-s/\rho)(1-s/(1-\rho))$ is that of an even entire function of order $1$ centred at $\frac12$, so no exponential factor remains, and the paired factors differ from $1$ by $O(|\rho|^{-2})$. By the functional equation, $\xi(1/(1-z))=\xi(-z/(1-z))$, and with $s=-z/(1-z)$ the factor $1-s/\rho$ becomes $(1-zw_\rho)/(1-z)$, where $w_\rho=1-1/\rho$. Taking logarithms of the paired factors and expanding, $\log\frac{1-zw_\rho}{1-z}=\sum_n(1-w_\rho^n)z^n/n$, which gives the formula; symmetric truncation keeps the pairs together.
+
+If $\Re\rho=\frac12$, then $|\rho-1|=|\rho|$, so $|w_\rho|=1$, and a conjugate pair contributes $2(1-\Re w_\rho^n)\ge0$. Conversely, if the hypothesis fails, there is a zero with $\Re\rho>\frac12$ by symmetry; then $|w_\rho|<1$ and $\xi(1/(1-z))$ vanishes at $z=w_\rho$, so the power series has radius of convergence $R<1$. If all $\lambda_n\ge0$, Pringsheim's theorem (the power-series form of Theorem~\ref{thm:landau-classical}) makes $z=R$ a singularity. But for real $0\le z<1$, $1/(1-z)\ge1$ and $\xi(1/(1-z))>0$, so the real branch of the logarithm continues analytically across $R$, a contradiction.
+\end{proof}
+\meta{thm:li-criterion}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{li1997}}
+
+The first coefficient is $\lambda_1=\frac{\xi'}{\xi}(1)=1+\frac\gamma2-\frac12\log4\pi\approx0.023096$; a pair $\frac12\pm it$ contributes $1/(\frac14+t^2)$ to it, the first pair about $0.00500$. Positivity of finitely many $\lambda_n$ constrains only those coefficients; the converse uses the whole sequence. The fractional linear map $s\mapsto1-1/s$ sends the critical line to the unit circle, and a zero to the right of it into the open disc, where it lowers the radius of convergence.
+
+\section{The Nyman--Beurling criterion}\label{sec:equiv-nyman-beurling}
+
+For real $y$ let $\{y\}=y-\lfloor y\rfloor$, and for $0<a<1$ put $f_a(x)=\{a/x\}-a\{1/x\}$ on $(0,1)$. Let $\mathcal B$ be the closed linear span of the $f_a$ in $L^2((0,1),dx)$.
+
+\begin{theorem}[Nyman; Beurling]\Std\label{thm:nyman-beurling}
+The Riemann Hypothesis holds if and only if the constant function $1$ lies in $\mathcal B$, and if and only if $\mathcal B=L^2((0,1),dx)$.
+\end{theorem}
+\begin{proof}[Sketch]
+Put $Uf(s)=\int_0^1f(x)x^{s-1}\,dx$. For $\Re s>\frac12$ this is a continuous linear functional on $L^2(0,1)$, since $\int_0^1x^{2\Re s-2}dx<\infty$. Writing $\lfloor a/x\rfloor$ as the sum of the indicators of $0<x\le a/n$ and integrating termwise for $\Re s>1$,
+\[
+Uf_a(s)=\frac{a-a^s}s\,\zeta(s),\qquad U1(s)=\frac1s ,
+\]
+and the first identity continues holomorphically. If $\zeta(\rho)=0$ with $\Re\rho>\frac12$, then $Uf(\rho)=0$ for every $f\in\mathcal B$ by continuity, while $U1(\rho)\ne0$; so $1\in\mathcal B$ implies the hypothesis. For the converse (Beurling), the substitution $x=e^{-u}$ identifies $L^2(0,1)$, via $U$, with the Hardy space of square-integrable analytic functions on $\Re s>\frac12$. Extending $f_a$ by $0$ to $x\ge1$, the dilation $f_a(x/b)=f_{ab}(x)-af_b(x)$ ($0<b<1$) corresponds to multiplication by $b^s$, so $U\mathcal B$ is invariant under these multipliers, and the invariant subspace theorem writes it as the whole space times an inner factor. The zeros of the inner factor are common zeros of all $Uf_a$, that is, zeros of $\zeta$ in $\Re s>\frac12$; a singular factor on the finite boundary is excluded because each $Uf_a$ continues across it with zeros of finite order, and a factor at infinity because $f_a(x)=a$ for $\max(a,\frac12)<x<1$. Under the hypothesis the inner factor is constant and $\mathcal B$ is the whole space.
+\end{proof}
+\meta{thm:nyman-beurling}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{nyman1950}; \cite{beurling1955}; \cite{baez-duarte2003}}
+
+For $a=\frac12$, $2f_{1/2}(x)=\lfloor1/x\rfloor-2\lfloor1/(2x)\rfloor$ is $1$ where $\lfloor1/x\rfloor$ is odd and $0$ elsewhere; these intervals have total length $\log2$, so the best approximation of $1$ by a multiple of $f_{1/2}$ leaves the squared error $1-\log2\approx0.30685$. Closure is in the $L^2$ norm: membership of $1$ requires finite combinations with arbitrarily small error.
+
+\section{Weil's positivity criterion}\label{sec:equiv-weil}
+
+Write $t_\rho=-i(\rho-\frac12)$, which is $\gamma_\rho$ in the notation of Section~\ref{sec:primes-guinand-weil}. For $g\in C_c^\infty(\R)$ let $\widehat g(t)=\int_\R g(u)e^{itu}\,du$ and
+\[
+W(g)=\sum_\rho\widehat g(t_\rho),
+\]
+which converges absolutely because $\widehat g$ decays rapidly in horizontal strips. By the symmetry of the zeros $g$ may be replaced by its even part, and Theorem~\ref{thm:guinand-weil} with $h=\widehat g$ writes $W(g)$ as the two pole terms, $-g(0)\log\pi$, an archimedean integral, and a prime term that is a finite sum because $g$ has compact support.
+
+\begin{theorem}[Weil]\Std\label{thm:weil-positivity}
+For $k\in C_c^\infty(\R)$ put $\widetilde k(u)=\overline{k(-u)}$. The Riemann Hypothesis holds if and only if $W(k*\widetilde k)\ge0$ for every complex-valued $k\in C_c^\infty(\R)$.
+\end{theorem}
+\begin{proof}[Sketch]
+The transform of $k*\widetilde k$ is $\widehat k(t)\overline{\widehat k(\overline t)}$. Under the hypothesis every $t_\rho$ is real, so $W(k*\widetilde k)=\sum_\rho|\widehat k(t_\rho)|^2\ge0$. Conversely, positivity makes $(k,l)\mapsto W(k*\widetilde l)$ a positive semi-definite Hermitian form, so the Cauchy--Schwarz inequality holds. With $k_v(u)=k(u-v)$ one has $k_v*\widetilde k_v=k*\widetilde k$, so $F(v)=W(k_v*\widetilde k)$ is bounded by $W(k*\widetilde k)$ on $\R$, and $\int_0^\infty F(v)e^{-sv}\,dv$ is holomorphic on $\Re s>0$. Termwise integration for $\Re s>\frac12$ gives
+\[
+\int_0^\infty F(v)e^{-sv}\,dv=\sum_\rho\frac{\widehat k(t_\rho)\overline{\widehat k(\overline{t_\rho})}}{s-it_\rho},
+\]
+a meromorphic function. If a zero has $\Re\rho>\frac12$, then $it_\rho=\rho-\frac12$ lies in $\Re s>0$; choosing $k$ of integral $1$ supported close to $0$ makes $\widehat k(t_\rho)$ and $\widehat k(\overline{t_\rho})$ close to $1$, so the residue there is non-zero, a contradiction. The functional equation excludes zeros to the left of the line.
+\end{proof}
+\meta{thm:weil-positivity}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{weil1952}; \cite{bombieri2000}}
+
+The condition is positive semi-definiteness of a quadratic form, not pointwise positivity of $g$: the indicator of $[-1,1]$ is non-negative, but its transform $2\sin t/t$ takes the value $-4/(3\pi)$ at $t=3\pi/2$. For $k=\mathbf1_{[-a,a]}$ with $a=\frac12\log2$ (after smoothing), $g=(2a-|u|)_+$ is supported in $[-\log2,\log2]$, the prime term vanishes, and $W(g)\approx0.12711$ is the sum of the pole terms $12\sqrt2-16\approx0.97056$, of $-g(0)\log\pi\approx-0.79347$ and of the archimedean term $\approx-0.04999$. Over a finite field the corresponding positivity is a theorem of intersection theory on a surface, and this is how the Riemann Hypothesis for curves is proved (Chapter~\ref{ch:p-function-field}). Chapter~\ref{ch:p-known} turns to what has been proved unconditionally.
+
+\Concepts{rh-and-prime-error,schoenfeld-bounds,lindelof-hypothesis,robin-criterion,li-criterion,nyman-beurling-criterion,weil-positivity-criterion}

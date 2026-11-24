@@ -1,5 +1,210 @@
 \chapter{The prime number theorem and the explicit formula}\label{ch:p-primes}\SiteChapter{p-primes}
 
-The distribution of primes is governed by the zeros of the zeta function. Starting from the von Mangoldt function and the Chebyshev functions, this chapter develops the estimates behind the prime number theorem and derives the explicit formula, which writes sums over primes as sums over zeros.
+The distribution of primes is governed by the zeros of the zeta function. Starting from the von Mangoldt function and the Chebyshev functions, this chapter develops the estimates behind the prime number theorem and derives the explicit formula, which writes sums over primes as sums over zeros. It uses the properties of $\zeta$ from Chapters~\ref{ch:p-zeta} and~\ref{ch:p-statement}. Chapter~\ref{ch:p-equivalents} derives from the explicit formula the equivalence of the Riemann Hypothesis with a bound for the error in the prime number theorem, Chapter~\ref{ch:p-known} supplies the zero-free regions, and Chapters~\ref{ch:bg-analytic} and~\ref{ch:p-grh} carry the formalism over to Dirichlet $L$-functions. The smoothed sum with the ramp weight of Section~\ref{sec:primes-smoothed} is the function $G$ of Chapter~\ref{ch:chebyshev}, with which the analytic frame of the argument begins.
 
-\Expansion{von-mangoldt-function,chebyshev-functions,partial-summation,mertens-estimates,log-derivative-l,smoothed-prime-sums,explicit-formula,prime-number-theorem,guinand-weil-explicit-formula}{the English pages of the website chapter \cid{p-primes}, to be condensed.}
+\section{Primes weighted by their logarithm}\label{sec:primes-chebyshev}
+
+\begin{definition}\label{def:psi-theta}
+The \emph{von Mangoldt function} is $\Lambda(n)=\log p$ if $n=p^k$ is a power of a prime $p$ with $k\ge1$, and $\Lambda(n)=0$ otherwise (in particular $\Lambda(1)=0$). For real $x$ the \emph{Chebyshev functions} are
+\[
+\psi(x)=\sum_{n\le x}\Lambda(n)=\sum_{p^k\le x}\log p,\qquad\theta(x)=\sum_{p\le x}\log p ,
+\]
+and $\pi(x)$ is the number of primes $p\le x$.
+\end{definition}
+\meta{def:psi-theta}{std}{third}{nt}{}{(background; not part of the formal chain)}{}
+
+$\Lambda$ is not multiplicative ($\Lambda(6)=0$). Since an integer near $x$ is prime with ``probability'' about $1/\log x$, the weight $\log p$ gives the primes density one: the prime number theorem reads $\psi(x)\sim x$. The prime powers are included because of part~(b) below: the logarithmic derivative turns each zero of $\zeta$ into a simple pole, whereas the generating function of the primes alone, $\sum_pp^{-s}=\sum_{k\ge1}\frac{\mu(k)}k\log\zeta(ks)$, has logarithmic branch points at the zeros. The price is small, since the prime powers with $k\ge2$ contribute only $O(\sqrt x)$.
+
+\begin{proposition}\Std\label{prop:lambda-identities}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $\sum_{d\mid n}\Lambda(d)=\log n$ for every $n\ge1$; equivalently $\Lambda(n)=-\sum_{d\mid n}\mu(d)\log d$.
+\item For $\Re s>1$ the series $\sum_{n\ge1}\Lambda(n)n^{-s}$ converges absolutely and equals $-\frac{\zeta'}{\zeta}(s)$.
+\item $\psi(N)=\log\operatorname{lcm}(1,2,\dots,N)$ for every integer $N\ge1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) If $n=\prod_ip_i^{a_i}$, the divisors $d$ of $n$ with $\Lambda(d)\ne0$ are the $p_i^j$ with $1\le j\le a_i$, and they contribute $\sum_ia_i\log p_i=\log n$. Möbius inversion and $\sum_{d\mid n}\mu(d)=0$ for $n>1$ give the second form. (b) Since $0\le\Lambda(n)\le\log n$, the series converges absolutely. By (a) its product with $\zeta(s)$ is $\sum_n(\log n)n^{-s}=-\zeta'(s)$, and $\zeta(s)\ne0$ for $\Re s>1$ by the Euler product. (c) The exponent of $p$ in $\operatorname{lcm}(1,\dots,N)$ is the number of $k\ge1$ with $p^k\le N$, and each such $p^k$ contributes one $\log p$ to $\psi(N)$.
+\end{proof}
+\meta{prop:lambda-identities}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{davenport}}
+
+For a Dirichlet character $\chi$ the same computation gives $-\frac{L'}{L}(s,\chi)=\sum_n\Lambda(n)\chi(n)n^{-s}$ (Section~\ref{sec:bg-lfunctions}).
+
+\begin{proposition}[Chebyshev]\Std\label{prop:chebyshev-bounds}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $\psi(x)=\sum_{k\ge1}\theta(x^{1/k})$, and $0\le\psi(x)-\theta(x)=\theta(\sqrt x)+O(x^{1/3}\log x)$.
+\item $\theta(x)\le x\log4$ for $x\ge1$, and $\psi(n)\ge n\log2-\log(n+1)$ for every integer $n\ge1$. Hence $\psi(x)$ and $\theta(x)$ are of the order of $x$, and $\psi(x)-\theta(x)=O(\sqrt x)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) $p^k\le x$ if and only if $p\le x^{1/k}$; there are at most $\log x/\log2$ terms with $k\ge3$, each at most $x^{1/3}\log4$ by (b).
+(b) For $m\ge1$ every prime in $(m+1,2m+1]$ divides $\binom{2m+1}m$, and $\binom{2m+1}m=\binom{2m+1}{m+1}$ with sum at most $2^{2m+1}$, so $\binom{2m+1}m\le4^m$ and $\theta(2m+1)-\theta(m+1)\le m\log4$. Induction on $n$ gives $\theta(n)\le n\log4$: for $n\le2$ check directly, for even $n>2$, $\theta(n)=\theta(n-1)$, and for $n=2m+1$, $\theta(n)\le(m+1)\log4+m\log4$. For the lower bound, Legendre's formula gives the exponent of $p$ in $\binom nk$ as $\sum_{j\ge1}\bigl(\lfloor n/p^j\rfloor-\lfloor k/p^j\rfloor-\lfloor(n-k)/p^j\rfloor\bigr)$, a sum of terms $0$ or $1$ that vanish for $p^j>n$. So every $\binom nk$ divides $\operatorname{lcm}(1,\dots,n)$. The largest of the $n+1$ coefficients is at least $2^n/(n+1)$; take logarithms and use Proposition~\ref{prop:lambda-identities}(c).
+\end{proof}
+\meta{prop:chebyshev-bounds}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{davenport}}
+
+The divisibility argument yields only constants (Chapter~\ref{ch:chebyshev-div}); the asymptotic $\psi(x)\sim x$ needs that $\zeta$ has no zeros on $\Re s=1$. The difference $\psi(x)-\theta(x)\approx\sqrt x$ is irrelevant at the scale $x$ but is a main term at the scale $\sqrt x$ that the Riemann Hypothesis is about. Moreover $\psi(x)-x$ is not $O(\sqrt x)$: by Littlewood's theorem it is infinitely often larger than $c\sqrt x\log\log\log x$ and infinitely often smaller than its negative \cite{ingham1932}.
+
+\section{Partial summation and Mertens' estimates}\label{sec:primes-mertens}
+
+\begin{lemma}[partial summation]\Std\label{lem:partial-summation}
+Let $a_n\in\C$, $A(t)=\sum_{n\le t}a_n$, $0\le y<x$, and let $f$ be continuously differentiable on $[y,x]$. Then
+\[
+\sum_{y<n\le x}a_nf(n)=A(x)f(x)-A(y)f(y)-\int_y^xA(t)f'(t)\,dt .
+\]
+\end{lemma}
+\begin{proof}
+Write $f(n)=f(x)-\int_n^xf'(t)\,dt$, multiply by $a_n$, sum over $y<n\le x$ and interchange sum and integral; the condition $n\le t$ produces $A(t)-A(y)$. Then use $\int_y^xf'=f(x)-f(y)$.
+\end{proof}
+\meta{lem:partial-summation}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{montgomery-vaughan2007}}
+
+Partial summation creates no information; it carries estimates for $A$ over to weighted sums. Three instances are used throughout.
+\begin{enumerate}[nosep,label=(\roman*)]
+\item With $f(t)=t^{-s}$: if $A(x)=O(x^c)$, then $\sum_na_nn^{-s}=s\int_1^\infty A(x)x^{-s-1}\,dx$ for $\Re s>c$. In particular $\int_1^\infty\psi(x)x^{-s-1}\,dx=-\frac{\zeta'(s)}{s\,\zeta(s)}$ for $\Re s>1$.
+\item With $f(t)=x/t-1$, which vanishes at $t=x$: $\sum_{n\le x}\Lambda(n)(x/n-1)=x\int_1^x\psi(t)t^{-2}\,dt$.
+\item With $a_p=\log p$ and $f(t)=1/\log t$: $\pi(x)=\frac{\theta(x)}{\log x}+\int_2^x\frac{\theta(t)}{t\log^2t}\,dt$ for $x\ge2$. Consequently $\psi(x)\sim x$, $\theta(x)\sim x$ and $\pi(x)\sim x/\log x$ are equivalent.
+\end{enumerate}
+
+\begin{theorem}[Mertens]\Std\label{thm:mertens}
+For $x\ge2$, with $p$ running over the primes:
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $\sum_{p\le x}\frac{\log p}p=\log x+O(1)$, equivalently $\sum_{n\le x}\frac{\Lambda(n)}n=\log x+O(1)$;
+\item $\sum_{p\le x}\frac1p=\log\log x+M+O\bigl(\frac1{\log x}\bigr)$, where $M\approx0.261497$ is the Meissel--Mertens constant;
+\item $\prod_{p\le x}\bigl(1-\frac1p\bigr)=\frac{e^{-\gamma}}{\log x}\bigl(1+O\bigl(\frac1{\log x}\bigr)\bigr)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) By Proposition~\ref{prop:lambda-identities}(a),
+\[
+\log N!=\sum_{m\le N}\sum_{d\mid m}\Lambda(d)=\sum_{d\le N}\Lambda(d)\Bigl\lfloor\frac Nd\Bigr\rfloor=N\sum_{d\le N}\frac{\Lambda(d)}d+O\bigl(\psi(N)\bigr).
+\]
+Partial summation with $a_n=1$, $f=\log$ gives $\log N!=N\log N-N+O(\log N)$, and $\psi(N)=O(N)$ by Proposition~\ref{prop:chebyshev-bounds}; divide by $N$. The two forms differ by the contribution of the prime powers with $k\ge2$, which is at most $\sum_p\log p/(p(p-1))\approx0.7554$.
+(b) Apply partial summation to $a_p=\log p/p$ and $f(t)=1/\log t$, writing $\sum_{p\le t}\log p/p=\log t+R(t)$ with $R=O(1)$; then $M=1-\log\log2+\int_2^\infty R(t)\,dt/(t\log^2t)$.
+(c) As $\sigma\downarrow1$, $\log\zeta(\sigma)=\log\frac1{\sigma-1}+o(1)$, while (b) and $\int_0^\infty e^{-u}\log u\,du=-\gamma$ give $\sum_pp^{-\sigma}=\log\frac1{\sigma-1}-\gamma+M+o(1)$; with the Euler product, $\gamma-M=\sum_p\bigl(-\log(1-\frac1p)-\frac1p\bigr)$. Sum $\log(1-1/p)$ over $p\le x$ and exponentiate.
+\end{proof}
+\meta{thm:mertens}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{mertens1874}; \cite{montgomery-vaughan2007}}
+
+Part~(a) and Chebyshev's $\psi(x)=O(x)$ are Theorem~\ref{thm:fe}(d); they give the linear and Lipschitz bounds for $G$ (Lemma~\ref{lem:G-bounds}). The sharper $\sum_{n\le x}\Lambda(n)/n=\log x-\gamma+o(1)$ follows from the prime number theorem with an error term and conversely implies $\psi(x)\sim x$. For a non-principal $\chi$, $\sum_{n\le x}\Lambda(n)\chi(n)/n=O(1)$ uses $L(1,\chi)\ne0$, while convergence to $-\frac{L'}{L}(1,\chi)$ needs the prime number theorem in progressions with an error term. The constant $e^\gamma$ of~(c) reappears in Robin's criterion (Section~\ref{sec:equiv-robin}).
+
+\section{The logarithmic derivative}\label{sec:primes-logderiv}
+
+The Chebyshev functions and the logarithmic derivative write the same coefficients $\Lambda(n)$, once as partial sums and once as a Dirichlet series.
+
+\begin{proposition}\Std\label{prop:log-derivative}
+Let $\chi$ be a Dirichlet character modulo $N$.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $-\frac{L'}{L}(s,\chi)$ is meromorphic on $\C$. Its poles are simple and lie exactly at the zeros and poles of $L(s,\chi)$: the residue is $-m$ at a zero of order $m$ and $+m$ at a pole of order $m$.
+\item $-\frac{\zeta'}{\zeta}(s)=\frac1{s-1}-\gamma+O(s-1)$ as $s\to1$, and $\frac{\zeta'}{\zeta}(0)=\log2\pi$.
+\item If $\chi$ is not principal, $-\frac{L'}{L}(s,\chi)$ is holomorphic at $s=1$. If $\chi_0$ is the principal character modulo $N$, then $-\frac{L'}{L}(s,\chi_0)=-\frac{\zeta'}{\zeta}(s)-\sum_{p\mid N}\frac{\log p}{p^s-1}$, and the finite sum has poles only on $\Re s=0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) If $L(s)=(s-\rho)^mh(s)$ near $\rho$ with $h(\rho)\ne0$ (a pole if $m<0$), then $L'/L=m/(s-\rho)+h'/h$. (b) $\zeta(s)=\frac1{s-1}\bigl(1+\gamma(s-1)+O((s-1)^2)\bigr)$; take the logarithmic derivative. The functional equation gives $\zeta(0)=-\frac12$ and $\zeta'(0)=-\frac12\log2\pi$. (c) $L(1,\chi)\ne0$ (Theorem~\ref{thm:fe}(c)); and $L(s,\chi_0)=\zeta(s)\prod_{p\mid N}(1-p^{-s})$ with $\frac d{ds}\log(1-p^{-s})=\frac{\log p}{p^s-1}$, where $p^s=1$ exactly for $s\in\frac{2\pi i}{\log p}\Zz$.
+\end{proof}
+\meta{prop:log-derivative}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{davenport}}
+
+The residues of the logarithmic derivative give the explicit formula (Section~\ref{sec:primes-explicit}) and, through the argument principle, the count of zeros (Chapter~\ref{ch:p-statement}). The positivity of the coefficients excludes zeros: for $\sigma>1$, $-\Re\frac{\zeta'}{\zeta}(\sigma+it)=\sum_n\Lambda(n)n^{-\sigma}\cos(t\log n)$, and $3+4\cos\phi+\cos2\phi=2(1+\cos\phi)^2\ge0$ gives
+\[
+-3\frac{\zeta'}{\zeta}(\sigma)-4\Re\frac{\zeta'}{\zeta}(\sigma+it)-\Re\frac{\zeta'}{\zeta}(\sigma+2it)\ge0 .
+\]
+If $\zeta(1+it)=0$ with order $m\ge1$ and $t\ne0$, then by (a) and (b) the left side is at most $\frac{3-4m}{\sigma-1}+O(1)$ as $\sigma\downarrow1$, which tends to $-\infty$. This proves $\zeta(s)\ne0$ on $\Re s=1$; combined with the partial fractions of the Hadamard product it gives the zero-free region of Theorem~\ref{thm:zero-free-zeta}. In these terms the Riemann Hypothesis says that $-\frac{\zeta'}{\zeta}(s)-\frac1{s-1}$ is holomorphic on $\Re s>\frac12$; by instance~(i) above, $\int_1^\infty(\psi(x)-x)x^{-s-1}dx=-\frac{\zeta'(s)}{s\,\zeta(s)}-\frac1{s-1}$, which ties the hypothesis to the error $\psi(x)-x$ (Theorem~\ref{thm:rh-prime-error}).
+
+\section{Smoothed sums over primes}\label{sec:primes-smoothed}
+
+\begin{definition}\label{def:smoothed-sum}
+Let $k$ be a function on $[1,\infty)$, extended by $0$ to $(0,1)$. The \emph{smoothed sum over primes} with weight $k$ is $H_k(x)=\sum_{n\ge1}\Lambda(n)\,k(x/n)$, and its \emph{kernel} is $K(s)=\int_1^\infty k(u)u^{-s-1}\,du$.
+\end{definition}
+\meta{def:smoothed-sum}{std}{third}{nt}{}{(background; not part of the formal chain)}{}
+
+The substitution $x=nu$ gives $\int_1^\infty k(x/n)x^{-s-1}\,dx=n^{-s}K(s)$, so by Proposition~\ref{prop:lambda-identities}(b), on a half-plane where both sides converge,
+\[
+\int_1^\infty H_k(x)\,x^{-s-1}\,dx=-\frac{\zeta'}{\zeta}(s)\,K(s).
+\]
+By Mellin inversion $H_k(x)=\frac1{2\pi i}\int_{(c)}-\frac{\zeta'}{\zeta}(s)K(s)x^s\,ds$, and a zero $\rho$ of order $m$ contributes $-mK(\rho)x^\rho$. The four usual weights are listed in Table~\ref{tab:smoothed-weights}; the second column comes from partial summation, and for the ramp, $\int_1^\infty(u-1)u^{-s-1}\,du=\frac1{s-1}-\frac1s$ for $\Re s>1$.
+
+\begin{table}[ht]
+\centering\small
+\caption{Smoothed sums over primes; $\beta\in(0,1)$ stands for a hypothetical real zero.}\label{tab:smoothed-weights}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+weight $k(u)$ & $H_k(x)$ & $K(s)$ & term of a zero $\rho$ & sign at $\beta$\\
+\midrule
+$1$ (truncation) & $\psi(x)$ & $1/s$ & $-x^\rho/\rho$ & negative\\
+$\log u$ (Cesàro) & $\int_1^x\psi(t)\,dt/t$ & $1/s^2$ & $-x^\rho/\rho^2$ & negative\\
+$1-u^{-1}$ (Riesz) & $\frac1x\int_1^x\psi(t)\,dt$ & $1/(s(s+1))$ & $-x^\rho/(\rho(\rho+1))$ & negative\\
+$u-1$ (ramp) & $x\int_1^x\psi(t)\,dt/t^2$ & $1/(s(s-1))$ & $x^\rho/(\rho(1-\rho))$ & positive\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The weights differ in four respects. \emph{Convergence}: there are about $\frac T{2\pi}\log\frac T{2\pi}$ zeros below height $T$, so $\sum_\rho1/|\rho|$ diverges while $\sum_\rho1/|\rho|^2$ converges; the zero sum of $\psi$ converges only conditionally, the other three absolutely. \emph{Regularity}: $\psi$ jumps at prime powers, the other sums are continuous, and the ramp sum has derivative $\sum_{n\le x}\Lambda(n)/n=\log x+O(1)$ between integers. \emph{Main term}: for the ramp, the poles at $s=1$ of the kernel and of $-\zeta'/\zeta$ form a double pole with residue $x\log x-(1+\gamma)x$; subtracting it gives the function $G$ of Definition~\ref{def:G}. \emph{Sign}: the ramp and Riesz weights are equally smooth and differ only in where the second pole of the kernel sits, at $s=1$ or at $s=-1$. With the pole at $s=1$ the term $x^\beta/(\beta(1-\beta))$ of a real zero is positive, so a real zero pushes the ramp sum up and an upper bound can exclude it; with the other weights one would need a lower bound. For $\zeta$, which has no real zeros in $(0,1)$, this does not matter; for real characters and positive combinations it is what the one-sided criterion of Chapter~\ref{ch:landau} needs. So $(x/n-1)_+$ and $(1-n/x)_+$, which differ by the factor $x/n$, must not be confused. Smoothing does not change the strength of the problem (Section~\ref{sec:explicit}).
+
+\section{The explicit formula}\label{sec:primes-explicit}
+
+Below, $\rho$ runs over the non-trivial zeros of $\zeta$ with multiplicity, and $\psi_0(x)=\frac12\bigl(\psi(x^+)+\psi(x^-)\bigr)$.
+
+\begin{theorem}[explicit formulas]\Std\label{thm:explicit-formula}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item (Riemann--von Mangoldt) For $x>1$,
+\[
+\psi_0(x)=x-\lim_{T\to\infty}\sum_{|\Im\rho|<T}\frac{x^\rho}\rho-\log2\pi-\frac12\log\bigl(1-x^{-2}\bigr).
+\]
+\item (truncated form) For $x\ge2$ and $T\ge2$, with an absolute implied constant,
+\[
+\psi(x)=x-\sum_{|\Im\rho|<T}\frac{x^\rho}\rho+O\Bigl(\frac xT\log^2(xT)+\log x\Bigr).
+\]
+\item (smoothed form) For $x\ge1$, with an absolutely convergent sum over zeros,
+\[
+G(x)=\log2\pi+\sum_\rho\frac{x^\rho}{\rho(1-\rho)}-\sum_{k\ge1}\frac{x^{-2k}}{2k(2k+1)}.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Sketch]
+(c) The ramp sum $S(x)=\sum_{n\le x}\Lambda(n)(x/n-1)$ is continuous and its transform $-\frac{\zeta'}{\zeta}(s)\frac1{s(s-1)}$ is $O(|s|^{-2})$ on $\Re s=2$, so $S(x)=\frac1{2\pi i}\int_{(2)}-\frac{\zeta'}{\zeta}(s)\frac{x^s}{s(s-1)}\,ds$ with an absolutely convergent integral. Move the line to $\Re s=-(2K+1)$, $K\in\Zz_{>0}$, with horizontal sides at heights $T_j\to\infty$ at distance $\ge c_0/\log T_j$ from all ordinates. There $\zeta'/\zeta=O(\log^2T_j)$ for $-1\le\sigma\le2$ (Hadamard product and count of zeros) and $O(\log(|s|+2))$ for $\sigma\le-1$ away from the trivial zeros (functional equation), so with the factor $T_j^{-2}$ the horizontal integrals tend to $0$; the left vertical integral is $O(x^{-2K-1}K^{-1}\log K)\to0$. The residues are: $x\log x-(1+\gamma)x$ at $s=1$, from $-\frac{\zeta'}{\zeta}(s)=\frac1{s-1}-\gamma+\dots$ and $\frac{x^s}{s(s-1)}=x\bigl(\frac1{s-1}+\log x-1+\dots\bigr)$; $\frac{\zeta'}{\zeta}(0)=\log2\pi$ at $s=0$, where the kernel has residue $-1$; $m\,x^\rho/(\rho(1-\rho))$ at a zero of order $m$; and $-x^{-2k}/(2k(2k+1))$ at $-2k$. Since $|\rho(1-\rho)|\gg|\rho|^2$ and $\sum_\rho|\rho|^{-2}<\infty$, the zero sum converges absolutely.
+
+(a), (b) The same path with the kernel $1/s$. The vertical integral no longer converges absolutely, and one uses the truncated Perron formula: with $a=1+1/\log x$, $\psi(x)$ differs from $\frac1{2\pi i}\int_{a-iT}^{a+iT}-\frac{\zeta'}{\zeta}(s)\frac{x^s}s\,ds$ by $O\bigl(\frac xT\log^2(xT)+\log x\bigr)$. The residues are $x$, $-\log2\pi$, $-m\,x^\rho/\rho$ and $x^{-2k}/(2k)$, and the horizontal sides contribute $O\bigl(\frac xT\log^2T\bigr)$. This gives (b); letting $T\to\infty$ gives (a), where at a jump the Perron integral converges to the average of the one-sided limits.
+\end{proof}
+\meta{thm:explicit-formula}{std}{third}{nt}{}{(background; the truncated form for characters is input (C4) of Theorem~\ref{thm:classical-inputs})}{\cite[Ch.~17]{davenport}; \cite{riemann1859}; \cite{vonmangoldt1895}; \cite{ingham1932}}
+
+The main term $x$ comes from the pole of $\zeta$; a zero $\rho$ contributes a wave of amplitude $x^{\Re\rho}/|\rho|$ oscillating in $\log x$ with frequency $\Im\rho$; and $-\frac12\log(1-x^{-2})=\sum_kx^{-2k}/(2k)>0$ comes from the trivial zeros. The jumps of $\psi$ are built from infinitely many waves, which is why the zero sum in (a) converges only conditionally. The constant terms of (a) and (c) have opposite signs because the kernel $1/(s(s-1))$ has residue $-1$ at $s=0$. For a primitive character $\chi$ modulo $q>1$, $\psi(x,\chi)$ has a formula of the same shape over the zeros of $L(s,\chi)$, without the main term $x$, and the terms from $s=0$ and the trivial zeros depend on the parity of $\chi$. Under the Riemann Hypothesis (c) gives $G(x)=\log2\pi+O(\sqrt x)$, which explains the exponent $\frac12$ in the target of the argument (Section~\ref{sec:explicit}).
+
+\emph{Example.} At $x=1$ formula (c) can be checked by hand: $G(1)=1+\gamma$, while $\sum_\rho\frac1{\rho(1-\rho)}=2+\gamma-\log4\pi$ and $\sum_{k\ge1}\frac1{2k(2k+1)}=1-\log2$ give $\log2\pi+(2+\gamma-\log4\pi)-(1-\log2)=1+\gamma$. The two kinds of zero sum also converge at different speeds. At $x=10^6$ the first pair of zeros $\frac12\pm14.134725\,i$ contributes about $8.78$ to (c); with the first $100$ pairs the right side is $11.045$, with $1000$ pairs $11.036$, against $G(10^6)\approx11.040$. For (a) at $x=34.5$, where $\psi(34.5)=\log\operatorname{lcm}(1,\dots,34)\approx32.604$, the first $10$, $100$, $1000$ pairs give $32.130$, $32.484$, $32.614$: the terms decay only like $1/|\rho|$.
+
+\section{The prime number theorem}\label{sec:primes-pnt}
+
+Let $\mathrm{li}(x)$ be the principal value of $\int_0^xdt/\log t$.
+
+\begin{theorem}[prime number theorem, with de la Vallée Poussin's error term]\Std\label{thm:pnt}
+There is $c>0$ such that for $x\ge2$
+\[
+\psi(x)=x+O\bigl(xe^{-c\sqrt{\log x}}\bigr),\qquad\theta(x)=x+O\bigl(xe^{-c\sqrt{\log x}}\bigr),\qquad\pi(x)=\mathrm{li}(x)+O\bigl(xe^{-c\sqrt{\log x}}\bigr).
+\]
+\end{theorem}
+\begin{proof}[Sketch]
+By Theorem~\ref{thm:zero-free-zeta}(a) there is $c_0>0$ with $\Re\rho\le1-c_0/\log(|\Im\rho|+2)$ for every zero. Use Theorem~\ref{thm:explicit-formula}(b) with $2\le T\le x$. There are $O(\log(t+2))$ zeros with ordinate in $[t,t+1]$ and none with $|\Im\rho|<14$, so $\sum_{|\Im\rho|<T}1/|\rho|\ll\log^2T$; and each $|x^\rho|\le x\exp(-c_0\log x/\log(T+2))$. With $T=\exp(\sqrt{\log x})$ the truncation error is $O(x\log^2x\,e^{-\sqrt{\log x}})$ and the zero sum is $O(x\log x\,e^{-(c_0/2)\sqrt{\log x}})$, so every $c<\min(1,c_0/2)$ works for $\psi$. Then $\psi-\theta=O(\sqrt x)$. For $\pi$, insert $\theta(t)=t+E(t)$ into instance~(iii) of partial summation: the main terms are $\frac x{\log x}+\int_2^x\frac{dt}{\log^2t}=\mathrm{li}(x)+O(1)$, and the error is estimated separately on $[2,\sqrt x]$ and $[\sqrt x,x]$, at the cost of a smaller~$c$.
+\end{proof}
+\meta{thm:pnt}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{hadamard1896}; \cite{vallee-poussin1896}; \cite{vallee-poussin1899}; \cite{davenport}}
+
+The error $e^{-c\sqrt{\log x}}$ is smaller than any negative power of $\log x$ but larger than any negative power of $x$. The best known error, $\exp\bigl(-c(\log x)^{3/5}(\log\log x)^{-1/5}\bigr)$, comes from the zero-free region of Korobov and Vinogradov (Theorem~\ref{thm:zero-free-zeta}(b)). For $\psi(x)\sim x$ alone, $\zeta(1+it)\ne0$ and a Tauberian argument (Wiener--Ikehara, or Newman's contour integral \cite{newman1980}) suffice. Since the known zero-free regions shrink to $\Re s=1$ with the height, the unconditional error never reaches a negative power of $x$; its size is governed by the supremum of the real parts of the zeros (Theorem~\ref{thm:rh-prime-error}). By the prime number theorem $G(x)=o(x)$. For Dirichlet characters, where a possible exceptional zero needs separate treatment, the same argument gives the prime number theorem in arithmetic progressions (Chapter~\ref{ch:p-grh}). The approximation $\mathrm{li}(x)$ is far better than $x/\log x$: at $x=10^8$ their relative errors are $1.3\times10^{-4}$ and $5.8\times10^{-2}$.
+
+\section{The Guinand--Weil explicit formula}\label{sec:primes-guinand-weil}
+
+Replacing the single weight by a class of test functions, and writing the zero side and the prime side symmetrically, gives the explicit formula of Guinand and Weil. Write the non-trivial zeros as $\rho=\frac12+i\gamma_\rho$; in general $\gamma_\rho\in\C$, and the Riemann Hypothesis says that every $\gamma_\rho$ is real.
+
+\begin{theorem}[Guinand--Weil explicit formula]\Std\label{thm:guinand-weil}
+Let $h$ be an even function that, for some $\delta>0$, is holomorphic in the strip $|\Im r|\le\frac12+\delta$ and satisfies $h(r)\ll(1+|r|)^{-1-\delta}$ there. Put $g(u)=\frac1{2\pi}\int_\R h(r)e^{-iru}\,dr$, so that $h(r)=\int_\R g(u)e^{iru}\,du$. Then, with zeros counted with multiplicity and the left side absolutely convergent,
+\[
+\sum_\rho h(\gamma_\rho)=h\bigl(\tfrac i2\bigr)+h\bigl(-\tfrac i2\bigr)-g(0)\log\pi+\frac1{2\pi}\int_\R h(r)\,\frac{\Gamma'}{\Gamma}\Bigl(\frac14+\frac{ir}2\Bigr)dr-2\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\,g(\log n).
+\]
+\end{theorem}
+\begin{proof}[Sketch]
+Put $H(s)=h(-i(s-\frac12))$, so $H(1-s)=H(s)$, and let $\xi(s)=\frac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$, which is entire, vanishes exactly at the non-trivial zeros and satisfies $\xi(1-s)=\xi(s)$. Integrate $\frac1{2\pi i}\frac{\xi'}{\xi}H$ around the rectangle with sides $\Re s=-\eta$, $\Re s=1+\eta$ ($0<\eta<\delta$) and $\Im s=\pm T_j$; the horizontal integrals tend to $0$, and reflecting the left side by $s\mapsto1-s$ gives $\sum_\rho h(\gamma_\rho)=\frac2{2\pi i}\int_{(1+\eta)}\frac{\xi'}{\xi}H\,ds$, where $\frac{\xi'}{\xi}(s)=\frac1s+\frac1{s-1}-\frac12\log\pi+\frac12\frac{\Gamma'}{\Gamma}(\frac s2)+\frac{\zeta'}{\zeta}(s)$. Expanding $\zeta'/\zeta=-\sum\Lambda(n)n^{-s}$ and moving each term to $\Re s=\frac12$ gives the prime term. Moving the other parts to $\Re s=\frac12$ gives the archimedean term and $-g(0)\log\pi$; the part $\frac1s+\frac1{s-1}$ crosses the pole at $s=1$, giving $2H(1)=h(\frac i2)+h(-\frac i2)$, and its remaining integral vanishes by oddness in $r$.
+\end{proof}
+\meta{thm:guinand-weil}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{guinand1948}; \cite{weil1952}; \cite{iwaniec-kowalski2004}; \cite{rudnick-sarnak1996}}
+
+The hypotheses hold for every smooth, even, compactly supported $g$. The formula is a Fourier duality: the ordinates $\gamma_\rho$ are measured with $h$, the logarithms $\log n$ with $g$; if $g$ is supported in $(-\log2,\log2)$ the prime term vanishes. If $g=k*\tilde k$ with $\tilde k(u)=k(-u)$ for a real $k$ of compact support, then $h=|\hat k|^2\ge0$ on $\R$, so under the Riemann Hypothesis the left side is non-negative; the converse is Weil's criterion (Section~\ref{sec:equiv-weil}). For a curve $C$ over $\F_q$ the formula of the same shape is the Lefschetz trace formula $\#C(\F_{q^n})=q^n+1-\sum_i\alpha_i^n$ (Chapter~\ref{ch:p-function-field}).
+
+Theorem~\ref{thm:explicit-formula}(c) is the case $h(r)=\sqrt x\cos(r\log x)/(\frac14+r^2)$, just outside this class: its poles at $r=\pm\frac i2$ give the main term of $G$ and the constant $\log2\pi$. The argument studied in this book uses only this test function, through the poles and residues of its Mellin transform (Chapter~\ref{ch:landau}).
+
+\Concepts{von-mangoldt-function,chebyshev-functions,partial-summation,mertens-estimates,log-derivative-l,smoothed-prime-sums,explicit-formula,prime-number-theorem,guinand-weil-explicit-formula}
