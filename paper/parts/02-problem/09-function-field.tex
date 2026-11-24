@@ -2,9 +2,28 @@
 
 For curves over finite fields the zeta function is a rational function, and the analogue of the Riemann Hypothesis is a theorem. This chapter presents the analogy: the Hasse–Weil bound, the Weil conjectures and the ideas behind Stepanov's elementary proof.
 
+We derive the zeta function of a curve from the Riemann--Roch theorem, prove Weil's theorem by intersection theory and deduce Weil's bound for character sums; then we describe étale cohomology, the trace formula, the Weil conjectures and the distribution of Frobenius angles in a family. Stepanov's elementary proof of the point bound is given in full in Chapter~\ref{ch:stepanov}, which uses Section~\ref{sec:bg-curves}. The trace formula is the counterpart of the explicit formula (Section~\ref{sec:primes-guinand-weil}), the intersection-theoretic proof that of Weil's positivity criterion (Section~\ref{sec:equiv-weil}), and the Frobenius spectrum is the model for the spectral approach of Chapter~\ref{ch:p-approaches}. The running example is the cubic $E\colon y^2=x^3+x$ over $\F_5$.
+
 \section{Curves over finite fields}\label{sec:bg-curves}
 
 A standard reference for this section is \cite{bombieri1974}. Let $X$ be a smooth projective geometrically irreducible curve of genus $g$ over $\F_q$. Its zeta function $Z(X,T)=\exp\bigl(\sum_{r\ge1}\#X(\F_{q^r})T^r/r\bigr)$ is a rational function $P(T)/((1-T)(1-qT))$ with $P$ of degree $2g$. Weil's theorem, the Riemann hypothesis for $X$, says that the roots of $P$ have absolute value $q^{-1/2}$; it is equivalent to the bounds $|\#X(\F_{q^r})-q^r-1|\le2gq^{r/2}$ for all $r$.
+
+Smoothness gives local parameters and well-defined orders of zeros and poles; projectivity includes the points at infinity of an affine equation; for a smooth curve, geometric irreducibility is the same as geometric connectedness. Write $N_r=\#X(\F_{q^r})$. Over $\overline\F_q$ raising coordinates to the $q$-th power is the Frobenius map, and its $r$-th iterate fixes exactly $X(\F_{q^r})$, because the roots of $u^{q^r}=u$ are the elements of that field. Every geometric point is defined over a finite extension, so its orbit is finite. An orbit of length $d$ is a \emph{closed point} $P$ of degree $\deg P=d$, with residue field $\kappa(P)\cong\F_{q^d}$, and it contributes $d$ points to $N_r$ exactly when $d\mid r$. So if $B_d$ is the number of closed points of degree $d$,
+\begin{equation}\label{eq:ff-orbits}
+N_r=\sum_{d\mid r}dB_d .
+\end{equation}
+In reverse, $B_1=N_1$ and $B_2=(N_2-N_1)/2$. The genus $g$ is the dimension of the space of global regular differentials: $\mathbb P^1$ has genus $0$, a smooth plane cubic genus $1$.
+
+\begin{definition}\label{def:ff-divisors}
+A \emph{divisor} on $X$ is a finite formal sum $D=\sum_Pn_PP$ of closed points with $n_P\in\Zz$; its degree is $\deg D=\sum_Pn_P\deg P$, and $D\ge0$ (\emph{effective}) means $n_P\ge0$ for all $P$. For a rational function $f\ne0$, $\operatorname{div}(f)$ is its divisor of zeros minus poles, and
+\[
+L(D)=\{0\}\cup\{f\in\F_q(X)^\times:\operatorname{div}(f)+D\ge0\},\qquad\ell(D)=\dim_{\F_q}L(D)=\dim H^0(X,\mathcal O(D)).
+\]
+A \emph{canonical divisor} $K$ is the divisor of a non-zero rational differential.
+\end{definition}
+\meta{def:ff-divisors}{std}{third}{nt}{}{(background; not part of the formal chain)}{}
+
+Positive $n_P$ allow poles up to order $n_P$, negative $n_P$ demand zeros. A principal divisor has degree $0$, so $L(D)=0$ if $\deg D<0$.
 
 \begin{theorem}[Riemann--Roch]\Std\label{thm:riemann-roch}
 For a divisor $D$ on $X$ and a canonical divisor $K$,
@@ -15,6 +34,164 @@ in particular $\dim H^0(X,\mathcal O(D))=\deg D+1-g$ if $\deg D>2g-2$.
 \end{theorem}
 \meta{thm:riemann-roch}{std}{third}{nt}{}{(motivation; not part of the formal chain)}{\A~\S3.1}
 
+The theorem compares two computations of the Euler characteristic $\chi(D)=h^0(D)-h^1(D)$ of $\mathcal O(D)$. For a closed point $P$ the quotient $\mathcal O(D+P)/\mathcal O(D)$ is supported at $P$ and is one-dimensional over $\kappa(P)$, so the cohomology sequence gives $\chi(D+P)=\chi(D)+\deg P$, and hence $\chi(D)=\deg D+\chi(0)$. Duality gives $h^1(D)=\ell(K-D)$; geometric connectedness gives $h^0(0)=1$, and duality $h^1(0)=g$. Taking $D=K$ gives $\deg K=2g-2$, so $L(K-D)=0$ when $\deg D>2g-2$ \cite{hartshorne1977,stichtenoth2009}.
+
 The Frobenius $F\colon X\to X$ fixes exactly the $\F_q$-points; Stepanov's auxiliary functions are polynomials in functions $f$ and $f\circ F=f^q$ (Chapter~\ref{ch:stepanov}).
 
-\Expansion{curves-over-finite-fields,riemann-roch-curves,zeta-function-of-curve,hasse-weil-bound,weil-bound-character-sums,etale-cohomology-basics,grothendieck-lefschetz-trace,weil-conjectures,katz-equidistribution}{the English pages of the website chapter \cid{p-function-field}, to be condensed.}
+\emph{Example.} Over $\F_5$, $x^3+x=x(x^2+1)$ has the distinct roots $0,2,3$, so $E\colon y^2=x^3+x$ has no singular affine point; at infinity $Y^2Z=X^3+XZ^2$ has the single point $O=[0:1:0]$, where the derivative in $Z$ is $1$. So $E$ is smooth of genus $1$. At $x=0,1,2,3,4$ the right side is $0,2,0,0,3$; neither $2$ nor $3$ is a square in $\F_5$, so $N_1=3+1=4$. If $w^2=2$ in $\F_{25}$, then $w^5=4w=-w$, so Frobenius exchanges $(1,w)$ and $(1,-w)$: together they are one closed point of degree $2$. Since $g=1$, $\ell(mO)=m$ for $m\ge1$. In the chart $Y=1$, with $u=X/Y$ and $v=Z/Y$, the equation reads $v=u^3+uv^2$; $u$ is a local parameter at $O$ and $v$ vanishes to order $3$, so $x=u/v$ and $y=1/v$ have poles of orders $2$ and $3$. Functions with distinct pole orders are independent, so $1,x,y$ is a basis of $L(3O)$, while $L(O)$ contains only the constants. On $\mathbb P^1$ the same pole budget $3\infty$ gives the polynomials of degree at most $3$, of dimension $4$: the dimensions differ by the genus.
+
+\section{The zeta function of a curve}\label{sec:ff-zeta}
+
+As formal power series,
+\[
+Z(X,T)=\exp\Bigl(\sum_{r\ge1}N_r\frac{T^r}r\Bigr)=\prod_{P\ \mathrm{closed}}\bigl(1-T^{\deg P}\bigr)^{-1}.
+\]
+Indeed the logarithm of the factor at $P$ is $\sum_{k\ge1}T^{k\deg P}/k$, and $r$ times the coefficient of $T^r$ in the sum of these is $\sum_{d\mid r}dB_d=N_r$ by \eqref{eq:ff-orbits}. Expanding the factors as geometric series instead shows that the coefficient $a_n$ of $T^n$ is the number of effective divisors of degree $n$. In the variable $T=q^{-s}$ the factor at $P$ is $(1-(q^{\deg P})^{-s})^{-1}$, of the same form as the Euler factor of a prime ideal of a number field.
+
+\begin{theorem}[rationality and functional equation]\Std\label{thm:ff-zeta}
+$Z(X,T)=P(T)/((1-T)(1-qT))$, where $P\in\Zz[T]$ has degree $2g$, $P(0)=1$ and
+\[
+P(T)=q^gT^{2g}P\Bigl(\frac1{qT}\Bigr).
+\]
+If $P(T)=\prod_{j=1}^{2g}(1-\alpha_jT)$, then $N_r=q^r+1-\sum_j\alpha_j^r$ for every $r\ge1$, and $\alpha\mapsto q/\alpha$ permutes the $\alpha_j$ with multiplicity.
+\end{theorem}
+\begin{proof}
+Two facts are used: $X$ has a divisor class of degree $1$ over $\F_q$, and the group of degree-zero divisor classes over $\F_q$ is finite, of order $h$, say. The first holds because the Picard variety of degree $1$ is a torsor under the Jacobian, so it has a point over the finite field, and that point is a divisor class because the Brauer group of a finite field vanishes; the second because the Jacobian has finitely many rational points. So there are $h$ classes in every degree. The effective divisors in the class of $D$ are the $D+\operatorname{div}(f)$ with $f\in L(D)\setminus0$ up to constants, so $a_n=\sum_{[D]}(q^{\ell(D)}-1)/(q-1)$, summed over the $h$ classes of degree $n$, and $a_n=0$ for $n<0$. Theorem~\ref{thm:riemann-roch} in the form $q^{\ell(D)}=q^{n+1-g}q^{\ell(K-D)}$ and the bijection $[D]\mapsto[K-D]$ from degree $n$ to degree $2g-2-n$ give, for every $n\in\Zz$,
+\[
+a_n=q^{n+1-g}a_{2g-2-n}+\frac h{q-1}\bigl(q^{n+1-g}-1\bigr).
+\]
+The coefficients of $P(T)=(1-T)(1-qT)Z(X,T)$ are the integers $p_n=a_n-(q+1)a_{n-1}+qa_{n-2}$. On substitution the constant and the terms proportional to $q^n$ cancel, and $p_n=q^{n-g}p_{2g-n}$. As $p_n=0$ for $n<0$, this gives $p_n=0$ for $n>2g$ and $p_{2g}=q^gp_0=q^g$: rationality, the degree and the functional equation. The formula for $N_r$ follows by comparing the logarithms of $\prod_j(1-\alpha_jT)/((1-T)(1-qT))$ and of $Z(X,T)$, and the functional equation says that the inverse roots of $P$ are the $q/\alpha_j$.
+\end{proof}
+\meta{thm:ff-zeta}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{weil1948}; \cite{stichtenoth2009}; \cite{hartshorne1977}}
+
+The numerator records how the counts on $X$ deviate from those of $\mathbb P^1$, through powers of finitely many complex numbers; so a square-root bound for $N_r$ is exactly a statement about zeros.
+
+\emph{Example.} For $\mathbb P^1$, $N_r=q^r+1$ and $P=1$; at $q=5$, $Z(\mathbb P^1,T)=1+6T+31T^2+156T^3+\cdots$. The coefficient $31$ counts effective divisors of degree $2$: the $6$ rational points taken two at a time with repetition give $21$, and there are $(26-6)/2=10$ closed points of degree $2$. For $E$ over $\F_5$, each class of degree $1$ has a unique effective representative because $g=1$, so $h=N_1=4$; a class of degree $2$ has $\ell=2$, hence $(25-1)/(5-1)=6$ effective divisors, and $a_2=24$. With $a_0=1$ and $a_1=4$ this gives $p_1=4-6=-2$ and $p_2=24-6\cdot4+5=5$, so $P_E(T)=1-2T+5T^2$.
+
+\section{The Hasse--Weil bound}\label{sec:ff-hasse-weil}
+
+\begin{theorem}[Hasse, Weil]\Std\label{thm:hasse-weil}
+For every $r\ge1$, $|N_r-(q^r+1)|\le2gq^{r/2}$. Equivalently, every inverse root $\alpha_j$ of $P$ has $|\alpha_j|=\sqrt q$.
+\end{theorem}
+\begin{proof}[Sketch]
+\emph{Equivalence.} If all $|\alpha_j|=\sqrt q$, the bound follows from Theorem~\ref{thm:ff-zeta} by the triangle inequality. Conversely, the bound makes $\sum_{r\ge1}\bigl(\sum_j\alpha_j^r\bigr)T^r=\sum_j\alpha_jT/(1-\alpha_jT)$ holomorphic in $|T|<q^{-1/2}$. Repeated inverse roots add up in the coefficient of the same pole and cannot cancel, so $|\alpha_j|\le\sqrt q$, and the pairing $\alpha\leftrightarrow q/\alpha$ gives the reverse inequality.
+
+\emph{The bound.} Work on the surface $X\times X$ over $\overline\F_q$ and put $Q=q^r$. Let $H=X\times\{P\}$ and $V=\{P\}\times X$ be fibres, $\Delta$ the diagonal and $\Gamma$ the graph of the $Q$-power Frobenius. Then $\Gamma\cdot\Delta=N_r$, each intersection having multiplicity one because Frobenius has zero differential and the identity has the identity. Moreover $H^2=V^2=0$, $H\cdot V=1$, $\Gamma\cdot H=Q$, $\Gamma\cdot V=1$, $\Delta^2=2-2g$, and $\Gamma^2=Q(2-2g)$ because the normal bundle of $\Gamma$ is the Frobenius pull-back of the tangent bundle. The classes $D=\Gamma-H-QV$ and $E_0=\Delta-H-V$ are orthogonal to both fibres, and
+\[
+D^2=-2gQ,\qquad E_0^2=-2g,\qquad D\cdot E_0=N_r-Q-1 .
+\]
+By the index theorem for surfaces the intersection form is negative semi-definite orthogonally to the ample class $H+V$, and the Cauchy--Schwarz inequality for its negative gives $(N_r-Q-1)^2\le D^2E_0^2=4g^2Q$.
+\end{proof}
+\meta{thm:hasse-weil}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{hasse1936}; \cite{weil1948}; \cite{hartshorne1977}; \cite{bombieri1974}}
+
+In the variable $T=q^{-s}$ the condition $|\alpha_j|=\sqrt q$ is $\Re s=\frac12$. In the proof the fibre parts $H+QV$ of $\Gamma$ and $H+V$ of $\Delta$ meet in $Q+1$ points, and the whole error comes from the orthogonal parts; $D^2$ grows linearly in $Q$ while $E_0^2$ is fixed, which produces $\sqrt Q$. A second proof starts from the point count: Stepanov's auxiliary function gives $N_1\le q+(2g+1)\sqrt q$ when $q=q_0^2$ with $q_0>(g+1)^2$ (Theorem~\ref{thm:stepanov}), covers give a lower bound, and rationality recovers $|\alpha_j|=\sqrt q$ as in the equivalence above. That proof is in Chapter~\ref{ch:stepanov}.
+
+\emph{Example.} For $E$ over $\F_5$, $N_1=4$, so the inverse roots have sum $5+1-4=2$ and, by the functional equation, product $5$: they are $1\pm2i$, of modulus $\sqrt5$. The sum of their squares is $2^2-2\cdot5=-6$, so $N_2=25+1+6=32$ and $|N_2-26|=6\le10$; by \eqref{eq:ff-orbits} $E$ has $(32-4)/2=14$ closed points of degree $2$.
+
+\section{Weil's bound for character sums}\label{sec:ff-char-sums}
+
+Let $q$ be odd and $\eta$ the quadratic character of $\F_q^\times$, extended by $\eta(0)=0$. Taking absolute values term by term bounds a character sum over $\F_q$ only by $q$; the point bound gives $\sqrt q$.
+
+\begin{theorem}[Weil]\Std\label{thm:weil-char-sums}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item If $f\in\F_q[x]$ is squarefree of degree $d\ge1$, then $\bigl|\sum_{x\in\F_q}\eta(f(x))\bigr|\le(d-1)\sqrt q$.
+\item If $\psi$ is a non-trivial additive character of $\F_q$ and $f\in\F_q[x]$ has degree $d$ with $1\le d<p=\operatorname{char}\F_q$, then $\bigl|\sum_{x\in\F_q}\psi(f(x))\bigr|\le(d-1)\sqrt q$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof of (a)]
+For each $x$ the equation $y^2=f(x)$ has $1+\eta(f(x))$ solutions. Let $C$ be the smooth projective completion of this curve and $n_\infty$ the number of its rational points above $x=\infty$; then $\#C(\F_q)=q+n_\infty+S$, where $S$ is the sum. The projection to $x$ has degree $2$; its branch points are the $d$ geometric roots of $f$ and, when $d$ is odd, the point at infinity. The ramification is tame in odd characteristic, and the ramification formula gives $2g=d-1$ for odd $d$ and $2g=d-2$ for even $d$. For odd $d$ there is one point above infinity and it is rational, so $S=\#C(\F_q)-q-1$, and Theorem~\ref{thm:hasse-weil} gives $|S|\le2g\sqrt q=(d-1)\sqrt q$. For $d=2m$ put $t=1/x$ and replace $y$ by $t^my$; at $t=0$ the square of the new coordinate is the leading coefficient of $f$, so $n_\infty\in\{0,2\}$ and $|S|\le(d-2)\sqrt q+1\le(d-1)\sqrt q$.
+\end{proof}
+\meta{thm:weil-char-sums}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{weil1948}; \cite{lidl-niederreiter1997}; \cite{iwaniec-kowalski2004}}
+
+Part (b) uses the cohomology of the next two sections: the cover $z^p-z=f(x)$ gives a rank-one sheaf on the affine line, ramified only at infinity with wild conductor index $d$, whose $H^1_c$ has dimension $d-1$ while the other degrees vanish; the weighted trace formula (Theorem~\ref{thm:ff-trace}) writes the sum through $d-1$ eigenvalues of modulus at most $\sqrt q$.
+
+Point counting also gives an exact identity: if $a\ne b$, then $\sum_x\eta((x-a)(x-b))=-1$, because with $u=2x-a-b$, $v=2y$ the curve $y^2=(x-a)(x-b)$ becomes $(u-v)(u+v)=(a-b)^2\ne0$, which has $q-1$ affine points. If $a=b$ the sum is $q-1$: distinct translates of $\eta$ are nearly orthogonal. Chapter~\ref{ch:primes} needs cancellation of a related kind in character averages over primes.
+
+For $E$, $\sum_{x\in\F_5}\eta(x^3+x)=0-1+0+0-1=-2$, and adding the five constant contributions and the point at infinity recovers $N_1=4$.
+
+\section{Étale cohomology}\label{sec:ff-etale}
+
+In higher dimension one needs vector spaces that carry the inverse roots, and over a finite field there is no complex topology. \emph{Étale cohomology} defines covers and local sections by algebraic maps \cite{sga4,milne1980}. A morphism is étale if it is locally of finite presentation, flat and unramified; locally it behaves like an unramified covering. The étale maps $U\to X$, with jointly surjective families as coverings, form the small étale site of $X$, and étale cohomology is the sequence of right derived functors of global sections of sheaves on it. For a prime $\ell\ne p$ and $\overline X=X\times_{\F_q}\overline\F_q$ put
+\[
+H^i(\overline X,\Q_\ell)=\Bigl(\varprojlim_nH^i(\overline X,\Zz/\ell^n\Zz)\Bigr)\otimes\Q_\ell ,
+\]
+a finite-dimensional vector space. For a variety that is not proper the point count uses cohomology with compact support $H^i_c$: embed $X$ in a proper variety, extend the coefficient sheaf by zero along the open embedding, and take cohomology; for proper $X$ the two agree. The Galois group of $\overline\F_q/\F_q$ acts on $H^i_c(\overline X,\Q_\ell)$; the inverse of $u\mapsto u^q$ is the \emph{geometric Frobenius} $F$, which acts linearly on each $H^i_c$. The condition $\ell\ne p$ matters: the $\ell^n$-th power map of the multiplicative group is a finite étale cover, whereas the $p$-th power map has zero differential in characteristic $p$.
+
+For $\mathbb P^1$ over $\overline\F_5$ and $\ell=2$, $H^0$ has Frobenius trace $1$; the $2^n$-th power sequence of the multiplicative group gives $H^1=0$, because constants have $2^n$-th roots and $\operatorname{Pic}(\mathbb P^1)\cong\Zz$ has no torsion; and duality gives $H^2=\Q_2(-1)$, with trace $5$. The alternating sum is $1-0+5=6=\#\mathbb P^1(\F_5)$. Removing $0$ and $\infty$ adds the one-dimensional $H^1_c(\mathbb G_m)$, the cokernel of the diagonal map $\Q_2\to\Q_2^2$, with trivial Frobenius, and kills $H^0_c$: the sum becomes $0-1+5=4=\#\F_5^\times$.
+
+\section{The Grothendieck--Lefschetz trace formula}\label{sec:ff-trace}
+
+\begin{theorem}[Grothendieck]\Std\label{thm:ff-trace}
+Let $X$ be separated and of finite type over $\F_q$ and $\ell\ne p$ a prime. For every $r\ge1$,
+\[
+\#X(\F_{q^r})=\sum_i(-1)^i\operatorname{Tr}\bigl(F^r\mid H^i_c(\overline X,\Q_\ell)\bigr).
+\]
+More generally, for a constructible $\ell$-adic sheaf $\mathcal F$ on $X$, the sum over $x\in X(\F_{q^r})$ of the trace of the geometric Frobenius of $\F_{q^r}$ on the stalk of $\mathcal F$ at a geometric point over $x$ equals $\sum_i(-1)^i\operatorname{Tr}(F^r\mid H^i_c(\overline X,\mathcal F))$.
+\end{theorem}
+\begin{proof}[Sketch]
+For smooth proper $X$ the graph of the $q^r$-power Frobenius meets the diagonal at the points of $X(\F_{q^r})$, transversally because the differential of Frobenius is zero. By the Künneth decomposition of the diagonal class into the cohomology groups and their duals, pairing the graph with the diagonal gives in each degree the trace of the pull-back by Frobenius, with the sign $(-1)^i$ from interchanging graded factors. The general theorem uses compactly supported cohomology and local terms recording the action on the stalks; its exact sequences add the alternating traces of an open set and of its closed complement, as point counts add.
+\end{proof}
+\meta{thm:ff-trace}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{grothendieck1977}; \cite{deligne1977}; \cite{milne1980}}
+
+For a curve $X$, $H^0$ and $H^2$ contribute $1$ and $q^r$, and $H^1$ has dimension $2g$; so the $\alpha_j$ of Theorem~\ref{thm:ff-zeta} are the eigenvalues of $F$ on $H^1(\overline X,\Q_\ell)$, and $P(T)=\det(1-TF\mid H^1)$. Point counts are on one side, a finite spectrum on the other: this is the shape of the explicit formula (Section~\ref{sec:primes-guinand-weil}), with one weight per point in the weighted version, which puts character sums into the same formula.
+
+For $E$ over $\F_5$, $H^1$ has dimension $2$, and the traces in degrees $0$ and $2$ are $1$ and $5$, so $N_1=4$ gives trace $2$ on $H^1$; by duality the product of the two eigenvalues $\alpha,\beta$ is $5$. Hence
+\[
+\operatorname{Tr}(F^3\mid H^1)=\alpha^3+\beta^3=(\alpha+\beta)^3-3\alpha\beta(\alpha+\beta)=8-30=-22,
+\]
+so $N_3=1+125+22=148$ without any enumeration over $\F_{125}$, and by \eqref{eq:ff-orbits} $E$ has $(148-4)/3=48$ closed points of degree $3$.
+
+\section{The Weil conjectures}\label{sec:ff-weil-conjectures}
+
+In higher dimension there are more cohomological degrees than the three of a curve. The following assertions, conjectured by Weil, are now theorems.
+
+\begin{theorem}[Dwork, Grothendieck, Deligne]\Std\label{thm:weil-conjectures}
+Let $X$ be a smooth projective geometrically connected variety of dimension $d\ge1$ over $\F_q$, $N_r=\#X(\F_{q^r})$ and
+\[
+Z(X,T)=\exp\Bigl(\sum_{r\ge1}\frac{N_rT^r}r\Bigr).
+\]
+\begin{enumerate}[nosep,label=(\alph*)]
+\item (Rationality) $Z(X,T)=\prod_{i=0}^{2d}P_i(T)^{(-1)^{i+1}}$ with $P_i\in\Zz[T]$, $P_i(0)=1$, $P_0(T)=1-T$ and $P_{2d}(T)=1-q^dT$.
+\item (Functional equation) With $b_i=\deg P_i$ and $\chi_X=\sum_i(-1)^ib_i$,
+\[
+Z\Bigl(X,\frac1{q^dT}\Bigr)=\pm q^{d\chi_X/2}T^{\chi_X}Z(X,T).
+\]
+\item (Purity) Every inverse root of $P_i$ is an algebraic integer of absolute value $q^{i/2}$ under every complex embedding; it has \emph{weight} $i$.
+\item (Betti numbers) If $X$ lifts smoothly and projectively to characteristic zero, $b_i$ is the $i$-th Betti number of the complex fibre.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Sketch]
+For $V_i=H^i(\overline X,\Q_\ell)$, expanding one term per eigenvalue gives $-\log\det(1-TF\mid V_i)=\sum_{r\ge1}\operatorname{Tr}(F^r\mid V_i)T^r/r$, and Theorem~\ref{thm:ff-trace} gives (a) with $P_i(T)=\det(1-TF\mid V_i)$. Duality pairs degree $i$ with degree $2d-i$ into the top degree, where Frobenius acts by $q^d$, so the eigenvalues pair as $\alpha$ and $q^d/\alpha$; substituting the pairs gives (b). Smooth proper base change and comparison with the complex fibre give (d). Deligne's proof of purity reduces, by hyperplane sections and duality, to middle cohomology, realises it in a pencil of hyperplane sections with control of the monodromy around the singular fibres and of an invariant pairing, and bounds the eigenvalues through Euler products of tensor powers and weighted trace formulas; high powers remove the constants and duality gives equality. As different weights have different absolute values, $Z(X,T)$ determines the $P_i$ individually. For a curve only degree $1$ needs the argument, and Theorem~\ref{thm:hasse-weil} supplies it.
+\end{proof}
+\meta{thm:weil-conjectures}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{weil1949}; \cite{dwork1960}; \cite{grothendieck1977}; \cite{deligne1974}; \cite{deligne1980}}
+
+Purity bounds the point count: $|N_r-q^{dr}|\le\sum_{i=0}^{2d-1}b_iq^{ir/2}$, an error of order at most $q^{(d-1/2)r}$, and smaller if the highest degrees below the top vanish. The critical-line theorem over finite fields thus comes from a spectrum constructed geometrically, with weights; this is the model for the spectral approach of Chapter~\ref{ch:p-approaches}.
+
+For $X=\mathbb P^1\times\mathbb P^1$ over $\F_5$, $N_r=(5^r+1)^2$ and $Z(X,T)=1/((1-T)(1-5T)^2(1-25T))$: the inverse roots of weights $0,2,4$ are $1,5,25$, with $5$ twice for the two fibre classes in $H^2$, so $\chi_X=4$, and $T\mapsto1/(25T)$ multiplies $Z$ by $5^4T^4$.
+
+\section{Equidistribution in families}\label{sec:ff-equidistribution}
+
+For one elliptic curve the bound fixes the modulus of the two inverse roots; in a family one can ask how their angles vary. Fix an odd prime power $q$ and the family
+\[
+E_\lambda\colon y^2=x(x-1)(x-\lambda),\qquad\lambda\ne0,1 .
+\]
+For $\lambda\in\F_{q^r}\setminus\{0,1\}$ let $t_\lambda=(q^r+1-\#E_\lambda(\F_{q^r}))/q^{r/2}$ be the normalised trace. By purity and duality the normalised eigenvalues are $e^{\pm i\theta_\lambda}$ with $0\le\theta_\lambda\le\pi$, and $t_\lambda=2\cos\theta_\lambda$.
+
+\begin{theorem}[equidistribution in the Legendre family]\Std\label{thm:ff-equidistribution}
+For every continuous $f\colon[-2,2]\to\C$,
+\[
+\lim_{r\to\infty}\frac1{q^r-2}\sum_{\lambda\in\F_{q^r}\setminus\{0,1\}}f(t_\lambda)=\frac1{2\pi}\int_{-2}^2f(t)\sqrt{4-t^2}\,dt .
+\]
+Equivalently, the angles $\theta_\lambda$ become equidistributed for the density $\frac2\pi\sin^2\theta\,d\theta$, the image of the invariant probability measure of $\mathrm{SU}(2)$ on its conjugacy classes.
+\end{theorem}
+\begin{proof}[Sketch]
+The first cohomology groups of the curves $E_\lambda$ form a locally constant sheaf of rank $2$ on the parameter line. Its geometric monodromy group is $\mathrm{SL}_2$, and duality makes the normalised determinant of Frobenius equal to $1$. The $m$-th symmetric power has normalised trace $\sin((m+1)\theta_\lambda)/\sin\theta_\lambda$ at $\lambda$ (by continuity at the endpoints); these are the irreducible characters of $\mathrm{SU}(2)$, and they are polynomials in $t_\lambda$. For $m>0$ the symmetric power has no vectors fixed by the geometric monodromy, so by duality the top compactly supported term in Theorem~\ref{thm:ff-trace} vanishes, and the weights bound the others: the sum of the normalised traces is $O_{m,q}(q^{r/2})$, and its average over the $q^r-2$ parameters tends to $0$. The constant character has average $1$. These are the integrals of the characters against the invariant measure, and polynomials are dense in the continuous functions on $[-2,2]$. The monodromy is computed from the degenerations at $\lambda=0,1$, where two branch points collide and the local monodromy is unipotent, fixing distinct lines; two opposite unipotent subgroups generate $\mathrm{SL}_2$.
+\end{proof}
+\meta{thm:ff-equidistribution}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{deligne1980}; \cite{katz1988}; \cite{katz-sarnak1999}}
+
+Purity gives the modulus of the eigenvalues, monodromy their distribution; a subfamily with smaller monodromy can have different moments. Pair correlation (Section~\ref{sec:approaches-pair-correlation}) likewise concerns statistics of zeros beyond their location.
+
+For $q=5$, $r=1$ the parameters $\lambda=2,3,4$ give $8,4,8$ points, normalised traces $-2/\sqrt5,2/\sqrt5,-2/\sqrt5$ with second moment $4/5$, against the limit $1$ (the symmetric-square character $t^2-1$ integrates to $0$).
+
+\Concepts{curves-over-finite-fields,riemann-roch-curves,zeta-function-of-curve,hasse-weil-bound,weil-bound-character-sums,etale-cohomology-basics,grothendieck-lefschetz-trace,weil-conjectures,katz-equidistribution}

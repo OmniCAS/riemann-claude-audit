@@ -2,4 +2,79 @@
 
 This chapter surveys the main historical approaches to the Riemann Hypothesis: what each achieved and where it stopped.
 
-\Expansion{approaches-overview,hilbert-polya-idea,pair-correlation-random-matrices}{the English pages of the website chapter \cid{p-approaches}, to be condensed.}
+None of them has led to a proof; in the published, refereed literature the hypothesis is open. Section~\ref{sec:approaches-overview} places the results of Chapters~\ref{ch:p-statement}--\ref{ch:p-known} and the finite-field model of Chapter~\ref{ch:p-function-field} side by side. Sections~\ref{sec:approaches-hilbert-polya} and~\ref{sec:approaches-pair-correlation} describe the spectral proposal and the statistics its spectrum should have. The argument studied in the rest of this book (Chapter~\ref{ch:idea}) takes the arithmetic route of a one-sided bound for prime sums. The 2026 Lean development claims a proof along that route; no complete written proof of it has been reviewed by a person (Chapter~\ref{ch:g-claim}).
+
+\section{Analytic, arithmetic and spectral approaches}\label{sec:approaches-overview}
+
+The Riemann Hypothesis can be expressed as non-vanishing in a half-plane, as an error bound for a prime count, or as positivity of a sequence (Theorem~\ref{thm:statement-equivalent}, Chapter~\ref{ch:p-equivalents}). The statements are equivalent, but they put the quantity to be controlled in different places. Complex analysis starts from the functional equation and the Euler product and asks how far the region of non-vanishing extends. Arithmetic methods estimate prime sums so that an oversized zero term can be excluded through the explicit formula (Theorem~\ref{thm:explicit-formula}). A spectral approach would explain why the zeros are eigenvalues of an operator \cite{titchmarsh1986,edwards1974,bombieri2000clay}.
+
+\emph{Zero-free regions.} The first complete result, non-vanishing on the line $\Re s=1$ (Theorem~\ref{thm:statement-re-one}), gives the prime number theorem. The zero-free region inside the strip (Theorem~\ref{thm:zero-free-zeta}) narrows with the height: it improves the error term of the prime number theorem but reaches no fixed substrip $\Re s>1-\delta$.
+
+\emph{Zeros on the line.} Each sign change of Hardy's real function $Z(t)$ (Section~\ref{sec:statement-hardy}) gives a zero on the line. Multiplying by a short Dirichlet polynomial that approximates the reciprocal of $\zeta$, and estimating mean squares, shows that a positive proportion of the zeros lies on the line (Theorem~\ref{thm:critical-line-proportion}). Density estimates (Theorem~\ref{thm:zero-density}) bound the number of zeros to the right of it. The first answers how many zeros are on the line, the second how many can lie in a substrip; neither excludes every zero off the line. Numerical verification (Theorem~\ref{thm:numerical-verification}) excludes them up to a given height, by comparing the zeros found on the line with the total given by the argument principle.
+
+\emph{Positivity.} One seeks computable coefficients whose positivity is incompatible with a zero off the line. The map $\rho\mapsto1-1/\rho$ sends the critical line to the unit circle, and Li's coefficients are sums of powers of the transformed zeros (Theorem~\ref{thm:li-criterion}) \cite{li1997}; Weil's criterion asks for the positivity of a quadratic form (Theorem~\ref{thm:weil-positivity}). Such a criterion needs every coefficient, and the signs of finitely many give only partial information. Replacing the signs of coefficients by a one-sided bound for a prime sum also needs an estimate strong enough to exclude any given zero off the line.
+
+\emph{Finite fields.} Chapter~\ref{ch:p-function-field} gives a model in which the analogue is a theorem: the point count expresses the deviation through powers of Frobenius eigenvalues, and geometry fixes their absolute values (Theorems~\ref{thm:hasse-weil} and~\ref{thm:weil-conjectures}). Over the integers the spectral proposal (Section~\ref{sec:approaches-hilbert-polya}) seeks a self-adjoint operator carrying the zeros, and the study of pair correlation (Section~\ref{sec:approaches-pair-correlation}) indicates the expected statistics while the operator remains to be found. A different lesson comes from the auxiliary-function method (Chapter~\ref{ch:stepanov}), which bounds a point count by balancing the dimension of a space of functions against their pole orders after imposing vanishing conditions \cite{bombieri1974}.
+
+All these approaches seek to exclude zeros with real part greater than $\frac12$; the functional equation then excludes their reflections. The windowed criterion of Chapter~\ref{ch:landau} converts this non-vanishing into a one-sided bound for a prime sum on a sequence of windows, and the construction studied in this book, aimed at that bound, borrows the balance of dimensions and vanishing conditions from the auxiliary-function method.
+
+\emph{Example.} If $\rho=\frac12+2i$, then
+\[
+1-\frac1\rho=\frac{15+8i}{17},\qquad\Bigl|\frac{15+8i}{17}\Bigr|=1,
+\]
+and the conjugate pair contributes $2-\frac{15+8i}{17}-\frac{15-8i}{17}=\frac4{17}$ at index $1$. In general transformed values $e^{\pm i\theta}$ contribute $2-2\cos(n\theta)\ge0$ at index $n$. A hypothetical zero $\rho=\frac34+2i$ gives
+\[
+\Bigl|1-\frac1\rho\Bigr|^2=\frac{(3/4-1)^2+4}{(3/4)^2+4}=\frac{65}{73},
+\]
+and its reflection $\frac14+2i$ gives $\frac{73}{65}$. The powers of the transformed value of the reflection grow exponentially in modulus while their phases oscillate. A full positivity criterion needs a summation convention and an argument that this growth eventually changes the sign of some coefficient.
+
+\section{The Hilbert--Pólya proposal}\label{sec:approaches-hilbert-polya}
+
+Let $\xi(s)=\frac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ (Definition~\ref{def:li-coefficients}) and $\Xi(z)=\xi(\frac12+iz)$. Then $\Xi$ is entire and even, and $\Xi(\bar z)=\overline{\Xi(z)}$. A non-trivial zero $\rho=\beta+i\gamma$ corresponds to the zero
+\[
+z=\gamma+i\bigl(\tfrac12-\beta\bigr)
+\]
+of $\Xi$, so the Riemann Hypothesis says that $\Xi$ has only real zeros (Theorem~\ref{thm:statement-equivalent}(iii)). The \emph{spectral realisation proposal} is to construct, from arithmetic or geometry, a self-adjoint operator whose spectrum consists of these $z$, with multiplicity \cite{edwards1974}.
+
+One precise goal is a self-adjoint operator with compact resolvent on a complex Hilbert space whose non-zero spectrum comes in pairs $\pm\lambda_n$, with $\lambda_n>0$ and $\sum_n\lambda_n^{-2}<\infty$, together with the identity of entire functions
+\[
+\Xi(z)=\Xi(0)\prod_{n\ge1}\Bigl(1-\frac{z^2}{\lambda_n^2}\Bigr).
+\]
+The product converges locally uniformly and vanishes only at the $\pm\lambda_n$, so the reality of the spectrum, which self-adjointness gives, is exactly the reality of the zeros of $\Xi$. A suitable trace identity could also identify the spectrum, provided its test functions detect every zero and the spectral multiplicities agree with the multiplicities of the zeros.
+
+There are two difficulties. For an unbounded operator a formal symmetry of the inner product shows only that the operator is symmetric on the stated domain; self-adjointness needs control of the domain of the adjoint, or a proof that a chosen closure is self-adjoint. And even a self-adjoint operator must have its whole spectrum identified with the zeros of $\Xi$, which requires an identity involving the primes or $\zeta$ itself. Putting the ordinates of the zeros on a diagonal gives real numbers but discards the coordinate $\frac12-\beta$. The Frobenius spectrum of Chapter~\ref{ch:p-function-field} is informative precisely because a trace formula (Theorem~\ref{thm:ff-trace}) links the whole spectrum to the point count. Over the integers the explicit formula (Theorem~\ref{thm:guinand-weil}) has primes on one side and zeros on the other; the hope is to read it as such a trace identity \cite{berry-keating1999,connes1999}.
+
+\emph{Example.} The self-adjoint matrix
+\[
+H=\begin{pmatrix}0&1-2i\\1+2i&0\end{pmatrix},\qquad H^2=5I,
+\]
+has trace $0$, so its eigenvalues are $\pm\sqrt5$, and $\det(H-zI)/\det H=1-z^2/5$. Moving the roots back by $\rho=\frac12+iz$ gives $\frac12\pm i\sqrt5$: a spectral identity yields a critical line, and the problem is to obtain an equally exact identity for $\Xi$. The domain issue already appears for a differential operator. On $[0,1]$, integration by parts for $-i\,d/dx$ on functions with square-integrable weak derivative leaves the boundary term $-i[f\bar g]_0^1$. Requiring the functions to vanish at both endpoints kills it, but the functions of the adjoint domain may take arbitrary endpoint values, so the operator is only symmetric. With the condition $f(1)=e^{i\theta}f(0)$ the adjoint domain has the same condition and the operator is self-adjoint; solving $-if'=\lambda f$ gives $f(x)=ce^{i\lambda x}$ and the eigenvalues $\theta+2\pi n$, $n\in\Zz$. At $\theta=\pi$ the eigenvalues nearest to $0$ are $\pm\pi$. The differential expression is the same; the domain determines the spectrum.
+
+\section{Pair correlation and random matrices}\label{sec:approaches-pair-correlation}
+
+Even without an operator one can ask how far apart nearby zeros are. Let $\gamma$ run over the positive ordinates of the zeros of $\zeta$, with multiplicity. Near height $T$ the mean spacing is about $2\pi/\log(T/2\pi)$ (Theorem~\ref{thm:statement-rvm}). After rescaling by this mean, \emph{pair correlation} counts the differences over all pairs, including pairs with other zeros between them. Put $D_T=\log T/(2\pi)$, $w(v)=4/(4+v^2)$ and $\widehat f(u)=\int_\R f(v)e^{-2\pi iuv}\,dv$.
+
+\begin{theorem}[Montgomery]\Std\label{thm:pair-correlation}
+Assume the Riemann Hypothesis. If $f$ is even and rapidly decreasing and $\widehat f$ is supported in $(-1,1)$, then
+\[
+\lim_{T\to\infty}\frac1{TD_T}\sum_{0<\gamma,\gamma'\le T}f\bigl(D_T(\gamma-\gamma')\bigr)\,w(\gamma-\gamma')=f(0)+\int_\R f(u)\Bigl(1-\Bigl(\frac{\sin\pi u}{\pi u}\Bigr)^2\Bigr)\,du .
+\]
+\end{theorem}
+\begin{proof}[Sketch]
+A smoothed explicit formula writes a frequency-weighted sum over zeros through Dirichlet polynomials weighted by prime powers. A mean square in the height has a diagonal term, whose main contribution the prime number theorem computes, and off-diagonal terms oscillating with the difference of the logarithms of two integers; for frequencies of absolute value below $1$ the polynomials are short enough to control them. In terms of
+\[
+F_T(v)=\frac1{TD_T}\sum_{0<\gamma,\gamma'\le T}T^{iv(\gamma-\gamma')}w(\gamma-\gamma'),
+\]
+the calculation gives, for $|v|<1$, a regular part tending to $|v|$ and a narrow peak at $v=0$ of limiting mass $1$. Since the sum in the theorem is $TD_T\int\widehat f(v)F_T(v)\,dv$, its normalised limit is $\widehat f(0)+\int_{-1}^1|v|\widehat f(v)\,dv$; the pointwise limit of $F_T$ alone would not justify interchanging limit and integral. The Fourier transform of $(\sin\pi u/(\pi u))^2$ is the triangle $\max(1-|v|,0)$, the convolution of two interval indicators, and Fourier inversion gives the right side.
+\end{proof}
+\meta{thm:pair-correlation}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{montgomery1973}; \cite{odlyzko1987}}
+
+The first term on the right comes from the pairs with equal indices. The \emph{pair-correlation conjecture} asserts the same limit without the restriction on the support of $\widehat f$; a larger support leads to longer sums and needs correlations of the prime weights at nearby integers, so the theorem tests only part of the proposed limit law. The density $1-(\sin\pi u/(\pi u))^2$ is the limiting two-point density, in the bulk of the spectrum, of the Gaussian unitary ensemble of random Hermitian matrices \cite{mehta2004}. Pair correlation describes the local statistics a candidate spectrum in the sense of Section~\ref{sec:approaches-hilbert-polya} should have. It uses only differences of ordinates, so agreement with it cannot determine the real part of any zero, whereas a zero with real part $\beta$ contributes a term of size $x^\beta$ to the explicit formula, which the windowed criterion of Chapter~\ref{ch:landau} detects. Over finite fields monodromy and a trace formula do yield such statistics (Section~\ref{sec:ff-equidistribution}) \cite{katz-sarnak1999}.
+
+\emph{Example.} Write $R_2(u)=1-(\sin(\pi u)/(\pi u))^2$, continued at $u=0$. The sine series gives
+\[
+R_2(u)=\frac{\pi^2}3u^2+O(u^4),\qquad R_2\bigl(\tfrac12\bigr)=1-\frac4{\pi^2}\approx0.595,\qquad R_2(1)=1 .
+\]
+Very short spacings are suppressed: the two-point density grows quadratically from zero. In the predicted limit the integrated off-diagonal weight for a positive spacing below $h$ is $\int_0^hR_2(u)\,du=\pi^2h^3/9+O(h^5)$, against $h$ for independent positions of mean density one, a difference that spacing data for many zeros can test \cite{odlyzko1987}. The sum runs over all ordered pairs, so the two-point density does not directly give the law of consecutive spacings, which requires that no other zero lies between the two; that needs information about more than two points at a time.
+
+\Concepts{approaches-overview,hilbert-polya-idea,pair-correlation-random-matrices}
