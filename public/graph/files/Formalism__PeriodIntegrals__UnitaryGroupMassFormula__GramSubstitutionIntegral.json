@@ -1,1 +1,1 @@
-{"Formalism/PeriodIntegrals/UnitaryGroupMassFormula/GramSubstitutionIntegral":[["Assemble.lean",95,2,0,0,0],["Expand.lean",200,4,0,0,0],["HasSubstGood.lean",242,2,0,0,0],["IntegralSubst.lean",128,2,0,0,0],["PhGramOf.lean",17,1,0,0,0]]}
+{"Formalism/PeriodIntegrals/UnitaryGroupMassFormula/GramSubstitutionIntegral":[["Assemble.lean",95,2,0,0],["Expand.lean",200,4,0,0],["HasSubstGood.lean",242,2,0,0],["IntegralSubst.lean",128,2,0,0],["PhGramOf.lean",17,1,0,0]]}

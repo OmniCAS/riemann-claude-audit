@@ -1,1 +1,1 @@
-{"Formalism/LocalToGlobal/GlobalTheory/GL3/CubicFields/PeriodRelations":[["BrExistsSqInv.lean",93,2,0,0,0],["BrLamConjEq.lean",57,2,0,0,0],["Bridge.lean",33,7,0,0,0],["ConjCls.lean",140,2,0,0,0],["LeadingConstantNeZero.lean",90,2,0,0,0],["NormSum.lean",27,1,0,0,0],["Period.lean",97,2,0,0,0]]}
+{"Formalism/LocalToGlobal/GlobalTheory/GL3/CubicFields/PeriodRelations":[["BrExistsSqInv.lean",93,2,0,0],["BrLamConjEq.lean",57,2,0,0],["Bridge.lean",33,7,0,0],["ConjCls.lean",140,2,0,0],["LeadingConstantNeZero.lean",90,2,0,0],["NormSum.lean",27,1,0,0],["Period.lean",97,2,0,0]]}

@@ -8,14 +8,14 @@
 
 在 Lean 内核的意义下，这三个弱形式以及 (LG) 证明中的每个阶段都是定理，依赖闭包已由他人机器检查。数学上，下面这些已经读过或写出。
 
-1. 陈述。(LG) 与更强的 \((\mathrm{LG}_0)\)、\((\mathrm{LLC}^{-})\) 的律、(BC)、(Desc)、theta 提升，以及 (LG) 证明的各阶段 (Geo)、(Init)、(Lac)、(Cong)、(Lim)、(Cl)、(Core)、\((\mathrm{Core}_{\mathrm{all}})\) 与坏位处的 (R1)、(R2)（[[bad-places-r1-r2]]；它们不是接口陈述 R1、R2），陈述都已读过，书中各页给出了它们的数学形式。
+1. 陈述。(LG) 与更强的 \((\mathrm{LG}_0)\)、\((\mathrm{LLC}^{-})\) 的律、(BC)、(Desc)、theta 提升，以及 (LG) 证明的各阶段 (Geo)、(Seed)、(Lac)、(Cong)、(Lim)、(Cl)、(Core)、\((\mathrm{Core}_{\mathrm{all}})\) 与坏位处的 (R1)、(R2)（[[bad-places-r1-r2]]；它们不是接口陈述 R1、R2），陈述都已读过，书中各页给出了它们的数学形式。
 2. 结构。(LG) 的证明由七个阶段组成，这一结构已在代码中逐个箭头读过（[[lg-construction-architecture]]） {{status:code-review}}。
 3. 书中的证明。部分互反映射在好表示上唯一；占位值在 (LG) 中不起作用；减法原理（Frobenius 部分）；(BC) 由两条“运行”陈述与刚性推出的最外层；以及与 (E) 相邻的、由 (HV) 推出缺陷界的一步（[[loss-at-twisted-places]]）。这些都有完整的书面证明。theta 提升的存在性向下核对了一层：它由一个工具包与稳定子的紧性推出。
 4. 与文献的关系。在归一化字典成立的前提下，文献中的定理推出 (LG) 与 \((\mathrm{LLC}^{-})\)（[[lg-vs-literature]]）。
 
 ### 尚未确立的
 
-1. (Geo) 的证明（全纯 Lefschetz 公式、Kodaira–Spencer 型的一步、\(\ell\) 上方的三步比较）与 (Init) 从中切出 \(a\) 维表示的论证（[[geometric-statement-geo]]）。
+1. (Geo) 的证明（全纯 Lefschetz 公式、Kodaira–Spencer 型的一步、\(\ell\) 上方的三步比较）与 (Seed) 从中切出 \(a\) 维表示的论证（[[geometric-statement-geo]]）。
 2. (Lac)、(Cong)、(Lim)、(Cl) 的证明：跨权的 \(\ell\) 进同余、迹的极限、晶体 Frobenius 的闭性（[[limit-statement-lim]]）。
 3. theta 提升在工具包与稳定子紧性之下的证明。
 4. (Desc)、\((\mathrm{Core})\Rightarrow(\mathrm{Core}_{\mathrm{all}})\)、坏位处 (R1)、(R2) 的证明（[[bad-places-r1-r2]]）。

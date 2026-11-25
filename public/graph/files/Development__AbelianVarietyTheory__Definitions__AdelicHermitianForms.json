@@ -1,1 +1,1 @@
-{"Development/AbelianVarietyTheory/Definitions/AdelicHermitianForms":[["AdelicPair.lean",104,0,0,0,0],["IsHermForm.lean",60,1,0,0,0],["IsHermHyperbolic.lean",36,0,0,0,0],["MemPowSub.lean",113,1,0,0,0],["NontrivialTransvection.lean",108,1,0,0,0],["SqSubLeNormSub.lean",113,0,0,0,0]]}
+{"Development/AbelianVarietyTheory/Definitions/AdelicHermitianForms":[["AdelicPair.lean",104,0,0,0],["IsHermForm.lean",60,1,0,0],["IsHermHyperbolic.lean",36,0,0,0],["MemPowSub.lean",113,1,0,0],["NontrivialTransvection.lean",108,1,0,0],["SqSubLeNormSub.lean",113,0,0,0]]}

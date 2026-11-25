@@ -1,1 +1,1 @@
-{"CompanionTheory/AutomorphicTheory/BesselOrbitBounds/BesselMapUniqueness":[["BesselMapUniqGap.lean",265,2,0,0,0],["BesselMapUniqGapAlt.lean",36,23,0,0,0],["ContinuousOnOrbit.lean",107,1,0,0,0],["NormPsiGen.lean",180,2,0,0,0],["OrbitMult.lean",201,14,0,0,0],["ProdNormLe.lean",100,1,0,0,0]]}
+{"CompanionTheory/AutomorphicTheory/BesselOrbitBounds/BesselMapUniqueness":[["BesselMapUniqGap.lean",265,2,0,0],["BesselMapUniqGapAlt.lean",36,23,0,0],["ContinuousOnOrbit.lean",107,1,0,0],["NormPsiGen.lean",180,2,0,0],["OrbitMult.lean",201,14,0,0],["ProdNormLe.lean",100,1,0,0]]}

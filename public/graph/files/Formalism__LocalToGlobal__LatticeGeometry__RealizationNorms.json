@@ -1,1 +1,1 @@
-{"Formalism/LocalToGlobal/LatticeGeometry/RealizationNorms":[["ExistsStarMulSelf.lean",172,0,0,0,0],["MkTauEmbInjective.lean",283,4,0,0,0],["SumUliftFinsetFinTwoExpand.lean",303,3,0,0,0],["TransferenceGivesSecondBound.lean",15,1,0,0,0]]}
+{"Formalism/LocalToGlobal/LatticeGeometry/RealizationNorms":[["ExistsStarMulSelf.lean",172,0,0,0],["MkTauEmbInjective.lean",283,4,0,0],["SumUliftFinsetFinTwoExpand.lean",303,3,0,0],["TransferenceGivesSecondBound.lean",15,1,0,0]]}

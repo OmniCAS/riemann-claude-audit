@@ -1,1 +1,1 @@
-{"Formalism/DirichletDensity/DirichletDensityProofs":[["APLogDensity.lean",167,1,0,0,0],["HostDensity.lean",67,2,0,0,0],["HostDensityArith.lean",219,1,0,0,0],["LogToDir.lean",197,1,0,0,0],["MQDiscr.lean",181,2,0,0,0],["QuadDiscr.lean",109,1,0,0,0]]}
+{"Formalism/DirichletDensity/DirichletDensityProofs":[["APLogDensity.lean",167,1,0,0],["HostDensity.lean",67,2,0,0],["HostDensityArith.lean",219,1,0,0],["LogToDir.lean",197,1,0,0],["MQDiscr.lean",181,2,0,0],["QuadDiscr.lean",109,1,0,0]]}

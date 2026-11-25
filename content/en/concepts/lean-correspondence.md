@@ -26,19 +26,19 @@ Being misnamed does not affect the correctness of the final theorems in the kern
 
 The file covers the pages that state a statement of the code: the endgame and the five final statements, and the main statements of the proof route, such as (ZF) and \((\mathrm{ZF}\ast)\), the window inequality, (V), the weak local–global statement (LG), \((\mathrm{LLC}^{-})\), (BC), Theorem S, the frame theorem, the covolume bound, the link conditions, the seesaw identity along the chain, the existence of hosts and the assembly theorem; and all 185 literature statements of the part on classical theorems formalised, one annotation each, whose subject is the item number L1–L185 on its bundle page and whose object is the proposition it states (not the theorem that proves it). The relations are taken from what the pages themselves say (“agrees with the code”, “weaker”, “bespoke” and so on), not from a separate judgement. For the literature statements the relation follows the verdict: faithful gives `exactMatch`; special case and weaker give `closeMatch`, with a note saying which; bespoke and trivial slot give `misnamed`; undetermined gives `relatedMatch`.
 
-As of 2026-11-24 the file has 356 annotations on 120 pages, pointing to 348 distinct declarations:
+As of 2026-11-25 the file has 357 annotations on 120 pages, pointing to 349 distinct declarations:
 
 | Relation | Annotations |
 |---|---|
-| `exactMatch` | 218 |
+| `exactMatch` | 219 |
 | `closeMatch` | 129 |
 | `misnamed` | 9 |
 | `relatedMatch` | 0 |
-| Total | 356 |
+| Total | 357 |
 
-By part, the part on classical theorems formalised has the most (29 pages, 185 annotations), followed by the part on Galois representations (25 pages, 58) and the assembly (20 pages, 36). Of the nine misnamed ones, four are in the part on classical theorems formalised: the three bespoke literature statements L19, L135, L141 and the trivial slot L132 (the verdict statistics on [[literature-module]]); there is no `relatedMatch`, since L36, formerly undetermined, is now judged faithful. The other five are on four pages: [[weak-local-global-lg]] (two components of the open literature statements, named after two theorems of the literature, which both state the route's own weak form), [[unitary-group-hypotheses]], [[bessel-identity]] and [[fourier-dictionary]].
+By part, the part on classical theorems formalised has the most (29 pages, 185 annotations), followed by the part on Galois representations (25 pages, 59) and the assembly (20 pages, 36). Of the nine misnamed ones, four are in the part on classical theorems formalised: the three bespoke literature statements L19, L135, L141 and the trivial slot L132 (the verdict statistics on [[literature-module]]); there is no `relatedMatch`, since L36, formerly undetermined, is now judged faithful. The other five are on four pages: [[weak-local-global-lg]] (two components of the open literature statements, named after two theorems of the literature, which both state the route's own weak form), [[unitary-group-hypotheses]], [[bessel-identity]] and [[fourier-dictionary]].
 
-Two kinds of statement are not covered. Pages that give only definitions or background and state no statement of the code. And one statement, (Init): the name of its Lean declaration contains a word this book does not use, so it is not written into the file.
+Not covered are pages that give only definitions or background and state no statement of the code.
 
 ## Evidence and scope
 

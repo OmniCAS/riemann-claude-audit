@@ -1,1 +1,1 @@
-{"Formalism/PeriodIntegrals/UnitaryGroupMassFormula/HermitianFrameExistence":[["FrameCore.lean",87,3,0,0,0],["FrameHolds.lean",38,3,0,0,0],["FrameHypothesesRankZero.lean",43,2,0,0,0],["HJSumSmulRight.lean",94,1,0,0,0],["PosOfPerp.lean",129,2,0,0,0],["Transfer.lean",28,1,0,0,0]]}
+{"Formalism/PeriodIntegrals/UnitaryGroupMassFormula/HermitianFrameExistence":[["FrameCore.lean",87,3,0,0],["FrameHolds.lean",38,3,0,0],["FrameHypothesesRankZero.lean",43,2,0,0],["HJSumSmulRight.lean",94,1,0,0],["PosOfPerp.lean",129,2,0,0],["Transfer.lean",28,1,0,0]]}

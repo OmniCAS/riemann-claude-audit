@@ -1,1 +1,1 @@
-{"Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ThetaSeriesUniqueness":[["CoefShift.lean",47,1,0,0,0],["Complete.lean",37,3,0,0,0],["SiegelSetCompleteness.lean",57,1,0,0,0],["SiegelSetShiftInvariance.lean",68,1,0,0,0],["SigmaStarUniqOf.lean",11,4,0,0,0],["ZeroOfCoef.lean",152,1,0,0,0]]}
+{"Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ThetaSeriesUniqueness":[["CoefShift.lean",47,1,0,0],["Complete.lean",37,3,0,0],["SiegelSetCompleteness.lean",57,1,0,0],["SiegelSetShiftInvariance.lean",68,1,0,0],["SigmaStarUniqOf.lean",11,4,0,0],["ZeroOfCoef.lean",152,1,0,0]]}

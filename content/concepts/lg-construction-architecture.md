@@ -8,7 +8,7 @@
 &\text{(6)}\ (\mathrm{Core}_{\mathrm{all}})\Rightarrow(\mathrm{R1})\Rightarrow(\mathrm{R2}),\qquad\text{(7)}\ (\mathrm{Core}_{\mathrm{all}})\wedge(\mathrm{R1})\wedge(\mathrm{R2})\Rightarrow(\mathrm{LG}_0)\Rightarrow(\mathrm{LG}).
 \end{aligned}
 \]
-(Geo) 与 (Init) 见 [[geometric-statement-geo]]，(Lac)、(Cong)、(Lim)、(Cl) 见 [[limit-statement-lim]]，\((\theta)\) 是定号酉群之间 theta 提升的存在性（[[theta-lift-nonvanishing]]），(Desc) 见 [[isobaric-base-change-bc]]，坏位处的 (R1)、(R2) 见 [[bad-places-r1-r2]]；后两者不要与 \((\mathrm{LLC}^{-})\) 的律 1–律 8 混淆，它们也不是接口陈述 R1、R2。七个阶段依次是：(1) 几何陈述给出初始形式的 Galois 表示；(2) 缺项权同余给出同余陈述；(3) 两者合起来给出奇秩的极限陈述；(4) 加上闭性、theta 提升与下降，得到作用域 csd 中球表示位处的相容 (Core)；(5) 推广到一切作用域与一切位；(6) 由此得到坏位处的 (R1)，再由 (R1) 得到 (R2)；(7) 三者合成 \((\mathrm{LG}_0)\)，再减弱为 (LG)。这个结构已在代码中逐个箭头读过；各阶段的证明只读到陈述。
+(Geo) 与 (Seed) 见 [[geometric-statement-geo]]，(Lac)、(Cong)、(Lim)、(Cl) 见 [[limit-statement-lim]]，\((\theta)\) 是定号酉群之间 theta 提升的存在性（[[theta-lift-nonvanishing]]），(Desc) 见 [[isobaric-base-change-bc]]，坏位处的 (R1)、(R2) 见 [[bad-places-r1-r2]]；后两者不要与 \((\mathrm{LLC}^{-})\) 的律 1–律 8 混淆，它们也不是接口陈述 R1、R2。七个阶段依次是：(1) 几何陈述给出种子形式的 Galois 表示；(2) 缺项权同余给出同余陈述；(3) 两者合起来给出奇秩的极限陈述；(4) 加上闭性、theta 提升与下降，得到作用域 csd 中球表示位处的相容 (Core)；(5) 推广到一切作用域与一切位；(6) 由此得到坏位处的 (R1)，再由 (R1) 得到 (R2)；(7) 三者合成 \((\mathrm{LG}_0)\)，再减弱为 (LG)。这个结构已在代码中逐个箭头读过；各阶段的证明只读到陈述。
 
 ### 定号酉群上的自守形式
 
@@ -36,7 +36,7 @@
 
 ### 机制
 
-奇秩由 (Lim) 处理：(Geo) 在上同调中给出 Galois 表示，(Init) 从中切出 \(a\) 维的部分，(Lac) 与 (Cong) 说明每个特征系都是缺项权初始形式特征系的 \(\ell\) 进极限，(Lim) 取迹的极限，(Cl) 把晶体 Frobenius 带到极限。偶秩由减法原理处理，两个奇秩扩张由 theta 提升给出：代码取 \(t=2(d_0+n)+1\)，\(d_0\) 是 theta 提升存在的阈值，用两组不同的分裂特征把 \(U\) 提升到 \(U_{n+t}\)，所得的辅助特征互不相同。(Desc) 把 \(\mathrm{GL}_a\) 上作用域 csd 中的 \(\pi\) 下降到定号酉群，于是得到 (Core)。\((\mathrm{Core})\Rightarrow(\mathrm{Core}_{\mathrm{all}})\) 经过作用域 good，用到 Jacquet–Shalika 刚性、Gelfand–Kazhdan 定理与 CM 域上的强基变换。最后 (R1)、(R2) 补上非球的位。
+奇秩由 (Lim) 处理：(Geo) 在上同调中给出 Galois 表示，(Seed) 从中切出 \(a\) 维的部分，(Lac) 与 (Cong) 说明每个特征系都是缺项权种子形式特征系的 \(\ell\) 进极限，(Lim) 取迹的极限，(Cl) 把晶体 Frobenius 带到极限。偶秩由减法原理处理，两个奇秩扩张由 theta 提升给出：代码取 \(t=2(d_0+n)+1\)，\(d_0\) 是 theta 提升存在的阈值，用两组不同的分裂特征把 \(U\) 提升到 \(U_{n+t}\)，所得的辅助特征互不相同。(Desc) 把 \(\mathrm{GL}_a\) 上作用域 csd 中的 \(\pi\) 下降到定号酉群，于是得到 (Core)。\((\mathrm{Core})\Rightarrow(\mathrm{Core}_{\mathrm{all}})\) 经过作用域 good，用到 Jacquet–Shalika 刚性、Gelfand–Kazhdan 定理与 CM 域上的强基变换。最后 (R1)、(R2) 补上非球的位。
 
 域的变换。theta 提升与减法原理要求 \(E\) 的惰性位与 \(2\) 互素、范数大于 \(3\)，(Lim) 要求 \(\ell\) 在适当的位分裂；一般的 \(E\) 不满足这些条件。所以 (Core) 的推导先过渡到辅助的 CM 域：对给定的位，取 \(E\) 的二次 CM 扩张 \(K\)，使 \(K\) 的惰性位满足上述条件、并使需要的位在 \(K\) 中分裂；把 \(\pi\) 二次基变换到 \(K\)，只在 \(K\) 上运行 (Lim)、theta 提升与减法原理。对每个位都有无穷多个这样的 \(K\)，它们给出的表示在限制下彼此相容，一条拼接引理把它们下降为 \(E\) 上的表示。
 

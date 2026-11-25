@@ -32,7 +32,7 @@
 
 `npm run check` 依次运行：
 
-- `scripts/check-words.mjs`：全仓库（正文、代码、脚本、`public/`、`lean/`、`index.html`、README 等）检查禁用词与电子邮件地址；
+- `scripts/check-words.mjs`：全仓库（正文、代码、脚本、`public/`、`lean/`、`index.html`、README 等）检查电子邮件地址；
 - `scripts/check-content.mjs`：登记的字段、状态与类型、依赖无环、代码路径存在、每个概念在书中恰好一次且 `layer` 等于所在的部、十二部的 id 与顺序、部的开篇与章的引言、`spine` 与 `manuscript`、`aliases`、阅读路径、文献分组与主线、导言与总览页文字；已写的概念页做全部检查（小节与顺序、公式、链接、状态标签、出处只在“出处”、不说黎曼猜想已证），没有正文的概念只计数；
 - `scripts/check_english.mjs`：英文覆盖（有中文概念页就必须有英文页，导读与导言必须有英文版）；
 - `scripts/check_overview.mjs`：导读的结构、公式、链接、状态标签、出处规则；

@@ -80,15 +80,6 @@ export async function mountCodeGraph({ host, panel, lang, params, link }) {
   const dirLink = (path) => link(path ? `?dir=${encodeURIComponent(path)}` : "");
   const originalTree = meta.originalUrl?.replace("/blob/", "/tree/");
   const fileUrl = (base, name) => `${base}${dir ? `${dir}/` : ""}${name}`;
-  // Names containing a word banned in this workspace are masked in the data (flag `masked` on a
-  // directory, sixth field on a file row). Masked items link to the nearest unmasked directory.
-  const unmaskedDir = (path) => {
-    let current = path;
-    while (current && nodes[current]?.masked) current = nodes[current].parent ?? "";
-    return current ?? "";
-  };
-  const treeUrl = (base, path) => `${base.replace("/blob/", "/tree/")}${path}`;
-  const maskNote = tr(lang, "（名称已遮蔽，链接到上层目录）", " (name masked; links to the enclosing directory)");
 
   // Breadcrumb from the root.
   const trail = [];
@@ -162,7 +153,7 @@ export async function mountCodeGraph({ host, panel, lang, params, link }) {
         <dt>${tr(lang, "社区版删除", "Deleted in community")}</dt><dd>${number(node.removed)} (${removedShare})</dd>
         <dt>${tr(lang, "主链", "Main chain")}</dt><dd>${node.spine ? `<span class="flag spine">${tr(lang, "在主链上", "on the main chain")}</span>` : tr(lang, "不在", "no")}</dd>
       </dl>
-      <p class="panel-line">${originalTree ? `<a href="${originalTree}${escapeHTML(unmaskedDir(dir))}" target="_blank" rel="noopener noreferrer">${tr(lang, "原始代码中的这个目录", "This directory in the original code")}</a>${node.masked ? maskNote : ""}` : ""}</p>
+      <p class="panel-line">${originalTree ? `<a href="${originalTree}${escapeHTML(dir)}" target="_blank" rel="noopener noreferrer">${tr(lang, "原始代码中的这个目录", "This directory in the original code")}</a>` : ""}</p>
       ${restList}
       <div id="cg-hover"></div>`;
   }
@@ -269,12 +260,11 @@ export async function mountCodeGraph({ host, panel, lang, params, link }) {
     const pages = Math.max(1, Math.ceil(matching.length / PAGE_SIZE));
     pageIndex = Math.min(pageIndex, pages - 1);
     const slice = matching.slice(pageIndex * PAGE_SIZE, (pageIndex + 1) * PAGE_SIZE);
-    body.innerHTML = slice.map(([name, lines, imports, removed, chain, masked]) => {
-      const hidden = Boolean(masked) || Boolean(node.masked);
-      const href = (base) => hidden ? treeUrl(base, unmaskedDir(dir)) : fileUrl(base, name);
+    body.innerHTML = slice.map(([name, lines, imports, removed, chain]) => {
+      const href = (base) => fileUrl(base, name);
       return `
       <tr${name === wantedFile ? ' class="hit" id="cg-hit"' : ""}>
-        <td class="file-name"><a href="${escapeHTML(href(meta.originalUrl))}" target="_blank" rel="noopener noreferrer">${escapeHTML(name)}</a>${hidden ? maskNote : ""}${!removed && meta.communityUrl ? ` · <a href="${escapeHTML(href(meta.communityUrl))}" target="_blank" rel="noopener noreferrer">${tr(lang, "社区版", "community")}</a>` : ""}</td>
+        <td class="file-name"><a href="${escapeHTML(href(meta.originalUrl))}" target="_blank" rel="noopener noreferrer">${escapeHTML(name)}</a>${!removed && meta.communityUrl ? ` · <a href="${escapeHTML(href(meta.communityUrl))}" target="_blank" rel="noopener noreferrer">${tr(lang, "社区版", "community")}</a>` : ""}</td>
         <td class="num">${number(lines)}</td>
         <td class="num">${number(imports)}</td>
         <td>${chain ? `<span class="flag spine">${tr(lang, "主链", "main chain")}</span> ` : ""}${removed ? `<span class="flag removed">${tr(lang, "社区版删除", "deleted in community")}</span>` : ""}</td>

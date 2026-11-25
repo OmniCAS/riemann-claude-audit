@@ -1,1 +1,1 @@
-{"Formalism/PeriodIntegrals/UnitaryGroupMassFormula/LatticeSizeContinuity":[["DetMono.lean",102,2,0,0,0],["GramLowOf.lean",24,1,0,0,0],["LatSizeContOfSteps.lean",71,1,0,0,0],["LatticeIsometry.lean",43,2,0,0,0],["NormProd.lean",68,1,0,0,0]]}
+{"Formalism/PeriodIntegrals/UnitaryGroupMassFormula/LatticeSizeContinuity":[["DetMono.lean",102,2,0,0],["GramLowOf.lean",24,1,0,0],["LatSizeContOfSteps.lean",71,1,0,0],["LatticeIsometry.lean",43,2,0,0],["NormProd.lean",68,1,0,0]]}

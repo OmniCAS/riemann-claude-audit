@@ -1,1 +1,1 @@
-{"Formalism/PeriodIntegrals/UnitaryGroupMassFormula/FockHarmonicSplitting":[["ConjTransposeOneKronecker.lean",156,1,0,0,0],["FockCore.lean",100,1,0,0,0],["FockInnerSelfReNonneg.lean",263,1,0,0,0],["MinusPartOfMem.lean",81,3,0,0,0]]}
+{"Formalism/PeriodIntegrals/UnitaryGroupMassFormula/FockHarmonicSplitting":[["ConjTransposeOneKronecker.lean",156,1,0,0],["FockCore.lean",100,1,0,0],["FockInnerSelfReNonneg.lean",263,1,0,0],["MinusPartOfMem.lean",81,3,0,0]]}

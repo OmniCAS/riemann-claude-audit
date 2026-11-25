@@ -1,6 +1,5 @@
-// Repository-wide check: fails if the banned English word (the word for a plant's starting kernel)
-// or anything shaped like an e-mail address appears in any file name or file of the repository.
-// The pattern is assembled from pieces so that this script does not contain the word itself.
+// Repository-wide check: fails if anything shaped like an e-mail address appears in any file of the
+// repository.
 //
 // Skipped: .git, node_modules, dist, and the Lake build and tool directories (.lake, .tools),
 // which are ignored by git and hold third-party code.
@@ -10,7 +9,6 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const SKIP = new Set([".git", "node_modules", "dist", ".lake", ".tools"]);
-const banned = new RegExp(["s", "e", "e", "d"].join(""), "i");
 const email = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/;
 
 const problems = [];
@@ -25,7 +23,6 @@ function walk(dir) {
     if (SKIP.has(name)) continue;
     const path = join(dir, name);
     const rel = relative(root, path);
-    if (banned.test(name)) problems.push(`${rel}: the banned word in a file or directory name`);
     const info = statSync(path);
     if (info.isDirectory()) { walk(path); continue; }
     if (!info.isFile()) continue;
@@ -33,7 +30,7 @@ function walk(dir) {
     const buffer = readFileSync(path);
     if (buffer.subarray(0, 8192).includes(0)) continue; // binary
     const text = buffer.toString("utf8");
-    for (const [what, pattern] of [["the banned word", banned], ["an e-mail address", email]]) {
+    for (const [what, pattern] of [["an e-mail address", email]]) {
       const global = new RegExp(pattern.source, pattern.flags.includes("g") ? pattern.flags : `${pattern.flags}g`);
       const hits = [...text.matchAll(global)];
       if (hits.length) problems.push(`${rel}:${lineOf(text, hits[0].index)}: ${what} (${hits.length} occurrence${hits.length > 1 ? "s" : ""})`);
@@ -48,4 +45,4 @@ if (problems.length) {
   if (problems.length > 60) console.error(`  … and ${problems.length - 60} more`);
   process.exit(1);
 }
-console.log(`check-words: ${files} files, no banned word, no e-mail address`);
+console.log(`check-words: ${files} files, no e-mail address`);

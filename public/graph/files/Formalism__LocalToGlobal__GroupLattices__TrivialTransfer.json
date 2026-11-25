@@ -1,1 +1,1 @@
-{"Formalism/LocalToGlobal/GroupLattices/TrivialTransfer":[["FiniteStabAtOfLocal.lean",251,2,0,0,0],["GenCoprime.lean",128,2,0,0,0],["GramTotallyDefinite.lean",93,5,0,0,0],["OneAddPowOfSq.lean",226,4,0,0,0],["ProGTransfer.lean",46,1,0,0,0],["SmallOrderPrimeLogSumBound.lean",42,5,0,0,0]]}
+{"Formalism/LocalToGlobal/GroupLattices/TrivialTransfer":[["FiniteStabAtOfLocal.lean",251,2,0,0],["GenCoprime.lean",128,2,0,0],["GramTotallyDefinite.lean",93,5,0,0],["OneAddPowOfSq.lean",226,4,0,0],["ProGTransfer.lean",46,1,0,0],["SmallOrderPrimeLogSumBound.lean",42,5,0,0]]}

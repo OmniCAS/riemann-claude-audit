@@ -1,1 +1,1 @@
-{"Formalism/PeriodIntegrals/UnitaryGroupMassFormula/TensorFrameConstruction":[["ContinuousOnTensOp.lean",151,0,0,0,0],["InnerOfNorm.lean",98,4,0,0,0],["LocFrame.lean",76,2,0,0,0],["LocalFramePreservesOrthogonal.lean",359,1,0,0,0]]}
+{"Formalism/PeriodIntegrals/UnitaryGroupMassFormula/TensorFrameConstruction":[["ContinuousOnTensOp.lean",151,0,0,0],["InnerOfNorm.lean",98,4,0,0],["LocFrame.lean",76,2,0,0],["LocalFramePreservesOrthogonal.lean",359,1,0,0]]}

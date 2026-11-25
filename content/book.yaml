@@ -1340,14 +1340,14 @@ parts:
       en: Weak forms of Galois representations and base change
     intro:
       zh: 这一部前几章的界与主假设清单的构造，都用到 CM 域上自守表示的 Galois 表示，以及定号酉群与 \(\mathrm{GL}_n\) 之间的转移。路线不引用经典定理，而是使用三个自己证明的弱形式：弱局部–整体陈述 (LG) 只在参数交换、或驯且无平方、且单值为零时断言局部比较；部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 只在“好”表示上与真正的对应一致，其余取占位值；同构基变换
-        (BC) 在 \(\pi\) 分歧的惰性位处没有信息。这一章陈述它们，逐项与文献比较，证明占位值无害、在好表示上的唯一性、减法原理的 Frobenius 部分与 (BC) 证明的最外层，并按七个阶段说明 (LG) 在代码中的构造：(1) 几何陈述给出初始形式的 Galois 表示；(2) 缺项权同余给出同余陈述；(3) 两者给出奇秩的极限陈述；(4) 加上闭性、定号酉群之间的 theta
+        (BC) 在 \(\pi\) 分歧的惰性位处没有信息。这一章陈述它们，逐项与文献比较，证明占位值无害、在好表示上的唯一性、减法原理的 Frobenius 部分与 (BC) 证明的最外层，并按七个阶段说明 (LG) 在代码中的构造：(1) 几何陈述给出种子形式的 Galois 表示；(2) 缺项权同余给出同余陈述；(3) 两者给出奇秩的极限陈述；(4) 加上闭性、定号酉群之间的 theta
         提升与下降，得到球表示位处的相容；(5) 推广到一切作用域与一切位；(6) 坏位处的两条相容陈述；(7) 合成更强的形式并减弱为 (LG)。在 Lean 内核的意义下这些都是定理；各阶段的证明与和文献之间的归一化字典还没有可读的书面形式，这就是承重点 (E)。
       en: 'The bounds of the earlier chapters of this part and the construction of the master list all use Galois representations of automorphic representations over CM fields and transfers between definite
         unitary groups and \(\mathrm{GL}_n\). The route does not quote the classical theorems; it uses three weak forms that it proves itself: the weak local–global statement (LG) asserts the local comparison
         only when the parameter is abelian, or tame and squarefree, with zero monodromy; the partial local Langlands statement \((\mathrm{LLC}^{-})\) agrees with the true correspondence only on the “good”
         representations and takes placeholder values elsewhere; and isobaric base change (BC) gives no information at inert places where \(\pi\) is ramified. This chapter states them, compares them item
         by item with the literature, proves that the placeholder values are harmless, the uniqueness on good representations, the Frobenius part of the subtraction principle and the outer layer of the proof
-        of (BC), and explains the construction of (LG) in the code in seven stages: (1) the geometric statement gives the Galois representations of initial forms; (2) lacunary congruences give the congruence
+        of (BC), and explains the construction of (LG) in the code in seven stages: (1) the geometric statement gives the Galois representations of seed forms; (2) lacunary congruences give the congruence
         statement; (3) together they give the limit statement in odd rank; (4) with closedness, theta lifts between definite unitary groups and descent, this gives the compatibility at spherical places;
         (5) it is extended to all scopes and all places; (6) the two compatibility statements at bad places; (7) the stronger form is assembled and weakened to (LG). In the sense of the Lean kernel these
         are all theorems; the proofs of the stages and the dictionary of normalisations with the literature do not yet have a readable written form, and this is the load-bearing point (E).'

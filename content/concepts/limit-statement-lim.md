@@ -28,7 +28,7 @@
 
 (Lac) 的经典来源是：定号酉群上权 \(\lambda\) 的形式是有限集上取值于代数表示 \(V_\lambda\) 的函数；在 \(\ell\) 上方的分裂位，所有权的代数表示都 \(\ell\) 进地嵌入同一个连续函数空间，于是不同权的特征系在深的水平上模 \(\ell\) 的高次幂同余。(Lac) 推出 (Cong) 是代码中的定理。
 
-(Lim) 的论证：(Init) 给出逼近者 \(U'\) 的 \(a\) 维表示 \(r_{U'}\)（[[geometric-statement-geo]]）；由 (Cong)，它们的迹 \(\ell\) 进收敛；极限是伪特征，由一个半单表示 \(r\) 实现（[[l-adic-galois-representations]]）；好分裂位处的 Frobenius 特征多项式由连续性传到极限。在 \(\ell\) 上方的位 \(w\)，关键在于逼近者的权只在 \(w_0,v'\) 上方的嵌入处改变：在与它们相隔的 \(w\) 处，\(r_{U'}\) 的 Hodge–Tate 跳跃与 \(U\) 的相同，是固定的，于是 (Cl) 可以用：它把 (Lim) 中的联合逼近变成“\(r\) 在 \(w\) 处的晶体 Frobenius 幂和等于 \(U\) 的 Satake 参数的幂和”，即 \(r\) 的晶体 Frobenius 由 Satake 参数给出。这就是为什么要两个辅助位，而权只在 \(v'\) 处改变。
+(Lim) 的论证：(Seed) 给出逼近者 \(U'\) 的 \(a\) 维表示 \(r_{U'}\)（[[geometric-statement-geo]]）；由 (Cong)，它们的迹 \(\ell\) 进收敛；极限是伪特征，由一个半单表示 \(r\) 实现（[[l-adic-galois-representations]]）；好分裂位处的 Frobenius 特征多项式由连续性传到极限。在 \(\ell\) 上方的位 \(w\)，关键在于逼近者的权只在 \(w_0,v'\) 上方的嵌入处改变：在与它们相隔的 \(w\) 处，\(r_{U'}\) 的 Hodge–Tate 跳跃与 \(U\) 的相同，是固定的，于是 (Cl) 可以用：它把 (Lim) 中的联合逼近变成“\(r\) 在 \(w\) 处的晶体 Frobenius 幂和等于 \(U\) 的 Satake 参数的幂和”，即 \(r\) 的晶体 Frobenius 由 Satake 参数给出。这就是为什么要两个辅助位，而权只在 \(v'\) 处改变。
 
 (Cl) 的经典对应是 Berger 的定理：Hodge–Tate 权在固定有界区间内的晶体表示，其 \(p\) 进极限仍是晶体的（[[wach-modules]]、[[de-rham-crystalline-semistable]]）。没有权的界，晶体性在极限下一般不保持，见下面的例子。
 

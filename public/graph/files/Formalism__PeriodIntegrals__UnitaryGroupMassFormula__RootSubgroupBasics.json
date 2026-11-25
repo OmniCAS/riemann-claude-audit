@@ -1,1 +1,1 @@
-{"Formalism/PeriodIntegrals/UnitaryGroupMassFormula/RootSubgroupBasics":[["FlagMatLower.lean",222,1,0,0,0],["NegOnePowMulSelf.lean",179,3,0,0,0],["PtEntryNeZeroImp.lean",89,1,0,0,0],["SuperdiagPairingAdjacent.lean",195,0,0,0,0],["TriDefs.lean",13,0,0,0,0],["TriShear.lean",91,1,0,0,0]]}
+{"Formalism/PeriodIntegrals/UnitaryGroupMassFormula/RootSubgroupBasics":[["FlagMatLower.lean",222,1,0,0],["NegOnePowMulSelf.lean",179,3,0,0],["PtEntryNeZeroImp.lean",89,1,0,0],["SuperdiagPairingAdjacent.lean",195,0,0,0],["TriDefs.lean",13,0,0,0],["TriShear.lean",91,1,0,0]]}

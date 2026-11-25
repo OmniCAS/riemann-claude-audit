@@ -8,14 +8,14 @@ Dependencies. (LG) implies the \(\text{Ш}\) window bound (V) ([[sha-window-boun
 
 In the sense of the Lean kernel, the three weak forms and every stage of the proof of (LG) are theorems, and the dependency closure has been checked by machine by others. Mathematically, the following have been read or written.
 
-1. Statements. (LG) and the stronger \((\mathrm{LG}_0)\), the laws of \((\mathrm{LLC}^{-})\), (BC), (Desc), the theta lift statement, and the stages of the proof of (LG), namely (Geo), (Init), (Lac), (Cong), (Lim), (Cl), (Core), \((\mathrm{Core}_{\mathrm{all}})\) and (R1), (R2) at bad places ([[bad-places-r1-r2]]; these are not the interface statements R1, R2), have all been read; the pages of the book give their mathematical form.
+1. Statements. (LG) and the stronger \((\mathrm{LG}_0)\), the laws of \((\mathrm{LLC}^{-})\), (BC), (Desc), the theta lift statement, and the stages of the proof of (LG), namely (Geo), (Seed), (Lac), (Cong), (Lim), (Cl), (Core), \((\mathrm{Core}_{\mathrm{all}})\) and (R1), (R2) at bad places ([[bad-places-r1-r2]]; these are not the interface statements R1, R2), have all been read; the pages of the book give their mathematical form.
 2. Structure. The proof of (LG) consists of seven stages, and this structure has been read in the code arrow by arrow ([[lg-construction-architecture]]) {{status:code-review}}.
 3. Proofs in the book. Uniqueness of partial reciprocity maps on good representations; the inertness of the placeholder values in (LG); the subtraction principle (its Frobenius part); the outer layer deriving (BC) from two “run” statements and rigidity; and, adjacent to (E), the step from (HV) to the defect bound ([[loss-at-twisted-places]]). All these have complete written proofs. The existence of theta lifts has been checked one level down: it is derived from a package of tools and the compactness of stabilisers.
 4. Relation to the literature. Given the dictionary of normalisations, the theorems of the literature imply (LG) and \((\mathrm{LLC}^{-})\) ([[lg-vs-literature]]).
 
 ### What is not established
 
-1. The proof of (Geo) (the holomorphic Lefschetz formula, a step of Kodaira–Spencer type, three comparison steps above \(\ell\)) and the argument by which (Init) cuts out an \(a\)-dimensional representation ([[geometric-statement-geo]]).
+1. The proof of (Geo) (the holomorphic Lefschetz formula, a step of Kodaira–Spencer type, three comparison steps above \(\ell\)) and the argument by which (Seed) cuts out an \(a\)-dimensional representation ([[geometric-statement-geo]]).
 2. The proofs of (Lac), (Cong), (Lim), (Cl): \(\ell\)-adic congruences across weights, limits of traces, closedness of the crystalline Frobenius ([[limit-statement-lim]]).
 3. The proof of the existence of theta lifts below the package of tools and the compactness of stabilisers.
 4. The proofs of (Desc), \((\mathrm{Core})\Rightarrow(\mathrm{Core}_{\mathrm{all}})\), and (R1), (R2) at bad places ([[bad-places-r1-r2]]).

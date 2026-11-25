@@ -32,7 +32,7 @@
 
 ## 在本问题中的作用
 
-这一页的三件事在路线的 Galois 侧各用一次。Chebotarev 与 Brauer–Nesbitt 是减法原理的工具：两个奇秩扩张的 Galois 表示在密度为 \(1\) 的位上有相同的 Frobenius 特征多项式（差一组已知特征），由此剥出所求的表示（[[lg-construction-architecture]]）。伪特征是极限陈述 (Lim) 的工具：缺项权初始形式的表示的迹 \(\ell\) 进收敛，极限由半单表示实现（[[limit-statement-lim]]）。剩余可约表示是 \(\text{Ш}\) 加部的出发点：Tate 扭的 Selmer 类给出剩余为 \(1\oplus\Psi\oplus\Psi^{-1}\) 型的三维表示（[[residually-reducible-automorphy]]、[[load-bearing-d-sha-plus]]）。弱局部–整体陈述 (LG) 断言存在的 \(r\) 是这一页意义下的连续半单表示（[[weak-local-global-lg]]）。
+这一页的三件事在路线的 Galois 侧各用一次。Chebotarev 与 Brauer–Nesbitt 是减法原理的工具：两个奇秩扩张的 Galois 表示在密度为 \(1\) 的位上有相同的 Frobenius 特征多项式（差一组已知特征），由此剥出所求的表示（[[lg-construction-architecture]]）。伪特征是极限陈述 (Lim) 的工具：缺项权种子形式的表示的迹 \(\ell\) 进收敛，极限由半单表示实现（[[limit-statement-lim]]）。剩余可约表示是 \(\text{Ш}\) 加部的出发点：Tate 扭的 Selmer 类给出剩余为 \(1\oplus\Psi\oplus\Psi^{-1}\) 型的三维表示（[[residually-reducible-automorphy]]、[[load-bearing-d-sha-plus]]）。弱局部–整体陈述 (LG) 断言存在的 \(r\) 是这一页意义下的连续半单表示（[[weak-local-global-lg]]）。
 
 ## 出处
 

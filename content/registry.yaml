@@ -2791,7 +2791,7 @@ concepts:
   layer: part-galois
   kind: result
   status: code-review
-  summary: 弱局部–整体陈述 (LG) 在代码中由七个阶段证明：几何陈述、初始形式、缺项权同余与极限给出奇秩定号酉群形式的 Galois 表示，theta 提升与减法原理给出偶秩，下降过渡到 \(\mathrm{GL}_a\)，坏位处的两条陈述补上分歧的位。减法原理的 Frobenius 部分有完整证明，各阶段只读到陈述。
+  summary: 弱局部–整体陈述 (LG) 在代码中由七个阶段证明：几何陈述、种子形式、缺项权同余与极限给出奇秩定号酉群形式的 Galois 表示，theta 提升与减法原理给出偶秩，下降过渡到 \(\mathrm{GL}_a\)，坏位处的两条陈述补上分歧的位。减法原理的 Frobenius 部分有完整证明，各阶段只读到陈述。
   deps: [weak-local-global-lg, definite-unitary-groups, automorphic-forms-definite-unitary, l-adic-galois-representations, geometric-statement-geo, limit-statement-lim, theta-lift-nonvanishing, isobaric-base-change-bc, bad-places-r1-r2]
   sources: [长篇讲解 Ch. 8, 代码地图导读 §5.3, src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/Development.lean, src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/CoreAtQIffRowQ.lean]
   plan: 画出七个阶段 (A)–(G) 的结构图，标出每一阶段的核对状态，并与 Harris–Taylor、Chenevier–Harris 路线对照。
@@ -2817,12 +2817,12 @@ concepts:
   plan: 陈述 (BC) 并与 Labesse 的弱基变换、Mok 的分类对照，说明三处减弱（分歧惰性位无信息、对整体无断言、域的限制）。
   core: true
 - id: geometric-statement-geo
-  title: 几何陈述 (Geo) 与初始形式陈述 (Init)
-  en: The geometric statement (Geo) and the initial-form statement (Init)
+  title: 几何陈述 (Geo) 与种子形式陈述 (Seed)
+  en: The geometric statement (Geo) and the seed-form statement (Seed)
   layer: part-galois
   kind: statement
   status: unverified
-  summary: 几何陈述 (Geo) 在一个带有限平展 Hecke 对应的光滑射影概形的上同调中，给出与奇秩定号酉群的自守表示相伴、满足 Eichler–Shimura 关系并在 \(\ell\) 上方晶体的 Galois 表示；初始形式陈述 (Init) 对缺项权且 Satake 参数一般的形式切出恰为 \(a\) 维的表示。两者是代码中的定理，证明未读。
+  summary: 几何陈述 (Geo) 在一个带有限平展 Hecke 对应的光滑射影概形的上同调中，给出与奇秩定号酉群的自守表示相伴、满足 Eichler–Shimura 关系并在 \(\ell\) 上方晶体的 Galois 表示；种子形式陈述 (Seed) 对缺项权且 Satake 参数一般的形式切出恰为 \(a\) 维的表示。两者是代码中的定理，证明未读。
   deps: [kuga-sato-varieties, automorphic-forms-definite-unitary, de-rham-crystalline-semistable, l-adic-galois-representations]
   sources: [代码地图导读 §5.3, src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/HodgeTrAt.lean, src/Development/AbelianVarietyTheory/Definitions/GaloisGeometry/LimWU4OfLimWU3.lean]
   plan: 陈述 (Geo) 的假设与结论，为其技术核心（全纯 Lefschetz、不动点计算、加权计数与迹恒等式、同余关系、“Hodge 出现推出 Hodge–Tate 权”）保留位置。
@@ -2832,7 +2832,7 @@ concepts:
   layer: part-galois
   kind: statement
   status: unverified
-  summary: 缺项权同余 (Lac) 与同余陈述 (Cong) 说每个 Hecke 特征系都是缺项权初始形式特征系的 \(\ell\) 进极限；极限陈述 (Lim) 由迹的极限给出奇秩定号形式的 \(a\) 维 Galois 表示；闭性 (Cl) 说权固定时晶体 Frobenius 在极限下连续。四者是代码中的定理，证明未读。
+  summary: 缺项权同余 (Lac) 与同余陈述 (Cong) 说每个 Hecke 特征系都是缺项权种子形式特征系的 \(\ell\) 进极限；极限陈述 (Lim) 由迹的极限给出奇秩定号形式的 \(a\) 维 Galois 表示；闭性 (Cl) 说权固定时晶体 Frobenius 在极限下连续。四者是代码中的定理，证明未读。
   deps: [geometric-statement-geo, l-adic-galois-representations, de-rham-crystalline-semistable, wach-modules]
   sources: [Berger 2004, src/Development/AbelianVarietyTheory/Definitions/GaloisGeometry/LimWU4OfLimWU3.lean, src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/JointApproxOfMem.lean]
   plan: 陈述两者，说明“晶体性一般在极限下不保持、需要权与水平的界”这一需要核对的要点。
@@ -4686,7 +4686,7 @@ aliases:
   infinite-galois-theory: absolute-galois-group
   infinitesimal-character: discrete-series
   inflation-restriction-shapiro: continuous-group-cohomology
-  initial-form-statement: geometric-statement-geo
+  seed-form-statement: geometric-statement-geo
   integral-structure-gluing-idea: descent-integral-forms
   integrated-window-hypothesis: windowed-landau-pole-data
   irreducibility-link: statement-g-green
