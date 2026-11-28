@@ -1,46 +1,57 @@
 import { commentPage, commentConfig } from './comment-routing.js';
+import { mount as mountWidget } from './vendor/chatcomment/widget.js';
 
 export function createCommentController({host,config,load,shell}) {
-  let generation=0,lastKey=null;
-  async function render(hash,language='zh') {
+  let generation=0,lastPage=null,activeLocale='en',activeWidget=null,activeShell=null;
+  async function render(hash,language='en') {
+    const locale=language==='zh'?'zh':'en';
     const page=hash==null?null:commentPage(hash);
-    if(!config || !page) { generation++;lastKey=null;host.hidden=true;host.replaceChildren();return; }
-    const key=page+'|'+language;
-    if(key===lastKey) return;
-    lastKey=key;
+    if(!config || !page) {
+      generation++;lastPage=null;activeWidget=null;activeShell=null;activeLocale=locale;
+      host.hidden=true;host.replaceChildren();return;
+    }
+    if(page===lastPage) {
+      if(locale!==activeLocale) {
+        activeLocale=locale;
+        activeShell?.setLocale?.(locale);
+        activeWidget?.setLocale?.(locale);
+      }
+      return;
+    }
+    lastPage=page;activeLocale=locale;activeWidget=null;
     const mine=++generation;
-    const ui=shell(page,language,()=>{lastKey=null;return render(hash,language);});
-    host.replaceChildren(ui.element);host.hidden=false;
+    const ui=shell(page,locale,()=>{lastPage=null;return render(hash,activeLocale);});
+    activeShell=ui;host.replaceChildren(ui.element);host.hidden=false;
     try {
       const widget=await load(config.api);
       if(mine!==generation) return;
-      await widget.mount({target:ui.target,api:config.api,site:config.site,page});
+      const mounted=await widget.mount({target:ui.target,api:config.api,site:config.site,page,locale:activeLocale});
+      if(mine!==generation) return;
+      activeWidget=mounted;
+      // A language change can happen while the widget's initial API reads are pending.
+      activeWidget?.setLocale?.(activeLocale);
     } catch(error) { if(mine===generation) ui.fail(error); }
   }
   return render;
 }
-let loading=null;
-function loadWidget(api) {
-  if(loading) return loading;
-  loading=new Promise((resolve,reject)=>{
-    const script=document.createElement('script');script.src=api+'/widget.js';script.async=true;
-    script.onload=()=>window.ChatComment?.mount?resolve(window.ChatComment):reject(Error('ChatComment unavailable'));
-    script.onerror=()=>{script.remove();reject(Error('ChatComment unavailable'));};
-    document.head.append(script);
-  }).catch(error=>{loading=null;throw error;});
-  return loading;
-}
+async function loadWidget() { return {mount:mountWidget}; }
 function createShell(page,language,retry) {
-  const en=language==='en';
+  let locale=language,failed=false;
   const element=document.createElement('section');element.className='site-discussion';
-  const title=document.createElement('h2');title.textContent=en?'Comments & discussion':'留言与讨论';
+  const title=document.createElement('h2');
   const note=document.createElement('p');note.className='discussion-note';
-  note.textContent=en?'This page has its own discussion. Comments are public and saved on the server; email is not public.':'每个页面有独立的讨论。留言公开并保存在服务器；邮箱不会公开。';
   const target=document.createElement('div');target.dataset.commentPage=page;
   const status=document.createElement('p');status.setAttribute('role','status');status.className='discussion-note';
-  const button=document.createElement('button');button.type='button';button.hidden=true;button.textContent=en?'Retry loading comments':'重试加载留言';button.addEventListener('click',retry);
-  element.append(title,note,target,status,button);
-  return {element,target,fail(){status.textContent=en?'Comments could not be loaded. The article is still available.':'留言暂时无法加载，不影响正文阅读。';button.hidden=false;}};
+  const button=document.createElement('button');button.type='button';button.hidden=true;button.addEventListener('click',retry);
+  function setLocale(next) {
+    locale=next;const en=locale==='en';
+    title.textContent=en?'Comments & discussion':'留言与讨论';
+    note.textContent=en?'This page has its own discussion. Comments are public and saved on the server; email is not public.':'每个页面有独立的讨论。留言公开并保存在服务器；邮箱不会公开。';
+    button.textContent=en?'Retry loading comments':'重试加载留言';
+    if(failed) status.textContent=en?'Comments could not be loaded. The article is still available.':'留言暂时无法加载，不影响正文阅读。';
+  }
+  setLocale(locale);element.append(title,note,target,status,button);
+  return {element,target,setLocale,fail(){failed=true;setLocale(locale);button.hidden=false;}};
 }
 export function interceptCommentAnchor(event,host) {
   const link=event.target.closest?.('a[href^="#cc-"]');
