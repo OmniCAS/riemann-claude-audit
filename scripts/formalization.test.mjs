@@ -81,7 +81,7 @@ test("the five final statements are third-party, never certified, and listed in 
     assert.deepEqual(certifiedTargets(item), []);
     assert.deepEqual(item.prepared, ["comparator/full-development.json"]);
     assert.equal(statusClass(item), "third-party");
-    assert.match(statusLabel(item), /第三方/);
+    assert.match(statusLabel(item), /Third-party/);
   }
   const prepared = JSON.parse(readFileSync(new URL("../lean/comparator/full-development.json", import.meta.url), "utf8"));
   assert.deepEqual([...prepared.theorem_names].sort(), names);
