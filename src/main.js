@@ -124,6 +124,7 @@ function siteNav() {
     { id: "computations", href: "#/computations", label: tr("计算", "Computations"), route: "computations" },
     ...(loadFormalization ? [{ id: "lean", href: "#/lean", label: tr("形式化", "Lean"), route: "lean" }] : []),
     { id: "papers", href: "#/papers", label: tr("文献", "Papers"), route: "papers" },
+    { id: "repository", href: "https://github.com/OmniCAS/riemann-claude-audit", label: tr("仓库", "Repository"), route: "repository" },
   ];
 }
 
