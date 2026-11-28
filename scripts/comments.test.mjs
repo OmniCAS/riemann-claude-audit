@@ -60,9 +60,9 @@ test('manifest enumerates stable public threads deterministically without duplic
 });
 function fixture(loader) {
   const host={hidden:true,children:[],replaceChildren(x){this.children=x?[x]:[];}};
-  const shells=[];const mounted=[];
-  const render=createCommentController({host,config:{api:'https://comments.example.test',site:'research'},load:loader||(async()=>({mount:async x=>mounted.push(x)})),shell:(page,language,retry)=>{const s={element:{page},target:{page},failure:null,fail(e){s.failure=e;},retry};shells.push(s);return s;}});
-  return {host,shells,mounted,render};
+  const shells=[];const mounted=[];const locales=[];
+  const render=createCommentController({host,config:{api:'https://comments.example.test',site:'research'},load:loader||(async()=>({mount:async x=>{mounted.push(x);return {setLocale:locale=>locales.push(locale)};}})),shell:(page,language,retry)=>{const s={element:{page},target:{page},failure:null,language,setLocale(next){s.language=next;},fail(e){s.failure=e;},retry};shells.push(s);return s;}});
+  return {host,shells,mounted,locales,render};
 }
 test('same thread survives query changes; a different route gets a distinct mount',async()=>{
   const f=fixture();await f.render('#/c/a?lang=zh','zh');await f.render('#/c/a?p=2','zh');assert.equal(f.mounted.length,1);await f.render('#/c/b','zh');assert.equal(f.mounted.length,2);assert.equal(f.mounted[1].page,'/endgame');
@@ -88,4 +88,29 @@ test('guides do not fork on reading positions; routes of the other sites are not
 });
 test('an outline page (no hash) has no thread',async()=>{
   const f=fixture();await f.render(null,'zh');assert.equal(f.mounted.length,0);assert.equal(f.host.hidden,true);
+});
+
+// Locale-only changes must not remount a thread or discard an in-progress form.
+test('English is the default and a locale-only switch preserves the mounted thread',async()=>{
+  const f=fixture();await f.render('#/');const element=f.host.children[0],target=f.shells[0].target;
+  target.draft='unfinished comment';assert.equal(f.mounted[0].locale,'en');
+  await f.render('#/','zh');assert.equal(f.mounted.length,1);assert.equal(f.host.children[0],element);
+  assert.equal(f.shells[0].target,target);assert.equal(target.draft,'unfinished comment');
+  assert.equal(f.shells[0].language,'zh');assert.equal(f.locales.at(-1),'zh');
+});
+test('a locale selected while loading is passed to the first mount',async()=>{
+  let finish;const gate=new Promise(r=>{finish=r;});const f=fixture(async()=>{await gate;return {mount:async x=>{f.mounted.push(x);return {setLocale:locale=>f.locales.push(locale)};}};});
+  const first=f.render('#/','en');await f.render('#/','zh');finish();await first;
+  assert.equal(f.mounted.length,1);assert.equal(f.mounted[0].locale,'zh');assert.equal(f.locales.at(-1),'zh');
+});
+test('a locale selected during an async mount is applied once the handle is ready',async()=>{
+  let finish,started;const gate=new Promise(r=>{finish=r;}),ready=new Promise(r=>{started=r;});
+  const f=fixture(async()=>({mount:async x=>{f.mounted.push(x);started();await gate;return {setLocale:locale=>f.locales.push(locale)};}}));
+  const first=f.render('#/','en');await ready;const element=f.host.children[0];await f.render('#/','zh');finish();await first;
+  assert.equal(f.mounted.length,1);assert.equal(f.host.children[0],element);assert.equal(f.locales.at(-1),'zh');
+});
+test('retry uses the active locale after a failed initialization',async()=>{
+  let calls=0;const f=fixture(async()=>{if(++calls===1)throw Error('offline');return {mount:async x=>{f.mounted.push(x);return {setLocale:locale=>f.locales.push(locale)};}};});
+  await f.render('#/','en');await f.render('#/','zh');assert.equal(calls,1);await f.shells[0].retry();
+  assert.equal(f.mounted.length,1);assert.equal(f.mounted[0].locale,'zh');
 });
