@@ -33,6 +33,12 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem*{maintheorem}{Main Theorem}
+% Theorems named by a letter (Theorems A, B, C of the main inequality): \begin{lettheorem}{A}[name]
+\newtheorem*{lettheorem*}{Theorem \lettheoremletter}
+\newcommand{\lettheoremletter}{}
+\makeatletter
+\newenvironment{lettheorem}[1]{\renewcommand{\lettheoremletter}{#1}\phantomsection\def\@currentlabel{#1}\begin{lettheorem*}}{\end{lettheorem*}}
+\makeatother
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{hypothesis}[theorem]{Hypothesis}

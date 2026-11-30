@@ -17,10 +17,10 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ENVS = ('theorem', 'proposition', 'lemma', 'corollary', 'definition')
-NAME = {'theorem': 'Theorem', 'proposition': 'Proposition', 'lemma': 'Lemma',
+ENVS = ('theorem', 'lettheorem', 'proposition', 'lemma', 'corollary', 'definition')
+NAME = {'lettheorem': 'Theorem', 'theorem': 'Theorem', 'proposition': 'Proposition', 'lemma': 'Lemma',
         'corollary': 'Corollary', 'definition': 'Definition'}
-SHORT = {'theorem': 'Thm.', 'proposition': 'Prop.', 'lemma': 'Lemma', 'corollary': 'Cor.', 'definition': 'Def.'}
+SHORT = {'lettheorem': 'Thm.', 'theorem': 'Thm.', 'proposition': 'Prop.', 'lemma': 'Lemma', 'corollary': 'Cor.', 'definition': 'Def.'}
 SKIP = ('chapter-table', 'B-anchors')
 
 
@@ -149,6 +149,12 @@ def main():
         rs = list(results(text))
         for r in rs:
             r['meta'] = ms.get(r['label'])
+            st = r['meta'][1] if r['meta'] else None
+            # an explicit status overrides the proof state found from the layout
+            if st in ('proof', 'sketch'):
+                r['state'] = st
+            elif st in ('classical', 'definition') and r['state'] == 'to write':
+                r['state'] = 'cited' if st == 'classical' else '--'
         chapters.append(dict(part=part, label=mt.group(2), title=mt.group(1), res=rs,
                              site=site.group(1) if site else None,
                              expansion='\\Expansion' in text))
