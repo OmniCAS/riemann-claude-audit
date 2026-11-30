@@ -12,16 +12,16 @@ The formalisation has been checked by machine by others; the book cites their re
 
 ## Status: draft (30 November 2026)
 
-`main.pdf` has **172 pages**. Chapters 0–10 are written; Chapters 11–84 and Appendices A, C, D are skeletons (the website's chapter introduction and a box with the concepts each will explain). The earlier drafts, which explained the original 17-million-line development, are on the branch `alpoge-original`.
+`main.pdf` has **201 pages**. Chapters 0–13, 16, 17, 24 and 25 are written; the other chapters and Appendices A, C, D are skeletons (the website's chapter introduction and a box with the concepts each will explain). The earlier drafts, which explained the original 17-million-line development, are on the branch `alpoge-original`.
 
 | Group | Chapters | State | Results |
 |---|---|---|---|
 | Guide | 0 | written | 0 |
 | Preliminaries | 1 | written | 8 |
 | The problem itself | 2–10 | written | 59 |
-| The idea of the proof | 11–13 | skeleton | 0 |
-| The reduction | 14–17 | skeleton | 0 |
-| Lattices and the main inequality | 18–25 | skeleton | 0 |
+| The idea of the proof | 11–13 | written | 16 |
+| The reduction | 14–17 | 2 written, 2 skeleton | 12 |
+| Lattices and the main inequality | 18–25 | 2 written, 6 skeleton | 9 |
 | Derivatives of theta functions | 26–32 | skeleton | 0 |
 | Upper bound: a composite lift (Theorem A) | 33–41 | skeleton | 0 |
 | Spanning: a second moment (Theorem B) | 42–50 | skeleton | 0 |
