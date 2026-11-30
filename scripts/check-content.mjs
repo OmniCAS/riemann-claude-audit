@@ -177,9 +177,14 @@ for (const c of concepts) {
   if (/^---\s*$/m.test(body.split("\n")[0])) err(`${c.id}: body must not have front matter`);
   if (/^# /m.test(body)) err(`${c.id}: body must not contain H1 headings`);
   const headings = [...body.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim());
-  if (!FIRST_HEADINGS.includes(headings[0])) err(`${c.id}: first H2 must be one of ${FIRST_HEADINGS.join("/")} (got ${headings[0] ?? "none"})`);
-  for (const h of REQUIRED_HEADINGS) if (!headings.includes(h)) err(`${c.id}: missing "## ${h}"`);
-  if (!headings.includes("例子") && !headings.includes("证据与范围")) err(`${c.id}: missing "## 例子" (or "## 证据与范围" for a result or method)`);
+  // The proof route writes one theorem with its complete proof per page (PRD “证明部分怎样写”,
+  // 2026-11-30): the page may open with “定理”, and a section without content (例子, 在本问题中的作用)
+  // is left out. The other parts keep the fixed sections.
+  const proofRoute = RULE_SETS.get(partOfConcept.get(c.id)) === "route";
+  const firstHeadings = proofRoute ? [...FIRST_HEADINGS, "定理"] : FIRST_HEADINGS;
+  if (!firstHeadings.includes(headings[0])) err(`${c.id}: first H2 must be one of ${firstHeadings.join("/")} (got ${headings[0] ?? "none"})`);
+  for (const h of REQUIRED_HEADINGS) if (!headings.includes(h) && !(proofRoute && h !== "出处")) err(`${c.id}: missing "## ${h}"`);
+  if (!proofRoute && !headings.includes("例子") && !headings.includes("证据与范围")) err(`${c.id}: missing "## 例子" (or "## 证据与范围" for a result or method)`);
   const positions = ORDER.map(h => headings.indexOf(h)).filter(i => i >= 0);
   if (positions.some((p, i) => i && p < positions[i - 1])) err(`${c.id}: sections out of order (${ORDER.join(" → ")})`);
   if (headings.at(-1) !== "出处") err(`${c.id}: "## 出处" must be the last section`);

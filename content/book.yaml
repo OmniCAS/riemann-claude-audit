@@ -398,9 +398,9 @@ parts:
       zh: 证明的全貌
       en: The proof at a glance
     intro:
-      zh: 本章讲：论证的结构；带窗口的单侧界；整数上的可除性与大小；复乘给出的平滑指数；从数到格；以 theta 提升链代替重数；沿链的 seesaw 与 Bessel 周期；分母与 Vandiver 猜想的弱形式。
-      en: 'This chapter covers: The structure of the argument; One-sided bounds on windows; Divisibility and size over the integers; Smooth exponents from complex multiplication; From numbers to lattices; A chain of theta lifts in place of multiplicity; Seesaw and Bessel periods along the chain; Denominators and a weak form of Vandiver''s conjecture.'
-    sections: [argument-architecture, one-sided-bound-idea, stepanov-determinant-idea, invariant-derivation-cm-idea, squeezed-determinant-idea, iterated-lifts-multiplicity-idea, three-theorems-idea, denominators-idea]
+      zh: 本章讲：要证的定理；单侧判据把它归结为一个素数余项的上界；大小对可除性；可除性从哪里来；一个 Gram 行列式的两边与主不等式；指数 \(\tfrac12\)；各量的大小，以及各步在哪一章证明。
+      en: 'This chapter covers: the theorem to be proved; the one-sided criterion, which reduces it to an upper bound for a prime remainder; size against divisibility; where the divisibility comes from; the two sides of one Gram determinant and the main inequality; the exponent \(\tfrac12\); the sizes of the quantities, and the chapter where each step is proved.'
+    sections: [argument-architecture]
     spine: parts/11-statement/11-idea.tex
   - id: g-size
     title:
@@ -415,9 +415,9 @@ parts:
       zh: 相关工作：斜率方法与插值行列式
       en: 'Related work: the slope method and interpolation determinants'
     intro:
-      zh: 本章讲：斜率与最大、最小斜率；Harder–Narasimhan 滤链；线性映射的高度；Bost 斜率不等式；斜率方法与超越论；有限位处修改后的斜率；插值行列式。
-      en: 'This chapter covers: Slopes, maximal and minimal slopes; The Harder–Narasimhan filtration; Heights of linear maps; Bost''s slope inequality; The slope method in transcendence theory; Slopes after modification at finite places; Interpolation determinants.'
-    sections: [arakelov-slope, harder-narasimhan-filtration, height-of-linear-map, bost-slope-inequality, bost-method-transcendence, slope-modification-finite-places, interpolation-determinants]
+      zh: 本章讲：斜率与最大、最小斜率；线性映射的高度；Bost 斜率不等式；斜率方法与超越论；插值行列式。
+      en: 'This chapter covers: Slopes, maximal and minimal slopes; Heights of linear maps; Bost''s slope inequality; The slope method in transcendence theory; Interpolation determinants.'
+    sections: [arakelov-slope, height-of-linear-map, bost-slope-inequality, bost-method-transcendence, interpolation-determinants]
 - id: part-reduction
   title:
     zh: 约化
@@ -450,17 +450,17 @@ parts:
       zh: 素数余项与单侧判据
       en: The prime remainder and the one-sided criterion
     intro:
-      zh: 本章讲：不带窗口的 Landau 判据；余项 \(R_q\) 与权 \(\lambda_q\)；余项的 Laplace 变换与极点；Landau 引理：Laplace 形式。
-      en: 'This chapter covers: The Landau criterion without windows; The remainder \(R_q\) and the weight \(\lambda_q\); The Laplace transform of the remainder and its poles; Landau''s lemma for Laplace transforms.'
-    sections: [one-sided-criterion, prime-remainder, prime-remainder-transform, landau-lemma-laplace]
+      zh: 本章讲：素数余项 \(R_q\) 与权 \(\lambda_q\)；余项的变换、极点与留数；Landau 引理的 Laplace 形式；单侧判据的证明；为什么这个论证不循环。
+      en: 'This chapter covers: the prime remainder \(R_q\) and the weight \(\lambda_q\); the transform of the remainder, its poles and residues; Landau''s lemma for Laplace transforms; the proof of the one-sided criterion; why the argument is not circular.'
+    sections: [one-sided-criterion]
   - id: r-twist
     title:
       zh: 二次扭与 \(d\) 的选取
       en: Quadratic twists and the choice of d
     intro:
-      zh: 本章讲：二次扭的零点密度计数；\(d\) 的选取：避开扭零点；为什么不循环。
-      en: 'This chapter covers: A zero-density count for quadratic twists; The choice of d: avoiding the twisted zeros; Why it is not circular.'
-    sections: [quadratic-twist-zero-density, choice-of-d, why-not-circular]
+      zh: 本章讲：\(d\) 的选取，使各二次扭在给定的有界方盒内没有零点；坏素数的计数：只用 Pólya–Vinogradov 不等式的二次扭零点密度估计。
+      en: 'This chapter covers: the choice of d, for which no quadratic twist vanishes in a given bounded box; the count of bad primes: a zero-density estimate for quadratic twists that uses only the Pólya–Vinogradov inequality.'
+    sections: [choice-of-d]
 - id: part-lattices
   title:
     zh: 格与主不等式
@@ -526,17 +526,17 @@ parts:
       zh: 三条定理与主不等式
       en: The three theorems and the main inequality
     intro:
-      zh: 本章讲：主项的抵消；误差的形状与指数的账目；定理 A：短形式；定理 B：足够多的形式；定理 C：整形式是长的；主不等式。
-      en: 'This chapter covers: The cancellation of the main terms; The error shapes and the exponent ledger; Theorem A: short forms; Theorem B: enough forms; Theorem C: integral forms are long; The main inequality.'
-    sections: [main-term-cancellation, three-error-shapes, theorem-a, theorem-b, theorem-c, main-inequality]
+      zh: 本章讲：数据、素数和与主量；指标与协体积；定理 A、B、C 的精确陈述；由它们推出主不等式 \(m\cdot\mathrm{rem}\le f\,a\log^5b\)；什么相消，代价是什么。
+      en: 'This chapter covers: the data, the prime sums and the main amount; index and covolume; the precise statements of Theorems A, B and C; the main inequality \(m\cdot\mathrm{rem}\le f\,a\log^5b\) deduced from them; what cancels, and what it costs.'
+    sections: [main-inequality]
   - id: l-onesided
     title:
       zh: 第二个截断与单侧界
       en: The second cut-off and the one-sided bound
     intro:
-      zh: 本章讲：余项的素数定理；单侧界 \(x^{-1/2+\varepsilon}\)。
-      en: 'This chapter covers: The prime number theorem for the remainders; The one-sided bound \(x^{-1/2+\varepsilon}\).'
-    sections: [pnt-for-remainders, one-sided-bound]
+      zh: 本章讲：两个截断：用素数余项表示余项 \(\mathrm{rem}\) 的恒等式；远截断处余项的素数定理；单侧界 \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\) 的证明；指数从哪里来。
+      en: 'This chapter covers: the two cut-offs, an identity that writes the remainder \(\mathrm{rem}\) through prime remainders; the prime number theorem for the remainders at the far cut-off; the proof of the one-sided bound \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\); where the exponent comes from.'
+    sections: [one-sided-bound]
 - id: part-derivatives
   title:
     zh: theta 函数的导数

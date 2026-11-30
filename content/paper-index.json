@@ -47,24 +47,24 @@
   },
   "concepts": {
    "item 1": [
-    "stepanov-determinant-idea"
+    "divisibility-versus-size"
    ],
    "item 2": [
-    "invariant-derivation-cm-idea"
+    "lemniscate-model"
    ],
    "item 3": [
     "stepanov-method"
    ],
    "item 4": [
     "weil-positivity-criterion",
-    "stepanov-determinant-idea"
+    "divisibility-versus-size"
    ],
    "item 5": [
     "smoothed-prime-sums",
     "guinand-weil-explicit-formula",
     "katz-equidistribution",
     "stepanov-method",
-    "one-sided-bound-idea"
+    "argument-architecture"
    ],
    "item 6": [
     "weil-positivity-criterion"
@@ -72,20 +72,20 @@
    "item 7": [
     "weyl-character-branching",
     "bessel-periods",
-    "stepanov-determinant-idea"
+    "divisibility-versus-size"
    ],
    "item 8": [
     "iterated-theta-lifts",
-    "iterated-lifts-multiplicity-idea",
+    "argument-architecture",
     "sizes-of-data"
    ],
    "item 9": [
     "chowla-selberg-formula",
     "siegel-mass-formula",
-    "iterated-lifts-multiplicity-idea"
+    "argument-architecture"
    ],
    "item 10": [
-    "iterated-lifts-multiplicity-idea"
+    "argument-architecture"
    ],
    "item 11": [
     "original-route"
@@ -93,14 +93,14 @@
    "item 12": [
     "rallis-inner-product-formula",
     "seesaw-duality",
-    "three-theorems-idea"
+    "argument-architecture"
    ],
    "item 13": [
     "bost-slope-inequality",
-    "squeezed-determinant-idea"
+    "gram-determinant-squeeze"
    ],
    "item 14": [
-    "iterated-lifts-multiplicity-idea"
+    "argument-architecture"
    ],
    "item 15": [
     "descent-pairs"
@@ -112,7 +112,7 @@
    ],
    "item 17": [
     "vandiver-conjecture",
-    "denominators-idea",
+    "argument-architecture",
     "odd-class-bound",
     "original-route"
    ],
@@ -318,7 +318,6 @@
   "concepts": {
    "section 1.1": [
     "one-sided-criterion",
-    "main-term-cancellation",
     "main-inequality",
     "original-route"
    ],
@@ -329,8 +328,6 @@
     "original-route"
    ],
    "section 2.1": [
-    "prime-remainder",
-    "prime-remainder-transform",
     "one-sided-criterion"
    ],
    "section 2.3": [
@@ -380,11 +377,11 @@
     "descent-pairs"
    ],
    "chapter 5": [
-    "main-term-cancellation",
+    "main-inequality",
     "original-route"
    ],
    "section 5.1": [
-    "main-term-cancellation",
+    "main-inequality",
     "local-prime-sum-gain"
    ],
    "section 5.2": [
@@ -402,22 +399,22 @@
    ],
    "section 7.4": [
     "one-sided-bound",
-    "three-error-shapes"
+    "main-inequality"
    ],
    "chapter 8": [
     "original-route"
    ],
    "section 8.3": [
-    "quadratic-twist-zero-density"
+    "choice-of-d"
    ],
    "section 8.5": [
-    "quadratic-twist-zero-density"
+    "choice-of-d"
    ],
    "section 8.7": [
-    "prime-remainder-transform"
+    "one-sided-criterion"
    ],
    "section 8.8": [
-    "prime-remainder-transform"
+    "one-sided-criterion"
    ],
    "section 9.1": [
     "sizes-of-data"
@@ -442,7 +439,7 @@
     "main-inequality"
    ],
    "proposition 4.2": [
-    "main-term-cancellation"
+    "main-inequality"
    ],
    "proposition 9.5": [
     "original-route"
@@ -1430,42 +1427,27 @@
    ],
    "chapter 2": [
     "argument-architecture",
-    "one-sided-bound-idea",
-    "stepanov-determinant-idea",
-    "invariant-derivation-cm-idea",
-    "squeezed-determinant-idea",
-    "iterated-lifts-multiplicity-idea",
-    "three-theorems-idea",
-    "denominators-idea"
+    "divisibility-versus-size",
+    "lemniscate-model",
+    "gram-determinant-squeeze"
    ],
    "chapter 3": [
     "symbol-table"
    ],
    "chapter 4": [
-    "one-sided-criterion",
-    "prime-remainder",
-    "prime-remainder-transform",
-    "landau-lemma-laplace"
+    "one-sided-criterion"
    ],
    "section 5.1": [
-    "one-sided-criterion",
-    "prime-remainder",
-    "prime-remainder-transform",
-    "landau-lemma-laplace"
+    "one-sided-criterion"
    ],
    "section 5.2": [
-    "quadratic-twist-zero-density",
     "choice-of-d",
-    "why-not-circular"
+    "one-sided-criterion"
    ],
    "section 5.3": [
-    "one-sided-criterion",
-    "prime-remainder",
-    "prime-remainder-transform",
-    "landau-lemma-laplace"
+    "one-sided-criterion"
    ],
    "chapter 6": [
-    "pnt-for-remainders",
     "one-sided-bound"
    ],
    "chapter 7": [
@@ -1516,23 +1498,12 @@
     "target-lattice"
    ],
    "section 9.2": [
-    "main-term-cancellation",
-    "three-error-shapes",
-    "theorem-a",
-    "theorem-b",
-    "theorem-c",
     "main-inequality"
    ],
    "section 9.3": [
-    "main-term-cancellation",
-    "three-error-shapes",
-    "theorem-a",
-    "theorem-b",
-    "theorem-c",
     "main-inequality"
    ],
    "section 9.4": [
-    "pnt-for-remainders",
     "one-sided-bound"
    ],
    "section 9.5": [

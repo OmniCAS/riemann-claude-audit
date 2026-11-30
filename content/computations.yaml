@@ -71,7 +71,7 @@ computations:
   output: scripts/computations/out/hasse_weil.txt
   figure: figures/sato-tate.svg
   figure_caption: \(\mathbb F_{199}\) 上全部 39,402 条椭圆曲线的 \(a_p/2\sqrt p\) 的分布（每两个相邻的 \(a_p\) 值一格），与 Sato–Tate 密度 \(\tfrac2\pi\sqrt{1-t^2}\) 对照；固定一个素数时只是近似，起伏来自类数。
-  concepts: [hasse-weil-bound, weil-bound-character-sums, stepanov-method, weil-conjectures, stepanov-determinant-idea]
+  concepts: [hasse-weil-bound, weil-bound-character-sums, stepanov-method, weil-conjectures, divisibility-versus-size]
   sources:
   - id: paper-adriazola-route
     at: §3.1 与 Figure 2（定理与算出的点数对照）
@@ -103,7 +103,7 @@ computations:
   output: scripts/computations/out/chebyshev_hilbert.txt
   figure: figures/hilbert-det.svg
   figure_caption: \(-\log\det H_n/n^2\) 对 \(n\le400\)，趋向 \(\log4\)：整系数多项式的格 \(\mathbb Z[x]_{<n}\) 的协体积是 \(4^{-n^2/2}\) 的量级。
-  concepts: [chebyshev-erdos-divisibility, covolume-gram-determinant, arakelov-slope, squeezed-determinant-idea]
+  concepts: [chebyshev-erdos-divisibility, covolume-gram-determinant, arakelov-slope, gram-determinant-squeeze]
 - id: bost-slopes
   part: part-idea
   title: 小格的斜率与斜率不等式
@@ -114,7 +114,7 @@ computations:
   meaning: 斜率不等式是“整性对大小”在格上的形式：映射把整格送进整格，所以 \(\bar E\) 的斜率不能超过 \(\bar F\) 的斜率加上映射的高度（[[bost-slope-inequality]]、[[arakelov-slope]]）。这条路线在一条由 theta 提升连成的格链上反复使用它的各位平均形式（[[bost-type-slope-inequality]]、[[bost-slope-idea]]）{{status:reconstruction}}；这里只核对最简单的形式在小秩上的数值行为，不涉及这条路线中的格。
   script: python3 -I scripts/computations/bost_slopes.py 1000
   output: scripts/computations/out/bost_slopes.txt
-  concepts: [bost-slope-inequality, arakelov-slope, covolume-gram-determinant, squeezed-determinant-idea]
+  concepts: [bost-slope-inequality, arakelov-slope, covolume-gram-determinant, gram-determinant-squeeze]
 - id: theta-genus
   part: part-derivatives
   title: \(\theta\) 级数与 Siegel–Weil 公式：最小的情形
@@ -147,7 +147,7 @@ computations:
   meaning: 这是 Kronecker 第一极限公式在理想类上的平均，[[main-term-cancellation]] 给出它的证明。它说明大小一侧的 CM 周期中恰好含有 \(-\frac{L'}L(1,\chi_{-d})\)，与可除性一侧[[inert-prime-identity]]主项中的 \(+\frac{L'}L(1,\chi_{-d})\) 相消；这是经典恒等式，计算只核对式子与常数。
   script: uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/cm_period.py
   output: scripts/computations/out/cm_period.txt
-  concepts: [main-term-cancellation, chowla-selberg-formula, cm-mean-period, quadratic-character-field]
+  concepts: [main-inequality, chowla-selberg-formula, cm-mean-period, quadratic-character-field]
   sources:
   - id: paper-rubinstein-zeta
     at: §I.7，式 (I.33)、(I.34)
@@ -215,7 +215,7 @@ computations:
   meaning: 这是 [[chowla-selberg-formula]] 中定理与证明里两个恒等式的数值核对，覆盖了 \(w=4,6\) 的两个域、类数大于 1 的域与 \(D\) 不是素数的情形；证明路线只在 \(d\equiv7\pmod{16}\) 的素数上用到类平均恒等式；素数 \(d\) 的情形（十二个素数 \(7\le d\le83\)，其中 \(7,23,71\) 满足这个同余）的核对另见[计算一栏中 CM 周期的类平均一项](#/computations?at=cm-period)（\(7,23,47,71\) 在两处都出现）；常数在路线中的作用见 [[cm-mean-period]]。这是经典恒等式，计算只核对式子与常数，不检验路线中与它相关的陈述。
   script: uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/chowla_selberg.py
   output: scripts/computations/out/chowla_selberg.txt
-  concepts: [chowla-selberg-formula, cm-mean-period, main-term-cancellation, quadratic-character-field, hurwitz-zeta]
+  concepts: [chowla-selberg-formula, cm-mean-period, main-inequality, quadratic-character-field, hurwitz-zeta]
   sources:
   - id: paper-jaswal-zenodo
     at: §4.1（类平均恒等式与 \(\log\Omega=\frac{L'}L(0,\chi_{-d})-\log(\operatorname{rd}_E/d)\)）；Table 3 第 9 步

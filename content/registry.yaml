@@ -1,4 +1,4 @@
-# Concept registry of the site: 455 concepts in 14 layers, one per part of content/book.yaml.
+# Concept registry of the site: 435 concepts in 14 layers, one per part of content/book.yaml.
 #
 # THIS FILE IS THE SOURCE OF TRUTH, together with content/en/registry.yaml and content/book.yaml. Edit it
 # with a small script (python3 -I), not by hand. The rebase onto grh/ of lsernau/grh-lean@72fead10
@@ -96,12 +96,6 @@ targets:
   title: 单侧判据：素数余项的上界推出没有零点
 - id: main-inequality
   title: 主不等式 \(m\cdot\mathrm{rem}\le f\,a\log^5 b\)
-- id: theorem-a
-  title: 定理 A：短形式
-- id: theorem-b
-  title: 定理 B：足够多的形式
-- id: theorem-c
-  title: 定理 C：整形式是长的
 - id: one-sided-bound
   title: 单侧界 \(R_{q_0}(x)\le C\,x^{-1/2+6\varepsilon}\)
 concepts:
@@ -489,7 +483,7 @@ concepts:
   kind: theorem
   status: classical
   summary: RH 等价于 \(\psi(x)=x+O(x^{1/2+\varepsilon})\)，GRH 对 \(\chi\) 等价于 \(\psi(x,\chi)=O(x^{1/2+\varepsilon})\)；一侧的界由 Landau 型论证已足以推出零点区域。
-  deps: [explicit-formula, riemann-hypothesis, prime-remainder-transform]
+  deps: [explicit-formula, riemann-hypothesis, one-sided-criterion]
   sources: [Titchmarsh 1986]
   plan: 证明 RH 推出平方根误差，再证明逆向（误差界推出零点区域），并强调后者只需单侧界，这正是第一部解析框架的切入点。
 - id: schoenfeld-bounds
@@ -1010,103 +1004,17 @@ concepts:
   deps: [hilbert-polya-idea, zero-counting-riemann-von-mangoldt]
   sources: [待补出处]
 - id: argument-architecture
-  title: 论证的结构
-  en: The structure of the argument
+  title: 证明的全貌
+  en: The proof at a glance
   layer: part-idea
   kind: result
   status: reconstruction
-  summary: 从最终陈述往回读，这条路线的论证是五层归约：末端推导、带窗口的 Landau 判据、算术引擎（宿主、平衡恒等式、特征平均、斜率不等式）、数据族的存在（theta 对应）与算术输入（\(\text{Ш}\) 窗口界、Galois 表示、文献定理）。
-  deps: [zf-statement, one-sided-criterion, main-inequality]
-  sources: [Adriazola 2026 §1.2]
-  plan: B1 重写（第 11 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [New/Reduction/MainInequality.lean]
+  summary: 这份形式化所证明的定理（\(\operatorname{Re}s>\tfrac12\) 时 \(L(s,\chi)\ne0\)）分六步得到：单侧判据把它归结为素数余项的上界；一个 Gram 行列式由定理 A、B 从上方、由定理 C 从下方界定，主量相消，得到主不等式 \(m\cdot\mathrm{rem}\le f\,a\log^5b\)；除以 \(m\ge\sqrt x\) 得到指数 \(\tfrac12\)。
+  deps: [zf-statement, one-sided-criterion, choice-of-d, main-inequality, one-sided-bound]
+  sources: [Liu §2, Rubinstein 提纲, grh-lean GUIDE.md §3]
+  code: [Main.lean, Statements.lean, New/Reduction/MainInequality.lean]
   liu: §2
   core: true
-- id: one-sided-bound-idea
-  title: 带窗口的单侧界
-  en: One-sided bounds on windows
-  layer: part-idea
-  kind: idea
-  status: sketch
-  summary: 用斜坡权平滑并减去主项的素数和 \(G\) 的 Mellin 变换把零点变成单极点；实部大于 \(\tfrac12\) 的零点使 \(G\) 正负振荡，所以稀疏窗口上的单侧上界就足以排除它。
-  deps: [guinand-weil-explicit-formula, prime-remainder]
-  sources: [公告 item 5]
-  plan: B1 重写（第 11 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [New/Reduction/MainInequality.lean]
-  liu: §2
-- id: stepanov-determinant-idea
-  title: 整数上的可除性与大小
-  en: Divisibility and size over the integers
-  layer: part-idea
-  kind: idea
-  status: classical
-  summary: 非零整数 \(\Delta\) 被每个 \(p^{e_p}\) 整除就给出 \(\sum_p e_p\log p\le\log|\Delta|\)；Chebyshev 取 \(\Delta=\binom{2n}{n}\) 得到素数和的上界，但每个素数只计一次，取整又付出与主项同阶的代价，所以单个整数只能精确到常数倍。
-  deps: [stepanov-method, divisibility-versus-size, chebyshev-erdos-divisibility]
-  sources: [公告 item 1, 公告 item 4, 公告 item 7, 公告]
-  plan: B1 重写（第 11 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [New/Reduction/MainInequality.lean]
-  liu: §2
-- id: invariant-derivation-cm-idea
-  title: 复乘给出的平滑指数
-  en: Smooth exponents from complex multiplication
-  layer: part-idea
-  kind: idea
-  status: sketch
-  summary: 在虚二次域中惰性的素数 \(p\) 处，复乘椭圆曲线的形式群高为 \(2\)；对双纽线正弦的计算显示，它的 \(a\) 阶 Taylor 系数被 \(p\) 整除的指数接近 \(ap/(p^2-1)\)，是 \(a\) 的平滑函数。这条路线要的正是这种平滑的指数。
-  deps: [complex-multiplication, chowla-selberg-formula]
-  sources: [公告 item 2]
-  plan: B1 重写（第 11 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [New/Reduction/MainInequality.lean]
-  liu: §2
-- id: squeezed-determinant-idea
-  title: 从数到格
-  en: From numbers to lattices
-  layer: part-idea
-  kind: idea
-  status: sketch
-  summary: 把一个整数换成格之间的映射：若映射被 \(p^e\) 整除，斜率不等式给出 \(e\log p\le\log\|T\|+\mu_{\max}(M)-\mu(L)\)；这样可以避开单个整数的两个缺陷，即取整的代价与大小上差一倍的主项。
-  deps: [bost-slope-inequality]
-  sources: [公告 item 13]
-  plan: B1 重写（第 11 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [New/Reduction/MainInequality.lean]
-  liu: §2
-- id: iterated-lifts-multiplicity-idea
-  title: 以 theta 提升链代替重数
-  en: A chain of theta lifts in place of multiplicity
-  layer: part-idea
-  kind: idea
-  status: sketch
-  summary: 整数不能在素数处高阶消失，把辅助对象升幂也不改变常数；这条路线改用 \(m\) 次 theta 提升组成的链，可除性的指数沿链相加，链长 \(m\approx\sqrt x\) 扮演 Stepanov 方法中消失阶 \(M\approx\sqrt q\) 的角色。
-  deps: [iterated-theta-lifts, stepanov-method, siegel-mass-formula]
-  sources: [公告 item 8, 公告 item 9, 公告 item 10, 公告, repo-community-issue5]
-  plan: B1 重写（第 11 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [New/Reduction/MainInequality.lean]
-  liu: §2
-  core: true
-- id: three-theorems-idea
-  title: 沿链的 seesaw 与 Bessel 周期
-  en: Seesaw and Bessel periods along the chain
-  layer: part-idea
-  kind: idea
-  status: sketch
-  summary: 可除性在链的第一次提升处证明，记账比较的格与周期配对却在最后一次提升处定义；沿链的 seesaw 恒等式把两端连起来，迭代提升的周期是 Bessel 周期，与用来扭的 Hecke 特征无关。
-  deps: [seesaw-duality, bessel-periods]
-  sources: [公告 item 12]
-  plan: B1 重写（第 11 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [New/Reduction/MainInequality.lean]
-  liu: §2
-- id: denominators-idea
-  title: 分母与 Vandiver 猜想的弱形式
-  en: Denominators and a weak form of Vandiver's conjecture
-  layer: part-idea
-  kind: idea
-  status: sketch
-  summary: 提升在局部类型被扭的位处失去整性；能靠换一个特征去扭消掉的分母之外，其余由 Tate 扭的 Tate–Shafarevich 群度量，这条路线需要它们在窗口上的一致界 (V)，这是 Vandiver 猜想的一个弱形式。
-  deps: [vandiver-conjecture, odd-class-bound]
-  sources: [公告 item 17, 公告 p.4, 公告]
-  plan: B1 重写（第 11 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [New/Reduction/MainInequality.lean]
-  liu: §2
 - id: stepanov-method
   title: Stepanov 方法
   en: Stepanov's method
@@ -1204,16 +1112,6 @@ concepts:
   deps: [arakelov-degree, covolume-gram-determinant]
   sources: [Bost 1996]
   plan: 定义三种斜率并证明 \(\mu_{\min}\le\mu\le\mu_{\max}\) 与上确界可达，说明它们在开发的斜率记录中出现为 \(\mu_N\)、\(\mu_N^{\max}\)、\(\mu_CC^{\min}\) 等字段。
-- id: harder-narasimhan-filtration
-  title: Harder–Narasimhan 滤链
-  en: The Harder–Narasimhan filtration
-  layer: part-idea
-  kind: theorem
-  status: classical
-  summary: 每个 Hermite 向量丛有唯一的滤链，其逐次商半稳定且斜率严格递减；按各段的秩重复各段斜率得到斜率序列 \(\mu_1\ge\dots\ge\mu_r\)，其和等于规范化次数。
-  deps: [arakelov-slope, hermitian-vector-bundles]
-  sources: [标准教材]
-  plan: 证明 HN 滤链的存在唯一与斜率多边形的凸性，对照「开发中的 Harder–Narasimhan 理论」的五条性质。
 - id: height-of-linear-map
   title: 线性映射的高度
   en: Heights of linear maps
@@ -1245,16 +1143,6 @@ concepts:
   deps: [bost-slope-inequality]
   sources: [Bost 1996, Bost 2001]
   plan: 以周期定理为例概述斜率方法的结构（构造辅助空间、上下界比较），对照开发中“可除性给上界、框架定理给下界”的组织方式。
-- id: slope-modification-finite-places
-  title: 有限位处修改后的斜率
-  en: Slopes after modification at finite places
-  layer: part-idea
-  kind: theorem
-  status: classical
-  summary: 在有限位 \(w\) 处把格按 \(\mathfrak{p}_w^{\sigma(w)}\) 修改，斜率按 \(\sum2\ell(w)(\sigma(w)-\tau(w))\) 平移并减去指数项，这是“可除性提高斜率”的初等关系。
-  deps: [arakelov-slope, smith-normal-form]
-  sources: [标准教材]
-  plan: 推导修改后的斜率公式，说明开发中「有限位处扭格的斜率」里 \(\ell(w)=\log N(w)/n_K\) 的作用，以及“周期在 \(w\) 处可除到 sg(u,w) 阶”如何提高目标格的斜率。
 - id: interpolation-determinants
   title: 插值行列式
   en: Interpolation determinants
@@ -1372,89 +1260,29 @@ concepts:
   liu: §1.1、§9.5
   core: true
 - id: one-sided-criterion
-  title: 不带窗口的 Landau 判据
-  en: The Landau criterion without windows
+  title: 单侧判据
+  en: The one-sided criterion
   layer: part-reduction
   kind: theorem
-  status: classical
-  summary: 若 \(G_{\Lambda}(y)\le y^{\theta}\) 对一切 \(y\ge y_0\) 成立则 \(\Lambda\) 在 \(\theta\) 之上零点自由；它用经典的单调收敛论证证明，是窗口定理“只有一个无穷窗口”的特例，但主路径不用它。
-  deps: [landau-nonnegative-coefficients, prime-remainder]
-  sources: [src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Landau.lean]
-  plan: B2 重写（第 16 章）：经典的不带窗口判据正是新路线的判据形状。正文暂为原始路线的旧文。
-  code: [New/Reduction/Zeros/PrimeError.lean, New/Reduction/Zeros/Criterion.lean, Lib/Analytic/Landau.lean, Lib/Analytic/EntireLFunction.lean]
-  liu: §4、§5.1、§5.3
-- id: prime-remainder
-  title: 余项 \(R_q\) 与权 \(\lambda_q\)
-  en: The remainder \(R_q\) and the weight \(\lambda_q\)
-  layer: part-reduction
-  kind: definition
-  status: definition
-  summary: \(R_q(x)=\sum_{n\le x, n\equiv1(q)} \Lambda(n)(1-\chi_K(n))(1/n-1/x) - \log x/\varphi(q) - c_q\)；\(G_q\) 与 \(c_q\)。
-  deps: []
-  sources: [Liu §4、§5.1、§5.3]
-  plan: \(R_q(x)=\sum_{n\le x, n\equiv1(q)} \Lambda(n)(1-\chi_K(n))(1/n-1/x) - \log x/\varphi(q) - c_q\)；\(G_q\) 与 \(c_q\)。B2 写出。
-  code: [New/Reduction/Zeros/PrimeError.lean]
-  liu: §4、§5.1、§5.3
-- id: prime-remainder-transform
-  title: 余项的 Laplace 变换与极点
-  en: The Laplace transform of the remainder and its poles
-  layer: part-reduction
-  kind: proposition
-  status: statement
-  summary: 变换在 \(\operatorname{Re} s>0\) 亚纯，极点在各 \(L(s,\psi)\) 与 \(L(s,\psi\chi_K)\) 的零点，留数 \((n(s)-n'(s))/(\varphi(q)s(1-s))\)。
-  deps: []
-  sources: [Liu §4、§5.1、§5.3]
-  plan: 变换在 \(\operatorname{Re} s>0\) 亚纯，极点在各 \(L(s,\psi)\) 与 \(L(s,\psi\chi_K)\) 的零点，留数 \((n(s)-n'(s))/(\varphi(q)s(1-s))\)。B2 写出。
-  code: [New/Reduction/Zeros/PrimeError.lean, Lib/Analytic/EntireLFunction.lean]
-  liu: §4、§5.1、§5.3
-- id: landau-lemma-laplace
-  title: Landau 引理：Laplace 形式
-  en: Landau's lemma for Laplace transforms
-  layer: part-reduction
-  kind: theorem
-  status: classical
-  summary: 非负测度的 Laplace 变换不能越过收敛横坐标延拓；`IsPolar.landau`。
-  deps: []
-  sources: [Liu §4、§5.1、§5.3]
-  plan: 非负测度的 Laplace 变换不能越过收敛横坐标延拓；`IsPolar.landau`。B2 写出。
-  code: [Lib/Analytic/Landau.lean]
-  liu: §4、§5.1、§5.3
-- id: quadratic-twist-zero-density
-  title: 二次扭的零点密度计数
-  en: A zero-density count for quadratic twists
-  layer: part-reduction
-  kind: theorem
-  status: statement
-  summary: 由 Pólya–Vinogradov、theta 级数与软化子得到：坏的 \(d\) 很少。
-  deps: []
-  sources: [Liu §5.2]
-  plan: 由 Pólya–Vinogradov、theta 级数与软化子得到：坏的 \(d\) 很少。B2 写出。
-  code: [Lib/Analytic/QuadraticTwist.lean]
-  liu: §5.2
+  status: proof
+  summary: 素数余项 \(R_q\) 及其变换的极点与留数；Landau 引理的 Laplace 形式；判据：若对一个剩余类中的每个素数 \(d\)，\(x\) 充分大时 \(R_{q_0}(x)\le x^{\beta-1}\)，则模 \(q_0\) 的各 \(L(s,\psi)\) 在 \(\operatorname{Re}s>\beta\) 没有零点；不需要关于实零点的假设。
+  deps: [von-mangoldt-function, landau-nonnegative-coefficients, zeta-nonvanishing-re-one, dirichlet-theorem-primes-ap, l-function-imprimitive-factors, choice-of-d]
+  sources: [Liu §4–5, Rubinstein 提纲, Landau 1905, Montgomery–Vaughan 2007]
+  code: [New/Reduction/Zeros/PrimeError.lean, New/Reduction/Zeros/Criterion.lean, Lib/Analytic/Landau.lean, Lib/Analytic/EntireLFunction.lean, Lib/Analytic/QuadraticTwist.lean]
+  liu: §4、§5
+  core: true
 - id: choice-of-d
   title: \(d\) 的选取：避开扭零点
   en: 'The choice of d: avoiding the twisted zeros'
   layer: part-reduction
-  kind: proposition
-  status: statement
-  summary: 二次扭的零点以相反符号进入留数；在方盒里无零点的 \(d\) 存在。
-  deps: []
-  sources: [Liu §5.2]
-  plan: 二次扭的零点以相反符号进入留数；在方盒里无零点的 \(d\) 存在。主要声明：`exists_entireL_quadTwist_ne_zero`。B2 写出。
-  code: [Lib/Analytic/QuadraticTwist.lean, Lib/Analytic/ZeroSymmetry.lean, New/Reduction/Zeros/Criterion.lean]
-  liu: §5.2
-- id: why-not-circular
-  title: 为什么不循环
-  en: Why it is not circular
-  layer: part-reduction
-  kind: idea
+  kind: theorem
   status: sketch
-  summary: 二次扭的零点以相反的符号进入，所以只要选 \(d\) 使它们避开一个固定的方盒；这是约化的关键一步，首读的提纲（第 3 步）讲得最清楚。
-  deps: []
-  sources: [Liu §5.2, Rubinstein 提纲]
-  plan: 二次扭的零点以相反的符号进入，所以只要选 \(d\) 使它们避开一个固定的方盒；这是约化的关键一步，首读的提纲（第 3 步）讲得最清楚。B2 写出。
-  code: [New/Reduction/Zeros/Criterion.lean, Lib/Analytic/QuadraticTwist.lean]
-  liu: §5.2
+  summary: 对模 \(N\) 的一个剩余类（其中的素数都 \(\equiv7\pmod8\)），存在其中的素数 \(d\)，使各扭 \(L(s,\xi\chi_d)\) 在方盒 \(\operatorname{Re}s\ge\beta\)、\(|\operatorname{Im}s|\le H\) 内没有零点；由一个只用 Pólya–Vinogradov 不等式的二次扭零点密度计数推出。
+  deps: [polya-vinogradov, quadratic-reciprocity, dirichlet-theorem-primes-ap]
+  sources: [Liu §5.2, Liu 附录 B, Jutila 1975, Heath-Brown 1995]
+  code: [Lib/Analytic/QuadraticTwist.lean, Lib/Analytic/ZeroSymmetry.lean, New/Reduction/Zeros/Criterion.lean]
+  liu: §5.2、附录 B
+  core: true
 - id: number-field
   title: 数域
   en: Number fields
@@ -1976,102 +1804,30 @@ concepts:
   plan: 目标形式与链 \(\Theta_{\xi}\) 组成扭转格；所有下界都在这上面。B3 写出。
   code: [New/Reduction/IntegralTargetForms.lean]
   liu: §9.1
-- id: main-term-cancellation
-  title: 主项的抵消
-  en: The cancellation of the main terms
-  layer: part-lattices
-  kind: proposition
-  status: reconstruction
-  summary: 用惰性素数恒等式改写 (A1)–(A7) 的结论后，主项中的 \(L'/L(1,\chi)\) 与 CM 周期中的同一项相消，主项完全抵消，只剩 \(G-G_{\chi}\) 在各节点处的加权和不超过误差之和。
-  deps: [quadratic-character-field, main-inequality, local-prime-sum-gain]
-  sources: [Adriazola 2026 Proposition 4.2, Adriazola 2026 §4.2]
-  plan: B3 重写（第 24 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [New/Reduction/ShortAndEnough.lean, New/Determinant/Twist/LongForms.lean, New/Reduction/MainInequality.lean]
-  liu: §9.2–9.3
-- id: three-error-shapes
-  title: 误差的形状与指数的账目
-  en: The error shapes and the exponent ledger
-  layer: part-lattices
-  kind: result
-  status: reconstruction
-  summary: 除以样本总权重后误差有 \(x/m\)、\(xm/k\)、\(m\,x^{c\varepsilon}\)、\(k\,x^{c\varepsilon}/(nN_T)\) 四种形状：第一种来自链两端格的大小（只付一次，增益却收 \(m\) 次），第三种来自每步提升的预算（随 \(m\) 累加）；\(xm\le k\) 使第二种有界，\(k\le n^2x^{1/2-\varepsilon}\) 使第四种至多 \(x^{1/2+O(\varepsilon)}\)，第一、三种在 \(m\approx\sqrt x\) 处平衡，这就是指数 \(\tfrac12\) 的来源。
-  deps: [main-inequality, sizes-of-data]
-  sources: [Adriazola 2026 §4.1, Adriazola 2026 §7.4, ζ 情形导读 §I.8, 文献归属笔记 Lemma 6.1]
-  plan: B3 重写（第 24 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [New/Reduction/ShortAndEnough.lean, New/Determinant/Twist/LongForms.lean, New/Reduction/MainInequality.lean]
-  liu: §9.2–9.3
-- id: theorem-a
-  title: 定理 A：短形式
-  en: 'Theorem A: short forms'
-  layer: part-lattices
-  kind: theorem
-  status: statement
-  summary: (a) 短的整形式张成源；(b) 它们的像的指标 \(\le \#\Sigma\cdot \dim\cdot2\cdot \mathrm{errunit}\)。
-  deps: []
-  sources: [Liu §9.2–9.3]
-  plan: (a) 短的整形式张成源；(b) 它们的像的指标 \(\le \#\Sigma\cdot \dim\cdot2\cdot \mathrm{errunit}\)。主要声明：`span_short_integralRamified_eq_top`、`indexLe_normalizedPoincare`。B3 写出。
-  code: [New/Reduction/ShortAndEnough.lean]
-  liu: §9.2–9.3
-- id: theorem-b
-  title: 定理 B：足够多的形式
-  en: 'Theorem B: enough forms'
-  layer: part-lattices
-  kind: theorem
-  status: statement
-  summary: \(\#\Sigma\cdot \dim \le 5 d_T \log(1+2b^{2})\) 个平移张成 \(\ge (1-4/b^{2})d_T\) 维。
-  deps: []
-  sources: [Liu §9.2–9.3]
-  plan: \(\#\Sigma\cdot \dim \le 5 d_T \log(1+2b^{2})\) 个平移张成 \(\ge (1-4/b^{2})d_T\) 维。主要声明：\(\mathrm{enough}_{\mathrm{forms}}\)。B3 写出。
-  code: [New/Reduction/ShortAndEnough.lean]
-  liu: §9.2–9.3
-- id: theorem-c
-  title: 定理 C：整形式是长的
-  en: 'Theorem C: integral forms are long'
-  layer: part-lattices
-  kind: theorem
-  status: statement
-  summary: \(c+2\delta\ge d_T(h_{\mathrm{main}}-3fa\log^4 b)\)。
-  deps: []
-  sources: [Liu §9.2–9.3]
-  plan: \(c+2\delta\ge d_T(h_{\mathrm{main}}-3fa\log^4 b)\)。主要声明：`integral_forms_long`。B3 写出。
-  code: [New/Determinant/Twist/LongForms.lean]
-  liu: §9.2–9.3
 - id: main-inequality
   title: 主不等式
   en: The main inequality
   layer: part-lattices
   kind: theorem
-  status: statement
-  summary: \(m\cdot\mathrm{rem}\le fa\log^5 b\)：主量相消后剩下的。
-  deps: []
-  sources: [Liu §9.2–9.3]
-  plan: \(m\cdot\mathrm{rem}\le fa\log^5 b\)：主量相消后剩下的。主要声明：\(\mathrm{star}_{\mathrm{inequality}}\)。B3 写出。
-  code: [New/Reduction/MainInequality.lean]
-  liu: §9.2–9.3
-- id: pnt-for-remainders
-  title: 余项的素数定理
-  en: The prime number theorem for the remainders
-  layer: part-lattices
-  kind: theorem
-  status: statement
-  summary: \(R_q(x)\to0\) 且省掉任意次对数：用在第二个截断 \(x_{1}\)。
-  deps: []
-  sources: [Liu §6、§9.4]
-  plan: \(R_q(x)\to0\) 且省掉任意次对数：用在第二个截断 \(x_{1}\)。B3 写出。
-  code: [New/Reduction/Zeros/PrimeNumberTheorem.lean, Lib/Analytic/PrimeNumberTheorem/]
-  liu: §6、§9.4
+  status: proof
+  summary: 定理 A（短形式）、B（足够多的形式）、C（整形式是长的）的精确陈述，以及由它们推出的主不等式 \(m\cdot\mathrm{rem}\le f\,a\log^5b\)：一族提升的 Gram 行列式从两边被界定，主量相消。
+  deps: [admissible-data, sizes-of-data, twisted-lattice, hadamard-inequality, derivative-count, source-forms, target-forms]
+  sources: [Liu §9.1–9.3, Rubinstein 提纲]
+  code: [New/Reduction/MainInequality.lean, New/Reduction/ShortAndEnough.lean, New/Determinant/Twist/LongForms.lean]
+  liu: §9.1–9.3
+  core: true
 - id: one-sided-bound
   title: 单侧界 \(x^{-1/2+\varepsilon}\)
   en: The one-sided bound \(x^{-1/2+\varepsilon}\)
   layer: part-lattices
   kind: theorem
-  status: statement
-  summary: \(R_{q_0}(x)\le\varphi\log^6 b/m+\dots\)，整数处 \((64\varphi+3)x^{-1/2+6\varepsilon}\)，实数处 \(y^{-1/2+\varepsilon}\)；1/2 来自 \(m \ge \sqrt{x}\)。
-  deps: []
-  sources: [Liu §6、§9.4]
-  plan: \(R_{q_0}(x)\le\varphi\log^6 b/m+\dots\)，整数处 \((64\varphi+3)x^{-1/2+6\varepsilon}\)，实数处 \(y^{-1/2+\varepsilon}\)；1/2 来自 \(m \ge \sqrt{x}\)。B3 写出。
-  code: [New/Reduction/OneSidedBound.lean]
-  liu: §6、§9.4
+  status: proof
+  summary: 由主不等式推出 \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\)：余项 \(\mathrm{rem}\) 用两个截断 \(x\)、\(x_1\) 处的素数余项表示，远截断处用余项的素数定理，再用 \(m\ge\sqrt x\)；整数处的常数是 \(64\varphi(q_0)+3\)。
+  deps: [main-inequality, one-sided-criterion, existence-of-data, zero-free-region-dirichlet, pnt-arithmetic-progressions]
+  sources: [Liu §6, Liu §9.1, Liu §9.4, Rubinstein 提纲, Montgomery–Vaughan 2007]
+  code: [New/Reduction/OneSidedBound.lean, New/Reduction/Zeros/PrimeNumberTheorem.lean, Lib/Analytic/PrimeNumberTheorem/]
+  liu: §6、§9.1、§9.4
+  core: true
 - id: adeles-ideles
   title: 理想元与类群
   en: Adeles, ideles and class groups
@@ -2189,7 +1945,7 @@ concepts:
   kind: theorem
   status: classical
   summary: 对基本判别式 \(-D\)，\(\prod_Qy_Q|\eta(\tau_Q)|^4=(4\pi\sqrt D)^{-h}\prod_{m=1}^{D-1}\Gamma(m/D)^{w\chi(m)/2}\)。它由类平均的 Kronecker 极限公式（与主项抵消中的计算相同）与 Lerch 公式合成；推论是 CM 椭圆曲线的周期是 \(\sqrt\pi\prod_m\Gamma(m/D)^{w\chi(m)/4h}\) 的代数数倍。
-  deps: [main-term-cancellation, complex-multiplication, main-theorem-cm, gamma-function, hurwitz-zeta, functional-equation-dirichlet, quadratic-character-field]
+  deps: [main-inequality, complex-multiplication, main-theorem-cm, gamma-function, hurwitz-zeta, functional-equation-dirichlet, quadratic-character-field]
   sources: [Chowla–Selberg 1967, Siegel 1961, Lang 1987, Whittaker–Watson 1927, Gross 1978, 代码地图导读 §4.1, 代码地图导读 Table 3]
   plan: 陈述公式与例子，说明公告提到用它证明 theta 提升范数的可除性，以及开发的五部分 CM 陈述 (L19) 疑似与之相关（这一联系尚不确定）。
 - id: cm-mean-period
@@ -2199,7 +1955,7 @@ concepts:
   kind: proposition
   status: classical
   summary: 路线的常数 \(\log\Omega=\gamma+\log(\pi/v)-\frac{L'}L(1,\chi_{-d})\)，\(v=\tfrac12\operatorname{rd}_E\)，等于 \(4\pi y|\eta(\tau)|^4\) 在理想类上的平均减去 \(\log(\operatorname{rd}_E/\sqrt d)\)，也等于 \(\frac1h\sum_m\chi(m)\log\Gamma(m/d)-\log\operatorname{rd}_E\)；其中的 \(\frac{L'}L(1,\chi_{-d})\) 与惰性素数恒等式中的同一项相消。代码把它陈述为对嵌入的平均周期，这在代码中是定理。
-  deps: [main-term-cancellation, chowla-selberg-formula, main-theorem-cm, local-prime-sum-gain]
+  deps: [main-inequality, chowla-selberg-formula, main-theorem-cm, local-prime-sum-gain]
   sources: [Chowla–Selberg 1967, Neukirch 1999, Adriazola 2026 §4.6, 代码地图导读 §4.1, 代码地图导读 Table 3, ζ 情形导读 §I.7]
   plan: 由 Kronecker 极限公式推出平均周期的公式，对 \(d=3\)、4、7 数值核对（计算）；说明它是“大小”一侧的线性项，与“可除性”一侧（惰性素数恒等式）的线性项相同，这是主项能够抵消的原因。
 - id: hensel-lemma
@@ -5242,7 +4998,7 @@ aliases:
   averaged-inequality: main-inequality
   bad-places-r1-r2: conjugate-self-dual
   bad-set-b-chi: original-route
-  balance-identity: main-term-cancellation
+  balance-identity: main-inequality
   base-change-cyclic: base-change-unitary-gl
   bc-analytic-method: base-change-unitary-gl
   bc-proof-structure: base-change-unitary-gl
@@ -5258,10 +5014,10 @@ aliases:
   borel-rank-bound-bo: original-route
   borel-rank-theorem: original-route
   borel-regulator: original-route
-  bost-slope-idea: squeezed-determinant-idea
+  bost-slope-idea: gram-determinant-squeeze
   bost-type-slope-inequality: bost-slope-inequality
   bounded-characters-are-twists: original-route
-  box-estimates-from-small-sums: prime-remainder-transform
+  box-estimates-from-small-sums: one-sided-criterion
   box-estimates-prime-sets: original-route
   brauer-induction: green-characters
   bridge-lemma: original-route
@@ -5278,9 +5034,9 @@ aliases:
   character-selmer-lengths: original-route
   character-sum-bounds: large-sieve
   chebotarev-density: global-class-field-theory
-  chebyshev-growth-conjugation: prime-remainder
-  chebyshev-normalisation-heuristic: prime-remainder-transform
-  chebyshev-three-copies: prime-remainder
+  chebyshev-growth-conjugation: one-sided-criterion
+  chebyshev-normalisation-heuristic: one-sided-criterion
+  chebyshev-three-copies: one-sided-criterion
   chi-field: odd-class-bound
   chow-forms: original-route
   class-number-formula-dirichlet: quadratic-character-field
@@ -5298,22 +5054,22 @@ aliases:
   compatibility-of-ell: original-route
   compatible-systems: lit-hecke-l-adic-characters
   congruence-statement-cong: trace-limit
-  constant-four: prime-remainder-transform
+  constant-four: one-sided-criterion
   construction-of-h: original-route
   contemporaneous-attempt: three-editions
   control-theorems: zp-extensions
   core-hypotheses: one-sided-bound
   core-inequality: main-inequality
-  coset-means-g-psi: main-term-cancellation
-  coset-orthogonality: main-term-cancellation
-  cost-of-lifts-idea: iterated-lifts-multiplicity-idea
+  coset-means-g-psi: main-inequality
+  coset-orthogonality: main-inequality
+  cost-of-lifts-idea: argument-architecture
   cost-parameters-scrutiny: original-route
   count-ci: original-route
   count-cii-ciii: original-route
   count-civ: original-route
   count-cv: r-equals-t
   count-cv-prime-inner: original-route
-  counting-bad-primes: quadratic-twist-zero-density
+  counting-bad-primes: choice-of-d
   counting-primes-progression: primes-in-windows
   covolume-bound-shimura: library-conventions
   covolume-congruence-idea: original-route
@@ -5327,7 +5083,7 @@ aliases:
   cuspidal-reps-dev: galois-rep-in-lib
   cyclotomic-character-tate-twists: continuous-group-cohomology
   cyclotomic-datum: odd-class-bound
-  cyclotomic-level: prime-remainder
+  cyclotomic-level: one-sided-criterion
   cyclotomic-units: vandiver-conjecture
   data-completion-scrutiny: original-route
   dead-alternative-route: original-route
@@ -5340,6 +5096,7 @@ aliases:
   definite-unitary-forms-dev: galois-rep-in-lib
   deligne-lusztig-theory: depth-zero-supercuspidals
   deligne-ribet: classfield-in-lib
+  denominators-idea: argument-architecture
   dependency-cone: community-checks
   dependency-cone-data: three-editions
   depth-moy-prasad: depth-zero-supercuspidals
@@ -5373,9 +5130,9 @@ aliases:
   eleven-size-hypotheses: main-inequality
   elliptic-curves-over-c: elliptic-curves
   endgame-covers-final: endgame-reduction
-  engine-square-root-saving: three-error-shapes
+  engine-square-root-saving: main-inequality
   engine-theorem: original-route
-  error-absorption: three-error-shapes
+  error-absorption: main-inequality
   euler-factor-nonvanishing: zf-statement
   exceptional-twists: original-route
   existence-of-good-pairs: original-route
@@ -5417,7 +5174,7 @@ aliases:
   galois-reps-modular-forms: galois-reps-automorphic
   gamma-factor-nonvanishing: critical-line-all
   gap-bound-top-inequality: original-route
-  gap-error-bracket: three-error-shapes
+  gap-error-bracket: main-inequality
   gauss-sum-euler-system: euler-systems
   gelfand-graev-representation: green-characters
   generalised-bernoulli: bernoulli-numbers
@@ -5439,6 +5196,7 @@ aliases:
   grothendieck-monodromy: weil-deligne-representations
   gsp4-automorphy-sp4: original-route
   gsp4-galois-representations: residually-reducible-automorphy
+  harder-narasimhan-filtration: arakelov-slope
   harish-chandra-finiteness: regular-algebraic-representations
   harish-chandra-modules: discrete-series
   hasse-minkowski: hermitian-forms-local-global
@@ -5483,11 +5241,13 @@ aliases:
   integral-structure-gluing-idea: descent-pairs
   integrated-window-hypothesis: one-sided-criterion
   internal-packages-overview: original-route
+  invariant-derivation-cm-idea: lemniscate-model
   irreducibility-link: green-characters
   isobaric-base-change-bc: base-change-unitary-gl
   isobaric-bc-datum: base-change-unitary-gl
   isobaric-representations: regular-algebraic-representations
   iterated-lift-in-ranks: weights-and-parameters
+  iterated-lifts-multiplicity-idea: argument-architecture
   iwahori-borel-casselman: local-gl-in-lib
   iwasawa-bound-a: original-route
   iwasawa-invariants: zp-extensions
@@ -5512,8 +5272,9 @@ aliases:
   kummer-congruences: bernoulli-numbers
   kummer-theory: continuous-group-cohomology
   lake-build-system: lean-4
-  lambda-smoothing-idea: one-sided-bound-idea
+  lambda-smoothing-idea: argument-architecture
   landau-entire-lemma: one-sided-criterion
+  landau-lemma-laplace: one-sided-criterion
   langlands-classification-gln: zelevinsky-segments
   langlands-functoriality: base-change-unitary-gl
   lattice-datum: main-inequality
@@ -5522,7 +5283,7 @@ aliases:
   layer-bound: original-route
   lean-module-system: lean-4
   lean4export: community-checks
-  level: prime-remainder
+  level: one-sided-criterion
   level-change: original-route
   lg-conditions: galois-rep-in-lib
   lg-construction-architecture: galois-rep-in-lib
@@ -5718,7 +5479,7 @@ aliases:
   local-components-dev: galois-rep-in-lib
   local-converse-theorem: local-langlands-gln
   local-euler-characteristic: poitou-tate-duality
-  local-excess-ask: main-term-cancellation
+  local-excess-ask: main-inequality
   local-global-compatibility: galois-reps-automorphic
   local-ramification: weil-deligne-representations
   local-tate-duality: poitou-tate-duality
@@ -5728,12 +5489,13 @@ aliases:
   lowest-k-type: discrete-series
   main-inequality-m-exposition: main-inequality
   main-line-paper: mainline-text
-  main-term-fourier-side: main-term-cancellation
+  main-term-cancellation: main-inequality
+  main-term-fourier-side: main-inequality
   main-theorem-analytic: one-sided-bound
   master-hypothesis-list: original-route
-  mean-square-bound: quadratic-twist-zero-density
-  mean-square-prime-family: quadratic-twist-zero-density
-  mellin-transform-chebyshev: prime-remainder-transform
+  mean-square-bound: choice-of-d
+  mean-square-prime-family: choice-of-d
+  mellin-transform-chebyshev: one-sided-criterion
   metaplectic-group: weil-representation
   metaplectic-splitting-unitary: lit-metaplectic-representation
   metaprogramming-lean: lean-4
@@ -5760,6 +5522,7 @@ aliases:
   olean-environment-imports: lean-4
   one-character-at-a-time: main-inequality
   one-character-congruence-oc: original-route
+  one-sided-bound-idea: argument-architecture
   open-literature-statements: library-conventions
   open-questions: divergence-table
   oscillation-form-unused: one-sided-criterion
@@ -5792,6 +5555,7 @@ aliases:
   placeholder-values: local-langlands-gln
   plus-part-bound-p: original-route
   plus-part-to-characters: original-route
+  pnt-for-remainders: one-sided-bound
   poincare-lelong: original-route
   pointwise-plus-bound: original-route
   poitou-tate-formal: odd-class-bound
@@ -5801,7 +5565,9 @@ aliases:
   positive-residue-real-zeros: one-sided-criterion
   pp-all-statements: statement-faithfulness
   prime-bound: odd-class-bound
-  primitive-character-pair: prime-remainder
+  prime-remainder: one-sided-criterion
+  prime-remainder-transform: one-sided-criterion
+  primitive-character-pair: one-sided-criterion
   primorial-crt: parameters-q0-d
   print-axioms-result: print-axioms
   prismatic-f-crystals: kisin-modules
@@ -5809,6 +5575,7 @@ aliases:
   pseudo-characters: l-adic-galois-representations
   published-theorems-count: library-conventions
   purity-clozel: lit-galois-reps-polarised-pairs
+  quadratic-twist-zero-density: choice-of-d
   quantitative-points: divergence-table
   quaternion-algebras: modular-forms
   quillen-lichtenbaum: original-route
@@ -5819,7 +5586,7 @@ aliases:
   rankin-selberg-local-factors: zelevinsky-segments
   ray-class-fields: global-class-field-theory
   ray-class-group: adeles-ideles
-  real-box-thin-scale: quadratic-twist-zero-density
+  real-box-thin-scale: choice-of-d
   real-reductive-groups: unitary-groups-upq
   reduction-theory: lit-rapid-decay-cusp-forms
   reduction-to-cyclotomic-levels: one-sided-bound
@@ -5845,7 +5612,7 @@ aliases:
   scopes-core: galois-rep-in-lib
   seed-form-statement: shimura-in-lib
   seesaw-along-chain: seesaw-identity
-  seesaw-bessel-idea: three-theorems-idea
+  seesaw-bessel-idea: argument-architecture
   seesaw-statement-question: seesaw-identity
   selection-of-pair: original-route
   semi-abelian-schemes: shimura-in-lib
@@ -5868,13 +5635,15 @@ aliases:
   size-window-conditions: one-sided-bound
   slope-inequality-actual-lattices: second-moment
   slope-inequality-h9: main-inequality
+  slope-modification-finite-places: bost-slope-inequality
   slope-record: main-inequality
   slope-record-constants: main-inequality
-  smoothed-chebyshev-functions: prime-remainder
+  smoothed-chebyshev-functions: one-sided-criterion
   soule-finiteness: original-route
   source-archive: '#/provenance'
   speh-representations: zelevinsky-segments
   square-integrable-tempered: zelevinsky-segments
+  squeezed-determinant-idea: gram-determinant-squeeze
   stable-cohomology-arithmetic-groups: original-route
   stage-one-prime-q: original-route
   stage-two-prime-d: original-route
@@ -5884,6 +5653,7 @@ aliases:
   statement-resolution-check: statement-faithfulness
   statements-file: main-file
   status-by-step: argument-architecture
+  stepanov-determinant-idea: divisibility-versus-size
   stickelberger-bound-dev: odd-class-bound
   stickelberger-theorem: cyclotomic-class-groups-plus-minus
   strong-approximation: adelic-in-lib
@@ -5891,19 +5661,24 @@ aliases:
   summed-congruence: original-route
   supply-of-hosts: original-route
   supply-theorem: original-route
-  tail-and-log-derivative: prime-remainder-transform
+  tail-and-log-derivative: one-sided-criterion
   tame-llc-depth-zero: local-langlands-gln
   tate-thesis: hecke-characters
   taylor-window-lemmas: one-sided-criterion
   ten-no-reference-statements: divergence-table
+  theorem-a: main-inequality
+  theorem-b: main-inequality
+  theorem-c: main-inequality
   theta-in-construction: original-route
   theta-integral-agreement: exchange-identity
   theta-integrals-convergence: global-theta-lift
   theta-kernel-integrality-inert: derivative-count
   thick-part-averaging: main-inequality
-  thin-scale-condition: quadratic-twist-zero-density
+  thin-scale-condition: choice-of-d
   third-party-build: community-checks
+  three-error-shapes: main-inequality
   three-state-summary: community-checks
+  three-theorems-idea: argument-architecture
   tied-chain-condition: original-route
   timeline-final-grh: three-editions
   top-condition: original-route
@@ -5917,7 +5692,7 @@ aliases:
   trust-escapes: print-axioms
   trusted-computing-base: community-checks
   twist-form: original-route
-  twisted-lattice-slopes: slope-modification-finite-places
+  twisted-lattice-slopes: bost-slope-inequality
   twisted-trace-formula: base-change-unitary-gl
   twists-zero-free-boxes: original-route
   type-law: local-langlands-gln
@@ -5937,7 +5712,7 @@ aliases:
   v-from-k-w-m-counts: original-route
   v-from-lg: odd-class-bound
   valuation-estimate-inert: derivative-count
-  vandiver-weakening-idea: denominators-idea
+  vandiver-weakening-idea: argument-architecture
   vector-bundles-on-curves: hermitian-vector-bundles
   verification-plan: divergence-table
   verification-timeline: community-checks
@@ -5949,9 +5724,10 @@ aliases:
   weakened-elements: divergence-table
   weakly-admissible-modules: de-rham-crystalline-semistable
   weight-cost-conditions: original-route
-  weighted-g-lambda: prime-remainder
+  weighted-g-lambda: one-sided-criterion
   weil-group: weil-deligne-representations
   which-positivity-is-used: one-sided-criterion
+  why-not-circular: one-sided-criterion
   window-exponent-three-halves: original-route
   window-inequality: main-inequality
   window-inequality-at-point: one-sided-bound
@@ -5970,6 +5746,6 @@ aliases:
   words-and-codes: weights-and-parameters
   zarhin-trick: shimura-in-lib
   zelevinsky-to-wd: local-langlands-gln
-  zero-density-box: quadratic-twist-zero-density
+  zero-density-box: choice-of-d
   zero-freeness-notions: one-sided-bound
   zf-implies-zf-star: zf-statement

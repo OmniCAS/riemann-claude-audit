@@ -1,55 +1,82 @@
-## 陈述
+## 定理
 
-这条路线的论证可以从最终陈述往回读成五层归约。每一层把上一层需要的陈述换成一个更具体的陈述，最后落到几条算术输入上。
+**定理。** 设\(\chi\)是模\(N\ge1\)的 Dirichlet 特征，\(\operatorname{Re}s>\tfrac12\)。则除非\(\chi\)为主特征且\(s=1\)，都有\(L(s,\chi)\ne0\)。
 
-第一层是末端推导。记 (ZF) 为陈述：对每个本原 Dirichlet 特征 \(\psi\) 与每个 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\psi)\neq0\)（\(\psi\) 是模 \(1\) 的平凡特征、即 \(L(s,\psi)=\zeta(s)\) 时除去 \(s=1\)）；(ZF*) 是同一陈述对一切 Dirichlet 特征的形式。由 Euler 因子，(ZF) 与 (ZF*) 等价；由函数方程，(ZF*) 推出黎曼猜想与 Dirichlet L 函数零点的临界线陈述，也就是全部最终陈述 (S1)–(S4)。这一层是经典数学，有完整的短证明；其中从 (ZF*) 到 (S1)、(S3)、(S4) 的推导，Lean 版本经过了 comparator 核验，从 (ZF) 到 (ZF*) 的一步不在这项核验之内。
+当\(N=1\)时，这说的是\(\zeta\)在\(\operatorname{Re}s>\tfrac12\)中没有零点，再由函数方程，每个非平凡零点都在临界线上；同样的反射给出所有 Dirichlet L 函数的临界线陈述（[[endgame-reduction]]）。这个定理就是形式化推导所证明的内容，本页分六步说明它是怎样证明的。每一步都注明了精确陈述并证明它的那一页。
 
-第二层是带窗口的 Landau 判据。设 \(\psi\) 是阶为 \(o\) 的本原特征，\(K_\psi\) 是诱导 \(\psi\) 的各次幂 \(\psi^j\)（\(0\le j<o\)）的本原特征的集合，令
+## 论证
+
+**1. 一个素数和的上界就足够了。** 固定\(18480\)的倍数\(q_0\)和素数\(d\equiv q_0/2-1\pmod{q_0}\)；令\(K=\mathbb Q(\sqrt{-d})\)，\(\chi_d=(\cdot/d)\)。*素数余项*为
 \[
-G_{\mathrm{cyc}\,\psi}(x)=G(x)+\frac1{3o+1}\sum_{1\neq\xi\in K_\psi}G_\xi(x),
+R_{q_0}(x)=\sum_{\substack{n\le x\\ n\equiv1\,(q_0)}}\Lambda(n)\bigl(1-\chi_d(n)\bigr)\Bigl(\frac1n-\frac1x\Bigr)-\frac{\log x}{\varphi(q_0)}-c ,
 \]
-其中 \(G\) 与 \(G_\xi\) 是平滑 Chebyshev 函数。判据断言：若对每个充分小的 \(\varepsilon>0\)，有任意大的 \(Y\) 使 \(G_{\mathrm{cyc}\,\psi}(x)\le x^{1/2+9\varepsilon}\) 对一切 \(x\in[Y,Y^{3/2}]\) 成立，则 \(K_\psi\) 中每个特征的 \(L\) 函数在 \(\operatorname{Re}s>\tfrac12\) 上没有零点，特别地 \(L(s,\psi)\) 没有。要证明不为零的那些 \(L\) 函数，它们的零点只在这一层出现。此后的论证是关于素数和、格与自守形式的不等式；其中选取辅助素数一步另外用到零点密度估计与已知的无零点区域，那里涉及的是辅助特征的 \(L\) 函数。
+其中\(c\)是使\(R_{q_0}(x)\to0\)的那个常数。这个和取遍\(K\)中惰性素数的奇次幂以及\(d\)的各次幂。若对该类中的每个素数\(d\)，对所有大的\(x\)都有\(R_{q_0}(x)\le x^{\beta-1}\)，则没有一个\(L(s,\psi)\)（\(\psi\)模\(q_0\)）在\(\operatorname{Re}s>\beta\)中为零（[[one-sided-criterion]]）。证明用的是 Landau 引理：\(R_{q_0}\)的变换在这些零点处有极点，而只要实点处的留数符号正确，单侧的界就能排除这些极点。\(L(s,\psi)\)的零点符号正确；扭\(L(s,\psi\chi_d)\)的零点以错误的符号进入，它们通过在取定点\(s\)之后、借助零点密度计数来选取\(d\)而避开（[[choice-of-d]]）。不需要关于实零点的任何假设。
 
-第三层是记账与特征平均。在窗口的每个尺度 \(x\) 上，路线取一个 CM 宿主域、一族自守形式的格 \(N_u\)（\(u\) 遍历一个很大的“词”的集合）以及它们到一个公共格的周期配对。若这些格的斜率、高度与局部项满足七个实数不等式 (A1)–(A7)，则惰性素数上的一个加权和不超过它的主项，误差按每单位权重计是 \(x^{1/2+O(\varepsilon)}\)。对宿主域的 Galois 群作特征平均，这个和变成 \(G_{\mathrm{cyc}\,\psi}(x)\) 加上几个辅助特征的扭；两个辅助素数选得好，使这些扭的大小只有约 \(\sqrt x\)。这一层的证明是实数之间的不等式与解析数论的经典估计。
+**2. 需要证明什么。** 对每个\(\varepsilon>0\)，对所有大的\(x\)有\(R_{q_0}(x)\le x^{-1/2+\varepsilon}\)。此后的一切都围绕这个不等式，针对一个固定的\(d\)和一个大整数\(x\)。
 
-第四层是几何核心：证明满足 (A1)–(A7) 的数据在窗口的每个尺度上存在。数据由一条约 \(\sqrt x\) 次的 theta 提升链造出。要证明的是惰性素数处的可除性、提升的阿基米德大小与一个平均的斜率不等式，以及把链的两端联系起来的 seesaw 恒等式。
+**3. 大小对整除性。** Chebyshev 用一个整数界定了\(n\)与\(2n\)之间的素数：\(\binom{2n}{n}\)被其中每个素数整除，且至多为\(4^n\)，所以\(\sum_{n<p\le2n}\log p\le n\log4\)。一般地，绝对值至多为\(e^{S}\)、被\(\prod p^{e_p}\)整除的非零整数给出\(\sum e_p\log p\le S\)。单个整数给出的精度不会超过一个常数因子。这里把整数换成许多具有代数坐标的向量的 Gram 行列式：Hadamard 不等式用向量的大小从上方界定它，而一旦向量是整的，乘积公式就从下方界定它（[[twisted-lattice]]，[[twist-for-each-prime]]）。
 
-第五层是算术输入：Tate 扭的 Tate–Shafarevich 群在窗口上的一致界 (V)，CM 域上自守表示的 Galois 表示及其局部与整体的相容 (LG)，一条部分的局部 Langlands 陈述，以及一批以文献定理为名的陈述。第四、五层目前只有从 Lean 代码读出的重构 {{status:statement}}。
-
-## 直观理解
-
-整条论证是一个比较：可除性不超过大小（[[divisibility-versus-size]]）。一个非零的代数对象若在许多素数处高度可除，它的阿基米德大小就不能小；把可除的程度按素数加起来，得到一个素数和的上界。第二层说，这个上界只要在稀疏的窗口上达到平方根的精度，就足以排除零点。第三层把比较写成格之间的斜率不等式，并让素数的权恰好是 \(G\) 的核 \((x/n-1)_+\)。第四层造出真正具有这种可除性与大小的对象。
-
-有限域上的原型是 [[stepanov-method]]。辅助函数在每个有理点上消失到 \(M\) 阶，零点数不超过极点数，两项误差在 \(M\approx\sqrt q\) 处平衡。第二层对应“点数的单侧上界已经推出 Riemann 假设”，第三层对应“零点数不超过极点数”，第四层对应辅助函数和它的重数，链长 \(m\approx\sqrt x\) 对应重数 \(M\approx\sqrt q\)。
-
-## 例子
-
-取模 \(5\) 的四阶特征 \(\psi\)，\(\psi(2)=i\)，于是 \(o=4\)，权重是 \(\tfrac1{13}\)。\(\psi^2\) 是模 \(5\) 的二次特征，\(\psi^3=\bar\psi\)，它们都本原，所以 \(K_\psi=\{1,\psi,\psi^2,\bar\psi\}\)。\(G_\xi\) 只依赖 \(\operatorname{Re}\xi(n)\)，故 \(G_{\bar\psi}=G_\psi\)，第二层需要的函数是
+**4. 整除性从哪里来。** 坐标是以\(K\)为复乘的椭圆曲线的 theta 函数的导数。在\(K\)中惰性的素数\(p\)处，这样的曲线有超奇异约化，高阶导数被\(p\)的幂整除。模型情形是双纽线正弦，
 \[
-G_{\mathrm{cyc}\,\psi}=G+\tfrac1{13}\bigl(2G_\psi+G_{\psi^2}\bigr).
+\operatorname{sl}(z)=z-\frac{12}{5!}z^5+\frac{3024}{9!}z^9-\frac{4390848}{13!}z^{13}+\cdots ,
 \]
-它的素数幂系数是 \(\Lambda(n)\bigl(1+\tfrac1{13}(2\operatorname{Re}\psi(n)+\psi^2(n))\bigr)\)：\(n\equiv1\pmod5\) 时为 \(\tfrac{16}{13}\Lambda(n)\)，\(n\equiv2,3,4\pmod5\) 时为 \(\tfrac{12}{13}\Lambda(n)\)；\(n\) 是 \(5\) 的幂时各非平凡特征取值 \(0\)，系数就是 \(\Lambda(n)\)。判据要用的只是权重为正：零点 \(\rho\) 处的留数是各个 \(L\) 函数在 \(\rho\) 处重数的正组合，任何一个 \(L\) 函数的零点都不会被别的抵消。若 \(G_{\mathrm{cyc}\,\psi}\) 在窗口上不超过 \(x^{1/2+9\varepsilon}\)，结论同时覆盖 \(\zeta\)、\(L(s,\psi)\)、\(L(s,\psi^2)\) 与 \(L(s,\bar\psi)\)。
+其中\(12\)被\(3\)整除，\(3024\)被\(3\)和\(7\)整除，\(4390848\)被\(3\)、\(7\)和\(11\)整除：\(z^n/n!\)的系数被每个满足\(p\le n\)的素数\(p\equiv3\pmod4\)整除。在构造中，域的复位\(\tau\)处\(y\)阶导数的整除性，以\(\log p\)为权并对\(p\)求和，就是*素数和*
+\[
+s_{\mathrm{fin}}(y,\tau)=\sum_{\nu\le a}\Lambda(\nu)\bigl(1-\chi_d(\nu)\bigr)\Bigl(\frac y\nu-\kappa(-\nu\tau)\Bigr)_+ ,
+\]
+它就是第 1 步中的和，只是截断编码在权\(\kappa\)中（[[derivative-count]]）。取整对每个素数只发生一次，而不像在阶乘中那样对每个素数幂各发生一次；正因如此，计数在首项上是精确的。
 
-第三、四层在这样的尺度上用到的对象很大。取 \(\varepsilon=0.01\)、\(x=10^{19}\)：链长 \(m\) 在 \([x^{1/2-\varepsilon/16},2x^{1/2-\varepsilon/16}]\) 中，约为 \(3\times10^9\)；宿主域的次数是 \(4n\)，\(n\ge x^{2+8\varepsilon}\approx3\times10^{39}\)。这些对象只在存在性证明中出现，不会被计算出来。
+**5. 一个行列式，从两侧界定。** 这些向量是定酉群上的自守形式（即*目标形式*）在\(m\)个 theta 提升构成的链下的像。记\(h\)为*主量*，即整除性未能偿还的总大小；记\(\mathrm{rem}\)为某些位处素数和之和减去其期望值。证明三个定理。
 
-## 在本问题中的作用
+- **A（短形式）。** 存在整形式，其提升的范数平方至多为\(\exp(h-m\,\mathrm{rem}+\text{误差})\)，且由它们构成的族指标很小。
+- **B（足够多的形式）。** 这些形式的平移张成目标空间中除去比例\(4/b^2\)之外的全部。
+- **C（整形式是长的）。** 对任何张成这么大部分的族，协体积加上两倍指标至少为\(D\,(h-\text{误差})\)，其中\(D\)是目标空间的维数。
 
-第一层是[末端推导](#/book/s-endgame)一章。第二层是[平滑 Chebyshev 函数](#/book/s-chebyshev)、[带窗口的 Landau 判据](#/book/s-landau)与[循环层级与窗口不等式](#/book/s-reduction)三章，后者把要证的东西写成[[window-inequality]]。第三层是[链的记账](#/book/part-chain)、[辅助素数与宿主域](#/book/part-host)与[组装](#/book/part-assembly)。第四层的经典原型在[思想来源](#/book/part-origins)，它本身是[有限位上的可除性](#/book/part-inert)、[阿基米德侧](#/book/part-archimedean)与 [Seesaw 恒等式与整结构](#/book/part-seesaw)。第五层是 [Tate–Shafarevich 群与 Galois 表示](#/book/part-galois)与[形式化的经典定理](#/book/part-literature)。
+把由 A 和 B 得到的上界与下界 C 相比较，主量相消，得到
+\[
+m\cdot\mathrm{rem}\le f\,a\,\log^5b
+\]
+（[[main-inequality]]）。主量至少为\(x^4fa\)，而且从不被计算出来。
 
-本章接下来的各节按论证的顺序各讲一个想法：单侧、带窗口的界（[[lambda-smoothing-idea]]），可除性对大小与它的局限（[[stepanov-determinant-idea]]），复乘给出的平滑指数与从一个二次域到所有特征（[[invariant-derivation-cm-idea]]），从数到格（[[bost-slope-idea]]），用提升链代替重数（[[iterated-lifts-multiplicity-idea]]），链两端的联系（[[seesaw-bessel-idea]]），以及分母的控制（[[vandiver-weakening-idea]]）。
+**6. 指数\(\tfrac12\)。** 权\(\kappa\)的安排使得\(\mathrm{rem}=a\,\#\Phi_b\,\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)+a\,\#\Phi_a\,R_1(x_1)\)，其中第二个截断\(x_1\)大到素数定理使\(x_1\)处的项可以忽略。把主不等式除以\(m\)，得到\(R_{q_0}(x)\le\varphi(q_0)\log^6b/m+\cdots\)。数据满足\(m\ge\sqrt x\)与\(\log b\le2x^{\delta}\)，所以
+\[
+R_{q_0}(x)\le\bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\delta}
+\]
+（[[one-sided-bound]]）。对\(m\)个提升中的每一个，余项都获益一次；这就是链的作用。
 
-就新旧而言，新的成分集中在三处：用一条 theta 提升链代替重数，链长的选取，以及 Vandiver 猜想的那个弱形式；这三样在文献中没有已知的先例。另有十条链上的陈述找不到文献（[[ten-no-reference-statements]]）。其余部分是经典的，或是经典定理的特例：函数方程、Landau 定理、零点区域与零点密度估计、类域论与复乘、Harder–Narasimhan 理论与 Bost 斜率不等式、theta 对应与 Siegel–Weil 公式、自守表示的 Galois 表示、Iwasawa 理论与 Euler 系。
+## 各量的大小
 
-## 常见误区
+所有的量都依赖于大整数\(x\)和\(\varepsilon\)。
 
-五层是数学上的读法，按“谁为谁提供什么”排序，不是代码的调用顺序。在代码中，深部陈述的证明在最上面就把三个算术输入组合起来，再经过一长串中间陈述到达窗口判据（[[deep-statement-route]]）。
+| 量 | 作用 | 大小 |
+|---|---|---|
+| \(m\) | theta 提升的个数 | 介于\(\sqrt x\)与\(2\sqrt x\)之间 |
+| \(r\), \(k\) | Hermite 空间的秩 | \(x^5\le r\le3x^5\), \(r/2\le k\le r\) |
+| \(x_1\) | 第二个截断 | \(\lfloor\exp(x^{\varepsilon/6})\rfloor\)，故\(x^{10^6}\le x_1\) |
+| \(b\) | \(b\)-位处的权 | \(x^{\varepsilon}\le\log b\le x^{\varepsilon}+1\)，且\(x_1^{10^6}\le b\) |
+| \(a=xb\) | 求导的阶 | |
+| \(f\) | 域\(E=K(\zeta)\)的无穷位个数 | 至少为\(x^{11}\) |
+| \(M\), \(N\) | 水平 | \(b^{20}\le M\le b^{22}\)；\(m\log b\le\log N\le30\,m\log b\) |
+| \(h\) | 主量 | 至少为\(x^4fa\) |
+| 误差 | 定理 A、B、C 中的 | 总共至多为\(fa\log^5b\) |
 
-第三层本身不含黎曼猜想的难度。它只是把一族满足七个不等式的格数据换成窗口上的不等式；难处在第四、五层：要证明这样的数据存在。
+## 各步在哪里证明
+
+| 步 | 章节 | 本书中的书面论述 |
+|---|---|---|
+| 1 | [归约](#/book/part-reduction) | 判据的完整证明；零点密度计数只给出梗概 |
+| 2，5（推导部分），6 | [格与主不等式](#/book/part-lattices) | 完整证明，以定理 A、B、C 和数据的存在为前提 |
+| 4 | [theta 函数的导数](#/book/part-derivatives) | 见相应章节 |
+| 定理 A | [上界](#/book/part-upper) | 见相应章节 |
+| 定理 B | [张成定理](#/book/part-spanning) | 见相应章节 |
+| 定理 C | [行列式与单个提升](#/book/part-determinant)，[同余](#/book/part-congruences) | 见相应章节 |
+
+## 其中哪些是经典的
+
+形式化推导把一个它归为已知结果的库（[背景库](#/book/part-library)；其中每个结果都以它所需的形式在那里证明，往往比已发表的形式弱）与论证的各步分开；对后者，它列出相关工作，但不给出处。就各步而言：单侧判据可追溯到 Landau，通常的形式假设没有实零点；二次扭的零点密度估计已有更强的形式；以大小对整除性来界定行列式的方法，从斜率方法和插值行列式中已为人知（[[bost-slope-inequality]]，[[interpolation-determinants]]）；超奇异素数处导数的整除性对单条曲线已有先例。提升之链以及定理 A、B、C 在文献中没有出处：推导为它们列出了相关工作，但它本身没有附带论文。
 
 ## 出处
 
-- paper-adriazola-route §1.1（Results 1–5）、§1.2（论证概述）、§2.3 Theorem 2.4、§2.4 Corollary 2.5、§4.1 Proposition 4.1、§7、§8、§9。
-- paper-rubinstein-zeta Part I，§I.0–§I.8（\(\zeta\) 的情形的整条论证）。
-- paper-jaswal-zenodo §2.1–§2.3（最终定理与三个输入）、§3、Table 1（找不到文献的陈述）。
-- alpoge-lean-archive：`src/Main.lean`；`src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean`（`UpperTheory.Top.plugAll`）；`src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean`（`Level.wt`、`Level.Gm`，权重 \((3o+1)^{-1}\)）；`src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean`（`RankVal`，链长的范围）。
-- Stepanov 1969；Bombieri 1974（有限域上的原型）。
+- Lean：`Main.lean`与`Statements.lean`（本定理以及五个最终陈述）；`New.LFunction_ne_zero_of_primeRemainder_le`，`New.star_inequality`，`New.eventually_primeRemainder_natCast_le`，`New.grh`。各量的大小取自 commit `72fead10` 处该推导的阅读指南 §3。
+- Liu，*The Rhythm of Primes*，§2；Rubinstein，*An outline of the shortened proof*，§0。六个步骤依循代码；这两份文本用来核对论证的顺序。
+- 双纽线正弦的系数是为本页由\(\operatorname{sl}''=-2\operatorname{sl}^3\)算出的，整除性已对直到\(z^{29}\)的系数验证。

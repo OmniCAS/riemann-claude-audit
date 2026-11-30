@@ -71,10 +71,6 @@ steps:
   why:
     zh: Landau 定理：系数符号固定时，第一个奇点在实轴上；判据是它的窗口化。
     en: 'Landau''s theorem: with coefficients of one sign the first singularity is real; the criterion is its windowed form.'
-- id: prime-remainder
-  why:
-    zh: 论证真正估计的量 \(G_{\zeta}\) 与 \(G_{\chi}\)。
-    en: The quantities the argument actually estimates, \(G_{\zeta}\) and \(G_{\chi}\).
 - id: one-sided-criterion
   why:
     zh: 只在稀疏窗口上成立的单侧界已足以排除零点。
@@ -131,14 +127,6 @@ steps:
   why:
     zh: 惰性素数处的信用 \(ap/(p^{2}-1)\)：链能产生的正是它。
     en: 'The credit \(ap/(p^{2}-1)\) at an inert prime: exactly what the chain can produce.'
-- id: main-term-cancellation
-  why:
-    zh: 同一恒等式在宿主上的一般形式 ASK \(-\) MAIN = De。
-    en: The general form of the same identity over a host, ASK \(-\) MAIN = De.
-- id: three-error-shapes
-  why:
-    zh: 误差 x/m 与 \(m\) 在 \(m\approx\sqrt{x}\) 处平衡：指数 1/2 的来源。
-    en: 'The errors x/m and m balance at \(m \approx \sqrt{x}\): where the exponent 1/2 comes from.'
 - id: complex-multiplication
   why:
     zh: 增益来自复乘：CM 曲线的函数在惰性素数处有平滑的可除性。

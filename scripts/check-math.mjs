@@ -54,7 +54,8 @@ function scan(where, text) {
   if (only && !where.includes(only)) return;
   for (const m of String(text ?? "").replace(/```[\s\S]*?```|`[^`\n]*`/g, " ").matchAll(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g)) {
     formulas++;
-    try { katex.renderToString(m[1] ?? m[2], { throwOnError: true, strict: "ignore" }); }
+    // \[ \] is display math on the site (src/markdown.js), where \tag and the like are allowed.
+    try { katex.renderToString(m[1] ?? m[2], { displayMode: m[2] !== undefined, throwOnError: true, strict: "ignore" }); }
     catch (error) { problems.push({ where, name: "formula does not render", snippet: `${(m[1] ?? m[2]).slice(0, 50)} — ${String(error.message).slice(0, 60)}` }); }
   }
   const stripped = strip(text);

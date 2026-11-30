@@ -74,9 +74,6 @@ targets:
   final-statement-critical-line-primitive: 'Final statement: the critical line for primitive characters'
   one-sided-criterion: 'The one-sided criterion: an upper bound for the prime remainder excludes zeros'
   main-inequality: The main inequality \(m\cdot\mathrm{rem}\le f\,a\log^5 b\)
-  theorem-a: 'Theorem A: short forms'
-  theorem-b: 'Theorem B: enough forms'
-  theorem-c: 'Theorem C: integral forms are long'
   one-sided-bound: The one-sided bound \(R_{q_0}(x)\le C\,x^{-1/2+6\varepsilon}\)
 concepts:
   guide-what-is-rh:
@@ -331,21 +328,7 @@ concepts:
   pair-correlation-random-matrices:
     summary: Montgomery's pair correlation conjecture says that the spacings of zeros follow the statistics of eigenvalues of random Hermitian matrices; numerically it agrees with Odlyzko's computations, which supports the Hilbert–Pólya idea.
   argument-architecture:
-    summary: 'Read back from the final statements, the argument of the route is a reduction in five layers: the endgame, the windowed Landau criterion, the arithmetic engine (host, balance identity, character averaging, slope inequality), the existence of the data families (theta correspondence) and the arithmetic inputs (the \(\text{Ш}\) window bound, Galois representations, literature theorems).'
-  one-sided-bound-idea:
-    summary: The prime sum \(G\), smoothed by a ramp weight and with its main term removed, has a Mellin transform in which zeros become simple poles; a zero with real part above \(\tfrac12\) makes \(G\) oscillate in sign, so a one-sided upper bound on sparse windows suffices to exclude it.
-  stepanov-determinant-idea:
-    summary: A non-zero integer \(\Delta\) divisible by every \(p^{e_p}\) gives \(\sum_p e_p\log p\le\log|\Delta|\); Chebyshev's choice \(\Delta=\binom{2n}{n}\) bounds the prime sum from above, but each prime counts only once and rounding costs as much as the main term, so a single integer gives accuracy only up to a constant factor.
-  invariant-derivation-cm-idea:
-    summary: At a prime \(p\) inert in an imaginary quadratic field the formal group of an elliptic curve with complex multiplication has height \(2\); computations for the lemniscatic sine show that the exponent of \(p\) in its \(a\)-th Taylor coefficient is close to \(ap/(p^2-1)\), a smooth function of \(a\). Smooth exponents of this kind are what the route needs.
-  squeezed-determinant-idea:
-    summary: 'Replace an integer by a map between lattices: if the map is divisible by \(p^e\), the slope inequality gives \(e\log p\le\log\|T\|+\mu_{\max}(M)-\mu(L)\); this avoids the two defects of a single integer, the cost of rounding and a main term that is off by a factor of two.'
-  iterated-lifts-multiplicity-idea:
-    summary: An integer cannot vanish to high order at a prime, and raising the auxiliary object to a power does not change the constant; the route instead uses a chain of \(m\) theta lifts, along which the exponents of divisibility add up, and the chain length \(m\approx\sqrt x\) plays the role of the order of vanishing \(M\approx\sqrt q\) in Stepanov's method.
-  three-theorems-idea:
-    summary: Divisibility is proved at the first lift of the chain, while the lattices and the period pairings compared by the accounting are defined at the last lift; seesaw identities along the chain connect the two ends, and the period of the iterated lift is a Bessel period, independent of the Hecke character used to twist.
-  denominators-idea:
-    summary: The lifts lose integrality at the places where the local type is twisted; apart from the denominators that a change of twisting character removes, the rest is measured by Tate–Shafarevich groups of Tate twists, and the route needs a uniform bound (V) for them on windows, a weak form of Vandiver's conjecture.
+    summary: 'The theorem that the formalisation proves (\(L(s,\chi)\ne0\) for \(\operatorname{Re}s>\tfrac12\)) in six steps: the one-sided criterion reduces it to an upper bound for a prime remainder; a Gram determinant is bounded from above by Theorems A and B and from below by Theorem C, the main amount cancels, and the main inequality \(m\cdot\mathrm{rem}\le f\,a\log^5b\) follows; dividing by \(m\ge\sqrt x\) gives the exponent \(\tfrac12\).'
   stepanov-method:
     summary: Stepanov's construction produces a non-zero auxiliary polynomial vanishing to order \(M\) at all rational points, and comparing the multiplicity of the zeros with the degree bounds the number of rational points; the two errors balance at \(M\approx\sqrt q\), giving \(|N-q|=O(\sqrt q)\).
     plan: Work through Stepanov's argument for hyperelliptic curves, explain the role of multiplicity and why \(m \approx \sqrt{q}\), and compare with the announcement's claim that a chain of \(\sqrt{X}\) theta lifts mimics multiplicity (correspondence not verified here).
@@ -364,9 +347,6 @@ concepts:
   arakelov-slope:
     summary: The slope is \(\mu=\deg/\operatorname{rk}\), the maximal slope \(\mu_{\max}\) is the supremum of the slopes of subbundles, and the minimal slope \(\mu_{\min}\) is the infimum of the slopes of quotient bundles.
     plan: Define the three slopes and prove \(\mu_{\min} \le \mu \le \mu_{\max}\) with attainment, and explain that they appear in the development's slope record as fields \(\mu_N, \mu_N^{\max}, \mu_CC^{\min}\) and so on.
-  harder-narasimhan-filtration:
-    summary: Every Hermitian vector bundle has a unique filtration whose successive quotients are semistable with strictly decreasing slopes; repeating each slope according to the rank of its piece gives the slope sequence \(\mu_1\ge\dots\ge\mu_r\), whose sum is the normalised degree.
-    plan: Prove existence and uniqueness of the HN filtration and convexity of the slope polygon, and compare with the five properties of “Harder–Narasimhan theory in the development”.
   height-of-linear-map:
     summary: For a non-zero linear map \(\varphi\) between Hermitian vector bundles over a number field, the height \(h(\varphi)\) is the normalised sum over all places, finite and infinite, of the logarithms of the operator norms; when \(\varphi\) preserves the integral structures, the finite terms are all \(\le0\).
     plan: Define operator norms and the height, and note that the development's \(h(\varphi) = (1/r) \sum \log \|\varphi\|_v^{2}\) is twice Bost's height.
@@ -376,9 +356,6 @@ concepts:
   bost-method-transcendence:
     summary: Bost rewrote the proofs of the Masser–Wüstholz period and isogeny theorems as slope inequalities on the space of auxiliary sections, with integrality giving an upper bound for the height and analytic estimates giving a lower bound.
     plan: Outline the structure of the slope method on the period theorem (auxiliary spaces, comparison of upper and lower bounds), and compare with the development's organisation “divisibility gives the upper bound, the frame theorem gives the lower bound”.
-  slope-modification-finite-places:
-    summary: Modifying a lattice at a finite place w by \(\mathfrak{p}_w^{\sigma(w)}\) shifts the slope by \(\sum2\ell(w)(\sigma(w)-\tau(w))\) and subtracts an exponent term, which is the elementary relation behind "divisibility raises the slope".
-    plan: Derive the slope formula after modification, explain the role of \(\ell(w) = \log N(w)/n_K\) in the development's “slopes of lattices twisted at finite places”, and how “periods divisible to order sg(u,w) at w” raise the slope of the target lattice.
   large-sieve:
     summary: The large sieve inequality \(\sum_{q\le Q}\sum_{\chi}* |\sum_n a_n\chi(n)|^{2}\le(N+Q^{2})\Sigma|a_n|^{2}\) controls the mean square of character sums and is central to zero density and to the average distribution of primes.
     plan: State the additive and multiplicative large sieve, relate it to zero density and Bombieri–Vinogradov, and explain the preliminary remark that the bounds are “consistent with large-sieve heuristics”.
@@ -397,7 +374,7 @@ concepts:
   endgame-reduction:
     summary: The derivation of the final statements (S1)–(S4) from (ZF*) uses only ten standard facts from Mathlib; this book certified it with the comparator in an environment containing only Mathlib, with only the three standard axioms, and checked that the four statements give exactly the five final theorems of the development.
   one-sided-criterion:
-    summary: If \(G_{\Lambda}(y) \le y^{\theta}\) for all \(y \ge y_0\), then \(\Lambda\) is zero-free above \(\theta\); it is proved by the classical monotone convergence argument and is the special case of the windowed theorem with “a single infinite window”, but the main path does not use it.
+    summary: 'The prime remainder \(R_q\) and the poles and residues of its transform; Landau''s lemma for Laplace transforms; the criterion: if \(R_{q_0}(x)\le x^{\beta-1}\) for all large \(x\) and every prime \(d\) of a residue class, the \(L(s,\psi)\) modulo \(q_0\) have no zero in \(\operatorname{Re}s>\beta\); no hypothesis on real zeros is needed.'
   number-field:
     summary: A number field is a finite extension of \(\mathbb{Q}\), and its degree and the numbers \((r_1,r_2)\) of real and complex place pairs are its most basic invariants.
     plan: Define number fields and embeddings, give quadratic and cyclotomic examples, and explain “totally real”, “totally complex” and the signature \((r_1, r_2)\).
@@ -464,10 +441,6 @@ concepts:
   behrend-construction:
     summary: \(\{1,\dots,N\}\) contains a subset of size at least \(N\exp(-c\sqrt{\log N})\) without three-term arithmetic progressions, built from lattice points on a sphere. The route uses a variant with a dilation parameter to choose the thick set over the host field; the windows of the \(\text{Ш}\) window bound are chosen by the pigeonhole principle instead.
     plan: Give Behrend's spherical construction, and explain that the announcement claims it is used to choose the Iwasawa tower precisely, while a preliminary reading found such sets only off the checked main path (not verified here).
-  main-term-cancellation:
-    summary: Rewriting the conclusion of (A1)–(A7) by the inert-prime identity, the term \(L'/L(1,\chi)\) of the main term cancels against the same term of the CM period, the main terms cancel exactly, and what remains is that a weighted sum of \(G-G_{\chi}\) at the nodes is at most the sum of the errors.
-  three-error-shapes:
-    summary: 'After division by the total weight of the samples the errors have four shapes, \(x/m\), \(xm/k\), \(m\,x^{c\varepsilon}\) and \(k\,x^{c\varepsilon}/(nN_T)\): the first comes from the sizes of the lattices at the two ends of the chain (paid once, while the gain is collected \(m\) times), the third from the budget of each lift (accumulating over \(m\) steps); \(xm\le k\) keeps the second bounded and \(k\le n^2x^{1/2-\varepsilon}\) keeps the fourth at most \(x^{1/2+O(\varepsilon)}\), and the first and third balance at \(m\approx\sqrt x\), which is where the exponent \(\tfrac12\) comes from.'
   adeles-ideles:
     summary: The adele ring \(\mathbb A_K\) is the restricted direct product of all completions, the idele group \(\mathbb A_K^\times\) is its unit group, and \(K\) embeds diagonally as a discrete subgroup.
     plan: Define adeles and ideles, prove that K is discrete and cocompact in \(A_K\), and explain the finite adeles \(A_f\) and their role in the domain of automorphic forms.
@@ -765,6 +738,12 @@ concepts:
     summary: A 67-page end-to-end reconstruction covers all five results and the load-bearing points, proves the analytic framework in the text, reconstructs the geometric core from the Lean text with declaration names, and lists seven internal packages not yet read through; drafted by AI under the author's direction, not externally reviewed, released under CC BY 4.0.
   divergence-table:
     summary: 'All divergences between the manuscript, the public reconstructions and the code recorded while writing the proof route: 74 in batches 1–5 and 6 so far in batch 6. Each row records where it is, the declaration it rests on, who found it, whether it was checked in the code, the verdict from the code, and whether the manuscript was changed and in which commit; of the first 74 the manuscript was corrected for 69, item 5 of batch 3 (the partner map) was withdrawn, and batch 6 is not yet taken up. Verdicts on whether something is on the route are traces of callers by name, not computed dependency closures.'
+  choice-of-d:
+    summary: In a residue class modulo \(N\) whose primes are \(\equiv7\pmod8\) there is a prime \(d\) such that no twist \(L(s,\xi\chi_d)\) vanishes in the box \(\operatorname{Re}s\ge\beta\), \(|\operatorname{Im}s|\le H\); it follows from a zero-density count for quadratic twists that uses only the Pólya–Vinogradov inequality.
+  main-inequality:
+    summary: 'The precise statements of Theorems A (short forms), B (enough forms) and C (integral forms are long), and the main inequality \(m\cdot\mathrm{rem}\le f\,a\log^5b\) deduced from them: the Gram determinant of a family of lifts is bounded from both sides, and the main amount cancels.'
+  one-sided-bound:
+    summary: 'The bound \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\) from the main inequality: the remainder \(\mathrm{rem}\) is written through the prime remainders at two cut-offs \(x\) and \(x_1\), the prime number theorem for the remainders handles the far cut-off, and \(m\ge\sqrt x\); at integers the constant is \(64\varphi(q_0)+3\).'
 sources:
   Lean 官方文档: Lean documentation
   Mathlib 文档: Mathlib documentation
