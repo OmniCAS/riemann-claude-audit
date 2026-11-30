@@ -15,7 +15,7 @@ Proposition (the inert-prime identity). For all real \(a\ge w>0\),
 \[
 2\sum_{p\ \text{inert}}\sum_{i\ \text{odd}}\log p\Bigl(\frac a{p^i}-w\Bigr)_++\log d\sum_{i\ge1}\Bigl(\frac a{d^i}-w\Bigr)_+=a\Bigl(\log\frac aw-1-\gamma+\frac{L'}{L}(1,\chi)\Bigr)+w\Bigl(G\bigl(\tfrac aw\bigr)-G_\chi\bigl(\tfrac aw\bigr)\Bigr).
 \]
-In particular \(D(a)-M(a)=G(a)-G_\chi(a)\) {{status:paper}}.
+In particular \(D(a)-M(a)=G(a)-G_\chi(a)\) {{status:reconstruction}}.
 
 Proof: put \(y=a/w\). The left side is \(\sum_{n\le y}\Lambda(n)(1-\chi(n))(a/n-w)\), that is \(w\sum_{n\le y}\Lambda(n)(y/n-1)-w\sum_{n\le y}\Lambda(n)\chi(n)(y/n-1)\). By the definitions this is \(w\bigl(G(y)+y\log y-(1+\gamma)y\bigr)-w\bigl(G_\chi(y)-\frac{L'}{L}(1,\chi)y\bigr)\), which is the right side.
 
@@ -40,7 +40,7 @@ Lemma (the credit). Let \(F(X)\) be a formal power series with coefficients in \
 \[
 v_p\bigl(a!\,c_a\bigr)\ \ge\ \frac{a-s_p(a)}{p-1}-\frac{a-1}{p^2-1}\ =\ \frac{ap}{p^2-1}-O(\log a),
 \]
-where \(s_p(a)\) is the sum of the base-\(p\) digits of \(a\). At a split prime, where the logarithm is \(\sum_jX^{p^j}/p^j\), the same computation gives no gain {{status:paper}}.
+where \(s_p(a)\) is the sum of the base-\(p\) digits of \(a\). At a split prime, where the logarithm is \(\sum_jX^{p^j}/p^j\), the same computation gives no gain {{status:reconstruction}}.
 
 Proof: let \(\varpi^{p^2-1}=p\). Then \(\varpi^{-1}\ell(\varpi Y)=\sum_jp^{e_j}Y^{p^{2j}}\) with \(e_j=\frac{p^{2j}-1}{p^2-1}-j=\sum_{i<j}p^{2i}-j\ge0\), so it is an integral series in \(Y\) with linear term \(Y\), and its compositional inverse \(\epsilon(z)\) is integral. Hence \(\ell^{-1}(z)=\varpi\,\epsilon(z/\varpi)\); the coefficient of \(z^a\) in any integral series in \(\ell^{-1}(z)\) has valuation at least \(-(a-1)v_p(\varpi)=-(a-1)/(p^2-1)\); and \(v_p(a!)=(a-s_p(a))/(p-1)\) by Legendre's formula. At a split prime \(\varpi^{p-1}=p\), the loss is \((a-1)/(p-1)\), and the net bound is \((1-s_p(a))/(p-1)\): no gain.
 
@@ -59,8 +59,8 @@ On this supposition, the product formula over \(K\), with the credit at the iner
 Three facts qualify the model.
 
 - As stated, it fails in the simplest cases. For the theta series of \(\mathbb Z[i]\) the derivative of order \(120\), divided by a power of the period, is a rational number \(r_{30}\) in which the exponent of \(3\) is \(14\), against \(120\cdot3/8=45\) predicted; for derivatives of a Weierstrass sigma function the exponent of \(3\) at \(n=101\) is \(13\), against \(37.9\). A single Taylor coefficient of \(E_4\) at \(i\) has only the rate \(2n/(p^2-1)\). These are computations.
-- The theta function itself is not integral at a supersingular prime: its power series has radius of convergence less than one. In the code the integral object is a corrected kernel: the Taylor expansion at \(0\) of a theta function of a pair of lattices is written \(\exp(-\Upsilon)\cdot U\) with \(U\) integral, where \(\Upsilon\) is a sum of coboundaries of \(-\log\bigl(\vartheta(z(t))/(z'(0)t)\bigr)\) for the formal group law, semilinear for the Frobenius of \(\mathbb Q_{p^2}\) {{status:paper}}.
-- In the code the credit comes from large weights \(\alpha_s\) at the tops of a chain, through a valuation estimate with caps and losses, and not from one derivative at one CM point ([[valuation-estimate-inert]]) {{status:paper}}.
+- The theta function itself is not integral at a supersingular prime: its power series has radius of convergence less than one. In the code the integral object is a corrected kernel: the Taylor expansion at \(0\) of a theta function of a pair of lattices is written \(\exp(-\Upsilon)\cdot U\) with \(U\) integral, where \(\Upsilon\) is a sum of coboundaries of \(-\log\bigl(\vartheta(z(t))/(z'(0)t)\bigr)\) for the formal group law, semilinear for the Frobenius of \(\mathbb Q_{p^2}\) {{status:reconstruction}}.
+- In the code the credit comes from large weights \(\alpha_s\) at the tops of a chain, through a valuation estimate with caps and losses, and not from one derivative at one CM point ([[valuation-estimate-inert]]) {{status:reconstruction}}.
 
 So the inert-prime identity is the exact bridge, the lemma on the credit is the mechanism, and the integrality of the corrected kernels is the deep local input ([[theta-kernel-integrality-inert]]). That input has been tested numerically up to total degree \(84\) at the prime \(3\); under it, a complete divisibility theorem holds for orbits of length two; it has a written reconstruction from the code, and no reference for it has been found (what each text says is in the sources). The zeta-case guide calls it hypothesis (B). This is not the same statement as the text's load-bearing point (B): that point is the divisibility inequality and the loss bound along the whole chain ([[load-bearing-b-divisibility]]), and the integrality of the corrected kernels is an upstream input of it.
 

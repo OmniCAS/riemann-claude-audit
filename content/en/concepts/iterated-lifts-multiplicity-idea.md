@@ -18,7 +18,7 @@ Gain and cost are both multiplied by \(m\), but the errors come in two different
 \[
 x^{1/2-\varepsilon/16}\le m\le2x^{1/2-\varepsilon/16},
 \]
-and the two other errors come from auxiliary parameters: one is \(xm/k\), which requires the bottom dimension \(k\) to be at least \(xm\), and the construction takes \(k\approx x^{9/2+10\varepsilon}\); the other is controlled by the size of the host field. All four errors are \(O(x^{1/2+O(\varepsilon)})\) ([[three-error-shapes]], [[rank-scale-relation]]) {{status:paper}}.
+and the two other errors come from auxiliary parameters: one is \(xm/k\), which requires the bottom dimension \(k\) to be at least \(xm\), and the construction takes \(k\approx x^{9/2+10\varepsilon}\); the other is controlled by the size of the host field. All four errors are \(O(x^{1/2+O(\varepsilon)})\) ([[three-error-shapes]], [[rank-scale-relation]]) {{status:reconstruction}}.
 
 The exponent is decided by how the cost grows with \(m\). If each lift cost \(x^\delta\) instead of \(x^{c\varepsilon}\), the errors \(x/m+m\,x^\delta\) would balance at \(m=x^{(1-\delta)/2}\) and give only \((1+\delta)/2\); \(\delta=\tfrac13\) gives \(\tfrac23\). If after normalisation the second error were \(m^2\) instead of \(m\), the errors \(x/m+m^2\) would balance at \(m=x^{1/3}\) and again give only \(\tfrac23\). This \(\tfrac23\) appears in the record of the discovery ([[announcement-claim]]); the argument contains no corresponding step, and it is not part of the proof. That the cost grows only linearly in \(m\) is what the archimedean side has to prove.
 

@@ -46,7 +46,7 @@ example (p : Prop) (h₁ h₂ : p) : h₁ = h₂ := rfl
 
 - **最终陈述就是这种类型。** 五个最终陈述都是类型论中的命题，即类型 `Prop` 的项；例如 Mathlib 的 `RiemannHypothesis : Prop`（[[mathlib-riemann-hypothesis]]）。“开发证明了 (S1)”的确切含义是：环境中有一个项，其类型就是这个命题（[[propositions-as-types]]）。
 - **内核检查的就是这套规则。** [[lean-kernel|内核]]逐条检查每个声明的项在上述规则下具有所声称的类型。规则之外的假设只有[[standard-axioms|三条标准公理]]，任何额外公理都会被 `#print axioms` 列出。
-- **强度的问题。** 带宇宙层级的这种类型论大致相当于 ZFC 加上一列不可达基数；这份开发是否真的需要宇宙、能否在 ZFC 中进行，讨论中尚无定论（[[universes-zfc-strength]]）{{status:unverified}}。
+- **强度的问题。** 带宇宙层级的这种类型论大致相当于 ZFC 加上一列不可达基数；这份开发是否真的需要宇宙、能否在 ZFC 中进行，讨论中尚无定论（[[universes-zfc-strength]]）{{status:statement}}。
 
 ## 常见误区
 

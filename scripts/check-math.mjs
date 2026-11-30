@@ -1,7 +1,7 @@
 // Mathematics outside TeX: every formula shown on the site must be written as \( … \) or \[ … \]
 // (rendered by KaTeX), never as bare Unicode or ASCII mathematics. Checks every text the site
 // displays — the registry (titles, summaries, plans), the book (part and chapter titles and
-// introductions), the home page, the reading path, the computations, the Lean notes, the guides
+// introductions), the home page, the reading path, the computations, the guides
 // and the concept pages, in both languages — after removing code, TeX, links and status marks.
 //
 // Flags: mathematical Unicode symbols (Σ ≤ ≠ ≈ → ↦ ∈ ⊗ √ ∞ ℂ ℓ − …), Greek letters and Ш used as
@@ -91,10 +91,6 @@ for (const part of [...(book.parts ?? []), { chapters: book.appendices ?? [] }])
   for (const chapter of part.chapters ?? []) { walk(`book.yaml ${chapter.id}.title`, chapter.title); walk(`book.yaml ${chapter.id}.intro`, chapter.intro); }
 }
 if (book.intro) walk("book.yaml intro", book.intro);
-// Lean notes only (the rest is Lean code).
-for (const file of ["lean-concepts.yaml", "en/lean-concepts.yaml"]) {
-  for (const [id, entry] of Object.entries(loadYaml(file).concepts ?? {})) walk(`${file} ${id}.note`, entry?.note);
-}
 // Markdown: concept pages, guides, the book's introduction.
 for (const dir of ["concepts", "en/concepts", "overview", "en/overview", "book", "en/book"]) {
   const full = path.join(content, dir);

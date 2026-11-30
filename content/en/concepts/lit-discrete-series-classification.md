@@ -24,7 +24,7 @@ Harish-Chandra's theory of discrete series and Schmid's lowest \(K\)-type theore
 
 ## Role in this problem
 
-The archimedean components of cusp forms on unitary Shimura varieties are discrete series of \(\mathrm U(p,q)\); the route uses their \(K\)-types, matrix coefficients and formal degrees in the row functions of the master hypothesis list and in the near-orthogonality of Poincaré series ([[discrete-series]], [[near-orthogonality-theorem-s]]). The nine items are spread over the analytic bundle B5, the unitary-group hypothesis bundle B7 and the theta local inputs B8. All are proved outright in the code, without \(O\) ([[literature-module]]) {{status:code-review}}.
+The archimedean components of cusp forms on unitary Shimura varieties are discrete series of \(\mathrm U(p,q)\); the route uses their \(K\)-types, matrix coefficients and formal degrees in the row functions of the master hypothesis list and in the near-orthogonality of Poincaré series ([[discrete-series]], [[near-orthogonality-theorem-s]]). The nine items are spread over the analytic bundle B5, the unitary-group hypothesis bundle B7 and the theta local inputs B8. All are proved outright in the code, without \(O\) ([[literature-module]]) {{status:statement}}.
 
 ## Sources
 

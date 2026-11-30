@@ -80,7 +80,7 @@ x^{C\varepsilon}\mathcal B\le\frac{10}{13}\,x^{1/2+(C+3)\varepsilon}\cdot N_Tmb\
 
 这条路线的强度在于平方根节省。每个样本的主项与局部超出量都是 \(a\log x\approx xb\log x\) 的量级，而窗口不等式要求每个样本的间隙至多 \(b\,x^{1/2+O(\varepsilon)}=a\,x^{-1/2+O(\varepsilon)}\)。所以链必须让惰性素数上的超出量相对于它自身的大小节省 \(x^{-1/2}\)，即平方根节省。[[balance-identity|平衡恒等式]]与[[main-term-cancellation|主项的抵消]]不损失也不增加任何东西；这个节省全部来自七个不等式对实际的格成立，这条路线声称在后面各部证明它们（[[seven-inequalities]]）。
 
-同样的算术也解释指数 \(\tfrac23\)，有两种方式：若每次提升的代价是 \(x^\delta\) 而不是 \(x^{c\varepsilon}\)，平衡给出 \(\tfrac{1+\delta}2\)，\(\delta=\tfrac13\) 时是 \(\tfrac23\)；若归一化之后第二种代价是 \(m^2\) 而不是 \(m\)，\(x/m+m^2\) 在 \(m=x^{1/3}\) 处平衡，也给出 \(\tfrac23\)。形式化中没有找到停在 \(\tfrac23\) 的记账 {{status:unverified}}。它们说明的是：指数由链的代价随 \(m\) 增长的方式决定；为什么只是线性增长，见[周期映射的高度与 CM 周期](#/book/a-heights)。
+同样的算术也解释指数 \(\tfrac23\)，有两种方式：若每次提升的代价是 \(x^\delta\) 而不是 \(x^{c\varepsilon}\)，平衡给出 \(\tfrac{1+\delta}2\)，\(\delta=\tfrac13\) 时是 \(\tfrac23\)；若归一化之后第二种代价是 \(m^2\) 而不是 \(m\)，\(x/m+m^2\) 在 \(m=x^{1/3}\) 处平衡，也给出 \(\tfrac23\)。形式化中没有找到停在 \(\tfrac23\) 的记账 {{status:statement}}。它们说明的是：指数由链的代价随 \(m\) 增长的方式决定；为什么只是线性增长，见[周期映射的高度与 CM 周期](#/book/a-heights)。
 
 ## 出处
 

@@ -31,17 +31,17 @@
 
 **名字被替换。** 若某个打开的命名空间里定义了一个同名的“\(\zeta\)”，例如恒等于 1 的函数，那么同样的文字说的是“这个函数的零点都在线上”，因为它没有零点，陈述平凡为真。
 
-**这份开发的最终陈述通过了这些检查。** 五个最终定理只用 Mathlib 的 `riemannZeta`、`RiemannHypothesis`、`DirichletCharacter`、`DirichletCharacter.LFunction`、`DirichletCharacter.IsPrimitive`；四个自定义命题只导入 Mathlib，逐条读过，与经典的 RH 和 Dirichlet GRH 等价；`Main.lean` 没有 `open` 与命名空间，全库没有引入同名标识符的声明、`notation` 或 `syntax`；条件 \(s\neq1\) 与“\(\chi\neq1\) 或 \(s\neq1\)”只排除极点，平凡零点按 Mathlib 的写法排除 {{status:code-review}}。他人还用两种独立实现做了机器陈述比对，并机器证明了本原特征的陈述与一份独立写成的 GRH 陈述等价 {{status:third-party}}。
+**这份开发的最终陈述通过了这些检查。** 五个最终定理只用 Mathlib 的 `riemannZeta`、`RiemannHypothesis`、`DirichletCharacter`、`DirichletCharacter.LFunction`、`DirichletCharacter.IsPrimitive`；四个自定义命题只导入 Mathlib，逐条读过，与经典的 RH 和 Dirichlet GRH 等价；`Main.lean` 没有 `open` 与命名空间，全库没有引入同名标识符的声明、`notation` 或 `syntax`；条件 \(s\neq1\) 与“\(\chi\neq1\) 或 \(s\neq1\)”只排除极点，平凡零点按 Mathlib 的写法排除 {{status:statement}}。他人还用两种独立实现做了机器陈述比对，并机器证明了本原特征的陈述与一份独立写成的 GRH 陈述等价。
 
 ## 在本问题中的作用
 
 **为什么它是审查的第一步。** 这份开发有 175,187 个文件，没有人能逐行读完。忠实性审查把需要人读的部分缩到三处：Mathlib 中被引用的几个定义（[[mathlib-riemann-hypothesis]]、[[mathlib-dirichlet-l-function]]）、`Statements.lean` 的四个定义（[[main-file]]）与 `Main.lean` 的五行（[[main-file]]）。其余部分交给内核与独立检查器。逐条的读法见[怎么读 Lean 陈述](#/lean-reading)与[五条最终陈述](#/final-statements)。
 
-**边界情形。** 问题 4 在本问题中对应[[statement-conventions|陈述中的约定与边界情形]]：\(\zeta(1)\) 的约定值、模 1 的 \(L\) 函数、平凡特征、开发内部的 (ZF) 不排除 \(s=1\)。它们都不改变陈述的数学含义 {{status:code-review}}。
+**边界情形。** 问题 4 在本问题中对应[[statement-conventions|陈述中的约定与边界情形]]：\(\zeta(1)\) 的约定值、模 1 的 \(L\) 函数、平凡特征、开发内部的 (ZF) 不排除 \(s=1\)。它们都不改变陈述的数学含义 {{status:statement}}。
 
-**本书的检查分两层。** 忠实性由本书的人工阅读给出 {{status:code-review}}；本书用 comparator 认证的末端推导（[[endgame-reduction]]）把陈述放在只导入 Mathlib 的挑战文件中，机器确认解答证明的正是这些陈述 {{status:certified}}。为整个开发准备的挑战文件 `lean/Challenge/Final.lean` 逐字抄录归档的定义与陈述，供读者核对；那项检查没有运行 {{status:unverified}}。
+**本书的检查分两层。** 忠实性由本书的人工阅读给出 {{status:statement}}；本书用 comparator 认证的末端推导（[[endgame-reduction]]）把陈述放在只导入 Mathlib 的挑战文件中，机器确认解答证明的正是这些陈述。为整个开发准备的挑战文件 `lean/Challenge/Final.lean` 逐字抄录归档的定义与陈述，供读者核对；那项检查没有运行 {{status:statement}}。
 
-**中间定义。** 深部论证里有许多名字暗示经典对象的定义，例如部分局部 Langlands 陈述中的参数映射，满足那些规则的映射不必是局部 Langlands 对应（见[唯一的深部陈述](#/deep-statement)）。这不影响最终定理在 Lean 中的正确性，但决定了论证在数学上说的是什么；本书对每个这样的定义单独判断它是否忠实于名字 {{status:code-review}}。
+**中间定义。** 深部论证里有许多名字暗示经典对象的定义，例如部分局部 Langlands 陈述中的参数映射，满足那些规则的映射不必是局部 Langlands 对应（见[唯一的深部陈述](#/deep-statement)）。这不影响最终定理在 Lean 中的正确性，但决定了论证在数学上说的是什么；本书对每个这样的定义单独判断它是否忠实于名字 {{status:statement}}。
 
 ## 常见误区
 

@@ -64,18 +64,19 @@ export const targets = (registry.targets ?? []).map(target => {
   return result;
 });
 
-// Twelve layers, one per part of the book (content/book.yaml): the guide and the analytic parts in
-// cool colours, the geometric core in warm ones, the literature and the appendices in grey-green.
+// Fourteen layers, one per part of the book (content/book.yaml): the guide, the preliminaries, the
+// problem and the reduction in cool colours, the three theorems in warm ones, the library, the
+// formalisation and the appendices in grey-green.
 const LAYER_COLORS = [
-  "#64748b", "#2563eb", "#0891b2", "#0d9488", "#b45309", "#c2410c", "#dc2626",
-  "#db2777", "#4f46e5", "#7c3aed", "#a16207", "#0f766e",
+  "#64748b", "#2563eb", "#0891b2", "#0d9488", "#15803d", "#b45309", "#c2410c",
+  "#dc2626", "#db2777", "#4f46e5", "#7c3aed", "#a16207", "#0f766e", "#475569",
 ];
 
 const layerIndex = new Map(layers.map((layer, index) => [layer.id, index]));
 export const layerById = new Map(layers.map((layer) => [layer.id, layer]));
 // The short label of a layer: the numeral of its part (0, I, …, X; A for the appendices). The
 // layer titles carry the numeral themselves, so badges show the title alone.
-const NUMERALS = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+const NUMERALS = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 export function layerLabel(id) {
   const index = layerIndex.get(id);
   if (index === undefined) return id;
@@ -116,7 +117,7 @@ function prepareConcept(concept, order) {
     deps: concept.deps ?? [],
     sources: concept.sources ?? [],
     code: (concept.code ?? []).map(codePath),
-    status: concept.status ?? "unverified",
+    status: concept.status ?? "statement",
     // A concept without content/concepts/<id>.md is shown as an outline page (src/main.js).
     written: Boolean(body),
     order,

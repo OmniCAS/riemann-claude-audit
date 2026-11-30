@@ -26,7 +26,7 @@ theorem t₃ : False := sorry
 
 The law of the excluded middle follows from the axiom of choice (Diaconescu's argument), using propositional extensionality and function extensionality, which comes from quotient types; so all three appear.
 
-For this archive, third parties report that the output for each of the five final theorems is `[propext, Classical.choice, Quot.sound]`, and that the 15 axioms of the whole environment all come from Lean's core library {{status:third-party}}; that an axiom is in the environment does not mean that some theorem uses it; for instance `sorryAx`, defined in the core library, is present in every environment. For the four endgame theorems that the book checked with the comparator, the axioms are likewise only these three {{status:certified}}.
+For this archive, third parties report that the output for each of the five final theorems is `[propext, Classical.choice, Quot.sound]`, and that the 15 axioms of the whole environment all come from Lean's core library; that an axiom is in the environment does not mean that some theorem uses it; for instance `sorryAx`, defined in the core library, is present in every environment. For the four endgame theorems that the book checked with the comparator, the axioms are likewise only these three.
 
 ## Role in this problem
 

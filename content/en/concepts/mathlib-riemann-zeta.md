@@ -41,13 +41,13 @@ which is Mathlib's \(\zeta(1)\). It differs from the Laurent constant \(\gamma\a
 
 **Definitional equality.** This book checked on the pinned toolchain that `example : riemannZeta = HurwitzZeta.hurwitzZetaEven 0 := rfl` is accepted; Mathlib itself has `HurwitzZeta.hurwitzZetaEven_zero : hurwitzZetaEven 0 = riemannZeta := rfl`.
 
-**The lemmas in common use.** The series on \(\operatorname{Re}s>1\), `zeta_eq_tsum_one_div_nat_cpow`; differentiability at \(s\neq1\), `differentiableAt_riemannZeta`; the functional equation `riemannZeta_one_sub`; the Euler product `riemannZeta_eulerProduct_tprod`; the trivial zeros `riemannZeta_neg_two_mul_nat_add_one`; non-vanishing on \(\operatorname{Re}s\ge1\), `riemannZeta_ne_zero_of_one_le_re`. Their mathematical content is explained on [[riemann-zeta-function]] {{status:mathlib}}.
+**The lemmas in common use.** The series on \(\operatorname{Re}s>1\), `zeta_eq_tsum_one_div_nat_cpow`; differentiability at \(s\neq1\), `differentiableAt_riemannZeta`; the functional equation `riemannZeta_one_sub`; the Euler product `riemannZeta_eulerProduct_tprod`; the trivial zeros `riemannZeta_neg_two_mul_nat_add_one`; non-vanishing on \(\operatorname{Re}s\ge1\), `riemannZeta_ne_zero_of_one_le_re`. Their mathematical content is explained on [[riemann-zeta-function]] {{status:classical}}.
 
 ## Role in this problem
 
-- **The \(\zeta\) of (S1).** Mathlib's `RiemannHypothesis` uses exactly `riemannZeta` ([[mathlib-riemann-hypothesis]]); the type of the development's (S1) is this constant, and the name is not shadowed ([[final-statement-rh]], [[statement-resolution-check]]) {{status:code-review}}. Since \(\zeta(1)\neq0\), the condition \(s\neq1\) in (S1) excludes no zero ([[statement-conventions]]) {{status:code-review}}.
-- **The endgame.** This book's `endgame_riemannHypothesis` specialises the half-plane hypothesis to \(\zeta\) with `LFunction_modOne_eq` (the \(L\)-function modulo 1 is `riemannZeta`), and `rh_of_right` reflects to the left half-plane with `riemannZeta_one_sub` and `riemannZeta_zero`; comparator accepted this deduction ([[endgame-reduction]]) {{status:certified}}.
-- **The analytic framework.** Part I's \(G\) is written in the archive directly with Mathlib's von Mangoldt function and Euler's constant (`Formalism.Gz`), and \(\zeta\) itself enters the character families as the `DirichletCharacter.LFunction` modulo 1 {{status:code-review}}.
+- **The \(\zeta\) of (S1).** Mathlib's `RiemannHypothesis` uses exactly `riemannZeta` ([[mathlib-riemann-hypothesis]]); the type of the development's (S1) is this constant, and the name is not shadowed ([[final-statement-rh]], [[statement-resolution-check]]) {{status:statement}}. Since \(\zeta(1)\neq0\), the condition \(s\neq1\) in (S1) excludes no zero ([[statement-conventions]]) {{status:statement}}.
+- **The endgame.** This book's `endgame_riemannHypothesis` specialises the half-plane hypothesis to \(\zeta\) with `LFunction_modOne_eq` (the \(L\)-function modulo 1 is `riemannZeta`), and `rh_of_right` reflects to the left half-plane with `riemannZeta_one_sub` and `riemannZeta_zero`; comparator accepted this deduction ([[endgame-reduction]]).
+- **The analytic framework.** Part I's \(G\) is written in the archive directly with Mathlib's von Mangoldt function and Euler's constant (`Formalism.Gz`), and \(\zeta\) itself enters the character families as the `DirichletCharacter.LFunction` modulo 1 {{status:statement}}.
 
 ## Common pitfalls
 

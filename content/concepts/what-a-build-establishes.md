@@ -11,9 +11,9 @@
 
 1. 中间陈述名副其实。以经典定理命名的中间陈述不一定就是那些定理：它可以是特殊情形、弱化形式，甚至是平凡命题。内核只检查最终陈述，不检查中间名字的含义。
 2. 人能检查的证明。构建不产生可读的论证。归档有 175,187 个文件、17,374,215 行，没有注释与文档字符串；“机器接受”与“有人读懂”是两回事。
-3. 哪些部分是必要的。构建对死代码一视同仁。导入闭包覆盖全部模块，而定义层面的依赖锥要小得多；死代码的估计从约 9%（安全裁剪）到约 24%（未被用到的声明）不等（[[dependency-cone-data]]）{{status:third-party}}。
+3. 哪些部分是必要的。构建对死代码一视同仁。导入闭包覆盖全部模块，而定义层面的依赖锥要小得多；死代码的估计从约 9%（安全裁剪）到约 24%（未被用到的声明）不等（[[dependency-cone-data]]）。
 4. 哪些数学是新的。一条中间陈述是经典结果、经典结果的特例还是新定理，构建不说；这要逐条与文献对照（[[no-human-proof]]）。
-5. 所需公理强度是否必要。构建在 Lean 的基础系统里成立；这个系统强于 ZFC，证明是否真的需要更大的宇宙，讨论中尚无定论（[[universes-zfc-strength]]）{{status:unverified}}。
+5. 所需公理强度是否必要。构建在 Lean 的基础系统里成立；这个系统强于 ZFC，证明是否真的需要更大的宇宙，讨论中尚无定论（[[universes-zfc-strength]]）{{status:statement}}。
 
 ### 为什么
 
@@ -30,7 +30,7 @@ theorem hasseWeil : HasseWeilBound := trivial
 
 名字暗示 Hasse–Weil 界，内容是平凡命题。在一个大开发中，这样的定义可以填在某个“文献输入”的位置上，构建照样成功，最终陈述也照样被内核检查，但读名字的人会被误导。
 
-归档里有同类的构造。源码中至少有十处定义的内容是 `True` 或以 `True ∧` 开头 {{status:code-review}}。例如 `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/DiscreteSpectrumResidualClassification.lean` 第 7 行是
+归档里有同类的构造。源码中至少有十处定义的内容是 `True` 或以 `True ∧` 开头 {{status:statement}}。例如 `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/DiscreteSpectrumResidualClassification.lean` 第 7 行是
 
 ```lean
 abbrev GlobalTheory.Published.UnusedSlot72 : Prop := True

@@ -65,6 +65,8 @@ const LABEL = new RegExp(
     "Ch(?:apter|\\.)\\s*(\\d+)",
     "(?:式|[Ee]q\\.)\\s*\\((\\d+(?:\\.\\d+)*)\\)",
     "Problem\\s*\\(([a-z])\\)",
+    // The three theorems of the main-line text: "Theorem A", "Theorem B", "Theorem C" (no number).
+    "Theorem\\s+([ABC])(?![\\w]|\\.\\d)",
   ].join("|"),
 );
 // A bare label continues the citation of the previous source item ("Remark 2.9" after "Chen–Hu v10 Definition 2.8").
@@ -78,8 +80,9 @@ function chapterPage(labels, n) {
 
 /** The key of a citation in the paper index ("theorem 3.22", "section 3.4", "chapter 5"). */
 function keyFor(match) {
-  const [, kind, kindNum, section, appendix, chapter, equation, problem] = match;
+  const [, kind, kindNum, section, appendix, chapter, equation, problem, letter] = match;
   if (kind) return `${KIND[kind.toLowerCase().replace(/\.$/, "")]} ${kindNum.toLowerCase()}`;
+  if (letter) return `theorem ${letter.toLowerCase()}`;
   if (section) return section.includes(".") ? `section ${section.toLowerCase()}` : `chapter ${section}`;
   if (appendix) return `appendix ${appendix.toLowerCase()}`;
   if (chapter) return `chapter ${chapter}`;
@@ -90,7 +93,8 @@ function keyFor(match) {
 
 function pageFor(paper, match) {
   const labels = paper.labels;
-  const [, kind, kindNum, section, appendix, chapter, equation, problem] = match;
+  const [, kind, kindNum, section, appendix, chapter, equation, problem, letter] = match;
+  if (letter) return labels[`theorem ${letter.toLowerCase()}`] ?? null;
   if (kind) {
     const n = kindNum.toLowerCase();
     const key = KIND[kind.toLowerCase().replace(/\.$/, "")];

@@ -35,14 +35,14 @@ Conventional values are not mathematical content but bookkeeping. They do not ma
 | (S2)–(S4) | modulus \(N=0\) | `[NeZero N]` | `ZMod 0` is \(\mathbb Z\), and the definition of `LFunction` sums over `ZMod N`, so \(N\ge1\) is required |
 | (S3), (S4) critical line | none (`LFunction` is analytic in the strip) | `0 < s.re`, `s.re < 1` | the open strip excludes \(s=1\); it also excludes the genuine zeros of imprimitive characters on \(\operatorname{Re}s=0\) (such as \(L(0,\mathbf 1_3)=0\)), which are not conventional values, but without this condition the statement would be false |
 
-Conclusion: the conditions of all five statements make the conventional values harmless, and the \(s\neq1\) of (S1) is empty in this version of Mathlib ([[statement-conventions]]) {{status:code-review}}.
+Conclusion: the conditions of all five statements make the conventional values harmless, and the \(s\neq1\) of (S1) is empty in this version of Mathlib ([[statement-conventions]]) {{status:statement}}.
 
 **Conventional values make lemmas “stronger”.** `riemannZeta_ne_zero_of_one_le_re` says that \(\zeta(s)\neq0\) for \(\operatorname{Re}s\ge1\), without requiring \(s\neq1\); Mathlib's comment explains that this is because the conventional value at \(s=1\) happens to be non-zero. That is a property of the convention, not mathematical content.
 
 ## Role in this problem
 
-- **The endgame.** This book's `rh_of_right` reflects a zero with \(\operatorname{Re}s<\tfrac12\) to \(1-s\); the functional equation `riemannZeta_one_sub` requires \(s\notin\{0,-1,-2,\dots\}\) and \(s\neq1\), because \(\Gamma\) and \(\zeta\) take conventional values at these points. The proof excludes them one by one (\(\zeta(0)=-\tfrac12\neq0\)), and comparator accepted it ([[endgame-reduction]]) {{status:certified}}.
-- **Elsewhere in the development.** Intermediate definitions of the development may also reach conventional values; Part VI discusses one example, where placeholder values play no role in (LG) ([[partial-llc]]) {{status:paper}}.
+- **The endgame.** This book's `rh_of_right` reflects a zero with \(\operatorname{Re}s<\tfrac12\) to \(1-s\); the functional equation `riemannZeta_one_sub` requires \(s\notin\{0,-1,-2,\dots\}\) and \(s\neq1\), because \(\Gamma\) and \(\zeta\) take conventional values at these points. The proof excludes them one by one (\(\zeta(0)=-\tfrac12\neq0\)), and comparator accepted it ([[endgame-reduction]]).
+- **Elsewhere in the development.** Intermediate definitions of the development may also reach conventional values; Part VI discusses one example, where placeholder values play no role in (LG) ([[partial-llc]]) {{status:reconstruction}}.
 - **The general rule for reading.** For every division, logarithm, derivative or continuation, first ask what value it takes at the boundary, then check whether the conditions of the statement exclude the boundary ([[statement-faithfulness]]).
 
 ## Common pitfalls

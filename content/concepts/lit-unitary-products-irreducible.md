@@ -18,7 +18,7 @@ L70 是 Bernstein 的定理，没有限制。L88 是缓增表示的分类在特�
 
 ## 在本问题中的作用
 
-自守表示的局部分量是酉的，尖表示的局部分量是一般的；路线用这三条确定 (LG) 与 \((\mathrm{LLC}^{-})\) 所涉及的局部分量的形状，特别是缓增性（[[weak-local-global-lg]]、[[partial-llc]]）。L70 在局部表示论束 B1、酉群假设束 B7 与 theta 局部输入束 B8 中都出现，L88 在 B1 中，L91 在 B7 中。三条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:code-review}}。
+自守表示的局部分量是酉的，尖表示的局部分量是一般的；路线用这三条确定 (LG) 与 \((\mathrm{LLC}^{-})\) 所涉及的局部分量的形状，特别是缓增性（[[weak-local-global-lg]]、[[partial-llc]]）。L70 在局部表示论束 B1、酉群假设束 B7 与 theta 局部输入束 B8 中都出现，L88 在 B1 中，L91 在 B7 中。三条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:statement}}。
 
 ## 出处
 

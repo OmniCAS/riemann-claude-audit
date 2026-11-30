@@ -1,8 +1,0 @@
-N = 10000000; points checked: 10010443
-bound under RH: 2 + gamma - log(4 pi) = 0.046191
-max R(x) = 0.018674 at x = 3100.000
-min R(x) = -0.022681 at x = 319439
-max |R(x)| / bound = 0.4910
-R within the bound everywhere: True
-psi(N) / N = 0.999854
-time 5.7 s

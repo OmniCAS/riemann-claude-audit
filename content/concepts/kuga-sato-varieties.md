@@ -42,7 +42,7 @@ H[\theta]=\bigcap_g\bigcup_{m\ge1}\ker\bigl(T_g-\theta(g)\bigr)^m
 
 ## 在本问题中的作用
 
-几何陈述 (Geo) 是构造弱局部–整体陈述 (LG) 的第一步（[[geometric-statement-geo]]）。它的语言就是这一页的：一个光滑射影概形连同一族有限平展的 Hecke 对应（代码称之为 Hecke 塔），对应在 \(\ell\) 进上同调上实现的算子 \(T_g\)，本征块 \(H[\theta]\)，以及在其上实现的表示；结论包括分裂位处的 Eichler–Shimura 关系（Frobenius 被 Satake 多项式零化）、\(\ell\) 上方的晶体性与 Hodge–Tate 跳跃。代码对“对应不存在”的情形约定 \(T_g=0\)，本征块取广义特征子空间；这类约定值可能让陈述变空，所以 (Geo) 的结论里另有一个 Hodge–Tate 丰富性条件来排除平凡的表示 {{status:code-review}}。代码对 (Geo) 的证明以全纯 Lefschetz 公式为输入，并证明了这一公式；我们没有在 (Geo) 的陈述中找到“Kuga–Sato”这个名字，所用的概形是不是 Kuga–Sato 型的簇，要读证明才能确定。
+几何陈述 (Geo) 是构造弱局部–整体陈述 (LG) 的第一步（[[geometric-statement-geo]]）。它的语言就是这一页的：一个光滑射影概形连同一族有限平展的 Hecke 对应（代码称之为 Hecke 塔），对应在 \(\ell\) 进上同调上实现的算子 \(T_g\)，本征块 \(H[\theta]\)，以及在其上实现的表示；结论包括分裂位处的 Eichler–Shimura 关系（Frobenius 被 Satake 多项式零化）、\(\ell\) 上方的晶体性与 Hodge–Tate 跳跃。代码对“对应不存在”的情形约定 \(T_g=0\)，本征块取广义特征子空间；这类约定值可能让陈述变空，所以 (Geo) 的结论里另有一个 Hodge–Tate 丰富性条件来排除平凡的表示 {{status:statement}}。代码对 (Geo) 的证明以全纯 Lefschetz 公式为输入，并证明了这一公式；我们没有在 (Geo) 的陈述中找到“Kuga–Sato”这个名字，所用的概形是不是 Kuga–Sato 型的簇，要读证明才能确定。
 
 ## 出处
 

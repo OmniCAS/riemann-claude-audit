@@ -26,7 +26,7 @@ theorem t₃ : False := sorry
 
 排中律由选择公理推出（Diaconescu 的论证），中间用到命题外延与由商类型得到的函数外延，所以三条都出现。
 
-对这份归档，第三方报告五个最终定理的输出都是 `[propext, Classical.choice, Quot.sound]`，整个环境中的 15 条公理都来自 Lean 的核心库 {{status:third-party}}；环境里有一条公理，不等于有定理用到它；例如核心库中定义的 `sorryAx` 在每个环境里都有。本书用 comparator 核验的四个末端定理，公理同样只有这三条 {{status:certified}}。
+对这份归档，第三方报告五个最终定理的输出都是 `[propext, Classical.choice, Quot.sound]`，整个环境中的 15 条公理都来自 Lean 的核心库；环境里有一条公理，不等于有定理用到它；例如核心库中定义的 `sorryAx` 在每个环境里都有。本书用 comparator 核验的四个末端定理，公理同样只有这三条。
 
 ## 在本问题中的作用
 

@@ -15,7 +15,7 @@ D(a)=2\sum_{p\ \text{惰性}}\log p\sum_{i\ \text{奇}}\Bigl(\frac a{p^i}-1\Bigr
 \[
 2\sum_{p\ \text{惰性}}\sum_{i\ \text{奇}}\log p\Bigl(\frac a{p^i}-w\Bigr)_++\log d\sum_{i\ge1}\Bigl(\frac a{d^i}-w\Bigr)_+=a\Bigl(\log\frac aw-1-\gamma+\frac{L'}{L}(1,\chi)\Bigr)+w\Bigl(G\bigl(\tfrac aw\bigr)-G_\chi\bigl(\tfrac aw\bigr)\Bigr).
 \]
-特别地，\(D(a)-M(a)=G(a)-G_\chi(a)\) {{status:paper}}。
+特别地，\(D(a)-M(a)=G(a)-G_\chi(a)\) {{status:reconstruction}}。
 
 证明：令 \(y=a/w\)。左边是 \(\sum_{n\le y}\Lambda(n)(1-\chi(n))(a/n-w)\)，即 \(w\sum_{n\le y}\Lambda(n)(y/n-1)-w\sum_{n\le y}\Lambda(n)\chi(n)(y/n-1)\)。按定义，这是 \(w\bigl(G(y)+y\log y-(1+\gamma)y\bigr)-w\bigl(G_\chi(y)-\frac{L'}{L}(1,\chi)y\bigr)\)，就是右边。
 
@@ -40,7 +40,7 @@ D(a)=2\sum_{p\ \text{惰性}}\log p\sum_{i\ \text{奇}}\Bigl(\frac a{p^i}-1\Bigr
 \[
 v_p\bigl(a!\,c_a\bigr)\ \ge\ \frac{a-s_p(a)}{p-1}-\frac{a-1}{p^2-1}\ =\ \frac{ap}{p^2-1}-O(\log a),
 \]
-其中 \(s_p(a)\) 是 \(a\) 的 \(p\) 进数字和。在分裂素数处，对数是 \(\sum_jX^{p^j}/p^j\)，同样的计算没有增益 {{status:paper}}。
+其中 \(s_p(a)\) 是 \(a\) 的 \(p\) 进数字和。在分裂素数处，对数是 \(\sum_jX^{p^j}/p^j\)，同样的计算没有增益 {{status:reconstruction}}。
 
 证明：令 \(\varpi^{p^2-1}=p\)。则 \(\varpi^{-1}\ell(\varpi Y)=\sum_jp^{e_j}Y^{p^{2j}}\)，\(e_j=\frac{p^{2j}-1}{p^2-1}-j=\sum_{i<j}p^{2i}-j\ge0\)，所以它是 \(Y\) 的整系数级数，线性项是 \(Y\)，它的复合逆 \(\epsilon(z)\) 也是整的。于是 \(\ell^{-1}(z)=\varpi\,\epsilon(z/\varpi)\)，\(\ell^{-1}(z)\) 的任一整系数级数中 \(z^a\) 的系数的赋值至少是 \(-(a-1)v_p(\varpi)=-(a-1)/(p^2-1)\)；而由 Legendre 公式 \(v_p(a!)=(a-s_p(a))/(p-1)\)。在分裂素数处 \(\varpi^{p-1}=p\)，损失是 \((a-1)/(p-1)\)，净的界是 \((1-s_p(a))/(p-1)\)，没有增益。
 
@@ -59,8 +59,8 @@ v_p\bigl(a!\,c_a\bigr)\ \ge\ \frac{a-s_p(a)}{p-1}-\frac{a-1}{p^2-1}\ =\ \frac{ap
 模型要受三条事实的限制。
 
 - 照字面，它在最简单的情形就不成立。对 \(\mathbb Z[i]\) 的 theta 级数，\(120\) 阶导数除去周期的幂之后是有理数 \(r_{30}\)，其中 \(3\) 的指数是 \(14\)，模型要求 \(120\cdot3/8=45\)；对 Weierstrass sigma 函数的导数，\(n=101\) 时 \(3\) 的指数是 \(13\)，模型要求 \(37.9\)。\(E_4\) 在 \(i\) 处的单个 Taylor 系数只有速率 \(2n/(p^2-1)\)。这些都是计算。
-- theta 函数本身在超奇异素数处不是整的：它的幂级数的收敛半径小于 \(1\)。代码中整的对象是修正过的核：一对格的 theta 函数在 \(0\) 处的 Taylor 展开写成 \(\exp(-\Upsilon)\cdot U\)，\(U\) 是整的；\(\Upsilon\) 是 \(-\log\bigl(\vartheta(z(t))/(z'(0)t)\bigr)\) 关于形式群律的上边缘之和，对 \(\mathbb Q_{p^2}\) 的 Frobenius 是半线性的 {{status:paper}}。
-- 在代码中，信用来自链的顶端处很大的权重 \(\alpha_s\)，经过一个带上限与损失的赋值估计得到，而不是来自一个 CM 点处的一次求导（[[valuation-estimate-inert]]）{{status:paper}}。
+- theta 函数本身在超奇异素数处不是整的：它的幂级数的收敛半径小于 \(1\)。代码中整的对象是修正过的核：一对格的 theta 函数在 \(0\) 处的 Taylor 展开写成 \(\exp(-\Upsilon)\cdot U\)，\(U\) 是整的；\(\Upsilon\) 是 \(-\log\bigl(\vartheta(z(t))/(z'(0)t)\bigr)\) 关于形式群律的上边缘之和，对 \(\mathbb Q_{p^2}\) 的 Frobenius 是半线性的 {{status:reconstruction}}。
+- 在代码中，信用来自链的顶端处很大的权重 \(\alpha_s\)，经过一个带上限与损失的赋值估计得到，而不是来自一个 CM 点处的一次求导（[[valuation-estimate-inert]]）{{status:reconstruction}}。
 
 所以惰性素数恒等式是精确的桥，信用引理是机制，修正核的整性是深层的局部输入（[[theta-kernel-integrality-inert]]）。这一输入在素数 \(3\) 处数值检验到总次数 \(84\)；在它之下，对长度为 \(2\) 的轨道有一个完整的可除性定理；它有从代码出发的书面重构，但没有找到文献出处（各份文本的说法见页末）。\(\zeta\) 情形导读把它记作假设 (B)。它与正文的承重点 (B) 不是同一条陈述：承重点 (B) 是沿整条链的可除性不等式与损失界（[[load-bearing-b-divisibility]]），修正核的整性是它的上游输入。
 

@@ -33,7 +33,7 @@ L11 的模不含无穷位，所以 \(f\) 是宽射线类群的特征；L12 用�
 
 ## 在本问题中的作用
 
-类域论在路线中处处出现：宿主域的 Artin 映射、CM 扩张的二次特征与 Hermite 型的不变量、Hecke 特征到 Galois 特征的转换（[[global-class-field-theory]]）。这六条进入四个束：L2 与 L12 是自守性与 Galois 束 B2 与酉群假设束 B7 的字段，L2 还在局部束 B6 中；L3 只在局部表示论束 B1 中，以及在 L85 的引理里作为被丢弃的假设（[[trivial-literature-slots]]）；L5 与 L12 在算术几何束 B9 中，经协体积界进入；L10 在 theta 局部输入束 B8 中。六条都在代码中由无条件的证明给出，不用开放文献陈述 \(O\)（[[literature-module]]）{{status:code-review}}。代码中另有 Dirichlet 密度形式的 Chebotarev 密度定理的完整证明，但它不是这一束的条目（[[lit-chebotarev-degree-one]]）。
+类域论在路线中处处出现：宿主域的 Artin 映射、CM 扩张的二次特征与 Hermite 型的不变量、Hecke 特征到 Galois 特征的转换（[[global-class-field-theory]]）。这六条进入四个束：L2 与 L12 是自守性与 Galois 束 B2 与酉群假设束 B7 的字段，L2 还在局部束 B6 中；L3 只在局部表示论束 B1 中，以及在 L85 的引理里作为被丢弃的假设（[[trivial-literature-slots]]）；L5 与 L12 在算术几何束 B9 中，经协体积界进入；L10 在 theta 局部输入束 B8 中。六条都在代码中由无条件的证明给出，不用开放文献陈述 \(O\)（[[literature-module]]）{{status:statement}}。代码中另有 Dirichlet 密度形式的 Chebotarev 密度定理的完整证明，但它不是这一束的条目（[[lit-chebotarev-degree-one]]）。
 
 ## 出处
 

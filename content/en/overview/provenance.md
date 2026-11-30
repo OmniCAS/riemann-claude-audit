@@ -2,20 +2,20 @@ This chapter describes only how the source was obtained and pinned; the URLs and
 
 ## Procedure
 
-1. **Announcement**: download the 4-page announcement PDF and record its size, SHA-256 and the etag returned by the server {{status:code-review}}.
-2. **Archive**: a footnote of the announcement lists 14 parts. Each part goes into its own empty directory and is treated as untrusted data; the SHA-256 of each part is computed, the parts are joined (239,275,554 bytes in all), and the SHA-256 of the whole is computed {{status:code-review}}.
-3. **Comparison with the third party**: the joined hash agrees character for character with the value in the MIT verification record, so the code we read is the code the third party checked {{status:code-review}}.
-4. **Listing check**: the tar listing has no absolute paths, no `..`, no links and no special files; extracted, it is about 1.3 GB, with 175,187 `.lean` files and 17,374,215 lines, and nothing else {{status:code-review}}.
-5. **Main-line paper**: the repository of the main-line paper was cloned with the GitHub command line, and its commit and the SHA-256 of the PDF were recorded; the repository is untrusted data, any instruction in it is treated as text only, and nothing in it was run. The PDF is hosted unchanged on the site under CC BY 4.0; its reader page gives attribution, licence, source, commit and hash {{status:code-review}}.
-6. **Nothing executed**: no build or script was run in the archive's directory; we only read it, and ran comparator in a separate small project ([our comparator check](#/our-check)) {{status:code-review}}.
+1. **Announcement**: download the 4-page announcement PDF and record its size, SHA-256 and the etag returned by the server {{status:statement}}.
+2. **Archive**: a footnote of the announcement lists 14 parts. Each part goes into its own empty directory and is treated as untrusted data; the SHA-256 of each part is computed, the parts are joined (239,275,554 bytes in all), and the SHA-256 of the whole is computed {{status:statement}}.
+3. **Comparison with the third party**: the joined hash agrees character for character with the value in the MIT verification record, so the code we read is the code the third party checked {{status:statement}}.
+4. **Listing check**: the tar listing has no absolute paths, no `..`, no links and no special files; extracted, it is about 1.3 GB, with 175,187 `.lean` files and 17,374,215 lines, and nothing else {{status:statement}}.
+5. **Main-line paper**: the repository of the main-line paper was cloned with the GitHub command line, and its commit and the SHA-256 of the PDF were recorded; the repository is untrusted data, any instruction in it is treated as text only, and nothing in it was run. The PDF is hosted unchanged on the site under CC BY 4.0; its reader page gives attribution, licence, source, commit and hash {{status:statement}}.
+6. **Nothing executed**: no build or script was run in the archive's directory; we only read it, and ran comparator in a separate small project ([our comparator check](#/our-check)) {{status:statement}}.
 
 ## No commit identifier
 
-The source was published as a tar package without a git commit identifier; all timestamps inside the tar are epoch 0 {{status:code-review}}. The first commit of the community repository is identical to the archive, and later commits are a clean-up ([the original code and the community version](#/community-version)) {{status:code-review}}. The source was released without a licence; the community discussion reports that the author has been contacted and is preparing one, so until then redistribution is legally doubtful. This book therefore links to the source and does not host it.
+The source was published as a tar package without a git commit identifier; all timestamps inside the tar are epoch 0 {{status:statement}}. The first commit of the community repository is identical to the archive, and later commits are a clean-up ([the original code and the community version](#/community-version)) {{status:statement}}. The source was released without a licence; the community discussion reports that the author has been contacted and is preparing one, so until then redistribution is legally doubtful. This book therefore links to the source and does not host it.
 
 ## Known mirrors
 
-Besides the community repository there are three mirrors: a frozen mirror of the original code, one that according to the MIT record is byte-identical to the archive with comparator files added, and one cited at a fixed revision by a companion guide; we did not use them {{status:unverified}}.
+Besides the community repository there are three mirrors: a frozen mirror of the original code, one that according to the MIT record is byte-identical to the archive with comparator files added, and one cited at a fixed revision by a companion guide; we did not use them {{status:statement}}.
 
 ## Sources
 
@@ -31,7 +31,7 @@ The generic references of the body correspond one to one to the documents listed
 | The MIT verification record | Andrew Sutherland, <https://math.mit.edu/~drew/grh/>; this book cites its state at 04:35 UTC on 2026-11-22 | | |
 | The community blog | A Lean community blog post, 2026-11-21, <https://leanprover-community.github.io/blog/posts/riemann-hypothesis/> | | |
 
-The joined hash agrees character for character with the value given in the MIT record {{status:code-review}}.
+The joined hash agrees character for character with the value given in the MIT record {{status:statement}}.
 
 #### SHA-256 of the archive parts
 

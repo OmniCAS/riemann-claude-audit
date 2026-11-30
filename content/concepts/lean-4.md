@@ -25,10 +25,10 @@ Lean 4 是一个开源的定理证明器，同时是一门函数式编程语言�
 
 ## 在本问题中的作用
 
-- **开发的工具链。** 归档固定 `leanprover/lean4:v4.33.1` 与同版本的 Mathlib；这个版本包含 2026 年夏发现的内核漏洞的修复（[[toolchain-mathlib-pin]]、[[build-configuration]]）{{status:code-review}}。
-- **本书核验的工具链。** 本书的 `lean/` 用同一工具链与同一 Mathlib 提交；comparator 与 lean4export 取 tag v4.33.0（两个工具仓库都没有 v4.33.1 的 tag），用 v4.33.1 构建 {{status:code-review}}。在此环境中，comparator 接受了四个末端定理（[[endgame-reduction]]、[我们的核验](#/our-check)）{{status:certified}}。
-- **社区移植版。** 社区把开发移植到 Lean 与 Mathlib v4.36 并改用模块系统；移植版是另一份代码，需要另行核验（[[lean-module-system]]）{{status:third-party}}。
-- **其他内核。** 除了 Lean 自带的内核，第三方还用独立实现的检查器重放了开发（[[independent-checkers]]、[[independent-checker-results]]）{{status:third-party}}。
+- **开发的工具链。** 归档固定 `leanprover/lean4:v4.33.1` 与同版本的 Mathlib；这个版本包含 2026 年夏发现的内核漏洞的修复（[[toolchain-mathlib-pin]]、[[build-configuration]]）{{status:statement}}。
+- **本书核验的工具链。** 本书的 `lean/` 用同一工具链与同一 Mathlib 提交；comparator 与 lean4export 取 tag v4.33.0（两个工具仓库都没有 v4.33.1 的 tag），用 v4.33.1 构建 {{status:statement}}。在此环境中，comparator 接受了四个末端定理（[[endgame-reduction]]、[我们的核验](#/our-check)）。
+- **社区移植版。** 社区把开发移植到 Lean 与 Mathlib v4.36 并改用模块系统；移植版是另一份代码，需要另行核验（[[lean-module-system]]）。
+- **其他内核。** 除了 Lean 自带的内核，第三方还用独立实现的检查器重放了开发（[[independent-checkers]]、[[independent-checker-results]]）。
 
 ## 常见误区
 

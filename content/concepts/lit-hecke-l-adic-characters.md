@@ -10,13 +10,13 @@
 | L64 \(r_\chi\) 的晶体性 | 若 \(\chi\) 在 \(w\mid\ell\) 处不分歧，则 \(r_\chi|_{G_{E_w}}\) 是晶体的 | 经 L65 | 忠实；概念未展开 | {{status:classical}} |
 | L65 \(\ell\) 之上的 \(r_\chi\) | 合并：在 \(w\mid\ell\) 处 de Rham、潜晶体，\(\chi\) 不分歧时晶体，Hodge–Tate 跳跃为 \(-n_{\iota\tau}\) | B2、B7 | 忠实；概念未展开 | {{status:classical}} |
 | L66 经互反映射的 Hecke 参数 | 在每个有限位 \(w\)，\(r_\chi\) 的 Weil–Deligne 表示等于 \(\mathrm{rc}(\chi_w)\)，\(\mathrm{rc}\) 是任意一个满足 \((\mathrm{LLC}^{-})\) 诸律的映射 | B7 | 忠实 | {{status:classical}} |
-| L56 Hodge–Tate 权的个数 | 对路线数据的宿主域 \(E\) 与该数据的 Weil–Deligne 一侧：若 \(r\colon G_E\to\mathrm{GL}_a(\bar{\mathbb Q}_\ell)\) 连续，\(\tau\colon E\to\bar{\mathbb Q}_\ell\) 诱导位 \(w\mid\ell\)，且 \(r\) 在 \(w\) 处 de Rham，则 \(r\) 在 \(\tau\) 处的 Hodge–Tate 跳跃计重数恰有 \(a\) 个 | B5 | 特殊情形；概念未展开 | {{status:paper}} |
+| L56 Hodge–Tate 权的个数 | 对路线数据的宿主域 \(E\) 与该数据的 Weil–Deligne 一侧：若 \(r\colon G_E\to\mathrm{GL}_a(\bar{\mathbb Q}_\ell)\) 连续，\(\tau\colon E\to\bar{\mathbb Q}_\ell\) 诱导位 \(w\mid\ell\)，且 \(r\) 在 \(w\) 处 de Rham，则 \(r\) 在 \(\tau\) 处的 Hodge–Tate 跳跃计重数恰有 \(a\) 个 | B5 | 特殊情形；概念未展开 | {{status:reconstruction}} |
 
 ### 与原陈述的差别
 
 L63、L57、L58、L64、L65 是关于代数 Hecke 特征的经典结果：\(r_\chi\) 局部代数，因而在 \(\ell\) 处 de Rham，不分歧时晶体；Weil–Deligne 表示是局部类域论给出的特征。代码把它们写在自己的整体 Artin 映射（见 [[lit-global-artin-reciprocity]]）与自己的周期环上，并以周期数据与 Fontaine 环相联系为前提（[[lit-de-rham-pst]]）；Hodge–Tate 权的符号按代码的约定。L57、L64、L65 用到的周期环没有在本页展开，判定栏标“概念未展开”（[[bespoke-notions-caveat]]）。
 
-L66 用路线的部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 改写 L58：在秩一时，\((\mathrm{LLC}^{-})\) 的秩一律把任何满足诸律的映射在特征上固定为局部类域论，所以 L66 与 L58 说的是同一件事（[[partial-llc]]）。L56 是 Hodge–Tate 权计数的特殊情形，\(r\) 的连续性是它的假设而不是结论，见下面的小节 {{status:code-review}}。
+L66 用路线的部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 改写 L58：在秩一时，\((\mathrm{LLC}^{-})\) 的秩一律把任何满足诸律的映射在特征上固定为局部类域论，所以 L66 与 L58 说的是同一件事（[[partial-llc]]）。L56 是 Hodge–Tate 权计数的特殊情形，\(r\) 的连续性是它的假设而不是结论，见下面的小节 {{status:statement}}。
 
 L64 与 L65 在代码中经由 L85，即 \((\mathrm{LLC}^{-})\) 的第二个副本证明，因此形式上依赖开放文献陈述 \(O\)；数学上它们是经典的（[[open-literature-statements]]）。
 
@@ -55,7 +55,7 @@ D_{\tau'}=\{x\in D_{\mathrm{dR}}(V):\ c\cdot x=\tau'(c)\,x\ \ (c\in K)\},
 
 ## 在本问题中的作用
 
-路线的 Galois 侧把 CM 域上的 Hecke 特征当作秩一的自守表示，用它们的 \(\ell\) 进实现给出 Galois 表示的特征分量与扭（[[cm-hecke-characters]]）。L58 与 L65 是自守性与 Galois 束 B2 的字段，L63、L65、L66 是酉群假设束 B7 的字段，L56 在解析束 B5 中；L57 与 L64 只用来证明其他各条。七条都在代码中证明；L64、L65 经 L85 依赖 \(O\)，其余不用 \(O\)（[[literature-module]]）{{status:code-review}}。
+路线的 Galois 侧把 CM 域上的 Hecke 特征当作秩一的自守表示，用它们的 \(\ell\) 进实现给出 Galois 表示的特征分量与扭（[[cm-hecke-characters]]）。L58 与 L65 是自守性与 Galois 束 B2 的字段，L63、L65、L66 是酉群假设束 B7 的字段，L56 在解析束 B5 中；L57 与 L64 只用来证明其他各条。七条都在代码中证明；L64、L65 经 L85 依赖 \(O\)，其余不用 \(O\)（[[literature-module]]）{{status:statement}}。
 
 ## 出处
 

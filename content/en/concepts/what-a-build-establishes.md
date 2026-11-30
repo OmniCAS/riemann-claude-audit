@@ -11,9 +11,9 @@ Suppose that the archive builds with its pinned toolchain (Lean and Mathlib v4.3
 
 1. That intermediate statements are what their names say. An intermediate statement named after a classical theorem need not be that theorem: it can be a special case, a weakened form, or even a trivial proposition. The kernel checks the final statements, not the meaning of intermediate names.
 2. A proof a human can check. A build produces no readable argument. The archive has 175,187 files and 17,374,215 lines, with no comments and no docstrings; “accepted by a machine” and “understood by someone” are different things.
-3. Which parts are necessary. A build treats dead code like any other. The import closure covers every module, while the dependency cone at the level of definitions is much smaller; estimates of the dead code range from about 9% (safe pruning) to about 24% (declarations not used) ([[dependency-cone-data]]) {{status:third-party}}.
+3. Which parts are necessary. A build treats dead code like any other. The import closure covers every module, while the dependency cone at the level of definitions is much smaller; estimates of the dead code range from about 9% (safe pruning) to about 24% (declarations not used) ([[dependency-cone-data]]).
 4. Which mathematics is new. Whether an intermediate statement is a classical result, a special case of one, or a new theorem, the build does not say; this needs a comparison with the literature statement by statement ([[no-human-proof]]).
-5. Whether the strength of the axioms is needed. The build holds in Lean's foundations; that system is stronger than ZFC, and whether the proof really needs larger universes is unsettled in the discussion ([[universes-zfc-strength]]) {{status:unverified}}.
+5. Whether the strength of the axioms is needed. The build holds in Lean's foundations; that system is stronger than ZFC, and whether the proof really needs larger universes is unsettled in the discussion ([[universes-zfc-strength]]) {{status:statement}}.
 
 ### Why
 
@@ -30,7 +30,7 @@ theorem hasseWeil : HasseWeilBound := trivial
 
 The name suggests the Hasse–Weil bound; the content is a trivial proposition. In a large development such a definition can fill the slot of some “literature input”, the build still succeeds and the final statement is still checked by the kernel, but someone reading names is misled.
 
-The archive contains constructions of this kind. At least ten definitions in the source have the content `True` or begin with `True ∧` {{status:code-review}}. For example, line 7 of `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/DiscreteSpectrumResidualClassification.lean` is
+The archive contains constructions of this kind. At least ten definitions in the source have the content `True` or begin with `True ∧` {{status:statement}}. For example, line 7 of `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/DiscreteSpectrumResidualClassification.lean` is
 
 ```lean
 abbrev GlobalTheory.Published.UnusedSlot72 : Prop := True

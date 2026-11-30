@@ -26,7 +26,7 @@ F_\chi(s)=-\frac{L'}{L}(s,\chi)\frac1{s(s-1)}+\frac{L'}{L}(1,\chi)\frac1{s-1}.
 \int_Y^{Y^\lambda}R(x)\,x^{-\theta-1}\,dx\le Y^\eta .
 \]
 
-定理（窗口上的单侧界）。设 \((H,A,Z)\) 是极点数据，\(H\) 满足 \((\mathrm{IW})_{\theta,\lambda}\)。则每个 \(\rho\in Z\) 都满足 \(\operatorname{Re}\rho\le\theta\) {{status:paper}}。
+定理（窗口上的单侧界）。设 \((H,A,Z)\) 是极点数据，\(H\) 满足 \((\mathrm{IW})_{\theta,\lambda}\)。则每个 \(\rho\in Z\) 都满足 \(\operatorname{Re}\rho\le\theta\) {{status:reconstruction}}。
 
 逐点的窗口界是特例：若对任意大的 \(Y\)，\(H(x)\le Cx^\theta\) 对一切 \(x\in[Y,Y^\lambda]\) 成立，取 \(R(x)=|C|x^\theta\)，积分等于 \(|C|(\lambda-1)\log Y\)，对大的 \(Y\) 不超过 \(Y^\eta\)。积分形式允许窗口上的界带 \(Y^{o(1)}\) 的损失，它也正是证明中直接用到的量。
 
@@ -55,7 +55,7 @@ T_k(s):=\frac{(-1)^k}{k!}A^{(k)}(s)=\int_0^\infty g(u)\,\frac{u^k}{k!}\,e^{-su}\
 
 一个特征族 \(\mathcal F\) 由有限个容许的特征 \(\chi_i\)（模 \(1\) 的平凡特征，或非主特征）与正的权重 \(a_i\) 组成，记 \(G_{\mathcal F}=\sum_ia_iG_{\chi_i}\)，平凡特征给出 \(G\)。
 
-定理（带窗口的 Landau 判据）。设 \(0<\theta<1\)，\(\lambda>1\)。若对任意大的 \(Y\)，\(G_{\mathcal F}(x)\le Cx^\theta\) 对一切 \(x\in[Y,Y^\lambda]\) 成立，或者更一般地 \(G_{\mathcal F}\) 满足 \((\mathrm{IW})_{\theta,\lambda}\)，则每个 \(L(s,\chi_i)\) 在 \(\operatorname{Re}s>\theta\) 上不为零；对平凡特征，即 \(\zeta(s)\neq0\)，\(s\neq1\) {{status:paper}}。
+定理（带窗口的 Landau 判据）。设 \(0<\theta<1\)，\(\lambda>1\)。若对任意大的 \(Y\)，\(G_{\mathcal F}(x)\le Cx^\theta\) 对一切 \(x\in[Y,Y^\lambda]\) 成立，或者更一般地 \(G_{\mathcal F}\) 满足 \((\mathrm{IW})_{\theta,\lambda}\)，则每个 \(L(s,\chi_i)\) 在 \(\operatorname{Re}s>\theta\) 上不为零；对平凡特征，即 \(\zeta(s)\neq0\)，\(s\neq1\) {{status:reconstruction}}。
 
 证明：\(H=G_{\mathcal F}\) 满足 \(|H(x)|\le Bx^2\)；它的变换的极点是族中 \(L\) 函数的零点及其共轭，在零点 \(\rho\) 处的留数是
 \[
@@ -79,7 +79,7 @@ G_{\operatorname{cyc}\psi}=G+\frac1{3o+1}\sum_{1\neq\xi\in K_\psi}G_\xi .
 \]
 权重 \(\frac1{3o+1}\) 是对宿主域作特征平均时自然出现的系数（[控制损失的输入](#/expert-inputs)）。
 
-陈述（窗口不等式）。对每个本原特征 \(\psi\) 与每个足够小的 \(\varepsilon>0\)（构造中 \(0<\varepsilon<\tfrac1{52}\)），存在一个有指数 \(\tfrac32\) 窗口的尺度集合 \(W_\varepsilon\)，即对任意大的 \(Y\) 包含某个 \([Y,Y^{3/2}]\)，使 \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+9\varepsilon}\) 对 \(W_\varepsilon\) 中一切足够大的 \(x\) 成立 {{status:unverified}}。
+陈述（窗口不等式）。对每个本原特征 \(\psi\) 与每个足够小的 \(\varepsilon>0\)（构造中 \(0<\varepsilon<\tfrac1{52}\)），存在一个有指数 \(\tfrac32\) 窗口的尺度集合 \(W_\varepsilon\)，即对任意大的 \(Y\) 包含某个 \([Y,Y^{3/2}]\)，使 \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+9\varepsilon}\) 对 \(W_\varepsilon\) 中一切足够大的 \(x\) 成立 {{status:statement}}。
 
 代码中的指数是 \(\tfrac12+(e_D+e_L+7)\varepsilon\)，取 \(e_D=2\)、\(e_L=0\)；证明分为两半：在满足宿主条件与联系链条件的数据族的窗口集上成立的条件形式，以及这样的数据族的存在。由正组合的判据（取 \(\theta=\tfrac12+9\varepsilon\)，再令 \(\varepsilon\to0\)），窗口不等式对每个 \(\psi\) 成立时推出 (ZF)，因为 \(\psi\in K_\psi\)；由多出的 Euler 因子不为零，(ZF) 推出 (ZF*)；末端推导再由 (ZF*) 推出最终定理。所以这条路线对黎曼猜想与广义黎曼猜想的声称，全部落在窗口不等式上。
 

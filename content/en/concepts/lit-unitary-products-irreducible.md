@@ -18,7 +18,7 @@ L70 is Bernstein's theorem, without restriction. L88 is the classification of te
 
 ## Role in this problem
 
-Local components of automorphic representations are unitary, and those of cuspidal representations are generic; the route uses these three items to determine the shape of the local components involved in (LG) and \((\mathrm{LLC}^{-})\), in particular their temperedness ([[weak-local-global-lg]], [[partial-llc]]). L70 occurs in the local representation theory bundle B1, the unitary-group hypothesis bundle B7 and the theta local inputs B8, L88 in B1, and L91 in B7. All three are proved outright in the code, without \(O\) ([[literature-module]]) {{status:code-review}}.
+Local components of automorphic representations are unitary, and those of cuspidal representations are generic; the route uses these three items to determine the shape of the local components involved in (LG) and \((\mathrm{LLC}^{-})\), in particular their temperedness ([[weak-local-global-lg]], [[partial-llc]]). L70 occurs in the local representation theory bundle B1, the unitary-group hypothesis bundle B7 and the theta local inputs B8, L88 in B1, and L91 in B7. All three are proved outright in the code, without \(O\) ([[literature-module]]) {{status:statement}}.
 
 ## Sources
 

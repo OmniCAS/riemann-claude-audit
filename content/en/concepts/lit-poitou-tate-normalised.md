@@ -31,7 +31,7 @@ The same formula for \(v\nmid\ell\): take \(F_v=\mathbb Q_p\), \(M=\mu_\ell\) wi
 
 ## Role in this problem
 
-These twelve items are the tools of the Selmer group computations on the Galois side of the route: the proof of the \(\text{Ш}\) window bound places Tate–Shafarevich groups inside \(H^2(G_{F,S},\mathbb Z_\ell(e+1))\) and compares Selmer groups with their duals by the Greenberg–Wiles formula ([[poitou-tate-duality]], [[selmer-groups]], [[sha-window-bound-v]]). They make up the Galois cohomology bundle B3, which enters the unitary-group hypothesis bundle B7 through the non-endoscopic bundle B4; L48–L50 are also fields of B7 directly, and L44 and L53–L55 are also in the local bundle B6. On the (V) side the same bundle is built a second time from the theorems of the open-image condition ([[literature-module]]). All twelve are proved outright in the code, without \(O\) ([[literature-module]]) {{status:code-review}}.
+These twelve items are the tools of the Selmer group computations on the Galois side of the route: the proof of the \(\text{Ш}\) window bound places Tate–Shafarevich groups inside \(H^2(G_{F,S},\mathbb Z_\ell(e+1))\) and compares Selmer groups with their duals by the Greenberg–Wiles formula ([[poitou-tate-duality]], [[selmer-groups]], [[sha-window-bound-v]]). They make up the Galois cohomology bundle B3, which enters the unitary-group hypothesis bundle B7 through the non-endoscopic bundle B4; L48–L50 are also fields of B7 directly, and L44 and L53–L55 are also in the local bundle B6. On the (V) side the same bundle is built a second time from the theorems of the open-image condition ([[literature-module]]). All twelve are proved outright in the code, without \(O\) ([[literature-module]]) {{status:statement}}.
 
 ## Sources
 

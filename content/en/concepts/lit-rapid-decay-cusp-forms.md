@@ -37,7 +37,7 @@ first increasing and then decreasing, because \(|\Delta(iy)|=e^{-2\pi y}(1+O(e^{
 
 ## Role in this problem
 
-Cusp forms decay rapidly while theta functions only have moderate growth, so integrals of a cusp form against a theta function converge; the route's theta integrals, the doubling method and the Rallis inner product formula all use this ([[lit-siegel-weil-convergent]], [[rallis-inner-product-formula]]). The trace class property gives meaning to the spectral side of the trace formula ([[pretrace-formula]]). L149, L150, L151 and L161 are only in the theta local inputs B8; L152 is in B2, B7 and B8 and is used to prove the doubling method L123; L153 is in the analytic bundle B5, in B7 and in B8; L158 is in B2, B7 and B8; L146 serves only to prove the Gelfand–Kazhdan theorem L148. All eight are proved outright in the code, without \(O\) ([[literature-module]]) {{status:code-review}}.
+Cusp forms decay rapidly while theta functions only have moderate growth, so integrals of a cusp form against a theta function converge; the route's theta integrals, the doubling method and the Rallis inner product formula all use this ([[lit-siegel-weil-convergent]], [[rallis-inner-product-formula]]). The trace class property gives meaning to the spectral side of the trace formula ([[pretrace-formula]]). L149, L150, L151 and L161 are only in the theta local inputs B8; L152 is in B2, B7 and B8 and is used to prove the doubling method L123; L153 is in the analytic bundle B5, in B7 and in B8; L158 is in B2, B7 and B8; L146 serves only to prove the Gelfand–Kazhdan theorem L148. All eight are proved outright in the code, without \(O\) ([[literature-module]]) {{status:statement}}.
 
 ## Sources
 

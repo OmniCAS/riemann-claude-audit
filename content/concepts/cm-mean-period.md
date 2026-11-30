@@ -34,7 +34,7 @@
 \[
 \frac1{[M:\mathbb Q]}\Bigl(2\log\,[\ell:\mathcal O_Ms]-\sum_{\rho\colon M\to\mathbb C}\log\frac{\pi|\rho(s)|^2}{\operatorname{area}(\Lambda^\rho)}\Bigr)=\log\Omega .
 \]
-左边是 \(\ell\) 在 \(\rho\) 处取度量 \(\pi|\rho(s)|^2/\operatorname{area}(\Lambda^\rho)\) 时规范化 Arakelov 次数的两倍，也就是共轭曲线 \(\mathbb C/\Lambda^\rho\) 的规范化周期取对数后对全部嵌入的平均，这正是标题里的“平均周期”。陈述对所有这样的 \(\mathfrak c\) 与 \(M\) 成立，在代码中是定理 {{status:code-review}}。从数学上说，从 \(M\) 的嵌入上的平均过渡到 (i) 中的类平均，靠的是复乘的主定理（[[main-theorem-cm]]）：共轭作用置换理想类。代码的证明怎样完成这一步，这里没有读。
+左边是 \(\ell\) 在 \(\rho\) 处取度量 \(\pi|\rho(s)|^2/\operatorname{area}(\Lambda^\rho)\) 时规范化 Arakelov 次数的两倍，也就是共轭曲线 \(\mathbb C/\Lambda^\rho\) 的规范化周期取对数后对全部嵌入的平均，这正是标题里的“平均周期”。陈述对所有这样的 \(\mathfrak c\) 与 \(M\) 成立，在代码中是定理 {{status:statement}}。从数学上说，从 \(M\) 的嵌入上的平均过渡到 (i) 中的类平均，靠的是复乘的主定理（[[main-theorem-cm]]）：共轭作用置换理想类。代码的证明怎样完成这一步，这里没有读。
 
 ## 例子
 

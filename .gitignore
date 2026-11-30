@@ -2,7 +2,9 @@ node_modules/
 dist/
 .DS_Store
 # Paper PDFs are not kept in Git (npm run papers copies a licensed one in, see README), except
-# the main-line paper, whose CC BY 4.0 licence allows the site to host it.
+# the two the site hosts under CC BY 4.0: the main-line text (Liu, The Rhythm of Primes 1.0.0) and
+# the first reading (Rubinstein, Hexagon 2611.01258v2).
 public/papers/*.pdf
-!public/papers/adriazola-reconstruction.pdf
+!public/papers/the-rhythm-of-primes.pdf
+!public/papers/rubinstein-outline-2611.01258v2.pdf
 __pycache__/

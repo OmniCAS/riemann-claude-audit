@@ -24,7 +24,7 @@
 
 第一，零点只有 \(2g\) 个，整个 zeta 函数是一个有理函数。第二，Frobenius 是曲线自身的映射：有理点就是它的不动点。Weil 在曲面 \(C\times C\) 上用相交理论数这些不动点；Stepanov 则用 Frobenius 让一个辅助函数在所有有理点上高阶消失（[下一页](#/ideas-stepanov)）。第三，有限扩张 \(\mathbb F_{q^r}\) 构成一座塔，而对整座塔取界时常数无关紧要：若 \(|\#C(\mathbb F_{q^r})-q^r-1|\le Kq^{r/2}\) 对一切 \(r\) 成立、\(K\) 与 \(r\) 无关，则 \(\sum_r\bigl(\sum_j\alpha_j^r\bigr)T^r=\sum_j\alpha_jT/(1-\alpha_jT)\) 在 \(|T|<q^{-1/2}\) 内收敛，于是 \(|\alpha_j|\le\sqrt q\)；函数方程把 \(\alpha\) 与 \(q/\alpha\) 配对，给出等号 {{status:classical}}。
 
-历史上，Hasse 证明了椭圆曲线的情形，Weil 证明了一切曲线的情形；Stepanov 对超椭圆曲线给出初等证明，Bombieri 与 Schmidt 把它推广到一切曲线，唯一的几何输入是 [[riemann-roch-curves]]；Deligne 推广到一切维数（[[weil-conjectures]]）。整数上，\(\zeta\) 有无穷多个零点，没有 Frobenius，也没有可以充当 \(C\times C\) 的曲面（[[function-field-analogy]]）。这条路线声称用 theta 提升链代替 Frobenius 带来的重数，用分圆域的塔代替有限扩张的塔 {{status:paper}}；见[用 theta 提升链代替重数](#/ideas-chain-slopes)与[从 zeta 函数到整个特征族](#/ideas-family)两页。
+历史上，Hasse 证明了椭圆曲线的情形，Weil 证明了一切曲线的情形；Stepanov 对超椭圆曲线给出初等证明，Bombieri 与 Schmidt 把它推广到一切曲线，唯一的几何输入是 [[riemann-roch-curves]]；Deligne 推广到一切维数（[[weil-conjectures]]）。整数上，\(\zeta\) 有无穷多个零点，没有 Frobenius，也没有可以充当 \(C\times C\) 的曲面（[[function-field-analogy]]）。这条路线声称用 theta 提升链代替 Frobenius 带来的重数，用分圆域的塔代替有限扩张的塔 {{status:reconstruction}}；见[用 theta 提升链代替重数](#/ideas-chain-slopes)与[从 zeta 函数到整个特征族](#/ideas-family)两页。
 
 ## 椭圆曲线上的数
 
@@ -37,7 +37,7 @@
 | \(y^2=x^3+x+1\) | 无 | 300 | 5 | 0.9917（\(p=1627\)） |
 | \(y^2=x^3-2x+3\) | 无 | 300 | 8 | 0.9918（\(p=367\)） |
 
-界处处成立，而比值的最大值接近 1：误差确实是 \(\sqrt p\) 的量级，指数 \(\tfrac12\) 是误差的真实大小，不是方法的损耗。两条有复乘（[[complex-multiplication]]）的曲线在大约一半的素数上 \(a_p=0\)：\(y^2=x^3-x\) 在 \(p\equiv3\pmod4\) 处，\(y^2=x^3+1\) 在 \(p\equiv2\pmod3\) 处。这些正是在 \(\mathbb Q(i)\) 与 \(\mathbb Q(\sqrt{-3})\) 中保持为素数的**惰性素数**；在那里约化是超奇异的，形式群的高度为 2（[[formal-groups-height]]）。没有复乘的曲线只有 5 个和 8 个这样的素数。这条路线声称它的可除性增益正来自这类惰性素数 {{status:paper}}，见[新的“整数”](#/ideas-cm-integers)一页。数据见[计算一栏](#/computations?at=toy-finite-field)。
+界处处成立，而比值的最大值接近 1：误差确实是 \(\sqrt p\) 的量级，指数 \(\tfrac12\) 是误差的真实大小，不是方法的损耗。两条有复乘（[[complex-multiplication]]）的曲线在大约一半的素数上 \(a_p=0\)：\(y^2=x^3-x\) 在 \(p\equiv3\pmod4\) 处，\(y^2=x^3+1\) 在 \(p\equiv2\pmod3\) 处。这些正是在 \(\mathbb Q(i)\) 与 \(\mathbb Q(\sqrt{-3})\) 中保持为素数的**惰性素数**；在那里约化是超奇异的，形式群的高度为 2（[[formal-groups-height]]）。没有复乘的曲线只有 5 个和 8 个这样的素数。这条路线声称它的可除性增益正来自这类惰性素数 {{status:reconstruction}}，见[新的“整数”](#/ideas-cm-integers)一页。数据见[计算一栏](#/computations?at=toy-finite-field)。
 
 ![一个有限域上全部椭圆曲线的迹的分布](figures/sato-tate.svg)
 

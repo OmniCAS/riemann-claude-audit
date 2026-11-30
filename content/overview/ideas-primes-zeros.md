@@ -51,7 +51,7 @@ G(x)=\log2\pi-\sum_\rho\frac{x^\rho}{\rho(\rho-1)}+O(x^{-2}).
 
 一个偏离临界线的零点与它的共轭零点合起来，给出 \(x\) 的一个实值振荡函数，振幅是 \(x^\beta\)，正负都取到。所以它应当使 \(G(x)\) 在任意大的 \(x\) 处超过 \(+cx^\beta\)：单是一个上界就应当能排除它。这由 Landau 关于符号固定的函数的 Mellin 变换的定理保证（[[landau-nonnegative-coefficients]]）：若 \(0<\theta<1\)，并且对一切充分大的 \(x\) 有 \(G(x)\le x^\theta\)，则 \(\zeta\) 在 \(\operatorname{Re}s>\theta\) 中没有零点 {{status:classical}}。证明只需注意，\(\int_1^\infty\bigl(x^\theta-G(x)\bigr)x^{-s-1}\,dx\) 的被积函数终于非负，而这个积分在实轴 \(s>\theta\) 上没有奇点，因为 \(\zeta\) 在 \((0,1)\) 中没有实零点。
 
-这条路线只能在稀疏的窗口 \([Y,Y^{3/2}]\) 上得到上界。带窗口的判据说明这也够：若有任意大的 \(Y\)，使 \(G(x)\le x^\theta\) 在整个 \([Y,Y^{3/2}]\) 上成立，结论不变（[[windowed-landau-criterion]]）。它用 Mellin 变换的高阶导数代替 Landau 定理，有完整的文字证明 {{status:paper}}。于是要证明 RH，只需对每个 \(\varepsilon>0\) 找到任意大的 \(Y\)，使 \(G(x)\le x^{1/2+\varepsilon}\) 在整个窗口上成立；零点关于 \(\tfrac12\) 对称，右边没有零点，左边也就没有。这条路线声称用算术方法给出这样的上界，并对 Dirichlet 特征给出类似的上界 {{status:paper}}；任何数值计算都替代不了它。[下一页](#/ideas-why-hard)讲为什么这一步一直被认为很难，[从 zeta 函数到整个特征族](#/ideas-family)一页讲判据怎样推广到一族特征。
+这条路线只能在稀疏的窗口 \([Y,Y^{3/2}]\) 上得到上界。带窗口的判据说明这也够：若有任意大的 \(Y\)，使 \(G(x)\le x^\theta\) 在整个 \([Y,Y^{3/2}]\) 上成立，结论不变（[[windowed-landau-criterion]]）。它用 Mellin 变换的高阶导数代替 Landau 定理，有完整的文字证明 {{status:reconstruction}}。于是要证明 RH，只需对每个 \(\varepsilon>0\) 找到任意大的 \(Y\)，使 \(G(x)\le x^{1/2+\varepsilon}\) 在整个窗口上成立；零点关于 \(\tfrac12\) 对称，右边没有零点，左边也就没有。这条路线声称用算术方法给出这样的上界，并对 Dirichlet 特征给出类似的上界 {{status:reconstruction}}；任何数值计算都替代不了它。[下一页](#/ideas-why-hard)讲为什么这一步一直被认为很难，[从 zeta 函数到整个特征族](#/ideas-family)一页讲判据怎样推广到一族特征。
 
 ## 出处
 

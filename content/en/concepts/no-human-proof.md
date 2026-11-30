@@ -8,7 +8,7 @@ Second, the existing reconstructions and guides were all drafted by AI or writte
 
 Third, every text states its own gaps, and none writes the whole argument to the point where a referee could check it line by line independently of the code.
 
-At the same time, the machine check of the whole development is reported to pass by several parties {{status:third-party}}. This raises one of the focal questions of the discussion: how to regard a proof that can be verified by machine but cannot yet be read by anyone.
+At the same time, the machine check of the whole development is reported to pass by several parties. This raises one of the focal questions of the discussion: how to regard a proof that can be verified by machine but cannot yet be read by anyone.
 
 The usual order is: first a paper, which referees understand and accept, and a formalisation, if any, much later. Here the order is reversed: first a machine-checkable proof, and only afterwards attempts to write it up as a paper. A machine check answers “does the written statement have a proof”; it does not answer “why does the proof work, which ideas does it use, what is new”, which only someone who has understood the proof can answer ([[what-a-build-establishes]]). The reconstructions have put the skeleton of the argument and most of its mechanisms into mathematical language, but the deepest parts, several internal packages of the geometric core and the statements without a known reference, still have proofs only in Lean.
 

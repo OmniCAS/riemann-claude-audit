@@ -5,7 +5,7 @@ import { buildGraphModel, neighbourhood, visibleGraph } from "../src/graph-model
 // Two parts; part p1 has chapters a (x, y) and b (z); part p2 has chapter c (u, v).
 const concepts = [
   { id: "x", deps: [] }, { id: "y", deps: ["x"] }, { id: "z", deps: ["y"] },
-  { id: "u", deps: ["x", "z"], status: "paper" }, { id: "v", deps: ["u", "y"], status: "unverified" },
+  { id: "u", deps: ["x", "z"], status: "reconstruction" }, { id: "v", deps: ["u", "y"], status: "statement" },
 ];
 const parts = [
   { id: "p1", chapters: [{ id: "a", sections: ["x", "y"] }, { id: "b", sections: ["z"] }] },
@@ -36,7 +36,7 @@ test("an open part shows its chapters, an open chapter its concepts, inside boxe
 });
 
 test("filters remove concepts from nodes, counts and edges", () => {
-  const graph = visibleGraph(model, { keep: c => c.status !== "unverified" });
+  const graph = visibleGraph(model, { keep: c => c.status !== "statement" });
   assert.equal(graph.nodes.find(n => n.id === "p2").members.length, 1);
   assert.equal(edge(graph, "p1", "p2"), 2);
 });

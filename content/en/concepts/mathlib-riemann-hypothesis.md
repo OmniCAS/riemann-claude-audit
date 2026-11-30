@@ -52,13 +52,13 @@ def RiemannZetaZerosOnLine : Prop :=
   ∀ s : ℂ, riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) → s ≠ 1 → s.re = 1 / 2
 ```
 
-It differs from `RiemannHypothesis` only in notation: arrows instead of anonymous binders, and the cast `(n : ℂ)` written out. This book's solution proves `endgame_zeta_zeros_on_line` simply as `endgame_riemannHypothesis h`, which the kernel accepts, so the two are definitionally equal {{status:certified}}. The development also has a copy of its own, `Claim.Zeta`, and proves `Claim.zeta_iff : Zeta ↔ RiemannHypothesis` by `Iff.rfl` {{status:code-review}}. So the five theorems state only four distinct propositions.
+It differs from `RiemannHypothesis` only in notation: arrows instead of anonymous binders, and the cast `(n : ℂ)` written out. This book's solution proves `endgame_zeta_zeros_on_line` simply as `endgame_riemannHypothesis h`, which the kernel accepts, so the two are definitionally equal. The development also has a copy of its own, `Claim.Zeta`, and proves `Claim.zeta_iff : Zeta ↔ RiemannHypothesis` by `Iff.rfl` {{status:statement}}. So the five theorems state only four distinct propositions.
 
-**Name resolution.** `Main.lean` has no `open` and no namespace; its `RiemannHypothesis` resolves to Mathlib's `_root_.RiemannHypothesis`, and no declaration, `export`, `notation`, `macro` or `syntax` anywhere in the archive introduces an identifier of the same name {{status:code-review}} ([[statement-resolution-check]]).
+**Name resolution.** `Main.lean` has no `open` and no namespace; its `RiemannHypothesis` resolves to Mathlib's `_root_.RiemannHypothesis`, and no declaration, `export`, `notation`, `macro` or `syntax` anywhere in the archive introduces an identifier of the same name {{status:statement}} ([[statement-resolution-check]]).
 
 ## Role in this problem
 
-**The type of (S1) is this definition.** The exact meaning of “the development's claimed RH” is: the archive contains a theorem `riemannHypothesis` whose type is Mathlib's `RiemannHypothesis` and whose proof term is `rhOfAll` {{status:code-review}} ([[final-statement-rh]], [[claimed-theorem]]).
+**The type of (S1) is this definition.** The exact meaning of “the development's claimed RH” is: the archive contains a theorem `riemannHypothesis` whose type is Mathlib's `RiemannHypothesis` and whose proof term is `rhOfAll` {{status:statement}} ([[final-statement-rh]], [[claimed-theorem]]).
 
 **What this book has certified.** In a challenge file that imports only Mathlib, this book states four statements, each with the half-plane non-vanishing as the explicit hypothesis \(h\):
 
@@ -67,9 +67,9 @@ It differs from `RiemannHypothesis` only in notation: arrows instead of anonymou
   1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0
 ```
 
-The comparator confirms that the solution states exactly the challenge statements, that the Lean kernel accepts the proofs, and that the only axioms are `propext`, `Classical.choice`, `Quot.sound` {{status:certified}} ([[endgame-reduction]]). A further Lean file confirms that these four theorems give exactly the archive's five final statements {{status:certified}} ([[endgame-reduction]]). This certifies only the reduction from the deep statement to the final statements; the check holds equally whether the deep statement is true or false.
+The comparator confirms that the solution states exactly the challenge statements, that the Lean kernel accepts the proofs, and that the only axioms are `propext`, `Classical.choice`, `Quot.sound` ([[endgame-reduction]]). A further Lean file confirms that these four theorems give exactly the archive's five final statements ([[endgame-reduction]]). This certifies only the reduction from the deep statement to the final statements; the check holds equally whether the deep statement is true or false.
 
-**What rests on third-party checks only.** The deep statement itself, the archive's `LFunction_ne_zero_of_half_lt_re` ([[zf-statement]]), and with it the five final theorems as a whole: the build of all modules, the module-by-module kernel replay, several independent checkers and `#print axioms` are reported to pass by others {{status:third-party}} ([[third-party-build]], [[independent-checker-results]], [[print-axioms]]). The official kernel's check of the full export was still running in the record cited here {{status:unverified}} ([[official-kernel-pending]]). The comparator configuration this book prepared for the whole development is written but has not been run {{status:unverified}}.
+**What rests on third-party checks only.** The deep statement itself, the archive's `LFunction_ne_zero_of_half_lt_re` ([[zf-statement]]), and with it the five final theorems as a whole: the build of all modules, the module-by-module kernel replay, several independent checkers and `#print axioms` are reported to pass by others ([[third-party-build]], [[independent-checker-results]], [[print-axioms]]). The official kernel's check of the full export was still running in the record cited here {{status:statement}} ([[official-kernel-pending]]). The comparator configuration this book prepared for the whole development is written but has not been run {{status:statement}}.
 
 **So the status of (S1) is “third-party”.** A conclusion carries the weakest label among the steps it depends on: the endgame is certified, the deep statement has third-party checks only, so together they can only be labelled third-party. RH remains an open problem, and what the development offers is a claimed proof.
 

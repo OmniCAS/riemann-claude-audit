@@ -20,14 +20,14 @@ Mathlib 是陈述的公共词汇表。一个形式化陈述的含义取决于它
 
 **本书的依赖声明。** 本仓库 `lean/lakefile.toml` 用一个 `require` 块指定 `name = "mathlib"`、官方仓库与 `rev`，`lean/lake-manifest.json` 记下解析出的提交以及传递依赖 plausible、LeanSearchClient、import-graph 等的提交。
 
-**Mathlib 有什么、没有什么。** 它有 `RiemannHypothesis` 的定义，却没有 Dirichlet \(L\) 函数的广义黎曼猜想的定义；开发在自己的 `Statements.lean` 中用 Mathlib 的 `DirichletCharacter.LFunction` 写出 (S2)–(S4)（[[grh-dirichlet]]、[[main-file]]）{{status:code-review}}。独立编写的猜想陈述库里另有一份 GRH 的陈述（[[formal-conjectures-statements]]）。本书在固定版本中没有找到 Perron 公式与 Landau 关于非负系数的定理（[[perron-formula]]、[[landau-nonnegative-coefficients]]）。
+**Mathlib 有什么、没有什么。** 它有 `RiemannHypothesis` 的定义，却没有 Dirichlet \(L\) 函数的广义黎曼猜想的定义；开发在自己的 `Statements.lean` 中用 Mathlib 的 `DirichletCharacter.LFunction` 写出 (S2)–(S4)（[[grh-dirichlet]]、[[main-file]]）{{status:statement}}。独立编写的猜想陈述库里另有一份 GRH 的陈述（[[formal-conjectures-statements]]）。本书在固定版本中没有找到 Perron 公式与 Landau 关于非负系数的定理（[[perron-formula]]、[[landau-nonnegative-coefficients]]）。
 
 ## 在本问题中的作用
 
-- **同一个提交。** 归档固定的 Mathlib 是官方仓库 tag v4.33.1 对应的提交，传递依赖都指向官方仓库（[[toolchain-mathlib-pin]]、[构建配置](#/build-config)）{{status:code-review}}；本书的 `lean/` 用同一提交 {{status:code-review}}。MIT 的记录称，Mathlib `.olean` 与官方缓存的比对中 \(8{,}322+378\) 个文件逐字节一致 {{status:third-party}}。
-- **最终陈述只用 Mathlib。** 五个最终陈述与 `Statements.lean` 中的四个定义只用 Mathlib 的常量，名字没有被遮蔽（[[statement-resolution-check]]）{{status:code-review}}。
-- **末端证明只用 Mathlib。** 本书的 `Solution/Endgame.lean` 只导入 Mathlib，用到的是十条 Mathlib 事实（[[endgame-reduction]]）；comparator 接受了它（[[endgame-reduction]]）{{status:certified}}。
-- **社区移植版。** 移植版改用 Mathlib v4.36.0，许多名字与 API 已经改变；结论要在新版本上重新核验（[[lean-module-system]]）{{status:third-party}}。
+- **同一个提交。** 归档固定的 Mathlib 是官方仓库 tag v4.33.1 对应的提交，传递依赖都指向官方仓库（[[toolchain-mathlib-pin]]、[构建配置](#/build-config)）{{status:statement}}；本书的 `lean/` 用同一提交 {{status:statement}}。MIT 的记录称，Mathlib `.olean` 与官方缓存的比对中 \(8{,}322+378\) 个文件逐字节一致。
+- **最终陈述只用 Mathlib。** 五个最终陈述与 `Statements.lean` 中的四个定义只用 Mathlib 的常量，名字没有被遮蔽（[[statement-resolution-check]]）{{status:statement}}。
+- **末端证明只用 Mathlib。** 本书的 `Solution/Endgame.lean` 只导入 Mathlib，用到的是十条 Mathlib 事实（[[endgame-reduction]]）；comparator 接受了它（[[endgame-reduction]]）。
+- **社区移植版。** 移植版改用 Mathlib v4.36.0，许多名字与 API 已经改变；结论要在新版本上重新核验（[[lean-module-system]]）。
 
 ## 常见误区
 

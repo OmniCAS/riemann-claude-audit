@@ -34,7 +34,7 @@ The code defines \(\log\Omega\) by the formula of the definition and proves that
 \[
 \frac1{[M:\mathbb Q]}\Bigl(2\log\,[\ell:\mathcal O_Ms]-\sum_{\rho\colon M\to\mathbb C}\log\frac{\pi|\rho(s)|^2}{\operatorname{area}(\Lambda^\rho)}\Bigr)=\log\Omega .
 \]
-The left side is twice the normalised Arakelov degree of \(\ell\) with the metric \(\pi|\rho(s)|^2/\operatorname{area}(\Lambda^\rho)\) at \(\rho\), a mean over all embeddings of the logarithm of a normalised period of the conjugate curves \(\mathbb C/\Lambda^\rho\). The statement holds for every such \(\mathfrak c\) and \(M\), and it is a theorem in the code {{status:code-review}}. Mathematically, the step from a mean over the embeddings of \(M\) to the class mean of (i) is the main theorem of complex multiplication ([[main-theorem-cm]]): conjugating the curve permutes the ideal classes. How the code's proof makes this step has not been read here.
+The left side is twice the normalised Arakelov degree of \(\ell\) with the metric \(\pi|\rho(s)|^2/\operatorname{area}(\Lambda^\rho)\) at \(\rho\), a mean over all embeddings of the logarithm of a normalised period of the conjugate curves \(\mathbb C/\Lambda^\rho\). The statement holds for every such \(\mathfrak c\) and \(M\), and it is a theorem in the code {{status:statement}}. Mathematically, the step from a mean over the embeddings of \(M\) to the class mean of (i) is the main theorem of complex multiplication ([[main-theorem-cm]]): conjugating the curve permutes the ideal classes. How the code's proof makes this step has not been read here.
 
 ## Examples
 

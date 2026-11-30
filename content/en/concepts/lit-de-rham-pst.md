@@ -33,7 +33,7 @@ An extreme case of L43: \(G=\mu_{p^\infty}\), \(G^\vee=\mathbb Q_p/\mathbb Z_p\)
 
 ## Role in this problem
 
-At the twisted places the route lifts cocycles to integral crystalline lattices and uses the de Rham and crystalline properties of Galois representations at \(\ell\); this layer of computation belongs to the Galois side, see [[loss-at-twisted-places]] and [[wach-modules]]. L38 is a field of the automorphy and Galois bundle B2 and of the unitary-group hypothesis bundle B7, and it is used for three items on \(\ell\)-adic realisations of Hecke characters ([[lit-hecke-l-adic-characters]]); L39 and L41 are in the local bundle B6, L40 in B7; L42 is in the arithmetic-geometry bundle B9; L43 is one of the fifteen inputs of the covolume bound ([[open-literature-statements]]). All six are proved outright in the code, without \(O\) ([[literature-module]]) {{status:code-review}}.
+At the twisted places the route lifts cocycles to integral crystalline lattices and uses the de Rham and crystalline properties of Galois representations at \(\ell\); this layer of computation belongs to the Galois side, see [[loss-at-twisted-places]] and [[wach-modules]]. L38 is a field of the automorphy and Galois bundle B2 and of the unitary-group hypothesis bundle B7, and it is used for three items on \(\ell\)-adic realisations of Hecke characters ([[lit-hecke-l-adic-characters]]); L39 and L41 are in the local bundle B6, L40 in B7; L42 is in the arithmetic-geometry bundle B9; L43 is one of the fifteen inputs of the covolume bound ([[open-literature-statements]]). All six are proved outright in the code, without \(O\) ([[literature-module]]) {{status:statement}}.
 
 ## Sources
 

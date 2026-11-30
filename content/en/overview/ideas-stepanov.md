@@ -41,7 +41,7 @@ The optimal \(m=26\) is close to \(\sqrt p=31.8\) and gives \(S\le p/2+80.8\); W
 
 ## What the integers lack
 
-The integers have no Frobenius and no derivative in the arithmetic direction; the announcement puts this as multiplicity being hard to find over the integers, which would amount to differentiating whole numbers. The readings of the route in several reconstructions combine into the dictionary below; everything in the right column is a claim of the route {{status:paper}}:
+The integers have no Frobenius and no derivative in the arithmetic direction; the announcement puts this as multiplicity being hard to find over the integers, which would amount to differentiating whole numbers. The readings of the route in several reconstructions combine into the dictionary below; everything in the right column is a claim of the route {{status:reconstruction}}:
 
 | Stepanov's method on a curve | The route's counterpart over the integers |
 |---|---|
@@ -51,7 +51,7 @@ The integers have no Frobenius and no derivative in the arithmetic direction; th
 | Upper bounds suffice | A one-sided criterion of Landau type |
 | The balance of the multiplicity \(M\approx\sqrt q\) | The balance of the chain length \(m\approx\sqrt x\) |
 
-For the first two rows see [[iterated-lifts-multiplicity-idea]] and [[bost-slope-idea]], for the balance [[three-error-shapes]]; the later page [A chain of theta lifts in place of multiplicity](#/ideas-chain-slopes) is devoted to them. The announcement also mentions a “Stepanov determinant”, and recognises a Siegel-type argument from another piece of work as “Stepanov's argument without multiplicity”; no reconstruction has found the former in the code {{status:unverified}}, and the latter has the announcement as its only source ([[stepanov-determinant-idea]]).
+For the first two rows see [[iterated-lifts-multiplicity-idea]] and [[bost-slope-idea]], for the balance [[three-error-shapes]]; the later page [A chain of theta lifts in place of multiplicity](#/ideas-chain-slopes) is devoted to them. The announcement also mentions a “Stepanov determinant”, and recognises a Siegel-type argument from another piece of work as “Stepanov's argument without multiplicity”; no reconstruction has found the former in the code {{status:statement}}, and the latter has the announcement as its only source ([[stepanov-determinant-idea]]).
 
 > Accounts differ. How literally the analogy should be taken is read differently in the reconstructions. One reading makes it a concrete quantity: composing \(m\) lifts multiplies matrices and adds the exponents of divisibility, which appears in the archive as a factor \(m\) in front of the logarithm of a factorial, a direct analogue of vanishing to order \(m\). Another reading treats it only as an analogy in the strength of the constraints, explicitly declines to identify a lift with a derivative, and stresses that what is needed is a construction that becomes stronger with every repetition, together with a global accounting that limits the number of successes. Both readings agree that the lifts must raise divisibility at a cost below that of raising the degree; otherwise, as with taking powers, nothing is gained.
 

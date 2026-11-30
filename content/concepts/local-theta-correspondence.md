@@ -18,7 +18,7 @@
 
 ## 在本问题中的作用
 
-对这条路线，局部理论在三处出现。第一，代码中稳定范围的提升定理断言：定号酉群 \(U(n)\) 的自守表示有到 \(U(d)\) 的提升，在每个分裂位处两边的局部分量之间有一个来自 Weil 表示的非零映射（[[theta-lift-nonvanishing]]）。这只说 \(\pi_v\otimes\pi'_v\) 是 \(\omega_v\) 的商，比 Howe 对偶的全部内容（不可约与唯一）弱。它的无穷位条件是对最高权的每个坐标 \(\lambda_i\) 都有 \(d+m_W\le2\lambda_i\)（\(m_W\) 是分裂特征在无穷处的指数），与上面紧对偶对的条件相符 {{status:code-review}}。第二，记录的构造用到不分歧的 Howe 对偶来分离泛函（[[separation-of-functionals]]）。第三，沿链的 seesaw 恒等式在分裂位处归结为 \((\mathrm{GL}_a,\mathrm{GL}_b)\) 的线性模型中的局部恒等式（[[seesaw-along-chain]]）。阿基米德的 Howe 对偶与多项式上的 Howe 对偶作为文献定理出现在形式化的文献中（[[lit-metaplectic-representation]]）。
+对这条路线，局部理论在三处出现。第一，代码中稳定范围的提升定理断言：定号酉群 \(U(n)\) 的自守表示有到 \(U(d)\) 的提升，在每个分裂位处两边的局部分量之间有一个来自 Weil 表示的非零映射（[[theta-lift-nonvanishing]]）。这只说 \(\pi_v\otimes\pi'_v\) 是 \(\omega_v\) 的商，比 Howe 对偶的全部内容（不可约与唯一）弱。它的无穷位条件是对最高权的每个坐标 \(\lambda_i\) 都有 \(d+m_W\le2\lambda_i\)（\(m_W\) 是分裂特征在无穷处的指数），与上面紧对偶对的条件相符 {{status:statement}}。第二，记录的构造用到不分歧的 Howe 对偶来分离泛函（[[separation-of-functionals]]）。第三，沿链的 seesaw 恒等式在分裂位处归结为 \((\mathrm{GL}_a,\mathrm{GL}_b)\) 的线性模型中的局部恒等式（[[seesaw-along-chain]]）。阿基米德的 Howe 对偶与多项式上的 Howe 对偶作为文献定理出现在形式化的文献中（[[lit-metaplectic-representation]]）。
 
 ## 出处
 

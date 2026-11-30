@@ -37,7 +37,7 @@ y^{12}|\Delta(iy)|\approx1.79\times10^{-3},\ 1.43\times10^{-2},\ 2.04\times10^{-
 
 ## 在本问题中的作用
 
-尖形式速降，theta 函数只是中等增长，所以尖形式与 theta 函数之积的积分收敛；路线中的 theta 积分、倍化方法与 Rallis 内积公式都要用到这一点（[[lit-siegel-weil-convergent]]、[[rallis-inner-product-formula]]）。迹类性使迹公式的谱一侧有意义（[[pretrace-formula]]）。L149、L150、L151、L161 只在 theta 局部输入束 B8 中；L152 在 B2、B7、B8 中，并用于证明倍化方法 L123；L153 在解析束 B5、B7 与 B8 中；L158 在 B2、B7、B8 中；L146 只用于证明 Gelfand–Kazhdan 定理 L148。八条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:code-review}}。
+尖形式速降，theta 函数只是中等增长，所以尖形式与 theta 函数之积的积分收敛；路线中的 theta 积分、倍化方法与 Rallis 内积公式都要用到这一点（[[lit-siegel-weil-convergent]]、[[rallis-inner-product-formula]]）。迹类性使迹公式的谱一侧有意义（[[pretrace-formula]]）。L149、L150、L151、L161 只在 theta 局部输入束 B8 中；L152 在 B2、B7、B8 中，并用于证明倍化方法 L123；L153 在解析束 B5、B7 与 B8 中；L158 在 B2、B7、B8 中；L146 只用于证明 Gelfand–Kazhdan 定理 L148。八条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:statement}}。
 
 ## 出处
 

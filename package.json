@@ -4,15 +4,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 10369 --strictPort",
-    "dev:plain": "SITE_FORMALIZATION= vite --host 0.0.0.0 --port 10369 --strictPort",
     "check": "node scripts/check-words.mjs && node scripts/check-math.mjs && node scripts/check-content.mjs && node scripts/check_english.mjs && node scripts/check_overview.mjs && node scripts/check-public.mjs && node --test scripts/source-refs.test.mjs scripts/reading-format.test.mjs scripts/route.test.mjs scripts/comments.test.mjs scripts/graph.test.mjs scripts/chatcomment-widget.test.mjs",
-    "build": "npm run check && npm run check:formalization && vite build",
-    "build:plain": "npm run check && SITE_FORMALIZATION= vite build",
-    "check:formalization": "node scripts/check_formalization.mjs && node --test scripts/formalization.test.mjs",
+    "build": "npm run check && vite build",
     "check:english": "node scripts/check_english.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 10369 --strictPort",
-    "papers": "node scripts/sync-papers.mjs",
-    "formalization": "python3 lean/scripts/export_formalization.py"
+    "papers": "node scripts/sync-papers.mjs"
   },
   "dependencies": {
     "cytoscape": "^3.30.0",

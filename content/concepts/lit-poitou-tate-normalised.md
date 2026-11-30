@@ -31,7 +31,7 @@ L48 在 \(F_v=\mathbb Q_p\)（\(p\) 奇）、\(\ell=p\)、\(M=\mu_p\) 时：\(H^
 
 ## 在本问题中的作用
 
-这十二条是路线 Galois 侧的 Selmer 群计算的工具：\(\text{Ш}\) 窗口界的证明把 Tate–Shafarevich 群放进 \(H^2(G_{F,S},\mathbb Z_\ell(e+1))\)，并用 Greenberg–Wiles 公式比较 Selmer 群与其对偶（[[poitou-tate-duality]]、[[selmer-groups]]、[[sha-window-bound-v]]）。它们组成 Galois 上同调束 B3，经非内窥束 B4 进入酉群假设束 B7；L48–L50 还直接是 B7 的字段，L44 与 L53–L55 也在局部束 B6 中。在 (V) 一侧，同一个束又由开像条件的定理构造一次（[[literature-module]]）。十二条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:code-review}}。
+这十二条是路线 Galois 侧的 Selmer 群计算的工具：\(\text{Ш}\) 窗口界的证明把 Tate–Shafarevich 群放进 \(H^2(G_{F,S},\mathbb Z_\ell(e+1))\)，并用 Greenberg–Wiles 公式比较 Selmer 群与其对偶（[[poitou-tate-duality]]、[[selmer-groups]]、[[sha-window-bound-v]]）。它们组成 Galois 上同调束 B3，经非内窥束 B4 进入酉群假设束 B7；L48–L50 还直接是 B7 的字段，L44 与 L53–L55 也在局部束 B6 中。在 (V) 一侧，同一个束又由开像条件的定理构造一次（[[literature-module]]）。十二条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:statement}}。
 
 ## 出处
 

@@ -25,7 +25,7 @@ The principal polarisation of \(E\) corresponds to the line bundle \(L=\mathcal 
 
 ## Role in this problem
 
-This bundle serves the covolume bound for lattices of cusp forms on Shimura varieties ([[cusp-form-covolume-bound]]): unitary Shimura varieties parametrise abelian schemes with extra structure, their de Rham cohomology and Hodge filtration give the Hodge bundle, and deformation theory describes the lifts of these objects along divided-power thickenings ([[shimura-varieties]]). L30 is one of the fifteen inputs of the covolume bound and enters the final implication directly ([[open-literature-statements]]); L27, L28, L31 and L32 are fields of the arithmetic-geometry bundle B9. All six are proved outright in the code, without \(O\) ([[literature-module]]) {{status:code-review}}.
+This bundle serves the covolume bound for lattices of cusp forms on Shimura varieties ([[cusp-form-covolume-bound]]): unitary Shimura varieties parametrise abelian schemes with extra structure, their de Rham cohomology and Hodge filtration give the Hodge bundle, and deformation theory describes the lifts of these objects along divided-power thickenings ([[shimura-varieties]]). L30 is one of the fifteen inputs of the covolume bound and enters the final implication directly ([[open-literature-statements]]); L27, L28, L31 and L32 are fields of the arithmetic-geometry bundle B9. All six are proved outright in the code, without \(O\) ([[literature-module]]) {{status:statement}}.
 
 ## Sources
 

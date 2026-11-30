@@ -20,7 +20,7 @@
 | 3 所证 | con-leche 与 con-ron 的 `--compare` 通过；`lake comparator` 的陈述比对与公理检查在一次运行中通过 | 第三方；`lake comparator` 的内核阶段仍在运行 |
 | 4 内核 | 完整导出被 nanoda、con-leche、con-ron 等独立内核接受，con-agua 接受精简导出；官方内核逐模块重放全部通过 | 第三方；官方默认内核与 paranoid 内核对完整导出仍在运行 |
 
-本书只对末端推导回答了这四问：第一问由读挑战文件回答，第二、三问由本书的 comparator 运行回答 {{status:certified}}；那次运行没有开启第二个内核，所以第四问只由 Lean 默认内核回答（[[endgame-reduction]]）。
+本书只对末端推导回答了这四问：第一问由读挑战文件回答，第二、三问由本书的 comparator 运行回答；那次运行没有开启第二个内核，所以第四问只由 Lean 默认内核回答（[[endgame-reduction]]）。
 
 公告当晚，讨论中的看法是第一、二、四问已经满足，第三问还要等 comparator 的结果；到 11 月 22 日，第三问已由两种独立实现的比对回答，只有打包成一条命令的 `lake comparator` 还没有跑完。
 

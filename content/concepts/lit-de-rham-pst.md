@@ -33,7 +33,7 @@ L43 的一个极端情形：\(G=\mu_{p^\infty}\)，\(G^\vee=\mathbb Q_p/\mathbb 
 
 ## 在本问题中的作用
 
-路线在扭位处把上闭链提升到整的晶体格上，并用 Galois 表示在 \(\ell\) 处的 de Rham 与晶体性质；这一层计算属于 Galois 侧，见 [[loss-at-twisted-places]] 与 [[wach-modules]]。L38 是自守性与 Galois 束 B2 与酉群假设束 B7 的字段，又用于 Hecke 特征 \(\ell\) 进实现的三条（[[lit-hecke-l-adic-characters]]）；L39、L41 在局部束 B6 中，L40 在 B7 中；L42 在算术几何束 B9 中；L43 是协体积界的十五个输入之一（[[open-literature-statements]]）。六条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:code-review}}。
+路线在扭位处把上闭链提升到整的晶体格上，并用 Galois 表示在 \(\ell\) 处的 de Rham 与晶体性质；这一层计算属于 Galois 侧，见 [[loss-at-twisted-places]] 与 [[wach-modules]]。L38 是自守性与 Galois 束 B2 与酉群假设束 B7 的字段，又用于 Hecke 特征 \(\ell\) 进实现的三条（[[lit-hecke-l-adic-characters]]）；L39、L41 在局部束 B6 中，L40 在 B7 中；L42 在算术几何束 B9 中；L43 是协体积界的十五个输入之一（[[open-literature-statements]]）。六条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:statement}}。
 
 ## 出处
 

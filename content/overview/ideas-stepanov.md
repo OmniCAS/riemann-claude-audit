@@ -41,7 +41,7 @@ U(m)=\frac p2+d+\underbrace{\frac{p(d-1)}{2m}}_{A}+\underbrace{\frac{md}{2}}_{B}
 
 ## 整数上缺什么
 
-整数上没有 Frobenius，也没有沿算术方向的求导；公告把这说成“重数在整数上很难找到”，相当于要对整数求导。几份重构对这条路线的读法可以并成下面的对照，右栏都是这条路线的声称 {{status:paper}}：
+整数上没有 Frobenius，也没有沿算术方向的求导；公告把这说成“重数在整数上很难找到”，相当于要对整数求导。几份重构对这条路线的读法可以并成下面的对照，右栏都是这条路线的声称 {{status:reconstruction}}：
 
 | 曲线上的 Stepanov 方法 | 这条路线在整数上的对应 |
 |---|---|
@@ -51,7 +51,7 @@ U(m)=\frac p2+d+\underbrace{\frac{p(d-1)}{2m}}_{A}+\underbrace{\frac{md}{2}}_{B}
 | 只需上界 | Landau 型的单侧判据 |
 | 重数 \(M\approx\sqrt q\) 的平衡 | 链长 \(m\approx\sqrt x\) 的平衡 |
 
-前两行见 [[iterated-lifts-multiplicity-idea]] 与 [[bost-slope-idea]]，平衡见 [[three-error-shapes]]，后面的[用 theta 提升链代替重数](#/ideas-chain-slopes)一页专门讲它们。公告还提到一个“Stepanov 行列式”，并把另一项工作中的一个 Siegel 型论证认作“没有重数的 Stepanov 论证”；前者至今没有哪份重构在代码中找到 {{status:unverified}}，后者只有公告一处来源（[[stepanov-determinant-idea]]）。
+前两行见 [[iterated-lifts-multiplicity-idea]] 与 [[bost-slope-idea]]，平衡见 [[three-error-shapes]]，后面的[用 theta 提升链代替重数](#/ideas-chain-slopes)一页专门讲它们。公告还提到一个“Stepanov 行列式”，并把另一项工作中的一个 Siegel 型论证认作“没有重数的 Stepanov 论证”；前者至今没有哪份重构在代码中找到 {{status:statement}}，后者只有公告一处来源（[[stepanov-determinant-idea]]）。
 
 > 说法不一。这个类比有多字面，各份重构读法不同。一种读法把它落实为具体的量：复合 \(m\) 次提升时矩阵相乘、可除性的指数相加，在归档中表现为一个阶乘对数前的因子 \(m\)，是“消失到 \(m\) 阶”的直接类比。另一种读法只把它当作约束强度上的类比，明确反对把一次提升等同于一次求导，强调需要的是每重复一次就更强的构造，加上一个限制成功次数的全局记账。两种读法都同意：提升必须以低于提高次数的代价提高可除性，否则就像取幂那样毫无收益。
 

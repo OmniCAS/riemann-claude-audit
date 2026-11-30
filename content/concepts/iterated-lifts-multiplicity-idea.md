@@ -18,7 +18,7 @@ N-1\le\ell+\frac{nq}M .
 \[
 x^{1/2-\varepsilon/16}\le m\le2x^{1/2-\varepsilon/16},
 \]
-另外两种误差来自辅助的参数：一种是 \(xm/k\)，要求底端的维数 \(k\) 至少是 \(xm\)，构造中取 \(k\approx x^{9/2+10\varepsilon}\)；另一种由宿主域的大小控制。四种误差都是 \(O(x^{1/2+O(\varepsilon)})\)（[[three-error-shapes]]、[[rank-scale-relation]]）{{status:paper}}。
+另外两种误差来自辅助的参数：一种是 \(xm/k\)，要求底端的维数 \(k\) 至少是 \(xm\)，构造中取 \(k\approx x^{9/2+10\varepsilon}\)；另一种由宿主域的大小控制。四种误差都是 \(O(x^{1/2+O(\varepsilon)})\)（[[three-error-shapes]]、[[rank-scale-relation]]）{{status:reconstruction}}。
 
 指数由代价怎样随 \(m\) 增长决定。若每次提升的代价是 \(x^\delta\) 而不是 \(x^{c\varepsilon}\)，误差 \(x/m+m\,x^\delta\) 在 \(m=x^{(1-\delta)/2}\) 处平衡，只能得到 \((1+\delta)/2\)；\(\delta=\tfrac13\) 给出 \(\tfrac23\)。若归一化后的第二种误差是 \(m^2\) 而不是 \(m\)，\(x/m+m^2\) 在 \(m=x^{1/3}\) 处平衡，同样只得到 \(\tfrac23\)。这个 \(\tfrac23\) 出现在发现过程的记录中（[[announcement-claim]]），论证中没有对应的一步，它不是证明的一部分。代价只随 \(m\) 线性增长，是阿基米德侧要证明的事。
 

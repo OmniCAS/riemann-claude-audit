@@ -24,7 +24,7 @@ function scan(directory) {
     }
   }
 }
-for (const folder of ['content', 'src', 'public', 'formalization', 'lean/docs']) if (fs.existsSync(path.join(root, folder))) scan(path.join(root, folder));
+for (const folder of ['content', 'src', 'public']) if (fs.existsSync(path.join(root, folder))) scan(path.join(root, folder));
 
 // A missing PDF only disables its reader; a PDF whose bytes differ from the record is an error.
 const papers = yaml.load(fs.readFileSync(path.join(root, 'content/papers.yaml'), 'utf8')).papers.filter(paper => paper.file && paper.sha256);

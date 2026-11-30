@@ -51,7 +51,7 @@ Mathlib 的定义用匿名约束 `(_ : P)` 写三个假设，`Statements.lean` �
 
 在代码里，`rhOfAll` 定义在 `src/Supplements/Kernels/MainTheorems.lean`，等于 `Formalism.VW.rh_of_every allChi`：先把唯一的深部陈述 \((\mathrm{ZF}\ast)\) 用于模 \(1\) 的特征，得到 \(\zeta\) 在 \(\operatorname{Re}s>\tfrac12\)、\(s\neq1\) 上无零点，再用函数方程反射到左半平面（[[rh-from-right-half-plane]]）。`allChi` 就是 `src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean` 中的 `UpperTheory.FinalTheorems.everyCharacter`。同一个文件另有一个定理 `UpperTheory.FinalTheorems.riemannHypothesis`，它经由另一条短推导从同一个 `everyCharacter` 得到 Mathlib 的 `RiemannHypothesis`；五个出口不经过它。
 
-状态分两条轴读。从 \((\mathrm{ZF}\ast)\) 到 (S1) 的推导，本书用 comparator 认证过 {{status:certified}}（[[endgame-reduction]]）。(S1) 作为整个开发的定理，只有他人报告的构建与内核检查，所以页头标第三方核验；在书面证明一轴上它是未追踪的 {{status:unverified}}，因为 \((\mathrm{ZF}\ast)\) 还没有完整的书面证明（[[zf-statement]]、[[three-state-summary]]）。
+状态分两条轴读。从 \((\mathrm{ZF}\ast)\) 到 (S1) 的推导，本书用 comparator 认证过（[[endgame-reduction]]）。(S1) 作为整个开发的定理，只有他人报告的构建与内核检查，所以页头标第三方核验；在书面证明一轴上它是未追踪的 {{status:statement}}，因为 \((\mathrm{ZF}\ast)\) 还没有完整的书面证明（[[zf-statement]]、[[three-state-summary]]）。
 
 ## 出处
 

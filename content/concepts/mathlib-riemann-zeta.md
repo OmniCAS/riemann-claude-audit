@@ -41,13 +41,13 @@ Mathlib 不是先定义级数 \(\sum n^{-s}\) 再延拓，而是直接定义延�
 
 **定义上的相等。** 本书在固定的工具链上检查过 `example : riemannZeta = HurwitzZeta.hurwitzZetaEven 0 := rfl`；Mathlib 自己也有 `HurwitzZeta.hurwitzZetaEven_zero : hurwitzZetaEven 0 = riemannZeta := rfl`。
 
-**常用引理。** \(\operatorname{Re}s>1\) 上的级数表示 `zeta_eq_tsum_one_div_nat_cpow`、\(s\neq1\) 处可微 `differentiableAt_riemannZeta`、函数方程 `riemannZeta_one_sub`、Euler 乘积 `riemannZeta_eulerProduct_tprod`、平凡零点 `riemannZeta_neg_two_mul_nat_add_one`、\(\operatorname{Re}s\ge1\) 上不为零 `riemannZeta_ne_zero_of_one_le_re`；它们的数学内容在 [[riemann-zeta-function]] 中讲 {{status:mathlib}}。
+**常用引理。** \(\operatorname{Re}s>1\) 上的级数表示 `zeta_eq_tsum_one_div_nat_cpow`、\(s\neq1\) 处可微 `differentiableAt_riemannZeta`、函数方程 `riemannZeta_one_sub`、Euler 乘积 `riemannZeta_eulerProduct_tprod`、平凡零点 `riemannZeta_neg_two_mul_nat_add_one`、\(\operatorname{Re}s\ge1\) 上不为零 `riemannZeta_ne_zero_of_one_le_re`；它们的数学内容在 [[riemann-zeta-function]] 中讲 {{status:classical}}。
 
 ## 在本问题中的作用
 
-- **(S1) 的 \(\zeta\)。** Mathlib 的 `RiemannHypothesis` 用的就是 `riemannZeta`（[[mathlib-riemann-hypothesis]]）；开发的 (S1) 的类型是这个常量，名字没有被遮蔽（[[final-statement-rh]]、[[statement-resolution-check]]）{{status:code-review}}。由于 \(\zeta(1)\neq0\)，(S1) 中的条件 \(s\neq1\) 不排除任何零点（[[statement-conventions]]）{{status:code-review}}。
-- **末端推导。** 本书的 `endgame_riemannHypothesis` 用 `LFunction_modOne_eq`（模 1 的 \(L\) 函数就是 `riemannZeta`）把半平面非零的假设特化到 \(\zeta\)，再由 `rh_of_right` 借 `riemannZeta_one_sub` 与 `riemannZeta_zero` 反射到左半平面；comparator 接受了这一推导（[[endgame-reduction]]）{{status:certified}}。
-- **解析框架。** 第一部的 \(G\) 在归档中用 Mathlib 的 von Mangoldt 函数与 Euler 常数直接写成（`Formalism.Gz`），\(\zeta\) 本身通过模 1 的 `DirichletCharacter.LFunction` 进入特征族 {{status:code-review}}。
+- **(S1) 的 \(\zeta\)。** Mathlib 的 `RiemannHypothesis` 用的就是 `riemannZeta`（[[mathlib-riemann-hypothesis]]）；开发的 (S1) 的类型是这个常量，名字没有被遮蔽（[[final-statement-rh]]、[[statement-resolution-check]]）{{status:statement}}。由于 \(\zeta(1)\neq0\)，(S1) 中的条件 \(s\neq1\) 不排除任何零点（[[statement-conventions]]）{{status:statement}}。
+- **末端推导。** 本书的 `endgame_riemannHypothesis` 用 `LFunction_modOne_eq`（模 1 的 \(L\) 函数就是 `riemannZeta`）把半平面非零的假设特化到 \(\zeta\)，再由 `rh_of_right` 借 `riemannZeta_one_sub` 与 `riemannZeta_zero` 反射到左半平面；comparator 接受了这一推导（[[endgame-reduction]]）。
+- **解析框架。** 第一部的 \(G\) 在归档中用 Mathlib 的 von Mangoldt 函数与 Euler 常数直接写成（`Formalism.Gz`），\(\zeta\) 本身通过模 1 的 `DirichletCharacter.LFunction` 进入特征族 {{status:statement}}。
 
 ## 常见误区
 

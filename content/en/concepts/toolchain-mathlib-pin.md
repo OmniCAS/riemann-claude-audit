@@ -2,13 +2,13 @@
 
 The archive pins the toolchain to Lean v4.33.1 (released 2026-08-21), and Mathlib to the commit of the official repository that tag v4.33.1 points to; the eight other packages of the manifest point to commits on the main branches, or at a version tag, of their official repositories ([[lake-build-system]], [[build-configuration]]). All the commit hashes are listed in the Sources of [sources, versions and hashes](#/provenance).
 
-Two checks show that these pins are clean {{status:third-party}}. The community repository compared each pin of the manifest with the repository on GitHub: the Mathlib commit is one commit on top of tag v4.33.0 (which is on the main branch) and changes only the toolchain file; the commits of the other packages are all on their main branches. The MIT verification record compared the \(8{,}322+378\) compiled files of Mathlib and its dependencies produced by the build with Mathlib's official cache, and they agree byte for byte. So the Mathlib used in the build is the published version, unaltered; this matters because the final statements use exactly Mathlib's definitions, and the comparator cannot detect an altered Mathlib.
+Two checks show that these pins are clean. The community repository compared each pin of the manifest with the repository on GitHub: the Mathlib commit is one commit on top of tag v4.33.0 (which is on the main branch) and changes only the toolchain file; the commits of the other packages are all on their main branches. The MIT verification record compared the \(8{,}322+378\) compiled files of Mathlib and its dependencies produced by the build with Mathlib's official cache, and they agree byte for byte. So the Mathlib used in the build is the published version, unaltered; this matters because the final statements use exactly Mathlib's definitions, and the comparator cannot detect an altered Mathlib.
 
 On the timeline of the kernel fixes of 2026, v4.33.1 sits in the middle: it contains the kernel fixes made after the bug hunt of summer 2026, but not the runtime fixes of 4.34.1 ([[kernel-soundness-bugs]]).
 
 ### Versions of the checking tools
 
-The tools used by the various checks are of different versions, which needs care in several places {{status:third-party}}:
+The tools used by the various checks are of different versions, which needs care in several places:
 
 1. The export tool lean4export has tag v4.33.0 but must be compiled with v4.33.1, because Lean refuses to read compiled files written by a different build, and the export tool has to read the archive's.
 2. `lake comparator`, its kernel and the checkers released with it belong to v4.36.0; so third parties first build and export under v4.33.1 and then check the export with the tools of v4.36.0.

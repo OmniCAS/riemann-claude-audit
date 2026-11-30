@@ -4,7 +4,7 @@
 
 代码把下面两条陈述写成 Lean 定理：\(\zeta(s)\neq0\) 对 \(\operatorname{Re}s>\tfrac12\)、\(s\neq1\) 成立；对每个 Dirichlet 特征 \(\chi\)，只要 \(\chi\) 不是主特征或 \(s\neq1\)，\(L(s,\chi)\neq0\) 对 \(\operatorname{Re}s>\tfrac12\) 成立。第三方报告，归档在只用三条标准公理的情况下编译通过，并且独立实现的内核接受它的证明。
 
-本书用 comparator 认证的只有末端推导：从对一切 Dirichlet 特征的半平面非零陈述 (ZF*) 推出五个最终定理，只用 Mathlib 中的十条标准事实 {{status:certified}}。(ZF*) 与只对本原特征的 (ZF) 等价，这一步靠非本原特征多出的 Euler 因子不为零，是经典的，不在这次 comparator 核验之内（[[zf-statement]]、[[endgame-reduction]]）。
+本书用 comparator 认证的只有末端推导：从对一切 Dirichlet 特征的半平面非零陈述 (ZF*) 推出五个最终定理，只用 Mathlib 中的十条标准事实。(ZF*) 与只对本原特征的 (ZF) 等价，这一步靠非本原特征多出的 Euler 因子不为零，是经典的，不在这次 comparator 核验之内（[[zf-statement]]、[[endgame-reduction]]）。
 
 论证的其余部分以两种形式存在：约 17.5 万个 Lean 文件，以及几份书面重构，即主线论文、\(\zeta\) 情形导读、代码地图导读、长篇讲解、文献归属笔记与架构导读。每一份只读了代码的一部分，没有一份读完全部；它们都借助 AI 写成，都没有经过审阅。至今没有经人审阅的完整证明（[[no-human-proof]]）。这些页面不说黎曼猜想或广义黎曼猜想有了证明：这条路线声称了它们，这一声称所依靠的是机器接受的 Lean 证明，而它的数学还没有被人完整地写出和检查。
 
@@ -19,11 +19,11 @@
 这一组页面上的状态记号，总是正文中讲同一条陈述的那一页的状态，所以读者在两处看到的是同一个标签。具体地：
 
 - 经典结果标 {{status:classical}}。
-- 在书中有完整证明的陈述，标正文那一页的状态，通常是 {{status:classical}} 或 {{status:paper}}。
-- 在代码中陈述并被使用、书面重构还不完整的陈述，同样标正文那一页的状态。例如 [[sha-window-bound-v]] 标 {{status:unverified}}；惰性素数处修正核的整性、沿链的 seesaw 恒等式、协体积界与近正交标 {{status:paper}}；[[window-inequality]] 与 [[zf-statement]] 标 {{status:unverified}}：它们的 Lean 证明已由他人用独立内核检查过，但书面证明不完整。正文中还没有对应页面的陈述标 {{status:unverified}}；代码中的定义，例如链的提升公式，标 {{status:definition}}。
+- 在书中有完整证明的陈述，标正文那一页的状态，通常是 {{status:classical}} 或 {{status:reconstruction}}。
+- 在代码中陈述并被使用、书面重构还不完整的陈述，同样标正文那一页的状态。例如 [[sha-window-bound-v]] 标 {{status:statement}}；惰性素数处修正核的整性、沿链的 seesaw 恒等式、协体积界与近正交标 {{status:reconstruction}}；[[window-inequality]] 与 [[zf-statement]] 标 {{status:statement}}：它们的 Lean 证明已由他人用独立内核检查过，但书面证明不完整。正文中还没有对应页面的陈述标 {{status:statement}}；代码中的定义，例如链的提升公式，标 {{status:definition}}。
 - 解释与启发式说明不加记号，正文用文字说明。对各份文本说了什么的转述不加记号。最终定理的依赖闭包之外的陈述也不加记号，例如[这一机制给出什么](#/expert-gives)中 \(K\) 理论的那条界：对最终定理的核验不覆盖它。
 
-各个标签的含义与全站相同。{{status:third-party}} 指他人报告的机器检查，例如构建、内核重放与独立检查器，本书没有复现；它说的是 Lean 内核接受了证明，不说有人读懂了其中的数学。{{status:paper}} 指有书面重构给出这一步的论证；这些重构，包括本书自己写出的证明，都没有经人审阅。{{status:certified}} 只出现在末端推导上，指本书自己的 comparator 运行。全站状态按证据由强到弱是认证、第三方核验、代码审查、文字重构、未追踪（[状态标签与读法](#/statuses)）。一个记号只修饰它所在的那一条陈述；一条结论的可靠程度不超过它所用到的最弱的一步。
+各个标签的含义与全站相同。 指他人报告的机器检查，例如构建、内核重放与独立检查器，本书没有复现；它说的是 Lean 内核接受了证明，不说有人读懂了其中的数学。{{status:reconstruction}} 指有书面重构给出这一步的论证；这些重构，包括本书自己写出的证明，都没有经人审阅。 只出现在末端推导上，指本书自己的 comparator 运行。全站状态按证据由强到弱是认证、第三方核验、代码审查、文字重构、未追踪（[状态标签与读法](#/statuses)）。一个记号只修饰它所在的那一条陈述；一条结论的可靠程度不超过它所用到的最弱的一步。
 
 ## 各页的安排
 

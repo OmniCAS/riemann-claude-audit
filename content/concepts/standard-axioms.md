@@ -37,9 +37,9 @@ axiom sound : ∀ {α : Sort u} {r : α → α → Prop} {a b : α}, r a b → Q
 
 ## 在本问题中的作用
 
-- **comparator 的允许列表。** 本书的配置 `lean/comparator/endgame.json` 中 `permitted_axioms` 恰好是这三条；四个末端定理的 `#print axioms` 都是 `[propext, Classical.choice, Quot.sound]`，comparator 也核对了这一点（[[endgame-reduction]]）{{status:certified}}。
-- **归档的五个最终定理。** 第三方报告它们的 `#print axioms` 同样只有这三条（[[print-axioms]]）{{status:third-party}}；静态扫描报告全库没有 `sorry` 与 `axiom` 声明（[[import-closure]]）{{status:third-party}}。
-- **公理之外的问题。** 只用标准公理不说明陈述忠实（[[statement-faithfulness]]），也不回答所需的宇宙强度：Lean 的宇宙层级本身强于 ZFC，这一证明是否真的用到它，尚无定论（[[universes-zfc-strength]]）{{status:unverified}}。
+- **comparator 的允许列表。** 本书的配置 `lean/comparator/endgame.json` 中 `permitted_axioms` 恰好是这三条；四个末端定理的 `#print axioms` 都是 `[propext, Classical.choice, Quot.sound]`，comparator 也核对了这一点（[[endgame-reduction]]）。
+- **归档的五个最终定理。** 第三方报告它们的 `#print axioms` 同样只有这三条（[[print-axioms]]）；静态扫描报告全库没有 `sorry` 与 `axiom` 声明（[[import-closure]]）。
+- **公理之外的问题。** 只用标准公理不说明陈述忠实（[[statement-faithfulness]]），也不回答所需的宇宙强度：Lean 的宇宙层级本身强于 ZFC，这一证明是否真的用到它，尚无定论（[[universes-zfc-strength]]）{{status:statement}}。
 
 ## 常见误区
 

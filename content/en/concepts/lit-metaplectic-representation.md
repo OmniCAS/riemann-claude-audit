@@ -11,14 +11,14 @@ This bundle holds nine items on the Weil representation and Howe duality: real a
 | L136 global Weil representations | a CM extension \(E/F\), a Hermitian space \(X\), a skew-Hermitian space \(W\), Hecke characters with \(\chi_X|_{\mathbb A_F^\times}=\eta^{\dim X}\), \(\chi_W|_{\mathbb A_F^\times}=\eta^{\dim W}\): a Weil representation of \(\mathrm U(X)\times\mathrm U(W)\) exists | B8 | faithful | {{status:classical}} |
 | L137 the Weil datum of a unitary dual pair | for two Hermitian spaces of the route's data and characters with the same restriction conditions, the corresponding Weil representation exists | B5, B7, B8 | special case | {{status:classical}} |
 | L124 polynomial Howe duality | the actions of \((\mathrm{GL}_n(\mathbb C),\mathrm{GL}_{n'}(\mathbb C))\) on \(\mathbb C[M_{n\times n'}]\) and of \((\mathrm U(n),\mathrm U(n'))\) on the corresponding space satisfy Howe duality: a decomposition \(\bigoplus_\lambda V_\lambda\otimes V'_\lambda\) with \(\lambda\mapsto\lambda'\) injective | B8 | faithful | {{status:classical}} |
-| L125 archimedean Howe duality | at the infinite places of a CM extension, strictly increasing chains of "theta subspaces" of the Fock model have bounded length, and the sum of two proper theta subspaces is proper; that is, the big theta lift \(\Theta(\mathbf 1)\) of the trivial representation of the first group has finite length and at most one maximal proper submodule | B8 | special case | {{status:unverified}} |
-| L135 rational invariance of theta functions | for a Weil datum on the route's theta functions (CM elliptic curve, standard lattices): rational points \((\gamma,\gamma')\) of the unitary groups act on theta functions by pullback times \(\prod_\tau\tau(\det\gamma)^{-a_\tau}\tau(\det\gamma')^{-a'_\tau}\), where \(2a_\tau=\varepsilon'n'_\tau-N'\) and \(2a'_\tau=\varepsilon n_\tau+N\) | B8 | bespoke | {{status:unverified}} |
+| L125 archimedean Howe duality | at the infinite places of a CM extension, strictly increasing chains of "theta subspaces" of the Fock model have bounded length, and the sum of two proper theta subspaces is proper; that is, the big theta lift \(\Theta(\mathbf 1)\) of the trivial representation of the first group has finite length and at most one maximal proper submodule | B8 | special case | {{status:statement}} |
+| L135 rational invariance of theta functions | for a Weil datum on the route's theta functions (CM elliptic curve, standard lattices): rational points \((\gamma,\gamma')\) of the unitary groups act on theta functions by pullback times \(\prod_\tau\tau(\det\gamma)^{-a_\tau}\tau(\det\gamma')^{-a'_\tau}\), where \(2a_\tau=\varepsilon'n'_\tau-N'\) and \(2a'_\tau=\varepsilon n_\tau+N\) | B8 | bespoke | {{status:statement}} |
 
 ### Differences from the original statements
 
 L134, L127, L131 and L136 agree with the classical statements; L127 writes the eigenvalue of the Gaussian in squared form, which reflects exactly the sign of the double cover. L126 writes the Schrödinger model only for split \(W\) (\(\mathrm U(\nu,\nu)\)), while such splittings exist for all unitary dual pairs, so it is a special case; L137 is the global Weil representation on the route's data, also a special case. L124 is classical invariant theory, the polynomial form of Howe duality.
 
-L125 is a special case of Howe duality, at the trivial representation of the first group, and L135 a bespoke form, on the route's data, of the classical fact that rational points act on theta functions geometrically; see the two subsections below {{status:code-review}}.
+L125 is a special case of Howe duality, at the trivial representation of the first group, and L135 a bespoke form, on the route's data, of the classical fact that rational points act on theta functions geometrically; see the two subsections below {{status:statement}}.
 
 ### L125: Howe duality for the trivial representation
 
@@ -76,7 +76,7 @@ L124 for \(n=2\), \(n'=1\): the degree-\(k\) part of \(\mathbb C[x_1,x_2]\) is \
 
 ## Role in this problem
 
-The Weil representation is the engine of the route's chain of theta lifts: each lift is a theta integral on a unitary dual pair and needs a global Weil representation and splitting characters ([[weil-representation]], [[global-theta-lift]], [[column-chain]]). All nine items are in the theta local inputs B8, and L137 also in the analytic bundle B5 and the unitary-group hypothesis bundle B7; the consumption lemma of the final implication reads the archimedean Howe duality L125 of B8 directly. All are proved outright in the code, without \(O\) ([[literature-module]]) {{status:code-review}}.
+The Weil representation is the engine of the route's chain of theta lifts: each lift is a theta integral on a unitary dual pair and needs a global Weil representation and splitting characters ([[weil-representation]], [[global-theta-lift]], [[column-chain]]). All nine items are in the theta local inputs B8, and L137 also in the analytic bundle B5 and the unitary-group hypothesis bundle B7; the consumption lemma of the final implication reads the archimedean Howe duality L125 of B8 directly. All are proved outright in the code, without \(O\) ([[literature-module]]) {{status:statement}}.
 
 ## Sources
 

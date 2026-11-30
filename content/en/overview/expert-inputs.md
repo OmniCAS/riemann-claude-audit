@@ -2,7 +2,7 @@ The previous pages leave three things open. The accounting bounds a difference \
 
 ## Host fields: from a difference to a positive combination
 
-Let \(\psi\) be primitive of conductor \(M\) and order \(o\). The construction works over an abelian CM host field \(E\subset\mathbb Q(\zeta_N)\), \(N=\operatorname{lcm}(2^{e+2},M)\,q\,d\), with \(\operatorname{Gal}(E/\mathbb Q)=(\mathbb Z/2)^2\times H\), \([E:\mathbb Q]=4n\) and \(n\approx x^{2+8\varepsilon}\), containing \(\sqrt{-q}\) and \(\sqrt{-d}\). The image \(A_0\) of \(\ker\psi\) in \(H\) is a subgroup of index \(o\), and the characters of \(H\) trivial on \(A_0\) are exactly the powers of \(\psi\) {{status:paper}}.
+Let \(\psi\) be primitive of conductor \(M\) and order \(o\). The construction works over an abelian CM host field \(E\subset\mathbb Q(\zeta_N)\), \(N=\operatorname{lcm}(2^{e+2},M)\,q\,d\), with \(\operatorname{Gal}(E/\mathbb Q)=(\mathbb Z/2)^2\times H\), \([E:\mathbb Q]=4n\) and \(n\approx x^{2+8\varepsilon}\), containing \(\sqrt{-q}\) and \(\sqrt{-d}\). The image \(A_0\) of \(\ker\psi\) in \(H\) is a subgroup of index \(o\), and the characters of \(H\) trivial on \(A_0\) are exactly the powers of \(\psi\) {{status:reconstruction}}.
 
 The inert-prime identity generalises to an exact identity over \(\mathfrak G=\operatorname{Gal}(E/\mathbb Q)=(\mathbb Z/2)^2\times H\). Write \(g=(e_1,e_2,h)\), let \(\Phi=\{e_1=0\}\) (the CM type, \(f=|\Phi|=2|H|\)), and for \(t\in H\) let \(p_t(e_1,e_2,h)=(e_1+1,e_2+1,h+t)\), a bijection from \(\mathfrak G\setminus\Phi\) onto \(\Phi\). For each prime \(p\) let \(\sigma_p\) be its Frobenius and \(I_p\) its inertia group, and for a character \(\xi\) put \(\xi(p^i)=|I_p|^{-1}\sum_{h\in I_p}\xi(i\sigma_p+h)\). For \(\xi\neq1\) let \(G_\xi(y)=\sum_{n\le y}\Lambda(n)\xi(n)(y/n-1)+\ell_\xi\,y\) with constants \(\ell_\xi\) (on the route \(\ell_\xi=\frac{L'}{L}(1,\xi)\)), and let \(G_1=G\). Write \(\chi_C(g)=(-1)^{e_1}\).
 
@@ -13,7 +13,7 @@ Theorem (excess identity). Suppose \(I_p=0\) outside a finite set \(S\cup\{d\}\)
 &\qquad=a\Bigl(\log a-1-\gamma+\ell_{\chi_C}-\frac1f\sum_{\rho\in\Phi}\log w(\rho)\Bigr)+\frac1f\sum_{g\notin\Phi}\sum_\xi\overline{\xi(g)}\,w(p_tg)\,G_\xi\Bigl(\frac a{w(p_tg)}\Bigr),
 \end{aligned}
 \]
-where \(g_i\) is the element of \(i\sigma_d+I_d\) outside \(\Phi\) and \(\xi\) runs over all characters of \(\mathfrak G\). The last term is the excess \(\mathrm{De}(a,t,w)\) {{status:paper}}.
+where \(g_i\) is the element of \(i\sigma_d+I_d\) outside \(\Phi\) and \(\xi\) runs over all characters of \(\mathfrak G\). The last term is the excess \(\mathrm{De}(a,t,w)\) {{status:reconstruction}}.
 
 Proof: for \(g\notin\Phi\) put \(w_g=w(p_tg)\) and \(c_g(n)=|\mathfrak G|^{-1}\sum_\xi\overline{\xi(g)}\xi(n)\). By orthogonality \(c_g(p^i)=|I_p|^{-1}\) if \(g\in i\sigma_p+I_p\) and \(0\) otherwise. For \(p\in S\) the coset lies in \(\Phi\). For the other unramified \(p\) it is the point \(i\sigma_p\), which lies outside \(\Phi\) exactly when \(\sigma_p\notin\Phi\) and \(i\) is odd, since \(\Phi\) has index two. For \(p=d\) exactly one of its two elements, \(g_i\), lies outside \(\Phi\), with weight \(\tfrac12\). So the left side is \(2\sum_{g\notin\Phi}\sum_n\Lambda(n)c_g(n)(a/n-w_g)_+\). Expanding \(c_g\) and using the definitions of \(G_\xi\) and \(G\), the term of \(g\) is \(\frac1f\sum_\xi\overline{\xi(g)}w_gG_\xi(a/w_g)+\frac af\bigl(\log\frac a{w_g}-1-\gamma\bigr)-\frac af\sum_{\xi\neq1}\overline{\xi(g)}\ell_\xi\). Sum over \(g\notin\Phi\). Since \(p_t\) is a bijection onto \(\Phi\), the second terms give \(a(\log a-1-\gamma)-\frac af\sum_\rho\log w(\rho)\). The sum \(\sum_{g\notin\Phi}\overline{\xi(g)}\) vanishes unless \(\xi\) is trivial on \(\Phi\), and equals \(-f\) for \(\xi=\chi_C\), so the third terms give \(a\ell_{\chi_C}\).
 
@@ -23,9 +23,9 @@ Two averages turn the excess into a positive combination. The mean over translat
 \[
 \frac4{3o+1}+\frac3{3o+1}\sum_{\gamma\notin A_0}\xi(\gamma)=\frac4{3o+1}-\frac3{3o+1}=\frac1{3o+1},
 \]
-because the values of \(\xi\) on the \(o\) cosets sum to zero {{status:paper}}.
+because the values of \(\xi\) on the \(o\) cosets sum to zero {{status:reconstruction}}.
 
-So the averaged accounting bounds \(G_{\operatorname{cyc}\psi}(x)\), with the weights of [the inequality to prove](#/expert-criterion), plus the absolute values of a few auxiliary twists \(\xi\,(\cdot/q)^a(\cdot/d)^b\). The tops must also be spread along Frobenius orbits like a random set; this condition can be read in the code and is not yet proved in writing ([[good-host-conditions]]) {{status:unverified}}. No reference has been found for the deduction as a whole, in which the one-sided inequality “divisibility at most size” is turned, through this identity and the two averages, into a one-sided bound for \(G_{\operatorname{cyc}\psi}\) (see the sources).
+So the averaged accounting bounds \(G_{\operatorname{cyc}\psi}(x)\), with the weights of [the inequality to prove](#/expert-criterion), plus the absolute values of a few auxiliary twists \(\xi\,(\cdot/q)^a(\cdot/d)^b\). The tops must also be spread along Frobenius orbits like a random set; this condition can be read in the code and is not yet proved in writing ([[good-host-conditions]]) {{status:statement}}. No reference has been found for the deduction as a whole, in which the one-sided inequality “divisibility at most size” is turned, through this identity and the two averages, into a one-sided bound for \(G_{\operatorname{cyc}\psi}\) (see the sources).
 
 ## The auxiliary pair of primes
 
@@ -35,7 +35,7 @@ The twists must be bounded by \(x^{1/2+\varepsilon}\) at the scale \(x\). For on
 - Square-root bounds. For every auxiliary twist \(\chi\), \(|G^*_\chi(y)|\le y^{1/2+\tau}\) on \([Y,Y^K]\), together with \(|\frac{L'}{L}(1,\chi)|\ll\log Y\).
 - Zero-free boxes. \(L(s,\chi)\neq0\) for \(\operatorname{Re}s>1-\tfrac1{400}\) up to height \(e^{z+z'}\), where \(z'\approx\log d\); these control the tails of the sums beyond \(y^{400}\).
 
-Theorem (good pairs exist). For large \(Y\), all but a proportion at most \(Y^{-\tau}\) of the candidates \(q\) are good, and for each of them all but a proportion at most \(Y^{-\tau}\) of the candidates \(d\) {{status:paper}}. The statement in the code asks only that at least half of the primes in the prescribed ranges and residue classes be good.
+Theorem (good pairs exist). For large \(Y\), all but a proportion at most \(Y^{-\tau}\) of the candidates \(q\) are good, and for each of them all but a proportion at most \(Y^{-\tau}\) of the candidates \(d\) {{status:reconstruction}}. The statement in the code asks only that at least half of the primes in the prescribed ranges and residue classes be good.
 
 The square root comes from a mean square over the family of quadratic twists: an estimate of large-sieve type shows that for most moduli the sums up to \(y\) are about as small as random sums. It does not come from any hypothesis on zeros near the critical line. The inputs are the classical zero-free region, the Landau–Page theorem for the possible exceptional character, a crude zero-density estimate, and primes in progressions to large moduli (input (C7)). The first three are classical. (C7) is needed in a form whose error is relative to a main term containing the exceptional zero; that form has not been found in the literature, and it can be derived from Gallagher's prime number theorem, but the derivation has not been compared line by line with the literature. None of these inputs concerns zeros near the critical line, so the argument is not circular ([[load-bearing-a-twisted-bounds]]).
 
@@ -45,9 +45,9 @@ At a place where the local type of the forms is twisted, the lattices lose integ
 \[
 \sum_w\ell_we_w\,\eta_j(w)\le d_{Z,0}(j)\Bigl(C\bigl(fmb\,L^2+N_c\log^2x\bigr)+V\Bigr),\qquad V=\sum_\ell\log\ell\sum_{1\le e<t}\operatorname{len}\text{Ш}^1_\ell(E,e),
 \]
-where \(\text{Ш}^1_\ell(E,e)\) is the kernel of localisation on \(H^1\bigl(G_{E,S_\ell},\mathbb Q_\ell/\mathbb Z_\ell(-e)\bigr)\) and \(t=\lfloor x^{401}\rfloor\) ([[loss-at-twisted-places]]) {{status:paper}}.
+where \(\text{Ш}^1_\ell(E,e)\) is the kernel of localisation on \(H^1\bigl(G_{E,S_\ell},\mathbb Q_\ell/\mathbb Z_\ell(-e)\bigr)\) and \(t=\lfloor x^{401}\rfloor\) ([[loss-at-twisted-places]]) {{status:reconstruction}}.
 
-Theorem (window bound). For every primitive \(\psi\) and \(0<\varepsilon<\tfrac1{52}\) there are \(J\) and \(X_0\) such that for \(X\ge X_0\) and every good pair at the scale \(X^{1/J}\) there is a window \([Y,Y^2]\subset[X^{1/J},X]\) on which, at every scale \(x\), the groups \(\text{Ш}^1_\ell(E,e)\) are finite and \(V\le\exp(\tfrac12x^\varepsilon)=\sqrt b\), where \(b=e^L\) and \(L=x^\varepsilon\) are the node and the scale parameter of [the accounting](#/expert-accounting) ([[sha-window-bound-v]]) {{status:unverified}}.
+Theorem (window bound). For every primitive \(\psi\) and \(0<\varepsilon<\tfrac1{52}\) there are \(J\) and \(X_0\) such that for \(X\ge X_0\) and every good pair at the scale \(X^{1/J}\) there is a window \([Y,Y^2]\subset[X^{1/J},X]\) on which, at every scale \(x\), the groups \(\text{Ш}^1_\ell(E,e)\) are finite and \(V\le\exp(\tfrac12x^\varepsilon)=\sqrt b\), where \(b=e^L\) and \(L=x^\varepsilon\) are the node and the scale parameter of [the accounting](#/expert-accounting) ([[sha-window-bound-v]]) {{status:statement}}.
 
 This is the announcement's “weakening of Vandiver's conjecture”. It bounds a total length weighted by \(\log\ell\); it is not a vanishing statement, and in absolute terms the bound is large. It is strong in another way: \([E:\mathbb Q]\approx4x^{2+8\varepsilon}\) and the twists go up to \(x^{401}\). The mechanism has three parts.
 
@@ -65,8 +65,8 @@ Two statements control the slopes.
 \[
 -\mu(M_j)\le\sum_\rho(p_j-q_j)\,e_j(\rho)\log\Omega+C\,f\,m\,b\,x^\varepsilon\log\log x ;
 \]
-the target lattice satisfies \(\mu_{\max}(R)\le x^{C_H}b-\operatorname{mean}_v\log\kappa_v\). Both rest on an effective arithmetic Hilbert–Samuel inequality on good deep covers and a lower bound for mean volume slopes that is uniform in the level. The uniformity comes from an exact local identity at good primes that survives a prime cut-off tending to infinity. The lattice-theoretic part is reconstructed; the local Hodge–Tate package PC-1 and the tower package PC-2 have not been read ([[cusp-form-covolume-bound]]) {{status:paper}}.
-- Frame and near-orthogonality. The frame theorem (A3) is slope theory and linear algebra at one place, \(\operatorname{rank}Q\ge(\operatorname{tr}Q)^2/\operatorname{tr}(Q^2)\) plus a layer-cake integration {{status:paper}}. Its hypothesis is a Hilbert–Schmidt near-orthogonality of the Gram operators of Poincaré series of different words, \(\|K_{uu'}\|_{\mathrm{HS}}^2\le(1+\eta_0)d_ud_{u'}/D_*\) with \(\eta_0\le\exp(-x^{\varepsilon/8})\). It is proved by unfolding over double cosets and a pre-trace formula, with the lattice counting in package PC-5, which has not been read ([[near-orthogonality-theorem-s]]) {{status:paper}}.
+the target lattice satisfies \(\mu_{\max}(R)\le x^{C_H}b-\operatorname{mean}_v\log\kappa_v\). Both rest on an effective arithmetic Hilbert–Samuel inequality on good deep covers and a lower bound for mean volume slopes that is uniform in the level. The uniformity comes from an exact local identity at good primes that survives a prime cut-off tending to infinity. The lattice-theoretic part is reconstructed; the local Hodge–Tate package PC-1 and the tower package PC-2 have not been read ([[cusp-form-covolume-bound]]) {{status:reconstruction}}.
+- Frame and near-orthogonality. The frame theorem (A3) is slope theory and linear algebra at one place, \(\operatorname{rank}Q\ge(\operatorname{tr}Q)^2/\operatorname{tr}(Q^2)\) plus a layer-cake integration {{status:reconstruction}}. Its hypothesis is a Hilbert–Schmidt near-orthogonality of the Gram operators of Poincaré series of different words, \(\|K_{uu'}\|_{\mathrm{HS}}^2\le(1+\eta_0)d_ud_{u'}/D_*\) with \(\eta_0\le\exp(-x^{\varepsilon/8})\). It is proved by unfolding over double cosets and a pre-trace formula, with the lattice counting in package PC-5, which has not been read ([[near-orthogonality-theorem-s]]) {{status:reconstruction}}.
 
 ## At a glance
 

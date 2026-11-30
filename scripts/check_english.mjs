@@ -1,9 +1,8 @@
 // Checks the English versions in content/en/ against the Chinese sources: every layer, kind,
 // status, key result and concept named in content/en/registry.yaml exists in
 // content/registry.yaml; every content/en/concepts/<id>.md is a concept; every English guide is a
-// guide; the formalization overlay names existing groups, items and paper items; the English
-// notes of content/en/lean-concepts.yaml exist on the Chinese side; formulas render and [[links]]
-// resolve.
+// guide; formulas render and [[links]]
+// resolve (links to earlier ids go through the registry aliases).
 //
 // Required: an English page for every written Chinese concept page (a concept without a Chinese
 // page needs no English one), an English version of every guide and of the introduction, and
@@ -24,8 +23,9 @@ const errors = [];
 const fail = message => errors.push(message);
 
 const conceptIds = new Set(registry.concepts.map(concept => concept.id));
+const linkable = new Set([...conceptIds, ...Object.keys(registry.aliases ?? {})]);
 const mathPattern = /\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)/g;
-const checkText = (where, text, { itemIds = null } = {}) => {
+const checkText = (where, text) => {
   const source = String(text ?? "");
   for (const match of source.matchAll(mathPattern)) {
     const tex = (match[1] ?? match[2]).trim();
@@ -34,9 +34,7 @@ const checkText = (where, text, { itemIds = null } = {}) => {
   }
   const prose = source.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
   for (const [, id] of prose.matchAll(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g))
-    if (!conceptIds.has(id.trim())) fail(`${where}: [[${id}]] is not a concept`);
-  if (itemIds) for (const [, id] of prose.matchAll(/\(#\/item\/([a-z0-9-]+)\)/g))
-    if (!itemIds.has(id)) fail(`${where}: link to unknown item ${id}`);
+    if (!linkable.has(id.trim())) fail(`${where}: [[${id}]] is not a concept`);
   // Chinese left in an English text (formulas and code removed).
   if (/[一-鿿]/.test(prose.replace(mathPattern, ""))) fail(`${where}: contains Chinese characters`);
 };
@@ -98,46 +96,6 @@ for (const name of englishGuides) {
 }
 for (const name of guides) if (!englishGuides.includes(name)) fail(`content/overview/${name} has no English version content/en/overview/${name}`);
 
-// The formalization registry's English texts (content/en/formalization.yaml, see
-// formalization/english.js) against lean/docs/formalization.json.
-const registryJson = path.join(root, "lean/docs/formalization.json");
-const leanEnglishFile = path.join(root, "content/en/formalization.yaml");
-let leanItems = 0, leanPaper = 0, leanTotal = 0, leanPaperTotal = 0;
-let itemIds = new Set();
-if (existsSync(registryJson)) {
-  const data = JSON.parse(readFileSync(registryJson, "utf8"));
-  itemIds = new Set((data.items ?? []).map(item => item.id));
-  const lean = existsSync(leanEnglishFile) ? yaml.load(readFileSync(leanEnglishFile, "utf8")) ?? {} : {};
-  const groups = new Set((data.groups ?? []).map(group => group.id));
-  const sections = new Set((data.paperSections ?? []).map(section => section.id));
-  const labels = new Set((data.paperItems ?? []).map(entry => entry.label));
-  leanTotal = itemIds.size; leanPaperTotal = labels.size;
-  for (const [id, entry] of Object.entries(lean.groups ?? {})) {
-    if (!groups.has(id)) fail(`formalization groups.${id}: no such group`);
-    for (const key of ["title", "summary"]) checkText(`formalization groups.${id}.${key}`, entry?.[key], { itemIds });
-  }
-  for (const id of Object.keys(lean.sections ?? {})) if (!sections.has(id)) fail(`formalization sections.${id}: no such section`);
-  for (const [id, entry] of Object.entries(lean.items ?? {})) {
-    if (!itemIds.has(id)) fail(`formalization items.${id}: no such item`);
-    for (const key of ["title", "summary", "notes", "paper"]) checkText(`formalization items.${id}.${key}`, entry?.[key], { itemIds });
-    if (entry?.title) leanItems += 1;
-  }
-  for (const [label, entry] of Object.entries(lean.paperItems ?? {})) {
-    if (!labels.has(label)) fail(`formalization paperItems["${label}"]: no such paper item`);
-    for (const key of ["label", "title", "note"]) checkText(`formalization paperItems["${label}"].${key}`, entry?.[key], { itemIds });
-    if (entry?.title) leanPaper += 1;
-  }
-}
-
-// The section "Lean 里怎么表达" (content/en/lean-concepts.yaml): one English note per Chinese note.
-const leanConcepts = load("content/lean-concepts.yaml").concepts ?? {};
-const leanConceptsEnglish = existsSync(path.join(root, "content/en/lean-concepts.yaml")) ? load("content/en/lean-concepts.yaml").concepts ?? {} : {};
-for (const [id, entry] of Object.entries(leanConceptsEnglish)) {
-  if (!leanConcepts[id]?.note) fail(`lean-concepts (English) ${id}: no Chinese note to translate`);
-  checkText(`lean-concepts (English) ${id}`, entry?.note, { itemIds });
-}
-const leanNotes = Object.values(leanConcepts).filter(entry => entry?.note).length;
-
 // Publication notes (content/en/papers.yaml).
 const paperIds = new Set((load("content/papers.yaml").papers ?? []).map(paper => paper.id));
 const englishPapers = existsSync(path.join(root, "content/en/papers.yaml")) ? load("content/en/papers.yaml") : {};
@@ -154,7 +112,6 @@ for (const paper of load("content/papers.yaml").papers ?? []) {
 for (const error of errors) console.error(`error: ${error}`);
 const summaries = Object.values(english.concepts ?? {}).filter(entry => entry?.summary).length;
 console.log(`English: ${summaries}/${conceptIds.size} concept summaries, ${bodies.length}/${conceptIds.size} concept bodies, ` +
-  `${englishGuides.length}/${guides.size} guides, ${leanItems}/${leanTotal} formalization items, ${leanPaper}/${leanPaperTotal} paper items, ` +
-  `${Object.keys(leanConceptsEnglish).length}/${leanNotes} Lean notes, ` +
+  `${englishGuides.length}/${guides.size} guides, ` +
   `${englishSources}/${chineseSources.length} sources, ${errors.length} errors.`);
 process.exit(errors.length ? 1 : 0);

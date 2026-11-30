@@ -22,7 +22,7 @@ L23 在 \(q=8\)、\(a=7\) 时给出最小素数 \(7\le C\cdot8^{A}\)；已知可
 
 ## 在本问题中的作用
 
-Chebotarev 定理在路线的 Galois 侧用来选取具有给定 Frobenius 的素位，例如比较两个 Galois 表示的 Frobenius 特征多项式（[[l-adic-galois-representations]]）。L20、L24 只给出“存在一个素位”，它们是酉群假设束 B7 的字段，B7 的消费者需要的也是这种形式。Linnik 定理是 theta 局部输入束 B8 的字段；宿主域与辅助素数一部也用到算术级数中的小素数（[[linnik-theorem]]）。三条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:code-review}}。
+Chebotarev 定理在路线的 Galois 侧用来选取具有给定 Frobenius 的素位，例如比较两个 Galois 表示的 Frobenius 特征多项式（[[l-adic-galois-representations]]）。L20、L24 只给出“存在一个素位”，它们是酉群假设束 B7 的字段，B7 的消费者需要的也是这种形式。Linnik 定理是 theta 局部输入束 B8 的字段；宿主域与辅助素数一部也用到算术级数中的小素数（[[linnik-theorem]]）。三条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:statement}}。
 
 ## 出处
 

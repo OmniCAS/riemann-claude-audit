@@ -2,7 +2,7 @@
 
 Read backwards from the final statements, the route's argument is a reduction in five layers. Each layer replaces the statement needed by the layer above with a more specific one, and the last layer ends in a few arithmetic inputs.
 
-The first layer is the endgame. Write (ZF) for the statement: for every primitive Dirichlet character \(\psi\) and every \(s\) with \(\operatorname{Re}s>\tfrac12\), \(L(s,\psi)\neq0\), with \(s=1\) excluded when \(\psi\) is the trivial character modulo \(1\), that is, when \(L(s,\psi)=\zeta(s)\); (ZF*) is the same statement for all Dirichlet characters. By the Euler factors, (ZF) and (ZF*) are equivalent; by the functional equations, (ZF*) implies the Riemann Hypothesis and the critical-line statements for Dirichlet L-functions, that is, all the final statements (S1)–(S4). This layer is classical mathematics with complete short proofs; the Lean version of the deduction from (ZF*) to (S1), (S3), (S4) passed a comparator check {{status:certified}}, while the step from (ZF) to (ZF*) is not part of that check.
+The first layer is the endgame. Write (ZF) for the statement: for every primitive Dirichlet character \(\psi\) and every \(s\) with \(\operatorname{Re}s>\tfrac12\), \(L(s,\psi)\neq0\), with \(s=1\) excluded when \(\psi\) is the trivial character modulo \(1\), that is, when \(L(s,\psi)=\zeta(s)\); (ZF*) is the same statement for all Dirichlet characters. By the Euler factors, (ZF) and (ZF*) are equivalent; by the functional equations, (ZF*) implies the Riemann Hypothesis and the critical-line statements for Dirichlet L-functions, that is, all the final statements (S1)–(S4). This layer is classical mathematics with complete short proofs; the Lean version of the deduction from (ZF*) to (S1), (S3), (S4) passed a comparator check, while the step from (ZF) to (ZF*) is not part of that check.
 
 The second layer is the windowed Landau criterion. Let \(\psi\) be a primitive character of order \(o\), let \(K_\psi\) be the set of primitive characters inducing the powers \(\psi^j\) (\(0\le j<o\)), and put
 \[
@@ -14,7 +14,7 @@ The third layer is the accounting and the character averaging. At each scale \(x
 
 The fourth layer is the geometric core: to show that data satisfying (A1)–(A7) exist at every scale of a window. The data are built from a chain of about \(\sqrt x\) theta lifts. What has to be proved is the divisibility at inert primes, the archimedean size of the lifts with an averaged slope inequality, and the seesaw identities that connect the two ends of the chain.
 
-The fifth layer consists of the arithmetic inputs: a uniform bound on windows for the Tate–Shafarevich groups of Tate twists (V), Galois representations attached to automorphic representations over CM fields with their local–global compatibility (LG), a partial local Langlands statement, and a set of statements named after theorems of the literature. For the fourth and fifth layers there are only reconstructions read from the Lean code {{status:unverified}}.
+The fifth layer consists of the arithmetic inputs: a uniform bound on windows for the Tate–Shafarevich groups of Tate twists (V), Galois representations attached to automorphic representations over CM fields with their local–global compatibility (LG), a partial local Langlands statement, and a set of statements named after theorems of the literature. For the fourth and fifth layers there are only reconstructions read from the Lean code {{status:statement}}.
 
 ## Intuition
 

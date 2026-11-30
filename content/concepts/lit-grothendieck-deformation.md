@@ -25,7 +25,7 @@ L28 的五部分是阿贝尔概形 de Rham 上同调的基本性质。它们写�
 
 ## 在本问题中的作用
 
-这一束服务于 Shimura 簇上尖形式格的协体积界（[[cusp-form-covolume-bound]]）：酉 Shimura 簇参数化带附加结构的阿贝尔概形，它们的 de Rham 上同调与 Hodge 滤过给出 Hodge 丛，形变理论描述这些对象在除幂加厚上的提升（[[shimura-varieties]]）。L30 是协体积界的十五个输入之一，直接进入最终蕴含（[[open-literature-statements]]）；L27、L28、L31、L32 是算术几何束 B9 的字段。六条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:code-review}}。
+这一束服务于 Shimura 簇上尖形式格的协体积界（[[cusp-form-covolume-bound]]）：酉 Shimura 簇参数化带附加结构的阿贝尔概形，它们的 de Rham 上同调与 Hodge 滤过给出 Hodge 丛，形变理论描述这些对象在除幂加厚上的提升（[[shimura-varieties]]）。L30 是协体积界的十五个输入之一，直接进入最终蕴含（[[open-literature-statements]]）；L27、L28、L31、L32 是算术几何束 B9 的字段。六条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:statement}}。
 
 ## 出处
 

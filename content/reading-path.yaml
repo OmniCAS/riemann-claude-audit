@@ -71,23 +71,19 @@ steps:
   why:
     zh: Landau 定理：系数符号固定时，第一个奇点在实轴上；判据是它的窗口化。
     en: 'Landau''s theorem: with coefficients of one sign the first singularity is real; the criterion is its windowed form.'
-- id: smoothed-chebyshev-functions
+- id: prime-remainder
   why:
     zh: 论证真正估计的量 \(G_{\zeta}\) 与 \(G_{\chi}\)。
     en: The quantities the argument actually estimates, \(G_{\zeta}\) and \(G_{\chi}\).
-- id: windowed-landau-criterion
+- id: one-sided-criterion
   why:
     zh: 只在稀疏窗口上成立的单侧界已足以排除零点。
     en: A one-sided bound on sparse windows already excludes zeros.
-- id: level
-  why:
-    zh: 对一般的本原 \(\psi\)，要估计的是正组合 \(G_{\Lambda}\)。
-    en: For a general primitive \(\psi\), the quantity to bound is the positive combination \(G_{\Lambda}\).
-- id: main-theorem-analytic
+- id: one-sided-bound
   why:
     zh: 解析框架的结论：窗口界推出 (ZF) 与 (ZF*)。
     en: 'The conclusion of the analytic frame: window bounds imply (ZF) and (ZF*).'
-- id: window-inequality
+- id: main-inequality
   why:
     zh: 剩下要证的就是这条窗口不等式，此后各部都为它服务。
     en: What remains is this window inequality; all later parts serve it.
@@ -127,34 +123,18 @@ steps:
   why:
     zh: 沿秩递增的酉群塔复合 \(m\) 次提升：以链长代替重数。
     en: 'Composing m lifts along a tower of unitary groups: the length of the chain in place of multiplicity.'
-- id: rank-scale-relation
+- id: sizes-of-data
   why:
     zh: 在尺度 \(x\) 处，链长被取为 \(m\asymp x^{1/2-\varepsilon/16}\)。
     en: At the scale x the chain length is taken to be \(m \asymp x^{1/2-\varepsilon/16}\).
-- id: inert-prime-credit
+- id: local-prime-sum-gain
   why:
     zh: 惰性素数处的信用 \(ap/(p^{2}-1)\)：链能产生的正是它。
     en: 'The credit \(ap/(p^{2}-1)\) at an inert prime: exactly what the chain can produce.'
-- id: inert-prime-identity
-  why:
-    zh: 信用对惰性素数求和恰为 \(G-G_{\chi}\) 加主项：格与零点之间的桥。
-    en: 'Summed over inert primes the credits are exactly \(G-G_{\chi}\) plus a main term: the bridge between lattices and zeros.'
-- id: host
-  why:
-    zh: 对一般的特征，二次域换成宿主域，惰性条件换成 Frobenius 条件。
-    en: For general characters the quadratic field is replaced by a host field, the inert condition by a Frobenius condition.
-- id: balance-identity
+- id: main-term-cancellation
   why:
     zh: 同一恒等式在宿主上的一般形式 ASK \(-\) MAIN = De。
     en: The general form of the same identity over a host, ASK \(-\) MAIN = De.
-- id: seven-inequalities
-  why:
-    zh: 七个不等式把可除性与大小变成素数和的上界。
-    en: Seven inequalities turn divisibility and size into a bound for the sum over primes.
-- id: main-term-cancellation
-  why:
-    zh: 主项完全抵消，这是方法能够成立的原因。
-    en: The main terms cancel exactly, which is why the method can work.
 - id: three-error-shapes
   why:
     zh: 误差 x/m 与 \(m\) 在 \(m\approx\sqrt{x}\) 处平衡：指数 1/2 的来源。
@@ -167,15 +147,11 @@ steps:
   why:
     zh: 高为 2 的形式群解释了信用 \(ap/(p^{2}-1)\) 与只出现奇数次幂。
     en: A formal group of height two explains the credit \(ap/(p^{2}-1)\) and why only odd powers occur.
-- id: theta-kernel-integrality-inert
+- id: derivative-count
   why:
     zh: 开发在 theta 核上实现这一可除性（无文献先例）。
     en: The development realises this divisibility on theta kernels (no known precedent).
-- id: valuation-estimate-inert
-  why:
-    zh: 赋值估计给出以信用为主项的整除指数。
-    en: The valuation estimate gives divisibility exponents with the credit as main term.
-- id: hecke-nondegeneracy
+- id: elementary-divisor-theorem
   why:
     zh: 可除性只在子格上成立；损失由 Hecke 算子的非退化控制。
     en: Divisibility holds only on a sublattice; the loss is controlled by non-degeneracy of Hecke operators.
@@ -183,19 +159,11 @@ steps:
   why:
     zh: 大小一侧的线性项：CM 周期中的 \(L'/L(1,\chi)\) 与惰性素数一侧相消。
     en: 'The linear term of the size side: the \(L''/L(1,\chi)\) of the CM period cancels against the inert-prime side.'
-- id: period-map-height
-  why:
-    zh: 周期映射的高度给出 (A4) 中的 \(m\cdot\mathrm{ph}(a)\)。
-    en: The height of the period map gives the term \(m\cdot\mathrm{ph}(a)\) in (A4).
-- id: cusp-form-covolume-bound
-  why:
-    zh: 目标格不能太大：尖点形式格的协体积界。
-    en: 'The target lattice cannot be too large: the covolume bound for lattices of cusp forms.'
-- id: frame-theorem
+- id: second-moment
   why:
     zh: 许多近正交的映射才能控制平均斜率 (A3)。
     en: Only many nearly orthogonal maps control the mean slope (A3).
-- id: near-orthogonality-theorem-s
+- id: near-isometry
   why:
     zh: 近正交来自不同词的 Poincaré 级数（Theorem S）。
     en: The near-orthogonality comes from the Poincaré series of different words (Theorem S).
@@ -207,15 +175,15 @@ steps:
   why:
     zh: 所需的界是 Vandiver 猜想的一个弱形式。
     en: The bound needed is a weak form of Vandiver's conjecture.
-- id: sha-window-bound-v
+- id: odd-class-bound
   why:
     zh: \(\text{Ш}\) 窗口界 (V)：承重点 (D)。
     en: 'The \(\text{Ш}\) window bound (V): load-bearing point (D).'
-- id: weak-local-global-lg
+- id: galois-rep-in-lib
   why:
     zh: (V) 的证明用到的 Galois 表示陈述，是一个弱形式。
     en: The statement on Galois representations used in the proof of (V); it is a weak form.
-- id: partial-llc
+- id: local-langlands-gln
   why:
     zh: 部分局部 Langlands：开发中的局部参数映射不是经典的对应。
     en: 'Partial local Langlands: the map of local parameters in the development is not the classical correspondence.'
@@ -223,7 +191,7 @@ steps:
   why:
     zh: 把链首的周期与链末的可除性联系起来的经典原型。
     en: The classical prototype of the link between the periods at the top of the chain and the divisibility at the bottom.
-- id: seesaw-along-chain
+- id: seesaw-identity
   why:
     zh: 沿整条链的 seesaw 恒等式（各文本在此有出入）。
     en: The seesaw identity along the whole chain (the texts disagree here).
@@ -231,31 +199,7 @@ steps:
   why:
     zh: 选辅助素数要用算术级数中的素数定理。
     en: Choosing the auxiliary primes uses the prime number theorem in progressions.
-- id: window-pair
-  why:
-    zh: 辅助素数对 (q,d) 的同余与大小条件。
-    en: The congruence and size conditions on the auxiliary pair (q, d).
-- id: existence-of-good-pairs
-  why:
-    zh: 均方论证选出好的素数对，无循环：承重点 (A)。
-    en: 'A mean-square argument chooses good pairs, with no circularity: load-bearing point (A).'
-- id: host-field-existence
-  why:
-    zh: 宿主域的构造：表格的列换成 Galois 群。
-    en: 'The construction of the host field: the columns of the table become a Galois group.'
-- id: supply-theorem
-  why:
-    zh: 每个窗口上都有宿主（R5）。
-    en: There are hosts on every window (R5).
-- id: core-inequality
-  why:
-    zh: 从超出量到点上的界（Result 4）：间隙界推出 \(G_{\Lambda}(x)\le x^{1/2+O(\varepsilon)}\)。
-    en: 'From the excess to a bound at a point (Result 4): a bound for the gap gives \(G_{\Lambda}(x) \le x^{1/2+O(\varepsilon)}\).'
-- id: tied-chain-condition
-  why:
-    zh: 联系链条件：记录必须是真实格不变量，全部深度在此（承重点 (C)）。
-    en: 'The tied-chain condition: a record must consist of genuine lattice invariants; all the depth lies here (load-bearing point (C)).'
-- id: deep-statement-route
+- id: argument-architecture
   why:
     zh: 各部怎样合起来得到 (ZF) 与深部陈述，回到起点。
     en: How the parts combine to give (ZF) and the deep statement, back to the start.

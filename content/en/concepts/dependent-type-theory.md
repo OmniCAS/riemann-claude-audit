@@ -46,7 +46,7 @@ The return type `Fin (n + 1)` of the first line depends on the input `n`; the se
 
 - **The final statements are such types.** All five final statements are propositions of this type theory, that is terms of type `Prop`; for example Mathlib's `RiemannHypothesis : Prop` ([[mathlib-riemann-hypothesis]]). “The development proves (S1)” means precisely: the environment contains a term whose type is this proposition ([[propositions-as-types]]).
 - **The kernel checks exactly these rules.** The [[lean-kernel|kernel]] checks, declaration by declaration, that each term has the claimed type under these rules. The only assumptions beyond the rules are the [[standard-axioms|three standard axioms]], and `#print axioms` lists any additional one.
-- **The question of strength.** A type theory of this kind with a universe hierarchy is roughly ZFC plus a sequence of inaccessible cardinals; whether this development really needs universes, and whether it could be carried out in ZFC, is unsettled in the discussion ([[universes-zfc-strength]]) {{status:unverified}}.
+- **The question of strength.** A type theory of this kind with a universe hierarchy is roughly ZFC plus a sequence of inaccessible cardinals; whether this development really needs universes, and whether it could be carried out in ZFC, is unsettled in the discussion ([[universes-zfc-strength]]) {{status:statement}}.
 
 ## Common pitfalls
 

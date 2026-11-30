@@ -26,7 +26,7 @@ since the two columns \((1+i,1)\) and \((-1,1-i)\) both have Hermitian length \(
 
 ## Role in this problem
 
-The Hermitian spaces of the route all live over CM fields; the Hasse principle and Landherr's theorem reduce their isomorphism classes to the discriminants at finite places and the signatures at infinite places, a basic tool for the definite spaces of the chain and for Hermitian lattices ([[hermitian-forms-local-global]], [[genus-and-class]], [[hermitian-lattices]]). L6 and L7 are fields of the theta local inputs B8; L9 is a field of the arithmetic-geometry bundle B9 and enters through the covolume bound. All three are proved outright in the code, without \(O\) ([[literature-module]]) {{status:code-review}}.
+The Hermitian spaces of the route all live over CM fields; the Hasse principle and Landherr's theorem reduce their isomorphism classes to the discriminants at finite places and the signatures at infinite places, a basic tool for the definite spaces of the chain and for Hermitian lattices ([[hermitian-forms-local-global]], [[genus-and-class]], [[hermitian-lattices]]). L6 and L7 are fields of the theta local inputs B8; L9 is a field of the arithmetic-geometry bundle B9 and enters through the covolume bound. All three are proved outright in the code, without \(O\) ([[literature-module]]) {{status:statement}}.
 
 ## Sources
 

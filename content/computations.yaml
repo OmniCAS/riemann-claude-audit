@@ -7,367 +7,217 @@
 #             Sources (names, titles, locations) only in `sources`, never in these texts.
 #   script:   the command, run from the repository root; output: the file holding its output.
 #   concepts: concept ids (content/registry.yaml); sources: [{id: <content/papers.yaml id>, at: <location>}].
+
 computations:
-  - id: zeta-zeros-1000
-    part: part-statement
-    title: "\\(\\zeta\\) 在高度 1000 以下的零点都在临界线上"
-    claim: "临界带 \\(0<\\operatorname{Re}s<1\\) 中虚部在 \\((0,1000]\\) 内的零点都在 \\(\\operatorname{Re}s=\\tfrac12\\) 上，并且都是单零点。"
-    scale: "\\(0<\\operatorname{Im}s\\le1000\\) 的全部 649 个零点；Hardy 函数在 \\([0,1000]\\) 上取 100,000 个格点。"
-    method: "Hardy 函数 \\(Z(t)=e^{i\\vartheta(t)}\\zeta(\\tfrac12+it)\\) 是实值函数，它的每一次变号都是线上的一个零点。在步长 0.01 的格点上数变号，再与另一种方法得到的个数比较：mpmath 的 `nzeros(1000)` 用 Gram 点与 Turing 方法数整个临界带中高度 1000 以下的零点。两种计数相等，就说明带内的零点都在线上；单零点是因为每个变号区间只含一个零点。mpmath，15 位有效数字。"
-    result: "变号 649 次，`nzeros(1000)` 也是 649。主项 \\(\\vartheta(1000)/\\pi+1\\approx648.62\\)，所以 \\(S(1000)\\approx0.38\\)。相邻零点的最小间距约 0.310（在 \\(t\\approx750.66\\) 与 \\(750.97\\) 之间），远大于格点步长。前三个零点的虚部是 14.13472514…、21.02203964…、25.01085758…，最高的一个约 999.79。"
-    meaning: "高度 1000 以下没有偏离临界线的零点，这是 RH 的一个有限片段，也让 [[critical-strip-line]] 与 [[zero-counting-riemann-von-mangoldt]] 中的量有了具体大小。这一事实早已被带误差控制的计算验证到高得多的高度；这里的计算是浮点的，不是区间算术，与这份开发的论证无关，也不是 RH 的证据。"
-    script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/zeta_zeros.py 1000 0.01"
-    output: scripts/computations/out/zeta_zeros.txt
-    figure: figures/hardy-z.svg
-    figure_caption: "Hardy 函数 \\(Z(t)\\) 在 \\(0\\le t\\le60\\) 上的图像；每次变号是临界线上的一个零点（橙点是前十个零点 \\(\\tfrac12+i\\gamma\\)）。"
-    concepts: [riemann-hypothesis, critical-strip-line, zero-counting-riemann-von-mangoldt, riemann-zeta-function]
-
-  - id: functional-equations
-    part: part-statement
-    title: "函数方程、Gauss 和与正交关系：模不超过 30 的全部特征"
-    claim: "\\(\\xi(s)=\\tfrac12s(s-1)\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)\\) 满足 \\(\\xi(s)=\\xi(1-s)\\)；对模 \\(q\\) 的本原特征 \\(\\chi\\)（\\(\\chi(-1)=(-1)^a\\)），\\(|\\tau(\\chi)|^2=q\\)，并且 \\(\\Lambda(s,\\chi)=(q/\\pi)^{(s+a)/2}\\Gamma(\\tfrac{s+a}2)L(s,\\chi)\\) 满足 \\(\\Lambda(s,\\chi)=\\dfrac{\\tau(\\chi)}{i^a\\sqrt q}\\Lambda(1-s,\\bar\\chi)\\)；两条正交关系；模 \\(q\\) 的本原特征有 \\(\\sum_{d\\mid q}\\mu(q/d)\\varphi(d)\\) 个；\\(\\zeta(-2n)=0\\)，\\(\\zeta(1-2n)=-B_{2n}/(2n)\\)，\\(\\zeta(0)=-\\tfrac12\\)。"
-    scale: "模 \\(q\\le30\\) 的全部 278 个特征，其中非平凡的本原特征 167 个；函数方程在 501 个随机点上检验（每个本原特征 3 个，\\(-1\\le\\operatorname{Re}s\\le2\\)，\\(|\\operatorname{Im}s|\\le20\\)）；\\(\\xi\\) 在 50 个随机点上；\\(n=1,\\dots,30\\)。"
-    method: "特征按 \\((\\mathbb Z/q)^\\times\\) 的结构逐个素数幂构造，相位是精确的有理数。本原性按定义判断：对每个真因子 \\(d\\mid q\\)，特征在 \\(n\\equiv1\\pmod d\\) 的单位上不全为 1。\\(L\\) 函数由 mpmath 经 Hurwitz \\(\\zeta\\) 求值，30 位有效数字。"
-    result: "本原特征的个数对每个 \\(q\\le30\\) 都与公式相符。正交关系的最大误差 \\(4\\times10^{-30}\\)；\\(\\bigl||\\tau(\\chi)|^2-q\\bigr|\\) 最大 \\(2\\times10^{-29}\\)；函数方程的最大相对误差 \\(3\\times10^{-30}\\)；\\(\\xi(s)=\\xi(1-s)\\) 的最大相对误差 \\(2\\times10^{-30}\\)；\\(\\zeta(-2n)\\) 为 0，\\(\\zeta(1-2n)=-B_{2n}/(2n)\\) 对 \\(n\\le30\\) 成立。全部误差都在 \\(10^{-20}\\) 以内。"
-    meaning: "第一部写下的函数方程、根数 \\(\\tau(\\chi)/(i^a\\sqrt q)\\) 的归一化与 \\(\\Gamma\\) 因子没有抄错符号或因子。末端推导正是用函数方程把 \\(\\operatorname{Re}s>\\tfrac12\\) 上的非零性搬到 \\(\\operatorname{Re}s<\\tfrac12\\)（[[endgame-reduction]]）。这些都是经典定理；计算只核对式子的写法。"
-    script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/dirichlet_checks.py fe 30"
-    output: scripts/computations/out/dirichlet_fe.txt
-    concepts: [functional-equation-zeta, completed-zeta, trivial-zeros, functional-equation-dirichlet, completed-dirichlet-l-function, gauss-sum, character-orthogonality, primitive-character-conductor]
-
-  - id: zero-free-boxes
-    part: part-statement
-    title: "小模数的 \\(L\\) 函数在临界线右侧的方盒中没有零点"
-    claim: "对 \\(\\zeta\\) 与模 \\(3\\le q\\le13\\) 的每个非平凡本原特征 \\(\\chi\\)，\\(L(s,\\chi)\\) 在方盒 \\([0.51,3]\\times[-30,30]\\) 中没有零点。"
-    scale: "\\(\\zeta\\) 与模 3 到 13 的全部 37 个非平凡本原特征，共 38 个函数；每个方盒的高度范围是 \\([-30,30]\\)；边界上共计算了 227,088 个函数值。"
-    method: "辐角原理：沿方盒的边界追踪 \\(\\arg f\\)，绕数就是盒中零点的个数；\\(\\zeta\\) 取 \\(f(s)=(s-1)\\zeta(s)\\) 以去掉极点。步长自适应，保证每一步辐角的变化小于 0.4，并记录边界上 \\(|f|\\) 的最小值。作为对照，同一个程序在包含临界线的方盒 \\([0.49,3]\\times[-30,30]\\) 中数出线上的零点，说明它确实看得见零点。mpmath，15 位有效数字。"
-    result: "38 个函数在 \\([0.51,3]\\times[-30,30]\\) 中的零点个数全是 0，绕数离最近整数的距离不超过 \\(6\\times10^{-14}\\)。包含临界线的方盒中共数出 998 个零点：\\(\\zeta\\) 是 6 个（\\(\\pm14.13\\)、\\(\\pm21.02\\)、\\(\\pm25.01\\)），各个 \\(L\\) 函数在 16 到 31 个之间。边界上 \\(|f|\\) 的最小值约为 0.011。"
-    meaning: "这是开发的深部陈述（[[zf-statement]]：\\(\\operatorname{Re}s>\\tfrac12\\) 中不为零）在有限方盒中的数值样本。盒子之外的高度、\\(0.5<\\operatorname{Re}s<0.51\\) 的窄条和更大的模数都没有覆盖。它让陈述的含义具体化，不检验开发的任何一步，也不是 GRH 的证据：这个范围内的 GRH 早已被严格的计算验证过。"
-    script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/dirichlet_checks.py boxes 13 30"
-    output: scripts/computations/out/dirichlet_boxes.txt
-    figure: figures/l-functions-line.svg
-    figure_caption: "\\(|L(\\tfrac12+it,\\chi)|\\) 在 \\(0\\le t\\le30\\) 上，\\(\\chi\\) 取模 4、模 5（实）与模 3 的本原特征：降到 0 的地方就是临界线上的零点。"
-    concepts: [grh-dirichlet, zf-statement, dirichlet-l-function, zf-statement]
-
-  - id: g-function-bound
-    part: part-statement
-    title: "\\(G(x)\\) 的归一化大小：算到 \\(x=10^7\\)"
-    claim: "设 \\(G(x)=\\sum_{n\\le x}\\Lambda(n)(x/n-1)-x\\log x+(1+\\gamma)x\\)，\\(T(x)=\\sum_{k\\ge1}x^{-2k}/\\bigl(2k(2k+1)\\bigr)\\)（平凡零点的贡献），\\(R(x)=\\bigl(G(x)-\\log2\\pi+T(x)\\bigr)/\\sqrt x\\)。若 RH 成立，则对一切 \\(x\\ge1\\) 有 \\(|R(x)|\\le c=2+\\gamma-\\log4\\pi\\approx0.04619\\)。"
-    scale: "\\(2\\le x\\le10^7\\) 的全部整数，以及 \\(G\\) 在每个整数区间内部的极大点，共 10,010,443 个点。"
-    method: "显式公式给出 \\(G(x)=\\log2\\pi-\\sum_\\rho x^\\rho/\\bigl(\\rho(\\rho-1)\\bigr)-T(x)\\)；RH 下 \\(|\\rho(\\rho-1)|=|\\rho|^2\\)，而 \\(\\sum_\\rho|\\rho|^{-2}=2+\\gamma-\\log4\\pi\\)，这就是界 \\(c\\)。筛出 \\(10^7\\) 以内的素数幂，按定义累加（补偿求和）。\\(G\\) 在相邻整数之间是凹函数，所以最小值在整数点上；内部的极大点若存在，就在 \\(x=e^{A(n)+\\gamma}\\)，其中 \\(A(n)=\\sum_{m\\le n}\\Lambda(m)/m\\)，也一并计算。双精度浮点。"
-    result: "最大值 \\(R(3100)=0.01867\\)，最小值 \\(R(319439)=-0.02268\\)；\\(\\max|R|\\) 只有界 \\(c\\) 的 49%。顺带 \\(\\psi(10^7)/10^7=0.99985\\)。"
-    meaning: "带窗口的 Landau 判据要的是 \\(G(x)\\le Cx^{1/2+\\varepsilon}\\) 这样的单侧上界（[[windowed-landau-criterion]]、[[window-inequality]]）；这里看到的是这个量的实际大小：在算到的范围内它远在界内，与 RH 在这个范围内成立一致。它重复了主线论文的数值图，并把范围推到 \\(10^7\\)；它不检验开发，也代替不了对一切 \\(x\\) 的上界。"
-    script: "python3 -I scripts/computations/landau_g.py 10000000"
-    output: scripts/computations/out/landau_g.txt
-    figure: figures/g-normalised.svg
-    figure_caption: "\\(R(x)=(G(x)-\\log2\\pi+T(x))/\\sqrt x\\) 在 \\(10\\le x\\le10^7\\) 上（对数横轴，约 2,500 个取样点），虚线是 RH 下的界 \\(\\pm(2+\\gamma-\\log4\\pi)\\)。"
-    concepts: [smoothed-chebyshev-functions, chebyshev-normalisation-heuristic, explicit-formula, windowed-landau-criterion, window-inequality]
-    sources:
-      - {id: paper-adriazola-route, at: "§2.6 与 Figure 1（用 \\(2\\cdot10^6\\) 以内的素数画出同一个量）"}
-
-  - id: landau-toy
-    part: part-statement
-    title: "带窗口 Landau 判据的玩具例子：实零点 \\(s=\\tfrac34\\)"
-    claim: "对 \\(f(s)=1-2^{3/4-s}\\)，\\(G_f(x)=\\log2\\bigl(\\sum_{k\\ge1,\\,2^k\\le x}2^{3k/4}+x\\sum_{2^k>x}2^{-k/4}\\bigr)\\) 处处为正；\\(G_f(x)/x^{3/4}\\) 在 \\(\\log_2x\\) 上（渐近地）以 1 为周期，取值在 5.31 与 5.37 之间，平均值是实零点处的留数 \\(1/(\\tfrac34\\cdot\\tfrac14)=\\tfrac{16}3\\)。"
-    scale: "一个周期 \\([2^{40},2^{41}]\\)，在 \\(\\log_2x\\) 上取 200,000 步；闭式与定义式在 3 个点上对照。"
-    method: "按定义 \\(G_f(x)=\\sum_{n\\le x}b_n(x/n-1)+x\\,\\tfrac{f'}{f}(1)\\)（\\(-f'/f(s)=\\sum_kb_{2^k}2^{-ks}\\)，\\(b_{2^k}=-2^{3k/4}\\log2\\)）直接求和，与闭式比较；在一个周期上用梯形法求 \\(\\log_2x\\) 上的平均值。双精度浮点。"
-    result: "闭式与定义式一致（相对差小于 \\(10^{-14}\\)）。最小值 5.313387，最大值 5.373232，平均值 5.333333，与 \\(16/3\\) 相符；处处为正。"
-    meaning: "系数 \\(b_n\\) 全是负的，\\(G_f\\) 却处处为正并且像 \\(x^{3/4}\\) 那样增长：起作用的是实零点处留数的符号，不是系数的符号（[[windowed-landau-criterion]]）。所以对任何 \\(\\theta<\\tfrac34\\)，上界 \\(G_f(x)\\le Cx^\\theta\\) 在足够远的每个窗口上都不成立，与判据一致。这是对 [[windowed-landau-criterion]] 一页中例子的数值核对。"
-    script: "python3 -I scripts/computations/landau_toy.py"
-    output: scripts/computations/out/landau_toy.txt
-    figure: figures/landau-toy.svg
-    figure_caption: "\\(G_f(x)/x^{3/4}\\) 在三个周期 \\(2^{40}\\le x\\le2^{43}\\) 上：以 \\(\\log_2x\\) 为周期地在 5.31 与 5.37 之间摆动，平均值是实零点处的留数 \\(16/3\\)。"
-    concepts: [windowed-landau-criterion, landau-nonnegative-coefficients, windowed-landau-criterion]
-
-  - id: hasse-weil
-    part: part-origins
-    title: "有限域上曲线的点数与 Hasse–Weil 界"
-    claim: "椭圆曲线 \\(y^2=x^3+ax+b\\)：\\(a_p=p+1-\\#E(\\mathbb F_p)\\) 满足 \\(a_p^2\\le4p\\)，并且每个整数 \\(|t|\\le2\\sqrt p\\) 都是某条曲线的 \\(a_p\\)；亏格 2 的曲线 \\(y^2=f(x)\\)（\\(\\deg f=5\\)）：\\((\\#C(\\mathbb F_p)-p-1)^2\\le16p\\)；Weil 对特征和的界：\\(f\\) 无平方因子、次数为 \\(d\\) 时 \\(\\bigl|\\sum_{x\\in\\mathbb F_p}\\bigl(\\tfrac{f(x)}p\\bigr)\\bigr|\\le(d-1)\\sqrt p\\)。"
-    scale: "椭圆曲线：\\(5\\le p<200\\) 的每个素数上的全部 \\(y^2=x^3+ax+b\\)（\\(4a^3+27b^2\\neq0\\)），共 560,830 条；亏格 2：100 到 2000 之间的 24 个素数上各 20 条随机曲线，共 480 条；Weil 界：同样 24 个素数上，次数 3 到 8 各 20 个随机的无平方因子多项式，共 2880 个。"
-    method: "点数由 Legendre 符号表精确累加；界在平方之后作为整数不等式精确检查；无平方因子由 \\(\\gcd(f,f')=1\\) 判断。随机多项式由固定的伪随机数生成，可以重复。"
-    result: "全部满足各自的界。\\(|a_p|/(2\\sqrt p)\\) 的最大值是 0.9976；每个素数上，\\([-2\\sqrt p,2\\sqrt p]\\) 中的每个整数都作为某条曲线的 \\(a_p\\) 出现。亏格 2 的比值 \\(|\\#C-p-1|/(4\\sqrt p)\\) 最大是 0.760；Weil 界的比值 \\(|S|/((d-1)\\sqrt p)\\) 在次数 3 到 8 上的最大值依次是 0.950、0.683、0.760、0.541、0.681、0.456。"
-    meaning: "误差确实是 \\(\\sqrt p\\) 的量级，不会更小：\\(|a_p|/(2\\sqrt p)\\) 的最大值接近 1。所以 Stepanov 方法中取重数 \\(M\\approx\\sqrt q\\) 的平衡给出的指数 \\(\\tfrac12\\) 是误差的真实大小，不是方法的损耗（[[stepanov-method]]、[[stepanov-determinant-idea]]）。主线论文把有限域上的这个证明当作整条路线的模型，并在那里用算出的点数对照定理。"
-    script: "python3 -I scripts/computations/hasse_weil.py 200"
-    output: scripts/computations/out/hasse_weil.txt
-    figure: figures/sato-tate.svg
-    figure_caption: "\\(\\mathbb F_{199}\\) 上全部 39,402 条椭圆曲线的 \\(a_p/2\\sqrt p\\) 的分布（每两个相邻的 \\(a_p\\) 值一格），与 Sato–Tate 密度 \\(\\tfrac2\\pi\\sqrt{1-t^2}\\) 对照；固定一个素数时只是近似，起伏来自类数。"
-    concepts: [hasse-weil-bound, weil-bound-character-sums, stepanov-method, weil-conjectures, stepanov-determinant-idea]
-    sources:
-      - {id: paper-adriazola-route, at: "§3.1 与 Figure 2（定理与算出的点数对照）"}
-
-  - id: stepanov-count
-    part: part-origins
-    title: "Stepanov 的辅助函数：在小曲线上构造并检验"
-    claim: "Stepanov 方法的两种形式在具体曲线上确实给出所说的对象。(1) 对 \\(y^2=f(x)\\)，\\(f=x^3+x+1\\)，\\(p=53,101\\)：线性方程组有非零解，多项式 \\(F=\\sum_j(r_j+s_jg)X^{jp}\\)（\\(g=f^{(p-1)/2}\\)）不为零，在每个使 \\(f(x)\\) 为非零平方的 \\(x\\) 处至少有 \\(M=\\lfloor\\sqrt p\\rfloor\\) 重零点，所以 \\(M\\cdot\\#S_f\\le\\deg F\\)。(2) Bombieri 的形式，\\(\\mathbb F_{25}\\) 上的 \\(y^2=x^3+x+1\\) 与 \\(\\mathbb F_{121}\\) 上的 \\(y^2=x^5+x+1\\)：比较映射 \\(\\delta\\) 的核非零，\\(h=\\sum_ia_ib_i^{q/M}\\) 在每个仿射有理点处为零，\\(N-1\\) 不超过 \\(h\\) 在无穷远点的极点阶，后者不超过 \\(\\ell+nq/M\\)。(3) 第 (1) 部分第四步的界 \\(\\bigl(K-1+cd+(J-1)p\\bigr)/M\\) 作为消失阶 \\(M\\) 的函数，在 \\(M\\approx\\sqrt p\\) 附近取最小值。(4) 取第五步的参数，这个界对每个素数都不小于真实的 \\(\\#S_f\\)。"
-    scale: "(1) 两个素数：\\(p=53\\)（250 个未知数，245 个条件）与 \\(p=101\\)（686 个未知数，640 个条件）；(2) 亏格 1 与亏格 2 各一条曲线（28 与 126 个未知数）；(3) \\(p=10007\\)，\\(M\\) 从 2 到 2999；(4) 同一条曲线 \\(y^2=x^3+x+1\\) 在 \\(144<p<20000\\) 的全部 2228 个素数上的真实 \\(\\#S_f\\) 与定理的界。"
-    method: "有限域上的精确运算，只用 Python 标准库，没有随机性。(1) 按第五步的参数取 \\(M=\\lfloor\\sqrt p\\rfloor\\)，\\(K=\\lfloor(p-d+1)/2\\rfloor\\)，\\(J\\) 取最小可行值，列出要求 \\(T_k\\equiv0\\)（\\(k<M\\)）的线性条件，用 Gauss 消元求核向量，展开 \\(F\\)，再对每个 \\(x\\in S_f\\) 反复除以 \\(X-x\\) 数出重数。(2) \\(\\mathbb F_{p^2}=\\mathbb F_p[t]/(t^2-n)\\)，\\(n\\) 为非平方；函数写成 \\(A(x)+B(x)y\\)，用 \\(y^2=f(x)\\) 约化；\\(L(k)\\) 以单项式 \\(x^iy^j\\)（\\(j\\le1\\)，极点阶 \\(2i+(2g+1)j\\le k\\)）为基；求出 \\(\\delta\\) 的核后用 Frobenius 构造 \\(h\\)，在全部 \\(\\mathbb F_q\\) 点上求值。(3)(4) 用第四步的界 \\(\\bigl(K-1+cd+(J-1)p\\bigr)/M\\)（\\(c=\\tfrac{p-1}2\\)），\\(K,J\\) 按第五步选取，第 (3) 部分让 \\(M\\) 变化，第 (4) 部分取 \\(M=\\lfloor\\sqrt p\\rfloor\\)。"
-    result: "(1) \\(p=53\\)：\\(M=7\\)，\\(F\\neq0\\)，\\(\\deg F=240\\)（上界 314），\\(S_f\\) 的 28 个点上重数都恰为 7，所以 \\(\\#S_f\\le34\\)，实际是 28；\\(p=101\\)：\\(M=10\\)，\\(\\deg F=648\\)（上界 804），52 个点上重数都恰为 10，\\(\\#S_f\\le64\\)，实际是 52，\\(N=104\\)。(2) 亏格 1、\\(\\mathbb F_{25}\\)：\\(\\dim V=28>27\\)，\\(h\\) 在全部 26 个仿射点处为零，极点阶 38（界 39），\\(N=27\\)；定理的界是 40，Hasse 的界是 36。亏格 2、\\(\\mathbb F_{121}\\)：\\(\\dim V=126>124\\)，\\(h\\) 在全部 133 个仿射点处为零，极点阶 172（界 175），\\(N=134\\)；定理的界是 176，Weil 的界是 166。(3) \\((\\text{界}-p/2)/\\sqrt p\\) 在 \\(M=2,10,50,100,200,1000\\) 处是 100.0、20.0、4.0、3.0、4.0、16.8，最小值 2.5 在 \\(M=80\\)。(4) 第四步的界在每个素数上都成立；真实的 \\((\\#S_f-p/2)/\\sqrt p\\) 至多 0.991，第四步的界相应的量至多 3.205（定理 1 化简后的界对应 \\(\\tfrac32(d+1)=6\\)）。"
-    meaning: "Stepanov 的证明不只是一个存在性论证：辅助函数可以真的解出来，它在每个点处的高阶零点也可以逐个看到。重数 \\(M\\) 的代价由线性条件的个数支付，而不由次数支付，两项误差在 \\(M\\approx\\sqrt p\\) 处平衡（[[stepanov-method]]、[[bombieri-stepanov]]）。这些都是有限域上的经典事实；路线声称在整数上用一条长约 \\(\\sqrt x\\) 的 theta 提升链模仿这个平衡（[[function-field-analogy]]），这里不检验路线的任何一步。"
-    script: "python3 -I scripts/computations/stepanov_count.py"
-    output: scripts/computations/out/stepanov_count.txt
-    concepts: [stepanov-method, bombieri-stepanov, hasse-weil-bound, function-field-analogy]
-    sources:
-      - {id: stepanov-1969, at: "对 \\(y^2=f(x)\\) 的辅助多项式"}
-      - {id: paper-adriazola-route, at: "§3.1，Theorem 3.1（五步与参数）"}
-
-  - id: chebyshev-hilbert
-    part: part-origins
-    title: "Chebyshev 型的整性与 Hilbert 矩阵的行列式"
-    claim: "\\((2n+1)\\binom{2n}n\\) 整除 \\(d_{2n+1}=\\operatorname{lcm}(1,\\dots,2n+1)\\)，从而 \\(d_{2n+1}\\ge4^n\\)；\\(n\\ge7\\) 时 \\(d_n\\ge2^n\\)。Hilbert 矩阵 \\(H_n=\\bigl(1/(i+j-1)\\bigr)\\) 是 \\(1,x,\\dots,x^{n-1}\\) 在 \\(L^2[0,1]\\) 中的 Gram 矩阵，满足 \\(\\det H_n=c_n^4/c_{2n}\\)（\\(c_n=\\prod_{k<n}k!\\)），\\(1/\\det H_n\\) 是整数，并且 \\(\\log\\det H_n/n^2\\to-\\log4\\)。"
-    scale: "整除：\\(n\\le1000\\)；\\(d_n\\ge2^n\\)：\\(n\\le2001\\)；行列式：\\(n\\le20\\) 精确消元，\\(n\\le400\\) 用闭式。"
-    method: "全部是精确的整数与有理数运算。依据是 \\(\\int_0^1x^n(1-x)^n\\,dx=1/\\bigl((2n+1)\\binom{2n}n\\bigr)\\)，而 \\(d_{2n+1}\\) 乘以次数不超过 \\(2n\\) 的整系数多项式在 \\([0,1]\\) 上的积分是整数。"
-    result: "整除对全部 \\(n\\le1000\\) 成立；\\(d_n<2^n\\) 只发生在 \\(n=1,2,3,4,6\\)。\\(\\det H_n\\) 与闭式在 \\(n\\le20\\) 逐个相等，分子都是 1（例如 \\(1/\\det H_5=266716800000\\)）。\\(\\log\\det H_n/n^2\\) 在 \\(n=10,100,400\\) 处为 \\(-1.213\\)、\\(-1.368\\)、\\(-1.382\\)，趋向 \\(-\\log4=-1.386\\)。"
-    meaning: "这是“可除性对大小”论证的最小例子：一个正的量乘以 \\(d_n\\) 之后是整数，所以至少是 1，由此得到 \\(d_n\\)，也就是 \\(e^{\\psi(n)}\\) 的下界（[[chebyshev-erdos-divisibility]]）。换成格的语言：整系数多项式的格 \\(\\mathbb Z[x]_{<n}\\) 在 \\(L^2[0,1]\\) 范数下的协体积 \\(\\sqrt{\\det H_n}\\) 极小，它的度 \\(-\\tfrac12\\log\\det H_n\\approx n^2\\log2\\)，斜率约为 \\(n\\log2\\)（[[covolume-gram-determinant]]、[[arakelov-slope]]）。斜率方法用的正是这种对抗：整性给出正的度，解析给出上界。"
-    script: "python3 -I scripts/computations/chebyshev_hilbert.py 1000"
-    output: scripts/computations/out/chebyshev_hilbert.txt
-    figure: figures/hilbert-det.svg
-    figure_caption: "\\(-\\log\\det H_n/n^2\\) 对 \\(n\\le400\\)，趋向 \\(\\log4\\)：整系数多项式的格 \\(\\mathbb Z[x]_{<n}\\) 的协体积是 \\(4^{-n^2/2}\\) 的量级。"
-    concepts: [chebyshev-erdos-divisibility, covolume-gram-determinant, arakelov-slope, normalised-slopes, bost-slope-idea]
-
-  - id: bost-slopes
-    part: part-origins
-    title: "小格的斜率与斜率不等式"
-    claim: "对 Euclid 格 \\(\\bar E=(\\mathbb Z^n,A)\\)，\\(\\deg\\bar E=-\\tfrac12\\log\\det A\\)，\\(\\mu=\\deg/n\\)，\\(\\mu_{\\max}\\) 是非零子格斜率的最大值。若 \\(\\varphi:\\bar E\\to\\bar F\\) 单射且 \\(\\varphi(\\mathbb Z^n)\\subset\\mathbb Z^m\\)，则 \\(\\mu_{\\max}(\\bar E)\\le\\mu_{\\max}(\\bar F)+\\log\\|\\varphi\\|\\)（Bost 斜率不等式最简单的形式）。"
-    scale: "1000 组随机数据，按 \\((\\operatorname{rk}\\bar E,\\operatorname{rk}\\bar F)\\) 分：(1,1) 117 组，(1,2) 104，(1,3) 126，(2,2) 169，(2,3) 168，(3,3) 316；Gram 矩阵与映射的元素都是小整数。"
-    method: "\\(n\\le3\\) 时 \\(\\mu_{\\max}\\) 可以精确求出：秩 1 子格 \\(\\mathbb Zv\\) 的度是 \\(-\\log|v|\\)，最大值在最短向量处；\\(n=3\\) 时饱和的秩 2 子格是 \\(E\\cap w^\\perp\\)（\\(w\\) 为对偶格的本原向量），协体积为 \\(\\operatorname{covol}E\\cdot|w|^*\\)，最大值在对偶格的最短向量处。最短向量在一个可证明包含它的方盒中枚举（整数运算）；算子范数是 \\(A^{-1}\\varphi^{\\mathsf T}B\\varphi\\) 的最大特征值的平方根（幂迭代）。随机的整数 Gram 矩阵与映射由固定的伪随机数生成。"
-    result: "不等式在全部 1000 组中成立。余量 \\(\\mu_{\\max}(\\bar F)+\\log\\|\\varphi\\|-\\mu_{\\max}(\\bar E)\\) 的最小值是 \\(-2\\times10^{-16}\\)，即浮点误差以内的等号，出现在秩 1 且 \\(\\varphi=\\pm1\\) 这类情形；51 组的余量小于 0.05。手算例子：\\(\\bar E=\\bigl(\\mathbb Z^2,\\left(\\begin{smallmatrix}2&1\\\\1&2\\end{smallmatrix}\\right)\\bigr)\\) 的最短向量长 \\(\\sqrt2\\)，\\(\\mu=-\\tfrac14\\log3\\approx-0.2747>-\\tfrac12\\log2\\)，所以 \\(\\bar E\\) 半稳定，\\(\\mu_{\\max}=-0.2747\\)；\\(\\bar F=(\\mathbb Z^2,\\operatorname{diag}(1,4))\\) 的 \\(\\mu_{\\max}=0\\)，由 \\(\\mathbb Ze_1\\) 达到；恒等映射的范数是 1.6937，余量 0.8016。"
-    meaning: "斜率不等式是“整性对大小”在格上的形式：映射把整格送进整格，所以 \\(\\bar E\\) 的斜率不能超过 \\(\\bar F\\) 的斜率加上映射的高度（[[bost-slope-inequality]]、[[arakelov-slope]]）。这条路线在一条由 theta 提升连成的格链上反复使用它的各位平均形式（[[bost-type-slope-inequality]]、[[bost-slope-idea]]）{{status:paper}}；这里只核对最简单的形式在小秩上的数值行为，不涉及这条路线中的格。"
-    script: "python3 -I scripts/computations/bost_slopes.py 1000"
-    output: scripts/computations/out/bost_slopes.txt
-    concepts: [bost-slope-inequality, arakelov-slope, normalised-slopes, covolume-gram-determinant, bost-slope-idea]
-
-  - id: theta-genus
-    part: part-chain
-    title: "\\(\\theta\\) 级数与 Siegel–Weil 公式：最小的情形"
-    claim: "\\(\\mathbb Z^4\\) 与 \\(\\mathbb Z^8\\) 的亏格只有一个类，\\(\\theta\\) 级数就是 Eisenstein 级数：\\(r_4(n)=8\\sum_{d\\mid n,\\,4\\nmid d}d\\)，\\(r_8(n)=16\\sum_{d\\mid n}(-1)^{n+d}d^3\\)。判别式 \\(-23\\) 的正定二元型的亏格有三个类：\\(Q_1=x^2+xy+6y^2\\)，\\(Q_2,Q_3=2x^2\\pm xy+3y^2\\)，各自 \\(|O^+(Q)|=2\\)。单个类的 \\(\\theta\\) 级数不是 Eisenstein 级数，但亏格上的平均是：\\(r_{Q_1}(n)+r_{Q_2}(n)+r_{Q_3}(n)=2\\sum_{d\\mid n}\\bigl(\\tfrac{-23}d\\bigr)\\)。"
-    scale: "\\(1\\le n\\le3000\\)。"
-    method: "\\(\\theta\\) 级数由 \\(\\theta(q)=\\sum_mq^{m^2}\\) 的幂和对二元型的直接枚举精确算出（整数运算），与除数和公式逐项比较。"
-    result: "三条恒等式对全部 \\(n\\le3000\\) 成立。在 748 个 \\(n\\le3000\\) 处 \\(r_{Q_1}(n)\\) 与亏格平均不同，例如 \\(r_{Q_1}(2)=0\\)，\\(r_{Q_2}(2)=2\\)。"
-    meaning: "Siegel–Weil 公式说的是亏格上的加权平均（权 \\(1/|O(Q)|\\)）等于 Eisenstein 级数，不是每个类各自等于它；类数大于 1 时，单个 \\(\\theta\\) 级数含有尖形式的部分（[[siegel-weil-formula]]、[[theta-series]]）。开发的数据族由迭代 theta 提升构造，它的文献输入中有多种形式的 Siegel–Weil 公式；这里是其中最小、可以手算的情形。"
-    script: "python3 -I scripts/computations/theta_genus.py 3000"
-    output: scripts/computations/out/theta_genus.txt
-    concepts: [theta-series, siegel-weil-formula, siegel-mass-formula, iterated-theta-lifts]
-
-  - id: class-number-formula
-    part: part-chain
-    title: "虚二次域的类数公式"
-    claim: "对基本判别式 \\(-D\\)，\\(L(1,\\chi_{-D})=\\dfrac{2\\pi\\,h(-D)}{w\\sqrt D}\\)，\\(w\\) 是单位根的个数；\\(D\\equiv3\\pmod4\\) 是素数且 \\(D>3\\) 时，\\(h(-D)\\) 是奇数。"
-    scale: "\\(3\\le D\\le2000\\) 的全部 611 个基本判别式 \\(-D\\)；其中 \\(D\\equiv3\\pmod4\\) 的素数全部检查类数的奇偶；\\(D\\le100\\) 的这类素数给出 \\(L'/L(1,\\chi)\\)。"
-    method: "\\(h(-D)\\) 由约化二元二次型精确计数。\\(L(1,\\chi)=-\\tfrac1D\\sum_{a=1}^{D}\\chi(a)\\,\\psi(a/D)\\)（\\(\\psi\\) 是双 \\(\\Gamma\\) 函数）与 \\(L'(1,\\chi)=-\\log D\\cdot L(1,\\chi)-\\tfrac1D\\sum_a\\chi(a)\\gamma_1(a/D)\\)（\\(\\gamma_1\\) 是广义 Stieltjes 常数，来自 Hurwitz \\(\\zeta\\) 在 \\(s=1\\) 的 Laurent 展开）用 mpmath 以 25 位有效数字计算；对 \\(D=23\\) 再与级数 \\(\\sum_{n\\le2\\cdot10^6}\\chi(n)/n\\) 的部分和对照。"
-    result: "\\(L(1,\\chi_{-D})\\) 与 \\(2\\pi h/(w\\sqrt D)\\) 的最大相对差是 \\(6\\times10^{-26}\\)，611 个都相符。\\(D\\equiv3\\pmod4\\) 的素数 \\(D>3\\) 的类数全是奇数。类数为 1 的恰好是 \\(D=3,4,7,8,11,19,43,67,163\\)；范围内最大的类数是 \\(h(-1991)=56\\)。\\(D=23\\)（\\(h=3\\)）：公式给出 \\(L(1,\\chi)=1.96520205\\)，级数到 \\(2\\cdot10^6\\) 的部分和是 \\(1.96520255\\)，差 \\(5\\times10^{-7}\\) 是截断的尾项。\\(L'/L(1,\\chi)\\) 例如 \\(d=7\\) 时 \\(0.01564\\)、\\(d=23\\) 时 \\(-0.42212\\)；用 Stieltjes 常数的公式与中心差分在 \\(D=43\\) 上相差 \\(2\\times10^{-14}\\)。"
-    meaning: "第二部到第八部的宿主域是虚二次域与 CM 域，\\(L(1,\\chi)\\)、类数与周期通过这个公式联系在一起（[[quadratic-character-field]]）。下一项的惰性素数恒等式中出现的常数 \\(L'/L(1,\\chi)\\) 也在这里给出数值。"
-    script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/class_numbers.py 2000"
-    output: scripts/computations/out/class_numbers.txt
-    concepts: [quadratic-character-field, dirichlet-unit-theorem, dirichlet-character]
-
-  - id: inert-identity
-    part: part-chain
-    title: "惰性素数恒等式的逐项核对"
-    claim: "设素数 \\(d>3\\)，\\(d\\equiv3\\pmod4\\)，\\(\\chi=(\\tfrac\\cdot d)\\)。对 \\(a\\ge w>0\\)，\\(y=a/w\\)：\\(\\displaystyle\\sum_{p\\text{ 惰性},\\ i\\text{ 奇},\\ p^i\\le y}2\\log p\\Bigl(\\frac a{p^i}-w\\Bigr)+\\sum_{d^i\\le y}\\log d\\Bigl(\\frac a{d^i}-w\\Bigr)=a\\Bigl(\\log\\frac aw-1-\\gamma+\\frac{L'}L(1,\\chi)\\Bigr)+w\\,(G-G_\\chi)(y)\\)，其中 \\(G_\\chi(y)=\\sum_{n\\le y}\\Lambda(n)\\chi(n)(y/n-1)+y\\,\\tfrac{L'}L(1,\\chi)\\)。"
-    scale: "12 个素数 \\(d=7,11,19,23,31,43,47,59,67,71,79,83\\)；\\(a\\in\\{10^3,10^4,10^5\\}\\)，\\(w\\in\\{1,\\,3.5,\\,10\\}\\)，共 108 组；\\(G_\\chi\\) 在 \\(y\\le10^6\\) 的全部整数上。"
-    method: "两边都按定义计算：左边只对惰性素数的奇次幂和 \\(d\\) 的幂求和，右边由 \\(G\\)、\\(G_\\chi\\) 的定义算出；\\(L'/L(1,\\chi)\\) 用 mpmath 以 30 位有效数字计算。另外在 \\(y\\le10^6\\) 的全部整数上计算 \\(|G_\\chi(y)|/\\sqrt y\\)。"
-    result: "两边的最大相对差是 \\(7\\times10^{-15}\\)，即在浮点精度内相等。\\(L'/L(1,\\chi)\\) 从 \\(d=71\\) 的 \\(-0.783\\) 到 \\(d=67\\) 的 \\(+0.658\\)；\\(|G_\\chi(y)|/\\sqrt y\\) 在 \\(y\\le10^6\\) 上的最大值在 0.25（\\(d=7\\)）与 3.73（\\(d=67\\)）之间。\\(a=10^5\\)、\\(w=1\\) 时主项在 \\(9.2\\times10^5\\) 与 \\(1.06\\times10^6\\) 之间，而差项 \\(w(G-G_\\chi)(a)\\) 按上面两项计算只有 \\(\\sqrt a\\) 的量级（不超过约 \\(4\\sqrt a\\approx1300\\)）。"
-    meaning: "左边是惰性素数处的“信用”，一个可除性的量；恒等式说它与主项之差恰好是 \\(w(G-G_\\chi)(a/w)\\)（[[inert-prime-identity]]、[[inert-prime-credit]]）。恒等式只用到 \\(1-\\chi(p^i)\\) 在惰性素数的奇次幂上为 2、偶次幂上为 0、在 \\(p=d\\) 处为 1，所以这里核对的是印出的式子：因子 2、\\(d\\) 处的项和常数 \\(-1-\\gamma+L'/L(1,\\chi)\\)。\\(|G_\\chi(y)|/\\sqrt y\\) 保持有界说明常数取对了：取错时 \\(G_\\chi\\) 会线性增长。"
-    script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/inert_identity.py 1000000"
-    output: scripts/computations/out/inert_identity.txt
-    concepts: [inert-prime-identity, inert-prime-credit, smoothed-chebyshev-functions, balance-identity]
-    sources:
-      - {id: paper-adriazola-route, at: "§1 Result 3；§5 Proposition 5.1"}
-
-  - id: inert-credit
-    part: part-chain
-    title: "惰性素数处的信用：\\(a!\\) 的赋值的奇数半部分"
-    claim: "对素数 \\(p\\) 与整数 \\(a\\)，\\(v_p(a!)=\\sum_i\\lfloor a/p^i\\rfloor=(a-s_p(a))/(p-1)\\)；奇数半部分 \\(O_p(a)=\\sum_{i\\text{ 奇}}\\lfloor a/p^i\\rfloor\\) 去掉取整是信用 \\(ap/(p^2-1)\\)，偶数半部分去掉取整是 \\(a/(p^2-1)\\)。对 CM 曲线 \\(y^2=1-x^4\\)，双纽线正弦的导数 \\(A_n=\\operatorname{sl}^{(n)}(0)\\) 在惰性素数 \\(p\\equiv3\\pmod4\\) 处的赋值接近信用 \\(np/(p^2-1)\\)，分裂素数不整除它们。"
-    scale: "Legendre 公式：\\(p\\in\\{2,3,5,7,11,13,101\\}\\)，\\(a\\in\\{10^2,10^3,10^4,10^6\\}\\)。双纽线正弦：\\(n\\le201\\) 的全部 \\(A_n\\)（\\(51\\) 个非零），惰性素数 \\(3,7,11,19,23,31\\)，分裂素数 \\(5,13,17,29\\)。"
-    method: "\\(v_p(a!)\\) 由 Legendre 公式与数字和两种方式计算并比较。\\(A_n\\) 由 \\(\\operatorname{sl}''=-2\\operatorname{sl}^3\\) 的整数递推精确计算：\\(A_{n+2}=-2\\sum_i\\binom ni A_iB_{n-i}\\)，\\(B_n=\\sum_i\\binom ni A_iA_{n-i}\\) 是 \\(\\operatorname{sl}^2\\) 的导数。精确整数运算。"
-    result: "两种方式算出的 \\(v_p(a!)\\) 处处相等。例如 \\(v_3(100!)=48\\)，奇数半部分 \\(36\\) 对信用 \\(37.5\\)，偶数半部分 \\(12\\) 对 \\(12.5\\)；\\(v_7(100!)=16\\)，奇数半部分 \\(14\\) 对 \\(14.58\\)。\\(A_5=-12\\)，\\(A_9=3024\\)，\\(A_{13}=-4390848\\)。对六个惰性素数与 \\(5\\le n\\le201\\)，\\(v_p(A_n)-np/(p^2-1)\\) 落在 \\([-0.992,\\,1.646]\\) 中；\\(n=101\\) 时 \\(v_3,v_7,v_{11}\\) 是 \\(37,14,9\\)，信用是 \\(37.88,14.73,9.26\\)。四个分裂素数不整除任何一个非零的 \\(A_n\\)。"
-    meaning: "信用是 [[inert-prime-credit]] 中定义的量：\\(a!\\) 的赋值去掉取整之后只保留 \\(p\\) 的奇数次幂。双纽线正弦的例子说明，具有复乘的对象的导数在惰性素数处确实有这样的可除性，而且只差有界的量；分裂素数处没有。这条路线中的可除性来自 theta 核在大权重下的赋值估计，而不是来自这个单一的例子（[[valuation-estimate-inert]]）。"
-    script: "python3 -I scripts/computations/inert_credit.py 201"
-    output: scripts/computations/out/inert_credit.txt
-    concepts: [inert-prime-credit, valuation-estimate-inert, inert-prime-identity]
-    sources:
-      - {id: paper-rubinstein-zeta, at: "§I.3，式 (I.8)–(I.11)"}
-
-  - id: balance-identity
-    part: part-chain
-    title: "宿主域上的平衡恒等式与 \\(\\zeta\\) 的表"
-    claim: "对宿主域的算术数据（惯性群 \\(I_p\\) 与 Frobenius 元 \\(\\sigma_p\\)），宿主事实 \\((\\mathrm{HF})_S\\) 成立，\\(\\sigma_p\\notin\\Phi\\) 当且仅当 \\((p/d)=-1\\)；并且对任意正节点 \\(w\\colon\\Phi\\to(0,\\infty)\\)、任意 \\(t\\in H\\) 与任意复常数 \\(\\ell(\\psi)\\)，\\(\\mathrm{ASK}(a,t,w)-\\mathrm{MAIN}(a,w)=\\mathrm{De}(a,t,w)\\)。"
-    scale: "五个宿主：\\(\\psi=1\\) 与 \\((q,d,e)=(3,23,2),(11,263,1),(3,71,3)\\)；\\(\\psi=(\\tfrac\\cdot5)\\) 与 \\((3,359,2)\\)；模 \\(7\\) 的三阶特征与 \\((3,167,1)\\)，\\(|H|=4,2,8,8,6\\)。宿主事实对 \\(p\\le2000\\) 检查；恒等式每个宿主三组，\\(a\\in\\{500,1500,3000\\}\\)。\\(\\zeta\\) 的表：\\(q=3\\)，\\(d=23\\)，\\(a=10^4\\)，素数幂到 \\(2\\times10^5\\)。"
-    method: "由分圆域的描述直接构造 Galois 群 \\((\\mathbb Z/2)^2\\times H\\)：\\(a\\bmod N\\) 映到 \\(((a/d),(a/q),[a\\bmod N_1])\\)；惯性群与 Frobenius 元由中国剩余定理选代表元。\\(H\\) 的特征由 \\((\\mathbb Z/N_1)^\\times\\) 的生成元枚举，保留在 \\(U_1\\) 上平凡的。两边按定义计算，节点、\\(t\\) 与 \\(\\ell\\) 用 Python 的 \\(\\texttt{random.Random(20261122)}\\) 随机选取。\\(L'/L(1,(\\tfrac\\cdot{23}))\\) 用 mpmath 计算。双精度浮点。"
-    result: "五个宿主的宿主事实与 \\((p/d)\\) 的判别全部成立；恒等式两边的最大相对差是 \\(2.6\\times10^{-15}\\)。\\(\\zeta\\) 的表中，不超过 \\(61\\) 的惰性素数落在伙伴位处 \\((0,0,[1])\\colon17\\)；\\((0,0,[5])\\colon5,11,53\\)；\\((0,0,[7])\\colon23\\)；\\((0,1,[3])\\colon19,61\\)；\\((0,1,[5])\\colon37,43\\)；\\((0,1,[7])\\colon7\\)。节点 \\(10\\) 放在 \\((0,1,[1])\\)、其余为 \\(0.05\\) 时，\\(\\mathrm{ASK}=95461.616\\)，\\(\\mathrm{MAIN}=95444.464\\)，差 \\(17.152\\)；把节点 \\(10\\) 移到列 \\([3],[5],[7]\\)，差分别是 \\(368.208\\)、\\(-129.255\\)、\\(-204.653\\)，平均 \\(12.863\\)。"
-    meaning: "[[balance-identity]] 是有限交换群上的正交关系，对满足宿主事实的任何算术数据成立；这里核对的是印出的式子（因子 \\(2\\)、\\(d\\) 处的一项、颜色和、伙伴双射）以及实际宿主域确实满足宿主事实（[[host]]）。\\(\\ell\\) 取随机值也成立，说明恒等式与 \\(L\\) 函数无关。\\(\\zeta\\) 的表显示主项约为 \\(10^5\\) 时 Fourier 侧只有十几到几百。"
-    script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/balance_identity.py"
-    output: scripts/computations/out/balance_identity.txt
-    concepts: [balance-identity, host, inert-prime-identity]
-    sources:
-      - {id: paper-adriazola-route, at: "§7.3 Proposition 7.3"}
-      - {id: paper-rubinstein-zeta, at: "§I.5，式 (I.24)–(I.27)"}
-
-  - id: cm-period
-    part: part-chain
-    title: "CM 周期的类平均与 \\(L'/L(1,\\chi_{-d})\\)"
-    claim: "对素数 \\(d\\equiv3\\pmod4\\)，\\(d>3\\)：\\(\\frac1h\\sum\\log\\bigl(4\\pi\\operatorname{Im}\\tau\\,|\\eta(\\tau)|^4\\bigr)=\\gamma+\\log\\frac{2\\pi}{\\sqrt d}-\\frac{L'}L(1,\\chi_{-d})\\)，和遍历判别式 \\(-d\\) 的约化二次型 \\((a,b,c)\\)，\\(\\tau=\\frac{-b+i\\sqrt d}{2a}\\)；同时 \\(L(1,\\chi_{-d})=\\frac{2\\pi h}{2\\sqrt d}\\)。"
-    scale: "十二个素数 \\(d=7,11,19,23,31,43,47,59,67,71,79,83\\)，类数 \\(1\\) 到 \\(7\\)。"
-    method: "枚举约化二次型；\\(\\eta(\\tau)=q^{1/24}\\prod(1-q^n)\\) 用 mpmath 的 \\(q\\)-Pochhammer 符号计算；\\(L(1,\\chi)\\) 与 \\(L'(1,\\chi)\\) 由 Hurwitz zeta 函数在 \\(s=1\\) 处的 Laurent 展开（双伽马函数与第一个广义 Stieltjes 常数）计算。30 位有效数字。"
-    result: "十二个 \\(d\\) 中两边之差都不超过 \\(9\\times10^{-31}\\)，类数公式也都相符。例如 \\(d=7\\)：两边都是 \\(1.4265019667895\\)，\\(\\frac{L'}L(1,\\chi_{-7})=0.01563569\\)；\\(d=23\\)（\\(h=3\\)）：两边都是 \\(1.26946657138475\\)；\\(d=71\\)（\\(h=7\\)）：两边都是 \\(1.06632805373476\\)。"
-    meaning: "这是 Kronecker 第一极限公式在理想类上的平均，[[main-term-cancellation]] 给出它的证明。它说明大小一侧的 CM 周期中恰好含有 \\(-\\frac{L'}L(1,\\chi_{-d})\\)，与可除性一侧[[inert-prime-identity]]主项中的 \\(+\\frac{L'}L(1,\\chi_{-d})\\) 相消；这是经典恒等式，计算只核对式子与常数。"
-    script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/cm_period.py"
-    output: scripts/computations/out/cm_period.txt
-    concepts: [main-term-cancellation, chowla-selberg-formula, cm-mean-period, quadratic-character-field]
-    sources:
-      - {id: paper-rubinstein-zeta, at: "§I.7，式 (I.33)、(I.34)"}
-
-  - id: error-shapes
-    part: part-chain
-    title: "误差的平衡：指数 \\(\\tfrac12\\) 与 \\(\\tfrac23\\)"
-    claim: "总误差 \\(E(m)=x/m+m\\,x^\\beta\\)（一次性的代价 \\(x\\) 分摊到 \\(m\\) 步，每步代价 \\(x^\\beta\\)，略去对数因子）在 \\(m=x^{(1-\\beta)/2}\\) 处最小，最小值是 \\(2x^{(1+\\beta)/2}\\)。"
-    scale: "\\(x=10^{12},10^{24},10^{48},10^{96}\\)，\\(\\beta=0,\\ 0.01,\\ 0.05,\\ \\tfrac13\\)；在 \\(\\log m\\) 上取 100,001 个格点。"
-    method: "对每组参数在 \\(0\\le\\log m\\le\\log x\\) 的格点上直接取最小值，与公式对照。"
-    result: "最优的 \\(m\\) 与 \\(x^{(1-\\beta)/2}\\) 在四位小数上相符；\\(\\log E_{\\min}/\\log x\\) 与 \\(\\tfrac{1+\\beta}2+\\tfrac{\\log2}{\\log x}\\) 相符，例如 \\(\\beta=0\\)、\\(x=10^{96}\\) 时是 0.5031；\\(\\beta=\\tfrac13\\) 时最优的 \\(m\\) 是 \\(x^{1/3}\\)，指数趋向 \\(\\tfrac23\\)。"
-    meaning: "这是记账的算术，不是对开发的检验。它说明：只要链两端的一次性代价分摊到 \\(m\\) 步、每一步的代价是 \\(x^{O(\\varepsilon)}\\)，平衡就给出 \\(x^{1/2+O(\\varepsilon)}\\)，正是窗口不等式需要的指数；若每一步的代价是 \\(x^{1/3}\\)，同样的平衡只给出 \\(\\tfrac23\\)。重构把链长取成 \\(m\\asymp x^{1/2-\\varepsilon/16}\\)，与这里的 \\(m\\approx\\sqrt x\\) 一致 {{status:paper}}；三种误差的来历见 [[three-error-shapes]]。"
-    script: "python3 -I scripts/computations/error_shapes.py"
-    output: scripts/computations/out/error_shapes.txt
-    figure: figures/error-balance.svg
-    figure_caption: "\\(x=10^{24}\\) 时 \\(\\log_{10}E(m)\\) 随链长 \\(m\\) 的变化：每步代价为 1 或 \\(x^{0.05}\\) 时最小值接近 \\(x^{1/2}\\)（虚线），每步代价为 \\(x^{1/3}\\) 时最小值是 \\(x^{2/3}\\) 的量级。"
-    concepts: [three-error-shapes, window-inequality, stepanov-method]
-    sources:
-      - {id: paper-adriazola-route, at: "§4.1；§7.4"}
-
-  - id: psi-bound
-    part: part-statement
-    title: "素数计数的误差：\\(|\\psi(x)-x|<\\sqrt x\\log^2x/8\\pi\\) 算到 \\(10^7\\)"
-    claim: "若 RH 成立，则对一切 \\(x\\ge73.2\\) 有 \\(|\\psi(x)-x|<\\dfrac{\\sqrt x\\,\\log^2x}{8\\pi}\\)（经典的显式形式）。这里核对这个不等式在 \\(73.2\\le x\\le10^7\\) 上是否成立。"
-    scale: "\\(x\\le10^7\\)：每个整数 \\(n\\) 处与紧靠 \\(n\\) 之前各一个点，共约 \\(2\\times10^7\\) 个点（\\(\\psi\\) 是阶梯函数，\\(|\\psi(x)-x|\\) 的极值只在这些点上取到）。"
-    method: "筛出 \\(10^7\\) 以内的素数幂，逐个累加 \\(\\Lambda(n)\\) 得到 \\(\\psi\\)；在每个跳跃点的两侧计算 \\(|\\psi(x)-x|\\) 与界的比值。双精度浮点。"
-    result: "在 \\([73.2,10^7]\\) 上处处成立。比值的最大值是 0.918，出现在 \\(x=97\\) 处，界在小 \\(x\\) 时几乎被取到；\\(x\\) 增大后比值迅速变小。\\(x<73.2\\) 时不等式确实会失败，例如 \\(x=2,3,4\\)，所以条件 \\(x\\ge73.2\\) 不能去掉。"
-    meaning: "它让 [[rh-and-prime-error]] 中“RH 等价于素数误差是 \\(\\sqrt x\\) 量级”这句话有了具体的数：误差不但在界内，而且在小 \\(x\\) 处几乎贴着界。这一范围内 RH 早已被验证，所以这只是展示，不是证据；带窗口的 Landau 判据用的是平滑后的 \\(G\\)，见 [[smoothed-chebyshev-functions]]。"
-    script: "python3 -I scripts/computations/psi_bound.py 10000000"
-    output: scripts/computations/out/psi_bound.txt
-    figure: figures/chebyshev-psi.svg
-    figure_caption: "\\(\\psi(x)-x\\) 与 \\(\\theta(x)-x\\) 在 \\(x\\le10^5\\) 上，虚线是 \\(\\pm\\sqrt x\\log^2x/8\\pi\\)。\\(\\theta(x)-x\\) 系统地偏负，相差的主要是素数平方的贡献 \\(\\theta(\\sqrt x)\\approx\\sqrt x\\)。"
-    concepts: [rh-and-prime-error, schoenfeld-bounds, chebyshev-functions]
-
-  - id: near-one-boxes
-    part: part-host
-    title: "实特征在 \\(s=1\\) 附近的薄方盒中没有零点"
-    claim: "对每个基本判别式 \\(d\\)，\\(|d|\\le100\\)，实本原特征 \\(\\chi_d\\) 的 \\(L(s,\\chi_d)\\) 在薄方盒 \\([1-\\tfrac1{400},2]\\times[-10,10]\\) 中没有零点。辅助素数一步需要的正是这种形状的“零点自由方盒”：盒子贴着 \\(\\operatorname{Re}s=1\\)，宽度是一个固定的小数。"
-    scale: "\\(|d|\\le100\\) 的全部 61 个基本判别式（正负都有）；盒子高度 \\([-10,10]\\)；边界上共计算 25,986 个函数值。"
-    method: "辐角原理，与临界线右侧方盒那一项用同一个程序：沿边界追踪 \\(\\arg L\\)，自适应步长使每步辐角变化小于 0.4。\\(\\chi_d\\) 由 Kronecker 符号给出，\\(L\\) 用 mpmath 经 Hurwitz \\(\\zeta\\) 求值，15 位有效数字。"
-    result: "61 个方盒中的零点个数全是 0，绕数离整数最远 \\(3\\times10^{-16}\\)；边界上 \\(|L|\\) 的最小值是 0.373，离 0 很远。"
-    meaning: "例外零点（Siegel 零点）若存在，正会落在这种贴着 1 的薄盒里；这里的小模数都没有，与已知的计算一致（[[exceptional-zero-landau-page]]）。开发需要的是“大多数候选模数有零点自由方盒”这类统计陈述，并用零密度估计证明（[[good-pair-of-primes]]）；小模数上的这一计算只说明那种方盒的含义，不检验开发中的任何一步。"
-    script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/dirichlet_checks.py near1 100 10"
-    output: scripts/computations/out/dirichlet_near1.txt
-    concepts: [good-pair-of-primes, exceptional-zero-landau-page, zero-free-region-dirichlet, quadratic-character-field]
-    sources:
-      - {id: paper-adriazola-route, at: "§8（The auxiliary primes），其中 “Most candidates have a zero-free box” 一节"}
-
-  - id: toy-finite-field
-    part: part-problem
-    title: "有限域上的玩具计算：Hasse 界、Stepanov 的平衡与可除性对大小"
-    claim: "四件事：(1) 椭圆曲线的 Hasse 界 \\(|a_p|\\le2\\sqrt p\\)，以及 CM 曲线在惰性素数处 \\(a_p=0\\)；(2) Stepanov 论证中“一次性代价除以重数”与“随重数增长的代价”在 \\(m\\approx\\sqrt p\\) 处平衡（启发式的参数计数）；(3) 公告脚注中的恒等式 \\(pN=M^k+R\\) 在小参数上精确成立；(4) \\((n,2n]\\) 中素数之积整除 \\(\\binom{2n}n\\le4^n\\)，这种“可除性对大小”的比较只给出常数。"
-    scale: "(1) 四条曲线（两条 CM：\\(y^2=x^3-x\\)、\\(y^2=x^3+1\\)；两条非 CM），\\(5\\le p<2000\\) 的约 300 个好素数；(2) \\(p=1009\\)（\\(d=3\\)）与 \\(p=1999\\)（\\(d=4,6\\)）；(3) \\(p=11,13,29,31\\)，\\(k=3,4\\)；(4) \\(n=10\\) 到 \\(10^6\\)。"
-    method: "只用 Python 标准库的精确整数运算；第 (2) 部分是参数计数的主项 \\(p/2+d+p(d-1)/(2m)+md/2\\)，是启发式示意，不是定理的证明。每一行输出都注明是“定理的数值核对”“精确计算”还是“启发式示意”。"
-    result: "(1) \\(\\max|a_p|/(2\\sqrt p)\\) 依次为 0.9985、0.9990、0.9917、0.9918，界全部成立；两条 CM 曲线在 154 与 153 个惰性素数处 \\(a_p=0\\)，非 CM 曲线只有 5 与 8 个。(2) 最优的 \\(m\\) 为 26、39、41，都接近 \\(\\sqrt p\\)（31.8、44.7）；\\(p=1009\\) 时启发式上界为 \\(p/2+80.8\\)，Weil 界为 \\(p/2+31.8\\)，实际值为 \\(p/2+11.5\\)；\\(m=1\\) 时上界比平凡界还差。(3) 恒等式与界都精确成立，但由它得到的指数只有 1（\\(k=3\\)）与 \\(7/8\\)（\\(k=4\\)）。(4) \\((\\theta(2n)-\\theta(n))/n\\) 从 1.074 降到 1.000，而 \\(\\binom{2n}n\\le4^n\\) 只给出 \\(\\log4\\approx1.386\\)。"
-    meaning: "这些都是有限域上或初等的经典事实，不检验证明路线的任何一步。它们让核心思路中的几个比较有了具体的数：重数与次数在 \\(\\sqrt p\\) 处平衡（对应路线中链长 \\(m\\approx\\sqrt x\\) 的平衡），而用二项式系数做“可除性对大小”只能得到常数，路线声称换用好得多的“整数”才能把比较做到 \\(x^{1/2+\\varepsilon}\\)（见[核心思路](#/ideas-stepanov)）。"
-    script: "python3 -I scripts/computations/toy_finite_field.py"
-    output: scripts/computations/out/toy_finite_field.txt
-    concepts: [hasse-weil-bound, stepanov-method, chebyshev-erdos-divisibility, weil-bound-character-sums]
-
-  - id: aux-pairs
-    part: part-host
-    title: "辅助素数对：窗口对的搜索、扭特征的和与二次扭族上的均方"
-    claim: "在玩具参数下，满足窗口对同余条件的素数对 \\((q,d)\\) 大量存在，个数与算术级数素数定理的主项相符；对 \\(\\zeta\\) 情形的三个扭特征 \\((\\tfrac\\cdot q)\\)、\\((\\tfrac\\cdot d)\\)、\\((\\tfrac\\cdot{qd})\\)，截断和 \\(S_Z(y)=\\sum_{n\\le Z}\\Lambda(n)\\chi(n)\\min(1,y/n)\\) 的大小是 \\(\\sqrt{y\\log y}\\) 的量级；当 \\(q\\) 跑遍一族素数时，\\(|S_q(y)|^2\\) 的平均值等于对角和，大值极少。"
-    scale: "窗口对：\\(Y=e^2\\)、\\(\\varepsilon=\\tfrac52\\log5\\)（\\(z=5\\)、\\(z'=20\\)），\\(e^{2.5}<q\\le e^5\\) 中 \\(q\\equiv3\\pmod8\\) 的全部 8 个素数，\\((e^{10},e^{20}]\\) 中的全部 59,471 个窗口对；另取 \\(z=7\\)、\\(z'=112\\)，对 \\(q=43,59\\) 找出 \\(e^{56}\\) 之上的前三个 \\(d\\)。扭特征：4 个素数对、每对 3 个特征，\\(Z=10^7\\)，\\(10^2\\le y\\le10^5\\) 上 61 个点。均方：\\(10^{10}\\) 之上最小的 1000 个 \\(q\\equiv3\\pmod8\\) 的素数，\\(Z=10^5\\)，\\([10^2,10^4]\\) 上 21 个点；另有 \\((10^4,10^6]\\) 中全部 19,342 个这样的素数上 \\(n\\le10\\) 的小例子。"
-    method: "\\(d\\) 在模 \\(m_0=16q\\prod_{3\\le p\\le z}p\\) 的类 \\(a_0\\) 中逐个检验（中国剩余定理给出 \\(a_0\\)；\\(3.3\\cdot10^{24}\\) 以下用确定性的 Miller–Rabin 检验，以上是强概率素数检验），对每一对验证全部同余、大小窗口与 \\((\\tfrac{-d}p)=1\\) 等推论，并与 \\((\\operatorname{li}(e^{20})-\\operatorname{li}(e^{10}))/\\varphi(m_0)\\) 比较。扭特征的值用 Jacobi 符号计算，\\(S_Z(y)\\) 由 \\(\\sum\\Lambda\\chi\\) 与 \\(\\sum\\Lambda\\chi/n\\) 的前缀和得到；对 \\(\\chi=(\\tfrac\\cdot{19})\\) 与 \\((\\tfrac\\cdot{139})\\)，\\(L'/L(1,\\chi)\\) 由 Hurwitz \\(\\zeta\\) 函数的 Laurent 展开（digamma 与 Stieltjes 常数）精确算出，从而得到 \\(\\widehat G_\\chi(y)\\) 与尾项 \\(y\\,t_\\chi(Z)\\)。均方部分把 \\(|S_q(y)|^2\\) 的平均值与对角和 \\(D(y)=\\sum_{nn'=\\square}c_nc_{n'}\\) 比较，并数出 \\(|S_q(y)|>\\lambda\\sqrt{D(y)}\\) 的 \\(q\\)。纯 Python 与 mpmath（30 位），不用随机数。"
-    result: "8 个模数上窗口对的个数与主项之比在 0.996 与 1.018 之间（例如 \\(q=19\\)：22,212 对 22,233.6），全部 59,471 对都满足推论；按 \\(q\\) 排序最先的一对是 \\((19,43319)\\)。同一区间里 \\(d\\equiv7\\pmod{16}\\) 的 18,555 个素数中，满足宿主假设 \\((\\tfrac{-d}{19})=1\\) 的有 9,274 个，满足 \\(19\\cdot15\\mid d+1\\) 的只有 130 个。\\(z=7\\) 时第一个 \\(d\\) 是 2091659496012996154292039（\\(q=43\\)）。12 个（素数对，特征）组合中 \\(\\max|S_Z(y)|/\\sqrt{y\\log y}\\) 介于 0.34 与 3.99 之间；\\(\\tfrac{L'}L(1,(\\tfrac\\cdot{19}))\\approx-0.0849\\)，\\(\\max|\\widehat G_\\chi(y)|/\\sqrt y\\approx0.85\\)，而尾项约为 \\(0.07\\sqrt y\\)。均方与对角和之比在 0.96 与 1.01 之间，\\(D(y)/(y\\log y)\\) 从 2.61 降到 2.16；\\(r_q=\\max_y|S_q(y)|/\\sqrt{D(y)}\\) 大于 2、3、4 的 \\(q\\) 分别有 127、3、0 个。小例子的平均值 7.743，预言 7.748（对角和 12.716 加上类 \\(s=2\\) 的 \\(-4.968\\)）。"
-    meaning: "窗口对的同余（[[window-pair]]）与大模数的算术级数计数（[[dev-pnt-relative-error]]）在小范围内表现得正如预期；对 \\(q\\) 的平均确实只剩对角项（[[quadratic-twist-families]]、[[mean-square-prime-family]]），并且取遍许多 \\(y\\) 的最大值只多付出有限的代价，这正是好素数对存在（[[existence-of-good-pairs]]）的机制。\\(\\widehat G_\\chi=-S_Z-y\\,t_\\chi(Z)\\) 的分解在数值上也成立（[[tail-and-log-derivative]]）。参数远不在定理的范围内（那里 \\(\\varepsilon<\\tfrac1{52}\\)，\\(\\log q\\) 是 \\(Y\\) 的幂），所以这既不检验定理的常数，也不检验这条路线的任何一步。"
-    script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/aux_pairs.py"
-    output: scripts/computations/out/aux_pairs.txt
-    concepts: [window-pair, good-pair-of-primes, existence-of-good-pairs, quadratic-twist-families, mean-square-prime-family, jacobi-sums-over-primes, dev-pnt-relative-error, tail-and-log-derivative, primorial-crt]
-    sources:
-      - {id: paper-rubinstein-zeta, at: "§III.1（Theorem III.1.1 的证明：候选集合、均方与尾项）"}
-      - {id: paper-adriazola-route, at: "§8.4–§8.10"}
-
-  - id: host-averaging
-    part: part-assembly
-    title: "对平移与顶的平均：份额、Fourier 系数 \\(\\tfrac1{3o+1}\\) 与留下的组合"
-    claim: "设宿主的 Galois 群为 \\(\\mathcal G=(\\mathbb Z/2)^2\\times H\\)，\\(A_0\\le H\\) 的指数为 \\(o\\)，\\(T_2\\subseteq A_0\\)，\\(\\delta_2=|T_2|/|H|\\)，\\(\\Psi_0\\) 是在 \\(\\{0\\}\\times\\{0\\}\\times A_0\\) 上平凡的特征。(1) 厚节点都取 \\(b\\) 时，\\(\\mathrm{De}\\) 的厚部分对平移 \\(u_0\\in A_0\\) 的平均等于 \\(\\frac{\\delta_2}2b\\sum_{\\psi\\in\\Psi_0}\\psi(1,0,0)\\psi(0,0,t)G_\\psi(a_t/b)\\)，对任意的函数 \\(G_\\psi\\)；(2) 顶在 \\(A_0\\) 与其余陪集中的份额为 \\(\\tfrac4{3o+1}\\) 与 \\(\\tfrac3{3o+1}\\) 时，\\(\\psi\\) 的非平凡幂的 Fourier 系数 \\(\\frac1{N_T}\\sum_t\\psi^j(t)\\) 等于 \\(\\tfrac1{3o+1}\\)；(3) 由惯性群与 Frobenius 元得到的陪集平均等于诱导的本原 Dirichlet 特征的值；(4) 平均之后留下的组合是 \\(\\sum_{\\xi\\in\\langle\\psi\\rangle}c_\\xi\\bigl(G_\\xi+G_{\\xi(\\cdot/q)}-G_{\\xi(\\cdot/d)}-G_{\\xi(\\cdot/qd)}\\bigr)\\)，\\(c_1=1\\)，其余 \\(c_\\xi=\\tfrac1{3o+1}\\)，其中保留的部分是 \\(G_{\\operatorname{cyc}\\psi}\\)。(5) 复共轭在 \\(\\mathcal G\\) 中是 \\((1,1,0)\\)，\\(\\mathcal G\\) 的特征 \\((\\alpha,\\beta',\\psi^j)\\) 对应于 \\((\\cdot/d)^\\alpha(\\cdot/q)^{\\beta'+\\varepsilon_j}\\psi^j\\)，\\(\\varepsilon_j\\) 是 \\(\\psi^j\\) 的奇偶性。"
-    scale: "三个宿主：\\(\\zeta\\) 的宿主 \\((q,d,e)=(3,23,2)\\)（\\(|H|=4\\)，\\(16\\) 个特征）；模 \\(7\\) 的三阶特征（偶）与 \\((q,d,e)=(3,167,3)\\)（\\(|H|=24\\)，\\(|A_0|=8\\)，\\(o=3\\)，\\(96\\) 个特征）；模 \\(7\\) 的六阶特征（奇，\\(\\psi(3)=e^{2\\pi i/6}\\)）与 \\((q,d,e)=(3,167,2)\\)（\\(|H|=24\\)，\\(|A_0|=4\\)，\\(o=6\\)，\\(96\\) 个特征）。字典对全部特征与全部 \\(p^i\\le10^5\\) 核对；平均恒等式对每个顶核对；组合在 \\(x=10^5\\) 处计算。"
-    method: "由分圆域的描述构造 Galois 群：\\(a\\bmod N\\) 映到 \\(((a/d),(a/q),[(a/q)a\\bmod N_1])\\)，惯性群与 Frobenius 元由中国剩余定理选代表元。因子 \\((a/q)\\) 使复共轭（\\(a=-1\\)）落在 \\((1,1,0)\\)；对奇特征，另外计算不带这个因子的映射在 \\(-1\\) 处的值作对照。\\(H\\) 的特征由模 \\(2^{e+2}\\) 的偶特征与 \\(\\psi\\) 的幂之积给出，保留在 \\(U_1\\) 上平凡的；\\(\\mathcal G\\) 的特征 \\((\\alpha,\\beta',\\eta)\\) 对应于 \\((\\cdot/d)^\\alpha(\\cdot/q)^{\\beta'+\\varepsilon}\\eta\\)，\\(\\varepsilon\\) 是 \\(\\eta\\) 的奇偶性，本原特征的值由局部分量（模 \\(2^{e+2}\\) 的部分、\\(\\psi^j\\)、\\((\\cdot/q)\\)、\\((\\cdot/d)\\)）独立计算；对奇宿主再用不含 \\(\\varepsilon\\) 的标号比较一次。顶取 \\(A_0\\) 中 \\(4k\\) 个元素、其余每个陪集中 \\(3k\\) 个；另取份额相等的顶与份额有偏差的顶作对照。平均恒等式的两边按定义计算，\\(G_\\psi\\) 用 Python 的 \\(\\texttt{random.Random(20261122)}\\) 取随机复数；顶与厚集也由它选取。真实的 \\(G^\\Psi\\) 取相容的 \\(\\ell(\\psi)=\\frac{L'}L(1,\\chi_\\psi)\\)，后者由 Hurwitz zeta 函数在 \\(s=1\\) 处的 Laurent 展开（双伽马函数与第一个广义 Stieltjes 常数）用 mpmath 计算。双精度浮点。"
-    result: "三个宿主的结构都与命题一致：\\(|H|=c\\,2^e\\)（\\(c=1,3,6\\)），\\(A_0\\) 是指数为 \\(o\\) 的循环群，在 \\(A_0\\) 上平凡的 \\(H\\) 的特征恰是 \\(\\psi\\) 的幂，\\(|\\Psi_0|=4o\\)。复共轭：加扭的映射在三个宿主上都把 \\(-1\\) 送到 \\((1,1,0)\\)；奇宿主上 \\([-1]\\ne0\\)，不加扭的映射把 \\(-1\\) 送到 \\((1,1,[-1])\\ne(1,1,0)\\)，偶宿主上两者相同。陪集平均与本原特征值之差不超过 \\(2.4\\times10^{-15}\\)；奇宿主的 \\(48\\) 个奇 \\(\\eta\\) 的特征若用不含奇偶性的标号，差达到 \\(2\\)。三阶特征的宿主上，\\(20\\) 个顶（\\(8+6+6\\)）给出 Fourier 系数 \\(1,\\ 0.1,\\ 0.1\\)；份额相等时系数为 \\(2.5\\times10^{-16}\\)；份额 \\(7,7,6\\)（\\(\\delta=0.05\\)）时 \\(|\\sum_t\\psi(t)-2|=1.732\\le o\\delta N_T=3\\)。六阶特征的宿主上，\\(19\\) 个顶（\\(4+3\\cdot5\\)）给出 \\(\\frac1{N_T}\\sum_t\\psi^j(t)=0.052631578947=\\tfrac1{19}\\)（\\(j=1,\\dots,5\\)）；份额相等时为 \\(4.9\\times10^{-16}\\)；份额 \\(3,4,3,3,3,3\\)（\\(\\delta=\\tfrac1{19}\\)）时偏差 \\(2.000\\le o\\delta N_T=6\\)。平均恒等式的最大相对差是 \\(1.8\\times10^{-15}\\)、\\(1.9\\times10^{-15}\\)（\\(\\zeta\\) 的宿主：\\(7\\times10^{-17}\\)）；\\(\\Psi_0\\) 以外的特征对单个平移的贡献可达 \\(0.204\\)、\\(0.143\\)，平均后不超过 \\(2.4\\times10^{-16}\\)。\\(x=10^5\\) 时，组合与公式相等：三阶特征 \\(-419.698559\\)，六阶特征 \\(-510.421689\\)，\\(\\zeta\\) 的宿主 \\(-214.349362\\)；保留部分 \\(G_{\\operatorname{cyc}\\psi}(10^5)\\) 分别是 \\(8.668\\)、\\(-0.061\\)，\\(G(10^5)=3.671\\)；六阶特征的宿主上，奇幂 \\(\\psi,\\psi^3,\\psi^5\\) 对应的保留特征在 \\(\\mathcal G\\) 中的第二个坐标是 \\(1\\)。有界特征的 \\(|\\widehat G_\\chi(10^5)|\\) 至多 \\(1221.0\\)（导子 \\(3507\\)）；\\(\\frac{L'}L(1,(\\tfrac\\cdot{23}))=-0.42212095\\)，\\(\\frac{L'}L(1,(\\tfrac\\cdot7))=0.015636\\)，与已有的值一致。"
-    meaning: "核对的是[[core-inequality]]证明中第三、四步的式子与[[kept-and-bounded-characters]]中份额给出权重的引理：对平移平均去掉在 \\(A_0\\) 上非平凡的特征，对顶求和使 \\(\\psi\\) 的各次幂以 \\(\\tfrac1{3o+1}\\) 的权重留下，平均之后的组合在 \\(\\zeta\\) 的情形是 \\(G+G_{(\\cdot/q)}-G_{(\\cdot/d)}-G_{(\\cdot/qd)}\\)，即权 \\((1+\\chi_q)(1-\\chi_d)\\)。陪集平均与本原特征一致是[[fourier-dictionary]]。这几个宿主的 \\(q,d\\) 很小，有界特征的值因此可以超过 \\(\\sqrt x\\)；路线中的 \\(q,d\\) 是按好素数对选取的极大素数，有界特征的界由辅助素数一章提供。计算不涉及格与记账，只说明这一步本身是精确的有限群恒等式。奇宿主检验的是 [[host-field-existence]] 中 Artin 映射的扭：没有因子 \\((a/q)\\)，复共轭不落在 \\((1,1,0)\\)，字典的标号也会错。"
-    script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/host_averaging.py"
-    output: scripts/computations/out/host_averaging.txt
-    concepts: [core-inequality, kept-and-bounded-characters, fourier-dictionary, host-field-existence, level]
-    sources:
-      - {id: paper-adriazola-route, at: "§7.2 Theorem 7.2；§9.4 Lemma 9.6"}
-
-  - id: formal-group-valuation
-    part: part-inert
-    title: "高为 2 的对数的逆级数与信用引理：两条 CM 曲线上的核对"
-    claim: "设 \\(p\\) 是素数，\\(\\ell(X)=\\sum_{j\\ge0}X^{p^{2j}}/p^j\\)，\\(g=\\ell^{-1}=\\sum_ag_az^a\\)。则 \\(v_p(g_a)\\ge-(a-1)/(p^2-1)\\)，等号恰在 \\(a\\) 是 \\(p^2\\) 的幂时成立。对 CM 曲线 \\(y^2=x^3-x\\)（复乘环 \\(\\mathbb Z[i]\\)）与 \\(y^2=x^3+1\\)（复乘环 \\(\\mathbb Z[\\zeta_3]\\)），设 \\(t(z)=\\sum_ac_az^a\\) 是形式群的指数（参数 \\(t=-x/y\\) 作为不变微分的坐标 \\(z\\) 的函数），\\(T_a=a!\\,c_a=t^{(a)}(0)\\)。在惰性素数处 \\(v_p(c_a)\\ge-(a-1)/(p^2-1)\\)，并且信用引理 \\(v_p(T_a)\\ge\\frac{a-s_p(a)}{p-1}-\\frac{a-1}{p^2-1}\\) 成立（\\(s_p\\) 是 \\(p\\) 进数字和）；在分裂素数处只有高为 1 的界 \\(v_p(c_a)\\ge-(a-1)/(p-1)\\)。"
-    scale: "模型对数：\\(p=3,5,7\\)，\\(a\\le1201\\)（非零系数分别是 151、51、26 个）。曲线：\\(a\\le601\\)；\\(y^2=x^3-x\\) 的 151 个非零 \\(T_a\\)，惰性素数 \\(3,7,11,19,23\\)，分裂素数 \\(5,13,17\\)；\\(y^2=x^3+1\\) 的 101 个非零 \\(T_a\\)，惰性素数 \\(5,11,17,23,29\\)，分裂素数 \\(7,13,19\\)。对照：\\(y^2=x^3-x\\) 的 \\(\\sigma\\) 函数，\\(a\\le241\\)。"
-    method: "模型对数用替换 \\(X=\\varpi Y\\)（\\(\\varpi^{p^2-1}=p\\)）：\\(L(Y)=\\ell(\\varpi Y)/\\varpi\\) 的系数是整数，一次项是 \\(Y\\)，所以逆级数 \\(E\\) 也是整数系数，\\(g_a=E_a/p^k\\)（\\(a=1+k(p^2-1)\\)）；\\(E\\) 由幂级数乘方的 Miller 递推精确计算，并与直接的有理数计算（\\(p=3\\)，次数不超过 \\(201\\)）比较。曲线 \\(y^2=x^3+Ax+B\\)：由 \\(x'=2y\\)、\\(y'=3x^2+A\\) 与 \\(w=t^3+Atw^2+Bw^3\\)（\\(w=-1/y\\)）得到 \\(t'=1-2Atw-3Bw^2\\)、\\(w'=3t^2+Aw^2\\)，用 Leibniz 公式精确算出整数 \\(T_a=t^{(a)}(0)\\)；在次数不超过 \\(61\\) 的范围内与由 Weierstrass 函数的 Laurent 级数算出的 \\(t=-2\\wp/\\wp'\\) 逐项比较。\\(\\sigma=z\\exp\\bigl(-\\sum_nc_nz^{2n}/(2n(2n-1))\\bigr)\\)，其中 \\(\\wp=z^{-2}+\\sum_nc_nz^{2n-2}\\)。全部是精确的整数与有理数运算。"
-    result: "模型对数：\\(v_p(g_a)+(a-1)/(p^2-1)=v_p(E_a)\\ge0\\)，等号恰在 \\(a=1,9,81,729\\)（\\(p=3\\)）、\\(1,25,625\\)（\\(p=5\\)）、\\(1,49\\)（\\(p=7\\)）处成立；\\(E\\equiv\\sum_j(-1)^jW^{p^{2j}}\\pmod p\\)；与直接计算一致，例如 \\(g_9=-\\tfrac13\\)，\\(g_{17}=1\\)，\\(g_{25}=-\\tfrac{13}3\\)。曲线：\\(T_5=48\\)，\\(T_9=48384\\)（\\(y^2=x^3-x\\)）；\\(T_7=-2160\\)，\\(T_{13}=821145600\\)（\\(y^2=x^3+1\\)）；\\(T_a\\) 只在 \\(a\\equiv1\\pmod4\\)（相应地 \\(a\\equiv1\\pmod6\\)）时非零，与 \\(t=-2\\wp/\\wp'\\) 一致。十个惰性素数上两个不等式都成立：\\(v_p(c_a)+(a-1)/(p^2-1)\\) 的最小值 \\(0\\) 恰在 \\(a=1\\) 与 \\(a=p^2\\)（\\(p=3\\) 时还有 \\(a=81\\)）处取到，信用引理在 \\(a=p^2\\) 处取等号（\\(p=29\\) 时 \\(p^2>601\\)，最小余量 \\(0.007\\)）；\\(v_p(T_a)-ap/(p^2-1)\\) 落在 \\([-0.998,\\,2.625]\\) 中。例如 \\(y^2=x^3-x\\)、\\(a=101\\)：\\(v_3,v_7,v_{11}\\) 是 \\(37,14,9\\)，引理的下界是 \\(35.5,13.9,8.2\\)，信用是 \\(37.9,14.7,9.3\\)。六个分裂素数不整除任何一个非零的 \\(T_a\\)；高为 1 的界取到等号，高为 2 的界不成立（例如 \\(p=5\\) 时最小余量是 \\(-123\\)）。\\(\\sigma\\) 的导数在 \\(a=1,5,9,13,17,21\\) 处是 \\(1,-2,-36,552,5136,5146848\\)；它们在 \\(3\\) 处的指数在 \\(a=101\\) 时是 \\(13\\)，\\(a=241\\) 时是 \\(28\\)，而同阶的 \\(T_a\\) 是 \\(37\\) 与 \\(91\\)，信用是 \\(37.9\\) 与 \\(90.4\\)。"
-    meaning: "这是 [[formal-groups-height]] 中逆级数的赋值界与信用引理的数值核对，也核对了 CM 曲线在惰性素数处的形式群确实属于高为 2 的那一类：同一条曲线在分裂素数处只满足高为 1 的界，没有增益。等号在 \\(a=p^2\\) 处取到，所以引理不能改进。\\(\\sigma\\) 函数是对照：\\(\\sigma=t\\,e^{-\\phi(t)}\\)，未修正的 theta 函数在惰性素数处远达不到信用，而形式群的参数 \\(t\\) 本身达到；路线中惰性素数处的 theta 核也要先乘以这样的修正因子（[[theta-kernel-integrality-inert]]）。计算只涉及一个变量的经典对象，不检验路线中多个变量的核与赋值估计（[[valuation-estimate-inert]]）。"
-    script: "python3 -I scripts/computations/formal_group_valuation.py"
-    output: scripts/computations/out/formal_group_valuation.txt
-    concepts: [formal-groups-height, valuation-estimate-inert, inert-prime-credit, complex-multiplication, theta-kernel-integrality-inert]
-    sources:
-      - {id: paper-rubinstein-zeta, at: "§I.3，式 (I.10)–(I.11)；Part II §2，式 (II.4)–(II.5)；Part II §6.5（\\(\\sigma\\) 的导数）；§III.5 Lemma 1"}
-      - {id: paper-adriazola-route, at: "§4.5（替换 \\(X\\mapsto\\varpi X\\)，\\(\\varpi^{p^2-1}=p\\)）"}
-  - id: chowla-selberg
-    part: part-archimedean
-    title: "Chowla–Selberg 公式：十五个虚二次域上的核对"
-    claim: "设 \\(-D\\) 是基本判别式，\\(K=\\mathbb Q(\\sqrt{-D})\\) 的类数为 \\(h\\)、单位根个数为 \\(w\\)，\\(\\chi=\\chi_{-D}\\)，\\((a,b,c)\\) 遍历判别式 \\(-D\\) 的约化型，\\(\\tau=\\frac{-b+i\\sqrt D}{2a}\\)，\\(y=\\operatorname{Im}\\tau\\)。则 \\(\\prod_\\tau y|\\eta(\\tau)|^4=(4\\pi\\sqrt D)^{-h}\\prod_{m=1}^{D-1}\\Gamma(m/D)^{w\\chi(m)/2}\\)。它由两个恒等式合成：类平均 \\(\\frac1h\\sum\\log(4\\pi y|\\eta(\\tau)|^4)=\\gamma+\\log\\frac{2\\pi}{\\sqrt D}-\\frac{L'}L(1,\\chi)\\)（Kronecker 极限公式），以及 \\(\\frac{L'}L(1,\\chi)=\\gamma+\\log2\\pi-\\frac w{2h}\\sum_m\\chi(m)\\log\\Gamma(m/D)\\)（Lerch 公式与函数方程）；同时核对 \\(L(1,\\chi)=\\frac{2\\pi h}{w\\sqrt D}\\) 与 \\(h=-\\frac w{2D}\\sum_mm\\chi(m)\\)。"
-    scale: "十五个基本判别式 \\(-D\\)：\\(D=3,4\\)（\\(w=6,4\\)），\\(7,8,15,20,23,24,39,47,56,71,84,163,420\\)；类数 \\(1\\) 到 \\(8\\)，其中九个 \\(D\\) 不是素数，\\(D=84\\) 与 \\(420\\) 的类群分别是 \\((\\mathbb Z/2)^2\\) 与 \\((\\mathbb Z/2)^3\\)。"
-    method: "枚举约化本原型；\\(\\eta(\\tau)=q^{1/24}\\prod(1-q^n)\\) 用 mpmath 的 \\(q\\)-Pochhammer 符号计算，\\(\\Gamma\\) 用 \\(\\log\\Gamma\\) 计算。\\(L(1,\\chi)\\) 与 \\(L'(1,\\chi)\\) 不经过 \\(\\Gamma\\) 值独立计算：\\(F(s)=\\sum_m\\chi(m)\\zeta(s,m/D)=D^sL(s,\\chi)\\) 是整函数（\\(\\chi\\) 的值之和为 \\(0\\)），\\(F(1)\\)、\\(F'(1)\\) 由 Cauchy 公式在圆 \\(|s-1|=\\tfrac12\\) 的 48 个点上用梯形公式取得，误差小于 \\(10^{-40}\\)。40 位有效数字。"
-    result: "十五例全部相符：(CS) 两边之差至多 \\(6\\times10^{-40}\\)，类平均恒等式与 Lerch 恒等式两边之差至多 \\(4\\times10^{-38}\\)，两个类数公式之差至多 \\(9\\times10^{-39}\\)。例如 \\(D=4\\)：\\(4\\pi|\\eta(i)|^4=\\Gamma(\\frac14)^4/(4\\pi^2)=4.3768792305\\)；\\(D=3\\)：\\(|\\eta(\\rho)|^4=\\sqrt3\\,\\Gamma(\\frac13)^6/(16\\pi^4)=0.4107879067\\)；\\(D=15\\)（\\(h=2\\)）：两边都是 \\(0.0895307289\\)；\\(D=420\\)（\\(h=8\\)）：两边都是 \\(1.3834146324\\times10^{-9}\\)。平均 CM 周期 \\(\\Omega_K=\\exp(\\text{类平均})\\) 在 \\(D=7\\) 时是 \\(4.1641075\\)，在 \\(D=163\\) 时是 \\(0.1002479\\)，那里 \\(\\frac{L'}L(1,\\chi)=2.1683271\\)。"
-    meaning: "这是 [[chowla-selberg-formula]] 中定理与证明里两个恒等式的数值核对，覆盖了 \\(w=4,6\\) 的两个域、类数大于 1 的域与 \\(D\\) 不是素数的情形；证明路线只在 \\(d\\equiv7\\pmod{16}\\) 的素数上用到类平均恒等式；素数 \\(d\\) 的情形（十二个素数 \\(7\\le d\\le83\\)，其中 \\(7,23,71\\) 满足这个同余）的核对另见[计算一栏中 CM 周期的类平均一项](#/computations?at=cm-period)（\\(7,23,47,71\\) 在两处都出现）；常数在路线中的作用见 [[cm-mean-period]]。这是经典恒等式，计算只核对式子与常数，不检验路线中与它相关的陈述。"
-    script: "uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/chowla_selberg.py"
-    output: scripts/computations/out/chowla_selberg.txt
-    concepts: [chowla-selberg-formula, cm-mean-period, main-term-cancellation, quadratic-character-field, hurwitz-zeta]
-    sources:
-      - {id: paper-jaswal-zenodo, at: "§4.1（类平均恒等式与 \\(\\log\\Omega=\\frac{L'}L(0,\\chi_{-d})-\\log(\\operatorname{rd}_E/d)\\)）；Table 3 第 9 步"}
-      - {id: paper-rubinstein-zeta, at: "§I.7，式 (I.33)、(I.34)（\\(\\mathbb Q(i)\\) 的 \\(\\Omega=\\Gamma(\\frac14)^4/(4\\pi^2)\\)）"}
-  - id: sha-bernoulli
-    part: part-galois
-    title: "\\(\\mathbb Q\\) 上 Tate 扭的 \\(\\text{Ш}\\)：非正则对、减部之和与 \\(37\\) 进中心"
-    claim: "对奇素数 \\(\\ell\\) 与奇数 \\(i\\)，\\(\\text{Ш}^1_\\ell(\\mathbb Q,i)\\) 的长度是 \\(B_{i+1}/(i+1)\\) 的分子的 \\(\\ell\\) 进赋值（Mazur–Wiles 定理与 Poitou–Tate 对偶），它非零当且仅当 \\(\\ell\\mid B_k\\)，\\(k\\equiv i+1\\pmod{\\ell-1}\\)，\\(2\\le k\\le\\ell-3\\)（Herbrand–Ribet）。由此核对四件事：(1) \\(1000\\) 以下的非正则对；(2) 减部之和 \\(M(t)=\\sum_{i<t,\\ i\\ \\text{奇}}\\log\\bigl|\\text{分子}(B_{i+1}/(i+1))\\bigr|\\) 的增长是 \\(t^2\\log t\\) 的量级，与减部界 \\((\\mathrm M^-)\\) 的形状一致；(3) 固定一个非正则对时，长度沿扭的剩余类只在一个 \\(\\ell\\) 进“中心”附近变大，这是 Iwasawa 界 \\((\\mathrm{Iw})\\) 与例外扭的形状；(4) 减部的多项式界与 \\(\\ell=2\\) 的项在多大的 \\(x\\) 上才小于 \\(\\sqrt b=\\exp(\\tfrac12x^\\varepsilon)\\)。"
-    scale: "(1) \\(5\\le\\ell<1000\\) 的全部素数与偶数 \\(2\\le k\\le\\ell-3\\)；(2) 精确的 \\(B_n\\)，\\(n\\le300\\)，\\(t\\le300\\)，并分解 \\(i<40\\) 的分子；(3) \\((\\ell,k_0)=(37,32)\\) 与 \\((59,44)\\)，\\(k\\equiv k_0\\pmod{\\ell-1}\\) 走过模 \\(\\ell(\\ell-1)\\) 的两个周期（\\(74\\) 与 \\(118\\) 个值）；(4) \\(\\varepsilon=\\tfrac1{53}\\) 与 \\(\\tfrac1{100}\\)。"
-    method: "只用 Python 标准库与精确整数运算。(1) 对 \\((\\ell-1)\\nmid k\\)，\\(\\sum_{j<\\ell}j^k\\equiv\\ell B_k\\pmod{\\ell^2}\\)，所以 \\(\\ell\\mid B_k\\) 当且仅当 \\(\\ell^2\\) 整除这个和。(2) 由递推得到有理数 \\(B_n\\)，分子用 Miller–Rabin 与 Pollard \\(\\rho\\) 分解。(3) 用 Voronoi 同余 \\((a^k-1)B_k\\equiv ka^{k-1}\\sum_{j<M}j^{k-1}\\lfloor ja/M\\rfloor\\pmod M\\)，\\(M=\\ell^3\\)，\\(a=2\\)，得到 \\(B_k\\bmod\\ell^3\\)，再取 \\(v_\\ell(B_k/k)\\)；\\(k\\le300\\) 的值与精确的 \\(B_k\\) 逐一核对。(4) 对 \\(\\log x\\) 二分：减部界取 \\([E:\\mathbb Q]=8x^{2+8\\varepsilon}\\)、\\(t=x^{401}\\)、\\(\\log(tN)=2x^{\\varepsilon/4}\\)。"
-    result: "(1) \\(1000\\) 以下 \\(167\\) 个奇素数中 \\(64\\) 个非正则，非正则对 \\(81\\) 个，最大非正则指数 \\(3\\)（\\(\\ell=491,617,647\\)）；\\(200\\) 以下的是 \\((37,32)\\)、\\((59,44)\\)、\\((67,58)\\)、\\((101,68)\\)、\\((103,24)\\)、\\((131,22)\\)、\\((149,130)\\)、\\((157,62)\\)、\\((157,110)\\)。(2) \\(i<40\\) 的分子与已知的表一致（\\(i=11\\)：\\(691\\)；\\(i=31\\)：\\(37\\cdot683\\cdot305065927\\)）；\\(M(100)=3699.9\\)，\\(M(300)=55241.5\\)，与 \\(\\tfrac14t^2\\log t\\) 之比从 \\(t=20\\) 的 \\(0.125\\) 增到 \\(t=300\\) 的 \\(0.430\\)，始终远小于 \\(3t^2\\log t\\)。(3) \\(\\ell=37\\)：\\(v_{37}(B_k/k)\\) 只取 \\(1,2\\)，取 \\(2\\) 恰在 \\(k=284,1616\\)，相差 \\(1332=37\\cdot36\\)；\\(\\ell=59\\)：取 \\(2\\) 恰在 \\(k=914,4336\\)，相差 \\(3422=59\\cdot58\\)；全部 \\(13\\) 个可核对的值与精确值相符。(4) \\(\\varepsilon=\\tfrac1{53}\\)：减部界从 \\(\\log x\\approx741.6\\)（\\(x\\approx10^{322}\\)）起、\\(\\ell=2\\) 的项从 \\(\\log x\\approx176.9\\) 起小于 \\(\\sqrt b\\)；\\(\\varepsilon=\\tfrac1{100}\\)：\\(1467.4\\) 与 \\(333.7\\)。"
-    meaning: "它把 [[tate-shafarevich-groups]] 中的对照落到数上：奇数次扭的 \\(\\text{Ш}\\) 是减部，由 Bernoulli 数控制；偶数次扭是 Vandiver 猜想所说的加部，这里不计算（猜想已验证到 \\(2^{31}\\)）。(2) 说明 \\(\\text{Ш}\\) 窗口界 (V) 的左边真的有 \\(t^2\\log t\\) 的量级，所以界必须是 \\(\\exp(\\tfrac12x^\\varepsilon)\\) 而不是 \\(\\tfrac12x^\\varepsilon\\)（[[sha-window-bound-v]]、[[minus-part-bound-m]]）。(3) 是 \\((\\mathrm{Iw})\\) 中“到中心的距离”的一个具体实例，例外扭由此而来（[[window-lemma]]、[[zp-extensions]]）。这些都是 \\(\\mathbb Q\\) 上的计算，不检验宿主域上的任何一步，也不检验代码。"
-    script: "python3 -I scripts/computations/sha_bernoulli.py"
-    output: scripts/computations/out/sha_bernoulli.txt
-    concepts: [tate-shafarevich-groups, bernoulli-numbers, sha-window-bound-v, minus-part-bound-m, window-lemma, zp-extensions, vandiver-conjecture]
-    sources:
-      - {id: paper-rubinstein-zeta, at: "§III.9.5（\\(\\mathbb Q\\) 与 \\(\\mathbb Q(\\sqrt{-1})\\) 的情形、Bernoulli 数表、尺度 \\(\\log x\\approx742\\)）"}
-      - {id: washington-1997, at: "非正则素数、Kummer 同余、Kubota–Leopoldt \\(p\\) 进 \\(L\\) 函数"}
-  - id: cyclotomic-descent
-    part: part-galois
-    title: "沿分圆生成元下降的代价：\\(\\sum_{k\\le H}v_\\ell(u^k-1)\\) 的精确公式与上界"
-    claim: "设 \\(\\ell\\) 是奇素数，\\(u\\) 是 \\((\\mathbb Z/\\ell^2)^\\times\\) 的生成元（于是是 \\(\\mathbb Z_\\ell^\\times\\) 的拓扑生成元），\\(M=\\lfloor H/(\\ell-1)\\rfloor\\)。则 \\(S(H)=\\sum_{k=1}^Hv_\\ell(u^k-1)=M+v_\\ell(M!)\\)，并且 \\(S(H)\\le M\\ell/(\\ell-1)\\le H\\ell/(\\ell-1)^2\\)。在 Wach 模上，\\(\\gamma\\) 在 \\(\\pi^kN/\\pi^{k+1}N\\) 上作用为乘以 \\(\\chi(\\gamma)^k\\)，所以 \\(S(H)\\) 是把 \\(\\pi^H\\) 去掉的代价；另外核对 \\(\\gamma(\\pi)=(1+\\pi)^u-1\\) 满足 \\(\\gamma(\\pi^k)\\equiv u^k\\pi^k\\pmod{\\pi^{k+1}}\\)。"
-    scale: "八个奇素数 \\(\\ell=3,5,7,11,13,17,29,101\\)；每个素数取最小的生成元与三个用固定随机数生成器选出的生成元（最大约 \\(10^6\\)）；\\(1\\le H\\le3000\\) 的每个 \\(H\\)，共 96,000 对 \\((u,H)\\)；幂级数的核对取 \\(k\\le12\\)。"
-    method: "\\(v_\\ell(u^k-1)\\) 在模 \\(\\ell^e\\) 的整数运算中精确计算，\\(e\\) 取得足够大，使 \\(\\ell^{e-2}>H\\)，从而 \\(u^k-1\\) 模 \\(\\ell^e\\) 不为零；\\(v_\\ell(M!)\\) 用 Legendre 公式；不等式用有理数精确比较。幂级数 \\((1+\\pi)^u-1\\) 的系数用二项式系数精确计算，再逐次乘方。只用 Python 标准库；随机数生成器取 random.Random(20261122)。"
-    result: "对全部 96,000 对，\\(S(H)=M+v_\\ell(M!)\\) 都精确成立，两个不等式都成立；幂级数的同余对全部素数与 \\(k\\le12\\) 成立。上界几乎取到：比值 \\(S(H)/(H\\ell/(\\ell-1)^2)\\) 的最大值在 \\(\\ell=3\\)、\\(u=2\\)、\\(H=1458=2\\cdot3^6\\) 处是 \\(0.9995\\)（\\(S=1093\\)，上界 \\(1093.5\\)），在 \\(\\ell=11\\)、\\(H=1210\\) 处是 \\(0.9992\\)。例如 \\(\\ell=11\\)、\\(u=2\\)：\\(H=110\\) 时 \\(S=12=11+v_{11}(11!)\\)；\\(H=1100\\) 时 \\(S=120\\)，上界 \\(121\\)；\\(H=2000\\) 时 \\(S=219\\)，上界 \\(220\\)。"
-    meaning: "这是 [[loss-at-twisted-places]] 中引理 2 的数值核对：扭位处损失界的指数主项 \\(H\\ell/(\\ell-1)^2\\) 来自沿 \\(\\gamma\\) 下降的代价，公式精确，上界在 \\(H=(\\ell-1)\\ell^r\\) 处渐近取到，不能改进。它只核对这一条初等的 \\(\\ell\\) 进计算，不检验 Wach 模层（内部包 PC-3）中的两条局部提升定理，也不检验损失界本身（[[wach-modules]]）。"
-    script: "python3 -I scripts/computations/cyclotomic_descent.py 3000"
-    output: scripts/computations/out/cyclotomic_descent.txt
-    concepts: [loss-at-twisted-places, wach-modules, de-rham-crystalline-semistable]
-    sources:
-      - {id: paper-adriazola-route, at: "§4.6（\\(\\pi^HN\\subset N'\\) 时去掉一次 \\(\\pi\\) 的代价是 \\(u^k-1\\)，\\(u=\\chi(\\gamma)\\)；总代价 \\(\\lfloor H/(\\ell-1)\\rfloor+v_\\ell(\\lfloor H/(\\ell-1)\\rfloor!)\\le H\\ell/(\\ell-1)^2\\)）"}
-  - id: eisenstein-congruence-count
-    part: part-galois
-    title: "一个整数控制一切素数处的 Eisenstein 同余：水平 \\(1\\) 的 \\(T_2\\)"
-    claim: "对水平 \\(1\\)、偶权 \\(k\\)，令 \\(\\lambda_k=1+2^{k-1}\\) 是 \\(T_2\\) 在 Eisenstein 级数 \\(E_k\\) 上的特征值，\\(D_k=\\det(\\lambda_k-T_2\\mid S_k)=\\prod_f(\\lambda_k-a_f(2))\\)。(1) \\(D_k\\) 是非零整数，并且 \\(\\dim S_k\\log(\\lambda_k-2^{(k+1)/2})\\le\\log|D_k|\\le\\dim S_k\\log(\\lambda_k+2^{(k+1)/2})\\)（Deligne 界）；(2) 整除 \\(B_k/k\\) 分子的每个素数 \\(\\ell>k+1\\) 都整除 \\(D_k\\)（尖形式与 \\(E_k\\) 的同余）。这是加部计数中“同余由一个非零整数控制，整数的大小由形式的个数控制”这一机制在经典情形中的样子。"
-    scale: "偶权 \\(12\\le k\\le60\\)，共 \\(25\\) 个权（\\(k=14\\) 时 \\(S_k=0\\)），\\(\\dim S_k\\) 从 \\(1\\) 到 \\(5\\)；\\(B_k/k\\) 分子中 \\(\\ell>k+1\\) 的素因子共 \\(51\\) 个。"
-    method: "只用 Python 标准库与精确整数、有理数运算。\\(S_k\\) 取上三角基 \\(\\Delta^iE_4^aE_6^b\\)（\\(q\\) 展开精确到 \\(q^{2\\dim S_k+2}\\)），由 \\(a_n(T_2f)=a_{2n}(f)+2^{k-1}a_{n/2}(f)\\) 得到 \\(T_2\\) 的整数矩阵，用无分数的 Bareiss 消去计算 \\(D_k\\)。Bernoulli 数由递推得到有理数，分子用试除、Miller–Rabin 与 Pollard \\(\\rho\\) 分解（随机数取 `random.Random(20261122)`）。"
-    result: "(1) 对每个 \\(k\\)，\\(D_k\\ne0\\)，\\(\\log|D_k|\\) 落在两个界之间（\\(k\\ge20\\) 时两界之差不超过 \\(0.01\\)）；\\(\\operatorname{tr}T_2\\) 与已知值相符（\\(k=12\\)：\\(-24\\)；\\(k=16\\)：\\(216\\)）。\\(D_{12}=2073=3\\cdot691\\)，\\(D_{16}=32553=3^2\\cdot3617\\)，\\(D_{18}=131601=3\\cdot43867\\)。(2) \\(51\\) 个素数 \\(\\ell>k+1\\) 全部整除 \\(D_k\\)，各自的赋值都是 \\(1\\)；例如 \\(k=32\\) 时 \\(37\\)、\\(683\\)、\\(305065927\\)，\\(k=44\\) 时 \\(59\\)、\\(8089\\)、\\(2947939\\)、\\(1798482437\\)。这些素数的 \\(\\log\\ell\\) 之和占 \\(\\log|D_k|\\) 的 \\(47\\%\\)（\\(k=52,60\\)）到 \\(92\\%\\)（\\(k=20\\)）。"
-    meaning: "加部界 (P) 的主情形把 Selmer 长度对一切 \\(\\ell\\) 的加权和界为一个非零整数的对数，而这个整数的大小由自守形式的个数控制（[[one-character-congruence-oc]]）。这里是同一形状在 \\(\\mathrm{GL}_2/\\mathbb Q\\) 上的经典版本：\\(\\ell\\mid D_k\\) 是 \\(\\ell\\) 处有 Eisenstein 同余的必要条件，非零性来自权（Deligne 界），大小来自 \\(\\dim S_k\\)。不同之处：这里的同余产生 \\(\\mathbb Q(\\zeta_\\ell)\\) 类群的减部（Herbrand–Ribet），路线是在虚二次域上的 \\(\\mathrm{GL}_3\\) 中用同余界住加部，并且需要剩余可约形变环的点都自守（(RT3) 及其姊妹陈述，[[r-equals-t-rt3]]）。计算不检验路线的任何一步，也不检验代码。"
-    script: "python3 -I scripts/computations/eisenstein_congruence_count.py 60"
-    output: scripts/computations/out/eisenstein_congruence_count.txt
-    concepts: [one-character-congruence-oc, load-bearing-d-sha-plus, euler-systems, plus-part-bound-p, hilbert-modular-forms]
-    sources:
-      - {id: paper-jaswal-zenodo, at: "§5.2（PropGK：Selmer 长度之和不超过一个非零整数的赋值的两倍，整数的大小由自守形式的计数控制）"}
-      - {id: paper-adriazola-route, at: "§4.6（迹的赋值之和是一个非零整数的高度，由自守形式的个数界住）"}
-      - {id: washington-1997, at: "非正则素数、Herbrand–Ribet 与 Bernoulli 数"}
+- id: zeta-zeros-1000
+  part: part-problem
+  title: \(\zeta\) 在高度 1000 以下的零点都在临界线上
+  claim: 临界带 \(0<\operatorname{Re}s<1\) 中虚部在 \((0,1000]\) 内的零点都在 \(\operatorname{Re}s=\tfrac12\) 上，并且都是单零点。
+  scale: \(0<\operatorname{Im}s\le1000\) 的全部 649 个零点；Hardy 函数在 \([0,1000]\) 上取 100,000 个格点。
+  method: Hardy 函数 \(Z(t)=e^{i\vartheta(t)}\zeta(\tfrac12+it)\) 是实值函数，它的每一次变号都是线上的一个零点。在步长 0.01 的格点上数变号，再与另一种方法得到的个数比较：mpmath 的 `nzeros(1000)` 用 Gram 点与 Turing 方法数整个临界带中高度 1000 以下的零点。两种计数相等，就说明带内的零点都在线上；单零点是因为每个变号区间只含一个零点。mpmath，15 位有效数字。
+  result: 变号 649 次，`nzeros(1000)` 也是 649。主项 \(\vartheta(1000)/\pi+1\approx648.62\)，所以 \(S(1000)\approx0.38\)。相邻零点的最小间距约 0.310（在 \(t\approx750.66\) 与 \(750.97\) 之间），远大于格点步长。前三个零点的虚部是 14.13472514…、21.02203964…、25.01085758…，最高的一个约 999.79。
+  meaning: 高度 1000 以下没有偏离临界线的零点，这是 RH 的一个有限片段，也让 [[critical-strip-line]] 与 [[zero-counting-riemann-von-mangoldt]] 中的量有了具体大小。这一事实早已被带误差控制的计算验证到高得多的高度；这里的计算是浮点的，不是区间算术，与这份开发的论证无关，也不是 RH 的证据。
+  script: uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/zeta_zeros.py 1000 0.01
+  output: scripts/computations/out/zeta_zeros.txt
+  figure: figures/hardy-z.svg
+  figure_caption: Hardy 函数 \(Z(t)\) 在 \(0\le t\le60\) 上的图像；每次变号是临界线上的一个零点（橙点是前十个零点 \(\tfrac12+i\gamma\)）。
+  concepts: [riemann-hypothesis, critical-strip-line, zero-counting-riemann-von-mangoldt, riemann-zeta-function]
+- id: functional-equations
+  part: part-problem
+  title: 函数方程、Gauss 和与正交关系：模不超过 30 的全部特征
+  claim: \(\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)\) 满足 \(\xi(s)=\xi(1-s)\)；对模 \(q\) 的本原特征 \(\chi\)（\(\chi(-1)=(-1)^a\)），\(|\tau(\chi)|^2=q\)，并且 \(\Lambda(s,\chi)=(q/\pi)^{(s+a)/2}\Gamma(\tfrac{s+a}2)L(s,\chi)\) 满足 \(\Lambda(s,\chi)=\dfrac{\tau(\chi)}{i^a\sqrt q}\Lambda(1-s,\bar\chi)\)；两条正交关系；模 \(q\) 的本原特征有 \(\sum_{d\mid q}\mu(q/d)\varphi(d)\) 个；\(\zeta(-2n)=0\)，\(\zeta(1-2n)=-B_{2n}/(2n)\)，\(\zeta(0)=-\tfrac12\)。
+  scale: 模 \(q\le30\) 的全部 278 个特征，其中非平凡的本原特征 167 个；函数方程在 501 个随机点上检验（每个本原特征 3 个，\(-1\le\operatorname{Re}s\le2\)，\(|\operatorname{Im}s|\le20\)）；\(\xi\) 在 50 个随机点上；\(n=1,\dots,30\)。
+  method: 特征按 \((\mathbb Z/q)^\times\) 的结构逐个素数幂构造，相位是精确的有理数。本原性按定义判断：对每个真因子 \(d\mid q\)，特征在 \(n\equiv1\pmod d\) 的单位上不全为 1。\(L\) 函数由 mpmath 经 Hurwitz \(\zeta\) 求值，30 位有效数字。
+  result: 本原特征的个数对每个 \(q\le30\) 都与公式相符。正交关系的最大误差 \(4\times10^{-30}\)；\(\bigl||\tau(\chi)|^2-q\bigr|\) 最大 \(2\times10^{-29}\)；函数方程的最大相对误差 \(3\times10^{-30}\)；\(\xi(s)=\xi(1-s)\) 的最大相对误差 \(2\times10^{-30}\)；\(\zeta(-2n)\) 为 0，\(\zeta(1-2n)=-B_{2n}/(2n)\) 对 \(n\le30\) 成立。全部误差都在 \(10^{-20}\) 以内。
+  meaning: 第一部写下的函数方程、根数 \(\tau(\chi)/(i^a\sqrt q)\) 的归一化与 \(\Gamma\) 因子没有抄错符号或因子。末端推导正是用函数方程把 \(\operatorname{Re}s>\tfrac12\) 上的非零性搬到 \(\operatorname{Re}s<\tfrac12\)（[[endgame-reduction]]）。这些都是经典定理；计算只核对式子的写法。
+  script: uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/dirichlet_checks.py fe 30
+  output: scripts/computations/out/dirichlet_fe.txt
+  concepts: [functional-equation-zeta, completed-zeta, trivial-zeros, functional-equation-dirichlet, completed-dirichlet-l-function, gauss-sum, character-orthogonality, primitive-character-conductor]
+- id: zero-free-boxes
+  part: part-problem
+  title: 小模数的 \(L\) 函数在临界线右侧的方盒中没有零点
+  claim: 对 \(\zeta\) 与模 \(3\le q\le13\) 的每个非平凡本原特征 \(\chi\)，\(L(s,\chi)\) 在方盒 \([0.51,3]\times[-30,30]\) 中没有零点。
+  scale: \(\zeta\) 与模 3 到 13 的全部 37 个非平凡本原特征，共 38 个函数；每个方盒的高度范围是 \([-30,30]\)；边界上共计算了 227,088 个函数值。
+  method: 辐角原理：沿方盒的边界追踪 \(\arg f\)，绕数就是盒中零点的个数；\(\zeta\) 取 \(f(s)=(s-1)\zeta(s)\) 以去掉极点。步长自适应，保证每一步辐角的变化小于 0.4，并记录边界上 \(|f|\) 的最小值。作为对照，同一个程序在包含临界线的方盒 \([0.49,3]\times[-30,30]\) 中数出线上的零点，说明它确实看得见零点。mpmath，15 位有效数字。
+  result: 38 个函数在 \([0.51,3]\times[-30,30]\) 中的零点个数全是 0，绕数离最近整数的距离不超过 \(6\times10^{-14}\)。包含临界线的方盒中共数出 998 个零点：\(\zeta\) 是 6 个（\(\pm14.13\)、\(\pm21.02\)、\(\pm25.01\)），各个 \(L\) 函数在 16 到 31 个之间。边界上 \(|f|\) 的最小值约为 0.011。
+  meaning: 这是开发的深部陈述（[[zf-statement]]：\(\operatorname{Re}s>\tfrac12\) 中不为零）在有限方盒中的数值样本。盒子之外的高度、\(0.5<\operatorname{Re}s<0.51\) 的窄条和更大的模数都没有覆盖。它让陈述的含义具体化，不检验开发的任何一步，也不是 GRH 的证据：这个范围内的 GRH 早已被严格的计算验证过。
+  script: uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/dirichlet_checks.py boxes 13 30
+  output: scripts/computations/out/dirichlet_boxes.txt
+  figure: figures/l-functions-line.svg
+  figure_caption: \(|L(\tfrac12+it,\chi)|\) 在 \(0\le t\le30\) 上，\(\chi\) 取模 4、模 5（实）与模 3 的本原特征：降到 0 的地方就是临界线上的零点。
+  concepts: [grh-dirichlet, zf-statement, dirichlet-l-function]
+- id: landau-toy
+  part: part-reduction
+  title: 带窗口 Landau 判据的玩具例子：实零点 \(s=\tfrac34\)
+  claim: 对 \(f(s)=1-2^{3/4-s}\)，\(G_f(x)=\log2\bigl(\sum_{k\ge1,\,2^k\le x}2^{3k/4}+x\sum_{2^k>x}2^{-k/4}\bigr)\) 处处为正；\(G_f(x)/x^{3/4}\) 在 \(\log_2x\) 上（渐近地）以 1 为周期，取值在 5.31 与 5.37 之间，平均值是实零点处的留数 \(1/(\tfrac34\cdot\tfrac14)=\tfrac{16}3\)。
+  scale: 一个周期 \([2^{40},2^{41}]\)，在 \(\log_2x\) 上取 200,000 步；闭式与定义式在 3 个点上对照。
+  method: 按定义 \(G_f(x)=\sum_{n\le x}b_n(x/n-1)+x\,\tfrac{f'}{f}(1)\)（\(-f'/f(s)=\sum_kb_{2^k}2^{-ks}\)，\(b_{2^k}=-2^{3k/4}\log2\)）直接求和，与闭式比较；在一个周期上用梯形法求 \(\log_2x\) 上的平均值。双精度浮点。
+  result: 闭式与定义式一致（相对差小于 \(10^{-14}\)）。最小值 5.313387，最大值 5.373232，平均值 5.333333，与 \(16/3\) 相符；处处为正。
+  meaning: 系数 \(b_n\) 全是负的，\(G_f\) 却处处为正并且像 \(x^{3/4}\) 那样增长：起作用的是实零点处留数的符号，不是系数的符号（[[windowed-landau-criterion]]）。所以对任何 \(\theta<\tfrac34\)，上界 \(G_f(x)\le Cx^\theta\) 在足够远的每个窗口上都不成立，与判据一致。这是对 [[windowed-landau-criterion]] 一页中例子的数值核对。
+  script: python3 -I scripts/computations/landau_toy.py
+  output: scripts/computations/out/landau_toy.txt
+  figure: figures/landau-toy.svg
+  figure_caption: \(G_f(x)/x^{3/4}\) 在三个周期 \(2^{40}\le x\le2^{43}\) 上：以 \(\log_2x\) 为周期地在 5.31 与 5.37 之间摆动，平均值是实零点处的留数 \(16/3\)。
+  concepts: [one-sided-criterion, landau-nonnegative-coefficients]
+- id: hasse-weil
+  part: part-problem
+  title: 有限域上曲线的点数与 Hasse–Weil 界
+  claim: 椭圆曲线 \(y^2=x^3+ax+b\)：\(a_p=p+1-\#E(\mathbb F_p)\) 满足 \(a_p^2\le4p\)，并且每个整数 \(|t|\le2\sqrt p\) 都是某条曲线的 \(a_p\)；亏格 2 的曲线 \(y^2=f(x)\)（\(\deg f=5\)）：\((\#C(\mathbb F_p)-p-1)^2\le16p\)；Weil 对特征和的界：\(f\) 无平方因子、次数为 \(d\) 时 \(\bigl|\sum_{x\in\mathbb F_p}\bigl(\tfrac{f(x)}p\bigr)\bigr|\le(d-1)\sqrt p\)。
+  scale: 椭圆曲线：\(5\le p<200\) 的每个素数上的全部 \(y^2=x^3+ax+b\)（\(4a^3+27b^2\neq0\)），共 560,830 条；亏格 2：100 到 2000 之间的 24 个素数上各 20 条随机曲线，共 480 条；Weil 界：同样 24 个素数上，次数 3 到 8 各 20 个随机的无平方因子多项式，共 2880 个。
+  method: 点数由 Legendre 符号表精确累加；界在平方之后作为整数不等式精确检查；无平方因子由 \(\gcd(f,f')=1\) 判断。随机多项式由固定的伪随机数生成，可以重复。
+  result: 全部满足各自的界。\(|a_p|/(2\sqrt p)\) 的最大值是 0.9976；每个素数上，\([-2\sqrt p,2\sqrt p]\) 中的每个整数都作为某条曲线的 \(a_p\) 出现。亏格 2 的比值 \(|\#C-p-1|/(4\sqrt p)\) 最大是 0.760；Weil 界的比值 \(|S|/((d-1)\sqrt p)\) 在次数 3 到 8 上的最大值依次是 0.950、0.683、0.760、0.541、0.681、0.456。
+  meaning: 误差确实是 \(\sqrt p\) 的量级，不会更小：\(|a_p|/(2\sqrt p)\) 的最大值接近 1。所以 Stepanov 方法中取重数 \(M\approx\sqrt q\) 的平衡给出的指数 \(\tfrac12\) 是误差的真实大小，不是方法的损耗（[[stepanov-method]]、[[stepanov-determinant-idea]]）。主线论文把有限域上的这个证明当作整条路线的模型，并在那里用算出的点数对照定理。
+  script: python3 -I scripts/computations/hasse_weil.py 200
+  output: scripts/computations/out/hasse_weil.txt
+  figure: figures/sato-tate.svg
+  figure_caption: \(\mathbb F_{199}\) 上全部 39,402 条椭圆曲线的 \(a_p/2\sqrt p\) 的分布（每两个相邻的 \(a_p\) 值一格），与 Sato–Tate 密度 \(\tfrac2\pi\sqrt{1-t^2}\) 对照；固定一个素数时只是近似，起伏来自类数。
+  concepts: [hasse-weil-bound, weil-bound-character-sums, stepanov-method, weil-conjectures, stepanov-determinant-idea]
+  sources:
+  - id: paper-adriazola-route
+    at: §3.1 与 Figure 2（定理与算出的点数对照）
+- id: stepanov-count
+  part: part-idea
+  title: Stepanov 的辅助函数：在小曲线上构造并检验
+  claim: Stepanov 方法的两种形式在具体曲线上确实给出所说的对象。(1) 对 \(y^2=f(x)\)，\(f=x^3+x+1\)，\(p=53,101\)：线性方程组有非零解，多项式 \(F=\sum_j(r_j+s_jg)X^{jp}\)（\(g=f^{(p-1)/2}\)）不为零，在每个使 \(f(x)\) 为非零平方的 \(x\) 处至少有 \(M=\lfloor\sqrt p\rfloor\) 重零点，所以 \(M\cdot\#S_f\le\deg F\)。(2) Bombieri 的形式，\(\mathbb F_{25}\) 上的 \(y^2=x^3+x+1\) 与 \(\mathbb F_{121}\) 上的 \(y^2=x^5+x+1\)：比较映射 \(\delta\) 的核非零，\(h=\sum_ia_ib_i^{q/M}\) 在每个仿射有理点处为零，\(N-1\) 不超过 \(h\) 在无穷远点的极点阶，后者不超过 \(\ell+nq/M\)。(3) 第 (1) 部分第四步的界 \(\bigl(K-1+cd+(J-1)p\bigr)/M\) 作为消失阶 \(M\) 的函数，在 \(M\approx\sqrt p\) 附近取最小值。(4) 取第五步的参数，这个界对每个素数都不小于真实的 \(\#S_f\)。
+  scale: (1) 两个素数：\(p=53\)（250 个未知数，245 个条件）与 \(p=101\)（686 个未知数，640 个条件）；(2) 亏格 1 与亏格 2 各一条曲线（28 与 126 个未知数）；(3) \(p=10007\)，\(M\) 从 2 到 2999；(4) 同一条曲线 \(y^2=x^3+x+1\) 在 \(144<p<20000\) 的全部 2228 个素数上的真实 \(\#S_f\) 与定理的界。
+  method: 有限域上的精确运算，只用 Python 标准库，没有随机性。(1) 按第五步的参数取 \(M=\lfloor\sqrt p\rfloor\)，\(K=\lfloor(p-d+1)/2\rfloor\)，\(J\) 取最小可行值，列出要求 \(T_k\equiv0\)（\(k<M\)）的线性条件，用 Gauss 消元求核向量，展开 \(F\)，再对每个 \(x\in S_f\) 反复除以 \(X-x\) 数出重数。(2) \(\mathbb F_{p^2}=\mathbb F_p[t]/(t^2-n)\)，\(n\) 为非平方；函数写成 \(A(x)+B(x)y\)，用 \(y^2=f(x)\) 约化；\(L(k)\) 以单项式 \(x^iy^j\)（\(j\le1\)，极点阶 \(2i+(2g+1)j\le k\)）为基；求出 \(\delta\) 的核后用 Frobenius 构造 \(h\)，在全部 \(\mathbb F_q\) 点上求值。(3)(4) 用第四步的界 \(\bigl(K-1+cd+(J-1)p\bigr)/M\)（\(c=\tfrac{p-1}2\)），\(K,J\) 按第五步选取，第 (3) 部分让 \(M\) 变化，第 (4) 部分取 \(M=\lfloor\sqrt p\rfloor\)。
+  result: (1) \(p=53\)：\(M=7\)，\(F\neq0\)，\(\deg F=240\)（上界 314），\(S_f\) 的 28 个点上重数都恰为 7，所以 \(\#S_f\le34\)，实际是 28；\(p=101\)：\(M=10\)，\(\deg F=648\)（上界 804），52 个点上重数都恰为 10，\(\#S_f\le64\)，实际是 52，\(N=104\)。(2) 亏格 1、\(\mathbb F_{25}\)：\(\dim V=28>27\)，\(h\) 在全部 26 个仿射点处为零，极点阶 38（界 39），\(N=27\)；定理的界是 40，Hasse 的界是 36。亏格 2、\(\mathbb F_{121}\)：\(\dim V=126>124\)，\(h\) 在全部 133 个仿射点处为零，极点阶 172（界 175），\(N=134\)；定理的界是 176，Weil 的界是 166。(3) \((\text{界}-p/2)/\sqrt p\) 在 \(M=2,10,50,100,200,1000\) 处是 100.0、20.0、4.0、3.0、4.0、16.8，最小值 2.5 在 \(M=80\)。(4) 第四步的界在每个素数上都成立；真实的 \((\#S_f-p/2)/\sqrt p\) 至多 0.991，第四步的界相应的量至多 3.205（定理 1 化简后的界对应 \(\tfrac32(d+1)=6\)）。
+  meaning: Stepanov 的证明不只是一个存在性论证：辅助函数可以真的解出来，它在每个点处的高阶零点也可以逐个看到。重数 \(M\) 的代价由线性条件的个数支付，而不由次数支付，两项误差在 \(M\approx\sqrt p\) 处平衡（[[stepanov-method]]、[[bombieri-stepanov]]）。这些都是有限域上的经典事实；路线声称在整数上用一条长约 \(\sqrt x\) 的 theta 提升链模仿这个平衡（[[function-field-analogy]]），这里不检验路线的任何一步。
+  script: python3 -I scripts/computations/stepanov_count.py
+  output: scripts/computations/out/stepanov_count.txt
+  concepts: [stepanov-method, bombieri-stepanov, hasse-weil-bound, function-field-analogy]
+  sources:
+  - id: stepanov-1969
+    at: 对 \(y^2=f(x)\) 的辅助多项式
+  - id: paper-adriazola-route
+    at: §3.1，Theorem 3.1（五步与参数）
+- id: chebyshev-hilbert
+  part: part-idea
+  title: Chebyshev 型的整性与 Hilbert 矩阵的行列式
+  claim: \((2n+1)\binom{2n}n\) 整除 \(d_{2n+1}=\operatorname{lcm}(1,\dots,2n+1)\)，从而 \(d_{2n+1}\ge4^n\)；\(n\ge7\) 时 \(d_n\ge2^n\)。Hilbert 矩阵 \(H_n=\bigl(1/(i+j-1)\bigr)\) 是 \(1,x,\dots,x^{n-1}\) 在 \(L^2[0,1]\) 中的 Gram 矩阵，满足 \(\det H_n=c_n^4/c_{2n}\)（\(c_n=\prod_{k<n}k!\)），\(1/\det H_n\) 是整数，并且 \(\log\det H_n/n^2\to-\log4\)。
+  scale: 整除：\(n\le1000\)；\(d_n\ge2^n\)：\(n\le2001\)；行列式：\(n\le20\) 精确消元，\(n\le400\) 用闭式。
+  method: 全部是精确的整数与有理数运算。依据是 \(\int_0^1x^n(1-x)^n\,dx=1/\bigl((2n+1)\binom{2n}n\bigr)\)，而 \(d_{2n+1}\) 乘以次数不超过 \(2n\) 的整系数多项式在 \([0,1]\) 上的积分是整数。
+  result: 整除对全部 \(n\le1000\) 成立；\(d_n<2^n\) 只发生在 \(n=1,2,3,4,6\)。\(\det H_n\) 与闭式在 \(n\le20\) 逐个相等，分子都是 1（例如 \(1/\det H_5=266716800000\)）。\(\log\det H_n/n^2\) 在 \(n=10,100,400\) 处为 \(-1.213\)、\(-1.368\)、\(-1.382\)，趋向 \(-\log4=-1.386\)。
+  meaning: 这是“可除性对大小”论证的最小例子：一个正的量乘以 \(d_n\) 之后是整数，所以至少是 1，由此得到 \(d_n\)，也就是 \(e^{\psi(n)}\) 的下界（[[chebyshev-erdos-divisibility]]）。换成格的语言：整系数多项式的格 \(\mathbb Z[x]_{<n}\) 在 \(L^2[0,1]\) 范数下的协体积 \(\sqrt{\det H_n}\) 极小，它的度 \(-\tfrac12\log\det H_n\approx n^2\log2\)，斜率约为 \(n\log2\)（[[covolume-gram-determinant]]、[[arakelov-slope]]）。斜率方法用的正是这种对抗：整性给出正的度，解析给出上界。
+  script: python3 -I scripts/computations/chebyshev_hilbert.py 1000
+  output: scripts/computations/out/chebyshev_hilbert.txt
+  figure: figures/hilbert-det.svg
+  figure_caption: \(-\log\det H_n/n^2\) 对 \(n\le400\)，趋向 \(\log4\)：整系数多项式的格 \(\mathbb Z[x]_{<n}\) 的协体积是 \(4^{-n^2/2}\) 的量级。
+  concepts: [chebyshev-erdos-divisibility, covolume-gram-determinant, arakelov-slope, squeezed-determinant-idea]
+- id: bost-slopes
+  part: part-idea
+  title: 小格的斜率与斜率不等式
+  claim: 对 Euclid 格 \(\bar E=(\mathbb Z^n,A)\)，\(\deg\bar E=-\tfrac12\log\det A\)，\(\mu=\deg/n\)，\(\mu_{\max}\) 是非零子格斜率的最大值。若 \(\varphi:\bar E\to\bar F\) 单射且 \(\varphi(\mathbb Z^n)\subset\mathbb Z^m\)，则 \(\mu_{\max}(\bar E)\le\mu_{\max}(\bar F)+\log\|\varphi\|\)（Bost 斜率不等式最简单的形式）。
+  scale: 1000 组随机数据，按 \((\operatorname{rk}\bar E,\operatorname{rk}\bar F)\) 分：(1,1) 117 组，(1,2) 104，(1,3) 126，(2,2) 169，(2,3) 168，(3,3) 316；Gram 矩阵与映射的元素都是小整数。
+  method: \(n\le3\) 时 \(\mu_{\max}\) 可以精确求出：秩 1 子格 \(\mathbb Zv\) 的度是 \(-\log|v|\)，最大值在最短向量处；\(n=3\) 时饱和的秩 2 子格是 \(E\cap w^\perp\)（\(w\) 为对偶格的本原向量），协体积为 \(\operatorname{covol}E\cdot|w|^*\)，最大值在对偶格的最短向量处。最短向量在一个可证明包含它的方盒中枚举（整数运算）；算子范数是 \(A^{-1}\varphi^{\mathsf T}B\varphi\) 的最大特征值的平方根（幂迭代）。随机的整数 Gram 矩阵与映射由固定的伪随机数生成。
+  result: 不等式在全部 1000 组中成立。余量 \(\mu_{\max}(\bar F)+\log\|\varphi\|-\mu_{\max}(\bar E)\) 的最小值是 \(-2\times10^{-16}\)，即浮点误差以内的等号，出现在秩 1 且 \(\varphi=\pm1\) 这类情形；51 组的余量小于 0.05。手算例子：\(\bar E=\bigl(\mathbb Z^2,\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\bigr)\) 的最短向量长 \(\sqrt2\)，\(\mu=-\tfrac14\log3\approx-0.2747>-\tfrac12\log2\)，所以 \(\bar E\) 半稳定，\(\mu_{\max}=-0.2747\)；\(\bar F=(\mathbb Z^2,\operatorname{diag}(1,4))\) 的 \(\mu_{\max}=0\)，由 \(\mathbb Ze_1\) 达到；恒等映射的范数是 1.6937，余量 0.8016。
+  meaning: 斜率不等式是“整性对大小”在格上的形式：映射把整格送进整格，所以 \(\bar E\) 的斜率不能超过 \(\bar F\) 的斜率加上映射的高度（[[bost-slope-inequality]]、[[arakelov-slope]]）。这条路线在一条由 theta 提升连成的格链上反复使用它的各位平均形式（[[bost-type-slope-inequality]]、[[bost-slope-idea]]）{{status:reconstruction}}；这里只核对最简单的形式在小秩上的数值行为，不涉及这条路线中的格。
+  script: python3 -I scripts/computations/bost_slopes.py 1000
+  output: scripts/computations/out/bost_slopes.txt
+  concepts: [bost-slope-inequality, arakelov-slope, covolume-gram-determinant, squeezed-determinant-idea]
+- id: theta-genus
+  part: part-derivatives
+  title: \(\theta\) 级数与 Siegel–Weil 公式：最小的情形
+  claim: \(\mathbb Z^4\) 与 \(\mathbb Z^8\) 的亏格只有一个类，\(\theta\) 级数就是 Eisenstein 级数：\(r_4(n)=8\sum_{d\mid n,\,4\nmid d}d\)，\(r_8(n)=16\sum_{d\mid n}(-1)^{n+d}d^3\)。判别式 \(-23\) 的正定二元型的亏格有三个类：\(Q_1=x^2+xy+6y^2\)，\(Q_2,Q_3=2x^2\pm xy+3y^2\)，各自 \(|O^+(Q)|=2\)。单个类的 \(\theta\) 级数不是 Eisenstein 级数，但亏格上的平均是：\(r_{Q_1}(n)+r_{Q_2}(n)+r_{Q_3}(n)=2\sum_{d\mid n}\bigl(\tfrac{-23}d\bigr)\)。
+  scale: \(1\le n\le3000\)。
+  method: \(\theta\) 级数由 \(\theta(q)=\sum_mq^{m^2}\) 的幂和对二元型的直接枚举精确算出（整数运算），与除数和公式逐项比较。
+  result: 三条恒等式对全部 \(n\le3000\) 成立。在 748 个 \(n\le3000\) 处 \(r_{Q_1}(n)\) 与亏格平均不同，例如 \(r_{Q_1}(2)=0\)，\(r_{Q_2}(2)=2\)。
+  meaning: Siegel–Weil 公式说的是亏格上的加权平均（权 \(1/|O(Q)|\)）等于 Eisenstein 级数，不是每个类各自等于它；类数大于 1 时，单个 \(\theta\) 级数含有尖形式的部分（[[siegel-weil-formula]]、[[theta-series]]）。开发的数据族由迭代 theta 提升构造，它的文献输入中有多种形式的 Siegel–Weil 公式；这里是其中最小、可以手算的情形。
+  script: python3 -I scripts/computations/theta_genus.py 3000
+  output: scripts/computations/out/theta_genus.txt
+  concepts: [theta-series, siegel-weil-formula, siegel-mass-formula, iterated-theta-lifts]
+- id: class-number-formula
+  part: part-problem
+  title: 虚二次域的类数公式
+  claim: 对基本判别式 \(-D\)，\(L(1,\chi_{-D})=\dfrac{2\pi\,h(-D)}{w\sqrt D}\)，\(w\) 是单位根的个数；\(D\equiv3\pmod4\) 是素数且 \(D>3\) 时，\(h(-D)\) 是奇数。
+  scale: \(3\le D\le2000\) 的全部 611 个基本判别式 \(-D\)；其中 \(D\equiv3\pmod4\) 的素数全部检查类数的奇偶；\(D\le100\) 的这类素数给出 \(L'/L(1,\chi)\)。
+  method: \(h(-D)\) 由约化二元二次型精确计数。\(L(1,\chi)=-\tfrac1D\sum_{a=1}^{D}\chi(a)\,\psi(a/D)\)（\(\psi\) 是双 \(\Gamma\) 函数）与 \(L'(1,\chi)=-\log D\cdot L(1,\chi)-\tfrac1D\sum_a\chi(a)\gamma_1(a/D)\)（\(\gamma_1\) 是广义 Stieltjes 常数，来自 Hurwitz \(\zeta\) 在 \(s=1\) 的 Laurent 展开）用 mpmath 以 25 位有效数字计算；对 \(D=23\) 再与级数 \(\sum_{n\le2\cdot10^6}\chi(n)/n\) 的部分和对照。
+  result: \(L(1,\chi_{-D})\) 与 \(2\pi h/(w\sqrt D)\) 的最大相对差是 \(6\times10^{-26}\)，611 个都相符。\(D\equiv3\pmod4\) 的素数 \(D>3\) 的类数全是奇数。类数为 1 的恰好是 \(D=3,4,7,8,11,19,43,67,163\)；范围内最大的类数是 \(h(-1991)=56\)。\(D=23\)（\(h=3\)）：公式给出 \(L(1,\chi)=1.96520205\)，级数到 \(2\cdot10^6\) 的部分和是 \(1.96520255\)，差 \(5\times10^{-7}\) 是截断的尾项。\(L'/L(1,\chi)\) 例如 \(d=7\) 时 \(0.01564\)、\(d=23\) 时 \(-0.42212\)；用 Stieltjes 常数的公式与中心差分在 \(D=43\) 上相差 \(2\times10^{-14}\)。
+  meaning: 第二部到第八部的宿主域是虚二次域与 CM 域，\(L(1,\chi)\)、类数与周期通过这个公式联系在一起（[[quadratic-character-field]]）。下一项的惰性素数恒等式中出现的常数 \(L'/L(1,\chi)\) 也在这里给出数值。
+  script: uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/class_numbers.py 2000
+  output: scripts/computations/out/class_numbers.txt
+  concepts: [quadratic-character-field, dirichlet-unit-theorem, dirichlet-character]
+- id: cm-period
+  part: part-lattices
+  title: CM 周期的类平均与 \(L'/L(1,\chi_{-d})\)
+  claim: 对素数 \(d\equiv3\pmod4\)，\(d>3\)：\(\frac1h\sum\log\bigl(4\pi\operatorname{Im}\tau\,|\eta(\tau)|^4\bigr)=\gamma+\log\frac{2\pi}{\sqrt d}-\frac{L'}L(1,\chi_{-d})\)，和遍历判别式 \(-d\) 的约化二次型 \((a,b,c)\)，\(\tau=\frac{-b+i\sqrt d}{2a}\)；同时 \(L(1,\chi_{-d})=\frac{2\pi h}{2\sqrt d}\)。
+  scale: 十二个素数 \(d=7,11,19,23,31,43,47,59,67,71,79,83\)，类数 \(1\) 到 \(7\)。
+  method: 枚举约化二次型；\(\eta(\tau)=q^{1/24}\prod(1-q^n)\) 用 mpmath 的 \(q\)-Pochhammer 符号计算；\(L(1,\chi)\) 与 \(L'(1,\chi)\) 由 Hurwitz zeta 函数在 \(s=1\) 处的 Laurent 展开（双伽马函数与第一个广义 Stieltjes 常数）计算。30 位有效数字。
+  result: 十二个 \(d\) 中两边之差都不超过 \(9\times10^{-31}\)，类数公式也都相符。例如 \(d=7\)：两边都是 \(1.4265019667895\)，\(\frac{L'}L(1,\chi_{-7})=0.01563569\)；\(d=23\)（\(h=3\)）：两边都是 \(1.26946657138475\)；\(d=71\)（\(h=7\)）：两边都是 \(1.06632805373476\)。
+  meaning: 这是 Kronecker 第一极限公式在理想类上的平均，[[main-term-cancellation]] 给出它的证明。它说明大小一侧的 CM 周期中恰好含有 \(-\frac{L'}L(1,\chi_{-d})\)，与可除性一侧[[inert-prime-identity]]主项中的 \(+\frac{L'}L(1,\chi_{-d})\) 相消；这是经典恒等式，计算只核对式子与常数。
+  script: uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/cm_period.py
+  output: scripts/computations/out/cm_period.txt
+  concepts: [main-term-cancellation, chowla-selberg-formula, cm-mean-period, quadratic-character-field]
+  sources:
+  - id: paper-rubinstein-zeta
+    at: §I.7，式 (I.33)、(I.34)
+- id: psi-bound
+  part: part-problem
+  title: 素数计数的误差：\(|\psi(x)-x|<\sqrt x\log^2x/8\pi\) 算到 \(10^7\)
+  claim: 若 RH 成立，则对一切 \(x\ge73.2\) 有 \(|\psi(x)-x|<\dfrac{\sqrt x\,\log^2x}{8\pi}\)（经典的显式形式）。这里核对这个不等式在 \(73.2\le x\le10^7\) 上是否成立。
+  scale: \(x\le10^7\)：每个整数 \(n\) 处与紧靠 \(n\) 之前各一个点，共约 \(2\times10^7\) 个点（\(\psi\) 是阶梯函数，\(|\psi(x)-x|\) 的极值只在这些点上取到）。
+  method: 筛出 \(10^7\) 以内的素数幂，逐个累加 \(\Lambda(n)\) 得到 \(\psi\)；在每个跳跃点的两侧计算 \(|\psi(x)-x|\) 与界的比值。双精度浮点。
+  result: 在 \([73.2,10^7]\) 上处处成立。比值的最大值是 0.918，出现在 \(x=97\) 处，界在小 \(x\) 时几乎被取到；\(x\) 增大后比值迅速变小。\(x<73.2\) 时不等式确实会失败，例如 \(x=2,3,4\)，所以条件 \(x\ge73.2\) 不能去掉。
+  meaning: 它让 [[rh-and-prime-error]] 中“RH 等价于素数误差是 \(\sqrt x\) 量级”这句话有了具体的数：误差不但在界内，而且在小 \(x\) 处几乎贴着界。这一范围内 RH 早已被验证，所以这只是展示，不是证据；带窗口的 Landau 判据用的是平滑后的 \(G\)，见 [[smoothed-chebyshev-functions]]。
+  script: python3 -I scripts/computations/psi_bound.py 10000000
+  output: scripts/computations/out/psi_bound.txt
+  figure: figures/chebyshev-psi.svg
+  figure_caption: \(\psi(x)-x\) 与 \(\theta(x)-x\) 在 \(x\le10^5\) 上，虚线是 \(\pm\sqrt x\log^2x/8\pi\)。\(\theta(x)-x\) 系统地偏负，相差的主要是素数平方的贡献 \(\theta(\sqrt x)\approx\sqrt x\)。
+  concepts: [rh-and-prime-error, schoenfeld-bounds, chebyshev-functions]
+- id: near-one-boxes
+  part: part-appendix
+  title: 实特征在 \(s=1\) 附近的薄方盒中没有零点
+  claim: 对每个基本判别式 \(d\)，\(|d|\le100\)，实本原特征 \(\chi_d\) 的 \(L(s,\chi_d)\) 在薄方盒 \([1-\tfrac1{400},2]\times[-10,10]\) 中没有零点。辅助素数一步需要的正是这种形状的“零点自由方盒”：盒子贴着 \(\operatorname{Re}s=1\)，宽度是一个固定的小数。
+  scale: \(|d|\le100\) 的全部 61 个基本判别式（正负都有）；盒子高度 \([-10,10]\)；边界上共计算 25,986 个函数值。
+  method: 辐角原理，与临界线右侧方盒那一项用同一个程序：沿边界追踪 \(\arg L\)，自适应步长使每步辐角变化小于 0.4。\(\chi_d\) 由 Kronecker 符号给出，\(L\) 用 mpmath 经 Hurwitz \(\zeta\) 求值，15 位有效数字。
+  result: 61 个方盒中的零点个数全是 0，绕数离整数最远 \(3\times10^{-16}\)；边界上 \(|L|\) 的最小值是 0.373，离 0 很远。
+  meaning: 例外零点（Siegel 零点）若存在，正会落在这种贴着 1 的薄盒里；这里的小模数都没有，与已知的计算一致（[[exceptional-zero-landau-page]]）。开发需要的是“大多数候选模数有零点自由方盒”这类统计陈述，并用零密度估计证明（[[good-pair-of-primes]]）；小模数上的这一计算只说明那种方盒的含义，不检验开发中的任何一步。
+  script: uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/dirichlet_checks.py near1 100 10
+  output: scripts/computations/out/dirichlet_near1.txt
+  concepts: [original-route, exceptional-zero-landau-page, zero-free-region-dirichlet, quadratic-character-field]
+  sources:
+  - id: paper-adriazola-route
+    at: §8（The auxiliary primes），其中 “Most candidates have a zero-free box” 一节
+- id: toy-finite-field
+  part: part-problem
+  title: 有限域上的玩具计算：Hasse 界、Stepanov 的平衡与可除性对大小
+  claim: 四件事：(1) 椭圆曲线的 Hasse 界 \(|a_p|\le2\sqrt p\)，以及 CM 曲线在惰性素数处 \(a_p=0\)；(2) Stepanov 论证中“一次性代价除以重数”与“随重数增长的代价”在 \(m\approx\sqrt p\) 处平衡（启发式的参数计数）；(3) 公告脚注中的恒等式 \(pN=M^k+R\) 在小参数上精确成立；(4) \((n,2n]\) 中素数之积整除 \(\binom{2n}n\le4^n\)，这种“可除性对大小”的比较只给出常数。
+  scale: (1) 四条曲线（两条 CM：\(y^2=x^3-x\)、\(y^2=x^3+1\)；两条非 CM），\(5\le p<2000\) 的约 300 个好素数；(2) \(p=1009\)（\(d=3\)）与 \(p=1999\)（\(d=4,6\)）；(3) \(p=11,13,29,31\)，\(k=3,4\)；(4) \(n=10\) 到 \(10^6\)。
+  method: 只用 Python 标准库的精确整数运算；第 (2) 部分是参数计数的主项 \(p/2+d+p(d-1)/(2m)+md/2\)，是启发式示意，不是定理的证明。每一行输出都注明是“定理的数值核对”“精确计算”还是“启发式示意”。
+  result: (1) \(\max|a_p|/(2\sqrt p)\) 依次为 0.9985、0.9990、0.9917、0.9918，界全部成立；两条 CM 曲线在 154 与 153 个惰性素数处 \(a_p=0\)，非 CM 曲线只有 5 与 8 个。(2) 最优的 \(m\) 为 26、39、41，都接近 \(\sqrt p\)（31.8、44.7）；\(p=1009\) 时启发式上界为 \(p/2+80.8\)，Weil 界为 \(p/2+31.8\)，实际值为 \(p/2+11.5\)；\(m=1\) 时上界比平凡界还差。(3) 恒等式与界都精确成立，但由它得到的指数只有 1（\(k=3\)）与 \(7/8\)（\(k=4\)）。(4) \((\theta(2n)-\theta(n))/n\) 从 1.074 降到 1.000，而 \(\binom{2n}n\le4^n\) 只给出 \(\log4\approx1.386\)。
+  meaning: 这些都是有限域上或初等的经典事实，不检验证明路线的任何一步。它们让核心思路中的几个比较有了具体的数：重数与次数在 \(\sqrt p\) 处平衡（对应路线中链长 \(m\approx\sqrt x\) 的平衡），而用二项式系数做“可除性对大小”只能得到常数，路线声称换用好得多的“整数”才能把比较做到 \(x^{1/2+\varepsilon}\)（见[核心思路](#/ideas-stepanov)）。
+  script: python3 -I scripts/computations/toy_finite_field.py
+  output: scripts/computations/out/toy_finite_field.txt
+  concepts: [hasse-weil-bound, stepanov-method, chebyshev-erdos-divisibility, weil-bound-character-sums]
+- id: formal-group-valuation
+  part: part-derivatives
+  title: 高为 2 的对数的逆级数与信用引理：两条 CM 曲线上的核对
+  claim: 设 \(p\) 是素数，\(\ell(X)=\sum_{j\ge0}X^{p^{2j}}/p^j\)，\(g=\ell^{-1}=\sum_ag_az^a\)。则 \(v_p(g_a)\ge-(a-1)/(p^2-1)\)，等号恰在 \(a\) 是 \(p^2\) 的幂时成立。对 CM 曲线 \(y^2=x^3-x\)（复乘环 \(\mathbb Z[i]\)）与 \(y^2=x^3+1\)（复乘环 \(\mathbb Z[\zeta_3]\)），设 \(t(z)=\sum_ac_az^a\) 是形式群的指数（参数 \(t=-x/y\) 作为不变微分的坐标 \(z\) 的函数），\(T_a=a!\,c_a=t^{(a)}(0)\)。在惰性素数处 \(v_p(c_a)\ge-(a-1)/(p^2-1)\)，并且信用引理 \(v_p(T_a)\ge\frac{a-s_p(a)}{p-1}-\frac{a-1}{p^2-1}\) 成立（\(s_p\) 是 \(p\) 进数字和）；在分裂素数处只有高为 1 的界 \(v_p(c_a)\ge-(a-1)/(p-1)\)。
+  scale: 模型对数：\(p=3,5,7\)，\(a\le1201\)（非零系数分别是 151、51、26 个）。曲线：\(a\le601\)；\(y^2=x^3-x\) 的 151 个非零 \(T_a\)，惰性素数 \(3,7,11,19,23\)，分裂素数 \(5,13,17\)；\(y^2=x^3+1\) 的 101 个非零 \(T_a\)，惰性素数 \(5,11,17,23,29\)，分裂素数 \(7,13,19\)。对照：\(y^2=x^3-x\) 的 \(\sigma\) 函数，\(a\le241\)。
+  method: 模型对数用替换 \(X=\varpi Y\)（\(\varpi^{p^2-1}=p\)）：\(L(Y)=\ell(\varpi Y)/\varpi\) 的系数是整数，一次项是 \(Y\)，所以逆级数 \(E\) 也是整数系数，\(g_a=E_a/p^k\)（\(a=1+k(p^2-1)\)）；\(E\) 由幂级数乘方的 Miller 递推精确计算，并与直接的有理数计算（\(p=3\)，次数不超过 \(201\)）比较。曲线 \(y^2=x^3+Ax+B\)：由 \(x'=2y\)、\(y'=3x^2+A\) 与 \(w=t^3+Atw^2+Bw^3\)（\(w=-1/y\)）得到 \(t'=1-2Atw-3Bw^2\)、\(w'=3t^2+Aw^2\)，用 Leibniz 公式精确算出整数 \(T_a=t^{(a)}(0)\)；在次数不超过 \(61\) 的范围内与由 Weierstrass 函数的 Laurent 级数算出的 \(t=-2\wp/\wp'\) 逐项比较。\(\sigma=z\exp\bigl(-\sum_nc_nz^{2n}/(2n(2n-1))\bigr)\)，其中 \(\wp=z^{-2}+\sum_nc_nz^{2n-2}\)。全部是精确的整数与有理数运算。
+  result: 模型对数：\(v_p(g_a)+(a-1)/(p^2-1)=v_p(E_a)\ge0\)，等号恰在 \(a=1,9,81,729\)（\(p=3\)）、\(1,25,625\)（\(p=5\)）、\(1,49\)（\(p=7\)）处成立；\(E\equiv\sum_j(-1)^jW^{p^{2j}}\pmod p\)；与直接计算一致，例如 \(g_9=-\tfrac13\)，\(g_{17}=1\)，\(g_{25}=-\tfrac{13}3\)。曲线：\(T_5=48\)，\(T_9=48384\)（\(y^2=x^3-x\)）；\(T_7=-2160\)，\(T_{13}=821145600\)（\(y^2=x^3+1\)）；\(T_a\) 只在 \(a\equiv1\pmod4\)（相应地 \(a\equiv1\pmod6\)）时非零，与 \(t=-2\wp/\wp'\) 一致。十个惰性素数上两个不等式都成立：\(v_p(c_a)+(a-1)/(p^2-1)\) 的最小值 \(0\) 恰在 \(a=1\) 与 \(a=p^2\)（\(p=3\) 时还有 \(a=81\)）处取到，信用引理在 \(a=p^2\) 处取等号（\(p=29\) 时 \(p^2>601\)，最小余量 \(0.007\)）；\(v_p(T_a)-ap/(p^2-1)\) 落在 \([-0.998,\,2.625]\) 中。例如 \(y^2=x^3-x\)、\(a=101\)：\(v_3,v_7,v_{11}\) 是 \(37,14,9\)，引理的下界是 \(35.5,13.9,8.2\)，信用是 \(37.9,14.7,9.3\)。六个分裂素数不整除任何一个非零的 \(T_a\)；高为 1 的界取到等号，高为 2 的界不成立（例如 \(p=5\) 时最小余量是 \(-123\)）。\(\sigma\) 的导数在 \(a=1,5,9,13,17,21\) 处是 \(1,-2,-36,552,5136,5146848\)；它们在 \(3\) 处的指数在 \(a=101\) 时是 \(13\)，\(a=241\) 时是 \(28\)，而同阶的 \(T_a\) 是 \(37\) 与 \(91\)，信用是 \(37.9\) 与 \(90.4\)。
+  meaning: 这是 [[formal-groups-height]] 中逆级数的赋值界与信用引理的数值核对，也核对了 CM 曲线在惰性素数处的形式群确实属于高为 2 的那一类：同一条曲线在分裂素数处只满足高为 1 的界，没有增益。等号在 \(a=p^2\) 处取到，所以引理不能改进。\(\sigma\) 函数是对照：\(\sigma=t\,e^{-\phi(t)}\)，未修正的 theta 函数在惰性素数处远达不到信用，而形式群的参数 \(t\) 本身达到；路线中惰性素数处的 theta 核也要先乘以这样的修正因子（[[theta-kernel-integrality-inert]]）。计算只涉及一个变量的经典对象，不检验路线中多个变量的核与赋值估计（[[valuation-estimate-inert]]）。
+  script: python3 -I scripts/computations/formal_group_valuation.py
+  output: scripts/computations/out/formal_group_valuation.txt
+  concepts: [formal-groups-height, derivative-count, local-prime-sum-gain, complex-multiplication]
+  sources:
+  - id: paper-rubinstein-zeta
+    at: §I.3，式 (I.10)–(I.11)；Part II §2，式 (II.4)–(II.5)；Part II §6.5（\(\sigma\) 的导数）；§III.5 Lemma 1
+  - id: paper-adriazola-route
+    at: §4.5（替换 \(X\mapsto\varpi X\)，\(\varpi^{p^2-1}=p\)）
+- id: chowla-selberg
+  part: part-derivatives
+  title: Chowla–Selberg 公式：十五个虚二次域上的核对
+  claim: 设 \(-D\) 是基本判别式，\(K=\mathbb Q(\sqrt{-D})\) 的类数为 \(h\)、单位根个数为 \(w\)，\(\chi=\chi_{-D}\)，\((a,b,c)\) 遍历判别式 \(-D\) 的约化型，\(\tau=\frac{-b+i\sqrt D}{2a}\)，\(y=\operatorname{Im}\tau\)。则 \(\prod_\tau y|\eta(\tau)|^4=(4\pi\sqrt D)^{-h}\prod_{m=1}^{D-1}\Gamma(m/D)^{w\chi(m)/2}\)。它由两个恒等式合成：类平均 \(\frac1h\sum\log(4\pi y|\eta(\tau)|^4)=\gamma+\log\frac{2\pi}{\sqrt D}-\frac{L'}L(1,\chi)\)（Kronecker 极限公式），以及 \(\frac{L'}L(1,\chi)=\gamma+\log2\pi-\frac w{2h}\sum_m\chi(m)\log\Gamma(m/D)\)（Lerch 公式与函数方程）；同时核对 \(L(1,\chi)=\frac{2\pi h}{w\sqrt D}\) 与 \(h=-\frac w{2D}\sum_mm\chi(m)\)。
+  scale: 十五个基本判别式 \(-D\)：\(D=3,4\)（\(w=6,4\)），\(7,8,15,20,23,24,39,47,56,71,84,163,420\)；类数 \(1\) 到 \(8\)，其中九个 \(D\) 不是素数，\(D=84\) 与 \(420\) 的类群分别是 \((\mathbb Z/2)^2\) 与 \((\mathbb Z/2)^3\)。
+  method: 枚举约化本原型；\(\eta(\tau)=q^{1/24}\prod(1-q^n)\) 用 mpmath 的 \(q\)-Pochhammer 符号计算，\(\Gamma\) 用 \(\log\Gamma\) 计算。\(L(1,\chi)\) 与 \(L'(1,\chi)\) 不经过 \(\Gamma\) 值独立计算：\(F(s)=\sum_m\chi(m)\zeta(s,m/D)=D^sL(s,\chi)\) 是整函数（\(\chi\) 的值之和为 \(0\)），\(F(1)\)、\(F'(1)\) 由 Cauchy 公式在圆 \(|s-1|=\tfrac12\) 的 48 个点上用梯形公式取得，误差小于 \(10^{-40}\)。40 位有效数字。
+  result: 十五例全部相符：(CS) 两边之差至多 \(6\times10^{-40}\)，类平均恒等式与 Lerch 恒等式两边之差至多 \(4\times10^{-38}\)，两个类数公式之差至多 \(9\times10^{-39}\)。例如 \(D=4\)：\(4\pi|\eta(i)|^4=\Gamma(\frac14)^4/(4\pi^2)=4.3768792305\)；\(D=3\)：\(|\eta(\rho)|^4=\sqrt3\,\Gamma(\frac13)^6/(16\pi^4)=0.4107879067\)；\(D=15\)（\(h=2\)）：两边都是 \(0.0895307289\)；\(D=420\)（\(h=8\)）：两边都是 \(1.3834146324\times10^{-9}\)。平均 CM 周期 \(\Omega_K=\exp(\text{类平均})\) 在 \(D=7\) 时是 \(4.1641075\)，在 \(D=163\) 时是 \(0.1002479\)，那里 \(\frac{L'}L(1,\chi)=2.1683271\)。
+  meaning: 这是 [[chowla-selberg-formula]] 中定理与证明里两个恒等式的数值核对，覆盖了 \(w=4,6\) 的两个域、类数大于 1 的域与 \(D\) 不是素数的情形；证明路线只在 \(d\equiv7\pmod{16}\) 的素数上用到类平均恒等式；素数 \(d\) 的情形（十二个素数 \(7\le d\le83\)，其中 \(7,23,71\) 满足这个同余）的核对另见[计算一栏中 CM 周期的类平均一项](#/computations?at=cm-period)（\(7,23,47,71\) 在两处都出现）；常数在路线中的作用见 [[cm-mean-period]]。这是经典恒等式，计算只核对式子与常数，不检验路线中与它相关的陈述。
+  script: uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/chowla_selberg.py
+  output: scripts/computations/out/chowla_selberg.txt
+  concepts: [chowla-selberg-formula, cm-mean-period, main-term-cancellation, quadratic-character-field, hurwitz-zeta]
+  sources:
+  - id: paper-jaswal-zenodo
+    at: §4.1（类平均恒等式与 \(\log\Omega=\frac{L'}L(0,\chi_{-d})-\log(\operatorname{rd}_E/d)\)）；Table 3 第 9 步
+  - id: paper-rubinstein-zeta
+    at: §I.7，式 (I.33)、(I.34)（\(\mathbb Q(i)\) 的 \(\Omega=\Gamma(\frac14)^4/(4\pi^2)\)）

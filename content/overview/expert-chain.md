@@ -12,15 +12,15 @@
 \]
 （[[column-chain]]）{{status:definition}}。
 
-指数相加。设在惰性素数 \(p\) 处 \(\Theta_j(\Lambda_{j-1})\subset p^{e_j}\Lambda_j\)，每一步的目标格是下一步的源格。则复合把 \(\Lambda_0\) 映入 \(p^{e_1+\dots+e_m}\Lambda_m\)，再减去步与步之间插入的 Hecke 算子的分母。每一步都有[信用](#/expert-integer)时，\(m\) 次提升的复合被整除到信用的 \(m\) 倍。这就是消失到 \(m\) 阶的类比（[[valuation-estimate-inert]]）{{status:paper}}。
+指数相加。设在惰性素数 \(p\) 处 \(\Theta_j(\Lambda_{j-1})\subset p^{e_j}\Lambda_j\)，每一步的目标格是下一步的源格。则复合把 \(\Lambda_0\) 映入 \(p^{e_1+\dots+e_m}\Lambda_m\)，再减去步与步之间插入的 Hecke 算子的分母。每一步都有[信用](#/expert-integer)时，\(m\) 次提升的复合被整除到信用的 \(m\) 倍。这就是消失到 \(m\) 阶的类比（[[valuation-estimate-inert]]）{{status:reconstruction}}。
 
-代价也相加。在每个阿基米德位上，复合的范数不超过各次范数之积，所以它的对数，即高度，沿链相加。记 \(\mathrm{ph}(y)=y\log y-y\)。每一步贡献 \(\sum_i\bigl(\mathrm{ph}(\nu_i)-\nu_i\log\Omega\bigr)\)，\(\nu_i\) 是核的次数，总和与 \(\sum_tm\bigl(\mathrm{ph}(a_t)-a_t\log\Omega\bigr)\) 相比较。可除性与大小都随 \(m\) 成比例，正如 Stepanov 的比较映射。不随 \(m\) 成比例的是链两端的一次性代价，除以 \(m\) 后就是[记账](#/expert-accounting)中的误差 \(x/m\)；每一步自己的预算随步数累加，给出误差 \(m\)（[[period-map-height]]）{{status:paper}}。
+代价也相加。在每个阿基米德位上，复合的范数不超过各次范数之积，所以它的对数，即高度，沿链相加。记 \(\mathrm{ph}(y)=y\log y-y\)。每一步贡献 \(\sum_i\bigl(\mathrm{ph}(\nu_i)-\nu_i\log\Omega\bigr)\)，\(\nu_i\) 是核的次数，总和与 \(\sum_tm\bigl(\mathrm{ph}(a_t)-a_t\log\Omega\bigr)\) 相比较。可除性与大小都随 \(m\) 成比例，正如 Stepanov 的比较映射。不随 \(m\) 成比例的是链两端的一次性代价，除以 \(m\) 后就是[记账](#/expert-accounting)中的误差 \(x/m\)；每一步自己的预算随步数累加，给出误差 \(m\)（[[period-map-height]]）{{status:reconstruction}}。
 
 ## 周期配对与 seesaw
 
 对一个很大的有限集 \(W\) 中的每个词 \(u\)，链的底端有一个由形式组成的 Hermite 格 \(N_u\)，还有一个配对 \(B_u\)，把 \(N_u\otimes\mathbb L\) 与链顶端第二个酉群上的形式之格 \(R\otimes\mathbb L\) 配起来。这里 \(\mathbb L\) 是包含宿主域的 Galois CM 域，不是[新的整数](#/expert-integer)一页的二次域 \(K\)。\(B_u\) 是 \(u\) 的链上 \(m\) 次提升的复合再接一个周期配对。可除性在底端证明，配对在顶端取。若这些提升是 Weil 表示意义下的 theta 提升，Kudla 的 seesaw 原理把迭代提升的 Bessel 周期写成各列周期的迭代积分，周期之间的关系于是沿链传递 {{status:classical}}。
 
-在代码中，对应的陈述是 Bessel 恒等式，它由一个 theta 积分恒等式推出（[[seesaw-along-chain]]）{{status:paper}}。它确认了什么、没有确认什么，见下一节。
+在代码中，对应的陈述是 Bessel 恒等式，它由一个 theta 积分恒等式推出（[[seesaw-along-chain]]）{{status:reconstruction}}。它确认了什么、没有确认什么，见下一节。
 
 ## 新在哪里，什么没有写出
 
@@ -30,7 +30,7 @@
 
 - 链的抽象展开映射等于核的 theta 导数算子，这是按构造成立的：这个映射就定义为同一个 theta 函数的 jet 算子。
 - 可除性一侧的周期与记录一侧的列配对之间的联系，是由构造证明的；其中一个分量的证明本书没有读。
-- Bessel 恒等式 \(B_u=a_u\langle s(VF),P_u(U_u\varphi)\rangle\)，\(P_u\) 是一个 Poincaré 级数，由一个 theta 积分恒等式推出，而那个恒等式有证明 {{status:paper}}。
+- Bessel 恒等式 \(B_u=a_u\langle s(VF),P_u(U_u\varphi)\rangle\)，\(P_u\) 是一个 Poincaré 级数，由一个 theta 积分恒等式推出，而那个恒等式有证明 {{status:reconstruction}}。
 - 代码中没有一条陈述把这些核或这个配对识别为 Weil 表示的 theta 核。
 
 所以“theta 提升”是一种读法，而且是贴切的读法。各份文本对形状的描述一致：一次提升是一对格的 theta 级数的导数构成的矩阵（见页末）。但代码没有证明这条链是 Weil 表示意义下的 theta 提升链。

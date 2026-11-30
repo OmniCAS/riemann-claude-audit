@@ -38,10 +38,10 @@ test("headings with quotes appear once escaped in the table of contents", () => 
 
 test("status marks render through the site's renderer and never as raw braces", async () => {
   const { setStatusRenderer } = await import("../src/markdown.js");
-  assert.match(renderMarkdown("A claim {{status:certified}}.").html, /\[certified\]/);
+  assert.match(renderMarkdown("A claim {{status:proof}}.").html, /\[proof\]/);
   setStatusRenderer(id => `<span class="badge status status-${id}">${id}</span>`);
-  const html = renderMarkdown("| a | {{status:third-party}} |\n|---|---|\n| b | c |").html;
-  assert.match(html, /class="badge status status-third-party"/);
+  const html = renderMarkdown("| a | {{status:statement}} |\n|---|---|\n| b | c |").html;
+  assert.match(html, /class="badge status status-statement"/);
   assert.doesNotMatch(html, /\{\{status/);
   setStatusRenderer(null);
 });

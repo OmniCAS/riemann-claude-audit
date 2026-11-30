@@ -31,7 +31,7 @@ L26 for \(p=7\): \(K=\mathbb Q(\sqrt{-7})\), \(h_K=1\), \(j(\mathcal O_K)=-3375\
 
 ## Role in this problem
 
-Complex multiplication supplies the CM points of the route and explicit class field theory over the host field: divisibility at finite places uses CM elliptic curves and their reductions ([[complex-multiplication]], [[main-theorem-cm]]), and the values of theta kernels at CM points use \(j\) and the Weber function ([[cm-point-theta-kernels]]). L4 and L8 are fields of the theta local inputs B8, L13 and L26 fields of the unitary-group hypothesis bundle B7; L1 and L25 enter no bundle directly and serve only to prove the bespoke statement L19 ([[lit-siegel-klingen-deligne-ribet]]). All six are proved outright in the code, without \(O\) ([[literature-module]]) {{status:code-review}}.
+Complex multiplication supplies the CM points of the route and explicit class field theory over the host field: divisibility at finite places uses CM elliptic curves and their reductions ([[complex-multiplication]], [[main-theorem-cm]]), and the values of theta kernels at CM points use \(j\) and the Weber function ([[cm-point-theta-kernels]]). L4 and L8 are fields of the theta local inputs B8, L13 and L26 fields of the unitary-group hypothesis bundle B7; L1 and L25 enter no bundle directly and serve only to prove the bespoke statement L19 ([[lit-siegel-klingen-deligne-ribet]]). All six are proved outright in the code, without \(O\) ([[literature-module]]) {{status:statement}}.
 
 ## Sources
 

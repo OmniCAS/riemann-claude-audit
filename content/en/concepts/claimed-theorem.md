@@ -22,7 +22,7 @@ The exit of the archive is the five theorems of `src/Main.lean`, in the root nam
 | (S3) | `LFunction_eq_zero_re` | (GRH), all characters | [[final-statement-critical-line-all]] |
 | (S4) | `LFunction_eq_zero_re_of_isPrimitive` | (GRH), primitive characters | [[final-statement-critical-line-primitive]] |
 
-(S1) and (S1′) are the same proposition, so the five theorems have only four distinct statements. They use only Mathlib's definitions (`riemannZeta`, `RiemannHypothesis`, `DirichletCharacter.LFunction` and others), and no part of the library redefines or shadows these names {{status:code-review}}. The two source files are reviewed line by line in [[main-file]], the boundary cases such as the conventional value \(\zeta(1)\) and the L-function of modulus 1 in [[statement-conventions]], and the general method of checking faithfulness in [[statement-faithfulness]].
+(S1) and (S1′) are the same proposition, so the five theorems have only four distinct statements. They use only Mathlib's definitions (`riemannZeta`, `RiemannHypothesis`, `DirichletCharacter.LFunction` and others), and no part of the library redefines or shadows these names {{status:statement}}. The two source files are reviewed line by line in [[main-file]], the boundary cases such as the conventional value \(\zeta(1)\) and the L-function of modulus 1 in [[statement-conventions]], and the general method of checking faithfulness in [[statement-faithfulness]].
 
 ### Why everything reduces to the half-plane
 
@@ -32,7 +32,7 @@ L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}\bigl(1-\chi^*(p)p^{-s}\bigr),
 \]
 and the extra factors vanish only on \(\operatorname{Re}s=0\), so the zeros in the strip are those of \(\chi^*\). For \(\zeta\) the same reflection uses the functional equation \(\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\zeta(s)\); the cosine vanishes at \(s=3,5,7,\dots\), that is at \(1-s=-2,-4,-6,\dots\), which is why (RH) has to list the trivial zeros as exceptions.
 
-This derivation is the [[endgame-reduction|endgame]]; the book gives a complete proof, and its Lean version is certified by this book with the comparator {{status:certified}}. All the depth of the route therefore lies in \((\mathrm{GRH}_{>})\), the [[zf-statement|single deep statement]].
+This derivation is the [[endgame-reduction|endgame]]; the book gives a complete proof, and its Lean version is certified by this book with the comparator. All the depth of the route therefore lies in \((\mathrm{GRH}_{>})\), the [[zf-statement|single deep statement]].
 
 ### Scope
 
@@ -60,7 +60,7 @@ The third layer is human understanding. There is no complete written proof that 
 
 Machine checking and written proof are two axes, compared separately. On the machine-checking axis, certified ＞ third-party checked; on the axis of written proof and tracing, text reconstruction ＞ code review ＞ not traced ([the statuses and how to read them](#/statuses)). On each axis a conclusion takes the weakest label among the steps it depends on.
 
-On the machine-checking axis the endgame is certified, but it takes \((\mathrm{GRH}_{>})\) as its hypothesis, and that deep statement has only third-party machine checks; so the final theorems are third-party checked on this axis, which is the label in this page's header. On the written-proof axis the book gives a complete proof of the endgame, but the deep statement has no complete written proof, so the final theorems are not traced {{status:unverified}}. The status step by step is in [[three-state-summary]] and [[status-by-step]]. A comparator configuration for the whole development has been written; it needs more than about 170 GB of memory and has not been run ([[full-development-config]]). Once it runs successfully the machine-checking axis can become certified; the written-proof axis is not affected.
+On the machine-checking axis the endgame is certified, but it takes \((\mathrm{GRH}_{>})\) as its hypothesis, and that deep statement has only third-party machine checks; so the final theorems are third-party checked on this axis, which is the label in this page's header. On the written-proof axis the book gives a complete proof of the endgame, but the deep statement has no complete written proof, so the final theorems are not traced {{status:statement}}. The status step by step is in [[three-state-summary]] and [[status-by-step]]. A comparator configuration for the whole development has been written; it needs more than about 170 GB of memory and has not been run ([[full-development-config]]). Once it runs successfully the machine-checking axis can become certified; the written-proof axis is not affected.
 
 ## Role in this problem
 

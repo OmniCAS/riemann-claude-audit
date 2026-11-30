@@ -26,7 +26,7 @@ Definition (integrated window hypothesis). Let \(0<\theta<1\) and \(\lambda>1\).
 \int_Y^{Y^\lambda}R(x)\,x^{-\theta-1}\,dx\le Y^\eta .
 \]
 
-Theorem (one-sided bound on windows). If \((H,A,Z)\) is a pole datum and \(H\) satisfies \((\mathrm{IW})_{\theta,\lambda}\), then \(\operatorname{Re}\rho\le\theta\) for every \(\rho\in Z\) {{status:paper}}.
+Theorem (one-sided bound on windows). If \((H,A,Z)\) is a pole datum and \(H\) satisfies \((\mathrm{IW})_{\theta,\lambda}\), then \(\operatorname{Re}\rho\le\theta\) for every \(\rho\in Z\) {{status:reconstruction}}.
 
 A pointwise bound on windows is a special case: if \(H(x)\le Cx^\theta\) on all of \([Y,Y^\lambda]\) for arbitrarily large \(Y\), take \(R(x)=|C|x^\theta\); the integral is \(|C|(\lambda-1)\log Y\), at most \(Y^\eta\) for large \(Y\). The integrated form allows losses of size \(Y^{o(1)}\) on a window, and it is the quantity the proof actually uses.
 
@@ -55,7 +55,7 @@ The positivity of residues at real poles cannot be dropped: the transform of \(H
 
 A character family \(\mathcal F\) consists of finitely many admissible characters \(\chi_i\) (the trivial character modulo \(1\), or non-principal characters) with weights \(a_i>0\); put \(G_{\mathcal F}=\sum_ia_iG_{\chi_i}\), the trivial character giving \(G\).
 
-Theorem (windowed Landau criterion). Let \(0<\theta<1\) and \(\lambda>1\). If \(G_{\mathcal F}(x)\le Cx^\theta\) for all \(x\in[Y,Y^\lambda]\) for arbitrarily large \(Y\), or more generally if \(G_{\mathcal F}\) satisfies \((\mathrm{IW})_{\theta,\lambda}\), then every \(L(s,\chi_i)\) is non-zero in \(\operatorname{Re}s>\theta\); for the trivial character, \(\zeta(s)\neq0\) for \(s\neq1\) {{status:paper}}.
+Theorem (windowed Landau criterion). Let \(0<\theta<1\) and \(\lambda>1\). If \(G_{\mathcal F}(x)\le Cx^\theta\) for all \(x\in[Y,Y^\lambda]\) for arbitrarily large \(Y\), or more generally if \(G_{\mathcal F}\) satisfies \((\mathrm{IW})_{\theta,\lambda}\), then every \(L(s,\chi_i)\) is non-zero in \(\operatorname{Re}s>\theta\); for the trivial character, \(\zeta(s)\neq0\) for \(s\neq1\) {{status:reconstruction}}.
 
 Proof: \(H=G_{\mathcal F}\) satisfies \(|H(x)|\le Bx^2\). The poles of its transform are the zeros of the \(L\)-functions of the family and their conjugates, and the residue at a zero \(\rho\) is
 \[
@@ -79,7 +79,7 @@ G_{\operatorname{cyc}\psi}=G+\frac1{3o+1}\sum_{1\neq\xi\in K_\psi}G_\xi .
 \]
 The weight \(\frac1{3o+1}\) is what averaging over the characters of a host field produces ([the inputs that control the losses](#/expert-inputs)).
 
-Statement (window inequality). For every primitive \(\psi\) and every sufficiently small \(\varepsilon>0\) (the construction takes \(0<\varepsilon<\tfrac1{52}\)) there is a set of scales \(W_\varepsilon\) with windows of exponent \(\tfrac32\), that is, containing some \([Y,Y^{3/2}]\) with \(Y\) arbitrarily large, such that \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+9\varepsilon}\) for all sufficiently large \(x\in W_\varepsilon\) {{status:unverified}}.
+Statement (window inequality). For every primitive \(\psi\) and every sufficiently small \(\varepsilon>0\) (the construction takes \(0<\varepsilon<\tfrac1{52}\)) there is a set of scales \(W_\varepsilon\) with windows of exponent \(\tfrac32\), that is, containing some \([Y,Y^{3/2}]\) with \(Y\) arbitrarily large, such that \(G_{\operatorname{cyc}\psi}(x)\le x^{1/2+9\varepsilon}\) for all sufficiently large \(x\in W_\varepsilon\) {{status:statement}}.
 
 In the code the exponent is \(\tfrac12+(e_D+e_L+7)\varepsilon\) with \(e_D=2\) and \(e_L=0\), and the proof has two halves: a conditional form on the windows of any family of data satisfying the host conditions and the tied-chain condition, and the existence of such a family. By the criterion for positive combinations (with \(\theta=\tfrac12+9\varepsilon\), then \(\varepsilon\to0\)), the window inequality for every \(\psi\) gives (ZF), since \(\psi\in K_\psi\); the non-vanishing of the extra Euler factors gives (ZF*); and the endgame derives the final theorems from (ZF*). So the route's claim of the Riemann Hypothesis and of the generalised Riemann Hypothesis rests entirely on the window inequality.
 

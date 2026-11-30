@@ -22,7 +22,7 @@ For \(q=8\), \(a=7\), L23 gives the least prime \(7\le C\cdot8^{A}\); one may ta
 
 ## Role in this problem
 
-On the Galois side of the route Chebotarev's theorem is used to choose primes with a given Frobenius, for instance to compare the Frobenius characteristic polynomials of two Galois representations ([[l-adic-galois-representations]]). L20 and L24 give only "there is one prime"; they are fields of the unitary-group hypothesis bundle B7, and the consumers of B7 can only use this form. Linnik's theorem is a field of the theta local inputs B8; the part on the host field and the auxiliary primes also uses small primes in arithmetic progressions ([[linnik-theorem]]). All three are proved outright in the code, without \(O\) ([[literature-module]]) {{status:code-review}}.
+On the Galois side of the route Chebotarev's theorem is used to choose primes with a given Frobenius, for instance to compare the Frobenius characteristic polynomials of two Galois representations ([[l-adic-galois-representations]]). L20 and L24 give only "there is one prime"; they are fields of the unitary-group hypothesis bundle B7, and the consumers of B7 can only use this form. Linnik's theorem is a field of the theta local inputs B8; the part on the host field and the auxiliary primes also uses small primes in arithmetic progressions ([[linnik-theorem]]). All three are proved outright in the code, without \(O\) ([[literature-module]]) {{status:statement}}.
 
 ## Sources
 

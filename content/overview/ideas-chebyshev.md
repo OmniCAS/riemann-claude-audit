@@ -49,11 +49,11 @@
 2. \(\log|\Delta|\) 的误差远小于它的线性项，大约要小一个因子 \(x^{-1/2}\)；
 3. 出现的素数是全部素数，或者是一个能与全部素数联系起来的素数集合。
 
-没有哪个单独的整数同时满足这三条。这条路线声称的回答是：复乘椭圆曲线上函数的导数，在惰性素数 \(p\) 处可除到平滑的指数 \(a/p+a/p^3+\cdots\)；减去一个权 \(w\)，每一项 \(a/p^h\) 变成 \((a/p^h-w)_+=w(x/p^h-1)_+\)，\(x=a/w\)，恰好是 \(G\) 用的斜坡；为了把大小控制到线性项，单个数要换成由 theta 级数构造的格之间的映射 {{status:paper}}。一份重构给出了一个玩具模型：可除性 \(D(a)=\sum_{n\le a}\Lambda(n)(1-\chi(n))(a/n-1)\)，大小 \(M(a)=a\bigl(\log a-1-\gamma+\tfrac{L'}{L}(1,\chi)\bigr)\)，两者的主项都是 \(a\log a\)，而恰好
+没有哪个单独的整数同时满足这三条。这条路线声称的回答是：复乘椭圆曲线上函数的导数，在惰性素数 \(p\) 处可除到平滑的指数 \(a/p+a/p^3+\cdots\)；减去一个权 \(w\)，每一项 \(a/p^h\) 变成 \((a/p^h-w)_+=w(x/p^h-1)_+\)，\(x=a/w\)，恰好是 \(G\) 用的斜坡；为了把大小控制到线性项，单个数要换成由 theta 级数构造的格之间的映射 {{status:reconstruction}}。一份重构给出了一个玩具模型：可除性 \(D(a)=\sum_{n\le a}\Lambda(n)(1-\chi(n))(a/n-1)\)，大小 \(M(a)=a\bigl(\log a-1-\gamma+\tfrac{L'}{L}(1,\chi)\bigr)\)，两者的主项都是 \(a\log a\)，而恰好
 \[
 D(a)-M(a)=G(a)-G_\chi(a).
 \]
-所以“可除性不超过大小”在这里是 \(G-G_\chi\) 的一个单侧上界，只要扭过的和 \(G_\chi\) 很小，它就给出 \(G\) 的上界 {{status:paper}}。这些构造是[新的“整数”](#/ideas-cm-integers)一页的内容，经典部分见 [Chebyshev 的整除论证与整数行列式](#/book/o-chebyshev)一章，路线中的对应见 [[inert-prime-identity]] 与 [[balance-identity]]。
+所以“可除性不超过大小”在这里是 \(G-G_\chi\) 的一个单侧上界，只要扭过的和 \(G_\chi\) 很小，它就给出 \(G\) 的上界 {{status:reconstruction}}。这些构造是[新的“整数”](#/ideas-cm-integers)一页的内容，经典部分见 [Chebyshev 的整除论证与整数行列式](#/book/o-chebyshev)一章，路线中的对应见 [[inert-prime-identity]] 与 [[balance-identity]]。
 
 ## 出处
 

@@ -22,7 +22,7 @@
 | (S3) | `LFunction_eq_zero_re` | (GRH)，一切特征 | [[final-statement-critical-line-all]] |
 | (S4) | `LFunction_eq_zero_re_of_isPrimitive` | (GRH)，本原特征 | [[final-statement-critical-line-primitive]] |
 
-(S1) 与 (S1′) 是同一个命题，所以五个定理只有四个不同的陈述。它们只用 Mathlib 的定义（`riemannZeta`、`RiemannHypothesis`、`DirichletCharacter.LFunction` 等），全库没有重定义或遮蔽这些名字 {{status:code-review}}。两个源文件的逐行审查见[[main-file]]，\(\zeta(1)\) 的约定值、模 1 的 \(L\) 函数等边界情形见[[statement-conventions]]，忠实性审查的一般方法见[[statement-faithfulness]]。
+(S1) 与 (S1′) 是同一个命题，所以五个定理只有四个不同的陈述。它们只用 Mathlib 的定义（`riemannZeta`、`RiemannHypothesis`、`DirichletCharacter.LFunction` 等），全库没有重定义或遮蔽这些名字 {{status:statement}}。两个源文件的逐行审查见[[main-file]]，\(\zeta(1)\) 的约定值、模 1 的 \(L\) 函数等边界情形见[[statement-conventions]]，忠实性审查的一般方法见[[statement-faithfulness]]。
 
 ### 为什么一切归结为半平面
 
@@ -32,7 +32,7 @@ L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}\bigl(1-\chi^*(p)p^{-s}\bigr),
 \]
 多出的因子只在 \(\operatorname{Re}s=0\) 上为零，带内的零点与 \(\chi^*\) 的相同。对 \(\zeta\)，同样的反射用函数方程 \(\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\zeta(s)\)；余弦因子在 \(s=3,5,7,\dots\) 处为零，对应 \(1-s=-2,-4,-6,\dots\)，这就是 (RH) 必须把平凡零点写成例外的原因。
 
-上面的推导就是[[endgame-reduction|末端推导]]，书中给出完整证明；它的 Lean 版本由本书用 comparator 认证 {{status:certified}}。这条路线的全部深度因此都在 \((\mathrm{GRH}_{>})\) 里，也就是[[zf-statement|唯一的深部陈述]]。
+上面的推导就是[[endgame-reduction|末端推导]]，书中给出完整证明；它的 Lean 版本由本书用 comparator 认证。这条路线的全部深度因此都在 \((\mathrm{GRH}_{>})\) 里，也就是[[zf-statement|唯一的深部陈述]]。
 
 ### 范围
 
@@ -60,7 +60,7 @@ L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}\bigl(1-\chi^*(p)p^{-s}\bigr),
 
 机器检查与书面证明分两条轴，各自比较。机器检查一轴是认证 ＞ 第三方核验；书面证明与追踪一轴是文字重构 ＞ 代码审查 ＞ 未追踪（[状态标签与读法](#/statuses)）。一条结论在每条轴上取它所依赖的各步中最弱的一个。
 
-末端推导在机器检查一轴上是认证的，但它以 \((\mathrm{GRH}_{>})\) 为前提，而这条深部陈述只有第三方的机器检查，所以最终定理在这一轴上是第三方核验，这也是本页页头的标签。在书面证明一轴上，末端推导书中给出完整证明，但深部陈述还没有完整的书面证明，所以最终定理是未追踪的 {{status:unverified}}。逐步的状态见[[three-state-summary]]与[[status-by-step]]。为整个开发写好的 comparator 配置需要约 170 GB 以上 内存，没有运行（[[full-development-config]]）；它跑通之后，机器检查一轴可以升为认证，书面证明一轴不受影响。
+末端推导在机器检查一轴上是认证的，但它以 \((\mathrm{GRH}_{>})\) 为前提，而这条深部陈述只有第三方的机器检查，所以最终定理在这一轴上是第三方核验，这也是本页页头的标签。在书面证明一轴上，末端推导书中给出完整证明，但深部陈述还没有完整的书面证明，所以最终定理是未追踪的 {{status:statement}}。逐步的状态见[[three-state-summary]]与[[status-by-step]]。为整个开发写好的 comparator 配置需要约 170 GB 以上 内存，没有运行（[[full-development-config]]）；它跑通之后，机器检查一轴可以升为认证，书面证明一轴不受影响。
 
 ## 在本问题中的作用
 

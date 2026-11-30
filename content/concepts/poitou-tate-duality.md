@@ -50,7 +50,7 @@ H^n(F,M)\times H^{2-n}(F,M^\vee(1))\to\mathbb Q/\mathbb Z\qquad(0\le n\le2).
 
 ## 在本问题中的作用
 
-定理 5 把这一部的对象 \(\text{Ш}^1\bigl(F,\mathbb Q_\ell/\mathbb Z_\ell(-i)\bigr)\) 变成 \(H^2(G_{F,S},\mathbb Z_\ell(i+1))\) 的子群，后者正是有效有限性界 (K) 与 \(K\) 理论所处理的群；由此得到长度不等式“\(\text{Ш}\) 的长度不超过 \(H^2\) 的长度”（[[sha-of-tate-twist]]、[[effective-finiteness-k]]）。定理 3 与定理 5 一起给出减部界中 Euler 系论证所用的互反律（[[minus-part-bound-m]]）；局部对偶与 Euler 示性数还用在加部的计数（[[selmer-groups]]、[[plus-part-bound-p]]）与 Iwasawa 界 \((\mathrm{Iw})\) 的证明中（[[window-theorem-w]]）。在代码中，局部有限性、局部对偶、局部与整体的 Euler 示性数、不分歧正交性、Poitou–Tate 对偶都先以陈述的形式出现，作为输入传入，再由代码中证明的定理填入；Poitou–Tate 对偶在 \(\ell\ne2\) 或 \(K\) 没有实位时陈述 {{status:code-review}}。
+定理 5 把这一部的对象 \(\text{Ш}^1\bigl(F,\mathbb Q_\ell/\mathbb Z_\ell(-i)\bigr)\) 变成 \(H^2(G_{F,S},\mathbb Z_\ell(i+1))\) 的子群，后者正是有效有限性界 (K) 与 \(K\) 理论所处理的群；由此得到长度不等式“\(\text{Ш}\) 的长度不超过 \(H^2\) 的长度”（[[sha-of-tate-twist]]、[[effective-finiteness-k]]）。定理 3 与定理 5 一起给出减部界中 Euler 系论证所用的互反律（[[minus-part-bound-m]]）；局部对偶与 Euler 示性数还用在加部的计数（[[selmer-groups]]、[[plus-part-bound-p]]）与 Iwasawa 界 \((\mathrm{Iw})\) 的证明中（[[window-theorem-w]]）。在代码中，局部有限性、局部对偶、局部与整体的 Euler 示性数、不分歧正交性、Poitou–Tate 对偶都先以陈述的形式出现，作为输入传入，再由代码中证明的定理填入；Poitou–Tate 对偶在 \(\ell\ne2\) 或 \(K\) 没有实位时陈述 {{status:statement}}。
 
 ## 出处
 

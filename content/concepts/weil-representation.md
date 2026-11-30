@@ -72,7 +72,7 @@ Fock 范数。\(N=1\) 时 \(\|z^3\|^2=\int_0^\infty t^3e^{-t}dt=6\)。一般地 
 
 theta 分布的不变性是 Poisson 求和公式，它给出 \(\zeta\) 的函数方程与一切 theta 级数的模性；theta 对应（[[reductive-dual-pairs]]、[[global-theta-lift]]）就建立在它上面。
 
-在这条路线里，Fock 模型提供了链的“大小”的单位：一个 \(a\) 阶矩阵元的平方大小至多是 \(a!\) 乘以 theta 函数的一个 Gauss 型范数，即上面的 Cauchy–Schwarz 不等式，所以它的对数至多是 \(a\log a+O(a)\)：\(\log a!\) 给出 \(a\log a-a\)，Gauss 型范数也可能贡献 \(a\) 阶的项，阿基米德侧要精确计算这一项（[[period-map-height]]、[[seven-inequalities]]）。命题说明，Taylor 系数正是 theta 分布在多项式向量上的值；因此若链的核是对偶对的 Weil 表示的 theta 核，那么它的矩阵元就是 Fock 模型中的 theta 泛函，链就是经典意义下的 theta 提升（[[iterated-theta-lifts]]）；代码没有写出这一等同 {{status:code-review}}。在记录一侧，代码用公理刻画了一个 Weil 表示：它作用在 \(\operatorname{Mat}(\mathbb A_E)\) 上关于有理点拟周期的函数（theta 函数）上，保持这类函数，与 Heisenberg 作用交织，在有理点上使原点处的值不变，是酉的，并在分裂位处有规定的因子；theta 核是 \(\omega(g,h)f(0)\)。这是上面 theta 分布的一个模型，其存在性是代码中的定理 {{status:code-review}}；它通过 [[separation-of-functionals]] 等进入记录的构造。
+在这条路线里，Fock 模型提供了链的“大小”的单位：一个 \(a\) 阶矩阵元的平方大小至多是 \(a!\) 乘以 theta 函数的一个 Gauss 型范数，即上面的 Cauchy–Schwarz 不等式，所以它的对数至多是 \(a\log a+O(a)\)：\(\log a!\) 给出 \(a\log a-a\)，Gauss 型范数也可能贡献 \(a\) 阶的项，阿基米德侧要精确计算这一项（[[period-map-height]]、[[seven-inequalities]]）。命题说明，Taylor 系数正是 theta 分布在多项式向量上的值；因此若链的核是对偶对的 Weil 表示的 theta 核，那么它的矩阵元就是 Fock 模型中的 theta 泛函，链就是经典意义下的 theta 提升（[[iterated-theta-lifts]]）；代码没有写出这一等同 {{status:statement}}。在记录一侧，代码用公理刻画了一个 Weil 表示：它作用在 \(\operatorname{Mat}(\mathbb A_E)\) 上关于有理点拟周期的函数（theta 函数）上，保持这类函数，与 Heisenberg 作用交织，在有理点上使原点处的值不变，是酉的，并在分裂位处有规定的因子；theta 核是 \(\omega(g,h)f(0)\)。这是上面 theta 分布的一个模型，其存在性是代码中的定理 {{status:statement}}；它通过 [[separation-of-functionals]] 等进入记录的构造。
 
 ## 出处
 

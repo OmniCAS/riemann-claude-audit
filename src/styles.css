@@ -546,16 +546,15 @@ select {
   background: transparent;
 }
 
-/* The eight statuses of the site (src/status-info.js): one colour each, on badges, dots, the
-   table of contents and graph nodes. */
-.status-certified { background: #dbeafe; color: #1d4ed8; }
-.status-third-party { background: #fef3c7; color: #b45309; }
-.status-code-review { background: #ccfbf1; color: #0f766e; }
-.status-paper { background: #dcfce7; color: #15803d; }
-.status-unverified { background: #fee2e2; color: #b91c1c; }
+/* The seven statuses of the site (src/status-info.js): one colour each, on badges, dots, the
+   table of contents and graph nodes; the four statuses of an argument run from green (a proof in the
+   book) to amber (the statement only). */
+.status-proof { background: #dcfce7; color: #15803d; }
+.status-reconstruction { background: #ccfbf1; color: #0f766e; }
+.status-sketch { background: #dbeafe; color: #1d4ed8; }
+.status-statement { background: #fef3c7; color: #b45309; }
 .status-classical { background: #e7ecf3; color: #475569; }
 .status-conjecture { background: #fae8ff; color: #a21caf; }
-.status-mathlib { background: #ede9fe; color: #6d28d9; }
 .status-definition { background: #fce7f3; color: #be185d; }
 /* Not a status: the label of the computations (#/computations). */
 .status-computed { background: #f1f5f9; color: #334155; border: 1px dashed #94a3b8; }

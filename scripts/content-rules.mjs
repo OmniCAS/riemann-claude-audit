@@ -2,11 +2,15 @@
 // the fixed part ids and kinds, the rule that nothing says the Riemann Hypothesis is proved, and
 // the rule that sources (addresses, hashes, personal names) appear only in a page's section
 // "出处" / "Sources".
-// The twelve parts of the PRD (projects/11-22-riemann-claude-audit/PRD.md, 书的结构): 〇–十 and the appendices.
-export const PART_IDS = ["part-guide", "part-prelim", "part-problem", "part-statement", "part-origins", "part-chain", "part-inert",
-  "part-archimedean", "part-galois", "part-seesaw", "part-host", "part-assembly", "part-literature", "part-event", "part-appendix"];
+// The fourteen parts of the PRD (projects/11-22-riemann-claude-audit/PRD.md, 书的结构, 2026-11-30): the guide,
+// the preliminaries, the problem itself, the ten parts of the proof and of the formalisation, and the appendices.
+export const PART_IDS = ["part-guide", "part-prelim", "part-problem", "part-idea", "part-reduction", "part-lattices", "part-derivatives",
+  "part-upper", "part-spanning", "part-determinant", "part-congruences", "part-library", "part-formalization", "part-appendix"];
+// The parts of the proof route (textbook rules "route"), and the part on the Lean code ("event").
+export const ROUTE_PART_IDS = ["part-idea", "part-reduction", "part-lattices", "part-derivatives", "part-upper", "part-spanning",
+  "part-determinant", "part-congruences", "part-library"];
+export const EVENT_PART_IDS = ["part-formalization"];
 export const KIND_IDS = ["background", "definition", "theorem", "lemma", "proposition", "conjecture", "example", "method", "result", "idea", "statement", "literature-input"];
-export const VERDICTS = ["faithful", "special-case", "weaker", "bespoke", "not-examined"];
 // Never state or imply that the Riemann Hypothesis is proved.
 export const PROVED_PATTERNS = [
   /黎曼猜想(已|已经)(被)?(证|解决)/, /(已|已经)证明了?(黎曼猜想|RH|GRH)/, /(黎曼猜想|RH|GRH)(的)?证明(已|已经)完成/,

@@ -20,14 +20,14 @@ Mathlib is the public vocabulary of the statements. The meaning of a formal stat
 
 **This book's dependency declaration.** This repository's `lean/lakefile.toml` names `name = "mathlib"`, the official repository and a `rev` in a `require` block, and `lean/lake-manifest.json` records the resolved commit together with the commits of the transitive dependencies plausible, LeanSearchClient, import-graph and others.
 
-**What Mathlib has and does not have.** It has the definition `RiemannHypothesis` but no definition of the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions; the development writes (S2)–(S4) in its own `Statements.lean` with Mathlib's `DirichletCharacter.LFunction` ([[grh-dirichlet]], [[main-file]]) {{status:code-review}}. An independently written library of conjecture statements contains another statement of GRH ([[formal-conjectures-statements]]). This book did not find Perron's formula or Landau's theorem on non-negative coefficients in the pinned version ([[perron-formula]], [[landau-nonnegative-coefficients]]).
+**What Mathlib has and does not have.** It has the definition `RiemannHypothesis` but no definition of the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions; the development writes (S2)–(S4) in its own `Statements.lean` with Mathlib's `DirichletCharacter.LFunction` ([[grh-dirichlet]], [[main-file]]) {{status:statement}}. An independently written library of conjecture statements contains another statement of GRH ([[formal-conjectures-statements]]). This book did not find Perron's formula or Landau's theorem on non-negative coefficients in the pinned version ([[perron-formula]], [[landau-nonnegative-coefficients]]).
 
 ## Role in this problem
 
-- **The same commit.** The Mathlib pinned by the archive is the commit of tag v4.33.1 of the official repository, and the transitive dependencies all point to official repositories ([[toolchain-mathlib-pin]], [build configuration](#/build-config)) {{status:code-review}}; this book's `lean/` uses the same commit {{status:code-review}}. The MIT record reports that, comparing Mathlib's `.olean` files with the official cache, \(8{,}322+378\) files are byte-identical {{status:third-party}}.
-- **The final statements use only Mathlib.** The five final statements and the four definitions of `Statements.lean` use only Mathlib's constants, and no name is shadowed ([[statement-resolution-check]]) {{status:code-review}}.
-- **The endgame proof uses only Mathlib.** This book's `Solution/Endgame.lean` imports only Mathlib and uses ten Mathlib facts ([[endgame-reduction]]); comparator accepted it ([[endgame-reduction]]) {{status:certified}}.
-- **The community port.** The port moves to Mathlib v4.36.0, where many names and APIs have changed; the conclusions must be verified again on the new version ([[lean-module-system]]) {{status:third-party}}.
+- **The same commit.** The Mathlib pinned by the archive is the commit of tag v4.33.1 of the official repository, and the transitive dependencies all point to official repositories ([[toolchain-mathlib-pin]], [build configuration](#/build-config)) {{status:statement}}; this book's `lean/` uses the same commit {{status:statement}}. The MIT record reports that, comparing Mathlib's `.olean` files with the official cache, \(8{,}322+378\) files are byte-identical.
+- **The final statements use only Mathlib.** The five final statements and the four definitions of `Statements.lean` use only Mathlib's constants, and no name is shadowed ([[statement-resolution-check]]) {{status:statement}}.
+- **The endgame proof uses only Mathlib.** This book's `Solution/Endgame.lean` imports only Mathlib and uses ten Mathlib facts ([[endgame-reduction]]); comparator accepted it ([[endgame-reduction]]).
+- **The community port.** The port moves to Mathlib v4.36.0, where many names and APIs have changed; the conclusions must be verified again on the new version ([[lean-module-system]]).
 
 ## Common pitfalls
 

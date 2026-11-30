@@ -26,7 +26,7 @@ P=\begin{pmatrix}1+i&-1\\1&1-i\end{pmatrix},\qquad P^{\mathsf T}\bar P=\begin{pm
 
 ## 在本问题中的作用
 
-路线中的 Hermite 空间都在 CM 域上；Hasse 原理与 Landherr 定理把它们的同构类归结为有限位上的判别式与无穷位上的符号差，这是链中定号空间与 Hermite 格的基本工具（[[hermitian-forms-local-global]]、[[genus-and-class]]、[[hermitian-lattices]]）。L6、L7 是 theta 局部输入束 B8 的字段；L9 是算术几何束 B9 的字段，经协体积界进入。三条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:code-review}}。
+路线中的 Hermite 空间都在 CM 域上；Hasse 原理与 Landherr 定理把它们的同构类归结为有限位上的判别式与无穷位上的符号差，这是链中定号空间与 Hermite 格的基本工具（[[hermitian-forms-local-global]]、[[genus-and-class]]、[[hermitian-lattices]]）。L6、L7 是 theta 局部输入束 B8 的字段；L9 是算术几何束 B9 的字段，经协体积界进入。三条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:statement}}。
 
 ## 出处
 

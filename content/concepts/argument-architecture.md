@@ -2,7 +2,7 @@
 
 这条路线的论证可以从最终陈述往回读成五层归约。每一层把上一层需要的陈述换成一个更具体的陈述，最后落到几条算术输入上。
 
-第一层是末端推导。记 (ZF) 为陈述：对每个本原 Dirichlet 特征 \(\psi\) 与每个 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\psi)\neq0\)（\(\psi\) 是模 \(1\) 的平凡特征、即 \(L(s,\psi)=\zeta(s)\) 时除去 \(s=1\)）；(ZF*) 是同一陈述对一切 Dirichlet 特征的形式。由 Euler 因子，(ZF) 与 (ZF*) 等价；由函数方程，(ZF*) 推出黎曼猜想与 Dirichlet L 函数零点的临界线陈述，也就是全部最终陈述 (S1)–(S4)。这一层是经典数学，有完整的短证明；其中从 (ZF*) 到 (S1)、(S3)、(S4) 的推导，Lean 版本经过了 comparator 核验 {{status:certified}}，从 (ZF) 到 (ZF*) 的一步不在这项核验之内。
+第一层是末端推导。记 (ZF) 为陈述：对每个本原 Dirichlet 特征 \(\psi\) 与每个 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\psi)\neq0\)（\(\psi\) 是模 \(1\) 的平凡特征、即 \(L(s,\psi)=\zeta(s)\) 时除去 \(s=1\)）；(ZF*) 是同一陈述对一切 Dirichlet 特征的形式。由 Euler 因子，(ZF) 与 (ZF*) 等价；由函数方程，(ZF*) 推出黎曼猜想与 Dirichlet L 函数零点的临界线陈述，也就是全部最终陈述 (S1)–(S4)。这一层是经典数学，有完整的短证明；其中从 (ZF*) 到 (S1)、(S3)、(S4) 的推导，Lean 版本经过了 comparator 核验，从 (ZF) 到 (ZF*) 的一步不在这项核验之内。
 
 第二层是带窗口的 Landau 判据。设 \(\psi\) 是阶为 \(o\) 的本原特征，\(K_\psi\) 是诱导 \(\psi\) 的各次幂 \(\psi^j\)（\(0\le j<o\)）的本原特征的集合，令
 \[
@@ -14,7 +14,7 @@ G_{\mathrm{cyc}\,\psi}(x)=G(x)+\frac1{3o+1}\sum_{1\neq\xi\in K_\psi}G_\xi(x),
 
 第四层是几何核心：证明满足 (A1)–(A7) 的数据在窗口的每个尺度上存在。数据由一条约 \(\sqrt x\) 次的 theta 提升链造出。要证明的是惰性素数处的可除性、提升的阿基米德大小与一个平均的斜率不等式，以及把链的两端联系起来的 seesaw 恒等式。
 
-第五层是算术输入：Tate 扭的 Tate–Shafarevich 群在窗口上的一致界 (V)，CM 域上自守表示的 Galois 表示及其局部与整体的相容 (LG)，一条部分的局部 Langlands 陈述，以及一批以文献定理为名的陈述。第四、五层目前只有从 Lean 代码读出的重构 {{status:unverified}}。
+第五层是算术输入：Tate 扭的 Tate–Shafarevich 群在窗口上的一致界 (V)，CM 域上自守表示的 Galois 表示及其局部与整体的相容 (LG)，一条部分的局部 Langlands 陈述，以及一批以文献定理为名的陈述。第四、五层目前只有从 Lean 代码读出的重构 {{status:statement}}。
 
 ## 直观理解
 

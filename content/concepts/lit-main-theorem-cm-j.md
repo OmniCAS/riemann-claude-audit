@@ -31,7 +31,7 @@ L26 在 \(p=7\) 时：\(K=\mathbb Q(\sqrt{-7})\)，\(h_K=1\)，\(j(\mathcal O_K)
 
 ## 在本问题中的作用
 
-复乘给出路线里的 CM 点与宿主域上的显式类域论：有限位上的可除性用到 CM 椭圆曲线与它们的约化（[[complex-multiplication]]、[[main-theorem-cm]]），theta 核在 CM 点上的值用到 \(j\) 与 Weber 函数（[[cm-point-theta-kernels]]）。L4 与 L8 是 theta 局部输入束 B8 的字段，L13 与 L26 是酉群假设束 B7 的字段；L1 与 L25 不直接进入任何束，只用来证明 L19 这条定制陈述（[[lit-siegel-klingen-deligne-ribet]]）。六条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:code-review}}。
+复乘给出路线里的 CM 点与宿主域上的显式类域论：有限位上的可除性用到 CM 椭圆曲线与它们的约化（[[complex-multiplication]]、[[main-theorem-cm]]），theta 核在 CM 点上的值用到 \(j\) 与 Weber 函数（[[cm-point-theta-kernels]]）。L4 与 L8 是 theta 局部输入束 B8 的字段，L13 与 L26 是酉群假设束 B7 的字段；L1 与 L25 不直接进入任何束，只用来证明 L19 这条定制陈述（[[lit-siegel-klingen-deligne-ribet]]）。六条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:statement}}。
 
 ## 出处
 

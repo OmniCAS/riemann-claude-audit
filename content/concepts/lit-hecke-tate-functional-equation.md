@@ -24,7 +24,7 @@ L22 在 \(K=\mathbb Q\)、\(T=\{2\}\)、\(\chi=1\) 时说 \((s-1)(1-2^{-s})\zeta
 
 ## 在本问题中的作用
 
-解析框架只用 Mathlib 中 Dirichlet \(L\) 函数的性质；这一束是几何核心另外需要的数域 \(L\) 函数。L14 是 theta 局部输入束 B8 的字段；选取辅助素数时，它把 \(\frac{L'}{L}(1,\chi)\) 与零点和 \(\sum_\rho\frac1{1-\rho}\) 相比较（[[log-derivative-l]]、[[tail-and-log-derivative]]）。L15 是非内窥束 B4 的一个字段，又与 L16 一起用来证明定制陈述 L19（[[lit-siegel-klingen-deligne-ribet]]）。L21、L22 进入 theta 局部输入束 B8，L22 也进入解析束 B5；这两个束里同时有 Rallis 内积公式与倍化方法，后者的公式中出现的正是部分 \(L\) 函数（[[rallis-inner-product-formula]]）。五条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:code-review}}。
+解析框架只用 Mathlib 中 Dirichlet \(L\) 函数的性质；这一束是几何核心另外需要的数域 \(L\) 函数。L14 是 theta 局部输入束 B8 的字段；选取辅助素数时，它把 \(\frac{L'}{L}(1,\chi)\) 与零点和 \(\sum_\rho\frac1{1-\rho}\) 相比较（[[log-derivative-l]]、[[tail-and-log-derivative]]）。L15 是非内窥束 B4 的一个字段，又与 L16 一起用来证明定制陈述 L19（[[lit-siegel-klingen-deligne-ribet]]）。L21、L22 进入 theta 局部输入束 B8，L22 也进入解析束 B5；这两个束里同时有 Rallis 内积公式与倍化方法，后者的公式中出现的正是部分 \(L\) 函数（[[rallis-inner-product-formula]]）。五条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:statement}}。
 
 ## 出处
 

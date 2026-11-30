@@ -17,7 +17,7 @@ import yaml from "js-yaml";
 import katex from "katex";
 
 import { CLAIM_KINDS, STATUS_ORDER } from "../src/status-info.js";
-import { KIND_IDS, PART_IDS, PROVED_PATTERNS, VERDICTS, sourceRuleProblems, stripCode } from "./content-rules.mjs";
+import { EVENT_PART_IDS, KIND_IDS, PART_IDS, PROVED_PATTERNS, ROUTE_PART_IDS, sourceRuleProblems, stripCode } from "./content-rules.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const contentDir = path.join(root, "content");
@@ -51,27 +51,28 @@ if (statusIds.join(",") !== STATUS_ORDER.join(",") && [...statusIds].sort().join
 for (const kind of Object.keys(registry.kinds ?? {})) if (!KIND_IDS.includes(kind)) err(`registry.yaml: unknown kind ${kind}`);
 for (const layer of registry.layers) if (!layer.title || !layer.summary) err(`registry.yaml: layer ${layer.id} needs a title and a summary`);
 
-// The code graph knows which paths of the original source exist (public/graph/).
-const treeFile = path.join(root, "public", "graph", "tree.json");
-const tree = fs.existsSync(treeFile) ? JSON.parse(fs.readFileSync(treeFile, "utf8")) : null;
-const chunkFiles = new Map();
-const filesOf = (dir) => {
-  const chunk = tree?.nodes?.[dir]?.chunk;
-  if (!chunk) return new Set();
-  if (!chunkFiles.has(chunk)) {
-    const file = path.join(root, "public", "graph", "files", `${chunk}.json`);
-    chunkFiles.set(chunk, fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {});
-  }
-  return new Set((chunkFiles.get(chunk)[dir] ?? []).map(row => row[0]));
-};
+// Code paths (`code`) are relative to grh/src of lsernau/grh-lean@72fead10; directories end in "/".
+// The module graph public/graph/grh-modules.json (rebuilt in batch B13) knows which exist; until it is
+// there, the paths are only checked for their form (they were resolved against the source when written).
+const moduleGraphFile = path.join(root, "public", "graph", "grh-modules.json");
+const moduleGraph = fs.existsSync(moduleGraphFile) ? JSON.parse(fs.readFileSync(moduleGraphFile, "utf8")) : null;
+const knownModules = new Set((moduleGraph?.nodes ?? []).map(node => node.href ?? `${node.id}.lean`));
+const knownGroups = (moduleGraph?.groups ?? []).map(group => `${group.id}/`);
 function codePathExists(raw) {
-  const clean = String(raw).replace(/^\/?src\//, "").replace(/\/$/, "");
-  if (!clean) return true;
-  if (!/\.lean$/.test(clean)) return clean in (tree?.nodes ?? {});
-  const at = clean.lastIndexOf("/");
-  return filesOf(at < 0 ? "" : clean.slice(0, at)).has(clean.slice(at + 1));
+  const clean = String(raw);
+  if (!/^(?:(?:New|Lib)\/[\w/]+(?:\.lean|\/)|Main\.lean|Statements\.lean)$/.test(clean)) return false;
+  if (!moduleGraph) return true;
+  return clean.endsWith("/") ? [...knownModules].some(file => file.startsWith(clean)) || knownGroups.some(group => group.startsWith(clean)) : knownModules.has(clean);
 }
-if (!tree) warn("public/graph/tree.json not found: code paths not checked");
+if (!moduleGraph) warn("public/graph/grh-modules.json not found (batch B13): code paths checked for their form only");
+// Earlier ids (registry `aliases`) still resolve: a link to one is not an error, only counted.
+const conceptAliases = registry.aliases ?? {};
+const viaAlias = new Map();
+const linkTarget = (id, where) => {
+  if (byId.has(id)) return true;
+  if (id in conceptAliases) { viaAlias.set(where, (viaAlias.get(where) ?? 0) + 1); return true; }
+  return false;
+};
 
 for (const c of concepts) {
   for (const f of ["id", "title", "en", "layer", "kind", "summary"]) {
@@ -80,7 +81,7 @@ for (const c of concepts) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(c.id)) err(`${c.id}: id must be kebab-case`);
   if (!layerIds.has(c.layer)) err(`${c.id}: unknown layer ${c.layer}`);
   if (!registry.kinds[c.kind]) err(`${c.id}: unknown kind ${c.kind}`);
-  if (c.machine && !["certified", "third-party"].includes(c.machine)) err(`${c.id}: machine must be certified or third-party (got ${c.machine})`);
+  for (const retired of ["machine", "verdict", "lit"]) if (c[retired] !== undefined) err(`${c.id}: the field ${retired} is retired (2026-11-30)`);
   if (!c.status) err(`${c.id}: missing status`);
   else if (!registry.statuses[c.status]) err(`${c.id}: unknown status ${c.status}`);
   if (!Array.isArray(c.deps)) err(`${c.id}: deps must be a list`);
@@ -92,9 +93,10 @@ for (const c of concepts) {
   }
   for (const key of ["plan", "plan_en", "summary_en"]) if (c[key] !== undefined && typeof c[key] !== "string") err(`${c.id}: ${key} must be a string`);
   if (c.code !== undefined && !Array.isArray(c.code)) err(`${c.id}: code must be a list`);
-  for (const p of c.code ?? []) if (tree && !codePathExists(p)) err(`${c.id}: code path ${p} is not in the original source (public/graph/)`);
-  if (c.lit !== undefined && !/^L\d+$/.test(String(c.lit))) err(`${c.id}: lit must look like L15`);
-  if (c.verdict !== undefined && !VERDICTS.includes(c.verdict)) err(`${c.id}: verdict must be one of ${VERDICTS.join(", ")}`);
+  for (const p of c.code ?? []) if (!codePathExists(p)) err(`${c.id}: code path ${p} is not a path of grh/src${moduleGraph ? " (public/graph/grh-modules.json)" : ""}`);
+  if (c.mathlib !== undefined && (!Array.isArray(c.mathlib) || !c.mathlib.length || c.mathlib.some(name => typeof name !== "string"))) err(`${c.id}: mathlib must be a non-empty list of Mathlib names`);
+  if (c.mathlib !== undefined && c.status !== "classical") err(`${c.id}: a concept with Mathlib names is classical`);
+  if (c.liu !== undefined && typeof c.liu !== "string") err(`${c.id}: liu must be a string (sections or statements of the main-line text)`);
   for (const problem of sourceRuleProblems(`${c.id} (summary)`, `${c.summary ?? ""}\n${c.plan ?? ""}`)) {
     if (!/addresses|hash-like|name/.test(problem)) err(problem);
   }
@@ -135,11 +137,10 @@ const ORDER = ["证明", "直观理解", "例子", "证据与范围", "在本问
 // also name files and declarations, and speak of the development. Warnings by default; errors with
 // --textbook-strict (writers check their pages so).
 const strictTextbook = args.includes("--textbook-strict");
-const ROUTE_PARTS = ["part-statement", "part-origins", "part-chain", "part-inert", "part-archimedean", "part-galois", "part-seesaw", "part-host", "part-assembly", "part-literature"];
 const RULE_SETS = new Map([
   ...["part-guide", "part-prelim", "part-problem"].map((id) => [id, "textbook"]),
-  ...ROUTE_PARTS.map((id) => [id, "route"]),
-  ["part-event", "event"],
+  ...ROUTE_PART_IDS.map((id) => [id, "route"]),
+  ...EVENT_PART_IDS.map((id) => [id, "event"]),
 ]);
 const MAX_ROUTE_MARKS = 3;
 const TEXTBOOK_RULES = [
@@ -191,7 +192,7 @@ for (const c of concepts) {
     try { katex.renderToString(tex, { displayMode: m[1] !== undefined, throwOnError: true, strict: "ignore" }); }
     catch (e) { err(`${c.id}: KaTeX error in "${tex.slice(0, 80)}": ${e.message.split("\n")[0]}`); }
   }
-  for (const m of body.matchAll(wikiPattern)) if (!byId.has(m[1].trim())) err(`${c.id}: link to unknown concept [[${m[1].trim()}]]`);
+  for (const m of body.matchAll(wikiPattern)) if (!linkTarget(m[1].trim(), c.id)) err(`${c.id}: link to unknown concept [[${m[1].trim()}]]`);
   // Status marks: every mark names a status; a page that states something about the development marks its claims.
   const marks = statusMarks(body);
   for (const mark of marks) if (!registry.statuses[mark]) err(`${c.id}: {{status:${mark}}} is not a status`);
@@ -247,7 +248,7 @@ if (papersData.mainline != null && papers.find(p => p.id === papersData.mainline
 for (const [id, entry] of Object.entries(paperIndex)) {
   if (!paperIds.has(id)) err(`paper-index.json: ${id} is not a paper`);
   for (const [key, ids] of Object.entries(entry.concepts ?? {})) for (const concept of ids) if (!byId.has(concept)) err(`paper-index.json: ${id} ${key}: unknown concept ${concept}`);
-  for (const [key, paths] of Object.entries(entry.code ?? {})) for (const p of paths) if (tree && !codePathExists(p)) err(`paper-index.json: ${id} ${key}: code path ${p} is not in the original source`);
+  for (const [key, paths] of Object.entries(entry.code ?? {})) for (const p of paths) if (!codePathExists(p)) err(`paper-index.json: ${id} ${key}: code path ${p} is not a path of grh/src`);
 }
 
 // ---------------------------------------------------------------- the book
@@ -283,8 +284,12 @@ const renderable = (where, text) => {
     try { katex.renderToString(m[1] ?? m[2], { throwOnError: true, strict: "ignore" }); }
     catch { err(`${where}: formula does not render: ${(m[1] ?? m[2]).trim().slice(0, 60)}`); }
   }
-  for (const [, id] of String(text ?? "").matchAll(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g)) if (!byId.has(id.trim())) err(`${where}: [[${id}]] is not a concept`);
-  for (const [, id] of String(text ?? "").matchAll(/\(#\/book\/([a-z0-9-]+)\)/g)) if (!bookChapters.some((chapter) => chapter.id === id) && !PART_IDS.includes(id)) err(`${where}: link to unknown chapter or part ${id}`);
+  for (const [, id] of String(text ?? "").matchAll(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g)) if (!linkTarget(id.trim(), where)) err(`${where}: [[${id}]] is not a concept`);
+  for (const [, id] of String(text ?? "").matchAll(/\(#\/book\/([a-z0-9-]+)\)/g)) {
+    if (bookChapters.some((chapter) => chapter.id === id) || PART_IDS.includes(id)) continue;
+    if (id in (book.aliases ?? {})) viaAlias.set(where, (viaAlias.get(where) ?? 0) + 1);
+    else err(`${where}: link to unknown chapter or part ${id}`);
+  }
   for (const mark of statusMarks(text)) if (!registry.statuses[mark]) err(`${where}: {{status:${mark}}} is not a status`);
   for (const pattern of PROVED_PATTERNS) if (pattern.test(String(text ?? ""))) err(`${where}: never state that the Riemann Hypothesis is proved (${pattern})`);
 };
@@ -420,7 +425,7 @@ for (const id of Object.keys(home.parts ?? {})) if (!PART_IDS.includes(id)) err(
         if (/\bTBD\b/.test(text)) err(`${where}: ${field} (${language}) is not filled in`);
         renderable(`${where} ${field} (${language})`, text);
         for (const problem of sourceRuleProblems(`${where} ${field} (${language})`, text)) err(problem);
-        for (const [, id] of text.matchAll(/\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g)) if (!byId.has(id)) err(`${where} ${field} (${language}): unknown concept [[${id}]]`);
+        for (const [, id] of text.matchAll(/\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g)) if (!linkTarget(id, where)) err(`${where} ${field} (${language}): unknown concept [[${id}]]`);
       }
       if (language === "en" && /[一-鿿]/.test(fields.map((f) => texts[f] ?? "").join(" "))) err(`${where}: Chinese in the English text`);
     }
@@ -441,6 +446,7 @@ for (const id of Object.keys(home.parts ?? {})) if (!PART_IDS.includes(id)) err(
   for (const id of Object.keys(en)) if (!seenComputations.has(id)) err(`en/computations.yaml: ${id} is not a computation`);
 }
 
+if (viaAlias.size) warn(`${[...viaAlias.values()].reduce((a, b) => a + b, 0)} links in ${viaAlias.size} texts go through aliases of retired or renamed ids (fix them when the text is rewritten): ${[...viaAlias.keys()].slice(0, 12).join(", ")}${viaAlias.size > 12 ? ", …" : ""}`);
 for (const w of warnings) console.log(`warn: ${w}`);
 for (const e of errors) console.log(`error: ${e}`);
 const scope = only ? `${only.size} selected` : `${concepts.length}`;

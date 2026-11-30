@@ -11,14 +11,14 @@
 | L136 整体 Weil 表示 | CM 扩张 \(E/F\)、Hermite 空间 \(X\)、斜 Hermite 空间 \(W\)、满足 \(\chi_X|_{\mathbb A_F^\times}=\eta^{\dim X}\)、\(\chi_W|_{\mathbb A_F^\times}=\eta^{\dim W}\) 的 Hecke 特征：存在 \(\mathrm U(X)\times\mathrm U(W)\) 的 Weil 表示 | B8 | 忠实 | {{status:classical}} |
 | L137 酉对偶对的 Weil 数据 | 对路线的数据中的两个 Hermite 空间与满足同样限制条件的特征，存在相应的 Weil 表示 | B5、B7、B8 | 特殊情形 | {{status:classical}} |
 | L124 多项式 Howe 对偶 | \((\mathrm{GL}_n(\mathbb C),\mathrm{GL}_{n'}(\mathbb C))\) 在 \(\mathbb C[M_{n\times n'}]\) 上、\((\mathrm U(n),\mathrm U(n'))\) 在相应空间上的作用满足 Howe 对偶：分解为 \(\bigoplus_\lambda V_\lambda\otimes V'_\lambda\)，\(\lambda\mapsto\lambda'\) 单射 | B8 | 忠实 | {{status:classical}} |
-| L125 阿基米德 Howe 对偶 | 在 CM 扩张的无穷位，Fock 模型中“theta 子空间”的严格递增链长度有界，两个真 theta 子空间之和仍是真子空间；即第一个群的平凡表示的大 theta 提升 \(\Theta(\mathbf 1)\) 有有限长度，且至多有一个极大真子模 | B8 | 特殊情形 | {{status:unverified}} |
-| L135 theta 函数的有理不变性 | 对路线的 theta 函数（CM 椭圆曲线、标准格）上的 Weil 数据：酉群的有理点 \((\gamma,\gamma')\) 在 theta 函数上的作用是拉回乘以 \(\prod_\tau\tau(\det\gamma)^{-a_\tau}\tau(\det\gamma')^{-a'_\tau}\)，其中 \(2a_\tau=\varepsilon'n'_\tau-N'\)，\(2a'_\tau=\varepsilon n_\tau+N\) | B8 | 定制 | {{status:unverified}} |
+| L125 阿基米德 Howe 对偶 | 在 CM 扩张的无穷位，Fock 模型中“theta 子空间”的严格递增链长度有界，两个真 theta 子空间之和仍是真子空间；即第一个群的平凡表示的大 theta 提升 \(\Theta(\mathbf 1)\) 有有限长度，且至多有一个极大真子模 | B8 | 特殊情形 | {{status:statement}} |
+| L135 theta 函数的有理不变性 | 对路线的 theta 函数（CM 椭圆曲线、标准格）上的 Weil 数据：酉群的有理点 \((\gamma,\gamma')\) 在 theta 函数上的作用是拉回乘以 \(\prod_\tau\tau(\det\gamma)^{-a_\tau}\tau(\det\gamma')^{-a'_\tau}\)，其中 \(2a_\tau=\varepsilon'n'_\tau-N'\)，\(2a'_\tau=\varepsilon n_\tau+N\) | B8 | 定制 | {{status:statement}} |
 
 ### 与原陈述的差别
 
 L134、L127、L131、L136 与经典陈述一致；L127 把 Gauss 函数的特征值写成平方的形式，正好反映二重覆盖的符号。L126 只对 \(W\) 分裂（\(\mathrm U(\nu,\nu)\)）的情形写出 Schrödinger 模型，这种分裂对一切酉对偶对存在，所以是特殊情形；L137 是路线数据上的整体 Weil 表示，也是特殊情形。L124 是经典的不变量理论，即多项式形式的 Howe 对偶。
 
-L125 是 Howe 对偶在第一个群的平凡表示处的特殊情形，L135 是“有理点在 theta 函数上按几何方式作用”这一经典事实在路线数据上的定制形式，见下面两个小节 {{status:code-review}}。
+L125 是 Howe 对偶在第一个群的平凡表示处的特殊情形，L135 是“有理点在 theta 函数上按几何方式作用”这一经典事实在路线数据上的定制形式，见下面两个小节 {{status:statement}}。
 
 ### L125：平凡表示的 Howe 对偶
 
@@ -76,7 +76,7 @@ L124 在 \(n=2\)、\(n'=1\) 时：\(\mathbb C[x_1,x_2]\) 的 \(k\) 次齐次部�
 
 ## 在本问题中的作用
 
-Weil 表示是路线中 theta 提升链的发动机：每一步提升都是一对酉对偶对上的 theta 积分，需要整体 Weil 表示与分裂特征（[[weil-representation]]、[[global-theta-lift]]、[[column-chain]]）。九条都在 theta 局部输入束 B8 中，L137 也在解析束 B5 与酉群假设束 B7 中；最终蕴含的消费引理直接读取 B8 中的阿基米德 Howe 对偶 L125。都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:code-review}}。
+Weil 表示是路线中 theta 提升链的发动机：每一步提升都是一对酉对偶对上的 theta 积分，需要整体 Weil 表示与分裂特征（[[weil-representation]]、[[global-theta-lift]]、[[column-chain]]）。九条都在 theta 局部输入束 B8 中，L137 也在解析束 B5 与酉群假设束 B7 中；最终蕴含的消费引理直接读取 B8 中的阿基米德 Howe 对偶 L125。都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:statement}}。
 
 ## 出处
 

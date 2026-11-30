@@ -23,22 +23,22 @@ const book = yaml.load(fs.readFileSync(path.join(siteDir, "content", "book.yaml"
 const chapterIds = new Set([...(book.parts ?? []).flatMap(part => part.chapters ?? []), ...(book.appendices ?? [])].map(chapter => chapter.id));
 const paperIds = new Set(yaml.load(fs.readFileSync(path.join(siteDir, "content", "papers.yaml"), "utf8")).papers.map(paper => paper.id));
 const guides = fs.readdirSync(path.join(siteDir, "content", "overview")).filter(name => name.endsWith(".md")).map(name => name.slice(0, -3));
-const ROUTES = ["c", "book", "lean", "paper", "papers", "list", "results", "graph", "computations", "path", ...guides];
+// Routes of the guides retired on 2026-11-30 redirect (src/main.js RETIRED_ROUTES); links to them still work.
+const RETIRED_ROUTES = ["our-check", "risk-scan", "build-config", "third-party", "verification-status", "timeline", "open-questions",
+  "deep-statement", "community-version", "expert-hexagon", "ideas-family", "lean", "item"];
+const ROUTES = ["c", "book", "paper", "papers", "list", "results", "graph", "computations", "path", ...guides, ...RETIRED_ROUTES];
+// Earlier ids of concepts, chapters and parts (registry and book `aliases`) still resolve.
+const conceptAliases = registry.aliases ?? {};
+const chapterAliases = book.aliases ?? {};
+const resolveConcept = (id) => byId.get(id) ?? byId.get(conceptAliases[id]) ?? (String(conceptAliases[id] ?? "").startsWith("#/") ? { title: id, written: true } : undefined);
+let throughAliases = 0;
 
 // Required H2 headings (a heading counts when it contains the text), Chinese and English. The last
 // heading of every guide is its section of sources.
 const PAGES = {
-  "build-config.md": {
-    zh: ["构建配置", "规模", "会执行代码的部分", "只影响阐释的选项", "出处"],
-    en: ["Build configuration", "Size", "Code that runs at build time", "Options that affect elaboration only", "Sources"],
-  },
   "code-graph.md": {
     zh: ["读图时注意", "出处"],
     en: ["When reading the graph", "Sources"],
-  },
-  "community-version.md": {
-    zh: ["两个版本的对照", "出处"],
-    en: ["The two versions side by side", "Sources"],
   },
   "ideas-primes-zeros.md": {
     zh: ["误差的大小就是零点的实部", "平滑的素数和", "数值", "一侧的界就够", "出处"],
@@ -63,10 +63,6 @@ const PAGES = {
   "ideas-chain-slopes.md": {
     zh: ["逐项对照", "一次提升，一条链", "零点对极点：斜率不等式", "平衡给出二分之一", "类比的边界", "出处"],
     en: ["Term by term", "One lift, and a chain of them", "Zeros against poles: the slope inequality", "The balance gives one half", "Where the analogy stops", "Sources"],
-  },
-  "ideas-family.md": {
-    zh: ["归约的五层", "单侧、带窗口的判据", "正组合：零点只相加", "辅助素数与宿主域", "分母与 Tate–Shafarevich 群", "出处"],
-    en: ["The five layers of the reduction", "A one-sided criterion on windows", "A positive combination: zeros only add up", "Auxiliary primes and the host field", "Denominators and Tate–Shafarevich groups", "Sources"],
   },
   "ideas-novelty.md": {
     zh: ["各方一致认为新的", "标准的部分", "有争议的判断", "一览", "专家的态度与批评", "出处"],
@@ -112,14 +108,6 @@ const PAGES = {
     zh: ["有限域上", "其他 L 函数", "K 理论中的副产品", "一般原则", "公开问题", "书中对应的章节", "出处"],
     en: ["Over a finite field", "Other L-functions", "A by-product in K-theory", "A general principle", "Open questions", "Where this is in the book", "Sources"],
   },
-  "expert-hexagon.md": {
-    zh: ["检查了什么", "逐步检查", "结论", "与这条路线的关系", "书中对应的章节", "出处"],
-    en: ["What was checked", "Step by step", "Verdict", "Relation to the route", "Where this is in the book", "Sources"],
-  },
-  "deep-statement.md": {
-    zh: ["陈述", "顶层依赖链", "三个输入", "核验状态", "最终组装多载入的文件", "出处"],
-    en: ["The statement", "The top of the dependency chain", "Its three inputs", "Status", "Files the final assembly loads in addition", "Sources"],
-  },
   "endgame.md": {
     zh: ["要推出什么", "用到的标准事实", "Euler 因子与伽马因子", "从本原特征到全部特征", "右半平面推出 RH", "临界线", "Lean 中的核验", "出处"],
     en: ["What is to be derived", "Standard facts used", "Euler factors and Gamma factors", "From primitive characters to all characters", "RH from the right half-plane", "The critical line", "The check in Lean", "Sources"],
@@ -132,38 +120,14 @@ const PAGES = {
     zh: ["需要人来读的文件", "Mathlib 的三个定义", "五个最终陈述", "本书核验的四个陈述", "通用的读法", "需要人来读和信任的部分", "出处"],
     en: ["The files a human reads", "Three Mathlib definitions", "The five final statements", "The four statements we checked", "How to read", "What a human has to read and trust", "Sources"],
   },
-  "open-questions.md": {
-    zh: ["机器层面", "四个承重点", "其他要检查的点", "建议的核验顺序", "出处"],
-    en: ["Mechanical", "The four load-bearing points", "Other points to check", "A suggested order of verification", "Sources"],
-  },
-  "our-check.md": {
-    zh: ["结果", "核验的是什么", "文件", "整个开发的配置（未运行）", "出处"],
-    en: ["Result", "What was checked", "Files", "The configuration for the whole development (not run)", "Sources"],
-  },
   "provenance.md": {
     zh: ["步骤", "没有提交号", "已知镜像", "出处"],
     en: ["Procedure", "No commit identifier", "Known mirrors", "Sources"],
   },
-  "risk-scan.md": {
-    zh: ["读法", "与公理输出一致", "平凡命题", "出处"],
-    en: ["Reading the table", "Consistent with the axiom output", "Trivial propositions", "Sources"],
-  },
   "statuses.md": {
-    zh: ["九个状态", "强弱顺序", "怎么标", "出处的写法", "原始代码与社区版", "代码位置", "尚未写成的页面", "常用记号", "出处"],
-    en: ["The nine statuses", "Order of strength", "How claims are marked", "How sources are cited", "Original code and community version", "Code anchors", "Pages not yet written", "Notation used throughout", "Sources"],
+    zh: ["七个状态", "次序", "怎么标", "出处的写法", "代码位置", "尚未写成的页面", "常用记号", "出处"],
+    en: ["The seven statuses", "Order", "How claims are marked", "How sources are cited", "Code anchors", "Pages not yet written", "Notation used throughout", "Sources"],
   },
-  "third-party.md": {
-    zh: ["措辞的差别", "这些检查说明什么", "出处"],
-    en: ["A difference in wording", "What these checks show", "Sources"],
-  },
-  "timeline.md": {
-    zh: ["一览", "发现与公告", "第一天", "社区仓库与联合声明", "导读与重构", "MIT 的核验记录", "本书的核验", "仍在等待的", "出处"],
-    en: ["At a glance", "Discovery and announcement", "The first day", "The community repository and the joint statement", "Reconstructions and guides", "The MIT verification record", "Our checks", "Still awaited", "Sources"],
-  },
-  "verification-status.md": {
-    zh: ["现状一览", "MIT 的核验记录", "社区仓库与独立检查器", "各方的说法与争议", "本书做了什么", "出处"],
-    en: ["At a glance", "The MIT verification record", "The community repository and independent checkers", "How the sources word it, and the disputes", "What this book did", "Sources"],
-  }
 };
 
 const FORBIDDEN = [/学习路径/, /学习路线/, /已掌握/, /掌握程度/, /闯关/, /关卡/, /解锁/, /打卡/, /新手/];
@@ -206,16 +170,17 @@ for (const [file, headings] of Object.entries(PAGES)) {
 
     // Links: concepts, chapters and parts, papers, site routes; status marks.
     const links = [...codeless.matchAll(wikiPattern)].map((m) => m[1].trim());
-    const unknown = [...new Set(links.filter((id) => !byId.has(id)))];
+    throughAliases += links.filter((id) => !byId.has(id) && id in conceptAliases).length;
+    const unknown = [...new Set(links.filter((id) => !resolveConcept(id)))];
     if (unknown.length) errors.push(`unknown concept ids: ${unknown.join(", ")}`);
     for (const [, route] of codeless.matchAll(/\]\(#\/([a-z-]+)/g)) if (!ROUTES.includes(route)) errors.push(`link to unknown route #/${route}`);
-    for (const [, id] of codeless.matchAll(/\]\(#\/book\/([a-z0-9-]+)\)/g)) if (!chapterIds.has(id) && !PART_IDS.includes(id)) errors.push(`link to unknown chapter or part ${id}`);
-    for (const [, id] of codeless.matchAll(/\]\(#\/c\/([a-z0-9-]+)\)/g)) if (!byId.has(id)) errors.push(`link to unknown concept ${id}`);
+    for (const [, id] of codeless.matchAll(/\]\(#\/book\/([a-z0-9-]+)\)/g)) if (!chapterIds.has(id) && !PART_IDS.includes(id) && !(id in chapterAliases)) errors.push(`link to unknown chapter or part ${id}`);
+    for (const [, id] of codeless.matchAll(/\]\(#\/c\/([a-z0-9-]+)\)/g)) if (!resolveConcept(id)) errors.push(`link to unknown concept ${id}`);
     for (const [, id] of codeless.matchAll(/\]\(#\/paper\/([a-z0-9-]+)/g)) if (!paperIds.has(id)) errors.push(`link to unknown paper ${id}`);
     for (const [, id] of src.matchAll(/\{\{status:([^}]*)\}\}/g)) if (!registry.statuses[id]) errors.push(`{{status:${id}}} is not a status`);
 
     // Render with the site renderer.
-    const { html } = renderMarkdown(src, (id) => byId.get(id));
+    const { html } = renderMarkdown(src, resolveConcept);
     if (html.includes("katex-error")) errors.push("rendered HTML contains katex-error");
     if (/SITE(MATH|CODE|LEAN)\d+TOKEN/.test(html)) errors.push("unreplaced placeholder token in HTML");
     if (/class="wiki missing"/.test(html)) errors.push("rendered HTML contains a missing wiki link");
@@ -233,5 +198,6 @@ for (const [file, headings] of Object.entries(PAGES)) {
     totalErrors += errors.length;
   }
 }
+if (throughAliases) console.log(`note: ${throughAliases} concept links go through aliases of retired or renamed ids (fix them when the guides are rewritten)`);
 console.log(totalErrors ? `FAIL (${totalErrors} errors)` : "OK (0 errors)");
 process.exit(totalErrors ? 1 : 0);

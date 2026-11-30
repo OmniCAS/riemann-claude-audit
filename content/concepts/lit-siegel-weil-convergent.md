@@ -16,7 +16,7 @@
 | L140 定号的 Siegel–Weil | 一侧定号（\(\min(r,s)=0\)）、截面 \(K\) 有限时：\(E(g,s_0,\Phi)=c\cdot I(g,\Phi)\)，\(c=1\)（\(n<m\)）或 \(2\) | 经 L141 | 特殊情形 | {{status:classical}} |
 | L130 Rallis 内积公式 | 收敛范围内，theta 提升的 Petersson 内积等于倍化 zeta 积分在 \(s_0\) 处的值（除以 \(\mathrm U(W)\) 商的体积） | B8 | 特殊情形 | {{status:classical}} |
 | L132 第一个平凡槽位 | 名为 Siegel Eisenstein 级数的单极点；陈述是“真” | B7 | 平凡槽位 |  |
-| L141 theta 积分一致与局部匹配 | 两对酉对偶对上匹配的 theta 积分相差一个非零常数，去掉一个双曲平面时这个常数按一个部分 \(L\) 值变化；局部数据可以匹配 | 最终蕴含 | 定制 | {{status:unverified}} |
+| L141 theta 积分一致与局部匹配 | 两对酉对偶对上匹配的 theta 积分相差一个非零常数，去掉一个双曲平面时这个常数按一个部分 \(L\) 值变化；局部数据可以匹配 | 最终蕴含 | 定制 | {{status:statement}} |
 
 ### 与原陈述的差别
 
@@ -38,7 +38,7 @@ E(x,s_0,\Phi)=\frac{\kappa}{\operatorname{vol}([\mathrm U(A)])}\int_{[\mathrm U(
 \]
 L140 只给出逐点的值；把延拓后的级数对 \(x\) 积分时所需的一致的增长控制来自 L139。
 
-在代码中 L141 是一条定理，由 L139、L140 与一批在代码中证明的内部定理推出：实位的局部提升，不分歧惰性位的 Howe 对偶，\(T\) 中各位的重数一与有限性，分裂位的余不变量与球面分裂，酉群的 Siegel 集，Weil 表示的存在 {{status:code-review}}。推导先汇集二十六条中间陈述，再分两半收尾。局部匹配只由逐位的比较映射组成，不用 L139、L140；theta 积分一致中的收敛与余不变量也不用它们。L139 与 L140 只在三处进入：下面底层的 (i) 与 (iv)，以及归纳末步中的正交性；常数的存在、唯一、非零与两种步进关系都经过这三处。
+在代码中 L141 是一条定理，由 L139、L140 与一批在代码中证明的内部定理推出：实位的局部提升，不分歧惰性位的 Howe 对偶，\(T\) 中各位的重数一与有限性，分裂位的余不变量与球面分裂，酉群的 Siegel 集，Weil 表示的存在 {{status:statement}}。推导先汇集二十六条中间陈述，再分两半收尾。局部匹配只由逐位的比较映射组成，不用 L139、L140；theta 积分一致中的收敛与余不变量也不用它们。L139 与 L140 只在三处进入：下面底层的 (i) 与 (iv)，以及归纳末步中的正交性；常数的存在、唯一、非零与两种步进关系都经过这三处。
 
 局部匹配逐位构造。在分裂位 \(v\)，\(\mathrm U(V_v)\times\mathrm U(W_v)\cong\mathrm{GL}_a(F_v)\times\mathrm{GL}_{a+a'}(F_v)\)，Weil 表示在线性模型中是 \(a\times(a+a')\) 矩阵上 Schwartz 函数的平移作用，扭以分裂特征；\(\Pi_v\) 是对 \(\mathrm{GL}_a(F_v)\) 的余不变量的不可约商，即 \(\beta\) 的局部 theta 提升，对 \(V'\) 是 \(\alpha\) 的局部 theta 提升。局部匹配断言两个提升有同一个不可约商，并在 \(T\) 中用 zeta 型积分写出这个同构。在惰性位，\(\alpha\)、\(\beta\) 不分歧，两个余不变量空间由不分歧的 Howe 对偶决定，都含球向量，有同一个不可约商。实位在多项式 Fock 模型中做同样的事。这一步纯属局部表示论。
 
@@ -87,7 +87,7 @@ c=\frac{C_1C_{\mathrm{loc}}}{C_2}\cdot\mathrm{stepFac}\cdot L^{S_0}(z,\nu)\cdot 
 
 与经典结果相比，L141 不是收敛范围内的 Siegel–Weil 公式的特例，也不是第一项或第二项恒等式的特例；本书没有找到已发表的先例。收敛范围内的 Siegel–Weil 公式是拟分裂群 \(\mathrm U(n,n)\) 上的恒等式：theta 积分等于 Siegel Eisenstein 级数在 \(s_0\) 处的值。L141 的两个积分在 \(\mathrm U(W)\) 上，而设定给出 \(p+q<\tfrac{a'}2<\tfrac{a+a'}4\)，\(\mathrm U(W)\) 的 Witt 指标远小于 \(\tfrac{a+a'}2\)，没有 Siegel 抛物子群，也就没有 Siegel Eisenstein 级数；证明中的 Eisenstein 级数都在倍化群 \(\mathrm U(V\oplus(-V))\)、\(\mathrm U(V'\oplus(-V'))\)、\(\mathrm U(W\oplus(-W))\) 上，Siegel–Weil 公式（以定号形式 L140）是输入，不是结论。迷向空间在收敛范围内的 Siegel–Weil 公式，经典的证明是对 Witt 指标归纳：沿极大抛物子群取常数项，把 theta 积分与 Eisenstein 级数的常数项都化成同一 Witt 塔中较小空间的对象，归纳到各向异性的情形。L141 的证明用的是同一个工具（沿迷向直线的稳定子取常数项，分成零向量与锥两部分，归纳到定号情形），但平面同时从 \(W\) 与 \(V\) 或 \(V'\) 中去掉，比较的是两个 theta 积分而不是 theta 积分与 Eisenstein 级数，\(V\) 与 \(V'\) 也不在同一个 Witt 塔里。最接近的经典陈述是互补空间的比较：在 \(\mathrm U(n,n)\) 上，维数之和为 \(2n\) 的两个空间的 theta 积分，经由同一族 Siegel Eisenstein 级数在 \(\pm s_0\) 处的 Laurent 系数与函数方程相联系（正则化 Siegel–Weil 公式的第一项与第二项恒等式）。L141 中 \(\dim V+\dim V'=\dim W\)，正是这种互补的维数关系，但 \(\mathrm U(W)\) 不是拟分裂的，比较改由局部匹配与倍化完成；对去掉平面时常数乘上部分 \(L\) 值的步进关系，本书也没有找到已发表的先例。所以 L141 是互补空间比较在非拟分裂酉群上的类比，用的是对 Witt 指标归纳的常数项方法。
 
-书中没有 L141 的完整证明 {{status:unverified}}。上面把它化成下列各步，这些步在代码中都是定理，书中没有证明：
+书中没有 L141 的完整证明 {{status:statement}}。上面把它化成下列各步，这些步在代码中都是定理，书中没有证明：
 
 - 局部匹配：实位的两个余不变量模是同一个非零不可约 \((\mathfrak g,K)\) 模；分裂位与 \(T\) 中各位的线性模型与 zeta 型积分；惰性位的不分歧 Howe 对偶。
 - 收敛：\(q\geq1\) 时 \(\mathcal S^\circ\) 中的 theta 函数在 \([\mathrm U(V')]\) 上速降。
@@ -109,7 +109,7 @@ c=\frac{C_1C_{\mathrm{loc}}}{C_2}\cdot\mathrm{stepFac}\cdot L^{S_0}(z,\nu)\cdot 
 
 ## 在本问题中的作用
 
-这一束是 theta 提升链与 seesaw 恒等式的分析基础：Siegel–Weil 公式把 theta 积分换成 Eisenstein 级数的值，Rallis 内积公式控制提升的非零性与范数（[[siegel-weil-formula]]、[[rallis-inner-product-formula]]、[[theta-lift-nonvanishing]]）。L141 直接进入最终蕴含；L123、L98、L138 在解析束 B5、酉群假设束 B7 与 theta 局部输入束 B8 中都出现，L122、L128、L132、L133、L142 在 B7 中，L130 在 B8 中；L129 只用于 L130，L139、L140 只用于 L141。都在代码中证明，不用 \(O\)（[[literature-module]]）{{status:code-review}}。
+这一束是 theta 提升链与 seesaw 恒等式的分析基础：Siegel–Weil 公式把 theta 积分换成 Eisenstein 级数的值，Rallis 内积公式控制提升的非零性与范数（[[siegel-weil-formula]]、[[rallis-inner-product-formula]]、[[theta-lift-nonvanishing]]）。L141 直接进入最终蕴含；L123、L98、L138 在解析束 B5、酉群假设束 B7 与 theta 局部输入束 B8 中都出现，L122、L128、L132、L133、L142 在 B7 中，L130 在 B8 中；L129 只用于 L130，L139、L140 只用于 L141。都在代码中证明，不用 \(O\)（[[literature-module]]）{{status:statement}}。
 
 ## 出处
 

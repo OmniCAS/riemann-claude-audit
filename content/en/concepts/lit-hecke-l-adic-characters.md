@@ -10,13 +10,13 @@ This bundle is about the \(\ell\)-adic realisations of algebraic Hecke character
 | L64 crystallinity of \(r_\chi\) | if \(\chi\) is unramified at \(w\mid\ell\), then \(r_\chi|_{G_{E_w}}\) is crystalline | through L65 | faithful; notions not unfolded | {{status:classical}} |
 | L65 \(r_\chi\) above \(\ell\) | combined: at \(w\mid\ell\), de Rham, potentially crystalline, crystalline when \(\chi\) is unramified, with Hodge–Tate jump \(-n_{\iota\tau}\) | B2, B7 | faithful; notions not unfolded | {{status:classical}} |
 | L66 Hecke parameters through reciprocity maps | at every finite place \(w\), the Weil–Deligne representation of \(r_\chi\) is \(\mathrm{rc}(\chi_w)\), for any map \(\mathrm{rc}\) satisfying the laws of \((\mathrm{LLC}^{-})\) | B7 | faithful | {{status:classical}} |
-| L56 the number of Hodge–Tate weights | for the host field \(E\) of a datum of the route and a Weil–Deligne side of the datum: if \(r\colon G_E\to\mathrm{GL}_a(\bar{\mathbb Q}_\ell)\) is continuous, \(\tau\colon E\to\bar{\mathbb Q}_\ell\) induces the place \(w\mid\ell\), and \(r\) is de Rham at \(w\), then \(r\) has exactly \(a\) Hodge–Tate jumps at \(\tau\), counted with multiplicity | B5 | special case; notions not unfolded | {{status:paper}} |
+| L56 the number of Hodge–Tate weights | for the host field \(E\) of a datum of the route and a Weil–Deligne side of the datum: if \(r\colon G_E\to\mathrm{GL}_a(\bar{\mathbb Q}_\ell)\) is continuous, \(\tau\colon E\to\bar{\mathbb Q}_\ell\) induces the place \(w\mid\ell\), and \(r\) is de Rham at \(w\), then \(r\) has exactly \(a\) Hodge–Tate jumps at \(\tau\), counted with multiplicity | B5 | special case; notions not unfolded | {{status:reconstruction}} |
 
 ### Differences from the original statements
 
 L63, L57, L58, L64 and L65 are the classical results on algebraic Hecke characters: \(r_\chi\) is locally algebraic, hence de Rham at \(\ell\) and crystalline where unramified, and its Weil–Deligne representation is the character given by local class field theory. The code writes them on its own global Artin map (see [[lit-global-artin-reciprocity]]) and its own period rings, assuming the period data tied to Fontaine's rings ([[lit-de-rham-pst]]); the sign of the Hodge–Tate weights follows the code's convention. The period rings used by L57, L64 and L65 are not unfolded on this page, and their verdicts carry the flag "notions not unfolded" ([[bespoke-notions-caveat]]).
 
-L66 rewrites L58 through the route's partial local Langlands statement \((\mathrm{LLC}^{-})\): in rank one, the rank-one law of \((\mathrm{LLC}^{-})\) fixes any map satisfying the laws to be local class field theory on characters, so L66 and L58 say the same thing ([[partial-llc]]). L56 is a special case of the count of Hodge–Tate weights; continuity of \(r\) is its hypothesis, not its conclusion (see the subsection below) {{status:code-review}}.
+L66 rewrites L58 through the route's partial local Langlands statement \((\mathrm{LLC}^{-})\): in rank one, the rank-one law of \((\mathrm{LLC}^{-})\) fixes any map satisfying the laws to be local class field theory on characters, so L66 and L58 say the same thing ([[partial-llc]]). L56 is a special case of the count of Hodge–Tate weights; continuity of \(r\) is its hypothesis, not its conclusion (see the subsection below) {{status:statement}}.
 
 In the code L64 and L65 are proved through L85, the second copy of \((\mathrm{LLC}^{-})\), and so depend formally on the open literature statements \(O\); mathematically they are classical ([[open-literature-statements]]).
 
@@ -55,7 +55,7 @@ Take \(E=\mathbb Q\) and \(\chi\) the algebraic Hecke character unramified at ev
 
 ## Role in this problem
 
-The Galois side of the route treats Hecke characters of CM fields as automorphic representations of rank one, and uses their \(\ell\)-adic realisations for the character components and twists of Galois representations ([[cm-hecke-characters]]). L58 and L65 are fields of the automorphy and Galois bundle B2, L63, L65 and L66 of the unitary-group hypothesis bundle B7, and L56 is in the analytic bundle B5; L57 and L64 serve only to prove the others. All seven are proved in the code; L64 and L65 depend on \(O\) through L85, the others do not use \(O\) ([[literature-module]]) {{status:code-review}}.
+The Galois side of the route treats Hecke characters of CM fields as automorphic representations of rank one, and uses their \(\ell\)-adic realisations for the character components and twists of Galois representations ([[cm-hecke-characters]]). L58 and L65 are fields of the automorphy and Galois bundle B2, L63, L65 and L66 of the unitary-group hypothesis bundle B7, and L56 is in the analytic bundle B5; L57 and L64 serve only to prove the others. All seven are proved in the code; L64 and L65 depend on \(O\) through L85, the others do not use \(O\) ([[literature-module]]) {{status:statement}}.
 
 ## Sources
 

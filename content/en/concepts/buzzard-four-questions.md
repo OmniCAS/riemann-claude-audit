@@ -20,7 +20,7 @@ The four questions applied to this development, according to the verification re
 | 3 what is proved | the `--compare` of con-leche and con-ron passed; the statement comparison and axiom check of `lake comparator` passed in one run | third-party; the kernel stage of `lake comparator` is still running |
 | 4 kernel | the full export was accepted by independent kernels such as nanoda, con-leche and con-ron, and a reduced export by con-agua; the official kernel's per-module replay passed throughout | third-party; the official default and paranoid kernels on the full export are still running |
 
-This book has answered the four questions only for the endgame: the first by reading the challenge file, the second and third by our comparator run {{status:certified}}; that run did not enable a second kernel, so the fourth is answered only by Lean's default kernel ([[endgame-reduction]]).
+This book has answered the four questions only for the endgame: the first by reading the challenge file, the second and third by our comparator run; that run did not enable a second kernel, so the fourth is answered only by Lean's default kernel ([[endgame-reduction]]).
 
 On the night of the announcement the view in the discussion was that the first, second and fourth questions were settled and that the third awaited the comparator; by 22 November the third had been answered by comparisons in two independent implementations, and only `lake comparator`, which packages everything into one command, had not finished.
 

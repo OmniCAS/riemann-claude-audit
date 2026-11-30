@@ -35,14 +35,14 @@
 | (S2)–(S4) | 模 \(N=0\) | `[NeZero N]` | `ZMod 0` 是 \(\mathbb Z\)，`LFunction` 的定义要对 `ZMod N` 求和，必须 \(N\ge1\) |
 | (S3)、(S4) 临界线 | 无（带内 `LFunction` 是解析的） | `0 < s.re`、`s.re < 1` | 开带排除了 \(s=1\)；也排除了非本原特征在 \(\operatorname{Re}s=0\) 上的真零点（如 \(L(0,\mathbf 1_3)=0\)），这些不是约定值，但没有这个条件陈述就是假的 |
 
-结论：五条陈述的条件都使约定值无害，(S1) 的 \(s\neq1\) 在这个 Mathlib 版本里是空的（[[statement-conventions]]）{{status:code-review}}。
+结论：五条陈述的条件都使约定值无害，(S1) 的 \(s\neq1\) 在这个 Mathlib 版本里是空的（[[statement-conventions]]）{{status:statement}}。
 
 **约定值让引理“更强”。** `riemannZeta_ne_zero_of_one_le_re` 说 \(\operatorname{Re}s\ge1\) 时 \(\zeta(s)\neq0\)，不要求 \(s\neq1\)；Mathlib 的注释说明这是因为 \(s=1\) 处的约定值碰巧非零。这是约定的性质，不是数学内容。
 
 ## 在本问题中的作用
 
-- **末端推导。** 本书的 `rh_of_right` 在 \(\operatorname{Re}s<\tfrac12\) 时把零点反射到 \(1-s\)；函数方程 `riemannZeta_one_sub` 要求 \(s\notin\{0,-1,-2,\dots\}\) 且 \(s\neq1\)，因为在这些点上 \(\Gamma\) 与 \(\zeta\) 取的是约定值。证明逐一排除了这些点（\(\zeta(0)=-\tfrac12\neq0\)），comparator 接受了它（[[endgame-reduction]]）{{status:certified}}。
-- **开发中的其他位置。** 开发的中间定义也可能触及约定值；第六部讨论了一个例子：占位值在 (LG) 中不起作用（[[partial-llc]]）{{status:paper}}。
+- **末端推导。** 本书的 `rh_of_right` 在 \(\operatorname{Re}s<\tfrac12\) 时把零点反射到 \(1-s\)；函数方程 `riemannZeta_one_sub` 要求 \(s\notin\{0,-1,-2,\dots\}\) 且 \(s\neq1\)，因为在这些点上 \(\Gamma\) 与 \(\zeta\) 取的是约定值。证明逐一排除了这些点（\(\zeta(0)=-\tfrac12\neq0\)），comparator 接受了它（[[endgame-reduction]]）。
+- **开发中的其他位置。** 开发的中间定义也可能触及约定值；第六部讨论了一个例子：占位值在 (LG) 中不起作用（[[partial-llc]]）{{status:reconstruction}}。
 - **读法的一般原则。** 每遇到一个除法、对数、导数或延拓，先问它在边界上取什么值，再看陈述的条件是否排除了边界（[[statement-faithfulness]]）。
 
 ## 常见误区

@@ -24,7 +24,7 @@ Harish-Chandra 的离散序列理论与 Schmid 的最低 \(K\) 型定理对一�
 
 ## 在本问题中的作用
 
-酉 Shimura 簇上的尖形式在阿基米德位处的分量是 \(\mathrm U(p,q)\) 的离散序列；路线在主假设表的行函数与 Poincaré 级数的近正交中用到它们的 \(K\) 型、矩阵系数与形式维数（[[discrete-series]]、[[near-orthogonality-theorem-s]]）。九条分布在解析束 B5、酉群假设束 B7 与 theta 局部输入束 B8 中。都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:code-review}}。
+酉 Shimura 簇上的尖形式在阿基米德位处的分量是 \(\mathrm U(p,q)\) 的离散序列；路线在主假设表的行函数与 Poincaré 级数的近正交中用到它们的 \(K\) 型、矩阵系数与形式维数（[[discrete-series]]、[[near-orthogonality-theorem-s]]）。九条分布在解析束 B5、酉群假设束 B7 与 theta 局部输入束 B8 中。都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:statement}}。
 
 ## 出处
 

@@ -34,7 +34,7 @@ Tate 曲线。设 \(E/F\) 有分裂乘法约化。Tate 一致化给出正合列 
 
 ## 在本问题中的作用
 
-弱局部–整体陈述 (LG) 在 \(w\nmid\ell\) 的位处比较的，正是 \(\mathrm{WD}(r|_{G_{E_w}})\) 的 Frobenius 半单化与局部分量的参数（[[weak-local-global-lg]]）。它的比较条件全用这一页的语言写出：Weil 群的像是交换的且 \(N=0\)；或者表示是驯的，\(N=0\)，并且驯生成元的重特征值都是 \(q-1\) 次单位根（“无平方”条件）。驯表示特征值的 Frobenius 轨道结构也是部分局部 Langlands 陈述中型律的形状（[[partial-llc]]、[[local-langlands-gln]]）。在 \(w\mid\ell\) 的位处，WD 表示由 Fontaine 的 \(D_{\mathrm{pst}}\) 给出（[[de-rham-crystalline-semistable]]）。代码把 \(\ell\) 进表示在 \(w\nmid\ell\) 处的 WD 表示定义为上面那个 WD 表示的 Frobenius 半单化，在不存在时取一个约定值；由单值定理，这个约定值不会出现 {{status:code-review}}。
+弱局部–整体陈述 (LG) 在 \(w\nmid\ell\) 的位处比较的，正是 \(\mathrm{WD}(r|_{G_{E_w}})\) 的 Frobenius 半单化与局部分量的参数（[[weak-local-global-lg]]）。它的比较条件全用这一页的语言写出：Weil 群的像是交换的且 \(N=0\)；或者表示是驯的，\(N=0\)，并且驯生成元的重特征值都是 \(q-1\) 次单位根（“无平方”条件）。驯表示特征值的 Frobenius 轨道结构也是部分局部 Langlands 陈述中型律的形状（[[partial-llc]]、[[local-langlands-gln]]）。在 \(w\mid\ell\) 的位处，WD 表示由 Fontaine 的 \(D_{\mathrm{pst}}\) 给出（[[de-rham-crystalline-semistable]]）。代码把 \(\ell\) 进表示在 \(w\nmid\ell\) 处的 WD 表示定义为上面那个 WD 表示的 Frobenius 半单化，在不存在时取一个约定值；由单值定理，这个约定值不会出现 {{status:statement}}。
 
 ## 出处
 

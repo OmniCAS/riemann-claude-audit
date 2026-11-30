@@ -46,7 +46,7 @@ def DirichletLNonvanishingRightOfHalf : Prop :=
 
 (S2) 是整条论证的目标。在代码中，`allChi` 定义在 `src/Supplements/Kernels/MainTheorems.lean`，就是 `UpperTheory.FinalTheorems.everyCharacter`（`src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean`）；它的类型 `UpperTheory.EveryCharacter` 与 `DirichletLNonvanishingRightOfHalf` 逐字相同，前者定义在 `CharacterBoxes/EveryCharacter.lean`。深部论证先对一切本原特征证明 (ZF)，再由 Euler 因子过渡到一切特征（[[zf-statement]]）；(ZF) 怎样被归结为窗口不等式，见[解析框架](#/book/part-statement)。
 
-本书的 comparator 核验以 (S2) 为显式假设，所以它对 (S2) 本身什么也不检查：覆盖检查只确认第五条最终陈述就是这个假设（[[endgame-reduction]]）。(S2) 作为 Lean 定理的成立只有他人报告的构建与内核检查，即页头的第三方核验；在书面证明一轴上它是未追踪的 {{status:unverified}}：这是唯一的深部陈述，至今没有完整的书面证明（[[three-state-summary]]）。
+本书的 comparator 核验以 (S2) 为显式假设，所以它对 (S2) 本身什么也不检查：覆盖检查只确认第五条最终陈述就是这个假设（[[endgame-reduction]]）。(S2) 作为 Lean 定理的成立只有他人报告的构建与内核检查，即页头的第三方核验；在书面证明一轴上它是未追踪的 {{status:statement}}：这是唯一的深部陈述，至今没有完整的书面证明（[[three-state-summary]]）。
 
 ## 出处
 

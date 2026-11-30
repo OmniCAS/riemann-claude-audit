@@ -21,7 +21,7 @@ L(\Phi,s)=N^{-s}\sum_{j\bmod N}\Phi(j)\,\zeta\bigl(s,\tfrac jN\bigr),
 其中 \(\zeta(s,a)\) 是 Mathlib 的 [[hurwitz-zeta|Hurwitz \(\zeta\) 函数]]，`toAddCircle j` 是 \(j/N\) 在 \(\mathbb R/\mathbb Z\) 中的像。在 \(\operatorname{Re}s>1\) 上，把 \(n\equiv j\) 的项归在一起即得 \(\sum_n\Phi(n)n^{-s}\)，所以右边是这个级数的延拓。
 3. `DirichletCharacter.LFunction χ` 就是取 \(\Phi=\chi\)。它对**每个** \(N\ge1\) 与**每个**特征定义，不要求本原，也不补回非本原特征缺少的 Euler 因子；文档注释称它为“在级数收敛处与 \(\sum\chi(n)n^{-s}\) 相等的唯一亚纯函数”。
 
-**基本性质**（都在 Mathlib 中）{{status:mathlib}}：\(\operatorname{Re}s>1\) 上等于级数 `LSeries (χ ·) s`（`LFunction_eq_LSeries`）；除了平凡特征在 \(s=1\) 处以外处处可微（`differentiableAt_LFunction`），非平凡特征时是整函数（`differentiable_LFunction`）；模 1 时等于 `riemannZeta`（`LFunction_modOne_eq`）；平凡特征满足 \(L(s,\mathbf 1_N)=\prod_{p\mid N}(1-p^{-s})\,\zeta(s)\)，但只对 \(s\neq1\) 陈述（`LFunctionTrivChar_eq_mul_riemannZeta`）。函数方程、完全 \(L\) 函数与 \(\operatorname{Re}s\ge1\) 上的非零性见 [[mathlib-dirichlet-continuation]]。
+**基本性质**（都在 Mathlib 中）{{status:classical}}：\(\operatorname{Re}s>1\) 上等于级数 `LSeries (χ ·) s`（`LFunction_eq_LSeries`）；除了平凡特征在 \(s=1\) 处以外处处可微（`differentiableAt_LFunction`），非平凡特征时是整函数（`differentiable_LFunction`）；模 1 时等于 `riemannZeta`（`LFunction_modOne_eq`）；平凡特征满足 \(L(s,\mathbf 1_N)=\prod_{p\mid N}(1-p^{-s})\,\zeta(s)\)，但只对 \(s\neq1\) 陈述（`LFunctionTrivChar_eq_mul_riemannZeta`）。函数方程、完全 \(L\) 函数与 \(\operatorname{Re}s\ge1\) 上的非零性见 [[mathlib-dirichlet-continuation]]。
 
 ## 直观理解
 
@@ -41,9 +41,9 @@ L(s,\chi_4)=4^{-s}\Bigl(\zeta\bigl(s,\tfrac14\bigr)-\zeta\bigl(s,\tfrac34\bigr)\
 
 ## 在本问题中的作用
 
-- **(S2)–(S4) 的对象。** 后三条最终陈述都用 `DirichletCharacter.LFunction`，对一切 \(N\ge1\) 与一切模 \(N\) 的特征量化：包括平凡特征（于是 (S2) 含 \(\zeta\) 的半平面非零）与非本原特征（它们在临界带内与诱导它们的本原特征有相同的零点）{{status:code-review}}。数学上的含义与 Euler 因子的讨论在 [[dirichlet-l-function]]、[[final-statement-nonvanishing]] 与 [[final-statement-critical-line-all]] 中。
-- **末端推导用到的性质。** 本书的末端证明用 `LFunction_modOne_eq` 回到 \(\zeta\)，用 `LFunction_changeLevel` 把带内零点转到本原特征，用本原特征的函数方程反射；comparator 接受了这一推导（[[endgame-reduction]]）{{status:certified}}。
-- **深部陈述。** 开发的深部陈述就是对这个函数的半平面非零：对一切 \(N\ge1\)、一切 \(\chi\) 与 \(\operatorname{Re}s>\tfrac12\)，若 \(\chi\neq1\) 或 \(s\neq1\)，则 `LFunction χ s ≠ 0`（[[zf-statement]]）；它在内核下成立只有第三方报告 {{status:third-party}}。
+- **(S2)–(S4) 的对象。** 后三条最终陈述都用 `DirichletCharacter.LFunction`，对一切 \(N\ge1\) 与一切模 \(N\) 的特征量化：包括平凡特征（于是 (S2) 含 \(\zeta\) 的半平面非零）与非本原特征（它们在临界带内与诱导它们的本原特征有相同的零点）{{status:statement}}。数学上的含义与 Euler 因子的讨论在 [[dirichlet-l-function]]、[[final-statement-nonvanishing]] 与 [[final-statement-critical-line-all]] 中。
+- **末端推导用到的性质。** 本书的末端证明用 `LFunction_modOne_eq` 回到 \(\zeta\)，用 `LFunction_changeLevel` 把带内零点转到本原特征，用本原特征的函数方程反射；comparator 接受了这一推导（[[endgame-reduction]]）。
+- **深部陈述。** 开发的深部陈述就是对这个函数的半平面非零：对一切 \(N\ge1\)、一切 \(\chi\) 与 \(\operatorname{Re}s>\tfrac12\)，若 \(\chi\neq1\) 或 \(s\neq1\)，则 `LFunction χ s ≠ 0`（[[zf-statement]]）；它在内核下成立只有第三方报告。
 
 ## 常见误区
 
