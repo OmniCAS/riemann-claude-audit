@@ -1,74 +1,54 @@
 # Paper
 
-*The Alpöge–Claude route to the Riemann Hypothesis and to GRH for Dirichlet L-functions: a book for human readers.*
+*The Riemann Hypothesis: the problem, its history, and a 2026 Lean proof route.*
 
-This is the repository's PDF. A Lean 4 development released on 20 November 2026 (175,187 files) states the Riemann Hypothesis and GRH for Dirichlet L-functions as its final theorems. The book explains to a mathematician how this route argues. It covers what is claimed, the overall idea, what each step does, why it is needed and why it holds, which classical results it uses, and where the new mathematics is. It is not a translation of the code. It is written in English. It never states that the Riemann Hypothesis has been proved: no human-reviewed complete proof exists, and this book is not one.
+This is the repository's PDF book. It explains the Riemann Hypothesis and the formalisation in Lean 4 that states it, with the generalised hypothesis for Dirichlet L-functions, as its final theorems: the rewritten development `grh/` of `lsernau/grh-lean` at commit `72fead10` (November 2026). The chapters correspond one to one to the chapters of the website (`content/book.yaml`) and have the same numbers. The brief is `projects/11-22-riemann-claude-audit/PRD.md` in the workspace.
 
 ## Sources
 
-The code is the final authority. The understanding comes from the written reconstructions, read side by side:
+The code of `grh/` at `72fead10` is the final authority on what is stated. The main written account is Liu, *The Rhythm of Primes* (version 1.0.0, Zenodo 10.5281/zenodo.24593828); Rubinstein's outline (Hexagon 2611.01258) is the first comparison for the overall reading. Where a text and the code differ, the code decides, and Appendix C records the differences.
 
-- Adriazola (end to end; the book follows its route);
-- Rubinstein (the case of ζ);
-- Jaswal (map to the files; ten statements without a reference);
-- Kramer (thematic);
-- Zhang (origins of the ideas);
-- Naskręcki (architecture).
+The formalisation has been checked by machine by others; the book cites their reports in Chapter 81 and does no checking of its own. There is no peer-reviewed written proof of the mathematical argument, and the book is not one.
 
-Where they disagree in the written parts, a footnote says so. Appendix C compares them step by step. The brief is `projects/11-22-riemann-claude-audit/PRD.md` in the workspace.
+## Status: draft (30 November 2026)
 
-## Status: draft
+`main.pdf` has **172 pages**. Chapters 0–10 are written; Chapters 11–84 and Appendices A, C, D are skeletons (the website's chapter introduction and a box with the concepts each will explain). The earlier drafts, which explained the original 17-million-line development, are on the branch `alpoge-original`.
 
-`main.pdf` has **289 pages**. It is compiled from `main.tex` with Tectonic 0.17.0. The build has no overfull or underfull boxes, no undefined references, no font warnings and no BibTeX warnings.
+| Group | Chapters | State | Results |
+|---|---|---|---|
+| Guide | 0 | written | 0 |
+| Preliminaries | 1 | written | 8 |
+| The problem itself | 2–10 | written | 59 |
+| The idea of the proof | 11–13 | skeleton | 0 |
+| The reduction | 14–17 | skeleton | 0 |
+| Lattices and the main inequality | 18–25 | skeleton | 0 |
+| Derivatives of theta functions | 26–32 | skeleton | 0 |
+| Upper bound: a composite lift (Theorem A) | 33–41 | skeleton | 0 |
+| Spanning: a second moment (Theorem B) | 42–50 | skeleton | 0 |
+| Lower bound: the determinant and one lift (Theorem C, I) | 51–58 | skeleton | 0 |
+| Lower bound: congruences (Theorem C, II) | 59–68 | skeleton | 0 |
+| Known results in the background library | 69–80 | skeleton | 0 |
+| This formalisation | 81–84 | skeleton | 0 |
 
-| Group | Chapters | State | Results | With proof | Sketched | Proof to be written |
-|---|---|---|---|---|---|---|
-| Guide | 0 | written | 0 | 0 | 0 | 0 |
-| Preliminaries | 1 | written | 8 | 7 | 0 | 0 |
-| The problem itself | 2–10 | written | 60 | 31 | 16 | 0 |
-| The analytic frame | 11–15 | written | 15 | 13 | 1 | 1 |
-| Origins of the idea | 16–20 | written | 14 | 12 | 0 | 0 |
-| The accounting of the chain | 21–27 | 6 written, 1 skeleton | 23 | 14 | 2 | 0 |
-| Divisibility at the finite places | 28–30 | written | 7 | 0 | 5 | 0 |
-| The archimedean side | 31–36 | 4 written, 2 skeleton | 7 | 1 | 3 | 2 |
-| Tate–Shafarevich groups and Galois representations | 37–45 | 6 written, 3 skeleton | 29 | 1 | 2 | 9 |
-| Seesaw identities and integral structures | 46–48 | written | 8 | 1 | 3 | 3 |
-| Auxiliary primes and host fields | 49–51 | 2 written, 1 skeleton | 20 | 15 | 4 | 1 |
-| The assembly | 52–55 | written | 9 | 8 | 0 | 1 |
-| The formalised classical theorems | 56–67 | skeleton | 0 | 0 | 0 | 0 |
-| Verification and code | 68–71 | 2 written, 2 skeleton | 4 | 3 | 0 | 0 |
-
-The chapters correspond one to one to the chapters of the website (`content/book.yaml`) and have the same numbers; the groups are not numbered. The restructure is in progress (plan: `projects/11-22-riemann-claude-audit/reports/pdf-restructure-sketch.md` in the workspace): each chapter's concept list equals the sections of its website chapter; a skeleton chapter gives the website's chapter introduction, any sections already moved into it, and a box with the concepts it will explain (steps 6 and 7). Chapters marked skeleton may contain written sections.
-
-The written parts give explanations, precise statements, proofs where the sources and the code give them, and background chapters. Results not counted in the last three columns are classical results stated with a reference. In the written parts, the results marked "to be written" are statements proved in the later, skeleton parts (for instance the window inequality and the existence of tied data), and the spreading condition on the tops, which no written account proves yet. The skeleton parts give the main statements, sketches where available, and a box saying what each chapter will explain. Each chapter ends with the concept ids of the website's registry (420 concepts), so book and site share one vocabulary.
-
-Appendices:
-
-- A: results, Lean anchors and status (generated), with a last section on the formal artefacts left out of the body;
-- B: the texts compared step by step;
-- C: the ten statements without a known reference;
-- D: the internal packages not yet read.
-
-The verification record is now Chapter 70, and the table of notation stands after the contents. The website's appendices E–P (timeline, verification and code in detail) are still to be added (step 7).
+Each numbered result has one status, on one axis, how far it is understood: proof, reconstruction (with the texts that give it), sketch, statement, classical, conjecture, definition. Appendix B lists them with their Lean declarations.
 
 ## Files
 
 | File | Content |
-| --- | --- |
+|---|---|
 | `main.tex` | the book (`amsbook`, one-sided): a `\Group` line per group of chapters and an `\input` per chapter; chapters start at 0 |
-| `preamble.tex` | packages, theorem environments, `\New`, the metadata command `\meta`, the boxes `\ProofToWrite` and `\Expansion`, the footer `\Concepts`, the status labels |
-| `parts/00-guide/` … `parts/68-event/` | the fourteen groups, in the order of the website; one file per chapter, `NN-<name>.tex` with the chapter number `NN` (chapters 0–71); a group's directory starts with the number of its first chapter |
-| `parts/00-guide/chapter-table.tex` | generated; do not edit |
-| `parts/99-appendices/A-results.tex` | Appendix A, generated; do not edit |
-| `parts/99-appendices/A-artefacts.tex` | the last section of Appendix A (formal artefacts omitted from the text), input by the generated file |
-| `parts/99-appendices/B-comparison.tex` … `D-packages.tex` | Appendices B–D |
+| `preamble.tex` | packages, theorem environments, the metadata command `\meta`, the boxes `\ProofToWrite` and `\Expansion`, the footer `\Concepts`, `\Group`, `\SiteChapter` |
+| `parts/00-guide/` … `parts/81-formalization/` | the fourteen groups, in the order of the website; one file per chapter, `NN-<name>.tex` with the chapter number `NN`; a group's directory starts with the number of its first chapter |
 | `parts/00-guide/notation.tex` | the table of notation, after the contents |
-| `tools/build_tables.py` | regenerates the chapter table and Appendix A from the chapter files |
-| `tools/check_concepts.py` | checks the concept ids of `\Concepts`, `\Expansion` and `\cid` against `content/registry.yaml` and compares each chapter's list with the sections of its website chapter (`\SiteChapter{id}`, `content/book.yaml`); `--strict` makes old ids and differences errors |
+| `parts/00-guide/chapter-table.tex` | generated; do not edit |
+| `parts/99-appendices/B-anchors.tex` | Appendix B, generated; do not edit |
+| `parts/99-appendices/A-symbols.tex`, `C-comparison.tex`, `D-original.tex` | Appendices A, C, D |
+| `tools/build_tables.py` | regenerates the chapter table and Appendix B from the chapter files |
+| `tools/check_concepts.py` | checks the concept ids of `\Concepts`, `\Expansion` and `\cid` against `content/registry.yaml` and compares each chapter's list with the sections of its website chapter (`\SiteChapter{id}`, `content/book.yaml`) |
 | `refs.bib` | bibliography (BibTeX, style `amsalpha`) |
 | `main.pdf` | the compiled book |
 
-Each numbered result carries `\meta{label}{class}{machine}{prose}{texts}{Lean anchor}{cross-checks}`. The command prints nothing; the generator collects it for Appendix A. Each chapter line ends with `\SiteChapter{id}`, the website chapter it corresponds to; it also prints nothing.
+Each numbered result carries `\meta{label}{status}{-}{prose}{texts}{Lean declarations}{cross-checks}`; it prints nothing, and the generator collects it for Appendix B. The second argument is one of the seven statuses, or, in older entries, `core` or `std`, from which the status is derived. Each chapter line ends with `\SiteChapter{id}`, which also prints nothing.
 
 ## Building
 
@@ -85,7 +65,3 @@ python3 tools/check_concepts.py
 ```bash
 ~/.local/bin/tectonic -X compile main.tex
 ```
-
-## Next
-
-Write Parts IV–VII (the geometric core: statement, mechanism, code location, status, and say where the reading stops), then Part X and the appendices. Open points from the code: where the tie hypotheses that link the theta-derivative kernels to the Weil-representation side (`UnfAll`, `BesselId`, `MIstar2`) are discharged on the final route.

@@ -1,12 +1,12 @@
 \chapter{Complex analysis and integral transforms}\label{ch:p-tools}\SiteChapter{p-tools}
 
-This chapter collects the tools from complex analysis and integral transforms used in the later chapters: the Mellin and Laplace transforms, Perron's formula, moving contours, isolated zeros and Cauchy's estimates. Perron's formula and the shift of contours produce the explicit formula of Chapter~\ref{ch:p-primes}; the Borel--Carath\'eodory inequality gives the local estimates for $\zeta'/\zeta$ behind the zero-free region of Chapter~\ref{ch:p-known}; the Mellin transform of the ramp weight is the starting point of the smoothed Chebyshev functions of Chapter~\ref{ch:chebyshev}; and Landau's theorem, the Cauchy estimates and the choice of a nearest pole are the ingredients of the windowed criterion of Chapter~\ref{ch:landau}. Standard references are \cite{ahlfors1979} for complex analysis, \cite{widder1941} for the Laplace transform, and \cite{montgomery-vaughan2007} and \cite{titchmarsh1986} for Dirichlet series and their inversion.
+This chapter collects the tools from complex analysis and integral transforms used in the later chapters: the Mellin and Laplace transforms, Perron's formula, moving contours, isolated zeros and Cauchy's estimates. Perron's formula and the shift of contours produce the explicit formula of Chapter~\ref{ch:p-primes}; the Borel--Carath\'eodory inequality gives the local estimates for $\zeta'/\zeta$ behind the zero-free region of Chapter~\ref{ch:p-known}; the Mellin transform of the ramp weight is the starting point of the smoothed prime sums of Definition~\ref{def:G} and of the reduction (Chapter~\ref{ch:r-criterion}); and Landau's theorem is the basis of its one-sided criterion. Standard references are \cite{ahlfors1979} for complex analysis, \cite{widder1941} for the Laplace transform, and \cite{montgomery-vaughan2007} and \cite{titchmarsh1986} for Dirichlet series and their inversion.
 
 \section{The Mellin and Laplace transforms}\label{sec:tools-transforms}
 
 Let $f$ be locally integrable on $(0,\infty)$. Its \emph{Mellin transform} is $\mathcal Mf(s)=\int_0^\infty f(y)y^{s-1}\,dy$, at every $s$ where the integral converges absolutely. If $f(y)=O(y^{-a})$ as $y\to0$ and $f(y)=O(y^{-b})$ as $y\to\infty$, with $a<b$, it converges absolutely and is holomorphic in the strip $a<\Re s<b$: on a compact subset of the strip the bounds at the two ends give an integrable majorant even after multiplication by a power of $\log y$, which allows differentiation under the integral sign. For $d>0$ the substitution $v=dy$ gives $\mathcal M[f(d\,\cdot)](s)=d^{-s}\mathcal Mf(s)$, so a sum of dilates becomes a Dirichlet series $\sum_na_nn^{-s}$ whenever absolute convergence permits termwise integration; for instance, $\sum_{n\ge1}e^{-ny}=(e^y-1)^{-1}$ gives $\mathcal M[(e^y-1)^{-1}](s)=\Gamma(s)\zeta(s)$ for $\Re s>1$. The multiplicative convolution $(f\star g)(y)=\int_0^\infty f(y/t)g(t)\,dt/t$ has transform $\mathcal Mf\cdot\mathcal Mg$ wherever both converge absolutely.
 
-For a function $H$ on $[1,\infty)$ we use the form $A(s)=\int_1^\infty H(x)x^{-s-1}\,dx$, the Mellin transform of $H(1/y)$ extended by zero to $y>1$. If $H(x)=O(x^\alpha)$, it converges absolutely for $\Re s>\alpha$. The function $x^\alpha$ has transform $1/(s-\alpha)$, and multiplying $H$ by $\log x$ amounts to applying $-d/ds$, so $x^\alpha\log x$ has transform $1/(s-\alpha)^2$: removing a double pole of a transform means subtracting a power times a logarithm from the function, which is why the smoothed Chebyshev function of Chapter~\ref{ch:chebyshev} subtracts $x\log x$. On a line $\Re s=c>\alpha$ the substitution $x=e^u$ makes $A(c+it)$ the Fourier transform of $H(e^u)e^{-cu}$, extended by zero to $u<0$. If $t\mapsto A(c+it)$ is integrable, Fourier inversion gives, at every continuity point $x>1$ of $H$,
+For a function $H$ on $[1,\infty)$ we use the form $A(s)=\int_1^\infty H(x)x^{-s-1}\,dx$, the Mellin transform of $H(1/y)$ extended by zero to $y>1$. If $H(x)=O(x^\alpha)$, it converges absolutely for $\Re s>\alpha$. The function $x^\alpha$ has transform $1/(s-\alpha)$, and multiplying $H$ by $\log x$ amounts to applying $-d/ds$, so $x^\alpha\log x$ has transform $1/(s-\alpha)^2$: removing a double pole of a transform means subtracting a power times a logarithm from the function, which is why the smoothed sum $G$ of Definition~\ref{def:G} subtracts $x\log x$. On a line $\Re s=c>\alpha$ the substitution $x=e^u$ makes $A(c+it)$ the Fourier transform of $H(e^u)e^{-cu}$, extended by zero to $u<0$. If $t\mapsto A(c+it)$ is integrable, Fourier inversion gives, at every continuity point $x>1$ of $H$,
 \[
 H(x)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}A(s)\,x^s\,ds .
 \]
@@ -37,7 +37,7 @@ Two uses recur. First, $\psi(e^u)=\sum_n\Lambda(n)\mathbf 1_{[\log n,\infty)}(u)
 \[
 \int_0^\infty\bigl(\psi(e^u)-e^u\bigr)e^{-su}\,du=-\frac{\zeta'(s)}{s\,\zeta(s)}-\frac1{s-1},
 \]
-so a bound $\psi(x)-x=O(x^\theta)$ makes the right side holomorphic in $\Re s>\theta$: an error bound for the primes gives a zero-free half-plane (Chapter~\ref{ch:p-equivalents}). Second, $(-1)^k$ times the $k$-th Taylor coefficient of $F$ at a real $\sigma$ is $\int_0^\infty g(u)e^{-\sigma u}u^k/k!\,du$. If $|g(u)|\le Be^{au}$ and $\sigma>a$, the tails are controlled by the kernel $e^{-(\sigma-a)u}u^k/k!$, which, normalised to a density, has mean $(k+1)/(\sigma-a)$ and standard deviation $\sqrt{k+1}/(\sigma-a)$, since $\int_0^\infty u^ke^{-\lambda u}\,du=k!/\lambda^{k+1}$; for $\sigma-a=2$ and $k=99$ these are $50$ and $5$, and the window $[35,65]$ carries at least $\frac89$ of the mass. So a single high coefficient sees $g$ essentially on one logarithmic window: this is the mechanism of Chapter~\ref{ch:landau}.
+so a bound $\psi(x)-x=O(x^\theta)$ makes the right side holomorphic in $\Re s>\theta$: an error bound for the primes gives a zero-free half-plane (Chapter~\ref{ch:p-equivalents}). Second, $(-1)^k$ times the $k$-th Taylor coefficient of $F$ at a real $\sigma$ is $\int_0^\infty g(u)e^{-\sigma u}u^k/k!\,du$. If $|g(u)|\le Be^{au}$ and $\sigma>a$, the tails are controlled by the kernel $e^{-(\sigma-a)u}u^k/k!$, which, normalised to a density, has mean $(k+1)/(\sigma-a)$ and standard deviation $\sqrt{k+1}/(\sigma-a)$, since $\int_0^\infty u^ke^{-\lambda u}\,du=k!/\lambda^{k+1}$; for $\sigma-a=2$ and $k=99$ these are $50$ and $5$, and the window $[35,65]$ carries at least $\frac89$ of the mass. So a single high coefficient sees $g$ essentially on one logarithmic window: this is the mechanism of windowed forms of Landau's theorem.
 
 \section{Perron's formula}\label{sec:tools-perron}
 
@@ -64,7 +64,7 @@ In the error, the terms with $n<x/2$ or $n>2x$ contribute together at most
 \[
 \frac{Cx^c}{T\log2}\sum_n|a_n|n^{-c},
 \]
-while the terms within about $x/T$ of $x$ can only be bounded by the size of their coefficients. The ramp weight is continuous and vanishes at $n=x$, so its formula needs no half-weight convention; it inverts the Mellin transform of the ramp (Section~\ref{sec:bg-mellin}), on which the smoothed functions of Chapter~\ref{ch:chebyshev} are built.
+while the terms within about $x/T$ of $x$ can only be bounded by the size of their coefficients. The ramp weight is continuous and vanishes at $n=x$, so its formula needs no half-weight convention; it inverts the Mellin transform of the ramp (Section~\ref{sec:bg-mellin}), on which the smoothed sums of Definition~\ref{def:G} are built.
 
 \section{Shifting contours}\label{sec:tools-contour}
 
@@ -83,7 +83,7 @@ This is the residue theorem for the rectangle. If the horizontal integrals tend 
 \[
 S_\zeta(x)=x(\log x-1-\gamma)+\log2\pi+\sum_\rho\frac{x^\rho}{\rho(1-\rho)}-\sum_{j\ge1}\frac{x^{-2j}}{2j(2j+1)},
 \]
-summed over the non-trivial zeros with multiplicity; the sum converges absolutely since $\sum_\rho|\rho|^{-2}<\infty$ (Theorem~\ref{thm:zeta-hadamard}); see \cite[Ch.~17]{davenport}. At $x=4$ the ramp sum minus the main term and $\log2\pi$ is about $-0.01484$: this is the total of the two sums over zeros, of which the first two trivial zeros contribute $-\frac1{96}$ and $-\frac1{5120}$. This is the explicit formula for $G$ quoted in Section~\ref{sec:explicit}.
+summed over the non-trivial zeros with multiplicity; the sum converges absolutely since $\sum_\rho|\rho|^{-2}<\infty$ (Theorem~\ref{thm:zeta-hadamard}); see \cite[Ch.~17]{davenport}. At $x=4$ the ramp sum minus the main term and $\log2\pi$ is about $-0.01484$: this is the total of the two sums over zeros, of which the first two trivial zeros contribute $-\frac1{96}$ and $-\frac1{5120}$. This is the explicit formula for $G$ of Theorem~\ref{thm:explicit-formula}(c).
 
 \section{Zeros and poles of holomorphic functions}\label{sec:tools-zeros}
 
@@ -99,7 +99,7 @@ At a zero $\rho$ let $m$ be the index of the first non-zero Taylor coefficient; 
 \end{proof}
 \meta{thm:tools-identity}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{ahlfors1979}}
 
-So every compact subset of $U$ contains only finitely many zeros of $f\not\equiv0$, and analytic continuation is unique (Chapter~\ref{ch:p-zeta}). A zero of any multiplicity gives a \emph{simple} pole of the logarithmic derivative, with residue equal to the multiplicity, and the pole of $\zeta$ at $s=1$ gives $-\zeta'/\zeta$ the residue $+1$. This is why the zeros enter the explicit formula with their multiplicities, and why in Chapter~\ref{ch:chebyshev} a zero $\rho$ of multiplicity $m$ gives a simple pole with residue $-m/(\rho(\rho-1))$, which is positive for a real zero $0<\rho<1$; in a positive combination of transforms such residues add up without cancellation (Corollary~\ref{cor:positive}). Isolation also allows one to pick, in a closed disc, the poles nearest to its centre from a finite set (Lemma~\ref{lem:nearest}).
+So every compact subset of $U$ contains only finitely many zeros of $f\not\equiv0$, and analytic continuation is unique (Chapter~\ref{ch:p-zeta}). A zero of any multiplicity gives a \emph{simple} pole of the logarithmic derivative, with residue equal to the multiplicity, and the pole of $\zeta$ at $s=1$ gives $-\zeta'/\zeta$ the residue $+1$. This is why the zeros enter the explicit formula with their multiplicities, and why, in the transform of $G$ (Definition~\ref{def:G}), a zero $\rho$ of multiplicity $m$ gives a simple pole with residue $-m/(\rho(\rho-1))$, which is positive for a real zero $0<\rho<1$; in a positive combination of transforms such residues add up without cancellation. Isolation also allows one to pick, in a closed disc, the poles nearest to its centre from a finite set.
 
 \section{Cauchy's estimates}\label{sec:tools-cauchy}
 
@@ -122,7 +122,7 @@ Relative to the main term, the error in (b) decreases like $(|c-p|/R)^k$: the si
 \[
 2|b|\,d^{-k-1}\cos\bigl(\alpha-(k+1)\varphi\bigr),
 \]
-of the same exponential size as a single pole, but with a cosine that can be small or negative. A one-sided lower bound therefore needs, besides the remainder bound, a choice of orders $k$ at which the cosine is positive and bounded away from zero; this is Lemma~\ref{lem:rotation}. For example, for $A=\zeta$ and $c=2$, $Q(s)=\zeta(s)-\frac1{s-1}=1-s\int_1^\infty\{x\}x^{-s-1}\,dx$ is holomorphic in $\Re s>0$ with $|Q(s)|\le1+|s|/\Re s$, so $M=8$ on $|s-2|=\frac32$. The $k$-th Taylor coefficient of $\zeta(2-w)$, which is $\sum_nn^{-2}(\log n)^k/k!\ge0$, therefore differs from $1$ by at most $8(\frac23)^k$, for instance by less than $0.139$ for $k=10$; removing the known pole makes the larger circle available.
+of the same exponential size as a single pole, but with a cosine that can be small or negative. A one-sided lower bound therefore needs, besides the remainder bound, a choice of orders $k$ at which the cosine is positive and bounded away from zero. For example, for $A=\zeta$ and $c=2$, $Q(s)=\zeta(s)-\frac1{s-1}=1-s\int_1^\infty\{x\}x^{-s-1}\,dx$ is holomorphic in $\Re s>0$ with $|Q(s)|\le1+|s|/\Re s$, so $M=8$ on $|s-2|=\frac32$. The $k$-th Taylor coefficient of $\zeta(2-w)$, which is $\sum_nn^{-2}(\log n)^k/k!\ge0$, therefore differs from $1$ by at most $8(\frac23)^k$, for instance by less than $0.139$ for $k=10$; removing the known pole makes the larger circle available.
 
 \section{The Borel--Carath\'eodory inequality}\label{sec:tools-bc}
 
@@ -149,7 +149,7 @@ Combined with $3+4\cos v+\cos2v=2(1+\cos v)^2\ge0$, this local formula gives the
 
 \section{Mellin transforms and Landau's theorem}\label{sec:bg-mellin}
 
-We prove Landau's theorem, because the windowed version of Chapter~\ref{ch:landau} is a variation on its proof. For a locally integrable function $H$ on $[1,\infty)$ the Mellin transform $A(s)=\int_1^\infty H(x)x^{-s-1}dx$ is, after the substitution $x=e^u$, the Laplace transform $\int_0^\infty H(e^u)e^{-su}du$. If $|H(x)|\le Bx$, it converges absolutely and is holomorphic for $\Re s>1$, and
+We prove Landau's theorem, because the one-sided criterion of Chapter~\ref{ch:r-criterion} rests on it. For a locally integrable function $H$ on $[1,\infty)$ the Mellin transform $A(s)=\int_1^\infty H(x)x^{-s-1}dx$ is, after the substitution $x=e^u$, the Laplace transform $\int_0^\infty H(e^u)e^{-su}du$. If $|H(x)|\le Bx$, it converges absolutely and is holomorphic for $\Re s>1$, and
 \[
 \frac{(-1)^k}{k!}A^{(k)}(\sigma)=\int_0^\infty H(e^u)\,e^{-\sigma u}\,\frac{u^k}{k!}\,du\qquad(\sigma>1).
 \]
@@ -169,18 +169,18 @@ F(s_1)=\sum_{k\ge0}\frac{F^{(k)}(\sigma_0)}{k!}\Bigl(-1-\frac\eta2\Bigr)^k=\sum_
 \]
 Every term is non-negative because $f\ge0$, so by monotone convergence the sum may be taken inside the integral, and it gives $\int_0^\infty f(u)e^{-s_1u}\,du<\infty$. The integral therefore converges at $s_1<\sigma_c$, which contradicts the definition of $\sigma_c$.
 \end{proof}
-\meta{thm:landau-classical}{std}{third}{rec}{Ru}{used inside the windowed version, \lean{Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/}}{\cite{landau1905}; \Ru~\S I.1; \A~\S2}
+\meta{thm:landau-classical}{std}{third}{rec}{Ru}{(background; the one-sided criterion of Chapter~\ref{ch:r-criterion} rests on it)}{\cite{landau1905}}
 
 \begin{corollary}[one-sided criterion]\label{cor:one-sided}
 Let $0<\theta<1$. If $G(x)\le Cx^\theta$ for all large $x$, then $\zeta(s)\ne0$ for $\Re s>\theta$.
 \end{corollary}
 \begin{proof}
-This uses the Mellin transform $F_G$ of $G$, computed in Proposition~\ref{prop:mellin} of Chapter~\ref{ch:chebyshev}: it is meromorphic on $\C$, and its poles in $\Re s>0$ are at the zeros of $\zeta$. Apply Theorem~\ref{thm:landau-classical} to $f(u)=Ce^{\theta u}-G(e^u)$, which is non-negative for large $u$ (the finite initial segment changes the transform by an entire function). Its transform $C/(s-\theta)-F_G(s)$ converges for $\Re s>1$, so its abscissa $\sigma_c$ is finite and at least $\theta$ (because of the term $C/(s-\theta)$). It is holomorphic near every real point $\sigma>\theta$, since $\zeta$ has no real zeros in $(0,1)$ and $F_G$ is holomorphic at $s=1$. If $\sigma_c>\theta$, Theorem~\ref{thm:landau-classical} would make $\sigma_c$ a singular point; so $\sigma_c=\theta$. The integral therefore converges, and is holomorphic, for $\Re s>\theta$, and a zero of $\zeta$ there would be a pole of $F_G$.
+This uses the Mellin transform $F_G$ of $G$ (Definition~\ref{def:G}). By Section~\ref{sec:primes-smoothed} it is $-\frac{\zeta'}{\zeta}(s)\frac1{s(s-1)}$ less the transform of the subtracted main term, which removes the double pole at $s=1$; so it is meromorphic on $\C$, and its poles in $\Re s>0$ are at the zeros of $\zeta$. Apply Theorem~\ref{thm:landau-classical} to $f(u)=Ce^{\theta u}-G(e^u)$, which is non-negative for large $u$ (the finite initial segment changes the transform by an entire function). Its transform $C/(s-\theta)-F_G(s)$ converges for $\Re s>1$, so its abscissa $\sigma_c$ is finite and at least $\theta$ (because of the term $C/(s-\theta)$). It is holomorphic near every real point $\sigma>\theta$, since $\zeta$ has no real zeros in $(0,1)$ and $F_G$ is holomorphic at $s=1$. If $\sigma_c>\theta$, Theorem~\ref{thm:landau-classical} would make $\sigma_c$ a singular point; so $\sigma_c=\theta$. The integral therefore converges, and is holomorphic, for $\Re s>\theta$, and a zero of $\zeta$ there would be a pole of $F_G$.
 \end{proof}
-\meta{cor:one-sided}{std}{third}{rec}{Ru}{---}{\Ru~\S I.1}
+\meta{cor:one-sided}{std}{third}{rec}{Ru}{---}{}
 
 The proof works for any non-negative locally finite measure in place of $f(u)\,du$. For a Dirichlet series $\sum_na_nn^{-s}$ with $a_n\ge0$, put the mass $a_n$ at $u=\log n$: on the real axis convergence is then absolute, and a series with finite abscissa is singular at the real point $\sigma_c$. For example, if $\chi_4$ is the non-principal character modulo $4$, then $\zeta(s)L(s,\chi_4)=\sum_nb_nn^{-s}$ with $b_n=\sum_{d\mid n}\chi_4(d)\ge0$ and $b_{m^2}\ge1$, so the series diverges at $s=\frac12$. If $L(1,\chi_4)$ were $0$, it would cancel the pole of $\zeta$, the product would be entire, and the abscissa would be $-\infty$, a contradiction; so $L(1,\chi_4)\ne0$. Positivity is essential: $\sum_n(-1)^{n-1}n^{-s}$ has abscissa $0$, but its continuation $(1-2^{1-s})\zeta(s)$ is holomorphic at $0$, with value $\frac12$.
 
-The windowed version needed in this book cannot use the full half-line of $u$, and its proof replaces the monotone convergence argument by an estimate for single Taylor coefficients (Chapter~\ref{ch:landau}).
+Windowed versions of the theorem, which see only part of the half-line of $u$, replace the monotone convergence argument by an estimate for single Taylor coefficients.
 
 \Concepts{mellin-transform,laplace-transform,perron-formula,contour-shift-residues,identity-theorem-isolated-zeros,cauchy-estimates,landau-nonnegative-coefficients,borel-caratheodory}

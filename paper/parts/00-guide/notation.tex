@@ -1,30 +1,37 @@
 \chapter*{Notation}\addcontentsline{toc}{chapter}{Notation}\markboth{Notation}{Notation}\phantomsection\label{app:notation}
 
+The letters of the argument, with their sizes and their names in the code (\texttt{grh/} at commit \texttt{72fead10}; the names omit the prefix \texttt{New.}, and \texttt{P} and \texttt{D} are the parameters and the data). The words of the code are explained in Appendix~\ref{app:symbols}.
+
 {\small\renewcommand{\theHtable}{notation.\arabic{table}}%
-\begin{longtable}{@{}R{0.22\linewidth}R{0.72\linewidth}@{}}
+\begin{longtable}{@{}R{0.15\linewidth}R{0.53\linewidth}R{0.27\linewidth}@{}}
 \toprule
-Symbol & Meaning\\
+Symbol & Meaning & In the code\\
 \midrule
 \endhead
-$\Lambda$, $\gamma$ & von Mangoldt function, Euler's constant\\
-$G$, $G_\chi$ & smoothed Chebyshev functions (Definition~\ref{def:G})\\
-$G_{\cyc\psi}$ & the positive combination for $\psi$ (Definition~\ref{def:level})\\
-$o$ & the order of the primitive character $\psi$\\
-$\eps$ & a small parameter, $0<\eps<\frac1{52}$\\
-$x$, $Y$ & a scale; the left end of a window $[Y,Y^{3/2}]$\\
-$L,b,a$ & $L=x^\eps$, $b=e^L$, $a=xb$\\
-$n,m,k,t$ & host size ($[E:\Q]=4n$), chain length, rank and block parameters (Proposition~\ref{prop:ranks})\\
-$q,d$ & the auxiliary primes (Definition~\ref{def:goodpair})\\
-$E$, $H$, $A_0$ & the host field, its Galois group modulo $(\Zz/2)^2$, the cyclic subgroup of the averaging\\
-$T$, $T_2$ & the tops and the thick set (Proposition~\ref{prop:behrend})\\
-$W$, $u$ & the set of words, a word\\
-$N_u$, $M_u$, $R$ & the lattices of a word, the reference lattices, the target lattice of forms\\
-$B_u$, $h_u$, $T_u$ & the period pairing of a word, its height bound, its level\\
-$\mu$, $\mu_{\max}$, $\mu_{\min}$ & slopes (Chapter~\ref{ch:bg-ideas})\\
-$\mathrm{ph}(y)$ & $y\log y-y$\\
-$\log\Omega$ & the CM period (Proposition~\ref{prop:chowla})\\
-$\gain_j(w)$ & the gain of the $j$-th lift at a place $w$\\
-$\ASK$, $\MAIN$ & the excess and its main term (Theorem~\ref{thm:balance})\\
-$\Sha^1_\ell(E,e)$ & Tate--Shafarevich group of $\Q_\ell/\Zz_\ell(-e)$ (Chapter~\ref{ch:bg-galois})\\
+$\Lambda$, $\gamma$ & von Mangoldt function, Euler's constant & \\
+$\eps$ & a small parameter, $0<\eps<\frac1{100}$ & \\
+$q_0$ & the modulus, a multiple of $18480=16\cdot3\cdot5\cdot7\cdot11$ & \texttt{P.q}$_0$\\
+$d$ & a prime with $d\equiv q_0/2-1\pmod{q_0}$ & \texttt{P.d}\\
+$K$, $\chi_K$ & the field $\Q(\sqrt{-d})$ and its quadratic character & \texttt{chiK}\\
+$R_q$, $c_q$ & the remainder $\sum_{n\le x,\,n\equiv1\,(q)}\Lambda(n)(1-\chi_K(n))(\frac1n-\frac1x)-\frac{\log x}{\varphi(q)}-c_q$, and the constant with $R_q(x)\to0$; $c_1$ is the case $q=1$ & \texttt{primeRemainder}\\
+$x$, $x_1$, $b$ & the point at which $R_{q_0}$ is bounded; the second cut-off, $x_1=\lfloor\exp(x^{\eps/6})\rfloor$; the weight, with $\log b\in[x^\eps,x^\eps+1]$ & \texttt{D.x}, \texttt{D.x}$_1$, \texttt{D.logB}\\
+$a$ & the order of the derivative at the $a$-places, $a=xb$ & \texttt{D.a}\\
+$m$ & the number of lifts, a power of $2$ in $[\sqrt x,2\sqrt x]$ & \texttt{D.m}\\
+$r$, $k$, $t$ & ranks: $r$ a power of $3$ in $[x^5,3x^5]$, $k=r+1-m$, $t=5r$ & \\
+$E$, $f$ & the CM field $K(\zeta)$, $\zeta$ of order $q_1$; the number of its infinite places & \texttt{D.E}, \texttt{D.f}\\
+$q_1$, $q_2$ & $q_1=q_0T$ with $T$ the number of $a$-places; $q_2=(q_0d)^{s+6}$ & \texttt{D.q}$_1$, \texttt{P.q}$_2$\\
+$\Phi_a$, $\Phi_b$ & the $a$-places ($\equiv1\bmod q_0$) and the sparse set of $b$-places ($\equiv-1\bmod q_0$) & \texttt{D.aPlaces}, \texttt{D.bPlaces}\\
+$\kappa(\tau)$, $\kappa_j$, $\bar\kappa$ & the weights, the weight of lift $j$, their geometric mean & \texttt{D.weight}, \texttt{D.liftWeight}\\
+$p_0$, $p_1$, $M$ & the level primes and $M=p_0p_1\in[b^{20},b^{22}]$ & \texttt{D.levelPrime}, \texttt{D.M}\\
+$N$, $\pi_N$, $\pi_M$ & the level, a prime with $\log N\in[m\log b,30m\log b]$; integers of $E$ with $\pi_N\bar\pi_N=N$, and $\pi_M$ & \texttt{D.piN}, \texttt{D.piM}\\
+$\Delta$ & the gap between the weights of consecutive lifts, $2r^8$ & \texttt{D.gap}\\
+$\Omega$, $\mathrm{rd}_E$ & $\exp(\gamma-\Re\frac{L'}L(1,\chi_K))\cdot2\pi/\mathrm{rd}_E$, and the root discriminant of $E$ & \texttt{P.bigOmega}, \texttt{D.rootDisc}\\
+$s_\infty$, $s_{\mathrm{fin}}$, $s_{\mathrm{main}}$ & the size charged to a derivative, the prime sum, and its expected value & \texttt{D.jetSize}, \texttt{D.primeSum}, \texttt{D.mainPrimeSum}\\
+$h_{\mathrm{dir}}$, $h_{\mathrm{main}}$, $\mathrm{rem}$ & the cost of one direction, the main amount, the total remainder & \texttt{D.directionAmount}, \texttt{D.mainAmount}, \texttt{D.totalRemainder}\\
+$X_j$, $Y_j$, $V_j$, $W_j$ & definite and indefinite hermitian spaces over $E$ along the chain & \texttt{D.spaceY}, \texttt{D.spaceW}\\
+$\xi$, $\xi_\iota$ & a twist ($\vartheta$ in the code), and the member $\theta\,\iota$ of a family of twists & \\
+$\Theta_\xi$, $s\mathfrak p$ & the chain of lifts on the target forms, the normalised Poincaré map & \texttt{D.lowerChain}, \texttt{D.normalizedPoincare}\\
+$c_B$, $c_{ss}$ & the normalising factor of the gains, the seesaw constant & \texttt{D.invGainFactor}, \texttt{D.seesawConst}\\
+$Z(\xi)$, $Z_j$ & the determinant of the chain, of one lift & \texttt{D.chainDeterminant}, \texttt{D.liftDeterminant}\\
 \bottomrule
 \end{longtable}}

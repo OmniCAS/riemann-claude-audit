@@ -1,4 +1,4 @@
-% How the Alpöge--Claude route reaches RH and GRH for Dirichlet L-functions: a book for human readers.
+% The Riemann Hypothesis, the problem and a 2026 Lean proof route: a book for human readers.
 % Build: ~/.local/bin/tectonic -X compile main.tex   (XeTeX; bibtex is run automatically)
 % Tables: python3 tools/build_tables.py   (before building)
 \documentclass[11pt,oneside]{amsbook}
@@ -6,17 +6,15 @@
 
 \begin{document}
 
-\title[The Alpöge--Claude route]{The Alpöge--Claude route to the Riemann Hypothesis\\ and to GRH for Dirichlet $L$-functions\\[4pt] \large a book for human readers}
+\title[The Riemann Hypothesis]{The Riemann Hypothesis\\[4pt] \large the problem, its history, and a 2026 Lean proof route}
 \author{}
-\date{Draft, phase 1 (the spine), 22 November 2026}
+\date{Draft, 30 November 2026}
 
 \begin{abstract}
-A Lean~4 development released on 20 November 2026 states the Riemann Hypothesis and the Generalised Riemann Hypothesis for Dirichlet $L$-functions as its final theorems. This book explains its argument to mathematicians: what is claimed, the overall idea, what each step does, why it is needed and why it holds, which classical results it uses and where the new mathematics is. It is a conversion of the development into mathematics, not a translation of the code. Its sources are the code, which is the final authority, and the written reconstructions, compared step by step.
-
-This is phase~1 of two: the spine. For each chapter it gives the core idea, the statements in the order of the proof with their dependencies, the classification of each result as core or standard input, and the planned expansion. Proofs are complete where marked, sketched elsewhere, and otherwise marked as still to be written.
+The Riemann Hypothesis asserts that the non-trivial zeros of the Riemann zeta function lie on the critical line. This book explains the problem: what it says, why it matters, what is known and the main approaches. It then explains a formalisation in Lean~4 that states the hypothesis, together with the generalised hypothesis for Dirichlet $L$-functions, as its final theorems: the rewritten development \texttt{grh/} of November 2026, at commit \texttt{72fead10} of \texttt{lsernau/grh-lean}. For mathematicians it explains the one-sided bound that the argument proves, the determinant that is bounded from both sides so that a main term cancels, the three theorems that give the two bounds, and where the exponent one half comes from, and it develops the background that the argument needs. The code is the final authority on what is stated. The main written account compared with it is Liu's \emph{The Rhythm of Primes}, and Rubinstein's outline is the first comparison for the overall reading.
 
 \smallskip
-\noindent\textbf{Status.} No human-reviewed complete written proof of this argument exists, and this book is not one. Nothing here asserts that the Riemann Hypothesis has been proved. The machine check of the development is reported by third parties; at the time of writing some of the longest checks were still running. This project has itself certified only the final deduction with the comparator.
+\noindent\textbf{Status.} The formalisation has been checked by machine by others, and this book cites their reports (Chapter~\ref{ch:g-claim}). There is no peer-reviewed written proof of the mathematical argument, and this book is not one; nothing here asserts that the Riemann Hypothesis has been proved. This draft is being rewritten for the new baseline: Chapters~\ref{ch:intro}--\ref{ch:p-approaches} are written, and the later chapters are skeletons that say what each will explain.
 \end{abstract}
 
 \maketitle
@@ -41,94 +39,105 @@ This is phase~1 of two: the spine. For each chapter it gives the core idea, the 
 \input{parts/02-problem/09-function-field}
 \input{parts/02-problem/10-approaches}
 
-\Group{The analytic frame}{part:statement}
-\input{parts/11-statement/11-idea}
-\input{parts/11-statement/12-endgame}
-\input{parts/11-statement/13-chebyshev}
-\input{parts/11-statement/14-landau}
-\input{parts/11-statement/15-reduction}
+\Group{The idea of the proof}{part:idea}
+\input{parts/11-idea/11-idea}
+\input{parts/11-idea/12-size}
+\input{parts/11-idea/13-slopes}
 
-\Group{Origins of the idea}{part:origins}
-\input{parts/16-origins/16-bg-fields}
-\input{parts/16-origins/17-bg-lattices}
-\input{parts/16-origins/18-stepanov}
-\input{parts/16-origins/19-chebyshev}
-\input{parts/16-origins/20-slopes}
+\Group{The reduction}{part:reduction}
+\input{parts/14-reduction/14-bg}
+\input{parts/14-reduction/15-endgame}
+\input{parts/14-reduction/16-criterion}
+\input{parts/14-reduction/17-twist}
 
-\Group{The accounting of the chain}{part:chain}
-\input{parts/21-chain/21-bg-fields}
-\input{parts/21-chain/22-bg-reps}
-\input{parts/21-chain/23-bg-unitary}
-\input{parts/21-chain/24-bg-theta}
-\input{parts/21-chain/25-chain}
-\input{parts/21-chain/26-inert}
-\input{parts/21-chain/27-accounting}
+\Group{Lattices and the main inequality}{part:lattices}
+\input{parts/18-lattices/18-bg-fields}
+\input{parts/18-lattices/19-bg-lattices}
+\input{parts/18-lattices/20-heights}
+\input{parts/18-lattices/21-twisted}
+\input{parts/18-lattices/22-data}
+\input{parts/18-lattices/23-primesums}
+\input{parts/18-lattices/24-main}
+\input{parts/18-lattices/25-onesided}
 
-\Group{Divisibility at the finite places}{part:inert}
-\input{parts/28-inert/28-bg-cm}
-\input{parts/28-inert/29-gain}
-\input{parts/28-inert/30-loss}
+\Group{Derivatives of theta functions}{part:derivatives}
+\input{parts/26-derivatives/26-bg-fields}
+\input{parts/26-derivatives/27-bg-cm}
+\input{parts/26-derivatives/28-field}
+\input{parts/26-derivatives/29-curve}
+\input{parts/26-derivatives/30-count}
+\input{parts/26-derivatives/31-vacuum}
+\input{parts/26-derivatives/32-sharp}
 
-\Group{The archimedean side}{part:archimedean}
-\input{parts/31-archimedean/31-bg-automorphic}
-\input{parts/31-archimedean/32-bg-shimura}
-\input{parts/31-archimedean/33-bg-arakelov}
-\input{parts/31-archimedean/34-heights}
-\input{parts/31-archimedean/35-covolume}
-\input{parts/31-archimedean/36-frame}
+\Group{Upper bound: a composite lift (Theorem A)}{part:upper}
+\input{parts/33-upper/33-bg-unitary}
+\input{parts/33-upper/34-bg-theta}
+\input{parts/33-upper/35-spaces}
+\input{parts/33-upper/36-chains}
+\input{parts/33-upper/37-kernels}
+\input{parts/33-upper/38-seesaw}
+\input{parts/33-upper/39-divisibility}
+\input{parts/33-upper/40-size}
+\input{parts/33-upper/41-elementary}
 
-\Group{Tate--Shafarevich groups and Galois representations}{part:galois}
-\input{parts/37-galois/37-bg-cohomology}
-\input{parts/37-galois/38-bg-iwasawa}
-\input{parts/37-galois/39-bg-automorphic}
-\input{parts/37-galois/40-bg-reps}
-\input{parts/37-galois/41-bg-selmer}
-\input{parts/37-galois/42-sha}
-\input{parts/37-galois/43-plus}
-\input{parts/37-galois/44-wach}
-\input{parts/37-galois/45-reps}
+\Group{Spanning: a second moment (Theorem B)}{part:spanning}
+\input{parts/42-spanning/42-bg-automorphic}
+\input{parts/42-spanning/43-moment}
+\input{parts/42-spanning/44-multiplicities}
+\input{parts/42-spanning/45-bessel}
+\input{parts/42-spanning/46-unfolding}
+\input{parts/42-spanning/47-remaining}
+\input{parts/42-spanning/48-mainterm}
+\input{parts/42-spanning/49-frames}
+\input{parts/42-spanning/50-discrete}
 
-\Group{Seesaw identities and integral structures}{part:seesaw}
-\input{parts/46-seesaw/46-bg}
-\input{parts/46-seesaw/47-seesaw}
-\input{parts/46-seesaw/48-records}
+\Group{Lower bound: the determinant and one lift (Theorem C, I)}{part:determinant}
+\input{parts/51-determinant/51-bg-siegel-weil}
+\input{parts/51-determinant/52-onelift}
+\input{parts/51-determinant/53-exchange}
+\input{parts/51-determinant/54-chainnorm}
+\input{parts/51-determinant/55-auxiliary}
+\input{parts/51-determinant/56-comparison}
+\input{parts/51-determinant/57-falselifts}
+\input{parts/51-determinant/58-theorem}
 
-\Group{Auxiliary primes and host fields}{part:host}
-\input{parts/49-host/49-bg-progressions}
-\input{parts/49-host/50-primes}
-\input{parts/49-host/51-hosts}
+\Group{Lower bound: congruences (Theorem C, II)}{part:congruences}
+\input{parts/59-congruences/59-bg-cohomology}
+\input{parts/59-congruences/60-bg-reps}
+\input{parts/59-congruences/61-lifts}
+\input{parts/59-congruences/62-ribet}
+\input{parts/59-congruences/63-triangles}
+\input{parts/59-congruences/64-denominators}
+\input{parts/59-congruences/65-localloss}
+\input{parts/59-congruences/66-crystalline}
+\input{parts/59-congruences/67-selmer}
+\input{parts/59-congruences/68-twisting}
 
-\Group{The assembly}{part:assembly}
-\input{parts/52-assembly/52-bg}
-\input{parts/52-assembly/53-excess}
-\input{parts/52-assembly/54-interface}
-\input{parts/52-assembly/55-proof}
+\Group{Known results in the background library}{part:library}
+\input{parts/69-library/69-adelic}
+\input{parts/69-library/70-analytic}
+\input{parts/69-library/71-cm}
+\input{parts/69-library/72-classfield}
+\input{parts/69-library/73-cohomology}
+\input{parts/69-library/74-discrete-series}
+\input{parts/69-library/75-gln}
+\input{parts/69-library/76-galois-rep}
+\input{parts/69-library/77-padic-hodge}
+\input{parts/69-library/78-shimura}
+\input{parts/69-library/79-siegel-weil}
+\input{parts/69-library/80-weil}
 
-\Group{The formalised classical theorems}{part:literature}
-\input{parts/56-literature/56-module}
-\input{parts/56-literature/57-class-field}
-\input{parts/56-literature/58-l-functions}
-\input{parts/56-literature/59-cm-abelian}
-\input{parts/56-literature/60-hodge-cohomology}
-\input{parts/56-literature/61-galois-reps}
-\input{parts/56-literature/62-p-adic-gln-classification}
-\input{parts/56-literature/63-finite-groups}
-\input{parts/56-literature/64-real-groups}
-\input{parts/56-literature/65-theta}
-\input{parts/56-literature/66-global-automorphic}
-\input{parts/56-literature/67-shimura-arakelov}
-
-\Group{Verification and code}{part:event}
-\input{parts/68-event/68-claim}
-\input{parts/68-event/69-statements}
-\input{parts/68-event/70-status}
-\input{parts/68-event/71-bg-lean}
+\Group{This formalisation}{part:formalization}
+\input{parts/81-formalization/81-claim}
+\input{parts/81-formalization/82-statements}
+\input{parts/81-formalization/83-versions}
+\input{parts/81-formalization/84-bg-lean}
 
 \appendix
-\input{parts/99-appendices/A-results}
-\input{parts/99-appendices/B-comparison}
-\input{parts/99-appendices/C-noref}
-\input{parts/99-appendices/D-packages}
+\input{parts/99-appendices/A-symbols}
+\input{parts/99-appendices/B-anchors}
+\input{parts/99-appendices/C-comparison}
+\input{parts/99-appendices/D-original}
 
 \bibliographystyle{amsalpha}
 \bibliography{refs}

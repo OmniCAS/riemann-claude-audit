@@ -2,7 +2,7 @@
 
 For curves over finite fields the zeta function is a rational function, and the analogue of the Riemann Hypothesis is a theorem. This chapter presents the analogy: the Hasse–Weil bound, the Weil conjectures and the ideas behind Stepanov's elementary proof.
 
-We derive the zeta function of a curve from the Riemann--Roch theorem, prove Weil's theorem by intersection theory and deduce Weil's bound for character sums; then we describe étale cohomology, the trace formula, the Weil conjectures and the distribution of Frobenius angles in a family. Stepanov's elementary proof of the point bound is given in full in Chapter~\ref{ch:stepanov}, which uses Section~\ref{sec:bg-curves}. The trace formula is the counterpart of the explicit formula (Section~\ref{sec:primes-guinand-weil}), the intersection-theoretic proof that of Weil's positivity criterion (Section~\ref{sec:equiv-weil}), and the Frobenius spectrum is the model for the spectral approach of Chapter~\ref{ch:p-approaches}. The running example is the cubic $E\colon y^2=x^3+x$ over $\F_5$.
+We derive the zeta function of a curve from the Riemann--Roch theorem, prove Weil's theorem by intersection theory and deduce Weil's bound for character sums; then we describe étale cohomology, the trace formula, the Weil conjectures and the distribution of Frobenius angles in a family. Stepanov's elementary proof of the point bound, which uses Section~\ref{sec:bg-curves}, is taken up in Chapter~\ref{ch:g-size}. The trace formula is the counterpart of the explicit formula (Section~\ref{sec:primes-guinand-weil}), the intersection-theoretic proof that of Weil's positivity criterion (Section~\ref{sec:equiv-weil}), and the Frobenius spectrum is the model for the spectral approach of Chapter~\ref{ch:p-approaches}. The running example is the cubic $E\colon y^2=x^3+x$ over $\F_5$.
 
 \section{Curves over finite fields}\label{sec:bg-curves}
 
@@ -32,11 +32,11 @@ For a divisor $D$ on $X$ and a canonical divisor $K$,
 \]
 in particular $\dim H^0(X,\mathcal O(D))=\deg D+1-g$ if $\deg D>2g-2$.
 \end{theorem}
-\meta{thm:riemann-roch}{std}{third}{nt}{}{(motivation; not part of the formal chain)}{\A~\S3.1}
+\meta{thm:riemann-roch}{std}{third}{nt}{}{(motivation; not part of the formal chain)}{}
 
 The theorem compares two computations of the Euler characteristic $\chi(D)=h^0(D)-h^1(D)$ of $\mathcal O(D)$. For a closed point $P$ the quotient $\mathcal O(D+P)/\mathcal O(D)$ is supported at $P$ and is one-dimensional over $\kappa(P)$, so the cohomology sequence gives $\chi(D+P)=\chi(D)+\deg P$, and hence $\chi(D)=\deg D+\chi(0)$. Duality gives $h^1(D)=\ell(K-D)$; geometric connectedness gives $h^0(0)=1$, and duality $h^1(0)=g$. Taking $D=K$ gives $\deg K=2g-2$, so $L(K-D)=0$ when $\deg D>2g-2$ \cite{hartshorne1977,stichtenoth2009}.
 
-The Frobenius $F\colon X\to X$ fixes exactly the $\F_q$-points; Stepanov's auxiliary functions are polynomials in functions $f$ and $f\circ F=f^q$ (Chapter~\ref{ch:stepanov}).
+The Frobenius $F\colon X\to X$ fixes exactly the $\F_q$-points; Stepanov's auxiliary functions are polynomials in functions $f$ and $f\circ F=f^q$ (Chapter~\ref{ch:g-size}).
 
 \emph{Example.} Over $\F_5$, $x^3+x=x(x^2+1)$ has the distinct roots $0,2,3$, so $E\colon y^2=x^3+x$ has no singular affine point; at infinity $Y^2Z=X^3+XZ^2$ has the single point $O=[0:1:0]$, where the derivative in $Z$ is $1$. So $E$ is smooth of genus $1$. At $x=0,1,2,3,4$ the right side is $0,2,0,0,3$; neither $2$ nor $3$ is a square in $\F_5$, so $N_1=3+1=4$. If $w^2=2$ in $\F_{25}$, then $w^5=4w=-w$, so Frobenius exchanges $(1,w)$ and $(1,-w)$: together they are one closed point of degree $2$. Since $g=1$, $\ell(mO)=m$ for $m\ge1$. In the chart $Y=1$, with $u=X/Y$ and $v=Z/Y$, the equation reads $v=u^3+uv^2$; $u$ is a local parameter at $O$ and $v$ vanishes to order $3$, so $x=u/v$ and $y=1/v$ have poles of orders $2$ and $3$. Functions with distinct pole orders are independent, so $1,x,y$ is a basis of $L(3O)$, while $L(O)$ contains only the constants. On $\mathbb P^1$ the same pole budget $3\infty$ gives the polynomials of degree at most $3$, of dimension $4$: the dimensions differ by the genus.
 
@@ -84,7 +84,7 @@ By the index theorem for surfaces the intersection form is negative semi-definit
 \end{proof}
 \meta{thm:hasse-weil}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{hasse1936}; \cite{weil1948}; \cite{hartshorne1977}; \cite{bombieri1974}}
 
-In the variable $T=q^{-s}$ the condition $|\alpha_j|=\sqrt q$ is $\Re s=\frac12$. In the proof the fibre parts $H+QV$ of $\Gamma$ and $H+V$ of $\Delta$ meet in $Q+1$ points, and the whole error comes from the orthogonal parts; $D^2$ grows linearly in $Q$ while $E_0^2$ is fixed, which produces $\sqrt Q$. A second proof starts from the point count: Stepanov's auxiliary function gives $N_1\le q+(2g+1)\sqrt q$ when $q=q_0^2$ with $q_0>(g+1)^2$ (Theorem~\ref{thm:stepanov}), covers give a lower bound, and rationality recovers $|\alpha_j|=\sqrt q$ as in the equivalence above. That proof is in Chapter~\ref{ch:stepanov}.
+In the variable $T=q^{-s}$ the condition $|\alpha_j|=\sqrt q$ is $\Re s=\frac12$. In the proof the fibre parts $H+QV$ of $\Gamma$ and $H+V$ of $\Delta$ meet in $Q+1$ points, and the whole error comes from the orthogonal parts; $D^2$ grows linearly in $Q$ while $E_0^2$ is fixed, which produces $\sqrt Q$. A second proof starts from the point count: Stepanov's auxiliary function gives $N_1\le q+(2g+1)\sqrt q$ when $q=q_0^2$ with $q_0>(g+1)^2$ \cite{bombieri1974}, covers give a lower bound, and rationality recovers $|\alpha_j|=\sqrt q$ as in the equivalence above. That proof is taken up in Chapter~\ref{ch:g-size}.
 
 \emph{Example.} For $E$ over $\F_5$, $N_1=4$, so the inverse roots have sum $5+1-4=2$ and, by the functional equation, product $5$: they are $1\pm2i$, of modulus $\sqrt5$. The sum of their squares is $2^2-2\cdot5=-6$, so $N_2=25+1+6=32$ and $|N_2-26|=6\le10$; by \eqref{eq:ff-orbits} $E$ has $(32-4)/2=14$ closed points of degree $2$.
 
@@ -106,7 +106,7 @@ For each $x$ the equation $y^2=f(x)$ has $1+\eta(f(x))$ solutions. Let $C$ be th
 
 Part (b) uses the cohomology of the next two sections: the cover $z^p-z=f(x)$ gives a rank-one sheaf on the affine line, ramified only at infinity with wild conductor index $d$, whose $H^1_c$ has dimension $d-1$ while the other degrees vanish; the weighted trace formula (Theorem~\ref{thm:ff-trace}) writes the sum through $d-1$ eigenvalues of modulus at most $\sqrt q$.
 
-Point counting also gives an exact identity: if $a\ne b$, then $\sum_x\eta((x-a)(x-b))=-1$, because with $u=2x-a-b$, $v=2y$ the curve $y^2=(x-a)(x-b)$ becomes $(u-v)(u+v)=(a-b)^2\ne0$, which has $q-1$ affine points. If $a=b$ the sum is $q-1$: distinct translates of $\eta$ are nearly orthogonal. Chapter~\ref{ch:primes} needs cancellation of a related kind in character averages over primes.
+Point counting also gives an exact identity: if $a\ne b$, then $\sum_x\eta((x-a)(x-b))=-1$, because with $u=2x-a-b$, $v=2y$ the curve $y^2=(x-a)(x-b)$ becomes $(u-v)(u+v)=(a-b)^2\ne0$, which has $q-1$ affine points. If $a=b$ the sum is $q-1$: distinct translates of $\eta$ are nearly orthogonal. The choice of the prime $d$ in Chapter~\ref{ch:r-twist} rests on cancellation of a related kind in character sums.
 
 For $E$, $\sum_{x\in\F_5}\eta(x^3+x)=0-1+0+0-1=-2$, and adding the five constant contributions and the point at infinity recovers $N_1=4$.
 

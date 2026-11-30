@@ -25,7 +25,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT.parent / 'content'
-SKIP = ('chapter-table', 'A-results')
+SKIP = ('chapter-table',)
 
 
 def site():

@@ -1,6 +1,6 @@
 \chapter{Equivalent forms and consequences}\label{ch:p-equivalents}\SiteChapter{p-equivalents}
 
-The Riemann Hypothesis has many equivalent forms: a bound for the error in counting primes, an inequality for sums of divisors, positivity conditions on the zeros, and an approximation problem in functional analysis; it also implies consequences such as the Lindelöf hypothesis. This chapter proves the first equivalence from the explicit formula of Chapter~\ref{ch:p-primes}, together with its one-sided form, which is the prototype of the criterion on which the argument of this book is built (Chapters~\ref{ch:chebyshev} and~\ref{ch:landau}). It then gives the explicit constants, derives the Lindelöf hypothesis, and states four further criteria, by Robin, Li, Nyman and Beurling, and Weil, with the main steps of their proofs. These criteria are not used later; they show the same problem from other sides.
+The Riemann Hypothesis has many equivalent forms: a bound for the error in counting primes, an inequality for sums of divisors, positivity conditions on the zeros, and an approximation problem in functional analysis; it also implies consequences such as the Lindelöf hypothesis. This chapter proves the first equivalence from the explicit formula of Chapter~\ref{ch:p-primes}, together with its one-sided form, which is the prototype of the criterion on which the argument of this book is built (Chapter~\ref{ch:r-criterion}). It then gives the explicit constants, derives the Lindelöf hypothesis, and states four further criteria, by Robin, Li, Nyman and Beurling, and Weil, with the main steps of their proofs. These criteria are not used later; they show the same problem from other sides.
 
 \section{The error in counting primes}\label{sec:equiv-prime-error}
 
@@ -33,7 +33,7 @@ If $\psi(x)-x=O(x^b)$, the left side converges and is holomorphic on $\Re s>b$, 
 \end{proof}
 \meta{thm:rh-prime-error}{std}{third}{nt}{}{(background; not part of the formal chain)}{\cite{ingham1932}; \cite{titchmarsh1986}; \cite{davenport}; \cite{landau1905}}
 
-The converse direction uses the residue of a single pole of the transform; selecting one large oscillating term of the explicit formula would leave open its cancellation by other terms. Part (c) is the argument of Corollary~\ref{cor:one-sided} for $\psi$ in place of $G$. The argument of this book replaces the bound for all large $x$ by an upper bound for a positive combination of the smoothed sums $G$ and $G_\chi$ on a sparse sequence of windows, and needs, for combinations of real characters, the sign of the residues at real zeros (Chapter~\ref{ch:landau}). The exponent cannot be pushed below $\frac12$: $\psi(x)-x$ is not $O(\sqrt x)$ (Section~\ref{sec:primes-chebyshev}).
+The converse direction uses the residue of a single pole of the transform; selecting one large oscillating term of the explicit formula would leave open its cancellation by other terms. Part (c) is the argument of Corollary~\ref{cor:one-sided} for $\psi$ in place of $G$. The argument studied later applies it to a weighted prime sum over the residues $n\equiv1\pmod q$, in which all Dirichlet characters modulo $q$ and their quadratic twists occur, and needs, for the real ones, the sign of the residues at real zeros (Chapter~\ref{ch:r-criterion}). The exponent cannot be pushed below $\frac12$: $\psi(x)-x$ is not $O(\sqrt x)$ (Section~\ref{sec:primes-chebyshev}).
 
 \section{Explicit constants}\label{sec:equiv-schoenfeld}
 
@@ -105,7 +105,7 @@ If the hypothesis fails, the violations above exceed $e^\gamma n\log\log n$ by $
 
 \emph{Example.} $5040=2^4\cdot3^2\cdot5\cdot7$ gives $\sigma(5040)=31\cdot13\cdot6\cdot8=19344$, so $\sigma(5040)/5040=403/105\approx3.8381$, against $e^\gamma\log\log5040\approx3.8169$: the endpoint violates Robin's inequality. The next integer $5041=71^2$ has $\sigma(5041)=5113$ and ratio about $1.0143$; one step changes the factorisation completely. Lagarias's form holds at $5040$: $H_{5040}\approx9.1025$ and the right side is about $19836.3>19344$.
 
-Both inequalities involve only divisor sums, harmonic numbers, the exponential and the logarithm, and not the definition of $\zeta$, so they test a formal statement of the Riemann Hypothesis from another side. Like the Mellin transform of the smoothed sums in Chapter~\ref{ch:chebyshev}, they connect the distribution of primes with the zeros.
+Both inequalities involve only divisor sums, harmonic numbers, the exponential and the logarithm, and not the definition of $\zeta$, so they test a formal statement of the Riemann Hypothesis from another side. Like the Mellin transforms of the smoothed sums of Section~\ref{sec:primes-smoothed}, they connect the distribution of primes with the zeros.
 
 \section{Li's criterion}\label{sec:equiv-li}
 
