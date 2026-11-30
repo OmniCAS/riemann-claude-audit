@@ -2,4 +2,460 @@
 
 This chapter proves three results that weigh divisibility against size. Chebyshev's bounds for prime sums come from integers that are divisible by many primes and yet small, the central binomial coefficient and the determinant of the Hilbert matrix; Stepanov's method, with an auxiliary polynomial vanishing to high order at every point, gives the square-root bound for the number of points of \(y^2=f(x)\) over a finite field. The Gram determinant of a family of vectors has an upper bound from Hadamard's inequality and a lower bound from the product formula, and this comparison is the one the proof of the one-sided bound uses.
 
-\Expansion{chebyshev-erdos-divisibility,stepanov-method,gram-determinant-squeeze}{the English pages of the website chapter \cid{g-size}, to be condensed.}
+\section{Chebyshev's bounds by divisibility}\label{sec:chebyshev-erdos-divisibility}
+
+\subsection{Statement}\label{sec:ced-statement}
+
+Write \(\psi(x)=\sum_{n\le x}\Lambda(n)\) and \(\theta(x)=\sum_{p\le x}\log p\) (Chapter~\ref{ch:p-primes}), and \(d_N=\operatorname{lcm}(1,\dots,N)\), so that \(\log d_N=\psi(N)\). The \emph{Hilbert matrix} \(H_n=\bigl(\tfrac1{i+j+1}\bigr)_{0\le i,j<n}\) is the Gram matrix of \(1,x,\dots,x^{n-1}\) for the inner product \(\langle f,g\rangle=\int_0^1f(x)g(x)\,dx\).
+
+\begin{theorem}[Chebyshev's bounds by divisibility]\label{thm:ced-1}
+
+(a) For every integer \(n\ge1\), the product of the primes in \((n,2n]\) divides \(\binom{2n}n\), and \(\binom{2n}n<4^n\). Hence \(\theta(2n)-\theta(n)<n\log4\). Moreover \(\theta(x)<x\log4\) for every real \(x\ge1\).
+
+(b) For every integer \(n\ge1\), \(d_{2n-1}^{\,n}\det H_n\) is a positive integer, and \(\det H_n\le4^{-(n-1)^2}\). Hence
+\[
+\psi(2n-1)\ge\frac{(n-1)^2}n\log4 ,
+\]
+and \(\psi(x)\ge(x-5)\log2\) for every real \(x\ge1\).
+
+\end{theorem}
+
+Both parts compare a divisibility with a size. In (a) a single integer is divisible by many primes and is not large, which bounds a sum over primes from above. In (b) an integer determinant is at least \(1\) because it is a non-zero integer, and its size is computed from the other side, which bounds the denominators \(d_{2n-1}\), and so a sum over primes, from below. The constants are \(\log4\approx1.386\) and \(\log2\approx0.693\) per unit of length, where the prime number theorem gives \(1\) (Chapter~\ref{ch:p-primes}).
+
+\meta{thm:ced-1}{proof}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:ced-proof}
+
+(a) A prime \(p\in(n,2n]\) divides \((2n)!\) and does not divide \((n!)^2\), so it divides \(\binom{2n}n\). The number \(\binom{2n}n\) is one of the positive terms of \(\sum_k\binom{2n}k=4^n\), so \(\binom{2n}n<4^n\), and taking logarithms gives \(\theta(2n)-\theta(n)<n\log4\).
+
+For the bound on \(\theta\) we show \(\theta(N)<N\log4\) for every integer \(N\ge1\) by induction; for real \(x\ge1\) then \(\theta(x)=\theta(\lfloor x\rfloor)<\lfloor x\rfloor\log4\le x\log4\). For \(N=1,2\) the claim is clear. For even \(N\ge4\), \(\theta(N)=\theta(N-1)\). For odd \(N=2m+1\ge3\), every prime \(p\in(m+1,2m+1]\) divides \(\binom{2m+1}m=\frac{(2m+1)!}{m!\,(m+1)!}\), and \(\binom{2m+1}m=\binom{2m+1}{m+1}\) are two terms of \(\sum_k\binom{2m+1}k=2^{2m+1}\), so \(\binom{2m+1}m\le4^m\). Hence
+\[
+\theta(2m+1)\le\theta(m+1)+\log\binom{2m+1}m<(m+1)\log4+m\log4=(2m+1)\log4 .
+\]
+
+(b) \emph{Integrality.} Put \(d=d_{2n-1}\). The entries \(d/(i+j+1)\) of \(dH_n\) are integers, because \(1\le i+j+1\le2n-1\). So \(\det(dH_n)=d^n\det H_n\) is an integer. It is positive, because \(H_n\) is the Gram matrix of linearly independent functions. Hence \(d^n\det H_n\ge1\).
+
+\emph{Size.} Let \(e_k\) be the component of \(x^k\) orthogonal to the polynomials of degree less than \(k\). Gram–Schmidt orthogonalisation replaces \(1,x,\dots,x^{n-1}\) by \(e_0,\dots,e_{n-1}\) through a unitriangular matrix, which does not change the Gram determinant; so
+\[
+\det H_n=\prod_{k=0}^{n-1}\|e_k\|^2 ,\qquad \|e_k\|^2=\min\Bigl\{\int_0^1P^2:\ P\ \text{monic of degree }k\Bigr\}.
+\]
+The Chebyshev polynomial \(T_k\) satisfies \(T_k(\cos t)=\cos kt\), so \(|T_k|\le1\) on \([-1,1]\), and the recursion \(T_{k+1}=2yT_k-T_{k-1}\), \(T_0=1\), \(T_1=y\), shows that \(T_k\) has leading coefficient \(2^{k-1}\) for \(k\ge1\). Hence \(P_k(x)=2^{1-2k}T_k(2x-1)\) is monic of degree \(k\), with \(|P_k|\le2^{1-2k}\) on \([0,1]\), and \(\|e_k\|^2\le4^{1-2k}\) for \(k\ge1\), while \(\|e_0\|^2=1\). Therefore
+\[
+\det H_n\le\prod_{k=1}^{n-1}4^{1-2k}=4^{(n-1)-n(n-1)}=4^{-(n-1)^2}.
+\]
+
+\emph{Comparison.} Taking logarithms in \(d^n\det H_n\ge1\) gives \(n\,\psi(2n-1)\ge-\log\det H_n\ge(n-1)^2\log4\). For real \(x\ge1\), let \(2n-1\) be the largest odd integer at most \(x\); then \(2n-1\ge x-2\), and since \((n-1)^2/n\ge n-2\),
+\[
+\psi(x)\ge\psi(2n-1)\ge(n-2)\log4=(2n-1-3)\log2\ge(x-5)\log2 .\qquad\blacksquare
+\]
+
+\emph{The exact determinant.} Cauchy's determinant formula \(\det\bigl(\frac1{a_i+b_j}\bigr)=\prod_{i<j}(a_j-a_i)(b_j-b_i)\big/\prod_{i,j}(a_i+b_j)\) gives Hilbert's evaluation
+\[
+\frac1{\det H_n}=\prod_{k=0}^{n-1}(2k+1)\binom{2k}k^2 ,
+\]
+and Stirling's formula then gives \(\log(1/\det H_n)=2n^2\log2-n\log2\pi+\tfrac14\log n+O(1)\). So (b) can be sharpened to \(\psi(2n-1)\ge2n\log2-\log2\pi+O\bigl(\tfrac{\log n}n\bigr)\). Neither formula is proved on this chapter; the bound of (b) uses only the Chebyshev polynomials.
+
+\subsection{The loss from the floors}\label{sec:ced-the-loss-from-the-floors}
+
+\begin{proposition}\label{prop:ced-2}
+
+For every integer \(n\ge1\),
+\[
+\log n!=\sum_{r\le n}\Lambda(r)\Bigl\lfloor\frac nr\Bigr\rfloor,\qquad \log\binom{2n}n=\sum_{r\le2n}\Lambda(r)\,u\Bigl(\frac nr\Bigr),\quad u(t)=\lfloor2t\rfloor-2\lfloor t\rfloor\in\{0,1\}.
+\]
+The loss \(L(n)=\sum_{r\le n}\Lambda(r)\{n/r\}\) caused by the floors in the first identity satisfies \(0\le L(n)\le\psi(n)\), and, by the prime number theorem, \(L(n)=(1-\gamma+o(1))\,n\).
+
+\end{proposition}
+
+\begin{proof}
+
+Legendre's formula \(v_p(n!)=\sum_{i\ge1}\lfloor n/p^i\rfloor\) is the first identity, since \(\Lambda(p^i)=\log p\); the second follows by subtraction, and \(u(t)\) is \(1\) if the fractional part of \(t\) is at least \(\tfrac12\) and \(0\) otherwise. The bounds for \(L(n)\) hold because \(0\le\{n/r\}<1\). Finally \(L(n)=n\sum_{r\le n}\Lambda(r)/r-\log n!\); the prime number theorem in the form \(\sum_{r\le n}\Lambda(r)/r=\log n-\gamma+o(1)\) and Stirling's formula \(\log n!=n\log n-n+O(\log n)\) give \(L(n)=(1-\gamma)n+o(n)\).
+
+In Theorem~\ref{thm:ced-1} (a) every prime power \(r\le2n\) carries the weight \(u(n/r)\), which is \(0\) or \(1\): the weight is \(1\) on all of \((n,2n]\) and jumps between \(0\) and \(1\) below \(n\). The size of \(\binom{2n}n\), \(n\log4-O(\log n)\), therefore bounds \(\psi(2n)-\psi(n)\) from above and \(\psi(2n)\) from below; from this size alone, nothing finer seems to follow.
+
+Proposition~\ref{prop:ced-2} shows the source of the loss. For a fixed finite combination \(\sum_kc_k\log\bigl((a_kn)!\bigr)\) (\(a_k\) positive integers, \(c_k\) integers) whose size is estimated by Stirling's formula alone, the floor terms \(L(a_kn)\) in it are known only to lie in \([0,\psi(a_kn)]\). This uncertainty is of the order of the \(\psi\) being estimated, so each such combination gives constants different from \(1\). This is a heuristic, not a consequence of Proposition~\ref{prop:ced-2}: all the \(\log n!\) together determine \(\Lambda\) exactly, since \(\log n!-\log(n-1)!=\log n=\sum_{r\mid n}\Lambda(r)\), and Möbius inversion gives \(\Lambda\). Such combinations can also push the constants arbitrarily close to \(1\): for every \(\varepsilon>0\) there is a combination giving \((1-\varepsilon)x\le\psi(x)\le(1+\varepsilon)x\) (\(x\) large), but the known proof uses the prime number theorem.
+
+The proof of the one-sided bound avoids this loss in two ways. Its divisibility is measured by \emph{ramps} \((y/\nu-\kappa)_+\), which are piecewise linear functions of the order \(y\), with no floor in them (Chapter~\ref{ch:l-primesums}). The exponent asked of each prime \(\ell\) is rounded once, to an integer \(g_\ell\), and the total loss from rounding is at most \(\sum\log\ell\) over the non-split primes \(\ell<x_1\) and the level \(N\), which is at most \(b\), while the errors of the argument are measured in the unit \(fa\log^3b\) with \(a=xb\); so the rounding costs less than a fraction \(1/x\) of that unit (Chapter~\ref{ch:u-size}). The other obstacle, that one integer is never made of the right primes to within a small error, is the subject of a Gram determinant from both sides.
+
+\end{proof}
+
+\meta{prop:ced-2}{proof}{-}{-}{}{---}{}
+
+\subsection{Examples}\label{sec:ced-examples}
+
+\(n=10\) in (a): \(\binom{20}{10}=184756=2^2\cdot11\cdot13\cdot17\cdot19\). The four primes of \((10,20]\) divide it, and \(\theta(20)-\theta(10)=\log46189=10.74<10\log4=13.86\). In Proposition~\ref{prop:ced-2} the prime powers in \((10,20]\), namely \(11,13,16,17,19\), have weight \(1\); below \(10\) only \(r=4\) has \(\{10/r\}\ge\tfrac12\). The two powers of \(2\) give the factor \(2^2\).
+
+\(n=3\) in (b):
+\[
+H_3=\begin{pmatrix}1&\tfrac12&\tfrac13\\[2pt]\tfrac12&\tfrac13&\tfrac14\\[2pt]\tfrac13&\tfrac14&\tfrac15\end{pmatrix},\qquad \det H_3=\frac1{2160}=\frac1{1\cdot(3\cdot2^2)\cdot(5\cdot6^2)} .
+\]
+Here \(d_5=60\), the matrix \(60H_3\) has entries \(60,30,20;\ 30,20,15;\ 20,15,12\), and its determinant is \(60^3/2160=100\), a positive integer. The size bound gives \(\det H_3\le4^{-4}=\tfrac1{256}\). For \(n=5\), \(1/\det H_5=266716800000\), \(d_9=2520\) and \(d_9^5\det H_5=381024\).
+
+The two sides as \(n\) grows, with \(N=2n-1\):
+
+\begin{center}\small
+\begin{tabular}{@{}R{0.23\linewidth}R{0.23\linewidth}R{0.23\linewidth}R{0.23\linewidth}@{}}
+\toprule
+\(n\) & \(N\) & \(\psi(N)/N\) & \(\log(1/\det H_n)/(nN)\)\\
+\midrule
+\(10\) & \(19\) & \(1.014\) & \(0.638\)\\
+\(100\) & \(199\) & \(1.036\) & \(0.6875\)\\
+\(500\) & \(999\) & \(0.998\) & \(0.6920\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last column tends to \(\log2=0.6931\), and \(\psi(N)/N\) tends to \(1\): the determinant gives the right order of magnitude and the wrong constant.
+
+!The logarithm of the Hilbert determinant as the size grows
+
+*Figure: \(-\log\det H_n/n^2\) for \(n\le400\), tending to \(\log4\). See the computations.*
+
+\subsection{Role in this problem}\label{sec:ced-role-in-this-problem}
+
+Part (a) has the direction that the one-sided criterion needs: an upper bound for a sum over primes, obtained from forced divisibility and a bound for the size (Chapter~\ref{ch:r-criterion}). The proof of the one-sided bound runs this comparison with the divisibility of theta lifts at the non-split primes below \(x_1\) in place of \(\binom{2n}n\) (Chapter~\ref{ch:l-main}). Part (b) has the shape of its lower bound: a Gram determinant of vectors with integral coordinates and an integral inner product is a non-zero integer, so at least \(1\); in the language of a Gram determinant from both sides it is Theorem~\ref{thm:ced-1} (b) there with \(F=\mathbb Q\), the coordinate vectors of \(\mathbb Q^n\) and the integral matrix \(G=d_{2n-1}H_n\).
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item P. L. Chebyshev, \emph{Mémoire sur les nombres premiers}, J. Math. Pures Appl. 17 (1852); P. Erdős, \emph{Beweis eines Satzes von Tschebyschef}, Acta Sci. Math. (Szeged) 5 (1932) (the bound \(\binom{2m+1}m\le4^m\) and the induction for \(\theta\)); A.-M. Legendre, \emph{Essai sur la théorie des nombres}, 2nd ed. (1808) (the exponent of \(p\) in \(n!\)).
+\item H. G. Diamond and P. Erdős, \emph{On sharp elementary prime number estimates}, L'Enseignement Math. 26 (1980) (combinations of Chebyshev type give the constants \(1\pm\varepsilon\), but the proof uses the prime number theorem).
+\item D. Hilbert, \emph{Ein Beitrag zur Theorie des Legendre'schen Polynoms}, Acta Math. 18 (1894) (the determinant of the Hilbert matrix); A.-L. Cauchy, \emph{Mémoire sur les fonctions alternées et sur les sommes alternées}, Exercices d'analyse et de physique mathématique 2 (1841) (Cauchy's determinant); M. Nair, \emph{On Chebyshev-type inequalities for primes}, Amer. Math. Monthly 89 (1982), and I. E. Pritsker, \emph{The Gelfond–Schnirelman method in prime number theory}, Canad. J. Math. 57 (2005) (the same lower bound from \(\int_0^1x^n(1-x)^n\,dx\) and its refinements); H. L. Montgomery, \emph{Ten Lectures on the Interface between Analytic Number Theory and Harmonic Analysis}, CBMS Regional Conference Series in Math. 84 (1994) (the integer Chebyshev problem).
+\item M. O. Rubinstein, \emph{An outline of the shortened proof of the Riemann Hypothesis}, Hexagon 2611.01258v2, section ``Chebyshev's principle'' (the binomial coefficient, the floors, and the ramps that replace them).
+\item Lean, for the last paragraph before the examples: \lean{New.Data.localPrimeSum} (the ramps), \lean{New.Data.gainExponent} (\(g_\ell=\lfloor\mathrm{gain}_\ell-\mathrm{err}_\ell\rfloor\)), \lean{New.Data.sum_log_smallNonsplitPrimes_union_le} (the loss from rounding is at most \(b\)) and \lean{New.Data.log_invGainFactor_le}, compared at commit \lean{72fead10}.
+\item The numbers in the examples are exact; the table and the figure come from the computations.
+\end{itemize}}
+
+\section{Stepanov's method}\label{sec:stepanov-method}
+
+\subsection{Statement}\label{sec:stm-statement}
+
+Let \(p\) be an odd prime and \(f\in\mathbb F_p[X]\) a polynomial of degree \(d\ge1\) that is not of the form \(a\,h(X)^2\) with \(a\in\mathbb F_p\) and \(h\in\mathbb F_p[X]\). Put \(c=\tfrac{p-1}2\) and \(g=f^c\); by Euler's criterion, for \(f(x)\ne0\) the value \(f(x)\) is a square exactly when \(g(x)=1\). Let
+\[
+S_f=\{x\in\mathbb F_p:\ f(x)\ \text{is a non-zero square}\},\qquad N=\#\{(x,y)\in\mathbb F_p^2:\ y^2=f(x)\}.
+\]
+
+\begin{theorem}[Stepanov]\label{thm:stm-1}
+
+If \(p\ge16d^2\), then
+\[
+\#S_f<\frac p2+\frac32(d+1)\sqrt p\qquad\text{and}\qquad|N-p|<3(d+1)\sqrt p+d .
+\]
+
+\end{theorem}
+
+The error has the exponent \(\tfrac12\) of the Riemann Hypothesis for the curve \(y^2=f(x)\), and the exponent cannot be lowered: for elliptic curves \(|N-p|\) comes close to \(2\sqrt p\) (Chapter~\ref{ch:p-function-field}). The constant is worse than in Weil's bound \(|N-p|\le(d-1)\sqrt p\) for squarefree \(f\) (Chapter~\ref{ch:p-function-field}), but the proof uses nothing beyond polynomials over \(\mathbb F_p\). It counts the points of \(S_f\) as zeros of one auxiliary polynomial that vanishes to order \(M\) at each of them, and compares the number of zeros, counted with multiplicity, with the degree.
+
+\meta{thm:stm-1}{proof}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:stm-proof}
+
+Let \(\partial\) be the formal derivative in \(X\). Take positive integers \(M,K,J\) with
+
+(i) \(2(K-1)+d<p\); (ii) \(M\le c\); (iii) \(J(2K-M)>M(K-1)+\tfrac12(d-1)M(M-1)\).
+
+The auxiliary polynomial is
+\[
+F(X)=\sum_{j=0}^{J-1}\bigl(r_j(X)+s_j(X)\,g(X)\bigr)X^{jp},\qquad r_j,s_j\in\mathbb F_p[X],\quad\deg r_j,\ \deg s_j<K .
+\]
+
+\begin{lemma}[the auxiliary polynomial is not zero]\label{lem:stm-2}
+
+Under (i), if \(F=0\) then all \(r_j\) and \(s_j\) are zero.
+
+\end{lemma}
+
+\begin{proof}
+
+Write \(R=\sum_jr_jX^{jp}\) and \(S=\sum_js_jX^{jp}\). From \(R=-gS\) and \(g^2=f^{p-1}\) we get \(fR^2=f^pS^2\), and \(f^p=f(X^p)\) because the coefficients of \(f\) lie in \(\mathbb F_p\). Put \(r(X,Y)=\sum_jr_j(X)Y^j\), \(s(X,Y)=\sum_js_j(X)Y^j\) and
+\[
+A(X,Y)=f(X)\,r(X,Y)^2-f(Y)\,s(X,Y)^2 .
+\]
+Then \(A(X,X^p)=0\). The degree of \(A\) in \(X\) is at most \(d+2(K-1)<p\), and for \(i<p\) the monomials \(X^iY^j\) go to pairwise distinct monomials \(X^{i+jp}\); hence \(A=0\), that is, \(f(X)\,r^2=f(Y)\,s^2\) in \(\mathbb F_p[X,Y]\). Since \(f\) is not a constant times a square, some irreducible \(\pi(X)\) divides \(f\) to an odd power. In the unique factorisation domain \(\mathbb F_p[X,Y]\), \(\pi(X)\) is still irreducible and does not divide \(f(Y)\). If \(r\ne0\), the exponent of \(\pi\) is odd on the left and even on the right, a contradiction; so \(r=0\), and then \(s=0\).
+
+\end{proof}
+
+\meta{lem:stm-2}{proof}{-}{-}{}{---}{}
+
+\begin{lemma}[derivatives]\label{lem:stm-3}
+
+For \(k\le c\), \(\partial^kg=f^{c-k}P_k\) with \(P_0=1\), \(P_{k+1}=(c-k)f'P_k+fP_k'\) and \(\deg P_k\le k(d-1)\). For \(k<M\),
+\[
+f^k\,\partial^kF=\sum_jX^{jp}\bigl(A_{jk}+g\,B_{jk}\bigr),\qquad A_{jk}=f^k\partial^kr_j,\quad B_{jk}=\sum_{i=0}^k\binom ki f^{k-i}\bigl(\partial^{k-i}s_j\bigr)P_i ,
+\]
+where \(A_{jk}\) and \(B_{jk}\) have degree at most \(K-1+k(d-1)\), and their coefficients are linear functions of the coefficients of the \(r_j,s_j\).
+
+\end{lemma}
+
+\begin{proof}
+
+The formula for \(\partial^kg\) follows by induction from \(\partial\bigl(f^{c-k}P_k\bigr)=f^{c-k-1}\bigl((c-k)f'P_k+fP_k'\bigr)\), and it gives \(f^k\partial^kg=g\,P_k\). Since \(\partial(X^{jp})=jpX^{jp-1}=0\), Leibniz's rule leaves the factors \(X^{jp}\) alone, and \(f^k\partial^k(s_jg)=\sum_i\binom kif^{k-i}(\partial^{k-i}s_j)\,f^i\partial^ig=g\,B_{jk}\). The degree bounds follow from \(\deg r_j,\deg s_j\le K-1\), \(\deg P_i\le i(d-1)\) and \(\deg f=d\).
+
+*Step 1: vanishing to order \(M\).* Require the polynomials
+\[
+T_k(X)=\sum_jX^j\bigl(A_{jk}+B_{jk}\bigr),\qquad k=0,\dots,M-1,
+\]
+to vanish identically. Since \(\deg T_k\le J+K-2+k(d-1)\), these are at most
+\[
+\sum_{k<M}\bigl(J+K-1+k(d-1)\bigr)=M(J+K-1)+\tfrac12(d-1)M(M-1)
+\]
+homogeneous linear conditions on the \(2JK\) coefficients of the \(r_j,s_j\). By (iii) there are fewer conditions than unknowns, so a non-zero solution exists, and \(F\ne0\) by Lemma~\ref{lem:stm-2}. For \(x\in S_f\) we have \(x^{jp}=x^j\) and \(g(x)=1\), so Lemma~\ref{lem:stm-3} gives \(f(x)^k\,\partial^kF(x)=T_k(x)=0\); as \(f(x)\ne0\), \(\partial^kF(x)=0\) for \(k<M\). Since \(M\le c<p\), the numbers \(k!\) with \(k<M\) are invertible in \(\mathbb F_p\), and Taylor's formula shows that \((X-x)^M\) divides \(F\).
+
+\emph{Step 2: zeros against degree.} \(F\) has a zero of order at least \(M\) at each point of \(S_f\), so
+\[
+M\cdot\#S_f\le\deg F\le K-1+cd+(J-1)p .
+\]
+
+\emph{Step 3: the parameters.} Take \(M=\lfloor\sqrt p\rfloor\), \(K=\lfloor\tfrac{p-d+1}2\rfloor\), and \(J\) the least integer satisfying (iii). From \(p\ge16d^2\) we get \(\sqrt p\ge4d\ge4\), so (i) and (ii) hold, \(M\ge\sqrt p-1\ge\tfrac34\sqrt p\), and \(2K-M\ge p-d-\sqrt p\ge\tfrac{11}{16}p\). By the choice of \(J\), \((J-1)(2K-M)\le M(K-1)+\tfrac12(d-1)M(M-1)\), so
+\[
+\frac{(J-1)p}M\le\frac p2+\frac{p\bigl((M-2)+(d-1)(M-1)\bigr)}{2(2K-M)}<\frac p2+\frac{pd(M-1)}{2(2K-M)}<\frac p2+\frac8{11}d\sqrt p ,
+\]
+while \((K-1+cd)/M<p(d+1)/(2M)\le\tfrac23(d+1)\sqrt p\). Adding, and using \(\tfrac8{11}d<\tfrac56(d+1)\),
+\[
+\#S_f<\frac p2+\Bigl(\frac8{11}d+\frac23(d+1)\Bigr)\sqrt p<\frac p2+\frac32(d+1)\sqrt p .
+\]
+
+\emph{Step 4: the number of points.} Let \(a\in\mathbb F_p\) be a non-square. Then \(af\) satisfies the same hypotheses, and \(S_{af}\) is the set of \(x\) with \(f(x)\) a non-square. If \(f\) has \(r\le d\) roots in \(\mathbb F_p\), then \(N=2\#S_f+r\) and \(\#S_f+\#S_{af}+r=p\), so \(N-p=\#S_f-\#S_{af}\). With \(E=\tfrac32(d+1)\sqrt p\), both sets have fewer than \(\tfrac p2+E\) elements, hence each has more than \(\tfrac p2-E-r\), and \(|N-p|<2E+d\).
+
+\end{proof}
+
+\meta{lem:stm-3}{proof}{-}{-}{}{---}{}
+
+\subsection{Multiplicity against precision}\label{sec:stm-multiplicity-against-precision}
+
+The bound of Step 2, divided by \(M\), has two error terms besides \(\tfrac p2\). The part \(K-1+cd\approx\tfrac{(d+1)p}2\) of \(\deg F\) that does not grow with \(J\) is paid once and is spread over zeros of order \(M\): it contributes about \(\tfrac{(d+1)p}{2M}\), which decreases with \(M\). The order of vanishing is paid for by the \(M(J+K-1)+\tfrac12(d-1)M(M-1)\) linear conditions of Step 1. Of these, \(MJ\) are proportional to \(J\), so that increasing \(J\) by \(1\) adds only \(2K-M\) usable unknowns; this is the \(2K-M\) of (iii). By Step 3, \((J-1)p/M\) exceeds \(\tfrac p2\) by at most
+\[
+\frac{p\bigl((M-2)+(d-1)(M-1)\bigr)}{2(2K-M)}\approx\frac M2+\frac{(d-1)M}2=\frac{dM}2 ,
+\]
+where \(\tfrac M2\) comes from the denominator \(2K-M\), that is, from the \(MJ\) conditions, and \(\tfrac{(d-1)M}2\) from the \(\tfrac12(d-1)M(M-1)\) conditions that the degrees of the \(P_k\) bring. This term increases with \(M\), also for \(d=1\). The two balance at \(M\asymp\sqrt p\), and there the error is of order \(d\sqrt p\). With \(M=1\), that is without multiplicity, the bound is \(K-1+cd\), at least \(\tfrac{(d+1)(p-2)}2\) for \(d\ge2\), which is worse than the trivial \(\#S_f\le p\). What makes multiplicity affordable is the Frobenius: on \(\mathbb F_p\), \(X^{jp}\) agrees with \(X^j\) and \(g\) is the constant \(1\) on \(S_f\), so the derivatives of the large polynomial \(F\) on \(S_f\) are governed by the much smaller polynomials \(T_k\), and \(\partial\) kills \(X^{jp}\).
+
+Over a general curve the same argument, with Riemann–Roch spaces in place of polynomials and the Frobenius in place of \(X\mapsto X^p\), gives Bombieri's bound: if \(X\) is a smooth projective geometrically irreducible curve of genus \(g\) over \(\mathbb F_q\), \(q\) is a square and \(q>(g+1)^4\), then \(\#X(\mathbb F_q)\le q+(2g+1)\sqrt q+1\). With the rationality of the zeta function of \(X\) and a lower bound obtained from a Galois cover, this gives the Riemann Hypothesis for \(X\) (Chapter~\ref{ch:p-function-field}). Neither step is proved on this chapter.
+
+\subsection{Examples}\label{sec:stm-examples}
+
+\(p=13\), \(f=X^3+X+1\) (\(d=3\)): the values \(f(0),\dots,f(12)\) modulo \(13\) are \(1,3,11,5,4,1,2,0,1,11,10,4,12\). The non-zero squares modulo \(13\) are \(1,3,4,9,10,12\), so \(S_f=\{0,1,4,5,8,10,11,12\}\) has \(8\) elements, \(f(x)=0\) only at \(x=7\), and \(N=2\cdot8+1=17\). Here \(p<16d^2\), so Theorem~\ref{thm:stm-1} does not apply; the count \(N-p=4\) is within Hasse's bound \(2\sqrt{13}\approx7.2\) for this elliptic curve.
+
+The balance of the error terms, for \(p=10007\) and \(d=3\), with \(K\) and \(J\) chosen as in Step 3 and \(M\) free: the quantity \(\bigl((K-1+cd+(J-1)p)/M-\tfrac p2\bigr)/\sqrt p\) is \(20.0\), \(4.0\), \(3.0\), \(4.0\), \(16.8\) at \(M=10,50,100,200,1000\), with its minimum \(2.5\) at \(M=80\), of the order of \(\sqrt p\approx100\). At \(M=1000\), \((J-1)p/M-\tfrac p2\) is \(16.6\sqrt p\), close to \(\tfrac{dM}2\cdot\tfrac p{2K-M}=16.7\sqrt p\), while the decreasing term \((K-1+cd)/M\) is only \(0.2\sqrt p\); for \(d=1\) and the same \(p\), the growing term at \(M=1000\) is \(5.5\sqrt p\). For smaller \(M\) the integrality of \(J\) rounds the growing term away; at \(M=80\), for instance, \(J-1=40=\tfrac M2\). The constant \(\tfrac32(d+1)=6\) of Theorem~\ref{thm:stm-1} comes from the simplifications of Step 3. Auxiliary polynomials solved for in small cases are in the computations.
+
+\subsection{Role in this problem}\label{sec:stm-role-in-this-problem}
+
+Stepanov's method is the model of the argument for the one-sided bound. The correspondence is the following.
+
+\begin{center}\small
+\begin{tabular}{@{}R{0.47\linewidth}R{0.47\linewidth}@{}}
+\toprule
+Stepanov's method over \(\mathbb F_p\) & the one-sided bound over \(\mathbb Q\)\\
+\midrule
+auxiliary polynomial \(F\) & a chain of \(m\) theta lifts between definite unitary groups, \(m\in[\sqrt x,2\sqrt x]\)\\
+vanishing to order \(M\) at the points of \(S_f\) & divisibility of derivatives of theta functions at each non-split prime below \(x_1\)\\
+degree of \(F\) & size at the archimedean places and height at the finite places: covolume and index of a lattice\\
+upper bound for \(\#S_f\) & upper bound for the prime remainder\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Over \(\mathbb Z\) there is no derivative of integers and no Frobenius that turns \(X^p\) into \(X\), so multiplicity has to be produced otherwise: the remainder enters the upper bound once for each of the \(m\) lifts, so the main inequality reads \(m\,\mathrm{rem}\le fa\log^5b\), and dividing by \(m\in[\sqrt x,2\sqrt x]\) gives the exponent \(\tfrac12\) (Chapters~\ref{ch:l-main} and~\ref{ch:l-onesided}). The analogy stops at the choice of the multiplicity. Here \(M\approx\sqrt p\) is forced by the balance above; there \(m\) is fixed in the admissible data. Why it cannot be much larger than \(\sqrt x\) has two explanations, neither of which this book has traced in the code. One is that a chain of \(m\) lifts adds \(m\) blocks of \(t+1\) dimensions (\(t=5r\), \(r\asymp x^5\)), that the weights of consecutive lifts differ by \(\Delta=2r^8\), which must dominate the ranks, and that all lift weights must stay within \(x^{42}\) above \(\kappa\); but the corresponding condition in the code is \((4m+1)r^8\le x^{42}\), which with \(r\asymp x^5\) allows \(m\) up to the order of \(x^2\). The other has the shape of the balance above: several costs of the chain (the comparison operators and the denominators in Theorem C, the loss at the level \(N\) in Theorem A, with \(\log N\asymp m\log b\)) have bounds quadratic in \(m\), at most about \(fm^2b\log^2b\), while the errors allowed are \(fxb\) times powers of \(\log b\); this requires \(m^2\) to be at most \(x\) times a power of \(\log b\). The divisibility that replaces vanishing is computed in Derivatives that count primes, and the size and the index are compared through a Gram determinant (Section~\ref{sec:gram-determinant-squeeze}).
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item S. A. Stepanov, \emph{On the number of points of a hyperelliptic curve over a finite prime field}, Izv. Akad. Nauk SSSR Ser. Mat. 33 (1969) (the auxiliary polynomial for \(y^2=f(x)\); the explicit parameters and constants of Theorem 1 are derived on this chapter); H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications 53 (2004) (Stepanov's method for hyperelliptic curves); W. M. Schmidt, \emph{Equations over Finite Fields: An Elementary Approach}, Lecture Notes in Math. 536 (1976).
+\item E. Bombieri, \emph{Counting points on curves over finite fields (d'après S. A. Stepanov)}, Séminaire Bourbaki exposé 430 (1972/73), Lecture Notes in Math. 383 (1974) (the bound for a general curve).
+\item Liu, \emph{The Rhythm of Primes}, §1.3 (the table of correspondences; the table here is adapted from it, its second row written, after the code, for the non-split primes below \(x_1\)) and §2.7 (the sizes; the first explanation why \(m\) cannot be much larger than \(\sqrt x\)); M. O. Rubinstein, \emph{An outline of the shortened proof of the Riemann Hypothesis}, Hexagon 2611.01258v2, section ``Iteration and the square root'' (the second explanation, the costs quadratic in \(m\)).
+\item Lean, for the main inequality and the exponent: \lean{New.star_inequality}, \lean{New.eventually_primeRemainder_natCast_le}; \(m\in[\sqrt x,2\sqrt x]\) and \(r\in[x^5,3x^5]\) are \lean{New.Data.m_mem} and \lean{New.Data.r_mem}, and the condition \((4m+1)r^8\le x^{42}\) on the weights is in \lean{New.Data.shiftedWeight_mem_Icc}; the divisibility \(\mathrm{gain}_\ell\) is \lean{New.Data.gain}, which vanishes at the split primes and for \(\ell\ge x_1\) (\lean{New.Data.gain_eq_zero}); at commit \lean{72fead10}.
+\item The numbers for \(p=10007\) are values of the bound of Step 2 with the parameters of Step 3, computed in exact integer arithmetic; see the computations.
+\end{itemize}}
+
+\section{A Gram determinant from both sides}\label{sec:gram-determinant-squeeze}
+
+\subsection{Statement}\label{sec:gds-statement}
+
+Let \(F\subset\mathbb C\) be a number field that complex conjugation maps to itself and on which complex conjugation commutes with every embedding \(\sigma\colon F\to\mathbb C\); for instance a totally real field, or a CM field such as \(K(\zeta)\). Let \(G\in M_N(\mathbb Z)\) be a symmetric positive definite matrix, and \(\langle v,w\rangle={}^t\bar v\,G\,w\) on \(\mathbb C^N\). For a family \(v=(v_1,\dots,v_n)\) in \(\mathbb C^N\) put
+\[
+\operatorname{Gram}(v)=\det\bigl(\langle v_i,v_k\rangle\bigr)_{1\le i,k\le n}.
+\]
+For \(v_i\in F^N\) and an embedding \(\sigma\), \(\sigma v_i\) is the vector obtained by applying \(\sigma\) to the coordinates. For a prime ideal \(\mathfrak p\) of \(F\) above the prime \(\ell\), let \(\mathcal O_{\mathfrak p}\subset F\) be the ring of elements of non-negative \(\mathfrak p\)-adic valuation, and normalise \(|z|_{\mathfrak p}=\ell^{-v_{\mathfrak p}(z)/e_{\mathfrak p}}\), so that \(|\ell|_{\mathfrak p}=\ell^{-1}\); here \(e_{\mathfrak p}\) and \(f_{\mathfrak p}\) are the ramification index and the residue degree.
+
+\begin{definition}\label{def:gds-main}
+
+Let \(v_1,\dots,v_n\in F^N\).
+
+\begin{itemize}[nosep]
+\item The family has \emph{covolume at most \(c\)} if \(\operatorname{Gram}(\sigma v)\le e^c\) for every embedding \(\sigma\colon F\to\mathbb C\).
+\item The family has \emph{index at most \(\delta\)} if there are real numbers \(\delta_\ell\ge0\), one for each prime \(\ell\), with \(\sum_\ell\delta_\ell\log\ell\le\delta\), and for every prime ideal \(\mathfrak p\mid\ell\) a matrix \(u\in M_n(\mathcal O_{\mathfrak p})\) with \(|\det u|_{\mathfrak p}\ge\ell^{-\delta_\ell}\) such that the vectors \(\sum_ku_{ik}v_k\) have coordinates in \(\mathcal O_{\mathfrak p}\).
+\end{itemize}
+
+\end{definition}
+
+The covolume measures the family at the archimedean places, through the Gram determinant of every conjugate; the index measures how far it is from having integral coordinates. A family with coordinates in the ring of integers of \(F\) has index at most \(0\). This chapter follows the naming of the code: ``covolume at most \(c\)'' means that the Gram determinant of every conjugate is at most \(e^c\), so \(c\) bounds the logarithm of the squared covolume; on the slope inequality and interpolation determinants, \(\operatorname{covol}\) is the square root of the Gram determinant.
+
+\meta{def:gds-main}{definition}{-}{-}{}{---}{}
+
+\begin{theorem}[a Gram determinant from both sides]\label{thm:gds-1}
+
+Let \(v_1,\dots,v_n\in F^N\) be linearly independent.
+
+(a) If \(\langle\sigma v_i,\sigma v_i\rangle\le e^\beta\) for every \(i\) and every embedding \(\sigma\), then the family has covolume at most \(n\beta\).
+
+(b) If the family has covolume at most \(c\) and index at most \(\delta\), then \(c+2\delta\ge0\).
+
+\end{theorem}
+
+\meta{thm:gds-1}{proof}{-}{-}{}{\lean{72fead10}, \lean{New.TwistedLattice.CovolumeLe}, \lean{New.TwistedLattice.IndexLe}, \lean{New.TwistedLattice.covolumeLe_of_normSqAt_le}, \lean{New.TwistedLattice.CovolumeLe.norm_map_det_gram_le}}{}
+
+\begin{corollary}[divisibility against size for a family]\label{cor:gds-2}
+
+Let \(v_1,\dots,v_n\in F^N\) be linearly independent with \(\langle\sigma v_i,\sigma v_i\rangle\le e^\beta\) for every \(i\) and \(\sigma\), and let \(Q\ge1\) be an integer such that the family \(v_1/Q,\dots,v_n/Q\) has index at most \(\delta\). Then
+\[
+\log Q\le\frac\beta2+\frac\delta n .
+\]
+
+\end{corollary}
+
+The upper bound (a) comes from the sizes of the vectors, the lower bound (b) from their integrality. Corollary~\ref{cor:gds-2} is Chebyshev's principle for a family: the logarithm of a common divisor \(Q\) of short vectors is at most the bound \(\beta/2\) for the logarithm of their length plus the index \(\delta/n\) per vector. For \(n=1\), \(F=\mathbb Q\) and \(G=(1)\) it says that an integer \(Q\) dividing a non-zero integer \(v\) satisfies \(\log Q\le\log|v|\).
+
+\meta{cor:gds-2}{proof}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:gds-proof}
+
+\begin{lemma}[Hadamard]\label{lem:gds-3}
+
+For a positive semidefinite hermitian matrix \(A\), \(\det A\le\prod_ia_{ii}\).
+
+\end{lemma}
+
+\begin{proof}
+
+If \(\det A=0\) there is nothing to prove. Otherwise \(A\) is positive definite and \(a_{ii}>0\). With \(D=\operatorname{diag}(a_{ii}^{-1/2})\), the matrix \(B=DAD\) is positive definite with diagonal entries \(1\); its eigenvalues \(\lambda_j>0\) have sum \(\operatorname{tr}B=n\), so \(\det B=\prod\lambda_j\le\bigl(\tfrac1n\sum\lambda_j\bigr)^n=1\), and \(\det A=\det B\prod_ia_{ii}\).
+
+\end{proof}
+
+\meta{lem:gds-3}{proof}{-}{-}{}{---}{}
+
+\begin{lemma}[product formula]\label{lem:gds-4}
+
+For \(z\in F^\times\),
+\[
+\sum_{\sigma\colon F\to\mathbb C}\log|\sigma z|+\sum_{\mathfrak p}e_{\mathfrak p}f_{\mathfrak p}\log|z|_{\mathfrak p}=0 ,
+\]
+the second sum running over the prime ideals of \(F\), with only finitely many non-zero terms.
+
+\end{lemma}
+
+\begin{proof}
+
+The first sum is \(\log|N_{F/\mathbb Q}(z)|\). For a prime \(\ell\), \(\sum_{\mathfrak p\mid\ell}e_{\mathfrak p}f_{\mathfrak p}\log|z|_{\mathfrak p}=-\sum_{\mathfrak p\mid\ell}f_{\mathfrak p}v_{\mathfrak p}(z)\log\ell\), and \(\sum_{\mathfrak p\mid\ell}f_{\mathfrak p}v_{\mathfrak p}(z)\) is the exponent of \(\ell\) in the norm of the fractional ideal \(z\mathcal O_F\), which is \(|N_{F/\mathbb Q}(z)|\). So the identity is \(\log|q|=\sum_\ell v_\ell(q)\log\ell\) for the rational number \(q=N_{F/\mathbb Q}(z)\).
+
+\end{proof}
+
+\meta{lem:gds-4}{proof}{-}{-}{}{---}{}
+
+\begin{lemma}[conjugates and valuations of a Gram determinant]\label{lem:gds-5}
+
+Let \(v_1,\dots,v_n\in F^N\) and \(\Delta=\operatorname{Gram}(v)\).
+
+(a) \(\sigma(\Delta)=\operatorname{Gram}(\sigma v)\) for every embedding \(\sigma\).
+
+(b) Let \(\mathfrak p\) be a prime ideal and \(\bar{\mathfrak p}\) its complex conjugate. If \(u\in M_n(\mathcal O_{\mathfrak p})\) carries \(v\) to vectors with coordinates in \(\mathcal O_{\mathfrak p}\) and \(u'\in M_n(\mathcal O_{\bar{\mathfrak p}})\) carries \(v\) to vectors with coordinates in \(\mathcal O_{\bar{\mathfrak p}}\), then \(|\overline{\det u'}|_{\mathfrak p}\,|\Delta|_{\mathfrak p}\,|\det u|_{\mathfrak p}\le1\).
+
+\end{lemma}
+
+\begin{proof}
+
+(a) Since \(\sigma(\bar z)=\overline{\sigma(z)}\) for \(z\in F\) and \(G\) is rational, \(\sigma\langle v_i,v_k\rangle={}^t\overline{\sigma v_i}\,G\,\sigma v_k=\langle\sigma v_i,\sigma v_k\rangle\), and \(\sigma\) commutes with determinants. (b) Put \(w_i=\sum_ku_{ik}v_k\) and \(w'_i=\sum_ku'_{ik}v_k\). Complex conjugation maps \(\mathcal O_{\bar{\mathfrak p}}\) onto \(\mathcal O_{\mathfrak p}\), so \(\overline{w'_i}\) and \(w_k\) have coordinates in \(\mathcal O_{\mathfrak p}\), and so has \(\langle w'_i,w_k\rangle={}^t\overline{w'_i}\,G\,w_k\), because \(G\) is integral. The matrix \(\bigl(\langle w'_i,w_k\rangle\bigr)\) is \(\bar u'\bigl(\langle v_i,v_k\rangle\bigr){}^tu\), so its determinant \(\overline{\det u'}\,\Delta\,\det u\) lies in \(\mathcal O_{\mathfrak p}\).
+
+\end{proof}
+
+\meta{lem:gds-5}{proof}{-}{-}{}{---}{}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gds-1}]
+
+(a) For each \(\sigma\), \(\bigl(\langle\sigma v_i,\sigma v_k\rangle\bigr)\) is the Gram matrix of a family for the positive definite form \(G\), hence positive semidefinite, and Lemma~\ref{lem:gds-3} gives \(\operatorname{Gram}(\sigma v)\le\prod_i\langle\sigma v_i,\sigma v_i\rangle\le e^{n\beta}\).
+
+(b) Let \(\Delta=\operatorname{Gram}(v)\). For each \(\sigma\), the vectors \(\sigma v_i\) are linearly independent over \(\sigma(F)\), hence over \(\mathbb C\), and \(G\) is positive definite, so \(\operatorname{Gram}(\sigma v)>0\); by Lemma~\ref{lem:gds-5} (a), \(\Delta\ne0\) and \(\log|\sigma\Delta|\le c\). Let \(\mathfrak p\) lie over \(\ell\). The conjugate \(\bar{\mathfrak p}\) also lies over \(\ell\), so the index provides \(u\) at \(\mathfrak p\) and \(u'\) at \(\bar{\mathfrak p}\) with \(|\det u|_{\mathfrak p}\ge\ell^{-\delta_\ell}\) and \(|\overline{\det u'}|_{\mathfrak p}=|\det u'|_{\bar{\mathfrak p}}\ge\ell^{-\delta_\ell}\). Lemma~\ref{lem:gds-5} (b) gives \(|\Delta|_{\mathfrak p}\le\ell^{2\delta_\ell}\). Since \(\sum_{\mathfrak p\mid\ell}e_{\mathfrak p}f_{\mathfrak p}=[F:\mathbb Q]\), Lemma~\ref{lem:gds-4} gives
+\[
+0=\sum_\sigma\log|\sigma\Delta|+\sum_\ell\sum_{\mathfrak p\mid\ell}e_{\mathfrak p}f_{\mathfrak p}\log|\Delta|_{\mathfrak p}\le[F:\mathbb Q]\Bigl(c+2\sum_\ell\delta_\ell\log\ell\Bigr)\le[F:\mathbb Q]\,(c+2\delta) .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:gds-2}]
+
+The vectors \(w_i=v_i/Q\) satisfy \(\langle\sigma w_i,\sigma w_i\rangle\le e^{\beta-2\log Q}\), so by (a) they have covolume at most \(n(\beta-2\log Q)\), and (b) gives \(n(\beta-2\log Q)+2\delta\ge0\).
+
+The factor \(2\) in front of the index has an elementary source: a change of the family by a matrix multiplies the Gram determinant by two determinants, \(\det u\) and \(\overline{\det u'}\). The formal statements are formulated for vectors with complex coordinates: prime ideals are replaced by the isomorphisms \(\iota\colon\mathbb C\to\overline{\mathbb Q}_\ell\), embeddings by the automorphisms of \(\mathbb C\), and the norm of the Gram determinant by a height of the family of numbers it defines (Chapter~\ref{ch:l-heights}). An automorphism of \(\mathbb C\) need not commute with complex conjugation, so the analogue of Lemma~\ref{lem:gds-5} (a) pairs \(\sigma\) with \(z\mapsto\overline{\sigma(\bar z)}\) and uses the Cauchy–Schwarz inequality in the exterior power. The proofs follow the same three steps.
+
+\end{proof}
+
+\subsection{Examples}\label{sec:gds-examples}
+
+\emph{One vector: the lemniscate.} The lemniscate sine \(\operatorname{sl}\) is the solution of \(\operatorname{sl}''=-2\operatorname{sl}^3\) with \(\operatorname{sl}(0)=0\), \(\operatorname{sl}'(0)=1\); it satisfies \(\operatorname{sl}'^2=1-\operatorname{sl}^4\) and inverts \(t\mapsto\int_0^t du/\sqrt{1-u^4}\). The curve \(y^2=1-x^4\) has complex multiplication by \(\mathbb Z[i]\), and the primes inert in \(\mathbb Q(i)\) are the primes \(p\equiv3\pmod4\) (Chapter~\ref{ch:i-bg-cm}). Put \(A_n=\operatorname{sl}^{(n)}(0)\).
+
+\begin{proposition}\label{prop:gds-6}
+
+(a) \(A_n\in\mathbb Z\); \(A_n=0\) if \(n\not\equiv1\pmod4\), and \((-1)^{(n-1)/4}A_n>0\) if \(n\equiv1\pmod4\). The first values are \(A_1=1\), \(A_5=-12\), \(A_9=3024\), \(A_{13}=-4390848\).
+
+(b) For every odd prime \(p\) and every \(a\ge1\), \(A_{a+p-1}\equiv A_pA_a\pmod p\); moreover \(A_p\equiv0\pmod p\) if \(p\equiv3\pmod4\), and \(A_p\equiv(-1)^{(p-1)/4}\binom{(p-1)/2}{(p-1)/4}\not\equiv0\pmod p\) if \(p\equiv1\pmod4\). In particular \(p\mid A_n\) for every prime \(p\equiv3\pmod4\) and every \(n\ge p\).
+
+\end{proposition}
+
+\begin{proof}
+
+(a) Let \(\mathcal D\) be the derivation of \(\mathbb Z[x,y]\) with \(\mathcal Dx=y\) and \(\mathcal Dy=-2x^3\). Substituting \(x=\operatorname{sl}\), \(y=\operatorname{sl}'\) turns \(\mathcal D\) into \(d/dz\), so \(A_n\) is the value of \(\mathcal D^nx\) at \((0,1)\), an integer. Give \(x\) the weight \(1\) and \(y\) the weight \(0\) in \(\mathbb Z/4\); then \(\mathcal D\) lowers the weight by \(1\), because \(\mathcal D(x^ay^b)=ax^{a-1}y^{b+1}-2bx^{a+3}y^{b-1}\) and \(a+3\equiv a-1\). So \(\mathcal D^nx\) has weight \(1-n\), and at \((0,1)\) only the monomials \(y^b\), of weight \(0\), survive; hence \(A_n=0\) unless \(n\equiv1\pmod4\). Writing \(\operatorname{sl}=z+\alpha z^5+\beta z^9+\gamma z^{13}+\cdots\) and comparing the coefficients of \(z^3,z^7,z^{11}\) in \(\operatorname{sl}''=-2\operatorname{sl}^3\) gives \(20\alpha=-2\), \(72\beta=-6\alpha\), \(156\gamma=-6(\beta+\alpha^2)\), so \(\alpha=-\tfrac1{10}\), \(\beta=\tfrac1{120}\), \(\gamma=-\tfrac{11}{15600}\), and \(A_n=n!\) times the coefficient of \(z^n\). The sign: put \(g(t)=e^{-\pi i/4}\operatorname{sl}(e^{\pi i/4}t)\). Then \(g''=2g^3\), \(g(0)=0\), \(g'(0)=1\), and the coefficient \(g_n=e^{\pi i(n-1)/4}A_n/n!\) of \(t^n\) in \(g\) is \((-1)^kA_n/n!\) for \(n=4k+1\). Comparing the coefficients of \(t^{4k-1}\) in \(g''=2g^3\) gives \((4k+1)4k\,g_{4k+1}=2\sum g_{i}g_{j}g_{l}\), the sum over \(i+j+l=4k-1\); by induction on \(k\) the terms on the right are non-negative, and one of them is the positive term \(g_1^2g_{4k-3}\), so \(g_{4k+1}>0\).
+
+(b) Let \(Y=(1-x^4)^{1/2}\in\mathbb F_p[\![x]\!]\), with constant term \(1\), and \(D=Y\,d/dx\), so that \(Dx=Y\) and \(DY=YY'=-2x^3\). The ring homomorphism \(\mathbb Z[x,y]\to\mathbb F_p[\![x]\!]\), \(x\mapsto x\), \(y\mapsto Y\), carries \(\mathcal D\) to \(D\), as both agree on \(x\) and \(y\); hence \(A_n\equiv(D^nx)(0)\pmod p\).
+
+Since \(\binom pi\equiv0\) for \(0<i<p\), Leibniz's rule shows that \(D^p\) is a derivation. A computation gives \(D(Yx^k)=kx^{k-1}-(k+2)x^{k+3}\), hence \(D^2(Yx^k)=Y\bigl(k(k-1)x^{k-2}-(k+2)(k+3)x^{k+2}\bigr)\); starting from \(Dx=Y\), induction gives \(D^{2r+1}x=YP_r(x)\) with \(\deg P_r\le2r\). So \(D^px=YP\) with \(\deg P\le p-1\). Applying \(D^p\) to \(Y^2=1-x^4\) gives \(2Y\,D^pY=-4x^3\,YP\), so \(D^pY=-2x^3P\). As \(D\) and \(D^p\) commute, \(D(YP)=D^p(Dx)=D^pY\); since \(D(YP)=-2x^3P+(1-x^4)P'\), this gives \((1-x^4)P'=0\), so \(P'=0\), and with \(\deg P\le p-1\) the polynomial \(P\) is a constant \(\kappa\). The derivations \(D^p\) and \(\kappa D\) agree on \(x\) and \(Y\), hence on \(\mathbb F_p[x,Y]\). Evaluating at \(0\), where \(Y=1\), gives \(\kappa\equiv A_p\) and \(A_{a+p-1}\equiv\bigl(D^{a-1}D^px\bigr)(0)=\kappa A_a\).
+
+To compute \(\kappa\), write \(Y^{-1}=\sum_jb_jx^j\) and \(\Phi=\sum_{j=0}^{p-2}b_jx^{j+1}/(j+1)\in\mathbb F_p[x]\). Then \(D\Phi=Y\bigl(Y^{-1}-\sum_{j\ge p-1}b_jx^j\bigr)=1-b_{p-1}x^{p-1}+O(x^p)\). Each application of \(D\) lowers the order of vanishing at \(0\) by at most one, and \(D^{p-1}(x^{p-1})\) has the value \((p-1)!\) at \(0\); so \((D^p\Phi)(0)=-b_{p-1}(p-1)!\equiv b_{p-1}\) by Wilson's theorem, while \(D^p\Phi=\kappa D\Phi\) has the value \(\kappa\) at \(0\). Finally \(Y^{-1}=\sum_r\binom{2r}r4^{-r}x^{4r}\), so \(b_{p-1}=0\) if \(p\equiv3\pmod4\); for \(p=4r+1\), \(b_{p-1}=\binom{2r}r4^{-r}=(-1)^r\binom{-1/2}r\equiv(-1)^r\binom{2r}r\pmod p\), because \(-\tfrac12\equiv2r\), and this is not divisible by \(p\) since \(2r<p\). For \(p\equiv3\pmod4\) and \(n\ge p\), take \(a=n-p+1\).
+
+By hand: \(A_5=-2^2\cdot3\), \(A_9=2^4\cdot3^3\cdot7\), \(A_{13}=-2^6\cdot3^4\cdot7\cdot11^2\). The primes \(p\equiv3\pmod4\) up to \(n\) divide \(A_n\), as (b) says. For \(p=5\), (b) predicts \(A_5\equiv-\binom21=-2\), \(A_9\equiv A_5^2\equiv4\) and \(A_{13}\equiv A_5A_9\equiv2\pmod5\), which the values confirm; for \(p=13\) it predicts \(A_{13}\equiv-\binom63\equiv6\pmod{13}\), again in agreement. A prime \(p\equiv1\pmod4\) can divide some \(A_n\) (the remainder of \(n\) modulo \(p-1\) decides), but it does so sporadically; the inert primes divide systematically, and to a high power:
+
+\end{proof}
+
+\meta{prop:gds-6}{proof}{-}{-}{}{---}{}
+
+\begin{theorem}[stated, not proved here]\label{thm:gds-7}
+
+For every prime \(p\equiv3\pmod4\) and every \(a\ge1\), \(p^{\lfloor ap/(p^2-1)\rfloor}\) divides \(A_a\).
+
+\end{theorem}
+
+The exponent comes from supersingular reduction. For odd \(p\), the addition law of \(\operatorname{sl}\) is a formal group over the \(p\)-integral rationals with exponential \(\operatorname{sl}\), and for \(p\equiv3\pmod4\) its height is \(2\). Heuristically, the factor \(a!\) in \(A_a\) contributes about \(\tfrac a{p-1}\) to the valuation, the \(a\)-th coefficient of the exponential of a formal group of height \(2\) loses about \(\tfrac a{p^2-1}\), and the difference is \(\tfrac{ap}{p^2-1}\) (Chapter~\ref{ch:i-bg-cm}). This book has not checked a proof of the exact form with the floor. The case \(\lfloor ap/(p^2-1)\rfloor=1\) is Proposition~\ref{prop:gds-6} (b), since that floor is at least \(1\) exactly when \(a\ge p\). The values above agree with it: \(\lfloor13\cdot3/8\rfloor=4\) and \(\lfloor13\cdot7/48\rfloor=1\) are the exponents of \(3\) and \(7\) in \(A_{13}\), and \(\lfloor13\cdot11/120\rfloor=1\) is below the exponent \(2\) of \(11\). Moreover
+\[
+\frac{ap}{p^2-1}=a\Bigl(\frac1p+\frac1{p^3}+\frac1{p^5}+\cdots\Bigr)
+\]
+contains only odd powers of \(p\): these are exactly the prime powers on which the weight \(1-\chi_{-4}(p^h)\) is \(2\) and not \(0\). For \(\mathbb Q(i)\) this is the weight \(1-\chi_d(n)\) of the prime remainder (Chapter~\ref{ch:r-criterion}).
+
+\emph{What one vector gives.} Grant Theorem~\ref{thm:gds-7}. Take \(a\equiv1\pmod4\), and let
+\[
+P_a=\prod_{p\equiv3\,(4)}p^{\lfloor ap/(p^2-1)\rfloor}.
+\]
+By Proposition~\ref{prop:gds-6}(a), \(A_a\ne0\), so the single vector \(v_1=A_a\) is linearly independent. Apply Corollary~\ref{cor:gds-2} with \(F=\mathbb Q\), \(N=n=1\), \(G=(1)\), \(v_1=A_a\) and \(Q=P_a\): the number \(A_a/P_a\) is an integer, so the index is \(0\), and \(\log P_a\le\log|A_a|\). The function \(\operatorname{sl}\) is holomorphic on the disc \(|z|<\varpi/\sqrt2\), where
+\[
+\varpi=2\int_0^1\frac{dt}{\sqrt{1-t^4}}=2.622\ldots
+\]
+(its poles nearest to \(0\) are \((\pm1\pm i)\varpi/2\)), so Cauchy's estimate on the circle \(|z|=1\) gives \(\log|A_a|\le\log a!+O(1)\). Since \(\lfloor ap/(p^2-1)\rfloor\ge a/p-1\) and \(\theta(a)<a\log4\), for \(a\equiv1\pmod4\)
+\[
+\sum_{\substack{p\le a\\ p\equiv3\,(4)}}\frac{\log p}p\le\log a+O(1).
+\]
+The left side does not decrease with \(a\), and every \(a\ge1\) has an \(a'\equiv1\pmod4\) with \(a\le a'\le a+3\), so this holds for all \(a\ge1\). The truth is \(\tfrac12\log a+O(1)\), by Mertens's theorem for primes in progressions, a consequence of \(L(1,\chi_{-4})\ne0\) (Chapters~\ref{ch:p-primes} and~\ref{ch:p-grh}). One vector loses half of the main term: \(\log|A_a|\) is about \(a\log a\), while the inert primes account for about \(\tfrac a2\log a\), and the rest of \(A_a\) is a cofactor made of other primes, about which "a non-zero integer is at least \(1\)" says nothing. Measured in the Gaussian norm \(\|\sum c_jz^j\|^2=\sum|c_j|^2j!\), the one-term vector \(\tfrac{A_a}{a!}z^a\) has squared length \(A_a^2/a!\), whose logarithm agrees with \(2\log P_a\) to leading order, \(a\log a\); but \(A_a^2/a!\) is not an integer, and no inequality follows for a single derivative.
+
+\meta{thm:gds-7}{statement}{-}{-}{}{---}{}
+
+\subsection{Role in this problem}\label{sec:gds-role-in-this-problem}
+
+The main inequality is Theorem~\ref{thm:gds-1} applied to the lifts of target forms, with one change on each side (Chapter~\ref{ch:l-main}).
+
+\begin{itemize}[nosep]
+\item \emph{Upper bound.} Theorem A gives a spanning set of integral source forms whose images in the target have lifts of squared norm at most \(\exp(h-m\,\mathrm{rem}+fa\log^4b)\) at every conjugate, where \(h\) is the main amount; by (a), a family of \(n\) of them has covolume at most \(n(h-m\,\mathrm{rem}+fa\log^4b)\) (Chapter~\ref{ch:o-bg-lattices}). The remainder enters because divisibility at the non-split primes below \(x_1\) has been divided out, as \(Q\) is in Corollary~\ref{cor:gds-2}.
+\item \emph{Lower bound.} Part (b) gives only \(c+2\delta\ge0\): in the lemniscate model, "the cofactor is at least \(1\)". Theorem C replaces \(0\) by \(D(h-3fa\log^4b)\), where \(D\) is the dimension of the target. The product formula is applied to the Gram determinant of the lifts of a basis \(w\) of the target, and at each prime \(\ell\) the valuation is read through a chain \(\Theta_{\xi_\ell}\) twisted by a character allowed at \(\ell\); since \(\operatorname{Gram}(\Theta_\xi w)=Z(\xi)\operatorname{Gram}(w)\), the untwisted determinant is \(Z(1)/Z(\xi_\ell)\) times the twisted one, and the height of \(Z(1)/Z(\xi_\ell)\) is about \(-Dh\) (Chapter~\ref{ch:l-twisted}).
+\end{itemize}
+
+With \(h\) on both sides, the main amount cancels and the remainder is left. The analogy between \(h\) and the logarithm of the cofactor in the lemniscate model is only an analogy: the main amount is an explicit sum of sizes less guaranteed divisibilities (Chapter~\ref{ch:l-primesums}), and it is never evaluated.
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Lean, compared at commit \lean{72fead10}: \lean{New.TwistedLattice.CovolumeLe} and \lean{New.TwistedLattice.IndexLe} (the definitions, for complex coordinates and prime places; \texttt{CovolumeLe y c} says that the Gram determinant has absolute value at most \(e^c\)); \lean{New.TwistedLattice.covolumeLe_of_normSqAt_le} (Theorem 1 (a)); \lean{New.TwistedLattice.CovolumeLe.norm_map_det_gram_le} (Lemma 5 (a) for automorphisms of \(\mathbb C\)); \lean{New.TwistedLattice.norm_det_mul_det_gram_le_one} and \lean{New.TwistedLattice.heightLe_pow_mul_det_gram} (Lemma 5 (b) and the bound \(2\delta\)); \lean{New.log_product_formula}, \lean{New.HeightLe.nonneg_of_one} and \lean{New.HeightLe.neg_le_of_norm_map_le} (Lemma 4 and the conclusion); \lean{New.TwistedLattice.covolume_add_index_nonneg} (the version with a twist for each prime. With the trivial twist at every prime and no completing vectors, the ratio \(Z(1)/Z(\xi_\iota)\) is \(1\) and its conclusion is Theorem 1 (b); this further needs the trivial twist to be allowed at every prime (hypothesis \lean{hθ}), \(y\) to be a basis of \(V\) (\lean{h_card}), and every \(\Theta_\xi\) to be injective (\lean{h_inj})).
+\item Liu, \emph{The Rhythm of Primes}, §7.1–7.4 (Proposition 7.4, Lemmas 7.10–7.12, Corollary 7.13, Theorem 7.14) and §2 (Theorem C from a twist for each prime).
+\item J. Hadamard, \emph{Résolution d'une question relative aux déterminants}, Bull. Sci. Math. 17 (1893); J. Neukirch, \emph{Algebraic Number Theory}, Springer (1999) (the product formula).
+\item M. O. Rubinstein, \emph{An outline of the shortened proof of the Riemann Hypothesis}, Hexagon 2611.01258v2: section ``Complex multiplication forces divisibility by the inert primes'' (the lemniscate model, the statement of Theorem 7, and the congruence of Proposition 6 (b), with its proof), section ``A Gaussian norm and the period'', section ``Why a single number fails'' (the primes \(p\equiv3\pmod4\) carry \(51.7\%\) of \(\log|A_{2001}|\)), and Appendix A.1. It attributes Theorem 7 to the next item.
+\item Rubinstein's guide to the case of \(\zeta\): \emph{The Alpöge–Claude proof of the Riemann hypothesis explained for the Riemann zeta function}, written by Claude Fable 5.2, Codex Astra 6.2 and Gemini Carbon at the behest of M. O. Rubinstein (version of 2026-11-21; the previous item cites Hexagon 2611.00832v1). The version of 2026-11-21 that this book holds gives, in §I.3, a numerical check for \(p\le31\), \(n\le201\) and the heuristic from formal groups, and in Part II, §2, proves a lower bound of the form \(a\,p/(p^2-1)-O(1+\log_pa)\) for a model series; this book has not checked a proof of Theorem 7 with the floor.
+\item A. Hurwitz, \emph{Über die Entwicklungskoeffizienten der lemniskatischen Funktionen}, Math. Ann. 51 (1899) (the coefficients of the lemniscatic functions).
+\end{itemize}}
+
+\Concepts{chebyshev-erdos-divisibility,stepanov-method,gram-determinant-squeeze}
