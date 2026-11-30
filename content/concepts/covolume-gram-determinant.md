@@ -48,7 +48,7 @@ e_1\wedge\dots\wedge e_n=e_1\wedge\dots\wedge e_k\wedge\bar e_{k+1}\wedge\dots\w
 
 ## 在本问题中的作用
 
-Gram 行列式是主不等式的中心量。[[gram-determinant-squeeze]] 与 [[twist-for-each-prime]] 沿用代码的叫法，把一族向量在每个共轭处的 Gram 行列式的对数的上界叫作“协体积”，它是本页协体积平方的对数。上界来自 (c) 的 Hadamard 不等式（[[hadamard-inequality]]）；下界来自整性与乘积公式。指数公式 (a) 在那里的形式是指标：把一族向量变成整向量所需矩阵的行列式的赋值，Gram 行列式因此乘上这个行列式与它的共轭（[[colength]]）。乘法性 (b) 的不等式形式（Fischer 不等式）给出补全一族向量的代价：协体积至多为 \(c\) 的一族补上 \(n'\) 个长度平方至多为 \(e^{b}\) 的向量，协体积至多为 \(c+n'b\)。在定理 B 的证明中，(a) 的阿代尔形式计算由有限阿代尔矩阵切出的格的协体积，而 (b) 与对偶合起来给出格与它的正交补之间的 Jacobi 恒等式（[[proof-of-theorem-b]]、[[dual-lattice]]）。
+Gram 行列式是主不等式的中心量。如 [[gram-determinant-squeeze]] 中那样（[[twist-for-each-prime]] 也是如此），一族向量“协体积至多为 \(c\)”是说它在每个共轭处的 Gram 行列式至多为 \(e^c\)：\(c\) 是本页协体积平方的对数的上界，不等于它。上界来自 (c) 的 Hadamard 不等式（[[hadamard-inequality]]）；下界来自整性与乘积公式。指数公式 (a) 在那里的形式是指标：“指标至多为 \(\delta\)”是说 \(\delta\) 是 \(\sum_\ell\delta_\ell\log\ell\) 的上界，其中在 \(\ell\) 之上的每个素理想处有一个把这一族变成整向量的矩阵，它的行列式的绝对值至少为 \(\ell^{-\delta_\ell}\)；\(\delta\) 同样不等于所界的量。Gram 行列式在这样的变换下乘上这个行列式与它的共轭（[[colength]]）。乘法性 (b) 的不等式形式（Fischer 不等式）给出补全一族向量的代价：协体积至多为 \(c\) 的一族补上 \(n'\) 个长度平方至多为 \(e^{b}\) 的向量，协体积至多为 \(c+n'b\)。在定理 B 的证明中，(a) 的阿代尔形式计算由有限阿代尔矩阵切出的格的协体积，而 (b) 与对偶合起来给出格与它的正交补之间的 Jacobi 恒等式（[[proof-of-theorem-b]]、[[dual-lattice]]）。
 
 ## 出处
 

@@ -61,7 +61,7 @@
 
 对 Dirichlet 特征 \(\chi\) 有同样的结论（[[l-nonvanishing-re-one]]），证明用 \(L(\sigma,\chi_0)^3L(\sigma+it,\chi)^4L(\sigma+2it,\chi^2)\)，\(\chi_0\) 是同模的主特征。论证在一种情形失效：\(\chi\) 是非主的实特征而 \(t=0\)，这时 \(\chi^2\) 是主特征，\(L(\sigma,\chi^2)\) 在 \(\sigma\to1\) 时有极点。\(L(1,\chi)\neq0\) 要用别的方法证明，它是 Dirichlet 素数定理的核心。主特征的 \(L\) 函数在 \(s=1\) 处是极点，不在讨论之列。
 
-在证明路线中，这条定理及其 Dirichlet 版本用在三处。[[smoothed-chebyshev-functions]]的定义与 Mellin 变换在 \(s=1\) 处的正则性要用 \(L(1,\chi)\neq0\)；[[windowed-landau-criterion]]要求 Mellin 变换在 \(\operatorname{Re}s>\theta\) 中的极点都满足 \(\operatorname{Re}\rho<1\)，这正是 \(\operatorname{Re}s\ge1\) 上没有零点；它也是末端推导所用的[[endgame-reduction]]之一，[[rh-from-right-half-plane]]用它和函数方程排除 \(\operatorname{Re}s\ge1\) 与 \(\operatorname{Re}s\le0\) 中的零点。
+在主线中，这条定理及其 Dirichlet 版本用在[[one-sided-criterion]]里：那里的函数 \(E_\psi\)（\(\psi\) 为主特征时是 \((s-1)L(s,\psi)\)，否则是 \(L(s,\psi)\)）在 \(\operatorname{Re}s\ge1\) 上没有零点，所以由它们的对数导数组成的 \(G_q\) 在 \(\operatorname{Re}s\ge1\) 上全纯。从半平面上不为零推出各条最终陈述的推导不用这条定理；反过来，临界线形式加上这条定理又给出半平面形式，所以这两种形式等价（[[endgame-reduction]]）。
 
 ## 出处
 

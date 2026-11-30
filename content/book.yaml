@@ -601,7 +601,6 @@ parts:
     title:
       zh: 最终陈述及其推导
       en: The final statements and their derivation
-    guide: endgame
     intro:
       zh: 形式化以五个 Lean 声明结束，它们的陈述是黎曼猜想（两个声明的陈述字面上相同）、一切 Dirichlet \(L\)函数在\(\operatorname{Re}s>\tfrac12\)上不为零，以及一切特征与本原特征的临界线陈述。本章证明其余各条都由半平面上不为零这一条经函数方程推出，用到的只有 Gamma 因子与 Euler 因子不为零、换级与本原特征的函数方程。半平面上不为零是路线声称证明的陈述，即单侧判据的推论 3。
       en: The formalization ends with five Lean declarations whose statements are the Riemann Hypothesis (two declarations with literally the same statement), the non-vanishing of every Dirichlet L-function on \(\operatorname{Re}s>\tfrac12\), and the critical-line statements for all characters and for primitive characters. This chapter proves that the others follow from the half-plane non-vanishing by the functional equation, using only the non-vanishing of Gamma and Euler factors, change of level and the functional equation of primitive characters. The half-plane non-vanishing is the statement that the route claims to prove, Corollary 3 of the one-sided criterion.

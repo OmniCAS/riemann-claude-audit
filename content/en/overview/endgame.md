@@ -30,7 +30,7 @@ Suppose that \(\zeta\) does not vanish on \(\operatorname{Re}s>\tfrac12\), \(s\n
 \[
 0=\zeta(s)=2(2\pi)^{-t}\,\Gamma(t)\cos\Bigl(\frac{\pi t}2\Bigr)\zeta(t).
 \]
-Since \(\operatorname{Re}t>\tfrac12\) and \(t\neq1\), neither \(\Gamma(t)\) nor \(\zeta(t)\) vanishes, so \(\cos(\pi t/2)=0\) and \(s=-2k\); the cases \(k<0\), \(k=0\) and \(k>0\) contradict \(\operatorname{Re}s<\tfrac12\), \(s\neq0\) and the exclusion of trivial zeros. Hence \(\operatorname{Re}s=\tfrac12\). Applying (ZF*) to the character modulo \(1\) gives (S1). A second proof and a numerical example are in [[rh-from-right-half-plane]].
+Since \(\operatorname{Re}t>\tfrac12\) and \(t\neq1\), neither \(\Gamma(t)\) nor \(\zeta(t)\) vanishes, so \(\cos(\pi t/2)=0\) and \(s=-2k\); the cases \(k<0\), \(k=0\) and \(k>0\) contradict \(\operatorname{Re}s<\tfrac12\), \(s\neq0\) and the exclusion of trivial zeros. Hence \(\operatorname{Re}s=\tfrac12\). Applying (ZF*) to the character modulo \(1\) gives (S1). Another proof, through the completed \(\Lambda=\Gamma_{\mathbb R}\zeta\), and numerical examples at \(s=-2\) and \(s=0\) are in [[endgame-reduction]].
 
 ## The critical line
 

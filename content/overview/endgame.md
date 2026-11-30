@@ -30,7 +30,7 @@
 \[
 0=\zeta(s)=2(2\pi)^{-t}\,\Gamma(t)\cos\Bigl(\frac{\pi t}2\Bigr)\zeta(t).
 \]
-因为 \(\operatorname{Re}t>\tfrac12\) 且 \(t\neq1\)，\(\Gamma(t)\) 与 \(\zeta(t)\) 都不为零，所以 \(\cos(\pi t/2)=0\)，\(s=-2k\)；\(k<0\)、\(k=0\)、\(k>0\) 分别与 \(\operatorname{Re}s<\tfrac12\)、\(s\neq0\) 与 \(s\) 不是平凡零点矛盾。所以 \(\operatorname{Re}s=\tfrac12\)。把 (ZF*) 用于模 \(1\) 的特征就得到 (S1)。第二个证明与数值例子见[[rh-from-right-half-plane]]。
+因为 \(\operatorname{Re}t>\tfrac12\) 且 \(t\neq1\)，\(\Gamma(t)\) 与 \(\zeta(t)\) 都不为零，所以 \(\cos(\pi t/2)=0\)，\(s=-2k\)；\(k<0\)、\(k=0\)、\(k>0\) 分别与 \(\operatorname{Re}s<\tfrac12\)、\(s\neq0\) 与 \(s\) 不是平凡零点矛盾。所以 \(\operatorname{Re}s=\tfrac12\)。把 (ZF*) 用于模 \(1\) 的特征就得到 (S1)。经由完备的 \(\Lambda=\Gamma_{\mathbb R}\zeta\) 的另一个证明，以及 \(s=-2\) 与 \(s=0\) 处的数值例子，见[[endgame-reduction]]。
 
 ## 临界线
 

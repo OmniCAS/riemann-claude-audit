@@ -29,7 +29,7 @@
 
 ## 在本问题中的作用
 
-主线以两种方式使用位。无穷位：\(E\) 的 \(f\) 个复位构成一个与 \((\mathbb Z/q_1)^\times\) 同构的群，权、a-位与 b-位都定义在它们上面（[[sizes-of-data]]）。有限位：证明的形式化版本不取定数域，而用素数 \(\ell\) 与同构 \(\iota\colon\mathbb C\simeq\overline{\mathbb Q}_\ell\) 组成的素位。\(\iota\) 限制到数域 \(F\subset\mathbb C\) 上，给出 \(F\) 在 \(\ell\) 之上的一个素理想，即满足 \(\|\iota(x)\|<1\) 的整数 \(x\) 组成的理想，并且延拓到这个素理想处的完备化上。高度与乘积公式都对素位写出，乘积公式的证明就是 (a) 用于一个代数数的范数（[[product-formula]]）。推论是单个数的“可除性不超过大小”：被 \(p^\nu\) 整除的非零代数整数，各共轭绝对值的几何平均至少是 \(p^\nu\)；[[gram-determinant-squeeze]] 的推论 2 把它推广到一族向量。在不分裂的素数与层素数处，复合提升的可除性通过一个嵌入 \(E\to\overline{\mathbb Q}_p\) 所诱导的素理想来读（[[valuation-non-split]]、[[valuation-at-level]]）。完备化也是阿代尔与局部–整体原理的出发点（[[adeles-ideles]]、[[hermitian-forms-local-global]]）。
+主线以两种方式使用位。无穷位：\(E\) 的 \(f\) 个复位构成一个与 \((\mathbb Z/q_1)^\times\) 同构的群，权、a-位与 b-位都定义在它们上面（[[sizes-of-data]]）。有限位：主线在素位 \(\iota\colon\mathbb C\simeq\overline{\mathbb Q}_\ell\) 处、而不是在素理想处读整性（[[product-formula]]）。素位是素数 \(\ell\) 与这样一个同构组成的对，不依赖于取定的数域；\(\iota\) 限制到数域 \(F\subset\mathbb C\) 上，给出 \(F\) 在 \(\ell\) 之上的一个素理想，即满足 \(\|\iota(x)\|<1\) 的整数 \(x\) 组成的理想，并且延拓到这个素理想处的完备化上。高度与乘积公式都对素位写出，乘积公式的证明就是 (a) 用于一个代数数的范数。推论是单个数的“可除性不超过大小”：被 \(p^\nu\) 整除的非零代数整数，各共轭绝对值的几何平均至少是 \(p^\nu\)；[[gram-determinant-squeeze]] 的推论 2 把它推广到一族向量。在不分裂的素数与层素数处，复合提升的可除性通过一个嵌入 \(E\to\overline{\mathbb Q}_p\) 所诱导的素理想来读（[[valuation-non-split]]、[[valuation-at-level]]）。完备化也是阿代尔与局部–整体原理的出发点（[[adeles-ideles]]、[[hermitian-forms-local-global]]）。
 
 ## 出处
 

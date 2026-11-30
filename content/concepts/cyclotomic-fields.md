@@ -28,7 +28,7 @@ U=\Bigl\{a\bmod112:\ a\equiv1\pmod{16},\ \Bigl(\frac a7\Bigr)=1\Bigr\},
 
 ## 在本问题中的作用
 
-主线的域 \(E=K(\zeta)\) 是 \(\mathbb Q(\zeta_{q_1d})\) 的子域，形状与上面的例子相同：\(q_1=q_0T\) 与 \(d\) 互素，\(q_1\) 阶分圆多项式在 \(K\) 上不可约，\(\operatorname{Gal}(E/K)\cong(\mathbb Z/q_1)^\times\)，类 \(a\) 对应 \(\zeta\mapsto\zeta^a\)；\(E\) 的单位根都是 \(\zeta\) 的幂（[[sizes-of-data]]）。所以不需要 Kronecker–Weber 定理：Galois 群、Frobenius 元与素数的分解都由定理 1 从 \((\mathbb Z/q_1)^\times\times\{\pm1\}\) 读出（[[prime-decomposition-e]]）。无穷位与 \((\mathbb Z/q_1)^\times\) 的元素一一对应，权按位在模 \(q_0\) 的类分配：a-位是类为 \(1\) 的位，b-位取自类为 \(-1\) 的位（[[sizes-of-data]]）。\(T\) 的素因子都整除 \(q_0\)，所以 \(\Phi_{q_1}(X)=\Phi_{q_0}(X^T)\)，\(f=\varphi(q_1)=T\varphi(q_0)\)，类为 \(1\) 的位恰有 \(T\) 个。惰性素数 \(p\) 是否例外，看某个位 \(-p^e\)（\(e\) 为奇数）是否为 a-位（[[exceptional-marked-primes]]）。
+主线的域 \(E=K(\zeta)\) 是 \(\mathbb Q(\zeta_{q_1d})\) 的子域，形状与上面的例子相同：\(q_1=q_0T\) 与 \(d\) 互素，\(q_1\) 阶分圆多项式在 \(K\) 上不可约，\(\operatorname{Gal}(E/K)\cong(\mathbb Z/q_1)^\times\)，类 \(a\) 对应 \(\zeta\mapsto\zeta^a\)；\(E\) 的单位根都是 \(\zeta\) 的幂（[[sizes-of-data]]）。所以不需要 Kronecker–Weber 定理：Galois 群、Frobenius 元与素数的分解都由定理 1 从 \((\mathbb Z/q_1)^\times\times\{\pm1\}\) 读出（[[prime-decomposition-e]]）。无穷位与 \((\mathbb Z/q_1)^\times\) 的元素一一对应，权按位在模 \(q_0\) 的类分配：a-位是类为 \(1\) 的位，b-位取自类为 \(-1\) 的位。\(T\) 的素因子都整除 \(q_0\)，所以 \(\Phi_{q_1}(X)=\Phi_{q_0}(X^T)\)，\(f=\varphi(q_1)=T\varphi(q_0)\)，类为 \(1\) 的位恰有 \(T\) 个。惰性素数 \(p\) 是例外的，只有当某个位 \(-p^e\)（\(e\) 为奇数）是 a-位。完整的条件是：\(p\not\equiv\pm1\pmod m\)（\(m\) 是提升的个数），并且 \(-p\) 在 \((\mathbb Z/q_0)^\times\) 中的阶 \(o\) 是奇数且至多为 \(\mathfrak r\)，\(\mathfrak r\) 是使 \(p^{\mathfrak r}\ge m\) 的最小整数。阶为奇数，等价于有奇数 \(e\) 使位 \(-p^e\) 的类为 \(1\)，此时可取 \(e=o\)（[[exceptional-marked-primes]]）。
 
 ## 出处
 

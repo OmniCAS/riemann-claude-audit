@@ -4,7 +4,7 @@ These ten pages are for readers who already know the background. They explain th
 
 The code states two theorems in Lean: \(\zeta(s)\neq0\) for \(\operatorname{Re}s>\tfrac12\), \(s\neq1\); and, for every Dirichlet character \(\chi\), \(L(s,\chi)\neq0\) for \(\operatorname{Re}s>\tfrac12\) whenever \(\chi\) is non-principal or \(s\neq1\). Third parties report that the archive compiles with only the three standard axioms and that independently implemented kernels accept its proofs.
 
-This book has certified with a comparator only the endgame: the derivation of the five final theorems from the half-plane statement (ZF*) for all Dirichlet characters, using ten standard facts from Mathlib. The equivalence of (ZF*) with the statement (ZF) for primitive characters rests on the non-vanishing of the extra Euler factors of imprimitive characters; it is classical and lies outside that comparator check ([[endgame-reduction]]).
+The endgame derives the other final statements from the half-plane non-vanishing statement for all Dirichlet characters, using only the functional equation, the non-vanishing of Gamma and Euler factors, and change of level; the book gives its complete proof ([[endgame-reduction]]).
 
 The rest of the argument exists in two forms: about 175,000 Lean files, and several written reconstructions, namely the main-line paper, the zeta-case guide, the code-map guide, the long exposition, the attribution note and the architecture guide. Each reads part of the code and none reads all of it; all were written with AI assistance, and none has been reviewed. No human-reviewed proof exists ([[no-human-proof]]). Nothing on these pages says that the Riemann Hypothesis or the generalised Riemann Hypothesis has a proof: the route claims them, and the claim rests on Lean proofs accepted by machines whose mathematics has not yet been written out and checked in full by people.
 
@@ -19,11 +19,11 @@ The reader is assumed to know the explicit formula, Landau's theorem, Stepanov's
 A status mark on these pages is always the status of the page of the text that treats the same statement, so the reader sees the same label in both places. In detail:
 
 - A classical result is marked {{status:classical}}.
-- A statement proved in full in the book carries the status of its page in the text, usually {{status:classical}} or {{status:reconstruction}}.
-- A statement that is stated and used in the code, with an incomplete written reconstruction, also carries the status of its page in the text. For example, [[sha-window-bound-v]] is marked {{status:statement}}; the integrality of the corrected kernels at inert primes, the seesaw identities along the chain, the covolume bound and the near-orthogonality are marked {{status:reconstruction}}; [[window-inequality]] and [[zf-statement]] are marked {{status:statement}}: their Lean proofs have been checked by others with independent kernels, but their written proofs are incomplete. A statement with no page in the text yet is marked {{status:statement}}; a definition of the code, such as the lift formula of the chain, is marked {{status:definition}}.
+- A statement proved in full in the book carries the status of its page in the text, usually {{status:classical}}, {{status:reconstruction}} or {{status:proof}}. For example, the derivation of the other final statements from the half-plane statement, [[endgame-reduction]], is marked {{status:proof}}; the half-plane statement itself remains a claim of the route.
+- A statement that is stated and used in the code, with an incomplete written reconstruction, also carries the status of its page in the text. For example, [[sha-window-bound-v]] is marked {{status:statement}}; the integrality of the corrected kernels at inert primes, the seesaw identities along the chain, the covolume bound and the near-orthogonality are marked {{status:reconstruction}}. A statement with no page in the text yet is marked {{status:statement}}; a definition of the code, such as the lift formula of the chain, is marked {{status:definition}}.
 - Explanations and heuristics carry no mark, and the text says so in words. Reports of what the various texts say carry no mark. Statements outside the dependency closure of the final theorems carry no mark either, for example the \(K\)-theory bound in [what the mechanism gives](#/expert-gives): no check of the final theorems covers them.
 
-Each label means what it means on the rest of the site. refers to machine checks reported by others, such as the build, kernel replay and independent checkers, which we have not reproduced; it says that the Lean kernel accepts the proof, not that anyone has understood its mathematics. {{status:reconstruction}} means that a written reconstruction gives the argument for the step; these reconstructions, including the proofs written out in this book, have not been reviewed by a person. appears only on the endgame and refers to our own comparator run. In order of strength of evidence the site's statuses are certified, third-party machine check, code review, text reconstruction, not traced ([status labels](#/statuses)). A mark qualifies its own statement only; a conclusion is no more reliable than the weakest step it uses.
+Each label means what it means on the rest of the site. refers to machine checks reported by others, such as the build, kernel replay and independent checkers, which we have not reproduced; it says that the Lean kernel accepts the proof, not that anyone has understood its mathematics. {{status:reconstruction}} means that a written reconstruction gives the argument for the step; these reconstructions, including the proofs written out in this book, have not been reviewed by a person. In order of strength of evidence the site's statuses are third-party machine check, code review, text reconstruction, not traced ([status labels](#/statuses)). A mark qualifies its own statement only; a conclusion is no more reliable than the weakest step it uses.
 
 ## Plan
 
@@ -42,8 +42,8 @@ Appendix A: [a check of the Hexagon preprint](#/expert-hexagon), a short proof o
 
 - The whole argument in one chapter: [the idea of the proof](#/book/g-idea), starting from [[argument-architecture]].
 - What is claimed, and the final statements: [the claim and the checks](#/book/g-claim), [the five final statements](#/book/s-statements).
-- The endgame and its certification: [the endgame](#/book/s-endgame), [[endgame-reduction]].
-- How far the checks by others have got: [the state of verification](#/book/ap-status), and the guides [third-party checks](#/third-party), [the state of verification](#/verification-status) and [our comparator check](#/our-check).
+- The endgame: [the final statements and their derivation](#/book/s-endgame), [[endgame-reduction]].
+- How far the checks by others have got: [the state of verification](#/book/ap-status), and the guides [third-party checks](#/third-party) and [the state of verification](#/verification-status).
 - The reconstructions compared: [the texts compared](#/book/ap-comparison).
 
 ## Sources
@@ -51,5 +51,5 @@ Appendix A: [a check of the Hexagon preprint](#/expert-hexagon), a short proof o
 - Announcement (alpoge-remark): the statements of the final theorems, and the description of the argument as a descendant of Stepanov's method.
 - Archive (alpoge-lean-archive): the five final theorems; the number of files is on [the directory-level import graph](#/code-graph).
 - Written reconstructions: main-line paper (paper-adriazola-route), zeta-case guide (paper-rubinstein-zeta), code-map guide (paper-jaswal-zenodo), long exposition (paper-kramer-unpacking), attribution note (paper-zhang-ihes), architecture guide (paper-naskrecki-guide); their scope is described in the [papers](#/papers).
-- Scope and dates of the machine checks: [third-party checks](#/third-party), [the state of verification](#/verification-status); the certification of the endgame: [our comparator check](#/our-check).
+- Scope and dates of the machine checks: [third-party checks](#/third-party), [the state of verification](#/verification-status).
 - Status marks: each is taken from the status of the concept page of the text that treats the same statement; the definitions and the order of strength of the statuses are on [status labels](#/statuses).

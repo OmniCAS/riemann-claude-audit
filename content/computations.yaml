@@ -40,7 +40,7 @@ computations:
   scale: \(\zeta\) 与模 3 到 13 的全部 37 个非平凡本原特征，共 38 个函数；每个方盒的高度范围是 \([-30,30]\)；边界上共计算了 227,088 个函数值。
   method: 辐角原理：沿方盒的边界追踪 \(\arg f\)，绕数就是盒中零点的个数；\(\zeta\) 取 \(f(s)=(s-1)\zeta(s)\) 以去掉极点。步长自适应，保证每一步辐角的变化小于 0.4，并记录边界上 \(|f|\) 的最小值。作为对照，同一个程序在包含临界线的方盒 \([0.49,3]\times[-30,30]\) 中数出线上的零点，说明它确实看得见零点。mpmath，15 位有效数字。
   result: 38 个函数在 \([0.51,3]\times[-30,30]\) 中的零点个数全是 0，绕数离最近整数的距离不超过 \(6\times10^{-14}\)。包含临界线的方盒中共数出 998 个零点：\(\zeta\) 是 6 个（\(\pm14.13\)、\(\pm21.02\)、\(\pm25.01\)），各个 \(L\) 函数在 16 到 31 个之间。边界上 \(|f|\) 的最小值约为 0.011。
-  meaning: 这是开发的深部陈述（[[endgame-reduction]]：\(\operatorname{Re}s>\tfrac12\) 中不为零）在有限方盒中的数值样本。盒子之外的高度、\(0.5<\operatorname{Re}s<0.51\) 的窄条和更大的模数都没有覆盖。它让陈述的含义具体化，不检验开发的任何一步，也不是 GRH 的证据：这个范围内的 GRH 早已被严格的计算验证过。
+  meaning: 这是 Dirichlet \(L\) 函数在 \(\operatorname{Re}s>\tfrac12\) 上不为零这一陈述（[[endgame-reduction]] 中的 (S2)）在有限方盒中的数值样本。盒子之外的高度、\(0.5<\operatorname{Re}s<0.51\) 的窄条和更大的模数都没有覆盖。它让陈述的含义具体化，不检验主线的任何一步，也不是 GRH 的证据：这个范围内的 GRH 早已被严格的计算验证过。
   script: uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/dirichlet_checks.py boxes 13 30
   output: scripts/computations/out/dirichlet_boxes.txt
   figure: figures/l-functions-line.svg
@@ -48,12 +48,12 @@ computations:
   concepts: [grh-dirichlet, endgame-reduction, dirichlet-l-function]
 - id: landau-toy
   part: part-reduction
-  title: 带窗口 Landau 判据的玩具例子：实零点 \(s=\tfrac34\)
+  title: Landau 定理的玩具例子：实零点 \(s=\tfrac34\)
   claim: 对 \(f(s)=1-2^{3/4-s}\)，\(G_f(x)=\log2\bigl(\sum_{k\ge1,\,2^k\le x}2^{3k/4}+x\sum_{2^k>x}2^{-k/4}\bigr)\) 处处为正；\(G_f(x)/x^{3/4}\) 在 \(\log_2x\) 上（渐近地）以 1 为周期，取值在 5.31 与 5.37 之间，平均值是实零点处的留数 \(1/(\tfrac34\cdot\tfrac14)=\tfrac{16}3\)。
   scale: 一个周期 \([2^{40},2^{41}]\)，在 \(\log_2x\) 上取 200,000 步；闭式与定义式在 3 个点上对照。
   method: 按定义 \(G_f(x)=\sum_{n\le x}b_n(x/n-1)+x\,\tfrac{f'}{f}(1)\)（\(-f'/f(s)=\sum_kb_{2^k}2^{-ks}\)，\(b_{2^k}=-2^{3k/4}\log2\)）直接求和，与闭式比较；在一个周期上用梯形法求 \(\log_2x\) 上的平均值。双精度浮点。
   result: 闭式与定义式一致（相对差小于 \(10^{-14}\)）。最小值 5.313387，最大值 5.373232，平均值 5.333333，与 \(16/3\) 相符；处处为正。
-  meaning: 系数 \(b_n\) 全是负的，\(G_f\) 却处处为正并且像 \(x^{3/4}\) 那样增长：起作用的是实零点处留数的符号，不是系数的符号（[[windowed-landau-criterion]]）。所以对任何 \(\theta<\tfrac34\)，上界 \(G_f(x)\le Cx^\theta\) 在足够远的每个窗口上都不成立，与判据一致。这是对 [[windowed-landau-criterion]] 一页中例子的数值核对。
+  meaning: 系数 \(b_n\) 全是负的，\(G_f\) 却处处为正并且像 \(x^{3/4}\) 那样增长：起作用的是实零点处留数的符号，不是系数的符号。用 Landau 定理的语言（[[landau-nonnegative-coefficients]]）：\(-f'/f\) 的系数同号，收敛横坐标是 \(\tfrac34\)，实点 \(s=\tfrac34\) 是它的奇点，即 \(f\) 的实零点；\(G_f\) 的增长阶 \(x^{3/4}\) 来自这一点，\(G_f(x)/x^{3/4}\) 的平均值是这一点的留数，\(\log_2x\) 上的周期性来自同一条竖线上的复零点 \(\tfrac34+2\pi ik/\log2\)。所以对任何 \(\theta<\tfrac34\)，上界 \(G_f(x)\le Cx^\theta\) 对充分大的 \(x\) 都不成立。
   script: python3 -I scripts/computations/landau_toy.py
   output: scripts/computations/out/landau_toy.txt
   figure: figures/landau-toy.svg
@@ -131,7 +131,7 @@ computations:
   scale: \(3\le D\le2000\) 的全部 611 个基本判别式 \(-D\)；其中 \(D\equiv3\pmod4\) 的素数全部检查类数的奇偶；\(D\le100\) 的这类素数给出 \(L'/L(1,\chi)\)。
   method: \(h(-D)\) 由约化二元二次型精确计数。\(L(1,\chi)=-\tfrac1D\sum_{a=1}^{D}\chi(a)\,\psi(a/D)\)（\(\psi\) 是双 \(\Gamma\) 函数）与 \(L'(1,\chi)=-\log D\cdot L(1,\chi)-\tfrac1D\sum_a\chi(a)\gamma_1(a/D)\)（\(\gamma_1\) 是广义 Stieltjes 常数，来自 Hurwitz \(\zeta\) 在 \(s=1\) 的 Laurent 展开）用 mpmath 以 25 位有效数字计算；对 \(D=23\) 再与级数 \(\sum_{n\le2\cdot10^6}\chi(n)/n\) 的部分和对照。
   result: \(L(1,\chi_{-D})\) 与 \(2\pi h/(w\sqrt D)\) 的最大相对差是 \(6\times10^{-26}\)，611 个都相符。\(D\equiv3\pmod4\) 的素数 \(D>3\) 的类数全是奇数。类数为 1 的恰好是 \(D=3,4,7,8,11,19,43,67,163\)；范围内最大的类数是 \(h(-1991)=56\)。\(D=23\)（\(h=3\)）：公式给出 \(L(1,\chi)=1.96520205\)，级数到 \(2\cdot10^6\) 的部分和是 \(1.96520255\)，差 \(5\times10^{-7}\) 是截断的尾项。\(L'/L(1,\chi)\) 例如 \(d=7\) 时 \(0.01564\)、\(d=23\) 时 \(-0.42212\)；用 Stieltjes 常数的公式与中心差分在 \(D=43\) 上相差 \(2\times10^{-14}\)。
-  meaning: 第二部到第八部的宿主域是虚二次域与 CM 域，\(L(1,\chi)\)、类数与周期通过这个公式联系在一起（[[quadratic-character-field]]）。下一项的惰性素数恒等式中出现的常数 \(L'/L(1,\chi)\) 也在这里给出数值。
+  meaning: 虚二次域的 \(L(1,\chi)\)、类数与 CM 周期通过这个公式联系在一起（[[quadratic-character-field]]）；主线的基本域 \(K=\mathbb Q(\sqrt{-d})\) 就是这样的域，\(d\equiv3\pmod4\) 是素数。常数 \(L'/L(1,\chi)\) 也在这里给出数值，它出现在 CM 周期的类平均中（[计算一栏中 CM 周期的类平均一项](#/computations?at=cm-period)）。
   script: uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/class_numbers.py 2000
   output: scripts/computations/out/class_numbers.txt
   concepts: [quadratic-character-field, dirichlet-unit-theorem, dirichlet-character]
@@ -142,7 +142,7 @@ computations:
   scale: 十二个素数 \(d=7,11,19,23,31,43,47,59,67,71,79,83\)，类数 \(1\) 到 \(7\)。
   method: 枚举约化二次型；\(\eta(\tau)=q^{1/24}\prod(1-q^n)\) 用 mpmath 的 \(q\)-Pochhammer 符号计算；\(L(1,\chi)\) 与 \(L'(1,\chi)\) 由 Hurwitz zeta 函数在 \(s=1\) 处的 Laurent 展开（双伽马函数与第一个广义 Stieltjes 常数）计算。30 位有效数字。
   result: 十二个 \(d\) 中两边之差都不超过 \(9\times10^{-31}\)，类数公式也都相符。例如 \(d=7\)：两边都是 \(1.4265019667895\)，\(\frac{L'}L(1,\chi_{-7})=0.01563569\)；\(d=23\)（\(h=3\)）：两边都是 \(1.26946657138475\)；\(d=71\)（\(h=7\)）：两边都是 \(1.06632805373476\)。
-  meaning: 这是 Kronecker 第一极限公式在理想类上的平均，[[main-term-cancellation]] 给出它的证明。它说明大小一侧的 CM 周期中恰好含有 \(-\frac{L'}L(1,\chi_{-d})\)，与可除性一侧[[inert-prime-identity]]主项中的 \(+\frac{L'}L(1,\chi_{-d})\) 相消；这是经典恒等式，计算只核对式子与常数。
+  meaning: 这是 Kronecker 第一极限公式在理想类上的平均，即 [[chowla-selberg-formula]] 中的类平均恒等式。数值表明，CM 周期 \(4\pi\operatorname{Im}\tau\,|\eta(\tau)|^4\) 的对数的类平均恰好含有 \(-\frac{L'}L(1,\chi_{-d})\)，其余部分是 \(\gamma+\log\frac{2\pi}{\sqrt d}\)；这是经典恒等式，计算只核对式子与常数。
   script: uv run --offline --no-project --with mpmath==1.3.0 python3 -I scripts/computations/cm_period.py
   output: scripts/computations/out/cm_period.txt
   concepts: [main-inequality, chowla-selberg-formula, cm-mean-period, quadratic-character-field]

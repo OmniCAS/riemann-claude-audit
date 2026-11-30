@@ -352,7 +352,7 @@ concepts:
   total-remainder:
     summary: The definitions of the prime sums \(s_{\mathrm{fin}}\), the size \(s_\infty\) of a derivative, the main amount \(h=mk\,h_{\mathrm{dir}}\) and the remainder \(\mathrm{rem}\); proofs of \(0\le s_{\mathrm{fin}}(y,\tau)\le y\log b\), \(20j\log b\le s_\infty(j)\le25j\log b\), \(b\,\#\Phi_a\le h_{\mathrm{dir}}\le25fb\log b\) and \(h\ge x^4fa\), and of the identities used to write the remainder through prime remainders (Proposition 2 of the page on the one-sided bound).
   number-field:
-    summary: A number field is a finite extension of \(\mathbb{Q}\), and its degree and the numbers \((r_1,r_2)\) of real and complex place pairs are its most basic invariants.
+    summary: A number field is a finite extension of \(\mathbb{Q}\), and its degree and the numbers \((r_1,r_2)\) of real embeddings and pairs of complex embeddings are its most basic invariants.
   ring-of-integers:
     summary: The ring of integers \(O_K\) of a number field is a Dedekind domain, in which non-zero ideals factor uniquely into products of prime ideals.
   discriminant-different:

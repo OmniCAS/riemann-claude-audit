@@ -34,11 +34,11 @@
 
 ## 在本问题中的作用
 
-主线在三处用到整数环。其一是生成元：\(\mathcal O_K=\mathbb Z\bigl[\tfrac{1+\sqrt{-d}}2\bigr]\)，\(\mathcal O_E=\mathcal O_K[\zeta]=\mathbb Z\bigl[\tfrac{1+\sqrt{-d}}2,\zeta\bigr]\)。所以从 \(\mathcal O_E\) 到奇特征 \(p\) 的环的同态由 \(\zeta\) 与 \(\sqrt{-d}\) 的像决定，素数在 \(E\) 中的分解与 Frobenius 元由此算出（[[prime-decomposition-e]]）。其二是理想的唯一分解与类群有限：数据中的素数 \(p_i\equiv1\pmod{q_2^2}\) 在 \(K\) 中分裂，\(p_i\mathcal O_K=I_i\bar I_i\)；在 \(h_K+1\) 个这样的素数中有两个 \(I_i,I_j\) 同类，于是 \(I_i\bar I_j\) 是主理想，它的生成元 \(\bar\pi_M\) 满足 \(\pi_M\bar\pi_M=p_ip_j\)，这就是 \(M=p_0p_1\)（[[existence-of-data]]）。其三是整性：坐标在整数环中的一族线性无关向量指标为 \(0\)，它的 Gram 行列式是非零代数整数，范数的绝对值至少为 \(1\)（[[gram-determinant-squeeze]]）。证明的形式化版本不在素理想处、而在同构 \(\iota\colon\mathbb C\simeq\overline{\mathbb Q}_\ell\) 下读整性，\(\mathcal O_{\mathfrak p}\) 换成 \(\iota\) 的赋值环（[[product-formula]]）。
+主线在三处用到整数环。其一是生成元：\(\mathcal O_K=\mathbb Z\bigl[\tfrac{1+\sqrt{-d}}2\bigr]\)，\(\mathcal O_E=\mathcal O_K[\zeta]=\mathbb Z\bigl[\tfrac{1+\sqrt{-d}}2,\zeta\bigr]\)。所以从 \(\mathcal O_E\) 到奇特征 \(p\) 的环的同态由 \(\zeta\) 与 \(\sqrt{-d}\) 的像决定，素数在 \(E\) 中的分解与 Frobenius 元由此算出（[[prime-decomposition-e]]）。其二是理想的唯一分解与类群有限：数据中的素数 \(p_i\equiv1\pmod{q_2^2}\) 在 \(K\) 中分裂，\(p_i\mathcal O_K=I_i\bar I_i\)；在 \(h_K+1\) 个这样的素数中有两个 \(I_i,I_j\) 同类，于是 \(I_i\bar I_j\) 是主理想，它的生成元 \(\bar\pi_M\) 满足 \(\pi_M\bar\pi_M=p_ip_j\)，这就是 \(M=p_0p_1\)（[[existence-of-data]]）。其三是整性：坐标在整数环中的一族线性无关向量指标为 \(0\)，它的 Gram 行列式是非零代数整数，范数的绝对值至少为 \(1\)（[[gram-determinant-squeeze]]）。主线在素位 \(\iota\colon\mathbb C\simeq\overline{\mathbb Q}_\ell\) 处、而不是在素理想处读整性（[[product-formula]]）。
 
 ## 出处
 
 - Neukirch 1999；Samuel 1970（整数环、Dedekind 整环、理想的唯一分解、Steinitz 定理）。
 - Mathlib：`NumberField.RingOfIntegers`、`IsDedekindDomain`、`Ideal.absNorm`、`NumberField.classNumber`。
 - Lean，在提交 `72fead10` 处对照：`New.QuadField.different_eq_span_and_adjoin_betaK`（\(\mathcal O_K=\mathbb Z[\tfrac{1+\sqrt{-d}}2]\)，在 `Lib/General/NumberTheory/ImaginaryQuadraticField.lean`）；`New.Parameters.differentIdeal_eq_span_and_adjoin_eq_top` 与 `New.Parameters.adjoin_betaKInE_zetaInt_eq_top`（\(\mathcal O_E=\mathcal O_K[\zeta]=\mathbb Z[\beta_K,\zeta]\)）、`New.Parameters.ringHom_ext_zetaInt_betaKInE`，在 `New/Derivatives/Field/PrimeDecomposition.lean`；`New.Parameters.exists_prime_pair_norm` 与 `New.exists_ne_isPrincipal_mul`（类的鸽笼论证，在 `New/Reduction/Data/Existence.lean`）。
-- Liu，*The Rhythm of Primes*，§8.5，引理 8.12，第 33 页；§10.1，命题 10.1，第 40 页；§10.2，引理 10.4，第 41 页。
+- Liu，*The Rhythm of Primes*，§7.1，定义 7.1（素位），第 24 页；§8.5，引理 8.12，第 33 页；§10.1，命题 10.1，第 40 页；§10.2，引理 10.4，第 41 页。

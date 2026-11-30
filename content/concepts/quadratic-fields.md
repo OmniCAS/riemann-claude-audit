@@ -26,7 +26,7 @@
 
 ## 在本问题中的作用
 
-证明路线的基本域是 \(K=\mathbb Q(\sqrt{-d})\)，\(d\) 是满足 \(d\equiv q_0/2-1\pmod{q_0}\) 的素数，\(18480\mid q_0\)（[[sizes-of-data]]）。由 \(16\mid q_0\) 得 \(d\equiv7\pmod8\)，所以 \(-d\equiv1\pmod8\) 是基本判别式，\(\mathcal O_K=\mathbb Z\bigl[\tfrac{1+\sqrt{-d}}2\bigr]\)，差分是 \((\sqrt{-d})\)，单位只有 \(\pm1\)，唯一分歧的素数是 \(d\)，而 \(2\) 分裂。\(K\) 的二次特征 \(\chi_K\) 就是 Legendre 符号 \((\cdot/d)\)（[[quadratic-reciprocity]]）。素数和的权 \(1-\chi_K(n)\) 只在不分裂的素数（即惰性的素数与 \(d\)）的幂处不为零；整除 \(q_0\) 的素数都在 \(K\) 中分裂，所以不分裂的素数都不小于 \(13\)（[[one-sided-criterion]]、[[total-remainder]]）。数据中的素数 \(p_0,p_1\equiv1\pmod{q_2^2}\) 在 \(K\) 中分裂，类群上的鸽笼论证使 \(M=p_0p_1\) 成为 \(\mathcal O_K\) 中一个元素的范数 \(\pi_M\bar\pi_M\)（[[existence-of-data]]）。以 \(\mathcal O_K\) 为复乘的椭圆曲线的周期经 Chowla–Selberg 公式进入数 \(\Omega\)（[[chowla-selberg-formula]]）。
+主线的基本域是 \(K=\mathbb Q(\sqrt{-d})\)，\(d\) 是满足 \(d\equiv q_0/2-1\pmod{q_0}\) 的素数，\(18480\mid q_0\)（[[sizes-of-data]]）。由 \(16\mid q_0\) 得 \(d\equiv7\pmod8\)，所以 \(-d\equiv1\pmod8\) 是基本判别式，\(\mathcal O_K=\mathbb Z\bigl[\tfrac{1+\sqrt{-d}}2\bigr]\)，差分是 \((\sqrt{-d})\)，单位只有 \(\pm1\)，唯一分歧的素数是 \(d\)，而 \(2\) 分裂。\(K\) 的二次特征 \(\chi_K\) 就是 Legendre 符号 \((\cdot/d)\)（[[quadratic-reciprocity]]）。素数和的权 \(1-\chi_K(n)\) 只在不分裂的素数（即惰性的素数与 \(d\)）的幂处不为零；整除 \(q_0\) 的素数都在 \(K\) 中分裂，所以不分裂的素数都不小于 \(13\)（[[one-sided-criterion]]、[[total-remainder]]）。数据中的素数 \(p_0,p_1\equiv1\pmod{q_2^2}\) 在 \(K\) 中分裂，类群上的鸽笼论证使 \(M=p_0p_1\) 成为 \(\mathcal O_K\) 中一个元素的范数 \(\pi_M\bar\pi_M\)（[[existence-of-data]]）。以 \(\mathcal O_K\) 为复乘的椭圆曲线的周期经 Chowla–Selberg 公式进入数 \(\Omega\)（[[chowla-selberg-formula]]）。
 
 ## 出处
 

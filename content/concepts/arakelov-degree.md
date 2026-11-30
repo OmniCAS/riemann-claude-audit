@@ -42,14 +42,14 @@
 
 ## 在本问题中的作用
 
-主线不用 Arakelov 次数这个名字，而用两个数：一族向量在每个共轭处的 Gram 行列式的对数的上界 \(c\)（代码叫它协体积），与把它们变成整向量所需矩阵的行列式的赋值 \(\delta\)（指标）。它们与次数的关系如下。设 \(F\) 是数域，复共轭与 \(F\) 的每个嵌入交换，\(G\) 是正定的整对称矩阵，\(v_1,\dots,v_n\in F^N\) 线性无关，\(\overline S\) 是 \(S=\bigoplus_i\mathcal O_Fv_i\) 配以 \(\|x\|_\sigma^2={}^t\overline{\sigma x}\,G\,\sigma x\)。由定义，\(\widehat{\deg}\,\overline S=-\tfrac12\sum_\sigma\log\operatorname{Gram}(\sigma v)\)。[[gram-determinant-squeeze]] 中定理 1 (b) 的证明给出 \(\sum_\sigma\log\operatorname{Gram}(\sigma v)\ge-2[F:\mathbb Q]\,\delta\)，即
+主线不用 Arakelov 次数这个名字，而用两个界，叫法如 [[gram-determinant-squeeze]]。协体积的界 \(c\) 是一族向量在每个共轭处的 Gram 行列式的对数的上界，即协体积平方的对数的上界。指标的界 \(\delta\) 是 \(\sum_\ell\delta_\ell\log\ell\) 的上界，其中 \(\delta_\ell\ge0\)，并且在 \(\ell\) 之上的每个素理想处有一个把这一族变成整向量的矩阵，它的行列式的绝对值至少为 \(\ell^{-\delta_\ell}\)。两者都只是上界，不等于所界的量。它们与次数的关系如下。设 \(F\) 是数域，复共轭与 \(F\) 的每个嵌入交换，\(G\) 是正定的整对称矩阵，\(v_1,\dots,v_n\in F^N\) 线性无关，\(\overline S\) 是 \(S=\bigoplus_i\mathcal O_Fv_i\) 配以 \(\|x\|_\sigma^2={}^t\overline{\sigma x}\,G\,\sigma x\)。由定义，\(\widehat{\deg}\,\overline S=-\tfrac12\sum_\sigma\log\operatorname{Gram}(\sigma v)\)。那里定理 1 (b) 的证明给出 \(\sum_\sigma\log\operatorname{Gram}(\sigma v)\ge-2[F:\mathbb Q]\,\delta\)，即
 \[
 \frac{\widehat{\deg}\,\overline S}{[F:\mathbb Q]}\le\delta ,
 \]
-规范化次数不超过指标；再用 \(\operatorname{Gram}(\sigma v)\le e^c\) 就是 \(c+2\delta\ge0\)。指标为 \(0\) 时，这就是整 Hermite 格的子模的次数不为正（[[hermitian-lattices]] 的命题 (b)）。主线不把它写成次数，因为在每个素数 \(\ell\) 处它换一个扭来读整性，扭过的映射与未扭的映射给出的不是同一个模上的度量（[[twist-for-each-prime]]）。
+规范化次数不超过 \(\delta\)；再用 \(\operatorname{Gram}(\sigma v)\le e^c\) 就是 \(c+2\delta\ge0\)。\(\delta=0\) 时，这就是整 Hermite 格的子模的次数不为正（[[hermitian-lattices]] 的命题 (b)）。主线不把它写成次数，因为在每个素数 \(\ell\) 处它换一个扭来读整性，扭过的映射与未扭的映射给出的不是同一个模上的度量（[[twist-for-each-prime]]）。
 
 ## 出处
 
 - Bost 1996；Gaudron 2008；Bost 2020（Arakelov 次数、可加性、对偶与限制标量）；Neukirch 1999（度量化的模与它们的次数）。
-- 主线的代码中没有 Arakelov 次数；上面所比较的是 `New.TwistedLattice.CovolumeLe`、`New.TwistedLattice.IndexLe` 与 `New.TwistedLattice.covolume_add_index_nonneg`（在 `New/Reduction/Lattices/TwistedLattice.lean`，提交 `72fead10`）。
-- Liu，*The Rhythm of Primes*，§7.3，定义 7.8 与推论 7.13，第 26–27 页。
+- 主线的代码中没有 Arakelov 次数；上面所比较的是 `New.TwistedLattice.CovolumeLe`、`New.TwistedLattice.IndexLe`（其中的 `e l` 即上文的 \(\delta_\ell\)）与 `New.TwistedLattice.covolume_add_index_nonneg`（在 `New/Reduction/Lattices/TwistedLattice.lean`，提交 `72fead10`）。
+- Liu，*The Rhythm of Primes*，§7.3，定义 7.8 与推论 7.13，第 26–27 页；定理 7.14（`New.TwistedLattice.covolume_add_index_nonneg`），第 28 页。

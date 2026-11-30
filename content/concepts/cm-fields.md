@@ -32,7 +32,7 @@ CM 域上可以谈 Hermite 型。设 \(a_1,\dots,a_n\in F\)，令 \(h(x,y)=\sum_
 
 ## 在本问题中的作用
 
-主线的域 \(E=K(\zeta)\) 嵌入 \(\mathbb Q(\zeta_{q_1d})\)，是全复的交换域，由命题 2 是 CM 域；它的复共轭把 \(\zeta\) 变成 \(\zeta^{-1}\)，把 \(\sqrt{-d}\) 变成 \(-\sqrt{-d}\)（[[cyclotomic-fields]]）。命题 1 在三处用到。其一，Gram 行列式的共轭：对坐标在 \(E\) 中的向量与有理的 Gram 矩阵，\(\sigma(\langle v_i,v_k\rangle)=\langle\sigma v_i,\sigma v_k\rangle\)，因为嵌入 \(\sigma\) 与复共轭交换（[[gram-determinant-squeeze]] 的引理 5）。其二，\(\mathrm U(1)\) 的特征：\(\mathrm U(1)(\mathbb A)\) 是 \(E\) 的阿代尔中满足 \(u\bar u=1\) 的元素，路线中的扭都是它的特征（[[sizes-of-data]]）。其三，Hermite 空间：\(X_j\)、\(Y_j\)、\(W_j\)、\(V_j\) 是 \(E/E^+\) 上的 Hermite 空间，其中 \(X_j\) 与 \(V_j\) 全正定，它们的酉群在 \(E^+\) 的每个实位上紧（[[spaces-x-y-w-v]]、[[definite-unitary-groups]]）。此外 \(E\) 含 \(5040\) 次本原单位根，所以 \(E/E^+\) 在一切有限位不分歧，\(|d_E|=d_{E^+}^2\)（[[local-fields]]）。
+主线的域 \(E=K(\zeta)\) 嵌入 \(\mathbb Q(\zeta_{q_1d})\)，是全复的交换域，由命题 2 是 CM 域；它的复共轭把 \(\zeta\) 变成 \(\zeta^{-1}\)，把 \(\sqrt{-d}\) 变成 \(-\sqrt{-d}\)（[[cyclotomic-fields]]）。命题 1 在三处用到。其一，Gram 行列式的共轭：对坐标在 \(E\) 中的向量与有理的 Gram 矩阵，\(\sigma(\langle v_i,v_k\rangle)=\langle\sigma v_i,\sigma v_k\rangle\)，因为嵌入 \(\sigma\) 与复共轭交换（[[gram-determinant-squeeze]] 的引理 5）。其二，\(\mathrm U(1)\) 的特征：\(\mathrm U(1)(\mathbb A)\) 是 \(E\) 的阿代尔中满足 \(u\bar u=1\) 的元素，主线中的扭都是它的特征（[[sizes-of-data]]）。其三，Hermite 空间：\(X_j\)、\(Y_j\)、\(W_j\)、\(V_j\) 是 \(E/E^+\) 上的 Hermite 空间，其中 \(X_j\) 与 \(V_j\) 全正定，它们的酉群在 \(E^+\) 的每个实位上紧（[[spaces-x-y-w-v]]、[[definite-unitary-groups]]）。此外 \(E\) 含 \(5040\) 次本原单位根，所以 \(E/E^+\) 在一切有限位不分歧，\(|d_E|=d_{E^+}^2\)（[[local-fields]]）。
 
 ## 出处
 

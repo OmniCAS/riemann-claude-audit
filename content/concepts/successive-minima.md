@@ -17,7 +17,7 @@
 \]
 其中的误差项夹在 \(n\log2-\log n!-\log\operatorname{vol}(B_n)\) 与 \(n\log2-\log\operatorname{vol}(B_n)\) 之间。
 
-命题（逐次极小与子格的次数）。对 \(1\le k\le n\)，令 \(D_k\) 是 \(\overline E\) 的秩为 \(k\) 的子格的次数 \(\widehat{\deg}=-\log\operatorname{covol}\) 的上确界（[[covolume-gram-determinant]]）。它能取到：秩为 \(k\) 的子格 \(F\) 的协体积是外幂 \(\Lambda^kE\) 这个格中一个非零向量的长度 \(\|f_1\wedge\dots\wedge f_k\|\)，而格中非零向量的长度构成离散集。则
+命题（逐次极小与子格的次数）。对 \(1\le k\le n\)，令 \(D_k\) 是 \(\overline E\) 的秩为 \(k\) 的子格的次数 \(\widehat{\deg}=-\log\operatorname{covol}\) 的上确界（[[covolume-gram-determinant]]）。它能取到：秩为 \(k\) 的子格 \(F\) 的协体积是外幂 \(\bigwedge^kE\) 这个格中一个非零向量的长度 \(\|f_1\wedge\dots\wedge f_k\|\)，而格中非零向量的长度构成离散集。则
 \[
 -\log\lambda_1-\dots-\log\lambda_k\;\le\;D_k\;\le\;-\log\lambda_1-\dots-\log\lambda_k+\log\frac{2^k}{\operatorname{vol}(B_k)} .
 \]
@@ -37,7 +37,7 @@ Gram 矩阵为 \(\begin{pmatrix}1&0.9\\0.9&1\end{pmatrix}\) 的秩 \(2\) 格：�
 
 ## 在本问题中的作用
 
-主线用到逐次极小的两种形式。其一，第一极小与短基：对 \(E\) 上带一个点的 Hermite 空间，格的第一极小（截断到 \(1\)）定义了阿代尔酉群上的高度，自守形式的缓增与速降都相对于它度量；在定号空间中格是整的，非零向量的 Hermite 范数是非零代数整数，第一极小等于 \(1\)，转移定理于是给出由短向量组成的基（[[dual-lattice]]、[[short-forms-span]]）。其二，Minkowski 第二定理的右边，以阿代尔的形式：对 \(\mathrm{GL}_n(\mathbb A_E)\) 的元素 \(y\) 所定义的格，有一组 \(E^n\) 的基，使 \(|\det y|\) 乘以各长度的 \(2f\) 次幂之积有只依赖于 \(f\)、\(n\) 与判别式的界；证明取逐次极小，再把第一定理用于一个不含非零格点的盒子。数域上的 Siegel 引理由此得到，并用于定理 B 的余项估计（[[siegel-lemma-number-fields]]、[[remaining-terms-bound]]）。
+主线用到逐次极小的两种形式。其一，第一极小与短向量：对 \(E\) 上带一个点的 Hermite 空间，格的第一极小（截断到 \(1\)）定义了阿代尔酉群上的高度，自守形式的缓增与速降都相对于它度量；在定号空间中格是整的，非零向量的 Hermite 范数是非零代数整数，第一极小等于 \(1\)，转移定理于是给出格中 \(n\) 个线性无关的短向量，它们是 \(E^n\) 的一组基，不一定是格的基（[[dual-lattice]]、[[short-forms-span]]）。其二，Minkowski 第二定理的右边，以阿代尔的形式：对 \(\mathrm{GL}_n(\mathbb A_E)\) 的元素 \(y\) 所定义的格，格中有 \(E^n\) 的一组基，使 \(|\det y|\) 乘以各长度的 \(2f\) 次幂之积有只依赖于 \(f\)、\(n\) 与判别式的界；证明取逐次极小，再把第一定理用于一个不含非零格点的盒子。数域上的 Siegel 引理由此得到，并用于定理 B 的余项估计（[[siegel-lemma-number-fields]]、[[remaining-terms-bound]]）。
 
 ## 出处
 

@@ -30,7 +30,7 @@ K\otimes_{\mathbb Q}\mathbb R\;\cong\;\mathbb R^{r_1}\times\mathbb C^{r_2}.
 
 ## 在本问题中的作用
 
-证明路线中的数域是 \(K=\mathbb Q(\sqrt{-d})\) 与 \(E=K(\zeta)\)，其中 \(\zeta\) 是 \(q_1\) 次本原单位根（[[quadratic-fields]]、[[cyclotomic-fields]]）。\(E\) 是次数为 \(2f\) 的全复域，\(f=\varphi(q_1)\)，签名是 \((0,f)\)。取定 \(E\) 在 \(K\) 上的一个嵌入 \(\iota_0\colon E\to\mathbb C\)：\(K\) 上的嵌入恰是 \(\iota_0\circ g\)（\(g\in\operatorname{Gal}(E/K)\)），每个复位恰含其中一个，所以 \(g\mapsto\iota_0\circ g\) 把 \(\operatorname{Gal}(E/K)\cong(\mathbb Z/q_1)^\times\) 一一地映到无穷位的集合上，无穷位因此成为一个群。在每个无穷位 \(v\) 取嵌入 \(\Phi_v=\iota_0\circ g_v\)；这些嵌入构成 \(E\) 的一个 CM 型（[[cm-fields]]），命题 (a) 的相对形式 \(\prod_v\Phi_v(y)=N_{E/K}(y)\) 成立。数据的权 \(\kappa\) 是无穷位上的函数，a-位是模 \(q_0\) 余 \(1\) 的那 \(T\) 个无穷位（[[sizes-of-data]]）。Gram 行列式的两边估计在每个嵌入处读数：上界在每个共轭处界住 Gram 行列式（[[gram-determinant-squeeze]]），而乘积公式的阿基米德一侧就是命题 (a)，用于一个代数数的范数（[[product-formula]]）。
+主线中的数域是 \(K=\mathbb Q(\sqrt{-d})\) 与 \(E=K(\zeta)\)，其中 \(\zeta\) 是 \(q_1\) 次本原单位根（[[quadratic-fields]]、[[cyclotomic-fields]]）。\(E\) 是次数为 \(2f\) 的全复域，\(f=\varphi(q_1)\)，签名是 \((0,f)\)。取定 \(E\) 在 \(K\) 上的一个嵌入 \(\iota_0\colon E\to\mathbb C\)：\(K\) 上的嵌入恰是 \(\iota_0\circ g\)（\(g\in\operatorname{Gal}(E/K)\)），每个复位恰含其中一个，所以 \(g\mapsto\iota_0\circ g\) 把 \(\operatorname{Gal}(E/K)\cong(\mathbb Z/q_1)^\times\) 一一地映到无穷位的集合上，无穷位因此成为一个群。在每个无穷位 \(v\) 取嵌入 \(\Phi_v=\iota_0\circ g_v\)；这些嵌入构成 \(E\) 的一个 CM 型（[[cm-fields]]），命题 (a) 的相对形式 \(\prod_v\Phi_v(y)=N_{E/K}(y)\) 成立。数据的权 \(\kappa\) 是无穷位上的函数，a-位是模 \(q_0\) 余 \(1\) 的那 \(T\) 个无穷位（[[sizes-of-data]]）。Gram 行列式的两边估计在每个嵌入处读数：上界在每个共轭处界住 Gram 行列式（[[gram-determinant-squeeze]]），而乘积公式的阿基米德一侧就是命题 (a)，用于一个代数数的范数（[[product-formula]]）。
 
 ## 出处
 

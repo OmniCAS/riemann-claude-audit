@@ -41,10 +41,10 @@ E^\vee=\{y\in E_{\mathbb R}:\ \langle y,x\rangle\in\mathbb Z\ \text{对一切}\ 
 
 ## 在本问题中的作用
 
-主线在三处用到对偶格。其一，(d) 的一个弱形式：若 \(m\) 维 Euclid 空间中的子群 \(\Lambda\) 的对偶没有长度小于 \(\rho\) 的非零向量，则 \(\Lambda\) 有长度小于 \(2m/\rho\) 的非零向量，并且每个向量到 \(\Lambda\) 的距离至多为 \(m^2/\rho\)。把它用于 \(E\) 上带整 Hermite 型的格 \(L\)：关于迹形式，\(L\) 的对偶是 \(\mathfrak D_E^{-1}L^\sharp\)（[[hermitian-lattices]]）；若 \(L\) 幺模，正整数 \(N\) 属于差分，则对偶含于 \(N^{-1}L\)，在定号空间中它的非零向量长度至少为 \(N^{-1}\)，于是 \(L\) 有一组由短向量组成的基（[[discriminant-different]]、[[short-forms-span]]）。其二，(b) 与 [[covolume-gram-determinant]] 中的乘法性合起来说：在幺模格中，饱和子格与它的正交补有相同的协体积（Jacobi 恒等式）；定理 B 的余项估计用它的阿代尔形式比较子格与其正交补的判别式（[[remaining-terms-bound]]）。其三，上界一侧的初等因子定理在格的边 \(L'\subset L\)（\(pL\subset L'\)）上工作，用到对偶格 \(L^*\) 与半程格 \(L'+wL\)（\(w^2=p\)），一条边与它的对偶边的半程格由一个配对联系（[[edges-halfway]]、[[elementary-divisor-theorem]]）。
+主线在三处用到对偶格。其一，(d) 的一个弱形式：若 \(m\) 维 Euclid 空间中的子群 \(\Lambda\) 的对偶没有长度小于 \(\rho\) 的非零向量，则 \(\Lambda\) 有长度小于 \(2m/\rho\) 的非零向量，并且每个向量到 \(\Lambda\) 的距离至多为 \(m^2/\rho\)。把它用于 \(E^n\) 中带整 Hermite 型的格 \(L\)：关于迹形式，\(L\) 的对偶是 \(\mathfrak D_E^{-1}L^\sharp\)（[[hermitian-lattices]]）；若 \(L\) 幺模，正整数 \(N\) 属于差分，则对偶含于 \(N^{-1}L\)，在定号空间中它的非零向量长度至少为 \(N^{-1}\)，于是 \(L\) 含有 \(n\) 个线性无关的短向量。它们是 \(E^n\) 的一组基，不一定是 \(L\) 的基：幺模的 \(\mathcal O_E\) 格不一定是自由模（[[discriminant-different]]、[[short-forms-span]]）。其二，(b) 与 [[covolume-gram-determinant]] 中的乘法性合起来说：在幺模格中，饱和子格与它的正交补有相同的协体积（Jacobi 恒等式）；定理 B 的余项估计用它的阿代尔形式比较子格与其正交补的判别式（[[remaining-terms-bound]]）。其三，上界一侧的初等因子定理在格的边 \(L'\subset L\)（\(pL\subset L'\)）上工作，用到对偶格 \(L^*\) 与半程格 \(L'+wL\)（\(w^2=p\)），一条边与它的对偶边的半程格由一个配对联系（[[edges-halfway]]、[[elementary-divisor-theorem]]）。
 
 ## 出处
 
 - Cassels 1959；Conway–Sloane 1999（对偶格、幺模格、\(E_8\)）；Banaszczyk 1993（常数为 \(n\) 的转移定理）；Lagarias–Lenstra–Schnorr 1990（覆盖半径的转移定理）；Bost 2020（对偶与斜率）。
 - Lean，在提交 `72fead10` 处对照：`New.weak_transference` 与 `New.weak_transference_covering_radius`（常数为维数的平方，弱于 (d)），`New.Space.exists_short_basis`，在 `Lib/Adelic/Reduction/FirstMinimumShortBases.lean`；`New.genIndex_det_orthogonal_mul_submoduleIndex_sq` 与 `New.Filling.jacobi_perp_discriminant`（在 `Lib/General/NumberTheory/LatticeCovolumes.lean`，用于 `New/Spanning/RemainingTerms/`）；`New.FrobeniusCycle.allEdgesForms`、`New.FrobeniusCycle.IsEdgePairing` 与 `New.FrobeniusCycle.IsEdgePairing.pairing_mul_eq_pow_mul_dotProduct`（在 `New/UpperBound/ElementaryDivisors/Edges.lean`）。
-- Liu，*The Rhythm of Primes*，§20.1，命题 20.1 的证明（短基），第 137 页；§21.2，命题 21.2，第 144 页；§27.1，命题 27.3，第 195 页。
+- Liu，*The Rhythm of Primes*，§20.1，命题 20.1 的证明（短向量），第 137 页；§21.2，命题 21.2，第 144 页；§27.1，命题 27.3，第 195 页。

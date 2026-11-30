@@ -26,5 +26,5 @@
 
 - Serre 1973（\(\mathbb Q_p\)、Hensel 引理与平方的判别）；Serre 1979（局部域、非分歧扩张、范数群）；Neukirch 1999。
 - Mathlib：`Padic`、`PadicInt`、`hensels_lemma`。
-- Lean，在提交 `72fead10` 处对照：`New.IsLocalGalois`、`New.IsLocalGalois.frobenius_spec`、`New.IsLocalGalois.of_finite`（\(ef=[k':k]\)）与 `New.existsUnique_unramified_char`，在 `Lib/ClassField/Places/LocalFields.lean`；那里的局部域只要求 Hensel、剩余域有限，不要求完备。`New.HasPrimitiveRoot5040`（在 `Lib/Adelic/Adeles/Basic.lean`）与 `New.differentIdeal_eq_top`（在 `Lib/General/NumberTheory/EmbeddingsAndDifferent.lean`）；`New.Parameters.natCast_dvd_pow_sub_galOfPlaceInt_star`（在 `New/Derivatives/Field/PrimeDecomposition.lean`）；`New.Filling.siegel_lemma`（在 `New/Spanning/RemainingTerms/SiegelLemma.lean`）。
+- Lean，在提交 `72fead10` 处对照：`New.IsLocalGalois`（在 `Lib/ClassField/Places/GaloisDefs.lean`）；`New.IsLocalGalois.frobenius_spec`、`New.IsLocalGalois.of_finite`（\(ef=[k':k]\)）与 `New.existsUnique_unramified_char`，在 `Lib/ClassField/Places/LocalFields.lean`；那里的局部域只要求 Hensel、剩余域有限，不要求完备。`New.HasPrimitiveRoot5040`（在 `Lib/Adelic/Adeles/Basic.lean`）与 `New.differentIdeal_eq_top`（在 `Lib/General/NumberTheory/EmbeddingsAndDifferent.lean`）；`New.Parameters.natCast_dvd_pow_sub_galOfPlaceInt_star`（在 `New/Derivatives/Field/PrimeDecomposition.lean`）；`New.Filling.siegel_lemma`（在 `New/Spanning/RemainingTerms/SiegelLemma.lean`）。
 - Liu，*The Rhythm of Primes*，§10.2，推论 10.6，第 42 页。
