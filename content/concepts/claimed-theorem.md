@@ -32,7 +32,7 @@ L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}\bigl(1-\chi^*(p)p^{-s}\bigr),
 \]
 多出的因子只在 \(\operatorname{Re}s=0\) 上为零，带内的零点与 \(\chi^*\) 的相同。对 \(\zeta\)，同样的反射用函数方程 \(\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\zeta(s)\)；余弦因子在 \(s=3,5,7,\dots\) 处为零，对应 \(1-s=-2,-4,-6,\dots\)，这就是 (RH) 必须把平凡零点写成例外的原因。
 
-上面的推导就是[[endgame-reduction|末端推导]]，书中给出完整证明；它的 Lean 版本由本书用 comparator 认证。这条路线的全部深度因此都在 \((\mathrm{GRH}_{>})\) 里，也就是[[zf-statement|唯一的深部陈述]]。
+上面的推导就是[[endgame-reduction|末端推导]]，书中给出完整证明；它的 Lean 版本由本书用 comparator 认证。这条路线的全部深度因此都在 \((\mathrm{GRH}_{>})\) 里，也就是[[endgame-reduction|唯一的深部陈述]]。
 
 ### 范围
 

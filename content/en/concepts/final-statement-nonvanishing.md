@@ -18,7 +18,7 @@ Read as mathematics:
 
 (S2) For every \(N\ge1\), every Dirichlet character \(\chi\) modulo \(N\) (primitive or not) and every \(s\) with \(\operatorname{Re}s>\tfrac12\): if \(\chi\) is not the trivial character or \(s\neq1\), then \(L(s,\chi)\neq0\).
 
-This is, word for word, the [[zf-statement|half-plane non-vanishing statement]] \((\mathrm{ZF}\ast)\). It is the form on the right half-plane of the [[grh-dirichlet|generalised Riemann Hypothesis for Dirichlet L-functions]]; the other three final statements follow from it by the endgame ([[endgame-reduction]]).
+This is, word for word, the [[endgame-reduction|half-plane non-vanishing statement]] \((\mathrm{ZF}\ast)\). It is the form on the right half-plane of the [[grh-dirichlet|generalised Riemann Hypothesis for Dirichlet L-functions]]; the other three final statements follow from it by the endgame ([[endgame-reduction]]).
 
 ### Reading it clause by clause
 
@@ -44,7 +44,7 @@ The condition “\(\chi\neq1\) or \(s\neq1\)” removes a single case: the trivi
 
 ## Role in this problem
 
-(S2) is the target of the whole argument. In the code, `allChi` is defined in `src/Supplements/Kernels/MainTheorems.lean` as `UpperTheory.FinalTheorems.everyCharacter` (`src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean`); its type `UpperTheory.EveryCharacter`, defined in `CharacterBoxes/EveryCharacter.lean`, is word for word the same as `DirichletLNonvanishingRightOfHalf`. The deep argument first proves (ZF) for every primitive character and then passes to all characters through the Euler factors ([[zf-statement]]); how (ZF) is reduced to the window inequality is explained in [the analytic framework](#/book/part-statement).
+(S2) is the target of the whole argument. In the code, `allChi` is defined in `src/Supplements/Kernels/MainTheorems.lean` as `UpperTheory.FinalTheorems.everyCharacter` (`src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean`); its type `UpperTheory.EveryCharacter`, defined in `CharacterBoxes/EveryCharacter.lean`, is word for word the same as `DirichletLNonvanishingRightOfHalf`. The deep argument first proves (ZF) for every primitive character and then passes to all characters through the Euler factors ([[endgame-reduction]]); how (ZF) is reduced to the window inequality is explained in [the analytic framework](#/book/part-statement).
 
 This book's comparator check takes (S2) as an explicit hypothesis, so it checks nothing about (S2) itself: the coverage check only confirms that the fifth final statement is that hypothesis ([[endgame-reduction]]). That (S2) holds as a Lean theorem rests only on builds and kernel checks reported by others, which is the third-party label in the header; on the axis of written proof it is not traced {{status:statement}}: it is the one deep statement, and it has no complete written proof yet ([[three-state-summary]]).
 

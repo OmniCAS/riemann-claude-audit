@@ -28,7 +28,7 @@ For the trivial character \(\mathbf 1_N\) modulo \(N\), \(L(s,\mathbf 1_N)=\zeta
 
 ### The development's internal (ZF)
 
-The half-plane statement (ZF) inside the deep argument asserts \(L(s,\psi)\neq0\) for every primitive character \(\psi\) and every \(\operatorname{Re}s>\tfrac12\), and for the trivial character modulo \(1\) it does not exclude \(s=1\). Literally, then, it also contains \(\zeta(1)\neq0\), which holds only because the conventional value is non-zero. The classical (ZF) excludes \(s=1\) for the trivial character; the difference between the two is exactly one fact about a conventional value, already proved in Mathlib, so the two are equivalent ([[zf-statement]]). This convention occurs only inside the development and does not enter the five final statements.
+The half-plane statement (ZF) inside the deep argument asserts \(L(s,\psi)\neq0\) for every primitive character \(\psi\) and every \(\operatorname{Re}s>\tfrac12\), and for the trivial character modulo \(1\) it does not exclude \(s=1\). Literally, then, it also contains \(\zeta(1)\neq0\), which holds only because the conventional value is non-zero. The classical (ZF) excludes \(s=1\) for the trivial character; the difference between the two is exactly one fact about a conventional value, already proved in Mathlib, so the two are equivalent ([[endgame-reduction]]). This convention occurs only inside the development and does not enter the five final statements.
 
 ## Examples
 
@@ -38,7 +38,7 @@ Next, the trivial character modulo \(2\): \(L(s,\chi_0)=(1-2^{-s})\zeta(s)\), an
 
 ## Role in this problem
 
-This is the answer, for this problem, to the fourth question of [[statement-faithfulness]]: the five final statements touch conventional values only at the two points \(s=1\), and their conditions make those values irrelevant. So the mathematical meaning of the final statements is the classical Riemann Hypothesis and the classical generalised Riemann Hypothesis for Dirichlet L-functions, statement by statement in [the five final statements](#/book/s-statements). The development's internal (ZF) depends on the conventional value of \(\zeta(1)\); this is worth remembering when reading [[zf-statement]] and [[top-condition-implies-zf]].
+This is the answer, for this problem, to the fourth question of [[statement-faithfulness]]: the five final statements touch conventional values only at the two points \(s=1\), and their conditions make those values irrelevant. So the mathematical meaning of the final statements is the classical Riemann Hypothesis and the classical generalised Riemann Hypothesis for Dirichlet L-functions, statement by statement in [the five final statements](#/book/s-statements). The development's internal (ZF) depends on the conventional value of \(\zeta(1)\); this is worth remembering when reading [[endgame-reduction]] and [[top-condition-implies-zf]].
 
 ## Sources
 

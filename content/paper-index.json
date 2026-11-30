@@ -1412,9 +1412,6 @@
     "bost-slope-inequality"
    ],
    "section 1.1": [
-    "zf-statement",
-    "rh-from-right-half-plane",
-    "critical-line-all",
     "endgame-reduction",
     "final-statement-rh",
     "final-statement-nonvanishing",
@@ -1503,9 +1500,6 @@
     "one-sided-bound"
    ],
    "section 9.5": [
-    "zf-statement",
-    "rh-from-right-half-plane",
-    "critical-line-all",
     "endgame-reduction"
    ],
    "chapter 10": [

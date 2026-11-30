@@ -53,7 +53,7 @@ In the formula for \(\psi\), the total contribution of the trivial zeros at \(x=
 
 The Riemann Hypothesis speaks only of the non-trivial zeros, so every statement of it must exclude the trivial zeros; otherwise it fails because \(\zeta(-2)=0\). The first final statement of the Lean proof of 2026 is written exactly this way: if \(\zeta(s)=0\), \(s\) is not one of \(-2,-4,\dots\) and \(s\neq1\), then \(\operatorname{Re}s=\tfrac12\) ([[final-statement-rh]]). The point \(s=0\) need not be excluded, since \(\zeta(0)=-\tfrac12\).
 
-In the endgame of [the proof route](#/book/part-statement), the trivial zeros are exactly the case left by the zeros of the cosine factor ([[rh-from-right-half-plane]]): when a zero \(s\) with \(\operatorname{Re}s<\tfrac12\) is reflected to \(t=1-s\) and \(\cos(\pi t/2)=0\), then \(s=-2k\); the case \(k>0\) is a trivial zero, excluded by the hypothesis of the statement, and \(k=0\) is excluded by \(\zeta(0)=-\tfrac12\). The final statements about Dirichlet \(L\)-functions concern only zeros in \(0<\operatorname{Re}s<1\), which contains no trivial zeros, so these need not be excluded one by one.
+In the endgame of [the proof route](#/book/part-statement), the trivial zeros are exactly the case left by the zeros of the cosine factor ([[endgame-reduction]]): when a zero \(s\) with \(\operatorname{Re}s<\tfrac12\) is reflected to \(t=1-s\) and \(\cos(\pi t/2)=0\), then \(s=-2k\); the case \(k>0\) is a trivial zero, excluded by the hypothesis of the statement, and \(k=0\) is excluded by \(\zeta(0)=-\tfrac12\). The final statements about Dirichlet \(L\)-functions concern only zeros in \(0<\operatorname{Re}s<1\), which contains no trivial zeros, so these need not be excluded one by one.
 
 ## Sources
 

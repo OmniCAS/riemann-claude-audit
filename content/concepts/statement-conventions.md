@@ -28,7 +28,7 @@ Mathlib 的 \(\zeta\) 由完全 \(\zeta\) 函数除以 \(\Gamma_{\mathbb R}\) �
 
 ### 开发内部的 (ZF)
 
-深部论证内部的半平面陈述 (ZF) 对一切本原特征 \(\psi\) 与一切 \(\operatorname{Re}s>\tfrac12\) 断言 \(L(s,\psi)\neq0\)，对模 \(1\) 的平凡特征也不排除 \(s=1\)。所以它在字面上还包含 \(\zeta(1)\neq0\)，而这只因为约定值不为零才成立。经典的 (ZF) 对平凡特征排除 \(s=1\)；两者之差恰好是 Mathlib 已经证明的一条关于约定值的事实，所以两者等价（[[zf-statement]]）。这一约定只在开发内部出现，不进入五个最终陈述。
+深部论证内部的半平面陈述 (ZF) 对一切本原特征 \(\psi\) 与一切 \(\operatorname{Re}s>\tfrac12\) 断言 \(L(s,\psi)\neq0\)，对模 \(1\) 的平凡特征也不排除 \(s=1\)。所以它在字面上还包含 \(\zeta(1)\neq0\)，而这只因为约定值不为零才成立。经典的 (ZF) 对平凡特征排除 \(s=1\)；两者之差恰好是 Mathlib 已经证明的一条关于约定值的事实，所以两者等价（[[endgame-reduction]]）。这一约定只在开发内部出现，不进入五个最终陈述。
 
 ## 例子
 
@@ -38,7 +38,7 @@ Mathlib 的 \(\zeta\) 由完全 \(\zeta\) 函数除以 \(\Gamma_{\mathbb R}\) �
 
 ## 在本问题中的作用
 
-这是[[statement-faithfulness]]第四问在本问题中的答案：五个最终陈述只在 \(s=1\) 的两处触及约定值，而陈述的条件使它们无关紧要。因此最终陈述的数学含义就是经典的黎曼猜想与 Dirichlet L 函数的广义黎曼猜想，逐条见[五条最终陈述](#/book/s-statements)。开发内部的 (ZF) 依赖 \(\zeta(1)\) 的约定值，这一点在读[[zf-statement]]与[[top-condition-implies-zf]]时需要记住。
+这是[[statement-faithfulness]]第四问在本问题中的答案：五个最终陈述只在 \(s=1\) 的两处触及约定值，而陈述的条件使它们无关紧要。因此最终陈述的数学含义就是经典的黎曼猜想与 Dirichlet L 函数的广义黎曼猜想，逐条见[五条最终陈述](#/book/s-statements)。开发内部的 (ZF) 依赖 \(\zeta(1)\) 的约定值，这一点在读[[endgame-reduction]]与[[top-condition-implies-zf]]时需要记住。
 
 ## 出处
 

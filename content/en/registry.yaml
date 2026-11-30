@@ -18,7 +18,7 @@ layers:
     summary: 'The proof at a glance: the inequality to prove, what each of the three theorems controls, what cancels against what, where one half comes from; size against divisibility; related work.'
   part-reduction:
     title: The reduction
-    summary: Character sums and families of quadratic twists; the final statements and the endgame; the prime remainder and the one-sided criterion; quadratic twists, the choice of d, and why it is not circular.
+    summary: Character sums and families of quadratic twists; the final statements and their derivation; the prime remainder and the one-sided criterion; quadratic twists, the choice of d, and why it is not circular.
   part-lattices:
     title: Lattices and the main inequality
     summary: Number fields and CM fields, lattices and covolumes; heights and the product formula; twisted lattices; the data and the sizes; prime sums, the main amount and the remainder; the three theorems and the main inequality; the second cut-off and the one-sided bound.
@@ -121,6 +121,8 @@ concepts:
   gamma-function:
     summary: \(\Gamma(s)\) is the meromorphic continuation of the factorial, with simple poles at the non-positive integers and no zeros anywhere; \(\Gamma_{\mathbb{R}}(s)=\pi^{-s/2}\Gamma(s/2)\) is the archimedean factor of \(\zeta\).
     plan: List the poles of \(\Gamma\), its lack of zeros, the reflection and duplication formulas, and explain that \(\Gamma_{\mathbb{R}}\) has poles at \(s = -2n\) and how Mathlib's convention (M4) of the value 0 at poles is used in the endgame.
+  dirichlet-theta-series:
+    summary: For a non-principal character \(\chi\) of parity \(j\), \(\theta_\chi(u)=u^{1/2}\sum\chi(n)(nu)^je^{-\pi n^2u^2}\) satisfies Riemann's formula \(\int_0^\infty\theta_\chi(u)u^{s-1/2}du/u=\Gamma_j(s)L(s,\chi)\) on \(\operatorname{Re}s>0\); for primitive \(\chi\) it has the transformation \(|\theta_\chi(1/(qt))|=|\theta_\chi(t)|\) in absolute value and the fold \(\int_0^\infty=2\int_{q^{-1/2}}^\infty\); fully proved by Poisson summation.
   functional-equation-zeta:
     summary: \(\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\zeta(s)\), or equivalently the completed zeta function satisfies \(\Lambda(1-s)=\Lambda(s)\).
     plan: Prove the functional equation by Poisson summation for the theta function, give the symmetric and asymmetric forms (M1), (M3), and explain how the endgame uses it to reflect zeros from the left half-plane to the right.
@@ -240,6 +242,8 @@ concepts:
   gauss-sum:
     summary: \(\tau(\chi)=\sum_a \chi(a)e^{2\pi ia/N}\), which satisfies \(|\tau(\chi)|=\sqrt{N}\) for primitive characters and appears in the root number of the functional equation.
     plan: Define Gauss sums and prove the absolute value formula in the primitive case, relate them to the root number \(\varepsilon(\chi)\), and mention the normalised Gauss sums of the announcement and the Gauss-sum Euler system of Kolyvagin–Rubin.
+  polya-vinogradov:
+    summary: For a non-principal character \(\chi\) modulo \(q\) and every \(X\ge0\), \(|\sum_{1\le v\le X}\chi(v)|\le2\sqrt q(1+\log q)\) (without the factor \(2\) for primitive \(\chi\), \(q\ge2\)); fully proved from \(|\tau(\chi)|=\sqrt q\), a chord inequality for geometric sums and a Möbius sieve, it is the only character-sum bound used in the choice of \(d\).
   jacobi-sum:
     summary: \(J(\chi_1,\chi_2)=\sum_a \chi_1(a)\chi_2(1-a)\) can be expressed through Gauss sums and is a basic tool for counting over finite fields and for estimating character sums.
     plan: Define Jacobi sums with \(J = \tau(\chi1)\tau(\chi2)/\tau(\chi1\chi2)\), and explain what the “Jacobi sums over primes” used by the development when choosing the auxiliary prime pair refer to.
@@ -337,23 +341,12 @@ concepts:
     summary: 'For a linearly independent family of vectors over a number field, Hadamard''s inequality bounds the covolume by \(n\beta\) (size), and the product formula makes the covolume plus twice the index non-negative (integrality); the corollary is Chebyshev''s principle for a family, \(\log Q\le\beta/2+\delta/n\). Example: the derivatives \(A_n\) of the lemniscate sine are integers, \(p\mid A_n\) for \(n\ge p\equiv3\pmod4\) (proved), and \(p^{\lfloor np/(p^2-1)\rfloor}\mid A_n\) (stated only); one vector recovers only half of the main term. Theorem C replaces the \(0\) of the lower bound by \(D\,h\).'
   bost-slope-inequality:
     summary: The slope inequality over \(\mathbb Z\), \(\widehat\deg\,\bar E\le n\,\widehat\mu_{\max}(\bar F)+\log\|\Lambda^n\varphi\|\) (less \(n\log D\) if the map is divisible by \(D\)), and Laurent's estimate for interpolation determinants, \(|\det f_i(\zeta_j)|\le(r/R)^{L(L-1)/2}L!\prod|f_i|_R\), both with complete proofs; Bost's form over number fields is stated only. Related work; the proof of the one-sided bound does not depend on it.
-  large-sieve:
-    summary: The large sieve inequality \(\sum_{q\le Q}\sum_{\chi}* |\sum_n a_n\chi(n)|^{2}\le(N+Q^{2})\Sigma|a_n|^{2}\) controls the mean square of character sums and is central to zero density and to the average distribution of primes.
-    plan: State the additive and multiplicative large sieve, relate it to zero density and Bombieri–Vinogradov, and explain the preliminary remark that the bounds are “consistent with large-sieve heuristics”.
   quadratic-twist-families:
-    summary: When one takes the mean square over a family of quadratic twists \(\chi\cdot(\cdot/q)\), the diagonal terms dominate, so apart from very few q the character sums exhibit square-root cancellation.
-    plan: Explain the “almost all quadratic twists” mean-square argument and the size of the exceptional set, and why the development takes q, d in ranges as large as \(e^{Y^{\varepsilon/5}}\).
+    summary: For coefficients \(c_n\) on odd \(n\), \(\sum_{v\le V}|\sum_nc_n(v/n)|^2\) is at most \(V\) times the diagonal sum over \(nn'\) a square plus off-diagonal terms controlled by the Pólya–Vinogradov inequality; the code uses a smoothed form, summed over all \(v\le T^2\), in the choice of \(d\), with no large sieve.
   mollifier-method:
-    summary: Multiplying \(L(s,\chi)\) by a truncated \(\sum \mu(d)\chi(d)d^{-s}\) cancels the main part and turns "having a zero" into the statement that some block of a Dirichlet polynomial is not small, the standard starting point of zero-density estimates.
-    plan: Write the mollifier identity and the zero-detection step, and explain the choice of mollifier length \(Y = Q^4\) in the development's box zero-density proof.
-  zf-statement:
-    summary: (ZF) asserts that the \(L\)-function of every primitive Dirichlet character has no zero with \(\operatorname{Re}s>\tfrac12\) (for the trivial character, \(s=1\) excluded), and (ZF*) is the same statement for all characters; they are equivalent because the Euler factors do not vanish. (ZF) is the single deep statement the route has to prove.
-  rh-from-right-half-plane:
-    summary: If \(\zeta\) is non-zero for \(\operatorname{Re} s > 1/2\) \((s \ne 1)\), then reflecting the zeros with \(\operatorname{Re} s < 1/2\) by the functional equation gives a contradiction, whence RH follows from this hypothesis.
-  critical-line-all:
-    summary: Under (ZF*), a zero of a primitive character in the critical strip is reflected by the functional equation into \(\operatorname{Re}s>\tfrac12\), so it lies on the critical line; an imprimitive character has the same zeros in the critical strip as the primitive character inducing it (the extra Euler factors do not vanish), so the zeros of every character lie on the critical line.
+    summary: The mollifier \(M_Y=\sum_{d\le Y}\mu(d)\chi(d)d^{-s}\) makes \(L\cdot M_Y\) equal to \(1\) up to \(n\le Y\) and turns zeros into large values of Dirichlet polynomials; the code uses a smoothed variant in the choice of \(d\), the theta series of \(\chi\mu\) cut at \(u>1/T\), with zeros detected by the three-lines theorem.
   endgame-reduction:
-    summary: The derivation of the final statements (S1)–(S4) from (ZF*) uses only ten standard facts from Mathlib; this book certified it with the comparator in an environment containing only Mathlib, with only the three standard axioms, and checked that the four statements give exactly the five final theorems of the development.
+    summary: The formalization ends with five Lean declarations whose statements are (S1) the Riemann Hypothesis (two declarations with literally the same statement), (S2) the non-vanishing of every Dirichlet L-function on \(\operatorname{Re}s>\tfrac12\), and the critical-line statements for (S3) all and (S4) primitive characters; this page proves in full that (S2) implies the others, using only the non-vanishing of Gamma and Euler factors, change of level and the functional equation of primitive characters, while (S2) is the statement that the route claims to prove, Corollary 3 of the one-sided criterion.
   one-sided-criterion:
     summary: 'The prime remainder \(R_q\) and the poles and residues of its transform; Landau''s lemma for Laplace transforms; the criterion: if \(R_{q_0}(x)\le x^{\beta-1}\) for all large \(x\) and every prime \(d\) of a residue class, the \(L(s,\psi)\) modulo \(q_0\) have no zero in \(\operatorname{Re}s>\beta\); no hypothesis on real zeros is needed.'
   number-field:
@@ -720,7 +713,7 @@ concepts:
   divergence-table:
     summary: 'All divergences between the manuscript, the public reconstructions and the code recorded while writing the proof route: 74 in batches 1–5 and 6 so far in batch 6. Each row records where it is, the declaration it rests on, who found it, whether it was checked in the code, the verdict from the code, and whether the manuscript was changed and in which commit; of the first 74 the manuscript was corrected for 69, item 5 of batch 3 (the partner map) was withdrawn, and batch 6 is not yet taken up. Verdicts on whether something is on the route are traces of callers by name, not computed dependency closures.'
   choice-of-d:
-    summary: In a residue class modulo \(N\) whose primes are \(\equiv7\pmod8\) there is a prime \(d\) such that no twist \(L(s,\xi\chi_d)\) vanishes in the box \(\operatorname{Re}s\ge\beta\), \(|\operatorname{Im}s|\le H\); it follows from a zero-density count for quadratic twists that uses only the Pólya–Vinogradov inequality.
+    summary: 'For an invertible class modulo \(N\) whose primes are \(\equiv7\pmod8\), some prime \(d\) of the class has no twist \(L(s,\xi\chi_d)\) vanishing in the box \(\operatorname{Re}s\ge\beta\), \(|\operatorname{Im}s|\le H\); fully proved: a zero forces a theta integral \(J\) to be large (three lines), the sum of \(J\) over the family is small (mean square and Pólya–Vinogradov), so bad primes number \(O(X^{1-\delta/2})\), against the divergence of \(\sum\log p/p\).'
   main-inequality:
     summary: 'The precise statements of Theorems A (short forms), B (enough forms) and C (integral forms are long), and the main inequality \(m\cdot\mathrm{rem}\le f\,a\log^5b\) deduced from them: the Gram determinant of a family of lifts is bounded from both sides, and the main amount cancels.'
   one-sided-bound:

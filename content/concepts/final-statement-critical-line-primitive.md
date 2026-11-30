@@ -34,7 +34,7 @@ Mathlib 的 `DirichletCharacter.IsPrimitive χ` 定义为 `conductor χ = N`：�
 
 ## 在本问题中的作用
 
-在代码中，`critAll` 定义在 `src/Supplements/Kernels/MainTheorems.lean`，把 (S2) 交给 `src/Formalism/GammaFactorNonvanishing/CritLine.lean` 中的 `Formalism.VW.critLine`。它的论证不经过诱导特征：设 \(\chi\) 本原、\(L(s,\chi)=0\) 且 \(0<\operatorname{Re}s<\tfrac12\)，因 \(\Gamma\) 因子在 \(\operatorname{Re}s>0\) 上不为零，完全 \(L\) 函数在 \(s\) 处为零；\(\chi^{-1}=\bar\chi\) 也本原，函数方程给出 \(L(1-s,\bar\chi)=0\)，而 \(\operatorname{Re}(1-s)>\tfrac12\)，与 (S2) 矛盾；\(\operatorname{Re}s>\tfrac12\) 的情形直接与 (S2) 矛盾（[[critical-line-all]]）。
+在代码中，`critAll` 定义在 `src/Supplements/Kernels/MainTheorems.lean`，把 (S2) 交给 `src/Formalism/GammaFactorNonvanishing/CritLine.lean` 中的 `Formalism.VW.critLine`。它的论证不经过诱导特征：设 \(\chi\) 本原、\(L(s,\chi)=0\) 且 \(0<\operatorname{Re}s<\tfrac12\)，因 \(\Gamma\) 因子在 \(\operatorname{Re}s>0\) 上不为零，完全 \(L\) 函数在 \(s\) 处为零；\(\chi^{-1}=\bar\chi\) 也本原，函数方程给出 \(L(1-s,\bar\chi)=0\)，而 \(\operatorname{Re}(1-s)>\tfrac12\)，与 (S2) 矛盾；\(\operatorname{Re}s>\tfrac12\) 的情形直接与 (S2) 矛盾（[[endgame-reduction]]）。
 
 从 (S2) 到 (S4) 的推导本书用 comparator 认证过（[[endgame-reduction]]）。(S4) 作为整个开发的定理只有他人报告的机器检查，即页头的第三方核验；在书面证明一轴上它是未追踪的，因为它以 (S2) 为前提（[[three-state-summary]]）。GRH 一侧另有一项第三方的机器检查：(S4) 与一份独立写成的 GRH 陈述被证明等价，并以那份陈述为挑战文件通过了陈述比对（[[claimed-theorem]]）。
 

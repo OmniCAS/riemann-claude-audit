@@ -588,32 +588,24 @@ parts:
       zh: 特征和与二次扭族
       en: character sums and families of quadratic twists
     intro:
-      zh: 本章讲：对偶原理与大筛法；二次扭族上的均方；软化子与零点检测；Pólya–Vinogradov 不等式；Dirichlet 特征的 theta 级数。
-      en: 'This chapter covers: The duality principle and the large sieve; Mean squares over families of quadratic twists; Mollifiers and zero detection; The Pólya–Vinogradov inequality; Theta series of
-        Dirichlet characters.'
+      zh: 本章收集\(d\)的选取所需的经典工具：Pólya–Vinogradov 不等式、Dirichlet 特征的 theta 级数及其变换公式、二次扭族上的均方，以及软化子。代码用的都是初等的形式：特征和只对初始区间估计，函数方程只取绝对值，均方的非对角项只用 Pólya–Vinogradov 界，不用大筛法。
+      en: 'This chapter collects the classical tools that the choice of \(d\) needs: the Pólya–Vinogradov inequality, theta series of Dirichlet characters and their transformation, mean squares over families of quadratic twists, and mollifiers. The code uses each in an elementary form: character sums over initial intervals only, the functional equation in absolute value only, and the Pólya–Vinogradov bound for the off-diagonal terms of the mean square instead of a large sieve.'
     background: true
     sections:
-    - large-sieve
-    - quadratic-twist-families
-    - mollifier-method
     - polya-vinogradov
     - dirichlet-theta-series
+    - quadratic-twist-families
+    - mollifier-method
     spine: parts/14-reduction/14-bg.tex
   - id: s-endgame
     title:
-      zh: 最终陈述与末端
-      en: The final statements and the endgame
+      zh: 最终陈述及其推导
+      en: The final statements and their derivation
     guide: endgame
     intro:
-      zh: (ZF) 断言每个本原 Dirichlet 特征的 \(L\) 函数在 \(\operatorname{Re}s>\tfrac12\) 上不为零，(ZF*) 是对一切特征（本原或不本原）的同一陈述。这一章证明 (ZF) 推出 (ZF*)，而 (ZF*) 推出黎曼猜想以及一切特征与本原特征的临界线陈述；用到的只有函数方程、\(\Gamma\) 因子不为零与 Euler 因子不为零。因此证明路线的其余部分只需证明
-        (ZF)。
-      en: (ZF) asserts that the L-function of every primitive Dirichlet character has no zero in \(\operatorname{Re}s>\tfrac12\), and (ZF*) is the same statement for all characters, primitive or not. This
-        chapter proves that (ZF) implies (ZF*), and that (ZF*) implies the Riemann Hypothesis and the critical-line statements for all characters and for primitive characters; it uses only the functional
-        equations and the non-vanishing of the \(\Gamma\)-factors and of the Euler factors. The rest of the proof route therefore only has to prove (ZF).
+      zh: 形式化以五个 Lean 声明结束，它们的陈述是黎曼猜想（两个声明的陈述字面上相同）、一切 Dirichlet \(L\)函数在\(\operatorname{Re}s>\tfrac12\)上不为零，以及一切特征与本原特征的临界线陈述。本章证明其余各条都由半平面上不为零这一条经函数方程推出，用到的只有 Gamma 因子与 Euler 因子不为零、换级与本原特征的函数方程。半平面上不为零是路线声称证明的陈述，即单侧判据的推论 3。
+      en: The formalization ends with five Lean declarations whose statements are the Riemann Hypothesis (two declarations with literally the same statement), the non-vanishing of every Dirichlet L-function on \(\operatorname{Re}s>\tfrac12\), and the critical-line statements for all characters and for primitive characters. This chapter proves that the others follow from the half-plane non-vanishing by the functional equation, using only the non-vanishing of Gamma and Euler factors, change of level and the functional equation of primitive characters. The half-plane non-vanishing is the statement that the route claims to prove, Corollary 3 of the one-sided criterion.
     sections:
-    - zf-statement
-    - rh-from-right-half-plane
-    - critical-line-all
     - endgame-reduction
     spine: parts/14-reduction/15-endgame.tex
   - id: r-criterion

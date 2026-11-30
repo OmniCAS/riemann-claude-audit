@@ -4,7 +4,7 @@
 
 代码把下面两条陈述写成 Lean 定理：\(\zeta(s)\neq0\) 对 \(\operatorname{Re}s>\tfrac12\)、\(s\neq1\) 成立；对每个 Dirichlet 特征 \(\chi\)，只要 \(\chi\) 不是主特征或 \(s\neq1\)，\(L(s,\chi)\neq0\) 对 \(\operatorname{Re}s>\tfrac12\) 成立。第三方报告，归档在只用三条标准公理的情况下编译通过，并且独立实现的内核接受它的证明。
 
-本书用 comparator 认证的只有末端推导：从对一切 Dirichlet 特征的半平面非零陈述 (ZF*) 推出五个最终定理，只用 Mathlib 中的十条标准事实。(ZF*) 与只对本原特征的 (ZF) 等价，这一步靠非本原特征多出的 Euler 因子不为零，是经典的，不在这次 comparator 核验之内（[[zf-statement]]、[[endgame-reduction]]）。
+本书用 comparator 认证的只有末端推导：从对一切 Dirichlet 特征的半平面非零陈述 (ZF*) 推出五个最终定理，只用 Mathlib 中的十条标准事实。(ZF*) 与只对本原特征的 (ZF) 等价，这一步靠非本原特征多出的 Euler 因子不为零，是经典的，不在这次 comparator 核验之内（[[endgame-reduction]]）。
 
 论证的其余部分以两种形式存在：约 17.5 万个 Lean 文件，以及几份书面重构，即主线论文、\(\zeta\) 情形导读、代码地图导读、长篇讲解、文献归属笔记与架构导读。每一份只读了代码的一部分，没有一份读完全部；它们都借助 AI 写成，都没有经过审阅。至今没有经人审阅的完整证明（[[no-human-proof]]）。这些页面不说黎曼猜想或广义黎曼猜想有了证明：这条路线声称了它们，这一声称所依靠的是机器接受的 Lean 证明，而它的数学还没有被人完整地写出和检查。
 
@@ -42,7 +42,7 @@ A. [Hexagon 预印本的检查](#/expert-hexagon)（附录）：逐步检查一�
 
 - 整个论证的一章概述：[证明的想法](#/book/g-idea)，从 [[argument-architecture]] 读起。
 - 声称了什么与最终陈述：[声称与核验](#/book/g-claim)、[五条最终陈述](#/book/s-statements)。
-- 末端推导与它的认证：[末端推导](#/book/s-endgame)，[[zf-statement]]、[[endgame-reduction]]。
+- 末端推导与它的认证：[末端推导](#/book/s-endgame)，[[endgame-reduction]]。
 - 他人所做的核验进行到哪里：[核验现状](#/book/ap-status)，以及导读页[第三方核验](#/third-party)、[核验现状](#/verification-status)与[本书的 comparator 核验](#/our-check)。
 - 各份重构的对照：[各文本对照](#/book/ap-comparison)。
 

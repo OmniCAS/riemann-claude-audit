@@ -18,7 +18,7 @@ def DirichletLNonvanishingRightOfHalf : Prop :=
 
 (S2) 对每个 \(N\ge1\)、每个模 \(N\) 的 Dirichlet 特征 \(\chi\)（本原与否均可）与每个满足 \(\operatorname{Re}s>\tfrac12\) 的 \(s\)：若 \(\chi\) 不是平凡特征或 \(s\neq1\)，则 \(L(s,\chi)\neq0\)。
 
-这正是[[zf-statement|半平面非零陈述]] \((\mathrm{ZF}\ast)\)，逐字相同。它是[[grh-dirichlet|Dirichlet L 函数的广义黎曼猜想]]在右半平面上的形式；另外三条最终陈述都由它经末端推导得到（[[endgame-reduction]]）。
+这正是[[endgame-reduction|半平面非零陈述]] \((\mathrm{ZF}\ast)\)，逐字相同。它是[[grh-dirichlet|Dirichlet L 函数的广义黎曼猜想]]在右半平面上的形式；另外三条最终陈述都由它经末端推导得到（[[endgame-reduction]]）。
 
 ### 逐项读法
 
@@ -44,7 +44,7 @@ def DirichletLNonvanishingRightOfHalf : Prop :=
 
 ## 在本问题中的作用
 
-(S2) 是整条论证的目标。在代码中，`allChi` 定义在 `src/Supplements/Kernels/MainTheorems.lean`，就是 `UpperTheory.FinalTheorems.everyCharacter`（`src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean`）；它的类型 `UpperTheory.EveryCharacter` 与 `DirichletLNonvanishingRightOfHalf` 逐字相同，前者定义在 `CharacterBoxes/EveryCharacter.lean`。深部论证先对一切本原特征证明 (ZF)，再由 Euler 因子过渡到一切特征（[[zf-statement]]）；(ZF) 怎样被归结为窗口不等式，见[解析框架](#/book/part-statement)。
+(S2) 是整条论证的目标。在代码中，`allChi` 定义在 `src/Supplements/Kernels/MainTheorems.lean`，就是 `UpperTheory.FinalTheorems.everyCharacter`（`src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean`）；它的类型 `UpperTheory.EveryCharacter` 与 `DirichletLNonvanishingRightOfHalf` 逐字相同，前者定义在 `CharacterBoxes/EveryCharacter.lean`。深部论证先对一切本原特征证明 (ZF)，再由 Euler 因子过渡到一切特征（[[endgame-reduction]]）；(ZF) 怎样被归结为窗口不等式，见[解析框架](#/book/part-statement)。
 
 本书的 comparator 核验以 (S2) 为显式假设，所以它对 (S2) 本身什么也不检查：覆盖检查只确认第五条最终陈述就是这个假设（[[endgame-reduction]]）。(S2) 作为 Lean 定理的成立只有他人报告的构建与内核检查，即页头的第三方核验；在书面证明一轴上它是未追踪的 {{status:statement}}：这是唯一的深部陈述，至今没有完整的书面证明（[[three-state-summary]]）。
 

@@ -27,7 +27,7 @@ Take \(T=1000\). Here \(\vartheta(T)\approx2034.54643\), giving \(1+\vartheta(T)
 
 ## Role in this problem
 
-A finite-height verification accounts for every zero in its range by matching the line count to the count across the strip. A uniform argument is still required for higher ordinates. The [[zf-statement|zero-free goal]] of [the proof route](#/book/part-statement) has no height restriction in the right half-plane, and the [[rh-from-right-half-plane|functional-equation reflection]] handles the left half of the strip.
+A finite-height verification accounts for every zero in its range by matching the line count to the count across the strip. A uniform argument is still required for higher ordinates. The [[endgame-reduction|zero-free goal]] of [the proof route](#/book/part-statement) has no height restriction in the right half-plane, and the [[endgame-reduction|functional-equation reflection]] handles the left half of the strip.
 
 ## Sources
 

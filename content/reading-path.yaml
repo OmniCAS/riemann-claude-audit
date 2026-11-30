@@ -43,14 +43,10 @@ steps:
   why:
     zh: 末端推导靠函数方程把左半平面的零点反射到右半平面。
     en: The endgame uses the functional equation to reflect zeros of the left half-plane into the right one.
-- id: zf-statement
-  why:
-    zh: 全部深部论证要证明的唯一一条：本原特征在 \(\operatorname{Re} s>1/2\) 上不为零。
-    en: 'The single statement the whole deep argument proves: primitive characters do not vanish on \(\operatorname{Re} s > 1/2\).'
 - id: endgame-reduction
   why:
-    zh: 从 (ZF) 推出 RH 与 GRH 的短证明，本站的 comparator 认证过它。
-    en: The short proof of RH and GRH from (ZF), certified by our comparator check.
+    zh: 最终陈述，以及由半平面上不为零 (S2) 推出其余各条的完整短证明。
+    en: The final statements, and the complete short proof that the others follow from the half-plane non-vanishing (S2).
 - id: von-mangoldt-function
   why:
     zh: 素数和的语言：\(\Lambda(n)\) 是 \(-\zeta'/\zeta\) 的系数。

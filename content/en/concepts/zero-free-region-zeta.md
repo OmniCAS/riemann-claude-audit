@@ -38,7 +38,7 @@ At height \(t=10^{12}\), the two denominators are about \(27.63\) and \(13.63\),
 
 ## Role in this problem
 
-When the zero sum in the [[explicit-formula|explicit formula]] is truncated, a zero-free region bounds the real parts of the zeros that occur. This is an input to estimates for the error in the prime number theorem. The next section counts zeros in regions that may contain them. The [[zf-statement|right-half-plane goal]] of [the proof route](#/book/part-statement) is to exclude zeros from all of \(\operatorname{Re}s>1/2\). The [[windowed-landau-criterion|window criterion]] reduces that problem to a bound for smoothed prime sums.
+When the zero sum in the [[explicit-formula|explicit formula]] is truncated, a zero-free region bounds the real parts of the zeros that occur. This is an input to estimates for the error in the prime number theorem. The next section counts zeros in regions that may contain them. The [[endgame-reduction|right-half-plane goal]] of [the proof route](#/book/part-statement) is to exclude zeros from all of \(\operatorname{Re}s>1/2\). The [[windowed-landau-criterion|window criterion]] reduces that problem to a bound for smoothed prime sums.
 
 ## Sources
 

@@ -34,7 +34,7 @@ layers:
   summary: 证明的全貌：要证的不等式、三条定理各管什么、什么与什么相消、二分之一从哪里来；大小对可除性的传统；相关工作。
 - id: part-reduction
   title: 约化
-  summary: 特征和与二次扭族；最终陈述与末端；素数余项与单侧判据；二次扭、\(d\) 的选取与为什么不循环。
+  summary: 特征和与二次扭族；最终陈述及其推导；素数余项与单侧判据；二次扭、\(d\) 的选取与为什么不循环。
 - id: part-lattices
   title: 格与主不等式
   summary: 数域与 CM 域、格与协体积；高度与乘积公式；扭转格；数据与各量的大小；素数和、主量与余项；三条定理与主不等式；第二个截断与单侧界。
@@ -569,7 +569,7 @@ concepts:
   kind: theorem
   status: classical
   summary: 无对数零密度估计 \(\sum_{q\le Q}\sum_{\chi} N(\sigma,T,\chi)\ll(Q^{2}T)^{c(1-\sigma)}\) 是 Linnik 定理与 Gallagher 型素数定理的核心。
-  deps: [zero-density-estimates, large-sieve, turan-power-sum]
+  deps: [zero-density-estimates, turan-power-sum]
   sources: [Iwaniec–Kowalski 2004]
   plan: 陈述 Linnik 与 Gallagher 的无对数形式，说明它与大筛法的关系，以及尚未核对其形式证明的位置。
 - id: turan-power-sum
@@ -1010,7 +1010,7 @@ concepts:
   kind: result
   status: reconstruction
   summary: 这份形式化所证明的定理（\(\operatorname{Re}s>\tfrac12\) 时 \(L(s,\chi)\ne0\)）分六步得到：单侧判据把它归结为素数余项的上界；一个 Gram 行列式由定理 A、B 从上方、由定理 C 从下方界定，主量相消，得到主不等式 \(m\cdot\mathrm{rem}\le f\,a\log^5b\)；除以 \(m\ge\sqrt x\) 得到指数 \(\tfrac12\)。
-  deps: [zf-statement, one-sided-criterion, choice-of-d, main-inequality, one-sided-bound]
+  deps: [endgame-reduction, one-sided-criterion, choice-of-d, main-inequality, one-sided-bound]
   sources: [Liu §2, Rubinstein 提纲, grh-lean GUIDE.md §3]
   code: [Main.lean, Statements.lean, New/Reduction/MainInequality.lean]
   liu: §2
@@ -1060,109 +1060,61 @@ concepts:
   deps: [euclidean-lattice, hermitian-vector-bundles, gram-determinant-squeeze]
   sources: [Bost 1996, Bost 2001, Laurent 1994, Waldschmidt 2000, Liu §7]
   core: true
-- id: large-sieve
-  title: 对偶原理与大筛法
-  en: The duality principle and the large sieve
-  layer: part-reduction
-  kind: theorem
-  status: classical
-  summary: 大筛不等式 \(\sum_{q\le Q}\sum_{\chi}* |\sum_n a_n\chi(n)|^{2}\le(N+Q^{2})\Sigma|a_n|^{2}\) 控制特征和的均方，是零密度与平均素数分布的核心。
-  deps: [character-orthogonality]
-  sources: [Iwaniec–Kowalski 2004, Davenport 2000]
-  plan: 陈述加性与乘性大筛，说明它与零密度、Bombieri–Vinogradov 的关系，以及初步审读所说“与大筛启发一致”的含义。
 - id: quadratic-twist-families
   title: 二次扭族上的均方
   en: Mean squares over families of quadratic twists
   layer: part-reduction
   kind: method
   status: classical
-  summary: 对一族二次扭 \(\chi\cdot(\cdot/q)\) 求均方时对角项占主导，因此除极少数 \(q\) 外特征和都有平方根抵消。
-  deps: [legendre-jacobi-symbol, large-sieve]
-  sources: [标准教材]
-  plan: 解释“几乎所有二次扭”的均方论证与例外集大小，说明开发为何把 \(q\)、\(d\) 取在 \(e^{Y^{\varepsilon/5}}\) 这样巨大的范围里。
+  summary: 对奇数\(n\)上的系数\(c_n\)，\(\sum_{v\le V}|\sum_nc_n(v/n)|^2\)至多是\(V\)乘以\(nn'\)为平方的对角和，加上由 Pólya–Vinogradov 不等式控制的非对角项；代码在\(d\)的选取中用它的平滑形式，对所有\(v\le T^2\)求和，不用大筛法。
+  deps: [legendre-jacobi-symbol, polya-vinogradov]
+  sources: [Heath-Brown 1995, Jutila 1975, Liu 附录 B]
+  code: [Lib/Analytic/QuadraticTwist.lean]
+  liu: 附录 B（引理 B.13，定理 B.14，推论 B.15）
 - id: mollifier-method
   title: 软化子与零点检测
   en: Mollifiers and zero detection
   layer: part-reduction
   kind: method
   status: classical
-  summary: 用截断的 \(\sum \mu(d)\chi(d)d^{-s}\) 乘 \(L(s,\chi)\) 抵消主要部分，把“有零点”转化为某个 Dirichlet 多项式块的值不小，是零密度估计的标准起点。
-  deps: [dirichlet-series, zero-density-estimates]
-  sources: [标准教材]
-  plan: 写出软化子恒等式与零点检测步骤，说明开发的方盒零密度证明中软化子长度 \(Y=Q^4\) 的选择。
+  summary: 软化子\(M_Y=\sum_{d\le Y}\mu(d)\chi(d)d^{-s}\)使\(L\cdot M_Y\)在\(n\le Y\)上等于\(1\)，从而把零点变成 Dirichlet 多项式的大值；代码在\(d\)的选取中用平滑变体：\(\chi\mu\)的 theta 级数在\(u>1/T\)处截断，零点由三线定理检测。
+  deps: [dirichlet-series, zero-density-estimates, dirichlet-theta-series]
+  sources: [Montgomery 1971, Iwaniec–Kowalski 2004, Hardy–Wright 2008, Liu 附录 B]
+  code: [Lib/Analytic/QuadraticTwist.lean]
+  liu: 附录 B（§B.6，引理 B.11，命题 B.12）
 - id: polya-vinogradov
   title: Pólya–Vinogradov 不等式
   en: The Pólya–Vinogradov inequality
   layer: part-reduction
   kind: theorem
   status: classical
-  summary: 非主特征的部分和 \(\ll \sqrt{q} \log q\)；二次扭零点计数的输入。
-  deps: []
-  sources: [Liu 附录 B]
-  plan: 非主特征的部分和 \(\ll \sqrt{q} \log q\)；二次扭零点计数的输入。B2 写出。
+  summary: 对模\(q\)的非主特征\(\chi\)与每个\(X\ge0\)，\(|\sum_{1\le v\le X}\chi(v)|\le2\sqrt q(1+\log q)\)（本原且\(q\ge2\)时去掉因子\(2\)）；由本原特征的 Gauss 和\(|\tau(\chi)|=\sqrt q\)、几何级数的弦不等式与 Möbius 筛完整证明，是\(d\)的选取中唯一用到的特征和估计。
+  deps: [dirichlet-character, primitive-character-conductor, induced-character, gauss-sum]
+  sources: [Pólya 1918, Vinogradov 1918, Davenport 2000, Montgomery–Vaughan 2007, Liu 附录 B]
   code: [Lib/Analytic/PolyaVinogradov.lean]
-  liu: 附录 B
+  liu: 附录 B（引理 B.9）
 - id: dirichlet-theta-series
   title: Dirichlet 特征的 theta 级数
   en: Theta series of Dirichlet characters
   layer: part-reduction
-  kind: background
+  kind: theorem
   status: classical
-  summary: 特征的 theta 级数与函数方程；零点计数中的光滑化。
-  deps: []
-  sources: [Liu 附录 B]
-  plan: 特征的 theta 级数与函数方程；零点计数中的光滑化。B2 写出。
+  summary: 对奇偶性为\(j\)的非主特征\(\chi\)，\(\theta_\chi(u)=u^{1/2}\sum\chi(n)(nu)^je^{-\pi n^2u^2}\)满足 Riemann 公式\(\int_0^\infty\theta_\chi(u)u^{s-1/2}du/u=\Gamma_j(s)L(s,\chi)\)（\(\operatorname{Re}s>0\)）；本原时有取绝对值的变换公式\(|\theta_\chi(1/(qt))|=|\theta_\chi(t)|\)与对折\(\int_0^\infty=2\int_{q^{-1/2}}^\infty\)；由 Poisson 求和完整证明。
+  deps: [polya-vinogradov, character-parity, character-orthogonality, completed-dirichlet-l-function, mellin-transform, gamma-function]
+  sources: [Davenport 2000, Montgomery–Vaughan 2007, Liu 附录 B]
   code: [Lib/Analytic/DirichletTheta.lean]
-  liu: 附录 B
-- id: zf-statement
-  title: 半平面非零陈述 (ZF) 与 (ZF*)
-  en: The half-plane statements (ZF) and (ZF*)
-  layer: part-reduction
-  kind: statement
-  status: statement
-  summary: (ZF) 断言每个本原 Dirichlet 特征的 \(L\) 函数在 \(\operatorname{Re}s>\tfrac12\) 上不为零（平凡特征除去 \(s=1\)），(ZF*) 是对一切特征的同一陈述；由 Euler 因子不为零二者等价。(ZF) 是这条路线要证明的唯一深部陈述。
-  deps: [primitive-character-conductor, dirichlet-l-function]
-  sources: [待补出处]
-  plan: B2 重写（第 15 章）：去掉 comparator 认证，按 New/Main 与 grh 重写。正文暂为原始路线的旧文。
-  code: [New/Main.lean, New/Reduction/OneSidedBound.lean, Main.lean]
-  liu: §1.1、§9.5
-  core: true
-- id: rh-from-right-half-plane
-  title: 由右半平面非零推出 RH
-  en: RH from the right half-plane
-  layer: part-reduction
-  kind: proposition
-  status: statement
-  summary: 若 \(\zeta\) 在 \(\operatorname{Re} s>1/2\)（\(s\ne1\)）不为零，则用函数方程把 \(\operatorname{Re} s<1/2\) 的零点反射过来得到矛盾，从而 RH 成立。
-  deps: [functional-equation-zeta, trivial-zeros, zf-statement]
-  sources: [src/Formalism/GammaFactorNonvanishing/RhOfRight.lean, src/Formalism/GammaFactorNonvanishing/CritLine.lean]
-  plan: B2 重写（第 15 章）：去掉 comparator 认证，按 New/Main 与 grh 重写。正文暂为原始路线的旧文。
-  code: [New/Main.lean, New/Reduction/OneSidedBound.lean, Main.lean]
-  liu: §1.1、§9.5
-- id: critical-line-all
-  title: Dirichlet L 函数的临界线陈述
-  en: The critical line for Dirichlet L-functions
-  layer: part-reduction
-  kind: proposition
-  status: statement
-  summary: 在 (ZF*) 下，本原特征在临界带中的零点由函数方程反射到 \(\operatorname{Re}s>\tfrac12\)，所以落在临界线上；非本原特征在临界带中的零点与诱导它的本原特征相同（多出的 Euler 因子不为零），所以一切特征的零点都在临界线上。
-  deps: [zf-statement, l-function-imprimitive-factors, completed-dirichlet-l-function, functional-equation-dirichlet]
-  sources: [src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean]
-  plan: B2 重写（第 15 章）：去掉 comparator 认证，按 New/Main 与 grh 重写。正文暂为原始路线的旧文。
-  code: [New/Main.lean, New/Reduction/OneSidedBound.lean, Main.lean]
-  liu: §1.1、§9.5
+  liu: 附录 B（§B.5，引理 B.10）
 - id: endgame-reduction
-  title: 末端推导及其 comparator 核验
-  en: The endgame and its comparator check
+  title: 最终陈述及其推导
+  en: The final statements and their derivation
   layer: part-reduction
   kind: theorem
-  status: statement
-  summary: 由 (ZF*) 推出最终陈述 (S1)–(S4) 只用十条 Mathlib 中的标准事实；本书在只含 Mathlib 的环境中用 comparator 认证了这一推导，公理只有三条标准公理，并核对了这四条陈述恰好给出开发的五个最终定理。
-  deps: [rh-from-right-half-plane, critical-line-all, zf-statement, community-checks]
-  sources: [src/Supplements/Kernels/MainTheorems.lean]
-  plan: B2 重写（第 15 章）：去掉 comparator 认证，按 New/Main 与 grh 重写。正文暂为原始路线的旧文。
-  code: [New/Main.lean, New/Reduction/OneSidedBound.lean, Main.lean]
-  liu: §1.1、§9.5
+  status: proof
+  summary: 形式化以五个 Lean 声明结束，它们的陈述是 (S1) 黎曼猜想（两个声明的陈述字面上相同）、(S2) 一切 Dirichlet \(L\)函数在\(\operatorname{Re}s>\tfrac12\)上不为零、(S3) 一切特征与 (S4) 本原特征的临界线陈述；本页完整证明由 (S2) 可推出其余各条，只用 Gamma 因子与 Euler 因子不为零、换级与本原特征的函数方程，而 (S2) 是路线声称证明的陈述，即单侧判据的推论 3。
+  deps: [one-sided-criterion, induced-character, l-function-imprimitive-factors, functional-equation-dirichlet, completed-zeta, gamma-function]
+  sources: [Liu §1.1, Liu §9.5, Liu 附录 B, Davenport 2000, Montgomery–Vaughan 2007]
+  code: [Main.lean, Statements.lean, New/Main.lean, Lib/Analytic/ZeroSymmetry.lean, New/Reduction/OneSidedBound.lean]
+  liu: §1.1、§9.5（定理 9.7、9.8）、附录 B（引理 B.16，命题 B.17）
   core: true
 - id: one-sided-criterion
   title: 单侧判据
@@ -1181,12 +1133,12 @@ concepts:
   en: 'The choice of d: avoiding the twisted zeros'
   layer: part-reduction
   kind: theorem
-  status: sketch
-  summary: 对模 \(N\) 的一个剩余类（其中的素数都 \(\equiv7\pmod8\)），存在其中的素数 \(d\)，使各扭 \(L(s,\xi\chi_d)\) 在方盒 \(\operatorname{Re}s\ge\beta\)、\(|\operatorname{Im}s|\le H\) 内没有零点；由一个只用 Pólya–Vinogradov 不等式的二次扭零点密度计数推出。
-  deps: [polya-vinogradov, quadratic-reciprocity, dirichlet-theorem-primes-ap]
+  status: proof
+  summary: 对模\(N\)的一个可逆剩余类（其中的素数都\(\equiv7\pmod8\)），存在其中的素数\(d\)，使各扭\(L(s,\xi\chi_d)\)在方盒\(\operatorname{Re}s\ge\beta\)、\(|\operatorname{Im}s|\le H\)内没有零点；完整证明：零点迫使 theta 积分\(J\)很大（三线定理），\(J\)在整族上的和很小（均方与 Pólya–Vinogradov），坏素数只有\(O(X^{1-\delta/2})\)个，与\(\sum\log p/p\)的发散相矛盾。
+  deps: [polya-vinogradov, dirichlet-theta-series, quadratic-twist-families, mollifier-method, quadratic-reciprocity, dirichlet-theorem-primes-ap, l-function-imprimitive-factors, gamma-function, zeta-nonvanishing-re-one, legendre-jacobi-symbol]
   sources: [Liu §5.2, Liu 附录 B, Jutila 1975, Heath-Brown 1995]
   code: [Lib/Analytic/QuadraticTwist.lean, Lib/Analytic/ZeroSymmetry.lean, New/Reduction/Zeros/Criterion.lean]
-  liu: §5.2、附录 B
+  liu: §5.2（定理 5.6）、附录 B（§B.6，引理 B.11–B.13，定理 B.14，推论 B.15）
   core: true
 - id: number-field
   title: 数域
@@ -4478,7 +4430,7 @@ concepts:
   kind: statement
   status: statement
   summary: 开发声称证明：\(\zeta\) 的非平凡零点都在 \(\operatorname{Re} s=1/2\) 上，每个 Dirichlet L 函数在 \(\operatorname{Re} s>1/2\) 不为零，且其临界带内的零点都在临界线上。
-  deps: [riemann-hypothesis, grh-dirichlet, zf-statement, endgame-reduction]
+  deps: [riemann-hypothesis, grh-dirichlet, endgame-reduction]
   sources: [公告 p.1, 公告, 社区仓库 NOTES]
   plan: B4 重写（第 81 章）：只引用他人的核验结论。正文暂为原始路线的旧文。
   code: [Statements.lean, Main.lean]
@@ -4548,7 +4500,7 @@ concepts:
   kind: statement
   status: statement
   summary: 对每个 \(N\ge1\)、每个模 \(N\) 的 Dirichlet 特征 \(\chi\)（不要求本原）与 \(\operatorname{Re} s>1/2\)，若 \(\chi\ne1\) 或 \(s\ne1\)，则 \(L(s,\chi)\ne0\)；它字面上就是深部陈述 (ZF*)。
-  deps: [mathlib-dirichlet-l-function, zf-statement, endgame-reduction]
+  deps: [mathlib-dirichlet-l-function, endgame-reduction]
   sources: [src/Main.lean, src/Statements.lean, MIT 记录]
   plan: B4 重写（第 82 章）：基线换到 72fead10，路径与提交号全换。正文暂为原始路线的旧文。
   code: [Statements.lean, Main.lean]
@@ -4560,7 +4512,7 @@ concepts:
   kind: statement
   status: statement
   summary: 对每个 Dirichlet 特征（本原或不本原），若 \(0<\operatorname{Re} s<1\) 且 \(L(s,\chi)=0\)，则 \(\operatorname{Re} s=1/2\)；写成开带内的零点，是为了排除非本原特征的 Euler 因子在 \(\operatorname{Re} s=0\) 上的零点，所以它与本原特征的陈述等价；证明项是 Claim.strip 作用于 (S2)。
-  deps: [mathlib-dirichlet-l-function, final-statement-nonvanishing, critical-line-all]
+  deps: [mathlib-dirichlet-l-function, final-statement-nonvanishing, endgame-reduction]
   sources: [src/Main.lean, src/Statements.lean]
   plan: B4 重写（第 82 章）：基线换到 72fead10，路径与提交号全换。正文暂为原始路线的旧文。
   code: [Statements.lean, Main.lean]
@@ -4572,7 +4524,7 @@ concepts:
   kind: statement
   status: statement
   summary: 对本原 Dirichlet 特征（本原指导子等于模数，模 1 的平凡特征也算），若 \(0<\operatorname{Re} s<1\) 且 \(L(s,\chi)=0\)，则 \(\operatorname{Re} s=1/2\)；这是 Dirichlet L 函数的 GRH 的标准形式，证明项 critAll 经 Formalism.VW.critLine 由 (S2) 与函数方程得到。
-  deps: [final-statement-critical-line-all, critical-line-all]
+  deps: [final-statement-critical-line-all, endgame-reduction]
   sources: [src/Main.lean, src/Supplements/Kernels/MainTheorems.lean]
   plan: B4 重写（第 82 章）：基线换到 72fead10，路径与提交号全换。正文暂为原始路线的旧文。
   code: [Statements.lean, Main.lean]
@@ -4940,7 +4892,7 @@ aliases:
   character-hypotheses: original-route
   character-hypotheses-from-host: original-route
   character-selmer-lengths: original-route
-  character-sum-bounds: large-sieve
+  character-sum-bounds: quadratic-twist-families
   chebotarev-density: global-class-field-theory
   chebyshev-growth-conjugation: one-sided-criterion
   chebyshev-normalisation-heuristic: one-sided-criterion
@@ -4981,7 +4933,8 @@ aliases:
   counting-primes-progression: primes-in-windows
   covolume-bound-shimura: library-conventions
   covolume-congruence-idea: original-route
-  critical-line-primitive: critical-line-all
+  critical-line-all: endgame-reduction
+  critical-line-primitive: endgame-reduction
   crystalline-comparison-abelian: abelian-varieties
   cusp-form-covolume-bound: original-route
   cusp-forms: modular-forms
@@ -4997,7 +4950,7 @@ aliases:
   dead-alternative-route: original-route
   dead-code: three-editions
   deep-inputs-sha: original-route
-  deep-statement-every-character: zf-statement
+  deep-statement-every-character: endgame-reduction
   deep-statement-route: argument-architecture
   defect-bound-from-hv: local-loss
   definite-side-condition: original-route
@@ -5027,7 +4980,7 @@ aliases:
   divisor-bound: mollifier-method
   doubling-method: rallis-inner-product-formula
   dual-abelian-polarisation: shimura-in-lib
-  duality-principle: large-sieve
+  duality-principle: quadratic-twist-families
   effective-finiteness-k: original-route
   eichler-shimura-relation: kuga-sato-varieties
   eigenspace-bound-psi: odd-class-bound
@@ -5038,11 +4991,11 @@ aliases:
   elaborator-and-tactics: lean-4
   eleven-size-hypotheses: main-inequality
   elliptic-curves-over-c: elliptic-curves
-  endgame-covers-final: endgame-reduction
+  endgame-covers-final: community-checks
   engine-square-root-saving: main-inequality
   engine-theorem: original-route
   error-absorption: main-inequality
-  euler-factor-nonvanishing: zf-statement
+  euler-factor-nonvanishing: endgame-reduction
   exceptional-twists: original-route
   existence-of-good-pairs: original-route
   existence-of-points: original-route
@@ -5082,7 +5035,7 @@ aliases:
   galois-cohomology-formal: odd-class-bound
   galois-deformation-theory: r-equals-t
   galois-reps-modular-forms: galois-reps-automorphic
-  gamma-factor-nonvanishing: critical-line-all
+  gamma-factor-nonvanishing: endgame-reduction
   gap-bound-top-inequality: original-route
   gap-error-bracket: main-inequality
   gauss-sum-euler-system: euler-systems
@@ -5190,6 +5143,7 @@ aliases:
   landau-lemma-laplace: one-sided-criterion
   langlands-classification-gln: zelevinsky-segments
   langlands-functoriality: base-change-unitary-gl
+  large-sieve: quadratic-twist-families
   lattice-datum: main-inequality
   lattice-invariants-dev: bost-slope-inequality
   lattice-neighbours: automorphic-forms-definite-unitary
@@ -5442,7 +5396,7 @@ aliases:
   oscillation-form-unused: one-sided-criterion
   other-expositions: no-human-proof
   other-link-conditions: original-route
-  our-comparator-endgame: endgame-reduction
+  our-comparator-endgame: community-checks
   outer-sum: original-route
   p-adic-monodromy-theorem: de-rham-crystalline-semistable
   p-adic-numbers: local-fields
@@ -5511,7 +5465,8 @@ aliases:
   residual-representations: l-adic-galois-representations
   residually-reducible-crux: original-route
   resolution-of-singularities: original-route
-  rh-second-route: rh-from-right-half-plane
+  rh-from-right-half-plane: endgame-reduction
+  rh-second-route: endgame-reduction
   ribet-method: residually-reducible-automorphy
   risky-construct-scan: print-axioms
   robin-corollary: robin-criterion
@@ -5662,4 +5617,5 @@ aliases:
   zelevinsky-to-wd: local-langlands-gln
   zero-density-box: choice-of-d
   zero-freeness-notions: one-sided-bound
-  zf-implies-zf-star: zf-statement
+  zf-implies-zf-star: endgame-reduction
+  zf-statement: endgame-reduction

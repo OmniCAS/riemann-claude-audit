@@ -4,7 +4,7 @@ These ten pages are for readers who already know the background. They explain th
 
 The code states two theorems in Lean: \(\zeta(s)\neq0\) for \(\operatorname{Re}s>\tfrac12\), \(s\neq1\); and, for every Dirichlet character \(\chi\), \(L(s,\chi)\neq0\) for \(\operatorname{Re}s>\tfrac12\) whenever \(\chi\) is non-principal or \(s\neq1\). Third parties report that the archive compiles with only the three standard axioms and that independently implemented kernels accept its proofs.
 
-This book has certified with a comparator only the endgame: the derivation of the five final theorems from the half-plane statement (ZF*) for all Dirichlet characters, using ten standard facts from Mathlib. The equivalence of (ZF*) with the statement (ZF) for primitive characters rests on the non-vanishing of the extra Euler factors of imprimitive characters; it is classical and lies outside that comparator check ([[zf-statement]], [[endgame-reduction]]).
+This book has certified with a comparator only the endgame: the derivation of the five final theorems from the half-plane statement (ZF*) for all Dirichlet characters, using ten standard facts from Mathlib. The equivalence of (ZF*) with the statement (ZF) for primitive characters rests on the non-vanishing of the extra Euler factors of imprimitive characters; it is classical and lies outside that comparator check ([[endgame-reduction]]).
 
 The rest of the argument exists in two forms: about 175,000 Lean files, and several written reconstructions, namely the main-line paper, the zeta-case guide, the code-map guide, the long exposition, the attribution note and the architecture guide. Each reads part of the code and none reads all of it; all were written with AI assistance, and none has been reviewed. No human-reviewed proof exists ([[no-human-proof]]). Nothing on these pages says that the Riemann Hypothesis or the generalised Riemann Hypothesis has a proof: the route claims them, and the claim rests on Lean proofs accepted by machines whose mathematics has not yet been written out and checked in full by people.
 
@@ -42,7 +42,7 @@ Appendix A: [a check of the Hexagon preprint](#/expert-hexagon), a short proof o
 
 - The whole argument in one chapter: [the idea of the proof](#/book/g-idea), starting from [[argument-architecture]].
 - What is claimed, and the final statements: [the claim and the checks](#/book/g-claim), [the five final statements](#/book/s-statements).
-- The endgame and its certification: [the endgame](#/book/s-endgame), [[zf-statement]], [[endgame-reduction]].
+- The endgame and its certification: [the endgame](#/book/s-endgame), [[endgame-reduction]].
 - How far the checks by others have got: [the state of verification](#/book/ap-status), and the guides [third-party checks](#/third-party), [the state of verification](#/verification-status) and [our comparator check](#/our-check).
 - The reconstructions compared: [the texts compared](#/book/ap-comparison).
 

@@ -8,7 +8,7 @@ For \(p\mid N^*\) we have \(\chi^*(p)=0\) and \(E_p=1\); only the **correction f
 \[
 s=\frac{i(\theta_p+2\pi k)}{\log p}\qquad(k\in\mathbb Z),
 \]
-all on the imaginary axis \(\operatorname{Re}s=0\), all simple, consecutive ones \(2\pi/\log p\) apart. For \(\operatorname{Re}s\neq0\), \(|\chi^*(p)p^{-s}|=p^{-\operatorname{Re}s}\neq1\), so \(E_p(s)\neq0\); in particular \(E_p\) does not vanish in the right half-plane \(\operatorname{Re}s>0\) ([[zf-statement]]).
+all on the imaginary axis \(\operatorname{Re}s=0\), all simple, consecutive ones \(2\pi/\log p\) apart. For \(\operatorname{Re}s\neq0\), \(|\chi^*(p)p^{-s}|=p^{-\operatorname{Re}s}\neq1\), so \(E_p(s)\neq0\); in particular \(E_p\) does not vanish in the right half-plane \(\operatorname{Re}s>0\) ([[endgame-reduction]]).
 
 Consequently, off the imaginary axis, \(L(s,\chi)\) and \(L(s,\chi^*)\) have the same zeros with the same multiplicities; when \(\chi\) is principal, both have a simple pole at \(s=1\), since the correction factors do not vanish at \(s=1\). In particular, in the critical strip \(0<\operatorname{Re}s<1\) the \(L\)-function of an imprimitive character has exactly the same zeros as that of the primitive character.
 
@@ -32,9 +32,9 @@ Zeros of principal characters at \(s=0\). \(L(s,\mathbf 1_6)=\zeta(s)(1-2^{-s})(
 
 ## Role in this problem
 
-The statement (ZF) that the proof route claims to prove is: for every primitive character \(\psi\) and \(\operatorname{Re}s>\tfrac12\), \(L(s,\psi)\neq0\), where \(s=1\) is excluded for \(\psi=\mathbf 1_1\) ([[zf-statement]]). By the identity of this page it implies the statement (ZF*) for all characters: for every character \(\chi\) modulo \(N\) and \(\operatorname{Re}s>\tfrac12\), \(L(s,\chi)\neq0\), where \(s=1\) is excluded for \(\chi=\mathbf 1_N\). The deduction uses two facts: the correction factors do not vanish for \(\operatorname{Re}s>0\), and \(\chi\neq\mathbf 1_N\) implies \(\chi^*\neq\mathbf 1_1\), so the exceptions at the pole match on both sides ([[zf-statement]]).
+The statement (ZF) that the proof route claims to prove is: for every primitive character \(\psi\) and \(\operatorname{Re}s>\tfrac12\), \(L(s,\psi)\neq0\), where \(s=1\) is excluded for \(\psi=\mathbf 1_1\) ([[endgame-reduction]]). By the identity of this page it implies the statement (ZF*) for all characters: for every character \(\chi\) modulo \(N\) and \(\operatorname{Re}s>\tfrac12\), \(L(s,\chi)\neq0\), where \(s=1\) is excluded for \(\chi=\mathbf 1_N\). The deduction uses two facts: the correction factors do not vanish for \(\operatorname{Re}s>0\), and \(\chi\neq\mathbf 1_N\) implies \(\chi^*\neq\mathbf 1_1\), so the exceptions at the pole match on both sides ([[endgame-reduction]]).
 
-The same identity serves for the critical line. If \(0<\operatorname{Re}s<1\) and \(L(s,\chi)=0\), then \(L(s,\chi^*)=0\); so the question of zeros in the critical strip for all characters reduces to primitive characters, which are then handled by their functional equation ([[critical-line-all]], [[endgame-reduction]]).
+The same identity serves for the critical line. If \(0<\operatorname{Re}s<1\) and \(L(s,\chi)=0\), then \(L(s,\chi^*)=0\); so the question of zeros in the critical strip for all characters reduces to primitive characters, which are then handled by their functional equation ([[endgame-reduction]]).
 
 ## Common pitfalls
 

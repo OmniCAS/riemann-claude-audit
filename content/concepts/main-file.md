@@ -50,7 +50,7 @@ theorem claimAll : Claim.HalfPlane ∧ Claim.Strip ∧ Claim.Zeta :=
   ⟨allChi, Claim.strip allChi, Claim.zeta allChi⟩
 ```
 
-这些证明项的类型不是 `Statements.lean` 中的常量，而是开发内部的同文副本：`UpperTheory.EveryCharacter`（`CharacterBoxes/EveryCharacter.lean`），`Claim.HalfPlane`、`Claim.Strip`、`Claim.Zeta`（`CharacterBoxes/HalfPlane.lean`），以及 `critAll` 的显式量词。`Statements.lean` 甚至不在 `MainTheorems` 的导入闭包里。Lean 接受 `Main.lean` 中的五行，是因为每个副本与对应的定义按定义展开后相等；内核在检查这五行时做的就是这个比较。所以 `Statements.lean` 的四个定义是独立写给读者的，它们与证明所用的副本相同这一点，由内核检查，而不靠人读。`allChi` 背后的唯一深部陈述在 `src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean` 中给出（[[zf-statement]]）。
+这些证明项的类型不是 `Statements.lean` 中的常量，而是开发内部的同文副本：`UpperTheory.EveryCharacter`（`CharacterBoxes/EveryCharacter.lean`），`Claim.HalfPlane`、`Claim.Strip`、`Claim.Zeta`（`CharacterBoxes/HalfPlane.lean`），以及 `critAll` 的显式量词。`Statements.lean` 甚至不在 `MainTheorems` 的导入闭包里。Lean 接受 `Main.lean` 中的五行，是因为每个副本与对应的定义按定义展开后相等；内核在检查这五行时做的就是这个比较。所以 `Statements.lean` 的四个定义是独立写给读者的，它们与证明所用的副本相同这一点，由内核检查，而不靠人读。`allChi` 背后的唯一深部陈述在 `src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean` 中给出（[[endgame-reduction]]）。
 
 ### 未使用的导入
 

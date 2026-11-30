@@ -46,7 +46,7 @@ L(s,\chi)=L(s,\chi_{-4})\,(1+3^{-s}).
 
 ## 在本问题中的作用
 
-(S3) 是末端推导的输出之一。在代码中，`claimAll` 定义在 `src/Supplements/Kernels/MainTheorems.lean`，是三元组 `⟨allChi, Claim.strip allChi, Claim.zeta allChi⟩`；`.2.1` 取出第二项，即 `src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean` 中的 `Claim.strip` 作用于 (S2)。`Claim.strip` 的论证是：设零点在开带内且 \(\operatorname{Re}s<\tfrac12\)，先经 Euler 因子过渡到诱导它的本原特征，再用完全 \(L\) 函数的函数方程把零点反射到 \(1-s\)，与 (S2) 矛盾；\(\operatorname{Re}s>\tfrac12\) 的情形直接与 (S2) 矛盾（[[critical-line-all]]）。这个文件只导入 Mathlib。
+(S3) 是末端推导的输出之一。在代码中，`claimAll` 定义在 `src/Supplements/Kernels/MainTheorems.lean`，是三元组 `⟨allChi, Claim.strip allChi, Claim.zeta allChi⟩`；`.2.1` 取出第二项，即 `src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean` 中的 `Claim.strip` 作用于 (S2)。`Claim.strip` 的论证是：设零点在开带内且 \(\operatorname{Re}s<\tfrac12\)，先经 Euler 因子过渡到诱导它的本原特征，再用完全 \(L\) 函数的函数方程把零点反射到 \(1-s\)，与 (S2) 矛盾；\(\operatorname{Re}s>\tfrac12\) 的情形直接与 (S2) 矛盾（[[endgame-reduction]]）。这个文件只导入 Mathlib。
 
 从 (S2) 到 (S3) 的推导本书用 comparator 认证过（[[endgame-reduction]]）。(S3) 作为整个开发的定理只有他人报告的机器检查，即页头的第三方核验；在书面证明一轴上它与 (S2) 一样是未追踪的（[[three-state-summary]]）。
 

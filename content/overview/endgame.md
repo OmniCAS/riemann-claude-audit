@@ -2,7 +2,7 @@
 
 ## 要推出什么
 
-(ZF) 是陈述：对每个本原特征 \(\psi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\psi)\neq0\)，\(\psi\) 是模 \(1\) 的平凡特征时除去 \(s=1\)。(ZF*) 是同一陈述对一切 Dirichlet 特征 \(\chi\)（本原与否）的形式，除去的是“\(\chi\) 为主特征且 \(s=1\)”（[[zf-statement]]）。
+(ZF) 是陈述：对每个本原特征 \(\psi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\psi)\neq0\)，\(\psi\) 是模 \(1\) 的平凡特征时除去 \(s=1\)。(ZF*) 是同一陈述对一切 Dirichlet 特征 \(\chi\)（本原与否）的形式，除去的是“\(\chi\) 为主特征且 \(s=1\)”（[[endgame-reduction]]）。
 
 最终陈述有四条：(S1) 黎曼猜想，即 \(\zeta\) 在平凡零点与 \(s=1\) 之外的零点都在 \(\operatorname{Re}s=\tfrac12\) 上；(S2) 就是 (ZF*)；(S3) 对一切特征，\(L(s,\chi)\) 在 \(0<\operatorname{Re}s<1\) 中的零点都在 \(\operatorname{Re}s=\tfrac12\) 上；(S4) 同 (S3)，限于本原特征。Lean 代码的五个最终定理就是这四条，(S1) 写了两遍（[[endgame-reduction]]）。本章证明 (ZF) \(\Rightarrow\) (ZF*) 与 (ZF*) \(\Rightarrow\) (S1)、(S3)、(S4)。
 
@@ -22,7 +22,7 @@
 
 ## 从本原特征到全部特征
 
-设 \(\chi\) 模 \(N\)，由本原特征 \(\chi^*\) 诱导。比较 Euler 乘积，\(L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}(1-\chi^*(p)p^{-s})\)。\(\chi\) 是主特征当且仅当 \(\chi^*\) 是模 \(1\) 的平凡特征，所以 (ZF*) 中允许的 \((\chi,s)\) 对应 (ZF) 中允许的 \((\chi^*,s)\)；第一个因子由 (ZF) 不为零，其余因子由引理 1 不为零。所以 (ZF) 推出 (ZF*)；反方向是显然的。在 Lean 代码中，这一步位于深部论证之内。证明与模 \(12\) 的例子见[[zf-statement]]。
+设 \(\chi\) 模 \(N\)，由本原特征 \(\chi^*\) 诱导。比较 Euler 乘积，\(L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}(1-\chi^*(p)p^{-s})\)。\(\chi\) 是主特征当且仅当 \(\chi^*\) 是模 \(1\) 的平凡特征，所以 (ZF*) 中允许的 \((\chi,s)\) 对应 (ZF) 中允许的 \((\chi^*,s)\)；第一个因子由 (ZF) 不为零，其余因子由引理 1 不为零。所以 (ZF) 推出 (ZF*)；反方向是显然的。在 Lean 代码中，这一步位于深部论证之内。证明与模 \(12\) 的例子见[[endgame-reduction]]。
 
 ## 右半平面推出 RH
 
@@ -34,7 +34,7 @@
 
 ## 临界线
 
-设 (ZF*) 成立，\(\chi\) 本原，\(L(s,\chi)=0\)，\(0<\operatorname{Re}s<\tfrac12\)。由引理 2，\(\Lambda(s,\chi)=0\)；对 \(\bar\chi\) 用函数方程得 \(\Lambda(1-s,\bar\chi)=0\)，再由引理 2 得 \(L(1-s,\bar\chi)=0\)，而 \(\operatorname{Re}(1-s)>\tfrac12\)，与 (ZF*) 矛盾。\(\operatorname{Re}s>\tfrac12\) 的情形直接与 (ZF*) 矛盾。这是 (S4)。对一般的 \(\chi\)，开带中的零点由引理 1 是 \(L(s,\chi^*)\) 的零点，于是得到 (S3)。完整的证明与例子见[[critical-line-all]]。
+设 (ZF*) 成立，\(\chi\) 本原，\(L(s,\chi)=0\)，\(0<\operatorname{Re}s<\tfrac12\)。由引理 2，\(\Lambda(s,\chi)=0\)；对 \(\bar\chi\) 用函数方程得 \(\Lambda(1-s,\bar\chi)=0\)，再由引理 2 得 \(L(1-s,\bar\chi)=0\)，而 \(\operatorname{Re}(1-s)>\tfrac12\)，与 (ZF*) 矛盾。\(\operatorname{Re}s>\tfrac12\) 的情形直接与 (ZF*) 矛盾。这是 (S4)。对一般的 \(\chi\)，开带中的零点由引理 1 是 \(L(s,\chi^*)\) 的零点，于是得到 (S3)。完整的证明与例子见[[endgame-reduction]]。
 
 ## Lean 中的核验
 

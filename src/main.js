@@ -229,7 +229,7 @@ const OVERVIEW_DOCS = {
   "expert-gives": guide("expert-gives", L["expert-gives"], ["有限域上的情形、其他 L 函数、K 理论的副产品、一般原理与未解决的问题", "The finite-field case, other L-functions, a by-product in K-theory, a general principle and open questions"], [["expert-inputs", L["expert-inputs"]]], []),
   statuses: guide("statuses", L.statuses, ["七个状态标签、它们的次序、出处的写法与尚未写成的页面", "The seven status labels, their order, how sources are cited, and pages not yet written"], [["provenance", L.provenance], ["lean-reading", L.reading]], ["final-statement-rh", "one-sided-criterion", "main-inequality"]),
   "final-statements": guide("final-statements", L.final, ["Main.lean 的五个定理读成数学：只用 Mathlib 的定义，没有偷换名字", "The five theorems of Main.lean as mathematics: Mathlib's definitions only, no name swapped"], [["endgame", L.endgame], ["lean-reading", L.reading]], ["final-statement-rh", "final-statement-nonvanishing", "mathlib-riemann-hypothesis", "riemann-zeta-function", "dirichlet-character", "dirichlet-l-function"]),
-  endgame: guide("endgame", L.endgame, ["从半平面非零推出五个最终陈述：完整的短证明", "The five final statements from half-plane non-vanishing: a complete short proof"], [["final-statements", L.final], ["lean-reading", L.reading]], ["endgame-reduction", "functional-equation-zeta", "dirichlet-l-function", "zf-statement"]),
+  endgame: guide("endgame", L.endgame, ["从半平面非零推出五个最终陈述：完整的短证明", "The five final statements from half-plane non-vanishing: a complete short proof"], [["final-statements", L.final], ["lean-reading", L.reading]], ["endgame-reduction", "functional-equation-zeta", "dirichlet-l-function"]),
   provenance: guide("provenance", L.provenance, ["取得与固定源码的步骤；全部网址与哈希在本页出处", "How the source was obtained and pinned; all addresses and hashes are in the sources of this page"], [["code-graph", L.code], ["final-statements", L.final]]),
   "code-graph": guide("code-graph", L.code, ["grh/src 的模块图：按新的基线重建中", "The module graph of grh/src: being rebuilt for the new baseline"], [["provenance", L.provenance], ["lean-reading", L.reading]]),
   "lean-reading": guide("lean-reading", L.reading, ["写给不读 Lean 的读者：五个最终陈述、三个 Mathlib 定义与要人来读的文件", "For readers who do not read Lean: the five final statements, three Mathlib definitions and the files a human reads"], [["final-statements", L.final], ["provenance", L.provenance]], ["mathlib-riemann-hypothesis", "riemann-zeta-function", "dirichlet-character", "dirichlet-l-function", "lean-kernel", "comparator-tool"]),
@@ -238,7 +238,7 @@ const OVERVIEW_DOCS = {
 const app = document.querySelector("#app");
 const siteName = () => tr("黎曼猜想", "The Riemann Hypothesis");
 // The default focus of the dependency graph.
-const MAIN_CONCEPT = byId.has("zf-statement") ? "zf-statement" : concepts[0]?.id;
+const MAIN_CONCEPT = byId.has("endgame-reduction") ? "endgame-reduction" : concepts[0]?.id;
 
 const resolve = (id) => byId.get(id) ?? byId.get(conceptAliases.get(id));
 

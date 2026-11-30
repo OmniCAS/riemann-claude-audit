@@ -48,7 +48,7 @@
 
 ## 在本问题中的作用
 
-广义黎曼猜想对一切 Dirichlet 特征的 \(L\) 函数断言非平凡零点在临界线上（[[grh-dirichlet]]）；取 \(N=1\) 就回到黎曼猜想本身，因为 \(L(s,\mathbf 1_1)=\zeta(s)\)。证明路线声称证明的陈述 (ZF) 只涉及本原特征（[[zf-statement]]、[[primitive-character-conductor]]），再推到一切特征（[[zf-statement]]）。路线的后半部分在宿主域的 Galois 群上工作，那里的特征通过上面的 Galois 解释变成具体的 Dirichlet 特征（[[cyclotomic-fields]]、[[host-field-existence]]）。
+广义黎曼猜想对一切 Dirichlet 特征的 \(L\) 函数断言非平凡零点在临界线上（[[grh-dirichlet]]）；取 \(N=1\) 就回到黎曼猜想本身，因为 \(L(s,\mathbf 1_1)=\zeta(s)\)。证明路线声称证明的陈述 (ZF) 只涉及本原特征（[[endgame-reduction]]、[[primitive-character-conductor]]），再推到一切特征（[[endgame-reduction]]）。路线的后半部分在宿主域的 Galois 群上工作，那里的特征通过上面的 Galois 解释变成具体的 Dirichlet 特征（[[cyclotomic-fields]]、[[host-field-existence]]）。
 
 ## 常见误区
 

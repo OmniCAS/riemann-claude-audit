@@ -22,7 +22,7 @@ at \(t=14,15,21,22\), respectively. These values can be computed by summing with
 
 ## Role in this problem
 
-Density estimates control zeros at a fixed positive distance from the critical line. Proportion theorems give direct information about how many lie exactly on it. The next section matches the line count to the strip count over a finite height range. The [[rh-from-right-half-plane|final deduction]] in [the proof route](#/book/part-statement) excludes zeros in the right half of the strip and uses the functional equation to exclude those in the left half.
+Density estimates control zeros at a fixed positive distance from the critical line. Proportion theorems give direct information about how many lie exactly on it. The next section matches the line count to the strip count over a finite height range. The [[endgame-reduction|final deduction]] in [the proof route](#/book/part-statement) excludes zeros in the right half of the strip and uses the functional equation to exclude those in the left half.
 
 ## Sources
 

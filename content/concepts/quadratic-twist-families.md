@@ -1,49 +1,53 @@
 ## 内容
 
-固定长度 \(Z\ge1\) 与系数 \(c_n\)（\(n\le Z\)），让二次特征 \(n\mapsto(\tfrac nq)\) 随素数 \(q\) 变化，考察
+对奇数\(m\ge1\)与整数\(v\)，\((v/m)\)是 Jacobi 符号（[[legendre-jacobi-symbol]]）。固定\(m\)时，\(v\mapsto(v/m)\)是模\(m\)的 Dirichlet 特征；符号对下面的数是积性的：\((v/m)(v/m')=(v/mm')\)。
+
+固定复系数\(c_n\)，只有有限个非零，且只支在奇数\(n\)上，考察一族和
 \[
-S_q=\sum_{n\le Z}c_n\Bigl(\frac nq\Bigr),\qquad q\in P ,
+S_v=\sum_nc_n\Bigl(\frac vn\Bigr),\qquad1\le v\le V .
 \]
-其中 \(P\) 是一个有限的素数集合，每个 \(q\in P\) 都大于 \(Z\)。对固定的无平方因子数 \(s>1\)，当 \(q\) 跑遍素数时符号 \((\tfrac sq)\) 在 \(\pm1\) 之间均匀分布（这是 \(q\mapsto(\tfrac qs)\) 在算术级数中的素数定理，经[[quadratic-reciprocity]]换过来），不同的 \(s\) 之间也互相独立。于是 \((\tfrac nq)\) 像一族独立的随机符号，平方和的平均值只剩“对角”部分：\(nn'\) 是完全平方的那些项。这就是对**二次扭族**（family of quadratic twists）求均方的原理。
+当\(v\)变化时，不同的无平方因子数\(n\)对应的符号\((v/n)\)像一族独立的随机符号。因此\(|S_v|^2\)的平均只剩“对角”部分，即\(nn'\)为完全平方的那些对\((n,n')\)；其余的对在对\(v\)的平均中相消。这就是对**二次扭族**（family of quadratic twists）求均方的原理：\(S_v\)是数列\(c\)被一个二次特征扭过的和，平方根抵消来自对整族的平均，而不是来自关于某一个\(L\)函数零点的任何信息。
 
-命题 1（带例外类的均方）。设 \(\eta\ge0\)，\(E\) 是一个由无平方因子数 \(s>1\) 组成的有限集合。若对每个不在 \(E\) 中的无平方因子数 \(1<s\le Z^2\) 都有 \(\bigl|\sum_{q\in P}(\tfrac sq)\bigr|\le\eta|P|\)，则
+**命题 1。** 设\(V\ge1\)，\(c_n\)如上。则
 \[
-\sum_{q\in P}|S_q|^2\le|P|\Bigl(\sum_{nn'=\square}|c_nc_{n'}|+\sum_{s\in E}\ \sum_{nn'/s=\square}|c_nc_{n'}|+\eta\Bigl(\sum_n|c_n|\Bigr)^2\Bigr).
+\sum_{1\le v\le V}|S_v|^2\le V\sum_{nn'=\square}|c_nc_{n'}|+2\sum_{nn'\ne\square}|c_nc_{n'}|\sqrt{nn'}\,\bigl(1+\log nn'\bigr),
 \]
+其中的和取遍有序对。特别地，若\(n>Z\)时\(c_n=0\)，第二项至多\(2Z(1+2\log Z)\bigl(\sum_n|c_n|\bigr)^2\)。
 
-命题 2（素数幂的系数）。设 \(3\le y\le Z\)，\(|\kappa(n)|\le1\)，\(c_n=\Lambda(n)\kappa(n)\min(1,y/n)\)。则存在绝对常数 \(C\)，使
+于是\(|S_v|^2\)在\(v\le V\)上的平均至多是对角和加上\(O\bigl(V^{-1}Z\log Z(\sum|c_n|)^2\bigr)\)。若对奇数\(n\le Z\)有\(|c_n|\asymp1\)，则\(\sum|c_n|\asymp Z\)，对角和至少是\(\sum|c_n|^2\gg Z\)，于是误差项是\(O(Z^3\log Z/V)\)，它与对角和之比是\(O(Z^2\log Z/V)\)：当\(V\)相对于\(Z^2\log Z\)很大时，误差项比对角和小得多。
+
+**引理 2。** 若奇数\(m\)不是完全平方，则\(v\mapsto(v/m)\)是模\(m\)的非主特征。
+
+*证明。* 写\(m=k^2a\)，\(a>1\)无平方因子，取\(a\)的一个素因子\(p\)。由中国剩余定理取与\(m\)互素的\(v\)，使它是模\(p\)的二次非剩余，并且模\(m\)的其他每个素因子都余\(1\)。则\((v/m)=(v/k)^2(v/p)(v/(a/p))=1\cdot(-1)\cdot1=-1\)。\(\blacksquare\)
+
+*命题 1 的证明。* 展开平方，并利用对下面的数的积性，
 \[
-\sum_{nn'=\square}|c_nc_{n'}|\le Cy\log y,\qquad\sum_{n\le Z}|c_n|\le y(\log Z+C),
+\sum_{v\le V}|S_v|^2=\sum_{n,n'}c_n\overline{c_{n'}}\sum_{v\le V}\Bigl(\frac v{nn'}\Bigr).
 \]
-并且对单个 \(s>1\)，\(\sum_{nn'/s=\square}|c_nc_{n'}|\le Cy\)。
+若\(nn'=k^2\)，则\((v/k^2)=(v/k)^2\in\{0,1\}\)，内层和至多\(V\)。否则由引理 2 与[[polya-vinogradov]]，内层和的绝对值至多\(2\sqrt{nn'}(1+\log nn')\)。当\(n,n'\le Z\)时这至多是\(2Z(1+2\log Z)\)，而\(\sum_{n,n'}|c_nc_{n'}|=(\sum|c_n|)^2\)。\(\blacksquare\)
 
-两个命题合起来说：只要 \(\eta(\log Z)^2\le1/y\)，并且例外类 \(E\) 的贡献是 \(O(y\log y)\)，均方就是 \(O(y\log y)\cdot|P|\)。\(E\) 只有有界个元素时，这由命题 2 的最后一条得到；这条路线中的 \(E\) 可以有很多元素，那里用的是一个“中性权”论证（[[mean-square-prime-family]]定理 1 的证明）。由 Chebyshev 不等式，\(|S_q|>\lambda\sqrt{y\log y}\) 的 \(q\) 至多占 \(P\) 的 \(C/\lambda^2\)。这里的平方根抵消来自对 \(q\) 的平均，而不是来自关于某一个 \(L\) 函数零点的任何信息。
-
-例外类的来源有两个。第一，若 \(P\) 中的素数都在模 \(8\) 的同一个类里，\((\tfrac2q)\) 对所有 \(q\) 取同一个值，含 \(2\) 的奇次幂的 \(s\) 不会抵消；对模数 \(m_0\) 的其他素因子同样如此。第二，若某个实特征有例外零点（[[exceptional-zero-landau-page]]），对应的一个 \(s\) 可能不抵消；Landau–Page 定理保证这样的 \(s\) 至多一个。
-
-## 证明
-
-命题 1。展开平方：\(\sum_q|S_q|^2=\sum_{n,n'}c_n\overline{c_{n'}}\sum_q(\tfrac{nn'}q)\)。写 \(nn'=sr^2\)，\(s\) 无平方因子；则 \(s\le Z^2\)，并且 \(q>Z\) 不整除 \(nn'\)，所以 \((\tfrac{nn'}q)=(\tfrac sq)\)。内层和在 \(s=1\) 时等于 \(|P|\)，在 \(s\in E\) 时绝对值至多 \(|P|\)，其余情形至多 \(\eta|P|\)。
-
-命题 2。\(n,n'\) 都是素数幂。令 \(\sigma(p)=\sum_{j\ge1}|c_{p^j}|\)：\(p^j\le y\) 的项合计至多 \(\log y\)，\(p^j>y\) 的项是公比不超过 \(\tfrac12\) 的几何级数，合计至多 \(2\log p\)；\(p>y\) 时总和至多 \(2y\log p/p\le2\log y\)。所以 \(\sigma(p)\le3\log y\)，并且 \(p>y\) 时 \(\sigma(p)\le2y\log p/p\)。\(nn'\) 为平方，当且仅当 \(n,n'\) 是同一素数的幂且指数同奇偶，或者两者都是偶次幂。第一类至多 \(\sum_p\sigma(p)^2\)，由 Chebyshev 界 \(\pi(y)\ll y/\log y\) 与 \(\sum_{p>y}(\log p)^2/p^2\ll\log y/y\)，它是 \(O(y\log y)\)；第二类至多 \((\sum_{n=\square}|c_n|)^2=O(y)\)，因为偶次素数幂上的和是 \(O(\sqrt y)\)。第二个界是 Mertens 估计 \(\sum_{n\le Z}\Lambda(n)/n\le\log Z+C\)。对单个 \(s\)，\(nn'/s\) 为平方迫使 \(s\) 是一个素数或两个素数之积，相应的和至多 \(O(\sqrt y\log y)+O(\log^2y)\)。
+在经典的应用中，和不是取遍所有整数\(v\)，而是取遍一个素数集合中的\(q\)；这时非对角项变成对素数的和\(\sum_q(s/q)\)，由二次互反律化为算术级数中的素数定理（[[quadratic-reciprocity]]）；对奇的无平方因子模，最强的形式是实特征的大筛法。对所有\(v\)求和可以绕开这两者：非对角项都是单个特征和。
 
 ## 例子
 
-取 \(Z=y=10\)，\(c_n=\Lambda(n)\)，非零的是 \(n=2,3,4,5,7,8,9\)。按上面的分类，对角和是
-\[
-D=\underbrace{(2\log2)^2+(\log2)^2}_{p=2}+\underbrace{2(\log3)^2}_{p=3}+(\log5)^2+(\log7)^2+\underbrace{2\log2\log3}_{n,n'\in\{4,9\}}\approx12.716 .
-\]
-若 \(P\) 中的 \(q\) 都满足 \(q\equiv3\pmod8\)，则 \((\tfrac2q)=-1\) 恒成立，\(s=2\) 是例外类：\(nn'/2\) 为平方的对是 \(n\in\{2,8\}\)、\(n'\in\{4,9\}\) 及其对换，它们贡献 \(-2\cdot(2\log2)(\log2+\log3)\approx-4.968\)。预言的平均值是 \(12.716-4.968\approx7.748\)。对 \((10^4,10^6]\) 中全部 \(19{,}342\) 个 \(q\equiv3\pmod8\) 的素数直接计算，\(|S_q|^2\) 的平均值是 \(7.743\)。
+取\(c_1=c_3=c_5=c_7=1\)，于是\(S_v=1+(v/3)+(v/5)+(v/7)\)。不同下标的乘积\(nn'\)是\(3,5,7,15,21,35\)，都不是平方，所以对角部分是\(n=n'\)的四对，内层和是\(\#\{v\le V:\gcd(v,n)=1\}\)。
 
-长度更大时也是这样。对 \(10^{10}\) 之上最小的 \(1000\) 个 \(q\equiv3\pmod8\) 的素数，取 \(Z=10^5\)、\(c_n=\Lambda(n)\min(1,y/n)\)，\(|S_q(y)|^2\) 的平均值与对角和之比在 \(y\in[10^2,10^4]\) 上介于 \(0.96\) 与 \(1.01\) 之间，对角和本身约为 \(2.2\) 到 \(2.6\) 倍的 \(y\log y\)（\(n>y\) 的尾部 \(y\sum_{n>y}\Lambda(n)^2/n^2\) 贡献了第二个 \(y\log y\)）。见[计算一栏](#/computations?at=aux-pairs)。
+取\(V=105=3\cdot5\cdot7\)，每个非对角的内层和都跑遍某个非主特征的整数个周期，等于零。对角部分给出\(105+70+84+90=349\)，所以\(\sum_{v\le105}|S_v|^2=349\)恰好成立：\(|S_v|^2\)的平均是\(3.32\)，接近对角对的个数\(4\)。
+
+取\(V=20\)，对角部分给出\(20+14+16+18=68\)。非对角的和中只有\(\sum_{v\le20}(v/15)=3\)与\(\sum_{v\le20}(v/35)=4\)非零，各计两次，所以\(\sum_{v\le20}|S_v|^2=68+14=82\)。命题 1 给出\(80+308=388\)；对这么短的和，Pólya–Vinogradov 界离真实值很远。
+
+[[choice-of-d]]的证明中用的族把符号倒过来写成\((-v/n)\)，它包含了被素数\(d\equiv7\pmod8\)扭的二次扭\((n/d)\)：对奇数\(n\)，互反律给出\((-d/n)=(n/d)\)。取\(d=7\)：\((-7/3)=(2/3)=-1=(3/7)\)，\((-7/5)=(3/5)=-1=(5/7)\)。
 
 ## 在本问题中的作用
 
-辅助素数 \(q,d\) 的选取全靠这个原理：在一个巨大的素数集合中，几乎所有候选者都使扭特征 \(\xi(\tfrac\cdot q)\) 的素数和有平方根抵消（[[mean-square-prime-family]]）。命题 1 所需的假设，即 \(\sum_{q\in P}(\tfrac sq)\) 除一个例外类外都很小，由二次互反律化为算术级数中的素数定理与 Landau–Page 定理（[[jacobi-sums-over-primes]]）。经典上对二次特征族的均方另有专门的大筛不等式；这条路线不用它，也不用大筛不等式（[[large-sieve]]的定理 3）。
+这条路线只在一处用到这个均方，而且是平滑的变体：[[choice-of-d]]证明的第 3 步。在那里它对\(v\)平均地界住那些 theta 积分（扭的零点迫使它们很大），从而坏素数\(d\)很少，其余的素数中有一个就是[[one-sided-criterion]]所需的素数\(d\)。在这一步中\(|\alpha_n|\le1\)，\(n^\circ\)是\(n\)的奇部，和式是 theta 级数\(\theta_v(u)=u^{1/2}\sum_n\alpha_n(-v/n^\circ)\,w(nu)\)（[[dirichlet-theta-series]]），\(v\)取遍所有整数\(1\le v\le T^2\)。那里证明的定理是
+\[
+\sum_{1\le v\le T^2}|\theta_v(u)|^2\ll_\delta T^2u^{-2\delta}\qquad(u\ge1/T,\ \delta>0),
+\]
+证明就是命题 1 的证明：对角部分现在是\((nn')^\circ\)为平方的对，即\(nn'\)或\(2nn'\)为平方，用平凡界；其余的对用 Pólya–Vinogradov 不等式。权\(w(nu)\)在\(n\approx1/u\le T\)处把和平滑地截断，\(T\)是\(v\)的范围的平方根。平滑截断取代了对\(V\)的条件：非对角的对贡献\(O_\delta(u^{-2-2\delta})\)，由于\(u\ge1/T\)，这是\(O_\delta(T^2u^{-2\delta})\)，与对角部分的界同阶。素数\(d\)通过互反律\((n/d)=(-d/n^\circ)\)（\(d\equiv7\pmod8\)）进入；由于每一项都非负，对素数\(d\le T^2\)的和被对所有\(v\)的和控制，所以既不需要算术级数中的素数，也不需要大筛法。
 
 ## 出处
 
-- Heath-Brown 1995（二次特征的大筛不等式）。
-- paper-adriazola-route §1 式 (1.4)，§8.4 Proposition 8.4（带例外类的均方）与 Lemma 8.5（系数；证明给出的常数是 72 而非陈述中的 81）。
-- paper-rubinstein-zeta §III.1，Theorem III.1.1 的证明 Step 2 与其后的注记 (1)、(3)。
-- alpoge-lean-archive：`Development/AutomorphicArithmetic/MeanSquareBounds/meanSqK.lean`（`meanSqK`）；`Development/AutomorphicArithmetic/MeanSquareBounds/SPsqLe.lean`、`RRLe.lean`、`SumCNLe.lean`（系数的估计）。
+- Heath-Brown 1995（奇的无平方因子模上实特征的大筛法，见命题 1 之后的说明）；Jutila 1975（带实特征的 Dirichlet 多项式的均值）。
+- 用到它的地方：`Lib/Analytic/QuadraticTwist.lean`，commit `72fead10`：`New.dirichletCharacter_jacobiSym_ne_one`（引理 2）、`New.norm_sum_jacobiSym_le`、`New.norm_sum_jacobiSym_ordCompl_le`、`New.exists_summable_mul_norm_sum_jacobiSym_le`、`New.sum_sq_thetaSeries_jacobiSym_le`（平滑的均方；其说明称它是 Elliott 的一个估计的形式，取代 Heath-Brown 的二次大筛法）、`New.sum_integral_norm_thetaSeries_div_le`、`New.sum_thetaTailIntegral_le`、`New.legendreSym_eq_jacobiSym_ordCompl`（互反律）。
+- Liu，*The Rhythm of Primes*，附录 B，引理 B.13、定理 B.14 与推论 B.15（第 462–463 页）。

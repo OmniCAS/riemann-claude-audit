@@ -2,7 +2,7 @@ The whole route has a single statement to prove: no L-function of a primitive Di
 
 ## What is to be derived
 
-(ZF) is the statement: for every primitive character \(\psi\) and \(\operatorname{Re}s>\tfrac12\), \(L(s,\psi)\neq0\), with \(s=1\) excluded when \(\psi\) is the trivial character modulo \(1\). (ZF*) is the same statement for all Dirichlet characters \(\chi\), primitive or not, with the case "\(\chi\) principal and \(s=1\)" excluded ([[zf-statement]]).
+(ZF) is the statement: for every primitive character \(\psi\) and \(\operatorname{Re}s>\tfrac12\), \(L(s,\psi)\neq0\), with \(s=1\) excluded when \(\psi\) is the trivial character modulo \(1\). (ZF*) is the same statement for all Dirichlet characters \(\chi\), primitive or not, with the case "\(\chi\) principal and \(s=1\)" excluded ([[endgame-reduction]]).
 
 There are four final statements: (S1) the Riemann Hypothesis, that the zeros of \(\zeta\) other than the trivial zeros and \(s=1\) lie on \(\operatorname{Re}s=\tfrac12\); (S2) is (ZF*); (S3) for every character, the zeros of \(L(s,\chi)\) in \(0<\operatorname{Re}s<1\) lie on \(\operatorname{Re}s=\tfrac12\); (S4) the same as (S3) for primitive characters. The five final theorems of the Lean code are these four, with (S1) written twice ([[endgame-reduction]]). This chapter proves (ZF) \(\Rightarrow\) (ZF*) and (ZF*) \(\Rightarrow\) (S1), (S3), (S4).
 
@@ -22,7 +22,7 @@ Lemma 2. If \(\operatorname{Re}s>0\), then \(\gamma_\chi(s)\) is finite and non-
 
 ## From primitive characters to all characters
 
-Let \(\chi\) be a character modulo \(N\) induced by the primitive character \(\chi^*\). Comparing Euler products, \(L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}(1-\chi^*(p)p^{-s})\). The character \(\chi\) is principal exactly when \(\chi^*\) is the trivial character modulo \(1\), so the pairs \((\chi,s)\) allowed in (ZF*) correspond to pairs \((\chi^*,s)\) allowed in (ZF); the first factor is non-zero by (ZF) and the others by Lemma 1. Hence (ZF) implies (ZF*); the converse is clear. In the Lean code this step lies inside the deep argument. The proof and an example modulo \(12\) are in [[zf-statement]].
+Let \(\chi\) be a character modulo \(N\) induced by the primitive character \(\chi^*\). Comparing Euler products, \(L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}(1-\chi^*(p)p^{-s})\). The character \(\chi\) is principal exactly when \(\chi^*\) is the trivial character modulo \(1\), so the pairs \((\chi,s)\) allowed in (ZF*) correspond to pairs \((\chi^*,s)\) allowed in (ZF); the first factor is non-zero by (ZF) and the others by Lemma 1. Hence (ZF) implies (ZF*); the converse is clear. In the Lean code this step lies inside the deep argument. The proof and an example modulo \(12\) are in [[endgame-reduction]].
 
 ## RH from the right half-plane
 
@@ -34,7 +34,7 @@ Since \(\operatorname{Re}t>\tfrac12\) and \(t\neq1\), neither \(\Gamma(t)\) nor 
 
 ## The critical line
 
-Assume (ZF*), let \(\chi\) be primitive, \(L(s,\chi)=0\) and \(0<\operatorname{Re}s<\tfrac12\). By Lemma 2, \(\Lambda(s,\chi)=0\); the functional equation for \(\bar\chi\) gives \(\Lambda(1-s,\bar\chi)=0\), and Lemma 2 again gives \(L(1-s,\bar\chi)=0\), while \(\operatorname{Re}(1-s)>\tfrac12\), contradicting (ZF*). The case \(\operatorname{Re}s>\tfrac12\) contradicts (ZF*) directly. This is (S4). For a general \(\chi\), by Lemma 1 a zero in the open strip is a zero of \(L(s,\chi^*)\), which gives (S3). The full proof and examples are in [[critical-line-all]].
+Assume (ZF*), let \(\chi\) be primitive, \(L(s,\chi)=0\) and \(0<\operatorname{Re}s<\tfrac12\). By Lemma 2, \(\Lambda(s,\chi)=0\); the functional equation for \(\bar\chi\) gives \(\Lambda(1-s,\bar\chi)=0\), and Lemma 2 again gives \(L(1-s,\bar\chi)=0\), while \(\operatorname{Re}(1-s)>\tfrac12\), contradicting (ZF*). The case \(\operatorname{Re}s>\tfrac12\) contradicts (ZF*) directly. This is (S4). For a general \(\chi\), by Lemma 1 a zero in the open strip is a zero of \(L(s,\chi^*)\), which gives (S3). The full proof and examples are in [[endgame-reduction]].
 
 ## The check in Lean
 

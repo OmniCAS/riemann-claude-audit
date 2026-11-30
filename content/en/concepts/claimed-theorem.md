@@ -32,7 +32,7 @@ L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}\bigl(1-\chi^*(p)p^{-s}\bigr),
 \]
 and the extra factors vanish only on \(\operatorname{Re}s=0\), so the zeros in the strip are those of \(\chi^*\). For \(\zeta\) the same reflection uses the functional equation \(\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\zeta(s)\); the cosine vanishes at \(s=3,5,7,\dots\), that is at \(1-s=-2,-4,-6,\dots\), which is why (RH) has to list the trivial zeros as exceptions.
 
-This derivation is the [[endgame-reduction|endgame]]; the book gives a complete proof, and its Lean version is certified by this book with the comparator. All the depth of the route therefore lies in \((\mathrm{GRH}_{>})\), the [[zf-statement|single deep statement]].
+This derivation is the [[endgame-reduction|endgame]]; the book gives a complete proof, and its Lean version is certified by this book with the comparator. All the depth of the route therefore lies in \((\mathrm{GRH}_{>})\), the [[endgame-reduction|single deep statement]].
 
 ### Scope
 

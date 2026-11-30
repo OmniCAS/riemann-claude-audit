@@ -43,7 +43,7 @@ At \(s=2\): \(\zeta(2,\tfrac14)=17.19733\), \(\zeta(2,\tfrac34)=2.54188\), and t
 
 - **The objects of (S2)–(S4).** The last three final statements all use `DirichletCharacter.LFunction` and quantify over all \(N\ge1\) and all characters modulo \(N\): including the trivial character (so (S2) contains the half-plane non-vanishing of \(\zeta\)) and imprimitive characters (whose zeros in the critical strip are those of the primitive characters inducing them) {{status:statement}}. The mathematical meaning and the discussion of Euler factors are on [[dirichlet-l-function]], [[final-statement-nonvanishing]] and [[final-statement-critical-line-all]].
 - **The properties the endgame uses.** This book's endgame proof returns to \(\zeta\) with `LFunction_modOne_eq`, moves a zero in the strip to the primitive character with `LFunction_changeLevel`, and reflects with the functional equation of primitive characters; comparator accepted this deduction ([[endgame-reduction]]).
-- **The deep statement.** The development's deep statement is the half-plane non-vanishing of exactly this function: for all \(N\ge1\), all \(\chi\) and \(\operatorname{Re}s>\tfrac12\), if \(\chi\neq1\) or \(s\neq1\), then `LFunction χ s ≠ 0` ([[zf-statement]]); that it holds in the kernel rests on third-party reports only.
+- **The deep statement.** The development's deep statement is the half-plane non-vanishing of exactly this function: for all \(N\ge1\), all \(\chi\) and \(\operatorname{Re}s>\tfrac12\), if \(\chi\neq1\) or \(s\neq1\), then `LFunction χ s ≠ 0` ([[endgame-reduction]]); that it holds in the kernel rests on third-party reports only.
 
 ## Common pitfalls
 

@@ -8,7 +8,7 @@ L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}E_p(s),\qquad E_p(s)=1-\chi^*(p)\,p^{-s}.
 \[
 s=\frac{i(\theta_p+2\pi k)}{\log p}\qquad(k\in\mathbb Z),
 \]
-全在虚轴 \(\operatorname{Re}s=0\) 上，都是单零点，相邻两个相距 \(2\pi/\log p\)。在 \(\operatorname{Re}s\neq0\) 上，\(|\chi^*(p)p^{-s}|=p^{-\operatorname{Re}s}\neq1\)，所以 \(E_p(s)\neq0\)；特别地，\(E_p\) 在右半平面 \(\operatorname{Re}s>0\) 上不为零（[[zf-statement]]）。
+全在虚轴 \(\operatorname{Re}s=0\) 上，都是单零点，相邻两个相距 \(2\pi/\log p\)。在 \(\operatorname{Re}s\neq0\) 上，\(|\chi^*(p)p^{-s}|=p^{-\operatorname{Re}s}\neq1\)，所以 \(E_p(s)\neq0\)；特别地，\(E_p\) 在右半平面 \(\operatorname{Re}s>0\) 上不为零（[[endgame-reduction]]）。
 
 因此，在虚轴之外，\(L(s,\chi)\) 与 \(L(s,\chi^*)\) 的零点相同，重数也相同；\(\chi\) 是主特征时，两者在 \(s=1\) 都有单极点，因为修正因子在 \(s=1\) 处不为零。特别地，在临界带 \(0<\operatorname{Re}s<1\) 中，非本原特征的 \(L\) 函数与本原特征的 \(L\) 函数有完全相同的零点。
 
@@ -32,9 +32,9 @@ L(s,\chi)=L(s,\chi_{-3})\,(1+5^{-s}).
 
 ## 在本问题中的作用
 
-证明路线声称证明的陈述 (ZF) 是：对每个本原特征 \(\psi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\psi)\neq0\)，其中 \(\psi=\mathbf 1_1\) 时除去 \(s=1\)（[[zf-statement]]）。由本页的等式，它推出对一切特征的陈述 (ZF*)：对每个模 \(N\) 的特征 \(\chi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\chi)\neq0\)，其中 \(\chi=\mathbf 1_N\) 时除去 \(s=1\)。推导用到两点：修正因子在 \(\operatorname{Re}s>0\) 上不为零；\(\chi\neq\mathbf 1_N\) 时 \(\chi^*\neq\mathbf 1_1\)，所以两边的极点例外对得上（[[zf-statement]]）。
+证明路线声称证明的陈述 (ZF) 是：对每个本原特征 \(\psi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\psi)\neq0\)，其中 \(\psi=\mathbf 1_1\) 时除去 \(s=1\)（[[endgame-reduction]]）。由本页的等式，它推出对一切特征的陈述 (ZF*)：对每个模 \(N\) 的特征 \(\chi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\chi)\neq0\)，其中 \(\chi=\mathbf 1_N\) 时除去 \(s=1\)。推导用到两点：修正因子在 \(\operatorname{Re}s>0\) 上不为零；\(\chi\neq\mathbf 1_N\) 时 \(\chi^*\neq\mathbf 1_1\)，所以两边的极点例外对得上（[[endgame-reduction]]）。
 
-同一个等式也用于临界线。若 \(0<\operatorname{Re}s<1\) 且 \(L(s,\chi)=0\)，则 \(L(s,\chi^*)=0\)，于是一切特征的临界带零点问题归结为本原特征的问题，再由本原特征的函数方程处理（[[critical-line-all]]、[[endgame-reduction]]）。
+同一个等式也用于临界线。若 \(0<\operatorname{Re}s<1\) 且 \(L(s,\chi)=0\)，则 \(L(s,\chi^*)=0\)，于是一切特征的临界带零点问题归结为本原特征的问题，再由本原特征的函数方程处理（[[endgame-reduction]]）。
 
 ## 常见误区
 

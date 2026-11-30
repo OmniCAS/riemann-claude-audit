@@ -38,7 +38,7 @@
 
 ## 在本问题中的作用
 
-把 [[explicit-formula|显式公式]] 的零点和限制在有限高度时，无零点区域给出这些项的实部上界。这是素数定理误差估计的输入。下一节允许区域内出现零点，转而估计它们有多少个。[证明路线](#/book/part-statement)的 [[zf-statement|右半平面目标]] 要求排除整片 \(\operatorname{Re}s>1/2\) 中的零点，并经 [[windowed-landau-criterion|窗口判据]] 把这个问题归结到平滑素数和。
+把 [[explicit-formula|显式公式]] 的零点和限制在有限高度时，无零点区域给出这些项的实部上界。这是素数定理误差估计的输入。下一节允许区域内出现零点，转而估计它们有多少个。[证明路线](#/book/part-statement)的 [[endgame-reduction|右半平面目标]] 要求排除整片 \(\operatorname{Re}s>1/2\) 中的零点，并经 [[windowed-landau-criterion|窗口判据]] 把这个问题归结到平滑素数和。
 
 ## 出处
 

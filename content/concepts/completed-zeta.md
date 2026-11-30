@@ -59,7 +59,7 @@
 
 黎曼猜想可以完全用 \(\xi\) 来陈述：\(\xi\) 的零点都在 \(\operatorname{Re}s=\tfrac12\) 上。令 \(\Xi(z)=\xi(\tfrac12+iz)\)，它是复变量 \(z\) 的偶整函数，在实轴上取实值；黎曼猜想等价于 \(\Xi\) 的零点全是实数。\(\xi\) 是一阶整函数，可以写成对零点的乘积（[[hadamard-product]]），由此得到 [[explicit-formula]]。
 
-[证明路线](#/book/part-statement)在两处用到完全函数。RH 的第二条推导用对称形式处理 \(\operatorname{Re}s\le0\) 的零点（[[rh-from-right-half-plane]]）：若 \(\zeta(s)=0\) 而 \(s\) 不是 \(0,-2,-4,\dots\)，则 \(\Gamma_{\mathbb R}(s)\) 有限，于是 \(\Lambda(s)=0\)，\(\Lambda(1-s)=0\)，\(\zeta(1-s)=0\)，这与 \(\zeta\) 在 \(\operatorname{Re}(1-s)\ge1\) 上不为零矛盾。对非主的本原特征，完全 \(L\) 函数是整函数（[[completed-dirichlet-l-function]]），末端推导用它的函数方程把临界带中的零点从 \(\chi\) 反射到 \(\bar\chi\)（[[critical-line-all]]）。
+[证明路线](#/book/part-statement)在两处用到完全函数。RH 的第二条推导用对称形式处理 \(\operatorname{Re}s\le0\) 的零点（[[endgame-reduction]]）：若 \(\zeta(s)=0\) 而 \(s\) 不是 \(0,-2,-4,\dots\)，则 \(\Gamma_{\mathbb R}(s)\) 有限，于是 \(\Lambda(s)=0\)，\(\Lambda(1-s)=0\)，\(\zeta(1-s)=0\)，这与 \(\zeta\) 在 \(\operatorname{Re}(1-s)\ge1\) 上不为零矛盾。对非主的本原特征，完全 \(L\) 函数是整函数（[[completed-dirichlet-l-function]]），末端推导用它的函数方程把临界带中的零点从 \(\chi\) 反射到 \(\bar\chi\)（[[endgame-reduction]]）。
 
 ## 常见误区
 

@@ -127,8 +127,8 @@ parts:
     zh: 证明的全貌：要证的不等式、三条定理各管什么、什么与什么相消、二分之一从哪里来；大小对可除性的传统；相关工作。
     en: 'The proof at a glance: the inequality to prove, what each of the three theorems controls, what cancels against what, where one half comes from; size against divisibility; related work.'
   part-reduction:
-    zh: 特征和与二次扭族；最终陈述与末端；素数余项与单侧判据；二次扭、\(d\) 的选取与为什么不循环。
-    en: Character sums and families of quadratic twists; the final statements and the endgame; the prime remainder and the one-sided criterion; quadratic twists, the choice of d, and why it is not circular.
+    zh: 特征和与二次扭族；最终陈述及其推导；素数余项与单侧判据；二次扭、\(d\) 的选取与为什么不循环。
+    en: Character sums and families of quadratic twists; the final statements and their derivation; the prime remainder and the one-sided criterion; quadratic twists, the choice of d, and why it is not circular.
   part-lattices:
     zh: 数域与 CM 域、格与协体积；高度与乘积公式；扭转格；数据与各量的大小；素数和、主量与余项；三条定理与主不等式；第二个截断与单侧界。
     en: Number fields and CM fields, lattices and covolumes; heights and the product formula; twisted lattices; the data and the sizes; prime sums, the main amount and the remainder; the three theorems and the main inequality; the second cut-off and the one-sided bound.

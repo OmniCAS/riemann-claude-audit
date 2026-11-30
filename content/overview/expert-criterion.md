@@ -88,7 +88,7 @@ G_{\operatorname{cyc}\psi}=G+\frac1{3o+1}\sum_{1\neq\xi\in K_\psi}G_\xi .
 - [平滑 Chebyshev 函数](#/book/s-chebyshev)：[[smoothed-chebyshev-functions]]、[[mellin-transform-chebyshev]]。
 - [带窗口的 Landau 判据](#/book/s-landau)：[[windows-of-exponent]]；[[windowed-landau-pole-data]] 给出全部常数与两种证明；[[windowed-landau-criterion]] 给出正组合的判据及其变体。
 - [循环层级与窗口不等式](#/book/s-reduction)：[[level]]、[[main-theorem-analytic]]、[[window-inequality]]。
-- [末端推导](#/book/s-endgame)：[[zf-statement]]、[[endgame-reduction]]。
+- [末端推导](#/book/s-endgame)：[[endgame-reduction]]。
 
 ## 出处
 

@@ -26,7 +26,7 @@ R_{q_0}(x)\le x^{\beta-1}\qquad\text{对所有充分大的 }x .
 
 **推论 3。** 设\(\chi\)是模\(N\ge1\)的 Dirichlet 特征，\(\operatorname{Re}\rho>\tfrac12\)，且当\(\chi\)为主特征时\(\rho\ne1\)。则\(L(\rho,\chi)\ne0\)。
 
-*由定理 1 和定理 2 证明推论 3。* 当\(\rho=1\)时这就是 Dirichlet 定理，故设\(\rho\ne1\)。令\(q_0=18480N\)，\(d_0=q_0/2-1=9240N-1\)。则\(d_0\equiv7\pmod8\)，且\(d_0\)是奇数，故与\(q_0=2(d_0+1)\)互素。取\(\beta\)使\(\tfrac12<\beta<\operatorname{Re}\rho\)。由定理 2（取\(\varepsilon=\beta-\tfrac12\)），定理 1 的假设对每个素数\(d\equiv d_0\pmod{q_0}\)成立。于是对由\(\chi\)诱导的模\(q_0\)特征\(\psi\)有\(L(\rho,\psi)\ne0\)。函数\(L(s,\psi)\)与\(L(s,\chi)\)只相差有限多个 Euler 因子\(1-\chi(p)p^{-s}\)，而它们在\(\operatorname{Re}s>0\)上不为零（[[l-function-imprimitive-factors]]）。\(\blacksquare\)
+*由定理 1 和定理 2 证明推论 3。* 当\(\rho=1\)时这就是 Dirichlet 定理，故设\(\rho\ne1\)。令\(q_0=18480N\)，\(d_0=q_0/2-1=9240N-1\)。则\(d_0\equiv7\pmod8\)，且\(d_0\)是奇数，故与\(q_0=2(d_0+1)\)互素。取\(\beta\)使\(\tfrac12<\beta<\operatorname{Re}\rho\)。由定理 2（取\(\varepsilon=\beta-\tfrac12\)），定理 1 的假设对每个素数\(d\equiv d_0\pmod{q_0}\)成立。于是对由\(\chi\)诱导的模\(q_0\)特征\(\psi\)有\(L(\rho,\psi)\ne0\)。由于\(\rho\ne1\)，\(L(\rho,\psi)=L(\rho,\chi)\prod_{p\mid q_0}\bigl(1-\chi(p)p^{-\rho}\bigr)\)（[[l-function-imprimitive-factors]]），所以\(L(s,\chi)\)在\(\rho\)处的零点也是乘积的零点；因此\(L(\rho,\chi)\ne0\)。这里不需要 Euler 因子不为零。\(\blacksquare\)
 
 ## 余项的变换
 

@@ -88,7 +88,7 @@ In the code the exponent is \(\tfrac12+(e_D+e_L+7)\varepsilon\) with \(e_D=2\) a
 - [Smoothed Chebyshev functions](#/book/s-chebyshev): [[smoothed-chebyshev-functions]], [[mellin-transform-chebyshev]].
 - [The windowed Landau criterion](#/book/s-landau): [[windows-of-exponent]]; [[windowed-landau-pole-data]], with all the constants and both proofs; [[windowed-landau-criterion]], with the criterion for positive combinations and its variants.
 - [The cyclotomic level and the window inequality](#/book/s-reduction): [[level]], [[main-theorem-analytic]], [[window-inequality]].
-- [The endgame](#/book/s-endgame): [[zf-statement]], [[endgame-reduction]].
+- [The endgame](#/book/s-endgame): [[endgame-reduction]].
 
 ## Sources
 
