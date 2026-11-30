@@ -10,7 +10,7 @@
 4. 零点对极点：非零有理函数的零点数（按重数计）等于极点数。\(f\) 的极点只在 \(P_0\)，至多 \(\ell M+nq\) 个，于是 \(M(N-1)\le\ell M+nq\)，即 \(N-1\le\ell+nq/M\)。
 5. 选参数：取 \(n=M+2g\)，\(\ell\) 约为 \(gM/(g+1)\)，再取 \(M=q_0=\sqrt q\)，得到 \(N\le q+(2g+1)\sqrt q\) {{status:classical}}。
 
-这样得到的只是点数的上界。对超椭圆曲线，把同一个上界用于它的二次扭曲就得到下界；对一般曲线，下界也可以由覆盖曲线的上界推出。再对所有有限扩张取界，就得到[上一页](#/ideas-why-hard)所说的 \(|\alpha_j|=\sqrt q\)。证明的细节在[有限域上的 Stepanov 方法](#/book/o-stepanov)一章（[[stepanov-method]]、[[bombieri-stepanov]]）。
+这样得到的只是点数的上界。对超椭圆曲线，把同一个上界用于它的二次扭曲就得到下界；对一般曲线，下界也可以由覆盖曲线的上界推出。再对所有有限扩张取界，就得到[上一页](#/ideas-why-hard)所说的 \(|\alpha_j|=\sqrt q\)。证明的细节在[有限域上的 Stepanov 方法](#/book/o-stepanov)一章（[[stepanov-method]]）。
 
 ## 重数必须便宜
 
@@ -51,7 +51,7 @@ U(m)=\frac p2+d+\underbrace{\frac{p(d-1)}{2m}}_{A}+\underbrace{\frac{md}{2}}_{B}
 | 只需上界 | Landau 型的单侧判据 |
 | 重数 \(M\approx\sqrt q\) 的平衡 | 链长 \(m\approx\sqrt x\) 的平衡 |
 
-前两行见 [[iterated-lifts-multiplicity-idea]] 与 [[bost-slope-idea]]，平衡见 [[three-error-shapes]]，后面的[用 theta 提升链代替重数](#/ideas-chain-slopes)一页专门讲它们。公告还提到一个“Stepanov 行列式”，并把另一项工作中的一个 Siegel 型论证认作“没有重数的 Stepanov 论证”；前者至今没有哪份重构在代码中找到 {{status:statement}}，后者只有公告一处来源（[[stepanov-determinant-idea]]）。
+前两行见 [[iterated-lifts-multiplicity-idea]] 与 [[bost-slope-idea]]，平衡见 [[three-error-shapes]]，后面的[用 theta 提升链代替重数](#/ideas-chain-slopes)一页专门讲它们。公告还提到一个“Stepanov 行列式”，并把另一项工作中的一个 Siegel 型论证认作“没有重数的 Stepanov 论证”；前者至今没有哪份重构在代码中找到 {{status:statement}}，后者只有公告一处来源（[[chebyshev-erdos-divisibility]]）。
 
 > 说法不一。这个类比有多字面，各份重构读法不同。一种读法把它落实为具体的量：复合 \(m\) 次提升时矩阵相乘、可除性的指数相加，在归档中表现为一个阶乘对数前的因子 \(m\)，是“消失到 \(m\) 阶”的直接类比。另一种读法只把它当作约束强度上的类比，明确反对把一次提升等同于一次求导，强调需要的是每重复一次就更强的构造，加上一个限制成功次数的全局记账。两种读法都同意：提升必须以低于提高次数的代价提高可除性，否则就像取幂那样毫无收益。
 

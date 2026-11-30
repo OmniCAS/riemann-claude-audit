@@ -44,9 +44,9 @@ Legendre 公式给出 \(\log n!=\sum_{r\le n}\Lambda(r)\lfloor n/r\rfloor\)。�
 
 ## 书中对应的章节
 
-- [Chebyshev 的整除论证与整数行列式](#/book/o-chebyshev)：[[chebyshev-erdos-divisibility]]、[[divisibility-versus-size]]。
-- [格的斜率与 Bost 斜率不等式](#/book/o-slopes)：[[normalised-slopes]]、[[bost-slope-inequality]]、[[bost-type-slope-inequality]]、[[bost-method-transcendence]]。
-- 思想的概述：[证明的想法](#/book/g-idea)中的 [[stepanov-determinant-idea]] 与 [[bost-slope-idea]]。
+- [Chebyshev 的整除论证与整数行列式](#/book/o-chebyshev)：[[chebyshev-erdos-divisibility]]、[[gram-determinant-squeeze]]。
+- [格的斜率与 Bost 斜率不等式](#/book/o-slopes)：[[bost-slope-inequality]]。
+- 思想的概述：[证明的想法](#/book/g-idea)中的 [[chebyshev-erdos-divisibility]] 与 [[bost-slope-idea]]。
 - 一般读者的版本：[Chebyshev：可除性对大小](#/ideas-chebyshev)。
 
 ## 出处

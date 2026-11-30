@@ -30,7 +30,7 @@ H_c^i(\bar X,\mathbb Q_\ell)\bigr).
 
 ## 在本问题中的作用
 
-迹公式在有限域上把几何点数转成线性算子的谱数据。证明路线[解析框架](#/book/part-statement)的[[windowed-landau-criterion|窗口判据]]也从计数与零点的关系出发，使用的是整数情形的显式公式。在[思想来源](#/book/part-origins)中，[[function-field-analogy|有限域类比]]解释了为什么计数误差会捕捉谱的位置。
+迹公式在有限域上把几何点数转成线性算子的谱数据。证明路线[解析框架](#/book/part-statement)的[[windowed-landau-criterion|窗口判据]]也从计数与零点的关系出发，使用的是整数情形的显式公式。在[思想来源](#/book/part-origins)中，[[stepanov-method|有限域类比]]解释了为什么计数误差会捕捉谱的位置。
 
 ## 出处
 

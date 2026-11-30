@@ -13,7 +13,7 @@ Proposition. (a) \((E^\vee)^\vee=E\) and \(\operatorname{covol}(\overline{E^\vee
 \overline{F^\perp}\cong\bigl(\overline{E/F}\bigr)^\vee,\qquad\overline{E^\vee/F^\perp}\cong\overline F^{\,\vee}.
 \]
 
-(c) \(\widehat\mu_{\max}(\overline{E^\vee})=-\widehat\mu_{\min}(\overline E)\) and \(\widehat\mu_{\min}(\overline{E^\vee})=-\widehat\mu_{\max}(\overline E)\) ([[arakelov-slope]]).
+(c) \(\widehat\mu_{\max}(\overline{E^\vee})=-\widehat\mu_{\min}(\overline E)\) and \(\widehat\mu_{\min}(\overline{E^\vee})=-\widehat\mu_{\max}(\overline E)\) ([[bost-slope-inequality]]).
 
 (d) (Transference) For \(1\le i\le n\),
 \[

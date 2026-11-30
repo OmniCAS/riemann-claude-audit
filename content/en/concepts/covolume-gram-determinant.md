@@ -8,7 +8,7 @@ A change of basis replaces \(G\) by \(P^{\mathsf T}GP\) with \(\det P=\pm1\), so
 \[
 \widehat{\deg}\,\overline E=-\log\operatorname{covol}(\overline E),\qquad\widehat\mu(\overline E)=\frac{\widehat{\deg}\,\overline E}{n},
 \]
-with the degree of the zero lattice taken to be \(0\). A lattice with many short vectors has small covolume and large degree. Degrees over general number fields are in [[arakelov-degree]], maximal and minimal slopes in [[arakelov-slope]].
+with the degree of the zero lattice taken to be \(0\). A lattice with many short vectors has small covolume and large degree. Degrees over general number fields are in [[arakelov-degree]], maximal and minimal slopes in [[bost-slope-inequality]].
 
 A sublattice \(F\subset E\) is **saturated** if \(F=E\cap F_{\mathbb R}\), equivalently if \(E/F\) is torsion-free (hence free). The **saturation** \(F^{\mathrm{sat}}=E\cap F_{\mathbb R}\) of any sublattice is a saturated sublattice containing \(F\), with \([F^{\mathrm{sat}}:F]\) finite. Let \(F\) be saturated and let \(\pi\) be the orthogonal projection of \(E_{\mathbb R}\) onto \(F_{\mathbb R}^{\perp}\). The kernel of \(\pi\) on \(E\) is \(E\cap F_{\mathbb R}=F\), so \(\pi(E)\cong E/F\). With the norm
 \[
@@ -48,7 +48,7 @@ The index formula: the sublattice of \(\mathbb Z^2\) spanned by \((4,2)\) and \(
 
 ## Role in this problem
 
-\(\widehat{\deg}=-\log\operatorname{covol}\) is the basic quantity with which the route compares sizes ([[normalised-slopes]]). The additivity (b) of the degree along saturated filtrations is the basic step of the filtered form of the slope inequality and of Harder–Narasimhan theory ([[bost-slope-inequality]], [[harder-narasimhan-filtration]]); the minimal slope is defined through quotients by saturated sublattices ([[arakelov-slope]]). (a) is the form over \(\mathbb Z\) of how the degree changes when a lattice is modified at finite places: passing to a superlattice of index \(N\) raises the degree by \(\log N\) ([[arakelov-degree]], [[slope-modification-finite-places]]). For lattices over number fields the route's normalised slope is \(\mu=2\operatorname{slope}_\rho-\log2+\log|d_K|/n_K\), where \(\operatorname{slope}_\rho\) is the slope of the realisation \(\rho\), computed with the covolume defined here by the square root; the factor \(2\) means that it measures size by squared norms, and this is why the route's slopes are exactly twice Bost's ([[normalised-slopes]], [[arakelov-degree]]).
+\(\widehat{\deg}=-\log\operatorname{covol}\) is the basic quantity with which the route compares sizes ([[normalised-slopes]]). The additivity (b) of the degree along saturated filtrations is the basic step of the filtered form of the slope inequality and of Harder–Narasimhan theory ([[bost-slope-inequality]]); the minimal slope is defined through quotients by saturated sublattices ([[bost-slope-inequality]]). (a) is the form over \(\mathbb Z\) of how the degree changes when a lattice is modified at finite places: passing to a superlattice of index \(N\) raises the degree by \(\log N\) ([[arakelov-degree]], [[slope-modification-finite-places]]). For lattices over number fields the route's normalised slope is \(\mu=2\operatorname{slope}_\rho-\log2+\log|d_K|/n_K\), where \(\operatorname{slope}_\rho\) is the slope of the realisation \(\rho\), computed with the covolume defined here by the square root; the factor \(2\) means that it measures size by squared norms, and this is why the route's slopes are exactly twice Bost's ([[normalised-slopes]], [[arakelov-degree]]).
 
 ## Sources
 

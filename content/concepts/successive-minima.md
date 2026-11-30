@@ -17,7 +17,7 @@
 \]
 其中的误差项夹在 \(n\log2-\log n!-\log\operatorname{vol}(B_n)\) 与 \(n\log2-\log\operatorname{vol}(B_n)\) 之间。
 
-命题（逐次极小与斜率）。设 \(\mu_1\ge\dots\ge\mu_n\) 是 \(\overline E\) 的 Harder–Narasimhan 斜率（按秩计重数，[[harder-narasimhan-filtration]]）。则对每个 \(k\)，
+命题（逐次极小与斜率）。设 \(\mu_1\ge\dots\ge\mu_n\) 是 \(\overline E\) 的 Harder–Narasimhan 斜率（按秩计重数）。则对每个 \(k\)，
 \[
 \mu_1+\dots+\mu_k\;\ge\;-\log\lambda_1-\dots-\log\lambda_k .
 \]
@@ -33,11 +33,11 @@
 
 \(\Lambda=\mathbb Z^5+\mathbb Z\cdot\tfrac12(1,1,1,1,1)\subset\mathbb R^5\)，\(C\) 为单位球。\(\operatorname{covol}(\Lambda)=\tfrac12\)。不在 \(\mathbb Z^5\) 中的格点每个坐标都是半奇数，长度至少 \(\tfrac{\sqrt5}2>1\)，所以 \(\lambda_1=\dots=\lambda_5=1\)，由 \(e_1,\dots,e_5\) 取到。但 \(e_1,\dots,e_5\) 只张成指数为 \(2\) 的子格 \(\mathbb Z^5\)：实现逐次极小的向量不一定构成格的基。第二定理：\(\lambda_1\cdots\lambda_5\operatorname{vol}(B_5)=\tfrac{8\pi^2}{15}\approx5.2638\)，确实落在 \(\tfrac{2^5}{5!}\cdot\tfrac12\approx0.1333\) 与 \(2^5\cdot\tfrac12=16\) 之间。
 
-Gram 矩阵为 \(\begin{pmatrix}1&0.9\\0.9&1\end{pmatrix}\) 的秩 \(2\) 格：最短向量是 \(\pm(e_1-e_2)\)，长度 \(\sqrt{0.2}\approx0.4472\)；与它无关的最短向量是 \(e_1\)，所以 \(\lambda_1\approx0.4472\)，\(\lambda_2=1\)，\(-\log\lambda_1\approx0.8047\)，\(-\log\lambda_2=0\)。它的 Harder–Narasimhan 斜率是 \(0.8047\) 与 \(0.0256\)（见[[harder-narasimhan-filtration]]的例子）：\(\mu_1=-\log\lambda_1\)，\(\mu_1+\mu_2\approx0.8304\ge0.8047\)，与命题一致。
+Gram 矩阵为 \(\begin{pmatrix}1&0.9\\0.9&1\end{pmatrix}\) 的秩 \(2\) 格：最短向量是 \(\pm(e_1-e_2)\)，长度 \(\sqrt{0.2}\approx0.4472\)；与它无关的最短向量是 \(e_1\)，所以 \(\lambda_1\approx0.4472\)，\(\lambda_2=1\)，\(-\log\lambda_1\approx0.8047\)，\(-\log\lambda_2=0\)。它的 Harder–Narasimhan 斜率是 \(0.8047\) 与 \(0.0256\)：\(\mu_1=-\log\lambda_1\)，\(\mu_1+\mu_2\approx0.8304\ge0.8047\)，与命题一致。
 
 ## 在本问题中的作用
 
-逐次极小是 Harder–Narasimhan 斜率的经典对应物：斜率由次数（协体积）定义，逐次极小由短向量定义，命题说二者只差一个只依赖于秩的量。阿基米德侧需要的是短向量本身。例如，路线为了界住标准 Hermite 格的亏格的质量，用逐次极小与对偶格的转移定理（[[dual-lattice]]）在每个自对偶 Hermite 格中找 \(n\) 个线性无关的短向量（它们构成 \(V\) 的 \(E\) 基，但不一定是格的基）：在数域 \(E\) 上，它们两两的 Hermite 内积在各个嵌入下的值不超过 \([E:\mathbb Q]\,n^2\,\mathrm{rd}_E^{\,2}\)（[[siegel-mass-formula]]、[[hermitian-lattices]]）。路线的格库里证明了第二定理的右边。在超越论中，同样的角色由 Siegel 引理扮演（[[bost-method-transcendence]]）。
+逐次极小是 Harder–Narasimhan 斜率的经典对应物：斜率由次数（协体积）定义，逐次极小由短向量定义，命题说二者只差一个只依赖于秩的量。阿基米德侧需要的是短向量本身。例如，路线为了界住标准 Hermite 格的亏格的质量，用逐次极小与对偶格的转移定理（[[dual-lattice]]）在每个自对偶 Hermite 格中找 \(n\) 个线性无关的短向量（它们构成 \(V\) 的 \(E\) 基，但不一定是格的基）：在数域 \(E\) 上，它们两两的 Hermite 内积在各个嵌入下的值不超过 \([E:\mathbb Q]\,n^2\,\mathrm{rd}_E^{\,2}\)（[[siegel-mass-formula]]、[[hermitian-lattices]]）。路线的格库里证明了第二定理的右边。在超越论中，同样的角色由 Siegel 引理扮演（[[bost-slope-inequality]]）。
 
 ## 出处
 

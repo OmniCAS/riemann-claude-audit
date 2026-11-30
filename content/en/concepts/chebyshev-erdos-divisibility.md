@@ -1,73 +1,96 @@
-## Content
+## Statement
 
-Estimates of Chebyshev type all come from one argument: find a positive integer (or a positive rational number times a known denominator) that is divisible by many primes and whose size can be computed. A positive integer is at least the product of the distinct primes dividing it; a non-zero integer has absolute value at least 1. The next section, [[divisibility-versus-size]], states this principle in general; this section gives its four most classical instances. Write \(d_N=\operatorname{lcm}(1,\dots,N)\), so that \(\log d_N=\psi(N)\) ([[chebyshev-functions]]).
+Write \(\psi(x)=\sum_{n\le x}\Lambda(n)\) and \(\theta(x)=\sum_{p\le x}\log p\) ([[chebyshev-functions]]), and \(d_N=\operatorname{lcm}(1,\dots,N)\), so that \(\log d_N=\psi(N)\). The **Hilbert matrix** \(H_n=\bigl(\tfrac1{i+j+1}\bigr)_{0\le i,j<n}\) is the Gram matrix of \(1,x,\dots,x^{n-1}\) for the inner product \(\langle f,g\rangle=\int_0^1f(x)g(x)\,dx\).
 
-Theorem 1. For every integer \(n\ge1\):
+**Theorem 1** (Chebyshev's bounds by divisibility).
 
-(a) (Chebyshev, Erdős) \(\theta(2n)-\theta(n)\le\log\binom{2n}n\le n\log4\); and \(\theta(x)\le x\log4\) for \(x\ge1\).
+(a) For every integer \(n\ge1\), the product of the primes in \((n,2n]\) divides \(\binom{2n}n\), and \(\binom{2n}n<4^n\). Hence \(\theta(2n)-\theta(n)<n\log4\). Moreover \(\theta(x)<x\log4\) for every real \(x\ge1\).
 
-(b) (Chebyshev) \(\psi(2n)\ge\log\binom{2n}n\ge n\log4-\log(2n+1)\).
-
-(c) (Gelfond–Schnirelmann, Nair) \((2n+1)\binom{2n}n\) divides \(d_{2n+1}\), and \(\psi(2n+1)\ge n\log4\).
-
-(d) (The Hilbert matrix) Let \(H_n=\bigl(\tfrac1{i+j+1}\bigr)_{0\le i,j<n}\). Then \(1/\det H_n\) is an integer,
+(b) For every integer \(n\ge1\), \(d_{2n-1}^{\,n}\det H_n\) is a positive integer, and \(\det H_n\le4^{-(n-1)^2}\). Hence
 \[
-\frac1{\det H_n}=\prod_{k=0}^{n-1}(2k+1)\binom{2k}k^2,\qquad n\,\psi(2n-1)\ge\log\frac1{\det H_n}\ge(n-1)(2n-1)\log2 ,
+\psi(2n-1)\ge\frac{(n-1)^2}n\log4 ,
 \]
-and hence \(\psi(N)\ge(N-2)\log2\) for odd \(N\). More precisely, \(\log(1/\det H_n)=2n^2\log2-n\log2\pi+\tfrac14\log n+O(1)\), so \(\psi(2n-1)\ge2n\log2-\log2\pi+O(\tfrac{\log n}n)\).
+and \(\psi(x)\ge(x-5)\log2\) for every real \(x\ge1\).
 
-The constant of the upper bound is \(\log4\approx1.386\), that of the lower bounds \(\log2\approx0.693\); the prime number theorem says the truth is 1 ([[prime-number-theorem]]). Why the method stops at constant precision is explained in the next section.
+Both parts compare a divisibility with a size. In (a) a single integer is divisible by many primes and is not large, which bounds a sum over primes from above. In (b) an integer determinant is at least \(1\) because it is a non-zero integer, and its size is computed from the other side, which bounds the denominators \(d_{2n-1}\), and so a sum over primes, from below. The constants are \(\log4\approx1.386\) and \(\log2\approx0.693\) per unit of length, where the prime number theorem gives \(1\) ([[prime-number-theorem]]).
 
 ## Proof
 
-(a) The primes in \((n,2n]\) divide \((2n)!\) and not \((n!)^2\), hence divide \(\binom{2n}n\); and \(\binom{2n}n\) is one of the terms of \(\sum_k\binom{2n}k=4^n\). The induction for \(\theta(x)\) uses \(\binom{2m+1}m\le4^m\); see Proposition 2 of [[chebyshev-functions]].
+(a) A prime \(p\in(n,2n]\) divides \((2n)!\) and does not divide \((n!)^2\), so it divides \(\binom{2n}n\). The number \(\binom{2n}n\) is one of the positive terms of \(\sum_k\binom{2n}k=4^n\), so \(\binom{2n}n<4^n\), and taking logarithms gives \(\theta(2n)-\theta(n)<n\log4\).
 
-(b) By Legendre's formula, the exponent of \(p\) in \(\binom{2n}n\) is \(\sum_{i\ge1}\bigl(\lfloor2n/p^i\rfloor-2\lfloor n/p^i\rfloor\bigr)\); each term is 0 or 1, and 0 when \(p^i>2n\). So this exponent is at most the exponent of \(p\) in \(d_{2n}\), and \(\binom{2n}n\) divides \(d_{2n}\). Also \(\binom{2n}n\) is the largest of \(2n+1\) numbers with sum \(4^n\).
-
-(c) Let \(I_n=\int_0^1x^n(1-x)^n\,dx\). By the Beta integral, \(I_n=\frac{(n!)^2}{(2n+1)!}=\frac1{(2n+1)\binom{2n}n}\). On the other hand \(x^n(1-x)^n=\sum_kc_kx^k\) has integer coefficients and \(k\le2n\), so \(I_n=\sum_kc_k/(k+1)\) times \(d_{2n+1}\) is an integer; it is positive, so \(d_{2n+1}I_n\) is a positive integer, which is the divisibility. From \(x(1-x)\le\tfrac14\) we get \(I_n\le4^{-n}\), so \(d_{2n+1}\ge1/I_n\ge4^n\).
-
-(d) \(H_n\) is the Gram matrix of \(1,x,\dots,x^{n-1}\) in \(L^2(0,1)\), so it is positive definite and \(\det H_n>0\). Let \(d=d_{2n-1}\); the entries \(d/(i+j+1)\) of \(dH_n\) are integers, so \(d^n\det H_n\) is a positive integer, at least 1, and taking logarithms gives \(n\,\psi(2n-1)\ge\log(1/\det H_n)\). The determinant is computed by Cauchy's formula
+For the bound on \(\theta\) we show \(\theta(N)<N\log4\) for every integer \(N\ge1\) by induction; for real \(x\ge1\) then \(\theta(x)=\theta(\lfloor x\rfloor)<\lfloor x\rfloor\log4\le x\log4\). For \(N=1,2\) the claim is clear. For even \(N\ge4\), \(\theta(N)=\theta(N-1)\). For odd \(N=2m+1\ge3\), every prime \(p\in(m+1,2m+1]\) divides \(\binom{2m+1}m=\frac{(2m+1)!}{m!\,(m+1)!}\), and \(\binom{2m+1}m=\binom{2m+1}{m+1}\) are two terms of \(\sum_k\binom{2m+1}k=2^{2m+1}\), so \(\binom{2m+1}m\le4^m\). Hence
 \[
-\det\Bigl(\frac1{a_i+b_j}\Bigr)=\frac{\prod_{i<j}(a_j-a_i)(b_j-b_i)}{\prod_{i,j}(a_i+b_j)} ;
+\theta(2m+1)\le\theta(m+1)+\log\binom{2m+1}m<(m+1)\log4+m\log4=(2m+1)\log4 .
 \]
-as rational functions of \(a,b\) both sides have the same denominator, the numerators vanish when \(a_i=a_j\) or \(b_i=b_j\), and comparing degrees and leading coefficients finishes the proof. With \(a_i=i\), \(b_j=j+1\) this gives \(\det H_n=c_n^4/c_{2n}\), \(c_n=\prod_{k<n}k!\), and so
+
+(b) *Integrality.* Put \(d=d_{2n-1}\). The entries \(d/(i+j+1)\) of \(dH_n\) are integers, because \(1\le i+j+1\le2n-1\). So \(\det(dH_n)=d^n\det H_n\) is an integer. It is positive, because \(H_n\) is the Gram matrix of linearly independent functions. Hence \(d^n\det H_n\ge1\).
+
+*Size.* Let \(e_k\) be the component of \(x^k\) orthogonal to the polynomials of degree less than \(k\). Gram–Schmidt orthogonalisation replaces \(1,x,\dots,x^{n-1}\) by \(e_0,\dots,e_{n-1}\) through a unitriangular matrix, which does not change the Gram determinant; so
 \[
-\frac{\det H_{n+1}}{\det H_n}=\frac{(n!)^4}{(2n)!\,(2n+1)!}=\frac1{(2n+1)\binom{2n}n^2},
+\det H_n=\prod_{k=0}^{n-1}\|e_k\|^2 ,\qquad \|e_k\|^2=\min\Bigl\{\int_0^1P^2:\ P\ \text{monic of degree }k\Bigr\}.
 \]
-which is the product formula. Using \(\binom{2k}k\ge4^k/(2\sqrt k)\) for \(k\ge1\) (by induction on \(k\): the ratio of consecutive terms \(\tfrac{2(2k+1)}{k+1}\) is at least \(2\sqrt{k/(k+1)}\cdot2\), that is \((2k+1)^2\ge4k(k+1)\)), the logarithm of the \(k\)-th factor is at least \(4k\log2+\log\tfrac{2k+1}{4k}\ge(4k-1)\log2\), and summing over \(1\le k<n\) gives \((n-1)(2n-1)\log2\). The asymptotic formula comes from Stirling's formula \(\log\binom{2k}k=2k\log2-\tfrac12\log(\pi k)-\tfrac1{8k}+O(k^{-2})\) and \(\log(2k+1)=\log2k+\tfrac1{2k}+O(k^{-2})\): the logarithm of the \(k\)-th factor is \(4k\log2+\log\tfrac2\pi+\tfrac1{4k}+O(k^{-2})\). Summing over \(1\le k<n\), the first two terms give \(2n^2\log2-n\log2\pi+O(1)\), the term \(\tfrac1{4k}\) gives \(\tfrac14\log n+O(1)\), and the rest converges. Numerically, \(\log(1/\det H_n)-(2n^2\log2-n\log2\pi+\tfrac14\log n)\) is about \(0.4385\) at \(n=10,100,500\). For the lower bound \(\psi(2n-1)\ge2n\log2-\log2\pi+O(\tfrac{\log n}n)\) alone, an error \(O(\log n)\) suffices.
+The Chebyshev polynomial \(T_k\) satisfies \(T_k(\cos t)=\cos kt\), so \(|T_k|\le1\) on \([-1,1]\), and the recursion \(T_{k+1}=2yT_k-T_{k-1}\), \(T_0=1\), \(T_1=y\), shows that \(T_k\) has leading coefficient \(2^{k-1}\) for \(k\ge1\). Hence \(P_k(x)=2^{1-2k}T_k(2x-1)\) is monic of degree \(k\), with \(|P_k|\le2^{1-2k}\) on \([0,1]\), and \(\|e_k\|^2\le4^{1-2k}\) for \(k\ge1\), while \(\|e_0\|^2=1\). Therefore
+\[
+\det H_n\le\prod_{k=1}^{n-1}4^{1-2k}=4^{(n-1)-n(n-1)}=4^{-(n-1)^2}.
+\]
+
+*Comparison.* Taking logarithms in \(d^n\det H_n\ge1\) gives \(n\,\psi(2n-1)\ge-\log\det H_n\ge(n-1)^2\log4\). For real \(x\ge1\), let \(2n-1\) be the largest odd integer at most \(x\); then \(2n-1\ge x-2\), and since \((n-1)^2/n\ge n-2\),
+\[
+\psi(x)\ge\psi(2n-1)\ge(n-2)\log4=(2n-1-3)\log2\ge(x-5)\log2 .\qquad\blacksquare
+\]
+
+*The exact determinant.* Cauchy's determinant formula \(\det\bigl(\frac1{a_i+b_j}\bigr)=\prod_{i<j}(a_j-a_i)(b_j-b_i)\big/\prod_{i,j}(a_i+b_j)\) gives Hilbert's evaluation
+\[
+\frac1{\det H_n}=\prod_{k=0}^{n-1}(2k+1)\binom{2k}k^2 ,
+\]
+and Stirling's formula then gives \(\log(1/\det H_n)=2n^2\log2-n\log2\pi+\tfrac14\log n+O(1)\). So (b) can be sharpened to \(\psi(2n-1)\ge2n\log2-\log2\pi+O\bigl(\tfrac{\log n}n\bigr)\). Neither formula is proved on this page; the bound of (b) uses only the Chebyshev polynomials.
+
+## Why the method stops at a constant
+
+**Proposition 2**. For every integer \(n\ge1\),
+\[
+\log n!=\sum_{r\le n}\Lambda(r)\Bigl\lfloor\frac nr\Bigr\rfloor,\qquad \log\binom{2n}n=\sum_{r\le2n}\Lambda(r)\,u\Bigl(\frac nr\Bigr),\quad u(t)=\lfloor2t\rfloor-2\lfloor t\rfloor\in\{0,1\}.
+\]
+The loss \(L(n)=\sum_{r\le n}\Lambda(r)\{n/r\}\) caused by the floors in the first identity satisfies \(0\le L(n)\le\psi(n)\), and, by the prime number theorem, \(L(n)=(1-\gamma+o(1))\,n\).
+
+*Proof.* Legendre's formula \(v_p(n!)=\sum_{i\ge1}\lfloor n/p^i\rfloor\) is the first identity, since \(\Lambda(p^i)=\log p\); the second follows by subtraction, and \(u(t)\) is \(1\) if the fractional part of \(t\) is at least \(\tfrac12\) and \(0\) otherwise. The bounds for \(L(n)\) hold because \(0\le\{n/r\}<1\). Finally \(L(n)=n\sum_{r\le n}\Lambda(r)/r-\log n!\); the prime number theorem in the form \(\sum_{r\le n}\Lambda(r)/r=\log n-\gamma+o(1)\) and Stirling's formula \(\log n!=n\log n-n+O(\log n)\) give \(L(n)=(1-\gamma)n+o(n)\). \(\blacksquare\)
+
+In Theorem 1 (a) every prime power \(r\le2n\) carries the weight \(u(n/r)\), which is \(0\) or \(1\): the weight is \(1\) on all of \((n,2n]\) and jumps between \(0\) and \(1\) below \(n\). The size of \(\binom{2n}n\), \(n\log4-O(\log n)\), therefore bounds \(\psi(2n)-\psi(n)\) from above and \(\psi(2n)\) from below, and nothing finer. Proposition 2 shows the source of the loss: the floors cost an amount of order \(n\), as large as the linear term of \(\log n!=n\log n-n+O(\log n)\), so an identity of this kind determines \(\psi(n)\) only up to a constant factor.
+
+The proof of the one-sided bound avoids this loss in two ways. Its divisibility is measured by *ramps* \((y/\nu-\kappa)_+\), which are linear in the order \(y\) and have no floor for each prime power ([[prime-sum-sfin]]). The exponent asked of each prime \(\ell\) is rounded once, to an integer \(g_\ell\), and the total loss from rounding is at most \(\sum\log\ell\) over the non-split primes \(\ell<x_1\) and the level \(N\), which is at most \(b\), while the errors of the argument are measured in the unit \(fa\log^3b\) with \(a=xb\); so the rounding costs less than a fraction \(1/x\) of that unit ([[gain-normalisation]]). The other obstacle, that one integer is never made of the right primes to within a small error, is the subject of [[gram-determinant-squeeze]].
 
 ## Examples
 
-\(n=3\):
+\(n=10\) in (a): \(\binom{20}{10}=184756=2^2\cdot11\cdot13\cdot17\cdot19\). The four primes of \((10,20]\) divide it, and \(\theta(20)-\theta(10)=\log46189=10.74<10\log4=13.86\). In Proposition 2 the prime powers in \((10,20]\), namely \(11,13,16,17,19\), have weight \(1\); below \(10\) only \(r=4\) has \(\{10/r\}\ge\tfrac12\). The two powers of \(2\) give the factor \(2^2\).
+
+\(n=3\) in (b):
 \[
-H_3=\begin{pmatrix}1&\tfrac12&\tfrac13\\[2pt]\tfrac12&\tfrac13&\tfrac14\\[2pt]\tfrac13&\tfrac14&\tfrac15\end{pmatrix},\qquad \det H_3=\frac1{2160}=\frac1{1\cdot(3\cdot4)\cdot(5\cdot36)} .
+H_3=\begin{pmatrix}1&\tfrac12&\tfrac13\\[2pt]\tfrac12&\tfrac13&\tfrac14\\[2pt]\tfrac13&\tfrac14&\tfrac15\end{pmatrix},\qquad \det H_3=\frac1{2160}=\frac1{1\cdot(3\cdot2^2)\cdot(5\cdot6^2)} .
 \]
-\(d_5=60\), the entries of \(60H_3\) are \(60,30,20;30,20,15;20,15,12\), and its determinant is \(60^3/2160=100\), indeed a positive integer. The inequality says \(3\psi(5)=3\log60\approx12.28\ge\log2160\approx7.68\).
+Here \(d_5=60\), the matrix \(60H_3\) has entries \(60,30,20;\ 30,20,15;\ 20,15,12\), and its determinant is \(60^3/2160=100\), a positive integer. The size bound gives \(\det H_3\le4^{-4}=\tfrac1{256}\). For \(n=5\), \(1/\det H_5=266716800000\), \(d_9=2520\) and \(d_9^5\det H_5=381024\).
 
-For \(n=5\), in (c) \(I_5=\tfrac1{11\cdot252}=\tfrac1{2772}\), \(d_{11}=27720\), \(d_{11}I_5=10\), and \(d_{11}=27720\ge4^5=1024\). In (d) \(1/\det H_5=266716800000\) and \(d_9^5\det H_5=381024\).
+The two sides as \(n\) grows, with \(N=2n-1\):
 
-The two sides as \(n\) grows:
-
-| \(n\) | \(N=2n-1\) | \(\psi(N)/N\) | \(\log(1/\det H_n)/(nN)\) |
+| \(n\) | \(N\) | \(\psi(N)/N\) | \(\log(1/\det H_n)/(nN)\) |
 |---|---|---|---|
 | \(10\) | \(19\) | \(1.014\) | \(0.638\) |
 | \(100\) | \(199\) | \(1.036\) | \(0.6875\) |
 | \(500\) | \(999\) | \(0.998\) | \(0.6920\) |
 
-\(\log(1/\det H_n)/(nN)\) tends to \(\log2=0.6931\), while \(\psi(N)/N\) tends to 1.
+The last column tends to \(\log2=0.6931\), and \(\psi(N)/N\) tends to \(1\): the determinant gives the right order of magnitude and the wrong constant.
 
 ![The logarithm of the Hilbert determinant as the size grows](figures/hilbert-det.svg)
 
-*Figure: \(-\log\det H_n/n^2\) for \(n\le400\), tending to \(\log4\): the lattice of polynomials with integer coefficients, with the norm of \(L^2(0,1)\), has covolume of the order of \(4^{-n^2/2}\). See [the computations](#/computations?at=chebyshev-hilbert).*
+*Figure: \(-\log\det H_n/n^2\) for \(n\le400\), tending to \(\log4\). See [the computations](#/computations?at=chebyshev-hilbert).*
 
 ## Role in this problem
 
-(a) is an upper bound, (b)–(d) are lower bounds. The route needs upper bounds for sums over primes, because [[windowed-landau-criterion]] needs only a one-sided bound on windows; Chebyshev's upper bound \(\psi(u)\le c_0u\) itself appears as a classical input in [the auxiliary primes and the host fields](#/book/part-host). The importance of (d) lies in its shape: a lattice (integer polynomials with the norm of \(L^2(0,1)\)), an evaluation map whose denominators have a sum over primes as logarithm, and an integer determinant that gives an inequality in one direction. [[bost-slope-inequality]] rereads this proof as a slope inequality, and the maps of lattices in the route generalise it. Raising polynomials to a power does not improve the constant ([[function-field-analogy]]); the whole route can be read as Chebyshev's argument run with a better "integer" ([[stepanov-determinant-idea]]).
+Part (a) has the direction that the one-sided criterion needs: an upper bound for a sum over primes, obtained from forced divisibility and a bound for the size ([[one-sided-criterion]]). The proof of the one-sided bound runs this comparison with the divisibility of theta lifts at the inert primes in place of \(\binom{2n}n\) ([[main-inequality]]). Part (b) has the shape of its lower bound: a Gram determinant of vectors with integral coordinates and an integral inner product is a non-zero integer, so at least \(1\); in the language of [[gram-determinant-squeeze]] it is Theorem 1 (b) there with \(F=\mathbb Q\), the coordinate vectors of \(\mathbb Q^n\) and the integral matrix \(G=d_{2n-1}H_n\).
 
 ## Sources
 
-- Chebyshev 1852; Erdős 1932 (\(\binom{2m+1}m\le4^m\) and the upper bound for \(\theta(x)\)); Legendre 1808.
-- The method of Gelfond and Schnirelmann; Nair 1982, *On Chebyshev-type inequalities for primes*, Amer. Math. Monthly 89 (the integral \(\int_0^1x^n(1-x)^n\,dx\)).
-- Hilbert 1894 (the determinant of the Hilbert matrix); Cauchy 1841 (Cauchy's determinant); Montgomery 1994, *Ten Lectures on the Interface between Analytic Number Theory and Harmonic Analysis* (the integer Chebyshev problem: this method does not reach the constant 1).
-- paper-adriazola-route §3.3 (Proposition 3.4 and Figure 3); paper-rubinstein-zeta §I.2 ((I.5), (I.6)).
-- The numbers are computed exactly in Python (the product formula for \(1/\det H_n\) is checked against elimination over the rationals for \(n\le8\)).
+- Chebyshev 1852; Erdős 1932 (the bound \(\binom{2m+1}m\le4^m\) and the induction for \(\theta\)); Legendre 1808 (the exponent of \(p\) in \(n!\)).
+- Hilbert 1894 (the determinant of the Hilbert matrix); Cauchy 1841 (Cauchy's determinant); Nair 1982, *On Chebyshev-type inequalities for primes*, Amer. Math. Monthly 89, and Pritsker 2005, *The Gelfond–Schnirelman method in prime number theory* (the same lower bound from \(\int_0^1x^n(1-x)^n\,dx\) and its refinements); Montgomery 1994, *Ten Lectures on the Interface between Analytic Number Theory and Harmonic Analysis* (the integer Chebyshev problem).
+- Rubinstein, *An outline of the shortened proof*, section “Chebyshev's principle” (the binomial coefficient, the floors, and the ramps that replace them).
+- Lean, for the last paragraph before the examples: `New.Data.localPrimeSum` (the ramps), `New.Data.gainExponent` (\(g_\ell=\lfloor\mathrm{gain}_\ell-\mathrm{err}_\ell\rfloor\)), `New.Data.sum_log_smallNonsplitPrimes_union_le` (the loss from rounding is at most \(b\)) and `New.Data.log_invGainFactor_le`, compared at commit `72fead10`.
+- The numbers in the examples are exact; the table and the figure come from [the computations](#/computations?at=chebyshev-hilbert).

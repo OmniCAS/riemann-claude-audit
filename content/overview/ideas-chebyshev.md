@@ -12,7 +12,7 @@
 \[
 \sum_{p\in S}e_p\log p\le\log|\Delta| .
 \]
-对非零代数整数，这就是乘积公式 \(\sum_v\log|\Delta|_v=0\)：在有限位处可除得越多，在阿基米德位处就必须越大（[[divisibility-versus-size]]）{{status:classical}}。可除性是逐个素数的陈述，大小是关于实数的陈述，这个不等式是两者之间的桥。它总是指向同一个方向：给素数一个上界，这正是[第一页](#/ideas-primes-zeros)的单侧判据需要的方向。它也是 Stepanov 方法中“零点数不超过极点数”在整数上的版本。
+对非零代数整数，这就是乘积公式 \(\sum_v\log|\Delta|_v=0\)：在有限位处可除得越多，在阿基米德位处就必须越大（[[gram-determinant-squeeze]]）{{status:classical}}。可除性是逐个素数的陈述，大小是关于实数的陈述，这个不等式是两者之间的桥。它总是指向同一个方向：给素数一个上界，这正是[第一页](#/ideas-primes-zeros)的单侧判据需要的方向。它也是 Stepanov 方法中“零点数不超过极点数”在整数上的版本。
 
 ## 数值
 

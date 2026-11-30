@@ -29,7 +29,7 @@
 
 ## 在本问题中的作用
 
-乘积公式是“可除性不超过大小”的精确形式：有限位上的可除性迫使无穷位上的绝对值变大。推论正是这条路线比较两者的单位：一个阶为 \(a\) 的矩阵元在惯性素数处约被 \(p^{a/p}\) 整除，按推论贡献约 \(2(a/p)\log p\) 的大小，对惯性素数求和是 \(a\log a+O(a)\)。另一方面，阶为 \(a\) 的单项式在 Gauss 权 \(\pi^{-1}e^{-|z|^2}\) 下的范数平方是 \(a!\)，矩阵元大小的对数以 \(\log a!=a\log a+O(a)\) 为首项。两边的首项一致，比较于是落在 \(a\) 阶项上（[[iterated-theta-lifts]]、[[inert-prime-identity]]）。线性映射的高度与 Hermite 向量丛的 Arakelov 次数都按位求和，乘积公式保证它们不依赖于基的选取（[[height-of-linear-map]]、[[arakelov-degree]]）。完备化是局部–整体原理与理想元的出发点（[[adeles-ideles]]、[[hermitian-forms-local-global]]）。
+乘积公式是“可除性不超过大小”的精确形式：有限位上的可除性迫使无穷位上的绝对值变大。推论正是这条路线比较两者的单位：一个阶为 \(a\) 的矩阵元在惯性素数处约被 \(p^{a/p}\) 整除，按推论贡献约 \(2(a/p)\log p\) 的大小，对惯性素数求和是 \(a\log a+O(a)\)。另一方面，阶为 \(a\) 的单项式在 Gauss 权 \(\pi^{-1}e^{-|z|^2}\) 下的范数平方是 \(a!\)，矩阵元大小的对数以 \(\log a!=a\log a+O(a)\) 为首项。两边的首项一致，比较于是落在 \(a\) 阶项上（[[iterated-theta-lifts]]、[[inert-prime-identity]]）。线性映射的高度与 Hermite 向量丛的 Arakelov 次数都按位求和，乘积公式保证它们不依赖于基的选取（[[bost-slope-inequality]]、[[arakelov-degree]]）。完备化是局部–整体原理与理想元的出发点（[[adeles-ideles]]、[[hermitian-forms-local-global]]）。
 
 ## 出处
 

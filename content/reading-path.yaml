@@ -87,7 +87,7 @@ steps:
   why:
     zh: 模型：有限域上按重数数零点，误差在 \(M=\sqrt{q}\) 处平衡。
     en: 'The model: counting zeros with multiplicity over a finite field, errors balancing at \(M = \sqrt{q}\).'
-- id: divisibility-versus-size
+- id: gram-determinant-squeeze
   why:
     zh: 本书所有上界的形式：可除性不超过大小。
     en: 'The form of every upper bound in this book: divisibility at most size.'
@@ -95,10 +95,6 @@ steps:
   why:
     zh: 最简单的实例，也说明了为什么单个整数不够。
     en: The simplest instance, which also shows why a single integer is not enough.
-- id: arakelov-slope
-  why:
-    zh: 把整数换成格之后，“大小”就是斜率。
-    en: Once integers are replaced by lattices, “size” is the slope.
 - id: bost-slope-inequality
   why:
     zh: 零点对极点在数域上的版本：可除性 \(\le\) 高度 + 斜率差。

@@ -30,7 +30,7 @@ Different weight functions on the same base can each give an alternating trace. 
 
 ## Role in this problem
 
-Over finite fields the trace formula converts geometric point counts into spectral data for a linear operator. The [[windowed-landau-criterion|windowed criterion]] in the [analytic framework](#/book/part-statement) of the proof route also starts from a relation between counts and zeros, using the explicit formula over the integers. The [[function-field-analogy|finite-field analogy]] in the [part on the sources of the argument](#/book/part-origins) explains why a counting error can detect spectral position.
+Over finite fields the trace formula converts geometric point counts into spectral data for a linear operator. The [[windowed-landau-criterion|windowed criterion]] in the [analytic framework](#/book/part-statement) of the proof route also starts from a relation between counts and zeros, using the explicit formula over the integers. The [[stepanov-method|finite-field analogy]] in the [part on the sources of the argument](#/book/part-origins) explains why a counting error can detect spectral position.
 
 ## Sources
 

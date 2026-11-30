@@ -33,7 +33,7 @@ f\longmapsto\Bigl(L'\mapsto\sum_{i=1}^r\frac{f(L_i)\,\theta(L_i,L')}{|\mathrm{Au
 \[
 \hat\mu_{\max}(\bar E)\le\hat\mu_{\max}(\bar F)+\log\|\varphi\|
 \]
-（[[arakelov-slope]]）{{status:classical}}。秩为 1 时它就是“非零整数 \(k\) 满足 \(|k|\ge1\)”；若再知道 \(p^e\mid k\)，有限位的贡献进入映射的高度，得到 \(e\log p\le\log|k|\)，即可除性不超过大小。按消失阶的滤过逐层使用这个不等式，就是超越论中“零点数不超过极点数”的形式（[[bost-slope-idea]]）。
+（[[bost-slope-inequality]]）{{status:classical}}。秩为 1 时它就是“非零整数 \(k\) 满足 \(|k|\ge1\)”；若再知道 \(p^e\mid k\)，有限位的贡献进入映射的高度，得到 \(e\log p\le\log|k|\)，即可除性不超过大小。按消失阶的滤过逐层使用这个不等式，就是超越论中“零点数不超过极点数”的形式（[[bost-slope-idea]]）。
 
 单个映射只控制目标格的最大斜率，而路线需要的是平均斜率；所以要用许多近乎正交的映射，经由框架定理控制平均斜率（[[frame-theorem]]、[[near-orthogonality-theorem-s]]）{{status:reconstruction}}。经典的不等式在[格的斜率与 Bost 斜率不等式](#/book/o-slopes)一章，框架定理在[近正交与框架定理](#/book/a-frame)一章。
 

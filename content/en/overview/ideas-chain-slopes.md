@@ -33,7 +33,7 @@ The finite-field argument ends with “the auxiliary function has no more zeros 
 \[
 \hat\mu_{\max}(\bar E)\le\hat\mu_{\max}(\bar F)+\log\|\varphi\|
 \]
-([[arakelov-slope]]) {{status:classical}}. In rank 1 it says that a non-zero integer \(k\) has \(|k|\ge1\); if moreover \(p^e\mid k\), the finite place enters the height of the map and gives \(e\log p\le\log|k|\), divisibility does not exceed size. Applying the inequality layer by layer along the filtration by order of vanishing is the form “zeros do not exceed poles” takes in transcendence theory ([[bost-slope-idea]]).
+([[bost-slope-inequality]]) {{status:classical}}. In rank 1 it says that a non-zero integer \(k\) has \(|k|\ge1\); if moreover \(p^e\mid k\), the finite place enters the height of the map and gives \(e\log p\le\log|k|\), divisibility does not exceed size. Applying the inequality layer by layer along the filtration by order of vanishing is the form “zeros do not exceed poles” takes in transcendence theory ([[bost-slope-idea]]).
 
 A single map controls only the largest slope of the target lattice, while the route needs the average slope; so it uses many nearly orthogonal maps and controls the average slope through a frame theorem ([[frame-theorem]], [[near-orthogonality-theorem-s]]) {{status:reconstruction}}. The classical inequality is in the chapter [slopes of lattices and Bost's slope inequality](#/book/o-slopes), the frame theorem in [near-orthogonality and the frame theorem](#/book/a-frame).
 

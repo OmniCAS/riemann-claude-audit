@@ -47,17 +47,17 @@
   },
   "concepts": {
    "item 1": [
-    "divisibility-versus-size"
+    "gram-determinant-squeeze"
    ],
    "item 2": [
-    "lemniscate-model"
+    "gram-determinant-squeeze"
    ],
    "item 3": [
     "stepanov-method"
    ],
    "item 4": [
     "weil-positivity-criterion",
-    "divisibility-versus-size"
+    "gram-determinant-squeeze"
    ],
    "item 5": [
     "smoothed-prime-sums",
@@ -72,7 +72,7 @@
    "item 7": [
     "weyl-character-branching",
     "bessel-periods",
-    "divisibility-versus-size"
+    "gram-determinant-squeeze"
    ],
    "item 8": [
     "iterated-theta-lifts",
@@ -340,8 +340,7 @@
     "one-sided-criterion"
    ],
    "section 3.1": [
-    "stepanov-method",
-    "bombieri-stepanov"
+    "stepanov-method"
    ],
    "section 3.2": [
     "bost-slope-inequality"
@@ -1409,9 +1408,8 @@
   "concepts": {
    "chapter 1": [
     "gram-determinant-squeeze",
-    "gelfond-schnirelman-method",
-    "lemniscate-model",
-    "interpolation-determinants"
+    "chebyshev-erdos-divisibility",
+    "bost-slope-inequality"
    ],
    "section 1.1": [
     "zf-statement",
@@ -1427,8 +1425,6 @@
    ],
    "chapter 2": [
     "argument-architecture",
-    "divisibility-versus-size",
-    "lemniscate-model",
     "gram-determinant-squeeze"
    ],
    "chapter 3": [
@@ -1451,7 +1447,7 @@
     "one-sided-bound"
    ],
    "chapter 7": [
-    "interpolation-determinants",
+    "bost-slope-inequality",
     "hadamard-inequality"
    ],
    "section 7.1": [

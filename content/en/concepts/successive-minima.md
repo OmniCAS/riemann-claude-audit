@@ -17,7 +17,7 @@ The right-hand inequality strengthens the convex body theorem ([[minkowski-conve
 \]
 with the error term between \(n\log2-\log n!-\log\operatorname{vol}(B_n)\) and \(n\log2-\log\operatorname{vol}(B_n)\).
 
-Proposition (successive minima and slopes). Let \(\mu_1\ge\dots\ge\mu_n\) be the Harder–Narasimhan slopes of \(\overline E\), counted with multiplicity by rank ([[harder-narasimhan-filtration]]). Then for every \(k\),
+Proposition (successive minima and slopes). Let \(\mu_1\ge\dots\ge\mu_n\) be the Harder–Narasimhan slopes of \(\overline E\), counted with multiplicity by rank. Then for every \(k\),
 \[
 \mu_1+\dots+\mu_k\;\ge\;-\log\lambda_1-\dots-\log\lambda_k .
 \]
@@ -33,11 +33,11 @@ The proposition: let \(F\) be the sublattice spanned by \(v_1,\dots,v_k\) (it ne
 
 \(\Lambda=\mathbb Z^5+\mathbb Z\cdot\tfrac12(1,1,1,1,1)\subset\mathbb R^5\), \(C\) the unit ball, \(\operatorname{covol}(\Lambda)=\tfrac12\). A lattice point outside \(\mathbb Z^5\) has all coordinates half-odd, so its length is at least \(\tfrac{\sqrt5}2>1\); hence \(\lambda_1=\dots=\lambda_5=1\), attained by \(e_1,\dots,e_5\). But \(e_1,\dots,e_5\) span only the sublattice \(\mathbb Z^5\) of index \(2\): vectors attaining the successive minima need not form a basis of the lattice. The second theorem: \(\lambda_1\cdots\lambda_5\operatorname{vol}(B_5)=\tfrac{8\pi^2}{15}\approx5.2638\), which indeed lies between \(\tfrac{2^5}{5!}\cdot\tfrac12\approx0.1333\) and \(2^5\cdot\tfrac12=16\).
 
-The rank-two lattice with Gram matrix \(\begin{pmatrix}1&0.9\\0.9&1\end{pmatrix}\): its shortest vectors are \(\pm(e_1-e_2)\), of length \(\sqrt{0.2}\approx0.4472\), and the shortest vector independent of it is \(e_1\); so \(\lambda_1\approx0.4472\), \(\lambda_2=1\), \(-\log\lambda_1\approx0.8047\), \(-\log\lambda_2=0\). Its Harder–Narasimhan slopes are \(0.8047\) and \(0.0256\) (see the example of [[harder-narasimhan-filtration]]): \(\mu_1=-\log\lambda_1\) and \(\mu_1+\mu_2\approx0.8304\ge0.8047\), as the proposition says.
+The rank-two lattice with Gram matrix \(\begin{pmatrix}1&0.9\\0.9&1\end{pmatrix}\): its shortest vectors are \(\pm(e_1-e_2)\), of length \(\sqrt{0.2}\approx0.4472\), and the shortest vector independent of it is \(e_1\); so \(\lambda_1\approx0.4472\), \(\lambda_2=1\), \(-\log\lambda_1\approx0.8047\), \(-\log\lambda_2=0\). Its Harder–Narasimhan slopes are \(0.8047\) and \(0.0256\): \(\mu_1=-\log\lambda_1\) and \(\mu_1+\mu_2\approx0.8304\ge0.8047\), as the proposition says.
 
 ## Role in this problem
 
-Successive minima are the classical counterpart of the Harder–Narasimhan slopes: slopes are defined through degrees (covolumes), successive minima through short vectors, and the proposition says that they differ by an amount depending only on the rank. The archimedean side needs the short vectors themselves. For example, to bound the mass of the genus of the standard Hermitian lattice, the route uses successive minima and the transference theorem for dual lattices ([[dual-lattice]]) to find in every self-dual Hermitian lattice \(n\) linearly independent short vectors (an \(E\)-basis of \(V\), not necessarily a basis of the lattice): over the number field \(E\), all embeddings of their pairwise Hermitian products are at most \([E:\mathbb Q]\,n^2\,\mathrm{rd}_E^{\,2}\) ([[siegel-mass-formula]], [[hermitian-lattices]]). The right side of the second theorem is proved in the route's lattice library. In transcendence theory the same role is played by Siegel's lemma ([[bost-method-transcendence]]).
+Successive minima are the classical counterpart of the Harder–Narasimhan slopes: slopes are defined through degrees (covolumes), successive minima through short vectors, and the proposition says that they differ by an amount depending only on the rank. The archimedean side needs the short vectors themselves. For example, to bound the mass of the genus of the standard Hermitian lattice, the route uses successive minima and the transference theorem for dual lattices ([[dual-lattice]]) to find in every self-dual Hermitian lattice \(n\) linearly independent short vectors (an \(E\)-basis of \(V\), not necessarily a basis of the lattice): over the number field \(E\), all embeddings of their pairwise Hermitian products are at most \([E:\mathbb Q]\,n^2\,\mathrm{rd}_E^{\,2}\) ([[siegel-mass-formula]], [[hermitian-lattices]]). The right side of the second theorem is proved in the route's lattice library. In transcendence theory the same role is played by Siegel's lemma ([[bost-slope-inequality]]).
 
 ## Sources
 

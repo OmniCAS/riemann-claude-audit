@@ -41,7 +41,7 @@ G(x)-\log2\pi+T(x)=\sqrt x\sum_\rho h_x(\gamma_\rho),\qquad h_x(r)=\frac{\cos(r\
 
 ## 在本问题中的作用
 
-在黎曼猜想的理论里，Guinand–Weil 公式是讨论正性与零点统计的标准形式：Weil 正性判据把黎曼猜想写成一个二次型的正性，零点的对关联与随机矩阵的比较也从它出发。它也是与有限域情形类比的桥梁。对有限域上的曲线，同样形状的公式就是 Lefschetz 迹公式 \(\#C(\mathbb F_{q^n})=q^n+1-\sum_i\alpha_i^n\)（[[grothendieck-lefschetz-trace]]），相应的正性在那里是代数曲面上相交理论的一个定理，曲线上的黎曼猜想就是这样证明的（[[function-field-analogy]]）。
+在黎曼猜想的理论里，Guinand–Weil 公式是讨论正性与零点统计的标准形式：Weil 正性判据把黎曼猜想写成一个二次型的正性，零点的对关联与随机矩阵的比较也从它出发。它也是与有限域情形类比的桥梁。对有限域上的曲线，同样形状的公式就是 Lefschetz 迹公式 \(\#C(\mathbb F_{q^n})=q^n+1-\sum_i\alpha_i^n\)（[[grothendieck-lefschetz-trace]]），相应的正性在那里是代数曲面上相交理论的一个定理，曲线上的黎曼猜想就是这样证明的（[[stepanov-method]]）。
 
 证明路线不用这个公式的一般形式。它只用一个检验函数，即 \(G\) 的斜坡权，而且只用 \(G\) 的 Mellin 变换的极点位置与留数（[[windowed-landau-criterion]]）；正性进入的地方是实零点处的留数为正，而不是 \(h\ge0\)。这条路线怎样从 Guinand–Weil 的写法转到斜坡权，见[[lambda-smoothing-idea]]。
 

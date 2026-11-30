@@ -52,7 +52,7 @@ N-1\le\ell+\frac{nq}M .
 
 ## 书中对应的章节
 
-- [有限域上的 Stepanov 方法](#/book/o-stepanov)：[[stepanov-method]]、[[bombieri-stepanov]]、[[function-field-analogy]]。
+- [有限域上的 Stepanov 方法](#/book/o-stepanov)：[[stepanov-method]]。
 - 整体对照与重数的替代：[证明的想法](#/book/g-idea)中的 [[iterated-lifts-multiplicity-idea]]。
 - 一般读者的版本：[Stepanov：用重数换精度](#/ideas-stepanov)、[用 theta 提升链代替重数](#/ideas-chain-slopes)。
 

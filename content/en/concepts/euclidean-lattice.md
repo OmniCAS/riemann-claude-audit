@@ -26,7 +26,7 @@ The ring of integers of a number field is a lattice of full rank in the Minkowsk
 
 ## Role in this problem
 
-Euclidean lattices are the Hermitian vector bundles over the number field \(\mathbb Q\) ([[hermitian-vector-bundles]]), and the slope inequality over the integers is stated and proved in this case ([[bost-slope-inequality]]). The route measures lattices over general number fields through Euclidean lattices as well: an \(\mathcal O_K\)-lattice is realised, through its frames at the complex places, as a Euclidean lattice in \(\bigoplus_v\mathbb C^n\), and covolumes, degrees and slopes are computed on the realisation ([[hermitian-frames-realisation]], [[normalised-slopes]]). These quantities make sense only for discrete subgroups, that is, for genuine lattices (compare \(\mathbb Z+\mathbb Z\sqrt2\) above). Theta series of lattices are in [[theta-series]].
+Euclidean lattices are the Hermitian vector bundles over the number field \(\mathbb Q\) ([[hermitian-vector-bundles]]), and the slope inequality over the integers is stated and proved in this case ([[bost-slope-inequality]]). The route measures lattices over general number fields through Euclidean lattices as well: an \(\mathcal O_K\)-lattice is realised, through its frames at the complex places, as a Euclidean lattice in \(\bigoplus_v\mathbb C^n\), and covolumes, degrees and slopes are computed on the realisation ([[bost-slope-inequality]]). These quantities make sense only for discrete subgroups, that is, for genuine lattices (compare \(\mathbb Z+\mathbb Z\sqrt2\) above). Theta series of lattices are in [[theta-series]].
 
 ## Sources
 

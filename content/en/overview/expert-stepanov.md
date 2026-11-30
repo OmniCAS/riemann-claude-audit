@@ -52,7 +52,7 @@ The table lists what the route puts in place of each part of the proof of Stepan
 
 ## Where this is in the book
 
-- [Stepanov's method over finite fields](#/book/o-stepanov): [[stepanov-method]], [[bombieri-stepanov]], [[function-field-analogy]].
+- [Stepanov's method over finite fields](#/book/o-stepanov): [[stepanov-method]].
 - The whole comparison, and the substitute for multiplicity: [[iterated-lifts-multiplicity-idea]] in [the idea of the proof](#/book/g-idea).
 - For a general reader: [Stepanov: precision bought with multiplicity](#/ideas-stepanov), [a chain of theta lifts in place of multiplicity](#/ideas-chain-slopes).
 

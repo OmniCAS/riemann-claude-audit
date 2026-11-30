@@ -16,7 +16,7 @@ Corollary 2 (maximal slope and shortest vector). For a Euclidean lattice of rank
 \[
 -\log\lambda_1(\overline E)\;\le\;\widehat\mu_{\max}(\overline E)\;\le\;-\log\lambda_1(\overline E)+\tfrac12\log n ,
 \]
-where \(\widehat\mu_{\max}\) is the supremum of the slopes of non-zero sublattices ([[arakelov-slope]]).
+where \(\widehat\mu_{\max}\) is the supremum of the slopes of non-zero sublattices ([[bost-slope-inequality]]).
 
 Corollary 3 (number fields). Let \(K\) be a number field of degree \(n\). Every ideal class contains an integral ideal \(\mathfrak a\) with
 \[

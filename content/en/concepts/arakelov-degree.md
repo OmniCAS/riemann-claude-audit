@@ -4,7 +4,7 @@ Let \(\overline E\) be a Hermitian vector bundle of rank \(r\) over a number fie
 \[
 \widehat{\deg}\,\overline E=\log\#\bigl(E/(\mathcal O_Ks_1+\dots+\mathcal O_Ks_r)\bigr)-\sum_{\sigma\colon K\to\mathbb C}\log\|s_1\wedge\dots\wedge s_r\|_\sigma ,
 \]
-where the norm on \(\Lambda^rE_\sigma\) is induced by \(\|\cdot\|_\sigma\), that is, \(\|s_1\wedge\dots\wedge s_r\|_\sigma^2\) is the Gram determinant of the \(s_i\) for \(\|\cdot\|_\sigma\). The sum runs over all \(n_K\) embeddings, so a complex place is counted twice. The **normalised degree** is \(\widehat{\deg}\,\overline E/n_K\); it is invariant under base change. Slopes are in [[arakelov-slope]].
+where the norm on \(\Lambda^rE_\sigma\) is induced by \(\|\cdot\|_\sigma\), that is, \(\|s_1\wedge\dots\wedge s_r\|_\sigma^2\) is the Gram determinant of the \(s_i\) for \(\|\cdot\|_\sigma\). The sum runs over all \(n_K\) embeddings, so a complex place is counted twice. The **normalised degree** is \(\widehat{\deg}\,\overline E/n_K\); it is invariant under base change. Slopes are in [[bost-slope-inequality]].
 
 Proposition. (a) \(\widehat{\deg}\,\overline E\) does not depend on the choice of the \(s_i\), and \(\widehat{\deg}\,\overline E=\widehat{\deg}\,\det\overline E\).
 

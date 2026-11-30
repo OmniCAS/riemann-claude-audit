@@ -55,7 +55,7 @@
 
 ## 书中对应的章节
 
-- 有限域上的原型与公告的路径二次型：[有限域上的 Stepanov 方法](#/book/o-stepanov)，[[stepanov-method]]、[[function-field-analogy]]、[[path-quadric-idea]]。
+- 有限域上的原型与公告的路径二次型：[有限域上的 Stepanov 方法](#/book/o-stepanov)，[[stepanov-method]]。
 - 平衡：[七个不等式与指数二分之一](#/book/c-accounting)，[[three-error-shapes]]；[证明的想法](#/book/g-idea)中的 [[iterated-lifts-multiplicity-idea]]。
 - 正部与它的特殊化：[加部与自守同余](#/book/gal-plus)，[[plus-part-bound-p]]；\(K\) 理论的读法：[Tate–Shafarevich 群的窗口界](#/book/gal-sha)，[[sha-of-tate-twist]]、[[sha-window-bound-v]]。
 - 核的识别：[沿链的 seesaw 恒等式](#/book/w-seesaw)，[[seesaw-along-chain]]、[[seesaw-along-chain]]。

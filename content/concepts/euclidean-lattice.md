@@ -26,7 +26,7 @@
 
 ## 在本问题中的作用
 
-Euclid 格是数域取 \(\mathbb Q\) 时的 Hermite 向量丛（[[hermitian-vector-bundles]]），整数上的斜率不等式就在这个情形下陈述和证明（[[bost-slope-inequality]]）。这条路线对一般数域上的格也通过 Euclid 格来度量：一个 \(\mathcal O_K\) 格经各复位上的框架实现为 \(\bigoplus_v\mathbb C^n\) 中的 Euclid 格，协体积、次数与斜率都在实现上计算（[[hermitian-frames-realisation]]、[[normalised-slopes]]）。这些量只对离散的子群，也就是真正的格，才有意义（比较上面的 \(\mathbb Z+\mathbb Z\sqrt2\)）。格的 theta 级数见[[theta-series]]。
+Euclid 格是数域取 \(\mathbb Q\) 时的 Hermite 向量丛（[[hermitian-vector-bundles]]），整数上的斜率不等式就在这个情形下陈述和证明（[[bost-slope-inequality]]）。这条路线对一般数域上的格也通过 Euclid 格来度量：一个 \(\mathcal O_K\) 格经各复位上的框架实现为 \(\bigoplus_v\mathbb C^n\) 中的 Euclid 格，协体积、次数与斜率都在实现上计算（[[bost-slope-inequality]]）。这些量只对离散的子群，也就是真正的格，才有意义（比较上面的 \(\mathbb Z+\mathbb Z\sqrt2\)）。格的 theta 级数见[[theta-series]]。
 
 ## 出处
 

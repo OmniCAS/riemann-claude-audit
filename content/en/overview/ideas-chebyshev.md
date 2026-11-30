@@ -12,7 +12,7 @@ The general principle is this: if a non-zero integer \(\Delta\) is divisible by 
 \[
 \sum_{p\in S}e_p\log p\le\log|\Delta| .
 \]
-For a non-zero algebraic integer it is the product formula \(\sum_v\log|\Delta|_v=0\): the more divisible it is at the finite places, the larger it must be at the archimedean places ([[divisibility-versus-size]]) {{status:classical}}. Divisibility is a statement about each prime separately, size is a statement about real numbers, and this inequality is the bridge between them. It always points the same way: it bounds primes from above, which is exactly the direction the one-sided criterion of [the first page](#/ideas-primes-zeros) needs. It is also the version over the integers of “as many zeros as poles” in Stepanov's method.
+For a non-zero algebraic integer it is the product formula \(\sum_v\log|\Delta|_v=0\): the more divisible it is at the finite places, the larger it must be at the archimedean places ([[gram-determinant-squeeze]]) {{status:classical}}. Divisibility is a statement about each prime separately, size is a statement about real numbers, and this inequality is the bridge between them. It always points the same way: it bounds primes from above, which is exactly the direction the one-sided criterion of [the first page](#/ideas-primes-zeros) needs. It is also the version over the integers of “as many zeros as poles” in Stepanov's method.
 
 ## The numbers
 

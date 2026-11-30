@@ -44,9 +44,9 @@ Over \(\mathbb Z\) the naive substitute for order of vanishing is a power of the
 
 ## Where this is in the book
 
-- [Chebyshev's divisibility argument and integer determinants](#/book/o-chebyshev): [[chebyshev-erdos-divisibility]], [[divisibility-versus-size]].
-- [Slopes of lattices and Bost's slope inequality](#/book/o-slopes): [[normalised-slopes]], [[bost-slope-inequality]], [[bost-type-slope-inequality]], [[bost-method-transcendence]].
-- The ideas in outline: [[stepanov-determinant-idea]] and [[bost-slope-idea]] in [the idea of the proof](#/book/g-idea).
+- [Chebyshev's divisibility argument and integer determinants](#/book/o-chebyshev): [[chebyshev-erdos-divisibility]], [[gram-determinant-squeeze]].
+- [Slopes of lattices and Bost's slope inequality](#/book/o-slopes): [[bost-slope-inequality]].
+- The ideas in outline: [[chebyshev-erdos-divisibility]] and [[bost-slope-idea]] in [the idea of the proof](#/book/g-idea).
 - For a general reader: [Chebyshev: divisibility against size](#/ideas-chebyshev).
 
 ## Sources

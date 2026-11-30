@@ -34,7 +34,7 @@
 
 ## 在本问题中的作用
 
-这条路线中的格是整数环上的有限生成投射模，在无穷位带 Hermite 度量（[[hermitian-vector-bundles]]）；它们不必是自由模，所以 Arakelov 次数要对投射模定义（[[arakelov-degree]]）。有限位就是 \(\mathcal O_K\) 的非零素理想 \(\mathfrak p\)：可除性写成 \(T(L)\subset\mathfrak p^eM\)，格在有限位处的修改写成 \(\mathfrak p^{-k}\Lambda\)，修改对斜率的贡献与剩余域的大小 \(\log N(\mathfrak p)\) 成正比（[[slope-modification-finite-places]]）。虚二次域 \(\mathbb Q(\sqrt{-d})\) 中惰性的素数 \(p\) 生成素理想 \(p\mathcal O_K\)，剩余域是 \(\mathbb F_{p^2}\)（[[prime-splitting-ramification]]）；路线的可除性落在这些素理想上。规范化 \(|x|_{\mathfrak p}=N(\mathfrak p)^{-v_{\mathfrak p}(x)}\) 使乘积公式成立，线性映射的高度用的就是它（[[height-of-linear-map]]）。
+这条路线中的格是整数环上的有限生成投射模，在无穷位带 Hermite 度量（[[hermitian-vector-bundles]]）；它们不必是自由模，所以 Arakelov 次数要对投射模定义（[[arakelov-degree]]）。有限位就是 \(\mathcal O_K\) 的非零素理想 \(\mathfrak p\)：可除性写成 \(T(L)\subset\mathfrak p^eM\)，格在有限位处的修改写成 \(\mathfrak p^{-k}\Lambda\)，修改对斜率的贡献与剩余域的大小 \(\log N(\mathfrak p)\) 成正比（[[slope-modification-finite-places]]）。虚二次域 \(\mathbb Q(\sqrt{-d})\) 中惰性的素数 \(p\) 生成素理想 \(p\mathcal O_K\)，剩余域是 \(\mathbb F_{p^2}\)（[[prime-splitting-ramification]]）；路线的可除性落在这些素理想上。规范化 \(|x|_{\mathfrak p}=N(\mathfrak p)^{-v_{\mathfrak p}(x)}\) 使乘积公式成立，线性映射的高度用的就是它（[[bost-slope-inequality]]）。
 
 ## 出处
 

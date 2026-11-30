@@ -66,12 +66,12 @@ computations:
   scale: 椭圆曲线：\(5\le p<200\) 的每个素数上的全部 \(y^2=x^3+ax+b\)（\(4a^3+27b^2\neq0\)），共 560,830 条；亏格 2：100 到 2000 之间的 24 个素数上各 20 条随机曲线，共 480 条；Weil 界：同样 24 个素数上，次数 3 到 8 各 20 个随机的无平方因子多项式，共 2880 个。
   method: 点数由 Legendre 符号表精确累加；界在平方之后作为整数不等式精确检查；无平方因子由 \(\gcd(f,f')=1\) 判断。随机多项式由固定的伪随机数生成，可以重复。
   result: 全部满足各自的界。\(|a_p|/(2\sqrt p)\) 的最大值是 0.9976；每个素数上，\([-2\sqrt p,2\sqrt p]\) 中的每个整数都作为某条曲线的 \(a_p\) 出现。亏格 2 的比值 \(|\#C-p-1|/(4\sqrt p)\) 最大是 0.760；Weil 界的比值 \(|S|/((d-1)\sqrt p)\) 在次数 3 到 8 上的最大值依次是 0.950、0.683、0.760、0.541、0.681、0.456。
-  meaning: 误差确实是 \(\sqrt p\) 的量级，不会更小：\(|a_p|/(2\sqrt p)\) 的最大值接近 1。所以 Stepanov 方法中取重数 \(M\approx\sqrt q\) 的平衡给出的指数 \(\tfrac12\) 是误差的真实大小，不是方法的损耗（[[stepanov-method]]、[[stepanov-determinant-idea]]）。主线论文把有限域上的这个证明当作整条路线的模型，并在那里用算出的点数对照定理。
+  meaning: 误差确实是 \(\sqrt p\) 的量级，不会更小：\(|a_p|/(2\sqrt p)\) 的最大值接近 1。所以 Stepanov 方法中取重数 \(M\approx\sqrt q\) 的平衡给出的指数 \(\tfrac12\) 是误差的真实大小，不是方法的损耗（[[stepanov-method]]、[[chebyshev-erdos-divisibility]]）。主线论文把有限域上的这个证明当作整条路线的模型，并在那里用算出的点数对照定理。
   script: python3 -I scripts/computations/hasse_weil.py 200
   output: scripts/computations/out/hasse_weil.txt
   figure: figures/sato-tate.svg
   figure_caption: \(\mathbb F_{199}\) 上全部 39,402 条椭圆曲线的 \(a_p/2\sqrt p\) 的分布（每两个相邻的 \(a_p\) 值一格），与 Sato–Tate 密度 \(\tfrac2\pi\sqrt{1-t^2}\) 对照；固定一个素数时只是近似，起伏来自类数。
-  concepts: [hasse-weil-bound, weil-bound-character-sums, stepanov-method, weil-conjectures, divisibility-versus-size]
+  concepts: [hasse-weil-bound, weil-bound-character-sums, stepanov-method, weil-conjectures, gram-determinant-squeeze]
   sources:
   - id: paper-adriazola-route
     at: §3.1 与 Figure 2（定理与算出的点数对照）
@@ -82,10 +82,10 @@ computations:
   scale: (1) 两个素数：\(p=53\)（250 个未知数，245 个条件）与 \(p=101\)（686 个未知数，640 个条件）；(2) 亏格 1 与亏格 2 各一条曲线（28 与 126 个未知数）；(3) \(p=10007\)，\(M\) 从 2 到 2999；(4) 同一条曲线 \(y^2=x^3+x+1\) 在 \(144<p<20000\) 的全部 2228 个素数上的真实 \(\#S_f\) 与定理的界。
   method: 有限域上的精确运算，只用 Python 标准库，没有随机性。(1) 按第五步的参数取 \(M=\lfloor\sqrt p\rfloor\)，\(K=\lfloor(p-d+1)/2\rfloor\)，\(J\) 取最小可行值，列出要求 \(T_k\equiv0\)（\(k<M\)）的线性条件，用 Gauss 消元求核向量，展开 \(F\)，再对每个 \(x\in S_f\) 反复除以 \(X-x\) 数出重数。(2) \(\mathbb F_{p^2}=\mathbb F_p[t]/(t^2-n)\)，\(n\) 为非平方；函数写成 \(A(x)+B(x)y\)，用 \(y^2=f(x)\) 约化；\(L(k)\) 以单项式 \(x^iy^j\)（\(j\le1\)，极点阶 \(2i+(2g+1)j\le k\)）为基；求出 \(\delta\) 的核后用 Frobenius 构造 \(h\)，在全部 \(\mathbb F_q\) 点上求值。(3)(4) 用第四步的界 \(\bigl(K-1+cd+(J-1)p\bigr)/M\)（\(c=\tfrac{p-1}2\)），\(K,J\) 按第五步选取，第 (3) 部分让 \(M\) 变化，第 (4) 部分取 \(M=\lfloor\sqrt p\rfloor\)。
   result: (1) \(p=53\)：\(M=7\)，\(F\neq0\)，\(\deg F=240\)（上界 314），\(S_f\) 的 28 个点上重数都恰为 7，所以 \(\#S_f\le34\)，实际是 28；\(p=101\)：\(M=10\)，\(\deg F=648\)（上界 804），52 个点上重数都恰为 10，\(\#S_f\le64\)，实际是 52，\(N=104\)。(2) 亏格 1、\(\mathbb F_{25}\)：\(\dim V=28>27\)，\(h\) 在全部 26 个仿射点处为零，极点阶 38（界 39），\(N=27\)；定理的界是 40，Hasse 的界是 36。亏格 2、\(\mathbb F_{121}\)：\(\dim V=126>124\)，\(h\) 在全部 133 个仿射点处为零，极点阶 172（界 175），\(N=134\)；定理的界是 176，Weil 的界是 166。(3) \((\text{界}-p/2)/\sqrt p\) 在 \(M=2,10,50,100,200,1000\) 处是 100.0、20.0、4.0、3.0、4.0、16.8，最小值 2.5 在 \(M=80\)。(4) 第四步的界在每个素数上都成立；真实的 \((\#S_f-p/2)/\sqrt p\) 至多 0.991，第四步的界相应的量至多 3.205（定理 1 化简后的界对应 \(\tfrac32(d+1)=6\)）。
-  meaning: Stepanov 的证明不只是一个存在性论证：辅助函数可以真的解出来，它在每个点处的高阶零点也可以逐个看到。重数 \(M\) 的代价由线性条件的个数支付，而不由次数支付，两项误差在 \(M\approx\sqrt p\) 处平衡（[[stepanov-method]]、[[bombieri-stepanov]]）。这些都是有限域上的经典事实；路线声称在整数上用一条长约 \(\sqrt x\) 的 theta 提升链模仿这个平衡（[[function-field-analogy]]），这里不检验路线的任何一步。
+  meaning: Stepanov 的证明不只是一个存在性论证：辅助函数可以真的解出来，它在每个点处的高阶零点也可以逐个看到。重数 \(M\) 的代价由线性条件的个数支付，而不由次数支付，两项误差在 \(M\approx\sqrt p\) 处平衡（[[stepanov-method]]）。这些都是有限域上的经典事实；路线声称在整数上用一条长约 \(\sqrt x\) 的 theta 提升链模仿这个平衡（[[stepanov-method]]），这里不检验路线的任何一步。
   script: python3 -I scripts/computations/stepanov_count.py
   output: scripts/computations/out/stepanov_count.txt
-  concepts: [stepanov-method, bombieri-stepanov, hasse-weil-bound, function-field-analogy]
+  concepts: [stepanov-method, hasse-weil-bound]
   sources:
   - id: stepanov-1969
     at: 对 \(y^2=f(x)\) 的辅助多项式
@@ -98,12 +98,12 @@ computations:
   scale: 整除：\(n\le1000\)；\(d_n\ge2^n\)：\(n\le2001\)；行列式：\(n\le20\) 精确消元，\(n\le400\) 用闭式。
   method: 全部是精确的整数与有理数运算。依据是 \(\int_0^1x^n(1-x)^n\,dx=1/\bigl((2n+1)\binom{2n}n\bigr)\)，而 \(d_{2n+1}\) 乘以次数不超过 \(2n\) 的整系数多项式在 \([0,1]\) 上的积分是整数。
   result: 整除对全部 \(n\le1000\) 成立；\(d_n<2^n\) 只发生在 \(n=1,2,3,4,6\)。\(\det H_n\) 与闭式在 \(n\le20\) 逐个相等，分子都是 1（例如 \(1/\det H_5=266716800000\)）。\(\log\det H_n/n^2\) 在 \(n=10,100,400\) 处为 \(-1.213\)、\(-1.368\)、\(-1.382\)，趋向 \(-\log4=-1.386\)。
-  meaning: 这是“可除性对大小”论证的最小例子：一个正的量乘以 \(d_n\) 之后是整数，所以至少是 1，由此得到 \(d_n\)，也就是 \(e^{\psi(n)}\) 的下界（[[chebyshev-erdos-divisibility]]）。换成格的语言：整系数多项式的格 \(\mathbb Z[x]_{<n}\) 在 \(L^2[0,1]\) 范数下的协体积 \(\sqrt{\det H_n}\) 极小，它的度 \(-\tfrac12\log\det H_n\approx n^2\log2\)，斜率约为 \(n\log2\)（[[covolume-gram-determinant]]、[[arakelov-slope]]）。斜率方法用的正是这种对抗：整性给出正的度，解析给出上界。
+  meaning: 这是“可除性对大小”论证的最小例子：一个正的量乘以 \(d_n\) 之后是整数，所以至少是 1，由此得到 \(d_n\)，也就是 \(e^{\psi(n)}\) 的下界（[[chebyshev-erdos-divisibility]]）。换成格的语言：整系数多项式的格 \(\mathbb Z[x]_{<n}\) 在 \(L^2[0,1]\) 范数下的协体积 \(\sqrt{\det H_n}\) 极小，它的度 \(-\tfrac12\log\det H_n\approx n^2\log2\)，斜率约为 \(n\log2\)（[[covolume-gram-determinant]]、[[bost-slope-inequality]]）。斜率方法用的正是这种对抗：整性给出正的度，解析给出上界。
   script: python3 -I scripts/computations/chebyshev_hilbert.py 1000
   output: scripts/computations/out/chebyshev_hilbert.txt
   figure: figures/hilbert-det.svg
   figure_caption: \(-\log\det H_n/n^2\) 对 \(n\le400\)，趋向 \(\log4\)：整系数多项式的格 \(\mathbb Z[x]_{<n}\) 的协体积是 \(4^{-n^2/2}\) 的量级。
-  concepts: [chebyshev-erdos-divisibility, covolume-gram-determinant, arakelov-slope, gram-determinant-squeeze]
+  concepts: [chebyshev-erdos-divisibility, covolume-gram-determinant, bost-slope-inequality, gram-determinant-squeeze]
 - id: bost-slopes
   part: part-idea
   title: 小格的斜率与斜率不等式
@@ -111,10 +111,10 @@ computations:
   scale: 1000 组随机数据，按 \((\operatorname{rk}\bar E,\operatorname{rk}\bar F)\) 分：(1,1) 117 组，(1,2) 104，(1,3) 126，(2,2) 169，(2,3) 168，(3,3) 316；Gram 矩阵与映射的元素都是小整数。
   method: \(n\le3\) 时 \(\mu_{\max}\) 可以精确求出：秩 1 子格 \(\mathbb Zv\) 的度是 \(-\log|v|\)，最大值在最短向量处；\(n=3\) 时饱和的秩 2 子格是 \(E\cap w^\perp\)（\(w\) 为对偶格的本原向量），协体积为 \(\operatorname{covol}E\cdot|w|^*\)，最大值在对偶格的最短向量处。最短向量在一个可证明包含它的方盒中枚举（整数运算）；算子范数是 \(A^{-1}\varphi^{\mathsf T}B\varphi\) 的最大特征值的平方根（幂迭代）。随机的整数 Gram 矩阵与映射由固定的伪随机数生成。
   result: 不等式在全部 1000 组中成立。余量 \(\mu_{\max}(\bar F)+\log\|\varphi\|-\mu_{\max}(\bar E)\) 的最小值是 \(-2\times10^{-16}\)，即浮点误差以内的等号，出现在秩 1 且 \(\varphi=\pm1\) 这类情形；51 组的余量小于 0.05。手算例子：\(\bar E=\bigl(\mathbb Z^2,\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\bigr)\) 的最短向量长 \(\sqrt2\)，\(\mu=-\tfrac14\log3\approx-0.2747>-\tfrac12\log2\)，所以 \(\bar E\) 半稳定，\(\mu_{\max}=-0.2747\)；\(\bar F=(\mathbb Z^2,\operatorname{diag}(1,4))\) 的 \(\mu_{\max}=0\)，由 \(\mathbb Ze_1\) 达到；恒等映射的范数是 1.6937，余量 0.8016。
-  meaning: 斜率不等式是“整性对大小”在格上的形式：映射把整格送进整格，所以 \(\bar E\) 的斜率不能超过 \(\bar F\) 的斜率加上映射的高度（[[bost-slope-inequality]]、[[arakelov-slope]]）。这条路线在一条由 theta 提升连成的格链上反复使用它的各位平均形式（[[bost-type-slope-inequality]]、[[bost-slope-idea]]）{{status:reconstruction}}；这里只核对最简单的形式在小秩上的数值行为，不涉及这条路线中的格。
+  meaning: 斜率不等式是“整性对大小”在格上的形式：映射把整格送进整格，所以 \(\bar E\) 的斜率不能超过 \(\bar F\) 的斜率加上映射的高度（[[bost-slope-inequality]]）。这条路线在一条由 theta 提升连成的格链上反复使用它的各位平均形式（[[bost-slope-inequality]]、[[gram-determinant-squeeze]]）{{status:reconstruction}}；这里只核对最简单的形式在小秩上的数值行为，不涉及这条路线中的格。
   script: python3 -I scripts/computations/bost_slopes.py 1000
   output: scripts/computations/out/bost_slopes.txt
-  concepts: [bost-slope-inequality, arakelov-slope, covolume-gram-determinant, gram-determinant-squeeze]
+  concepts: [bost-slope-inequality, covolume-gram-determinant, gram-determinant-squeeze]
 - id: theta-genus
   part: part-derivatives
   title: \(\theta\) 级数与 Siegel–Weil 公式：最小的情形

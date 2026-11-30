@@ -8,7 +8,7 @@
 \[
 \widehat{\deg}\,\overline E=-\log\operatorname{covol}(\overline E),\qquad\widehat\mu(\overline E)=\frac{\widehat{\deg}\,\overline E}{n},
 \]
-约定零格的次数为 \(0\)。短向量多的格协体积小、次数大。一般数域上的次数见[[arakelov-degree]]，最大与最小斜率见[[arakelov-slope]]。
+约定零格的次数为 \(0\)。短向量多的格协体积小、次数大。一般数域上的次数见[[arakelov-degree]]，最大与最小斜率见[[bost-slope-inequality]]。
 
 子格 \(F\subset E\) 称为**饱和的**（saturated），如果 \(F=E\cap F_{\mathbb R}\)，等价地，\(E/F\) 无挠（从而是自由模）。任一子格 \(F\) 的**饱和化** \(F^{\mathrm{sat}}=E\cap F_{\mathbb R}\) 是包含 \(F\) 的饱和子格，\([F^{\mathrm{sat}}:F]\) 有限。设 \(F\) 饱和，\(\pi\) 是 \(E_{\mathbb R}\) 到 \(F_{\mathbb R}^{\perp}\) 的正交投影。\(\pi\) 在 \(E\) 上的核是 \(E\cap F_{\mathbb R}=F\)，所以 \(\pi(E)\cong E/F\)。配以范数
 \[
@@ -48,7 +48,7 @@ e_1\wedge\dots\wedge e_n=e_1\wedge\dots\wedge e_k\wedge\bar e_{k+1}\wedge\dots\w
 
 ## 在本问题中的作用
 
-\(\widehat{\deg}=-\log\operatorname{covol}\) 是这条路线比较“大小”时的基本量（[[normalised-slopes]]）。(b) 中次数沿饱和滤链的可加性是斜率不等式的滤链形式与 Harder–Narasimhan 理论的基本步骤（[[bost-slope-inequality]]、[[harder-narasimhan-filtration]]）；最小斜率也是用饱和子格的商格定义的（[[arakelov-slope]]）。(a) 是“在有限位处修改格时次数怎样变化”的 \(\mathbb Z\) 上的形式：放大到指数为 \(N\) 的超格，次数增加 \(\log N\)（[[arakelov-degree]]、[[slope-modification-finite-places]]）。对数域上的格，路线的规范化斜率是 \(\mu=2\operatorname{slope}_\rho-\log2+\log|d_K|/n_K\)，其中 \(\operatorname{slope}_\rho\) 是实现 \(\rho\) 的斜率，用的正是这里以平方根定义的协体积；系数 \(2\) 表示它用范数的平方度量大小，所以路线的斜率恰为 Bost 斜率的两倍（[[normalised-slopes]]、[[arakelov-degree]]）。
+\(\widehat{\deg}=-\log\operatorname{covol}\) 是这条路线比较“大小”时的基本量（[[normalised-slopes]]）。(b) 中次数沿饱和滤链的可加性是斜率不等式的滤链形式与 Harder–Narasimhan 理论的基本步骤（[[bost-slope-inequality]]）；最小斜率也是用饱和子格的商格定义的（[[bost-slope-inequality]]）。(a) 是“在有限位处修改格时次数怎样变化”的 \(\mathbb Z\) 上的形式：放大到指数为 \(N\) 的超格，次数增加 \(\log N\)（[[arakelov-degree]]、[[slope-modification-finite-places]]）。对数域上的格，路线的规范化斜率是 \(\mu=2\operatorname{slope}_\rho-\log2+\log|d_K|/n_K\)，其中 \(\operatorname{slope}_\rho\) 是实现 \(\rho\) 的斜率，用的正是这里以平方根定义的协体积；系数 \(2\) 表示它用范数的平方度量大小，所以路线的斜率恰为 Bost 斜率的两倍（[[normalised-slopes]]、[[arakelov-degree]]）。
 
 ## 出处
 

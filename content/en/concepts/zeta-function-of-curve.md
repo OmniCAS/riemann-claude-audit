@@ -41,7 +41,7 @@ Compared with the projective line, the denominator has the same form, while the 
 
 ## Role in this problem
 
-Factoring \(P_C(T)=\prod_j(1-\alpha_jT)\) and comparing logarithms gives \(N_r=q^r+1-\sum_j\alpha_j^r\). The next section bounds these power sums. In the [part on the sources of the argument](#/book/part-origins) in the proof route, the [[function-field-analogy|finite-field analogy]] illustrates how a counting error translates into a claim about zeros. The explicit formula makes the corresponding connection over the integers.
+Factoring \(P_C(T)=\prod_j(1-\alpha_jT)\) and comparing logarithms gives \(N_r=q^r+1-\sum_j\alpha_j^r\). The next section bounds these power sums. In the [part on the sources of the argument](#/book/part-origins) in the proof route, the [[stepanov-method|finite-field analogy]] illustrates how a counting error translates into a claim about zeros. The explicit formula makes the corresponding connection over the integers.
 
 ## Sources
 

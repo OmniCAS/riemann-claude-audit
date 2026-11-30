@@ -55,7 +55,7 @@ The exponent is then decided by a balance. If the problem has size \(x\), the on
 
 ## Where this is in the book
 
-- The prototype over finite fields and the path quadric of the announcement: [Stepanov's method over finite fields](#/book/o-stepanov), [[stepanov-method]], [[function-field-analogy]], [[path-quadric-idea]].
+- The prototype over finite fields and the path quadric of the announcement: [Stepanov's method over finite fields](#/book/o-stepanov), [[stepanov-method]].
 - The balance: [the seven inequalities and the exponent one half](#/book/c-accounting), [[three-error-shapes]]; [[iterated-lifts-multiplicity-idea]] in [the idea of the proof](#/book/g-idea).
 - The plus part and its specialisation: [the plus parts and automorphic congruences](#/book/gal-plus), [[plus-part-bound-p]]; the reading in \(K\)-theory: [the window bound for Tate–Shafarevich groups](#/book/gal-sha), [[sha-of-tate-twist]], [[sha-window-bound-v]].
 - The identification of the kernels: [seesaw identities along the chain](#/book/w-seesaw), [[seesaw-along-chain]], [[seesaw-along-chain]].

@@ -16,7 +16,7 @@
 \[
 -\log\lambda_1(\overline E)\;\le\;\widehat\mu_{\max}(\overline E)\;\le\;-\log\lambda_1(\overline E)+\tfrac12\log n ,
 \]
-其中 \(\widehat\mu_{\max}\) 是非零子格斜率的上确界（[[arakelov-slope]]）。
+其中 \(\widehat\mu_{\max}\) 是非零子格斜率的上确界（[[bost-slope-inequality]]）。
 
 推论 3（数域）。设 \(K\) 是次数 \(n\) 的数域。每个理想类中都有整理想 \(\mathfrak a\) 满足
 \[

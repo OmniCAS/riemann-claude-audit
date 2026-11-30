@@ -6,7 +6,7 @@ L^\sharp=\{x\in V:\ h(x,L)\subset\mathcal O_E\}.
 \]
 \(L\) 称为**整的**，如果 \(h(L,L)\subset\mathcal O_E\)，即 \(L\subset L^\sharp\)；称为**幺模的**（unimodular）或自对偶的，如果 \(L=L^\sharp\)。这些条件都是局部的：在每个素理想 \(\mathfrak p\) 处把 \(L\) 换成它的局部化，定义照搬，\(L\) 幺模当且仅当它在每个 \(\mathfrak p\) 处幺模。在每个 \(\mathfrak p\) 处都局部等距的格构成一个**亏格**（[[genus-and-class]]）。若改用迹形式 \(\operatorname{Tr}_{E/\mathbb Q}h\)，对偶变成 \(\mathfrak D_E^{-1}L^\sharp\)，多出逆差分（[[discriminant-different]]）。
 
-设 \(h\) 全正定，即对每个嵌入 \(\sigma\colon E\to\mathbb C\) 与 \(x\neq0\)，\(\sigma(h(x,x))>0\)。则在 \(V\otimes_{E,\sigma}\mathbb C\) 上 \(h_\sigma(x\otimes a,y\otimes b)=a\bar b\,\sigma(h(x,y))\) 是正定 Hermite 型，\(\|x\|_\sigma^2=\sigma(h(x,x))\)。于是 \(\overline L=(L,(\|\cdot\|_\sigma)_\sigma)\) 是 \(\mathcal O_E\) 上的 Hermite 向量丛（[[hermitian-vector-bundles]]），有 Arakelov 次数与斜率（[[arakelov-degree]]、[[arakelov-slope]]）。
+设 \(h\) 全正定，即对每个嵌入 \(\sigma\colon E\to\mathbb C\) 与 \(x\neq0\)，\(\sigma(h(x,x))>0\)。则在 \(V\otimes_{E,\sigma}\mathbb C\) 上 \(h_\sigma(x\otimes a,y\otimes b)=a\bar b\,\sigma(h(x,y))\) 是正定 Hermite 型，\(\|x\|_\sigma^2=\sigma(h(x,x))\)。于是 \(\overline L=(L,(\|\cdot\|_\sigma)_\sigma)\) 是 \(\mathcal O_E\) 上的 Hermite 向量丛（[[hermitian-vector-bundles]]），有 Arakelov 次数与斜率（[[arakelov-degree]]、[[bost-slope-inequality]]）。
 
 命题。设 \(h\) 全正定，\(L\) 是秩为 \(n\) 的 Hermite 格。
 

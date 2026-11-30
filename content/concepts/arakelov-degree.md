@@ -4,7 +4,7 @@
 \[
 \widehat{\deg}\,\overline E=\log\#\bigl(E/(\mathcal O_Ks_1+\dots+\mathcal O_Ks_r)\bigr)-\sum_{\sigma\colon K\to\mathbb C}\log\|s_1\wedge\dots\wedge s_r\|_\sigma ,
 \]
-其中 \(\Lambda^rE_\sigma\) 上的范数由 \(\|\cdot\|_\sigma\) 诱导，即 \(\|s_1\wedge\dots\wedge s_r\|_\sigma^2\) 是 \(s_i\) 在 \(\|\cdot\|_\sigma\) 下的 Gram 行列式。求和取遍全部 \(n_K\) 个嵌入，复位因此计两次。**规范化次数**是 \(\widehat{\deg}\,\overline E/n_K\)，它在基变换下不变；斜率见[[arakelov-slope]]。
+其中 \(\Lambda^rE_\sigma\) 上的范数由 \(\|\cdot\|_\sigma\) 诱导，即 \(\|s_1\wedge\dots\wedge s_r\|_\sigma^2\) 是 \(s_i\) 在 \(\|\cdot\|_\sigma\) 下的 Gram 行列式。求和取遍全部 \(n_K\) 个嵌入，复位因此计两次。**规范化次数**是 \(\widehat{\deg}\,\overline E/n_K\)，它在基变换下不变；斜率见[[bost-slope-inequality]]。
 
 命题。(a) \(\widehat{\deg}\,\overline E\) 与 \(s_i\) 的选取无关，且 \(\widehat{\deg}\,\overline E=\widehat{\deg}\,\det\overline E\)。
 

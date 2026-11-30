@@ -550,32 +550,22 @@ parts:
       zh: 大小对可除性：从 Chebyshev、Stepanov 到 Gram 行列式
       en: 'Size against divisibility: from Chebyshev and Stepanov to a Gram determinant'
     intro:
-      zh: 本章讲：Stepanov 方法；Bombieri–Stepanov 证明；数域与函数域的类比；Chebyshev 估计的整除证明；可除性与大小；Gram 行列式的两边；Gelfond–Schnirelman 方法；一个可以算的模型：双纽线与模 4 的 Mertens。
-      en: 'This chapter covers: Stepanov''s method; The Bombieri–Stepanov proof; The number field–function field analogy; Chebyshev''s bounds by divisibility; Divisibility against size; A Gram determinant
-        from both sides; The Gelfond–Schnirelman method; A computable model: the lemniscate and Mertens modulo 4.'
+      zh: 本章证明三个以可除性对比大小的结果。Chebyshev 的素数和估计来自被许多素数整除而又不大的整数，即中间二项式系数与 Hilbert 矩阵的行列式；Stepanov 方法用在每个点处高阶消失的辅助多项式，给出有限域上曲线 \(y^2=f(x)\) 点数的平方根界。一族向量的 Gram 行列式有 Hadamard 不等式给出的上界与乘积公式给出的下界，单侧界的证明用的就是这一比较。
+      en: This chapter proves three results that weigh divisibility against size. Chebyshev's bounds for prime sums come from integers that are divisible by many primes and yet small, the central binomial coefficient and the determinant of the Hilbert matrix; Stepanov's method, with an auxiliary polynomial vanishing to high order at every point, gives the square-root bound for the number of points of \(y^2=f(x)\) over a finite field. The Gram determinant of a family of vectors has an upper bound from Hadamard's inequality and a lower bound from the product formula, and this comparison is the one the proof of the one-sided bound uses.
     sections:
-    - stepanov-method
-    - bombieri-stepanov
-    - function-field-analogy
     - chebyshev-erdos-divisibility
-    - divisibility-versus-size
+    - stepanov-method
     - gram-determinant-squeeze
-    - gelfond-schnirelman-method
-    - lemniscate-model
     spine: parts/11-idea/12-size.tex
   - id: g-slopes
     title:
-      zh: 相关工作：斜率方法与插值行列式
-      en: 'Related work: the slope method and interpolation determinants'
+      zh: 斜率不等式与插值行列式
+      en: The slope inequality and interpolation determinants
     intro:
-      zh: 本章讲：斜率与最大、最小斜率；线性映射的高度；Bost 斜率不等式；斜率方法与超越论；插值行列式。
-      en: 'This chapter covers: Slopes, maximal and minimal slopes; Heights of linear maps; Bost''s slope inequality; The slope method in transcendence theory; Interpolation determinants.'
+      zh: 本章证明 \(\mathbb Z\) 上的斜率不等式及其在映射可除时的加强形式，以及 Laurent 对插值行列式的估计，并陈述 Bost 在数域上的形式。两者分别是可除性对大小这一比较的算术一半与解析一半。单侧界的证明不依赖本章。
+      en: This chapter proves the slope inequality over \(\mathbb Z\), with its sharper form for a divisible map, and Laurent's estimate for interpolation determinants, and states Bost's form over number fields. They are the arithmetic half and the analytic half of the comparison of divisibility with size. The proof of the one-sided bound does not depend on this chapter.
     sections:
-    - arakelov-slope
-    - height-of-linear-map
     - bost-slope-inequality
-    - bost-method-transcendence
-    - interpolation-determinants
     spine: parts/11-idea/13-slopes.tex
 - id: part-reduction
   title:
