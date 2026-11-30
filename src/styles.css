@@ -3404,3 +3404,253 @@ a.wiki.stub { border-bottom-style: dotted; }
 /* Two labels on theorem-level pages: written proof · machine check. */
 .badge-pair { display: inline-flex; align-items: center; gap: 0.3em; flex-wrap: wrap; font-size: 0.85em; color: var(--muted, #666); }
 .badge-pair .badge-sep { margin: 0 0.2em; }
+
+/* ---------- home: one column, written for a first-time reader ---------- */
+.page.home {
+  width: min(920px, calc(100% - 40px));
+  margin: 0 auto;
+  padding-top: 34px;
+}
+
+.home section + section {
+  margin-top: 46px;
+}
+
+.home-hero h1 {
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-size: 40px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.home-kicker {
+  margin: 0 0 8px;
+  color: var(--accent-2);
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-statement {
+  margin: 0 0 22px;
+  padding: 18px 24px 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.home-statement p {
+  margin: 0 0 6px;
+}
+
+.home-statement .katex-display {
+  margin: 14px 0 12px;
+}
+
+.home-about {
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.home-hero .actions {
+  margin-top: 20px;
+}
+
+.home-standing {
+  padding: 18px 24px;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+}
+
+.home-standing h2 {
+  margin: 0 0 6px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.home-standing .prose p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.home-title {
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: 23px;
+}
+
+.home-doors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.home-door {
+  display: grid;
+  gap: 5px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.home-door:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.home-door-label {
+  color: var(--accent-2);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+}
+
+.home-door strong {
+  font-family: var(--serif);
+  font-size: 19px;
+}
+
+.home-door-text {
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.home-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-step {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.home-step:first-child {
+  padding-top: 4px;
+}
+
+.home-step:last-child {
+  border-bottom: 0;
+}
+
+.home-step-num {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.home-step h3 {
+  margin: 0 0 5px;
+  font-family: var(--serif);
+  font-size: 18px;
+}
+
+.home-step-text {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.home-step-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+  font-size: 13.5px;
+}
+
+.home-step-meta span {
+  color: var(--muted);
+}
+
+.home-parts {
+  display: grid;
+}
+
+.home-part {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 16px;
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.home-part:hover {
+  background: var(--surface);
+}
+
+.home-part-range {
+  padding-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-part-body {
+  display: grid;
+  gap: 2px;
+}
+
+.home-part-body strong {
+  font-family: var(--serif);
+  font-size: 16.5px;
+}
+
+.home-part-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.home-more {
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+
+.home-sources {
+  font-size: 15px;
+}
+
+@media (max-width: 700px) {
+  .page.home { width: calc(100% - 32px); padding-top: 20px; }
+  .home-hero h1 { font-size: 30px; }
+  .home-statement { padding: 14px 16px 4px; font-size: 16.5px; }
+  .home-doors { grid-template-columns: 1fr; }
+  .home-part { grid-template-columns: 1fr; gap: 2px; }
+  .home-statement .katex-display { overflow-x: auto; overflow-y: hidden; }
+}

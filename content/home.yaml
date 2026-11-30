@@ -1,155 +1,152 @@
-# Texts of the home page (#/, src/main.js). Markdown with formulas \( \), [[concept]] links,
-# site links [text](#/…) and status badges {{status:<id>}}; zh and en.
+# Texts of the home page (#/, viewHome in src/main.js). Markdown with formulas \( \), [[concept]]
+# links and site links [text](#/…); zh and en. The page is short and is written for a mathematician
+# who arrives for the first time: what the hypothesis says, what this book is, where the claim
+# stands, where to start, the argument in a few steps, the contents.
 #
-#   claim           the problem and the exact status of the claim (never "proved").
-#   mainline_intro  shown when content/papers.yaml sets `mainline`: how the route is cross-compared,
-#                   what the main-line paper (the most complete single account) is and is not, and
-#                   its seven unfinished internal packages.
-#   mainline        the main line of the argument: the five-step route common to the reconstructions
-#                   (cross-compared with the code, not following one text), one paragraph per step,
-#                   each with the part it is treated in (`part`: a part id of content/book.yaml) and
-#                   its status.
-#   companions      which part of the argument the companion guides cover.
-#   others          other attempts and texts that are not guides to this development.
-#   parts           one paragraph per part of the book (the module map, the twelve parts of the PRD);
-#                   the page adds the numbers of written and registered concepts, background and
-#                   development apart.
-#   pending         shown instead of mainline_intro while content/papers.yaml has no `mainline`.
+#   statement   the hypothesis, in one sentence and one display.
+#   about       what the book is, one paragraph.
+#   standing    where the claim stands (never "proved"), two or three sentences.
+#   doors       where to start: label, title, one or two sentences, link.
+#   steps       the argument in a few steps: the chapter that treats it, a title, two or three
+#               sentences of mathematics, and what kind of written account the book has of it.
+#   sources     what the book is written from, a short list.
+#   parts       one paragraph per part of the book (shown in the contents and on chapter pages).
 
-claim:
+statement:
   zh: |-
-    黎曼猜想断言：黎曼 zeta 函数 \(\zeta(s)=\sum_{n\ge1}n^{-s}\) 的非平凡零点都在直线 \(\operatorname{Re}s=\tfrac12\) 上。它由黎曼在 1859 年提出，是素数分布理论的核心：它等价于素数计数函数与其平滑近似之差只有 \(\sqrt x\log x\) 的量级。一百六十多年来，人们证明了零点无区域、临界线上有正比例的零点、有限域上的类比，也把猜想验证到了很高的高度，但猜想本身仍未解决。
-
-    2026 年 11 月公布的一份 Lean 4 开发声称形式化证明了黎曼猜想和 Dirichlet L 函数的广义黎曼猜想。它的末端推导经过本书的 comparator 核验，整个开发由第三方机器检查报告通过，但还没有经人审阅的完整数学证明；本书不把黎曼猜想写成已经证明的定理。
-
-    本书先讲问题本身：zeta 函数与 L 函数、素数定理与显式公式、猜想的等价形式与已知结果；然后沿这条证明路线一章一章往下，直到组装；最后是这份 Lean 证明的陈述与核验现状。
+    黎曼 zeta 函数 \(\zeta(s)=\sum_{n\ge1}n^{-s}\) 的零点，除 \(s=-2,-4,-6,\dots\) 外，实部都是 \(\tfrac12\)：
+    \[
+    \zeta(s)=0,\quad s\notin\{-2,-4,-6,\dots\}\ \Longrightarrow\ \operatorname{Re}s=\tfrac12 .
+    \]
   en: |-
-    The Riemann Hypothesis asserts that the non-trivial zeros of the Riemann zeta function \(\zeta(s)=\sum_{n\ge1}n^{-s}\) all lie on the line \(\operatorname{Re}s=\tfrac12\). Riemann proposed it in 1859, and it is at the heart of the theory of the distribution of primes: it is equivalent to the difference between the prime-counting function and its smooth approximation being of the size of \(\sqrt x\log x\). Over more than a century and a half, zero-free regions, a positive proportion of zeros on the critical line and the analogue over finite fields have been proved, and the conjecture has been verified to great height; the conjecture itself remains open.
+    Every zero of the Riemann zeta function \(\zeta(s)=\sum_{n\ge1}n^{-s}\) other than \(s=-2,-4,-6,\dots\) has real part \(\tfrac12\):
+    \[
+    \zeta(s)=0,\quad s\notin\{-2,-4,-6,\dots\}\ \Longrightarrow\ \operatorname{Re}s=\tfrac12 .
+    \]
 
-    A Lean 4 development published in November 2026 claims a formal proof of the Riemann Hypothesis and of the generalised hypothesis for Dirichlet L-functions. Its endgame is certified by this book's comparator check, and the whole development is reported to pass third-party machine checks, but there is as yet no human-reviewed complete mathematical proof; this book does not present the Riemann Hypothesis as a proved theorem.
-
-    The book first treats the problem itself: the zeta function and L-functions, the prime number theorem and the explicit formula, equivalent forms of the hypothesis and what is known; it then follows this proof route chapter by chapter up to the assembly, and ends with the statements of the Lean proof and the state of its verification.
-pending:
-  zh: "主线论文还没有设定；下面的主线按本站对代码的阅读排列，没有对应的自然语言论文。"
-  en: "No main-line paper is set; the main line below follows our reading of the code and has no natural-language paper behind it."
-
-mainline_intro:
+about:
   zh: |-
-    **下面的五步是各份重构共同给出的路线，不是跟随某一份文本。** 对论证的每一步，本站把代码与几份重构的说法并列比较：主线论文、\(\zeta\) 情形导读、代码地图导读、长篇讲解、文献归属笔记与架构导读。凡有几份覆盖同一步，它们在路线上是一致的：末端、带窗口的判据、整数上的 Stepanov 论证与约 \(\sqrt x\) 次 theta 提升的链、几何核心的各个机制、辅助素数与算术输入；出入在细节上，例如 Behrend 集是否在实际用到的路径上、公告中的某几步在代码里有没有对应（见[未解决的问题](#/open-questions)）。说法一致并有文字论证的步骤标 {{status:paper}}，出处写明依据哪几份；没有哪一份追踪到代码、或者说法不一致而代码还没有判定的步骤标 {{status:unverified}}。这些重构都由 AI 大量参与写成，都没有经过外部审阅；目前还没有经人审阅的完整自然语言证明。
-
-    **主线论文是其中最完整的单一叙述**：一份端到端的重构，由 AI 在作者指导下起草，没有经过任何人审阅。它在文中证明了论证的分析框架（窗口判据、Stepanov 模型与斜率不等式、链的记账、惰性素数恒等式、从超出量到单点界、辅助素数与宿主域）{{status:paper}}；几何核心是从 Lean 文本逐条读出再写成常规数学的，这是文字重构，不是内核检查 {{status:paper}}。它自己列出七个尚未读完的内部包，每个包的陈述、使用位置与机制已知，证明体还没有读到经典陈述或有名字的已发表定理 {{status:unverified}}：
-
-    1. **PC-1 好素数处的局部有限平坦与整 Hodge–Tate 包**：一致协体积界所依赖的好素数处精确局部恒等式；最大的一个包。
-    2. **PC-2 整体塔与协体积包**：截断的整模型塔的存在、从塔到深覆盖分支的格点传递，以及平均斜率界旁边的协体积陈述。
-    3. **PC-3 Theorem B、\(C\) 共用的 Wach 模层**：两条交错 Hodge 跳跃的局部提升定理之下的 Wach 模演算。
-    4. **PC-4 有限位 seesaw 调和分析包**：seesaw 值背后的局部恒等式（Weil 表示线性模型中分裂位处的双步恒等式）。
-    5. **PC-5 格计数包**：亏格上本原子格的平均计数与离散序列重数计数的叶子。
-    6. **PC-6 整体记录构造包**：目标格经 \(\zeta\) 值与环面周期分母的斜率界，以及记录各阶段的构造。
-    7. **PC-7 标记与整性包**：水平结构 theta 级数的两条标记定理与七个整性指数生产者。
-
-    此外还有几组小叶子、两项常数相容性检查，以及与文献的边界：归档所引的已发表定理还没有逐条与原文双向对照 {{status:unverified}}。一份完整的自然语言手稿正在分阶段写作，有了 PDF 之后会在这里链接。
+    这是一本写给数学家的关于黎曼猜想的书。第 1–10 章按教材讲问题本身：zeta 函数与 Dirichlet L 函数、素数定理与显式公式、等价形式、已知的结果，以及有限域上已经证明的类比。其余各章讲 2026 年 11 月公布的一份 Lean 4 形式化的论证，它声称证明了黎曼猜想及其对 Dirichlet L 函数的推广：证明了什么，论证怎样组织，哪些步骤是经典的、哪些是新的，哪些步骤已有可读的书面证明。
   en: |-
-    **The five steps below are the route common to the reconstructions; they do not follow any single text.** For every step of the argument this site compares the code with the accounts of several reconstructions side by side: the main-line paper, the zeta-case guide, the code-map guide, the long exposition, the attribution note and the architecture guide. Wherever several of them cover the same step they agree on the route: the endgame, the windowed criterion, Stepanov's argument over the integers with a chain of about \(\sqrt x\) theta lifts, the mechanisms of the geometric core, the auxiliary primes and the arithmetic inputs; they differ in details, for instance on whether Behrend sets lie on the path that is actually used, or whether some steps of the announcement have a counterpart in the code (see [open questions](#/open-questions)). Steps on which the accounts agree and which have a written argument are labelled {{status:paper}}, and their sources name the reconstructions they rest on; steps that no account traces to the code, or on which the accounts disagree and the code has not settled it, are labelled {{status:unverified}}. All these reconstructions were written with heavy AI involvement and none has been reviewed externally; there is as yet no human-reviewed complete natural-language proof.
+    This is a book about the Riemann Hypothesis, written for mathematicians. Chapters 1–10 treat the problem itself as a textbook would: the zeta function and Dirichlet L-functions, the prime number theorem and the explicit formula, equivalent forms, what is known, and the analogue over finite fields, which is a theorem. The remaining chapters follow the argument of a Lean 4 formalisation published in November 2026, which claims a proof of the hypothesis and of its generalisation to Dirichlet L-functions: what is proved, how the argument is organised, which steps are classical and which are new, and which steps have a written proof one can read.
 
-    **The main-line paper is the most complete single account**: an end-to-end reconstruction, drafted by AI under its author's direction and not reviewed by anyone. It proves the analytic frame of the argument in the text (the window criterion, the Stepanov model and the slope inequality, the accounting of the chain, the inert-prime identity, the passage from the excess to a bound at a point, the auxiliary primes and the host field) {{status:paper}}; the geometric core was read from the Lean text statement by statement and written in ordinary mathematics, which is a text reconstruction, not a kernel check {{status:paper}}. It lists seven internal packages that are not yet read; for each the statement, the place of use and the mechanism are known, but the proof bodies have not been read down to classical statements or named published theorems {{status:unverified}}:
-
-    1. **PC-1 local finite-flat and integral Hodge–Tate package at a good prime**: the exact local identity at good primes behind the uniform covolume bound; the largest package.
-    2. **PC-2 global tower and covolume package**: the existence of the cutoff tower of integral models, the transfer of lattice points from the tower to the components of a deep cover, and the covolume statements beside the mean-slope bound.
-    3. **PC-3 Wach-module layer shared by Theorems B and C**: the Wach-module calculus below the two local lifting theorems for alternating Hodge jumps.
-    4. **PC-4 finite-place seesaw harmonic-analysis package**: the local identities behind the seesaw value (the double-step identity at a split place in the linear model of the Weil representation).
-    5. **PC-5 lattice-counting package**: mean counts of primitive sublattices over a genus and the leaves of the discrete-series multiplicity count.
-    6. **PC-6 global record-construction package**: the slope bound for the target lattice through denominators of zeta values and toric periods, and the construction of the stages of the record.
-    7. **PC-7 markings and integrality package**: two marking theorems for theta series of level structures and seven producers of the integrality exponent.
-
-    There are also groups of small leaves, two open compatibility checks of constants, and the boundary with the literature: the published theorems that the archive quotes have not yet been compared with their sources in both directions {{status:unverified}}. A complete natural-language manuscript is being written in stages and will be linked here once it has a PDF.
-
-mainline:
-  - part: part-statement
-    status: certified
-    zh: |-
-      **末端：函数方程把问题化为右半平面。** 由 \(\zeta\) 与完全 \(L\) 函数的函数方程，以及非本原与本原 \(L\) 函数之间的欧拉因子关系，五个最终陈述归结为：对每个 Dirichlet 特征 \(\chi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\chi)\neq0\)（\(\chi=1\) 时排除 \(s=1\)）。这是经典论证，各份重构都这样读；主线论文的窗口判据直接给出半平面上的非零（主线论文第 2 节）。这一步的 Lean 版本本站用 comparator 核验过 {{status:certified}}。
-    en: |-
-      **The endgame: the functional equation reduces everything to the right half-plane.** By the functional equations of \(\zeta\) and of the completed L-functions, and the Euler-factor relation between imprimitive and primitive L-functions, the five final statements reduce to \(L(s,\chi)\neq0\) for every Dirichlet character \(\chi\) and \(\operatorname{Re}s>\tfrac12\) (with \(s=1\) excluded for \(\chi=1\)). The argument is classical and every reconstruction reads it this way; the window criterion of the main-line paper delivers the non-vanishing on the half-plane directly (main-line paper, Section 2). We checked the Lean version of this step with comparator {{status:certified}}.
-  - part: part-statement
-    status: paper
-    zh: |-
-      **带窗口的 Landau 判据。** 平滑 Chebyshev 函数的正组合 \(G_+=G+\sum_i w_iG_{\chi_i}\) 若在任意大的窗口 \(Y\le x\le Y^{\lambda}\) 上满足单侧界 \(G_+(x)\le Cx^{\theta}\)，则 \(\zeta\) 与每个 \(L(s,\chi_i)\) 在 \(\operatorname{Re}s>\theta\) 上没有零点。主线论文从 \(\zeta\) 与 \(L\) 函数的经典性质证明了它，并给出在有限个点上取样的版本（主线论文第 2 节，Theorem 2.4、Corollary 2.5）；\(\zeta\) 情形导读独立写出了完整证明，代码地图导读给出它在代码中的位置并指出这一推导作为整体没有现成文献 {{status:paper}}。于是只需在无穷多个窗口上证明 \(\theta=\tfrac12+C\varepsilon\) 的单侧界。
-    en: |-
-      **The windowed Landau criterion.** If a positive combination \(G_+=G+\sum_i w_iG_{\chi_i}\) of smoothed Chebyshev functions satisfies the one-sided bound \(G_+(x)\le Cx^{\theta}\) on windows \(Y\le x\le Y^{\lambda}\) with \(Y\) arbitrarily large, then \(\zeta\) and every \(L(s,\chi_i)\) have no zeros in \(\operatorname{Re}s>\theta\). The main-line paper proves this from the classical properties of \(\zeta\) and the L-functions, with a version for sums sampled at finitely many points (main-line paper, Section 2, Theorem 2.4 and Corollary 2.5); the zeta-case guide gives a complete proof independently, and the code-map guide locates it in the code and notes that the deduction as a whole has no reference in the literature {{status:paper}}. It therefore suffices to prove the one-sided bound with \(\theta=\tfrac12+C\varepsilon\) on infinitely many windows.
-  - part: part-chain
-    status: paper
-    zh: |-
-      **算术引擎：整数上的 Stepanov 论证与辅助素数对。** 有限域上 Stepanov 方法的模型里，辅助函数在每个有理点高阶为零，零点与极点的计数在阶数 \(M=\sqrt q\) 处平衡；在整数上，零点与极点的计数换成 Bost 的斜率不等式，零点的阶数换成 \(m\) 次 theta 提升组成的链。主线论文在文中证明：沿链的七条格不等式推出素数和的上界，误差 \(x/m\) 与 \(m\) 在 \(m=\sqrt x\) 处平衡（Proposition 4.1）；惰性素数上的和恰是 \(G-G_\chi\) 的取样和（Proposition 5.1）；超出量的界给出单点上的平方根界（Theorem 7.2）；两个辅助素数 \((q,d)\) 由均方论证选出，使扭特征满足平方根界，这是**承重点 (A)**（第 8 节，由经典陈述 (C1)–(C8) 推出，其中 (C7) 引自归档）{{status:paper}}。\(\zeta\) 情形导读与文献归属笔记都用同样的两项误差平衡解释指数 \(\tfrac12\)，\(\zeta\) 情形导读也从文献定理证明了选取辅助素数所需的估计 {{status:paper}}。把格的不等式与素数和接起来的接口陈述 R1、R2、R4 与 LinkG 是归档的定理，主线论文只写出它们的陈述，证明在几何核心里，这是**承重点 (C)**（第 6 节）{{status:unverified}}。
-    en: |-
-      **The arithmetic engine: Stepanov's argument over the integers and the auxiliary prime pair.** In the finite-field model of Stepanov's method an auxiliary function vanishes to high order at every rational point and the count of zeros against poles balances at order \(M=\sqrt q\); over the integers the count of zeros against poles becomes Bost's slope inequality and the order of vanishing becomes a chain of \(m\) theta lifts. The main-line paper proves in the text that seven lattice inequalities along the chain bound a sum over primes, with errors \(x/m\) and \(m\) balancing at \(m=\sqrt x\) (Proposition 4.1); that the sum over inert primes is exactly a sampled sum of \(G-G_\chi\) (Proposition 5.1); that a bound for the excess gives a square-root bound at a single point (Theorem 7.2); and that two auxiliary primes \((q,d)\) chosen by a mean-square argument give square-root bounds for the twisted characters, **load-bearing point (A)** (Section 8, from the classical statements (C1)–(C8), of which (C7) is quoted from the archive) {{status:paper}}. The zeta-case guide and the attribution note explain the exponent \(\tfrac12\) by the same balance of two errors, and the zeta-case guide also proves from theorems of the literature the estimates needed to choose the auxiliary primes {{status:paper}}. The interface statements R1, R2, R4 and LinkG that connect the lattice inequalities with the sum over primes are theorems of the archive; the main-line paper only states them and their proofs lie in the geometric core, **load-bearing point (C)** (Section 6) {{status:unverified}}.
-  - part: part-inert
-    status: paper
-    zh: |-
-      **数据族：约 \(\sqrt x\) 次 theta 提升的链。** 格与周期配对由全定酉群之间的迭代 theta 提升构造，并在每个窗口上成族存在。主线论文从 Lean 文本重构了它的机制：惰性素数处 theta 核的形式、赋值估计与链上的可除性，以及界定损失的非退化陈述，这是**承重点 (B)**（第 4.5 节）；周期映射的高度与 Chowla–Selberg 平均周期、有效算术 Hilbert–Samuel 不等式、对水平一致的平均斜率界与框架定理（第 4.6 节）；seesaw 恒等式、theta 级数的整性与记录的存在（第 4.7 节）。代码地图导读给出这些机制在代码中的声明名，并把其中几条列为找不到文献的陈述；\(\zeta\) 情形导读在 theta 核整性的假设下写出惰性素数处的局部可除估计 {{status:paper}}。这些是读 Lean 文本得到的重构，不是内核检查。沿链的 seesaw 恒等式（链末的配对是一个 Bessel 周期），代码地图导读给出了声明名，本站还没有在源码中核实 {{status:unverified}}；内部包 PC-1、PC-2、PC-4、PC-5、PC-6、PC-7 都在这一段，尚未追踪 {{status:unverified}}。
-    en: |-
-      **The families: a chain of about \(\sqrt x\) theta lifts.** The lattices and the period pairings are built by iterated theta lifts between totally definite unitary groups and exist in families on every window. The main-line paper reconstructs the mechanisms from the Lean text: the shape of the theta kernel at inert primes, the valuation estimate and the divisibility along the chain, and the nondegeneracy statement that bounds the loss, **load-bearing point (B)** (Section 4.5); the height of the period map and the Chowla–Selberg mean period, the effective arithmetic Hilbert–Samuel inequality, the level-uniform mean-slope bound and the frame theorem (Section 4.6); the seesaw identities, the integrality of theta series and the existence of the records (Section 4.7). The code-map guide gives the declaration names of these mechanisms in the code and lists several of them as statements without a known reference; the zeta-case guide writes the local divisibility estimate at inert primes under the hypothesis that the theta kernel is integral {{status:paper}}. These are reconstructions from reading the Lean text, not kernel checks. For the seesaw identities along the chain (the pairing at the end of the chain is a Bessel period) the code-map guide gives declaration names, which we have not yet checked in the source {{status:unverified}}; the internal packages PC-1, PC-2, PC-4, PC-5, PC-6 and PC-7 all sit in this step and are not yet traced {{status:unverified}}.
-  - part: part-galois
-    status: unverified
-    zh: |-
-      **算术输入：\(\text{Ш}\) 窗口界、Galois 表示与形式化的经典定理。** 在局部类型被扭的位处，提升的局部项由分圆域 Tate–Shafarevich 群的长度控制（接口陈述 R4），这是**承重点 (D)**：一个界经残余可约表示形变环的自守点上迹的赋值控制这些长度，需要这些点都是自守的（\(R = T\) 型的自守性）；另一个经万有上闭链与 Wach 模给出指数（内部包 PC-3）。主线论文写出了这一机制，代码地图导读把其中几条中间陈述列为找不到文献的陈述 {{status:paper}}；PC-3 与自守性输入还没有追踪到经典陈述 {{status:unverified}}。各尺度上的域与辅助数据由存在性陈述 R5 给出，它的输入又是 R4 与关于素数和零点的陈述。输入还有 CM 域上 \(\mathrm{GL}_n\) 的 Galois 表示及其在两种受限情形下的局部–整体相容性，代码地图导读指出它们在开发中是弱形式，例如那里的部分局部 Langlands 映射不是经典的对应（[第六部 Galois 上同调与 \(p\) 进 Hodge 理论](#/book/part-galois)），以及归档以文献定理为名的陈述，它们还没有与原文双向对照（[第七部 形式化的文献](#/book/part-literature)）{{status:unverified}}。
-    en: |-
-      **The arithmetic inputs: the \(\text{Ш}\) window bound, Galois representations and the formalised classical theorems.** At the places where the local type is twisted, the local terms of the lifts are bounded by lengths of Tate–Shafarevich groups of the cyclotomic field (interface statement R4), **load-bearing point (D)**: one bound controls these lengths by valuations of traces at the automorphic points of a deformation ring of a residually reducible representation and needs these points to be automorphic (an automorphy statement of \(R = T\) type); the other gives exponents through a universal cocycle and Wach modules (internal package PC-3). The main-line paper writes out this mechanism, and the code-map guide lists several of its intermediate statements as statements without a known reference {{status:paper}}; PC-3 and the automorphy inputs have not been traced to classical statements {{status:unverified}}. The field and the auxiliary data at every scale come from the existence statement R5, whose inputs are again R4 and statements on primes and zeros. The inputs also include Galois representations for \(\mathrm{GL}_n\) over CM fields with local–global compatibility in two restricted cases, which the code-map guide describes as weakened forms in the development, the partial local Langlands map there not being the classical correspondence ([Part VI, Galois cohomology and p-adic Hodge theory](#/book/part-galois)), and the statements the archive names after theorems of the literature, which have not yet been compared with their sources in both directions ([Part X, the formalised literature](#/book/part-literature)) {{status:unverified}}.
-
-companions:
+standing:
   zh: |-
-    几份配套导读各覆盖论证的一部分；[文献](#/papers)中“重构与导读”一组逐份写明覆盖什么。一份只做 \(\zeta\) 的 164 页导读给出分析部分（第一、二步与承重点 (A)）的标准写法，把主不等式的组装标为引自 Lean；一份 54 页的读者导读逐步给出代码文件与行号，并列出链上十条找不到文献的陈述；一份 137 页的长篇讲解面向一般数学读者；一份 73 页的笔记讲各部分想法的文献来源；另有架构导读、阅读蓝图、读者地图与一本中英双语的科普书。它们都由 AI 大量参与写成，都没有经过外部审阅 {{status:paper}}。
+    这份形式化通过了几组人各自独立运行的机器检查；它的数学论证还没有经同行审阅的书面证明，本书不把这个猜想当作已经证明的定理。对论证的每一步，本书写明它是在书中给出了完整证明、依据某份文本重构，还是尚未读通。详见[声称了什么，检查了什么](#/book/g-claim)。
   en: |-
-    Several companion guides each cover part of the argument; the group “Reconstructions and guides” of the [papers](#/papers) says for each what it covers. A 164-page guide for \(\zeta\) alone gives the standard account of the analytic part (steps 1–2 and load-bearing point (A)) and marks the assembly of the main inequality as quoted from Lean; a 54-page reader's guide gives code files and lines at every step and lists ten statements on the chain without a known reference; a 137-page exposition addresses general mathematical readers; a 73-page note traces the ideas of each part to the literature; there are also architecture guides, reading blueprints, a reader's map and a popular book in Chinese and English. All were written with heavy AI involvement and none has been reviewed externally {{status:paper}}.
+    The formalisation has passed machine checks run independently by several groups. Its mathematical argument has no refereed written proof, and this book does not say that the hypothesis is proved. For each step of the argument the book records whether a complete proof is given here, whether the step is reconstructed from another text, or whether no readable proof has been traced yet. See [the claim and the checks](#/book/g-claim).
 
-others:
+doors:
+  - href: "#/book/part-problem"
+    label: { zh: "第 1–10 章", en: "Chapters 1–10" }
+    title: { zh: "问题本身", en: "The problem itself" }
+    text:
+      zh: "zeta 函数、零点与素数、等价形式、已知的结果、Dirichlet L 函数与广义黎曼猜想、有限域上的类比。按教材写，带证明与例子。"
+      en: "The zeta function, zeros and primes, equivalent forms, known results, Dirichlet L-functions and the generalised hypothesis, the analogue over finite fields. Written as a textbook, with proofs and examples."
+  - href: "#/book/g-idea"
+    label: { zh: "第 11 章", en: "Chapter 11" }
+    title: { zh: "证明的想法", en: "The idea of the proof" }
+    text:
+      zh: "一章讲完整条论证：要证的不等式、可除性对大小的机制，以及指数 \\(\\tfrac12\\) 从哪里来。"
+      en: "The whole argument in one chapter: the inequality to be proved, the mechanism of divisibility against size, and where the exponent \\(\\tfrac12\\) comes from."
+  - href: "#/ideas-primes-zeros"
+    label: { zh: "九篇短文", en: "Nine short essays" }
+    title: { zh: "核心思路", en: "Key ideas" }
+    text:
+      zh: "单侧的界为什么够用；Stepanov 的方法；Chebyshev 的可除性论证；CM 点上的值；提升链怎样代替重数。"
+      en: "Why a one-sided bound suffices; Stepanov's method; Chebyshev's divisibility argument; values at CM points; how a chain of lifts replaces multiplicity."
+  - href: "#/expert-intro"
+    label: { zh: "给专家", en: "For specialists" }
+    title: { zh: "设计与构造", en: "The design of the argument" }
+    text:
+      zh: "给已有背景、能直接读证明的读者：只讲核心的设计与构造，以及这个机制还能给出什么。"
+      en: "For readers who have the background and read proofs directly: the core constructions only, and what else the mechanism yields."
+
+steps:
+  - chapter: s-endgame
+    title: { zh: "归结到右半平面", en: "Reduction to the right half-plane" }
+    text:
+      zh: "由函数方程，以及本原与非本原特征的 L 函数之间的 Euler 因子关系，五条最终陈述归结为一条：对每个本原 Dirichlet 特征 \\(\\chi\\)，\\(L(s,\\chi)\\) 在 \\(\\operatorname{Re}s>\\tfrac12\\) 上没有零点（\\(\\chi\\) 平凡时除去 \\(s=1\\)）。"
+      en: "By the functional equations and the Euler-factor relation between the L-functions of primitive and imprimitive characters, the five final statements reduce to one: for every primitive Dirichlet character \\(\\chi\\), \\(L(s,\\chi)\\) has no zero with \\(\\operatorname{Re}s>\\tfrac12\\) (apart from \\(s=1\\) when \\(\\chi\\) is trivial)."
+    account: { zh: "书中给出完整证明", en: "Complete proof in the book" }
+  - chapter: s-landau
+    title: { zh: "单侧的判据", en: "A one-sided criterion" }
+    text:
+      zh: "设 \\(G\\)、\\(G_\\chi\\) 是平滑的 Chebyshev 函数。若正组合 \\(G+\\sum_iw_iG_{\\chi_i}\\) 在任意大的窗口 \\(Y\\le x\\le Y^{\\lambda}\\) 上不超过 \\(Cx^{\\theta}\\)，则 \\(\\zeta\\) 与各 \\(L(s,\\chi_i)\\) 在 \\(\\operatorname{Re}s>\\theta\\) 上没有零点。只需要上界，因为一个偏离临界线的零点会使这个和在两个方向上都大。"
+      en: "Let \\(G\\) and \\(G_\\chi\\) be smoothed Chebyshev functions. If a positive combination \\(G+\\sum_iw_iG_{\\chi_i}\\) is at most \\(Cx^{\\theta}\\) on windows \\(Y\\le x\\le Y^{\\lambda}\\) with \\(Y\\) arbitrarily large, then \\(\\zeta\\) and the \\(L(s,\\chi_i)\\) have no zeros with \\(\\operatorname{Re}s>\\theta\\). An upper bound is enough, because a zero off the critical line would make the sum large in both directions."
+    account: { zh: "书中给出完整证明", en: "Complete proof in the book" }
+  - chapter: c-accounting
+    title: { zh: "可除性对大小", en: "Divisibility against size" }
+    text:
+      zh: "模型是 Stepanov 在有限域上的证明：辅助函数在每个有理点高阶为零，零点数与极点数在阶 \\(\\sqrt q\\) 处平衡。在整数上，零点对极点的计数换成格的斜率不等式，零点的阶换成一条 \\(m\\) 次 theta 提升的链。沿链的七条格不等式给出一个素数和的上界，两类误差 \\(x/m\\) 与 \\(m\\) 在 \\(m\\approx\\sqrt x\\) 处平衡，指数 \\(\\tfrac12\\) 由此而来。"
+      en: "The model is Stepanov's proof over finite fields: an auxiliary function vanishes to high order at every rational point, and the counts of zeros and poles balance at order \\(\\sqrt q\\). Over the integers the count of zeros against poles becomes a slope inequality for lattices, and the order of vanishing becomes a chain of \\(m\\) theta lifts. Seven lattice inequalities along the chain bound a sum over primes, with errors \\(x/m\\) and \\(m\\) that balance at \\(m\\approx\\sqrt x\\); this is where the exponent \\(\\tfrac12\\) comes from."
+    account: { zh: "文字重构", en: "Reconstructed from the texts" }
+  - chapter: i-gain
+    title: { zh: "可除性的来源：惰性素数处的 CM 点", en: "The source of divisibility: CM points at inert primes" }
+    text:
+      zh: "格与周期配对由定酉群之间的迭代 theta 提升构造。在虚二次域的惰性素数 \\(p\\) 处，复乘椭圆曲线超奇异约化，theta 核在 CM 点上的导数多出 \\(p\\) 的幂的整除；这些整除加起来，正是判据中的素数和。"
+      en: "The lattices and the period pairings are built by iterated theta lifts between definite unitary groups. At a prime \\(p\\) inert in the imaginary quadratic field, elliptic curves with complex multiplication have supersingular reduction, and the derivatives of the theta kernel at CM points gain divisibility by powers of \\(p\\); summed up, these gains are the sum over primes of the criterion."
+    account: { zh: "文字重构", en: "Reconstructed from the texts" }
+  - chapter: gal-sha
+    title: { zh: "控制损失的算术输入", en: "The arithmetic inputs that bound the losses" }
+    text:
+      zh: "在局部类型被扭的位处，提升的局部项由分圆域上 Tate–Shafarevich 群的长度控制；所需的界经剩余可约 Galois 表示的形变与自守性、以及 Wach 模得到。这一部分还没有读通的书面证明。"
+      en: "At the places where the local type is twisted, the local terms of the lifts are controlled by lengths of Tate–Shafarevich groups over cyclotomic fields; the bounds needed come from deformations of residually reducible Galois representations with an automorphy statement, and from Wach modules. No readable written proof of this part has been traced yet."
+    account: { zh: "尚未读通", en: "Not yet traced" }
+
+sources:
   zh: |-
-    两份常被当作这份开发人写版本的大文本，其实都不是它的导读。一份 940 页的 GRH 证明尝试走完全不同的路线（adelic \(\theta\) 函数、Schauder 基、迹公式），全文不涉及这份开发，已被报告有问题，作者在修订 {{status:unverified}}。公告提到的超过 25 万页的 AI 生成文本，作者没有发布 {{status:unverified}}。另有一篇另起炉灶、自称链的构造仍未解决的工作稿。见[文献](#/papers)中“其他尝试”一组。
+    - 代码：2026-11-20 公布的 Lean 4 归档，与社区仓库的第一个提交一致；书中的说法以它为准。
+    - 主线文本与其余的重构、讲义：见[文献](#/papers)；各文本与代码不一致之处记在[分歧记录](#/c/accounts-discrepancies)。
+    - 经典结果按标准文献引用，出处在每页末尾。
   en: |-
-    Two large texts that are often taken for a human-written version of this development are not guides to it. A 940-page attempt at GRH follows an entirely different route (adelic theta functions, Schauder bases, a trace formula), never mentions this development, has had problems reported and is being revised {{status:unverified}}. The AI-generated text of more than 250,000 pages mentioned in the announcement has not been released by its author {{status:unverified}}. There is also an unrelated working paper which says that its construction of the chain remains open. See the group “Other attempts” of the [papers](#/papers).
+    - The code: the Lean 4 archive published on 20 November 2026, identical to the first commit of the community repository; where texts disagree, the code decides.
+    - The main-line text and the other reconstructions and notes: see [the literature](#/papers); the places where a text and the code disagree are listed in [the record of discrepancies](#/c/accounts-discrepancies).
+    - Classical results are cited from the standard literature, with sources at the end of each page.
 
 parts:
   part-guide:
     zh: 黎曼猜想说什么，全书怎样组织，不同背景的读者从哪里读起。
-    en: What the Riemann Hypothesis says, how the book is organised, and where readers of different backgrounds can start.
+    en: What the hypothesis says, how the book is organised, and where readers of different backgrounds should start.
   part-prelim:
     zh: 后面各章用到的复分析与积分变换：Mellin 与 Laplace 变换、Perron 公式、留数、孤立零点与 Cauchy 估计。
-    en: 'The complex analysis and integral transforms used later: the Mellin and Laplace transforms, Perron''s formula, residues, isolated zeros and Cauchy''s estimates.'
+    en: 'The complex analysis and integral transforms used later: Mellin and Laplace transforms, Perron''s formula, residues, isolated zeros and Cauchy''s estimates.'
   part-problem:
-    zh: 按教材的方式讲问题本身：zeta 函数与 Dirichlet L 函数，素数定理与显式公式，黎曼猜想的等价形式与已知结果，有限域上的类比与历史上的思路。
-    en: 'The problem itself, written as a textbook: the zeta function and Dirichlet L-functions, the prime number theorem and the explicit formula, equivalent forms of the hypothesis and what is known, the analogue over finite fields and the historical approaches.'
+    zh: 按教材讲问题本身：zeta 函数与 Dirichlet L 函数，素数定理与显式公式，猜想的等价形式与已知的结果，有限域上的类比，以及历史上的主要思路。
+    en: 'The problem itself, written as a textbook: the zeta function and Dirichlet L-functions, the prime number theorem and the explicit formula, equivalent forms of the hypothesis and what is known, the analogue over finite fields and the main historical approaches.'
   part-event:
-    zh: 2026 年 11 月公布的 Lean 证明：声称了什么，最终陈述是什么，谁核验了什么，代码有多大、怎样组织。
-    en: 'The Lean proof published in November 2026: what it claims, what the final statements are, who checked what, and how large the code is and how it is organised.'
+    zh: 2026 年的形式化声称了什么，五条最终陈述，谁检查了什么，以及读这些陈述所需的 Lean 与 Mathlib 背景。
+    en: What the 2026 formalisation claims, the five final statements, who checked what, and the Lean and Mathlib background needed to read the statements.
   part-statement:
-    zh: RH 与 Dirichlet GRH 的陈述与五条最终陈述；末端推导（本站认证）；平滑 Chebyshev 函数与带窗口的 Landau 判据，把一切归结为窗口上的单侧不等式。
-    en: The statements of RH and Dirichlet GRH and the five final statements; the endgame (certified by us); the smoothed Chebyshev functions and the windowed Landau criterion, reducing everything to a one-sided inequality on windows.
+    zh: 一章讲完证明的想法；最终陈述归结为右半平面上的非零；平滑的 Chebyshev 函数；带窗口的 Landau 判据，它把窗口上的单侧不等式变成一个无零点的半平面。
+    en: The idea of the proof in one chapter; the reduction of the final statements to non-vanishing in the right half-plane; smoothed Chebyshev functions; and the windowed Landau criterion, which turns a one-sided inequality on windows into a zero-free half-plane.
   part-origins:
-    zh: 论证模仿的三个经典模型：有限域曲线上的 Stepanov 方法与 \(M=\sqrt q\) 的平衡，Chebyshev 的整除论证，格的斜率与 Bost 斜率不等式。
-    en: 'The three classical models the argument imitates: Stepanov''s method for curves over finite fields with its balance \(M=\sqrt q\), Chebyshev''s divisibility argument, slopes of lattices and Bost''s slope inequality.'
+    zh: 论证所仿照的三个经典模型：有限域曲线上 Stepanov 的方法及其在 \(\sqrt q\) 处的平衡，Chebyshev 的可除性论证，格的斜率与 Bost 的斜率不等式。
+    en: 'Three classical models that the argument imitates: Stepanov''s method for curves over finite fields and its balance at \(\sqrt q\), Chebyshev''s divisibility argument, and slopes of lattices with Bost''s slope inequality.'
   part-chain:
-    zh: 全定酉群之间的 theta 提升链、惰性素数恒等式（Result 3）、七个不等式 (A1)–(A7)（Result 2）与主项的抵消，以及三类误差在 \(m\approx\sqrt x\) 处的平衡。
-    en: A chain of theta lifts between totally definite unitary groups, the inert-prime identity (Result 3), the seven inequalities (A1)–(A7) (Result 2) and the cancellation of the main terms, and the balance of the three errors at \(m\approx\sqrt x\).
+    zh: 定酉群之间的 theta 提升链；把惰性素数处的可除性变成素数和的恒等式；沿链的七个不等式；两类误差在 \(m\approx\sqrt x\) 处的平衡。
+    en: The chain of theta lifts between definite unitary groups; the identity that turns divisibility at inert primes into a sum over primes; the seven inequalities along the chain; and the balance of the errors at \(m\approx\sqrt x\).
   part-inert:
-    zh: CM 椭圆曲线与高为 2 的形式群，惰性素数处修正 theta 核的整性、赋值估计与信用 \(ap/(p^2-1)\)，Hecke 算子的非退化与损失界：承重点 (B)。
-    en: 'Elliptic curves with complex multiplication and formal groups of height two, the integrality of the corrected theta kernels at inert primes, the valuation estimate and the credit \(ap/(p^2-1)\), non-degeneracy of Hecke operators and the loss bound: load-bearing point (B).'
+    zh: 复乘椭圆曲线与高为 2 的形式群；theta 核的导数在惰性素数处多出的可除性，以及损失的界。
+    en: Elliptic curves with complex multiplication and formal groups of height two; the divisibility that derivatives of the theta kernel gain at inert primes, and the bound for what is lost.
   part-archimedean:
-    zh: 周期映射的高度与 Chowla–Selberg 的 CM 周期，酉 Shimura 簇上尖点形式格的协体积界，框架定理与不同词的 Poincaré 级数的近正交。
-    en: The height of the period map and the Chowla–Selberg CM period, the covolume bound for lattices of cusp forms on unitary Shimura varieties, the frame theorem and the near-orthogonality of the Poincaré series of different words.
+    zh: 高度与周期（Chowla–Selberg 公式），酉 Shimura 簇上尖点形式格的协体积，以及 Poincaré 级数的框架定理。
+    en: Heights and periods (the Chowla–Selberg formula), covolumes of lattices of cusp forms on unitary Shimura varieties, and the frame theorem for Poincaré series.
   part-galois:
-    zh: \(\text{Ш}\) 窗口界（弱化的 Vandiver，承重点 (D)）：减部与加部、Iwasawa 理论与例外的扭、扭位处的损失与 Wach 模；开发中 Galois 表示、局部 Langlands 与基变换的弱形式。
-    en: 'The \(\text{Ш}\) window bound (a weak Vandiver, load-bearing point (D)): minus and plus parts, Iwasawa theory and exceptional twists, the loss at the twisted places and Wach modules; the weak forms of Galois representations, local Langlands and base change in the development.'
+    zh: 分圆域上 Tate–Shafarevich 群的窗口界，剩余可约 Galois 表示的形变，Selmer 群与 Wach 模，以及论证所用的 Galois 表示的弱形式。
+    en: The window bound for Tate–Shafarevich groups over cyclotomic fields, deformations of residually reducible Galois representations, Selmer groups and Wach modules, and the weak forms of Galois representations that the argument uses.
   part-seesaw:
-    zh: 沿链的 seesaw 恒等式与非拟分裂酉群上 theta 积分的比例，CM 点上 theta 核的整性、系数的 Galois 下降与记录的构造；各文本在 seesaw 陈述上有出入。
-    en: The seesaw identity along the chain and the proportionality of theta integrals on non-quasi-split unitary groups, the integrality of theta kernels at CM points, Galois descent of the coefficients and the construction of the records; the texts disagree on the seesaw statement.
+    zh: 沿链的 theta 积分的 seesaw 恒等式，CM 点上 theta 核的整性，以及整数据的构造。
+    en: Seesaw identities for theta integrals along the chain, the integrality of theta kernels at CM points, and the construction of the integral data.
   part-host:
-    zh: 辅助素数对 \((q,d)\) 由二次扭族上的均方选出（承重点 (A)，无循环），算术级数中的素数、Landau–Page 与零密度，以及宿主域与宿主的供给 R5。
-    en: The auxiliary prime pair \((q,d)\) chosen by a mean square over quadratic twists (load-bearing point (A), no circularity), primes in progressions, Landau–Page and zero density, and the host field and the supply of hosts R5.
+    zh: 用二次扭族上的均方论证选出辅助素数对；算术级数中的素数与零点密度估计；在每个尺度上带有所需数据的宿主域的存在。
+    en: The choice of the auxiliary pair of primes by a mean-square argument over quadratic twists; primes in progressions and zero-density estimates; and the existence of host fields carrying the data needed at every scale.
   part-assembly:
-    zh: 超出量恒等式与从超出量到点上的界（Result 4），接口陈述 R1–R7 与联系链条件（承重点 (C)），数据族的存在与主定理的组装。
-    en: The excess identity and the passage from the excess to a bound at a point (Result 4), the interface statements R1–R7 and the tied-chain condition (load-bearing point (C)), the existence of the families and the assembly of the Main Theorem.
+    zh: 从超出量到一点处的界，格不等式与素数和之间的接口陈述，以及主定理的组装。
+    en: From the excess to a bound at a point, the interface statements between the lattice inequalities and the prime sums, and the assembly of the main theorem.
   part-literature:
-    zh: 开发自行证明的 185 条文献定理 L1–L185，按领域排列，每条给出与原文的差别与初步判定（忠实、特殊情形、更弱、定制或未审）。
-    en: The 185 literature theorems L1–L185 that the development proves for itself, by field, each with its difference from the original and a preliminary verdict (faithful, special case, weaker, bespoke, not examined).
+    zh: 这份形式化为自己所用而证明的经典定理，按领域排列：每条给出代码中的陈述、已发表的定理，以及两者的差别。
+    en: 'The classical theorems that the formalisation proves for its own use, grouped by subject: for each, the statement in the code, the published theorem, and how the two differ.'
   part-appendix:
-    zh: Lean 锚点、核验的时间线与各方措辞、各文本对照、十条无文献陈述、未读完的内部包 PC-1…PC-7、Lean 与 Mathlib 的背景，以及代码与核验的各个导读。
-    en: Lean anchors, the timeline of the checks and how the parties word them, the texts compared, the ten statements without a reference, the unread internal packages PC-1 to PC-7, background on Lean and Mathlib, and the guides on code and verification.
+    zh: 陈述与 Lean 声明的对应，各文本的对照，找不到文献的陈述，以及代码与各项检查的细节。
+    en: The correspondence between statements and Lean declarations, the texts compared, statements without a known reference, and details of the code and of the checks.
