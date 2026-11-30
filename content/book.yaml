@@ -31,7 +31,7 @@ manuscript:
   chapters:
     parts/00-guide/00-intro.tex:
       number: '0'
-      title: What is claimed, and what has been checked
+      title: Introduction
     parts/01-prelim/01-tools.tex:
       number: '1'
       title: Complex analysis and integral transforms
@@ -52,7 +52,7 @@ manuscript:
       title: What is known
     parts/02-problem/07-dirichlet.tex:
       number: '7'
-      title: 'Background: Dirichlet $L$-functions and Mellin transforms'
+      title: Dirichlet characters and \texorpdfstring$L$L-functions
     parts/02-problem/08-grh.tex:
       number: '8'
       title: The generalised Riemann Hypothesis and primes in progressions
@@ -62,204 +62,244 @@ manuscript:
     parts/02-problem/10-approaches.tex:
       number: '10'
       title: The main historical approaches
-    parts/11-statement/11-idea.tex:
+    parts/11-idea/11-idea.tex:
       number: '11'
-      title: The idea of the proof
-    parts/11-statement/12-endgame.tex:
+      title: The proof at a glance
+    parts/11-idea/12-size.tex:
       number: '12'
-      title: The statements and the endgame
-    parts/11-statement/13-chebyshev.tex:
+      title: 'Size against divisibility: from Chebyshev and Stepanov to a Gram determinant'
+    parts/11-idea/13-slopes.tex:
       number: '13'
-      title: Smoothed Chebyshev functions
-    parts/11-statement/14-landau.tex:
+      title: 'Related work: the slope method and interpolation determinants'
+    parts/14-reduction/14-bg.tex:
       number: '14'
-      title: The windowed Landau criterion
-    parts/11-statement/15-reduction.tex:
+      title: character sums and families of quadratic twists
+    parts/14-reduction/15-endgame.tex:
       number: '15'
-      title: The cyclotomic level and the window inequality
-    parts/16-origins/16-bg-fields.tex:
+      title: The final statements and the endgame
+    parts/14-reduction/16-criterion.tex:
       number: '16'
-      title: Number fields and CM fields
-    parts/16-origins/17-bg-lattices.tex:
+      title: The prime remainder and the one-sided criterion
+    parts/14-reduction/17-twist.tex:
       number: '17'
-      title: 'Background: curves over finite fields and lattices'
-    parts/16-origins/18-stepanov.tex:
+      title: Quadratic twists and the choice of d
+    parts/18-lattices/18-bg-fields.tex:
       number: '18'
-      title: Stepanov's method over finite fields
-    parts/16-origins/19-chebyshev.tex:
+      title: number fields, cyclotomic fields and CM fields
+    parts/18-lattices/19-bg-lattices.tex:
       number: '19'
-      title: Chebyshev's divisibility argument and integer determinants
-    parts/16-origins/20-slopes.tex:
+      title: lattices, covolumes and the Arakelov degree
+    parts/18-lattices/20-heights.tex:
       number: '20'
-      title: Slopes of lattices and Bost's slope inequality
-    parts/21-chain/21-bg-fields.tex:
+      title: Heights and the product formula
+    parts/18-lattices/21-twisted.tex:
       number: '21'
-      title: Splitting of primes and class field theory
-    parts/21-chain/22-bg-reps.tex:
+      title: 'Twisted lattices: index, covolume and a twist for each prime'
+    parts/18-lattices/22-data.tex:
       number: '22'
-      title: Elliptic curves, modular forms and automorphic forms
-    parts/21-chain/23-bg-unitary.tex:
+      title: The data and the sizes of the quantities
+    parts/18-lattices/23-primesums.tex:
       number: '23'
-      title: 'Background: unitary groups and the theta correspondence'
-    parts/21-chain/24-bg-theta.tex:
+      title: Prime sums, the main amount and the remainder
+    parts/18-lattices/24-main.tex:
       number: '24'
-      title: The Weil representation and the theta correspondence
-    parts/21-chain/25-chain.tex:
+      title: The three theorems and the main inequality
+    parts/18-lattices/25-onesided.tex:
       number: '25'
-      title: The chain of theta lifts
-    parts/21-chain/26-inert.tex:
+      title: The second cut-off and the one-sided bound
+    parts/26-derivatives/26-bg-fields.tex:
       number: '26'
-      title: The sum over inert primes
-    parts/21-chain/27-accounting.tex:
+      title: class field theory and Hecke characters
+    parts/26-derivatives/27-bg-cm.tex:
       number: '27'
-      title: The seven inequalities and the exponent one half
-    parts/28-inert/28-bg-cm.tex:
+      title: elliptic curves, complex multiplication and theta functions
+    parts/26-derivatives/28-field.tex:
       number: '28'
-      title: 'Background: complex multiplication and formal groups'
-    parts/28-inert/29-gain.tex:
+      title: The field E at a prime
+    parts/26-derivatives/29-curve.tex:
       number: '29'
-      title: The gain at inert primes
-    parts/28-inert/30-loss.tex:
+      title: The theta function of a CM curve at a non-split prime
+    parts/26-derivatives/30-count.tex:
       number: '30'
-      title: The loss and the non-degeneracy of Hecke operators
-    parts/31-archimedean/31-bg-automorphic.tex:
+      title: Couplings, the normal form and the count
+    parts/26-derivatives/31-vacuum.tex:
       number: '31'
-      title: 'Background: automorphic forms on unitary groups, Shimura varieties and arithmetic intersection theory'
-    parts/31-archimedean/32-bg-shimura.tex:
+      title: The integral vacuum and standard data
+    parts/26-derivatives/32-sharp.tex:
       number: '32'
-      title: Shimura varieties and abelian varieties
-    parts/31-archimedean/33-bg-arakelov.tex:
+      title: The divisibility is attained
+    parts/33-upper/33-bg-unitary.tex:
       number: '33'
-      title: Hilbert–Schmidt frames and arithmetic intersection theory
-    parts/31-archimedean/34-heights.tex:
+      title: hermitian spaces, definite unitary groups and algebraic modular forms
+    parts/33-upper/34-bg-theta.tex:
       number: '34'
-      title: Heights of the period maps and the CM period
-    parts/31-archimedean/35-covolume.tex:
+      title: the Weil representation, the theta correspondence and seesaws
+    parts/33-upper/35-spaces.tex:
       number: '35'
-      title: Covolumes of lattices of cusp forms
-    parts/31-archimedean/36-frame.tex:
+      title: Spaces, weights and forms
+    parts/33-upper/36-chains.tex:
       number: '36'
-      title: Near-orthogonality and the frame theorem
-    parts/37-galois/37-bg-cohomology.tex:
+      title: Chains of lifts, the composite lift and the Poincaré map
+    parts/33-upper/37-kernels.tex:
       number: '37'
-      title: 'Background: Galois cohomology, Iwasawa theory and $p$-adic Hodge theory'
-    parts/37-galois/38-bg-iwasawa.tex:
+      title: Theta kernels between definite spaces
+    parts/33-upper/38-seesaw.tex:
       number: '38'
-      title: Cyclotomic fields and Iwasawa theory
-    parts/37-galois/39-bg-automorphic.tex:
+      title: The seesaw identity
+    parts/33-upper/39-divisibility.tex:
       number: '39'
-      title: Representations of \texorpdfstring$p$p-adic groups and automorphic representations
-    parts/37-galois/40-bg-reps.tex:
+      title: Divisibility of the composite lift
+    parts/33-upper/40-size.tex:
       number: '40'
-      title: Galois representations, \texorpdfstring$p$p-adic Hodge theory and local Langlands
-    parts/37-galois/41-bg-selmer.tex:
+      title: Size of the composite lift and the proof of Theorem A
+    parts/33-upper/41-elementary.tex:
       number: '41'
-      title: Selmer groups, Euler systems and algebraic K-theory
-    parts/37-galois/42-sha.tex:
+      title: Elementary divisors of a Hecke operator
+    parts/42-spanning/42-bg-automorphic.tex:
       number: '42'
-      title: The window bound for Tate–Shafarevich groups
-    parts/37-galois/43-plus.tex:
+      title: U(p,q), the discrete series and Poincaré series
+    parts/42-spanning/43-moment.tex:
       number: '43'
-      title: The plus parts and automorphic congruences
-    parts/37-galois/44-wach.tex:
+      title: The second moment and the spanning theorem
+    parts/42-spanning/44-multiplicities.tex:
       number: '44'
-      title: The loss at the twisted places and Wach modules
-    parts/37-galois/45-reps.tex:
+      title: Equality of multiplicities
+    parts/42-spanning/45-bessel.tex:
       number: '45'
-      title: Weak forms of Galois representations and base change
-    parts/46-seesaw/46-bg.tex:
+      title: Bessel functions at a real place
+    parts/42-spanning/46-unfolding.tex:
       number: '46'
-      title: Seesaw duality
-    parts/46-seesaw/47-seesaw.tex:
+      title: Filling data and the unfolding of the second moment
+    parts/42-spanning/47-remaining.tex:
       number: '47'
-      title: Seesaw identities along the chain
-    parts/46-seesaw/48-records.tex:
+      title: The remaining terms
+    parts/42-spanning/48-mainterm.tex:
       number: '48'
-      title: Integral structures and the records
-    parts/49-host/49-bg-progressions.tex:
+      title: The main term
+    parts/42-spanning/49-frames.tex:
       number: '49'
-      title: 'Background: primes in progressions and zeros of $L$-functions'
-    parts/49-host/50-primes.tex:
+      title: 'Local band limits: two frames at one place'
+    parts/42-spanning/50-discrete.tex:
       number: '50'
-      title: The auxiliary pair of primes
-    parts/49-host/51-hosts.tex:
+      title: Discrete series with a large gap
+    parts/51-determinant/51-bg-siegel-weil.tex:
       number: '51'
-      title: Host fields and the data at every scale of a window
-    parts/52-assembly/52-bg.tex:
+      title: the Siegel–Weil formula, the Rallis inner product formula and non-vanishing of theta lifts
+    parts/51-determinant/52-onelift.tex:
       number: '52'
-      title: Minkowski's theorem on finite subgroups
-    parts/52-assembly/53-excess.tex:
+      title: The norm of one lift
+    parts/51-determinant/53-exchange.tex:
       number: '53'
-      title: The excess and the bound at a point
-    parts/52-assembly/54-interface.tex:
+      title: The exchange identity
+    parts/51-determinant/54-chainnorm.tex:
       number: '54'
-      title: The interface statements and the existence of tied data
-    parts/52-assembly/55-proof.tex:
+      title: The norm of the chain
+    parts/51-determinant/55-auxiliary.tex:
       number: '55'
-      title: The assembly of the main theorem
-    parts/56-literature/56-module.tex:
+      title: Auxiliary forms
+    parts/51-determinant/56-comparison.tex:
       number: '56'
-      title: The classical theorems inside the development
-    parts/56-literature/57-class-field.tex:
+      title: The comparison operator
+    parts/51-determinant/57-falselifts.tex:
       number: '57'
-      title: Class field theory, complex multiplication and Hermitian forms
-    parts/56-literature/58-l-functions.tex:
+      title: False lifts and Hecke values
+    parts/51-determinant/58-theorem.tex:
       number: '58'
-      title: \texorpdfstring$L$L-functions and the distribution of primes
-    parts/56-literature/59-cm-abelian.tex:
+      title: The cost of one lift and the proof of Theorem C
+    parts/59-congruences/59-bg-cohomology.tex:
       number: '59'
-      title: Abelian schemes
-    parts/56-literature/60-hodge-cohomology.tex:
+      title: Galois cohomology, Selmer groups and finite groups
+    parts/59-congruences/60-bg-reps.tex:
       number: '60'
-      title: \texorpdfstring$p$p-adic Hodge theory and Galois cohomology
-    parts/56-literature/61-galois-reps.tex:
+      title: Galois representations and \texorpdfstring$p$p-adic Hodge theory
+    parts/59-congruences/61-lifts.tex:
       number: '61'
-      title: Hecke characters and automorphic Galois representations
-    parts/56-literature/62-p-adic-gln-classification.tex:
+      title: Galois representations of lifts
+    parts/59-congruences/62-ribet.tex:
       number: '62'
-      title: Representations of \texorpdfstring$p$p-adic general linear groups
-    parts/56-literature/63-finite-groups.tex:
+      title: Ribet's method to first order
+    parts/59-congruences/63-triangles.tex:
       number: '63'
-      title: Finite and compact groups
-    parts/56-literature/64-real-groups.tex:
+      title: Even classes and triangles of auxiliary places
+    parts/59-congruences/64-denominators.tex:
       number: '64'
-      title: Real reductive groups
-    parts/56-literature/65-theta.tex:
+      title: The bound for denominators
+    parts/59-congruences/65-localloss.tex:
       number: '65'
-      title: The Weil representation, the theta correspondence and the Siegel–Weil formula
-    parts/56-literature/66-global-automorphic.tex:
+      title: The local loss above \texorpdfstring$\ell$\ell
+    parts/59-congruences/66-crystalline.tex:
       number: '66'
-      title: Global automorphic forms
-    parts/56-literature/67-shimura-arakelov.tex:
+      title: Cup products and lifting of crystalline classes
+    parts/59-congruences/67-selmer.tex:
       number: '67'
-      title: Shimura varieties, Arakelov geometry and complex geometry
-    parts/68-event/68-claim.tex:
+      title: Selmer data and the descent
+    parts/59-congruences/68-twisting.tex:
       number: '68'
-      title: The claim and the checks
-    parts/68-event/69-statements.tex:
+      title: The twisting theorem, and regular families of twists
+    parts/69-library/69-adelic.tex:
       number: '69'
-      title: The five final statements
-    parts/68-event/70-status.tex:
+      title: Adeles, unitary groups and automorphic forms
+    parts/69-library/70-analytic.tex:
       number: '70'
-      title: The state of verification
-    parts/68-event/71-bg-lean.tex:
+      title: Analytic number theory
+    parts/69-library/71-cm.tex:
       number: '71'
-      title: Lean, Mathlib and faithful statements
-    parts/99-appendices/A-results.tex:
-      number: A
-      title: Results, Lean anchors and status
-    parts/99-appendices/B-comparison.tex:
-      number: B
-      title: The texts compared
-    parts/99-appendices/C-noref.tex:
-      number: C
-      title: Ten statements without a known reference
-    parts/99-appendices/D-packages.tex:
-      number: D
-      title: 'The internal packages not yet read: PC-1 to PC-7'
+      title: Complex multiplication
+    parts/69-library/72-classfield.tex:
+      number: '72'
+      title: Class field theory, cyclotomic fields and Galois cohomology
+    parts/69-library/73-cohomology.tex:
+      number: '73'
+      title: Cohomology of schemes
+    parts/69-library/74-discrete-series.tex:
+      number: '74'
+      title: Discrete series of U(p,q)
+    parts/69-library/75-gln.tex:
+      number: '75'
+      title: 'GL(n): polynomial representations, finite and local fields'
+    parts/69-library/76-galois-rep.tex:
+      number: '76'
+      title: Galois representations
+    parts/69-library/77-padic-hodge.tex:
+      number: '77'
+      title: \texorpdfstring$p$p-adic Hodge theory and comparison theorems
+    parts/69-library/78-shimura.tex:
+      number: '78'
+      title: Moduli of abelian varieties
+    parts/69-library/79-siegel-weil.tex:
+      number: '79'
+      title: The Siegel–Weil and Rallis formulas
+    parts/69-library/80-weil.tex:
+      number: '80'
+      title: The Weil representation and theta lifts
+    parts/81-formalization/81-claim.tex:
+      number: '81'
+      title: This formalisation and the community's checks
+    parts/81-formalization/82-statements.tex:
+      number: '82'
+      title: The five final statements
+    parts/81-formalization/83-versions.tex:
+      number: '83'
+      title: Two editions and the original route
+    parts/81-formalization/84-bg-lean.tex:
+      number: '84'
+      title: The least one needs to read a Lean statement
     parts/00-guide/notation.tex:
       number: ''
       title: Notation
+    parts/99-appendices/A-symbols.tex:
+      number: A
+      title: Symbols and Lean names
+    parts/99-appendices/B-anchors.tex:
+      number: B
+      title: Statements and declarations
+    parts/99-appendices/C-comparison.tex:
+      number: C
+      title: The texts compared, and where they differ
+    parts/99-appendices/D-original.tex:
+      number: D
+      title: The original route
+
 chapter_start: 0
 parts:
 - id: part-guide
@@ -277,7 +317,10 @@ parts:
     intro:
       zh: 这一章说明黎曼猜想断言什么、为什么它是数论的中心问题，全书怎样组织，以及不同背景的读者可以从哪里读起。
       en: This chapter states what the Riemann Hypothesis asserts and why it is central to number theory, how the book is organised, and where readers of different backgrounds can start.
-    sections: [guide-what-is-rh, guide-book-plan, guide-how-to-read]
+    sections:
+    - guide-what-is-rh
+    - guide-book-plan
+    - guide-how-to-read
     spine: parts/00-guide/00-intro.tex
 - id: part-prelim
   title:
@@ -285,7 +328,8 @@ parts:
     en: Preliminaries
   intro:
     zh: 后面各章反复用到的复分析与积分变换工具：Mellin 与 Laplace 变换、Perron 公式、移动积分路径与留数、孤立零点、Cauchy 估计、非负系数级数的 Landau 定理与 Borel–Carathéodory 引理。
-    en: 'The tools from complex analysis and integral transforms used again and again in the chapters that follow: the Mellin and Laplace transforms, Perron''s formula, moving contours and residues, isolated zeros, Cauchy''s estimates, Landau''s theorem on series with non-negative coefficients and the Borel–Carathéodory lemma.'
+    en: 'The tools from complex analysis and integral transforms used again and again in the chapters that follow: the Mellin and Laplace transforms, Perron''s formula, moving contours and residues, isolated
+      zeros, Cauchy''s estimates, Landau''s theorem on series with non-negative coefficients and the Borel–Carathéodory lemma.'
   chapters:
   - id: p-tools
     title:
@@ -293,8 +337,17 @@ parts:
       en: Complex analysis and integral transforms
     intro:
       zh: 这一章收集后面各章用到的复分析与积分变换工具：Mellin 与 Laplace 变换、Perron 公式、移动积分路径、孤立零点与 Cauchy 估计。
-      en: 'This chapter collects the tools from complex analysis and integral transforms used in the later chapters: the Mellin and Laplace transforms, Perron''s formula, moving contours, isolated zeros and Cauchy''s estimates.'
-    sections: [mellin-transform, laplace-transform, perron-formula, contour-shift-residues, identity-theorem-isolated-zeros, cauchy-estimates, landau-nonnegative-coefficients, borel-caratheodory]
+      en: 'This chapter collects the tools from complex analysis and integral transforms used in the later chapters: the Mellin and Laplace transforms, Perron''s formula, moving contours, isolated zeros
+        and Cauchy''s estimates.'
+    sections:
+    - mellin-transform
+    - laplace-transform
+    - perron-formula
+    - contour-shift-residues
+    - identity-theorem-isolated-zeros
+    - cauchy-estimates
+    - landau-nonnegative-coefficients
+    - borel-caratheodory
     spine: parts/01-prelim/01-tools.tex
 - id: part-problem
   title:
@@ -302,7 +355,8 @@ parts:
     en: The problem itself
   intro:
     zh: 黎曼 zeta 函数与黎曼猜想、素数定理与显式公式、猜想的等价形式与已知的部分结果、Dirichlet L 函数与广义黎曼猜想、有限域上的类比，以及历史上的主要思路。这几章按教材的方式写，不依赖后面讲证明路线的各章。
-    en: The Riemann zeta function and the Riemann Hypothesis, the prime number theorem and the explicit formula, equivalent forms of the hypothesis and what is known, Dirichlet L-functions and the generalised hypothesis, the analogue over finite fields, and the main historical approaches. These chapters are written as a textbook and do not depend on the later chapters on the proof route.
+    en: The Riemann zeta function and the Riemann Hypothesis, the prime number theorem and the explicit formula, equivalent forms of the hypothesis and what is known, Dirichlet L-functions and the generalised
+      hypothesis, the analogue over finite fields, and the main historical approaches. These chapters are written as a textbook and do not depend on the later chapters on the proof route.
   chapters:
   - id: p-zeta
     title:
@@ -310,8 +364,20 @@ parts:
       en: The Riemann zeta function
     intro:
       zh: 黎曼 zeta 函数在 \(\operatorname{Re}s>1\) 上由级数与 Euler 乘积定义，延拓为整个复平面上只在 \(s=1\) 有极点的亚纯函数，并满足一个联系 \(s\) 与 \(1-s\) 的函数方程。这一章建立这些性质，为陈述黎曼猜想做准备。
-      en: The Riemann zeta function is defined for \(\operatorname{Re}s>1\) by a series and an Euler product, continues to a meromorphic function on the whole plane with a single pole at \(s=1\), and satisfies a functional equation relating \(s\) and \(1-s\). This chapter establishes these properties in preparation for stating the Riemann Hypothesis.
-    sections: [dirichlet-series, riemann-zeta-function, euler-product, analytic-continuation, gamma-function, functional-equation-zeta, completed-zeta, trivial-zeros, euler-mascheroni-constant, hurwitz-zeta, hadamard-product]
+      en: The Riemann zeta function is defined for \(\operatorname{Re}s>1\) by a series and an Euler product, continues to a meromorphic function on the whole plane with a single pole at \(s=1\), and satisfies
+        a functional equation relating \(s\) and \(1-s\). This chapter establishes these properties in preparation for stating the Riemann Hypothesis.
+    sections:
+    - dirichlet-series
+    - riemann-zeta-function
+    - euler-product
+    - analytic-continuation
+    - gamma-function
+    - functional-equation-zeta
+    - completed-zeta
+    - trivial-zeros
+    - euler-mascheroni-constant
+    - hurwitz-zeta
+    - hadamard-product
     spine: parts/02-problem/02-zeta.tex
   - id: p-statement
     title:
@@ -319,8 +385,14 @@ parts:
       en: The Riemann Hypothesis and the critical line
     intro:
       zh: 零点分为平凡零点与临界带中的非平凡零点。这一章陈述黎曼猜想，说明零点个数的增长，并介绍在临界线上数零点的工具。
-      en: The zeros split into the trivial ones and the non-trivial zeros in the critical strip. This chapter states the Riemann Hypothesis, describes how the number of zeros grows, and introduces the tool for counting zeros on the critical line.
-    sections: [critical-strip-line, zeta-nonvanishing-re-one, riemann-hypothesis, zero-counting-riemann-von-mangoldt, hardy-z-function]
+      en: The zeros split into the trivial ones and the non-trivial zeros in the critical strip. This chapter states the Riemann Hypothesis, describes how the number of zeros grows, and introduces the tool
+        for counting zeros on the critical line.
+    sections:
+    - critical-strip-line
+    - zeta-nonvanishing-re-one
+    - riemann-hypothesis
+    - zero-counting-riemann-von-mangoldt
+    - hardy-z-function
     spine: parts/02-problem/03-statement.tex
   - id: p-primes
     title:
@@ -328,8 +400,18 @@ parts:
       en: The prime number theorem and the explicit formula
     intro:
       zh: 素数的分布由 zeta 函数的零点控制。这一章从 von Mangoldt 函数与 Chebyshev 函数出发，证明素数定理所需的估计，并推出把素数和写成零点和的显式公式。
-      en: The distribution of primes is governed by the zeros of the zeta function. Starting from the von Mangoldt function and the Chebyshev functions, this chapter develops the estimates behind the prime number theorem and derives the explicit formula, which writes sums over primes as sums over zeros.
-    sections: [von-mangoldt-function, chebyshev-functions, partial-summation, mertens-estimates, log-derivative-l, smoothed-prime-sums, explicit-formula, prime-number-theorem, guinand-weil-explicit-formula]
+      en: The distribution of primes is governed by the zeros of the zeta function. Starting from the von Mangoldt function and the Chebyshev functions, this chapter develops the estimates behind the prime
+        number theorem and derives the explicit formula, which writes sums over primes as sums over zeros.
+    sections:
+    - von-mangoldt-function
+    - chebyshev-functions
+    - partial-summation
+    - mertens-estimates
+    - log-derivative-l
+    - smoothed-prime-sums
+    - explicit-formula
+    - prime-number-theorem
+    - guinand-weil-explicit-formula
     spine: parts/02-problem/04-primes.tex
   - id: p-equivalents
     title:
@@ -337,8 +419,16 @@ parts:
       en: Equivalent forms and consequences
     intro:
       zh: 黎曼猜想有许多等价形式：素数计数的误差界、除数和的不等式、零点的正性条件与泛函分析中的逼近问题；它也蕴含 Lindelöf 猜想等推论。
-      en: 'The Riemann Hypothesis has many equivalent forms: a bound for the error in counting primes, an inequality for sums of divisors, positivity conditions on the zeros, and an approximation problem in functional analysis; it also implies consequences such as the Lindelöf hypothesis.'
-    sections: [rh-and-prime-error, schoenfeld-bounds, lindelof-hypothesis, robin-criterion, li-criterion, nyman-beurling-criterion, weil-positivity-criterion]
+      en: 'The Riemann Hypothesis has many equivalent forms: a bound for the error in counting primes, an inequality for sums of divisors, positivity conditions on the zeros, and an approximation problem
+        in functional analysis; it also implies consequences such as the Lindelöf hypothesis.'
+    sections:
+    - rh-and-prime-error
+    - schoenfeld-bounds
+    - lindelof-hypothesis
+    - robin-criterion
+    - li-criterion
+    - nyman-beurling-criterion
+    - weil-positivity-criterion
     spine: parts/02-problem/05-equivalents.tex
   - id: p-known
     title:
@@ -346,8 +436,15 @@ parts:
       en: What is known
     intro:
       zh: 这一章收集已经证明的部分结果：靠近 \(\operatorname{Re}s=1\) 的零点无区域、零点密度估计、临界线上零点的比例，以及数值验证到达的高度。
-      en: 'This chapter collects the partial results that have been proved: zero-free regions near \(\operatorname{Re}s=1\), zero-density estimates, the proportion of zeros on the critical line, and the height to which the hypothesis has been verified numerically.'
-    sections: [zero-free-region-zeta, zero-density-estimates, log-free-zero-density, turan-power-sum, critical-line-zeros-proportion, numerical-verification-rh]
+      en: 'This chapter collects the partial results that have been proved: zero-free regions near \(\operatorname{Re}s=1\), zero-density estimates, the proportion of zeros on the critical line, and the
+        height to which the hypothesis has been verified numerically.'
+    sections:
+    - zero-free-region-zeta
+    - zero-density-estimates
+    - log-free-zero-density
+    - turan-power-sum
+    - critical-line-zeros-proportion
+    - numerical-verification-rh
     spine: parts/02-problem/06-known.tex
   - id: p-dirichlet
     title:
@@ -355,8 +452,25 @@ parts:
       en: Dirichlet characters and L-functions
     intro:
       zh: Dirichlet 特征把素数按模 \(q\) 的剩余类分开，对应的 L 函数与 zeta 函数有相同的结构：Euler 乘积、解析延拓与函数方程。这一章按这一顺序建立它们。
-      en: 'Dirichlet characters separate the primes by their residue class modulo \(q\), and the corresponding L-functions have the same structure as the zeta function: an Euler product, analytic continuation and a functional equation. This chapter develops them in that order.'
-    sections: [dirichlet-character, character-orthogonality, character-order-subgroup, character-parity, primitive-character-conductor, induced-character, legendre-jacobi-symbol, quadratic-character-field, gauss-sum, jacobi-sum, dirichlet-l-function, l-function-imprimitive-factors, completed-dirichlet-l-function, functional-equation-dirichlet, l-nonvanishing-re-one, twisted-chebyshev]
+      en: 'Dirichlet characters separate the primes by their residue class modulo \(q\), and the corresponding L-functions have the same structure as the zeta function: an Euler product, analytic continuation
+        and a functional equation. This chapter develops them in that order.'
+    sections:
+    - dirichlet-character
+    - character-orthogonality
+    - character-order-subgroup
+    - character-parity
+    - primitive-character-conductor
+    - induced-character
+    - legendre-jacobi-symbol
+    - quadratic-character-field
+    - gauss-sum
+    - jacobi-sum
+    - dirichlet-l-function
+    - l-function-imprimitive-factors
+    - completed-dirichlet-l-function
+    - functional-equation-dirichlet
+    - l-nonvanishing-re-one
+    - twisted-chebyshev
     spine: parts/02-problem/07-dirichlet.tex
   - id: p-grh
     title:
@@ -364,8 +478,20 @@ parts:
       en: The generalised Riemann Hypothesis and primes in progressions
     intro:
       zh: 广义黎曼猜想断言 Dirichlet L 函数的非平凡零点也都在临界线上。这一章陈述它，并说明它对算术级数中素数分布的意义以及无条件已知的结果，包括可能的例外零点。
-      en: The generalised Riemann Hypothesis asserts that the non-trivial zeros of Dirichlet L-functions also lie on the critical line. This chapter states it and explains what it means for primes in arithmetic progressions, together with the unconditional results, including the possible exceptional zero.
-    sections: [grh-dirichlet, extended-riemann-hypothesis, dirichlet-theorem-primes-ap, pnt-arithmetic-progressions, zero-free-region-dirichlet, exceptional-zero-landau-page, siegel-theorem, deuring-heilbronn, siegel-walfisz, linnik-theorem, gallagher-pnt-progressions]
+      en: The generalised Riemann Hypothesis asserts that the non-trivial zeros of Dirichlet L-functions also lie on the critical line. This chapter states it and explains what it means for primes in arithmetic
+        progressions, together with the unconditional results, including the possible exceptional zero.
+    sections:
+    - grh-dirichlet
+    - extended-riemann-hypothesis
+    - dirichlet-theorem-primes-ap
+    - pnt-arithmetic-progressions
+    - zero-free-region-dirichlet
+    - exceptional-zero-landau-page
+    - siegel-theorem
+    - deuring-heilbronn
+    - siegel-walfisz
+    - linnik-theorem
+    - gallagher-pnt-progressions
     spine: parts/02-problem/08-grh.tex
   - id: p-function-field
     title:
@@ -373,8 +499,18 @@ parts:
       en: The analogue over finite fields
     intro:
       zh: 对有限域上的曲线，zeta 函数是一个有理函数，类似黎曼猜想的陈述已经被证明。这一章讲这一类比：Hasse–Weil 界、Weil 猜想与 Stepanov 的初等证明思路。
-      en: 'For curves over finite fields the zeta function is a rational function, and the analogue of the Riemann Hypothesis is a theorem. This chapter presents the analogy: the Hasse–Weil bound, the Weil conjectures and the ideas behind Stepanov''s elementary proof.'
-    sections: [curves-over-finite-fields, riemann-roch-curves, zeta-function-of-curve, hasse-weil-bound, weil-bound-character-sums, etale-cohomology-basics, grothendieck-lefschetz-trace, weil-conjectures, katz-equidistribution]
+      en: 'For curves over finite fields the zeta function is a rational function, and the analogue of the Riemann Hypothesis is a theorem. This chapter presents the analogy: the Hasse–Weil bound, the Weil
+        conjectures and the ideas behind Stepanov''s elementary proof.'
+    sections:
+    - curves-over-finite-fields
+    - riemann-roch-curves
+    - zeta-function-of-curve
+    - hasse-weil-bound
+    - weil-bound-character-sums
+    - etale-cohomology-basics
+    - grothendieck-lefschetz-trace
+    - weil-conjectures
+    - katz-equidistribution
     spine: parts/02-problem/09-function-field.tex
   - id: p-approaches
     title:
@@ -383,7 +519,10 @@ parts:
     intro:
       zh: 这一章概述历史上对黎曼猜想的主要进攻方向，各自得到了什么、在哪里停下。
       en: 'This chapter surveys the main historical approaches to the Riemann Hypothesis: what each achieved and where it stopped.'
-    sections: [approaches-overview, hilbert-polya-idea, pair-correlation-random-matrices]
+    sections:
+    - approaches-overview
+    - hilbert-polya-idea
+    - pair-correlation-random-matrices
     spine: parts/02-problem/10-approaches.tex
 - id: part-idea
   title:
@@ -391,7 +530,9 @@ parts:
     en: The idea of the proof
   intro:
     zh: 这一部先给出整个证明的全貌：要证的单侧不等式是什么，三条定理各控制什么，主量怎样在一个 Gram 行列式的两边相消，指数 \(\tfrac12\) 从哪里来。随后讲这条思路的来源：Chebyshev 与 Stepanov 的“大小对可除性”。最后一章讲斜率方法与插值行列式，它们是相关工作，主线不依赖它们。
-    en: 'This part first gives the whole proof at a glance: the one-sided inequality to be proved, what each of the three theorems controls, how the main amount cancels on the two sides of one Gram determinant, and where the exponent \(\tfrac12\) comes from. It then traces the idea back to size against divisibility in Chebyshev and Stepanov. The last chapter treats the slope method and interpolation determinants: related work that the main line does not use.'
+    en: 'This part first gives the whole proof at a glance: the one-sided inequality to be proved, what each of the three theorems controls, how the main amount cancels on the two sides of one Gram determinant,
+      and where the exponent \(\tfrac12\) comes from. It then traces the idea back to size against divisibility in Chebyshev and Stepanov. The last chapter treats the slope method and interpolation determinants:
+      related work that the main line does not use.'
   chapters:
   - id: g-idea
     title:
@@ -399,17 +540,29 @@ parts:
       en: The proof at a glance
     intro:
       zh: 本章讲：要证的定理；单侧判据把它归结为一个素数余项的上界；大小对可除性；可除性从哪里来；一个 Gram 行列式的两边与主不等式；指数 \(\tfrac12\)；各量的大小，以及各步在哪一章证明。
-      en: 'This chapter covers: the theorem to be proved; the one-sided criterion, which reduces it to an upper bound for a prime remainder; size against divisibility; where the divisibility comes from; the two sides of one Gram determinant and the main inequality; the exponent \(\tfrac12\); the sizes of the quantities, and the chapter where each step is proved.'
-    sections: [argument-architecture]
-    spine: parts/11-statement/11-idea.tex
+      en: 'This chapter covers: the theorem to be proved; the one-sided criterion, which reduces it to an upper bound for a prime remainder; size against divisibility; where the divisibility comes from;
+        the two sides of one Gram determinant and the main inequality; the exponent \(\tfrac12\); the sizes of the quantities, and the chapter where each step is proved.'
+    sections:
+    - argument-architecture
+    spine: parts/11-idea/11-idea.tex
   - id: g-size
     title:
       zh: 大小对可除性：从 Chebyshev、Stepanov 到 Gram 行列式
       en: 'Size against divisibility: from Chebyshev and Stepanov to a Gram determinant'
     intro:
       zh: 本章讲：Stepanov 方法；Bombieri–Stepanov 证明；数域与函数域的类比；Chebyshev 估计的整除证明；可除性与大小；Gram 行列式的两边；Gelfond–Schnirelman 方法；一个可以算的模型：双纽线与模 4 的 Mertens。
-      en: 'This chapter covers: Stepanov''s method; The Bombieri–Stepanov proof; The number field–function field analogy; Chebyshev''s bounds by divisibility; Divisibility against size; A Gram determinant from both sides; The Gelfond–Schnirelman method; A computable model: the lemniscate and Mertens modulo 4.'
-    sections: [stepanov-method, bombieri-stepanov, function-field-analogy, chebyshev-erdos-divisibility, divisibility-versus-size, gram-determinant-squeeze, gelfond-schnirelman-method, lemniscate-model]
+      en: 'This chapter covers: Stepanov''s method; The Bombieri–Stepanov proof; The number field–function field analogy; Chebyshev''s bounds by divisibility; Divisibility against size; A Gram determinant
+        from both sides; The Gelfond–Schnirelman method; A computable model: the lemniscate and Mertens modulo 4.'
+    sections:
+    - stepanov-method
+    - bombieri-stepanov
+    - function-field-analogy
+    - chebyshev-erdos-divisibility
+    - divisibility-versus-size
+    - gram-determinant-squeeze
+    - gelfond-schnirelman-method
+    - lemniscate-model
+    spine: parts/11-idea/12-size.tex
   - id: g-slopes
     title:
       zh: 相关工作：斜率方法与插值行列式
@@ -417,14 +570,24 @@ parts:
     intro:
       zh: 本章讲：斜率与最大、最小斜率；线性映射的高度；Bost 斜率不等式；斜率方法与超越论；插值行列式。
       en: 'This chapter covers: Slopes, maximal and minimal slopes; Heights of linear maps; Bost''s slope inequality; The slope method in transcendence theory; Interpolation determinants.'
-    sections: [arakelov-slope, height-of-linear-map, bost-slope-inequality, bost-method-transcendence, interpolation-determinants]
+    sections:
+    - arakelov-slope
+    - height-of-linear-map
+    - bost-slope-inequality
+    - bost-method-transcendence
+    - interpolation-determinants
+    spine: parts/11-idea/13-slopes.tex
 - id: part-reduction
   title:
     zh: 约化
     en: The reduction
   intro:
-    zh: 这一部把要证明的东西归结为一个关于素数余项的单侧不等式。取 \(q_0\) 为 18480 的倍数、素数 \(d\equiv q_0/2-1\pmod{q_0}\) 与 \(K=\mathbb Q(\sqrt{-d})\)，考虑余项 \(R_q(x)\)。单侧判据说：若对一类 \(d\) 都有 \(R_q(x)\le x^{\beta-1}\)（\(x\) 充分大），则模 \(q\) 的各 \(L(s,\psi)\) 在 \(\operatorname{Re}s>\beta\) 没有零点。二次扭 \(L(s,\psi\chi_d)\) 的零点以相反的符号进入，靠 \(d\) 的选取避开；这是约化中最关键的一步。末端推导再由半平面上不为零推出五条最终陈述。
-    en: 'This part reduces what is to be proved to a one-sided inequality for a prime remainder. Take \(q_0\) a multiple of 18480, a prime \(d\equiv q_0/2-1\pmod{q_0}\) and \(K=\mathbb Q(\sqrt{-d})\), and consider the remainder \(R_q(x)\). The one-sided criterion says: if \(R_q(x)\le x^{\beta-1}\) for large \(x\) and a family of \(d\), then the \(L(s,\psi)\) modulo \(q\) have no zero in \(\operatorname{Re}s>\beta\). The zeros of the quadratic twists \(L(s,\psi\chi_d)\) enter with the opposite sign and are avoided by the choice of \(d\); this is the key step of the reduction. The endgame then derives the five final statements from non-vanishing in the half-plane.'
+    zh: 这一部把要证明的东西归结为一个关于素数余项的单侧不等式。取 \(q_0\) 为 18480 的倍数、素数 \(d\equiv q_0/2-1\pmod{q_0}\) 与 \(K=\mathbb Q(\sqrt{-d})\)，考虑余项 \(R_q(x)\)。单侧判据说：若对一类 \(d\) 都有 \(R_q(x)\le x^{\beta-1}\)（\(x\) 充分大），则模 \(q\)
+      的各 \(L(s,\psi)\) 在 \(\operatorname{Re}s>\beta\) 没有零点。二次扭 \(L(s,\psi\chi_d)\) 的零点以相反的符号进入，靠 \(d\) 的选取避开；这是约化中最关键的一步。末端推导再由半平面上不为零推出五条最终陈述。
+    en: 'This part reduces what is to be proved to a one-sided inequality for a prime remainder. Take \(q_0\) a multiple of 18480, a prime \(d\equiv q_0/2-1\pmod{q_0}\) and \(K=\mathbb Q(\sqrt{-d})\), and
+      consider the remainder \(R_q(x)\). The one-sided criterion says: if \(R_q(x)\le x^{\beta-1}\) for large \(x\) and a family of \(d\), then the \(L(s,\psi)\) modulo \(q\) have no zero in \(\operatorname{Re}s>\beta\).
+      The zeros of the quadratic twists \(L(s,\psi\chi_d)\) enter with the opposite sign and are avoided by the choice of \(d\); this is the key step of the reduction. The endgame then derives the five
+      final statements from non-vanishing in the half-plane.'
   chapters:
   - id: r-bg
     title:
@@ -432,42 +595,65 @@ parts:
       en: character sums and families of quadratic twists
     intro:
       zh: 本章讲：对偶原理与大筛法；二次扭族上的均方；软化子与零点检测；Pólya–Vinogradov 不等式；Dirichlet 特征的 theta 级数。
-      en: 'This chapter covers: The duality principle and the large sieve; Mean squares over families of quadratic twists; Mollifiers and zero detection; The Pólya–Vinogradov inequality; Theta series of Dirichlet characters.'
+      en: 'This chapter covers: The duality principle and the large sieve; Mean squares over families of quadratic twists; Mollifiers and zero detection; The Pólya–Vinogradov inequality; Theta series of
+        Dirichlet characters.'
     background: true
-    sections: [large-sieve, quadratic-twist-families, mollifier-method, polya-vinogradov, dirichlet-theta-series]
+    sections:
+    - large-sieve
+    - quadratic-twist-families
+    - mollifier-method
+    - polya-vinogradov
+    - dirichlet-theta-series
+    spine: parts/14-reduction/14-bg.tex
   - id: s-endgame
     title:
       zh: 最终陈述与末端
       en: The final statements and the endgame
     guide: endgame
     intro:
-      zh: (ZF) 断言每个本原 Dirichlet 特征的 \(L\) 函数在 \(\operatorname{Re}s>\tfrac12\) 上不为零，(ZF*) 是对一切特征（本原或不本原）的同一陈述。这一章证明 (ZF) 推出 (ZF*)，而 (ZF*) 推出黎曼猜想以及一切特征与本原特征的临界线陈述；用到的只有函数方程、\(\Gamma\) 因子不为零与 Euler 因子不为零。因此证明路线的其余部分只需证明 (ZF)。
-      en: (ZF) asserts that the L-function of every primitive Dirichlet character has no zero in \(\operatorname{Re}s>\tfrac12\), and (ZF*) is the same statement for all characters, primitive or not. This chapter proves that (ZF) implies (ZF*), and that (ZF*) implies the Riemann Hypothesis and the critical-line statements for all characters and for primitive characters; it uses only the functional equations and the non-vanishing of the \(\Gamma\)-factors and of the Euler factors. The rest of the proof route therefore only has to prove (ZF).
-    sections: [zf-statement, rh-from-right-half-plane, critical-line-all, endgame-reduction]
-    spine: parts/11-statement/12-endgame.tex
+      zh: (ZF) 断言每个本原 Dirichlet 特征的 \(L\) 函数在 \(\operatorname{Re}s>\tfrac12\) 上不为零，(ZF*) 是对一切特征（本原或不本原）的同一陈述。这一章证明 (ZF) 推出 (ZF*)，而 (ZF*) 推出黎曼猜想以及一切特征与本原特征的临界线陈述；用到的只有函数方程、\(\Gamma\) 因子不为零与 Euler 因子不为零。因此证明路线的其余部分只需证明
+        (ZF)。
+      en: (ZF) asserts that the L-function of every primitive Dirichlet character has no zero in \(\operatorname{Re}s>\tfrac12\), and (ZF*) is the same statement for all characters, primitive or not. This
+        chapter proves that (ZF) implies (ZF*), and that (ZF*) implies the Riemann Hypothesis and the critical-line statements for all characters and for primitive characters; it uses only the functional
+        equations and the non-vanishing of the \(\Gamma\)-factors and of the Euler factors. The rest of the proof route therefore only has to prove (ZF).
+    sections:
+    - zf-statement
+    - rh-from-right-half-plane
+    - critical-line-all
+    - endgame-reduction
+    spine: parts/14-reduction/15-endgame.tex
   - id: r-criterion
     title:
       zh: 素数余项与单侧判据
       en: The prime remainder and the one-sided criterion
     intro:
       zh: 本章讲：素数余项 \(R_q\) 与权 \(\lambda_q\)；余项的变换、极点与留数；Landau 引理的 Laplace 形式；单侧判据的证明；为什么这个论证不循环。
-      en: 'This chapter covers: the prime remainder \(R_q\) and the weight \(\lambda_q\); the transform of the remainder, its poles and residues; Landau''s lemma for Laplace transforms; the proof of the one-sided criterion; why the argument is not circular.'
-    sections: [one-sided-criterion]
+      en: 'This chapter covers: the prime remainder \(R_q\) and the weight \(\lambda_q\); the transform of the remainder, its poles and residues; Landau''s lemma for Laplace transforms; the proof of the
+        one-sided criterion; why the argument is not circular.'
+    sections:
+    - one-sided-criterion
+    spine: parts/14-reduction/16-criterion.tex
   - id: r-twist
     title:
       zh: 二次扭与 \(d\) 的选取
       en: Quadratic twists and the choice of d
     intro:
       zh: 本章讲：\(d\) 的选取，使各二次扭在给定的有界方盒内没有零点；坏素数的计数：只用 Pólya–Vinogradov 不等式的二次扭零点密度估计。
-      en: 'This chapter covers: the choice of d, for which no quadratic twist vanishes in a given bounded box; the count of bad primes: a zero-density estimate for quadratic twists that uses only the Pólya–Vinogradov inequality.'
-    sections: [choice-of-d]
+      en: 'This chapter covers: the choice of d, for which no quadratic twist vanishes in a given bounded box; the count of bad primes: a zero-density estimate for quadratic twists that uses only the Pólya–Vinogradov
+        inequality.'
+    sections:
+    - choice-of-d
+    spine: parts/14-reduction/17-twist.tex
 - id: part-lattices
   title:
     zh: 格与主不等式
     en: Lattices and the main inequality
   intro:
-    zh: 这一部证明主不等式 \(m\cdot\mathrm{rem}\le f\,a\log^5 b\)，并由它推出单侧界。一族整向量的 Gram 行列式（经指标修正的协体积）被从两边夹住：上边来自 Hadamard 不等式与短形式，下边来自每个素数一个扭的乘积公式。两边的主量相消，剩下余项乘上提升次数 \(m\)；由 \(m\ge\sqrt x\) 得到指数 \(\tfrac12\)。第二个截断处的素数定理把它变成 \(R_{q_0}(x)\le C\,x^{-1/2+6\varepsilon}\)。
-    en: 'This part proves the main inequality \(m\cdot\mathrm{rem}\le f\,a\log^5 b\) and derives the one-sided bound from it. The Gram determinant of a family of integral vectors (a covolume corrected by an index) is squeezed from both sides: from above by Hadamard''s inequality and short forms, from below by the product formula with one twist for each prime. The main amounts cancel, and what remains is the remainder times the number \(m\) of lifts; \(m\ge\sqrt x\) gives the exponent \(\tfrac12\). The prime number theorem at a second cut-off turns this into \(R_{q_0}(x)\le C\,x^{-1/2+6\varepsilon}\).'
+    zh: 这一部证明主不等式 \(m\cdot\mathrm{rem}\le f\,a\log^5 b\)，并由它推出单侧界。一族整向量的 Gram 行列式（经指标修正的协体积）被从两边夹住：上边来自 Hadamard 不等式与短形式，下边来自每个素数一个扭的乘积公式。两边的主量相消，剩下余项乘上提升次数 \(m\)；由 \(m\ge\sqrt x\) 得到指数 \(\tfrac12\)。第二个截断处的素数定理把它变成
+      \(R_{q_0}(x)\le C\,x^{-1/2+6\varepsilon}\)。
+    en: 'This part proves the main inequality \(m\cdot\mathrm{rem}\le f\,a\log^5 b\) and derives the one-sided bound from it. The Gram determinant of a family of integral vectors (a covolume corrected by
+      an index) is squeezed from both sides: from above by Hadamard''s inequality and short forms, from below by the product formula with one twist for each prime. The main amounts cancel, and what remains
+      is the remainder times the number \(m\) of lifts; \(m\ge\sqrt x\) gives the exponent \(\tfrac12\). The prime number theorem at a second cut-off turns this into \(R_{q_0}(x)\le C\,x^{-1/2+6\varepsilon}\).'
   chapters:
   - id: o-bg-fields
     title:
@@ -475,28 +661,59 @@ parts:
       en: number fields, cyclotomic fields and CM fields
     intro:
       zh: 这一章复习数域、整数环、判别式与差分、二次域与 CM 域。Hermite 格与 Arakelov 次数都定义在数域的整数环上，后面的 theta 提升也都在 CM 域上进行。
-      en: This chapter reviews number fields, rings of integers, discriminants and differents, quadratic fields and CM fields. Hermitian lattices and the Arakelov degree are defined over rings of integers of number fields, and the theta lifts later all take place over CM fields.
+      en: This chapter reviews number fields, rings of integers, discriminants and differents, quadratic fields and CM fields. Hermitian lattices and the Arakelov degree are defined over rings of integers
+        of number fields, and the theta lifts later all take place over CM fields.
     background: true
-    sections: [number-field, ring-of-integers, discriminant-different, quadratic-fields, cm-fields, quadratic-reciprocity, prime-splitting-ramification, decomposition-inertia-groups, cyclotomic-fields, places-completions, local-fields, dirichlet-unit-theorem]
-    spine: parts/16-origins/16-bg-fields.tex
+    sections:
+    - number-field
+    - ring-of-integers
+    - discriminant-different
+    - quadratic-fields
+    - cm-fields
+    - quadratic-reciprocity
+    - prime-splitting-ramification
+    - decomposition-inertia-groups
+    - cyclotomic-fields
+    - places-completions
+    - local-fields
+    - dirichlet-unit-theorem
+    spine: parts/18-lattices/18-bg-fields.tex
   - id: o-bg-lattices
     title:
       zh: 格、协体积与 Arakelov 次数
       en: lattices, covolumes and the Arakelov degree
     intro:
       zh: 这一章讲 Euclid 格、协体积与饱和子格、Minkowski 定理与逐次极小、对偶格与 Smith 标准形、Hermite 格与幺模格，以及 Hermite 向量丛的 Arakelov 次数、斜率、Harder–Narasimhan 滤链与线性映射的高度。这是 Bost 斜率不等式的语言，也是[链的记账](#/book/part-chain)所用的语言。
-      en: This chapter covers Euclidean lattices, covolumes and saturated sublattices, Minkowski's theorem and successive minima, dual lattices and the Smith normal form, Hermitian and unimodular lattices, and the Arakelov degree, slopes and Harder–Narasimhan filtration of Hermitian vector bundles together with heights of linear maps. This is the language of Bost's slope inequality and of [the accounting of the chain](#/book/part-chain).
+      en: This chapter covers Euclidean lattices, covolumes and saturated sublattices, Minkowski's theorem and successive minima, dual lattices and the Smith normal form, Hermitian and unimodular lattices,
+        and the Arakelov degree, slopes and Harder–Narasimhan filtration of Hermitian vector bundles together with heights of linear maps. This is the language of Bost's slope inequality and of [the accounting
+        of the chain](#/book/part-chain).
     background: true
-    sections: [euclidean-lattice, covolume-gram-determinant, minkowski-convex-body, successive-minima, dual-lattice, smith-normal-form, hermitian-lattices, hermitian-vector-bundles, arakelov-degree, hadamard-inequality]
-    spine: parts/16-origins/17-bg-lattices.tex
+    sections:
+    - euclidean-lattice
+    - covolume-gram-determinant
+    - minkowski-convex-body
+    - successive-minima
+    - dual-lattice
+    - smith-normal-form
+    - hermitian-lattices
+    - hermitian-vector-bundles
+    - arakelov-degree
+    - hadamard-inequality
+    spine: parts/18-lattices/19-bg-lattices.tex
   - id: l-heights
     title:
       zh: 高度与乘积公式
       en: Heights and the product formula
     intro:
       zh: 本章讲：\(\mathbb{C}\) 的位：同构 \(\mathbb{C} \simeq \bar{\mathbb{Q}}_{\ell}\)；一族数的高度；乘积公式与高度非负；模的余长。
-      en: 'This chapter covers: Places of \(\mathbb{C}\): isomorphisms \(\mathbb{C} \simeq \bar{\mathbb{Q}}_{\ell}\); The height of a family of numbers; The product formula and non-negative heights; Colength of modules.'
-    sections: [prime-padic-iso, height-of-family, product-formula, colength]
+      en: 'This chapter covers: Places of \(\mathbb{C}\): isomorphisms \(\mathbb{C} \simeq \bar{\mathbb{Q}}_{\ell}\); The height of a family of numbers; The product formula and non-negative heights; Colength
+        of modules.'
+    sections:
+    - prime-padic-iso
+    - height-of-family
+    - product-formula
+    - colength
+    spine: parts/18-lattices/20-heights.tex
   - id: l-twisted
     title:
       zh: 扭转格：指标、协体积与每个素数一个扭
@@ -504,46 +721,79 @@ parts:
     intro:
       zh: 本章讲：扭转格；指标与协体积；数 \(Z(\xi)=\det(\Theta_{\xi}*\Theta_{\xi})\)；每个素数一个扭。
       en: 'This chapter covers: Twisted lattices; Index and covolume; The number \(Z(\xi)=\det(\Theta_{\xi}*\Theta_{\xi})\); A twist for each prime.'
-    sections: [twisted-lattice, index-and-covolume, twisted-determinant, twist-for-each-prime]
+    sections:
+    - twisted-lattice
+    - index-and-covolume
+    - twisted-determinant
+    - twist-for-each-prime
+    spine: parts/18-lattices/21-twisted.tex
   - id: l-data
     title:
       zh: 数据与各量的大小
       en: The data and the sizes of the quantities
     intro:
       zh: 本章讲：Behrend 构造；参数 \(q_{0}\) 与 \(d\)；域 \(E=K(\zeta)\) 与它的无穷位；a-位、b-位与权 \(\kappa\)；稀疏的 b-位；可容许数据；各量的大小；对数界的记账；对数窗口中的素数；数据在每个大 \(x\) 处存在；层 \(N\)、扭与 \(m\) 重扭。
-      en: 'This chapter covers: Behrend''s construction; The parameters \(q_{0}\) and d; The field \(E=K(\zeta)\) and its infinite places; a-places, b-places and the weights \(\kappa\); Sparse sets of b-places; Admissible data; The sizes of the quantities; Bookkeeping by logarithmic bounds; Primes in logarithmic windows; Admissible data exist at every large x; The level N, twists and m-fold twists.'
-    sections: [behrend-construction, parameters-q0-d, field-e-places, a-places-b-places, sparse-places, admissible-data, sizes-of-data, log-bounds, primes-in-windows, existence-of-data, level-and-twists]
+      en: 'This chapter covers: Behrend''s construction; The parameters \(q_{0}\) and d; The field \(E=K(\zeta)\) and its infinite places; a-places, b-places and the weights \(\kappa\); Sparse sets of b-places;
+        Admissible data; The sizes of the quantities; Bookkeeping by logarithmic bounds; Primes in logarithmic windows; Admissible data exist at every large x; The level N, twists and m-fold twists.'
+    sections:
+    - behrend-construction
+    - parameters-q0-d
+    - field-e-places
+    - a-places-b-places
+    - sparse-places
+    - admissible-data
+    - sizes-of-data
+    - log-bounds
+    - primes-in-windows
+    - existence-of-data
+    - level-and-twists
+    spine: parts/18-lattices/22-data.tex
   - id: l-primesums
     title:
       zh: 素数和、主量与余项
       en: Prime sums, the main amount and the remainder
     intro:
       zh: 本章讲：素数和 \(s_{\mathrm{fin}}\)；\(s_{\infty}\)：一次 \(j\) 阶导数的代价；主量 \(h_{\mathrm{dir}}\) 与 \(h_{\mathrm{main}}\)；余项 \(\mathrm{rem}\) 与两尺度恒等式；目标形式作为扭转格。
-      en: 'This chapter covers: The prime sums \(s_{\mathrm{fin}}\); \(s_{\infty}\): the charge of a derivative of order j; The main amounts \(h_{\mathrm{dir}}\) and \(h_{\mathrm{main}}\); The total remainder and the two-scale identity; The target forms as a twisted lattice.'
-    sections: [prime-sum-sfin, jet-size, main-amount, total-remainder, target-lattice]
+      en: 'This chapter covers: The prime sums \(s_{\mathrm{fin}}\); \(s_{\infty}\): the charge of a derivative of order j; The main amounts \(h_{\mathrm{dir}}\) and \(h_{\mathrm{main}}\); The total remainder
+        and the two-scale identity; The target forms as a twisted lattice.'
+    sections:
+    - prime-sum-sfin
+    - jet-size
+    - main-amount
+    - total-remainder
+    - target-lattice
+    spine: parts/18-lattices/23-primesums.tex
   - id: l-main
     title:
       zh: 三条定理与主不等式
       en: The three theorems and the main inequality
     intro:
       zh: 本章讲：数据、素数和与主量；指标与协体积；定理 A、B、C 的精确陈述；由它们推出主不等式 \(m\cdot\mathrm{rem}\le f\,a\log^5b\)；什么相消，代价是什么。
-      en: 'This chapter covers: the data, the prime sums and the main amount; index and covolume; the precise statements of Theorems A, B and C; the main inequality \(m\cdot\mathrm{rem}\le f\,a\log^5b\) deduced from them; what cancels, and what it costs.'
-    sections: [main-inequality]
+      en: 'This chapter covers: the data, the prime sums and the main amount; index and covolume; the precise statements of Theorems A, B and C; the main inequality \(m\cdot\mathrm{rem}\le f\,a\log^5b\)
+        deduced from them; what cancels, and what it costs.'
+    sections:
+    - main-inequality
+    spine: parts/18-lattices/24-main.tex
   - id: l-onesided
     title:
       zh: 第二个截断与单侧界
       en: The second cut-off and the one-sided bound
     intro:
       zh: 本章讲：两个截断：用素数余项表示余项 \(\mathrm{rem}\) 的恒等式；远截断处余项的素数定理；单侧界 \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\) 的证明；指数从哪里来。
-      en: 'This chapter covers: the two cut-offs, an identity that writes the remainder \(\mathrm{rem}\) through prime remainders; the prime number theorem for the remainders at the far cut-off; the proof of the one-sided bound \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\); where the exponent comes from.'
-    sections: [one-sided-bound]
+      en: 'This chapter covers: the two cut-offs, an identity that writes the remainder \(\mathrm{rem}\) through prime remainders; the prime number theorem for the remainders at the far cut-off; the proof
+        of the one-sided bound \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\); where the exponent comes from.'
+    sections:
+    - one-sided-bound
+    spine: parts/18-lattices/25-onesided.tex
 - id: part-derivatives
   title:
     zh: theta 函数的导数
     en: Derivatives of theta functions
   intro:
     zh: 这一部给出定理 A 中可除性的来源：CM 椭圆曲线的 theta 函数在非分裂素数处的导数被很高的幂整除，指数恰好数出惰性素数。先讲域 \(E=K(\zeta)\) 在一个素数处的分解，再讲一条曲线上的指数、耦合与计数、整真空，最后说明这个可除性界可以达到。
-    en: 'This part gives the source of the divisibility in Theorem A: the derivatives of the theta function of a CM elliptic curve at a non-split prime are divisible by a high power, and the exponent counts exactly the inert primes. It treats the splitting of the field \(E=K(\zeta)\) at a prime, the exponent on one curve, couplings and the count, the integral vacuum, and finally shows that the bound is attained.'
+    en: 'This part gives the source of the divisibility in Theorem A: the derivatives of the theta function of a CM elliptic curve at a non-split prime are divisible by a high power, and the exponent counts
+      exactly the inert primes. It treats the splitting of the field \(E=K(\zeta)\) at a prime, the exponent on one curve, couplings and the count, the integral vacuum, and finally shows that the bound
+      is attained.'
   chapters:
   - id: c-bg-fields
     title:
@@ -551,20 +801,40 @@ parts:
       en: class field theory and Hecke characters
     intro:
       zh: 这一章讲二次互反律与素数在数域中的分解，分解群、惯性群与 Frobenius 元，分圆域与交换域，位、完备化与局部域，理想元与类群、类域论与 Hecke 特征。只讲路线用到的部分：惰性素数恒等式要用二次域中素数的分解与 Frobenius 元，宿主域的构造要用分圆域与类域论。
-      en: 'This chapter covers quadratic reciprocity and the splitting of primes in number fields, decomposition and inertia groups and Frobenius elements, cyclotomic and abelian fields, places, completions and local fields, ideles and class groups, and class field theory and Hecke characters. Only what the route uses is covered: the inert-prime identity needs the splitting of primes in quadratic fields and Frobenius elements, and the construction of the host fields needs cyclotomic fields and class field theory.'
+      en: 'This chapter covers quadratic reciprocity and the splitting of primes in number fields, decomposition and inertia groups and Frobenius elements, cyclotomic and abelian fields, places, completions
+        and local fields, ideles and class groups, and class field theory and Hecke characters. Only what the route uses is covered: the inert-prime identity needs the splitting of primes in quadratic fields
+        and Frobenius elements, and the construction of the host fields needs cyclotomic fields and class field theory.'
     background: true
-    sections: [adeles-ideles, global-class-field-theory, hecke-characters, absolute-galois-group]
-    spine: parts/21-chain/21-bg-fields.tex
+    sections:
+    - adeles-ideles
+    - global-class-field-theory
+    - hecke-characters
+    - absolute-galois-group
+    spine: parts/26-derivatives/26-bg-fields.tex
   - id: i-bg-cm
     title:
       zh: 椭圆曲线、复乘与 theta 函数
       en: elliptic curves, complex multiplication and theta functions
     intro:
       zh: 这一章讲绝对 Galois 群、复乘与复乘主定理（含奇异模）、代数 Hecke 特征与 CM 曲线、Hecke 算子，以及形式群与它的高。CM 曲线在惰性素数处的约化是超奇异的，形式群的高为 2，这正是信用只出现在惰性素数处的原因。CM 类型、射线类域与尖点形式分别在 [[cm-fields]]、[[global-class-field-theory]] 与 [[modular-forms]]；椭圆曲线本身在[椭圆曲线、模形式与自守形式](#/book/c-bg-reps)一章。
-      en: This chapter covers absolute Galois groups, complex multiplication and its main theorem (with singular moduli), algebraic Hecke characters and CM curves, Hecke operators, and formal groups and their height. A CM curve has supersingular reduction at the inert primes and its formal group has height two, which is why the credit appears only at inert primes. CM types, ray class fields and cusp forms are in [[cm-fields]], [[global-class-field-theory]] and [[modular-forms]]; elliptic curves themselves are in the chapter on [elliptic curves, modular forms and automorphic forms](#/book/c-bg-reps).
+      en: This chapter covers absolute Galois groups, complex multiplication and its main theorem (with singular moduli), algebraic Hecke characters and CM curves, Hecke operators, and formal groups and
+        their height. A CM curve has supersingular reduction at the inert primes and its formal group has height two, which is why the credit appears only at inert primes. CM types, ray class fields and
+        cusp forms are in [[cm-fields]], [[global-class-field-theory]] and [[modular-forms]]; elliptic curves themselves are in the chapter on [elliptic curves, modular forms and automorphic forms](#/book/c-bg-reps).
     background: true
-    sections: [elliptic-curves, modular-forms, theta-series, complex-multiplication, main-theorem-cm, cm-hecke-characters, formal-groups-height, chowla-selberg-formula, cm-mean-period, hensel-lemma, sigma-theta-functions, kronecker-limit-formula]
-    spine: parts/28-inert/28-bg-cm.tex
+    sections:
+    - elliptic-curves
+    - modular-forms
+    - theta-series
+    - complex-multiplication
+    - main-theorem-cm
+    - cm-hecke-characters
+    - formal-groups-height
+    - chowla-selberg-formula
+    - cm-mean-period
+    - hensel-lemma
+    - sigma-theta-functions
+    - kronecker-limit-formula
+    spine: parts/26-derivatives/27-bg-cm.tex
   - id: d-field
     title:
       zh: 域 \(E\) 在一个素数处
@@ -572,7 +842,11 @@ parts:
     intro:
       zh: 本章讲：\(E\) 的差分与素分解；\(E\) 的 Weil 数据与 \(s_{0}\)；选定位与给定权的特征。
       en: 'This chapter covers: Different and prime decomposition of E; Weil data of E and the number \(s_{0}\); Chosen places and characters of given weight.'
-    sections: [prime-decomposition-e, weil-data-e, chosen-places]
+    sections:
+    - prime-decomposition-e
+    - weil-data-e
+    - chosen-places
+    spine: parts/26-derivatives/28-field.tex
   - id: d-curve
     title:
       zh: CM 曲线的 theta 函数在非分裂素数处
@@ -580,7 +854,11 @@ parts:
     intro:
       zh: 本章讲：\(\theta\) 的 Frobenius 同余；一条曲线上的指数因子；theta 乘积的标准形。
       en: 'This chapter covers: The Frobenius congruence for \(\theta\); The exponent on one curve; The normal form of theta products.'
-    sections: [frobenius-congruence-theta, exponent-on-one-curve, theta-products-normal-form]
+    sections:
+    - frobenius-congruence-theta
+    - exponent-on-one-curve
+    - theta-products-normal-form
+    spine: parts/26-derivatives/29-curve.tex
   - id: d-count
     title:
       zh: 耦合、标准形与计数
@@ -588,7 +866,11 @@ parts:
     intro:
       zh: 本章讲：jet：theta 函数的 Taylor 系数；耦合与标准形；导数数素数。
       en: 'This chapter covers: Jets: Taylor coefficients of theta functions; Couplings and the normal form; Derivatives that count primes.'
-    sections: [jets, couplings-normal-form, derivative-count]
+    sections:
+    - jets
+    - couplings-normal-form
+    - derivative-count
+    spine: parts/26-derivatives/30-count.tex
   - id: d-vacuum
     title:
       zh: 整真空与标准数据
@@ -596,7 +878,11 @@ parts:
     intro:
       zh: 本章讲：紧框架与 Taylor 级数的尺度；整真空 \(\theta\text{°}\)；标准数据。
       en: 'This chapter covers: Tight frames and the scale of Taylor series; The integral vacuum \(\theta\text{°}\); Standard data.'
-    sections: [tight-frames, integral-vacuum, standard-data]
+    sections:
+    - tight-frames
+    - integral-vacuum
+    - standard-data
+    spine: parts/26-derivatives/31-vacuum.tex
   - id: d-sharp
     title:
       zh: 可除性是紧的
@@ -604,14 +890,19 @@ parts:
     intro:
       zh: 本章讲：theta 乘积系数的最小赋值；赋值界可以达到。
       en: 'This chapter covers: Least valuations of coefficients of theta products; The valuation bound is attained.'
-    sections: [least-valuations, bound-attained]
+    sections:
+    - least-valuations
+    - bound-attained
+    spine: parts/26-derivatives/32-sharp.tex
 - id: part-upper
   title:
     zh: 上界：复合提升（定理 A）
     en: 'Upper bound: a composite lift (Theorem A)'
   intro:
     zh: 定理 A 说：归一化 Poincaré 级数的像有短的提升，而且指标小。它来自定酉群之间 \(m\) 次 theta 提升的复合：theta 核在定空间之间给出整的映射，seesaw 恒等式把链展开，前一部的导数可除性给出每个素数处的可除性，阿基米德大小给出“短”。最后一章讲一个 Hecke 算子的初等因子，它控制指标。
-    en: 'Theorem A says that the images of normalised Poincaré series have short lifts with a small index. It comes from composing \(m\) theta lifts between definite unitary groups: theta kernels give integral maps between definite spaces, the seesaw identity unfolds the chain, the divisibility of derivatives from the previous part gives divisibility at each prime, and the archimedean size gives shortness. The last chapter treats the elementary divisors of a Hecke operator, which control the index.'
+    en: 'Theorem A says that the images of normalised Poincaré series have short lifts with a small index. It comes from composing \(m\) theta lifts between definite unitary groups: theta kernels give integral
+      maps between definite spaces, the seesaw identity unfolds the chain, the divisibility of derivatives from the previous part gives divisibility at each prime, and the archimedean size gives shortness.
+      The last chapter treats the elementary divisors of a Hecke operator, which control the index.'
   chapters:
   - id: c-bg-unitary
     title:
@@ -619,36 +910,73 @@ parts:
       en: hermitian spaces, definite unitary groups and algebraic modular forms
     intro:
       zh: 这一章讲 Hermite 空间与酉群、二次型与 Hermite 型的局部–整体原理、全定酉群，格的亏格与类、邻格以及 Siegel 质量公式。对全定酉群，自守形式只是有限个格类上的函数，群上的积分变成按稳定子阶加权的有限和，这使一次 theta 提升成为可以写出来的矩阵。
-      en: This chapter covers Hermitian spaces and unitary groups, the local–global principle for quadratic and Hermitian forms, totally definite unitary groups, genera and classes of lattices, neighbouring lattices and the Siegel mass formula. For a totally definite unitary group an automorphic form is just a function on finitely many lattice classes, and an integral over the group becomes a finite sum weighted by the orders of the stabilisers; this makes a theta lift a matrix that can be written down.
+      en: This chapter covers Hermitian spaces and unitary groups, the local–global principle for quadratic and Hermitian forms, totally definite unitary groups, genera and classes of lattices, neighbouring
+        lattices and the Siegel mass formula. For a totally definite unitary group an automorphic form is just a function on finitely many lattice classes, and an integral over the group becomes a finite
+        sum weighted by the orders of the stabilisers; this makes a theta lift a matrix that can be written down.
     background: true
-    sections: [weyl-character-branching, hermitian-spaces, hermitian-forms-local-global, definite-unitary-groups, genus-and-class, siegel-mass-formula, automorphic-forms-definite-unitary, hecke-operators, green-characters, algebraic-modular-forms]
-    spine: parts/21-chain/23-bg-unitary.tex
+    sections:
+    - weyl-character-branching
+    - hermitian-spaces
+    - hermitian-forms-local-global
+    - definite-unitary-groups
+    - genus-and-class
+    - siegel-mass-formula
+    - automorphic-forms-definite-unitary
+    - hecke-operators
+    - green-characters
+    - algebraic-modular-forms
+    spine: parts/33-upper/33-bg-unitary.tex
   - id: c-bg-theta
     title:
       zh: Weil 表示、theta 对应与 seesaw
       en: the Weil representation, the theta correspondence and seesaws
     intro:
       zh: 这一章从 Heisenberg 群与 Stone–von Neumann 定理讲到 Weil 表示，再讲约化对偶对、局部与整体 theta 对应、Siegel Eisenstein 级数与 Siegel–Weil 公式、倍化方法与 Rallis 内积公式、Witt 塔与稳定范围，最后是迭代的提升。这些都是经典定理。把路线中链的每一步读成这样的一次 theta 提升，需要一条这条路线没有写出的核的认同，所以书中由此得到的陈述都是条件陈述。
-      en: This chapter goes from the Heisenberg group and the Stone–von Neumann theorem to the Weil representation, and then covers reductive dual pairs, the local and global theta correspondence, Siegel Eisenstein series and the Siegel–Weil formula, the doubling method and the Rallis inner product formula, Witt towers and the stable range, and finally iterated lifts. These are classical theorems. Reading each step of the route's chain as such a theta lift requires an identification of kernels that the route does not write out, so the statements the book derives from it are conditional.
+      en: This chapter goes from the Heisenberg group and the Stone–von Neumann theorem to the Weil representation, and then covers reductive dual pairs, the local and global theta correspondence, Siegel
+        Eisenstein series and the Siegel–Weil formula, the doubling method and the Rallis inner product formula, Witt towers and the stable range, and finally iterated lifts. These are classical theorems.
+        Reading each step of the route's chain as such a theta lift requires an identification of kernels that the route does not write out, so the statements the book derives from it are conditional.
     background: true
-    sections: [weil-representation, reductive-dual-pairs, local-theta-correspondence, global-theta-lift, theta-towers-stable-range, iterated-theta-lifts, seesaw-duality, fock-model]
-    spine: parts/21-chain/24-bg-theta.tex
+    sections:
+    - weil-representation
+    - reductive-dual-pairs
+    - local-theta-correspondence
+    - global-theta-lift
+    - theta-towers-stable-range
+    - iterated-theta-lifts
+    - seesaw-duality
+    - fock-model
+    spine: parts/33-upper/34-bg-theta.tex
   - id: u-spaces
     title:
       zh: 空间、权与形式
       en: Spaces, weights and forms
     intro:
       zh: 本章讲：空间 \(X_j\)、\(Y_j\)、\(W_j\)、\(V_j\)；Harish-Chandra 参数、权与提升图；标签、好形式与 \(e_{0}\)；源形式与分歧源形式；目标形式。
-      en: 'This chapter covers: The spaces \(X_j, Y_j, W_j, V_j\); Harish-Chandra parameters, weights and lift diagrams; Labels, good forms and \(e_{0}\); Source forms and ramified source forms; Target forms.'
-    sections: [spaces-x-y-w-v, weights-and-parameters, labels-good-forms, source-forms, target-forms]
+      en: 'This chapter covers: The spaces \(X_j, Y_j, W_j, V_j\); Harish-Chandra parameters, weights and lift diagrams; Labels, good forms and \(e_{0}\); Source forms and ramified source forms; Target
+        forms.'
+    sections:
+    - spaces-x-y-w-v
+    - weights-and-parameters
+    - labels-good-forms
+    - source-forms
+    - target-forms
+    spine: parts/33-upper/35-spaces.tex
   - id: u-chains
     title:
       zh: 提升链、复合提升与 Poincaré 映射
       en: Chains of lifts, the composite lift and the Poincaré map
     intro:
       zh: 本章讲：提升链 \(Y_{0} \to Y_m\)；复合提升与链数据；Poincaré 映射与归一化；下降对；串；模 \(N\) 的提升律与 Up。
-      en: 'This chapter covers: The chain of lifts \(Y_{0} \to Y_m\); The composite lift and chain data; The Poincaré map and its normalisation; Descent pairs; Strings; Lift laws modulo N and the operator Up.'
-    sections: [lift-chain, composite-lift, poincare-map, descent-pairs, strings-grading, lift-laws-mod-n]
+      en: 'This chapter covers: The chain of lifts \(Y_{0} \to Y_m\); The composite lift and chain data; The Poincaré map and its normalisation; Descent pairs; Strings; Lift laws modulo N and the operator
+        Up.'
+    sections:
+    - lift-chain
+    - composite-lift
+    - poincare-map
+    - descent-pairs
+    - strings-grading
+    - lift-laws-mod-n
+    spine: parts/33-upper/36-chains.tex
   - id: u-kernels
     title:
       zh: 定空间之间的 theta 核
@@ -656,15 +984,26 @@ parts:
     intro:
       zh: 本章讲：定 theta 核；规：形式值的 \(p\) 进范数；jet 的 Galois 共轭与阿基米德界。
       en: 'This chapter covers: Definite theta kernels; Gauges: p-adic norms of values of forms; Galois conjugates of jets and archimedean bounds.'
-    sections: [definite-theta-kernels, gauge, jet-conjugates]
+    sections:
+    - definite-theta-kernels
+    - gauge
+    - jet-conjugates
+    spine: parts/33-upper/37-kernels.tex
   - id: u-seesaw
     title:
       zh: seesaw 恒等式
       en: The seesaw identity
     intro:
       zh: 本章讲：沿链的 seesaw 恒等式；链的展开：双提升；分次格与容许组合；邻格与它的真空；商上的积分作为陪集和。
-      en: 'This chapter covers: The seesaw identity along the chain; Unfolding the chain: double lifts; Graded lattices and admissible combinations; The neighbour lattice and its vacuum; Integrals over quotients as coset sums.'
-    sections: [seesaw-identity, unfolding-stages, admissible-combinations, neighbour-lattice, coset-sums]
+      en: 'This chapter covers: The seesaw identity along the chain; Unfolding the chain: double lifts; Graded lattices and admissible combinations; The neighbour lattice and its vacuum; Integrals over
+        quotients as coset sums.'
+    sections:
+    - seesaw-identity
+    - unfolding-stages
+    - admissible-combinations
+    - neighbour-lattice
+    - coset-sums
+    spine: parts/33-upper/38-seesaw.tex
   - id: u-divisibility
     title:
       zh: 复合提升的可除性
@@ -672,7 +1011,13 @@ parts:
     intro:
       zh: 本章讲：局部素数和与增益；例外素数与标记；非分裂素数处的赋值；层素数 \(N\) 处的赋值；复合提升在每个素数处的可除性。
       en: 'This chapter covers: Local prime sums and gains; Exceptional primes and marks; Valuations at non-split primes; Valuation at the level prime N; Divisibility of the composite lift at each prime.'
-    sections: [local-prime-sum-gain, exceptional-marked-primes, valuation-non-split, valuation-at-level, local-divisibility]
+    sections:
+    - local-prime-sum-gain
+    - exceptional-marked-primes
+    - valuation-non-split
+    - valuation-at-level
+    - local-divisibility
+    spine: parts/33-upper/39-divisibility.tex
   - id: u-size
     title:
       zh: 复合提升的大小与定理 A 的证明
@@ -680,33 +1025,57 @@ parts:
     intro:
       zh: 本章讲：复合提升的阿基米德大小；归一化 \(c_B\) 与 \(c_{ss}\)；短形式张成分歧源形式；定理 A 的证明。
       en: 'This chapter covers: Archimedean size of the composite lift; The normalisation \(c_B\) and \(c_{ss}\); Short forms span the ramified source forms; The proof of Theorem A.'
-    sections: [archimedean-size, gain-normalisation, short-forms-span, proof-of-theorem-a]
+    sections:
+    - archimedean-size
+    - gain-normalisation
+    - short-forms-span
+    - proof-of-theorem-a
+    spine: parts/33-upper/40-size.tex
   - id: u-elementary
     title:
       zh: Hecke 算子的初等因子
       en: Elementary divisors of a Hecke operator
     intro:
       zh: 本章讲：标度 Hecke 算子；边、半程格与对偶；Gauss 滤链、Stepanov 计数与根引理；有界缺陷形式的维数；边 Hecke 算子的初等因子定理。
-      en: 'This chapter covers: The scaled Hecke operator; Edges, halfway lattices and duality; Gauss filtrations, Stepanov''s count and the root lemma; The dimension of forms of bounded defect; The elementary divisor theorem for edge Hecke operators.'
-    sections: [scaled-hecke-operator, edges-halfway, root-lemma, defect-count, elementary-divisor-theorem]
+      en: 'This chapter covers: The scaled Hecke operator; Edges, halfway lattices and duality; Gauss filtrations, Stepanov''s count and the root lemma; The dimension of forms of bounded defect; The elementary
+        divisor theorem for edge Hecke operators.'
+    sections:
+    - scaled-hecke-operator
+    - edges-halfway
+    - root-lemma
+    - defect-count
+    - elementary-divisor-theorem
+    spine: parts/33-upper/41-elementary.tex
 - id: part-spanning
   title:
     zh: 张成：二阶矩（定理 B）
     en: 'Spanning: a second moment (Theorem B)'
   intro:
     zh: 定理 B 说：少数几个平移就张成几乎整个目标空间。证明比较 Poincaré 级数的二阶矩（Petersson 型）与一阶矩：主项来自轨道积分与 Kloosterman 和，余项由数域上的 Siegel 引理与轨道上的 Schur 检验控制，实位处用截断的 Bessel 函数，离散序列的周期给出需要的下界。
-    en: 'Theorem B says that a few translates span almost the whole target space. The proof compares the second moment of Poincaré series (of Petersson type) with the first: the main term comes from orbital integrals and Kloosterman sums, the remaining terms are controlled by Siegel''s lemma over number fields and Schur''s test on orbits, the real places use cut Bessel functions, and periods of discrete series give the lower bounds needed.'
+    en: 'Theorem B says that a few translates span almost the whole target space. The proof compares the second moment of Poincaré series (of Petersson type) with the first: the main term comes from orbital
+      integrals and Kloosterman sums, the remaining terms are controlled by Siegel''s lemma over number fields and Schur''s test on orbits, the real places use cut Bessel functions, and periods of discrete
+      series give the lower bounds needed.'
   chapters:
   - id: a-bg-automorphic
     title:
       zh: U(p,q)、离散序列与 Poincaré 级数
       en: U(p,q), the discrete series and Poincaré series
     intro:
-      zh: 这一章收集阿基米德侧用到的实酉群表示论与自守形式：群 \(\mathrm U(p,q)\) 及其对称域，离散序列及其 Harish-Chandra 参数、最低 \(K\) 型与形式维数，以及 Poincaré 级数的展开，由它得到 Petersson 公式、预迹公式与相对迹公式。在框架定理一章中，不同词的 Poincaré 级数的 Gram 算子就这样计算：单位陪集给出主项，其中一个质量与形式维数相消，其余陪集是误差项。记账中的词本身就是离散序列的 Harish-Chandra 参数。
-      en: 'This chapter collects what the archimedean side uses from the representation theory of real unitary groups and from automorphic forms: the groups \(\mathrm U(p,q)\) and their symmetric domains, the discrete series with their Harish-Chandra parameters, lowest \(K\)-types and formal degrees, and the unfolding of Poincaré series, which leads to Petersson''s formula, the pre-trace formula and the relative trace formula. In the chapter on the frame theorem the Gram operators of the Poincaré series of different words are computed in this way: the identity coset gives a main term in which a mass cancels against the formal degree, and the other cosets are error terms. The words of the accounting are themselves Harish-Chandra parameters of discrete series.'
+      zh: 这一章收集阿基米德侧用到的实酉群表示论与自守形式：群 \(\mathrm U(p,q)\) 及其对称域，离散序列及其 Harish-Chandra 参数、最低 \(K\) 型与形式维数，以及 Poincaré 级数的展开，由它得到 Petersson 公式、预迹公式与相对迹公式。在框架定理一章中，不同词的 Poincaré 级数的 Gram 算子就这样计算：单位陪集给出主项，其中一个质量与形式维数相消，其余陪集是误差项。记账中的词本身就是离散序列的
+        Harish-Chandra 参数。
+      en: 'This chapter collects what the archimedean side uses from the representation theory of real unitary groups and from automorphic forms: the groups \(\mathrm U(p,q)\) and their symmetric domains,
+        the discrete series with their Harish-Chandra parameters, lowest \(K\)-types and formal degrees, and the unfolding of Poincaré series, which leads to Petersson''s formula, the pre-trace formula
+        and the relative trace formula. In the chapter on the frame theorem the Gram operators of the Poincaré series of different words are computed in this way: the identity coset gives a main term in
+        which a mass cancels against the formal degree, and the other cosets are error terms. The words of the accounting are themselves Harish-Chandra parameters of discrete series.'
     background: true
-    sections: [automorphic-forms-adelic, bessel-periods, unitary-groups-upq, discrete-series, pretrace-formula, hilbert-schmidt-frames]
-    spine: parts/31-archimedean/31-bg-automorphic.tex
+    sections:
+    - automorphic-forms-adelic
+    - bessel-periods
+    - unitary-groups-upq
+    - discrete-series
+    - pretrace-formula
+    - hilbert-schmidt-frames
+    spine: parts/42-spanning/42-bg-automorphic.tex
   - id: b-moment
     title:
       zh: 二阶矩与张成定理
@@ -714,7 +1083,12 @@ parts:
     intro:
       zh: 本章讲：近等距：一阶矩；Petersson 型二阶矩；少数平移就填满；定理 B 的证明。
       en: 'This chapter covers: Near-isometry: the first moment; A Petersson-type second moment; Few translates fill; The proof of Theorem B.'
-    sections: [near-isometry, second-moment, few-translates-fill, proof-of-theorem-b]
+    sections:
+    - near-isometry
+    - second-moment
+    - few-translates-fill
+    - proof-of-theorem-b
+    spine: parts/42-spanning/43-moment.tex
   - id: b-multiplicities
     title:
       zh: 重数相等
@@ -722,7 +1096,10 @@ parts:
     intro:
       zh: 本章讲：层外的球 Hecke 算子与特征系；\(W_j\) 与 \(Y_{0}\) 上重数相等。
       en: 'This chapter covers: Spherical Hecke operators away from the level; Equal multiplicities on \(W_j\) and \(Y_{0}\).'
-    sections: [hecke-eigensystems-away, equal-multiplicities]
+    sections:
+    - hecke-eigensystems-away
+    - equal-multiplicities
+    spine: parts/42-spanning/44-multiplicities.tex
   - id: b-bessel
     title:
       zh: 实位处的 Bessel 函数
@@ -730,7 +1107,11 @@ parts:
     intro:
       zh: 本章讲：实位处的 Bessel 系统；截断的 Bessel 函数；开胞腔界。
       en: 'This chapter covers: Bessel systems at a real place; Cut Bessel functions; The open cell bound.'
-    sections: [bessel-systems, bessel-cut, open-cell-bound]
+    sections:
+    - bessel-systems
+    - bessel-cut
+    - open-cell-bound
+    spine: parts/42-spanning/45-bessel.tex
   - id: b-unfolding
     title:
       zh: 填充数据与二阶矩的展开
@@ -738,7 +1119,11 @@ parts:
     intro:
       zh: 本章讲：填充数据与填充定理；二阶矩的展开；项、胞与近项。
       en: 'This chapter covers: Filling data and the filling theorem; Unfolding the second moment; Terms, cells and near terms.'
-    sections: [filling-data, unfolding-second-moment, terms-and-cells]
+    sections:
+    - filling-data
+    - unfolding-second-moment
+    - terms-and-cells
+    spine: parts/42-spanning/46-unfolding.tex
   - id: b-remaining
     title:
       zh: 余项
@@ -746,7 +1131,11 @@ parts:
     intro:
       zh: 本章讲：数域上的 Siegel 引理；轨道上的 Schur 检验；余项之和的界。
       en: 'This chapter covers: Siegel''s lemma over number fields; Schur''s test on orbits; A bound for the sum of the remaining terms.'
-    sections: [siegel-lemma-number-fields, schur-test-orbits, remaining-terms-bound]
+    sections:
+    - siegel-lemma-number-fields
+    - schur-test-orbits
+    - remaining-terms-bound
+    spine: parts/42-spanning/47-remaining.tex
   - id: b-mainterm
     title:
       zh: 主项
@@ -754,7 +1143,11 @@ parts:
     intro:
       zh: 本章讲：轨道积分与 Kloosterman 和；单侧 Poisson 求和与全位筛；主项的界。
       en: 'This chapter covers: Orbital integrals as Kloosterman sums; One-sided Poisson summation and the sieve over all places; The main-term bound.'
-    sections: [kloosterman-orbital, global-sieve, energy-estimate]
+    sections:
+    - kloosterman-orbital
+    - global-sieve
+    - energy-estimate
+    spine: parts/42-spanning/48-mainterm.tex
   - id: b-frames
     title:
       zh: 局部带限：一处的两个标架
@@ -762,7 +1155,11 @@ parts:
     intro:
       zh: 本章讲：地板测度与深度；一处的两个标架；局部带限。
       en: 'This chapter covers: Floor measures and depth; Two frames at one place; Local band limits.'
-    sections: [floor-measures-depth, two-frames-one-place, local-band-limits]
+    sections:
+    - floor-measures-depth
+    - two-frames-one-place
+    - local-band-limits
+    spine: parts/42-spanning/49-frames.tex
   - id: b-discrete
     title:
       zh: 大间隙的离散序列
@@ -770,14 +1167,19 @@ parts:
     intro:
       zh: 本章讲：陡参数与 Laplace 方法；周期的下界。
       en: 'This chapter covers: Steep parameters and Laplace''s method; Lower bounds for periods.'
-    sections: [steep-parameters, periods-laplace]
+    sections:
+    - steep-parameters
+    - periods-laplace
+    spine: parts/42-spanning/50-discrete.tex
 - id: part-determinant
   title:
     zh: 下界：行列式与一次提升（定理 C 上）
     en: 'Lower bound: the determinant and one lift (Theorem C, I)'
   intro:
     zh: 定理 C 说：整形式是长的，协体积加两倍指标不小于主量。这一部给出它的解析一半：一次 theta 提升的范数由 Rallis 内积公式给出，交换恒等式把链的范数分解成两两之比，辅助形式与比较算子把这些比值联系到 Hecke L 值；分母由下一部的同余论证控制。
-    en: 'Theorem C says that integral forms are long: the covolume plus twice the index is at least the main amount. This part gives its analytic half: the norm of one theta lift comes from the Rallis inner product formula, the exchange identity factors the norm of the chain into pairwise ratios, and auxiliary forms and the comparison operator relate these ratios to Hecke L-values; the denominators are controlled by the congruences of the next part.'
+    en: 'Theorem C says that integral forms are long: the covolume plus twice the index is at least the main amount. This part gives its analytic half: the norm of one theta lift comes from the Rallis inner
+      product formula, the exchange identity factors the norm of the chain into pairwise ratios, and auxiliary forms and the comparison operator relate these ratios to Hecke L-values; the denominators are
+      controlled by the congruences of the next part.'
   chapters:
   - id: c-bg-siegel-weil
     title:
@@ -787,7 +1189,12 @@ parts:
       zh: 本章讲：Siegel Eisenstein 级数；Siegel–Weil 公式；倍化方法与 Rallis 内积公式；定号酉群之间 theta 提升的存在性。
       en: 'This chapter covers: Siegel Eisenstein series; The Siegel–Weil formula; The doubling method and the Rallis inner product formula; Existence of theta lifts between definite unitary groups.'
     background: true
-    sections: [siegel-eisenstein-series, siegel-weil-formula, rallis-inner-product-formula, theta-lift-nonvanishing]
+    sections:
+    - siegel-eisenstein-series
+    - siegel-weil-formula
+    - rallis-inner-product-formula
+    - theta-lift-nonvanishing
+    spine: parts/51-determinant/51-bg-siegel-weil.tex
   - id: c-onelift
     title:
       zh: 一次提升的范数
@@ -795,7 +1202,10 @@ parts:
     intro:
       zh: 本章讲：提升 \(\Theta_W\)、伴随与范数；单次提升 \(W_j \to V_j\)。
       en: 'This chapter covers: The lift \(\Theta_W\), its adjoint and its norm; The single lifts \(W_j \to V_j\).'
-    sections: [adjoint-theta-lift, single-lift]
+    sections:
+    - adjoint-theta-lift
+    - single-lift
+    spine: parts/51-determinant/52-onelift.tex
   - id: c-exchange
     title:
       zh: 交换恒等式
@@ -803,7 +1213,12 @@ parts:
     intro:
       zh: 本章讲：匹配函数；交换恒等式；一个方格：先升后降与先降后升；显式的实数据。
       en: 'This chapter covers: Matched functions; The exchange identity; One square: up then down against down then up; Explicit real data.'
-    sections: [matched-functions, exchange-identity, one-square, explicit-real-matching]
+    sections:
+    - matched-functions
+    - exchange-identity
+    - one-square
+    - explicit-real-matching
+    spine: parts/51-determinant/53-exchange.tex
   - id: c-chainnorm
     title:
       zh: 链的范数
@@ -811,7 +1226,12 @@ parts:
     intro:
       zh: 本章讲：链的体积分解；提升的三角；有限平方律；Hecke 值之比的模。
       en: 'This chapter covers: The volume of the chain as a product; The triangle of lifts; The finite square law; Moduli of ratios of Hecke values.'
-    sections: [chain-norm-factorisation, triangle-of-lifts, square-law, moduli-of-ratios]
+    sections:
+    - chain-norm-factorisation
+    - triangle-of-lifts
+    - square-law
+    - moduli-of-ratios
+    spine: parts/51-determinant/54-chainnorm.tex
   - id: c-auxiliary
     title:
       zh: 辅助形式
@@ -819,7 +1239,11 @@ parts:
     intro:
       zh: 本章讲：辅助形式；网格、路径与转向；深层的消没。
       en: 'This chapter covers: Auxiliary forms; Grids, paths and turns; Vanishing at the deep level.'
-    sections: [auxiliary-forms, grids-paths-turns, deep-level-vanishing]
+    sections:
+    - auxiliary-forms
+    - grids-paths-turns
+    - deep-level-vanishing
+    spine: parts/51-determinant/55-auxiliary.tex
   - id: c-comparison
     title:
       zh: 比较算子
@@ -827,7 +1251,12 @@ parts:
     intro:
       zh: 本章讲：比较算子 \(P_V\)；三次交换与载体；粘合格；乘积张成。
       en: 'This chapter covers: The comparison operator \(P_V\); Three exchanges and the carrier; Glued lattices; Products span.'
-    sections: [comparison-operator, three-exchanges, glued-lattices, products-span]
+    sections:
+    - comparison-operator
+    - three-exchanges
+    - glued-lattices
+    - products-span
+    spine: parts/51-determinant/56-comparison.tex
   - id: c-falselifts
     title:
       zh: 伪提升与 Hecke 值
@@ -835,7 +1264,11 @@ parts:
     intro:
       zh: 本章讲：伪提升；U(1) 特征的提升与 Hecke L 值；扭与未扭 Hecke 值之比的高度。
       en: 'This chapter covers: False lifts; Lifts of characters of U(1) and Hecke L-values; Heights of ratios of twisted to untwisted Hecke values.'
-    sections: [false-lifts, character-lift-hecke-l, twisted-value-heights]
+    sections:
+    - false-lifts
+    - character-lift-hecke-l
+    - twisted-value-heights
+    spine: parts/51-determinant/57-falselifts.tex
   - id: c-theorem
     title:
       zh: 一次提升的代价与定理 C 的证明
@@ -843,35 +1276,71 @@ parts:
     intro:
       zh: 本章讲：对、分歧对与主对；正则扭族；一次提升的代价；闲置方向；定理 C 的证明。
       en: 'This chapter covers: Pairs, ramified pairs and main pairs; Regular families of twists; The cost of one lift; Idle directions; The proof of Theorem C.'
-    sections: [critical-pairs, regular-families, cost-of-one-lift, idle-directions, proof-of-theorem-c]
+    sections:
+    - critical-pairs
+    - regular-families
+    - cost-of-one-lift
+    - idle-directions
+    - proof-of-theorem-c
+    spine: parts/51-determinant/58-theorem.tex
 - id: part-congruences
   title:
     zh: 下界：同余（定理 C 下）
     en: 'Lower bound: congruences (Theorem C, II)'
   intro:
     zh: 这一部控制定理 C 中的分母。提升的 Galois 表示、一阶的 Ribet 方法与反分圆扭的小 Selmer 群给出同余数的上界；局部损失与晶体类的提升处理 \(\ell\) 之上的位。最后的扭化定理说明正则扭族存在，定理 C 的同余输入到此闭合。
-    en: This part controls the denominators in Theorem C. Galois representations of lifts, Ribet's method to first order and the small Selmer groups of anticyclotomic twists bound the congruence number; the local loss and the lifting of crystalline classes deal with the places above \(\ell\). The final twisting theorem shows that regular families of twists exist, which closes the congruence input of Theorem C.
+    en: This part controls the denominators in Theorem C. Galois representations of lifts, Ribet's method to first order and the small Selmer groups of anticyclotomic twists bound the congruence number;
+      the local loss and the lifting of crystalline classes deal with the places above \(\ell\). The final twisting theorem shows that regular families of twists exist, which closes the congruence input
+      of Theorem C.
   chapters:
   - id: gal-bg-cohomology
     title:
       zh: Galois 上同调、Selmer 群与有限群
       en: Galois cohomology, Selmer groups and finite groups
     intro:
-      zh: 这一章讲这一部要用的 Galois 上同调：射有限群的连续上同调与 Tate 扭 \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\)、\(\mathbb Z_\ell(i+1)\)，膨胀–限制、Shapiro 引理、按特征分解与 Kummer 理论；局部 Tate 对偶、Euler 示性数与不分歧正交性；整体 Euler 示性数与 Poitou–Tate 对偶；以及 Tate–Shafarevich 群。在路线中，Poitou–Tate 对偶把 \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) 的 \(\text{Ш}^1\) 放进 \(H^2(\cdot,\mathbb Z_\ell(i+1))\)，有效有限性界在那里起作用；不分歧正交性与 Poitou–Tate 对偶又是减部的 Bernoulli 界的输入。在 \(\mathbb Q\) 上，奇数次扭的 \(\text{Ш}^1\) 对应分圆域类群的减部，由 Bernoulli 数控制；偶数次扭对应 Vandiver 猜想所说的加部。
-      en: 'This chapter covers the Galois cohomology used in this part: continuous cohomology of profinite groups and the Tate twists \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) and \(\mathbb Z_\ell(i+1)\), inflation–restriction, Shapiro''s lemma, the decomposition by characters and Kummer theory; local Tate duality, the Euler characteristic and unramified orthogonality; the global Euler characteristic and Poitou–Tate duality; and Tate–Shafarevich groups. On the route, Poitou–Tate duality places \(\text{Ш}^1\) of \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) inside \(H^2(\cdot,\mathbb Z_\ell(i+1))\), where the effective finiteness bound applies, and unramified orthogonality together with Poitou–Tate duality is the input of the Bernoulli bound for the minus parts. Over \(\mathbb Q\), \(\text{Ш}^1\) of odd twists corresponds to minus parts of cyclotomic class groups, controlled by Bernoulli numbers, and even twists correspond to the plus parts that Vandiver''s conjecture is about.'
+      zh: 这一章讲这一部要用的 Galois 上同调：射有限群的连续上同调与 Tate 扭 \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\)、\(\mathbb Z_\ell(i+1)\)，膨胀–限制、Shapiro 引理、按特征分解与 Kummer 理论；局部 Tate 对偶、Euler 示性数与不分歧正交性；整体 Euler 示性数与 Poitou–Tate 对偶；以及
+        Tate–Shafarevich 群。在路线中，Poitou–Tate 对偶把 \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) 的 \(\text{Ш}^1\) 放进 \(H^2(\cdot,\mathbb Z_\ell(i+1))\)，有效有限性界在那里起作用；不分歧正交性与 Poitou–Tate 对偶又是减部的 Bernoulli 界的输入。在 \(\mathbb
+        Q\) 上，奇数次扭的 \(\text{Ш}^1\) 对应分圆域类群的减部，由 Bernoulli 数控制；偶数次扭对应 Vandiver 猜想所说的加部。
+      en: 'This chapter covers the Galois cohomology used in this part: continuous cohomology of profinite groups and the Tate twists \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) and \(\mathbb Z_\ell(i+1)\), inflation–restriction,
+        Shapiro''s lemma, the decomposition by characters and Kummer theory; local Tate duality, the Euler characteristic and unramified orthogonality; the global Euler characteristic and Poitou–Tate duality;
+        and Tate–Shafarevich groups. On the route, Poitou–Tate duality places \(\text{Ш}^1\) of \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) inside \(H^2(\cdot,\mathbb Z_\ell(i+1))\), where the effective finiteness
+        bound applies, and unramified orthogonality together with Poitou–Tate duality is the input of the Bernoulli bound for the minus parts. Over \(\mathbb Q\), \(\text{Ш}^1\) of odd twists corresponds
+        to minus parts of cyclotomic class groups, controlled by Bernoulli numbers, and even twists correspond to the plus parts that Vandiver''s conjecture is about.'
     background: true
-    sections: [continuous-group-cohomology, poitou-tate-duality, tate-shafarevich-groups, selmer-groups, euler-systems, minkowski-finite-subgroups]
-    spine: parts/37-galois/37-bg-cohomology.tex
+    sections:
+    - continuous-group-cohomology
+    - poitou-tate-duality
+    - tate-shafarevich-groups
+    - selmer-groups
+    - euler-systems
+    - minkowski-finite-subgroups
+    spine: parts/59-congruences/59-bg-cohomology.tex
   - id: gal-bg-reps
     title:
       zh: Galois 表示与 \(p\) 进 Hodge 理论
       en: Galois representations and p-adic Hodge theory
     intro:
-      zh: 这一章收集 Galois 侧所用的经典理论，深浅以路线用到的程度为准。前三页是语言：Weil–Deligne 表示与 Grothendieck 的单值定理，\(\ell\) 进表示、剩余表示与伪特征，以及 Fontaine 的周期环与 de Rham、晶体、半稳定表示。接着是整的 \(p\) 进 Hodge 理论：Wach 模、棱镜 \(F\) 晶体与 \(p\) 可除群，扭位处的损失界就在这里计算。然后是 \(\mathrm{GL}_n\) 的局部 Langlands 对应与 CM 域上极化尖表示的 Galois 表示，它们是路线的弱局部–整体陈述 (LG) 与部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 的原型。最后三页是形变与 \(R=\mathbb T\)、Ribet 方法与剩余可约的自守性（\(\text{Ш}\) 加部所需输入的经典原型），以及 Kuga–Sato 簇、Hecke 对应与 Eichler–Shimura 关系（几何陈述 (Geo) 的语言）。
-      en: 'This chapter collects the classical theory used on the Galois side, at the depth to which the route uses it. The first three pages are the language: Weil–Deligne representations and Grothendieck''s monodromy theorem; \(\ell\)-adic representations, residual representations and pseudo-characters; and Fontaine''s period rings with de Rham, crystalline and semistable representations. Next comes integral \(p\)-adic Hodge theory: Wach modules, prismatic \(F\)-crystals and \(p\)-divisible groups, where the loss bound at the twisted places is computed. Then the local Langlands correspondence for \(\mathrm{GL}_n\) and the Galois representations of polarised cuspidal representations over CM fields, the models of the weak local–global statement (LG) and the partial local Langlands statement \((\mathrm{LLC}^{-})\) of the route. The last three pages are deformations and \(R=\mathbb T\), Ribet''s method and residually reducible automorphy (the classical prototypes of the inputs of the plus parts of \(\text{Ш}\)), and Kuga–Sato varieties, Hecke correspondences and the Eichler–Shimura relation (the language of the geometric statement (Geo)).'
+      zh: 这一章收集 Galois 侧所用的经典理论，深浅以路线用到的程度为准。前三页是语言：Weil–Deligne 表示与 Grothendieck 的单值定理，\(\ell\) 进表示、剩余表示与伪特征，以及 Fontaine 的周期环与 de Rham、晶体、半稳定表示。接着是整的 \(p\) 进 Hodge 理论：Wach 模、棱镜 \(F\) 晶体与 \(p\) 可除群，扭位处的损失界就在这里计算。然后是
+        \(\mathrm{GL}_n\) 的局部 Langlands 对应与 CM 域上极化尖表示的 Galois 表示，它们是路线的弱局部–整体陈述 (LG) 与部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 的原型。最后三页是形变与 \(R=\mathbb T\)、Ribet 方法与剩余可约的自守性（\(\text{Ш}\) 加部所需输入的经典原型），以及
+        Kuga–Sato 簇、Hecke 对应与 Eichler–Shimura 关系（几何陈述 (Geo) 的语言）。
+      en: 'This chapter collects the classical theory used on the Galois side, at the depth to which the route uses it. The first three pages are the language: Weil–Deligne representations and Grothendieck''s
+        monodromy theorem; \(\ell\)-adic representations, residual representations and pseudo-characters; and Fontaine''s period rings with de Rham, crystalline and semistable representations. Next comes
+        integral \(p\)-adic Hodge theory: Wach modules, prismatic \(F\)-crystals and \(p\)-divisible groups, where the loss bound at the twisted places is computed. Then the local Langlands correspondence
+        for \(\mathrm{GL}_n\) and the Galois representations of polarised cuspidal representations over CM fields, the models of the weak local–global statement (LG) and the partial local Langlands statement
+        \((\mathrm{LLC}^{-})\) of the route. The last three pages are deformations and \(R=\mathbb T\), Ribet''s method and residually reducible automorphy (the classical prototypes of the inputs of the
+        plus parts of \(\text{Ш}\)), and Kuga–Sato varieties, Hecke correspondences and the Eichler–Shimura relation (the language of the geometric statement (Geo)).'
     background: true
-    sections: [regular-algebraic-representations, weil-deligne-representations, l-adic-galois-representations, de-rham-crystalline-semistable, kisin-modules, local-langlands-gln, galois-reps-automorphic, r-equals-t, residually-reducible-automorphy]
-    spine: parts/37-galois/40-bg-reps.tex
+    sections:
+    - regular-algebraic-representations
+    - weil-deligne-representations
+    - l-adic-galois-representations
+    - de-rham-crystalline-semistable
+    - kisin-modules
+    - local-langlands-gln
+    - galois-reps-automorphic
+    - r-equals-t
+    - residually-reducible-automorphy
+    spine: parts/59-congruences/60-bg-reps.tex
   - id: cg-lifts
     title:
       zh: 提升的 Galois 表示
@@ -879,7 +1348,11 @@ parts:
     intro:
       zh: 本章讲：提升设定；主求和项；共轭自对偶表示与坏位。
       en: 'This chapter covers: Lift settings; Main summands; Conjugate self-dual representations and bad places.'
-    sections: [lift-settings, main-summands, conjugate-self-dual]
+    sections:
+    - lift-settings
+    - main-summands
+    - conjugate-self-dual
+    spine: parts/59-congruences/61-lifts.tex
   - id: cg-ribet
     title:
       zh: 一阶的 Ribet 方法
@@ -887,7 +1360,11 @@ parts:
     intro:
       zh: 本章讲：Amitsur 公式与矩阵的 Ribet 方法；离散赋值环上的一阶 Ribet 引理；范数的一阶形变。
       en: 'This chapter covers: Amitsur''s formula and Ribet''s method for matrices; Ribet''s lemma to first order over a DVR; First-order deformations of the norm.'
-    sections: [amitsur-ribet-matrices, ribet-lemma-dvr, first-order-norm]
+    sections:
+    - amitsur-ribet-matrices
+    - ribet-lemma-dvr
+    - first-order-norm
+    spine: parts/59-congruences/62-ribet.tex
   - id: cg-triangles
     title:
       zh: 偶类与辅助位的三角
@@ -895,7 +1372,12 @@ parts:
     intro:
       zh: 本章讲：偶类与奇类；联系；三角中的 Taylor–Wiles 位；Kummer 映射与 Tate 扭的余循环。
       en: 'This chapter covers: Even classes and odd classes; Ties; Taylor–Wiles places in a triangle; Kummer maps and cocycles of Tate twists.'
-    sections: [even-odd-classes, ties, triangle-primes, kummer-maps]
+    sections:
+    - even-odd-classes
+    - ties
+    - triangle-primes
+    - kummer-maps
+    spine: parts/59-congruences/63-triangles.tex
   - id: cg-denominators
     title:
       zh: 分母的界
@@ -903,7 +1385,12 @@ parts:
     intro:
       zh: 本章讲：分母：同余数；Ribet 元；清除界与分母预算；分母的界。
       en: 'This chapter covers: Denominators: a congruence number; Ribet''s element; The clearing bound and the denominator budget; The bound for denominators.'
-    sections: [denominators-congruence, ribet-element, clearing-bound-budget, denominator-bound]
+    sections:
+    - denominators-congruence
+    - ribet-element
+    - clearing-bound-budget
+    - denominator-bound
+    spine: parts/59-congruences/64-denominators.tex
   - id: cg-localloss
     title:
       zh: \(\ell\) 之上的局部损失
@@ -911,7 +1398,10 @@ parts:
     intro:
       zh: 本章讲：\(\ell\) 之上的局部损失；Tate 对偶格的界。
       en: 'This chapter covers: The local loss above \(\ell\); The bound by the Tate dual lattice.'
-    sections: [local-loss, tate-dual-bound]
+    sections:
+    - local-loss
+    - tate-dual-bound
+    spine: parts/59-congruences/65-localloss.tex
   - id: cg-crystalline
     title:
       zh: 晶体类的杯积与提升
@@ -919,7 +1409,12 @@ parts:
     intro:
       zh: 本章讲：Kummer 图；杯积的配对引理；安全移动与切割的指数界；低跳跃很少。
       en: 'This chapter covers: Kummer charts; The pairing lemma for cup products; Safe moves and exponent bounds by cuts; Few low jumps.'
-    sections: [kummer-charts, cup-product-bound, safe-moves, few-low-jumps]
+    sections:
+    - kummer-charts
+    - cup-product-bound
+    - safe-moves
+    - few-low-jumps
+    spine: parts/59-congruences/66-crystalline.tex
   - id: cg-selmer
     title:
       zh: Selmer 数据与下降
@@ -927,7 +1422,11 @@ parts:
     intro:
       zh: 本章讲：Selmer 数据与有联系的 Selmer 群；对偶与计数；下降。
       en: 'This chapter covers: Selmer data and tied Selmer groups; The dual and the count; The descent.'
-    sections: [selmer-data-tied, selmer-count, descent]
+    sections:
+    - selmer-data-tied
+    - selmer-count
+    - descent
+    spine: parts/59-congruences/67-selmer.tex
   - id: cg-twisting
     title:
       zh: 扭化定理与正则扭族的存在
@@ -935,14 +1434,22 @@ parts:
     intro:
       zh: 本章讲：Stickelberger 系统；几乎不更可除的单位根；扭化定理：小 Selmer 群；正则扭族存在。
       en: 'This chapter covers: Stickelberger systems; Roots of unity hardly more divisible; The twisting theorem: small Selmer groups; Regular families of twists exist.'
-    sections: [stickelberger-systems, roots-of-unity-divisibility, twisting-theorem, fit-twists-exist]
+    sections:
+    - stickelberger-systems
+    - roots-of-unity-divisibility
+    - twisting-theorem
+    - fit-twists-exist
+    spine: parts/59-congruences/68-twisting.tex
 - id: part-library
   title:
     zh: 背景库中的已知结果
     en: Known results in the background library
   intro:
     zh: 代码的背景库放 Mathlib 尚缺的已知结果，常常只证够用的弱形式，并用自己的定义。这一部每章对应背景库的一个或两个主题目录，写出陈述、文献出处，以及代码用的是哪一种形式：与文献相同、较弱、一个变体，或者只在这种形式下成立。分圆域并入类域论一章，两个 GL(n) 目录合成一章，p 进比较并入 p 进 Hodge 理论一章。另有一组一般引理（代数、分析、线性代数、测度与数论中的零件），以及一个只调节编译速度的目录，不单独成章。
-    en: 'The background library of the code holds known results that Mathlib lacks, often only in the weak form that suffices and with its own definitions. Each chapter of this part covers one or two topic folders of the library: the statements, where they come from in the literature, and which form the code uses (the same as in the literature, weaker, a variant, or only in this form). Cyclotomic fields are part of the chapter on class field theory, the two GL(n) folders share a chapter, and p-adic comparison is part of the chapter on p-adic Hodge theory. A folder of general lemmas (pieces of algebra, analysis, linear algebra, measure theory and number theory) and a folder that only tunes compilation get no chapter of their own.'
+    en: 'The background library of the code holds known results that Mathlib lacks, often only in the weak form that suffices and with its own definitions. Each chapter of this part covers one or two topic
+      folders of the library: the statements, where they come from in the literature, and which form the code uses (the same as in the literature, weaker, a variant, or only in this form). Cyclotomic fields
+      are part of the chapter on class field theory, the two GL(n) folders share a chapter, and p-adic comparison is part of the chapter on p-adic Hodge theory. A folder of general lemmas (pieces of algebra,
+      analysis, linear algebra, measure theory and number theory) and a folder that only tunes compilation get no chapter of their own.'
   chapters:
   - id: lib-adelic
     title:
@@ -951,7 +1458,13 @@ parts:
     intro:
       zh: 本章讲：Hermite 型的局部–整体原理；尖形式的分析；背景库：阿代尔与自守形式；阿代尔约化理论；简单迹公式的比较。
       en: 'This chapter covers: The local–global principle for Hermitian forms; Analysis of cusp forms; The library: adeles and automorphic forms; Adelic reduction theory; Comparison of simple trace formulas.'
-    sections: [lit-hermitian-hasse-principle, lit-rapid-decay-cusp-forms, adelic-in-lib, adelic-reduction-theory, simple-trace-formula]
+    sections:
+    - lit-hermitian-hasse-principle
+    - lit-rapid-decay-cusp-forms
+    - adelic-in-lib
+    - adelic-reduction-theory
+    - simple-trace-formula
+    spine: parts/69-library/69-adelic.tex
   - id: lib-analytic
     title:
       zh: 解析数论
@@ -959,7 +1472,10 @@ parts:
     intro:
       zh: 本章讲：背景库：解析数论；零点区域与 Tauber 定理。
       en: 'This chapter covers: The library: analytic number theory; A zero-free region and a Tauberian theorem.'
-    sections: [analytic-in-lib, tauberian-in-lib]
+    sections:
+    - analytic-in-lib
+    - tauberian-in-lib
+    spine: parts/69-library/70-analytic.tex
   - id: lib-cm
     title:
       zh: 复乘
@@ -967,15 +1483,36 @@ parts:
     intro:
       zh: 本章讲：虚二次域的复乘；背景库：复乘；CM 曲线形式参数的整性。
       en: 'This chapter covers: Complex multiplication for imaginary quadratic fields; The library: complex multiplication; Integrality of the formal parameter of a CM curve.'
-    sections: [lit-main-theorem-cm-j, cm-in-lib, cm-formal-group-integral]
+    sections:
+    - lit-main-theorem-cm-j
+    - cm-in-lib
+    - cm-formal-group-integral
+    spine: parts/69-library/71-cm.tex
   - id: lib-classfield
     title:
       zh: 类域论、分圆域与 Galois 上同调
       en: Class field theory, cyclotomic fields and Galois cohomology
     intro:
-      zh: 本章讲：Bernoulli 数与 Kummer 同余；分圆域类群的加部与减部；Vandiver 猜想；\(\mathbb Z_p\) 扩张与 Iwasawa 理论；类域论；Hecke L 函数的延拓与函数方程；Chebotarev 定理与 Linnik 定理；Galois 上同调的对偶与 Euler 示性数；Hecke 特征的 \(\ell\) 进实现；背景库：类域论与 Galois 上同调；平凡化余循环的上界；背景库：分圆域；奇类长度的显式界。
-      en: 'This chapter covers: Bernoulli numbers and Kummer congruences; Plus and minus parts of cyclotomic class groups; The Vandiver conjecture; \(\mathbb Z_p\)-extensions and Iwasawa theory; Class field theory; Continuation and functional equations of Hecke L-functions; The Chebotarev and Linnik theorems; Duality and Euler characteristics in Galois cohomology; \(\ell\)-adic realisations of Hecke characters; The library: class field theory and Galois cohomology; An upper bound for trivialised cocycles; The library: cyclotomic fields; An explicit bound for the length of odd classes.'
-    sections: [bernoulli-numbers, cyclotomic-class-groups-plus-minus, vandiver-conjecture, zp-extensions, lit-global-artin-reciprocity, lit-hecke-tate-functional-equation, lit-chebotarev-degree-one, lit-poitou-tate-normalised, lit-hecke-l-adic-characters, classfield-in-lib, greenberg-wiles-counts, cyclotomic-in-lib, odd-class-bound]
+      zh: 本章讲：Bernoulli 数与 Kummer 同余；分圆域类群的加部与减部；Vandiver 猜想；\(\mathbb Z_p\) 扩张与 Iwasawa 理论；类域论；Hecke L 函数的延拓与函数方程；Chebotarev 定理与 Linnik 定理；Galois 上同调的对偶与 Euler 示性数；Hecke 特征的 \(\ell\) 进实现；背景库：类域论与 Galois
+        上同调；平凡化余循环的上界；背景库：分圆域；奇类长度的显式界。
+      en: 'This chapter covers: Bernoulli numbers and Kummer congruences; Plus and minus parts of cyclotomic class groups; The Vandiver conjecture; \(\mathbb Z_p\)-extensions and Iwasawa theory; Class field
+        theory; Continuation and functional equations of Hecke L-functions; The Chebotarev and Linnik theorems; Duality and Euler characteristics in Galois cohomology; \(\ell\)-adic realisations of Hecke
+        characters; The library: class field theory and Galois cohomology; An upper bound for trivialised cocycles; The library: cyclotomic fields; An explicit bound for the length of odd classes.'
+    sections:
+    - bernoulli-numbers
+    - cyclotomic-class-groups-plus-minus
+    - vandiver-conjecture
+    - zp-extensions
+    - lit-global-artin-reciprocity
+    - lit-hecke-tate-functional-equation
+    - lit-chebotarev-degree-one
+    - lit-poitou-tate-normalised
+    - lit-hecke-l-adic-characters
+    - classfield-in-lib
+    - greenberg-wiles-counts
+    - cyclotomic-in-lib
+    - odd-class-bound
+    spine: parts/69-library/72-classfield.tex
   - id: lib-cohomology
     title:
       zh: 概形的上同调
@@ -983,7 +1520,10 @@ parts:
     intro:
       zh: 本章讲：Woods Hole 不动点公式；背景库：概形的上同调。
       en: 'This chapter covers: The Woods Hole fixed point formula; The library: cohomology of schemes.'
-    sections: [woods-hole-fixed-point, cohomology-in-lib]
+    sections:
+    - woods-hole-fixed-point
+    - cohomology-in-lib
+    spine: parts/69-library/73-cohomology.tex
   - id: lib-discrete-series
     title:
       zh: U(p,q) 的离散序列
@@ -991,23 +1531,42 @@ parts:
     intro:
       zh: 本章讲：\(\mathrm U(p,q)\) 的离散序列；背景库：U(p,q) 的离散序列。
       en: 'This chapter covers: Discrete series of \(\mathrm U(p,q)\); The library: discrete series of U(p,q).'
-    sections: [lit-discrete-series-classification, discrete-series-in-lib]
+    sections:
+    - lit-discrete-series-classification
+    - discrete-series-in-lib
+    spine: parts/69-library/74-discrete-series.tex
   - id: lib-gln
     title:
       zh: GL(n)：多项式表示、有限域与局部域
       en: 'GL(n): polynomial representations, finite and local fields'
     intro:
       zh: 本章讲：\(p\) 进一般线性群的光滑表示；片段、Langlands 分类与一般表示；深度零表示与有限群的特征；酉对偶与缓增表示；整的分支映射；背景库：GL(n) 的多项式表示；背景库：有限域与局部域上的 GL(n)；Shintani 下降。
-      en: 'This chapter covers: Smooth representations of \(p\)-adic general linear groups; Segments, the Langlands classification and generic representations; Depth zero and characters of finite groups; The unitary dual and tempered representations; An integral branching map; The library: polynomial representations of GL(n); The library: GL(n) over finite and local fields; Shintani descent.'
-    sections: [smooth-representations, zelevinsky-segments, depth-zero-supercuspidals, lit-unitary-products-irreducible, integral-branching-map, gln-in-lib, local-gl-in-lib, shintani-descent]
+      en: 'This chapter covers: Smooth representations of \(p\)-adic general linear groups; Segments, the Langlands classification and generic representations; Depth zero and characters of finite groups;
+        The unitary dual and tempered representations; An integral branching map; The library: polynomial representations of GL(n); The library: GL(n) over finite and local fields; Shintani descent.'
+    sections:
+    - smooth-representations
+    - zelevinsky-segments
+    - depth-zero-supercuspidals
+    - lit-unitary-products-irreducible
+    - integral-branching-map
+    - gln-in-lib
+    - local-gl-in-lib
+    - shintani-descent
+    spine: parts/69-library/75-gln.tex
   - id: lib-galois-rep
     title:
       zh: Galois 表示
       en: Galois representations
     intro:
       zh: 本章讲：函子性与基变换；极化自守表示的 Galois 表示；背景库：Galois 表示；定酉群特征形式的 Galois 表示。
-      en: 'This chapter covers: Functoriality and base change; Galois representations of polarised automorphic representations; The library: Galois representations; Galois representations of eigenforms on definite unitary groups.'
-    sections: [base-change-unitary-gl, lit-galois-reps-polarised-pairs, galois-rep-in-lib, galois-reps-definite-unitary]
+      en: 'This chapter covers: Functoriality and base change; Galois representations of polarised automorphic representations; The library: Galois representations; Galois representations of eigenforms
+        on definite unitary groups.'
+    sections:
+    - base-change-unitary-gl
+    - lit-galois-reps-polarised-pairs
+    - galois-rep-in-lib
+    - galois-reps-definite-unitary
+    spine: parts/69-library/76-galois-rep.tex
   - id: lib-padic-hodge
     title:
       zh: \(p\) 进 Hodge 理论与比较定理
@@ -1015,23 +1574,42 @@ parts:
     intro:
       zh: 本章讲：\(p\) 进 Hodge 理论；晶体比较定理；背景库：\(p\) 进比较定理；背景库：\(p\) 进 Hodge 理论；晶体表示的极限。
       en: 'This chapter covers: \(p\)-adic Hodge theory; The crystalline comparison theorem; The library: p-adic comparison theorems; The library: p-adic Hodge theory; Limits of crystalline representations.'
-    sections: [lit-de-rham-pst, crystalline-comparison, padic-comparison-in-lib, padic-hodge-in-lib, trace-limit]
+    sections:
+    - lit-de-rham-pst
+    - crystalline-comparison
+    - padic-comparison-in-lib
+    - padic-hodge-in-lib
+    - trace-limit
+    spine: parts/69-library/77-padic-hodge.tex
   - id: lib-shimura
     title:
       zh: 阿贝尔簇的模
       en: Moduli of abelian varieties
     intro:
       zh: 本章讲：阿贝尔簇与阿贝尔概形；Shimura 簇；Kuga–Sato 簇、Hecke 对应与 Eichler–Shimura 关系；阿贝尔概形的形变；背景库：阿贝尔簇的模；分裂位处的同余关系。
-      en: 'This chapter covers: Abelian varieties and abelian schemes; Shimura varieties; Kuga–Sato varieties, Hecke correspondences and the Eichler–Shimura relation; Deformations of abelian schemes; The library: moduli of abelian varieties; The congruence relation at split places.'
-    sections: [abelian-varieties, shimura-varieties, kuga-sato-varieties, lit-grothendieck-deformation, shimura-in-lib, congruence-relation]
+      en: 'This chapter covers: Abelian varieties and abelian schemes; Shimura varieties; Kuga–Sato varieties, Hecke correspondences and the Eichler–Shimura relation; Deformations of abelian schemes; The
+        library: moduli of abelian varieties; The congruence relation at split places.'
+    sections:
+    - abelian-varieties
+    - shimura-varieties
+    - kuga-sato-varieties
+    - lit-grothendieck-deformation
+    - shimura-in-lib
+    - congruence-relation
+    spine: parts/69-library/78-shimura.tex
   - id: lib-siegel-weil
     title:
       zh: Siegel–Weil 与 Rallis 公式
       en: The Siegel–Weil and Rallis formulas
     intro:
       zh: 本章讲：Siegel–Weil 公式、倍化方法与 Rallis 内积公式；背景库：Siegel–Weil 与 Rallis 公式；锐数据的 Rallis 内积公式。
-      en: 'This chapter covers: The Siegel–Weil formula, the doubling method and the Rallis inner product formula; The library: the Siegel–Weil and Rallis formulas; The Rallis inner product formula for sharp data.'
-    sections: [lit-siegel-weil-convergent, siegel-weil-in-lib, rallis-sharp-data]
+      en: 'This chapter covers: The Siegel–Weil formula, the doubling method and the Rallis inner product formula; The library: the Siegel–Weil and Rallis formulas; The Rallis inner product formula for
+        sharp data.'
+    sections:
+    - lit-siegel-weil-convergent
+    - siegel-weil-in-lib
+    - rallis-sharp-data
+    spine: parts/69-library/79-siegel-weil.tex
   - id: lib-weil
     title:
       zh: Weil 表示与 theta 提升
@@ -1039,14 +1617,20 @@ parts:
     intro:
       zh: 本章讲：Weil 表示与 Howe 对偶；背景库：Weil 表示与 theta 提升；theta 核的快速衰减；周期在 theta 提升下的展开。
       en: 'This chapter covers: The Weil representation and Howe duality; The library: the Weil representation and theta lifts; Rapid decay of theta kernels; Unfolding periods under theta lifts.'
-    sections: [lit-metaplectic-representation, weil-in-lib, kernel-decay, periods-unfolding]
+    sections:
+    - lit-metaplectic-representation
+    - weil-in-lib
+    - kernel-decay
+    - periods-unfolding
+    spine: parts/69-library/80-weil.tex
 - id: part-formalization
   title:
     zh: 这份形式化
     en: This formalisation
   intro:
     zh: 这一部讲书中所讲的 Lean 代码本身：它声称证明了什么，五条最终陈述怎样读，它与紧凑版及原始归档的关系，以及读懂这些陈述所需的最少的 Lean 知识。机器检查只在第一章集中交代，全部引用他人的记录；数学论证尚无经同行审阅的书面证明。
-    en: 'This part is about the Lean code the book explains: what it claims to prove, how to read the five final statements, how it relates to the compact edition and to the original archive, and the least Lean one needs to read these statements. Machine checking is reported in the first chapter only, citing the records of others; the mathematical argument has no peer-reviewed written proof yet.'
+    en: 'This part is about the Lean code the book explains: what it claims to prove, how to read the five final statements, how it relates to the compact edition and to the original archive, and the least
+      Lean one needs to read these statements. Machine checking is reported in the first chapter only, citing the records of others; the mathematical argument has no peer-reviewed written proof yet.'
   chapters:
   - id: g-claim
     title:
@@ -1054,19 +1638,36 @@ parts:
       en: This formalisation and the community's checks
     intro:
       zh: 本章讲：声称的定理（RH 与 Dirichlet GRH）；一次构建能证明什么；没有经人审阅的自然语言证明；四问：陈述、编译、所证、内核漏洞；社区的核验。
-      en: 'This chapter covers: The claimed theorem (RH and Dirichlet GRH); What a build would and would not establish; No reviewed natural-language proof; The four questions: statement, compilation, what is proved, kernel bugs; The community''s checks.'
-    sections: [claimed-theorem, what-a-build-establishes, no-human-proof, buzzard-four-questions, community-checks]
-    spine: parts/68-event/68-claim.tex
+      en: 'This chapter covers: The claimed theorem (RH and Dirichlet GRH); What a build would and would not establish; No reviewed natural-language proof; The four questions: statement, compilation, what
+        is proved, kernel bugs; The community''s checks.'
+    sections:
+    - claimed-theorem
+    - what-a-build-establishes
+    - no-human-proof
+    - buzzard-four-questions
+    - community-checks
+    spine: parts/81-formalization/81-claim.tex
   - id: s-statements
     title:
       zh: 五条最终陈述
       en: The five final statements
     guide: final-statements
     intro:
-      zh: 开发的出口是 `Main.lean` 中的五个定理，它们只用 Mathlib 的 `riemannZeta` 与 `DirichletCharacter.LFunction`，没有替换名字，也没有额外的假设。这一章逐条把它们读成数学：黎曼猜想的两种写法 (S1)，对一切 Dirichlet 特征的半平面非零 (S2)（它字面上就是深部陈述 \((\mathrm{ZF}\ast)\)），对一切特征与对本原特征的临界线 (S3)、(S4)；然后读写出它们的两个源文件，并说明 \(\zeta(1)\) 的约定值、模 1 的 \(L\) 函数等边界情形为什么不改变陈述的数学含义。从 (S2) 推出其余各条的末端推导由本书认证；每条陈述作为整个开发的定理只有第三方的机器检查。
-      en: 'The exits of the development are the five theorems of `Main.lean`; they use only Mathlib''s `riemannZeta` and `DirichletCharacter.LFunction`, with no name swapped and no extra hypothesis. This chapter reads them one by one as mathematics: two forms of the Riemann Hypothesis (S1), half-plane non-vanishing for all Dirichlet characters (S2) (literally the deep statement \((\mathrm{ZF}\ast)\)), and the critical line for all characters and for primitive characters (S3), (S4); it then reads the two source files that state them, and explains why boundary cases such as the conventional value of \(\zeta(1)\) and the L-function modulo 1 do not change the mathematical meaning of the statements. The endgame deriving the others from (S2) is certified by this book; as theorems of the whole development, the statements have only third-party machine checks.'
-    sections: [final-statement-rh, final-statement-nonvanishing, final-statement-critical-line-all, final-statement-critical-line-primitive, main-file, statement-conventions]
-    spine: parts/68-event/69-statements.tex
+      zh: 开发的出口是 `Main.lean` 中的五个定理，它们只用 Mathlib 的 `riemannZeta` 与 `DirichletCharacter.LFunction`，没有替换名字，也没有额外的假设。这一章逐条把它们读成数学：黎曼猜想的两种写法 (S1)，对一切 Dirichlet 特征的半平面非零 (S2)（它字面上就是深部陈述 \((\mathrm{ZF}\ast)\)），对一切特征与对本原特征的临界线
+        (S3)、(S4)；然后读写出它们的两个源文件，并说明 \(\zeta(1)\) 的约定值、模 1 的 \(L\) 函数等边界情形为什么不改变陈述的数学含义。从 (S2) 推出其余各条的末端推导由本书认证；每条陈述作为整个开发的定理只有第三方的机器检查。
+      en: 'The exits of the development are the five theorems of `Main.lean`; they use only Mathlib''s `riemannZeta` and `DirichletCharacter.LFunction`, with no name swapped and no extra hypothesis. This
+        chapter reads them one by one as mathematics: two forms of the Riemann Hypothesis (S1), half-plane non-vanishing for all Dirichlet characters (S2) (literally the deep statement \((\mathrm{ZF}\ast)\)),
+        and the critical line for all characters and for primitive characters (S3), (S4); it then reads the two source files that state them, and explains why boundary cases such as the conventional value
+        of \(\zeta(1)\) and the L-function modulo 1 do not change the mathematical meaning of the statements. The endgame deriving the others from (S2) is certified by this book; as theorems of the whole
+        development, the statements have only third-party machine checks.'
+    sections:
+    - final-statement-rh
+    - final-statement-nonvanishing
+    - final-statement-critical-line-all
+    - final-statement-critical-line-primitive
+    - main-file
+    - statement-conventions
+    spine: parts/81-formalization/82-statements.tex
   - id: f-versions
     title:
       zh: 两个版本与原始路线
@@ -1075,7 +1676,11 @@ parts:
     intro:
       zh: 本章讲：工具链与 Mathlib 版本；原始归档、紧凑版与展开版；社区仓库与名字漂移。
       en: 'This chapter covers: Toolchain and Mathlib version; The original archive, the compact and the readable edition; The community repository and drifting names.'
-    sections: [toolchain-mathlib-pin, three-editions, community-repo-drift]
+    sections:
+    - toolchain-mathlib-pin
+    - three-editions
+    - community-repo-drift
+    spine: parts/81-formalization/83-versions.tex
   - id: s-bg-lean
     title:
       zh: 读 Lean 陈述所需的最少知识
@@ -1083,9 +1688,27 @@ parts:
     guide: lean-reading
     intro:
       zh: 这一章讲读懂最终陈述与末端推导的认证所需的最少的 Lean：依赖类型论与“命题即类型”、Lean 4 与它的内核、三条标准公理、环境与导入闭包，Mathlib 中的 \(\zeta\)、Dirichlet \(L\) 函数与 `RiemannHypothesis`（包括约定值），以及 `lean4export` 导出与 comparator 怎样逐个常量地比对陈述。内核只保证证明了所写的陈述；陈述是否就是想要的数学命题，要另行审查。
-      en: 'This chapter gives the least Lean needed to read the final statements and the certification of the endgame: dependent type theory and propositions as types, Lean 4 and its kernel, the three standard axioms, environments and import closures, \(\zeta\), Dirichlet L-functions and `RiemannHypothesis` in Mathlib (conventional values included), and how the `lean4export` export and the comparator compare statements constant by constant. The kernel guarantees only that the written statement is proved; whether that statement is the intended mathematical proposition needs a separate review.'
-    sections: [dependent-type-theory, propositions-as-types, lean-4, lean-kernel, standard-axioms, mathlib, mathlib-junk-values, mathlib-riemann-zeta, mathlib-riemann-hypothesis, mathlib-dirichlet-l-function, mathlib-dirichlet-continuation, statement-faithfulness, print-axioms, global-settings, reading-conventions, library-conventions]
-    spine: parts/68-event/71-bg-lean.tex
+      en: 'This chapter gives the least Lean needed to read the final statements and the certification of the endgame: dependent type theory and propositions as types, Lean 4 and its kernel, the three standard
+        axioms, environments and import closures, \(\zeta\), Dirichlet L-functions and `RiemannHypothesis` in Mathlib (conventional values included), and how the `lean4export` export and the comparator
+        compare statements constant by constant. The kernel guarantees only that the written statement is proved; whether that statement is the intended mathematical proposition needs a separate review.'
+    sections:
+    - dependent-type-theory
+    - propositions-as-types
+    - lean-4
+    - lean-kernel
+    - standard-axioms
+    - mathlib
+    - mathlib-junk-values
+    - mathlib-riemann-zeta
+    - mathlib-riemann-hypothesis
+    - mathlib-dirichlet-l-function
+    - mathlib-dirichlet-continuation
+    - statement-faithfulness
+    - print-axioms
+    - global-settings
+    - reading-conventions
+    - library-conventions
+    spine: parts/81-formalization/84-bg-lean.tex
 - id: part-appendix
   title:
     zh: 附录
@@ -1093,7 +1716,8 @@ parts:
   appendix: true
   intro:
     zh: 附录 A 是符号速查；附录 B 是主线文本的陈述与代码声明的对应表；附录 C 对照各份文本，并列出它们与代码不一致的地方；附录 D 说明原始路线存档在哪里。
-    en: Appendix A is a lookup of the symbols; Appendix B matches the statements of the main-line text with the declarations of the code; Appendix C compares the texts and lists where they differ from the code; Appendix D says where the original route is archived.
+    en: Appendix A is a lookup of the symbols; Appendix B matches the statements of the main-line text with the declarations of the code; Appendix C compares the texts and lists where they differ from the
+      code; Appendix D says where the original route is archived.
   chapters:
   - id: ap-symbols
     title:
@@ -1102,7 +1726,9 @@ parts:
     intro:
       zh: 本章讲：符号速查。
       en: 'This chapter covers: Symbol lookup.'
-    sections: [symbol-table]
+    sections:
+    - symbol-table
+    spine: parts/99-appendices/A-symbols.tex
   - id: ap-anchors
     title:
       zh: 陈述与声明的对应表
@@ -1110,7 +1736,9 @@ parts:
     intro:
       zh: 本章讲：正文与 Lean 声明的对照表。
       en: 'This chapter covers: The table of correspondences between the text and Lean.'
-    sections: [lean-correspondence]
+    sections:
+    - lean-correspondence
+    spine: parts/99-appendices/B-anchors.tex
   - id: ap-comparison
     title:
       zh: 各文本的对照与分歧
@@ -1118,8 +1746,11 @@ parts:
     intro:
       zh: 本章讲：端到端的文字重构；分歧记录：手稿、导读与代码；对照文本。
       en: 'This chapter covers: An end-to-end written reconstruction; The divergence log: manuscript, expositions and code; The comparison texts.'
-    sections: [mainline-text, divergence-table, comparison-texts]
-    spine: parts/99-appendices/B-comparison.tex
+    sections:
+    - mainline-text
+    - divergence-table
+    - comparison-texts
+    spine: parts/99-appendices/C-comparison.tex
   - id: ap-original
     title:
       zh: 原始路线
@@ -1127,7 +1758,10 @@ parts:
     intro:
       zh: 本章讲：原始路线。
       en: 'This chapter covers: The original route.'
-    sections: [original-route]
+    sections:
+    - original-route
+    spine: parts/99-appendices/D-original.tex
+
 aliases:
   a-bg-arakelov: a-bg-automorphic
   a-bg-shimura: lib-shimura
