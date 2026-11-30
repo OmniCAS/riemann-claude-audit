@@ -1,6 +1,6 @@
 ## Definition
 
-Let \(\overline E\) be a Hermitian vector bundle of rank \(r\) over a number field \(K\) ([[hermitian-vector-bundles]]). Choose \(s_1,\dots,s_r\in E\) forming a \(K\)-basis of \(E_K=E\otimes K\). The **Arakelov degree** of \(\overline E\) is
+Let \(\overline E\) be a Hermitian vector bundle of rank \(r\) over a number field \(K\) ([[hermitian-lattices]]). Choose \(s_1,\dots,s_r\in E\) forming a \(K\)-basis of \(E_K=E\otimes K\). The **Arakelov degree** of \(\overline E\) is
 \[
 \widehat{\deg}\,\overline E=\log\#\bigl(E/(\mathcal O_Ks_1+\dots+\mathcal O_Ks_r)\bigr)-\sum_{\sigma\colon K\to\mathbb C}\log\|s_1\wedge\dots\wedge s_r\|_\sigma ,
 \]
@@ -42,20 +42,14 @@ Restriction of scalars: for \(K=\mathbb Q(\sqrt{-7})\), \(\pi_*\overline{\mathca
 
 ## Role in this problem
 
-The route's normalisation. The route works over a totally complex field \(K\) and places lattices in \(\bigoplus_v\mathbb C^r\) through a realisation \(\rho\) that takes one embedding for each complex place \(v\): \(\|\rho(x)\|^2=\sum_v\|x\|_v^2=\tfrac12\sum_\sigma\|x\|_\sigma^2\). So \(\rho(E)\) is \(\pi_*\overline E\) scaled down by \(\sqrt2\), and by (b) and (e),
+The main line does not use the Arakelov degree by name; it uses two numbers instead: a bound \(c\) for the logarithm of the Gram determinant of a family at every conjugate (the code calls it the covolume), and the valuation \(\delta\) of the determinant of a matrix that makes the family integral (the index). They are related to the degree as follows. Let \(F\) be a number field such that complex conjugation commutes with every embedding of \(F\), let \(G\) be a positive definite integral symmetric matrix, let \(v_1,\dots,v_n\in F^N\) be linearly independent, and let \(\overline S\) be \(S=\bigoplus_i\mathcal O_Fv_i\) with \(\|x\|_\sigma^2={}^t\overline{\sigma x}\,G\,\sigma x\). By definition \(\widehat{\deg}\,\overline S=-\tfrac12\sum_\sigma\log\operatorname{Gram}(\sigma v)\). The proof of Theorem 1 (b) in [[gram-determinant-squeeze]] gives \(\sum_\sigma\log\operatorname{Gram}(\sigma v)\ge-2[F:\mathbb Q]\,\delta\), that is,
 \[
-\frac{\widehat{\deg}\,\rho(E)}{rn_K}=\frac{\widehat{\deg}\,\overline E}{rn_K}-\frac{\log|d_K|}{2n_K}+\frac{\log2}2 .
+\frac{\widehat{\deg}\,\overline S}{[F:\mathbb Q]}\le\delta ,
 \]
-The route's normalised slope \(\mu=2\cdot\widehat{\deg}\,\rho(E)/(rn_K)-\log2+\log|d_K|/n_K\) is therefore exactly \(2\widehat{\deg}\,\overline E/(n_Kr)\), twice Bost's normalised slope ([[normalised-slopes]]). The "height" of a lattice used by the route is the product over the complex places of the Gram determinants divided by the index, which is exactly \(e^{-\widehat{\deg}\,\overline E}\) and carries no factor \(2\); the route's slope is \(\mu=-\log(\text{height})/(|P|\,r)\), where \(|P|=n_K/2\) is the number of complex places. Dividing by the number of places instead of the number \(n_K\) of embeddings is where the factor two comes from.
-
-Contributions of finite places. By (d), the route's slope of \(\mathfrak p^{-k}E\) is larger by \(2k\log N(\mathfrak p)/n_K\); dividing by \(p^y\) at a place \(w\) above \(p\) with ramification index \(e_w\), that is multiplying by \(\mathfrak p_w^{-e_wy}\), raises the slope by \(2e_wy\log N(\mathfrak p_w)/n_K\). This is the local term \(\sigma(w,y)\) of the accounting ([[seven-inequalities]]). If \(N_u=\prod_w\mathfrak p_w^{-k_w}\Lambda_u\), where \(\Lambda_u\) is a sublattice of the same rank of a base lattice \(M\) and \(\operatorname{len}_u(w)\) is the length of \(M/\Lambda_u\) at \(w\), that is, the length of its localisation at \(w\) as an \(\mathcal O_{K,w}\)-module, so that \(\#(M/\Lambda_u)=\prod_wN(\mathfrak p_w)^{\operatorname{len}_u(w)}\) ([[smith-normal-form]]), then
-\[
-\mu(N_u)=\mu(M)+\sum_w\frac{2\log N(\mathfrak p_w)}{n_K}\Bigl(k_w-\frac{\operatorname{len}_u(w)}{\operatorname{rk}M}\Bigr),
-\]
-which is the starting point of inequality (A2): the divisibility of the lifts is put into the lattice \(N_u\), where it becomes an increase of slope ([[slope-modification-finite-places]]).
+the normalised degree is at most the index; with \(\operatorname{Gram}(\sigma v)\le e^c\) this is \(c+2\delta\ge0\). With index \(0\) it says that submodules of an integral hermitian lattice have non-positive degree (Proposition (b) of [[hermitian-lattices]]). The main line does not write it as a degree because at each prime \(\ell\) it reads integrality through another twist, and the twisted and untwisted maps do not give metrics on one and the same module ([[twist-for-each-prime]]).
 
 ## Sources
 
-- Bost 1996; Gaudron 2008; Bost 2020 (Arakelov degree, additivity, duality and restriction of scalars); Neukirch 1999 (metrised modules and their degrees).
-- paper-adriazola-route §4.3 (the local terms \(\sigma(w,y)\)), §4.5, (4.14)–(4.15) (the lattice modified at finite places and the degree formula).
-- alpoge-lean-archive: `src/Formalism/HarderNarasimhan/StatementPl.lean` (`ht`, `size`, `muDef`, `SizeMu`, `HtGram`, `RescaleCovol`).
+- Bost 1996; Gaudron 2008; Bost 2020 (the Arakelov degree, additivity, duality and restriction of scalars); Neukirch 1999 (metrised modules and their degrees).
+- The code of the main line has no Arakelov degree; what is compared above is `New.TwistedLattice.CovolumeLe`, `New.TwistedLattice.IndexLe` and `New.TwistedLattice.covolume_add_index_nonneg` (in `New/Reduction/Lattices/TwistedLattice.lean`, commit `72fead10`).
+- Liu, *The Rhythm of Primes*, §7.3, Definition 7.8 and Corollary 7.13, pp. 26–27.

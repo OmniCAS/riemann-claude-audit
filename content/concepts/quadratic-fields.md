@@ -26,10 +26,11 @@
 
 ## 在本问题中的作用
 
-证明路线的基本域是 \(K_0=\mathbb Q(\sqrt{-d})\)，\(d>3\) 是模 \(4\) 余 \(3\) 的素数。这时 \(-d\equiv1\pmod4\) 是基本判别式，\(\mathcal O_{K_0}=\mathbb Z\bigl[\tfrac{1+\sqrt{-d}}2\bigr]\)，单位只有 \(\pm1\)，唯一分歧的素数是 \(d\)（构造中实际取 \(d\equiv7\pmod{16}\)）。素数 \(p\) 在 \(K_0\) 中惯性时，\(p\mathcal O_{K_0}\) 是素理想，\(\mathcal O_{K_0}\otimes\mathbb Z_p\) 是 \(\mathbb Z_p\) 的非分歧二次扩张的整数环，复共轭在剩余域 \(\mathbb F_{p^2}\) 上诱导 Frobenius；提升的可除性正是在这些素数上得到的（[[inert-prime-credit]]、[[formal-groups-height]]）。以 \(\mathcal O_{K_0}\) 为复乘的椭圆曲线有 \(h(-d)\) 条，它们周期的类平均由 Chowla–Selberg 公式给出，是阿基米德侧的主项（[[chowla-selberg-formula]]、[[cm-mean-period]]）。宿主域同时含有 \(\sqrt{-d}\) 与另一个辅助素数 \(q\equiv3\pmod4\) 的 \(\sqrt{-q}\)（[[sha-window-bound-v]]）。
+证明路线的基本域是 \(K=\mathbb Q(\sqrt{-d})\)，\(d\) 是满足 \(d\equiv q_0/2-1\pmod{q_0}\) 的素数，\(18480\mid q_0\)（[[sizes-of-data]]）。由 \(16\mid q_0\) 得 \(d\equiv7\pmod8\)，所以 \(-d\equiv1\pmod8\) 是基本判别式，\(\mathcal O_K=\mathbb Z\bigl[\tfrac{1+\sqrt{-d}}2\bigr]\)，差分是 \((\sqrt{-d})\)，单位只有 \(\pm1\)，唯一分歧的素数是 \(d\)，而 \(2\) 分裂。\(K\) 的二次特征 \(\chi_K\) 就是 Legendre 符号 \((\cdot/d)\)（[[quadratic-reciprocity]]）。素数和的权 \(1-\chi_K(n)\) 只在不分裂的素数（即惰性的素数与 \(d\)）的幂处不为零；整除 \(q_0\) 的素数都在 \(K\) 中分裂，所以不分裂的素数都不小于 \(13\)（[[one-sided-criterion]]、[[total-remainder]]）。数据中的素数 \(p_0,p_1\equiv1\pmod{q_2^2}\) 在 \(K\) 中分裂，类群上的鸽笼论证使 \(M=p_0p_1\) 成为 \(\mathcal O_K\) 中一个元素的范数 \(\pi_M\bar\pi_M\)（[[existence-of-data]]）。以 \(\mathcal O_K\) 为复乘的椭圆曲线的周期经 Chowla–Selberg 公式进入数 \(\Omega\)（[[chowla-selberg-formula]]）。
 
 ## 出处
 
 - Ireland–Rosen 1990；Neukirch 1999（二次域的整数环、判别式与单位）。
 - Cox 1989（二元二次型、理想类与复乘）；Cohen 1993（约化型与类数的计算）。
-- paper-adriazola-route §4.3（惰性素数的类与 \(\frac{L'}{L}(1,\chi)\)）。
+- Lean，在提交 `72fead10` 处对照，文件 `Lib/General/NumberTheory/ImaginaryQuadraticField.lean`：`New.QuadField`（\(K\)，二次 CM 域）、`New.QuadField.different_eq_span_and_adjoin_betaK`（\(d\equiv7\pmod8\) 时 \(\mathcal O_K=\mathbb Z[\tfrac{1+\sqrt{-d}}2]\)，差分为 \((\sqrt{-d})\)）、`New.QuadField.q_eq_iff_chiK_ne_neg_one` 与 `New.QuadField.prime_inert_or_eq_mul`（分解律）、`New.chiK`；`New.Parameters.chiK_eq_one_of_dvd` 与 `New.Parameters.thirteen_le_of_chiK_ne_one`（在 `New/Reduction/Data/FieldsAndPlaces.lean`）；`New.Parameters.exists_prime_pair_norm`（在 `New/Reduction/Data/Existence.lean`）。
+- Liu，*The Rhythm of Primes*，§8.1，定义 8.1 与引理 8.2，第 28–29 页；§8.5，引理 8.12，第 33 页。

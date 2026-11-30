@@ -26,11 +26,11 @@
 
 ## 在本问题中的作用
 
-Euclid 格是数域取 \(\mathbb Q\) 时的 Hermite 向量丛（[[hermitian-vector-bundles]]），整数上的斜率不等式就在这个情形下陈述和证明（[[bost-slope-inequality]]）。这条路线对一般数域上的格也通过 Euclid 格来度量：一个 \(\mathcal O_K\) 格经各复位上的框架实现为 \(\bigoplus_v\mathbb C^n\) 中的 Euclid 格，协体积、次数与斜率都在实现上计算（[[bost-slope-inequality]]）。这些量只对离散的子群，也就是真正的格，才有意义（比较上面的 \(\mathbb Z+\mathbb Z\sqrt2\)）。格的 theta 级数见[[theta-series]]。
+主线在定理 B 的余项估计中直接用到 Euclid 格。一个类的格 \(\Lambda\cap X_0\) 中的向量组，经 \(E\) 在各复位的嵌入放进这些复位的乘积，构成一个 Euclid 格；它的任意两点的实内积是整数，所以这个格是整的，Gram 行列式是正整数，协体积至少为 \(1\)；轨道上的 Schur 检验用它数格点（[[schur-test-orbits]]、[[remaining-terms-bound]]）。同一处的计数还用到 \(\mathcal O_E\) 在 Minkowski 空间中的离散性，形式是：各无穷位上绝对值都小于 \(1\) 的代数整数为 \(0\)（[[places-completions]]）。Gram 行列式两边估计中的“协体积”是一族向量的 Gram 行列式的对数，并不要求这族向量张成一个离散子群；离散性在那里由整性与乘积公式代替（[[gram-determinant-squeeze]]）。上面 Hilbert 矩阵的例子是这一机制在 \(\mathbb Q\) 上的原型（[[chebyshev-erdos-divisibility]]、[[bost-slope-inequality]]）。
 
 ## 出处
 
 - Cassels 1959；Conway–Sloane 1999（格、Gram 矩阵、六角格）；Bost 2020（Euclid 格作为 \(\operatorname{Spec}\mathbb Z\) 上的 Hermite 向量丛）。
 - Mathlib：`IsZLattice`、`ZLattice.covolume`。
-- paper-adriazola-route §3.2（Euclid 格与整数上的斜率不等式）、§3.3（多项式格与 Hilbert 矩阵）。
-- alpoge-lean-archive：`src/Formalism/LatticeSlopes/Statement.lean`（`covol`：不离散时取 \(0\)）。
+- Lean，在提交 `72fead10` 处对照，文件 `New/Spanning/RemainingTerms/ColumnLattice.lean`：`New.Filling.columnLattice`、`New.Filling.exists_isAddFundamentalDomain_columnLattice`、`New.Filling.isIntegral_conjTranspose_mul` 与 `New.Filling.exists_int_eq_sum_re`（实内积为整数），用于 `New/Spanning/RemainingTerms/SchurOrbit.lean`；`New.eq_zero_of_forall_norm_lt_one`（在 `Lib/General/NumberTheory/SUnitsAndClassNumber.lean`，用于 `New/Spanning/RemainingTerms/Box.lean` 与 `New/Spanning/Unfolding/Packing.lean`）。
+- Liu，*The Rhythm of Primes*，§27.2，引理 27.7 与定理 27.10，第 198–201 页。

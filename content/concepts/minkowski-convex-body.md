@@ -44,10 +44,11 @@ N(\mathfrak a)\le\Bigl(\frac4\pi\Bigr)^{r_2}\frac{n!}{n^n}\sqrt{|d_K|}.
 
 ## 在本问题中的作用
 
-Minkowski 定理把“协体积小”变成“有短向量”，推论 2 则反过来用“没有短向量”控制最大斜率。这条路线在数域上证明了推论 2 的上界的一个形式：若 \(\mathcal O_K\) 格中每个非零向量在各复位上的范数的几何平均不小于 \(e^{-a}\)，则它的最大斜率（按路线的规范化）至多是 \(2a+\log\operatorname{rk}+\log|d_K|/n_K\)；系数 \(2\) 来自路线斜率是经典斜率的两倍，判别式项来自 \(\mathcal O_K\) 本身的协体积（[[normalised-slopes]]、[[discriminant-different]]）。框架定理中的分散 \(u_*\) 由源格最大斜率的这类上界控制（[[frame-theorem]]）。阿基米德侧的论证也用凸体定理寻找短向量（[[successive-minima]]）。
+主线在三处用到 Minkowski 的论证。其一，类数：推论 3 的 Minkowski 界加上对范数有界的理想的计数，给出次数为 \(n\)、判别式为 \(d\) 的数域的类数至多为 \((2^n|d|)^{n+1}\)；对 \(E\)，\(n=2f\)，\(|d_E|=\mathrm{rd}_E^{\,2f}\)，得 \(\log h_E\le x^{30}\)（[[sizes-of-data]]、[[dirichlet-unit-theorem]]）。其二，短基：设正整数 \(N\) 属于 \(E\) 的差分。在标准 Hermite 格的亏格中，每个格都有一组基，它的坐标在各共轭处的绝对值至多为 \(6N(fn)^2\)；证明用 Minkowski 定理给出的短向量与转移定理（[[dual-lattice]]）。由此得到短形式张成源形式，以及亏格中类数的显式界（[[short-forms-span]]）。其三，定理 B 的余项估计用阿代尔形式的 Minkowski 第一、第二定理，由第二定理得到数域上的 Siegel 引理（[[successive-minima]]、[[siegel-lemma-number-fields]]）。
 
 ## 出处
 
 - Cassels 1959；Neukirch 1999（凸体定理、Minkowski 界、判别式大于 \(1\)）。
 - Mathlib：`MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure`、`NumberField.abs_discr_gt_two`。
-- alpoge-lean-archive：`src/Formalism/LatticeSlopes/Statement.lean`（`MuMaxLeMin`：推论 2 的上界）；`src/Formalism/MeanHeightDescent/MuMaxMinkowski.lean`（`MuMaxMinkowski`：数域上的形式）。
+- Lean，在提交 `72fead10` 处对照：`New.minkowski_bound_le_two_pow_mul_discr` 与 `New.classNumber_le`（在 `Lib/General/NumberTheory/SUnitsAndClassNumber.lean`，由 Mathlib 的 Minkowski 界得到），`New.Data.log_classNumber_le`（在 `New/Reduction/Data/Sizes.lean`）；`New.minkowski_pow_le_abs_det`、`New.weak_transference`、`New.Space.exists_short_basis` 与 `New.Space.exists_short_basis_stdSpace`（在 `Lib/Adelic/Reduction/FirstMinimumShortBases.lean`），用于 `New/UpperBound/Size/ShortColumns.lean` 与 `New/UpperBound/Size/ClassCount.lean`（`New.Space.card_stdClasses_le`）；`New.minkowski_first` 与 `New.Core.minkowski_second_theorem`（在 `Lib/Adelic/Reduction/MinkowskiTheorems.lean`），用于 `New/Spanning/RemainingTerms/SiegelLemma.lean`。
+- Liu，*The Rhythm of Primes*，§8.4，命题 8.9，第 32 页；§20.1，命题 20.1，第 137 页；§27.1，命题 27.3，第 195 页。

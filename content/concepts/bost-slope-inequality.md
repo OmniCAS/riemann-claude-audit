@@ -37,7 +37,7 @@
 
 ## 数域上
 
-在数域 \(K\) 的整数环 \(\mathcal O_K\) 上，格换成 Hermite 向量丛 \(\bar E\)（[[hermitian-vector-bundles]]），次数按 \([K:\mathbb Q]\) 规范化，范数的对数换成 \(K\) 线性映射 \(\varphi\colon E_K\to F_K\) 的**高度**
+在数域 \(K\) 的整数环 \(\mathcal O_K\) 上，格换成 Hermite 向量丛 \(\bar E\)（[[hermitian-lattices]]），次数按 \([K:\mathbb Q]\) 规范化，范数的对数换成 \(K\) 线性映射 \(\varphi\colon E_K\to F_K\) 的**高度**
 \[
 h(\varphi)=\frac1{[K:\mathbb Q]}\Bigl(\sum_{\mathfrak p}\log\|\varphi\|_{\mathfrak p}+\sum_{\sigma\colon K\to\mathbb C}\log\|\varphi_\sigma\|\Bigr),
 \]

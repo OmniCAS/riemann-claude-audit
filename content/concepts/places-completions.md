@@ -29,9 +29,11 @@
 
 ## 在本问题中的作用
 
-乘积公式是“可除性不超过大小”的精确形式：有限位上的可除性迫使无穷位上的绝对值变大。推论正是这条路线比较两者的单位：一个阶为 \(a\) 的矩阵元在惯性素数处约被 \(p^{a/p}\) 整除，按推论贡献约 \(2(a/p)\log p\) 的大小，对惯性素数求和是 \(a\log a+O(a)\)。另一方面，阶为 \(a\) 的单项式在 Gauss 权 \(\pi^{-1}e^{-|z|^2}\) 下的范数平方是 \(a!\)，矩阵元大小的对数以 \(\log a!=a\log a+O(a)\) 为首项。两边的首项一致，比较于是落在 \(a\) 阶项上（[[iterated-theta-lifts]]、[[inert-prime-identity]]）。线性映射的高度与 Hermite 向量丛的 Arakelov 次数都按位求和，乘积公式保证它们不依赖于基的选取（[[bost-slope-inequality]]、[[arakelov-degree]]）。完备化是局部–整体原理与理想元的出发点（[[adeles-ideles]]、[[hermitian-forms-local-global]]）。
+主线以两种方式使用位。无穷位：\(E\) 的 \(f\) 个复位构成一个与 \((\mathbb Z/q_1)^\times\) 同构的群，权、a-位与 b-位都定义在它们上面（[[sizes-of-data]]）。有限位：证明的形式化版本不取定数域，而用素数 \(\ell\) 与同构 \(\iota\colon\mathbb C\simeq\overline{\mathbb Q}_\ell\) 组成的素位。\(\iota\) 限制到数域 \(F\subset\mathbb C\) 上，给出 \(F\) 在 \(\ell\) 之上的一个素理想，即满足 \(\|\iota(x)\|<1\) 的整数 \(x\) 组成的理想，并且延拓到这个素理想处的完备化上。高度与乘积公式都对素位写出，乘积公式的证明就是 (a) 用于一个代数数的范数（[[product-formula]]）。推论是单个数的“可除性不超过大小”：被 \(p^\nu\) 整除的非零代数整数，各共轭绝对值的几何平均至少是 \(p^\nu\)；[[gram-determinant-squeeze]] 的推论 2 把它推广到一族向量。在不分裂的素数与层素数处，复合提升的可除性通过一个嵌入 \(E\to\overline{\mathbb Q}_p\) 所诱导的素理想来读（[[valuation-non-split]]、[[valuation-at-level]]）。完备化也是阿代尔与局部–整体原理的出发点（[[adeles-ideles]]、[[hermitian-forms-local-global]]）。
 
 ## 出处
 
 - Neukirch 1999；Cassels–Fröhlich 1967（绝对值、Ostrowski 定理、完备化、乘积公式、弱逼近）。
 - Mathlib：`NumberField.InfinitePlace`、`IsDedekindDomain.HeightOneSpectrum.adicCompletion`、`Padic`。
+- Lean，在提交 `72fead10` 处对照：`New.PrimePadicIso`（素位）、`New.log_product_formula` 与 `New.HeightLe.nonneg_of_one`（在 `New/Reduction/Lattices/Heights.lean`）；`New.placeOfEmb`、`New.mem_placeOfEmb`、`New.exists_placeOfEmb_extension` 与 `New.adeleExtension`（嵌入诱导的素理想及其向完备化与有限阿代尔的延拓，在 `Lib/ClassField/Places/ValuationSubrings.lean`；用于 `New/UpperBound/Divisibility/` 与 `New/Derivatives/Vacuum/`）；`New.eq_zero_of_forall_norm_lt_one`（各无穷位上绝对值都小于 \(1\) 的代数整数为 \(0\)，(a) 的推论，在 `Lib/General/NumberTheory/SUnitsAndClassNumber.lean`，用于 `New/Spanning/` 中的计数）。
+- Liu，*The Rhythm of Primes*，§7.1，定义 7.1 与命题 7.4，第 24 页。

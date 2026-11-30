@@ -20,9 +20,11 @@
 
 ## 在本问题中的作用
 
-酉群的局部结构由二次扩张的局部类型决定：对 CM 扩张 \(E/F\) 与 \(F\) 的有限位 \(v\)，\(E\otimes_FF_v\) 或者是 \(F_v\times F_v\)（分裂），或者是非分歧二次扩张（惯性），或者是分歧二次扩张；分裂位处酉群同构于 \(\mathrm{GL}_n(F_v)\)（[[hermitian-spaces]]）。这条路线所用的 CM 扩张在一切有限位不分歧，所以只出现前两种（[[definite-unitary-groups]]）。在 \(\mathbb Q(\sqrt{-d})\) 中惯性的素数 \(p\) 处，整数环的完备化是 \(\mathbb Q_p\) 的非分歧二次扩张的整数环，记作 \(\mathbb Z_{p^2}\)，复共轭在其上作为 Frobenius 作用，复乘椭圆曲线的形式群在这里是高为 \(2\) 的 Lubin–Tate 群，这是惯性素数处信用的来源（[[formal-groups-height]]、[[inert-prime-credit]]）。\(p\) 进群的光滑表示定义在这些域上（[[smooth-representations]]）。局部域的分歧滤链、驯分歧与 Weil 群只在 Galois 一侧用到（[[weil-deligne-representations]]）。
+主线在两处用到局部域。其一，\(E\) 含 \(5040\) 次本原单位根，所以 \(E/E^+\) 在一切有限位不分歧：在 \(E^+\) 的每个有限位 \(v\)，\(E\otimes_{E^+}E^+_v\) 或者是 \(E^+_v\times E^+_v\)，或者是非分歧二次扩张，不出现分歧的情形（[[cm-fields]]）。定理 B 中的 Siegel 引理与格的计数都对标准 Hermite 格的亏格写出，并以此为前提（[[hermitian-lattices]]、[[proof-of-theorem-b]]）。其二，在 \(K=\mathbb Q(\sqrt{-d})\) 中惯性的素数 \(p\) 处，\(K\otimes\mathbb Q_p\) 是 \(\mathbb Q_p\) 的非分歧二次扩张，它的 Frobenius 在 \(K\) 上就是复共轭；搬到 \(E\) 上，就是同余 \(y^{p^n}\equiv g_{-p^n}(\bar y)\pmod p\)（\(n\) 为奇数），惰性素数处的可除性由它而来（[[decomposition-inertia-groups]]、[[frobenius-congruence-theta]]）。局部域的 Frobenius、惯性与非分歧特征还用在定理 C 的 Galois 表示一侧（[[galois-reps-automorphic]]），\(p\) 进群的光滑表示定义在这些域上（[[smooth-representations]]）。
 
 ## 出处
 
 - Serre 1973（\(\mathbb Q_p\)、Hensel 引理与平方的判别）；Serre 1979（局部域、非分歧扩张、范数群）；Neukirch 1999。
 - Mathlib：`Padic`、`PadicInt`、`hensels_lemma`。
+- Lean，在提交 `72fead10` 处对照：`New.IsLocalGalois`、`New.IsLocalGalois.frobenius_spec`、`New.IsLocalGalois.of_finite`（\(ef=[k':k]\)）与 `New.existsUnique_unramified_char`，在 `Lib/ClassField/Places/LocalFields.lean`；那里的局部域只要求 Hensel、剩余域有限，不要求完备。`New.HasPrimitiveRoot5040`（在 `Lib/Adelic/Adeles/Basic.lean`）与 `New.differentIdeal_eq_top`（在 `Lib/General/NumberTheory/EmbeddingsAndDifferent.lean`）；`New.Parameters.natCast_dvd_pow_sub_galOfPlaceInt_star`（在 `New/Derivatives/Field/PrimeDecomposition.lean`）；`New.Filling.siegel_lemma`（在 `New/Spanning/RemainingTerms/SiegelLemma.lean`）。
+- Liu，*The Rhythm of Primes*，§10.2，推论 10.6，第 42 页。

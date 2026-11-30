@@ -1,6 +1,6 @@
 ## 定义
 
-设 \(\overline E\) 是数域 \(K\) 上秩为 \(r\) 的 Hermite 向量丛（[[hermitian-vector-bundles]]）。取 \(s_1,\dots,s_r\in E\)，使它们是 \(E_K=E\otimes K\) 的 \(K\) 基。\(\overline E\) 的 **Arakelov 次数**（Arakelov degree）是
+设 \(\overline E\) 是数域 \(K\) 上秩为 \(r\) 的 Hermite 向量丛（[[hermitian-lattices]]）。取 \(s_1,\dots,s_r\in E\)，使它们是 \(E_K=E\otimes K\) 的 \(K\) 基。\(\overline E\) 的 **Arakelov 次数**（Arakelov degree）是
 \[
 \widehat{\deg}\,\overline E=\log\#\bigl(E/(\mathcal O_Ks_1+\dots+\mathcal O_Ks_r)\bigr)-\sum_{\sigma\colon K\to\mathbb C}\log\|s_1\wedge\dots\wedge s_r\|_\sigma ,
 \]
@@ -42,20 +42,14 @@
 
 ## 在本问题中的作用
 
-这条路线的规范化。路线在全复数域 \(K\) 上工作，用实现 \(\rho\) 把格放进 \(\bigoplus_v\mathbb C^r\)，每个复位 \(v\) 只取一个嵌入：\(\|\rho(x)\|^2=\sum_v\|x\|_v^2=\tfrac12\sum_\sigma\|x\|_\sigma^2\)。所以 \(\rho(E)\) 是 \(\pi_*\overline E\) 缩小 \(\sqrt2\) 倍，由 (b)、(e)，
+主线不用 Arakelov 次数这个名字，而用两个数：一族向量在每个共轭处的 Gram 行列式的对数的上界 \(c\)（代码叫它协体积），与把它们变成整向量所需矩阵的行列式的赋值 \(\delta\)（指标）。它们与次数的关系如下。设 \(F\) 是数域，复共轭与 \(F\) 的每个嵌入交换，\(G\) 是正定的整对称矩阵，\(v_1,\dots,v_n\in F^N\) 线性无关，\(\overline S\) 是 \(S=\bigoplus_i\mathcal O_Fv_i\) 配以 \(\|x\|_\sigma^2={}^t\overline{\sigma x}\,G\,\sigma x\)。由定义，\(\widehat{\deg}\,\overline S=-\tfrac12\sum_\sigma\log\operatorname{Gram}(\sigma v)\)。[[gram-determinant-squeeze]] 中定理 1 (b) 的证明给出 \(\sum_\sigma\log\operatorname{Gram}(\sigma v)\ge-2[F:\mathbb Q]\,\delta\)，即
 \[
-\frac{\widehat{\deg}\,\rho(E)}{rn_K}=\frac{\widehat{\deg}\,\overline E}{rn_K}-\frac{\log|d_K|}{2n_K}+\frac{\log2}2 .
+\frac{\widehat{\deg}\,\overline S}{[F:\mathbb Q]}\le\delta ,
 \]
-路线的规范化斜率 \(\mu=2\cdot\widehat{\deg}\,\rho(E)/(rn_K)-\log2+\log|d_K|/n_K\) 因此恰好是 \(2\widehat{\deg}\,\overline E/(n_Kr)\)，即 Bost 规范化斜率的两倍（[[normalised-slopes]]）。路线所用的格的“高”是各复位上 Gram 行列式之积除以指数，它正是 \(e^{-\widehat{\deg}\,\overline E}\)，本身不带因子 \(2\)；路线的斜率是 \(\mu=-\log(\text{高})/(|P|\,r)\)，其中 \(|P|=n_K/2\) 是复位的个数。用复位的个数而不是嵌入的个数 \(n_K\) 去除，两倍就来自这里。
-
-有限位的贡献。由 (d)，路线的斜率在 \(\mathfrak p^{-k}E\) 上增加 \(2k\log N(\mathfrak p)/n_K\)；在 \(p\) 之上分歧指数为 \(e_w\) 的位 \(w\) 处除以 \(p^y\)，即乘以 \(\mathfrak p_w^{-e_wy}\)，斜率增加 \(2e_wy\log N(\mathfrak p_w)/n_K\)。这就是记账中的局部项 \(\sigma(w,y)\)（[[seven-inequalities]]）。若 \(N_u=\prod_w\mathfrak p_w^{-k_w}\Lambda_u\)，\(\Lambda_u\) 是基格 \(M\) 中秩相同的子格，\(\operatorname{len}_u(w)\) 是 \(M/\Lambda_u\) 在 \(w\) 处的长度，即它在 \(w\) 处的局部化作为 \(\mathcal O_{K,w}\) 模的长度，所以 \(\#(M/\Lambda_u)=\prod_wN(\mathfrak p_w)^{\operatorname{len}_u(w)}\)（[[smith-normal-form]]），则
-\[
-\mu(N_u)=\mu(M)+\sum_w\frac{2\log N(\mathfrak p_w)}{n_K}\Bigl(k_w-\frac{\operatorname{len}_u(w)}{\operatorname{rk}M}\Bigr),
-\]
-这是不等式 (A2) 的出发点：提升的可除性被放进格 \(N_u\)，变成斜率的增加（[[slope-modification-finite-places]]）。
+规范化次数不超过指标；再用 \(\operatorname{Gram}(\sigma v)\le e^c\) 就是 \(c+2\delta\ge0\)。指标为 \(0\) 时，这就是整 Hermite 格的子模的次数不为正（[[hermitian-lattices]] 的命题 (b)）。主线不把它写成次数，因为在每个素数 \(\ell\) 处它换一个扭来读整性，扭过的映射与未扭的映射给出的不是同一个模上的度量（[[twist-for-each-prime]]）。
 
 ## 出处
 
 - Bost 1996；Gaudron 2008；Bost 2020（Arakelov 次数、可加性、对偶与限制标量）；Neukirch 1999（度量化的模与它们的次数）。
-- paper-adriazola-route §4.3（局部项 \(\sigma(w,y)\)）、§4.5，(4.14)–(4.15)（在有限位处修改的格与次数公式）。
-- alpoge-lean-archive：`src/Formalism/HarderNarasimhan/StatementPl.lean`（`ht`、`size`、`muDef`、`SizeMu`、`HtGram`、`RescaleCovol`）。
+- 主线的代码中没有 Arakelov 次数；上面所比较的是 `New.TwistedLattice.CovolumeLe`、`New.TwistedLattice.IndexLe` 与 `New.TwistedLattice.covolume_add_index_nonneg`（在 `New/Reduction/Lattices/TwistedLattice.lean`，提交 `72fead10`）。
+- Liu，*The Rhythm of Primes*，§7.3，定义 7.8 与推论 7.13，第 26–27 页。

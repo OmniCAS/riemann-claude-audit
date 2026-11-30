@@ -1,6 +1,6 @@
 ## Statement
 
-Theorem (Behrend). There is a constant \(c>0\) such that for every \(N\ge2\) the set \(\{1,\dots,N\}\) contains a subset \(A\) without three-term arithmetic progressions with
+**Theorem (Behrend).** There is a constant \(c>0\) such that for every \(N\ge2\) the set \(\{1,\dots,N\}\) contains a subset \(A\) without three-term arithmetic progressions with
 \[
 |A|\ \ge\ N\exp\bigl(-c\sqrt{\log N}\bigr).
 \]
@@ -19,11 +19,11 @@ Take integers \(d\ge2\) and \(M\ge1\). For \(v=(v_0,\dots,v_{d-1})\in\{0,\dots,M
 
 ## Role in this problem
 
-In the chapter on [host fields](#/book/h-hosts), a “thick set” \(T_2\) has to be chosen in the group \(H\) of the host: of density at least \(x^{-\varepsilon}\) in \(H\), and such that \(j(s_2-s_1)\ne i(s_3-s_1)\) for pairwise distinct \(s_1,s_2,s_3\in T_2\) and integers \(i,j\) with \(0<|i|,|j|\le L\), \(i\ne j\). The proof uses exactly the spherical construction above, with a dilation parameter ([[good-host-conditions]], Lemma 1); the module carrying out this construction is in the module-level import closure of the final theorem, which is evidence at the level of modules, not a declaration-level dependency closure. The choice of the windows does not use Behrend's construction: the windows of the \(\text{Ш}\) window bound are chosen by the pigeonhole principle ([[window-lemma]]).
+The proof of the one-sided bound chooses a sparse set of \(b\)-places among the infinite places of the field \(E\): for primes \(\ell\le kt\) and \(0<i<j<l_0\), no three \(b\)-places have the form \(\sigma\), \(\pm\ell^i\sigma\), \(\pm\ell^j\sigma\) ([[sizes-of-data]]). The places are taken of the form \(-g^e\) with \(g=1+3l_0q_0\), and the exponents \(e\) come from a strengthened form of the construction above: the digits are taken in base \(BH\), so that all weighted means \((\alpha+\alpha')e_2\equiv\alpha e_1+\alpha'e_3\) with total weight at most \(B\) are avoided at once, not only \(x+z=2y\); the proof is still the strict convexity of the sphere ([[existence-of-data]], Lemma 1 and Proposition 2). Sparseness is then used for the sharpness of the divisibility bound ([[bound-attained]]) and for the local loss above \(\ell\) ([[local-loss]]). The file of the code that uses the construction is named in the sources.
 
 ## Sources
 
 - Behrend 1946 (*Proc. Nat. Acad. Sci. USA* 32); Salem–Spencer 1942 (an earlier, weaker construction). The constant \(2\sqrt{2\log2}\): the standard computation, see Tao–Vu 2006 (*Additive Combinatorics*).
-- The thick set is chosen with Mathlib's `Behrend.sphere` and `Behrend.map`: paper-jaswal-zenodo, item 19 of the table comparing the timeline (§7); paper-adriazola-route §9 (the size lemmas of the supply reduce to Behrend's construction).
-- alpoge-remark, items 11 and 19 of the timeline (the choice of the Iwasawa tower uses Behrend's construction) and footnote 7.
-- alpoge-lean-archive: `src/Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/ThickExists.lean` (`hostThickExists`, with Mathlib's `Behrend.sphere`, `Behrend.map`, `Behrend.exists_large_sphere`); `src/Formalism/FrobeniusOrbits/HostThickExists.lean` (`NoRel`); `src/Formalism/BehrendSets/` (the code's own Behrend sets). The modules of both are in the module-level import closure of the final theorem.
+- The strengthened form for several equations at once: Shapira, *Behrend-type constructions for sets of linear equations*, Acta Arith. 2006; compare Alon–Shapira 2006, Lemma 4.1.
+- Lean, commit `72fead10`: the construction is used in `grh/src/New/Reduction/Data/Existence.lean`, where `New.exists_three_term_free` is the strengthened form (with Mathlib's `Behrend.exists_large_sphere`, `Behrend.sphere` and `Behrend.map`), `New.eq_of_add_mul_eq_of_sum_sq_eq` is the strict convexity of the sphere, and `New.Parameters.exists_large_isSparse` and `New.Parameters.exists_isSparse` build the sparse \(b\)-places from it.
+- Liu, *The Rhythm of Primes*, §8.3, Lemma 8.5 (p. 30).

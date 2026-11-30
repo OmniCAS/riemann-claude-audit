@@ -1448,45 +1448,24 @@
     "hadamard-inequality"
    ],
    "section 7.1": [
-    "prime-padic-iso",
-    "height-of-family",
     "product-formula",
     "colength"
    ],
    "section 7.2": [
-    "prime-padic-iso",
-    "height-of-family",
     "product-formula",
     "colength"
    ],
    "section 7.3": [
-    "twisted-lattice",
-    "index-and-covolume",
-    "twisted-determinant",
     "twist-for-each-prime"
    ],
    "section 7.4": [
-    "twisted-lattice",
-    "index-and-covolume",
-    "twisted-determinant",
     "twist-for-each-prime"
    ],
    "chapter 8": [
-    "parameters-q0-d",
-    "field-e-places",
-    "a-places-b-places",
-    "sparse-places",
-    "admissible-data",
     "sizes-of-data",
-    "log-bounds",
-    "primes-in-windows",
-    "existence-of-data",
-    "level-and-twists"
+    "existence-of-data"
    ],
    "section 9.1": [
-    "prime-sum-sfin",
-    "jet-size",
-    "main-amount",
     "total-remainder",
     "target-lattice"
    ],

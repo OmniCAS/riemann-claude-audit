@@ -1,6 +1,6 @@
 ## 陈述
 
-设 \(F\subset\mathbb C\) 是数域，复共轭把它映到自身，并且在 \(F\) 上复共轭与每个嵌入 \(\sigma\colon F\to\mathbb C\) 交换；例如全实域，或者 \(K(\zeta)\) 这样的 CM 域。设 \(G\in M_N(\mathbb Z)\) 是对称正定矩阵，在 \(\mathbb C^N\) 上令 \(\langle v,w\rangle={}^t\bar v\,G\,w\)。对 \(\mathbb C^N\) 中的一族 \(v=(v_1,\dots,v_n)\)，令
+设 \(F\subset\mathbb C\) 是数域，复共轭把它映到自身，并且在其上复共轭与每个嵌入 \(\sigma\colon F\to\mathbb C\) 交换；例如全实域，或者 \(K(\zeta)\) 这样的 CM 域。设 \(G\in M_N(\mathbb Z)\) 是对称正定矩阵，在 \(\mathbb C^N\) 上令 \(\langle v,w\rangle={}^t\bar v\,G\,w\)。对 \(\mathbb C^N\) 中的一族 \(v=(v_1,\dots,v_n)\)，令
 \[
 \operatorname{Gram}(v)=\det\bigl(\langle v_i,v_k\rangle\bigr)_{1\le i,k\le n}.
 \]
@@ -46,7 +46,7 @@
 
 (b) 设 \(\mathfrak p\) 是素理想，\(\bar{\mathfrak p}\) 是它的复共轭。若 \(u\in M_n(\mathcal O_{\mathfrak p})\) 把 \(v\) 变成坐标在 \(\mathcal O_{\mathfrak p}\) 中的向量，\(u'\in M_n(\mathcal O_{\bar{\mathfrak p}})\) 把 \(v\) 变成坐标在 \(\mathcal O_{\bar{\mathfrak p}}\) 中的向量，则 \(|\overline{\det u'}|_{\mathfrak p}\,|\Delta|_{\mathfrak p}\,|\det u|_{\mathfrak p}\le1\)。
 
-*证明。* (a) 由于对 \(z\in F\) 有 \(\sigma(\bar z)=\overline{\sigma(z)}\)，且 \(G\) 是有理矩阵，\(\sigma\langle v_i,v_k\rangle={}^t\overline{\sigma v_i}\,G\,\sigma v_k=\langle\sigma v_i,\sigma v_k\rangle\)，而 \(\sigma\) 与行列式交换。(b) 令 \(w_i=\sum_ku_{ik}v_k\)，\(w'_i=\sum_ku'_{ik}v_k\)。复共轭把 \(\mathcal O_{\bar{\mathfrak p}}\) 映成 \(\mathcal O_{\mathfrak p}\)，所以 \(\overline{w'_i}\) 与 \(w_k\) 的坐标都在 \(\mathcal O_{\mathfrak p}\) 中；又因 \(G\) 是整矩阵，\(\langle w'_i,w_k\rangle={}^t\overline{w'_i}\,G\,w_k\) 也在 \(\mathcal O_{\mathfrak p}\) 中。矩阵 \(\bigl(\langle w'_i,w_k\rangle\bigr)\) 等于 \(\bar u'\bigl(\langle v_i,v_k\rangle\bigr){}^tu\)，所以它的行列式 \(\overline{\det u'}\,\Delta\,\det u\) 属于 \(\mathcal O_{\mathfrak p}\)。\(\blacksquare\)
+*证明。* (a) 由于对 \(z\in F\) 有 \(\sigma(\bar z)=\overline{\sigma(z)}\)，且 \(G\) 是有理矩阵，\(\sigma\langle v_i,v_k\rangle={}^t\overline{\sigma v_i}\,G\,\sigma v_k=\langle\sigma v_i,\sigma v_k\rangle\)，而 \(\sigma\) 与行列式交换。(b) 令 \(w_i=\sum_ku_{ik}v_k\)，\(w'_i=\sum_ku'_{ik}v_k\)。复共轭把 \(\mathcal O_{\bar{\mathfrak p}}\) 映成 \(\mathcal O_{\mathfrak p}\)，所以 \(\overline{w'_i}\) 与 \(w_k\) 的坐标都在 \(\mathcal O_{\mathfrak p}\) 中；又因 \(G\) 是整矩阵，\(\langle w'_i,w_k\rangle={}^t\overline{w'_i}\,G\,w_k\) 也是如此。矩阵 \(\bigl(\langle w'_i,w_k\rangle\bigr)\) 等于 \(\bar u'\bigl(\langle v_i,v_k\rangle\bigr){}^tu\)，所以它的行列式 \(\overline{\det u'}\,\Delta\,\det u\) 属于 \(\mathcal O_{\mathfrak p}\)。\(\blacksquare\)
 
 *定理 1 的证明。* (a) 对每个 \(\sigma\)，\(\bigl(\langle\sigma v_i,\sigma v_k\rangle\bigr)\) 是一族向量关于正定型 \(G\) 的 Gram 矩阵，因而半正定，引理 3 给出 \(\operatorname{Gram}(\sigma v)\le\prod_i\langle\sigma v_i,\sigma v_i\rangle\le e^{n\beta}\)。
 
@@ -57,7 +57,7 @@
 
 *推论 2 的证明。* 向量 \(w_i=v_i/Q\) 满足 \(\langle\sigma w_i,\sigma w_i\rangle\le e^{\beta-2\log Q}\)，由 (a)，它们的协体积至多为 \(n(\beta-2\log Q)\)，再由 (b) 得 \(n(\beta-2\log Q)+2\delta\ge0\)。\(\blacksquare\)
 
-指标前的因子 \(2\) 来源很初等：用矩阵变换这一族，Gram 行列式就乘上两个行列式 \(\det u\) 与 \(\overline{\det u'}\)。形式化的陈述是对坐标为复数的向量写的：素理想换成同构 \(\iota\colon\mathbb C\to\overline{\mathbb Q}_\ell\)，嵌入换成 \(\mathbb C\) 的自同构，Gram 行列式的范数换成它所定义的一族数的高度（[[height-of-family]]，[[product-formula]]）。\(\mathbb C\) 的自同构不一定与复共轭交换，所以引理 5 (a) 的对应物把 \(\sigma\) 与 \(z\mapsto\overline{\sigma(\bar z)}\) 配对，并用外幂中的 Cauchy–Schwarz 不等式。证明走的是同样的三步。
+指标前的因子 \(2\) 来源很初等：用矩阵变换这一族，Gram 行列式就乘上两个行列式 \(\det u\) 与 \(\overline{\det u'}\)。形式化的陈述是对坐标为复数的向量写的：素理想换成同构 \(\iota\colon\mathbb C\to\overline{\mathbb Q}_\ell\)，嵌入换成 \(\mathbb C\) 的自同构，Gram 行列式的范数换成它所定义的一族数的高度（[[product-formula]]）。那里内积的矩阵只是有理的，而引理 5 (b) 由 \(G\in M_N(\mathbb Z)\) 推出的“两个整向量的内积为整”，在扭转格中是一条单独的公理（[[twist-for-each-prime]]，定义 1），所以 \(G\in M_N(\mathbb Z)\) 只是一个特例。\(\mathbb C\) 的自同构不一定与复共轭交换，所以引理 5 (a) 的对应物把 \(\sigma\) 与 \(z\mapsto\overline{\sigma(\bar z)}\) 配对，并用外幂中的 Cauchy–Schwarz 不等式。证明走的是同样的三步。
 
 ## 例子
 
@@ -67,7 +67,7 @@
 
 (b) 对每个奇素数 \(p\) 与每个 \(a\ge1\)，\(A_{a+p-1}\equiv A_pA_a\pmod p\)；并且 \(p\equiv3\pmod4\) 时 \(A_p\equiv0\pmod p\)，\(p\equiv1\pmod4\) 时 \(A_p\equiv(-1)^{(p-1)/4}\binom{(p-1)/2}{(p-1)/4}\not\equiv0\pmod p\)。特别地，对每个素数 \(p\equiv3\pmod4\) 与每个 \(n\ge p\)，\(p\mid A_n\)。
 
-*证明。* (a) 设 \(\mathcal D\) 是 \(\mathbb Z[x,y]\) 上满足 \(\mathcal Dx=y\)、\(\mathcal Dy=-2x^3\) 的导子。代入 \(x=\operatorname{sl}\)、\(y=\operatorname{sl}'\) 把 \(\mathcal D\) 变成 \(d/dz\)，所以 \(A_n\) 是 \(\mathcal D^nx\) 在 \((0,1)\) 处的值，是整数。在 \(\mathbb Z/4\) 中给 \(x\) 权 \(1\)、给 \(y\) 权 \(0\)；则 \(\mathcal D\) 把权降低 \(1\)，因为 \(\mathcal D(x^ay^b)=ax^{a-1}y^{b+1}-2bx^{a+3}y^{b-1}\) 而 \(a+3\equiv a-1\)。所以 \(\mathcal D^nx\) 的权是 \(1-n\)，在 \((0,1)\) 处只有权为 \(0\) 的单项式 \(y^b\) 留下；因此除非 \(n\equiv1\pmod4\)，\(A_n=0\)。写 \(\operatorname{sl}=z+\alpha z^5+\beta z^9+\gamma z^{13}+\cdots\)，比较 \(\operatorname{sl}''=-2\operatorname{sl}^3\) 中 \(z^3,z^7,z^{11}\) 的系数，得 \(20\alpha=-2\)，\(72\beta=-6\alpha\)，\(156\gamma=-6(\beta+\alpha^2)\)，所以 \(\alpha=-\tfrac1{10}\)，\(\beta=\tfrac1{120}\)，\(\gamma=-\tfrac{11}{15600}\)，而 \(A_n\) 是 \(n!\) 乘以 \(z^n\) 的系数。符号：令 \(g(t)=e^{-\pi i/4}\operatorname{sl}(e^{\pi i/4}t)\)。则 \(g''=2g^3\)，\(g(0)=0\)，\(g'(0)=1\)，而 \(g\) 中 \(t^n\) 的系数 \(g_n=e^{\pi i(n-1)/4}A_n/n!\) 在 \(n=4k+1\) 时是 \((-1)^kA_n/n!\)。比较 \(g''=2g^3\) 中 \(t^{4k-1}\) 的系数，\((4k+1)4k\,g_{4k+1}=2\sum g_{i}g_{j}g_{l}\)，和取遍 \(i+j+l=4k-1\)；对 \(k\) 归纳，右边各项非负，并且其中有正项 \(g_1^2g_{4k-3}\)，所以 \(g_{4k+1}>0\)。
+*证明。* (a) 设 \(\mathcal D\) 是 \(\mathbb Z[x,y]\) 上满足 \(\mathcal Dx=y\)、\(\mathcal Dy=-2x^3\) 的导子。代入 \(x=\operatorname{sl}\)、\(y=\operatorname{sl}'\) 把 \(\mathcal D\) 变成 \(d/dz\)，所以 \(A_n\) 是 \(\mathcal D^nx\) 在 \((0,1)\) 处的值，是整数。在 \(\mathbb Z/4\) 中给 \(x\) 权 \(1\)、给 \(y\) 权 \(0\)；则 \(\mathcal D\) 把权降低 \(1\)，因为 \(\mathcal D(x^ay^b)=ax^{a-1}y^{b+1}-2bx^{a+3}y^{b-1}\) 而 \(a+3\equiv a-1\)。所以 \(\mathcal D^nx\) 的权是 \(1-n\)，在 \((0,1)\) 处只有权为 \(0\) 的单项式 \(y^b\) 留下；因此除非 \(n\equiv1\pmod4\)，\(A_n=0\)。写 \(\operatorname{sl}=z+\alpha z^5+\beta z^9+\gamma z^{13}+\cdots\)，比较 \(\operatorname{sl}''=-2\operatorname{sl}^3\) 中 \(z^3,z^7,z^{11}\) 的系数，得 \(20\alpha=-2\)，\(72\beta=-6\alpha\)，\(156\gamma=-6(\beta+\alpha^2)\)，所以 \(\alpha=-\tfrac1{10}\)，\(\beta=\tfrac1{120}\)，\(\gamma=-\tfrac{11}{15600}\)，而 \(A_n=n!\) 乘以 \(z^n\) 的系数。符号：令 \(g(t)=e^{-\pi i/4}\operatorname{sl}(e^{\pi i/4}t)\)。则 \(g''=2g^3\)，\(g(0)=0\)，\(g'(0)=1\)，而 \(g\) 中 \(t^n\) 的系数 \(g_n=e^{\pi i(n-1)/4}A_n/n!\) 在 \(n=4k+1\) 时是 \((-1)^kA_n/n!\)。比较 \(g''=2g^3\) 中 \(t^{4k-1}\) 的系数，\((4k+1)4k\,g_{4k+1}=2\sum g_{i}g_{j}g_{l}\)，和取遍 \(i+j+l=4k-1\)；对 \(k\) 归纳，右边各项非负，并且其中有正项 \(g_1^2g_{4k-3}\)，所以 \(g_{4k+1}>0\)。
 
 (b) 令 \(Y=(1-x^4)^{1/2}\in\mathbb F_p[\![x]\!]\)，常数项为 \(1\)，\(D=Y\,d/dx\)，于是 \(Dx=Y\)，\(DY=YY'=-2x^3\)。环同态 \(\mathbb Z[x,y]\to\mathbb F_p[\![x]\!]\)，\(x\mapsto x\)，\(y\mapsto Y\)，把 \(\mathcal D\) 变成 \(D\)，因为两者在 \(x\) 与 \(y\) 上一致；因此 \(A_n\equiv(D^nx)(0)\pmod p\)。
 
@@ -96,13 +96,13 @@
 主不等式就是把定理 1 用于目标形式的提升，两边各作一处改动（[[main-inequality]]）。
 
 - *上界。* 定理 A 给出一组张成源空间的整源形式，它们在目标中的像的提升在每个共轭处长度平方至多为 \(\exp(h-m\,\mathrm{rem}+fa\log^4b)\)，其中 \(h\) 是主量；由 (a)，其中 \(n\) 个构成的一族协体积至多为 \(n(h-m\,\mathrm{rem}+fa\log^4b)\)（[[hadamard-inequality]]）。余项之所以出现，是因为 \(x_1\) 以下的非分裂素数处的可除性已经被除掉，就像推论 2 中的 \(Q\)。
-- *下界。* (b) 只给出 \(c+2\delta\ge0\)：在双纽线的模型里，这就是“余因子至少为 \(1\)”。定理 C 把 \(0\) 换成 \(D(h-3fa\log^4b)\)，其中 \(D\) 是目标空间的维数。乘积公式用于目标空间的一组基 \(w\) 的提升的 Gram 行列式，而在每个素数 \(\ell\) 处，赋值通过一条用在 \(\ell\) 处允许的特征扭过的链 \(\Theta_{\xi_\ell}\) 来读；由于 \(\operatorname{Gram}(\Theta_\xi w)=Z(\xi)\operatorname{Gram}(w)\)，未扭的行列式等于 \(Z(1)/Z(\xi_\ell)\) 乘以扭过的行列式，而 \(Z(1)/Z(\xi_\ell)\) 的高度约为 \(-Dh\)（[[twist-for-each-prime]]）。
+- *下界。* (b) 只给出 \(c+2\delta\ge0\)：在双纽线的模型里，这就是“余因子至少为 \(1\)”。定理 C 把 \(0\) 换成 \(D(h-3fa\log^4b)\)，其中 \(D\) 是目标空间的维数。先用辅助向量 \(z\) 把这一族补全成目标空间的一组基 \(w\)，这些向量乘上使其扭过的提升为整的标量 \(\gamma\)；补全的代价是 \(n'(b_{\mathrm{short}}+b_{\mathrm{den}})\le Db\)。乘积公式用于 \(w\) 的未扭提升的 Gram 行列式，而在每个素位 \(\iota\) 处，赋值通过一条用在 \(\iota\) 的素数处允许的特征 \(\xi_\iota\) 扭过的链 \(\Theta_{\xi_\iota}\) 来读，每个素位一个扭；由于 \(\operatorname{Gram}(\Theta_\xi w)=Z(\xi)\operatorname{Gram}(w)\)，未扭的行列式等于 \(Z(1)/Z(\xi_\iota)\) 乘以扭过的行列式，而 \(Z(1)/Z(\xi_\iota)\) 的高度约为 \(-Dh\)（[[twist-for-each-prime]]）。
 
-两边都有 \(h\)，主量相消，留下余项。\(h\) 与双纽线模型中余因子的对数之间只是类比：主量是大小减去保证的可除性的一个显式的和（[[main-amount]]），从来不需要算出它的值。
+两边都有 \(h\)，主量相消，留下余项。\(h\) 与双纽线模型中余因子的对数之间只是类比：主量是大小减去保证的可除性的一个显式的和（[[total-remainder]]），从来不需要算出它的值。
 
 ## 出处
 
-- Lean，在提交 `72fead10` 处对照：`New.TwistedLattice.CovolumeLe` 与 `New.TwistedLattice.IndexLe`（定义，对复坐标与素位写出；`CovolumeLe y c` 说 Gram 行列式的绝对值至多为 \(e^c\)）；`New.TwistedLattice.covolumeLe_of_normSqAt_le`（定理 1 (a)）；`New.TwistedLattice.CovolumeLe.norm_map_det_gram_le`（引理 5 (a)，对 \(\mathbb C\) 的自同构）；`New.TwistedLattice.norm_det_mul_det_gram_le_one` 与 `New.TwistedLattice.heightLe_pow_mul_det_gram`（引理 5 (b) 与界 \(2\delta\)）；`New.log_product_formula`、`New.HeightLe.nonneg_of_one` 与 `New.HeightLe.neg_le_of_norm_map_le`（引理 4 与结论）；`New.TwistedLattice.covolume_add_index_nonneg`（每个素数一个扭的版本。在每个素数处都取平凡扭、没有补全向量时，比值 \(Z(1)/Z(\xi_\iota)\) 等于 \(1\)，它的结论就是定理 1 (b)；这还要求平凡扭在每个素数处都被允许（假设 `hθ`），\(y\) 是 \(V\) 的一组基（`h_card`），并且每个 \(\Theta_\xi\) 都是单射（`h_inj`））。
+- Lean，在提交 `72fead10` 处对照：`New.TwistedLattice.CovolumeLe` 与 `New.TwistedLattice.IndexLe`（定义，对复坐标与素位写出；`CovolumeLe y c` 说 Gram 行列式的绝对值至多为 \(e^c\)）；`New.TwistedLattice.covolumeLe_of_normSqAt_le`（定理 1 (a)）；`New.TwistedLattice.CovolumeLe.norm_map_det_gram_le`（引理 5 (a)，对 \(\mathbb C\) 的自同构）；`New.TwistedLattice.norm_det_mul_det_gram_le_one` 与 `New.TwistedLattice.heightLe_pow_mul_det_gram`（引理 5 (b) 与界 \(2\delta\)）；`New.log_product_formula`、`New.HeightLe.nonneg_of_one` 与 `New.HeightLe.neg_le_of_norm_map_le`（引理 4 与结论）；`New.TwistedLattice.covolume_add_index_nonneg`（每个素数一个扭的版本。在每个素数处都取平凡扭、没有补全向量时，比值 \(Z(1)/Z(\xi_\iota)\) 等于 \(1\)，它的结论就是定理 1 (b)；这还要求平凡扭在每个素数处都被允许（假设 `hθ`），\(y\) 线性无关且是 \(V\) 的一组基（`h_indep` 与 `h_card`），\(\gamma\equiv1\)（`hγ_ne`，以及 \(b_{\mathrm{den}}=0\) 时的 `hγ`），并且每个 \(\Theta_\xi\) 都是单射（`h_inj`））。
 - Liu，*The Rhythm of Primes*，§7.1–7.4（命题 7.4，引理 7.10–7.12，推论 7.13，定理 7.14）与 §2（由每个素数一个扭得到定理 C）。
 - J. Hadamard，*Résolution d'une question relative aux déterminants*，Bull. Sci. Math. 17（1893）；J. Neukirch，*Algebraic Number Theory*，Springer（1999）（乘积公式）。
 - M. O. Rubinstein，*An outline of the shortened proof of the Riemann Hypothesis*，Hexagon 2611.01258v2：“Complex multiplication forces divisibility by the inert primes”一节（双纽线模型，定理 7 的陈述，以及命题 6 (b) 的同余和它的证明），“A Gaussian norm and the period”一节，“Why a single number fails”一节（素数 \(p\equiv3\pmod4\) 占 \(\log|A_{2001}|\) 的 \(51.7\%\)），以及附录 A.1。它把定理 7 归于下一项。

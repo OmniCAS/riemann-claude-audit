@@ -349,72 +349,62 @@ concepts:
     summary: The formalization ends with five Lean declarations whose statements are (S1) the Riemann Hypothesis (two declarations with literally the same statement), (S2) the non-vanishing of every Dirichlet L-function on \(\operatorname{Re}s>\tfrac12\), and the critical-line statements for (S3) all and (S4) primitive characters; this page proves in full that (S2) implies the others, using only the non-vanishing of Gamma and Euler factors, change of level and the functional equation of primitive characters, while (S2) is the statement that the route claims to prove, Corollary 3 of the one-sided criterion.
   one-sided-criterion:
     summary: 'The prime remainder \(R_q\) and the poles and residues of its transform; Landau''s lemma for Laplace transforms; the criterion: if \(R_{q_0}(x)\le x^{\beta-1}\) for all large \(x\) and every prime \(d\) of a residue class, the \(L(s,\psi)\) modulo \(q_0\) have no zero in \(\operatorname{Re}s>\beta\); no hypothesis on real zeros is needed.'
+  total-remainder:
+    summary: The definitions of the prime sums \(s_{\mathrm{fin}}\), the size \(s_\infty\) of a derivative, the main amount \(h=mk\,h_{\mathrm{dir}}\) and the remainder \(\mathrm{rem}\); proofs of \(0\le s_{\mathrm{fin}}(y,\tau)\le y\log b\), \(20j\log b\le s_\infty(j)\le25j\log b\), \(b\,\#\Phi_a\le h_{\mathrm{dir}}\le25fb\log b\) and \(h\ge x^4fa\), and of the identities used to write the remainder through prime remainders (Proposition 2 of the page on the one-sided bound).
   number-field:
     summary: A number field is a finite extension of \(\mathbb{Q}\), and its degree and the numbers \((r_1,r_2)\) of real and complex place pairs are its most basic invariants.
-    plan: Define number fields and embeddings, give quadratic and cyclotomic examples, and explain “totally real”, “totally complex” and the signature \((r_1, r_2)\).
   ring-of-integers:
     summary: The ring of integers \(O_K\) of a number field is a Dedekind domain, in which non-zero ideals factor uniquely into products of prime ideals.
-    plan: Define rings of integers and Dedekind domains, prove unique factorisation of ideals, and explain the group of fractional ideals and the ideal norm.
   discriminant-different:
     summary: The discriminant \(d_K\) and the different ideal measure the "volume" and the ramification of \(O_K\), and a prime ramifies in K if and only if it divides \(d_K\).
-    plan: Define the discriminant and the different, relate them to the covolume of \(O_K\) as a lattice (geometry of numbers), and to the term \(\log|d_K|/n_K\) in the normalisation of slopes of Hermitian lattices.
   quadratic-fields:
     summary: The ring of integers, discriminant, units and class group of \(\mathbb{Q}(\sqrt{D})\) can all be computed explicitly, making it the starting point for every example.
-    plan: Compute rings of integers, discriminants and decomposition laws of quadratic fields, and explain the use of the imaginary quadratic field \(K* = Q(\sqrt{-p_K})\) in the Tate–Shafarevich window bound.
+  existence-of-data:
+    summary: 'For \(0<\eta<1/100\) and every large integer \(x\), admissible data are built with \(x_1=\lfloor\exp(x^{\eta/6})\rfloor\), \(\log b\in[x^\eta,x^\eta+1]\) and \(m\) the least power of \(2\) with \(m\ge\sqrt x\): the sparse \(b\)-places from sets of Behrend''s type, and \(p_0,p_1,N\) from primes in logarithmic windows given by the Siegel–Walfisz theorem, pigeonhole in the class group and Fermat''s two-squares theorem.'
   cm-fields:
     summary: A CM field is a totally imaginary quadratic extension E of a totally real field F, in which complex conjugation induces the same automorphism under every complex embedding of E; it is the natural base field for unitary groups and Hermitian forms.
-    plan: Define totally real and CM fields, show that complex conjugation is central for abelian CM fields, and explain that the host fields and \(\chi\)-fields of the development are CM, with the condition that \(E/E^+\) be unramified.
   quadratic-reciprocity:
     summary: For odd primes \(p\ne q\), \((p/q)(q/p)=(-1)^{(p-1)(q-1)/4}\), together with the supplementary laws for \((-1/p)\) and \((2/p)\).
-    plan: State reciprocity and the supplementary laws, and use the derivation of “\((p/d) = 1\)” in the host facts as an example of its use in the development.
   prime-splitting-ramification:
     summary: A prime \(p\) factors in \(K\) as \(\prod\mathfrak p_i^{e_i}\) with \(\sum e_if_i=[K:\mathbb Q]\); the distinction between split, inert and ramified primes runs through the rest of the text.
-    plan: Define ramification indices and residue degrees, compute decomposition laws in quadratic and cyclotomic fields, and explain the criterion for “p inert in \(Q(\sqrt{-d})\)”.
   decomposition-inertia-groups:
     summary: In a Galois extension, the stabiliser of a prime ideal is the decomposition group, the part of it acting trivially on the residue field is the inertia group, and their quotient is the Galois group of the residue field.
-    plan: Define both subgroups and prove the exact sequence, and explain that the development's definition of Dec(A) and Ine(A) via valuation subrings agrees with the standard one.
   cyclotomic-fields:
     summary: The Galois group of \(\mathbb{Q}(\zeta_N)\) is isomorphic to \((\mathbb{Z}/N)^{\times}\), the Frobenius at a prime \(p\nmid N\) is \(\zeta\mapsto\zeta^p\), and its maximal real subfield is \(\mathbb{Q}(\zeta_N)^+\).
-    plan: Prove \(\operatorname{Gal}(Q(\zeta_N)/Q) \cong (Z/N)^{\times}\) and the decomposition law, and explain the role of the real 2-power cyclotomic field \(Q(\zeta_{2^{e+2}})^+\) in the host frames.
+  target-lattice:
+    summary: 'The target forms, with the chains of lifts \(\Theta_\xi\) for the \(m\)-fold twists, the twists allowed at \(\ell\nmid\mathrm{Nm}\,Q(\xi)\) and the integral algebraic modular forms, form a twisted lattice: the level is small enough that the stabilisers of the classes are trivial, so the inner product is a sum of Gram pairings, inner products of integral forms are integral, and the norms of the lattice are those of \(\Theta_1y\); the stabilisers are trivial by a lemma of Minkowski''s type, proved in full, while the injectivity of every \(\Theta_\xi\) is an input, stated on the page on the volume of the chain and not proved in this book.'
   places-completions:
     summary: The places of a number field are equivalence classes of absolute values, divided into finite places (prime ideals) and infinite places (real or complex embeddings), and completion gives the local field \(K_v\).
-    plan: Define places and completions, explain the product formula and the idea of local–global principles, preparing adeles and ideles.
+  product-formula:
+    summary: A prime place is a prime \(\ell\) with an isomorphism \(\iota\colon\mathbb C\to\overline{\mathbb Q}_\ell\); the height of a family of numbers indexed by prime places is defined by one common multiplier \(H\), an archimedean bound and bounds at the primes, and it is additive under products; the constant family \(1\) has non-negative height (the product formula), so a nonzero \(z\) of height at most \(c\) with all conjugates at most \(e^{c'}\) has \(c+c'\ge0\) (complete proofs).
+  colength:
+    summary: The colength of \(N\) in \(M\) divides \(z\) if every finite family of \(M\) is carried into \(N\) by a square matrix whose determinant divides \(z\); the condition passes along linear maps, chains and products of endomorphisms, over a valuation domain the image of a matrix has colength dividing its determinant, and over a discrete valuation ring it bounds a length (complete proofs); over \(\mathcal O_\iota\), whose valuation is not discrete, it replaces lengths.
+  twist-for-each-prime:
+    summary: 'The covolume \(c\) and the index \(\delta\) of a family in a twisted lattice satisfy \(c+2\delta+n''(b_{\mathrm{short}}+b_{\mathrm{den}})+b_{\mathrm{vol}}\ge0\): sizes are read through the untwisted map alone, the valuation at each prime place through a twist \(\xi_\iota\) allowed there, at the price \(b_{\mathrm{vol}}\), the height of \(Z(1)/Z(\xi_\iota)\), and completing the family to a basis costs \(n''(b_{\mathrm{short}}+b_{\mathrm{den}})\); complete proof, with a two-dimensional example over \(\mathbb Q(i)\) where equality holds; this is the lower bound of Theorem C.'
   local-fields:
     summary: A non-archimedean local field is a finite extension of \(\mathbb Q_p\) or of \(\mathbb F_q((t))\); its unramified extensions are determined by their residue degree, and the degree of a general extension is the product of the residue degree and the ramification index.
-    plan: Introduce local fields, their integers, uniformisers and residue fields, compute unramified extensions, and explain the meaning of the development's condition “\(E_w \cong Q_p\)”.
   dirichlet-unit-theorem:
-    summary: \(\mathcal O_K^\times\cong\mu(K)\times\mathbb Z^{r_1+r_2-1}\), the regulator is the covolume of the unit lattice, and the class number formula relates \(h_KR_K\) to the residue of \(\zeta_K\) at \(s=1\); for imaginary quadratic fields \(h(D)=w\sqrt{|D|}L(1,\chi_D)/2\pi\). The unit theorem is the case \(K_1\) of Borel's rank theorem; the counts for the plus parts use the class number of an auxiliary imaginary quadratic field.
-    plan: State and prove the unit theorem, define the regulator, and draw the analogy with Borel's theorem on ranks of higher K-groups.
+    summary: \(\mathcal O_K^\times\cong\mu(K)\times\mathbb Z^{r_1+r_2-1}\), the regulator is the covolume of the unit lattice, and the class number formula relates \(h_KR_K\) to the residue of \(\zeta_K\) at \(s=1\); the main line uses the kernel of the logarithmic map (in a CM field an algebraic integer with \(\gamma\bar\gamma=1\) is a root of unity), the finiteness of the class group, the explicit class number bound \(\log h_E\le x^{30}\) and the \(S\)-unit theorem.
   euclidean-lattice:
     summary: A Euclidean lattice is a discrete subgroup of a finite-dimensional real inner product space; it is always freely generated by linearly independent vectors, and its geometry is described by the Gram matrix.
-    plan: Define lattices, bases and rank, use \(Z^n\) and the image of \(O_K\) as examples, and prepare covolume and slopes.
   covolume-gram-determinant:
-    summary: The covolume of a lattice is the square root of the Gram determinant of a basis; the degree \(\widehat\deg L=-\log\operatorname{covol}(L)\) and the slope \(\widehat\deg L/\operatorname{rk}L\) are the starting point of the Arakelov language; degrees are additive for saturated sublattices and quotient lattices.
-    plan: Define the covolume, prove the multiplicativity for sublattices and quotients, and explain the development's definitions of deg, rk and slope (“lattice invariants in the development”).
+    summary: The covolume of a lattice is the square root of the Gram determinant of a basis; the index formula, multiplicativity for saturated sublattices and quotient lattices, and Hadamard's inequality are the basic tools of the two-sided estimate of Gram determinants in the main line.
   minkowski-convex-body:
     summary: A centrally symmetric convex body of volume greater than \(2^n\operatorname{covol}(L)\) contains a non-zero lattice point; this gives the Minkowski bound, the finiteness of the class group and \(|d_K|>1\) for \(K\neq\mathbb Q\).
-    plan: State and prove the convex body theorem, demonstrate its use for finiteness of the class group, and lead to successive minima.
+  sizes-of-data:
+    summary: 'The definition of admissible data (parameters \(q_0,d\), the field \(E=K(\zeta_{q_1})\), the \(a\)-places and the sparse \(b\)-places, the weights \(\kappa\), the scales \(x\le x_1\le b\), the ranks \(m,r\), the primes \(p_0,p_1,N\), the twists), a complete table of the sizes with proofs, and the reason why \(m\) is about \(\sqrt x\): three costs that grow like \(m^2\) (comparison operator, denominators, loss at the level \(N\)) each force \(m^2\) to be at most \(x\) times powers of \(\log b\) and \(\log x_1\), so a larger \(m\) forces a larger \(\log b\), and the factor \(\log^6b\) takes back more than \(1/m\) gains.'
   successive-minima:
-    summary: The successive minima \(\lambda_1\le\dots\le\lambda_n\) of a lattice satisfy Minkowski's second theorem, \(\prod\lambda_i\) being comparable to \(\operatorname{covol}(L)/\operatorname{vol}(B)\) up to constants depending only on \(n\); they are the classical version of the slope filtration.
-    plan: Define successive minima and state the second theorem, and relate them to Harder–Narasimhan slopes (slopes approximate \(-\log \lambda_i\)).
+    summary: The successive minima \(\lambda_1\le\dots\le\lambda_n\) of a lattice satisfy Minkowski's second theorem, \(\prod\lambda_i\) being comparable to \(\operatorname{covol}(L)/\operatorname{vol}(B)\) up to constants depending only on \(n\); the largest degree of a sublattice of rank \(k\) lies between \(-\sum_{i\le k}\log\lambda_i\) and this plus \(\log(2^k/\operatorname{vol}(B_k))\).
   dual-lattice:
     summary: The dual \(L^{\vee}=\{x:\langle x,L\rangle\subset\mathbb{Z}\}\) of a lattice L satisfies \(\operatorname{covol}(L^{\vee})=\operatorname{covol}(L)^{-1}\), and under duality the maximal and minimal slopes are interchanged and change sign.
-    plan: Define dual lattices and prove \(\mu_{\min}(L^{\vee}) = -\mu_{\max}(L)\), and explain the development's use of the row lattice R and the target lattice cc \(= R^{\vee}\).
   smith-normal-form:
-    summary: A matrix over a principal ideal domain can be brought to diagonal form, the elementary divisors compute the index [M:N] of a submodule, and the local length \(\mathrm{len}_w\) is defined from them.
-    plan: 'State the Smith normal form and the elementary divisor theorem, and explain the computation of indices of local modifications, \(\log[a^{\tau} M: N] = \sum \log N(w) \mathrm{len}_w\).'
+    summary: Matrices over a principal ideal domain or a valuation ring can be brought to diagonal form; the elementary divisors compute the index of a submodule, and the first one decides divisibility; over coefficient rings whose valuation is not discrete this bounds colengths and indices.
   hermitian-lattices:
     summary: A Hermitian lattice in a Hermitian space \(V\) over a CM extension \(E/F\) is a finitely generated \(\mathcal O_E\)-submodule \(L\) spanning \(V\); its dual is \(L^\sharp=\{x:h(x,L)\subset\mathcal O_E\}\), and \(L\) is integral if \(L\subset L^\sharp\) and unimodular if \(L=L^\sharp\); these conditions are local, and lattices that are locally isometric everywhere form a genus.
-    plan: Define Hermitian \(O_K-\mathrm{lattices}\) and their realisation over totally complex fields, and explain the development's description of metrics by a basis and frame matrices.
-  hermitian-vector-bundles:
-    summary: A Hermitian vector bundle on Spec \(O_K\) is a finitely generated projective \(O_K-\mathrm{module}\) with a Hermitian metric at each infinite place, an arithmetic analogue of a vector bundle on a curve.
-    plan: Define Hermitian vector bundles and morphisms, and explain their equivalence with Hermitian \(O_K-\mathrm{lattices}\) and with the development's “realisation of metrised vector spaces”.
   arakelov-degree:
-    summary: The Arakelov degree of a Hermitian vector bundle over a number field \(K\) is \(\log\#(E/\sum\mathcal O_Ks_i)-\sum_\sigma\log\|s_1\wedge\dots\wedge s_r\|_\sigma\), independent of the basis; for a lattice over \(\mathbb Z\) it is \(-\log\) of the covolume. The normalised degree divides by \(n_K\); the route's slopes and heights are twice Bost's normalisation.
-    plan: Define the Arakelov degree with the normalisation deĝ \(O_K = 0\), and explain that the development's normalised slope \(\mu\) is exactly twice Bost's normalised slope.
+    summary: The Arakelov degree of a Hermitian vector bundle over a number field \(K\) is \(\log\#(E/\sum\mathcal O_Ks_i)-\sum_\sigma\log\|s_1\wedge\dots\wedge s_r\|_\sigma\), independent of the basis, and \(-\log\) of the covolume for a lattice over \(\mathbb Z\); the covolume and index of the two-sided estimate of a Gram determinant say that the normalised degree of the module spanned by a family is at most its index.
   behrend-construction:
-    summary: \(\{1,\dots,N\}\) contains a subset of size at least \(N\exp(-c\sqrt{\log N})\) without three-term arithmetic progressions, built from lattice points on a sphere. The route uses a variant with a dilation parameter to choose the thick set over the host field; the windows of the \(\text{Ш}\) window bound are chosen by the pigeonhole principle instead.
-    plan: Give Behrend's spherical construction, and explain that the announcement claims it is used to choose the Iwasawa tower precisely, while a preliminary reading found such sets only off the checked main path (not verified here).
+    summary: The set \(\{1,\dots,N\}\) contains a subset of size at least \(N\exp(-c\sqrt{\log N})\) without three-term progressions, built from lattice points on a sphere; a strengthened form, which avoids all weighted means with total weight at most \(B\) at once, gives the sparse \(b\)-places in the proof of the one-sided bound.
   adeles-ideles:
     summary: The adele ring \(\mathbb A_K\) is the restricted direct product of all completions, the idele group \(\mathbb A_K^\times\) is its unit group, and \(K\) embeds diagonally as a discrete subgroup.
     plan: Define adeles and ideles, prove that K is discrete and cocompact in \(A_K\), and explain the finite adeles \(A_f\) and their role in the domain of automorphic forms.
@@ -718,6 +708,8 @@ concepts:
     summary: 'The precise statements of Theorems A (short forms), B (enough forms) and C (integral forms are long), and the main inequality \(m\cdot\mathrm{rem}\le f\,a\log^5b\) deduced from them: the Gram determinant of a family of lifts is bounded from both sides, and the main amount cancels.'
   one-sided-bound:
     summary: 'The bound \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\) from the main inequality: the remainder \(\mathrm{rem}\) is written through the prime remainders at two cut-offs \(x\) and \(x_1\), the prime number theorem for the remainders handles the far cut-off, and \(m\ge\sqrt x\); at integers the constant is \(64\varphi(q_0)+3\).'
+  hadamard-inequality:
+    summary: For positive semidefinite hermitian matrices, Fischer's inequality \(\det A\le\det P\det Q\), Hadamard's inequality \(\det A\le\prod_ia_{ii}\) and the Cauchy–Schwarz inequality \(|\det B|^2\le\det P\det Q\) for determinants all follow from the Ostrowski–Taussky inequality (complete proofs), and they give the upper bound for covolumes, the cost of completing a family of vectors and the bound for the conjugates of a Gram determinant.
 sources:
   Lean 官方文档: Lean documentation
   Mathlib 文档: Mathlib documentation

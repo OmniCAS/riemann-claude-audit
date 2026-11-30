@@ -4,7 +4,7 @@
 
 ### 数据
 
-固定\(18480\)的倍数\(q_0\)以及素数\(d\equiv q_0/2-1\pmod{q_0}\)；令\(K=\mathbb Q(\sqrt{-d})\)，\(\Lambda_K(n)=\Lambda(n)(1-\chi_d(n))\)。对大整数\(x\)，构造给出*可容许数据*（[[admissible-data]]，[[sizes-of-data]]）。这里需要的是以下几项。
+固定\(18480\)的倍数\(q_0\)以及素数\(d\equiv q_0/2-1\pmod{q_0}\)；令\(K=\mathbb Q(\sqrt{-d})\)，\(\Lambda_K(n)=\Lambda(n)(1-\chi_d(n))\)。对大整数\(x\)，构造给出*可容许数据*（[[sizes-of-data]]）。这里需要的是以下几项。
 
 - 整数\(x<x_1<b\)，满足\(x^{10^6}\le x_1\)，\(x_1^{10^6}\le b\)以及\((\log b)^{100}\le x\)；求导的阶\(a=xb\)；提升的个数\(m\)，满足\(\sqrt x\le m\le2\sqrt x\)；秩\(k\ge x^5/2\)。
 - CM 域\(E=K(\zeta)\)，其中\(\zeta\)是\(q_1=q_0T\)次单位根。\(T\)只含素因子 2 与 3，所以整除\(q_1\)的素数都整除\(q_0\)，从而在\(K\)中分裂。它的\(f=T\varphi(q_0)\)个无穷位以\(\Phi=(\mathbb Z/q_1)^\times\)为指标。*\(a\)-位*\(\Phi_a\)是\(\equiv1\pmod{q_0}\)的那\(T\)个位；*\(b\)-位*\(\Phi_b\)是\(\equiv-1\pmod{q_0}\)的位中的一个稀疏集合，满足\(\#\Phi_a\le\#\Phi_b\log b\)。
@@ -28,7 +28,7 @@ s_{\mathrm{main}}=a\bigl(\log(a/\bar\kappa)+c_1\bigr),\qquad \mathrm{rem}=\sum_{
 
 ### 指标与协体积
 
-*素位*是一对\(\iota=(\ell,j)\)，由素数\(\ell\)与域同构\(j\colon\mathbb C\to\overline{\mathbb Q}_\ell\)组成。**目标空间**\(\mathcal T\)是定酉群上自守形式构成的有限维空间，维数为\(D\ge1\)。对每个反分圆的*扭*\(\xi\)（平凡的扭记为\(1\)），它带有一个映入内积空间的线性映射\(\Theta_\xi\)，即以\(\xi\)扭转的\(m\)个 theta 提升构成的链；对每个素位\(\iota\)，它带有一个由*整*形式构成的模，即在所有模与\(\ell\)互素的\(\xi\)对应的\(\Theta_\xi\)下，像在\(\iota\)处都是整的那些形式（[[twisted-lattice]]）。\(\mathcal T\)中的有限族\(y=(y_i)\)
+*素位*是一对\(\iota=(\ell,j)\)，由素数\(\ell\)与域同构\(j\colon\mathbb C\to\overline{\mathbb Q}_\ell\)组成。**目标空间**\(\mathcal T\)是定酉群上自守形式构成的有限维空间，维数为\(D\ge1\)。对每个\(m\)重*扭*\(\xi\)（\(\mathrm U(1)(\mathbb A_E)\)的权为\(0\)的特征，其驯顺部分\(\psi_w\)在一个有限位集\(Q(\xi)\)的每个位\(w\)处满足\(\psi_w^{\,j}\ne1\)，\(1\le j\le m\)；[[sizes-of-data]]，定义 3；平凡的扭记为\(1\)），它带有一个映入内积空间的线性映射\(\Theta_\xi\)，即\(m\)个 theta 提升构成的链，其中第\(j\)个提升用\(\xi^j\)扭转；对每个素位\(\iota\mid\ell\)，它带有一个由*整*形式构成的模，即在所有满足\(\ell\nmid\mathrm{Nm}\,Q(\xi)\)的\(\Theta_\xi\)下，像在\(\iota\)处都是整的那些形式（[[target-lattice]]，[[twist-for-each-prime]]）。\(\mathcal T\)中的有限族\(y=(y_i)\)
 
 - **指标至多为\(\delta\)**，是指存在\(\delta_\ell\ge0\)，使得\(\sum_\ell\delta_\ell\log\ell\le\delta\)，且对每个\(\iota\mid\ell\)有一个元素在\(\iota\)处为整、满足\(|\det u|_\iota\ge\ell^{-\delta_\ell}\)的矩阵\(u\)，使每个\(\sum_ku_{ik}y_k\)在\(\iota\)处为整；
 - **协体积至多为\(c\)**，是指对\(\mathbb C\)的每个自同构\(\sigma\)都有\(\bigl|\det\bigl(\langle\sigma\Theta_1y_i,\sigma\Theta_1y_k\rangle\bigr)_{i,k}\bigr|\le e^{c}\)，其中\(\sigma\)作用在使内积具有有理矩阵的坐标上。
@@ -104,6 +104,6 @@ m\,\mathrm{rem}\le2(4E_0+2I_0)=8fa\log^4b+40\log(1+2b^2)\,fa\log^3b\le fa\log^5b
 
 ## 出处
 
-- Lean：`New.Data.span_short_integralRamified_eq_top`与`New.Data.indexLe_normalizedPoincare`（定理 A），`New.Data.enough_forms`（定理 B），`New.Data.integral_forms_long`（定理 C），`New.TwistedLattice.covolumeLe_of_normSqAt_le`（Hadamard），`New.Data.mainAmount_nonneg`，`New.star_inequality`（主不等式）。上述陈述（包括常数）已在 commit `72fead10` 处与这些声明以及证明该不等式的文件开头的误差表对照过。
+- Lean：`New.Data.span_short_integralRamified_eq_top`与`New.Data.indexLe_normalizedPoincare`（定理 A），`New.Data.enough_forms`（定理 B），`New.Data.integral_forms_long`（定理 C），`New.TwistedLattice.covolumeLe_of_normSqAt_le`（Hadamard），`New.Data.mainAmount_nonneg`，`New.star_inequality`（主不等式）。扭是\(m\)重扭 `New.Data.MFoldTwist`（`New/Reduction/Data/LevelAndTwists.lean`），即 `New.Data.targetLattice` 的扭。上述陈述（包括常数）已在 commit `72fead10` 处与这些声明以及证明该不等式的文件开头的误差表对照过。
 - Liu，*The Rhythm of Primes*，§9.1–9.3（定理 A、B、C 与定理 9.4）；上文的证明依循此书。Rubinstein，*An outline of the shortened proof*，第 9 步。
 - 相关的“大小对整除性”论证：Bombieri 1973（Stepanov 方法）；Pritsker 2005（Gelfond–Schnirelman 方法）；Bost 2001 与 Laurent 1994（斜率与插值行列式）。

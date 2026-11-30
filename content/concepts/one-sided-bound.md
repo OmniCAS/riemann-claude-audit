@@ -70,10 +70,10 @@ R_{q_0}(x)\le\varphi(q_0)\frac{(2x^{\eta})^6}{\sqrt x}+x^{-2}+2x^{\eta}x^{-2}\le
 
 在命题 3 中，除去素数定理使之可忽略的项，右边是\(\log^6b/m\)。因子\(\log^6b\le64x^{6\eta}\)是主量相消之后构造的全部代价：\(\log^5b\)来自主不等式，另一个\(\log b\)来自两组位之比\(\#\Phi_a/\#\Phi_b\)。因子\(1/m\)是收益：对\(m\)个提升中的每一个，余项都进入定理 A 的上界一次。由\(m\ge\sqrt x\)，界为\(x^{-1/2+6\eta}\)。
 
-这些陈述并没有说明为什么\(m\)约为\(\sqrt x\)而不更大：这是对可容许数据的一个约束，其中\(m\in[\sqrt x,2\sqrt x]\)从一开始就固定，水平\(N\)满足\(m\log b\le\log N\le30\,m\log b\)，而定理 C 中关于\(m\)个提升之链的界含有一个大小为\(m^2\)乘以其他参数的高度。本书尚未把\(m\)的上限追溯到单个不等式；这一点列在待完成的阅读任务中。
+\(m\)为什么约为\(\sqrt x\)而不更大，是对可容许数据的一个约束，数据从一开始就固定了\(m\in[\sqrt x,2\sqrt x]\)。证明中有三个不等式，每个都迫使\(m^2\lesssim x(\log b)^c\)：定理 C 中一次提升的代价要求\(3m^2\lesssim x\log^2b\)；定理 C 中扭的分母要求\(m^2\lesssim x\log^2b\)（相差一个常数因子）；定理 A 中层\(N\)处的损失（其中\(\log N\ge m\log b\)）要求\(m^2\le2x\log b\log x_1\)，而\(\log x_1\le(\log b)^{1/6}\)。若取\(m=x^{1/2+\theta}\)，\(\theta>0\)，就必须有\(\log b\ge x^{\eta}\)且\(\eta\ge\theta\)（相差常数），于是因子\(\log^6b\)收回的比因子\(1/m\)带来的更多：界\(\log^6b/m\)至少约为\(x^{-1/2+5\theta}\)。条件\(2m^2t\,x_1\le b\)（其中\(t=5r\)）使定理 C 中补全成基所用的标量的代价保持为\(b\)，它也是\(m\)的二次式，但不是起限制作用的那个：\(b\)远大于\(t\,x_1\)乘以\(x\)的任何幂。细节见[[sizes-of-data]]中“为什么\(m\)约为\(\sqrt x\)”一节。
 
 ## 出处
 
-- Lean：`New.Data.totalRemainder_eq`（命题 2），`New.Data.primeRemainder_le`（命题 3），`New.eventually_abs_primeRemainder_le`（定理 4），`New.eventually_exists_data`（数据），`New.eventually_primeRemainder_natCast_le`（整数处的界，常数为\(64\varphi(q_0)+3\)），`New.eventually_primeRemainder_le_rpow`（本定理）。陈述与常数已在 commit `72fead10` 处与这些声明对照。
-- Liu，*The Rhythm of Primes*，§6（定理 6.4–6.6）以及 §9.1、§9.4（引理 9.1，命题 9.2 与 9.8，定理 9.9）；上文的证明依循此书。关于两个截断，见 Rubinstein，*An outline of the shortened proof*，第 9–10 步。
+- Lean：`New.Data.totalRemainder_eq`（命题 2），`New.Data.primeRemainder_le`（命题 3），`New.eventually_abs_primeRemainder_le`（定理 4），`New.eventually_exists_data`（数据），`New.eventually_primeRemainder_natCast_le`（整数处的界，常数为\(64\varphi(q_0)+3\)），`New.eventually_primeRemainder_le_rpow`（本定理）。条件\(2m^2t\,x_1\le b\)是 `New.Data.integral_forms_long` 中的 `h_cost`。陈述与常数已在 commit `72fead10` 处与这些声明对照。
+- Liu，*The Rhythm of Primes*，§6（定理 6.4–6.6）以及 §9.1–9.4（引理 9.1，命题 9.2 与 9.5，定理 9.6）；上文的证明依循此书。关于两个截断，见 Rubinstein，*An outline of the shortened proof*，第 9–10 步。
 - Montgomery–Vaughan 2007，推论 11.19（带经典误差项的算术级数素数定理）。

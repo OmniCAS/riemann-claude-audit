@@ -33,10 +33,11 @@ Dedekind 情形：\(M=\mathbb Z[i]^2\)，\(N=(1+i)\mathbb Z[i]\oplus3\mathbb Z[i
 
 ## 在本问题中的作用
 
-在记账中，格在有限位处的修改写成 \(N_u=\prod_w\mathfrak p_w^{-k_w}\Lambda_u\)，其中 \(\Lambda_u\) 是基格中在各位 \(w\) 处余长为 \(\operatorname{len}_u(w)\) 的子格。次数公式里的 \(\log\#(M/\Lambda)=\sum_w\operatorname{len}_u(w)\log N(\mathfrak p_w)\) 就是定理 3，它给出 (A2) 中斜率的变化（[[arakelov-degree]]、[[slope-modification-finite-places]]）。可除性 \(T(L)\subset p^eM\) 是关于第一个初等因子的陈述：沿链复合时，若每次提升把 \(\Lambda_{j-1}\) 映进 \(p^{e_j}\Lambda_j\)，复合就把 \(\Lambda_0\) 映进 \(p^{e_1+\dots+e_m}\Lambda_m\)，指数相加（[[iterated-theta-lifts]]）。指数为 \(p\) 的子格也是 Kneser 邻格方法的出发点（[[automorphic-forms-definite-unitary]]）。
+主线用到初等因子的三种形式，都在不一定是主理想整环的环上：系数环 \(\mathcal O_\iota\) 是 \(\overline{\mathbb Q}_\ell\) 的整数环，它的赋值不离散，但仍是赋值环，矩阵在其上仍有 Smith 标准形。其一，余长：赋值整环上方阵的像的余长整除它的行列式，这由赋值环上的 Smith 标准形得到；一族形式的指标正由这样的矩阵定义（[[colength]]、[[twist-for-each-prime]]）。推论区分了两件事：\(T(L)\subset p^eM\) 只看第一个初等因子，指数看全部初等因子；一族向量的公因子与它的指标正是这两件事（[[gram-determinant-squeeze]] 的推论 2）。其二，上界一侧的初等因子定理估计边 Hecke 算子的初等因子的平均指数，在一小部分初等因子之外成立，并用余长代替长度（[[elementary-divisor-theorem]]）。其三，在整有限阿代尔这样的环中，若任两个元素中总有一个整除另一个（逐个分量地），方阵就可以用整的行列变换对角化；由此得到 \(\mathrm{GL}_n\) 的球 Hecke 代数的交换性（Gelfand 的方法），以及幺模 Hermite 格的 Witt 延拓定理与 Iwasawa 分解所需的整矩阵的约化（[[hecke-operators]]）。
 
 ## 出处
 
-- Newman 1972（整数矩阵与 Smith 标准形）；Cohen 2000（Dedekind 整环上的 Hermite 与 Smith 标准形）；Neukirch 1999。
+- Newman 1972（整数矩阵与 Smith 标准形）；Cohen 2000（Dedekind 整环上的 Hermite 与 Smith 标准形）；Neukirch 1999；Kaplansky 1949（赋值环上矩阵的对角化）。
 - Mathlib：`Module.Basis.SmithNormalForm`、`Submodule.smithNormalForm`。
-- paper-adriazola-route §4.5，(4.14)–(4.15)（在有限位处修改的格与次数公式中的余长）。
+- Lean，在提交 `72fead10` 处对照：`New.IsValuationPair.smith_normal_form`、`New.submoduleIndex`、`New.colLattice`、`New.IsHeckeFunction.heckeFun_comm`（在 `Lib/General/LinearAlgebra/IntegralLattices.lean`）与 `New.IsValuationPair.hermite`（在 `Lib/General/LinearAlgebra/HermiteForm.lean`）；`New.ColengthDvd.of_det_dvd`（在 `New/Reduction/Lattices/Colength.lean`）；`New.FrobeniusCycle.elementary_divisors` 与 `New.FrobeniusCycle.elementary_divisors_length`（在 `New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean`）。
+- Liu，*The Rhythm of Primes*，§7.2，引理 7.6，第 25 页；§21，定理 21.14，第 154 页；§27.1，引理 27.1，第 194 页。

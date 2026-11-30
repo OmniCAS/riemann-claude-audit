@@ -1,6 +1,6 @@
 ## 定义
 
-一切嵌入都是实嵌入的数域称为**全实域**（totally real field）。数域 \(E\) 称为 **CM 域**（CM field），如果它是某个全实域 \(F\) 的二次扩张，并且是全复域（[[number-field]]）。这时 \(F\) 是 \(E\) 的最大全实子域，记作 \(E^+\)。等价地，\(E=F(\sqrt{-\delta})\)，其中 \(\delta\in F\) **全正**：对 \(F\) 的每个嵌入 \(\tau\)，\(\tau(\delta)>0\)。\(E\) 的一个 **CM 型**是一半嵌入的集合 \(\Phi\)，使 \(\Phi\) 与它的复共轭 \(\bar\Phi\) 恰好分拆全部嵌入（[[cm-fields]]）。
+一切嵌入都是实嵌入的数域称为**全实域**（totally real field）。数域 \(E\) 称为 **CM 域**（CM field），如果它是某个全实域 \(F\) 的二次扩张，并且是全复域（[[number-field]]）。这时 \(F\) 是 \(E\) 的最大全实子域，记作 \(E^+\)。等价地，\(E=F(\sqrt{-\delta})\)，其中 \(\delta\in F\) **全正**：对 \(F\) 的每个嵌入 \(\tau\)，\(\tau(\delta)>0\)。\(E\) 的一个 **CM 型**是一半嵌入的集合 \(\Phi\)，使 \(\Phi\) 与它的复共轭 \(\bar\Phi\) 恰好分拆全部嵌入。
 
 命题 1（复共轭居中）。设 \(E\) 是 CM 域，\(c\) 是 \(E/E^+\) 的非平凡自同构。则对 \(E\) 的每个嵌入 \(\sigma\colon E\to\mathbb C\) 与每个 \(x\in E\)，
 \[
@@ -26,16 +26,17 @@ CM 域上可以谈 Hermite 型。设 \(a_1,\dots,a_n\in F\)，令 \(h(x,y)=\sum_
 
 \(E=\mathbb Q(\zeta_5)\)。\(E^+=\mathbb Q(\zeta_5+\zeta_5^{-1})=\mathbb Q(\sqrt5)\)，因为 \(\zeta_5+\zeta_5^{-1}=\tfrac{-1+\sqrt5}2\)。令 \(t=\zeta_5+\zeta_5^{-1}\)，则 \(t^2+t-1=0\)，\((\zeta_5-\zeta_5^{-1})^2=t^2-4=-3-t=-\tfrac{5+\sqrt5}2\)，所以 \(E=F(\sqrt{-\delta})\)，\(\delta=\tfrac{5+\sqrt5}2\)。\(\delta\) 的两个共轭 \(\tfrac{5\pm\sqrt5}2\approx3.618,\ 1.382\) 都是正数，\(\delta\) 全正。数值核对：嵌入 \(\zeta_5\mapsto e^{2\pi i/5}\) 给出 \((2i\sin72^\circ)^2\approx-3.618034\)，嵌入 \(\zeta_5\mapsto e^{4\pi i/5}\) 给出 \((2i\sin144^\circ)^2\approx-1.381966\)。复共轭是 \(\zeta_5\mapsto\zeta_5^{-1}\)。
 
-\(E=\mathbb Q(\sqrt{-3},\sqrt{-7})\)。它是 \(\mathbb Q\) 的交换扩张，Galois 群为 \((\mathbb Z/2)^2\)，全复，由命题 2 是 CM 域。复共轭同时改变 \(\sqrt{-3}\) 与 \(\sqrt{-7}\) 的符号，固定 \(\sqrt{-3}\sqrt{-7}=-\sqrt{21}\)，所以 \(E^+=\mathbb Q(\sqrt{21})\)。四个嵌入中 \(\sqrt{-7}\mapsto i\sqrt7\) 的两个组成一个 CM 型。这是宿主域在最小参数下的形状：宿主域是含有 \(\sqrt{-q}\) 与 \(\sqrt{-d}\)（\(q,d\equiv3\pmod4\)）的交换 CM 域（[[sha-window-bound-v]]），这里 \(q=3\)，\(d=7\)。
+\(E=\mathbb Q(\sqrt{-3},\sqrt{-7})\)。它是 \(\mathbb Q\) 的交换扩张，Galois 群为 \((\mathbb Z/2)^2\)，全复，由命题 2 是 CM 域。复共轭同时改变 \(\sqrt{-3}\) 与 \(\sqrt{-7}\) 的符号，固定 \(\sqrt{-3}\sqrt{-7}=-\sqrt{21}\)，所以 \(E^+=\mathbb Q(\sqrt{21})\)。四个嵌入中 \(\sqrt{-7}\mapsto i\sqrt7\) 的两个组成一个 CM 型。
 
 反例：\(\mathbb Q(\sqrt[3]2,\sqrt{-3})\) 是全复的 Galois 扩张，Galois 群为 \(S_3\)。复共轭是一个对换，不在中心里；它的三次子域 \(\mathbb Q(\sqrt[3]2\,\zeta_3^k)\) 都不是全实的，所以它没有指数为 \(2\) 的全实子域，不是 CM 域。
 
 ## 在本问题中的作用
 
-这条路线中的 theta 提升在 CM 扩张 \(E/E^+\) 上的 Hermite 空间的酉群之间进行；这些空间是全正定的，所以酉群在每个实位上紧，自守形式只是有限个格类上的函数（[[hermitian-spaces]]、[[definite-unitary-groups]]、[[iterated-theta-lifts]]）。正定性也让格在每个复位上有一个 Hermite 度量，这是斜率的出发点（[[hermitian-lattices]]）。宿主域是交换 CM 域，次数 \(4n\) 随尺度增长（\(n=c\,2^e\)，\(c\) 整除 \(\psi\) 的阶；对 \(\zeta\)，\(c=1\)），复共轭对应 \((\mathbb Z/N)^\times\) 中的 \(-1\)；提升的核是定义在 \(\operatorname{Hom}(\mathbb C^{N_j},\mathbb C^{N_{j+1}})^\Phi\) 上的 theta 函数，\(\Phi\) 是一个 CM 型（[[sha-window-bound-v]]、[[cm-fields]]）。
+主线的域 \(E=K(\zeta)\) 嵌入 \(\mathbb Q(\zeta_{q_1d})\)，是全复的交换域，由命题 2 是 CM 域；它的复共轭把 \(\zeta\) 变成 \(\zeta^{-1}\)，把 \(\sqrt{-d}\) 变成 \(-\sqrt{-d}\)（[[cyclotomic-fields]]）。命题 1 在三处用到。其一，Gram 行列式的共轭：对坐标在 \(E\) 中的向量与有理的 Gram 矩阵，\(\sigma(\langle v_i,v_k\rangle)=\langle\sigma v_i,\sigma v_k\rangle\)，因为嵌入 \(\sigma\) 与复共轭交换（[[gram-determinant-squeeze]] 的引理 5）。其二，\(\mathrm U(1)\) 的特征：\(\mathrm U(1)(\mathbb A)\) 是 \(E\) 的阿代尔中满足 \(u\bar u=1\) 的元素，路线中的扭都是它的特征（[[sizes-of-data]]）。其三，Hermite 空间：\(X_j\)、\(Y_j\)、\(W_j\)、\(V_j\) 是 \(E/E^+\) 上的 Hermite 空间，其中 \(X_j\) 与 \(V_j\) 全正定，它们的酉群在 \(E^+\) 的每个实位上紧（[[spaces-x-y-w-v]]、[[definite-unitary-groups]]）。此外 \(E\) 含 \(5040\) 次本原单位根，所以 \(E/E^+\) 在一切有限位不分歧，\(|d_E|=d_{E^+}^2\)（[[local-fields]]）。
 
 ## 出处
 
 - Washington 1997（CM 域、复共轭居中、单位指数）；Shimura 1998（CM 域与 CM 型）。
 - Mathlib：`NumberField.IsCMField`、`NumberField.IsCMField.of_isAbelianGalois`（全复的交换域是 CM 域）。
-- paper-adriazola-route §9，Proposition 9.5 (ii)（宿主域是 CM 域，证明即命题 2 的论证）。
+- Lean，在提交 `72fead10` 处对照：`New.Parameters.toCycloField` 与 \(E\) 在 \(\mathbb Q\) 上的 `IsAbelianGalois` 实例（在 `New/Reduction/Data/FieldsAndPlaces.lean`），由此 `New.Data.E` 带有 Mathlib 的 `IsCMField`（在 `New/Reduction/Data/AdmissibleData.lean`）；CM 型 `New.CMType`；`New.HasPrimitiveRoot5040`（在 `Lib/Adelic/Adeles/Basic.lean`，\(E\) 的实例在 `New/Derivatives/Field/PrimeDecomposition.lean`）；`New.differentIdeal_eq_top` 与 `New.abs_discr_eq_discr_maximalRealSubfield_sq`（在 `Lib/General/NumberTheory/EmbeddingsAndDifferent.lean`）；`New.isCMField_of_forall_exists_conj` 与 `New.isCMField_adjoinRoot_of_forall_root_mul_star_eq`（CM 域的两个判别法，在 `Lib/General/NumberTheory/CMFields.lean`，用于 Galois 表示的基变换与迹公式中的辅助域）。
+- Liu，*The Rhythm of Primes*，§8.2，命题 8.3 (a)(b)，第 29 页。

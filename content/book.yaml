@@ -646,9 +646,8 @@ parts:
       zh: 数域、分圆域与 CM 域
       en: number fields, cyclotomic fields and CM fields
     intro:
-      zh: 这一章复习数域、整数环、判别式与差分、二次域与 CM 域。Hermite 格与 Arakelov 次数都定义在数域的整数环上，后面的 theta 提升也都在 CM 域上进行。
-      en: This chapter reviews number fields, rings of integers, discriminants and differents, quadratic fields and CM fields. Hermitian lattices and the Arakelov degree are defined over rings of integers
-        of number fields, and the theta lifts later all take place over CM fields.
+      zh: 这一章复习主线所用的代数数论：数域、整数环、判别式与差分、二次域与二次互反律、CM 域、素理想的分解、分解群与 Frobenius 元、分圆域、位与完备化、局部域、单位与类数。主线的域是 \(K=\mathbb Q(\sqrt{-d})\) 与 CM 域 \(E=K(\zeta_{q_1})\)：\(E\) 的无穷位、差分与根判别式决定数据的大小，惰性素数在 \(E\) 中的 Frobenius 元决定那里的可除性。
+      en: 'This chapter reviews the algebraic number theory used by the main line: number fields, rings of integers, discriminants and differents, quadratic fields and quadratic reciprocity, CM fields, the decomposition of primes, decomposition groups and Frobenius elements, cyclotomic fields, places and completions, local fields, units and class numbers. The fields of the main line are \(K=\mathbb Q(\sqrt{-d})\) and the CM field \(E=K(\zeta_{q_1})\): the infinite places, the different and the root discriminant of \(E\) fix the sizes of the data, and the Frobenius elements of the inert primes in \(E\) govern the divisibility there.'
     background: true
     sections:
     - number-field
@@ -669,10 +668,8 @@ parts:
       zh: 格、协体积与 Arakelov 次数
       en: lattices, covolumes and the Arakelov degree
     intro:
-      zh: 这一章讲 Euclid 格、协体积与饱和子格、Minkowski 定理与逐次极小、对偶格与 Smith 标准形、Hermite 格与幺模格，以及 Hermite 向量丛的 Arakelov 次数、斜率、Harder–Narasimhan 滤链与线性映射的高度。这是 Bost 斜率不等式的语言，也是[链的记账](#/book/part-chain)所用的语言。
-      en: This chapter covers Euclidean lattices, covolumes and saturated sublattices, Minkowski's theorem and successive minima, dual lattices and the Smith normal form, Hermitian and unimodular lattices,
-        and the Arakelov degree, slopes and Harder–Narasimhan filtration of Hermitian vector bundles together with heights of linear maps. This is the language of Bost's slope inequality and of [the accounting
-        of the chain](#/book/part-chain).
+      zh: 这一章讲格：Euclid 格、协体积与 Gram 行列式、Minkowski 定理与逐次极小、对偶格、Smith 标准形与初等因子、Hermite 格与幺模格，以及 Hermite 向量丛的 Arakelov 次数；最后一节证明 Hadamard、Fischer 与 Cauchy–Schwarz 的行列式不等式。主线中的格是 \(E\) 上 Hermite 空间里的幺模格：短基、Siegel 引理与格点计数用于定理 A 与定理 B，而 Gram 行列式的上下界连同指标与余长构成主不等式的骨架。
+      en: 'This chapter is about lattices: Euclidean lattices, covolumes and Gram determinants, Minkowski''s theorems and successive minima, dual lattices, the Smith normal form and elementary divisors, hermitian and unimodular lattices, and the Arakelov degree of Hermitian vector bundles; the last section proves the determinant inequalities of Hadamard, Fischer and Cauchy–Schwarz. The lattices of the main line are the unimodular lattices of hermitian spaces over \(E\): short bases, Siegel''s lemma and counts of lattice points serve Theorems A and B, and the two-sided bound of a Gram determinant, with the index and the colength, is the frame of the main inequality.'
     background: true
     sections:
     - euclidean-lattice
@@ -682,7 +679,6 @@ parts:
     - dual-lattice
     - smith-normal-form
     - hermitian-lattices
-    - hermitian-vector-bundles
     - arakelov-degree
     - hadamard-inequality
     spine: parts/18-lattices/19-bg-lattices.tex
@@ -691,12 +687,9 @@ parts:
       zh: 高度与乘积公式
       en: Heights and the product formula
     intro:
-      zh: 本章讲：\(\mathbb{C}\) 的位：同构 \(\mathbb{C} \simeq \bar{\mathbb{Q}}_{\ell}\)；一族数的高度；乘积公式与高度非负；模的余长。
-      en: 'This chapter covers: Places of \(\mathbb{C}\): isomorphisms \(\mathbb{C} \simeq \bar{\mathbb{Q}}_{\ell}\); The height of a family of numbers; The product formula and non-negative heights; Colength
-        of modules.'
+      zh: 素位是素数 \(\ell\) 与同构 \(\mathbb C\to\overline{\mathbb Q}_\ell\)，以素位为指标的一族数有高度，常数族 \(1\) 的高度非负，这是乘积公式在证明中的形式。第二页讲模的余长：在赋值不离散的环 \(\mathcal O_\iota\) 上，它代替长度，是指标的代数基础。
+      en: A prime place is a prime \(\ell\) with an isomorphism \(\mathbb C\to\overline{\mathbb Q}_\ell\); families of numbers indexed by prime places have heights, and the constant family \(1\) has non-negative height, the form of the product formula used in the proof. The second page treats the colength of modules, which replaces lengths over the ring \(\mathcal O_\iota\), whose valuation is not discrete, and underlies the index.
     sections:
-    - prime-padic-iso
-    - height-of-family
     - product-formula
     - colength
     spine: parts/18-lattices/20-heights.tex
@@ -705,12 +698,9 @@ parts:
       zh: 扭转格：指标、协体积与每个素数一个扭
       en: 'Twisted lattices: index, covolume and a twist for each prime'
     intro:
-      zh: 本章讲：扭转格；指标与协体积；数 \(Z(\xi)=\det(\Theta_{\xi}*\Theta_{\xi})\)；每个素数一个扭。
-      en: 'This chapter covers: Twisted lattices; Index and covolume; The number \(Z(\xi)=\det(\Theta_{\xi}*\Theta_{\xi})\); A twist for each prime.'
+      zh: 本章证明每个素数一个扭的定理：扭转格上一族向量的协体积加两倍指标，下方由 \(Z(1)/Z(\xi_\iota)\) 的高度与补全成基的代价界住。大小只通过未扭的映射读，每个素位的赋值通过在那里允许的扭读；用于目标形式，它就是定理 C 的下界。
+      en: 'This chapter proves the theorem on a twist for each prime: the covolume plus twice the index of a family in a twisted lattice is bounded below by the height of \(Z(1)/Z(\xi_\iota)\) and the cost of completing the family to a basis. Sizes are read through the untwisted map alone, and the valuation at each prime place through a twist allowed there; for the target forms this is the lower bound of Theorem C.'
     sections:
-    - twisted-lattice
-    - index-and-covolume
-    - twisted-determinant
     - twist-for-each-prime
     spine: parts/18-lattices/21-twisted.tex
   - id: l-data
@@ -718,34 +708,21 @@ parts:
       zh: 数据与各量的大小
       en: The data and the sizes of the quantities
     intro:
-      zh: 本章讲：Behrend 构造；参数 \(q_{0}\) 与 \(d\)；域 \(E=K(\zeta)\) 与它的无穷位；a-位、b-位与权 \(\kappa\)；稀疏的 b-位；可容许数据；各量的大小；对数界的记账；对数窗口中的素数；数据在每个大 \(x\) 处存在；层 \(N\)、扭与 \(m\) 重扭。
-      en: 'This chapter covers: Behrend''s construction; The parameters \(q_{0}\) and d; The field \(E=K(\zeta)\) and its infinite places; a-places, b-places and the weights \(\kappa\); Sparse sets of b-places;
-        Admissible data; The sizes of the quantities; Bookkeeping by logarithmic bounds; Primes in logarithmic windows; Admissible data exist at every large x; The level N, twists and m-fold twists.'
+      zh: 单侧界在每个大整数 \(x\) 处证明，为此固定一族可容许数据：参数 \(q_0,d\) 与域 \(E=K(\zeta_{q_1})\)，\(a\)-位与稀疏的 \(b\)-位及其权，尺度 \(x\le x_1\le b\)，秩 \(m\approx\sqrt x\) 与 \(r\approx x^5\)，三个素数 \(p_0,p_1,N\)。本章给出它们的定义与各量大小的完整表格，说明 \(m\) 为什么约为 \(\sqrt x\)，并证明这样的数据在每个大 \(x\) 处存在；稀疏的 \(b\)-位来自 Behrend 构造的一个加强形式。
+      en: 'The one-sided bound is proved at each large integer \(x\), and for this a family of admissible data is fixed: the parameters \(q_0,d\) and the field \(E=K(\zeta_{q_1})\), the \(a\)-places and the sparse \(b\)-places with their weights, the scales \(x\le x_1\le b\), the ranks \(m\approx\sqrt x\) and \(r\approx x^5\), and three primes \(p_0,p_1,N\). This chapter defines them with a complete table of their sizes, explains why \(m\) is about \(\sqrt x\), and proves that such data exist at every large \(x\); the sparse \(b\)-places come from a strengthened form of Behrend''s construction.'
     sections:
-    - behrend-construction
-    - parameters-q0-d
-    - field-e-places
-    - a-places-b-places
-    - sparse-places
-    - admissible-data
     - sizes-of-data
-    - log-bounds
-    - primes-in-windows
+    - behrend-construction
     - existence-of-data
-    - level-and-twists
     spine: parts/18-lattices/22-data.tex
   - id: l-primesums
     title:
       zh: 素数和、主量与余项
       en: Prime sums, the main amount and the remainder
     intro:
-      zh: 本章讲：素数和 \(s_{\mathrm{fin}}\)；\(s_{\infty}\)：一次 \(j\) 阶导数的代价；主量 \(h_{\mathrm{dir}}\) 与 \(h_{\mathrm{main}}\)；余项 \(\mathrm{rem}\) 与两尺度恒等式；目标形式作为扭转格。
-      en: 'This chapter covers: The prime sums \(s_{\mathrm{fin}}\); \(s_{\infty}\): the charge of a derivative of order j; The main amounts \(h_{\mathrm{dir}}\) and \(h_{\mathrm{main}}\); The total remainder
-        and the two-scale identity; The target forms as a twisted lattice.'
+      zh: 主不等式比较的量由数据定义：素数和 \(s_{\mathrm{fin}}\) 度量 theta 函数的导数在不分裂的素数处的整除性，\(s_\infty\) 度量它们的大小，主量 \(h\) 是两者之差的总和，余项 \(\mathrm{rem}\) 是 \(a\)-位上的素数和减去期望值。本章证明这些量的大小以及把余项写成素数余项所需的恒等式，并说明目标形式连同提升链构成一个扭转格，指标与协体积都相对于它定义。
+      en: 'The quantities that the main inequality compares are defined from the data: the prime sums \(s_{\mathrm{fin}}\) measure the divisibility of derivatives of theta functions at the non-split primes, \(s_\infty\) their size, the main amount \(h\) is the total of the differences, and the remainder \(\mathrm{rem}\) is the prime sums at the \(a\)-places less their expected value. This chapter proves the sizes of these quantities and the identities used to write the remainder through prime remainders, and shows that the target forms with the chains of lifts form a twisted lattice, relative to which index and covolume are defined.'
     sections:
-    - prime-sum-sfin
-    - jet-size
-    - main-amount
     - total-remainder
     - target-lattice
     spine: parts/18-lattices/23-primesums.tex

@@ -1057,7 +1057,7 @@ concepts:
   liu: §7
   code: [New/Reduction/Lattices/TwistedLattice.lean]
   summary: \(\mathbb Z\) 上的斜率不等式 \(\widehat\deg\,\bar E\le n\,\widehat\mu_{\max}(\bar F)+\log\|\Lambda^n\varphi\|\)（映射被 \(D\) 整除时再减去 \(n\log D\)），以及 Laurent 对插值行列式的估计 \(|\det f_i(\zeta_j)|\le(r/R)^{L(L-1)/2}L!\prod|f_i|_R\)，均有完整证明；数域上 Bost 的形式只陈述。相关工作：单侧界的证明不依赖它们。
-  deps: [euclidean-lattice, hermitian-vector-bundles, gram-determinant-squeeze]
+  deps: [euclidean-lattice, hermitian-lattices, gram-determinant-squeeze]
   sources: [Bost 1996, Bost 2001, Laurent 1994, Waldschmidt 2000, Liu §7]
   core: true
 - id: quadratic-twist-families
@@ -1149,8 +1149,9 @@ concepts:
   mathlib: [NumberField, NumberField.InfinitePlace, NumberField.mixedEmbedding]
   summary: 数域是 \(\mathbb{Q}\) 的有限扩张，其次数、实嵌入与复嵌入对数 \((r_1,r_2)\) 是最基本的不变量。
   deps: []
-  sources: [Neukirch 1999, Mathlib NumberField]
-  plan: 定义数域与嵌入，给出二次域与分圆域的例子，说明“全实”“全复”与签名 \((r_1,r_2)\)。
+  sources: [Neukirch 1999, Mathlib NumberField, Liu §8.2]
+  code: [New/Reduction/Data/FieldsAndPlaces.lean, New/Reduction/Lattices/Heights.lean]
+  liu: §8.2（命题 8.3）
 - id: ring-of-integers
   title: 整数环与 Dedekind 整环
   en: Rings of integers and Dedekind domains
@@ -1160,8 +1161,9 @@ concepts:
   mathlib: [NumberField.RingOfIntegers, IsDedekindDomain, Ideal.absNorm]
   summary: 数域的整数环 \(O_K\) 是 Dedekind 整环，非零理想唯一分解为素理想之积。
   deps: [number-field]
-  sources: [Neukirch 1999, Mathlib NumberField.RingOfIntegers]
-  plan: 定义整数环与 Dedekind 整环，证明理想的唯一分解，说明分式理想群与理想范数。
+  sources: [Neukirch 1999, Mathlib NumberField.RingOfIntegers, Liu §8.5, Liu §10.1]
+  code: [Lib/General/NumberTheory/ImaginaryQuadraticField.lean, New/Derivatives/Field/PrimeDecomposition.lean, New/Reduction/Data/Existence.lean]
+  liu: §8.5（引理 8.12）、§10.1（命题 10.1）
 - id: discriminant-different
   title: 判别式与差分
   en: Discriminant and different
@@ -1171,8 +1173,9 @@ concepts:
   mathlib: [NumberField.discr, differentIdeal, NumberField.abs_discr_gt_two]
   summary: 判别式 \(d_K\) 与差分理想度量 \(O_K\) 的“体积”与分歧，素数在 \(K\) 中分歧当且仅当它整除 \(d_K\)。
   deps: [ring-of-integers]
-  sources: [Neukirch 1999, Mathlib NumberField.discr]
-  plan: 定义判别式与差分，说明它们与 \(O_K\) 作为格的协体积的关系（数的几何），以及在 Hermite 格斜率归一化中出现的 \(\log|d_K|/n_K\)。
+  sources: [Neukirch 1999, Mathlib NumberField.discr, Liu §8.2, Liu §10.1, Washington 1997]
+  code: [New/Derivatives/Field/PrimeDecomposition.lean, New/Derivatives/Field/ChosenPlaces.lean, Lib/General/NumberTheory/EmbeddingsAndDifferent.lean, New/Reduction/Data/AdmissibleData.lean, New/Reduction/Data/Sizes.lean]
+  liu: §8.2、§8.4（命题 8.9）、§10.1（命题 10.1–10.2，注记 10.3）
 - id: quadratic-fields
   title: 二次域
   en: Quadratic fields
@@ -1181,8 +1184,9 @@ concepts:
   status: classical
   summary: \(\mathbb{Q}(\sqrt{D})\) 的整数环、判别式、单位与类群都可以显式计算，是一切例子的起点。
   deps: [number-field, quadratic-character-field]
-  sources: [标准教材]
-  plan: 计算二次域的整数环、判别式与分解规律，说明虚二次域 \(K*=\mathbb{Q}(\sqrt{-p_K})\) 在 \(\text{Ш}\) 窗口界中的用途。
+  sources: [标准教材, Liu §8.1, Liu §8.5]
+  code: [Lib/General/NumberTheory/ImaginaryQuadraticField.lean, New/Reduction/Data/FieldsAndPlaces.lean, New/Reduction/Data/Existence.lean]
+  liu: §8.1（定义 8.1，引理 8.2）、§8.5（引理 8.12）
 - id: cm-fields
   title: 全实域与 CM 域
   en: Totally real fields and CM fields
@@ -1191,8 +1195,9 @@ concepts:
   status: classical
   summary: CM 域是全实域 \(F\) 的全虚二次扩张 \(E\)，复共轭在 \(E\) 的每个复嵌入下诱导同一个自同构，是酉群与 Hermite 型的天然基域。
   deps: [number-field, quadratic-fields]
-  sources: [标准教材]
-  plan: 定义全实域与 CM 域，证明交换 CM 域的复共轭居中，说明开发中宿主域、\(\chi\) 域都是 CM 域以及 \(E/E^+\) 不分歧的条件。
+  sources: [标准教材, Liu §8.2]
+  code: [New/Reduction/Data/FieldsAndPlaces.lean, Lib/General/NumberTheory/CMFields.lean, Lib/General/NumberTheory/EmbeddingsAndDifferent.lean, Lib/Adelic/Adeles/Basic.lean]
+  liu: §8.2（命题 8.3）
   core: true
 - id: quadratic-reciprocity
   title: 二次互反律
@@ -1203,8 +1208,9 @@ concepts:
   mathlib: [legendreSym.quadratic_reciprocity, legendreSym.at_neg_one, legendreSym.at_two]
   summary: 对奇素数 \(p\ne q\)，\((p/q)(q/p)=(-1)^{(p-1)(q-1)/4}\)，并有关于 \((-1/p)\) 与 \((2/p)\) 的补充律。
   deps: [legendre-jacobi-symbol]
-  sources: [标准教材, Mathlib legendreSym.quadratic_reciprocity]
-  plan: 陈述互反律及补充律，以宿主事实 中 “\((p/d)=1\)” 的推导为例说明它在开发中的用法。
+  sources: [标准教材, Mathlib legendreSym.quadratic_reciprocity, Liu §8.1, Liu §10.2, Liu 附录 B]
+  code: [Lib/General/NumberTheory/ImaginaryQuadraticField.lean, New/Reduction/Data/FieldsAndPlaces.lean, New/Derivatives/Field/PrimeDecomposition.lean, Lib/Analytic/QuadraticTwist.lean]
+  liu: §8.1（引理 8.2）、§10.2（引理 10.4）、附录 B（引理 B.13）
 - id: prime-splitting-ramification
   title: 素理想的分解与分歧
   en: Splitting and ramification of primes
@@ -1214,8 +1220,9 @@ concepts:
   mathlib: [Ideal.ramificationIdx, Ideal.inertiaDeg, Ideal.sum_ramification_inertia]
   summary: 素数 \(p\) 在 \(K\) 中分解为 \(\prod\mathfrak{p}_i^{e_i}\)，且 \(\sum e_if_i=[K:\mathbb{Q}]\)；分裂、惯性、分歧的区分贯穿后文。
   deps: [ring-of-integers, discriminant-different]
-  sources: [Neukirch 1999, Mathlib Ideal.sum_ramification_inertia]
-  plan: 定义分歧指数与剩余次数，在二次域与分圆域中计算分解规律，说明“p 在 \(\mathbb{Q}(\sqrt{-d})\) 中惯性”的判别。
+  sources: [Neukirch 1999, Mathlib Ideal.sum_ramification_inertia, Liu §10.2]
+  code: [Lib/General/NumberTheory/ImaginaryQuadraticField.lean, New/Derivatives/Field/PrimeDecomposition.lean, New/Derivatives/Field/WeilData.lean, New/Derivatives/Field/ChosenPlaces.lean]
+  liu: §10.2（命题 10.5，推论 10.6，命题 10.7）、§10.4（引理 10.13）
 - id: decomposition-inertia-groups
   title: 分解群、惯性群与 Frobenius 元
   en: Decomposition groups, inertia groups and Frobenius elements
@@ -1224,8 +1231,9 @@ concepts:
   status: classical
   summary: 在 Galois 扩张中，素理想的稳定子是分解群，其中作用于剩余域平凡的部分是惯性群，二者的商是剩余域的 Galois 群。
   deps: [prime-splitting-ramification]
-  sources: [Neukirch 1999]
-  plan: 定义两种子群并证明正合列，说明开发用赋值子环定义 Dec(A)、Ine(A) 的方式与标准定义一致。
+  sources: [Neukirch 1999, Liu §10.2]
+  code: [New/Derivatives/Field/PrimeDecomposition.lean, Lib/ClassField/Places/GaloisDefs.lean, Lib/ClassField/Places/DecompositionCyclotomic.lean]
+  liu: §10.2（引理 10.4，命题 10.5，推论 10.6）
 - id: cyclotomic-fields
   title: 分圆域与交换域
   en: Cyclotomic and abelian fields
@@ -1235,8 +1243,9 @@ concepts:
   mathlib: [IsCyclotomicExtension, Polynomial.cyclotomic.irreducible_rat, IsPrimitiveRoot.autToPow]
   summary: \(\mathbb{Q}(\zeta_N)\) 的 Galois 群同构于 \((\mathbb{Z}/N)^{\times}\)，素数 \(p\nmid N\) 的 Frobenius 是 \(\zeta\mapsto\zeta^p\)，其最大实子域为 \(\mathbb{Q}(\zeta_N)^+\)。
   deps: [number-field, decomposition-inertia-groups]
-  sources: [Washington 1997, Mathlib IsCyclotomicExtension]
-  plan: 证明 \(\operatorname{Gal}(\mathbb{Q}(\zeta_N)/\mathbb{Q})\cong(\mathbb{Z}/N)^{\times}\) 与分解规律，说明 2 幂分圆域实子域 \(\mathbb{Q}(\zeta_{2^{e+2}})^+\) 在宿主框架中的角色。
+  sources: [Washington 1997, Mathlib IsCyclotomicExtension, Liu §8.2]
+  code: [New/Reduction/Data/FieldsAndPlaces.lean, Lib/ClassField/Places/DecompositionCyclotomic.lean]
+  liu: §8.2（命题 8.3）
 - id: places-completions
   title: 位与完备化
   en: Places and completions
@@ -1246,8 +1255,9 @@ concepts:
   mathlib: [NumberField.InfinitePlace, IsDedekindDomain.HeightOneSpectrum.adicCompletion, Padic]
   summary: 数域的位是绝对值的等价类，分为有限位（素理想）与无限位（实或复嵌入），完备化给出局部域 \(K_v\)。
   deps: [number-field]
-  sources: [Neukirch 1999, Mathlib NumberField.InfinitePlace]
-  plan: 定义位与完备化，说明“乘积公式”与局部–整体原理的思想，为理想元做准备。
+  sources: [Neukirch 1999, Mathlib NumberField.InfinitePlace, Liu §7.1]
+  code: [New/Reduction/Lattices/Heights.lean, Lib/ClassField/Places/ValuationSubrings.lean, Lib/General/NumberTheory/SUnitsAndClassNumber.lean]
+  liu: §7.1（定义 7.1，命题 7.4）
 - id: local-fields
   title: 局部域
   en: Local fields
@@ -1256,18 +1266,20 @@ concepts:
   status: classical
   summary: 非阿基米德局部域是 \(\mathbb Q_p\) 的有限扩张或 \(\mathbb F_q((t))\)；它的不分歧扩张由剩余次数决定，一般扩张的次数是剩余次数与分歧指数之积。
   deps: []
-  sources: [Neukirch 1999]
-  plan: 介绍局部域、整数环、一致化元与剩余域，计算不分歧扩张，说明开发中“\(E_w\cong\mathbb{Q}_p\)”这一条件的意义。
+  sources: [Neukirch 1999, Liu §10.2]
+  code: [Lib/ClassField/Places/LocalFields.lean, Lib/Adelic/Adeles/Basic.lean, New/Derivatives/Field/PrimeDecomposition.lean]
+  liu: §10.2（推论 10.6）
 - id: dirichlet-unit-theorem
   title: 单位定理与类数
   en: The unit theorem and class numbers
   layer: part-lattices
   kind: theorem
   status: classical
-  summary: \(\mathcal O_K^\times\cong\mu(K)\times\mathbb Z^{r_1+r_2-1}\)，调节子是单位格的协体积，类数公式把 \(h_KR_K\) 与 \(\zeta_K\) 在 \(s=1\) 处的留数联系起来；对虚二次域，\(h(D)=w\sqrt{|D|}L(1,\chi_D)/2\pi\)。单位定理是 Borel 秩定理在 \(K_1\) 上的特例；加部的计数用到辅助虚二次域的类数。
+  summary: \(\mathcal O_K^\times\cong\mu(K)\times\mathbb Z^{r_1+r_2-1}\)，调节子是单位格的协体积，类数公式把 \(h_KR_K\) 与 \(\zeta_K\) 在 \(s=1\) 处的留数联系起来；主线用到对数映射的核（CM 域中满足 \(\gamma\bar\gamma=1\) 的代数整数是单位根）、类群有限、类数的显式界 \(\log h_E\le x^{30}\) 与 \(S\) 单位定理。
   deps: [ring-of-integers, quadratic-character-field]
-  sources: [Neukirch 1999, Washington 1997, Mathlib NumberField.Units.unitLattice_rank]
-  plan: 陈述并证明单位定理，定义调节子，并与 Borel 关于高阶 \(K\) 群秩的定理作类比。
+  sources: [Neukirch 1999, Washington 1997, Mathlib NumberField.Units.unitLattice_rank, Liu §8.4, Liu §10.4]
+  code: [Lib/General/NumberTheory/SUnitsAndClassNumber.lean, Lib/ClassField/HeckeCharacter/Basic.lean, New/Derivatives/Field/ChosenPlaces.lean, New/Reduction/Data/Sizes.lean]
+  liu: §8.4（命题 8.9）、§8.5（引理 8.12）、§10.4（命题 10.14）
 - id: euclidean-lattice
   title: Euclid 格
   en: Euclidean lattices
@@ -1277,8 +1289,9 @@ concepts:
   mathlib: [IsZLattice, ZLattice.covolume]
   summary: Euclid 格是有限维实内积空间中的离散子群；它总是由一组线性无关的向量自由生成，几何由 Gram 矩阵描述。
   deps: []
-  sources: [标准教材, Mathlib ZLattice]
-  plan: 定义格、基与秩，给出 \(\mathbb{Z}^n\) 与 \(O_K\) 的嵌入像为例，为协体积与斜率做准备。
+  sources: [标准教材, Mathlib ZLattice, Liu §27.2]
+  code: [New/Spanning/RemainingTerms/ColumnLattice.lean, Lib/General/NumberTheory/SUnitsAndClassNumber.lean]
+  liu: §27.2（引理 27.7，定理 27.10）
 - id: covolume-gram-determinant
   title: 协体积、子格与商格
   en: Covolume, sublattices and quotient lattices
@@ -1286,10 +1299,11 @@ concepts:
   kind: definition
   status: classical
   mathlib: [ZLattice.covolume]
-  summary: 格的协体积是基的 Gram 行列式的平方根；次数 \(\widehat\deg L=-\log\operatorname{covol}(L)\) 与斜率 \(\widehat\deg L/\operatorname{rk}L\) 是 Arakelov 语言的起点；饱和子格与商格的次数满足可加性。
+  summary: 格的协体积是一组基的 Gram 行列式的平方根；指数公式、饱和子格与商格的乘法性和 Hadamard 不等式是主线中 Gram 行列式两边估计的基本工具。
   deps: [euclidean-lattice]
-  sources: [标准教材]
-  plan: 定义协体积，证明子格与商格的协体积乘法公式，说明开发中「开发中的格不变量」一节对 deg、rk、slope 的定义。
+  sources: [标准教材, Liu §7.3, Liu §27.1]
+  code: [Lib/General/LinearAlgebra/GramDeterminant.lean, New/Reduction/Lattices/TwistedLattice.lean, Lib/General/NumberTheory/LatticeCovolumes.lean]
+  liu: §7.3（定义 7.8，引理 7.10–7.12）、§27.1（引理 27.1，命题 27.3）
 - id: minkowski-convex-body
   title: Minkowski 凸体定理
   en: Minkowski's convex body theorem
@@ -1299,18 +1313,20 @@ concepts:
   mathlib: [MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure]
   summary: 体积大于 \(2^n\operatorname{covol}(L)\) 的中心对称凸体必含非零格点；由此得到 Minkowski 界、类群有限以及 \(K\neq\mathbb Q\) 时 \(|d_K|>1\)。
   deps: [covolume-gram-determinant]
-  sources: [标准教材, Mathlib MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure]
-  plan: 陈述并证明凸体定理，演示它在类群有限性中的用法，引出逐次极小。
+  sources: [标准教材, Mathlib MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure, Liu §20.1, Liu §27.1]
+  code: [Lib/General/NumberTheory/SUnitsAndClassNumber.lean, Lib/Adelic/Reduction/FirstMinimumShortBases.lean, Lib/Adelic/Reduction/MinkowskiTheorems.lean, New/UpperBound/Size/ClassCount.lean, New/UpperBound/Size/ShortColumns.lean]
+  liu: §8.4（命题 8.9）、§20.1（命题 20.1）、§27.1（命题 27.3）
 - id: successive-minima
   title: 逐次极小与 Minkowski 第二定理
   en: Successive minima and Minkowski's second theorem
   layer: part-lattices
   kind: theorem
   status: classical
-  summary: 格的逐次极小 \(\lambda_1\le\dots\le\lambda_n\) 满足 Minkowski 第二定理：\(\prod\lambda_i\) 与 \(\operatorname{covol}(L)/\operatorname{vol}(B)\) 在只依赖 \(n\) 的常数倍内相当；它是斜率滤链的经典版本。
+  summary: 格的逐次极小 \(\lambda_1\le\dots\le\lambda_n\) 满足 Minkowski 第二定理，\(\prod\lambda_i\) 与 \(\operatorname{covol}(L)/\operatorname{vol}(B)\) 在只依赖于 \(n\) 的常数倍内相当；秩为 \(k\) 的子格的最大次数夹在 \(-\sum_{i\le k}\log\lambda_i\) 与它加上 \(\log(2^k/\operatorname{vol}(B_k))\) 之间。
   deps: [minkowski-convex-body]
-  sources: [标准教材]
-  plan: 定义逐次极小并陈述第二定理，说明它与 Harder–Narasimhan 斜率的关系（斜率近似 \(-\log \lambda_i\)）。
+  sources: [标准教材, Liu §20.1, Liu §27.1]
+  code: [Lib/Adelic/Reduction/MinkowskiTheorems.lean, Lib/Adelic/Reduction/FirstMinimumShortBases.lean, New/Spanning/RemainingTerms/SiegelLemma.lean]
+  liu: §20.1（命题 20.1）、§27.1（命题 27.3）、附录 B（定理 B.26）
 - id: dual-lattice
   title: 对偶格
   en: Dual lattices
@@ -1319,8 +1335,9 @@ concepts:
   status: classical
   summary: 格 \(L\) 的对偶 \(L^{\vee}=\{x:\langle x,L\rangle\subset\mathbb{Z}\}\) 满足 \(\operatorname{covol}(L^{\vee})=\operatorname{covol}(L)^{-1}\)，最大斜率与最小斜率在对偶下互换并变号。
   deps: [covolume-gram-determinant]
-  sources: [标准教材]
-  plan: 定义对偶格并证明 \(\mu_{\min}(L^{\vee})=-\mu_{\max}(L)\)，说明开发中“行格 \(R\) 与目标格 \(cc=R^{\vee}\)”的用法。
+  sources: [标准教材, Liu §20.1, Liu §21.2]
+  code: [Lib/Adelic/Reduction/FirstMinimumShortBases.lean, Lib/General/NumberTheory/LatticeCovolumes.lean, New/UpperBound/ElementaryDivisors/Edges.lean]
+  liu: §20.1（命题 20.1）、§21.2（命题 21.2）、§27.1（命题 27.3）
 - id: smith-normal-form
   title: Smith 标准形与初等因子
   en: Smith normal form and elementary divisors
@@ -1328,10 +1345,11 @@ concepts:
   kind: theorem
   status: classical
   mathlib: [Module.Basis.SmithNormalForm, Submodule.smithNormalForm]
-  summary: 主理想整环上的矩阵可化为对角形，初等因子计算子模指数 [M:N]，局部长度 \(\mathrm{len}_w\) 由此定义。
+  summary: 主理想整环与赋值环上的矩阵可以化为对角形，初等因子计算子模的指数，第一个初等因子决定可除性；在赋值不离散的系数环上，它给出余长与指标的界。
   deps: [euclidean-lattice, ring-of-integers]
-  sources: [标准教材, Mathlib Module.Basis.SmithNormalForm]
-  plan: 陈述 Smith 标准形与初等因子定理，说明“局部修改”的指数 \(\log[a^{\tau} M:N]=\sum \log N(w) \mathrm{len}_w\) 的计算。
+  sources: [标准教材, Mathlib Module.Basis.SmithNormalForm, Liu §7.2, Liu §21, Kaplansky 1949]
+  code: [Lib/General/LinearAlgebra/IntegralLattices.lean, Lib/General/LinearAlgebra/HermiteForm.lean, New/Reduction/Lattices/Colength.lean, New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean]
+  liu: §7.2（引理 7.6）、§21（定理 21.14）、§27.1（引理 27.1）
 - id: hermitian-lattices
   title: Hermite 格与幺模格
   en: Hermitian and unimodular lattices
@@ -1340,136 +1358,64 @@ concepts:
   status: classical
   summary: CM 扩张 \(E/F\) 上 Hermite 空间 \(V\) 中的 Hermite 格是张成 \(V\) 的有限生成 \(\mathcal O_E\) 子模 \(L\)；对偶 \(L^\sharp=\{x:h(x,L)\subset\mathcal O_E\}\)，\(L\subset L^\sharp\) 时称为整的，\(L=L^\sharp\) 时称为幺模的；这些条件都是局部的，局部等距的格构成亏格。
   deps: [euclidean-lattice, cm-fields]
-  sources: [标准教材]
-  plan: 定义 Hermite \(O_K\) 格及其在全复域上的实现，说明开发用“基与框架矩阵”描述度量的方式。
+  sources: [标准教材, Liu §15.5, Liu §20.1]
+  code: [Lib/Adelic/Reduction/FirstMinimumShortBases.lean, New/UpperBound/Objects/Rows.lean, New/Spanning/RemainingTerms/ColumnLattice.lean]
+  liu: §15.5（定义 15.7）、§20.1（命题 20.1）、§27.2（引理 27.7）
   core: true
-- id: hermitian-vector-bundles
-  title: Hermite 向量丛
-  en: Hermitian vector bundles
-  layer: part-lattices
-  kind: definition
-  status: classical
-  summary: Spec \(O_K\) 上的 Hermite 向量丛是带各无穷位 Hermite 度量的有限生成投射 \(O_K\) 模，是曲线上向量丛的算术类比。
-  deps: [hermitian-lattices]
-  sources: [Bost 1996, 标准教材]
-  plan: 定义 Hermite 向量丛与态射，说明它与 Hermite \(O_K\) 格的等价及开发中“度量化向量空间的实现”。
 - id: arakelov-degree
   title: Arakelov 次数
   en: The Arakelov degree
   layer: part-lattices
   kind: definition
   status: classical
-  summary: 数域 \(K\) 上 Hermite 向量丛的 Arakelov 次数是 \(\log\#(E/\sum\mathcal O_Ks_i)-\sum_\sigma\log\|s_1\wedge\dots\wedge s_r\|_\sigma\)，与基的选取无关；对 \(\mathbb Z\) 上的格它是 \(-\log\) 协体积。规范化次数除以 \(n_K\)；这条路线的斜率与高度是 Bost 规范化的 \(2\) 倍。
-  deps: [hermitian-vector-bundles, covolume-gram-determinant, discriminant-different]
-  sources: [Bost 1996]
-  plan: 定义 Arakelov 度及归一化 deĝ \(O_K=0\)，说明开发的归一化斜率 \(\mu\) 恰为 Bost 归一化斜率的 2 倍。
+  summary: 数域 \(K\) 上 Hermite 向量丛的 Arakelov 次数是 \(\log\#(E/\sum\mathcal O_Ks_i)-\sum_\sigma\log\|s_1\wedge\dots\wedge s_r\|_\sigma\)，与基的选取无关，对 \(\mathbb Z\) 上的格是 \(-\log\) 协体积；Gram 行列式两边估计中的协体积与指标说的是：一族向量所张模的规范化次数不超过它的指标。
+  deps: [hermitian-lattices, covolume-gram-determinant, discriminant-different]
+  sources: [Bost 1996, Liu §7.3]
+  code: [New/Reduction/Lattices/TwistedLattice.lean]
+  liu: §7.3（定义 7.8，推论 7.13）
 - id: hadamard-inequality
-  title: Hadamard 不等式
-  en: Hadamard's inequality
+  title: Hadamard 与 Fischer 不等式
+  en: Hadamard's and Fischer's inequalities
   layer: part-lattices
   kind: theorem
   status: classical
-  summary: Gram 行列式不超过各向量长度平方之积；协体积的上界。
+  summary: 对半正定 Hermite 矩阵，Fischer 不等式 \(\det A\le\det P\det Q\)、Hadamard 不等式 \(\det A\le\prod_ia_{ii}\) 与行列式的 Cauchy–Schwarz 不等式 \(|\det B|^2\le\det P\det Q\) 都由 Ostrowski–Taussky 不等式推出（完整证明），它们给出协体积的上界、补全一族向量的代价与 Gram 行列式各共轭的界。
   deps: []
-  sources: [Liu §7]
-  plan: Gram 行列式不超过各向量长度平方之积；协体积的上界。主要声明：`covolumeLe_of_normSqAt_le`。B3 写出。
-  code: [New/Reduction/Lattices/TwistedLattice.lean]
-  liu: §7
-- id: prime-padic-iso
-  title: \(\mathbb{C}\) 的位：同构 \(\mathbb{C} \simeq \bar{\mathbb{Q}}_{\ell}\)
-  en: 'Places of \(\mathbb{C}\): isomorphisms \(\mathbb{C} \simeq \bar{\mathbb{Q}}_{\ell}\)'
-  layer: part-lattices
-  kind: definition
-  status: definition
-  summary: 每个素数 \(\ell\) 取一个同构 \(\iota\)；数在 \(\iota\) 处整即 \(\|\iota x\| \le 1\)。
-  deps: []
-  sources: [Liu §7.1–7.2]
-  plan: 每个素数 \(\ell\) 取一个同构 \(\iota\)；数在 \(\iota\) 处整即 \(\|\iota x\| \le 1\)。主要声明：PrimePadicIso。B3 写出。
-  code: [New/Reduction/Lattices/Heights.lean]
-  liu: §7.1–7.2
-- id: height-of-family
-  title: 一族数的高度
-  en: The height of a family of numbers
-  layer: part-lattices
-  kind: definition
-  status: definition
-  summary: 公共乘子 \(H\)、阿基米德界与各 \(\ell\) 的界相加；每个素数可以用自己的扭。
-  deps: []
-  sources: [Liu §7.1–7.2]
-  plan: 公共乘子 \(H\)、阿基米德界与各 \(\ell\) 的界相加；每个素数可以用自己的扭。主要声明：HeightLe。B3 写出。
-  code: [New/Reduction/Lattices/Heights.lean]
-  liu: §7.1–7.2
+  sources: [Liu §7.3, Hadamard 1893, Fischer 1908, Ostrowski–Taussky 1951, Horn–Johnson 2013, Rubinstein 提纲]
+  code: [New/Reduction/Lattices/TwistedLattice.lean, Lib/General/LinearAlgebra/GramDeterminant.lean, Lib/General/LinearAlgebra/MinorProducts.lean, Lib/General/LinearAlgebra/HermitianMatrices.lean, Lib/General/Analysis/GaussianIntegral.lean]
+  liu: §7.3（引理 7.10–7.11）
 - id: product-formula
-  title: 乘积公式与高度非负
-  en: The product formula and non-negative heights
+  title: 一族数的高度与乘积公式
+  en: Heights of families and the product formula
   layer: part-lattices
-  kind: proposition
-  status: statement
-  summary: 常数族 1 的高度 \(\ge 0\)：整个下界的来源。
-  deps: []
-  sources: [Liu §7.1–7.2]
-  plan: 常数族 1 的高度 \(\ge 0\)：整个下界的来源。主要声明：`HeightLe.nonneg_of_one`。B3 写出。
-  code: [New/Reduction/Lattices/Heights.lean]
-  liu: §7.1–7.2
+  kind: theorem
+  status: proof
+  summary: 素位是素数 \(\ell\) 与同构 \(\iota\colon\mathbb C\to\overline{\mathbb Q}_\ell\)；以素位为指标的一族数的高度由一个公共乘子 \(H\)、阿基米德界与各素数处的界定义，在乘积下可加；常数族 \(1\) 的高度非负（乘积公式），所以非零的 \(z\) 若高度至多为 \(c\)、各共轭至多为 \(e^{c'}\)，则 \(c+c'\ge0\)（完整证明）。
+  deps: [places-completions]
+  sources: [Liu §7.1, Gaudron 2008, Bombieri–Gubler 2006, Neukirch 1999, Steinitz 1910]
+  code: [New/Reduction/Lattices/Heights.lean, Lib/General/NumberTheory/PadicLimitsValuation.lean, Lib/General/Geometry/GaloisCovers.lean]
+  liu: §7.1
 - id: colength
   title: 模的余长
   en: Colength of modules
   layer: part-lattices
-  kind: definition
-  status: definition
-  summary: 有界余长的满射；指标的代数基础。
-  deps: []
-  sources: [Liu §7.1–7.2]
-  plan: 有界余长的满射；指标的代数基础。B3 写出。
+  kind: theorem
+  status: proof
+  summary: \(N\) 在 \(M\) 中的余长整除 \(z\)，指 \(M\) 中每个有限族都被某个行列式整除 \(z\) 的方阵送进 \(N\)；这个条件沿线性映射、链与自同态的乘积传递，在赋值整环上矩阵像的余长整除其行列式，在离散赋值环上它界住长度（完整证明）；在赋值不离散的 \(\mathcal O_\iota\) 上它代替长度。
+  deps: [smith-normal-form, product-formula]
+  sources: [Liu §7.2, Liu §7.3, Liu §19, Kaplansky 1949]
   code: [New/Reduction/Lattices/Colength.lean]
-  liu: §7.1–7.2
-- id: twisted-lattice
-  title: 扭转格
-  en: Twisted lattices
-  layer: part-lattices
-  kind: definition
-  status: definition
-  summary: 一族映射 \(\Theta_{\xi}\)，每个扭一个；整性按 \(\ell\) 处允许的扭读，协体积只读未扭的。
-  deps: []
-  sources: [Liu §7.3–7.4]
-  plan: 一族映射 \(\Theta_{\xi}\)，每个扭一个；整性按 \(\ell\) 处允许的扭读，协体积只读未扭的。B3 写出。
-  code: [New/Reduction/Lattices/TwistedLattice.lean]
-  liu: §7.3–7.4
-- id: index-and-covolume
-  title: 指标与协体积
-  en: Index and covolume
-  layer: part-lattices
-  kind: definition
-  status: definition
-  summary: 指标：使族变整的整矩阵行列式的赋值之和；协体积：未扭 Gram 行列式对数的上界。
-  deps: []
-  sources: [Liu §7.3–7.4]
-  plan: 指标：使族变整的整矩阵行列式的赋值之和；协体积：未扭 Gram 行列式对数的上界。主要声明：IndexLe、CovolumeLe。B3 写出。
-  code: [New/Reduction/Lattices/TwistedLattice.lean]
-  liu: §7.3–7.4
-- id: twisted-determinant
-  title: 数 \(Z(\xi)=\det(\Theta_{\xi}*\Theta_{\xi})\)
-  en: The number \(Z(\xi)=\det(\Theta_{\xi}*\Theta_{\xi})\)
-  layer: part-lattices
-  kind: definition
-  status: definition
-  summary: 链行列式与单次提升行列式；\(Z(1)/Z(\xi_{\iota})\) 的高度进入下界。
-  deps: []
-  sources: [Liu §7.3–7.4]
-  plan: 链行列式与单次提升行列式；\(Z(1)/Z(\xi_{\iota})\) 的高度进入下界。主要声明：volume。B3 写出。
-  code: [New/Reduction/Lattices/TwistedLattice.lean, New/Determinant/Chain/NormOfChain.lean]
-  liu: §7.3–7.4
+  liu: §7.2、§7.3（引理 7.9 (c)）、§19
 - id: twist-for-each-prime
   title: 每个素数一个扭
   en: A twist for each prime
   layer: part-lattices
-  kind: proposition
-  status: statement
-  summary: 协体积 + 指标 \(\ge -\)高度\((Z(1)/Z(\xi_{\iota})) -\) 补全代价：大小未扭读，赋值扭着读。
-  deps: []
-  sources: [Liu §7.3–7.4]
-  plan: 协体积 + 指标 \(\ge -\)高度\((Z(1)/Z(\xi_{\iota})) -\) 补全代价：大小未扭读，赋值扭着读。主要声明：`covolume_add_index_nonneg`。B3 写出。
-  code: [New/Reduction/Lattices/TwistedLattice.lean]
+  kind: theorem
+  status: proof
+  summary: 扭转格上一族向量的协体积 \(c\) 与指标 \(\delta\) 满足 \(c+2\delta+n'(b_{\mathrm{short}}+b_{\mathrm{den}})+b_{\mathrm{vol}}\ge0\)：大小只通过未扭的映射读，每个素位的赋值通过在那里允许的扭 \(\xi_\iota\) 读，代价是 \(Z(1)/Z(\xi_\iota)\) 的高度 \(b_{\mathrm{vol}}\)，补全成基的代价是 \(n'(b_{\mathrm{short}}+b_{\mathrm{den}})\)；完整证明，附一个在 \(\mathbb Q(i)\) 上取等号的二阶例子；这是定理 C 的下界。
+  deps: [product-formula, hadamard-inequality, colength]
+  sources: [Liu §7.3–7.4, Rubinstein 提纲, Bost 2001, Laurent 1994]
+  code: [New/Reduction/Lattices/TwistedLattice.lean, New/Reduction/IntegralTargetForms.lean, New/Determinant/Twist/LongForms.lean]
   liu: §7.3–7.4
 - id: behrend-construction
   title: Behrend 构造
@@ -1477,190 +1423,55 @@ concepts:
   layer: part-lattices
   kind: theorem
   status: classical
-  summary: \(\{1,\dots,N\}\) 中有大小至少 \(N\exp(-c\sqrt{\log N})\) 且不含三项等差数列的子集，由球面上的格点构造。路线在宿主域上选取厚集时用它的一个带伸缩参数的变体；\(\text{Ш}\) 窗口界的窗口则由鸽笼原理选出。
+  summary: \(\{1,\dots,N\}\)中有大小至少\(N\exp(-c\sqrt{\log N})\)且不含三项等差数列的子集，由球面上的格点构造；它的加强形式同时避开所有权和不超过\(B\)的加权平均，给出单侧界的证明中稀疏的\(b\)-位。
   deps: []
-  sources: [Behrend 1946, 代码地图导读 §7, Adriazola 2026 §9, 公告 item 19]
-  plan: 给出 Behrend 的球面构造，说明公告声称用它精确选择 Iwasawa 塔，而初步审读只在主路径之外找到这类集合（本书未核验）。
-- id: parameters-q0-d
-  title: 参数 \(q_{0}\) 与 \(d\)
-  en: The parameters \(q_{0}\) and d
-  layer: part-lattices
-  kind: definition
-  status: definition
-  summary: 18480 | \(q_{0}\)，\(d \equiv q_{0}/2-1\)：\(d \equiv 7\) mod 8，\(q_{0}\) 的素因子在 \(K\) 中分裂，不分裂的素数 \(\ge 13\)。
-  deps: []
-  sources: [Liu §8]
-  plan: 18480 | \(q_{0}\)，\(d \equiv q_{0}/2-1\)：\(d \equiv 7\) mod 8，\(q_{0}\) 的素因子在 \(K\) 中分裂，不分裂的素数 \(\ge 13\)。主要声明：Parameters。B3 写出。
-  code: [New/Reduction/Data/FieldsAndPlaces.lean]
-  liu: §8
-- id: field-e-places
-  title: 域 \(E=K(\zeta)\) 与它的无穷位
-  en: The field \(E=K(\zeta)\) and its infinite places
-  layer: part-lattices
-  kind: definition
-  status: definition
-  summary: \(\zeta\) 的阶 \(q_{1}=q_{0}T\)；无穷位读成 \((\mathbb{Z}/q_{1})^{x}\) 的元素；5040 次单位根与稳定不分歧。
-  deps: []
-  sources: [Liu §8]
-  plan: \(\zeta\) 的阶 \(q_{1}=q_{0}T\)；无穷位读成 \((\mathbb{Z}/q_{1})^{x}\) 的元素；5040 次单位根与稳定不分歧。B3 写出。
-  code: [New/Reduction/Data/FieldsAndPlaces.lean]
-  liu: §8
-- id: a-places-b-places
-  title: a-位、b-位与权 \(\kappa\)
-  en: a-places, b-places and the weights \(\kappa\)
-  layer: part-lattices
-  kind: definition
-  status: definition
-  summary: a-位 \(\equiv 1\)、b-位 \(\equiv -1\) (mod \(q_{0}\))；b-位权 \(b\)，其余权 \(a/x_{1}\)。
-  deps: []
-  sources: [Liu §8]
-  plan: a-位 \(\equiv 1\)、b-位 \(\equiv -1\) (mod \(q_{0}\))；b-位权 \(b\)，其余权 \(a/x_{1}\)。B3 写出。
-  code: [New/Reduction/Data/FieldsAndPlaces.lean, New/Reduction/Data/AdmissibleData.lean]
-  liu: §8
-- id: sparse-places
-  title: 稀疏的 b-位
-  en: Sparse sets of b-places
-  layer: part-lattices
-  kind: lemma
-  status: statement
-  summary: Behrend 型构造：对小素数 \(\ell\) 无 \(\sigma\)、\(\pm\ell^i\sigma\)、\(\pm\ell^j\sigma\) 同在其中。
-  deps: []
-  sources: [Liu §8]
-  plan: Behrend 型构造：对小素数 \(\ell\) 无 \(\sigma\)、\(\pm\ell^i\sigma\)、\(\pm\ell^j\sigma\) 同在其中。主要声明：`exists_three_term_free`、IsSparse。B3 写出。
+  sources: [Behrend 1946, Salem–Spencer 1942, Tao–Vu 2006, Shapira 2006, Liu §8.3]
   code: [New/Reduction/Data/Existence.lean]
-  liu: §8
-- id: admissible-data
-  title: 可容许数据
-  en: Admissible data
-  layer: part-lattices
-  kind: definition
-  status: definition
-  summary: 尺度 \(x\)、\(x_{1}\)、\(b\)，\(m\)、\(r\)、\(k\)、\(t\)、\(s\)、\(\Delta\)、\(a\)，位与权，素数 \(p_{0}\)、\(p_{1}\)、\(N\)：一个结构体。
-  deps: []
-  sources: [Liu §8]
-  plan: 尺度 \(x\)、\(x_{1}\)、\(b\)，\(m\)、\(r\)、\(k\)、\(t\)、\(s\)、\(\Delta\)、\(a\)，位与权，素数 \(p_{0}\)、\(p_{1}\)、\(N\)：一个结构体。B3 写出。
-  code: [New/Reduction/Data/AdmissibleData.lean]
-  liu: §8
+  liu: §8.3
 - id: sizes-of-data
-  title: 各量的大小
-  en: The sizes of the quantities
+  title: 可容许数据及其大小
+  en: Admissible data and their sizes
   layer: part-lattices
-  kind: proposition
-  status: statement
-  summary: \(m\in[\sqrt{x},2\sqrt{x}]\)，\(r\approx x^{5}\)，\(t=5r\)，\(2^s=m^{22}\)，\(\Delta=2r^{8}\)，\(a=xb\)，\(M\in[b^{20},b^{22}]\)，\(N\) 的窗口；五条尺度不等式。
-  deps: []
-  sources: [Liu §8]
-  plan: \(m\in[\sqrt{x},2\sqrt{x}]\)，\(r\approx x^{5}\)，\(t=5r\)，\(2^s=m^{22}\)，\(\Delta=2r^{8}\)，\(a=xb\)，\(M\in[b^{20},b^{22}]\)，\(N\) 的窗口；五条尺度不等式。B3 写出。
-  code: [New/Reduction/Data/Sizes.lean]
-  liu: §8
-- id: log-bounds
-  title: 对数界的记账
-  en: Bookkeeping by logarithmic bounds
-  layer: part-lattices
-  kind: method
-  status: statement
-  summary: 乘积加指数、和取最大；`le_of_hasLogBound` 把比较化成 \(\log x\)、\(\log b\) 的线性问题。
-  deps: []
-  sources: [Liu §8]
-  plan: 乘积加指数、和取最大；`le_of_hasLogBound` 把比较化成 \(\log x\)、\(\log b\) 的线性问题。主要声明：HasLogBound。B3 写出。
-  code: [New/Reduction/Data/Magnitudes.lean]
-  liu: §8
-- id: primes-in-windows
-  title: 对数窗口中的素数
-  en: Primes in logarithmic windows
-  layer: part-lattices
-  kind: lemma
-  status: statement
-  summary: \(p_{0}\)、\(p_{1}\)、\(N \equiv 1 \operatorname{mod} q_{2}^{2}\) 落在给定窗口：Siegel–Walfisz 范围就够，无 Siegel 零点问题。
-  deps: []
-  sources: [Liu §8]
-  plan: \(p_{0}\)、\(p_{1}\)、\(N \equiv 1 \operatorname{mod} q_{2}^{2}\) 落在给定窗口：Siegel–Walfisz 范围就够，无 Siegel 零点问题。B3 写出。
-  code: [New/Reduction/Data/Existence.lean, Lib/Analytic/Primes.lean]
-  liu: §8
+  kind: theorem
+  status: proof
+  summary: 可容许数据（参数\(q_0,d\)，域\(E=K(\zeta_{q_1})\)，\(a\)-位与稀疏的\(b\)-位，权\(\kappa\)，尺度\(x\le x_1\le b\)，秩\(m,r\)，素数\(p_0,p_1,N\)，扭）的定义、各量大小的完整表格及其证明，并指出\(m\)约为\(\sqrt x\)的原因：三处随\(m^2\)增长的代价（比较算子、分母、层\(N\)处的损失）都要求\(m^2\)至多是\(x\)乘以\(\log b\)与\(\log x_1\)的幂，所以更大的\(m\)迫使\(\log b\)随之增大，而\(\log^6b\)收回的比\(1/m\)带来的更多。
+  deps: [quadratic-reciprocity, cyclotomic-fields, discriminant-different, minkowski-convex-body, integral-vacuum]
+  sources: [Liu §8, Liu §2.7, Rubinstein 提纲]
+  code: [New/Reduction/Data/FieldsAndPlaces.lean, New/Reduction/Data/AdmissibleData.lean, New/Reduction/Data/LevelAndTwists.lean, New/Reduction/Data/Sizes.lean, New/Reduction/Data/Magnitudes.lean]
+  liu: §8.1–8.4，§2.7
 - id: existence-of-data
   title: 数据在每个大 \(x\) 处存在
   en: Admissible data exist at every large x
   layer: part-lattices
   kind: theorem
-  status: statement
-  summary: \(x_{1}=\lfloor \exp(x^{\varepsilon/6})\rfloor\)，\(\log b\in[x^{\varepsilon}, x^{\varepsilon}+1]\)。
-  deps: []
-  sources: [Liu §8]
-  plan: \(x_{1}=\lfloor \exp(x^{\varepsilon/6})\rfloor\)，\(\log b\in[x^{\varepsilon}, x^{\varepsilon}+1]\)。主要声明：`eventually_exists_data`。B3 写出。
-  code: [New/Reduction/Data/Existence.lean]
-  liu: §8
-- id: level-and-twists
-  title: 层 \(N\)、扭与 \(m\) 重扭
-  en: The level N, twists and m-fold twists
-  layer: part-lattices
-  kind: definition
-  status: definition
-  summary: \(N_{-}=\bar{\kappa}^m(M rd_E/2\pi)^{m-1}b^{-15/2}\)；扭是 U(1) 的权 0 特征，\(m\) 重即前 \(m\) 个幂都分歧。
-  deps: []
-  sources: [Liu §8]
-  plan: \(N_{-}=\bar{\kappa}^m(M rd_E/2\pi)^{m-1}b^{-15/2}\)；扭是 U(1) 的权 0 特征，\(m\) 重即前 \(m\) 个幂都分歧。B3 写出。
-  code: [New/Reduction/Data/LevelAndTwists.lean]
-  liu: §8
-- id: prime-sum-sfin
-  title: 素数和 \(s_{\mathrm{fin}}\)
-  en: The prime sums \(s_{\mathrm{fin}}\)
-  layer: part-lattices
-  kind: definition
-  status: definition
-  summary: \(\sum_{\nu\le a} \Lambda(\nu)(1-\chi_K(\nu))(y/\nu-\kappa(-\nu\sigma))_{+}\)：一个位、一个阶的素数和。
-  deps: []
-  sources: [Liu §9.1]
-  plan: \(\sum_{\nu\le a} \Lambda(\nu)(1-\chi_K(\nu))(y/\nu-\kappa(-\nu\sigma))_{+}\)：一个位、一个阶的素数和。主要声明：primeSum。B3 写出。
-  code: [New/Reduction/Data/AdmissibleData.lean]
-  liu: §9.1
-- id: jet-size
-  title: \(s_{\infty}\)：一次 \(j\) 阶导数的代价
-  en: '\(s_{\infty}\): the charge of a derivative of order j'
-  layer: part-lattices
-  kind: definition
-  status: definition
-  summary: \(\log j! + j \log(M/\Omega)\)，\(\Omega\) 来自 Chowla–Selberg。
-  deps: []
-  sources: [Liu §9.1]
-  plan: \(\log j! + j \log(M/\Omega)\)，\(\Omega\) 来自 Chowla–Selberg。主要声明：jetSize。B3 写出。
-  code: [New/Reduction/Data/AdmissibleData.lean]
-  liu: §9.1
-- id: main-amount
-  title: 主量 \(h_{\mathrm{dir}}\) 与 \(h_{\mathrm{main}}\)
-  en: The main amounts \(h_{\mathrm{dir}}\) and \(h_{\mathrm{main}}\)
-  layer: part-lattices
-  kind: definition
-  status: definition
-  summary: 一个方向的代价与 \(m\cdot k\) 个方向的总和；\(h_{\mathrm{main}}\ge x^4fa\ge0\)。
-  deps: []
-  sources: [Liu §9.1]
-  plan: 一个方向的代价与 \(m\cdot k\) 个方向的总和；\(h_{\mathrm{main}}\ge x^4fa\ge0\)。主要声明：directionAmount、mainAmount。B3 写出。
-  code: [New/Reduction/PrimeSums.lean]
-  liu: §9.1
+  status: proof
+  summary: 对\(0<\eta<1/100\)与每个大整数\(x\)，以\(x_1=\lfloor\exp(x^{\eta/6})\rfloor\)、\(\log b\in[x^\eta,x^\eta+1]\)、\(m\)为不小于\(\sqrt x\)的最小的\(2\)的幂构造可容许数据：稀疏的\(b\)-位来自 Behrend 型集合，\(p_0,p_1,N\)来自由 Siegel–Walfisz 定理得到的对数窗口中的素数、类群中的鸽笼原理与 Fermat 两平方和定理。
+  deps: [sizes-of-data, behrend-construction, siegel-walfisz, quadratic-fields]
+  sources: [Liu §8, Shapira 2006, Montgomery–Vaughan 2007]
+  code: [New/Reduction/Data/Existence.lean, Lib/Analytic/Primes.lean, New/Reduction/OneSidedBound.lean]
+  liu: §8.3、§8.5
 - id: total-remainder
-  title: 余项 \(\mathrm{rem}\) 与两尺度恒等式
-  en: The total remainder and the two-scale identity
+  title: 素数和、主量与余项
+  en: Prime sums, the main amount and the remainder
   layer: part-lattices
   kind: proposition
-  status: statement
-  summary: \(\mathrm{rem}=a\bigl(\#\Phi_b(R_{q_0}(x)-R_{q_0}(x_1))+\#\Phi_a R_1(x_1)\bigr)\)：\(R_q\) 进入的地方。
-  deps: []
+  status: proof
+  summary: 素数和\(s_{\mathrm{fin}}\)、导数的大小\(s_\infty\)、主量\(h=mk\,h_{\mathrm{dir}}\)与余项\(\mathrm{rem}\)的定义；证明\(0\le s_{\mathrm{fin}}(y,\tau)\le y\log b\)、\(20j\log b\le s_\infty(j)\le25j\log b\)、\(b\,\#\Phi_a\le h_{\mathrm{dir}}\le25fb\log b\)、\(h\ge x^4fa\)，以及把余项写成素数余项（单侧界一页的命题 2）所需的恒等式。
+  deps: [sizes-of-data, one-sided-criterion]
   sources: [Liu §9.1]
-  plan: \(\mathrm{rem}=a\bigl(\#\Phi_b(R_{q_0}(x)-R_{q_0}(x_1))+\#\Phi_a R_1(x_1)\bigr)\)：\(R_q\) 进入的地方。主要声明：`totalRemainder_eq`。B3 写出。
-  code: [New/Reduction/PrimeSums.lean]
+  code: [New/Reduction/PrimeSums.lean, New/Reduction/Data/AdmissibleData.lean, New/Reduction/Zeros/PrimeError.lean]
   liu: §9.1
 - id: target-lattice
-  title: 目标形式作为扭转格
-  en: The target forms as a twisted lattice
+  title: 目标形式的扭转格
+  en: The twisted lattice of target forms
   layer: part-lattices
-  kind: definition
-  status: definition
-  summary: 目标形式与链 \(\Theta_{\xi}\) 组成扭转格；所有下界都在这上面。
-  deps: []
-  sources: [Liu §9.1]
-  plan: 目标形式与链 \(\Theta_{\xi}\) 组成扭转格；所有下界都在这上面。B3 写出。
-  code: [New/Reduction/IntegralTargetForms.lean]
-  liu: §9.1
+  kind: proposition
+  status: proof
+  summary: 目标形式连同\(m\)重扭的提升链\(\Theta_\xi\)、在\(\ell\nmid\mathrm{Nm}\,Q(\xi)\)处被允许的扭与整的代数模形式构成一个扭转格：层足够小，类的稳定子平凡（一个 Minkowski 型引理，完整证明），于是内积是 Gram 配对之和，整形式的内积为整，格的范数就是\(\Theta_1y\)的范数；各\(\Theta_\xi\)的单射性是一个输入，陈述在链的体积分解一页，本书不证明。
+  deps: [twist-for-each-prime, sizes-of-data, algebraic-modular-forms, target-forms, lift-chain, chosen-places, cyclotomic-fields, chain-norm-factorisation]
+  sources: [Liu §20.4, Liu §16.1, Liu §7.3]
+  code: [New/Reduction/IntegralTargetForms.lean, Lib/Adelic/AutomorphicForms/PAdicGauge.lean, New/UpperBound/Objects/LiftChains.lean, Lib/Shimura/HeckeTower/HeckeData.lean]
+  liu: §20.4、§16.1（引理 16.3）
 - id: main-inequality
   title: 主不等式
   en: The main inequality
@@ -1668,7 +1479,7 @@ concepts:
   kind: theorem
   status: proof
   summary: 定理 A（短形式）、B（足够多的形式）、C（整形式是长的）的精确陈述，以及由它们推出的主不等式 \(m\cdot\mathrm{rem}\le f\,a\log^5b\)：一族提升的 Gram 行列式从两边被界定，主量相消。
-  deps: [admissible-data, sizes-of-data, twisted-lattice, hadamard-inequality, derivative-count, source-forms, target-forms]
+  deps: [sizes-of-data, twist-for-each-prime, hadamard-inequality, derivative-count, source-forms, target-forms]
   sources: [Liu §9.1–9.3, Rubinstein 提纲]
   code: [New/Reduction/MainInequality.lean, New/Reduction/ShortAndEnough.lean, New/Determinant/Twist/LongForms.lean]
   liu: §9.1–9.3
@@ -4821,12 +4632,14 @@ concepts:
   sources: [归档, 社区仓库]
   plan: 原始归档的路线与冻结的旧站；旧概念页的去处。B12 写出。
 aliases:
+  a-places-b-places: sizes-of-data
   abelian-fields-and-characters: cyclotomic-fields
   abelian-schemes: abelian-varieties
   abstract-tie-notions: original-route
   abstract-zero-freeness: one-sided-bound
   accounts-discrepancies: divergence-table
   adelic-groups: automorphic-forms-adelic
+  admissible-data: sizes-of-data
   admissible-parameters: polya-vinogradov
   admits-tied-families: original-route
   agreement-with-htt: local-langlands-gln
@@ -4930,7 +4743,7 @@ aliases:
   count-cv: r-equals-t
   count-cv-prime-inner: original-route
   counting-bad-primes: choice-of-d
-  counting-primes-progression: primes-in-windows
+  counting-primes-progression: existence-of-data
   covolume-bound-shimura: library-conventions
   covolume-congruence-idea: original-route
   critical-line-all: endgame-reduction
@@ -4966,7 +4779,7 @@ aliases:
   design-choices: original-route
   design-existence: original-route
   design-existence-from-choices: original-route
-  dev-pnt-relative-error: primes-in-windows
+  dev-pnt-relative-error: existence-of-data
   dev-siegel-weak: siegel-theorem
   dev-zero-free-region: exceptional-zero-landau-page
   development-scale: three-editions
@@ -5011,6 +4824,7 @@ aliases:
   family-core-condition: original-route
   family-sha-hypothesis: original-route
   ferrero-washington: cyclotomic-class-groups-plus-minus
+  field-e-places: sizes-of-data
   filling-the-list: original-route
   final-statement-rh-expanded: final-statement-rh
   final-wrappers: original-route
@@ -5069,11 +4883,13 @@ aliases:
   hecke-l-functions: hecke-characters
   hecke-nondegeneracy: elementary-divisor-theorem
   hecke-towers: shimura-in-lib
+  height-of-family: product-formula
   height-of-linear-map: bost-slope-inequality
   heisenberg-stone-von-neumann: weil-representation
   herbrand-ribet: euler-systems
   hermitian-frames-realisation: bost-slope-inequality
   hermitian-representation-hr: original-route
+  hermitian-vector-bundles: hermitian-lattices
   hilbert-modular-forms: modular-forms
   hn-theory-dev: bost-slope-inequality
   hodge-tate-weights: de-rham-crystalline-semistable
@@ -5095,6 +4911,7 @@ aliases:
   import-closure: three-editions
   independent-checker-results: community-checks
   independent-checkers: community-checks
+  index-and-covolume: twist-for-each-prime
   index-equidistribution: original-route
   inert-difference-bound: local-prime-sum-gain
   inert-prime-credit: local-prime-sum-gain
@@ -5120,6 +4937,7 @@ aliases:
   iwasawa-main-conjecture: euler-systems
   iwasawa-modules: zp-extensions
   jacobi-sums-over-primes: polya-vinogradov
+  jet-size: total-remainder
   joint-statement: community-checks
   joint-window-statement: original-route
   junk-values-inert: local-langlands-gln
@@ -5152,6 +4970,7 @@ aliases:
   lean4export: community-checks
   lemniscate-model: gram-determinant-squeeze
   level: one-sided-criterion
+  level-and-twists: sizes-of-data
   level-change: original-route
   lg-conditions: galois-rep-in-lib
   lg-construction-architecture: galois-rep-in-lib
@@ -5351,10 +5170,12 @@ aliases:
   local-global-compatibility: galois-reps-automorphic
   local-ramification: weil-deligne-representations
   local-tate-duality: poitou-tate-duality
+  log-bounds: sizes-of-data
   loss-at-twisted-places: local-loss
   loss-bounds-h8: main-inequality
   loss-condition-from-lg: original-route
   lowest-k-type: discrete-series
+  main-amount: total-remainder
   main-inequality-m-exposition: main-inequality
   main-line-paper: mainline-text
   main-term-cancellation: main-inequality
@@ -5411,6 +5232,7 @@ aliases:
   pair-existence: original-route
   parabolic-induction: smooth-representations
   parameter-sizes: original-route
+  parameters-q0-d: sizes-of-data
   partial-llc: local-langlands-gln
   partial-reciprocity-laws: local-langlands-gln
   partner-bijection: original-route
@@ -5433,10 +5255,13 @@ aliases:
   positive-residue-real-zeros: one-sided-criterion
   pp-all-statements: statement-faithfulness
   prime-bound: odd-class-bound
+  prime-padic-iso: product-formula
   prime-remainder: one-sided-criterion
   prime-remainder-transform: one-sided-criterion
+  prime-sum-sfin: total-remainder
+  primes-in-windows: existence-of-data
   primitive-character-pair: one-sided-criterion
-  primorial-crt: parameters-q0-d
+  primorial-crt: sizes-of-data
   print-axioms-result: print-axioms
   prismatic-f-crystals: kisin-modules
   proof-irrelevance: propositions-as-types
@@ -5510,6 +5335,7 @@ aliases:
   smoothed-chebyshev-functions: one-sided-criterion
   soule-finiteness: original-route
   source-archive: '#/provenance'
+  sparse-places: existence-of-data
   speh-representations: zelevinsky-segments
   square-integrable-tempered: zelevinsky-segments
   squeezed-determinant-idea: gram-determinant-squeeze
@@ -5561,6 +5387,8 @@ aliases:
   trust-escapes: print-axioms
   trusted-computing-base: community-checks
   twist-form: original-route
+  twisted-determinant: twist-for-each-prime
+  twisted-lattice: twist-for-each-prime
   twisted-lattice-slopes: bost-slope-inequality
   twisted-trace-formula: base-change-unitary-gl
   twists-zero-free-boxes: original-route
@@ -5582,7 +5410,7 @@ aliases:
   v-from-lg: odd-class-bound
   valuation-estimate-inert: derivative-count
   vandiver-weakening-idea: argument-architecture
-  vector-bundles-on-curves: hermitian-vector-bundles
+  vector-bundles-on-curves: hermitian-lattices
   verification-plan: divergence-table
   verification-timeline: community-checks
   verified-compare-meaning: community-checks

@@ -30,10 +30,11 @@ K\otimes_{\mathbb Q}\mathbb R\;\cong\;\mathbb R^{r_1}\times\mathbb C^{r_2}.
 
 ## 在本问题中的作用
 
-这条路线中的格都定义在某个数域的整数环上。记账所比较的格（[[seven-inequalities]]）放在一个包含宿主域的全复 Galois 数域 \(K\) 上。格在每个无穷位上带一个 Hermite 度量；全复时无穷位都是复位，共 \(n_K/2\) 个，每个复位一个框架矩阵（[[hermitian-frames-realisation]]）。斜率按 \(n_K\) 归一化（[[normalised-slopes]]），所以在次数随尺度增长的数域上，格的斜率仍可以互相比较。路线中具体出现的数域是虚二次域 \(\mathbb Q(\sqrt{-d})\)（[[quadratic-fields]]）、分圆域的子域（[[cyclotomic-fields]]）以及作为宿主的 CM 域（[[sha-window-bound-v]]）。
+证明路线中的数域是 \(K=\mathbb Q(\sqrt{-d})\) 与 \(E=K(\zeta)\)，其中 \(\zeta\) 是 \(q_1\) 次本原单位根（[[quadratic-fields]]、[[cyclotomic-fields]]）。\(E\) 是次数为 \(2f\) 的全复域，\(f=\varphi(q_1)\)，签名是 \((0,f)\)。取定 \(E\) 在 \(K\) 上的一个嵌入 \(\iota_0\colon E\to\mathbb C\)：\(K\) 上的嵌入恰是 \(\iota_0\circ g\)（\(g\in\operatorname{Gal}(E/K)\)），每个复位恰含其中一个，所以 \(g\mapsto\iota_0\circ g\) 把 \(\operatorname{Gal}(E/K)\cong(\mathbb Z/q_1)^\times\) 一一地映到无穷位的集合上，无穷位因此成为一个群。在每个无穷位 \(v\) 取嵌入 \(\Phi_v=\iota_0\circ g_v\)；这些嵌入构成 \(E\) 的一个 CM 型（[[cm-fields]]），命题 (a) 的相对形式 \(\prod_v\Phi_v(y)=N_{E/K}(y)\) 成立。数据的权 \(\kappa\) 是无穷位上的函数，a-位是模 \(q_0\) 余 \(1\) 的那 \(T\) 个无穷位（[[sizes-of-data]]）。Gram 行列式的两边估计在每个嵌入处读数：上界在每个共轭处界住 Gram 行列式（[[gram-determinant-squeeze]]），而乘积公式的阿基米德一侧就是命题 (a)，用于一个代数数的范数（[[product-formula]]）。
 
 ## 出处
 
 - Neukirch 1999；Marcus 1977（嵌入、签名、迹与范数，Minkowski 空间）。
 - Mathlib：`NumberField.InfinitePlace`、`NumberField.IsTotallyComplex`、`NumberField.mixedEmbedding`。
-- paper-adriazola-route §4.3（记账的格所在的全复 Galois 数域）。
+- Lean，在提交 `72fead10` 处对照，文件 `New/Reduction/Data/FieldsAndPlaces.lean`：`New.Parameters.galOfPlace` 与 `New.Parameters.placeMulEquiv`（无穷位构成的群，同构于 \(\operatorname{Gal}(E/K)\) 与 \((\mathbb Z/q_1)^\times\)），`New.Parameters.numInfPlaces_E`（\(f=T\varphi(q_0)\)），`New.Parameters.prod_phi_eq_norm`（\(\prod_v\Phi_v(y)=N_{E/K}(y)\)），以及 \(E\) 的 `New.CMType` 实例；`New.HeightLe.nonneg_of_one`（在 `New/Reduction/Lattices/Heights.lean`：乘子 \(H\) 的范数是它的共轭之积，再对这个有理数用 `New.log_product_formula`）。
+- Liu，*The Rhythm of Primes*，§8.2，命题 8.3 (b)(c)(e)，第 29 页。

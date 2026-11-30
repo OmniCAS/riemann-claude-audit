@@ -20,19 +20,19 @@
 
 ## 例子
 
-对 \(\zeta\)，宿主域在最小的参数下是 \(E=\mathbb Q(\zeta_{16})^+(\sqrt{-3},\sqrt{-23})\subset\mathbb Q(\zeta_N)\)，\(N=16\cdot3\cdot23=1104\)。它对应的子群是
+主线的域的一个小模型：\(q_1=16\)，\(d=7\)，\(K=\mathbb Q(\sqrt{-7})\)，\(E=K(\zeta_{16})\)。由 Gauss 和，\(\sqrt{-7}=\sum_{a\bmod7}(a/7)\zeta_7^a\in\mathbb Q(\zeta_7)\)，所以 \(E\subset\mathbb Q(\zeta_{112})\)，它对应的子群是
 \[
-U=\Bigl\{a\bmod1104:\ a\equiv\pm1\pmod{16},\ \Bigl(\frac a3\Bigr)=\Bigl(\frac a{23}\Bigr)=1\Bigr\},
+U=\Bigl\{a\bmod112:\ a\equiv1\pmod{16},\ \Bigl(\frac a7\Bigr)=1\Bigr\},
 \]
-\(|U|=2\cdot1\cdot11=22\)，\(\varphi(1104)=8\cdot2\cdot22=352\)，所以 \([E:\mathbb Q]=16\)，\(\operatorname{Gal}(E/\mathbb Q)\cong(\mathbb Z/16)^\times/\{\pm1\}\times\{\pm1\}\times\{\pm1\}\)。由定理 1，\(p\nmid2\cdot3\cdot23\) 的 Frobenius 是三元组：\(p\bmod16\) 的类（模 \(\pm1\)）、\((p/3)\)、\((p/23)\)。例如 \(\operatorname{Frob}_7=([7],+,-)\)，\(\operatorname{Frob}_{17}=([1],-,-)\)，\(\operatorname{Frob}_{61}=([3],+,-)\)（\(61\equiv-3\pmod{16}\)，\((61/23)=(15/23)=-1\)）。它的十六个特征是 \(\xi\,(\cdot/3)^i(\cdot/23)^j\)，\(\xi\) 取遍模 \(16\) 的四个偶特征，相应的本原特征是 \(\xi^*\chi_{-3}^i\chi_{-23}^j\)。\(-1\notin U\)，因为 \((-1/3)=-1\)，所以 \(E\) 是 CM 域。
+\(|U|=3\)，\(\varphi(112)=48\)，所以 \([E:\mathbb Q]=16\)，并且 \(a\mapsto(a\bmod16,(a/7))\) 给出 \(\operatorname{Gal}(E/\mathbb Q)\cong(\mathbb Z/16)^\times\times\{\pm1\}\)。由于 \(\mathbb Q(\zeta_{16})\cap\mathbb Q(\zeta_7)=\mathbb Q\)，\(\Phi_{16}\) 在 \(K\) 上不可约，\(\operatorname{Gal}(E/K)\cong(\mathbb Z/16)^\times\)。复共轭是 \((-1,-1)\)；\(-1\notin U\)，所以 \(E\) 是 CM 域。由定理 1，\(p\nmid14\) 的 Frobenius 是 \((p\bmod16,(p/7))\)。例如 \(p=3\)：\((3/7)=-1\)，\(3\) 在 \(K\) 中惯性，\(\operatorname{Frob}_3=(3,-1)\)；\(3\) 模 \(16\) 的阶是 \(4\)，所以剩余次数是 \(\operatorname{lcm}(4,2)=4\)，\(3\) 在 \(E\) 中分成 \(16/4=4\) 个素理想。写成 \(\operatorname{Gal}(E/K)\) 的元素与复共轭的复合，\(\operatorname{Frob}_3=g_{-3}\circ c\)，其中 \(g_{-3}(\zeta_{16})=\zeta_{16}^{-3}=\zeta_{16}^{13}\)：这正是主线中惰性素数的 Frobenius 元 \((-p,-1)\) 的形状（[[decomposition-inertia-groups]]）。\(p=113\equiv1\pmod{112}\) 在 \(E\) 中完全分裂。按定理 2，\(E\) 的十六个特征是模 \(16\) 的八个特征 \(\xi\) 与 \(\xi\chi_{-7}\)，\(\zeta_E(s)=\prod_\xi L(s,\xi^*)L(s,\xi^*\chi_{-7})\)，导子–判别式公式给出 \(|d_E|=2^{48}\cdot7^8\)（[[discriminant-different]]）。
 
 ## 在本问题中的作用
 
-宿主域是分圆域 \(\mathbb Q(\zeta_N)\) 的子域，\(N=Q_Sqd\)，\(2^{e+2}\mid Q_S\)，由形如上面的子群 \(U\) 定义（[[host-field-existence]]、[[sha-window-bound-v]]）。所以它不需要 Kronecker–Weber 定理：Galois 群、Frobenius 元与惯性群都由定理 1 从 \((\mathbb Z/N)^\times\) 读出。路线用的正是这个读法：\((\mathbb Z/N)^\times\) 到 Galois 群的满同态与 \(\sigma_a\) 相容，把 \(-1\) 送到复共轭，并把模 \(Q_Sq\) 为 \(1\) 的类送进 \(d\) 处的二阶惯性群（[[host]]）。对 \(\zeta\)，惯性素数的表按 Frobenius 的两个分量排列：列是 \(p\) 模 \(N\) 的 \(2\) 幂部分的类（模 \(\pm1\)），行是 \((p/q)\)（[[balance-identity]]）。宿主域的特征经定理 2 成为本原 Dirichlet 特征，对 Galois 群平均后出现的 \(G_\chi\) 就是这些特征的平滑 Chebyshev 函数；保留的是 \(\psi\) 的幂，其余是扭 \(\xi(\cdot/q)^i(\cdot/d)^j\)，要由辅助素数的选取控制（[[good-pair-of-primes]]）。
+主线的域 \(E=K(\zeta)\) 是 \(\mathbb Q(\zeta_{q_1d})\) 的子域，形状与上面的例子相同：\(q_1=q_0T\) 与 \(d\) 互素，\(q_1\) 阶分圆多项式在 \(K\) 上不可约，\(\operatorname{Gal}(E/K)\cong(\mathbb Z/q_1)^\times\)，类 \(a\) 对应 \(\zeta\mapsto\zeta^a\)；\(E\) 的单位根都是 \(\zeta\) 的幂（[[sizes-of-data]]）。所以不需要 Kronecker–Weber 定理：Galois 群、Frobenius 元与素数的分解都由定理 1 从 \((\mathbb Z/q_1)^\times\times\{\pm1\}\) 读出（[[prime-decomposition-e]]）。无穷位与 \((\mathbb Z/q_1)^\times\) 的元素一一对应，权按位在模 \(q_0\) 的类分配：a-位是类为 \(1\) 的位，b-位取自类为 \(-1\) 的位（[[sizes-of-data]]）。\(T\) 的素因子都整除 \(q_0\)，所以 \(\Phi_{q_1}(X)=\Phi_{q_0}(X^T)\)，\(f=\varphi(q_1)=T\varphi(q_0)\)，类为 \(1\) 的位恰有 \(T\) 个。惰性素数 \(p\) 是否例外，看某个位 \(-p^e\)（\(e\) 为奇数）是否为 a-位（[[exceptional-marked-primes]]）。
 
 ## 出处
 
 - Washington 1997（分圆域的 Galois 群与分解律，交换域与 Dirichlet 特征的对应，导子–判别式公式，Kronecker–Weber 定理）；Neukirch 1999。
-- paper-adriazola-route §9.3（第 2 项：宿主域 \(E\) 含于导子为 \(Q_Sqd\) 的分圆域，Galois 群为 \((\mathbb Z/2)^2\times H\)，含 \(\sqrt{-q}\) 与 \(\sqrt{-d}\)；第 8 项：Galois 群的特征经分圆域的 Artin 映射给出本原 Dirichlet 特征）。
 - Mathlib：`IsCyclotomicExtension`、`IsPrimitiveRoot.autToPow`、`Polynomial.cyclotomic.irreducible_rat`。
-- alpoge-lean-archive：`src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean`（`IsChiField`：由 \(a\equiv\pm1\pmod{2^{e+2}}\)、\(\psi(a)=1\)、\((a/q)=(a/d)=1\) 定义的子域）；`src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ConjEMemHostFIff.lean`（`HostRaw`：`cycEmb`、`art`、`art_spec`、`art_neg_one`、`art_d`、`art_q`）。
+- Lean，在提交 `72fead10` 处对照，文件 `New/Reduction/Data/FieldsAndPlaces.lean`：`New.Parameters.irreducible_cyclotomic`（\(q_1\) 阶分圆多项式在 \(K\) 上不可约）、`New.Parameters.toCycloField`（\(E\) 嵌入 \(\mathbb Q(\zeta_{q_1d})\)）、`New.Parameters.expand_towerDeg_cyclotomic`（\(\Phi_{q_1}(X)=\Phi_{q_0}(X^T)\)）、`New.Parameters.card_placeClass_eq_one_eq_towerDeg`、`New.Parameters.exists_zeta_pow_eq`（单位根都是 \(\zeta\) 的幂）；`New.IsFrob.cyclotomicCharMod_eq` 与 `New.cyclotomicCharMod_surjective`（Frobenius 在单位根上的作用，分圆特征是满射；在 `Lib/ClassField/Places/DecompositionCyclotomic.lean`）。
+- Liu，*The Rhythm of Primes*，§8.2，命题 8.3，第 29 页。

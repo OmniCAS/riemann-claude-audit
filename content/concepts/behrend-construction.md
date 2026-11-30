@@ -1,6 +1,6 @@
 ## 陈述
 
-定理（Behrend）。存在常数 \(c>0\)，使对每个 \(N\ge2\)，\(\{1,\dots,N\}\) 中有一个不含三项等差数列的子集 \(A\)，
+**定理（Behrend）。**存在常数 \(c>0\)，使对每个 \(N\ge2\)，\(\{1,\dots,N\}\) 中有一个不含三项等差数列的子集 \(A\)，
 \[
 |A|\ \ge\ N\exp\bigl(-c\sqrt{\log N}\bigr).
 \]
@@ -19,11 +19,11 @@
 
 ## 在本问题中的作用
 
-在[宿主域](#/book/h-hosts)一章，宿主的群 \(H\) 中要选一个“厚集” \(T_2\)：它在 \(H\) 中的密度至少是 \(x^{-\varepsilon}\)，并且对 \(T_2\) 中两两不同的 \(s_1,s_2,s_3\) 与满足 \(0<|i|,|j|\le L\)、\(i\ne j\) 的整数 \(i,j\)，\(j(s_2-s_1)\ne i(s_3-s_1)\)。证明用的正是上面的球面构造，加上一个伸缩参数（[[good-host-conditions]] 引理 1）；做这一构造的模块在最终定理的模块级导入闭包中，这是模块层面的证据，不是声明层面的依赖闭包。窗口的选取不用 Behrend 构造：\(\text{Ш}\) 窗口界的窗口是由鸽笼原理选出的（[[window-lemma]]）。
+单侧界的证明要在域\(E\)的无穷位中选一个稀疏的\(b\)-位集合：对不超过\(kt\)的素数\(\ell\)与\(0<i<j<l_0\)，不存在三个\(b\)-位\(\sigma\)、\(\pm\ell^i\sigma\)、\(\pm\ell^j\sigma\)（[[sizes-of-data]]）。这些位取成\(-g^e\)，\(g=1+3l_0q_0\)，指数\(e\)取自上面构造的一个加强形式：数字取在\(BH\)进制，于是所有权和不超过\(B\)的加权平均\((\alpha+\alpha')e_2\equiv\alpha e_1+\alpha'e_3\)同时被避开，而不只是\(x+z=2y\)；证明仍是球面的严格凸性（[[existence-of-data]]，引理 1 与命题 2）。稀疏性随后用于可除性界的可达（[[bound-attained]]）与\(\ell\)之上的局部损失（[[local-loss]]）。用到这一构造的代码文件见出处。
 
 ## 出处
 
-- Behrend 1946（*Proc. Nat. Acad. Sci. USA* 32）；Salem–Spencer 1942（更早的较弱构造）。常数 \(2\sqrt{2\log2}\)：标准的计算，见 Tao–Vu 2006（*Additive Combinatorics*）。
-- 厚集的选取用 Mathlib 的 `Behrend.sphere`、`Behrend.map`：paper-jaswal-zenodo，时间线对照表第 19 项（§7）；paper-adriazola-route §9（供给的尺寸引理归结到 Behrend 构造）。
-- alpoge-remark，时间线第 11、19 条（Iwasawa 塔的选取用到 Behrend 的构造）与脚注 7。
-- alpoge-lean-archive：`src/Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/ThickExists.lean`（`hostThickExists`，用 Mathlib 的 `Behrend.sphere`、`Behrend.map`、`Behrend.exists_large_sphere`）；`src/Formalism/FrobeniusOrbits/HostThickExists.lean`（`NoRel`）；`src/Formalism/BehrendSets/`（代码自带的 Behrend 集）。两者的模块都在最终定理的模块级导入闭包中。
+- Behrend 1946（*Proc. Nat. Acad. Sci. USA* 32）；Salem–Spencer 1942（更早的较弱构造）。常数\(2\sqrt{2\log2}\)：标准的计算，见 Tao–Vu 2006（*Additive Combinatorics*）。
+- 同时对多个方程成立的加强形式：Shapira，*Behrend-type constructions for sets of linear equations*，Acta Arith. 2006；比较 Alon–Shapira 2006，引理 4.1。
+- Lean，commit `72fead10`：用到这一构造的是 `grh/src/New/Reduction/Data/Existence.lean`，其中 `New.exists_three_term_free` 是加强形式（用 Mathlib 的 `Behrend.exists_large_sphere`、`Behrend.sphere` 与 `Behrend.map`），`New.eq_of_add_mul_eq_of_sum_sq_eq` 是球面的严格凸性，`New.Parameters.exists_large_isSparse` 与 `New.Parameters.exists_isSparse` 由它构造稀疏的\(b\)-位。
+- Liu，*The Rhythm of Primes*，§8.3，引理 8.5（第 30 页）。

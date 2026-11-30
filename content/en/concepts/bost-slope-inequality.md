@@ -37,7 +37,7 @@ For \(|z|=R/r\) all points \(z\zeta_j\) lie in \(|w|\le R\), where \(|f_i(w)|\le
 
 ## Over number fields
 
-Over the ring of integers \(\mathcal O_K\) of a number field \(K\), lattices are replaced by hermitian vector bundles \(\bar E\) ([[hermitian-vector-bundles]]), with degrees normalised by \([K:\mathbb Q]\), and the logarithm of the norm by the **height** of a \(K\)-linear map \(\varphi\colon E_K\to F_K\),
+Over the ring of integers \(\mathcal O_K\) of a number field \(K\), lattices are replaced by hermitian vector bundles \(\bar E\) ([[hermitian-lattices]]), with degrees normalised by \([K:\mathbb Q]\), and the logarithm of the norm by the **height** of a \(K\)-linear map \(\varphi\colon E_K\to F_K\),
 \[
 h(\varphi)=\frac1{[K:\mathbb Q]}\Bigl(\sum_{\mathfrak p}\log\|\varphi\|_{\mathfrak p}+\sum_{\sigma\colon K\to\mathbb C}\log\|\varphi_\sigma\|\Bigr),
 \]

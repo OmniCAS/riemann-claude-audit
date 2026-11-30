@@ -26,10 +26,11 @@ Galois 的情形：\(K=\mathbb Q(\sqrt{-3},\sqrt{-23})\)，\(n=4\)，三个二�
 
 ## 在本问题中的作用
 
-这条路线的可除性落在 \(\mathbb Q(\sqrt{-d})\) 中惯性的素数 \(p\) 上：\(p\mathcal O_K\) 是素理想，剩余域是 \(\mathbb F_{p^2}\)，复共轭在剩余域上诱导 \(x\mapsto x^p\)。惯性素数在权 \(a\) 处的信用 \(ap/(p^2-1)\) 来自这一点（[[inert-prime-credit]]、[[formal-groups-height]]）。\(\mathbb Q(\sqrt{-d})\) 中唯一分歧的素数是 \(d\)（\(-d\equiv1\pmod4\)，所以 \(2\) 不分歧），它在[[inert-prime-identity|惰性素数恒等式]]里单独贡献一项 \(\log d\sum_i(a/d^i-w)_+\)；分裂的素数系数为零。在宿主域这样的 Galois 数域中，由命题 (b) 与下一页，一个不分歧素数的分解只取决于它的 Frobenius 元的阶（[[decomposition-inertia-groups]]）。记账中的有限位就是这些素理想，素理想 \(\mathfrak P\) 处的可除性按 \(\log N(\mathfrak P)=f\log p\) 计入次数（[[arakelov-degree]]）。
+主线把这一页用于 \(K=\mathbb Q(\sqrt{-d})\) 与 \(E=K(\zeta)\)。在 \(K\) 中，奇素数 \(p\neq d\) 按 \((p/d)=1\) 或 \(-1\) 分裂或惯性，\(2\) 分裂，\(d\) 分歧；惯性素数的剩余域是 \(\mathbb F_{p^2}\)。素数和的权 \(1-\chi_K(p^i)\) 在 \(p\) 惯性且 \(i\) 为奇数时是 \(2\)，在 \(p=d\) 时是 \(1\)，在其余情形是 \(0\)：只有不分裂的素数（即惰性的素数与 \(d\)）计入（[[quadratic-fields]]、[[total-remainder]]）。在 Galois 扩张 \(E/\mathbb Q\) 中，不整除 \(q_1d\) 的素数不分歧，由命题 (b)，它之上的素理想个数乘以剩余次数等于 \([E:\mathbb Q]\)，而剩余次数是 Frobenius 元的阶；对惯性素数 \(p\)，剩余域有 \(p^{\operatorname{lcm}(o,2)}\) 个元素，\(o\) 是 \(-p\) 在 \((\mathbb Z/q_1)^\times\) 中的阶（[[decomposition-inertia-groups]]、[[prime-decomposition-e]]）。数据中的素数 \(p_0,p_1,N\equiv1\pmod{q_2^2}\) 都 \(\equiv1\pmod{q_1d}\)，在 \(E\) 中完全分裂；\(p_i\) 之上的 \(2f\) 个素理想中恰有一半含 \(\pi_M\)，它们是选定位（[[chosen-places]]）。复合提升在不分裂的素数处的可除性在这些素数之上的素理想处取得（[[valuation-non-split]]）。
 
 ## 出处
 
 - Neukirch 1999；Marcus 1977（分歧指数与剩余次数，\(\sum e_if_i=n\)，Galois 情形的传递性，Dedekind–Kummer 定理）。
 - Mathlib：`Ideal.sum_ramification_inertia`、`Ideal.ramificationIdx`、`Ideal.inertiaDeg`。
-- alpoge-lean-archive：`src/Formalism/LocalRingCardinality/DataHost.lean`（`primeClass`：素数按在 \(\mathbb Q(\sqrt{-d})\) 中分裂或惯性、以及是否为宿主域的分歧素数分类）。
+- Lean，在提交 `72fead10` 处对照：`New.FinPlace.q_eq_pow_inertiaDeg`、`New.QuadField.span_eq_or_exists_span_eq_mul` 与 `New.QuadField.prime_inert_or_eq_mul`（在 \(K\) 中，\(p\) 惯性，或者是两个次数为 \(1\) 的素理想之积），在 `Lib/General/NumberTheory/ImaginaryQuadraticField.lean`；`New.Parameters.exists_gal_smul_mem_iff`（\(\operatorname{Gal}(E/\mathbb Q)\) 在 \(p\) 之上的素理想上传递）、`New.Parameters.exists_smul_eq_or_star`、`New.Parameters.q_eq_pow_orderOf_frobElem`、`New.Parameters.intValuation_natCast_eq_exp_neg_one`、`New.Parameters.q_eq_pow_lcm_of_inert`，在 `New/Derivatives/Field/PrimeDecomposition.lean`；`New.Parameters.q_eq_of_modEq_one` 与 `New.Parameters.nonempty_infinitePlace_equiv_finPlace`（在 `New/Derivatives/Field/WeilData.lean`）；`New.Data.IsChosen`（在 `New/Derivatives/Field/ChosenPlaces.lean`）。
+- Liu，*The Rhythm of Primes*，§10.2，命题 10.5、推论 10.6 与命题 10.7，第 42 页；§10.4，引理 10.13，第 44 页。
