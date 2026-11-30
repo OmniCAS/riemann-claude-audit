@@ -3654,3 +3654,12 @@ a.wiki.stub { border-bottom-style: dotted; }
   .home-part { grid-template-columns: 1fr; gap: 2px; }
   .home-statement .katex-display { overflow-x: auto; overflow-y: hidden; }
 }
+
+/* ---------- reading pages: no bookkeeping in the reader's way ---------- */
+/* Counts of written pages, the per-part statistics line and the internal id under a title are
+   bookkeeping for the authors; a reader of the text does not need them. */
+.toc-count,
+.part-stats,
+.concept-en {
+  display: none;
+}
