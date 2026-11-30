@@ -7,7 +7,7 @@ The one-sided bound for the prime remainder ([[one-sided-criterion]], Theorem 2)
 Fix \(q_0\), a multiple of \(18480\), and a prime \(d\equiv q_0/2-1\pmod{q_0}\); put \(K=\mathbb Q(\sqrt{-d})\) and \(\Lambda_K(n)=\Lambda(n)(1-\chi_d(n))\). For a large integer \(x\) the construction provides *admissible data* ([[admissible-data]], [[sizes-of-data]]). What is needed here is the following.
 
 - Integers \(x<x_1<b\) with \(x^{10^6}\le x_1\), \(x_1^{10^6}\le b\) and \((\log b)^{100}\le x\); the order of differentiation \(a=xb\); the number of lifts \(m\), with \(\sqrt x\le m\le2\sqrt x\); a rank \(k\ge x^5/2\).
-- A CM field \(E=K(\zeta)\), with \(\zeta\) a root of unity of order \(q_1=q_0T\). Its \(f=T\varphi(q_0)\) infinite places are indexed by \(\Phi=(\mathbb Z/q_1)^\times\). The *\(a\)-places* \(\Phi_a\) are the \(T\) places \(\equiv1\pmod{q_0}\); the *\(b\)-places* \(\Phi_b\) are a sparse set of places \(\equiv-1\pmod{q_0}\), with \(\#\Phi_a\le\#\Phi_b\log b\).
+- A CM field \(E=K(\zeta)\), with \(\zeta\) a root of unity of order \(q_1=q_0T\). The integer \(T\) has no prime factors other than 2 and 3, so every prime dividing \(q_1\) divides \(q_0\) and therefore splits in \(K\). Its \(f=T\varphi(q_0)\) infinite places are indexed by \(\Phi=(\mathbb Z/q_1)^\times\). The *\(a\)-places* \(\Phi_a\) are the \(T\) places \(\equiv1\pmod{q_0}\); the *\(b\)-places* \(\Phi_b\) are a sparse set of places \(\equiv-1\pmod{q_0}\), with \(\#\Phi_a\le\#\Phi_b\log b\).
 - A weight \(\kappa\colon\Phi\to\mathbb Z\): \(\kappa(\tau)=b=a/x\) for \(\tau\in\Phi_b\) and \(\kappa(\tau)=a/x_1\) otherwise. Let \(\log\bar\kappa\) be the mean of \(\log\kappa\) over \(\Phi\).
 - Positive numbers \(M\) and \(\Omega\) with \(20\log b\le\log(M/\Omega)\le23\log b\).
 
@@ -33,7 +33,7 @@ A *prime place* is a pair \(\iota=(\ell,j)\) of a prime \(\ell\) and a field iso
 - **index at most \(\delta\)** if there are \(\delta_\ell\ge0\) with \(\sum_\ell\delta_\ell\log\ell\le\delta\) and, for every \(\iota\mid\ell\), a matrix \(u\) with entries integral at \(\iota\) and \(|\det u|_\iota\ge\ell^{-\delta_\ell}\) such that every \(\sum_ku_{ik}y_k\) is integral at \(\iota\);
 - **covolume at most \(c\)** if \(\bigl|\det\bigl(\langle\sigma\Theta_1y_i,\sigma\Theta_1y_k\rangle\bigr)_{i,k}\bigr|\le e^{c}\) for every automorphism \(\sigma\) of \(\mathbb C\), where \(\sigma\) acts on the coordinates in which the inner product has a rational matrix.
 
-The index measures how far the family is from being integral, and the covolume is the logarithm of the Gram determinant of its lifts, at every conjugate. By Hadamard's inequality, if \(\|\Theta_1y_i\|_\sigma^2\le e^{\beta}\) for all \(i\) and \(\sigma\), then \(y\) has covolume at most \(n\beta\), where \(n\) is the number of vectors.
+The index measures how far the family is from being integral, and the covolume is the logarithm of the Gram determinant of its lifts, at every conjugate. By Hadamard's inequality, if \(\|\Theta_1y_i\|_\sigma^2\le e^{B}\) for all \(i\) and \(\sigma\), then \(y\) has covolume at most \(nB\), where \(n\) is the number of vectors.
 
 ### The three theorems
 
@@ -61,26 +61,26 @@ Theorem A is an upper bound in which the main amount appears with the remainder 
 
 ## Proof
 
-Write \(\ell_0=fa\log^4b\) and \(\beta=h-m\,\mathrm{rem}+\ell_0\). Take \(\Sigma\) as in Theorem B. By Theorem A (a), the forms \(\varphi\in\mathcal S^{\mathrm{int}}\) with \(\|\Theta_1\mathfrak p_g\varphi\|_\sigma^2\le e^{\beta}\) for all \(g\), \(\sigma\) span \(\mathcal S\); so their images under the \(\mathfrak p_g\), \(g\in\Sigma\), span \(\sum_{g\in\Sigma}\mathfrak p_g(\mathcal S)\). Choose among these images a basis \(y_1,\dots,y_n\) of that span. Then
+Write \(E_0=fa\log^4b\) and \(B=h-m\,\mathrm{rem}+E_0\). Take \(\Sigma\) as in Theorem B. By Theorem A (a), the forms \(\varphi\in\mathcal S^{\mathrm{int}}\) with \(\|\Theta_1\mathfrak p_g\varphi\|_\sigma^2\le e^{B}\) for all \(g\), \(\sigma\) span \(\mathcal S\); so their images under the \(\mathfrak p_g\), \(g\in\Sigma\), span \(\sum_{g\in\Sigma}\mathfrak p_g(\mathcal S)\). Choose among these images a basis \(y_1,\dots,y_n\) of that span. Then
 \[
 \Bigl(1-\frac4{b^2}\Bigr)D\le n\le D .
 \]
 
-*Covolume.* Each \(y_i\) satisfies \(\|\Theta_1y_i\|_\sigma^2\le e^{\beta}\), so by Hadamard's inequality the family has covolume at most \(n\beta\).
+*Covolume.* Each \(y_i\) satisfies \(\|\Theta_1y_i\|_\sigma^2\le e^{B}\), so by Hadamard's inequality the family has covolume at most \(nB\).
 
-*Index.* By Theorem A (b) and the bound for \(\#\Sigma\), the family has index at most \(\#\Sigma\dim\mathcal S\cdot2fa\log^3b\le D\,\iota_0\), where \(\iota_0=10\log(1+2b^2)\,fa\log^3b\).
+*Index.* By Theorem A (b) and the bound for \(\#\Sigma\), the family has index at most \(\#\Sigma\dim\mathcal S\cdot2fa\log^3b\le D\,I_0\), where \(I_0=10\log(1+2b^2)\,fa\log^3b\).
 
 *Comparison.* Theorem C applies and gives
 \[
-D\,(h-3\ell_0)\le n\,(h-m\,\mathrm{rem}+\ell_0)+2D\,\iota_0 .
+D\,(h-3E_0)\le n\,(h-m\,\mathrm{rem}+E_0)+2D\,I_0 .
 \]
-Since \(h+\ell_0\ge0\) and \(n\le D\), we have \(n(h+\ell_0)\le D(h+\ell_0)\). Subtracting, the main amount \(h\) disappears:
+Since \(h+E_0\ge0\) and \(n\le D\), we have \(n(h+E_0)\le D(h+E_0)\). Subtracting, the main amount \(h\) disappears:
 \[
-n\,m\,\mathrm{rem}\le D\,(4\ell_0+2\iota_0).
+n\,m\,\mathrm{rem}\le D\,(4E_0+2I_0).
 \]
 Finally \(D\le2n\), because \(4/b^2\le\tfrac12\). Dividing by \(n\),
 \[
-m\,\mathrm{rem}\le2(4\ell_0+2\iota_0)=8fa\log^4b+40\log(1+2b^2)\,fa\log^3b\le fa\log^5b ,
+m\,\mathrm{rem}\le2(4E_0+2I_0)=8fa\log^4b+40\log(1+2b^2)\,fa\log^3b\le fa\log^5b ,
 \]
 the last step because \(\log b\) is large. \(\blacksquare\)
 
@@ -105,5 +105,5 @@ Three groups of chapters prove the three theorems: Theorem A in [the upper bound
 ## Sources
 
 - Lean: `New.Data.span_short_integralRamified_eq_top` and `New.Data.indexLe_normalizedPoincare` (Theorem A), `New.Data.enough_forms` (Theorem B), `New.Data.integral_forms_long` (Theorem C), `New.TwistedLattice.covolumeLe_of_normSqAt_le` (Hadamard), `New.Data.mainAmount_nonneg`, `New.star_inequality` (the main inequality). The statements above, including the constants, were compared with these declarations and with the table of errors in the head of the file that proves the inequality, at commit `72fead10`.
-- Liu, *The Rhythm of Primes*, §9.1–9.3 (Theorems A, B, C and Theorem 9.7); the proof above follows it. Rubinstein, *An outline of the shortened proof*, Step 9.
+- Liu, *The Rhythm of Primes*, §9.1–9.3 (Theorems A, B, C and Theorem 9.4); the proof above follows it. Rubinstein, *An outline of the shortened proof*, Step 9.
 - Related size-against-divisibility arguments: Bombieri 1973 (Stepanov's method); Pritsker 2005 (the Gelfond–Schnirelman method); Bost 2001 and Laurent 1994 (slopes and interpolation determinants).

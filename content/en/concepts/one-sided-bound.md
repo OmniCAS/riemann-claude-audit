@@ -24,7 +24,7 @@ which is the definition of \(R_q\) multiplied by \(A\): the terms with \(n>z\) v
 +\#\Phi_b\,\lambda_{q_0}(n)\Bigl[\Bigl(\frac an-\frac ax\Bigr)_+-\Bigl(\frac an-\frac a{x_1}\Bigr)_+\Bigr].
 \]
 
-*Proof.* If \(n\) is not prime to \(q_1\) and \(\Lambda(n)\ne0\), then \(n\) is a power of a prime dividing \(q_1\). Such a prime splits in \(K\), so \(\Lambda_K(n)=0\) and both sides vanish. Let \(n\) be prime to \(q_1\). The place \(-n\tau\) has weight \(a/x_1\) unless it is a \(b\)-place, when the weight is \(a/x\). For \(\tau\in\Phi_a\) the place \(-n\tau\) has class \(-n\) modulo \(q_0\), so it can be a \(b\)-place only if \(n\equiv1\pmod{q_0}\); and then \(\tau\mapsto-n\tau\) maps \(\Phi_a\) bijectively onto the places of class \(-1\), so exactly \(\#\Phi_b\) of the \(\tau\in\Phi_a\) have \(-n\tau\in\Phi_b\). For \(n\equiv1\pmod{q_0}\), \(\Lambda_K(n)=\lambda_{q_0}(n)\). \(\blacksquare\)
+*Proof.* If \(n\) is not prime to \(q_1\) and \(\Lambda(n)\ne0\), then \(n\) is a power of a prime dividing \(q_1\). Such a prime divides \(q_0\) (\(T\) has no prime factors other than 2 and 3), so it splits in \(K\), and \(\Lambda_K(n)=0\) and both sides vanish. Let \(n\) be prime to \(q_1\). The place \(-n\tau\) has weight \(a/x_1\) unless it is a \(b\)-place, when the weight is \(a/x\). For \(\tau\in\Phi_a\) the place \(-n\tau\) has class \(-n\) modulo \(q_0\), so it can be a \(b\)-place only if \(n\equiv1\pmod{q_0}\); and then \(\tau\mapsto-n\tau\) maps \(\Phi_a\) bijectively onto the places of class \(-1\), so exactly \(\#\Phi_b\) of the \(\tau\in\Phi_a\) have \(-n\tau\in\Phi_b\). For \(n\equiv1\pmod{q_0}\), \(\Lambda_K(n)=\lambda_{q_0}(n)\). \(\blacksquare\)
 
 So every prime power is counted at the far cut-off \(x_1\), by all \(a\)-places; and the prime powers \(n\equiv1\pmod{q_0}\) are counted in addition between the cut-offs \(x\) and \(x_1\), by the sparse set of \(b\)-places. This is where the congruence condition and the smoothing weight of the prime remainder come from.
 
@@ -56,19 +56,19 @@ The slow variation also passes from integers to real arguments: \(R_q(y)\le R_q(
 
 ## Proof of the theorem
 
-It suffices to prove the bound with \(7\delta\) in place of \(\varepsilon\), for \(0<\delta<1/100\). Let \(x\) be a large integer. Admissible data exist with
+It suffices to prove the bound with \(7\eta\) in place of \(\varepsilon\), for \(0<\eta<1/100\). Let \(x\) be a large integer. Admissible data exist with
 \[
-m\ge\sqrt x,\qquad\log b\le2x^{\delta},\qquad\log x_1\ge x^{\delta/12}
+m\ge\sqrt x,\qquad\log b\le2x^{\eta},\qquad\log x_1\ge x^{\eta/12}
 \]
-([[existence-of-data]]). By Theorem 4 with \(B\ge24/\delta\), both \(|R_{q_0}(x_1)|\) and \(|R_1(x_1)|\) are at most \((\log x_1)^{-B}\le x^{-2}\) when \(x\) is large. Proposition 3 gives
+([[existence-of-data]]). By Theorem 4 with \(B\ge24/\eta\), both \(|R_{q_0}(x_1)|\) and \(|R_1(x_1)|\) are at most \((\log x_1)^{-B}\le x^{-2}\) when \(x\) is large. Proposition 3 gives
 \[
-R_{q_0}(x)\le\varphi(q_0)\frac{(2x^{\delta})^6}{\sqrt x}+x^{-2}+2x^{\delta}x^{-2}\le\bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\delta}.
+R_{q_0}(x)\le\varphi(q_0)\frac{(2x^{\eta})^6}{\sqrt x}+x^{-2}+2x^{\eta}x^{-2}\le\bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\eta}.
 \]
-For real \(y\ge2\), \(R_{q_0}(y)\le R_{q_0}(\lfloor y\rfloor)+26/y\) and \(\lfloor y\rfloor^{-1/2+6\delta}\le2y^{-1/2+6\delta}\). Hence \(R_{q_0}(y)\le(128\varphi(q_0)+32)\,y^{-1/2+6\delta}\le y^{-1/2+7\delta}\) for large \(y\). \(\blacksquare\)
+For real \(y\ge2\), \(R_{q_0}(y)\le R_{q_0}(\lfloor y\rfloor)+26/y\) and \(\lfloor y\rfloor^{-1/2+6\eta}\le2y^{-1/2+6\eta}\). Hence \(R_{q_0}(y)\le(128\varphi(q_0)+32)\,y^{-1/2+6\eta}\le y^{-1/2+7\eta}\) for large \(y\). \(\blacksquare\)
 
 ## Where the exponent comes from
 
-In Proposition 3 the right side is \(\log^6b/m\) up to terms that the prime number theorem makes negligible. The factor \(\log^6b\le64x^{6\delta}\) is the whole cost of the construction, after the main amount has cancelled: \(\log^5b\) from the main inequality and one more \(\log b\) from the ratio \(\#\Phi_a/\#\Phi_b\) of the two sets of places. The factor \(1/m\) is the gain: the remainder enters the upper bound of Theorem A once for each of the \(m\) lifts. With \(m\ge\sqrt x\) the bound is \(x^{-1/2+6\delta}\).
+In Proposition 3 the right side is \(\log^6b/m\) up to terms that the prime number theorem makes negligible. The factor \(\log^6b\le64x^{6\eta}\) is the whole cost of the construction, after the main amount has cancelled: \(\log^5b\) from the main inequality and one more \(\log b\) from the ratio \(\#\Phi_a/\#\Phi_b\) of the two sets of places. The factor \(1/m\) is the gain: the remainder enters the upper bound of Theorem A once for each of the \(m\) lifts. With \(m\ge\sqrt x\) the bound is \(x^{-1/2+6\eta}\).
 
 These statements do not show why \(m\) is about \(\sqrt x\) and not larger: that is a constraint on the admissible data, in which \(m\in[\sqrt x,2\sqrt x]\) is fixed from the start, the level \(N\) satisfies \(m\log b\le\log N\le30\,m\log b\), and the bound for the chain of \(m\) lifts in Theorem C contains a height of size \(m^2\) times other parameters. This book has not yet traced the upper limit for \(m\) to a single inequality; it is on the list of open reading tasks.
 

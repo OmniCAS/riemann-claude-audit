@@ -11,7 +11,7 @@
 - 若对每个嵌入 \(\sigma\colon F\to\mathbb C\) 都有 \(\operatorname{Gram}(\sigma v)\le e^c\)，就说这一族的**协体积至多为 \(c\)**。
 - 若有实数 \(\delta_\ell\ge0\)（每个素数 \(\ell\) 一个），\(\sum_\ell\delta_\ell\log\ell\le\delta\)，并且对每个素理想 \(\mathfrak p\mid\ell\) 有矩阵 \(u\in M_n(\mathcal O_{\mathfrak p})\)，\(|\det u|_{\mathfrak p}\ge\ell^{-\delta_\ell}\)，使向量 \(\sum_ku_{ik}v_k\) 的坐标都在 \(\mathcal O_{\mathfrak p}\) 中，就说这一族的**指标至多为 \(\delta\)**。
 
-协体积通过每个共轭的 Gram 行列式在阿基米德位处度量这一族；指标度量它离坐标为整还有多远。坐标在 \(F\) 的整数环中的一族，指标至多为 \(0\)。
+协体积通过每个共轭的 Gram 行列式在阿基米德位处度量这一族；指标度量它离坐标为整还有多远。坐标在 \(F\) 的整数环中的一族，指标至多为 \(0\)。本页沿用代码的叫法：“协体积至多为 \(c\)”指每个共轭的 Gram 行列式至多为 \(e^c\)，所以 \(c\) 界定的是协体积平方的对数；[[bost-slope-inequality]] 中的 \(\operatorname{covol}\) 是 Gram 行列式的平方根。
 
 **定理 1**（Gram 行列式的两边）。设 \(v_1,\dots,v_n\in F^N\) 线性无关。
 
@@ -24,7 +24,7 @@
 \log Q\le\frac\beta2+\frac\delta n .
 \]
 
-上界 (a) 来自向量的大小，下界 (b) 来自它们的整性。推论 2 是一族向量的 Chebyshev 原则：短向量的公因子，不超过它们大小的一半再加上每个向量摊到的指标。取 \(n=1\)、\(F=\mathbb Q\)、\(G=(1)\)，它说：整除非零整数 \(v\) 的整数 \(Q\) 满足 \(\log Q\le\log|v|\)。
+上界 (a) 来自向量的大小，下界 (b) 来自它们的整性。推论 2 是一族向量的 Chebyshev 原则：短向量的公因子 \(Q\) 的对数，至多是向量长度的对数的上界 \(\beta/2\) 加上每个向量摊到的指标 \(\delta/n\)。取 \(n=1\)、\(F=\mathbb Q\)、\(G=(1)\)，它说：整除非零整数 \(v\) 的整数 \(Q\) 满足 \(\log Q\le\log|v|\)。
 
 ## 证明
 
@@ -63,11 +63,11 @@
 
 *一个向量：双纽线。* 双纽线正弦 \(\operatorname{sl}\) 是 \(\operatorname{sl}''=-2\operatorname{sl}^3\)、\(\operatorname{sl}(0)=0\)、\(\operatorname{sl}'(0)=1\) 的解；它满足 \(\operatorname{sl}'^2=1-\operatorname{sl}^4\)，是 \(t\mapsto\int_0^t du/\sqrt{1-u^4}\) 的反函数。曲线 \(y^2=1-x^4\) 有 \(\mathbb Z[i]\) 的复乘，在 \(\mathbb Q(i)\) 中惰性的素数正是 \(p\equiv3\pmod4\) 的素数（[[complex-multiplication]]）。记 \(A_n=\operatorname{sl}^{(n)}(0)\)。
 
-**命题 6**。(a) \(A_n\in\mathbb Z\)，并且除非 \(n\equiv1\pmod4\)，\(A_n=0\)。前几个值是 \(A_1=1\)，\(A_5=-12\)，\(A_9=3024\)，\(A_{13}=-4390848\)。
+**命题 6**。(a) \(A_n\in\mathbb Z\)；\(n\not\equiv1\pmod4\) 时 \(A_n=0\)，\(n\equiv1\pmod4\) 时 \((-1)^{(n-1)/4}A_n>0\)。前几个值是 \(A_1=1\)，\(A_5=-12\)，\(A_9=3024\)，\(A_{13}=-4390848\)。
 
 (b) 对每个奇素数 \(p\) 与每个 \(a\ge1\)，\(A_{a+p-1}\equiv A_pA_a\pmod p\)；并且 \(p\equiv3\pmod4\) 时 \(A_p\equiv0\pmod p\)，\(p\equiv1\pmod4\) 时 \(A_p\equiv(-1)^{(p-1)/4}\binom{(p-1)/2}{(p-1)/4}\not\equiv0\pmod p\)。特别地，对每个素数 \(p\equiv3\pmod4\) 与每个 \(n\ge p\)，\(p\mid A_n\)。
 
-*证明。* (a) 设 \(\mathcal D\) 是 \(\mathbb Z[x,y]\) 上满足 \(\mathcal Dx=y\)、\(\mathcal Dy=-2x^3\) 的导子。代入 \(x=\operatorname{sl}\)、\(y=\operatorname{sl}'\) 把 \(\mathcal D\) 变成 \(d/dz\)，所以 \(A_n\) 是 \(\mathcal D^nx\) 在 \((0,1)\) 处的值，是整数。在 \(\mathbb Z/4\) 中给 \(x\) 权 \(1\)、给 \(y\) 权 \(0\)；则 \(\mathcal D\) 把权降低 \(1\)，因为 \(\mathcal D(x^ay^b)=ax^{a-1}y^{b+1}-2bx^{a+3}y^{b-1}\) 而 \(a+3\equiv a-1\)。所以 \(\mathcal D^nx\) 的权是 \(1-n\)，在 \((0,1)\) 处只有权为 \(0\) 的单项式 \(y^b\) 留下；因此除非 \(n\equiv1\pmod4\)，\(A_n=0\)。写 \(\operatorname{sl}=z+\alpha z^5+\beta z^9+\gamma z^{13}+\cdots\)，比较 \(\operatorname{sl}''=-2\operatorname{sl}^3\) 中 \(z^3,z^7,z^{11}\) 的系数，得 \(20\alpha=-2\)，\(72\beta=-6\alpha\)，\(156\gamma=-6(\beta+\alpha^2)\)，所以 \(\alpha=-\tfrac1{10}\)，\(\beta=\tfrac1{120}\)，\(\gamma=-\tfrac{11}{15600}\)，而 \(A_n\) 是 \(n!\) 乘以 \(z^n\) 的系数。
+*证明。* (a) 设 \(\mathcal D\) 是 \(\mathbb Z[x,y]\) 上满足 \(\mathcal Dx=y\)、\(\mathcal Dy=-2x^3\) 的导子。代入 \(x=\operatorname{sl}\)、\(y=\operatorname{sl}'\) 把 \(\mathcal D\) 变成 \(d/dz\)，所以 \(A_n\) 是 \(\mathcal D^nx\) 在 \((0,1)\) 处的值，是整数。在 \(\mathbb Z/4\) 中给 \(x\) 权 \(1\)、给 \(y\) 权 \(0\)；则 \(\mathcal D\) 把权降低 \(1\)，因为 \(\mathcal D(x^ay^b)=ax^{a-1}y^{b+1}-2bx^{a+3}y^{b-1}\) 而 \(a+3\equiv a-1\)。所以 \(\mathcal D^nx\) 的权是 \(1-n\)，在 \((0,1)\) 处只有权为 \(0\) 的单项式 \(y^b\) 留下；因此除非 \(n\equiv1\pmod4\)，\(A_n=0\)。写 \(\operatorname{sl}=z+\alpha z^5+\beta z^9+\gamma z^{13}+\cdots\)，比较 \(\operatorname{sl}''=-2\operatorname{sl}^3\) 中 \(z^3,z^7,z^{11}\) 的系数，得 \(20\alpha=-2\)，\(72\beta=-6\alpha\)，\(156\gamma=-6(\beta+\alpha^2)\)，所以 \(\alpha=-\tfrac1{10}\)，\(\beta=\tfrac1{120}\)，\(\gamma=-\tfrac{11}{15600}\)，而 \(A_n\) 是 \(n!\) 乘以 \(z^n\) 的系数。符号：令 \(g(t)=e^{-\pi i/4}\operatorname{sl}(e^{\pi i/4}t)\)。则 \(g''=2g^3\)，\(g(0)=0\)，\(g'(0)=1\)，而 \(g\) 中 \(t^n\) 的系数 \(g_n=e^{\pi i(n-1)/4}A_n/n!\) 在 \(n=4k+1\) 时是 \((-1)^kA_n/n!\)。比较 \(g''=2g^3\) 中 \(t^{4k-1}\) 的系数，\((4k+1)4k\,g_{4k+1}=2\sum g_{i}g_{j}g_{l}\)，和取遍 \(i+j+l=4k-1\)；对 \(k\) 归纳，右边各项非负，并且其中有正项 \(g_1^2g_{4k-3}\)，所以 \(g_{4k+1}>0\)。
 
 (b) 令 \(Y=(1-x^4)^{1/2}\in\mathbb F_p[\![x]\!]\)，常数项为 \(1\)，\(D=Y\,d/dx\)，于是 \(Dx=Y\)，\(DY=YY'=-2x^3\)。环同态 \(\mathbb Z[x,y]\to\mathbb F_p[\![x]\!]\)，\(x\mapsto x\)，\(y\mapsto Y\)，把 \(\mathcal D\) 变成 \(D\)，因为两者在 \(x\) 与 \(y\) 上一致；因此 \(A_n\equiv(D^nx)(0)\pmod p\)。
 
@@ -85,25 +85,26 @@
 \]
 只含 \(p\) 的奇数次幂：这些恰是使权 \(1-\chi_{-4}(p^h)\) 为 \(2\) 而不为 \(0\) 的素数幂。对 \(\mathbb Q(i)\) 而言，这就是素数余项的权 \(1-\chi_d(n)\)（[[one-sided-criterion]]）。
 
-*一个向量能给出什么。* 承认定理 7，令 \(P_a=\prod_{p\equiv3\,(4)}p^{\lfloor ap/(p^2-1)\rfloor}\)。对 \(F=\mathbb Q\)、\(N=n=1\)、\(G=(1)\)、\(v_1=A_a\)、\(Q=P_a\) 应用推论 2：\(A_a/P_a\) 是整数，所以指标为 \(0\)，于是 \(\log P_a\le\log|A_a|\)。函数 \(\operatorname{sl}\) 在圆盘 \(|z|<\varpi/\sqrt2\) 上全纯，其中 \(\varpi=2\int_0^1dt/\sqrt{1-t^4}=2.622\ldots\)（离 \(0\) 最近的极点是 \((\pm1\pm i)\varpi/2\)），所以圆 \(|z|=1\) 上的 Cauchy 估计给出 \(\log|A_a|\le\log a!+O(1)\)。由于 \(\lfloor ap/(p^2-1)\rfloor\ge a/p-1\)，且 \(\theta(a)<a\log4\)，
+*一个向量能给出什么。* 承认定理 7。取 \(a\equiv1\pmod4\)，令 \(P_a=\prod_{p\equiv3\,(4)}p^{\lfloor ap/(p^2-1)\rfloor}\)。由命题 6 (a)，\(A_a\ne0\)，所以单个向量 \(v_1=A_a\) 线性无关。对 \(F=\mathbb Q\)、\(N=n=1\)、\(G=(1)\)、\(v_1=A_a\)、\(Q=P_a\) 应用推论 2：\(A_a/P_a\) 是整数，所以指标为 \(0\)，于是 \(\log P_a\le\log|A_a|\)。函数 \(\operatorname{sl}\) 在圆盘 \(|z|<\varpi/\sqrt2\) 上全纯，其中 \(\varpi=2\int_0^1dt/\sqrt{1-t^4}=2.622\ldots\)（离 \(0\) 最近的极点是 \((\pm1\pm i)\varpi/2\)），所以圆 \(|z|=1\) 上的 Cauchy 估计给出 \(\log|A_a|\le\log a!+O(1)\)。由于 \(\lfloor ap/(p^2-1)\rfloor\ge a/p-1\)，且 \(\theta(a)<a\log4\)，对 \(a\equiv1\pmod4\) 有
 \[
 \sum_{\substack{p\le a\\ p\equiv3\,(4)}}\frac{\log p}p\le\log a+O(1).
 \]
-真值是 \(\tfrac12\log a+O(1)\)，这是算术级数中素数的 Mertens 定理，由 \(L(1,\chi_{-4})\ne0\) 推出（[[mertens-estimates]]，[[dirichlet-theorem-primes-ap]]）。一个向量丢掉了主项的一半：\(\log|A_a|\) 约为 \(a\log a\)，惰性素数只占约 \(\tfrac a2\log a\)，\(A_a\) 的其余部分是由别的素数组成的余因子，而“非零整数至少为 \(1\)”对它什么也说不出。若用 Gauss 范数 \(\|\sum c_jz^j\|^2=\sum|c_j|^2j!\) 来量，单项向量 \(\tfrac{A_a}{a!}z^a\) 的长度平方是 \(A_a^2/a!\)，它的对数在主项 \(a\log a\) 上与 \(2\log P_a\) 一致；但 \(A_a^2/a!\) 不是整数，对单个导数得不出任何不等式。
+左边随 \(a\) 不减，而每个 \(a\ge1\) 都有 \(a'\equiv1\pmod4\)，\(a\le a'\le a+3\)，所以这对一切 \(a\ge1\) 成立。真值是 \(\tfrac12\log a+O(1)\)，这是算术级数中素数的 Mertens 定理，由 \(L(1,\chi_{-4})\ne0\) 推出（[[mertens-estimates]]，[[dirichlet-theorem-primes-ap]]）。一个向量丢掉了主项的一半：\(\log|A_a|\) 约为 \(a\log a\)，惰性素数只占约 \(\tfrac a2\log a\)，\(A_a\) 的其余部分是由别的素数组成的余因子，而“非零整数至少为 \(1\)”对它什么也说不出。若用 Gauss 范数 \(\|\sum c_jz^j\|^2=\sum|c_j|^2j!\) 来量，单项向量 \(\tfrac{A_a}{a!}z^a\) 的长度平方是 \(A_a^2/a!\)，它的对数在主项 \(a\log a\) 上与 \(2\log P_a\) 一致；但 \(A_a^2/a!\) 不是整数，对单个导数得不出任何不等式。
 
 ## 在本问题中的作用
 
 主不等式就是把定理 1 用于目标形式的提升，两边各作一处改动（[[main-inequality]]）。
 
-- *上界。* 定理 A 给出一组张成源空间的整源形式，它们在目标中的像的提升在每个共轭处长度平方至多为 \(\exp(h-m\,\mathrm{rem}+fa\log^4b)\)，其中 \(h\) 是主量；由 (a)，其中 \(n\) 个构成的一族协体积至多为 \(n(h-m\,\mathrm{rem}+fa\log^4b)\)（[[hadamard-inequality]]）。余项之所以出现，是因为惰性素数的可除性已经被除掉，就像推论 2 中的 \(Q\)。
+- *上界。* 定理 A 给出一组张成源空间的整源形式，它们在目标中的像的提升在每个共轭处长度平方至多为 \(\exp(h-m\,\mathrm{rem}+fa\log^4b)\)，其中 \(h\) 是主量；由 (a)，其中 \(n\) 个构成的一族协体积至多为 \(n(h-m\,\mathrm{rem}+fa\log^4b)\)（[[hadamard-inequality]]）。余项之所以出现，是因为 \(x_1\) 以下的非分裂素数处的可除性已经被除掉，就像推论 2 中的 \(Q\)。
 - *下界。* (b) 只给出 \(c+2\delta\ge0\)：在双纽线的模型里，这就是“余因子至少为 \(1\)”。定理 C 把 \(0\) 换成 \(D(h-3fa\log^4b)\)，其中 \(D\) 是目标空间的维数。乘积公式用于目标空间的一组基 \(w\) 的提升的 Gram 行列式，而在每个素数 \(\ell\) 处，赋值通过一条用在 \(\ell\) 处允许的特征扭过的链 \(\Theta_{\xi_\ell}\) 来读；由于 \(\operatorname{Gram}(\Theta_\xi w)=Z(\xi)\operatorname{Gram}(w)\)，未扭的行列式等于 \(Z(1)/Z(\xi_\ell)\) 乘以扭过的行列式，而 \(Z(1)/Z(\xi_\ell)\) 的高度约为 \(-Dh\)（[[twist-for-each-prime]]）。
 
 两边都有 \(h\)，主量相消，留下余项。\(h\) 与双纽线模型中余因子的对数之间只是类比：主量是大小减去保证的可除性的一个显式的和（[[main-amount]]），从来不需要算出它的值。
 
 ## 出处
 
-- Lean，在提交 `72fead10` 处对照：`New.TwistedLattice.CovolumeLe` 与 `New.TwistedLattice.IndexLe`（定义，对复坐标与素位写出）；`New.TwistedLattice.covolumeLe_of_normSqAt_le`（定理 1 (a)）；`New.TwistedLattice.CovolumeLe.norm_map_det_gram_le`（引理 5 (a)，对 \(\mathbb C\) 的自同构）；`New.TwistedLattice.norm_det_mul_det_gram_le_one` 与 `New.TwistedLattice.heightLe_pow_mul_det_gram`（引理 5 (b) 与界 \(2\delta\)）；`New.log_product_formula`、`New.HeightLe.nonneg_of_one` 与 `New.HeightLe.neg_le_of_norm_map_le`（引理 4 与结论）；`New.TwistedLattice.covolume_add_index_nonneg`（每个素数一个扭的版本；只有平凡扭、没有补全向量时，它的结论就是定理 1 (b)）。
+- Lean，在提交 `72fead10` 处对照：`New.TwistedLattice.CovolumeLe` 与 `New.TwistedLattice.IndexLe`（定义，对复坐标与素位写出；`CovolumeLe y c` 说 Gram 行列式的绝对值至多为 \(e^c\)）；`New.TwistedLattice.covolumeLe_of_normSqAt_le`（定理 1 (a)）；`New.TwistedLattice.CovolumeLe.norm_map_det_gram_le`（引理 5 (a)，对 \(\mathbb C\) 的自同构）；`New.TwistedLattice.norm_det_mul_det_gram_le_one` 与 `New.TwistedLattice.heightLe_pow_mul_det_gram`（引理 5 (b) 与界 \(2\delta\)）；`New.log_product_formula`、`New.HeightLe.nonneg_of_one` 与 `New.HeightLe.neg_le_of_norm_map_le`（引理 4 与结论）；`New.TwistedLattice.covolume_add_index_nonneg`（每个素数一个扭的版本。在每个素数处都取平凡扭、没有补全向量时，比值 \(Z(1)/Z(\xi_\iota)\) 等于 \(1\)，它的结论就是定理 1 (b)；这还要求平凡扭在每个素数处都被允许（假设 `hθ`），\(y\) 是 \(V\) 的一组基（`h_card`），并且每个 \(\Theta_\xi\) 都是单射（`h_inj`））。
 - Liu，*The Rhythm of Primes*，§7.1–7.4（命题 7.4，引理 7.10–7.12，推论 7.13，定理 7.14）与 §2（由每个素数一个扭得到定理 C）。
-- Hadamard 1893；Neukirch 1999，*Algebraic Number Theory*（乘积公式）。
-- Rubinstein，*An outline of the shortened proof*：“Complex multiplication forces divisibility by the inert primes”一节（双纽线模型，以及命题 6 (b) 的同余和它的证明），“A Gaussian norm and the period”一节，“Why a single number fails”一节（素数 \(p\equiv3\pmod4\) 占 \(\log|A_{2001}|\) 的 \(51.7\%\)），以及附录 A.1。
-- paper-rubinstein-zeta §I.3（定理 7 及其证明，本书没有核对）；Hurwitz 1899（双纽线函数的展开系数）。
+- J. Hadamard，*Résolution d'une question relative aux déterminants*，Bull. Sci. Math. 17（1893）；J. Neukirch，*Algebraic Number Theory*，Springer（1999）（乘积公式）。
+- M. O. Rubinstein，*An outline of the shortened proof of the Riemann Hypothesis*，Hexagon 2611.01258v2：“Complex multiplication forces divisibility by the inert primes”一节（双纽线模型，定理 7 的陈述，以及命题 6 (b) 的同余和它的证明），“A Gaussian norm and the period”一节，“Why a single number fails”一节（素数 \(p\equiv3\pmod4\) 占 \(\log|A_{2001}|\) 的 \(51.7\%\)），以及附录 A.1。它把定理 7 归于下一项。
+- Rubinstein 的 \(\zeta\) 情形导读：*The Alpöge–Claude proof of the Riemann hypothesis explained for the Riemann zeta function*，由 Claude Fable 5.2、Codex Astra 6.2 与 Gemini Carbon 应 M. O. Rubinstein 之请写成（2026-11-21 版；上一项引的是 Hexagon 2611.00832v1）。本书所存的 2026-11-21 版在 §I.3 给出 \(p\le31\)、\(n\le201\) 的数值检验与形式群的启发式解释，第二部分 §2 对一个模型级数证明了 \(a\,p/(p^2-1)-O(1+\log_pa)\) 形式的下界；带取整的定理 7，本书没有核对过证明。
+- A. Hurwitz，*Über die Entwicklungskoeffizienten der lemniskatischen Funktionen*，Math. Ann. 51（1899）（双纽线函数的展开系数）。

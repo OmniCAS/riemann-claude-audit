@@ -43,7 +43,7 @@ h(\varphi)=\frac1{[K:\mathbb Q]}\Bigl(\sum_{\mathfrak p}\log\|\varphi\|_{\mathfr
 \]
 其中 \(\|\varphi\|_{\mathfrak p}\) 是两个格所定义的 \(\mathfrak p\) 进范数下的算子范数，规范化使单值化元的范数为 \(N\mathfrak p^{-1}\)。Bost 的斜率不等式说：若 \(\varphi\) 单，则 \(\widehat\mu(\bar E)\le\widehat\mu_{\max}(\bar F)+h(\varphi)\)。它的证明沿定理 1 的证明，以 \(\Lambda^n\varphi\) 代替协体积之比：\(\varphi\) 只是 \(K\) 线性的，而乘积公式可以由任一非零有理截面算出 Hermite 线丛的次数。本页不给出这个证明。在素理想 \(\mathfrak p\) 处的可除性使 \(\|\varphi\|_{\mathfrak p}<1\)，从而降低 \(h(\varphi)\)，与定理 1 (b) 中的 \(D\) 一样。
 
-超越论中的斜率方法用的是带滤链的形式。辅助空间 \(E\) 由次数有界的多项式组成，按在一点处的消失阶过滤，\(\varphi\) 记录那里的 Taylor 系数；在滤链的每一级上，\(\varphi\) 的阿基米德范数由一个 Schwarz 引理变小，这一步相当于定理 2；斜率不等式再把 \(E\) 的次数与这些范数比较。要让 \(\varphi\) 是单射，需要一个零点估计。Laurent 的方法用定理 2 中的行列式代替辅助多项式，由同样的函数与点构成，需要一个零点估计来保证它不为零。
+超越论中的斜率方法用的是带滤链的形式。辅助空间 \(E\) 由次数有界的多项式组成，按在一点处的消失阶过滤，\(\varphi\) 记录那里的 Taylor 系数；在滤链的每一级上，\(\varphi\) 的阿基米德范数由一个 Schwarz 引理变小，这一步相当于定理 2；斜率不等式再把 \(E\) 的次数与这些范数比较。斜率方法以不需要零点估计著称：它只要求 \(\varphi\) 在整个滤链上是单射，即消失到无穷阶的元素为零。在 Bost 的周期定理中，Taylor 系数取在一个形式子群的方向上，辅助截面取在这个形式子群的 Zariski 闭包上；形式子群在其中 Zariski 稠密，所以沿它消失到无穷阶的截面为零。Laurent 的方法用定理 2 中的行列式代替辅助多项式，由同样的函数与点构成，需要一个零点估计来保证它不为零。
 
 ## 例子
 
@@ -53,12 +53,12 @@ h(\varphi)=\frac1{[K:\mathbb Q]}\Bigl(\sum_{\mathfrak p}\log\|\varphi\|_{\mathfr
 
 ## 在本问题中的作用
 
-单侧界的证明不用到本页的任何结果，两者的关系只在形状上。那个证明的下界，即定理 C，是一个 Gram 行列式的“大小对可除性”不等式，与插值行列式和斜率不等式属于同一传统。对整向量，它退化为定理 1 (a)：若 \(v_1,\dots,v_n\in\mathbb Z^N\)，\(G\) 是整的正定型，则它们张成的格到 \((\mathbb Z^N,G)\) 的包含映射满足 \(\|\Lambda^n\varphi\|=1\)，而 \(\widehat\mu_{\max}\le0\) 给出 \(\operatorname{Gram}(v)\ge1\)（[[gram-determinant-squeeze]]）。不同之处有三。上界来自对已知很短的向量用 Hadamard 不等式，而不是 Schwarz 引理。在每个素数 \(\ell\) 处，整结构通过另一个映射来读，即在 \(\ell\) 处允许的扭，这是单个 Hermite 向量丛所没有的（[[twist-for-each-prime]]）。也没有零点估计：行列式不为零，是因为线性无关的目标形式的提升线性无关。
+本页与单侧界证明的关系只在形状上。那个证明的下界，即定理 C，是一个 Gram 行列式的“大小对可除性”不等式，与插值行列式和斜率不等式属于同一传统。对整向量，下界就是整性本身：若 \(v_1,\dots,v_n\in\mathbb Z^N\) 线性无关，\(G\) 是整的正定型，则 \(\operatorname{Gram}(v)\) 是正整数，所以至少为 \(1\)（[[gram-determinant-squeeze]]）。定理 1 只在 \(\varphi\) 不是等距包含时才有内容，如 Hilbert 矩阵的例子；对等距包含，(a) 的第一个不等式就是 \(\widehat\mu_{\max}\) 的定义。不同之处有三。上界来自对已知很短的向量用 Hadamard 不等式，而不是 Schwarz 引理。在每个素数 \(\ell\) 处，整结构通过另一个映射来读，即在 \(\ell\) 处允许的扭，这是单个 Hermite 向量丛所没有的（[[twist-for-each-prime]]）。也没有零点估计：行列式不为零，是因为线性无关的目标形式的提升线性无关。
 
 ## 出处
 
-- bost-1996（斜率不等式，以及用于周期与同源的斜率方法）；Bost 2001，*Algebraic leaves of algebraic foliations over number fields*，Publ. Math. IHÉS 93（斜率方法，带滤链的形式）。
-- Laurent 1994，*Linear forms in two logarithms and interpolation determinants*，Acta Arith. 66（插值行列式与定理 2 的估计）；Waldschmidt 2000，*Diophantine Approximation on Linear Algebraic Groups*（插值行列式、Schwarz 引理与零点估计）。
-- Gaudron，*Pentes des fibrés vectoriels adéliques sur un corps global*；Bombieri–Gubler 2006，*Heights in Diophantine Geometry*，第 1 章（高度与乘积公式）。
+- J.-B. Bost，*Périodes et isogénies des variétés abéliennes sur les corps de nombres*，Séminaire Bourbaki 1994/95，Astérisque 237（1996）（斜率不等式，以及用于周期与同源的斜率方法；周期定理中的单射性来自形式子群的 Zariski 稠密性，不用零点估计）；J.-B. Bost，*Algebraic leaves of algebraic foliations over number fields*，Publ. Math. IHÉS 93（2001）（斜率方法，带滤链的形式）。
+- M. Laurent，*Linear forms in two logarithms and interpolation determinants*，Acta Arith. 66（1994）（插值行列式与定理 2 的估计）；M. Waldschmidt，*Diophantine Approximation on Linear Algebraic Groups*，Grundlehren 326，Springer（2000）（插值行列式、Schwarz 引理与零点估计）。
+- É. Gaudron，*Pentes des fibrés vectoriels adéliques sur un corps global*，Rend. Sem. Mat. Univ. Padova 119（2008）；E. Bombieri 与 W. Gubler，*Heights in Diophantine Geometry*，Cambridge University Press（2006），第 1 章（高度与乘积公式）。
 - 扭转格与高度两个文件的开头把 Bost 2001、Laurent 1994、Gaudron 与 Bombieri–Gubler 列为相关工作（`New/Reduction/Lattices/TwistedLattice.lean` 与 `New/Reduction/Lattices/Heights.lean` 的“Relation to the literature”一节，提交 `72fead10`）；Liu，*The Rhythm of Primes*，§7 的引言。
 - 数值 \(\lambda_{\max}(H_3)=1.40832\) 是数值计算的结果。

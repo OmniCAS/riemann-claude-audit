@@ -7,7 +7,7 @@
 固定\(18480\)的倍数\(q_0\)以及素数\(d\equiv q_0/2-1\pmod{q_0}\)；令\(K=\mathbb Q(\sqrt{-d})\)，\(\Lambda_K(n)=\Lambda(n)(1-\chi_d(n))\)。对大整数\(x\)，构造给出*可容许数据*（[[admissible-data]]，[[sizes-of-data]]）。这里需要的是以下几项。
 
 - 整数\(x<x_1<b\)，满足\(x^{10^6}\le x_1\)，\(x_1^{10^6}\le b\)以及\((\log b)^{100}\le x\)；求导的阶\(a=xb\)；提升的个数\(m\)，满足\(\sqrt x\le m\le2\sqrt x\)；秩\(k\ge x^5/2\)。
-- CM 域\(E=K(\zeta)\)，其中\(\zeta\)是\(q_1=q_0T\)次单位根。它的\(f=T\varphi(q_0)\)个无穷位以\(\Phi=(\mathbb Z/q_1)^\times\)为指标。*\(a\)-位*\(\Phi_a\)是\(\equiv1\pmod{q_0}\)的那\(T\)个位；*\(b\)-位*\(\Phi_b\)是\(\equiv-1\pmod{q_0}\)的位中的一个稀疏集合，满足\(\#\Phi_a\le\#\Phi_b\log b\)。
+- CM 域\(E=K(\zeta)\)，其中\(\zeta\)是\(q_1=q_0T\)次单位根。\(T\)只含素因子 2 与 3，所以整除\(q_1\)的素数都整除\(q_0\)，从而在\(K\)中分裂。它的\(f=T\varphi(q_0)\)个无穷位以\(\Phi=(\mathbb Z/q_1)^\times\)为指标。*\(a\)-位*\(\Phi_a\)是\(\equiv1\pmod{q_0}\)的那\(T\)个位；*\(b\)-位*\(\Phi_b\)是\(\equiv-1\pmod{q_0}\)的位中的一个稀疏集合，满足\(\#\Phi_a\le\#\Phi_b\log b\)。
 - 权\(\kappa\colon\Phi\to\mathbb Z\)：对\(\tau\in\Phi_b\)取\(\kappa(\tau)=b=a/x\)，其余取\(\kappa(\tau)=a/x_1\)。记\(\log\bar\kappa\)为\(\log\kappa\)在\(\Phi\)上的平均值。
 - 正数\(M\)与\(\Omega\)，满足\(20\log b\le\log(M/\Omega)\le23\log b\)。
 
@@ -33,7 +33,7 @@ s_{\mathrm{main}}=a\bigl(\log(a/\bar\kappa)+c_1\bigr),\qquad \mathrm{rem}=\sum_{
 - **指标至多为\(\delta\)**，是指存在\(\delta_\ell\ge0\)，使得\(\sum_\ell\delta_\ell\log\ell\le\delta\)，且对每个\(\iota\mid\ell\)有一个元素在\(\iota\)处为整、满足\(|\det u|_\iota\ge\ell^{-\delta_\ell}\)的矩阵\(u\)，使每个\(\sum_ku_{ik}y_k\)在\(\iota\)处为整；
 - **协体积至多为\(c\)**，是指对\(\mathbb C\)的每个自同构\(\sigma\)都有\(\bigl|\det\bigl(\langle\sigma\Theta_1y_i,\sigma\Theta_1y_k\rangle\bigr)_{i,k}\bigr|\le e^{c}\)，其中\(\sigma\)作用在使内积具有有理矩阵的坐标上。
 
-指标度量这个族离整有多远，协体积则是其提升的 Gram 行列式在每个共轭处的对数。由 Hadamard 不等式，若对所有\(i\)与\(\sigma\)有\(\|\Theta_1y_i\|_\sigma^2\le e^{\beta}\)，则\(y\)的协体积至多为\(n\beta\)，其中\(n\)是向量的个数。
+指标度量这个族离整有多远，协体积则是其提升的 Gram 行列式在每个共轭处的对数。由 Hadamard 不等式，若对所有\(i\)与\(\sigma\)有\(\|\Theta_1y_i\|_\sigma^2\le e^{B}\)，则\(y\)的协体积至多为\(nB\)，其中\(n\)是向量的个数。
 
 ### 三个定理
 
@@ -61,26 +61,26 @@ c+2\delta\ge D\bigl(h-3fa\log^4b\bigr).
 
 ## 证明
 
-记\(\ell_0=fa\log^4b\)，\(\beta=h-m\,\mathrm{rem}+\ell_0\)。取定理 B 中的\(\Sigma\)。由定理 A (a)，对所有\(g\)、\(\sigma\)满足\(\|\Theta_1\mathfrak p_g\varphi\|_\sigma^2\le e^{\beta}\)的形式\(\varphi\in\mathcal S^{\mathrm{int}}\)张成\(\mathcal S\)；所以它们在\(\mathfrak p_g\)（\(g\in\Sigma\)）下的像张成\(\sum_{g\in\Sigma}\mathfrak p_g(\mathcal S)\)。在这些像中选取该张成空间的一组基\(y_1,\dots,y_n\)。则
+记\(E_0=fa\log^4b\)，\(B=h-m\,\mathrm{rem}+E_0\)。取定理 B 中的\(\Sigma\)。由定理 A (a)，对所有\(g\)、\(\sigma\)满足\(\|\Theta_1\mathfrak p_g\varphi\|_\sigma^2\le e^{B}\)的形式\(\varphi\in\mathcal S^{\mathrm{int}}\)张成\(\mathcal S\)；所以它们在\(\mathfrak p_g\)（\(g\in\Sigma\)）下的像张成\(\sum_{g\in\Sigma}\mathfrak p_g(\mathcal S)\)。在这些像中选取该张成空间的一组基\(y_1,\dots,y_n\)。则
 \[
 \Bigl(1-\frac4{b^2}\Bigr)D\le n\le D .
 \]
 
-*协体积。* 每个\(y_i\)满足\(\|\Theta_1y_i\|_\sigma^2\le e^{\beta}\)，所以由 Hadamard 不等式，该族的协体积至多为\(n\beta\)。
+*协体积。* 每个\(y_i\)满足\(\|\Theta_1y_i\|_\sigma^2\le e^{B}\)，所以由 Hadamard 不等式，该族的协体积至多为\(nB\)。
 
-*指标。* 由定理 A (b) 以及\(\#\Sigma\)的界，该族的指标至多为\(\#\Sigma\dim\mathcal S\cdot2fa\log^3b\le D\,\iota_0\)，其中\(\iota_0=10\log(1+2b^2)\,fa\log^3b\)。
+*指标。* 由定理 A (b) 以及\(\#\Sigma\)的界，该族的指标至多为\(\#\Sigma\dim\mathcal S\cdot2fa\log^3b\le D\,I_0\)，其中\(I_0=10\log(1+2b^2)\,fa\log^3b\)。
 
 *比较。* 定理 C 适用，给出
 \[
-D\,(h-3\ell_0)\le n\,(h-m\,\mathrm{rem}+\ell_0)+2D\,\iota_0 .
+D\,(h-3E_0)\le n\,(h-m\,\mathrm{rem}+E_0)+2D\,I_0 .
 \]
-由于\(h+\ell_0\ge0\)且\(n\le D\)，有\(n(h+\ell_0)\le D(h+\ell_0)\)。两式相减，主量\(h\)消失：
+由于\(h+E_0\ge0\)且\(n\le D\)，有\(n(h+E_0)\le D(h+E_0)\)。两式相减，主量\(h\)消失：
 \[
-n\,m\,\mathrm{rem}\le D\,(4\ell_0+2\iota_0).
+n\,m\,\mathrm{rem}\le D\,(4E_0+2I_0).
 \]
 最后，因为\(4/b^2\le\tfrac12\)，有\(D\le2n\)。除以\(n\)，
 \[
-m\,\mathrm{rem}\le2(4\ell_0+2\iota_0)=8fa\log^4b+40\log(1+2b^2)\,fa\log^3b\le fa\log^5b ,
+m\,\mathrm{rem}\le2(4E_0+2I_0)=8fa\log^4b+40\log(1+2b^2)\,fa\log^3b\le fa\log^5b ,
 \]
 最后一步是因为\(\log b\)很大。\(\blacksquare\)
 
@@ -105,5 +105,5 @@ m\,\mathrm{rem}\le2(4\ell_0+2\iota_0)=8fa\log^4b+40\log(1+2b^2)\,fa\log^3b\le fa
 ## 出处
 
 - Lean：`New.Data.span_short_integralRamified_eq_top`与`New.Data.indexLe_normalizedPoincare`（定理 A），`New.Data.enough_forms`（定理 B），`New.Data.integral_forms_long`（定理 C），`New.TwistedLattice.covolumeLe_of_normSqAt_le`（Hadamard），`New.Data.mainAmount_nonneg`，`New.star_inequality`（主不等式）。上述陈述（包括常数）已在 commit `72fead10` 处与这些声明以及证明该不等式的文件开头的误差表对照过。
-- Liu，*The Rhythm of Primes*，§9.1–9.3（定理 A、B、C 与定理 9.7）；上文的证明依循此书。Rubinstein，*An outline of the shortened proof*，第 9 步。
+- Liu，*The Rhythm of Primes*，§9.1–9.3（定理 A、B、C 与定理 9.4）；上文的证明依循此书。Rubinstein，*An outline of the shortened proof*，第 9 步。
 - 相关的“大小对整除性”论证：Bombieri 1973（Stepanov 方法）；Pritsker 2005（Gelfond–Schnirelman 方法）；Bost 2001 与 Laurent 1994（斜率与插值行列式）。

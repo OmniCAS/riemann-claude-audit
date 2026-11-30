@@ -136,7 +136,7 @@ The constant \(18480\) in Theorem 2 comes from the construction, not from the cr
 
 ## Role in this problem
 
-Theorem 1 is the only place where zeros of L-functions appear. Everything after it is a statement about a sum over primes: Theorem 2 bounds \(R_{q_0}(x)\) from above, for each prime \(d\) of the class, by comparing the size of a Gram determinant with its divisibility at the primes inert in \(K\) ([[main-inequality]], [[one-sided-bound]]). The weight \(1/n-1/x\) and the restriction to \(n\equiv1\pmod{q_0}\) are forced by that construction; the criterion accommodates them. The final statements follow from Corollary 3 by the functional equation ([[endgame-reduction]]).
+Apart from the final reflection by the functional equation, Theorem 1 is the only place where zeros of L-functions enter. Everything after it is a statement about a sum over primes: Theorem 2 bounds \(R_{q_0}(x)\) from above, for each prime \(d\) of the class, by comparing the size of a Gram determinant with its divisibility at the primes inert in \(K\) ([[main-inequality]], [[one-sided-bound]]). The weight \(1/n-1/x\) and the restriction to \(n\equiv1\pmod{q_0}\) are forced by that construction; the criterion accommodates them. The final statements follow from Corollary 3 by the functional equation ([[endgame-reduction]]).
 
 ## Sources
 

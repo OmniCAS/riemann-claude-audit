@@ -149,7 +149,9 @@ const TEXTBOOK_RULES = [
   [/这份开发|这一开发|this development|the development/i, "no meta-commentary (这份开发/the development): state the mathematics, or say “这条路线 / the route”", ["textbook", "route"]],
   [/(?:^|[\s(（`])(?:src|lean|content|paper|scripts)\/[\w./-]+|[\w-]+\.(?:lean|tex|yaml|json)\b/, "no file paths in the text", ["textbook", "route"]],
   [/`[^`\n]+`/, "no code or Lean names in the text (Lean belongs in the final Lean section)", ["textbook", "route"]],
-  [/^\*\*[^*\n]{2,60}?[。．.:：]\*\*/m, "no bold sentences as headings; use a heading or plain prose", ["textbook", "route", "event"]],
+  // A bold label at the start of a paragraph (定理 n, 引理 n, 命题 n, 推论 n, 定义, 第 n 步, a numbered step
+  // “1.”, and their English forms) is the usual mark of mathematical text and is allowed (2026-11-30).
+  [/^\*\*(?!(?:定理|引理|命题|推论|定义|第\s*[0-9一二三四五六七八九十]+\s*步|Theorem|Lemma|Proposition|Corollary|Definition|Step\s|\d+\.\s))[^*\n]{2,60}?[。．.:：]\*\*/m, "no bold sentences as headings; use a heading or plain prose", ["textbook", "route", "event"]],
   [/\[\[[^\]|]+\|([^\]]+)\]\]\s*[（(]\s*\1\s*[）)]/, "the same text twice (a link followed by its own label)", ["textbook", "route", "event"]],
 ];
 const textbookProblems = (ruleSet, text) => {

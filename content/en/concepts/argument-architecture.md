@@ -2,7 +2,7 @@
 
 **Theorem.** Let \(\chi\) be a Dirichlet character modulo \(N\ge1\) and let \(\operatorname{Re}s>\tfrac12\). Then \(L(s,\chi)\ne0\), unless \(\chi\) is principal and \(s=1\).
 
-For \(N=1\) this says that \(\zeta\) has no zero with \(\operatorname{Re}s>\tfrac12\), and the functional equation then puts every non-trivial zero on the critical line; the same reflection gives the critical-line statements for all Dirichlet L-functions ([[endgame-reduction]]). The theorem is what the formal development proves, and this page tells how, in six steps. Each step names the page where it is stated precisely and proved.
+For \(N=1\) this says that \(\zeta\) has no zero with \(\operatorname{Re}s>\tfrac12\), and the functional equation then puts every non-trivial zero on the critical line; the same reflection gives the critical-line statements for all Dirichlet L-functions ([[endgame-reduction]]). This is the theorem proved in Lean, and this page tells how, in six steps. Each step names the page where it is stated precisely and proved.
 
 ## The argument
 
@@ -38,11 +38,11 @@ m\cdot\mathrm{rem}\le f\,a\,\log^5b
 \]
 ([[main-inequality]]). The main amount is at least \(x^4fa\) and is never evaluated.
 
-**6. The exponent \(\tfrac12\).** The weights \(\kappa\) are arranged so that \(\mathrm{rem}=a\,\#\Phi_b\,\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)+a\,\#\Phi_a\,R_1(x_1)\), with a second cut-off \(x_1\) so large that the prime number theorem makes the terms at \(x_1\) negligible. Dividing the main inequality by \(m\) gives \(R_{q_0}(x)\le\varphi(q_0)\log^6b/m+\cdots\). The data have \(m\ge\sqrt x\) and \(\log b\le2x^{\delta}\), so
+**6. The exponent \(\tfrac12\).** The weights \(\kappa\) are arranged so that \(\mathrm{rem}=a\,\#\Phi_b\,\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)+a\,\#\Phi_a\,R_1(x_1)\), with a second cut-off \(x_1\) so large that the prime number theorem makes the terms at \(x_1\) negligible. Dividing the main inequality by \(m\) gives \(R_{q_0}(x)\le\varphi(q_0)\log^6b/m+\cdots\). The data have \(m\ge\sqrt x\) and \(\log b\le2x^{\varepsilon}\), so
 \[
-R_{q_0}(x)\le\bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\delta}
+R_{q_0}(x)\le\bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\varepsilon}
 \]
-([[one-sided-bound]]). The remainder is gained once for each of the \(m\) lifts; that is the role of the chain.
+([[one-sided-bound]]); since \(\varepsilon\) is arbitrary, this gives the inequality of step 2. The remainder is gained once for each of the \(m\) lifts; that is the role of the chain.
 
 ## The sizes
 
@@ -73,10 +73,10 @@ All quantities depend on the large integer \(x\) and on \(\varepsilon\).
 
 ## What is classical in it
 
-The formal development separates a library of results that it classes as known, each proved there in the form it needs and often in a weaker form than the published one ([the background library](#/book/part-library)), from the steps of the argument, for which it names related work and no source. Among the steps: one-sided criteria go back to Landau, and the usual form assumes that there are no real zeros; zero-density estimates for quadratic twists are known in stronger forms; bounds for a determinant by size against divisibility are known from the slope method and from interpolation determinants ([[bost-slope-inequality]]); the divisibility of derivatives at supersingular primes has precedents for single curves. The chain of lifts and Theorems A, B and C have no source in the literature: the development names related work for them, and it comes with no paper of its own.
+The Lean source separates a library of results that it classes as known, each proved there in the form it needs and often in a weaker form than the published one ([the background library](#/book/part-library)), from the steps of the argument, for which it names related work and no source. Among the steps: one-sided criteria go back to Landau, and the usual form assumes that there are no real zeros; zero-density estimates for quadratic twists are known in stronger forms; bounds for a determinant by size against divisibility are known from the slope method and from interpolation determinants ([[bost-slope-inequality]]); the divisibility of derivatives at supersingular primes has precedents for single curves. The chain of lifts and Theorems A, B and C have no source in the literature: the source names related work for them, and no paper accompanies it.
 
 ## Sources
 
-- Lean: `Main.lean` and `Statements.lean` (the theorem and the five final statements); `New.LFunction_ne_zero_of_primeRemainder_le`, `New.star_inequality`, `New.eventually_primeRemainder_natCast_le`, `New.grh`. The sizes are those of the reading guide of the development, §3, at commit `72fead10`.
+- Lean: `Main.lean` and `Statements.lean` (the theorem and the five final statements); `New.LFunction_ne_zero_of_primeRemainder_le`, `New.star_inequality`, `New.eventually_primeRemainder_natCast_le`, `New.grh`. The sizes are those of the reading guide `GUIDE.md` of the Lean source, §3, at commit `72fead10`.
 - Liu, *The Rhythm of Primes*, §2; Rubinstein, *An outline of the shortened proof*, §0. The six steps follow the code; the two texts were used to check the order of the argument.
 - The coefficients of the lemniscate sine were computed for this page from \(\operatorname{sl}''=-2\operatorname{sl}^3\), and the divisibility was checked for the coefficients up to \(z^{29}\).

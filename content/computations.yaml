@@ -78,19 +78,17 @@ computations:
 - id: stepanov-count
   part: part-idea
   title: Stepanov 的辅助函数：在小曲线上构造并检验
-  claim: Stepanov 方法的两种形式在具体曲线上确实给出所说的对象。(1) 对 \(y^2=f(x)\)，\(f=x^3+x+1\)，\(p=53,101\)：线性方程组有非零解，多项式 \(F=\sum_j(r_j+s_jg)X^{jp}\)（\(g=f^{(p-1)/2}\)）不为零，在每个使 \(f(x)\) 为非零平方的 \(x\) 处至少有 \(M=\lfloor\sqrt p\rfloor\) 重零点，所以 \(M\cdot\#S_f\le\deg F\)。(2) Bombieri 的形式，\(\mathbb F_{25}\) 上的 \(y^2=x^3+x+1\) 与 \(\mathbb F_{121}\) 上的 \(y^2=x^5+x+1\)：比较映射 \(\delta\) 的核非零，\(h=\sum_ia_ib_i^{q/M}\) 在每个仿射有理点处为零，\(N-1\) 不超过 \(h\) 在无穷远点的极点阶，后者不超过 \(\ell+nq/M\)。(3) 第 (1) 部分第四步的界 \(\bigl(K-1+cd+(J-1)p\bigr)/M\) 作为消失阶 \(M\) 的函数，在 \(M\approx\sqrt p\) 附近取最小值。(4) 取第五步的参数，这个界对每个素数都不小于真实的 \(\#S_f\)。
+  claim: Stepanov 方法的两种形式在具体曲线上确实给出所说的对象。(1) 对 \(y^2=f(x)\)，\(f=x^3+x+1\)，\(p=53,101\)：线性方程组有非零解，多项式 \(F=\sum_j(r_j+s_jg)X^{jp}\)（\(g=f^{(p-1)/2}\)）不为零，在每个使 \(f(x)\) 为非零平方的 \(x\) 处至少有 \(M=\lfloor\sqrt p\rfloor\) 重零点，所以 \(M\cdot\#S_f\le\deg F\)。(2) Bombieri 的形式，\(\mathbb F_{25}\) 上的 \(y^2=x^3+x+1\) 与 \(\mathbb F_{121}\) 上的 \(y^2=x^5+x+1\)：比较映射 \(\delta\) 的核非零，\(h=\sum_ia_ib_i^{q/M}\) 在每个仿射有理点处为零，\(N-1\) 不超过 \(h\) 在无穷远点的极点阶，后者不超过 \(\ell+nq/M\)。(3) 第 (1) 部分所用的界，即证明第 2 步的 \(\bigl(K-1+cd+(J-1)p\bigr)/M\)，作为消失阶 \(M\) 的函数，在 \(M\approx\sqrt p\) 附近取最小值。(4) 取第 3 步的参数，这个界对每个素数都不小于真实的 \(\#S_f\)。
   scale: (1) 两个素数：\(p=53\)（250 个未知数，245 个条件）与 \(p=101\)（686 个未知数，640 个条件）；(2) 亏格 1 与亏格 2 各一条曲线（28 与 126 个未知数）；(3) \(p=10007\)，\(M\) 从 2 到 2999；(4) 同一条曲线 \(y^2=x^3+x+1\) 在 \(144<p<20000\) 的全部 2228 个素数上的真实 \(\#S_f\) 与定理的界。
-  method: 有限域上的精确运算，只用 Python 标准库，没有随机性。(1) 按第五步的参数取 \(M=\lfloor\sqrt p\rfloor\)，\(K=\lfloor(p-d+1)/2\rfloor\)，\(J\) 取最小可行值，列出要求 \(T_k\equiv0\)（\(k<M\)）的线性条件，用 Gauss 消元求核向量，展开 \(F\)，再对每个 \(x\in S_f\) 反复除以 \(X-x\) 数出重数。(2) \(\mathbb F_{p^2}=\mathbb F_p[t]/(t^2-n)\)，\(n\) 为非平方；函数写成 \(A(x)+B(x)y\)，用 \(y^2=f(x)\) 约化；\(L(k)\) 以单项式 \(x^iy^j\)（\(j\le1\)，极点阶 \(2i+(2g+1)j\le k\)）为基；求出 \(\delta\) 的核后用 Frobenius 构造 \(h\)，在全部 \(\mathbb F_q\) 点上求值。(3)(4) 用第四步的界 \(\bigl(K-1+cd+(J-1)p\bigr)/M\)（\(c=\tfrac{p-1}2\)），\(K,J\) 按第五步选取，第 (3) 部分让 \(M\) 变化，第 (4) 部分取 \(M=\lfloor\sqrt p\rfloor\)。
-  result: (1) \(p=53\)：\(M=7\)，\(F\neq0\)，\(\deg F=240\)（上界 314），\(S_f\) 的 28 个点上重数都恰为 7，所以 \(\#S_f\le34\)，实际是 28；\(p=101\)：\(M=10\)，\(\deg F=648\)（上界 804），52 个点上重数都恰为 10，\(\#S_f\le64\)，实际是 52，\(N=104\)。(2) 亏格 1、\(\mathbb F_{25}\)：\(\dim V=28>27\)，\(h\) 在全部 26 个仿射点处为零，极点阶 38（界 39），\(N=27\)；定理的界是 40，Hasse 的界是 36。亏格 2、\(\mathbb F_{121}\)：\(\dim V=126>124\)，\(h\) 在全部 133 个仿射点处为零，极点阶 172（界 175），\(N=134\)；定理的界是 176，Weil 的界是 166。(3) \((\text{界}-p/2)/\sqrt p\) 在 \(M=2,10,50,100,200,1000\) 处是 100.0、20.0、4.0、3.0、4.0、16.8，最小值 2.5 在 \(M=80\)。(4) 第四步的界在每个素数上都成立；真实的 \((\#S_f-p/2)/\sqrt p\) 至多 0.991，第四步的界相应的量至多 3.205（定理 1 化简后的界对应 \(\tfrac32(d+1)=6\)）。
-  meaning: Stepanov 的证明不只是一个存在性论证：辅助函数可以真的解出来，它在每个点处的高阶零点也可以逐个看到。重数 \(M\) 的代价由线性条件的个数支付，而不由次数支付，两项误差在 \(M\approx\sqrt p\) 处平衡（[[stepanov-method]]）。这些都是有限域上的经典事实；路线声称在整数上用一条长约 \(\sqrt x\) 的 theta 提升链模仿这个平衡（[[stepanov-method]]），这里不检验路线的任何一步。
+  method: 有限域上的精确运算，只用 Python 标准库，没有随机性。(1) 按第 3 步的参数取 \(M=\lfloor\sqrt p\rfloor\)，\(K=\lfloor(p-d+1)/2\rfloor\)，\(J\) 取最小可行值，列出要求 \(T_k\equiv0\)（\(k<M\)）的线性条件，用 Gauss 消元求核向量，展开 \(F\)，再对每个 \(x\in S_f\) 反复除以 \(X-x\) 数出重数。(2) \(\mathbb F_{p^2}=\mathbb F_p[t]/(t^2-n)\)，\(n\) 为非平方；函数写成 \(A(x)+B(x)y\)，用 \(y^2=f(x)\) 约化；\(L(k)\) 以单项式 \(x^iy^j\)（\(j\le1\)，极点阶 \(2i+(2g+1)j\le k\)）为基；求出 \(\delta\) 的核后用 Frobenius 构造 \(h\)，在全部 \(\mathbb F_q\) 点上求值。(3)(4) 用第 2 步的界 \(\bigl(K-1+cd+(J-1)p\bigr)/M\)（\(c=\tfrac{p-1}2\)），\(K,J\) 按第 3 步选取，第 (3) 部分让 \(M\) 变化，第 (4) 部分取 \(M=\lfloor\sqrt p\rfloor\)。
+  result: (1) \(p=53\)：\(M=7\)，\(F\neq0\)，\(\deg F=240\)（上界 314），\(S_f\) 的 28 个点上重数都恰为 7，所以 \(\#S_f\le34\)，实际是 28；\(p=101\)：\(M=10\)，\(\deg F=648\)（上界 804），52 个点上重数都恰为 10，\(\#S_f\le64\)，实际是 52，\(N=104\)。(2) 亏格 1、\(\mathbb F_{25}\)：\(\dim V=28>27\)，\(h\) 在全部 26 个仿射点处为零，极点阶 38（界 39），\(N=27\)；定理的界是 40，Hasse 的界是 36。亏格 2、\(\mathbb F_{121}\)：\(\dim V=126>124\)，\(h\) 在全部 133 个仿射点处为零，极点阶 172（界 175），\(N=134\)；定理的界是 176，Weil 的界是 166。(3) \((\text{界}-p/2)/\sqrt p\) 在 \(M=2,10,50,100,200,1000\) 处是 100.0、20.0、4.0、3.0、4.0、16.8，最小值 2.5 在 \(M=80\)。(4) 第 2 步的界在每个素数上都成立；真实的 \((\#S_f-p/2)/\sqrt p\) 至多 0.991，第 2 步的界相应的量至多 3.205（定理 1 化简后的界对应 \(\tfrac32(d+1)=6\)）。
+  meaning: Stepanov 的证明不只是一个存在性论证：辅助函数可以真的解出来，它在每个点处的高阶零点也可以逐个看到。重数 \(M\) 的代价由线性条件的个数支付，而不由次数支付，两项误差在 \(M\approx\sqrt p\) 处平衡（[[stepanov-method]]）。这些都是有限域上的经典事实；主线以 \(m\) 次 theta 提升代替重数（[[stepanov-method]]）。
   script: python3 -I scripts/computations/stepanov_count.py
   output: scripts/computations/out/stepanov_count.txt
   concepts: [stepanov-method, hasse-weil-bound]
   sources:
   - id: stepanov-1969
     at: 对 \(y^2=f(x)\) 的辅助多项式
-  - id: paper-adriazola-route
-    at: §3.1，Theorem 3.1（五步与参数）
 - id: chebyshev-hilbert
   part: part-idea
   title: Chebyshev 型的整性与 Hilbert 矩阵的行列式
@@ -111,7 +109,7 @@ computations:
   scale: 1000 组随机数据，按 \((\operatorname{rk}\bar E,\operatorname{rk}\bar F)\) 分：(1,1) 117 组，(1,2) 104，(1,3) 126，(2,2) 169，(2,3) 168，(3,3) 316；Gram 矩阵与映射的元素都是小整数。
   method: \(n\le3\) 时 \(\mu_{\max}\) 可以精确求出：秩 1 子格 \(\mathbb Zv\) 的度是 \(-\log|v|\)，最大值在最短向量处；\(n=3\) 时饱和的秩 2 子格是 \(E\cap w^\perp\)（\(w\) 为对偶格的本原向量），协体积为 \(\operatorname{covol}E\cdot|w|^*\)，最大值在对偶格的最短向量处。最短向量在一个可证明包含它的方盒中枚举（整数运算）；算子范数是 \(A^{-1}\varphi^{\mathsf T}B\varphi\) 的最大特征值的平方根（幂迭代）。随机的整数 Gram 矩阵与映射由固定的伪随机数生成。
   result: 不等式在全部 1000 组中成立。余量 \(\mu_{\max}(\bar F)+\log\|\varphi\|-\mu_{\max}(\bar E)\) 的最小值是 \(-2\times10^{-16}\)，即浮点误差以内的等号，出现在秩 1 且 \(\varphi=\pm1\) 这类情形；51 组的余量小于 0.05。手算例子：\(\bar E=\bigl(\mathbb Z^2,\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\bigr)\) 的最短向量长 \(\sqrt2\)，\(\mu=-\tfrac14\log3\approx-0.2747>-\tfrac12\log2\)，所以 \(\bar E\) 半稳定，\(\mu_{\max}=-0.2747\)；\(\bar F=(\mathbb Z^2,\operatorname{diag}(1,4))\) 的 \(\mu_{\max}=0\)，由 \(\mathbb Ze_1\) 达到；恒等映射的范数是 1.6937，余量 0.8016。
-  meaning: 斜率不等式是“整性对大小”在格上的形式：映射把整格送进整格，所以 \(\bar E\) 的斜率不能超过 \(\bar F\) 的斜率加上映射的高度（[[bost-slope-inequality]]）。这条路线在一条由 theta 提升连成的格链上反复使用它的各位平均形式（[[bost-slope-inequality]]、[[gram-determinant-squeeze]]）{{status:reconstruction}}；这里只核对最简单的形式在小秩上的数值行为，不涉及这条路线中的格。
+  meaning: 斜率不等式是“整性对大小”在格上的形式：映射把整格送进整格，所以 \(\bar E\) 的斜率不能超过 \(\bar F\) 的斜率加上映射的高度（[[bost-slope-inequality]]）。主线不用斜率不等式：单侧界需要的下界只来自乘积公式，上界来自 Hadamard 不等式（[[gram-determinant-squeeze]]）。这里只核对最简单的形式在小秩上的数值行为。
   script: python3 -I scripts/computations/bost_slopes.py 1000
   output: scripts/computations/out/bost_slopes.txt
   concepts: [bost-slope-inequality, covolume-gram-determinant, gram-determinant-squeeze]

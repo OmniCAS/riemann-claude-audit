@@ -24,7 +24,7 @@ R_{q_0}(y)\le y^{-1/2+\varepsilon}\qquad\text{对所有充分大的实数 }y .
 +\#\Phi_b\,\lambda_{q_0}(n)\Bigl[\Bigl(\frac an-\frac ax\Bigr)_+-\Bigl(\frac an-\frac a{x_1}\Bigr)_+\Bigr].
 \]
 
-*证明。* 若\(n\)与\(q_1\)不互素且\(\Lambda(n)\ne0\)，则\(n\)是某个整除\(q_1\)的素数的幂。这样的素数在\(K\)中分裂，所以\(\Lambda_K(n)=0\)，两边都为零。设\(n\)与\(q_1\)互素。位\(-n\tau\)的权为\(a/x_1\)，除非它是\(b\)-位，这时权为\(a/x\)。对\(\tau\in\Phi_a\)，位\(-n\tau\)模\(q_0\)属于\(-n\)的类，所以只有当\(n\equiv1\pmod{q_0}\)时它才可能是\(b\)-位；而此时\(\tau\mapsto-n\tau\)把\(\Phi_a\)双射地映到\(-1\)类的位上，所以\(\tau\in\Phi_a\)中恰有\(\#\Phi_b\)个满足\(-n\tau\in\Phi_b\)。当\(n\equiv1\pmod{q_0}\)时，\(\Lambda_K(n)=\lambda_{q_0}(n)\)。\(\blacksquare\)
+*证明。* 若\(n\)与\(q_1\)不互素且\(\Lambda(n)\ne0\)，则\(n\)是某个整除\(q_1\)的素数的幂。这样的素数整除\(q_0\)（\(T\)只含素因子 2 与 3），所以在\(K\)中分裂，从而\(\Lambda_K(n)=0\)，两边都为零。设\(n\)与\(q_1\)互素。位\(-n\tau\)的权为\(a/x_1\)，除非它是\(b\)-位，这时权为\(a/x\)。对\(\tau\in\Phi_a\)，位\(-n\tau\)模\(q_0\)属于\(-n\)的类，所以只有当\(n\equiv1\pmod{q_0}\)时它才可能是\(b\)-位；而此时\(\tau\mapsto-n\tau\)把\(\Phi_a\)双射地映到\(-1\)类的位上，所以\(\tau\in\Phi_a\)中恰有\(\#\Phi_b\)个满足\(-n\tau\in\Phi_b\)。当\(n\equiv1\pmod{q_0}\)时，\(\Lambda_K(n)=\lambda_{q_0}(n)\)。\(\blacksquare\)
 
 所以每个素数幂都在远截断\(x_1\)处被所有\(a\)-位计入；而素数幂\(n\equiv1\pmod{q_0}\)还在截断\(x\)与\(x_1\)之间被稀疏的\(b\)-位集合额外计入。素数余项中的同余条件与光滑化权正是由此而来。
 
@@ -56,19 +56,19 @@ R_{q_0}(x)=\frac{\mathrm{rem}}{a\,\#\Phi_b}+R_{q_0}(x_1)-\frac{\#\Phi_a}{\#\Phi_
 
 ## 定理的证明
 
-只需对\(0<\delta<1/100\)证明以\(7\delta\)代替\(\varepsilon\)的界。设\(x\)是大整数。存在可容许数据，满足
+只需对\(0<\eta<1/100\)证明以\(7\eta\)代替\(\varepsilon\)的界。设\(x\)是大整数。存在可容许数据，满足
 \[
-m\ge\sqrt x,\qquad\log b\le2x^{\delta},\qquad\log x_1\ge x^{\delta/12}
+m\ge\sqrt x,\qquad\log b\le2x^{\eta},\qquad\log x_1\ge x^{\eta/12}
 \]
-（[[existence-of-data]]）。由定理 4（取\(B\ge24/\delta\)），当\(x\)充分大时，\(|R_{q_0}(x_1)|\)与\(|R_1(x_1)|\)都至多为\((\log x_1)^{-B}\le x^{-2}\)。命题 3 给出
+（[[existence-of-data]]）。由定理 4（取\(B\ge24/\eta\)），当\(x\)充分大时，\(|R_{q_0}(x_1)|\)与\(|R_1(x_1)|\)都至多为\((\log x_1)^{-B}\le x^{-2}\)。命题 3 给出
 \[
-R_{q_0}(x)\le\varphi(q_0)\frac{(2x^{\delta})^6}{\sqrt x}+x^{-2}+2x^{\delta}x^{-2}\le\bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\delta}.
+R_{q_0}(x)\le\varphi(q_0)\frac{(2x^{\eta})^6}{\sqrt x}+x^{-2}+2x^{\eta}x^{-2}\le\bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\eta}.
 \]
-对实数\(y\ge2\)，有\(R_{q_0}(y)\le R_{q_0}(\lfloor y\rfloor)+26/y\)以及\(\lfloor y\rfloor^{-1/2+6\delta}\le2y^{-1/2+6\delta}\)。因此当\(y\)充分大时，\(R_{q_0}(y)\le(128\varphi(q_0)+32)\,y^{-1/2+6\delta}\le y^{-1/2+7\delta}\)。\(\blacksquare\)
+对实数\(y\ge2\)，有\(R_{q_0}(y)\le R_{q_0}(\lfloor y\rfloor)+26/y\)以及\(\lfloor y\rfloor^{-1/2+6\eta}\le2y^{-1/2+6\eta}\)。因此当\(y\)充分大时，\(R_{q_0}(y)\le(128\varphi(q_0)+32)\,y^{-1/2+6\eta}\le y^{-1/2+7\eta}\)。\(\blacksquare\)
 
 ## 指数从哪里来
 
-在命题 3 中，除去素数定理使之可忽略的项，右边是\(\log^6b/m\)。因子\(\log^6b\le64x^{6\delta}\)是主量相消之后构造的全部代价：\(\log^5b\)来自主不等式，另一个\(\log b\)来自两组位之比\(\#\Phi_a/\#\Phi_b\)。因子\(1/m\)是收益：对\(m\)个提升中的每一个，余项都进入定理 A 的上界一次。由\(m\ge\sqrt x\)，界为\(x^{-1/2+6\delta}\)。
+在命题 3 中，除去素数定理使之可忽略的项，右边是\(\log^6b/m\)。因子\(\log^6b\le64x^{6\eta}\)是主量相消之后构造的全部代价：\(\log^5b\)来自主不等式，另一个\(\log b\)来自两组位之比\(\#\Phi_a/\#\Phi_b\)。因子\(1/m\)是收益：对\(m\)个提升中的每一个，余项都进入定理 A 的上界一次。由\(m\ge\sqrt x\)，界为\(x^{-1/2+6\eta}\)。
 
 这些陈述并没有说明为什么\(m\)约为\(\sqrt x\)而不更大：这是对可容许数据的一个约束，其中\(m\in[\sqrt x,2\sqrt x]\)从一开始就固定，水平\(N\)满足\(m\log b\le\log N\le30\,m\log b\)，而定理 C 中关于\(m\)个提升之链的界含有一个大小为\(m^2\)乘以其他参数的高度。本书尚未把\(m\)的上限追溯到单个不等式；这一点列在待完成的阅读任务中。
 

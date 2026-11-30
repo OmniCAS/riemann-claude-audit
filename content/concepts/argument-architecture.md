@@ -2,7 +2,7 @@
 
 **定理。** 设\(\chi\)是模\(N\ge1\)的 Dirichlet 特征，\(\operatorname{Re}s>\tfrac12\)。则除非\(\chi\)为主特征且\(s=1\)，都有\(L(s,\chi)\ne0\)。
 
-当\(N=1\)时，这说的是\(\zeta\)在\(\operatorname{Re}s>\tfrac12\)中没有零点，再由函数方程，每个非平凡零点都在临界线上；同样的反射给出所有 Dirichlet L 函数的临界线陈述（[[endgame-reduction]]）。这个定理就是形式化推导所证明的内容，本页分六步说明它是怎样证明的。每一步都注明了精确陈述并证明它的那一页。
+当\(N=1\)时，这说的是\(\zeta\)在\(\operatorname{Re}s>\tfrac12\)中没有零点，再由函数方程，每个非平凡零点都在临界线上；同样的反射给出所有 Dirichlet L 函数的临界线陈述（[[endgame-reduction]]）。这就是在 Lean 中证明的定理，本页分六步说明它是怎样证明的。每一步都注明了精确陈述并证明它的那一页。
 
 ## 论证
 
@@ -38,11 +38,11 @@ m\cdot\mathrm{rem}\le f\,a\,\log^5b
 \]
 （[[main-inequality]]）。主量至少为\(x^4fa\)，而且从不被计算出来。
 
-**6. 指数\(\tfrac12\)。** 权\(\kappa\)的安排使得\(\mathrm{rem}=a\,\#\Phi_b\,\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)+a\,\#\Phi_a\,R_1(x_1)\)，其中第二个截断\(x_1\)大到素数定理使\(x_1\)处的项可以忽略。把主不等式除以\(m\)，得到\(R_{q_0}(x)\le\varphi(q_0)\log^6b/m+\cdots\)。数据满足\(m\ge\sqrt x\)与\(\log b\le2x^{\delta}\)，所以
+**6. 指数\(\tfrac12\)。** 权\(\kappa\)的安排使得\(\mathrm{rem}=a\,\#\Phi_b\,\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)+a\,\#\Phi_a\,R_1(x_1)\)，其中第二个截断\(x_1\)大到素数定理使\(x_1\)处的项可以忽略。把主不等式除以\(m\)，得到\(R_{q_0}(x)\le\varphi(q_0)\log^6b/m+\cdots\)。数据满足\(m\ge\sqrt x\)与\(\log b\le2x^{\varepsilon}\)，所以
 \[
-R_{q_0}(x)\le\bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\delta}
+R_{q_0}(x)\le\bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\varepsilon}
 \]
-（[[one-sided-bound]]）。对\(m\)个提升中的每一个，余项都获益一次；这就是链的作用。
+（[[one-sided-bound]]）；由于\(\varepsilon\)任意，这就给出第 2 步要证的不等式。对\(m\)个提升中的每一个，余项都获益一次；这就是链的作用。
 
 ## 各量的大小
 
@@ -73,10 +73,10 @@ R_{q_0}(x)\le\bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\delta}
 
 ## 其中哪些是经典的
 
-形式化推导把一个它归为已知结果的库（[背景库](#/book/part-library)；其中每个结果都以它所需的形式在那里证明，往往比已发表的形式弱）与论证的各步分开；对后者，它列出相关工作，但不给出处。就各步而言：单侧判据可追溯到 Landau，通常的形式假设没有实零点；二次扭的零点密度估计已有更强的形式；以大小对整除性来界定行列式的方法，从斜率方法和插值行列式中已为人知（[[bost-slope-inequality]]）；超奇异素数处导数的整除性对单条曲线已有先例。提升之链以及定理 A、B、C 在文献中没有出处：推导为它们列出了相关工作，但它本身没有附带论文。
+Lean 源码把一个它归为已知结果的库（[背景库](#/book/part-library)；其中每个结果都以它所需的形式在那里证明，往往比已发表的形式弱）与论证的各步分开；对后者，它列出相关工作，但不给出处。就各步而言：单侧判据可追溯到 Landau，通常的形式假设没有实零点；二次扭的零点密度估计已有更强的形式；以大小对整除性来界定行列式的方法，从斜率方法和插值行列式中已为人知（[[bost-slope-inequality]]）；超奇异素数处导数的整除性对单条曲线已有先例。提升之链以及定理 A、B、C 在文献中没有出处：源码为它们列出了相关工作，没有论文与它配套。
 
 ## 出处
 
-- Lean：`Main.lean`与`Statements.lean`（本定理以及五个最终陈述）；`New.LFunction_ne_zero_of_primeRemainder_le`，`New.star_inequality`，`New.eventually_primeRemainder_natCast_le`，`New.grh`。各量的大小取自 commit `72fead10` 处该推导的阅读指南 §3。
+- Lean：`Main.lean`与`Statements.lean`（本定理以及五个最终陈述）；`New.LFunction_ne_zero_of_primeRemainder_le`，`New.star_inequality`，`New.eventually_primeRemainder_natCast_le`，`New.grh`。各量的大小取自 commit `72fead10` 处这份形式化的阅读指南 `GUIDE.md` §3。
 - Liu，*The Rhythm of Primes*，§2；Rubinstein，*An outline of the shortened proof*，§0。六个步骤依循代码；这两份文本用来核对论证的顺序。
 - 双纽线正弦的系数是为本页由\(\operatorname{sl}''=-2\operatorname{sl}^3\)算出的，整除性已对直到\(z^{29}\)的系数验证。
