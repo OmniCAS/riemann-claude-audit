@@ -516,153 +516,77 @@ function inlineMath(source) {
 /* ---------------------------------------------------------------- home */
 
 function viewHome() {
-  const statusCounts = new Map();
-  for (const concept of concepts) statusCounts.set(statusOf(concept), (statusCounts.get(statusOf(concept)) ?? 0) + 1);
-  const outlineTotal = concepts.length - writtenCount;
-  const claim = renderMarkdown(text(home.claim), resolve).html;
-  const mainline = mainlineId ? paperById.get(mainlineId) : null;
-
-  const entry = (href, label, title, body) => `
-    <a class="doc-entry" href="${href}">
-      <span class="doc-entry-label">${label}</span>
-      <strong>${escapeHTML(title)}</strong>
-      <div class="doc-entry-text">${inlineMath(body)}</div>
-    </a>`;
-  const entries = `
-    <section class="doc-entries six">
-      ${entry("#/book/g-intro", tr("导读", "Guide"), tr("黎曼猜想说什么，怎样读这本书", "What the hypothesis says, and how to read this book"), tr("问题的陈述与意义、全书的组织，以及不同背景的读者从哪里读起。", "The statement and its meaning, how the book is organised, and where readers of different backgrounds can start."))}
-      ${entry("#/book/part-problem", tr("问题本身", "The problem itself"), tr("zeta 函数、黎曼猜想与素数", "The zeta function, the hypothesis and the primes"), tr("zeta 函数与 L 函数、素数定理与显式公式、等价形式、已知结果、有限域上的类比与历史上的思路，按教材的方式写。", "The zeta function and L-functions, the prime number theorem and the explicit formula, equivalent forms, known results, the analogue over finite fields and the historical approaches, written as a textbook."))}
-      ${entry("#/book/part-formalization", tr("这份形式化", "This formalisation"), tr("2026 年的 Lean 证明：陈述、版本与社区的核验", "The 2026 Lean proof: statements, editions and the community's checks"), tr("声称了什么、五条最终陈述怎样读、书中讲的是哪个版本、他人做了哪些检查。", "What is claimed, how to read the five final statements, which edition the book explains, and what others have checked."))}
-      ${entry("#/ideas-chain-slopes", tr("核心思路", "Key ideas"), tr("这条路线的核心洞见", "The core insights of this route"), tr("单侧界、可除性对大小、theta 提升链、斜率不等式，以及平衡出的二分之一；每一条都链接到正文。", "A one-sided bound, divisibility against size, a chain of theta lifts, the slope inequality, and the balance that gives one half; each linked into the text."))}
-      ${entry("#/computations", tr("计算", "Computations"), tr("把书中的数学算出来", "The mathematics of the book, computed"), tr("零点、素数和、显式公式与有限域上的点数等计算，标为计算，不是证明。", "Computations of zeros, prime sums, the explicit formula, point counts over finite fields and more; labelled as computations, not proofs."))}
-      ${entry("#/path", tr("阅读路径", "Reading path"), tr("初读者的阅读路径", "The beginner's reading path"), tr(`${readingPath.steps.length} 步，每一步写明为什么此时读它。`, `${readingPath.steps.length} steps, each saying why to read it now.`))}
-    </section>`;
-
-  const keyRows = targets.filter(target => byId.has(target.id)).map((target) => {
-    const concept = byId.get(target.id);
+  const block = value => renderMarkdown(text(value), resolve).html;
+  const doors = (home.doors ?? []).map(door => `
+        <a class="home-door" href="${door.href}">
+          <span class="home-door-label">${escapeHTML(text(door.label))}</span>
+          <strong>${inlineMath(text(door.title))}</strong>
+          <span class="home-door-text">${inlineMath(text(door.text))}</span>
+        </a>`).join("");
+  const steps = (home.steps ?? []).map((step, index) => {
+    const chapter = bookChapters.find(entry => entry.id === step.chapter);
     return `
-        <a class="key-row" href="#/c/${target.id}" style="--c:${layerColor(concept.layer)}">
-          <span class="key-title">${renderMathText(target.title)}</span>
-          <span class="key-badges">${statusBadge(concept)}${stubBadge(concept)}</span>
-          <span class="key-sum">${summaryHTML(concept)}</span>
-          <span class="key-meta">${layerLabel(concept.layer)} · ${tr(`前置 ${ancestors(target.id).size}`, `${ancestors(target.id).size} prerequisites`)}</span>
+        <li class="home-step">
+          <span class="home-step-num">${index + 1}</span>
+          <div class="home-step-body">
+            <h3>${inlineMath(text(step.title))}</h3>
+            <div class="home-step-text">${inlineMath(text(step.text))}</div>
+            <p class="home-step-meta">${chapter ? `<a href="${chapter.href}">${chapter.label} · ${renderMathText(chapter.title)}</a>` : ""}${step.account ? `<span>${escapeHTML(text(step.account))}</span>` : ""}</p>
+          </div>
+        </li>`;
+  }).join("");
+  const contents = bookParts.map(part => {
+    const list = bookChapters.filter(chapter => chapter.part === part);
+    if (!list.length) return "";
+    const range = part.appendix
+      ? tr(`附录 ${list[0].number}–${list.at(-1).number}`, `Appendices ${list[0].number}–${list.at(-1).number}`)
+      : list.length > 1 ? tr(`第 ${list[0].number}–${list.at(-1).number} 章`, `Chapters ${list[0].number}–${list.at(-1).number}`) : list[0].label;
+    return `
+        <a class="home-part" href="${pageOfPart(part.id)?.href ?? "#/book"}">
+          <span class="home-part-range">${range}</span>
+          <span class="home-part-body"><strong>${renderMathText(part.title)}</strong><span class="home-part-text">${inlineMath(text(home.parts?.[part.id]))}</span></span>
         </a>`;
   }).join("");
 
-  const mainlineSteps = (home.mainline ?? []).map((step, index) => {
-    const page = pageOfPart(step.part);
-    const part = bookParts.find(entry => entry.id === step.part);
-    return `
-      <li class="mainline-step" style="--c:${partColor(step.part)}">
-        <div class="mainline-head"><span class="mainline-num">${index + 1}</span>${page ? `<a href="${page.href}">${renderMathText(part?.title ?? step.part)}</a>` : escapeHTML(step.part)} ${statusBadgeById(step.status)}</div>
-        <div class="mainline-text">${inlineMath(text(step))}</div>
-      </li>`;
-  }).join("");
-
-  const partCards = bookParts.map(part => {
-    const { written, total, background, development } = partCounts(part);
-    const page = pageOfPart(part.id);
-    const list = bookChapters.filter(chapter => chapter.part === part).flatMap(chapter => chapter.sections.map(id => byId.get(id)).filter(Boolean));
-    const dots = STATUS_ORDER.map(status => [status, list.filter(concept => statusOf(concept) === status).length]).filter(([, n]) => n)
-      .map(([status, n]) => `<span class="part-status" title="${escapeHTML(statuses[status] ?? status)}"><i class="dot status-${status}"></i>${n}</span>`).join("");
-    return `
-      <a class="part-card" href="${page?.href ?? "#/book"}" style="--c:${partColor(part.id)}" data-part="${part.id}">
-        <strong>${renderMathText(part.title)}</strong>
-        <p>${inlineMath(text(home.parts?.[part.id]))}</p>
-        <span class="part-meta"><span class="part-count">${tr(`${written} / ${total} 个概念已写`, `${written} of ${total} concepts written`)}</span><span class="part-split">${tr(`背景 ${background} · 主线 ${development}`, `background ${background} · development ${development}`)}</span>${dots}</span>
-      </a>`;
-  }).join("");
-
-  const modules = bookParts.map(part => {
-    const chapterList = bookChapters.filter(chapter => chapter.part === part);
-    const { written, total } = partCounts(part);
-    if (!total && part.appendix) return "";
-    return `
-      <section class="module" id="m-${part.id}" style="--c:${partColor(part.id)}">
-        <header class="module-head">
-          <div>
-            <h2>${renderMathText(part.title)} <small>${tr(`${written} / ${total} 已写`, `${written} of ${total} written`)}</small></h2>
-          </div>
-          <a class="module-link" href="${pageOfPart(part.id)?.href ?? "#/book"}">${tr("读这一部", "Read this part")}</a>
-        </header>
-        ${chapterList.map(chapter => `
-          <div class="module-chapter"><a href="${chapter.href}"><span class="book-num">${chapter.label}</span>${renderMathText(chapter.title)}</a>${chapter.sections.length ? ` <small>${chapter.written}/${chapter.sections.length}</small>` : ""}</div>
-          <div class="module-rows">
-            ${chapter.sections.map(id => byId.get(id)).filter(Boolean).map(item => `
-            <a class="row${item.written ? "" : " stub"}" href="#/c/${item.id}">
-              <span class="row-title">${statusDot(item)}${renderMathText(item.title)}</span>
-              <span class="row-tags"><span class="tag">${escapeHTML(kinds[item.kind] ?? item.kind)}</span>${item.written ? "" : `<span class="tag stub-tag">${tr("待展开", "to be written")}</span>`}</span>
-              <span class="row-sum">${summaryHTML(item)}</span>
-            </a>`).join("")}
-          </div>`).join("")}
-      </section>`;
-  }).join("");
-
-  const legend = STATUS_ORDER.filter(key => statuses[key]).map(key =>
-    `<a class="legend-entry" href="#/list?status=${key}" title="${escapeHTML(statusDescription(key))}"><span class="dot status-${key}"></span>${escapeHTML(statuses[key])} <small>${statusCounts.get(key) ?? 0}</small></a>`).join("");
-
   app.innerHTML = `
-    <div class="page home-grid">
-      <aside class="module-nav">
-        <nav>
-          <button data-scroll="top">${tr("问题与这份证明", "The problem and this proof")}</button>
-          <button data-scroll="mainline">${tr("证明路线的主线", "The proof route")}</button>
-          <button data-scroll="flow">${tr("模块脉络", "The parts")}</button>
-          ${bookParts.map(part => `<button data-scroll="m-${part.id}" style="--c:${partColor(part.id)}"><i></i>${renderMathText(part.title)} <small>${partCounts(part).total}</small></button>`).join("")}
-        </nav>
-        <div class="legend-box"><a class="legend-title" href="#/statuses">${tr("状态标签", "Status labels")}</a>${legend}</div>
-      </aside>
-      <div class="home-main">
-        <section class="hero" id="top">
-          <div class="hero-text">
-            <p class="hero-kicker">${tr("数论的中心问题", "The central problem of number theory")}</p>
-            <h1>${escapeHTML(siteName())}</h1>
-            <div class="hero-math">${claim}</div>
-            <div class="actions">
-              <a class="button primary" href="#/book/g-intro">${tr("从导读读起", "Start with the guide")}</a>
-              <a class="button" href="#/book/part-problem">${tr("问题本身", "The problem itself")}</a>
-              <a class="button" href="#/ideas-chain-slopes">${tr("核心思路", "Key ideas")}</a>
-              <a class="button" href="#/book/part-idea">${tr("证明的想法", "The idea of the proof")}</a>
-              <a class="button" href="#/book/g-claim">${tr("社区的核验", "The community's checks")}</a>
-              <a class="button" href="#/computations">${tr("计算", "Computations")}</a>
-            </div>
-          </div>
-          <dl class="stats six">
-            <div><dt>${concepts.length}</dt><dd>${tr("登记的概念", "Registered concepts")}</dd></div>
-            <div><dt>${writtenCount}</dt><dd>${tr(`已写成正文（共 ${concepts.length}）`, `With a written page (of ${concepts.length})`)}</dd></div>
-            <div><dt>${edgeCount}</dt><dd>${tr("依赖关系", "Dependencies")}</dd></div>
-            <div><dt>${bookParts.length}</dt><dd>${tr("部（含导读与附录）", "Parts (guide and appendices included)")}</dd></div>
-            <div class="stat-lean"><dt>${bookChapters.filter(chapter => !chapter.appendix).length}</dt><dd>${tr("编号章（另有附录）", "Numbered chapters (and appendices)")}</dd></div>
-            <div class="stat-stated"><dt>${outlineTotal}</dt><dd>${tr("提纲页（待展开）", "Outline pages (to be written)")}</dd></div>
-          </dl>
-        </section>
+    <div class="page home">
+      <section class="home-hero">
+        <p class="home-kicker">${tr("一本写给数学家的书", "A book for mathematicians")}</p>
+        <h1>${escapeHTML(siteName())}</h1>
+        <div class="home-statement">${block(home.statement)}</div>
+        <div class="home-about prose">${block(home.about)}</div>
+        <div class="actions">
+          <a class="button primary" href="#/book/part-problem">${tr("问题本身", "The problem itself")}</a>
+          <a class="button" href="#/book/g-idea">${tr("证明的想法", "The idea of the proof")}</a>
+          <a class="button" href="#/book">${tr("目录", "Contents")}</a>
+        </div>
+      </section>
 
-        <h2 class="section-title">${tr("从这里读起", "Start here")}</h2>
-        ${entries}
+      <section class="home-standing">
+        <h2>${tr("这个声称现在的状况", "Where the claim stands")}</h2>
+        <div class="prose">${block(home.standing)}</div>
+      </section>
 
-        ${keyRows ? `<section class="key-list">${keyRows}</section>` : ""}
+      <section>
+        <h2 class="home-title">${tr("从哪里读起", "Where to start")}</h2>
+        <div class="home-doors">${doors}</div>
+      </section>
 
-        <section id="mainline">
-          <h2 class="section-title">${tr("证明路线的主线", "The main line of the proof route")}</h2>
-          ${mainline
-            ? `<div class="mainline-intro prose">${renderMarkdown(text(home.mainline_intro), resolve).html}</div>
-          <p class="section-note mainline-note">${tr(`下面各步按代码排列，与<a href="#/paper/${mainline.id}">主线文本</a>逐项对过；每一步链接到本书讲它的部，并标出书中讲到的深度。`, `The steps below follow the code and were compared item by item with the <a href="#/paper/${mainline.id}">main-line text</a>; each links to the part of the book that treats it and says how far the book explains it.`)}</p>`
-            : `<p class="section-note mainline-note">${escapeHTML(text(home.pending))}</p>`}
-          <ol class="mainline">${mainlineSteps}</ol>
-          <p class="section-note">${tr("每一步把上一步需要的结论归结为更具体的输入。线性排列是一种简化，见导言。", "Each step reduces what the step above needs to more concrete inputs. The linear order is a simplification; see the introduction.")}</p>
-          ${home.companions ? `<h3 class="subsection-title">${tr("配套导读", "Companion guides")}</h3><div class="prose">${renderMarkdown(text(home.companions), resolve).html}</div>` : ""}
-          ${home.others ? `<h3 class="subsection-title">${tr("其他尝试与文本", "Other attempts and texts")}</h3><div class="prose">${renderMarkdown(text(home.others), resolve).html}</div>` : ""}
-        </section>
+      <section>
+        <h2 class="home-title">${tr("论证的五步", "The argument in five steps")}</h2>
+        <ol class="home-steps">${steps}</ol>
+      </section>
 
-        <section id="flow">
-          <h2 class="section-title">${tr("模块脉络", "The parts of the book")}</h2>
-          <p class="section-note">${tr(`全书 ${bookParts.length} 部（导读、第一至第十二部与附录），共 ${concepts.length} 个概念，其中 ${writtenCount} 个已写成正文；其余是提纲页，标“待展开”。每部先是背景各章，再是主线各章；点击一部打开它的开篇。`, `${bookParts.length} parts (the guide, Parts I to XII and the appendices), ${concepts.length} concepts, ${writtenCount} of them with a written page; the others are outline pages marked “to be written”. Each part opens with its background chapters, followed by the chapters of the main line; click a part to open its opening page.`)}</p>
-          <div class="part-grid">${partCards}</div>
-        </section>
+      <section>
+        <h2 class="home-title">${tr("目录", "Contents")}</h2>
+        <div class="home-parts">${contents}</div>
+        <p class="home-more"><a href="#/book">${tr("完整目录", "Full table of contents")}</a> · <a href="#/list">${tr("全部概念", "All concepts")}</a> · <a href="#/path">${tr("阅读路径", "A reading path")}</a></p>
+      </section>
 
-        <h2 class="section-title">${tr("全部概念", "All concepts")}</h2>
-        ${modules}
-      </div>
+      <section>
+        <h2 class="home-title">${tr("本书依据什么", "What the book is written from")}</h2>
+        <div class="home-sources prose">${block(home.sources)}</div>
+      </section>
     </div>`;
 }
 

@@ -393,14 +393,15 @@ const bilingual = (where, value) => {
   }
   if (/[一-鿿]/.test(String(value?.en ?? "").replace(/\\\([\s\S]*?\\\)/g, ""))) err(`home.yaml: ${where}: Chinese in the English text`);
 };
-bilingual("claim", home.claim);
-bilingual("pending", home.pending);
-for (const key of ["mainline_intro", "companions", "others"]) if (home[key] !== undefined) bilingual(key, home[key]);
-if (papersData.mainline != null && !home.mainline_intro) err("home.yaml: a main line is set, so mainline_intro is needed");
-for (const [index, step] of (home.mainline ?? []).entries()) {
-  if (!PART_IDS.includes(step.part)) err(`home.yaml: mainline[${index}]: unknown part ${step.part}`);
-  if (!registry.statuses[step.status]) err(`home.yaml: mainline[${index}]: unknown status ${step.status}`);
-  bilingual(`mainline[${index}]`, step);
+for (const key of ["statement", "about", "standing", "sources"]) bilingual(key, home[key]);
+for (const [index, door] of (home.doors ?? []).entries()) {
+  if (typeof door.href !== "string" || !door.href.startsWith("#/")) err(`home.yaml: doors[${index}]: href must be a site link`);
+  for (const key of ["label", "title", "text"]) bilingual(`doors[${index}].${key}`, door[key]);
+}
+if (!(home.steps ?? []).length) err("home.yaml: steps is empty");
+for (const [index, step] of (home.steps ?? []).entries()) {
+  if (!book.parts.some(part => (part.chapters ?? []).some(chapter => chapter.id === step.chapter))) err(`home.yaml: steps[${index}]: unknown chapter ${step.chapter}`);
+  for (const key of ["title", "text", "account"]) bilingual(`steps[${index}].${key}`, step[key]);
 }
 for (const id of PART_IDS) if (!home.parts?.[id]) err(`home.yaml: parts.${id} is missing`); else bilingual(`parts.${id}`, home.parts[id]);
 for (const id of Object.keys(home.parts ?? {})) if (!PART_IDS.includes(id)) err(`home.yaml: parts.${id} is not a part`);
