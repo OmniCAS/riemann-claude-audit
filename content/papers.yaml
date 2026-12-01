@@ -21,8 +21,7 @@ papers:
 # This book's own PDFs (own: true). `source` is the path in this repository;
 # scripts/copy-book-papers.mjs copies it to public/papers/<file> at the start of `npm run build` and
 # `npm run dev`. The PDFs change with the book, so there is no sha256 or commit; scripts/check-public.mjs
-# checks the source, the attribution and the licence field instead. Licence for now: all rights
-# reserved ("all-rights-reserved"), until the owner chooses an open licence.
+# checks the source, the attribution and the licence fields instead. Licence: CC BY 4.0.
 - id: book-manuscript
   group: book
   type: book
@@ -35,8 +34,9 @@ papers:
   source: paper/main.pdf
   file: book-manuscript.pdf
   own: true
-  license: all-rights-reserved
-  attribution: 本书作者（OmniCAS/riemann-claude-audit）
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  attribution: 本书作者（OmniCAS/riemann-claude-audit），CC BY 4.0
   note: 本书的 PDF 总稿：与网站同一条主线、同样的章号，写成连续的文本。
   checked: direct
 - id: book-design
@@ -51,8 +51,9 @@ papers:
   source: paper/design/design.pdf
   file: book-design.pdf
   own: true
-  license: all-rights-reserved
-  attribution: 本书作者（OmniCAS/riemann-claude-audit）
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  attribution: 本书作者（OmniCAS/riemann-claude-audit），CC BY 4.0
   note: 给专家的短文：路线为什么这样设计，各部分如何咬合。
   checked: direct
 - id: alpoge-remark

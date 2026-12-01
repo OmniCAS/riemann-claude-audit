@@ -1115,7 +1115,7 @@ function paperLicenseHTML(paper) {
   if (!paper.file) return `<p class="muted-text f-source">${tr("许可：", "Licence: ")}${paper.license_url ? `<a href="${escapeHTML(paper.license_url)}" target="_blank" rel="noopener">${escapeHTML(licenseLabel(paper))}</a>` : escapeHTML(licenseLabel(paper))}</p>`;
   return `
       <dl class="paper-license">
-        <dt>${tr("署名", "Attribution")}</dt><dd>${escapeHTML(paper.own ? tr("本书作者（OmniCAS/riemann-claude-audit）", "The authors of this book (OmniCAS/riemann-claude-audit)") : paper.attribution ?? paper.authors)}</dd>
+        <dt>${tr("署名", "Attribution")}</dt><dd>${escapeHTML(paper.own ? tr("本书作者（OmniCAS/riemann-claude-audit）", "The authors of this book (OmniCAS/riemann-claude-audit)") + (paper.license && paper.license !== "all-rights-reserved" ? `, ${paper.license}` : "") : paper.attribution ?? paper.authors)}</dd>
         <dt>${tr("许可", "Licence")}</dt><dd>${paper.license_url ? `<a href="${escapeHTML(paper.license_url)}" target="_blank" rel="noopener">${escapeHTML(licenseLabel(paper))}</a>` : escapeHTML(licenseLabel(paper))}</dd>
         <dt>${tr("原处", "Source")}</dt><dd><a href="${escapeHTML(paper.url)}" target="_blank" rel="noopener">${escapeHTML(paper.url)}</a></dd>
         ${paper.pdf_url ? `<dt>PDF</dt><dd><a href="${escapeHTML(paper.pdf_url)}" target="_blank" rel="noopener">${tr("原处的 PDF", "The PDF at its source")} ↗</a></dd>` : ""}
