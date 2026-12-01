@@ -34,7 +34,7 @@ Here \(c_1\) is the constant of the prime remainder \(R_1\). The \emph{main amou
 
 \section*{Index and covolume}
 
-A \emph{prime place} is a pair \(\iota=(\ell,j)\) of a prime \(\ell\) and a field isomorphism \(j\colon\mathbb C\to\overline{\mathbb Q}_\ell\). The \emph{target} \(\mathcal T\) is a finite-dimensional space of automorphic forms on a definite unitary group, of dimension \(D\ge1\). It carries, for each anticyclotomic \emph{twist} \(\xi\) (the trivial twist is \(1\)), a linear map \(\Theta_\xi\) into an inner product space, a chain of \(m\) theta lifts twisted by \(\xi\); and for each prime place \(\iota\) a module of \emph{integral} forms, those whose images under all \(\Theta_\xi\) with \(\xi\) of modulus prime to \(\ell\) are integral at \(\iota\) (Chapter~\ref{ch:l-twisted}). A finite family \(y=(y_i)\) in \(\mathcal T\) has
+A \emph{prime place} is a pair \(\iota=(\ell,j)\) of a prime \(\ell\) and a field isomorphism \(j\colon\mathbb C\to\overline{\mathbb Q}_\ell\). The \emph{target} \(\mathcal T\) is a finite-dimensional space of automorphic forms on a definite unitary group, of dimension \(D\ge1\). It carries, for each \(m\)-fold \emph{twist} \(\xi\) (a character of \(\mathrm U(1)(\mathbb A_E)\) of weight \(0\) whose tame part \(\psi_w\) at each place \(w\) of a finite set \(Q(\xi)\) satisfies \(\psi_w^{\,j}\ne1\) for \(1\le j\le m\); Admissible data and their sizes, Definition 3; the trivial twist is \(1\)), a linear map \(\Theta_\xi\) into an inner product space, the chain of \(m\) theta lifts whose \(j\)-th lift is twisted by \(\xi^j\); and for each prime place \(\iota\mid\ell\) a module of \emph{integral} forms, those whose images under all \(\Theta_\xi\) with \(\ell\nmid\mathrm{Nm}\,Q(\xi)\) are integral at \(\iota\) (Chapters~\ref{ch:l-primesums} and~\ref{ch:l-twisted}). A finite family \(y=(y_i)\) in \(\mathcal T\) has
 
 \begin{itemize}[nosep]
 \item \emph{index at most \(\delta\)} if there are \(\delta_\ell\ge0\) with \(\sum_\ell\delta_\ell\log\ell\le\delta\) and, for every \(\iota\mid\ell\), a matrix \(u\) with entries integral at \(\iota\) and \(|\det u|_\iota\ge\ell^{-\delta_\ell}\) such that every \(\sum_ku_{ik}y_k\) is integral at \(\iota\);
@@ -57,7 +57,7 @@ The \emph{source} \(\mathcal S\) is a space of algebraic modular forms on a defi
 
 \end{lettheorem}
 
-\meta{thm:mi-A}{statement}{-}{-}{}{---}{}
+\meta{thm:mi-A}{statement}{-}{-}{}{\lean{New.Data.span_short_integralRamified_eq_top}, \lean{New.Data.indexLe_normalizedPoincare}, \lean{New.Data.enough_forms}, \lean{New.Data.integral_forms_long}, \lean{New.TwistedLattice.covolumeLe_of_normSqAt_le}, \lean{New.Data.mainAmount_nonneg}}{}
 
 \begin{lettheorem}{B}[enough forms]\label{thm:mi-B}
 
@@ -89,7 +89,7 @@ Theorem A is an upper bound in which the main amount appears with the remainder 
 
 \end{theorem}
 
-\meta{thm:mi-main-inequality}{proof}{-}{-}{}{\lean{New.Data.span_short_integralRamified_eq_top}, \lean{New.Data.indexLe_normalizedPoincare}, \lean{New.Data.enough_forms}, \lean{New.Data.integral_forms_long}, \lean{New.TwistedLattice.covolumeLe_of_normSqAt_le}, \lean{New.Data.mainAmount_nonneg}}{}
+\meta{thm:mi-main-inequality}{proof}{-}{-}{}{---}{}
 
 \section{Proof}\label{sec:mi-proof}
 
@@ -120,17 +120,17 @@ the last step because \(\log b\) is large.
 
 The main amount is at least \(x^4fa\) and is never evaluated: it enters the upper bound through Theorem A and the lower bound through Theorem C, with coefficient \(n\) on one side and \(D\) on the other, and \(n\) is within a factor \(1-4/b^2\) of \(D\) by Theorem B. What survives is the errors, smaller than \(h\) by a factor of at least \(x^4/\log^5b\).
 
-\begin{center}\small
-\begin{tabular}{@{}R{0.31\linewidth}R{0.31\linewidth}R{0.31\linewidth}@{}}
+{\small
+\begin{longtable}{@{}R{0.31\linewidth}R{0.31\linewidth}R{0.31\linewidth}@{}}
 \toprule
 error, per dimension of the target & from & amount\\
 \midrule
+\endhead
 size of the lifts & Theorem A (a) & \(fa\log^4b\)\\
 index, counted twice & Theorems A (b) and B & \(20\log(1+2b^2)\,fa\log^3b\)\\
 covolume & Theorem C & \(3fa\log^4b\)\\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{longtable}}
 
 So each of the three theorems has to be accurate to a relative error of about \(\log^4b/x^4\): Theorem A must capture the divisibility of the lifts almost exactly, Theorem B may lose only the fraction \(4/b^2\) of the dimension, and Theorem C may lose nothing of the main amount.
 
@@ -141,7 +141,7 @@ The exponent \(\tfrac12\) appears on dividing by \(m\). The remainder is \(a\,\#
 Three groups of chapters prove the three theorems: Theorem A in the upper bound (Chapters~\ref{ch:c-bg-unitary}--\ref{ch:u-elementary}), with the divisibility supplied by the derivatives of theta functions (Chapters~\ref{ch:c-bg-fields}--\ref{ch:d-sharp}); Theorem B in the spanning theorem (Chapters~\ref{ch:a-bg-automorphic}--\ref{ch:b-discrete}); Theorem C in the determinant and one lift (Chapters~\ref{ch:c-bg-siegel-weil}--\ref{ch:c-theorem}) and the congruences (Chapters~\ref{ch:gal-bg-cohomology}--\ref{ch:cg-twisting}). The product formula behind Theorem C is a twist for each prime.
 
 \medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
-\item Lean: \lean{New.Data.span_short_integralRamified_eq_top} and \lean{New.Data.indexLe_normalizedPoincare} (Theorem A), \lean{New.Data.enough_forms} (Theorem B), \lean{New.Data.integral_forms_long} (Theorem C), \lean{New.TwistedLattice.covolumeLe_of_normSqAt_le} (Hadamard), \lean{New.Data.mainAmount_nonneg}, \lean{New.star_inequality} (the main inequality). The statements above, including the constants, were compared with these declarations and with the table of errors in the head of the file that proves the inequality, at commit \lean{72fead10}.
+\item Lean: \lean{New.Data.span_short_integralRamified_eq_top} and \lean{New.Data.indexLe_normalizedPoincare} (Theorem A), \lean{New.Data.enough_forms} (Theorem B), \lean{New.Data.integral_forms_long} (Theorem C), \lean{New.TwistedLattice.covolumeLe_of_normSqAt_le} (Hadamard), \lean{New.Data.mainAmount_nonneg}, \lean{New.star_inequality} (the main inequality). The twists are the \(m\)-fold twists \lean{New.Data.MFoldTwist} (\lean{New/Reduction/Data/LevelAndTwists.lean}), those of \lean{New.Data.targetLattice}. The statements above, including the constants, were compared with these declarations and with the table of errors in the head of the file that proves the inequality, at commit \lean{72fead10}.
 \item Liu, \emph{The Rhythm of Primes}, §9.1–9.3 (Theorems A, B, C and Theorem 9.4); the proof above follows it. Rubinstein, \emph{An outline of the shortened proof}, Step 9.
 \item Related size-against-divisibility arguments: Bombieri 1973 (Stepanov's method); Pritsker 2005 (the Gelfond–Schnirelman method); Bost 2001 and Laurent 1994 (slopes and interpolation determinants).
 \end{itemize}}

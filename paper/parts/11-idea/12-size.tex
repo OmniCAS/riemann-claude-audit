@@ -93,17 +93,17 @@ Here \(d_5=60\), the matrix \(60H_3\) has entries \(60,30,20;\ 30,20,15;\ 20,15,
 
 The two sides as \(n\) grows, with \(N=2n-1\):
 
-\begin{center}\small
-\begin{tabular}{@{}R{0.23\linewidth}R{0.23\linewidth}R{0.23\linewidth}R{0.23\linewidth}@{}}
+{\small
+\begin{longtable}{@{}R{0.23\linewidth}R{0.23\linewidth}R{0.23\linewidth}R{0.23\linewidth}@{}}
 \toprule
 \(n\) & \(N\) & \(\psi(N)/N\) & \(\log(1/\det H_n)/(nN)\)\\
 \midrule
+\endhead
 \(10\) & \(19\) & \(1.014\) & \(0.638\)\\
 \(100\) & \(199\) & \(1.036\) & \(0.6875\)\\
 \(500\) & \(999\) & \(0.998\) & \(0.6920\)\\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{longtable}}
 
 The last column tends to \(\log2=0.6931\), and \(\psi(N)/N\) tends to \(1\): the determinant gives the right order of magnitude and the wrong constant.
 
@@ -239,18 +239,18 @@ The balance of the error terms, for \(p=10007\) and \(d=3\), with \(K\) and \(J\
 
 Stepanov's method is the model of the argument for the one-sided bound. The correspondence is the following.
 
-\begin{center}\small
-\begin{tabular}{@{}R{0.47\linewidth}R{0.47\linewidth}@{}}
+{\small
+\begin{longtable}{@{}R{0.47\linewidth}R{0.47\linewidth}@{}}
 \toprule
 Stepanov's method over \(\mathbb F_p\) & the one-sided bound over \(\mathbb Q\)\\
 \midrule
+\endhead
 auxiliary polynomial \(F\) & a chain of \(m\) theta lifts between definite unitary groups, \(m\in[\sqrt x,2\sqrt x]\)\\
 vanishing to order \(M\) at the points of \(S_f\) & divisibility of derivatives of theta functions at each non-split prime below \(x_1\)\\
 degree of \(F\) & size at the archimedean places and height at the finite places: covolume and index of a lattice\\
 upper bound for \(\#S_f\) & upper bound for the prime remainder\\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{longtable}}
 
 Over \(\mathbb Z\) there is no derivative of integers and no Frobenius that turns \(X^p\) into \(X\), so multiplicity has to be produced otherwise: the remainder enters the upper bound once for each of the \(m\) lifts, so the main inequality reads \(m\,\mathrm{rem}\le fa\log^5b\), and dividing by \(m\in[\sqrt x,2\sqrt x]\) gives the exponent \(\tfrac12\) (Chapters~\ref{ch:l-main} and~\ref{ch:l-onesided}). The analogy stops at the choice of the multiplicity. Here \(M\approx\sqrt p\) is forced by the balance above; there \(m\) is fixed in the admissible data. Why it cannot be much larger than \(\sqrt x\) has two explanations, neither of which this book has traced in the code. One is that a chain of \(m\) lifts adds \(m\) blocks of \(t+1\) dimensions (\(t=5r\), \(r\asymp x^5\)), that the weights of consecutive lifts differ by \(\Delta=2r^8\), which must dominate the ranks, and that all lift weights must stay within \(x^{42}\) above \(\kappa\); but the corresponding condition in the code is \((4m+1)r^8\le x^{42}\), which with \(r\asymp x^5\) allows \(m\) up to the order of \(x^2\). The other has the shape of the balance above: several costs of the chain (the comparison operators and the denominators in Theorem C, the loss at the level \(N\) in Theorem A, with \(\log N\asymp m\log b\)) have bounds quadratic in \(m\), at most about \(fm^2b\log^2b\), while the errors allowed are \(fxb\) times powers of \(\log b\); this requires \(m^2\) to be at most \(x\) times a power of \(\log b\). The divisibility that replaces vanishing is computed in Derivatives that count primes, and the size and the index are compared through a Gram determinant (Section~\ref{sec:gram-determinant-squeeze}).
 
@@ -378,7 +378,7 @@ Let \(v_1,\dots,v_n\in F^N\) and \(\Delta=\operatorname{Gram}(v)\).
 
 The vectors \(w_i=v_i/Q\) satisfy \(\langle\sigma w_i,\sigma w_i\rangle\le e^{\beta-2\log Q}\), so by (a) they have covolume at most \(n(\beta-2\log Q)\), and (b) gives \(n(\beta-2\log Q)+2\delta\ge0\).
 
-The factor \(2\) in front of the index has an elementary source: a change of the family by a matrix multiplies the Gram determinant by two determinants, \(\det u\) and \(\overline{\det u'}\). The formal statements are formulated for vectors with complex coordinates: prime ideals are replaced by the isomorphisms \(\iota\colon\mathbb C\to\overline{\mathbb Q}_\ell\), embeddings by the automorphisms of \(\mathbb C\), and the norm of the Gram determinant by a height of the family of numbers it defines (Chapter~\ref{ch:l-heights}). An automorphism of \(\mathbb C\) need not commute with complex conjugation, so the analogue of Lemma~\ref{lem:gds-5} (a) pairs \(\sigma\) with \(z\mapsto\overline{\sigma(\bar z)}\) and uses the Cauchy–Schwarz inequality in the exterior power. The proofs follow the same three steps.
+The factor \(2\) in front of the index has an elementary source: a change of the family by a matrix multiplies the Gram determinant by two determinants, \(\det u\) and \(\overline{\det u'}\). The formal statements are formulated for vectors with complex coordinates: prime ideals are replaced by the isomorphisms \(\iota\colon\mathbb C\to\overline{\mathbb Q}_\ell\), embeddings by the automorphisms of \(\mathbb C\), and the norm of the Gram determinant by a height of the family of numbers it defines (Chapter~\ref{ch:l-heights}). The matrix of the inner product there is only rational, and the integrality of the inner product of two integral vectors, which Lemma~\ref{lem:gds-5} (b) derives from \(G\in M_N(\mathbb Z)\), is a separate axiom of a twisted lattice (a twist for each prime, Definition~\ref{thm:gds-1}), so that \(G\in M_N(\mathbb Z)\) is a special case. An automorphism of \(\mathbb C\) need not commute with complex conjugation, so the analogue of Lemma~\ref{lem:gds-5} (a) pairs \(\sigma\) with \(z\mapsto\overline{\sigma(\bar z)}\) and uses the Cauchy–Schwarz inequality in the exterior power. The proofs follow the same three steps.
 
 \end{proof}
 
@@ -444,13 +444,13 @@ The main inequality is Theorem~\ref{thm:gds-1} applied to the lifts of target fo
 
 \begin{itemize}[nosep]
 \item \emph{Upper bound.} Theorem A gives a spanning set of integral source forms whose images in the target have lifts of squared norm at most \(\exp(h-m\,\mathrm{rem}+fa\log^4b)\) at every conjugate, where \(h\) is the main amount; by (a), a family of \(n\) of them has covolume at most \(n(h-m\,\mathrm{rem}+fa\log^4b)\) (Chapter~\ref{ch:o-bg-lattices}). The remainder enters because divisibility at the non-split primes below \(x_1\) has been divided out, as \(Q\) is in Corollary~\ref{cor:gds-2}.
-\item \emph{Lower bound.} Part (b) gives only \(c+2\delta\ge0\): in the lemniscate model, "the cofactor is at least \(1\)". Theorem C replaces \(0\) by \(D(h-3fa\log^4b)\), where \(D\) is the dimension of the target. The product formula is applied to the Gram determinant of the lifts of a basis \(w\) of the target, and at each prime \(\ell\) the valuation is read through a chain \(\Theta_{\xi_\ell}\) twisted by a character allowed at \(\ell\); since \(\operatorname{Gram}(\Theta_\xi w)=Z(\xi)\operatorname{Gram}(w)\), the untwisted determinant is \(Z(1)/Z(\xi_\ell)\) times the twisted one, and the height of \(Z(1)/Z(\xi_\ell)\) is about \(-Dh\) (Chapter~\ref{ch:l-twisted}).
+\item \emph{Lower bound.} Part (b) gives only \(c+2\delta\ge0\): in the lemniscate model, "the cofactor is at least \(1\)". Theorem C replaces \(0\) by \(D(h-3fa\log^4b)\), where \(D\) is the dimension of the target. The family is first completed to a basis \(w\) of the target by auxiliary vectors \(z\), multiplied by scalars \(\gamma\) that make their twisted lifts integral; the completion costs \(n'(b_{\mathrm{short}}+b_{\mathrm{den}})\le Db\). The product formula is applied to the Gram determinant of the untwisted lifts of \(w\), and at each prime place \(\iota\) the valuation is read through a chain \(\Theta_{\xi_\iota}\) twisted by a character \(\xi_\iota\) allowed at the prime of \(\iota\), one twist for each prime place; since \(\operatorname{Gram}(\Theta_\xi w)=Z(\xi)\operatorname{Gram}(w)\), the untwisted determinant is \(Z(1)/Z(\xi_\iota)\) times the twisted one, and the height of \(Z(1)/Z(\xi_\iota)\) is about \(-Dh\) (Chapter~\ref{ch:l-twisted}).
 \end{itemize}
 
 With \(h\) on both sides, the main amount cancels and the remainder is left. The analogy between \(h\) and the logarithm of the cofactor in the lemniscate model is only an analogy: the main amount is an explicit sum of sizes less guaranteed divisibilities (Chapter~\ref{ch:l-primesums}), and it is never evaluated.
 
 \medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
-\item Lean, compared at commit \lean{72fead10}: \lean{New.TwistedLattice.CovolumeLe} and \lean{New.TwistedLattice.IndexLe} (the definitions, for complex coordinates and prime places; \texttt{CovolumeLe y c} says that the Gram determinant has absolute value at most \(e^c\)); \lean{New.TwistedLattice.covolumeLe_of_normSqAt_le} (Theorem 1 (a)); \lean{New.TwistedLattice.CovolumeLe.norm_map_det_gram_le} (Lemma 5 (a) for automorphisms of \(\mathbb C\)); \lean{New.TwistedLattice.norm_det_mul_det_gram_le_one} and \lean{New.TwistedLattice.heightLe_pow_mul_det_gram} (Lemma 5 (b) and the bound \(2\delta\)); \lean{New.log_product_formula}, \lean{New.HeightLe.nonneg_of_one} and \lean{New.HeightLe.neg_le_of_norm_map_le} (Lemma 4 and the conclusion); \lean{New.TwistedLattice.covolume_add_index_nonneg} (the version with a twist for each prime. With the trivial twist at every prime and no completing vectors, the ratio \(Z(1)/Z(\xi_\iota)\) is \(1\) and its conclusion is Theorem 1 (b); this further needs the trivial twist to be allowed at every prime (hypothesis \lean{hθ}), \(y\) to be a basis of \(V\) (\lean{h_card}), and every \(\Theta_\xi\) to be injective (\lean{h_inj})).
+\item Lean, compared at commit \lean{72fead10}: \lean{New.TwistedLattice.CovolumeLe} and \lean{New.TwistedLattice.IndexLe} (the definitions, for complex coordinates and prime places; \texttt{CovolumeLe y c} says that the Gram determinant has absolute value at most \(e^c\)); \lean{New.TwistedLattice.covolumeLe_of_normSqAt_le} (Theorem 1 (a)); \lean{New.TwistedLattice.CovolumeLe.norm_map_det_gram_le} (Lemma 5 (a) for automorphisms of \(\mathbb C\)); \lean{New.TwistedLattice.norm_det_mul_det_gram_le_one} and \lean{New.TwistedLattice.heightLe_pow_mul_det_gram} (Lemma 5 (b) and the bound \(2\delta\)); \lean{New.log_product_formula}, \lean{New.HeightLe.nonneg_of_one} and \lean{New.HeightLe.neg_le_of_norm_map_le} (Lemma 4 and the conclusion); \lean{New.TwistedLattice.covolume_add_index_nonneg} (the version with a twist for each prime. With the trivial twist at every prime and no completing vectors, the ratio \(Z(1)/Z(\xi_\iota)\) is \(1\) and its conclusion is Theorem 1 (b); this further needs the trivial twist to be allowed at every prime (hypothesis \lean{hθ}), \(y\) to be linearly independent and a basis of \(V\) (\lean{h_indep} and \lean{h_card}), \(\gamma\equiv1\) (\lean{hγ_ne}, and \lean{hγ} with \(b_{\mathrm{den}}=0\)), and every \(\Theta_\xi\) to be injective (\lean{h_inj})).
 \item Liu, \emph{The Rhythm of Primes}, §7.1–7.4 (Proposition 7.4, Lemmas 7.10–7.12, Corollary 7.13, Theorem 7.14) and §2 (Theorem C from a twist for each prime).
 \item J. Hadamard, \emph{Résolution d'une question relative aux déterminants}, Bull. Sci. Math. 17 (1893); J. Neukirch, \emph{Algebraic Number Theory}, Springer (1999) (the product formula).
 \item M. O. Rubinstein, \emph{An outline of the shortened proof of the Riemann Hypothesis}, Hexagon 2611.01258v2: section ``Complex multiplication forces divisibility by the inert primes'' (the lemniscate model, the statement of Theorem 7, and the congruence of Proposition 6 (b), with its proof), section ``A Gaussian norm and the period'', section ``Why a single number fails'' (the primes \(p\equiv3\pmod4\) carry \(51.7\%\) of \(\log|A_{2001}|\)), and Appendix A.1. It attributes Theorem 7 to the next item.

@@ -115,11 +115,41 @@ For real \(y\ge2\), \(R_{q_0}(y)\le R_{q_0}(\lfloor y\rfloor)+26/y\) and \(\lflo
 
 In Proposition~\ref{prop:osb-3} the right side is \(\log^6b/m\) up to terms that the prime number theorem makes negligible. The factor \(\log^6b\le64x^{6\eta}\) is the whole cost of the construction, after the main amount has cancelled: \(\log^5b\) from the main inequality and one more \(\log b\) from the ratio \(\#\Phi_a/\#\Phi_b\) of the two sets of places. The factor \(1/m\) is the gain: the remainder enters the upper bound of Theorem A once for each of the \(m\) lifts. With \(m\ge\sqrt x\) the bound is \(x^{-1/2+6\eta}\).
 
-These statements do not show why \(m\) is about \(\sqrt x\) and not larger: that is a constraint on the admissible data, in which \(m\in[\sqrt x,2\sqrt x]\) is fixed from the start, the level \(N\) satisfies \(m\log b\le\log N\le30\,m\log b\), and the bound for the chain of \(m\) lifts in Theorem C contains a height of size \(m^2\) times other parameters. This book has not yet traced the upper limit for \(m\) to a single inequality; it is on the list of open reading tasks.
+Why \(m\) is about \(\sqrt x\) and not larger is a constraint on the admissible data, which fix \(m\in[\sqrt x,2\sqrt x]\) from the start. Three inequalities of the proof involve \(m^2\):
+
+\begin{enumerate}[nosep]
+\item the cost of one lift in Theorem C: \(3m^2\le x\log^2b\);
+\item the denominators of the twists in Theorem C: \(m^2\le x\log^2b/C\), with \(C=4\cdot10^6e^{180}\);
+\item the loss at the level \(N\) in Theorem A, where \(\log N\ge m\log b\): \(m^2\le2x\log b\log x_1\).
+\end{enumerate}
+
+For the data of Admissible data exist at every large x, \(\log x_1\le(\log b)^{1/6}\).
+
+\begin{proposition}[the size of \(m\)]\label{prop:osb-5}
+
+Let \(m=x^{1/2+\theta}\) with \(\theta\ge0\), and suppose that inequalities 1–3 hold and that \(\log x_1\le(\log b)^{1/6}\). Then \(\log b\ge\sqrt3\,x^{\theta}\) and \(\log b\ge(x^{2\theta}/2)^{6/7}\), and the main term of Proposition~\ref{prop:osb-3} satisfies
+\[
+\frac{\varphi(q_0)\log^6b}{m}\ge27\,\varphi(q_0)\,x^{-1/2+5\theta}.
+\]
+In particular, taking \(m\) larger than \(\sqrt x\) by a power \(x^{\theta}\) makes the bound of Proposition~\ref{prop:osb-3} worse by at least \(x^{5\theta}\).
+
+\end{proposition}
+
+\begin{proof}
+
+Inequality 1 gives \(\log^2b\ge3m^2/x=3x^{2\theta}\), so \(\log b\ge\sqrt3\,x^{\theta}\). Inequality 3 and \(\log x_1\le(\log b)^{1/6}\) give \((\log b)^{7/6}\ge m^2/(2x)=x^{2\theta}/2\). By the first bound, \(\log^6b/m\ge27x^{6\theta}/x^{1/2+\theta}=27x^{-1/2+5\theta}\). ∎
+
+In terms of the parameter \(\eta\) of the data (\(\log b\approx x^{\eta}\)), inequalities 1, 2 and 3 require \(\eta\ge\theta\), \(\eta\ge\theta\) and \(\eta\ge12\theta/7\), and the exponent \(-\tfrac12-\theta+6\eta\) of the bound is at least \(-\tfrac12+5\theta\). These three inequalities are necessary for this proof only; they do not show that no other construction could use a larger \(m\).
+
+The condition \(2m^2t\,x_1\le b\), where \(t=5r\), keeps the cost of the scalars that complete a basis in Theorem C at \(b\). It is also quadratic in \(m\), but it is not the limiting one: \(b\) is far larger than \(t\,x_1\) times any power of \(x\). The details, with the declarations, are in the section ``Why \(m\) is about \(\sqrt x\)'' of Admissible data and their sizes.
+
+\end{proof}
+
+\meta{prop:osb-5}{proof}{-}{-}{}{---}{}
 
 \medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
-\item Lean: \lean{New.Data.totalRemainder_eq} (Proposition 2), \lean{New.Data.primeRemainder_le} (Proposition 3), \lean{New.eventually_abs_primeRemainder_le} (Theorem 4), \lean{New.eventually_exists_data} (the data), \lean{New.eventually_primeRemainder_natCast_le} (the bound at integers, with the constant \(64\varphi(q_0)+3\)), \lean{New.eventually_primeRemainder_le_rpow} (the theorem). Statements and constants were compared with these declarations at commit \lean{72fead10}.
-\item Liu, \emph{The Rhythm of Primes}, §6 (Theorems 6.4–6.6) and §9.1, §9.4 (Lemma 9.1, Propositions 9.2 and 9.8, Theorem 9.9); the proofs above follow it. Rubinstein, \emph{An outline of the shortened proof}, Steps 9–10, for the two cut-offs.
+\item Lean: \lean{New.Data.totalRemainder_eq} (Proposition 2), \lean{New.Data.primeRemainder_le} (Proposition 3), \lean{New.eventually_abs_primeRemainder_le} (Theorem 4), \lean{New.eventually_exists_data} (the data), \lean{New.eventually_primeRemainder_natCast_le} (the bound at integers, with the constant \(64\varphi(q_0)+3\)), \lean{New.eventually_primeRemainder_le_rpow} (the theorem). The condition \(2m^2t\,x_1\le b\) is \lean{h_cost} in \lean{New.Data.integral_forms_long}. Statements and constants were compared with these declarations at commit \lean{72fead10}.
+\item Liu, \emph{The Rhythm of Primes}, §6 (Theorems 6.4–6.6) and §9.1–9.4 (Lemma 9.1, Propositions 9.2 and 9.5, Theorem 9.6); the proofs above follow it. Rubinstein, \emph{An outline of the shortened proof}, Steps 9–10, for the two cut-offs.
 \item Montgomery–Vaughan 2007, Corollary 11.19 (the prime number theorem in progressions with the classical error term).
 \end{itemize}}
 
