@@ -2,4 +2,471 @@
 
 This chapter collects the classical tools that the choice of \(d\) needs: the Pólya–Vinogradov inequality, theta series of Dirichlet characters and their transformation, mean squares over families of quadratic twists, and mollifiers. The code uses each in an elementary form: character sums over initial intervals only, the functional equation in absolute value only, and the Pólya–Vinogradov bound for the off-diagonal terms of the mean square instead of a large sieve.
 
-\Expansion{polya-vinogradov,dirichlet-theta-series,quadratic-twist-families,mollifier-method}{the English pages of the website chapter \cid{r-bg}, to be condensed.}
+\section{The Pólya–Vinogradov inequality}\label{sec:polya-vinogradov}
+
+\subsection{Statement}\label{sec:polya-vinogradov-statement}
+
+Write \(e(x)=e^{2\pi ix}\). For a Dirichlet character \(\chi\) modulo \(q\ge1\) (Chapter~\ref{ch:bg-analytic}) the \emph{Gauss sum} is
+\[
+\tau(\chi)=\sum_{a\bmod q}\chi(a)\,e(a/q).
+\]
+
+\begin{theorem}[Pólya–Vinogradov]\label{thm:polya-vinogradov-1}
+
+Let \(\chi\) be a non-principal Dirichlet character modulo \(q\). Then for every integer \(X\ge0\)
+\[
+\Bigl|\sum_{1\le v\le X}\chi(v)\Bigr|\le2\sqrt q\,(1+\log q).
+\]
+If \(\chi\) is primitive and \(q\ge2\), the same holds without the factor \(2\).
+
+\end{theorem}
+
+The trivial bound is \(\min(X,q)\), so the theorem says something as soon as \(X\) and \(q\) exceed \(2\sqrt q(1+\log q)\). The classical statement is \(\sum_{M<v\le M+X}\chi(v)\ll\sqrt q\log q\) for every interval; here it is proved for initial intervals, with an explicit constant.
+
+\meta{thm:polya-vinogradov-1}{proof}{-}{-}{}{\lean{72fead10}, \lean{Lib/Analytic/PolyaVinogradov.lean}, \lean{New.norm_gaussSum_of_isPrimitive}, \lean{New.four_mul_le_norm_stdAddChar_sub_one}, \lean{New.norm_sum_stdAddChar_pow_le}, \lean{New.norm_sum_le_of_isPrimitive}}{}
+
+\subsection{Gauss sums}\label{sec:polya-vinogradov-gauss-sums}
+
+A character \(\chi\) modulo \(q\) is primitive when it is not induced from a proper divisor of \(q\): for every divisor \(q_1<q\) of \(q\) there is an integer \(c\equiv1\pmod{q_1}\), prime to \(q\), with \(\chi(c)\ne1\) (Chapter~\ref{ch:bg-analytic}).
+
+\begin{lemma}\label{lem:polya-vinogradov-2}
+
+Let \(\chi\) be primitive modulo \(q\). Then for every integer \(k\)
+\[
+\sum_{a\bmod q}\chi(a)\,e(ak/q)=\overline{\chi}(k)\,\tau(\chi),
+\]
+and \(|\tau(\chi)|=\sqrt q\).
+
+\end{lemma}
+
+\begin{proof}
+
+If \(k\) is prime to \(q\), replace \(a\) by \(a\bar k\), where \(k\bar k\equiv1\pmod q\): the sum becomes \(\chi(\bar k)\tau(\chi)=\overline{\chi}(k)\tau(\chi)\). If \(g=\gcd(k,q)>1\), put \(q_1=q/g<q\) and choose \(c\) as in the definition of primitivity. Since \(q_1\mid c-1\) and \(g\mid k\), the number \((c-1)ak/q=\frac{c-1}{q_1}\,a\,\frac kg\) is an integer, so \(e(cak/q)=e(ak/q)\). Replacing \(a\) by \(ca\) multiplies the sum by \(\chi(c)\ne1\) and does not change it; so the sum is \(0=\overline{\chi}(k)\tau(\chi)\).
+
+For the absolute value, sum the squares of both sides over \(k\bmod q\). On the right, \(|\overline{\chi}(k)|^2\) is \(1\) for the \(\varphi(q)\) classes prime to \(q\) and \(0\) otherwise, which gives \(\varphi(q)|\tau(\chi)|^2\). On the left, orthogonality of the additive characters gives \(\sum_k\bigl|\sum_a\chi(a)e(ak/q)\bigr|^2=q\sum_a|\chi(a)|^2=q\,\varphi(q)\).
+
+\end{proof}
+
+\meta{lem:polya-vinogradov-2}{proof}{-}{-}{}{---}{}
+
+\subsection{The primitive case}\label{sec:polya-vinogradov-the-primitive-case}
+
+\begin{lemma}\label{lem:polya-vinogradov-3}
+
+Let \(q\ge2\), \(1\le k\le q-1\) and \(X\ge0\). Then
+\[
+\Bigl|\sum_{v=1}^{X}e(kv/q)\Bigr|\le\frac q2\Bigl(\frac1k+\frac1{q-k}\Bigr).
+\]
+
+\end{lemma}
+
+\begin{proof}
+
+Put \(x=k/q\in(0,1)\) and \(z=e(x)\ne1\). The geometric series gives \(\sum_{v=1}^Xz^v=(z^{X+1}-z)/(z-1)\), whose numerator has absolute value at most \(2\). The chord satisfies \(|z-1|=2\sin\pi x=4\sin\frac{\pi x}2\cos\frac{\pi x}2\ge4x(1-x)\): on \([0,1]\) the functions \(\sin\frac{\pi x}2\) and \(\cos\frac{\pi x}2\) are concave, so they lie above their chords \(x\) and \(1-x\). Hence the sum is at most \(\frac1{2x(1-x)}=\frac12\bigl(\frac1x+\frac1{1-x}\bigr)\), which is the claim.
+
+\end{proof}
+
+\meta{lem:polya-vinogradov-3}{proof}{-}{-}{}{---}{}
+
+\begin{proposition}\label{prop:polya-vinogradov-4}
+
+Let \(\chi\) be primitive modulo \(q\ge2\) and \(X\ge0\). Then
+\[
+\Bigl|\sum_{1\le v\le X}\chi(v)\Bigr|\le\sqrt q\,H_{q-1}\le\sqrt q\,(1+\log q),\qquad H_n=\sum_{m=1}^n\frac1m .
+\]
+
+\end{proposition}
+
+\begin{proof}
+
+The conjugate \(\overline\chi\) is primitive modulo \(q\) as well, and Lemma~\ref{lem:polya-vinogradov-2} for \(\overline\chi\) gives \(\chi(v)=\tau(\overline\chi)^{-1}\sum_{k\bmod q}\overline\chi(k)e(kv/q)\), with \(|\tau(\overline\chi)|=\sqrt q\). Sum over \(1\le v\le X\). The term \(k=0\) vanishes because \(\overline\chi(0)=0\) for \(q\ge2\), and \(|\overline\chi(k)|\le1\), so by Lemma~\ref{lem:polya-vinogradov-3}
+\[
+\Bigl|\sum_{v\le X}\chi(v)\Bigr|\le\frac1{\sqrt q}\sum_{k=1}^{q-1}\frac q2\Bigl(\frac1k+\frac1{q-k}\Bigr)=\sqrt q\,H_{q-1}.
+\]
+Finally \(H_{q-1}\le1+\int_1^{q-1}dt/t\le1+\log q\).
+
+\end{proof}
+
+\meta{prop:polya-vinogradov-4}{proof}{-}{-}{}{---}{}
+
+\subsection{The general case}\label{sec:polya-vinogradov-the-general-case}
+
+\begin{lemma}\label{lem:polya-vinogradov-5}
+
+A positive integer \(r\) has at most \(2\sqrt r\) divisors.
+
+\end{lemma}
+
+\begin{proof}
+
+The divisors come in pairs \(\{d,r/d\}\), and each pair has a member at most \(\sqrt r\). There are at most \(\sqrt r\) such members.
+
+\end{proof}
+
+\meta{lem:polya-vinogradov-5}{proof}{-}{-}{}{---}{}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polya-vinogradov-1}]
+
+Let \(\psi\) be the primitive character modulo \(M\mid q\) that induces \(\chi\) (Chapter~\ref{ch:bg-analytic}), and write \(q=Mr\). Since \(\chi\) is not principal, \(\psi\) is not the trivial character modulo \(1\), so \(M\ge2\). For \(v\ge1\), \(\chi(v)=\psi(v)\) if \(\gcd(v,q)=1\) and \(\chi(v)=0\) otherwise. As \(\gcd(v,q)=1\) exactly when \(\gcd(v,M)=1\) and \(\gcd(v,r)=1\), and \(\psi(v)=0\) when \(\gcd(v,M)>1\),
+\[
+\chi(v)=\psi(v)\sum_{d\mid\gcd(v,r)}\mu(d),
+\]
+where \(\mu\) is the Möbius function. Summing over \(v\le X\) and writing \(v=de\),
+\[
+\sum_{v\le X}\chi(v)=\sum_{d\mid r}\mu(d)\,\psi(d)\sum_{e\le X/d}\psi(e).
+\]
+By Proposition~\ref{prop:polya-vinogradov-4} each inner sum is at most \(\sqrt M(1+\log M)\le\sqrt M(1+\log q)\), and \(|\mu(d)\psi(d)|\le1\). By Lemma~\ref{lem:polya-vinogradov-5} there are at most \(2\sqrt r\) terms, so the sum is at most \(2\sqrt r\sqrt M(1+\log q)=2\sqrt q(1+\log q)\).
+
+\end{proof}
+
+\subsection{Examples}\label{sec:polya-vinogradov-examples}
+
+Take the Legendre symbol \(\chi=(\cdot/7)\). Its values at \(1,\dots,6\) are \(1,1,-1,1,-1,-1\), and its partial sums \(1,2,1,2,1,0\) repeat with period \(7\); the largest is \(2\), while Proposition~\ref{prop:polya-vinogradov-4} gives \(\sqrt7\,H_6=6.48\). The Gauss sum is \(\tau(\chi)=i\sqrt7\), so \(|\tau|^2=7\). In Lemma~\ref{lem:polya-vinogradov-3} with \(q=7\), \(k=1\), the largest value of \(|\sum_{v\le X}e(v/7)|\) is \(2.247\), against the bound \(\tfrac72(1+\tfrac16)=4.08\); the estimate \(2/|z-1|=1/\sin(\pi/7)=2.305\) before the chord inequality is almost sharp.
+
+Let \(\chi\) be the character modulo \(21\) induced by \(\psi=(\cdot/7)\), so \(M=7\), \(r=3\). Since \(\mu(3)\psi(3)=(-1)(-1)=1\), the proof gives \(\sum_{v\le X}\chi(v)=S(X)+S(\lfloor X/3\rfloor)\) with \(S(Y)=\sum_{v\le Y}\psi(v)\). For \(X=4\) the integers prime to \(21\) are \(1,2,4\), all quadratic residues modulo \(7\), and the left side is \(3=S(4)+S(1)=2+1\). Over \(X\le21\) the partial sums never exceed \(3\) in absolute value, against \(2\sqrt{21}(1+\log21)=37.1\).
+
+\subsection{Role in this problem}\label{sec:polya-vinogradov-role-in-this-problem}
+
+Theorem~\ref{thm:polya-vinogradov-1} is the only bound for character sums that the proof of the choice of d: avoiding the twisted zeros needs; that proof supplies the prime \(d\) of the one-sided criterion. It is used in the mean square of theta series over the quadratic family, Step 3 of that proof (Section~\ref{sec:quadratic-twist-families}): for an odd integer \(m\) that is not a square, \(v\mapsto(-v/m)\) is \(\pm\) a non-principal character modulo \(m\), so its partial sums are at most \(2\sqrt m(1+\log m)\). The route uses the theorem in exactly the form above, for initial intervals and with this constant. Lemma~\ref{lem:polya-vinogradov-2}, through \(|\tau(\chi)|=\sqrt q\), is also used for the transformation of theta series (Section~\ref{sec:dirichlet-theta-series}), which bounds the completed L-function on the line \(\Re s=\tfrac12\) in the same proof. Where a large sieve inequality for real characters would usually be applied, the theta series keep every sum short enough for this bound to suffice.
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Lean, compared at commit \lean{72fead10}, file \lean{Lib/Analytic/PolyaVinogradov.lean}: \lean{New.norm_gaussSum_of_isPrimitive} (\(|\tau(\chi)|=\sqrt q\)), \lean{New.four_mul_le_norm_stdAddChar_sub_one} (the chord inequality), \lean{New.norm_sum_stdAddChar_pow_le} (Lemma 3), \lean{New.norm_sum_le_of_isPrimitive} (Proposition 4), \lean{New.card_divisors_le_two_mul_sqrt} (Lemma 5), \lean{New.apply_eq_sum_moebius_smul_of_changeLevel_eq} and \lean{New.sum_eq_sum_divisors_of_changeLevel_eq} (the Möbius sieve), \lean{New.polya_vinogradov} (Theorem 1). The code writes \(\chi\) through Fourier inversion, \(\chi(v)=q^{-1}\sum_ke(kv/q)\,\overline\chi(-k)\tau(\chi)\), using Mathlib's \lean{DirichletCharacter.IsPrimitive.fourierTransform_eq_inv_mul_gaussSum} for the first identity of Lemma 2; the version with \(\tau(\overline\chi)\) above is equivalent.
+\item Used in: \lean{Lib/Analytic/QuadraticTwist.lean} (\lean{New.norm_sum_jacobiSym_le}, \lean{New.norm_sum_jacobiSym_ordCompl_le}, inside \lean{New.sum_sq_thetaSeries_jacobiSym_le}); \lean{Lib/Analytic/DirichletTheta.lean} (\lean{New.norm_thetaSeries_inv} uses \lean{New.norm_gaussSum_of_isPrimitive}).
+\item Liu, \emph{The Rhythm of Primes}, Appendix B, Lemma B.9 (p. 461); the proof above follows it.
+\item Pólya 1918; Vinogradov 1918; Davenport 2000, Chapters 9 and 23 (Gauss sums of primitive characters and the inequality); Montgomery–Vaughan 2007, Theorem 9.18.
+\end{itemize}}
+
+\section{Theta series of Dirichlet characters}\label{sec:dirichlet-theta-series}
+
+\subsection{Statement}\label{sec:dirichlet-theta-series-statement}
+
+Fix a parity \(j\in\{0,1\}\) and put \(w(z)=z^je^{-\pi z^2}\). For a sequence \(c\colon\mathbb N\to\mathbb C\) with \(|c(n)|\le1\) define the \emph{theta series}
+\[
+\theta_c(u)=u^{1/2}\sum_{n\ge1}c(n)\,w(nu)\qquad(u>0),
+\]
+and for \(\Re s>0\) the Mellin transform of the weight,
+\[
+\Gamma_j(s)=\int_0^\infty w(z)\,z^s\,\frac{dz}z .
+\]
+A Dirichlet character \(\chi\) has parity \(j\) if \(\chi(-1)=(-1)^j\) (Chapter~\ref{ch:bg-analytic}); \(\theta_\chi\) is the theta series with \(c=\chi\). Write \(e(x)=e^{2\pi ix}\).
+
+\begin{theorem}\label{thm:dirichlet-theta-series-1}
+
+Let \(\chi\) be a non-principal Dirichlet character modulo \(q\), of parity \(j\).
+
+\end{theorem}
+
+\begin{enumerate}[nosep]
+\item (Riemann's formula.) For \(\Re s>0\) the integral below converges absolutely, and
+\[
+\int_0^\infty\theta_\chi(u)\,u^{s-1/2}\,\frac{du}u=\Gamma_j(s)\,L(s,\chi),\qquad\Gamma_j(s)=\tfrac12\,\pi^{-(s+j)/2}\,\Gamma\bigl(\tfrac{s+j}2\bigr).
+\]
+\item (Transformation.) If \(\chi\) is primitive, then \(|\theta_\chi(1/(qt))|=|\theta_\chi(t)|\) for every \(t>0\).
+\item (Fold.) If \(\chi\) is primitive, then
+\[
+\int_0^\infty|\theta_\chi(u)|\,\frac{du}u=2\int_{q^{-1/2}}^\infty|\theta_\chi(u)|\,\frac{du}u .
+\]
+\end{enumerate}
+
+Part 2 is the functional equation of the theta series taken in absolute value, so no root number appears. Part 1 is Riemann's integral representation of \(\Gamma_j(s)L(s,\chi)\), half the completed L-function \(\Gamma_{\mathbb R}(s+j)L(s,\chi)\) with \(\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)\) (Chapter~\ref{ch:bg-analytic}), here only in the half-plane \(\Re s>0\).
+
+\meta{thm:dirichlet-theta-series-1}{proof}{-}{-}{}{\lean{72fead10}, \lean{Lib/Analytic/DirichletTheta.lean}, \lean{New.gaussianMonomial}, \lean{New.gaussianTheta}, \lean{New.thetaSeries}, \lean{New.gaussianMellin}}{}
+
+\subsection{The trivial bound and the formula for \(\Re s>1\)}\label{sec:dirichlet-theta-series-the-trivial-bound-and-the-formula-for-operatorname-re-s}
+
+\begin{lemma}\label{lem:dirichlet-theta-series-2}
+
+For \(t\ge0\), \(|w(t)|\le3e^{-2t}\). Consequently, if \(|c(n)|\le1\) for all \(n\) and \(t>0\), then
+\[
+\sum_{n\ge1}|c(n)\,w(nt)|\le\frac{3e^{-t}}t,\qquad|\theta_c(t)|\le\frac{3e^{-t}}{\sqrt t}.
+\]
+
+\end{lemma}
+
+\begin{proof}
+
+Since \(t^j\le1+t\le e^t\) and \(\pi t^2\ge3t^2\ge3t-1\) (because \(3t^2-3t+1=3(t-\tfrac12)^2+\tfrac14\)), we get \(|w(t)|\le e^{t-\pi t^2}\le e^{1-2t}\le3e^{-2t}\). With \(r=e^{-2t}\) the sum is at most \(3\sum_{n\ge1}r^n=3r/(1-r)\). From \(t+1\le e^t\) and \(e^{-t}\le1\) we get \(t+e^{-t}\le e^t\), that is \(te^{-t}\le1-r\); so \(3r/(1-r)\le3r/(te^{-t})=3e^{-t}/t\). Multiply by \(t^{1/2}\) for \(\theta_c\).
+
+\end{proof}
+
+\meta{lem:dirichlet-theta-series-2}{proof}{-}{-}{}{---}{}
+
+\begin{lemma}\label{lem:dirichlet-theta-series-3}
+
+Let \(|c(n)|\le1\) for all \(n\). For \(\Re s>0\), \(\Gamma_j(s)=\tfrac12\pi^{-(s+j)/2}\Gamma(\tfrac{s+j}2)\). For \(\Re s>1\),
+\[
+\int_0^\infty\theta_c(u)\,u^{s-1/2}\,\frac{du}u=\Gamma_j(s)\sum_{n\ge1}c(n)n^{-s}.
+\]
+In particular, for a Dirichlet character \(\chi\) and \(c(n)=\chi(n)\mu(n)\), with \(\mu\) the Möbius function, the right side is \(\Gamma_j(s)/L(s,\chi)\).
+
+\end{lemma}
+
+\begin{proof}
+
+The substitution \(z=(y/\pi)^{1/2}\) gives \(\int_0^\infty z^{s+j}e^{-\pi z^2}\frac{dz}z=\tfrac12\int_0^\infty(y/\pi)^{(s+j)/2}e^{-y}\frac{dy}y=\tfrac12\pi^{-(s+j)/2}\Gamma(\tfrac{s+j}2)\). The integrand on the left is \(u^{s-1}\sum_nc(n)w(nu)\), and \(\int_0^\infty w(nu)u^{s-1}du=n^{-s}\Gamma_j(s)\). For \(\sigma=\Re s>1\), \(\sum_n|c(n)|n^{-\sigma}\int_0^\infty|w(z)|z^{\sigma-1}dz<\infty\), so sum and integral may be exchanged. For \(c=\chi\mu\), the Euler product gives \(L(s,\chi)\sum_n\chi(n)\mu(n)n^{-s}=1\) for \(\Re s>1\) (Chapter~\ref{ch:bg-analytic}).
+
+\end{proof}
+
+\meta{lem:dirichlet-theta-series-3}{proof}{-}{-}{}{---}{}
+
+\subsection{Poisson summation}\label{sec:dirichlet-theta-series-poisson-summation}
+
+\begin{lemma}\label{lem:dirichlet-theta-series-4}
+
+For \(t>0\) and real \(a\),
+\[
+\sum_{n\in\mathbb Z}e(an)\,w(n/t)=i^j\,t\sum_{n\in\mathbb Z}w\bigl((n+a)t\bigr),
+\]
+both series converging absolutely.
+
+\end{lemma}
+
+\begin{proof}
+
+With \(\hat f(\xi)=\int_{\mathbb R}f(x)e(-x\xi)\,dx\), the Gaussian \(g(x)=e^{-\pi x^2}\) satisfies \(\hat g=g\). Since \(xe^{-\pi x^2}=-\frac1{2\pi}g'(x)\) and \(\widehat{g'}(\xi)=2\pi i\xi\,\hat g(\xi)\), the Fourier transform of \(w\) is \((-i)^jw\). The function \(F(x)=w((x+a)t)\) is a Schwartz function with \(\hat F(k)=e(ka)\,t^{-1}(-i)^jw(k/t)\). Poisson summation \(\sum_nF(n)=\sum_k\hat F(k)\) gives \(\sum_nw((n+a)t)=(-i)^jt^{-1}\sum_ke(ka)w(k/t)\); multiply by \(i^jt\).
+
+\end{proof}
+
+\meta{lem:dirichlet-theta-series-4}{proof}{-}{-}{}{---}{}
+
+\begin{lemma}\label{lem:dirichlet-theta-series-5}
+
+Let \(\chi\) be a non-principal character modulo \(q\) of parity \(j\), primitive or not, and put \(\check\chi(n)=q^{-1}\sum_{a\bmod q}\chi(a)\,e(an/q)\). Then for \(t>0\)
+\[
+\sum_{n\ge1}\check\chi(n)\,w\Bigl(\frac n{qt}\Bigr)=i^j\,t\sum_{n\ge1}\chi(n)\,w(nt),
+\]
+and \(|\check\chi(n)|\le1\) for all \(n\).
+
+\end{lemma}
+
+\begin{proof}
+
+Group the integers by their class \(a\) modulo \(q\): \(\sum_{n\in\mathbb Z}\chi(n)w(nt)=\sum_a\chi(a)S_a\) with \(S_a=\sum_{m\in\mathbb Z}w((m+a/q)\,qt)\). Lemma~\ref{lem:dirichlet-theta-series-4}, with \(qt\) for \(t\) and \(a/q\) for \(a\), gives \(\sum_{n\in\mathbb Z}e(an/q)w(n/(qt))=i^jqt\,S_a\). Multiply by \(\chi(a)/q\) and sum over \(a\):
+\[
+\sum_{n\in\mathbb Z}\check\chi(n)\,w\Bigl(\frac n{qt}\Bigr)=i^jt\sum_{n\in\mathbb Z}\chi(n)\,w(nt).
+\]
+Both \(\chi\) and \(\check\chi\) have parity \(j\) (substitute \(a\mapsto-a\) in \(\check\chi(-n)\)), and so does \(w\); so both summands are even functions of \(n\). At \(n=0\), \(\chi(0)=0\) because \(q\ge2\), and \(\check\chi(0)=q^{-1}\sum_a\chi(a)=0\) by orthogonality (Chapter~\ref{ch:bg-analytic}). Hence each sum over \(\mathbb Z\) is twice the sum over \(n\ge1\). Finally \(|\check\chi(n)|\) is an average of numbers of absolute value at most \(1\).
+
+\end{proof}
+
+\meta{lem:dirichlet-theta-series-5}{proof}{-}{-}{}{---}{}
+
+\begin{corollary}\label{cor:dirichlet-theta-series-6}
+
+Let \(\chi\) be a non-principal character modulo \(q\) of parity \(j\). Then \(\bigl|\sum_{n\ge1}\chi(n)w(nt)\bigr|\le3eq\,e^{-t}\) for all \(t>0\).
+
+\end{corollary}
+
+\begin{proof}
+
+For \(t\ge1\), Lemma~\ref{lem:dirichlet-theta-series-2} gives at most \(3e^{-t}/t\le3eq\,e^{-t}\). For \(0<t<1\), Lemma~\ref{lem:dirichlet-theta-series-5} and Lemma~\ref{lem:dirichlet-theta-series-2} applied to \(\check\chi\) at the point \(1/(qt)\) give \(t\,\bigl|\sum\chi(n)w(nt)\bigr|\le3e^{-1/(qt)}\,qt\le3e^{1-t}\,qt\), since \(-1/(qt)<0<1-t\). Divide by \(t\).
+
+\end{proof}
+
+\meta{cor:dirichlet-theta-series-6}{proof}{-}{-}{}{---}{}
+
+\subsection{Proof of Theorem~\ref{thm:dirichlet-theta-series-1}}\label{sec:dirichlet-theta-series-proof-of-theorem}
+
+\emph{Part 1.} Put \(g(u)=\sum_{n\ge1}\chi(n)w(nu)\), so that the integrand is \(g(u)u^{s-1}\). By Corollary~\ref{cor:dirichlet-theta-series-6}, \(|g(u)|\le De^{-u}\) with \(D=3eq\); hence the integral \(G(s)=\int_0^\infty g(u)u^{s-1}du\) converges absolutely and locally uniformly on \(\Re s>0\), and \(G\) is holomorphic there. The function \(\Gamma_j(s)L(s,\chi)\) is also holomorphic on \(\Re s>0\), since \(L(s,\chi)\) is entire for non-principal \(\chi\). By Lemma~\ref{lem:dirichlet-theta-series-3} the two agree for \(\Re s>1\), so they agree on \(\Re s>0\) by the identity theorem.
+
+\emph{Part 2.} For primitive \(\chi\), Lemma~\ref{lem:dirichlet-theta-series-2} of the Pólya–Vinogradov inequality gives \(q\check\chi(n)=\overline\chi(n)\,\tau(\chi)\) with \(|\tau(\chi)|=\sqrt q\). Since \(w\) is real, Lemma~\ref{lem:dirichlet-theta-series-5} becomes
+\[
+\frac{\tau(\chi)}q\;\overline{g\bigl(1/(qt)\bigr)}=i^j\,t\,g(t),\qquad\text{so}\qquad q^{-1/2}\,\bigl|g\bigl(1/(qt)\bigr)\bigr|=t\,|g(t)| .
+\]
+Therefore \(|\theta_\chi(1/(qt))|=(qt)^{-1/2}|g(1/(qt))|=(qt)^{-1/2}q^{1/2}t\,|g(t)|=t^{1/2}|g(t)|=|\theta_\chi(t)|\).
+
+\emph{Part 3.} The integral converges: it is the absolute integral of Part 1 at \(s=\tfrac12\). Let \(r=q^{-1/2}\). The map \(u\mapsto1/(qu)\) is a decreasing bijection of \((0,r)\) onto \((r,\infty)\), it preserves the measure \(du/u\), and by Part 2 it preserves \(|\theta_\chi|\). Hence \(\int_0^r|\theta_\chi|\,du/u=\int_r^\infty|\theta_\chi|\,du/u\).
+
+\subsection{Examples}\label{sec:dirichlet-theta-series-examples}
+
+Take the odd character \(\chi_{-4}\) modulo \(4\), so \(j=1\) and \(\theta(u)=u^{1/2}\sum_n\chi_{-4}(n)\,nu\,e^{-\pi n^2u^2}\). Its Gauss sum is \(\tau=e(1/4)-e(3/4)=2i\), so \(q\check\chi=2i\,\chi\), and Lemma~\ref{lem:dirichlet-theta-series-5} with \(i^j=i\) gives the transformation without absolute values: \(\theta(1/(4t))=\theta(t)\). At \(t=1\) one term suffices, \(\theta(1)=e^{-\pi}-3e^{-9\pi}+\dots=0.0432139\). At \(t=\tfrac14\) the series converges slowly,
+\begin{multline*}
+\theta(\tfrac14)=\tfrac18\bigl(e^{-\pi/16}-3e^{-9\pi/16}+5e^{-25\pi/16}-7e^{-49\pi/16}+\dots\bigr)\\=0.1027156-0.0640574+0.0046136-0.0000580+\dots,
+\end{multline*}
+and four terms give \(0.0432138\), the same value. The fixed point of \(u\mapsto1/(4u)\) is \(u=q^{-1/2}=\tfrac12\), where \(\theta(\tfrac12)=0.1602954\).
+
+At \(s=1\), Part 1 reads \(\int_0^\infty\theta(u)\,u^{1/2}\,du/u=\Gamma_1(1)L(1,\chi_{-4})\). Here \(\Gamma_1(1)=\tfrac12\pi^{-1}\Gamma(1)=1/(2\pi)\) and \(L(1,\chi_{-4})=1-\tfrac13+\tfrac15-\dots=\pi/4\), so the value is \(\tfrac18\). Integrating term by term gives \(\sum_n\chi_{-4}(n)\,n\int_0^\infty ue^{-\pi n^2u^2}du=\frac1{2\pi}\sum_n\chi_{-4}(n)/n\), the same number, but the series converges only conditionally; Part 1 justifies the exchange. A numerical quadrature, using \(\theta(u)=\theta(1/(4u))\) for \(u<\tfrac12\), gives \(0.12500000\).
+
+\subsection{Role in this problem}\label{sec:dirichlet-theta-series-role-in-this-problem}
+
+All three parts are used in Steps 1 and 2 of the proof of the choice of d: avoiding the twisted zeros, which show that a zero of a twist forces a theta integral to be large; the count of bad primes that follows supplies the prime \(d\) of the one-sided criterion. For a primitive twist \(\chi\) of conductor \(q\le T^2\), Part 1 on the line \(\Re s=\tfrac12\) and Part 3 bound \(|\Gamma_j(s)L(s,\chi)|\) by twice the integral of \(|\theta_\chi(u)|\,du/u\) over \(u>1/T\), so only the theta series at \(u\ge1/T\), that is with effective length \(n\lesssim T\), enter; Lemma~\ref{lem:dirichlet-theta-series-3} with \(c=\chi\mu\) represents \(\Gamma_j/L\) by the theta series of \(\chi\mu\), whose truncation at \(u>1/T\) serves as a mollifier (Section~\ref{sec:mollifier-method}); and Lemma~\ref{lem:dirichlet-theta-series-2} gives the bounds on the line \(\Re s=2\). The functional equation is needed here only in absolute value, which is the form proved; the full functional equation of \(L(s,\chi)\), with its root number, is used only in the passage to the critical line (Chapter~\ref{ch:s-endgame}).
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Lean, compared at commit \lean{72fead10}, file \lean{Lib/Analytic/DirichletTheta.lean}: \lean{New.gaussianMonomial}, \lean{New.gaussianTheta}, \lean{New.thetaSeries}, \lean{New.gaussianMellin} (the definitions of \(w\), the sum, \(\theta_c\), \(\Gamma_j\)); \lean{New.norm_gaussianMonomial_le}, \lean{New.summable_and_norm_gaussianTheta_le}, \lean{New.norm_thetaSeries_le} (Lemma 2); \lean{New.gaussianMellin_eq}, \lean{New.mellin_gaussianTheta}, \lean{New.mellin_thetaSeries}, \lean{New.mellin_thetaSeries_moebius} (Lemma 3); \lean{New.poisson_summation_gaussianMonomial} (Lemma 4, proved from the functional equations of Mathlib's even and odd theta kernels); \lean{New.gaussianTheta_poisson_summation} (Lemma 5); \lean{New.norm_gaussianTheta_char_le} (Corollary 6); \lean{New.mellin_gaussianTheta_char}, \lean{New.hasMellin_thetaSeries_char} (Part 1); \lean{New.norm_thetaSeries_inv} (Part 2); \lean{New.integral_norm_thetaSeries_div} (Part 3). The code writes \(\Gamma_j(s)\) as half of Mathlib's \(\Gamma_{\mathbb R}(s+j)=\pi^{-(s+j)/2}\Gamma(\frac{s+j}2)\).
+\item Used in: \lean{Lib/Analytic/QuadraticTwist.lean} (\lean{New.norm_mul_mollifier_sub_le}, \lean{New.norm_gaussianMellin_mul_LFunction_le}, \lean{New.three_lines_bound_of_LFunction_eq_zero}, \lean{New.exists_pos_le_norm_gaussianMellin}).
+\item Liu, \emph{The Rhythm of Primes}, Appendix B, §B.5 and Lemma B.10 (p. 461); the proofs above follow it.
+\item Davenport 2000, Chapter 9 (the theta series of a primitive character and its transformation formula); Montgomery–Vaughan 2007, Chapter 10.
+\end{itemize}}
+
+\section{Mean squares over families of quadratic twists}\label{sec:quadratic-twist-families}
+
+\subsection{Content}\label{sec:quadratic-twist-families-content}
+
+For an odd integer \(m\ge1\) and an integer \(v\), \((v/m)\) is the Jacobi symbol (Chapter~\ref{ch:bg-analytic}). For fixed \(m\), \(v\mapsto(v/m)\) is a Dirichlet character modulo \(m\), and the symbol is multiplicative in \(m\): \((v/m)(v/m')=(v/mm')\).
+
+Fix complex coefficients \(c_n\), finitely many non-zero and supported on odd \(n\), and consider the family of sums
+\[
+S_v=\sum_nc_n\Bigl(\frac vn\Bigr),\qquad1\le v\le V .
+\]
+As \(v\) varies, the symbols \((v/n)\) for different squarefree \(n\) behave like independent random signs. The mean of \(|S_v|^2\) therefore keeps only the "diagonal", the pairs \((n,n')\) with \(nn'\) a perfect square; the other pairs cancel in the average over \(v\). This is the principle of the mean square over a \emph{family of quadratic twists}: \(S_v\) is the twist of the sequence \(c\) by a quadratic character, and the square-root cancellation comes from the average over the family, not from information on the zeros of a single L-function.
+
+\begin{proposition}\label{prop:quadratic-twist-families-1}
+
+Let \(V\ge1\) and let \(c_n\) be as above. Then
+\[
+\sum_{1\le v\le V}|S_v|^2\le V\sum_{nn'=\square}|c_nc_{n'}|+2\sum_{nn'\ne\square}|c_nc_{n'}|\sqrt{nn'}\,\bigl(1+\log nn'\bigr),
+\]
+the sums running over ordered pairs. In particular, if \(c_n=0\) for \(n>Z\), the second term is at most \(2Z(1+2\log Z)\bigl(\sum_n|c_n|\bigr)^2\).
+
+\end{proposition}
+
+So the mean of \(|S_v|^2\) over \(v\le V\) is at most the diagonal sum plus \(O\bigl(V^{-1}Z\log Z(\sum|c_n|)^2\bigr)\). If \(|c_n|\asymp1\) for the odd \(n\le Z\), then \(\sum|c_n|\asymp Z\) and the diagonal sum is at least \(\sum|c_n|^2\gg Z\), so the error is \(O(Z^3\log Z/V)\) and its ratio to the diagonal is \(O(Z^2\log Z/V)\): the error is small against the diagonal once \(V\) is large compared with \(Z^2\log Z\).
+
+\meta{prop:quadratic-twist-families-1}{proof}{-}{-}{}{---}{}
+
+\begin{lemma}\label{lem:quadratic-twist-families-2}
+
+If \(m\) is odd and not a perfect square, \(v\mapsto(v/m)\) is a non-principal character modulo \(m\).
+
+\end{lemma}
+
+\begin{proof}
+
+Write \(m=k^2a\) with \(a>1\) squarefree, and let \(p\) be a prime factor of \(a\). By the Chinese remainder theorem choose \(v\) prime to \(m\), a quadratic non-residue modulo \(p\), and \(\equiv1\) modulo every other prime factor of \(m\). Then \((v/m)=(v/k)^2(v/p)(v/(a/p))=1\cdot(-1)\cdot1=-1\).
+
+\end{proof}
+
+\meta{lem:quadratic-twist-families-2}{proof}{-}{-}{}{---}{}
+
+\begin{proof}[Proof of Proposition~\ref{prop:quadratic-twist-families-1}]
+
+Expanding the square and using multiplicativity in the lower entry,
+\[
+\sum_{v\le V}|S_v|^2=\sum_{n,n'}c_n\overline{c_{n'}}\sum_{v\le V}\Bigl(\frac v{nn'}\Bigr).
+\]
+If \(nn'=k^2\), then \((v/k^2)=(v/k)^2\in\{0,1\}\), and the inner sum is at most \(V\). Otherwise, by Lemma~\ref{lem:quadratic-twist-families-2} and the Pólya–Vinogradov inequality, the inner sum is at most \(2\sqrt{nn'}(1+\log nn')\) in absolute value. For \(n,n'\le Z\) this is at most \(2Z(1+2\log Z)\), and \(\sum_{n,n'}|c_nc_{n'}|=(\sum|c_n|)^2\).
+
+Over a set of primes \(q\) instead of all integers \(v\), as in the classical applications, the off-diagonal terms become sums \(\sum_q(s/q)\) over primes, which quadratic reciprocity turns into the prime number theorem in progressions (Chapter~\ref{ch:o-bg-fields}); the sharp form for odd squarefree moduli is the large sieve for real characters. Summing over all \(v\) avoids both: the off-diagonal terms are single character sums.
+
+\end{proof}
+
+\subsection{Examples}\label{sec:quadratic-twist-families-examples}
+
+Take \(c_1=c_3=c_5=c_7=1\), so \(S_v=1+(v/3)+(v/5)+(v/7)\). The products \(nn'\) of distinct indices are \(3,5,7,15,21,35\), none a square, so the diagonal consists of the four pairs \(n=n'\), with inner sums \(\#\{v\le V:\gcd(v,n)=1\}\).
+
+For \(V=105=3\cdot5\cdot7\) every off-diagonal inner sum runs over whole periods of a non-principal character and vanishes. The diagonal gives \(105+70+84+90=349\), so \(\sum_{v\le105}|S_v|^2=349\) exactly: the mean of \(|S_v|^2\) is \(3.32\), close to the number \(4\) of diagonal pairs.
+
+For \(V=20\) the diagonal gives \(20+14+16+18=68\). Of the off-diagonal sums only \(\sum_{v\le20}(v/15)=3\) and \(\sum_{v\le20}(v/35)=4\) are non-zero, each counted twice, so \(\sum_{v\le20}|S_v|^2=68+14=82\). Proposition~\ref{prop:quadratic-twist-families-1} gives \(80+308=388\); for sums this short the Pólya–Vinogradov bound is far from the truth.
+
+The family used in the proof of the choice of d: avoiding the twisted zeros has the symbol upside down, \((-v/n)\), and contains the quadratic twists \((n/d)\) by primes \(d\equiv7\pmod8\): for odd \(n\), reciprocity gives \((-d/n)=(n/d)\). For \(d=7\): \((-7/3)=(2/3)=-1=(3/7)\), and \((-7/5)=(3/5)=-1=(5/7)\).
+
+\subsection{Role in this problem}\label{sec:quadratic-twist-families-role-in-this-problem}
+
+The mean square is used once, in a smoothed variant, in Step 3 of the proof of the choice of d: avoiding the twisted zeros. There it bounds, on average over \(v\), the theta integrals that a zero of a twist forces to be large, so that few primes \(d\) are bad and one of the others is the prime \(d\) that the one-sided criterion needs. In that step \(|\alpha_n|\le1\), \(n^\circ\) is the odd part of \(n\), and the sums are the theta series \(\theta_v(u)=u^{1/2}\sum_n\alpha_n(-v/n^\circ)\,w(nu)\) (Section~\ref{sec:dirichlet-theta-series}), for all integers \(1\le v\le T^2\). The theorem proved there is
+\[
+\sum_{1\le v\le T^2}|\theta_v(u)|^2\ll_\delta T^2u^{-2\delta}\qquad(u\ge1/T,\ \delta>0),
+\]
+by the proof of Proposition~\ref{prop:quadratic-twist-families-1}: the diagonal is now the pairs with \((nn')^\circ\) a square, that is \(nn'\) or \(2nn'\) a square, bounded trivially; the other pairs are bounded by the Pólya–Vinogradov inequality. The weight \(w(nu)\) cuts the sum smoothly at \(n\approx1/u\le T\), the square root of the range of \(v\). The smooth cut-off takes the place of a condition on \(V\): the off-diagonal pairs contribute \(O_\delta(u^{-2-2\delta})\), which is \(O_\delta(T^2u^{-2\delta})\) since \(u\ge1/T\), the order of the bound for the diagonal. The prime \(d\) enters through reciprocity, \((n/d)=(-d/n^\circ)\) for \(d\equiv7\pmod8\); since every term is non-negative, the sum over the primes \(d\le T^2\) is bounded by the sum over all \(v\), so neither primes in progressions nor a large sieve is needed.
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Heath-Brown 1995 (the large sieve for real characters with odd squarefree moduli, mentioned after Proposition 1); Jutila 1975 (mean values of Dirichlet polynomials with real characters).
+\item Used in: \lean{Lib/Analytic/QuadraticTwist.lean} at commit \lean{72fead10}: \lean{New.dirichletCharacter_jacobiSym_ne_one} (Lemma 2), \lean{New.norm_sum_jacobiSym_le}, \lean{New.norm_sum_jacobiSym_ordCompl_le}, \lean{New.exists_summable_mul_norm_sum_jacobiSym_le}, \lean{New.sum_sq_thetaSeries_jacobiSym_le} (the smoothed mean square, whose docstring calls it a form of an estimate of Elliott that replaces Heath-Brown's quadratic large sieve), \lean{New.sum_integral_norm_thetaSeries_div_le}, \lean{New.sum_thetaTailIntegral_le}, \lean{New.legendreSym_eq_jacobiSym_ordCompl} (reciprocity).
+\item Liu, \emph{The Rhythm of Primes}, Appendix B, Lemma B.13, Theorem B.14 and Corollary B.15 (pp. 462–463).
+\end{itemize}}
+
+\section{Mollifiers and zero detection}\label{sec:mollifier-method}
+
+\subsection{Content}\label{sec:mollifier-method-content}
+
+Let \(\chi\) be a Dirichlet character. A \emph{mollifier} is a truncation of \(1/L(s,\chi)=\sum\mu(n)\chi(n)n^{-s}\),
+\[
+M_Y(s,\chi)=\sum_{d\le Y}\mu(d)\chi(d)d^{-s}.
+\]
+Multiplied by a truncation of \(L(s,\chi)\), it gives a Dirichlet series equal to \(1\) at \(n=1\), zero for \(1<n\le Y\), with the remaining coefficients only at \(n>Y\).
+
+\begin{proposition}[the mollifier identity]\label{prop:mollifier-method-1}
+
+Let \(1\le Y\le N\). Then
+\[
+\Bigl(\sum_{n\le N}\chi(n)n^{-s}\Bigr)M_Y(s,\chi)=1+\sum_{Y<n\le YN}a(n)\chi(n)n^{-s},\qquad a(n)=\sum_{\substack{d\mid n,\ d\le Y\\ n/d\le N}}\mu(d),
+\]
+and \(|a(n)|\le\tau(n)\), the number of divisors of \(n\).
+
+\end{proposition}
+
+\meta{prop:mollifier-method-1}{proof}{-}{-}{}{---}{}
+
+\begin{proposition}[the divisor bound]\label{prop:mollifier-method-2}
+
+For every \(\delta>0\) there is \(C_\delta\) with \(\tau(n)\le C_\delta n^\delta\) for all \(n\ge1\). One may take
+\[
+C_\delta=\prod_{p<2^{1/\delta}}\ \max_{a\ge0}\frac{a+1}{p^{a\delta}} .
+\]
+
+\end{proposition}
+
+\meta{prop:mollifier-method-2}{proof}{-}{-}{}{---}{}
+
+\begin{proposition}[zero detection]\label{prop:mollifier-method-3}
+
+Let \(\chi\) be a non-principal character modulo \(f\ge2\), \(L(\rho,\chi)=0\) and \(\Re \rho=\beta>\tfrac12\). Then
+\[
+\Bigl|\sum_{Y<n\le YN}a(n)\chi(n)n^{-\rho}\Bigr|\ge1-f\Bigl(1+\frac{|\rho|}\beta\Bigr)N^{-\beta}\sum_{d\le Y}d^{-\beta} .
+\]
+When \(N\) is large relative to \(f\), \(1+|\rho|\) and \(Y\), the right side is at least \(\tfrac12\); since \(\beta>\tfrac12\), \(N\ge(4f(1+|\rho|)Y)^2\) suffices. Splitting \((Y,YN]\) into \(J\) dyadic intervals \((U,2U]\), the sum over at least one of them has absolute value at least \(1/(2J)\).
+
+\end{proposition}
+
+So "\(L(s,\chi)\) has a zero at \(\rho\)" becomes "some Dirichlet polynomial of moderate length is not small at \(\rho\)", and the latter can be counted for many characters at once. This is the starting point of the zero-density method by large values of Dirichlet polynomials (Chapter~\ref{ch:p-known}).
+
+\meta{prop:mollifier-method-3}{proof}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:mollifier-method-proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:mollifier-method-1}]
+
+In the product, the coefficient of \(n^{-s}\) is \(\chi(n)\) times the sum of \(\mu(d)\) over \(d\mid n\) with \(d\le Y\) and \(n/d\le N\), since \(\chi\) is completely multiplicative. For \(n\le Y\) every divisor \(d\) of \(n\) has \(d\le Y\) and \(n/d\le n\le Y\le N\), so \(a(n)=\sum_{d\mid n}\mu(d)\), which is \(1\) for \(n=1\) and \(0\) for \(n>1\). The product has \(n\le YN\). Finally \(|a(n)|\) is at most the number of divisors of \(n\).
+
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:mollifier-method-2}]
+
+\(\tau(n)n^{-\delta}=\prod_{p^a\Vert n}(a+1)p^{-a\delta}\). If \(p\ge2^{1/\delta}\), then \(p^{a\delta}\ge2^a\ge a+1\) and the factor is at most \(1\); each of the finitely many other primes contributes at most the maximum over \(a\), which is finite because \((a+1)p^{-a\delta}\to0\).
+
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:mollifier-method-3}]
+
+As \(\chi\) is non-principal, \(\sum\chi(n)n^{-s}\) converges to \(L(s,\chi)\) on \(\Re s>0\), so \(\sum_{n\le N}\chi(n)n^{-\rho}=-\sum_{n>N}\chi(n)n^{-\rho}\). The partial sums \(A(t)=\sum_{n\le t}\chi(n)\) satisfy \(|A(t)|\le f\), since the sum of \(\chi\) over a full period vanishes, and summation by parts gives
+\[
+\Bigl|\sum_{n>N}\chi(n)n^{-\rho}\Bigr|=\Bigl|-A(N)N^{-\rho}+\rho\int_N^\infty A(t)t^{-\rho-1}\,dt\Bigr|\le fN^{-\beta}\Bigl(1+\frac{|\rho|}\beta\Bigr).
+\]
+Take \(s=\rho\) in Proposition~\ref{prop:mollifier-method-1}: the first factor on the left is minus this tail, and \(|M_Y(\rho,\chi)|\le\sum_{d\le Y}d^{-\beta}\); rearranging gives the claim.
+
+\end{proof}
+
+\subsection{Example}\label{sec:mollifier-method-example}
+
+\(\chi=1\), \(Y=2\), \(N=3\):
+\[
+(1+2^{-s}+3^{-s})(1-2^{-s})=1+3^{-s}-4^{-s}-6^{-s}.
+\]
+By the formula, \(a(2)=\mu(1)+\mu(2)=0\); \(a(3)=\mu(1)=1\) (\(d=3>Y\)); \(a(4)=\mu(2)=-1\) (for \(d=1\), \(4/1>N\)); \(a(6)=\mu(2)=-1\); \(a(5)=0\). This agrees with the direct expansion, and the coefficients with \(1<n\le Y\) vanish.
+
+The divisor bound with \(\delta=\tfrac14\): the maxima at \(p=2,3,5,7,11,13\) are \(6/2^{5/4}\approx2.523\), \(4/3^{3/4}\approx1.755\), \(3/5^{1/2}\approx1.342\), \(2/7^{1/4}\approx1.230\), \(2/11^{1/4}\approx1.098\) and \(2/13^{1/4}\approx1.053\), with product \(C_{1/4}\approx8.447\). It is attained at \(n=2^5\cdot3^3\cdot5^2\cdot7\cdot11\cdot13=21{,}621{,}600\): \(\tau(n)=576\) and \(n^{1/4}\approx68.19\).
+
+\subsection{Role in this problem}\label{sec:mollifier-method-role-in-this-problem}
+
+The route uses the mollifier once, in a smoothed form, in Step 2 of the proof of the choice of d: avoiding the twisted zeros: there it shows that a zero of a twist \(L(s,\psi\chi_d)\) in a box to the right of \(\Re s=\tfrac12\) forces a theta integral to be large, and the resulting count of bad primes gives the prime \(d\) that the one-sided criterion needs. For a primitive character \(\chi\) of parity \(j\) and a parameter \(T\ge1\), the Dirichlet polynomial \(M_Y\) is replaced by the theta series of \(\chi\mu\) (Section~\ref{sec:dirichlet-theta-series}) cut at \(u>1/T\):
+\[
+\mathcal M(s)=\int_{1/T}^\infty\theta_{\chi\mu}(u)\,u^{s-1/2}\,\frac{du}u=\sum_{n\ge1}\mu(n)\chi(n)\,n^{-s}\int_{n/T}^\infty w(z)\,z^s\,\frac{dz}z,\qquad w(z)=z^je^{-\pi z^2}.
+\]
+The \(n\)-th coefficient is close to \(\Gamma_j(s)\mu(n)\chi(n)\) for \(n\) much smaller than \(T\) and decays like \(e^{-\pi n^2/T^2}\) beyond, so \(\mathcal M\) is a mollifier of length about \(T\) with a smooth cut-off, an approximation to \(\Gamma_j(s)/L(s,\chi)\). Proposition~\ref{prop:mollifier-method-1} becomes the identity \(\Gamma_jL\mathcal M-\Gamma_j^2=\Gamma_jL\,(\mathcal M-\Gamma_j/L)\), in which \(\Gamma_j/L-\mathcal M\) is the same integral over \(u<1/T\), at most \(3/T\) on the line \(\Re s=2\). Proposition~\ref{prop:mollifier-method-3} is replaced by the three-lines theorem: at a zero \(\rho\) of \(L(s,\chi)\) the function \(\Gamma_jL\mathcal M-\Gamma_j^2\) equals \(-\Gamma_j(\rho)^2\), which is not small, while on \(\Re s=\tfrac12\) it is bounded by the integrals of \(|\theta_\chi|\) and \(|\theta_{\chi\mu}|\) over \(u>1/T\); so a zero forces these integrals to be large. Their sum over the family of twists is then bounded by a mean square (Section~\ref{sec:quadratic-twist-families}), not by large values of Dirichlet polynomials. Proposition~\ref{prop:mollifier-method-2} is not used; the only bound for the number of divisors in that proof is \(\tau(r)\le2\sqrt r\), in the Pólya–Vinogradov inequality.
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Montgomery 1971 (mollifiers and zero detection; the zero-density method that starts from Proposition 3); Iwaniec–Kowalski 2004; Hardy–Wright 2008 (the bound for the divisor function).
+\item Used in: \lean{Lib/Analytic/QuadraticTwist.lean} at commit \lean{72fead10}: \lean{New.mollifier} (the smoothed mollifier \(\mathcal M\)), \lean{New.thetaTailIntegral}, \lean{New.mollifier_differentiableOn_and_bounded}, \lean{New.norm_mul_mollifier_sub_le} (the bound \(9/T\) for \(\Gamma_jL\mathcal M-\Gamma_j^2\) on \(\Re s=2\)), \lean{New.norm_mollifier_le}, \lean{New.three_lines_bound_of_LFunction_eq_zero}, \lean{New.eventually_rpow_lt_thetaTailIntegral}.
+\item Liu, \emph{The Rhythm of Primes}, Appendix B, §B.6, Lemma B.11 and Proposition B.12 (p. 462).
+\end{itemize}}
+
+\Concepts{polya-vinogradov,dirichlet-theta-series,quadratic-twist-families,mollifier-method}
