@@ -1409,13 +1409,20 @@ papers:
   authors: Yutian Li
   title: 'Alpöge''s proof of the generalized Riemann hypothesis for Dirichlet L-functions: a detailed exposition'
   date: '2026-11-29'
-  venue: 660 页；Hexagon 2611.01264v1；本书对照的提交 7aec823f
+  venue: 665 页；Hexagon 2611.01264v1；本书对照的提交 7aec823f；本站托管 Hexagon v1 的原样副本
   url: https://hexagonmath.org/2611.01264v1
   guide: true
   covers: 另一条推导：改了参数（log b ≍ (log x)⁶）、误差的大小与最终的界；引用的声明与行号可当作按主题查代码的索引。
   license: CC BY 4.0
   license_url: https://creativecommons.org/licenses/by/4.0/
-  note: 不是这个版本的讲解：更强的界没有代码支持，只在“核心思路”里作为未核实的延伸提到；引用的 339 个声明与 1,843 个行号全部核对无误。只链接。
+  file: li-exposition-2611.01264v1.pdf
+  pdf_url: https://hexagonmath.org/pdf/2611.01264v1
+  version: 2611.01264v1
+  bytes: 4678573
+  sha256: b0c00c1f9d727d8a69458da3d3f9c46ad390d2d77199f5ad376ee9d9e986968b
+  attribution: 'Yutian Li, Alpöge''s proof of the generalized Riemann hypothesis for Dirichlet L-functions: a detailed exposition, Hexagon 2611.01264v1 (2026), CC BY 4.0'
+  changes: 原样托管，未作改动
+  note: 不是这个版本的讲解：更强的界没有代码支持，只在“核心思路”里作为未核实的延伸提到；引用的 339 个声明与 1,843 个行号全部核对无误。本站托管 Hexagon v1 的原样副本。
   checked: direct
 - id: paper-adriazola-route
   group: guides

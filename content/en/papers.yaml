@@ -137,7 +137,7 @@ venues:
   paper-liu-rhythm: 497 pages; Zenodo 10.5281/zenodo.24593828, version 1.0.0; repository AlienMuse/the-rhythm-of-primes at commit 6baeb541; the site hosts an unchanged copy
   paper-rubinstein-outline: 48 pages; Hexagon 2611.01258v2 (version 1.5.6); the site hosts an unchanged copy; the newer version 1.5.7 states no licence and is only linked
   paper-nelson-workbook: Exercise sheets (org and tex); repository ultronozm/grh-workbook at commit 4eee051b
-  paper-li-exposition: 660 pages; Hexagon 2611.01264v1; commit 7aec823f compared here
+  paper-li-exposition: 665 pages; Hexagon 2611.01264v1; commit 7aec823f compared here; the site hosts an unchanged copy of Hexagon v1
   repo-grh-lean: lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207; grh/ is the readable edition (803 files), grh-compact/ the compact one; Lean v4.35.0; Apache-2.0
 titles:
   alpoge-remark: Announcement (4 pages, untitled), remark.pdf
@@ -324,7 +324,7 @@ notes:
   paper-liu-rhythm: 'A complete text written for the grh/ readable edition (72fead10), the main line of this book; its top-level chain agrees with the code item by item. Limits: Parts II–VI are often only outlines; two statements each omit a hypothesis; the notation for β_ℓ and N is inconsistent; the Chowla–Selberg constant is not derived; single author, drafted with AI help, not reviewed.'
   paper-rubinstein-outline: 'First reading: the best text for the overall picture; the reduction and the derivation of the main inequality are complete step by step, and a review found no error. One misattribution: the m² step of the auxiliary forms is called the factorisation of the chain (in the code the chain factors into m(m−1)/2 pairwise ratios).'
   paper-nelson-workbook: Statements closest to the code (10 of 12 sampled verbatim); its toy models feed examples and computations; its list of inputs taken as given marks what no text proves. Linked only.
-  paper-li-exposition: 'Not an exposition of this version: its stronger bound has no support in the code and is mentioned only as an unchecked extension in the key ideas; all 339 declarations and 1,843 line numbers it cites check out. Linked only.'
+  paper-li-exposition: 'Not an exposition of this version: its stronger bound has no support in the code and is mentioned only as an unchecked extension in the key ideas; all 339 declarations and 1,843 line numbers it cites check out. The site hosts an unchanged copy of Hexagon v1.'
   repo-grh-lean: 'The code this book explains: the original archive compressed into a compact edition (about 76,000 lines) and expanded again into the readable grh/ (about 300,000 lines); the repository calls itself a research artifact, not maintained.'
 covers:
   paper-adriazola-route: The five-step route of the original archive and its four load-bearing points.

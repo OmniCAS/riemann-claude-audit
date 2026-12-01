@@ -7,4 +7,5 @@ dist/
 public/papers/*.pdf
 !public/papers/the-rhythm-of-primes.pdf
 !public/papers/rubinstein-outline-2611.01258v2.pdf
+!public/papers/li-exposition-2611.01264v1.pdf
 __pycache__/

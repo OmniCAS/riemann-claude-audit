@@ -15395,5 +15395,9 @@
  "paper-rubinstein-outline": {
   "pages": 48,
   "labels": {}
+ },
+ "paper-li-exposition": {
+  "pages": 665,
+  "labels": {}
  }
 }
