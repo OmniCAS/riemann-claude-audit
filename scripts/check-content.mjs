@@ -216,7 +216,7 @@ const papersData = yaml.load(fs.readFileSync(path.join(contentDir, "papers.yaml"
 const papers = papersData.papers;
 const paperIndex = JSON.parse(fs.readFileSync(path.join(contentDir, "paper-index.json"), "utf8"));
 const paperIds = new Set();
-const GROUPS = ["claim", "verification", "discussion", "news", "guides", "classical", "other"];
+const GROUPS = ["book", "claim", "verification", "discussion", "news", "guides", "classical", "other"];
 const TYPES = ["announcement", "archive", "paper", "repository", "record", "tool", "zulip-thread", "zulip-message", "blog", "news", "forum", "social", "page", "software", "book", "article"];
 const englishPapers = yaml.load(fs.readFileSync(path.join(contentDir, "en", "papers.yaml"), "utf8")) ?? {};
 for (const p of papers) {

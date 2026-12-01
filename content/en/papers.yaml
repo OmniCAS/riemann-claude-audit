@@ -3,6 +3,8 @@
 # coverage of the guides (`covers`) and dates (`dates`) of content/papers.yaml. Missing ones fall
 # back to the text of content/papers.yaml.
 venues:
+  book-manuscript: "The PDF manuscript, compiled from paper/main.tex in this repository"
+  book-design: "A short PDF paper, compiled from paper/design/design.tex in this repository"
   alpoge-remark: "2026-11-20; downloaded by us on 2026-11-22, etag e447a79e04d634f9391306d44d3f1561; linked only, no copy of the PDF on the site"
   alpoge-lean-archive: "Parts https://alpo.ge/lean.tar.gz.part01 … part14; all timestamps in the tar are epoch 0"
   repo-mirror-original: "2026-11-22 · repository"
@@ -134,6 +136,8 @@ venues:
   paper-ye-zenodo: "2026-11-21 (v1.0) · manuscript"
   paper-hexagon-deligne: "2026-11-21 (v1) · preprint"
 titles:
+  book-manuscript: "The Alpöge–Claude route to the Riemann Hypothesis: a book for human readers (manuscript)"
+  book-design: "The design of the route: lattices, theta lifts and the exponent one half (for specialists)"
   alpoge-remark: "Announcement (4 pages, untitled), remark.pdf"
   alpoge-lean-archive: "Lean 4 source lean.tar.gz (14 concatenated parts)"
   verify-tezewski-checkers: "Summary of independent checkers (Zulip message)"
@@ -185,6 +189,8 @@ titles:
   data-ai-informalizations: "AI-generated informalisations (collection)"
   alpoge-unreleased-text: "The text of about 250,000 pages mentioned in the announcement (unreleased)"
 notes:
+  book-manuscript: "The PDF manuscript of this book: the same main line as the website, written chapter by chapter as one continuous text."
+  book-design: "A short paper for specialists: why the route is designed as it is, and how its parts fit together."
   alpoge-remark: "Four pages: claims a proof of RH, found working with Claude, extended to GRH for Dirichlet L-functions; only the Lean code is released, no written proof; pages 3–4 give a 20-step timeline of the discovery."
   alpoge-lean-archive: "Fourteen concatenated parts: 175,187 .lean files, about 17.4 million lines, Lean and Mathlib v4.33.1; no comments, no licence, no commit identifier."
   repo-mirror-original: "A frozen copy of the original source plus Challenge.lean; its CI only builds and exports the challenge and says downloaded build files do not verify the proof."
@@ -333,6 +339,8 @@ covers:
   paper-mergen-guide: "A popular overview."
   data-ai-informalizations: "Bulk informalisation; coverage unknown or self-reported."
 dates:
+  book-manuscript: "updated with the book"
+  book-design: "updated with the book"
   verify-mit-sutherland: "from 2026-11-20; last update 2026-11-22 16:20 UTC"
   verify-naskrecki-riemann-rev: "from 2026-11-20"
   verify-riemannhypothesisclaude-log: "from 2026-11-21"

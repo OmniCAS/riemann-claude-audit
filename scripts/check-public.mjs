@@ -60,6 +60,17 @@ const HOSTABLE = new Map([
 for (const paper of allPapers) {
   if (!paper.file) continue;
   if (!paper.license) throw Error('content/papers.yaml: ' + paper.id + ' has a local file but no license');
+  // This book's own PDFs (`own: true`, `source`: a path in this repository, copied at build time by
+  // scripts/copy-book-papers.mjs) are the site's own work and change with the book: no redistributable
+  // licence, hash or commit is required, but the source must exist and the attribution and licence
+  // fields must be filled in.
+  if (paper.own) {
+    if (!paper.source) throw Error('content/papers.yaml: ' + paper.id + ' is own work and needs source (a path in this repository)');
+    if (!fs.existsSync(path.join(root, paper.source))) throw Error('content/papers.yaml: ' + paper.id + ': the source ' + paper.source + ' does not exist');
+    for (const key of ['attribution', 'license', 'url']) if (!paper[key]) throw Error('content/papers.yaml: ' + paper.id + ' is hosted and needs ' + key);
+    continue;
+  }
+  if (paper.source) throw Error('content/papers.yaml: ' + paper.id + ': only own work (own: true) is copied from a source in this repository');
   if (!HOSTABLE.has(paper.license)) throw Error('content/papers.yaml: ' + paper.id + ': the licence ' + paper.license + ' is not on the allow-list of scripts/check-public.mjs');
   const expected = HOSTABLE.get(paper.license);
   if (!paper.license_url || (expected && paper.license_url !== expected)) throw Error('content/papers.yaml: ' + paper.id + ' needs license_url' + (expected ? ' ' + expected : ''));

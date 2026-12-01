@@ -5,7 +5,7 @@
 #   id, group, type, cite (prefixes used in the `sources` of content/registry.yaml, longest match
 #   first, either language), authors, title, date, venue (publication note), url, note (one line),
 #   checked (direct = read by us; indirect = relayed; unread).
-#   group: claim (the claim itself) / verification (records and tools) / discussion (community
+#   group: book (this book's own PDFs, see below) / claim (the claim itself) / verification (records and tools) / discussion (community
 #     discussion) / news (news and commentary) / guides (reconstructions and guides) / other (other
 #     attempts and texts that are not guides to this development) / classical (classical literature).
 #   guide: true marks a reading guide that is not the main-line paper; `covers` says which part of
@@ -19,6 +19,46 @@
 mainline: paper-adriazola-route
 
 papers:
+
+  # ---------------------------------------------------------------- book
+  # This book's own PDFs (own: true). `source` is the path in this repository;
+  # scripts/copy-book-papers.mjs copies it to public/papers/<file> at the start of `npm run build` and
+  # `npm run dev`. The PDFs change with the book, so there is no sha256 or commit; scripts/check-public.mjs
+  # checks the source, the attribution and the licence field instead. Licence for now: all rights
+  # reserved ("all-rights-reserved"), until the owner chooses an open licence.
+  - id: book-manuscript
+    group: "book"
+    type: "book"
+    cite: ["总稿", "Manuscript"]
+    authors: "OmniCAS/riemann-claude-audit"
+    title: "黎曼猜想的 Alpöge–Claude 路线：写给人读的书（总稿）"
+    date: "随书更新"
+    venue: "PDF 总稿，由仓库中的 paper/main.tex 编译"
+    url: "https://github.com/OmniCAS/riemann-claude-audit/tree/main/paper"
+    source: "paper/main.pdf"
+    file: "book-manuscript.pdf"
+    own: true
+    license: "all-rights-reserved"
+    attribution: "本书作者（OmniCAS/riemann-claude-audit）"
+    note: "本书的 PDF 总稿：与网站同一条主线，按章写成连续的文本。"
+    checked: "direct"
+
+  - id: book-design
+    group: "book"
+    type: "paper"
+    cite: ["专家短文", "Design paper"]
+    authors: "OmniCAS/riemann-claude-audit"
+    title: "路线的设计：格、theta 提升与指数二分之一（专家短文）"
+    date: "随书更新"
+    venue: "PDF 短文，由仓库中的 paper/design/design.tex 编译"
+    url: "https://github.com/OmniCAS/riemann-claude-audit/tree/main/paper/design"
+    source: "paper/design/design.pdf"
+    file: "book-design.pdf"
+    own: true
+    license: "all-rights-reserved"
+    attribution: "本书作者（OmniCAS/riemann-claude-audit）"
+    note: "给专家的短文：路线为什么这样设计，各部分如何咬合。"
+    checked: "direct"
 
   # ---------------------------------------------------------------- claim
   - id: alpoge-remark
