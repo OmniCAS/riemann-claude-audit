@@ -23,11 +23,13 @@ The index and covolume of [[main-inequality]], and Theorem C, are relative to th
 
 ## Proof
 
-The proof uses the following, recalled from [[algebraic-modular-forms]]. For forms \(\varphi,\varphi'\) of level \(K\),
+**Lemma 0 (classical).** For algebraic modular forms \(\varphi,\varphi'\) of level \(K\),
 \[
 \langle\varphi,\varphi'\rangle=\sum_c\frac{\varphi(g_c)^*G_W\varphi'(g_c)}{\#\operatorname{St}_c},\qquad\|\varphi\|_\sigma^2=\sum_c\frac{\|\sigma(\varphi(g_c))\|_{G_W}^2}{\#\operatorname{St}_c},
 \]
 where \(\operatorname{St}_c=G(\mathbb Q)\cap g_cKg_c^{-1}\) is a finite group; and the Gram matrix \(G_W\) of the Weyl module is integral, positive definite and contravariant: \(\rho(A^{\mathsf T})^{\mathsf T}G_W=G_W\rho(A)\) for every invertible matrix \(A\).
+
+The formula for the inner product, with the weights \(1/\#\operatorname{St}_c\), is the standard inner product on algebraic modular forms; the properties of \(G_W\) are those of the contravariant form on the integral Weyl module. Both are classical and are not proved in this book (Sources).
 
 **Lemma 1** (of Minkowski's type). For every \(m\)-fold twist \(\xi\) and every \(g\in G(\mathbb A_f)\), the group \(G(\mathbb Q)\cap gK_\xi g^{-1}\) is trivial.
 
@@ -53,6 +55,7 @@ and the left side lies in \(\mathcal O_\iota\), as \(G_W\) is integral. Summing 
 
 ## Sources
 
+- Lemma 0: B. H. Gross, *Algebraic modular forms*, Israel J. Math. 113 (1999), for the inner product on forms of level \(K\) with the weights \(1/\#\operatorname{St}_c\); J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003), Part II, Chapter 8, for the contravariant form on the Weyl module and its integral form.
 - Lean, commit `72fead10`: `New.Data.targetLattice` (the definition; its fields `norm_inner_le_one` and `inner_eq` are (a)), `New.Data.mem_integralVectors_targetLattice` ((b)), `New.Data.normSqAt_targetLattice` ((c)), `New.Data.volume_targetLattice` and `New.Data.injective_lift_targetLattice` (the input), in `New/Reduction/IntegralTargetForms.lean`. Lemma 1: `New.Data.classAut_lastResidueLevel_eq_bot`, through `New.Data.levelOf_lastResidueLevel_le_chosenLevel` and `New.Data.classAut_eq_bot_of_le_chosenLevel` (`New/UpperBound/Objects/LiftChains.lean`), which apply `New.Variety.classAut_eq_bot` and `New.Variety.eq_one_of_reduceAt_eq_one` (`Lib/Shimura/HeckeTower/HeckeData.lean`). The code asks that the norms of the places multiply to more than \((2n)^{[E:\mathbb Q]}\), and checks \((8n_m)^2<p_0\), which covers ranks up to \(4n_m\); the rank of \(Y_m\) is at most \(n_m\) (`New.Data.card_Y_le`), and the chosen places above \(p_0\) are \(f\) in number (`New.Data.card_chosenPlace`). Like the proof above, the code uses that \(\gamma\) is unitary for a definite form, not that it has finite order. Integrality and coordinates: `New.LevelPlaces.LevelForm.integralForms`, `New.LevelPlaces.LevelForm.norm_nsmul_inner_le_one`, `New.gramForm_mem_embValRing`, `New.LevelPlaces.LevelForm.inner_eq_valueCoord`, `New.LevelPlaces.LevelForm.normSqAt_eq_re_valueCoord`, `New.LevelPlaces.LevelForm.posDef_valueMetric` (`Lib/Adelic/AutomorphicForms/PAdicGauge.lean`). The input: `New.Data.lowerChainAtLevel_injective` (`New/Determinant/Chain/ChainNorms.lean`), which derives the injectivity of \(\Theta_\xi\) from that of the chain of lifts, and `New.Data.chainDeterminant_pos` (`New/Determinant/Chain/NormOfChain.lean`). The structure of a twisted lattice: `New.TwistedLattice` (`New/Reduction/Lattices/TwistedLattice.lean`). The statements were compared with these declarations.
 - Liu, *The Rhythm of Primes*, §20.4 (p. 141), Proposition 20.6 and its proof; this page follows it. Lemma 1 is Lemma 16.3 (Minkowski for definite unitary groups, p. 91), applied as in the proof of Proposition 16.2. The definition of a twisted lattice: §7.3, Definition 7.7 (p. 26). The beginning of §9.2 summarises the target and the twists.
 - Lemma 1 is a unitary form of Minkowski's lemma of 1887 on finite subgroups of \(\mathrm{GL}_n(\mathbb Z)\) and its extensions to number fields ([[minkowski-finite-subgroups]]).

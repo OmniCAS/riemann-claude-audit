@@ -23,11 +23,13 @@
 
 ## 证明
 
-证明用到以下事实，取自[[algebraic-modular-forms]]。对层为\(K\)的形式\(\varphi,\varphi'\)，
+**引理 0（经典）。** 对层为\(K\)的代数模形式\(\varphi,\varphi'\)，
 \[
 \langle\varphi,\varphi'\rangle=\sum_c\frac{\varphi(g_c)^*G_W\varphi'(g_c)}{\#\operatorname{St}_c},\qquad\|\varphi\|_\sigma^2=\sum_c\frac{\|\sigma(\varphi(g_c))\|_{G_W}^2}{\#\operatorname{St}_c},
 \]
 其中\(\operatorname{St}_c=G(\mathbb Q)\cap g_cKg_c^{-1}\)是有限群；Weyl 模的 Gram 矩阵\(G_W\)是整的、正定的，并且是反变的：对每个可逆矩阵\(A\)，\(\rho(A^{\mathsf T})^{\mathsf T}G_W=G_W\rho(A)\)。
+
+带权\(1/\#\operatorname{St}_c\)的内积公式是代数模形式上的标准内积；\(G_W\)的这些性质是整 Weyl 模上反变型的性质。两者都是经典结果，本书不证明（见出处）。
 
 **引理 1**（Minkowski 型）。对每个\(m\)重扭\(\xi\)与每个\(g\in G(\mathbb A_f)\)，群\(G(\mathbb Q)\cap gK_\xi g^{-1}\)是平凡的。
 
@@ -53,6 +55,7 @@ v^{\mathsf T}G_W\,v'=\bar\iota(\varphi(g))^{\mathsf T}\rho(A^{\mathsf T})^{\math
 
 ## 出处
 
+- 引理 0：B. H. Gross，*Algebraic modular forms*，Israel J. Math. 113（1999），层为\(K\)的形式上带权\(1/\#\operatorname{St}_c\)的内积；J. C. Jantzen，*Representations of Algebraic Groups*，第 2 版（2003），第 II 部分第 8 章，Weyl 模上的反变型及其整形式。
 - Lean，commit `72fead10`：`New.Data.targetLattice`（定义；`norm_inner_le_one` 与 `inner_eq` 两个字段是 (a)），`New.Data.mem_integralVectors_targetLattice`（(b)），`New.Data.normSqAt_targetLattice`（(c)），`New.Data.volume_targetLattice` 与 `New.Data.injective_lift_targetLattice`（上述输入），在 `New/Reduction/IntegralTargetForms.lean`。引理 1：`New.Data.classAut_lastResidueLevel_eq_bot`，经由 `New.Data.levelOf_lastResidueLevel_le_chosenLevel` 与 `New.Data.classAut_eq_bot_of_le_chosenLevel`（`New/UpperBound/Objects/LiftChains.lean`），后者用到 `New.Variety.classAut_eq_bot` 与 `New.Variety.eq_one_of_reduceAt_eq_one`（`Lib/Shimura/HeckeTower/HeckeData.lean`）。代码要求这些位的范数之积大于\((2n)^{[E:\mathbb Q]}\)，并验证\((8n_m)^2<p_0\)，这对秩至多为\(4n_m\)的情形都适用；\(Y_m\)的秩至多为\(n_m\)（`New.Data.card_Y_le`），\(p_0\)之上的选定位共\(f\)个（`New.Data.card_chosenPlace`）。与上文的证明一样，代码用的是\(\gamma\)对一个定型是酉的，而不是它有有限阶。整性与坐标：`New.LevelPlaces.LevelForm.integralForms`，`New.LevelPlaces.LevelForm.norm_nsmul_inner_le_one`，`New.gramForm_mem_embValRing`，`New.LevelPlaces.LevelForm.inner_eq_valueCoord`，`New.LevelPlaces.LevelForm.normSqAt_eq_re_valueCoord`，`New.LevelPlaces.LevelForm.posDef_valueMetric`（`Lib/Adelic/AutomorphicForms/PAdicGauge.lean`）。上述输入：`New.Data.lowerChainAtLevel_injective`（`New/Determinant/Chain/ChainNorms.lean`），它由提升链的单射性推出\(\Theta_\xi\)的单射性，以及 `New.Data.chainDeterminant_pos`（`New/Determinant/Chain/NormOfChain.lean`）。扭转格的结构：`New.TwistedLattice`（`New/Reduction/Lattices/TwistedLattice.lean`）。陈述已与这些声明对照。
 - Liu，*The Rhythm of Primes*，§20.4（第 141 页），命题 20.6 及其证明；本页依循它。引理 1 是引理 16.3（定酉群的 Minkowski 引理，第 91 页），用法同命题 16.2 的证明。扭转格的定义：§7.3，定义 7.7（第 26 页）。§9.2 开头有目标与扭的简述。
 - 引理 1 是 Minkowski 1887 年关于\(\mathrm{GL}_n(\mathbb Z)\)的有限子群的引理及其数域上推广的酉形式（[[minkowski-finite-subgroups]]）。

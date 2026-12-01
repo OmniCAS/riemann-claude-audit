@@ -70,7 +70,25 @@ For real \(y\ge2\), \(R_{q_0}(y)\le R_{q_0}(\lfloor y\rfloor)+26/y\) and \(\lflo
 
 In Proposition 3 the right side is \(\log^6b/m\) up to terms that the prime number theorem makes negligible. The factor \(\log^6b\le64x^{6\eta}\) is the whole cost of the construction, after the main amount has cancelled: \(\log^5b\) from the main inequality and one more \(\log b\) from the ratio \(\#\Phi_a/\#\Phi_b\) of the two sets of places. The factor \(1/m\) is the gain: the remainder enters the upper bound of Theorem A once for each of the \(m\) lifts. With \(m\ge\sqrt x\) the bound is \(x^{-1/2+6\eta}\).
 
-Why \(m\) is about \(\sqrt x\) and not larger is a constraint on the admissible data, which fix \(m\in[\sqrt x,2\sqrt x]\) from the start. Three inequalities of the proof each force \(m^2\lesssim x(\log b)^c\): the cost of one lift in Theorem C needs \(3m^2\lesssim x\log^2b\); the denominators of the twists in Theorem C need \(m^2\lesssim x\log^2b\), up to a constant factor; and the loss at the level \(N\) in Theorem A, where \(\log N\ge m\log b\), needs \(m^2\le2x\log b\log x_1\), with \(\log x_1\le(\log b)^{1/6}\). Taking \(m=x^{1/2+\theta}\) with \(\theta>0\) would force \(\log b\ge x^{\eta}\) with \(\eta\ge\theta\), up to constants, and then the factor \(\log^6b\) takes back more than the factor \(1/m\) gains: the bound \(\log^6b/m\) would be at least about \(x^{-1/2+5\theta}\). The condition \(2m^2t\,x_1\le b\), where \(t=5r\), which keeps the cost of the scalars that complete a basis in Theorem C at \(b\), is also quadratic in \(m\), but it is not the limiting one: \(b\) is far larger than \(t\,x_1\) times any power of \(x\). The details are in the section “Why \(m\) is about \(\sqrt x\)” of [[sizes-of-data]].
+Why \(m\) is about \(\sqrt x\) and not larger is a constraint on the admissible data, which fix \(m\in[\sqrt x,2\sqrt x]\) from the start. Three inequalities of the proof involve \(m^2\):
+
+1. the cost of one lift in Theorem C: \(3m^2\le x\log^2b\);
+2. the denominators of the twists in Theorem C: \(m^2\le x\log^2b/C\), with \(C=4\cdot10^6e^{180}\);
+3. the loss at the level \(N\) in Theorem A, where \(\log N\ge m\log b\): \(m^2\le2x\log b\log x_1\).
+
+For the data of [[existence-of-data]], \(\log x_1\le(\log b)^{1/6}\).
+
+**Proposition 5 (the size of \(m\)).** Let \(m=x^{1/2+\theta}\) with \(\theta\ge0\), and suppose that inequalities 1–3 hold and that \(\log x_1\le(\log b)^{1/6}\). Then \(\log b\ge\sqrt3\,x^{\theta}\) and \(\log b\ge(x^{2\theta}/2)^{6/7}\), and the main term of Proposition 3 satisfies
+\[
+\frac{\varphi(q_0)\log^6b}{m}\ge27\,\varphi(q_0)\,x^{-1/2+5\theta}.
+\]
+In particular, taking \(m\) larger than \(\sqrt x\) by a power \(x^{\theta}\) makes the bound of Proposition 3 worse by at least \(x^{5\theta}\).
+
+*Proof.* Inequality 1 gives \(\log^2b\ge3m^2/x=3x^{2\theta}\), so \(\log b\ge\sqrt3\,x^{\theta}\). Inequality 3 and \(\log x_1\le(\log b)^{1/6}\) give \((\log b)^{7/6}\ge m^2/(2x)=x^{2\theta}/2\). By the first bound, \(\log^6b/m\ge27x^{6\theta}/x^{1/2+\theta}=27x^{-1/2+5\theta}\). ∎
+
+In terms of the parameter \(\eta\) of the data (\(\log b\approx x^{\eta}\)), inequalities 1, 2 and 3 require \(\eta\ge\theta\), \(\eta\ge\theta\) and \(\eta\ge12\theta/7\), and the exponent \(-\tfrac12-\theta+6\eta\) of the bound is at least \(-\tfrac12+5\theta\). These three inequalities are necessary for this proof only; they do not show that no other construction could use a larger \(m\).
+
+The condition \(2m^2t\,x_1\le b\), where \(t=5r\), keeps the cost of the scalars that complete a basis in Theorem C at \(b\). It is also quadratic in \(m\), but it is not the limiting one: \(b\) is far larger than \(t\,x_1\) times any power of \(x\). The details, with the declarations, are in the section “Why \(m\) is about \(\sqrt x\)” of [[sizes-of-data]].
 
 ## Sources
 
