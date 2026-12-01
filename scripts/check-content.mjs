@@ -224,7 +224,7 @@ const papersData = yaml.load(fs.readFileSync(path.join(contentDir, "papers.yaml"
 const papers = papersData.papers;
 const paperIndex = JSON.parse(fs.readFileSync(path.join(contentDir, "paper-index.json"), "utf8"));
 const paperIds = new Set();
-const GROUPS = ["claim", "verification", "discussion", "news", "guides", "classical", "other"];
+const GROUPS = ["book", "claim", "verification", "discussion", "news", "guides", "classical", "other"];
 const TYPES = ["announcement", "archive", "paper", "repository", "record", "tool", "zulip-thread", "zulip-message", "blog", "news", "forum", "social", "page", "software", "book", "article"];
 const englishPapers = yaml.load(fs.readFileSync(path.join(contentDir, "en", "papers.yaml"), "utf8")) ?? {};
 for (const p of papers) {
@@ -246,7 +246,7 @@ for (const p of papers) {
   for (const quote of String(p.note ?? "").matchAll(/[“"]([^”"]+)[”"]/g)) if (quote[1].split(/\s+/).length > 15) err(`papers.yaml: ${p.id}: quotes stay under 15 words`);
   if (p.file) {
     if (!fs.existsSync(path.join(root, "public", "papers", p.file))) warn(`papers.yaml: ${p.id} file public/papers/${p.file} not present`);
-    if (!paperIndex[p.id]) warn(`papers.yaml: ${p.id} has no page index`);
+    if (!paperIndex[p.id] && !p.own) warn(`papers.yaml: ${p.id} has no page index`);
   }
 }
 if ("provisional_guide" in papersData) err("papers.yaml: provisional_guide is no longer used; set mainline");

@@ -17,7 +17,7 @@ const papersData = yaml.load(papersSource);
 export const mainlineId = papersData.mainline ?? null;
 
 /** The groups of the page #/papers, in order (also checked by scripts/check-content.mjs). */
-export const PAPER_GROUPS = ["claim", "verification", "discussion", "news", "guides", "classical", "other"];
+export const PAPER_GROUPS = ["book", "claim", "verification", "discussion", "news", "guides", "classical", "other"];
 
 // `paper-index.json`: per document `pages`, `labels` (index key → page) and, optionally, `titles`
 // (key → heading), `concepts` (key → concept ids), `lean` (key → Lean declaration names the document

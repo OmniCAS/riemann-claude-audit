@@ -1078,6 +1078,7 @@ function closePeek(aside) {
 /* ---------------------------------------------------------------- papers */
 
 const GROUP_TITLE = {
+  get book() { return tr("本书", "This book"); },
   get claim() { return tr("声称的证明本身", "The claim itself"); },
   get verification() { return tr("核验记录与工具", "Verification records and tools"); },
   get discussion() { return tr("社区讨论", "Community discussion"); },
@@ -1087,6 +1088,7 @@ const GROUP_TITLE = {
   get other() { return tr("其他尝试", "Other attempts"); },
 };
 const GROUP_NOTE = {
+  get book() { return tr("本书自己导出的 PDF：总稿，以及给专家的短文。它们随书更新，所以不记哈希。", "The PDFs this book exports: the manuscript and the short paper for specialists. They are updated with the book, so no hash is recorded."); },
   get guides() { return tr("目前没有经人审阅的完整自然语言证明。下面的文本都由 AI 大量参与写成，都没有经过外部审阅；主线论文之外的每一份只覆盖论证的一部分，“覆盖”一栏写明是哪一部分。", "There is as yet no human-reviewed complete natural-language proof. The texts below were all written with heavy AI involvement and none has been reviewed externally; apart from the main-line paper, each covers only part of the argument, as its “covers” line says."); },
   get other() { return tr("这些不是这份开发的导读：另一份独立的证明尝试、另起炉灶的工作稿，以及公告提到但没有发布的文本。", "These are not guides to this development: a separate, independent attempt at a proof, an unrelated working paper, and the text mentioned in the announcement but never released."); },
 };
@@ -1098,7 +1100,7 @@ const TYPE_LABEL = {
   software: ["软件", "software"], book: ["专著", "book"], article: ["论文", "article"],
 };
 const typeLabel = paper => (TYPE_LABEL[paper.type] ? tr(...TYPE_LABEL[paper.type]) : "");
-const licenseLabel = paper => (!paper.license ? "" : paper.license === "none" ? tr("未声明许可，只链接", "no licence stated, linked only") : paper.license);
+const licenseLabel = paper => (!paper.license ? "" : paper.license === "none" ? tr("未声明许可，只链接", "no licence stated, linked only") : paper.license === "all-rights-reserved" ? tr("保留所有权利", "All rights reserved") : paper.license);
 
 function paperRoleBadges(paper) {
   return [
@@ -1106,7 +1108,7 @@ function paperRoleBadges(paper) {
     paper.id === "paper-rubinstein-outline" ? `<span class="badge kind">${tr("首读", "Read first")}</span>` : "",
     paper.guide ? `<span class="badge kind guide-badge" title="${escapeHTML(paper.noteText)}">${tr("对照文本，不是主线", "Comparison text, not the main line")}</span>` : "",
     paper.group === "other" ? `<span class="badge kind guide-badge">${tr("不是这份开发的导读", "Not a guide to this development")}</span>` : "",
-    paper.file && paper.license ? `<span class="badge kind">${tr("本站托管", "Hosted here")} · ${escapeHTML(paper.license)}</span>` : "",
+    paper.file && paper.license ? `<span class="badge kind">${tr("本站托管", "Hosted here")} · ${escapeHTML(licenseLabel(paper))}</span>` : "",
   ].join("");
 }
 
@@ -1116,12 +1118,13 @@ function paperLicenseHTML(paper) {
   if (!paper.file) return `<p class="muted-text f-source">${tr("许可：", "Licence: ")}${paper.license_url ? `<a href="${escapeHTML(paper.license_url)}" target="_blank" rel="noopener">${escapeHTML(licenseLabel(paper))}</a>` : escapeHTML(licenseLabel(paper))}</p>`;
   return `
       <dl class="paper-license">
-        <dt>${tr("署名", "Attribution")}</dt><dd>${escapeHTML(paper.attribution ?? paper.authors)}</dd>
-        <dt>${tr("许可", "Licence")}</dt><dd>${paper.license_url ? `<a href="${escapeHTML(paper.license_url)}" target="_blank" rel="noopener">${escapeHTML(paper.license)}</a>` : escapeHTML(paper.license)}</dd>
+        <dt>${tr("署名", "Attribution")}</dt><dd>${escapeHTML(paper.own ? tr("本书作者（OmniCAS/riemann-claude-audit）", "The authors of this book (OmniCAS/riemann-claude-audit)") : paper.attribution ?? paper.authors)}</dd>
+        <dt>${tr("许可", "Licence")}</dt><dd>${paper.license_url ? `<a href="${escapeHTML(paper.license_url)}" target="_blank" rel="noopener">${escapeHTML(licenseLabel(paper))}</a>` : escapeHTML(licenseLabel(paper))}</dd>
         <dt>${tr("原处", "Source")}</dt><dd><a href="${escapeHTML(paper.url)}" target="_blank" rel="noopener">${escapeHTML(paper.url)}</a></dd>
         ${paper.pdf_url ? `<dt>PDF</dt><dd><a href="${escapeHTML(paper.pdf_url)}" target="_blank" rel="noopener">${tr("原处的 PDF", "The PDF at its source")} ↗</a></dd>` : ""}
         ${paper.commit ? `<dt>${tr("提交", "Commit")}</dt><dd><code>${escapeHTML(paper.commit)}</code></dd>` : ""}
-        <dt>SHA-256</dt><dd><code>${escapeHTML(paper.sha256 ?? "")}</code>${paper.bytes ? ` · ${paper.bytes.toLocaleString(lang === "en" ? "en-US" : "zh-CN")} B` : ""}</dd>
+        ${paper.sha256 ? `<dt>SHA-256</dt><dd><code>${escapeHTML(paper.sha256)}</code>${paper.bytes ? ` · ${paper.bytes.toLocaleString(lang === "en" ? "en-US" : "zh-CN")} B` : ""}</dd>` : ""}
+        ${paper.source ? `<dt>${tr("文件", "File")}</dt><dd>${tr("构建时由仓库中的", "Copied at build time from")} <code>${escapeHTML(paper.source)}</code>${tr(" 复制", " in the repository")}</dd>` : ""}
         ${paper.changesText ? `<dt>${tr("改动", "Changes")}</dt><dd>${escapeHTML(paper.changesText)}</dd>` : ""}
       </dl>`;
 }

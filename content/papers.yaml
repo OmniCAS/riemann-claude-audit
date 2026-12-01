@@ -18,6 +18,43 @@
 
 mainline: paper-liu-rhythm
 papers:
+# This book's own PDFs (own: true). `source` is the path in this repository;
+# scripts/copy-book-papers.mjs copies it to public/papers/<file> at the start of `npm run build` and
+# `npm run dev`. The PDFs change with the book, so there is no sha256 or commit; scripts/check-public.mjs
+# checks the source, the attribution and the licence field instead. Licence for now: all rights
+# reserved ("all-rights-reserved"), until the owner chooses an open licence.
+- id: book-manuscript
+  group: book
+  type: book
+  cite: [总稿, Manuscript]
+  authors: OmniCAS/riemann-claude-audit
+  title: 黎曼猜想：问题、历史与 2026 年的一条 Lean 证明路线（总稿）
+  date: 随书更新
+  venue: PDF 总稿，由仓库中的 paper/main.tex 编译，与网站同章同号
+  url: https://github.com/OmniCAS/riemann-claude-audit/tree/main/paper
+  source: paper/main.pdf
+  file: book-manuscript.pdf
+  own: true
+  license: all-rights-reserved
+  attribution: 本书作者（OmniCAS/riemann-claude-audit）
+  note: 本书的 PDF 总稿：与网站同一条主线、同样的章号，写成连续的文本。
+  checked: direct
+- id: book-design
+  group: book
+  type: paper
+  cite: [专家短文, Design paper]
+  authors: OmniCAS/riemann-claude-audit
+  title: 路线的设计：格、theta 提升与指数二分之一（专家短文）
+  date: 随书更新
+  venue: PDF 短文，由仓库中的 paper/design/design.tex 编译
+  url: https://github.com/OmniCAS/riemann-claude-audit/tree/main/paper/design
+  source: paper/design/design.pdf
+  file: book-design.pdf
+  own: true
+  license: all-rights-reserved
+  attribution: 本书作者（OmniCAS/riemann-claude-audit）
+  note: 给专家的短文：路线为什么这样设计，各部分如何咬合。
+  checked: direct
 - id: alpoge-remark
   group: claim
   type: announcement
