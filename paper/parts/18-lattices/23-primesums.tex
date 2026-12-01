@@ -2,4 +2,241 @@
 
 The quantities that the main inequality compares are defined from the data: the prime sums \(s_{\mathrm{fin}}\) measure the divisibility of derivatives of theta functions at the non-split primes, \(s_\infty\) their size, the main amount \(h\) is the total of the differences, and the remainder \(\mathrm{rem}\) is the prime sums at the \(a\)-places less their expected value. This chapter proves the sizes of these quantities and the identities used to write the remainder through prime remainders, and shows that the target forms with the chains of lifts form a twisted lattice, relative to which index and covolume are defined.
 
-\Expansion{total-remainder,target-lattice}{the English pages of the website chapter \cid{l-primesums}, to be condensed.}
+\section{Prime sums, the main amount and the remainder}\label{sec:total-remainder}
+
+\subsection{Statement}\label{sec:total-remainder-statement}
+
+Fix admissible data (Admissible data and their sizes, Definition 2): scales \(x\le x_1\le b\) and \(a=xb\); the group \(\Phi\cong(\mathbb Z/q_1)^\times\) of the \(f\) infinite places of \(E\), with the \(a\)-places \(\Phi_a\) (class \(1\) modulo \(q_0\)) and the \(b\)-places \(\Phi_b\) (class \(-1\)); the weight \(\kappa\), equal to \(b\) on \(\Phi_b\) and to \(a/x_1\) elsewhere; the ranks \(m,k\); the principal level \(M\) and the period \(\Omega\).
+
+Let \(\Lambda_K(n)=\Lambda(n)\bigl(1-\chi_d(n)\bigr)\). Its value at a prime power \(p^j\) is \(2\log p\) if \(p\) is inert and \(j\) is odd, \(\log d\) if \(p=d\), and \(0\) otherwise (\(p\) split, or \(p\) inert and \(j\) even). So \(\Lambda_K\) counts only the non-split primes, that is, the inert primes and \(d\). For \(\nu\) prime to \(q_1\), \(-\nu\tau\) is the product in \(\Phi\) of the class of \(-\nu\) and \(\tau\); for other \(\nu\) put \(-\nu\tau=\tau\), which does not affect the sums below, because then \(\Lambda_K(\nu)=0\) (Lemma~\ref{lem:sizes-of-data-5}).
+
+\begin{definition}\label{def:total-remainder-main}
+
+For real \(y\), \(\tau\in\Phi\) and an integer \(j\ge0\), put
+\[
+s_{\mathrm{fin}}(y,\tau)=\sum_{1\le\nu\le a}\Lambda_K(\nu)\Bigl(\frac y\nu-\kappa(-\nu\tau)\Bigr)_+,\qquad s_\infty(j)=\log j!+j\log\frac M\Omega .
+\]
+\(s_{\mathrm{fin}}\) is the \emph{prime sum}, and \(s_\infty(j)\) is the \emph{size} charged to a derivative of order \(j\). Put
+\[
+h_{\mathrm{dir}}=\sum_{\tau\in\Phi}\Bigl(s_\infty\bigl(\kappa(\tau)\bigr)-s_{\mathrm{fin}}\bigl(\kappa(\tau),\tau\bigr)\Bigr),\qquad h=mk\,h_{\mathrm{dir}},
+\]
+\[
+s_{\mathrm{main}}=a\Bigl(\log\frac a{\bar\kappa}+c_1\Bigr),\qquad\mathrm{rem}=\sum_{\tau\in\Phi_a}\bigl(s_{\mathrm{fin}}(a,\tau)-s_{\mathrm{main}}\bigr),
+\]
+where \(\log\bar\kappa\) is the mean of \(\log\kappa\) over all \(f\) places and \(c_1\) is the constant of the prime remainder \(R_1\) (Chapter~\ref{ch:r-criterion}). \(h_{\mathrm{dir}}\) is the \emph{cost of one direction}, \(h\) the \emph{main amount}, \(s_{\mathrm{main}}\) the \emph{expected value} of the prime sums at the \(a\)-places, and \(\mathrm{rem}\) the \emph{remainder}.
+
+\end{definition}
+
+The prime sum is a divisibility: the exponent to which a derivative of order \(y\) of a theta function at the place \(\tau\) is guaranteed to be divisible by each non-split prime \(p\), times \(\log p\), summed (Chapter~\ref{ch:d-count}). The size \(s_\infty\) bounds the same derivative at the archimedean places. So \(s_\infty-s_{\mathrm{fin}}\) is the cost of a derivative that divisibility does not repay.
+
+\meta{def:total-remainder-main}{definition}{-}{-}{}{---}{}
+
+\begin{theorem}[sizes of the prime sums]\label{thm:total-remainder-sizes-of-the-prime-sums}
+
+Let \(0\le y\le a\) and \(\tau\in\Phi\).
+
+\begin{itemize}[nosep]
+\item (a) The terms of \(s_{\mathrm{fin}}(y,\tau)\) with \(\nu>x_1\) vanish, and \(0\le s_{\mathrm{fin}}(y,\tau)\le4y\log x_1\le y\log b\).
+\item (b) For integers \(0\le j\le a\), \(20j\log b\le s_\infty(j)\le25j\log b\).
+\item (c) \(\kappa(\tau)\log b\le s_\infty(\kappa(\tau))-s_{\mathrm{fin}}(\kappa(\tau),\tau)\le25\,\kappa(\tau)\log b\).
+\item (d) \(b\,\#\Phi_a\le h_{\mathrm{dir}}\le25fb\log b\), and \(h\ge x^4fa\); in particular \(h\ge0\).
+\end{itemize}
+
+\end{theorem}
+
+\meta{thm:total-remainder-sizes-of-the-prime-sums}{proof}{-}{-}{}{\lean{72fead10}, \lean{New.Data.primeSum}, \lean{New.Data.jetSize}, \lean{New.Data.directionAmount}, \lean{New.Data.mainAmount}, \lean{New.Data.mainPrimeSum}}{}
+
+\begin{proposition}[two identities for the remainder]\label{prop:total-remainder-two-identities-for-the-remainder}
+
+\begin{itemize}[nosep]
+\item (e) For an integer \(A\) and \(0<z\le A\), \(\displaystyle\sum_{n\le A}\lambda_q(n)\Bigl(\frac An-\frac Az\Bigr)_+=A\Bigl(R_q(z)+\frac{\log z}{\varphi(q)}+c_q\Bigr)\), with \(\lambda_q\) and \(R_q\) as in the one-sided criterion.
+\item (f) \(\displaystyle\sum_{\tau\in\Phi}\log\kappa(\tau)=f(\log a-\log x_1)-\#\Phi_b(\log x-\log x_1)\), and \(f=\#\Phi_a\,\varphi(q_0)\).
+\end{itemize}
+
+\end{proposition}
+
+\emph{Recalled from the one-sided bound \(x^{-1/2+\varepsilon}\), where it is Proposition 2 and is proved from (e), (f) and a counting lemma:} \(\mathrm{rem}=a\bigl(\#\Phi_b\,(R_{q_0}(x)-R_{q_0}(x_1))+\#\Phi_a\,R_1(x_1)\bigr)\); equivalently, the mean of the prime sums at the \(a\)-places is \(s_{\mathrm{main}}+\mathrm{rem}/\#\Phi_a\).
+
+(d) and this identity are the facts that the main inequality and the one-sided bound \(x^{-1/2+\varepsilon}\) use: the first gives \(h\ge x^4fa\) and \(h\ge0\), the second writes the remainder through prime remainders. This chapter proves (a)–(f).
+
+\meta{prop:total-remainder-two-identities-for-the-remainder}{proof}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:total-remainder-proof}
+
+\begin{lemma}[a bound of Mertens's type]\label{lem:total-remainder-a-bound-of-mertens-s-type}
+
+For an integer \(N\ge1\), \(\sum_{n\le N}\Lambda(n)/n\le2\log N\).
+
+\end{lemma}
+
+\begin{proof}
+
+For \(n\le N\), \(\lfloor N/n\rfloor\ge1\) and \(N/n<\lfloor N/n\rfloor+1\le2\lfloor N/n\rfloor\). Further \(\sum_{n\le N}\Lambda(n)\lfloor N/n\rfloor=\sum_{k\le N}\sum_{n\mid k}\Lambda(n)=\log N!\le N\log N\). Hence \(N\sum_{n\le N}\Lambda(n)/n\le2\log N!\le2N\log N\).
+
+\end{proof}
+
+\meta{lem:total-remainder-a-bound-of-mertens-s-type}{proof}{-}{-}{}{---}{}
+
+\begin{proof}[Proof of (a)]
+
+Every weight is at least \(a/x_1\ge y/x_1\), so for \(\nu>x_1\) we have \(y/\nu-\kappa(-\nu\tau)<0\) and the term vanishes. Each term is non-negative and, as \(0\le1-\chi_d\le2\), at most \(2\Lambda(\nu)\,y/\nu\). By the lemma,
+\[
+0\le s_{\mathrm{fin}}(y,\tau)\le2y\sum_{\nu\le\lfloor x_1\rfloor}\frac{\Lambda(\nu)}\nu\le4y\log x_1 ,
+\]
+and \(4\log x_1\le\log b\) since \(10^6\log x_1\le\log b\) by (D1).
+
+\end{proof}
+
+\begin{proof}[Proof of (b)]
+
+\(0\le\log j!\le j\log j\le j\log a\le2j\log b\), since \(a=xb\le b^2\). And \(20\log b\le\log(M/\Omega)\le23\log b\) (Theorem~\ref{thm:sizes-of-data-4}).
+
+\end{proof}
+
+\begin{proof}[Proof of (c)]
+
+Take \(y=j=\kappa(\tau)\le b\le a\). By (b), \(s_\infty(\kappa)\ge20\kappa\log b\); by (a), \(s_{\mathrm{fin}}(\kappa,\tau)\le\kappa\log b\); so the difference is at least \(19\kappa\log b\ge\kappa\log b\). The upper bound follows from (b) and \(s_{\mathrm{fin}}\ge0\).
+
+\end{proof}
+
+\begin{proof}[Proof of (d)]
+
+Sum (c) over \(\tau\). For the lower bound keep only the \(b\)-places: they contribute at least \(\#\Phi_b\cdot b\log b\), and \(\#\Phi_b\log b\ge T=\#\Phi_a\). For the upper bound use \(\kappa\le b\). Finally \(h=mk\,h_{\mathrm{dir}}\ge mk\,bT\), while \(x^4fa=x^5\varphi(q_0)\,bT\); and \(m\ge\sqrt x\), \(k\ge r/2\ge x^5/2\) and \(\varphi(q_0)\le C_0\le\tfrac1{100}\log x\) give \(mk\ge\tfrac12x^{5.5}\ge x^5\varphi(q_0)\).
+
+\end{proof}
+
+\begin{proof}[Proof of (e)]
+
+By the definition of \(R_q\), \(A\bigl(R_q(z)+\log z/\varphi(q)+c_q\bigr)=\sum_{n\le z}\lambda_q(n)(A/n-A/z)\). For \(n\le z\) the bracket is non-negative; for \(z<n\le A\) it is negative and its positive part vanishes.
+
+\end{proof}
+
+\begin{proof}[Proof of (f)]
+
+The weight is \(a/x\) on \(\Phi_b\) and \(a/x_1\) elsewhere, so \(\log\kappa(\tau)=\log a-\log x_1-[\tau\in\Phi_b](\log x-\log x_1)\); sum over \(\tau\). The identity \(f=\#\Phi_a\varphi(q_0)\) is Proposition 6 (c) of Admissible data and their sizes.
+
+What cancels in the recalled identity is worth stating: the main terms \(\log x\), \(\log x_1\) and \(c_1\) of the prime sums are removed exactly by \(s_{\mathrm{main}}\), and the constant \(c_{q_0}\) cancels between the two cut-offs; what is left is the prime remainders themselves. On the other side, \(\log(M/\Omega)=1+c_1+\log(M\mathrm{rd}_E/2\pi)\), so \(c_1\) also cancels in \(s_\infty(a)-s_{\mathrm{main}}\), which is used in the upper bound of Theorem A (Chapter~\ref{ch:u-size}).
+
+\end{proof}
+
+\subsection{Example}\label{sec:total-remainder-example}
+
+Take the smallest parameters \(q_0=18480\), \(d=9239\). The primes below \(13\) split in \(K\) (Lemma~\ref{lem:sizes-of-data-5}), and so do \(13\) and \(17\); the inert primes below \(60\) are \(19,23,29,31,41,47,59\). So \(\Lambda_K(n)=0\) for all \(n<19\), \(\Lambda_K(19)=2\log19\) and \(\Lambda_K(19^2)=0\). If all the \(\kappa(-\nu\tau)\) equal the same \(\kappa\) and \(y=30\kappa\), then
+\[
+\sum_{\nu}\Lambda_K(\nu)\Bigl(\frac y\nu-\kappa\Bigr)_+=\kappa\Bigl(2\log19\cdot\frac{11}{19}+2\log23\cdot\frac7{23}+2\log29\cdot\frac1{29}\Bigr)\approx5.55\,\kappa ,
+\]
+and only the terms with \(\nu\le y/\kappa=30\) occur: the contribution of each prime grows linearly in \(y\), starting at \(y=\nu\kappa\). In the actual data \(y/\kappa\) is at most \(x_1\), which is the source of the cut-off in (a).
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Lean, commit \lean{72fead10}: the definitions are \lean{New.Data.primeSum} (\(s_{\mathrm{fin}}\)), \lean{New.Data.jetSize} (\(s_\infty\)), \lean{New.Data.directionAmount} (\(h_{\mathrm{dir}}\)), \lean{New.Data.mainAmount} (\(h\), which Liu writes \(h_{\mathrm{main}}\)), \lean{New.Data.mainPrimeSum} (\(s_{\mathrm{main}}\)), \lean{New.Data.totalRemainder} (\(\mathrm{rem}\)), \lean{New.Data.errorUnit}, and \lean{New.lambdaKResidueClass} (\(\lambda_q\), and \(\Lambda_K\) for \(q=1\)) (\lean{New/Reduction/Data/AdmissibleData.lean}, \lean{New/Reduction/PrimeSums.lean}, \lean{New/Reduction/Zeros/PrimeError.lean}). The lemma: \lean{New.sum_vonMangoldt_div_le}; (a) \lean{New.Data.lambdaKResidueClass_mul_posPart_le_ite}, \lean{New.Data.primeSum_le}, \lean{New.Data.primeSum_mem_Icc}, using \lean{New.lambdaKResidueClass_le_two_mul_vonMangoldt}; (b) \lean{New.Data.jetSize_mem_Icc}; (c) \lean{New.Data.jetSize_sub_primeSum_mem_Icc}; (d) \lean{New.Data.directionAmount_mem_Icc}, \lean{New.Data.le_mainAmount}, \lean{New.Data.mainAmount_nonneg}; (e) \lean{New.sum_lambdaKResidueClass_mul_posPart}; (f) \lean{New.Data.sum_log_weight}, \lean{New.Data.f_eq_card_aPlaces_mul}, \lean{New.Data.card_aPlaces}; the recalled identity and its proof on the one-sided bound \(x^{-1/2+\varepsilon}\): \lean{New.Data.sum_aPlaces_lambdaKResidueClass_mul_posPart}, \lean{New.Data.card_filter_mem_bPlaces}, \lean{New.Data.sum_aPlaces_primeSum}, \lean{New.Data.card_aPlaces_mul_mainPrimeSum}, \lean{New.Data.totalRemainder_eq}; the cancellation of \(c_1\): \lean{New.Data.jetSize_sub_mainPrimeSum_le}. Statements and constants were compared with these declarations. The code's \(\chi_K\) (\lean{chiK}) is the book's \(\chi_d\); the \(h_{\mathrm{main}}\) of the code and of Liu is written \(h\) in this book, as in the main inequality.
+\item Liu, \emph{The Rhythm of Primes}, §9.1 (p. 35): the definitions, Lemma 9.1, Proposition 9.2 and Lemma 9.3; the proofs above follow it.
+\item The inert primes of the example were computed directly from the Legendre symbol \((p/9239)\).
+\end{itemize}}
+
+\section{The twisted lattice of target forms}\label{sec:target-lattice}
+
+\subsection{Statement}\label{sec:target-lattice-statement}
+
+Fix admissible data (Chapter~\ref{ch:l-data}). The \emph{target} \(\mathcal T\) is the finite-dimensional inner product space of good forms of principal level on the definite unitary group \(\mathrm U(Y_0)\) (Chapter~\ref{ch:u-spaces}). For each \(m\)-fold twist \(\xi\) (Admissible data and their sizes, Definition 3), \(\Theta_\xi\) is the chain \(Y_0\to Y_1\to\dots\to Y_m\) of \(m\) theta lifts, the \(j\)-th twisted by \(\xi^j\) (Chapter~\ref{ch:u-chains}). Twisted lattices, their integral vectors and the volumes \(Z(\xi)\) are those of Definitions 1 and 2 of a twist for each prime, and its notation is used here: spaces \(V_\xi\), maps \(\Theta_\xi\), modules \(\Lambda_{\xi,\iota}\), and coordinates \(\operatorname{coord}\colon V_1\to\mathbb C^C\) in which the inner product has a rational positive definite matrix \(\Gamma\). Prime places \(\iota\mid\ell\), their conjugates \(\bar\iota\), the absolute values \(|\cdot|_\iota\) and the rings \(\mathcal O_\iota\) are as in Heights of families and the product formula.
+
+Write \(G=\mathrm U(Y_m)\), with \(G(\mathbb Q)\) its group of rational points and \(G(\mathbb A_f)\) that of finite adelic points. The space \(Y_m\) is the standard definite hermitian space over \(E\) of rank \(n=r+mt<n_m\), so \(G(\mathbb Q)\) consists of the matrices \(\gamma\in\mathrm{GL}_n(E)\) with \(\gamma^*\gamma=1\). For \(g\in G(\mathbb A_f)\) and \(\iota\mid\ell\), \(g_\iota\) is the \(\ell\)-adic matrix of \(g\) through \(\iota\).
+
+\begin{definition}[the twisted lattice of target forms]\label{def:target-lattice-the-twisted-lattice-of-target-forms}
+
+The twisted lattice \(L_{\mathcal T}\) on \(\mathcal T\) has the following data.
+
+\begin{itemize}[nosep]
+\item The twists are the \(m\)-fold twists, with the trivial twist \(1\); \(\xi\) is \emph{allowed} at \(\ell\) if and only if \(\ell\nmid\mathrm{Nm}\,Q(\xi)\).
+\item \(V_\xi\) is the space of algebraic modular forms on \(G\) (Chapter~\ref{ch:c-bg-unitary}) of level \(K_\xi\), the group of elements of \(G(\mathbb A_f)\) that are integral at every finite place, reduce to \(1\) at the chosen places (Chapter~\ref{ch:d-field}) and to block upper triangular matrices at the places of \(Q(\xi)\); the character is made of the tame characters of the lifts on the diagonal blocks, and the weight is that of the last space of the chain. The map is \(\Theta_\xi\).
+\item \(\Lambda_{\xi,\iota}\) consists of the forms integral at \(\iota\): for every \(g\), the vector \(\rho(g_\iota)^{-1}\,\iota(\varphi(g))\) has coordinates in \(\mathcal O_\iota\), where \(\rho\) is the Weyl module of the weight.
+\item \(C\) is the set of pairs of a class \(c\in G(\mathbb Q)\backslash G(\mathbb A_f)/K_1\) and an index of the standard basis of the Weyl module; \(\operatorname{coord}(\varphi)\) lists the coordinates of the values \(\varphi(g_c)\) at fixed representatives \(g_c\) of the classes; and \(\Gamma\) is block diagonal, with one block for each class, each equal to the Gram matrix \(G_W\) of the invariant form of the Weyl module.
+\end{itemize}
+
+\end{definition}
+
+\meta{def:target-lattice-the-twisted-lattice-of-target-forms}{definition}{-}{-}{}{---}{}
+
+\begin{proposition}\label{prop:target-lattice-main}
+
+\begin{itemize}[nosep]
+\item (a) These data form a twisted lattice: for every \(m\)-fold twist \(\xi\), every prime place \(\iota\), \(\varphi\in\Lambda_{\xi,\bar\iota}\) and \(\varphi'\in\Lambda_{\xi,\iota}\), \(|\langle\varphi,\varphi'\rangle|_\iota\le1\); and for \(\varphi,\varphi'\in V_1\), \(\langle\varphi,\varphi'\rangle=\sum_c\varphi(g_c)^*G_W\varphi'(g_c)=\operatorname{coord}(\varphi)^*\,\Gamma\,\operatorname{coord}(\varphi')\), with \(\Gamma\) rational and positive definite.
+\item (b) \(y\in\mathcal T\) is integral at \(\iota\mid\ell\) if and only if \(\Theta_\xi y\in\Lambda_{\xi,\iota}\) for every \(m\)-fold twist \(\xi\) with \(\ell\nmid\mathrm{Nm}\,Q(\xi)\).
+\item (c) For \(y\in\mathcal T\) and \(\sigma\in\operatorname{Aut}\mathbb C\), \(\|\Theta_1y\|_\sigma^2=\sum_c\|\sigma(\Theta_1y(g_c))\|_{G_W}^2\), where \(\|v\|_{G_W}^2=v^*G_Wv\); this is the squared \(\sigma\)-norm of the algebraic modular form \(\Theta_1y\).
+\end{itemize}
+
+\end{proposition}
+
+\emph{An input used with this lattice.} Every \(\Theta_\xi\) is injective, so \(Z(\xi)=\det(\Theta_\xi^*\Theta_\xi)\) is a positive real number (Lemma 4 of a twist for each prime). This is assumption 1 of Theorem 3 of a twist for each prime when that theorem is applied to \(L_{\mathcal T}\) in the proof of Theorem C (Chapter~\ref{ch:c-theorem}). It is stated on the volume of the chain as a product and not proved in this book: Liu (Proposition 20.6) argues through the norm factorisation of the chain, which writes \(\|\Theta_\xi y\|^2\) as a product of non-zero constants times \(\|y\|^2\); the code's argument is named in Sources.
+
+The index and covolume of the main inequality, and Theorem C, are relative to this lattice: the covolume reads only the untwisted lift \(\Theta_1\) (by (c)), and integrality at each prime \(\ell\) is decided by all the twists allowed at \(\ell\) together (by (b)).
+
+\meta{prop:target-lattice-main}{proof}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:target-lattice-proof}
+
+\begin{lemma}[classical; \cite{gross1999}, \cite{jantzen2003}]\label{lem:target-lattice-0}
+
+For algebraic modular forms \(\varphi,\varphi'\) of level \(K\),
+\[
+\langle\varphi,\varphi'\rangle=\sum_c\frac{\varphi(g_c)^*G_W\varphi'(g_c)}{\#\operatorname{St}_c},\qquad\|\varphi\|_\sigma^2=\sum_c\frac{\|\sigma(\varphi(g_c))\|_{G_W}^2}{\#\operatorname{St}_c},
+\]
+where \(\operatorname{St}_c=G(\mathbb Q)\cap g_cKg_c^{-1}\) is a finite group; and the Gram matrix \(G_W\) of the Weyl module is integral, positive definite and contravariant: \(\rho(A^{\mathsf T})^{\mathsf T}G_W=G_W\rho(A)\) for every invertible matrix \(A\).
+
+\end{lemma}
+
+The formula for the inner product, with the weights \(1/\#\operatorname{St}_c\), is the standard inner product on algebraic modular forms; the properties of \(G_W\) are those of the contravariant form on the integral Weyl module. Both are classical and are not proved in this book (Sources).
+
+\meta{lem:target-lattice-0}{classical}{-}{-}{}{---}{}
+
+\begin{lemma}[of Minkowski's type]\label{lem:target-lattice-1}
+
+For every \(m\)-fold twist \(\xi\) and every \(g\in G(\mathbb A_f)\), the group \(G(\mathbb Q)\cap gK_\xi g^{-1}\) is trivial.
+
+\end{lemma}
+
+\begin{proof}
+
+Since \(q_1d\mid p_0-1\) (Theorem~\ref{thm:sizes-of-data-4}) and \(E\subseteq\mathbb Q(\zeta_{q_1d})\), the prime \(p_0\) splits completely in \(E\) (Cyclotomic and abelian fields, Theorem~\ref{lem:target-lattice-1} (b)); the chosen places above \(p_0\) are \(f\) of these places, \(w_1,\dots,w_f\), no two of them conjugate, each of norm \(p_0\) (Chapter~\ref{ch:d-field}). Let \(\gamma\in G(\mathbb Q)\cap gK_\xi g^{-1}\) and \(k=g^{-1}\gamma g\in K_\xi\). The number \(\operatorname{tr}\gamma=\operatorname{tr}k\) lies in \(E\) and is integral at every finite place, so it lies in \(\mathcal O_E\); and as \(k\) reduces to \(1\) at each \(w_i\), \(\operatorname{tr}\gamma-n=\operatorname{tr}(k-1)\) lies in each \(w_i\), hence in the ideal \(\mathfrak a=w_1\cdots w_f\), of norm \(p_0^{\,f}\). Every embedding \(\sigma\colon E\to\mathbb C\) commutes with complex conjugation, as \(E\) is a CM field, so \(\sigma(\gamma)\) is a unitary matrix and its entries have absolute value at most \(1\); hence \(|\sigma(\operatorname{tr}\gamma-n)|\le\sum_i|\sigma(\gamma_{ii})-1|\le2n\). If \(\operatorname{tr}\gamma\ne n\), then \(\mathfrak a\) divides the ideal generated by \(\operatorname{tr}\gamma-n\), and, as \([E:\mathbb Q]=2f\),
+\[
+p_0^{\,f}=N\mathfrak a\le\bigl|N_{E/\mathbb Q}(\operatorname{tr}\gamma-n)\bigr|=\prod_\sigma|\sigma(\operatorname{tr}\gamma-n)|\le(2n)^{2f}.
+\]
+But \(n<n_m\le e^{12}x^{5.5}\), so \((2n)^2\le4e^{24}x^{11}<b^{10}\le p_0\) (Theorem~\ref{thm:sizes-of-data-4}), a contradiction. So \(\operatorname{tr}\gamma=n\). At any embedding \(\sigma\), the sum of the squared absolute values of the entries of \(\sigma(\gamma)-1\) is
+\[
+\operatorname{tr}\bigl((\sigma(\gamma)-1)^*(\sigma(\gamma)-1)\bigr)=2n-2\Re \sigma(\operatorname{tr}\gamma)=0,
+\]
+so \(\gamma=1\).
+
+\end{proof}
+
+\meta{lem:target-lattice-1}{proof}{-}{-}{}{---}{}
+
+\begin{proof}[Proof of (a)]
+
+The level \(K_1\) is the \(K_\xi\) of the trivial twist, so by Lemma~\ref{lem:target-lattice-1} every \(\#\operatorname{St}_c\) is \(1\), which gives the formula for the inner product on \(V_1\); \(\Gamma\) is rational and positive definite because \(G_W\) is. For integrality, fix \(g\) and write \(A=g_\iota\). As \(g\) is unitary, the matrix of \(g^{-1}\) through \(\bar\iota\) is \(A^{\mathsf T}\), so by hypothesis both \(v=\rho(A^{\mathsf T})\,\bar\iota(\varphi(g))\) and \(v'=\rho(A)^{-1}\iota(\varphi'(g))\) have coordinates in \(\mathcal O_\iota\). By contravariance \(\rho(A^{\mathsf T})^{\mathsf T}G_W\rho(A)^{-1}=G_W\), so
+\[
+v^{\mathsf T}G_W\,v'=\bar\iota(\varphi(g))^{\mathsf T}\rho(A^{\mathsf T})^{\mathsf T}G_W\rho(A)^{-1}\iota(\varphi'(g))=\iota\bigl(\varphi(g)^*G_W\varphi'(g)\bigr),
+\]
+and the left side lies in \(\mathcal O_\iota\), as \(G_W\) is integral. Summing over the classes, where every \(\#\operatorname{St}_c\) is \(1\) by Lemma~\ref{lem:target-lattice-1}, \(\langle\varphi,\varphi'\rangle\) lies in \(\mathcal O_\iota\), that is \(|\langle\varphi,\varphi'\rangle|_\iota\le1\). This does not use that \(\xi\) is allowed.
+
+\end{proof}
+
+\begin{proof}[Proof of (b)]
+
+This is the definition of the integral vectors of a twisted lattice (a twist for each prime, Definition~\ref{lem:target-lattice-1}), with the relation of being allowed of \(L_{\mathcal T}\).
+
+\end{proof}
+
+\begin{proof}[Proof of (c)]
+
+By definition \(\|\Theta_1y\|_\sigma^2=(\sigma\Theta_1y)^*\,\Gamma\,(\sigma\Theta_1y)\), which for the block diagonal \(\Gamma\) is \(\sum_c\|\sigma(\Theta_1y(g_c))\|_{G_W}^2\). By Lemma~\ref{lem:target-lattice-1} every \(\#\operatorname{St}_c\) is \(1\), so this is the squared \(\sigma\)-norm of \(\Theta_1y\).
+
+\end{proof}
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Lemma 0: B. H. Gross, \emph{Algebraic modular forms}, Israel J. Math. 113 (1999), for the inner product on forms of level \(K\) with the weights \(1/\#\operatorname{St}_c\); J. C. Jantzen, \emph{Representations of Algebraic Groups}, 2nd ed. (2003), Part II, Chapter 8, for the contravariant form on the Weyl module and its integral form.
+\item Lean, commit \lean{72fead10}: \lean{New.Data.targetLattice} (the definition; its fields \lean{norm_inner_le_one} and \lean{inner_eq} are (a)), \lean{New.Data.mem_integralVectors_targetLattice} ((b)), \lean{New.Data.normSqAt_targetLattice} ((c)), \lean{New.Data.volume_targetLattice} and \lean{New.Data.injective_lift_targetLattice} (the input), in \lean{New/Reduction/IntegralTargetForms.lean}. Lemma 1: \lean{New.Data.classAut_lastResidueLevel_eq_bot}, through \lean{New.Data.levelOf_lastResidueLevel_le_chosenLevel} and \lean{New.Data.classAut_eq_bot_of_le_chosenLevel} (\lean{New/UpperBound/Objects/LiftChains.lean}), which apply \lean{New.Variety.classAut_eq_bot} and \lean{New.Variety.eq_one_of_reduceAt_eq_one} (\lean{Lib/Shimura/HeckeTower/HeckeData.lean}). The code asks that the norms of the places multiply to more than \((2n)^{[E:\mathbb Q]}\), and checks \((8n_m)^2<p_0\), which covers ranks up to \(4n_m\); the rank of \(Y_m\) is at most \(n_m\) (\lean{New.Data.card_Y_le}), and the chosen places above \(p_0\) are \(f\) in number (\lean{New.Data.card_chosenPlace}). Like the proof above, the code uses that \(\gamma\) is unitary for a definite form, not that it has finite order. Integrality and coordinates: \lean{New.LevelPlaces.LevelForm.integralForms}, \lean{New.LevelPlaces.LevelForm.norm_nsmul_inner_le_one}, \lean{New.gramForm_mem_embValRing}, \lean{New.LevelPlaces.LevelForm.inner_eq_valueCoord}, \lean{New.LevelPlaces.LevelForm.normSqAt_eq_re_valueCoord}, \lean{New.LevelPlaces.LevelForm.posDef_valueMetric} (\lean{Lib/Adelic/AutomorphicForms/PAdicGauge.lean}). The input: \lean{New.Data.lowerChainAtLevel_injective} (\lean{New/Determinant/Chain/ChainNorms.lean}), which derives the injectivity of \(\Theta_\xi\) from that of the chain of lifts, and \lean{New.Data.chainDeterminant_pos} (\lean{New/Determinant/Chain/NormOfChain.lean}). The structure of a twisted lattice: \lean{New.TwistedLattice} (\lean{New/Reduction/Lattices/TwistedLattice.lean}). The statements were compared with these declarations.
+\item Liu, \emph{The Rhythm of Primes}, §20.4 (p. 141), Proposition 20.6 and its proof; this chapter follows it. Lemma 1 is Lemma 16.3 (Minkowski for definite unitary groups, p. 91), applied as in the proof of Proposition 16.2. The definition of a twisted lattice: §7.3, Definition 7.7 (p. 26). The beginning of §9.2 summarises the target and the twists.
+\item Lemma 1 is a unitary form of Minkowski's lemma of 1887 on finite subgroups of \(\mathrm{GL}_n(\mathbb Z)\) and its extensions to number fields (Chapter~\ref{ch:gal-bg-cohomology}).
+\end{itemize}}
+
+\Concepts{total-remainder,target-lattice}

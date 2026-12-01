@@ -2,4 +2,648 @@
 
 This chapter reviews the algebraic number theory used by the main line: number fields, rings of integers, discriminants and differents, quadratic fields and quadratic reciprocity, CM fields, the decomposition of primes, decomposition groups and Frobenius elements, cyclotomic fields, places and completions, local fields, units and class numbers. The fields of the main line are \(K=\mathbb Q(\sqrt{-d})\) and the CM field \(E=K(\zeta_{q_1})\): the infinite places, the different and the root discriminant of \(E\) fix the sizes of the data, and the Frobenius elements of the inert primes in \(E\) govern the divisibility there.
 
-\Expansion{number-field,ring-of-integers,discriminant-different,quadratic-fields,cm-fields,quadratic-reciprocity,prime-splitting-ramification,decomposition-inertia-groups,cyclotomic-fields,places-completions,local-fields,dirichlet-unit-theorem}{the English pages of the website chapter \cid{o-bg-fields}, to be condensed.}
+\section{Number fields}\label{sec:number-field}
+
+\subsection{Definition}\label{sec:number-field-definition}
+
+A \emph{number field} is a finite extension \(K\) of \(\mathbb Q\); \(n_K=[K:\mathbb Q]\) is its degree. By the primitive element theorem \(K=\mathbb Q(\alpha)\), where the minimal polynomial \(f\in\mathbb Q[x]\) of \(\alpha\) has degree \(n_K\) and \(n_K\) distinct roots \(\alpha_1,\dots,\alpha_{n_K}\) in \(\mathbb C\). A field homomorphism \(\sigma\colon K\to\mathbb C\) is determined by \(\sigma(\alpha)\), which must be a root of \(f\), and every root gives one. So \(K\) has exactly \(n_K\) \emph{embeddings}, \(\sigma_i(\alpha)=\alpha_i\).
+
+Embeddings with image in \(\mathbb R\) are called real; say there are \(r_1\) of them. The others come in pairs \(\sigma,\bar\sigma=c\circ\sigma\) with their complex conjugates; say there are \(r_2\) pairs. Then \(n_K=r_1+2r_2\), and \((r_1,r_2)\) is the \emph{signature} of \(K\). The field is \emph{totally real} if \(r_2=0\) and \emph{totally complex} (or totally imaginary) if \(r_1=0\). A real embedding, or a pair of conjugate complex embeddings, is an \emph{infinite place} of \(K\), real or complex; there are \(r_1+r_2\) of them. Finite places and completions are in Places and completions.
+
+The \emph{trace} \(\operatorname{Tr}_{K/\mathbb Q}(x)\) and \emph{norm} \(N_{K/\mathbb Q}(x)\) of \(x\in K\) are the trace and determinant of the \(\mathbb Q\)-linear map \(K\to K\) given by multiplication by \(x\). They lie in \(\mathbb Q\); the trace is additive and the norm multiplicative.
+
+\begin{proposition}\label{prop:number-field-main}
+
+(a) For every \(x\in K\),
+\[
+\operatorname{Tr}_{K/\mathbb Q}(x)=\sum_\sigma\sigma(x),\qquad N_{K/\mathbb Q}(x)=\prod_\sigma\sigma(x),
+\]
+where \(\sigma\) runs over the \(n_K\) embeddings of \(K\). (b) Choosing one embedding at each complex place, the map \(x\mapsto(\sigma(x))_\sigma\) induces an isomorphism of \(\mathbb R\)-algebras
+\[
+K\otimes_{\mathbb Q}\mathbb R\;\cong\;\mathbb R^{r_1}\times\mathbb C^{r_2}.
+\]
+The right side is the Minkowski space of \(K\). The ring of integers becomes a lattice in it, whose covolume is given by the discriminant (Section~\ref{sec:discriminant-different}).
+
+\end{proposition}
+
+\meta{prop:number-field-main}{classical}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:number-field-proof}
+
+\(K\otimes_{\mathbb Q}\mathbb R\cong\mathbb R[x]/(f)\). Over \(\mathbb R\), \(f\) factors into \(r_1\) linear factors \(x-\alpha_i\) (\(\alpha_i\) real) and \(r_2\) irreducible quadratic factors \((x-\alpha_j)(x-\bar\alpha_j)\), pairwise coprime. By the Chinese remainder theorem \(\mathbb R[x]/(f)\) is the product of the \(\mathbb R[x]/(f_i)\); a linear factor gives \(\mathbb R\), a quadratic factor gives \(\mathbb C\), and the isomorphisms are \(x\mapsto\alpha_i\), that is, the embeddings. This is (b).
+
+In the same way \(K\otimes_{\mathbb Q}\mathbb C\cong\mathbb C[x]/(f)\cong\mathbb C^{n_K}\), by \(y\otimes z\mapsto(z\,\sigma(y))_\sigma\). Under this isomorphism multiplication by \(x\) becomes the diagonal matrix \(\operatorname{diag}(\sigma(x))_\sigma\); trace and determinant of a linear map do not change under extension of scalars, which gives (a). ∎
+
+\subsection{Example}\label{sec:number-field-example}
+
+\(K=\mathbb Q(\sqrt[3]2)\). The roots of \(f=x^3-2\) are \(\sqrt[3]2\) and \(\sqrt[3]2\,e^{\pm2\pi i/3}\), so \(r_1=1\), \(r_2=1\), and the Minkowski space is \(\mathbb R\times\mathbb C\). Take \(x=1+\sqrt[3]2\). It satisfies \((x-1)^3=2\), that is \(x^3-3x^2+3x-3=0\), so \(\operatorname{Tr}(x)=3\) and \(N(x)=3\). A check with (a): the real embedding gives \(1+\sqrt[3]2\approx2.259921\); a complex embedding gives \(1+\sqrt[3]2\,e^{2\pi i/3}\approx0.370039+1.091124\,i\), whose product with its conjugate is the squared modulus \(1.327480\); and \(2.259921\times1.327480\approx3.000000\).
+
+\(\mathbb Q(\sqrt2)\) is totally real; \(\mathbb Q(i)\) and all imaginary quadratic fields are totally complex. \(\mathbb Q(\zeta_5)\) is totally complex of degree \(4\) (\(r_1=0\), \(r_2=2\)) and contains the totally real field \(\mathbb Q(\sqrt5)\). This last pair is the typical example of a CM field.
+
+\subsection{Role in this problem}\label{sec:number-field-role-in-this-problem}
+
+The number fields of the main line are \(K=\mathbb Q(\sqrt{-d})\) and \(E=K(\zeta)\), where \(\zeta\) is a primitive root of unity of order \(q_1\) (Section~\ref{sec:quadratic-fields}; Section~\ref{sec:cyclotomic-fields}). \(E\) is totally complex of degree \(2f\) with \(f=\varphi(q_1)\), so its signature is \((0,f)\). Fix an embedding \(\iota_0\colon E\to\mathbb C\) over \(K\): the embeddings over \(K\) are exactly the \(\iota_0\circ g\) (\(g\in\operatorname{Gal}(E/K)\)), and each complex place contains exactly one of them, so \(g\mapsto\iota_0\circ g\) maps \(\operatorname{Gal}(E/K)\cong(\mathbb Z/q_1)^\times\) bijectively onto the set of infinite places, which thereby becomes a group. At each infinite place \(v\) the embedding \(\Phi_v=\iota_0\circ g_v\) is chosen; these embeddings form a CM type of \(E\) (Section~\ref{sec:cm-fields}), and the relative form \(\prod_v\Phi_v(y)=N_{E/K}(y)\) of part (a) holds. The weights \(\kappa\) of the data are functions on the infinite places, and the a-places are the \(T\) infinite places of class \(1\) modulo \(q_0\) (Chapter~\ref{ch:l-data}). The two-sided estimate of the Gram determinant reads sizes at every embedding: the upper bound bounds a Gram determinant at every conjugate (Chapter~\ref{ch:g-size}), and the archimedean half of the product formula is part (a), applied to the norm of an algebraic number (Chapter~\ref{ch:l-heights}).
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Neukirch 1999; Marcus 1977 (embeddings, signature, trace and norm, Minkowski space).
+\item Mathlib: \lean{NumberField.InfinitePlace}, \lean{NumberField.IsTotallyComplex}, \lean{NumberField.mixedEmbedding}.
+\item Lean, compared at commit \lean{72fead10}, file \lean{New/Reduction/Data/FieldsAndPlaces.lean}: \lean{New.Parameters.galOfPlace} and \lean{New.Parameters.placeMulEquiv} (the group of infinite places, isomorphic to \(\operatorname{Gal}(E/K)\) and \((\mathbb Z/q_1)^\times\)), \lean{New.Parameters.numInfPlaces_E} (\(f=T\varphi(q_0)\)), \lean{New.Parameters.prod_phi_eq_norm} (\(\prod_v\Phi_v(y)=N_{E/K}(y)\)), and the \lean{New.CMType} instance of \(E\); \lean{New.HeightLe.nonneg_of_one} (in \lean{New/Reduction/Lattices/Heights.lean}: the norm of the multiplier \(H\) is the product of its conjugates, and \lean{New.log_product_formula} is applied to this rational number).
+\item Liu, \emph{The Rhythm of Primes}, §8.2, Proposition 8.3 (b), (c), (e), p. 29.
+\end{itemize}}
+
+\section{Rings of integers and Dedekind domains}\label{sec:ring-of-integers}
+
+\subsection{Definition}\label{sec:ring-of-integers-definition}
+
+A complex number \(x\) is an \emph{algebraic integer} if it is a root of a monic polynomial with integer coefficients. The \emph{ring of integers} \(\mathcal O_K\) of a number field \(K\) (Section~\ref{sec:number-field}) is the set of algebraic integers in \(K\).
+
+\begin{proposition}\label{prop:ring-of-integers-1}
+
+(a) \(x\) is an algebraic integer if and only if \(\mathbb Z[x]\) is a finitely generated \(\mathbb Z\)-module; hence sums and products of algebraic integers are algebraic integers, and \(\mathcal O_K\) is a ring. (b) For every \(x\in K\) there is a positive integer \(m\) with \(mx\in\mathcal O_K\), and \(\mathcal O_K\cap\mathbb Q=\mathbb Z\). (c) \(\mathcal O_K\) is a free \(\mathbb Z\)-module of rank \(n_K\); a \(\mathbb Z\)-basis of it is an \emph{integral basis}.
+
+\end{proposition}
+
+An integral domain \(R\) is a \emph{Dedekind domain} if it is Noetherian, integrally closed in its field of fractions, and every non-zero prime ideal is maximal.
+
+\meta{prop:ring-of-integers-1}{classical}{-}{-}{}{---}{}
+
+\begin{theorem}\label{thm:ring-of-integers-2}
+
+\(\mathcal O_K\) is a Dedekind domain. In a Dedekind domain every non-zero ideal is a product of prime ideals in a unique way, and the fractional ideals (non-zero finitely generated \(R\)-submodules of the field of fractions) form, under multiplication, the free abelian group on the non-zero prime ideals.
+
+\end{theorem}
+
+This gives the local language used later. Every non-zero prime ideal \(\mathfrak p\) lies over a unique prime number \(p\) (\(\mathfrak p\cap\mathbb Z=p\mathbb Z\)), and the residue field \(\mathcal O_K/\mathfrak p\) is finite with \(N(\mathfrak p)=p^{f}\) elements. In general the \emph{norm} \(N(\mathfrak a)=\#(\mathcal O_K/\mathfrak a)\) of a non-zero ideal is multiplicative, and \(N(x\mathcal O_K)=|N_{K/\mathbb Q}(x)|\). The valuation \(v_{\mathfrak p}(x)\) is the exponent of \(\mathfrak p\) in the factorisation of \(x\mathcal O_K\), and the normalised \(\mathfrak p\)-adic absolute value is \(|x|_{\mathfrak p}=N(\mathfrak p)^{-v_{\mathfrak p}(x)}\).
+
+Finitely generated torsion-free \(\mathcal O_K\)-modules are projective, and such a module of rank \(r\) is isomorphic to \(\mathcal O_K^{\,r-1}\oplus\mathfrak a\) for a fractional ideal \(\mathfrak a\), whose class in the ideal class group (Chapter~\ref{ch:c-bg-fields}) determines the module up to isomorphism (Steinitz's theorem). So when the class number exceeds \(1\), projective \(\mathcal O_K\)-modules need not be free.
+
+\meta{thm:ring-of-integers-2}{classical}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:ring-of-integers-proof}
+
+(c): By (b) we may choose a \(\mathbb Q\)-basis \(\omega_1,\dots,\omega_n\) of \(K\) inside \(\mathcal O_K\). The trace form \((x,y)\mapsto\operatorname{Tr}_{K/\mathbb Q}(xy)\) is non-degenerate on \(K\) (\(\operatorname{Tr}(x\cdot x^{-1})=n\neq0\)); let \(\omega_i^*\) be the dual basis. If \(x\in\mathcal O_K\), then \(x\omega_i\) is an algebraic integer, its trace is a sum of algebraic integers (proposition (a) of Number fields) and a rational number, hence an integer. So \(x=\sum_i\operatorname{Tr}(x\omega_i)\,\omega_i^*\in\bigoplus_i\mathbb Z\omega_i^*\). Thus \(\bigoplus\mathbb Z\omega_i\subset\mathcal O_K\subset\bigoplus\mathbb Z\omega_i^*\); a subgroup of a free abelian group of rank \(n\) is free of rank at most \(n\), and this one contains a subgroup of rank \(n\), so its rank is exactly \(n\).
+
+First half of Theorem~\ref{thm:ring-of-integers-2}: by (c) every ideal of \(\mathcal O_K\) is finitely generated, so \(\mathcal O_K\) is Noetherian. If \(x\in K\) is integral over \(\mathcal O_K\), it is integral over \(\mathbb Z\) by transitivity of integrality, so \(x\in\mathcal O_K\). A non-zero prime ideal \(\mathfrak p\) contains a non-zero integer (the norm of any non-zero element), so \(\mathcal O_K/\mathfrak p\) is a finite integral domain, hence a field. Unique factorisation of ideals is the general theorem on Dedekind domains; for its proof see the textbooks listed in the sources. ∎
+
+\subsection{Example}\label{sec:ring-of-integers-example}
+
+\(K=\mathbb Q(\sqrt{-5})\), \(\mathcal O_K=\mathbb Z[\sqrt{-5}]\) (Section~\ref{sec:quadratic-fields}). The norm of \(a+b\sqrt{-5}\) is \(a^2+5b^2\), which never equals \(2\) or \(3\). So the four factors (of norms \(4,9,6,6\)) in
+\[
+6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})
+\]
+are irreducible and pairwise non-associate: factorisation of elements is not unique. Factorisation of ideals is. Put
+\[
+\mathfrak p_2=(2,1+\sqrt{-5}),\qquad\mathfrak p_3=(3,1+\sqrt{-5}),\qquad\mathfrak p_3'=(3,1-\sqrt{-5}),
+\]
+of norms \(2,3,3\). Directly, \(\mathfrak p_2^2\) contains \(4\) and \((2+2\sqrt{-5})-(-4+2\sqrt{-5})=6\), hence \(2\), and all its generators are divisible by \(2\), so \(\mathfrak p_2^2=(2)\); likewise \((3)=\mathfrak p_3\mathfrak p_3'\). The element \(1+\sqrt{-5}\) lies in \(\mathfrak p_2\cap\mathfrak p_3=\mathfrak p_2\mathfrak p_3\), and both have norm \(6\), so \((1+\sqrt{-5})=\mathfrak p_2\mathfrak p_3\); similarly \((1-\sqrt{-5})=\mathfrak p_2\mathfrak p_3'\). Both factorisations refine to \((6)=\mathfrak p_2^2\mathfrak p_3\mathfrak p_3'\).
+
+\(\mathfrak p_2\) is not principal (no element has norm \(2\)), so it is a projective \(\mathcal O_K\)-module of rank \(1\) that is not free. On the other hand, by Steinitz's theorem \(\mathfrak p_2\oplus\mathfrak p_2\cong\mathcal O_K\oplus\mathfrak p_2^2=\mathcal O_K\oplus(2)\cong\mathcal O_K^2\) is free.
+
+\subsection{Role in this problem}\label{sec:ring-of-integers-role-in-this-problem}
+
+The main line uses rings of integers in three places. The first is generators: \(\mathcal O_K=\mathbb Z\bigl[\tfrac{1+\sqrt{-d}}2\bigr]\) and \(\mathcal O_E=\mathcal O_K[\zeta]=\mathbb Z\bigl[\tfrac{1+\sqrt{-d}}2,\zeta\bigr]\). So a homomorphism from \(\mathcal O_E\) to a ring of odd characteristic \(p\) is determined by the images of \(\zeta\) and \(\sqrt{-d}\), and the decomposition of primes in \(E\) and the Frobenius elements are computed from this (Chapter~\ref{ch:d-field}). The second is unique factorisation of ideals and the finiteness of the class group: the primes \(p_i\equiv1\pmod{q_2^2}\) of the data split in \(K\), \(p_i\mathcal O_K=I_i\bar I_i\); among \(h_K+1\) such primes two of the \(I_i,I_j\) lie in the same class, so \(I_i\bar I_j\) is principal, and its generator \(\bar\pi_M\) satisfies \(\pi_M\bar\pi_M=p_ip_j\), which is \(M=p_0p_1\) (Chapter~\ref{ch:l-data}). The third is integrality: a linearly independent family with coordinates in the ring of integers has index \(0\), its Gram determinant is a nonzero algebraic integer, and its norm has absolute value at least \(1\) (Chapter~\ref{ch:g-size}). The main line reads integrality at prime places \(\iota\colon\mathbb C\simeq\overline{\mathbb Q}_\ell\) instead of prime ideals (Chapter~\ref{ch:l-heights}).
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Neukirch 1999; Samuel 1970 (rings of integers, Dedekind domains, unique factorisation of ideals, Steinitz's theorem).
+\item Mathlib: \lean{NumberField.RingOfIntegers}, \lean{IsDedekindDomain}, \lean{Ideal.absNorm}, \lean{NumberField.classNumber}.
+\item Lean, compared at commit \lean{72fead10}: \lean{New.QuadField.different_eq_span_and_adjoin_betaK} (\(\mathcal O_K=\mathbb Z[\tfrac{1+\sqrt{-d}}2]\), in \lean{Lib/General/NumberTheory/ImaginaryQuadraticField.lean}); \lean{New.Parameters.differentIdeal_eq_span_and_adjoin_eq_top} and \lean{New.Parameters.adjoin_betaKInE_zetaInt_eq_top} (\(\mathcal O_E=\mathcal O_K[\zeta]=\mathbb Z[\beta_K,\zeta]\)), \lean{New.Parameters.ringHom_ext_zetaInt_betaKInE}, in \lean{New/Derivatives/Field/PrimeDecomposition.lean}; \lean{New.Parameters.exists_prime_pair_norm} and \lean{New.exists_ne_isPrincipal_mul} (the pigeonhole argument on classes, in \lean{New/Reduction/Data/Existence.lean}).
+\item Liu, \emph{The Rhythm of Primes}, §7.1, Definition 7.1 (prime places), p. 24; §8.5, Lemma 8.12, p. 33; §10.1, Proposition 10.1, p. 40; §10.2, Lemma 10.4, p. 41.
+\end{itemize}}
+
+\section{Discriminant and different}\label{sec:discriminant-different}
+
+\subsection{Definition}\label{sec:discriminant-different-definition}
+
+Let \(\omega_1,\dots,\omega_n\) be an integral basis of the number field \(K\) (Section~\ref{sec:ring-of-integers}) and \(\sigma_1,\dots,\sigma_n\) its embeddings. The \emph{discriminant} of \(K\) is
+\[
+d_K=\det\bigl(\operatorname{Tr}_{K/\mathbb Q}(\omega_i\omega_j)\bigr)_{i,j}=\det\bigl(\sigma_j(\omega_i)\bigr)_{i,j}^{\,2}.
+\]
+Two integral bases differ by a matrix in \(\mathrm{GL}_n(\mathbb Z)\), of determinant \(\pm1\), so \(d_K\) does not depend on the choice. It is a non-zero integer of sign \((-1)^{r_2}\).
+
+The dual of \(\mathcal O_K\) under the trace form,
+\[
+\mathfrak D_K^{-1}=\{x\in K:\operatorname{Tr}_{K/\mathbb Q}(x\mathcal O_K)\subset\mathbb Z\},
+\]
+is a fractional ideal containing \(\mathcal O_K\), the \emph{inverse different}; its inverse \(\mathfrak D_K\) is an integral ideal, the \emph{different}. For an extension \(L/K\) of number fields the relative inverse different is \(\mathfrak D_{L/K}^{-1}=\{x\in L:\operatorname{Tr}_{L/K}(x\mathcal O_L)\subset\mathcal O_K\}\), and the relative discriminant is \(\mathfrak d_{L/K}=N_{L/K}(\mathfrak D_{L/K})\). Differents are transitive: for \(M\supset L\supset K\), \(\mathfrak D_{M/K}=\mathfrak D_{M/L}\,\mathfrak D_{L/K}\mathcal O_M\). The \emph{root discriminant} of \(K\) is \(\mathrm{rd}_K=|d_K|^{1/n_K}\).
+
+\begin{theorem}\label{thm:discriminant-different-main}
+
+(a) \(N(\mathfrak D_K)=|d_K|\).
+
+(b) (Dedekind) A prime \(p\) divides \(d_K\) if and only if \(p\) ramifies in \(K\), that is, some \(e_{\mathfrak p}>1\) in \(p\mathcal O_K=\prod\mathfrak p^{e_{\mathfrak p}}\). More precisely, \(\mathfrak p\mid\mathfrak D_K\) if and only if \(e_{\mathfrak p}>1\); then \(v_{\mathfrak p}(\mathfrak D_K)\ge e_{\mathfrak p}-1\), with equality if and only if \(p\nmid e_{\mathfrak p}\) (tame ramification).
+
+(c) In the Minkowski space \(\mathbb R^{r_1}\times\mathbb C^{r_2}\) (Section~\ref{sec:number-field}) with the usual Lebesgue measure (\(\mathbb C=\mathbb R^2\)), the covolume of \(\mathcal O_K\) is \(2^{-r_2}\sqrt{|d_K|}\); with the trace metric \(\|x\|^2=\sum_\sigma|\sigma(x)|^2\) it is \(\sqrt{|d_K|}\). A fractional ideal \(\mathfrak a\) has \(N(\mathfrak a)\) times the covolume of \(\mathcal O_K\).
+
+(d) For an extension \(L/K\), \(|d_L|=|d_K|^{[L:K]}\,N_{K/\mathbb Q}(\mathfrak d_{L/K})\); equivalently
+\[
+\log\mathrm{rd}_L=\log\mathrm{rd}_K+\frac{1}{[L:\mathbb Q]}\log N_{L/\mathbb Q}(\mathfrak D_{L/K}).
+\]
+
+\end{theorem}
+
+\meta{thm:discriminant-different-main}{classical}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:discriminant-different-proof}
+
+(a): If \(\omega_i^*\) is the basis dual to \(\omega_i\) under the trace form, then \(\mathfrak D_K^{-1}=\bigoplus\mathbb Z\omega_i^*\) and \(\omega_i=\sum_j\operatorname{Tr}(\omega_i\omega_j)\,\omega_j^*\). So \([\mathfrak D_K^{-1}:\mathcal O_K]=|d_K|\). On the other hand \([\mathfrak a^{-1}:\mathcal O_K]=[\mathcal O_K:\mathfrak a]=N(\mathfrak a)\) for an integral ideal \(\mathfrak a\).
+
+First sentence of (b): reducing an integral basis modulo \(p\), \(d_K\bmod p\) is the discriminant of the trace form of the \(\mathbb F_p\)-algebra \(A=\mathcal O_K/p\mathcal O_K\), and \(A\cong\prod_{\mathfrak p\mid p}\mathcal O_K/\mathfrak p^{e_{\mathfrak p}}\). If some \(e_{\mathfrak p}>1\), \(A\) has a non-zero nilpotent \(u\); for every \(a\in A\), \(ua\) is nilpotent, multiplication by \(ua\) is nilpotent and has trace \(0\), so \(u\) lies in the kernel of the trace form and the discriminant vanishes. If all \(e_{\mathfrak p}=1\), \(A\) is a product of finite fields, whose extensions are separable, so the trace form is non-degenerate and the discriminant does not vanish. For the precise statement on \(v_{\mathfrak p}(\mathfrak D_K)\) see the textbooks listed in the sources.
+
+(c): Put \(B=(\sigma_j(\omega_i))\). In the trace metric the Gram matrix of the \(\omega_i\) is \(\bigl(\sum_\sigma\sigma(\omega_i)\overline{\sigma(\omega_j)}\bigr)=BB^*\), of determinant \(|\det B|^2=|d_K|\). A pair of conjugate embeddings contributes \(2|\sigma(x)|^2\) to the trace metric, which multiplies the lengths in that complex coordinate by \(\sqrt2\); so the Lebesgue covolume is \(2^{-r_2}\) times the covolume in the trace metric. The last sentence is \([\mathcal O_K:\mathfrak a]=N(\mathfrak a)\).
+
+(d): By transitivity \(\mathfrak D_L=\mathfrak D_{L/K}\mathfrak D_K\mathcal O_L\). Taking \(N_{L/\mathbb Q}\) and using (a),
+\[
+|d_L|=N_{L/\mathbb Q}(\mathfrak D_{L/K})\,N_{K/\mathbb Q}(\mathfrak D_K)^{[L:K]},
+\]
+and \(N_{L/\mathbb Q}(\mathfrak D_{L/K})=N_{K/\mathbb Q}(\mathfrak d_{L/K})\). Take logarithms and divide by \([L:\mathbb Q]\). ∎
+
+\subsection{Examples}\label{sec:discriminant-different-examples}
+
+\(K=\mathbb Q(i)\) with integral basis \(1,i\). \(\operatorname{Tr}(1)=2\), \(\operatorname{Tr}(i)=0\), \(\operatorname{Tr}(i^2)=-2\), so \(d_K=\det\begin{pmatrix}2&0\\0&-2\end{pmatrix}=-4\). For \(x=a+bi\), \(\operatorname{Tr}(x)=2a\) and \(\operatorname{Tr}(xi)=-2b\), so \(\mathfrak D_K^{-1}=\tfrac12\mathbb Z[i]\) and \(\mathfrak D_K=(2)=(1+i)^2\), of norm \(4=|d_K|\). The only ramified prime is \(2=-i(1+i)^2\); \(v_{(1+i)}(\mathfrak D_K)=2>e-1=1\), wild ramification, since \(p=e=2\). A fundamental domain of \(\mathbb Z[i]\subset\mathbb C\) is the unit square, of area \(1=2^{-1}\sqrt4\).
+
+\(K=\mathbb Q(\sqrt{-7})\), \(\mathcal O_K=\mathbb Z[\alpha]\) with \(\alpha=\tfrac{1+\sqrt{-7}}2\), \(\alpha^2=\alpha-2\). \(\operatorname{Tr}(1)=2\), \(\operatorname{Tr}(\alpha)=1\), \(\operatorname{Tr}(\alpha^2)=1-4=-3\), so \(d_K=\det\begin{pmatrix}2&1\\1&-3\end{pmatrix}=-7\), \(\mathfrak D_K=(\sqrt{-7})\), and \(7\) is tamely ramified (\(v=1=e-1\)). A fundamental domain is the parallelogram on \(1,\alpha\), of area \(\Im \alpha=\tfrac{\sqrt7}2=2^{-1}\sqrt7\).
+
+A tower: \(E=\mathbb Q(\sqrt{-3},\sqrt{-7})\supset K_0=\mathbb Q(\sqrt{-7})\). The three quadratic subfields of \(E\) are \(\mathbb Q(\sqrt{-3})\), \(\mathbb Q(\sqrt{-7})\), \(\mathbb Q(\sqrt{21})\), of discriminants \(-3,-7,21\); by the conductor–discriminant formula \(d_E=(-3)(-7)(21)=441\), and \(\mathrm{rd}_E=\sqrt{21}\approx4.5826\). By (d), \(\tfrac14\log N_{E/\mathbb Q}(\mathfrak D_{E/K_0})=\log\sqrt{21}-\log\sqrt7=\tfrac12\log3\approx0.5493\), that is \(N(\mathfrak d_{E/K_0})=9\): \(E/K_0\) ramifies only above \(3\). Check: \(|d_{K_0}|^2N(\mathfrak d_{E/K_0})=49\cdot9=441\).
+
+The field of the main line. Let \(K=\mathbb Q(\sqrt{-d})\) with \(d\equiv3\pmod4\) prime, let \(\zeta\) be a primitive root of unity of order \(q_1\) with \(d\nmid q_1\), let \(P\) be the cyclotomic polynomial of order \(q_1\), and \(E=K(\zeta)\). The different of \(E/K\) is \((P'(\zeta))\); since \(\mathbb Z[\zeta]\) is the ring of integers of \(\mathbb Q(\zeta)\), \(|N_{\mathbb Q(\zeta)/\mathbb Q}(P'(\zeta))|=|d_{\mathbb Q(\zeta)}|=q_1^{\varphi(q_1)}\prod_{p\mid q_1}p^{-\varphi(q_1)/(p-1)}\), and \([E:\mathbb Q(\zeta)]=2\). By (d),
+\[
+\mathrm{rd}_E=\sqrt d\cdot\mathrm{rd}_{\mathbb Q(\zeta)}=\sqrt d\cdot q_1\prod_{p\mid q_1}p^{-1/(p-1)} .
+\]
+For instance \(q_1=16\), \(d=7\): \(E=\mathbb Q(\sqrt{-7},\zeta_{16})\) has degree \(16\), \(\mathrm{rd}_E=\sqrt7\cdot16\cdot2^{-1}=8\sqrt7\approx21.17\), and \(|d_E|=(8\sqrt7)^{16}=2^{48}\cdot7^8\). The conductor–discriminant formula gives the same number: the characters of \(E\) are the eight characters \(\xi\) modulo \(16\) and their products with \(\chi_{-7}\); the conductors of the former multiply to \(1\cdot4\cdot8\cdot8\cdot16^4=2^{24}=|d_{\mathbb Q(\zeta_{16})}|\), and each conductor of the latter has an extra factor \(7\). In the main line \(q_1=q_0T\) and every prime factor of \(T\) divides \(q_0\), so \(\mathrm{rd}_E=T\sqrt d\cdot q_0\prod_{p\mid q_0}p^{-1/(p-1)}\), that is, \(T\sqrt d\) times a constant depending on \(q_0\) only.
+
+\subsection{Role in this problem}\label{sec:discriminant-different-role-in-this-problem}
+
+The main line uses the different of \(E=K(\zeta)\). It is principal, generated by \(\delta_E=c\,P'(\zeta)\sqrt{-d}\) with \(c\in\mathcal O_E\), \(c\bar c=1\); \(\delta_E\) is purely imaginary, \(\bar\delta_E=-\delta_E\). By (a), \(\prod_v|\sigma_v(\delta_E)|=\mathrm{rd}_E^{\,f}\), the product over the \(f\) infinite places of \(E\), where \(\sigma_v\) is an embedding at \(v\) and the absolute value is the usual one, not squared; and \(|\sigma_v(\delta_E)|=|\sigma_v(P'(\zeta))|\sqrt d\) (Chapter~\ref{ch:d-field}). The different contains \(q_1d\); by the half of (b) that says "if \(p\in\mathfrak p^2\) then \(\mathfrak p\) divides the different", primes not dividing \(q_1d\) are unramified in \(E\), so among the non-split primes (that is, the inert primes and \(d\)) only \(d\) ramifies. The root discriminant satisfies \(x^{10}\le\mathrm{rd}_E\le x^{12}\), where \(x\) is the length of the prime sum. It enters the number \(\Omega=\exp\bigl(\gamma-\Re \tfrac{L'}L(1,\chi_K)\bigr)\cdot2\pi/\mathrm{rd}_E\), which comes from the Chowla–Selberg formula for the periods of CM elliptic curves (Chapter~\ref{ch:i-bg-cm}); it also enters the lower limit \(N_-=\bar\kappa^m(M\,\mathrm{rd}_E/2\pi)^{m-1}b^{-15/2}\) for the level \(N\), and through Minkowski's bound it gives the class number bound \(\log h_E\le x^{30}\) (Chapters~\ref{ch:l-data} and~\ref{ch:o-bg-lattices}). In the proof of Theorem B, the volume \(2^{r_2}/\sqrt{|d_E|}\) of the integral finite adeles (the inverse of the covolume in (c)) and \(|\sigma_v(\delta_E)|\) appear in the computation of volumes and masses (Chapter~\ref{ch:b-moment}).
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Neukirch 1999 (discriminant, different, Dedekind's ramification theorem, covolume); Serre 1979 (the exponent of the different and tame ramification); Washington 1997 (the conductor–discriminant formula, discriminants of cyclotomic fields).
+\item Mathlib: \lean{NumberField.discr}, \lean{differentIdeal}, \lean{NumberField.absNorm_differentIdeal}, \lean{pow_sub_one_dvd_differentIdeal}, \lean{NumberField.abs_discr_gt_two}.
+\item Lean, compared at commit \lean{72fead10}, file \lean{New/Derivatives/Field/PrimeDecomposition.lean}: \lean{New.Parameters.differentIdeal_eq_span_and_adjoin_eq_top} (the different of \(E/K\) is generated by \(P'(z)\)), \lean{New.Parameters.differentIdeal_eq_span_relDifferentGen_mul}, \lean{New.Parameters.conductor_mem_differentIdeal} (the different contains \(q_1d\)), \lean{New.Parameters.deltaE}, \lean{New.Parameters.star_deltaE}, \lean{New.Parameters.differentIdeal_eq_span_deltaE}, \lean{New.Parameters.prod_deltaE_eq_rootDiscr_pow} (by (a)), \lean{New.Parameters.infinitePlace_apply_deltaE}, \lean{New.Parameters.natCast_notMem_sq} (through \lean{New.dvd_differentIdeal_of_mem_sq}, the consequence of the bound \(v_{\mathfrak p}(\mathfrak D)\ge e_{\mathfrak p}-1\) in (b) that \(e_{\mathfrak p}\ge2\) gives \(v_{\mathfrak p}(\mathfrak D)\ge1\), in \lean{Lib/General/NumberTheory/EmbeddingsAndDifferent.lean}); \lean{New.Data.hasLogBound_deltaE} and \lean{New.Data.rootDisc_mem_Icc} (in \lean{New/Derivatives/Field/ChosenPlaces.lean}); \lean{New.rootDiscr_mem_Icc} (in \lean{New/Reduction/Data/AdmissibleData.lean}: if a positive integer \(c\) lies in the different, then \(1\le\mathrm{rd}\le c\)); \lean{New.Data.log_classNumber_le} and \lean{New.Data.abs_log_M_mul_rootDisc_le} (in \lean{New/Reduction/Data/Sizes.lean}); \lean{New.abs_discr_eq_rootDiscr_pow} and \lean{New.volÔ_eq} (in \lean{Lib/General/NumberTheory/EmbeddingsAndDifferent.lean}; the latter is used in the volume computations of \lean{New/Spanning/}).
+\item Liu, \emph{The Rhythm of Primes}, §8.2 (\(\Omega\) and \(\mathrm{rd}_E\)), pp. 29–30; §8.4, Proposition 8.9, p. 32; §10.1, Propositions 10.1 and 10.2 and Remark 10.3, pp. 40–41.
+\end{itemize}}
+
+\section{Quadratic fields}\label{sec:quadratic-fields}
+
+\subsection{Definition}\label{sec:quadratic-fields-definition}
+
+Let \(D\neq0,1\) be a squarefree integer. \(K=\mathbb Q(\sqrt D)\) is a \emph{quadratic field}; every quadratic field has this form for exactly one \(D\). For \(D>0\) the field is real quadratic (totally real), for \(D<0\) imaginary quadratic (totally complex). The non-trivial automorphism of \(K\) is \(x=a+b\sqrt D\mapsto\bar x=a-b\sqrt D\), and \(\operatorname{Tr}(x)=2a\), \(N(x)=x\bar x=a^2-Db^2\).
+
+\begin{proposition}\label{prop:quadratic-fields-main}
+
+(a) If \(D\equiv2,3\pmod4\), then \(\mathcal O_K=\mathbb Z[\sqrt D]\); if \(D\equiv1\pmod4\), then \(\mathcal O_K=\mathbb Z\bigl[\tfrac{1+\sqrt D}2\bigr]\).
+
+(b) The discriminant (Section~\ref{sec:discriminant-different}) is \(d_K=4D\) or \(d_K=D\) respectively; uniformly, \(\mathcal O_K=\mathbb Z\bigl[\tfrac{d_K+\sqrt{d_K}}2\bigr]\). Such numbers \(d_K\) are called fundamental discriminants.
+
+(c) The unit group of an imaginary quadratic field is a finite group of roots of unity: \(\{\pm1,\pm i\}\) for \(D=-1\), the sixth roots of unity for \(D=-3\), and \(\{\pm1\}\) otherwise. The unit group of a real quadratic field is \(\{\pm\varepsilon^k:k\in\mathbb Z\}\) for a fundamental unit \(\varepsilon>1\) (Section~\ref{sec:dirichlet-unit-theorem}).
+
+\end{proposition}
+
+Whether a prime splits, is inert or ramifies in \(K\) is decided by the Kronecker symbol, \(\chi_{d_K}(p)=1,-1,0\); this law and \(\zeta_K(s)=\zeta(s)L(s,\chi_{d_K})\) are in the character of a quadratic field, and the splitting of primes in general number fields in Splitting and ramification of primes.
+
+\meta{prop:quadratic-fields-main}{classical}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:quadratic-fields-proof}
+
+(a): The minimal polynomial of \(x=a+b\sqrt D\) is \(t^2-\operatorname{Tr}(x)t+N(x)\), so \(x\) is an algebraic integer if and only if \(2a\) and \(a^2-Db^2\) are integers. Write \(a=u/2\). From \(4Db^2=u^2-4(a^2-Db^2)\in\mathbb Z\) and \(D\) squarefree, \(v=2b\) is an integer, and the condition becomes \(u^2\equiv Dv^2\pmod4\). Squares are \(0\) or \(1\) modulo \(4\): if \(D\equiv2,3\pmod4\), \(u\) and \(v\) must both be even; if \(D\equiv1\pmod4\), the condition is \(u\equiv v\pmod2\).
+
+(b): For the basis \(1,\omega\), \(\det\begin{pmatrix}1&1\\\omega&\bar\omega\end{pmatrix}^2=(\omega-\bar\omega)^2\), which is \(4D\) for \(\omega=\sqrt D\) and \(D\) for \(\omega=\tfrac{1+\sqrt D}2\).
+
+(c): An imaginary quadratic field has one complex place and \(N(x)=|x|^2\). Units have norm \(1\), so they lie in the intersection of the lattice \(\mathcal O_K\subset\mathbb C\) with the unit circle, a finite set; solving \(a^2+|D|b^2=1\) (or \(u^2+|D|v^2=4\) when \(D\equiv1\bmod4\)) gives the groups listed. ∎
+
+\subsection{Examples}\label{sec:quadratic-fields-examples}
+
+\(\mathbb Q(\sqrt5)\): \(\tfrac{1+\sqrt5}2\) satisfies \(t^2-t-1=0\), so it is an integer, but it is not in \(\mathbb Z[\sqrt5]\). The index of \(\mathbb Z[\sqrt5]\) in \(\mathcal O_K\) is \(2\), and its discriminant is \((2\sqrt5)^2=20=2^2\cdot d_K\), in accordance with the general rule that the discriminant of a subring is the square of its index times \(d_K\). The fundamental unit is \(\varepsilon=\tfrac{1+\sqrt5}2\), with \(N(\varepsilon)=-1\).
+
+\(\mathbb Q(\sqrt{-23})\): \(-23\equiv1\pmod4\), \(d_K=-23\), \(\mathcal O_K=\mathbb Z[\alpha]\) with \(\alpha=\tfrac{1+\sqrt{-23}}2\), \(\alpha^2=\alpha-6\), and the only units are \(\pm1\). The norm form is \(N(a+b\alpha)=a^2+ab+6b^2\); among the positive integers up to \(10\) it takes only the values \(1,4,6,8,9\). Both \(2\) and \(3\) split in \(K\) (\(-23\equiv1\pmod8\), and \(-23\equiv1\pmod3\) is a square), but no element has norm \(2\) or \(3\), so the prime ideals above them are not principal. \(N(1+\alpha)=8\) and \(1+\alpha\) is not divisible by \(2\), so \((1+\alpha)\) is the cube of one prime ideal above \(2\): it is \(\bar{\mathfrak p}^3\) with \(\bar{\mathfrak p}=(2,1-\alpha)\). There are exactly three reduced binary quadratic forms of discriminant \(-23\), \(x^2+xy+6y^2\) and \(2x^2\pm xy+3y^2\), so the class number is \(3\), and the class group is generated by \(\mathfrak p=(2,\alpha)\). As a lattice in \(\mathbb C\), \(\mathcal O_K=\mathbb Z+\mathbb Z\alpha\); the three ideal classes give three lattices that are not homothetic, that is, three elliptic curves with complex multiplication by \(\mathcal O_K\) (Chapter~\ref{ch:i-bg-cm}).
+
+\subsection{Role in this problem}\label{sec:quadratic-fields-role-in-this-problem}
+
+The base field of the main line is \(K=\mathbb Q(\sqrt{-d})\), where \(d\) is a prime with \(d\equiv q_0/2-1\pmod{q_0}\) and \(18480\mid q_0\) (Chapter~\ref{ch:l-data}). From \(16\mid q_0\) we get \(d\equiv7\pmod8\), so \(-d\equiv1\pmod8\) is a fundamental discriminant, \(\mathcal O_K=\mathbb Z\bigl[\tfrac{1+\sqrt{-d}}2\bigr]\), the different is \((\sqrt{-d})\), the only units are \(\pm1\), the only ramified prime is \(d\), and \(2\) splits. The quadratic character \(\chi_K\) of \(K\) is the Legendre symbol \((\cdot/d)\) (Section~\ref{sec:quadratic-reciprocity}). The weight \(1-\chi_K(n)\) of the prime sums is nonzero only at powers of the non-split primes (that is, the inert primes and \(d\)); the primes dividing \(q_0\) all split in \(K\), so every non-split prime is at least \(13\) (Chapters~\ref{ch:r-criterion} and~\ref{ch:l-primesums}). The primes \(p_0,p_1\equiv1\pmod{q_2^2}\) of the data split in \(K\), and a pigeonhole argument on the class group makes \(M=p_0p_1\) the norm \(\pi_M\bar\pi_M\) of an element of \(\mathcal O_K\) (Chapter~\ref{ch:l-data}). The periods of the elliptic curves with complex multiplication by \(\mathcal O_K\) enter the number \(\Omega\) through the Chowla–Selberg formula (Chapter~\ref{ch:i-bg-cm}).
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Ireland–Rosen 1990; Neukirch 1999 (rings of integers, discriminants and units of quadratic fields).
+\item Cox 1989 (binary quadratic forms, ideal classes and complex multiplication); Cohen 1993 (reduced forms and the computation of class numbers).
+\item Lean, compared at commit \lean{72fead10}, file \lean{Lib/General/NumberTheory/ImaginaryQuadraticField.lean}: \lean{New.QuadField} (\(K\), a quadratic CM field), \lean{New.QuadField.different_eq_span_and_adjoin_betaK} (for \(d\equiv7\pmod8\), \(\mathcal O_K=\mathbb Z[\tfrac{1+\sqrt{-d}}2]\) and the different is \((\sqrt{-d})\)), \lean{New.QuadField.q_eq_iff_chiK_ne_neg_one} and \lean{New.QuadField.prime_inert_or_eq_mul} (the decomposition law), \lean{New.chiK}; \lean{New.Parameters.chiK_eq_one_of_dvd} and \lean{New.Parameters.thirteen_le_of_chiK_ne_one} (in \lean{New/Reduction/Data/FieldsAndPlaces.lean}); \lean{New.Parameters.exists_prime_pair_norm} (in \lean{New/Reduction/Data/Existence.lean}).
+\item Liu, \emph{The Rhythm of Primes}, §8.1, Definition 8.1 and Lemma 8.2, pp. 28–29; §8.5, Lemma 8.12, p. 33.
+\end{itemize}}
+
+\section{Totally real fields and CM fields}\label{sec:cm-fields}
+
+\subsection{Definition}\label{sec:cm-fields-definition}
+
+A number field all of whose embeddings are real is \emph{totally real}. A number field \(E\) is a \emph{CM field} if it is a quadratic extension of a totally real field \(F\) and is itself totally complex (Section~\ref{sec:number-field}). Then \(F\) is the largest totally real subfield of \(E\), written \(E^+\). Equivalently, \(E=F(\sqrt{-\delta})\) with \(\delta\in F\) \emph{totally positive}: \(\tau(\delta)>0\) for every embedding \(\tau\) of \(F\). A \emph{CM type} of \(E\) is a set \(\Phi\) of half of the embeddings such that \(\Phi\) and its complex conjugate \(\bar\Phi\) partition all embeddings.
+
+\begin{proposition}[complex conjugation is central]\label{prop:cm-fields-1}
+
+Let \(E\) be a CM field and \(c\) the non-trivial automorphism of \(E/E^+\). Then for every embedding \(\sigma\colon E\to\mathbb C\) and every \(x\in E\),
+\[
+\sigma(c(x))=\overline{\sigma(x)} .
+\]
+Hence \(c\) commutes with every automorphism of \(E\); composites and Galois closures of CM fields are CM fields.
+
+\end{proposition}
+
+\meta{prop:cm-fields-1}{classical}{-}{-}{}{---}{}
+
+\begin{proposition}\label{prop:cm-fields-2}
+
+A totally complex number field \(E\) that is an abelian extension of \(\mathbb Q\) is a CM field.
+
+\end{proposition}
+
+Hermitian forms make sense over a CM field. For \(a_1,\dots,a_n\in F\) put \(h(x,y)=\sum_ia_ix_i\,c(y_i)\) for \(x,y\in E^n\). By Proposition~\ref{prop:cm-fields-1}, \(\sigma(h(x,x))=\sum_i\sigma(a_i)|\sigma(x_i)|^2\) for every embedding \(\sigma\). So when all \(a_i\) are totally positive, \(h\) is a positive definite Hermitian form under every embedding; it is called \emph{totally positive definite}, and its unitary group is compact at every real place of \(F\) (Chapter~\ref{ch:c-bg-unitary}).
+
+\meta{prop:cm-fields-2}{classical}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:cm-fields-proof}
+
+Proposition~\ref{prop:cm-fields-1}: write \(E=F(\sqrt{-\delta})\) and \(x=a+b\sqrt{-\delta}\) with \(a,b\in F\). Since \(F\) is totally real, \(\sigma(a)\) and \(\sigma(b)\) are real; since \(\sigma(\sqrt{-\delta})^2=-\sigma(\delta)<0\), \(\sigma(\sqrt{-\delta})\) is purely imaginary. Hence
+\[
+\sigma(c(x))=\sigma(a)-\sigma(b)\sigma(\sqrt{-\delta})=\overline{\sigma(a)+\sigma(b)\sigma(\sqrt{-\delta})}=\overline{\sigma(x)}.
+\]
+If \(g\) is an automorphism of \(E\), the same identity for \(\sigma\circ g\) gives \(\sigma gc=\overline{\sigma g}=\sigma cg\), so \(gc=cg\). The statements on composites and Galois closures follow from the same identity; for details see the textbooks listed in the sources.
+
+Proposition~\ref{prop:cm-fields-2}: for every embedding \(\sigma\), \(c_\sigma(x)=\sigma^{-1}\bigl(\overline{\sigma(x)}\bigr)\) defines an automorphism of \(E\) (\(E/\mathbb Q\) is Galois, so \(\sigma(E)\) is stable under complex conjugation). For another embedding \(\sigma g\), \(c_{\sigma g}=g^{-1}c_\sigma g=c_\sigma\) because the Galois group is abelian. So \(c=c_\sigma\) does not depend on \(\sigma\), and \(c\neq1\) because \(E\) is totally complex. For \(x\) in the fixed field \(F\) of \(c\), \(\overline{\sigma(x)}=\sigma(c(x))=\sigma(x)\): every embedding maps \(F\) into \(\mathbb R\), so \(F\) is totally real, and \([E:F]=2\). ∎
+
+\subsection{Examples}\label{sec:cm-fields-examples}
+
+\(E=\mathbb Q(\zeta_5)\). Here \(E^+=\mathbb Q(\zeta_5+\zeta_5^{-1})=\mathbb Q(\sqrt5)\), since \(\zeta_5+\zeta_5^{-1}=\tfrac{-1+\sqrt5}2\). With \(t=\zeta_5+\zeta_5^{-1}\) we have \(t^2+t-1=0\) and \((\zeta_5-\zeta_5^{-1})^2=t^2-4=-3-t=-\tfrac{5+\sqrt5}2\), so \(E=F(\sqrt{-\delta})\) with \(\delta=\tfrac{5+\sqrt5}2\). Both conjugates \(\tfrac{5\pm\sqrt5}2\approx3.618,\ 1.382\) are positive, so \(\delta\) is totally positive. A numerical check: the embedding \(\zeta_5\mapsto e^{2\pi i/5}\) gives \((2i\sin72^\circ)^2\approx-3.618034\), and \(\zeta_5\mapsto e^{4\pi i/5}\) gives \((2i\sin144^\circ)^2\approx-1.381966\). Complex conjugation is \(\zeta_5\mapsto\zeta_5^{-1}\).
+
+\(E=\mathbb Q(\sqrt{-3},\sqrt{-7})\). It is abelian over \(\mathbb Q\) with group \((\mathbb Z/2)^2\) and totally complex, so it is CM by Proposition~\ref{prop:cm-fields-2}. Complex conjugation changes the signs of both \(\sqrt{-3}\) and \(\sqrt{-7}\) and fixes \(\sqrt{-3}\sqrt{-7}=-\sqrt{21}\), so \(E^+=\mathbb Q(\sqrt{21})\). The two of the four embeddings with \(\sqrt{-7}\mapsto i\sqrt7\) form a CM type.
+
+A non-example: \(\mathbb Q(\sqrt[3]2,\sqrt{-3})\) is a totally complex Galois extension with group \(S_3\). Complex conjugation is a transposition, not central; the cubic subfields \(\mathbb Q(\sqrt[3]2\,\zeta_3^k)\) are not totally real, so there is no totally real subfield of index \(2\), and the field is not CM.
+
+\subsection{Role in this problem}\label{sec:cm-fields-role-in-this-problem}
+
+The field \(E=K(\zeta)\) of the main line embeds in \(\mathbb Q(\zeta_{q_1d})\), so it is a totally complex abelian field and, by Proposition~\ref{prop:cm-fields-2}, a CM field; its complex conjugation sends \(\zeta\) to \(\zeta^{-1}\) and \(\sqrt{-d}\) to \(-\sqrt{-d}\) (Section~\ref{sec:cyclotomic-fields}). Proposition~\ref{prop:cm-fields-1} is used in three places. First, conjugates of Gram determinants: for vectors with coordinates in \(E\) and a rational Gram matrix, \(\sigma(\langle v_i,v_k\rangle)=\langle\sigma v_i,\sigma v_k\rangle\), because the embedding \(\sigma\) commutes with complex conjugation (Lemma 5 of a Gram determinant from both sides). Second, characters of \(\mathrm U(1)\): \(\mathrm U(1)(\mathbb A)\) consists of the adeles \(u\) of \(E\) with \(u\bar u=1\), and the twists of the main line are characters of it (Chapter~\ref{ch:l-data}). Third, Hermitian spaces: \(X_j\), \(Y_j\), \(W_j\), \(V_j\) are Hermitian spaces over \(E/E^+\), of which \(X_j\) and \(V_j\) are totally positive definite, so their unitary groups are compact at every real place of \(E^+\) (Chapters~\ref{ch:u-spaces} and~\ref{ch:c-bg-unitary}). Moreover \(E\) contains a primitive root of unity of order \(5040\), so \(E/E^+\) is unramified at every finite place and \(|d_E|=d_{E^+}^2\) (Section~\ref{sec:local-fields}).
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Washington 1997 (CM fields, centrality of complex conjugation, unit index); Shimura 1998 (CM fields and CM types).
+\item Mathlib: \lean{NumberField.IsCMField}, \lean{NumberField.IsCMField.of_isAbelianGalois} (a totally complex abelian field is CM).
+\item Lean, compared at commit \lean{72fead10}: \lean{New.Parameters.toCycloField} and the \lean{IsAbelianGalois} instance of \(E\) over \(\mathbb Q\) (in \lean{New/Reduction/Data/FieldsAndPlaces.lean}), through which \lean{New.Data.E} carries Mathlib's \lean{IsCMField} (in \lean{New/Reduction/Data/AdmissibleData.lean}); the CM type \lean{New.CMType}; \lean{New.HasPrimitiveRoot5040} (in \lean{Lib/Adelic/Adeles/Basic.lean}, with the instance for \(E\) in \lean{New/Derivatives/Field/PrimeDecomposition.lean}); \lean{New.differentIdeal_eq_top} and \lean{New.abs_discr_eq_discr_maximalRealSubfield_sq} (in \lean{Lib/General/NumberTheory/EmbeddingsAndDifferent.lean}); \lean{New.isCMField_of_forall_exists_conj} and \lean{New.isCMField_adjoinRoot_of_forall_root_mul_star_eq} (two criteria for CM fields, in \lean{Lib/General/NumberTheory/CMFields.lean}, used for base change of Galois representations and for auxiliary fields in the trace formula).
+\item Liu, \emph{The Rhythm of Primes}, §8.2, Proposition 8.3 (a), (b), p. 29.
+\end{itemize}}
+
+\section{Quadratic reciprocity}\label{sec:quadratic-reciprocity}
+
+\subsection{Statement}\label{sec:quadratic-reciprocity-statement}
+
+\begin{theorem}[quadratic reciprocity]\label{thm:quadratic-reciprocity-quadratic-reciprocity}
+
+Let \(p\neq q\) be odd primes and \((\cdot/p)\) the Legendre symbol. Then
+\[
+\Bigl(\frac pq\Bigr)\Bigl(\frac qp\Bigr)=(-1)^{\frac{p-1}2\cdot\frac{q-1}2},
+\]
+and there are two supplementary laws,
+\[
+\Bigl(\frac{-1}p\Bigr)=(-1)^{\frac{p-1}2},\qquad\Bigl(\frac 2p\Bigr)=(-1)^{\frac{p^2-1}8}.
+\]
+With \(p^*=(-1)^{(p-1)/2}p\), the first identity is equivalent to \((q/p)=(p^*/q)\).
+
+\end{theorem}
+
+\meta{thm:quadratic-reciprocity-quadratic-reciprocity}{proof}{-}{-}{}{---}{}
+
+\begin{corollary}\label{cor:quadratic-reciprocity-main}
+
+Let \(d\equiv3\pmod4\) be prime and \(\ell\neq d\) an odd prime. Then \((\ell/d)=(-d/\ell)\). Hence an odd prime \(\ell\neq d\) is inert in the imaginary quadratic field \(\mathbb Q(\sqrt{-d})\) if and only if \(\ell\) is a non-square modulo \(d\); if \(d\equiv7\pmod8\), the prime \(2\) splits in it.
+
+\end{corollary}
+
+Proof of the corollary: by the first supplementary law and reciprocity (\(d\equiv3\pmod4\)), \((-d/\ell)=(-1)^{(\ell-1)/2}(d/\ell)=(-1)^{(\ell-1)/2}\cdot(-1)^{(\ell-1)/2}(\ell/d)=(\ell/d)\). A prime splits, is inert or ramifies in a quadratic field according as the Kronecker symbol \(\chi_{-d}\) takes the value \(1,-1,0\) (Chapter~\ref{ch:bg-analytic}); and \(\chi_{-d}(\ell)=(-d/\ell)\), while \(\chi_{-d}(2)=1\) if and only if \(-d\equiv1\pmod8\).
+
+\meta{cor:quadratic-reciprocity-main}{proof}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:quadratic-reciprocity-proof}
+
+Let \(\zeta=e^{2\pi i/p}\) and let \(g=\sum_{a\bmod p}(a/p)\zeta^a\) be the quadratic Gauss sum; we know \(g^2=p^*\). In the ring \(R=\mathbb Z[\zeta]/q\mathbb Z[\zeta]\) the map \(x\mapsto x^q\) is a ring homomorphism, so
+\[
+g^q\equiv\sum_a\Bigl(\frac ap\Bigr)\zeta^{aq}=\Bigl(\frac qp\Bigr)\sum_a\Bigl(\frac{aq}p\Bigr)\zeta^{aq}=\Bigl(\frac qp\Bigr)g\pmod q .
+\]
+Multiply both sides by \(g\): the left side is \(g^{q+1}=p^*\,(p^*)^{(q-1)/2}\equiv p^*\,(p^*/q)\pmod q\) (Euler's criterion), the right side is \((q/p)\,p^*\). The number \(p^*\) is invertible modulo \(q\); \(\mathbb Z[\zeta]\) is a free \(\mathbb Z\)-module with basis \(1,\zeta,\dots,\zeta^{p-2}\), so \(\mathbb Z\cap q\mathbb Z[\zeta]=q\mathbb Z\); and \(\pm1\) are distinct modulo the odd number \(q\). Hence \((q/p)=(p^*/q)\). Finally \((p^*/q)=(-1/q)^{(p-1)/2}(p/q)\), and the first supplementary law is Euler's criterion for \(a=-1\).
+
+The second supplementary law follows in the same way with \(\tau=\zeta_8+\zeta_8^{-1}\), \(\tau^2=2\): in \(\mathbb Z[\zeta_8]/p\) we have \(\tau^p\equiv\zeta_8^p+\zeta_8^{-p}\), which equals \(\tau\) for \(p\equiv\pm1\pmod8\) and \(-\tau\) for \(p\equiv\pm3\pmod8\); on the other hand \(\tau^p=\tau\cdot2^{(p-1)/2}\equiv(2/p)\,\tau\). Multiply by \(\tau\) and compare. ∎
+
+\subsection{Examples}\label{sec:quadratic-reciprocity-examples}
+
+\(d=23\). Since \(23\equiv7\pmod8\), the second supplementary law gives \((2/23)=1\); and \((3/23)=(-23/3)=(1/3)=1\) because \(-23\equiv1\pmod3\). So \(2\) and \(3\) both split in \(\mathbb Q(\sqrt{-23})\), in agreement with the direct computation on Quadratic fields. The non-zero squares modulo \(23\) are \(1,2,3,4,6,8,9,12,13,16,18\), so \(5,7,11,17,19\) are inert in \(\mathbb Q(\sqrt{-23})\). Checking one by reciprocity: \(7\) and \(23\) are both \(\equiv3\pmod4\), so \((7/23)=-(23/7)=-(2/7)=-1\).
+
+The smallest parameters of the main line. Take \(q_0=18480=2^4\cdot3\cdot5\cdot7\cdot11\). The least prime with \(d\equiv q_0/2-1=9239\pmod{q_0}\) is \(d=9239\), and \(d+1=9240=2^3\cdot3\cdot5\cdot7\cdot11\). For an odd prime \(p\mid q_0\) the corollary gives \((p/d)=(-d/p)=(1/p)=1\), since \(-d\equiv1\pmod p\); and \(d\equiv7\pmod8\), so \((2/d)=1\). Thus \(2,3,5,7,11\) all split in \(\mathbb Q(\sqrt{-9239})\). Going further: \(9239=13\cdot710+9\), and \(-9239\equiv4\pmod{13}\) is a square, so \(13\) splits; \(9239\equiv8\pmod{17}\) and \(-8\equiv9=3^2\pmod{17}\), so \(17\) splits too; \(9239\equiv5\pmod{19}\), and \(-5\equiv14\) is not a square modulo \(19\) (the non-zero squares modulo \(19\) are \(1,4,5,6,7,9,11,16,17\)), so \(19\) is inert, the least non-split prime. A check by reciprocity: \(19\) and \(9239\) are both \(\equiv3\pmod4\), so \((19/9239)=-(9239/19)=-(5/19)=-(19/5)=-(4/5)=-1\).
+
+\subsection{Role in this problem}\label{sec:quadratic-reciprocity-role-in-this-problem}
+
+The main line uses reciprocity in three places. First, the quadratic character of \(K=\mathbb Q(\sqrt{-d})\) is \((\cdot/d)\): by the corollary, an odd prime \(p\neq d\) splits in \(K\) if and only if \((p/d)=1\); by the second supplementary law \((2/d)=1\) for \(d\equiv7\pmod8\), so every non-split prime is odd. The form used in the proof is the action of Frobenius on \(\sqrt{-d}\): in a ring of characteristic \(p\), \((\sqrt{-d})^p=(-d)^{(p-1)/2}\sqrt{-d}=(p/d)\sqrt{-d}\) (Euler's criterion and the corollary), and the decomposition of primes in \(K\) and in \(E=K(\zeta)\) is read off from this (Section~\ref{sec:quadratic-fields}; Chapter~\ref{ch:d-field}). Second, every prime dividing \(q_1\) splits in \(K\): these primes divide \(q_0\), and \(d+1\) is an odd multiple of \(q_0/2\), so \(-d\equiv1\pmod p\) for every odd prime \(p\mid q_0\), as in the example above; hence every non-split prime (that is, every inert prime and \(d\)) is at least \(13\) (Chapter~\ref{ch:l-data}). Third, the choice of \(d\) averages over the quadratic twists \(\psi\cdot(\cdot/d)\); reciprocity writes the coefficient \((n/d)\) as \((-d/n^\circ)\), with \(n^\circ\) the odd part of \(n\), a Jacobi symbol in the variable \(d\), so that the sum over \(d\) becomes a character sum (Chapter~\ref{ch:r-twist}).
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Ireland–Rosen 1990 (quadratic reciprocity and the supplementary laws, the proof by Gauss sums); Serre 1973 (another write-up of the same proof).
+\item Mathlib: \lean{legendreSym.quadratic_reciprocity}, \lean{legendreSym.at_neg_one}, \lean{legendreSym.at_two}, \lean{jacobiSym.quadratic_reciprocity'}, \lean{jacobiSym.mod_right'}.
+\item Lean, compared at commit \lean{72fead10}: \lean{New.QuadField.chiK_two} (the second supplementary law) and \lean{New.QuadField.chiK_eq_pow_of_sq_eq_neg} (Euler's criterion and reciprocity: \((p/d)\) is the \((p-1)\)-th power of a square root of \(-d\)), which give \lean{New.QuadField.eq_map_betaK_pow_iff} and \lean{New.QuadField.q_eq_iff_chiK_ne_neg_one}, in \lean{Lib/General/NumberTheory/ImaginaryQuadraticField.lean}; \lean{New.Parameters.forall_map_galOfPlaceInt_eq_pow_iff} (in \lean{New/Derivatives/Field/PrimeDecomposition.lean}); \lean{New.Parameters.chiK_eq_one_of_dvd} (in \lean{New/Reduction/Data/FieldsAndPlaces.lean}; the code gets \((p/d)=(p/(4p-1))=1\) from \(d\equiv-1\pmod{4p}\) and the fact that the Jacobi symbol depends on its denominator only modulo \(4p\) (\lean{jacobiSym.mod_right'}, a consequence of reciprocity)); \lean{New.legendreSym_eq_jacobiSym_ordCompl} (in \lean{Lib/Analytic/QuadraticTwist.lean}).
+\item Liu, \emph{The Rhythm of Primes}, §8.1, proof of Lemma 8.2, p. 29; §10.2, proof of Lemma 10.4, p. 41; Appendix B, Lemma B.13, p. 462.
+\end{itemize}}
+
+\section{Splitting and ramification of primes}\label{sec:prime-splitting-ramification}
+
+\subsection{Content}\label{sec:prime-splitting-ramification-content}
+
+Let \(K\) be a number field of degree \(n\) and \(p\) a prime. In the Dedekind domain \(\mathcal O_K\) (Section~\ref{sec:ring-of-integers})
+\[
+p\mathcal O_K=\mathfrak p_1^{e_1}\cdots\mathfrak p_g^{e_g},
+\]
+with the \(\mathfrak p_i\) distinct. The exponent \(e_i\) is the \emph{ramification index} of \(\mathfrak p_i\) and \(f_i=[\mathcal O_K/\mathfrak p_i:\mathbb F_p]\) its \emph{residue degree}, so that \(N(\mathfrak p_i)=p^{f_i}\). The prime \(p\) \emph{ramifies} in \(K\) if some \(e_i>1\); it \emph{splits completely} if \(g=n\) (then all \(e_i=f_i=1\)); it is \emph{inert} if \(p\mathcal O_K\) is itself prime (\(g=1\), \(e_1=1\), \(f_1=n\)). By Dedekind's theorem the ramified primes are exactly the prime factors of the discriminant \(d_K\), so there are finitely many (Section~\ref{sec:discriminant-different}).
+
+\begin{proposition}\label{prop:prime-splitting-ramification-main}
+
+(a) \(\sum_{i=1}^ge_if_i=n\).
+
+(b) If \(K/\mathbb Q\) is Galois, then \(\operatorname{Gal}(K/\mathbb Q)\) acts transitively on \(\mathfrak p_1,\dots,\mathfrak p_g\); hence all \(e_i\) are equal and all \(f_i\) are equal, say to \(e\) and \(f\), and \(efg=n\).
+
+(c) (Dedekind–Kummer) Suppose \(\mathcal O_K=\mathbb Z[\alpha]\) (or just \(p\nmid[\mathcal O_K:\mathbb Z[\alpha]]\)), and let the minimal polynomial \(h\) of \(\alpha\) factor modulo \(p\) as \(\bar h=\prod_i\bar h_i^{e_i}\), with distinct monic irreducible \(\bar h_i\) and integer lifts \(h_i\). Then the \(\mathfrak p_i=(p,h_i(\alpha))\) are distinct, \(p\mathcal O_K=\prod\mathfrak p_i^{e_i}\) and \(f_i=\deg\bar h_i\).
+
+\end{proposition}
+
+\meta{prop:prime-splitting-ramification-main}{classical}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:prime-splitting-ramification-proof}
+
+(a): The norm of ideals is multiplicative, \(N(p\mathcal O_K)=\#(\mathcal O_K/p\mathcal O_K)=p^n\), and the right side is \(\prod_iN(\mathfrak p_i)^{e_i}=p^{\sum e_if_i}\).
+
+(b): Let \(\mathfrak q\) be a prime over \(p\) that is not any \(\sigma(\mathfrak p_1)\). By the Chinese remainder theorem take \(x\in\mathcal O_K\) with \(x\in\mathfrak q\) and \(x\equiv1\) modulo every \(\sigma(\mathfrak p_1)\). Then \(N_{K/\mathbb Q}(x)=\prod_\sigma\sigma(x)\) lies in \(\mathfrak q\cap\mathbb Z=p\mathbb Z\subset\mathfrak p_1\), so some \(\sigma(x)\in\mathfrak p_1\), that is \(x\in\sigma^{-1}(\mathfrak p_1)\), contradicting the choice of \(x\). Since \(\sigma\) preserves \(p\mathcal O_K\), it carries the exponent and the residue field of \(\mathfrak p_i\) to \(\sigma(\mathfrak p_i)\); with (a) this gives \(efg=n\). For the proof of (c) see the textbooks in the sources. ∎
+
+\subsection{Examples}\label{sec:prime-splitting-ramification-examples}
+
+\(K=\mathbb Q(\sqrt{-23})\), \(\mathcal O_K=\mathbb Z[\alpha]\) with \(\alpha^2-\alpha+6=0\) (Section~\ref{sec:quadratic-fields}). Modulo \(2\), \(x^2+x=x(x+1)\), so \(2=\mathfrak p\bar{\mathfrak p}\) splits, with \(\mathfrak p=(2,\alpha)\); modulo \(3\), \(x^2-x=x(x-1)\), and \(3\) splits as well. Modulo \(5\), \(x^2-x+1\) has discriminant \(-3\equiv2\), a non-square, so the polynomial is irreducible, \(5\) is inert and \(\mathcal O_K/5\mathcal O_K\cong\mathbb F_{25}\). Modulo \(23\), \(x^2-x+6\equiv(x-12)^2\) (since \(144=6\cdot23+6\)), and \(23=\mathfrak p_{23}^2\) ramifies. All of this is read off from \(\chi_{-23}(p)\) (Chapter~\ref{ch:bg-analytic}).
+
+A Galois example: \(K=\mathbb Q(\sqrt{-3},\sqrt{-23})\), \(n=4\), with the three quadratic subfields \(\mathbb Q(\sqrt{-3})\), \(\mathbb Q(\sqrt{-23})\), \(\mathbb Q(\sqrt{69})\). The prime \(13\) splits in all three, so \(e=f=1\), \(g=4\). The prime \(5\) is inert in \(\mathbb Q(\sqrt{-3})\) and in \(\mathbb Q(\sqrt{-23})\) and splits in \(\mathbb Q(\sqrt{69})\) (\((69/5)=(4/5)=1\)), so \(e=1\), \(f=2\), \(g=2\). The prime \(3\) ramifies in \(\mathbb Q(\sqrt{-3})\) and splits in \(\mathbb Q(\sqrt{-23})\), so \(e=2\), \(f=1\), \(g=2\). The prime \(23\) ramifies in \(\mathbb Q(\sqrt{-23})\) and is inert in \(\mathbb Q(\sqrt{-3})\) (\((-3/23)=-1\)), so \(e=2\), \(f=2\), \(g=1\). In each case \(efg=4\).
+
+\subsection{Role in this problem}\label{sec:prime-splitting-ramification-role-in-this-problem}
+
+The main line applies this chapter to \(K=\mathbb Q(\sqrt{-d})\) and \(E=K(\zeta)\). In \(K\), an odd prime \(p\neq d\) splits or is inert according as \((p/d)=1\) or \(-1\), \(2\) splits and \(d\) ramifies; the residue field of an inert prime is \(\mathbb F_{p^2}\). The weight \(1-\chi_K(p^i)\) of the prime sums is \(2\) when \(p\) is inert and \(i\) odd, \(1\) when \(p=d\), and \(0\) otherwise: only the non-split primes (that is, the inert primes and \(d\)) count (Section~\ref{sec:quadratic-fields}; Chapter~\ref{ch:l-primesums}). In the Galois extension \(E/\mathbb Q\), primes not dividing \(q_1d\) are unramified, and by Proposition (b) the number of primes above such a prime times the residue degree is \([E:\mathbb Q]\), the residue degree being the order of the Frobenius element; for an inert prime \(p\) the residue field has \(p^{\operatorname{lcm}(o,2)}\) elements, where \(o\) is the order of \(-p\) in \((\mathbb Z/q_1)^\times\) (Section~\ref{sec:decomposition-inertia-groups}; Chapter~\ref{ch:d-field}). The primes \(p_0,p_1,N\equiv1\pmod{q_2^2}\) of the data are \(\equiv1\pmod{q_1d}\) and split completely in \(E\); of the \(2f\) primes above \(p_i\), exactly half contain \(\pi_M\), and these are the chosen places (Chapter~\ref{ch:d-field}). The divisibility of the composite lift at the non-split primes is obtained at the primes above them (Chapter~\ref{ch:u-divisibility}).
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Neukirch 1999; Marcus 1977 (ramification index and residue degree, \(\sum e_if_i=n\), transitivity in the Galois case, the Dedekind–Kummer theorem).
+\item Mathlib: \lean{Ideal.sum_ramification_inertia}, \lean{Ideal.ramificationIdx}, \lean{Ideal.inertiaDeg}.
+\item Lean, compared at commit \lean{72fead10}: \lean{New.FinPlace.q_eq_pow_inertiaDeg}, \lean{New.QuadField.span_eq_or_exists_span_eq_mul} and \lean{New.QuadField.prime_inert_or_eq_mul} (in \(K\), \(p\) is inert or a product of two primes of degree \(1\)), in \lean{Lib/General/NumberTheory/ImaginaryQuadraticField.lean}; \lean{New.Parameters.exists_gal_smul_mem_iff} (\(\operatorname{Gal}(E/\mathbb Q)\) is transitive on the primes above \(p\)), \lean{New.Parameters.exists_smul_eq_or_star}, \lean{New.Parameters.q_eq_pow_orderOf_frobElem}, \lean{New.Parameters.intValuation_natCast_eq_exp_neg_one}, \lean{New.Parameters.q_eq_pow_lcm_of_inert}, in \lean{New/Derivatives/Field/PrimeDecomposition.lean}; \lean{New.Parameters.q_eq_of_modEq_one} and \lean{New.Parameters.nonempty_infinitePlace_equiv_finPlace} (in \lean{New/Derivatives/Field/WeilData.lean}); \lean{New.Data.IsChosen} (in \lean{New/Derivatives/Field/ChosenPlaces.lean}).
+\item Liu, \emph{The Rhythm of Primes}, §10.2, Proposition 10.5, Corollary 10.6 and Proposition 10.7, p. 42; §10.4, Lemma 10.13, p. 44.
+\end{itemize}}
+
+\section{Decomposition groups, inertia groups and Frobenius elements}\label{sec:decomposition-inertia-groups}
+
+\subsection{Definition}\label{sec:decomposition-inertia-groups-definition}
+
+Let \(K/\mathbb Q\) be Galois with group \(G=\operatorname{Gal}(K/\mathbb Q)\), and \(\mathfrak p\) a prime over \(p\) with residue field \(k(\mathfrak p)=\mathcal O_K/\mathfrak p\cong\mathbb F_{p^f}\) (Section~\ref{sec:prime-splitting-ramification}). The \emph{decomposition group} of \(\mathfrak p\) is the stabiliser
+\[
+D_{\mathfrak p}=\{\sigma\in G:\sigma(\mathfrak p)=\mathfrak p\}.
+\]
+Its elements induce automorphisms of the residue field, which gives a homomorphism \(D_{\mathfrak p}\to\operatorname{Gal}(k(\mathfrak p)/\mathbb F_p)\); its kernel
+\[
+I_{\mathfrak p}=\{\sigma\in D_{\mathfrak p}:\sigma(x)\equiv x\pmod{\mathfrak p}\ \text{for all}\ x\in\mathcal O_K\}
+\]
+is the \emph{inertia group}.
+
+\begin{proposition}\label{prop:decomposition-inertia-groups-main}
+
+(a) \(|D_{\mathfrak p}|=ef\), \(|I_{\mathfrak p}|=e\), and \(D_{\mathfrak p}\to\operatorname{Gal}(k(\mathfrak p)/\mathbb F_p)\) is surjective. So there is an exact sequence \(1\to I_{\mathfrak p}\to D_{\mathfrak p}\to\operatorname{Gal}(k(\mathfrak p)/\mathbb F_p)\to1\), whose right end is the cyclic group of order \(f\) generated by \(x\mapsto x^p\).
+
+(b) \(D_{\sigma\mathfrak p}=\sigma D_{\mathfrak p}\sigma^{-1}\) and \(I_{\sigma\mathfrak p}=\sigma I_{\mathfrak p}\sigma^{-1}\).
+
+(c) If \(p\) is unramified there is a unique \(\operatorname{Frob}_{\mathfrak p}\in D_{\mathfrak p}\) with \(\operatorname{Frob}_{\mathfrak p}(x)\equiv x^p\pmod{\mathfrak p}\) for all \(x\in\mathcal O_K\), the \emph{Frobenius element}; it has order \(f\), and \(\operatorname{Frob}_{\sigma\mathfrak p}=\sigma\operatorname{Frob}_{\mathfrak p}\sigma^{-1}\). So \(p\) determines a conjugacy class, and an element \(\operatorname{Frob}_p\) when \(G\) is abelian. For a subgroup \(\Delta\subset G\), an unramified \(p\) splits completely in \(K^\Delta\) if and only if the conjugacy class of \(\operatorname{Frob}_p\) lies in \(\Delta\).
+
+(d) (Averages over inertia cosets) Let \(G\) be abelian, \(\psi\) a character of \(G\), and \(\sigma_p\in D_p\) any lift of the Frobenius of \(D_p/I_p\). Then
+\[
+\frac1{|I_p|}\sum_{h\in I_p}\psi(\sigma_p^ih)=\begin{cases}\psi(\sigma_p)^i,&\psi|_{I_p}=1,\\0,&\text{otherwise}.\end{cases}
+\]
+
+\end{proposition}
+
+\meta{prop:decomposition-inertia-groups-main}{classical}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:decomposition-inertia-groups-proof}
+
+(a): By part (b) of Splitting and ramification of primes, \(G\) is transitive on the \(g\) primes, so \(|D_{\mathfrak p}|=n/g=ef\). Surjectivity: take \(\theta\in\mathcal O_K\) such that \(\bar\theta\) generates the cyclic group \(k(\mathfrak p)^\times\) (in particular \(\bar\theta\neq0\)) and (Chinese remainder theorem) \(\theta\in\sigma^{-1}(\mathfrak p)\) for every \(\sigma\notin D_{\mathfrak p}\). The polynomial \(P(X)=\prod_{\sigma\in G}(X-\sigma\theta)\) has integer coefficients and \(\bar\theta^p\) is a root of \(\bar P\), so \(\bar\theta^p\equiv\sigma(\theta)\pmod{\mathfrak p}\) for some \(\sigma\). If \(\sigma\notin D_{\mathfrak p}\) then \(\sigma\theta\in\mathfrak p\) and \(\bar\theta^p=0\), which is impossible. So this \(\sigma\in D_{\mathfrak p}\) maps to \(x\mapsto x^p\), the image is the whole cyclic group, and \(|I_{\mathfrak p}|=ef/f=e\). (b) is a direct check. (c): for \(e=1\) the group \(I_{\mathfrak p}\) is trivial and \(D_{\mathfrak p}\) is isomorphic to the Galois group of the residue field; the splitting of \(p\) in \(K^\Delta\) is read off from the action of \(\Delta\) on \(G/D_{\mathfrak p}\), see the textbooks in the sources. (d): \(h\mapsto\psi(h)\) is a character of \(I_p\), whose sum over \(I_p\) is \(|I_p|\) or \(0\) (Chapter~\ref{ch:bg-analytic}). ∎
+
+\subsection{Example}\label{sec:decomposition-inertia-groups-example}
+
+\(K=\mathbb Q(\sqrt{-3},\sqrt{-23})\), \(G\cong\{\pm1\}^2\), an element being written as its pair of signs \((s_1,s_2)\) on \(\sqrt{-3}\) and \(\sqrt{-23}\). For \(p\nmid2\cdot3\cdot23\), \(\operatorname{Frob}_p\) acts on \(\sqrt{-3}\) by \(\chi_{-3}(p)=(p/3)\) and on \(\sqrt{-23}\) by \(\chi_{-23}(p)=(p/23)\) (Section~\ref{sec:quadratic-reciprocity}). So \(\operatorname{Frob}_{13}=(1,1)\) and \(13\) splits completely; \(\operatorname{Frob}_7=(1,-1)\); \(\operatorname{Frob}_5=\operatorname{Frob}_{11}=\operatorname{Frob}_{17}=(-1,-1)\) is complex conjugation. The prime \(2\) is unramified in \(K\) (\(-3\equiv-23\equiv1\pmod4\)), and \(\operatorname{Frob}_2=(-1,1)\) since \(-3\equiv5\) and \(-23\equiv1\pmod8\).
+
+Ramified primes: \(I_{23}=\{(1,\pm1)\}\), that is \(\operatorname{Gal}(K/\mathbb Q(\sqrt{-3}))\); \(23\) is inert in \(\mathbb Q(\sqrt{-3})\), so \(D_{23}=G\), \(f=2\), and the Frobenius modulo \(I_{23}\) acts by \(-1\) on \(\sqrt{-3}\). By (d), the character \(\psi(s_1,s_2)=s_1\) is trivial on \(I_{23}\) and its average is \(-1=\chi_{-3}(23)\); \(\psi=s_2\) and \(\psi=s_1s_2\) are non-trivial on \(I_{23}\) and their averages are \(0=\chi_{-23}(23)=\chi_{69}(23)\). The averages are exactly the values of the corresponding primitive Dirichlet characters.
+
+\subsection{Role in this problem}\label{sec:decomposition-inertia-groups-role-in-this-problem}
+
+\(E=K(\zeta)\) is abelian over \(\mathbb Q\), and \(\operatorname{Gal}(E/\mathbb Q)=\operatorname{Gal}(E/K)\times\{1,c\}\cong(\mathbb Z/q_1)^\times\times\{\pm1\}\), with \(c\) complex conjugation. For \(p\nmid q_1d\) the Frobenius element of (c) is \(\mathrm{Fr}_p=(\chi_K(p)p,\ \chi_K(p))\): the first entry is the \(g\in\operatorname{Gal}(E/K)\) of the class \(\chi_K(p)p\) in \((\mathbb Z/q_1)^\times\), and when the second entry is \(-1\) it is followed by complex conjugation; it sends \(\zeta\) to \(\zeta^p\) and multiplies \(\sqrt{-d}\) by \(\chi_K(p)\). The decomposition group is the cyclic group generated by \(\mathrm{Fr}_p\), so the place \(v\) sends \(\mathfrak p\) to \(\mathfrak p\) if and only if \((v,1)\) is a power of \(\mathrm{Fr}_p\), and to \(\bar{\mathfrak p}\) if and only if \((v,-1)\) is (Chapter~\ref{ch:d-field}). For an inert prime \(\mathrm{Fr}_p=(-p,-1)\), whose odd powers all carry complex conjugation; hence for odd \(n\) and all \(y\in\mathcal O_E\), \(y^{p^n}\equiv g_{-p^n}(\bar y)\pmod{p\mathcal O_E}\): modulo \(p\), the \(p^n\)-th power is a Galois conjugate composed with complex conjugation. The Frobenius congruence for theta functions and the divisibility at inert primes come from this (Chapters~\ref{ch:d-curve} and~\ref{ch:d-count}). Decomposition groups, inertia groups and Frobenius elements of infinite extensions are used on the side of Galois representations, that is, in the congruence part of Theorem C (Chapters~\ref{ch:c-bg-fields} and~\ref{ch:gal-bg-reps}).
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Neukirch 1999; Marcus 1977; Serre 1979 (decomposition groups, inertia groups, Frobenius elements, the exact sequence and the proof of surjectivity).
+\item Lean, compared at commit \lean{72fead10}, file \lean{New/Derivatives/Field/PrimeDecomposition.lean}: \lean{New.Parameters.frobElem} (\(\mathrm{Fr}_p\)), \lean{New.Parameters.forall_map_galOfPlaceInt_eq_pow_iff} (the condition \(g_v(x)\equiv(cx)^{p^n}\) reduced to conditions on the generators \(\zeta\) and \(\sqrt{-d}\)), \lean{New.Parameters.map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow} (\(g_v(x)\equiv(cx)^{p^n}\) if and only if \((v,e)=\mathrm{Fr}_p^n\)), \lean{New.Parameters.smul_eq_iff_exists_frobElem_pow}, \lean{New.Parameters.smul_eq_self_iff_of_inert}, \lean{New.Parameters.smul_eq_star_iff_of_inert}, \lean{New.Parameters.natCast_dvd_pow_sub_galOfPlaceInt_star} (the congruence above). The general theory is in \lean{Lib/ClassField/Places/GaloisDefs.lean} and \lean{Lib/ClassField/Places/DecompositionCyclotomic.lean}: \lean{New.decompGroup}, \lean{New.inertiaGroup}, \lean{New.IsFrob}, \lean{New.IsFrob.cyclotomicChar_eq}; there places are valuation subrings of an algebraic closure and the Galois group is an abstract profinite group.
+\item Liu, \emph{The Rhythm of Primes}, §10.2, Lemma 10.4, Proposition 10.5 and Corollary 10.6, pp. 41–42.
+\end{itemize}}
+
+\section{Cyclotomic and abelian fields}\label{sec:cyclotomic-fields}
+
+\subsection{Definition}\label{sec:cyclotomic-fields-definition}
+
+Let \(N\ge3\) and let \(\zeta_N\) be a primitive \(N\)-th root of unity. The field \(\mathbb Q(\zeta_N)\) is a \emph{cyclotomic field}. The minimal polynomial of \(\zeta_N\) is the cyclotomic polynomial \(\Phi_N\), of degree \(\varphi(N)\), and the ring of integers is \(\mathbb Z[\zeta_N]\). A finite extension of \(\mathbb Q\) is an \emph{abelian field} if it is Galois with abelian Galois group.
+
+\begin{theorem}\label{thm:cyclotomic-fields-1}
+
+(a) \(a\mapsto\sigma_a\), \(\sigma_a(\zeta_N)=\zeta_N^a\), is an isomorphism \((\mathbb Z/N)^\times\cong\operatorname{Gal}(\mathbb Q(\zeta_N)/\mathbb Q)\); complex conjugation is \(\sigma_{-1}\), whose fixed field is the maximal real subfield \(\mathbb Q(\zeta_N)^+=\mathbb Q(\zeta_N+\zeta_N^{-1})\), of degree \(\varphi(N)/2\).
+
+(b) (Decomposition law) Write \(N=p^kN'\) with \(p\nmid N'\). The inertia group of \(p\) is \(\{\sigma_a:a\equiv1\pmod{N'}\}\cong(\mathbb Z/p^k)^\times\), so the ramification index is \(\varphi(p^k)\); the Frobenius modulo inertia is \(\sigma_a\) with \(a\equiv p\pmod{N'}\), and the residue degree is the order of \(p\) modulo \(N'\). In particular, for \(p\nmid N\) the prime \(p\) is unramified and \(\operatorname{Frob}_p=\sigma_p\).
+
+\end{theorem}
+
+\meta{thm:cyclotomic-fields-1}{classical}{-}{-}{}{---}{}
+
+\begin{theorem}[subfields and characters]\label{thm:cyclotomic-fields-2}
+
+The subfields \(E\) of \(\mathbb Q(\zeta_N)\) correspond bijectively to the subgroups \(U\) of \((\mathbb Z/N)^\times\): \(E\) is the fixed field of \(\{\sigma_a:a\in U\}\) and \(\operatorname{Gal}(E/\mathbb Q)\cong(\mathbb Z/N)^\times/U\). The characters of \(\operatorname{Gal}(E/\mathbb Q)\) are the Dirichlet characters modulo \(N\) trivial on \(U\); for each such \(\psi\), the value at a prime \(p\) of the primitive character \(\chi_\psi\) inducing it equals the inertia-coset average of part (d) on Decomposition groups, inertia groups and Frobenius elements, and
+\[
+\zeta_E(s)=\prod_{\psi}L(s,\chi_\psi),\qquad|d_E|=\prod_\psi\mathfrak f(\chi_\psi),
+\]
+where \(\mathfrak f\) is the conductor (the conductor–discriminant formula). \(E\) is totally real if and only if \(-1\in U\); otherwise \(E\) is totally complex and hence a CM field.
+
+\end{theorem}
+
+\meta{thm:cyclotomic-fields-2}{classical}{-}{-}{}{---}{}
+
+\begin{theorem}[Kronecker–Weber]\label{thm:cyclotomic-fields-3}
+
+Every abelian field is contained in some cyclotomic field.
+
+\end{theorem}
+
+\meta{thm:cyclotomic-fields-3}{classical}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:cyclotomic-fields-proof}
+
+Theorem~\ref{thm:cyclotomic-fields-1} (a): \(\sigma\) is determined by \(\sigma(\zeta_N)=\zeta_N^a\) with \(a\) prime to \(N\), so \(\sigma\mapsto a\) is an injective homomorphism; it is surjective because \(\Phi_N\) is irreducible over \(\mathbb Q\), for which see the textbooks in the sources. (b) for \(p\nmid N\): in \(\mathbb Z[\zeta_N]\) we have \(\sigma_p(x)\equiv x^p\pmod p\), because \(\sigma_p\bigl(\sum c_i\zeta^i\bigr)=\sum c_i\zeta^{pi}\equiv\bigl(\sum c_i\zeta^i\bigr)^p\); for \(p\nmid N\) the polynomial \(\Phi_N\) has no repeated root modulo \(p\), so \(p\) is unramified and \(\sigma_p\) is the Frobenius element. The general case follows from \(\mathbb Q(\zeta_N)=\mathbb Q(\zeta_{p^k})\mathbb Q(\zeta_{N'})\) and the total ramification of \(p\) in \(\mathbb Q(\zeta_{p^k})\). Theorem~\ref{thm:cyclotomic-fields-2} is Galois correspondence together with duality of characters; the product formula follows by comparing Euler factors. The proof of Theorem~\ref{thm:cyclotomic-fields-3} uses class field theory or a local argument (Chapter~\ref{ch:c-bg-fields}). ∎
+
+\subsection{Example}\label{sec:cyclotomic-fields-example}
+
+A small model of the field of the main line: \(q_1=16\), \(d=7\), \(K=\mathbb Q(\sqrt{-7})\), \(E=K(\zeta_{16})\). By the Gauss sum, \(\sqrt{-7}=\sum_{a\bmod7}(a/7)\zeta_7^a\in\mathbb Q(\zeta_7)\), so \(E\subset\mathbb Q(\zeta_{112})\), and the corresponding subgroup is
+\[
+U=\Bigl\{a\bmod112:\ a\equiv1\pmod{16},\ \Bigl(\frac a7\Bigr)=1\Bigr\},
+\]
+with \(|U|=3\) and \(\varphi(112)=48\); so \([E:\mathbb Q]=16\), and \(a\mapsto(a\bmod16,(a/7))\) gives \(\operatorname{Gal}(E/\mathbb Q)\cong(\mathbb Z/16)^\times\times\{\pm1\}\). Since \(\mathbb Q(\zeta_{16})\cap\mathbb Q(\zeta_7)=\mathbb Q\), \(\Phi_{16}\) is irreducible over \(K\) and \(\operatorname{Gal}(E/K)\cong(\mathbb Z/16)^\times\). Complex conjugation is \((-1,-1)\); \(-1\notin U\), so \(E\) is a CM field. By Theorem~\ref{thm:cyclotomic-fields-1}, the Frobenius of \(p\nmid14\) is \((p\bmod16,(p/7))\). For instance \(p=3\): \((3/7)=-1\), so \(3\) is inert in \(K\) and \(\operatorname{Frob}_3=(3,-1)\); \(3\) has order \(4\) modulo \(16\), so the residue degree is \(\operatorname{lcm}(4,2)=4\), and \(3\) splits into \(16/4=4\) primes in \(E\). Written as an element of \(\operatorname{Gal}(E/K)\) composed with complex conjugation, \(\operatorname{Frob}_3=g_{-3}\circ c\) with \(g_{-3}(\zeta_{16})=\zeta_{16}^{-3}=\zeta_{16}^{13}\): this is the shape \((-p,-1)\) of the Frobenius element of an inert prime in the main line (Section~\ref{sec:decomposition-inertia-groups}). The prime \(p=113\equiv1\pmod{112}\) splits completely in \(E\). By Theorem~\ref{thm:cyclotomic-fields-2}, the sixteen characters of \(E\) are the eight characters \(\xi\) modulo \(16\) and the \(\xi\chi_{-7}\), \(\zeta_E(s)=\prod_\xi L(s,\xi^*)L(s,\xi^*\chi_{-7})\), and the conductor–discriminant formula gives \(|d_E|=2^{48}\cdot7^8\) (Section~\ref{sec:discriminant-different}).
+
+\subsection{Role in this problem}\label{sec:cyclotomic-fields-role-in-this-problem}
+
+The field \(E=K(\zeta)\) of the main line is a subfield of \(\mathbb Q(\zeta_{q_1d})\) of the same shape as the example above: \(q_1=q_0T\) is prime to \(d\), the cyclotomic polynomial of order \(q_1\) is irreducible over \(K\), \(\operatorname{Gal}(E/K)\cong(\mathbb Z/q_1)^\times\) with the class \(a\) acting by \(\zeta\mapsto\zeta^a\), and every root of unity of \(E\) is a power of \(\zeta\) (Chapter~\ref{ch:l-data}). So the Kronecker–Weber theorem is not needed: Galois groups, Frobenius elements and the decomposition of primes are all read off from \((\mathbb Z/q_1)^\times\times\{\pm1\}\) by Theorem~\ref{thm:cyclotomic-fields-1} (Chapter~\ref{ch:d-field}). The infinite places correspond one to one to the elements of \((\mathbb Z/q_1)^\times\), and the weights are assigned by the class of a place modulo \(q_0\): the a-places are the places of class \(1\), and the b-places are taken among the places of class \(-1\). Every prime factor of \(T\) divides \(q_0\), so \(\Phi_{q_1}(X)=\Phi_{q_0}(X^T)\), \(f=\varphi(q_1)=T\varphi(q_0)\), and exactly \(T\) places have class \(1\). An inert prime \(p\) is exceptional only if some place \(-p^e\) with \(e\) odd is an a-place. The full condition is that \(p\not\equiv\pm1\pmod m\), where \(m\) is the number of lifts, and that the order \(o\) of \(-p\) in \((\mathbb Z/q_0)^\times\) is odd and at most \(\mathfrak r\), the least integer with \(p^{\mathfrak r}\ge m\). The order is odd exactly when some odd \(e\) gives the place \(-p^e\) the class \(1\), and then \(e=o\) does (Chapter~\ref{ch:u-divisibility}).
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Washington 1997 (Galois groups and the decomposition law of cyclotomic fields, abelian fields and Dirichlet characters, the conductor–discriminant formula, the Kronecker–Weber theorem); Neukirch 1999.
+\item Mathlib: \lean{IsCyclotomicExtension}, \lean{IsPrimitiveRoot.autToPow}, \lean{Polynomial.cyclotomic.irreducible_rat}.
+\item Lean, compared at commit \lean{72fead10}, file \lean{New/Reduction/Data/FieldsAndPlaces.lean}: \lean{New.Parameters.irreducible_cyclotomic} (the cyclotomic polynomial of order \(q_1\) is irreducible over \(K\)), \lean{New.Parameters.toCycloField} (\(E\) embeds in \(\mathbb Q(\zeta_{q_1d})\)), \lean{New.Parameters.expand_towerDeg_cyclotomic} (\(\Phi_{q_1}(X)=\Phi_{q_0}(X^T)\)), \lean{New.Parameters.card_placeClass_eq_one_eq_towerDeg}, \lean{New.Parameters.exists_zeta_pow_eq} (every root of unity is a power of \(\zeta\)); \lean{New.IsFrob.cyclotomicCharMod_eq} and \lean{New.cyclotomicCharMod_surjective} (the action of Frobenius on roots of unity, and the surjectivity of the cyclotomic character; in \lean{Lib/ClassField/Places/DecompositionCyclotomic.lean}).
+\item Liu, \emph{The Rhythm of Primes}, §8.2, Proposition 8.3, p. 29.
+\end{itemize}}
+
+\section{Places and completions}\label{sec:places-completions}
+
+\subsection{Content}\label{sec:places-completions-content}
+
+An \emph{absolute value} on a field \(K\) is a multiplicative function \(|\cdot|\colon K\to\mathbb R_{\ge0}\) with \(|x|=0\) exactly for \(x=0\) that satisfies the triangle inequality. Two absolute values are equivalent if one is a positive power of the other; an equivalence class of non-trivial absolute values (not identically \(1\) on \(K^\times\)) is a \emph{place} of \(K\). Ostrowski's theorem says that the places of \(\mathbb Q\) are the usual absolute value \(|\cdot|_\infty\) and the \(p\)-adic absolute values \(|x|_p=p^{-v_p(x)}\). For a number field \(K\) (Section~\ref{sec:number-field}) the \emph{finite places} correspond to the non-zero prime ideals \(\mathfrak p\), and the \emph{infinite places} to the real embeddings and the conjugate pairs of complex embeddings. We take the normalised representatives
+\[
+|x|_{\mathfrak p}=N(\mathfrak p)^{-v_{\mathfrak p}(x)},\qquad|x|_v=|\sigma(x)|\ (v\ \text{real}),\qquad|x|_v=|\sigma(x)|^2\ (v\ \text{complex}).
+\]
+At a complex place \(|\sigma(x)|^2\) does not satisfy the triangle inequality: it is not an absolute value but the square of one, normalised so that the product formula below holds. The \emph{completion} \(K_v\) of \(K\) at \(v\) is \(\mathbb R\), \(\mathbb C\), or a finite extension of \(\mathbb Q_p\) (Section~\ref{sec:local-fields}).
+
+\begin{proposition}\label{prop:places-completions-main}
+
+(a) (Product formula) For \(x\in K^\times\), \(\prod_v|x|_v=1\), the product running over all places of \(K\), with only finitely many factors different from \(1\).
+
+(b) \(K\otimes_{\mathbb Q}\mathbb Q_p\cong\prod_{\mathfrak p\mid p}K_{\mathfrak p}\) with \([K_{\mathfrak p}:\mathbb Q_p]=e_{\mathfrak p}f_{\mathfrak p}\); likewise \(K\otimes_{\mathbb Q}\mathbb R\cong\prod_{v\mid\infty}K_v\).
+
+(c) (Weak approximation) For finitely many distinct places \(v_1,\dots,v_r\), \(K\) is dense in \(\prod_iK_{v_i}\).
+
+\end{proposition}
+
+\meta{prop:places-completions-main}{classical}{-}{-}{}{---}{}
+
+\begin{corollary}\label{cor:places-completions-main}
+
+Let \(K\) be totally complex of degree \(n\), and let \(\beta\in\mathcal O_K\) be non-zero with \(\beta\in p^\nu\mathcal O_K\). Then
+\[
+\frac1n\sum_{\sigma\colon K\to\mathbb C}\log|\sigma(\beta)|^2\ \ge\ 2\nu\log p .
+\]
+
+\end{corollary}
+
+\meta{cor:places-completions-main}{classical}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:places-completions-proof}
+
+(a): The product over the infinite places is \(\prod_\sigma|\sigma(x)|=|N_{K/\mathbb Q}(x)|\), each complex place taking both conjugate embeddings through the normalisation. The product over the finite places is \(\prod_{\mathfrak p}N(\mathfrak p)^{-v_{\mathfrak p}(x)}=N(x\mathcal O_K)^{-1}=|N_{K/\mathbb Q}(x)|^{-1}\) (Section~\ref{sec:ring-of-integers}). The two multiply to \(1\). (b) follows from the Chinese remainder theorem and \(\mathcal O_K\otimes\mathbb Z_p\cong\prod_{\mathfrak p\mid p}\mathcal O_{K_{\mathfrak p}}\); for (c) see the textbooks in the sources.
+
+Corollary: \(\beta\) is integral, so every \(|\beta|_{\mathfrak p}\le1\); at the \(\mathfrak p\) above \(p\), \(v_{\mathfrak p}(\beta)\ge\nu\,e_{\mathfrak p}\), so \(-\log|\beta|_{\mathfrak p}\ge\nu\,e_{\mathfrak p}f_{\mathfrak p}\log p\), and summing over \(\mathfrak p\mid p\) gives \(\nu n\log p\). By (a), \(\sum_{v\mid\infty}\log|\beta|_v=-\sum_{\mathfrak p}\log|\beta|_{\mathfrak p}\ge\nu n\log p\). \(K\) has \(n/2\) complex places, \(\log|\beta|_v=\log|\sigma(\beta)|^2\), and each complex place corresponds to two embeddings; divide by \(n/2\). ∎
+
+\subsection{Example}\label{sec:places-completions-example}
+
+\(K=\mathbb Q(\sqrt{-23})\), \(\alpha=\tfrac{1+\sqrt{-23}}2\), \(N(\alpha)=\tfrac{1+23}4=6\). The element \(\alpha\) lies in \(\mathfrak p=(2,\alpha)\) and in a prime \(\mathfrak q\) above \(3\), whose norms multiply to \(6\), so \((\alpha)=\mathfrak p\mathfrak q\) (Section~\ref{sec:prime-splitting-ramification}). Hence \(|\alpha|_\infty=|\alpha|^2=6\), \(|\alpha|_{\mathfrak p}=\tfrac12\), \(|\alpha|_{\mathfrak q}=\tfrac13\), all others are \(1\), and the product is \(1\). Locally, \(2\) splits and \(K\otimes\mathbb Q_2\cong\mathbb Q_2\times\mathbb Q_2\), because \(-23\equiv1\pmod8\) is a square in \(\mathbb Q_2\) (for instance \(13^2\equiv-23\pmod{64}\)); \(5\) is inert and \(K\otimes\mathbb Q_5\) is the unramified quadratic extension of \(\mathbb Q_5\); \(23\) ramifies and \(K\otimes\mathbb Q_{23}=\mathbb Q_{23}(\sqrt{-23})\) is a ramified quadratic extension.
+
+\subsection{Role in this problem}\label{sec:places-completions-role-in-this-problem}
+
+The main line uses places in two ways. Infinite places: the \(f\) complex places of \(E\) form a group isomorphic to \((\mathbb Z/q_1)^\times\), on which the weights, the a-places and the b-places are defined (Chapter~\ref{ch:l-data}). Finite places: the main line reads integrality at prime places \(\iota\colon\mathbb C\simeq\overline{\mathbb Q}_\ell\) instead of prime ideals (Chapter~\ref{ch:l-heights}). A prime place is a pair of a prime \(\ell\) and such an isomorphism, and depends on no fixed number field; restricted to a number field \(F\subset\mathbb C\), \(\iota\) gives a prime of \(F\) above \(\ell\), the ideal of integers \(x\) with \(\|\iota(x)\|<1\), and it extends to the completion at this prime. Heights and the product formula are written for prime places, and the proof of the product formula is (a) applied to the norm of an algebraic number. The corollary is "divisibility does not exceed size" for one number: a nonzero algebraic integer divisible by \(p^\nu\) has conjugates whose absolute values have geometric mean at least \(p^\nu\); Corollary 2 of a Gram determinant from both sides extends this to a family of vectors. At the non-split primes and at the level prime, the divisibility of the composite lift is read at the prime induced by an embedding \(E\to\overline{\mathbb Q}_p\) (Chapter~\ref{ch:u-divisibility}). Completions are also the starting point of adeles and of local–global principles (Chapters~\ref{ch:c-bg-fields} and~\ref{ch:c-bg-unitary}).
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Neukirch 1999; Cassels–Fröhlich 1967 (absolute values, Ostrowski's theorem, completions, the product formula, weak approximation).
+\item Mathlib: \lean{NumberField.InfinitePlace}, \lean{IsDedekindDomain.HeightOneSpectrum.adicCompletion}, \lean{Padic}.
+\item Lean, compared at commit \lean{72fead10}: \lean{New.PrimePadicIso} (prime places), \lean{New.log_product_formula} and \lean{New.HeightLe.nonneg_of_one} (in \lean{New/Reduction/Lattices/Heights.lean}); \lean{New.placeOfEmb}, \lean{New.mem_placeOfEmb}, \lean{New.exists_placeOfEmb_extension} and \lean{New.adeleExtension} (the prime induced by an embedding and its extension to the completion and to the finite adeles, in \lean{Lib/ClassField/Places/ValuationSubrings.lean}; used in \lean{New/UpperBound/Divisibility/} and \lean{New/Derivatives/Vacuum/}); \lean{New.eq_zero_of_forall_norm_lt_one} (an algebraic integer of absolute value below \(1\) at every infinite place is \(0\), a consequence of (a), in \lean{Lib/General/NumberTheory/SUnitsAndClassNumber.lean}, used for counting in \lean{New/Spanning/}).
+\item Liu, \emph{The Rhythm of Primes}, §7.1, Definition 7.1 and Proposition 7.4, p. 24.
+\end{itemize}}
+
+\section{Local fields}\label{sec:local-fields}
+
+\subsection{Content}\label{sec:local-fields-content}
+
+The completion of \(\mathbb Q\) for the \(p\)-adic absolute value is the field of \emph{\(p\)-adic numbers} \(\mathbb Q_p\) (Section~\ref{sec:places-completions}); \(\mathbb Z_p=\{x:|x|_p\le1\}\cong\varprojlim\mathbb Z/p^k\) is its valuation ring, and every \(x\in\mathbb Q_p^\times\) is uniquely \(p^ku\) with \(u\in\mathbb Z_p^\times\). A \emph{non-archimedean local field} is a finite extension \(F\) of \(\mathbb Q_p\) (or \(\mathbb F_q((t))\), which this book does not use). Its ring of integers \(\mathcal O_F=\{|x|\le1\}\) is a discrete valuation ring whose maximal ideal \(\mathfrak p_F=(\varpi)\) is generated by a \emph{uniformiser} \(\varpi\), and the residue field \(k_F=\mathcal O_F/\mathfrak p_F\) is finite; \(p\mathcal O_F=\mathfrak p_F^{e}\), \([k_F:\mathbb F_p]=f\) and \(ef=[F:\mathbb Q_p]\).
+
+\begin{proposition}\label{prop:local-fields-main}
+
+(a) (Hensel's lemma) Let \(h\in\mathcal O_F[X]\) and \(a\in\mathcal O_F\) with \(|h(a)|<|h'(a)|^2\). Then \(h\) has a unique root \(b\) with \(|b-a|<|h'(a)|\). In particular, for odd \(p\) a unit \(u\in\mathbb Z_p^\times\) is a square if and only if \(u\bmod p\) is a square, and \(u\in\mathbb Z_2^\times\) is a square if and only if \(u\equiv1\pmod8\).
+
+(b) For every \(f\ge1\), \(F\) has a unique \emph{unramified extension} of degree \(f\), \(F(\zeta_{|k_F|^f-1})\); its residue field is the extension of degree \(f\) of \(k_F\), and its Galois group is cyclic of order \(f\), generated by the Frobenius (the lift of \(x\mapsto x^{|k_F|}\) on the residue field).
+
+(c) For a quadratic extension \(E/F\), the norm group \(N(E^\times)\) has index \(2\) in \(F^\times\). If \(E/F\) is unramified, \(x\in F^\times\) is a norm if and only if \(v_F(x)\) is even.
+
+\end{proposition}
+
+\meta{prop:local-fields-main}{classical}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:local-fields-proof}
+
+(a): Newton's iteration \(a_{k+1}=a_k-h(a_k)/h'(a_k)\) satisfies \(|h(a_{k+1})|\le|h(a_k)|^2/|h'(a)|^2\) and converges to a root; uniqueness follows from \(h(b)-h(b')=(b-b')(h'(a)+\cdots)\). For \(h=X^2-u\): when \(p\) is odd, \(|h'(a)|=|2a|=1\), and \(a^2\equiv u\pmod p\) suffices; when \(p=2\), \(|h'(a)|^2=\tfrac14\), and one needs \(a^2\equiv u\pmod8\), while every odd square is \(\equiv1\pmod8\).
+
+(c) in the unramified case: a uniformiser \(\varpi\) of \(F\) is also one of \(E\) and \(N(\varpi)=\varpi^2\), so norms have even valuation. Conversely, the norm on residue fields \(k_E^\times\to k_F^\times\), \(x\mapsto x^{|k_F|+1}\), is surjective, and by the successive approximation of (a) every unit is the norm of a unit. Hence \(N(E^\times)=\varpi^{2\mathbb Z}\mathcal O_F^\times\), of index \(2\). For (b) and the general case of (c) see the textbooks in the sources; (c) is also a special case of local class field theory (Chapter~\ref{ch:c-bg-fields}). ∎
+
+\subsection{Example}\label{sec:local-fields-example}
+
+In \(K=\mathbb Q(\sqrt{-23})\) (Section~\ref{sec:prime-splitting-ramification}). At \(p=2\): \(-23\equiv1\pmod8\), so by (a) it is a square in \(\mathbb Z_2\); lifting step by step, \(3^2=9\equiv-23\pmod{32}\) and \(13^2=169\equiv-23\pmod{64}\). So \(K\otimes\mathbb Q_2\cong\mathbb Q_2\times\mathbb Q_2\) and \(2\) splits. At \(p=7\): \(-23\equiv5\) is not a square modulo \(7\), and \(K_7=\mathbb Q_7(\sqrt{-23})\) is the unramified quadratic extension of \(\mathbb Q_7\), with residue field \(\mathbb F_{49}\) and ring of integers \(\mathbb Z_7[\zeta_{48}]\). By (c), \(7\) is not a norm from \(K_7\) (its valuation is \(1\)), while \(49=N(7)\) is. At \(p=23\): \(K_{23}=\mathbb Q_{23}(\sqrt{-23})\) is ramified, \(e=2\), \(f=1\).
+
+\subsection{Role in this problem}\label{sec:local-fields-role-in-this-problem}
+
+The main line uses local fields in two places. First, \(E\) contains a primitive root of unity of order \(5040\), so \(E/E^+\) is unramified at every finite place: at each finite place \(v\) of \(E^+\), \(E\otimes_{E^+}E^+_v\) is either \(E^+_v\times E^+_v\) or an unramified quadratic extension, and the ramified case does not occur (Section~\ref{sec:cm-fields}). Siegel's lemma and the counts of lattices in Theorem B are written for the genus of the standard Hermitian lattice and assume this (Chapters~\ref{ch:o-bg-lattices} and~\ref{ch:b-moment}). Second, at a prime \(p\) inert in \(K=\mathbb Q(\sqrt{-d})\), \(K\otimes\mathbb Q_p\) is the unramified quadratic extension of \(\mathbb Q_p\), and its Frobenius restricted to \(K\) is complex conjugation; carried over to \(E\), this is the congruence \(y^{p^n}\equiv g_{-p^n}(\bar y)\pmod p\) for odd \(n\), the source of the divisibility at inert primes (Section~\ref{sec:decomposition-inertia-groups}; Chapter~\ref{ch:d-curve}). Frobenius elements, inertia and unramified characters of local fields are also used on the side of Galois representations in Theorem C (Chapter~\ref{ch:gal-bg-reps}), and smooth representations of \(p\)-adic groups are defined over these fields (Chapter~\ref{ch:lib-gln}).
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Serre 1973 (\(\mathbb Q_p\), Hensel's lemma and the test for squares); Serre 1979 (local fields, unramified extensions, norm groups); Neukirch 1999.
+\item Mathlib: \lean{Padic}, \lean{PadicInt}, \lean{hensels_lemma}.
+\item Lean, compared at commit \lean{72fead10}: \lean{New.IsLocalGalois} (in \lean{Lib/ClassField/Places/GaloisDefs.lean}); \lean{New.IsLocalGalois.frobenius_spec}, \lean{New.IsLocalGalois.of_finite} (\(ef=[k':k]\)) and \lean{New.existsUnique_unramified_char}, in \lean{Lib/ClassField/Places/LocalFields.lean}; local fields there need only be henselian with finite residue field, not complete. \lean{New.HasPrimitiveRoot5040} (in \lean{Lib/Adelic/Adeles/Basic.lean}) and \lean{New.differentIdeal_eq_top} (in \lean{Lib/General/NumberTheory/EmbeddingsAndDifferent.lean}); \lean{New.Parameters.natCast_dvd_pow_sub_galOfPlaceInt_star} (in \lean{New/Derivatives/Field/PrimeDecomposition.lean}); \lean{New.Filling.siegel_lemma} (in \lean{New/Spanning/RemainingTerms/SiegelLemma.lean}).
+\item Liu, \emph{The Rhythm of Primes}, §10.2, Corollary 10.6, p. 42.
+\end{itemize}}
+
+\section{The unit theorem and class numbers}\label{sec:dirichlet-unit-theorem}
+
+\subsection{Statement}\label{sec:dirichlet-unit-theorem-statement}
+
+Let \(K\) be a number field with \(r_1\) real embeddings and \(r_2\) pairs of complex embeddings, \(\mathcal O_K\) its ring of integers (Section~\ref{sec:ring-of-integers}), \(\mu(K)\) its roots of unity and \(w_K=\#\mu(K)\).
+
+\begin{theorem}[Dirichlet's unit theorem]\label{thm:dirichlet-unit-theorem-1}
+
+\(\mathcal O_K^\times\cong\mu(K)\times\mathbb Z^{r_1+r_2-1}\). More precisely, the logarithmic map \(\lambda(u)=(\log|\sigma(u)|_\sigma)_\sigma\) (over the infinite places \(\sigma\), with \(|\cdot|_\sigma=|\cdot|^2\) at complex places) has kernel \(\mu(K)\), and its image is a lattice in the hyperplane \(\sum_\sigma x_\sigma=0\). The covolume of this lattice after deleting one coordinate is the \emph{regulator} \(R_K\).
+
+\end{theorem}
+
+\meta{thm:dirichlet-unit-theorem-1}{proof}{-}{-}{}{---}{}
+
+\begin{theorem}[class number formula]\label{thm:dirichlet-unit-theorem-2}
+
+\(\zeta_K(s)\) has a simple pole at \(s=1\) with residue
+\[
+\operatorname*{Res}_{s=1}\zeta_K(s)=\frac{2^{r_1}(2\pi)^{r_2}h_KR_K}{w_K\sqrt{|d_K|}} .
+\]
+
+\end{theorem}
+
+\meta{thm:dirichlet-unit-theorem-2}{proof}{-}{-}{}{---}{}
+
+\begin{theorem}[class numbers of imaginary quadratic fields]\label{thm:dirichlet-unit-theorem-3}
+
+Let \(D<0\) be a fundamental discriminant, \(K=\mathbb Q(\sqrt D)\), and \(\chi_D\) its quadratic character (Chapter~\ref{ch:bg-analytic}). Then \(\mathcal O_K^\times=\mu(K)\), \(w_K=6,4,2\) for \(D=-3\), \(D=-4\) and otherwise, and
+\[
+h(D)=\frac{w_K\sqrt{|D|}}{2\pi}L(1,\chi_D).
+\]
+By Siegel's theorem \(\log h(D)\sim\tfrac12\log|D|\) as \(|D|\to\infty\), so \(h(D)\to\infty\); \(h(D)=1\) exactly for \(D\in\{-3,-4,-7,-8,-11,-19,-43,-67,-163\}\) (Heegner, Baker, Stark).
+
+\end{theorem}
+
+\meta{thm:dirichlet-unit-theorem-3}{proof}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:dirichlet-unit-theorem-proof}
+
+The main points of Theorem~\ref{thm:dirichlet-unit-theorem-1}. The kernel of \(\lambda\) consists of the integers all of whose conjugates have absolute value \(1\); the coefficients of their monic integral minimal polynomials are bounded, so there are finitely many of them, forming a finite group, the roots of unity. The image is a discrete subgroup (a bounded region contains only finitely many units), hence a lattice, and it lies in \(\sum x_\sigma=0\) because units have norm \(\pm1\). That it has full rank \(r_1+r_2-1\) is proved with Minkowski's theorem: for each chosen coordinate one constructs integers of bounded norm that are large at that coordinate and small at the others, and quotients among finitely many principal ideals give the required units. For Theorems~\ref{thm:dirichlet-unit-theorem-2} and~\ref{thm:dirichlet-unit-theorem-3} see the sources; Theorem~\ref{thm:dirichlet-unit-theorem-3} is the case \(r_1=0\), \(r_2=1\), \(R_K=1\) of Theorem~\ref{thm:dirichlet-unit-theorem-2}, together with \(\zeta_K(s)=\zeta(s)L(s,\chi_D)\).
+
+\subsection{Examples}\label{sec:dirichlet-unit-theorem-examples}
+
+\(K=\mathbb Q(\sqrt2)\): the fundamental unit is \(\varepsilon=1+\sqrt2\), \(R_K=\log(1+\sqrt2)=0.88137\), \(h_K=1\), \(d_K=8\); the class number formula gives \(L(1,\chi_8)=2h_KR_K/\sqrt8=\log(1+\sqrt2)/\sqrt2=0.62323\). \(K=\mathbb Q(\sqrt{-23})\): \(h=3\), \(w=2\), so \(L(1,\chi_{-23})=2\pi\cdot3/(2\sqrt{23})=1.96520\). A CM field \(E\) and its maximal real subfield \(E^+\) have the same unit rank \(r_2(E)-1=[E^+:\mathbb Q]-1\), so \(\mu_E\mathcal O_{E^+}^\times\) has finite index in \(\mathcal O_E^\times\); this index \(Q_E=[\mathcal O_E^\times:\mu_E\mathcal O_{E^+}^\times]\) (the Hasse unit index) is \(1\) or \(2\).
+
+\subsection{Role in this problem}\label{sec:dirichlet-unit-theorem-role-in-this-problem}
+
+The main line uses four pieces of the unit theorem and of class numbers. First, the kernel of the logarithmic map: a unit of absolute value \(1\) at every infinite place is a root of unity. In the CM field \(E\), an algebraic integer with \(\gamma\bar\gamma=1\) is such a unit, hence a root of unity and a power of \(\zeta\); so the integral rational points of \(\mathrm U(1)\) are the roots of unity of order \(q_1\), and whether a character of \(\mathrm U(1)(\mathbb A)\) with given weight and tame part exists needs to be checked on these roots of unity only (Chapter~\ref{ch:d-field}). Second, the finiteness of the class group: \(p_0,p_1\) are chosen with \(h_K+1\) windows, so that \(M=p_0p_1=\pi_M\bar\pi_M\) (Chapter~\ref{ch:l-data}). Third, an explicit class number bound: by Minkowski's bound, a number field of degree \(n\) and discriminant \(d\) has class number at most \((2^n|d|)^{n+1}\); for \(E\) this gives \(\log h_E\le x^{30}\), which controls the valuations of the bound for the lengths of odd classes and is used to show that regular families of twists exist (Chapters~\ref{ch:l-data}, \ref{ch:lib-classfield} and~\ref{ch:cg-twisting}). Fourth, the \(S\)-unit theorem: for a finite set \(S\) of finite places, the \(S\)-units are finitely generated of rank \(\#S+\#\{\text{infinite places}\}-1\); the construction of anticyclotomic characters at auxiliary primes uses only that the \(S\)-units are finitely generated, not their rank (Chapter~\ref{ch:cg-selmer}).
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Neukirch 1999 (\emph{Algebraic Number Theory}, the unit theorem and the class number formula); Washington 1997 (the class number formula and units of cyclotomic fields); Cohen 1993 (numerical values).
+\item Siegel 1935; Heegner 1952, Baker 1966, Stark 1967 (class number \(1\)).
+\item Mathlib: \lean{NumberField.Units.unitLattice_rank}, \lean{NumberField.Units.mem_torsion}, \lean{NumberField.classNumber}.
+\item Lean, compared at commit \lean{72fead10}: \lean{New.pow_torsionOrder_eq_one} (an algebraic integer \(\gamma\) of a CM field with \(\gamma\bar\gamma=1\) is a root of unity, in \lean{Lib/ClassField/HeckeCharacter/Basic.lean}), \lean{New.Data.exists_zeta_pow_eq_of_isIntegral} and \lean{New.Data.exists_char_hasWeight} (in \lean{New/Derivatives/Field/ChosenPlaces.lean}); \lean{New.Parameters.exists_prime_pair_norm} (in \lean{New/Reduction/Data/Existence.lean}); \lean{New.classNumber_le}, \lean{New.minkowski_bound_le_two_pow_mul_discr} and \lean{New.SUnit.dirichlet_unit_theorem} (in \lean{Lib/General/NumberTheory/SUnitsAndClassNumber.lean}; the class number bound is a crude explicit form of the finiteness of the class number); \lean{New.Data.log_classNumber_le} (in \lean{New/Reduction/Data/Sizes.lean}), used in \lean{New/Congruences/FitTwistsExist.lean}; the \(S\)-unit theorem is used in \lean{New/Congruences/Selmer/AuxiliaryPrimes.lean}, which takes only its first conclusion (finite generation).
+\item Liu, \emph{The Rhythm of Primes}, §8.4, Proposition 8.9, p. 32; §8.5, Lemma 8.12, p. 33; §10.4, Proposition 10.14, p. 45.
+\end{itemize}}
+
+\Concepts{number-field,ring-of-integers,discriminant-different,quadratic-fields,cm-fields,quadratic-reciprocity,prime-splitting-ramification,decomposition-inertia-groups,cyclotomic-fields,places-completions,local-fields,dirichlet-unit-theorem}

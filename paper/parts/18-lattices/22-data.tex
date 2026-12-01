@@ -2,4 +2,432 @@
 
 The one-sided bound is proved at each large integer \(x\), and for this a family of admissible data is fixed: the parameters \(q_0,d\) and the field \(E=K(\zeta_{q_1})\), the \(a\)-places and the sparse \(b\)-places with their weights, the scales \(x\le x_1\le b\), the ranks \(m\approx\sqrt x\) and \(r\approx x^5\), and three primes \(p_0,p_1,N\). This chapter defines them with a complete table of their sizes, explains why \(m\) is about \(\sqrt x\), and proves that such data exist at every large \(x\); the sparse \(b\)-places come from a strengthened form of Behrend's construction.
 
-\Expansion{sizes-of-data,behrend-construction,existence-of-data}{the English pages of the website chapter \cid{l-data}, to be condensed.}
+\section{Admissible data and their sizes}\label{sec:sizes-of-data}
+
+\subsection{Statement}\label{sec:sizes-of-data-statement}
+
+For every large integer \(x\) the proof of the one-sided bound fixes a family of objects, the admissible data: three scales, some ranks, a CM field with weights at its infinite places, and three primes. This chapter defines them and proves their sizes (Theorem~\ref{thm:sizes-of-data-4}).
+
+\subsubsection*{Parameters and the field}
+
+\begin{definition}[parameters]\label{def:sizes-of-data-1}
+
+The parameters are a positive multiple \(q_0\) of \(18480=2^4\cdot3\cdot5\cdot7\cdot11\) and a prime \(d\equiv q_0/2-1\pmod{q_0}\); the congruence says that \(q_0\mid2(d+1)\) and \(q_0\nmid d+1\). Put \(K=\mathbb Q(\sqrt{-d})\) and \(\chi_d=(\,\cdot\,/d)\). For an integer \(s\ge1\) let \(l_0=3^{\lfloor\log_3s\rfloor+4}\), the least power of \(3\) above \(27s\), and
+\[
+T=3\,l_0\,2^s,\qquad q_1=q_0T,\qquad q_2=(q_0d)^{s+6}.
+\]
+Let \(E=K(\zeta)\) with \(\zeta\) a primitive root of unity of order \(q_1\); \(\Phi\) is the set of infinite places of \(E\), and \(f=\#\Phi\). Identify \(\Phi\) with \((\mathbb Z/q_1)^\times\) as in Proposition~\ref{prop:sizes-of-data-6}; the \emph{\(a\)-places} are the places of class \(1\) modulo \(q_0\), and their set is \(\Phi_a\). For an integer \(\nu\) prime to \(q_1\) and \(\tau\in\Phi\), \(\nu\tau\) is the product in this group of the class of \(\nu\) and \(\tau\).
+
+\end{definition}
+
+Let \(C_0\) be the sum of: \(q_0\); \(2d+6\); \(|\gamma-\Re \tfrac{L'}{L}(1,\chi_d)|\), with \(\gamma\) Euler's constant; the sum of \(|\log|F_{q_0}'(w)||\) over the complex roots \(w\) of the cyclotomic polynomial \(F_{q_0}\) of order \(q_0\); and a bound for the conjugates of the integral vacuum (Chapter~\ref{ch:d-vacuum}). It depends on \(q_0\) and \(d\) only, and \(C_0\ge\max(64,q_0,d,\varphi(q_0))\).
+
+A set \(S\subseteq\Phi\) is \emph{sparse for the primes up to \(P\)} if there are no prime \(\ell\le P\), integers \(0<i<j<l_0\), signs \(\epsilon,\epsilon'\in\{\pm1\}\) and places \(\sigma,\tau,\rho\in S\) (not necessarily distinct) with
+\[
+\tau/\sigma\equiv\epsilon\,\ell^{i},\qquad \rho/\sigma\equiv\epsilon'\,\ell^{j}\pmod{q_1^{(\ell)}},
+\]
+where \(q_1^{(\ell)}\) is the part of \(q_1\) prime to \(\ell\).
+
+\meta{def:sizes-of-data-1}{definition}{-}{-}{}{---}{}
+
+\subsubsection*{Admissible data}
+
+\begin{definition}[admissible data]\label{def:sizes-of-data-2}
+
+For parameters \(q_0,d\), \emph{admissible data} consist of the following objects.
+
+\begin{itemize}[nosep]
+\item (D1) Scales: integers \(x\le x_1\le b\) with
+\[
+10^{12}C_0\le\log\log b,\qquad(\log b)^{100}\le x,\qquad x^{10^6}\le x_1,\qquad x_1^{10^6}\le b,\qquad(\log x_1)^6\le\log b .
+\]
+\item (D2) Ranks: a power \(m=2^{e+1}\) of \(2\) (\(e\ge0\)) with \(\sqrt x\le m\le2\sqrt x\); a power \(r=3^{e'+1}\) of \(3\) (\(e'\ge0\)) with \(x^5\le r\le3x^5\); the exponent \(s=22(e+1)\), so that \(2^s=m^{22}\), with \(s\le32\log x\).
+\item (D3) Places and weights: the field \(E\) for this \(s\); \(q_1x_1\mid b\); a set \(\Phi_b\subseteq\Phi\) of places of class \(-1\) modulo \(q_0\), the \emph{\(b\)-places}, with \(T\le\#\Phi_b\cdot\log b\), sparse for the primes up to \(kt\) (\(k,t\) below). The \emph{weight} of a place \(\tau\) is
+\[
+\kappa(\tau)=\begin{cases}b,&\tau\in\Phi_b,\\ a/x_1,&\text{otherwise},\end{cases}\qquad a=xb .
+\]
+\item (D4) Primes: distinct primes \(p_0,p_1\equiv1\pmod{q_2^2}\) in \([b^{10},b^{11}]\) and \(\bar\pi_M\in\mathcal O_K\) with \(\pi_M\bar\pi_M=M:=p_0p_1\) (\(\pi_M\) the conjugate of \(\bar\pi_M\)); a prime \(N\equiv1\pmod{q_2^2}\), the \emph{level}, and \(\pi_N\in\mathcal O_E\) with \(\pi_N\bar\pi_N=N\), such that
+\[
+\log N_-\le\log N\le\log N_-+\sqrt{\log b},\qquad N_-=\bar\kappa^{\,m}\Bigl(\frac{M\,\mathrm{rd}_E}{2\pi}\Bigr)^{m-1}b^{-15/2},
+\]
+where \(\bar\kappa\) is the geometric mean of \(\kappa\) over all \(f\) places and \(\mathrm{rd}_E=|\operatorname{disc}E|^{1/[E:\mathbb Q]}\) is the root discriminant of \(E\).
+\end{itemize}
+
+\end{definition}
+
+From the data one defines: the rank of the source \(k=r+1-m\); \(t=5r\); \(n_j=k+j(t+1)\); the \emph{gap} \(\Delta=2r^8\); the weight of the \(j\)-th lift \(\kappa_j=\kappa+(j+\tfrac12)\Delta\);
+\[
+\Omega=\exp\Bigl(\gamma-\Re \frac{L'}{L}(1,\chi_d)\Bigr)\frac{2\pi}{\mathrm{rd}_E};
+\]
+and the \emph{unit of error} \(fa\log^3b\).
+
+\meta{def:sizes-of-data-2}{definition}{-}{-}{}{---}{}
+
+\begin{definition}[twists]\label{def:sizes-of-data-3}
+
+A \emph{twist} is an automorphic character \(\xi\) of \(\mathrm U(1)(\mathbb A_E)\) of weight \(0\), together with a finite set \(Q=Q(\xi)\) of finite places of \(E\) and multiplicative characters \(\psi_w\) of the residue fields \(k_w\) (\(w\in Q\)), such that \(\xi(u)=\prod_{w\in Q}\psi_w(u\bmod w)\) for \(u\) with integral finite part; the places of \(Q\) have norms prime to \(MN\); \(Q\) is disjoint from its conjugate; and \(\psi_w\ne1\) for every \(w\in Q\). If moreover \(\psi_w^{\,n}\ne1\) for all \(w\in Q\) and \(1\le n\le m\), then \(\xi\) is an \emph{\(m\)-fold twist}; then \(\xi,\xi^2,\dots,\xi^m\) are twists. Put \(\mathrm{Nm}\,Q(\xi)=\prod_{w\in Q}\mathrm Nw\). The trivial twist is written \(1\).
+
+\end{definition}
+
+\meta{def:sizes-of-data-3}{definition}{-}{-}{}{---}{}
+
+\subsubsection*{The theorem}
+
+\begin{theorem}[sizes]\label{thm:sizes-of-data-4}
+
+For admissible data, the bounds in the third column of the table hold.
+
+\end{theorem}
+
+{\small
+\begin{longtable}{@{}R{0.23\linewidth}R{0.23\linewidth}R{0.23\linewidth}R{0.23\linewidth}@{}}
+\toprule
+quantity & definition & size & why it is so\\
+\midrule
+\endhead
+\(C_0\) & sum of constants that depend on \(q_0,d\) & \(10^{12}C_0\le\log\log b\) & constants that depend on the parameters only are far below \(\log\log b\) and can be ignored in comparisons\\
+\(x\) & length of the prime sum & \((\log b)^{100}\le x\) & the one-sided bound is proved at \(x\); \(\log b\le x^{1/100}\) makes the final factor \(\log^6b\) cost only a small power of \(x\)\\
+\(x_1\) & second cut-off & \(x^{10^6}\le x_1\), \((\log x_1)^6\le\log b\) & the prime sums at the places outside \(\Phi_b\) are cut at \(x_1\); for the data of Admissible data exist at every large x, \(\log x_1\approx x^{\eta/6}\) and \(\log b\approx x^{\eta}\) with a small \(\eta>0\), and the prime number theorem makes \(R(x_1)\) negligible (Chapter~\ref{ch:l-onesided})\\
+\(b\) & weight at the \(b\)-places, \(q_1x_1\mid b\) & \(x_1^{10^6}\le b\) & the weights are large against all other sizes, and the errors are counted in \(fa\log^3b\)\\
+\(a\) & \(xb\) & \(\log a=\log x+\log b\) & the order of the derivative at the \(a\)-places; the cut-off at the \(b\)-places is \(a/\kappa=x\)\\
+\(m\) & number of lifts, a positive power of \(2\) & \(\sqrt x\le m\le2\sqrt x\), \(m\ge10^4\) & the remainder enters the upper bound once per lift, a gain of \(1/m\); the upper limit: costs that grow like \(m^2\) must fit into shares fixed by the unit of error, for instance Theorem C needs \(3fmb\log^2b\lesssim fa\log^4b/m\), that is \(3m^2\lesssim x\log^2b\) (see ``Why \(m\) is about \(\sqrt x\)'')\\
+\(r\) & rank of the target, a positive power of \(3\) & \(x^5\le r\le3x^5\) & bounded above by \((4m+1)\Delta/2\le x^{42}\) and by the existence of a sparse set (\(2l_0(kt+1)<2^s\))\\
+\(k\) & \(r+1-m\), rank of the source & \(100m\le k\le r\le2k\) & \\
+\(t\) & \(5r\) &  & consecutive \(n_j\) differ by \(t+1\)\\
+\(n_j\) & \(k+j(t+1)\) & \(x^{5.5}\le n_m\le e^{12}x^{5.5}\) & ranks of the spaces in the chain\\
+\(s\) & \(2^s=m^{22}\) & \(s\le32\log x\), \(2^s\ge x^{11}\) & determines \(E\); \(2^s\) exceeds \(kt\approx5x^{10}\), which a sparse set needs\\
+\(l_0\) & \(3^{\lfloor\log_3s\rfloor+4}\) & \(27s<l_0\le81s\) & range of the exponents in sparseness; \(4\) has order exactly \(l_0\) modulo \(3l_0\)\\
+\(T\) & \(3l_02^s\) & \(x^{11}\le T\le x^{11}(\log b)^{1/5}\) & number of \(a\)-places\\
+\(q_1\) & \(q_0T\), the order of \(\zeta\) & \(q_1\le x^{12}\) & \\
+\(f\) & number of infinite places of \(E\), \(=T\varphi(q_0)\) & \(x^{11}\le m^{22}\le f\le q_1\) & \\
+\(q_2\) & \((q_0d)^{s+6}\) & \(q_2\le x^{33q_0d}\) & the residue fields at the chosen places need characters of order \(q_2^2\) (Chapter~\ref{ch:d-field})\\
+\(\Phi_a\) & places of class \(1\) modulo \(q_0\) & \(\#\Phi_a=T\) & the derivatives of order \(a\) are taken there; the remainder is the prime sums there less their expected value\\
+\(\Phi_b\) & sparse set of places of class \(-1\) modulo \(q_0\) & \(\#\Phi_b\ge T/\log b\) & the cut-off \(x\) acts only on \(n\equiv1\pmod{q_0}\); \(\#\Phi_a/\#\Phi_b\le\log b\) costs one more \(\log b\) in the final bound; sparseness is used for the sharpness of the divisibility bound (Chapter~\ref{ch:d-sharp}) and the local loss (Chapter~\ref{ch:cg-localloss})\\
+\(\kappa\) & \(b\) on \(\Phi_b\), \(a/x_1\) elsewhere & \(a/x_1\le\kappa\le b\); \(x^{999}\le a/x_1\le b/x^{999}\); \(q_1\mid\kappa\) & \(q_1\mid\kappa\) makes characters of weight \(-\kappa_0\) exist (Chapter~\ref{ch:d-field})\\
+\(\Delta\) & \(2r^8\) & \(x^{40}\le\Delta\le e^{27}x^{40}\); \((4m+1)\Delta/2\le x^{42}\) & the weights of consecutive lifts differ by \(\Delta\), which must dominate the ranks (\(k+t+1\le\Delta/2\)), while the \(\kappa_j\) with \(j\le2m\) stay within \(x^{42}\) above \(\kappa\)\\
+\(\kappa_j\) & \(\kappa+(j+\tfrac12)\Delta\) & for \(j\le2m\): \(\kappa\le\kappa_j\le\kappa+x^{42}\), \(\log\kappa_j\le\log\kappa+1/x\) & weight of the character of the \(j\)-th lift\\
+\(\mathrm{rd}_E\) & root discriminant & \(x^{10}\le\mathrm{rd}_E\le x^{12}\) & \(E\) lies between \(\mathbb Q(\zeta_{2^{s+4}})\) and \(\mathbb Q(\zeta_{q_1d})\)\\
+\(\Omega\) & see above & \(x^{-13}\le\Omega\le1\) & period of CM elliptic curves (Chowla–Selberg); the constant \(c_1\) in \(\log(M/\Omega)\) cancels in \(s_\infty(a)-s_{\mathrm{main}}\) (Chapter~\ref{ch:u-size})\\
+\(p_0,p_1\), \(M\) & primes \(\equiv1\pmod{q_2^2}\), \(M=p_0p_1=\pi_M\bar\pi_M\) & \(b^{10}\le p_i\le b^{11}\); \(b^{20}\le M\le b^{22}\); \(20\log b\le\log(M/\Omega)\le23\log b\) & each order of derivative is charged \(\log(M/\Omega)\ge20\log b\), more than its divisibility \(\log b\), so every direction has positive cost (Chapter~\ref{ch:l-primesums})\\
+\(N\) & prime \(\equiv1\pmod{q_2^2}\), \(N=\pi_N\bar\pi_N\) & \(m\log b\le\log N\le30m\log b\); \(N\ge b^{101}\) & the level compensates the excess of the \(m\) lifts: \(m(s_\infty(a)-s_{\mathrm{main}})-a\log N\le32a\log b\) (Chapter~\ref{ch:u-size})\\
+twist \(\xi\) & Definition~\ref{def:sizes-of-data-3} & norm of the modulus \(\mathrm{Nm}\,Q(\xi)\) & the \(j\)-th lift of the chain \(\Theta_\xi\) uses \(\xi^j\); \(\xi\) is allowed at \(\ell\nmid\mathrm{Nm}\,Q(\xi)\) (Chapter~\ref{ch:l-primesums})\\
+unit of error & \(fa\log^3b\) &  & the errors of the three theorems are counted in it (Chapter~\ref{ch:l-main})\\
+\(h_E\) & class number of \(E\) & \(\log h_E\le x^{30}\) & \\
+\bottomrule
+\end{longtable}}
+
+Moreover \(m,k\) are even and \(r,t\) odd; \(f\) is even; \(q_1d\) divides \(p_0-1\), \(p_1-1\) and \(N-1\); and \(b^2<p_i<N\).
+
+\meta{thm:sizes-of-data-4}{proof}{-}{-}{}{\lean{72fead10}, \lean{New.Parameters}, \lean{New.l₀}, \lean{New.towerDeg}, \lean{New.Parameters.q₁}, \lean{New.Parameters.q₂}}{}
+
+\subsection{Parameters and the field \(E\)}\label{sec:sizes-of-data-parameters-and-the-field-e}
+
+\begin{lemma}\label{lem:sizes-of-data-5}
+
+(a) \(d\equiv7\pmod8\) and \(d>64\). (b) Every prime \(p\) dividing \(q_1\) divides \((d+1)/4\) and has \(\chi_d(p)=1\), that is, \(p\) splits in \(K\); hence every prime \(p\) with \(\chi_d(p)\ne1\) is at least \(13\). (c) \(q_1\) is prime to \(d\), and \(q_1d\mid q_2\).
+
+\end{lemma}
+
+\begin{proof}
+
+(a) \(d+1\) is an odd multiple of \(q_0/2\), and \(8\mid q_0/2\), so \(8\mid d+1\); and \(2(d+1)\ge q_0\ge18480\). (b) The primes dividing \(T\) are \(2\) and \(3\), which divide \(q_0\); so the primes dividing \(q_1\) are those dividing \(q_0\), and they divide \(2(d+1)\). An odd such prime therefore divides \(d+1\), hence \((d+1)/4\); for \(p=2\), the \(2\)-adic valuation of \(d+1\) is that of \(q_0\) less one, at least \(3\), so \((d+1)/4\) is even. \(\chi_d(2)=1\) as \(d\equiv7\pmod8\). For an odd prime \(p\mid d+1\), quadratic reciprocity and \(d\equiv3\pmod4\) give \((p/d)=(-1/p)(d/p)=(-d/p)=(1/p)=1\) (Chapter~\ref{ch:o-bg-fields}). The primes below \(13\) divide \(18480\), hence \(q_1\), and split. (c) If \(d\mid q_1\), then \(\chi_d(d)=1\), but \(\chi_d(d)=0\). Further \(T=3^{c}2^s\) with \(c=\lfloor\log_3s\rfloor+5\le s+5\), so \(T\mid6^{s+5}\mid(q_0d)^{s+5}\) and \(q_1d=q_0dT\mid(q_0d)^{s+6}\).
+
+\end{proof}
+
+\meta{lem:sizes-of-data-5}{proof}{-}{-}{}{---}{}
+
+\begin{proposition}[the field \(E\) and its infinite places]\label{prop:sizes-of-data-6}
+
+(a) The cyclotomic polynomial of order \(q_1\) is irreducible over \(K\); thus \(\operatorname{Gal}(E/K)\cong(\mathbb Z/q_1)^\times\), \(a\mapsto(\zeta\mapsto\zeta^a)\). The field \(E\) embeds into \(\mathbb Q(\zeta_{q_1d})\), so it is abelian over \(\mathbb Q\), and it is a CM field. (b) Fix an embedding \(\iota_0\colon E\to\mathbb C\) over \(K\). The map sending \(g\) to the place of \(\iota_0\circ g\) is a bijection \(\operatorname{Gal}(E/K)\to\Phi\); this makes \(\Phi\) a group isomorphic to \((\mathbb Z/q_1)^\times\), and the embeddings \(\Phi_v=\iota_0\circ g_v\) form a CM type. (c) \(f=T\varphi(q_0)\), and exactly \(T\) places have class \(1\) modulo \(q_0\). (d) Every root of unity of \(E\) is a power of \(\zeta\).
+
+\end{proposition}
+
+\begin{proof}
+
+(a) As \(q_1\) is prime to \(d\), the field \(\mathbb Q(\zeta_d,\zeta_{q_1})\) has degree \(\varphi(d)\varphi(q_1)\) over \(\mathbb Q\), so the cyclotomic polynomial of order \(q_1\) is irreducible over \(\mathbb Q(\zeta_d)\), which contains \(K\) by the Gauss sum \(\sqrt{-d}=\sum_{a\bmod d}\chi_d(a)\zeta_d^a\) (\(d\equiv3\pmod4\)); hence it is irreducible over \(K\). The powers \(\zeta_{q_1d}^{\,d}\) and \(\zeta_{q_1d}^{\,q_1}\) are primitive roots of unity of orders \(q_1\) and \(d\), which gives the embedding \(E\to\mathbb Q(\zeta_{q_1d})\). A subfield of an abelian field that contains the imaginary quadratic field \(K\) is a CM field. (b) Two embeddings over \(K\) that induce the same place are equal or complex conjugate; the latter would make the embedding of \(K\) real, which is impossible. So embeddings over \(K\) and places correspond one to one, and \(\operatorname{Gal}(E/K)\) acts simply transitively on the embeddings. (c) The number of places is \([E:K]=\varphi(q_1)\), and \(\varphi(q_1)=T\varphi(q_0)\) because every prime dividing \(T\) divides \(q_0\). The reduction \((\mathbb Z/q_1)^\times\to(\mathbb Z/q_0)^\times\) is onto, with kernel of order \(T\). (d) Through the embedding of (a), a root of unity \(y\in E\) has \(y^{q_1d}=1\). If \(y^{q_1}\ne1\), then \(y^{q_1}\) has order \(d\), and \(E\) would contain \(\mathbb Q(\zeta_d,\zeta_{q_1})\), of degree \(\varphi(d)\varphi(q_1)>2\varphi(q_1)=[E:\mathbb Q]\), since \(d>64\).
+
+\end{proof}
+
+\meta{prop:sizes-of-data-6}{proof}{-}{-}{}{---}{}
+
+\subsection{Proof of Theorem~\ref{thm:sizes-of-data-4}}\label{sec:sizes-of-data-proof-of-theorem}
+
+Write \(L=\log b\). By (D1): \(\log L\ge10^{12}C_0\ge6\cdot10^{13}\); \(\log x\ge100\log L\); \(10^6\log x\le\log x_1\le L^{1/6}\); and \(10^6\log x_1\le L\). In particular \(C_0\le\log L\le\tfrac1{100}\log x\) and \(\log x\le L^{1/6}\). Each inequality below becomes, after taking logarithms, a linear inequality between \(\log x\), \(\log x_1\), \(L\), \(\log L\) and \(C_0\), which follows from these; we give the decisive step.
+
+\emph{Exponents and scales.} \(s\le32\log x\) is required in (D2). From \(3^{\lfloor\log_3s\rfloor}\le s<3^{\lfloor\log_3s\rfloor+1}\) we get \(27s<l_0\le81s\). The inequalities between the scales are (D1).
+
+\emph{Ranks.} \(x\le m^2\le4x\) is immediate from (D2), and \(m\ge\sqrt x\ge L^{50}\ge10^4\). Since \(r\ge x^5\ge202\sqrt x\ge101m\), we have \(k=r+1-m\ge100m\); \(m\ge1\) gives \(k\le r\), and \(2m\le r+2\) gives \(r\le2k\). The rank \(n_m=k+m(t+1)\) is at least \(m\cdot5r\ge x^{5.5}\) and at most \(3x^5+2\sqrt x(15x^5+1)\le e^{12}x^{5.5}\). The numbers \(m=2^{e+1}\) and \(k=(r+1)-m\) are even, \(r\) and \(t=5r\) odd.
+
+\emph{The field.} By Proposition~\ref{prop:sizes-of-data-6} (c), \(f=T\varphi(q_0)\) and \(\#\Phi_a=T\); \(f\) is even (\(s\ge1\)). Now \(T\ge2^s=m^{22}\ge x^{11}\), \(f\ge T\), and \(f=\varphi(q_1)\le q_1\). On the other hand \(3l_0\le243s\le7776\log x\le\log x_1\) and \(2^s=m^{22}\le2^{22}x^{11}\), so
+\[
+T\le2^{22}x^{11}\log x_1\le2^{22}x^{11}L^{1/6}\le x^{11}L^{1/5},
+\]
+and \(q_1=q_0T\le C_0x^{11}L^{1/5}\le x^{12}\). For \(q_2\): \(s+6\le33\log x\) and \(q_0d\le e^{q_0d}\), so \(q_2\le x^{33q_0d}\).
+
+\emph{Root discriminant.} Root discriminants do not decrease in extensions: for number fields \(F\subseteq F'\), \(\log\mathrm{rd}_{F'}=\log\mathrm{rd}_F+\frac1{[F':\mathbb Q]}\log N_{F'/\mathbb Q}(\mathfrak D_{F'/F})\ge\log\mathrm{rd}_F\), since the relative different is an integral ideal (Discriminant and different, (d)). As \(2^4\mid q_0\) and \(2^s\mid T\), \(E\) contains a primitive root of unity of order \(2^{s+4}\), hence the field \(\mathbb Q(\zeta_{2^{s+4}})\). For \(u\ge2\) the field \(\mathbb Q(\zeta_{2^u})\) has degree \(2^{u-1}\); among the characters modulo \(2^u\), one has conductor \(4\) and \(2^{j-2}\) have conductor \(2^j\) for \(3\le j\le u\), so by the conductor–discriminant formula (Theorem~\ref{thm:cyclotomic-fields-2}) its discriminant has absolute value \(2^{(u-1)2^{u-1}}\), and its root discriminant is \(2^{u-1}\). Hence \(\mathrm{rd}_E\ge2^{s+3}\ge m^{22}\ge x^{11}\ge x^{10}\). On the other hand \(E\subseteq\mathbb Q(\zeta_{q_1d})\) (Proposition~\ref{prop:sizes-of-data-6} (a)), and by the same formula the discriminant of \(\mathbb Q(\zeta_{q_1d})\) has absolute value a product of \(\varphi(q_1d)\) conductors, each dividing \(q_1d\); so \(\mathrm{rd}_E\le\mathrm{rd}_{\mathbb Q(\zeta_{q_1d})}\le q_1d\). Finally \(d\le C_0\), so \(q_1d\le C_0^2x^{11}L^{1/5}\le x^{12}\). With \(c=\gamma-\Re \tfrac{L'}{L}(1,\chi_d)\), \(|c|\le C_0\), we get \(\Omega=e^c\,2\pi/\mathrm{rd}_E\le e^{C_0+2}x^{-10}\le1\) and \(\Omega\ge e^{-C_0}x^{-12}\ge x^{-13}\).
+
+\emph{Class number.} Let \(n=[E:\mathbb Q]=2f\). Every ideal class of \(E\) contains an integral ideal \(\mathfrak a\) with \(N\mathfrak a\le(4/\pi)^{r_2}(n!/n^n)\sqrt{|\operatorname{disc}E|}\le2^n|\operatorname{disc}E|\) (Minkowski's bound, Corollary~\ref{def:sizes-of-data-3} of Minkowski's convex body theorem). The integer \(j=N\mathfrak a\) lies in \(\mathfrak a\), and \(\mathfrak a\) is generated by \(j\) and one further element, which matters only modulo \(j\mathcal O_E\) (an ideal of a Dedekind domain is generated by any of its non-zero elements and one more element: a standard fact about Dedekind domains, cited as classical; see Sources). There are \(j^n\) residues modulo \(j\mathcal O_E\), so
+\[
+h_E\le\sum_{j\le2^n|\operatorname{disc}E|}j^n\le\bigl(2^n|\operatorname{disc}E|\bigr)^{n+1}.
+\]
+As \(|\operatorname{disc}E|=\mathrm{rd}_E^{\,2f}\) and \(f\le q_1\le x^{12}\), \(\log h_E\le(2f+1)\,2f(\log2+12\log x)\le78f^2\log x\le x^{30}\).
+
+\emph{Gap and weights.} \(r^8\in[x^{40},3^8x^{40}]\), so \(\Delta\in[x^{40},2\cdot3^8x^{40}]\subseteq[x^{40},e^{27}x^{40}]\); \((4m+1)\Delta/2=(4m+1)r^8\le(8\sqrt x+1)3^8x^{40}\le x^{42}\); and \(k+t+1\le6r+1\le r^8=\Delta/2\). The weights take only the values \(b\) and \(a/x_1\). From \(x\le x_1\), \(a/x_1\le a/x=b\). Further \(\log(a/x_1)=\log x+L-\log x_1\): by \(10^6\log x_1\le L\) it is at least \((1-10^{-6})L\ge999\log x\), and by \(1000\log x\le\log x_1\) it is at most \(L-999\log x\). As \(q_1x_1\mid b\), both \(b\) and \(a/x_1=x\cdot(b/x_1)\) are multiples of \(q_1\). For \(j\le2m\), \(\kappa_j-\kappa=(2j+1)\Delta/2\le(4m+1)\Delta/2\le x^{42}\); and \(\kappa\ge a/x_1\ge x^{43}\), so \(\kappa_j\le\kappa(1+x^{-1})\) and \(\log\kappa_j\le\log\kappa+1/x\).
+
+\emph{Primes and level.} \(b^{20}\le M\le b^{22}\) is immediate from (D4), and \(p_i\ge b^{10}>b^2\). As \(\Omega\le1\), \(M/\Omega\ge M\ge b^{20}\); as \(\Omega\ge x^{-13}\), \(M/\Omega\le b^{22}x^{13}\le b^{23}\). By Lemma~\ref{lem:sizes-of-data-5} (c), \(q_1d\mid q_2\), so \(q_1d\) divides \(p_i-1\) and \(N-1\). For the level,
+\[
+\log N_-=m\log\bar\kappa+(m-1)\log\frac{M\,\mathrm{rd}_E}{2\pi}-\frac{15}2L .
+\]
+All weights lie in \([1,b]\), so \(0\le\log\bar\kappa\le L\); and \(b^{20}\le M\le b^{22}\), \(1\le\mathrm{rd}_E\le x^{12}\) and \(2\pi\le b\) give \(19L\le\log(M\mathrm{rd}_E/2\pi)\le23L\). Hence \(\log N_-\ge19(m-1)L-\tfrac{15}2L\ge mL\) for \(m\ge2\), and \(\log N_-\le mL+23(m-1)L\le24mL\). By (D4), \(\log N\) lies between \(\log N_-\) and \(\log N_-+\sqrt L\), and \(\sqrt L\le6mL\); so \(mL\le\log N\le30mL\) and \(N\ge b^m\ge b^{101}>p_i\).
+
+Data exist only for enormous \(x\). The smallest parameters are \(q_0=18480\) and \(d=9239\): \(9239\) is prime and \(9240=q_0/2\). Then \(C_0\ge q_0+2d+6=36964\), so \(\log\log b\ge3.6\cdot10^{16}\) and \(x\ge(\log b)^{100}\ge\exp(3.6\cdot10^{18})\). The argument is purely asymptotic: it uses only the five inequalities of (D1).
+
+\subsection{Why \(m\) is about \(\sqrt x\)}\label{sec:sizes-of-data-why-m-is-about-sqrt-x}
+
+The exponent \(\tfrac12\) comes from the lower bound for \(m\): by the one-sided bound \(x^{-1/2+\varepsilon}\), \(R_{q_0}(x)\le\varphi(q_0)\log^6b/m\) up to negligible terms. The admissible data fix \(m\) in \([\sqrt x,2\sqrt x]\), and the proof bounds the costs that depend on \(m\) by means of \(m^2\le4x\), absorbing them in errors of the form \(fa\log^kb\). This happens in the following places. Items 1 and 2 compare a cost per lift that grows linearly in \(m\) with a share per lift that decreases linearly in \(m\); item 3 compares a loss at the level \(N\) that grows like \(m^2\), since \(\log N\ge m\log b\), with a share that does not depend on \(m\). Multiplying out, each condition says that \(m^2\) is at most \(x\) times a power of \(\log b\) and \(\log x_1\). Write \(\beta=fa\log^3b/(mk)\).
+
+\begin{enumerate}[nosep]
+\item The cost of one lift (Theorem C, the cost of one lift). Per dimension of the target, the ratio \(Z_j(1)/Z_j(\xi^j)\) of the determinants of the \(j\)-th auxiliary lift \(W_j\to V_j\) is allowed the height \(k(\beta\log b-h_{\mathrm{dir}})\); since \(k\beta\log b=fa\log^4b/m\), this divides the total share \(fa\log^4b\) of the chain equally among the \(m\) lifts. The comparison operator multiplies squared norms at every conjugate by at most \(\exp(3fmb\log^2b)^2\); the \(m\) in this bound comes from the denominators of the gluing maps it is built from, in which the exponent of the principal level \(M\) is at most \(3fm\bigl(b+a/x_1+(m+1)\Delta\bigr)+ft^2\Delta\). The proof needs
+\[
+3fmb\log^2b+r\beta+10mx_1+6k\beta\le k\beta\log b .
+\]
+Multiplying by \(m/(fb)\) and using \(r\le2k\), the two main terms give \(3m^2\log^2b\le x\log^3b\,(\log b-8)\), roughly \(3m^2\le x\log^2b\).
+\item Denominators (Theorem C, Regular families of twists exist). A regular family of twists needs the denominators of the projections at the primes \(\ell\) (per dimension and per unit of rank of the source) to sum to at most \(\beta\). Among them the local losses sum to at most \(4\cdot10^6e^{180}f(m/k)\,b\log b\); the factor \(m/k\) corresponds to the at most \(rm/k\) small jumps of the main summand at each place (Chapter~\ref{ch:cg-localloss}). So the proof needs \(4\cdot10^6e^{180}f(m/k)\,b\log b\), plus negligible terms, to be at most \(\beta\): roughly \(4\cdot10^6e^{180}m^2\le x\log^2b\).
+\item The loss at the level \(N\) (Theorem A, Valuation at the level prime N, Divisibility of the composite lift at each prime). At \(N\) the integral source forms are restricted to a submodule of colength dividing \(N^{mfb\dim\mathcal S}\), on which the composite lift has valuation at least \(-2mfb\) at \(N\); the allowed loss is \(\mathrm{err}_N=2mfb\). The losses at all primes, \(\sum_p\mathrm{err}_p\log p\), add up to at most \(fa\log^3b\), and the proof gives \(N\) the share \(4fa\log^2b\log x_1\):
+\[
+2mfb\log N\le4fa\log^2b\,\log x_1 .
+\]
+Since the level compensates the excess of \(m\) lifts, \(\log N\ge m\log b\), so the left side is at least \(2m^2fb\log b\), and this requires \(m^2\le2x\log b\log x_1\).
+\item The heights of the main pairs (Theorem C, Heights of ratios of twisted to untwisted Hecke values) need \(fmb/k+3x^{34}\le\beta\), which also reads \(m^2\lesssim x\log^3b\). But there \(fmb/k\) is only a generous bound for a quantity of about \(12fb\log b/k\), so this is no real limit.
+\item The condition on the gap, \((4m+1)\Delta/2\le x^{42}\) with \(\Delta\ge2x^{40}\), only gives \(m\lesssim x^2/4\).
+\end{enumerate}
+
+For \(m\le2\sqrt x\) the first three hold with much room, since \(\log b\) and \(\log x_1\) are enormous; none is an equality. Suppose instead that \(m=x^{1/2+\theta}\) for a fixed \(\theta>0\), and that \(\log b\approx x^{\eta}\); by (D1), \(\log x_1\le(\log b)^{1/6}\approx x^{\eta/6}\), with equality up to constants for the data of Admissible data exist at every large x. Then items 1 and 2 fail once \(\eta<\theta\), and item 3 fails once \(\eta<12\theta/7\), as it needs \(x^{1+2\theta}\lesssim x^{1+7\eta/6}\). So a larger \(m\) forces \(\log b\) to grow with it: at least in proportion to \(m/\sqrt x\) by items 1 and 2, and like \((m/\sqrt x)^{12/7}\) by item 3. The final bound \(\varphi(q_0)\log^6b/m\) is then at least about \(x^{-1/2-\theta+6\eta}\ge x^{-1/2+65\theta/7}\): the factor \(\log^6b\) takes back more than the factor \(1/m\) gains. The one-sided bound must be proved with the exponent \(-\tfrac12+\varepsilon\) for every \(\varepsilon>0\), so \(m\) cannot be a higher power of \(x\). Enlarging \(m\) by a power of \(\log b\) is possible, but changes only logarithmic factors.
+
+A heuristic reading (not a statement of the proof): if these costs were kept instead of being bounded by means of \(m^2\le4x\), the main inequality would become \(m\,\mathrm{rem}\lesssim fa\log^5b+fm^2b\log^2b\), and then \(R_{q_0}(x)\lesssim\varphi(q_0)\bigl(\log^6b/m+m\log^3b/x\bigr)\); the right side is smallest for \(m\approx\sqrt x\) up to powers of \(\log b\), where it is about \(x^{-1/2}\) times a power of \(\log b\). The exponent \(\tfrac12\) is where the quadratic cost \(fm^2b\) of the \(m\) lifts meets the share \(fa=fxb\).
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Lean, commit \lean{72fead10}. Parameters and field: \lean{New.Parameters}, \lean{New.l₀}, \lean{New.towerDeg}, \lean{New.Parameters.q₁}, \lean{New.Parameters.q₂}, \lean{New.Parameters.constantBound}, \lean{New.Data.le_constantBound}, \lean{New.Parameters.IsSparse}; Lemma 5: \lean{New.Parameters.instPrimeSevenModEight}, \lean{New.Parameters.sixty_four_lt_d}, \lean{New.Parameters.dvd_d_add_one_div_four_of_dvd_q₁}, \lean{New.Parameters.chiK_eq_one_of_dvd}, \lean{New.Parameters.thirteen_le_of_chiK_ne_one}, \lean{New.Parameters.coprime_q₁_d}, \lean{New.Parameters.q₁_mul_d_dvd_q₂}; Proposition 6: \lean{New.Parameters.irreducible_cyclotomic}, \lean{New.Parameters.toCycloField}, \lean{New.Parameters.galOfPlace}, \lean{New.Parameters.placeMulEquiv}, \lean{New.Parameters.numInfPlaces_E}, \lean{New.Parameters.card_placeClass_eq_one_eq_towerDeg}, \lean{New.Parameters.exists_zeta_pow_eq}, \lean{New.Data.card_aPlaces}, \lean{New.Data.f_eq_card_aPlaces_mul} (in \lean{New/Reduction/Data/FieldsAndPlaces.lean} and \lean{New/Reduction/PrimeSums.lean}). Definition 2: \lean{New.Data}, \lean{New.Parameters.logLevelMin}; Definition 3: \lean{New.Data.TameChar}, \lean{New.Data.Twist}, \lean{New.Data.MFoldTwist} (\lean{New/Reduction/Data/AdmissibleData.lean}, \lean{New/Reduction/Data/LevelAndTwists.lean}). Theorem 4: \lean{New.Data.scale_inequalities}, \lean{New.Data.x_pow_le_x₁}, \lean{New.Data.x₁_pow_le_b}, \lean{New.Data.logX₁_pow_le_logB}, \lean{New.Data.logB_pow_le_x}, \lean{New.Data.m_sq_mem_Icc}, \lean{New.Data.ten_thousand_le_m}, \lean{New.Data.hundred_mul_m_le_k}, \lean{New.Data.k_le_r}, \lean{New.Data.r_le_two_mul_k}, \lean{New.Data.m_pow_eq_two_pow_towerExp}, \lean{New.Data.f_mem_Icc}, \lean{New.Data.f_even}, \lean{New.Data.q₁_le}, \lean{New.Data.q₂_le}, \lean{New.Data.log_classNumber_le}, \lean{New.Data.rootDisc_mem_Icc}, \lean{New.Data.hasLogBound_deltaE}, \lean{New.Data.bigOmega_le_one}, \lean{New.Data.log_M_div_bigOmega_mem_Icc}, \lean{New.Data.abs_log_M_mul_rootDisc_le}, \lean{New.Data.M_mem_Icc}, \lean{New.Data.levelPrime_mem_Ioo}, \lean{New.Data.levelPrime_modEq_one}, \lean{New.Data.N_modEq_one}, \lean{New.Data.a_div_x₁_mem_Icc}, \lean{New.Data.weight_mem_Icc}, \lean{New.Data.weight_add_x_pow_le_two_mul_b}, \lean{New.Data.q₁_dvd_weight}, \lean{New.Data.shiftedWeight_mem_Icc}, \lean{New.Data.log_liftWeight_le}, \lean{New.Data.k_add_t_add_one_le_halfGap}, \lean{New.Data.logLevelTarget_mem_Icc}, \lean{New.Data.log_N_mem_Icc}, and the instances of \lean{New.Data.HasLogBound} (for \(T\), \(f\), \(n_m\), \(\Delta\), \(\Omega\)) (\lean{New/Reduction/Data/Sizes.lean}, \lean{New/Reduction/Data/Magnitudes.lean}, \lean{New/Reduction/Data/LevelAndTwists.lean}, \lean{New/Derivatives/Field/ChosenPlaces.lean}). The statements and constants above were compared with these declarations. The code proves the bounds for \(\mathrm{rd}_E\) differently: through the generator \(\delta_E\) of the different, with \(x^{10}\le|\delta_E|_v\le x^{12}\) at every infinite place (\lean{New.Data.hasLogBound_deltaE}, \lean{New.Parameters.abs_log_deltaE_sub_log_rootDiscr_le}), and, in the estimate for \(N_-\), through \(\mathrm{rd}_E\le q_1d\le b\), from \(q_1d\) lying in the different (\lean{New.rootDiscr_mem_Icc}); the proof above compares \(E\) with two cyclotomic fields. The class number bound is \lean{New.classNumber_le} (\lean{Lib/General/NumberTheory/SUnitsAndClassNumber.lean}), from Mathlib's form of Minkowski's bound and \lean{IsDedekindDomain.exists_sup_span_eq} (the step with two generators). That an ideal is generated by any of its non-zero elements and one more is a standard fact about Dedekind domains: see D. A. Marcus, \emph{Number Fields}, Chapter 3, exercises; in Mathlib it is the declaration just named. The small parameter is written \(\eta\), as on the one-sided bound \(x^{-1/2+\varepsilon}\); the code calls it \lean{ε}.
+\item Letters and Lean names (the code writes \(\chi_d\) as \lean{chiK}): | letter | Lean | |---|---| | \(q_0,d,C_0\) | \lean{P.q₀}, \lean{P.d}, \lean{P.constantBound} | | \(x,x_1,b\) | \lean{D.natX}, \lean{D.natX₁}, \lean{D.natB}; logarithms \lean{D.logX}, \lean{D.logX₁}, \lean{D.logB} | | \(a,m,r,k,t,n_j\) | \lean{D.a}, \lean{D.m}, \lean{D.r}, \lean{D.k}, \lean{D.t}, \texttt{D.n j} | | \(s,l_0,T\) | \lean{D.towerExp}, \texttt{New.l₀ s}, \texttt{New.towerDeg s} | | \(q_1,q_2,f\) | \lean{D.q₁}, \texttt{P.q₂ s}, \lean{D.f} | | \(\Phi,\Phi_a,\Phi_b\) | \lean{D.Φ}, \lean{D.aPlaces}, \lean{D.bPlaces} | | \(\kappa\), \(a/x_1\) | \lean{D.weight}, \lean{D.offWeight} | | \(\Delta,\Delta/2,\kappa_j\) | \lean{D.gap}, \lean{D.halfGap}, \texttt{D.liftWeight j} | | \(\mathrm{rd}_E,\Omega\) | \lean{D.rootDisc}, \texttt{P.bigOmega s} | | \(p_0,p_1,M,\bar\pi_M\) | \texttt{D.levelPrime 0}, \texttt{D.levelPrime 1}, \lean{D.M}, \lean{D.piMBar} | | \(N,\log N_-,\pi_N\) | \lean{D.N}, \lean{D.logLevelTarget}, \lean{D.piN} | | twist, \(m\)-fold twist | \lean{D.Twist}, \lean{D.MFoldTwist} | | unit of error | \lean{D.errorUnit} |
+\item Why \(m\) is about \(\sqrt x\): item 1 is the inequality \lean{h_bound} in the proof of \lean{New.Data.heightLe_liftDeterminant_ratio}; the bound for the comparison operator is \lean{New.Data.IsComparisonOperator.norm_map_det_liftCompression_le}, the exponent of the denominator is in \lean{New.Rows.M_pow_denominatorExponent_sq_mul_le_exp} (\lean{New/OneLift/LiftVolumeHeight.lean}, \lean{New/OneLift/ComparisonOperator/GluingMaps.lean}), and the share per lift is \lean{New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div}; item 2 is \lean{New.Selmer.sum_clearingBound_add_padicValNat_le} with \lean{New.Selmer.defectBound} (\lean{New/Congruences/FitTwistsExist.lean}, \lean{New/Congruences/LocalLoss/Basic.lean}); item 3 is the case \(p=N\) of \lean{New.Data.sum_allowedLoss_mul_log_le}, with \lean{New.Data.allowedLoss} and \lean{New.Data.exists_colengthDvd_upIntegralForms_pow} (\lean{New/UpperBound/Size/Estimates.lean}, \lean{New/UpperBound/Divisibility/ColengthAtLevel.lean}); item 4 is \lean{h_budget} in \lean{New.Data.heightLe_inv_ratio}, the generous bound coming from \lean{h_exponent} in \lean{New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}; item 5 is \lean{New.Data.shiftedWeight_mem_Icc}. The role of the level: \lean{New.Data.mul_jetSize_sub_mainPrimeSum_sub_le}. We found these inequalities in the code at commit \lean{72fead10}; the heuristic reading is our interpretation.
+\item Liu, \emph{The Rhythm of Primes}, §8: Definition 8.1 (p. 28), Lemma 8.2 and Proposition 8.3 (p. 29), Definition 8.4 (p. 30), Definition 8.7 and Remark 8.8 (p. 31), Proposition 8.9 (p. 32), Remark 8.10 (p. 33); the definitions and proofs above follow it. The reason §2.7 gives for the upper limit of \(m\) is the gap \(\Delta\) against \(x^{42}\); the corresponding condition gives only \(m\lesssim x^2\) (item 5 above).
+\item Rubinstein, \emph{An outline of the shortened proof}, Step 10 and the section on \(\sqrt x\): it lists three costs quadratic in \(m\), from the comparison operators, the denominators and the loss at the level \(N\); items 1–3 above are where they occur in the code.
+\end{itemize}}
+
+\section{Behrend's construction}\label{sec:behrend-construction}
+
+\subsection{Statement}\label{sec:behrend-construction-statement}
+
+\begin{theorem}[Behrend]\label{thm:behrend-construction-behrend}
+
+There is a constant \(c>0\) such that for every \(N\ge2\) the set \(\{1,\dots,N\}\) contains a subset \(A\) without three-term arithmetic progressions with
+\[
+|A|\ \ge\ N\exp\bigl(-c\sqrt{\log N}\bigr).
+\]
+One can take \(c=2\sqrt{2\log2}+o(1)\approx2.35\). Having no three-term progression means that \(x+z=2y\) with \(x,y,z\in A\) has only the trivial solutions \(x=y=z\).
+
+\end{theorem}
+
+\meta{thm:behrend-construction-behrend}{proof}{-}{-}{}{---}{}
+
+\subsection{Proof}\label{sec:behrend-construction-proof}
+
+Take integers \(d\ge2\) and \(M\ge1\). For \(v=(v_0,\dots,v_{d-1})\in\{0,\dots,M-1\}^d\) put \(s(v)=\sum_iv_i(2M)^i<(2M)^d\). Since \(v_i+w_i<2M\), the sum \(s(v)+s(w)\) involves no carries, so \(s(u)+s(w)=2s(v)\) implies \(u+w=2v\) coordinatewise. \(|v|^2=\sum v_i^2\) takes at most \(d(M-1)^2+1\le dM^2\) values, so some sphere \(|v|^2=r\) contains at least \(M^d/(dM^2)\) lattice points; let \(A\) be their image (shifted by \(1\) into \(\{1,\dots,(2M)^d\}\)). If \(u+w=2v\) with \(|u|=|v|=|w|\), then \(|v|^2=|(u+w)/2|^2\le\tfrac12(|u|^2+|w|^2)\) with equality only for \(u=w\), so \(u=v=w\): \(A\) has no three-term progression. Given \(N\), take \(d\approx\sqrt{2\log N/\log2}\) and \(M=\lfloor N^{1/d}/2\rfloor\); then \((2M)^d\le N\) and
+\begin{multline*}
+|A|\ \ge\ \frac{M^{d-2}}d\ \ge\ N\exp\Bigl(-\frac{2\log N}{d}-d\log2-O(\log\log N)\Bigr)\\=N\exp\bigl(-(2\sqrt{2\log2}+o(1))\sqrt{\log N}\bigr).
+\end{multline*}
+
+\subsection{Examples}\label{sec:behrend-construction-examples}
+
+\(d=3\), \(M=3\): coordinates \(0,1,2\), base \(6\). The sphere \(|v|^2=5\) carries the six permutations of \((0,1,2)\), with image \(\{8,13,38,48,73,78\}\subset[0,215]\). The halves of the pairwise sums, \(28,23,43,58,63,\dots\), are not in the set, so it contains no three-term progression. The advantage of the construction appears only for large \(N\): as \(N\to\infty\), \(|A|/N\) decreases more slowly than any negative power of \(N\).
+
+\subsection{Role in this problem}\label{sec:behrend-construction-role-in-this-problem}
+
+The proof of the one-sided bound chooses a sparse set of \(b\)-places among the infinite places of the field \(E\): for primes \(\ell\le kt\) and \(0<i<j<l_0\), no three \(b\)-places have the form \(\sigma\), \(\pm\ell^i\sigma\), \(\pm\ell^j\sigma\) (Section~\ref{sec:sizes-of-data}). The places are taken of the form \(-g^e\) with \(g=1+3l_0q_0\), and the exponents \(e\) come from a strengthened form of the construction above: the digits are taken in base \(BH\), so that all weighted means \((\alpha+\alpha')e_2\equiv\alpha e_1+\alpha'e_3\) with total weight at most \(B\) are avoided at once, not only \(x+z=2y\); the proof is still the strict convexity of the sphere (Admissible data exist at every large x, Lemma 1 and Proposition 2). Sparseness is then used for the sharpness of the divisibility bound (Chapter~\ref{ch:d-sharp}) and for the local loss above \(\ell\) (Chapter~\ref{ch:cg-localloss}). The file of the code that uses the construction is named in the sources.
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Behrend 1946 (\emph{Proc. Nat. Acad. Sci. USA} 32); Salem–Spencer 1942 (an earlier, weaker construction). The constant \(2\sqrt{2\log2}\): the standard computation, see Tao–Vu 2006 (\emph{Additive Combinatorics}).
+\item The strengthened form for several equations at once: Shapira, \emph{Behrend-type constructions for sets of linear equations}, Acta Arith. 2006; compare Alon–Shapira 2006, Lemma 4.1.
+\item Lean, commit \lean{72fead10}: the construction is used in \lean{grh/src/New/Reduction/Data/Existence.lean}, where \lean{New.exists_three_term_free} is the strengthened form (with Mathlib's \lean{Behrend.exists_large_sphere}, \lean{Behrend.sphere} and \lean{Behrend.map}), \lean{New.eq_of_add_mul_eq_of_sum_sq_eq} is the strict convexity of the sphere, and \lean{New.Parameters.exists_large_isSparse} and \lean{New.Parameters.exists_isSparse} build the sparse \(b\)-places from it.
+\item Liu, \emph{The Rhythm of Primes}, §8.3, Lemma 8.5 (p. 30).
+\end{itemize}}
+
+\section{Admissible data exist at every large x}\label{sec:existence-of-data}
+
+\subsection{Statement}\label{sec:existence-of-data-statement}
+
+The notation is that of Admissible data and their sizes: parameters \(q_0,d\), \(K=\mathbb Q(\sqrt{-d})\), \(\chi_d=(\,\cdot\,/d)\), \(h_K\) the class number of \(K\), \(C_0\) the constant that depends on the parameters only; for \(s\ge1\), \(l_0=3^{\lfloor\log_3s\rfloor+4}\), \(T=3l_02^s\), \(q_1=q_0T\), \(q_2=(q_0d)^{s+6}\), \(E=K(\zeta_{q_1})\), whose set \(\Phi\) of infinite places is identified with \((\mathbb Z/q_1)^\times\).
+
+\begin{theorem}[existence of the data]\label{thm:existence-of-data-existence-of-the-data}
+
+Let \(0<\eta<1/100\). For every sufficiently large integer \(x\) there are admissible data (Admissible data and their sizes, Definition~\ref{prop:existence-of-data-2}) in which the prime sum has length \(x\) and
+\[
+x_1=\bigl\lfloor\exp(x^{\eta/6})\bigr\rfloor,
+\]
+\(b\) is the least multiple of \(q_1x_1\) above \(\exp(x^\eta)\), \(m\) is the least power of \(2\) with \(m\ge\sqrt x\), and \(r\) is the least power of \(3\) with \(r\ge x^5\). These data satisfy
+\[
+x^{\eta/6}-1\le\log x_1,\qquad x^\eta\le\log b\le x^\eta+1 .
+\]
+
+\end{theorem}
+
+\meta{thm:existence-of-data-existence-of-the-data}{proof}{-}{-}{}{\lean{72fead10}, \lean{New/Reduction/Data/Existence.lean}, \lean{Lib/Analytic/Primes.lean}, \lean{New.exists_three_term_free}, \lean{New.eq_of_add_mul_eq_of_sum_sq_eq}, \lean{New.Parameters.exists_isSparse}}{}
+
+\begin{corollary}\label{cor:existence-of-data-main}
+
+Let \(0<\eta<1/100\). For every sufficiently large integer \(x\) there are admissible data of length \(x\) with
+\[
+m\ge\sqrt x,\qquad\log b\le2x^{\eta},\qquad\log x_1\ge x^{\eta/12}.
+\]
+
+\end{corollary}
+
+The corollary is the form that the one-sided bound \(x^{-1/2+\varepsilon}\) uses. The proof has three parts: sparse \(b\)-places from sets of Behrend's type (Lemma~\ref{lem:existence-of-data-1}, Proposition~\ref{prop:existence-of-data-2}); the primes \(p_0,p_1,N\) from primes in logarithmic windows (Theorem~\ref{thm:existence-of-data-3}, Lemmas~\ref{lem:existence-of-data-4} and~\ref{lem:existence-of-data-5}); and the choice of the scales, with a check of Definition~\ref{prop:existence-of-data-2} clause by clause.
+
+\meta{cor:existence-of-data-main}{proof}{-}{-}{}{---}{}
+
+\subsection{Sparse \(b\)-places}\label{sec:existence-of-data-sparse-b-places}
+
+\begin{lemma}[sets of Behrend's type]\label{lem:existence-of-data-1}
+
+Let \(n,H,B\ge1\) be integers and \(o\) an integer with \((BH)^n\le o\). There is a set \(S\) of at least \(H^n/(nH^2)\) integers in \([0,o)\) such that if \(e_1,e_2,e_3\in S\), integers \(\alpha,\alpha'>0\) have \(\alpha+\alpha'\le B\), and
+\[
+(\alpha+\alpha')\,e_2\equiv\alpha e_1+\alpha'e_3\pmod o,
+\]
+then \(e_1=e_2=e_3\).
+
+\end{lemma}
+
+\begin{proof}
+
+The squared lengths of the vectors in \(\{0,\dots,H-1\}^n\) are integers in \([0,n(H-1)^2]\), at most \(nH^2\) values, so some sphere \(\sum_lv_l^2=\lambda\) contains at least \(H^n/(nH^2)\) of these vectors. Let \(S\) be the set of integers \(e=\sum_lv_l(BH)^l\) whose digits in base \(BH\) form such a vector; they are below \((BH)^n\le o\). In a congruence as in the statement, the digit vectors of the two sides \((\alpha+\alpha')e_2\) and \(\alpha e_1+\alpha'e_3\) are \((\alpha+\alpha')v\) and \(\alpha u+\alpha'w\), with all entries below \(BH\); so both sides lie in \([0,o)\), the congruence is an equality, and as the representation in base \(BH\) is unique, \((\alpha+\alpha')v=\alpha u+\alpha'w\). The three vectors have squared length \(\lambda\), so
+\[
+\alpha\alpha'|u-w|^2=(\alpha+\alpha')\bigl(\alpha|u|^2+\alpha'|w|^2\bigr)-|\alpha u+\alpha'w|^2=(\alpha+\alpha')^2\lambda-(\alpha+\alpha')^2\lambda=0,
+\]
+hence \(u=w\), and then \(v=u\).
+
+With \(B=2\) and \(\alpha=\alpha'=1\) these are the sets without three-term progressions of Behrend's construction; here all weighted means with total weight at most \(B\) are avoided at once.
+
+\end{proof}
+
+\meta{lem:existence-of-data-1}{proof}{-}{-}{}{---}{}
+
+\begin{proposition}[sparse sets]\label{prop:existence-of-data-2}
+
+Let \(n\ge1\) and let a real \(W\ge1\) satisfy \(W\le2^s\le W^n\), \((2l_0)^n\le W\) and \(3l_0n2^n\le W^3\); let \(2l_0(P+1)<2^s\). Then there is a set \(S\subseteq\Phi\) of places of class \(-1\) modulo \(q_0\), sparse for the primes up to \(P\), with \(T\le\#S\cdot W^6\).
+
+\end{proposition}
+
+The proof uses two elementary facts. (i) If \(v\ge2\) and \(w\) is odd, then \(1+2^vw\) has order exactly \(2^s\) modulo \(2^{s+v}\); likewise \(4=1+3\) has order exactly \(3^{c-1}\) modulo \(3^c\). Indeed \((1+2^vw)^2=1+2^{v+1}(w+2^{v-1}w^2)\) with an odd bracket, so by induction \((1+2^vw)^{2^j}=1+2^{v+j}w_j\) with \(w_j\) odd, and the units modulo \(2^{s+v}\) form a \(2\)-group; for \(1+3\), \((1+3w)^3=1+9(w+3w^2+3w^3)\) with a bracket congruent to \(w\) modulo \(3\), and \(4\) lies in the subgroup of classes \(\equiv1\pmod3\), which is a \(3\)-group. (ii) If \(\ell\) is an odd prime, \(o\ge1\) and \(\ell^o\equiv1\pmod{2^{s+1}}\), then \(2^s\le(\ell+1)o\). If \(o\) is odd, \((\ell^o-1)/(\ell-1)\) is a sum of \(o\) odd numbers, hence odd, so \(2^{s+1}\mid\ell-1\) and \(2^{s+1}\le\ell-1\). If \(o=2^wo'\) with \(w\ge1\) and \(o'\) odd, the \(2\)-adic valuation of \(\ell^o-1\) is \(v_2(\ell-1)+v_2(\ell+1)+w-1\), where one of \(v_2(\ell\pm1)\) equals \(1\) and the other is at most \(\log_2(\ell+1)\); so \(2^{s+1}\le(\ell+1)2^w\le(\ell+1)o\).
+
+\begin{proof}
+
+Choose \(k\) such that \(H=2^k\) satisfies \(H^n\le2^s/W<(2H)^n\). Then \(H^n\le W^{n-1}\), so \(H\le W\), and \((2l_0H)^n\le W\cdot2^s/W=2^s\). Write \(q_0=2^vu\) with \(u\) odd, so \(v\ge4\). The integer \(g=1+3l_0q_0=1+2^v(3l_0u)\) has order exactly \(2^s\) modulo \(2^{s+v}\) (fact (i)), and \(2^{s+v}\mid q_1\). Lemma~\ref{lem:existence-of-data-1} with \(B=2l_0\) and \(o=2^s\) gives a set \(S_0\subseteq[0,2^s)\); let \(S\) be the set of the places \(-g^e\), \(e\in S_0\). They are distinct modulo \(2^{s+v}\); as \(g\equiv1\pmod{3l_0q_0}\), they all have class \(-1\) modulo \(3l_0q_0\), hence modulo \(q_0\). The count:
+\[
+\#S\ge\frac{H^n}{nH^2}>\frac{2^s}{W\,2^n\,nH^2}\ge\frac{T}{3l_0\,n\,2^n\,W^3}\ge\frac{T}{W^6}.
+\]
+
+Sparseness. Suppose \(\sigma=-g^{e_1}\), \(\tau=-g^{e_2}\), \(\rho=-g^{e_3}\), a prime \(\ell\le P\) and \(0<i<j<l_0\) violate sparseness. If \(\ell=2\): \(3l_0=3^c\) with \(c=\lfloor\log_3s\rfloor+5\) divides \(q_1^{(2)}\), and all places of \(S\) have class \(-1\) modulo \(3^c\), so \(\tau/\sigma\equiv1\); squaring \(\tau/\sigma\equiv\pm2^i\) gives \(4^i\equiv1\pmod{3^c}\), against the order \(3^{c-1}=l_0>i\) of \(4\). If \(\ell\) is odd: \(2^{s+v}\mid q_1^{(\ell)}\), and squaring the two congruences gives, modulo \(2^{s+v}\),
+\[
+(g^{e_2-e_1})^{2j}\equiv\ell^{2ij}\equiv(g^{e_3-e_1})^{2i},
+\]
+so \(2je_2\equiv2(j-i)e_1+2ie_3\) modulo the order \(2^s\) of \(g\). With \(\alpha=2(j-i)>0\), \(\alpha'=2i>0\) and \(\alpha+\alpha'=2j\le2l_0\), Lemma~\ref{lem:existence-of-data-1} gives \(e_1=e_2=e_3\). Then \(\tau=\sigma\) and \(\ell^{2i}\equiv1\pmod{2^{s+1}}\), and fact (ii) gives \(2^s\le(\ell+1)\,2i\le(P+1)\,2l_0\), against the hypothesis.
+
+\end{proof}
+
+\meta{prop:existence-of-data-2}{proof}{-}{-}{}{---}{}
+
+\subsection{Primes in logarithmic windows}\label{sec:existence-of-data-primes-in-logarithmic-windows}
+
+\begin{theorem}[primes in logarithmic windows]\label{thm:existence-of-data-3}
+
+Let \(M_0\) be a positive multiple of \(4\) and \(A\ge1\). For all sufficiently large \(W\): for every integer \(k>1\) with \(M_0^k\le W^A\) and every \(U\in[W,W^A]\) there is a prime \(p\equiv1\pmod{M_0^k}\) with \(\log p\in[U,U+W]\).
+
+\end{theorem}
+
+\begin{proof}
+
+Put \(q=M_0^k\), \(Y=e^U\) and \(X=e^{U+W}\). Then \(q\le W^A\le U^A\le(\log Y)^A\le(\log X)^A\). By the Siegel–Walfisz theorem (Chapter~\ref{ch:p-grh}) there are \(C\) and \(c>0\), depending only on \(A\), with
+\[
+\psi(z;q,1)=\frac z{\varphi(q)}+O\bigl(z\,e^{-c\sqrt{\log z}}\bigr)\qquad(z=X,Y),
+\]
+where the constant in \(O\) is at most \(C\). Since \(X\ge eY\), subtracting gives
+\[
+\psi(X;q,1)-\psi(Y;q,1)\ge\frac{X}{2\varphi(q)}-2CX e^{-c\sqrt U}\ge X\Bigl(\frac1{2U^A}-2Ce^{-c\sqrt U}\Bigr),
+\]
+which exceeds \(X^{1/2}\log^2X\) when \(U\ge W\) is large; and the higher powers of primes in \((Y,X]\) contribute at most \(X^{1/2}\log^2X\) to \(\psi\). So \((Y,X]\) contains a prime \(p\equiv1\pmod q\).
+
+The constants in the Siegel–Walfisz theorem are not effective, so ``sufficiently large'' cannot be made explicit; for an existence statement this does not matter.
+
+\end{proof}
+
+\meta{thm:existence-of-data-3}{proof}{-}{-}{}{---}{}
+
+\begin{lemma}[the primes \(p_0,p_1\)]\label{lem:existence-of-data-4}
+
+Let \(W>0\) and \(L\) with \((2h_K+2)W\le L\), and suppose that for every \(U\in[10L,11L]\) the window \([U,U+W]\) contains the logarithm of a prime \(p\equiv1\pmod{q_2^2}\). Then there are two distinct such primes \(p_0,p_1\in[e^{10L},e^{11L}]\) and \(\bar\pi_M\in\mathcal O_K\) with \(\pi_M\bar\pi_M=p_0p_1\).
+
+\end{lemma}
+
+\begin{proof}
+
+Take one prime \(p_i\) from each of the \(h_K+1\) disjoint windows \([10L+2iW,\,10L+2iW+W]\), \(0\le i\le h_K\), all inside \([10L,11L]\). As \(d\mid q_2\), \(p_i\equiv1\pmod d\), so \(\chi_d(p_i)=1\) and \(p_i\) splits in \(K\): \(p_i\mathcal O_K=I_i\bar I_i\) (Chapter~\ref{ch:o-bg-fields}). Two of the \(h_K+1\) ideal classes \([I_i]\) coincide, \([I_i]=[I_j]\) with \(i\ne j\); as \([\bar I_j]=[I_j]^{-1}\), the ideal \(I_i\bar I_j\) is principal, and a generator has norm \(p_ip_j\).
+
+\end{proof}
+
+\meta{lem:existence-of-data-4}{proof}{-}{-}{}{---}{}
+
+\begin{lemma}[the level \(N\)]\label{lem:existence-of-data-5}
+
+Let \(b=e^L\) with \(L\ge7\) and \(W^2\le L\); let \(m\ge2\), weights \(\kappa(\tau)\in[1,b]\) at the places, \(M\in[b^{20},b^{22}]\) and \(q_1d\le b\); and suppose that for every \(U\in[mL,24mL]\) the window \([U,U+W]\) contains the logarithm of a prime \(\equiv1\pmod{q_2^2}\). Then there are such a prime \(N\) with \(\log N_-\le\log N\le\log N_-+\sqrt L\) (\(N_-\) as in Admissible data and their sizes, Definition~\ref{prop:existence-of-data-2}) and \(\pi_N\in\mathcal O_E\) with \(\pi_N\bar\pi_N=N\).
+
+\end{lemma}
+
+\begin{proof}
+
+\(E\subseteq\mathbb Q(\zeta_{q_1d})\), root discriminants do not decrease in extensions, and the root discriminant of \(\mathbb Q(\zeta_{q_1d})\) is at most \(q_1d\); so \(1\le\mathrm{rd}_E\le q_1d\le b\), \(19L\le\log(M\mathrm{rd}_E/2\pi)\le23L\), and as in the proof of Theorem~\ref{lem:existence-of-data-4} of Admissible data and their sizes, \(\log N_-\in[mL,24mL]\). The window at \(U=\log N_-\) gives a prime \(N\) with \(\log N\in[\log N_-,\log N_-+W]\), and \(W\le\sqrt L\). As \(4\mid q_0\mid q_2^2\), \(N\equiv1\pmod4\), so \(N=u^2+v^2\) by Fermat's theorem; \(E\) contains \(i=\zeta^{q_1/4}\), and \(\pi_N=u+vi\) serves.
+
+\end{proof}
+
+\meta{lem:existence-of-data-5}{proof}{-}{-}{}{---}{}
+
+\subsection{Proof of the theorem}\label{sec:existence-of-data-proof-of-the-theorem}
+
+Put \(y=\log x\) and \(W=x^{\eta/6}\), so \(\log W=\eta y/6\). Choose an integer \(n\ge1\) with \(99q_0d<n\eta/6\); then \(99q_0d\,y\le n\log W\). For large \(x\) the following hold, since each says that a fixed power of \(y\) (or a constant) is smaller than \(W=e^{\eta y/6}\), and the first uses \(\eta<1/100\):
+\[
+100(6\log W+1)\le y,\quad10^{12}C_0\le\log W,\quad2\cdot10^6y\le W,\quad2h_K+2\le W,
+\]
+\[
+n+1\le W,\quad(5184\,y)^n\le W,\quad7776\,y\,n\,2^n\le W .
+\]
+Moreover, by Theorem~\ref{thm:existence-of-data-3} with \(M_0=q_0d\), a multiple of \(4\), and \(A=n+7\): for large \(x\), for every \(k>1\) with \((q_0d)^k\le W^{n+7}\) and every \(U\in[W,W^{n+7}]\), the window \([U,U+W]\) contains the logarithm of a prime \(\equiv1\pmod{(q_0d)^k}\).
+
+\emph{Ranks.} Let \(m=2^{e+1}\) and \(r\) be the least powers of \(2\) and \(3\) with \(m\ge\sqrt x\) and \(r\ge x^5\); then \(m\le2\sqrt x\), \(r\le3x^5\) and \(e\ge0\). From \(2^e<\sqrt x\), \(s=22(e+1)\le22\bigl(y/(2\log2)+1\bigr)\le32y\). Hence \(2(s+6)\log(q_0d)\le(64y+12)q_0d\le99q_0dy\le n\log W\), that is \(q_2^2\le W^n\); and \(2^s\mid q_1\mid q_1d\mid q_2^2\). Also \(\log W\le y/2\), so
+\[
+W\le\sqrt x\le m\le2^s\le W^n .
+\]
+
+\emph{Places.} \(l_0\le81s\le2592y\), so \((2l_0)^n\le(5184y)^n\le W\) and \(3l_0n2^n\le7776yn2^n\le W\le W^3\). Further \(kt+1\le5r^2+1\le46x^{10}\) and \(2l_0(kt+1)\le5184\cdot46\,y\,x^{10}<10^6y\,x^{10}\le x^{11}\le2^s\). Proposition~\ref{prop:existence-of-data-2} with \(P=kt\) gives the set \(\Phi_b\) of \(b\)-places: of class \(-1\) modulo \(q_0\), sparse for the primes up to \(kt\), with \(T\le\#\Phi_b\cdot W^6\).
+
+\emph{Scales.} Let \(x_1=\lfloor e^W\rfloor\), so \(\log x_1\in[W-1,W]\). From \(q_1\le W^n\) and \(n+1\le W\), \(q_1x_1\le W^ne^W\le e^{(n+1)W}\le e^{W^6}\), so the least multiple \(b\) of \(q_1x_1\) above \(e^{W^6}=\exp(x^\eta)\) has \(b\le2e^{W^6}\); hence \(\log b\in[W^6,W^6+1]\) and \(\log\log b\in[6\log W,6\log W+1]\). Thus \(T\le\#\Phi_bW^6\le\#\Phi_b\log b\). Checking (D1): \(10^{12}C_0\le\log W\le\log\log b\); \(100\log\log b\le100(6\log W+1)\le y\); \(\log x_1\ge W-1\ge10^6y\); \(10^6\log x_1\le10^6W\le W^6\le\log b\); \(6\log\log x_1\le6\log W\le\log\log b\). And \(q_1x_1\mid b\) by the choice of \(b\).
+
+\emph{Primes.} Put \(L=\log b\); then \(L\ge W^6\ge W^2\ge7\). For \(U\in[L,24mL]\) we have \(U\ge W\) and \(U\le24m(W^6+1)\le W^n\cdot W^7\); the modulus \(q_2^2=(q_0d)^{2(s+6)}\le W^n\le W^{n+7}\) has exponent \(2(s+6)>1\). So all these windows contain the logarithm of a prime \(\equiv1\pmod{q_2^2}\). Since \((2h_K+2)W\le W^2\le L\), Lemma~\ref{lem:existence-of-data-4} gives \(p_0,p_1\in[b^{10},b^{11}]\) and \(\bar\pi_M\). The weights \(\kappa\) are \(b\) or \(xb/x_1\), both in \([1,b]\); \(M=p_0p_1\in[b^{20},b^{22}]\); and \(q_1d\le W^n\le b\); so Lemma~\ref{lem:existence-of-data-5} gives \(N\) and \(\pi_N\).
+
+Thus (D1)–(D4) all hold, and \(\log x_1\ge W-1=x^{\eta/6}-1\), \(\log b\in[x^\eta,x^\eta+1]\).
+
+\begin{proof}[Proof of the corollary]
+
+Take the data of the theorem. Then \(\log b\le x^\eta+1\le2x^\eta\) and \(m\ge\sqrt x\); and for \(u=x^{\eta/12}\ge2\), \(\log x_1\ge u^2-1\ge u\).
+
+\end{proof}
+
+\medskip\noindent{\small\raggedright\emph{Sources.}\par\begin{itemize}[nosep]
+\item Lean, commit \lean{72fead10}, \lean{New/Reduction/Data/Existence.lean} and \lean{Lib/Analytic/Primes.lean}: Lemma 1 is \lean{New.exists_three_term_free} with \lean{New.eq_of_add_mul_eq_of_sum_sq_eq}; Proposition 2 is \lean{New.Parameters.exists_isSparse}, whose proof uses \lean{New.Parameters.exists_orderOf_placeClass_eq}, \lean{New.Parameters.exists_large_isSparse}, \lean{New.Parameters.placeClass_sq_eq}, \lean{New.modEq_orderOf_of_div_pow_eq} and \lean{New.two_pow_le_of_pow_eq_one}, and its form for the data is \lean{New.Parameters.exists_isSparse_of_ranks}; Theorem 3 is \lean{New.exists_prime_modEq_one_log_mem}; Lemma 4 is \lean{New.Parameters.exists_prime_pair_norm} with \lean{New.exists_ne_isPrincipal_mul}; Lemma 5 is \lean{New.Parameters.logLevelMin_mem_Icc}, \lean{New.Parameters.exists_prime_log_mem_Icc_mul_star_eq} and \lean{New.Parameters.exists_mul_star_eq_prime}; the theorem is \lean{New.eventually_exists_data}, through \lean{New.Parameters.exists_eventually_isLargeScale} (the conditions on the scale \(W\), \lean{New.Parameters.IsLargeScale}), \lean{New.Parameters.IsLargeScale.exists_isAdmissibleData} (\lean{New.Parameters.IsAdmissibleData}), \lean{New.Parameters.IsAdmissibleData.exists_hasFields} and \lean{New.eventually_exists_data_of_isAdmissibleData}; the corollary is \lean{New.eventually_exists_data_scales} (\lean{New/Reduction/OneSidedBound.lean}). The statements and constants were compared with these declarations.
+\item The small parameter is written \(\eta\), as on the one-sided bound \(x^{-1/2+\varepsilon}\); the code calls it \lean{ε}.
+\item Two differences from the code. The code proves Theorem 3 not through the Siegel–Walfisz theorem but directly, by Newman's contour method: the quadratic characters modulo \(M_0^k\) all come from the fixed modulus \(M_0^2\), so the zero-free region gives a uniform disc about \(s=1\). In Lemma 5 the code obtains \(\mathrm{rd}_E\le q_1d\) from the fact that \(q_1d\) lies in the different of \(E\) (\lean{New.rootDiscr_mem_Icc}).
+\item Liu, \emph{The Rhythm of Primes}, §8: Lemma 8.5 and Proposition 8.6 (p. 30), Theorem 8.11, Lemma 8.12, Lemma 8.13 and Theorem 8.14 (p. 33); the proofs above follow it.
+\item Behrend's construction for several equations at once: Shapira, \emph{Behrend-type constructions for sets of linear equations}, Acta Arith. 2006; compare Alon–Shapira 2006, Lemma 4.1. The original construction: Behrend 1946.
+\item The Siegel–Walfisz theorem: Montgomery–Vaughan 2007, Corollary 11.19; Davenport 2000. Splitting of primes in quadratic fields and finiteness of the class number: the textbooks listed at Quadratic fields.
+\end{itemize}}
+
+\Concepts{sizes-of-data,behrend-construction,existence-of-data}
