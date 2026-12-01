@@ -18,10 +18,10 @@
 
 ## 在本问题中的作用
 
-这条路线用到这里的三类事实。第一，秩 \(n\) 文献假设的局部组：不可约光滑表示的容许性与有限长度、几何引理及其滤链形式、酉表示之积的不可约性，都以代码中的定理形式出现（[[lg-to-counting-chain]]、[[lit-bernstein-zelevinsky-finiteness]]、[[lit-unitary-products-irreducible]]），酉群假设束 \(P\) 中也有同样的项（[[unitary-group-hypotheses]]）。第二，尖支集是部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 各条规律的出发点：哪些表示算“好”，按尖支集判断（[[partial-llc]]）。第三，Satake 参数是整体比较的语言：(LG) 在非分歧位处要求 Frobenius 特征值等于规范化的 Satake 参数（[[weak-local-global-lg]]），(BC) 在惰性位处比较 Satake 参数的基变换，Jacquet–Shalika 刚性比较几乎所有位处的 Satake 参数（[[isobaric-base-change-bc]]），Hecke 算子的特征值也由它们给出（[[hecke-operators]]）。分类本身见 [[zelevinsky-segments]]。
+主线只在分裂位 \(w\) 上用到这里的一小部分，那里 \(\mathrm U(V)(E^+_w)\cong\mathrm{GL}_n(E_w)\)。它用球向量上的 Hecke 算子 \(T_{w,j}\)（\(\mathrm{diag}(\varpi1_j,1_{n-j})\) 的双陪集）与 Hecke 多项式 \(H_w(X)=\sum_{j\le n}(-X)^jq^{\binom j2}T_{w,j}\)；在特征向量上，它的根由 Satake 参数决定（差一个规范化）。非分歧 theta 对应写成两个 Hecke 多项式之间的恒等式，用于下降对与一阶的范数形变（[[descent-pairs]]、[[first-order-norm]]）。在 pro-\(p\) Iwahori 级上，主线用 \(U\) 算子的特征向量代替 Jacquet 模，Casselman 关于指数与球向量的结果只在这种形式下证明。对带不变内积的表示，球向量的 Hecke 多项式的根成链 \(c,cq,\dots,cq^{k-1}\)；这是 Tadić 对酉对偶的分类与几何引理的推论，主线用超平面计数直接证明，用于辅助位上的联系（[[ties]]）。尖支集、几何引理与有限长度不以上面的一般形式出现。
 
 ## 出处
 
-- Bernstein–Zelevinsky 1976（Russian Math. Surveys 31）；Bernstein–Zelevinsky 1977（Ann. Sci. ENS 10，几何引理与尖支集）；Cartier 1979（Corvallis，Satake 同构）；Bushnell–Henniart 2006（\(\mathrm{GL}_2\) 的例子）。
-- paper-rubinstein-zeta §III.9.4（局部组十八项中读取十一项）。
-- alpoge-lean-archive：`src/Development/AbelianVarietyTheory/PublishedTheorems/TwistedTraceFormula/HasFiniteLengthOfIsIrreducible.lean`（`BernsteinZelevinskyFiniteness`）；`src/Development/AbelianVarietyTheory/PublishedTheorems/TwistedTraceFormula/ExistsCellOfIsSubquotient.lean`（`GeometricLemma`）；`src/Development/AbelianVarietyTheory/PublishedTheorems/TwistedTraceFormula/BernsteinUnitaryProductIrreducible.lean`（`BernsteinUnitaryProductIrreducible`）。
+- Bernstein–Zelevinsky 1976（Russian Math. Surveys 31）；Bernstein–Zelevinsky 1977（Ann. Sci. ENS 10，几何引理与尖支集）；Cartier 1979（Corvallis，Satake 同构）；Casselman 1980（Compositio 40，非分歧主序列，Prop. 2.4、2.5、3.6）；Tadić 1986；Bushnell–Henniart 2006（\(\mathrm{GL}_2\) 的例子）。
+- Lean（提交 `72fead10`）：`Lib/LocalGL/SphericalChainLemma.lean`（`New.Patching.chain_lemma`、`New.Patching.isRoot_chain_of_norm`：Satake 根成链）；`Lib/LocalGL/Iwahori/SphericalExponents.lean`（`New.IsExponent.eq_zero_of_eq_zero_on_spherical`）；`Lib/LocalGL/Iwahori/HeckeDegrees.lean`（Iwahori 次数与 Satake 公式）；`Lib/Weil/Unramified/HeckeTransfer.lean`（非分歧 theta 对应的算子形式）。
+- Liu，*The Rhythm of Primes*，附录 B.16，定理 B.28，第 472 页；§40.2，第 385 页。

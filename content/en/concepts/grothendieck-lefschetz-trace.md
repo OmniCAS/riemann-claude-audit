@@ -30,8 +30,9 @@ Different weight functions on the same base can each give an alternating trace. 
 
 ## Role in this problem
 
-Over finite fields the trace formula converts geometric point counts into spectral data for a linear operator. The [[windowed-landau-criterion|windowed criterion]] in the [analytic framework](#/book/part-statement) of the proof route also starts from a relation between counts and zeros, using the explicit formula over the integers. The [[stepanov-method|finite-field analogy]] in the [part on the sources of the argument](#/book/part-origins) explains why a counting error can detect spectral position.
+Over finite fields the trace formula converts point counts into spectral data of a linear operator; it is the finite-field form of the [[explicit-formula]]. The main line does not use it. It uses a Lefschetz-type fixed-point formula instead: half of the Woods Hole (holomorphic Lefschetz) formula of Atiyah and Bott, for the Hodge cohomology that the background library builds next to its own \(\ell\)-adic cohomology ([[woods-hole-fixed-point]], [[etale-cohomology-basics]]). On the integral models of Kuga–Sato type for unitary groups, the local terms at the fixed points (coincidences) of Hecke correspondences are grouped by marked pairs, and the formula becomes the vanishing of a sum that involves only the Hecke function. This is how the Hecke eigenvalues of a form on a definite unitary group are shown to occur in the cohomology, on the way to the Galois representations of the [congruence part](#/book/part-congruences) of Theorem C.
 
 ## Sources
 
-Grothendieck 1977 (*Cohomologie \(\ell\)-adique et fonctions \(L\)*, SGA 5). Milne 1980 (*Étale Cohomology*). Deligne 1977 (SGA \(4\frac12\)).
+- Grothendieck 1977 (*Cohomologie \(\ell\)-adique et fonctions \(L\)*, SGA 5). Milne 1980 (*Étale Cohomology*). Deligne 1977 (SGA \(4\frac12\)).
+- Lean, commit `72fead10`: `New.Variety.ellAdicCohom.woods_hole` (`Lib/Cohomology/WoodsHole.lean`); `New.Variety.Model.isNullHecke_of_isNullFamily` (`Lib/Shimura/Transfer/Lefschetz.lean`), which turns the vanishing of the local terms into a vanishing of a sum over marked pairs; `New.Variety.exists_isCoefficientSystem` (`Lib/Shimura/Transfer/WeightOccurs.lean`), the occurrence of the eigensystems. Atiyah–Bott 1967–1968 for the holomorphic Lefschetz formula.

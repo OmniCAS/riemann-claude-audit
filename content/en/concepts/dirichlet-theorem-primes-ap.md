@@ -34,8 +34,8 @@ This shows that the principal character alone accounts for the divergent main te
 
 ## Role in this problem
 
-The theorem connects non-vanishing at one point with prime distribution. The proof needs only a real variable approaching \(1\) and weights given by inverse powers of primes. Counting with a cutoff instead leads to the [[pnt-arithmetic-progressions|prime number theorem in progressions]]. In [the proof route](#/book/part-statement), the same orthogonality assembles the [[windowed-landau-criterion|prime sum for a cyclic family]], and non-vanishing at \(1\) permits evaluation of the logarithmic derivative there for non-principal characters.
+The theorem connects non-vanishing at one point with prime distribution, using only a real variable approaching \(1\) and weights given by inverse powers of primes; counting with a cut-off instead leads to the [[pnt-arithmetic-progressions|prime number theorem in progressions]]. The main line uses it once, in the form proved here, as the divergence of \(\sum_{p\equiv a\bmod q}\log p/p\): in the [[choice-of-d]] the bad primes are too rare for this sum to diverge over them, so not every prime of the class is bad (Theorem 1 there).
 
 ## Sources
 
-Davenport 2000 and Montgomery–Vaughan 2007. For the orthogonality and Euler product argument, see also Apostol 1976 (*Introduction to Analytic Number Theory*).
+Davenport 2000 and Montgomery–Vaughan 2007. For the orthogonality and Euler product argument, see also Apostol 1976 (*Introduction to Analytic Number Theory*). Lean, commit `72fead10`: Mathlib's `ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div`, used in `New.exists_entireL_quadTwist_ne_zero` (`Lib/Analytic/QuadraticTwist.lean`).

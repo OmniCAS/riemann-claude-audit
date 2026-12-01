@@ -39,8 +39,8 @@ L(\sigma_0,\chi)\ge\frac{\zeta(2\sigma_0)}{\zeta(\sigma_0)}
 
 ## 在本问题中的作用
 
-这个下界使[[siegel-walfisz|对数幂模数范围内的一致渐近式]]能够吸收例外项。它只控制靠近 \(1\) 的实零点。证明路线[宿主域与辅助素数](#/book/part-host)中需要在指定范围实际选取素数时，[[real-box-thin-scale|实方盒]]与跨模数唯一性可以把需要另行处理的特征挑出。
+这个下界使[[siegel-walfisz|模数不超过 \(\log x\) 的幂时的一致素数定理]]能够吸收例外项，代价是常数不可有效计算。代码不用它。本书对 [[existence-of-data]] 的定理 3（对数窗口中的素数）的证明经由 Siegel–Walfisz 定理用到它；代码则用 Newman 的围道方法证明这条定理。在那里，模数 \(M_0^k\) 的实特征都来自固定的模数 \(M_0^2\)，对它们，有限多个 \(L(s,\chi)\) 在 \(1\) 处不为零就已给出 \(s=1\) 附近对 \(k\) 一致的无零点圆盘（[[exceptional-zero-landau-page]]）。
 
 ## 出处
 
-Siegel 1935。Davenport 2000。Iwaniec–Kowalski 2004。特殊值下界的完整证明见这些教材。
+Siegel 1935。Davenport 2000。Iwaniec–Kowalski 2004。特殊值下界的完整证明见这些教材。Lean，commit `72fead10`：`Lib/Analytic/Primes.lean` 中的 `New.eventually_norm_logDeriv_entireL_le_near_one`（代码代替 Siegel 定理所用的论证）；同一文件中的 `New.exists_prime_modEq_one_log_mem`（[[existence-of-data]] 的定理 3，用 Newman 的方法）。

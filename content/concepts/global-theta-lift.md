@@ -32,14 +32,10 @@
 
 ## 在本问题中的作用
 
-这条路线的链由形如上面有限和的映射复合而成（[[column-chain]]、[[iterated-theta-lifts]]）：第 \(j\) 步把 \(U(X_j)\) 上的形式 \(\varphi\) 送到
-\[
-(K\varphi)(L')=\sum_i\frac1{|\operatorname{Stab}(L_i)|}\,\rho\cdot\bigl(P_{\varphi(L_i)}(\partial)\,\Theta_{L_i,L'}\bigr)(0),
-\]
-\(\rho\) 是标量，\(P_{\varphi(L_i)}\) 是矩阵变量的多项式，核 \(\Theta_{L,L'}\) 是用复乘椭圆曲线的规范化 \(\sigma\) 函数构造的、关于格对 \((L,L')\) 拟周期的显式 theta 函数（[[elliptic-curves]]）。代码写出的是三条联系：链的抽象映射就是这个核的导数算子（按构造成立）；可除性一侧的周期等于记录一侧的列配对（由构造中的一条引理提供，引理的证明尚未读过）；存放的配对 \(B_u\) 在相差等距与非零常数的意义下等于与一个 Poincaré 级数的内积（由一条在代码中是定理、证明未读的 theta 积分恒等式推出，[[bessel-identity]]）。没有一条陈述说核 \(\Theta_{L,L'}\) 或这个配对就是某个 Weil 表示的 theta 核 {{status:statement}}。所以“链的每一步是整体 theta 提升”是一个条件陈述：若 \(\Theta_{L,L'}\) 等于对偶对 \((U(X_j),U(X_{j+1}))\) 的 Weil 表示在 Fock 模型中的 theta 核，则上面的矩阵就是 theta 提升，Howe 对偶、Siegel–Weil 公式与 Rallis 内积公式都可以用来描述它的像。代码另有一个用公理刻画、并证明存在的 Weil 表示，带有 theta 核与 theta 积分，它出现在记录一侧（[[separation-of-functionals]]）。
+主线的提升都是这样的整体 theta 提升，分两类。在定空间之间（复合提升 \(X_0\to\dots\to X_m\)），积分是上面的有限和，核是格对的 theta 函数在原点的导数；主线把这个代数的类和作为定义，并证明以联合调和多项式为实数据的解析 theta 提升等于一个常数（可能为零）除以层的指标再乘以它（[[definite-theta-kernels]]、[[composite-lift]]）。从不定空间出发（提升链 \(Y_0\to\dots\to Y_m\) 与单次提升 \(W_j\to V_j\)；最后从定号的 \(Y_{m-1}\) 与 \(W_m\) 出发的几步也这样写），提升是 \(h\mapsto\int_{[U(S)]}\theta(\omega(g,h)\phi)\,y(g)\,dg\)，数据在实位处是 Fock 向量、在有限位处是 Schwartz–Bruhat 函数，Weil 表示用 \(U(1)\) 的特征扭，其中之一是扭 \(\vartheta\)（[[lift-chain]]）。收敛来自两点：离散序列类型的形式在尖点处速降而 theta 核中等增长；对在分裂位处支撑在满秩映射上的数据，theta 核本身也速降。提升把一个类型的形式送到另一个类型的形式，靠的是两个类型之间的边，不经过 Howe 对偶（[[local-theta-correspondence]]）。
 
 ## 出处
 
 - Weil 1964；Weil 1965（theta 积分的收敛判据）；Rallis 1984；Kudla 1996（整体 theta 提升的定义与约定）；Gross 1999（定号群上的形式是有限集上的函数）。
-- paper-rubinstein-zeta §I.7（定号酉群之间的提升是按 \(1/|\operatorname{Aut}L_i|\) 加权的有限和，矩阵元是格对 theta 级数在原点的导数）、Part II §6.1–§6.2（\(\mathbb Z[i]\) 的例子 (II.29) 与复合 (II.31)）；paper-adriazola-route §4.5（核是复乘曲线幂上的 theta 函数）；paper-jaswal-zenodo §4（核写成 theta 函数的导数，而不是来自 Weil 表示）、§4.2（比较数据把指标集对上格类、把稳定子对上保级稳定子）。
-- alpoge-lean-archive：`src/Formalism/LocalToGlobal/KernelLattices/FirstKernelLawReading.lean`（`TiedLift` 中的有限和公式，`UnfIsAll`、`KerEntTied.UnfAll`）；`src/Development/AbelianVarietyTheory/Definitions/LatticeFrames/CxTiesOf.lean`（`DcPtG`）；`src/Formalism/SharpRestriction/GlobalTheoremInputs.lean`（`BesselId`）；`src/Formalism/LocalToGlobal/IndefiniteReal/LocalNewformFunction.lean`（`IsWeilDatumO`、`thetaKO`）。
+- Lean（提交 `72fead10`）：`Lib/Weil/DualPair/ThetaLiftConvergence.lean`（`New.Space.lift`：theta 提升；theta 核的增长与提升的收敛）；`Lib/Weil/DualPair/KernelDecay.lean`（支撑在满秩映射上的数据的 theta 核速降）；`Lib/Weil/Lift.lean`（`New.formLift`、`New.IsEdge.isArrow`）；`Lib/Weil/CompactLift/DefiniteThetaLift.lean`（`New.exists_lift_ofAlgForm_eq_smul`）；`New/UpperBound/Objects/RowChain.lean`（`New.Data.liftY`、`New.Data.lowerChain`）。
+- Liu，*The Rhythm of Primes*，§16，命题 16.1，第 90 页；§16.4，命题 16.9，第 96 页；附录 B.12，第 468 页。

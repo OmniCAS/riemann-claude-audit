@@ -53,10 +53,14 @@
 
 ## 在本问题中的作用
 
-全定酉群上的积分是按 \(1/|\mathrm{Aut}(L_i)|\) 加权的有限和，总权就是质量；所以 theta 提升的矩阵、周期与内积中出现的权都是质量公式中的权（[[iterated-theta-lifts]]、[[automorphic-forms-definite-unitary]]）。路线以两种方式用到质量。一是粗的上界：标准格 \(\mathcal O_E^n\) 的亏格的质量不超过类的个数，后者由有界基的计数控制（[[genus-and-class]]）。二是精确的比值：对在有限位不分歧的 CM 域与 \(M\ge3\)，路线用的是 \(\operatorname{mass}(I_M)/\operatorname{mass}(I_{M-1})=\bigl((M-1)!\,(\mathrm{rd}_E/2\pi)^M\bigr)^f\,\mathrm{rd}_E^{-f/2}\,L_F(M,\eta^M)\)；此时 \(|d_E|=d_F^2\)，\(\mathrm{rd}_E^{\,f}=d_F\)，这正是定理中的比值公式。这个比值的证明用到 [[hermitian-forms-local-global]] 中的命题 (HR)，结果用于亏格上子格的平均计数，而这些计数进入离散序列的计数与记录的构造（[[package-pc5-lattice-counting]]、[[global-link-proof]]）。
+全定酉群上的积分是按 \(1/|\mathrm{Aut}(L_i)|\) 加权的类和，总权就是质量（[[automorphic-forms-definite-unitary]]）。主线不用定理的精确形式，只用它的一个近似。设 CM 域 \(E\) 含 \(5040\) 次本原单位根，\(f=[F:\mathbb Q]\)。则 (i) 秩 \(j+1\) 的标准格中范数为 \(1\) 的向量个数的类和等于 \(\operatorname{mass}(I_j)\)；(ii) 当 \(j\ge4u+12\)、\(8f\le2^u\) 时
+\[
+\Bigl|\log\frac{\operatorname{mass}(I_{j+1})}{\operatorname{mass}(I_j)}-f\log\frac{\mathrm{rd}_E^{\,j+1/2}\,j!}{(2\pi)^{j+1}}\Bigr|\le\frac2{2^u},
+\]
+\(\mathrm{rd}_E\) 是 \(E\) 的根判别式。这与定理的比值公式一致：\(E/F\) 在有限位不分歧时 \(\mathrm{rd}_E^{\,f}=d_F\)，比值公式中的 \(L_F(j+1,\eta^{j+1})\) 在秩很大时与 \(1\) 相差很小。主线的证明不经过 Tamagawa 数：把 Siegel 关于表示一个数的公式（Siegel–Weil 公式对一个向量的情形）用于标准格中范数为 \(1\) 的向量，局部密度用 Gauss 和与一个 zeta 值来界。这两条用于定理 B 的主项：各无穷位处标架的质量之积被 \(N^{kf}\operatorname{mass}(I_k)/\operatorname{mass}(I_r)\) 控制，Siegel 公式又把有理点上的和界成相应球面上的积分（[[filling-data]]、[[energy-estimate]]）。
 
 ## 出处
 
 - Siegel 1935（二次型的质量公式）；Weil 1982（典型群的 Tamagawa 数）；Prasad 1989（体积公式）；Gross 1997（实点紧的约化群的质量公式与规范测度，含定酉群）；Washington 1997（CM 域的单位指数与类数关系）；Conway–Sloane 1999（\(E_8\) 与偶幺模格的质量）。
-- paper-adriazola-route §11 的表（离散序列计数的输入含 Siegel 质量公式与平均值定理，记录构造的输入含 CM 域的 Siegel 质量比）。
-- alpoge-lean-archive：`src/Formalism/HermitianLattices/StatementMass.lean`（`mass`、`MassBasic`、`SiegelMassRatio`、`massRatioRightSide`、`lValEta`）；`src/Development/AbelianVarietyTheory/Proofs/FlagMeasures/SiegelMassRatioUnimodularDefinite.lean`（`GlobalTheory.Mass.siegelMassRatio_holds`）；`src/Development/AbelianVarietyTheory/Proofs/FlagMeasures/ExistsBoundedBasis.lean`（`mass_le`）。
+- Lean（提交 `72fead10`）：`Lib/SiegelWeil/OneVector/SiegelClassSum.lean`（`New.SiegelWeil.siegel_weil_one_vector`；`New.classSum_eq_mul_normDensity`：Siegel 公式；`New.abs_log_mass_ratio_sub_le`：相邻秩的质量之比，带误差项）；`Lib/Adelic/Unitary/Defs.lean`（`New.mass`）；`Lib/SiegelWeil/Mass.lean`（`New.classSum_card_norm_one_eq_mass`）；`New/Spanning/Unfolding/FrameMass.lean`（`New.Data.prod_frameMass_mul_le`）；`New/Spanning/MainTerm/SiegelTopBound.lean`（`New.Filling.IsFillingData.siegel_sum_le_lintegral_sphere`）。
+- Liu，*The Rhythm of Primes*，附录 B.18，定理 B.31，第 474 页；§25，命题 25.7，第 184 页；§28.4，定理 28.8–28.10，第 223–225 页。

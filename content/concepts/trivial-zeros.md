@@ -51,14 +51,15 @@
 
 ## 在本问题中的作用
 
-黎曼猜想只谈非平凡零点，所以任何陈述都必须把平凡零点排除；否则命题因 \(\zeta(-2)=0\) 而不成立。2026 年那份 Lean 证明的第一条最终陈述正是这样写的：\(\zeta(s)=0\)、\(s\) 不是 \(-2,-4,\dots\) 且 \(s\neq1\) 时 \(\operatorname{Re}s=\tfrac12\)（[[final-statement-rh]]）。\(s=0\) 不必排除，因为 \(\zeta(0)=-\tfrac12\)。
+黎曼猜想只谈非平凡零点，所以任何陈述都必须把平凡零点排除；否则命题因 \(\zeta(-2)=0\) 而不成立。这本书讲的 Lean 证明的第一条最终陈述正是这样写的：\(\zeta(s)=0\)、\(s\) 不是 \(-2,-4,\dots\) 且 \(s\neq1\) 时 \(\operatorname{Re}s=\tfrac12\)（[[final-statement-rh]]）。\(s=0\) 不必排除，因为 \(\zeta(0)=-\tfrac12\)。
 
-[证明路线](#/book/part-statement)的末端推导中，平凡零点恰好是余弦因子的零点留下的情形（[[endgame-reduction]]）：把 \(\operatorname{Re}s<\tfrac12\) 的零点 \(s\) 反射到 \(t=1-s\) 时，若 \(\cos(\pi t/2)=0\)，则 \(s=-2k\)；\(k>0\) 正是平凡零点，由陈述的条件排除，\(k=0\) 由 \(\zeta(0)=-\tfrac12\) 排除。关于 Dirichlet \(L\) 函数的最终陈述只谈 \(0<\operatorname{Re}s<1\) 中的零点，平凡零点不在其中，不需要逐一排除。
+在主线最后一步的推导中（[[endgame-reduction]]），平凡零点恰是 \(\Gamma_{\mathbb R}\) 的那些使 \(\Lambda\) 有限的极点：在 \(s=-2k\)（\(k\ge1\)）处 \(\Lambda(s)=\Lambda(1+2k)\) 有限且不为零，所以 \(\zeta(s)=\Lambda(s)/\Gamma_{\mathbb R}(s)=0\)，而函数方程不把它反射成右半平面的零点。推导因此只对不是平凡零点的 \(s\) 进行。关于 Dirichlet \(L\) 函数的临界线陈述只谈 \(0<\operatorname{Re}s<1\) 中的零点，平凡零点不在其中，不需要逐一排除。
 
 ## 出处
 
 - Titchmarsh 1986：平凡零点与函数方程，\(\zeta'(-2n)\) 的公式。
 - Davenport 2000：含 \(-\tfrac12\log(1-x^{-2})\) 一项的 \(\psi\) 的显式公式。
 - Washington 1997：\(\zeta(1-n)=-B_n/n\)。
-- paper-adriazola-route §2.6：平滑 Chebyshev 函数的显式公式与平凡零点的项。
+- Liu，*The Rhythm of Primes*，§1.1（第 3 页）与定理 9.8（第 38 页）。
+- Lean，commit `72fead10`：`riemannHypothesis`（`Main.lean`）与 `New.zeta_zeros_on_line`（`New/Main.lean`）；Mathlib 的 `riemannZeta_neg_two_mul_nat_add_one`。
 - \(\zeta'(-2)\)、\(\zeta'(-4)\) 的数值：mpmath 计算；负整数处的值的核对：计算一栏 functional-equations。

@@ -1,64 +1,51 @@
-黎曼猜想是一个关于素数计数误差的陈述：把不超过 \(x\) 的素数按权 \(\log p\) 数出来，误差有多大，完全由 \(\zeta\) 的非平凡零点的实部决定。这一页从显式公式讲起，介绍贯穿整条证明路线的平滑素数和 \(G(x)\)，给出它在 \(x\le10^6\) 上的实际数值，并说明为什么只要一侧的上界就够了。后面几页讲这条路线怎样设法得到这个上界。
+“核心思路”一栏的前七页给出整条证明的宏观读法：形式化声称的结论是什么，想法是什么，什么与什么相消，指数 \(\tfrac12\) 从哪里来。本页讲第一步：零点的陈述怎样换成一个加权素数和的单侧上界。此后整个论证只与素数和打交道，零点只在最后由函数方程反射到临界线时再出现。
+
+## 形式化声称的结论
+
+下面的陈述是这份形式化的声称：它通过了他人的机器检查，但数学论证还没有经同行审阅的书面证明（[[no-human-proof]]），所以它的地位仍是猜想。
+
+**陈述 (S2)。** 设 \(\chi\) 是模 \(N\ge1\) 的 Dirichlet 特征，\(\operatorname{Re}s>\tfrac12\)。除非 \(\chi\) 是主特征且 \(s=1\)，都有 \(L(s,\chi)\ne0\)（[[grh-dirichlet]]）{{status:conjecture}}。
+
+\(N=1\) 时它说 \(\zeta\) 在 \(\operatorname{Re}s>\tfrac12\) 中没有零点；函数方程把零点 \(\rho\) 与 \(1-\bar\rho\) 配对，所以每个非平凡零点都在临界线上，这就是黎曼猜想。对一般的 \(\chi\)，同样的反射给出 Dirichlet \(L\) 函数的广义黎曼猜想。形式化的五条最终陈述都由 (S2) 推出，所用的是函数方程以及关于 Gamma 因子、Euler 因子与换级的三条引理（[[endgame-reduction]]）{{status:proof}}。
 
 ## 误差的大小就是零点的实部
 
-记 \(\Lambda\) 为 [[von-mangoldt-function]]，\(\psi(x)=\sum_{n\le x}\Lambda(n)\)（[[chebyshev-functions]]）。[[explicit-formula]]把素数一侧写成零点一侧：
+记 \(\Lambda\) 为 [[von-mangoldt-function]]，\(\psi(x)=\sum_{n\le x}\Lambda(n)\)。[[explicit-formula]]把 \(\psi(x)-x\) 写成零点上的和 \(-\sum_\rho x^\rho/\rho\) 加上低阶项，每个零点 \(\rho\) 贡献一个振幅为 \(x^{\operatorname{Re}\rho}\) 的振荡。所以误差的指数恰是零点实部的上确界：对每个 \(\varepsilon>0\)，\(\psi(x)=x+O(x^{\beta+\varepsilon})\) 等价于 \(\zeta\) 在 \(\operatorname{Re}s>\beta\) 中没有零点（[[rh-and-prime-error]]）{{status:classical}}。对模 \(q\) 的算术级数，\(L(s,\chi)\)（\(\chi\) 模 \(q\)）的零点以同样的方式控制误差（[[pnt-arithmetic-progressions]]）。无条件的结果至今没有排除任何一个固定的半平面 \(\operatorname{Re}s>1-\delta\)。
+
+## 一个加权的素数和
+
+证明不处理 \(\psi\)，而处理一个只计入部分素数的和。取素数 \(d\equiv3\pmod4\)，令 \(K=\mathbb Q(\sqrt{-d})\)，\(\chi_d=(\cdot/d)\) 为 \(K\) 的二次特征。对模数 \(q\)，**素数余项**是
 \[
-\psi_0(x)=x-\sum_\rho\frac{x^\rho}{\rho}-\log2\pi-\tfrac12\log\bigl(1-x^{-2}\bigr),
+R_q(x)=\sum_{\substack{n\le x\\ n\equiv1\,(q)}}\Lambda(n)\bigl(1-\chi_d(n)\bigr)\Bigl(\frac1n-\frac1x\Bigr)-\frac{\log x}{\varphi(q)}-c_q ,
 \]
-零点和按 \(|\operatorname{Im}\rho|<T\) 截断后令 \(T\to\infty\)。主项 \(x\) 来自 \(s=1\) 处的极点；每个零点 \(\rho=\beta+i\gamma_\rho\) 贡献一个振幅为 \(x^\beta/|\rho|\)、在 \(\log x\) 上以频率 \(\gamma_\rho\) 振荡的项。所以误差 \(\psi(x)-x\) 的指数就是零点实部的上确界 \(\Theta\)：对每个 \(\varepsilon>0\) 有 \(\psi(x)-x=O(x^{\Theta+\varepsilon})\)，而对任何 \(\theta<\Theta\)，\(O(x^\theta)\) 都不成立。零点关于直线 \(\operatorname{Re}s=\tfrac12\) 对称，所以 \(\Theta\ge\tfrac12\)；[[riemann-hypothesis]]说的正是 \(\Theta=\tfrac12\)，它等价于 \(\psi(x)=x+O(\sqrt x\log^2x)\)（[[rh-and-prime-error]]）{{status:classical}}。在 \(73.2\le x\le10^7\) 上，\(|\psi(x)-x|\) 始终小于 RH 给出的显式界 \(\sqrt x\log^2x/8\pi\)（[计算一栏](#/computations?at=psi-bound)）。
+其中 \(c_q\) 是使 \(R_q(x)\to0\) 的常数（[[one-sided-criterion]]）。权 \(\Lambda(n)(1-\chi_d(n))\) 非负：在 \(K\) 中分裂的素数及惰性素数的偶次幂处为 \(0\)，在惰性素数 \(p\) 的奇次幂处为 \(2\log p\)，在 \(d\) 的幂处为 \(\log d\)。例如 \(q=1\)、\(d=7\) 时，\(30\) 以内只有 \(n=3,5,7,13,17,19,27\) 带非零的权。
 
-## 平滑的素数和
-
-直接处理 \(\psi\) 不方便：它的零点和只条件收敛。整条路线改用一个平滑的统计量
+\(R_q\) 的 Laplace 变换 \(\int_1^\infty R_q(y)y^{-s}\,dy\) 延拓为亚纯函数，在每个满足 \(\operatorname{Re}\rho>0\)、\(\rho\ne1\) 的点处至多有单极点，留数是
 \[
-G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x ,
+\frac1{\varphi(q)\,\rho(1-\rho)}\sum_{\psi\bmod q}\Bigl(\operatorname{ord}_\rho L(s,\psi)-\operatorname{ord}_\rho L(s,\psi\chi_d)\Bigr)
 \]
-其中 \(\gamma\) 是 Euler 常数（[[smoothed-chebyshev-functions]]）。权 \((x/n-1)_+\) 是一个斜坡：\(n\) 小时大，到 \(n=x\) 降为 0。减去的两项是第一项的主项，所以 \(G\) 是一个余项。斜坡的 Mellin 变换是 \(n^{-s}/(s(s-1))\)，于是对 \(\operatorname{Re}s>1\)
-\[
-\int_1^\infty G(x)x^{-s-1}\,dx=-\frac{\zeta'}{\zeta}(s)\,\frac1{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1}
-\]
-（[[mellin-transform-chebyshev]]）。后两项恰好消去 \(s=1\) 处极点的主部；剩下的极点在 \(\zeta\) 的零点（单零点处留数为 \(-1/(\rho(\rho-1))\)）、\(s=0\) 与平凡零点处。移动积分线得到
-\[
-G(x)=\log2\pi-\sum_\rho\frac{x^\rho}{\rho(\rho-1)}+O(x^{-2}).
-\]
-因子 \(\rho(\rho-1)\) 使零点和绝对收敛，这就是平滑的好处 {{status:classical}}。若一切零点都在临界线上，则 \(|\rho(\rho-1)|=\rho(1-\rho)=\tfrac14+\gamma_\rho^2\)，而 \(\sum_\rho1/(\rho(1-\rho))=2+\gamma-\log4\pi=0.0461\ldots\)，所以对充分大的 \(x\)
-\[
-|G(x)-\log2\pi|\le0.0462\sqrt x .
-\]
-反过来，一个实部 \(\beta>\tfrac12\) 的零点贡献一个大小为 \(x^\beta\) 的项。这个统计量在讲解析框架的[平滑 Chebyshev 函数](#/book/s-chebyshev)一章中有完整的讨论。
-
-## 数值
-
-按定义直接求和，得到下表；\(\log2\pi=1.838\)。
-
-| \(x\) | \(G(x)\) | \(\lvert G(x)-\log2\pi\rvert\) | \(0.0462\sqrt x\) | \(G(x)/\sqrt x\) |
-|---|---|---|---|---|
-| \(10^3\) | 1.531 | 0.307 | 1.46 | 0.0484 |
-| \(10^4\) | 1.749 | 0.089 | 4.62 | 0.0175 |
-| \(10^5\) | 3.671 | 1.834 | 14.61 | 0.0116 |
-| \(10^6\) | 11.040 | 9.203 | 46.20 | 0.0110 |
-
-\(G\) 始终远在 \(\pm0.0462\sqrt x\) 之内。表中的数由[计算一栏](#/computations?at=toy-finite-field)的玩具计算给出，后三个与一份导读独立算出的值相同。
-
-这与 RH 相容，却什么也证明不了。数值验证表明，偏离临界线的零点（如果有）高度都超过 \(3\cdot10^{12}\)（[[numerical-verification-rh]]）。这样一个零点 \(\rho=\beta+i\gamma_\rho\) 的项大约是 \(x^\beta/\gamma_\rho^2\)，要到 \(x^{\beta-1/2}>\gamma_\rho^2\) 才压过 \(\sqrt x\)；当 \(\beta-\tfrac12=0.1\) 时，这要求 \(x>10^{249}\)。
-
-![归一化的平滑素数和在十到一千万之间的取值](figures/g-normalised.svg)
-
-*图：\(R(x)=\bigl(G(x)-\log2\pi+T(x)\bigr)/\sqrt x\) 在 \(10\le x\le10^7\) 上的取值（对数横轴），\(T(x)\) 是平凡零点的贡献；虚线是 RH 下的界 \(\pm(2+\gamma-\log4\pi)\)。\(|R|\) 的最大值是 0.0227，不到界的一半。见[计算一栏](#/computations?at=g-function-bound)。*
+{{status:proof}}。在实点 \(0<\rho<1\) 处因子 \(\rho(1-\rho)\) 为正：模 \(q\) 的 \(L\) 函数的零点以正号进入，扭过的 \(L(s,\psi\chi_d)\) 的零点以负号进入。限制在单一的类 \(n\equiv1\pmod q\) 上，使模 \(q\) 的全部特征以相同的权出现，它们的零点相加而不相消。
 
 ## 一侧的界就够
 
-一个偏离临界线的零点与它的共轭零点合起来，给出 \(x\) 的一个实值振荡函数，振幅是 \(x^\beta\)，正负都取到。所以它应当使 \(G(x)\) 在任意大的 \(x\) 处超过 \(+cx^\beta\)：单是一个上界就应当能排除它。这由 Landau 关于符号固定的函数的 Mellin 变换的定理保证（[[landau-nonnegative-coefficients]]）：若 \(0<\theta<1\)，并且对一切充分大的 \(x\) 有 \(G(x)\le x^\theta\)，则 \(\zeta\) 在 \(\operatorname{Re}s>\theta\) 中没有零点 {{status:classical}}。证明只需注意，\(\int_1^\infty\bigl(x^\theta-G(x)\bigr)x^{-s-1}\,dx\) 的被积函数终于非负，而这个积分在实轴 \(s>\theta\) 上没有奇点，因为 \(\zeta\) 在 \((0,1)\) 中没有实零点。
+Landau 关于符号固定的函数的 Laplace 变换的定理说：若 \(R_q(e^v)\le e^{(\beta-1)v}\) 对大的 \(v\) 成立，并且变换在实点 \(x>\beta\) 处的留数都非负，则变换在 \(\operatorname{Re}s>\beta\) 上全纯（[[landau-nonnegative-coefficients]]）{{status:classical}}。一个偏离临界线的零点会在 \(R_q\) 中造成两个方向都摆动的振荡，所以单是一个上界就排除了它。
 
-这条路线只能在稀疏的窗口 \([Y,Y^{3/2}]\) 上得到上界。带窗口的判据说明这也够：若有任意大的 \(Y\)，使 \(G(x)\le x^\theta\) 在整个 \([Y,Y^{3/2}]\) 上成立，结论不变（[[windowed-landau-criterion]]）。它用 Mellin 变换的高阶导数代替 Landau 定理，有完整的文字证明 {{status:reconstruction}}。于是要证明 RH，只需对每个 \(\varepsilon>0\) 找到任意大的 \(Y\)，使 \(G(x)\le x^{1/2+\varepsilon}\) 在整个窗口上成立；零点关于 \(\tfrac12\) 对称，右边没有零点，左边也就没有。这条路线声称用算术方法给出这样的上界，并对 Dirichlet 特征给出类似的上界 {{status:reconstruction}}；任何数值计算都替代不了它。[下一页](#/ideas-why-hard)讲为什么这一步一直被认为很难，[从 zeta 函数到整个特征族](#/ideas-family)一页讲判据怎样推广到一族特征。
+扭过的零点符号相反，会挡住这个论证。它们由 \(d\) 的选取避开：对给定的 \(\rho\)，在包含它的矩形 \(\operatorname{Re}s\ge\beta\)、\(|\operatorname{Im}s|\le|\operatorname{Im}\rho|\) 中，二次扭的零点密度估计给出一个素数 \(d\)，使没有一个 \(L(s,\psi\chi_d)\) 在矩形中为零（[[choice-of-d]]）{{status:proof}}。\(d\) 在 \(\rho\) 之后选取，所以假设必须对一个剩余类中的每个素数 \(d\) 成立。
+
+**定理（单侧判据）。** 设 \(q_0\) 是 \(8\) 的正倍数，\(d_0\equiv7\pmod8\) 与 \(q_0\) 互素，\(\beta>\tfrac12\)。若对每个素数 \(d\equiv d_0\pmod{q_0}\)，\(R_{q_0}(x)\le x^{\beta-1}\) 对所有充分大的 \(x\) 成立，则对模 \(q_0\) 的每个特征 \(\psi\) 与每个满足 \(\operatorname{Re}\rho>\beta\) 的 \(\rho\ne1\)，\(L(\rho,\psi)\ne0\)（[[one-sided-criterion]]，定理 1）{{status:proof}}。
+
+判据没有对实零点作任何假设。取 \(q_0=18480N\)，(S2) 就归结为
+
+\[
+R_{q_0}(x)\le x^{-1/2+\varepsilon}\qquad\text{对所有充分大的 }x,
+\]
+
+对每个 \(\varepsilon>0\) 以及每个素数 \(d\equiv q_0/2-1\pmod{q_0}\)（[[one-sided-bound]]）。证明的其余部分都在证这个不等式，见[Chebyshev：可除性对大小](#/ideas-chebyshev)与[三条定理：相消与二分之一](#/ideas-cancellation)。这一步的完整证明在[素数余项与单侧判据](#/book/r-criterion)与[二次扭与 d 的选取](#/book/r-twist)两章；[计算一栏](#/computations?at=landau-toy)有一个玩具例子：实零点处留数的符号决定和的增长。
 
 ## 出处
 
-- 显式公式与误差的关系：Davenport 2000（*Multiplicative Number Theory*）第 17 章；Ingham 1932；Landau 关于符号固定的 Dirichlet 积分的定理：Landau 1905，Montgomery–Vaughan 2007 §15.1。
-- \(G\)、它的 Mellin 变换、显式公式、常数 \(0.0462\)、一侧判据与窗口判据的陈述，以及 \(G(10^4)\)、\(G(10^5)\)、\(G(10^6)\) 的数值：[\(\zeta\) 情形导读](#/paper/paper-rubinstein-zeta) §I.0–I.1（2026-11-21 工作稿，M. O. Rubinstein 主持，AI 执笔）。
-- 主线论文（[paper-adriazola-route](#/paper/paper-adriazola-route)）§1.1（\(G\) 的定义与单侧窗口界 Result 1）、§2.1 与 §2.6（显式公式与数值图）。
-- [架构导读](#/paper/paper-naskrecki-guide) §2：同一个显式公式，并报告 \(10\le y\le10^7\) 时 \(|G(y)-\log2\pi|<0.023\sqrt y\)，与本书的计算一致。
-- [文献归属笔记](#/paper/paper-zhang-ihes) §1.2 与 §2.1：\(G\) 作为一阶 Riesz 均值的来历，平滑显式公式归于 Guinand 与 Weil。
-- 偏离临界线的零点的高度下界：见 [[numerical-verification-rh]] 一页的出处。
-- 数值：本书的玩具计算 `scripts/computations/toy_finite_field.py` 第 3 部分；归一化的 \(G\) 算到 \(10^7\)：`scripts/computations/landau_g.py`；\(\psi\) 的误差：`scripts/computations/psi_bound.py`。
+- (S2) 与五条最终陈述：Lean `Main.lean`、`Statements.lean` 与 `New.grh`（提交 `72fead10`）。
+- 余项、变换与留数、Landau 引理、判据与 \(d\) 的选取：Lean `New.primeRemainder`、`New.isPolar_primeRemainder`、`New.IsPolar.landau`、`New.LFunction_ne_zero_of_primeRemainder_le`、`New.exists_entireL_quadTwist_ne_zero`（提交 `72fead10`）；证明见 [[one-sided-criterion]] 与 [[choice-of-d]] 两页的出处。
+- Liu，*The Rhythm of Primes*（[paper-liu-rhythm](#/paper/paper-liu-rhythm)），§1.3，§§4–5：定义 4.1（第 15 页）、命题 4.9（第 18 页）、定理 5.6（第 20 页）、定理 5.7（第 21 页）。
+- Rubinstein，*An outline of the shortened proof*（[paper-rubinstein-outline](#/paper/paper-rubinstein-outline)），第 1–3 步（为什么不循环）。
+- 显式公式与误差：Davenport，*Multiplicative Number Theory*，第 17–20 章；Landau 1905；Montgomery–Vaughan 2007，§15.1。

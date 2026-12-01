@@ -34,7 +34,7 @@ R_{q_0}(x)\le x^{\beta-1}\qquad\text{对所有充分大的 }x .
 \[
 E_\psi(s)=\begin{cases}L(s,\psi),&\psi\text{ 非主特征},\\(s-1)L(s,\psi),&\psi\text{ 为主特征}.\end{cases}
 \]
-每个\(E_\psi\)都是整函数，且在\(\operatorname{Re}s\ge1\)上没有零点（[[zeta-nonvanishing-re-one]]，[[dirichlet-theorem-primes-ap]]）。没有一个\(\psi\chi_d\)是主特征：取\(n\equiv1\pmod q\)使它是模\(d\)的非剩余，则\(\psi\chi_d(n)=-1\)。定义
+每个\(E_\psi\)都是整函数，且在\(\operatorname{Re}s\ge1\)上没有零点（[[l-nonvanishing-re-one]]，[[dirichlet-theorem-primes-ap]]）。没有一个\(\psi\chi_d\)是主特征：取\(n\equiv1\pmod q\)使它是模\(d\)的非剩余，则\(\psi\chi_d(n)=-1\)。定义
 \[
 G_q(s)=\frac1{\varphi(q)}\Bigl(\sum_{\psi\bmod q}\Bigl(\frac{E'_{\psi\chi_d}}{E_{\psi\chi_d}}(s)-\frac{E'_\psi}{E_\psi}(s)\Bigr)-1\Bigr),\qquad c_q=\operatorname{Re}G_q(1).
 \]

@@ -66,11 +66,7 @@ The factor \(\tfrac1s\) comes from taking partial sums, the factor \(\tfrac1{s-1
 
 In the theory of the distribution of primes, partial summation is the standard tool for passing between weights: \(\pi\) and \(\theta\), \(\psi\) and \(\sum\Lambda(n)/n\), truncated and smoothed sums, with the error terms carried along. The same goes for passing between the equivalent forms of the Riemann Hypothesis in [[rh-and-prime-error]].
 
-In the proof route, the function \(G\) of the [[smoothed-chebyshev-functions]] is the ramp sum of instance 2 minus its main term; between integers \(G'(x)=\sum_{n\le x}\Lambda(n)/n-\log x+\gamma\), which is bounded by Mertens' estimate, so \(G\) satisfies a Lipschitz bound, used in the [[windowed-landau-criterion]]. In the choice of the auxiliary primes ([the chapters on host fields and auxiliary primes](#/book/part-host)), the estimates of the tail and of \(L'/L(1,\chi)\) rest on identities like instance 3 ([[tail-and-log-derivative]]): for \(\widehat G_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n)(x/n-1)+\frac{L'}{L}(1,\chi)\,x\),
-\[
-\widehat G_\chi(x)=-x\int_x^\infty\frac{\psi(u,\chi)}{u^2}\,du ,\qquad G(x)=-x\int_x^\infty\frac{\psi(u)-u}{u^2}\,du .
-\]
-The prime number theorem in progressions with relative error ([[dev-pnt-relative-error]]) can also be obtained by partial summation from a prime number theorem of Gallagher type ([[gallagher-pnt-progressions]]).
+The main line uses partial summation in three places. Lemma 5 of [[one-sided-criterion]] writes the Dirichlet series of \(\lambda_q\) as an integral of partial sums: for \(r\in\{0,1\}\), \(A_r(y)=y^{-r}\sum_{n\le y}\lambda_q(n)n^{r-1}\) satisfies \(D(s)=(s+r-1)\int_1^\infty A_r(y)y^{-s}\,dy\), and the transform of the prime remainder follows. The remainder itself has the shape of instance 2: \(\sum_{n\le x}\lambda_q(n)\bigl(\frac1n-\frac1x\bigr)=\int_1^x\bigl(\sum_{n\le t}\lambda_q(n)\bigr)t^{-2}\,dt\), so it is an integral of the counting error and therefore varies slowly ([[chebyshev-functions]], [[one-sided-bound]]). Theorem 1 of [[choice-of-d]] uses it to pass from the count \(O(X^{1-\delta/2})\) of bad primes to the convergence of \(\sum p^{-\sigma}\) over the bad primes for \(\sigma=1-\delta/4\), which contradicts Dirichlet's theorem.
 
 ## Common pitfalls
 
@@ -79,4 +75,5 @@ The partial sum \(A(t)=\sum_{n\le t}a_n\) is right-continuous and the sum runs o
 ## Sources
 
 - Apostol 1976; Montgomery–Vaughan 2007: Abel summation and its standard applications.
-- paper-adriazola-route §2.1, (2.7) (the Lipschitz bound for \(G\)); §8.1, the remark on (C7); §8.2, Lemma 8.2, (8.1)–(8.3).
+- Liu, *The Rhythm of Primes*, Lemma 4.5 (p. 17), Theorem 5.6 (p. 20), Lemma 6.1 (p. 22).
+- Lean, commit `72fead10`: `New.LSeries_lambdaKResidueClass` (`New/Reduction/Zeros/PrimeError.lean`); `New.primeRemainder_eq_integral_countError_sub` (`New/Reduction/Zeros/PrimeNumberTheorem.lean`); `New.exists_entireL_quadTwist_ne_zero` (`Lib/Analytic/QuadraticTwist.lean`, using Mathlib's `LSeriesSummable_of_sum_norm_bigO`).

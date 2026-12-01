@@ -1,6 +1,6 @@
 ## Content
 
-The preceding chapter counts primes in progressions. The finite-field analogue counts points of a curve over each finite extension of the base field. Let \(q\) be a prime power and \(\mathbb F_q\) the field with \(q\) elements. A **curve** here is a smooth, projective, geometrically connected one-dimensional variety \(C\) over \(\mathbb F_q\). Smoothness gives local parameters and well-defined orders of zeros and poles. Projectivity includes the points at infinity of an affine equation. Geometric connectedness means the curve stays connected over the algebraic closure. For a smooth curve this also implies geometric irreducibility.
+The finite-field analogue of counting primes in progressions is counting the points of a curve over each finite extension of the base field. Let \(q\) be a prime power and \(\mathbb F_q\) the field with \(q\) elements. A **curve** here is a smooth, projective, geometrically connected one-dimensional variety \(C\) over \(\mathbb F_q\). Smoothness gives local parameters and well-defined orders of zeros and poles. Projectivity includes the points at infinity of an affine equation. Geometric connectedness means the curve stays connected over the algebraic closure. For a smooth curve this also implies geometric irreducibility.
 
 Write \(C(\mathbb F_{q^r})\) for the set of points over \(\mathbb F_{q^r}\) and \(N_r\) for its size. Over the algebraic closure, raising coordinates to the \(q\)-th power gives the Frobenius map. Its \(r\)-th iterate fixes exactly \(C(\mathbb F_{q^r})\), because the roots of \(u^{q^r}=u\) are the elements of that field. Every geometric point is defined over a finite extension, so every orbit is finite. An orbit of length \(d\) is a closed point \(P\) of degree \(d\), with residue field isomorphic to \(\mathbb F_{q^d}\). It contributes \(d\) geometric points to \(N_r\) exactly when \(d\mid r\). Thus, if \(B_d\) counts closed points of degree \(d\), then
 \[
@@ -20,7 +20,7 @@ One closed point of degree \(2\) is also easy to see. Let \(u^2=2\) in \(\mathbb
 
 ## Role in this problem
 
-Closed points are the primes in the function-field Euler product, while the deviation in \(N_r\) is a sum of powers of finitely many complex numbers. This makes the square-root estimate over finite fields exactly translatable into a statement about zeros. In the [part on the sources of the argument](#/book/part-origins) in the proof route, the [[stepanov-method|auxiliary-function method]] forces vanishing at these rational points and uses the total pole order on the same curve to bound the number of zeros.
+Closed points are the primes of the function-field Euler product, and the deviation in \(N_r\) is a sum of powers of finitely many complex numbers; this makes the square-root estimate over finite fields a statement about zeros ([[zeta-function-of-curve]], [[hasse-weil-bound]]). The main line does not use curves over finite fields. They are the setting of [[stepanov-method|Stepanov's method]], which bounds the number of points of \(y^2=f(x)\) by an auxiliary polynomial vanishing to high order at each of them; the chapter on [size against divisibility](#/book/g-size) treats it as the model of the argument for the one-sided bound.
 
 ## Sources
 

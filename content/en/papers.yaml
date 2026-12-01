@@ -4,6 +4,7 @@
 # back to the text of content/papers.yaml.
 
 venues:
+  verify-rubinstein-compact: '2026-11-25 – 11-26 · verification record; linked from Rubinstein''s index page rubinstein-index'
   book-manuscript: The PDF manuscript, compiled from paper/main.tex in this repository, with the same chapter numbers as the website
   book-design: A short PDF paper, compiled from paper/design/design.tex in this repository
   alpoge-remark: 2026-11-20; downloaded by us on 2026-11-22, etag e447a79e04d634f9391306d44d3f1561; linked only, no copy of the PDF on the site
@@ -13,6 +14,7 @@ venues:
   repo-mirror-deicyde: 2026-11-20 15:06 UTC · repository
   repo-mirror-omega: 2026-11-21 · repository
   verify-mit-sutherland: from 2026-11-20; last update 2026-11-22 16:20 UTC · verification record
+  verify-mit-shortgrh: after 2026-11-25 · verification record; address from the bibliography of version 1.5.7 of the outline read first
   verify-rubinstein: 2026-11-20 20:20 – 11-21 10:06 UTC · verification record
   rubinstein-index: 2026-11-21 · web page
   verify-arledge-receipts: 2026-11-20 · verification record
@@ -37,7 +39,7 @@ venues:
   data-kanani-explorer: 2026-11-22 · data and tools
   data-noh-backbone: 2026-11-22 · data and tools
   data-dedeo-graph: 2026-11-20 – 21 · data and tools
-  comparator: GitHub repository; we use tag v4.33.0 (commit 3927ad38) and lean4export tag v4.33.0 (commit 15f6055e), both built with Lean v4.33.1
+  comparator: GitHub repository
   blog-lean-joint-statement: 2026-11-21 13:55 · blog
   blog-xena-checked-in-lean: 2026-11-12 · blog
   blog-demoura-verified-kernels: 2026-10-15 · blog
@@ -142,6 +144,8 @@ venues:
   paper-li-exposition: 665 pages; Hexagon 2611.01264v1; commit 7aec823f compared here; the site hosts an unchanged copy of Hexagon v1
   repo-grh-lean: lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207; grh/ is the readable edition (803 files), grh-compact/ the compact one; Lean v4.35.0; Apache-2.0
 titles:
+  verify-rubinstein-compact: 'Short GRH Lean Check (a check of the compact edition of the rewriting)'
+  verify-mit-shortgrh: Verification records for the rewriting grh-lean (shortgrh)
   book-manuscript: 'The Riemann Hypothesis: the problem, its history, and a 2026 Lean proof route (manuscript)'
   book-design: 'The design of the route: lattices, theta lifts and the exponent one half (for specialists)'
   alpoge-remark: Announcement (4 pages, untitled), remark.pdf
@@ -195,6 +199,7 @@ titles:
   data-ai-informalizations: AI-generated informalisations (collection)
   alpoge-unreleased-text: The text of about 250,000 pages mentioned in the announcement (unreleased)
 notes:
+  verify-rubinstein-compact: 'A check of the compact edition of the rewriting (grh-compact, commit 72fead10, about 76,000 lines): all 794 modules compile; the five theorems depend only on the three standard axioms; all 794 modules are accepted on kernel replay; lake comparator --paranoid compares with six kernels and accepts (“Your solution is okay!”), run without the comparison tool''s sandbox, which the cluster does not allow. It checks the compact edition, not the readable edition this book explains. State as read by this project on 2026-11-30.'
   book-manuscript: 'The PDF manuscript of this book: the same main line and the same chapter numbers as the website, written as one continuous text.'
   book-design: 'A short paper for specialists: why the route is designed as it is, and how its parts fit together.'
   alpoge-remark: 'Four pages: claims a proof of RH, found working with Claude, extended to GRH for Dirichlet L-functions; only the Lean code is released, no written proof; pages 3–4 give a 20-step timeline of the discovery.'
@@ -203,7 +208,8 @@ notes:
   repo-mirror-cocosgt: A verbatim mirror of 11-20 with a text scan only; one of the companion guides cites a fixed revision of it.
   repo-mirror-deicyde: The first mirror with a comparator configuration; moved to leanprover-community on 11-21, the old address now redirects.
   repo-mirror-omega: A fork of the community repository with ./verify and sharded CI; it cites others' results and says lake comparator is still running.
-  verify-mit-sutherland: 'The most systematic third-party record: build, axioms, per-module replay, several independent checkers and two --compare runs pass; the official kernel on the full export and the full lake comparator run are still running.'
+  verify-mit-sutherland: 'The most systematic third-party record on the original archive: build, axioms, per-module replay, several independent checkers and two --compare runs pass; the official kernel on the full export and the full lake comparator run are still running.'
+  verify-mit-shortgrh: 'Third-party record on the rewriting, listing build, axioms, per-module replay, several checkers and comparator --paranoid; the readable edition builds in 32 min 12 s on a 16-core, 128 GB machine, and 803/803 modules replay in 12 min 0 s, ending with “All checks have finished”; in --paranoid, lean4lean peaks at 332 GB of memory, and this step did not finish for the readable edition on that 128 GB machine. As read by this project on 2026-11-30.'
   verify-rubinstein: Build, axioms, replayFromImports on all 175,187 modules and nanoda, all without errors; the dependency closure of riemannHypothesis has 1,478,198 declarations.
   rubinstein-index: 'Index page: the zeta-case guide, his own checks and links to several other verifications.'
   verify-arledge-receipts: A from-scratch build on one 192-core machine, a streamed export and nanoda (0 errors); the export hash differs from MIT's for reasons not checked; not sandboxed.
@@ -228,7 +234,7 @@ notes:
   data-kanani-explorer: 'A dependency graph from the compiled proof terms: about 795,000 used declarations, 446 Published.* statements and a name map for the 20 steps of the announcement.'
   data-noh-backbone: A backbone index with why-parents chains; reports that the Behrend-sets directory is 0% used and that VWin goes through ferreroWashington, not the Iwasawa-modules directory.
   data-dedeo-graph: A dependency graph, published .olean files and a full module replay; not read by us.
-  comparator: Compares the statements of a challenge and a solution, checks axioms and replays in the kernel; we used it to check the endgame.
+  comparator: Compares the statements of a challenge file and a solution, checks the axioms, and replays the proofs in the kernel.
   blog-lean-joint-statement: 'Joint statement: expresses “full confidence” and “certifies” statement and proof as correct; covers RH only; stronger wording than the MIT record, where the official kernel on the full export is still running.'
   blog-xena-checked-in-lean: 'A methodological post eight days before the announcement: four questions (does the statement match, does it compile, does it prove the stated theorem, does it exploit a kernel bug); later used as the checklist.'
   blog-demoura-verified-kernels: Lean's lake check and --paranoid (several independent kernels); con-leche is consistent relative to set theory and still trusts the compiler and runtime.
@@ -331,7 +337,7 @@ notes:
   paper-rubinstein-outline: 'First reading: the best text for the overall picture; the reduction and the derivation of the main inequality are complete step by step, and a review found no error. One misattribution: the m² step of the auxiliary forms is called the factorisation of the chain (in the code the chain factors into m(m−1)/2 pairwise ratios).'
   paper-nelson-workbook: Statements closest to the code (10 of 12 sampled verbatim); its toy models feed examples and computations; its list of inputs taken as given marks what no text proves. Linked only.
   paper-li-exposition: 'Not an exposition of this version: its stronger bound has no support in the code and is mentioned only as an unchecked extension in the key ideas; all 339 declarations and 1,843 line numbers it cites check out. The site hosts an unchanged copy of Hexagon v1.'
-  repo-grh-lean: 'The code this book explains: the original archive compressed into a compact edition (about 76,000 lines) and expanded again into the readable grh/ (about 300,000 lines); the repository calls itself a research artifact, not maintained.'
+  repo-grh-lean: 'The code this book explains: a shorter rewriting of the original archive (about 17.37 million lines) by the same method, with many steps proved by other arguments; it has a readable edition grh/ (about 300,000 lines) and a compact edition (about 76,000 lines); the repository calls itself a research artifact, not maintained.'
 covers:
   paper-adriazola-route: The five-step route of the original archive and its four load-bearing points.
   paper-rubinstein-zeta: The standard account of the analytic part (steps 1–2 and point (A)), for ζ only; divisibility (B) written conditionally; the assembly of (M) and (D) quoted from Lean.
@@ -354,9 +360,11 @@ covers:
   paper-nelson-workbook: GRH from Theorems A, B and C, and each theorem from its inputs; with a list of inputs taken as given and toy models.
   paper-li-exposition: 'A different derivation: other parameters (log b ≍ (log x)⁶), other error sizes and another final bound; the declarations and line numbers it cites serve as an index of the code by topic.'
 dates:
+  verify-rubinstein-compact: '2026-11-26 05:36 UTC (last update)'
   book-manuscript: updated with the book
   book-design: updated with the book
   verify-mit-sutherland: from 2026-11-20; last update 2026-11-22 16:20 UTC
+  verify-mit-shortgrh: after 2026-11-25; the state read by this project on 2026-11-30
   verify-naskrecki-riemann-rev: from 2026-11-20
   verify-riemannhypothesisclaude-log: from 2026-11-21
   repo-community: from 2026-11-20; main 1334509a (2026-11-22 16:24 UTC)

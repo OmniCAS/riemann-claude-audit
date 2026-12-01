@@ -41,7 +41,7 @@ B=-\sum_\rho\operatorname{Re}\frac1\rho=-\frac12\sum_\rho\frac1{\rho(1-\rho)},
 
 多项式由它的根决定到差一个常数；一阶整函数由它的零点决定到差一个因子 \(e^{A+Bz}\)。对数导数把乘积变成和：\(\zeta'/\zeta\) 是零点处单极点的叠加，加上 \(\Gamma\) 因子与 \(s=1\) 处极点的贡献。这条公式是零点与素数之间的桥梁，用法有两种。
 
-一种是积分。对 \(-\zeta'/\zeta(s)=\sum\Lambda(n)n^{-s}\) 作 Perron 积分并左移积分路径，每个零点贡献一项 \(x^\rho/\rho\)，这就是[[explicit-formula|显式公式]]；部分分式保证了左移时积分有可以控制的界。
+一种是积分。对 \(-\zeta'/\zeta(s)=\sum\Lambda(n)n^{-s}\) 作 Perron 积分并左移积分路径，每个零点贡献一项 \(-x^\rho/\rho\)，这就是[[explicit-formula|显式公式]]；部分分式保证了左移时积分有可以控制的界。
 
 另一种是正性。取实部时 \(B\) 与 \(\sum\operatorname{Re}(1/\rho)\) 抵消，
 \[
@@ -69,13 +69,13 @@ B=-\sum_\rho\operatorname{Re}\frac1\rho=-\frac12\sum_\rho\frac1{\rho(1-\rho)},
 
 ![归一化的平滑 Chebyshev 函数与黎曼猜想下的界](figures/g-normalised.svg)
 
-*图：\((G(x)-\log2\pi+T(x))/\sqrt x\) 在 \(10\le x\le10^7\) 上，虚线是 \(\pm(2+\gamma-\log4\pi)\)；在这个范围内绝对值的最大值约为 \(0.0227\)，不到界的一半。见[计算一栏](#/computations?at=g-function-bound)。*
+*图：\((G(x)-\log2\pi+T(x))/\sqrt x\) 在 \(10\le x\le10^7\) 上，虚线是 \(\pm(2+\gamma-\log4\pi)\)；在这个范围内绝对值的最大值约为 \(0.0227\)，不到界的一半。*
 
 ## 在本问题中的作用
 
 在黎曼猜想的理论里，乘积公式与它的部分分式是许多经典结果的起点：显式公式（[[explicit-formula]]）、零点区域（[[zero-free-region-zeta]]、[[zero-free-region-dirichlet]]）、Landau–Page 定理（[[exceptional-zero-landau-page]]），以及与辐角原理一起给出的零点计数（[[zero-counting-riemann-von-mangoldt]]）。黎曼猜想的某些等价形式直接写成零点上的和，例如 Li 判据（[[li-criterion]]）。
 
-[证明路线](#/book/part-statement)的解析框架不用乘积公式：它只用 \(G\) 与 \(G_\chi\) 的 Mellin 恒等式与[[windowed-landau-criterion|带窗口的 Landau 判据]]。上面关于 \(G\) 的显式公式与常数 \(0.0462\) 只用来说明 \(G\) 的实际大小（[[smoothed-chebyshev-functions]]）。选取辅助素数时（[宿主域与辅助素数](#/book/part-host)）用到的经典输入，即带例外零点的特征的素数定理、截断的显式公式、Page 定理与零密度估计，标准证明都从 \(L'/L\) 的部分分式出发（[[zero-density-estimates]]）。其中把 \(\tfrac{L'}{L}(1,\chi)\) 写成零点上的和、误差为 \(O(\log3N)\) 的估计（[[lit-hecke-tate-functional-equation]]），就是从上面的公式在 \(s=1\) 处得到的。
+主线不用乘积公式。它需要的 \(L'/L\) 的信息只有两种：零点处的留数等于零点的阶（[[identity-theorem-isolated-zeros]]，用于 [[one-sided-criterion]] 的命题 7），以及 \(\operatorname{Re}s=1\) 附近的无零点区域与 \(|L'/L|\) 的界；后者由 3–4–1 不等式、三线定理与 Cauchy 估计直接得到，不经过部分分式（[[one-sided-bound]]，定理 4）。
 
 ## 常见误区
 
@@ -83,12 +83,12 @@ B=-\sum_\rho\operatorname{Re}\frac1\rho=-\frac12\sum_\rho\frac1{\rho(1-\rho)},
 
 一般的 Hadamard 分解中，常数 \(A,B\) 不由零点集决定：乘以 \(e^{a+bz}\) 不改变零点。对 \(\xi\)，\(B\) 由 \(\xi\) 本身确定，函数方程再把它写成零点的和。对复特征，\(B(\chi)\) 一般不是实数；上面的恒等式给出它的实部，零点区域一类的应用只用到这一点。
 
-阶为 \(1\) 不等于指数型。\(\xi\) 的增长是 \(\exp(C|s|\log|s|)\)，比任何 \(\exp(C|s|)\) 都快，这正等价于 \(\sum_\rho1/|\rho|\) 发散。由 Jensen 公式只能得到零点个数的上界 \(O(T\log T)\)；渐近式 \(\tfrac T{2\pi}\log\tfrac T{2\pi e}\) 要用辐角原理，即 Riemann–von Mangoldt 公式。
+阶为 \(1\) 不等于指数型。\(\xi\) 的增长是 \(\exp(C|s|\log|s|)\)，比任何 \(\exp(C|s|)\) 都快，这蕴含 \(\sum_\rho1/|\rho|\) 发散（见证明一节）；反过来不成立，例如 \(\sin\pi z\) 是指数型，零点倒数和也发散。由 Jensen 公式只能得到零点个数的上界 \(O(T\log T)\)；渐近式 \(\tfrac T{2\pi}\log\tfrac T{2\pi e}\) 要用辐角原理，即 Riemann–von Mangoldt 公式。
 
 ## 出处
 
 - Davenport 2000：\(\xi(s)\) 与 \(\xi(s,\chi)\) 的乘积、常数 \(B\) 与 \(B(\chi)\)、\(\zeta'/\zeta\) 与 \(L'/L\) 的部分分式，零点区域。
 - Titchmarsh 1986：\(\xi\) 的阶与乘积。
 - Ahlfors 1979：Hadamard 分解定理与 Jensen 公式。
-- paper-adriazola-route §2.6：\(G\) 的显式公式、常数 \(2+\gamma-\log4\pi\) 与 Figure 1；§8.1：经典陈述 (C2)–(C5)。
-- 零点的数值：mpmath 计算；\(G\) 的数值：计算一栏 g-function-bound。
+- Lean，commit `72fead10`：代码中 \(\operatorname{Re}s=1\) 附近的界见 `Lib/Analytic/PrimeNumberTheorem/LFunctionGrowth.lean` 与 `ZeroFreeRegion.lean`（Liu 引理 B.1–B.6，第 458–459 页），不用乘积公式。
+- 零点的数值：mpmath 计算；\(G\) 的数值：筛出素数幂直接累加。

@@ -57,10 +57,14 @@ Let \(\Lambda\) be the [[von-mangoldt-function|von Mangoldt function]], \(\psi(x
 \]
 The principal character contributes the main term \(x/\varphi(N)\), and the contributions of the other characters are governed by the zeros of \(L(s,\chi)\). Thus \(L(1,\chi)\neq0\) ([[l-nonvanishing-re-one]]) implies that arithmetic progressions contain infinitely many primes ([[dirichlet-theorem-primes-ap]]), and the generalised Riemann Hypothesis implies a square-root error term for the count of primes in these progressions ([[grh-dirichlet]]).
 
-The proof route uses the same kind of averaging in several places. In the choice of auxiliary primes, the four characters modulo \(8\) detect the residue class of a candidate prime, which turns sums of Legendre symbols over primes into sums of real characters over primes ([[jacobi-sums-over-primes]]); averaging over the characters of the Galois group of the host field produces the weights of the weighted combination ([[host-conditions]], [[core-inequality]]).
+The main line uses orthogonality to restrict a prime sum to one residue class. The weight of the [[one-sided-criterion]] is \(\lambda_q(n)=\Lambda(n)(1-\chi_d(n))\) on \(n\equiv1\pmod q\), with \(\chi_d=(\cdot/d)\); since \(\sum_\psi\psi(n)\) is \(\varphi(q)\) for \(n\equiv1\) and \(0\) otherwise,
+\[
+\lambda_q(n)=\frac1{\varphi(q)}\sum_{\psi\bmod q}\bigl(\psi(n)-\psi\chi_d(n)\bigr)\Lambda(n)
+\]
+(Lemma 4 there). So every character modulo \(q\) enters the transform of the remainder with the same weight, and the zeros of all the \(L(s,\psi)\) give residues of the same sign. Orthogonality is also used in [[dirichlet-theta-series]]: the Fourier coefficient of a character \(\chi\) at \(0\) vanishes.
 
 ## Sources
 
 - Davenport 2000: orthogonality of characters and Dirichlet's theorem.
 - Ireland–Rosen 1990: characters of finite abelian groups.
-- paper-adriazola-route §8.6, proof of Proposition 8.7 (the four characters modulo \(8\) detect the residue class).
+- Lean, commit `72fead10`: `New.LSeries_lambdaKResidueClass_eq_add_logDerivMean` in `New/Reduction/Zeros/PrimeError.lean` (the expansion of \(\lambda_q\) by characters).

@@ -65,15 +65,13 @@
 
 函数方程把非平凡零点限制在临界带中，并使它们关于临界线对称；因此“\(\zeta\) 在 \(\operatorname{Re}s>\tfrac12\) 上没有零点”等价于黎曼猜想。但函数方程本身推不出黎曼猜想：Davenport 与 Heilbronn 构造的函数是两个 \(L\) 函数的线性组合，满足同一类函数方程，却没有 Euler 乘积；它在 \(\operatorname{Re}s>1\) 中有无穷多个零点，数值计算在 \(\tfrac12<\operatorname{Re}s<1\) 中也找到了它的零点。
 
-[证明路线](#/book/part-statement)的末端推导这样使用非对称形式（[[endgame-reduction]]）。设 \(\zeta\) 在 \(\operatorname{Re}s>\tfrac12\)、\(s\neq1\) 上不为零，又设 \(\zeta(s)=0\)，\(\operatorname{Re}s<\tfrac12\)，\(s\) 不是平凡零点。由 \(\zeta(0)=-\tfrac12\) 知 \(s\neq0\)。令 \(t=1-s\)。要在 \(t\) 处使用非对称形式，需要两项检查：\(\operatorname{Re}t>\tfrac12\)，所以 \(t\) 不是非正整数；\(s\neq0\)，所以 \(t\neq1\)。于是
-\[
-0=\zeta(s)=2(2\pi)^{-t}\,\Gamma(t)\cos\Bigl(\frac{\pi t}2\Bigr)\zeta(t),
-\]
-其中 \(\Gamma(t)\neq0\)，\(\zeta(t)\neq0\)。所以 \(\cos(\pi t/2)=0\)，\(t=2k+1\)，\(s=-2k\)：\(k<0\) 与 \(\operatorname{Re}s<\tfrac12\) 矛盾，\(k=0\) 与 \(s\neq0\) 矛盾，\(k>0\) 是平凡零点，也与假设矛盾。本原 Dirichlet 特征的 [[functional-equation-dirichlet]] 以同样的方式使用，只是 \(s\mapsto1-s\) 把 \(\chi\) 换成 \(\bar\chi\)（[[endgame-reduction]]）。
+主线最后一步用的是对称形式（[[endgame-reduction]]，定理 5 取 \(M=1\)）。设 \(\zeta(s)=0\)，\(s\ne1\)，\(s\) 不是平凡零点。由 \(\zeta(0)=-\tfrac12\) 也有 \(s\ne0\)，所以 \(\Gamma_{\mathbb R}(s)\) 有限，\(\Lambda(s)=\Gamma_{\mathbb R}(s)\zeta(s)=0\)，于是 \(\Lambda(1-s)=0\)；又因 \(1-s\ne0,1\) 且 \(1/\Gamma_{\mathbb R}\) 是整函数，\(\zeta(1-s)=0\)。把“\(\zeta\) 在 \(\operatorname{Re}s>\tfrac12\) 上除 \(s=1\) 外不为零”分别用在 \(s\) 与 \(1-s\) 上，得 \(\operatorname{Re}s=\tfrac12\)。这一推导不限于临界带：\(\operatorname{Re}s\le0\) 处平凡零点以外的零点会被反射到 \(\operatorname{Re}s\ge1\)，同样被排除。对 Dirichlet \(L\) 函数，推导用本原特征的 [[functional-equation-dirichlet]]，它把 \(\chi\) 换成 \(\bar\chi\)。
 
 ## 出处
 
 - Riemann 1859：函数方程与 \(\theta\) 函数证明。
 - Titchmarsh 1986：\(\theta\) 函数证明与两种形式的函数方程；竖直方向的增长、凸性界与 Lindelöf 猜想；Davenport–Heilbronn 的例子。
 - Davenport 2000：\(\theta\) 函数与 Poisson 求和。
+- Liu，*The Rhythm of Primes*，定理 9.8（第 38 页）。
+- Lean，commit `72fead10`：`New.zeta_zeros_on_line`（`New/Main.lean`）；Mathlib 的 `completedRiemannZeta_one_sub`、`riemannZeta_one_sub`。
 - 左半平面增长的数值：mpmath 计算；函数方程的数值核对：计算一栏 functional-equations。

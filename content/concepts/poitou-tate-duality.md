@@ -36,7 +36,7 @@ H^n(F,M)\times H^{2-n}(F,M^\vee(1))\to\mathbb Q/\mathbb Z\qquad(0\le n\le2).
 &\to H^2(G_{K,S},M)\to\textstyle\bigoplus_{v\in S}H^2(K_v,M)\to H^0(G_{K,S},M^\vee(1))^\vee\to0 .
 \end{aligned}
 \]
-对 \(\mathbb Q_\ell/\mathbb Z_\ell(-i)=\varinjlim\mathbb Z/\ell^r(-i)\) 与 \(\mathbb Z_\ell(i+1)=\varprojlim\mathbb Z/\ell^r(i+1)\) 取极限，得到这一部所用的形式：若 \(\ell\) 是奇素数或 \(K\) 全虚，则 \(\text{Ш}^1(K,S,\mathbb Q_\ell/\mathbb Z_\ell(-i))\) 与 \(\text{Ш}^2(K,S,\mathbb Z_\ell(i+1))\) 互为 Pontryagin 对偶。
+对 \(\mathbb Q_\ell/\mathbb Z_\ell(-i)=\varinjlim\mathbb Z/\ell^r(-i)\) 与 \(\mathbb Z_\ell(i+1)=\varprojlim\mathbb Z/\ell^r(i+1)\) 取极限，得到极限形式：若 \(\ell\) 是奇素数或 \(K\) 全虚，则 \(\text{Ш}^1(K,S,\mathbb Q_\ell/\mathbb Z_\ell(-i))\) 与 \(\text{Ш}^2(K,S,\mathbb Z_\ell(i+1))\) 互为 Pontryagin 对偶。
 
 ## 证明
 
@@ -50,10 +50,11 @@ H^n(F,M)\times H^{2-n}(F,M^\vee(1))\to\mathbb Q/\mathbb Z\qquad(0\le n\le2).
 
 ## 在本问题中的作用
 
-定理 5 把这一部的对象 \(\text{Ш}^1\bigl(F,\mathbb Q_\ell/\mathbb Z_\ell(-i)\bigr)\) 变成 \(H^2(G_{F,S},\mathbb Z_\ell(i+1))\) 的子群，后者正是有效有限性界 (K) 与 \(K\) 理论所处理的群；由此得到长度不等式“\(\text{Ш}\) 的长度不超过 \(H^2\) 的长度”（[[sha-of-tate-twist]]、[[effective-finiteness-k]]）。定理 3 与定理 5 一起给出减部界中 Euler 系论证所用的互反律（[[minus-part-bound-m]]）；局部对偶与 Euler 示性数还用在加部的计数（[[selmer-groups]]、[[plus-part-bound-p]]）与 Iwasawa 界 \((\mathrm{Iw})\) 的证明中（[[window-theorem-w]]）。在代码中，局部有限性、局部对偶、局部与整体的 Euler 示性数、不分歧正交性、Poitou–Tate 对偶都先以陈述的形式出现，作为输入传入，再由代码中证明的定理填入；Poitou–Tate 对偶在 \(\ell\ne2\) 或 \(K\) 没有实位时陈述 {{status:statement}}。
+主线不用 Poitou–Tate 对偶，也不用整体与局部的 Euler 示性数公式。它用的是定理 1 的一半，即局部对偶的不等式：设 \(k\) 是局部域，赋值环为 \(O\)，\(\#(O/l)=l^d\)，\(M\) 被 \(l\) 的幂零化，Galois 群在 \(M\) 上的作用经过一个 \(l\) 群；若余循环群 \(X\subseteq Z^1(\operatorname{Hom}(M,\bar k^\times))\) 与 \(W\subseteq Z^1(M)\) 在杯积下正交，则 \(\#X\cdot\#W\le\#M^{2+d}\)。对一般的 \(M\)，经过指标与 \(\#M\) 互素的开子群下降，得到相应的整除关系。证明用 Kummer 理论与逐层分解，不用配对的完美性。这个不等式在晶体余循环上的形式界住 \(\ell\) 上方的局部损失（[[local-loss]]、[[tate-dual-bound]]）。整体一侧，对偶 Selmer 群被分裂素数处的线性关系代替，Greenberg–Wiles 公式只以不等式的形式证明，用来界住有联系的 Selmer 群（[[selmer-groups]]、[[selmer-count]]）。
 
 ## 出处
 
 - 局部对偶、局部 Euler 示性数、不分歧正交性：Serre 1979（*Local Fields*）与 Serre 1994（*Cohomologie galoisienne*）第二章；Milne 2006（*Arithmetic Duality Theorems*）第一章；Neukirch–Schmidt–Wingberg 2008 第七章。
-- 整体 Euler 示性数与 Poitou–Tate 对偶：Tate 1962（Stockholm ICM 报告）；Neukirch–Schmidt–Wingberg 2008 第八章；Milne 2006 第一章 §4–§5。对 \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) 与 \(\mathbb Z_\ell(i+1)\) 的极限形式与第一版定理的编号：paper-rubinstein-zeta §III.9.3。
-- 代码中的陈述：alpoge-lean-archive：`src/ReciprocityTheory/Hypotheses/GalCoh.lean`（`LocalTateDualityAt`、`LocalEulerCharAt`、`UnramifiedOrthogonalityAt`、`GlobalEulerCharAt`、`ShaDualityAt`）；`src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/ExistsPrimitiveRootPow.lean`（`PoitouTateDuality`）；`src/Formalism/GaloisCohomology/Statement.lean`（`PTCase`、`PTShaAt`）；填入它们的定理：`src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/TemperedProductOfSquareIntegrable.lean`（`galois_cohomology_from_literature`）。paper-rubinstein-zeta §III.9.4（这些陈述在代码中都有证明）；paper-jaswal-zenodo §5.2。
+- 整体 Euler 示性数与 Poitou–Tate 对偶：Tate 1962（Stockholm ICM 报告）；Neukirch–Schmidt–Wingberg 2008 第八章；Milne 2006 第一章 §4–§5。
+- Lean（提交 `72fead10`）：`Lib/ClassField/LocalDuality/DualityInequality.lean`（`New.card_mul_card_le_of_orthogonal`、`New.card_mul_card_le_of_le_pairingAnnihilator`：正交余循环群的不等式；`New.DiscreteModule.local_duality_card_dvd`：经开子群下降的整除关系）；`Lib/ClassField/LocalDuality/CrystallineDuality.lean`（`New.Period.IsPotentiallyCrystalline.index_mul_index_dual`、`New.Period.IsPotentiallyCrystalline.relIndex_dvd_of_orthogonal`：晶体余循环的形式）；`Lib/ClassField/GreenbergWiles/CocycleCounts.lean`（`New.IsLargeLevel.SplitPlaces.hasFewCocycles_of_central`：代替 Greenberg–Wiles 公式的上界）。
+- Liu，*The Rhythm of Primes*，附录 B.24，定理 B.37，第 480–481 页；附录 B.25，定理 B.39 (b)，第 482 页；§41.1，第 392 页。

@@ -26,11 +26,11 @@ R^{\mathrm{univ}}=\mathcal O\llbracket 1+\ell\mathbb Z_\ell\rrbracket \cong\math
 
 ## 在本问题中的作用
 
-这条路线在 \(\text{Ш}\) 的加部用到这一页的方法，方向与经典用法相反：不是用 \(R=\mathbb T\) 证明某个表示是自守的，而是用“形变环的每个点都是自守的”来界定 Selmer 群的长度。虚二次域上三维、剩余为 Eisenstein 型的表示的 \(R=\mathbb T\) 型陈述 (RT3) 进入计数 (CV)；同一条定理还给出一个伴随陈述：对主要情形（情形一）的形变数据，形变环的端点有限并且是自守的，它进入单特征同余 (OC)（[[r-equals-t-rt3]]、[[one-character-congruence-oc]]）。另外两种情形需要 \(\mathrm{GSp}_4\) 值形变环的不可约点都是自守的（[[gsp4-automorphy-sp4]]）；这些都属于承重点 (D)（[[load-bearing-d-sha-plus]]）。构造弱局部–整体陈述 (LG) 时只走“自守到 Galois”的方向，不用自守性提升（[[lg-construction-architecture]]）。
+主线不用 \(R=\mathbb T\)，也不用自守性提升，它没有形变环。它从 Taylor–Wiles 方法中只取两样东西。其一是辅助位：由 Chebotarev 定理选出的、Frobenius 落在预先给定的集合中的位。主线在 \(\ell\) 的每个幂次的层取同样多个这样的位，排成三角形，用它们的互反律逐个消去偶类（[[triangle-primes]]）；在 Selmer 群的下降中，又逐个加入带联系的辅助素数，直到 Selmer 群不能再缩短（[[descent]]）。其二是辅助水平处的自由性：定酉群上主水平的整形式，在辅助位处的有限一般线性群之积的任一有限子群作用下，只差一个固定的整数是自由的，并以一个 Higman 算子 \(\Psi\)（\(\sum_gg^{-1}\Psi g=c\)）的形式表达（[[ties]]）。主线界住 Selmer 群的方式也与上面不同：用的是 Ribet 方法与扭化定理，而不是形变环与 Hecke 代数的比较（[[residually-reducible-automorphy]]、[[twisting-theorem]]）。
 
 ## 出处
 
 - 形变理论：Mazur 1989。\(R=\mathbb T\) 与补丁：Wiles 1995；Taylor–Wiles 1995；Kisin 2009（Ann. of Math.）；综述：Darmon–Diamond–Taylor 1995。
 - 自守性提升：Clozel–Harris–Taylor 2008；Taylor 2008；Thorne 2012（充分像）。
-- paper-adriazola-route §4.6（三维剩余可约情形的证明所用的工具）；paper-rubinstein-zeta §III.9（主要情形需要 \(R=\mathbb T\) 型的比较）。
-- alpoge-lean-archive：`src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/AdjointLiftingOfCohomology.lean`（`adjoint_lifting_of_cohomology`）；`src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/PublishedHypothesesFromPatching.lean`（`published_hypotheses_from_patching_alt`）；`src/Development/AutomorphicArithmetic/AutomorphicVarieties/WeilGroupCharacters/UniversalOrdinaryDeterminantRing.lean`（`P3core`）。
+- Lean（提交 `72fead10`）：`Lib/GaloisRep/TaylorWiles.lean`（`New.Patching.TaylorWilesPlaces`、`New.Patching.BaseLevel.exists_higman_operator`：辅助位与 Higman 算子）；`New/Congruences/FirstOrder/TrianglePrimes.lean`（`New.Selmer.exists_isPrimeTriangle`）；`New/Congruences/Selmer/Descent.lean`（`New.Selmer.exists_isTiedPrimes_card_le_and_length_le`）。
+- Liu，*The Rhythm of Primes*，§39.3，第 381 页；§40.1–40.2，第 384–385 页；§43.4，第 431 页。

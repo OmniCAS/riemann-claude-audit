@@ -45,9 +45,11 @@ N=p+J(\chi,\chi)+J(\bar\chi,\bar\chi)+2J(\chi,\bar\chi)=7+2\operatorname{Re}J(\c
 
 ## 在本问题中的作用
 
-证明路线选取辅助素数时用到的是另一种和，不要与 Jacobi 和混淆。那里估计的是 Legendre 符号在一组候选素数上的和 \(\sum_{q\in P}(s/q)\)，\(P\) 是一个区间中满足 \(q\equiv3\pmod8\) 的素数。由互反律，\(s>1\) 无平方因子时 \(q\mapsto(s/q)\) 在这些素数上与一个非主实特征一致（[[legendre-jacobi-symbol]]），所以这是特征在素数上的和，大小由相应 \(L\) 函数的零点控制。在规定的导子范围内，除了与至多一个例外实特征相关的 \(s\) 之外，这些和都比 \(|P|\) 小得多；例外来自 Landau–Page 定理（[[jacobi-sums-over-primes]]、[[exceptional-zero-landau-page]]）。本页的 \(J(\chi_1,\chi_2)\) 则是在一个有限域的全部元素上求和，大小由代数恒等式精确决定。
-
-另一方面，有限域上的 Jacobi 和与 Gauss 和是路线思想来源的模型。Stepanov 方法给出曲线上黎曼猜想的一个初等证明，不依赖这些恒等式；路线的出发点是把这种机制搬到整数上（[[stepanov-method]]、[[weil-bound-character-sums]]）。
+Jacobi 和是有限域上的黎曼猜想由一个恒等式证明的最简单情形：对 Fermat 曲线，Frobenius 特征值就是 Jacobi 和，\(|J|=\sqrt q\) 就是临界线上的陈述（[[hasse-weil-bound]]）。主线从有限域借来的模型是另一个，即 [[stepanov-method|Stepanov 方法]]：它用一个辅助多项式的零点个数证明 \(y^2=f(x)\) 的平方根界。Jacobi 和本身在主线中只以乘积的形式出现：对 \(\mathbb F_p^\times\) 的特征 \(\chi\)，若 \(1\le k\le c\) 时 \(\chi^k\ne\mathbf 1\)，则
+\[
+\frac{g(\chi)^c}{g(\chi^c)}=J(\chi,\chi)\,J(\chi,\chi^2)\cdots J(\chi,\chi^{c-1}),
+\]
+这些商是 \(p\) 单位，Stickelberger 定理给出它们在 \(p\) 之上一个位处的阶（[[gauss-sum]]）。在定理 C 的同余部分，它们是一个显式界的输入：这个界界住取值在 Tate 扭中的一个奇余循环模的长度，这个模是一个 Tate–Shafarevich 群的奇部分的模型（[[odd-class-bound]]）。
 
 ## 常见误区
 
@@ -56,4 +58,4 @@ N=p+J(\chi,\chi)+J(\bar\chi,\bar\chi)+2J(\chi,\bar\chi)=7+2\operatorname{Re}J(\c
 ## 出处
 
 - Ireland–Rosen 1990：Jacobi 和、它与 Gauss 和的关系、有限域上方程的计数，\(4p=L^2+27M^2\)。
-- paper-adriazola-route §8.6 Proposition 8.7（候选素数上的 Legendre 符号之和）。
+- Lean，commit `72fead10`：`Lib/Cyclotomic/Stickelberger.lean`（Gauss 和的商 \(g(\chi)^c/g(\chi^c)\) 构成的族，`New.OddPart.exists_isJacobiFamily`），用于 `Lib/Cyclotomic/OddSha.lean`。上面的乘积公式由 \(J(\chi_1,\chi_2)=g(\chi_1)g(\chi_2)/g(\chi_1\chi_2)\) 逐项相乘得到。

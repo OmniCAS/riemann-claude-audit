@@ -29,7 +29,7 @@ G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x .
 
 在 \(x\) 一侧平滑，等于在 \(s\) 一侧让核衰减得更快。截断用的是衰减最慢的核 \(1/s\)，代价是零点和只条件收敛、函数有跳跃；积分一次换来 \(|s|^{-2}\) 的衰减，零点和绝对收敛，函数 Lipschitz 连续。斜坡权与 Riesz 权同样光滑，区别只在核的第二个极点放在 \(s=1\) 还是 \(s=-1\)。放在 \(s=1\)，零点项就带上因子 \(\frac1{1-\rho}\)，实零点 \(\beta\in(0,1)\) 的项 \(x^\beta/\bigl(\beta(1-\beta)\bigr)\) 变为正。对 \(\zeta\) 这无关紧要，它在 \((0,1)\) 上没有实零点；对实特征的 \(L\) 函数以及它们的正组合，这正是单侧判据需要的：一个实零点会把斜坡和往上推，所以一个上界就能排除它，而在另外三种权重下需要的是下界。
 
-为什么只积分一次？再积分一次，核衰减得更快，函数更光滑，但离 \(\psi\) 越远，从加权和的界回到逐点信息就越间接。一阶光滑已经给出判据要的三样东西：零点和绝对收敛、\(|G(x)|\le Bx\)、Lipschitz 界。Lipschitz 常数是 \(O(1)\)，所以 \(G\) 在相距不超过 \(\sqrt x\) 的两点上取值相差 \(O(\sqrt x)\)，逐点的上界 \(G(x)\le Cx^{1/2+\varepsilon}\) 因此可以换成 \(x\) 附近采样点上的加权平均的上界。另一种写法是在 \([x/2,x]\) 上取间距约 \(\sqrt x\) 的等距采样点，共约 \(\sqrt x\) 个：它们的平均与 \(G\) 的一个积分平均只差 \(O(\sqrt x)\)，而这个积分平均的 Mellin 变换与 \(G\) 的有相同的极点，留数只乘上一个在实轴上为正的因子（[[windowed-landau-criterion]]）。
+为什么只积分一次？再积分一次，核衰减得更快，函数更光滑，但离 \(\psi\) 越远，从加权和的界回到逐点信息就越间接。一阶光滑已经给出需要的东西：零点和绝对收敛、\(|G(x)|\le Bx\)、实零点处为正的留数，以及 Lipschitz 界。Lipschitz 界说明 \(G\) 缓变，所以从变换得到的平均意义下的信息可以经 Tauber 型的论证回到逐点的界。
 
 ## 例子
 
@@ -47,13 +47,17 @@ G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x .
 | \(10^4\) | \(0.134\) | \(-0.0009\) |
 | \(10^6\) | \(-0.413\) | \(0.0092\) |
 
-在黎曼猜想下，第三列的绝对值不超过 \(\sum_\rho|\rho|^{-2}=2+\gamma-\log4\pi\approx0.0462\)，再加上平凡零点贡献的 \(O(x^{-5/2})\)（[[explicit-formula]]）。第二列没有这样的常数界，因为 \(\sum_\rho|\rho|^{-1}\) 发散；事实上 \((\psi(x)-x)/\sqrt x\) 无界（[[chebyshev-functions]]）。\(G\) 的归一化误差在 \(x\le10^7\) 上的计算见[计算一栏](#/computations?at=g-function-bound)。
+在黎曼猜想下，第三列的绝对值不超过 \(\sum_\rho|\rho|^{-2}=2+\gamma-\log4\pi\approx0.0462\)，再加上平凡零点贡献的 \(O(x^{-5/2})\)（[[explicit-formula]]）。第二列没有这样的常数界，因为 \(\sum_\rho|\rho|^{-1}\) 发散；事实上 \((\psi(x)-x)/\sqrt x\) 无界（[[chebyshev-functions]]）。
 
 ## 在本问题中的作用
 
 在素数分布的理论中，平滑是推导显式公式与误差项的标准手段：它让零点和绝对收敛，把跳跃的问题与零点的问题分开。平滑不改变问题的强度。黎曼猜想等价于 \(\psi(x)=x+O(x^{1/2+\varepsilon})\)（[[rh-and-prime-error]]），也等价于 \(G(x)=O(x^{1/2+\varepsilon})\)：一个方向由 \(G\) 的显式公式，另一个方向是因为这个界使 \(G\) 的 Mellin 变换在 \(\operatorname{Re}s>\tfrac12+\varepsilon\) 上绝对收敛，于是 \(-\zeta'/\zeta\) 在那里除 \(s=1\) 外没有极点。
 
-证明路线选的是斜坡权。[[smoothed-chebyshev-functions|平滑 Chebyshev 函数]] \(G\) 与 \(G_\chi\) 的 Mellin 变换是 \(-L'/L\) 除以 \(s(s-1)\) 再加上抵消 \(s=1\) 处极点的项，在零点处有显式的留数（[[mellin-transform-chebyshev]]）。[[windowed-landau-criterion]] 要求 \(|H(x)|\le Bx\) 与实极点处留数为正，斜坡权同时给出这两条（[[windowed-landau-criterion]]）；此后的工作都是为了证明加权组合 \(G_\Lambda\)（[[level]]）在窗口上的上界（[[window-inequality]]）。这条路线怎样选定了这个权重，见[[lambda-smoothing-idea]]。
+主线用的正是斜坡权。设 \(d\) 是素数，\(\chi_d\) 是模 \(d\) 的 Legendre 符号，当 \(n\equiv1\pmod q\) 时 \(\lambda_q(n)=\Lambda(n)(1-\chi_d(n))\)，其余为 \(0\)。素数余项
+\[
+R_q(x)=\sum_{n\le x}\lambda_q(n)\Bigl(\frac1n-\frac1x\Bigr)-\frac{\log x}{\varphi(q)}-c_q
+\]
+就是以 \(\lambda_q\) 为系数的斜坡和除以 \(x\)，再减去主项（[[one-sided-criterion]]）。斜坡核 \(\frac1{s(s-1)}\) 给零点 \(\rho\) 的项带上因子 \(\frac1{\rho(1-\rho)}\)，它在实点 \(0<\beta<1\) 处为正；所以模 \(q\) 的 \(L(s,\psi)\) 的实零点会把余项往上推，余项的一个上界就能排除它，这正是单侧判据的机制。与 \(G\) 一样，余项也是缓变的，这在余项的素数定理中用到（[[one-sided-bound]]）。
 
 ## 常见误区
 
@@ -62,6 +66,6 @@ G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x .
 ## 出处
 
 - Ingham 1932；Montgomery–Vaughan 2007：Cesàro 与 Riesz 平均、平滑的显式公式。
-- paper-adriazola-route §2.1，式 (2.1)–(2.7)（\(G\)、\(G_\chi\)、核的计算、Mellin 变换与两个界）；§2.5，Proposition 2.8（约 \(\sqrt x\) 个采样点）；§2.6（数值图）。
-- alpoge-remark 第 3–4 页，时间线第 5 条（同一个函数 \(G\)）。
+- Liu，*The Rhythm of Primes*，定义 4.1（第 15 页），引理 4.5（第 17 页），推论 6.2（第 22 页）。
+- Lean，commit `72fead10`：`New.primeRemainder`、`New.lambdaKSum`（`New/Reduction/Zeros/PrimeError.lean`）；`New.abs_primeRemainder_sub_le`（`New/Reduction/Zeros/PrimeNumberTheorem.lean`）。
 - 表中数值由筛法直接累加得到。

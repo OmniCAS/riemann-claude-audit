@@ -1,6 +1,6 @@
 ## 陈述
 
-上一节的发散结论没有给出素数的计数渐近式。为得到这个渐近式，固定正整数 \(q\) 和与它互素的整数 \(a\)，记 \(\pi(x;q,a)\) 为不超过 \(x\) 且同余于 \(a\bmod q\) 的素数个数，并置
+[[dirichlet-theorem-primes-ap|Dirichlet 定理]]中的发散结论没有给出素数的计数渐近式。为得到这个渐近式，固定正整数 \(q\) 和与它互素的整数 \(a\)，记 \(\pi(x;q,a)\) 为不超过 \(x\) 且同余于 \(a\bmod q\) 的素数个数，并置
 \[
 \psi(x;q,a)=\sum_{\substack{n\le x\\ n\equiv a\bmod q}}\Lambda(n),\qquad
 \psi(x,\chi)=\sum_{n\le x}\Lambda(n)\chi(n),
@@ -42,8 +42,8 @@ s\int_1^\infty
 
 ## 在本问题中的作用
 
-随模数变化时，单凭边界上的非零性不能读出误差的大小。接下来的[[zero-free-region-dirichlet|无零区域]]给出定量信息。在[证明路线](#/book/part-statement)的[宿主域与辅助素数](#/book/part-host)中，扭曲的素数定理用于估计平滑素数和的积分尾部。[[good-pair-of-primes|为所选特征建立的无零方盒]]提供这一步所需的控制。
+模数变化时，单凭边界上的非零性读不出误差的大小，[[zero-free-region-dirichlet|无零点区域]]给出这个大小。主线在两处用带误差项的定理，两处的模数都不会出现例外零点。对固定模数，以平滑的形式：对每个 \(B\)，充分大的 \(y\) 有 \(|R_q(y)|\le(\log y)^{-B}\)，它作用于模 \(q\) 与 \(qd\) 的特征，使第二个截断 \(x_1\) 处的余项可以忽略（[[one-sided-bound]] 的定理 4）。对模数 \(M_0^k\le W^A\)，即一个固定的 \(4\) 的倍数 \(M_0\) 的各次幂：对每个窗口 \([U,U+W]\)（\(W\le U\le W^A\)），有素数 \(p\equiv1\pmod{M_0^k}\) 使 \(\log p\) 落在其中（[[existence-of-data]] 的定理 3）。
 
 ## 出处
 
-Davenport 2000。Montgomery–Vaughan 2007。陶伯定理及截断显式公式见 Iwaniec–Kowalski 2004。积分尾部的用途见 paper-adriazola-route。
+Davenport 2000。Montgomery–Vaughan 2007。陶伯定理及截断显式公式见 Iwaniec–Kowalski 2004。Lean，commit `72fead10`：`New/Reduction/Zeros/PrimeNumberTheorem.lean` 中的 `New.eventually_abs_primeRemainder_le`，用到 `Lib/Analytic/PrimeNumberTheorem/Tauberian.lean` 的 `New.eventually_abs_le_inv_pow_of_transform`；`Lib/Analytic/Primes.lean` 中的 `New.exists_prime_modEq_one_log_mem`。

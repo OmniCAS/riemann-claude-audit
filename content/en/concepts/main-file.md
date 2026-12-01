@@ -1,74 +1,70 @@
 ## Content
 
-The five final statements of the development are written in two short files. `src/Statements.lean` defines four propositions, and `src/Main.lean` states five theorems. To know what the development claims, one has to read only these two files and the Mathlib definitions they refer to ([[statement-faithfulness]]). This page reads the two files one after the other, then explains where the five proof terms come from and what the extra imports of the final assembly are.
+The five final statements are written in two short files: `Statements.lean` defines four propositions, and `Main.lean` states five theorems. To know what the formalisation claims, one reads these two files, the Mathlib definitions they refer to, and the list of axioms of the five theorems ([[statement-faithfulness]], [[print-axioms]]).
 
-### The file defining the four propositions
+### The file that defines the four propositions
 
-The first line of `Statements.lean` is `import Mathlib`; there is no other import, no `open` and no namespace. It defines four propositions:
+`Statements.lean` has a single import, `import Mathlib`, no `open` and no namespace. It defines four propositions:
 
-| Definition | Read as mathematics | Page |
+| Definition | As mathematics | Page |
 |---|---|---|
-| `RiemannZetaZerosOnLine` | the non-trivial zeros of \(\zeta\) lie on the critical line | [[final-statement-rh]] |
-| `DirichletLNonvanishingRightOfHalf` | every \(L(s,\chi)\) is non-zero on \(\operatorname{Re}s>\tfrac12\) (with \(s=1\) removed for the trivial character) | [[final-statement-nonvanishing]] |
-| `DirichletLZerosOnLine` | the zeros of every \(L(s,\chi)\) in the open strip lie on the line | [[final-statement-critical-line-all]] |
-| `PrimitiveDirichletLZerosOnLine` | the zeros of every primitive \(L(s,\chi)\) in the open strip lie on the line | [[final-statement-critical-line-primitive]] |
+| `RiemannZetaZerosOnLine` | (S1): the zeros of \(\zeta\) other than the trivial zeros and \(s=1\) lie on \(\operatorname{Re}s=\tfrac12\) | [[final-statement-rh]] |
+| `DirichletLNonvanishingRightOfHalf` | (S2): every \(L(s,\chi)\) is non-zero on \(\operatorname{Re}s>\tfrac12\) (\(s=1\) removed for the principal character) | [[final-statement-nonvanishing]] |
+| `DirichletLZerosOnLine` | (S3): the zeros of every \(L(s,\chi)\) in the open strip lie on the line | [[final-statement-critical-line-all]] |
+| `PrimitiveDirichletLZerosOnLine` | (S4): the same, for primitive characters only | [[final-statement-critical-line-all]] |
 
-The full text of each definition is on its page. They refer only to constants of Mathlib and of Lean's core library: `riemannZeta`, `DirichletCharacter`, `DirichletCharacter.LFunction`, `DirichletCharacter.IsPrimitive`, `NeZero`, the real part of a complex number and the coercions between number systems. Since the file imports only Mathlib, these names can resolve only to constants of Mathlib.
+They refer only to constants of Mathlib and of Lean's core library: `riemannZeta`, `DirichletCharacter`, `DirichletCharacter.LFunction`, `DirichletCharacter.IsPrimitive`, `NeZero`, the real part of a complex number and casts between number types. Since the file imports only Mathlib, these names can only resolve to constants of Mathlib.
 
-### The file stating the five theorems
+### The file that states the five theorems
 
-`Main.lean` reads in full:
+`Main.lean` consists of one import, one comment and five theorems; without the comment and the doc comments it reads
+
+```lean
+import New.Main
+
+theorem riemannHypothesis : RiemannHypothesis := New.zeta_zeros_on_line New.grh
+theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine := riemannHypothesis
+theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf := New.grh
+theorem LFunction_eq_zero_re : DirichletLZerosOnLine := New.zeros_on_line New.grh
+theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine :=
+  fun N _ χ _ ↦ LFunction_eq_zero_re N χ
+```
+
+The file has no `open` and no namespace, so `RiemannHypothesis` resolves to Mathlib's constant in the root namespace, and the five theorem names are in the root namespace as well.
+
+### Where the proof terms come from
+
+The proof terms use only three declarations. `New.grh`, at the end of `New/Reduction/OneSidedBound.lean`, has exactly the type `DirichletLNonvanishingRightOfHalf` ([[final-statement-nonvanishing]]). `New.zeros_on_line` and `New.zeta_zeros_on_line`, in `New/Main.lean`, take a proof of `DirichletLNonvanishingRightOfHalf` as argument and conclude `DirichletLZerosOnLine` and `RiemannZetaZerosOnLine`; their argument is Theorem 1 of [[endgame-reduction]]. So, apart from the first theorem, the type of every proof term is the constant of `Statements.lean` itself; the first theorem uses that `RiemannZetaZerosOnLine` and `RiemannHypothesis` unfold to the same type ([[final-statement-rh]]).
+
+The chain of imports is: `Main` imports `New.Main`, which imports `New.Reduction.OneSidedBound`, which imports `Statements` and the rest of the argument. `Statements` imports only Mathlib, not the file of global settings of the library, so those settings do not affect how the four definitions are elaborated ([[global-settings]]).
+
+### The challenge file
+
+The root of `grh/` also holds `Challenge.lean`: it imports only `Statements`, restates the five theorems and replaces the proofs by `sorry`; no file imports it, and the build does not compile it. The configuration `comparator.json` lists the five theorem names and the three permitted axioms `propext`, `Quot.sound`, `Classical.choice`, and turns on the second kernel nanoda. The statement-comparison tool uses these two files to check that the five theorems proved in `Main` have, one by one, the statements of the challenge file ([[what-a-build-establishes]]). Who has run this check is in [[community-checks]].
+
+## Example
+
+Compare with the file of the same name in the original archive. In the copy of the community repository of 2026-11-22, the archive's `Main.lean` reads
 
 ```lean
 import Statements
-import Supplements.Kernels.MainTheoremsAll
+import Supplements.Kernels.MainTheorems
 
 theorem riemannHypothesis : RiemannHypothesis := rhOfAll
-
 theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine := rhOfAll
-
 theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf := allChi
-
 theorem LFunction_eq_zero_re : DirichletLZerosOnLine := claimAll.2.1
-
 theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine := critAll
 ```
 
-The file has no `open` and no namespace, so `RiemannHypothesis` can resolve only to Mathlib's constant in the root namespace, and the five theorem names are in the root namespace too. No declaration, `export`, `notation` or `syntax` anywhere in the archive shadows these names; the details of the scan are in [[statement-resolution-check]].
-
-### Where the five proof terms come from
-
-The four proof terms `rhOfAll`, `allChi`, `claimAll` and `critAll` are defined in `src/Supplements/Kernels/MainTheorems.lean`:
-
-```lean
-theorem allChi : UpperTheory.EveryCharacter := UpperTheory.FinalTheorems.everyCharacter
-theorem rhOfAll : RiemannHypothesis := Formalism.VW.rh_of_every allChi
-theorem critAll (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (s : ℂ)
-    (h0 : 0 < s.re) (h1 : s.re < 1) (hz : LFunction χ s = 0) : s.re = 1 / 2 :=
-  Formalism.VW.critLine allChi N χ hχ s h0 h1 hz
-theorem claimAll : Claim.HalfPlane ∧ Claim.Strip ∧ Claim.Zeta :=
-  ⟨allChi, Claim.strip allChi, Claim.zeta allChi⟩
-```
-
-The types of these proof terms are not the constants of `Statements.lean` but internal copies with the same text: `UpperTheory.EveryCharacter` (`CharacterBoxes/EveryCharacter.lean`), `Claim.HalfPlane`, `Claim.Strip`, `Claim.Zeta` (`CharacterBoxes/HalfPlane.lean`), and the explicit binders of `critAll`. `Statements.lean` is not even in the import closure of `MainTheorems`. Lean accepts the five lines of `Main.lean` because each copy is equal to the corresponding definition after unfolding; that comparison is what the kernel performs when it checks these five lines. So the four definitions of `Statements.lean` are written separately for the reader, and their agreement with the copies the proofs use is checked by the kernel, not by a human reader. The one deep statement behind `allChi` is given in `src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean` ([[endgame-reduction]]).
-
-### Unused imports
-
-`Main.lean` imports not `MainTheorems` but `MainTheoremsAll`. The latter consists of two imports, `MainTheoremsCritical` and `CorGKOf` from the directory of small class numbers; `MainTheoremsCritical` in turn consists of four imports, `MainTheorems` and `ClassNumberThree`, `LenEqZeroIff`, `OnePoint` from the same directory. Neither file contains a declaration. The five proof terms are elaborated in `MainTheorems`, and the four small-class-number files are not in the import closure of `MainTheorems`, so none of their declarations can occur in the five proofs. They only enlarge the build: the import closure of `Main` has 175,187 modules, every file of the archive; that of `MainTheorems` has 175,179; the 8 modules in between are exactly these four files, the two collecting modules, `Statements` and `Main` itself.
-
-## Evidence and scope
-
-The conclusions of this page come from static reading: the two files and `MainTheorems.lean` were read line by line, and the import closures were computed over the archive, file by file, by a script that reads only the `import` lines. We did not compile the archive. That the definitions agree after unfolding is a direct consequence of the third-party builds and kernel replays accepting `Main.lean` ([[third-party-build]]).
-
-Later commits of the community repository changed only the imports of the two files: `Main.lean` imports `MainTheorems` directly, dropping the four small-class-number files, and `Statements.lean` imports only `Mathlib.NumberTheory.LSeries.DirichletContinuation` instead of all of Mathlib. The four definitions and the five theorem statements are unchanged, word for word ([the original code and the community version](#/community-version)).
+The five theorem names and types are the same word for word, and so are the four definitions of `Statements.lean`, except that the import of that copy is narrowed to `Mathlib.NumberTheory.LSeries.DirichletContinuation`. What differs are the proof terms: those of the archive are constants of another body of code ([[three-editions]]). The statements stayed and the proofs changed, which shows that statements and proofs can be read separately: what is claimed is fixed by these two files, whatever the proof looks like.
 
 ## Role in this problem
 
-These two files are the part of the development that a person must read. Their text is copied verbatim into a challenge file that imports only Mathlib, for a comparator check of the whole development ([[full-development-config]], [[comparator-tool]]); the two third-party statement comparisons use challenge files of the same kind ([third-party checks](#/third-party)). How each boundary case of the statements is read is in [[statement-conventions]]; what the five statements mean as mathematics is in [the five final statements](#/book/s-statements).
+These two files are the part of the formalisation that a person must read. The reading guide shipped with `grh/` says the same: to trust the result, read `Statements.lean`, the five statements of `Main.lean` and the list of axioms given by `#print axioms`; all other definitions occur only inside the proof. What the five statements say as mathematics is in [the five final statements](#/book/s-statements), and the boundary cases are in [[statement-conventions]].
 
 ## Sources
 
-- Archive: `src/Statements.lean`; `src/Main.lean`; `src/Supplements/Kernels/MainTheorems.lean`, `MainTheoremsCritical.lean`, `MainTheoremsAll.lean`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/SmallClassNumbers/` (`ClassNumberThree.lean`, `LenEqZeroIff.lean`, `OnePoint.lean`, `CorGKOf.lean`); `src/Development/AutomorphicArithmetic/CharacterBoxes/HalfPlane.lean`, `EveryCharacter.lean`, `MainConclusion.lean`.
-- Import closures: our script `projects/11-22-riemann-claude-audit/playground/writing/event-calc/closure.py` (output `closure-Main.txt`, `closure-MainTheorems.txt`); the list of all modules `projects/11-22-riemann-claude-audit/reference/main-closure-modules.txt`.
-- Community repository (repo-community), commit `7cce738ba719a32964ca3822d0994f4c6952c7ae`: `src/Main.lean`, `src/Statements.lean`, `src/Challenge.lean`.
-- This repository: `lean/Challenge/Final.lean`.
+- Lean, compared at commit `72fead10`: `Statements.lean`; `Main.lean`; `Challenge.lean`; `comparator.json`; `New/Main.lean` (`New.zeros_on_line`, `New.zeta_zeros_on_line`); `New/Reduction/OneSidedBound.lean` (`New.grh`; imports `Statements`); `GUIDE.md` §1 (the files to read).
+- The community repository (repo-community), copy of 2026-11-22: `src/Main.lean`, `src/Statements.lean`, `src/Challenge.lean`.
+- Liu, *The Rhythm of Primes*, §1.1 (page 3), Appendix E.2 (page 490: the challenge file and the comparison tool).

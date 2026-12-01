@@ -33,11 +33,12 @@
 
 ## 在本问题中的作用
 
-弱局部–整体陈述 (LG) 在 \(w\mid\ell\) 的位处的条件都是这一页的概念：在 \(\pi_w\) 是球表示的位处，\(r|_{G_{E_w}}\) 是晶体的与 de Rham 的，Hodge–Tate 跳跃由 \(\pi\) 的无穷小特征给出；在交换与驯的情形，它是 de Rham 与潜半稳定的，\(D_{\mathrm{pst}}\) 的 Weil–Deligne 表示与局部参数弱相容（[[weak-local-global-lg]]）。这些条件对一切与具体周期环相联系的抽象周期环模型量化。在构造 (LG) 的各阶段里，晶体 Frobenius 由 Satake 参数给出，闭性 (Cl) 断言：Hodge–Tate 跳跃固定时，晶体表示的晶体 Frobenius 在极限下连续（[[limit-statement-lim]]）；它的经典对应是 Berger 关于晶体表示极限的定理，与 (a) 中的弱容许性有关。扭位处损失的证明把 Fontaine 关于 \(B_{\mathrm{cris}}\) 的基本性质与局部 Bloch–Kato 当作文献输入（[[loss-at-twisted-places]]）；(V) 的证明用到 Bloch–Kato Selmer 群 \(H^1_f\)，其局部条件正是“在 \(\ell\) 上方晶体”（[[selmer-groups]]）。\(P\) 中有一个分量是 (b)（[[unitary-group-hypotheses]]）。
+主线只用这一理论的一个有效片段，并用自己的周期环：Colmez 的 \(B_{\max}\) 代替 \(B_{\mathrm{cris}}\)，主线不比较两者。一个格 \(T\) 称为晶体的，如果 \(B_{\max}\otimes T\) 由 Galois 不变元张成；潜晶体的，如果由在 \(1\) 附近的元素下不变的元素张成。Hodge–Tate 跳跃由 \(\mathbb C_p\otimes T\) 读出，约定与这一页相同。Weil–Deligne 表示换成一个线性 Frobenius 算子：对 \(s\in\Gamma\) 与 \(m\)，它是 \(B_{\max}\otimes T\) 上的一个线性自同态，在 \(D_{\mathrm{pcris}}(T)\) 存在时与 \(\varphi^ms\otimes s\) 一致，“多项式零化 \(s\)”就是零化这个算子。Bloch–Kato 的 \(H^1_f\) 换成晶体余循环：在 \(B_{\max}\) 上变成上边缘的映射 \(\Gamma\to T\)。弱容许性与定理 (a)、(b) 都没有用到；Ax–Sen–Tate 定理只用 Ax 的弱形式，Tate 的定理只用关于 \(H^0\) 的部分。用到这些概念的地方是：附于特征形式的表示在最大水平的位处是晶体的，Hodge–Tate 跳跃由权给出，并且这些性质在 \(\ell\) 进极限下保持（[[galois-reps-definite-unitary]]、[[trace-limit]]）；\(\ell\) 上方的局部损失由晶体余循环计算（[[local-loss]]）。
 
 ## 出处
 
-- 周期环与三类表示：Fontaine 1994（Astérisque 223 中的两篇）；Brinon–Conrad 2009（CMI 暑期学校讲义）；Fontaine–Ouyang（教材稿）。
-- 弱容许推出容许：Colmez–Fontaine 2000。\(p\) 进单值定理：Berger 2002。晶体表示的极限：Berger 2004。
+- 周期环与三类表示：Fontaine 1994（Astérisque 223 中的两篇）；Brinon–Conrad 2009（CMI 暑期学校讲义）；Fontaine–Ouyang（教材稿）；周期环 \(B_{\max}\)：Colmez 1998（Ann. of Math. 148）。
+- 弱容许推出容许：Colmez–Fontaine 2000。\(p\) 进单值定理：Berger 2002。晶体表示的极限：Berger 2004；T. Liu 2007。
 - 好约化阿贝尔簇的晶体比较：Fontaine 1982；Faltings 1989。超奇异约化与复乘：Silverman 1994（高等椭圆曲线）。
-- alpoge-lean-archive：`src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/OneSubPhiOntoOfFilZero.lean`（`FontaineBcris`：单射性、基本正合列、正则性等 \(B_{\mathrm{cris}}\) 的基本性质，作为文献陈述）；`src/Formalism/SharpRestriction/LevelLetterCocycles/DataNLoc.lean`（`LocPrime`：抽象周期环模型）；`src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/JointApproxOfMem.lean`（`ClosedPhi`）。
+- Lean（提交 `72fead10`）：`Lib/PadicHodge/Crystalline/Basic.lean`（`New.Period.linearFrob`、`New.Period.crysCocycles`）；`Lib/PadicHodge/Crystalline/Regularity.lean`（`New.Period.fontaine_regularity`、`New.Period.IsPotentiallyCrystalline.isCrystalline_of_inertia_fixes`）；`Lib/PadicHodge/Limit/TraceLimit.lean`（`New.GaloisRep.local_clauses_of_trace_limit`：局部条件在迹的极限下保持）；`Lib/PadicHodge/BlochKato.lean`（`New.Period.crysCocycles.finrank_eq`）。
+- Liu，*The Rhythm of Primes*，附录 B.23，定理 B.36 (a)，第 480 页；附录 B.25，定理 B.39，第 482 页。

@@ -29,7 +29,7 @@ It is continuous, between integers \(G'(x)=\sum_{n\le x}\Lambda(n)/n-\log x+\gam
 
 Smoothing on the side of \(x\) means a faster decaying kernel on the side of \(s\). Truncation uses the slowest kernel, \(1/s\), at the price of a conditionally convergent zero sum and a function with jumps; one integration buys a decay of \(|s|^{-2}\), an absolutely convergent zero sum and a Lipschitz function. The ramp weight and the Riesz weight are equally smooth and differ only in where the second pole of the kernel sits, at \(s=1\) or at \(s=-1\). With the pole at \(s=1\), the zero terms acquire the factor \(\frac1{1-\rho}\), and the term \(x^\beta/\bigl(\beta(1-\beta)\bigr)\) of a real zero \(\beta\in(0,1)\) becomes positive. For \(\zeta\) this does not matter, since it has no real zeros in \((0,1)\); for the L-functions of real characters and their positive combinations it is exactly what a one-sided criterion needs: a real zero pushes the ramp sum up, so an upper bound can exclude it, whereas with the other three weights one would need a lower bound.
 
-Why integrate only once? Another integration gives a faster decaying kernel and a smoother function, but the further one moves from \(\psi\), the more indirect the way back from a bound on the weighted sum to information at a point. One order of smoothness already gives the three things the criterion needs: an absolutely convergent zero sum, \(|G(x)|\le Bx\), and a Lipschitz bound. The Lipschitz constant is \(O(1)\), so the values of \(G\) at two points at distance at most \(\sqrt x\) differ by \(O(\sqrt x)\), and the pointwise upper bound \(G(x)\le Cx^{1/2+\varepsilon}\) can therefore be replaced by an upper bound for weighted averages over sample points near \(x\). Another version takes equally spaced sample points in \([x/2,x]\) at spacing about \(\sqrt x\), about \(\sqrt x\) of them: their average differs by \(O(\sqrt x)\) from an integral average of \(G\), and the Mellin transform of that integral average has the same poles as that of \(G\), with the residues multiplied by a factor that is positive on the real axis ([[windowed-landau-criterion]]).
+Why integrate only once? Another integration gives a faster decaying kernel and a smoother function, but the further one moves from \(\psi\), the more indirect the way back from a bound on the weighted sum to information at a point. One order of smoothness already gives what is needed: an absolutely convergent zero sum, \(|G(x)|\le Bx\), positive residues at real zeros, and a Lipschitz bound. The Lipschitz bound says that \(G\) varies slowly, so information obtained from the transform, which is information about averages, can be turned back into pointwise bounds by a Tauberian argument.
 
 ## Examples
 
@@ -47,13 +47,17 @@ The two normalized errors at large \(x\) (sieving the prime powers and adding up
 | \(10^4\) | \(0.134\) | \(-0.0009\) |
 | \(10^6\) | \(-0.413\) | \(0.0092\) |
 
-Under the Riemann Hypothesis the absolute value in the third column is at most \(\sum_\rho|\rho|^{-2}=2+\gamma-\log4\pi\approx0.0462\), plus \(O(x^{-5/2})\) from the trivial zeros ([[explicit-formula]]). The second column has no such constant bound, since \(\sum_\rho|\rho|^{-1}\) diverges; in fact \((\psi(x)-x)/\sqrt x\) is unbounded ([[chebyshev-functions]]). For the normalized error of \(G\) computed for \(x\le10^7\) see the [computations](#/computations?at=g-function-bound).
+Under the Riemann Hypothesis the absolute value in the third column is at most \(\sum_\rho|\rho|^{-2}=2+\gamma-\log4\pi\approx0.0462\), plus \(O(x^{-5/2})\) from the trivial zeros ([[explicit-formula]]). The second column has no such constant bound, since \(\sum_\rho|\rho|^{-1}\) diverges; in fact \((\psi(x)-x)/\sqrt x\) is unbounded ([[chebyshev-functions]]).
 
 ## Role in this problem
 
 In the theory of the distribution of primes, smoothing is the standard device for deriving explicit formulas and error terms: it makes the sum over zeros absolutely convergent and separates the problem of the jumps from the problem of the zeros. Smoothing does not change the strength of the problem. The Riemann Hypothesis is equivalent to \(\psi(x)=x+O(x^{1/2+\varepsilon})\) ([[rh-and-prime-error]]), and also to \(G(x)=O(x^{1/2+\varepsilon})\): one direction comes from the explicit formula for \(G\), the other because this bound makes the Mellin transform of \(G\) converge absolutely on \(\operatorname{Re}s>\tfrac12+\varepsilon\), so that \(-\zeta'/\zeta\) has no poles there apart from \(s=1\).
 
-The proof route chooses the ramp weight. The Mellin transforms of the functions \(G\) and \(G_\chi\) of the [[smoothed-chebyshev-functions|smoothed Chebyshev functions]] are \(-L'/L\) divided by \(s(s-1)\), plus terms that cancel the pole at \(s=1\), with explicit residues at the zeros ([[mellin-transform-chebyshev]]). The [[windowed-landau-criterion|windowed Landau criterion]] requires \(|H(x)|\le Bx\) and positive residues at real poles, and the ramp weight provides both ([[windowed-landau-criterion]]); all later work goes into an upper bound on windows ([[window-inequality]]) for the weighted combination \(G_\Lambda\) ([[level]]). How the route came to this weight is told in [[lambda-smoothing-idea]].
+The main line uses exactly the ramp weight. Let \(d\) be a prime, \(\chi_d\) the Legendre symbol modulo \(d\), and \(\lambda_q(n)=\Lambda(n)(1-\chi_d(n))\) for \(n\equiv1\pmod q\) and \(0\) otherwise. The prime remainder
+\[
+R_q(x)=\sum_{n\le x}\lambda_q(n)\Bigl(\frac1n-\frac1x\Bigr)-\frac{\log x}{\varphi(q)}-c_q
+\]
+is the ramp sum with coefficients \(\lambda_q\), divided by \(x\), minus its main term ([[one-sided-criterion]]). The ramp kernel \(\frac1{s(s-1)}\) gives the term of a zero \(\rho\) the factor \(\frac1{\rho(1-\rho)}\), which is positive at real points \(0<\beta<1\); so a real zero of an \(L(s,\psi)\) modulo \(q\) pushes the remainder up, and an upper bound for the remainder can exclude it. This is the mechanism of the one-sided criterion. Like \(G\), the remainder varies slowly, which is used in the prime number theorem for the remainders ([[one-sided-bound]]).
 
 ## Common pitfalls
 
@@ -62,6 +66,6 @@ The proof route chooses the ramp weight. The Mellin transforms of the functions 
 ## Sources
 
 - Ingham 1932; Montgomery–Vaughan 2007: Cesàro and Riesz means, smoothed explicit formulas.
-- paper-adriazola-route §2.1, (2.1)–(2.7) (\(G\), \(G_\chi\), the computation of the kernel, the Mellin transforms and the two bounds); §2.5, Proposition 2.8 (about \(\sqrt x\) sample points); §2.6 (the numerical picture).
-- alpoge-remark pp. 3–4, item 5 of the timeline (the same function \(G\)).
+- Liu, *The Rhythm of Primes*, Definition 4.1 (p. 15), Lemma 4.5 (p. 17), Corollary 6.2 (p. 22).
+- Lean, commit `72fead10`: `New.primeRemainder`, `New.lambdaKSum` (`New/Reduction/Zeros/PrimeError.lean`); `New.abs_primeRemainder_sub_le` (`New/Reduction/Zeros/PrimeNumberTheorem.lean`).
 - The values in the tables are computed by sieving and adding up directly.

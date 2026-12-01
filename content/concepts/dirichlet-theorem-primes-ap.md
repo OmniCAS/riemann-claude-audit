@@ -34,8 +34,8 @@ L(1,\chi)=\sum_{j\ge0}\frac{(-1)^j}{2j+1}=\int_0^1\frac{dt}{1+t^2}=\frac\pi4.
 
 ## 在本问题中的作用
 
-这一定理把一点非零性与素数分布联系起来。此处只需控制趋向 \(1\) 的实变量，并用素数的倒数幂作权重。要把权重换成有明确截止点的计数，就进入[[pnt-arithmetic-progressions|下一节的素数定理]]。在[证明路线](#/book/part-statement)，同一正交关系用于组成[[windowed-landau-criterion|循环族的素数和]]，而点 \(1\) 处的非零性使非主特征的对数导数可以在该点取值。
+这一定理把一点处的非零性与素数分布联系起来，只用到趋向 \(1\) 的实变量与素数的倒数幂作权；把权换成有截止点的计数，就得到[[pnt-arithmetic-progressions|算术级数中的素数定理]]。主线以这里证明的形式用它一次，即 \(\sum_{p\equiv a\bmod q}\log p/p\) 发散：在[[choice-of-d]]中，坏素数太稀，这个和在它们上收敛，所以该类中的素数不可能都是坏的（那里的定理 1）。
 
 ## 出处
 
-Davenport 2000 与 Montgomery–Vaughan 2007。正交关系与 Euler 乘积证明亦见 Apostol 1976（《Introduction to Analytic Number Theory》）。
+Davenport 2000 与 Montgomery–Vaughan 2007。正交关系与 Euler 乘积证明亦见 Apostol 1976（《Introduction to Analytic Number Theory》）。Lean，commit `72fead10`：Mathlib 的 `ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div`，用于 `Lib/Analytic/QuadraticTwist.lean` 的 `New.exists_entireL_quadTwist_ne_zero`。

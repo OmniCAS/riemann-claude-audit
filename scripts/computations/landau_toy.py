@@ -1,8 +1,11 @@
-"""The example of the windowed Landau criterion with a real zero at s = 3/4.
+"""A toy example for Landau's lemma: a real zero at s = 3/4.
 
 f(s) = 1 - 2^(3/4 - s) has its zeros at s = 3/4 + 2 pi i k / log 2. With b_n the coefficients of
--f'/f (supported on powers of 2, all negative), the analogue of G_chi is
-    G_f(x) = log 2 * ( sum_{2^k <= x} 2^(3k/4) + x * sum_{2^k > x} 2^(-k/4) ),
+-f'/f (supported on powers of 2, all negative), put
+    G_f(x) = sum_{n <= x} b_n (x/n - 1) + x f'/f(1)
+           = log 2 * ( sum_{2^k <= x} 2^(3k/4) + x * sum_{2^k > x} 2^(-k/4) ).
+G_f(x) / x = sum_{n <= x} b_n (1/n - 1/x) + f'/f(1) has the shape of the prime remainder R_q of the
+one-sided criterion: the weights 1/n - 1/x, and a constant that makes it tend to 0. G_f is
 positive, and G_f(x) / x^(3/4) is periodic in log_2 x. Its mean over one period should be the
 residue 1 / ((3/4)(1/4)) = 16/3 at the real zero. The script evaluates the closed form over one
 period on a fine grid and reports the range and the mean (trapezoidal rule in log_2 x), and

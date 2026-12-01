@@ -4,7 +4,7 @@ The **Riemann Hypothesis** (RH) asserts that every non-trivial zero \(\rho\) of 
 
 By Proposition 1 of [[critical-strip-line]] and the theorem of the previous section, the non-trivial zeros all lie in the open strip \(0<\operatorname{Re}s<1\), and the only zeros outside it are the trivial zeros \(-2,-4,-6,\dots\). So RH can also be written without mentioning the critical strip: for every \(s\in\mathbb C\), if \(\zeta(s)=0\) and \(s\notin\{-2,-4,-6,\dots\}\), then \(\operatorname{Re}s=\tfrac12\).
 
-The conjecture dates from 1859 and is part of Hilbert's eighth problem and of the Clay Millennium Problems. In the classical literature it is an open problem; a Lean formalisation released in 2026 claims a proof, and the claim and its checks are the subject of [verification and code](#/book/part-event).
+The conjecture dates from 1859 and is part of Hilbert's eighth problem and of the Clay Millennium Problems. In the classical literature it is an open problem; a Lean formalisation released in 2026 claims a proof; the claim and the machine checks made of it by others are described in [this formalisation](#/book/part-formalization).
 
 ### Equivalent forms
 
@@ -62,7 +62,7 @@ M(x) & -1 & 1 & 2 & -23 & -48 & 212\\
 \sqrt x & 3.2 & 10 & 31.6 & 100 & 316 & 1000
 \end{array}
 \]
-The partial sums stay below \(\sqrt x\), with no pattern in their signs.
+The partial sums in the table stay below \(\sqrt x\), with no pattern in their signs.
 
 The analogue over a finite field can be computed completely. Take the elliptic curve \(E:y^2=x^3+x+1\) over \(\mathbb F_5\). Substituting \(x=0,1,2,3,4\), the right side modulo \(5\) is \(1,3,1,1,4\); the non-zero squares modulo \(5\) are \(1\) and \(4\), so each \(1\) and \(4\) gives two values of \(y\) and \(3\) gives none. There are \(8\) affine points, and with the point at infinity \(N=9\). With \(a=5+1-N=-3\), the numerator of the zeta function of \(E\) is \(1-aT+5T^2=1+3T+5T^2\), whose roots \(T=\frac{-3\pm i\sqrt{11}}{10}\) have \(|T|^2=\frac{9+11}{100}=\frac15\). Writing \(T=5^{-s}\), this is exactly \(\operatorname{Re}s=\tfrac12\). The "Riemann Hypothesis" for the curve is equivalent to \(|N-q-1|\le2\sqrt q\), here \(3\le2\sqrt5\approx4.47\) ([[hasse-weil-bound]]).
 
@@ -72,7 +72,7 @@ Numerically, the 649 non-trivial zeros with imaginary part in \((0,1000]\) all l
 
 RH is the hypothesis behind a large body of results in analytic number theory. It implies the [[lindelof-hypothesis]] \(\zeta(\tfrac12+it)\ll|t|^\varepsilon\), the bound \(p_{n+1}-p_n=O(\sqrt{p_n}\log p_n)\) for gaps between consecutive primes, and the improvement of the remainder \(S(T)\) in the zero-counting formula to \(O(\log T/\log\log T)\). The known unconditional results are far from it: the width of the zero-free region tends to zero with the height ([[zero-free-region-zeta]]), the proportion of zeros on the critical line is known to exceed two fifths ([[critical-line-zeros-proportion]]), and the zeros with imaginary part up to \(3\cdot10^{12}\) have been rigorously verified to lie on the line ([[numerical-verification-rh]]). The generalisation to Dirichlet L-functions is [[grh-dirichlet]]; the analogue for curves and varieties over finite fields is a theorem ([[weil-conjectures]]).
 
-In the main line, RH is the first final statement, in the form above that does not mention the critical strip ([[final-statement-rh]], [[mathlib-riemann-hypothesis]]). What the main line sets out to prove is that for every Dirichlet character \(\chi\), \(L(s,\chi)\) has no zero with \(\operatorname{Re}s>\tfrac12\) (with \(s=1\) excluded when \(\chi\) is principal). The character modulo \(1\) gives form (ii), and reflecting zeros by the functional equation gives RH ([[endgame-reduction]]). This half-plane statement itself is reduced, through the [[windowed-landau-criterion]], to a one-sided inequality: a smoothed prime sum \(G(x)+\sum_iw_iG_{\chi_i}(x)\) is at most \(x^{1/2+C\varepsilon}\) on a sequence of windows \([Y,Y^\lambda]\) ([[main-theorem-analytic]], [[window-inequality]]). The combination always contains the term \(G\) belonging to \(\zeta\), so every application excludes zeros of \(\zeta\) as well. This direction is the argument (iv)\(\Rightarrow\)(ii) above, except that only an upper bound is needed, and only on windows. The window inequality is the subject of Parts III to IX of the proof route; the state of the checks of each step of the route is described in [verification and code](#/book/part-event).
+The first final statement of the Lean proof explained in this book is RH, in the form above that does not mention the critical strip ([[final-statement-rh]]). What the argument sets out to prove is that for every Dirichlet character \(\chi\), \(L(s,\chi)\) has no zeros in \(\operatorname{Re}s>\tfrac12\) (apart from \(s=1\) when \(\chi\) is principal). The character modulo \(1\) gives form (ii), and reflecting the zeros by the functional equation gives RH ([[endgame-reduction]]). This half-plane statement is in turn reduced to a one-sided inequality: for every multiple \(q_0\) of \(18480\) and every prime \(d\equiv q_0/2-1\pmod{q_0}\), the prime remainder that counts only the primes not split in \(\mathbb Q(\sqrt{-d})\) (that is, the inert primes and \(d\)) in the class \(1\) modulo \(q_0\) satisfies \(R_{q_0}(x)\le x^{-1/2+\varepsilon}\) for large \(x\) ([[one-sided-criterion]], [[one-sided-bound]]). This direction is a variant of the argument for (iv)\(\Rightarrow\)(ii) above: only an upper bound is needed, at the price of proving it for a whole class of primes \(d\).
 
 ## Common pitfalls
 
@@ -88,5 +88,6 @@ RH does not give \(\psi(x)-x=O(\sqrt x)\): unconditionally, \(\psi(x)-x\) exceed
 - Titchmarsh 1986; Davenport 2000; Edwards 1974: equivalent forms, the truncated explicit formula, consequences of RH.
 - von Koch (1901): \(\pi(x)=\operatorname{li}(x)+O(\sqrt x\log x)\) under RH. Littlewood (1912): form (v); Littlewood (1914): the oscillations of \(\pi(x)-\operatorname{li}(x)\) and \(\psi(x)-x\). Cramér (1920): prime gaps under RH. Schoenfeld (1976): explicit bounds under RH.
 - Known results: Conrey (1989, a proportion above two fifths); Platt–Trudgian (2021, verification up to height \(3\cdot10^{12}\)).
-- paper-adriazola-route §1.1, Result 1, §2.4, Corollary 2.5 (the window criterion), §2.6 (the explicit formula for \(G\) and the numerical picture).
+- Liu, *The Rhythm of Primes*, §1.1 (p. 3), Theorems 5.7 and 9.7 (pp. 21, 38).
+- Lean, commit `72fead10`: `riemannHypothesis` (`Main.lean`), whose type is Mathlib's `RiemannHypothesis`.
 - The values of \(\psi\), \(M(x)\) and the point count of the elliptic curve: computed in Python; for the zeros up to height 1000 see the computations page.

@@ -1,6 +1,6 @@
 ## 陈述
 
-前两节限制了例外零点本身。这个零点若存在，对其余零点还有一个方向相反的影响，称为**零点排斥**（zero repulsion）。设 \(\chi_E\) 是导子为 \(q_E\) 的本原实非主特征，有实零点 \(\beta_E\) 靠近 \(1\)。取导子为 \(q\) 的任意本原特征，包括模 \(1\) 的情形。若 \(\rho=\beta+i\gamma\) 是其非平凡零点，且不是所指定的例外零点，记
+[[exceptional-zero-landau-page|Landau–Page 定理]]与[[siegel-theorem|Siegel 定理]]限制了例外零点本身。这个零点若存在，对其余零点还有一个方向相反的影响，称为**零点排斥**（zero repulsion）。设 \(\chi_E\) 是导子为 \(q_E\) 的本原实非主特征，有实零点 \(\beta_E\) 靠近 \(1\)。取导子为 \(q\) 的任意本原特征，包括模 \(1\) 的情形。若 \(\rho=\beta+i\gamma\) 是其非平凡零点，且不是所指定的例外零点，记
 \[
 \mathcal L=\log\!\bigl(q_E q(|\gamma|+2)\bigr),\qquad \delta=1-\beta_E .
 \]
@@ -36,7 +36,7 @@ c_2\min\!\left\{1,\frac{\log(c_1/(\delta\mathcal L))}{\mathcal L}\right\}.
 
 ## 在本问题中的作用
 
-零点排斥使例外情形也能有效估计素数分布。把例外项单列后，更宽的无零区域会减小显式公式中的其余项。[[linnik-theorem|最小素数定理]]就要比较这两部分。在证明路线[宿主域与辅助素数](#/book/part-host)，与此相关的步骤是先用[[exceptional-zero-landau-page|跨模数唯一性]]隔离候选者，再用[[good-pair-of-primes|零密度筛选和方盒条件]]处理所选扭曲。这些条件的固定宽度由筛选得到。
+零点排斥使例外情形下的素数估计也能有效：显式公式单列出例外项，其余零点的更宽的无零点区域控制其余各项，[[linnik-theorem|Linnik 定理]]比较的正是这两部分。主线不用它。
 
 ## 出处
 

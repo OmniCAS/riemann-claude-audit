@@ -59,11 +59,11 @@
 
 黎曼猜想可以完全用 \(\xi\) 来陈述：\(\xi\) 的零点都在 \(\operatorname{Re}s=\tfrac12\) 上。令 \(\Xi(z)=\xi(\tfrac12+iz)\)，它是复变量 \(z\) 的偶整函数，在实轴上取实值；黎曼猜想等价于 \(\Xi\) 的零点全是实数。\(\xi\) 是一阶整函数，可以写成对零点的乘积（[[hadamard-product]]），由此得到 [[explicit-formula]]。
 
-[证明路线](#/book/part-statement)在两处用到完全函数。RH 的第二条推导用对称形式处理 \(\operatorname{Re}s\le0\) 的零点（[[endgame-reduction]]）：若 \(\zeta(s)=0\) 而 \(s\) 不是 \(0,-2,-4,\dots\)，则 \(\Gamma_{\mathbb R}(s)\) 有限，于是 \(\Lambda(s)=0\)，\(\Lambda(1-s)=0\)，\(\zeta(1-s)=0\)，这与 \(\zeta\) 在 \(\operatorname{Re}(1-s)\ge1\) 上不为零矛盾。对非主的本原特征，完全 \(L\) 函数是整函数（[[completed-dirichlet-l-function]]），末端推导用它的函数方程把临界带中的零点从 \(\chi\) 反射到 \(\bar\chi\)（[[endgame-reduction]]）。
+主线的最后一步用的就是 \(\Lambda\)（[[endgame-reduction]]）。若 \(\zeta(s)=0\) 而 \(s\) 不是 \(1,0,-2,-4,\dots\)，则 \(\Gamma_{\mathbb R}(s)\) 有限，于是 \(\Lambda(s)=0\)，\(\Lambda(1-s)=0\)，\(\zeta(1-s)=0\)。所以 \(s\) 与 \(1-s\) 都是零点，两者之中至少有一个实部 \(\ge\tfrac12\)，并且只在 \(\operatorname{Re}s=\tfrac12\) 时取等号；因此只要 \(\zeta\) 在 \(\operatorname{Re}s>\tfrac12\) 上除 \(s=1\) 外不为零，就有 \(\operatorname{Re}s=\tfrac12\)。点 \(s=0\) 要单独处理：那里 \(\Lambda\) 与 \(\Gamma_{\mathbb R}\) 都有极点，比值 \(\zeta(0)=-\tfrac12\) 不为零。对非主的本原特征，完全 \(L\) 函数是整函数（[[completed-dirichlet-l-function]]），同一推导把临界带中的零点从 \(\chi\) 反射到 \(\bar\chi\)。
 
 ## 常见误区
 
-记号 \(\Lambda\) 有冲突：\(\Lambda(s)\) 是完全 zeta 函数，\(\Lambda(n)\) 是 von Mangoldt 函数，证明路线中的 \(\Lambda\) 还指层级。有的书把 \(\xi(\tfrac12+iz)\) 记作 \(\xi(z)\)，读文献时要核对。
+记号 \(\Lambda\) 有冲突：\(\Lambda(s)\) 是完全 zeta 函数，\(\Lambda(n)\) 是 von Mangoldt 函数，靠自变量区分。有的书把 \(\xi(\tfrac12+iz)\) 记作 \(\xi(z)\)，读文献时要核对。
 
 ## 出处
 
@@ -71,4 +71,6 @@
 - Titchmarsh 1986：\(\xi\) 函数、\(\theta\) 函数表示、临界线上的实值性。
 - Davenport 2000：完全 zeta 函数与 \(\xi(s)\)。
 - Edwards 1974：\(\xi\) 与 \(\Xi\) 的记号。
+- Liu，*The Rhythm of Primes*，定理 9.8（第 38 页）。
+- Lean，commit `72fead10`：`New.zeta_zeros_on_line`（`New/Main.lean`）；Mathlib 的 `completedRiemannZeta`、`completedRiemannZeta_one_sub`、`riemannZeta_def_of_ne_zero`。
 - \(\Lambda(\tfrac12)\)、\(\Lambda(\tfrac12+14i)\)、\(Z(14)\) 与积分项的数值：mpmath 计算；\(\xi(s)=\xi(1-s)\) 的核对：计算一栏 functional-equations。

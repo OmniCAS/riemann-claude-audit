@@ -32,9 +32,7 @@ L(s,\chi)=L(s,\chi_{-3})\,(1+5^{-s}).
 
 ## 在本问题中的作用
 
-证明路线声称证明的陈述 (ZF) 是：对每个本原特征 \(\psi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\psi)\neq0\)，其中 \(\psi=\mathbf 1_1\) 时除去 \(s=1\)（[[endgame-reduction]]）。由本页的等式，它推出对一切特征的陈述 (ZF*)：对每个模 \(N\) 的特征 \(\chi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\chi)\neq0\)，其中 \(\chi=\mathbf 1_N\) 时除去 \(s=1\)。推导用到两点：修正因子在 \(\operatorname{Re}s>0\) 上不为零；\(\chi\neq\mathbf 1_N\) 时 \(\chi^*\neq\mathbf 1_1\)，所以两边的极点例外对得上（[[endgame-reduction]]）。
-
-同一个等式也用于临界线。若 \(0<\operatorname{Re}s<1\) 且 \(L(s,\chi)=0\)，则 \(L(s,\chi^*)=0\)，于是一切特征的临界带零点问题归结为本原特征的问题，再由本原特征的函数方程处理（[[endgame-reduction]]）。
+主线在两个方向上用这个恒等式。在[[one-sided-criterion]]的推论 3 中，模 \(N\) 的特征 \(\chi\) 与它诱导的模 \(q_0=18480N\) 的特征 \(\psi\) 比较：对 \(\rho\ne1\)，\(L(\rho,\psi)=L(\rho,\chi)\prod_{p\mid q_0}(1-\chi(p)p^{-\rho})\)，所以 \(L(s,\chi)\) 的零点是 \(L(s,\psi)\) 的零点；这里不需要因子不为零。从 (S2) 推出对一切特征的临界线陈述 (S3) 时，以及在[[choice-of-d]]中计数坏素数时，\(L(s,\chi)\) 在 \(\operatorname{Re}s\ne0\)、\(s\ne1\) 处的零点要移到本原特征 \(\chi^*\) 上，这时修正因子必须不为零，而它们在虚轴之外确实不为零（[[endgame-reduction]] 的引理 3 与引理 4）。
 
 ## 常见误区
 
@@ -44,3 +42,4 @@ L(s,\chi)=L(s,\chi_{-3})\,(1+5^{-s}).
 
 - Davenport 2000：诱导特征的 \(L\) 函数。
 - Montgomery–Vaughan 2007：本原特征与非本原特征的 \(L\) 函数。
+- Lean，commit `72fead10`：Mathlib 的 `DirichletCharacter.LFunction_changeLevel`（诱导特征非平凡或 \(s\ne1\) 时的恒等式），用于 `New/Reduction/OneSidedBound.lean` 的 `New.grh` 与 `Lib/Analytic/QuadraticTwist.lean` 的 `New.zero_density_quadTwist`；`Lib/Analytic/ZeroSymmetry.lean` 中的 `New.prod_euler_factor_ne_zero`（\(\operatorname{Re}s\ne0\) 时修正因子不为零）。

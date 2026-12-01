@@ -46,10 +46,16 @@ The weight can also be obtained directly from the step function \(\psi(t)=\sum_{
 
 ## Role in this problem
 
-Subtracting \(x\log x-(1+\gamma)x\) from \(S_\zeta(x)\), with \(\gamma\) Euler's constant, gives the [[smoothed-chebyshev-functions|smoothed Chebyshev error]] \(G(x)\). The transforms of these terms cancel the entire principal part at \(s=1\). The non-trivial zeros of \(\zeta\) then appear as poles of the transform of \(G\). A bound \(G(x)=O_\varepsilon(x^{1/2+\varepsilon})\) for every \(\varepsilon>0\) would make the transform holomorphic in \(\operatorname{Re}s>1/2\) and hence exclude zeros there.
+The ramp sum of the example is exactly the weight the main line uses. Let \(d\) be an odd prime not dividing \(q\) and \(\chi_d\) the Legendre symbol modulo \(d\); put \(\lambda_q(n)=\Lambda(n)\bigl(1-\chi_d(n)\bigr)\) for \(n\equiv1\pmod q\) and \(\lambda_q(n)=0\) otherwise ([[one-sided-criterion]]). The sum \(\sum_{n\le x}\lambda_q(n)(\frac1n-\frac1x)\) is the ramp sum with coefficients \(\lambda_q\) divided by \(x\), so the computation in the example gives
+\[
+\int_1^\infty\sum_{n\le x}\lambda_q(n)\Bigl(\frac1n-\frac1x\Bigr)x^{-s}\,dx=\frac{D(s)}{s(s-1)},\qquad D(s)=\sum_{n\ge1}\lambda_q(n)n^{-s}\qquad(\operatorname{Re}s>1).
+\]
+Subtracting the transform of the main term \(\log x/\varphi(q)+c_q\) gives Lemma 5 of the criterion: the transform of the prime remainder \(R_q\) is \(\Phi(s)=\bigl(G_q(s)/s-c_q\bigr)/(s-1)\). Here \(G_q\) is built from the logarithmic derivatives of the \(L(s,\psi)\) modulo \(q\) and of the twists \(L(s,\psi\chi_d)\), so the poles of \(\Phi\) in \(\operatorname{Re}s>0\) can lie only at the zeros of these \(L\)-functions. The criterion then uses \(\Phi\), with \(x=e^v\), as a Laplace transform ([[laplace-transform]]).
 
-[the proof route](#/book/part-statement) computes the [[mellin-transform-chebyshev|transforms of the smoothed sums]] for \(\zeta\) and for character twists, then applies the [[windowed-landau-criterion|windowed criterion]] to positive weighted combinations. The criterion uses high-order coefficients of the transform to relate bounds on windows to the location of poles. Under \(x=e^u\), the coefficients become exponentially weighted moments, as in the next section on the [[laplace-transform|one-sided Laplace transform]].
+Mellin transforms appear once more in the main line, in [[choice-of-d]]: \(\Gamma_j(s)L(s,\chi)\) is the Mellin transform of the theta series of \(\chi\), the mollifier is the Mellin transform of a truncation of the theta series of \(\chi\mu\), and their product is controlled at a zero by the three-lines theorem.
 
 ## Sources
 
-Titchmarsh 1948, *Introduction to the Theory of Fourier Integrals*, for Mellin inversion. Davenport 2000, *Multiplicative Number Theory*, for the logarithmic derivative series. paper-adriazola-route §2.1 for the transforms of the smoothed prime-power sums.
+- Titchmarsh 1948, *Introduction to the Theory of Fourier Integrals*, for Mellin inversion. Davenport 2000, *Multiplicative Number Theory*, for the logarithmic derivative series.
+- Liu, *The Rhythm of Primes*, Lemmas 4.4–4.5 (pp. 16–17): the Dirichlet series of \(\lambda_q\) and the transform of \(R_q\); §B.5 and Lemma B.10 (p. 461): the Mellin transform of theta series.
+- Lean, commit `72fead10`: `New.integral_primeRemainder` (`New/Reduction/Zeros/PrimeError.lean`; the code writes it as the Laplace transform of \(v\mapsto R_q(e^v)\)); `New.gaussianMellin`, `New.hasMellin_thetaSeries_char` (`Lib/Analytic/DirichletTheta.lean`).

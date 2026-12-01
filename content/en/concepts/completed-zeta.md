@@ -59,11 +59,11 @@ On the critical line take \(t=14\): \(\Lambda(\tfrac12+14i)\approx-2.0514\times1
 
 The Riemann Hypothesis can be stated entirely in terms of \(\xi\): all zeros of \(\xi\) lie on \(\operatorname{Re}s=\tfrac12\). Put \(\Xi(z)=\xi(\tfrac12+iz)\), an even entire function of the complex variable \(z\) that is real on the real axis; the Riemann Hypothesis is equivalent to all zeros of \(\Xi\) being real. \(\xi\) is an entire function of order 1 and can be written as a product over its zeros ([[hadamard-product]]), which leads to the [[explicit-formula]].
 
-[the proof route](#/book/part-statement) uses completed functions in two places. The second derivation of RH treats the zeros with \(\operatorname{Re}s\le0\) with the symmetric form ([[endgame-reduction]]): if \(\zeta(s)=0\) and \(s\) is not one of \(0,-2,-4,\dots\), then \(\Gamma_{\mathbb R}(s)\) is finite, so \(\Lambda(s)=0\), \(\Lambda(1-s)=0\) and \(\zeta(1-s)=0\), which contradicts the non-vanishing of \(\zeta\) for \(\operatorname{Re}(1-s)\ge1\). For a non-principal primitive character the completed \(L\)-function is entire ([[completed-dirichlet-l-function]]), and the endgame uses its functional equation to reflect zeros in the critical strip from \(\chi\) to \(\bar\chi\) ([[endgame-reduction]]).
+The last step of the main line uses \(\Lambda\) ([[endgame-reduction]]). If \(\zeta(s)=0\) and \(s\) is not one of \(1,0,-2,-4,\dots\), then \(\Gamma_{\mathbb R}(s)\) is finite, so \(\Lambda(s)=0\), \(\Lambda(1-s)=0\) and \(\zeta(1-s)=0\). Thus \(s\) and \(1-s\) are both zeros, at least one of them has real part \(\ge\tfrac12\), with equality only when \(\operatorname{Re}s=\tfrac12\); so if \(\zeta\) has no zeros on \(\operatorname{Re}s>\tfrac12\) other than at \(s=1\), then \(\operatorname{Re}s=\tfrac12\). The point \(s=0\) needs separate treatment: there both \(\Lambda\) and \(\Gamma_{\mathbb R}\) have poles, and their ratio \(\zeta(0)=-\tfrac12\) is not zero. For a non-principal primitive character the completed \(L\)-function is entire ([[completed-dirichlet-l-function]]), and the same derivation reflects zeros in the critical strip from \(\chi\) to \(\bar\chi\).
 
 ## Common pitfalls
 
-The notation \(\Lambda\) is overloaded: \(\Lambda(s)\) is the completed zeta function, \(\Lambda(n)\) the von Mangoldt function, and in the proof route \(\Lambda\) also denotes a level. Some books write \(\xi(z)\) for \(\xi(\tfrac12+iz)\); check the convention when reading the literature.
+The notation \(\Lambda\) is overloaded: \(\Lambda(s)\) is the completed zeta function, \(\Lambda(n)\) the von Mangoldt function; the argument tells them apart. Some books write \(\xi(z)\) for \(\xi(\tfrac12+iz)\); check the convention when reading the literature.
 
 ## Sources
 
@@ -71,4 +71,6 @@ The notation \(\Lambda\) is overloaded: \(\Lambda(s)\) is the completed zeta fun
 - Titchmarsh 1986: the function \(\xi\), the theta function representation, realness on the critical line.
 - Davenport 2000: the completed zeta function and \(\xi(s)\).
 - Edwards 1974: the notations \(\xi\) and \(\Xi\).
+- Liu, *The Rhythm of Primes*, Theorem 9.8 (p. 38).
+- Lean, commit `72fead10`: `New.zeta_zeros_on_line` (`New/Main.lean`); Mathlib's `completedRiemannZeta`, `completedRiemannZeta_one_sub`, `riemannZeta_def_of_ne_zero`.
 - The values of \(\Lambda(\tfrac12)\), \(\Lambda(\tfrac12+14i)\), \(Z(14)\) and the integral term: computed with mpmath; the check of \(\xi(s)=\xi(1-s)\): the computation functional-equations.

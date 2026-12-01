@@ -45,7 +45,7 @@ J(c,T)=\int_{1/T}^\infty\bigl(|\theta_c(u)|+|\theta_{c\mu}(u)|\bigr)\frac{du}u,\
 
 设\(T\ge T_0\)，并假设\(J(\chi,T)\le T^{2\delta}\)。函数\(\Psi=\Lambda_j\mathcal M-\Gamma_j^2\)在\(\operatorname{Re}z>0\)上全纯（\(L(s,\chi)\)是整函数），并在闭带\(\tfrac12\le\operatorname{Re}z\le2\)上有界：那里\(\Lambda_j\)是\(\sum\chi(n)w(nu)\)的 Mellin 变换，而后者至多\(3eq\,e^{-u}\)（[[dirichlet-theta-series]]的推论 6）。由引理 3，在\(\operatorname{Re}z=\tfrac12\)上\(|\Psi|\le2J^2+G^2\le CT^{4\delta}\)，在\(\operatorname{Re}z=2\)上\(|\Psi|\le CT^{-1}\)。
 
-由于\(L(s,\chi)\)在\(\operatorname{Re}s\ge1\)上不为零（[[zeta-nonvanishing-re-one]]），零点满足\(\operatorname{Re}s\le1\)，于是它落在带中，朝右边直线的权为\(\lambda=(\operatorname{Re}s-\tfrac12)/\tfrac32\ge6\delta\)。由 Hadamard 三线定理（在开带上全纯、在闭包上连续有界的函数，在权为\(\lambda\)的点处以\(M_0^{1-\lambda}M_1^\lambda\)为界，其中\(M_0,M_1\)是它在两条边界直线上的界），
+由于\(L(s,\chi)\)在\(\operatorname{Re}s\ge1\)上不为零（[[l-nonvanishing-re-one]]），零点满足\(\operatorname{Re}s\le1\)，于是它落在带中，朝右边直线的权为\(\lambda=(\operatorname{Re}s-\tfrac12)/\tfrac32\ge6\delta\)。由 Hadamard 三线定理（在开带上全纯、在闭包上连续有界的函数，在权为\(\lambda\)的点处以\(M_0^{1-\lambda}M_1^\lambda\)为界，其中\(M_0,M_1\)是它在两条边界直线上的界），
 \[
 |\Gamma_j(s)|^2=|\Psi(s)|\le(CT^{4\delta})^{1-\lambda}(CT^{-1})^{\lambda}=C\,T^{4\delta-\lambda(1+4\delta)}\le C\,T^{-2\delta},
 \]

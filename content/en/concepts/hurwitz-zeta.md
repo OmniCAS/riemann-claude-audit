@@ -72,12 +72,13 @@ which is \(1-\tfrac13+\tfrac15-\cdots=\tfrac\pi4\). At \(s=0\): \(\zeta(0,\tfrac
 
 The decomposition above gives the continuation of every Dirichlet \(L\)-function, imprimitive ones included, and a closed formula for \(L(1,\chi)\). The generalised Riemann Hypothesis is about the zeros of exactly these continuations.
 
-[the proof route](#/book/part-statement) uses the conjugation relation \(L(\bar s,\bar\chi)=\overline{L(s,\chi)}\). The smoothed Chebyshev function \(G_\chi\) is the real part of the complex function \(\widehat G_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n)(x/n-1)+\tfrac{L'}{L}(1,\chi)\,x\). By the conjugation relation \(\overline{\tfrac{L'}{L}(1,\chi)}=\tfrac{L'}{L}(1,\bar\chi)\), so \(\overline{\widehat G_\chi}=\widehat G_{\bar\chi}\) and \(G_\chi=\tfrac12(\widehat G_\chi+\widehat G_{\bar\chi})\); hence the Mellin transform of \(G_\chi\) is the average of the Mellin transforms for the two characters, and its poles lie at the zeros of \(L(s,\chi)\) and of \(L(s,\bar\chi)\) ([[smoothed-chebyshev-functions]]). When the [[windowed-landau-criterion]] excludes these poles, it excludes the zeros of \(\chi\) and of \(\bar\chi\) at the same time.
+The final statements of the Lean proof explained in this book are stated for all Dirichlet characters, primitive or not, and their \(L(s,\chi)\) is the continuation defined by this decomposition ([[endgame-reduction]]). The main line also uses the theta functions behind the continuation of the Hurwitz zeta function: the theta series of \(\chi\) is a combination of them at the points \(a/q\), and its transformation under \(u\mapsto1/u\) comes from Poisson summation. [[choice-of-d]] uses this formula to fold the part of \(\int|\theta_\chi(u)|\,du/u\) over \(u<q^{-1/2}\) onto \(u>q^{-1/2}\) ([[dirichlet-theta-series]]).
 
 ## Sources
 
 - Apostol 1976 (T. M. Apostol, *Introduction to Analytic Number Theory*): the continuation of the Hurwitz zeta function, \(\zeta(-k,a)\) and Hurwitz's formula.
 - Davenport 2000: the decomposition of \(L(s,\chi)\) into Hurwitz zeta functions; the functional equation for primitive characters.
 - Davenport–Heilbronn 1936 (H. Davenport, H. Heilbronn, J. London Math. Soc. 11): for rational \(a\neq\tfrac12,1\) and for transcendental \(a\), \(\zeta(s,a)\) has infinitely many zeros in \(\operatorname{Re}s>1\).
-- paper-adriazola-route §2.1: the definition (2.2) of \(G_\chi\) and the Mellin transform (2.3).
+- Liu, *The Rhythm of Primes*, Lemma B.10 (p. 461).
+- Lean, commit `72fead10`: `New.hasMellin_thetaSeries_char`, `New.norm_thetaSeries_inv` (`Lib/Analytic/DirichletTheta.lean`, using Mathlib's `HurwitzZeta.evenKernel_functional_equation` and `HurwitzZeta.oddKernel_functional_equation`); Mathlib's `DirichletCharacter.LFunction` is defined through Hurwitz zeta functions.
 - The value of Catalan's constant and \(L(2,\chi_4)\): computed with mpmath.

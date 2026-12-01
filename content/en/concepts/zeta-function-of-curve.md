@@ -5,7 +5,7 @@ Let \(C\) be a smooth, projective, geometrically connected curve over \(\mathbb 
 Z(C,T)=\exp\!\left(\sum_{r\ge1}N_r\frac{T^r}{r}\right)
 =\prod_{P\ \mathrm{closed}}(1-T^{\deg P})^{-1}.
 \]
-The equality initially holds for formal power series. The logarithm of the factor at a closed point contributes \(\sum_{k\ge1}T^{k\deg P}/k\). The coefficient of \(T^r\), multiplied by \(r\), is \(\sum_{d\mid r}dB_d=N_r\), the orbit count from earlier in the chapter. Expanding the factors as geometric series instead shows that the coefficient of \(T^n\) counts effective divisors of degree \(n\). In the variable \(T=q^{-s}\), the factor at a closed point is \((1-(q^{\deg P})^{-s})^{-1}\), of the same form as the factor at a prime ideal in a number field.
+The equality initially holds for formal power series. The logarithm of the factor at a closed point contributes \(\sum_{k\ge1}T^{k\deg P}/k\). The coefficient of \(T^r\), multiplied by \(r\), is \(\sum_{d\mid r}dB_d=N_r\), the orbit count of [[curves-over-finite-fields]]. Expanding the factors as geometric series instead shows that the coefficient of \(T^n\) counts effective divisors of degree \(n\). In the variable \(T=q^{-s}\), the factor at a closed point is \((1-(q^{\deg P})^{-s})^{-1}\), of the same form as the factor at a prime ideal in a number field.
 
 ## Proof
 
@@ -35,13 +35,13 @@ Z(\mathbb P^1,T)=1+6T+31T^2+156T^3+\cdots.
 \]
 The coefficient \(31\) can be checked directly. There are \(6\) points of degree \(1\), which can be taken two at a time with repetition in \(21\) ways. There are \((26-6)/2=10\) closed points of degree \(2\), giving \(21+10=31\) effective divisors of degree \(2\).
 
-Take the cubic \(E/\mathbb F_5\) from this chapter. Since \(g=1\), each class of degree one has a unique effective representative, so \(N_1=4\) gives \(h=4\). The function space of a degree-two class has dimension two, giving \((25-1)/(5-1)=6\) nonzero functions up to constants. Thus \(a_2=24\). Such a divisor is either a sum of two rational points or a closed point of degree two. Multiplying by the denominator gives coefficients \(4-6=-2\) in degree one and \(24-6\cdot4+5=5\) in degree two. Thus \(P_E(T)=1-2T+5T^2\), by combining the dimension formula and the point count.
+Take the cubic \(E/\mathbb F_5\) of [[curves-over-finite-fields]]. Since \(g=1\), each class of degree one has a unique effective representative, so \(N_1=4\) gives \(h=4\). The function space of a degree-two class has dimension two, giving \((25-1)/(5-1)=6\) nonzero functions up to constants. Thus \(a_2=24\). Such a divisor is either a sum of two rational points or a closed point of degree two. Multiplying by the denominator gives coefficients \(4-6=-2\) in degree one and \(24-6\cdot4+5=5\) in degree two. Thus \(P_E(T)=1-2T+5T^2\), by combining the dimension formula and the point count.
 
 Compared with the projective line, the denominator has the same form, while the numerator records how the curve's counts deviate from those of the line.
 
 ## Role in this problem
 
-Factoring \(P_C(T)=\prod_j(1-\alpha_jT)\) and comparing logarithms gives \(N_r=q^r+1-\sum_j\alpha_j^r\). The next section bounds these power sums. In the [part on the sources of the argument](#/book/part-origins) in the proof route, the [[stepanov-method|finite-field analogy]] illustrates how a counting error translates into a claim about zeros. The explicit formula makes the corresponding connection over the integers.
+Factoring \(P_C(T)=\prod_j(1-\alpha_jT)\) and comparing logarithms gives \(N_r=q^r+1-\sum_j\alpha_j^r\): the error in the point count is a sum over the inverse roots, as the error in the prime number theorem is a sum over the zeros in the [[explicit-formula]]; the [[hasse-weil-bound]] bounds these power sums. The main line does not use the zeta function of a curve.
 
 ## Sources
 

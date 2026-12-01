@@ -37,7 +37,7 @@ For one curve fixed over the base field, passing up the extensions gives traces 
 
 ## Role in this problem
 
-The theorem separates two questions with different inputs. The modulus gives the unit-circle phases, and monodromy gives their distribution. [[pair-correlation-random-matrices|Pair correlation]] in the next chapter likewise concerns statistics beyond zero location. The [part on host fields and auxiliary primes](#/book/part-host) of the proof route uses [[jacobi-sums-over-primes|character averages over primes]], obtained through prime counts in progressions and quadratic character estimates. Here the averaging takes place in a geometric family over finite fields.
+The theorem separates two questions with different inputs: the modulus of the inverse roots gives unit-circle phases, and the monodromy group gives their distribution. [[pair-correlation-random-matrices|Pair correlation]] likewise concerns statistics beyond the location of the zeros. The main line does not use it.
 
 ## Sources
 

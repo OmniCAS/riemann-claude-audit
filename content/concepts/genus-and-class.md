@@ -24,9 +24,10 @@ U(V)(F)\backslash U(V)(\mathbb A_{F,f})/K_L\ \xrightarrow{\ \sim\ }\ \{L\ \text{
 
 ## 在本问题中的作用
 
-由 (a)，全定酉群的类集就是格的亏格中的类，类的稳定子就是格的自同构群。这条路线中一步提升的算子按亏格中的类 \(L_1,\dots,L_c\) 求和，权为 \(1/|\mathrm{Aut}(L_i)|\)，核由格对 \((L_i,L')\) 的 theta 函数给出（[[column-chain]]、[[iterated-theta-lifts]]）。对自对偶格，(b) 的论证给出显式的界：每个自对偶格都有 \(n\) 个线性无关的向量，其 Hermite 内积在每个嵌入下不超过 \(B=[E:\mathbb Q]\,n^2\,\mathrm{rd}_E^{\,2}\)，由此类的个数至多是 \(\bigl((1+2B)\,nB\bigr)^{[E:\mathbb Q]n^2}\)；这个计数给出质量的上界（[[siegel-mass-formula]]）。亏格中的类可以由邻格逐步得到，这是 Hecke 算子的来源（[[automorphic-forms-definite-unitary]]）。
+由 (a)，定酉群的类集就是一个亏格中的格类，类的稳定子就是格的自同构群；主线的代数模形式是这些类上的函数，定空间上的积分是按稳定子阶的倒数加权的类和（[[automorphic-forms-definite-unitary]]）。(b) 的有限性在主线中以两种形式出现。一是定性的：对全定空间，有限层下类有限、稳定子有限，证明用 Mahler 判别法与短基，与上面的 Minkowski 约化是同一个思路。二是定量的：标准格 \(\mathcal O_E^n\) 的亏格中类的个数有一个显式的粗糙上界。一个类由它的格的一组短基的 Gram 矩阵与基变换的一个有理逼近决定，两者都是元素有界的整矩阵，计数即得上界；这个上界进入复合提升的阿基米德大小的估计（[[archimedean-size]]）。
 
 ## 出处
 
 - Shimura 1964（Hermite 格的亏格与类）；O'Meara 1963（二次型格的亏格、类与类数有限）；Conway–Sloane 1999（秩不超过 \(8\) 的奇幺模格）。
-- alpoge-lean-archive：`src/Formalism/HermitianLattices/StatementLat.lean`（`SameGenus`、`genus`、`IsomAct`、`GenusBasic`、`ClassSetFinite`）；`src/Development/AbelianVarietyTheory/Proofs/FlagMeasures/ExistsBoundedBasis.lean`（`exists_bounded_basis`）；`src/Development/AbelianVarietyTheory/Proofs/CuspFormEvaluations/ExistsFinsetSelfDualClassesHerm.lean`（`ClassCount.exists_finset_classes`：类的个数的上界）。
+- Lean（提交 `72fead10`）：`Lib/Adelic/Reduction/DefiniteClassSums.lean`（`New.Space.mahler_criterion`、`New.Space.hasFiniteType_of_isLevel`）；`Lib/Adelic/Hecke/Basic.lean`（`New.classSum`：按 \(1/\#(\Gamma\cap gKg^{-1})\) 加权的类和）；`Lib/Adelic/Hecke/ClassSums.lean`（`New.HasFiniteType`）；`New/UpperBound/Size/ClassCount.lean`（`New.Space.card_stdClasses_le`：标准格的亏格中类的个数的上界；`New.Space.stdClasses_eq_of_gram_eq`）。
+- Liu，*The Rhythm of Primes*，附录 B.14，第 469 页；§20，命题 20.1，第 137 页。

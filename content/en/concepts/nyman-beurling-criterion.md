@@ -32,7 +32,7 @@ Now take \(a=1/3\). With \(m=\lfloor1/x\rfloor\), one has \(f_{1/3}(x)=(m-3\lflo
 
 ## Role in this problem
 
-A zero off the critical line gives a continuous linear functional that obstructs approximation. The next [[weil-positivity-criterion|positivity criterion]] also uses test functions, with the location of the zeros governing the sign of a quadratic form. The [[mellin-transform-chebyshev|transform of smoothed prime sums]] in [the proof route](#/book/part-statement) detects zeros through poles of an integral transform.
+This criterion turns a zero off the critical line into a continuous linear functional that obstructs the approximation. The proof explained in this book does not use it; this page gives an equivalent form of the Riemann Hypothesis in functional analysis.
 
 ## Sources
 

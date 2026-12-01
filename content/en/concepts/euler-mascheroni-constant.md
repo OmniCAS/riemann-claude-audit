@@ -68,16 +68,17 @@ The main term is \(10\log10-(1+\gamma)\cdot10\approx23.0259-15.7722=7.2537\), so
 
 \(\gamma\) is the constant term of the Laurent expansion of \(\zeta\) at its pole, so it appears in every formula from which the principal part at \(s=1\) has been removed: the explicit formula, the constant \(B=-\tfrac\gamma2-1+\tfrac12\log4\pi\) in the Hadamard product ([[hadamard-product]]), the constant terms of sums over primes.
 
-In [the proof route](#/book/part-statement), \(\gamma\) fixes the normalisation of the smoothed Chebyshev function \(G\) ([[smoothed-chebyshev-functions]]). By the expansion above, the Mellin transform of \(G\),
+In the main line \(\gamma\) appears in the constant of the prime remainder \(R_1\). From \(-\frac{\zeta'}{\zeta}(s)=\frac1{s-1}-\gamma+O(s-1)\), the ramp sum satisfies \(\sum_{n\le x}\Lambda(n)\bigl(\frac1n-\frac1x\bigr)=\log x-1-\gamma+o(1)\); for the Legendre symbol \(\chi_d\) modulo an odd prime \(d\), \(\sum_{n\le x}\Lambda(n)\chi_d(n)\bigl(\frac1n-\frac1x\bigr)\to-\frac{L'}{L}(1,\chi_d)\). Subtracting, the constant of the remainder for \(q=1\) is
 \[
-F(s)=-\frac{\zeta'}{\zeta}(s)\frac1{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1},
+c_1=-1-\gamma+\frac{L'}{L}(1,\chi_d)
 \]
-is analytic at \(s=1\) ([[mellin-transform-chebyshev]]). This is necessary: the [[windowed-landau-criterion]] requires every pole of the Mellin transform in \(\operatorname{Re}s>\theta\) to have real part less than 1. The bound \(|G(x)|\le Bx\) obtained from Mertens' estimate is the growth hypothesis of the criterion on the integrand, and the Lipschitz bound is used in the sampled form of the criterion ([[windowed-landau-criterion]]). The same linear term \(-1-\gamma\) appears in the main term \(a\bigl(\log\tfrac aw-1-\gamma+\tfrac{L'}{L}(1,\chi)\bigr)\) of the [[inert-prime-identity]], where in the accounting of the chain it cancels against the main term of the other side ([[main-term-cancellation]]).
+([[one-sided-criterion]]). The same combination \(\gamma-\frac{L'}{L}(1,\chi_d)\) is the exponent in the period of a CM elliptic curve given by the Chowla–Selberg formula ([[chowla-selberg-formula]]), and it enters the period \(\Omega=\exp\bigl(\gamma-\frac{L'}{L}(1,\chi_d)\bigr)\frac{2\pi}{\mathrm{rd}_E}\) ([[sizes-of-data]]). Hence \(\log(M/\Omega)=1+c_1+\log(M\mathrm{rd}_E/2\pi)\): the size of a derivative and the expected value of the prime sum both contain \(c_1\), and in their difference \(c_1\), and with it \(\gamma\), cancels exactly ([[total-remainder]]).
 
 ## Sources
 
 - Titchmarsh 1986: \(\zeta(s)=\tfrac1{s-1}+\gamma+O(s-1)\).
 - Davenport 2000: Euler's constant and the behaviour of \(\zeta\) near 1.
 - Montgomery–Vaughan 2007: Mertens' estimates and product formula; the constant term of \(\sum_{n\le x}\Lambda(n)/n\) and the prime number theorem.
-- paper-adriazola-route §2.1: the definition (2.1) of \(G\), the Mellin transform (2.3)–(2.4), the expansion at \(s=1\), the bounds (2.6)–(2.7); §1.1 Result 3: the inert-prime identity.
+- Liu, *The Rhythm of Primes*, §8.2 (p. 30), §13.2 (p. 60), Proposition 20.3 (p. 139), Theorem B.21 (p. 466).
+- Lean, commit `72fead10`: `New.re_logDerivMean_one_eq_add_re_logDeriv`, `New.re_logDerivMean_one` (`New/Reduction/Zeros/PrimeError.lean`); `New.chowlaSelbergConst` (`Lib/General/NumberTheory/ImaginaryQuadraticField.lean`); `New.Parameters.bigOmega` (`New/Reduction/Data/FieldsAndPlaces.lean`); `New.Data.jetSize_sub_mainPrimeSum_le` (`New/UpperBound/Size/ArchimedeanSize.lean`); Mathlib's `Real.eulerMascheroniConstant`.
 - The values of \(\sum\Lambda(n)/n\), Mertens' product and \(G(10)\): computed directly in Python.

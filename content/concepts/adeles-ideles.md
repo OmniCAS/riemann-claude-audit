@@ -29,11 +29,11 @@
 
 ## 在本问题中的作用
 
-理想元是自守形式的定义域：约化群 \(G\) 的理想元点 \(G(\mathbb A_F)\) 含离散子群 \(G(F)\)，自守形式是 \(G(F)\backslash G(\mathbb A_F)\) 上的函数（[[automorphic-forms-adelic]]）。命题 (b) 是这一图景对 \(\mathrm{GL}_1\) 的特例：理想类就是双陪集 \(K^\times\backslash\mathbb A_{K,f}^\times/\widehat{\mathcal O}_K^\times\)，也就是秩 \(1\) 投射 \(\mathcal O_K\) 模的同构类。对定号酉群，类似的双陪集是一个亏格中 Hermite 格的类，自守形式是这有限个类上的函数（[[genus-and-class]]、[[automorphic-forms-definite-unitary]]）。\(C_K\) 的特征是 Hecke 特征，它们给出 theta 对应所需的分裂特征（[[hecke-characters]]、[[lit-metaplectic-representation]]）。宿主构造的级素数 \(g_0,g_1\) 取成 \(\mathbb Q(\sqrt{-d})\) 中 \(\pi\equiv1\) 模 \(Q_Sqd\) 的 \(\pi\bar\pi\)，即模 \(Q_Sqd\) 的平凡射线类中的素理想；路线需要的是区间中这类素数个数的下界，它来自射线类上的素理想定理（[[host]]）。
+主线的形式与特征都写在 \(E=K(\zeta)\) 的理想元上，并且只用有限理想元：\(E\) 全复，阿基米德分量另行处理，阿代尔环写成 \(\mathbb C^f\times\mathbb A_{E,f}\)。有三处具体的用法。其一，\(E\) 的 Weil 数据含一个有限理想元 \(\alpha\)：它在含 \(\beta=\tfrac{1+\sqrt{-d}}2\) 的有限位处取 \(P'(\zeta)^{-1}\)（\(P'(\zeta)\) 生成 \(E/K\) 的差分），在其余位处取 \(1\)；由理想元的模与乘积公式算出 \(|\alpha|\)，得到真空根 \(s_0\) 的大小 \(|\sigma(s_0)|^2=\mathrm{rd}_E/\sqrt d\)（[[weil-data-e]]）。其二，扭与给定权的特征都是范数为一的理想元群 \(\mathrm U(1)(\mathbb A_E)=\{u\in\mathbb A_E^\times:u\bar u=1\}\) 上、在 \(\mathrm U(1)(E)\) 上平凡的连续特征；与命题 (c) 同理，权为 \(0\)、水平为有限位集 \(S\) 的这种特征恰是一个有限的“类群” \(\mathrm U(1)(\mathbb A_E)/\mathrm U(1)(E)\,U_S\) 的特征，所以只有有限个（[[chosen-places]]、[[sizes-of-data]]）。其三，类群有限：在 \(K\) 中分裂的 \(h_K+1\) 个素数中，必有两个 \(p_i,p_j\) 之上的素理想 \(I_i,I_j\) 同类，于是 \(I_i\bar I_j\) 是主理想，它的生成元给出 \(M=p_0p_1=\pi_M\bar\pi_M\)（[[existence-of-data]]）。定号酉群上的源形式也是有限阿代尔群上的函数，命题 (b) 的双陪集在那里推广为 Hermite 格的类（[[genus-and-class]]、[[source-forms]]）。
 
 ## 出处
 
 - Neukirch 1999；Cassels–Fröhlich 1967；Weil 1967（理想元环、理想元群、理想元类群、类群与射线类群的理想元描述）。
-- paper-adriazola-route §9.3（第 6 项：级素数 \(g_i=\pi\bar\pi\)，\(\pi\equiv1\) 模 \(Q_Sqd\)）。
 - Mathlib：`IsDedekindDomain.FiniteAdeleRing`、`ClassGroup`、`NumberField.classNumber`。
-- alpoge-lean-archive：`src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/LogCondLeThree.lean`（`NormPrimes`：区间 \([(kb)^8,2(kb)^8]\) 中满足范数条件的素数的个数下界）。
+- Lean（提交 `72fead10`）：`New/Derivatives/Field/WeilData.lean`（`New.Parameters.α`：理想元 \(\alpha\)；`New.Parameters.ideleAbs_alpha_eq_prod`、`New.Parameters.norm_gal_vacuumRoot`：\(|\alpha|\) 与 \(|\sigma(s_0)|^2=\mathrm{rd}_E/\sqrt d\)）；`Lib/ClassField/HeckeCharacter/Basic.lean`（`New.AutChar`、`New.AdelicU1ClassGroup`、`New.finite_u1_classGroup`、`New.AutChar.exists_classGroup_char_eq_of_hasWeight_zero`：\(\mathrm U(1)(\mathbb A_E)\) 的特征与水平 \(S\) 的类群）；`Lib/Adelic/Adeles/IdeleModulus.lean`（理想元的模、乘积公式与 Haar 测度的缩放）；`New/Reduction/Data/Existence.lean`（`New.exists_ne_isPrincipal_mul`、`New.Parameters.exists_prime_pair_norm`：类的鸽笼论证与 \(M=\pi_M\bar\pi_M\)）。
+- Liu，*The Rhythm of Primes*，§10.3，定义 10.8、命题 10.12，第 43–44 页；§10.4，命题 10.14，第 45 页；附录 B.8，定理 B.19，第 464 页。

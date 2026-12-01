@@ -4,7 +4,6 @@ Let \(\chi\) be a [[dirichlet-character|Dirichlet character]] modulo \(N\). Sinc
 \[
 \chi(-n)=(-1)^{\mathfrak a}\chi(n).
 \]
-The other pages of this chapter use this notation.
 
 Parity is a homomorphism \(\chi\mapsto\chi(-1)\) from the character group to \(\{\pm1\}\): \((\chi\psi)(-1)=\chi(-1)\psi(-1)\), \(\bar\chi\) has the same parity as \(\chi\), and the principal character is even. For \(N\ge3\) we have \(-1\not\equiv1\pmod N\), so \(\sum_\chi\chi(-1)=0\) by the [[character-orthogonality|orthogonality relations]], and there are \(\varphi(N)/2\) odd and \(\varphi(N)/2\) even characters; for \(N=1,2\) there is only one character, and it is even. If the order \(o\) of \(\chi\) is odd, then \(\chi(-1)^o=\chi^o(-1)=1\), which together with \(\chi(-1)=\pm1\) gives \(\chi(-1)=1\): characters of odd order are always even. Since \(-1\) is prime to every modulus, an [[induced-character|induced character]] has the same parity as the primitive character inducing it.
 
@@ -33,9 +32,9 @@ Modulus \(7\). The residue \(3\) generates \((\mathbb Z/7\mathbb Z)^\times\) and
 
 ## Role in this problem
 
-For \(\operatorname{Re}s>0\) the argument \((s+\mathfrak a)/2\) of \(\Gamma\) in \(\Gamma_{\mathbb R}(s+\mathfrak a)\) has positive real part, so it is not a pole of \(\Gamma\); since \(\Gamma\) has no zeros, \(\gamma_\chi(s)\) is finite and non-zero ([[endgame-reduction]]). Hence in the critical strip \(L(s,\chi)\) and the completed \(L\)-function have the same zeros, and the functional equation reflects zeros with \(\operatorname{Re}s<\tfrac12\) to zeros with \(\operatorname{Re}s>\tfrac12\); the endgame of the proof route passes in exactly this way from non-vanishing on a half-plane to the statement on the critical line ([[endgame-reduction]]).
+For \(\operatorname{Re}s>0\) the argument \((s+\mathfrak a)/2\) of \(\Gamma\) in \(\Gamma_{\mathbb R}(s+\mathfrak a)\) has positive real part, so it is not a pole of \(\Gamma\); since \(\Gamma\) has no zeros, \(\gamma_\chi(s)\) is finite and non-zero (Lemma 2 of [[endgame-reduction]]). Hence in the critical strip \(L(s,\chi)\) and the completed \(L\)-function have the same zeros, and the functional equation reflects zeros with \(\operatorname{Re}s<\tfrac12\) to zeros with \(\operatorname{Re}s>\tfrac12\); this is how the main line passes from the half-plane statement (S2) to the critical line (Proposition 6 of [[endgame-reduction]]), where Lemma 4 also uses that an induced character has the parity of the primitive character inducing it.
 
-Parity appears elsewhere in the proof route as well. A level may contain at most one special character of weight \(1\), which must be an odd real character ([[level]]). The character \((\cdot/d)\) of the imaginary quadratic field \(\mathbb Q(\sqrt{-d})\) used in the inert-prime identity (\(d\equiv3\pmod4\) prime) is odd ([[inert-prime-identity]]). On the Galois side, a module is split into two parts by the eigenvalues of complex conjugation, each part being governed by characters of the corresponding parity ([[sign-decomposition]], [[plus-part-to-characters]]).
+Parity also fixes the weight of the theta series in the [[choice-of-d]]. The character \(\chi_d=(\cdot/d)\) of \(K=\mathbb Q(\sqrt{-d})\), \(d\equiv3\pmod4\), is odd, since \((-1/d)=-1\); so the twist \(\psi\chi_d\) of a character \(\psi\) has the parity opposite to that of \(\psi\), and \(\Gamma_j(s)L(s,\psi\chi_d)\) is represented by the theta series with weight \(z^je^{-\pi z^2}\), \(j\) the parity of the twist ([[dirichlet-theta-series]]; Lemma 7 of [[choice-of-d]]). Each \(\psi\) fixes one parity for all \(d\), so only the two values of \(j\) occur.
 
 ## Common pitfalls
 
@@ -45,4 +44,4 @@ Parity appears elsewhere in the proof route as well. A level may contain at most
 
 - Davenport 2000: parity, theta series and the \(\mathfrak a\) in the functional equation.
 - Washington 1997: \(L(0,\chi)\) and generalised Bernoulli numbers; even characters and real abelian fields.
-- paper-adriazola-route §7.4 (in (7.9), at most one odd real character has weight \(1\)).
+- Lean, commit `72fead10`: `New.gammaFactor_changeLevel` in `Lib/Analytic/ZeroSymmetry.lean` (Mathlib's `DirichletCharacter.gammaFactor` is \(\Gamma_{\mathbb R}(s)\) for even and \(\Gamma_{\mathbb R}(s+1)\) for odd characters); `New.gaussianMonomial` and `New.hasMellin_thetaSeries_char` in `Lib/Analytic/DirichletTheta.lean` (with the hypothesis \(\chi(-1)=(-1)^j\)).

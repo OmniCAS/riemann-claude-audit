@@ -4,7 +4,7 @@
 \[
 F(s)=\lim_{V\to\infty}\int_0^V g(u)e^{-su}\,du.
 \]
-取 \(g(u)=H(e^u)\)，这个积分便与 \(\int_1^\infty H(x)x^{-s-1}\,dx\) 相等。区间 \([Y,Y^\lambda]\) 对应 \([\log Y,\lambda\log Y]\)，幂 \(x^\theta\) 则对应指数函数 \(e^{\theta u}\)。
+取 \(g(u)=H(e^u)\)，这个积分便与 \(\int_1^\infty H(x)x^{-s-1}\,dx\) 相等。区间 \([a,b]\)（\(1\le a<b\)）对应 \([\log a,\log b]\)，幂 \(x^\beta\) 则对应指数函数 \(e^{\beta u}\)。
 
 若积分在 \(s_0\) 处收敛，它就对 \(\operatorname{Re}s>\operatorname{Re}s_0\) 收敛。所有收敛点实部的下确界称为**收敛横坐标**（abscissa of convergence）\(\sigma_c\)，允许取无穷值。把收敛改成绝对收敛，得到绝对收敛横坐标 \(\sigma_a\ge\sigma_c\)。例如 \(g(u)=O(e^{au})\) 时有 \(\sigma_a\le a\)。半平面边界上的收敛性要单独判断。
 
@@ -39,12 +39,12 @@ F(s)=\frac12\left(\frac{1}{s-1-i}+\frac{1}{s-1+i}\right)
 
 ## 在本问题中的作用
 
-若 \(\psi(x)-x=O(x^\theta)\)，上式左边便在 \(\operatorname{Re}s>\theta\) 内全纯。这给出由素数误差推出无零点区域的一个方向，见[[rh-and-prime-error]]。
+单侧判据把素数余项的变换写成 Laplace 变换：令 \(E(v)=R_q(e^v)\)，则 \(\Phi(s)=\int_0^\infty E(v)e^{(1-s)v}\,dv\)（\(\operatorname{Re}s>2\)），这就是 [[mellin-transform]] 中的变换在 \(x=e^v\) 下的形式。[[one-sided-criterion]] 的引理 8 是 Landau 引理的 Laplace 变换形式：正测度的 Laplace 变换不能全纯延拓到收敛横坐标处的实点（[[landau-nonnegative-coefficients]]）。命题 9 把它用于以 \(Ke^{\beta v}-E(v)e^v\ge0\) 为密度的测度。除了 \(E\) 的一个增长条件，它的假设是：\(\Phi\) 亚纯延拓到 \(\operatorname{Re}s>0\)，至多有单极点；\(\Phi\) 的留数 \(r(x)\) 在每个实数 \(x>\beta\) 处 \(\ge0\)；以及对充分大的 \(v\) 成立的单侧的界 \(E(v)\le e^{(\beta-1)v}\)。由此推出 \(\Phi\) 在 \(\operatorname{Re}s>\beta\) 上全纯。没有关于实点处留数的条件，结论就不成立：实点处留数为负的极点与单侧的界相容。
 
-[证明路线](#/book/part-statement)的[[windowed-landau-pole-data|窗口估计]]取 \(g(u)=H(e^u)\)，其中 \(H\) 是平滑素数幂和的组合。实点 \(\sigma\) 处带交错符号的第 \(k\) 个 Taylor 系数，是 \(g(u)e^{-\sigma u}u^k/k!\) 的积分。若 \(|g(u)|\le B e^{au}\)，取 \(\sigma>a\)，用于控制尾部的核为 \(e^{-(\sigma-a)u}u^k/k!\)。将它归一化为密度后，均值为 \((k+1)/(\sigma-a)\)，标准差为 \(\sqrt{k+1}/(\sigma-a)\)。因此可以选取一段阶数，使核的主要质量落在给定的对数窗口内，再用[[windowed-landau-criterion|窗口判据]]把系数的积分估计与极点给出的估计相比较。
-
-这些位置和宽度可以直接由积分算出。对 \(\lambda>0\)，逐次分部积分给出 \(\int_0^\infty u^ke^{-\lambda u}\,du=k!/\lambda^{k+1}\)。分别把次数提高一和二，就得到归一化后的前两个矩。比如当 \(\sigma-a=2\)、\(k=99\) 时，核的均值是 \(50\)，标准差是 \(5\)。窗口两端若分别在 \(35\) 和 \(65\)，它至少容纳这份密度的 \(8/9\)，这是由方差直接给出的界。
+同一个变换还用于余项的素数定理（[[one-sided-bound]]，定理 4）。那里的 Tauber 型定理在远处的实点读出变换的一个 Taylor 系数：由上面的微分公式，它是 \(E\) 关于一个集中在给定点的 Gamma 密度的平均，所以接近 \(E\) 在该点的值。
 
 ## 出处
 
-Widder 1941，*The Laplace Transform*，收敛横坐标与微分公式。Davenport 2000，*Multiplicative Number Theory*，Chebyshev 函数的积分表示。paper-adriazola-route §2.2–§2.3，Taylor 系数与窗口估计。
+- Widder 1941，*The Laplace Transform*：收敛横坐标与微分公式。Davenport 2000，*Multiplicative Number Theory*：Chebyshev 函数的积分表示。
+- Liu，*The Rhythm of Primes*，引理 4.5（第 17 页），引理 5.1–5.4 与命题 5.5（第 19–20 页），§B.3（第 459 页）。
+- Lean，commit `72fead10`：`New.IsPolar`（`Lib/Analytic/EntireLFunction.lean`）；`New.exists_Ioi_subset_integrableExpSet_of_analyticAt`、`New.IsPolar.landau`（`Lib/Analytic/Landau.lean`）；`New.iteratedDeriv_transform`、`New.eventually_abs_le_inv_pow_of_transform`（`Lib/Analytic/PrimeNumberTheorem/Tauberian.lean`）。

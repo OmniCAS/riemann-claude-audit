@@ -1,64 +1,51 @@
-The Riemann Hypothesis is a statement about the error in counting primes: count the primes up to \(x\) with weight \(\log p\), and the size of the error is decided entirely by the real parts of the non-trivial zeros of \(\zeta\). This page starts from the explicit formula, introduces the smoothed prime sum \(G(x)\) that runs through the whole proof route, gives its actual values for \(x\le10^6\), and explains why an upper bound on one side is enough. The following pages explain how the route tries to obtain that upper bound.
+The first seven pages under “Key ideas” give a reading of the whole proof from above: what the formalisation claims, what the idea is, what cancels against what, and where the exponent \(\tfrac12\) comes from. This page is the first step: how a statement about zeros is replaced by a one-sided upper bound for a weighted prime sum. From then on the argument deals only with prime sums; the zeros come back only at the end, when the functional equation reflects them to the critical line.
+
+## What the formalisation claims
+
+The statement below is the claim of the formalisation: it has passed machine checks by others, but its mathematics has no peer-reviewed written proof ([[no-human-proof]]), so its status is still that of a conjecture.
+
+**Statement (S2).** Let \(\chi\) be a Dirichlet character modulo \(N\ge1\) and \(\operatorname{Re}s>\tfrac12\). Then \(L(s,\chi)\ne0\), unless \(\chi\) is principal and \(s=1\) ([[grh-dirichlet]]) {{status:conjecture}}.
+
+For \(N=1\) it says that \(\zeta\) has no zero in \(\operatorname{Re}s>\tfrac12\); the functional equation pairs a zero \(\rho\) with \(1-\bar\rho\), so every non-trivial zero lies on the critical line, which is the Riemann Hypothesis. For general \(\chi\) the same reflection gives the generalised Riemann Hypothesis for Dirichlet \(L\)-functions. The five final statements of the formalisation follow from (S2) by the functional equation together with three lemmas on Gamma factors, Euler factors and change of level ([[endgame-reduction]]) {{status:proof}}.
 
 ## The size of the error is the real part of the zeros
 
-Let \(\Lambda\) be the [[von-mangoldt-function]] and \(\psi(x)=\sum_{n\le x}\Lambda(n)\) ([[chebyshev-functions]]). The [[explicit-formula]] writes the side of the primes as the side of the zeros:
+Let \(\Lambda\) be the [[von-mangoldt-function]] and \(\psi(x)=\sum_{n\le x}\Lambda(n)\). The [[explicit-formula]] writes \(\psi(x)-x\) as the sum \(-\sum_\rho x^\rho/\rho\) over the zeros plus lower-order terms, each zero \(\rho\) contributing an oscillation of amplitude \(x^{\operatorname{Re}\rho}\). So the exponent of the error is exactly the supremum of the real parts of the zeros: for every \(\varepsilon>0\), \(\psi(x)=x+O(x^{\beta+\varepsilon})\) is equivalent to \(\zeta\) having no zero in \(\operatorname{Re}s>\beta\) ([[rh-and-prime-error]]) {{status:classical}}. For arithmetic progressions modulo \(q\) the zeros of the \(L(s,\chi)\), \(\chi\) modulo \(q\), control the error in the same way ([[pnt-arithmetic-progressions]]). No unconditional result has yet excluded any fixed half-plane \(\operatorname{Re}s>1-\delta\).
+
+## A weighted prime sum
+
+The proof does not work with \(\psi\) but with a sum that counts only some of the primes. Take a prime \(d\equiv3\pmod4\), let \(K=\mathbb Q(\sqrt{-d})\) and let \(\chi_d=(\cdot/d)\) be the quadratic character of \(K\). For a modulus \(q\), the **prime remainder** is
 \[
-\psi_0(x)=x-\sum_\rho\frac{x^\rho}{\rho}-\log2\pi-\tfrac12\log\bigl(1-x^{-2}\bigr),
+R_q(x)=\sum_{\substack{n\le x\\ n\equiv1\,(q)}}\Lambda(n)\bigl(1-\chi_d(n)\bigr)\Bigl(\frac1n-\frac1x\Bigr)-\frac{\log x}{\varphi(q)}-c_q ,
 \]
-where the sum over zeros is truncated at \(|\operatorname{Im}\rho|<T\) and \(T\to\infty\). The main term \(x\) comes from the pole at \(s=1\); each zero \(\rho=\beta+i\gamma_\rho\) contributes a term of amplitude \(x^\beta/|\rho|\) that oscillates in \(\log x\) with frequency \(\gamma_\rho\). So the exponent of the error \(\psi(x)-x\) is the supremum \(\Theta\) of the real parts of the zeros: \(\psi(x)-x=O(x^{\Theta+\varepsilon})\) for every \(\varepsilon>0\), and \(O(x^\theta)\) fails for every \(\theta<\Theta\). The zeros are symmetric about the line \(\operatorname{Re}s=\tfrac12\), so \(\Theta\ge\tfrac12\); the [[riemann-hypothesis]] says exactly that \(\Theta=\tfrac12\), and it is equivalent to \(\psi(x)=x+O(\sqrt x\log^2x)\) ([[rh-and-prime-error]]) {{status:classical}}. For \(73.2\le x\le10^7\), \(|\psi(x)-x|\) stays below the explicit bound \(\sqrt x\log^2x/8\pi\) that RH gives ([the computations](#/computations?at=psi-bound)).
+where \(c_q\) is the constant that makes \(R_q(x)\to0\) ([[one-sided-criterion]]). The weight \(\Lambda(n)(1-\chi_d(n))\) is non-negative: it is \(0\) at the primes that split in \(K\) and at even powers of inert primes, \(2\log p\) at odd powers of an inert prime \(p\), and \(\log d\) at the powers of \(d\). For example, for \(q=1\) and \(d=7\), only \(n=3,5,7,13,17,19,27\) carry a non-zero weight up to \(30\).
 
-## The smoothed prime sum
-
-Working with \(\psi\) directly is inconvenient: its sum over zeros converges only conditionally. The whole route uses a smoothed statistic instead,
+The Laplace transform \(\int_1^\infty R_q(y)y^{-s}\,dy\) continues to a meromorphic function with at most simple poles at the points \(\rho\) with \(\operatorname{Re}\rho>0\), \(\rho\ne1\), with residue
 \[
-G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x ,
+\frac1{\varphi(q)\,\rho(1-\rho)}\sum_{\psi\bmod q}\Bigl(\operatorname{ord}_\rho L(s,\psi)-\operatorname{ord}_\rho L(s,\psi\chi_d)\Bigr)
 \]
-where \(\gamma\) is Euler's constant ([[smoothed-chebyshev-functions]]). The weight \((x/n-1)_+\) is a ramp: large for small \(n\), falling to 0 at \(n=x\). The two subtracted terms are the main term of the first, so \(G\) is a remainder. The Mellin transform of the ramp is \(n^{-s}/(s(s-1))\), so for \(\operatorname{Re}s>1\)
-\[
-\int_1^\infty G(x)x^{-s-1}\,dx=-\frac{\zeta'}{\zeta}(s)\,\frac1{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1}
-\]
-([[mellin-transform-chebyshev]]). The last two terms remove exactly the principal part of the pole at \(s=1\); the remaining poles are at the zeros of \(\zeta\) (with residue \(-1/(\rho(\rho-1))\) at a simple zero), at \(s=0\) and at the trivial zeros. Shifting the line of integration gives
-\[
-G(x)=\log2\pi-\sum_\rho\frac{x^\rho}{\rho(\rho-1)}+O(x^{-2}).
-\]
-The factor \(\rho(\rho-1)\) makes the sum over zeros absolutely convergent; that is the benefit of smoothing {{status:classical}}. If every zero lies on the critical line, then \(|\rho(\rho-1)|=\rho(1-\rho)=\tfrac14+\gamma_\rho^2\), and \(\sum_\rho1/(\rho(1-\rho))=2+\gamma-\log4\pi=0.0461\ldots\), so for large \(x\)
-\[
-|G(x)-\log2\pi|\le0.0462\sqrt x .
-\]
-Conversely, a zero with real part \(\beta>\tfrac12\) contributes a term of size \(x^\beta\). The chapter [Smoothed Chebyshev functions](#/book/s-chebyshev) of the analytic frame treats this statistic in full.
-
-## The numbers
-
-Summing directly from the definition gives the table below; \(\log2\pi=1.838\).
-
-| \(x\) | \(G(x)\) | \(\lvert G(x)-\log2\pi\rvert\) | \(0.0462\sqrt x\) | \(G(x)/\sqrt x\) |
-|---|---|---|---|---|
-| \(10^3\) | 1.531 | 0.307 | 1.46 | 0.0484 |
-| \(10^4\) | 1.749 | 0.089 | 4.62 | 0.0175 |
-| \(10^5\) | 3.671 | 1.834 | 14.61 | 0.0116 |
-| \(10^6\) | 11.040 | 9.203 | 46.20 | 0.0110 |
-
-\(G\) stays far inside \(\pm0.0462\sqrt x\). The numbers come from the toy computation in [the computations](#/computations?at=toy-finite-field); the last three agree with values computed independently in one of the guides.
-
-This is consistent with RH and proves nothing. Numerical verification shows that a zero off the critical line, if there is one, has height above \(3\cdot10^{12}\) ([[numerical-verification-rh]]). The term of such a zero \(\rho=\beta+i\gamma_\rho\) is about \(x^\beta/\gamma_\rho^2\), and it overtakes \(\sqrt x\) only once \(x^{\beta-1/2}>\gamma_\rho^2\); for \(\beta-\tfrac12=0.1\) this needs \(x>10^{249}\).
-
-![The normalised smoothed prime sum between ten and ten million](figures/g-normalised.svg)
-
-*Figure: \(R(x)=\bigl(G(x)-\log2\pi+T(x)\bigr)/\sqrt x\) for \(10\le x\le10^7\) (logarithmic horizontal axis), where \(T(x)\) is the contribution of the trivial zeros; the dashed lines are the bound \(\pm(2+\gamma-\log4\pi)\) under RH. The largest \(|R|\) is 0.0227, less than half the bound. See [the computations](#/computations?at=g-function-bound).*
+{{status:proof}}. At a real point \(0<\rho<1\) the factor \(\rho(1-\rho)\) is positive: zeros of the \(L\)-functions modulo \(q\) enter with a positive sign, zeros of the twisted functions \(L(s,\psi\chi_d)\) with a negative one. The restriction to the single class \(n\equiv1\pmod q\) makes all characters modulo \(q\) enter with the same weight, so their zeros add up and do not cancel.
 
 ## One side is enough
 
-A zero off the critical line, together with its conjugate, gives a real oscillating function of \(x\) of amplitude \(x^\beta\) that takes both signs. So it should make \(G(x)\) exceed \(+cx^\beta\) for arbitrarily large \(x\): an upper bound alone should rule it out. Landau's theorem on Mellin transforms of functions of one sign guarantees this ([[landau-nonnegative-coefficients]]): if \(0<\theta<1\) and \(G(x)\le x^\theta\) for all large \(x\), then \(\zeta\) has no zeros in \(\operatorname{Re}s>\theta\) {{status:classical}}. The proof only notes that the integrand of \(\int_1^\infty\bigl(x^\theta-G(x)\bigr)x^{-s-1}\,dx\) is eventually non-negative, while the integral has no singularity on the real axis \(s>\theta\), because \(\zeta\) has no real zeros in \((0,1)\).
+Landau's theorem on Laplace transforms of functions of one sign says: if \(R_q(e^v)\le e^{(\beta-1)v}\) for large \(v\), and the residues of the transform at the real points \(x>\beta\) are all non-negative, then the transform is holomorphic in \(\operatorname{Re}s>\beta\) ([[landau-nonnegative-coefficients]]) {{status:classical}}. A zero off the critical line would make \(R_q\) oscillate in both directions, so an upper bound alone excludes it.
 
-The route obtains the upper bound only on sparse windows \([Y,Y^{3/2}]\). The windowed criterion shows that this is enough too: if there are arbitrarily large \(Y\) with \(G(x)\le x^\theta\) on the whole of \([Y,Y^{3/2}]\), the conclusion is the same ([[windowed-landau-criterion]]). It replaces Landau's theorem by high derivatives of the Mellin transform and has a complete written proof {{status:reconstruction}}. So to prove RH it suffices, for every \(\varepsilon>0\), to find arbitrarily large \(Y\) with \(G(x)\le x^{1/2+\varepsilon}\) on the whole window; the zeros are symmetric about \(\tfrac12\), so no zeros to the right means none to the left. The route claims to supply such an upper bound by arithmetic, and similar upper bounds for Dirichlet characters {{status:reconstruction}}; no numerical computation can replace it. [The next page](#/ideas-why-hard) explains why this step has always been considered hard, and the page [From the zeta function to the whole family of characters](#/ideas-family) explains how the criterion extends to a family of characters.
+The twisted zeros, with the opposite sign, would block this argument. They are avoided by the choice of \(d\): for a given \(\rho\), a zero-density estimate for quadratic twists gives a prime \(d\) such that no \(L(s,\psi\chi_d)\) vanishes in the rectangle \(\operatorname{Re}s\ge\beta\), \(|\operatorname{Im}s|\le|\operatorname{Im}\rho|\) ([[choice-of-d]]) {{status:proof}}. Since \(d\) is chosen after \(\rho\), the hypothesis must hold for every prime \(d\) of a residue class.
+
+**Theorem (the one-sided criterion).** Let \(q_0\) be a positive multiple of \(8\), \(d_0\equiv7\pmod8\) coprime to \(q_0\), and \(\beta>\tfrac12\). If for every prime \(d\equiv d_0\pmod{q_0}\) one has \(R_{q_0}(x)\le x^{\beta-1}\) for all large \(x\), then \(L(\rho,\psi)\ne0\) for every character \(\psi\) modulo \(q_0\) and every \(\rho\ne1\) with \(\operatorname{Re}\rho>\beta\) ([[one-sided-criterion]], Theorem 1) {{status:proof}}.
+
+The criterion assumes nothing about real zeros. With \(q_0=18480N\), (S2) reduces to
+
+\[
+R_{q_0}(x)\le x^{-1/2+\varepsilon}\qquad\text{for all large }x,
+\]
+
+for every \(\varepsilon>0\) and every prime \(d\equiv q_0/2-1\pmod{q_0}\) ([[one-sided-bound]]). The rest of the proof proves this inequality; see [Chebyshev: divisibility against size](#/ideas-chebyshev) and [Three theorems: what cancels, and one half](#/ideas-cancellation). The complete proof of this step is in the chapters [The prime remainder and the one-sided criterion](#/book/r-criterion) and [Quadratic twists and the choice of d](#/book/r-twist); [the computations](#/computations?at=landau-toy) have a toy example in which the sign of the residue at a real zero decides the growth of the sum.
 
 ## Sources
 
-- The explicit formula and its relation to the error: Davenport 2000 (*Multiplicative Number Theory*), Chapter 17; Ingham 1932; Landau's theorem on Dirichlet integrals of functions of one sign: Landau 1905, Montgomery–Vaughan 2007 §15.1.
-- \(G\), its Mellin transform, the explicit formula, the constant \(0.0462\), the statements of the one-sided and windowed criteria, and the values \(G(10^4)\), \(G(10^5)\), \(G(10^6)\): [the zeta-case guide](#/paper/paper-rubinstein-zeta) §I.0–I.1 (working draft of 2026-11-21, directed by M. O. Rubinstein and written by AI).
-- Main-line paper ([paper-adriazola-route](#/paper/paper-adriazola-route)) §1.1 (the definition of \(G\) and the one-sided window bound, Result 1), §2.1 and §2.6 (the explicit formula and the numerical figure).
-- [The architecture guide](#/paper/paper-naskrecki-guide) §2: the same explicit formula, and the report \(|G(y)-\log2\pi|<0.023\sqrt y\) for \(10\le y\le10^7\), consistent with our computation.
-- [The attribution note](#/paper/paper-zhang-ihes) §1.2 and §2.1: the history of \(G\) as a first-order Riesz mean; the smoothed explicit formula attributed to Guinand and Weil.
-- The lower bound for the height of zeros off the line: see the sources of the page [[numerical-verification-rh]].
-- Numbers: our toy computation `scripts/computations/toy_finite_field.py`, part 3; the normalised \(G\) up to \(10^7\): `scripts/computations/landau_g.py`; the error of \(\psi\): `scripts/computations/psi_bound.py`.
+- (S2) and the five final statements: Lean `Main.lean`, `Statements.lean` and `New.grh` (commit `72fead10`).
+- The remainder, its transform and residues, Landau's lemma, the criterion and the choice of \(d\): Lean `New.primeRemainder`, `New.isPolar_primeRemainder`, `New.IsPolar.landau`, `New.LFunction_ne_zero_of_primeRemainder_le`, `New.exists_entireL_quadTwist_ne_zero` (commit `72fead10`); for the proofs see the sources of [[one-sided-criterion]] and [[choice-of-d]].
+- Liu, *The Rhythm of Primes* ([paper-liu-rhythm](#/paper/paper-liu-rhythm)), §1.3 and §§4–5: Definition 4.1 (p. 15), Proposition 4.9 (p. 18), Theorem 5.6 (p. 20), Theorem 5.7 (p. 21).
+- Rubinstein, *An outline of the shortened proof* ([paper-rubinstein-outline](#/paper/paper-rubinstein-outline)), steps 1–3 (why it is not circular).
+- The explicit formula and the error: Davenport, *Multiplicative Number Theory*, ch. 17–20; Landau 1905; Montgomery–Vaughan 2007, §15.1.

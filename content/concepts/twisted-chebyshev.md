@@ -30,7 +30,7 @@
 \[
 \widehat G_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n)\Bigl(\frac xn-1\Bigr)+\frac{L'}{L}(1,\chi)\,x .
 \]
-因为 \(\overline{\widehat G_\chi}=\widehat G_{\bar\chi}\)，它的实部是 \(G_\chi=\tfrac12(\widehat G_\chi+\widehat G_{\bar\chi})\)，即[[smoothed-chebyshev-functions|平滑 Chebyshev 函数]]。把 \(\tfrac{L'}{L}(1,\chi)\) 写成 \(-\sum_n\Lambda(n)\chi(n)/n\)，再对尾项分部求和，得到
+因为 \(\overline{\widehat G_\chi}=\widehat G_{\bar\chi}\)，它的实部是 \(G_\chi=\tfrac12(\widehat G_\chi+\widehat G_{\bar\chi})\)。把 \(\tfrac{L'}{L}(1,\chi)\) 写成 \(-\sum_n\Lambda(n)\chi(n)/n\)，再对尾项分部求和，得到
 \[
 \widehat G_\chi(x)=-x\sum_{n>x}\frac{\Lambda(n)\chi(n)}n-\psi(x,\chi)=-x\int_x^\infty\frac{\psi(u,\chi)}{u^2}\,du .
 \]
@@ -68,19 +68,27 @@
 
 在黎曼猜想的理论里，\(\psi(x,\chi)\) 是广义黎曼猜想的算术形式：把模 \(N\) 的全部特征合起来，广义黎曼猜想给出 \(\psi(x;N,a)=x/\varphi(N)+O\bigl(\sqrt x\log^2(Nx)\bigr)\)，对 \(N\le x\) 一致成立。没有它时，能对模数一致的只有 \(N\) 不超过 \(\log x\) 的某个幂的范围（[[siegel-walfisz]]），瓶颈是实特征可能的实零点（[[exceptional-zero-landau-page]]）。
 
-[证明路线](#/book/part-statement)通过上面的积分公式使用它。\(G_\chi\) 进入层级函数 \(G_\Lambda=G+\sum_{\xi\neq1}w(\xi)G_\xi\)（[[level]]），再进入[[windowed-landau-criterion|带窗口的 Landau 判据]]。在相邻整数之间，\(G_\chi\) 的导数是 \(\operatorname{Re}\sum_{n\le x}\Lambda(n)\chi(n)/n+\operatorname{Re}\tfrac{L'}{L}(1,\chi)\)，对非主特征有界（[[mertens-estimates]]），这给出判据要求的 \(|G_\chi(x)|\le Bx\)。选取辅助素数时（[宿主域与辅助素数](#/book/part-host)），论证直接估计 \(\psi(u,\chi)\)：经典输入是带可能的例外零点的特征的素数定理与截断的显式公式，在一个没有零点的方盒下界定 \(\psi(u,\chi)\)，再用上面的积分公式控制 \(\widehat G_\chi\) 的尾项（[[tail-and-log-derivative]]）。
+在主线中，素数和以本页的平滑形式出现，并除以 \(x\)。对特征 \(\chi\) 令
+\[
+g_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n)\Bigl(\frac1n-\frac1x\Bigr)+\frac{E_\chi'}{E_\chi}(1)-\delta_\chi(\log x-1),
+\]
+其中 \(\chi\) 非主时 \(E_\chi=L(s,\chi)\)、\(\delta_\chi=0\)，\(\chi\) 是主特征时 \(E_\chi=(s-1)L(s,\chi)\)、\(\delta_\chi=1\)；对非主特征，\(g_\chi=\widehat G_\chi/x\)。由正交关系，[[one-sided-criterion]]的素数余项是
+\[
+R_q(x)=\frac1{\varphi(q)}\sum_{\psi\bmod q}\bigl(g_\psi(x)-g_{\psi\chi_d}(x)\bigr),
+\]
+扭 \(\psi\chi_d\) 都不是主特征。所以 \(R_q\) 是模 \(q\) 的各特征的平滑函数的平均减去它们的扭的平均，判据的权 \(1/n-1/x\) 就是本页的权 \(x/n-1\) 除以 \(x\)。
 
 ## 常见误区
 
 主特征不相消：\(\psi(x,\mathbf 1_N)\sim x\)。只有非主特征给出 \(o(x)\)。
 
-取实部是为了能谈上界。复特征的 \(\widehat G_\chi\) 是复值函数，“\(\le Cx^\theta\)”对它没有意义；实部 \(G_\chi=\tfrac12(\widehat G_\chi+\widehat G_{\bar\chi})\) 同时看见 \(L(s,\chi)\) 与 \(L(s,\bar\chi)\) 的零点；相应地，证明路线中层级的特征集取成在 \(\xi\mapsto\bar\xi\) 下封闭的（[[level]]）。
+取实部是为了能谈上界。复特征的 \(\widehat G_\chi\) 是复值函数，“\(\le Cx^\theta\)”对它没有意义；实部 \(G_\chi=\tfrac12(\widehat G_\chi+\widehat G_{\bar\chi})\) 同时看见 \(L(s,\chi)\) 与 \(L(s,\bar\chi)\) 的零点；相应地，[[one-sided-criterion]]的素数余项对模 \(q\) 的全部特征求和，是实值的。
 
-单侧界的方向要看清。与广义黎曼猜想等价的是双侧界 \(|\psi(x,\chi)|\ll x^{1/2+\varepsilon}\)。单侧的上界 \(\psi(x,\chi)\le Cx^\theta\) 排除不了实零点 \(\beta>\theta\)：它的贡献 \(-x^\beta/\beta\) 是负的。平滑成 \(\widehat G_\chi\) 后，零点 \(\rho\) 的贡献是 \(x^\rho/\bigl(\rho(1-\rho)\bigr)\)，实零点的贡献 \(x^\beta/\bigl(\beta(1-\beta)\bigr)\) 是正的，上界才能排除它（[[windowed-landau-criterion]]）。
+单侧界的方向要看清。与广义黎曼猜想等价的是双侧界 \(|\psi(x,\chi)|\ll x^{1/2+\varepsilon}\)。单侧的上界 \(\psi(x,\chi)\le Cx^\theta\) 排除不了实零点 \(\beta>\theta\)：它的贡献 \(-x^\beta/\beta\) 是负的。平滑成 \(\widehat G_\chi\) 后，零点 \(\rho\) 的贡献是 \(x^\rho/\bigl(\rho(1-\rho)\bigr)\)，实零点的贡献 \(x^\beta/\bigl(\beta(1-\beta)\bigr)\) 是正的，上界才能排除它（[[one-sided-criterion]]）。
 
 ## 出处
 
 - Davenport 2000：\(\psi(x,\chi)\)、正交关系、算术级数中的素数定理、截断的显式公式，广义黎曼猜想下的误差项，Siegel–Walfisz 定理。
 - Montgomery–Vaughan 2007：\(\psi(x,\chi)\) 与零点。
-- paper-adriazola-route §2.1 (2.2)、(2.6)：\(G_\chi\) 与它的 Lipschitz 界；§8 开头（复值的 \(G^*_\chi\)，即这里的 \(\widehat G_\chi\)）、§8.1 (C2)、(C4)、Lemma 8.1、Lemma 8.2 (8.1)。
 - 数值：直接计算（筛出 \(10^6\) 以内的素数）。
+- Lean，commit `72fead10`：`New/Reduction/Zeros/PrimeError.lean` 中的 `New.lambdaKResidueClass`、`New.logDerivMean` 与 `New.primeRemainder`（\(\lambda_q\)、\(G_q\) 与 \(R_q\)，其中 \(c_q=\operatorname{Re}G_q(1)\)）。上面 \(R_q\) 的表示是本页由这些定义直接算出的，代码中没有单独的声明。

@@ -62,17 +62,17 @@
 \[
 \frac{f'}{f}(s)=\sum_{k\ge1}\frac{2^{3k/4}\log2}{2^{ks}} .
 \]
-\(f'/f\) 的系数非负，它的绝对收敛横坐标 \(\tfrac34\) 正是一个极点，与 [[landau-nonnegative-coefficients]] 一致。\(-f'/f\) 的系数全为负，在 \(\tfrac34\) 处的留数是 \(-1\)，与任何单零点一样；乘以核 \(\frac1{s(s-1)}\) 之后，留数变成 \(-1/(\tfrac34\cdot(-\tfrac14))=\tfrac{16}3>0\)。相应的斜坡和处处为正，平均地像 \(\tfrac{16}3x^{3/4}\) 那样增长（[计算一栏](#/computations?at=landau-toy)）。起作用的是乘上核之后留数的符号，而不是系数的符号。
+\(f'/f\) 的系数非负，它的绝对收敛横坐标 \(\tfrac34\) 正是一个极点，与 [[landau-nonnegative-coefficients]] 一致。\(-f'/f\) 的系数全为负，在 \(\tfrac34\) 处的留数是 \(-1\)，与任何单零点一样；乘以核 \(\frac1{s(s-1)}\) 之后，留数变成 \(-1/(\tfrac34\cdot(-\tfrac14))=\tfrac{16}3>0\)。相应的斜坡和 \(\sum_nb_n(x/n-1)\)（\(b_n\) 为 \(-f'/f\) 的系数）本身处处为负，因为 \(b_n\le0\)，它在 \(s=1\) 处的主项是 \(-\frac{f'}{f}(1)\,x\)；减去这个主项之后，\(G_f(x)=\sum_nb_n(x/n-1)+\frac{f'}{f}(1)\,x\) 处处为正，平均地像 \(\tfrac{16}3x^{3/4}\) 那样增长（[计算一栏](#/computations?at=landau-toy)）。起作用的是乘上核之后留数的符号，而不是系数的符号。
 
 ## 在本问题中的作用
 
 对数导数是素数与零点之间的枢纽：留数给出显式公式，辐角原理给出零点计数，系数的正性给出 \(\operatorname{Re}s=1\) 上没有零点与零点区域，从而给出 [[prime-number-theorem]]。黎曼猜想本身可以写成对数导数的性质：它等价于 \(-\frac{\zeta'}{\zeta}(s)-\frac1{s-1}\) 在 \(\operatorname{Re}s>\tfrac12\) 上全纯。由于 \(\int_1^\infty(\psi(x)-x)x^{-s-1}\,dx=-\frac{\zeta'(s)}{s\,\zeta(s)}-\frac1{s-1}\)，这又把它与误差 \(\psi(x)-x\) 的大小联系起来（[[rh-and-prime-error]]）。
 
-证明路线用的是乘以 \(\frac1{s(s-1)}\) 之后的对数导数。[[smoothed-chebyshev-functions|平滑 Chebyshev 函数]] \(G\) 的 Mellin 变换是
+命题 1 与命题 2 给出单侧判据所依赖的两个公式；判据的其他输入是 \(\operatorname{Re}s\ge1\) 上的非零性、Landau 引理与 \(d\) 的选取（[[one-sided-criterion]]）。对模 \(q\) 的特征 \(\psi\)，令 \(E_\psi=L(s,\psi)\)（\(\psi\) 非主）或 \(E_\psi=(s-1)L(s,\psi)\)（\(\psi\) 为主特征），\(\chi_d\) 是模素数 \(d\) 的 Legendre 符号。判据的函数
 \[
-F(s)=-\frac{\zeta'}{\zeta}(s)\frac1{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1},
+G_q(s)=\frac1{\varphi(q)}\Bigl(\sum_{\psi\bmod q}\Bigl(\frac{E'_{\psi\chi_d}}{E_{\psi\chi_d}}(s)-\frac{E'_\psi}{E_\psi}(s)\Bigr)-1\Bigr)
 \]
-命题 2 的展开式与 \(\frac1{s(s-1)}=\frac1{s-1}-1+O(s-1)\) 使它在 \(s=1\) 处全纯；对非主特征，\(-\frac{L'}{L}(s,\chi)\frac1{s(s-1)}+\frac{L'}{L}(1,\chi)\frac1{s-1}\) 由命题 3 在 \(s=1\) 处全纯（[[mellin-transform-chebyshev]]）。在 \(m\) 阶零点 \(\rho\) 处留数是 \(-m/\bigl(\rho(\rho-1)\bigr)\)，于是在实零点 \(\beta\in(0,1)\) 处留数是 \(m/\bigl(\beta(1-\beta)\bigr)>0\)（[[windowed-landau-criterion]]）。极点恰在零点处、都是单极点、实极点处留数为正，这正是 [[windowed-landau-criterion]] 所要的全部极点信息。选取辅助素数时（[宿主域与辅助素数](#/book/part-host)），\(G_\chi\) 的线性项 \(\frac{L'}{L}(1,\chi)x\) 的大小要单独估计（[[tail-and-log-derivative]]），所用的文献输入把 \(\frac{L'}{L}(1,\chi)\) 与零点和 \(\sum_\rho1/(1-\rho)\) 相比较（[[lit-hecke-tate-functional-equation]]）。
+由命题 1 给出素数和的 Dirichlet 级数（判据的引理 4），由命题 2 在每个点 \(\rho\) 处的留数是 \(\varphi(q)^{-1}\sum_\psi(\operatorname{ord}_\rho E_{\psi\chi_d}-\operatorname{ord}_\rho E_\psi)\)（判据的命题 7）。\(L(s,\psi)\) 的零点与扭 \(L(s,\psi\chi_d)\) 的零点在这里符号相反，这就是判据需要选取 \(d\) 的原因（[[choice-of-d]]）。在 \(\operatorname{Re}s=1\) 附近，余项的素数定理还用到 \(|E'_\chi/E_\chi|\le2(\log|s|)^{25}\) 这样的界（[[one-sided-bound]]，定理 4）。
 
 ## 常见误区
 
@@ -82,5 +82,6 @@ F(s)=-\frac{\zeta'}{\zeta}(s)\frac1{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1}
 
 - Davenport 2000：对数导数与零点处的留数、\(\zeta'(0)/\zeta(0)=\log2\pi\)、3–4–1 不等式与零点区域。
 - Apostol 1976：\(\Lambda*1=\log\) 与对数导数的级数表示。
-- paper-adriazola-route §2.1，式 (2.3)–(2.5)（\(G\) 与 \(G_\chi\) 的 Mellin 变换、\(s=1\) 处的展开、零点处的留数）；§2.4，Corollary 2.5（实零点处的留数为正）；§8.7（尾项与 \(L'/L(1,\chi)\)）。
+- Liu，*The Rhythm of Primes*，定义 4.1、引理 4.4、引理 4.7 与命题 4.9（第 15–18 页），定理 6.3（第 22 页）。
+- Lean，commit `72fead10`：`New.LSeriesHasSum_mul_vonMangoldt`、`New.tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt`（`Lib/Analytic/EntireLFunction.lean`）；`New.logDerivMean`（`New/Reduction/Zeros/PrimeError.lean`）；`New.eventually_norm_logDeriv_entireL_le`（`Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean`）。
 - 数值：\(\zeta'/\zeta\) 与 \(L'/L(1,\chi_{-4})\) 用 mpmath 计算，部分和由筛法直接累加。

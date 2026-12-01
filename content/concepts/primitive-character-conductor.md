@@ -51,9 +51,7 @@ P(N)=\sum_{d\mid N}\mu(N/d)\,\varphi(d).
 
 ## 在本问题中的作用
 
-证明路线声称证明的陈述 (ZF) 只涉及本原特征：对每个本原特征 \(\psi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\psi)\neq0\)，其中 \(\psi=\mathbf 1_1\) 时除去极点 \(s=1\)（[[endgame-reduction]]）。经过 \(\chi\mapsto\chi^*\) 与 Euler 因子的比较，它推出对一切特征的同一陈述，其中主特征 \(\mathbf 1_N\) 除去 \(s=1\)（[[endgame-reduction]]）。两边的例外能对上，用的正是第三条：\(\chi\neq\mathbf 1_N\) 时 \(\chi^*\neq\mathbf 1_1\)。
-
-末端推导用函数方程把带内的零点从 \(L(s,\psi)\) 反射到 \(L(1-s,\bar\psi)\)，这要求 \(\bar\psi\) 也是本原的，这就是第四条（[[endgame-reduction]]）。
+每个特征都由一个本原特征诱导，主线在三处用到这一点。从 (S2) 推出临界线上的陈述时，\(L(s,\chi)\) 在临界带中的零点是诱导 \(\chi\) 的本原特征 \(\psi\) 的 \(L(s,\psi)\) 的零点；\(\psi\) 的函数方程（只对本原特征陈述）把它反射为 \(L(1-s,\bar\psi)\) 的零点，而由第四条，\(\bar\psi\) 也是本原的（[[endgame-reduction]] 的引理 4 与命题 6）。在[[choice-of-d]]中，命题 4 是对本原特征证明的，扭由第五条成为本原特征：若 \(\psi\) 是模 \(M\) 的本原特征，素数 \(d\nmid M\)，则 \(\psi\chi_d\) 是模 \(Md\) 的本原特征（那里的引理 7）；[[polya-vinogradov|Pólya–Vinogradov 不等式]]也是先对本原特征证明。在[[sizes-of-data]]中，模 \(2^j\)（\(j\ge3\)）的本原特征个数 \(P(2^j)=2^{j-2}\) 与导子–判别式公式一起给出 \(\mathbb Q(\zeta_{2^u})\) 的根判别式 \(2^{u-1}\)。
 
 ## 常见误区
 
@@ -65,3 +63,4 @@ P(N)=\sum_{d\mid N}\mu(N/d)\,\varphi(d).
 
 - Davenport 2000：本原特征与导子。
 - Montgomery–Vaughan 2007：本原特征的个数与导子的性质。
+- Lean，commit `72fead10`：`Lib/Analytic/ZeroSymmetry.lean` 中的 `New.exists_isPrimitive_changeLevel_eq`；`Lib/Analytic/QuadraticTwist.lean` 中的 `New.isPrimitive_quadTwist`；`Lib/Analytic/PolyaVinogradov.lean` 中的 `New.norm_sum_le_of_isPrimitive` 与 `New.polya_vinogradov`；Mathlib 的 `DirichletCharacter.conductor_inv`（\(\bar\psi\) 本原）。

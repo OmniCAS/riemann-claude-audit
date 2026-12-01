@@ -37,12 +37,12 @@ b_k=\frac{1}{k!}\int_{[0,\infty)}u^ke^{-\sigma u}\,d\mu(u)\ge0.
 
 ## 在本问题中的作用
 
-对[[smoothed-chebyshev-functions|平滑误差]] \(G(x)\)，若 \(G(x)\le Cx^\theta\) 对所有充分大的 \(x\) 成立，且 \(0<\theta<1\)，可把定理用于最终非负的 \(Ce^{\theta u}-G(e^u)\)。其变换等于 \(C/(s-\theta)\) 减去 \(G\) 的变换。若收敛横坐标大于 \(\theta\)，那么它必须是这个差的一个实极点。这样的极点只能来自 \(G\) 的变换，留数在取差后为负，因而差沿实轴从右侧趋近时趋于负无穷。去掉有限初段只改变一个整函数，而非负函数的积分不可能出现这样的发散。因此积分在 \(\operatorname{Re}s>\theta\) 内全纯，那里也就没有来自 \(\zeta\) 零点的极点，见[[non-windowed-criterion]]。
+这是 [[one-sided-criterion]] 的核心工具。那里的引理 8 是本定理的 Laplace 变换形式（[[laplace-transform]]），命题 9 是它的单侧形式：设误差项 \(E\) 满足 \(E(v)\le e^{(\beta-1)v}\)（\(v\) 充分大），它的变换 \(\Phi\) 在 \(\operatorname{Re}s>0\) 上至多只有单极点，并且在实点 \(x>\beta\) 处的留数都 \(\ge0\)，则 \(\Phi\) 在 \(\operatorname{Re}s>\beta\) 上全纯。证明把本定理用于非负密度 \(Ke^{\beta v}-E(v)e^v\)：若收敛横坐标 \(a\) 大于 \(\beta\)，本定理要求 \(a\) 是奇点，而留数非负与密度非负合起来迫使变换在 \(a\) 处全纯，矛盾。
 
-在这个论证中，初始半平面的收敛由 \(G(x)=O(x)\) 保证。若收敛横坐标为负无穷，积分直接给出整函数，也立即得到所需的全纯性。
-
-[证明路线](#/book/part-statement)的[[windowed-landau-criterion|窗口判据]]从一列区间上的上界出发。单调收敛论证需要整段尾部非负。在窗口情形，起作用的是个别高阶系数，这些系数的积分核集中在窗口附近，而极点提供可与积分上界比较的下界。
+用到 \(E(v)=R_q(e^v)\) 上，实点 \(x\in(\beta,1)\) 处的留数是模 \(q\) 的 \(L(s,\psi)\) 在 \(x\) 处零点阶数之和减去扭 \(L(s,\psi\chi_d)\) 的，再除以正数 \(\varphi(q)x(1-x)\)。前一部分的符号总是对的；扭的零点符号相反，判据靠 \(d\) 的选取在给定的矩形中避开它们（[[choice-of-d]]）。所以这里不需要关于实零点的任何假设，而经典的单侧判据需要。
 
 ## 出处
 
-Landau 1905，*Über einen Satz von Tschebyschef*，非负函数积分的奇点定理。Widder 1941，*The Laplace Transform*，积分形式。Montgomery–Vaughan 2007，*Multiplicative Number Theory I*，非负系数级数及实特征的不消失。paper-adriazola-route §2.3，经典论证与窗口论证的关系。
+- Landau 1905，*Über einen Satz von Tschebyschef*：非负函数积分的奇点定理。Widder 1941，*The Laplace Transform*：积分形式。Montgomery–Vaughan 2007，*Multiplicative Number Theory I*，引理 15.1 与 §15.1：非负系数级数，以及单侧判据的经典形式。
+- Liu，*The Rhythm of Primes*，引理 5.1–5.4 与命题 5.5（第 19–20 页）。
+- Lean，commit `72fead10`：`Lib/Analytic/Landau.lean`，其中 `New.exists_Ioi_subset_integrableExpSet_of_analyticAt` 是 Landau 引理，`New.IsPolar.landau` 是命题 9。文件头把它归为已知结果，出处是 Montgomery–Vaughan 引理 15.1（Widder，第二章定理 5b）。

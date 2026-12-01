@@ -1,0 +1,629 @@
+# The statement graph of chapters 11–25 (#/statement-graph, src/statement-graph.js): the
+# mathematical statements of the proof as the book explains it, and which statement is used in the
+# proof of which. A node is a statement, not a page. English texts are in
+# content/en/statement-graph.yaml, by id; scripts/statement-graph.test.mjs checks both files.
+#
+# Fields of a node:
+#   id:        stable identifier (the route #/statement-graph?node=<id>).
+#   title:     short name (zh), at most about fourteen characters; it is the label in the graph.
+#   statement: the exact statement, one or two sentences, formulas in \( \).
+#   status:    one of the seven statuses (src/status-info.js), from the page that proves it: how far
+#              the book explains the passage from the statements the node uses to the node itself.
+#   step:      (optional) the status of that passage when it differs from the status of the
+#              statement: the final statements are open conjectures (status conjecture) that the
+#              route derives by a complete argument from the statements above them (step proof).
+#   page, ref: the concept page where the statement is stated or proved, and its label there.
+#   see:       (optional) further concept pages.
+#   lean:      Lean declarations of grh/src at lsernau/grh-lean@72fead10, name: path:line.
+#   mathlib:   (optional) Mathlib declarations used for the statement.
+#   liu:       keys of rows of content/liu-anchors.json (Liu, The Rhythm of Primes).
+#   uses:      the nodes used in the proof of this node (edges X -> this node).
+#   models:    (optional) nodes that are a model or a special case of this node, not used in its
+#              proof (dashed edges).
+#   note:      (optional) where the code proves the statement another way than the page.
+# Edges. An edge X -> Y means that the proof of Y, on Y's page or (for Theorems A and C) in the code,
+# uses the statement X. A node with no `uses` has no edge into it. Such a node is a classical result,
+# or a result proved on its page from facts that are not nodes of the graph (landau,
+# gamma-euler-level, product-formula, colength, sparse-places), or Theorem B. Theorems A, B and C have
+# status statement: the book states them in these chapters, the code proves them, and the later parts
+# have so far read only their statements. The edges into theorem-a and theorem-c name the statements of
+# the graph in whose terms they are formulated and which their proofs in the code use.
+# A classical node may have edges into it (polya-vinogradov, theta-series, pnt-remainders): they name
+# the statements of the graph that the page's proof of the classical result uses, in the form the
+# route needs. The colour of such a node stays classical, because the result is in the literature;
+# it does not depend on the statuses of the nodes above it.
+
+intro: >-
+  第 11–25 章讲的证明，拆成一条条数学陈述：箭头从被用到的陈述指向用到它的陈述。颜色是本书对“由上游推出这一条”讲到的程度；一条陈述的可靠程度不超过它上游最弱的一步。定理 A、B、C 在这几章只给出陈述：代码证明它们；后面各部分目前只读了陈述。经典结果的颜色不随上游变化：指向它的箭头只说明书中给出的证明用到了哪些陈述。
+
+nodes:
+# ------------------------------------------------------------------ classical inputs
+- id: nonvanishing-re-one
+  title: 在\(\operatorname{Re}s=1\)上不为零
+  statement: >-
+    设\(\chi\)是模\(N\)的 Dirichlet 特征，\(\operatorname{Re}s\ge1\)。若\(\chi\)不是主特征或\(s\ne1\)，则\(L(s,\chi)\ne0\)。
+  status: classical
+  page: l-nonvanishing-re-one
+  ref: 定理
+  see: [zeta-nonvanishing-re-one]
+  lean: {}
+  mathlib: [DirichletCharacter.LFunction_ne_zero_of_one_le_re]
+  liu: []
+
+- id: dirichlet-divergence
+  title: Dirichlet 定理
+  statement: >-
+    设\(\gcd(a,q)=1\)。当\(\sigma\to1^+\)时\(\sum_{p\equiv a\bmod q}p^{-\sigma}=\varphi(q)^{-1}\log\frac1{\sigma-1}+O_q(1)\)；特别地，\(\sum_{p\equiv a\bmod q}\log p/p\)发散。
+  status: classical
+  page: dirichlet-theorem-primes-ap
+  ref: 陈述
+  lean: {}
+  mathlib: [ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div]
+  liu: []
+
+- id: quadratic-reciprocity
+  title: 二次互反律
+  statement: >-
+    对不同的奇素数\(p,q\)，\((p/q)(q/p)=(-1)^{\frac{p-1}2\cdot\frac{q-1}2}\)，并且\((-1/p)=(-1)^{(p-1)/2}\)，\((2/p)=(-1)^{(p^2-1)/8}\)；对 Jacobi 符号同样成立。
+  status: classical
+  page: quadratic-reciprocity
+  ref: 定理
+  see: [legendre-jacobi-symbol]
+  lean: {}
+  mathlib: [jacobiSym.quadratic_reciprocity', legendreSym.at_two]
+  liu: []
+
+- id: three-lines
+  title: 三线定理
+  statement: >-
+    设\(F\)在开带形\(a<\operatorname{Re}z<b\)上全纯，在其闭包上连续有界，在\(\operatorname{Re}z=a\)上\(|F|\le M_0\)，在\(\operatorname{Re}z=b\)上\(|F|\le M_1\)。则当\(\operatorname{Re}z=(1-\lambda)a+\lambda b\)，\(0\le\lambda\le1\)时，\(|F(z)|\le M_0^{1-\lambda}M_1^{\lambda}\)。
+  status: classical
+  page: choice-of-d
+  ref: 命题 4 的证明
+  lean: {}
+  mathlib: ["HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'"]
+  liu: []
+
+- id: gauss-sum
+  title: Gauss 和的模
+  statement: >-
+    设\(\chi\)是模\(q\)的本原特征，\(\tau(\chi)=\sum_{a\bmod q}\chi(a)e(a/q)\)。则对每个整数\(k\)，\(\sum_{a\bmod q}\chi(a)e(ak/q)=\overline\chi(k)\tau(\chi)\)，并且\(|\tau(\chi)|=\sqrt q\)。
+  status: classical
+  page: polya-vinogradov
+  ref: 引理 2
+  lean:
+    New.norm_gaussSum_of_isPrimitive: Lib/Analytic/PolyaVinogradov.lean:29
+  liu: [lemma b.9]
+
+- id: polya-vinogradov
+  title: Pólya–Vinogradov 不等式
+  statement: >-
+    设\(\chi\)是模\(q\)的非主 Dirichlet 特征。则对每个整数\(X\ge0\)，\(\bigl|\sum_{1\le v\le X}\chi(v)\bigr|\le2\sqrt q\,(1+\log q)\)。
+  status: classical
+  page: polya-vinogradov
+  ref: 定理 1
+  lean:
+    New.polya_vinogradov: Lib/Analytic/PolyaVinogradov.lean:182
+  liu: [lemma b.9]
+  uses: [gauss-sum]
+
+- id: theta-series
+  title: 特征的 theta 级数
+  statement: >-
+    设\(\chi\)是模\(q\)的非主特征，奇偶性为\(j\)，\(\theta_\chi(u)=u^{1/2}\sum_{n\ge1}\chi(n)(nu)^je^{-\pi n^2u^2}\)。当\(\operatorname{Re}s>0\)时\(\int_0^\infty\theta_\chi(u)u^{s-1/2}\frac{du}u=\Gamma_j(s)L(s,\chi)\)；若\(\chi\)本原，则\(|\theta_\chi(1/(qt))|=|\theta_\chi(t)|\)，从而\(\int_0^\infty|\theta_\chi|\frac{du}u=2\int_{q^{-1/2}}^\infty|\theta_\chi|\frac{du}u\)。
+  status: classical
+  page: dirichlet-theta-series
+  ref: 定理 1
+  lean:
+    New.hasMellin_thetaSeries_char: Lib/Analytic/DirichletTheta.lean:466
+    New.norm_thetaSeries_inv: Lib/Analytic/DirichletTheta.lean:399
+    New.integral_norm_thetaSeries_div: Lib/Analytic/DirichletTheta.lean:491
+    New.mellin_thetaSeries_moebius: Lib/Analytic/DirichletTheta.lean:243
+  liu: [lemma b.10]
+  uses: [gauss-sum]
+
+- id: functional-equation
+  title: 函数方程
+  statement: >-
+    设\(\psi\)是模\(M\)的本原特征，奇偶性为\(\mathfrak a\)，\(\Lambda(s,\psi)=\Gamma_{\mathbb R}(s+\mathfrak a)L(s,\psi)\)。则\(\Lambda(1-s,\psi)=\varepsilon(\psi)M^{s-1/2}\Lambda(s,\overline\psi)\)，\(|\varepsilon(\psi)|=1\)；\(M>1\)时\(\Lambda\)是整函数，\(M=1\)时只在\(s=0,1\)有单极点。
+  status: classical
+  page: endgame-reduction
+  ref: 定理 5
+  see: [functional-equation-dirichlet, completed-zeta]
+  lean: {}
+  mathlib: [DirichletCharacter.IsPrimitive.completedLFunction_one_sub, DirichletCharacter.rootNumber, completedRiemannZeta_one_sub]
+  liu: []
+
+- id: pnt-remainders
+  title: 余项的素数定理
+  statement: >-
+    设\(d\)是不整除\(q\)的奇素数。对每个整数\(B\ge0\)，当\(y\)充分大时\(|R_q(y)|\le(\log y)^{-B}\)；特别地\(R_q(y)\to0\)。余项缓变：当\(1\le y\le z\)时\(|R_q(z)-R_q(y)|\le13(z-y)/y\)，所以\(y\ge2\)时\(R_q(y)\le R_q(\lfloor y\rfloor)+26/y\)。
+  status: classical
+  page: one-sided-bound
+  ref: 定理 4
+  see: [pnt-arithmetic-progressions, zero-free-region-dirichlet]
+  lean:
+    New.eventually_abs_primeRemainder_le: New/Reduction/Zeros/PrimeNumberTheorem.lean:217
+    New.eventually_abs_le_inv_pow_of_transform: Lib/Analytic/PrimeNumberTheorem/Tauberian.lean:319
+    New.abs_primeRemainder_sub_le: New/Reduction/Zeros/PrimeNumberTheorem.lean:116
+    New.primeRemainder_sub_primeRemainder_floor_le: New/Reduction/OneSidedBound.lean:159
+  liu: [lemma 6.4, theorem 6.5, theorem 6.6, corollary 6.2]
+  uses: [transform]
+
+- id: siegel-walfisz
+  title: Siegel–Walfisz 定理
+  statement: >-
+    对每个\(A>0\)有\(c_A>0\)，使得对\(x\ge3\)、\(1\le q\le(\log x)^A\)与\(\gcd(a,q)=1\)一致地有\(\psi(x;q,a)=x/\varphi(q)+O_A\bigl(xe^{-c_A\sqrt{\log x}}\bigr)\)。
+  status: classical
+  page: siegel-walfisz
+  ref: 陈述
+  lean: {}
+  liu: []
+
+- id: minkowski
+  title: Minkowski 界
+  statement: >-
+    \(n\)次数域\(F\)（有\(r_2\)个复位）的每个理想类都含一个整理想\(\mathfrak a\)，满足\(N\mathfrak a\le(4/\pi)^{r_2}\frac{n!}{n^n}\sqrt{|d_F|}\)。
+  status: classical
+  page: minkowski-convex-body
+  ref: 推论 3
+  lean:
+    New.minkowski_bound_le_two_pow_mul_discr: Lib/General/NumberTheory/SUnitsAndClassNumber.lean:227
+    New.classNumber_le: Lib/General/NumberTheory/SUnitsAndClassNumber.lean:246
+  liu: []
+
+- id: hadamard
+  title: Hadamard 与 Fischer 不等式
+  statement: >-
+    对半正定 Hermite 矩阵\(A=\begin{pmatrix}P&B\\B^*&Q\end{pmatrix}\)，\(\det A\le\det P\det Q\)，\(\det A\le\prod_ia_{ii}\)，分块同阶时\(|\det B|^2\le\det P\det Q\)。因此\(n\)个平方长都不超过\(e^\mu\)的向量，其 Gram 行列式不超过\(e^{n\mu}\)。
+  status: classical
+  page: hadamard-inequality
+  ref: 定理 1、推论 2
+  see: [gram-determinant-squeeze]
+  lean:
+    New.hadamard_det_inequality: Lib/General/LinearAlgebra/MinorProducts.lean:278
+    New.fischer_det_inequality: Lib/General/LinearAlgebra/MinorProducts.lean:246
+    New.norm_det_sq_le_of_posSemidef: Lib/General/LinearAlgebra/HermitianMatrices.lean:50
+    New.norm_det_formGram_le: Lib/General/LinearAlgebra/GramDeterminant.lean:116
+    New.TwistedLattice.covolumeLe_of_normSqAt_le: New/Reduction/Lattices/TwistedLattice.lean:317
+  liu: [lemma 7.10, lemma 7.11]
+
+- id: chebyshev
+  title: Chebyshev 估计的整除证明
+  statement: >-
+    \((n,2n]\)中的素数之积整除\(\binom{2n}n<4^n\)，所以\(\theta(2n)-\theta(n)<n\log4\)；\(d_{2n-1}^{\,n}\det H_n\)是正整数而\(\det H_n\le4^{-(n-1)^2}\)，所以\(\psi(2n-1)\ge\frac{(n-1)^2}n\log4\)。
+  status: classical
+  page: chebyshev-erdos-divisibility
+  ref: 定理 1
+  lean: {}
+  liu: []
+
+- id: stepanov
+  title: Stepanov 的点数估计
+  statement: >-
+    设\(p\)是奇素数，\(f\in\mathbb F_p[X]\)的次数\(d\ge1\)且不形如\(ah^2\)。若\(p\ge16d^2\)，则\(y^2=f(x)\)的解数\(N\)满足\(|N-p|<3(d+1)\sqrt p+d\)。
+  status: classical
+  page: stepanov-method
+  ref: 定理 1
+  lean: {}
+  liu: []
+
+# ------------------------------------------------------------------ the reduction (chapters 14–17)
+- id: transform
+  title: 余项的变换与留数
+  statement: >-
+    当\(\operatorname{Re}s>2\)时\(\int_1^\infty R_q(y)y^{-s}dy=\Phi(s)=\frac{G_q(s)/s-c_q}{s-1}\)。\(\Phi\)在\(\mathbb C\)上亚纯、在\(s=1\)处全纯；在\(\operatorname{Re}\rho>0\)、\(\rho\ne1\)处至多有单极点，留数为\(r_q(\rho)=\frac{1}{\varphi(q)\rho(1-\rho)}\sum_{\psi\bmod q}\bigl(\operatorname{ord}_\rho E_\psi-\operatorname{ord}_\rho E_{\psi\chi_d}\bigr)\)。
+  status: proof
+  page: one-sided-criterion
+  ref: 引理 4–6、命题 7
+  lean:
+    New.LSeries_lambdaKResidueClass_eq_add_logDerivMean: New/Reduction/Zeros/PrimeError.lean:263
+    New.integral_primeRemainder: New/Reduction/Zeros/PrimeError.lean:293
+    New.isPolar_primeRemainder: New/Reduction/Zeros/PrimeError.lean:414
+  liu: [lemma 4.4, lemma 4.5, lemma 4.6, proposition 4.9]
+  uses: [nonvanishing-re-one]
+
+- id: landau
+  title: 单侧形式的 Landau 引理
+  statement: >-
+    设\(|E(v)|\le Ce^v\)，\(\Phi(s)=\int_0^\infty E(v)e^{(1-s)v}dv\)延拓为\(\operatorname{Re}s>0\)上至多有单极点的亚纯函数，留数为\(r\)。若对实数\(x>\beta\)有\(r(x)\ge0\)，且\(v\)充分大时\(E(v)\le e^{(\beta-1)v}\)，则\(\Phi\)在\(\operatorname{Re}s>\beta\)上全纯。
+  status: proof
+  page: one-sided-criterion
+  ref: 引理 8、命题 9
+  see: [landau-nonnegative-coefficients]
+  lean:
+    New.IsPolar.landau: Lib/Analytic/Landau.lean:217
+  liu: [lemma 5.3, proposition 5.5]
+
+- id: zero-forces-j
+  title: 零点使 theta 积分变大
+  statement: >-
+    设\(\delta>0\)，\(H\ge0\)，\(j\in\{0,1\}\)。当\(T\)充分大时：若\(\chi\ne1\)本原、导子\(q\le T^2\)、奇偶性为\(j\)，且\(L(s,\chi)\)在\(\operatorname{Re}s\ge\tfrac12+9\delta\)、\(|\operatorname{Im}s|\le H\)中有零点，则\(J(\chi,T)=\int_{1/T}^\infty(|\theta_\chi|+|\theta_{\chi\mu}|)\frac{du}u>T^{2\delta}\)。
+  status: proof
+  page: choice-of-d
+  ref: 引理 3、命题 4
+  see: [mollifier-method]
+  lean:
+    New.norm_mul_mollifier_sub_le: Lib/Analytic/QuadraticTwist.lean:141
+    New.norm_gaussianMellin_mul_LFunction_le: Lib/Analytic/QuadraticTwist.lean:180
+    New.three_lines_bound_of_LFunction_eq_zero: Lib/Analytic/QuadraticTwist.lean:206
+    New.eventually_rpow_lt_thetaTailIntegral: Lib/Analytic/QuadraticTwist.lean:275
+  liu: [lemma b.11, proposition b.12]
+  uses: [theta-series, three-lines, gamma-euler-level, nonvanishing-re-one]
+
+- id: mean-value
+  title: 二次族上的均值
+  statement: >-
+    设\(\delta>0\)，\(|\alpha_n|\le1\)，\(c_v(n)=\alpha_n(-v/n^\circ)\)（\(n^\circ\)是\(n\)的奇部分）。则对\(T>0\)、\(u\ge1/T\)有\(\sum_{v\le T^2}|\theta_{c_v}(u)|^2\le CT^2u^{-2\delta}\)，从而\(\sum_{v\le T^2}J(c_v,T)\le C'T^{2+\delta}\)。
+  status: proof
+  page: choice-of-d
+  ref: 定理 5、推论 6
+  see: [quadratic-twist-families]
+  lean:
+    New.sum_sq_thetaSeries_jacobiSym_le: Lib/Analytic/QuadraticTwist.lean:536
+    New.sum_thetaTailIntegral_le: Lib/Analytic/QuadraticTwist.lean:615
+  liu: [theorem b.14, corollary b.15]
+  uses: [polya-vinogradov]
+
+- id: zero-density
+  title: 二次扭的零点密度
+  statement: >-
+    设\(N\ge1\)，\(H\ge0\)，\(a\)是模\(N\)的可逆类，其中的素数都\(\equiv7\pmod8\)且不整除\(N\)；\(\beta=\tfrac12+9\delta\)。使某个\(L(s,\xi\chi_d)\)（\(\xi\bmod N\)）在\(\operatorname{Re}s\ge\beta\)、\(|\operatorname{Im}s|\le H\)中有零点的素数\(d\le X\)、\(d\equiv a\pmod N\)至多有\(O(X^{1-\delta/2})\)个。
+  status: proof
+  page: choice-of-d
+  ref: 定理 2、引理 7
+  lean:
+    New.zero_density_quadTwist: Lib/Analytic/QuadraticTwist.lean:732
+    New.exists_card_zero_quadTwist_le: Lib/Analytic/QuadraticTwist.lean:679
+    New.legendreSym_eq_jacobiSym_ordCompl: Lib/Analytic/QuadraticTwist.lean:628
+    New.isPrimitive_quadTwist: Lib/Analytic/QuadraticTwist.lean:644
+  liu: [section b.6, lemma b.13]
+  uses: [zero-forces-j, mean-value, quadratic-reciprocity, gamma-euler-level]
+
+- id: choice-of-d
+  title: \(d\)的选取
+  statement: >-
+    设\(N\ge1\)，\(\beta>\tfrac12\)，\(H\ge0\)，\(a\)是模\(N\)的可逆类，其中的素数都\(\equiv7\pmod8\)且不整除\(N\)。则存在素数\(d\equiv a\pmod N\)，使对每个模\(N\)的特征\(\xi\)与每个满足\(\operatorname{Re}s\ge\beta\)、\(|\operatorname{Im}s|\le H\)的\(s\)，\(L(s,\xi\chi_d)\ne0\)。
+  status: proof
+  page: choice-of-d
+  ref: 定理 1
+  lean:
+    New.exists_entireL_quadTwist_ne_zero: Lib/Analytic/QuadraticTwist.lean:796
+  liu: [theorem 5.6]
+  uses: [zero-density, dirichlet-divergence]
+
+- id: criterion
+  title: 单侧判据
+  statement: >-
+    设\(8\mid q_0\)，\(d_0\equiv7\pmod8\)与\(q_0\)互素，\(\beta>\tfrac12\)。若对每个素数\(d\equiv d_0\pmod{q_0}\)，当\(x\)充分大时\(R_{q_0}(x)\le x^{\beta-1}\)，则对每个模\(q_0\)的特征\(\psi\)与每个\(\rho\ne1\)、\(\operatorname{Re}\rho>\beta\)，\(L(\rho,\psi)\ne0\)。
+  status: proof
+  page: one-sided-criterion
+  ref: 定理 1
+  lean:
+    New.LFunction_ne_zero_of_primeRemainder_le: New/Reduction/Zeros/Criterion.lean:37
+  liu: [theorem 5.7]
+  uses: [transform, landau, choice-of-d]
+
+- id: gamma-euler-level
+  title: Gamma 因子、Euler 因子与换级
+  statement: >-
+    \(\operatorname{Re}s>0\)时\(\Gamma_{\mathbb R}(s+\mathfrak a)\)有限且非零；\(\operatorname{Re}s\ne0\)时\(1-\chi(p)p^{-s}\ne0\)；若模\(N\)的\(\chi\)由模\(M\)的本原特征\(\psi\)诱导，且\(\psi\)非平凡或\(s\ne1\)，则\(L(s,\chi)=L(s,\psi)\prod_{p\mid N}(1-\psi(p)p^{-s})\)，并且\(\chi\)与\(\psi\)奇偶性相同。
+  status: proof
+  page: endgame-reduction
+  ref: 引理 2–4
+  see: [l-function-imprimitive-factors]
+  lean:
+    New.prod_euler_factor_ne_zero: Lib/Analytic/ZeroSymmetry.lean:24
+    New.exists_isPrimitive_changeLevel_eq: Lib/Analytic/ZeroSymmetry.lean:42
+    New.gammaFactor_changeLevel: Lib/Analytic/ZeroSymmetry.lean:49
+  mathlib: [DirichletCharacter.LFunction_changeLevel, Complex.Gammaℝ_ne_zero_of_re_pos]
+  liu: [lemma b.16]
+
+- id: symmetry-of-zeros
+  title: 零点的对称
+  statement: >-
+    设模\(N\)的特征\(\chi\)奇偶性为\(\mathfrak a\)，\(L(s,\chi)=0\)，\(\operatorname{Re}s\ne0\)，\(s\ne1\)。则\(s\)是\(\Gamma_{\mathbb R}(s+\mathfrak a)\)的极点，或\(L(1-s,\overline\chi)=0\)。
+  status: proof
+  page: endgame-reduction
+  ref: 命题 6
+  lean:
+    New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero: Lib/Analytic/ZeroSymmetry.lean:61
+  liu: [proposition b.17]
+  uses: [functional-equation, gamma-euler-level]
+
+# ------------------------------------------------------------------ lattices and the main inequality (chapters 12, 19–25)
+- id: gram-squeeze
+  title: Gram 行列式的两边
+  statement: >-
+    设\(v_1,\dots,v_n\in F^N\)线性无关（\(F\subset\mathbb C\)为数域，复共轭保持\(F\)并与它的每个嵌入交换；\(G\in M_N(\mathbb Z)\)对称正定）。若对一切\(i,\sigma\)有\(\langle\sigma v_i,\sigma v_i\rangle\le e^\beta\)，则这族的协体积至多为\(n\beta\)；若协体积至多为\(c\)、指标至多为\(\delta\)，则\(c+2\delta\ge0\)。
+  status: proof
+  page: gram-determinant-squeeze
+  ref: 定理 1、推论 2
+  lean:
+    New.TwistedLattice.covolumeLe_of_normSqAt_le: New/Reduction/Lattices/TwistedLattice.lean:317
+    New.TwistedLattice.norm_det_mul_det_gram_le_one: New/Reduction/Lattices/TwistedLattice.lean:375
+    New.TwistedLattice.covolume_add_index_nonneg: New/Reduction/Lattices/TwistedLattice.lean:477
+  liu: [lemma 7.10, lemma 7.12]
+  uses: [hadamard]
+  models: [chebyshev]
+
+- id: product-formula
+  title: 高度的乘积公式
+  statement: >-
+    若常数族\(1\)的高度至多为\(c\)，则\(c\ge0\)。因此若\(z\in\mathbb C^\times\)的高度至多为\(c\)，且对\(\mathbb C\)的每个自同构\(\sigma\)有\(|\sigma(z)|\le e^{c'}\)，则\(-c\le c'\)。
+  status: proof
+  page: product-formula
+  ref: 定理 5、推论 6
+  lean:
+    New.HeightLe.nonneg_of_one: New/Reduction/Lattices/Heights.lean:191
+    New.HeightLe.neg_le_of_norm_map_le: New/Reduction/Lattices/Heights.lean:225
+    New.log_product_formula: New/Reduction/Lattices/Heights.lean:53
+    New.exists_ringEquiv_extend: Lib/General/Geometry/GaloisCovers.lean:65
+  liu: [lemma 7.3, proposition 7.4]
+
+- id: colength
+  title: 余长与指标
+  statement: >-
+    余长可以复合，并沿线性映射传递；若在每个素位\(\iota\mid\ell\)，族\(y\)落在一个模中，其中整向量的余长整除\(\ell^j\)，\(j\le\delta_\ell\)，且\(\sum_\ell\delta_\ell\log\ell\le\delta\)，则\(y\)的指标至多为\(\delta\)；来自\(|\Sigma|\)个这样的集合的族，指标至多为\(|\Sigma|\delta\)。
+  status: proof
+  page: colength
+  ref: 引理 3、定理 4
+  see: [twist-for-each-prime]
+  lean:
+    New.ColengthDvd.trans: New/Reduction/Lattices/Colength.lean:49
+    New.ColengthDvd.comap: New/Reduction/Lattices/Colength.lean:64
+    New.ColengthDvd.map: New/Reduction/Lattices/Colength.lean:74
+    New.TwistedLattice.indexLe_of_colengthDvd: New/Reduction/Lattices/TwistedLattice.lean:188
+    New.TwistedLattice.indexLe_card_mul: New/Reduction/Lattices/TwistedLattice.lean:220
+  liu: [lemma 7.6, lemma 7.9]
+
+- id: twist-theorem
+  title: 每个素数一个扭
+  statement: >-
+    设\(L\)是\(V\)上的扭转格，每个\(\Theta_\xi\)单射，\(y_1,\dots,y_n,z_1,\dots,z_{n'}\)是\(V\)的基，每个素位\(\iota\)取一个在其素数处允许的扭\(\xi_\iota\)，\(\gamma(\xi)\ne0\)使\(\gamma(\xi)\Theta_\xi z_i\)整。若\(y\)的协体积\(\le c\)、指标\(\le\delta\)，\(\|\Theta_1z_i\|_\sigma^2\le e^{b_{\mathrm{short}}}\)，\(h(|\gamma(\xi_\iota)|^{-2})\le b_{\mathrm{den}}\)，\(h(Z(1)/Z(\xi_\iota))\le b_{\mathrm{vol}}\)，则\(c+2\delta+n'(b_{\mathrm{short}}+b_{\mathrm{den}})+b_{\mathrm{vol}}\ge0\)。
+  status: proof
+  page: twist-for-each-prime
+  ref: 定理 3
+  lean:
+    New.TwistedLattice.covolume_add_index_nonneg: New/Reduction/Lattices/TwistedLattice.lean:477
+    New.TwistedLattice.heightLe_pow_mul_det_gram: New/Reduction/Lattices/TwistedLattice.lean:450
+  liu: [lemma 7.12, corollary 7.13, theorem 7.14]
+  uses: [product-formula, hadamard]
+  models: [gram-squeeze]
+
+- id: sizes
+  title: 可容许数据的大小
+  statement: >-
+    对参数\(q_0,d\)：整除\(q_1\)的素数都在\(K=\mathbb Q(\sqrt{-d})\)中分裂；\(E=K(\zeta_{q_1})\)的\(f=T\varphi(q_0)\)个无穷位构成与\((\mathbb Z/q_1)^\times\)同构的群，其中\(a\)-位有\(T\)个。对可容许数据，\(\sqrt x\le m\le2\sqrt x\)，\(f\ge x^{11}\)，\(20\log b\le\log(M/\Omega)\le23\log b\)，\(m\log b\le\log N\le30m\log b\)，\(\log h_E\le x^{30}\)，以及表中其余各界。
+  status: proof
+  page: sizes-of-data
+  ref: 引理 5、命题 6、定理 4
+  lean:
+    New.Parameters.chiK_eq_one_of_dvd: New/Reduction/Data/FieldsAndPlaces.lean:144
+    New.Parameters.irreducible_cyclotomic: New/Reduction/Data/FieldsAndPlaces.lean:211
+    New.Data.f_eq_card_aPlaces_mul: New/Reduction/PrimeSums.lean:83
+    New.Data.scale_inequalities: New/Reduction/Data/Magnitudes.lean:77
+    New.Data.log_M_div_bigOmega_mem_Icc: New/Reduction/Data/Sizes.lean:219
+    New.Data.log_N_mem_Icc: New/Reduction/Data/LevelAndTwists.lean:234
+    New.Data.log_classNumber_le: New/Reduction/Data/Sizes.lean:161
+  liu: [lemma 8.2, proposition 8.3, proposition 8.9]
+  uses: [quadratic-reciprocity, minkowski]
+
+- id: sparse-places
+  title: 稀疏的\(b\)-位
+  statement: >-
+    存在\([0,o)\)中至少\(H^n/(nH^2)\)个整数的集合（\((BH)^n\le o\)），其中\((\alpha+\alpha')e_2\equiv\alpha e_1+\alpha'e_3\pmod o\)（\(\alpha,\alpha'>0\)，\(\alpha+\alpha'\le B\)）只有\(e_1=e_2=e_3\)的解；由它得到模\(q_0\)类为\(-1\)、对\(P\)以下的素数稀疏的位集\(\Phi_b\)，满足\(T\le\#\Phi_b\cdot W^6\)。
+  status: proof
+  page: existence-of-data
+  ref: 引理 1、命题 2
+  see: [behrend-construction]
+  lean:
+    New.exists_three_term_free: New/Reduction/Data/Existence.lean:80
+    New.Parameters.exists_isSparse: New/Reduction/Data/Existence.lean:244
+  liu: [lemma 8.5, proposition 8.6]
+
+- id: log-windows
+  title: 对数窗口中的素数
+  statement: >-
+    设\(4\mid M_0\)，\(A\ge1\)。当\(W\)充分大时，对每个满足\(M_0^k\le W^A\)的整数\(k>1\)与每个\(U\in[W,W^A]\)，存在素数\(p\equiv1\pmod{M_0^k}\)，\(\log p\in[U,U+W]\)。
+  status: proof
+  page: existence-of-data
+  ref: 定理 3
+  lean:
+    New.exists_prime_modEq_one_log_mem: Lib/Analytic/Primes.lean:389
+  liu: [theorem 8.11]
+  uses: [siegel-walfisz]
+  note: >-
+    页面由 Siegel–Walfisz 定理推出它；代码另走一条路：模\(M_0^k\)的二次特征都来自固定的模\(M_0^2\)，零点自由区域给出\(s=1\)附近一致的圆盘，再用 Newman 的围道方法。
+
+- id: existence-of-data
+  title: 数据的存在
+  statement: >-
+    设\(0<\eta<1/100\)。对每个充分大的整数\(x\)，存在长度为\(x\)的可容许数据，其中\(x_1=\lfloor\exp(x^{\eta/6})\rfloor\)，\(x^\eta\le\log b\le x^\eta+1\)，\(m\)是不小于\(\sqrt x\)的最小的\(2\)的幂；特别地\(m\ge\sqrt x\)，\(\log b\le2x^\eta\)，\(\log x_1\ge x^{\eta/12}\)。
+  status: proof
+  page: existence-of-data
+  ref: 定理、推论、引理 4–5
+  lean:
+    New.eventually_exists_data: New/Reduction/Data/Existence.lean:898
+    New.eventually_exists_data_scales: New/Reduction/OneSidedBound.lean:74
+    New.Parameters.exists_prime_pair_norm: New/Reduction/Data/Existence.lean:310
+    New.Parameters.exists_mul_star_eq_prime: New/Reduction/Data/Existence.lean:356
+  liu: [lemma 8.12, lemma 8.13, theorem 8.14]
+  uses: [sparse-places, log-windows, sizes]
+
+- id: target-lattice
+  title: 目标形式的扭转格
+  statement: >-
+    目标形式空间\(\mathcal T\)，连同\(m\)重扭（\(\xi\)在\(\ell\)处允许当且仅当\(\ell\nmid\mathrm{Nm}\,Q(\xi)\)）、提升链\(\Theta_\xi\)与各素位处的整形式，构成扭转格，其协体积读的是\(\Theta_1y\)的\(\sigma\)-范数；其根据是对每个\(m\)重扭\(\xi\)与\(g\in G(\mathbb A_f)\)，\(G(\mathbb Q)\cap gK_\xi g^{-1}=1\)。
+  status: proof
+  page: target-lattice
+  ref: 命题、引理 1
+  lean:
+    New.Data.targetLattice: New/Reduction/IntegralTargetForms.lean:64
+    New.Data.mem_integralVectors_targetLattice: New/Reduction/IntegralTargetForms.lean:90
+    New.Data.normSqAt_targetLattice: New/Reduction/IntegralTargetForms.lean:102
+    New.Data.classAut_lastResidueLevel_eq_bot: New/Reduction/IntegralTargetForms.lean:50
+  liu: [section 20.4]
+  uses: [sizes]
+
+- id: prime-sum-sizes
+  title: 素数和与主量的大小
+  statement: >-
+    对\(0\le y\le a\)与\(\tau\in\Phi\)：\(0\le s_{\mathrm{fin}}(y,\tau)\le4y\log x_1\le y\log b\)；\(\kappa(\tau)\log b\le s_\infty(\kappa(\tau))-s_{\mathrm{fin}}(\kappa(\tau),\tau)\le25\kappa(\tau)\log b\)；\(b\,\#\Phi_a\le h_{\mathrm{dir}}\le25fb\log b\)，并且\(h=mk\,h_{\mathrm{dir}}\ge x^4fa\ge0\)。
+  status: proof
+  page: total-remainder
+  ref: 定理 (a)–(d)
+  lean:
+    New.Data.primeSum_mem_Icc: New/Reduction/PrimeSums.lean:223
+    New.Data.jetSize_sub_primeSum_mem_Icc: New/Reduction/PrimeSums.lean:253
+    New.Data.directionAmount_mem_Icc: New/Reduction/PrimeSums.lean:267
+    New.Data.le_mainAmount: New/Reduction/PrimeSums.lean:289
+    New.Data.mainAmount_nonneg: New/Reduction/PrimeSums.lean:295
+  liu: [lemma 9.3]
+  uses: [sizes]
+
+- id: two-cutoffs
+  title: 两个截断处的余项
+  statement: >-
+    \(\mathrm{rem}=a\bigl(\#\Phi_b\,(R_{q_0}(x)-R_{q_0}(x_1))+\#\Phi_a\,R_1(x_1)\bigr)\)：各\(a\)-位处素数和的主项\(\log x\)、\(\log x_1\)与\(c_1\)恰好被\(s_{\mathrm{main}}\)消去，剩下的是素数余项本身。
+  status: proof
+  page: one-sided-bound
+  ref: 引理 1、命题 2
+  see: [total-remainder]
+  lean:
+    New.Data.sum_aPlaces_lambdaKResidueClass_mul_posPart: New/Reduction/PrimeSums.lean:114
+    New.sum_lambdaKResidueClass_mul_posPart: New/Reduction/PrimeSums.lean:45
+    New.Data.sum_log_weight: New/Reduction/PrimeSums.lean:153
+    New.Data.totalRemainder_eq: New/Reduction/PrimeSums.lean:177
+  liu: [lemma 9.1, proposition 9.2]
+  uses: [sizes]
+
+- id: theorem-a
+  title: 定理 A（短形式）
+  statement: >-
+    (a) \(\mathcal S\)由满足\(\|\Theta_1\mathfrak p_g\varphi\|_\sigma^2\le\exp(h-m\,\mathrm{rem}+fa\log^4b)\)（对一切\(g\in\bar G\)与\(\sigma\)）的\(\varphi\in\mathcal S^{\mathrm{int}}\)张成。(b) 对有限的\(\Sigma\subset\bar G\)，由各\(\mathfrak p_g(\mathcal S^{\mathrm{int}})\)（\(g\in\Sigma\)）中的形式组成的有限族，指标至多为\(\#\Sigma\cdot\dim\mathcal S\cdot2fa\log^3b\)。
+  status: statement
+  page: main-inequality
+  ref: 定理 A
+  see: [proof-of-theorem-a]
+  lean:
+    New.Data.span_short_integralRamified_eq_top: New/Reduction/ShortAndEnough.lean:254
+    New.Data.indexLe_normalizedPoincare: New/Reduction/ShortAndEnough.lean:373
+  liu: [theorem a]
+  uses: [colength, target-lattice]
+
+- id: theorem-b
+  title: 定理 B（足够多的形式）
+  statement: >-
+    存在\(\Sigma\subset\bar G\)，使\(\#\Sigma\cdot\dim\mathcal S\le5D\log(1+2b^2)\)且\(\dim\sum_{g\in\Sigma}\mathfrak p_g(\mathcal S)\ge(1-4/b^2)D\)。
+  status: statement
+  page: main-inequality
+  ref: 定理 B
+  see: [proof-of-theorem-b]
+  lean:
+    New.Data.enough_forms: New/Reduction/ShortAndEnough.lean:448
+  liu: [theorem b]
+
+- id: theorem-c
+  title: 定理 C（整形式是长的）
+  statement: >-
+    设\(y_1,\dots,y_n\in\mathcal T\)线性无关，\(n\ge(1-4/b^2)D\)，指标至多为\(\delta\)，协体积至多为\(c\)。则\(c+2\delta\ge D(h-3fa\log^4b)\)。
+  status: statement
+  page: main-inequality
+  ref: 定理 C
+  see: [proof-of-theorem-c]
+  lean:
+    New.Data.integral_forms_long: New/Determinant/Twist/LongForms.lean:214
+  liu: [theorem c]
+  uses: [twist-theorem, target-lattice]
+
+- id: main-inequality
+  title: 主不等式
+  statement: >-
+    \(m\,\mathrm{rem}\le fa\log^5b\)：由定理 A、B 得到一族短的整形式，其协体积至多为\(n(h-m\,\mathrm{rem}+E_0)\)，指标至多为\(DI_0\)；与定理 C 比较时主量\(h\)相消。
+  status: proof
+  page: main-inequality
+  ref: 定理（主不等式）
+  lean:
+    New.star_inequality: New/Reduction/MainInequality.lean:87
+  liu: [theorem 9.4]
+  uses: [theorem-a, theorem-b, theorem-c, hadamard, prime-sum-sizes, sizes]
+
+- id: one-sided-bound
+  title: 单侧界
+  statement: >-
+    设\(q_0\)是\(18480\)的正倍数，\(d\equiv q_0/2-1\pmod{q_0}\)是素数，\(\varepsilon>0\)。则当实数\(y\)充分大时\(R_{q_0}(y)\le y^{-1/2+\varepsilon}\)。其核心是对可容许数据有\(R_{q_0}(x)\le\varphi(q_0)\log^6b/m+|R_{q_0}(x_1)|+\log b\cdot|R_1(x_1)|\)。
+  status: proof
+  page: one-sided-bound
+  ref: 定理、命题 3
+  lean:
+    New.Data.primeRemainder_le: New/Reduction/OneSidedBound.lean:33
+    New.eventually_primeRemainder_natCast_le: New/Reduction/OneSidedBound.lean:125
+    New.eventually_primeRemainder_le_rpow: New/Reduction/OneSidedBound.lean:200
+  liu: [proposition 9.5, theorem 9.6]
+  uses: [two-cutoffs, main-inequality, pnt-remainders, existence-of-data]
+  models: [stepanov]
+
+# ------------------------------------------------------------------ the final statements (chapter 15)
+- id: s2
+  title: (S2) 半平面上不为零
+  statement: >-
+    对每个\(N\ge1\)、每个模\(N\)的 Dirichlet 特征\(\chi\)与每个\(\operatorname{Re}s>\tfrac12\)的\(s\)：若\(\chi\)不是主特征或\(s\ne1\)，则\(L(s,\chi)\ne0\)。
+  status: conjecture
+  step: proof
+  page: one-sided-criterion
+  ref: 推论 3
+  see: [endgame-reduction, grh-dirichlet]
+  lean:
+    LFunction_ne_zero_of_half_lt_re: Main.lean:13
+    DirichletLNonvanishingRightOfHalf: Statements.lean:6
+    New.grh: New/Reduction/OneSidedBound.lean:239
+  liu: [section 1.1, theorem 9.7]
+  uses: [criterion, one-sided-bound, gamma-euler-level, nonvanishing-re-one]
+
+- id: s1
+  title: (S1) 黎曼猜想
+  statement: >-
+    对每个\(s\in\mathbb C\)：若\(\zeta(s)=0\)，\(s\notin\{-2,-4,-6,\dots\}\)且\(s\ne1\)，则\(\operatorname{Re}s=\tfrac12\)。
+  status: conjecture
+  step: proof
+  page: endgame-reduction
+  ref: (S1)、定理 1
+  see: [riemann-hypothesis, final-statement-rh]
+  lean:
+    riemannHypothesis: Main.lean:5
+    riemannZeta_eq_zero_re: Main.lean:8
+    RiemannZetaZerosOnLine: Statements.lean:3
+    New.zeta_zeros_on_line: New/Main.lean:47
+  liu: [section 1.1, theorem 9.8]
+  uses: [s2, functional-equation, gamma-euler-level]
+
+- id: s3
+  title: (S3) 零点在临界线上
+  statement: >-
+    对每个\(N\ge1\)、每个模\(N\)的 Dirichlet 特征\(\chi\)（本原与否均可）与每个\(0<\operatorname{Re}s<1\)的\(s\)：若\(L(s,\chi)=0\)，则\(\operatorname{Re}s=\tfrac12\)。
+  status: conjecture
+  step: proof
+  page: endgame-reduction
+  ref: (S3)、定理 1
+  see: [grh-dirichlet]
+  lean:
+    LFunction_eq_zero_re: Main.lean:17
+    DirichletLZerosOnLine: Statements.lean:10
+    New.zeros_on_line: New/Main.lean:28
+  liu: [section 1.1, theorem 9.8]
+  uses: [s2, symmetry-of-zeros, gamma-euler-level]
+
+- id: s4
+  title: (S4) 本原特征
+  statement: >-
+    对本原特征\(\chi\)的 (S3)：对每个模\(N\)的本原 Dirichlet 特征\(\chi\)与每个\(0<\operatorname{Re}s<1\)的\(s\)，若\(L(s,\chi)=0\)，则\(\operatorname{Re}s=\tfrac12\)。
+  status: conjecture
+  step: proof
+  page: endgame-reduction
+  ref: (S4)、定理 1
+  lean:
+    LFunction_eq_zero_re_of_isPrimitive: Main.lean:21
+    PrimitiveDirichletLZerosOnLine: Statements.lean:14
+  liu: [section 1.1]
+  uses: [s3]

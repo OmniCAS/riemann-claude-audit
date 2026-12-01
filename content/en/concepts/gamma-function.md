@@ -56,7 +56,7 @@ With \(t=u^2\), \(\Gamma(\tfrac12)=\int_0^\infty e^{-t}t^{-1/2}dt=2\int_0^\infty
 
 Near \(s=-1\), \(\Gamma(s)=\Gamma(s+2)/\bigl(s(s+1)\bigr)\), so \((s+1)\Gamma(s)\to\Gamma(1)/(-1)=-1=(-1)^1/1!\). Near \(s=0\), \(s\Gamma_{\mathbb R}(s)=2\pi^{-s/2}\cdot\tfrac s2\Gamma(\tfrac s2)\to2\).
 
-Stirling's formula at \(x=5\) gives \(\sqrt{2\pi/5}\,(5/e)^5\approx1.1210\times21.055\approx23.604\), while \(\Gamma(5)=4!=24\). The ratio \(24/23.604\approx1.0168\) agrees with the next correction factor \(1+\tfrac1{12x}\approx1.0167\).
+Stirling's formula at \(x=5\) gives \(\sqrt{2\pi/5}\,(5/e)^5\approx1.1210\times21.056\approx23.604\), while \(\Gamma(5)=4!=24\). The ratio \(24/23.604\approx1.0168\) agrees with the next correction factor \(1+\tfrac1{12x}\approx1.0167\).
 
 On the critical line, \(|\Gamma(\tfrac12+i)|^2=\pi/\cosh\pi\approx3.1416/11.592\approx0.2710\). Each time \(t\) increases by 1, \(\cosh\pi t\) is multiplied by about \(e^\pi\approx23\): this is the exponential decay in the vertical direction.
 
@@ -66,7 +66,7 @@ Differentiating the integral for \(\Gamma\) at \(s=1\) gives \(\Gamma'(1)=\int_0
 
 \(\Gamma_{\mathbb R}\) completes \(\zeta\) to the completed zeta function \(\Lambda(s)=\Gamma_{\mathbb R}(s)\zeta(s)\), which puts the functional equation into symmetric form. Its poles \(-2,-4,\dots\) produce the [[trivial-zeros]] of \(\zeta\); it has no zeros and is holomorphic for \(\operatorname{Re}s>0\), so in the critical strip \(\zeta\) and \(\Lambda\) have the same zeros with the same multiplicities.
 
-The endgame of [the proof route](#/book/part-statement) needs exactly this: \(\Gamma(s)\) and \(\Gamma_{\mathbb R}(s)\) are finite and non-zero for \(\operatorname{Re}s>0\) ([[endgame-reduction]]). When a zero \(s\) with \(\operatorname{Re}s<\tfrac12\) is reflected to \(1-s\), the Gamma factors on both sides of the functional equation are evaluated at points of positive real part, so the zero is carried over unchanged ([[endgame-reduction]]). The proof of the [[windowed-landau-criterion]] uses the Gamma integral as well: it looks at the \(k\)-th Taylor coefficient of the Mellin transform at a real point \(\sigma\), whose kernel is \(e^{-\sigma u}u^k/k!\), and \(\int_0^\infty e^{-\sigma u}u^k\,du/k!=\sigma^{-k-1}\); the tail estimate for this integral is one of the lemmas of the proof ([[windowed-landau-pole-data]]).
+The main line uses \(\Gamma\) in two places. Lemma 2 of [[endgame-reduction]] says that \(\Gamma_{\mathbb R}\) has no zeros and its poles are exactly \(0,-2,-4,\dots\), so that \(1/\Gamma_{\mathbb R}\) is entire, and that \(\Gamma_{\mathbb R}(s+\mathfrak a)\) is finite and non-zero for \(\operatorname{Re}s>0\) (\(\mathfrak a\in\{0,1\}\)); with this the functional equation reflects a zero of \(L(s,\chi)\) in the critical strip to a zero of \(L(1-s,\bar\chi)\). [[choice-of-d]] uses \(\Gamma_j(s)=\tfrac12\pi^{-(s+j)/2}\Gamma(\frac{s+j}2)\): it is the Mellin transform of the weight \(z^je^{-\pi z^2}\) and has a positive lower bound on the rectangle \(\tfrac12\le\operatorname{Re}s\le1\), \(|\operatorname{Im}s|\le H\); at a zero, the three-lines theorem would push \(|\Gamma_j(s)|^2\) below this bound, a contradiction, which forces the theta integrals to be large.
 
 ## Sources
 
@@ -74,4 +74,5 @@ The endgame of [the proof route](#/book/part-statement) needs exactly this: \(\G
 - Artin 1964 (E. Artin, *The Gamma Function*): the Bohr–Mollerup characterisation.
 - tate-1967: the local integrals at the archimedean and the \(p\)-adic places.
 - Davenport 2000: the role of the Gamma function in the functional equation.
-- paper-adriazola-route §2.2 Lemma 2.1: the tail estimate for the Gamma integral.
+- Liu, *The Rhythm of Primes*, Lemma B.16 and Proposition B.17 (p. 463), §B.5 (p. 461), Proposition B.12 (p. 462).
+- Lean, commit `72fead10`: `New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero` (`Lib/Analytic/ZeroSymmetry.lean`); `New.gaussianMellin`, `New.exists_pos_le_norm_gaussianMellin` (`Lib/Analytic/DirichletTheta.lean`); Mathlib's `Complex.Gammaℝ_eq_zero_iff`, `Complex.Gammaℝ_ne_zero_of_re_pos`.

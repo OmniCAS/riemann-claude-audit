@@ -602,8 +602,8 @@ parts:
       zh: 最终陈述及其推导
       en: The final statements and their derivation
     intro:
-      zh: 形式化以五个 Lean 声明结束，它们的陈述是黎曼猜想（两个声明的陈述字面上相同）、一切 Dirichlet \(L\)函数在\(\operatorname{Re}s>\tfrac12\)上不为零，以及一切特征与本原特征的临界线陈述。本章证明其余各条都由半平面上不为零这一条经函数方程推出，用到的只有 Gamma 因子与 Euler 因子不为零、换级与本原特征的函数方程。半平面上不为零是路线声称证明的陈述，即单侧判据的推论 3。
-      en: The formalization ends with five Lean declarations whose statements are the Riemann Hypothesis (two declarations with literally the same statement), the non-vanishing of every Dirichlet L-function on \(\operatorname{Re}s>\tfrac12\), and the critical-line statements for all characters and for primitive characters. This chapter proves that the others follow from the half-plane non-vanishing by the functional equation, using only the non-vanishing of Gamma and Euler factors, change of level and the functional equation of primitive characters. The half-plane non-vanishing is the statement that the route claims to prove, Corollary 3 of the one-sided criterion.
+      zh: 形式化以五个 Lean 声明结束，它们的陈述是黎曼猜想（出现两次：两个声明的类型是两个不同的常量，按定义展开后是同一个类型）、一切 Dirichlet \(L\)函数在\(\operatorname{Re}s>\tfrac12\)上不为零，以及一切特征与本原特征的临界线陈述。本章证明其余各条都由半平面上不为零这一条经函数方程推出，用到的只有 Gamma 因子与 Euler 因子不为零、换级与本原特征的函数方程。半平面上不为零是路线声称证明的陈述，即单侧判据的推论 3。
+      en: 'The formalization ends with five Lean declarations whose statements are the Riemann Hypothesis (twice: the types of the two declarations are two different constants that unfold to the same type), the non-vanishing of every Dirichlet L-function on \(\operatorname{Re}s>\tfrac12\), and the critical-line statements for all characters and for primitive characters. This chapter proves that the others follow from the half-plane non-vanishing by the functional equation, using only the non-vanishing of Gamma and Euler factors, change of level and the functional equation of primitive characters. The half-plane non-vanishing is the statement that the route claims to prove, Corollary 3 of the one-sided criterion.'
     sections:
     - endgame-reduction
     spine: parts/14-reduction/15-endgame.tex
@@ -762,10 +762,8 @@ parts:
       zh: 类域论与 Hecke 特征
       en: class field theory and Hecke characters
     intro:
-      zh: 这一章讲二次互反律与素数在数域中的分解，分解群、惯性群与 Frobenius 元，分圆域与交换域，位、完备化与局部域，理想元与类群、类域论与 Hecke 特征。只讲路线用到的部分：惰性素数恒等式要用二次域中素数的分解与 Frobenius 元，宿主域的构造要用分圆域与类域论。
-      en: 'This chapter covers quadratic reciprocity and the splitting of primes in number fields, decomposition and inertia groups and Frobenius elements, cyclotomic and abelian fields, places, completions
-        and local fields, ideles and class groups, and class field theory and Hecke characters. Only what the route uses is covered: the inert-prime identity needs the splitting of primes in quadratic fields
-        and Frobenius elements, and the construction of the host fields needs cyclotomic fields and class field theory.'
+      zh: 这一章讲理想元与类群、类域论、Hecke 特征与绝对 Galois 群。主线只在有限理想元上用类域论：\(E\) 的 Weil 数据要一个分裂特征与一个有限理想元，扭是 \(\mathrm U(1)\) 的自守特征，定理 C 的同余一侧用存在定理与 Chebotarev 定理选取辅助素数。二次域中素数的分解、分圆域与局部域在[第 18 章](#/book/o-bg-fields)。
+      en: 'This chapter covers ideles and class groups, class field theory, Hecke characters and absolute Galois groups. The main line uses class field theory on finite ideles only: the Weil data of \(E\) need a splitting character and a finite idele, the twists are automorphic characters of \(\mathrm U(1)\), and the congruence side of Theorem C chooses auxiliary primes with the existence theorem and Chebotarev''s theorem. The splitting of primes in quadratic fields, cyclotomic fields and local fields are in [chapter 18](#/book/o-bg-fields).'
     background: true
     sections:
     - adeles-ideles
@@ -778,10 +776,8 @@ parts:
       zh: 椭圆曲线、复乘与 theta 函数
       en: elliptic curves, complex multiplication and theta functions
     intro:
-      zh: 这一章讲绝对 Galois 群、复乘与复乘主定理（含奇异模）、代数 Hecke 特征与 CM 曲线、Hecke 算子，以及形式群与它的高。CM 曲线在惰性素数处的约化是超奇异的，形式群的高为 2，这正是信用只出现在惰性素数处的原因。CM 类型、射线类域与尖点形式分别在 [[cm-fields]]、[[global-class-field-theory]] 与 [[modular-forms]]；椭圆曲线本身在[椭圆曲线、模形式与自守形式](#/book/c-bg-reps)一章。
-      en: This chapter covers absolute Galois groups, complex multiplication and its main theorem (with singular moduli), algebraic Hecke characters and CM curves, Hecke operators, and formal groups and
-        their height. A CM curve has supersingular reduction at the inert primes and its formal group has height two, which is why the credit appears only at inert primes. CM types, ray class fields and
-        cusp forms are in [[cm-fields]], [[global-class-field-theory]] and [[modular-forms]]; elliptic curves themselves are in the chapter on [elliptic curves, modular forms and automorphic forms](#/book/c-bg-reps).
+      zh: 这一章讲椭圆曲线、模形式与 theta 级数、复乘与复乘主定理、代数 Hecke 特征、形式群与它的高、Chowla–Selberg 公式与 CM 周期、Hensel 引理、\(\sigma\) 与 theta 函数以及 Kronecker 极限公式。主线的 theta 函数都由 \(\mathbb Q(\sqrt{-d})\) 上 CM 格的 theta 函数构造：在非分裂素数处它的形式群是高为 2 的 Lubin–Tate 群，这给出导数的可除性；Chowla–Selberg 公式给出它的 Taylor 级数的尺度，即每个导数被记的大小。
+      en: 'This chapter covers elliptic curves, modular forms and theta series, complex multiplication and its main theorem, algebraic Hecke characters, formal groups and their height, the Chowla–Selberg formula and the CM period, Hensel''s lemma, the \(\sigma\) and theta functions, and Kronecker''s limit formula. The theta functions of the main line are all built from the theta functions of CM lattices over \(\mathbb Q(\sqrt{-d})\): at non-split primes their formal group is a Lubin–Tate group of height two, which gives the divisibility of derivatives, and the Chowla–Selberg formula gives the scale of their Taylor series, that is, the size charged to each derivative.'
     background: true
     sections:
     - elliptic-curves
@@ -893,10 +889,8 @@ parts:
       zh: Weil 表示、theta 对应与 seesaw
       en: the Weil representation, the theta correspondence and seesaws
     intro:
-      zh: 这一章从 Heisenberg 群与 Stone–von Neumann 定理讲到 Weil 表示，再讲约化对偶对、局部与整体 theta 对应、Siegel Eisenstein 级数与 Siegel–Weil 公式、倍化方法与 Rallis 内积公式、Witt 塔与稳定范围，最后是迭代的提升。这些都是经典定理。把路线中链的每一步读成这样的一次 theta 提升，需要一条这条路线没有写出的核的认同，所以书中由此得到的陈述都是条件陈述。
-      en: This chapter goes from the Heisenberg group and the Stone–von Neumann theorem to the Weil representation, and then covers reductive dual pairs, the local and global theta correspondence, Siegel
-        Eisenstein series and the Siegel–Weil formula, the doubling method and the Rallis inner product formula, Witt towers and the stable range, and finally iterated lifts. These are classical theorems.
-        Reading each step of the route's chain as such a theta lift requires an identification of kernels that the route does not write out, so the statements the book derives from it are conditional.
+      zh: 这一章从 Heisenberg 群与 Stone–von Neumann 定理讲到 Weil 表示，再讲约化对偶对、局部与整体 theta 对应、Witt 塔与稳定范围、迭代的提升与 seesaw 对偶。这些都是经典理论；主线的每一次提升都是一个酉对偶对的 theta 提升，定空间之间的提升写成对格类的有限和，矩阵元是 theta 函数在原点的导数。Siegel–Weil 公式与 Rallis 内积公式在[第 51 章](#/book/c-bg-siegel-weil)。
+      en: This chapter goes from the Heisenberg group and the Stone–von Neumann theorem to the Weil representation, and then covers reductive dual pairs, the local and global theta correspondence, Witt towers and the stable range, iterated lifts and seesaw duality. These are classical; every lift of the main line is a theta lift for a unitary dual pair, and a lift between definite spaces is a finite sum over classes of lattices whose entries are derivatives of theta functions at the origin. The Siegel–Weil formula and the Rallis inner product formula are in [chapter 51](#/book/c-bg-siegel-weil).
     background: true
     sections:
     - weil-representation
@@ -1023,12 +1017,8 @@ parts:
       zh: U(p,q)、离散序列与 Poincaré 级数
       en: U(p,q), the discrete series and Poincaré series
     intro:
-      zh: 这一章收集阿基米德侧用到的实酉群表示论与自守形式：群 \(\mathrm U(p,q)\) 及其对称域，离散序列及其 Harish-Chandra 参数、最低 \(K\) 型与形式维数，以及 Poincaré 级数的展开，由它得到 Petersson 公式、预迹公式与相对迹公式。在框架定理一章中，不同词的 Poincaré 级数的 Gram 算子就这样计算：单位陪集给出主项，其中一个质量与形式维数相消，其余陪集是误差项。记账中的词本身就是离散序列的
-        Harish-Chandra 参数。
-      en: 'This chapter collects what the archimedean side uses from the representation theory of real unitary groups and from automorphic forms: the groups \(\mathrm U(p,q)\) and their symmetric domains,
-        the discrete series with their Harish-Chandra parameters, lowest \(K\)-types and formal degrees, and the unfolding of Poincaré series, which leads to Petersson''s formula, the pre-trace formula
-        and the relative trace formula. In the chapter on the frame theorem the Gram operators of the Poincaré series of different words are computed in this way: the identity coset gives a main term in
-        which a mass cancels against the formal degree, and the other cosets are error terms. The words of the accounting are themselves Harish-Chandra parameters of discrete series.'
+      zh: 这一章收集不定号酉群一侧用到的表示论与自守形式：群 \(\mathrm U(p,q)\) 及其对称域，离散序列及其 Harish-Chandra 参数、最低 \(K\) 型与形式维数，自守形式与 Bessel 周期，Poincaré 级数的展开与迹公式，以及 Hilbert–Schmidt 范数与紧框架。主线的目标形式在 \(\mathrm U(Y_0)\) 上，是被大间隙离散序列的幂等元固定的尖形式。定理 B 把沿 Bessel 子群的 Poincaré 级数的 Petersson 内积按双陪集展开，得到二阶矩的界，并用简单迹公式的比较把目标的维数搬到定号群上去数。
+      en: 'This chapter collects what the indefinite unitary groups need from representation theory and automorphic forms: the groups \(\mathrm U(p,q)\) and their symmetric domains, discrete series with their Harish-Chandra parameters, lowest \(K\)-types and formal degrees, automorphic forms and Bessel periods, the unfolding of Poincaré series and trace formulas, and Hilbert–Schmidt norms and tight frames. The target forms of the main line live on \(\mathrm U(Y_0)\) and are cusp forms fixed by the idempotent of a discrete series with a large gap. Theorem B unfolds the Petersson products of Poincaré series along the Bessel subgroup over double cosets to bound a second moment, and uses a comparison of simple trace formulas to count the dimension of the target on a definite group.'
     background: true
     sections:
     - automorphic-forms-adelic
@@ -1148,8 +1138,8 @@ parts:
       zh: Siegel–Weil 公式、Rallis 内积公式与 theta 提升的非零
       en: the Siegel–Weil formula, the Rallis inner product formula and non-vanishing of theta lifts
     intro:
-      zh: 本章讲：Siegel Eisenstein 级数；Siegel–Weil 公式；倍化方法与 Rallis 内积公式；定号酉群之间 theta 提升的存在性。
-      en: 'This chapter covers: Siegel Eisenstein series; The Siegel–Weil formula; The doubling method and the Rallis inner product formula; Existence of theta lifts between definite unitary groups.'
+      zh: 这一章讲 theta 积分与 Eisenstein 级数之间的联系：Siegel Eisenstein 级数、Siegel–Weil 公式、倍化方法与 Rallis 内积公式，以及大秩时 theta 提升的非零性。主线只用 Weil 的收敛范围：Eisenstein 级数写成沿 Lagrange 子空间的零项之和，内积公式把 theta 提升的范数写成按陪集求和的级数，由此得到一次提升的范数与单射性，以及 Hecke \(L\) 值作为提升的范数平方。
+      en: 'This chapter covers the link between theta integrals and Eisenstein series: Siegel Eisenstein series, the Siegel–Weil formula, the doubling method and the Rallis inner product formula, and the non-vanishing of theta lifts in large rank. The main line uses only Weil''s convergent range: the Eisenstein series is written as a sum of zero terms along Lagrangians, and the inner product formula writes the norm of a theta lift as a series over cosets, which gives the norm and injectivity of one lift and Hecke \(L\)-values as squared norms of lifts.'
     background: true
     sections:
     - siegel-eisenstein-series
@@ -1260,14 +1250,8 @@ parts:
       zh: Galois 上同调、Selmer 群与有限群
       en: Galois cohomology, Selmer groups and finite groups
     intro:
-      zh: 这一章讲这一部要用的 Galois 上同调：射有限群的连续上同调与 Tate 扭 \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\)、\(\mathbb Z_\ell(i+1)\)，膨胀–限制、Shapiro 引理、按特征分解与 Kummer 理论；局部 Tate 对偶、Euler 示性数与不分歧正交性；整体 Euler 示性数与 Poitou–Tate 对偶；以及
-        Tate–Shafarevich 群。在路线中，Poitou–Tate 对偶把 \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) 的 \(\text{Ш}^1\) 放进 \(H^2(\cdot,\mathbb Z_\ell(i+1))\)，有效有限性界在那里起作用；不分歧正交性与 Poitou–Tate 对偶又是减部的 Bernoulli 界的输入。在 \(\mathbb
-        Q\) 上，奇数次扭的 \(\text{Ш}^1\) 对应分圆域类群的减部，由 Bernoulli 数控制；偶数次扭对应 Vandiver 猜想所说的加部。
-      en: 'This chapter covers the Galois cohomology used in this part: continuous cohomology of profinite groups and the Tate twists \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) and \(\mathbb Z_\ell(i+1)\), inflation–restriction,
-        Shapiro''s lemma, the decomposition by characters and Kummer theory; local Tate duality, the Euler characteristic and unramified orthogonality; the global Euler characteristic and Poitou–Tate duality;
-        and Tate–Shafarevich groups. On the route, Poitou–Tate duality places \(\text{Ш}^1\) of \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) inside \(H^2(\cdot,\mathbb Z_\ell(i+1))\), where the effective finiteness
-        bound applies, and unramified orthogonality together with Poitou–Tate duality is the input of the Bernoulli bound for the minus parts. Over \(\mathbb Q\), \(\text{Ш}^1\) of odd twists corresponds
-        to minus parts of cyclotomic class groups, controlled by Bernoulli numbers, and even twists correspond to the plus parts that Vandiver''s conjecture is about.'
+      zh: 这一章讲同余部分要用的 Galois 上同调：射有限群的连续上同调与 Tate 扭，膨胀–限制、Shapiro 引理、按特征分解与 Kummer 理论；局部 Tate 对偶、Euler 示性数与 Poitou–Tate 对偶；Tate–Shafarevich 群与 Selmer 群；Euler 系；以及有限子群的阶。主线只用其中的显式形式：Tate 扭 \(\mathcal O/\ell^\nu(-e)\) 的连续余循环，局部对偶的不等式，以分裂素数处的关系代替对偶 Selmer 群的 Greenberg–Wiles 不等式，以及由 Gauss 和的 Euler 系得到的奇类长度的显式上界。
+      en: 'This chapter covers the Galois cohomology used in the congruence part: continuous cohomology of profinite groups and Tate twists, inflation–restriction, Shapiro''s lemma, the decomposition by characters and Kummer theory; local Tate duality, Euler characteristics and Poitou–Tate duality; Tate–Shafarevich groups and Selmer groups; Euler systems; and orders of finite subgroups. The main line uses only explicit forms of these: continuous cocycles in the Tate twists \(\mathcal O/\ell^\nu(-e)\), the inequality of local duality, a Greenberg–Wiles inequality in which relations at split primes replace the dual Selmer group, and an explicit bound for the length of the odd classes from the Euler system of Gauss sums.'
     background: true
     sections:
     - continuous-group-cohomology
@@ -1282,18 +1266,10 @@ parts:
       zh: Galois 表示与 \(p\) 进 Hodge 理论
       en: Galois representations and p-adic Hodge theory
     intro:
-      zh: 这一章收集 Galois 侧所用的经典理论，深浅以路线用到的程度为准。前三页是语言：Weil–Deligne 表示与 Grothendieck 的单值定理，\(\ell\) 进表示、剩余表示与伪特征，以及 Fontaine 的周期环与 de Rham、晶体、半稳定表示。接着是整的 \(p\) 进 Hodge 理论：Wach 模、棱镜 \(F\) 晶体与 \(p\) 可除群，扭位处的损失界就在这里计算。然后是
-        \(\mathrm{GL}_n\) 的局部 Langlands 对应与 CM 域上极化尖表示的 Galois 表示，它们是路线的弱局部–整体陈述 (LG) 与部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 的原型。最后三页是形变与 \(R=\mathbb T\)、Ribet 方法与剩余可约的自守性（\(\text{Ш}\) 加部所需输入的经典原型），以及
-        Kuga–Sato 簇、Hecke 对应与 Eichler–Shimura 关系（几何陈述 (Geo) 的语言）。
-      en: 'This chapter collects the classical theory used on the Galois side, at the depth to which the route uses it. The first three pages are the language: Weil–Deligne representations and Grothendieck''s
-        monodromy theorem; \(\ell\)-adic representations, residual representations and pseudo-characters; and Fontaine''s period rings with de Rham, crystalline and semistable representations. Next comes
-        integral \(p\)-adic Hodge theory: Wach modules, prismatic \(F\)-crystals and \(p\)-divisible groups, where the loss bound at the twisted places is computed. Then the local Langlands correspondence
-        for \(\mathrm{GL}_n\) and the Galois representations of polarised cuspidal representations over CM fields, the models of the weak local–global statement (LG) and the partial local Langlands statement
-        \((\mathrm{LLC}^{-})\) of the route. The last three pages are deformations and \(R=\mathbb T\), Ribet''s method and residually reducible automorphy (the classical prototypes of the inputs of the
-        plus parts of \(\text{Ш}\)), and Kuga–Sato varieties, Hecke correspondences and the Eichler–Shimura relation (the language of the geometric statement (Geo)).'
+      zh: 这一章收集 Galois 一侧的经典理论：Weil–Deligne 表示，\(\ell\) 进表示与伪特征，周期环与 \(p\) 进 Hodge 理论，晶体格，\(\mathrm{GL}_n\) 的局部 Langlands 对应与自守表示的 Galois 表示，形变与 \(R=\mathbb T\)，以及 Ribet 的方法。主线用它们的较弱形式：定酉群上特征形式的 Galois 表示只对大多数 Frobenius 与 Hecke 多项式相容，局部条件写成多项式零化，不构造 Weil–Deligne 表示；周期环用 Colmez 的 \(B_{\max}\)，晶体格用 Kummer 图上的 Kisin 模；同余由一阶的 Ribet 方法界住。
+      en: 'This chapter collects the classical theory on the Galois side: Weil–Deligne representations, \(\ell\)-adic representations and pseudo-characters, period rings and \(p\)-adic Hodge theory, crystalline lattices, the local Langlands correspondence for \(\mathrm{GL}_n\) and Galois representations of automorphic representations, deformations and \(R=\mathbb T\), and Ribet''s method. The main line uses weaker forms: Galois representations of eigenforms on definite unitary groups match the Hecke polynomials only for most Frobenius elements, local conditions are stated as polynomials that kill, and no Weil–Deligne representation is built; the period ring is Colmez''s \(B_{\max}\), crystalline lattices are handled by Kisin modules over Kummer charts, and congruences are bounded by Ribet''s method to first order.'
     background: true
     sections:
-    - regular-algebraic-representations
     - weil-deligne-representations
     - l-adic-galois-representations
     - de-rham-crystalline-semistable
@@ -1455,16 +1431,11 @@ parts:
       zh: 类域论、分圆域与 Galois 上同调
       en: Class field theory, cyclotomic fields and Galois cohomology
     intro:
-      zh: 本章讲：Bernoulli 数与 Kummer 同余；分圆域类群的加部与减部；Vandiver 猜想；\(\mathbb Z_p\) 扩张与 Iwasawa 理论；类域论；Hecke L 函数的延拓与函数方程；Chebotarev 定理与 Linnik 定理；Galois 上同调的对偶与 Euler 示性数；Hecke 特征的 \(\ell\) 进实现；背景库：类域论与 Galois
-        上同调；平凡化余循环的上界；背景库：分圆域；奇类长度的显式界。
-      en: 'This chapter covers: Bernoulli numbers and Kummer congruences; Plus and minus parts of cyclotomic class groups; The Vandiver conjecture; \(\mathbb Z_p\)-extensions and Iwasawa theory; Class field
-        theory; Continuation and functional equations of Hecke L-functions; The Chebotarev and Linnik theorems; Duality and Euler characteristics in Galois cohomology; \(\ell\)-adic realisations of Hecke
-        characters; The library: class field theory and Galois cohomology; An upper bound for trivialised cocycles; The library: cyclotomic fields; An explicit bound for the length of odd classes.'
+      zh: 本章讲：Bernoulli 数与 Kummer 同余；分圆域类群的加部与减部；类域论；Hecke L 函数的延拓与函数方程；Chebotarev 定理与 Linnik 定理；Galois 上同调的对偶与 Euler 示性数；Hecke 特征的 \(\ell\) 进实现；背景库：类域论与 Galois 上同调；平凡化余循环的上界；背景库：分圆域；奇类长度的显式界。
+      en: 'This chapter covers: Bernoulli numbers and Kummer congruences; Plus and minus parts of cyclotomic class groups; Class field theory; Continuation and functional equations of Hecke L-functions; The Chebotarev and Linnik theorems; Duality and Euler characteristics in Galois cohomology; \(\ell\)-adic realisations of Hecke characters; The library: class field theory and Galois cohomology; An upper bound for trivialised cocycles; The library: cyclotomic fields; An explicit bound for the length of odd classes.'
     sections:
     - bernoulli-numbers
     - cyclotomic-class-groups-plus-minus
-    - vandiver-conjecture
-    - zp-extensions
     - lit-global-artin-reciprocity
     - lit-hecke-tate-functional-equation
     - lit-chebotarev-degree-one
@@ -1502,14 +1473,11 @@ parts:
       zh: GL(n)：多项式表示、有限域与局部域
       en: 'GL(n): polynomial representations, finite and local fields'
     intro:
-      zh: 本章讲：\(p\) 进一般线性群的光滑表示；片段、Langlands 分类与一般表示；深度零表示与有限群的特征；酉对偶与缓增表示；整的分支映射；背景库：GL(n) 的多项式表示；背景库：有限域与局部域上的 GL(n)；Shintani 下降。
-      en: 'This chapter covers: Smooth representations of \(p\)-adic general linear groups; Segments, the Langlands classification and generic representations; Depth zero and characters of finite groups;
-        The unitary dual and tempered representations; An integral branching map; The library: polynomial representations of GL(n); The library: GL(n) over finite and local fields; Shintani descent.'
+      zh: 本章讲：\(p\) 进一般线性群的光滑表示；深度零表示与有限群的特征；整的分支映射；背景库：GL(n) 的多项式表示；背景库：有限域与局部域上的 GL(n)；Shintani 下降。
+      en: 'This chapter covers: Smooth representations of \(p\)-adic general linear groups; Depth zero and characters of finite groups; An integral branching map; The library: polynomial representations of GL(n); The library: GL(n) over finite and local fields; Shintani descent.'
     sections:
     - smooth-representations
-    - zelevinsky-segments
     - depth-zero-supercuspidals
-    - lit-unitary-products-irreducible
     - integral-branching-map
     - gln-in-lib
     - local-gl-in-lib
@@ -1599,9 +1567,8 @@ parts:
       zh: 这份形式化与社区的核验
       en: This formalisation and the community's checks
     intro:
-      zh: 本章讲：声称的定理（RH 与 Dirichlet GRH）；一次构建能证明什么；没有经人审阅的自然语言证明；四问：陈述、编译、所证、内核漏洞；社区的核验。
-      en: 'This chapter covers: The claimed theorem (RH and Dirichlet GRH); What a build would and would not establish; No reviewed natural-language proof; The four questions: statement, compilation, what
-        is proved, kernel bugs; The community''s checks.'
+      zh: 这一章是全书唯一集中交代机器检查的地方。它先说明形式化声称了什么、机器检查能说明什么与不能说明什么，以及为什么至今没有经同行审阅的书面证明；然后以检验形式证明的四问为框架，照各自的记录列出他人做过的检查，并分清哪些针对本书所讲的展开版、哪些针对原始归档。本书自己不做任何这类检查。
+      en: This chapter is the only place in the book where machine checks are reported. It first says what the formalisation claims, what machine checks do and do not establish, and why there is still no peer-reviewed written proof; then, with the four questions for formal proofs as a frame, it lists the checks others have run, as their records state them, and separates those on the readable edition explained here from those on the original archive. The book itself runs no such checks.
     sections:
     - claimed-theorem
     - what-a-build-establishes
@@ -1615,32 +1582,26 @@ parts:
       en: The five final statements
     guide: final-statements
     intro:
-      zh: 开发的出口是 `Main.lean` 中的五个定理，它们只用 Mathlib 的 `riemannZeta` 与 `DirichletCharacter.LFunction`，没有替换名字，也没有额外的假设。这一章逐条把它们读成数学：黎曼猜想的两种写法 (S1)，对一切 Dirichlet 特征的半平面非零 (S2)（它字面上就是深部陈述 \((\mathrm{ZF}\ast)\)），对一切特征与对本原特征的临界线
-        (S3)、(S4)；然后读写出它们的两个源文件，并说明 \(\zeta(1)\) 的约定值、模 1 的 \(L\) 函数等边界情形为什么不改变陈述的数学含义。从 (S2) 推出其余各条的末端推导由本书认证；每条陈述作为整个开发的定理只有第三方的机器检查。
-      en: 'The exits of the development are the five theorems of `Main.lean`; they use only Mathlib''s `riemannZeta` and `DirichletCharacter.LFunction`, with no name swapped and no extra hypothesis. This
-        chapter reads them one by one as mathematics: two forms of the Riemann Hypothesis (S1), half-plane non-vanishing for all Dirichlet characters (S2) (literally the deep statement \((\mathrm{ZF}\ast)\)),
-        and the critical line for all characters and for primitive characters (S3), (S4); it then reads the two source files that state them, and explains why boundary cases such as the conventional value
-        of \(\zeta(1)\) and the L-function modulo 1 do not change the mathematical meaning of the statements. The endgame deriving the others from (S2) is certified by this book; as theorems of the whole
-        development, the statements have only third-party machine checks.'
+      zh: 形式化的出口是 Main.lean 中的五个定理，它们只用 Mathlib 的 riemannZeta 与 DirichletCharacter.LFunction，没有替换名字，也没有额外的假设。这一章逐条把它们读成数学：黎曼猜想的两种写法 (S1)，一切 Dirichlet 特征的半平面非零 (S2)，一切特征与本原特征的临界线 (S3)、(S4)；然后读写出它们的两个源文件，并说明 \(\zeta(1)\) 的约定值、模 1 的 \(L\) 函数等边界情形为什么不改变陈述的含义。由 (S2) 推出其余各条的完整证明见[[endgame-reduction]]。
+      en: 'The exits of the formalisation are the five theorems of Main.lean; they use only Mathlib''s riemannZeta and DirichletCharacter.LFunction, with no name swapped and no extra hypothesis. This chapter reads them one by one as mathematics: two forms of the Riemann Hypothesis (S1), half-plane non-vanishing for all Dirichlet characters (S2), and the critical line for all characters and for primitive characters (S3), (S4); it then reads the two source files that state them, and explains why boundary cases such as the conventional value of \(\zeta(1)\) and the L-function modulo 1 do not change the meaning of the statements. The complete proof that (S2) implies the others is in [[endgame-reduction]].'
     sections:
     - final-statement-rh
     - final-statement-nonvanishing
     - final-statement-critical-line-all
-    - final-statement-critical-line-primitive
     - main-file
     - statement-conventions
     spine: parts/81-formalization/82-statements.tex
   - id: f-versions
     title:
-      zh: 两个版本与原始路线
-      en: Two editions and the original route
+      zh: 版本与所钉的提交
+      en: Versions and pins
     guide: provenance
     intro:
-      zh: 本章讲：工具链与 Mathlib 版本；原始归档、紧凑版与展开版；社区仓库与名字漂移。
-      en: 'This chapter covers: Toolchain and Mathlib version; The original archive, the compact and the readable edition; The community repository and drifting names.'
+      zh: 本书讲的是重写版仓库在一个固定提交上的展开版。这一章说明它与原始归档、紧凑版、社区仓库及主线文本的关系，各自固定的 Lean 与 Mathlib 版本，以及为什么书中引用的 Lean 名字只对所钉的提交成立。
+      en: The book explains the readable edition of the rewriting's repository at one fixed commit. This chapter describes how it relates to the original archive, the compact edition, the community repository and the main text, which Lean and Mathlib versions each pins, and why the Lean names cited in the book hold only at the pinned commit.
     sections:
-    - toolchain-mathlib-pin
     - three-editions
+    - toolchain-mathlib-pin
     - community-repo-drift
     spine: parts/81-formalization/83-versions.tex
   - id: s-bg-lean
@@ -1649,24 +1610,21 @@ parts:
       en: The least one needs to read a Lean statement
     guide: lean-reading
     intro:
-      zh: 这一章讲读懂最终陈述与末端推导的认证所需的最少的 Lean：依赖类型论与“命题即类型”、Lean 4 与它的内核、三条标准公理、环境与导入闭包，Mathlib 中的 \(\zeta\)、Dirichlet \(L\) 函数与 `RiemannHypothesis`（包括约定值），以及 `lean4export` 导出与 comparator 怎样逐个常量地比对陈述。内核只保证证明了所写的陈述；陈述是否就是想要的数学命题，要另行审查。
-      en: 'This chapter gives the least Lean needed to read the final statements and the certification of the endgame: dependent type theory and propositions as types, Lean 4 and its kernel, the three standard
-        axioms, environments and import closures, \(\zeta\), Dirichlet L-functions and `RiemannHypothesis` in Mathlib (conventional values included), and how the `lean4export` export and the comparator
-        compare statements constant by constant. The kernel guarantees only that the written statement is proved; whether that statement is the intended mathematical proposition needs a separate review.'
+      zh: '这一章讲读懂最终陈述所需的最少的 Lean：依赖类型论与“命题即类型”，Lean 4 与它的内核，三条标准公理与 #print axioms，Mathlib 中的 \(\zeta\)、Dirichlet \(L\) 函数与约定值，陈述的忠实性，以及读所讲代码时要知道的全局设置、阅读约定与背景库的约定。内核只保证证明了所写的陈述；陈述是否就是想要的数学命题，要另行审查。'
+      en: 'This chapter gives the least Lean needed to read the final statements: dependent type theory and propositions as types, Lean 4 and its kernel, the three standard axioms and #print axioms, \(\zeta\), Dirichlet L-functions and conventional values in Mathlib, the faithfulness of statements, and the global settings, reading conventions and conventions of the library that one needs to read the code explained here. The kernel guarantees only that the written statement is proved; whether that statement is the intended mathematical proposition needs a separate review.'
     sections:
     - dependent-type-theory
     - propositions-as-types
     - lean-4
     - lean-kernel
     - standard-axioms
+    - print-axioms
     - mathlib
     - mathlib-junk-values
     - mathlib-riemann-zeta
-    - mathlib-riemann-hypothesis
     - mathlib-dirichlet-l-function
     - mathlib-dirichlet-continuation
     - statement-faithfulness
-    - print-axioms
     - global-settings
     - reading-conventions
     - library-conventions
@@ -1686,8 +1644,8 @@ parts:
       zh: 符号与 Lean 名的对照
       en: Symbols and Lean names
     intro:
-      zh: 本章讲：符号速查。
-      en: 'This chapter covers: Symbol lookup.'
+      zh: 本章讲：字母、Lean 名与大小。
+      en: 'This chapter covers: Letters, Lean names and sizes.'
     sections:
     - symbol-table
     spine: parts/99-appendices/A-symbols.tex
@@ -1706,8 +1664,8 @@ parts:
       zh: 各文本的对照与分歧
       en: The texts compared, and where they differ
     intro:
-      zh: 本章讲：端到端的文字重构；分歧记录：手稿、导读与代码；对照文本。
-      en: 'This chapter covers: An end-to-end written reconstruction; The divergence log: manuscript, expositions and code; The comparison texts.'
+      zh: 本书以代码为准、以主线文本为主线，另拿三份讲同一份代码的文本作对照。这一章先讲主线文本 The Rhythm of Primes 覆盖什么、怎样与代码逐条对应、哪里完整、哪里只是概要、哪些自述本书不采用；再把各文本与所钉代码不一致、或本书不跟随文本的地方逐条列成一张表，每行写明后果与本书讲它的页；最后讲首读提纲、习题讲义与详细讲解各适合做什么。
+      en: The book takes the code as the authority and the main text as its main line, and compares three other texts that explain the same code. This chapter first describes the main text, The Rhythm of Primes, what it covers, how it corresponds to the code statement by statement, where it is complete, where it is only an outline, and which of its claims the book does not adopt; it then lists, one row at a time, every place where a text disagrees with the pinned code or where the book does not follow a text, with the consequence and the page where the book treats it; and it ends with what the outline read first, the workbook and the detailed exposition are each good for.
     sections:
     - mainline-text
     - divergence-table

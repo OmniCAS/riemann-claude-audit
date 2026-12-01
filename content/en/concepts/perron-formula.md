@@ -46,10 +46,9 @@ For the same \(F\), take \(x=4\) and \(c=2\). The endpoint term contributes at m
 
 ## Role in this problem
 
-Perron's formula expresses \(\psi\) and its smoothed counterpart as vertical integrals. The next section uses [[contour-shift-residues|contour shifts and residues]] to extract the main term and the zero terms, producing an [[explicit-formula|explicit formula]]. Under the Riemann Hypothesis, the factors \(x^\rho\) in the non-trivial zero terms all have modulus \(x^{1/2}\).
-
-The ramp formula gives the inverse transform for the smooth weight in [the proof route](#/book/part-statement). The [[mellin-transform-chebyshev|calculation of the smoothed transforms]] uses the forward integral for the same kernel. This puts the arithmetic upper bound in the form needed to draw conclusions about the poles via the [[windowed-landau-criterion|windowed criterion]].
+The main line does not use Perron's formula. It uses only the forward transform ([[mellin-transform]]); the step back from the transform to the prime remainder, the prime number theorem for the remainders ([[one-sided-bound]], Theorem 4), reads one Taylor coefficient of the transform by a Tauberian theorem instead of integrating along a vertical line. This page is background for the [[explicit-formula]]: Perron's formula writes \(\psi(x)\) as a vertical integral, from which [[contour-shift-residues]] extracts the main term and the terms of the zeros.
 
 ## Sources
 
-Titchmarsh 1986, *The Theory of the Riemann Zeta-Function*, for the truncated formula. Montgomery–Vaughan 2007, *Multiplicative Number Theory I*, for Dirichlet series inversion and its error. paper-adriazola-route §2.1 for the forward transform of the ramp.
+- Titchmarsh 1986, *The Theory of the Riemann Zeta-Function*, for the truncated formula. Montgomery–Vaughan 2007, *Multiplicative Number Theory I*, for Dirichlet series inversion and its error.
+- Lean, commit `72fead10`: the header of `Lib/Analytic/PrimeNumberTheorem/Tauberian.lean` says that its Tauberian theorem uses a Taylor coefficient in place of the contour integral of Montgomery–Vaughan §6.2.

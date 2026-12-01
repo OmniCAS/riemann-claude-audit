@@ -18,10 +18,10 @@
 
 ## 在本问题中的作用
 
-对这条路线，局部理论在三处出现。第一，代码中稳定范围的提升定理断言：定号酉群 \(U(n)\) 的自守表示有到 \(U(d)\) 的提升，在每个分裂位处两边的局部分量之间有一个来自 Weil 表示的非零映射（[[theta-lift-nonvanishing]]）。这只说 \(\pi_v\otimes\pi'_v\) 是 \(\omega_v\) 的商，比 Howe 对偶的全部内容（不可约与唯一）弱。它的无穷位条件是对最高权的每个坐标 \(\lambda_i\) 都有 \(d+m_W\le2\lambda_i\)（\(m_W\) 是分裂特征在无穷处的指数），与上面紧对偶对的条件相符 {{status:statement}}。第二，记录的构造用到不分歧的 Howe 对偶来分离泛函（[[separation-of-functionals]]）。第三，沿链的 seesaw 恒等式在分裂位处归结为 \((\mathrm{GL}_a,\mathrm{GL}_b)\) 的线性模型中的局部恒等式（[[seesaw-along-chain]]）。阿基米德的 Howe 对偶与多项式上的 Howe 对偶作为文献定理出现在形式化的文献中（[[lit-metaplectic-representation]]）。
+主线不用 Howe 对偶的全部内容（不可约与唯一），只用局部对应的两个具体部分。在实位处是离散序列的 theta 对应：若两个离散序列参数满足块规则（每一行与每一列或者带符号条件地配成对，或者落在两边秩之差留下的中间范围），就有一个联合调和多项式，它是沿层的子式之积，对两个群都是调和的最高权向量；它被第一个群的离散序列核投影后与自身的内积实部为正，并在第二个群的作用下生成一切投影后的多项式向量（Howe 的论证）。由此，这个联合调和多项式的 Fock 向量是两个类型之间的一条边：用它作数据的提升把一个类型的形式送到另一个类型的形式，两个方向都成立（[[weights-and-parameters]]、[[descent-pairs]]）。上面紧对偶对的例子是这一规则在两边都紧时的情形。在分裂位处用的是不分歧对应的算子形式：Hecke 多项式穿过提升时重新标度，并乘上一个 \(q\)-Pochhammer 因子，这个因子正是上面 Satake 参数中添上的那一段（[[hecke-operators]]）。
 
 ## 出处
 
 - Howe 1979；howe-1989（阿基米德的 Howe 对偶）；Waldspurger 1990（\(p\ne2\)）；Gan–Takeda 2016（一切 \(p\) 进情形）；Kudla 1986（大 theta 的有限长度与首次出现）；Mœglin–Vignéras–Waldspurger 1987；Kashiwara–Vergne 1978（紧对偶对）；Mínguez 2008（第二型对偶对的显式对应）；Kudla 1996（不分歧对应的公式）。
-- paper-jaswal-zenodo §5.3（稳定范围的提升与分裂位处来自 Weil 表示的非零映射）；paper-adriazola-route §4.7（seesaw 中 \((\mathrm{GL}_a,\mathrm{GL}_b)\) 的 Howe 对偶）。
-- alpoge-lean-archive：`src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/HalfIndexLattices/TLiftK.lean`（`TLiftK`，对每个坐标的权条件 \(d+m_W\le2\lambda_i\)）。
+- Lean（提交 `72fead10`）：`Lib/DiscreteSeries/Theta/BlockRule.lean`（`New.isBlockRule_iff_isMatch`）；`Lib/DiscreteSeries/Theta/LocalCorrespondence.lean`（`New.IsMatch.exists_isJointHarmonic`、`New.IsJointHarmonic.howe_argument`、`New.OscillatorPair.re_inner_integratedRep_pos`）；`Lib/Weil/Lift.lean`（`New.IsEdge`、`New.ParamsCorrespond.isEdge_jointHarmonic`）；`Lib/Weil/Unramified/HeckeTransfer.lean`（`New.SiegelWeil.hasHeckePolynomial_formLift`）。
+- Liu，*The Rhythm of Primes*，附录 B.12，定理 B.24，第 468 页；附录 B.16，第 471 页；§15.2，第 81–82 页。

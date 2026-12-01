@@ -20,7 +20,7 @@
 \]
 零点按重数计。在黎曼猜想下，分子的模都是 \(\sqrt x\)。由 [[zero-counting-riemann-von-mangoldt|零点计数公式]]，高度在 \([k,k+1]\) 内的零点有 \(O(\log(k+2))\) 个。逐段相加给出 \(\sum_{|\operatorname{Im}\rho|\le T}|\rho|^{-1}=O(\log^2 T)\)。这便给出所需的误差界。任意实数 \(x\) 与 \(\lfloor x\rfloor+1/2\) 处的 \(\psi\) 值相同，主项之差至多为 \(1/2\)。吸收两个对数因子即得带 \(\varepsilon\) 的界。
 
-反方向用 [[mellin-transform-chebyshev|素数和的积分变换]]。在 \(\operatorname{Re}s>1\) 中，
+反方向用素数和的 [[mellin-transform|Mellin 变换]]。在 \(\operatorname{Re}s>1\) 中，
 \[
 \int_1^\infty(\psi(x)-x)x^{-s-1}\,dx
 =-\frac{\zeta'(s)}{s\zeta(s)}-\frac1{s-1}.
@@ -43,13 +43,13 @@
 
 ## 在本问题中的作用
 
-素数误差界同时提供了黎曼猜想的推论和反向判据。后者的关键是零点在积分变换中留下极点，因此无需从振荡和中逐个分辨零点。
+素数误差界同时提供了黎曼猜想的推论和反向判据。反向判据的关键是零点在积分变换中留下极点，因此无需从振荡和中逐个分辨零点；证明中关于单侧判据的一段说明，只要一侧的界，再加上对实零点的处理，就已经够了。
 
-[证明路线](#/book/part-statement)的解析部分采用 [[smoothed-prime-sums|平滑素数和]]。[[windowed-landau-criterion|窗口判据]]借助这类和的单侧上界排除零点，上界只要求在一列区间上成立。对含实特征的组合，还需用 [[windowed-landau-criterion|实零点处的留数符号]] 处理实轴上的奇点。
+这正是这本书讲的证明的出发点，它是那段单侧论证的变形（[[one-sided-criterion]]）。素数和换成只计入 \(\mathbb Q(\sqrt{-d})\) 中不分裂的素数（即惰性的素数与 \(d\)）、并限于模 \(q_0\) 余 \(1\) 的类的斜坡和，误差项换成素数余项 \(R_{q_0}\)；要证的界是 \(R_{q_0}(x)\le x^{-1/2+\varepsilon}\)，对应于这里的 \(x^{1/2+\varepsilon}\)，只是余项多除了一个 \(x\)。实零点的问题也不靠 \(\zeta\) 在 \((0,1)\) 上没有零点来解决：\(L(s,\psi)\) 的实零点的留数符号本来就对，扭 \(L(s,\psi\chi_d)\) 的零点则在给定的点之后靠选取 \(d\) 避开（[[choice-of-d]]）。
 
 ## 出处
 
 - Titchmarsh 1986；Ingham 1932：素数误差与零点位置。
 - Davenport 2000：截断显式公式与分部求和。
-- Landau 1905：非负函数的积分变换在收敛横坐标处的奇点。
-- paper-adriazola-route §2.3–2.6；paper-rubinstein-zeta §I.1：单侧判据及其窗口形式。
+- Landau 1905：非负函数的积分变换在收敛横坐标处的奇点。Montgomery–Vaughan 2007，§15.1：单侧判据的经典形式。
+- Liu，*The Rhythm of Primes*，§5（定理 5.6–5.7，第 20–21 页）。

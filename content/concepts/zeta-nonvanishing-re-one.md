@@ -61,11 +61,12 @@
 
 对 Dirichlet 特征 \(\chi\) 有同样的结论（[[l-nonvanishing-re-one]]），证明用 \(L(\sigma,\chi_0)^3L(\sigma+it,\chi)^4L(\sigma+2it,\chi^2)\)，\(\chi_0\) 是同模的主特征。论证在一种情形失效：\(\chi\) 是非主的实特征而 \(t=0\)，这时 \(\chi^2\) 是主特征，\(L(\sigma,\chi^2)\) 在 \(\sigma\to1\) 时有极点。\(L(1,\chi)\neq0\) 要用别的方法证明，它是 Dirichlet 素数定理的核心。主特征的 \(L\) 函数在 \(s=1\) 处是极点，不在讨论之列。
 
-在主线中，这条定理及其 Dirichlet 版本用在[[one-sided-criterion]]里：那里的函数 \(E_\psi\)（\(\psi\) 为主特征时是 \((s-1)L(s,\psi)\)，否则是 \(L(s,\psi)\)）在 \(\operatorname{Re}s\ge1\) 上没有零点，所以由它们的对数导数组成的 \(G_q\) 在 \(\operatorname{Re}s\ge1\) 上全纯。从半平面上不为零推出各条最终陈述的推导不用这条定理；反过来，临界线形式加上这条定理又给出半平面形式，所以这两种形式等价（[[endgame-reduction]]）。
+在主线中，这条定理及其 Dirichlet 版本用在[[one-sided-criterion]]里：那里的函数 \(E_\psi\)（\(\psi\) 为主特征时是 \((s-1)L(s,\psi)\)，否则是 \(L(s,\psi)\)）在 \(\operatorname{Re}s\ge1\) 上没有零点，所以由它们的对数导数组成的 \(G_q\) 在 \(\operatorname{Re}s\ge1\) 上全纯。[[choice-of-d]] 的命题 4 也用它：零点满足 \(\operatorname{Re}s<1\)，所以落在三线定理所用的带 \(\tfrac12\le\operatorname{Re}s\le2\) 中。余项的素数定理用的是它的定量加强，即 \(\operatorname{Re}s=1\) 附近的无零点区域（[[one-sided-bound]]，定理 4）。从半平面上不为零推出各条最终陈述的推导不用这条定理；反过来，临界线形式加上这条定理又给出半平面形式，所以这两种形式等价（[[endgame-reduction]]）。
 
 ## 出处
 
 - Titchmarsh 1986：\(\zeta(1+it)\neq0\) 的证明与 \(1/\zeta(1+it)=O(\log|t|)\)。3–4–1 不等式的论证出自 Mertens（1898）。
 - Davenport 2000：\(L(1+it,\chi)\neq0\)、\(L(1,\chi)\neq0\) 与零点区域。
-- paper-adriazola-route §2.1（式 (2.3)–(2.5) 与所用的四条经典事实）、§2.4 Corollary 2.5。
+- Liu，*The Rhythm of Primes*，引理 4.6（第 17 页），定理 6.3（第 22 页），命题 B.12（第 462 页）。
+- Lean，commit `72fead10`：`New.entireL_ne_zero`（`Lib/Analytic/EntireLFunction.lean`），它用 Mathlib 的 `DirichletCharacter.LFunction_ne_zero_of_one_le_re`；Mathlib 的 `riemannZeta_ne_zero_of_one_le_re`。
 - 表中的数值用 mpmath 计算。

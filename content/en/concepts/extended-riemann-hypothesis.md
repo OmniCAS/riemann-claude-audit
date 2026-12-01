@@ -14,7 +14,7 @@ Let \(d_K\) be the discriminant, \(r_1\) the number of real embeddings and \(r_2
 \]
 gives the completed function \(\Lambda_K(s)\). It continues meromorphically to the plane, has simple poles at \(s=0,1\), and satisfies \(\Lambda_K(s)=\Lambda_K(1-s)\). Its zeros are the non-trivial zeros of \(\zeta_K\) and lie in \(0<\operatorname{Re}s<1\).
 
-For Dedekind zeta functions, the **extended Riemann hypothesis** (ERH) asserts that those zeros satisfy \(\operatorname{Re}s=\tfrac12\) for every number field \(K\). One can ask the same question for unitary [[hecke-characters|Hecke \(L\)-functions]] over \(K\). The trivial character gives \(\zeta_K\). More generally, there is a critical-line conjecture for the non-trivial zeros of the standard \(L\)-functions of unitary cuspidal [[regular-algebraic-representations|automorphic representations]] of general linear groups. Terminology varies, so the scope of a statement is determined by the family it specifies.
+For Dedekind zeta functions, the **extended Riemann hypothesis** (ERH) asserts that those zeros satisfy \(\operatorname{Re}s=\tfrac12\) for every number field \(K\). One can ask the same question for unitary [[hecke-characters|Hecke \(L\)-functions]] over \(K\). The trivial character gives \(\zeta_K\). More generally, there is a critical-line conjecture for the non-trivial zeros of the standard \(L\)-functions of unitary cuspidal [[automorphic-forms-adelic|automorphic representations]] of general linear groups. Terminology varies, so the scope of a statement is determined by the family it specifies.
 
 ## Proof
 
@@ -40,8 +40,8 @@ The quadratic discriminant is \(3\) modulo \(5\), a nonsquare. Since \(5\) does 
 
 ## Role in this problem
 
-Abelian factorisation shows how the hypothesis of the preceding section would also govern prime ideals in a class of number fields. For general number fields, higher-dimensional representations can occur, and the corresponding zero estimates are needed to control [[global-class-field-theory|prime splitting types]]. In [the proof route](#/book/part-statement), the [[endgame-reduction|final reduction]] concerns Dirichlet functions. The route uses Hecke functions over number fields through classical properties such as [[lit-hecke-tate-functional-equation|holomorphy and non-vanishing at one point]].
+Abelian factorisation shows how GRH for Dirichlet \(L\)-functions would also govern the prime ideals of abelian number fields; for general number fields higher-dimensional representations occur, and their zeros are needed to control [[global-class-field-theory|the splitting types of primes]]. The main line neither uses nor claims ERH: its theorem concerns Dirichlet \(L\)-functions only ([[endgame-reduction]]). Hecke \(L\)-functions of number fields enter its proof only through their values and their behaviour at \(s=1\): continuation to \(s=1\), non-vanishing there and the resulting prime densities, and Hecke \(L\)-values at integers in the norms of theta lifts ([Theorem C](#/book/part-determinant)); their zeros in the critical strip never occur.
 
 ## Sources
 
-Neukirch 1999 (*Algebraic Number Theory*). Iwaniec–Kowalski 2004 (*Analytic Number Theory*). For effective estimates for prime splitting, see Lagarias–Odlyzko 1977.
+Neukirch 1999 (*Algebraic Number Theory*). Iwaniec–Kowalski 2004 (*Analytic Number Theory*). For effective estimates for prime splitting, see Lagarias–Odlyzko 1977. Lean, commit `72fead10`: `Lib/ClassField/HeckeL/ContinuationAtOne.lean` (Hecke \(L\)-functions at \(s=1\): continuation, prime densities, non-vanishing); the Hecke \(L\)-values of theta lifts are in `New/OneLift/HeckeValues`.

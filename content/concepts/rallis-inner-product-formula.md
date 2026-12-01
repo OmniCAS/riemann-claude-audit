@@ -15,7 +15,7 @@ Z(s,f_1,f_2,\Phi)=\int_{G(\mathbb A)}\Phi\bigl(\delta\,(g,1),s\bigr)\,\langle\pi
 \[
 Z(s,f_1,f_2,\Phi)=\frac{L^S(s+\tfrac12,\pi\times\chi)}{d^S(s)}\prod_{v\in S}Z_v(s),
 \]
-这是 \(\pi\) 的标准 \(L\) 函数（即 \(\pi\) 到 \(\mathrm{GL}_n(\mathbb A_E)\) 的基变换的 \(L\) 函数，用 \(\chi\) 扭）的积分表示（[[regular-algebraic-representations]]）。
+这是 \(\pi\) 的标准 \(L\) 函数（即 \(\pi\) 到 \(\mathrm{GL}_n(\mathbb A_E)\) 的基变换的 \(L\) 函数，用 \(\chi\) 扭）的积分表示（[[base-change-unitary-gl]]）。
 
 ### Rallis 内积公式
 
@@ -38,11 +38,10 @@ Z(s,f_1,f_2,\Phi)=\frac{L^S(s+\tfrac12,\pi\times\chi)}{d^S(s)}\prod_{v\in S}Z_v(
 
 倍化方法是得到典型群标准 \(L\) 函数的解析延拓与函数方程的主要方法之一；Rallis 内积公式把 theta 提升的非零性与 \(L\) 值联系起来。
 
-在证明路线里，它们出现在三处。第一，[Galois 侧](#/book/part-galois) 用到定号酉群之间稳定范围内 theta 提升的存在：从标准定号的 \(U(n)\) 到 \(U(d)\)（\(d\) 超过一个阈值），每个权满足条件的自守表示都有提升（[[theta-lift-nonvanishing]]）。经典上这正是由 Rallis 内积公式与倍化方法证明的那类陈述。在代码中它是那里构造 Galois 表示的一个输入，有一条定理给出它；这条定理的证明由一组工具组装而成，其中有定号空间的 Siegel–Weil 公式、倍化恒等式与 Siegel Eisenstein 级数的延拓，与经典的路径一致，但这些工具本身的证明还没有往下读 {{status:statement}}。第二，倍化方法与内积公式作为文献定理出现，倍化方法的陈述中间有一个平凡的合取项（[[lit-siegel-weil-convergent]]、[[trivial-literature-slots]]）。第三，记录一侧比较两个 theta 积分时，去掉一个双曲平面使常数乘上一个部分 Hecke \(L\) 值，这是 Rallis 型的步进关系，但没有找到文献（[[theta-integral-agreement]]）。若链的各步确是 theta 提升，Rallis 公式会给出它们的 Petersson 范数；路线并不这样做，它用 Fock 模型中的 Cauchy–Schwarz 不等式从上方估计提升的范数（[[period-map-height]]）。
+主线在 Weil 的收敛范围（源空间秩的两倍小于目标空间的秩）内、对速降的形式使用内积公式，并且不把非分歧位处的局部积分算成 \(L\) 因子，而是留作一个按陪集求和的级数：对在一个水平 \(J\) 处“锐”的有限数据，\(\langle\Theta y',\Theta y\rangle\) 等于一个只依赖空间与实数据的常数 \(A\neq0\) 乘以数据的质量 \(c\)，再乘以 \(\sum_\gamma\mathrm{mc}(\gamma)\langle y',R(\gamma)y\rangle\)，\(\mathrm{mc}(\gamma)\) 是 \(\gamma\) 改变真空矩阵系数的因子（[[rallis-sharp-data]]）。由此得到三件事。其一，单次提升 \(W_j\to V_j\) 对每个扭都是单射，它的 Gram 形式是一个不依赖扭的非零常数，乘以水平与扭的导子处的一个计数，再乘以 Hecke 算子之和；这是定理 C 中一次提升的范数，也进入链的范数与比较算子（[[adjoint-theta-lift]]、[[single-lift]]、[[triangle-of-lifts]]、[[three-exchanges]]）。其二，秩一时陪集和就是部分 Hecke \(L\) 值：\(\mathrm U(1)\) 的特征提升到定号的 \(\mathrm U(2k)\)（\(k\ge2\)）后，范数平方是一个显式常数乘以 \(L^D(k,\nu^{-1})\) 再除以一个部分 Euler 积（[[character-lift-hecke-l]]）。其三，在 Galois 一侧，定号 \(\mathrm U(n)\) 到 \(\mathrm U(n+s)\)（\(s>n\)）的 theta 提升非零（[[theta-lift-nonvanishing]]）。交换恒等式中去掉一个双曲平面时常数怎样变化，另由塔性质计算，步进因子是部分 Hecke \(L\) 值（[[exchange-identity]]）。
 
 ## 出处
 
-- Piatetski-Shapiro–Rallis 1987（倍化方法）；Rallis 1984、1987（内积公式）；Li 1990（稳定范围内的局部 theta 提升）；Li 1992（酉群的倍化方法与稳定范围的非零性）；Harris–Kudla–Sweet 1996；Kudla–Rallis 1994；Lapid–Rallis 2005（倍化的局部因子）；Gan–Qiu–Takeda 2014、Yamana 2014（一般情形的正则化内积公式）。
-- alpoge-remark 第 4 页时间线第 12 条（seesaw 一步中的 “Rallis”）。
-- paper-jaswal-zenodo §4.3（倍化方法；去掉双曲平面时常数乘上 \(L^{S_0}\) 的值，没有找到文献）、§5.3（稳定范围的提升作为 Galois 表示构造的输入）。
-- alpoge-lean-archive：`src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/HalfIndexLattices/TLiftK.lean`（`TLiftK`）；`.../ThetaParseval/ThetaKernels/TLiftK.lean`（`UpperTheory.TP.K.tLiftK`）；`.../ThetaParseval/ThetaKernels/TPGHolds.lean`（`tools_holds_k` 的字段 `swFull`、`dbl` 等，`tLift_holds_k`）。
+- Piatetski-Shapiro–Rallis 1987（倍化方法）；Rallis 1984、1987（内积公式）；Li 1990（稳定范围内的局部 theta 提升）；Li 1992（酉群的倍化方法与稳定范围的非零性）；Harris–Kudla–Sweet 1996；Kudla–Rallis 1994；Lapid–Rallis 2005（倍化的局部因子）；Gan–Qiu–Takeda 2014、Yamana 2014（一般情形的正则化内积公式）；Yang 1997、Harris–Li–Skinner 2005（Hecke \(L\) 值作为 theta 提升的范数）。
+- Lean（提交 `72fead10`）：`Lib/SiegelWeil/RallisInner/Doubling.lean`（`New.SiegelWeil.integral_conj_theta_mul_theta`：倍化恒等式；`New.SiegelWeil.inner_product_formula`）；`Lib/SiegelWeil/RallisInner/SharpData.lean`（`New.SiegelWeil.IsSharp.petersson_lift_eq_integral`、`New.SiegelWeil.exists_petersson_formLift_eq_rallisSeries`、`New.vacuumSum_eq_L_div_eulerProd`）；`New/Determinant/Norms/AdjointThetaLift.lean`（`New.Data.singleLift_injective`、`New.Data.exists_hasSum_rallisTerm_inner_singleLift`）；`New/OneLift/HeckeValues/CharacterLiftNorm.lean`（`New.LValueData.inner_thetaLift_constForm_self`）。
+- Liu，*The Rhythm of Primes*，附录 B.21，定理 B.34，第 479 页；§30，第 255–259 页；§35.3，第 342 页。

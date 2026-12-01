@@ -1,65 +1,49 @@
-Several reconstructions describe this route as Chebyshev's argument run with a far better “integer”. This page gives the classical argument: which primes divide an integer and how large it is, compared with each other, give an upper bound for a sum over primes. It then explains why the argument yields only constant precision, and which conditions a better “integer” has to meet.
+The proof of the one-sided bound is a comparison of divisibility with size. The first comparison of this kind is Chebyshev's: a binomial coefficient is divisible by many primes and yet not too large, and this bounds a prime sum. This page explains the principle, why one integer gives only constants, and how the proof replaces one integer by the Gram determinant of many vectors: bounded from above by the sizes of the vectors and from below by their integrality.
 
 ## Two pieces of information about one integer
 
-Let \(N=\binom{2n}n\). Every prime \(p\) with \(n<p\le2n\) divides \((2n)!\) but not \((n!)^2\), so it divides \(N\); on the other hand \(N\le(1+1)^{2n}=4^n\). A positive integer divisible by several distinct primes is at least their product, hence
-\[
-\theta(2n)-\theta(n)=\sum_{n<p\le2n}\log p\le\log\binom{2n}n\le n\log4 ,
-\]
-where \(\theta(x)=\sum_{p\le x}\log p\). A slight variant of the argument (with \(\binom{2m+1}m\)), repeated by halving, gives \(\theta(x)\le x\log4\approx1.386x\) for every \(x\ge1\) {{status:classical}} ([[chebyshev-erdos-divisibility]]).
+If a non-zero integer \(v\) is divisible by an integer \(Q\ge1\), then \(\log Q\le\log|v|\). This one sentence uses two pieces of information about \(v\): its divisibility at each prime, and its size in the real numbers.
 
-The general principle is this: if a non-zero integer \(\Delta\) is divisible by \(p^{e_p}\) for every prime \(p\) in a set \(S\), then
-\[
-\sum_{p\in S}e_p\log p\le\log|\Delta| .
-\]
-For a non-zero algebraic integer it is the product formula \(\sum_v\log|\Delta|_v=0\): the more divisible it is at the finite places, the larger it must be at the archimedean places ([[gram-determinant-squeeze]]) {{status:classical}}. Divisibility is a statement about each prime separately, size is a statement about real numbers, and this inequality is the bridge between them. It always points the same way: it bounds primes from above, which is exactly the direction the one-sided criterion of [the first page](#/ideas-primes-zeros) needs. It is also the version over the integers of “as many zeros as poles” in Stepanov's method.
+**Theorem (Chebyshev).** (a) The product of the primes in \((n,2n]\) divides \(\binom{2n}n\), and \(\binom{2n}n<4^n\), so \(\theta(2n)-\theta(n)<n\log4\). (b) For the Hilbert matrix \(H_n=\bigl(\tfrac1{i+j+1}\bigr)_{0\le i,j<n}\), \(d_{2n-1}^{\,n}\det H_n\) is a positive integer and \(\det H_n\le4^{-(n-1)^2}\); hence \(\psi(x)\ge(x-5)\log2\) ([[chebyshev-erdos-divisibility]]) {{status:classical}}.
+
+The direction of (a) is exactly what the one-sided criterion needs: forced divisibility together with an upper bound for the size gives an upper bound for a prime sum. (b) has the shape of the lower bound: a family of vectors with integer coordinates and integral inner products has a Gram determinant that is a non-zero integer, hence at least \(1\).
 
 ## The numbers
 
-| \(n\) | \(\theta(2n)-\theta(n)\) | \(\log\binom{2n}n\) | \(n\log4\) | \((\theta(2n)-\theta(n))/n\) |
-|---|---|---|---|---|
-| 10 | 10.74 | 12.13 | 13.86 | 1.0740 |
-| 100 | 104.84 | 135.75 | 138.63 | 1.0484 |
-| 1000 | 983.59 | 1382.27 | 1386.29 | 0.9836 |
-| \(10^4\) | 9909.32 | 13857.77 | 13862.94 | 0.9909 |
-| \(10^5\) | 99833.58 | 138623.11 | 138629.44 | 0.9983 |
-| \(10^6\) | 1000103.55 | 1386286.88 | 1386294.36 | 1.0001 |
+For \(n=10\), \(\binom{20}{10}=184756=2^2\cdot11\cdot13\cdot17\cdot19\); the four primes of \((10,20]\) divide it, and \(\theta(20)-\theta(10)=\log46189=10.74<10\log4=13.86\). For the Hilbert determinant, with \(N=2n-1\):
 
-The inequality holds everywhere but always loses a constant factor: by the prime number theorem the left side is about \(n\), while the bound is \(1.386n\); RH says that the error is \(O(\sqrt n\log^2n)\). The side of the size loses almost nothing: \(\log\binom{2n}n\) and \(n\log4\) differ only by \(O(\log n)\). The whole loss is on the side of divisibility: \(N\) is also divisible by many primes up to \(n\), whose exponents do not enter the left side. The data are in [the computations](#/computations?at=toy-finite-field).
+| \(n\) | \(N\) | \(\psi(N)/N\) | \(\log(1/\det H_n)/(nN)\) |
+|---|---|---|---|
+| \(10\) | \(19\) | \(1.014\) | \(0.638\) |
+| \(100\) | \(199\) | \(1.036\) | \(0.6875\) |
+| \(500\) | \(999\) | \(0.998\) | \(0.6920\) |
+
+The last column tends to \(\log2=0.6931\), while \(\psi(N)/N\) tends to \(1\): the determinant gives the right order of magnitude and the wrong constant. See [the computations](#/computations?at=chebyshev-hilbert).
 
 ## Where it stalls
 
-The divisibility of \(N\) is known exactly; the problem is its shape. By Legendre's formula the exponent of \(p\) in \(n!\) is \(\sum_{h\ge1}\lfloor n/p^h\rfloor\), so
+The loss comes from the floors. Legendre's formula gives \(\log\binom{2n}n=\sum_{r\le2n}\Lambda(r)\,u(n/r)\), where \(u(t)=\lfloor2t\rfloor-2\lfloor t\rfloor\) takes only the values \(0\) and \(1\): it is \(1\) throughout \((n,2n]\) and jumps about below \(n\). A floor is taken at every prime power, and the resulting uncertainty is of the same order as the \(\psi\) to be estimated, so such combinations never give the constant \(1\) {{status:classical}}.
+
+The proof of the one-sided bound avoids this loss in two ways. First, it measures divisibility by *ramps*: at a place \(\tau\), the divisibility of a derivative of order \(y\), summed over the primes with weight \(\log p\), is the prime sum
 \[
-\log n!=\sum_{r\le n}\Lambda(r)\Bigl\lfloor\frac nr\Bigr\rfloor .
+s_{\mathrm{fin}}(y,\tau)=\sum_{\nu\le a}\Lambda(\nu)\bigl(1-\chi_d(\nu)\bigr)\Bigl(\frac y\nu-\kappa(-\nu\tau)\Bigr)_+ ,
 \]
-By Stirling's formula the left side equals \(n\log n-n+O(\log n)\). Without the floor, the right side would be \(n\sum_{r\le n}\Lambda(r)/r=S(n)+\psi(n)\), where \(S(n)=\sum_{r\le n}\Lambda(r)(n/r-1)\) is exactly the body of the smoothed prime sum of [the first page](#/ideas-primes-zeros). But the floor is there: writing \(\lfloor n/r\rfloor=n/r-\{n/r\}\), the fractional parts contribute \(\sum_{r\le n}\Lambda(r)\{n/r\}\), which is of size \(n\), as large as the term \(-n\) on the left. All the information about \(\psi(n)-n\) is hidden in these fractional parts, and the identity cannot separate it. This is why Chebyshev's method gives only \(c_1n\le\psi(n)\le c_2n\) {{status:classical}}. Ratios of factorials behave the same way: the contribution \(\lfloor2n/p^h\rfloor-2\lfloor n/p^h\rfloor\) of \(p^h\) to \(\binom{2n}n\) takes only the values 0 and 1; it is a step function, never a smooth one.
+which has no floors ([[total-remainder]]). The exponent asked of each prime \(\ell\) is rounded only once, and the total loss from rounding is at most \(\sum\log\ell\) over the non-split primes (that is, the inert primes and \(d\)) below \(x_1\) and the level \(N\), which is at most \(b\), while the errors of the whole argument are measured in the unit \(fa\log^3b\), \(a=xb\) ([[chebyshev-erdos-divisibility]], “The loss from the floors”) {{status:classical}}. Second, it does not use one integer but many vectors.
 
-The same principle gives lower bounds. The Hilbert matrix \(H_n=\bigl(1/(i+j+1)\bigr)_{0\le i,j<n}\) multiplied by \(\operatorname{lcm}(1,\dots,2n-1)\) is an integer matrix with non-zero determinant, so that determinant is at least 1; the closed form of \(\det H_n\) then gives \(\psi(N)\ge(\log2)N-O(1)\). An integer determinant gives an inequality in one direction, again with a constant worse than the 1 of the prime number theorem; as [the previous page](#/ideas-stepanov) said, raising the auxiliary polynomial to a power does not improve this constant.
+## Divisibility against size for a family of vectors
 
-![The logarithm of the Hilbert determinant as the order grows](figures/hilbert-det.svg)
+Let \(F\) be a number field on which complex conjugation commutes with every embedding, and \(v_1,\dots,v_n\in F^N\) linearly independent. The family has **covolume at most \(c\)** if the Gram determinant of every conjugate is at most \(e^c\); it has **index at most \(\delta\)** if above every prime \(\ell\) an integral matrix whose determinant has \(\ell\)-adic valuation at most \(\delta_\ell\) makes the family integral, with \(\sum_\ell\delta_\ell\log\ell\le\delta\).
 
-*Figure: \(-\log\det H_n/n^2\) for \(n\le400\), tending to \(\log4\). \(1/\det H_n\) is an integer: the lattice \(\mathbb Z[x]_{<n}\) of integer polynomials has a tiny covolume in \(L^2[0,1]\), and integrality and size meet head on. See [the computations](#/computations?at=chebyshev-hilbert).*
+**Theorem (a Gram determinant from both sides).** (a) If every \(v_i\) has squared length at most \(e^\beta\) at every conjugate, the covolume is at most \(n\beta\) (Hadamard). (b) If the covolume is at most \(c\) and the index at most \(\delta\), then \(c+2\delta\ge0\) (the product formula) ([[gram-determinant-squeeze]]) {{status:proof}}.
 
-## What a better “integer” has to satisfy
+Together: if the \(v_i/Q\) have index at most \(\delta\), then \(\log Q\le\beta/2+\delta/n\). This is Chebyshev's principle for a family of vectors: short vectors cannot have a large common factor. For \(n=1\) and \(F=\mathbb Q\) it is the sentence at the top of this page.
 
-By the analysis above, a non-zero “integer” \(\Delta\) that makes the comparison precise to \(\sqrt x\) must meet at least three conditions:
-
-1. the exponent of \(p^h\) in \(\Delta\) is a smooth function of \(p^h\), such as the ramp \((x/p^h-1)_+\), with no floor function, or with rounding whose effect is negligible;
-2. \(\log|\Delta|\) is known with an error much smaller than its linear term, smaller by a factor of about \(x^{-1/2}\);
-3. the primes that occur are all primes, or a set of primes that can be related to all primes.
-
-No single integer meets all three. The route's claimed answer is this: derivatives of functions on an elliptic curve with complex multiplication are divisible at the inert primes \(p\) to the smooth exponent \(a/p+a/p^3+\cdots\); subtracting a weight \(w\) turns each term \(a/p^h\) into \((a/p^h-w)_+=w(x/p^h-1)_+\) with \(x=a/w\), exactly the ramp that \(G\) uses; and to control the size down to the linear term, the single number has to be replaced by maps between lattices built from theta series {{status:reconstruction}}. One reconstruction gives a toy model: divisibility \(D(a)=\sum_{n\le a}\Lambda(n)(1-\chi(n))(a/n-1)\) and size \(M(a)=a\bigl(\log a-1-\gamma+\tfrac{L'}{L}(1,\chi)\bigr)\), both with main term \(a\log a\), and exactly
-\[
-D(a)-M(a)=G(a)-G_\chi(a).
-\]
-So “divisibility at most size” is here a one-sided bound for \(G-G_\chi\), and as soon as the twisted sum \(G_\chi\) is small it gives an upper bound for \(G\) {{status:reconstruction}}. These constructions are the subject of the page [New “integers”](#/ideas-cm-integers); the classical part is in the chapter [Chebyshev's divisibility argument and integer determinants](#/book/o-chebyshev), and the counterparts in the route are [[inert-prime-identity]] and [[balance-identity]].
+A single vector is not enough. The derivatives \(A_n=\operatorname{sl}^{(n)}(0)\) of the lemniscate sine are integers, divisible by \(p^{\lfloor np/(p^2-1)\rfloor}\) for every prime \(p\equiv3\pmod4\) ([[gram-determinant-squeeze]], Theorem 7, stated only) {{status:statement}}; granting this, the sentence at the top applied to them gives only \(\sum_{p\le a,\,p\equiv3\,(4)}\log p/p\le\log a+O(1)\), while the truth is \(\tfrac12\log a+O(1)\): \(\log|A_a|\) is about \(a\log a\), only half of it comes from these primes, and the remaining cofactor contributes nothing to the inequality. The proof therefore uses a whole family of vectors in a space of dimension \(D\), and replaces the \(0\) of (b) by the main amount \(D\,h\): this is Theorem C; see [Three theorems: what cancels, and one half](#/ideas-cancellation).
 
 ## Sources
 
-- Chebyshev 1852; P. Erdős 1932 (the form with the middle binomial coefficient); Legendre 1808 (the exponent of a prime in \(n!\)); the proof of \(\theta(x)<x\log4\) in Hardy–Wright (*An Introduction to the Theory of Numbers*).
-- The form of the argument, why the floor function stops the method at constants, the three conditions on a better “integer”, and the description as Chebyshev's argument run with a far better integer: [the zeta-case guide](#/paper/paper-rubinstein-zeta) §I.0, §I.2 (inequalities (I.5)–(I.7) and conditions (W1)–(W3)), §I.3.
-- The toy model \(D(a)\), \(M(a)\) and the identity \(D(a)-M(a)=G(a)-G_\chi(a)\): [the code-map guide](#/paper/paper-jaswal-zenodo) §1 (M. Jaswal), which calls it Chebyshev's argument with a period in place of a ratio of factorials.
-- The lower bound from the Hilbert determinant and the check with Selberg integrals: main-line paper ([paper-adriazola-route](#/paper/paper-adriazola-route)) §3.3, Proposition 3.4, and §4.2, Proposition 4.3.
-- The product formula as the core: [the architecture guide](#/paper/paper-naskrecki-guide) §4; [the long exposition](#/paper/paper-kramer-unpacking) §5.7; [the attribution note](#/paper/paper-zhang-ihes) §1.3.
-- Numbers: our toy computation `scripts/computations/toy_finite_field.py`, part 4; the Hilbert determinant: `scripts/computations/chebyshev_hilbert.py`.
+- P. L. Chebyshev 1852; P. Erdős 1932; A.-M. Legendre 1808; D. Hilbert 1894 (the determinant of the Hilbert matrix); for detailed sources and proofs see [[chebyshev-erdos-divisibility]].
+- Ramps, rounding once, and the total loss from rounding: Lean `New.Data.localPrimeSum`, `New.Data.gainExponent`, `New.Data.sum_log_smallNonsplitPrimes_union_le` (commit `72fead10`); see the section “The loss from the floors” of [[chebyshev-erdos-divisibility]].
+- A Gram determinant from both sides: Lean `New.TwistedLattice.covolumeLe_of_normSqAt_le`, `New.TwistedLattice.covolume_add_index_nonneg`, `New.log_product_formula` (commit `72fead10`); Liu, *The Rhythm of Primes* ([paper-liu-rhythm](#/paper/paper-liu-rhythm)), §7 (Theorem 7.14, p. 28).
+- The lemniscate example and “why a single number fails”: Rubinstein, *An outline of the shortened proof* ([paper-rubinstein-outline](#/paper/paper-rubinstein-outline)), sections “Chebyshev's principle” and “Why a single number fails”; proofs on [[gram-determinant-squeeze]].
+- Numbers: [the computations](#/computations?at=chebyshev-hilbert).

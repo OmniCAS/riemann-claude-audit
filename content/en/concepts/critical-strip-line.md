@@ -41,10 +41,11 @@ The whole question of the non-trivial zeros lives in the critical strip. Proposi
 
 For Dirichlet L-functions the symmetry takes a different form. For a primitive character \(\chi\), the functional equation sends a zero \(\rho\) of \(L(s,\chi)\) to the zero \(1-\rho\) of \(L(s,\bar\chi)\) ([[functional-equation-dirichlet]]), and conjugation sends \(\rho\) to the zero \(\bar\rho\) of \(L(s,\bar\chi)\); composing the two, \(\rho\mapsto1-\bar\rho\) preserves the zero set of \(L(s,\chi)\) itself. So the zeros of a fixed L-function are symmetric about the critical line, but not necessarily about the real axis when \(\chi\) is not real. The L-function of an imprimitive character differs from that of the primitive character inducing it by finitely many factors \(1-\chi^*(p)p^{-s}\), which vanish only on \(\operatorname{Re}s=0\), so the two have the same zeros in the critical strip.
 
-The main line sets out to prove exactly the right-half form: no Dirichlet L-function has a zero with \(\operatorname{Re}s>\tfrac12\) (with \(s=1\) excluded for principal characters); the reflection above then turns it into the statements on the critical line ([[endgame-reduction]]). The [[windowed-landau-criterion]] deduces the absence of zeros in a half-plane \(\operatorname{Re}s>\theta\) from one-sided upper bounds for sums over primes; it uses that \(\zeta\) and \(L(s,\chi)\) do not vanish on \(\operatorname{Re}s\ge1\), and its sampled form for \(\zeta\) also uses Proposition 1 (c).
+What the proof explained in this book sets out to prove is exactly the half-plane form: no Dirichlet \(L\)-function has zeros in \(\operatorname{Re}s>\tfrac12\) (apart from \(s=1\) for a principal character); the reflection above then gives the statements on the critical line ([[endgame-reduction]]). The one-sided criterion also uses that \(\zeta\) and \(L(s,\chi)\) do not vanish on \(\operatorname{Re}s\ge1\) ([[zeta-nonvanishing-re-one]]): this makes the function \(G_q\) of the criterion, built from logarithmic derivatives, holomorphic on \(\operatorname{Re}s\ge1\) ([[one-sided-criterion]]).
 
 ## Sources
 
 - Titchmarsh 1986; Davenport 2000; Edwards 1974: non-trivial zeros, the function \(\xi\) and the symmetry of the zeros.
-- paper-adriazola-route §2.1 (the four classical facts used, among them that \(\zeta\) has no zeros in \((0,1)\)), §2.5, Proposition 2.8 (the sampled form with equally spaced dilations).
+- Liu, *The Rhythm of Primes*, Theorem 9.8 (p. 38), Lemma 4.6 (p. 17).
+- Lean, commit `72fead10`: `New.zeros_on_line` (`New/Main.lean`); `New.entireL_ne_zero` (`Lib/Analytic/EntireLFunction.lean`).
 - The imaginary parts of the first three zeros and the values of \(\zeta(\tfrac12)\) and \(\zeta'(-2)\): computed with mpmath.

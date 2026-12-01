@@ -55,11 +55,7 @@ F(s)=\zeta(s)L(s,\chi)=\sum_{n\ge1}a_nn^{-s},\qquad a_n=\sum_{d\mid n}\chi(d).
 
 这条定理是广义黎曼猜想的边界情形：猜想把非零的区域从 \(\operatorname{Re}s\ge1\) 推到 \(\operatorname{Re}s>\tfrac12\)。它本身配合 Tauber 型的论证，给出算术级数中的素数定理 \(\psi(x;N,a)\sim x/\varphi(N)\)（[[pnt-arithmetic-progressions]]）。
 
-在[证明路线](#/book/part-statement)里，平滑 Chebyshev 函数
-\[
-G_\chi(x)=\sum_{n\le x}\Lambda(n)\operatorname{Re}\chi(n)\Bigl(\frac xn-1\Bigr)+x\operatorname{Re}\frac{L'}{L}(1,\chi)
-\]
-的线性项要求 \(L(1,\chi)\neq0\)（[[smoothed-chebyshev-functions]]）。它的 Mellin 变换是 \(\tfrac12\bigl(F_\chi(s)+F_{\bar\chi}(s)\bigr)\)，其中 \(F_\chi(s)=-\tfrac{L'}{L}(s,\chi)\tfrac1{s(s-1)}+\tfrac{L'}{L}(1,\chi)\tfrac1{s-1}\)；线性项抵消了 \(s=1\) 处的极点，所以在 \(\operatorname{Re}s>0\) 中，变换的极点恰在 \(L(s,\chi)\) 与 \(L(s,\bar\chi)\) 的零点。惰性素数恒等式的主项也含 \(\tfrac{L'}{L}(1,\chi)\)，\(\chi\) 是模 \(d\) 的二次特征（[[inert-prime-identity]]）。最终陈述中的半平面非零性（[[final-statement-nonvanishing]]）在 \(\operatorname{Re}s\ge1\) 的部分就是本页的定理，排除的情形也完全相同。选取辅助素数时（[宿主域与辅助素数](#/book/part-host)）需要的是定量形式：零点区域、Landau–Page 定理与 Siegel 定理（[[zero-free-region-dirichlet]]、[[siegel-theorem]]），以及用零点表示 \(\tfrac{L'}{L}(1,\chi)\) 的界（[[lit-hecke-tate-functional-equation]]）。
+主线在三处用到它。在[[one-sided-criterion]]中，模 \(q\) 的各特征 \(\psi\) 及其扭 \(\psi\chi_d\) 的整函数 \(E_\psi\)（即 \(L(s,\psi)\)，主特征时为 \((s-1)L(s,\psi)\)）在 \(\operatorname{Re}s\ge1\) 上没有零点；所以余项的变换在 \(\operatorname{Re}s\ge1\) 上全纯，常数 \(c_q=G_q(1)\) 有限。\(q=1\) 时 \(c_1=\tfrac{L'}{L}(1,\chi_d)-\gamma-1\)，它有意义正因为 \(L(1,\chi_d)\ne0\)。在[[choice-of-d]]中，它把扭在方盒中的每个零点限制在 \(\operatorname{Re}s\le1\)，即应用三线定理的带中。判据的推论 3，即 (S2)，在 \(s=1\) 处就是这条定理（[[endgame-reduction]]）；反过来，(S3) 加上这条定理又给出 (S2)。在 \(\operatorname{Re}s=1\) 左侧，主线只在两处需要定量形式：远截断处的素数定理与对数窗口中的素数，用的是一个粗糙的零点区域（[[zero-free-region-dirichlet]]，[[one-sided-bound]]，[[existence-of-data]]）。
 
 ## 常见误区
 
@@ -73,5 +69,5 @@ G_\chi(x)=\sum_{n\le x}\Lambda(n)\operatorname{Re}\chi(n)\Bigl(\frac xn-1\Bigr)+
 
 - Davenport 2000：Dirichlet 定理，\(L(1,\chi)\neq0\) 对复特征与实特征的证明，\(\operatorname{Re}s=1\) 上的非零性，类数公式。
 - Montgomery–Vaughan 2007：3–4–1 不等式与 \(\operatorname{Re}s=1\) 上的非零性。
-- paper-adriazola-route §2.1：\(G_\chi\) 的定义 (2.2) 与 Mellin 变换 (2.3)–(2.5)；Proposition 5.1（Result 3）：惰性素数恒等式。
 - 数值：mpmath 计算。
+- Lean，commit `72fead10`：Mathlib 的 `DirichletCharacter.LFunction_ne_zero_of_one_le_re`，用于 `New/Reduction/OneSidedBound.lean` 的 `New.grh`（\(\rho=1\) 的情形）、`Lib/Analytic/EntireLFunction.lean`（\(E\) 在 \(\operatorname{Re}s\ge1\) 上没有零点）与 `Lib/Analytic/QuadraticTwist.lean`；`New/Reduction/Zeros/PrimeError.lean` 中的 `New.re_logDerivMean_one`（\(c_1\)）。

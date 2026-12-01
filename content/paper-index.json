@@ -111,7 +111,7 @@
     "near-isometry"
    ],
    "item 17": [
-    "vandiver-conjecture",
+    "tate-shafarevich-groups",
     "argument-architecture",
     "odd-class-bound",
     "original-route"
@@ -1416,7 +1416,6 @@
     "final-statement-rh",
     "final-statement-nonvanishing",
     "final-statement-critical-line-all",
-    "final-statement-critical-line-primitive",
     "main-file",
     "statement-conventions"
    ],
@@ -1717,7 +1716,7 @@
     "cohomology-in-lib",
     "lit-discrete-series-classification",
     "discrete-series-in-lib",
-    "lit-unitary-products-irreducible",
+    "smooth-representations",
     "integral-branching-map",
     "gln-in-lib",
     "local-gl-in-lib",

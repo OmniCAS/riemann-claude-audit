@@ -1,55 +1,49 @@
-These ten pages are for readers who already know the background. They explain the design of the route taken by a Lean 4 development released in November 2026: the shape of the inequality to be proved, which construction supplies the multiplicity, where the exponent \(\tfrac12\) comes from, which inputs only control losses, and what the mechanism might give elsewhere. This page says what the route claims, how far it is checked, how to read the status marks, and how the pages are arranged.
+This column is for mathematicians who already know one of the fields involved. The proof falls into blocks, each using the tools of one field; for each kind of reader a direction page states what the block proves, how it connects to the other blocks, which standard results it uses, where it looks new, where to start reading, and which steps nobody has yet written a readable proof of. A last page lists the statements for which no text gives a readable proof, and the questions we would put to experts.
 
-## The claim and how far it is checked
+## What the column contains
 
-The code states two theorems in Lean: \(\zeta(s)\neq0\) for \(\operatorname{Re}s>\tfrac12\), \(s\neq1\); and, for every Dirichlet character \(\chi\), \(L(s,\chi)\neq0\) for \(\operatorname{Re}s>\tfrac12\) whenever \(\chi\) is non-principal or \(s\neq1\). Third parties report that the archive compiles with only the three standard axioms and that independently implemented kernels accept its proofs.
+Each direction page has the same six sections:
 
-The endgame derives the other final statements from the half-plane non-vanishing statement for all Dirichlet characters, using only the functional equation, the non-vanishing of Gamma and Euler factors, and change of level; the book gives its complete proof ([[endgame-reduction]]).
+1. What this block proves: exact statements in mathematical language, with all hypotheses;
+2. Interface with the other blocks: what it takes from the other blocks and what it gives them;
+3. Standard results used: their sources, and whether the code uses the original result, a weaker form or a variant;
+4. Where it looks new: steps for which neither the code nor the main-line text has a source;
+5. Where to start reading: chapters and pages of the book;
+6. Steps with no readable proof yet: these go into the [reading list](#/expert-questions).
 
-The rest of the argument exists in two forms: about 175,000 Lean files, and several written reconstructions, namely the main-line paper, the zeta-case guide, the code-map guide, the long exposition, the attribution note and the architecture guide. Each reads part of the code and none reads all of it; all were written with AI assistance, and none has been reviewed. No human-reviewed proof exists ([[no-human-proof]]). Nothing on these pages says that the Riemann Hypothesis or the generalised Riemann Hypothesis has a proof: the route claims them, and the claim rests on Lean proofs accepted by machines whose mathematics has not yet been written out and checked in full by people.
+The pages use the notation of the text. On a first reading, read [The proof at a glance](#/book/g-idea) ([[argument-architecture]]) and [The three theorems and the main inequality](#/book/l-main) ([[main-inequality]]) first, then [Three theorems: what cancels, and one half](#/ideas-cancellation) among the first seven pages of “Key ideas”, and then choose a direction.
 
-## Who these pages are for
+## The five directions
 
-The reader is assumed to know the explicit formula, Landau's theorem, Stepanov's method, Arakelov degrees of Hermitian lattices, the theta correspondence and Galois cohomology. None of this is explained here. What is explained is the design: why each part of the argument has the shape it has, which part of a classical prototype it replaces, and where the weight of the proof lies.
+1. [Analytic number theory](#/expert-analytic): the one-sided criterion, the choice of \(d\), the two cut-offs and the prime number theorem, the existence of the data, and the exponent \(\tfrac12\) from the main inequality.
+2. [Complex multiplication and formal groups](#/expert-cm): the divisibility of derivatives of theta functions of CM elliptic curves at the non-split primes, its count and its attainment.
+3. [Unitary groups and the theta correspondence](#/expert-unitary-theta): chains of lifts between unitary groups and composite lifts along definite ones, the seesaw identity, divisibility and size of the composite lift (Theorem A), and the norm of one lift and the factorisation of the chain (the first half of Theorem C).
+4. [Automorphic forms and Poincaré series](#/expert-automorphic): the second moment of the Poincaré map and the spanning theorem (Theorem B), and the trace formula used for the equality of multiplicities.
+5. [Galois representations and p-adic Hodge theory](#/expert-galois): congruences between lifts, the bound for denominators, Selmer groups and twists (the second half of Theorem C).
 
-[The text](#/book) gives the full account at a level graduate students can follow. These pages use its notation, and each ends with pointers to the chapters and concept pages that treat the same material in full. The nine short essays earlier under “Key ideas” introduce the same subject for a general reader.
+There is also the page [Reading list and questions for experts](#/expert-questions).
 
-## The status marks
+## The statuses
 
-A status mark on these pages is always the status of the page of the text that treats the same statement, so the reader sees the same label in both places. In detail:
+The label after a statement is the status that the page of the text treating the same statement gives to it, so the reader sees the same label in both places ([Status labels and how to read the site](#/statuses)). In most cases this is the status of that page; when a page also carries a classical theorem, or a theorem it only states, that theorem is labelled by its own status, as in the [statement graph](#/statement-graph). In this column:
 
-- A classical result is marked {{status:classical}}.
-- A statement proved in full in the book carries the status of its page in the text, usually {{status:classical}}, {{status:reconstruction}} or {{status:proof}}. For example, the derivation of the other final statements from the half-plane statement, [[endgame-reduction]], is marked {{status:proof}}; the half-plane statement itself remains a claim of the route.
-- A statement that is stated and used in the code, with an incomplete written reconstruction, also carries the status of its page in the text. For example, [[sha-window-bound-v]] is marked {{status:statement}}; the integrality of the corrected kernels at inert primes, the seesaw identities along the chain, the covolume bound and the near-orthogonality are marked {{status:reconstruction}}. A statement with no page in the text yet is marked {{status:statement}}; a definition of the code, such as the lift formula of the chain, is marked {{status:definition}}.
-- Explanations and heuristics carry no mark, and the text says so in words. Reports of what the various texts say carry no mark. Statements outside the dependency closure of the final theorems carry no mark either, for example the \(K\)-theory bound in [what the mechanism gives](#/expert-gives): no check of the final theorems covers them.
+- {{status:proof}}: the book gives a complete proof, checked against the statements of the code. Most pages of the reduction and of “the main inequality from the three theorems” (chapters 11–25) carry this label.
+- {{status:sketch}}: the book gives the frame of a proof, with some steps only stated, marked where they occur.
+- {{status:statement}}: the book has read only the statement, that is, the declaration in the code, the index of results that comes with the code and the notes on the literature in the file heads, and gives no argument. Chapters 26–68 are mostly outline pages for now, and this column describes them at this level. Constants and quantifiers are written as in the code; internal definitions (labels, traces, regularity of twists and so on) are explained only as far as needed to read the statement.
+- {{status:classical}}: a result from the literature; when the code reproves only a weaker form, the section “Standard results used” says so.
 
-Each label means what it means on the rest of the site. refers to machine checks reported by others, such as the build, kernel replay and independent checkers, which we have not reproduced; it says that the Lean kernel accepts the proof, not that anyone has understood its mathematics. {{status:reconstruction}} means that a written reconstruction gives the argument for the step; these reconstructions, including the proofs written out in this book, have not been reviewed by a person. In order of strength of evidence the site's statuses are third-party machine check, code review, text reconstruction, not traced ([status labels](#/statuses)). A mark qualifies its own statement only; a conclusion is no more reliable than the weakest step it uses.
+A label qualifies only the statement it is attached to; a conclusion is no more reliable than the weakest step it uses. Which statement of chapters 11–25 uses which is shown in the [statement graph](#/statement-graph). Machine checks are not a label of individual statements: which checks by others the formalisation has passed is told only in the chapter [This formalisation and the community's checks](#/book/g-claim). This column neither says nor implies that there is a proof of the Riemann Hypothesis: the formalisation has passed machine checks by others, and the mathematical argument has no peer-reviewed written proof yet.
 
-## Plan
+## Common notation
 
-1. [The inequality to prove](#/expert-criterion): the analytic target, and why a one-sided bound on sparse windows suffices.
-2. [The template: Stepanov's method](#/expert-stepanov): the prototype over a finite field, with its parts named.
-3. [Zeros against poles over a number field](#/expert-bost): Bost's slope inequality and divisibility against size, and why the comparison must be exact to the linear term.
-4. [The new integer](#/expert-integer): Taylor coefficients of theta functions at CM points, whose divisibility at inert primes minus their size is exactly \(G-G_\chi\).
-5. [Multiplicity from a chain of lifts](#/expert-chain): how a chain of theta lifts supplies the multiplicity that the integers lack.
-6. [The accounting and the exponent one half](#/expert-accounting): seven lattice inequalities, and the balance of the errors at chain length \(\sqrt x\).
-7. [The inputs that control the losses](#/expert-inputs): host fields, auxiliary primes, the window bound for Tate–Shafarevich groups and the archimedean inputs.
-8. [What the mechanism gives](#/expert-gives): over finite fields, for other \(L\)-functions, a by-product in \(K\)-theory, a general principle and open questions.
+The parameters are a multiple \(q_0\) of \(18480\) and a prime \(d\equiv q_0/2-1\pmod{q_0}\); \(K=\mathbb Q(\sqrt{-d})\), \(\chi_d=(\cdot/d)\). For a large integer \(x\), the data give scales \(x<x_1<b\), \(a=xb\), the number of lifts \(m\in[\sqrt x,2\sqrt x]\), ranks \(r\in[x^5,3x^5]\), \(k=r+1-m\), \(t=5r\), the CM field \(E=K(\zeta_{q_1})\) with the group \(\Phi\) of its \(f\) infinite places, the \(a\)-places \(\Phi_a\) and \(b\)-places \(\Phi_b\), the weight \(\kappa\), the primes \(M=p_0p_1\) and the level \(N\), and the period \(\Omega\). The dimension of the target \(\mathcal T\) is \(D\), the main amount is \(h\), the remainder is \(\mathrm{rem}\), and the unit of errors is \(fa\log^3b\). The sizes of the quantities are in [[sizes-of-data]], and the symbols with their Lean names in [[symbol-table]].
 
-Appendix A: [a check of the Hexagon preprint](#/expert-hexagon), a short proof of Deligne's bound in the finite-field form of the idea, checked step by step.
+## Discussion
 
-## Where this is in the book
-
-- The whole argument in one chapter: [the idea of the proof](#/book/g-idea), starting from [[argument-architecture]].
-- What is claimed, and the final statements: [the claim and the checks](#/book/g-claim), [the five final statements](#/book/s-statements).
-- The endgame: [the final statements and their derivation](#/book/s-endgame), [[endgame-reduction]].
-- How far the checks by others have got: [the state of verification](#/book/ap-status), and the guides [third-party checks](#/third-party) and [the state of verification](#/verification-status).
-- The reconstructions compared: [the texts compared](#/book/ap-comparison).
+Please write discussion in the comment thread of the chapter concerned: comments on a concept page go to the thread of its chapter.
 
 ## Sources
 
-- Announcement (alpoge-remark): the statements of the final theorems, and the description of the argument as a descendant of Stepanov's method.
-- Archive (alpoge-lean-archive): the five final theorems; the number of files is on [the directory-level import graph](#/code-graph).
-- Written reconstructions: main-line paper (paper-adriazola-route), zeta-case guide (paper-rubinstein-zeta), code-map guide (paper-jaswal-zenodo), long exposition (paper-kramer-unpacking), attribution note (paper-zhang-ihes), architecture guide (paper-naskrecki-guide); their scope is described in the [papers](#/papers).
-- Scope and dates of the machine checks: [third-party checks](#/third-party), [the state of verification](#/verification-status).
-- Status marks: each is taken from the status of the concept page of the text that treats the same statement; the definitions and the order of strength of the statuses are on [status labels](#/statuses).
+- The statements of the direction pages are taken from `INDEX.md`, `GUIDE.md` and the file heads of repo-grh-lean at commit `72fead10`, and from Liu, *The Rhythm of Primes* ([paper-liu-rhythm](#/paper/paper-liu-rhythm)), §2 and Parts II–VI; the parts marked “statement only” have not been checked against proofs.
+- The first-read outline: Rubinstein, *An outline of the shortened proof* ([paper-rubinstein-outline](#/paper/paper-rubinstein-outline)); the workbook: Nelson, *GRH via exercises* ([paper-nelson-workbook](#/paper/paper-nelson-workbook)).
+- The definition and order of the statuses: [Status labels and how to read the site](#/statuses).

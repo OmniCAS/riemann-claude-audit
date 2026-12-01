@@ -1,42 +1,43 @@
-For readers who do not read Lean: the five final statements read one by one as mathematics, the three Mathlib definitions they use, the four endgame statements we checked, and which files a human has to read and trust. A Lean proof establishes its statement and nothing else; if the statement is misread, the most reliable proof is of no use.
+For readers who do not read Lean: the five final statements read one by one as mathematics, the three Mathlib definitions they use, the two lemmas that derive the others from the half-plane statement, and which files a person has to read and trust. A Lean proof establishes only its statement; if the statement is misread, however reliable the proof, it means nothing. The pages of this chapter give the least one needs to read these statements.
 
 ## The files a human reads
 
-Only two statement files in `lean/` of this repository need a human reader; both import only Mathlib {{status:statement}}:
+In `grh/` at the pinned commit only two files need to be read by a person, and one more matches them word for word:
 
-- `Challenge/Final.lean`: the archive's five final statements and the four definitions they use, copied verbatim from the archive's `Statements.lean` and `Main.lean`, with the proofs replaced by `sorry`. It is the challenge file of the comparator configuration prepared for the whole development; that check was not run {{status:statement}}.
-- `Challenge/Endgame.lean`: the four endgame statements we checked, each with the half-plane non-vanishing as an explicit hypothesis \(h\).
+- `src/Statements.lean`: imports only Mathlib and defines four propositions.
+- `src/Main.lean`: the statements of the five final theorems, that is, the part between the colon and `:=`.
+- `Challenge.lean`: imports only `Statements.lean`, restates the five statements and replaces the proofs by `sorry`; it is the input of the statement-comparison tool.
 
-The proof file `Solution/Endgame.lean` need not be read line by line: comparator checks that its statements are those of the challenge file, that the Lean kernel accepts the proofs, and that only the three standard axioms are used.
+The other eight hundred files occur only inside the proof, as the reading guide shipped with the code also says ([[main-file]]).
 
 ## Three Mathlib definitions
 
-Each has a concept page: [[riemann-zeta-function|the zeta function]], [[dirichlet-character|Dirichlet characters]], [[dirichlet-l-function|Dirichlet L-functions]].
+The three definitions each have a concept page: [[mathlib-riemann-zeta|the zeta function]], [[dirichlet-character|Dirichlet characters]], [[mathlib-dirichlet-l-function|Dirichlet \(L\)-functions]].
 
-- `riemannZeta : ℂ → ℂ`: defined as `hurwitzZetaEven 0`. On \(\operatorname{Re}s>1\) it equals \(\sum_{n\ge1}n^{-s}\), elsewhere it is the meromorphic continuation; at the pole \(s=1\) a Lean function must still have a value, and Mathlib gives it a non-zero conventional one, so the condition \(s\neq1\) in the statements is harmless {{status:statement}}.
-- `DirichletCharacter ℂ N`: an abbreviation of `MulChar (ZMod N) ℂ`, a multiplicative character of \(\mathbb Z/N\mathbb Z\), equal to \(0\) on non-units. `χ.IsPrimitive` is defined as “the conductor equals \(N\)”; the trivial character is written `1`.
-- `DirichletCharacter.LFunction χ s`: the unique meromorphic function that agrees with \(\sum_n\chi(n)n^{-s}\) where that converges (built as a linear combination of Hurwitz zeta functions); it needs `[NeZero N]`, that is \(N\ge1\). It is not Mathlib's `LSeries χ`, which is \(0\) on \(\operatorname{Re}s\le1\).
+- `riemannZeta : ℂ → ℂ`: defined as `hurwitzZetaEven 0`. It equals \(\sum_{n\ge1}n^{-s}\) on \(\operatorname{Re}s>1\) and is the meromorphic continuation elsewhere; at the pole \(s=1\) a Lean function must also have a value, and Mathlib gives it a non-zero conventional value, so the condition \(s\neq1\) in the statements is harmless.
+- `DirichletCharacter ℂ N`: an alias of `MulChar (ZMod N) ℂ`, a multiplicative character of \(\mathbb Z/N\mathbb Z\), zero on non-units. `χ.IsPrimitive` is defined as "the conductor equals \(N\)"; the principal character is written `1`.
+- `DirichletCharacter.LFunction χ s`: the meromorphic function that equals \(\sum_n\chi(n)n^{-s}\) where that converges, built from a linear combination of Hurwitz zeta functions; it requires `[NeZero N]`, that is \(N\ge1\). It differs from Mathlib's `LSeries χ`, which is \(0\) on \(\operatorname{Re}s\le1\).
 
-Mathlib writes the Riemann Hypothesis as the proposition `RiemannHypothesis`:
+Mathlib states the Riemann Hypothesis as the proposition `RiemannHypothesis`:
 
 ```lean
 def RiemannHypothesis : Prop :=
   ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2
 ```
 
-As mathematics: for every complex \(s\), if \(\zeta(s)=0\), \(s\) is not \(-2,-4,-6,\dots\), and \(s\neq1\), then \(\operatorname{Re}s=\tfrac12\).
+As mathematics: for every complex \(s\), if \(\zeta(s)=0\), \(s\) is not \(-2,-4,-6,\dots\) and \(s\neq1\), then \(\operatorname{Re}s=\tfrac12\).
 
 ## The five final statements
 
 | Lean | As mathematics |
 |---|---|
-| `riemannHypothesis : RiemannHypothesis` | The Riemann Hypothesis above |
-| `riemannZeta_eq_zero_re : RiemannZetaZerosOnLine` | The same proposition, written out (the definition `RiemannZetaZerosOnLine` spells out the formula above) |
-| `LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf` | For every \(N\ge1\), every character \(\chi\) mod \(N\) (not necessarily primitive) and \(\operatorname{Re}s>\tfrac12\): if \(\chi\neq1\) or \(s\neq1\), then \(L(s,\chi)\neq0\) |
-| `LFunction_eq_zero_re : DirichletLZerosOnLine` | For every character: \(0<\operatorname{Re}s<1\) and \(L(s,\chi)=0\) \(\Rightarrow\) \(\operatorname{Re}s=\tfrac12\) |
-| `LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine` | The same, for primitive characters |
+| `riemannHypothesis : RiemannHypothesis` | the Riemann Hypothesis above |
+| `riemannZeta_eq_zero_re : RiemannZetaZerosOnLine` | the same proposition written out |
+| `LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf` | for every \(N\ge1\), every character \(\chi\) modulo \(N\) (not necessarily primitive) and \(\operatorname{Re}s>\tfrac12\): if \(\chi\neq1\) or \(s\neq1\), then \(L(s,\chi)\neq0\) |
+| `LFunction_eq_zero_re : DirichletLZerosOnLine` | for every character: \(0<\operatorname{Re}s<1\) and \(L(s,\chi)=0\) \(\Rightarrow\) \(\operatorname{Re}s=\tfrac12\) |
+| `LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine` | the same, for primitive characters |
 
-The four definitions can be read verbatim in `Challenge/Final.lean`; the reader has to confirm that they say what their names say {{status:statement}}. For example:
+For example, the third is defined as
 
 ```lean
 def DirichletLNonvanishingRightOfHalf : Prop :=
@@ -44,28 +45,25 @@ def DirichletLNonvanishingRightOfHalf : Prop :=
     1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0
 ```
 
-`∀ (N : ℕ) [NeZero N]` is “for every \(N\ge1\)”; `s.re` is the real part; the arrow `→` is “implies”; `χ ≠ 1 ∨ s ≠ 1` only excludes the trivial character at its pole.
+`∀ (N : ℕ) [NeZero N]` is "for every \(N\ge1\)"; `s.re` is the real part; the arrow `→` is "implies"; `χ ≠ 1 ∨ s ≠ 1` excludes only the principal character at the pole. The statements are read one by one in the chapter [the five final statements](#/book/s-statements).
 
-## The four statements we checked
+## From (S2) to the others
 
-`Challenge/Endgame.lean` states four theorems in the namespace `RHAudit`: `endgame_riemannHypothesis`, `endgame_zeta_zeros_on_line`, `endgame_zeros_on_line_all`, `endgame_zeros_on_line_primitive`. Each has the same explicit hypothesis \(h\), the content of `DirichletLNonvanishingRightOfHalf` above; the conclusions are the Riemann Hypothesis, its written-out form, the critical line for all characters, and the critical line for primitive characters. comparator accepted them.
-
-Read them carefully: these four theorems say “if \(h\) then the conclusion”; they do not prove \(h\). \(h\) is exactly the third final statement, the single deep statement of the development; that it holds in the Lean kernel rests on third-party reports only.
+`New/Main.lean` has two lemmas, each with a hypothesis `h : DirichletLNonvanishingRightOfHalf`: `New.zeros_on_line` concludes `DirichletLZerosOnLine`, and `New.zeta_zeros_on_line` concludes `RiemannZetaZerosOnLine`. When reading them, note that a lemma with a hypothesis is a function: given a proof of (S2), it returns a proof of the conclusion; it does not itself prove (S2) ([[propositions-as-types]]). `Main.lean` feeds them the proof `New.grh` of (S2) and obtains three more final theorems; the fifth drops the hypothesis of primitivity and uses the fourth directly. The mathematics of the two lemmas is Theorem 1 of [[endgame-reduction]].
 
 ## How to read
 
 - `∀ x, P x`: for all \(x\); `∃ x, P x`: there is an \(x\); `¬`: not; `∧`, `∨`: and, or.
-- `(_ : A)` inside a `∀` means “if \(A\)”.
-- The type of a numeral comes from its context: in `1 / 2 < s.re`, `1 / 2` is the real number \(\tfrac12\).
+- `(_ : A)` inside a `∀` means "if \(A\)".
+- The type of a numeral comes from the context: in `1 / 2 < s.re`, `1 / 2` is the real number \(\tfrac12\); in the natural numbers `1 / 2` is \(0\).
 - `theorem name : statement := proof`: read only the part between the colon and `:=`.
-- `#print axioms name` lists the axioms a proof uses; our result and the third-party report both give only `propext`, `Classical.choice`, `Quot.sound`.
+- `#print axioms name` lists the axioms the proof uses; there should be only `propext`, `Classical.choice`, `Quot.sound` ([[print-axioms]]).
 
 ## What a human has to read and trust
 
-A Lean proof can be trusted when three things hold: the statement and the definitions say what is meant (a human reads them); the kernel is sound (trust in Lean); only standard axioms are used (a machine check). For this development: we read the statements and the four definitions and found them faithful {{status:statement}}; we checked the endgame; the kernel check of the whole development rests on third-party reports, and the official kernel's result was still pending.
+A Lean proof is trustworthy if three things hold: the statement and definitions say what is meant, which a person must read; the kernel is sound, which means trusting Lean, a risk that independent checkers reduce; only the standard axioms are used, which `#print axioms` checks mechanically. This chapter is about the first ([[statement-faithfulness]]); for the other two, the checks others have run are gathered in [[community-checks]].
 
 ## Sources
 
-- Mathlib: `Mathlib/NumberTheory/LSeries/RiemannZeta.lean` (`riemannZeta`, `RiemannHypothesis`), `Mathlib/NumberTheory/DirichletCharacter/Basic.lean` (`DirichletCharacter`, `IsPrimitive`), `Mathlib/NumberTheory/LSeries/DirichletContinuation.lean` (`DirichletCharacter.LFunction`), commit `0df444a360eaa60ab8c11dca51a86af692955474` (tag v4.33.1).
-- This repository: `lean/Challenge/Final.lean`, `lean/Challenge/Endgame.lean`, `lean/comparator/endgame.json`.
-- The archive: `src/Statements.lean`, `src/Main.lean`.
+- Lean: lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`, `grh/src/Statements.lean`, `grh/src/Main.lean`, `grh/src/New/Main.lean`, `grh/Challenge.lean`, `grh/GUIDE.md` §1.
+- Mathlib at the pinned commit `56a005855ea17e0b0958f73ec801ae140b0a1679`: `Mathlib/NumberTheory/LSeries/RiemannZeta.lean` (`riemannZeta`, `RiemannHypothesis`), `Mathlib/NumberTheory/DirichletCharacter/Basic.lean` (`DirichletCharacter`, `IsPrimitive`), `Mathlib/NumberTheory/LSeries/DirichletContinuation.lean` (`DirichletCharacter.LFunction`).

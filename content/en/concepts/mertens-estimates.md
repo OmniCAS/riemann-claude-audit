@@ -54,7 +54,7 @@ The three columns tend to \(-\gamma\approx-0.5772\), \(M\approx0.2615\) and \(e^
 
 Mertens' estimates are elementary upper bounds for sums over primes and are used throughout analytic number theory; the constant \(e^{\gamma}\) of the third estimate also appears in equivalent forms of the Riemann Hypothesis, for instance in Robin's inequality for the sum of divisors ([[robin-criterion]]).
 
-In the proof route, (1) is one of the four classical facts used for the [[smoothed-chebyshev-functions|smoothed Chebyshev functions]]. Between two consecutive integers \(G'(x)=\sum_{n\le x}\Lambda(n)/n-\log x+\gamma\), which is bounded by (1), so \(|G(x)-G(y)|\le K|x-y|\); together with Chebyshev's estimate this also gives \(|G(x)|\le Bx\). For \(G_\chi\) the boundedness of the version with characters is used. The bound \(|G(x)|\le Bx\) is where the hypothesis \(|H(x)|\le Bx\) of the [[windowed-landau-criterion|windowed Landau criterion]] comes from, and the Lipschitz bound lets the upper bound on a window be checked at sparse sample points only ([[windowed-landau-criterion]]). The same formula for the derivative also shows that \(G\) is concave on each interval \([n,n+1)\), with its interior maximum, if there is one, at \(x=e^{A(n)+\gamma}\), where \(A(n)=\sum_{m\le n}\Lambda(m)/m\); the [computations](#/computations?at=g-function-bound) use exactly this to compute the extreme values of \(G\) up to \(10^7\).
+The main line uses a crude but explicit form of (1): for every integer \(N\ge1\), \(\sum_{n\le N}\Lambda(n)/n\le2\log N\). Its proof uses only \(\sum_{n\le N}\Lambda(n)\lfloor N/n\rfloor=\log N!\le N\log N\) and \(N/n\le2\lfloor N/n\rfloor\). It bounds the prime sum that a derivative of order \(y\) of the theta function gets at one place: the weight \(\Lambda(\nu)(1-\chi_d(\nu))\) is at most \(2\Lambda(\nu)\) and the sum stops at the second cut-off \(x_1\), so this prime sum is at most \(4y\log x_1\), and \(4\log x_1\le\log b\) ([[total-remainder]], the lemma and (a)).
 
 ## Common pitfalls
 
@@ -64,5 +64,6 @@ The bounded error \(O(1)\) is elementary, whereas convergence to \(-\gamma\) nee
 
 - Mertens 1874: the three estimates.
 - Montgomery–Vaughan 2007; Apostol 1976: proofs of the three estimates and the constants.
-- paper-adriazola-route §2.1 (the four classical facts, and (2.6), (2.7)); §4.6 (sums of Mertens type in the constants of the archimedean side).
+- Liu, *The Rhythm of Primes*, Lemma 4.2 (p. 15), Lemma 9.3 (a) (p. 35).
+- Lean, commit `72fead10`: `New.sum_vonMangoldt_div_le` (`New/Reduction/Zeros/PrimeError.lean`); `New.Data.primeSum_le` (`New/Reduction/PrimeSums.lean`).
 - The values in the table are computed directly by sieving.

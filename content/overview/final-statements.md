@@ -1,56 +1,54 @@
-开发的出口是五个定理。本章读它们的代码与数学含义，确认它们只用 Mathlib 的标准定义，并说明几条约定与陈述的范围。陈述本身是否忠实由本书的代码审查确认 {{status:statement}}；这些定理在 Lean 内核下是否成立是另一个问题，见[第三方核验](#/third-party)。
+形式化的出口是五个定理。本章把它们的代码读成数学，确认它们只用 Mathlib 的标准定义，说明几条约定与陈述的范围；它们彼此之间怎样推出，在[[endgame-reduction]]中有完整证明。这些定理在 Lean 内核下是否成立是另一个问题，他人的检查集中在[这份形式化与社区的核验](#/book/g-claim)一章。
 
 ## 代码
 
-开发的出口是 `src/Main.lean` 中的五行 {{status:statement}}：
+所钉提交上的 `Main.lean` 只有一行导入 `import New.Main`，然后是五个定理：
 
 ```lean
-theorem riemannHypothesis : RiemannHypothesis := rhOfAll
-theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine := rhOfAll
-theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf := allChi
-theorem LFunction_eq_zero_re : DirichletLZerosOnLine := claimAll.2.1
-theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine := critAll
+theorem riemannHypothesis : RiemannHypothesis := New.zeta_zeros_on_line New.grh
+theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine := riemannHypothesis
+theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf := New.grh
+theorem LFunction_eq_zero_re : DirichletLZerosOnLine := New.zeros_on_line New.grh
+theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine :=
+  fun N _ χ _ ↦ LFunction_eq_zero_re N χ
 ```
 
-`Main.lean` 只导入 `Statements` 与 `Supplements.Kernels.MainTheoremsAll`，没有 `open`，也没有命名空间。`Statements.lean` 只导入 Mathlib，定义后四个名字所指的命题 {{status:statement}}。
+`Statements.lean` 只导入 Mathlib，定义后四个名字所指的命题；第一个名字 `RiemannHypothesis` 是 Mathlib 的常量。两个文件的逐行读法见[[main-file]]。
 
 ## 数学含义
 
-| 定理 | 陈述 |
-|---|---|
-| `riemannHypothesis` | Mathlib 的 `RiemannHypothesis` |
-| `riemannZeta_eq_zero_re` | 同一命题的展开写法 |
-| `LFunction_ne_zero_of_half_lt_re` | 对每个 \(N\ge1\)、每个模 \(N\) 的 Dirichlet 特征 \(\chi\)（不要求本原）：\(\operatorname{Re}s>\tfrac12\) 且（\(\chi\neq1\) 或 \(s\neq1\)）\(\Rightarrow\) \(L(s,\chi)\neq0\) |
-| `LFunction_eq_zero_re` | 对每个 Dirichlet 特征：\(0<\operatorname{Re}s<1\) 且 \(L(s,\chi)=0\) \(\Rightarrow\) \(\operatorname{Re}s=\tfrac12\) |
-| `LFunction_eq_zero_re_of_isPrimitive` | 同上，限于本原特征 |
+| 定理 | 陈述 | 页面 |
+|---|---|---|
+| `riemannHypothesis`、`riemannZeta_eq_zero_re` | (S1) 若 \(\zeta(s)=0\)，\(s\notin\{-2,-4,\dots\}\)，\(s\neq1\)，则 \(\operatorname{Re}s=\tfrac12\) | [[final-statement-rh]] |
+| `LFunction_ne_zero_of_half_lt_re` | (S2) 对每个 \(N\ge1\) 与模 \(N\) 的每个特征 \(\chi\)：\(\operatorname{Re}s>\tfrac12\) 且（\(\chi\) 非主或 \(s\neq1\)）\(\Rightarrow\) \(L(s,\chi)\neq0\) | [[final-statement-nonvanishing]] |
+| `LFunction_eq_zero_re` | (S3) 对每个特征：\(0<\operatorname{Re}s<1\) 且 \(L(s,\chi)=0\) \(\Rightarrow\) \(\operatorname{Re}s=\tfrac12\) | [[final-statement-critical-line-all]] |
+| `LFunction_eq_zero_re_of_isPrimitive` | (S4) 同 (S3)，限于本原特征 | [[final-statement-critical-line-all]] |
 
-前两条是同一个命题，所以五个定理只有四个不同的陈述，下文记作 (S1)–(S4) {{status:statement}}。[[mathlib-riemann-hypothesis|Mathlib 的 RiemannHypothesis]] 是
-
-\[\forall s\in\mathbb C:\quad \zeta(s)=0,\ \ s\notin\{-2,-4,-6,\dots\},\ \ s\neq1\ \Longrightarrow\ \operatorname{Re}s=\tfrac12 .\]
+前两个定理的陈述按定义相同，所以五个定理只有四个不同的陈述。它们之间的关系很简单：(S4) 是 (S3) 的特例；(S1) 与 (S3) 都由 (S2) 经函数方程推出（[[endgame-reduction]]）；(S2) 是路线声称证明的那一条，即[[one-sided-criterion]]的推论 3。
 
 ## 名字没有被偷换
 
-`Main.lean` 中的 `RiemannHypothesis` 解析为 Mathlib 的 `_root_.RiemannHypothesis`。全库没有任何声明、`export`、`notation`、`macro` 或 `syntax` 引入同名标识符：`syntax` 0 处，顶层 `notation` 与 `infix` 0 处，`export` 共 32 处，都不涉及这些名字；若有模块重复声明同名常量，导入时会直接报错 {{status:statement}}。`riemannZeta`、`DirichletCharacter`、`DirichletCharacter.LFunction` 同样没有被重定义或取别名 {{status:statement}}。
+`Main.lean` 没有 `open`，也没有命名空间，所以 `RiemannHypothesis` 解析为根命名空间中 Mathlib 的常量，五个定理名也在根命名空间。`Statements.lean` 只导入 Mathlib，四个定义中的 `riemannZeta`、`DirichletCharacter`、`DirichletCharacter.LFunction`、`DirichletCharacter.IsPrimitive` 只能解析到 Mathlib 的常量；后来的代码不能改写已经加入环境的常量（[[lean-kernel]]）。全部需要人读的文字就是这两个文件与它们引用的 Mathlib 定义（[[statement-faithfulness]]）。
 
 ## 约定
 
-- **\(\zeta\) 在 \(s=1\) 的值。** Mathlib 在极点 \(s=1\) 给 \(\zeta\) 一个非零的约定值（Mathlib 的引理 `riemannZeta_one` 给出它等于 \((\gamma-\log4\pi)/2\)），所以 (S1) 中的条件 \(s\neq1\) 无害，实际上是多余的 {{status:statement}}。
-- **\(N=1\)。** 模 1 的唯一特征的 \(L\) 函数就是 \(\zeta\) {{status:statement}}。
-- **非本原特征。** 对模 \(N\) 的 \(\chi\)，设 \(\chi^*\) 是诱导它的本原特征，则 \(L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}\bigl(1-\chi^*(p)p^{-s}\bigr)\)。多出的 Euler 因子只在 \(\operatorname{Re}s=0\) 上为零，所以对全体特征的临界线陈述既没有变弱也没有变强 {{status:statement}}。
-- **平凡特征。** 对 \(N>1\)，平凡特征的 \(L\) 函数是 \(\zeta(s)\prod_{p\mid N}(1-p^{-s})\)；条件“\(\chi\neq1\) 或 \(s\neq1\)”只排除极点 {{status:statement}}。
+Mathlib 的函数是全函数，四条陈述只在 \(s=1\) 的两处触及约定值（[[statement-conventions]]）：
+
+- \(\zeta\) 在 \(s=1\) 的值：Mathlib 给它一个非零的约定值 \((\gamma-\log4\pi)/2\)，所以 (S1) 中的条件 \(s\neq1\) 无害，实际上多余。
+- 主特征的 \(L\) 函数在 \(s=1\) 的值：(S2) 用“\(\chi\) 非主或 \(s\neq1\)”把它排除。
+- 模 \(1\)：唯一特征的 \(L\) 函数就是 \(\zeta\)；`NeZero N` 排除模 \(0\)。
+- 非本原特征：多出的 Euler 因子只在 \(\operatorname{Re}s=0\) 上为零，所以 (S3) 只看开带，并且与 (S4) 等价。
 
 ## 范围
 
-陈述覆盖 RH 与 Dirichlet L 函数的 GRH，不包括 Dedekind \(\zeta\)、Hecke L 函数或一般自守 \(L\) 函数 {{status:statement}}。
+陈述覆盖黎曼猜想与 Dirichlet \(L\) 函数的广义黎曼猜想，不包括一般数域的 Dedekind \(\zeta\) 函数、Hecke \(L\) 函数或一般的自守 \(L\) 函数（[[claimed-theorem]]）。
 
 ## 机器层面的陈述比对
 
-“陈述等同”在机器层面要靠 comparator：在只含 Mathlib 的环境里写出标准陈述，再与开发中的常量逐一比对。MIT 的核验记录称两个独立检查器（con-leche 与 con-ron）的 `--compare` 都接受，`lake comparator` 的陈述比对与公理检查也在一次运行中通过，内核阶段仍在运行。本书为整个开发写好了可以直接运行的配置（`lean/comparator/full-development.json`，陈述逐字抄自归档的 `Statements.lean` 与 `Main.lean`），但没有运行：它需要约 170 GB 以上 内存与完整构建 {{status:statement}}。
+“陈述是这几句话”在机器层面由陈述比对工具检查：`grh/` 根目录的 `Challenge.lean` 只导入 `Statements.lean`，把五个定理重写一遍、证明换成 `sorry`；`comparator.json` 列出五个定理名与允许的三条公理，并打开第二个内核。比对工具确认 `Main` 证明的定理与挑战文件中的陈述逐个相同（[[what-a-build-establishes]]）。谁运行过这项检查、结果如何，见[[community-checks]]；它只说明证明的是这几句话，这几句话是不是想要的数学，要靠上面的阅读。
 
 ## 出处
 
-- 归档：`src/Main.lean`、`src/Statements.lean`（Lean 4 源码 `lean.tar.gz`，见[来源、版本与哈希](#/provenance)）。
-- Mathlib：`riemannZeta_one` 与 `riemannZeta_one_ne_zero`（`Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean`）；`RiemannHypothesis`（`Mathlib/NumberTheory/LSeries/RiemannZeta.lean`）。
-- 社区仓库的核验笔记 `verification/NOTES.md`（陈述的人工阅读），<https://github.com/leanprover-community/riemann-hypothesis/blob/main/verification/NOTES.md>。
-- MIT 的核验记录（Andrew Sutherland，<https://math.mit.edu/~drew/grh/>），2026-11-22 04:35 UTC 的状态：con-leche 与 con-ron 的 `--compare`、`lake comparator` 的陈述比对。
-- 本书的配置：`lean/comparator/full-development.json` 与 `lean/Challenge/Final.lean`（本仓库）。
+- Lean：lsernau/grh-lean，提交 `72fead102f663d5c7a407964a13dc0cf9d977207`，`grh/src/Main.lean`、`grh/src/Statements.lean`、`grh/src/New/Main.lean`、`grh/src/New/Reduction/OneSidedBound.lean`、`grh/Challenge.lean`、`grh/comparator.json`。
+- Mathlib，所钉的提交 `56a005855ea17e0b0958f73ec801ae140b0a1679`：`RiemannHypothesis`（`Mathlib/NumberTheory/LSeries/RiemannZeta.lean`）；`riemannZeta_one` 与 `riemannZeta_one_ne_zero`（`Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean`）。
+- V. Liu，*The Rhythm of Primes*，§1.1（第 3 页）。

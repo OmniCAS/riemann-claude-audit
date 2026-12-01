@@ -43,10 +43,10 @@ E_k(\tau)=\frac12\sum_{\gcd(c,d)=1}(c\tau+d)^{-k}=1-\frac{2k}{B_k}\sum_{n\ge1}\s
 
 Siegel Eisenstein 级数是 theta 积分的另一面：Siegel–Weil 公式说 theta 函数在 \([U(V)]\) 上的积分是它在 \(s_0\) 处的值（[[siegel-weil-formula]]）；倍化方法把它限制到 \(U(V)\times U(V)\) 上，得到标准 \(L\) 函数的积分表示，进而得到 Rallis 内积公式（[[rallis-inner-product-formula]]）。
 
-在这条路线里，它出现在两处，都属于 [Seesaw 恒等式与整结构](#/book/part-seesaw) 一部用到的文献输入。关于酉群的文献假设束包含 Siegel–Weil 公式与 Siegel Eisenstein 级数的陈述，其中标作“Siegel Eisenstein 级数单极点”的那一个分量是平凡命题（[[unitary-group-hypotheses]]、[[trivial-literature-slots]]）。塔中 theta 积分一致的陈述以 \(U(n,n)\) 上 Siegel Eisenstein 级数的一个弱亚纯延拓与定号空间的 Siegel–Weil 公式为输入（[[theta-integral-agreement]]）。延拓与半平面上的收敛作为文献定理另行陈述（[[lit-siegel-weil-convergent]]）。
+主线只在 Weil 的收敛范围内用到它，并且不把它当作 \(s\) 的函数。\(P(F)\backslash G_n(F)\) 就是 \(W_n\) 的有理 Lagrange 子空间（极大迷向子空间）的集合，所以 Siegel–Weil 截面的级数 \(\sum_{\gamma\in P(F)\backslash G_n(F)}(\omega(\gamma g)\phi)(0)\) 是 \(\phi\) 沿各 Lagrange 子空间的零项之和，零项就是沿这个子空间分裂的 Schrödinger 模型中在 \(0\) 处的值；这正是 Weil 原来的写法（[[lit-siegel-weil-convergent]]）。延拓、函数方程与极点都不出现；倍化恒等式也只在源空间秩的两倍小于目标空间的秩时使用，那里只有作为等距图像的 Lagrange 子空间有贡献（[[rallis-sharp-data]]）。
 
 ## 出处
 
-- Langlands 1976（Eisenstein 级数的延拓与函数方程）；Mœglin–Waldspurger 1995；Siegel 1939（\(n\) 次 Eisenstein 级数）；Kudla–Rallis 1988、1994（Siegel Eisenstein 级数的极点与 Siegel–Weil 截面）；Tan 1999（\(U(n,n)\) 上 Siegel Eisenstein 级数的极点）；Shimura 1997（Fourier 系数与局部密度）。
-- paper-jaswal-zenodo §4.3（塔中 theta 积分一致的输入：\(U(n,n)\) 上 Siegel Eisenstein 级数的弱亚纯延拓，以及 \(s_0=\tfrac{m-n}2\) 处的 Siegel–Weil 公式）。
-- alpoge-lean-archive：`src/Development/WeilBound/ThetaLifts/LatticeBasics/HypothesesS.lean`（`SiegelWeilStd`）。
+- Langlands 1976（Eisenstein 级数的延拓与函数方程）；Mœglin–Waldspurger 1995；Siegel 1939（\(n\) 次 Eisenstein 级数）；Kudla–Rallis 1988、1994（Siegel Eisenstein 级数的极点与 Siegel–Weil 截面）；Tan 1999（\(U(n,n)\) 上 Siegel Eisenstein 级数的极点）；Shimura 1997（Fourier 系数与局部密度）；Weil 1965（沿 Lagrange 子空间的写法）。
+- Lean（提交 `72fead10`）：`Lib/SiegelWeil/Formula/LagrangianZeroTerms.lean`（`New.SiegelWeil.Lagrangian`、`New.SiegelWeil.Lagrangian.zeroTerm`、`New.SiegelWeil.zeroTerm_lagrangian_eq_theta`）；`Lib/SiegelWeil/Formula/WeilRange.lean`（`New.SiegelWeil.siegel_weil`）。
+- Liu，*The Rhythm of Primes*，附录 B.18，定理 B.30，第 473 页。

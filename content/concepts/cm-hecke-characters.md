@@ -24,10 +24,11 @@
 
 ## 在本问题中的作用
 
-CM 曲线的 \(L\) 函数与 Galois 表示都来自 Hecke 特征，这是虚二次域上 Iwasawa 理论与 Selmer 群结果的出发点（[[euler-systems]]）；CM 阿贝尔簇的一般情形见 [[abelian-varieties]]。在惰性素数处的增益中，上面的例子说明惰性素数处 Frobenius 等于 \(p\) 乘以单位，这是形式群高为 \(2\) 的算术形式。路线的 theta 核在构造中还带一个特征因子 \(\chi\)：它定义在宿主 CM 域 \(E\) 的范数为 \(1\) 的理想上，在乘法上相容，并且对 \(z\bar z=1\) 的 \(z\) 满足 \(\chi((z))=\prod_{\tau\in\Phi}\tau(z)^{-1}\)，也就是无穷型由 CM 型 \(\Phi\) 给出的代数特征（[[cm-fields]]）；核的整性定理对每个这样的 \(\chi\) 成立（[[theta-kernel-integrality-inert]]）。
+CM 曲线的 \(L\) 函数与 Galois 表示都来自 Hecke 特征，这是虚二次域上 Iwasawa 理论与 Selmer 群结果的出发点（[[euler-systems]]）；CM 阿贝尔簇的一般情形见 [[abelian-varieties]]。主线不用这条定理本身（CM 曲线的 \(L\) 函数与 Tate 模），用到的是两件事。其一，代数 Hecke 特征（Weil 意义下的 \(A_0\) 型特征）这个概念：\(E\) 的 Weil 数据中的 \(\chi_{\mathrm f}=\upsilon|\cdot|^{-1/2}\) 在 \(E^\times\) 上是 \(x\mapsto\prod_v\Phi_v(\bar x)^{-1}\)（差一个阿基米德的规范化），无穷型由 CM 型给出，它的每个值的某个正整数次幂落在反射域中（[[hecke-characters]]、[[weil-data-e]]）；代数 Hecke 特征的 \(\ell\) 进实现及其局部性质用于提升的 Galois 表示（[[lit-hecke-l-adic-characters]]、[[conjugate-self-dual]]）。其二，定理 (a) 在非分裂素数处的内容：乘以 \(\pi_p\) 约化成 \(q_p\) 次 Frobenius。主线不经过 Hecke 特征，而是对 CM 格的 \(\theta\) 直接证明 Frobenius 同余 \(\theta(\pi_pz)=\theta(z)^{q_p}(1+\pi_pH)\)：\(\theta(\pi_pz)/\theta(z)^{q_p}\) 是偶的椭圆函数，因而是 \(x\) 的多项式，它的系数由 \(\log\theta\) 的低次系数的整性控制（[[frobenius-congruence-theta]]）。上面的例子中惰性素数处的 Frobenius 是 \(-p\)，即 \(p\) 乘以单位，这是同一现象。
 
 ## 出处
 
-- Deuring 1953–1956（CM 曲线的 \(L\) 函数）；Shimura 1971；Silverman 1994（Hecke 特征、Frobenius 与 Tate 模）；Ireland–Rosen 1990（\(y^2=x^3-x\) 的点数与准素元）；Neukirch 1999（Hecke 特征与 \(\ell\) 进特征）。
-- alpoge-lean-archive：`Formalism/SharpRestriction/GlobalSchurBounds/GeneralLinearActions/IsDiscriminantTwelfthRootOfIdealLattice.lean`（`IdE`、`N1`、`IsChi`：核中的特征因子）；`Formalism/LocalToGlobal/InertKernelTheory/StatementInt.lean`（`IntInert` 对每个这样的特征成立）。
+- Deuring 1953–1956（CM 曲线的 \(L\) 函数）；Shimura 1971；Silverman 1994（Hecke 特征、Frobenius 与 Tate 模）；Ireland–Rosen 1990（\(y^2=x^3-x\) 的点数与准素元）；Neukirch 1999（Hecke 特征与 \(\ell\) 进特征）；Weil 1956（\(A_0\) 型特征）。
+- Lean（提交 `72fead10`）：`Lib/Weil/Construction/FiniteMultiplier.lean`（`New.chiFin`）；`Lib/ClassField/HeckeCharacter/AlgebraicValues.lean`（`New.WeilData.chiFinAlgebraic`）；`Lib/PadicHodge/Characters.lean`（`New.exists_avatar`：代数 Hecke 特征的 \(\ell\) 进实现）与 `Lib/ClassField/Avatar/LocalGlobalCompatibility.lean`（它的局部性质）；`New/Derivatives/FormalGroup/FrobeniusCongruence.lean`（`New.CMLattice.exists_rescale_theta_eq_pow_mul_one_add_smul`）。
+- Liu，*The Rhythm of Primes*，附录 B.8，定理 B.18，第 464 页；§11.3，定理 11.4，第 47 页。
 - 数值：\(a_p\) 由逐点计数与准素元 \(\pi\) 的迹两种方式计算，\(p<400\)。

@@ -41,7 +41,7 @@ The constants: \(e^A=\xi(0)=\tfrac12\); the value of \(B=\xi'(0)/\xi(0)\) follow
 
 A polynomial is determined by its roots up to a constant; an entire function of order one is determined by its zeros up to a factor \(e^{A+Bz}\). The logarithmic derivative turns the product into a sum: \(\zeta'/\zeta\) is a superposition of simple poles at the zeros, plus the contributions of the gamma factor and of the pole at \(s=1\). This formula is the bridge between zeros and primes, and it is used in two ways.
 
-One is integration. Applying Perron's integral to \(-\zeta'/\zeta(s)=\sum\Lambda(n)n^{-s}\) and moving the contour to the left, each zero contributes a term \(x^\rho/\rho\); this is the [[explicit-formula]], and the partial fractions supply the bounds needed when the contour is moved.
+One is integration. Applying Perron's integral to \(-\zeta'/\zeta(s)=\sum\Lambda(n)n^{-s}\) and moving the contour to the left, each zero contributes a term \(-x^\rho/\rho\); this is the [[explicit-formula]], and the partial fractions supply the bounds needed when the contour is moved.
 
 The other is positivity. On taking real parts, \(B\) and \(\sum\operatorname{Re}(1/\rho)\) cancel, and
 \[
@@ -69,13 +69,13 @@ The bound for the smoothed Chebyshev function. For \(G(x)=\sum_{n\le x}\Lambda(n
 
 ![The normalised smoothed Chebyshev function and the bound under the Riemann Hypothesis](figures/g-normalised.svg)
 
-*Figure: \((G(x)-\log2\pi+T(x))/\sqrt x\) for \(10\le x\le10^7\); the dashed lines are \(\pm(2+\gamma-\log4\pi)\). In this range the largest absolute value is about \(0.0227\), less than half the bound. See the [computations](#/computations?at=g-function-bound).*
+*Figure: \((G(x)-\log2\pi+T(x))/\sqrt x\) for \(10\le x\le10^7\); the dashed lines are \(\pm(2+\gamma-\log4\pi)\). In this range the largest absolute value is about \(0.0227\), less than half the bound.*
 
 ## Role in this problem
 
 In the theory of the Riemann Hypothesis, the product formula and its partial fractions are the starting point of many classical results: the explicit formula ([[explicit-formula]]), zero-free regions ([[zero-free-region-zeta]], [[zero-free-region-dirichlet]]), the Landau–Page theorem ([[exceptional-zero-landau-page]]), and, together with the argument principle, the counting of zeros ([[zero-counting-riemann-von-mangoldt]]). Some equivalent forms of the Riemann Hypothesis are written directly as sums over the zeros, for instance Li's criterion ([[li-criterion]]).
 
-The analytic frame of [the proof route](#/book/part-statement) does not use the product formula: it uses only the Mellin identities for \(G\) and \(G_\chi\) and the [[windowed-landau-criterion]]. The explicit formula for \(G\) above, with the constant \(0.0462\), serves only to show the actual size of \(G\) ([[smoothed-chebyshev-functions]]). The classical inputs used in the choice of the auxiliary primes ([host fields and auxiliary primes](#/book/part-host)), namely the prime number theorem for characters with an exceptional zero, the truncated explicit formula, Page's theorem and zero-density estimates, all have standard proofs that start from the partial fractions of \(L'/L\) ([[zero-density-estimates]]). Among them, the estimate writing \(\tfrac{L'}{L}(1,\chi)\) as a sum over zeros with an error \(O(\log3N)\) ([[lit-hecke-tate-functional-equation]]) is obtained from the formula above at \(s=1\).
+The main line does not use the product formula. It needs only two pieces of information about \(L'/L\): its residue at a zero is the order of the zero ([[identity-theorem-isolated-zeros]], used in Proposition 7 of [[one-sided-criterion]]), and the zero-free region near \(\operatorname{Re}s=1\) with a bound for \(|L'/L|\) there; the latter comes directly from the 3–4–1 inequality, the three-lines theorem and Cauchy's estimate, without partial fractions ([[one-sided-bound]], Theorem 4).
 
 ## Common pitfalls
 
@@ -83,12 +83,12 @@ The product needs its convergence factors. \(\sum_\rho1/|\rho|\) diverges, and \
 
 In a general Hadamard factorisation the constants \(A,B\) are not determined by the set of zeros: multiplying by \(e^{a+bz}\) does not change the zeros. For \(\xi\), \(B\) is fixed by \(\xi\) itself, and the functional equation then writes it as a sum over the zeros. For a complex character, \(B(\chi)\) is in general not real; the identity above gives its real part, which is all that applications such as zero-free regions use.
 
-Order one is not exponential type. \(\xi\) grows like \(\exp(C|s|\log|s|)\), faster than any \(\exp(C|s|)\), and this is equivalent to the divergence of \(\sum_\rho1/|\rho|\). Jensen's formula gives only the upper bound \(O(T\log T)\) for the number of zeros; the asymptotic formula \(\tfrac T{2\pi}\log\tfrac T{2\pi e}\) needs the argument principle, that is, the Riemann–von Mangoldt formula.
+Order one is not exponential type. \(\xi\) grows like \(\exp(C|s|\log|s|)\), faster than any \(\exp(C|s|)\), and this implies the divergence of \(\sum_\rho1/|\rho|\) (see the proof); the converse fails in general, for instance \(\sin\pi z\) has exponential type although the sum of the reciprocals of its zeros diverges. Jensen's formula gives only the upper bound \(O(T\log T)\) for the number of zeros; the asymptotic formula \(\tfrac T{2\pi}\log\tfrac T{2\pi e}\) needs the argument principle, that is, the Riemann–von Mangoldt formula.
 
 ## Sources
 
 - Davenport 2000: the products for \(\xi(s)\) and \(\xi(s,\chi)\), the constants \(B\) and \(B(\chi)\), the partial fractions of \(\zeta'/\zeta\) and \(L'/L\), zero-free regions.
 - Titchmarsh 1986: the order of \(\xi\) and its product.
 - Ahlfors 1979: Hadamard's factorisation theorem and Jensen's formula.
-- paper-adriazola-route §2.6: the explicit formula for \(G\), the constant \(2+\gamma-\log4\pi\) and Figure 1; §8.1: the classical statements (C2)–(C5).
-- Numerical values of the zeros: computed with mpmath; the values of \(G\): the computation g-function-bound.
+- Lean, commit `72fead10`: the bounds near \(\operatorname{Re}s=1\) in the code are in `Lib/Analytic/PrimeNumberTheorem/LFunctionGrowth.lean` and `ZeroFreeRegion.lean` (Liu, Lemmas B.1–B.6, pp. 458–459), without the product formula.
+- Numerical values of the zeros: computed with mpmath; the values of \(G\): computed by sieving the prime powers and adding up directly.

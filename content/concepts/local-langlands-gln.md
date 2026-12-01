@@ -14,7 +14,7 @@
 
 ### 片段与 Weil–Deligne 一侧的字典
 
-记 \(\nu=|\det|\)。对 \(\mathrm{GL}_m(F)\) 的尖表示 \(\rho\) 与 \(k\ge1\)，**片段** \(\Delta=[\rho,\rho\nu,\dots,\rho\nu^{k-1}]\) 给出抛物诱导 \(\rho\times\rho\nu\times\dots\times\rho\nu^{k-1}\)，它有唯一的不可约商 \(Q(\Delta)\)，这是本质平方可积的；每个本质平方可积表示恰为一个 \(Q(\Delta)\)（[[zelevinsky-segments]]）。Langlands 分类说：每个 \(\pi\in\operatorname{Irr}_n(F)\) 是 \(Q(\Delta_1)\times\dots\times Q(\Delta_r)\) 的唯一不可约商 \(Q(\Delta_1,\dots,\Delta_r)\)，其中片段按标准顺序排列，片段的多重集由 \(\pi\) 唯一决定（[[zelevinsky-segments]]）。对应在这一层的样子是
+记 \(\nu=|\det|\)。对 \(\mathrm{GL}_m(F)\) 的尖表示 \(\rho\) 与 \(k\ge1\)，**片段** \(\Delta=[\rho,\rho\nu,\dots,\rho\nu^{k-1}]\) 给出抛物诱导 \(\rho\times\rho\nu\times\dots\times\rho\nu^{k-1}\)，它有唯一的不可约商 \(Q(\Delta)\)，这是本质平方可积的；每个本质平方可积表示恰为一个 \(Q(\Delta)\)。Langlands 分类说：每个 \(\pi\in\operatorname{Irr}_n(F)\) 是 \(Q(\Delta_1)\times\dots\times Q(\Delta_r)\) 的唯一不可约商 \(Q(\Delta_1,\dots,\Delta_r)\)，其中片段按标准顺序排列，片段的多重集由 \(\pi\) 唯一决定。对应在这一层的样子是
 \[
 \operatorname{rec}_F\bigl(Q(\Delta)\bigr)=\operatorname{rec}_F(\rho)\otimes\mathrm{Sp}(k),\qquad\operatorname{rec}_F\bigl(Q(\Delta_1,\dots,\Delta_r)\bigr)=\bigoplus_i\operatorname{rec}_F\bigl(Q(\Delta_i)\bigr),
 \]
@@ -37,12 +37,12 @@
 
 ## 在本问题中的作用
 
-部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 从这一定理中只保留一部分：(1)、片段字典与“尖表示对应不可约参数”对一切表示要求；(3)、(4)、(5)、单射性与“深度零对应驯参数”只对“好”表示要求；中心特征只对绝对值普遍要求；深度零的惯性公式成为型律；(2) 完全不出现（[[partial-llc]]）。弱局部–整体陈述 (LG) 与满足这些律的任意映射比较，而不是与 \(\operatorname{rec}_F\) 比较（[[weak-local-global-lg]]）。真正的 \(\operatorname{rec}_F\) 满足这些律，所以在好表示上它与任何部分互反映射一致；完整的对应在代码中只作为条件陈述出现：它由 \(13\) 条文献陈述推出，其中两条，即对应本身的存在与深度零尖表示的局部 Langlands 对应，在存档中从未被证明；常说的 \(41\) 条（\(23+18\)）是两张从未被构造的清单的字段，读取它们的引理还同时证明另一条陈述 PrN，最终定理不依赖完整的对应 {{status:statement}}。片段的 Zelevinsky 理论、深度零表示的尖支集与 Green 的正则特征也是酉群假设束 \(P\) 的分量（[[unitary-group-hypotheses]]、[[statement-g-green]]）。
+主线不用局部 Langlands 对应：局部–整体相容写成“多项式零化”的形式，不经过 \(\operatorname{rec}_F\)。它保留的是深度零一节的惯性部分，并且只在分裂位处。主线的**标签**是剩余域上次数为 \(r\)、在 \(0\) 处不为零的首一无平方因子多项式，它命名 \(\mathrm{GL}_r\) 的一个 Green 特征及其幂等元；本原的标签（不可约，并且有一个根生成 \(r\) 次扩张的乘法群）给出尖表示。对在一个分裂位处带乘积标签的特征形式，附于它的 Galois 表示在惯性上经由标签的根所给出的驯特征作用：由这些驯特征作成的多项式零化惯性中的每个元素。这正是上面深度零定理中“在惯性群上 \(\operatorname{rec}_F(\pi)\cong\bigoplus_j\theta^{q^j}\)”在 Galois 一侧的影子；证明经过使该位惰性的素数次基变换，化到标签分解为一次因子的情形（[[lift-settings]]、[[conjugate-self-dual]]）。不分歧主序列一行的字典以同样的方式出现：对 pro-\(p\) Iwahori 特征向量，由特征 \(\xi_i\) 的值作成的多项式零化 Frobenius 型的元素（[[galois-reps-definite-unitary]]）。
 
 ## 出处
 
 - 局部 Langlands 对应：Harris–Taylor 2001；Henniart 2000；局部逆定理：Henniart 1993。概述与归一化：Kudla 1994（Motives 文集）。
 - 片段与分类：Bernstein–Zelevinsky 1977；Zelevinsky 1980。型：Bushnell–Kutzko 1993。
 - 有限一般线性群的特征标：Green 1955。本质驯对应：Bushnell–Henniart 2005（J. Amer. Math. Soc.）。
-- paper-jaswal-zenodo §5.3（完整对应只以文献陈述为前提给出）。
-- alpoge-lean-archive：`src/Development/AutomorphicArithmetic/Foundations/LocalLanglands/IsRecTOfIsRec.lean`（`LawsT`、`TypeLaw`、`isRecT_of_isRec`）；`src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/DepthZeroTypeInertia.lean`（`DepthZeroTypeInertia`）；`src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/LocalLanglandsOfLiterature.lean`（`localLanglandsGL_and_prN_of_lit`：对应只用到两张清单中的 \(13\) 条，经 `GlobalTheory.T.local_langlands_of_published`，其余读到的 \(27\) 条用于 PrN）；`src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/Brauer.lean`（`LitLoc` 的 \(23\) 个字段，其中 `llc` 是对应的存在，`dzc` 是深度零尖表示的对应，两者在存档中都没有证明；`LitAut` 的 \(18\) 个字段）。
+- Lean（提交 `72fead10`）：`Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean`（`New.GaloisRep.IsTameExponent`、`New.GaloisRep.Attached.isLabelledAt`：带标签的形式在惯性上的作用）；`Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean`（`New.GaloisRep.Attached.local_global_of_eigencharacter`）；`New/Congruences/GaloisRepresentations/SelmerHypotheses.lean`（`New.Selmer.IsLiftSetting`）。
+- Liu，*The Rhythm of Primes*，附录 B.23，定理 B.36 (b)(c)，第 480 页；附录 B.13，定理 B.25，第 469 页；§15.4，第 85 页。

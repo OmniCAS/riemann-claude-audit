@@ -46,12 +46,11 @@ m(\pi,\Gamma)=d_\pi\operatorname{vol}(\Gamma\backslash G)+\sum_{\{\gamma\}\neq1}
 
 ## 在本问题中的作用
 
-在阿基米德侧，不同词的投影 Poincaré 级数的 Gram 算子正是这样计算的：内积沿与词相伴的子群的双陪集展开，单位陪集给出主项，其中局部质量与形式维数相消，其余陪集是轨道积分，由轨道计数与阿基米德变换的衰减来界（[[near-orthogonality-theorem-s]]）。对那个证明的描述，有的称之为 Jacquet 型的相对迹公式，有的称之为以离散序列矩阵系数为检验函数的预迹公式；Theorem S 的维数一款是一个带速率的极限重数陈述。上面的例子显示了 Theorem S 所结合的两种情形：相对于维数太多的 Poincaré 级数不可能近乎正交，但每一对可以与一般位置所允许的一样接近正交。公告把相对迹公式与投影 Poincaré 级数列为它的步骤之一。
+主线在两处用到这个程序。其一是定理 B 的二阶矩。Poincaré 映射的像是沿 Bessel 子群的 Poincaré 级数，算子 \(\mathcal P^*s\mathcal P\) 的各块是这些级数的 Petersson 内积；把其中一个级数展开，剩下的和按有理点 \(\gamma\) 相对于一个迷向标架的位置分类：落在 Bessel 子群中的项给出一个扭平移，其余的项分成近项、余项与主项，主项落在 Bruhat 分解的大胞腔中，在有限个位处化为 Kloosterman 和乘以无穷处的轨道积分（[[unfolding-second-moment]]、[[terms-and-cells]]、[[kloosterman-orbital]]、[[energy-estimate]]）。这是相对迹公式的几何一侧；主线只要二阶矩的上界，不用谱一侧。其二是目标维数的计数。比较 \(\mathrm U(Y_0)\) 与 \(\mathrm U(W_j)\) 上的简单迹公式，检验函数在无穷处是间隙很大的离散序列幂等元（即上面预迹公式中的 \(k\)），在一个分裂位处是尖的；离散序列幂等元的轨道积分在非椭圆元上为零（Selberg 原理），椭圆项在两边相同，于是两边 Hecke 特征系的重数相等（[[equal-multiplicities]]）。目标的维数由此在定号的 \(W_m\) 上数出，以形式维数乘质量为上界，与上面极限重数的主项同形（[[proof-of-theorem-b]]）。
 
 ## 出处
 
-- Petersson 1932（内积与 Poincaré 级数）；Iwaniec 1997、Iwaniec–Kowalski 2004（Petersson 公式、Kloosterman 和、\(J_{k-1}\) 的界）；Selberg 1956；Arthur 2005（迹公式导引）；Jacquet 1986（相对迹公式）；DeGeorge–Wallach 1978、Clozel 1986（极限重数）。
-- paper-adriazola-route §4.6（LinkS 的计数一侧：以离散序列矩阵系数为检验函数的预迹公式，分为四个区域）。
-- paper-rubinstein-zeta §III.8 的 (R1)（Bessel 周期的 Petersson 型展开，Jacquet 意义下的相对迹公式）与 (R3)（带速率的极限重数）。
-- alpoge-remark 第 16 条（相对迹公式；投影 Poincaré 级数）。
+- Petersson 1932（内积与 Poincaré 级数）；Iwaniec 1997、Iwaniec–Kowalski 2004（Petersson 公式、Kloosterman 和、\(J_{k-1}\) 的界）；Selberg 1956；Arthur 2005（迹公式导引）；Jacquet 1986（相对迹公式）；DeGeorge–Wallach 1978、Clozel 1986（极限重数）；Arthur–Clozel 1989、Harris–Labesse 2004（带尖分量的简单迹公式）；Harish-Chandra 1966（Selberg 原理）。
+- Lean（提交 `72fead10`）：`New/Spanning/Unfolding/PoincareSeries.lean`（`New.Filling.Fits.poincareSeries`、`New.Filling.Fits.petersson_poincare`：平移后的级数的 Petersson 内积是振幅和）；`New/Spanning/MainTerm/KloostermanSum.lean`；`Lib/Adelic/TraceFormula/TraceComparison.lean`（`New.trace_comparison`、`New.Space.orbitalIntegral_eq_zero`）；`New/Spanning/SecondMoment/SpanningTheorem.lean`（`New.Data.targetDim_le_card_mul_besselDegree_mul_mass`）。
+- Liu，*The Rhythm of Primes*，§25，定理 25.6，第 182 页；§26，第 186 页；§28，第 216 页；§23，定理 23.2，第 161 页；附录 B.17，定理 B.29，第 472 页。
 - 数值：用 mpmath 按 Petersson 公式计算，30 位；\(k=12\) 时 \(c\le400\)，\(k=24\) 时 \(c\le200\)，\(k=100\) 时 \(c\le50\)。

@@ -41,10 +41,11 @@
 
 对 Dirichlet L 函数，对称性的形式不同。对本原特征 \(\chi\)，函数方程把 \(L(s,\chi)\) 的零点 \(\rho\) 送到 \(L(s,\bar\chi)\) 的零点 \(1-\rho\)（[[functional-equation-dirichlet]]），取共轭又把 \(\rho\) 送到 \(L(s,\bar\chi)\) 的零点 \(\bar\rho\)；两者复合，\(\rho\mapsto1-\bar\rho\) 保持 \(L(s,\chi)\) 自己的零点集。所以一个固定的 \(L\) 函数的零点关于临界线对称，但当 \(\chi\) 不是实特征时不一定关于实轴对称。非本原特征的 \(L\) 函数与诱导它的本原特征只差有限个因子 \(1-\chi^*(p)p^{-s}\)，这些因子只在 \(\operatorname{Re}s=0\) 上为零，所以两者在临界带中的零点相同。
 
-主线要证明的正是右半平面形式：每个 Dirichlet L 函数在 \(\operatorname{Re}s>\tfrac12\) 中没有零点（主特征除去 \(s=1\)）；由它经上面的反射得到临界线上的结论（[[endgame-reduction]]）。[[windowed-landau-criterion]]从素数和的单侧上界推出半平面 \(\operatorname{Re}s>\theta\) 中没有零点，它用到 \(\zeta\) 与 \(L(s,\chi)\) 在 \(\operatorname{Re}s\ge1\) 上不为零，对 \(\zeta\) 的抽样形式还用到命题 1 (c)。
+这本书讲的证明要证的正是右半平面形式：每个 Dirichlet \(L\) 函数在 \(\operatorname{Re}s>\tfrac12\) 中没有零点（主特征除去 \(s=1\)）；由它经上面的反射得到临界线上的结论（[[endgame-reduction]]）。单侧判据还用到 \(\zeta\) 与 \(L(s,\chi)\) 在 \(\operatorname{Re}s\ge1\) 上不为零（[[zeta-nonvanishing-re-one]]）：判据中由对数导数组成的函数 \(G_q\) 因此在 \(\operatorname{Re}s\ge1\) 上全纯（[[one-sided-criterion]]）。
 
 ## 出处
 
 - Titchmarsh 1986；Davenport 2000；Edwards 1974：非平凡零点、\(\xi\) 函数与零点的对称性。
-- paper-adriazola-route §2.1（所用的四条经典事实，其中包括 \(\zeta\) 在 \((0,1)\) 上没有零点）、§2.5 Proposition 2.8（等距伸缩的抽样形式）。
+- Liu，*The Rhythm of Primes*，定理 9.8（第 38 页），引理 4.6（第 17 页）。
+- Lean，commit `72fead10`：`New.zeros_on_line`（`New/Main.lean`）；`New.entireL_ne_zero`（`Lib/Analytic/EntireLFunction.lean`）。
 - 前三个零点的虚部、\(\zeta(\tfrac12)\) 与 \(\zeta'(-2)\) 的数值用 mpmath 计算。

@@ -1,10 +1,10 @@
 ## 陈述
 
-设 \(E\) 是 CM 域，\(E^+\) 是其最大全实子域，\(c\) 是复共轭，\(\eta\) 是 \(E/E^+\) 的二次特征。设 \(\pi\) 是 \(\mathrm{GL}_n(\mathbb A_E)\) 的尖自守表示。\(\pi\) 称为**正则代数**的，如果 \(\pi_\infty\) 的无穷小特征与 \((\operatorname{Res}_{E/\mathbb Q}\mathrm{GL}_n)(\mathbb C)\) 的某个不可约代数表示的对偶相同（[[regular-algebraic-representations]]），这个代数表示由权 \(a=(a_{\tau,1}\ge\dots\ge a_{\tau,n})_{\tau\colon E\to\mathbb C}\) 给出。\(\pi\) 称为**极化**的，如果有连续特征 \(\chi\colon\mathbb A_{E^+}^\times/(E^+)^\times\to\mathbb C^\times\)，在每个实位 \(v\) 处 \(\chi_v(-1)=(-1)^n\)，使
+设 \(E\) 是 CM 域，\(E^+\) 是其最大全实子域，\(c\) 是复共轭，\(\eta\) 是 \(E/E^+\) 的二次特征。设 \(\pi\) 是 \(\mathrm{GL}_n(\mathbb A_E)\) 的尖自守表示。\(\pi\) 称为**正则代数**的，如果 \(\pi_\infty\) 的无穷小特征与 \((\operatorname{Res}_{E/\mathbb Q}\mathrm{GL}_n)(\mathbb C)\) 的某个不可约代数表示的对偶相同，这个代数表示由权 \(a=(a_{\tau,1}\ge\dots\ge a_{\tau,n})_{\tau\colon E\to\mathbb C}\) 给出。\(\pi\) 称为**极化**的，如果有连续特征 \(\chi\colon\mathbb A_{E^+}^\times/(E^+)^\times\to\mathbb C^\times\)，在每个实位 \(v\) 处 \(\chi_v(-1)=(-1)^n\)，使
 \[
-\pi^c\cong\pi^\vee\otimes(\chi\circ N_{E/E^+}\circ\det)
+\pi^c\cong\pi^\vee\otimes(\chi\circ N_{E/E^+}\circ\det).
 \]
-（[[regular-algebraic-representations]]）。取素数 \(\ell\) 与同构 \(\iota\colon\bar{\mathbb Q}_\ell\cong\mathbb C\)，\(\varepsilon_\ell\) 是 \(\ell\) 进分圆特征。
+取素数 \(\ell\) 与同构 \(\iota\colon\bar{\mathbb Q}_\ell\cong\mathbb C\)，\(\varepsilon_\ell\) 是 \(\ell\) 进分圆特征。
 
 定理（极化正则代数尖表示的 Galois 表示）。在上述假设下，存在连续半单表示 \(r=r_{\ell,\iota}(\pi)\colon G_E\to\mathrm{GL}_n(\bar{\mathbb Q}_\ell)\)，满足：
 
@@ -20,7 +20,7 @@
 
 ### 模形式的情形
 
-\(n=2\)、底域为 \(\mathbb Q\) 时，这就是 Eichler–Shimura 与 Deligne 的定理：权 \(k\ge2\)、水平 \(N\)、特征 \(\psi\) 的新形式 \(f=\sum a_nq^n\)（[[hilbert-modular-forms]]）有二维表示 \(\rho_f\colon G_{\mathbb Q}\to\mathrm{GL}_2(\bar{\mathbb Q}_\ell)\)，在 \(N\ell\) 之外不分歧，\(\rho_f\) 在算术 Frobenius \(\operatorname{Frob}_p\) 上的特征多项式是 \(X^2-a_pX+\psi(p)p^{k-1}\)（约定同 [[l-adic-galois-representations]]：\(\chi_\ell(\operatorname{Frob}_p)=p\)）。\(k=2\) 时 \(\rho_f\) 出现在模曲线 Jacobi 簇的 Tate 模中；\(k>2\) 时出现在 Kuga–Sato 簇的上同调中（[[kuga-sato-varieties]]），Weil 猜想给出 Ramanujan 界 \(|a_p|\le2p^{(k-1)/2}\)。
+\(n=2\)、底域为 \(\mathbb Q\) 时，这就是 Eichler–Shimura 与 Deligne 的定理：权 \(k\ge2\)、水平 \(N\)、特征 \(\psi\) 的新形式 \(f=\sum a_nq^n\)（[[modular-forms]]）有二维表示 \(\rho_f\colon G_{\mathbb Q}\to\mathrm{GL}_2(\bar{\mathbb Q}_\ell)\)，在 \(N\ell\) 之外不分歧，\(\rho_f\) 在算术 Frobenius \(\operatorname{Frob}_p\) 上的特征多项式是 \(X^2-a_pX+\psi(p)p^{k-1}\)（约定同 [[l-adic-galois-representations]]：\(\chi_\ell(\operatorname{Frob}_p)=p\)）。\(k=2\) 时 \(\rho_f\) 出现在模曲线 Jacobi 簇的 Tate 模中；\(k>2\) 时出现在 Kuga–Sato 簇的上同调中（[[kuga-sato-varieties]]），Weil 猜想给出 Ramanujan 界 \(|a_p|\le2p^{(k-1)/2}\)。
 
 ### 整体互反
 
@@ -36,10 +36,11 @@ Fontaine–Mazur 与 Langlands 的猜想预言：数域 \(K\) 上 \(\mathrm{GL}_
 
 ## 在本问题中的作用
 
-这条定理是弱局部–整体陈述 (LG) 的原型。路线没有引用它：代码中以一条已发表的局部–整体相容定理与以“极化对的 Galois 表示”命名的两个文献槽位，填的都是路线自己证明的 (LG)，它只保留了 (b)、(c) 的一部分，不断言 (a) 与 (d)（[[weak-local-global-lg]]、[[lg-vs-literature]]）。\(\text{Ш}\) 加部的主要情形用到虚二次域上三维的这类表示，它们与 \(1\oplus\Psi\oplus\Psi^{-1}\) 同余（[[residually-reducible-automorphy]]）。整体互反的两个方向在路线中各有位置：构造 (LG) 只走“自守到 Galois”；加部需要“每个形变都是自守的”，即 \(R=\mathbb T\) 型的反方向（[[r-equals-t]]）。
+主线不引用这条定理，而是证明一个为定酉群写的较弱的类比。设 \(E\) 是带 Weil 数据的 CM 域，\(f\) 是秩 \(n\) 定酉群上权为 \(\kappa\) 的特征形式，Hecke 多项式为 \(P_w\)。则有连续表示 \(r\colon G_E\to\mathrm{GL}_n(\bar{\mathbb Q}_\ell)\)，迹形式非退化，对每个 \(\varepsilon>0\) 与大多数 Frobenius \(s\)，\(\det(X-r(s))\) 的系数与 \(\iota(P_w)\) 相差小于 \(\varepsilon\)；它的迹由 \(P\) 决定。在 \(f\) 有最大水平的位处，\(r\) 不分歧或是晶体的，Hodge–Tate 跳跃由 \(\kappa\) 给出；在分裂位处 Hecke 多项式零化几何 Frobenius；秩为一时 \(r\) 是代数 Hecke 特征的 \(\ell\) 进化身（[[galois-reps-definite-unitary]]）。与上面的定理相比，(b) 只剩“局部多项式零化”，它不必是特征多项式，也不构造 Weil–Deligne 表示；(a) 的极化在主线中单独证明为共轭自对偶的迹关系；(d) 不出现。证明不经过到 \(\mathrm{GL}_n\) 的基变换：签名 \((1,n-1)\) 的整 Kuga–Sato 模型在好的分裂位处有同余关系，经 Eichler–Shimura 的论证与晶体比较给出奇秩形式的表示；\(\ell\) 进极限与伪特征推广到一切形式；二次步与素数次基变换推广到一切带 Weil 数据的域；偶秩经过两次到秩 \(2n+1\) 的 theta 提升化到奇秩。这些表示用在第 61 章：提升的 Galois 表示、主求和项与共轭自对偶表示（[[lift-settings]]、[[main-summands]]、[[conjugate-self-dual]]）。
 
 ## 出处
 
 - 存在性：Harris–Taylor 2001；Shin 2011；Chenevier–Harris 2013。局部–整体相容：Taylor–Yoshida 2007；Caraiani 2012（Duke Math. J.，\(\ell\ne p\) 与纯性）；Caraiani 2014（Algebra Number Theory，\(\ell=p\)）；Barnet-Lamb–Gee–Geraghty–Taylor 2014（Ann. of Math.，Thm 2.1.1 的整理与归一化）。
 - 正则代数的定义：Clozel 1990。模形式：Deligne 1969（Bourbaki 报告）；Shimura 1971。整体互反的猜想：Fontaine–Mazur 1995；Clozel 1990。
-- 与路线的对照：paper-jaswal-zenodo §5.3、Table 2；paper-rubinstein-zeta §III.9。
+- Lean（提交 `72fead10`）：`Lib/GaloisRep/Main/AttachedRepresentations.lean`（`New.GaloisRep.Attached`、`New.GaloisRep.Attached.trace_eq`）；`Lib/GaloisRep/Main/AllRanks.lean`（`New.GaloisRep.sphericalCompat_std`：每个正秩都有附随表示）；`New/Congruences/GaloisRepresentations/AttachedRepresentations.lean`（`New.Selmer.isConjSelfDual_of_attached`）。
+- Liu，*The Rhythm of Primes*，附录 B.23，定理 B.36，第 480 页；§37，第 361 页。

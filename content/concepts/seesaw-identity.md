@@ -1,62 +1,44 @@
 ## 陈述
 
-把 seesaw 对偶（[[seesaw-duality]]）沿一条提升链反复使用，链一端的一个周期就变成另一端的一个迭代周期。这一页陈述记录一侧的这类恒等式（它有两种形式），给出一个有限和的玩具模型，并说明两种形式各自在这条路线中的位置。
+固定数据（[[sizes-of-data]]）。一个**扭** \(\vartheta\) 是 \(U(1)\) 的权为 \(0\) 的自守特征，它的驯顺部分恰在一个有限位集 \(Q\) 上非平凡，\(Q\) 中的位与 \(MN\) 互素，\(Q\) 与它的共轭不相交；记 \(q=\prod_{w\in Q}Nw\)。
 
-### 记录一侧的链
+- **源形式**是 \(U(X_0)\) 上给定权与层的代数模形式（[[source-forms]]）。源形式 \(\varphi\) 称为**分歧的**，如果对每个 \(v\mid\pi_N\)，\(\varphi\) 在 \(z_v^k\)（\(0\le k<N-1\)）下的平移之和为 \(0\)，这里 \(z_v\) 是一个取定的标度：在 \(v\) 与 \(\bar v\) 以外为 \(1\)、模 \(v\) 的阶为 \(N-1\) 的整的范数一理想元。
+- **Poincaré 映射**（[[poincare-map]]）。\(Y_0\) 带一个分次，它的 Bessel 子群 \(R_0=U\rtimes U(X_0)\) 带幂幺根的一般特征 \(\psi_U\)。对 \(U(Y_0)\) 的阿基米德点 \(g\) 与 \(X_0\) 上形式取值的一个线性型 \(t\)，\(\mathcal P_{g,t}\varphi\) 是 \(Y_0\) 上满足 \(\langle y,\mathcal P_{g,t}\varphi\rangle=\int_{[R_0]}\mathcal W_\varphi(r)\overline{y(rg)}\,dr\) 的形式，其中 \(\mathcal W_\varphi(uh)=\psi_U(u)\,t\bigl(\rho(h_\infty^{-1})\varphi(h_{\mathrm f})\bigr)\)：与 \(\mathcal P\varphi\) 的内积就是 \(\varphi\) 的 Bessel 周期。
+- **下链** \(\iota_\vartheta\)：\(Y_0\to Y_1\to\dots\to Y_m\) 的 \(m\) 次 theta 提升，用 \(\vartheta\) 扭（[[lift-chain]]）。
+- **复合提升** \(B_{\vartheta,\Psi}\)（[[composite-lift]]）。\(\vartheta\) 的一个**链数据** \(\Psi\) 是平移组上的有限支撑函数：支撑中的平移在与 \(Mq\) 互素的位处为零，值在 \(q\) 以外是整的，\(Q=\varnothing\) 时总大小不超过 \(M^{3fmn_m^2}\)，并且它的粘合张量对 \(X_0,\dots,X_{m-1}\) 的层联合不变。\(B_{\vartheta,\Psi}\) 是以粘合张量为数据、由双提升组成的链 \(X_0\to\dots\to X_m\)，再限制到 \(Y_m\)。
 
-记录一侧有一族 Hermite 空间与斜 Hermite 空间，相邻两个之间有 Weil 表示（[[column-chain]] 的表；[[weil-representation]]）。这里的 Weil 表示是用公理刻画的：它保持 theta 函数、与 Heisenberg 作用相容、在有理点上平凡、酉、在分裂位处有给定的因子；对每一对 Hermite 空间，满足这些公理的 Weil 表示的存在是一条定理。一条 **theta 链**由这些 Weil 表示的 theta 核依次给出的提升组成，层记作 \(0,1,\dots,m\)。它与可除性一侧的列链（核是用 CM 曲线的 \(\sigma\) 函数构造的 theta 函数）是不同的对象；两者之间的联系见 [[bessel-identity]]。
-
-每隔一步，链经过一个 Fourier–Jacobi 子群 \(J\) 与一个 Bessel 子群 \(B\)。第 \(0\) 层的列 \(\psi\) 可以沿链逐步提升到第 \(m\) 层，记作 \(\operatorname{up}(\psi)\)；第 \(m\) 层的形式 \(F\) 可以沿链逐步“读出”，得到列周期，也可以逐步下降，得到第 \(0\) 层群上的形式 \(\operatorname{down}(F)\)。
-
-定理 1（迭代积分的形式，这条路线的声称）。设链的每一步的数据都是 Weil 表示的 theta 函数，\(F\) 是第 \(m\) 层的连续自守形式，\(\varphi\) 是第 \(0\) 层 Bessel 子群上的形式，相应的积分绝对收敛。则 \(F\) 的列周期沿链的迭代积分等于下降形式在第 \(0\) 层的 Bessel 周期：
+**定理**（seesaw 恒等式）。设 \(t\) 是 \(X_0\) 上形式取值的一个线性型，\(g\) 是 \(U(Y_0)\) 的一个阿基米德点。则有 \(c\ne0\)，使每个扭 \(\vartheta\) 都有一个链数据 \(\Psi\)，满足
 \[
-\operatorname{Iter}\bigl(\operatorname{colPer}(F,\varphi)\bigr)=\mathcal P_B\bigl(\operatorname{down}(F),\varphi\bigr).
+\iota_\vartheta\bigl(\mathcal P_{g,t}\varphi\bigr)=c\,B_{\vartheta,\Psi}(\varphi)\qquad\text{对每个分歧的源形式 }\varphi .
 \]
 
-定理 2（传递关系的形式，这条路线的声称）。设 \(\psi_1,\dots,\psi_r\) 是第 \(0\) 层的列（属于规定的分歧部分），\(F_1,\dots,F_r\) 是第 \(m\) 层的形式，各自带有数据组 \(\mathbf t_i\)，\(\alpha_i\in\mathbb C\)。若第 \(m\) 层的周期满足线性关系
-\[
-\sum_i\alpha_i\,c_{\mathrm{top}}(\mathbf t_i)\,\operatorname{tail}\bigl(\operatorname{up}(\psi_i),F_i\bigr)=0,
-\]
-则第 \(0\) 层的 Bessel 周期满足同样的关系：对一切自变量 \(y,v\)，\(\sum_i\alpha_i\,c_{\mathrm{bot}}(\mathbf t_i)\,\mathcal P_B\bigl(\psi_i,\operatorname{down}(F_i)\bigr)(y,v)=0\)。
+常数 \(c\) 不依赖于 \(\vartheta\)，\(\Psi\) 依赖于 \(\vartheta\)。定理不断言右边不为零：若证明中出现的一个常数为零，取 \(\Psi=0\) 即可。它的内容在于 \(\Psi\) 是一个链数据：系数在 \(q\) 以外是整的，所以右边这个定空间之间的代数对象在扭的导子以外没有新的分母，大小也受控制。
 
-两种形式都由双步的恒等式归纳得到。在每一个双步 \(j\to j+2\)，有限位上两个经 Weil 表示平移的真空向量之积对一个列读数的积分，等于第 \(j+2\) 步的 Bessel 周期乘以常数
-\[
-c_V(j)=\kappa(j,\sigma)\,\mathrm{sc}_j\,\mathrm{sc}_{j+1}\,c_Q(j)\,c_G(j)\,c_T(j),\qquad c_Q(j)=\prod_{q\in Q}\bigl(\operatorname{idx}_q(j+1)\operatorname{idx}_q(j+2)\bigr)^{-1}.
-\]
-这里 \(Q\) 是扭位的集合，\(\operatorname{idx}_q(i)\) 是扭位 \(q\) 处第 \(i\) 层的一个指标；\(\mathrm{sc}_j\) 是第 \(j\) 步移动基点时积分所乘的标量；\(\kappa(j,\sigma)\) 是积分收缩到扭位时出现的一个开紧子群的体积比，\(\sigma\) 是这一步 Bessel 水平的位移参数；\(c_G(j)\) 与 \(c_T(j)\) 是核的数据给出的两个常数。整个恒等式的系数 \(c(\mathbf t)\) 是各步律的常数之积除以 theta 提升的规范化常数；因子 \(\kappa\) 与 \(c_G\) 在比值 \(c(\mathbf t)/c(\mathbf t_0)\) 中相消，其余的差别是单位根。
+## 证明的结构
 
-在形式陈述中，定理 1 来自对每组数据成立的八条律：Bessel 周期对 theta 提升的展开，展开后的求值，Fourier–Jacobi 周期的展开，双步律，紧商上最后一步的 Fubini，迭代 theta 展开，收缩律，以及最后一步的逐点 seesaw 恒等式。它们由“Weil 数据沿 Witt 分解下降到核心”这一条定理与八条定理推出，每条律一条。定理 2 由族的律推出，这一推导尚未追踪。
+以下各步只写出要点，不给完整的证明。
 
-## 证明
+**第 1 步**（配对与下降）。把 \(\iota_\vartheta(\mathcal P\varphi)\) 与 \(Y_m\) 上的形式 \(x\) 配对，把 \(m\) 次提升作为 theta 下降移到 \(x\) 一侧；由 Poincaré 映射的定义，剩下的是 \(\varphi\) 的 Bessel 周期与下降的配对（[[seesaw-duality]]）。
 
-### 玩具模型：有限和的伴随
+**第 2 步**（一次一个提升地展开）。Bessel 周期对一次 theta 提升的展开：theta 核沿有理映射展开，与 \(\psi_U\) 等变的函数相乘后只有位移的平移留下来，每一步引入 \(U(Y_j)(\mathbb A)\) 中的一个外变量（[[bessel-periods]]）。外变量的阿基米德部分一次积掉，有限部分取遍一个有限的类集（截断），带权。相邻两步合成定部分之间的一个双提升 \(X_{2i}\to X_{2i+1}\to X_{2i+2}\)，展开后的函数是上链（[[unfolding-stages]]）。
 
-路线中记录一侧的空间 \(W_j\) 是不定号的，所以下面不是路线中恒等式的特例，只是说明它的结构的玩具模型：当商是有限集时，seesaw 恒等式就是有限和的交换，沿链迭代就是伴随算子的复合。设第 \(j\) 层的形式是类集 \(\mathcal C_j\) 上的函数，内积 \(\langle f,g\rangle_j=\sum_{L\in\mathcal C_j}|\Gamma_L|^{-1}f(L)\overline{g(L)}\)；第 \(j\) 步提升是
-\[
-(\theta_jf)(L')=\sum_{L\in\mathcal C_{j-1}}\frac{K_j(L,L')}{|\Gamma_L|}f(L)
-\]
-（[[iterated-theta-lifts]]）。
+**第 3 步**（支撑与陪集和）。对分歧的源形式，展开后的函数的支撑有界，所以截断是有限的，重数是稳定子的指标，它们整除 \(q\) 的幂（[[coset-sums]]）。
 
-命题。令 \((\theta_j^*g)(L)=\sum_{L'\in\mathcal C_j}|\Gamma_{L'}|^{-1}\overline{K_j(L,L')}\,g(L')\)。则 \(\langle\theta_jf,g\rangle_j=\langle f,\theta_j^*g\rangle_{j-1}\)，从而对第 \(0\) 层的 \(\varphi\) 与第 \(m\) 层的 \(F\)，
-\[
-\bigl\langle\theta_m\cdots\theta_1\varphi,\ F\bigr\rangle_m=\bigl\langle\varphi,\ \theta_1^*\cdots\theta_m^*F\bigr\rangle_0 .
-\]
+**第 4 步**（真空的有限求值）。沿一个双提升对真空求值，在 \(N\) 之上产生粘合；求值后的数据是粘合真空的容许组合，分母与大小都受控制（[[neighbour-lattice]]、[[admissible-combinations]]）。
 
-证明。两边都等于 \(\sum_{L,L'}|\Gamma_L|^{-1}|\Gamma_{L'}|^{-1}K_j(L,L')f(L)\overline{g(L')}\)，有限和可以交换次序。对 \(m\) 归纳即得第二式。∎
+**第 5 步**（链顶）。\(Y_m\) 是定的，分次的弦为空，Bessel 群就是 \(U(Y_m)\)。积分是对有限个类的平均，每一项是紧群上矩阵系数之积的积分，由 Schur 正交关系等于配对除以维数；这个映射对块群等变，由分支映射的唯一性，它是限制映射的倍数（[[weyl-character-branching]]）。
 
-左边把 \(\varphi\) 提升到第 \(m\) 层再与 \(F\) 配对，右边把 \(F\) 用伴随降到第 \(0\) 层再与 \(\varphi\) 配对，这与定理 1 的两边同形：右边对应 \(\operatorname{down}(F)\) 对 \(\varphi\) 的周期。由于两边对 \(\varphi\) 与 \(F\) 都是线性的，左边的一族线性关系也就是右边的同一族线性关系，这是定理 2 的形状。当每一步把 \(K_j\) 限制到一个子群、配对换成沿子群的周期时，同一个论证给出 seesaw 恒等式（[[seesaw-duality]] 的证明），Bessel 周期由此出现。
-
-### 路线中的情形：双步与六个精确恒等式
-
-路线中的证明对链长归纳，每次走一个双步，最后一步用积分形式的 seesaw。按现有的重构，双步的值归结为六个精确恒等式：移动基点，代价是 \(\mathrm{sc}_j\mathrm{sc}_{j+1}\)；不相交位集上的 Heisenberg 组合互相交换；积分收缩到扭位，产生因子 \(\kappa\)；扭位处的积分给出 \(c_Q\)；核的数据给出 \(c_Gc_T\)；在水平位处，中间变量同时进入两个 Weil 作用，把两个真空向量分别乘以 \(a^{-1}\) 与 \(a\)，在双线性积中相消。扭位处的律对扭位个数归纳并对位用 Fubini，归结为一个分裂位处的局部双步恒等式；在那里 \(U(V)\cong\mathrm{GL}_n\)，Weil 表示是线性模型 \(\omega(g,h)\Phi(x)=\mu(\det g,\det h)\Phi(h^{-1}xg)\)，恒等式由根交换得到。用到的经典输入是 \((\mathrm{GL}_a,\mathrm{GL}_b)\) 的 Howe 对偶、\(U(n+1)\) 到 \(U(n)\) 分支的重数一、Schur 引理与 Weyl 模的不可约性。
-
-这些步骤之下的有限位调和分析（分裂位处局部双步恒等式的第一步是线性模型中的一个三线性形式，水平位与不分歧位处 Schrödinger 模型与混合模型中的律，扭位处数据的生成，以及这些律所依赖的类数据）是一个尚未读完的内部包（[[package-pc4-finite-place-seesaw]]）。逐步的 seesaw 恒等式在文献中已知；沿整条链的形式没有找到文献。
+**第 6 步**（规范化）。把截断上的和写成 seesaw 数据 \(\phi_\vartheta\)：它联合不变，\(\iota_\vartheta(\mathcal P\varphi)=c_0\operatorname{res}\bigl(\operatorname{chain}(\phi_\vartheta)\varphi\bigr)\)，并且 \(\phi_\vartheta=\sum_xr(x)\,C\operatorname{Glue}(x)\)，\(B^{2m}r(x)\) 在 \(q\) 以外是整的，\(B=M^{fn_m^2}\)。若 \(c_0C\ne0\)，令 \(u=B^{2m}/(c_0C)\)，则 \(uc_0\phi_\vartheta\) 的系数在 \(q\) 以外是整的，合并相同的平移就得到链数据 \(\Psi\)，\(c=u^{-1}\)；若 \(c_0C=0\)，取 \(u=1\)、\(\Psi=0\)。∎
 
 ## 例子
 
-玩具模型中两步的链，数都取得很小。第 \(0\) 层有两个类 \(L_1,L_2\)，\(|\Gamma_{L_1}|=2\)，\(|\Gamma_{L_2}|=6\)；第 \(1\) 层一个类 \(M\)，\(|\Gamma_M|=4\)；第 \(2\) 层一个类 \(N\)，\(|\Gamma_N|=8\)。核取 \(K_1(L_1,M)=3\)，\(K_1(L_2,M)=1\)，\(K_2(M,N)=2\)；第 \(0\) 层的 \(\varphi(L_1)=1\)，\(\varphi(L_2)=2\)，第 \(2\) 层的 \(F(N)=1\)。
+当商是有限集时，seesaw 恒等式的骨架是有限和的伴随：提升的配对等于下降的配对。设第 \(j\) 层的形式是类集 \(\mathcal C_j\) 上的函数，内积 \(\langle f,g\rangle_j=\sum_{L\in\mathcal C_j}|\Gamma_L|^{-1}f(L)\overline{g(L)}\)，第 \(j\) 步提升是 \((\theta_jf)(L')=\sum_{L\in\mathcal C_{j-1}}|\Gamma_L|^{-1}K_j(L,L')f(L)\)（[[iterated-theta-lifts]]）。令 \((\theta_j^*g)(L)=\sum_{L'\in\mathcal C_j}|\Gamma_{L'}|^{-1}\overline{K_j(L,L')}\,g(L')\)。两边都等于 \(\sum_{L,L'}|\Gamma_L|^{-1}|\Gamma_{L'}|^{-1}K_j(L,L')f(L)\overline{g(L')}\)，所以 \(\langle\theta_jf,g\rangle_j=\langle f,\theta_j^*g\rangle_{j-1}\)，归纳得
+\[
+\bigl\langle\theta_m\cdots\theta_1\varphi,\ F\bigr\rangle_m=\bigl\langle\varphi,\ \theta_1^*\cdots\theta_m^*F\bigr\rangle_0 .
+\]
+这正是第 1 步：把提升换成下降。
 
-在第 \(2\) 层配对：\((\theta_1\varphi)(M)=\tfrac12\cdot3\cdot1+\tfrac16\cdot1\cdot2=\tfrac{11}6\)，\((\theta_2\theta_1\varphi)(N)=\tfrac14\cdot2\cdot\tfrac{11}6=\tfrac{11}{12}\)，
+取两步的链，数都取得很小。第 \(0\) 层有两个类 \(L_1,L_2\)，\(|\Gamma_{L_1}|=2\)，\(|\Gamma_{L_2}|=6\)；第 \(1\) 层一个类 \(M\)，\(|\Gamma_M|=4\)；第 \(2\) 层一个类 \(N\)，\(|\Gamma_N|=8\)。核取 \(K_1(L_1,M)=3\)，\(K_1(L_2,M)=1\)，\(K_2(M,N)=2\)；\(\varphi(L_1)=1\)，\(\varphi(L_2)=2\)，\(F(N)=1\)。在第 \(2\) 层配对：\((\theta_1\varphi)(M)=\tfrac12\cdot3\cdot1+\tfrac16\cdot1\cdot2=\tfrac{11}6\)，\((\theta_2\theta_1\varphi)(N)=\tfrac14\cdot2\cdot\tfrac{11}6=\tfrac{11}{12}\)，
 \[
 \langle\theta_2\theta_1\varphi,F\rangle_2=\tfrac18\cdot\tfrac{11}{12}\cdot1=\tfrac{11}{96}.
 \]
@@ -64,29 +46,14 @@ c_V(j)=\kappa(j,\sigma)\,\mathrm{sc}_j\,\mathrm{sc}_{j+1}\,c_Q(j)\,c_G(j)\,c_T(j
 \[
 \langle\varphi,\theta_1^*\theta_2^*F\rangle_0=\tfrac12\cdot1\cdot\tfrac3{16}+\tfrac16\cdot2\cdot\tfrac1{16}=\tfrac9{96}+\tfrac2{96}=\tfrac{11}{96}.
 \]
-两边相等。中间的权 \(\tfrac14\) 在两边各出现一次：左边在提升 \(\theta_2\) 中，右边在伴随 \(\theta_1^*\) 中。
+两边相等。中间的权 \(\tfrac14\) 在两边各出现一次：左边在提升 \(\theta_2\) 中，右边在伴随 \(\theta_1^*\) 中。主线中的下链是不定空间之间的提升，商不是有限集，第 2–5 步就是在那里实现这一交换的方法。
 
 ## 在本问题中的作用
 
-### 两种形式在形式陈述中的位置
-
-“迭代提升的周期是 Bessel 周期，与用来扭的 Hecke 特征无关”这一说法（出处见文末），在形式陈述中的情况是：
-
-1. 沿链的 seesaw 恒等式是形式陈述中的定理，陈述在记录一侧的 theta 链上，也就是公理化 Weil 表示的 theta 提升上。
-2. 迭代积分的形式（定理 1）在最终定理的依赖闭包中 {{status:statement}}：迭代 theta 展开那条律给出“列周期的迭代积分等于 Bessel 周期”，后者用于证明记录一侧迭代提升的尖形式性与行的提升公式，再经由 Fourier 系数的拟合进入主假设表元素的构造（[[separation-of-functionals]]、[[master-hypothesis-list]]）。
-3. 传递关系的形式（定理 2）进入 theta 积分恒等式：族的联合条件由它得到，theta 积分恒等式又给出 Bessel 恒等式（[[bessel-identity]]）。它由族的律推出，这一推导尚未追踪。把周期配对 \(B_u\) 与可除性一侧连起来的，则是 Bessel 恒等式证明中的另一步：可除性一侧的周期等于记录一侧的列配对，这是数的相等。
-4. “可除性一侧那条链的迭代提升的周期是 Bessel 周期”需要把列链等同于 theta 链，即 [[column-chain]] 中的假设 (W)；在这个意义下它是条件陈述。与 Hecke 特征无关的那种形式（对所有特征组的周期相差单位根）也不在这条路径上，路径上的是 theta 积分恒等式中的单位 \(\zeta(u,t)\)。
-
-### 它为什么有用
-
-可除性在链的第一步证明，而 \(N_u\) 与 \(B_u\) 是用链最后一步的周期定义的（[[seven-inequalities]]）。seesaw 恒等式让周期之间的线性关系可以在链的两端之间传递：迭代积分的形式服务于记录一侧行的有理性与行的提升公式（[[separation-of-functionals]]），传递关系的形式服务于 theta 积分恒等式。它的经典原型是 [[seesaw-duality]]，链本身见 [[iterated-theta-lifts]]。
+seesaw 恒等式是定理 A 的桥：目标形式一侧 Poincaré 级数经下链的像，是源形式一侧复合提升的一个固定的非零倍（[[proof-of-theorem-a]]）。复合提升是定空间之间的代数对象，它在每个素数处的可除性由 theta 函数的导数控制（[[derivative-count]]、[[local-divisibility]]），它的大小由 jet 的大小控制（[[archimedean-size]]）；链数据的系数在扭的导子以外是整的，这些界因此原样传到目标形式一侧。定理不断言复合提升不为零；链的非零性与下界属于定理 C（[[proof-of-theorem-c]]）。
 
 ## 出处
 
-- paper-adriazola-route §4.7（双步的值 \(c_V(j)\)、六个精确恒等式、水平位处的相消、扭位律归结为一个分裂位、根交换、系数 \(c(\mathbf t)\) 的单位性；内部包 PC-4 尚未读完）。
-- paper-jaswal-zenodo §4.3（列周期的恒等式经由沿整条链传递的关系 `MainX` 证明；模型中的方程由旗积分的展开、双步归纳与最后一步的积分 seesaw 证明；迭代提升的 Bessel 周期是模型列周期的迭代积分；沿整条链没有找到文献；对特征组无关的条件不在路线上）。
-- paper-rubinstein-zeta §I.7（seesaw 与周期对扭特征的无关性）。
-- alpoge-remark 第 4 页时间线第 12 条（迭代提升的周期是 Bessel 周期，与 Hecke 特征无关）。
-- Kudla 1984（seesaw）；Ginzburg–Rallis–Soudry 2011（根交换）；Gan–Gross–Prasad 2012（局部 Hom 空间的重数一）。
-- alpoge-lean-archive：`Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/UnfoldingsOfChain.lean`（`GlobalTheory.Unf.unfoldings_of_chain`，由 `weilDatum_descends_to_wittCore` 与八条定理组成）；`Development/AbelianVarietyTheory/Definitions/LatticeFrames/IsQuasiFam.lean`（`DoubleStep`、`IT`、`ContrLaw`）；`Development/AbelianVarietyTheory/Proofs/TwistedOperators/QEqColPer.lean`（`iter_chain`、`iter_colPer`）；`Development/AbelianVarietyTheory/Proofs/TwistedOperators/IterationAndLinearityCuspidal.lean`（`pure_core`）；`Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/TwistedIterateEventuallyLarge.lean`（`twisted_iterate_eventually_large`、`GlobalTheory.T.twisted_iterate_chain`）；`Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/TwistedThetaIntegralUnfolding.lean`（`GlobalTheory.T.twisted_theta_integral_unfolds`）；`Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/ThetaLiftRowPropertiesConj.lean`（`GlobalTheory.T.thetaLift_row_properties`）；`Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/JoinedLocalSumEstimates.lean`（`GlobalTheory.T.local_sum_estimates_joined`）；`Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/FittedFunctionAtZeroClose.lean`（`fittedFunction_at_zero_close_alt`）；`Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/FourierCoefficientFitOfJoin.lean`（`fourier_coefficient_fit_of_join_alt`）；`Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/SiegelEisensteinSecondTermHypotheses.lean`（`nonempty_hyps_definite_side_of_closed_bound`）；`Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean`（`UpperTheory.FinalTheorems.everyCharacter`）。这一串声明就是第 2 条所说的依赖路径。传递关系的形式：`Development/AbelianVarietyTheory/Definitions/LatticeFrames/ValLastX.lean`（`MainX`、`LastX`）；`Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/SeesawTransportRelationsOfFamilyLawsStatement.lean`（`GlobalTheory.T.seesawTransportRelations_of_familyLaws`）；`Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/JointOfFamAllQ.lean`（`joint_of_famAllQ_alt`）；`Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/MiStar2OfFamilies.lean`（`miStar2_of_bot_lev_fam_served_puNZ`）。
-- 数值：例子按定义直接计算。
+- Kudla 1984（seesaw 对偶对）；Gan–Gross–Prasad 2012（Bessel 模型）；Gan–Ichino 2016（Bessel 与 Fourier–Jacobi 周期在 theta 提升下的局部理论）；B. Wang 2025（整体 theta 提升与幂零轨道上的周期）；Gross 1999（定号群上的代数模形式）。
+- Lean（提交 `72fead10`）：`New/UpperBound/Seesaw/SeesawIdentity.lean`（`New.Data.seesaw_identity`；`New.Data.seesawDatum`、`New.Data.isInvariant_seesawDatum`、`New.Data.exists_lowerChainUpTo_poincareAt_eq`、`New.Data.exists_isAdmissibleCombination_seesawDatum`）；`New/UpperBound/Seesaw/UnfoldingStages.lean`（`New.Seesaw.DoubleLiftData.exists_integral_constTermAtStringMap_mul_eq`、`New.Data.exists_unfoldStage_eq_algFormCoeff`、`New.Data.hasLatticeBounds_of_unfoldStage_ne_zero`）；`New/UpperBound/Seesaw/IntegralAsCosetSum.lean` 与 `New/UpperBound/Seesaw/Cut.lean`（截断与陪集和）；`New/UpperBound/Seesaw/GoodDatum.lean`（`New.Data.exists_isAdmissibleCombination_gluedVacuum`）；`Lib/Weil/Periods/Unfolding.lean`（一次展开）；`New/UpperBound/Objects/PoincareMap.lean`（`New.Data.poincareAt`）；`New/UpperBound/Objects/Columns.lean`（`New.Data.IsChainDatum`、`New.Data.compositeLift`）。
+- Liu，*The Rhythm of Primes*，§18，定理 18.15，第 122 页；命题 18.13–18.14，第 120–121 页；定理 18.3、18.4、18.7、18.10、18.12 与命题 18.8，第 106–118 页；§16.3，定义 16.6，第 94 页；§16.5，定义 16.10，第 97 页；附录 B.15，命题 B.27，第 471 页。

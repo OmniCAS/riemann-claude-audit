@@ -96,7 +96,7 @@ papers:
   url: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
   license: Apache-2.0
   license_url: https://www.apache.org/licenses/LICENSE-2.0
-  note: 本书所讲的代码：由原始归档压缩成紧凑版（约 7.6 万行），再展开成可读的 grh/（约 30 万行）；仓库自述是研究产物，不再维护。
+  note: 本书所讲的代码：对原始归档（约 1,737 万行）的较短重写，沿用同一方法，许多步骤换了别的论证；有可读的展开版 grh/（约 30 万行）与紧凑版（约 7.6 万行）；仓库自述是研究产物，不再维护。
   checked: direct
 - id: repo-mirror-original
   group: claim
@@ -156,7 +156,31 @@ papers:
   date: 2026-11-20 起；最近更新 2026-11-22 16:20 UTC
   venue: 2026-11-20 起；最近更新 2026-11-22 16:20 UTC · 核验记录
   url: https://math.mit.edu/~drew/grh/
-  note: 最系统的第三方记录：编译、公理、逐模块重放、多个独立检查器与两种 --compare 通过；官方内核对完整导出与 lake comparator 全流程仍在运行。
+  note: 原始归档上最系统的第三方记录：编译、公理、逐模块重放、多个独立检查器与两种 --compare 通过；官方内核对完整导出与 lake comparator 全流程仍在运行。
+  checked: direct
+- id: verify-mit-shortgrh
+  group: verification
+  type: record
+  cite: [verify-mit-shortgrh]
+  authors: Andrew Sutherland (MIT)
+  title: 重写版 grh-lean 的核验记录（shortgrh）
+  date: 2026-11-25 之后；本项目 2026-11-30 读到的状态
+  venue: 2026-11-25 之后 · 核验记录；地址取自首读提纲 1.5.7 版的参考文献
+  url: https://math.mit.edu/~drew/shortgrh/
+  license: none
+  note: 重写版的第三方记录，列有构建、公理、逐模块重放、多个检查器与 comparator --paranoid；展开版在 16 核、128 GB 的机器上构建用 32 分 12 秒，803/803 个模块重放用 12 分 0 秒，结语为 “All checks have finished”；--paranoid 中 lean4lean 的内存峰值为 332 GB，展开版的这一项在这台 128 GB 的机器上没有跑完。以上是本项目 2026-11-30 读到的内容。
+  checked: indirect
+- id: verify-rubinstein-compact
+  group: verification
+  type: record
+  cite: [verify-rubinstein-compact]
+  authors: Michael Rubinstein (Waterloo)
+  title: Short GRH Lean Check（重写版紧凑版的核验）
+  date: 2026-11-26 05:36 UTC（最后更新）
+  venue: 2026-11-25 – 11-26 · 核验记录；由 Rubinstein 的总页 rubinstein-index 链接
+  url: https://mrubinst.github.io/grh-lean-compact-check/
+  license: none
+  note: 对重写版的紧凑版（grh-compact，提交 72fead10，约 7.6 万行）的检查：794 个模块全部编译；五个定理只依赖三条标准公理；794 个模块逐个经内核重放全部接受；lake comparator --paranoid 用六个内核比对并接受（“Your solution is okay!”），运行时没有用比对工具的沙箱，因为集群不允许。查的是紧凑版，不是本书所讲的展开版。本项目 2026-11-30 读到的状态。
   checked: direct
 - id: verify-rubinstein
   group: verification
@@ -455,9 +479,9 @@ papers:
   authors: leanprover (GitHub organisation)
   title: comparator
   date: '2026'
-  venue: GitHub 仓库；本站使用 tag v4.33.0（提交 3927ad38），lean4export tag v4.33.0（提交 15f6055e），均用 Lean v4.33.1 构建
+  venue: GitHub 仓库
   url: https://github.com/leanprover/comparator
-  note: 比对 challenge 与解答的陈述、检查公理并用内核重放；本站用它核验末端推导。
+  note: 比对挑战文件与解答中的陈述，检查公理，并用内核重放证明。
 - id: blog-lean-joint-statement
   group: discussion
   type: blog

@@ -6,7 +6,7 @@
 
 正性路线寻找一个可计算的系数序列，使一个离开临界线的零点与所有系数为正的要求矛盾。例如，将每个非平凡零点 \(\rho\) 变换成 \(1-1/\rho\)。临界线被送到单位圆上。由这些变换值构成的恰当求和给出[[li-criterion|零点系数正性判据]]。判据所需的是所有指标的符号，有限项的正性只能说明在这些指标上的行为。用素数和的一侧上界取代系数符号时，也须得到能排除任一给定离线零点的估计。
 
-上一章的有限域理论提供了一个成功的模型。点数公式把偏差写成弗罗贝尼乌斯特征值的幂次和，几何再确定这些值的模长。在整数情形，[[hilbert-polya-idea|谱设想]]要找出一个具有相应零点谱的自伴算子。另一个方向是[[pair-correlation-random-matrices|零点对相关]]，研究高处零点之间的间距。它可以指示可能的谱统计，即使算子仍待构造。有限域的另一个启示来自辅助函数法，它通过平衡函数空间的维数与总极点阶数，把消失条件变成点数界。
+[有限域上的类比](#/book/p-function-field)提供了一个成功的模型。点数公式把偏差写成弗罗贝尼乌斯特征值的幂次和，几何再确定这些值的模长。在整数情形，[[hilbert-polya-idea|谱设想]]要找出一个具有相应零点谱的自伴算子。另一个方向是[[pair-correlation-random-matrices|零点对相关]]，研究高处零点之间的间距。它可以指示可能的谱统计，即使算子仍待构造。有限域的另一个启示来自辅助函数法，它通过平衡函数空间的维数与总极点阶数，把消失条件变成点数界。
 
 ## 例子
 
@@ -24,8 +24,8 @@
 
 ## 在本问题中的作用
 
-这些思路都力图排除实部大于 \(\tfrac12\) 的零点。再用函数方程便能排除另一侧。证明路线[解析框架](#/book/part-statement)的[[windowed-landau-criterion|带窗口的判据]]先把非零性变成一个素数和的单侧上界。[思想来源](#/book/part-origins)从[[stepanov-method|辅助函数法]]借用维数与消失条件的平衡，用以解释追求这个上界的构造。接下来两节分别讨论谱的实现和谱应有的统计。
+这些思路都力图排除实部大于 \(\tfrac12\) 的零点，再用函数方程排除它们的反射。主线用的是第二种形式，并把它做成单侧的：由 Landau 引理，对一类中的每个素数 \(d\)，一个剩余类上的加权素数和的上界排除各 \(L(s,\psi)\) 在一个半平面中的零点（[[one-sided-criterion]]）；主线声称这个上界来自比较一个 Gram 行列式的大小与它的可除性，即把 Stepanov 方法的平衡搬到整数上（[[argument-architecture]]，[[stepanov-method]]）。
 
 ## 出处
 
-Titchmarsh 1986。Edwards 1974。Bombieri 2000（《The Riemann Hypothesis》）。Li 1997（《The positivity of a sequence of numbers and the Riemann hypothesis》）。Montgomery 1973（《The pair correlation of zeros of the zeta function》）。Bombieri 1974（《Counting points on curves over finite fields》）。窗口归结见 paper-adriazola-route。
+Titchmarsh 1986。Edwards 1974。Bombieri 2000（《The Riemann Hypothesis》）。Li 1997（《The positivity of a sequence of numbers and the Riemann hypothesis》）。Montgomery 1973（《The pair correlation of zeros of the zeta function》）。Bombieri 1974（《Counting points on curves over finite fields》）。主线的概要：Liu，《The Rhythm of Primes》，§2。

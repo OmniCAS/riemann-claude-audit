@@ -1,34 +1,27 @@
 ## 陈述
 
-这一束是素数分布的三条定性陈述：Chebotarev 定理的两种“存在一个素位”的形式，以及 Linnik 关于算术级数中最小素数的定理（[[global-class-field-theory]]、[[linnik-theorem]]）。
+关于素数分布有下面两条经典定理（[[global-class-field-theory]]、[[linnik-theorem]]）。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
-|---|---|---|---|---|
-| L20 Chebotarev（一次素位） | 设 \(L/F\) 为数域的有限 Galois 扩张，\(g\in\operatorname{Gal}(L/F)\)，\(S\) 为有限素位集。存在 \(v\notin S\)，在 \(L\) 中不分歧，剩余次数（在 \(\mathbb Q\) 上）为 \(1\)，且 \(v\) 之上某个素位的 Frobenius 限制到 \(L\) 上等于 \(g\) | B7 | 较弱 | {{status:classical}} |
-| L24 Chebotarev（开子群） | 设 \(U\subset G_F\) 为开正规子群，\(g\in G_F\)，\(A\) 为有限素位集。存在 \(v\notin A\)，剩余次数与分歧指数（在 \(\mathbb Q\) 上）都为 \(1\)，\(v\) 之上某个素位的惯性群含于 \(U\)，Frobenius \(\sigma\) 满足 \(\sigma g^{-1}\in U\) | B7 | 较弱 | {{status:classical}} |
-| L23 Linnik 定理 | 存在 \(C,A>0\)，使对一切 \(q\ge1\) 与 \(\gcd(a,q)=1\)，满足 \(p\equiv a\pmod q\) 的最小素数 \(p\le Cq^{A}\) | B8 | 忠实 | {{status:classical}} |
+**定理 1**（Chebotarev 密度定理）。设 \(L/F\) 是数域的有限 Galois 扩张，\(C\subset\operatorname{Gal}(L/F)\) 在共轭下稳定。在 \(L\) 中不分歧、Frobenius 落在 \(C\) 中的素位的 Dirichlet 密度（也是自然密度）是 \(\#C/[L:F]\)。剩余次数大于 \(1\) 的素位的密度为零，所以对每个 \(g\in\operatorname{Gal}(L/F)\) 与有限素位集 \(S\)，存在 \(v\notin S\)，在 \(L\) 中不分歧，在 \(\mathbb Q\) 上的剩余次数为 \(1\)，并且 \(v\) 之上某个素位的 Frobenius 等于 \(g\)。用 \(G_F\) 的语言：对开正规子群 \(U\subset G_F\)、\(g\in G_F\) 与有限素位集 \(A\)，存在 \(v\notin A\)，在 \(\mathbb Q\) 上的剩余次数与分歧指数都为 \(1\)，\(v\) 之上某个素位的惯性群含于 \(U\)，Frobenius \(\sigma\) 满足 \(\sigma g^{-1}\in U\)。
 
-### 与原陈述的差别
+**定理 2**（Linnik）。存在 \(C,A>0\)，使对一切 \(q\ge1\) 与 \(\gcd(a,q)=1\)，满足 \(p\equiv a\pmod q\) 的最小素数 \(p\le Cq^{A}\)。
 
-Chebotarev 密度定理断言：Frobenius 落在共轭类 \(C\) 中的素位的 Dirichlet 密度（也是自然密度）是 \(\#C/[L:F]\)。L20 与 L24 只断言这样的素位在任意有限集之外存在一个，并且可以取剩余次数为 \(1\)；这由密度定理推出，因为剩余次数大于 \(1\) 的素位密度为零，所以它们是较弱的形式。L24 是 L20 换成 \(G_F\) 的开正规子群 \(U\) 的写法，即 \(L=\bar F^{U}\)，另外要求 \(v\) 在 \(\mathbb Q\) 上不分歧，这只去掉了有限个素位。
+### 主线所用的形式
 
-代码中另有 Chebotarev 密度定理的完整形式（Dirichlet 密度），在类域论的基础部分证明；它不是文献模块的条目。L23 与 Linnik 的定理一致，常数 \(C\) 与指数 \(A\) 没有给出数值。
+主线只证明并使用 Chebotarev 定理的存在形式：设 \(W\) 是数域 \(K\) 的绝对 Galois 群中的非空开集，\(S\) 是有限素位集，则有 \(v\notin S\)，其范数是素数（即在 \(\mathbb Q\) 上剩余次数为 \(1\)），以及 \(v\) 之上的一个位，使这个位处的每个算术 Frobenius 都落在 \(W\) 中。它不给出密度的值。证明用 Deuring 的约化化归到循环扩张，再由类域论的第二不等式得到，第二不等式来自 Hecke \(L\) 函数给出的一次素位的密度（[[lit-global-artin-reciprocity]]、[[lit-hecke-tate-functional-equation]]）。
 
 ## 例子
 
-取 \(F=\mathbb Q\)，\(L=\mathbb Q(\zeta_8)\)，\(\operatorname{Gal}(L/\mathbb Q)\cong(\mathbb Z/8)^\times\)，奇素数 \(p\) 的 Frobenius 是 \(p\bmod8\)。取 \(g=7\)、\(S=\varnothing\)：L20 要求一个 \(p\equiv7\pmod8\)，最小的是 \(7\)；若 \(S=\{7\}\)，下一个是 \(23\)。每个剩余类的密度都是 \(\tfrac14\)，这是密度定理的内容，L20 不说。
+取 \(F=\mathbb Q\)，\(L=\mathbb Q(\zeta_8)\)，\(\operatorname{Gal}(L/\mathbb Q)\cong(\mathbb Z/8)^\times\)，奇素数 \(p\) 的 Frobenius 是 \(p\bmod8\)。取 \(g=7\)、\(S=\varnothing\)：定理 1 的存在形式要求一个 \(p\equiv7\pmod8\)，最小的是 \(7\)；若 \(S=\{7\}\)，下一个是 \(23\)。每个剩余类的密度都是 \(\tfrac14\)，这是密度定理的内容，存在形式不说。
 
-L23 在 \(q=8\)、\(a=7\) 时给出最小素数 \(7\le C\cdot8^{A}\)；已知可取 \(A=5\)，这里的 \(p\) 当然远小于界。
+定理 2 在 \(q=8\)、\(a=7\) 时给出最小素数 \(7\le C\cdot8^{A}\)；已知可取 \(A=5\)，这里的 \(p\) 当然远小于界。
 
 ## 在本问题中的作用
 
-Chebotarev 定理在路线的 Galois 侧用来选取具有给定 Frobenius 的素位，例如比较两个 Galois 表示的 Frobenius 特征多项式（[[l-adic-galois-representations]]）。L20、L24 只给出“存在一个素位”，它们是酉群假设束 B7 的字段，B7 的消费者需要的也是这种形式。Linnik 定理是 theta 局部输入束 B8 的字段；宿主域与辅助素数一部也用到算术级数中的小素数（[[linnik-theorem]]）。三条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:statement}}。
+主线在定理 C 的 Galois 一侧用 Chebotarev 定理的存在形式选取辅助素位：Selmer 数据中的辅助素数，带一个接近给定元素的 Frobenius 元与一个来自理想元类特征的反分圆特征（[[selmer-data-tied]]）；三角中带规定 Frobenius 的 Taylor–Wiles 位（[[triangle-primes]]）；奇类的界中检测余循环的点（[[odd-class-bound]]）。定酉群特征形式的 Galois 表示只对“大多数 Frobenius”与 Hecke 多项式相符，这个说法的意义也来自它：在一个稠密的 Frobenius 集合上成立（[[galois-rep-in-lib]]）。主线不用 Linnik 定理。
 
 ## 出处
 
-- Chebotarev 1926；Neukirch 1999（Chebotarev 密度定理，Dirichlet 密度）；Linnik 1944；Xylouris 2011（Linnik 常数 \(5\)）。
-- alpoge-lean-archive，文献模块（`src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean`）：
-  - L20 `chebotarev_degree_one_of_literature`；`GlobalTheory.Published.ChebotarevDegreeOne`（`src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/ChebotarevDegreeOneIffCheb.lean`）。
-  - L24 `cheb_of_literature`，证明 `GlobalTheory.Published.cheb_holds`；`GlobalTheory.TwSys.Cheb`（`…/Definitions/NonGaloisDescent/GaloisSideTwistedSelmerAuxiliaryPrimes.lean`）。
-  - L23 `linnik_of_literature`；`GlobalTheory.Published.Linnik`（`…/PublishedTheorems/PublishedFoundations/PrimesInProgressionNonempty.lean`）。
-- 密度形式：`src/GroundTheory/GlobalFields/TateThesis/Chebotarev.lean`（`hasDirichletDensity_chebotarevSet`）。paper-jaswal-zenodo §6 表 2（Chebotarev：Full，Dirichlet 密度）。
+- Chebotarev 1926；Neukirch 1999（Chebotarev 密度定理，Dirichlet 密度）；Milne，*Class Field Theory*，VIII 7.4（Deuring 的约化）；Stevenhagen–Lenstra 1996；Linnik 1944；Xylouris 2011（Linnik 常数 \(5\)）。
+- Lean（提交 `72fead10`）：`Lib/ClassField/Global/Chebotarev.lean`（`New.chebotarev`：存在形式）；`Lib/ClassField/Global/AlbertBrauerHasseNoether.lean`（`New.second_inequality`）；用在 `New/Congruences/Selmer/AuxiliaryPrimes.lean`（`New.Selmer.exists_isAuxPrimeDataAt`）。
+- Liu，*The Rhythm of Primes*，附录 B.22，定理 B.35 (d)，第 479 页；§43.2，第 425 页。

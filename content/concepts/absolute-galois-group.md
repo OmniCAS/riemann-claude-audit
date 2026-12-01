@@ -26,9 +26,10 @@
 
 ## 在本问题中的作用
 
-Galois 表示是 \(G_K\) 的连续表示，“在 \(S\) 之外不分歧”就是经过 \(G_{K,S}\) 分解，表示的主要不变量是 Frobenius 共轭类的特征多项式；Galois 一侧的上同调与表示都定义在这些射有限群上（[[continuous-group-cohomology]]、[[galois-reps-automorphic]]）。在有限位一部，[[main-theorem-cm]]描述 \(G_K\)（\(K\) 为虚二次域）经交换化与 Artin 映射在 CM 曲线挠点上的作用，CM 曲线的 Tate 模给出 \(G_K\) 的一个特征（[[cm-hecke-characters]]）。宿主域的计算只用有限 Galois 群、惯性群与 Frobenius 元（[[host]]）。这条路线把 \(G_S\) 定义为 \(G_K\) 除以 \(S\) 外惯性群生成的闭正规子群的商，与上面的定义一致。
+定理 C 的同余一侧（[第 59–68 章](#/book/gal-bg-cohomology)）在 \(\mathbb Q\) 的一个取定的代数闭包 \(\Omega\) 中工作。Galois 群取成作用在 \(\Omega/K\) 上、稳定子为开子群的射有限群，这同时涵盖 \(\operatorname{Gal}(\Omega/K)\) 与它的闭子群（作用在各自的固定域上）；基本定理以“中间域与闭子群一一对应，次数等于指标”的形式证明。位是 \(\Omega\) 的赋值子环，分解群、惯性群与 Frobenius 元按上面的定义：Frobenius 元是稳定这个赋值环、在剩余域上作用为 \(x\mapsto x^{q}\) 的元素，只在惯性群的意义下确定。用到它们的地方有：辅助素数处驯顺惯性的生成元与 Frobenius 元之间的线性关系（[[ties]]）；Tate 扭中的分圆特征与按复共轭分出的偶类、奇类（[[even-odd-classes]]）；附于定号酉群特征形式的 Galois 表示，它只对“大多数” Frobenius 元与 Hecke 多项式相符（[[galois-reps-definite-unitary]]）。
 
 ## 出处
 
 - Neukirch 1999（无限 Galois 理论与 Krull 拓扑）；Neukirch–Schmidt–Wingberg 2008（\(G_{K,S}\)、分解群与惯性群）。
-- alpoge-lean-archive：`ReciprocityTheory/GaloisValuations/Global.lean`（`NS`、`GS`、`frobOf`：\(S\) 外惯性群的正规闭包的拓扑闭包与商群）。
+- Lean（提交 `72fead10`）：`Lib/ClassField/Places/ProfiniteGalois.lean`（`New.fixedFieldOf_fixingSubgroup`、`New.fixingSubgroup_fixedFieldOf`、`New.finrank_fixedFieldOf`：抽象射有限群的 Galois 对应）；`Lib/ClassField/Places/GaloisDefs.lean`（`New.IsProGalois`、`New.decompGroup`、`New.inertiaGroup`、`New.IsFrob`、`New.cyclotomicChar`）；`New/Congruences/Selmer/AuxiliaryPrimes.lean`（`New.Selmer.tieRelations`）。
+- Liu，*The Rhythm of Primes*，附录 B.22，第 479 页；§43.2，第 425–426 页。

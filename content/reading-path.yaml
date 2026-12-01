@@ -1,185 +1,128 @@
-# The beginner's reading path (#/path): the smallest set of concepts needed to follow the main line,
-# from the statement to the assembly, in reading order, each with a one-line reason ("why now").
-# Every id must be a concept of content/registry.yaml (scripts/check-content.mjs checks this).
+# The beginner's reading path (#/path): the smallest set of written pages a first reader needs to
+# follow the main line, from the zeta function to the one-sided bound, in reading order, each with a
+# one-line reason ("why now").
+# Every id must be a concept of content/registry.yaml (scripts/check-content.mjs checks this); every
+# id on the path is also a written page (content/concepts/<id>.md). Rewritten on 2026-11-30
+# (batch B4) for the six steps of chapter 11 (argument-architecture).
 # Edit with a small script (python3 -I) or by hand; it is not generated from anything else.
 
 intro:
-  zh: 这条路径是读懂主线所需的最少概念，从陈述一直到组装，按阅读的顺序排列；每一步写明为什么此时读它。读者设定为熟悉一个方向的研究生：熟悉的步骤可以略过，不熟悉的背景从这里进入，再沿概念页右栏的“用到的节”补齐。路径上的概念大多还只有提纲页，提纲写明了那一页将讲什么。状态标签照旧：路径不改变任何一步的核验状态，本书也不把黎曼猜想写成已经证明的定理。
-  en: 'This path is the smallest set of concepts needed to follow the main line, from the statement to the assembly, in reading order; each step says why to read it now. The reader in mind is a graduate student who knows one field well: skip the steps you know, enter unfamiliar background here, and fill in the rest through “Uses” in the right column of each concept page. Most concepts on the path have only an outline page so far, and the outline says what the page will cover. The status labels stay as they are: the path changes the state of no step, and this book does not present the Riemann Hypothesis as a proved theorem.'
+  zh: 这条路径列出读懂主线所需的最少页面，从 zeta 函数一直到单侧界，按阅读的顺序排列；每一步写明为什么此时读它。读者设定为熟悉一个方向的研究生：熟悉的页面可以略过，不熟悉的背景从概念页右栏的“用到的节”补齐。路径的中段是第 11 章的六步：先读全貌，再读约化与主不等式，这两部给出完整证明，只以定理 A、B、C 与经典结果为前提；末段是这三条定理背后的几个经典背景，三条定理本身目前只写出陈述。每页页头的状态说明这一页把它的内容讲到哪一层；本书不把这个猜想当作已经证明的定理。
+  en: 'This path lists the fewest pages needed to follow the main line, from the zeta function to the one-sided bound, in reading order; each step says why to read it at that point. The reader in mind is a graduate student who knows one field well: skip the pages you know, and fill in unfamiliar background through “Uses” in the right column of each concept page. The middle of the path is the six steps of Chapter 11: first the whole argument, then the reduction and the main inequality, which have complete proofs taking only Theorems A, B, C and classical results as given; the end of the path is some classical background behind those three theorems, which so far are only stated. The status in the header of each page says how far that page explains its content; this book does not present the hypothesis as proved.'
 steps:
-- id: claimed-theorem
-  why:
-    zh: 开发到底声称了什么，以及哪些部分被核验到什么程度。
-    en: What exactly the development claims, and how far each part is checked.
 - id: riemann-zeta-function
   why:
     zh: 一切从 \(\zeta\) 开始：它的 Euler 乘积把素数与零点联系起来。
     en: 'Everything starts from \(\zeta\): its Euler product ties the primes to the zeros.'
+- id: functional-equation-zeta
+  why:
+    zh: 函数方程把零点关于 \(\operatorname{Re}s=\tfrac12\) 反射；证明的最后一步正是靠它从半平面走到临界线。
+    en: The functional equation reflects the zeros in \(\operatorname{Re}s=\tfrac12\); the last step of the proof uses it to pass from a half-plane to the critical line.
 - id: riemann-hypothesis
   why:
-    zh: 要证明的陈述本身，以及它的几种等价形式。
-    en: The statement to be proved, and its equivalent forms.
-- id: dirichlet-character
-  why:
-    zh: GRH 关于 Dirichlet 特征；后面的权重与扭都由特征给出。
-    en: GRH is about Dirichlet characters; later weights and twists are given by characters.
-- id: dirichlet-l-function
-  why:
-    zh: 五条最终陈述中有四条关于 \(L(s,\chi)\)，而且不要求 \(\chi\) 本原。
-    en: Four of the five final statements are about \(L(s,\chi)\), without requiring \(\chi\) primitive.
-- id: quadratic-character-field
-  why:
-    zh: 可除性落在虚二次域中惰性的素数上，它们由二次特征刻画。
-    en: The divisibility lives at the primes inert in an imaginary quadratic field, described by a quadratic character.
-- id: grh-dirichlet
-  why:
-    zh: 声称的第二个结论的精确陈述。
-    en: The precise statement of the second claimed conclusion.
-- id: mathlib-riemann-hypothesis
-  why:
-    zh: 最终陈述是用 Mathlib 的定义写的；先看清它说的正是 RH。
-    en: The final statements are written with Mathlib's definitions; first see that this one says exactly RH.
-- id: functional-equation-dirichlet
-  why:
-    zh: 末端推导靠函数方程把左半平面的零点反射到右半平面。
-    en: The endgame uses the functional equation to reflect zeros of the left half-plane into the right one.
-- id: endgame-reduction
-  why:
-    zh: 最终陈述，以及由半平面上不为零 (S2) 推出其余各条的完整短证明。
-    en: The final statements, and the complete short proof that the others follow from the half-plane non-vanishing (S2).
+    zh: 要讲的陈述本身，以及它的几种等价形式。
+    en: The statement itself, and its equivalent forms.
 - id: von-mangoldt-function
   why:
-    zh: 素数和的语言：\(\Lambda(n)\) 是 \(-\zeta'/\zeta\) 的系数。
-    en: 'The language of prime sums: \(\Lambda(n)\) are the coefficients of \(-\zeta''/\zeta\).'
+    zh: 素数和的语言：\(\Lambda(n)\) 是 \(-\zeta'/\zeta\) 的系数，素数余项就是 \(\Lambda\) 的加权和。
+    en: 'The language of prime sums: \(\Lambda(n)\) are the coefficients of \(-\zeta''/\zeta\), and the prime remainder is a weighted sum of \(\Lambda\).'
 - id: explicit-formula
   why:
-    zh: 显式公式说明素数和的振荡正是零点的贡献。
-    en: The explicit formula shows that the oscillation of prime sums is the contribution of the zeros.
+    zh: 显式公式说明素数和的振荡正是零点的贡献，所以界定一个素数和就能排除零点。
+    en: The explicit formula shows that the oscillation of a prime sum is the contribution of the zeros, so that bounding a prime sum can exclude zeros.
 - id: rh-and-prime-error
   why:
-    zh: RH 等价于 \(\psi\) 的平方根误差，而排除零点只需要单侧的界。
-    en: RH is equivalent to a square-root error for \(\psi\), and excluding zeros needs only a one-sided bound.
-- id: mellin-transform
+    zh: 黎曼猜想等价于素数计数的平方根误差；指数 \(-\tfrac12\) 就是从这里来的目标。
+    en: The hypothesis is equivalent to a square-root error in counting primes; the exponent \(-\tfrac12\) of the proof is this target.
+- id: dirichlet-character
   why:
-    zh: 判据的证明在 Mellin 变换一侧进行。
-    en: The proof of the criterion takes place on the side of the Mellin transform.
-- id: landau-nonnegative-coefficients
+    zh: 广义黎曼猜想关于 Dirichlet 特征；判据中的 \(\psi\) 与二次特征 \(\chi_d\) 都是特征。
+    en: The generalised hypothesis is about Dirichlet characters; the \(\psi\) of the criterion and the quadratic character \(\chi_d\) are characters.
+- id: dirichlet-l-function
   why:
-    zh: Landau 定理：系数符号固定时，第一个奇点在实轴上；判据是它的窗口化。
-    en: 'Landau''s theorem: with coefficients of one sign the first singularity is real; the criterion is its windowed form.'
-- id: one-sided-criterion
+    zh: 最终陈述多数关于 \(L(s,\chi)\)，而且不要求 \(\chi\) 本原。
+    en: Most final statements are about \(L(s,\chi)\), without requiring \(\chi\) to be primitive.
+- id: quadratic-character-field
   why:
-    zh: 只在稀疏窗口上成立的单侧界已足以排除零点。
-    en: A one-sided bound on sparse windows already excludes zeros.
-- id: one-sided-bound
+    zh: \(\chi_d\) 是 \(K=\mathbb Q(\sqrt{-d})\) 的二次特征；权 \(1-\chi_d\) 只留下不分裂的素数，即惰性的素数与 \(d\)。
+    en: \(\chi_d\) is the quadratic character of \(K=\mathbb Q(\sqrt{-d})\); the weight \(1-\chi_d\) keeps only the non-split primes, that is, the inert primes and \(d\).
+- id: grh-dirichlet
   why:
-    zh: 解析框架的结论：窗口界推出 (ZF) 与 (ZF*)。
-    en: 'The conclusion of the analytic frame: window bounds imply (ZF) and (ZF*).'
-- id: main-inequality
-  why:
-    zh: 剩下要证的就是这条窗口不等式，此后各部都为它服务。
-    en: What remains is this window inequality; all later parts serve it.
-- id: stepanov-method
-  why:
-    zh: 模型：有限域上按重数数零点，误差在 \(M=\sqrt{q}\) 处平衡。
-    en: 'The model: counting zeros with multiplicity over a finite field, errors balancing at \(M = \sqrt{q}\).'
-- id: gram-determinant-squeeze
-  why:
-    zh: 本书所有上界的形式：可除性不超过大小。
-    en: 'The form of every upper bound in this book: divisibility at most size.'
-- id: chebyshev-erdos-divisibility
-  why:
-    zh: 最简单的实例，也说明了为什么单个整数不够。
-    en: The simplest instance, which also shows why a single integer is not enough.
-- id: bost-slope-inequality
-  why:
-    zh: 零点对极点在数域上的版本：可除性 \(\le\) 高度 + 斜率差。
-    en: 'Zeros against poles over number fields: divisibility at most height plus a difference of slopes.'
-- id: definite-unitary-groups
-  why:
-    zh: 对全定酉群，自守形式是有限个格类上的函数，提升是矩阵。
-    en: For totally definite unitary groups automorphic forms are functions on finitely many lattice classes, and lifts are matrices.
-- id: weil-representation
-  why:
-    zh: theta 级数与 theta 提升都来自 Weil 表示。
-    en: Theta series and theta lifts both come from the Weil representation.
-- id: global-theta-lift
-  why:
-    zh: 链的每一步是一次整体 theta 提升。
-    en: Each step of the chain is a global theta lift.
-- id: iterated-theta-lifts
-  why:
-    zh: 沿秩递增的酉群塔复合 \(m\) 次提升：以链长代替重数。
-    en: 'Composing m lifts along a tower of unitary groups: the length of the chain in place of multiplicity.'
-- id: sizes-of-data
-  why:
-    zh: 在尺度 \(x\) 处，链长被取为 \(m\asymp x^{1/2-\varepsilon/16}\)。
-    en: At the scale x the chain length is taken to be \(m \asymp x^{1/2-\varepsilon/16}\).
-- id: local-prime-sum-gain
-  why:
-    zh: 惰性素数处的信用 \(ap/(p^{2}-1)\)：链能产生的正是它。
-    en: 'The credit \(ap/(p^{2}-1)\) at an inert prime: exactly what the chain can produce.'
-- id: complex-multiplication
-  why:
-    zh: 增益来自复乘：CM 曲线的函数在惰性素数处有平滑的可除性。
-    en: 'The gain comes from complex multiplication: functions on a CM curve have smooth divisibility at inert primes.'
-- id: formal-groups-height
-  why:
-    zh: 高为 2 的形式群解释了信用 \(ap/(p^{2}-1)\) 与只出现奇数次幂。
-    en: A formal group of height two explains the credit \(ap/(p^{2}-1)\) and why only odd powers occur.
-- id: derivative-count
-  why:
-    zh: 开发在 theta 核上实现这一可除性（无文献先例）。
-    en: The development realises this divisibility on theta kernels (no known precedent).
-- id: elementary-divisor-theorem
-  why:
-    zh: 可除性只在子格上成立；损失由 Hecke 算子的非退化控制。
-    en: Divisibility holds only on a sublattice; the loss is controlled by non-degeneracy of Hecke operators.
-- id: cm-mean-period
-  why:
-    zh: 大小一侧的线性项：CM 周期中的 \(L'/L(1,\chi)\) 与惰性素数一侧相消。
-    en: 'The linear term of the size side: the \(L''/L(1,\chi)\) of the CM period cancels against the inert-prime side.'
-- id: second-moment
-  why:
-    zh: 许多近正交的映射才能控制平均斜率 (A3)。
-    en: Only many nearly orthogonal maps control the mean slope (A3).
-- id: near-isometry
-  why:
-    zh: 近正交来自不同词的 Poincaré 级数（Theorem S）。
-    en: The near-orthogonality comes from the Poincaré series of different words (Theorem S).
-- id: tate-shafarevich-groups
-  why:
-    zh: 提升在扭位处的分母由 \(\text{Ш}\) 度量。
-    en: The denominators of the lifts at the twisted places are measured by \(\text{Ш}\).
-- id: vandiver-conjecture
-  why:
-    zh: 所需的界是 Vandiver 猜想的一个弱形式。
-    en: The bound needed is a weak form of Vandiver's conjecture.
-- id: odd-class-bound
-  why:
-    zh: \(\text{Ш}\) 窗口界 (V)：承重点 (D)。
-    en: 'The \(\text{Ш}\) window bound (V): load-bearing point (D).'
-- id: galois-rep-in-lib
-  why:
-    zh: (V) 的证明用到的 Galois 表示陈述，是一个弱形式。
-    en: The statement on Galois representations used in the proof of (V); it is a weak form.
-- id: local-langlands-gln
-  why:
-    zh: 部分局部 Langlands：开发中的局部参数映射不是经典的对应。
-    en: 'Partial local Langlands: the map of local parameters in the development is not the classical correspondence.'
-- id: seesaw-duality
-  why:
-    zh: 把链首的周期与链末的可除性联系起来的经典原型。
-    en: The classical prototype of the link between the periods at the top of the chain and the divisibility at the bottom.
-- id: seesaw-identity
-  why:
-    zh: 沿整条链的 seesaw 恒等式（各文本在此有出入）。
-    en: The seesaw identity along the whole chain (the texts disagree here).
-- id: pnt-arithmetic-progressions
-  why:
-    zh: 选辅助素数要用算术级数中的素数定理。
-    en: Choosing the auxiliary primes uses the prime number theorem in progressions.
+    zh: 所声称的结论的精确陈述：半平面形式与临界线形式。
+    en: 'The precise statement of what is claimed: the half-plane form and the critical-line form.'
 - id: argument-architecture
   why:
-    zh: 各部怎样合起来得到 (ZF) 与深部陈述，回到起点。
-    en: How the parts combine to give (ZF) and the deep statement, back to the start.
+    zh: 整条论证的六步，每一步注明在哪一章证明；读细节之前先读它。
+    en: The six steps of the whole argument, each with the chapter that proves it; read it before the details.
+- id: chebyshev-erdos-divisibility
+  why:
+    zh: 大小对可除性的原型：一个被许多素数整除、又不太大的整数界定了这些素数。
+    en: 'The prototype of size against divisibility: one integer divisible by many primes and not too large bounds those primes.'
+- id: gram-determinant-squeeze
+  why:
+    zh: 把整数换成 Gram 行列式：Hadamard 不等式给上界，乘积公式给下界；带一个能手算的例子。
+    en: 'The integer replaced by a Gram determinant: Hadamard''s inequality gives the upper bound and the product formula the lower one; with an example by hand.'
+- id: endgame-reduction
+  why:
+    zh: 最终陈述，以及由 \(\operatorname{Re}s>\tfrac12\) 上不为零推出其余各条的完整短证明。
+    en: The final statements, and the complete short proof that the others follow from non-vanishing in \(\operatorname{Re}s>\tfrac12\).
+- id: landau-nonnegative-coefficients
+  why:
+    zh: 非负系数的 Dirichlet 级数在收敛横坐标处有奇点；单侧判据的核心就是这个定理。
+    en: A Dirichlet series with non-negative coefficients is singular at its abscissa of convergence; this theorem is the core of the one-sided criterion.
+- id: one-sided-criterion
+  why:
+    zh: 第 1 步：素数余项的上界推出没有零点，只要上界，不要关于实零点的假设。
+    en: 'Step 1: an upper bound for the prime remainder excludes zeros; only an upper bound, and no hypothesis on real zeros.'
+- id: choice-of-d
+  why:
+    zh: 二次扭的零点以错误的符号进入；零点密度计数说明总能在取定点之后选出合适的 \(d\)。
+    en: The zeros of the quadratic twists enter with the wrong sign; a zero-density count shows that a suitable \(d\) can always be chosen after the point.
+- id: covolume-gram-determinant
+  why:
+    zh: 协体积与 Gram 行列式的关系；后面说“协体积至多为 \(c\)”时，\(c\) 界定的是 Gram 行列式的对数。
+    en: Covolume and the Gram determinant; when later pages say “covolume at most \(c\)”, \(c\) bounds the logarithm of the Gram determinant.
+- id: product-formula
+  why:
+    zh: 素位与高度：下界所用的乘积公式，写成每个素位可以取自己的数的形式。
+    en: 'Prime places and heights: the product formula behind the lower bound, in a form where each prime place may take its own number.'
+- id: twist-for-each-prime
+  why:
+    zh: 第 3 步的一般形式：扭转格上，协体积加两倍指标的下界，每个素数一个扭。
+    en: 'The general form of step 3: on a twisted lattice, the lower bound for covolume plus twice the index, with a twist for each prime.'
+- id: sizes-of-data
+  why:
+    zh: 第 2 步：可容许数据与各量大小的完整表格，以及 \(m\) 为什么约为 \(\sqrt x\)。
+    en: 'Step 2: the admissible data, the full table of the sizes, and why \(m\) is about \(\sqrt x\).'
+- id: existence-of-data
+  why:
+    zh: 对每个大的 \(x\) 数据都存在，且 \(\log b\) 约为 \(x^{\eta}\)；最后的界正要用这一点。
+    en: Data exist for every large \(x\), with \(\log b\) about \(x^{\eta}\); the final bound needs exactly this.
+- id: total-remainder
+  why:
+    zh: 素数和、大小、主量 \(h\) 与余项 \(\mathrm{rem}\) 的定义与界：主不等式比较的就是这些量。
+    en: 'The prime sum, the size, the main amount \(h\) and the remainder \(\mathrm{rem}\), defined and bounded: the quantities the main inequality compares.'
+- id: main-inequality
+  why:
+    zh: 第 5 步：定理 A、B、C 的精确陈述，主量相消，得到 \(m\,\mathrm{rem}\le f\,a\log^5b\)。
+    en: 'Step 5: the exact statements of Theorems A, B, C; the main amount cancels and \(m\,\mathrm{rem}\le f\,a\log^5b\) remains.'
+- id: one-sided-bound
+  why:
+    zh: 第 6 步：两个截断的恒等式、远截断处的素数定理与 \(m\ge\sqrt x\)，给出指数 \(-\tfrac12\)。
+    en: 'Step 6: the identity at two cut-offs, the prime number theorem at the far cut-off and \(m\ge\sqrt x\) give the exponent \(-\tfrac12\).'
+- id: complex-multiplication
+  why:
+    zh: 第 4 步的背景：以 \(K\) 为复乘的椭圆曲线，它们的 theta 函数给出向量的坐标。
+    en: 'Background for step 4: elliptic curves with complex multiplication by \(K\), whose theta functions give the coordinates of the vectors.'
+- id: formal-groups-height
+  why:
+    zh: 惰性素数处的约化是超奇异的，形式群的高度为 \(2\)；导数的可除性由此而来。
+    en: At an inert prime the reduction is supersingular and the formal group has height \(2\); this is where the divisibility of the derivatives comes from.
+- id: iterated-theta-lifts
+  why:
+    zh: 第 5 步的背景：定酉群之间的 theta 提升可以接成链，链长 \(m\) 就是余项被赚回的次数。
+    en: 'Background for step 5: theta lifts between definite unitary groups can be composed into a chain, and its length \(m\) is the number of times the remainder is gained.'
+- id: symbol-table
+  why:
+    zh: 第 11–25 章的字母、含义、大小与 Lean 名，读主线时随时查。
+    en: The letters of Chapters 11–25 with their meanings, sizes and Lean names, to look up while reading the main line.

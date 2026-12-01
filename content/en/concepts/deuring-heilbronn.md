@@ -1,6 +1,6 @@
 ## Statement
 
-The preceding two sections constrain the exceptional zero itself. If it exists, it also affects other zeros in the opposite direction, a phenomenon called **zero repulsion**. Let \(\chi_E\) be a primitive real non-principal character of conductor \(q_E\) with a real zero \(\beta_E\) near \(1\). Take any primitive character of conductor \(q\), including the case of modulus \(1\). For a non-trivial zero \(\rho=\beta+i\gamma\) other than the designated exceptional zero, put
+The [[exceptional-zero-landau-page|Landau–Page theorem]] and [[siegel-theorem|Siegel's theorem]] constrain the exceptional zero itself. If it exists, it also affects other zeros in the opposite direction, a phenomenon called **zero repulsion**. Let \(\chi_E\) be a primitive real non-principal character of conductor \(q_E\) with a real zero \(\beta_E\) near \(1\). Take any primitive character of conductor \(q\), including the case of modulus \(1\). For a non-trivial zero \(\rho=\beta+i\gamma\) other than the designated exceptional zero, put
 \[
 \mathcal L=\log\!\bigl(q_Eq(|\gamma|+2)\bigr),\qquad\delta=1-\beta_E.
 \]
@@ -36,7 +36,7 @@ The example keeps the logarithmic conductor scale fixed. Increasing the height i
 
 ## Role in this problem
 
-Zero repulsion allows effective estimates for primes even in the exceptional case. The explicit formula singles out the exceptional term, and the wider zero-free region reduces the other terms. [[linnik-theorem|The least-prime theorem]] compares those two contributions. The related steps in the [part on host fields and auxiliary primes](#/book/part-host) of the proof route use [[exceptional-zero-landau-page|uniqueness across moduli]] to isolate a candidate and [[good-pair-of-primes|zero-density selection]] to obtain boxes of fixed width for the chosen twists.
+Zero repulsion makes prime estimates effective even when an exceptional zero exists: the explicit formula isolates the exceptional term, and the wider zero-free region for the other zeros controls the rest; [[linnik-theorem|Linnik's theorem]] compares these two contributions. The main line does not use it.
 
 ## Sources
 

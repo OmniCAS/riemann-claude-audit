@@ -55,11 +55,7 @@ Equality in the 3–4–1 inequality. \(2(1+\cos\theta)^2=0\) if and only if \(\
 
 This theorem is the boundary case of the generalised Riemann Hypothesis: the hypothesis pushes the region of non-vanishing from \(\operatorname{Re}s\ge1\) to \(\operatorname{Re}s>\tfrac12\). Together with a Tauberian argument, the theorem itself gives the prime number theorem in arithmetic progressions, \(\psi(x;N,a)\sim x/\varphi(N)\) ([[pnt-arithmetic-progressions]]).
 
-In [the proof route](#/book/part-statement), the linear term of the smoothed Chebyshev function
-\[
-G_\chi(x)=\sum_{n\le x}\Lambda(n)\operatorname{Re}\chi(n)\Bigl(\frac xn-1\Bigr)+x\operatorname{Re}\frac{L'}{L}(1,\chi)
-\]
-requires \(L(1,\chi)\neq0\) ([[smoothed-chebyshev-functions]]). Its Mellin transform is \(\tfrac12\bigl(F_\chi(s)+F_{\bar\chi}(s)\bigr)\) with \(F_\chi(s)=-\tfrac{L'}{L}(s,\chi)\tfrac1{s(s-1)}+\tfrac{L'}{L}(1,\chi)\tfrac1{s-1}\); the linear term cancels the pole at \(s=1\), so in \(\operatorname{Re}s>0\) the poles of the transform are exactly at the zeros of \(L(s,\chi)\) and \(L(s,\bar\chi)\). The main term of the inert-prime identity also contains \(\tfrac{L'}{L}(1,\chi)\), with \(\chi\) the quadratic character modulo \(d\) ([[inert-prime-identity]]). On \(\operatorname{Re}s\ge1\), the half-plane non-vanishing of the final statements ([[final-statement-nonvanishing]]) is the theorem of this page, with exactly the same exception. The choice of the auxiliary primes ([host fields and auxiliary primes](#/book/part-host)) needs quantitative forms: zero-free regions, the Landau–Page theorem and Siegel's theorem ([[zero-free-region-dirichlet]], [[siegel-theorem]]), and a bound for \(\tfrac{L'}{L}(1,\chi)\) in terms of the zeros ([[lit-hecke-tate-functional-equation]]).
+The main line uses it in three places. In the [[one-sided-criterion]], the entire functions \(E_\psi\), equal to \(L(s,\psi)\), or \((s-1)L(s,\psi)\) for principal \(\psi\), of the characters \(\psi\) modulo \(q\) and of their twists \(\psi\chi_d\) have no zeros on \(\operatorname{Re}s\ge1\); so the transform of the remainder is holomorphic on \(\operatorname{Re}s\ge1\), and the constant \(c_q=G_q(1)\) is finite. For \(q=1\) it is \(c_1=\tfrac{L'}{L}(1,\chi_d)-\gamma-1\), which makes sense because \(L(1,\chi_d)\ne0\). In the [[choice-of-d]] it confines every zero of a twist in the box to \(\operatorname{Re}s\le1\), inside the strip where the three-lines theorem is applied. And Corollary 3 of the criterion, that is (S2), is this theorem at \(s=1\) ([[endgame-reduction]]); conversely, (S3) together with this theorem gives back (S2). To the left of \(\operatorname{Re}s=1\) the main line needs a quantitative form only for the prime number theorem at the far cut-off and for primes in logarithmic windows, and a crude zero-free region suffices there ([[zero-free-region-dirichlet]], [[one-sided-bound]], [[existence-of-data]]).
 
 ## Common pitfalls
 
@@ -73,5 +69,5 @@ Non-vanishing on \(\operatorname{Re}s=1\) alone gives no error term. The error t
 
 - Davenport 2000: Dirichlet's theorem, the proofs of \(L(1,\chi)\neq0\) for complex and for real characters, non-vanishing on \(\operatorname{Re}s=1\), the class number formula.
 - Montgomery–Vaughan 2007: the 3–4–1 inequality and non-vanishing on \(\operatorname{Re}s=1\).
-- paper-adriazola-route §2.1: the definition (2.2) of \(G_\chi\) and its Mellin transform (2.3)–(2.5); Proposition 5.1 (Result 3): the inert-prime identity.
 - Numerical values: computed with mpmath.
+- Lean, commit `72fead10`: Mathlib's `DirichletCharacter.LFunction_ne_zero_of_one_le_re`, used in `New.grh` (`New/Reduction/OneSidedBound.lean`, the case \(\rho=1\)), in `Lib/Analytic/EntireLFunction.lean` (\(E\) has no zero on \(\operatorname{Re}s\ge1\)) and in `Lib/Analytic/QuadraticTwist.lean`; `New.re_logDerivMean_one` in `New/Reduction/Zeros/PrimeError.lean` (\(c_1\)).

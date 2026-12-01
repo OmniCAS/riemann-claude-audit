@@ -31,10 +31,10 @@ E(g,s_0,\Phi_\phi)=\kappa\,I(g,\phi),\qquad \kappa=\begin{cases}1,&n<m,\\2,&m\le
 
 Siegel 公式说，一个亏格的平均表示数由局部数据决定：这是“局部决定整体”的典型，也是 theta 级数与 Eisenstein 级数之间最基本的联系。
 
-在证明路线里，上面的定理（定号的 \(V\)、\(U(n,n)\)、\(s_0=\tfrac{m-n}2\)、\(\kappa\in\{1,2\}\)）以这个形式作为文献定理出现（[[lit-siegel-weil-convergent]]）。它有两个用处。其一是在 [Seesaw 恒等式与整结构](#/book/part-seesaw) 一部，作为比较两个 theta 积分的陈述的输入（[[theta-integral-agreement]]、[[unitary-group-hypotheses]]）；那个比较本身不是 Siegel–Weil 公式的特例，因为其中的群 \(U(W)\) 在无穷处近乎定号，不是拟分裂的。其二是通过 Rallis 内积公式得到定号酉群之间稳定范围内 theta 提升的非零性，用于 [Galois 侧](#/book/part-galois) 的构造（[[rallis-inner-product-formula]]、[[theta-lift-nonvanishing]]）。阿基米德侧的格点计数也把 Siegel 质量公式与 Siegel–Weil 公式列为预期的输入（[[package-pc5-lattice-counting]]）。
+主线只用收敛范围（Weil 的定理，\(m>2n\)），并在它需要的形式下证明：基域是含 \(5040\) 次本原单位根的 CM 域，一边是 \(n\) 个双曲平面之和，另一边是秩 \(m\) 的空间，两边在每个有限位都幺模，Eisenstein 级数写成沿 Lagrange 子空间的零项之和（[[lit-siegel-weil-convergent]]）。它有三个用处。其一，对倍化空间用它得到倍化恒等式与 Rallis 内积公式，由此算出 theta 提升的范数、提升的单射性，以及 Hecke \(L\) 值作为 \(\mathrm U(1)\) 特征的提升的范数平方（[[rallis-sharp-data]]、[[adjoint-theta-lift]]、[[character-lift-hecke-l]]）。其二，对一个双曲平面与定号空间用它，得到上面 Siegel 公式的 Hermite 形式：表示一个全正数的向量的类和等于质量乘以一个显式的阿基米德因子与局部密度；在定理 B 的主项中它用作上界，把对有理点的和换成有限位处球面上的积分，它也给出相邻秩的质量之比（[[energy-estimate]]、[[siegel-mass-formula]]）。其三，伪提升一节用沿 Lagrange 子空间的零项计算 theta 提升的常数项（[[false-lifts]]）。
 
 ## 出处
 
-- Siegel 1935（Siegel 公式）；Weil 1965（收敛范围的 Siegel–Weil 公式）；Rallis 1984、1987（余不变量与退化主序列）；Kudla–Rallis 1988、1994（正则化的首项恒等式）；Ichino 2004、2007（酉群）；Yamana 2011（奇异的情形，\(m\le n\)）；Gan–Qiu–Takeda 2014（第二项恒等式；三种情形的合并陈述，paper-jaswal-zenodo §4.3 引作其 Thm 7.1）；Grosswald 1985（四平方定理）。
-- paper-jaswal-zenodo §4.3（代码中的 Siegel–Weil 陈述及其 \(\kappa\)；塔中 theta 积分的比较不是这些定理的特例）；paper-adriazola-route §11（格点计数包的预期输入）。
-- alpoge-lean-archive：`src/Development/WeilBound/ThetaLifts/LatticeBasics/HypothesesS.lean`（`SiegelWeilStd`）。
+- Siegel 1935（Siegel 公式）；Weil 1965（收敛范围的 Siegel–Weil 公式）；Rallis 1984、1987（余不变量与退化主序列）；Kudla–Rallis 1988、1994（正则化的首项恒等式）；Ichino 2004、2007（酉群）；Yamana 2011（奇异的情形，\(m\le n\)）；Gan–Qiu–Takeda 2014（第二项恒等式）；Braun 1941（Hermite 型的 Siegel 公式）；Grosswald 1985（四平方定理）。
+- Lean（提交 `72fead10`）：`Lib/SiegelWeil/Formula/WeilRange.lean`（`New.SiegelWeil.siegel_weil`）；`Lib/SiegelWeil/OneVector/SiegelClassSum.lean`（`New.SiegelWeil.siegel_weil_one_vector`、`New.classSum_eq_mul_normDensity`、`New.abs_log_mass_ratio_sub_le`）；`Lib/SiegelWeil/RallisInner/Doubling.lean`（`New.SiegelWeil.integral_conj_theta_mul_theta`）；`New/Spanning/MainTerm/SiegelTopBound.lean`。
+- Liu，*The Rhythm of Primes*，附录 B.18，定理 B.30 与 B.31，第 473–474 页；§28.4，第 222 页。

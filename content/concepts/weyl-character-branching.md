@@ -27,12 +27,10 @@
 
 ## 在本问题中的作用
 
-定号酉群上的自守形式在每个无穷位取值于紧群 \(U(n)\) 的一个不可约表示，这个表示的最高权就是形式的权（[[automorphic-forms-definite-unitary]]）。在这条路线的链里，向量是矩阵变量的多项式，\(U(N_j)\times U(N_{j+1})\) 在多项式上的分解由 \((\mathrm{GL}_n,\mathrm{GL}_m)\) 对偶给出，它的每一块都是这里的 \(\pi_\lambda\)（[[reductive-dual-pairs]]）。
-
-链携带一组参数：\(k\) 个半整数 \(u_1>\dots>u_k\) 与 \(k-1\) 个整数 \(v_1,\dots,v_{k-1}\)，严格交错 \(u_1>v_1>u_2>\dots>v_{k-1}>u_k\)，外加 \(m\) 对间隔至少 \(\tfrac{t+3}2\) 的整数（\(k\) 为偶数，[[words-and-codes]]）。由定理 2，前两组恰好是 \(U(k)\supset U(k-1)\) 的一对在分支中相连的表示 \(\pi_\lambda,\pi_\mu\) 的 Harish-Chandra 参数。记账中顶 \(\tau\) 的权 \(a_\tau\) 绑在这组参数上：首末坐标是 \(a_\tau+\tfrac{k-1}2\) 与 \(-c_\tau-\tfrac{k-1}2\)，即最高权的首末坐标为 \(a_\tau\) 与 \(-c_\tau\)，其中 \(c_\tau\ge b'\) 是整数（[[seven-inequalities]]）。分支的无重数性说明，\(U(n)\supset U(n-1)\) 上的不变泛函在每对不可约表示上唯一到相差一个常数；这是经典上这类周期只能确定到一个标量的原因（[[bessel-periods]]）。代码中沿链的周期恒等式本身是从一条 theta 积分恒等式推出的，同样只精确到非零常数（[[seesaw-along-chain]]）。
+主线在三处用到这两条定理。其一，定号酉群上的代数模形式取值于紧群表示的空间，权就是最高权：源形式在 a-位处的权是 \((a,0,\dots,0)\)，即上面例子中的 \(\operatorname{Sym}^a\)，在其余无穷位处平凡（[[source-forms]]、[[automorphic-forms-definite-unitary]]）。其二，定理 2 以整的形式用于复合提升的最后一步：从 \(X_m\) 限制到余维 \(1\) 的 \(Y_m\)，要一个从 \(X_m\) 的权的 Weyl 模到 \(Y_m\) 的权的 Weyl 模的分支映射（[[composite-lift]]）。主线用的是 \(\mathrm{GL}_{n+1}\to\mathrm{GL}_n\) 分支律的一个变体：对一对交错的权，给出一个整矩阵，它在每个特征零的域上对 \(\operatorname{diag}(g,z)\) 等变（相差 \(z\) 的一个特征），算子范数有显式的上界，并且每个对酉块群 \(\operatorname{diag}(g,1)\) 等变的复矩阵都是它的倍数，这就是分支的无重数性；这个矩阵不为零不在陈述之内。同一个唯一性用在 seesaw 恒等式的最后一步：链顶 \(Y_m\) 上的一个矩阵系数对块群等变，所以是分支映射的倍数（[[seesaw-identity]]）。其三，离散序列在紧 Cartan 子群上的特征与形式维数用 Weyl 的特征公式与维数公式计算，进入定理 B 在实位处的 Bessel 系统（[[bessel-systems]]）。
 
 ## 出处
 
 - Weyl 1925–1926（特征公式与积分公式）；Fulton–Harris 1991（\(U(n)\) 与 \(\mathrm{GL}_n\) 的最高权、维数公式）；Goodman–Wallach 2009（分支律与 Gelfand–Tsetlin 基）；Macdonald 1995（Schur 多项式的表格展开与分支）。
-- paper-adriazola-route §4.3（权 \(a_\tau\) 与秩 \(k\) 的酉群上形式的参数，首末坐标 \(a_\tau+\tfrac{k-1}2\)、\(-c_\tau-\tfrac{k-1}2\)，那里记作 \(a_t\)、\(b_t\)）、§4.7（\(U(n+1)\) 到 \(U(n)\) 的无重数分支在 seesaw 中的作用）。
-- alpoge-lean-archive：`src/Formalism/LocalRingCardinality/Params.lean`（`HCParam`：半整数 `u`、整数 `v` 的严格交错与 `b`、`e` 的间隔条件）。
+- Lean（提交 `72fead10`）：`Lib/GLn/Branching/IntegralMap.lean`（`New.exists_branching_matrix`：整的分支矩阵、它的范数界与等变映射的唯一性；`New.SpansBranchingMaps`）；`New/UpperBound/Objects/Columns.lean`（`New.Data.IsBranchingMap`、`New.Data.exists_isBranchingMap`、`New.Data.restrictToY`：从 \(X_m\) 到 \(Y_m\) 的限制）；`Lib/DiscreteSeries/Character/WeylCharacterFormula.lean`（`New.Orbital.weyl_character_kTypeChar`、`New.weyl_dimension_formula`）。
+- Liu，*The Rhythm of Primes*，附录 B.11，定理 B.23，第 467 页；§16.3，命题 16.5，第 94 页；§18.8，命题 18.13，第 120 页。

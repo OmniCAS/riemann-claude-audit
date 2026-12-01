@@ -24,7 +24,7 @@
 
 ## 在本问题中的作用
 
-\(\text{Ш}\) 的加部（Vandiver 部分）用 Ribet 方法的反方向：不是由同余构造 Selmer 类，而是用同余界定它们（[[plus-part-bound-p]]）。Tate 扭的 Selmer 类给出一个剩余可约的表示；在主要情形，它是虚二次域上三维的、与 \(1\oplus\Psi\oplus\Psi^{-1}\) 同余的表示，长度由 \(\operatorname{tr}\rho(\sigma)-\Psi(\sigma)-1-\Psi(\sigma)^{-1}\) 在形变环的自守点上的赋值控制（[[one-character-congruence-oc]]）。这里用到的自守性来自 \(R=\mathbb T\) 型陈述 (RT3) 所在定理的伴随陈述，(RT3) 本身进入计数 (CV)（[[r-equals-t-rt3]]）；另两种情形要求 \(\mathrm{GSp}_4\) 值形变环的不可约点都是自守的（[[gsp4-automorphy-sp4]]）。最接近的已发表结果是 Thorne 关于剩余可约自守性提升的定理，它是否覆盖所用的情形尚待核对；这是承重点 (D) 的核心（[[load-bearing-d-sha-plus]]）。
+主线用的是 Ribet 的方法，不用剩余可约的自守性提升，也不用 \(\mathrm{GSp}_4\) 的 Galois 表示。形式是任意秩、一阶的：对一族共轭自对偶的 \(\ell\) 进表示，其中一些的迹是一个扭过的主求和项加上分圆特征的 \(t\) 个幂，在新加入的位处取联系 \(\tau_j-1-X_j(\varphi_j-1)H_j(\varphi_j)\)，构造一个 Hecke 元，它是联系参数 \(X_j\) 的多项式，模去联系之后零化一切 \(\det(1-ug)\)；在提升上它没有真正整除 \(\prod_jX_j\) 的项，而 \(\prod_jX_j\) 的系数的赋值有界（[[ribet-element]]）。代数核心是离散赋值环上的一阶 Ribet 引理：一个元素同时服务于一切组合 \(\sum\omega(g)(u_x(g)-1)\) 的行列式（[[ribet-lemma-dvr]]、[[amitsur-ribet-matrices]]）。方向与 Herbrand–Ribet 相反：不是由同余构造 Selmer 类，而是在扭过的 Selmer 群都短的前提下，用 Ribet 元界住同余，即界住投影到 theta 提升的分母（[[denominator-bound]]）。偶类的阶，也就是 Vandiver 猜想所在之处，不进入这个界。
 
 ## 出处
 
@@ -33,4 +33,5 @@
 - 剩余可约的自守性提升：Skinner–Wiles 1999；Thorne 2015（J. Amer. Math. Soc.）。
 - \(\mathrm{GSp}_4\) 的 Galois 表示：Taylor 1991；Laumon 2005；Weissauer 2005（Astérisque 302）。
 - Ramanujan 同余：Swinnerton-Dyer 1973。
-- paper-jaswal-zenodo §5（Bellaïche–Chenevier 用 \(\mathrm U(3)\) 上的同余构造 Selmer 类，路线用它们界定 Selmer 类）。
+- Lean（提交 `72fead10`）：`New/Congruences/FirstOrder/RibetLemma.lean`（`New.Selmer.exists_isCommonRibetElement_addVal_le`：离散赋值环上的一阶 Ribet 引理）；`New/Congruences/FirstOrder/RibetElement.lean`（`New.Selmer.ribet_columns`：Ribet 元及其系数的界）；`New/Congruences/FirstOrder/DenominatorBound.lean`（`New.Selmer.denominatorLe_clearingBound`：分母的界）。
+- Liu，*The Rhythm of Primes*，§38，第 369 页；§40.3–40.4，第 388–390 页。

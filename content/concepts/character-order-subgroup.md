@@ -39,9 +39,7 @@ K_\psi=\{\mathbf 1_1,\ \psi,\ \psi^2,\ \chi_{-3},\ \psi^4,\ \psi^5\},\qquad\text
 
 ## 在本问题中的作用
 
-证明路线对一个本原特征 \(\psi\) 使用[[level|循环层级]]：它把 \(\zeta\) 与 \(K_\psi\) 中各 \(L\) 函数的[[smoothed-chebyshev-functions|平滑 Chebyshev 函数]]相加，每个非主成员的权重都是 \((3o+1)^{-1}\)（[[level]]）。[[windowed-landau-criterion|带窗口的 Landau 判据]]对这个组合一次排除 \(K_\psi\) 中全部 \(L\) 函数在一个半平面中的零点，其中包括 \(L(s,\psi)\) 与 \(\zeta(s)\)。
-
-上面的子群正交关系给出这个组合的系数。对与 \(N\) 互素的 \(n\)，\(\sum_{\xi\in K_\psi,\ \xi\neq\mathbf 1_1}\xi(n)=\sum_{j=1}^{o-1}\psi^j(n)\)，它在 \(\psi(n)=1\) 时等于 \(o-1\)，否则等于 \(-1\)。所以 \(\Lambda(n)(x/n-1)\) 的系数 \(1+(3o+1)^{-1}\sum_{\xi\neq\mathbf 1_1}\operatorname{Re}\xi(n)\) 只取两个值：\(n\in\ker\psi\) 时为 \(\tfrac{4o}{3o+1}\)，其余时为 \(\tfrac{3o}{3o+1}\)。模 \(7\) 的例子中 \(o=3\)，两个值是 \(\tfrac65\) 与 \(\tfrac9{10}\)。
+主线不用族 \(K_\psi\)。特征的阶只在一处出现，即[[existence-of-data]]的定理 3（对数窗口中的素数）在 Lean 证明中的形式：若 \(4\mid M_0\)、\(k\ge2\)，则模 \(M_0^k\) 的每个阶整除 \(2\) 的特征都经过 \(M_0^2\)，因为模 \(M_0^k\) 时每个 \(u\equiv1\pmod{M_0^2}\) 的单位都是平方。所以所有模数 \(M_0^k\) 的实特征都来自模 \(M_0^2\) 的有限多个特征，其中不会出现例外零点（[[exceptional-zero-landau-page]]）。例如 \(M_0=4\)、\(k=3\)：模 \(64\) 时与 \(1\) 模 \(16\) 同余的单位 \(1,17,33,49\) 分别是 \(1,9,15,7\) 的平方，而模 \(64\) 的四个实特征由导子为 \(1,4,8,8\) 的 \(\mathbf 1_1,\chi_{-4},\chi_8,\chi_{-8}\) 诱导。
 
 ## 常见误区
 
@@ -50,4 +48,4 @@ K_\psi=\{\mathbf 1_1,\ \psi,\ \psi^2,\ \chi_{-3},\ \psi^4,\ \psi^5\},\qquad\text
 ## 出处
 
 - Davenport 2000：特征群的结构。
-- paper-adriazola-route §7.4，组合 (7.9) 与权重 \(1/(3o+1)\)。
+- Lean，commit `72fead10`：`Lib/Analytic/Primes.lean` 中的 `New.factorsThrough_sq_of_sq_eq_one`、`New.exists_regularL_eq_of_sq_eq_one` 与 `New.eventually_norm_logDeriv_entireL_le_near_one`。

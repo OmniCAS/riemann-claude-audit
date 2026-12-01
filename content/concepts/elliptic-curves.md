@@ -45,13 +45,15 @@ Weierstrass \(\sigma\) 函数
 
 ## 在本问题中的作用
 
-这条路线中一次 theta 提升的核，是复乘椭圆曲线的某个幂上的一个 theta 函数在原点的展开。从以 \(\mathbb Q(\sqrt{-d})\) 的整数环为复乘的曲线 \(\mathcal C\) 出发，取它的规范化 \(\sigma\) 函数 \(\vartheta\)，对矩阵变量的各个分量作张量积，再对格的陪集取平均，并用有限 Heisenberg 群作扭（[[column-chain]]、[[iterated-theta-lifts]]）。矩阵元的可除性在 \(p\) 进一侧证明：在 \(\mathbb Q(\sqrt{-d})\) 中惰性的素数 \(p\) 处，\(\mathcal C\) 的约化是超奇异的，形式群的高为 \(2\)，复共轭在 \(p\) 进上变成 \(\mathbb Q_{p^2}\) 的 Frobenius（[[formal-groups-height]]、[[theta-kernel-integrality-inert]]）；上面 \(y^2=x^3-x\) 在 \(p\equiv3\pmod4\) 处的 \(a_p=0\) 是这一现象最简单的例子。大小一侧用到 \(\vartheta\) 的 Gauss 型增长与 \(\mathcal C\) 的周期，周期的平均对数由 Chowla–Selberg 公式给出（[[chowla-selberg-formula]]、[[cm-mean-period]]）。
+主线固定 \(K=\mathbb Q(\sqrt{-d})\)（\(d\equiv7\pmod8\) 是素数）上的 **CM 格**：以 \(\mathcal O_K\) 为复乘的格 \(\Lambda\)，带一个二阶点 \(t\)，使 \(\beta t,\bar\beta t\notin\Lambda\)（\(\beta=\tfrac{1+\sqrt{-d}}2\)），按 \(\wp''(t)=2\) 放缩，并取定 \(12\wp(t)\) 的一个平方根 \(a_1\)。把上面的规范化 \(\sigma\) 函数平移到 \(t\)（乘以使它保持为 theta 函数的指数因子），再规范为在 \(0\) 处取 \(1\)，就是主线的 theta 函数 \(\theta\)：它是偶函数，零点恰是 \(t+\Lambda\)，是 Hermite 型 \(H(l,z)=\pi\bar lz/A\) 的 theta 函数。坐标 \(x=\wp(z+t)-\wp(t)\)、\(y=\tfrac12(\wp'(z+t)-a_1x)\) 满足 \(y^2+a_1xy=x^3+x\)，这个模型的判别式 \(a_1^4-64\) 在每个素数处是单位（[[complex-multiplication]]）。在非分裂素数 \(p\) 处，\(\theta(\pi_pz)=\theta(z)^{q_p}(1+\pi_pH)\)，\(H\) 是 \(y\) 的整幂级数（[[frobenius-congruence-theta]]）；上面 \(y^2=x^3-x\) 在 \(p\equiv3\pmod4\) 处 \(a_p=0\) 是同一现象在点数上的形式。Hermite 空间的 theta 函数写成 CM 格的 \(\theta\) 的乘积，大小一侧用到 \(\theta\) 的 Gauss 型增长与 CM 格的面积（[[integral-vacuum]]、[[jets]]）。
 
-单个 \(\sigma\) 函数的导数并不带来所需的可除性。对上面的曲线，\(\sigma^{(101)}(0)\) 中 \(3\) 的指数是 \(13\)，\(\sigma^{(241)}(0)\) 中是 \(28\)，而 \(a\) 阶导数对应的信用 \(ap/(p^2-1)=3a/8\) 在 \(a=101,241\) 时分别是 \(37.9\) 与 \(90.4\)（[[inert-prime-credit]]）。可除性来自提升核在形式群参数下的特殊形状，而不只是 Gauss 型的大小（[[invariant-derivation-cm-idea]]、[[valuation-estimate-inert]]）。
+单个 \(\sigma\) 函数的导数并不带来所需的可除性。对上面的曲线，\(\sigma^{(101)}(0)\) 中 \(3\) 的指数是 \(13\)，\(\sigma^{(241)}(0)\) 中是 \(28\)；而在惰性素数 \(p\) 处，\(a\) 阶导数的赋值的主项是 \(a\gamma_p=ap/(p^2-1)\)，在 \(p=3\)、\(a=101,241\) 时分别是 \(37.9\) 与 \(90.4\)（[[formal-groups-height]]）。主线的可除性来自 \(\theta\) 在 \(z\mapsto\varpi z\) 之后的形状：一个整幂级数乘以一个显式的指数因子（[[exponent-on-one-curve]]、[[derivative-count]]）。
 
 ## 出处
 
 - Silverman 2009（Weierstrass 方程、群律、Hasse 定理、\(\mathbb C/\Lambda\) 与 \(\wp\) 函数）；Silverman 1994（复乘）；Lang 1987（\(\sigma\) 函数与拟周期）；Deuring 1941（复乘曲线在惰性素数处超奇异）。
 - Bannai–Kobayashi 2010（规范化的 theta 函数 \(e^{-s_2z^2/2}\sigma(z)\) 及其拟周期性）。
-- paper-adriazola-route §4.5（核由规范化的 \(\sigma\) 函数与高为 \(2\) 的形式群构造，\(|\vartheta|^2e^{-\pi|z|^2/A}\) 的周期性）；paper-rubinstein-zeta Part II §6.5（双纽线曲线的 \(\sigma\) 导数是整数，只在 \(n\equiv1\pmod4\) 时非零，以及它们在 \(3\) 处的指数）。
+- 计算：[计算一栏](#/computations?at=formal-group-valuation)（`scripts/computations/formal_group_valuation.py`），\(y^2=x^3-x\) 的 \(\sigma\) 到 \(241\) 阶的导数及其在 \(3\) 处的指数。
+- Lean（提交 `72fead10`）：`Lib/CM/Sigma/Basic.lean`（格的 \(\sigma\) 与 theta 函数、加法与倍化公式、单值化）；`Lib/CM/Sigma/ThetaSections.lean`（`New.CMLattice.weierstrass_equation`：\(y^2+a_1xy=x^3+x\)）；`Lib/CM/GoodReduction.lean`（`New.CMLattice.norm_disc_eq_one`：\(a_1^4-64\) 是单位）；`New/Derivatives/FormalGroup/FrobeniusCongruence.lean`（`New.CMLattice.exists_rescale_theta_eq_pow_mul_one_add_smul`：Frobenius 同余）。
+- Liu，*The Rhythm of Primes*，§11.2，定理 11.3，第 46–47 页；§11.3，定理 11.4，第 47 页；附录 B.9，第 465 页。
 - 数值：\(\sigma\) 的系数由 Weierstrass 递推精确计算；\(g_2(\mathbb Z[i])\) 由 \(E_4(i)\) 的 \(q\) 展开计算；\(\#E(\mathbb F_p)\) 逐点计数。

@@ -20,7 +20,7 @@ At a half-integer \(x\ge 5/2\), take the truncation height \(T\) in the [[explic
 \]
 where zeros are counted with multiplicity. Under the Riemann Hypothesis each numerator has modulus \(\sqrt x\). The [[zero-counting-riemann-von-mangoldt|zero-counting formula]] gives \(O(\log(k+2))\) zeros with ordinates in \([k,k+1]\). Summing over unit intervals yields \(\sum_{|\operatorname{Im}\rho|\le T}|\rho|^{-1}=O(\log^2 T)\), proving the claimed bound at half-integers. The values of \(\psi\) at \(x\) and \(\lfloor x\rfloor+1/2\) agree, and their main terms differ by at most \(1/2\). Finally, absorbing the two logarithms yields the bound with \(\varepsilon\).
 
-The converse uses the [[mellin-transform-chebyshev|integral transform of the prime sum]]. For \(\operatorname{Re}s>1\),
+The converse uses the [[mellin-transform|Mellin transform]] of the prime sum. For \(\operatorname{Re}s>1\),
 \[
 \int_1^\infty(\psi(x)-x)x^{-s-1}\,dx
 =-\frac{\zeta'(s)}{s\zeta(s)}-\frac1{s-1}.
@@ -43,13 +43,13 @@ At \(x=16\), the primes \(2,3,5,7,11,13\) contribute \(4\log2,2\log3,\log5,\log7
 
 ## Role in this problem
 
-The prime error bound is both a consequence of the Riemann Hypothesis and a criterion for it. In the converse, zeros leave poles in the integral transform, so there is no need to separate their individual contributions to the oscillating sum.
+Error bounds for primes give both consequences of the Riemann Hypothesis and a converse criterion. The key to the converse is that zeros leave poles in an integral transform, so there is no need to pick out individual zeros from an oscillating sum; the paragraph of the proof on the one-sided criterion shows that a bound on one side, together with a treatment of real zeros, already suffices.
 
-The analytic part of [the proof route](#/book/part-statement) works with [[smoothed-prime-sums|smoothed prime sums]]. Its [[windowed-landau-criterion|window criterion]] uses a one-sided bound on a sequence of intervals to exclude zeros. For combinations involving real characters, the [[windowed-landau-criterion|residue sign at real zeros]] is needed to handle singularities on the real axis.
+This is the starting point of the proof explained in this book, which is a variant of that one-sided argument ([[one-sided-criterion]]). The prime sum is replaced by the ramp sum that counts only the primes not split in \(\mathbb Q(\sqrt{-d})\) (that is, the inert primes and \(d\)) in the class \(1\) modulo \(q_0\), and the error term by the prime remainder \(R_{q_0}\); the bound to prove is \(R_{q_0}(x)\le x^{-1/2+\varepsilon}\), which corresponds to \(x^{1/2+\varepsilon}\) here, the remainder carrying one more division by \(x\). Nor are real zeros handled by the absence of zeros of \(\zeta\) in \((0,1)\): the residues at real zeros of the \(L(s,\psi)\) have the right sign anyway, and the zeros of the twists \(L(s,\psi\chi_d)\) are avoided by choosing \(d\) after the point in question ([[choice-of-d]]).
 
 ## Sources
 
 - Titchmarsh 1986 and Ingham 1932 for prime errors and zero locations.
 - Davenport 2000 for the truncated explicit formula and partial summation.
-- Landau 1905 for the singularity at the abscissa of convergence of the transform of a nonnegative function.
-- paper-adriazola-route §§2.3–2.6 and paper-rubinstein-zeta §I.1 for one-sided criteria and the windowed form.
+- Landau 1905 for the singularity at the abscissa of convergence of the transform of a nonnegative function. Montgomery–Vaughan 2007, §15.1, for the classical form of the one-sided criterion.
+- Liu, *The Rhythm of Primes*, §5 (Theorems 5.6–5.7, pp. 20–21).

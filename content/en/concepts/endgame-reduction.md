@@ -7,7 +7,7 @@ For an integer \(N\ge1\) and a Dirichlet character \(\chi\) modulo \(N\) ([[diri
 - **(S3)** For every \(N\ge1\), every Dirichlet character \(\chi\) modulo \(N\), primitive or not, and every \(s\) with \(0<\operatorname{Re}s<1\): if \(L(s,\chi)=0\), then \(\operatorname{Re}s=\tfrac12\).
 - **(S4)** The same as (S3), for primitive characters \(\chi\).
 
-The formalization ends with five Lean declarations whose statements are these: (S1) twice, as two declarations with literally the same statement, then (S2), (S3) and (S4). (S1) is the Riemann Hypothesis ([[riemann-hypothesis]]), stated for all \(s\in\mathbb C\) rather than in the critical strip; (S2) is the half-plane form of the Generalized Riemann Hypothesis for Dirichlet L-functions and (S3) its critical-line form ([[grh-dirichlet]]).
+The formalization ends with five Lean declarations whose statements are these: (S1) twice, as two declarations whose types are two different constants that unfold to the same type ([[final-statement-rh]]); then (S2), (S3) and (S4). (S1) is the Riemann Hypothesis ([[riemann-hypothesis]]), stated for all \(s\in\mathbb C\) rather than in the critical strip; (S2) is the half-plane form of the Generalized Riemann Hypothesis for Dirichlet L-functions and (S3) its critical-line form ([[grh-dirichlet]]).
 
 **Theorem 1.** (S2) implies (S1), (S3) and (S4).
 

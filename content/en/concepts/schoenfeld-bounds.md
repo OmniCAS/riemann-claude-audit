@@ -32,7 +32,7 @@ For the third inequality, sieving up to \(x=10^4\) gives \(1229\) primes. The pr
 
 ## Role in this problem
 
-An explicit bound makes the prime error criterion testable at individual points. A single violation in the stated range would disprove the Riemann Hypothesis. The thresholds matter, since at a small integer the size of a jump can exceed the allowed error. A check on a finite interval certifies that interval alone. [the proof route](#/book/part-statement) starts from a [[window-inequality|bound for smoothed prime sums on windows]] and uses the [[windowed-landau-criterion|window criterion]] to exclude zeros. The three inequalities here apply once the Riemann Hypothesis is available as a premise.
+Explicit bounds make the criterion through the error for primes checkable point by point: a single violation in the stated range would refute the Riemann Hypothesis. The thresholds are part of the criterion, since one jump near a small integer can exceed the allowed error; a check over a finite range tests only that range. The proof explained in this book does not use these bounds, which are consequences of the Riemann Hypothesis; this page gives the explicit form of the error in counting primes under the Riemann Hypothesis.
 
 ## Sources
 

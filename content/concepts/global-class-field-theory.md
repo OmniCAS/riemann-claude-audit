@@ -20,9 +20,10 @@
 
 ## 在本问题中的作用
 
-这条路线在三处用到类域论。宿主域是分圆域的子域，它的 Artin 映射就是上面 \(\mathbb Q\) 上的显式形式，Frobenius 元与惯性群直接从 \((\mathbb Z/N)^\times\) 读出（[[cyclotomic-fields]]、[[host]]）。CM 扩张 \(E/F\) 的二次特征 \(\eta_{E/F}\) 出现在 Hermite 型的局部不变量（判别式模局部范数）、theta 对应的分裂特征（限制到 \(\mathbb A_F^\times\) 上等于 \(\eta^n\) 的 Hecke 特征）与质量公式中的 \(L\) 值里（[[hermitian-forms-local-global]]、[[lit-metaplectic-representation]]、[[siegel-mass-formula]]）。惯性素数处的增益依赖三个已发表的输入：整体 Artin 互反、复乘椭圆曲线的好约化与形式群理论（[[lit-global-artin-reciprocity]]、[[complex-multiplication]]、[[formal-groups-height]]）。局部互反律在 Galois 一侧与局部 Langlands 对应相容（[[local-langlands-gln]]）。
+主线只在有限理想元上使用类域论，不用 Weil 群，并且只证够用的形式：局部不变量对特征为 \(0\) 的 Hensel 局部域成立；整体互反律写成“若特征 \(\xi\) 在 \(x\) 处的符号在一个含全部复共轭的开子群上消失，则 \(\xi\) 消灭 \(x\in K^\times\) 的 Artin 符号”；存在定理只对全复的 \(K\) 证明；定理 3 只用存在形式：有限集之外一次素位处的 Frobenius 元在 Galois 群中稠密，不用密度的值。这些用在定理 C 的同余一侧。存在定理把理想元类特征变成 Galois 特征，Chebotarev 定理给出辅助素数：它的 Frobenius 元接近预先给定的元素，并带一个来自理想元类特征、水平为该素数的反分圆特征（[[selmer-data-tied]]、[[triangle-primes]]）。附于定号酉群特征形式的 Galois 表示的构造也要用 Chebotarev 定理与局部互反律（[[galois-reps-definite-unitary]]）。二次扩张的推论用于 \(E/E^+\)：Weil 数据的分裂特征限制到 \(E^+\) 的理想元上就是 \(\eta_{E/E^+}\)，它的存在性证明用到 \(E/E^+\) 的 Hasse 范数定理（[[hecke-characters]]、[[weil-data-e]]）。
 
 ## 出处
 
-- Neukirch 1999（局部与整体类域论，Chebotarev 密度定理）；Cassels–Fröhlich 1967（局部与整体类域论、理想元形式的互反律与存在定理）；Serre 1979（局部类域论）；Chebotarev 1926（密度定理）。
-- paper-adriazola-route §4.5 末段（增益一侧的已发表输入：整体 Artin 互反、复乘曲线的好约化、形式群）。
+- Neukirch 1999（局部与整体类域论，Chebotarev 密度定理）；Cassels–Fröhlich 1967（局部与整体类域论、理想元形式的互反律与存在定理）；Serre 1979（局部类域论）；Chebotarev 1926（密度定理）；Milne 2020（类域论）。
+- Lean（提交 `72fead10`）：`Lib/ClassField/Global/ArtinReciprocity.lean`（`New.artin_reciprocity`：互反律；文件头概述背景库中的类域论）；`Lib/ClassField/Global/ExistenceTheorem.lean`（`New.exists_comp_artinMap`：全复域的存在定理）；`Lib/ClassField/Global/Chebotarev.lean`（`New.chebotarev`：存在形式）；`Lib/ClassField/Local/InvariantMap.lean`（`New.IsLocalGalois.classOfInvariant_bijective`）；`Lib/ClassField/Global/CMSplittingCharacters.lean`（`New.nonempty_splittingChar`）；`New/Congruences/Selmer/AuxiliaryPrimes.lean`（`New.Selmer.exists_isAuxPrimeDataAt`、`New.Selmer.exists_anticyclotomicChar_of_frob_fixes_roots`：辅助素数）。
+- Liu，*The Rhythm of Primes*，附录 B.22，定理 B.35，第 479 页；§43.2，第 425–426 页。

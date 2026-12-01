@@ -1,6 +1,6 @@
 ## Statement
 
-The divergence in the preceding section gives no counting asymptotic. Fix a positive integer \(q\) and an integer \(a\) coprime to it. Write \(\pi(x;q,a)\) for the number of primes up to \(x\) congruent to \(a\bmod q\), and put
+[[dirichlet-theorem-primes-ap|Dirichlet's theorem]] gives no counting asymptotic. Fix a positive integer \(q\) and an integer \(a\) coprime to it. Write \(\pi(x;q,a)\) for the number of primes up to \(x\) congruent to \(a\bmod q\), and put
 \[
 \psi(x;q,a)=\sum_{\substack{n\le x\\ n\equiv a\bmod q}}\Lambda(n),\qquad
 \psi(x,\chi)=\sum_{n\le x}\Lambda(n)\chi(n),
@@ -43,8 +43,8 @@ To compare precision across moduli, divide the error by the main term. Even unde
 
 ## Role in this problem
 
-As the modulus varies, boundary non-vanishing alone gives no size for the error. The [[zero-free-region-dirichlet|zero-free region]] of the next section supplies quantitative information. In the [part on host fields and auxiliary primes](#/book/part-host) of the proof route, twisted prime number estimates control the integral tails of smoothed prime sums. The [[good-pair-of-primes|zero-free boxes for the chosen characters]] provide the requisite control.
+As the modulus varies, non-vanishing on the boundary gives no size for the error; the [[zero-free-region-dirichlet|zero-free region]] gives it. The main line uses the theorem with an error term in two places, each time for moduli at which no exceptional zero can arise. For a fixed modulus, in a smoothed form: for every \(B\), \(|R_q(y)|\le(\log y)^{-B}\) for large \(y\), applied to the characters modulo \(q\) and \(qd\); it makes the remainder at the second cut-off \(x_1\) negligible (Theorem 4 of [[one-sided-bound]]). For the moduli \(M_0^k\le W^A\), powers of one fixed multiple \(M_0\) of \(4\): for every window \([U,U+W]\) with \(W\le U\le W^A\) there is a prime \(p\equiv1\pmod{M_0^k}\) with \(\log p\) in it (Theorem 3 of [[existence-of-data]]).
 
 ## Sources
 
-Davenport 2000. Montgomery–Vaughan 2007. For Tauberian theorems and truncated explicit formulas, see Iwaniec–Kowalski 2004. For the integral tail in the proof route, see paper-adriazola-route.
+Davenport 2000. Montgomery–Vaughan 2007. For Tauberian theorems and truncated explicit formulas, see Iwaniec–Kowalski 2004. Lean, commit `72fead10`: `New.eventually_abs_primeRemainder_le` in `New/Reduction/Zeros/PrimeNumberTheorem.lean`, through `New.eventually_abs_le_inv_pow_of_transform` in `Lib/Analytic/PrimeNumberTheorem/Tauberian.lean`; `New.exists_prime_modEq_one_log_mem` in `Lib/Analytic/Primes.lean`.

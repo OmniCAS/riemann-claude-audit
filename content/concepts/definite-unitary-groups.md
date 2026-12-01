@@ -36,10 +36,10 @@ U(F)\backslash U(\mathbb A_F)/K_f\ \cong\ \bigsqcup_{i=1}^c\Gamma_i\backslash U(
 
 ## 在本问题中的作用
 
-这条路线的提升链只用全定酉群 \(U(X_j)\)（[[iterated-theta-lifts]]）。由 (c)，\(U(X_j)\) 上的自守形式由有限多个类上的向量决定，群上的积分是按 \(1/|\Gamma_i|\) 加权的有限和，于是一次 theta 提升是可以写出来的矩阵（[[automorphic-forms-definite-unitary]]、[[column-chain]]）。在这样的群上 theta 积分是有限和，没有收敛问题；Siegel–Weil 公式在这里把有限和等同于 Eisenstein 级数的值，收敛的问题都留在 Eisenstein 级数一侧（[[global-theta-lift]]、[[lit-siegel-weil-convergent]]）。路线取 CM 扩张 \(E/F\) 在一切有限位不分歧；宿主域含 \(\sqrt{-q}\) 与 \(\sqrt{-d}\)，\(q\equiv d\equiv3\pmod4\)，由命题 2 满足这一条件，由命题 1 它的最大全实子域的次数是偶数，与 \([E^+:\mathbb Q]=2n\) 一致（[[host]]）。这个条件使幺模格在每个有限位上局部唯一，质量公式不含局部修正因子（[[siegel-mass-formula]]）。
+主线中的全定空间是 \(X_0,\dots,X_m\)、\(V_j\)、\(W_m\)，以及链的最后两个空间 \(Y_{m-1}\) 与 \(Y_m\)（[[spaces-x-y-w-v]]）。由 (c)，这些酉群上的自守形式是有限个类上的向量，即 Gross 意义下的代数模形式；\(U(F)\backslash U(\mathbb A_F)\) 上的积分化为按稳定子阶的倒数加权的有限和，层自由时权都是 \(1\)（[[automorphic-forms-definite-unitary]]）。所以定空间之间的 theta 提升可以写成对类的有限和，核由 theta 函数的 Taylor 系数给出，复合提升就由这样的提升组成（[[definite-theta-kernels]]、[[composite-lift]]）；链顶的 \([U(Y_m)]\) 是紧群的有限个商之并，seesaw 恒等式的最后一步在那里用 Schur 正交关系（[[seesaw-identity]]）。主线的域 \(E=K(\zeta)\) 含 \(5040\) 次本原单位根，因而含 \(\sqrt{-3}\) 与 \(\sqrt{-7}\)，并且是交换域；由命题 2（取 \(q=3\)、\(d=7\)），\(E/E^+\) 在一切有限位不分歧，由命题 1，\(E^+\) 的次数 \(f\) 是偶数，与 \(f=T\varphi(q_0)\) 一致（[[sizes-of-data]]）。不分歧使每个有限位上的标准格都是幺模的，空间因此只由各实位的符号决定（[[hermitian-forms-local-global]]）。
 
 ## 出处
 
 - Borel 1963（理想元群的类数有限）；Gross 1999（定号群上的代数模形式，类集与有限稳定子）；Shimura 1964（酉群的算术）。
-- paper-adriazola-route §4.7（提升塔中的群是定号的，自守形式是框架上多项式函数的有限向量，周期积分化为对类的有限和）。
-- alpoge-lean-archive：`src/Formalism/LocalRingCardinality/DataSpaces.lean`（`CMData`：要求 `IsCMUnram`；`HSpace.IsDefinite`；`Spaces` 中 `X_def`）；`src/Formalism/HermitianLattices/StatementMass.lean`（`IsCMUnram`）；`src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/FiniteClassSetHermitianUnitaryOpenLevel.lean`（`exists_finset_classes`：任意开子群下类集有限）。
+- Lean（提交 `72fead10`）：`Lib/Adelic/Reduction/DefiniteClassSums.lean`（`New.Space.isCocompact_of_definite`、`New.Space.hasFiniteType_of_isLevel`：类有限、稳定子有限；`New.Space.integral_quotMeasure_eq_classSum`：商上的积分是类和）；`Lib/Adelic/Adeles/Basic.lean`（`New.HasPrimitiveRoot5040`）；`Lib/General/NumberTheory/EmbeddingsAndDifferent.lean`（`New.differentIdeal_eq_top`：\(E/E^+\) 的相对差积平凡，证明用 \(E\) 中的 \(i\) 与一个满足 \(\omega+\bar\omega=1\)、\(\omega\bar\omega=2\) 的元素，不经过命题 2）。
+- Liu，*The Rhythm of Primes*，附录 B.14，第 469 页；§18.8，命题 18.13，第 120 页。

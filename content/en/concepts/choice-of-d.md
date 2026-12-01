@@ -45,7 +45,7 @@ Part 2. On \(\operatorname{Re}z=\tfrac12\), \(|u^{z-1/2}|=1\). Riemann's formula
 
 Let \(T\ge T_0\) and suppose \(J(\chi,T)\le T^{2\delta}\). The function \(\Psi=\Lambda_j\mathcal M-\Gamma_j^2\) is holomorphic on \(\operatorname{Re}z>0\), since \(L(s,\chi)\) is entire, and bounded on the closed strip \(\tfrac12\le\operatorname{Re}z\le2\): \(\Lambda_j\) is there the Mellin transform of \(\sum\chi(n)w(nu)\), which is at most \(3eq\,e^{-u}\) (Corollary 6 of [[dirichlet-theta-series]]). By Lemma 3, \(|\Psi|\le2J^2+G^2\le CT^{4\delta}\) on \(\operatorname{Re}z=\tfrac12\) and \(|\Psi|\le CT^{-1}\) on \(\operatorname{Re}z=2\).
 
-Since \(L(s,\chi)\ne0\) for \(\operatorname{Re}s\ge1\) ([[zeta-nonvanishing-re-one]]), the zero satisfies \(\operatorname{Re}s\le1\), so it lies in the strip, with weight \(\lambda=(\operatorname{Re}s-\tfrac12)/\tfrac32\ge6\delta\) towards the right line. Hadamard's three-lines theorem (a function holomorphic on an open strip, continuous and bounded on its closure, is bounded at a point of weight \(\lambda\) by \(M_0^{1-\lambda}M_1^\lambda\), where \(M_0,M_1\) bound it on the two lines) gives
+Since \(L(s,\chi)\ne0\) for \(\operatorname{Re}s\ge1\) ([[l-nonvanishing-re-one]]), the zero satisfies \(\operatorname{Re}s\le1\), so it lies in the strip, with weight \(\lambda=(\operatorname{Re}s-\tfrac12)/\tfrac32\ge6\delta\) towards the right line. Hadamard's three-lines theorem (a function holomorphic on an open strip, continuous and bounded on its closure, is bounded at a point of weight \(\lambda\) by \(M_0^{1-\lambda}M_1^\lambda\), where \(M_0,M_1\) bound it on the two lines) gives
 \[
 |\Gamma_j(s)|^2=|\Psi(s)|\le(CT^{4\delta})^{1-\lambda}(CT^{-1})^{\lambda}=C\,T^{4\delta-\lambda(1+4\delta)}\le C\,T^{-2\delta},
 \]

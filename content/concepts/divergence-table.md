@@ -1,114 +1,99 @@
 ## 内容
 
-本书的证明路线各章分六批写成。每一批都把同一段论证的三种文本放在一起比较：本书的英文手稿（按章编号，未公开）、公开的几份重构与导读，以及归档中的 Lean 代码。三者说法不同的地方，一律以代码为准，页面按代码写，分歧另行记录并转交手稿一方改正。本页把第 1–5 批记录下的全部分歧汇成一张表，第 6 批的分歧随后接在表末。
+本页逐条列出本书依据的文本与所钉的代码说法不同的地方，以及本书有意不跟随文本的地方。代码是最终依据。每一行都同时对照了文本原文与代码中的声明；对不上的条目不列。常数不同而都成立的写法（例如从整数过渡到实数时用 \(12/y\) 还是 \(26/y\)）、文本自己说明了的等价改写，也不列。原始归档的旧分歧表是对另一份代码的阅读记录，随原始路线归档（[[original-route]]）。
 
-各列的含义如下。“位置”给出说法有误或不全的文本：“第 \(n\) 章”指手稿的章号，链接到本书讲同一内容的章；“重构”与“专家短文”分别指一份公开的端到端重构与本书的专家短文。“声明”是判定所依据的代码中的声明。“发现”记录是谁先指出的：写作者（起草各页的一方）、审读者（每批独立的只读审读）、整合者（合并一批稿件并汇总分歧的一方）或协调方（在代码中抽查并作判定的一方）；批报告没有另外说明的，记为写作者。“核对”记录是否在归档中核对过，由谁核对：手稿方在改正之前对每一条都在归档中重新核对过，协调方另外抽查了其中几条。“结论”是按代码的读法。“手稿”记录手稿是否已改，以及所在的提交。
+各列的意思：“位置”是文本中的节、定理与页码；“文本的说法”与“代码或本书”并列两边；“后果”说这个差别对论证或对读者有什么影响；最后一列给出本书讲同一内容的页。文本按角色称呼：主线文本（[[mainline-text]]）、首读提纲、习题讲义、详细讲解（[[comparison-texts]]）。各行对照的 Lean 声明列在出处，按行号查。
 
-| 编号 | 位置 | 声明 | 发现 | 核对 | 结论 | 手稿 |
-|---|---|---|---|---|---|---|
-| 1.1 | [第 6 章](#/book/s-landau) | `landau_window` | 写作者 | 手稿方 | 代码只假设 \(|H|\le Cx^2\) 与 \(\operatorname{Re}s>2\) 上的积分表示，极点可以在 \(\operatorname{Re}s>0\) 的任何位置，窗口假设是对每个 \(\eta>0\) 成立的积分形式；证明用正部不等式与竖直平移，不用旋转引理。手稿的引理 6.1–6.3 不在代码中 | 已改，`6b4c6e8`：加入代码形式的定理，原定理作为变体保留 |
-| 1.2 | [第 6 章](#/book/s-landau) | `CharFamily`、`lemmaL` | 写作者 | 手稿方 | 特征族允许任意正权重，平凡特征可有可无，\(0<\theta<1\)；手稿的采样和判据（命题 6.6、6.7）在归档中不存在 | 已改，`6b4c6e8`：采样和判据标为本书的补充 |
-| 1.3 | [第 5 章](#/book/s-chebyshev) | `Gchi_growth` | 写作者 | 手稿方 | 增长文件只证明粗界 \(|\widehat G_\chi|\le Cy^2\)；线性界 \(|G|\le Bx\) 与 Lipschitz 界代码不用 | 已改，`6b4c6e8` |
-| 1.4 | [第 7 章](#/book/s-reduction) | `TopG`、`HostExW`、`VWinAt` | 写作者 | 手稿方 | 窗口不等式分成条件形式 (I)（对任意 \(\lambda>1\)，\(\varepsilon_1\) 未指定）与供给 (II)（窗口 \([Y,Y^{3/2}]\)，\(\varepsilon<\tfrac1{52}\)）；\(\tfrac1{52}\) 只出现在构造中 | 已改，`6b4c6e8` |
-| 1.5 | [第 7 章](#/book/s-reduction) | `every_character_of_green_v_win` | 写作者 | 手稿方 | 归约对每个 \(\psi\) 允许任意 \(\lambda>1\)，只在最终组装中取 \(\lambda=\tfrac32\) | 已改，`6b4c6e8` |
-| 1.6 | [第 4 章](#/book/s-endgame) | `ZeroFreeAll` | 写作者 | 手稿方 | 代码的 (ZF) 不排除 \(s=1\)，而用 Mathlib 的约定值 \(\zeta(1)=\tfrac12(\gamma-\log4\pi)\ne0\)；与经典形式等价 | 已改，`6b4c6e8` |
-| 1.7 | [第 4 章](#/book/s-endgame) | `critLine` | 写作者 | 手稿方 | 对一切本原特征（含模 \(1\)）用同一个论证，不单独处理模 \(1\) | 已改，`6b4c6e8` |
-| 1.8 | [第 4 章](#/book/s-endgame) | `Claim.zeta` | 写作者 | 手稿方 | 代码有 RH 的第二条推导，手稿没有；最终定理用的是第一条 | 已改，`6b4c6e8`：补记第二条 |
-| 1.9 | [第 4 章](#/book/s-endgame) | `Main.lean` 的五个定理 | 写作者 | 手稿方 | 最终定理是五个，(S1) 写了两次；手稿原说四个 | 已改，`6b4c6e8` |
-| 1.10 | 重构的误差项 | `ErrWindows` | 写作者 | 手稿方 | 误差括号有四种形状 \(x/m\)、\(xm/k\)、\(m\,x^{c\varepsilon}\)、\(k\,x^{c\varepsilon}/(nN_T)\)；重构读出三种并带对数因子，那个因子是 \(x^\varepsilon\) 量级，被吸收 | 手稿本来就是四种，无需改 |
-| 2.1 | [第 15 章](#/book/c-accounting) | `lw`、`lwP` | 写作者 | 手稿方 | \(\ell_w=\log N(w)/[\mathbb L:\mathbb Q]\)，不是剩余域的对数大小 | 已改，`cf0f014` |
-| 2.2 | [第 11 章](#/book/o-slopes) | `slope_inequality_general`、`slope_inequality_mean` | 写作者 | 手稿方 | 手稿所引的定理证明的是只带一个范数常数的斜率不等式；带高度的平均形式是另一条定理 | 已改，`cf0f014` |
-| 2.3 | [第 8、11 章](#/book/o-slopes) | `SlopeIneqMean`、`IdealScale`、`IndexMu` | 写作者 | 手稿方 | 代码的斜率不等式只用加倍的无穷位高度，要求 \(\varphi(A)\subset B\)，丢掉有限位部分；可除性靠用理想修改格来体现 | 已改，`cf0f014` |
-| 2.4 | [第 8、11 章](#/book/o-bg-lattices) | `muDef`、`htMap` | 写作者 | 手稿方 | 代码的规范化是 \(\mu=2\widehat\mu\)，高度是 \(2h_\infty\)；手稿没有写出 | 已改，`cf0f014`：加“代码的规范化”一段 |
-| 2.5 | 重构 (4.15)；[第 17 章](#/book/i-gain) | `IndexMu`、`locLen` | 写作者 | 手稿方 | 重构的长度项多一个因子 \(e_w\)；代码给出 \(2\ell_w\,\mathrm{len}/\mathrm{rk}\)，\(\mathrm{len}\) 是 \(\mathcal O_w\) 长度 | 已改，`cf0f014`：第 17 章加代码中的次数公式 |
-| 2.6 | 专家短文 | 本书末端挑战中 `endgame_riemannHypothesis` 的假设（本书自己的代码） | 写作者 | 手稿方 | comparator 认证的起点是 \((\mathrm{ZF}\ast)\)，不是 (ZF)；\(E_4\) 速率的出处与文件数也有误 | 已改，`cf0f014` |
-| 3.1 | [第 15 章](#/book/c-accounting) | `SizeData₂` | 写作者 | 手稿方 | 最终路线用的是十一个合取项的 `SizeData₂`（`LossBounds`、`QuotientSlopeBoundsWith`、`EComp5`、`Count5` 等）；手稿表中的名字属于未使用的旧 `MeanBoundSecondForm` | 已改，`20c9602` |
-| 3.2 | [第 18 章](#/book/i-loss) | `LossBounds` | 写作者 | 手稿方 | 按记账的标号，损失界是 (A1)，不是 (A7) | 已改，`20c9602` |
-| 3.3 | [第 17 章](#/book/i-gain) | `LinkDIV_at` | 写作者 | 手稿方 | 整性 \(B_u(N_u)\subset R^\vee\) 在代码中与 (A4) 打包，数学上是 (A3) 背后的假设 | 已改，`20c9602` |
-| 3.4 | [第 13 章](#/book/c-chain) | `szRow_card_words_le` | 写作者 | 手稿方、协调方 | \(|W|\le2^{k-3}\) 是另加的大小条件，编码本身只给出 \(2^{k-2}\)；手稿写成“\(2^k-3\) 个词” | 已改，`20c9602` |
-| 3.5 | [第 13 章](#/book/c-inert) | `cconj`、`ModData.art`、`HostRaw.art_neg_one` | 写作者（第 4 批审读者纠正） | 协调方、手稿方 | 撤回。原条说 \(\psi\) 为奇时伙伴映射中的 \(c\) 不是复共轭；代码的 Artin 映射把 \(H\) 分量乘以 \((a/q)\)，所以对每个 \(\psi\) 都有 \(\operatorname{art}(-1)=c\) | `20c9602` 按原条改过；`a13ba01` 撤回，并写明加扭 |
-| 3.6 | [第 12 章](#/book/c-bg-fields) | `CMData.cmUnram` | 写作者 | 手稿方 | CM 扩张在有限位处处不分歧，这是代码的要求；手稿第 12 章没有写 | 已改，`20c9602` |
-| 3.7 | [第 13 章](#/book/h-hosts) | `HostHyp`、`WinPair`、`Host` | 审读者 | 手稿方 | 宿主条件分三层：`HostHyp` 只要 \((-d/q)=1\)，\(q\mid d+1\) 来自窗口对，`Host` 另要 \(q\ne3\) 与 \(q,d>4\,\mathrm{tr}+1\)；\(q=3\)、\(d=23\) 只是示例 | 已改，`20c9602` |
-| 3.8 | [第 27 章](#/book/gal-reps) | `TLiftK`、`tLift_holds_k` | 写作者 | 手稿方、协调方 | 手稿说是未追踪的假设；代码证明了它，只有更下层没有追踪 | 已改，`20c9602` |
-| 3.9 | [第 12 章](#/book/c-bg-theta) | 链的各层维数 | 审读者 | 手稿方 | 只有链的第一步在有限位处于稳定范围 \(\dim W\ge2\dim V+2\)，整条链不在稳定范围内 | 已改，`20c9602` |
-| 3.10 | [第 13 章](#/book/c-chain) | `top_u` | 写作者 | 手稿方 | \(a_t+\tfrac{k-1}2\) 是 Harish-Chandra 参数 \(\lambda+\rho\) 的坐标，最高权是 \(a_t\) | 已改，`20c9602` |
-| 3.11 | [第 12、27 章](#/book/c-bg-theta) | — | 写作者 | 不涉及代码 | Siegel–Weil 公式与稳定范围非零性引错了出处（seesaw 的文献），应引通常的出处，见本页出处 | 已改，`20c9602` |
-| 3.12 | [第 12 章](#/book/c-bg-theta) | — | 写作者 | 手稿方 | 定号的 \(W\) 在 \(E\) 上没有拉格朗日分解，要对 \(\operatorname{Res}(V\otimes W)\) 取 \(F\) 上的极化 | 已改，`20c9602` |
-| 3.13 | [第 7、15、20 章](#/book/c-accounting) | `core_gm` | 写作者 | 手稿方 | \(e_D,e_L\) 是参数：有的实例取 \((2,0)\)，大小模型取 \(e_D,e_L\le1\)；两种情况下 \(e_D+e_L=2\)，指数都是 \(\tfrac12+9\varepsilon\) | 已改，`20c9602` |
-| 4.1 | [第 31 章](#/book/h-primes) | `PairGood` | 写作者 | 手稿方 | 代码要求 \(|L'/L(1)|\le4\log y\) 与指数 \(\tfrac12+\tfrac\varepsilon2\)，\(\xi\) 取遍模 \(M\) 的特征，方盒只覆盖导子整除 \(8M\) 的实特征；手稿的界是 \(401c_0K\log Y\) | 已改，`a13ba01` |
-| 4.2 | [第 31 章](#/book/h-primes) | `WinPair`、`pair_exists` | 写作者 | 手稿方 | 窗口对固定 \(z'=z\log^2Y\)；第二阶段对整段 \([z\log^2Y,K^2z\log^2Y]\) 证明 | 已改，`a13ba01` |
-| 4.3 | [第 31 章](#/book/h-primes) | `twistK`、`meanSqK` | 写作者 | 手稿方 | 两个阶段走同一个引擎与 (C7)，各有一个例外 \(n^\ast\)；手稿的第一阶段用单个特征的素数定理、Page 定理与 (C6) | 已改，`a13ba01` |
-| 4.4 | [第 30 章](#/book/h-bg-progressions) | `siegelLower` | 写作者 | 手稿方 | 代码证明完整的 Siegel 定理而只用 \(\varepsilon=1\) 的情形 \(1-\beta\ge c/M\)，候选数是 \(U^{9/10}\)；手稿写弱形式与 \(U^{3/4}\) | 已改，`a13ba01` |
-| 4.5 | [第 30 章](#/book/h-bg-progressions) | `CountBad` | 写作者 | 手稿方 | 零点密度一步代码自证 \(CQ^{1/4}\)，不用手稿所引的估计 | 已改，`a13ba01` |
-| 4.6 | [第 31 章](#/book/h-primes) | `box_of_S` | 写作者 | 手稿方 | 尾项用 Perron 差与 Landau 引理，要求 \(\varepsilon\le\tfrac14\)；手稿用显式公式与 \(\tfrac{12\varepsilon}5<\tfrac12\) | 已改，`a13ba01` |
-| 4.7 | [第 30 章](#/book/h-bg-progressions) | `pnt_progressions_relative_weak_holds` | 写作者 | 手稿方 | (C7) 在代码中有证明，不是引用 | 已改，`a13ba01` |
-| 4.8 | 重构引理 8.5 | — | 写作者 | 不涉及代码 | 证明给出的常数是 \(72\)，陈述写 \(81\) | 已改，`a13ba01`：注明 \(72\) |
-| 4.9 | [第 33 章](#/book/x-bg) | `DGamDvdF`、`prime_le_succ_of_dvd_minkM` | 审读者 | 手稿方 | Minkowski 有限子群定理不进入 Fourier 字典，只在设计选择中用到 | 手稿没有对应说法，无需改 |
-| 4.10 | [第 32、33 章](#/book/x-excess) | `win_thick`、`charsA` | 审读者 | 手稿方 | 厚节点的界是 \(b+\eta+1\)；份额偏差 \(\nu=4o\,x^{-1+\varepsilon}\)，手稿写 \(o\,x^{-1+\varepsilon}\)，两者都成立 | 已改，`a13ba01` |
-| 4.11 | [第 34 章](#/book/x-interface) | `ChainTied`、`LinkGLOBAL` | 写作者 | 手稿方 | (TC) 是记录层面的推论加上联系；R1、R2、R4 本身是链接条件，经全局联系化为 (TC) | 已改，`a13ba01` |
-| 4.12 | [第 34 章](#/book/x-interface) | `shape_closed_link_n_of_green` | 写作者 | 手稿方 | Green 参数化 (G) 只用于 (LIRR)，不用于构造链 | 已改，`a13ba01` |
-| 4.13 | [第 35 章](#/book/x-proof) | `every_character_of_green_v_win`、`plugAll` | 写作者 | 手稿方、协调方 | 最终路线经 `MainConclusion → every_character_of_literature_of_vWin → … → every_character_of_green_v_win`，取 \(\lambda=\tfrac32\)，不经过 `plugAll` | 已改，`a13ba01` |
-| 4.14 | [第 31 章](#/book/h-primes) | CM theta 级数的陈述 | 写作者 | 手稿方 | \(d\equiv7\pmod{16}\) 是代码中 CM theta 级数陈述的假设；\(q\equiv3\pmod8\) 在模 \(4\) 之外的用处没有追到 | 已改，`a13ba01`：写明同余的用处 |
-| 5a.1 | [第 17 章](#/book/i-gain) | `chain_into`、`sum_over_primes_service`、`SysTw`、`CmpV` | 审读者 | 协调方、手稿方 | `chain_into` 的乘数是层素数 \(T_u\) 的幂，只界定分母，在惰性素数处不给可除性；惰性素数处的可除性来自在 \(w\) 处对整条链取模型 | 已改，`f49a28c` |
-| 5a.2 | [第 28 章](#/book/w-seesaw) | `WeilTensorModels.ThetaIntegralsAgree`、`theoremK_head2` | 写作者 | 手稿方 | 路线用的版本含两条步进关系，由 `theoremK_head2` 从 Eisenstein 与 Siegel–Weil 的输入证明，在路线上；手稿引了另一个派生声明并说它不在路线上 | 已改，`f49a28c` |
-| 5a.3 | [第 28 章](#/book/w-seesaw) | `unfoldings_of_chain`、`iter_colPer` | 写作者（审读者复核） | 手稿方、协调方 | 按名字追踪调用者，两者在最终定理的依赖闭包中，经由记录一侧的行进入，不经过 `BesselId`；手稿写“尚未确定” | 已改，`f49a28c` |
-| 5a.4 | [第 28 章](#/book/w-seesaw) | `MIstar2`、`SBes`、`BottomRelation` | 审读者 | 手稿方 | `MIstar2` 的证明经过记录一侧的 Bessel 周期，seesaw 以关系搬运的形式进入；可除性一侧的读法仍以 (W) 为条件 | 已改，`f49a28c` |
-| 5a.5 | [第 18 章](#/book/i-loss) | `LinkG_at`、`MeanKappaBound` | 审读者 | 手稿方 | 余长度界是 (LG) 的单独一款，不是非退化的推论；平均缺陷的界有边带秩 \(r\)，\(p<p_0\) 时是闭式，奇长度轨道上为 \(0\) | 已改，`f49a28c` |
-| 5a.6 | [第 18 章](#/book/i-loss) | `loG` | 写作者 | 手稿方 | \(b^{\delta(x)}\) 只是一种情形里 pr 项的参数，不是整体的额外损失 | 已改，`f49a28c` |
-| 5a.7 | [第 34 章](#/book/x-interface) | `WordFacts` | 写作者 | 手稿方 | R2 恰是 \((L_{\mathrm{DIV}})\) 的第 1、6、7 款；手稿另列了第 8、9 款 | 已改，`f49a28c` |
-| 5a.8 | [第 18、34 章](#/book/i-loss) | `NuH` | 写作者 | 手稿方 | \((L_\mu)\) 的参照格就是 \(\Lambda_u\)，所以它只吸收取整；两种基格斜率之间的过渡没有追踪 | 已改，`f49a28c` |
-| 5b.1 | [第 21 章](#/book/a-covolume) | 空间 \(W_j\) 的号差 | 审读者 | 手稿方 | 代码在 CM 型的每个嵌入处取号差 \((k+j-1,m-j)\)，Shimura 簇维数是 \(f\,p_jq_j\)，不紧 | 已改，`845996f` |
-| 5b.2 | [第 20 章](#/book/a-heights) | — | 审读者 | 不涉及代码 | \(\sqrt{a!}\) 是 \(a\) 阶导数的自然大小，不是 \(a\) 阶 Taylor 系数的 | 已改，`845996f` |
-| 5b.3 | [第 21 章](#/book/a-covolume) | 协体积界的陈述 | 写作者 | 手稿方 | 代码的陈述对 \(j=1,\dots,m\)；\(j<m\) 只是深覆盖论证的范围 | 已改，`845996f` |
-| 5b.4 | [第 15 章](#/book/c-accounting) | `Count`、`Count5`、`ChainRecordCompatible` | 写作者 | 手稿方 | (A6) 中的 \(\Gamma_P\) 项只在旧的 `Count` 里；`ChainRecordCompatible` 有证明但不被使用，“既未证明也未使用”过强 | 已改，`845996f` |
-| 5b.5 | [第 24 章](#/book/gal-sha) | `qzTw`、`Sha` | 整合者 | 协调方、手稿方 | 群是 \(\mathbb Q_\ell/\mathbb Z_\ell(-e)\)，Galois 群经 \(\chi_{\mathrm{cyc}}^{-e}\) 作用 | 手稿本来就是 \((-e)\)，无需改；写错的是转给本书写作者的说明 |
-| 5b.6 | [第 24 章](#/book/gal-sha) | 加部界 | 写作者 | 手稿方 | 加部的界是 \((N_Et)^C=\exp(O(x^{\varepsilon/4}))\)，不是 \(x\) 的多项式 | 已改，`845996f` |
-| 5b.7 | [第 24 章](#/book/gal-sha) | `IsChiField` | 写作者 | 手稿方 | \([E:\mathbb Q]=4c\cdot2^e\le8c\,x^{2+8\varepsilon}\)，所以 \(8x^{2+8\varepsilon}\) 只在 \(c=1\) 时成立（批报告写 \(c\le2\)，手稿方核对后更正） | 已改，`845996f` |
-| 5b.8 | [第 24 章](#/book/gal-sha) | 窗口引理 | 写作者 | 手稿方 | 窗口引理的 \(J\) 还依赖于 \(\varepsilon\) 与有效有限性的常数；手稿混用 \(X\) 与 \(Z\) | 已改，`845996f` |
-| 5b.9 | [第 24 章](#/book/gal-sha) | `supplyChi`、`divinN_of_hypV` | 写作者 | 手稿方 | (V) 用在两处：宿主的供给与 \(\text{Ш}\) 预算；手稿说“恰在一处” | 已改，`845996f` |
-| 5b.10 | [第 24 章](#/book/gal-sha) | “中心”命题 | 写作者 | 手稿方 | 命题中的 \(R\) 是生成元的个数，不是 \(\mathbb Z_\ell\) 秩 | 已改，`845996f` |
-| 5b.11 | [第 23 章](#/book/gal-bg-cohomology) | 局部平凡性 | 写作者 | 手稿方 | “处处局部平凡”对 \(e=0\)、以及域有实位时的 \(\ell=2\) 不成立 | 已改，`845996f` |
-| 5b.12 | [第 24 章](#/book/gal-sha) | 减部界 | 写作者 | 手稿方 | 代码用本原的 \(\eta^\ast\)，不用非本原的 \(B_{e+1,\eta}\) 与 \(N_E\)；“\(\psi\) 的值域”应为 \(\psi\) 的阶 | 已改，`845996f` |
-| 5b.13 | [第 27 章](#/book/gal-reps) | `everyCharacter_of_row` | 写作者 | 手稿方 | 弱局部–整体陈述 (LG) 被传进两次，其中一份的字段从未被读取 | 已改，`845996f` |
-| 5b.14 | [第 23 章](#/book/gal-bg-selmer) | \(K\) 理论的认同 | 写作者 | 手稿方 | 认同需要 \(\ell\) 为奇数且 \(e\ge1\)；零化子是 Stickelberger 元的整倍数 | 已改，`845996f` |
-| 5b.15 | [第 26 章](#/book/gal-wach) | `ShaFinOdd` | 写作者 | 手稿方 | 有限性假设对一切素数（含 \(2\)）成立，不只对奇素数 | 已改，`845996f` |
-| 5b.16 | [第 27 章](#/book/gal-reps) | `SubtractQ`、`twoUpOK_of_k` | 写作者 | 手稿方 | 手稿所引的 `rowDef_of_odd`、`Subtract` 不被使用；路线用 `SubtractQ` 与 `TwoUp` | 已改，`845996f` |
-| 5b.17 | [第 27 章](#/book/gal-reps) | `TLiftK` | 写作者 | 手稿方 | 它不是稳定范围的非零性，而是存在阈值 \(d_0\)、只在分裂位处的局部联系与特定的域条件 | 已改，`845996f` |
-| 5b.18 | [第 27 章](#/book/gal-reps) | `GlobalTheory.CongPhi.ClosedPhi` | 写作者 | 手稿方 | 弱局部–整体陈述的构造中，条件 (Cl) 就是这个声明 | 手稿没有对应说法，未改 |
-| 5b.19 | [第 27 章](#/book/gal-reps) | `LitLoc`、`LitAut`、`LitN` | 审读者 | 手稿方 | 文献条目是 41 条（\(23+18\)）；\(65\) 是 `LitN` 的大小，不是这条定理的假设；这几个假设束都不在路线上，见 6.3 | 已改，`845996f` |
-| 5b.20 | [第 25 章](#/book/gal-plus) | 加部界 (P) | 写作者 | 手稿方 | (P) 只对奇的 \(\ell\)；\(\ell=2\) 属于窗口定理 \((\mathrm{Win})\) | 已改，`845996f` |
-| 5b.21 | [第 25 章](#/book/gal-plus) | `KatoTwoW` | 写作者 | 手稿方 | 用到的是 \(H^1_f(\mathbb Q,W)\) 与 \(H^1_f(\mathbb Q,W\otimes\theta)\) 的消没，\(W\) 在 \(G_{K(\mu_{\ell^\infty})}\) 上不可约，不是 CM 型的 | 已改，`845996f` |
-| 5b.22 | [第 25 章](#/book/gal-plus) | `adjoint_lifting_of_cohomology` | 写作者 | 手稿方 | 实际使用的秩三陈述要求 \(K=\mathbb Q(i)\)，进入情形 V；手稿列的名字来自一份重构 | 已改，`845996f` |
-| 5b.23 | [第 25 章](#/book/gal-plus) | 计数 (CI) | 写作者 | 手稿方 | (CI) 要求 \(r_1,r_2<\min(q,d)\) | 已改，`845996f` |
-| 6.1 | [附录 D](#/book/ap-noref) | `StepThmBG`、`rowMainEqP_of_siegelWeil_of_stepChoice` | 写作者 | 写作者、审读者 | 十条陈述的第 6 条属于近正交（Theorem S）的对角项：它是行主项 `RowMainEqP` 的假设，经 `diagonal_positive_final` 进入 (LS)（`LinkSPos`、`LinkSFinalP`）；手稿把它对应到周期映射的高度 | 未改；已转总稿会话 |
-| 6.2 | [附录 D](#/book/ap-noref) | — | 协调方 | 不涉及代码 | 手稿说各份重构一致认为三个想法没有先例；这样说的只有端到端的那份重构 | 未改；已转总稿会话 |
-| 6.3 | [第 36 章](#/book/lit-module) | 文献模块，`LitLoc`、`LitAut`、`LitN` | 写作者（文献） | 写作者（文献） | 手稿说文献经由少数几个“文献假设”结构进入论证。代码中每一条文献陈述都在文献模块中推出，交给主论证的是九个束，最终定理不带任何假设；`LitLoc`、`LitAut`、`LitN` 从未被构造，只是几条条件引理的假设，所以 5b.19 中的 41 条与 65 条说的是一条不在路线上的引理 | 未改；已转总稿会话 |
-| 6.4 | [第 36 章](#/book/lit-module) | 文献条目 L169 | 协调方 | 写作者（文献） | 手稿把算术 Hilbert–Samuel 列为“不同”；模块中的 L169（nef 丛的渐近式）是忠实的，不同的只是在模块之外证明的上界形式 | 未改；已转总稿会话 |
-| 6.5 | [第 36 章](#/book/lit-module) | 同构基变换 (BC) | 协调方 | 写作者（文献） | 手稿列出的弱形式中漏了 (BC)，它也弱于文献中的基变换 | 未改；已转总稿会话 |
-| 6.6 | [第 21 章](#/book/a-covolume) | 协体积界的输入 | 协调方 | 写作者（文献） | 手稿说没有一份文本核对过协体积的各项输入是否就是同名的已发表定理；文献一部的页面现在对它们给出了逐条的判定 | 未改；已转总稿会话 |
+### 主线文本
 
-与第 5b 批一起转交的还有审读者的三条：号差与维数（即 5b.1）、一个例子用到代码中不存在的“第 0 层”、以及 (Lim) 的复述弄错了被逼近的对象。后两条在手稿中没有对应的说法，手稿未改。
+| 行 | 位置 | 文本的说法 | 代码或本书 | 后果 | 本书在哪里讲 |
+|---|---|---|---|---|---|
+| 1 | §1.3 的对应表（第 5 页） | 与 Stepanov 方法对应时，高阶消失对应“每个素数处”theta 函数导数的可除性；次数界对应“阿基米德大小与高度” | 计入的可除性只在 \(K\) 中不分裂且小于 \(x_1\) 的素数处；在分裂的素数与 \(p\ge x_1\) 处得益为零，因而在层素数 \(N\) 处也为零。次数界一行中，大小在阿基米德位读出，指标在有限位读出 | 对论证无影响；表中两行说得过宽 | [[stepanov-method]] 的对应表按代码写 |
+| 2 | §1.3（第 5 页） | 在每个素数 \(\ell\) 处，可除性经由为这个素数选取的特征 \(\xi_\ell\) 扭转的链读出 | 扭按素位 \(\iota=(\ell,j)\)，\(j\colon\mathbb C\simeq\overline{\mathbb Q}_\ell\) 选取，同一个 \(\ell\) 上的不同 \(\iota\) 可以用不同的扭；文本 §36.1 的定义本身写的也是 \(\xi_\iota\)。代码中高度文件的文件头同样说“每个素数” | 乘积公式逐个素位使用，按素数选扭的说法不够 | [[twist-for-each-prime]]、[[gram-determinant-squeeze]] |
+| 3 | §1.3（第 5 页）、§2.2（第 9 页）、§9.2（第 36 页） | 所有 Hermite 空间都是定的，其上的自守形式是 Gross 意义下的代数模形式；目标 \(\mathcal T\) 是定酉群 \(\mathrm U(Y_0)\) 上的形式 | 对 \(j<m\)，\(Y_j\) 的 Gram 矩阵是 \(X_j\) 上的单位矩阵加一串反对角块（双曲平面与 \(\langle-N\rangle\)），在 \(E^+\) 的每个实位处有 \(\lfloor(m-j)/2\rfloor\) 个负平方；定的只有 \(Y_m\)、各 \(X_j\) 与各 \(V_j\)。文本 §15 开头（第 79 页）与首读提纲 §8 也这样说 | 目标形式是不定酉群上的自守形式，在无穷处由一个 Harish-Chandra 参数规定，不是有限个类上的函数；首读提纲指出 Poincaré 级数正需要不定的目标空间。三条定理的陈述不受影响 | [[target-forms]]、[[target-lattice]]、[[main-inequality]] |
+| 4 | §1.4（第 6 页） | 本文完整证明第二部分（约 12.2 万行代码所做的论证） | 第二到第六部分的关键步骤有些只是断言：seesaw 恒等式（§18）中堆叠映射的迷向性、常数 Jacobian 与分裂特征的相消；§32 中几条 theta 特有的输入；§40 的分母界离开代码无法独立地读 | 这些部分不能代替代码作为证明；本书在那里直接读代码 | [[mainline-text]]、[[seesaw-identity]]、[[chain-norm-factorisation]]、[[denominator-bound]] |
+| 5 | §1.4（第 6 页） | 证明的数学正确性由形式验证确立 | 机器检查只说明内核接受了所写陈述的证明；陈述是否就是想要的数学、论证是否可读，要另行判断；数学论证尚无经同行审阅的书面证明 | 本书不采用这句话 | [[no-human-proof]]、[[community-checks]] |
+| 6 | §2.3（第 10 页）；定理 18.15（第 122 页） | seesaw 恒等式 \(\Theta_\xi\circ\mathcal P=c_{\rm ss}B_\xi\)，常数 \(c_{\rm ss}\ne0\) | 代码的定理只断言常数非零，不断言右边的复合提升非零（代码的阅读指南明说）；文本 §18 的证明在 \(c_0C=0\) 时取零链数据，右边就是零，但正文没有指出 | 恒等式可以是平凡的。定理 A 只用它给出上界，零向量满足任何上界，论证不受影响 | [[seesaw-identity]] |
+| 7 | §2.7（第 12 页） | \(m\) 不能超过约 \(\sqrt x\)：相邻提升的权的间隔 \(\Delta=2r^8\) 要压过秩，而所有提升的权都留在 \(\kappa\) 的 \(x^{42}\) 之内 | 代码中这个条件是 \((4m+1)r^8\le x^{42}\)，由 \(r\ge x^5\) 只推出 \(m\lesssim x^2\)。真正的限制是三条不等式：定理 C 的比较算子与分母，以及定理 A 在 \(N\) 处的损失，每条都给出 \(m^2\lesssim x(\log b)^c\)。首读提纲给的理由（这几项代价按 \(m^2\) 增长）与代码一致 | 文本的理由推不出 \(\sqrt x\) | [[sizes-of-data]] 末节、[[one-sided-bound]] 命题 5 |
+| 8 | §2.7（第 12 页）；§9.3–9.4（第 37 页） | 主不等式的证明记 \(\beta=h_{\rm main}-m\,\mathrm{rem}+\ell_0\)、\(\ell_0=fa\log^4b\)、\(\iota_0\)；数据的小参数在 §2.7 记 \(\varepsilon\)，在定理 9.6 的证明中记 \(\delta\)（\(\varepsilon=7\delta\)），而 \(\delta\) 在定理 C 中又是指标的界 | 本书记 \(B\)、\(E_0\)、\(I_0\)；小参数记 \(\eta\)（代码记 \(\varepsilon\)），\(\varepsilon=7\eta\) 只留给最后的指数，\(\delta\) 只表示指标 | 只是记号；本书避开了 \(\beta\)（它已用于判据与 \(\beta_\ell\)）与 \(\delta\) 的两用 | [[main-inequality]]、[[one-sided-bound]]、[[symbol-table]] |
+| 9 | 定理 8.11（第 33 页）；附录 B.4（第 460 页） | 对数窗口中的素数：称为 Siegel–Walfisz 定理的推论，在附录 B.4 由零点区域经 Newman 的围道论证证明 | 代码也用 Newman 的围道论证。本书则从 Siegel–Walfisz 定理推出，后者作为经典结果引用 | 陈述相同；本书的证明依赖一条已发表的定理，代码与文本的证明自成一体 | [[existence-of-data]]、[[zero-free-region-dirichlet]]、[[contour-shift-residues]] |
+| 10 | §7 开头（第 23 页）与参考文献 | 相关文献 *Pentes des fibrés vectoriels adéliques sur un corps global* 的年份为 2008 | 代码中高度文件的文件头写 2006 | 无；该文发表于 2008 年 | [[product-formula]]、[[bost-slope-inequality]] |
+| 11 | 定理 17.5 (e)（第 101 页） | 若 \(A\cdot f\) 在层 \(N\) 是标准的，且 \(A(Nd)^L\) 整除 \(M\)，则 \(Mf\) 不增大规 | 代码还假设核的尺度 \(c\) 在 \(p\) 处是整的，即 \(\lVert\iota_pc\rVert\le1\)；文本自己的证明也用到 \(\lvert c\rvert\le1\) | 照写的陈述比所证的强，补上这条假设即可 | [[gauge]] |
+| 12 | 定义 21.1、命题 21.2（第 143–144 页） | 只假设 \(O\) 是特征零的整环 | 代码假设 \(O\) 是赋值环；文本 (d) 的证明用到赋值整环上的初等因子 | 同上 | [[edges-halfway]] |
+| 13 | §22.2，定理 B 的证明（第 159 页） | 取 \(\varepsilon=5b^{-4}\le(8b^2)^{-1}\) 应用“一个平移”定理 | 那条定理要求近等距的误差与二阶矩的误差都不超过同一个 \(\varepsilon\)；二阶矩的输入是 \(1+9b^{-4}\)，所以要取 \(\varepsilon=(8b^2)^{-1}\) | 写法不严，结论成立 | [[proof-of-theorem-b]]、[[few-translates-fill]] |
+| 14 | §36.1（第 356 页）；定理（§40.4，第 390 页）与定理（§45.2，第 447 页） | \(\beta_\ell\)：在 §36.1 的定义中，投影的分母至多 \(e^{\beta_\ell}\)，且 \(\sum\beta_\ell\) 不超过预算；在 §40、§45 中，分母至多 \(\ell^{\beta_\ell}\) | 代码中是两个量：对数单位的份额，与 \(\ell\) 的指数，两者差一个因子 \(\log\ell\) | 记号前后不一，落在定理 C 的输入上 | [[regular-families]]、[[denominator-bound]]、[[clearing-bound-budget]] |
+| 15 | §1、§9.5；§8；§12；§40 | \(N\) 有四种意思：特征的模；层素数；一个行数；选定位上 \(\prod_w\mathrm{GL}\) 的阶 \(n_{\rm ch}\) | 代码在注释中也把 \(N\) 用于选定位上群的阶，阅读指南列出了这类复用 | 只是记号，读时按节分辨 | [[symbol-table]] |
+| 16 | 附录 C 开头（第 484 页）；附录 E.5（第 491 页）；引理 36.3、定理 36.4（第 357 页） | 每条属于论证的编号陈述都带锚点，即陈述并证明它的声明的列表；锚点与它们用到的同目录声明覆盖主定理依赖锥的 98.7% | 第五、六部分的锚点多挂在小节上：第五部分 69 行中 18 行是陈述，第六部分 59 行中只有 3 行。引理 36.3 只锚到一条一行的引理；定理 36.4 锚到外层的存在性声明，陈述本身是另一条声明 | 在最需要逐条对照的地方，要自己到代码里找；98.7% 这个数本书没有核对 | [[cost-of-one-lift]]、[陈述与声明的对应表](#/book/ap-anchors) |
+| 17 | 命题 B.17（第 463 页） | 证明的最后一步：“由于 \(\operatorname{Re}(1-s)\ne0\)”，由 \(L(1-s,\bar\psi)=0\) 推出 \(L(1-s,\bar\chi)=0\) | 这一步不需要这个条件：\(L(s,\bar\chi)\) 等于 \(L(s,\bar\psi)\) 乘以有限个 Euler 因子，零点仍是零点；命题的假设 \(\operatorname{Re}s\ne0\)、\(s\ne1\) 也不给出它 | 无；条件多余 | [[endgame-reduction]] |
+| 18 | 定理 B.21（第 466 页） | Chowla–Selberg：有一个在每个 \(p\) 进位都是单位的数 \(u\)，使每个共轭格的面积乘以 \(\lvert\sigma(u)\rvert^2\) 都等于 \(\pi e^{c_K}\cdot2\pi/\sqrt d\)，\(c_K=\gamma-\operatorname{Re}\tfrac{L'}{L}(1,\chi_K)\)；说明中只讲方法（Kronecker 极限公式对类求和，不用 Gamma 值），常数没有推导 | 代码陈述同一个常数，并由 Kronecker 极限公式对类群求和、再加上同源的整性证明它 | 单读文本无法核对这个常数；要核对就读代码，或从经典的 Chowla–Selberg 公式换算（规范化不同） | [[chowla-selberg-formula]]、[[kronecker-limit-formula]] |
+| 19 | 附录 B 开头（第 457 页）；定理 B.29（第 472 页）、定理 B.39 (c)（第 482 页） | 附录 B 收录“论证所依赖的文献结果”及其出处，其中有两个 Hermite 空间上迹的比较，与奇类长度的一个显式界（各自的出处说明也提到改了形式） | 代码的文件头写明是自己的形式：迹的比较用大间隙离散序列的可积幂等核代替伪系数；奇类只证明大小显式的一个上界，而主猜想给出的是更强的结论 | 没有可以对照的已发表陈述；这两条应当看作代码自己证明的变体，而不是可以直接引用的文献结果 | [[simple-trace-formula]]、[[odd-class-bound]] |
 
-### 第 6 批
+### 首读提纲
 
-第 6 批（文献、核验与附录）的分歧从 6.1 起列在上表末尾，以后发现的接在 6.6 之后。第 6 批中注为“协调方”的发现者，是按协调方转来的清单记录的。
+| 行 | 位置 | 文本的说法 | 代码或本书 | 后果 | 本书在哪里讲 |
+|---|---|---|---|---|---|
+| 20 | §8（第 29 页）、§14（第 40 页） | 交换恒等式“应用 \(m^2\) 次，每次网格的一个方格”，把扭从整条链移到单步提升 | 链的行列式之比分解成 \(m(m-1)/2\) 个两两之比（\(1\le i<j\le m\)）与 \(m\) 个单步提升的比；\(m^2\) 次转向属于辅助形式的周期转移 | 把两个机制混在一起；不影响第 9–10 步，那里只用定理 C 的陈述 | [[chain-norm-factorisation]]、[[auxiliary-forms]] |
+| 21 | §8（第 23 页） | 例子中 \(H=1+\sqrt2\) 的范数为 \(1\) | \(N(1+\sqrt2)=(1+\sqrt2)(1-\sqrt2)=-1\)，所指的是范数的绝对值 | 笔误，不影响例子要说明的事 | — |
+| 22 | §6（第 15 页） | 1680 已经足够：把两个版本代码中的 18480 全换成 1680、小素数的界 \(p\ge13\) 换成 \(p\ge11\) 后重建，都编译通过 | 所钉的代码处处要求 \(18480\mid q_0\) | 本书照代码取 18480 的倍数；这次重建是提纲作者的自述，本书不做构建，没有核对 | [[sizes-of-data]]、[[community-checks]] |
+| 23 | §6，定理 6.2（第 15–16 页） | 对每个素数 \(p\equiv3\pmod4\) 与每个 \(a\)，\(p^{\lfloor ap/(p^2-1)\rfloor}\mid A_a\)，其中 \(A_a\) 是双纽线正弦在 0 处的 \(a\) 阶导数；引自同一作者 \(\zeta\) 情形导读的第一版 | 那一版本书没有。本书手里的 2026-11-21 版只有数值与启发式的说明，并对一个模型级数证明了指数至少 \(a\,p/(p^2-1)-O(1+\log_pa)\)，不是取整的形式。代码不涉及双纽线 | 本书把这个速率写成未证的一步 | [[gram-determinant-squeeze]] |
+
+### 习题讲义
+
+| 行 | 位置 | 文本的说法 | 代码或本书 | 后果 | 本书在哪里讲 |
+|---|---|---|---|---|---|
+| 24 | 总览，恒等式一表 | “交换”：方格中经过一角的匹配提升之和，是经过另一角之和的标量倍；标量可能为零 | 交换恒等式的标量 \(c\) 满足 \(\lvert c\rvert^2=C\cdot\bigl(\text{Hecke } L \text{ 值之积}\bigr)\ne0\)；可能为零的，是网格中一个方格的恒等式里的常数。讲义讲交换恒等式的那一张自己写的是 \(c\ne0\) | 名字用混：表中把方格恒等式记在“交换”名下 | [[exchange-identity]]、[[auxiliary-forms]] |
+
+### 详细讲解
+
+| 行 | 位置 | 文本的说法 | 代码或本书 | 后果 | 本书在哪里讲 |
+|---|---|---|---|---|---|
+| 25 | 命题 5.2（数据的选取） | \(\log b\asymp(\log x)^6\)，\(\log x_1\asymp\log x\)，a-位与 b-位个数之比 \(T/\#\Phi_b\) 满足 \(\log(T/\#\Phi_b)\ll\sqrt{\log x\log\log x}\)；去掉代码数据中的条件 \(T\le\#\Phi_b\log b\)，并放宽一条整除条件（讲解中记 \(A\)、\(B\)） | 代码取 \(\log b\in[x^\eta,x^\eta+1]\)、\(x_1=\lfloor\exp(x^{\eta/6})\rfloor\)，\(T\le\#\Phi_b\log b\) 是数据的一个字段 | 讲解的数据不是代码的数据，代码的主不等式不能直接用于它们。那个字段在代码中只用于主量非负与最后一步的除法，讲解对主量非负另给了逐项的证明 | [[sizes-of-data]] |
+| 26 | 命题 6.2、7.3 及其输入 | 定理 A 的误差为 \(C_1fa\log b\)；补全用的辅助形式的平方长度至多 \(\exp(bx^{203})\)；链的体积比 \(Z(1)/Z(\xi)\) 的高度至多 \(D(b+C_2fa\log b-\mathcal A)\) | 代码中定理 A 的误差为 \(fa\log^4b\)；补全的辅助形式的平方长度至多 \(\exp(x^{202}b^2)\)；链的体积比的高度至多 \(D(b+fa\log^4b-h)\)，\(h\) 为主量 | 这些更强的大小没有代码支持，讲解在注记中写明它们与代码不同。其中补全形式的界在讲解的参数下是承重的：若只有代码的界，讲解的定理 7.4 照写不成立 | [[proof-of-theorem-c]]、[[auxiliary-forms]] |
+| 27 | 定理 7.4、命题 7.5 | \(mS\le C\,fa\log b\)；\(R(y)\le y^{-1/2}\exp\bigl(C\sqrt{\log y\log\log y}\bigr)\) | 代码：\(m\cdot\mathrm{rem}\le fa\log^5b\)，\(R_{q_0}(y)\le y^{-1/2+\varepsilon}\) | 更强的界依赖上一行的输入，没有代码支持；本书不采用，只在核心思路中作为未核实的延伸提到 | [[main-inequality]]、[[one-sided-bound]]、[什么是新的](#/ideas-novelty) |
+| 28 | 命题 3.1、3.2，引理 4.2，命题 7.5 | 判据假设的是平均 \(P(Y)=Y^{-1}\int_1^YR\) 的 Mellin 可积性；扭零点的计数用 Heath-Brown 的二次大筛法；\(x_1\) 由 Mellin 平均选取；从整数到实数，每个区间 \([16^k,16^{k+1}]\) 只取一个四次方 | 代码：对类中每个素数 \(d\) 假设逐点的 \(R(x)\le x^{\beta-1}\)；零点计数由 theta 积分与 Pólya–Vinogradov 得到；第二个截断处用素数定理；在每个大整数处估计，再以 \(26/y\) 过渡到实数 | 这是另一条推导，讲解在注记中逐条写明；新的论证没有形式化 | [[one-sided-criterion]]、[[choice-of-d]]、[[one-sided-bound]] |
+| 29 | 附录 A | 书面论证在这里引用已发表的尖点基变换定理与内形式上的重数公式 | 代码不以这两条定理为输入：相应的步骤都由它自己证明的较弱形式代替（只在实位不同的酉群之间的迹比较、重数相等、基变换的弱形式），不用重数公式 | 讲解的书面论证比形式证明依赖更多的文献 | [[simple-trace-formula]]、[[base-change-unitary-gl]] |
 
 ## 证据与范围
 
-第 1–5 批共 74 条：第 1 批 10 条，第 2 批 6 条，第 3 批 13 条（其中第 5 条撤回），第 4 批 14 条，第 5a 批 8 条，第 5b 批 23 条；第 6 批目前 6 条，手稿还没有改。前 74 条中，手稿按 69 条改正；撤回的 3.5 在 `20c9602` 中按原条改过，`a13ba01` 又改了回来；没有改的四条中，1.10 与 5b.5 是手稿本来就对，4.9 与 5b.18 是手稿没有相应的说法。
+每一行都在三处核对过：文本原文（主线文本 1.0.0 版的源文件；首读提纲本书托管的 1.5.6 版及其后的 1.5.7 版；习题讲义的源文件；详细讲解的源文件）、代码中出处所列的声明及其文件头，以及本书相应的页。只有两处无法从两边核对：行 22 的重建是提纲作者的自述，本书不做构建；行 23 所引的那一版导读本书没有。这两行照录文本，并写明这一点。
 
-“核对”指读归档中的声明及其证明，即代码审查，不是机器检查。读的版本是公布的归档，它与社区仓库的第一个提交逐字一致。凡说某个声明在路线上、不在路线上或不被使用的结论，例如 3.1、4.13（不经过 `plugAll`）、5a.2（在路线上）、5a.3、5b.4 与 5b.16（不被使用），依据都是按名字在代码中追踪调用者的文本追踪，不是机器算出的依赖闭包。导入闭包在这里不提供证据：最终定理的导入闭包包含归档的全部 175,187 个模块，所以“所在模块在导入闭包中”对任何声明都成立。
-
-大多数分歧是手稿把代码读窄了或读错了名字，并不改变论证的结构。改变了一步读法的有四条：1.1（窗口 Landau 定理的假设与证明）、3.3 与 5a.1（可除性从哪里进入记账）、5a.3（按名字的追踪表明，沿链的 seesaw 恒等式在路线上）。
+这张表不是各文本错误的全表。它只收本书写到的地方与对四份文本的对照中发现的地方；四份文本各自没有读到的部分见[[mainline-text]]与[[comparison-texts]]的“证据与范围”。证明路线后面各组写成时，新的分歧接着记在这里。
 
 ## 在本问题中的作用
 
-证明路线的每一页都按代码写，这张表记录了页面与手稿在哪里分开、为什么分开，以及手稿后来是否跟上。读者对照手稿的某一章时，可以从这里查到那一章哪些说法已经按代码改正。各份公开重构之间的出入，凡是由代码判定了的，都写在路线各页的正文里；关于未发表长文本与公开重构的情况见[[unpublished-long-text]]与[[no-human-proof]]。
+本书以代码为准讲论证，以主线文本为主线，以其他文本作对照。读者拿任何一份文本对照本书时，这张表说明哪里会对不上、为什么、本书在哪一页按代码写。对一位想核对某一步的数学家，第 4、11、12、16 行指出主线文本不能直接当证明用的地方；第 25–27 行说明为什么详细讲解中更强的界不是这份代码所证的。
 
 ## 出处
 
-- 本书各批的审查报告（2026-11-24，未公开）：证明路线第 1、2、3、4、5a、5b 批，各自的“总稿与代码的分歧”一节；第 4 批报告“对第 3 批报告的更正”一节（3.5 的撤回）。
-- 本书手稿（英文，未公开）的提交：`6b4c6e8`（第 1 批 10 条）、`cf0f014`（第 2 批 6 条）、`20c9602`（第 3 批 13 条）、`a13ba01`（撤回 3.5，并处理第 4 批 14 条）、`f49a28c`（第 5a 批 8 条）、`845996f`（第 5b 批 23 条，2026-11-24）。各提交改动的章节按 `git show --stat` 核对。
-- 公开的重构：paper-adriazola-route（误差项、(4.15)、引理 8.5、§4.4 图 6）。
-- 3.11 的通常出处：Weil 1965；Kudla–Rallis 1988；Li 1992。手稿原引 Kudla 1984，那是 seesaw 的出处。
-- 归档：alpoge-lean-archive；表中声明的位置见路线各页的出处。
+- 主线文本：Liu，*The Rhythm of Primes*，1.0.0 版（paper-liu-rhythm），源码仓库 `AlienMuse/the-rhythm-of-primes` 提交 `6baeb541`。行 1–3：§1.3（第 5 页，对应表与方法），§2.2（第 9 页），§9.2（第 36 页），§15 开头（第 79 页），§36.1 的定义（第 356 页）；行 4、5：§1.4（第 6 页），§18 定理 18.15 的证明，§32 的引理（两条对角线、指标计数、Gauss 和常数），§40.4（第 390 页）；行 6：§2.3（第 10 页），定理 18.15（第 122 页）及其证明；行 7：§2.7（第 12 页）；行 8：§2.7，定理 9.4 的证明，定理 9.6 的证明，§9.2 的定理 C；行 9：定理 8.11（第 33 页），附录 B.4（第 460 页）；行 10：§7 开头（第 23 页），参考文献 [Gau08]；行 11：定理 17.5 及其证明 (e)；行 12：定义 21.1、命题 21.2（第 143–144 页）及证明 (d)；行 13：§22.1 定理“一个平移”，§22.2 定理 B 的证明（第 159 页），定理“张成定理的输入”(c)(d)；行 14：§36.1 的定义（第 356 页），§40.4 的定理（第 390 页），§45.2 的定理（第 447 页）；行 15：§1.1、§9.5、§8（层素数）、§12（行数）、§40.3（\(N=n_{\rm ch}\)）；行 16：附录 C 开头（第 484 页），附录 E.5（第 491 页），引理 36.3、定理 36.4（第 357 页），以及锚点表；行 17：命题 B.17（第 463 页）及其证明；行 18：定理 B.21（第 466 页）及其“出处与证明”；行 19：附录 B 开头（第 457 页），定理 B.29（第 472 页），定理 B.39 (c)（第 482 页）及其出处说明。
+- 首读提纲：M. O. Rubinstein，*An outline of the shortened proof of the Riemann Hypothesis*，Hexagon 2611.01258v2（1.5.6 版，paper-rubinstein-outline），页码按这一版；1.5.7 版（2026-11-29）中的对应文字相同。行 20：§8 “How the inner products are used”（第 29 页）与 §14 第 (3) 步（第 40 页）；行 21：§8 “Why a Gram determinant”（第 23 页）；行 22：§6（第 15 页），以及开头 “The argument in brief” 中 \(Q\) 的说明；行 23：§6 定理 6.2（第 15–16 页）与参考文献 [7]；行 3 所引：§8 “How the vectors are built”（第 25 页）；行 7 所引：§9 “The cancellation” 与 §14 末段。
+- \(\zeta\) 情形导读：M. O. Rubinstein 等，*The Alpöge–Claude proof of the Riemann hypothesis explained for the Riemann zeta function*（paper-rubinstein-zeta），2026-11-21 版，Part I §3 与 Part II §2 的式 (II.5)；首读提纲所引的是 Hexagon 2611.00832v1，本书没有这一版。
+- 习题讲义：P. D. Nelson 编，*GRH via exercises*（paper-nelson-workbook），对照的提交 `4eee051b`。行 24：总览（overview）中“identities between lifts”一表的 Exchange 行，以及习题单 *The exchange identity* 中的定理（\(\lvert c\rvert^2=C\,\mathrm{ex}_h\ne0\)）。
+- 详细讲解：Yutian Li，*Alpöge's proof of the generalized Riemann hypothesis for Dirichlet L-functions: a detailed exposition*，Hexagon 2611.01264v1（paper-li-exposition），对照的源码提交 `7aec823f`。行 25：命题 5.2 与式 (eq:scales)、(eq:rb) 及其 Lean 注记；行 26：命题 6.2、命题 7.3 与式 (7.x)，§11 中的损失额度，附录中的补全族 (auxcomplete20-family-short) 及其 Lean 注记；行 27：定理 7.4、命题 7.5；行 28：命题 3.1、3.2、引理 4.2、命题 7.5 各自的 Lean 注记；行 29：附录 A，引用 M. Harris 与 J.-P. Labesse 的尖点基变换（Theorem 2.2.2）与 Kaletha–Minguez–Shin–White 的重数公式（Theorem 1.7.1）。
+- 代码：`lsernau/grh-lean` 提交 `72fead102f663d5c7a407964a13dc0cf9d977207`，目录 `grh/src`。各行对照的声明：
+  - 行 1：`New.Data.gain_eq_zero`（`New/UpperBound/Size/Estimates.lean`），`New.Data.smallNonsplitPrimes`。
+  - 行 2：`New.Data.IsRegularFamily`、`New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div`（扭族以 `PrimePadicIso` 为指标，`New/Determinant/Twist/LongForms.lean`）；`New/Reduction/Lattices/Heights.lean` 的文件头。
+  - 行 3：`New.Data.spaceY`、`New.Data.spaceY_gram_eq`、`New.Data.isStd_spaceY_of_le`、`New.Data.signsY`（`New/UpperBound/Objects/Rows.lean`、`Parameters.lean`）；`New.Data.targetForms`；`GUIDE.md` §2。
+  - 行 6：`New.Data.seesaw_identity`（`New/UpperBound/Seesaw/SeesawIdentity.lean`）；`GUIDE.md` §2 的 seesaw 条目。
+  - 行 7：`New.Data.shiftedWeight_mem_Icc`（`New/Reduction/Data/LevelAndTwists.lean`）；三条不等式：`New.Data.heightLe_liftDeterminant_ratio` 中的 `h_bound` 一步，`New.Selmer.sum_clearingBound_add_padicValNat_le`，`New.Data.sum_allowedLoss_mul_log_le`。
+  - 行 8：`New.star_inequality`、`New.eventually_exists_data_scales`、`New.eventually_primeRemainder_natCast_le`（以 `ε` 为小参数）。
+  - 行 9：`New.exists_prime_modEq_one_log_mem`（`Lib/Analytic/Primes.lean`）。
+  - 行 10：`New/Reduction/Lattices/Heights.lean` 文件头的 “Relation to the literature”。
+  - 行 11：`New.Parameters.smul_mem_raises_of_dvd`（`New/UpperBound/Kernels/ThetaLiftGauge.lean`，假设 `hc : ‖ιₚ c‖ ≤ 1`）。
+  - 行 12：`New.exists_isEdgePairing` 等（`New/UpperBound/ElementaryDivisors/Edges.lean`，假设 `[ValuationRing O]`）。
+  - 行 13：`New.isSpread_of_second_moment`、`New.Data.enough_forms`（`New/Spanning/SecondMoment/`、`New/Reduction/ShortAndEnough.lean`）。
+  - 行 14：`New.Data.ClearsProjection`、`New.Data.HasSmallRatios`（对数单位）与 `New.Selmer.clearingBound`（\(\ell\) 的指数）。
+  - 行 15：`GUIDE.md` §4 中关于字母复用的一段。
+  - 行 16：`New.Data.mFoldTwist_one_pow`（引理 36.3 的锚点）；`New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div`（定理 36.4 的锚点）与陈述本身 `New.Data.heightLe_liftDeterminant_ratio`（`New/OneLift/LiftVolumeHeight.lean`）。
+  - 行 17：`New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero`（`Lib/Analytic/ZeroSymmetry.lean`）。
+  - 行 18：`New.CMLattice.chowla_selberg`、`New.chowlaSelbergConst`（`Lib/CM/ChowlaSelberg.lean`、`Lib/General/NumberTheory/ImaginaryQuadraticField.lean`）。
+  - 行 19：`New.trace_comparison`（`Lib/Adelic/TraceFormula/TraceComparison.lean` 的文件头），`New.exists_length_shaOdd_le`（`Lib/Cyclotomic/OddSha.lean` 的文件头）。
+  - 行 20：`New.Data.exists_chainDeterminant_one_div_eq`（`New/Determinant/Twist/LongForms.lean`，乘积 \(\prod_{0<i<j\le m}\)）；`New.Data.exists_transfersPeriods_first_last`（`New/Determinant/AuxiliaryForms/DiagonalTurns.lean`，“the m ^ 2 turns composed”）。
+  - 行 22：`New.Parameters` 的条件 `dvd_q₀ : 18480 ∣ q₀`，`New.eventually_primeRemainder_le_rpow`。
+  - 行 24：`New.exchange_identity`（`New/Determinant/Exchange/TheoremForPartners.lean`）；`New.Exchange.one_square_identity_of_isEdgeFamily`（`New/Determinant/Exchange/OneSquare.lean`，常数“may be zero”）。
+  - 行 25：`New.Data` 的字段 `towerDeg_le_card_bPlaces_mul`（`New/Reduction/Data/AdmissibleData.lean`），它的用处 `New/Reduction/PrimeSums.lean` 与 `New/Reduction/OneSidedBound.lean`；`New.eventually_exists_data`。
+  - 行 26：`New.Data.span_short_integralRamified_eq_top`；`New/Determinant/AuxiliaryForms/SpanningForms.lean` 中平方长度 `exp (D.x ^ 202 * D.b ^ 2)` 的定理；`New.Data.IsAuxiliaryForm`；`New.Data.heightLe_chainDeterminant_one_div`。
+  - 行 27：`New.star_inequality`、`New.eventually_primeRemainder_le_rpow`。
+  - 行 28：`New.LFunction_ne_zero_of_primeRemainder_le`、`New.zero_density_quadTwist`、`New.eventually_abs_primeRemainder_le`、`New.primeRemainder_sub_primeRemainder_floor_le`。
+  - 行 29：`New.trace_comparison`；`REFERENCES.md` 中 Harris and Labesse (2004) 一行。
+- 本书各页：上表最后一列；行 3 所说的目标形式，以 `GUIDE.md` 的词汇表 “target form” 一条为准。对照的依据：本书 2026-11-30 对四份文本与代码的对照记录，以及证明路线 B1–B5 各批写作时的记录（未公开）；各行在 2026-12-01 逐条对着原文与代码重读过。

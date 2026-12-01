@@ -1,6 +1,6 @@
 ## 陈述
 
-上一节的例外属于单个函数。把导子放在同一范围内，例外仍然至多有一个。具体说，存在绝对且有效的常数 \(c_0>0\)，使得对任意 \(Q\ge3\)，在导子不超过 \(Q\) 的本原实非主特征中，至多有一个 \(\chi_E\) 的函数在
+[[zero-free-region-dirichlet|无零点区域]]中的例外属于单个函数。把导子放在同一范围内，例外仍然至多有一个。具体说，存在绝对且有效的常数 \(c_0>0\)，使得对任意 \(Q\ge3\)，在导子不超过 \(Q\) 的本原实非主特征中，至多有一个 \(\chi_E\) 的函数在
 \[
 1-\frac{c_0}{\log Q}<\beta<1
 \]
@@ -22,7 +22,7 @@ F(s)=\zeta(s)L(s,\chi_1)L(s,\chi_2)L(s,\chi_1\chi_2).
 \le \frac1{\sigma-1}-\frac1{\sigma-\beta_1}
 -\frac1{\sigma-\beta_2}+C\log Q .
 \]
-乘积特征的导子至多为 \(Q^2\)，所以这里的 \(C\) 可取绝对常数。令 \(\sigma=1+u/\log Q\)，其中 \(u>0\) 充分小。若 \(c_0\le u/4\)，右端除以 \(\log Q\) 后至多为 \(1/u-2/(u+u/4)+C=-3/(5u)+C\)，为负。矛盾排除了两个候选者。同一特征中零点的单性由上一节给出。
+乘积特征的导子至多为 \(Q^2\)，所以这里的 \(C\) 可取绝对常数。令 \(\sigma=1+u/\log Q\)，其中 \(u>0\) 充分小。若 \(c_0\le u/4\)，右端除以 \(\log Q\) 后至多为 \(1/u-2/(u+u/4)+C=-3/(5u)+C\)，为负。矛盾排除了两个候选者。同一特征中零点的单性是[[zero-free-region-dirichlet|无零点区域]]的一部分。
 
 ## 例子
 
@@ -36,8 +36,8 @@ F(s)=\zeta(s)L(s,\chi_1)L(s,\chi_2)L(s,\chi_1\chi_2).
 
 ## 在本问题中的作用
 
-[[grh-dirichlet|GRH]]若成立，这个靠近 \(1\) 的区间便没有例外。无条件估计则保留唯一候选者，并在素数和中单列它的贡献。证明路线[宿主域与辅助素数](#/book/part-host)的[[jacobi-sums-over-primes|素数上的二次特征平均]]正用到这种唯一性。展开平方后，可能需要另行估计的平方自由类由一个候选导子控制。下一节转而估计这个候选零点可以离 \(1\) 多近。
+[[grh-dirichlet|GRH]]若成立，这个靠近 \(1\) 的区间便没有例外。无条件的估计保留唯一的候选者，并在素数和中单列它的贡献。代码不会遇到它：代码中带误差项的素数计数只涉及固定的模数，或模数 \(M_0^k\)（\(4\mid M_0\)，\(k\ge2\)，[[existence-of-data]] 的定理 3）；模 \(M_0^k\) 的实特征都经过 \(M_0^2\)，因为模 \(M_0^k\) 时每个 \(\equiv1\pmod{M_0^2}\) 的单位都是平方（[[character-order-subgroup]]）。所以只出现模 \(M_0^2\) 的有限多个实特征，\(s=1\) 附近无零点的圆盘对 \(k\) 一致成立，在这个圆盘的边界上用 Newman 的围道方法就得到这条定理。本书对同一定理 3 的证明则会遇到它：证明经由 [[siegel-walfisz|Siegel–Walfisz 定理]]，后者的证明保留可能的例外零点，再用 [[siegel-theorem|Siegel 定理]]吸收它。各扭 \(L(s,\xi\chi_d)\) 靠近 \(1\) 的实零点，与方盒中的其他零点一起，由 \(d\) 的选取避开（[[choice-of-d]]）。
 
 ## 出处
 
-Landau 1918。Page 1935。Davenport 2000。证明路线的二次特征平均见 paper-adriazola-route。
+Landau 1918。Page 1935。Davenport 2000。Lean，commit `72fead10`：`Lib/Analytic/Primes.lean` 中的 `New.factorsThrough_sq_of_sq_eq_one`、`New.eventually_norm_logDeriv_entireL_le_near_one` 与 `New.exists_prime_modEq_one_log_mem`。

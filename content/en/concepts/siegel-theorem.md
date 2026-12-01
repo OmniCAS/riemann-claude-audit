@@ -39,8 +39,8 @@ Ineffectiveness concerns the constant that is uniform across conductors. For a s
 
 ## Role in this problem
 
-This lower bound lets the [[siegel-walfisz|uniform asymptotic for logarithmic-power moduli]] absorb the exceptional term. It controls real zeros near \(1\). When the [part on host fields and auxiliary primes](#/book/part-host) of the proof route needs to choose primes in specified ranges, the [[real-box-thin-scale|real boxes]] and uniqueness across moduli identify the characters needing separate treatment.
+This lower bound lets the [[siegel-walfisz|uniform prime number theorem for moduli up to a power of \(\log x\)]] absorb the exceptional term, at the cost of effectiveness. The code does not use it. The book's proof of Theorem 3 of [[existence-of-data]] (primes in logarithmic windows) does use it, through the Siegel–Walfisz theorem; the code instead proves that theorem with Newman's contour method. There the real characters of the moduli \(M_0^k\) all come from the fixed modulus \(M_0^2\), and for them the non-vanishing of the finitely many \(L(s,\chi)\) at \(1\) already gives a zero-free disc about \(s=1\), uniformly in \(k\) ([[exceptional-zero-landau-page]]).
 
 ## Sources
 
-Siegel 1935. Davenport 2000. Iwaniec–Kowalski 2004. The textbooks give a full proof of the lower bound for special values.
+Siegel 1935. Davenport 2000. Iwaniec–Kowalski 2004. The textbooks give a full proof of the lower bound for special values. Lean, commit `72fead10`: `New.eventually_norm_logDeriv_entireL_le_near_one` in `Lib/Analytic/Primes.lean` (the argument the code uses instead of Siegel's theorem); `New.exists_prime_modEq_one_log_mem` in the same file (Theorem 3 of [[existence-of-data]], by Newman's method).

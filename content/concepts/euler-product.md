@@ -66,9 +66,9 @@ Euler 乘积是算术基本定理的解析形式：每个正整数唯一地分�
 
 ## 在本问题中的作用
 
-“\(\zeta\) 在 \(\operatorname{Re}s>1\) 上不为零”是零点问题中平凡的部分，它直接来自乘积的收敛。乘积在两个更深的地方仍然起作用。其一，\(\log\zeta\) 的级数系数非负，由此得到的 \(3+4\cos\theta+\cos2\theta\ge0\) 论证推出 \(\zeta\) 在 \(\operatorname{Re}s=1\) 上不为零（[[zeta-nonvanishing-re-one]]）。其二，对数导数 \(-\zeta'/\zeta=\sum\Lambda(n)n^{-s}\) 把素数和与零点联系起来（[[log-derivative-l]]、[[explicit-formula]]）。
+“\(\zeta\) 在 \(\operatorname{Re}s>1\) 上不为零”是零点问题中平凡的部分，它直接来自乘积的收敛。乘积在两个更深的地方仍然起作用。其一，\(\log\zeta\) 的级数系数非负，由此得到的 \(3+4\cos t+\cos2t\ge0\) 论证推出 \(\zeta\) 在 \(\operatorname{Re}s=1\) 上不为零（[[zeta-nonvanishing-re-one]]）。其二，对数导数 \(-\zeta'/\zeta=\sum\Lambda(n)n^{-s}\) 把素数和与零点联系起来（[[log-derivative-l]]、[[explicit-formula]]）。
 
-[证明路线](#/book/part-statement)在两处用到局部因子。带斜坡权重的素数和的 Mellin 变换由 \(-\tfrac{L'}{L}(s,\chi)=\sum\Lambda(n)\chi(n)n^{-s}\) 给出（[[mellin-transform-chebyshev]]）。模 \(N\) 的非本原特征与诱导它的本原特征 \(\chi^*\) 的 \(L\) 函数只差有限个因子 \(1-\chi^*(p)p^{-s}\)（\(p\mid N\)），见 [[l-function-imprimitive-factors]]；这些因子在 \(\operatorname{Re}s>0\) 上不为零（[[endgame-reduction]]），所以临界带中的零点可以在本原与非本原特征之间来回转移（[[endgame-reduction]]）。
+主线在三处用到局部因子。单侧判据的引理 4 由 \(-\frac{L'}{L}(s,\chi)=\sum\chi(n)\Lambda(n)n^{-s}\) 得到，这是对 Euler 乘积取对数导数的结果（[[one-sided-criterion]]）。设模 \(N\) 的特征 \(\chi\) 由本原特征 \(\psi\) 诱导，则在 \(\operatorname{Re}s>1\) 上比较两个 Euler 乘积得 \(L(s,\chi)=L(s,\psi)\prod_{p\mid N}\bigl(1-\psi(p)p^{-s}\bigr)\)，再由延拓推广到整个平面（[[endgame-reduction]]，引理 4）。这些因子在 \(\operatorname{Re}s\ne0\) 时不为零（同页引理 3），所以 \(0<\operatorname{Re}s<1\) 中的零点可以在 \(\chi\) 与 \(\psi\) 之间来回转移：最后一步的推导由此把临界线陈述推广到非本原特征，[[choice-of-d]] 由此把一个扭的零点转到诱导它的本原特征上。
 
 ## 出处
 
@@ -76,4 +76,6 @@ Euler 乘积是算术基本定理的解析形式：每个正整数唯一地分�
 - Titchmarsh 1986：Euler 乘积与 \(\operatorname{Re}s>1\) 上的非零性。
 - Montgomery–Vaughan 2007：积性函数的 Euler 乘积；系数非负的 Dirichlet 级数的收敛横坐标。
 - Hardy–Wright 2008（G. H. Hardy, E. M. Wright, *An Introduction to the Theory of Numbers*, 6th ed.）：互素整数对的密度 \(6/\pi^2\)。
+- Liu，*The Rhythm of Primes*，引理 B.16（第 463 页）。
+- Lean，commit `72fead10`：`New.prod_euler_factor_ne_zero`（`Lib/Analytic/ZeroSymmetry.lean`）；Mathlib 的 `DirichletCharacter.LFunction_changeLevel`。
 - 互素对的个数与部分乘积的数值：用 Python 直接计算。

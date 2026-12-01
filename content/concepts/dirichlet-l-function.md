@@ -68,13 +68,9 @@ L(s,\chi)=L(s,\chi_{-4})\bigl(1-\chi_{-4}(3)3^{-s}\bigr)=L(s,\chi_{-4})\bigl(1+3
 
 [[grh-dirichlet|广义黎曼猜想]]断言：对每个 Dirichlet 特征 \(\chi\)，\(L(s,\chi)\) 的非平凡零点都在临界线 \(\operatorname{Re}s=\tfrac12\) 上。由上面的对称，这等价于：对每个特征，\(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 上没有零点（主特征除去 \(s=1\)）。由正交关系，它给出算术级数中素数计数的平方根误差；模 \(1\) 的情形就是黎曼猜想。
 
-证明路线把最终结论陈述为一切模数、一切特征（不要求本原）的这几条陈述：\(\operatorname{Re}s>\tfrac12\) 上的非零性，以及临界带中的零点都在临界线上（[[final-statement-nonvanishing]]、[[final-statement-critical-line-all]]、[[final-statement-critical-line-primitive]]）。它声称证明的深部陈述只针对本原特征（[[endgame-reduction]]）；从它到最终陈述的推导只用到本章的三个经典事实：非本原特征的 Euler 因子在 \(\operatorname{Re}s>0\) 上不为零，\(\Gamma\) 因子在 \(\operatorname{Re}s>0\) 上不为零，以及本原特征的函数方程（[[endgame-reduction]]）。
+主线把结论陈述为一切模数、一切特征（不要求本原）的这几条陈述：\(\operatorname{Re}s>\tfrac12\) 上的非零性，以及临界带中的零点都在临界线上（[[final-statement-nonvanishing]]、[[final-statement-critical-line-all]]）。它直接对每个特征声称半平面上的陈述（[[one-sided-criterion]] 的推论 3），再用本章的三个经典事实推出其余各条：非本原特征的 Euler 因子在 \(\operatorname{Re}s\ne0\) 处不为零，\(\Gamma\) 因子在 \(\operatorname{Re}s>0\) 上不为零，以及本原特征的函数方程（[[endgame-reduction]]）。
 
-深部陈述的证明从[[smoothed-chebyshev-functions|平滑 Chebyshev 函数]]出发。对非主特征 \(\chi\)，
-\[
-G_\chi(x)=\sum_{n\le x}\Lambda(n)\operatorname{Re}\chi(n)\Bigl(\frac xn-1\Bigr)+x\operatorname{Re}\frac{L'}{L}(1,\chi),
-\]
-它的 Mellin 变换是 \(\tfrac12\bigl(F_\chi(s)+F_{\bar\chi}(s)\bigr)\)，其中 \(F_\chi(s)=-\tfrac{L'}{L}(s,\chi)\tfrac1{s(s-1)}+\tfrac{L'}{L}(1,\chi)\tfrac1{s-1}\)。线性项抵消了 \(s=1\) 处的极点（这里用到 \(L(1,\chi)\neq0\)），所以在 \(\operatorname{Re}s>0\) 中，变换的极点恰在 \(L(s,\chi)\) 与 \(L(s,\bar\chi)\) 的零点。\(\zeta\) 与一组本原特征的 \(G_\chi\) 以正权重相加（[[level]]），[[windowed-landau-criterion|带窗口的 Landau 判据]]由这个组合的上界一次排除所有成员在半平面中的零点。
+在证明内部，\(L\) 函数通过对数导数出现。对模 \(q_0\) 的特征 \(\psi\) 与它们的扭 \(\psi\chi_d\)，素数余项的变换是 \(E'/E\) 的组合，其中 \(E(s)\) 是 \(L(s,\psi)\) 或 \((s-1)L(s,\psi)\)；它在 \(\operatorname{Re}s>0\) 中的极点就是各 \(L(s,\psi)\) 与 \(L(s,\psi\chi_d)\) 的零点，留数符号相反（[[one-sided-criterion]] 的命题 7）。这里用到本页的解析延拓，以及 \(L(s,\chi)\) 在 \(\operatorname{Re}s\ge1\) 上不为零（[[l-nonvanishing-re-one]]）。
 
 ## 常见误区
 
@@ -91,4 +87,4 @@ G_\chi(x)=\sum_{n\le x}\Lambda(n)\operatorname{Re}\chi(n)\Bigl(\frac xn-1\Bigr)+
 - Davenport 2000：Dirichlet L 函数、Dirichlet 定理、本原特征、完全 L 函数与函数方程。
 - Montgomery–Vaughan 2007：\(L(s,\chi)\) 的解析延拓与零点。
 - Washington 1997：\(L(1-n,\chi)=-B_{n,\chi}/n\)。
-- paper-adriazola-route §2.1，\(G_\chi\) 的定义 (2.2) 与其 Mellin 变换 (2.3)–(2.5)。
+- Lean，commit `72fead10`：Mathlib 的 `DirichletCharacter.LFunction`（任意模数的任意特征），最终陈述（`Statements.lean`）就用它；`Lib/General/NumberTheory/ImaginaryQuadraticField.lean` 中的 `New.entireL`（上面的 \(E\)）；`Lib/Analytic/EntireLFunction.lean` 中的 `New.LSeriesHasSum_mul_vonMangoldt`（\(-L'/L\) 的 Dirichlet 级数）。

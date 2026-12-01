@@ -28,7 +28,7 @@ Take \(\delta=1/8\). The conjectured bound would also give an arbitrarily small 
 
 ## Role in this problem
 
-Growth estimates control moments on the critical line, and these moments can in turn be used to study [[zero-density-estimates|zero density]] in the right half of the strip. The analytic part of [the proof route](#/book/part-statement) aims at a [[endgame-reduction|zero-free right half-plane]]. If that statement yields the Riemann Hypothesis, the critical-line growth estimate follows by the argument above.
+Growth bounds for the values control the moments on the critical line, and through these moments one can study the [[zero-density-estimates|density of zeros]] in the right half of the strip. The proof explained in this book does not involve the growth of \(\zeta\) on the critical line; this page treats an important consequence of the Riemann Hypothesis.
 
 ## Sources
 

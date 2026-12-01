@@ -45,10 +45,11 @@ r_2(n)=4\sum_{d\mid n}\chi_{-4}(d),\qquad r_4(n)=8\sum_{d\mid n,\ 4\nmid d}d .
 
 Riemann 对 \(\zeta\) 函数方程的证明用的就是 \(\theta(it)\) 的变换公式，即上面 \(m=1\) 的 Poisson 求和（[[functional-equation-zeta]]）。
 
-在证明路线里，theta 级数是 theta 提升的原型：把一个亏格中各个格类上的函数，按自同构群阶的倒数加权，与各类的 theta 级数相加，就得到另一个群上的自守形式（[[global-theta-lift]]）。路线中一次提升的矩阵元是一对 Hermite 格的 theta 函数在原点的导数，它与上面的 \(\Theta_L\) 同类，只是格换成 \(\operatorname{Hom}(L,L')\)，Gauss 函数换成复乘椭圆曲线的规范化 \(\sigma\) 函数（[[elliptic-curves]]、[[iterated-theta-lifts]]）。对经典的 \(\Theta_L\)，Taylor 系数是带多项式权的 theta 级数，也正是 Weil 表示的 Fock 模型中 theta 泛函在多项式向量上的值（[[weil-representation]]）。若路线的核等于 Weil 表示的 theta 核（代码没有写出这一点），则它的矩阵元也有这样的解释（[[global-theta-lift]]）。在记录一侧，提升的核在好的 CM 点处是一个格陪集上的短 theta 级数，整性由此而来（[[cm-point-theta-kernels]]）。
+主线中的 theta 函数是上面向量变量的那一种，关于 \(\tau\) 的模性定理不用。Hermite 空间 \(V\) 的 Weil 表示中的向量 \(f\) 给出 \(\mathbb C^{\Phi\times n}\) 上的整函数 \(\Theta_f\)，它对格 \(\mathfrak a_0^n\) 满足与 \(\Theta_L\) 同样的拟周期性；\(f\) 在有限阿代尔向量处的值是 \(\Theta_f\) 平移后在原点的值，并且因为 Riemann 形式在 \(\mathfrak a_0^n\) 上是幺模的，这样的 theta 函数都是真空的 theta 函数的倍数。这是 Fock 模型与经典 theta 函数之间的字典（[[weil-representation]]）。主线的 **jet** 是这种 theta 函数在原点沿多项式 \(P\) 的导数 \(P(\partial)\Theta(0)\)，就是上面 \(\partial^\nu\Theta_L(0)\) 的推广（[[jets]]）；整真空是 CM 格的 theta 函数沿一个紧框架的乘积（[[integral-vacuum]]、[[tight-frames]]）。定号酉群之间的 theta 提升是格类上按自同构群阶的倒数加权的和，与上面最后一个例子同形（[[definite-theta-kernels]]、[[global-theta-lift]]）。
 
 ## 出处
 
-- Serre 1973（偶幺模格、\(\theta_L\) 的模性、\(E_8\)）；Iwaniec 1997（二次型的 theta 级数、水平与特征、调和多项式）；Grosswald 1985（\(r_2\)、\(r_4\) 的 Jacobi 公式）；Conway–Sloane 1999（\(E_8\) 的向量数）；Mumford 1983（向量变量的 theta 函数与拟周期性）。
-- paper-rubinstein-zeta §I.7（theta 提升作为以 theta 级数为核的积分，矩阵元是格对的 theta 函数在原点的导数）、Part II §6.1（\(\mathbb Z[i]\) 的 theta 级数 (II.27) 与权 \(1/|\operatorname{Aut}|\)）。
+- Serre 1973（偶幺模格、\(\theta_L\) 的模性、\(E_8\)）；Iwaniec 1997（二次型的 theta 级数、水平与特征、调和多项式）；Grosswald 1985（\(r_2\)、\(r_4\) 的 Jacobi 公式）；Conway–Sloane 1999（\(E_8\) 的向量数）；Mumford 1983（向量变量的 theta 函数与拟周期性）；Beauville 2013（Fock 模型与经典 theta 函数）。
+- Lean（提交 `72fead10`）：`Lib/Weil/Construction/ThetaDictionary.lean`（`New.Space.entireTheta_rho`、`New.Space.range_apply_finVec_eq_range_ratShift_entireTheta`、`New.Space.isThetaFunction_iff`）；`Lib/Weil/Construction/FourierInversion.lean`（子格的 theta 函数由主极化的 theta 函数的平移张成）；`Lib/Weil/CompactLift/DefiniteThetaLift.lean`（定号对的 theta 提升作为类和）。
+- Liu，*The Rhythm of Primes*，§13.1，第 59 页；附录 B.10，第 467 页。
 - 数值：\(r_2\)、\(r_4\) 与 \(E_8\) 的向量数逐点计数核对。

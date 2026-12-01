@@ -52,9 +52,7 @@ Lagarias's form holds at \(n=5040\): \(H_{5040}\approx9.1025\), and the right si
 
 ## Role in this problem
 
-The divisor-sum criterion gives a pointwise inequality on integers with the full logical strength of the Riemann Hypothesis. The next section obtains a different sequence of discrete inequalities directly from the zeros of the completed function. The analytic entry point of [the proof route](#/book/part-statement) is the [[mellin-transform-chebyshev|integral transform of smoothed prime sums]]. Both that transform and the divisor-sum criterion connect prime distribution to zeros.
-
-Both inequalities involve only divisor sums of integers and not the definition of \(\zeta\), so they can be used to test a formal statement about the Riemann Hypothesis from another side; such a test applied to the proof route is described in [[robin-corollary]].
+The divisor-sum criterion is a pointwise inequality over the integers, logically as strong as the Riemann Hypothesis, and it involves only the sums of divisors of integers, not the definition of \(\zeta\). The proof explained in this book does not use it; this page gives an elementary equivalent form of the Riemann Hypothesis.
 
 ## Sources
 

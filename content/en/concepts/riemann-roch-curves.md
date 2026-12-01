@@ -1,6 +1,6 @@
 ## Statement
 
-The closed points of the preceding section have degrees and can be used to prescribe poles. Let \(D=\sum_P n_P P\) be a divisor on the smooth projective geometrically connected curve \(C\), with integral coefficients and finite support over the closed points. Put \(\deg D=\sum_P n_P[\kappa(P):\mathbb F_q]\) and
+Closed points ([[curves-over-finite-fields]]) have degrees and can be used to prescribe poles. Let \(D=\sum_P n_P P\) be a divisor on the smooth projective geometrically connected curve \(C\), with integral coefficients and finite support over the closed points. Put \(\deg D=\sum_P n_P[\kappa(P):\mathbb F_q]\) and
 \[
 L(D)=\{0\}\cup\{f\in\mathbb F_q(C)^\times:\operatorname{div}(f)+D\ge0\},\qquad
 \ell(D)=\dim_{\mathbb F_q}L(D).
@@ -23,7 +23,7 @@ The local parameter also explains the degree increment. Let \(t\) be a parameter
 
 ## Examples
 
-For the cubic \(E\) in the preceding section, let \(O\) be the point at infinity. Since \(g=1\), one has \(\ell(mO)=m\) for every positive integer \(m\). In the chart \(Y=1\), set \(u=X/Y\) and \(v=Z/Y\). The equation is \(v=u^3+uv^2\). Here \(u\) is a local parameter and \(v\) vanishes to order \(3\), so the affine functions \(x=u/v\) and \(y=1/v\) have pole orders \(2\) and \(3\). The distinct orders make \(1,x,y\) independent, so they are a basis of \(L(3O)\). The space \(L(O)\) contains only constants, even though a simple pole is allowed in its definition.
+For the cubic \(E\) of [[curves-over-finite-fields]], let \(O\) be the point at infinity. Since \(g=1\), one has \(\ell(mO)=m\) for every positive integer \(m\). In the chart \(Y=1\), set \(u=X/Y\) and \(v=Z/Y\). The equation is \(v=u^3+uv^2\). Here \(u\) is a local parameter and \(v\) vanishes to order \(3\), so the affine functions \(x=u/v\) and \(y=1/v\) have pole orders \(2\) and \(3\). The distinct orders make \(1,x,y\) independent, so they are a basis of \(L(3O)\). The space \(L(O)\) contains only constants, even though a simple pole is allowed in its definition.
 
 Allowing poles of order up to seven on the same curve gives
 \[
@@ -35,7 +35,7 @@ For a different rational point \(P\ne O\) on the same curve, \(\ell(O-P)=0\). On
 
 ## Role in this problem
 
-The dimension theorem turns high-degree effective divisor counts into counts in finite-dimensional vector spaces, giving rationality of the [[zeta-function-of-curve|curve zeta function]]. In the [part on the sources of the argument](#/book/part-origins) in the proof route, the [[stepanov-method|auxiliary-function method]] compares the dimension of a function space with the number of vanishing conditions. A positive dimension surplus gives a nonzero function whose poles are still bounded by the chosen divisor.
+The dimension formula turns counts of effective divisors of large degree into counts in finite-dimensional vector spaces, which gives the rationality of the [[zeta-function-of-curve|zeta function of a curve]]. In Bombieri's form of [[stepanov-method|Stepanov's method]] for a general curve, Riemann–Roch spaces replace the polynomials of bounded degree, and the dimension formula supplies the non-zero auxiliary function. The main line does not use it; Stepanov's bound for \(y^2=f(x)\), its model of size against divisibility, needs only polynomials over \(\mathbb F_p\).
 
 ## Sources
 

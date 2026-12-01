@@ -1,6 +1,6 @@
 ## Statement
 
-The exception in the preceding section concerned a single function. There is still at most one exception when a whole range of conductors is considered. There is an absolute effective \(c_0>0\) such that for every \(Q\ge3\), at most one primitive, real, non-principal character \(\chi_E\) of conductor at most \(Q\) has a real zero in
+The exception in the [[zero-free-region-dirichlet|zero-free region]] concerned a single function. There is still at most one exception when a whole range of conductors is considered. There is an absolute effective \(c_0>0\) such that for every \(Q\ge3\), at most one primitive, real, non-principal character \(\chi_E\) of conductor at most \(Q\) has a real zero in
 \[
 1-\frac{c_0}{\log Q}<\beta<1.
 \]
@@ -22,7 +22,7 @@ The Dirichlet coefficients of its negative logarithmic derivative are \(\Lambda(
 \le\frac1{\sigma-1}-\frac1{\sigma-\beta_1}
 -\frac1{\sigma-\beta_2}+C\log Q.
 \]
-The product character has conductor at most \(Q^2\), so \(C\) is absolute. Set \(\sigma=1+u/\log Q\), with \(u>0\) sufficiently small. For \(c_0\le u/4\), the right side divided by \(\log Q\) is at most \(1/u-2/(u+u/4)+C=-3/(5u)+C<0\). This excludes two candidates. Simplicity for a single character was established in the preceding section.
+The product character has conductor at most \(Q^2\), so \(C\) is absolute. Set \(\sigma=1+u/\log Q\), with \(u>0\) sufficiently small. For \(c_0\le u/4\), the right side divided by \(\log Q\) is at most \(1/u-2/(u+u/4)+C=-3/(5u)+C<0\). This excludes two candidates. Simplicity for a single character is part of the [[zero-free-region-dirichlet|zero-free region]].
 
 ## Examples
 
@@ -36,8 +36,8 @@ On invertible classes the value is \(1\) or \(-1\), each equally often. The corr
 
 ## Role in this problem
 
-[[grh-dirichlet|GRH]] would rule out the exception in this interval near \(1\). Unconditional estimates keep the single candidate and account for its contribution to prime sums. The [[jacobi-sums-over-primes|quadratic character average over primes]] in the [part on host fields and auxiliary primes](#/book/part-host) uses this uniqueness. On expanding a square, the squarefree classes that may need separate treatment are controlled by one candidate conductor. The next section estimates how close that candidate can lie to \(1\).
+[[grh-dirichlet|GRH]] would rule out the exception in this interval near \(1\). Unconditional estimates keep the single candidate and account for its contribution to prime sums. The code never meets it: its prime counts with an error term concern a fixed modulus, or the moduli \(M_0^k\) with \(4\mid M_0\) and \(k\ge2\) (Theorem 3 of [[existence-of-data]]); a real character modulo \(M_0^k\) factors through \(M_0^2\), since every unit \(\equiv1\pmod{M_0^2}\) is a square modulo \(M_0^k\) ([[character-order-subgroup]]). So only the finitely many real characters modulo \(M_0^2\) occur, a zero-free disc about \(s=1\) holds uniformly in \(k\), and Newman's contour method on the boundary of this disc gives the theorem. The book's proof of the same Theorem 3 does meet it: it goes through the [[siegel-walfisz|Siegel–Walfisz theorem]], whose proof keeps the possible exceptional zero and absorbs it with [[siegel-theorem|Siegel's theorem]]. Real zeros of the twists \(L(s,\xi\chi_d)\) close to \(1\) are avoided, with all other zeros in a box, by the [[choice-of-d]].
 
 ## Sources
 
-Landau 1918. Page 1935. Davenport 2000. For the quadratic character average in the proof route, see paper-adriazola-route.
+Landau 1918. Page 1935. Davenport 2000. Lean, commit `72fead10`: `New.factorsThrough_sq_of_sq_eq_one`, `New.eventually_norm_logDeriv_entireL_le_near_one` and `New.exists_prime_modEq_one_log_mem` in `Lib/Analytic/Primes.lean`.

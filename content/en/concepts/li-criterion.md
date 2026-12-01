@@ -42,7 +42,7 @@ Here \(\gamma\) is the constant from the preceding section. The zero formula giv
 
 ## Role in this problem
 
-The divisor-sum criterion uses the multiplicative structure of the integers. Here the coefficients record powers of the zeros after a fractional linear transformation. The critical line maps to the unit circle, allowing the real parts to be estimated in pairs. A zero to the right maps into the open unit disk, and the resulting logarithmic singularity decreases the radius below one. This is how the signs of the full coefficient sequence can detect a single zero. The later [[weil-positivity-criterion|test-function criterion]] also uses conjugate pairing, with a continuously varying family of tests. [the proof route](#/book/part-statement) addresses the same zero-location problem through the [[windowed-landau-criterion|window criterion for prime sums]].
+Li's criterion writes the Riemann Hypothesis as the positivity of a sequence of numbers determined by the zeros. The proof explained in this book does not use this criterion; this page gives an equivalent form of the Riemann Hypothesis written as sums over the zeros.
 
 ## Sources
 

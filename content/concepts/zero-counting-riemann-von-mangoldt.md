@@ -55,11 +55,11 @@ S(T) & -0.565 & 0.577 & -0.002 & 0.384
 
 \(N(T)\) 的公式是关于零点的许多论证的基本输入。由推论，\(\prod_\rho(1-s/\rho)\) 不绝对收敛，所以 \(\xi\) 的乘积展开要带收敛因子 \(e^{s/\rho}\) 或把共轭零点配对（[[hadamard-product]]）；它也给出截断[[explicit-formula]]中零点和的大小，例如在[[riemann-hypothesis]]下 \(\sum_{|\gamma|\le T}|\rho|^{-1}=O(\log^2T)\)，由此得到 \(\psi(x)=x+O(\sqrt x\log^2x)\)。数值验证中，Hardy 函数的变号数出临界线上的零点，而 \(N(T)\) 的公式与 \(S(T)\) 的平均性质用来确认带中零点的总数，两者相等就证明了这一高度以下的零点都在线上（[[numerical-verification-rh]]）。零点的间距按 \(\frac{\log(T/2\pi)}{2\pi}\) 归一化后才能比较统计规律（[[pair-correlation-random-matrices]]），零密度估计则计数 \(\beta\ge\sigma\) 的零点，并与 \(N(T)\) 相比（[[zero-density-estimates]]）。在 RH 下，\(S(T)=O(\log T/\log\log T)\)。
 
-对模 \(q\) 的本原特征 \(\chi\)，同样的方法给出 \(|\gamma|\le T\) 的零点个数 \(\frac T\pi\log\frac{qT}{2\pi}-\frac T\pi+O(\log qT)\)，以及局部的计数：满足 \(|\gamma-t|\le1\) 的零点有 \(O(\log(q(|t|+2)))\) 个。讲宿主域与辅助素数的各章选取[辅助素数对](#/book/h-primes)时用到的正是这一局部计数：在零点自由方盒（[[good-pair-of-primes]]）的假设下，它与截断显式公式一起给出 \(\psi(u,\chi)\) 的界。证明路线的解析框架本身不用零点计数，[[windowed-landau-criterion]]只用 Mellin 变换的极点。
+对模 \(q\) 的本原特征 \(\chi\)，同样的方法给出 \(|\gamma|\le T\) 的零点个数 \(\frac T\pi\log\frac{qT}{2\pi}-\frac T\pi+O(\log qT)\)，以及局部的计数：满足 \(|\gamma-t|\le1\) 的零点有 \(O(\log(q(|t|+2)))\) 个。代码不数零点。[[choice-of-d]] 计数的是使某个扭在给定矩形中有零点的素数 \(d\)，它由 theta 级数的均值与三线定理得到，不用零点计数公式；单侧判据只用素数余项的变换的极点（[[one-sided-criterion]]）。本书对 [[existence-of-data]] 的定理 3（对数窗口中的素数）的证明经由 [[siegel-walfisz|Siegel–Walfisz 定理]]用到上面的局部计数：后者的证明用它界定截断显式公式中的零点和；代码则用 Newman 的围道方法证明这条定理。
 
 ## 出处
 
 - Riemann（1859）陈述了这一公式；von Mangoldt（1895、1905）给出证明。
 - Titchmarsh 1986；Davenport 2000；Edwards 1974：\(N(T)\)、\(S(T)\) 与 Dirichlet L 函数的零点计数。
-- paper-adriazola-route §8.1 (C4)（零点的局部计数与截断显式公式）、Lemma 8.1（零点自由方盒下的界）。
+- Lean，commit `72fead10`：代码中没有计数零点的声明；[[existence-of-data]] 的定理 3 是 `New.exists_prime_modEq_one_log_mem`（`Lib/Analytic/Primes.lean`），用 Newman 的方法证明。
 - 表中的数值与 \(N(900)\) 用 mpmath 计算；\(N(1000)=649\) 见计算一栏。

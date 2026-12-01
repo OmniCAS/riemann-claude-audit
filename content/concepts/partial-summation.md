@@ -66,11 +66,7 @@ Mertens 的第二个估计由第一个推出。取 \(a_p=\log p/p\)、\(f(t)=1/\
 
 在素数分布的理论中，分部求和是在不同权重之间换算的标准工具：\(\pi\) 与 \(\theta\)、\(\psi\) 与 \(\sum\Lambda(n)/n\)、截断和与光滑和，误差项都随之换算。黎曼猜想的几种等价形式（[[rh-and-prime-error]]）之间的换算也是如此。
 
-在证明路线里，[[smoothed-chebyshev-functions]] \(G\) 就是实例 2 的斜坡和减去主项；在整数之间 \(G'(x)=\sum_{n\le x}\Lambda(n)/n-\log x+\gamma\)，由 Mertens 估计有界，所以 \(G\) 满足 Lipschitz 界，这一点在[[windowed-landau-criterion]]中用到。选取辅助素数时（[宿主域与辅助素数](#/book/part-host)），尾项与 \(L'/L(1,\chi)\) 的估计建立在实例 3 一类的恒等式上（[[tail-and-log-derivative]]）：对 \(\widehat G_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n)(x/n-1)+\frac{L'}{L}(1,\chi)\,x\)，有
-\[
-\widehat G_\chi(x)=-x\int_x^\infty\frac{\psi(u,\chi)}{u^2}\,du ,\qquad G(x)=-x\int_x^\infty\frac{\psi(u)-u}{u^2}\,du .
-\]
-带相对误差的算术级数素数定理（[[dev-pnt-relative-error]]）也可以由 Gallagher 型的素数定理（[[gallagher-pnt-progressions]]）经分部求和得到。
+主线在三处用分部求和。[[one-sided-criterion]] 的引理 5 用它把 \(\lambda_q\) 的 Dirichlet 级数写成部分和的积分：对 \(r\in\{0,1\}\)，\(A_r(y)=y^{-r}\sum_{n\le y}\lambda_q(n)n^{r-1}\) 满足 \(D(s)=(s+r-1)\int_1^\infty A_r(y)y^{-s}\,dy\)，素数余项的变换由此得到。余项本身是实例 2 的形状：\(\sum_{n\le x}\lambda_q(n)\bigl(\frac1n-\frac1x\bigr)=\int_1^x\bigl(\sum_{n\le t}\lambda_q(n)\bigr)t^{-2}\,dt\)，所以它是计数误差的积分，因而缓变（[[chebyshev-functions]]，[[one-sided-bound]]）。[[choice-of-d]] 的定理 1 用它从坏素数的个数 \(O(X^{1-\delta/2})\) 推出 \(\sum p^{-\sigma}\) 在坏素数上对 \(\sigma=1-\delta/4\) 收敛，与 Dirichlet 定理矛盾。
 
 ## 常见误区
 
@@ -79,4 +75,5 @@ Mertens 的第二个估计由第一个推出。取 \(a_p=\log p/p\)、\(f(t)=1/\
 ## 出处
 
 - Apostol 1976；Montgomery–Vaughan 2007：Abel 求和与它的标准应用。
-- paper-adriazola-route §2.1，式 (2.7)（\(G\) 的 Lipschitz 界）；§8.1 关于 (C7) 的说明；§8.2 Lemma 8.2 的 (8.1)–(8.3)。
+- Liu，*The Rhythm of Primes*，引理 4.5（第 17 页），定理 5.6（第 20 页），引理 6.1（第 22 页）。
+- Lean，commit `72fead10`：`New.LSeries_lambdaKResidueClass`（`New/Reduction/Zeros/PrimeError.lean`）；`New.primeRemainder_eq_integral_countError_sub`（`New/Reduction/Zeros/PrimeNumberTheorem.lean`）；`New.exists_entireL_quadTwist_ne_zero`（`Lib/Analytic/QuadraticTwist.lean`，用 Mathlib 的 `LSeriesSummable_of_sum_norm_bigO`）。

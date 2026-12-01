@@ -29,11 +29,15 @@
 
 ## 证明
 
-第一步，类平均 (KLF)。这就是 [[main-term-cancellation]] 上命题 2 证明中的计算；那里对素数 \(d\)、\(w=2\) 写出，但计算并不依赖这个选择。约化型满足 \(ax^2-bxy+cy^2=a|x+y\tau_Q|^2\)，且 \(ay_Q=\frac{\sqrt D}2\)；约化型与理想类一一对应，一个类的型的非零值把逆类中的每个整理想数了 \(w\) 次。于是
+第一步，类平均 (KLF)。约化型满足 \(ax^2-bxy+cy^2=a|x+y\tau_Q|^2\)，且 \(ay_Q=\frac{\sqrt D}2\)；约化型与理想类一一对应，一个类的型的非零值把逆类中的每个整理想数了 \(w\) 次。于是
 \[
 \zeta_K(s)=\frac1w\sum_Q\ \sum_{(x,y)\ne(0,0)}\bigl(ax^2-bxy+cy^2\bigr)^{-s}=\frac1w\Bigl(\frac2{\sqrt D}\Bigr)^{s}\sum_QE(\tau_Q,s),\qquad E(\tau,s)=\sum_{(m,n)\ne(0,0)}\frac{(\operatorname{Im}\tau)^s}{|m\tau+n|^{2s}} .
 \]
-Kronecker 第一极限公式给出 \(E(\tau,s)=\frac\pi{s-1}+2\pi\bigl(\gamma-\log2-\log(\sqrt{\operatorname{Im}\tau}\,|\eta(\tau)|^2)\bigr)+O(s-1)\)，而 \(\zeta(s)L(s,\chi)=\frac{L(1,\chi)}{s-1}+\gamma L(1,\chi)+L'(1,\chi)+O(s-1)\)。比较留数得类数公式 \(L(1,\chi)=\frac{2\pi h}{w\sqrt D}\)。常数项带着同一个因子 \(\frac1w\frac2{\sqrt D}\)，除以 \(L(1,\chi)\) 之后 \(w\) 消失，余下的比较与 [[main-term-cancellation]] 上逐字相同，得到 (KLF)。
+Kronecker 第一极限公式给出 \(E(\tau,s)=\frac\pi{s-1}+2\pi\bigl(\gamma-\log2-\log(\sqrt{\operatorname{Im}\tau}\,|\eta(\tau)|^2)\bigr)+O(s-1)\)，而 \(\zeta(s)L(s,\chi)=\frac{L(1,\chi)}{s-1}+\gamma L(1,\chi)+L'(1,\chi)+O(s-1)\)。比较留数得类数公式 \(L(1,\chi)=\frac{2\pi h}{w\sqrt D}\)。再比较常数项。由 \(\bigl(\frac2{\sqrt D}\bigr)^s=\frac2{\sqrt D}\bigl(1+(s-1)\log\frac2{\sqrt D}+\cdots\bigr)\)，左边的常数项是 \(\frac1w\frac2{\sqrt D}\bigl(h\pi\log\frac2{\sqrt D}+2\pi\sum_Q(\gamma-\log2-\log(\sqrt{y_Q}|\eta(\tau_Q)|^2))\bigr)\)；除以 \(L(1,\chi)=\frac1w\frac2{\sqrt D}h\pi\)，\(w\) 消失，得到
+\[
+\log\frac2{\sqrt D}+2\gamma-2\log2-\frac1h\sum_Q\log\bigl(y_Q|\eta(\tau_Q)|^4\bigr)=\gamma+\frac{L'}L(1,\chi).
+\]
+两边加上 \(\log4\pi\) 再移项，就是 (KLF)。
 
 第二步，Lerch 公式与 (L)。对 \(a>0\)，记 \(\zeta(s,a)=\sum_{n\ge0}(n+a)^{-s}\) 为 Hurwitz zeta 函数（[[hurwitz-zeta]]）。
 
@@ -67,11 +71,15 @@ L(0,\chi)=-\frac1D\sum_{m=1}^{D-1}m\chi(m),\qquad L'(0,\chi)=-\log D\cdot L(0,\c
 
 ## 在本问题中的作用
 
-这个公式用 \(\Gamma\) 在有理点处的值表出 CM 椭圆曲线周期的超越部分。它的对数形式 (KLF) 含有 \(-\frac{L'}L(1,\chi)\)，证明路线用的正是这个形式：大小一侧的常数 \(\log\Omega\) 是 (KLF) 中的类平均，再按宿主域的根判别式修正（[[cm-mean-period]]），其中的 \(\frac{L'}L(1,\chi)\) 与[[inert-prime-identity|惰性素数恒等式]]中的同一项相消（[[main-term-cancellation]]）。代码对路线所用的判别式证明了类平均 (KLF)；用 \(\Gamma\) 值的表示 (L) 是经典的，路线用不到。
+这个公式用 \(\Gamma\) 在有理点处的值表出 CM 椭圆曲线周期的超越部分。主线只用它的对数形式 (KLF)，不用 \(\Gamma\) 值的表示 (L)，并且只对 \(D=d\) 证明，\(d\equiv7\pmod8\) 是素数（于是 \(w=2\)，\(2\) 在 \(K\) 中分裂）；其中的 Kronecker 极限公式也只在实的 \(s\to1^+\) 上证明。读法是关于 CM 格面积的：设 CM 格 \(\mathcal E_0\) 的格是 \(\Omega_0\mathcal O_K\)，则有一个在每个 \(p\) 进位处都是单位的数 \(u\)，使得对 \(K\) 上的每个自同构 \(\sigma\)，
+\[
+\operatorname{area}(\mathcal E_0^\sigma)\,|\sigma(u)|^2=\pi e^{c_K}\,\frac{2\pi}{\sqrt d},\qquad c_K=\gamma-\operatorname{Re}\frac{L'}L(1,\chi).
+\]
+共轭格跑遍理想类（[[main-theorem-cm]]），由同源的整性得到 \(u\)，它的各个共轭把各个共轭格同时放缩到 (KLF) 给出的平均面积。由此，theta 函数 Taylor 级数的尺度的模平方是 \(\Omega^{-1}\)，\(\Omega=e^{c_K}\cdot2\pi/\operatorname{rd}_E\)（[[cm-mean-period]]、[[tight-frames]]），每个 \(j\) 阶导数被记的大小是 \(\log j!+j\log(M/\Omega)\)。\(\Omega\) 中的 \(\frac{L'}L(1,\chi)\) 也出现在素数余项 \(R_1\) 的常数 \(c_1\) 中：\(\log(M/\Omega)=1+c_1+\log(M\operatorname{rd}_E/2\pi)\)，所以它在主量中消去（[[total-remainder]]）。
 
 ## 出处
 
 - Chowla–Selberg 1967，§12（类和及其用 \(\Gamma\) 值的表示）；Whittaker–Watson 1927（Hurwitz zeta 函数与它在 \(0\) 处导数的 Lerch 公式）；Siegel 1961、Lang 1987（Kronecker 极限公式）；Weil 1976（用 Eisenstein 级数的语言）；Gross 1978、Schappacher 1988（CM 阿贝尔簇的周期，即推论）；Davenport 2000（函数方程与二次 Gauss 和的符号）。
-- paper-jaswal-zenodo §4.1（归档经由 Kronecker 第一极限公式证明类平均；用 \(\Gamma\) 值的表示没有证明），Table 3 第 9 步。
-- alpoge-lean-archive：`Development/AbelianVarietyTheory/Proofs/DivisorProofs/ClassMeanLogNormDiscChowlaSelbergStatement.lean`（`classMean_log_norm_disc_chowlaSelberg`）。
+- Lean（提交 `72fead10`）：`Lib/CM/KroneckerLimit.lean`（`New.kronecker_limit`：实的 \(s\to1^+\)）；`Lib/CM/ChowlaSelberg.lean`（`New.CMLattice.sum_kronecker_terms`：对理想类求和的 Kronecker 极限公式；`New.CMLattice.chowla_selberg`）；`Lib/General/NumberTheory/ImaginaryQuadraticField.lean`（`New.chowlaSelbergConst`：\(c_K\)）；`New/Derivatives/Vacuum/Scale.lean`（`New.Parameters.norm_jetScale_sq`）。
+- Liu，*The Rhythm of Primes*，附录 B.9，定理 B.21，第 466 页；§13.2，命题 13.1，第 60 页。
 - 数值：用 mpmath 算到 40 位，方法见[计算一栏](#/computations?at=chowla-selberg)。

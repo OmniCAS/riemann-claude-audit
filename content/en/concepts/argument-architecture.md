@@ -10,7 +10,7 @@ For \(N=1\) this says that \(\zeta\) has no zero with \(\operatorname{Re}s>\tfra
 \[
 R_{q_0}(x)=\sum_{\substack{n\le x\\ n\equiv1\,(q_0)}}\Lambda(n)\bigl(1-\chi_d(n)\bigr)\Bigl(\frac1n-\frac1x\Bigr)-\frac{\log x}{\varphi(q_0)}-c ,
 \]
-with \(c\) the constant for which \(R_{q_0}(x)\to0\). The sum runs over odd powers of primes inert in \(K\) and powers of \(d\). If \(R_{q_0}(x)\le x^{\beta-1}\) for all large \(x\), for every prime \(d\) of the class, then no \(L(s,\psi)\), \(\psi\) modulo \(q_0\), vanishes in \(\operatorname{Re}s>\beta\) ([[one-sided-criterion]]). The proof is Landau's lemma: the transform of \(R_{q_0}\) has poles at the zeros, and a bound from one side excludes them if the residues at real points have the right sign. The zeros of the \(L(s,\psi)\) do; the zeros of the twists \(L(s,\psi\chi_d)\) enter with the wrong sign, and are avoided by choosing \(d\), after the point \(s\), by a zero-density count ([[choice-of-d]]). No hypothesis on real zeros is needed.
+with \(c\) the constant for which \(R_{q_0}(x)\to0\). The sum runs over odd powers of primes inert in \(K\) and powers of \(d\). If \(R_{q_0}(x)\le x^{\beta-1}\) for all large \(x\), for every prime \(d\) of the class, then no \(L(s,\psi)\), \(\psi\) modulo \(q_0\), vanishes in \(\operatorname{Re}s>\beta\) ([[one-sided-criterion]]); taking \(q_0=18480N\) covers every character modulo \(N\). The proof is Landau's lemma: the transform of \(R_{q_0}\) has poles at the zeros, and a bound from one side excludes them if the residues at real points have the right sign. The zeros of the \(L(s,\psi)\) do; the zeros of the twists \(L(s,\psi\chi_d)\) enter with the wrong sign, and are avoided by choosing \(d\), after the point \(s\), by a zero-density count ([[choice-of-d]]). No hypothesis on real zeros is needed.
 
 **2. What has to be proved.** For every \(\varepsilon>0\), \(R_{q_0}(x)\le x^{-1/2+\varepsilon}\) for all large \(x\). Everything from here on is about this inequality, for one fixed \(d\) and one large integer \(x\).
 
@@ -26,7 +26,7 @@ s_{\mathrm{fin}}(y,\tau)=\sum_{\nu\le a}\Lambda(\nu)\bigl(1-\chi_d(\nu)\bigr)\Bi
 \]
 which is the sum of Step 1 with the cut-off encoded in the weights \(\kappa\) ([[derivative-count]]). The rounding happens once for each prime, not once for each prime power as in a factorial; this is what lets the count be exact to leading order.
 
-**5. One determinant, bounded from both sides.** The vectors are the images of automorphic forms on a definite unitary group, the *target forms*, under a chain of \(m\) theta lifts. Write \(h\) for the *main amount*, the total size that divisibility does not repay, and \(\mathrm{rem}\) for the sum of the prime sums at certain places minus its expected value. Three theorems are proved.
+**5. One determinant, bounded from both sides.** The vectors are the images of automorphic forms on an indefinite unitary group \(U(Y_0)\), the *target forms*, under a chain of \(m\) theta lifts; their integrality is read on the definite group at the end of the chain ([[target-lattice]]). Write \(h\) for the *main amount*, the total size that divisibility does not repay, and \(\mathrm{rem}\) for the sum of the prime sums at certain places minus its expected value. Three theorems are proved.
 
 - **A (short forms).** There are integral forms whose lifts have squared norm at most \(\exp(h-m\,\mathrm{rem}+\text{error})\), and families of them have small index.
 - **B (enough forms).** Translates of these forms span all but a fraction \(4/b^2\) of the target.
@@ -38,22 +38,22 @@ m\cdot\mathrm{rem}\le f\,a\,\log^5b
 \]
 ([[main-inequality]]). The main amount is at least \(x^4fa\) and is never evaluated.
 
-**6. The exponent \(\tfrac12\).** The weights \(\kappa\) are arranged so that \(\mathrm{rem}=a\,\#\Phi_b\,\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)+a\,\#\Phi_a\,R_1(x_1)\), with a second cut-off \(x_1\) so large that the prime number theorem makes the terms at \(x_1\) negligible. Dividing the main inequality by \(m\) gives \(R_{q_0}(x)\le\varphi(q_0)\log^6b/m+\cdots\). The data have \(m\ge\sqrt x\) and \(\log b\le2x^{\varepsilon}\), so
+**6. The exponent \(\tfrac12\).** The weights \(\kappa\) are arranged so that \(\mathrm{rem}=a\,\#\Phi_b\,\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)+a\,\#\Phi_a\,R_1(x_1)\), with a second cut-off \(x_1\) so large that the prime number theorem makes the terms at \(x_1\) negligible. Dividing the main inequality by \(m\) gives \(R_{q_0}(x)\le\varphi(q_0)\log^6b/m+\cdots\). The data have \(m\ge\sqrt x\) and \(\log b\le2x^{\eta}\), so
 \[
-R_{q_0}(x)\le\bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\varepsilon}
+R_{q_0}(x)\le\bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\eta}
 \]
-([[one-sided-bound]]); since \(\varepsilon\) is arbitrary, this gives the inequality of step 2. The remainder is gained once for each of the \(m\) lifts; that is the role of the chain.
+([[one-sided-bound]]); taking \(7\eta\le\varepsilon\), this gives the inequality of step 2. The remainder is gained once for each of the \(m\) lifts; that is the role of the chain.
 
 ## The sizes
 
-All quantities depend on the large integer \(x\) and on \(\varepsilon\).
+All quantities depend on the large integer \(x\) and on the small parameter \(\eta>0\) of the data.
 
 | quantity | role | size |
 |---|---|---|
 | \(m\) | number of theta lifts | between \(\sqrt x\) and \(2\sqrt x\) |
 | \(r\), \(k\) | ranks of the hermitian spaces | \(x^5\le r\le3x^5\), \(r/2\le k\le r\) |
-| \(x_1\) | second cut-off | \(\lfloor\exp(x^{\varepsilon/6})\rfloor\), so \(x^{10^6}\le x_1\) |
-| \(b\) | weight at the \(b\)-places | \(x^{\varepsilon}\le\log b\le x^{\varepsilon}+1\), and \(x_1^{10^6}\le b\) |
+| \(x_1\) | second cut-off | \(\lfloor\exp(x^{\eta/6})\rfloor\), so \(x^{10^6}\le x_1\) |
+| \(b\) | weight at the \(b\)-places | \(x^{\eta}\le\log b\le x^{\eta}+1\), and \(x_1^{10^6}\le b\) |
 | \(a=xb\) | order of differentiation | |
 | \(f\) | number of infinite places of the field \(E=K(\zeta)\) | at least \(x^{11}\) |
 | \(M\), \(N\) | levels | \(b^{20}\le M\le b^{22}\); \(m\log b\le\log N\le30\,m\log b\) |
@@ -62,10 +62,13 @@ All quantities depend on the large integer \(x\) and on \(\varepsilon\).
 
 ## Where each step is proved
 
+Which statement of these steps uses which is drawn, statement by statement, in the [statement graph](#/statement-graph).
+
 | step | chapters | written account in this book |
 |---|---|---|
-| 1 | [the reduction](#/book/part-reduction) | complete proof of the criterion; the zero-density count in outline |
+| 1 | [the reduction](#/book/part-reduction) | complete proofs of the criterion and of the choice of \(d\), including the zero-density count |
 | 2, 5 (the deduction), 6 | [lattices and the main inequality](#/book/part-lattices) | complete proofs, given Theorems A, B, C and the existence of the data |
+| 3 | [size against divisibility](#/book/g-size) (Chapter 12), [twisted lattices](#/book/l-twisted) (Chapter 21) | complete proofs: the Gram determinant bounded from both sides ([[gram-determinant-squeeze]]) and its extension with a twist for each prime ([[twist-for-each-prime]]) |
 | 4 | [derivatives of theta functions](#/book/part-derivatives) | see the chapters |
 | Theorem A | [the upper bound](#/book/part-upper) | see the chapters |
 | Theorem B | [the spanning theorem](#/book/part-spanning) | see the chapters |

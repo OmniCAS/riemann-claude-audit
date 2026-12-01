@@ -35,11 +35,10 @@
 
 ## 在本问题中的作用
 
-这是[[frame-theorem|框架定理]]的语言：它的假设就是一个复位处的上述两个界，命题 2 是它证明中的线性代数；代码把它写成单独的引理，用的是 \(\eta\) 而不是 \(2\eta\)。这两个界由 Theorem S 及其命题给出（[[near-orthogonality-theorem-s]]），\(e\) 至多 \(\exp(-2x^{\varepsilon/8})\)，\(\eta\) 与 \(x\) 的一个负幂同量级。与例子中一样，不同词的映射并不近乎正交，因为它们的维数之和远大于目标的维数；被控制的是每一块 \(B_u^*B_{u'}\) 与迹比。
+主线的张成定理（定理 B）用的是这一页的语言，但结论的形式不同。设有限群 \(\Gamma\) 酉地作用在目标空间 \(T\) 上，\(T_0\) 是一个稳定子空间，\(\mathrm{pr}_0\) 是到它的正交投影，\(B\colon S\to T\) 是规范化的 Poincaré 映射。平移族 \(\{sB\}_{s\in\Gamma}\) 的框架算子是 \(Q=\sum_s sBB^*s^{-1}\)，并且 \(\operatorname{tr}Q=\#\Gamma\,\|B\|_{\mathrm{HS}}^2\)，\(\operatorname{tr}(Q^2)=\#\Gamma\sum_s\|B^*sB\|_{\mathrm{HS}}^2\)。定理 B 的一个输入是二阶矩的界 \(\dim T_0\cdot\sum_s\|B^*sB\|_{\mathrm{HS}}^2\le\#\Gamma(1+\varepsilon)(\dim S)^2\)；当 \(\|B\|_{\mathrm{HS}}^2=\dim S\) 时，它就是迹比条件 \(\operatorname{tr}(Q^2)\le(1+\varepsilon)(\operatorname{tr}Q)^2/\dim T_0\)，即二阶矩几乎小到引理 1 的 Cauchy–Schwarz 下界所允许的程度（[[second-moment]]）。另一个输入是均方意义下的近等距：对每个子空间 \(U\subseteq S\)，\(\|\mathrm{pr}_0B\,\mathrm{pr}_U\|_{\mathrm{HS}}^2\ge\dim U-\varepsilon\dim S\)，它代替了这里对 Gram 块的条件 \(e\)（[[near-isometry]]）。由这两条推出的不是命题 2，而是：对 \(T_0\) 中每个维数为 \(\alpha\dim T_0\) 的子空间 \(F\)，某个 \(\mathrm{pr}_0sB\) 下 \(F\) 的原像维数至多 \(\bigl(\tfrac{1+\alpha}2+\tfrac32\varepsilon\bigr)\dim S\)；再贪婪地选取，个数满足 \(\#\Sigma\cdot\dim S\le\tfrac52\bigl(1+\log\tfrac1{16\varepsilon}\bigr)\dim T_0\) 的一组平移的像张成维数至少 \((1-16\varepsilon)\dim T_0\) 的子空间（[[few-translates-fill]]、[[proof-of-theorem-b]]）。命题 2 本身主线不用。
 
 ## 出处
 
-- Christensen 2016、Casazza–Kutyniok 2013（有限框架、紧框架、框架算子）；Bhatia 1997（Hilbert–Schmidt 范数）。
-- paper-rubinstein-zeta Part II §6.9，式 (II.47)–(II.49)（秩引理，陈述中是 \(2\eta\)，证明给出 \(\eta\)）；§III.8，Lemma T1 与 Remark (1)（块并不小，像也不近乎正交）。
-- paper-adriazola-route §4.6（框架定理的两个假设）。
-- alpoge-lean-archive：`Formalism/HarderNarasimhan/StatementFrameF.lean`（`FrameLA1`）；`Formalism/HarderNarasimhan/HarderNarasimhanProofs/FrameLinearAlgebraFirst.lean`（`frame_linear_algebra_first`）。
+- Christensen 2016、Casazza–Kutyniok 2013（有限框架、紧框架、框架算子）；Benedetto–Fickus 2003（有限规范紧框架与框架势）；Bhatia 1997（Hilbert–Schmidt 范数）；Welch 1974（由二阶矩得到秩的界）。
+- Lean（提交 `72fead10`）：`New/Spanning/SecondMoment/FewTranslates.lean`（`New.hilbertSchmidtNorm`、`New.IsNearIsometry`、`New.isSpread_of_second_moment`、`New.IsSpread.exists_few_le_finrank_iSup_range`）；`New/Spanning/SecondMoment/SpanningTheorem.lean`（`New.Data.isNearIsometry_e₀_comp_scaledPoincare`、`New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le`、`New.Data.isSpread_goodPoincare`）。
+- Liu，*The Rhythm of Primes*，§22.1，引理 22.1、定理 22.2 与 22.3，第 156–157 页；§22.2，定理 22.6，第 159 页。

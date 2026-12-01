@@ -34,10 +34,11 @@ Tate 曲线。设 \(E/F\) 有分裂乘法约化。Tate 一致化给出正合列 
 
 ## 在本问题中的作用
 
-弱局部–整体陈述 (LG) 在 \(w\nmid\ell\) 的位处比较的，正是 \(\mathrm{WD}(r|_{G_{E_w}})\) 的 Frobenius 半单化与局部分量的参数（[[weak-local-global-lg]]）。它的比较条件全用这一页的语言写出：Weil 群的像是交换的且 \(N=0\)；或者表示是驯的，\(N=0\)，并且驯生成元的重特征值都是 \(q-1\) 次单位根（“无平方”条件）。驯表示特征值的 Frobenius 轨道结构也是部分局部 Langlands 陈述中型律的形状（[[partial-llc]]、[[local-langlands-gln]]）。在 \(w\mid\ell\) 的位处，WD 表示由 Fontaine 的 \(D_{\mathrm{pst}}\) 给出（[[de-rham-crystalline-semistable]]）。代码把 \(\ell\) 进表示在 \(w\nmid\ell\) 处的 WD 表示定义为上面那个 WD 表示的 Frobenius 半单化，在不存在时取一个约定值；由单值定理，这个约定值不会出现 {{status:statement}}。
+主线不构造 Weil–Deligne 表示，也不用单值定理。它的局部条件写成“一个多项式零化某个元素”：在分裂位处，Hecke 多项式零化几何 Frobenius；对 pro-\(p\) Iwahori 特征向量，多项式 \(\prod_i(X-\iota\xi_i(x))\) 零化分解群中在剩余域上作用为 \(q^k\) 次幂之逆的元素；对带标签的形式，由标签的驯特征作成的多项式零化惯性中的每个元素（[[galois-reps-definite-unitary]]、[[lift-settings]]）。在 \(\ell\) 上方，Weil–Deligne 表示的 Frobenius 换成周期环上的一个线性 Frobenius 算子（[[de-rham-crystalline-semistable]]）。这一页中主线真正用到的是驯惯性的部分：映射 \(t\)、关系 \(t(\phi\sigma\phi^{-1})=t(\sigma)^q\)，以及驯表示的惯性特征值构成 Frobenius 轨道。标签是剩余域上的多项式，它在选定位处给出的正是这样的驯惯性作用：惯性元把一致化元的 \(q^f-1\) 次根乘以一个单位根，惯性经由标签的根所对应的驯特征作用，这些根在 \(q\) 次幂下相互置换（[[conjugate-self-dual]]）。
 
 ## 出处
 
 - Grothendieck 的单值定理：Serre–Tate 1968（附录）；Weil–Deligne 表示与 Frobenius 半单化：Deligne 1973；Tate 1979（Corvallis 文集）；归一化与 \(\mathrm{Sp}(n)\)：Taylor–Yoshida 2007。
 - 局部类域论的归一化：Tate 1979。
-- alpoge-lean-archive：`src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/WeilDeligneParamMonodromyEqZeroIff.lean`（`wdOf`、`IsWDOf`：经单值定理得到的 WD 表示取 Frobenius 半单化，不存在时取约定值）；`src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/CharpolyEqOfIsNilpotentSub.lean`（`IsFrobSS`）；`src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TypeConditions/WeightsConjAlt.lean`（`Tor`、`Sqf`：交换像与“无平方”条件）。
+- Lean（提交 `72fead10`）：`Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean`（`New.GaloisRep.Attached.local_global_of_eigencharacter`）；`Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean`（`New.GaloisRep.IsTameExponent`、`New.GaloisRep.IsLabelledAt`、`New.GaloisRep.Attached.isLabelledAt`：驯惯性经由标签的根作用）；`Lib/PadicHodge/Crystalline/Basic.lean`（`New.Period.linearFrob`：代替 Weil–Deligne 表示的线性 Frobenius）。
+- Liu，*The Rhythm of Primes*，附录 B.23，定理 B.36 (b)(c)，第 480 页；§37.1，第 361 页。

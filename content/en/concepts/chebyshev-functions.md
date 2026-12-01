@@ -59,19 +59,16 @@ Sieving the prime powers and adding up gives
 
 The prime number theorem is \(\psi(x)\sim x\) ([[prime-number-theorem]]); the Riemann Hypothesis is equivalent to \(\psi(x)=x+O(x^{1/2+\varepsilon})\) ([[rh-and-prime-error]]), with explicit constants in [[schoenfeld-bounds]]. The error \(\psi(x)-x\) is controlled by the zeros; this is the content of the [[explicit-formula]].
 
-The proof route uses the version integrated once. By partial summation \(\sum_{n\le x}\Lambda(n)(x/n-1)=x\int_1^x\psi(t)t^{-2}\,dt\), so the function \(G\) of the [[smoothed-chebyshev-functions]] can be written
-\[
-G(x)=x\int_1^x\frac{\psi(t)-t}{t^2}\,dt+(1+\gamma)x .
-\]
-Chebyshev's estimate \(\psi(x)=O(x)\), together with Mertens' estimate, gives \(|G(x)|\le Bx\), one of the hypotheses of the [[windowed-landau-criterion]]. In the choice of the auxiliary primes ([the chapters on host fields and auxiliary primes](#/book/part-host)) Chebyshev's upper bound \(\psi(u)\le c_0u\) is one of the classical inputs; Part II of the proof route recovers the lower bound of Proposition 2 from the determinant of the Hilbert matrix, as the simplest model of "integer against size" ([[chebyshev-erdos-divisibility]]).
+The main line uses Chebyshev's upper bound \(\psi(z)\le(\log4+4)z\le6z\). The prime remainder is an integral of the counting error \(\mathcal E_q(t)=\sum_{n\le t}\lambda_q(n)-t/\varphi(q)\) ([[partial-summation]]), and \(0\le\lambda_q(n)\le2\Lambda(n)\) together with this bound gives \(|\mathcal E_q(t)|\le13t\); hence \(|R_q(z)-R_q(y)|\le13(z-y)/y\) for \(1\le y\le z\), that is, the remainder varies slowly. The prime number theorem for the remainders needs this: the Tauberian theorem reads a pointwise bound off the transform only for slowly varying functions ([[one-sided-bound]], Theorem 4).
 
 ## Common pitfalls
 
-\(\psi(x)-x\) is not \(O(\sqrt x)\): under the Riemann Hypothesis it is \(O(\sqrt x\log^2x)\), while unconditionally it is infinitely often larger than \(c\sqrt x\log\log\log x\) and infinitely often smaller than its negative; this is Littlewood's theorem. In the table it is positive at \(10^4\) and negative at \(10^6\); a few values show no preferred side. When comparing error terms, say whether \(\psi\) or \(\theta\) is meant. In the proof route \(\psi\) also denotes a Dirichlet character; the context tells which.
+\(\psi(x)-x\) is not \(O(\sqrt x)\): under the Riemann Hypothesis it is \(O(\sqrt x\log^2x)\), while unconditionally it is infinitely often larger than \(c\sqrt x\log\log\log x\) and infinitely often smaller than its negative; this is Littlewood's theorem. In the table it is positive at \(10^4\) and negative at \(10^6\); a few values show no preferred side. When comparing error terms, say whether \(\psi\) or \(\theta\) is meant. In the one-sided criterion \(\psi\) also denotes a Dirichlet character modulo \(q\) ([[one-sided-criterion]]); the context tells which.
 
 ## Sources
 
 - Davenport 2000: Chebyshev's functions, Chebyshev's bounds, equivalent forms of the prime number theorem.
 - Ingham 1932: the oscillation of \(\psi(x)-x\) and Littlewood's theorem.
-- paper-adriazola-route §2.1 (the four classical facts used, and (2.6)); §3.3 (the determinant of the Hilbert matrix and Chebyshev's lower bound); §8.1, (C1).
+- Liu, *The Rhythm of Primes*, Lemma 6.1 and Corollary 6.2 (p. 22).
+- Lean, commit `72fead10`: `New.sum_Icc_vonMangoldt_le_six_mul`, `New.abs_countError_le`, `New.primeRemainder_eq_integral_countError_sub`, `New.abs_primeRemainder_sub_le` (`New/Reduction/Zeros/PrimeNumberTheorem.lean`); Mathlib's `Chebyshev.psi_le_const_mul_self`.
 - The values in the table are computed by sieving and adding up directly.

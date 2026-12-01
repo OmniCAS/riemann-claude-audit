@@ -45,9 +45,11 @@ Counting directly: the cubes modulo \(7\) are \(0,1,6\), so only \(x^3+y^3=0+1\)
 
 ## Role in this problem
 
-The choice of auxiliary primes in the proof route uses a different kind of sum, which should not be confused with Jacobi sums. There one estimates sums of Legendre symbols over a set of candidate primes, \(\sum_{q\in P}(s/q)\), where \(P\) consists of the primes \(q\equiv3\pmod8\) in an interval. By reciprocity, for squarefree \(s>1\) the function \(q\mapsto(s/q)\) agrees on these primes with a non-principal real character ([[legendre-jacobi-symbol]]), so this is a sum of a character over primes, governed by the zeros of the corresponding \(L\)-function. In the prescribed range of conductors, these sums are much smaller than \(|P|\) except for the \(s\) attached to at most one exceptional real character; the exception comes from the Landau–Page theorem ([[jacobi-sums-over-primes]], [[exceptional-zero-landau-page]]). The \(J(\chi_1,\chi_2)\) of this page, by contrast, is a sum over all elements of a finite field, and its size is determined exactly by an algebraic identity.
-
-On the other hand, Jacobi and Gauss sums over finite fields are the model behind the ideas of the route. Stepanov's method gives an elementary proof of the Riemann Hypothesis for curves that does not rely on these identities; the starting point of the route is to transfer this mechanism to the integers ([[stepanov-method]], [[weil-bound-character-sums]]).
+Jacobi sums are the simplest case of the Riemann Hypothesis over finite fields proved by an identity: for Fermat curves the Frobenius eigenvalues are Jacobi sums, and \(|J|=\sqrt q\) is the critical-line statement ([[hasse-weil-bound]]). The model that the main line takes from finite fields is a different one, [[stepanov-method|Stepanov's method]], which proves the square-root bound for \(y^2=f(x)\) by counting the zeros of one auxiliary polynomial. Jacobi sums themselves occur in the main line only as products: for a character \(\chi\) of \(\mathbb F_p^\times\) with \(\chi^k\ne\mathbf 1\) for \(1\le k\le c\),
+\[
+\frac{g(\chi)^c}{g(\chi^c)}=J(\chi,\chi)\,J(\chi,\chi^2)\cdots J(\chi,\chi^{c-1}),
+\]
+and these quotients are \(p\)-units, whose order at a place above \(p\) Stickelberger's theorem gives ([[gauss-sum]]). In the congruence part of Theorem C they are the input of an explicit bound for the length of a module of odd cocycles with values in Tate twists, a model of the odd part of a Tate–Shafarevich group ([[odd-class-bound]]).
 
 ## Common pitfalls
 
@@ -56,4 +58,4 @@ There are two conventions for the value of the trivial character at \(0\). Here 
 ## Sources
 
 - Ireland–Rosen 1990: Jacobi sums, their relation to Gauss sums, counting solutions of equations over finite fields, \(4p=L^2+27M^2\).
-- paper-adriazola-route §8.6, Proposition 8.7 (sums of Legendre symbols over the candidate primes).
+- Lean, commit `72fead10`: `Lib/Cyclotomic/Stickelberger.lean` (the family built from the quotients \(g(\chi)^c/g(\chi^c)\) of Gauss sums, `New.OddPart.exists_isJacobiFamily`), used in `Lib/Cyclotomic/OddSha.lean`. The product formula above follows by multiplying \(J(\chi_1,\chi_2)=g(\chi_1)g(\chi_2)/g(\chi_1\chi_2)\) over the factors.

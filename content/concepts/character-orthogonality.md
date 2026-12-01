@@ -57,10 +57,14 @@
 \]
 主特征贡献主项 \(x/\varphi(N)\)，其余特征的贡献由 \(L(s,\chi)\) 的零点控制。由此，\(L(1,\chi)\neq0\)（[[l-nonvanishing-re-one]]）推出算术级数中有无穷多素数（[[dirichlet-theorem-primes-ap]]），广义黎曼猜想推出这些级数中素数计数的平方根误差（[[grh-dirichlet]]）。
 
-证明路线多处用到同一种平均。选取辅助素数时，用模 \(8\) 的四个特征检测候选素数的剩余类，再把 Legendre 符号在素数上的和化为实特征在素数上的和（[[jacobi-sums-over-primes]]）；在宿主域的 Galois 群上作特征平均，得到加权组合中的权重（[[host-conditions]]、[[core-inequality]]）。
+主线用正交关系把一个素数和限制到一个剩余类上。[[one-sided-criterion]]的权是 \(n\equiv1\pmod q\) 上的 \(\lambda_q(n)=\Lambda(n)(1-\chi_d(n))\)，其中 \(\chi_d=(\cdot/d)\)；由于 \(\sum_\psi\psi(n)\) 在 \(n\equiv1\) 时为 \(\varphi(q)\)，否则为 \(0\)，
+\[
+\lambda_q(n)=\frac1{\varphi(q)}\sum_{\psi\bmod q}\bigl(\psi(n)-\psi\chi_d(n)\bigr)\Lambda(n)
+\]
+（那里的引理 4）。所以模 \(q\) 的每个特征以同样的权进入余项的变换，各 \(L(s,\psi)\) 的零点给出的留数都同号。正交关系还用在 [[dirichlet-theta-series]] 中：特征 \(\chi\) 在 \(0\) 处的 Fourier 系数为零。
 
 ## 出处
 
 - Davenport 2000：特征的正交关系与 Dirichlet 定理。
 - Ireland–Rosen 1990：有限交换群的特征。
-- paper-adriazola-route §8.6 Proposition 8.7 的证明（用模 \(8\) 的四个特征检测剩余类）。
+- Lean，commit `72fead10`：`New/Reduction/Zeros/PrimeError.lean` 中的 `New.LSeries_lambdaKResidueClass_eq_add_logDerivMean`（\(\lambda_q\) 按特征的展开）。

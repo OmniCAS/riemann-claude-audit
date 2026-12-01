@@ -62,9 +62,7 @@
 
 ## 在本问题中的作用
 
-根数出现在本原特征的[[functional-equation-dirichlet|函数方程]]中。证明路线的末端推导只用函数方程把 \(L(s,\psi)\) 的零点对应到 \(L(1-s,\bar\psi)\) 的零点，这一步只用到“一边为零推出另一边为零”，用不到根数的具体值（[[endgame-reduction]]）。
-
-路线的后半部分在分圆域的子域上工作。宿主域含在一个分圆域 \(\mathbb Q(\zeta_N)\) 中，二次特征 \((\cdot/q)\) 与 \((\cdot/d)\) 正是通过二次 Gauss 和对应到其中的二次子域（[[host-field-existence]]、[[cyclotomic-fields]]）。Galois 一侧用分圆单位与 Gauss 和组成的 Euler 系界定类群的特征分量（[[euler-systems]]）。
+主线用到本页的四件事。本原特征的 \(|\tau(\chi)|=\sqrt N\) 是 [[polya-vinogradov|Pólya–Vinogradov 不等式]]的输入，而这是[[choice-of-d]]中唯一的特征和估计；通过 \(\hat\chi=\tau(\chi)\bar\chi\)，它也是 theta 级数变换公式的输入，后者在同一个证明中给出各扭的完全 \(L\) 函数在 \(\operatorname{Re}s=\tfrac12\) 上的界（[[dirichlet-theta-series]]）；那里只需要模长，不需要根数。带根数 \(\varepsilon(\chi)\) 的函数方程只用于从半平面过渡到临界线，那里对 \(\varepsilon(\chi)\) 除了有限之外一无所求（[[endgame-reduction]]）。对素数 \(d\equiv3\pmod4\)，二次 Gauss 和给出 \(\sqrt{-d}=\sum_{a\bmod d}\chi_d(a)\zeta_d^a\)，所以 \(K=\mathbb Q(\sqrt{-d})\subset\mathbb Q(\zeta_d)\)；因此域 \(E=K(\zeta_{q_1})\) 嵌入 \(\mathbb Q(\zeta_{q_1d})\)，在 \(\mathbb Q\) 上是交换的，并且 \(q_1\) 阶分圆多项式在 \(K\) 上不可约（[[sizes-of-data]] 的命题 6）。最后，\(\mathbb F_p\) 上的 Gauss 和出现在定理 C 的同余部分。商 \(g(\chi)^c/g(\chi^c)\) 是 \(p\) 单位，即在不在 \(p\) 之上的每个位处都是单位；它们的 Galois 作用是已知的，Stickelberger 定理给出它们在 \(p\) 之上一个位处的阶。由它们构造 Gauss 和的 Euler 系（[[euler-systems]]），它用一个显式整数对每个素数 \(\ell\) 界住一个奇余循环模的长度，余循环取值在 Tate 扭 \(\mathcal O/\ell^n(-e)\) 中，\(\mathcal O\) 是 \(\mathbb Q_\ell\) 的一个有限扩张的整数环。这个模是一个 CM 域以这些为系数的 Tate–Shafarevich 群 \(\text{Ш}^1\) 的奇部分的模型，两者之间的比较没有证明（[[odd-class-bound]]）。
 
 ## 常见误区
 
@@ -76,3 +74,4 @@
 - Montgomery–Vaughan 2007：非本原特征的 Gauss 和公式。
 - Ireland–Rosen 1990：二次 Gauss 和与二次域在分圆域中的嵌入。
 - Washington 1997：Gauss 和与分圆域。
+- Lean，commit `72fead10`：`Lib/Analytic/PolyaVinogradov.lean` 中的 `New.norm_gaussSum_of_isPrimitive`；`Lib/Analytic/DirichletTheta.lean` 中的 `New.norm_thetaSeries_inv`；`Lib/General/NumberTheory/ImaginaryQuadraticField.lean` 中的 `New.QuadField.embOfPrimitiveRoot`，用于 `New/Reduction/Data/FieldsAndPlaces.lean` 的 `New.Parameters.irreducible_cyclotomic` 与 `New.Parameters.toCycloField`；`Lib/Cyclotomic/Stickelberger.lean`（Stickelberger 分解的弱形式：在 \(p\) 之上一个位处的阶，`New.OddPart.stickelberger`；商构成的族，`New.OddPart.exists_isJacobiFamily`），用于 `Lib/Cyclotomic/OddSha.lean`，其中的 `New.exists_length_shaOdd_le` 界住奇余循环模 `New.Selmer.shaOdd` 的长度；该文件头说明没有证明它与 \(\text{Ш}^1\) 的比较。

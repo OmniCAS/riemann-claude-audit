@@ -1,0 +1,360 @@
+# English texts of content/statement-graph.yaml, by node id (fields title, statement, ref, note), and the
+# introduction of the view.
+
+intro: >-
+  The proof of chapters 11–25, taken apart into mathematical statements: an arrow goes from a
+  statement to a statement whose proof uses it. The colour says how far the book explains the
+  passage from the statements above to this one; a statement is no more reliable than the weakest
+  step above it. Theorems A, B and C are only stated in these chapters: the code proves them; the
+  later parts have so far read only their statements. The colour of a classical result does not
+  change with what lies above it: the arrows into it only say which statements the proof given in
+  the book uses.
+
+nodes:
+  nonvanishing-re-one:
+    title: Non-vanishing on \(\operatorname{Re}s=1\)
+    statement: >-
+      Let \(\chi\) be a Dirichlet character modulo \(N\) and \(\operatorname{Re}s\ge1\). If
+      \(\chi\) is not principal or \(s\ne1\), then \(L(s,\chi)\ne0\).
+    ref: Theorem
+  dirichlet-divergence:
+    title: Dirichlet's theorem
+    statement: >-
+      Let \(\gcd(a,q)=1\). As \(\sigma\to1^+\),
+      \(\sum_{p\equiv a\bmod q}p^{-\sigma}=\varphi(q)^{-1}\log\frac1{\sigma-1}+O_q(1)\); in
+      particular \(\sum_{p\equiv a\bmod q}\log p/p\) diverges.
+    ref: Statement
+  quadratic-reciprocity:
+    title: Quadratic reciprocity
+    statement: >-
+      For distinct odd primes \(p,q\),
+      \((p/q)(q/p)=(-1)^{\frac{p-1}2\cdot\frac{q-1}2}\), with \((-1/p)=(-1)^{(p-1)/2}\) and
+      \((2/p)=(-1)^{(p^2-1)/8}\); the same holds for the Jacobi symbol.
+    ref: Theorem
+  three-lines:
+    title: The three-lines theorem
+    statement: >-
+      Let \(F\) be holomorphic on the open strip \(a<\operatorname{Re}z<b\), continuous and
+      bounded on its closure, with \(|F|\le M_0\) on \(\operatorname{Re}z=a\) and \(|F|\le M_1\)
+      on \(\operatorname{Re}z=b\). Then \(|F(z)|\le M_0^{1-\lambda}M_1^{\lambda}\) when
+      \(\operatorname{Re}z=(1-\lambda)a+\lambda b\), \(0\le\lambda\le1\).
+    ref: proof of Proposition 4
+  gauss-sum:
+    title: The size of a Gauss sum
+    statement: >-
+      Let \(\chi\) be a primitive character modulo \(q\) and
+      \(\tau(\chi)=\sum_{a\bmod q}\chi(a)e(a/q)\). Then for every integer \(k\),
+      \(\sum_{a\bmod q}\chi(a)e(ak/q)=\overline\chi(k)\tau(\chi)\), and
+      \(|\tau(\chi)|=\sqrt q\).
+    ref: Lemma 2
+  polya-vinogradov:
+    title: The Pólya–Vinogradov inequality
+    statement: >-
+      Let \(\chi\) be a non-principal Dirichlet character modulo \(q\). Then for every integer
+      \(X\ge0\), \(\bigl|\sum_{1\le v\le X}\chi(v)\bigr|\le2\sqrt q\,(1+\log q)\).
+    ref: Theorem 1
+  theta-series:
+    title: Theta series of a character
+    statement: >-
+      Let \(\chi\) be a non-principal character modulo \(q\) of parity \(j\), and
+      \(\theta_\chi(u)=u^{1/2}\sum_{n\ge1}\chi(n)(nu)^je^{-\pi n^2u^2}\). For
+      \(\operatorname{Re}s>0\),
+      \(\int_0^\infty\theta_\chi(u)u^{s-1/2}\frac{du}u=\Gamma_j(s)L(s,\chi)\); if \(\chi\) is
+      primitive, \(|\theta_\chi(1/(qt))|=|\theta_\chi(t)|\), so
+      \(\int_0^\infty|\theta_\chi|\frac{du}u=2\int_{q^{-1/2}}^\infty|\theta_\chi|\frac{du}u\).
+    ref: Theorem 1
+  functional-equation:
+    title: The functional equation
+    statement: >-
+      Let \(\psi\) be a primitive character modulo \(M\) of parity \(\mathfrak a\), and
+      \(\Lambda(s,\psi)=\Gamma_{\mathbb R}(s+\mathfrak a)L(s,\psi)\). Then
+      \(\Lambda(1-s,\psi)=\varepsilon(\psi)M^{s-1/2}\Lambda(s,\overline\psi)\) with
+      \(|\varepsilon(\psi)|=1\); \(\Lambda\) is entire for \(M>1\), and for \(M=1\) has simple
+      poles at \(s=0,1\) only.
+    ref: Theorem 5
+  pnt-remainders:
+    title: Prime number theorem for the remainders
+    statement: >-
+      Let \(d\) be an odd prime not dividing \(q\). For every integer \(B\ge0\),
+      \(|R_q(y)|\le(\log y)^{-B}\) for all sufficiently large \(y\); in particular
+      \(R_q(y)\to0\). The remainder varies slowly: \(|R_q(z)-R_q(y)|\le13(z-y)/y\) for
+      \(1\le y\le z\), so \(R_q(y)\le R_q(\lfloor y\rfloor)+26/y\) for \(y\ge2\).
+    ref: Theorem 4
+  siegel-walfisz:
+    title: The Siegel–Walfisz theorem
+    statement: >-
+      For every \(A>0\) there is \(c_A>0\) such that
+      \(\psi(x;q,a)=x/\varphi(q)+O_A\bigl(xe^{-c_A\sqrt{\log x}}\bigr)\), uniformly for
+      \(x\ge3\), \(1\le q\le(\log x)^A\) and \(\gcd(a,q)=1\).
+    ref: Statement
+  minkowski:
+    title: Minkowski's bound
+    statement: >-
+      Every ideal class of a number field \(F\) of degree \(n\) with \(r_2\) complex places
+      contains an integral ideal \(\mathfrak a\) with
+      \(N\mathfrak a\le(4/\pi)^{r_2}\frac{n!}{n^n}\sqrt{|d_F|}\).
+    ref: Corollary 3
+  hadamard:
+    title: Hadamard and Fischer inequalities
+    statement: >-
+      For a positive semidefinite hermitian
+      \(A=\begin{pmatrix}P&B\\B^*&Q\end{pmatrix}\): \(\det A\le\det P\det Q\),
+      \(\det A\le\prod_ia_{ii}\), and \(|\det B|^2\le\det P\det Q\) for square blocks of equal
+      size. Hence \(n\) vectors of squared length at most \(e^\mu\) have Gram determinant at
+      most \(e^{n\mu}\).
+    ref: Theorem 1, Corollary 2
+  chebyshev:
+    title: Chebyshev's bounds by divisibility
+    statement: >-
+      The primes in \((n,2n]\) divide \(\binom{2n}n<4^n\), so
+      \(\theta(2n)-\theta(n)<n\log4\); and \(d_{2n-1}^{\,n}\det H_n\) is a positive integer
+      with \(\det H_n\le4^{-(n-1)^2}\), so \(\psi(2n-1)\ge\frac{(n-1)^2}n\log4\).
+    ref: Theorem 1
+  stepanov:
+    title: Stepanov's bound
+    statement: >-
+      Let \(p\) be an odd prime and \(f\in\mathbb F_p[X]\) of degree \(d\ge1\), not of the form
+      \(ah^2\). If \(p\ge16d^2\), the number \(N\) of solutions of \(y^2=f(x)\) satisfies
+      \(|N-p|<3(d+1)\sqrt p+d\).
+    ref: Theorem 1
+  transform:
+    title: Transform of the remainder and its residues
+    statement: >-
+      For \(\operatorname{Re}s>2\),
+      \(\int_1^\infty R_q(y)y^{-s}dy=\Phi(s)=\frac{G_q(s)/s-c_q}{s-1}\). \(\Phi\) is meromorphic
+      on \(\mathbb C\) and holomorphic at \(s=1\); at \(\rho\ne1\) with
+      \(\operatorname{Re}\rho>0\) it has at most a simple pole, with residue
+      \(r_q(\rho)=\frac{1}{\varphi(q)\rho(1-\rho)}\sum_{\psi\bmod q}\bigl(\operatorname{ord}_\rho E_\psi-\operatorname{ord}_\rho E_{\psi\chi_d}\bigr)\).
+    ref: Lemmas 4–6, Proposition 7
+  landau:
+    title: Landau's lemma, one-sided form
+    statement: >-
+      Let \(|E(v)|\le Ce^v\), and let \(\Phi(s)=\int_0^\infty E(v)e^{(1-s)v}dv\) continue to a
+      meromorphic function on \(\operatorname{Re}s>0\) with at most simple poles and residues
+      \(r\). If \(r(x)\ge0\) for real \(x>\beta\) and \(E(v)\le e^{(\beta-1)v}\) for all large
+      \(v\), then \(\Phi\) is holomorphic on \(\operatorname{Re}s>\beta\).
+    ref: Lemma 8, Proposition 9
+  zero-forces-j:
+    title: A zero makes the theta integral large
+    statement: >-
+      Let \(\delta>0\), \(H\ge0\), \(j\in\{0,1\}\). For all large \(T\): if \(\chi\ne1\) is
+      primitive of conductor \(q\le T^2\) and parity \(j\), and \(L(s,\chi)\) has a zero with
+      \(\operatorname{Re}s\ge\tfrac12+9\delta\), \(|\operatorname{Im}s|\le H\), then
+      \(J(\chi,T)=\int_{1/T}^\infty(|\theta_\chi|+|\theta_{\chi\mu}|)\frac{du}u>T^{2\delta}\).
+    ref: Lemma 3, Proposition 4
+  mean-value:
+    title: Mean value over the quadratic family
+    statement: >-
+      Let \(\delta>0\), \(|\alpha_n|\le1\) and \(c_v(n)=\alpha_n(-v/n^\circ)\), with
+      \(n^\circ\) the odd part of \(n\). Then for \(T>0\) and \(u\ge1/T\),
+      \(\sum_{v\le T^2}|\theta_{c_v}(u)|^2\le CT^2u^{-2\delta}\), and hence
+      \(\sum_{v\le T^2}J(c_v,T)\le C'T^{2+\delta}\).
+    ref: Theorem 5, Corollary 6
+  zero-density:
+    title: Zero density for quadratic twists
+    statement: >-
+      Let \(N\ge1\), \(H\ge0\), \(a\) an invertible class modulo \(N\) whose primes are all
+      \(\equiv7\pmod8\) and prime to \(N\), and \(\beta=\tfrac12+9\delta\). The primes
+      \(d\le X\), \(d\equiv a\pmod N\), for which some \(L(s,\xi\chi_d)\) (\(\xi\bmod N\)) has a
+      zero with \(\operatorname{Re}s\ge\beta\), \(|\operatorname{Im}s|\le H\), number
+      \(O(X^{1-\delta/2})\).
+    ref: Theorem 2, Lemma 7
+  choice-of-d:
+    title: The choice of \(d\)
+    statement: >-
+      Let \(N\ge1\), \(\beta>\tfrac12\), \(H\ge0\), and \(a\) an invertible class modulo \(N\)
+      whose primes are all \(\equiv7\pmod8\) and prime to \(N\). Then some prime
+      \(d\equiv a\pmod N\) has \(L(s,\xi\chi_d)\ne0\) for every character \(\xi\) modulo \(N\)
+      and every \(s\) with \(\operatorname{Re}s\ge\beta\), \(|\operatorname{Im}s|\le H\).
+    ref: Theorem 1
+  criterion:
+    title: The one-sided criterion
+    statement: >-
+      Let \(8\mid q_0\), \(d_0\equiv7\pmod8\) prime to \(q_0\), and \(\beta>\tfrac12\). If for
+      every prime \(d\equiv d_0\pmod{q_0}\) the remainder satisfies
+      \(R_{q_0}(x)\le x^{\beta-1}\) for all large \(x\), then \(L(\rho,\psi)\ne0\) for every
+      character \(\psi\) modulo \(q_0\) and every \(\rho\ne1\) with
+      \(\operatorname{Re}\rho>\beta\).
+    ref: Theorem 1
+  gamma-euler-level:
+    title: Gamma factors, Euler factors, change of level
+    statement: >-
+      \(\Gamma_{\mathbb R}(s+\mathfrak a)\) is finite and non-zero for \(\operatorname{Re}s>0\);
+      \(1-\chi(p)p^{-s}\ne0\) for \(\operatorname{Re}s\ne0\); and if \(\chi\) modulo \(N\) is
+      induced by the primitive \(\psi\) modulo \(M\), with \(\psi\) non-trivial or \(s\ne1\),
+      then \(L(s,\chi)=L(s,\psi)\prod_{p\mid N}(1-\psi(p)p^{-s})\), and \(\chi\) and \(\psi\)
+      have the same parity.
+    ref: Lemmas 2–4
+  symmetry-of-zeros:
+    title: Symmetry of the zeros
+    statement: >-
+      Let \(\chi\) modulo \(N\) have parity \(\mathfrak a\), and let \(L(s,\chi)=0\) with
+      \(\operatorname{Re}s\ne0\) and \(s\ne1\). Then \(s\) is a pole of
+      \(\Gamma_{\mathbb R}(s+\mathfrak a)\), or \(L(1-s,\overline\chi)=0\).
+    ref: Proposition 6
+  gram-squeeze:
+    title: A Gram determinant from both sides
+    statement: >-
+      Let \(v_1,\dots,v_n\in F^N\) be linearly independent (\(F\subset\mathbb C\) a number field stable under complex
+      conjugation, which commutes with every embedding of \(F\); \(G\in M_N(\mathbb Z)\) symmetric
+      positive definite). If
+      \(\langle\sigma v_i,\sigma v_i\rangle\le e^\beta\) for all \(i,\sigma\), the family has
+      covolume at most \(n\beta\); if it has covolume at most \(c\) and index at most
+      \(\delta\), then \(c+2\delta\ge0\).
+    ref: Theorem 1, Corollary 2
+  product-formula:
+    title: The product formula for heights
+    statement: >-
+      If the constant family \(1\) has height at most \(c\), then \(c\ge0\). Hence if
+      \(z\in\mathbb C^\times\) has height at most \(c\) and \(|\sigma(z)|\le e^{c'}\) for every
+      automorphism \(\sigma\) of \(\mathbb C\), then \(-c\le c'\).
+    ref: Theorem 5, Corollary 6
+  colength:
+    title: Colengths and the index
+    statement: >-
+      Colengths compose and pass through linear maps; if at every prime place
+      \(\iota\mid\ell\) the family \(y\) lies in a module in which the colength of the integral
+      vectors divides \(\ell^j\), \(j\le\delta_\ell\), and
+      \(\sum_\ell\delta_\ell\log\ell\le\delta\), then \(y\) has index at most \(\delta\); a
+      family drawn from \(|\Sigma|\) such sets has index at most \(|\Sigma|\delta\).
+    ref: Lemma 3, Theorem 4
+  twist-theorem:
+    title: A twist for each prime
+    statement: >-
+      Let \(L\) be a twisted lattice on \(V\) with every \(\Theta_\xi\) injective,
+      \(y_1,\dots,y_n,z_1,\dots,z_{n'}\) a basis of \(V\), a twist \(\xi_\iota\) allowed at the
+      prime of each prime place \(\iota\), and \(\gamma(\xi)\ne0\) with
+      \(\gamma(\xi)\Theta_\xi z_i\) integral. If \(y\) has covolume \(\le c\) and index
+      \(\le\delta\), \(\|\Theta_1z_i\|_\sigma^2\le e^{b_{\mathrm{short}}}\),
+      \(h(|\gamma(\xi_\iota)|^{-2})\le b_{\mathrm{den}}\) and
+      \(h(Z(1)/Z(\xi_\iota))\le b_{\mathrm{vol}}\), then
+      \(c+2\delta+n'(b_{\mathrm{short}}+b_{\mathrm{den}})+b_{\mathrm{vol}}\ge0\).
+    ref: Theorem 3
+  sizes:
+    title: Sizes of the admissible data
+    statement: >-
+      For the parameters \(q_0,d\): every prime dividing \(q_1\) splits in
+      \(K=\mathbb Q(\sqrt{-d})\); the \(f=T\varphi(q_0)\) infinite places of
+      \(E=K(\zeta_{q_1})\) form a group isomorphic to \((\mathbb Z/q_1)^\times\), with \(T\)
+      \(a\)-places. For admissible data, \(\sqrt x\le m\le2\sqrt x\), \(f\ge x^{11}\),
+      \(20\log b\le\log(M/\Omega)\le23\log b\), \(m\log b\le\log N\le30m\log b\),
+      \(\log h_E\le x^{30}\), and the other bounds of the table.
+    ref: Lemma 5, Proposition 6, Theorem 4
+  sparse-places:
+    title: Sparse \(b\)-places
+    statement: >-
+      There is a set of at least \(H^n/(nH^2)\) integers in \([0,o)\), \((BH)^n\le o\), in which
+      \((\alpha+\alpha')e_2\equiv\alpha e_1+\alpha'e_3\pmod o\) (\(\alpha,\alpha'>0\),
+      \(\alpha+\alpha'\le B\)) has only the solutions \(e_1=e_2=e_3\); from it, a set
+      \(\Phi_b\) of places of class \(-1\) modulo \(q_0\), sparse for the primes up to \(P\),
+      with \(T\le\#\Phi_b\cdot W^6\).
+    ref: Lemma 1, Proposition 2
+  log-windows:
+    title: Primes in logarithmic windows
+    statement: >-
+      Let \(4\mid M_0\) and \(A\ge1\). For all large \(W\), every integer \(k>1\) with
+      \(M_0^k\le W^A\) and every \(U\in[W,W^A]\), there is a prime \(p\equiv1\pmod{M_0^k}\) with
+      \(\log p\in[U,U+W]\).
+    ref: Theorem 3
+    note: >-
+      The page derives it from the Siegel–Walfisz theorem; the code goes another way: the quadratic
+      characters modulo \(M_0^k\) all come from the fixed modulus \(M_0^2\), the zero-free region
+      gives a uniform disc about \(s=1\), and Newman's contour method does the rest.
+  existence-of-data:
+    title: Existence of the data
+    statement: >-
+      Let \(0<\eta<1/100\). For every sufficiently large integer \(x\) there are admissible data
+      of length \(x\) with \(x_1=\lfloor\exp(x^{\eta/6})\rfloor\),
+      \(x^\eta\le\log b\le x^\eta+1\) and \(m\) the least power of \(2\) with \(m\ge\sqrt x\); in
+      particular \(m\ge\sqrt x\), \(\log b\le2x^\eta\) and \(\log x_1\ge x^{\eta/12}\).
+    ref: Theorem, Corollary, Lemmas 4–5
+  target-lattice:
+    title: The twisted lattice of target forms
+    statement: >-
+      The target forms \(\mathcal T\), with the \(m\)-fold twists (\(\xi\) allowed at \(\ell\)
+      exactly when \(\ell\nmid\mathrm{Nm}\,Q(\xi)\)), the chains \(\Theta_\xi\) and the forms
+      integral at each prime place, form a twisted lattice whose covolume reads the
+      \(\sigma\)-norms of \(\Theta_1y\); this rests on \(G(\mathbb Q)\cap gK_\xi g^{-1}=1\) for
+      every \(m\)-fold twist \(\xi\) and \(g\in G(\mathbb A_f)\).
+    ref: Proposition, Lemma 1
+  prime-sum-sizes:
+    title: Sizes of the prime sums and the main amount
+    statement: >-
+      For \(0\le y\le a\) and \(\tau\in\Phi\):
+      \(0\le s_{\mathrm{fin}}(y,\tau)\le4y\log x_1\le y\log b\);
+      \(\kappa(\tau)\log b\le s_\infty(\kappa(\tau))-s_{\mathrm{fin}}(\kappa(\tau),\tau)\le25\kappa(\tau)\log b\);
+      \(b\,\#\Phi_a\le h_{\mathrm{dir}}\le25fb\log b\), and
+      \(h=mk\,h_{\mathrm{dir}}\ge x^4fa\ge0\).
+    ref: Theorem (a)–(d)
+  two-cutoffs:
+    title: The remainder at two cut-offs
+    statement: >-
+      \(\mathrm{rem}=a\bigl(\#\Phi_b\,(R_{q_0}(x)-R_{q_0}(x_1))+\#\Phi_a\,R_1(x_1)\bigr)\): the main
+      terms \(\log x\), \(\log x_1\) and \(c_1\) of the prime sums at the \(a\)-places are removed
+      exactly by \(s_{\mathrm{main}}\), and the prime remainders themselves are left.
+    ref: Lemma 1, Proposition 2
+  theorem-a:
+    title: Theorem A (short forms)
+    statement: >-
+      (a) \(\mathcal S\) is spanned by the \(\varphi\in\mathcal S^{\mathrm{int}}\) with
+      \(\|\Theta_1\mathfrak p_g\varphi\|_\sigma^2\le\exp(h-m\,\mathrm{rem}+fa\log^4b)\) for all
+      \(g\in\bar G\) and all \(\sigma\). (b) For finite \(\Sigma\subset\bar G\), every finite
+      family of forms each in some \(\mathfrak p_g(\mathcal S^{\mathrm{int}})\), \(g\in\Sigma\),
+      has index at most \(\#\Sigma\cdot\dim\mathcal S\cdot2fa\log^3b\).
+    ref: Theorem A
+  theorem-b:
+    title: Theorem B (enough forms)
+    statement: >-
+      There is \(\Sigma\subset\bar G\) with \(\#\Sigma\cdot\dim\mathcal S\le5D\log(1+2b^2)\) and
+      \(\dim\sum_{g\in\Sigma}\mathfrak p_g(\mathcal S)\ge(1-4/b^2)D\).
+    ref: Theorem B
+  theorem-c:
+    title: Theorem C (integral forms are long)
+    statement: >-
+      Let \(y_1,\dots,y_n\in\mathcal T\) be linearly independent with \(n\ge(1-4/b^2)D\), of
+      index at most \(\delta\) and covolume at most \(c\). Then
+      \(c+2\delta\ge D(h-3fa\log^4b)\).
+    ref: Theorem C
+  main-inequality:
+    title: The main inequality
+    statement: >-
+      \(m\,\mathrm{rem}\le fa\log^5b\): Theorems A and B give a family of short integral forms of
+      covolume at most \(n(h-m\,\mathrm{rem}+E_0)\) and index at most \(DI_0\); compared with
+      Theorem C, the main amount \(h\) cancels.
+    ref: Theorem (main inequality)
+  one-sided-bound:
+    title: The one-sided bound
+    statement: >-
+      Let \(q_0\) be a positive multiple of \(18480\), \(d\equiv q_0/2-1\pmod{q_0}\) a prime and
+      \(\varepsilon>0\). Then \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\) for all sufficiently large
+      real \(y\). Its core is the bound
+      \(R_{q_0}(x)\le\varphi(q_0)\log^6b/m+|R_{q_0}(x_1)|+\log b\cdot|R_1(x_1)|\) for admissible
+      data.
+    ref: Theorem, Proposition 3
+  s2:
+    title: (S2) Non-vanishing on a half-plane
+    statement: >-
+      For every \(N\ge1\), every Dirichlet character \(\chi\) modulo \(N\) and every \(s\) with
+      \(\operatorname{Re}s>\tfrac12\): if \(\chi\) is not principal or \(s\ne1\), then
+      \(L(s,\chi)\ne0\).
+    ref: Corollary 3
+  s1:
+    title: (S1) The Riemann Hypothesis
+    statement: >-
+      For every \(s\in\mathbb C\): if \(\zeta(s)=0\), \(s\notin\{-2,-4,-6,\dots\}\) and
+      \(s\ne1\), then \(\operatorname{Re}s=\tfrac12\).
+    ref: (S1), Theorem 1
+  s3:
+    title: (S3) Zeros on the critical line
+    statement: >-
+      For every \(N\ge1\), every Dirichlet character \(\chi\) modulo \(N\), primitive or not,
+      and every \(s\) with \(0<\operatorname{Re}s<1\): if \(L(s,\chi)=0\), then
+      \(\operatorname{Re}s=\tfrac12\).
+    ref: (S3), Theorem 1
+  s4:
+    title: (S4) Primitive characters
+    statement: >-
+      (S3) for primitive characters: for every primitive Dirichlet character \(\chi\) modulo
+      \(N\) and every \(s\) with \(0<\operatorname{Re}s<1\), if \(L(s,\chi)=0\), then
+      \(\operatorname{Re}s=\tfrac12\).
+    ref: (S4), Theorem 1

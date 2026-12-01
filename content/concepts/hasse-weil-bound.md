@@ -4,7 +4,7 @@
 \[
 \left|\#C(\mathbb F_{q^r})-(q^r+1)\right|\le 2gq^{r/2}.
 \]
-这是**曲线的平方根点数界**（square-root point-count bound）。它与上一节[[zeta-function-of-curve|泽塔函数]]分子的倒根 \(\alpha_j\) 全部满足 \(|\alpha_j|=\sqrt q\) 等价。换回 \(T=q^{-s}\)，这个模长条件对应于 \(\operatorname{Re}s=\tfrac12\)。
+这是**曲线的平方根点数界**（square-root point-count bound）。它与[[zeta-function-of-curve|泽塔函数]]分子的倒根 \(\alpha_j\) 全部满足 \(|\alpha_j|=\sqrt q\) 等价。换回 \(T=q^{-s}\)，这个模长条件对应于 \(\operatorname{Re}s=\tfrac12\)。
 
 ## 证明
 
@@ -38,7 +38,7 @@ N_2=25+1-(-6)=32,\qquad |N_2-26|=6\le10.
 
 ## 在本问题中的作用
 
-整数情形的显式公式也把计数误差写成零点项，但曲线在每个扩域的计数来自同一组有限的倒根。在[证明路线的思想来源](#/book/part-origins)，[[stepanov-method|辅助函数法]]通过在有理点强迫高阶消失、平衡维数损失与极点界来估计点数。这一平衡被用于解释从有限域向整数问题借用的构造。
+整数情形的显式公式也把计数误差写成零点项，但曲线在每个扩域上的点数来自同一组有限的倒根。对 \(y^2=f(x)\)，[[stepanov-method|Stepanov 方法]] 不用泽塔函数，以较差的常数证明同一个界；指数 \(\tfrac12\) 不能降低，因为椭圆曲线的 \(|N-p|\) 可以接近 \(2\sqrt p\)。主线不用这个界。
 
 ## 出处
 

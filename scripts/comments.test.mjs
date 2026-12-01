@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import { commentPage, commentPages, commentConfig, setCommentChapters } from '../src/comment-routing.js';
 
 // Concept pages share their chapter's thread: a and riemann-zeta in a chapter without a guide,
-// b in a chapter that opens with the guide endgame.
-const CHAPTERS=[{id:'p-zeta',sections:['riemann-zeta','a']},{id:'endgame-chapter',guide:'endgame',sections:['b']}];
+// b in a chapter that opens with the guide final-statements.
+const CHAPTERS=[{id:'p-zeta',sections:['riemann-zeta','a']},{id:'statements-chapter',guide:'final-statements',sections:['b']}];
 setCommentChapters(CHAPTERS);
 import { createCommentController, interceptCommentAnchor } from '../src/comments.js';
 
 test('the Lean pages and the guides retired on 2026-11-30 are no threads',()=>{
-  for (const hash of ['#/lean','#/lean/items','#/lean/item/theorem','#/lean/src/Challenge%2FEndgame.lean?L=17','#/our-check','#/timeline','#/third-party','#/verification-status','#/ideas-family','#/expert-hexagon']) assert.equal(commentPage(hash),null,hash);
+  for (const hash of ['#/lean','#/lean/items','#/lean/item/theorem','#/lean/src/Challenge%2FEndgame.lean?L=17','#/our-check','#/timeline','#/third-party','#/verification-status','#/ideas-family','#/expert-hexagon','#/ideas-chain-slopes','#/expert-gives','#/endgame']) assert.equal(commentPage(hash),null,hash);
 });
 test('reply parent anchors scroll inside comments without changing the SPA route',()=>{
   let prevented=false,scrolled=false;
@@ -23,16 +23,16 @@ test('reply parent anchors scroll inside comments without changing the SPA route
 test('book introduction and chapter routes keep independent stable discussions',()=>{
   assert.equal(commentPage('#/book'),'/book');
   assert.equal(commentPage('#/book/zeta-and-l-functions?lang=en'),'/book/zeta-and-l-functions');
-  const pages=commentPages({bookChapters:[{id:'zeta-and-l-functions'},{id:'endgame-chapter',guide:'endgame'},{id:'tools'}]});
+  const pages=commentPages({bookChapters:[{id:'zeta-and-l-functions'},{id:'statements-chapter',guide:'final-statements'},{id:'tools'}]});
   assert.ok(pages.includes('/book'));assert.ok(pages.includes('/book/zeta-and-l-functions'));assert.ok(pages.includes('/book/tools'));
-  assert.ok(pages.includes('/endgame'));assert.ok(!pages.includes('/book/endgame-chapter'));
+  assert.ok(pages.includes('/final-statements'));assert.ok(!pages.includes('/book/statements-chapter'));
 });
 
 test('thread keys ignore filters, language and paper positions but preserve route identity', () => {
   assert.equal(commentPage('#/'), '/');
   assert.equal(commentPage(''), '/');
   assert.equal(commentPage('#/c/riemann-zeta?lang=en'), '/book/p-zeta');
-  assert.equal(commentPage('#/c/b'), '/endgame');
+  assert.equal(commentPage('#/c/b'), '/final-statements');
   assert.equal(commentPage('#/c/not-in-the-book'), null);
   assert.equal(commentPage('#/paper/paper-adriazola-route?p=12&at=section%204.5'), '/papers');
   assert.equal(commentPage('#/graph?open=part-engine&focus=riemann-zeta'), '/graph');
@@ -51,7 +51,7 @@ test('config is optional, HTTPS-only and contains no credentials', () => {
 });
 test('manifest enumerates stable public threads deterministically without duplicates', () => {
   const pages=commentPages({concepts:[{id:'a'},{id:'a'}],papers:[{id:'p'}],bookChapters:CHAPTERS});
-  for (const p of ['/','/book/p-zeta','/endgame','/papers','/provenance','/code-graph','/statuses','/computations']) assert.ok(pages.includes(p),p);
+  for (const p of ['/','/book/p-zeta','/final-statements','/papers','/provenance','/code-graph','/statuses','/computations']) assert.ok(pages.includes(p),p);
   for (const p of ['/timeline','/lean','/our-check']) assert.ok(!pages.includes(p),p);
   assert.ok(!pages.includes('/c/a'),'concept pages share the thread of their chapter');
   assert.ok(!pages.includes('/paper/p'),'sources share the thread of the literature list');
@@ -65,11 +65,11 @@ function fixture(loader) {
   return {host,shells,mounted,locales,render};
 }
 test('same thread survives query changes; a different route gets a distinct mount',async()=>{
-  const f=fixture();await f.render('#/c/a?lang=zh','zh');await f.render('#/c/a?p=2','zh');assert.equal(f.mounted.length,1);await f.render('#/c/b','zh');assert.equal(f.mounted.length,2);assert.equal(f.mounted[1].page,'/endgame');
+  const f=fixture();await f.render('#/c/a?lang=zh','zh');await f.render('#/c/a?p=2','zh');assert.equal(f.mounted.length,1);await f.render('#/c/b','zh');assert.equal(f.mounted.length,2);assert.equal(f.mounted[1].page,'/final-statements');
 });
 test('a delayed script load cannot mount an abandoned route',async()=>{
   let finish;const gate=new Promise(r=>{finish=r;});const f=fixture(async()=>{await gate;return {mount:async x=>f.mounted.push(x)};});
-  const first=f.render('#/c/a','zh');const second=f.render('#/c/b','zh');finish();await Promise.all([first,second]);assert.deepEqual(f.mounted.map(x=>x.page),['/endgame']);
+  const first=f.render('#/c/a','zh');const second=f.render('#/c/b','zh');finish();await Promise.all([first,second]);assert.deepEqual(f.mounted.map(x=>x.page),['/final-statements']);
 });
 test('failed load shows a retry and can recover without duplicate mounts',async()=>{
   let calls=0;const f=fixture(async()=>{if(++calls===1)throw Error('offline');return {mount:async x=>f.mounted.push(x)};});await f.render('#/','zh');assert.ok(f.shells[0].failure);await f.shells[0].retry();assert.equal(f.mounted.length,1);
@@ -80,7 +80,7 @@ test('disabled configuration and invalid routes never load the widget',async()=>
 });
 
 test('guides do not fork on reading positions; routes of the other sites are not threads',()=>{
-  assert.equal(commentPage('#/endgame?lang=en'),'/endgame');
+  assert.equal(commentPage('#/final-statements?lang=en'),'/final-statements');
   assert.equal(commentPage('#/provenance'),'/provenance');
   assert.equal(commentPage('#/computations'),'/computations');
   assert.equal(commentPage('#/experiments'),null);

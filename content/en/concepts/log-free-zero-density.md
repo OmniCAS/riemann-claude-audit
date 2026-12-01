@@ -5,11 +5,11 @@ For a primitive [[dirichlet-character|Dirichlet character]] \(\chi\), let \(N(\s
 \sum_{q\le Q}\ \sum_{\chi\bmod q}^{*} N(\sigma,T,\chi)
  \le C(Q^2T)^{A(1-\sigma)}.
 \]
-The star restricts the sum to primitive characters. A **log-free zero-density estimate** needs no additional factor such as \((\log(QT))^B\) for \(B>0\). The [[zero-density-estimates|single-function bounds]] of the preceding section aim for small exponents over a wider region. The present estimate gives uniform control very close to the right boundary. To bound the count for one modulus or one character, restrict the sum, since each count is nonnegative. The bound still depends on the modulus and height scales.
+The star restricts the sum to primitive characters. A **log-free zero-density estimate** needs no additional factor such as \((\log(QT))^B\) for \(B>0\). The [[zero-density-estimates|single-function bounds]] aim for small exponents over a wider region. The present estimate gives uniform control very close to the right boundary. To bound the count for one modulus or one character, restrict the sum, since each count is nonnegative. The bound still depends on the modulus and height scales.
 
 ## Proof
 
-Let \(r\) be small and comparable to \(1-\sigma\). Detection uses high derivatives of the logarithmic derivative at \(1+r+it\). Differentiating \(k\) times and dividing by \(k!\) turns the nearby zero contributions into terms of the form \((1+r+it-\rho)^{-k-1}\). If the function has a pole, its known contribution is accounted for separately. Distant terms decay rapidly as \(k\) increases, while nearby terms can still cancel. The [[turan-power-sum|power-sum lower bound]] of the next section shows that a sufficiently close zero forces at least one large derivative in a suitable interval of orders.
+Let \(r\) be small and comparable to \(1-\sigma\). Detection uses high derivatives of the logarithmic derivative at \(1+r+it\). Differentiating \(k\) times and dividing by \(k!\) turns the nearby zero contributions into terms of the form \((1+r+it-\rho)^{-k-1}\). If the function has a pole, its known contribution is accounted for separately. Distant terms decay rapidly as \(k\) increases, while nearby terms can still cancel. The [[turan-power-sum|power-sum lower bound]] shows that a sufficiently close zero forces at least one large derivative in a suitable interval of orders.
 
 On the series side the normalized derivative is
 \[
@@ -28,7 +28,7 @@ Set \(Q^2T=e^{100}\) and \(\sigma=0.99\). Then \(1-\sigma=1/100\), so the right 
 
 ## Role in this problem
 
-This estimate controls the aggregate contribution from rightmost zeros in explicit formulas involving many characters. Any real zero in the region is included in the count. [the proof route](#/book/part-statement) combines characters in a smoothed prime sum and uses the [[windowed-landau-criterion|window criterion]] to handle poles of its transform. There the [[windowed-landau-criterion|residue sign]] handles real zeros.
+This estimate controls, uniformly in the modulus, the total contribution of the zeros near \(\operatorname{Re}s=1\) to explicit formulas involving many characters; it is the main input of [[linnik-theorem|Linnik's theorem]] and of prime number theorems for large moduli ([[gallagher-pnt-progressions]]). The main line does not use it. The only family of characters over which the main line averages is the quadratic twists of the [[choice-of-d]], where a weaker density bound saving a power suffices; its other prime counts concern fixed moduli, or the powers of one fixed modulus ([[existence-of-data]]).
 
 ## Sources
 

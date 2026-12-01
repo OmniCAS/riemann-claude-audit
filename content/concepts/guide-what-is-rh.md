@@ -34,7 +34,11 @@
 
 ### 现状
 
-在已发表并经过审阅的数学文献中，黎曼猜想仍是公开问题，上面的部分结果都远不足以推出它。2026 年 11 月 20 日公布的一份 Lean 4 形式化（约 17.5 万个文件、1700 余万行，建立在 Mathlib 之上）声称给出了黎曼猜想以及 Dirichlet L 函数的广义黎曼猜想的证明。它的最终定理只用 Mathlib 中 \(\zeta\)、Dirichlet 特征与 \(L\) 函数的标准定义，忠实地陈述了这两个猜想。整个证明归结为一条深部陈述：对每个本原 Dirichlet 特征 \(\chi\)，\(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 上不为零；从这条陈述推出最终定理的末端推导，经本书的 comparator 核验认证。对整个形式化的机器检查来自第三方：构建与公理检查、官方内核对全部模块的逐个重放、几个独立实现的检查器对导出证明的检查都报告通过；截至 2026 年 11 月 22 日，官方内核对完整导出的那一遍与 comparator 的全流程仍在运行，本书没有复现这些检查。至今没有经人审阅的完整自然语言证明：几份由 AI 协助写成、未经审阅的重构给出了证明路线与部分步骤的论证，另一些深部步骤还没有人追踪到代码。准确的说法是：有一份陈述忠实、多项机器检查报告通过的形式证明，它的数学还没有被人读懂和审阅。事件与核验的经过见[核验与代码](#/book/part-event)。
+在已发表并经过审阅的数学文献中，黎曼猜想仍是公开问题，上面的部分结果都远不足以推出它。2026 年公布的一份建立在 Mathlib 之上的 Lean 4 形式化声称证明了黎曼猜想，以及 Dirichlet \(L\) 函数的广义黎曼猜想；它的最终定理用 Mathlib 中 \(\zeta\)、Dirichlet 特征与 \(L\) 函数的标准定义陈述这两个猜想（[[final-statement-rh]]）。这本书讲的不是最初公布的版本，而是后来对它的一个可读的重写，约 800 个文件、30 万行。最初公布的版本走的是另一条路线，存档于附录（[[original-route]]）。
+
+重写版本的论证把问题归结为一个关于素数的单侧不等式。对模数 \(q_0\) 与素数 \(d\)，考虑一个只计入 \(\mathbb Q(\sqrt{-d})\) 中不分裂的素数（即惰性的素数与 \(d\)）、并限于模 \(q_0\) 余 \(1\) 的类的加权素数和，记它的余项为 \(R_{q_0}(x)\)。若对 \(18480\) 的每个倍数 \(q_0\) 与每个素数 \(d\equiv q_0/2-1\pmod{q_0}\)，余项对每个 \(\varepsilon>0\) 都最终不超过 \(x^{-1/2+\varepsilon}\)，则每个 Dirichlet \(L\) 函数在 \(\operatorname{Re}s>\tfrac12\) 上都不为零（[[one-sided-criterion]]）。论证从两侧界定一个 Gram 行列式来得到这个不等式（[[argument-architecture]]）。
+
+他人对这份形式化做了机器检查，记录见[这份形式化与社区的核验](#/book/g-claim)；本书不做这类检查。数学论证目前没有经同行审阅的书面证明：几份讲解文本完整地写出了约化与主不等式的推导，而三条深的定理在这些文本中常常只有概要。准确的说法是：这份形式化通过了他人的机器检查，它的数学论证尚无经同行审阅的书面证明。
 
 ## 例子
 
@@ -62,7 +66,7 @@
 
 ## 在本问题中的作用
 
-这一页给出全书要讨论的命题。[问题本身](#/book/part-problem)一组按教材的方式展开它：\(\zeta\) 函数及其函数方程、素数定理与显式公式、等价形式、已知的部分结果、Dirichlet L 函数与[[grh-dirichlet]]、有限域上的类比以及历史上的思路。[核验与代码](#/book/part-event)一组讲 2026 年的 Lean 形式化声称证明了什么、谁检查了什么。从[解析框架](#/book/part-statement)开始的各组按这条证明路线逐步展开：先用函数方程把黎曼猜想与 Dirichlet L 函数的广义黎曼猜想归结为半平面 \(\operatorname{Re}s>\tfrac12\) 上的非零性（[[endgame-reduction]]），再用[[windowed-landau-criterion]]把非零性归结为素数和在一列窗口上的单侧上界。上面的显式公式正是这一归结的出发点：一个实部 \(\beta>\tfrac12\) 的零点会在素数和中留下大小为 \(x^{\beta}\) 的振荡，单侧的上界就足以把它排除。
+这一页给出全书要讨论的命题。[问题本身](#/book/part-problem)一部按教材的方式展开它：\(\zeta\) 函数及其函数方程、素数定理与显式公式、等价形式、已知的部分结果、Dirichlet L 函数与[[grh-dirichlet]]、有限域上的类比以及历史上的思路。[证明的想法](#/book/part-idea)一部先给出整个证明的全貌（[[argument-architecture]]），其后各部按证明的结构展开：先用函数方程把黎曼猜想与 Dirichlet L 函数的广义黎曼猜想归结为半平面 \(\operatorname{Re}s>\tfrac12\) 上的非零性（[[endgame-reduction]]），再用单侧判据把非零性归结为素数余项的上界（[[one-sided-criterion]]）。上面的显式公式说明这一归结为什么合理：一个实部 \(\beta>\tfrac12\) 的零点会在素数和中留下大小为 \(x^{\beta}\) 的振荡，素数和的一个上界就足以把它排除。[这份形式化](#/book/part-formalization)一部讲 Lean 代码本身：它声称证明了什么，最终陈述怎样读。
 
 ## 出处
 
@@ -70,5 +74,5 @@
 - Titchmarsh 1986（第二版，Heath-Brown 修订）；Edwards 1974；Davenport 2000（davenport-2000）；Montgomery–Vaughan 2007（montgomery-vaughan-2007）：延拓、函数方程、显式公式、素数定理与误差项。
 - 历史：Hadamard 1896、de la Vallée Poussin 1896 与 1899、von Koch 1901、Hilbert 1900（第八问题）、Hardy 1914、Selberg 1942、Levinson 1974、Conrey 1989、Pratt–Robles–Zaharescu–Zeindler 2020（超过 5/12）、Vinogradov 1958 与 Korobov 1958、Guth–Maynard 2024（arXiv:2405.20552）、Platt–Trudgian 2021（高度 \(3\cdot10^{12}\) 的数值验证，arXiv:2004.09765）、Weil 1948、Deligne 1974；Bombieri 2000（千禧年问题的官方陈述）。
 - Schoenfeld 1976：在黎曼猜想之下 \(\pi(x)\) 与 \(\psi(x)\) 误差的显式界。
-- 2026 年的形式化：公告（alpoge-remark）与归档（alpoge-lean-archive）；第三方的检查以 MIT 的核验记录（verify-mit-sutherland）2026-11-22 16:20 UTC 的状态为准；末端推导的认证见[本书的 comparator 核验](#/our-check)；各份重构见[文献](#/papers)中“重构与导读”一组。
+- 2026 年的形式化：本书讲的是后来的重写，即 lsernau/grh-lean 在 commit `72fead10` 的 `grh/`，最终陈述在 `Main.lean` 与 `Statements.lean`；最初公布的原始归档与它的路线见附录（[[original-route]]）。社区的检查记录见[这份形式化与社区的核验](#/book/g-claim)：对本书所讲的重写，MIT 的记录是 verify-mit-shortgrh；verify-mit-sutherland 是对原始归档的记录。讲解文本：Liu，*The Rhythm of Primes*（paper-liu-rhythm），§1–2；Rubinstein，*An outline of the shortened proof*（paper-rubinstein-outline）。
 - 例子中的数值：\(\pi(x)\) 用 Lucy 型的素数计数算法精确计算，\(\operatorname{li}(x)\)、零点与显式公式的部分和用 mpmath 1.3.0 计算；零点个数与图见[计算一栏](#/computations?at=zeta-zeros-1000)。

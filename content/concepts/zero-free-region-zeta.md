@@ -38,10 +38,11 @@
 
 ## 在本问题中的作用
 
-把 [[explicit-formula|显式公式]] 的零点和限制在有限高度时，无零点区域给出这些项的实部上界。这是素数定理误差估计的输入。下一节允许区域内出现零点，转而估计它们有多少个。[证明路线](#/book/part-statement)的 [[endgame-reduction|右半平面目标]] 要求排除整片 \(\operatorname{Re}s>1/2\) 中的零点，并经 [[windowed-landau-criterion|窗口判据]] 把这个问题归结到平滑素数和。
+把[[explicit-formula|显式公式]]中的零点和截断到有限高度时，无零点区域给出出现的零点的实部上界；素数定理的误差项就是这样得到的。主线用的是这里的方法，而不是关于\(\zeta\)的结论：同一个三角不等式用于固定模数的 Dirichlet 特征\(\chi\)，即用于\(L(\sigma,\mathbf 1)^3L(\sigma+it,\chi)^4L(\sigma+2it,\chi^2)\)，对充分大的\(l\)给出一个粗糙的区域：在\(\operatorname{Re}s\ge1-l^{-25}\)、\(|s|\le e^l\)中\(L(s,\chi)\)（去掉极点后）没有零点，并且对数导数至多\(2l^{25}\)（[[zero-free-region-dirichlet]]）。由它得到第二个截断\(x_1\)处素数余项的素数定理（[[one-sided-bound]]，定理 4）。这样的区域远不能排除固定半平面\(\operatorname{Re}s>\beta\)中的零点；那是[[one-sided-criterion]]用另一种办法做到的。
 
 ## 出处
 
 - de la Vallée Poussin 1899；Davenport 2000：经典无零点区域与三角多项式论证。
 - Korobov 1958 与 Vinogradov 1958：更宽的无零点区域。
 - Ford 2002，《Zero-free regions for the Riemann zeta function》：由带内增长得到无零点区域的定量证明。
+- Lean，commit `72fead10`：`Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean` 中的 `New.eventually_norm_logDeriv_entireL_le`（用三角不等式得到的粗糙区域）；它用于 `New/Reduction/Zeros/PrimeNumberTheorem.lean` 的 `New.eventually_abs_primeRemainder_le`。

@@ -28,7 +28,7 @@ s_{\mathrm{main}}=a\bigl(\log(a/\bar\kappa)+c_1\bigr),\qquad \mathrm{rem}=\sum_{
 
 ### 指标与协体积
 
-*素位*是一对\(\iota=(\ell,j)\)，由素数\(\ell\)与域同构\(j\colon\mathbb C\to\overline{\mathbb Q}_\ell\)组成。**目标空间**\(\mathcal T\)是定酉群上自守形式构成的有限维空间，维数为\(D\ge1\)。对每个\(m\)重*扭*\(\xi\)（\(\mathrm U(1)(\mathbb A_E)\)的权为\(0\)的特征，其驯顺部分\(\psi_w\)在一个有限位集\(Q(\xi)\)的每个位\(w\)处满足\(\psi_w^{\,j}\ne1\)，\(1\le j\le m\)；[[sizes-of-data]]，定义 3；平凡的扭记为\(1\)），它带有一个映入内积空间的线性映射\(\Theta_\xi\)，即\(m\)个 theta 提升构成的链，其中第\(j\)个提升用\(\xi^j\)扭转；对每个素位\(\iota\mid\ell\)，它带有一个由*整*形式构成的模，即在所有满足\(\ell\nmid\mathrm{Nm}\,Q(\xi)\)的\(\Theta_\xi\)下，像在\(\iota\)处都是整的那些形式（[[target-lattice]]，[[twist-for-each-prime]]）。\(\mathcal T\)中的有限族\(y=(y_i)\)
+*素位*是一对\(\iota=(\ell,j)\)，由素数\(\ell\)与域同构\(j\colon\mathbb C\to\overline{\mathbb Q}_\ell\)组成。**目标空间**\(\mathcal T\)是不定酉群\(\mathrm U(Y_0)\)上的好形式构成的有限维空间，维数为\(D\ge1\)；它没有明显的整结构，整性经由下面的提升在定酉群\(\mathrm U(Y_m)\)上读出。对每个\(m\)重*扭*\(\xi\)（\(\mathrm U(1)(\mathbb A_E)\)的权为\(0\)的特征，其驯顺部分\(\psi_w\)在一个有限位集\(Q(\xi)\)的每个位\(w\)处满足\(\psi_w^{\,j}\ne1\)，\(1\le j\le m\)；[[sizes-of-data]]，定义 3；平凡的扭记为\(1\)），它带有一个映入内积空间的线性映射\(\Theta_\xi\)，即\(m\)个 theta 提升构成的链，其中第\(j\)个提升用\(\xi^j\)扭转；对每个素位\(\iota\mid\ell\)，它带有一个由*整*形式构成的模，即在所有满足\(\ell\nmid\mathrm{Nm}\,Q(\xi)\)的\(\Theta_\xi\)下，像在\(\iota\)处都是整的那些形式（[[target-lattice]]，[[twist-for-each-prime]]）。\(\mathcal T\)中的有限族\(y=(y_i)\)
 
 - **指标至多为\(\delta\)**，是指存在\(\delta_\ell\ge0\)，使得\(\sum_\ell\delta_\ell\log\ell\le\delta\)，且对每个\(\iota\mid\ell\)有一个元素在\(\iota\)处为整、满足\(|\det u|_\iota\ge\ell^{-\delta_\ell}\)的矩阵\(u\)，使每个\(\sum_ku_{ik}y_k\)在\(\iota\)处为整；
 - **协体积至多为\(c\)**，是指对\(\mathbb C\)的每个自同构\(\sigma\)都有\(\bigl|\det\bigl(\langle\sigma\Theta_1y_i,\sigma\Theta_1y_k\rangle\bigr)_{i,k}\bigr|\le e^{c}\)，其中\(\sigma\)作用在使内积具有有理矩阵的坐标上。

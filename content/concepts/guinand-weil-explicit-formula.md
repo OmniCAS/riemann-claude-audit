@@ -26,7 +26,7 @@ G(x)-\log2\pi+T(x)=\sqrt x\sum_\rho h_x(\gamma_\rho),\qquad h_x(r)=\frac{\cos(r\
 \]
 其中 \(T(x)\) 是平凡零点的贡献。\(h_x\) 是偶函数，却在 \(r=\pm\tfrac i2\) 有极点，所以不在上面的函数类里。这两个极点对应 \(s=1\) 与 \(s=0\)，正是 \(G\) 的定义中减去的主项 \(x\log x-(1+\gamma)x\) 与常数 \(\log2\pi\) 的来源。
 
-公式还用来研究零点的分布。取 \(h(r)=\phi\bigl((r-t)/\Delta\bigr)+\phi\bigl((r+t)/\Delta\bigr)\)，\(\phi\) 是集中在 0 附近、Fourier 变换支撑紧的偶函数，左边就是高度 \(t\) 附近宽约 \(\Delta\) 的窗口里零点的加权个数（由对称性计了两次）。右边的阿基米德项与 \(-g(0)\log\pi\) 合起来约为 \(\frac\Delta\pi\log\frac t{2\pi}\int\phi\)，即高度 \(t\) 附近每单位长度约有 \(\frac1{2\pi}\log\frac t{2\pi}\) 个零点，与 [[zero-counting-riemann-von-mangoldt]] 一致；素数项给出涨落。零点间距的统计（[[pair-correlation-random-matrices]]）就从这里出发，靠限制 \(g\) 的支撑来控制素数项。
+公式还用来研究零点的分布。取 \(h(r)=\phi\bigl((r-t)/\Delta\bigr)+\phi\bigl((r+t)/\Delta\bigr)\)，\(\phi\) 是集中在 0 附近、Fourier 变换支撑紧的偶函数，左边就是高度 \(t\) 附近宽约 \(\Delta\) 的区间里零点的加权个数（由对称性计了两次）。右边的阿基米德项与 \(-g(0)\log\pi\) 合起来约为 \(\frac\Delta\pi\log\frac t{2\pi}\int\phi\)，即高度 \(t\) 附近每单位长度约有 \(\frac1{2\pi}\log\frac t{2\pi}\) 个零点，与 [[zero-counting-riemann-von-mangoldt]] 一致；素数项给出涨落。零点间距的统计（[[pair-correlation-random-matrices]]）就从这里出发，靠限制 \(g\) 的支撑来控制素数项。
 
 ## 例子
 
@@ -43,7 +43,7 @@ G(x)-\log2\pi+T(x)=\sqrt x\sum_\rho h_x(\gamma_\rho),\qquad h_x(r)=\frac{\cos(r\
 
 在黎曼猜想的理论里，Guinand–Weil 公式是讨论正性与零点统计的标准形式：Weil 正性判据把黎曼猜想写成一个二次型的正性，零点的对关联与随机矩阵的比较也从它出发。它也是与有限域情形类比的桥梁。对有限域上的曲线，同样形状的公式就是 Lefschetz 迹公式 \(\#C(\mathbb F_{q^n})=q^n+1-\sum_i\alpha_i^n\)（[[grothendieck-lefschetz-trace]]），相应的正性在那里是代数曲面上相交理论的一个定理，曲线上的黎曼猜想就是这样证明的（[[stepanov-method]]）。
 
-证明路线不用这个公式的一般形式。它只用一个检验函数，即 \(G\) 的斜坡权，而且只用 \(G\) 的 Mellin 变换的极点位置与留数（[[windowed-landau-criterion]]）；正性进入的地方是实零点处的留数为正，而不是 \(h\ge0\)。这条路线怎样从 Guinand–Weil 的写法转到斜坡权，见[[lambda-smoothing-idea]]。
+这本书讲的证明不用这个公式。它只用一个权，即斜坡权（[[smoothed-prime-sums]]），而且只用素数余项的变换的极点位置与留数（[[one-sided-criterion]]）；正性进入的地方是实零点处留数的符号，而不是检验函数的正性。
 
 ## 常见误区
 
@@ -55,5 +55,4 @@ G(x)-\log2\pi+T(x)=\sqrt x\sum_\rho h_x(\gamma_\rho),\qquad h_x(r)=\frac{\cos(r\
 - Weil 1948：有限域上曲线的黎曼猜想。
 - Iwaniec–Kowalski 2004：显式公式的一般形式。
 - Rudnick–Sarnak 1996：这里采用的规范化。
-- alpoge-remark 第 3–4 页，时间线第 4–6 条（与这条证明路线的联系）。
 - 数值：零点用 mpmath 计算，阿基米德项用数值积分。

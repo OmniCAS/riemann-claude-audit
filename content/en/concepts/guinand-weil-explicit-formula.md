@@ -26,7 +26,7 @@ G(x)-\log2\pi+T(x)=\sqrt x\sum_\rho h_x(\gamma_\rho),\qquad h_x(r)=\frac{\cos(r\
 \]
 where \(T(x)\) is the contribution of the trivial zeros. \(h_x\) is even but has poles at \(r=\pm\tfrac i2\), so it lies outside the class above. These two poles correspond to \(s=1\) and \(s=0\), and they are exactly where the main term \(x\log x-(1+\gamma)x\) subtracted in the definition of \(G\) and the constant \(\log2\pi\) come from.
 
-The formula is also used to study the distribution of the zeros. Take \(h(r)=\phi\bigl((r-t)/\Delta\bigr)+\phi\bigl((r+t)/\Delta\bigr)\), with \(\phi\) an even function concentrated near 0 whose Fourier transform has compact support; then the left side is a weighted count of the zeros in a window of width about \(\Delta\) near height \(t\) (counted twice, by symmetry). On the right, the archimedean term together with \(-g(0)\log\pi\) is about \(\frac\Delta\pi\log\frac t{2\pi}\int\phi\), that is, about \(\frac1{2\pi}\log\frac t{2\pi}\) zeros per unit length near height \(t\), in agreement with [[zero-counting-riemann-von-mangoldt|the count of zeros]]; the prime term gives the fluctuations. The statistics of the spacings between zeros ([[pair-correlation-random-matrices]]) start from here, controlling the prime term by restricting the support of \(g\).
+The formula is also used to study the distribution of the zeros. Take \(h(r)=\phi\bigl((r-t)/\Delta\bigr)+\phi\bigl((r+t)/\Delta\bigr)\), with \(\phi\) an even function concentrated near 0 whose Fourier transform has compact support; then the left side is a weighted count of the zeros in an interval of width about \(\Delta\) near height \(t\) (counted twice, by symmetry). On the right, the archimedean term together with \(-g(0)\log\pi\) is about \(\frac\Delta\pi\log\frac t{2\pi}\int\phi\), that is, about \(\frac1{2\pi}\log\frac t{2\pi}\) zeros per unit length near height \(t\), in agreement with [[zero-counting-riemann-von-mangoldt|the count of zeros]]; the prime term gives the fluctuations. The statistics of the spacings between zeros ([[pair-correlation-random-matrices]]) start from here, controlling the prime term by restricting the support of \(g\).
 
 ## Example
 
@@ -43,7 +43,7 @@ The prime term of the second row is \(-2\bigl(\frac{\log2}{\sqrt2}\log2+\frac{\l
 
 In the theory of the Riemann Hypothesis, the Guinand–Weil formula is the standard form for questions of positivity and for the statistics of zeros: Weil's positivity criterion writes the Riemann Hypothesis as the positivity of a quadratic form, and the comparison of the pair correlation of zeros with random matrices also starts from it. It is also the bridge to the analogy with finite fields. For a curve over a finite field, the formula of the same shape is the Lefschetz trace formula \(\#C(\mathbb F_{q^n})=q^n+1-\sum_i\alpha_i^n\) ([[grothendieck-lefschetz-trace]]); the corresponding positivity is there a theorem of intersection theory on an algebraic surface, and this is how the Riemann Hypothesis for curves is proved ([[stepanov-method]]).
 
-The proof route does not use the formula in this generality. It uses a single test function, the ramp weight of \(G\), and only the location of the poles of the Mellin transform of \(G\) and their residues ([[windowed-landau-criterion]]); positivity enters through the positive residues at real zeros, not through \(h\ge0\). How the route passed from the Guinand–Weil formulation to the ramp weight is told in [[lambda-smoothing-idea]].
+The proof explained in this book does not use this formula. It uses one weight, the ramp weight ([[smoothed-prime-sums]]), and only the positions and residues of the poles of the transform of the prime remainder ([[one-sided-criterion]]); positivity enters as the sign of the residues at real zeros, not as positivity of a test function.
 
 ## Common pitfalls
 
@@ -55,5 +55,4 @@ Normalizations differ: some formulations evaluate a Mellin-type transform at the
 - Weil 1948: the Riemann Hypothesis for curves over finite fields.
 - Iwaniec–Kowalski 2004: the general form of the explicit formula.
 - Rudnick–Sarnak 1996: the normalization used here.
-- alpoge-remark pp. 3–4, items 4–6 of the timeline (the connection with this proof route).
 - Numerical values: zeros computed with mpmath, the archimedean term by numerical integration.

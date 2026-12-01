@@ -25,8 +25,13 @@ const paperIds = new Set(yaml.load(fs.readFileSync(path.join(siteDir, "content",
 const guides = fs.readdirSync(path.join(siteDir, "content", "overview")).filter(name => name.endsWith(".md")).map(name => name.slice(0, -3));
 // Routes of the guides retired on 2026-11-30 redirect (src/main.js RETIRED_ROUTES); links to them still work.
 const RETIRED_ROUTES = ["our-check", "risk-scan", "build-config", "third-party", "verification-status", "timeline", "open-questions",
-  "deep-statement", "community-version", "expert-hexagon", "ideas-family", "lean", "item"];
-const ROUTES = ["c", "book", "paper", "papers", "list", "results", "graph", "computations", "path", ...guides, ...RETIRED_ROUTES];
+  "deep-statement", "community-version", "expert-hexagon", "ideas-family", "lean", "item",
+  // retired with the rewrite of the Key ideas column (batch B5)
+  "ideas-chain-slopes", "ideas-explorations", "expert-criterion", "expert-stepanov", "expert-bost", "expert-integer",
+  "expert-chain", "expert-accounting", "expert-inputs", "expert-gives",
+  // retired with batch B4: the short guide to the endgame (redirects to #/c/endgame-reduction)
+  "endgame"];
+const ROUTES = ["c", "book", "paper", "papers", "list", "results", "graph", "statement-graph", "computations", "path", ...guides, ...RETIRED_ROUTES];
 // Earlier ids of concepts, chapters and parts (registry and book `aliases`) still resolve.
 const conceptAliases = registry.aliases ?? {};
 const chapterAliases = book.aliases ?? {};
@@ -41,88 +46,58 @@ const PAGES = {
     en: ["When reading the graph", "Sources"],
   },
   "ideas-primes-zeros.md": {
-    zh: ["误差的大小就是零点的实部", "平滑的素数和", "数值", "一侧的界就够", "出处"],
-    en: ["The size of the error is the real part of the zeros", "The smoothed prime sum", "The numbers", "One side is enough", "Sources"],
+    zh: ["形式化声称的结论", "误差的大小就是零点的实部", "一个加权的素数和", "一侧的界就够", "出处"],
+    en: ["What the formalisation claims", "The size of the error is the real part of the zeros", "A weighted prime sum", "One side is enough", "Sources"],
   },
   "ideas-why-hard.md": {
     zh: ["已知结果离二分之一有多远", "为什么人们认为解析方法不够", "函数域里为什么能做", "椭圆曲线上的数", "出处"],
     en: ["How far the known results are from one half", "Why analytic methods are thought not to be enough", "Why it can be done over function fields", "Numbers on elliptic curves", "Sources"],
   },
   "ideas-stepanov.md": {
-    zh: ["五个步骤", "重数必须便宜", "一个可以算的例子", "整数上缺什么", "出处"],
-    en: ["Five steps", "Multiplicity has to be cheap", "A computable example", "What the integers lack", "Sources"],
+    zh: ["辅助多项式与重数", "重数必须便宜", "一个可以算的例子", "整数上的对应", "出处"],
+    en: ["The auxiliary polynomial and multiplicity", "Multiplicity has to be cheap", "A computable example", "The counterpart over the integers", "Sources"],
   },
   "ideas-chebyshev.md": {
-    zh: ["一个整数的两种信息", "数值", "卡在哪里", "更好的“整数”要满足什么", "出处"],
-    en: ["Two pieces of information about one integer", "The numbers", "Where it stalls", "What a better “integer” has to satisfy", "Sources"],
+    zh: ["一个整数的两种信息", "数值", "卡在哪里", "一族向量的可除性对大小", "出处"],
+    en: ["Two pieces of information about one integer", "The numbers", "Where it stalls", "Divisibility against size for a family of vectors", "Sources"],
   },
   "ideas-cm-integers.md": {
-    zh: ["惰性素数处的形式群", "可除的指数恰好是平滑素数和的核", "一个数为什么不够", "换成格之间的映射", "出处"],
-    en: ["The formal group at an inert prime", "The exponent is exactly the kernel of the smoothed prime sum", "Why a single number is not enough", "Maps between lattices instead", "Sources"],
+    zh: ["不分裂的素数处的形式群", "可除的指数就是素数和", "一个数为什么不够", "换成格之间的映射", "出处"],
+    en: ["The formal group at a non-split prime", "The exponent is the prime sum", "Why a single number is not enough", "Maps between lattices instead", "Sources"],
   },
-  "ideas-chain-slopes.md": {
-    zh: ["逐项对照", "一次提升，一条链", "零点对极点：斜率不等式", "平衡给出二分之一", "类比的边界", "出处"],
-    en: ["Term by term", "One lift, and a chain of them", "Zeros against poles: the slope inequality", "The balance gives one half", "Where the analogy stops", "Sources"],
+  "ideas-cancellation.md": {
+    zh: ["要比较的量", "三条定理", "什么与什么相消", "二分之一从哪里来", "出处"],
+    en: ["The quantities compared", "Three theorems", "What cancels", "Where one half comes from", "Sources"],
   },
   "ideas-novelty.md": {
-    zh: ["各方一致认为新的", "标准的部分", "有争议的判断", "一览", "专家的态度与批评", "出处"],
-    en: ["What all accounts call new", "What is standard", "Disputed judgements", "At a glance", "Expert positions and criticism", "Sources"],
-  },
-  "ideas-explorations.md": {
-    zh: ["公告脚注里的有限域玩具", "K 理论的副产品", "Robin 型判据", "推广到其他 L 函数", "尚未回答的问题", "出处"],
-    en: ["The finite-field toy of the announcement's footnote", "A by-product in K-theory", "A Robin-type criterion", "Extensions to other L-functions", "Open questions", "Sources"],
+    zh: ["经典的部分", "已知技术用在新场合", "看起来新的", "一览", "社区的反应", "出处"],
+    en: ["What is classical", "Known techniques in a new setting", "What looks new", "At a glance", "How it has been received", "Sources"],
   },
   "expert-intro.md": {
-    zh: ["声称了什么，核验到哪里", "写给谁", "状态记号", "各页的安排", "书中对应的章节", "出处"],
-    en: ["The claim and how far it is checked", "Who these pages are for", "The status marks", "Plan", "Where this is in the book", "Sources"],
+    zh: ["这一栏写什么", "五个方向", "状态", "共同的记号", "讨论", "出处"],
+    en: ["What the column contains", "The five directions", "The statuses", "Common notation", "Discussion", "Sources"],
   },
-  "expert-criterion.md": {
-    zh: ["平滑 Chebyshev 函数与 Mellin 变换", "窗口上的单侧界", "正组合", "为什么一侧就够", "为什么窗口就够", "剩下要证的不等式", "书中对应的章节", "出处"],
-    en: ["Smoothed Chebyshev functions and Mellin transforms", "A one-sided bound on windows", "Positive combinations", "Why one side is enough", "Why windows are enough", "What remains to prove", "Where this is in the book", "Sources"],
-  },
-  "expert-stepanov.md": {
-    zh: ["Stepanov–Bombieri 定理", "三个要素", "平衡给出平方根", "对照表", "书中对应的章节", "出处"],
-    en: ["The theorem of Stepanov and Bombieri", "Three ingredients", "The balance gives the square root", "The dictionary", "Where this is in the book", "Sources"],
-  },
-  "expert-bost.md": {
-    zh: ["Bost 斜率不等式", "可除性对大小", "为什么比较必须精确到一次项", "幂不是重数", "书中对应的章节", "出处"],
-    en: ["Bost's slope inequality", "Divisibility against size", "Why the comparison must be exact to the linear term", "Powers are not multiplicity", "Where this is in the book", "Sources"],
-  },
-  "expert-integer.md": {
-    zh: ["惰性素数恒等式", "可除性从哪里来", "模型与实际用到的对象", "书中对应的章节", "出处"],
-    en: ["The inert-prime identity", "Where the divisibility comes from", "The model, and what is used", "Where this is in the book", "Sources"],
-  },
-  "expert-chain.md": {
-    zh: ["一个对象为什么不够", "提升链", "周期配对与 seesaw", "新在哪里，什么没有写出", "书中对应的章节", "出处"],
-    en: ["Why one object is not enough", "The chain", "The period pairing and the seesaw", "What is new, and what is not written", "Where this is in the book", "Sources"],
-  },
-  "expert-accounting.md": {
-    zh: ["七个不等式", "误差与平衡", "指数三分之二", "书中对应的章节", "出处"],
-    en: ["Seven inequalities", "The errors and the balance", "The exponent two thirds", "Where this is in the book", "Sources"],
-  },
-  "expert-inputs.md": {
-    zh: ["宿主域：从差到正组合", "辅助素数对", "扭位与 Tate–Shafarevich 群的窗口界", "阿基米德侧的输入", "一览", "书中对应的章节", "出处"],
-    en: ["Host fields: from a difference to a positive combination", "The auxiliary pair of primes", "Twisted places and the window bound for Tate–Shafarevich groups", "Archimedean inputs", "At a glance", "Where this is in the book", "Sources"],
-  },
-  "expert-gives.md": {
-    zh: ["有限域上", "其他 L 函数", "K 理论中的副产品", "一般原则", "公开问题", "书中对应的章节", "出处"],
-    en: ["Over a finite field", "Other L-functions", "A by-product in K-theory", "A general principle", "Open questions", "Where this is in the book", "Sources"],
-  },
-  "endgame.md": {
-    zh: ["要推出什么", "用到的标准事实", "Euler 因子与伽马因子", "从本原特征到全部特征", "右半平面推出 RH", "临界线", "Lean 中的核验", "出处"],
-    en: ["What is to be derived", "Standard facts used", "Euler factors and Gamma factors", "From primitive characters to all characters", "RH from the right half-plane", "The critical line", "The check in Lean", "Sources"],
+  // The five direction pages share one structure (PRD, “对数学家有用”, item 2).
+  "expert-analytic.md": { zh: ["这一块证明了什么", "与其他块的接口", "用到的标准结果", "看起来新的地方", "从哪里读起", "还没有可读证明的步骤", "出处"], en: ["What this block proves", "Interface with the other blocks", "Standard results used", "Where it looks new", "Where to start reading", "Steps with no readable proof yet", "Sources"] },
+  "expert-cm.md": { zh: ["这一块证明了什么", "与其他块的接口", "用到的标准结果", "看起来新的地方", "从哪里读起", "还没有可读证明的步骤", "出处"], en: ["What this block proves", "Interface with the other blocks", "Standard results used", "Where it looks new", "Where to start reading", "Steps with no readable proof yet", "Sources"] },
+  "expert-unitary-theta.md": { zh: ["这一块证明了什么", "与其他块的接口", "用到的标准结果", "看起来新的地方", "从哪里读起", "还没有可读证明的步骤", "出处"], en: ["What this block proves", "Interface with the other blocks", "Standard results used", "Where it looks new", "Where to start reading", "Steps with no readable proof yet", "Sources"] },
+  "expert-automorphic.md": { zh: ["这一块证明了什么", "与其他块的接口", "用到的标准结果", "看起来新的地方", "从哪里读起", "还没有可读证明的步骤", "出处"], en: ["What this block proves", "Interface with the other blocks", "Standard results used", "Where it looks new", "Where to start reading", "Steps with no readable proof yet", "Sources"] },
+  "expert-galois.md": { zh: ["这一块证明了什么", "与其他块的接口", "用到的标准结果", "看起来新的地方", "从哪里读起", "还没有可读证明的步骤", "出处"], en: ["What this block proves", "Interface with the other blocks", "Standard results used", "Where it looks new", "Where to start reading", "Steps with no readable proof yet", "Sources"] },
+  "expert-questions.md": {
+    zh: ["怎样定这份清单", "导数", "定理 A", "定理 B", "定理 C", "扭化定理的输入", "背景结果中的缺口", "代码中没有算出的常数", "给专家的问题", "出处"],
+    en: ["How the list was drawn up", "Derivatives", "Theorem A", "Theorem B", "Theorem C", "Inputs of the twisting theorem", "Gaps in the background results", "Constants the code does not compute", "Questions for experts", "Sources"],
   },
   "final-statements.md": {
     zh: ["代码", "数学含义", "名字没有被偷换", "约定", "范围", "机器层面的陈述比对", "出处"],
     en: ["The code", "What they say", "No name has been swapped", "Conventions", "Scope", "Machine comparison of the statements", "Sources"],
   },
   "lean-reading.md": {
-    zh: ["需要人来读的文件", "Mathlib 的三个定义", "五个最终陈述", "本书核验的四个陈述", "通用的读法", "需要人来读和信任的部分", "出处"],
-    en: ["The files a human reads", "Three Mathlib definitions", "The five final statements", "The four statements we checked", "How to read", "What a human has to read and trust", "Sources"],
+    zh: ["需要人来读的文件", "Mathlib 的三个定义", "五个最终陈述", "从 (S2) 到其余各条", "通用的读法", "需要人来读和信任的部分", "出处"],
+    en: ["The files a human reads", "Three Mathlib definitions", "The five final statements", "From (S2) to the others", "How to read", "What a human has to read and trust", "Sources"],
   },
   "provenance.md": {
-    zh: ["步骤", "没有提交号", "已知镜像", "出处"],
-    en: ["Procedure", "No commit identifier", "Known mirrors", "Sources"],
+    zh: ["本书所讲的代码", "文本", "原始归档", "社区仓库", "出处"],
+    en: ["The code this book explains", "The texts", "The original archive", "The community repository", "Sources"],
   },
   "statuses.md": {
     zh: ["七个状态", "次序", "怎么标", "出处的写法", "代码位置", "尚未写成的页面", "常用记号", "出处"],

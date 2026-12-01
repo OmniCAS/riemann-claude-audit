@@ -1,11 +1,11 @@
-This page will be the module graph of the code the book explains: the 803 files of `grh/src` in 29 groups, the background library and the argument in two columns, the groups of the argument in the order of the proof and coloured by the parts of the book; click a group to see its files and their neighbours, each linked to the chapter that treats it and to its source. The graph is read statically from the `import` lines of the files: it shows imports between modules, not dependencies between declarations.
+This page is reserved for the module graph of the code the book explains; it is being rebuilt for the new baseline, and there is no graph yet. Until then, enter the code through the paths in the sources and code anchors of each page: they all point to the source at the pinned commit.
 
 {{code-graph}}
 
 ## When reading the graph
 
-- The directory-level import graph of the original archive is archived with the original route and no longer shown here.
-- The new module graph is being rebuilt; until then the code anchors of the concept pages link directly to the source at the pinned commit.
+- Once built, the graph will show the imports between the 803 files of `grh/src`, read statically from the `import` lines of the files; these are relations between modules, not dependencies between declarations.
+- The directory-level import graph of the original archive is archived with the original route and no longer shown here ([[original-route]]).
 
 ## Sources
 

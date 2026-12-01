@@ -1,7 +1,10 @@
 // Stable thread identifiers; view filters and reading positions are not new discussions.
 // The guides and lists retired on 2026-11-30 (our-check, timeline, the Lean pages, …) are no threads any
 // more: their old threads stay in the comment service (docs/comment-moves-2026-11-30.tsv).
-const sections = new Set(['statuses','final-statements','endgame','provenance','code-graph','lean-reading','results','list','graph','papers','book','computations','ideas-primes-zeros','ideas-why-hard','ideas-stepanov','ideas-chebyshev','ideas-cm-integers','ideas-chain-slopes','ideas-novelty','ideas-explorations','expert-intro','expert-criterion','expert-stepanov','expert-bost','expert-integer','expert-chain','expert-accounting','expert-inputs','expert-gives']);
+// The ten ideas/expert guides retired with the rewrite of the Key ideas column (batch B5: ideas-chain-slopes,
+// ideas-explorations and eight expert-* guides) and the guide endgame (batch B4) likewise keep their old
+// threads in the service.
+const sections = new Set(['statuses','final-statements','provenance','code-graph','lean-reading','results','list','graph','papers','book','computations','ideas-primes-zeros','ideas-why-hard','ideas-stepanov','ideas-chebyshev','ideas-cm-integers','ideas-cancellation','ideas-novelty','expert-intro','expert-analytic','expert-cm','expert-unitary-theta','expert-automorphic','expert-galois','expert-questions']);
 // Concept pages share the thread of their chapter (2026-11-24): the chapter's guide page when it has
 // one, otherwise #/book/<chapter>. The comment service allows at most 500 paths, and the book is
 // read chapter by chapter. To give every concept page its own thread again, make conceptThread

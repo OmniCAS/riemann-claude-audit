@@ -5,7 +5,7 @@
 0<\operatorname{Im}\rho\le 3\cdot10^{12}
  \quad\Longrightarrow\quad \operatorname{Re}\rho=\tfrac12
 \]
-对所有非平凡零点 \(\rho\) 成立。共轭对称性给出对应的负高度范围。这个结论量化到所列高度为止，与上一节关于 \(T\to\infty\) 的比例下界属于不同类型的陈述。
+对所有非平凡零点 \(\rho\) 成立。共轭对称性给出对应的负高度范围。这个结论量化到所列高度为止，与[[critical-line-zeros-proportion|比例定理]]关于 \(T\to\infty\) 的下界属于不同类型的陈述。
 
 ## 证明
 
@@ -27,7 +27,7 @@ N(T)=1+\frac{\vartheta(T)}\pi+S(T),
 
 ## 在本问题中的作用
 
-有限高度的核对同时确认了直线上的零点与带内的计数，在这段范围内把黎曼猜想验证到了每个零点。对更高的虚部，仍需要随高度统一成立的论证。[证明路线](#/book/part-statement)的 [[endgame-reduction|无零点目标]] 对右半平面的高度没有限制，并由 [[endgame-reduction|函数方程给出的反射]] 处理左半带。
+有限高度的计算把直线上的计数与带内的计数配对，在这段范围内说明了每一个零点，对更高的零点则什么也不说。主线不用数值计算：它声称的陈述（[[endgame-reduction]] 中的 (S1) 与 (S2)）没有高度的限制。
 
 ## 出处
 

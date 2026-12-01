@@ -13,11 +13,11 @@ f(t)^\sigma=f'(s^{-1}t).
 
 (c) 设 \(d_K<-4\)，\(E\colon y^2=4x^3-g_2x-g_3\) 且 \(g_2g_3\ne0\)，**Weber 函数**是 \(h(P)=\frac{g_2g_3}{\Delta}x(P)\)。对 \(\mathcal O_K\) 的非零理想 \(\mathfrak m\)，模 \(\mathfrak m\) 的射线类域是 \(K\bigl(j(E),h(E[\mathfrak m])\bigr)\)。
 
-(d) 由 \(j(\mathfrak a)\) 是代数整数，\(E\) 在每个素数处有潜在好约化。这条路线用的是下面的形式：设 \(d\equiv3\pmod4\) 无平方因子，\(E\) 的复乘环为 \(\mathbb Q(\sqrt{-d})\) 的整数环，\(\ell\ge5\)，\(\ell\nmid d\)，\(\iota\colon\mathbb C\cong\mathbb C_\ell\)；则存在 \(\lambda\ne0\)，使 \(g_2'=\lambda^4\iota(g_2)\)、\(g_3'=\lambda^6\iota(g_3)\) 属于 \(\mathbb Q_\ell\) 的完备极大不分歧扩张的整数环，并且 \(g_2'^3-27g_3'^2\) 是单位。这称为 \(\ell\) 处的**好模型**。
+(d) 由 \(j(\mathfrak a)\) 是代数整数，\(E\) 在每个素数处有潜在好约化。在 \(\ell\ge5\) 处有下面的精确形式：设 \(d\equiv3\pmod4\) 无平方因子，\(E\) 的复乘环为 \(\mathbb Q(\sqrt{-d})\) 的整数环，\(\ell\ge5\)，\(\ell\nmid d\)，\(\iota\colon\mathbb C\cong\mathbb C_\ell\)；则存在 \(\lambda\ne0\)，使 \(g_2'=\lambda^4\iota(g_2)\)、\(g_3'=\lambda^6\iota(g_3)\) 属于 \(\mathbb Q_\ell\) 的完备极大不分歧扩张的整数环，并且 \(g_2'^3-27g_3'^2\) 是单位。这称为 \(\ell\) 处的**好模型**。
 
 ## 证明
 
-定理是 Shimura 的形式。证明的思路：设 \(E\) 定义在数域 \(L\supset K\) 上，\(\mathfrak P\) 是 \(L\) 中 \(E\) 有好约化、剩余次数为 \(1\) 的素理想，\(\sigma\) 是它的 Frobenius。约化后的 \(p\) 次 Frobenius 映射 \(\tilde E\to\tilde E^{(p)}\) 可以提升为同源 \(E\to E^{\sigma}\)，在复数上它是乘以 \(\mathcal O_K\) 中一个生成 \(N_{L/K}\mathfrak P\) 的元素；这对这样的 \(\sigma\) 给出定理，再由 Chebotarev 密度定理推到一切 \(\sigma\)。完整证明见出处。推论 (a) 是定理在 \(j\) 上的读法；(b) 由 (a)，\(\sigma=\operatorname{Art}(s)\) 固定 \(j(\mathcal O_K)\) 当且仅当 \(s\) 的理想 \(s^{-1}\mathcal O_K\) 是主理想，这样的理想元构成子群 \(K^\times\prod_{\mathfrak p}\mathcal O_{\mathfrak p}^\times\mathbb C^\times\)，它是 \(\operatorname{Gal}(K^{\mathrm{ab}}/H)\) 在 \(\operatorname{Art}\) 下的原像，对应的类域就是 Hilbert 类域；(c) 中 Weber 函数是 \(E\) 模去 \(\operatorname{Aut}(E)=\{\pm1\}\) 的坐标，把定理用于挠点即得。(d) 在这条路线里不作为文献引用，而是由整体 Artin 互反律与路线自己证明的一个 Chebotarev 型陈述推出。
+定理是 Shimura 的形式。证明的思路：设 \(E\) 定义在数域 \(L\supset K\) 上，\(\mathfrak P\) 是 \(L\) 中 \(E\) 有好约化、剩余次数为 \(1\) 的素理想，\(\sigma\) 是它的 Frobenius。约化后的 \(p\) 次 Frobenius 映射 \(\tilde E\to\tilde E^{(p)}\) 可以提升为同源 \(E\to E^{\sigma}\)，在复数上它是乘以 \(\mathcal O_K\) 中一个生成 \(N_{L/K}\mathfrak P\) 的元素；这对这样的 \(\sigma\) 给出定理，再由 Chebotarev 密度定理推到一切 \(\sigma\)。完整证明见出处。推论 (a) 是定理在 \(j\) 上的读法；(b) 由 (a)，\(\sigma=\operatorname{Art}(s)\) 固定 \(j(\mathcal O_K)\) 当且仅当 \(s\) 的理想 \(s^{-1}\mathcal O_K\) 是主理想，这样的理想元构成子群 \(K^\times\prod_{\mathfrak p}\mathcal O_{\mathfrak p}^\times\mathbb C^\times\)，它是 \(\operatorname{Gal}(K^{\mathrm{ab}}/H)\) 在 \(\operatorname{Art}\) 下的原像，对应的类域就是 Hilbert 类域；(c) 中 Weber 函数是 \(E\) 模去 \(\operatorname{Aut}(E)=\{\pm1\}\) 的坐标，把定理用于挠点即得。(d) 是 Serre–Tate 关于潜在好约化的结果在 CM 曲线上的形式，见出处。
 
 ## 例子
 
@@ -25,10 +25,10 @@ f(t)^\sigma=f'(s^{-1}t).
 
 ## 在本问题中的作用
 
-复乘主定理是虚二次域的显式类域论。在这条路线中它是一个引用的已发表定理（[[lit-main-theorem-cm-j]]），用在惰性素数处的增益：核的整性定理要求曲线 \(\mathcal C\) 在 \(\ell\ge5\)、\(\ell\nmid d\) 处有推论 (d) 中的好模型，它来自整体 Artin 互反律（[[lit-global-artin-reciprocity]]）与 Hilbert 类域的这一描述（[[theta-kernel-integrality-inert]]）。CM 曲线的 Hecke 特征也由主定理得到（[[cm-hecke-characters]]）。宿主域是分圆域的子域，由 \(\mathbb Q\) 上的类域论构造，不用复乘（[[host]]）。射线类域的定义与存在在[[global-class-field-theory]]中。
+复乘主定理是虚二次域的显式类域论。主线只用它的一个软形式，不用互反律：设 CM 格 \(\mathcal E_0\) 的格是 \(\Omega_0\mathcal O_K\)，\(\sigma\in\operatorname{Aut}(\mathbb C/K)\)。则有一个 CM 格 \(\mathcal E_0^\sigma\)，它的 \(a_1\) 是 \(\sigma(a_1)\)，它的 \(\theta\) 的 Taylor 级数是 \(\theta\) 的 Taylor 级数的共轭；还有 \(\mathcal E_0^\sigma\) 的一个周期 \(\Omega_\sigma\) 与 \(K\) 的一个有限理想元 \(\beta_\sigma\)，使得对 \(x\in K\)，\(\sigma\) 把平移 \(T_{x\Omega_0}\theta\) 的 Taylor 级数变成 \(T_{x'\Omega_\sigma}\theta_{\mathcal E_0^\sigma}\) 的 Taylor 级数，\(x'\) 取在 \(\beta_\sigma x\) 的一个邻域中。共轭格来自以 \((\sigma g_2,\sigma g_3)\) 为不变量的单值化，点由各次截面的搬运来对应；\(\beta_\sigma\) 没有被认作 Artin 符号。主线用它控制 theta 函数在挠点处的值与 jet 的全部 Galois 共轭：整真空的值在每个 \(\sigma\) 下仍有界（[[integral-vacuum]]、[[jet-conjugates]]）；Chowla–Selberg 公式中共轭格的面积也由此计算（[[chowla-selberg-formula]]）。推论 (a)–(d) 主线都不按原样使用，CM 格的有限性以格的形式用到（[[lit-main-theorem-cm-j]]）；主线的 CM 曲线 \(y^2+a_1xy=x^3+x\) 的判别式 \(a_1^4-64\) 在每个素数处是单位，这代替了 (d) 那样的好模型（[[complex-multiplication]]）。射线类域的定义与存在在[[global-class-field-theory]]中。
 
 ## 出处
 
-- Shimura 1971（主定理的理想元形式）；Silverman 1994（主定理、Hilbert 类域与 Weber 函数）；Cox 1989（\(\mathbb Q(\sqrt{-15})\) 的类域与型的表示）；Serre–Tate 1968（复乘曲线的潜在好约化）。
-- paper-adriazola-route §4.5（增益一侧引用的已发表输入：整体 Artin 互反、复乘主定理、复乘曲线在 \(\ell\ge5\) 处的好约化）；paper-jaswal-zenodo §4.4（好模型的假设由整体 Artin 互反提供）。
-- alpoge-lean-archive：`Formalism/LocalToGlobal/TorsionIntegrality/CMGoodModels/Statement.lean`（`IsGoodModel`、`CM2`）；`Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/CmGoodModelOfGlobalArtinReciprocity.lean`（`cmGoodModel_of_globalArtinReciprocity`）；`ReciprocityTheory/ReductiveGroups/UnramifiedIntegrals/CmAllOf.lean`（`cm2`）。
+- Shimura 1971（主定理的理想元形式，定理 5.4）；Silverman 1994（主定理、Hilbert 类域与 Weber 函数）；Milne 2020（*Complex Multiplication*，9.17）；Cox 1989（\(\mathbb Q(\sqrt{-15})\) 的类域与型的表示）；Serre–Tate 1968（复乘曲线的潜在好约化）。
+- Lean（提交 `72fead10`）：`Lib/CM/ChowlaSelberg.lean`（`New.CMLattice.IsComplexMultiplicationData`、`New.CMLattice.complex_multiplication_theta`）；`Lib/CM/ConjugateCurve.lean`（`New.CMLattice.exists_galConjugate_of_g₂_g₃`、`New.CMLattice.galConjugate`、`New.CMLattice.taylorAtZero_theta_eq_taylorVia`、`New.CMLattice.exists_taylorVia_twistedTranslate_theta`）；`New/Derivatives/Vacuum/IntegralVacuum.lean`（`New.Parameters.norm_ringEquiv_intVacuum_le`：整真空的值的共轭有界）。
+- Liu，*The Rhythm of Primes*，附录 B.9，定理 B.22，第 466 页；§13.4，第 64 页。

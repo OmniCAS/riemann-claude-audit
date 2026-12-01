@@ -34,7 +34,7 @@ Adding the five constant contributions and the single point at infinity gives \(
 
 ## Role in this problem
 
-Taking absolute values term by term gives only a bound of order \(q\). Geometry gives a square-root bound through the curve's Frobenius eigenvalues. Accounting for the weighted contribution of each point directly in cohomology is the basis of the more general trace formula and of averaging over families. In the [part on the sources of the argument](#/book/part-origins) in the proof route, the [[stepanov-method|auxiliary-function method]] turns the same question into one of poles and high-order vanishing. The [[jacobi-sums-over-primes|character averages]] in the [part on host fields and auxiliary primes](#/book/part-host) likewise require cancellation, over primes subject to congruence conditions.
+Taking absolute values term by term gives only a bound of order \(q\); geometry gives a square-root bound through the Frobenius eigenvalues of a curve. [[stepanov-method|Stepanov's method]] proves a bound of the same exponent for quadratic character sums, with a worse constant, by polynomials alone. The main line does not use these bounds: its only estimate for character sums, in the [[choice-of-d]], is the [[polya-vinogradov|Pólya–Vinogradov inequality]] for sums of a Dirichlet character over initial intervals of integers.
 
 ## Sources
 

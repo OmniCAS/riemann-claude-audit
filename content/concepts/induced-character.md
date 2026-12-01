@@ -23,13 +23,11 @@
 
 主特征。\(\mathbf 1_1\) 提升到模 \(6\) 得到 \(\mathbf 1_6\)：\(\mathbf 1_6(n)=1\) 当且仅当 \(\gcd(n,6)=1\)。
 
-不同模数之积。\(\chi_{-3}\)（模 \(3\)）与 \(\chi_{-4}\)（模 \(4\)）都提升到模 \(12\) 再相乘，得到模 \(12\) 唯一的本原特征（见 [[primitive-character-conductor]] 的表）。同理，设 \(\xi\) 是导子为 \(f\) 的本原特征，\(q\) 与 \(d\) 是不整除 \(f\) 的两个不同奇素数，\(i,j\in\{0,1\}\)。则 \((\cdot/q)\) 与 \((\cdot/d)\) 是导子为 \(q\)、\(d\) 的本原特征，乘积 \(\xi\,(\cdot/q)^i(\cdot/d)^j\)（在模 \(fqd\) 上）由导子为 \(f\,q^i\,d^j\) 的本原特征诱导：素数 \(q\) 只在 \(i=1\) 时出现在导子中，\(d\) 只在 \(j=1\) 时出现。
+不同模数之积。\(\chi_{-3}\)（模 \(3\)）与 \(\chi_{-4}\)（模 \(4\)）都提升到模 \(12\) 再相乘，得到模 \(12\) 唯一的本原特征（见 [[primitive-character-conductor]] 的表）。同理，设 \(\xi\) 是导子为 \(f\) 的本原特征，\(d\) 是不整除 \(f\) 的奇素数。则 \((\cdot/d)\) 是导子为 \(d\) 的本原特征，乘积 \(\xi\,(\cdot/d)\)（在模 \(fd\) 上）是导子为 \(fd\) 的本原特征。
 
 ## 在本问题中的作用
 
-从本原特征推到一切特征时，要求两边关于极点的例外对得上。陈述 (ZF) 对本原特征只在 \(\psi=\mathbf 1_1\) 时除去 \(s=1\)（[[endgame-reduction]]）；对一切特征的陈述在 \(\chi=\mathbf 1_N\) 时除去 \(s=1\)。因为提升是单射，\(\chi\neq\mathbf 1_N\) 时诱导它的 \(\chi^*\neq\mathbf 1_1\)，于是对非主的 \(\chi\)，\(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 中的零点就是 \(L(s,\chi^*)\) 的零点，(ZF) 排除它们（[[endgame-reduction]]、[[l-function-imprimitive-factors]]）。
-
-证明路线后面各章的特征通常是不同模数的特征之积，例如宿主域给出的扭 \(\xi\,(\cdot/q)^i(\cdot/d)^j\)，都要先提升到公共的模数（[[good-pair-of-primes]]、[[host-conditions]]）。由上面的导子公式，这些扭的导子由 \(f\)、\(i\)、\(j\) 决定；更换模数不改变诱导的本原特征，因而不改变 \(L\) 函数在临界带中的零点（[[existence-of-good-pairs]]）。
+主线在两个方向上改变模数。向上：在[[one-sided-criterion]]的推论 3 中，模 \(N\) 的特征 \(\chi\) 换成它诱导的模 \(q_0=18480N\) 的特征 \(\psi\)；对 \(\rho\ne1\) 有 \(L(\rho,\psi)=L(\rho,\chi)\prod_{p\mid q_0}(1-\chi(p)p^{-\rho})\)（[[l-function-imprimitive-factors]]），所以 \(L(s,\chi)\) 的零点也是 \(L(s,\psi)\) 的零点，而定理 1 排除了后者。提升是单射，所以 \(\chi\ne\mathbf 1_N\) 当且仅当 \(\psi\ne\mathbf 1_{q_0}\)，两边在极点处的例外相同。向下：过渡到临界线时（[[endgame-reduction]] 的引理 4），以及计数坏素数时（[[choice-of-d]] 定理 2 的证明，模 \(Nd\) 的扭 \(\xi\chi_d\) 由 \(\psi\chi_d\) 诱导，\(\psi\) 是诱导 \(\xi\) 的本原特征），特征都换成诱导它们的本原特征。两个模数的素因子相同时，两个特征是同一个函数，不出现 Euler 因子；[[existence-of-data]]定理 3 的 Lean 证明对模 \(M_0^k\) 的实特征用了这一点，它们由模 \(M_0^2\) 的特征诱导。
 
 ## 常见误区
 
@@ -39,3 +37,4 @@
 
 - Davenport 2000：诱导特征与本原特征。
 - Montgomery–Vaughan 2007：特征之积的导子。
+- Lean，commit `72fead10`：Mathlib 的 `DirichletCharacter.changeLevel` 与 `DirichletCharacter.LFunction_changeLevel`，用于 `New/Reduction/OneSidedBound.lean` 的 `New.grh` 与 `Lib/Analytic/QuadraticTwist.lean` 的 `New.zero_density_quadTwist`；`Lib/Analytic/Primes.lean` 中的 `New.exists_regularL_eq_of_sq_eq_one`。

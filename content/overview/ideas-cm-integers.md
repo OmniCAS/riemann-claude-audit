@@ -1,51 +1,42 @@
-Chebyshev 的论证比较一个整数的可除性与它的大小，但中间二项式系数只能给出常数（[Chebyshev：可除性对大小](#/ideas-chebyshev)）。这条路线的出发点是换一个更好的“整数”：它来自有复乘的椭圆曲线，在惰性素数处被迫高度可除，而且可除的指数恰好量出平滑素数和 \(G\) 的核。形式群与恒等式是经典的或初等的；把单个数换成格之间的映射，是这条路线声称的做法。
+Chebyshev 的比较需要一个被许多素数整除、大小又可以算出来的对象。这条证明用有复乘的椭圆曲线的 theta 函数的导数：在不分裂的素数（即惰性的素数与 \(d\)）处它们被迫高度可除，可除的指数以 \(\log p\) 为权求和，恰好是素数余项里的那个加权素数和。形式群的部分是经典的；把它推广到许多变量、许多位上的计数，是证明的第二部分，本书目前只读了它的陈述。
 
-## 惰性素数处的形式群
+## 不分裂的素数处的形式群
 
-设椭圆曲线 \(E\) 有复乘 \(\mathcal O_K\)，\(K\) 是虚二次域（[[complex-multiplication]]）。按 Deuring 的判别法，对好约化的素数 \(p\ge5\)，\(E\) 模 \(p\) 超奇异当且仅当 \(p\) 在 \(K\) 中不分裂；这时 \(a_p\equiv0\pmod p\)，又 \(|a_p|\le2\sqrt p<p\)，所以在惰性素数处 \(a_p=0\) {{status:classical}}。[计算一栏](#/computations?at=toy-finite-field)中，有复乘 \(\mathbb Z[i]\) 的 \(y^2=x^3-x\) 在 \(5\le p<2000\) 的 301 个素数里有 154 个 \(a_p=0\)，恰好是 \(p\equiv3\pmod4\) 的那些；没有复乘的 \(y^2=x^3+x+1\) 只有 5 个。
-
-超奇异性在局部上的表现是形式群的高（[[formal-groups-height]]）。惰性素数处形式群的高为 2，对数可以取成
+设椭圆曲线有复乘 \(\mathcal O_K\)，\(K=\mathbb Q(\sqrt{-d})\)（[[complex-multiplication]]）。在 \(K\) 中惰性的好约化素数 \(p\) 处，它的约化是超奇异的，形式群的高为 \(2\)（[[formal-groups-height]]）。对数可以取成
 \[
-l(X)=X+\frac{X^{p^2}}p+\frac{X^{p^4}}{p^2}+\cdots .
+l(X)=X+\frac{X^{p^2}}p+\frac{X^{p^4}}{p^2}+\cdots ,
 \]
-归纳可证，反函数中 \(X^a\) 的系数的 \(p\) 进赋值不小于 \(-(a-1)/(p^2-1)\)。函数在 0 处的 \(a\) 阶导数是这个系数乘以 \(a!\)，而 \(v_p(a!)=a/(p-1)-O(\log a)\)，所以净得的可除指数是
+反函数中 \(X^a\) 的系数的 \(p\) 进赋值不小于 \(-(a-1)/(p^2-1)\)。\(a\) 阶导数是这个系数乘以 \(a!\)，而 \(v_p(a!)=a/(p-1)-O(\log a)\)，所以净得的可除指数是
 \[
 \frac a{p-1}-\frac a{p^2-1}=\frac{ap}{p^2-1}=a\Bigl(\frac1p+\frac1{p^3}+\frac1{p^5}+\cdots\Bigr)
 \]
-减去 \(O(\log a)\)。分裂素数处形式群的高为 1，反函数的分母几乎吃掉 \(a!\) 的全部可除性，没有净增益 {{status:classical}}。公告第 2 步写下的正是这个指数：对 CM 曲线上的 theta 函数 \(\theta\) 与周期 \(\Omega\)，\(D^a\theta(0)/\Omega^a\) 被 \(p^{a/p+a/p^3+\cdots-O(\log a)}\) 整除（[[invariant-derivation-cm-idea]]）。最简单的例子是双纽线正弦：它的导数 \(A_n=\mathrm{sl}^{(n)}(0)\) 是整数，\(v_3(A_{101})=37\) 而 \(3\cdot101/8=37.875\)，\(v_7(A_{101})=14\) 而 \(7\cdot101/48\approx14.73\)，分裂素数 5 与 13 都不整除它。
+减去 \(O(\log a)\)。分裂素数处形式群的高为 \(1\)，反函数的分母几乎吃掉 \(a!\) 的全部可除性，没有净增益 {{status:classical}}。在 \(y^2=x^3-x\)（复乘 \(\mathbb Z[i]\)）上，形式群参数的第 \(101\) 阶导数在 \(3,7,11\) 处的指数是 \(37,14,9\)，而 \(101\,p/(p^2-1)\) 是 \(37.9,14.7,9.3\)；分裂素数 \(5,13,17\) 不整除任何一个非零的导数（[计算一栏](#/computations?at=formal-group-valuation)）。
 
-## 可除的指数恰好是平滑素数和的核
+## 可除的指数就是素数和
 
-把每一项截断成 \(\max(a/p^i-w,0)\) 并令 \(y=a/w\)，它就是 \(w\,(y/p^i-1)_+\)，正是[[smoothed-chebyshev-functions|平滑 Chebyshev 函数]] \(G(y)=\sum_{n\le y}\Lambda(n)(y/n-1)-y\log y+(1+\gamma)y\) 的核。设 \(d\equiv3\pmod4\) 是素数，\(\chi\) 是模 \(d\) 的二次特征。惰性素数的奇次幂上 \(1-\chi(p^i)=2\)，偶次幂上为 0，在 \(p=d\) 处为 1，于是惰性素数处的截断信用（[[inert-prime-credit]]）满足
+上式只含 \(p\) 的奇数次幂，而惰性素数的奇数次幂恰是 \(1-\chi_d(p^h)=2\) 的那些幂；偶数次幂处 \(1-\chi_d=0\)，分裂素数处也是 \(0\)。所以以 \(\log p\) 为权，可除的指数就是 \(\sum_\nu\Lambda(\nu)(1-\chi_d(\nu))\,a/\nu\) 的形状：素数余项里的权在这里自然出现。
+
+证明中的 theta 函数定义在 \(E=K(\zeta_{q_1})\) 的全部 \(f\) 个无穷位 \(\tau\) 上。Frobenius 把位 \(\tau\) 处的变量与位 \(-p^e\tau\) 处的变量耦合，那里的求导阶数由权 \(\kappa(-p^e\tau)\) 给定，于是每一项被截成斜坡。在位 \(\tau\) 处求 \(y\) 阶导数，\(p\) 处被保证的指数是**局部素数和**
 \[
-\sum_{n\le y}\Lambda(n)\bigl(1-\chi(n)\bigr)\Bigl(\frac an-w\Bigr)=a\Bigl(\log\frac aw-1-\gamma+\frac{L'}L(1,\chi)\Bigr)+w\,(G-G_\chi)(y),
+s_p(y,\tau)=v(\pi_p)\sum_{e\in I_p}\Bigl(\frac y{p^e}-\kappa(-p^e\tau)\Bigr)_+ ,\qquad
+s_{\mathrm{fin}}(y,\tau)=2\sum_p\log p\;s_p(y,\tau),
 \]
-其中 \(G_\chi(y)=\sum_{n\le y}\Lambda(n)\chi(n)(y/n-1)+y\,\tfrac{L'}L(1,\chi)\)（[[inert-prime-identity]]）。这是一个初等恒等式，[计算一栏](#/computations?at=inert-identity)对 12 个 \(d\) 与 108 组参数逐项核对过。
-
-左边是可除性，右边的主项是大小量级的项，二者之差恰好是 \(w(G-G_\chi)\)。所以只要有一个对象在惰性素数处恰好被这么多整除、大小又恰好是右边的主项，比较两者就给出 \(G-G_\chi\) 的上界。大小一侧的一次项来自 CM 周期：按 Chowla–Selberg 公式，平均对数周期是 \(\log\Omega=\gamma+\log(2\pi/\sqrt d)-\tfrac{L'}L(1,\chi)\)（[[cm-mean-period]]），同一个常数 \(\tfrac{L'}L(1,\chi)\) 在两侧出现并相消 {{status:reconstruction}}。主项是 \(a\log a\) 量级，要证的误差是 \(\sqrt a\) 量级，所以比较必须精确到 \(a\) 的一次项（[[three-error-shapes]]）。
+其中 \(I_p\) 是使 \(1-\chi_d(p^e)\ne0\) 的指数 \(e\ge1\)，\(\pi_p\) 是 \(p\) 之上的素元，\(v(p)=1\)，和截到 \(p^e\le a\)（[[derivative-count]]）{{status:statement}}；\(s_{\mathrm{fin}}\) 正是[[total-remainder]]中的素数和。在很多变量、沿子式之积求导的情形下，这个下界（只差 \(fN^3\log\) 量级的误差）是[[derivative-count]]，可除性能达到也有一个陈述（[[bound-attained]]）；两者本书都只读了陈述。
 
 ## 一个数为什么不够
 
-双纽线数这样的单个整数有三个缺陷 {{status:reconstruction}}。其一是取整：每个素数的实际指数与平滑指数可以相差 1，对 \(p\le n\) 累计约为 \(\sum_{p\le n}\log p\approx n\)，与一次项同量级。其二，只有惰性素数出现，权重是 \(1-\chi(p)\)，量出的是 \(G-G_\chi\) 而不是 \(G\)。其三是大小：\(\log|A_n|\approx n\log n\)，而惰性素数只贡献约 \(\tfrac12n\log n\)，“可除性不超过大小”成立，却差了一倍。
+单个导数有三个缺陷。其一，可除性只在不分裂的素数处，大小却是 \(a\log a\) 的量级，惰性素数只占约一半（[Chebyshev：可除性对大小](#/ideas-chebyshev)）。其二，每个素数各取整一次，累计与要估计的量同阶。其三，比较必须精确到一次项：主项是 \(a\log a\) 量级，要证的误差小得多，所以大小一侧的常数也必须算准。
 
-换成 \(\mathbb Z[i]\) 的 theta 级数，大小降到约 \(\sqrt{n!}\)，正合所需，可除性却不够：\(n=120\) 时 3 的指数是 14，模型要求 \(120\cdot3/8=45\)；Weierstrass \(\sigma\) 函数在 \(n=101\) 时也只有 13，对 37.9 {{status:reconstruction}}。小的大小与高的可除性同时成立，是关于路线中一个特定 theta 核的陈述（[[theta-kernel-integrality-inert]]、[[valuation-estimate-inert]]），目前只有 Lean 证明，没有人写出常规证明 {{status:statement}}。
-
-> 说法不一。公告第 2 步的可除指数，在不同对象上核对的结果不同。一种核对在最简单的例子 \(\mathbb Z[i]\) 的 theta 函数上算出的指数比公告的小；另一种读法说，对 CM 曲线的 Weierstrass 函数，这个指数是一条已知的定理；第三种在 CM 点 \(\tau=i\) 处算 \(E_4\) 的 Taylor 系数，得到的速率只有 \(2n/(p^2-1)\)，达不到每个素数 \(a/p\) 的量级。三者算的不是同一个函数，所以不是正面冲突；但第 2 步照字面对哪个对象成立，没有一致的说法。
+证明对第三点的处理是：一个 \(j\) 阶导数被记的大小是 \(s_\infty(j)=\log j!+j\log(M/\Omega)\)，其中 \(\Omega\) 由 \(\log\Omega=\gamma-\operatorname{Re}\tfrac{L'}L(1,\chi_d)+\log(2\pi/\mathrm{rd}_E)\) 给出，是 CM 椭圆曲线周期的类平均（Kronecker 极限公式与 Chowla–Selberg 公式，[[cm-mean-period]]）；同一个常数 \(\tfrac{L'}L(1,\chi_d)\) 出现在素数余项的常数 \(c_1\) 中，所以在大小减去期望的素数和时相消（[[sizes-of-data]]，[[archimedean-size]]）。前两点则由换成格之间的映射来处理。
 
 ## 换成格之间的映射
 
-路线的修补逐一针对这三个缺陷 {{status:reconstruction}}。针对取整，把单个数换成格之间的线性映射，可除性按秩平均，不再对每个素数各取整一次；映射的矩阵元是定号酉群上 theta 级数在原点的导数（[[theta-series]]、[[iterated-theta-lifts]]）。针对只有惰性素数，在宿主域上对特征求平均，把 \(G-G_\chi\) 换成所需的正组合（[从 zeta 函数到整个特征族](#/ideas-family)）。针对大小，theta 级数是 Gauss 型的，范数由 Gauss 积分算出，例如 Fock 模型中 \(\|z^a\|^2=a!\)，于是大小约为 \(\sqrt{a!}\)；格的体积由 [[siegel-mass-formula|Siegel 质量公式]]与 CM 周期控制。可除性与大小的比较由斜率不等式完成，重数由提升的链提供，见[用 theta 提升链代替重数](#/ideas-chain-slopes)。一份只讲 \(\zeta\) 的导读把这一比较写成一条主不等式（[[seven-inequalities]]），它本身仍取自 Lean（[[load-bearing-b-divisibility]]）{{status:statement}}。
-
-这些机制在第四部展开：[复乘与形式群](#/book/i-bg-cm)、[惰性素数处的增益](#/book/i-gain)；惰性素数上的和见[惰性素数上的和](#/book/c-inert)，CM 周期与高度见[周期映射的高度与 CM 周期](#/book/a-heights)。
+对象换成定酉群上自守形式之间的 theta 提升：复合提升的值是 CM 椭圆曲线的 theta 函数在原点的导数（jet）的组合，每一次提升在每个位上求导，\(m\) 次提升构成一条链，可除性的指数沿链相加（[[iterated-theta-lifts]]，[[composite-lift]]）。对一个 \(D\) 维空间里的整族向量，可除性按秩平均，每个素数只取整一次；比较由 Gram 行列式完成。这些在[theta 函数的导数](#/book/part-derivatives)一部展开（第 28–32 章），给专家的入口见[复乘与形式群](#/expert-cm)。
 
 ## 出处
 
-- 经典结果按标准文献：CM 曲线在惰性素数处的超奇异约化（Deuring 1941；Silverman 1986，*The Arithmetic of Elliptic Curves*）；形式群的高与对数（Lubin–Tate 1965、Honda 1970）；Chowla–Selberg 公式（Chowla–Selberg 1967）；Siegel 质量公式。
-- 公告（alpoge-remark）第 3 页，时间线第 2 条（惰性素数处的可除指数）。
-- \(\zeta\) 情形导读（paper-rubinstein-zeta）§I.0–I.3（Chebyshev 的论证换上更好的“整数”；双纽线数与形式群模型；三个缺陷）、§I.4.1（\(\mathbb Z[i]\) 的 theta 函数与 Weierstrass \(\sigma\) 函数的数值；“大小与可除性兼得”是最深的局部陈述）、§I.7、§I.9。
-- 代码地图导读（paper-jaswal-zenodo）§1 与第 5 页（模型 \((D^a\vartheta)(0)/\Omega^a\)：可除性减大小等于 \(G-G_\chi\)；第 2 步的指数对 Weierstrass 函数是 Katz 的定理）、表 1（惰性素数处 theta 核的整性无文献）。
-- 架构导读（paper-naskrecki-guide）§4（高度可除的非零代数整数不能小）。
-- 主线论文（paper-adriazola-route）§4.4（\(E_4\) 在 CM 点的 Taylor 系数）、§4.5（赋值估计与信用）、§5 Proposition 5.1（惰性素数恒等式）。
-- 长篇讲解（paper-kramer-unpacking）§5.7（有限处的整性与无穷处的范数由乘积公式比较）。
-- 说法不一框：在 \(\mathbb Z[i]\) 的 theta 函数上核不出的是 \(\zeta\) 情形导读 §I.4.1 与 §I.9；“对 Weierstrass 函数是已知定理”是代码地图导读的读法；\(E_4\) 的速率见主线论文 §4.4。
-- 数值：计算一栏的 toy-finite-field（第 1 部分，CM 曲线的 \(a_p\)）与 inert-identity；双纽线数的赋值是本书的精确计算，见 [[invariant-derivation-cm-idea]] 一页。
+- 经典结果：CM 曲线在惰性素数处的超奇异约化（Deuring 1941；Silverman，*The Arithmetic of Elliptic Curves*）；形式群的高与对数（Lubin–Tate 1965，Honda 1970）；Chowla–Selberg 1967；Kronecker 极限公式。
+- 局部素数和与素数和的关系、计数、可达：Liu，*The Rhythm of Primes*（[paper-liu-rhythm](#/paper/paper-liu-rhythm)），§§11–14（定理 11.4，第 47 页；定理 12.12，第 57 页；定理 14.11，第 77 页）；Lean `New.Data.localPrimeSum`、`New.Parameters.norm_jet_minorProd_le_of_hasNormalForm`、`New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（提交 `72fead10`）。
+- \(\Omega\) 与常数的相消：Lean `New.Parameters.bigOmega`（提交 `72fead10`），见 [[sizes-of-data]] 与 [[cm-mean-period]] 两页的出处。
+- 双纽线的例子：Rubinstein，*An outline of the shortened proof*（[paper-rubinstein-outline](#/paper/paper-rubinstein-outline)），“Complex multiplication forces divisibility by the inert primes”一节。
+- 数值：[计算一栏](#/computations?at=formal-group-valuation)。

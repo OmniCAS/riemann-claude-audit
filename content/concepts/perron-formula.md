@@ -46,10 +46,9 @@ C\sum_{n\ne x}|a_n|\Bigl(\frac{x}{n}\Bigr)^c
 
 ## 在本问题中的作用
 
-Perron 公式把 \(\psi\) 或它的平滑形式写成竖线积分。下一节用[[contour-shift-residues|移线与留数]]从这些积分中取出主项和零点项，得到[[explicit-formula|显式公式]]。在黎曼猜想的假设下，零点项中的 \(x^\rho\) 都具有模 \(x^{1/2}\)。
-
-斜坡公式给出[证明路线](#/book/part-statement)所用平滑权重的反演形式。[[mellin-transform-chebyshev|平滑和的变换计算]]使用同一个核的正向积分，把算术侧的上界化为关于变换极点的问题，再应用[[windowed-landau-criterion|窗口判据]]。
+主线不用 Perron 公式。它只用正向的变换（[[mellin-transform]]）；从变换回到素数余项的那一步，即余项的素数定理（[[one-sided-bound]]，定理 4），用一个 Tauber 型定理读出变换的一个 Taylor 系数，而不沿竖线作反演积分。本页是推导 [[explicit-formula]] 的背景：Perron 公式把 \(\psi(x)\) 写成竖线积分，[[contour-shift-residues]] 再从中取出主项与零点项。
 
 ## 出处
 
-Titchmarsh 1986，*The Theory of the Riemann Zeta-Function*，截断公式。Montgomery–Vaughan 2007，*Multiplicative Number Theory I*，Dirichlet 级数的反演及误差。paper-adriazola-route §2.1，斜坡权重的正向变换。
+- Titchmarsh 1986，*The Theory of the Riemann Zeta-Function*：截断公式。Montgomery–Vaughan 2007，*Multiplicative Number Theory I*：Dirichlet 级数的反演及误差。
+- Lean，commit `72fead10`：`Lib/Analytic/PrimeNumberTheorem/Tauberian.lean` 的文件头说明，那里的 Tauber 型定理用一个 Taylor 系数代替 Montgomery–Vaughan §6.2 中的围道积分。

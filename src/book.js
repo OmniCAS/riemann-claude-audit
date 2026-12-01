@@ -5,7 +5,7 @@
 // A page of the book is one of
 //   - the introduction (#/book),
 //   - a part: its opening page (#/book/<part id>), the part's introduction and its chapters,
-//   - a chapter: its guide when it has one (#/endgame, #/third-party, …), otherwise #/book/<id>,
+//   - a chapter: its guide when it has one (#/final-statements, #/provenance, …), otherwise #/book/<id>,
 //   - a section: a concept page (#/c/<id>), written or an outline page (src/main.js).
 //
 // The book has twelve parts (the PRD's 〇–十 and the appendices) with several hundred sections;

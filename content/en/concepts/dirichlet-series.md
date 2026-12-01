@@ -60,7 +60,7 @@ Unlike for power series, the boundary of convergence may carry no singularity at
 
 ## Examples
 
-For the non-principal character \(\chi_4\) modulo 4 (\(\chi_4(n)=1,-1,0\) for \(n\equiv1\), \(n\equiv3\) and even \(n\)), the series at \(s=\tfrac12\), \(1-\tfrac1{\sqrt3}+\tfrac1{\sqrt5}-\tfrac1{\sqrt7}+\cdots\), has alternating terms decreasing to 0 and so converges; but \(\sum n^{-1/2}\) diverges, so the convergence is not absolute. This is \(\sigma_c=0<1=\sigma_a\). At \(s=1\) the series converges to \(\pi/4\).
+For the non-principal character \(\chi_4\) modulo 4 (\(\chi_4(n)=1,-1,0\) for \(n\equiv1\), \(n\equiv3\) and even \(n\)), the series at \(s=\tfrac12\), \(1-\tfrac1{\sqrt3}+\tfrac1{\sqrt5}-\tfrac1{\sqrt7}+\cdots\), has alternating terms decreasing to 0 and so converges; but \(\sum_{n\ \text{odd}}n^{-1/2}\) diverges, so the convergence is not absolute. This is \(\sigma_c=0<1=\sigma_a\). At \(s=1\) the series converges to \(\pi/4\).
 
 From \((1*1)(n)=\sum_{d\mid n}1=d(n)\) we get \(\zeta(s)^2=\sum_nd(n)n^{-s}\), where \(d(n)\) is the number of divisors. For \(n=12\) the factorisations \(12=dm\) are \((1,12),(2,6),(3,4),(4,3),(6,2),(12,1)\), so \(d(12)=6\). Likewise, among the divisors \(1,2,3,4,6,12\) of 12 only \(2,3,4\) are prime powers, so
 \[
@@ -78,11 +78,16 @@ Conversely, \(\frac1{2\pi i}\int_{(c)}y^s\frac{ds}{s(s-1)}=(y-1)_+\) for \(c>1\)
 
 \(\zeta(s)\) and \(L(s,\chi)\) are given by absolutely convergent Dirichlet series only for \(\operatorname{Re}s>1\). The zeros that the Riemann Hypothesis is about all lie where the series of \(\zeta\) diverges, and the values there are defined by [[analytic-continuation]]; for a non-principal character the series of \(L(s,\chi)\) converges conditionally in the critical strip, but the location of the zeros cannot be read off from it either. The main use of the series in this problem is the logarithmic derivative: \(-\zeta'/\zeta=\sum_n\Lambda(n)n^{-s}\) puts the primes into the coefficients and turns zeros into poles, and the [[explicit-formula]] comes from this.
 
-The analytic frame of [the proof route](#/book/part-statement) rests on the ramp integral above. The [[smoothed-chebyshev-functions]] are prime sums with the ramp weight, and their Mellin transforms are \(-\tfrac{L'}{L}(s,\chi)\big/\bigl(s(s-1)\bigr)\) plus terms that cancel the principal part at \(s=1\) ([[mellin-transform-chebyshev]]). The [[windowed-landau-criterion]] is a variant of Landau's theorem: it does not need non-negative coefficients, and from a one-sided upper bound for these functions on a sequence of windows it concludes that the Mellin transform has no poles in a half-plane, that is, that the \(L\)-functions have no zeros there.
+The main line starts from an identity of this kind. Let \(d\) be an odd prime not dividing \(q\) and \(\chi_d\) the Legendre symbol modulo \(d\); put \(\lambda_q(n)=\Lambda(n)\bigl(1-\chi_d(n)\bigr)\) for \(n\equiv1\pmod q\) and \(\lambda_q(n)=0\) otherwise. By orthogonality of characters, \(\lambda_q(n)=\varphi(q)^{-1}\sum_{\psi\bmod q}\bigl(\psi(n)-\psi\chi_d(n)\bigr)\Lambda(n)\), and by \(-\frac{L'}{L}(s,\chi)=\sum\chi(n)\Lambda(n)n^{-s}\) ([[log-derivative-l]]), for \(\operatorname{Re}s>1\)
+\[
+\sum_{n\ge1}\lambda_q(n)n^{-s}=\frac{s}{\varphi(q)(s-1)}+G_q(s),
+\]
+where \(G_q\) is the mean, over the characters \(\psi\) modulo \(q\), of the differences between the logarithmic derivatives of the twists \(L(s,\psi\chi_d)\) and of the \(L(s,\psi)\) (with \(L(s,\psi)\) replaced by \((s-1)L(s,\psi)\) for the principal character), minus \(1/\varphi(q)\) ([[one-sided-criterion]], Lemma 4). The left side makes sense only for \(\operatorname{Re}s>1\); the right side is meromorphic on \(\mathbb C\), and its poles record the zeros of these \(L\)-functions. The one-sided criterion reads off from a bound on the side of the primes that these poles do not exist.
 
 ## Sources
 
 - Davenport 2000: the \(L\)-series of characters and their convergence.
 - Montgomery–Vaughan 2007: abscissae of convergence of Dirichlet series, uniqueness, Dirichlet convolution and Perron's formula.
 - landau-1905: a Dirichlet series with non-negative coefficients has a singularity at the real abscissa of convergence.
-- paper-adriazola-route §2.1: the Mellin integrals of the ramp and the formulas (2.3)–(2.4).
+- Liu, *The Rhythm of Primes*, Definition 4.1 and Lemma 4.4 (pp. 15–16).
+- Lean, commit `72fead10`: `New.LSeries_lambdaKResidueClass_eq_add_logDerivMean` (`New/Reduction/Zeros/PrimeError.lean`); Mathlib's `LSeries`.

@@ -1,31 +1,43 @@
 ## 内容
 
-归档把工具链固定为 Lean v4.33.1（2026-08-21 发布），把 Mathlib 固定为官方仓库中 tag v4.33.1 所指的提交；清单中另外八个包都指向各自官方仓库的主分支或一个版本标签上的提交（[[lake-build-system]]、[[build-configuration]]）。全部提交号列在[来源、版本与哈希](#/provenance)的出处中。
+一份 Lean 形式化的含义取决于它所用的 Lean 与 Mathlib 的版本：内核的修复、策略的行为、Mathlib 中定义的细节与名字都随版本变化（[[lean-4]]、[[mathlib]]）。所以本书讲的代码连同它的工具链一起固定。
 
-两项核对说明这些固定是干净的。社区仓库逐个把清单中的固定与 GitHub 上的仓库比对：Mathlib 的那个提交是在 tag v4.33.0（位于主分支上）之上的一个提交，只改了工具链文件；其余各包的提交都在各自的主分支上。MIT 的核验记录把构建得到的 Mathlib 与依赖包的 \(8{,}322+378\) 个编译产物与 Mathlib 官方的缓存比对，逐字节一致。所以构建所用的 Mathlib 就是公开发布的那一版，没有被改动；这一点很重要，因为最终陈述用的正是 Mathlib 的定义，而 comparator 发现不了一个被改过的 Mathlib。
+### 展开版与紧凑版的固定
 
-v4.33.1 在 2026 年内核修复的时间线上处于中间：它包含 2026 年夏那次漏洞搜查后的内核修复，不包含 4.34.1 的运行时修复（[[kernel-soundness-bugs]]）。
+重写版仓库所钉提交中的两个文件夹 `grh/` 与 `grh-compact/` 用同一套固定：
 
-### 检查工具的版本
+- 工具链文件 `lean-toolchain` 写 `leanprover/lean4:v4.35.0`。
+- 构建文件 `lakefile.toml` 只要求一个依赖：官方仓库的 Mathlib，固定在一个提交上（见出处）。清单 `lake-manifest.json` 记下 Mathlib 与它的八个传递依赖（plausible、LeanSearchClient、import-graph、ProofWidgets、aesop、quote4、batteries、lean4-cli）各自的提交，都指向官方仓库。
+- 构建文件对全部文件设定几个选项：关闭自动隐式参数，`maxSynthPendingDepth = 3`，`maxHeartbeats = 4000000`，一个打印选项，以及线程栈大小 `--tstack=400000`（[[global-settings]]）。
 
-各项检查用到的工具版本并不相同，这带来几处要注意的地方：
+仓库说明给出的构建步骤是 `lake exe cache get`（下载所钉 Mathlib 的预编译缓存）、`lake build`，再用 `lake env lean scripts/PrintAxioms.lean` 列出五个定理的公理。在 12 核、24 GB 内存的机器上，一次构建要一到两小时；没有 Mathlib 缓存时再加约 85 分钟。
 
-1. 导出工具 lean4export 的 tag 是 v4.33.0，却要用 v4.33.1 来编译，因为 Lean 拒绝读取由另一个构建写出的编译产物，而导出工具必须读归档的产物。
-2. `lake comparator`、它的内核与随它发布的检查器属于 v4.36.0；所以第三方先在 v4.33.1 下构建并导出，再用 v4.36.0 的工具检查导出。
-3. v4.36 的 lean4lean 读不了 v4.33.1 产生的导出，因为核心库中的一个定义在 v4.36 改了；lean4lean 因此用主分支、以 v4.33.1 编译，逐模块重放编译产物。
-4. 本书核验末端推导时用 comparator 与 lean4export 的 v4.33.0 tag，以 v4.33.1 构建，Mathlib 与归档的固定相同（[本书的 comparator 核验](#/our-check)）。
+### 原始归档的固定
+
+原始归档固定的是 Lean v4.33.1 与 Mathlib tag v4.33.1 所指的提交。那时比对工具 `lake comparator` 从 Lean 4.35 起才有，所以社区的流程是用 v4.33.1 构建并导出，再用 v4.36.0 的工具检查导出；导出工具 lean4export 取 tag v4.33.0，用 v4.33.1 编译。2026-11-22，社区仓库把原始代码整体升级到 Lean 与 Mathlib v4.36.0，那已是另一份代码（[[community-repo-drift]]）。
+
+展开版所钉的 v4.35.0 已带比对工具，构建、导出与比对可以用同一个版本，不必跨版本。
 
 ## 例子
 
-Mathlib 的固定可以这样复核：在 Mathlib 的克隆中比较 tag v4.33.0 与归档所固定的提交，差别只有工具链文件一个；再确认 tag v4.33.0 是主分支的祖先。这两步都只读 git 的历史，不需要信任归档。
+| 对象 | Lean | Mathlib | 依据 |
+|---|---|---|---|
+| 展开版 `grh/`、紧凑版 `grh-compact/` | v4.35.0 | 所钉的提交 | 两个文件夹的 `lean-toolchain` 与 `lake-manifest.json` |
+| 主线文本附录 E 的重建 | 4.35.0（Lake 5.0.0） | 同一提交 | 附录 E.1 的版本表 |
+| 原始归档 | v4.33.1 | tag v4.33.1 | 归档的 `lean-toolchain` 与清单 |
+| 社区仓库 2026-11-22 的流程 | 构建与导出 v4.33.1，比对 v4.36.0 | tag v4.33.1 | 社区仓库的说明（“Two Lean versions”一段） |
+| 社区仓库 PR #66 之后 | v4.36.0 | v4.36.0 | repo-community-pr66 |
+
+本书引用的 Mathlib 名字与文件路径，都指展开版所钉的 Mathlib 提交。
 
 ## 在本问题中的作用
 
-版本固定使“检查的是哪一份 Mathlib、哪一个内核”有确定的答案，第三方的构建因此可以复现（[[third-party-build]]）。它也决定了证据的强弱：同一份证明，由 v4.33.1 的内核接受与由 v4.36.0 的内核及独立检查器接受，分量不同；后者中官方内核对完整导出的那一遍还在运行（[[official-kernel-pending]]）。社区仓库升级到 v4.36.0 之后是另一份代码，需要重新核验（[[lean-module-system]]）。
+版本固定使“读的是哪一份 Mathlib、哪一个内核”有确定的答案。最终陈述只用 Mathlib 的定义（[[main-file]]），而比对工具只能保证解答证明了挑战文件中的陈述，发现不了一个被改过的 Mathlib；所以知道用的是哪个官方提交，是读懂陈述的前提。他人在这个工具链上做过哪些检查，见[[community-checks]]。
 
 ## 出处
 
-- 归档（alpoge-lean-archive）：`lean-toolchain`、`lake-manifest.json`、`lakefile.toml`。
-- repo-community-notes 的“Dependencies”“Lean version”“Tools”三节（逐个固定的比对、Mathlib 提交只改工具链文件、v4.33.1 的发布日期与所含修复、lean4export 与 lean4lean 的编译方式）。
-- verify-mit-sutherland（Mathlib 编译产物与官方缓存的比对，2026-11-22 04:35 UTC 的状态）。
-- 本书的末端核验：本仓库 `lean/README.md`；工具的提交见[本书的 comparator 核验](#/our-check)的出处。
+- repo-grh-lean，提交 `72fead102f663d5c7a407964a13dc0cf9d977207`：`grh/lean-toolchain`、`grh/lakefile.toml`、`grh/lake-manifest.json`（Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`；plausible `dfa4f381`、LeanSearchClient `d6b4c7be`、import-graph `a41f0e9a`、ProofWidgets `df72b022`、aesop `4a174c49`、quote4 `dce0ad79`、batteries `66e46918`、lean4-cli `c24fe607`）；`grh-compact/` 的同名文件；`README.md` 与 `grh/README.md` 的“Build”一节。
+- Liu，*The Rhythm of Primes*，附录 E.1（第 490 页：Lean 4.35.0 的提交 `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`、Lake 5.0.0、Mathlib 提交）。
+- 原始归档：alpoge-lean-archive（Lean 与 Mathlib v4.33.1；Mathlib 提交 `0df444a360eaa60ab8c11dca51a86af692955474`）。
+- 社区仓库（repo-community）2026-11-22 的说明“Checking it”与核验笔记（repo-community-notes）的“Lean version”“Tools”两节；repo-community-pr66。
+- 内核修复：blog-demoura-postmortem；多个独立内核：blog-demoura-verified-kernels。

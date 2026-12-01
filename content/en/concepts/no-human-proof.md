@@ -1,53 +1,45 @@
 ## Statement
 
-As of 2026-11-22, there is no human-reviewed, complete natural-language proof of the theorem the development claims. There are three reasons.
+As of 30 November 2026, the theorem claimed by the formalisation has no complete, peer-reviewed written proof. There are three reasons.
 
-First, the author released only Lean code. The announcement says that AI-generated text already exceeds 250,000 pages, but that posting such an unreadable long text would be inappropriate, so the author decided to release only Lean and intends to simplify the argument and write it up properly later; that text has not been released anywhere ([[unpublished-long-text]]).
+First, the original announcement published only Lean code. It says that the AI-generated text already exceeds 250,000 pages, that publishing such an unreadable document seemed inappropriate, and that the argument is to be simplified and written up properly later; that text has not been published.
 
-Second, the existing reconstructions and guides were all drafted by AI or written with heavy AI involvement, and none has been externally reviewed, including the end-to-end written reconstruction this book uses as its skeleton ([[main-line-paper]]).
+Second, the README of the rewritten version that this book explains says that the proof has passed machine checks only, that no mathematician has read it through, and that no paper comes with it.
 
-Third, every text states its own gaps, and none writes the whole argument to the point where a referee could check it line by line independently of the code.
+Third, none of the existing texts has been refereed, and each leaves gaps (see the table below). None writes the whole argument out to the point where it can be separated from the code and checked line by line by a referee.
 
-At the same time, the machine check of the whole development is reported to pass by several parties. This raises one of the focal questions of the discussion: how to regard a proof that can be verified by machine but cannot yet be read by anyone.
+Meanwhile, the formalisation has passed machine checks run by others ([[community-checks]]). The usual order is a paper first, read and accepted by referees, with a formalisation, if any, much later; here the order is reversed: first a machine-checkable proof, then attempts to turn it into a readable text. A machine check answers "is the written statement proved?", not "why is it true, which ideas does it use, which step is new?"; only someone who understands the proof can answer those ([[what-a-build-establishes]]).
 
-The usual order is: first a paper, which referees understand and accept, and a formalisation, if any, much later. Here the order is reversed: first a machine-checkable proof, and only afterwards attempts to write it up as a paper. A machine check answers “does the written statement have a proof”; it does not answer “why does the proof work, which ideas does it use, what is new”, which only someone who has understood the proof can answer ([[what-a-build-establishes]]). The reconstructions have put the skeleton of the argument and most of its mechanisms into mathematical language, but the deepest parts, several internal packages of the geometric core and the statements without a known reference, still have proofs only in Lean.
+## Example
 
-## Examples
+First, size. The readable edition has about 300,000 lines of code and the main text has 497 pages, about 600 lines of code per page on average; the outline read first has 48 pages.
 
-Compare sizes first. The archive has 17,374,215 lines and the end-to-end written reconstruction 67 pages; read as a compression, each page corresponds to about \(17{,}374{,}215/67\approx2.6\times10^5\) lines of code. The abstract of that reconstruction infers that human review is a task of “fewer than 70 pages”, but it also concedes that seven internal packages have not been written out, so the page count estimates the reconstructed part, not the length of a complete proof.
-
-Next, statements proved only in Lean. An issue of the community repository asked whether a “rank-uniform local Bessel estimate” (`WLoc1`) in Theorem B has a reference; the only answer was to point to its proof in Lean. A step-by-step code map lists ten statements on the chain for which no reference is known, for instance the integrality of corrected theta kernels at inert primes (`IntInert`) and the seesaw identity along the whole chain (`unfoldings_of_chain`); the appendix [Ten statements without a known reference](#/book/ap-noref) lists them one by one.
+Next, a concrete gap. The main text says that it proves the part of the argument in full and only states the results of the library; its Appendix B lists the results of the library as literature, with the form used and the sources. By the heads of the code files, two of them, the comparison of trace formulas and the bound for odd classes, are variants of results of the literature: the first uses integrable idempotent kernels instead of pseudo-coefficients, with no truncation and no endoscopy; the second proves only an upper bound for the length at finite level, given by one explicit integer. The main text lists them as ready-made results of the literature. The constant in the Chowla–Selberg formula is not derived in the text either. At such places the reader can only go back to the code ([[library-conventions]]).
 
 ## Evidence and scope
 
-The table lists the main existing texts and the gaps they state themselves.
+The table lists the existing texts with what they cover and where their gaps are; none has been refereed.
 
-| Text | Length | Coverage | Stated gaps |
+| Text | Length | Covers | Gaps |
 |---|---|---|---|
-| End-to-end written reconstruction | 67 pages | the whole route, five steps and four load-bearing points | seven internal packages not fully read; literature boundary not compared with sources; geometric core only reconstructed from the Lean text |
-| Guide to the case of \(\zeta\) | 164 pages | \(\zeta\) only | everything is reduced to one main inequality, whose assembly and several inputs are quoted from Lean and not proved in the text |
-| Step-by-step code map | 54 pages | the whole chain, with files and lines for each step | complete proofs only for the elementary links; Galois representations, the covolume bound and near-orthogonality only stated or sketched |
-| Long exposition | 137 pages | a four-part exposition by theme | the deep construction theorems are only identified in the source |
-| Attribution note | 73 pages | an overview in classical language and the attribution of ideas | says it was mostly written by AI and cannot guarantee faithfulness to the code |
-| Architecture guide | 11 pages | overview of the whole route | Sections 4–7 are read from the Lean source and the announcement, not re-derived |
+| The main text | 497 pages | everything, written from the pinned readable edition; the reduction (Part I) is complete | Parts II to VI are often outlines close to the vocabulary of the code; two statements each miss a hypothesis; the notation for \(\beta_\ell\) and \(N\) is inconsistent; single author, drafted with AI assistance |
+| The outline read first | 48 pages | the reduction, and the main inequality from Theorems A, B, C, each step with a complete proof; three small numerical models | A, B, C only in outline; one step on auxiliary forms is described as the decomposition of the chain |
+| The workbook | a set of exercises | GRH from A, B, C, and the three theorems from their inputs | comes with a list of inputs that no text proves and that are recorded as given; drafted and refereed by AI agents |
+| The detailed exposition | 665 pages | a different derivation | changes the parameters, the sizes of the errors and the final bound, and the stronger estimate has no support in the code |
 
-All of these were written with heavy AI involvement, and none has been externally reviewed. Another attempt at GRH, of 940 pages and announced at the same time, follows an entirely different route and is not a guide to this development ([[unpublished-long-text]]).
+How these texts are used in this book, and where they differ from the code, is in [[comparison-texts]] in Appendix C.
 
 ## Role in this problem
 
-This fact determines how the book is written. Machine checking and written proof are reported on two axes ([the statuses and how to read them](#/statuses)): on the machine-checking axis the whole development has third-party checks and only the endgame is certified by this book; on the written-proof axis a step that has a proof only in Lean, and that no reconstruction has written as a checkable argument, is labelled not traced, and the page says what is missing. The final theorems are therefore not traced on the written-proof axis ([[claimed-theorem]]). Most of the geometric core in [divisibility at the finite places](#/book/part-inert), [the archimedean side](#/book/part-archimedean), [Tate–Shafarevich groups and Galois representations](#/book/part-galois) and [seesaw identities and integral structures](#/book/part-seesaw) is in this situation; [the analytic frame](#/book/part-statement), the accounting of the chain, the auxiliary primes and [the assembly](#/book/part-assembly) have written proofs in the text. The status step by step is in [[status-by-step]].
-
-## Common pitfalls
-
-- Taking the machine check for a human-readable proof. The former is reported by several parties; the latter does not yet exist.
-- Taking the guides for reviewed proofs. Each guide is an account drafted or assisted by AI, and each states what it has not read.
-- Thinking the 250,000 pages are the proof in words. The text has not been released, and what it is can only be guessed ([[unpublished-long-text]]).
-- Reading the joint statement as acceptance by mathematicians. The joint statement concerns the correctness of the formalisation only, not mathematical understanding.
+This fact determines how the book is written. The status of each page says only how far the book takes the mathematics: a complete proof in the book, a reconstruction from a named text, the shape of the argument only, or the statement only ([status labels](#/statuses)). The reduction and the derivation of the main inequality from the three theorems have complete proofs in the book; in the parts on the proofs of Theorems A, B and C most pages reach an outline or a statement, and each gap is named where it occurs.
 
 ## Sources
 
-- Announcement (alpoge-remark), p. 1 (the intention to write up the argument), p. 2 and footnote 2 (the 250,000 pages; only Lean released).
-- End-to-end written reconstruction (paper-adriazola-route): abstract (the estimate of fewer than 70 pages), §1.3 (the seven internal packages), §11; guide to the case of \(\zeta\) (paper-rubinstein-zeta), introduction to Part I and §I.9; code map (paper-jaswal-zenodo), Table 1; long exposition (paper-kramer-unpacking); attribution note (paper-zhang-ihes); architecture guide (paper-naskrecki-guide), the remark on p. 10.
-- `WLoc1`: repo-community-issue59.
-- Discussion and press: news-nature, zulip-main, zm-morrison-no-doubts, zm-loeffler-statement-scope (the joint statement concerns the formalisation only).
-- The independent attempt of the same days: paper-masullo-music, blog-vakil-masullo.
+- The announcement: alpoge-remark, page 1 (the intention to write the argument up), page 2 and footnote 2 (250,000 pages of text; only the Lean is published).
+- The rewriting: repo-grh-lean, `README.md`, section "Status" (commit `72fead10`).
+- The main text: Liu, *The Rhythm of Primes* (paper-liu-rhythm), §1.4 (page 6), Appendix B (from page 457); its limits as described in the entry paper-liu-rhythm.
+- The heads of the code files (commit `72fead10`): "Relation to the literature" in `Lib/Adelic/TraceFormula/TraceComparison.lean` and `Lib/Cyclotomic/OddSha.lean`.
+- The outline read first: Rubinstein, *An outline of the shortened proof* (paper-rubinstein-outline), Hexagon 2611.01258v2.
+- The workbook: Nelson, *GRH via exercises* (paper-nelson-workbook).
+- The detailed exposition: Li, *Alpöge's proof of the generalized Riemann hypothesis for Dirichlet L-functions: a detailed exposition* (paper-li-exposition), Hexagon 2611.01264v1.
+- Discussion: zm-loeffler-statement-scope (the joint statement concerns the formalisation); blog-tao (a proof that exists only in Lean; digesting it takes time).

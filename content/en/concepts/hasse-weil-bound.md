@@ -38,7 +38,7 @@ The two counts over the base field both lie in \([6-2\sqrt5,6+2\sqrt5]\). Twisti
 
 ## Role in this problem
 
-Over the integers the explicit formula also gives a counting error in terms of zeros, whereas the count on the curve over every extension comes from one finite set of inverse roots. In the [part on the sources of the argument](#/book/part-origins) in the proof route, the [[stepanov-method|auxiliary-function method]] gives a different approach starting from the point count. High-order vanishing at rational points is forced and balanced against the dimension cost and pole bound. That balance motivates the construction borrowed for the integer problem.
+Over the integers the explicit formula also writes a counting error through zeros, but on a curve the count over every extension comes from one finite set of inverse roots. For \(y^2=f(x)\), [[stepanov-method|Stepanov's method]] proves the same bound with a worse constant and without zeta functions; the exponent \(\tfrac12\) cannot be lowered, since \(|N-p|\) comes close to \(2\sqrt p\) for elliptic curves. The main line does not use the bound.
 
 ## Sources
 

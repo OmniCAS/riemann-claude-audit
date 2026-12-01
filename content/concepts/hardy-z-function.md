@@ -46,7 +46,7 @@ Z(14)\approx-0.1056,\ Z(14.5)\approx0.2974;\quad Z(21)\approx0.0251,\ Z(21.5)\ap
 
 Hardy 函数是研究临界线上零点的基本工具。数值验证[[riemann-hypothesis]]时，\(Z\) 的变号给出线上零点个数的下界，[[zero-counting-riemann-von-mangoldt]]给出带中零点的总数，两者相等就证明了这一高度以下的零点都在线上，并且都是单零点（[[numerical-verification-rh]]）。证明临界线上有无穷多个零点的经典论证也用它：一方面 \(\int_T^{2T}|Z(t)|\,dt\ge\bigl|\int_T^{2T}\zeta(\tfrac12+it)\,dt\bigr|=T+O(T^{1/2})\)，另一方面 \(e^{i\vartheta(t)}\) 的振荡使 \(\int_T^{2T}Z(t)\,dt=O(T^c)\)，其中 \(c<1\) 是一个常数；若 \(Z\) 在 \([T,2T]\) 上不变号，两者的绝对值应相等，所以 \(T\) 充分大时每个 \([T,2T]\) 中都有线上的零点。比较 \(Z\) 与 \(|Z|\) 的平滑平均可以得到更强的结果：线上的零点占全部零点的正比例（[[critical-line-zeros-proportion]]）。
 
-证明路线不在临界线上找零点，而是排除 \(\operatorname{Re}s>\tfrac12\) 中的零点（[[critical-strip-line]]），所以不用 Hardy 函数。
+这本书讲的证明不在临界线上找零点，而是排除 \(\operatorname{Re}s>\tfrac12\) 中的零点，再由函数方程得到临界线上的结论（[[endgame-reduction]]），所以不用 Hardy 函数。
 
 ## 出处
 

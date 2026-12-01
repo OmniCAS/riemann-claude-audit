@@ -7,7 +7,7 @@
 - **(S3)** 对每个\(N\ge1\)、模\(N\)的每个 Dirichlet 特征\(\chi\)（本原与否均可）以及每个满足\(0<\operatorname{Re}s<1\)的\(s\)：若\(L(s,\chi)=0\)，则\(\operatorname{Re}s=\tfrac12\)。
 - **(S4)** 与 (S3) 相同，但只对本原特征\(\chi\)。
 
-形式化以五个 Lean 声明结束，它们的陈述就是这些：(S1) 出现两次，是两个陈述字面上相同的声明，然后是 (S2)、(S3)、(S4)。(S1) 是黎曼猜想（[[riemann-hypothesis]]），对所有\(s\in\mathbb C\)陈述，而不限于临界带；(S2) 是 Dirichlet \(L\)函数广义黎曼猜想的半平面形式，(S3) 是它的临界线形式（[[grh-dirichlet]]）。
+形式化以五个 Lean 声明结束，它们的陈述就是这些：(S1) 出现两次：两个声明的类型是两个不同的常量，按定义展开后是同一个类型（[[final-statement-rh]]）；然后是 (S2)、(S3)、(S4)。(S1) 是黎曼猜想（[[riemann-hypothesis]]），对所有\(s\in\mathbb C\)陈述，而不限于临界带；(S2) 是 Dirichlet \(L\)函数广义黎曼猜想的半平面形式，(S3) 是它的临界线形式（[[grh-dirichlet]]）。
 
 **定理 1。** 由 (S2) 可推出 (S1)、(S3) 与 (S4)。
 

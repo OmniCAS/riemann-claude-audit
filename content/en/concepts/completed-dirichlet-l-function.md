@@ -50,9 +50,9 @@ A numerical check of the functional equation for all primitive characters of mod
 
 ## Role in this problem
 
-The endgame of the proof route uses the completed L-function in the critical strip. Let \(\psi\) be primitive, \(0<\operatorname{Re}s<1\) and \(L(s,\psi)=0\). By the second point, \(\Lambda(s,\psi)=0\); the functional equation gives \(\Lambda(1-s,\bar\psi)=0\); \(1-s\) also lies in the right half-plane, and the second point once more gives \(L(1-s,\bar\psi)=0\). If \(\operatorname{Re}s<\tfrac12\), then \(\operatorname{Re}(1-s)>\tfrac12\), which contradicts non-vanishing on the half-plane \(\operatorname{Re}s>\tfrac12\). So non-vanishing on the half-plane implies that all zeros in the critical strip lie on the critical line ([[endgame-reduction]]). This uses only that the gamma factor does not vanish on the right half-plane, and no cancellation in the left half-plane.
+The passage from the half-plane to the critical line ([[endgame-reduction]]) uses the completed L-function in the critical strip. Let \(\psi\) be primitive, \(0<\operatorname{Re}s<1\) and \(L(s,\psi)=0\). By the second point, \(\Lambda(s,\psi)=0\); the functional equation gives \(\Lambda(1-s,\bar\psi)=0\); \(1-s\) also lies in the right half-plane, and the second point once more gives \(L(1-s,\bar\psi)=0\). If \(\operatorname{Re}s<\tfrac12\), then \(\operatorname{Re}(1-s)>\tfrac12\), which contradicts non-vanishing on the half-plane \(\operatorname{Re}s>\tfrac12\). So non-vanishing on the half-plane implies that all zeros in the critical strip lie on the critical line. This uses only that the gamma factor does not vanish on the right half-plane, and no cancellation in the left half-plane.
 
-The Mellin transform of the smoothed Chebyshev functions uses the ordinary logarithmic derivative \(L'/L\), not the completed L-function; its poles in \(\operatorname{Re}s>0\) come directly from the zeros of \(L(s,\chi)\) and \(L(s,\bar\chi)\) ([[dirichlet-l-function]], [[smoothed-chebyshev-functions]]).
+In the [[choice-of-d]] the completed L-function appears as \(\Gamma_j(s)L(s,\chi)\), with \(\Gamma_j(s)=\tfrac12\Gamma_{\mathbb R}(s+j)\), the Mellin transform of the theta series of a primitive twist ([[dirichlet-theta-series]]). There the gamma factor must be bounded below on a rectangle in \(\tfrac12\le\operatorname{Re}s\le1\), which holds because \(\Gamma_{\mathbb R}(s+j)\) has neither zeros nor poles in \(\operatorname{Re}s>0\).
 
 ## Common pitfalls
 
@@ -65,3 +65,4 @@ The gamma factor is not harmless in the left half-plane: at \(s=-\mathfrak a-2k\
 - Davenport 2000: gamma factors, \(\xi(s,\chi)\) and theta series, trivial zeros.
 - Iwaniec–Kowalski 2004: completed L-functions and the local factor at infinity.
 - Tate 1967: local zeta integrals.
+- Lean, commit `72fead10`: Mathlib's `DirichletCharacter.gammaFactor`, `DirichletCharacter.completedLFunction` and `DirichletCharacter.LFunction_eq_completed_div_gammaFactor`; `New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero` in `Lib/Analytic/ZeroSymmetry.lean`; `New.gaussianMellin_eq` (\(\Gamma_j(s)=\Gamma_{\mathbb R}(s+j)/2\)) and `New.hasMellin_thetaSeries_char` in `Lib/Analytic/DirichletTheta.lean`.

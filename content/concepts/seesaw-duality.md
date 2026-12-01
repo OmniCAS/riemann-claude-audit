@@ -70,11 +70,10 @@ I=\int_{[H]}\int_{[G']}\theta_\phi(x,y)\,f(y)\,g(x)\,dy\,dx .
 
 ## 在本问题中的作用
 
-seesaw 对偶是沿链的 seesaw 恒等式的经典原型（[[seesaw-along-chain]]）：每一步把“提升的周期”换成“周期的提升”，沿链反复使用，就把链顶的 Bessel 周期写成链底的迭代周期。它也是倍化方法与 Rallis 内积公式的来源（[[rallis-inner-product-formula]]），以及非拟分裂酉群上 theta 积分比例关系的背景（[[theta-integral-agreement]]）。这条路线在记录一侧用公理刻画的 Weil 表示陈述并证明了 seesaw 型的恒等式，包括最后一步的逐点 seesaw 恒等式；可除性一侧的核是否就是这个 Weil 表示的 theta 核，是 [[column-chain]] 中的假设 (W)，路线没有写出。上面例子里的 \((\mathrm{GL}_a,\mathrm{GL}_b)\) 对偶，在路线中是有限位处 seesaw 律的输入之一（[[lit-metaplectic-representation]]）。
+Kudla 的 seesaw 在主线中出现三次。第一，沿链的 seesaw 恒等式的机制就是它：把下链的像与 \(Y_m\) 上的形式配对，把 \(m\) 次提升作为 theta 下降移到另一边，再把源形式的 Bessel 周期一次一个提升地展开；每一步是 Bessel 或 Fourier–Jacobi 周期在一次 theta 提升下的转移，这在局部与整体都是已知的（[[seesaw-identity]]、[[unfolding-stages]]）。第二，交换恒等式中的一个方格（先升后降与先降后升）用的是一个变体：两对酉对偶对的 theta 核在一族张成的 Fock 多项式上相差中等的因子，数据取模一个理想；若提升的有限个周期之和在一切实平移下与一族固定的数成比例，则转置提升的周期也如此（[[one-square]]）。第三，倍化的 seesaw 是 Rallis 内积公式的出发点，主线用它计算一次提升的范数（[[rallis-inner-product-formula]]、[[adjoint-theta-lift]]）。上面例子中的 \((\mathrm{GL}_n,\mathrm{GL}_k)\) 对偶就是定空间之间的提升在 Fock 模型中的代数（[[reductive-dual-pairs]]）。
 
 ## 出处
 
 - Kudla 1984（seesaw 对偶对）；Howe 1979、Howe 1989（约化对偶对与经典不变量理论）；Harris–Kudla–Sweet 1996（酉对偶对上亚辛覆盖的分裂）；Weil 1965（theta 核的中等增长与收敛）；Goodman–Wallach 2009（\((\mathrm{GL}_n,\mathrm{GL}_k)\) 对偶、Cauchy 公式与 Littlewood–Richardson 规则）。
-- paper-adriazola-route §4.7（seesaw 恒等式的输入：\((\mathrm{GL}_a,\mathrm{GL}_b)\) 的 Howe 对偶、\(U(n+1)\) 到 \(U(n)\) 分支的重数一、Schur 引理、Weyl 模的不可约性；分裂位处线性模型中的 seesaw）。
-- paper-jaswal-zenodo §4.3（逐步的 seesaw 恒等式在文献中已知，沿整条链的则未找到文献）。
-- alpoge-lean-archive：`Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/UnfoldingsOfChain.lean`（`GlobalTheory.Unf.unfoldings_of_chain`，其中最后一条律 `SeeLast`）；`Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/LastSeeSawThetaIdentityStatement.lean`（`GlobalTheory.T.lastSeeSaw_thetaIdentity`）。
+- Lean（提交 `72fead10`）：`Lib/Weil/Seesaw.lean`（`New.Exchange.seesaw_periods`：周期的 seesaw）；`Lib/Weil/Periods/Unfolding.lean`（`New.Grading.integral_besselGroup_unfold`、`New.Grading.hasSum_unfoldStep`：Bessel 周期在一次 theta 提升下的展开）；`Lib/SiegelWeil/RallisInner/Doubling.lean`（倍化）。
+- Liu，*The Rhythm of Primes*，附录 B.15，命题 B.27，第 471 页；§18，第 103 页；§31，推论 31.2，第 261 页；附录 B.21，第 478 页。

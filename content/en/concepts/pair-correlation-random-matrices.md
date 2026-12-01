@@ -34,7 +34,7 @@ The sum includes all ordered pairs. For consecutive zeros, the two-point density
 
 ## Role in this problem
 
-Pair correlation describes the local statistics a candidate spectrum in the [[hilbert-polya-idea|spectral proposal]] should have. It uses differences of ordinates, so agreement by itself cannot determine the real part of each zero. The [[windowed-landau-criterion|windowed criterion]] in [the proof route](#/book/part-statement) controls a prime sum sensitive to real parts. A zero with real part \(\beta\) contributes a term involving \(x^\beta\) in the explicit formula. The [[katz-equidistribution|finite-field equidistribution theorem]] of the preceding chapter illustrates how, with a geometric spectrum, monodromy and a trace formula can yield statistics.
+Pair correlation describes the local statistics that a candidate spectrum for the [[hilbert-polya-idea|spectral proposal]] should have. It uses differences of ordinates, so agreement alone cannot determine the real part of any zero; the [[katz-equidistribution|equidistribution theorem]] over finite fields shows how, with a geometric spectrum, monodromy and a trace formula yield such statistics. The main line does not use zero statistics: the remainder in its criterion sees real parts, since a zero \(\rho\) of an \(L(s,\psi)\) gives a pole of the transform of the remainder at \(\rho\) itself, unless zeros of the twists \(L(s,\psi\chi_d)\) at \(\rho\) cancel it; the choice of \(d\) ensures that they do not ([[one-sided-criterion]], [[choice-of-d]]).
 
 ## Sources
 

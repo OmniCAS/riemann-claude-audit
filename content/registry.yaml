@@ -1,4 +1,4 @@
-# Concept registry of the site: 435 concepts in 14 layers, one per part of content/book.yaml.
+# Concept registry of the site: 398 concepts in 14 layers, one per part of content/book.yaml.
 #
 # THIS FILE IS THE SOURCE OF TRUTH, together with content/en/registry.yaml and content/book.yaml. Edit it
 # with a small script (python3 -I), not by hand. The rebase onto grh/ of lsernau/grh-lean@72fead10
@@ -58,7 +58,7 @@ layers:
   summary: 代码背景库的十六个主题目录合成十二章：每章写陈述、出处，以及代码用的是哪一种形式。
 - id: part-formalization
   title: 这份形式化
-  summary: 这份形式化与社区的核验；五条最终陈述；两个版本与原始路线；读 Lean 陈述所需的最少知识。
+  summary: 这份形式化与社区的核验；五条最终陈述；版本与所钉的提交；读 Lean 陈述所需的最少知识。
 - id: part-appendix
   title: 附录
   summary: 符号与 Lean 名；陈述与声明的对应表；各文本的对照与分歧；原始路线。
@@ -89,15 +89,13 @@ targets:
 - id: final-statement-nonvanishing
   title: 最终陈述：\(\operatorname{Re} s>1/2\) 时 \(L(s,\chi)\ne0\)
 - id: final-statement-critical-line-all
-  title: 最终陈述：一切 Dirichlet 特征的临界线
-- id: final-statement-critical-line-primitive
-  title: 最终陈述：本原特征的临界线
+  title: 最终陈述：临界线（一切特征与本原特征）
 - id: one-sided-criterion
   title: 单侧判据：素数余项的上界推出没有零点
 - id: main-inequality
   title: 主不等式 \(m\cdot\mathrm{rem}\le f\,a\log^5 b\)
 - id: one-sided-bound
-  title: 单侧界 \(R_{q_0}(x)\le C\,x^{-1/2+6\varepsilon}\)
+  title: 单侧界 \(R_{q_0}(x)\le C\,x^{-1/2+6\eta}\)
 concepts:
 - id: guide-what-is-rh
   title: 黎曼猜想说什么
@@ -107,28 +105,27 @@ concepts:
   status: classical
   summary: 黎曼猜想断言 \(\zeta\) 函数的非平凡零点都在直线 \(\operatorname{Re}s=\tfrac12\) 上；它等价于素数计数的误差是 \(O(\sqrt x\log x)\)，是解析数论的中心问题。
   deps: [riemann-hypothesis, riemann-zeta-function, rh-and-prime-error]
-  sources: [Riemann 1859, Titchmarsh 1986, Davenport 2000, Bombieri 2000, verify-mit-sutherland]
-  plan: B5 重写（）：按新代码重写。正文暂为原始路线的旧文。
+  sources: [Riemann 1859, Titchmarsh 1986, Davenport 2000, Bombieri 2000, verify-mit-shortgrh, verify-mit-sutherland, Liu §1.1]
+  code: [Main.lean, Statements.lean]
+  liu: §1.1
 - id: guide-book-plan
   title: 全书的组织
   en: How the book is organised
   layer: part-guide
   kind: background
   status: classical
-  summary: 全书先讲预备知识与问题本身，再沿证明路线一章一章往下直到组装，最后是 2026 年这份 Lean 证明的陈述与核验现状；附录收对照、锚点与核验的细节。
+  summary: 全书先讲预备知识与问题本身，再按证明的结构讲主线，最后是背景库中的已知结果与这份形式化；附录收符号、陈述与代码的对应表、讲解文本的对照与原始路线。
   deps: [guide-what-is-rh]
-  sources: [Adriazola 2026 §1.2]
-  plan: B5 重写（）：按新代码重写。正文暂为原始路线的旧文。
+  sources: [Liu §2, Rubinstein 提纲 §0]
 - id: guide-how-to-read
   title: 怎样读这本书
   en: How to read this book
   layer: part-guide
   kind: background
   status: classical
-  summary: 给不同背景的读者的阅读路径，以及全书统一的状态约定：哪些是经典定理，哪些只经第三方机器核验，哪些只有文字重构。
+  summary: 给不同背景的读者的三条阅读路径，以及页头的七个状态标签：它们说明书中把每一页的数学讲到了什么程度，不表示机器检查。
   deps: [guide-book-plan]
-  sources: [verify-mit-sutherland]
-  plan: B5 重写（）：按新代码重写。正文暂为原始路线的旧文。
+  sources: [paper-liu-rhythm, Rubinstein 提纲]
 - id: mellin-transform
   title: Mellin 变换
   en: The Mellin transform
@@ -139,7 +136,8 @@ concepts:
   summary: Mellin 变换 \(\int_0^{\infty} f(y)y^{s-1}dy\) 把乘性卷积变成乘积，Dirichlet 级数是阶梯函数的 Mellin 变换。
   deps: []
   sources: [标准教材, Mathlib mellin]
-  plan: 定义 Mellin 变换与反演，计算 \(\int_1^{\infty}(y/n-1)_+ y^{-s-1}dy=n^{-s}/(s(s-1))\)，说明 \(G_{\chi}\) 的 Mellin 变换公式。
+  code: [New/Reduction/Zeros/PrimeError.lean, Lib/Analytic/DirichletTheta.lean]
+  liu: 引理 4.4–4.5；§B.5，引理 B.10
 - id: laplace-transform
   title: Laplace 变换
   en: The Laplace transform
@@ -149,7 +147,8 @@ concepts:
   summary: Laplace 变换 \(\int_0^{\infty} g(u)e^{-su}du\) 是 Mellin 变换在 \(y=e^u\) 下的形式，其奇点决定 \(g\) 的增长。
   deps: [mellin-transform]
   sources: [Widder 1941]
-  plan: 定义 Laplace 变换、收敛横坐标与解析性，说明开发在对数变量下把窗口问题写成 Laplace 变换的极点问题。
+  code: [Lib/Analytic/Landau.lean, Lib/Analytic/EntireLFunction.lean, Lib/Analytic/PrimeNumberTheorem/Tauberian.lean]
+  liu: 引理 4.5；§5（引理 5.1–5.4，命题 5.5）；§B.3
 - id: perron-formula
   title: Perron 公式
   en: Perron's formula
@@ -159,7 +158,6 @@ concepts:
   summary: Perron 公式 \(\frac1{2\pi i}\int_{(c)}F(s)x^s\,\frac{ds}{s}\) 把 Dirichlet 级数的系数部分和写成竖线积分，截断形式带显式误差。
   deps: [dirichlet-series, mellin-transform]
   sources: [Davenport 2000]
-  plan: 陈述截断 Perron 公式，比较带 \(1/(s(s-1))\) 核的光滑版本，说明开发中两者的用途。
 - id: contour-shift-residues
   title: 围道平移与留数
   en: Contour shifting and residues
@@ -169,7 +167,8 @@ concepts:
   summary: 把竖线积分左移越过极点，留数给出主项（如 \(x \log x-(1+\gamma)x\) 与零点项），剩余积分给出误差。
   deps: [perron-formula, analytic-continuation]
   sources: [标准教材]
-  plan: 以 \(S_{\zeta}(x)\) 为例演示围道平移，计算 \(s=1\) 的二阶极点留数，说明这正是 \(G_{\zeta}\) 减去的项。
+  code: [Lib/Analytic/Primes.lean]
+  liu: 定理 8.11；§B.4
 - id: identity-theorem-isolated-zeros
   title: 恒等定理与孤立零点
   en: The identity theorem and isolated zeros
@@ -180,7 +179,8 @@ concepts:
   summary: 不恒为零的全纯函数的零点孤立且有有限阶，在零点处 \(f'/f\) 有留数等于阶数的单极点。
   deps: [analytic-continuation]
   sources: [标准教材]
-  plan: 陈述恒等定理与零点阶，说明开发如何用它得到“极点数据”中留数为正的结论。
+  code: [Lib/Analytic/EntireLFunction.lean, New/Reduction/Zeros/PrimeError.lean, Lib/Analytic/Landau.lean]
+  liu: 引理 4.6–4.7，命题 4.9，命题 5.5
 - id: cauchy-estimates
   title: Cauchy 估计
   en: Cauchy estimates
@@ -191,7 +191,8 @@ concepts:
   summary: 圆盘上有界全纯函数的 Taylor 系数满足 \(|f^{(k)}(z)/k!|\le M r^{-k}\)，可用来控制 Taylor 级数的尾项。
   deps: [identity-theorem-isolated-zeros]
   sources: [标准教材]
-  plan: 陈述 Cauchy 估计，说明它在带窗口 Landau 定理中替代单调收敛论证的方式。
+  code: [Lib/Analytic/PrimeNumberTheorem/LFunctionGrowth.lean, Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean, Lib/Analytic/PrimeNumberTheorem/Tauberian.lean]
+  liu: 定理 6.3、6.5；引理 B.4–B.6；§B.3
 - id: landau-nonnegative-coefficients
   title: 非负系数 Dirichlet 级数的 Landau 定理
   en: Landau's theorem on Dirichlet series with non-negative coefficients
@@ -200,8 +201,9 @@ concepts:
   status: classical
   summary: 若 Dirichlet 级数（或 Mellin 积分）的系数非负，则其收敛横坐标处的实点必为奇点，因此单侧界就能推出零点区域。
   deps: [dirichlet-series, mellin-transform, laplace-transform]
-  sources: [Landau 1905, Widder 1941]
-  plan: 陈述 Landau 定理并给出 Taylor 系数非负的证明，说明它如何把 “\(G\le Cx^{\theta}\)” 变成 “\(\operatorname{Re} s>\theta\) 无零点”，以及为什么在窗口情形必须换一种论证。
+  sources: [Landau 1905, Widder 1941, Montgomery–Vaughan 2007, Liu §5]
+  code: [Lib/Analytic/Landau.lean]
+  liu: §5（引理 5.1–5.4，命题 5.5）
   core: true
 - id: borel-caratheodory
   title: Borel–Carathéodory 引理
@@ -212,7 +214,6 @@ concepts:
   summary: 圆盘上全纯函数的模由其实部的上界控制，是在零点区域内估计 \(L'/L\) 的常用工具。
   deps: [cauchy-estimates]
   sources: [标准教材]
-  plan: 陈述引理与其推论（对数导数的局部估计），说明它在 “方盒内 \(L'/L\)” 估计中的作用。
 - id: dirichlet-series
   title: Dirichlet 级数
   en: Dirichlet series
@@ -223,7 +224,8 @@ concepts:
   summary: 形如 \(\sum a_n n^{-s}\) 的级数，在某个右半平面绝对收敛并定义全纯函数，是 \(\zeta\) 与一切 \(L\) 函数的出发点。
   deps: []
   sources: [标准教材, Mathlib LSeries]
-  plan: 定义收敛横坐标与绝对收敛横坐标，给出系数为 1、\(\chi(n)\)、\(\Lambda(n)\) 的例子，并说明 Dirichlet 级数的乘积对应系数的 Dirichlet 卷积。
+  code: [New/Reduction/Zeros/PrimeError.lean]
+  liu: 定义 4.1，引理 4.4
 - id: riemann-zeta-function
   title: 黎曼 zeta 函数
   en: The Riemann zeta function
@@ -234,7 +236,8 @@ concepts:
   summary: \(\zeta(s)\) 在 \(\operatorname{Re} s>1\) 由 \(\sum n^{-s}\) 定义，延拓为 \(\mathbb{C}\) 上除 \(s=1\) 处单极点外全纯的函数。
   deps: [dirichlet-series, analytic-continuation]
   sources: [Titchmarsh 1986]
-  plan: 给出 \(\zeta\) 的定义与延拓（经 Hurwitz \(\zeta\) 或 \(\theta\) 函数），在 \(s=1\) 的单极点与留数 1，并说明 Mathlib 的 riemannZeta 在 \(s=1\) 取约定值 \((\gamma-\log 4\pi)/2\)。
+  code: [Main.lean]
+  liu: §1.1
   core: true
 - id: euler-product
   title: Euler 乘积
@@ -246,7 +249,8 @@ concepts:
   summary: 在 \(\operatorname{Re} s>1\) 时 \(\zeta(s)=\prod_p (1-p^{-s})^{-1}\)，由算术基本定理得到，推出 \(\zeta\) 在该半平面不为零。
   deps: [riemann-zeta-function]
   sources: [Davenport 2000, Mathlib riemannZeta_eulerProduct]
-  plan: 证明 Euler 乘积，说明它如何给出 \(\operatorname{Re} s>1\) 的非零性，并引出 Dirichlet L 函数的 Euler 乘积与非本原特征多出的 Euler 因子。
+  code: [Lib/Analytic/ZeroSymmetry.lean]
+  liu: 引理 B.16
 - id: analytic-continuation
   title: 解析延拓
   en: Analytic continuation
@@ -256,7 +260,8 @@ concepts:
   summary: 全纯函数在更大连通区域上至多有一种全纯延拓，\(\zeta\) 与 \(L\) 函数的“值”在收敛域之外都按延拓来理解。
   deps: []
   sources: [标准教材]
-  plan: 用恒等定理说明延拓的唯一性，以 \(\zeta\) 为例说明“级数之外的值”的含义，并提示形式化中在极点处取约定值的做法。
+  code: [New/Reduction/Zeros/PrimeError.lean, Lib/Analytic/Landau.lean]
+  liu: 引理 4.6，命题 5.5
 - id: gamma-function
   title: Gamma 函数
   en: The Gamma function
@@ -267,7 +272,8 @@ concepts:
   summary: \(\Gamma(s)\) 是阶乘的亚纯延拓，在非正整数处有单极点而处处不为零；\(\Gamma_{\mathbb{R}}(s)=\pi^{-s/2}\Gamma(s/2)\) 是 \(\zeta\) 的阿基米德因子。
   deps: []
   sources: [标准教材]
-  plan: 列出 \(\Gamma\) 的极点、无零点、反射公式与倍元公式，说明 \(\Gamma_{\mathbb{R}}\) 在 \(s=-2n\) 处有极点，以及 Mathlib 在极点处取值 0 的约定 (M4) 如何用于末端推导。
+  code: [Lib/Analytic/ZeroSymmetry.lean, Lib/Analytic/DirichletTheta.lean]
+  liu: 引理 B.16，命题 B.17；§B.5
 - id: functional-equation-zeta
   title: zeta 函数的函数方程
   en: The functional equation of the zeta function
@@ -278,7 +284,8 @@ concepts:
   summary: \(\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\zeta(s)\)，等价地完全 \(\zeta\) 函数满足 \(\Lambda(1-s)=\Lambda(s)\)。
   deps: [riemann-zeta-function, gamma-function]
   sources: [Titchmarsh 1986, Mathlib riemannZeta_one_sub]
-  plan: 用 \(\theta\) 函数的 Poisson 求和证明函数方程，写出对称形式与非对称形式 (M1)(M3)，并说明末端推导如何用它把左半平面的零点反射到右半平面。
+  code: [New/Main.lean]
+  liu: 定理 9.8
 - id: completed-zeta
   title: 完全 zeta 函数
   en: The completed zeta function
@@ -289,7 +296,8 @@ concepts:
   summary: \(\Lambda(s)=\Gamma_{\mathbb{R}}(s)\zeta(s)\) 在 \(s=0,1\) 有单极点，满足 \(\Lambda(1-s)=\Lambda(s)\)，其零点恰为 \(\zeta\) 的非平凡零点。
   deps: [functional-equation-zeta, gamma-function]
   sources: [标准教材]
-  plan: 给出 \(\Lambda\) 的定义、极点与对称性，说明 \(\zeta(s)=\Lambda(s)/\Gamma_{\mathbb{R}}(s)\) 的使用条件 \(s\ne0\)。
+  code: [New/Main.lean]
+  liu: 定理 9.8
 - id: trivial-zeros
   title: 平凡零点
   en: The trivial zeros
@@ -300,7 +308,8 @@ concepts:
   summary: \(\zeta\) 在 \(s=-2,-4,-6,\dots\) 处为零，这些零点来自 \(\Gamma\) 因子的极点，最终陈述 (S1) 把它们排除在外。
   deps: [functional-equation-zeta]
   sources: [Titchmarsh 1986, repo-community-issue34]
-  plan: 由函数方程推出平凡零点，说明 \(s=0\) 不是零点（\(\zeta(0)=-1/2\)），并对照 (S1) 中 “s 不是 \(-2(n+1)\)” 的写法。
+  code: [Main.lean, New/Main.lean]
+  liu: §1.1，定理 9.8
 - id: euler-mascheroni-constant
   title: Euler 常数
   en: Euler's constant
@@ -308,10 +317,11 @@ concepts:
   kind: background
   status: classical
   mathlib: [Real.eulerMascheroniConstant, Real.tendsto_harmonic_sub_log, Real.one_half_lt_eulerMascheroniConstant, Real.eulerMascheroniConstant_lt_two_thirds]
-  summary: \(\zeta(s)=1/(s-1)+\gamma+O(s-1)\)，其中 \(\gamma\) 是 Euler–Mascheroni 常数；平滑 Chebyshev 函数中的 \((1+\gamma)x\) 项由此而来。
+  summary: \(\zeta(s)=1/(s-1)+\gamma+O(s-1)\)，其中 \(\gamma\) 是 Euler–Mascheroni 常数；它进入素数余项 \(R_1\) 的常数 \(c_1=-1-\gamma+\frac{L'}{L}(1,\chi_d)\) 与 CM 周期 \(\Omega\)，两处的 \(c_1\) 恰好相消。
   deps: [riemann-zeta-function]
-  sources: [标准教材]
-  plan: 推导 \(\zeta\) 在 \(s=1\) 的 Laurent 展开，说明 \((s-1)\zeta(s)\) 在 1 处可去且导数为 \(\gamma\)，以及这一事实在平滑 Chebyshev 函数归一化中的作用。
+  sources: [Titchmarsh 1986, Davenport 2000, Liu §8.2, Liu 定理 B.21]
+  code: [New/Reduction/Zeros/PrimeError.lean, Lib/General/NumberTheory/ImaginaryQuadraticField.lean, New/Reduction/Data/FieldsAndPlaces.lean, New/UpperBound/Size/ArchimedeanSize.lean]
+  liu: §8.2，§13.2，命题 20.3，定理 B.21
 - id: hurwitz-zeta
   title: Hurwitz zeta 函数
   en: The Hurwitz zeta function
@@ -322,7 +332,8 @@ concepts:
   summary: \(\zeta(a,s)=\sum_{n\ge0}(n+a)^{-s}\)，\(L(s,\chi)\) 可写成 \(N^{-s}\sum_j \chi(j)\zeta(j/N,s)\)，Mathlib 正是这样定义 Dirichlet L 函数的延拓。
   deps: [riemann-zeta-function]
   sources: [标准教材]
-  plan: 定义 Hurwitz \(\zeta\) 并给出其延拓，说明由它构造 \(L(s,\chi)\) 的方式与共轭关系 \(L(\bar{s},\bar{\chi})=\operatorname{conj} L(s,\chi)\)。
+  code: [Lib/Analytic/DirichletTheta.lean]
+  liu: 引理 B.10
 - id: hadamard-product
   title: Hadamard 乘积
   en: The Hadamard product
@@ -332,7 +343,6 @@ concepts:
   summary: 完全 \(\zeta\) 函数与完全 \(L\) 函数是一阶整函数，可写成对零点的乘积，从而 \(L'/L\) 有对零点的部分分式展开。
   deps: [completed-zeta, completed-dirichlet-l-function, borel-caratheodory]
   sources: [Davenport 2000]
-  plan: 陈述 \(\xi(s)\) 与 \(\xi(s,\chi)\) 的乘积展开，导出 \(L'/L\) 的部分分式公式，为显式公式与 \(L'/L(1,\chi)\) 的界做准备。
 - id: critical-strip-line
   title: 临界带与临界线
   en: The critical strip and the critical line
@@ -342,7 +352,8 @@ concepts:
   summary: 非平凡零点都位于临界带 \(0<\operatorname{Re} s<1\) 内，并关于临界线 \(\operatorname{Re} s=1/2\) 与实轴对称分布。
   deps: [functional-equation-zeta, zeta-nonvanishing-re-one]
   sources: [标准教材]
-  plan: 说明零点的对称性来源（函数方程与共轭），画出临界带，并解释为什么“右半平面 \(\operatorname{Re} s>1/2\) 无零点”已等价于 RH。
+  code: [New/Main.lean, Lib/Analytic/EntireLFunction.lean]
+  liu: 引理 4.6，定理 9.8
 - id: zeta-nonvanishing-re-one
   title: zeta 函数在 \(\operatorname{Re}s=1\) 上没有零点
   en: No zeros of the zeta function on \(\operatorname{Re}s=1\)
@@ -350,20 +361,22 @@ concepts:
   kind: theorem
   status: classical
   mathlib: [riemannZeta_ne_zero_of_one_le_re, DirichletCharacter.norm_LSeries_product_ge_one, DirichletCharacter.LFunction_ne_zero_of_re_eq_one]
-  summary: \(\zeta(s)\ne0\) 对一切 \(\operatorname{Re} s\ge1\) 成立（\(s=1\) 为极点），这是素数定理的关键输入，也是末端推导的标准事实 (M2)。
+  summary: \(\zeta(s)\ne0\) 对一切 \(\operatorname{Re}s\ge1\) 成立（\(s=1\) 为极点），这是素数定理的关键输入；单侧判据用它的 Dirichlet 版本保证 \(G_q\) 在 \(\operatorname{Re}s\ge1\) 上全纯。
   deps: [euler-product]
   sources: [Titchmarsh 1986, Mathlib riemannZeta_ne_zero_of_one_le_re]
-  plan: 给出 3+4cos \(\theta+\cos 2\theta\ge0\) 的经典证明，说明它在形式化中由 Mathlib 提供并用于「RH 的第二条推导」的论证。
+  code: [Lib/Analytic/EntireLFunction.lean]
+  liu: 引理 4.6
 - id: riemann-hypothesis
   title: 黎曼猜想
   en: The Riemann Hypothesis
   layer: part-problem
   kind: conjecture
   status: conjecture
-  summary: 黎曼猜想断言 \(\zeta\) 的每个非平凡零点都满足 \(\operatorname{Re} s=1/2\)；本书讨论的开发声称证明了它：它的最终定理只有第三方的机器核验，没有经人审阅的完整书面证明。
+  summary: 黎曼猜想断言 \(\zeta\) 的每个非平凡零点都满足 \(\operatorname{Re}s=\tfrac12\)；2026 年的一份 Lean 形式化声称证明了它，这份形式化通过了他人的机器检查，数学论证尚无经同行审阅的书面证明。
   deps: [critical-strip-line, trivial-zeros]
-  sources: [Titchmarsh 1986, MIT 记录, 社区仓库 NOTES]
-  plan: 精确陈述 RH 与几种等价形式（右半平面形式、素数误差项形式），说明它的地位是公开问题，并指向第一部中开发的形式陈述 (S1)。
+  sources: [Titchmarsh 1986, Bombieri 2000, verify-mit-shortgrh, Liu §1.1]
+  code: [Main.lean, Statements.lean]
+  liu: §1.1
   core: true
 - id: zero-counting-riemann-von-mangoldt
   title: 零点计数 N(T)
@@ -374,7 +387,6 @@ concepts:
   summary: 虚部在 (0,T] 内的非平凡零点个数为 \((T/2\pi)\log(T/2\pi)-T/2\pi+O(\log T)\)。
   deps: [critical-strip-line]
   sources: [Davenport 2000]
-  plan: 陈述 Riemann–von Mangoldt 公式并勾勒辐角原理的证明，说明零点密度为何是对数级的。
 - id: hardy-z-function
   title: Hardy 函数
   en: Hardy's function
@@ -383,7 +395,7 @@ concepts:
   status: classical
   summary: \(Z(t)=e^{i\vartheta(t)}\zeta(\tfrac12+it)\) 对实数 \(t\) 取实值，\(|Z(t)|=|\zeta(\tfrac12+it)|\)；它的变号就是临界线上的零点，是数值验证与 Hardy 定理的基本工具。
   deps: [riemann-zeta-function, completed-zeta]
-  sources: [待补出处]
+  sources: [Hardy 1914, Titchmarsh 1986, Edwards 1974]
 - id: von-mangoldt-function
   title: von Mangoldt 函数
   en: The von Mangoldt function
@@ -393,8 +405,9 @@ concepts:
   mathlib: [ArithmeticFunction.vonMangoldt, ArithmeticFunction.vonMangoldt_apply, ArithmeticFunction.vonMangoldt_sum, ArithmeticFunction.vonMangoldt_mul_zeta]
   summary: \(\Lambda(n)\) 在 \(n=p^k\) 时取 \(\log p\)、否则取 0，满足 \(\sum_{d|n}\Lambda(d)=\log n\)，是素数计数的自然权重。
   deps: []
-  sources: [Davenport 2000, Mathlib ArithmeticFunction.vonMangoldt, 文献归属笔记]
-  plan: 定义 \(\Lambda\) 并证明恒等式 \(\Lambda*1=\log\)，说明它为何比素数指示函数更适合解析方法。
+  sources: [Davenport 2000, Mathlib ArithmeticFunction.vonMangoldt, Liu §4]
+  code: [New/Reduction/Zeros/PrimeError.lean]
+  liu: 定义 4.1
 - id: chebyshev-functions
   title: Chebyshev 函数
   en: Chebyshev's functions
@@ -403,8 +416,9 @@ concepts:
   status: classical
   summary: \(\psi(x)=\sum_{n\le x}\Lambda(n)\) 与 \(\theta(x)=\sum_{p\le x}\log p\) 是素数计数的加权形式，素数定理等价于 \(\psi(x)\sim x\)。
   deps: [von-mangoldt-function]
-  sources: [Davenport 2000]
-  plan: 定义 \(\psi\) 与 \(\theta\)，给出 Chebyshev 的上下界与它们和 \(\pi(x)\) 的转换，说明 RH 的误差项形式。
+  sources: [Davenport 2000, Liu §6]
+  code: [New/Reduction/Zeros/PrimeNumberTheorem.lean]
+  liu: 引理 6.1，推论 6.2
 - id: partial-summation
   title: 部分求和（Abel 求和）
   en: Partial summation (Abel summation)
@@ -413,8 +427,9 @@ concepts:
   status: classical
   summary: 部分求和把加权和 \(\sum a_nf(n)\) 换成 \(A(x)=\sum_{n\le x}a_n\) 的积分，是在不同光滑权重之间转换的基本工具。
   deps: []
-  sources: [标准教材]
-  plan: 给出 Abel 求和公式，演示 \(G_{\chi}(y)=-y\int_y^{\infty}\psi(u,\chi)u^{-2}du\) 一类恒等式的推导。
+  sources: [Apostol 1976, Montgomery–Vaughan 2007]
+  code: [New/Reduction/Zeros/PrimeError.lean, New/Reduction/Zeros/PrimeNumberTheorem.lean, Lib/Analytic/QuadraticTwist.lean]
+  liu: 引理 4.5，定理 5.6，引理 6.1
 - id: mertens-estimates
   title: Mertens 估计
   en: Mertens' estimates
@@ -423,8 +438,9 @@ concepts:
   status: classical
   summary: \(\sum_{p\le x}\log p/p=\log x+O(1)\) 与 \(\sum_{p\le x}1/p=\log \log x+M+o(1)\)，是素数和的初等上界。
   deps: [chebyshev-functions, von-mangoldt-function, partial-summation]
-  sources: [标准教材]
-  plan: 陈述 Mertens 三个估计并给出初等证明，说明开发在选取辅助素数对时引用它们的位置。
+  sources: [Mertens 1874, Montgomery–Vaughan 2007, Liu §4]
+  code: [New/Reduction/Zeros/PrimeError.lean]
+  liu: 引理 4.2，引理 9.1
 - id: log-derivative-l
   title: 对数导数
   en: Logarithmic derivatives
@@ -435,17 +451,19 @@ concepts:
   summary: 在 \(\operatorname{Re} s>1\) 有 \(-\zeta'/\zeta(s)=\sum\Lambda(n)n^{-s}\) 与 \(-L'/L(s,\chi)=\sum\Lambda(n)\chi(n)n^{-s}\)，把素数和与 \(L\) 函数的零点联系起来。
   deps: [von-mangoldt-function, euler-product, dirichlet-l-function, l-nonvanishing-re-one]
   sources: [Davenport 2000]
-  plan: 由 Euler 乘积取对数导数，说明零点在 \(-L'/L\) 中产生留数为阶数的极点，这是窗口 Landau 判据的核心机制。
+  code: [Lib/Analytic/EntireLFunction.lean, New/Reduction/Zeros/PrimeError.lean, Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean]
+  liu: §4（定义 4.1，引理 4.4、4.7，命题 4.9），定理 6.3
 - id: smoothed-prime-sums
   title: 光滑权重下的素数和
   en: Smoothed sums over primes
   layer: part-problem
   kind: method
   status: classical
-  summary: 用权重 \((x/n-1)_+\) 等光滑函数代替截断，相应 Mellin 核为 \(x^s/(s(s-1))\)，使零点和绝对收敛、误差易于控制。
+  summary: 用权重 \((x/n-1)_+\) 等光滑函数代替截断，相应 Mellin 核为 \(x^s/(s(s-1))\)，零点和绝对收敛，实零点的项为正；素数余项 \(R_q\) 用的就是这个权。
   deps: [chebyshev-functions, partial-summation, log-derivative-l, mellin-transform]
-  sources: [公告 item 5]
-  plan: 比较截断和、Cesàro/Riesz 平均与 \((x/n-1)_+\) 权重，计算其 Mellin 核，并指出公告时间线第 5 条写下的函数正是开发的 \(G_{\zeta}\)。
+  sources: [Ingham 1932, Montgomery–Vaughan 2007, Liu §4]
+  code: [New/Reduction/Zeros/PrimeError.lean]
+  liu: 定义 4.1，引理 4.5，推论 6.2
 - id: explicit-formula
   title: 显式公式
   en: The explicit formula
@@ -454,8 +472,7 @@ concepts:
   status: classical
   summary: 显式公式把 \(\psi(x)\) 写成 \(x-\sum_{\rho}x^{\rho}/\rho+(\text{低阶项})\)，即素数和等于主项减去对非平凡零点的振荡和。
   deps: [log-derivative-l, hadamard-product, chebyshev-functions, smoothed-prime-sums, zero-counting-riemann-von-mangoldt]
-  sources: [Davenport 2000, Montgomery–Vaughan 2007, 文献归属笔记]
-  plan: 推导 \(\psi(x)\) 与平滑版本的显式公式，说明平滑 \(G_{\zeta}(x)=-\sum_{\rho} x^{\rho}/(\rho(\rho-1))+O(1)\) 的形式，并指出开发本身没有证明显式公式，只证明了所需的 Mellin 恒等式。
+  sources: [Davenport 2000, Montgomery–Vaughan 2007, Ingham 1932]
 - id: prime-number-theorem
   title: 素数定理
   en: The prime number theorem
@@ -464,8 +481,9 @@ concepts:
   status: classical
   summary: \(\pi(x)\sim x/\log x\)，等价地 \(\psi(x)\sim x\)；带 de la Vallée Poussin 误差项 \(\psi(x)=x+O(x e^{-c\sqrt{\log x}})\)。
   deps: [chebyshev-functions, zeta-nonvanishing-re-one, zero-free-region-zeta, explicit-formula, zero-counting-riemann-von-mangoldt]
-  sources: [Davenport 2000]
-  plan: 陈述素数定理及经典误差项，勾勒复分析证明，说明误差项如何由零点区域决定。
+  sources: [Davenport 2000, Montgomery–Vaughan 2007, Liu §6]
+  code: [New/Reduction/Zeros/PrimeNumberTheorem.lean, Lib/Analytic/PrimeNumberTheorem/, Lib/Analytic/Primes.lean]
+  liu: §6（定理 6.3–6.6），定理 8.11
 - id: guinand-weil-explicit-formula
   title: Guinand–Weil 显式公式
   en: The Guinand–Weil explicit formula
@@ -474,8 +492,7 @@ concepts:
   status: classical
   summary: 对一般检验函数 \(f\)，\(\sum_{\rho} \hat{f}(\rho)\) 等于素数上的和加上阿基米德项，是把正性问题与零点联系的对称形式。
   deps: [explicit-formula, completed-zeta, log-derivative-l, gamma-function]
-  sources: [标准教材, 公告 item 5, 文献归属笔记]
-  plan: 陈述 Weil 形式的显式公式与检验函数类，说明公告提到的“Guinand–Weil 有正确的符号”以及方差检验函数技巧的含义。
+  sources: [Guinand 1948, Weil 1952, Iwaniec–Kowalski 2004]
 - id: rh-and-prime-error
   title: RH 与素数误差项
   en: RH and the error term for primes
@@ -484,18 +501,16 @@ concepts:
   status: classical
   summary: RH 等价于 \(\psi(x)=x+O(x^{1/2+\varepsilon})\)，GRH 对 \(\chi\) 等价于 \(\psi(x,\chi)=O(x^{1/2+\varepsilon})\)；一侧的界由 Landau 型论证已足以推出零点区域。
   deps: [explicit-formula, riemann-hypothesis, one-sided-criterion]
-  sources: [Titchmarsh 1986]
-  plan: 证明 RH 推出平方根误差，再证明逆向（误差界推出零点区域），并强调后者只需单侧界，这正是第一部解析框架的切入点。
+  sources: [Titchmarsh 1986, Landau 1905, Montgomery–Vaughan 2007, Liu §5]
 - id: schoenfeld-bounds
   title: Schoenfeld 显式界
   en: Schoenfeld's explicit bounds
   layer: part-problem
   kind: theorem
   status: classical
-  summary: 在 RH 下 \(|\psi(x)-x|<\sqrt{x} \log ^{2}x/(8\pi)\)（\(x\ge73.2\)）与 \(|\pi(x)-li(x)|<\sqrt{x} \log x/(8\pi)\)（\(x\ge2657\)），这些常数不依赖于 RH 的证明。
+  summary: 在 RH 下 \(|\psi(x)-x|<\sqrt x\log^2x/(8\pi)\)（\(x\ge73.2\)）与 \(|\pi(x)-\operatorname{li}(x)|<\sqrt x\log x/(8\pi)\)（\(x\ge2657\)）：黎曼猜想之下素数计数误差的显式界。
   deps: [rh-and-prime-error]
-  sources: [标准教材, zulip-main]
-  plan: 陈述 Schoenfeld 界，说明讨论中有人建议把它作为“显然等价”的推论形式来检验陈述。
+  sources: [Schoenfeld 1976]
 - id: lindelof-hypothesis
   title: Lindelöf 猜想
   en: The Lindelöf hypothesis
@@ -504,7 +519,7 @@ concepts:
   status: conjecture
   summary: Lindelöf 猜想断言对每个 \(\varepsilon>0\) 有 \(\zeta(\tfrac12+it)\ll|t|^{\varepsilon}\)；它是黎曼猜想的推论，等价于零点在临界带中的某种均匀分布。
   deps: [riemann-hypothesis]
-  sources: [待补出处]
+  sources: [Titchmarsh 1986, Ivić 1985]
 - id: robin-criterion
   title: Robin 判据
   en: Robin's criterion
@@ -522,7 +537,7 @@ concepts:
   status: classical
   summary: 黎曼猜想等价于 \(\lambda_n=\sum_\rho\bigl(1-(1-1/\rho)^n\bigr)\) 对一切 \(n\ge1\) 都非负；这是零点的一个正性条件。
   deps: [riemann-hypothesis, hadamard-product, completed-zeta]
-  sources: [待补出处]
+  sources: [Li 1997, Edwards 1974]
 - id: nyman-beurling-criterion
   title: Nyman–Beurling 判据
   en: The Nyman–Beurling criterion
@@ -531,7 +546,7 @@ concepts:
   status: classical
   summary: 黎曼猜想等价于常函数 1 能在 \(L^2(0,1)\) 中由形如 \(\sum c_k\{\theta_k/x\}\) 的函数逼近；这把猜想化为一个泛函分析中的完备性问题。
   deps: [riemann-hypothesis, mellin-transform]
-  sources: [待补出处]
+  sources: [Nyman 1950, Beurling 1955, Báez-Duarte 2003]
 - id: weil-positivity-criterion
   title: Weil 正性判据
   en: Weil's positivity criterion
@@ -540,8 +555,7 @@ concepts:
   status: classical
   summary: RH 等价于显式公式中的 Weil 泛函对一切形如 f*f̃ 的检验函数非负，即 \(W(f*\tilde{f})\ge0\)。
   deps: [guinand-weil-explicit-formula, riemann-hypothesis]
-  sources: [标准教材, 公告 item 4, 公告 item 6]
-  plan: 陈述 Weil 判据并解释为什么正性等价于 RH，对照公告时间线第 4、6 条“用行列式得到 \(W(1_S)\ge0\)”的思路（本书未核验）。
+  sources: [Weil 1952, Bombieri 2000, Iwaniec–Kowalski 2004]
 - id: zero-free-region-zeta
   title: zeta 函数的零点区域
   en: The zero-free region of the zeta function
@@ -551,7 +565,8 @@ concepts:
   summary: 存在 \(c>0\) 使 \(\zeta(\sigma+it)\ne0\) 对 \(\sigma\ge1-c/\log(|t|+2)\) 成立，这是素数定理误差项的来源。
   deps: [zeta-nonvanishing-re-one, hadamard-product]
   sources: [Titchmarsh 1986, Davenport 2000]
-  plan: 给出 de la Vallée Poussin 的证明（3+4cos+cos2 不等式与 \(L'/L\) 的部分分式），说明常数与形状。
+  code: [Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean]
+  liu: §6（定理 6.3）、附录 B（引理 B.5、B.6）
 - id: zero-density-estimates
   title: 零密度估计
   en: Zero-density estimates
@@ -561,7 +576,9 @@ concepts:
   summary: \(N(\sigma,T,\chi)\) 记 Re \(\rho\ge\sigma\) 的零点个数，零密度估计给出对 \(\chi\) 求和时 \(\sum_{\chi} N(\sigma,T,\chi)\ll(qT)^{c(1-\sigma)+\varepsilon}\)，说明靠近 1 的零点极少。
   deps: [zero-counting-riemann-von-mangoldt, zero-free-region-dirichlet]
   sources: [Iwaniec–Kowalski 2004]
-  plan: 陈述经典零密度定理（Montgomery、Huxley、Jutila 量级），说明开发在辅助素数对一节中的“方盒零密度”是故意很粗的 \(Q^{1/4}\) 形式，以及它由软化子与对偶不等式证明。
+  plan: 陈述经典零点密度定理，说明路线需要的是另一种密度界：固定模数的特征的二次扭在一个有界方盒中、随素数 \(d\) 变化时的计数。
+  code: [Lib/Analytic/QuadraticTwist.lean]
+  liu: §5（定理 5.6）、附录 B（定理 B.14）
 - id: log-free-zero-density
   title: 无对数零密度估计
   en: Log-free zero-density estimates
@@ -571,7 +588,6 @@ concepts:
   summary: 无对数零密度估计 \(\sum_{q\le Q}\sum_{\chi} N(\sigma,T,\chi)\ll(Q^{2}T)^{c(1-\sigma)}\) 是 Linnik 定理与 Gallagher 型素数定理的核心。
   deps: [zero-density-estimates, turan-power-sum]
   sources: [Iwaniec–Kowalski 2004]
-  plan: 陈述 Linnik 与 Gallagher 的无对数形式，说明它与大筛法的关系，以及尚未核对其形式证明的位置。
 - id: turan-power-sum
   title: Turán 幂和方法
   en: Turán's power sum method
@@ -581,7 +597,7 @@ concepts:
   summary: Turán 幂和不等式给出 \(\max_{k\le K}|\sum z_j^k|\) 的下界，用来把零点信息转换为素数和的下界，是零点排斥证明的工具。
   deps: []
   sources: [标准教材]
-  plan: 陈述 Turán 第一、第二主定理，演示它在 Deuring–Heilbronn 排斥中的用法，并提及公告中“Turán 型”的提问。
+  plan: 陈述 Turán 第一、第二主定理，演示它在无对数损失密度估计与 Deuring–Heilbronn 排斥中的用法。
 - id: critical-line-zeros-proportion
   title: 临界线上的零点
   en: Zeros on the critical line
@@ -590,7 +606,7 @@ concepts:
   status: classical
   summary: 临界线上有无穷多个零点（Hardy），其个数是全部零点的一个正比例（Selberg），并且这个比例至少超过五分之二（Levinson、Conrey 及其后的改进）。
   deps: [hardy-z-function, zero-counting-riemann-von-mangoldt]
-  sources: [待补出处]
+  sources: [Hardy 1914, Levinson 1974, Conrey 1989, Pratt–Robles–Zaharescu–Zeindler 2020]
 - id: numerical-verification-rh
   title: 黎曼猜想的数值验证
   en: Numerical verification of the Riemann Hypothesis
@@ -599,7 +615,7 @@ concepts:
   status: classical
   summary: 用 Hardy 函数的变号数线上零点、用 Turing 方法核对带内零点总数，黎曼猜想已被严格验证到很高的高度；这类计算不能证明猜想，但约束了反例的位置。
   deps: [hardy-z-function, zero-counting-riemann-von-mangoldt]
-  sources: [待补出处]
+  sources: [Turing 1953, Edwards 1974, Platt–Trudgian 2021]
 - id: dirichlet-character
   title: Dirichlet 特征
   en: Dirichlet character
@@ -610,7 +626,8 @@ concepts:
   summary: 模 \(N\) 的 Dirichlet 特征是同态 \((\mathbb{Z}/N\mathbb{Z})^{\times}\to\mathbb{C}^{\times}\)，延拓到 \(\mathbb{Z}\) 时在与 \(N\) 不互素处取 0；模 \(N\) 的平凡特征记为 1。
   deps: []
   sources: [Davenport 2000, Mathlib DirichletCharacter]
-  plan: 定义特征与平凡特征，给出模 4、模 8 与二次特征的例子，并说明 Mathlib 中 DirichletCharacter \(\mathbb{C}\) N 的含义。
+  code: [Statements.lean, Lib/General/NumberTheory/ImaginaryQuadraticField.lean]
+  liu: §1.1、§4（引理 4.3）
 - id: character-orthogonality
   title: 特征的正交关系
   en: Orthogonality of characters
@@ -621,7 +638,8 @@ concepts:
   summary: 有限交换群的特征构成对偶群，\(\sum_{\chi} \chi(a)\) 与 \(\sum_a \chi(a)\) 只取 0 或群阶，是一切特征平均论证的基础。
   deps: [dirichlet-character]
   sources: [标准教材]
-  plan: 陈述两组正交关系，说明用它们从和式中挑出同余类或子群的方法，这正是第九部特征平均的出发点。
+  code: [New/Reduction/Zeros/PrimeError.lean]
+  liu: §4（引理 4.4）
 - id: character-order-subgroup
   title: 特征的阶与生成的子群
   en: Order of a character and the subgroup it generates
@@ -631,7 +649,9 @@ concepts:
   summary: 特征 \(\psi\) 的阶 \(o\) 是使 \(\psi^o=1\) 的最小正整数，\(\langle\psi\rangle\) 是 \(o\) 个特征构成的循环群；对 \((n,N)=1\)，\(\sum_{\xi\in\langle\psi\rangle}\xi(n)\in\{0,o\}\)，等于 \(o\) 当且仅当 \(\psi(n)=1\)。
   deps: [dirichlet-character, character-orthogonality]
   sources: [标准教材]
-  plan: 说明特征的阶、循环子群与其上的正交关系，为第一部“循环层级”与正系数组合 \(G_{\Lambda}\) 做准备。
+  plan: 说明特征的阶、循环子群与其上的正交关系，以及模 \(M_0^k\) 的实特征来自模 \(M_0^2\)。
+  code: [Lib/Analytic/Primes.lean]
+  liu: 附录 B（引理 B.7）
 - id: character-parity
   title: 特征的奇偶性
   en: Parity of a character
@@ -642,7 +662,9 @@ concepts:
   summary: \(\chi(-1)=1\) 的特征称为偶特征，\(\chi(-1)=-1\) 的称为奇特征，奇偶性决定完全 \(L\) 函数的 \(\Gamma\) 因子。
   deps: [dirichlet-character]
   sources: [Davenport 2000]
-  plan: 定义奇偶性，说明它与 \(\Gamma_{\mathbb{R}}(s)\) 或 \(\Gamma_{\mathbb{R}}(s+1)\) 的对应，以及在 \(\text{Ш}\) 窗口界中按奇偶分解 Galois 模的用法。
+  plan: 定义奇偶性，说明它与 \(\Gamma_{\mathbb{R}}(s)\) 或 \(\Gamma_{\mathbb{R}}(s+1)\) 的对应，以及二次扭的奇偶性决定 theta 级数的权。
+  code: [Lib/Analytic/ZeroSymmetry.lean, Lib/Analytic/DirichletTheta.lean]
+  liu: 附录 B（引理 B.10，命题 B.17）
 - id: primitive-character-conductor
   title: 本原特征与导子
   en: Primitive characters and the conductor
@@ -653,7 +675,9 @@ concepts:
   summary: 每个特征都由唯一的本原特征诱导，后者的模数称为导子；本原特征的导子等于其模数，且平凡本原特征的导子为 1。
   deps: [dirichlet-character]
   sources: [Davenport 2000, Mathlib DirichletCharacter.IsPrimitive]
-  plan: 定义导子与本原性，证明诱导特征的存在唯一，并说明开发把本原特征记作对 (N, \(\chi_{\psi}\)) 的做法以及 \(\chi^{-1}\) 与 \(\chi\) 同导子的事实 (M9)。
+  plan: 定义导子与本原性，证明诱导特征的存在唯一，给出本原特征个数的公式与 \(\bar\chi\) 同导子的事实。
+  code: [Lib/Analytic/ZeroSymmetry.lean, Lib/Analytic/QuadraticTwist.lean, Lib/Analytic/PolyaVinogradov.lean]
+  liu: 附录 B（引理 B.9、B.13、B.16）
 - id: induced-character
   title: 诱导特征与改变模数
   en: Induced characters and change of modulus
@@ -664,7 +688,9 @@ concepts:
   summary: 模 \(M\) 的特征可提升为模 \(N\)（M|N）的特征，两者在与 \(N\) 互素的整数上相同，只在整除 \(N\) 而不整除 \(M\) 的素数处不同。
   deps: [primitive-character-conductor]
   sources: [标准教材]
-  plan: 说明改变模数的操作，平凡特征提升后仍是平凡特征，以及这一事实在「从本原特征到一切特征：\((\mathrm{ZF})\Rightarrow(\mathrm{ZF}*)\)」中的作用。
+  plan: 说明改变模数的操作与它的性质，以及路线在两个方向上改变模数的地方。
+  code: [New/Reduction/OneSidedBound.lean, Lib/Analytic/QuadraticTwist.lean, Lib/Analytic/Primes.lean]
+  liu: §9.5（定理 9.7）、附录 B（引理 B.7、B.16）
 - id: legendre-jacobi-symbol
   title: Legendre 符号与 Jacobi 符号
   en: Legendre and Jacobi symbols
@@ -675,7 +701,9 @@ concepts:
   summary: (a/p) 记录 \(a\) 是否为模 \(p\) 的平方，Jacobi 符号 (a/n) 把它乘性地推广到奇数模，是二次特征的显式公式。
   deps: [dirichlet-character]
   sources: [标准教材, Mathlib jacobiSym]
-  plan: 定义两种符号并给出计算规则，说明开发中“扭” \(\xi\cdot(\cdot/q)^i(\cdot/d)^j\) 正是用 Jacobi 符号写的。
+  plan: 定义两种符号并给出计算规则，说明 \((n/d)=(-d/n^\circ)\) 怎样把扭写成 Jacobi 符号的族。
+  code: [Lib/General/NumberTheory/ImaginaryQuadraticField.lean, New/Reduction/Data/FieldsAndPlaces.lean, Lib/Analytic/QuadraticTwist.lean]
+  liu: §8.2、附录 B（引理 B.13）
 - id: quadratic-character-field
   title: 二次域的特征
   en: The character of a quadratic field
@@ -685,7 +713,8 @@ concepts:
   summary: 二次域 \(\mathbb{Q}(\sqrt{D})\) 对应一个实本原特征 \(\chi_D\)（Kronecker 符号），素数 \(p\) 在其中分裂、惯性或分歧由 \(\chi_D(p)\) 决定。
   deps: [legendre-jacobi-symbol, primitive-character-conductor]
   sources: [标准教材]
-  plan: 定义 Kronecker 符号与二次域判别式，说明 “p 在 \(\mathbb{Q}(\sqrt{-d})\) 中惯性” 等价于 \((p/d)=-1\) 的用法以及 \(L'/L(1,\chi_{-d})\) 出现在主项中的方式。
+  code: [Lib/General/NumberTheory/ImaginaryQuadraticField.lean, Lib/CM/ChowlaSelberg.lean, New/Reduction/Zeros/PrimeError.lean]
+  liu: §4（定义 4.1）、附录 B（定理 B.21）
 - id: gauss-sum
   title: Gauss 和
   en: Gauss sums
@@ -696,7 +725,9 @@ concepts:
   summary: \(\tau(\chi)=\sum_a \chi(a)e^{2\pi ia/N}\)，对本原特征有 \(|\tau(\chi)|=\sqrt{N}\)，它出现在函数方程的根数中。
   deps: [dirichlet-character, primitive-character-conductor]
   sources: [Davenport 2000, Mathlib gaussSum]
-  plan: 定义 Gauss 和并证明本原情形的绝对值公式，说明它与根数 \(\varepsilon(\chi)\) 的关系，并提及公告中“归一化 Gauss 和”与 Kolyvagin–Rubin 的 Gauss 和 Euler 系。
+  plan: 定义 Gauss 和并证明本原情形的绝对值公式，说明它与根数 \(\varepsilon(\chi)\) 的关系，以及二次 Gauss 和给出的 \(\mathbb Q(\sqrt{-d})\subset\mathbb Q(\zeta_d)\)。
+  code: [Lib/Analytic/PolyaVinogradov.lean, Lib/Analytic/DirichletTheta.lean, Lib/General/NumberTheory/ImaginaryQuadraticField.lean, Lib/Cyclotomic/Stickelberger.lean]
+  liu: 附录 B（引理 B.9、B.10，定理 B.41）
 - id: jacobi-sum
   title: Jacobi 和
   en: Jacobi sums
@@ -707,7 +738,9 @@ concepts:
   summary: \(J(\chi_1,\chi_2)=\sum_a \chi_1(a)\chi_2(1-a)\) 可用 Gauss 和表示，是有限域上计数与特征和估计的基本工具。
   deps: [gauss-sum]
   sources: [标准教材]
-  plan: 定义 Jacobi 和并给出 \(J=\tau(\chi_1)\tau(\chi_2)/\tau(\chi_1\chi_2)\)，说明开发在选取辅助素数对时所说的“素数上的 Jacobi 和”指的是什么。
+  plan: 定义 Jacobi 和并给出 \(J=\tau(\chi_1)\tau(\chi_2)/\tau(\chi_1\chi_2)\)，用它计数有限域上曲线的点。
+  code: [Lib/Cyclotomic/Stickelberger.lean]
+  liu: 附录 B（定理 B.41）
 - id: dirichlet-l-function
   title: Dirichlet L 函数
   en: Dirichlet L-functions
@@ -718,7 +751,8 @@ concepts:
   summary: \(L(s,\chi)=\sum \chi(n)n^{-s}\) 在 \(\operatorname{Re} s>1\) 收敛，\(\chi\) 非平凡时延拓为整函数，\(\chi\) 平凡时在 \(s=1\) 有单极点；Mathlib 不要求 \(\chi\) 本原。
   deps: [dirichlet-character, dirichlet-series, hurwitz-zeta]
   sources: [Davenport 2000, Mathlib DirichletCharacter.LFunction]
-  plan: 给出定义、Euler 乘积与延拓，强调 Mathlib 的 LFunction 对非本原特征去掉了整除 \(N\) 的素数处的 Euler 因子，并说明模 1 时 \(L(s,1)=\zeta(s)\) (M5)。
+  code: [Statements.lean, Lib/Analytic/EntireLFunction.lean]
+  liu: §1.1、§4（引理 4.3）
   core: true
 - id: l-function-imprimitive-factors
   title: 非本原特征的 Euler 因子
@@ -729,8 +763,9 @@ concepts:
   mathlib: [DirichletCharacter.LFunction_changeLevel]
   summary: 若 \(\chi\) 由 \(\chi'\) 诱导，则 \(L(s,\chi)=L(s,\chi')\prod_{p|N}(1-\chi'(p)p^{-s})\)，多出的因子在 \(\operatorname{Re} s>0\) 不为零。
   deps: [dirichlet-l-function, induced-character, euler-product]
-  sources: [Davenport 2000, Mathlib DirichletCharacter.LFunction_changeLevel, 代码地图导读 §2.2]
-  plan: 由 Euler 乘积推出这一关系 (M6)，说明多出的因子只在 \(\operatorname{Re} s=0\) 上为零，因此临界带内的零点与本原特征相同。
+  sources: [Davenport 2000, Montgomery–Vaughan 2007, Mathlib DirichletCharacter.LFunction_changeLevel, Liu 附录 B]
+  code: [Lib/Analytic/ZeroSymmetry.lean, New/Reduction/OneSidedBound.lean, Lib/Analytic/QuadraticTwist.lean]
+  liu: §9.5（定理 9.7）、附录 B（引理 B.16）
 - id: completed-dirichlet-l-function
   title: 完全 Dirichlet L 函数
   en: Completed Dirichlet L-functions
@@ -741,7 +776,8 @@ concepts:
   summary: \(\Lambda(s,\chi)=\gamma_{\chi}(s)L(s,\chi)\)，其中偶特征取 \(\gamma_{\chi}(s)=\Gamma_{\mathbb{R}}(s)\)，奇特征取 \(\Gamma_{\mathbb{R}}(s+1)\)；\(\operatorname{Re} s>0\) 时 \(\gamma_{\chi}(s)\ne0\)。
   deps: [dirichlet-l-function, character-parity, gamma-function]
   sources: [Davenport 2000]
-  plan: 定义 \(\Gamma\) 因子与完全 \(L\) 函数，说明 (M7) 中 \(L=\Lambda/\gamma_{\chi}\) 的条件，以及「\(\Gamma\) 因子在右半平面不为零」（\(\Gamma\) 因子在右半平面不为零）。
+  code: [Lib/Analytic/ZeroSymmetry.lean, Lib/Analytic/DirichletTheta.lean]
+  liu: 附录 B（引理 B.10，命题 B.17）
 - id: functional-equation-dirichlet
   title: Dirichlet L 函数的函数方程
   en: The functional equation of Dirichlet L-functions
@@ -751,8 +787,9 @@ concepts:
   mathlib: [DirichletCharacter.rootNumber, DirichletCharacter.IsPrimitive.completedLFunction_one_sub]
   summary: 对模 \(N\) 的本原特征，\(\Lambda(1-s,\chi)=\varepsilon(\chi)N^{s-1/2}\Lambda(s,\bar{\chi})\)，根数 \(\varepsilon(\chi)\) 由 Gauss 和给出且模为 1。
   deps: [completed-dirichlet-l-function, gauss-sum, primitive-character-conductor]
-  sources: [Davenport 2000, repo-community-issue34]
-  plan: 用 \(\theta\) 函数证明函数方程，给出根数公式，并说明末端推导只把它用作“零点对应零点”（`RHAudit.prim_reflect`），不需要根数非零或模为 1。
+  sources: [Davenport 2000, Washington 1997, Liu 附录 B]
+  code: [Lib/Analytic/ZeroSymmetry.lean, Lib/Analytic/DirichletTheta.lean]
+  liu: §9.5（定理 9.8）、附录 B（命题 B.17）
 - id: l-nonvanishing-re-one
   title: \(L\) 函数在 \(\operatorname{Re}s=1\) 上没有零点
   en: No zeros of L-functions on \(\operatorname{Re}s=1\)
@@ -763,7 +800,9 @@ concepts:
   summary: 对一切 Dirichlet 特征，\(L(s,\chi)\ne0\) 在 \(\operatorname{Re} s\ge1\) 成立（平凡特征除去 \(s=1\)），其中 \(L(1,\chi)\ne0\) 是 Dirichlet 定理的核心。
   deps: [dirichlet-l-function, landau-nonnegative-coefficients]
   sources: [Davenport 2000, Mathlib DirichletCharacter.LFunction_ne_zero_of_one_le_re]
-  plan: 给出 \(L(1,\chi)\ne0\) 的证明（复特征与实特征分开），说明它在平滑 Chebyshev 函数定义中 \(L'/L(1,\chi)\) 有意义的作用。
+  plan: 给出 \(L(1,\chi)\ne0\) 的证明（复特征与实特征分开）与 \(\operatorname{Re}s=1\) 上的非零性，说明它使素数余项的常数 \(c_q\) 有意义。
+  code: [New/Reduction/OneSidedBound.lean, Lib/Analytic/EntireLFunction.lean]
+  liu: §4（引理 4.6）、§9.5（定理 9.7）
 - id: twisted-chebyshev
   title: 特征扭的 Chebyshev 函数
   en: Twisted Chebyshev functions
@@ -773,17 +812,20 @@ concepts:
   summary: \(\psi(x,\chi)=\sum_{n\le x}\Lambda(n)\chi(n)\) 在 \(\chi\) 非平凡时为 o(x)，GRH 对 \(\chi\) 等价于 \(\psi(x,\chi)=O(x^{1/2+\varepsilon})\)。
   deps: [chebyshev-functions, dirichlet-character, character-orthogonality, l-nonvanishing-re-one, explicit-formula]
   sources: [Davenport 2000]
-  plan: 定义 \(\psi(x,\chi)\)，用特征正交把它与算术级数中的素数计数联系，并说明 \(G_{\chi}\) 与 \(\psi(u,\chi)\) 的部分求和关系。
+  code: [New/Reduction/Zeros/PrimeError.lean]
+  liu: §4（定义 4.1，引理 4.4–4.6）
 - id: grh-dirichlet
   title: Dirichlet L 函数的广义黎曼猜想
   en: GRH for Dirichlet L-functions
   layer: part-problem
   kind: conjecture
   status: conjecture
-  summary: 广义黎曼猜想断言每个 Dirichlet L 函数在临界带内的零点都在 \(\operatorname{Re} s=1/2\) 上；开发声称证明它，本书只核验了末端推导。
+  summary: 广义黎曼猜想断言每个 Dirichlet \(L\) 函数在临界带内的零点都在 \(\operatorname{Re}s=1/2\) 上，等价地，没有一个在 \(\operatorname{Re}s>1/2\) 上为零；路线声称证明的是后一种形式，对一切特征。
   deps: [dirichlet-l-function, functional-equation-dirichlet, riemann-hypothesis]
-  sources: [标准教材, zm-loeffler-grh-statement, repo-community-issue34]
-  plan: 陈述 GRH 的本原与非本原两种形式及其与“\(\operatorname{Re} s>1/2\) 无零点”的等价性，并说明开发陈述的范围不含 Dedekind \(\zeta\) 与 Hecke L 函数。
+  sources: [Davenport 2000, Montgomery–Vaughan 2007, Iwaniec–Kowalski 2004, Liu §1.1]
+  plan: 陈述 GRH 的本原与非本原两种形式及其与“\(\operatorname{Re}s>1/2\) 无零点”的等价性，并说明路线声称的是对一切特征的半平面形式。
+  code: [Statements.lean, New/Main.lean]
+  liu: §1.1、§9.5（定理 9.7、9.8）
   core: true
 - id: extended-riemann-hypothesis
   title: 扩展黎曼猜想与更广的 GRH
@@ -791,10 +833,11 @@ concepts:
   layer: part-problem
   kind: conjecture
   status: conjecture
-  summary: 扩展黎曼猜想把同一断言推广到数域的 Dedekind \(\zeta\) 与 Hecke L 函数，乃至一般自守 \(L\) 函数，均不在开发的陈述范围内。
+  summary: 扩展黎曼猜想把同一断言推广到数域的 Dedekind \(\zeta\) 与 Hecke \(L\) 函数，乃至一般自守 \(L\) 函数；路线既不用也不声称它。
   deps: [grh-dirichlet]
-  sources: [标准教材, 公告 p.1, zm-first-post]
-  plan: 陈述 ERH 与自守 \(L\) 函数的 GRH，说明公告声称方法“容易推广”但开发只陈述了 Dirichlet 情形，二者需要区分。
+  sources: [Neukirch 1999, Iwaniec–Kowalski 2004, Lagarias–Odlyzko 1977]
+  plan: 陈述 ERH 与自守 \(L\) 函数的 GRH，用交换域的分解说明它与 Dirichlet 情形的关系。
+  code: [Lib/ClassField/HeckeL/ContinuationAtOne.lean]
 - id: dirichlet-theorem-primes-ap
   title: 算术级数中的素数定理（Dirichlet）
   en: Dirichlet's theorem on primes in progressions
@@ -805,7 +848,8 @@ concepts:
   summary: 若 \((a,q)=1\)，则模 \(q\) 余 \(a\) 的素数有无穷多个，且其倒数和发散。
   deps: [l-nonvanishing-re-one, character-orthogonality]
   sources: [Davenport 2000, Mathlib Nat.infinite_setOfPred_prime_and_eq_mod]
-  plan: 用特征正交与 \(L(1,\chi)\ne0\) 证明 Dirichlet 定理，为算术级数中的素数定理与 Linnik 定理做铺垫。
+  code: [Lib/Analytic/QuadraticTwist.lean]
+  liu: §5（定理 5.6）
 - id: pnt-arithmetic-progressions
   title: 算术级数中的素数定理
   en: The prime number theorem in arithmetic progressions
@@ -815,7 +859,8 @@ concepts:
   summary: 对 \((a,q)=1\)，\(\psi(x;q,a)\sim x/\varphi(q)\)，误差项依赖 \(L(s,\chi)\) 的零点区域，可能的例外零点需单独处理。
   deps: [prime-number-theorem, twisted-chebyshev, dirichlet-theorem-primes-ap]
   sources: [Davenport 2000]
-  plan: 陈述带误差项的形式与 Siegel–Walfisz 范围，说明例外零点给出的副主项 \(-x^{\beta}/(\beta\varphi(q))\)。
+  code: [New/Reduction/Zeros/PrimeNumberTheorem.lean, Lib/Analytic/PrimeNumberTheorem/Tauberian.lean, Lib/Analytic/Primes.lean]
+  liu: §6（定理 6.5、6.6）、§8（定理 8.11）
 - id: zero-free-region-dirichlet
   title: Dirichlet L 函数的零点区域
   en: Zero-free regions for Dirichlet L-functions
@@ -825,7 +870,9 @@ concepts:
   summary: 存在 \(c>0\) 使模 \(q\) 的 \(L(s,\chi)\) 在 \(\sigma\ge1-c/\log(q(|t|+2))\) 中无零点，唯一可能的例外是实特征的一个实零点。
   deps: [zero-free-region-zeta, dirichlet-l-function]
   sources: [Davenport 2000]
-  plan: 陈述并证明带例外零点的零点区域，对照开发中的形式化版本及其跨模数形式。
+  plan: 陈述并证明带例外零点的零点区域，对照路线所用的粗糙区域 \(\operatorname{Re}s\ge1-l^{-25}\)。
+  code: [Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean, Lib/Analytic/PrimeNumberTheorem/LFunctionGrowth.lean, Lib/Analytic/Primes.lean]
+  liu: §6（定理 6.3）、附录 B（引理 B.1–B.6、B.8）
 - id: exceptional-zero-landau-page
   title: Landau–Page 定理与例外零点
   en: The Landau–Page theorem and exceptional zeros
@@ -835,7 +882,9 @@ concepts:
   summary: 在给定范围内至多有一个模数的一个实特征有接近 1 的实零点（例外零点或 Siegel 零点），这是解析数论中最顽固的障碍。
   deps: [zero-free-region-dirichlet, quadratic-character-field]
   sources: [Davenport 2000]
-  plan: 陈述 Landau–Page 定理与例外零点的唯一性，说明开发如何用“跨模数唯一性”在均方中容忍恰好一个例外，以及它与 GRH 的关系。
+  plan: 陈述 Landau–Page 定理与例外零点的唯一性，说明路线的模数 \(M_0^k\) 为什么不会遇到例外零点。
+  code: [Lib/Analytic/Primes.lean]
+  liu: 附录 B（引理 B.7、B.8）
 - id: siegel-theorem
   title: Siegel 定理
   en: Siegel's theorem
@@ -845,7 +894,9 @@ concepts:
   summary: 对任意 \(\varepsilon>0\) 有 \(L(1,\chi)\gg_{\varepsilon} q^{-\varepsilon}\)（实非主特征），从而实零点满足 \(\beta\le1-c(\varepsilon)q^{-\varepsilon}\)，但常数不可有效。
   deps: [exceptional-zero-landau-page, quadratic-character-field]
   sources: [Davenport 2000]
-  plan: 陈述 Siegel 定理与不可有效性，说明开发只在 \(\varepsilon'=1\) 的弱形式下使用它（可有效、初等强度），并与类数下界联系。
+  plan: 陈述 Siegel 定理与不可有效性，并与类数下界联系；说明路线不需要它。
+  code: [Lib/Analytic/Primes.lean]
+  liu: 附录 B（引理 B.8）
 - id: deuring-heilbronn
   title: Deuring–Heilbronn 现象
   en: The Deuring–Heilbronn phenomenon
@@ -855,7 +906,7 @@ concepts:
   summary: 例外零点的存在会把其他 \(L\) 函数的零点推离 \(\operatorname{Re} s=1\)，例外零点越接近 1，排斥越强。
   deps: [exceptional-zero-landau-page]
   sources: [标准教材]
-  plan: 陈述零点排斥的定量形式，说明它在 Gallagher 型素数定理与 Linnik 定理中的作用，以及开发经 Turán 方法证明它的记载。
+  plan: 陈述零点排斥的定量形式，说明它在 Gallagher 型素数定理与 Linnik 定理中的作用。
 - id: siegel-walfisz
   title: Siegel–Walfisz 定理
   en: The Siegel–Walfisz theorem
@@ -865,7 +916,9 @@ concepts:
   summary: 对任意 \(A\)，当 \(q\le(\log x)^A\) 时 \(\psi(x;q,a)=x/\varphi(q)+O(x e^{-c\sqrt{\log x}})\)，常数不可有效计算。
   deps: [pnt-arithmetic-progressions]
   sources: [Davenport 2000]
-  plan: 陈述定理及其不可有效性的来源（Siegel 定理），对照开发中“只用 Siegel 定理的弱形式”的做法。
+  plan: 陈述定理及其不可有效性的来源（Siegel 定理），对照对数窗口中素数的 Newman 式证明。
+  code: [Lib/Analytic/Primes.lean, New/Reduction/Zeros/PrimeNumberTheorem.lean]
+  liu: §8（定理 8.11）、附录 B（§B.4，引理 B.7、B.8）
 - id: linnik-theorem
   title: Linnik 定理
   en: Linnik's theorem
@@ -875,7 +928,6 @@ concepts:
   summary: 存在常数 \(L\) 使模 \(q\) 余 \(a\) 的最小素数不超过 \(Cq^L\)，证明结合零点区域、零密度与 Deuring–Heilbronn 现象。
   deps: [log-free-zero-density, deuring-heilbronn]
   sources: [Iwaniec–Kowalski 2004]
-  plan: 陈述 Linnik 定理与已知的 \(L\) 值，勾勒三大输入，并对照形式化文献输入 (L23)。
 - id: gallagher-pnt-progressions
   title: Gallagher 型算术级数素数定理
   en: Gallagher's prime number theorem in progressions
@@ -885,7 +937,7 @@ concepts:
   summary: 对很大的模 \(M\)（\(x\ge M^c\)），\(\psi(x;M,b)\) 等于主项减去可能的例外零点项，相对误差为 \(e^{-c \log x/\log M}\)。
   deps: [pnt-arithmetic-progressions, log-free-zero-density, deuring-heilbronn]
   sources: [标准教材]
-  plan: 陈述 Gallagher 1970 的相对误差形式，说明开发中「带相对误差的算术级数素数定理」的形状及其三大依赖（光滑显式公式、零密度、Deuring–Heilbronn），并标明形式证明尚未核对。
+  plan: 陈述 Gallagher 1970 的相对误差形式及其三项输入（光滑显式公式、无对数损失的零点密度、Deuring–Heilbronn）。
 - id: curves-over-finite-fields
   title: 有限域上的曲线与函数域
   en: Curves over finite fields and function fields
@@ -895,7 +947,7 @@ concepts:
   summary: 有限域 \(F_q\) 上的光滑射影曲线与其函数域是数域的类比，有理点数 \(\#C(F_{q^n})\) 编码在曲线的 \(\zeta\) 函数中。
   deps: []
   sources: [标准教材]
-  plan: 介绍曲线、函数域、亏格与有理点，说明 Weil 的“罗塞塔石碑”式类比与公告中“\(F_1\)”式的联想。
+  plan: 介绍曲线、函数域、亏格与有理点，说明 Weil 的“罗塞塔石碑”式类比。
 - id: riemann-roch-curves
   title: 曲线的 Riemann–Roch 定理
   en: The Riemann–Roch theorem for curves
@@ -905,7 +957,6 @@ concepts:
   summary: 对亏格 \(g\) 的光滑射影曲线上的除子 \(D\)，\(\ell(D)-\ell(K-D)=\deg D+1-g\)；特别地 \(\ell(D)\ge \deg D+1-g\)，这保证在规定的极点阶下有足够多的辅助函数。
   deps: [curves-over-finite-fields]
   sources: [标准教材]
-  plan: 陈述定理与它的推论 \(\ell(D)\ge \deg D+1-g\)，在射影直线与椭圆曲线上验证，说明 Stepanov 方法怎样用它数出辅助函数空间的维数，从而在给定极点阶下强加高阶零点。
 - id: zeta-function-of-curve
   title: 曲线的 zeta 函数
   en: The zeta function of a curve
@@ -915,7 +966,6 @@ concepts:
   summary: \(Z(C,T)=\exp(\Sigma\#C(F_{q^n})T^n/n)\) 是 \(T\) 的有理函数 \(P(T)/((1-T)(1-qT))\)，\(P\) 的次数为 2g。
   deps: [curves-over-finite-fields, riemann-zeta-function, riemann-roch-curves]
   sources: [标准教材]
-  plan: 定义曲线的 \(\zeta\) 函数，证明有理性与函数方程（Riemann–Roch），说明其 RH 是 \(P\) 的根的绝对值为 \(q^{-1/2}\)。
 - id: hasse-weil-bound
   title: Hasse–Weil 界
   en: The Hasse–Weil bound
@@ -925,7 +975,6 @@ concepts:
   summary: 亏格 \(g\) 的曲线满足 \(|\#C(F_q)-q-1|\le2g\sqrt{q}\)，等价于曲线 \(\zeta\) 函数的黎曼猜想。
   deps: [zeta-function-of-curve]
   sources: [标准教材]
-  plan: 陈述 Hasse–Weil 界及其与曲线 RH 的等价性，回顾 Hasse（椭圆曲线）与 Weil（一般曲线）的证明。
 - id: weil-bound-character-sums
   title: Weil 对特征和的界
   en: Weil's bound for character sums
@@ -935,7 +984,7 @@ concepts:
   summary: 由曲线的 RH 得到有限域上多项式特征和与 Kloosterman 和的平方根界，例如 \(|\sum_x\chi(f(x))|\le(\deg f-1)\sqrt{q}\)。
   deps: [hasse-weil-bound, dirichlet-character]
   sources: [Iwaniec–Kowalski 2004]
-  plan: 陈述 Weil 界的几种形式，说明公告中“沿路径二次型的特征和”与“迭代 Parseval 代替 Gauss 和抵消”的提法。
+  plan: 陈述 Weil 界的几种形式，并由曲线点数的平方根界推出二次特征和的界。
 - id: etale-cohomology-basics
   title: 平展上同调初步
   en: Basics of étale cohomology
@@ -945,7 +994,6 @@ concepts:
   summary: \(\ell\) 进平展上同调给代数簇配上带 Galois 作用的有限维向量空间，是 Weil 猜想与 Galois 表示的几何来源。
   deps: [curves-over-finite-fields]
   sources: [标准教材]
-  plan: 介绍平展层、\(\ell\) 进上同调、Tate 扭与比较定理，为 Lefschetz 迹公式、Shimura 簇上同调与第六部 Galois 表示的构造做准备。
 - id: grothendieck-lefschetz-trace
   title: Grothendieck–Lefschetz 迹公式
   en: The Grothendieck–Lefschetz trace formula
@@ -955,7 +1003,6 @@ concepts:
   summary: \(\#X(F_q)=\sum_i(-1)^i \operatorname{tr}(\operatorname{Frob}|H^i_c)\)，把点数写成上同调上 Frobenius 迹的交错和。
   deps: [etale-cohomology-basics]
   sources: [标准教材]
-  plan: 陈述迹公式并由它推出 \(\zeta\) 函数的有理性，说明它与 Hecke 对应的 Eichler–Shimura 关系的联系。
 - id: weil-conjectures
   title: Weil 猜想与 Deligne 定理
   en: The Weil conjectures and Deligne's theorem
@@ -965,7 +1012,7 @@ concepts:
   summary: 有限域上光滑射影簇的 \(\zeta\) 函数有理、满足函数方程，且 Frobenius 在 \(H^i\) 上的特征值绝对值为 \(q^{i/2}\)（Deligne）。
   deps: [grothendieck-lefschetz-trace, zeta-function-of-curve]
   sources: [标准教材]
-  plan: 陈述 Weil 猜想四个部分与 Deligne 的权理论（Weil I、II），说明公告提到“Weil 与 Deligne 的仅用符号的证明”这一类比（本书未核验）。
+  plan: 陈述 Weil 猜想的四个部分与 Deligne 的权理论（Weil I、II）。
 - id: katz-equidistribution
   title: Katz 的等分布与单值群
   en: Katz's equidistribution and monodromy
@@ -974,8 +1021,8 @@ concepts:
   status: classical
   summary: Deligne–Katz 的等分布定理用几何单值群描述一族特征和的角度分布，Katz 的方法常配合 Bertini 与 Gabber 型超曲面论证。
   deps: [weil-conjectures, grothendieck-lefschetz-trace]
-  sources: [标准教材, 公告 item 5]
-  plan: 陈述 Deligne 等分布定理，解释公告提到的 Katz、Gabber 超曲面与 Bertini 中间上同调符号的背景，并标明这些思路未在代码中定位。
+  sources: [Deligne 1980, Katz 1988, Katz–Sarnak 1999]
+  plan: 陈述 Deligne 等分布定理，用单值群说明特征和角度的分布。
 - id: approaches-overview
   title: 历史上的主要思路
   en: The main historical approaches
@@ -984,7 +1031,7 @@ concepts:
   status: classical
   summary: 对黎曼猜想的主要进攻方向：解析方法（零点区域、零点密度、临界线上的比例）、算术类比（有限域上的证明）、谱的思路、正性判据与几何方法；各自走到了哪里、卡在哪里。
   deps: [weil-conjectures, weil-positivity-criterion, hilbert-polya-idea, zero-free-region-zeta]
-  sources: [待补出处]
+  sources: [Titchmarsh 1986, Edwards 1974, Bombieri 2000, Liu §2]
 - id: hilbert-polya-idea
   title: Hilbert–Pólya 设想
   en: The Hilbert–Pólya idea
@@ -993,7 +1040,7 @@ concepts:
   status: classical
   summary: 若零点的虚部是某个自伴算子的本征值，黎曼猜想就会成立；这一设想推动了零点统计与谱理论之间的大量工作，但还没有找到这样的算子。
   deps: [riemann-hypothesis]
-  sources: [待补出处]
+  sources: [Edwards 1974, Berry–Keating 1999, Connes 1999]
 - id: pair-correlation-random-matrices
   title: 零点的对关联与随机矩阵
   en: Pair correlation of zeros and random matrices
@@ -1002,7 +1049,7 @@ concepts:
   status: classical
   summary: Montgomery 的对关联猜想说相邻零点的间距服从随机 Hermite 矩阵本征值的统计；数值上与 Odlyzko 的计算吻合，这支持 Hilbert–Pólya 的设想。
   deps: [hilbert-polya-idea, zero-counting-riemann-von-mangoldt]
-  sources: [待补出处]
+  sources: [Montgomery 1973, Odlyzko 1987, Mehta 2004, Katz–Sarnak 1999]
 - id: argument-architecture
   title: 证明的全貌
   en: The proof at a glance
@@ -1504,8 +1551,9 @@ concepts:
   status: classical
   summary: 理想元环 \(\mathbb{A}_K\) 是所有完备化的限制直积，理想元群 \(\mathbb{A}_K^{\times}\) 是其单位群，\(K\) 对角嵌入为离散子群。
   deps: [places-completions]
-  sources: [Neukirch 1999, Cassels–Fröhlich 1967]
-  plan: 定义理想元与理想元，证明 \(K\) 在 \(\mathbb{A}_K\) 中离散且余紧，说明有限理想元 \(\mathbb{A}_f\) 与自守形式定义域的关系。
+  sources: [Neukirch 1999, Cassels–Fröhlich 1967, Weil 1967, Liu §10.3, Liu §10.4, Liu 附录 B.8]
+  code: [New/Derivatives/Field/WeilData.lean, Lib/ClassField/HeckeCharacter/Basic.lean, Lib/Adelic/Adeles/IdeleModulus.lean, New/Reduction/Data/Existence.lean]
+  liu: §10.3（定义 10.8、命题 10.12）、§10.4（命题 10.14）、附录 B.8（定理 B.19）
 - id: global-class-field-theory
   title: 类域论
   en: Class field theory
@@ -1514,8 +1562,9 @@ concepts:
   status: classical
   summary: 数域 \(K\) 的交换扩张与 \(C_K\) 的有限指数开子群一一对应，对应由整体 Artin 映射 \(C_K\to \operatorname{Gal}(K^{ab}/K)\) 实现。
   deps: [adeles-ideles]
-  sources: [Neukirch 1999]
-  plan: 陈述存在定理与互反律，说明整体 Artin 映射的四条刻画性质，以及开发中整体 Artin 映射作为文献输入 (L2) 的形式。
+  sources: [Neukirch 1999, Cassels–Fröhlich 1967, Serre 1979, Chebotarev 1926, Milne 2020, Liu 附录 B.22, Liu §43.2]
+  code: [Lib/ClassField/Global/ArtinReciprocity.lean, Lib/ClassField/Global/ExistenceTheorem.lean, Lib/ClassField/Global/Chebotarev.lean, Lib/ClassField/Local/InvariantMap.lean, Lib/ClassField/Global/CMSplittingCharacters.lean, New/Congruences/Selmer/AuxiliaryPrimes.lean]
+  liu: 附录 B.22（定理 B.35）、§43.2
 - id: hecke-characters
   title: Hecke 特征与 Hecke L 函数
   en: Hecke characters and Hecke L-functions
@@ -1524,8 +1573,9 @@ concepts:
   status: classical
   summary: Hecke 特征是理想元类群上的连续特征，等价地是带无穷部分的射线类特征，推广了 Dirichlet 特征。
   deps: [adeles-ideles]
-  sources: [Neukirch 1999]
-  plan: 定义 Hecke 特征、导子与酉性，说明开发中「Hecke 特征与极化对」的定义与此一致。
+  sources: [Neukirch 1999, Tate 1967, Weil 1956, Washington 1997, Siegel 1970, Liu 附录 B.8, Liu §10.3]
+  code: [Lib/ClassField/Global/CMSplittingCharacters.lean, Lib/Weil/Construction/FiniteMultiplier.lean, Lib/ClassField/HeckeCharacter/AlgebraicValues.lean, Lib/ClassField/HeckeCharacter/Basic.lean, Lib/ClassField/HeckeL/ContinuationAtOne.lean, Lib/SiegelWeil/Tower/FunctionalEquation.lean, New/Derivatives/Field/WeilData.lean]
+  liu: 附录 B.8（定理 B.18–B.19）、§10.3（命题 10.10）、§10.4（命题 10.14）
 - id: absolute-galois-group
   title: 绝对 Galois 群
   en: Absolute Galois groups
@@ -1534,8 +1584,9 @@ concepts:
   status: classical
   summary: \(G_K=\operatorname{Gal}(\bar{K}/K)\) 与其商 \(G_{K,S}\)（在 \(S\) 外不分歧的最大扩张的 Galois 群）是 Galois 表示与 Galois 上同调的定义域。
   deps: [decomposition-inertia-groups]
-  sources: [Neukirch–Schmidt–Wingberg 2008]
-  plan: 定义 \(G_K\) 与 \(G_{K,S}\)，说明开发用“由 \(S\) 外惯性群生成的闭正规子群”的商来定义 \(G_S\)。
+  sources: [Neukirch 1999, Neukirch–Schmidt–Wingberg 2008, Liu 附录 B.22, Liu §43.2]
+  code: [Lib/ClassField/Places/ProfiniteGalois.lean, Lib/ClassField/Places/GaloisDefs.lean, New/Congruences/Selmer/AuxiliaryPrimes.lean]
+  liu: 附录 B.22、§43.2
 - id: elliptic-curves
   title: 椭圆曲线
   en: Elliptic curves
@@ -1544,8 +1595,9 @@ concepts:
   status: classical
   summary: 椭圆曲线是带一个有理点的亏格 1 光滑射影曲线，其点构成交换群，Weierstrass 方程给出具体模型。
   deps: []
-  sources: [Silverman 2009]
-  plan: 介绍 Weierstrass 方程、群律、同源与挠点，以及有限域上的点数（Hasse 界）。
+  sources: [Silverman 2009, Silverman 1994, Lang 1987, Deuring 1941, Bannai–Kobayashi 2010, Liu §11.2, Liu 附录 B.9]
+  code: [Lib/CM/Sigma/Basic.lean, Lib/CM/Sigma/ThetaSections.lean, Lib/CM/GoodReduction.lean, New/Derivatives/FormalGroup/FrobeniusCongruence.lean]
+  liu: §11.2（定理 11.3）、§11.3（定理 11.4）、附录 B.9
 - id: modular-forms
   title: 模形式
   en: Modular forms
@@ -1554,8 +1606,9 @@ concepts:
   status: classical
   summary: 权 \(k\)、水平 \(N\) 的模形式是上半平面上满足 \(f(\gamma z)=(cz+d)^kf(z)\) 并在尖点全纯的函数，\(q\) 展开的系数编码算术信息。
   deps: [elliptic-curves]
-  sources: [标准教材]
-  plan: 定义模形式与 \(q\) 展开，给出 Eisenstein 级数与判别式 \(\Delta\) 的例子，说明维数有限。
+  sources: [Serre 1973, Diamond–Shurman 2005, Zagier 2008, Kubert–Lang 1981, Birch 1969, Siegel 1961, Liu 附录 B.9]
+  code: [Lib/CM/KroneckerLimit.lean, Lib/CM/GoodReduction.lean, Lib/CM/ConjugateCurve.lean]
+  liu: 附录 B.9（定理 B.21）
 - id: theta-series
   title: theta 级数与格的 theta 函数
   en: Theta series and theta functions of lattices
@@ -1564,8 +1617,9 @@ concepts:
   status: classical
   summary: 正定二次型 \(Q\) 的 \(\theta\) 级数 \(\sum_x q^{Q(x)}\) 是模形式，它是 Weil 表示与 theta 对应的最简单实例。
   deps: [modular-forms, euclidean-lattice]
-  sources: [标准教材]
-  plan: 用 Poisson 求和证明 \(\theta\) 级数的模性，给出 Jacobi 四平方定理等例子，引出 Siegel–Weil 公式（\(\theta\) 级数的亏格平均是 Eisenstein 级数）。
+  sources: [Serre 1973, Iwaniec 1997, Mumford 1983, Beauville 2013, Liu §13.1, Liu 附录 B.10]
+  code: [Lib/Weil/Construction/ThetaDictionary.lean, Lib/Weil/Construction/FourierInversion.lean, Lib/Weil/CompactLift/DefiniteThetaLift.lean]
+  liu: §13.1、附录 B.10
 - id: complex-multiplication
   title: 复乘
   en: Complex multiplication
@@ -1574,8 +1628,9 @@ concepts:
   status: classical
   summary: 若椭圆曲线的自同态环比 \(\mathbb{Z}\) 大，它就是虚二次序的复乘曲线，例如 \(\mathbb{C}/\mathbb{Z}[i]\) 与 \(\mathbb{C}/\mathbb{Z}[\omega]\)。
   deps: [elliptic-curves, quadratic-fields]
-  sources: [Silverman 1994]
-  plan: 定义复乘曲线并给出 \(\mathbb{C}/\mathfrak{a}\) 的例子，说明公告中“CM 曲线 \(\mathbb{C}/\mathbb{Z}[\omega]\)”与“惯性素数 \(p\) 处不变导数 \(D_p\equiv0\)”的背景（本书未核验）。
+  sources: [Silverman 1994, Silverman 2009, Deuring 1941, Cox 1989, Birch 1969, Liu §11.2, Liu 附录 B.9]
+  code: [Lib/CM/GoodReduction.lean, Lib/CM/FiniteLattices.lean, Lib/CM/FormalGroup/InseparableDegree.lean, Lib/CM/FormalGroup/FormalParameter.lean]
+  liu: §11.2（定理 11.3）、附录 B.9（定理 B.20）
 - id: main-theorem-cm
   title: 复乘主定理
   en: The main theorem of complex multiplication
@@ -1584,8 +1639,9 @@ concepts:
   status: classical
   summary: 对虚二次域 \(K\)，\(K(j(\mathcal O_K))\) 是 Hilbert 类域，Galois 群经 Artin 映射作用于 \(j(\mathfrak a)\)；\(j\) 与 Weber 函数在挠点处的值一起生成射线类域。
   deps: [complex-multiplication, global-class-field-theory]
-  sources: [Silverman 1994, Shimura 1971]
-  plan: 陈述复乘主定理（Shimura 形式），说明它如何给出虚二次域上的显式类域论，并对照文献输入 (L1)(L4)(L25)。
+  sources: [Shimura 1971, Silverman 1994, Milne 2020, Cox 1989, Serre–Tate 1968, Liu 附录 B.9, Liu §13.4]
+  code: [Lib/CM/ChowlaSelberg.lean, Lib/CM/ConjugateCurve.lean, New/Derivatives/Vacuum/IntegralVacuum.lean]
+  liu: 附录 B.9（定理 B.22）、§13.4
 - id: cm-hecke-characters
   title: 代数 Hecke 特征与 CM 曲线
   en: Algebraic Hecke characters and CM curves
@@ -1594,8 +1650,9 @@ concepts:
   status: classical
   summary: CM 椭圆曲线的 \(L\) 函数是虚二次域上一个代数 Hecke 特征的 \(L\) 函数（Deuring），其 Galois 表示是诱导表示。
   deps: [complex-multiplication]
-  sources: [Silverman 1994]
-  plan: 陈述 Deuring 定理，说明 CM 情形的 Galois 表示、Hecke 特征与 Kato、Rubin 关于 CM 情形 Selmer 群结果的联系。
+  sources: [Silverman 1994, Shimura 1971, Deuring 1953–1956, Weil 1956, Liu 附录 B.8, Liu §11.3]
+  code: [Lib/Weil/Construction/FiniteMultiplier.lean, Lib/ClassField/HeckeCharacter/AlgebraicValues.lean, Lib/PadicHodge/Characters.lean, Lib/ClassField/Avatar/LocalGlobalCompatibility.lean, New/Derivatives/FormalGroup/FrobeniusCongruence.lean]
+  liu: 附录 B.8（定理 B.18）、§11.3（定理 11.4）
 - id: formal-groups-height
   title: 形式群与高
   en: Formal groups and their height
@@ -1604,28 +1661,31 @@ concepts:
   status: classical
   summary: 椭圆曲线在原点的局部展开给出一维形式群；在惰性素数 \(p\) 处，CM 椭圆曲线的约化是超奇异的，形式群的高为 2，其对数形如 \(X+X^{p^{2}}/p+X^{p^{4}}/p^{2}+\cdots\)。
   deps: [elliptic-curves, complex-multiplication]
-  sources: [标准教材]
-  plan: 定义形式群律、[p] 级数与高，给出乘法群（高 1）与超奇异椭圆曲线（高 2）的例子；用对数 \(X+X^{p^{2}}/p+\cdots\) 说明逆级数的赋值损失约 \(a/(p^{2}-1)\)，与 a! 的赋值约 \(a/(p-1)\) 相减得到信用 \(ap/(p^{2}-1)\)；在双纽线正弦的 Taylor 系数上数值演示（计算）。
+  sources: [Lubin–Tate 1965, Lubin–Tate 1966, Hazewinkel 1978, Silverman 2009, Liu §11, Liu §12, Liu 附录 B.9]
+  code: [Lib/CM/FormalGroup/InseparableDegree.lean, Lib/CM/FormalGroup/FormalParameter.lean, Lib/CM/FormalGroup/IntegralParameter.lean, Lib/CM/FormalGroup/PrimeNotation.lean, New/Derivatives/FormalGroup/Exponent.lean, New/Derivatives/Divisibility/Count.lean]
+  liu: §11.1（定义 11.1、引理 11.2）、§11.2（定理 11.3 (v)）、定理 11.8、§12（定理 12.12）、附录 B.9
 - id: chowla-selberg-formula
   title: Chowla–Selberg 公式
   en: The Chowla–Selberg formula
   layer: part-derivatives
   kind: theorem
   status: classical
-  summary: 对基本判别式 \(-D\)，\(\prod_Qy_Q|\eta(\tau_Q)|^4=(4\pi\sqrt D)^{-h}\prod_{m=1}^{D-1}\Gamma(m/D)^{w\chi(m)/2}\)。它由类平均的 Kronecker 极限公式（与主项抵消中的计算相同）与 Lerch 公式合成；推论是 CM 椭圆曲线的周期是 \(\sqrt\pi\prod_m\Gamma(m/D)^{w\chi(m)/4h}\) 的代数数倍。
-  deps: [main-inequality, complex-multiplication, main-theorem-cm, gamma-function, hurwitz-zeta, functional-equation-dirichlet, quadratic-character-field]
-  sources: [Chowla–Selberg 1967, Siegel 1961, Lang 1987, Whittaker–Watson 1927, Gross 1978, 代码地图导读 §4.1, 代码地图导读 Table 3]
-  plan: 陈述公式与例子，说明公告提到用它证明 theta 提升范数的可除性，以及开发的五部分 CM 陈述 (L19) 疑似与之相关（这一联系尚不确定）。
+  summary: 对基本判别式 \(-D\)，\(\prod_Qy_Q|\eta(\tau_Q)|^4=(4\pi\sqrt D)^{-h}\prod_{m=1}^{D-1}\Gamma(m/D)^{w\chi(m)/2}\)。它由对理想类平均的 Kronecker 极限公式与 Lerch 公式合成；推论是 CM 椭圆曲线的周期是 \(\sqrt\pi\prod_m\Gamma(m/D)^{w\chi(m)/4h}\) 的代数数倍。主线只用类平均的形式，读成共轭 CM 格的面积。
+  deps: [complex-multiplication, main-theorem-cm, gamma-function, hurwitz-zeta, functional-equation-dirichlet, quadratic-character-field]
+  sources: [Chowla–Selberg 1967, Siegel 1961, Lang 1987, Whittaker–Watson 1927, Gross 1978, Liu 附录 B.9, Liu §13.2]
+  code: [Lib/CM/KroneckerLimit.lean, Lib/CM/ChowlaSelberg.lean, Lib/General/NumberTheory/ImaginaryQuadraticField.lean, New/Derivatives/Vacuum/Scale.lean]
+  liu: 附录 B.9（定理 B.21）、§13.2（命题 13.1）
 - id: cm-mean-period
   title: CM 周期
   en: The CM period
   layer: part-derivatives
   kind: proposition
   status: classical
-  summary: 路线的常数 \(\log\Omega=\gamma+\log(\pi/v)-\frac{L'}L(1,\chi_{-d})\)，\(v=\tfrac12\operatorname{rd}_E\)，等于 \(4\pi y|\eta(\tau)|^4\) 在理想类上的平均减去 \(\log(\operatorname{rd}_E/\sqrt d)\)，也等于 \(\frac1h\sum_m\chi(m)\log\Gamma(m/d)-\log\operatorname{rd}_E\)；其中的 \(\frac{L'}L(1,\chi_{-d})\) 与惰性素数恒等式中的同一项相消。代码把它陈述为对嵌入的平均周期，这在代码中是定理。
-  deps: [main-inequality, chowla-selberg-formula, main-theorem-cm, local-prime-sum-gain]
-  sources: [Chowla–Selberg 1967, Neukirch 1999, Adriazola 2026 §4.6, 代码地图导读 §4.1, 代码地图导读 Table 3, ζ 情形导读 §I.7]
-  plan: 由 Kronecker 极限公式推出平均周期的公式，对 \(d=3\)、4、7 数值核对（计算）；说明它是“大小”一侧的线性项，与“可除性”一侧（惰性素数恒等式）的线性项相同，这是主项能够抵消的原因。
+  summary: 主线的常数 \(\Omega=\exp\bigl(\gamma-\frac{L'}L(1,\chi_{-d})\bigr)\,2\pi/\operatorname{rd}_E\) 是 theta 函数 Taylor 级数尺度的模平方的倒数；它等于 \(4\pi y|\eta(\tau)|^4\) 在理想类上的几何平均除以 \(\operatorname{rd}_E/\sqrt d\)，也等于 \(\operatorname{rd}_E^{-1}\prod_m\Gamma(m/d)^{\chi(m)/h}\)。
+  deps: [chowla-selberg-formula, main-theorem-cm, discriminant-different]
+  sources: [Chowla–Selberg 1967, Siegel 1961, Lang 1987, Neukirch 1999, Liu §13.2, Liu §10.3, Liu 附录 B.9]
+  code: [New/Reduction/Data/FieldsAndPlaces.lean, New/Derivatives/Vacuum/TightFrames.lean, New/Derivatives/Vacuum/Scale.lean, Lib/General/NumberTheory/ImaginaryQuadraticField.lean, Lib/CM/ChowlaSelberg.lean, New/Derivatives/Field/WeilData.lean]
+  liu: §13.2（命题 13.1）、§10.3（命题 10.12）、附录 B.9（定理 B.21）
 - id: hensel-lemma
   title: Hensel 引理
   en: Hensel's lemma
@@ -1634,8 +1694,9 @@ concepts:
   status: classical
   summary: 若 \(|f(a)|<|f'(a)|^2\)，则 Newton 迭代收敛到唯一满足 \(|\alpha-a|<|f'(a)|\) 的根；特别地，模 \(p\) 的单根唯一地提升到 \(\mathbb Z_p\)。例如在 \(\mathbb Z_5\) 中 \(i\equiv\pm7\pmod{25}\)。
   deps: [local-fields]
-  sources: [Neukirch 1999, Serre 1973, Mathlib hensels_lemma]
-  plan: 陈述 Hensel 引理并给出 Newton 迭代证明，说明它在局部 Hermite 型分类与单位根判断中的用途。
+  sources: [Neukirch 1999, Serre 1973, Cassels 1986, Mathlib hensels_lemma, Liu §11.2]
+  code: [Lib/CM/FormalGroup/IntegralParameter.lean]
+  liu: §11.2（定理 11.3 (iii)）、附录 B.9
 - id: sigma-theta-functions
   title: 格的 sigma、theta 与 Weierstrass 函数
   en: Sigma, theta and Weierstrass functions of a lattice
@@ -1796,8 +1857,8 @@ concepts:
   title: 标准数据
   en: Standard data
   layer: part-derivatives
-  kind: definition
-  status: definition
+  kind: theorem
+  status: statement
   summary: 曲线 theta 函数的乘积；导数的整性与可除性。
   deps: []
   sources: [Liu §13]
@@ -1836,8 +1897,9 @@ concepts:
   status: classical
   summary: 紧群 U(n) 的不可约表示由最高权参数化，限制到 \(U(n-1)\) 时按交错的最高权无重数分解。
   deps: []
-  sources: [标准教材, 公告 item 7]
-  plan: 陈述 Weyl 特征公式与 Gelfand–Tsetlin 分支律，说明公告中“交错权”与开发 Harish-Chandra 参数“交错的半整数与整数”的背景。
+  sources: [标准教材, Liu 附录 B.11, Liu §16.3]
+  code: [Lib/GLn/Branching/IntegralMap.lean, New/UpperBound/Objects/Columns.lean, Lib/DiscreteSeries/Character/WeylCharacterFormula.lean]
+  liu: 附录 B.11（定理 B.23）、§16.3（命题 16.5）、§18.8（命题 18.13）
 - id: hermitian-spaces
   title: Hermite 空间与酉群
   en: Hermitian spaces and unitary groups
@@ -1847,7 +1909,8 @@ concepts:
   summary: CM 域 \(E\) 上的 Hermite 空间 \((V,h)\) 与斜 Hermite 空间的张量积是辛空间，这是酉对偶对的来源；\(V\) 的等距群是酉群。
   deps: [cm-fields]
   sources: [标准教材]
-  plan: 定义 Hermite 与斜 Hermite 空间、判别式与局部不变量，说明 \(X\otimes W\) 的辛结构与开发中“Gram 矩阵为 \(\delta\cdot1\) 的斜 Hermite 空间”。
+  code: [Lib/Adelic/Unitary/Defs.lean, New/UpperBound/Objects/Rows.lean, New/UpperBound/Objects/Parameters.lean, Lib/Weil/DualPair/Defs.lean]
+  liu: §15、附录 B.10
 - id: hermitian-forms-local-global
   title: 二次型与 Hermite 型的局部–整体原理
   en: Local–global principles for quadratic and Hermitian forms
@@ -1857,7 +1920,8 @@ concepts:
   summary: 二次扩张 E/F 上的非退化 Hermite 型由维数、判别式（模范数）与各实位的符号差决定（Landherr），局部分类由 Jacobowitz 给出。
   deps: [hermitian-spaces, cm-fields, global-class-field-theory, local-fields, places-completions]
   sources: [标准教材]
-  plan: 陈述 Landherr 定理与 Jacobowitz 的局部分类，说明开发用它推出“全正 a,b,n 有 a s \(\bar{s}+b t \bar{t}=n\)”这一陈述 (HR)。
+  code: [Lib/Adelic/Landherr.lean, Lib/Weil/Construction/CanonicalTheta.lean, Lib/Adelic/TraceFormula/TraceComparison.lean, New/Determinant/Exchange/RemovingPlanes.lean, New/Determinant/Exchange/StableSpacesStandardData.lean, Lib/Adelic/Witt/IwasawaDecomposition.lean, Lib/GaloisRep/BaseChange/TwistedTraceIdentity.lean]
+  liu: 附录 B.10、§13.1
 - id: definite-unitary-groups
   title: 全定酉群
   en: Totally definite unitary groups
@@ -1866,8 +1930,9 @@ concepts:
   status: classical
   summary: 在每个无穷位都紧的酉群称为全定号的，其自守形式是有限个亏格类上的函数，theta 积分化为有限和。
   deps: [hermitian-spaces, cm-fields]
-  sources: [标准教材, 文献归属笔记]
-  plan: 定义全定号酉群，说明其存在条件（\(E/E^+\) 不分歧、\([E^+:\mathbb{Q}]\) 的奇偶），解释为什么在它们上面一切收敛问题都转移到 Eisenstein 级数一侧。
+  sources: [标准教材, Gross 1999, Liu 附录 B.14]
+  code: [Lib/Adelic/Reduction/DefiniteClassSums.lean, Lib/Adelic/Adeles/Basic.lean, Lib/General/NumberTheory/EmbeddingsAndDifferent.lean]
+  liu: 附录 B.14、§18.8（命题 18.13）
   core: true
 - id: genus-and-class
   title: 格的亏格与类
@@ -1878,7 +1943,8 @@ concepts:
   summary: 局部处处同构的格构成一个亏格，亏格内的整体同构类有限多个；对定号酉群，自守形式就是亏格类集合上的函数。
   deps: [hermitian-lattices, hermitian-forms-local-global]
   sources: [标准教材]
-  plan: 定义亏格与类，证明类数有限，说明定号酉群的自守形式为何是有限类集合上的函数，这正是“列链”中类集合 \(\mathrm{cls}_i\) 的含义。
+  code: [Lib/Adelic/Reduction/DefiniteClassSums.lean, Lib/Adelic/Hecke/Basic.lean, Lib/Adelic/Hecke/ClassSums.lean, New/UpperBound/Size/ClassCount.lean]
+  liu: 附录 B.14、§20（命题 20.1）
 - id: siegel-mass-formula
   title: Siegel 质量公式
   en: The Siegel mass formula
@@ -1887,8 +1953,9 @@ concepts:
   status: classical
   summary: 亏格内各类按 1/|Aut| 加权的总和（质量）等于局部密度之积与 \(L\) 值的显式乘积。
   deps: [genus-and-class, hecke-characters, definite-unitary-groups]
-  sources: [Prasad 1989, Gross 1997]
-  plan: 陈述定号二次型与 Hermite 型的质量公式，说明公告提到用 Siegel 质量证明可除性，以及开发中质量比 (MV) 与亏格质量 (GM) 陈述的角色。
+  sources: [Prasad 1989, Gross 1997, Liu 附录 B.18]
+  code: [Lib/SiegelWeil/OneVector/SiegelClassSum.lean, Lib/Adelic/Unitary/Defs.lean, Lib/SiegelWeil/Mass.lean, New/Spanning/Unfolding/FrameMass.lean, New/Spanning/MainTerm/SiegelTopBound.lean]
+  liu: 附录 B.18（定理 B.31）、§25（命题 25.7）、§28.4（定理 28.8–28.10）
 - id: automorphic-forms-definite-unitary
   title: 定酉群上的自守形式与 Hecke 算子
   en: Automorphic forms and Hecke operators on definite unitary groups
@@ -1898,7 +1965,8 @@ concepts:
   summary: 定号酉群的自守形式是 \(U(F)\backslash U(\mathbb{A}_f)/K\) 这一有限集合上的函数，Hecke 算子由邻格对应给出，权由紧群的有限维表示给出。
   deps: [definite-unitary-groups, weyl-character-branching]
   sources: [标准教材]
-  plan: 说明定号酉群上自守形式、权与 Hecke 算子的具体模型，对照开发“列链”中类集合与稳定子的读法。
+  code: [Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean, Lib/Weil/CompactLift/ThetaKernelDefs.lean, Lib/Weil/CompactLift/DefiniteThetaLift.lean, New/UpperBound/Objects/LiftChains.lean]
+  liu: 附录 B.14、§16.1（命题 16.1）、§17
 - id: hecke-operators
   title: Hecke 算子
   en: Hecke operators
@@ -1908,19 +1976,19 @@ concepts:
   summary: Hecke 算子 \(T_p\) 是模曲线上的对应，彼此交换，同时本征的尖形式的特征值就是其 \(q\) 展开系数。
   deps: [modular-forms]
   sources: [标准教材]
-  plan: 定义 \(T_p\) 与 Hecke 代数，说明本征形式与系数的乘性，为 Satake 参数与 Galois 表示做准备。
+  code: [Lib/Weil/Unramified/SplitHecke.lean, Lib/Weil/Unramified/HeckeTransfer.lean, Lib/LocalGL/SphericalChainLemma.lean, New/UpperBound/Divisibility/MarkOperator.lean]
+  liu: 附录 B.16（定理 B.28）、§19（引理 19.6）、§23（命题 23.1）
 - id: green-characters
-  title: 有限一般线性群与紧群的表示
-  en: Representations of finite general linear groups and compact groups
+  title: 有限一般线性群的 Green 特征
+  en: Green's characters of finite general linear groups
   layer: part-upper
   kind: literature-input
   status: classical
-  summary: 度为零的 Brauer 诱导、尖表示与 mirabolic 子群、Green 参数化、Green 正则特征与 Green 级数（只对素数 \(q\)）、最低 alcove 中的诱导模与 Weyl 分支律（L99–L105）。
-  deps: [depth-zero-supercuspidals, weyl-character-branching, library-conventions]
-  sources: [Green 1955]
-  plan: B7 重写（第 33 章）：标签与好形式要用，放在第一次用到的背景章。正文暂为原始路线的旧文。
-  code: [Lib/Adelic/Unitary/, Lib/Adelic/AutomorphicForms/, Lib/Adelic/Hecke/, Lib/LocalGL/Green/]
-  liu: 附录 B
+  summary: 对有限域 \(\mathbb k\) 上的标签 \(c\)（首一、无平方因子、常数项非零的多项式），Green 尖特征沿 \(c\) 的不可约因子的抛物诱导积 \(\Xi_c\) 是 \(\mathrm{GL}_r(\mathbb k)\) 的标准正交的不可约特征，相应的幂等元两两正交，乘以 \(\chi\circ\det\) 把 \(c\) 的根乘以 \(x_\chi\)。
+  deps: []
+  sources: [Green 1955, Liu 附录 B.13, Liu §15.4]
+  code: [Lib/LocalGL/Green/TauFunctions.lean, Lib/LocalGL/Green/LabelCharacters.lean, Lib/LocalGL/Green/CuspidalFunctions.lean, New/UpperBound/Objects/LabelsAndIndexTypes.lean]
+  liu: 附录 B.13（定理 B.25）、§15.4（命题 15.6）
 - id: algebraic-modular-forms
   title: 代数模形式
   en: Algebraic modular forms
@@ -1942,7 +2010,8 @@ concepts:
   summary: Weil 表示是亚辛群在 Schwartz 函数空间上的酉表示，其限制到对偶对 \(G\times G'\) 上给出 theta 对应。
   deps: []
   sources: [标准教材]
-  plan: 定义 Weil 表示（振荡表示）及其公式，给出 \(\mathrm{SL}_2\) 的例子，说明它与 \(\theta\) 级数模性的关系，对照 (L127)(L131)(L136)。
+  code: [Lib/Weil/Construction/HeisenbergModel.lean, Lib/Weil/Construction/AdelicRepresentation.lean, Lib/Weil/Construction/CanonicalTheta.lean, Lib/Weil/Construction/ThetaDictionary.lean, Lib/Weil/Construction/ThetaJets.lean]
+  liu: 附录 B.10、§13.1、§12.3
 - id: reductive-dual-pairs
   title: 约化对偶对
   en: Reductive dual pairs
@@ -1952,7 +2021,8 @@ concepts:
   summary: 辛群中互为中心化子的一对约化子群 \((G,G')\)，例如酉对偶对 (U(X),U(W)) 与 (O(V),Sp(W))。
   deps: [weil-representation, hermitian-spaces]
   sources: [标准教材]
-  plan: 定义对偶对与 Howe 的分类，说明酉对偶对来自 \(X\otimes W\) 的辛结构。
+  code: [Lib/Weil/DualPair/Defs.lean, Lib/Weil/CompactLift/ThetaKernelDefs.lean, Lib/Weil/CompactLift/DefiniteThetaLift.lean]
+  liu: §15.2、§16.1、附录 B.12
 - id: local-theta-correspondence
   title: 局部 theta 对应
   en: The local theta correspondence
@@ -1962,7 +2032,8 @@ concepts:
   summary: 对 \(G\) 的不可约光滑表示 \(\pi\)，Weil 表示的最大 \(\pi\) 迷向商为 \(\pi\otimes\Theta(\pi)\)；\(\Theta(\pi)\) 的唯一不可约商（若存在）记作 \(\theta(\pi)\)，Howe 对偶说 \(\pi\mapsto\theta(\pi)\) 是单射。
   deps: [reductive-dual-pairs]
   sources: [标准教材]
-  plan: 定义大 theta 与小 theta，给出分裂位处 \(\mathrm{GL}_n\times \mathrm{GL}_d\) 的例子，说明开发局部条件“存在非零交织算子”比 Howe 对偶弱。
+  code: [Lib/DiscreteSeries/Theta/BlockRule.lean, Lib/DiscreteSeries/Theta/LocalCorrespondence.lean, Lib/Weil/Lift.lean, Lib/Weil/Unramified/HeckeTransfer.lean]
+  liu: 附录 B.12（定理 B.24）、附录 B.16、§15.2
 - id: global-theta-lift
   title: 整体 theta 提升
   en: Global theta lifts
@@ -1971,8 +2042,9 @@ concepts:
   status: classical
   summary: 整体 theta 提升把 \(G\) 上的尖形式 \(f\) 送到 \(\theta(f,\varphi)(h)=\int_{G(F)\backslash G(\mathbb A)}\theta_\varphi(g,h)\overline{f(g)}\,dg\)，定号情形下是对类集合的有限加权和。
   deps: [weil-representation, automorphic-forms-adelic, local-theta-correspondence]
-  sources: [标准教材, 文献归属笔记, 代码地图导读]
-  plan: 定义 theta 核与整体提升，说明定号酉群上它是“以 1/|Aut| 加权的有限和”，与开发列链一步算子 \(K_i\) 的形状一致（一种解读）。
+  sources: [标准教材, Liu §16]
+  code: [Lib/Weil/DualPair/ThetaLiftConvergence.lean, Lib/Weil/DualPair/KernelDecay.lean, Lib/Weil/Lift.lean, Lib/Weil/CompactLift/DefiniteThetaLift.lean, New/UpperBound/Objects/RowChain.lean]
+  liu: §16（命题 16.1、16.9）、附录 B.12
   core: true
 - id: theta-towers-stable-range
   title: Witt 塔与稳定范围
@@ -1980,30 +2052,33 @@ concepts:
   layer: part-upper
   kind: theorem
   status: classical
-  summary: 沿 Witt 塔逐次增加双曲平面，theta 提升最终非零（Rallis）；在 \(p\) 进域上的稳定范围内每个不可约表示都出现。全定的对在有限位处满足稳定条件，在实位处是紧对，只有满足权条件的表示出现。
+  summary: 沿 Witt 塔逐次增加双曲平面，theta 提升最终非零，第一个非零的提升是尖的（Rallis）；在 \(p\) 进域的稳定范围内每个不可约表示都出现。主线用它的两个变体：带分歧数据的沿迷向直线的常数项，以及目标秩超过源秩两倍时提升的单射性。
   deps: [rallis-inner-product-formula]
-  sources: [Rallis 1984]
-  plan: 陈述 Rallis 塔性质与守恒关系，说明开发“theta 积分在塔中一致”的输入 \(h_A\) 中去掉双曲平面的步进关系。
+  sources: [Rallis 1984, Liu 附录 B.19, Liu 附录 B.21]
+  code: [Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean, Lib/SiegelWeil/RallisInner/SharpData.lean, New/Determinant/Exchange/RemovingPlanes.lean]
+  liu: 附录 B.19（定理 B.32）、附录 B.21（定理 B.34）、§31.3、§30（定理 30.5）
 - id: iterated-theta-lifts
   title: 迭代 theta 提升
   en: Iterated theta lifts
   layer: part-upper
   kind: background
   status: classical
-  summary: 把全定酉群之间的提升沿秩递增的塔复合 \(m\) 次：每次提升是一个矩阵，矩阵元是格对的 theta 函数在原点的导数，链是这些矩阵的乘积，可除性的指数沿链相加。把这些提升读成 Weil 表示的 theta 提升需要核的认同，代码中没有写出，相应的陈述都是条件陈述。
+  summary: 把 theta 提升沿秩递增的一串空间复合 \(m\) 次。主线有两条这样的链：从不定空间 \(Y_0\) 出发的下链 \(Y_0\to\dots\to Y_m\)，与定空间 \(X_0\to\dots\to X_m\) 的复合提升；后者每一步是对格类的有限和，矩阵元是 theta 函数在原点的导数，可除性的指数沿链相加。
   deps: [global-theta-lift, theta-towers-stable-range]
-  sources: [公告 item 8]
-  plan: 说明迭代提升在 Arthur 参数上的效果 \(\pi\mapsto\pi\boxplus\mu_j[t]\)，对照开发“列链”的抽象模型，并强调“赢得重数”这一解读未经核验。
+  sources: [Rallis 1984, Liu §16, Liu §19]
+  code: [New/UpperBound/Objects/RowChain.lean, New/UpperBound/Objects/LiftChains.lean, New/UpperBound/Objects/Columns.lean, Lib/Weil/CompactLift/DefiniteThetaLift.lean]
+  liu: §16（命题 16.1、定义 16.6、命题 16.9）、§19、附录 B.12
 - id: seesaw-duality
   title: seesaw 对偶
   en: Seesaw duality
   layer: part-upper
   kind: method
   status: classical
-  summary: 若 \((G,G')\) 与 \((H,H')\) 是两对约化对偶对，\(H\subset G\)、\(G'\subset H'\)（一个“跷跷板”），则 \(\langle\theta(f)|_{G'},g\rangle_{G'}=\langle f|_H,\theta(g)\rangle_H\)：两种 theta 提升的周期互相交换。
+  summary: 若 \((G,G')\) 与 \((H,H')\) 是两对约化对偶对，\(H\subset G\)、\(G'\subset H'\)（一个“跷跷板”），则对 \(G'\) 上的尖形式 \(f\) 与 \(H\) 上的尖形式 \(g\) 有 \(\langle\theta(f)|_H,g\rangle_H=\langle f,\theta(g)|_{G'}\rangle_{G'}\)：一个提升沿子群的周期等于另一个提升沿子群的周期。
   deps: [global-theta-lift, reductive-dual-pairs]
-  sources: [Kudla 1984, 代码地图导读]
-  plan: 给出 seesaw 图与等式，说明公告第 12 条声称“迭代提升的周期是 Bessel 周期”，而初步审读没有找到这样的形式陈述。
+  sources: [Kudla 1984, Liu 附录 B.15]
+  code: [Lib/Weil/Seesaw.lean, Lib/Weil/Periods/Unfolding.lean, Lib/SiegelWeil/RallisInner/Doubling.lean]
+  liu: 附录 B.15（命题 B.27）、§18、§31（推论 31.2）
 - id: fock-model
   title: Weil 表示的 Fock 模型
   en: The Fock model of the Weil representation
@@ -2189,13 +2264,12 @@ concepts:
   en: The seesaw identity along the chain
   layer: part-upper
   kind: theorem
-  status: statement
-  summary: \(m\) 次迭代提升的 Bessel 周期等于各列周期的迭代积分，每两步差一个显式常数 \(c_V(j)\)。这一恒等式以两种形式进入最终定理的依赖闭包：迭代积分的形式经由记录一侧行的构造进入；关系传递的形式（由一族律推出）进入 theta 积分恒等式，从而进入 Bessel 恒等式。
-  deps: [seesaw-duality, bessel-periods, lift-chain]
-  sources: [Adriazola 2026 §4.7, 代码地图导读 Table 1]
-  plan: B7 重写（第 38 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [New/UpperBound/Seesaw/]
-  liu: §18
+  status: sketch
+  summary: 对每个分歧的源形式，目标形式一侧 Poincaré 级数经下链的像等于一个与扭无关的非零常数乘以源形式的复合提升，复合提升的链数据在扭的导子以外是整的；定理不断言复合提升不为零。
+  deps: [seesaw-duality, bessel-periods, lift-chain, composite-lift, poincare-map, source-forms]
+  sources: [Kudla 1984, Liu §18]
+  code: [New/UpperBound/Seesaw/, Lib/Weil/Periods/Unfolding.lean]
+  liu: §18（定理 18.15，命题 18.13–18.14）
 - id: unfolding-stages
   title: 链的展开：双提升
   en: 'Unfolding the chain: double lifts'
@@ -2420,8 +2494,9 @@ concepts:
   status: classical
   summary: 自守形式是 \(G(F)\backslash G(\mathbb{A})\) 上光滑、\(K\) 有限、\(Z(\mathfrak{g})\) 有限且中等增长的函数（Borel–Jacquet），尖形式是所有常数项为零的自守形式。
   deps: [modular-forms]
-  sources: [Borel–Jacquet 1979]
-  plan: 给出 Borel–Jacquet 定义与尖性条件，说明开发中「开发中的尖自守表示」的定义（光滑、中等增长的尖形式空间）与之一致。
+  sources: [Borel–Jacquet 1979, Borel 1963, Gross 1999, Liu §16.5, Liu 附录 B]
+  code: [Lib/Adelic/AutomorphicForms/Basic.lean, Lib/Adelic/AutomorphicForms/RealConvolution.lean, Lib/Adelic/AutomorphicForms/Cuspidality.lean, Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean, New/UpperBound/Objects/Rows.lean]
+  liu: §16.5、附录 B（B.12；定理 B.26）
 - id: bessel-periods
   title: Bessel 周期与 GGP 周期
   en: Bessel and Gan–Gross–Prasad periods
@@ -2430,48 +2505,53 @@ concepts:
   status: classical
   summary: Bessel 周期是沿 Bessel 子群（幂幺根与较小酉群的半直积）对自守形式与特征的积分，是 GGP 周期的一般形式。
   deps: [automorphic-forms-adelic, weyl-character-branching]
-  sources: [标准教材, 文献归属笔记]
-  plan: 定义 Bessel 子群与 Bessel 周期，说明开发“Bessel 恒等式 (BI)”要求储存的泛函与基本 Bessel 泛函只差等距与非零常数。
+  sources: [Gan–Gross–Prasad 2012, Gan–Ichino 2016, Liu §16.5, Liu 附录 B]
+  code: [New/UpperBound/Objects/PoincareMap.lean, New/Spanning/Unfolding/PoincareSeries.lean, Lib/DiscreteSeries/Bruhat/FloorGroups.lean, Lib/General/Groups/BesselGroups.lean, Lib/Weil/Periods/Unfolding.lean]
+  liu: §16.5（定义 16.10，命题 16.11）、附录 B（B.14；命题 B.27）
 - id: unitary-groups-upq
   title: 酉群 U(p,q)
   en: The unitary groups U(p,q)
   layer: part-spanning
   kind: definition
   status: classical
-  summary: 保持签名 \((p,q)\) 的 Hermite 型的群；极大紧子群是 \(\mathrm U(p)\times\mathrm U(q)\)，它有紧 Cartan 子群，\(G/K\) 是复维数 \(pq\) 的 Hermite 对称域。对 \(1\le j\le m\)，seesaw 空间 \(W_j\) 在全实子域的每个实位处签名都是 \((k+j-1,m-j)\)。
+  summary: 保持签名 \((p,q)\) 的 Hermite 型的群；极大紧子群是 \(\mathrm U(p)\times\mathrm U(q)\)，它有紧 Cartan 子群，\(G/K\) 是复维数 \(pq\) 的 Hermite 对称域。主线中秩为 \(r\) 的空间 \(W_j\)（\(1\le j\le m\)）在每个无穷位处签名都是 \((k+j-1,m-j)\)，\(Y_0\) 的签名是 \((k+\tfrac m2-1,\tfrac m2)\)。
   deps: [hermitian-spaces, definite-unitary-groups]
-  sources: [Knapp 2002, Helgason 1978, Harris–Taylor 2001, 代码地图导读 §4.6]
-  plan: 定义 U(p,q) 及其极大紧子群 \(U(p)\times U(q)\)，说明签名在开发中 “sig \(W_j=(k+j-1,m-j)\)” 的出现。
+  sources: [Knapp 2002, Helgason 1978, Liu §15, Liu §23]
+  code: [New/UpperBound/Objects/Rows.lean, New/UpperBound/Objects/Parameters.lean, New/Spanning/Multiplicities/EqualMultiplicities.lean, Lib/DiscreteSeries/Bruhat/ComplexPlace.lean]
+  liu: §15（定义 15.9，命题 15.12）、§23（定理 23.2）
 - id: discrete-series
   title: 离散序列
   en: Discrete series
   layer: part-spanning
   kind: theorem
   status: classical
-  summary: 矩阵系数平方可积的不可约酉表示。\(G\) 有离散序列当且仅当它有紧 Cartan 子群；离散序列由 Harish-Chandra 参数分类，由最低 \(K\) 型决定，形式维数由 Harish-Chandra 公式给出。路线所用形式的阿基米德分量是酉群的离散序列，记账中的词就是它们的参数。
+  summary: 矩阵系数平方可积的不可约酉表示。\(G\) 有离散序列当且仅当它有紧 Cartan 子群；离散序列由 Harish-Chandra 参数分类，由最低 \(K\) 型决定，形式维数由 Harish-Chandra 公式给出。主线不定号空间上的形式在无穷位处的分量是参数带大间隙的 \(\mathrm U(p,q)\) 离散序列，其系数的幂等元是尖核。
   deps: [unitary-groups-upq, modular-forms]
-  sources: [Harish-Chandra 1965, Harish-Chandra 1966, Schmid 1975, Knapp 1986, Wallach 1988, 代码地图导读 §4.1, ζ 情形导读 §III.8]
-  plan: 陈述 Harish-Chandra 的存在与分类定理，给出 \(\mathrm{SL}_2(\mathbb{R})\) 的例子，说明开发对 U(p,q) 形式化的 (L107)–(L113)。
+  sources: [Harish-Chandra 1965, Harish-Chandra 1966, Schmid 1975, Knapp 1986, Wallach 1988, Flensted-Jensen 1980, Liu §24, Liu 附录 A, Liu 附录 B]
+  code: [Lib/DiscreteSeries/Character/FormalDegree.lean, Lib/DiscreteSeries/FlenstedJensen/PsiKTypes.lean, Lib/DiscreteSeries/FlenstedJensen/SquareIntegrability.lean, Lib/DiscreteSeries/Rigidity/HighestVectorsAndFiltration.lean, Lib/Adelic/AutomorphicForms/RealConvolution.lean, New/Spanning/Bessel/FillingData.lean]
+  liu: §24.1、附录 A、附录 B（B.12）
 - id: pretrace-formula
   title: Poincaré 级数与预迹公式
   en: Poincaré series and the pre-trace formula
   layer: part-spanning
   kind: background
   status: classical
-  summary: Poincaré 级数的内积沿双陪集展开：单位陪集给出主项，其余陪集给出轨道积分。经典情形是 \(\mathrm{SL}_2(\mathbb Z)\) 上的 Petersson 公式，一般形式是预迹公式、Selberg 与 Arthur 的迹公式以及 Jacquet 的相对迹公式；阿基米德侧各个词的 Gram 算子就这样计算，可以读作 Jacquet 型的相对迹公式。
+  summary: Poincaré 级数的内积沿双陪集展开：单位陪集给出主项，其余陪集给出轨道积分。经典情形是 \(\mathrm{SL}_2(\mathbb Z)\) 上的 Petersson 公式，一般形式是预迹公式、Selberg 与 Arthur 的迹公式以及 Jacquet 的相对迹公式；主线用这一程序展开定理 B 的二阶矩，并用简单迹公式的比较数出目标的维数。
   deps: [discrete-series, modular-forms, automorphic-forms-adelic]
-  sources: [Petersson 1932, Iwaniec 1997, Iwaniec–Kowalski 2004, Selberg 1956, Arthur 2005, Jacquet 1986, DeGeorge–Wallach 1978, Adriazola 2026 §4.6, ζ 情形导读 §III.8, 公告 item 16]
-  plan: 在上半平面上写出预迹公式与 Selberg/Harish-Chandra 变换，说明 Poincaré 级数的 Gram 矩阵怎样按轨道展开，以及离散序列的系数如何由 Bessel 型变换控制；作为框架定理一章近正交论证的背景。
+  sources: [Petersson 1932, Iwaniec 1997, Iwaniec–Kowalski 2004, Selberg 1956, Arthur 2005, Jacquet 1986, DeGeorge–Wallach 1978, Arthur–Clozel 1989, Liu §23, Liu §25, Liu §28, Liu 附录 B]
+  code: [New/Spanning/Unfolding/PoincareSeries.lean, New/Spanning/MainTerm/KloostermanSum.lean, Lib/Adelic/TraceFormula/TraceComparison.lean, New/Spanning/SecondMoment/SpanningTheorem.lean]
+  liu: §23（定理 23.2）、§25（定理 25.6）、§26、§28、附录 B（定理 B.29）
 - id: hilbert-schmidt-frames
   title: Hilbert–Schmidt 范数与紧框架
   en: Hilbert–Schmidt norms and tight frames
   layer: part-spanning
   kind: background
   status: classical
-  summary: 一族带权映射的框架算子 \(Q=\sum_i\gamma_iB_iB_i^*\)；离紧框架的距离用各 Gram 块离恒等的 Hilbert–Schmidt 距离 \(e\) 与迹比 \(\eta\) 来量。秩引理：若子空间 \(U_i\) 合计只缺 \(\alpha\) 的份额，则 \(\sum_iB_iU_i\) 的余维数至多 \((\eta+4\alpha+4\sqrt e)D\)。这是框架定理的语言。
+  summary: 一族线性映射的框架算子 \(Q=\sum_i\gamma_iB_iB_i^*\) 与 Hilbert–Schmidt 范数；Cauchy–Schwarz 给出迹比下界 \(\operatorname{tr}(Q^2)\ge(\operatorname{tr}Q)^2/D\)，只对紧框架取等号，秩引理由 Gram 块与迹比的偏差控制像的余维数；定理 B 的二阶矩条件就是平移族的迹比条件。
   deps: []
-  sources: [Christensen 2016, Casazza–Kutyniok 2013, ζ 情形导读 Part II §6.9, ζ 情形导读 §III.8, Adriazola 2026 §4.6]
-  plan: 定义 Hilbert–Schmidt 范数、框架偏差与迹比条件，说明开发“框架定理”的两个假设的几何意义。
+  sources: [Christensen 2016, Casazza–Kutyniok 2013, Benedetto–Fickus 2003, Welch 1974, Liu §22]
+  code: [New/Spanning/SecondMoment/FewTranslates.lean, New/Spanning/SecondMoment/SpanningTheorem.lean]
+  liu: §22.1（引理 22.1，定理 22.2–22.3）、§22.2（定理 22.6）
 - id: near-isometry
   title: 近等距：一阶矩
   en: 'Near-isometry: the first moment'
@@ -2756,8 +2836,9 @@ concepts:
   status: classical
   summary: 在倍化酉群 \(U(V\oplus-V)\) 的 Siegel 抛物子群上诱导的 Eisenstein 级数，是 Siegel–Weil 公式与倍化方法的核心对象。
   deps: [hermitian-spaces]
-  sources: [标准教材]
-  plan: 定义 Siegel Eisenstein 级数与退化主序列，陈述其延拓与极点（Kudla–Rallis、Tan），并说明开发中“单极点”槽位是平凡命题。
+  sources: [Langlands 1976, Kudla–Rallis 1988, Tan 1999, Weil 1965, Liu 附录 B]
+  code: [Lib/SiegelWeil/Formula/LagrangianZeroTerms.lean, Lib/SiegelWeil/Formula/WeilRange.lean]
+  liu: 附录 B（定理 B.30）
 - id: siegel-weil-formula
   title: Siegel–Weil 公式
   en: The Siegel–Weil formula
@@ -2766,8 +2847,9 @@ concepts:
   status: classical
   summary: Siegel–Weil 公式断言 theta 函数在 O(V) 或 U(V) 上的积分等于 Siegel Eisenstein 级数在特定点的值，推广了 \(\theta\) 级数的亏格平均公式。
   deps: [global-theta-lift, siegel-eisenstein-series]
-  sources: [Weil 1965]
-  plan: 陈述收敛范围与正则化的 Siegel–Weil 公式（Kudla–Rallis、Ichino），说明开发 (L128)(L138)(L140)(L142) 的不同版本与“定号情形因子 1 或 2”。
+  sources: [Siegel 1935, Weil 1965, Kudla–Rallis 1994, Ichino 2004, Liu §28, Liu 附录 B]
+  code: [Lib/SiegelWeil/Formula/WeilRange.lean, Lib/SiegelWeil/OneVector/SiegelClassSum.lean, Lib/SiegelWeil/RallisInner/Doubling.lean, New/Spanning/MainTerm/SiegelTopBound.lean]
+  liu: §28.4、附录 B（定理 B.30–B.31）
   core: true
 - id: rallis-inner-product-formula
   title: 倍化方法与 Rallis 内积公式
@@ -2777,21 +2859,21 @@ concepts:
   status: classical
   summary: theta 提升的 Petersson 范数等于倍化 \(\zeta\) 积分在特定点的值，因此提升非零当且仅当某个 \(L\) 值（及局部因子）非零。
   deps: [siegel-weil-formula, siegel-eisenstein-series, global-theta-lift]
-  sources: [Rallis 1984, 公告 item 12, 文献归属笔记]
-  plan: 由 seesaw 与 Siegel–Weil 推导 Rallis 内积公式，说明它在稳定范围内给出 theta 提升非零，以及开发 (L130) 与公告第 12 条“Rallis”的关系。
+  sources: [Rallis 1984, Rallis 1987, Piatetski-Shapiro–Rallis 1987, Li 1992, Liu §30, Liu §35, Liu 附录 B]
+  code: [Lib/SiegelWeil/RallisInner/Doubling.lean, Lib/SiegelWeil/RallisInner/SharpData.lean, New/Determinant/Norms/AdjointThetaLift.lean, New/OneLift/HeckeValues/CharacterLiftNorm.lean]
+  liu: §30、§35.3、附录 B（定理 B.34）
   core: true
 - id: theta-lift-nonvanishing
-  title: 定号酉群之间 theta 提升的存在性
-  en: Existence of theta lifts between definite unitary groups
+  title: 大秩时 theta 提升的非零性
+  en: Non-vanishing of theta lifts in large rank
   layer: part-determinant
   kind: theorem
-  status: statement
-  summary: 对 \(E/E^+\) 在一切有限位不分歧、含虚二次域、且 \(E^+\) 的每个惰性位 \(v\) 满足 \(v\nmid2\)、\(Nv>3\)（加法特征在 \(v\) 处不分歧）的 CM 域，标准定号 \(\mathrm U(n)\) 的每个权足够大的自守表示，对 \(d\ge d_0\) 都提升为 \(\mathrm U(d)\) 的自守表示，权按紧对偶对的公式变化，分裂位处的局部分量由 Weil 表示的非零映射相联。代码中它由一个工具包与稳定子的紧性推出，更下层未追踪；路线只用它造出减法原理的两个奇秩扩张。
+  status: sketch
+  summary: 对含 \(5040\) 次单位根的 CM 域，目标空间的秩超过源空间秩的两倍时，由一条边与在一个水平处锐的有限数据给出的 theta 提升是单射，范数由陪集级数给出；特别地，定号 \(\mathrm U(n)\) 上的非零形式提升为 \(\mathrm U(n+s)\)（\(s>n\)）上的非零形式，在分裂位处 Hecke 多项式多出一串由 \(\mathrm U(1)\) 特征决定的根。
   deps: [global-theta-lift, rallis-inner-product-formula, siegel-weil-formula, definite-unitary-groups, weil-representation, theta-towers-stable-range]
-  sources: [代码地图导读 §5.3, Rallis 1984, Li 1992, src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/ThetaKernels/TPGHolds.lean, src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/HalfIndexLattices/TLiftK.lean]
-  plan: B9 重写（第 51 章）：新代码：目标秩超过源秩两倍时提升非零（Lib/SiegelWeil/RallisInner/SharpData）。正文暂为原始路线的旧文。
-  code: [Lib/SiegelWeil/]
-  liu: 附录 B
+  sources: [Rallis 1984, Li 1992, Blasius–Rogawski 1993, Shin 2011, Liu §30, Liu 附录 B]
+  code: [Lib/SiegelWeil/RallisInner/SharpData.lean, Lib/GaloisRep/Main/ThetaLift.lean, New/Determinant/Norms/AdjointThetaLift.lean]
+  liu: §30、附录 B（定理 B.34 (c)；B.23）
 - id: adjoint-theta-lift
   title: 提升 \(\Theta_W\)、伴随与范数
   en: The lift \(\Theta_W\), its adjoint and its norm
@@ -3098,10 +3180,11 @@ concepts:
   layer: part-congruences
   kind: definition
   status: classical
-  summary: 射有限群系数在离散模中的上同调用连续上链定义；\(\ell\) 进分圆特征给出 Tate 扭 \(M(n)\)，这一部的系数是 \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) 与它的对偶 \(\mathbb Z_\ell(i+1)\)。膨胀–限制、限制–余限制、Shapiro 引理与按特征分解把宿主域上的群化到 \(\mathbb Q\) 上的特征分量，Kummer 理论给出 \(H^1(G_K,\mu_n)\cong K^\times/K^{\times n}\)。
+  summary: 射有限群系数在离散模中的上同调用连续上链定义；\(\ell\) 进分圆特征给出 Tate 扭 \(M(n)\)。膨胀–限制、限制–余限制、Shapiro 引理、按特征分解与 Kummer 理论 \(H^1(G_K,\mu_n)\cong K^\times/K^{\times n}\) 是同余部分处理 Tate 扭 \(\mathcal O/\ell^\nu(-e)\) 的余循环时的基本工具。
   deps: [absolute-galois-group]
-  sources: [Neukirch–Schmidt–Wingberg 2008, Serre 1979, Milne 2006, ζ 情形导读 §III.9.1]
-  plan: 定义连续上链、\(H^{0}\)、\(H^{1}\)、\(H^{2}\)，说明开发“连续上链上同调”的定义与 Mathlib 中离散群上同调的区别。
+  sources: [Neukirch–Schmidt–Wingberg 2008, Serre 1979, Serre 1997, Milne 2006, Liu §39.1, Liu §43.1, Liu 附录 B.24]
+  code: [Lib/ClassField/GaloisCohomology/ContinuousCocycles.lean, Lib/ClassField/GaloisCohomology/ShapiroCorestriction.lean, Lib/ClassField/GaloisCohomology/KummerCyclicClasses.lean, New/Congruences/FirstOrder/EvenClasses.lean, New/Congruences/FirstOrder/TateTwistCocycles.lean]
+  liu: §39.1、§43.1、附录 B.24
 - id: poitou-tate-duality
   title: 局部对偶与 Poitou–Tate 对偶
   en: Local duality and Poitou–Tate duality
@@ -3110,8 +3193,9 @@ concepts:
   status: classical
   summary: 局部域上有 Tate 对偶、Euler 示性数 \(\#H^0\#H^2/\#H^1=|\#M|_F\) 与由它们推出的不分歧正交性；数域上有 Tate 的整体有限性与 Euler 示性数公式，以及 Poitou–Tate 对偶：\(\text{Ш}^1(M)\) 与 \(\text{Ш}^2(M^\vee(1))\) 互为对偶，并有九项正合列。取极限后，\(\ell\) 为奇数或域全虚时，\(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) 的 \(\text{Ш}^1\) 与 \(\mathbb Z_\ell(i+1)\) 的 \(\text{Ш}^2\) 互为对偶。
   deps: [continuous-group-cohomology, local-fields, global-class-field-theory]
-  sources: [Neukirch–Schmidt–Wingberg 2008, Milne 2006, Tate 1962, ζ 情形导读 §III.9.3, src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/ExistsPrimitiveRootPow.lean]
-  plan: 陈述 Poitou–Tate 九项序列与 \(\text{Ш}\) 对偶，推导开发所用的不等式 \(s_D(e)\le h_D(e)\)，说明 \(\ell=2\) 时实位的条件 PTCase。
+  sources: [Neukirch–Schmidt–Wingberg 2008, Milne 2006, Serre 1979, Tate 1962, Liu 附录 B.24, Liu 附录 B.25, Liu §41.1]
+  code: [Lib/ClassField/LocalDuality/DualityInequality.lean, Lib/ClassField/LocalDuality/CrystallineDuality.lean, Lib/ClassField/GreenbergWiles/CocycleCounts.lean]
+  liu: 附录 B.24（定理 B.37）、附录 B.25（定理 B.39 (b)）、§41.1
   core: true
 - id: tate-shafarevich-groups
   title: Tate–Shafarevich 群
@@ -3121,8 +3205,9 @@ concepts:
   status: classical
   summary: \(\text{Ш}^n(K,M)\) 由处处局部平凡的整体上同调类组成，度量局部–整体原理的失效；平凡系数时 \(\text{Ш}^1\) 是类群（模去 \(S\) 中素理想的类）的对偶，带 Tate 扭的群是类群的高次类比。对奇素数 \(\ell\) 与 \((\ell-1)\nmid i\)，\(\text{Ш}^1_\ell(\mathbb Q,i)\ne0\) 当且仅当 \(\mathbb Q(\zeta_\ell)\) 类群的 \(\omega^{-i}\) 分量非零：奇数次扭由 Bernoulli 数控制，偶数次扭是 Vandiver 猜想所说的加部。
   deps: [poitou-tate-duality, global-class-field-theory, cyclotomic-class-groups-plus-minus]
-  sources: [Neukirch–Schmidt–Wingberg 2008, Milne 2006, Washington 1997, ζ 情形导读 §III.9.5]
-  plan: 定义 \(\text{Ш}^{1}\) 与 \(\text{Ш}^{2}\)，给出椭圆曲线 \(\text{Ш}\) 的经典例子，说明开发 \(\text{Ш}_D(e)\) 只对 \(\ell\) 上方的位取局部条件、略去无穷位的做法为何在全虚域上无损。
+  sources: [Neukirch–Schmidt–Wingberg 2008, Milne 2006, Washington 1997, Silverman 2009, Ribet 1976, Hart–Harvey–Ong 2017, Liu 附录 B.25, Liu §39]
+  code: [Lib/GaloisRep/Main/SelmerModules.lean, Lib/Cyclotomic/OddSha.lean, New/Congruences/FirstOrder/EvenClasses.lean, New/Congruences/FirstOrder/TrianglePrimes.lean]
+  liu: 附录 B.25（定理 B.39 (c)、定理 B.41）、§39.1、§39.3
   core: true
 - id: selmer-groups
   title: Selmer 群与 Bloch–Kato Selmer 群
@@ -3130,20 +3215,22 @@ concepts:
   layer: part-congruences
   kind: definition
   status: classical
-  summary: 带局部条件的 Selmer 群与 Greenberg–Wiles 公式（由 Poitou–Tate 推出，页面核对一个例子），Bloch–Kato 的 \(H^1_f\) 与局部维数公式；Bloch–Kato 猜想作为注记陈述，它对交换域上的 \(\mathbb Q_p(r)\) 已经证明，一般是猜想。加部计数的特征 Selmer 长度、(Ka) 与一阶形变的界都用到这里。
+  summary: 带局部条件的 Selmer 群与 Greenberg–Wiles 公式（由 Poitou–Tate 推出，页面核对一个例子），Bloch–Kato 的 \(H^1_f\) 与局部维数公式，Bloch–Kato 猜想作为注记陈述；主线的有联系的 Selmer 群是它们的有限层变体，Greenberg–Wiles 公式只以不等式的形式用到。
   deps: [tate-shafarevich-groups, poitou-tate-duality, de-rham-crystalline-semistable]
-  sources: [Bloch–Kato 1990, Darmon–Diamond–Taylor 1997, Washington 1997, Huber–Kings 2003, ζ 情形导读 §III.9.4]
-  plan: 定义 Selmer 结构与对偶 Selmer 群，说明开发 \(V_n(e,\eta)\)“处处不分歧且在 \(n\) 处平凡”的 Selmer 长度。
+  sources: [Bloch–Kato 1990, Darmon–Diamond–Taylor 1997, Washington 1997, Huber–Kings 2003, Liu §43, Liu 附录 B.24, Liu 附录 B.25]
+  code: [New/Congruences/Selmer/SelmerData.lean, New/Congruences/Selmer/Count.lean, New/Congruences/Selmer/Descent.lean, Lib/ClassField/GreenbergWiles/CocycleCounts.lean, Lib/PadicHodge/BlochKato.lean]
+  liu: §43、附录 B.24（定理 B.37、B.38）、附录 B.25（定理 B.39 (a)）
 - id: euler-systems
   title: Euler 系与主猜想
   en: Euler systems and main conjectures
   layer: part-congruences
   kind: method
   status: classical
-  summary: Euler 系与 Kolyvagin 的导数构造给出 Selmer 群的上界；Herbrand–Ribet 定理，Mazur–Wiles 的主猜想及其 Gauss 和与分圆单位的 Euler 系证明，Rubin 的虚二次域主猜想，以及 Kato 由 Beilinson 元构造的 Euler 系（非中心临界值处 Bloch–Kato Selmer 群有限）。减部的 Bernoulli 界在代码中由 Gauss 和 Euler 系的论证得到，(Ka) 是 Kato 定理在临界带边缘的形式。
-  deps: [selmer-groups, cyclotomic-class-groups-plus-minus, bernoulli-numbers, zp-extensions, vandiver-conjecture, gauss-sum]
-  sources: [Rubin 2000, Kolyvagin 1990, Thaine 1988, Mazur–Wiles 1984, Ribet 1976, Rubin 1991, Kato 2004, 文献归属笔记 §5.4]
-  plan: 介绍 Euler 系的公理与 Kolyvagin 导数类，说明“非零的底层类给出 Selmer 群上界”的机制。
+  summary: Euler 系与 Kolyvagin 的导数构造给出 Selmer 群的上界；Herbrand–Ribet 定理，Mazur–Wiles 的主猜想及其 Gauss 和与分圆单位的 Euler 系证明，Rubin 的虚二次域主猜想，以及 Kato 的 Euler 系。主线用 Gauss 和的 Euler 系给出奇类长度的一个有限层显式上界。
+  deps: [selmer-groups, cyclotomic-class-groups-plus-minus, bernoulli-numbers, tate-shafarevich-groups, gauss-sum]
+  sources: [Rubin 2000, Kolyvagin 1990, Thaine 1988, Mazur–Wiles 1984, Ribet 1976, Rubin 1991, Greither 1992, Kato 2004, Liu 附录 B.25, Liu §44]
+  code: [Lib/Cyclotomic/Kolyvagin/DerivativeCocycles.lean, Lib/Cyclotomic/Kolyvagin/ReciprocityComponentBounds.lean, Lib/Cyclotomic/Voronoi.lean, Lib/Cyclotomic/OddSha.lean]
+  liu: 附录 B.25（定理 B.41）、§44.4、§44.6
 - id: minkowski-finite-subgroups
   title: Minkowski 关于有限子群阶的界
   en: Minkowski's bound for finite subgroups
@@ -3152,18 +3239,9 @@ concepts:
   status: classical
   summary: \(\mathrm{GL}_n(\mathbb{Q})\) 的每个有限子群的阶整除一个显式的 Minkowski 数 M(n)，其对数为 O(n log n)。
   deps: [euclidean-lattice]
-  sources: [标准教材]
-  plan: 陈述 Minkowski 定理并给出 M(n) 的公式，说明开发“设计选择”中稳定子指数 \(D_{\Gamma}(u)\) 被 Minkowski 数整除的条件 (MD)。
-- id: regular-algebraic-representations
-  title: 正则代数与共轭自对偶的自守表示
-  en: Regular algebraic and conjugate self-dual automorphic representations
-  layer: part-congruences
-  kind: definition
-  status: classical
-  summary: \(\mathrm{GL}_n\) 的自守表示：Harish-Chandra 有限性，尖谱与（强）重数一，同构和与 Speh 剩余谱，标准与 Rankin–Selberg \(L\) 函数，正则代数表示（Clozel：上同调型、纯性、共轭），Borel 单射性，以及 CM 域上的共轭自对偶表示与极化对。(LG) 的对象、(BC) 的刚性与加部计数中自守形式的个数都建立在这里。
-  deps: [automorphic-forms-adelic, discrete-series, zelevinsky-segments]
-  sources: [Clozel 1990, Jacquet–Shalika 1981, Mœglin–Waldspurger 1989, Godement–Jacquet 1972, Borel 1983, Clozel–Harris–Taylor 2008, src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/StrongMultiplicityOne.lean]
-  plan: 定义正则代数性（Clozel），说明“正则代数 \(\Rightarrow\) 上同调”与 Clozel 纯性 (L60)(L61)(L69)。
+  sources: [Minkowski 1887, Schur 1905, Serre 2007, Liu §16.1]
+  code: [Lib/Shimura/HeckeTower/HeckeData.lean, New/UpperBound/Objects/LiftChains.lean]
+  liu: §16.1（命题 16.1、16.2，引理 16.3）
 - id: weil-deligne-representations
   title: Weil–Deligne 表示与单值定理
   en: Weil–Deligne representations and the monodromy theorem
@@ -3172,8 +3250,9 @@ concepts:
   status: classical
   summary: Weil 群的表示连同满足 \(r(w)Nr(w)^{-1}=|w|N\) 的幂零算子 \(N\) 称为 Weil–Deligne 表示；由 Grothendieck 的单值定理，\(\ell\ne p\) 时 \(p\) 进域的每个连续 \(\ell\) 进表示都给出一个 Weil–Deligne 表示，\(N\) 记录惯性群的一个开子群上的幂幺作用。
   deps: [local-fields, decomposition-inertia-groups]
-  sources: [Tate 1979, Deligne 1973, Serre–Tate 1968, Taylor–Yoshida 2007]
-  plan: 定义 Weil–Deligne 表示、Frobenius 半单化与 Sp(n)，说明开发「开发中的 Weil–Deligne 表示」中“交换、驯、无平方”条件与定义域外的垃圾默认值。
+  sources: [Tate 1979, Deligne 1973, Serre–Tate 1968, Taylor–Yoshida 2007, Liu 附录 B.23, Liu §37.1]
+  code: [Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean, Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean, Lib/PadicHodge/Crystalline/Basic.lean]
+  liu: 附录 B.23（定理 B.36 (b)(c)）、§37.1
 - id: l-adic-galois-representations
   title: \(\ell\) 进 Galois 表示与伪特征
   en: \(\ell\)-adic Galois representations and pseudo-characters
@@ -3182,8 +3261,9 @@ concepts:
   status: classical
   summary: \(\ell\) 进 Galois 表示是 \(G_K\) 到 \(\mathrm{GL}_n(\bar{\mathbb Q}_\ell)\) 的连续同态。由 Chebotarev 与 Brauer–Nesbitt 定理，半单表示由密度为 \(1\) 的位上的 Frobenius 特征多项式决定；剩余表示的半单化与格无关；伪特征的极限由半单表示实现。
   deps: [absolute-galois-group, local-fields, global-class-field-theory]
-  sources: [Serre 1968, Taylor 1991, Rouquier 1996, Chenevier 2014]
-  plan: 定义 \(\ell\) 进表示、不分歧性与 Frobenius 特征多项式，给出分圆特征与椭圆曲线 Tate 模的例子。
+  sources: [Serre 1968, Taylor 1991, Rouquier 1996, Chenevier 2014, Liu 附录 B.23, Liu §38]
+  code: [Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean, Lib/GaloisRep/Main/AttachedRepresentations.lean, New/Congruences/FirstOrder/RibetLemma.lean]
+  liu: 附录 B.23（定理 B.36）、§38
 - id: de-rham-crystalline-semistable
   title: 周期环与 \(p\) 进 Hodge 理论
   en: Period rings and \(p\)-adic Hodge theory
@@ -3192,20 +3272,20 @@ concepts:
   status: classical
   summary: Fontaine 的周期环 \(B_{\mathrm{dR}}\)、\(B_{\mathrm{cris}}\)、\(B_{\mathrm{st}}\) 定义了 de Rham、晶体与半稳定的 \(p\) 进表示及其 Hodge–Tate 权；晶体表示与弱容许滤过 \(\varphi\) 模等价，de Rham 表示是潜半稳定的。
   deps: [local-fields, weil-deligne-representations]
-  sources: [Fontaine 1994, Colmez–Fontaine 2000, Berger 2002, Brinon–Conrad 2009]
-  plan: 定义三类表示与包含关系，给出 Tate 模与 Hecke 特征的例子，说明 (LG) 在 \(\pi\) 球时断言晶体性。
+  sources: [Fontaine 1994, Colmez–Fontaine 2000, Colmez 1998, Berger 2002, Brinon–Conrad 2009, Liu 附录 B.23, Liu 附录 B.25]
+  code: [Lib/PadicHodge/Crystalline/Basic.lean, Lib/PadicHodge/Crystalline/Regularity.lean, Lib/PadicHodge/Limit/TraceLimit.lean, Lib/PadicHodge/BlochKato.lean]
+  liu: 附录 B.23（定理 B.36 (a)）、附录 B.25（定理 B.39）
 - id: kisin-modules
-  title: 晶体格：Wach 模、棱镜 \(F\) 晶体与 \(p\) 可除群
-  en: 'Crystalline lattices: Wach modules, prismatic \(F\)-crystals and \(p\)-divisible groups'
+  title: 晶体格：Wach 模、Breuil–Kisin 模与 \(p\) 可除群
+  en: 'Crystalline lattices: Wach modules, Breuil–Kisin modules and \(p\)-divisible groups'
   layer: part-congruences
   kind: background
   status: classical
-  summary: 晶体表示中的 \(\mathbb Z_p\) 格在不分歧的底域上由 Wach 模描述，在任意有限扩张上由棱镜 \(F\) 晶体描述，\(p\) 可除群由 Dieudonné 理论分类。路线在扭位处的损失界中用 Wach 模，沿分圆生成元下降时去掉第 \(k\) 个 \(\pi\) 的代价是 \(\chi(\gamma)^k-1\)。
+  summary: 晶体表示中的 \(\mathbb Z_p\) 格在不分歧的底域上由 Wach 模描述，在任意有限扩张上由 Breuil–Kisin 模与棱镜 \(F\) 晶体描述，\(p\) 可除群由 Dieudonné 理论分类；主线在 \(\ell\) 上方的局部损失中用 Breuil–Kisin 模的一个替代形式（Kummer 图上的 Kisin 模与框架定理）。
   deps: [de-rham-crystalline-semistable]
-  sources: [Wach 1996, Berger 2004, Bhatt–Scholze 2023, Tate 1967, Adriazola 2026 §4.6]
-  plan: B10 重写（第 60 章）：新代码用 Kisin 模与 Kummer 图；Wach 模只作文献对照。正文暂为原始路线的旧文。
-  code: [Lib/GaloisRep/, Lib/PadicHodge/]
-  liu: 附录 B
+  sources: [Wach 1996, Berger 2004, Kisin 2006, Bhatt–Morrow–Scholze 2018, Bhatt–Scholze 2023, Tate 1967, Liu 附录 B.25, Liu §42]
+  code: [Lib/PadicHodge/Kisin/KummerChartExistence.lean, Lib/PadicHodge/Kisin/Modules.lean, Lib/PadicHodge/Kisin/FrameTheorem.lean, New/Congruences/Lifting/CupOrthogonalityBounds.lean]
+  liu: 附录 B.25（定理 B.40）、§42
 - id: local-langlands-gln
   title: \(\mathrm{GL}_n\) 的局部 Langlands 对应
   en: The local Langlands correspondence for \(\mathrm{GL}_n\)
@@ -3213,9 +3293,10 @@ concepts:
   kind: theorem
   status: classical
   summary: 存在唯一的一族双射 \(\operatorname{rec}_F\)，把 \(\mathrm{GL}_n(F)\) 的不可约光滑表示对应到 \(n\) 维 Frobenius 半单 Weil–Deligne 表示，保持成对的 \(L\) 因子与 \(\varepsilon\) 因子、中心特征、对偶与扭。片段对应 \(\operatorname{rec}(\rho)\otimes\mathrm{Sp}(k)\)，深度零尖表示对应由正则特征诱导的驯参数。
-  deps: [weil-deligne-representations, smooth-representations, zelevinsky-segments, depth-zero-supercuspidals, global-class-field-theory]
-  sources: [Harris–Taylor 2001, Henniart 2000, Zelevinsky 1980, Bushnell–Henniart 2005, Green 1955]
-  plan: 陈述对应及其刻画性质，概述 Harris–Taylor 与 Henniart 的证明，说明开发 (R1)–(R8) 是这一刻画的严格减弱。
+  deps: [weil-deligne-representations, smooth-representations, depth-zero-supercuspidals, global-class-field-theory]
+  sources: [Harris–Taylor 2001, Henniart 2000, Zelevinsky 1980, Bushnell–Henniart 2005, Green 1955, Liu 附录 B.23, Liu 附录 B.13]
+  code: [Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean, Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean]
+  liu: 附录 B.23（定理 B.36 (b)(c)）、附录 B.13（定理 B.25）、§15.4
   core: true
 - id: galois-reps-automorphic
   title: 自守表示的 Galois 表示
@@ -3224,9 +3305,10 @@ concepts:
   kind: theorem
   status: classical
   summary: CM 域上正则代数的极化尖表示 \(\pi\) 有连续半单的 \(\ell\) 进表示 \(r_{\ell,\iota}(\pi)\)：它是极化的，在 \(w\nmid\ell\) 处与 \(\operatorname{rec}(\pi_w\otimes|\det|^{(1-n)/2})\) 完全相容（含单值算子），在 \(\ell\) 上方潜半稳定、Hodge–Tate 权由 \(\pi_\infty\) 给出，并且局部分量缓增。
-  deps: [l-adic-galois-representations, weil-deligne-representations, de-rham-crystalline-semistable, local-langlands-gln, regular-algebraic-representations, modular-forms]
-  sources: [Harris–Taylor 2001, Shin 2011, Chenevier–Harris 2013, Caraiani 2012, Caraiani 2014, Barnet-Lamb–Gee–Geraghty–Taylor 2014]
-  plan: 陈述文献定理的完整形式（极化、\(\ell\ne p\) 处 WD 匹配、\(\ell\) 处 de Rham 与晶体），作为对照开发 (LG) 的基准。
+  deps: [l-adic-galois-representations, weil-deligne-representations, de-rham-crystalline-semistable, local-langlands-gln, modular-forms]
+  sources: [Harris–Taylor 2001, Shin 2011, Chenevier–Harris 2013, Caraiani 2012, Caraiani 2014, Barnet-Lamb–Gee–Geraghty–Taylor 2014, Liu 附录 B.23, Liu §37]
+  code: [Lib/GaloisRep/Main/AttachedRepresentations.lean, Lib/GaloisRep/Main/AllRanks.lean, New/Congruences/GaloisRepresentations/AttachedRepresentations.lean]
+  liu: 附录 B.23（定理 B.36）、§37
   core: true
 - id: r-equals-t
   title: 形变、\(R=\mathbb T\) 与自守性提升
@@ -3236,18 +3318,20 @@ concepts:
   status: classical
   summary: 剩余表示的形变由泛形变环表示，局部条件给出商环；\(R=\mathbb T\) 定理把形变环等同于 Hecke 代数，从而满足局部条件的提升都是自守的；证明的核心是 Taylor–Wiles 补丁，大像条件下的自守性提升定理由此而来。
   deps: [l-adic-galois-representations, galois-reps-automorphic, hecke-operators, selmer-groups]
-  sources: [Mazur 1989, Wiles 1995, Taylor–Wiles 1995, Clozel–Harris–Taylor 2008, Thorne 2012]
-  plan: 陈述 \(R=T\) 的形状与 Taylor–Wiles–Kisin 补丁，说明开发 (RT3) 是虚二次域上三维剩余 Eisenstein 型表示的 \(R=T\)。
+  sources: [Mazur 1989, Wiles 1995, Taylor–Wiles 1995, Clozel–Harris–Taylor 2008, Thorne 2012, Liu §39.3, Liu §40, Liu §43.4]
+  code: [Lib/GaloisRep/TaylorWiles.lean, New/Congruences/FirstOrder/TrianglePrimes.lean, New/Congruences/Selmer/Descent.lean]
+  liu: §39.3、§40.1–40.2、§43.4
 - id: residually-reducible-automorphy
   title: Ribet 方法与剩余可约的自守性
   en: Ribet's method and residually reducible automorphy
   layer: part-congruences
   kind: theorem
   status: classical
-  summary: 剩余表示可约时，自守形式与 Eisenstein 级数的同余与 Galois 上同调中的类相联系：Ribet 方法由同余构造 Selmer 类，证明了 Herbrand 定理的逆。剩余可约的自守性提升与 \(\mathrm{GSp}_4\) 的 Galois 表示，是 \(\text{Ш}\) 加部所需输入的经典原型。
+  summary: 剩余表示可约时，自守形式与 Eisenstein 级数的同余与 Galois 上同调中的类相联系：Ribet 方法由同余构造 Selmer 类，证明了 Herbrand 定理的逆；另有剩余可约的自守性提升与 \(\mathrm{GSp}_4\) 的 Galois 表示。主线用任意秩、一阶的 Ribet 方法，反过来界住同余。
   deps: [r-equals-t, l-adic-galois-representations, galois-reps-automorphic, modular-forms]
-  sources: [Ribet 1976, Skinner–Wiles 1999, Thorne 2015, Bellaïche–Chenevier 2004, Taylor 1991, Weissauer 2005]
-  plan: 陈述剩余可约情形的已知定理及其假设，解释初步审读为何认为 \(\text{Ш}\) 加部所需的 U(3) 与 \(\mathrm{GSp}_4\) 一致版本是全文最关键、尚未核对的数学。
+  sources: [Ribet 1976, Skinner–Wiles 1999, Thorne 2015, Bellaïche–Chenevier 2004, Taylor 1991, Weissauer 2005, Liu §38, Liu §40]
+  code: [New/Congruences/FirstOrder/RibetLemma.lean, New/Congruences/FirstOrder/RibetElement.lean, New/Congruences/FirstOrder/DenominatorBound.lean]
+  liu: §38、§40.3–40.4
 - id: lift-settings
   title: 提升设定
   en: Lift settings
@@ -3578,24 +3662,22 @@ concepts:
   layer: part-library
   kind: literature-input
   status: classical
-  summary: Hermite 型的 Hasse 原理、局部 Hermite 型由判别式模范数分类与 CM 域上的局部–整体分类、Landherr 定理（L6、L7、L9）；L7 与 L9 只对 CM 域陈述，是特殊情形。
-  deps: [hermitian-forms-local-global, library-conventions]
-  sources: [Landherr 1936, Jacobowitz 1962, alpoge-lean-archive]
-  plan: B11 重写（第 69 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [Lib/Adelic/]
-  liu: 附录 B
+  summary: Hermite 型的 Hasse 原理、局部 Hermite 型由判别式模范数与符号差分类，以及 Landherr 定理；主线只用其特殊情形：含 \(5040\) 次单位根的 CM 域上、在有限位处标准的空间由无穷位处的符号差决定，用 Hasse 范数定理与强逼近证明。
+  deps: [hermitian-forms-local-global]
+  sources: [Landherr 1936, Jacobowitz 1962, Kneser 1969, Liu 附录 B]
+  code: [Lib/Adelic/Landherr.lean]
+  liu: 附录 B（B.10、B.17）
 - id: lit-rapid-decay-cusp-forms
   title: 尖形式的分析
   en: Analysis of cusp forms
   layer: part-library
   kind: literature-input
   status: classical
-  summary: 酉群 \(\mathrm U(V)\) 上一致中等增长的尖函数的速降、有界性与两种一致的衰减估计，尖谱上光滑紧支函数的迹类性，Harish-Chandra 有限性与 \(\mathrm U(J)\) 的约化理论（L149–L153、L158、L161），以及全复域上 \(\mathrm{GL}_a\) 尖形式的有界性（L146），都是一般约化群上经典定理的特殊情形。
-  deps: [automorphic-forms-adelic, automorphic-forms-definite-unitary, library-conventions]
-  sources: [Harish-Chandra 1968, Mœglin–Waldspurger 1995, Gelfand–Graev–Piatetski-Shapiro 1969, Dixmier–Malliavin 1978, Borel 1969, alpoge-lean-archive]
-  plan: B11 重写（第 69 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [Lib/Adelic/]
-  liu: 附录 B
+  summary: 尖形式的速降、Harish-Chandra 有限性、尖谱的迹类性与约化理论；主线把形式取为被尖核固定的有界函数，在这种形式下证明尖性、带显式深度的振荡界、速降与固定水平下的有限维。
+  deps: [automorphic-forms-adelic, automorphic-forms-definite-unitary]
+  sources: [Harish-Chandra 1968, Mœglin–Waldspurger 1995, Borel 1963, Borel 2007, Miller–Schmid 2012, Liu 附录 B]
+  code: [Lib/Adelic/AutomorphicForms/Cuspidality.lean, Lib/Adelic/AutomorphicForms/UnipotentRadical.lean, Lib/DiscreteSeries/CuspKernel.lean, Lib/Adelic/Reduction/FiniteVolume.lean, Lib/SiegelWeil/Formula/WeilRange.lean]
+  liu: 附录 B（定理 B.26）
 - id: adelic-in-lib
   title: 背景库：阿代尔与自守形式
   en: 'The library: adeles and automorphic forms'
@@ -3626,10 +3708,10 @@ concepts:
   layer: part-library
   kind: theorem
   status: statement
-  summary: 只在实位不同的酉群的迹相同；这种形式没有文献可比（Liu 附录 \(B\) 误列为文献）。
+  summary: 两个只在实位处不同的酉群，在好形式上分裂位处的 Hecke 迹相同；这种形式没有可对照的已发表陈述，主线文本附录 B 的定理 B.29 在出处说明中写明了差别：以大间隙离散序列的可积幂等核代替伪系数，既不截断，也不用内窥。
   deps: []
   sources: [Liu 附录 B]
-  plan: 只在实位不同的酉群的迹相同；这种形式没有文献可比（Liu 附录 \(B\) 误列为文献）。B11 写出。
+  plan: 陈述这一比较的精确形式与它在定理 B 中的用法，并说明它与已发表的迹公式比较的差别：可积幂等核代替伪系数，不截断，不用内窥。B11 写出。
   code: [Lib/Adelic/TraceFormula/TraceComparison.lean]
   liu: 附录 B
 - id: analytic-in-lib
@@ -3662,12 +3744,11 @@ concepts:
   layer: part-library
   kind: literature-input
   status: classical
-  summary: Hilbert 类域由 \(j(\mathcal O_K)\) 生成、类群经 \(j(\mathfrak a)\mapsto j(\mathfrak b^{-1}\mathfrak a)\) 作用、Weber 函数给出射线类域（只对 \(d_K<-4\)）、椭圆曲线的复乘主定理，以及 Gross 的曲线 \(A(p)\)（L1、L4、L8、L13、L25、L26）。
-  deps: [complex-multiplication, main-theorem-cm, library-conventions]
-  sources: [Deuring 1958, Shimura 1971, Silverman 1994, Gross 1980, alpoge-lean-archive]
-  plan: B11 重写（第 71 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [Lib/CM/]
-  liu: 附录 B
+  summary: 虚二次域的复乘的经典定理：\(K(j(\mathcal O_K))\) 是 Hilbert 类域，类群经 \(j(\mathfrak a)\mapsto j(\mathfrak b^{-1}\mathfrak a)\) 作用，Weber 函数给出射线类域（\(d_K<-4\)），复乘主定理，以及 Gross 的曲线 \(A(p)\)；主线只用格与理想类的对应和主定理的一个不用互反律的软形式。
+  deps: [complex-multiplication, main-theorem-cm]
+  sources: [Deuring 1958, Shimura 1971, Silverman 1994, Milne 2020, Cox 1989, Gross 1980, Liu 附录 B.9]
+  code: [Lib/CM/GoodReduction.lean, Lib/CM/FiniteLattices.lean, Lib/CM/ChowlaSelberg.lean, Lib/CM/ConjugateCurve.lean]
+  liu: 附录 B.9（定理 B.20、B.22）
 - id: cm-in-lib
   title: 背景库：复乘
   en: 'The library: complex multiplication'
@@ -3698,10 +3779,11 @@ concepts:
   layer: part-library
   kind: definition
   status: classical
-  summary: Bernoulli 数与广义 Bernoulli 数给出 \(\zeta(1-n)=-B_n/n\)、\(L(1-n,\chi)=-B_{n,\chi}/n\)；它们满足 von Staudt–Clausen 定理与 Kummer 同余，后者是 Kubota–Leopoldt \(p\) 进 \(L\) 函数的影子。\(N\prod_{p\le n+1}p\cdot B_{n,\chi}\) 是代数整数，绝对值至多 \(16N^{n+1}n!\)，减部界用的正是它的赋值。
+  summary: Bernoulli 数与广义 Bernoulli 数给出 \(\zeta(1-n)=-B_n/n\)、\(L(1-n,\chi)=-B_{n,\chi}/n\)，满足 von Staudt–Clausen 定理与 Kummer 同余；主线用广义 Bernoulli 数与 Voronoi 同余造出一个显式整数 \(X\)，\(4X^2\) 零化 Tate 扭的类的每个奇特征分量。
   deps: [riemann-zeta-function, dirichlet-l-function]
-  sources: [Washington 1997, Kubota–Leopoldt 1964, 文献归属笔记 §5.4, ζ 情形导读 §III.9.5]
-  plan: 定义 Bernoulli 数，证明 \(\zeta(1-k)=-B_k/k\)，给出正则素数的定义与 Kummer 判据。
+  sources: [Washington 1997, Kubota–Leopoldt 1964, Ireland–Rosen 1990, Liu 附录 B.25]
+  code: [Lib/Cyclotomic/Voronoi.lean, Lib/Cyclotomic/OddSha.lean]
+  liu: 附录 B.25（定理 B.41）
 - id: cyclotomic-class-groups-plus-minus
   title: 分圆域类群的加部与减部
   en: Plus and minus parts of cyclotomic class groups
@@ -3710,88 +3792,64 @@ concepts:
   status: classical
   summary: 复共轭把交换 CM 域类群的 \(p\) 部分（\(p\) 奇）分成加部与减部，加部就是实子域的类群。Stickelberger 元零化类群，由此得到 Herbrand 定理：奇的分量 \(A(\omega^i)\ne0\) 推出 \(p\mid B_{p-i}\)，其逆是 Ribet 定理；由反射定理，加部非零时减部也非零。
   deps: [bernoulli-numbers, cm-fields, cyclotomic-fields, gauss-sum]
-  sources: [Washington 1997, Herbrand 1932, Ribet 1976, Mazur–Wiles 1984]
-  plan: 说明加减部分解、特征分量与“反射定理”，对照开发对 \(\text{Ш}^{1}\) 的符号分解 \(\text{Ш}^{\pm}\)。
-- id: vandiver-conjecture
-  title: Vandiver 猜想
-  en: The Vandiver conjecture
-  layer: part-library
-  kind: conjecture
-  status: conjecture
-  summary: Vandiver 猜想断言 \(p\) 不整除 \(\mathbb Q(\zeta_p)^+\) 的类数；它等价于分圆单位在实子域单位群中的指数与 \(p\) 互素，也等价于对一切偶数 \(i\)（\((p-1)\nmid i\)）\(\text{Ш}^1_p(\mathbb Q,i)=0\)，并有 \(K\) 理论的形式。它已对 \(p<2^{31}\) 验证，至今未证；它与 \(\text{Ш}\) 窗口界 (V) 之间在哪个方向上都没有已知的推出关系。
-  deps: [cyclotomic-class-groups-plus-minus, tate-shafarevich-groups, dirichlet-unit-theorem]
-  sources: [Washington 1997, Hart–Harvey–Ong 2017, Kurihara 1992, 公告 item 17, ζ 情形导读 §III.9.3]
-  plan: 陈述 Vandiver 猜想与其 \(K\) 理论表述，解释公告“Vandiver 的显著弱化”的含义与开发加部界 (P) 的形状（本书未核验）。
-- id: zp-extensions
-  title: \(\mathbb Z_p\) 扩张与 Iwasawa 理论
-  en: \(\mathbb Z_p\)-extensions and Iwasawa theory
-  layer: part-library
-  kind: definition
-  status: classical
-  summary: \(\mathbb Z_p\) 扩张各层类群的逆极限是有限生成的挠 \(\Lambda=\mathbb Z_p\llbracket T\rrbracket\) 模；结构定理定义 \(\mu\)、\(\lambda\)，Iwasawa 定理给出 \(\#A_n=p^{\mu p^n+\lambda n+\nu}\)，控制定理与 Kida 公式描述余不变量与扩张中的变化。\(\mu=0\) 时扭过的余不变量的长度是常数加上 \(\sum_jv_p(i-s_j)\)，\(s_j\) 是有限个“中心”，这是 Iwasawa 界 \((\mathrm{Iw})\) 与例外扭的形状。
-  deps: [cyclotomic-fields, cyclotomic-class-groups-plus-minus]
-  sources: [Washington 1997, Iwasawa 1959, Kida 1980, ζ 情形导读 §III.9.4, paper-naskrecki-guide §6]
-  plan: 定义 \(\mathbb{Z}_p\) 扩张与分圆塔，说明开发“分圆 \(\mathbb{Z}_{\ell}\) 塔中次数 \(\ell^j\) 的层 \(L_1/L_0\)”。
+  sources: [Washington 1997, Herbrand 1932, Ribet 1976, Mazur–Wiles 1984, Greither 1992, Liu 附录 B.25, Liu §39.1]
+  code: [Lib/Cyclotomic/Stickelberger.lean, Lib/Cyclotomic/Kolyvagin/ReciprocityComponentBounds.lean, Lib/Cyclotomic/OddSha.lean, New/Congruences/FirstOrder/EvenClasses.lean]
+  liu: 附录 B.25（定理 B.41）、§39.1
 - id: lit-global-artin-reciprocity
   title: 类域论
   en: Class field theory
   layer: part-library
   kind: literature-input
   status: classical
-  summary: 整体 Artin 互反、Chevalley 单位定理、二次扩张的 Hasse 范数定理（特殊情形）、二次类域论、射线类特征与射线类域的存在（L2、L3、L5、L10、L11、L12），在代码中无条件地证明；L2 也是产生 L85 的引理中被丢弃的假设。
-  deps: [global-class-field-theory, library-conventions]
-  sources: [Artin 1927, Neukirch 1999, Chevalley 1951, Takagi 1920, alpoge-lean-archive]
-  plan: B11 重写（第 72 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [Lib/ClassField/, Lib/Cyclotomic/]
-  liu: 附录 B
+  summary: 整体 Artin 互反律、Chevalley 的单位定理、Hasse 范数定理、二次扩张的类域论与射线类域；主线只在有限理想元上做类域论，不用 Weil 群，存在定理只对全复域，Hasse 范数定理只对循环扩张中的全正元素。
+  deps: [global-class-field-theory]
+  sources: [Artin 1927, Neukirch 1999, Chevalley 1951, Takagi 1920, Milne 2020, Liu 附录 B.22]
+  code: [Lib/ClassField/Global/ArtinReciprocity.lean, Lib/ClassField/Global/ArtinMap.lean, Lib/ClassField/Global/NormTheorems.lean, Lib/ClassField/Global/ExistenceTheorem.lean, Lib/ClassField/Global/AlbertBrauerHasseNoether.lean, Lib/ClassField/Local/InvariantMap.lean, Lib/ClassField/Global/CMSplittingCharacters.lean]
+  liu: 附录 B.22（定理 B.35）
 - id: lit-hecke-tate-functional-equation
   title: Hecke L 函数的延拓与函数方程
   en: Continuation and functional equations of Hecke L-functions
   layer: part-library
   kind: literature-input
   status: classical
-  summary: \(\frac{L'}{L}(1,\chi)\) 与零点和之差为 \(O(\log q)\)（只在 \(s=1\)，特殊情形）、CM 域上 Hecke 特征的函数方程（特殊情形）、全实域部分 \(\zeta\) 函数的函数方程、Hecke \(L\) 函数为整函数且在 \(\operatorname{Re}s\ge1\) 上不为零（L14、L15、L16、L21、L22）。
-  deps: [hecke-characters, log-derivative-l, library-conventions]
-  sources: [Hecke 1918, Tate 1967, Neukirch 1999, Davenport 2000, alpoge-lean-archive]
-  plan: B11 重写（第 72 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [Lib/ClassField/, Lib/Cyclotomic/]
-  liu: 附录 B
+  summary: Hecke \(L\) 函数的延拓、函数方程与在 \(\operatorname{Re}s\ge1\) 上不为零，全实域部分 \(\zeta\) 函数的函数方程，以及 \(L'/L(1,\chi)\) 按零点的展开；主线只在实的 \(s\) 上用 Hecke \(L\) 函数：\(s=1\) 处的延拓、\(\psi^2\ne1\) 时的非零性与一次素位上的密度，以及 \(\mathrm U(1)\) 特征的基变换的实函数方程。
+  deps: [hecke-characters, log-derivative-l]
+  sources: [Hecke 1918, Tate 1967, Neukirch 1999, Davenport 2000, Titchmarsh 1986, Liu 附录 B.19, Liu 附录 B.22]
+  code: [Lib/ClassField/HeckeL/ContinuationAtOne.lean, Lib/ClassField/HeckeL/EulerProduct.lean, Lib/SiegelWeil/Tower/FunctionalEquation.lean, Lib/ClassField/Avatar/HeckeBaseChange.lean]
+  liu: 附录 B.19（定理 B.32）、附录 B.22
 - id: lit-chebotarev-degree-one
   title: Chebotarev 定理与 Linnik 定理
   en: The Chebotarev and Linnik theorems
   layer: part-library
   kind: literature-input
   status: classical
-  summary: Chebotarev 定理的两种“存在一个剩余次数为 1 的素位”的形式（较弱，L20、L24）与 Linnik 定理（L23）；完整的密度形式在代码的基础部分另有证明。
-  deps: [global-class-field-theory, linnik-theorem, library-conventions]
-  sources: [Chebotarev 1926, Linnik 1944, Neukirch 1999, alpoge-lean-archive]
-  plan: B11 重写（第 72 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [Lib/ClassField/, Lib/Cyclotomic/]
-  liu: 附录 B
+  summary: Chebotarev 密度定理与 Linnik 定理；主线只证明并使用 Chebotarev 定理的存在形式（一次素位的 Frobenius 在 Galois 群中稠密，不给密度的值），不用 Linnik 定理。
+  deps: [global-class-field-theory, linnik-theorem]
+  sources: [Chebotarev 1926, Linnik 1944, Neukirch 1999, Liu 附录 B.22, Liu §43.2]
+  code: [Lib/ClassField/Global/Chebotarev.lean, New/Congruences/Selmer/AuxiliaryPrimes.lean]
+  liu: 附录 B.22（定理 B.35 (d)）、§43.2
 - id: lit-poitou-tate-normalised
   title: Galois 上同调的对偶与 Euler 示性数
   en: Duality and Euler characteristics in Galois cohomology
   layer: part-library
   kind: literature-input
   status: classical
-  summary: 局部 Bloch–Kato、Poitou–Tate、整体与局部的有限性、对偶与 Euler 示性数、Greenberg–Wiles 公式与不分歧正交性（L44–L55），恰好组成 Galois 上同调束；L45–L55 只对被 \(\ell^r\) 零化的模陈述，是特殊情形。
-  deps: [poitou-tate-duality, selmer-groups, library-conventions]
-  sources: [Poitou 1967, Tate 1962]
-  plan: B11 重写（第 72 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [Lib/ClassField/, Lib/Cyclotomic/]
-  liu: 附录 B
+  summary: 局部与整体的有限性与 Euler 示性数、局部 Tate 对偶、Poitou–Tate 序列、Greenberg–Wiles 公式与局部 Bloch–Kato；主线只用其中的不等式与计数：局部对偶的不等式一半、以分裂位的关系代替对偶 Selmer 群的余循环计数，以及晶体余循环的秩公式。
+  deps: [poitou-tate-duality, selmer-groups]
+  sources: [Tate 1962, Poitou 1967, Milne 2006, Serre 1997, Wiles 1995, Darmon–Diamond–Taylor 1995, Bloch–Kato 1990, Liu 附录 B.24, Liu 附录 B.25]
+  code: [Lib/ClassField/LocalDuality/DualityInequality.lean, Lib/ClassField/LocalDuality/KummerFiniteness.lean, Lib/ClassField/LocalDuality/CrystallineDuality.lean, Lib/ClassField/GreenbergWiles/Relations.lean, Lib/ClassField/GreenbergWiles/CocycleCounts.lean, Lib/ClassField/GaloisCohomology/TateIndexFormula.lean, Lib/PadicHodge/BlochKato.lean]
+  liu: 附录 B.24（定理 B.37）、附录 B.25（定理 B.39）
 - id: lit-hecke-l-adic-characters
   title: Hecke 特征的 \(\ell\) 进实现
   en: \(\ell\)-adic realisations of Hecke characters
   layer: part-library
   kind: literature-input
-  status: reconstruction
-  summary: Hodge–Tate 权的个数（L56，特殊情形，书中给出完整证明）、Hecke 特征的 \(\ell\) 进特征及其 de Rham、晶体与 Weil–Deligne 相容（L57、L58、L63、L64、L65、L66）。
-  deps: [cm-hecke-characters, l-adic-galois-representations, library-conventions]
-  sources: [Weil 1956, Serre 1968]
-  plan: B11 重写（第 72 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [Lib/ClassField/, Lib/Cyclotomic/]
-  liu: 附录 B
+  status: classical
+  summary: 代数 Hecke 特征的 \(\ell\) 进实现、它在 \(\ell\) 之上的 de Rham 与晶体性及 Weil–Deligne 相容，以及 de Rham 表示的 Hodge–Tate 权的个数（书中给出完整证明）；主线在含 \(5040\) 次单位根的 CM 域上用它们，局部性质从秩一特征形式的 Galois 表示读出，不构造 Weil–Deligne 表示。
+  deps: [cm-hecke-characters, l-adic-galois-representations]
+  sources: [Weil 1956, Serre 1968, Conrad 2011, Fontaine 1994, Liu 附录 B.23, Liu §37.1]
+  code: [Lib/PadicHodge/Characters.lean, Lib/ClassField/Avatar/LocalGlobalCompatibility.lean, Lib/ClassField/Avatar/HeckeBaseChange.lean, Lib/PadicHodge/Crystalline/HodgeTateJumps.lean]
+  liu: 附录 B.23（定理 B.36）、§37.1
 - id: classfield-in-lib
   title: 背景库：类域论与 Galois 上同调
   en: 'The library: class field theory and Galois cohomology'
@@ -3870,12 +3928,11 @@ concepts:
   layer: part-library
   kind: literature-input
   status: classical
-  summary: \(\mathrm U(p,q)\) 的离散序列的分类、参数化与存在、Hermite 唯一性、最低 \(K\) 型、形式维数与全纯离散序列（L107–L113、L115、L119），都是只对 \(\mathrm U(p,q)\) 陈述的特殊情形；L107 对其余 \(K\) 型的界也较弱。
-  deps: [discrete-series, unitary-groups-upq, library-conventions]
-  sources: [Harish-Chandra 1966]
-  plan: B11 重写（第 74 章）：按新代码重写。正文暂为原始路线的旧文。
+  summary: \(\mathrm U(p,q)\) 的离散序列的分类、最低 \(K\) 型、形式维数与全纯离散序列；主线只对带间隙的参数处理它们的系数：Flensted-Jensen 函数的平方可积、最低 \(K\) 型与 Casimir 值的刚性、以紧对偶测度规范化的形式维数，以及离散序列的 theta 对应。
+  deps: [discrete-series, unitary-groups-upq]
+  sources: [Harish-Chandra 1966, Schmid 1975, Vogan 1981, Flensted-Jensen 1980, Parthasarathy 2015, Liu 附录 A, Liu 附录 B]
   code: [Lib/DiscreteSeries/]
-  liu: 附录 B
+  liu: 附录 A、附录 B（定理 B.24）
 - id: discrete-series-in-lib
   title: 背景库：U(p,q) 的离散序列
   en: 'The library: discrete series of U(p,q)'
@@ -3894,42 +3951,22 @@ concepts:
   layer: part-library
   kind: definition
   status: classical
-  summary: \(p\) 进 \(\mathrm{GL}_n\) 的光滑与容许表示，正规化抛物诱导与 Jacquet 模，尖表示与尖支集（Bernstein–Zelevinsky），几何引理，以及非分歧表示与 Satake 同构。路线在秩 \(n\) 文献假设的局部组、部分局部 Langlands 陈述的规律与整体比较中的 Satake 参数里用到它们。
+  summary: \(p\) 进 \(\mathrm{GL}_n\) 的光滑与容许表示，正规化抛物诱导与 Jacquet 模，尖表示与尖支集，几何引理，以及非分歧表示与 Satake 同构；主线只在分裂位处用球向量的 Hecke 算子与 Hecke 多项式、pro-\(p\) Iwahori 级上的 \(U\) 算子，以及酉非分歧表示的 Satake 根成链。
   deps: [local-fields]
-  sources: [Bernstein–Zelevinsky 1976, Bernstein–Zelevinsky 1977, Cartier 1979, Bushnell–Henniart 2006, src/Development/AbelianVarietyTheory/PublishedTheorems/TwistedTraceFormula/ExistsCellOfIsSubquotient.lean]
-  plan: 定义光滑性与容许性，说明不可约光滑表示自动容许（Jacquet、Bernstein，(L86)），为一切局部表示论做准备。
-- id: zelevinsky-segments
-  title: 片段、Langlands 分类与一般表示
-  en: Segments, the Langlands classification and generic representations
-  layer: part-library
-  kind: theorem
-  status: classical
-  summary: 片段与 Zelevinsky 分类（Grothendieck 环是片段上的多项式环），Langlands 分类（标准模的唯一不可约商），缓增表示，一般表示即标准模不可约的表示，Speh 表示，以及 Rankin–Selberg 局部因子与局部逆定理。它们是路线的局部输入与部分局部 Langlands 陈述的语言；(BC) 的数据用 Speh 上升。
-  deps: [smooth-representations]
-  sources: [Zelevinsky 1980, Bernstein–Zelevinsky 1977, Tadić 1986, Jacquet–Piatetski-Shapiro–Shalika 1983, Henniart 1993, src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/LanglandsMultisegments.lean]
-  plan: 定义片段、连接关系与多重片段，陈述 Zelevinsky 分类与表示环结构，对照 (L76)(L79)(L80)。
+  sources: [Bernstein–Zelevinsky 1976, Bernstein–Zelevinsky 1977, Cartier 1979, Casselman 1980, Tadić 1986, Bushnell–Henniart 2006, Liu 附录 B.16]
+  code: [Lib/LocalGL/SphericalChainLemma.lean, Lib/LocalGL/Iwahori/SphericalExponents.lean, Lib/LocalGL/Iwahori/HeckeDegrees.lean, Lib/Weil/Unramified/HeckeTransfer.lean]
+  liu: 附录 B.16（定理 B.28）、§40.2
 - id: depth-zero-supercuspidals
   title: 深度零表示与有限群的特征
   en: Depth zero and characters of finite groups
   layer: part-library
   kind: theorem
   status: classical
-  summary: 有限群的特征与 Brauer 诱导定理，\(\mathrm{GL}_n(\mathbb F_q)\) 的尖特征（Green）与 Deligne–Lusztig 理论，Moy–Prasad 深度与深度零尖表示（有限群尖表示的紧诱导），以及最低 alcove 中诱导模的单性。Green 的参数化进入假设 (G) 与 \((\mathrm{LLC}^{-})\) 的类型律；深度零的两条陈述与 Brauer 定理是秩 \(n\) 文献假设的局部项。
+  summary: 有限群的特征与 Brauer 诱导定理，\(\mathrm{GL}_n(\mathbb F_q)\) 的尖特征（Green）与 Deligne–Lusztig 理论，Moy–Prasad 深度与深度零尖表示，以及最低 alcove 中诱导模的单性；主线只用 Green 的尖类函数（由 Green 的公式直接定义），作为标签、尖检验函数与分裂位处的深度零型。
   deps: [smooth-representations]
-  sources: [Green 1955, Deligne–Lusztig 1976, Moy–Prasad 1996, Morris 1999, Serre 1977, Jantzen 2003, src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/GreenRegularCharacters.lean]
-  plan: 说明深度零尖表示的构造与参数，解释开发“型律” (R8) 用 Green 特征公式规定惯性特征多项式的方式。
-- id: lit-unitary-products-irreducible
-  title: 酉对偶与缓增表示
-  en: The unitary dual and tempered representations
-  layer: part-library
-  kind: literature-input
-  status: classical
-  summary: 酉表示的乘积不可约（Bernstein）、缓增表示是平方可积表示的乘积、一般酉对偶（L70、L88、L91）。
-  deps: [zelevinsky-segments, library-conventions]
-  sources: [Bernstein 1984]
-  plan: B11 重写（第 75 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [Lib/GLn/, Lib/LocalGL/]
-  liu: 附录 B
+  sources: [Green 1955, Deligne–Lusztig 1976, Moy–Prasad 1996, Morris 1999, Serre 1977, Jantzen 2003, Liu 附录 B.13, Liu §15.4]
+  code: [Lib/LocalGL/Green/CuspidalFunctions.lean, Lib/LocalGL/Green/TauFunctions.lean, Lib/LocalGL/Green/LabelCharacters.lean, Lib/Adelic/TraceFormula/CuspidalType.lean, Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean]
+  liu: 附录 B.13（定理 B.25）、§15.4、附录 B.23（定理 B.36）
 - id: integral-branching-map
   title: 整的分支映射
   en: An integral branching map
@@ -3984,22 +4021,22 @@ concepts:
   layer: part-library
   kind: theorem
   status: classical
-  summary: 函子性原理；扭迹公式与 Arthur–Clozel 的素数次循环基变换；酉群到 \(\mathrm{GL}_n\) 的弱基变换（Labesse、Mok）与它的下降。代码中 (BC)、(Desc)、循环与二次基变换以及秩二下降都有自己的形式并在代码中证明，进入秩 \(n\) 文献假设与扩展假设表 \(H'\)。
-  deps: [regular-algebraic-representations, definite-unitary-groups, pretrace-formula]
-  sources: [Arthur–Clozel 1989, Labesse 2011, Mok 2015, Kaletha–Minguez–Shin–White 2014, Clozel–Harris–Labesse 2011, src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/BaseChangeUnits/CycCOfCyclic.lean]
-  plan: 陈述 Labesse 的弱基变换与 Mok 的端点分类，对照开发的同构基变换陈述 (BC) 的三处减弱（分歧惰性位无信息等）。
+  summary: 函子性原理；扭迹公式与 Arthur–Clozel 的素数次循环基变换；酉群到 \(\mathrm{GL}_n\) 的弱基变换（Labesse、Mok）与它的下降；主线只用定酉群之间沿素数次循环扩张的弱基变换，由扭迹恒等式得到，不做稳定化，也不到 \(\mathrm{GL}_n\)。
+  deps: [galois-reps-automorphic, definite-unitary-groups, pretrace-formula]
+  sources: [Arthur–Clozel 1989, Labesse 2011, Mok 2015, Kaletha–Minguez–Shin–White 2014, Clozel–Harris–Labesse 2011, Scholze 2013, Liu 附录 B.23]
+  code: [Lib/GaloisRep/BaseChange/PrimeDegreeTransfer.lean, Lib/GaloisRep/BaseChange/TwistedTraceIdentity.lean, Lib/GaloisRep/Main/OddRank.lean]
+  liu: 附录 B.23（定理 B.36）
 - id: lit-galois-reps-polarised-pairs
   title: 极化自守表示的 Galois 表示
   en: Galois representations of polarised automorphic representations
   layer: part-library
   kind: literature-input
   status: classical
-  summary: 极化对与极化表示的 Galois 表示、\(\ell\) 处的局部–整体相容（由 (LG) 推出，较弱）、Clozel 的上同调性与纯性及正则代数纯性（L59–L62、L67–L69）。
-  deps: [galois-reps-automorphic, regular-algebraic-representations, galois-rep-in-lib, library-conventions]
-  sources: [Chenevier–Harris 2013]
-  plan: B11 重写（第 76 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [Lib/GaloisRep/]
-  liu: 附录 B
+  summary: CM 域上代数尖表示的纯性与上同调性（Clozel）、极化表示的 Galois 表示与局部–整体相容；主线不对 \(\mathrm{GL}_a\) 用它们，而对定酉群的特征形式证明一个弱形式：附着的表示只对大多数 Frobenius 与 Hecke 多项式相符，局部多项式只零化而不必是特征多项式。
+  deps: [galois-reps-automorphic, galois-rep-in-lib]
+  sources: [Clozel 1990, Harris–Taylor 2001, Shin 2011, Chenevier–Harris 2013, Barnet-Lamb–Gee–Geraghty–Taylor 2014, Liu 附录 B.23, Liu §37.2]
+  code: [Lib/GaloisRep/Main/AttachedRepresentations.lean, Lib/GaloisRep/Main/OddRank.lean, Lib/GaloisRep/Main/AllRanks.lean, Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean, Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean]
+  liu: 附录 B.23（定理 B.36）、§37.2
 - id: galois-rep-in-lib
   title: 背景库：Galois 表示
   en: 'The library: Galois representations'
@@ -4030,12 +4067,11 @@ concepts:
   layer: part-library
   kind: literature-input
   status: classical
-  summary: de Rham 表示潜半稳定、Bhatt–Scholze 的整形式与晶体格、\(B_{\mathrm{cris}}\) 的性质、棱镜 Dieudonné 理论（较弱：只断言函子存在）与 Fargues 正合性（整的形式，与 \(C\) 上的正合性等价）（L38–L43）。
-  deps: [de-rham-crystalline-semistable, library-conventions]
-  sources: [Berger 2002]
-  plan: B11 重写（第 77 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [Lib/PadicHodge/, Lib/PadicComparison/]
-  liu: 附录 B
+  summary: de Rham 表示潜半稳定（Berger）、晶体格与棱镜 \(F\) 晶体（Bhatt–Scholze）、\(B_{\mathrm{cris}}\) 的性质、\(p\) 可除群的 Dieudonné 理论与 Hodge–Tate 序列；主线以潜晶体表示为基本对象，用 Colmez 的 \(B_{\max}\) 与 Kummer 图上的 Kisin 模，不用 Berger 的定理与 \(p\) 可除群的理论。
+  deps: [de-rham-crystalline-semistable]
+  sources: [Fontaine 1994, Colmez 1998, Berger 2002, Kisin 2006, Bhatt–Morrow–Scholze 2018, Bhatt–Scholze 2023, Liu 附录 B.25, Liu §42.1]
+  code: [Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean, Lib/PadicHodge/Crystalline/Regularity.lean, Lib/PadicHodge/Kisin/FrameTheorem.lean, Lib/PadicHodge/Limit/TraceLimit.lean]
+  liu: 附录 B.25（定理 B.40）、§42.1
 - id: crystalline-comparison
   title: 晶体比较定理
   en: The crystalline comparison theorem
@@ -4090,20 +4126,22 @@ concepts:
   layer: part-library
   kind: background
   status: classical
-  summary: 阿贝尔簇与阿贝尔概形（Hodge 丛，de Rham 上同调的 Hodge 滤过）、CM 阿贝尔簇（Shimura–Taniyama）、Grothendieck–Messing 形变理论与晶体比较。酉 Shimura 簇是带 \(\mathcal O_E\) 作用的阿贝尔簇的模空间；协体积界在好素数处的精确局部恒等式比较万有阿贝尔概形的 de Rham 格（Lie 代数与余切空间）与相应的 Hodge–Tate 格。
+  summary: 阿贝尔簇与阿贝尔概形（Hodge 丛、de Rham 上同调的 Hodge 滤过）、CM 阿贝尔簇（Shimura–Taniyama）、Grothendieck–Messing 形变理论与晶体比较；主线在构造定酉群特征形式的 Galois 表示时用签名 \((1,n-1)\) 的 PEL 阿贝尔簇、它们的复一致化与好约化，以及 theta-null 点闭包上的阿贝尔概形族。
   deps: [elliptic-curves, cm-fields, complex-multiplication, main-theorem-cm, cm-hecke-characters]
-  sources: [Mumford 1970, Milne 1986, Shimura 1998, Messing 1972, Katz 1981, Fontaine–Messing 1987, Adriazola 2026 §4.6, 代码地图导读 §4.6]
-  plan: 介绍阿贝尔簇、挠点与 Tate 模，对照 (L27)。
+  sources: [Mumford 1970, Milne 1986, Shimura 1998, Serre–Tate 1968, Messing 1972, Katz 1981, Fontaine–Messing 1987, Liu 附录 B.23]
+  code: [Lib/Shimura/IntegralModel/TowerExistence.lean, Lib/Shimura/Uniformisation/AppellHumbert.lean, Lib/Shimura/GoodReduction/MultiplicativeNorm.lean, Lib/Shimura/AbelianScheme/IsogenyFlatness.lean]
+  liu: 附录 B.23（定理 B.36）
 - id: shimura-varieties
   title: Shimura 簇
   en: Shimura varieties
   layer: part-library
   kind: background
   status: classical
-  summary: Shimura 资料与 Shimura 簇，Siegel 模空间及其 Hodge 丛，酉 Shimura 簇，以及环面紧化。路线中的酉空间在每个实位处签名都是 \((p,q)\)，Shimura 簇维数为 \(fpq\)，秩至少为 \(3\) 时不紧；阿基米德侧的形式格是深水平酉 Shimura 簇上带 Petersson 度量的整形式的格。
+  summary: Shimura 资料与 Shimura 簇，Siegel 模空间及其 Hodge 丛，酉 Shimura 簇，以及环面紧化；主线只用签名 \((1,n-1)\)、其余实位定号的射影酉 Shimura 簇，作为定酉群特征形式的 Galois 表示的几何来源，不表示模函子，也不用紧化。
   deps: [unitary-groups-upq, abelian-varieties, modular-forms, automorphic-forms-adelic]
-  sources: [Deligne 1979, Milne 2005, Kottwitz 1992, Harris–Taylor 2001, Faltings–Chai 1990, Lan 2013, Adriazola 2026 §4.6, 代码地图导读 §4.6]
-  plan: 介绍 Shimura 数据、典范模型与 PEL 型，给出模曲线与 Siegel 模空间的例子。
+  sources: [Deligne 1979, Milne 2005, Kottwitz 1992, Harris–Taylor 2001, Faltings–Chai 1990, Lan 2013, Liu 附录 B.23]
+  code: [Lib/Shimura/IntegralModel/TowerExistence.lean, Lib/Shimura/Eigenspace.lean, Lib/Shimura/Transfer/WeightOccurs.lean]
+  liu: 附录 B.23（定理 B.36）
 - id: kuga-sato-varieties
   title: Kuga–Sato 簇、Hecke 对应与 Eichler–Shimura 关系
   en: Kuga–Sato varieties, Hecke correspondences and the Eichler–Shimura relation
@@ -4112,20 +4150,20 @@ concepts:
   status: classical
   summary: Kuga–Sato 簇把非平凡权的局部系统的上同调实现为光滑射影簇的常系数上同调的一块，Hecke 对应切出本征块，Eichler–Shimura 同余关系使 Frobenius 被 Hecke 多项式零化；全纯 Lefschetz 公式用不动点计算对应的迹。
   deps: [shimura-varieties, abelian-varieties, etale-cohomology-basics, hecke-operators]
-  sources: [Deligne 1969, Scholl 1990, Shimura 1971, Atiyah–Bott 1967]
-  plan: 定义 Kuga–Sato 簇并说明 Deligne 用它构造高权模形式的 Galois 表示，对照开发“Kuga–Sato 塔是好的（光滑射影、对应有限平展）”的证明。
+  sources: [Deligne 1969, Scholl 1990, Shimura 1971, Atiyah–Bott 1967, Harris–Taylor 2001, Wedhorn 2000, Liu 附录 B.23]
+  code: [Lib/Shimura/IntegralModel/TowerExistence.lean, Lib/Shimura/Eigenspace.lean, Lib/Shimura/CongruenceRelation/EichlerShimura.lean, Lib/Shimura/HeckeTower/HeckeData.lean, Lib/Cohomology/WoodsHole.lean]
+  liu: 附录 B.23（定理 B.36）
 - id: lit-grothendieck-deformation
   title: 阿贝尔概形的形变
   en: Deformations of abelian schemes
   layer: part-library
   kind: literature-input
   status: classical
-  summary: 阿贝尔簇的挠点、阿贝尔概形的 de Rham 上同调、提升、Grothendieck 形变理论、Grothendieck–Messing 理论与主极化的截面（L27–L32）。
-  deps: [abelian-varieties, library-conventions]
-  sources: [Grothendieck 1970]
-  plan: B11 重写（第 78 章）：按新代码重写。正文暂为原始路线的旧文。
-  code: [Lib/Shimura/]
-  liu: 附录 B
+  summary: 阿贝尔簇的挠点、阿贝尔概形的 de Rham 上同调、Grothendieck–Messing 形变理论与主极化的截面；主线不用 de Rham 上同调与 Grothendieck–Messing 理论，只用复一致化下的挠点计数、Frobenius 维数公式与 PEL 对象切空间的一个界。
+  deps: [abelian-varieties]
+  sources: [Grothendieck 1970, Messing 1972, Mazur–Messing 1974, Katz 1981, Frobenius 1884, Liu 附录 B.23]
+  code: [Lib/Shimura/Uniformisation/HolomorphicFamilies.lean, Lib/Shimura/ComplexTheta/DimensionFormula.lean, Lib/Shimura/Deformation/TangentBound.lean]
+  liu: 附录 B.23（定理 B.36）
 - id: shimura-in-lib
   title: 背景库：阿贝尔簇的模
   en: 'The library: moduli of abelian varieties'
@@ -4156,12 +4194,11 @@ concepts:
   layer: part-library
   kind: literature-input
   status: statement
-  summary: Siegel Eisenstein 级数的延拓、倍化方法（含平凡合取项）与不分歧倍化积分、Siegel–Weil 公式的几种形式、theta 积分的收敛、Rallis 内积公式、平凡槽位 L132，以及最终蕴含直接读取的定制陈述 L141（L98、L122、L123、L128–L130、L132、L133、L138–L142）。
-  deps: [siegel-weil-formula, siegel-eisenstein-series, rallis-inner-product-formula, exchange-identity, library-conventions]
-  sources: [Kudla–Rallis 1988, Ichino 2004]
-  plan: B11 重写（第 79 章）：按新代码重写。正文暂为原始路线的旧文。
+  summary: 收敛范围的 Siegel–Weil 公式（Eisenstein 级数写成沿 Lagrange 子空间的零项之和）、倍化与 Rallis 内积公式、Hermite 型的 Siegel 公式与质量之比，以及带分歧数据的塔性质；主线只在收敛范围内、对有限位幺模的空间证明它们，不用 Eisenstein 级数的延拓与正则化。
+  deps: [siegel-weil-formula, siegel-eisenstein-series, rallis-inner-product-formula, exchange-identity]
+  sources: [Weil 1965, Kudla–Rallis 1988, Ichino 2004, Rallis 1987, Gan–Hanke–Yu 2001, Liu 附录 B]
   code: [Lib/SiegelWeil/]
-  liu: 附录 B
+  liu: 附录 B（定理 B.30–B.32、B.34）
 - id: siegel-weil-in-lib
   title: 背景库：Siegel–Weil 与 Rallis 公式
   en: 'The library: the Siegel–Weil and Rallis formulas'
@@ -4192,12 +4229,11 @@ concepts:
   layer: part-library
   kind: literature-input
   status: statement
-  summary: 多项式 Howe 对偶、Kudla 分裂、亚辛表示与实亚辛表示、Stone–von Neumann 定理、整体 Weil 表示与酉对偶对的 Weil 数据；阿基米德 Howe 对偶 L125 是平凡表示处的特殊情形，书面论证尚未写全；theta 函数的有理不变性 L135 是定制陈述（L124–L127、L131、L134–L137）。
-  deps: [weil-representation, reductive-dual-pairs, local-theta-correspondence, library-conventions]
-  sources: [Weil 1964]
-  plan: B11 重写（第 80 章）：按新代码重写。正文暂为原始路线的旧文。
+  summary: Stone–von Neumann 定理、亚辛表示、酉对偶对上的分裂、整体 Weil 表示与 theta 分布、多项式 Howe 对偶；主线不取极化，用 Heisenberg 余循环与真空为 CM 域上的酉对偶对构造 adelic 的 Weil 表示与 theta 泛函。
+  deps: [weil-representation, reductive-dual-pairs, local-theta-correspondence]
+  sources: [Weil 1964, Kudla 1994, Howe 1989, Mœglin–Vignéras–Waldspurger 1987, Liu §17, Liu 附录 B]
   code: [Lib/Weil/]
-  liu: 附录 B
+  liu: §17、附录 B（B.10；定理 B.18）
 - id: weil-in-lib
   title: 背景库：Weil 表示与 theta 提升
   en: 'The library: the Weil representation and theta lifts'
@@ -4235,74 +4271,70 @@ concepts:
   code: [Lib/Weil/Periods/Unfolding.lean]
   liu: 附录 B
 - id: claimed-theorem
-  title: 声称的定理（RH 与 Dirichlet GRH）
-  en: The claimed theorem (RH and Dirichlet GRH)
+  title: 声称的定理
+  en: The claimed theorem
   layer: part-formalization
   kind: statement
   status: statement
-  summary: 开发声称证明：\(\zeta\) 的非平凡零点都在 \(\operatorname{Re} s=1/2\) 上，每个 Dirichlet L 函数在 \(\operatorname{Re} s>1/2\) 不为零，且其临界带内的零点都在临界线上。
-  deps: [riemann-hypothesis, grh-dirichlet, endgame-reduction]
-  sources: [公告 p.1, 公告, 社区仓库 NOTES]
-  plan: B4 重写（第 81 章）：只引用他人的核验结论。正文暂为原始路线的旧文。
-  code: [Statements.lean, Main.lean]
-  liu: 附录 E
+  summary: 形式化以五个定理结束，声称黎曼猜想 (S1) 与 Dirichlet \(L\) 函数广义黎曼猜想的半平面形式 (S2)、临界线形式 (S3)、(S4)，其余各条都由 (S2) 经函数方程推出；它通过了他人的机器检查，数学论证尚无经同行审阅的书面证明。
+  deps: [riemann-hypothesis, grh-dirichlet, endgame-reduction, one-sided-criterion]
+  sources: [repo-grh-lean, 公告, Liu §1.1, Liu §1.4, Davenport 2000, Washington 1997]
+  code: [Main.lean, Statements.lean]
+  liu: §1.1、§1.4
   core: true
 - id: what-a-build-establishes
-  title: 一次构建能证明什么
-  en: What a build would and would not establish
+  title: 机器检查能说明什么
+  en: What machine checks establish
   layer: part-formalization
-  kind: result
-  status: reconstruction
-  summary: 成功的构建加上公理检查能在 Lean 内核可靠的前提下确立五条最终陈述，但不能说明以经典定理命名的中间陈述就是那些定理，不能把论证压缩为人能检查的证明，也不能说明 1,700 万行中哪些是必要的。
-  deps: [statement-faithfulness, community-checks]
-  sources: [verify-mit-sutherland, repo-community-issue3, data-shore-dependencies, repo-community-issue39]
-  plan: B4 重写（第 81 章）：只引用他人的核验结论。正文暂为原始路线的旧文。
+  kind: method
+  status: classical
+  summary: 构建与公理检查、内核重放、导出交给独立检查器、陈述比对，在内核可靠的前提下确立所写的陈述只用三条标准公理就有证明、证明的正是挑战文件中的陈述；它们都不确立陈述就是想要的数学、中间名字名副其实、论证可读或哪些数学是新的。
+  deps: [lean-kernel, print-axioms, statement-faithfulness]
+  sources: [blog-xena-checked-in-lean, blog-hales-lean-reliability, blog-demoura-verified-kernels, comparator, repo-con-leche, Liu 附录 E]
   code: [Statements.lean, Main.lean]
   liu: 附录 E
 - id: no-human-proof
-  title: 没有经人审阅的自然语言证明
-  en: No reviewed natural-language proof
+  title: 没有经同行审阅的书面证明
+  en: No peer-reviewed written proof
   layer: part-formalization
   kind: result
   status: statement
-  summary: 目前没有任何经人审阅的、完整的自然语言证明，所有导读都由 AI 起草或协助，作者只发布了 Lean 代码，这是讨论中“可核验但不可读”的争议焦点。
-  deps: [mainline-text]
-  sources: [news-nature, zulip-main, 公告 p.2]
-  plan: B4 重写（第 81 章）：只引用他人的核验结论。正文暂为原始路线的旧文。
+  summary: 截至 2026-11-30，所声称的定理没有经同行审阅的完整书面证明：公告只发布了 Lean，重写版的说明称没有数学家通读，主线文本、首读的提纲、习题讲义与详细讲解都未经审阅，并各有缺口。
+  deps: [claimed-theorem, what-a-build-establishes]
+  sources: [公告, repo-grh-lean, Liu §1.4, Rubinstein 提纲, Nelson 习题, Li 讲解, zm-loeffler-statement-scope]
   code: [Statements.lean, Main.lean]
-  liu: 附录 E
+  liu: §1.4
 - id: buzzard-four-questions
   title: 四问：陈述、编译、所证、内核漏洞
   en: 'The four questions: statement, compilation, what is proved, kernel bugs'
   layer: part-formalization
   kind: method
   status: classical
-  summary: 检验一项形式证明公告的四问是：陈述是否匹配、能否编译、是否证明了所述定理（lake comparator）、是否利用内核漏洞（--paranoid）。
-  deps: [statement-faithfulness, community-checks]
-  sources: [blog-xena-checked-in-lean]
-  plan: 逐条解释四问及其工具，对照本书核验与第三方核验覆盖了哪几问。
+  summary: 检验一项形式证明的四问是陈述是否相符、能否编译、证明的是否所述定理（陈述比对工具）、是否利用内核漏洞（多内核的 paranoid 模式）；对所讲的展开版，各问由谁的记录回答，列在社区的核验一页。
+  deps: [statement-faithfulness, print-axioms, what-a-build-establishes]
+  sources: [blog-xena-checked-in-lean, zm-buzzard-q-status, blog-lean-joint-statement, verify-mit-shortgrh, verify-rubinstein-compact, Liu 附录 E]
+  liu: 附录 E
 - id: community-checks
   title: 社区的核验
   en: The community's checks
   layer: part-formalization
   kind: result
   status: statement
-  summary: 构建、公理、逐模块重放、多检查器、comparator --paranoid：谁做了什么，原文链接。
-  deps: []
-  sources: [Liu 附录 E]
-  plan: 构建、公理、逐模块重放、多检查器、comparator --paranoid：谁做了什么，原文链接。B4 写出。
-  liu: 附录 E
+  summary: 他人对这份形式化的机器检查，照各自的记录列出：展开版有它的仓库说明与主线文本附录 E 的作者自述，以及 MIT 记录中的构建与 803 个模块的逐模块重放；紧凑版有它自己的仓库说明，以及 Waterloo 记录中 794 个模块的构建、公理检查、内核重放与用六个内核的 paranoid 陈述比对（没有用沙箱）；原始归档上的大量检查不适用于展开版的代码，两者只有陈述的文字相同。
+  deps: [what-a-build-establishes, buzzard-four-questions, main-file]
+  sources: [repo-grh-lean, verify-mit-shortgrh, verify-rubinstein-compact, Liu §1.4, Liu 附录 E, Rubinstein 提纲, verify-mit-sutherland, verify-rubinstein, rubinstein-index, verify-tezewski-checkers, repo-community-issue34, repo-community-pr88, blog-lean-joint-statement]
+  code: [Main.lean, Statements.lean]
+  liu: §1.4、附录 E
 - id: final-statement-rh
   title: 最终陈述 (S1)：黎曼猜想
   en: 'Final statement (S1): the Riemann Hypothesis'
   layer: part-formalization
   kind: statement
   status: statement
-  summary: 定理 riemannHypothesis 与 `riemannZeta_eq_zero_re` 的类型分别是 Mathlib 的 RiemannHypothesis 与它的展开写法 RiemannZetaZerosOnLine，按定义展开后是同一个命题 (S1)：\(\zeta\) 的非平凡零点都在临界线上；陈述只在 \(s=1\) 处触及约定值，条件 \(s\ne1\) 使它无关。
-  deps: [mathlib-riemann-hypothesis, claimed-theorem, endgame-reduction]
-  sources: [src/Main.lean, src/Statements.lean, src/Supplements/Kernels/MainTheorems.lean, MIT 记录]
-  plan: B4 重写（第 82 章）：基线换到 72fead10，路径与提交号全换。正文暂为原始路线的旧文。
-  code: [Statements.lean, Main.lean]
+  summary: 黎曼猜想由两个定理给出，类型分别是 Mathlib 的 RiemannHypothesis 与 Statements.lean 中的展开写法，两者按定义相同，都是 (S1)：\(\zeta\) 在平凡零点与 \(s=1\) 之外的零点都在 \(\operatorname{Re}s=\tfrac12\) 上；它由 (S2) 经函数方程推出。
+  deps: [riemann-hypothesis, mathlib-riemann-zeta, endgame-reduction]
+  sources: [repo-grh-lean, Mathlib 文档, Liu §1.1, Titchmarsh 1986, repo-mathlib-rh-doc]
+  code: [Main.lean, Statements.lean, New/Main.lean]
   liu: §1.1
 - id: final-statement-nonvanishing
   title: 最终陈述 (S2)：右半平面上不为零
@@ -4310,59 +4342,43 @@ concepts:
   layer: part-formalization
   kind: statement
   status: statement
-  summary: 对每个 \(N\ge1\)、每个模 \(N\) 的 Dirichlet 特征 \(\chi\)（不要求本原）与 \(\operatorname{Re} s>1/2\)，若 \(\chi\ne1\) 或 \(s\ne1\)，则 \(L(s,\chi)\ne0\)；它字面上就是深部陈述 (ZF*)。
-  deps: [mathlib-dirichlet-l-function, endgame-reduction]
-  sources: [src/Main.lean, src/Statements.lean, MIT 记录]
-  plan: B4 重写（第 82 章）：基线换到 72fead10，路径与提交号全换。正文暂为原始路线的旧文。
-  code: [Statements.lean, Main.lean]
-  liu: §1.1
+  summary: 对每个 \(N\ge1\)、模 \(N\) 的每个特征 \(\chi\)（本原与否均可）与 \(\operatorname{Re}s>\tfrac12\)，若 \(\chi\) 非主或 \(s\neq1\)，则 \(L(s,\chi)\neq0\)；证明项 New.grh 是单侧判据的推论 3，其余三条最终陈述都由它推出。
+  deps: [grh-dirichlet, mathlib-dirichlet-l-function, one-sided-criterion]
+  sources: [repo-grh-lean, Mathlib 文档, Liu §1.1, Liu §9.5, Davenport 2000]
+  code: [Main.lean, Statements.lean, New/Reduction/OneSidedBound.lean]
+  liu: §1.1（定理 1.1）、§9.5（定理 9.7）
 - id: final-statement-critical-line-all
-  title: 最终陈述 (S3)：一切特征的临界线
-  en: 'Final statement (S3): the critical line for all characters'
+  title: 最终陈述 (S3)、(S4)：临界线
+  en: 'Final statements (S3) and (S4): the critical line'
   layer: part-formalization
   kind: statement
   status: statement
-  summary: 对每个 Dirichlet 特征（本原或不本原），若 \(0<\operatorname{Re} s<1\) 且 \(L(s,\chi)=0\)，则 \(\operatorname{Re} s=1/2\)；写成开带内的零点，是为了排除非本原特征的 Euler 因子在 \(\operatorname{Re} s=0\) 上的零点，所以它与本原特征的陈述等价；证明项是 Claim.strip 作用于 (S2)。
-  deps: [mathlib-dirichlet-l-function, final-statement-nonvanishing, endgame-reduction]
-  sources: [src/Main.lean, src/Statements.lean]
-  plan: B4 重写（第 82 章）：基线换到 72fead10，路径与提交号全换。正文暂为原始路线的旧文。
-  code: [Statements.lean, Main.lean]
-  liu: §1.1
-- id: final-statement-critical-line-primitive
-  title: 最终陈述 (S4)：本原特征的临界线
-  en: 'Final statement (S4): the critical line for primitive characters'
-  layer: part-formalization
-  kind: statement
-  status: statement
-  summary: 对本原 Dirichlet 特征（本原指导子等于模数，模 1 的平凡特征也算），若 \(0<\operatorname{Re} s<1\) 且 \(L(s,\chi)=0\)，则 \(\operatorname{Re} s=1/2\)；这是 Dirichlet L 函数的 GRH 的标准形式，证明项 critAll 经 Formalism.VW.critLine 由 (S2) 与函数方程得到。
-  deps: [final-statement-critical-line-all, endgame-reduction]
-  sources: [src/Main.lean, src/Supplements/Kernels/MainTheorems.lean]
-  plan: B4 重写（第 82 章）：基线换到 72fead10，路径与提交号全换。正文暂为原始路线的旧文。
-  code: [Statements.lean, Main.lean]
-  liu: §1.1
+  summary: (S3) 对一切特征、(S4) 对本原特征断言 \(L(s,\chi)\) 在开带 \(0<\operatorname{Re}s<1\) 内的零点都在临界线上；开带排除了非本原特征的 Euler 因子在 \(\operatorname{Re}s=0\) 上的零点，所以两者等价；(S3) 由 (S2) 经函数方程得到，(S4) 是它的特例。
+  deps: [final-statement-nonvanishing, endgame-reduction, l-function-imprimitive-factors]
+  sources: [repo-grh-lean, Mathlib 文档, Liu §1.1, Liu §9.5, Davenport 2000]
+  code: [Main.lean, Statements.lean, New/Main.lean, Lib/Analytic/ZeroSymmetry.lean]
+  liu: §1.1（定理 1.2）、§9.5（定理 9.8）
 - id: main-file
   title: 最终陈述的源文件
   en: The source files of the final statements
   layer: part-formalization
   kind: result
   status: statement
-  summary: Statements.lean 只导入 Mathlib，定义四个命题；Main.lean 只导入它与一个汇总模块，没有 open 与命名空间，写出五个定理；证明项的类型是开发内部的同文副本，按定义展开后相同；汇总模块多导入的四个小类数文件不在证明项的导入闭包里，只让构建变大。
-  deps: [statement-faithfulness, mathlib-riemann-hypothesis]
-  sources: [src/Main.lean, src/Statements.lean, src/Supplements/Kernels/MainTheorems.lean, src/Supplements/Kernels/MainTheoremsAll.lean, src/Supplements/Kernels/MainTheoremsCritical.lean, 社区仓库]
-  plan: B4 重写（第 82 章）：基线换到 72fead10，路径与提交号全换。正文暂为原始路线的旧文。
-  code: [Statements.lean, Main.lean]
-  liu: §1.1
+  summary: Statements.lean 只导入 Mathlib，定义四个命题；Main.lean 只导入 New.Main，没有 open 与命名空间，五个定理的证明项只用 New.grh 与 New/Main.lean 的两个引理；挑战文件 Challenge.lean 与比对配置让工具检查证明的正是这些陈述。
+  deps: [final-statement-rh, final-statement-nonvanishing, final-statement-critical-line-all, statement-faithfulness]
+  sources: [repo-grh-lean, 社区仓库, Liu §1.1, Liu 附录 E]
+  code: [Main.lean, Statements.lean, New/Main.lean]
+  liu: §1.1、附录 E.2
 - id: statement-conventions
   title: 陈述中的约定与边界情形
   en: Conventions and edge cases in the statements
   layer: part-formalization
   kind: result
   status: statement
-  summary: 五个最终陈述只在两处触及 Mathlib 的约定值：\(\zeta(1)\)（非零，(S1) 的 \(s\ne1\) 因而多余）与平凡特征的 \(L\) 函数在 \(s=1\) 处的值（被 (S2) 的条件排除）；模 0 被 NeZero 排除，模 1 给出 \(\zeta\)，非本原特征的 Euler 因子只在 \(\operatorname{Re} s=0\) 上为零；开发内部的 (ZF) 不排除 \(s=1\)，因而依赖 \(\zeta(1)\neq0\)。
-  deps: [final-statement-rh, final-statement-nonvanishing, mathlib-junk-values]
-  sources: [src/Statements.lean, Davenport 2000]
-  plan: B4 重写（第 82 章）：基线换到 72fead10，路径与提交号全换。正文暂为原始路线的旧文。
-  code: [Statements.lean, Main.lean]
+  summary: 四条最终陈述只在 \(s=1\) 的两处触及 Mathlib 的约定值：\(\zeta(1)\) 非零，(S1) 的条件 \(s\neq1\) 因而多余；主特征的 \(L\) 函数在 \(s=1\) 的值被 (S2) 的条件排除；模 \(0\) 被 NeZero 排除，模 \(1\) 给出 \(\zeta\)，非本原特征的 Euler 因子只在 \(\operatorname{Re}s=0\) 上为零。
+  deps: [final-statement-rh, final-statement-nonvanishing, final-statement-critical-line-all, mathlib-junk-values]
+  sources: [repo-grh-lean, Mathlib 文档, Liu §1.1, Davenport 2000]
+  code: [Statements.lean]
   liu: §1.1
 - id: toolchain-mathlib-pin
   title: 工具链与 Mathlib 版本
@@ -4370,32 +4386,29 @@ concepts:
   layer: part-formalization
   kind: result
   status: statement
-  summary: 归档固定 Lean v4.33.1 与 Mathlib tag v4.33.1 所指的提交（在 v4.33.0 之上只改工具链文件），传递依赖都指向官方仓库；构建出的 Mathlib 产物与官方缓存逐字节一致。检查工具跨两个版本：导出工具以 v4.33.1 编译，lake comparator 与随附的检查器属于 v4.36.0。
-  deps: [mathlib, lean-4, community-checks]
-  sources: [src/lean-toolchain, src/lake-manifest.json, repo-community-notes, MIT 记录]
-  plan: B4 重写（第 83 章）：Lean v4.35.0、Mathlib 56a00585。正文暂为原始路线的旧文。
-  liu: 附录 C
+  summary: 展开版与紧凑版固定 Lean v4.35.0 与 Mathlib 的一个官方提交，构建、导出与陈述比对可以用同一版本；原始归档固定 v4.33.1，社区当时用 v4.36.0 的工具检查它的导出，后来把代码整体升级到 v4.36.0。
+  deps: [lean-4, mathlib]
+  sources: [repo-grh-lean, Liu 附录 E, 归档, 社区仓库 NOTES, repo-community-pr66]
+  liu: 附录 E.1
 - id: three-editions
   title: 原始归档、紧凑版与展开版
   en: The original archive, the compact and the readable edition
   layer: part-formalization
   kind: background
   status: statement
-  summary: 1,737 万行 \(\to 7.6\) 万行 \(\to 30\) 万行；本书讲哪一份、为什么。
-  deps: []
-  sources: [Liu 附录 C]
-  plan: 1,737 万行 \(\to 7.6\) 万行 \(\to 30\) 万行；本书讲哪一份、为什么。B4 写出。
-  liu: 附录 C
+  summary: 原始归档（约 1,737 万行、175,187 个文件、v4.33.1）、紧凑版（约 7.6 万行）与展开版（约 30 万行、803 个文件，附阅读指南与文件头）证明同样的五个定理；本书讲展开版，主线文本也照它写成。
+  deps: [main-file]
+  sources: [归档, repo-grh-lean, 社区仓库 NOTES, Liu §1.4, data-shore-dependencies]
+  liu: §1.1、§1.4、附录 C
 - id: community-repo-drift
   title: 社区仓库与名字漂移
   en: The community repository and drifting names
   layer: part-formalization
   kind: background
   status: statement
-  summary: 社区 main 在继续改；本书钉 72fead10。
-  deps: []
-  sources: [Liu 附录 C]
-  plan: 社区 main 在继续改；本书钉 72fead10。B4 写出。
+  summary: 社区仓库从原始归档开始，删减、升级到 v4.36.0，11-25 以后换成重写版的布局并继续改动；同一对象在各版本中名字常常不同，本书只引用所钉提交上的名字。
+  deps: [three-editions]
+  sources: [社区仓库, repo-community-pr66, repo-mirror-original, repo-grh-lean]
   liu: 附录 C
 - id: dependent-type-theory
   title: 依赖类型论
@@ -4403,40 +4416,39 @@ concepts:
   layer: part-formalization
   kind: background
   status: classical
-  summary: Lean 的逻辑是带归纳类型与宇宙层级的依赖类型论（构造演算的变体），证明是项、命题是类型。
+  summary: Lean 的逻辑是带归纳类型与宇宙层级的依赖类型论（构造演算的变体），证明是项、命题是类型；最终陈述是 Prop 类型的项，其中的特征类型依赖于模数。
   deps: []
-  sources: [Lean 官方文档]
-  plan: 介绍依赖函数类型、归纳类型、宇宙与 Prop 的证明无关性，说明它们如何承载数学陈述。
+  sources: [Lean 官方文档, Carneiro 2019, Mathlib 文档]
+  code: [Statements.lean]
 - id: propositions-as-types
   title: 命题即类型
   en: Propositions as types
   layer: part-formalization
   kind: background
   status: classical
-  summary: 在 Lean 中证明一个定理就是构造一个类型为该命题的项，检查证明就是检查这个项的类型。
+  summary: 在 Lean 中证明一个定理就是构造一个类型为该命题的项，检查证明就是检查这个项的类型；带假设的引理是函数，代码中的一个引理把 (S2) 的证明变成 (S3) 的证明。
   deps: [dependent-type-theory]
-  sources: [Lean 官方文档]
-  plan: 以末端推导中的一个引理为例，说明 theorem 声明、证明项与类型检查的关系。
+  sources: [Lean 官方文档, Howard 1980, repo-grh-lean]
+  code: [New/Main.lean]
 - id: lean-4
   title: Lean 4 定理证明器
   en: The Lean 4 theorem prover
   layer: part-formalization
   kind: background
   status: classical
-  summary: Lean 4 是一个定理证明器兼编程语言，由小型可信内核、阐释器、策略框架与编译器组成。
+  summary: Lean 4 是一个定理证明器兼编程语言，由小型可信内核、阐释器、策略框架、编译器与构建工具 Lake 组成；可信的只有内核与公理，所讲的代码固定在 v4.35.0。
   deps: [propositions-as-types]
-  sources: [Lean 官方文档]
-  plan: 概述 Lean 4 的架构与工具链版本，说明开发固定的版本 v4.33.1 与本书核验所用的版本一致。
+  sources: [Lean 官方文档, de Moura–Ullrich 2021, repo-grh-lean]
 - id: lean-kernel
   title: Lean 内核
   en: The Lean kernel
   layer: part-formalization
   kind: background
   status: classical
-  summary: 内核是检查每个声明的证明项是否良类型的小程序，只有内核接受的声明才进入环境，它是形式证明的可信基础。
+  summary: 内核是检查每个声明的证明项是否良类型的小程序，只有内核接受的声明才进入环境；它检查类型与定义等同，不检查陈述的含义、中间名字或它自己的正确性。
   deps: [lean-4]
-  sources: [Lean 官方文档, zt-carneiro-impossible, blog-hales-lean-reliability, blog-demoura-verified-kernels, blog-demoura-postmortem]
-  plan: 说明内核检查什么（类型、定义展开、归纳类型的规则）、不检查什么（陈述的含义），以及“内核接受”与“陈述忠实”的区别。
+  sources: [Lean 官方文档, zt-carneiro-impossible, blog-hales-lean-reliability, blog-demoura-verified-kernels, blog-demoura-postmortem, repo-grh-lean, Liu 附录 E]
+  code: [Main.lean]
   core: true
 - id: standard-axioms
   title: Lean 的标准公理
@@ -4444,20 +4456,19 @@ concepts:
   layer: part-formalization
   kind: background
   status: classical
-  summary: Lean 数学通常只依赖三条公理：命题外延 propext、选择公理 `Classical.choice` 与商的可靠性 `Quot.sound`，其余公理都应视为额外假设。
+  summary: Lean 数学通常只依赖三条公理：命题外延 propext、选择公理 Classical.choice 与商的可靠性 Quot.sound；其余公理（sorryAx、作者自己的公理、用编译执行做判定时引入的公理）都应视为额外假设，所讲代码的比对配置只允许这三条。
   deps: [lean-kernel]
-  sources: [Lean 官方文档]
-  plan: 逐条解释三条公理的数学含义，说明为什么只依赖它们的定理被认为“没有额外假设”。
+  sources: [Lean 官方文档, Carneiro 2019, repo-grh-lean]
 - id: mathlib
   title: Mathlib
   en: Mathlib
   layer: part-formalization
   kind: background
   status: classical
-  summary: Mathlib 是 Lean 社区维护的统一数学库，开发固定在 v4.33.1 标签对应的提交上，并只在其上构建自己的定义。
+  summary: Mathlib 是 Lean 社区维护的统一数学库，是陈述的公共词汇表；所讲的代码固定在它的一个官方提交上，最终陈述只用它的定义，它有黎曼猜想的定义而没有广义黎曼猜想的定义。
   deps: [lean-4]
-  sources: [Mathlib 文档, 社区仓库 NOTES]
-  plan: 介绍 Mathlib 的组织、版本与审稿流程，说明开发所用的提交与第三方“.olean 与官方缓存逐字节一致”的核对。
+  sources: [Mathlib 文档, zm-loeffler-grh-statement, repo-formal-conjectures-grh]
+  code: [Statements.lean]
 - id: mathlib-junk-values
   title: Mathlib 的全函数与约定值
   en: Total functions and conventional values in Mathlib
@@ -4465,10 +4476,10 @@ concepts:
   kind: background
   status: classical
   mathlib: [div_zero, div_self, Real.log_zero, Real.sqrt_eq_zero']
-  summary: Mathlib 中的函数在数学上无定义处也取某个值（如 \(1/0=0\)、\(\zeta(1)=(\gamma-\log 4\pi)/2\)），陈述中的附加条件决定这些值是否被触及。
+  summary: Mathlib 中的函数在数学上无定义处也取某个值（如 \(1/0=0\)、\(\zeta(1)=(\gamma-\log 4\pi)/2\)），陈述中的附加条件决定这些值是否被触及；它们是记账方式，不会让假命题可证，危险只在读的一侧。
   deps: [mathlib]
   sources: [Mathlib 文档]
-  plan: 解释全函数约定，逐一检查五条最终陈述中的 \(s\ne1\) 等条件是否使约定值无害。
+  code: [Statements.lean, New/Main.lean]
 - id: mathlib-riemann-zeta
   title: Mathlib 中的 riemannZeta
   en: riemannZeta in Mathlib
@@ -4476,21 +4487,10 @@ concepts:
   kind: definition
   status: classical
   mathlib: [riemannZeta, HurwitzZeta.hurwitzZetaEven, HurwitzZeta.completedHurwitzZetaEven, Complex.Gammaℝ]
-  summary: Mathlib 的 riemannZeta 是 Hurwitz \(\zeta\) 延拓给出的 \(\mathbb{C}\to\mathbb{C}\) 函数，在 \(s=1\) 取非零约定值 \((\gamma-\log 4\pi)/2\)。
+  summary: Mathlib 的 riemannZeta 是 Hurwitz \(\zeta\) 函数给出的 \(\mathbb{C}\to\mathbb{C}\) 全函数，由 theta 函数的 Mellin 变换直接定义延拓，在 \(s=1\) 取非零约定值 \((\gamma-\log 4\pi)/2\)，在 \(s=0\) 手工取真值 \(-\tfrac12\)。
   deps: [mathlib-junk-values, riemann-zeta-function]
-  sources: [Mathlib 文档]
-  plan: 给出 Mathlib 定义链与关键引理（函数方程、Euler 乘积、\(\operatorname{Re} s\ge1\) 非零），说明 (S1) 中 \(s\ne1\) 条件实际上空洞。
-- id: mathlib-riemann-hypothesis
-  title: Mathlib 中的 RiemannHypothesis
-  en: RiemannHypothesis in Mathlib
-  layer: part-formalization
-  kind: definition
-  status: classical
-  mathlib: [RiemannHypothesis, riemannZeta_neg_two_mul_nat_add_one, riemannZeta_one_ne_zero]
-  summary: Mathlib 定义 RiemannHypothesis 为：对一切 \(s\)，若 \(\zeta(s)=0\)、\(s\) 不是 \(-2(n+1)\) 且 \(s\ne1\)，则 \(\operatorname{Re} s=1/2\)。
-  deps: [mathlib-riemann-zeta, riemann-hypothesis]
-  sources: [Mathlib 文档, repo-mathlib-rh-doc, MIT 记录]
-  plan: 逐字给出 Mathlib 的定义并与经典陈述对照，说明它在开发 `Main.lean` 中解析为 _root_.RiemannHypothesis 且无同名遮蔽。
+  sources: [Mathlib 文档, Titchmarsh 1986]
+  code: [New/Main.lean]
 - id: mathlib-dirichlet-l-function
   title: Mathlib 中的 `DirichletCharacter.LFunction`
   en: '`DirichletCharacter.LFunction` in Mathlib'
@@ -4498,10 +4498,10 @@ concepts:
   kind: definition
   status: classical
   mathlib: [ZMod.LFunction, DirichletCharacter.LFunction, DirichletCharacter.differentiableAt_LFunction, DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta]
-  summary: Mathlib 对模 \(N\) 的任意 Dirichlet 特征定义 \(L\) 函数为 Dirichlet 级数的延拓，非本原特征不补回 Euler 因子，模 1 时等于 riemannZeta。
+  summary: Mathlib 对模 \(N\ge1\) 的任意 Dirichlet 特征把 \(L\) 函数定义为 Hurwitz \(\zeta\) 函数的线性组合，即 Dirichlet 级数的延拓；非本原特征不补回 Euler 因子，模 1 时等于 riemannZeta，它与在 \(\operatorname{Re}s\le1\) 上取 0 的 LSeries 不同。
   deps: [mathlib-junk-values, dirichlet-l-function]
-  sources: [Mathlib 文档]
-  plan: 给出定义与基本引理，说明最终陈述 (S2)(S3) 包含平凡特征与非本原特征的含义。
+  sources: [Mathlib 文档, Apostol 1976]
+  code: [Statements.lean, New/Reduction/OneSidedBound.lean, Lib/Analytic/ZeroSymmetry.lean]
 - id: mathlib-dirichlet-continuation
   title: Mathlib 的 \(L\) 函数延拓与函数方程
   en: Continuation and functional equation of L-functions in Mathlib
@@ -4509,20 +4509,20 @@ concepts:
   kind: theorem
   status: classical
   mathlib: [DirichletCharacter.LFunction, DirichletCharacter.IsPrimitive.completedLFunction_one_sub, DirichletCharacter.LFunction_changeLevel]
-  summary: Mathlib 证明了 Dirichlet L 函数的延拓、完全 \(L\) 函数、本原特征的函数方程与 \(\operatorname{Re} s\ge1\) 的非零性，开发末端只用这些事实。
+  summary: Mathlib 证明了 Dirichlet \(L\) 函数的可微性、换级公式、完全 \(L\) 函数、本原特征的函数方程与 \(\operatorname{Re} s\ge1\) 上的非零性；零点的对称与 New.grh 只用这些事实。
   deps: [mathlib-dirichlet-l-function, functional-equation-dirichlet]
-  sources: [Mathlib 文档]
-  plan: 列出末端所用的 Mathlib 事实 (M1)–(M10) 与对应的 Mathlib 文件，说明社区整理版 `Statements.lean` 只导入 `LSeries.DirichletContinuation`。
+  sources: [Mathlib 文档, Davenport 2000]
+  code: [Lib/Analytic/ZeroSymmetry.lean, New/Reduction/OneSidedBound.lean]
 - id: statement-faithfulness
   title: 陈述的忠实性
   en: Faithfulness of statements
   layer: part-formalization
   kind: method
   status: classical
-  summary: 内核只保证“证明了所写的陈述”，陈述是否就是想要的数学命题需要人工审查定义、条件与约定值。
+  summary: 内核只保证“证明了所写的陈述”，陈述是否就是想要的数学命题需要人按六问审查：谁的定义、名字是否被偷换、条件、约定值、与经典陈述是否等价、是否只用标准公理。
   deps: [lean-kernel, mathlib-junk-values]
-  sources: [标准教材]
-  plan: 列出审查最终陈述时要问的问题（用的是谁的定义、有无遮蔽、附加条件是否改变含义），说明中间定义“名不副实”不影响最终定理的正确性。
+  sources: [Lean 官方文档, blog-xena-checked-in-lean, Mathlib 文档]
+  code: [Statements.lean, Main.lean]
   core: true
 - id: print-axioms
   title: '#print axioms 与绕开内核的构造'
@@ -4530,21 +4530,20 @@ concepts:
   layer: part-formalization
   kind: method
   status: classical
-  summary: '#print axioms 列出一个定理依赖的全部公理，能看见 sorry、自定义公理与原生判定（native decide），看不见陈述的含义与未经内核加入的声明，后者要靠静态扫描与独立检查器。五个最终定理只依赖 propext、Classical.choice 与 Quot.sound（第三方报告），本书认证的四个末端定理也是如此。'
-  deps: [standard-axioms, lean-kernel, lean-4]
-  sources: [Lean 官方文档, MIT 记录, 本仓库 lean/comparator/endgame-axioms.txt, repo-community-notes, repo-community-issue2]
-  plan: 说明命令的工作方式与局限（它报告依赖的公理，不报告陈述的含义），给出开发五个定理的第三方输出与本书四个末端定理的输出。
+  summary: '#print axioms 列出一个定理依赖的全部公理，能看见 sorry、作者自己的公理与编译执行的判定，看不见陈述的含义与未经内核加入的声明，后者要靠阅读源码、内核重放与独立检查器；所讲的代码自带对五个定理运行它的文件。'
+  deps: [standard-axioms, lean-kernel]
+  sources: [Lean 官方文档, repo-grh-lean]
+  code: [Main.lean]
 - id: global-settings
-  title: 只影响阐释的选项
-  en: Options that affect only elaboration
+  title: 全局设置与只影响阐释的选项
+  en: Global settings and options that affect only elaboration
   layer: part-formalization
   kind: background
-  status: classical
-  summary: maxHeartbeats、实例搜索上限、autoImplicit、allowUnsafeReducibility、hygiene、quotPrecheck 与 pp 选项只改变阐释或显示，不改变内核的规则；唯一会让未经检查的声明进入环境的是 debug.skipKernelTC。归档用到 33 种选项，其中不寻常的是 allowUnsafeReducibility 37 处、hygiene false 31 处、quotPrecheck false 7 处；debug 选项 0 处，没有一种触及内核。
+  status: definition
+  summary: 选项与属性只改变阐释的资源或行为，不改变内核的规则；所讲代码的构建文件把 maxHeartbeats 调到默认的 20 倍，Lib/Speed 改动 simp 集与实例优先级，这些都不添加公理，也不进入 Statements.lean 的导入。
   deps: [lean-4]
-  sources: [Lean 官方文档, src/lakefile.toml, 本书审查报告 §2]
-  plan: B4 重写（第 84 章）：改讲 GUIDE §5 的全局设置（Lib/Speed）。正文暂为原始路线的旧文。
-  code: [Lib/Speed.lean]
+  sources: [Lean 官方文档, repo-grh-lean, Liu 附录 C]
+  code: [Lib/Speed.lean, Lib/Base.lean]
   liu: 附录 C
 - id: reading-conventions
   title: 读这份代码的约定
@@ -4552,33 +4551,33 @@ concepts:
   layer: part-formalization
   kind: background
   status: definition
-  summary: 命名空间 New、choose 与 epsilon、两倍的 HC 参数、复用的字母。
-  deps: []
-  sources: [Liu 附录 C]
-  plan: 命名空间 New、choose 与 epsilon、两倍的 HC 参数、复用的字母。B4 写出。
-  liu: 附录 C
+  summary: 读 grh/src 的中间陈述要知道的约定：命名空间 New、固定的字母 P 与 D、由 choose 取出的对象、加倍的 Harish-Chandra 参数、充当数据的类、类型转换、自动参数与复用的字母。
+  deps: [lean-4]
+  sources: [repo-grh-lean, Liu 附录 C]
+  code: [New/UpperBound/Objects/Rows.lean, Lib/General/Algebra/AdicCompletion.lean]
+  liu: §3、附录 C
 - id: library-conventions
   title: 背景库：弱形式与自己的定义
   en: 'The library: weak forms and its own definitions'
   layer: part-formalization
   kind: background
   status: definition
-  summary: Lib 只证够用的形式；哪些引文与原文比对过。
-  deps: []
-  sources: [Liu 附录 C]
-  plan: Lib 只证够用的形式；哪些引文与原文比对过。B4 写出。
-  liu: 附录 C
+  summary: 背景库 src/Lib（495 个文件）放 Mathlib 尚缺的已知结果，常常只证够用的弱形式或变体并用自己的定义，出处写在文件头；REFERENCES.md 只比对了一部分引文。
+  deps: [statement-faithfulness]
+  sources: [repo-grh-lean, Liu 附录 B]
+  code: [Lib/Cyclotomic/OddSha.lean, Lib/Adelic/TraceFormula/TraceComparison.lean, Lib/GaloisRep/Main/AttachedRepresentations.lean]
+  liu: §1.4、附录 B
 - id: symbol-table
-  title: 符号速查
-  en: Symbol lookup
+  title: 字母、Lean 名与大小
+  en: Letters, Lean names and sizes
   layer: part-appendix
   kind: definition
   status: definition
-  summary: 字母、Lean 名与大小；M5 做成交互。
-  deps: []
-  sources: [Liu §3]
-  plan: 字母、Lean 名与大小；M5 做成交互。B12 写出。
-  liu: §3
+  summary: 第 11–25 章所用字母的总表：含义、Lean 代码中的名字、对可容许数据成立的大小，以及给出定义的那一页，并列出本书与代码、主线文本记号不同之处。
+  deps: [sizes-of-data, existence-of-data, total-remainder, one-sided-criterion, product-formula, twist-for-each-prime, main-inequality, one-sided-bound]
+  sources: [Liu §3, Liu 附录 D, grh-lean GUIDE.md §2, grh-lean GUIDE.md §3]
+  code: [New/Reduction/Data/FieldsAndPlaces.lean, New/Reduction/Data/AdmissibleData.lean, New/Reduction/PrimeSums.lean, New/Reduction/Lattices/TwistedLattice.lean, New/Reduction/MainInequality.lean]
+  liu: §3，附录 D
 - id: lean-correspondence
   title: 正文与 Lean 声明的对照表
   en: The table of correspondences between the text and Lean
@@ -4591,36 +4590,35 @@ concepts:
   plan: B12 重写（附录 B）：由 lean-anchors.md 生成。正文暂为原始路线的旧文。
   liu: 附录 C
 - id: mainline-text
-  title: 端到端的文字重构
-  en: An end-to-end written reconstruction
+  title: 主线文本
+  en: The main text
   layer: part-appendix
-  kind: result
+  kind: background
   status: statement
-  summary: 一份 67 页的端到端重构覆盖全部五个结果与各承重点，在文中证明解析框架，从 Lean 文本重构几何核心并给出声明名，列出七个尚未读完的内部包；由 AI 在作者指导下起草，未经外部审阅，采用 CC BY 4.0 许可。
+  summary: 主线文本 The Rhythm of Primes 1.0.0 照所钉的展开版写成，677 行锚点把它的陈述对到代码的声明，顶层链条与代码逐项一致；§2 与第一部分（约化）是完整的证明，第二到第六部分常常只是贴着代码词汇的概要，它关于“完整证明第二部分”与“正确性由形式验证确立”的自述本书不采用。
   deps: [argument-architecture]
-  sources: [Adriazola 2026, Adriazola]
-  plan: B12 重写（附录 C）：改讲 Liu 是什么、局限在哪里。正文暂为原始路线的旧文。
+  sources: [Liu, Liu §1.4, Liu §2, Liu 附录 C, Liu 附录 E, repo-grh-lean]
+  liu: 全文；§1.4、§2、第一部分、附录 B、C、E
   core: true
 - id: divergence-table
-  title: 分歧记录：手稿、导读与代码
-  en: 'The divergence log: manuscript, expositions and code'
+  title: 分歧表：文本、代码与本书
+  en: 'Divergences: the texts, the code and the book'
   layer: part-appendix
-  kind: result
+  kind: background
   status: statement
-  summary: 证明路线六批写作中记录的手稿、公开重构与代码之间的全部分歧：第 1–5 批 74 条，第 6 批目前 6 条。每条记录位置、所依据的声明、发现者、是否在代码中核对、按代码的结论，以及手稿是否已改与所在提交；前 74 条中手稿按 69 条改正，第 3 批第 5 条（伙伴映射）已撤回，第 6 批尚未改。在路线上与否的结论都是按名字追踪调用者，不是算出的依赖闭包。
-  deps: [no-human-proof, mainline-text, three-editions]
-  sources: [本书各批审查报告（第 1–5b 批）, 本书手稿的提交, Adriazola 2026 (4.15), Adriazola 2026 引理 8.5]
-  plan: B12 重写（附录 C）：新的分歧表：文本与代码不一致处。正文暂为原始路线的旧文。
+  summary: 文本与所钉代码说法不同、或本书不跟随文本的 29 处（主线文本 19 处，首读提纲 4 处，习题讲义 1 处，详细讲解 5 处），每处写明文本的说法、代码或本书的说法、后果与本书讲它的页，出处列出对照的声明；其中有目标空间并不是定的、“完整证明第二部分”不成立、\(m\) 约为 \(\sqrt x\) 的理由推不出 \(\sqrt x\)、提纲把辅助形式的 \(m^2\) 次转向说成链的分解，以及详细讲解中没有代码支持的更强的界。
+  deps: [mainline-text]
+  sources: [Liu, Rubinstein 提纲, Nelson 习题, Li 讲解, repo-grh-lean]
+  liu: §1.3–1.4、§2.2–2.7、§8.5、§9.2–9.4、§17、§21、§22.2、§36、§40、§45、附录 B、C、E
 - id: comparison-texts
   title: 对照文本
   en: The comparison texts
   layer: part-appendix
   kind: background
   status: statement
-  summary: Rubinstein、Nelson、Li 各自覆盖什么、错在哪里；不采用的几份。
-  deps: []
-  sources: [Rubinstein 提纲, Nelson 习题, Li 讲解]
-  plan: Rubinstein、Nelson、Li 各自覆盖什么、错在哪里；不采用的几份。B12 写出。
+  summary: 三份讲同一份代码的对照文本各覆盖什么、与所钉代码的关系与分歧：首读提纲的约化与主不等式推导各步完整，宜作首读；习题讲义的陈述最贴代码，有玩具模型与照录未证的输入清单；详细讲解是改了参数的另一条推导，更强的界没有代码支持，但它对代码的引用全部准确，可作按主题的索引；原始归档的重构只用于原始路线。
+  deps: [mainline-text, divergence-table]
+  sources: [Rubinstein 提纲, Nelson 习题, Li 讲解, Adriazola, Liu]
 - id: original-route
   title: 原始路线
   en: The original route
@@ -4664,7 +4662,7 @@ aliases:
   assembly-theorem: original-route
   attribution-citation: library-conventions
   autoinformalisation: three-editions
-  automorphic-l-functions: regular-algebraic-representations
+  automorphic-l-functions: galois-reps-automorphic
   automorphy-lifting: r-equals-t
   averaged-inequality: main-inequality
   bad-places-r1-r2: conjugate-self-dual
@@ -4718,7 +4716,7 @@ aliases:
   cm-abelian-varieties: abelian-varieties
   cm-point-theta-kernels: definite-theta-kernels
   cm-types: cm-fields
-  cohomological-representations: regular-algebraic-representations
+  cohomological-representations: galois-reps-automorphic
   column-chain: lift-chain
   column-chain-abstract: lift-chain
   community-repo-version: '#/provenance'
@@ -4730,7 +4728,7 @@ aliases:
   constant-four: one-sided-criterion
   construction-of-h: original-route
   contemporaneous-attempt: three-editions
-  control-theorems: zp-extensions
+  control-theorems: euler-systems
   core-hypotheses: one-sided-bound
   core-inequality: main-inequality
   coset-means-g-psi: main-inequality
@@ -4758,7 +4756,7 @@ aliases:
   cyclotomic-character-tate-twists: continuous-group-cohomology
   cyclotomic-datum: odd-class-bound
   cyclotomic-level: one-sided-criterion
-  cyclotomic-units: vandiver-conjecture
+  cyclotomic-units: tate-shafarevich-groups
   data-completion-scrutiny: original-route
   dead-alternative-route: original-route
   dead-code: three-editions
@@ -4826,6 +4824,7 @@ aliases:
   ferrero-washington: cyclotomic-class-groups-plus-minus
   field-e-places: sizes-of-data
   filling-the-list: original-route
+  final-statement-critical-line-primitive: final-statement-critical-line-all
   final-statement-rh-expanded: final-statement-rh
   final-wrappers: original-route
   finite-group-characters: depth-zero-supercuspidals
@@ -4857,7 +4856,7 @@ aliases:
   gelfond-schnirelman-method: chebyshev-erdos-divisibility
   generalised-bernoulli: bernoulli-numbers
   generating-conditions: original-route
-  generic-representations: zelevinsky-segments
+  generic-representations: local-langlands-gln
   geometric-statement-geo: shimura-in-lib
   global-euler-characteristic: poitou-tate-duality
   global-langlands-reciprocity: galois-reps-automorphic
@@ -4875,7 +4874,7 @@ aliases:
   gsp4-automorphy-sp4: original-route
   gsp4-galois-representations: residually-reducible-automorphy
   harder-narasimhan-filtration: bost-slope-inequality
-  harish-chandra-finiteness: regular-algebraic-representations
+  harish-chandra-finiteness: galois-reps-automorphic
   harish-chandra-modules: discrete-series
   hasse-minkowski: hermitian-forms-local-global
   hasse-norm-theorem: hermitian-forms-local-global
@@ -4928,14 +4927,14 @@ aliases:
   irreducibility-link: green-characters
   isobaric-base-change-bc: base-change-unitary-gl
   isobaric-bc-datum: base-change-unitary-gl
-  isobaric-representations: regular-algebraic-representations
+  isobaric-representations: galois-reps-automorphic
   iterated-lift-in-ranks: weights-and-parameters
   iterated-lifts-multiplicity-idea: argument-architecture
   iwahori-borel-casselman: local-gl-in-lib
   iwasawa-bound-a: original-route
-  iwasawa-invariants: zp-extensions
+  iwasawa-invariants: euler-systems
   iwasawa-main-conjecture: euler-systems
-  iwasawa-modules: zp-extensions
+  iwasawa-modules: euler-systems
   jacobi-sums-over-primes: polya-vinogradov
   jet-size: total-remainder
   joint-statement: community-checks
@@ -4949,7 +4948,7 @@ aliases:
   kept-and-bounded-characters: original-route
   kept-bounded-characters: original-route
   kernel-soundness-bugs: community-checks
-  kida-formula: zp-extensions
+  kida-formula: euler-systems
   kits-and-family-assembly: original-route
   kronecker-weber: cyclotomic-fields
   kubota-leopoldt: bernoulli-numbers
@@ -4959,7 +4958,7 @@ aliases:
   lambda-smoothing-idea: argument-architecture
   landau-entire-lemma: one-sided-criterion
   landau-lemma-laplace: one-sided-criterion
-  langlands-classification-gln: zelevinsky-segments
+  langlands-classification-gln: local-langlands-gln
   langlands-functoriality: base-change-unitary-gl
   large-sieve: quadratic-twist-families
   lattice-datum: main-inequality
@@ -5034,8 +5033,8 @@ aliases:
   lit-galois-orbit-singular-moduli: lit-main-theorem-cm-j
   lit-galois-reps-polarised: lit-galois-reps-polarised-pairs
   lit-gelfand-kazhdan: adelic-in-lib
-  lit-generic-unitary-dual: lit-unitary-products-irreducible
-  lit-generic-unlinked: zelevinsky-segments
+  lit-generic-unitary-dual: smooth-representations
+  lit-generic-unlinked: local-langlands-gln
   lit-geometric-lemma: local-gl-in-lib
   lit-geometric-lemma-filtration: local-gl-in-lib
   lit-global-euler-characteristic: lit-poitou-tate-normalised
@@ -5048,7 +5047,7 @@ aliases:
   lit-green-series: green-characters
   lit-greenberg-wiles: lit-poitou-tate-normalised
   lit-grothendieck-messing: lit-grothendieck-deformation
-  lit-grothendieck-ring-segments: zelevinsky-segments
+  lit-grothendieck-ring-segments: local-langlands-gln
   lit-harish-chandra-analyticity: discrete-series
   lit-harish-chandra-finiteness-uv: lit-rapid-decay-cusp-forms
   lit-harish-chandra-modules: discrete-series
@@ -5072,8 +5071,8 @@ aliases:
   lit-kudla-splitting: lit-metaplectic-representation
   lit-l2-extension: original-route
   lit-landherr-theorem: lit-hermitian-hasse-principle
-  lit-langlands-exhaustion: zelevinsky-segments
-  lit-langlands-multisegments: zelevinsky-segments
+  lit-langlands-exhaustion: local-langlands-gln
+  lit-langlands-multisegments: local-langlands-gln
   lit-lie-algebra-seminegativity: shimura-in-lib
   lit-lifting-abelian-schemes: lit-grothendieck-deformation
   lit-linnik-theorem: lit-chebotarev-degree-one
@@ -5106,7 +5105,7 @@ aliases:
   lit-principalisation-snc: original-route
   lit-prismatic-dieudonne: lit-de-rham-pst
   lit-quadratic-class-field-theory: lit-global-artin-reciprocity
-  lit-radford-theorem: zelevinsky-segments
+  lit-radford-theorem: local-langlands-gln
   lit-rallis-inner-product: lit-siegel-weil-convergent
   lit-ray-class-characters-galois: lit-global-artin-reciprocity
   lit-ray-class-field: lit-global-artin-reciprocity
@@ -5116,7 +5115,7 @@ aliases:
   lit-regular-algebraic-purity: lit-galois-reps-polarised-pairs
   lit-resolution-char-zero: original-route
   lit-schur-orthogonality: discrete-series
-  lit-segment-representations: zelevinsky-segments
+  lit-segment-representations: local-langlands-gln
   lit-semi-abelian-extension: shimura-in-lib
   lit-semistable-reduction: shimura-in-lib
   lit-siegel-eisenstein-continuation: lit-siegel-weil-convergent
@@ -5128,22 +5127,23 @@ aliases:
   lit-siegel-weil-schrodinger: lit-siegel-weil-convergent
   lit-siegel-weil-weil-range: lit-siegel-weil-convergent
   lit-sobolev-decay-cusp-forms: lit-rapid-decay-cusp-forms
-  lit-square-integrable-segment: zelevinsky-segments
-  lit-square-integrable-segments: zelevinsky-segments
-  lit-standard-cosocle: zelevinsky-segments
+  lit-square-integrable-segment: local-langlands-gln
+  lit-square-integrable-segments: local-langlands-gln
+  lit-standard-cosocle: local-langlands-gln
   lit-stone-von-neumann: lit-metaplectic-representation
   lit-strong-approximation: adelic-in-lib
-  lit-tempered-representations: lit-unitary-products-irreducible
+  lit-tempered-representations: smooth-representations
   lit-theta-integral-convergence: lit-siegel-weil-convergent
   lit-theta-integrals-local-matching: lit-siegel-weil-convergent
   lit-theta-rational-invariance: lit-metaplectic-representation
   lit-toroidal-charts-fans: shimura-in-lib
   lit-toroidal-compactification: shimura-in-lib
   lit-torsion-abelian-varieties: lit-grothendieck-deformation
-  lit-totally-disjoint-products: zelevinsky-segments
+  lit-totally-disjoint-products: local-langlands-gln
   lit-uniform-decay-cusp-forms: lit-rapid-decay-cusp-forms
   lit-unitary-admissible: adelic-in-lib
-  lit-unlinked-products: zelevinsky-segments
+  lit-unitary-products-irreducible: smooth-representations
+  lit-unlinked-products: local-langlands-gln
   lit-unramified-doubling-integral: lit-siegel-weil-convergent
   lit-unramified-orthogonality: lit-poitou-tate-normalised
   lit-volume-lower-bound: original-route
@@ -5152,7 +5152,7 @@ aliases:
   lit-weil-datum-unitary: lit-metaplectic-representation
   lit-weyl-branching: green-characters
   lit-zarhin-trick: shimura-in-lib
-  lit-zelevinsky-polynomial-ring: zelevinsky-segments
+  lit-zelevinsky-polynomial-ring: local-langlands-gln
   literature-bundles: library-conventions
   literature-final-implication: library-conventions
   literature-module: library-conventions
@@ -5182,6 +5182,7 @@ aliases:
   main-term-fourier-side: main-inequality
   main-theorem-analytic: one-sided-bound
   master-hypothesis-list: original-route
+  mathlib-riemann-hypothesis: final-statement-rh
   mean-square-bound: choice-of-d
   mean-square-prime-family: choice-of-d
   mellin-transform-chebyshev: one-sided-criterion
@@ -5193,7 +5194,7 @@ aliases:
   mirabolic-kirillov: green-characters
   model-data-satisfiability: original-route
   monoculture-concern: community-checks
-  multiplicity-one: regular-algebraic-representations
+  multiplicity-one: galois-reps-automorphic
   multiset-zero-free-lemma: one-sided-criterion
   nadel-vanishing: original-route
   near-orthogonality-theorem-s: near-isometry
@@ -5276,7 +5277,7 @@ aliases:
   rank-n-literature-hypothesis: original-route
   rank-scale-relation: sizes-of-data
   rank-vector: sizes-of-data
-  rankin-selberg-local-factors: zelevinsky-segments
+  rankin-selberg-local-factors: local-langlands-gln
   ray-class-fields: global-class-field-theory
   ray-class-group: adeles-ideles
   real-box-thin-scale: choice-of-d
@@ -5285,6 +5286,7 @@ aliases:
   reduction-to-cyclotomic-levels: one-sided-bound
   reduction-zf-q: one-sided-bound
   reflexive-mutual-inductive: community-checks
+  regular-algebraic-representations: galois-reps-automorphic
   relative-trace-formula: pretrace-formula
   relative-trace-formula-idea: near-isometry
   residual-representations: l-adic-galois-representations
@@ -5336,8 +5338,8 @@ aliases:
   soule-finiteness: original-route
   source-archive: '#/provenance'
   sparse-places: existence-of-data
-  speh-representations: zelevinsky-segments
-  square-integrable-tempered: zelevinsky-segments
+  speh-representations: local-langlands-gln
+  square-integrable-tempered: local-langlands-gln
   squeezed-determinant-idea: gram-determinant-squeeze
   stable-cohomology-arithmetic-groups: original-route
   stage-one-prime-q: original-route
@@ -5397,7 +5399,7 @@ aliases:
   uniformity-of-r0: original-route
   unimodular-lattices: hermitian-lattices
   uniqueness-on-good: local-langlands-gln
-  unitary-dual-tadic: lit-unitary-products-irreducible
+  unitary-dual-tadic: smooth-representations
   unitary-group-hypotheses: original-route
   unitary-groups: hermitian-spaces
   unitary-shimura-varieties: shimura-varieties
@@ -5409,6 +5411,7 @@ aliases:
   v-from-k-w-m-counts: original-route
   v-from-lg: odd-class-bound
   valuation-estimate-inert: derivative-count
+  vandiver-conjecture: tate-shafarevich-groups
   vandiver-weakening-idea: argument-architecture
   vector-bundles-on-curves: hermitian-lattices
   verification-plan: divergence-table
@@ -5442,8 +5445,10 @@ aliases:
   wording-differences: community-checks
   words-and-codes: weights-and-parameters
   zarhin-trick: shimura-in-lib
+  zelevinsky-segments: local-langlands-gln
   zelevinsky-to-wd: local-langlands-gln
   zero-density-box: choice-of-d
   zero-freeness-notions: one-sided-bound
   zf-implies-zf-star: endgame-reduction
   zf-statement: endgame-reduction
+  zp-extensions: euler-systems

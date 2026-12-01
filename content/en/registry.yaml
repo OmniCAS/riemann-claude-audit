@@ -6,7 +6,7 @@
 layers:
   part-guide:
     title: Guide
-    summary: What the Riemann Hypothesis says, how the book is organised and how to read it
+    summary: What the Riemann Hypothesis says, how the book is organised and how to read it.
   part-prelim:
     title: Preliminaries
     summary: Tools from complex analysis and integral transforms.
@@ -42,7 +42,7 @@ layers:
     summary: 'The sixteen topic folders of the code''s background library in twelve chapters: each gives the statements, their sources, and the form the code uses.'
   part-formalization:
     title: This formalisation
-    summary: This formalisation and the community's checks; the five final statements; two editions and the original route; the least one needs to read a Lean statement.
+    summary: This formalisation and the community's checks; the five final statements; versions and pins; the least one needs to read a Lean statement.
   part-appendix:
     title: Appendices
     summary: Symbols and Lean names; statements and declarations; the texts compared and where they differ; the original route.
@@ -70,124 +70,89 @@ statuses:
 targets:
   final-statement-rh: 'Final statement: the Riemann Hypothesis (Mathlib''s RiemannHypothesis)'
   final-statement-nonvanishing: 'Final statement: \(L(s,\chi)\ne0\) for \(\operatorname{Re} s>1/2\)'
-  final-statement-critical-line-all: 'Final statement: the critical line for all Dirichlet characters'
-  final-statement-critical-line-primitive: 'Final statement: the critical line for primitive characters'
+  final-statement-critical-line-all: 'Final statements: the critical line (all characters and primitive characters)'
   one-sided-criterion: 'The one-sided criterion: an upper bound for the prime remainder excludes zeros'
   main-inequality: The main inequality \(m\cdot\mathrm{rem}\le f\,a\log^5 b\)
-  one-sided-bound: The one-sided bound \(R_{q_0}(x)\le C\,x^{-1/2+6\varepsilon}\)
+  one-sided-bound: The one-sided bound \(R_{q_0}(x)\le C\,x^{-1/2+6\eta}\)
 concepts:
   guide-what-is-rh:
     summary: The Riemann Hypothesis asserts that the non-trivial zeros of the zeta function all lie on the line \(\operatorname{Re}s=\tfrac12\); it is equivalent to the error in counting primes being \(O(\sqrt x\log x)\), and is the central problem of analytic number theory.
   guide-book-plan:
-    summary: The book first covers the preliminaries and the problem itself, then follows the proof route chapter by chapter up to the assembly, and ends with the statements of the 2026 Lean proof and the state of its verification; the appendices hold comparisons, anchors and the details of verification.
+    summary: The book first covers the preliminaries and the problem itself, then the main line in the order of the structure of the proof, then the known results of the background library and this formalisation; the appendices hold the symbols, the table matching statements with the code, the comparison of the expository texts and the original route.
   guide-how-to-read:
-    summary: 'Reading paths for readers of different backgrounds, and the status conventions used throughout: which results are classical theorems, which have only third-party machine checks, and which exist only as written reconstructions.'
+    summary: 'Three reading paths for readers of different backgrounds, and the seven status labels in page headers: they say how far the book explains the mathematics of each page, not whether anything was machine-checked.'
   mellin-transform:
     summary: The Mellin transform \(\int_0^{\infty} f(y)y^{s-1}dy\) turns multiplicative convolution into a product, and a Dirichlet series is the Mellin transform of a step function.
-    plan: Define the Mellin transform and its inversion, compute \(\int_1^{\infty}\) \((y/n - 1)_+ y^{-s-1}\) dy \(= n^{-s}/(s(s - 1))\), and explain the Mellin transform formula for \(G_{\chi}\).
   laplace-transform:
     summary: The Laplace transform \(\int_0^{\infty} g(u)e^{-su}du\) is the form taken by the Mellin transform under \(y=e^u\), and its singularities determine the growth of g.
-    plan: Define the Laplace transform, its abscissa of convergence and analyticity, and explain how the development writes the window problem as a pole problem for a Laplace transform in the logarithmic variable.
   perron-formula:
     summary: Perron's formula \(\frac1{2\pi i}\int_{(c)}F(s)x^s\,\frac{ds}{s}\) writes the partial sums of the coefficients of a Dirichlet series as a vertical-line integral, with an explicit error in its truncated form.
-    plan: State the truncated Perron formula, compare the smoothed version with kernel 1/(s(s \(- 1\))), and explain how each is used in the development.
   contour-shift-residues:
     summary: Shifting the vertical-line integral to the left past the poles, the residues give the main terms (such as \(x \log x-(1+\gamma)x\) and the terms from the zeros) and the remaining integral gives the error.
-    plan: Demonstrate contour shifting on \(S_{\zeta}(x)\), compute the residue at the double pole \(s = 1\), and show that this is exactly what \(G_{\zeta}\) subtracts.
   identity-theorem-isolated-zeros:
     summary: The zeros of a holomorphic function that is not identically zero are isolated and of finite order, and at a zero \(f'/f\) has a simple pole whose residue equals the order.
-    plan: State the identity theorem and orders of zeros, and explain how the development uses it to show that residues in the pole data are positive.
   cauchy-estimates:
     summary: For a bounded holomorphic function on a disc, the Taylor coefficients satisfy \(|f^{(k)}(z)/k!|\le M r^{-k}\), which can be used to control the tail of the Taylor series.
-    plan: State Cauchy's estimates and explain how they replace the monotone convergence argument in the windowed Landau theorem.
   landau-nonnegative-coefficients:
     summary: If the coefficients of a Dirichlet series (or Mellin integral) are non-negative, the real point on its abscissa of convergence must be a singularity, so a one-sided bound already yields a zero-free region.
-    plan: State Landau's theorem with the proof via non-negative Taylor coefficients, show how it turns “\(G \le Cx^{\theta}\)” into “no zeros in \(\operatorname{Re} s > \theta\)”, and why the windowed case needs a different argument.
   borel-caratheodory:
     summary: The modulus of a holomorphic function on a disc is controlled by an upper bound for its real part, a common tool for estimating \(L'/L\) inside the zero-free region.
-    plan: State the lemma and its corollary (local estimates for logarithmic derivatives), and explain its role in estimating \(L'/L\) inside the box.
   dirichlet-series:
     summary: A series of the form \(\sum a_n n^{-s}\), absolutely convergent in some right half-plane and defining a holomorphic function there; it is the starting point of \(\zeta\) and of every L-function.
-    plan: Define the abscissae of convergence and absolute convergence, give the examples with coefficients 1, \(\chi(n)\) and \(\Lambda(n)\), and explain that products of Dirichlet series correspond to Dirichlet convolution.
   riemann-zeta-function:
     summary: \(\zeta(s)\) is defined by \(\sum n^{-s}\) for \(\operatorname{Re} s > 1\) and continues to a function on \(\mathbb{C}\) that is holomorphic except for a simple pole at \(s=1\).
-    plan: Give the definition and continuation of \(\zeta\) (via the Hurwitz zeta function or theta functions), the simple pole at \(s = 1\) with residue 1, and explain that Mathlib's riemannZeta takes the conventional value \((\gamma - \log 4\pi)/2\) at \(s = 1\).
   euler-product:
     summary: For \(\operatorname{Re} s > 1, \zeta(s)=\prod_p (1-p^{-s})^{-1}\), obtained from the fundamental theorem of arithmetic, which shows that \(\zeta\) has no zeros in this half-plane.
-    plan: Prove the Euler product, show how it gives non-vanishing for \(\operatorname{Re} s > 1\), and lead to the Euler products of Dirichlet L-functions and the extra Euler factors of imprimitive characters.
   analytic-continuation:
     summary: A holomorphic function has at most one holomorphic continuation to a larger connected region, and the "values" of \(\zeta\) and of L-functions outside the domain of convergence are always understood via continuation.
-    plan: Use the identity theorem to explain uniqueness of continuation, illustrate with \(\zeta\) what a value outside the series region means, and point to the formal convention of assigning a value at a pole.
   gamma-function:
     summary: \(\Gamma(s)\) is the meromorphic continuation of the factorial, with simple poles at the non-positive integers and no zeros anywhere; \(\Gamma_{\mathbb{R}}(s)=\pi^{-s/2}\Gamma(s/2)\) is the archimedean factor of \(\zeta\).
-    plan: List the poles of \(\Gamma\), its lack of zeros, the reflection and duplication formulas, and explain that \(\Gamma_{\mathbb{R}}\) has poles at \(s = -2n\) and how Mathlib's convention (M4) of the value 0 at poles is used in the endgame.
   dirichlet-theta-series:
     summary: For a non-principal character \(\chi\) of parity \(j\), \(\theta_\chi(u)=u^{1/2}\sum\chi(n)(nu)^je^{-\pi n^2u^2}\) satisfies Riemann's formula \(\int_0^\infty\theta_\chi(u)u^{s-1/2}du/u=\Gamma_j(s)L(s,\chi)\) on \(\operatorname{Re}s>0\); for primitive \(\chi\) it has the transformation \(|\theta_\chi(1/(qt))|=|\theta_\chi(t)|\) in absolute value and the fold \(\int_0^\infty=2\int_{q^{-1/2}}^\infty\); fully proved by Poisson summation.
   functional-equation-zeta:
     summary: \(\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\zeta(s)\), or equivalently the completed zeta function satisfies \(\Lambda(1-s)=\Lambda(s)\).
-    plan: Prove the functional equation by Poisson summation for the theta function, give the symmetric and asymmetric forms (M1), (M3), and explain how the endgame uses it to reflect zeros from the left half-plane to the right.
   completed-zeta:
     summary: \(\Lambda(s)=\Gamma_{\mathbb{R}}(s)\zeta(s)\) has simple poles at \(s=0,1\) and satisfies \(\Lambda(1-s)=\Lambda(s)\); its zeros are exactly the non-trivial zeros of \(\zeta\).
-    plan: Give the definition, poles and symmetry of \(\Lambda\), and the condition \(s \ne 0\) for \(\zeta(s) = \Lambda(s)/\Gamma_{\mathbb{R}}(s)\).
   trivial-zeros:
     summary: \(\zeta\) vanishes at \(s=-2,-4,-6,\dots\), and these zeros come from the poles of the \(\Gamma\) factor; the final statement (S1) excludes them.
-    plan: Derive the trivial zeros from the functional equation, note that \(s = 0\) is not a zero \((\zeta(0) = -1/2)\), and compare with the clause “s is not \(-2(n+1)\)” of (S1).
   euler-mascheroni-constant:
-    summary: \(\zeta(s)=1/(s-1)+\gamma+O(s-1)\), where \(\gamma\) is the Euler–Mascheroni constant; this is the source of the \((1+\gamma)x\) term in the smoothed Chebyshev function.
-    plan: Derive the Laurent expansion of \(\zeta\) at \(s = 1\), show that \((s - 1)\zeta(s)\) is regular at 1 with derivative \(\gamma\), and explain the role of this fact in normalising the smoothed Chebyshev functions.
+    summary: \(\zeta(s)=1/(s-1)+\gamma+O(s-1)\), where \(\gamma\) is the Euler–Mascheroni constant; it enters the constant \(c_1=-1-\gamma+\frac{L'}{L}(1,\chi_d)\) of the prime remainder \(R_1\) and the CM period \(\Omega\), and the two occurrences of \(c_1\) cancel exactly.
   hurwitz-zeta:
     summary: \(\zeta(a,s)=\sum_{n\ge0}(n+a)^{-s}\), and \(L(s,\chi)\) can be written as \(N^{-s}\sum_j \chi(j)\zeta(j/N,s)\); this is exactly how Mathlib defines the continuation of Dirichlet L-functions.
-    plan: Define the Hurwitz zeta function and its continuation, and explain how \(L(s,\chi)\) is built from it and the conjugation relation \(L(\bar{s}, \bar{\chi})\) = conj L(s, \(\chi\)).
   hadamard-product:
     summary: The completed zeta function and the completed L-functions are entire functions of order one and can be written as products over their zeros, so that \(L'/L\) has a partial-fraction expansion over the zeros.
-    plan: State the product expansions of \(\xi(s)\) and \(\xi(s,\chi)\), derive the partial-fraction formula for \(L'/L\), and prepare the explicit formula and bounds for \(L'/L(1,\chi)\).
   critical-strip-line:
     summary: The non-trivial zeros all lie in the critical strip \(0 < \operatorname{Re} s < 1\) and are distributed symmetrically about the critical line \(\operatorname{Re} s=1/2\) and about the real axis.
-    plan: Explain where the symmetry of zeros comes from (functional equation and conjugation), picture the critical strip, and explain why “no zeros in \(\operatorname{Re} s > 1/2\)” is already equivalent to RH.
   zeta-nonvanishing-re-one:
-    summary: \(\zeta(s)\ne0\) holds for all \(\operatorname{Re} s \ge 1\) (\(s=1\) being a pole); this is the key input to the prime number theorem and also the standard fact (M2) in the final deduction.
-    plan: Give the classical proof via \(3 +\) 4cos \(\theta + \cos 2\theta \ge 0\), and note that in the formalisation it is supplied by Mathlib and used in the argument of “RH by a second route”.
+    summary: \(\zeta(s)\ne0\) for all \(\operatorname{Re}s\ge1\) (\(s=1\) being a pole); this is the key input to the prime number theorem, and its Dirichlet version makes the function \(G_q\) of the one-sided criterion holomorphic on \(\operatorname{Re}s\ge1\).
   riemann-hypothesis:
-    summary: The Riemann Hypothesis asserts that every non-trivial zero of \(\zeta\) satisfies \(\operatorname{Re} s=1/2\); the development discussed on this book claims to prove it; its final theorem has third-party machine checks only, and there is no human-reviewed complete written proof.
-    plan: State RH precisely with several equivalent forms (the half-plane form, the prime error term form), explain that it is an open problem, and point to the formal statement (S1) of Part I.
+    summary: The Riemann Hypothesis asserts that every non-trivial zero of \(\zeta\) satisfies \(\operatorname{Re}s=\tfrac12\); a Lean formalisation of 2026 claims to prove it, and while the formalisation has passed machine checks made by others, its mathematical argument has as yet no peer-reviewed written proof.
   zero-counting-riemann-von-mangoldt:
     summary: The number of non-trivial zeros with imaginary part in (0,T] is \((T/2\pi)\log(T/2\pi)-T/2\pi+O(\log T)\).
-    plan: State the Riemann–von Mangoldt formula, sketch the argument principle proof, and explain why the density of zeros is logarithmic.
   hardy-z-function:
     summary: \(Z(t)=e^{i\vartheta(t)}\zeta(\tfrac12+it)\) is real for real \(t\) and \(|Z(t)|=|\zeta(\tfrac12+it)|\); its sign changes are the zeros on the critical line, the basic tool of numerical verification and of Hardy's theorem.
   von-mangoldt-function:
     summary: \(\Lambda(n)\) takes the value \(\log p\) when \(n=p^k\) and 0 otherwise, satisfies \(\sum_{d|n}\Lambda(d)=\log n\), and is the natural weight for counting primes.
-    plan: Define \(\Lambda\) and prove \(\Lambda\) * \(1 = \log\), and explain why it suits analytic methods better than the indicator of primes.
   chebyshev-functions:
     summary: \(\psi(x)=\sum_{n\le x}\Lambda(n)\) and \(\theta(x)=\sum_{p\le x}\log p\) are weighted forms of prime counting, and the prime number theorem is equivalent to \(\psi(x)\sim x\).
-    plan: Define \(\psi\) and \(\theta\), give Chebyshev's upper and lower bounds and the passage to \(\pi(x)\), and state the error-term form of RH.
   partial-summation:
     summary: Partial summation turns a weighted sum \(\sum a_nf(n)\) into an integral of \(A(x)=\sum_{n\le x}a_n\), and is the basic tool for converting between different smooth weights.
-    plan: Give Abel's summation formula and demonstrate the derivation of identities such as \(G_{\chi}(y) = -y\int_y^{\infty} \psi(u,\chi)u^{-2}\) du.
   mertens-estimates:
     summary: \(\sum_{p\le x}\log p/p=\log x+O(1)\) and \(\sum_{p\le x}1/p=\log \log x+M+o(1)\) are the elementary upper bounds for sums over primes.
-    plan: State Mertens' three estimates with elementary proofs, and indicate where the development uses them when choosing the auxiliary prime pair.
   log-derivative-l:
     summary: For \(\operatorname{Re} s > 1\) one has \(-\zeta'/\zeta(s)=\sum\Lambda(n)n^{-s}\) and \(-L'/L(s,\chi)=\sum\Lambda(n)\chi(n)n^{-s}\), which connect sums over primes with the zeros of L-functions.
-    plan: Take logarithmic derivatives of Euler products, and show that zeros give poles of \(-L'/L\) with residue equal to the order, the core mechanism of the windowed Landau criterion.
   smoothed-prime-sums:
-    summary: Using smooth functions such as the weight \((x/n-1)_+\) in place of sharp truncation, the corresponding Mellin kernel is \(x^s/(s(s-1))\), which makes the sum over zeros absolutely convergent and the error easy to control.
-    plan: Compare sharp sums, Cesàro/Riesz means and the weight \((x/n - 1)_+\), compute its Mellin kernel, and point out that the function written in item 5 of the announcement's timeline is exactly the development's \(G_{\zeta}\).
+    summary: Using smooth weights such as \((x/n-1)_+\) in place of sharp truncation gives the Mellin kernel \(x^s/(s(s-1))\), an absolutely convergent sum over zeros, and positive terms at real zeros; the prime remainder \(R_q\) uses exactly this weight.
   explicit-formula:
     summary: The explicit formula writes \(\psi(x)\) as \(x-\sum_{\rho}x^{\rho}/\rho+(\text{lower-order terms})\), that is, a sum over primes equals the main term minus an oscillating sum over the non-trivial zeros.
-    plan: Derive the explicit formula for \(\psi(x)\) and its smoothed version, show the form \(G_{\zeta}(x) = -\sum_{\rho} x^{\rho}/(\rho(\rho-1)) + O(1)\), and point out that the development proves no explicit formula, only the Mellin identity it needs.
   prime-number-theorem:
     summary: \(\pi(x)\sim x/\log x\), or equivalently \(\psi(x)\sim x\); with the de la Vallée Poussin error term, \(\psi(x)=x+O(x e^{-c\sqrt{\log x}})\).
-    plan: State the prime number theorem with the classical error term, sketch the complex-analytic proof, and explain how the error term is governed by the zero-free region.
   guinand-weil-explicit-formula:
     summary: For a general test function f, \(\sum_{\rho} \hat{f}(\rho)\) equals a sum over primes plus an archimedean term; it is the symmetric form that links positivity questions with the zeros.
-    plan: State the explicit formula in Weil's form with its class of test functions, and explain the announcement's remark that “Guinand–Weil had the sign” and its variance test-function trick.
   rh-and-prime-error:
     summary: RH is equivalent to \(\psi(x)=x+O(x^{1/2+\varepsilon})\), and GRH for \(\chi\) is equivalent to \(\psi(x,\chi)=O(x^{1/2+\varepsilon})\); a one-sided bound already suffices, by a Landau-type argument, to deduce the zero-free region.
-    plan: Prove that RH gives a square-root error and conversely that an error bound gives a zero-free region, stressing that the converse needs only a one-sided bound, the entry point of the analytic frame of Part I.
   schoenfeld-bounds:
-    summary: Under RH, \(|\psi(x)-x|<\sqrt{x} \log ^{2}x/(8\pi) (x\ge73.2)\) and \(|\pi(x)-li(x)|<\sqrt{x} \log x/(8\pi) (x\ge2657)\); these constants do not depend on any proof of RH.
-    plan: State Schoenfeld's bounds, and explain the suggestion in the discussion to use them as an “obviously equivalent” corollary for checking the statement.
+    summary: 'Under RH, \(|\psi(x)-x|<\sqrt x\log^2x/(8\pi)\) for \(x\ge73.2\) and \(|\pi(x)-\operatorname{li}(x)|<\sqrt x\log x/(8\pi)\) for \(x\ge2657\): explicit bounds for the error in counting primes under the Riemann Hypothesis.'
   lindelof-hypothesis:
     summary: The Lindelöf hypothesis asserts \(\zeta(\tfrac12+it)\ll|t|^{\varepsilon}\) for every \(\varepsilon>0\); it follows from the Riemann Hypothesis and is equivalent to a certain uniformity in the distribution of zeros in the strip.
   robin-criterion:
@@ -198,133 +163,114 @@ concepts:
     summary: The Riemann Hypothesis is equivalent to the constant function 1 being approximable in \(L^2(0,1)\) by functions of the form \(\sum c_k\{\theta_k/x\}\); this turns the conjecture into a completeness question in functional analysis.
   weil-positivity-criterion:
     summary: RH is equivalent to the Weil functional in the explicit formula being non-negative on every test function of the form f*f̃, that is, \(W(f*\tilde{f})\ge0\).
-    plan: State Weil's criterion and explain why positivity is equivalent to RH, and compare with items 4 and 6 of the announcement's timeline (“\(W(1_S) \ge 0\) via a determinant”, not verified here).
   zero-free-region-zeta:
     summary: There is \(c>0\) such that \(\zeta(\sigma+it)\ne0\) for \(\sigma\ge1-c/\log(|t|+2)\); this is the source of the error term in the prime number theorem.
-    plan: Give de la Vallée Poussin's proof (the \(3 +\) 4cos \(+ \cos 2\) inequality and the partial fractions of \(L'/L\)), and explain the constant and the shape.
   zero-density-estimates:
     summary: Writing \(N(\sigma,T,\chi)\) for the number of zeros with Re \(\rho\ge\sigma\), zero-density estimates give \(\sum_{\chi} N(\sigma,T,\chi)\ll(qT)^{c(1-\sigma)+\varepsilon}\) when summing over \(\chi\), showing that zeros close to 1 are very rare.
-    plan: State the classical zero-density theorems (Montgomery, Huxley, Jutila), explain that the “box” zero density of the development (in the auxiliary-prime part) is a deliberately crude \(Q^{1/4}\) form, proved from a mollifier and a duality inequality.
+    plan: State the classical zero-density theorems, and explain that the route needs a density bound of another kind, for the quadratic twists of the characters of one modulus in a bounded box as the prime \(d\) varies.
   log-free-zero-density:
     summary: The log-free zero-density estimate \(\sum_{q\le Q}\sum_{\chi} N(\sigma,T,\chi)\ll(Q^{2}T)^{c(1-\sigma)}\) is the core of Linnik's theorem and of Gallagher-type prime number theorems.
-    plan: State the log-free form of Linnik and Gallagher, explain its relation to the large sieve, and note where a preliminary reading did not trace its formal proof.
   turan-power-sum:
     summary: Turán's power sum inequality gives a lower bound for \(\max_{k\le K}|\sum z_j^k|\), which is used to convert information about zeros into lower bounds for sums over primes, and is a tool in the proof of zero repulsion.
-    plan: State Turán's first and second main theorems, demonstrate their use in Deuring–Heilbronn repulsion, and mention the announcement's question of a Turán-type argument.
+    plan: State Turán's first and second main theorems, and demonstrate their use in log-free density estimates and in Deuring–Heilbronn repulsion.
   critical-line-zeros-proportion:
     summary: There are infinitely many zeros on the critical line (Hardy); they form a positive proportion of all zeros (Selberg), and this proportion exceeds two fifths (Levinson, Conrey and later improvements).
   numerical-verification-rh:
     summary: Counting zeros on the line by sign changes of Hardy's function and checking the total number in the strip by Turing's method, the Riemann Hypothesis has been rigorously verified to great height; such computations cannot prove the conjecture but constrain where a counterexample could be.
   dirichlet-character:
     summary: A Dirichlet character modulo N is a homomorphism \((\mathbb{Z}/N\mathbb{Z})^{\times}\to\mathbb{C}^{\times}\), extended to \(\mathbb{Z}\) by taking the value 0 at integers not coprime to N; the trivial character modulo N is denoted 1.
-    plan: Define characters and the trivial character, give examples modulo 4, 8 and quadratic characters, and explain what DirichletCharacter \(\mathbb{C}\) N means in Mathlib.
   character-orthogonality:
     summary: The characters of a finite abelian group form the dual group, and \(\sum_{\chi} \chi(a)\) and \(\sum_a \chi(a)\) take only the values 0 or the order of the group; this is the basis of every character-averaging argument.
-    plan: State both orthogonality relations and show how they pick out residue classes or subgroups from sums, the starting point of the character averaging of Part IX.
   character-order-subgroup:
     summary: The order o of a character \(\psi\) is the least positive integer with \(\psi^o=1\), \(\langle\psi\rangle\) is the cyclic group of \(o\) characters, and for \((n,N)=1\), \(\sum_{\xi\in\langle\psi\rangle}\xi(n)\in\{0,o\}\), equal to \(o\) exactly when \(\psi(n)=1\).
-    plan: Explain the order of a character, the cyclic subgroup it generates and orthogonality on it, preparing the cyclotomic level and the positive combination \(G_{\Lambda}\) of Part I.
+    plan: Explain the order of a character, the cyclic subgroup it generates and orthogonality on it, and that the real characters modulo \(M_0^k\) come from modulus \(M_0^2\).
   character-parity:
     summary: A character with \(\chi(-1)=1\) is called even and one with \(\chi(-1)=-1\) is called odd; the parity determines the \(\Gamma\) factor of the completed L-function.
-    plan: Define parity, explain its correspondence with \(\Gamma_{\mathbb{R}}(s)\) or \(\Gamma_{\mathbb{R}}(s+1)\), and its use in splitting Galois modules by sign in the Tate–Shafarevich window bound.
+    plan: Define parity, explain its correspondence with \(\Gamma_{\mathbb{R}}(s)\) or \(\Gamma_{\mathbb{R}}(s+1)\), and that the parity of a quadratic twist fixes the weight of its theta series.
   primitive-character-conductor:
     summary: Every character is induced by a unique primitive character, whose modulus is called the conductor; the conductor of a primitive character equals its modulus, and the trivial primitive character has conductor 1.
-    plan: Define the conductor and primitivity, prove existence and uniqueness of the inducing character, and explain the development's convention of recording a primitive character as a pair (N, \(\chi_{\psi}\)) and the fact (M9) that \(\chi^{-1}\) has the same conductor.
+    plan: Define the conductor and primitivity, prove existence and uniqueness of the inducing character, and give the number of primitive characters and the fact that \(\bar\chi\) has the same conductor.
   induced-character:
     summary: A character modulo M can be lifted to a character modulo N (M|N); the two agree on integers coprime to N and differ only at primes dividing N but not M.
-    plan: 'Explain the change of modulus, that lifting the trivial character gives the trivial character, and the role of this fact in “From primitive to all characters: (ZF) \(\Rightarrow\) (ZF*)”.'
+    plan: Explain the change of modulus and its properties, and where the route changes the modulus in each direction.
   legendre-jacobi-symbol:
     summary: (a/p) records whether a is a square modulo p, and the Jacobi symbol (a/n) extends it multiplicatively to odd moduli; it is the explicit formula for quadratic characters.
-    plan: Define both symbols and their computation rules, and explain that the development's twists \(\xi\cdot(\cdot/q)^i(\cdot/d)^j\) are written with Jacobi symbols.
+    plan: Define both symbols and their computation rules, and explain how \((n/d)=(-d/n^\circ)\) turns the twists into a family of Jacobi symbols.
   quadratic-character-field:
     summary: The quadratic field \(\mathbb{Q}(\sqrt{D})\) corresponds to a real primitive character \(\chi_D\) (the Kronecker symbol), and whether a prime p splits, is inert or ramifies in it is determined by \(\chi_D(p)\).
-    plan: Define the Kronecker symbol and quadratic discriminants, explain that “p is inert in \(Q(\sqrt{-d})\)” means \((p/d) = -1\), and how \(L'/L(1, \chi_{-d})\) enters the main term.
   gauss-sum:
     summary: \(\tau(\chi)=\sum_a \chi(a)e^{2\pi ia/N}\), which satisfies \(|\tau(\chi)|=\sqrt{N}\) for primitive characters and appears in the root number of the functional equation.
-    plan: Define Gauss sums and prove the absolute value formula in the primitive case, relate them to the root number \(\varepsilon(\chi)\), and mention the normalised Gauss sums of the announcement and the Gauss-sum Euler system of Kolyvagin–Rubin.
+    plan: Define Gauss sums and prove the absolute value formula in the primitive case, relate them to the root number \(\varepsilon(\chi)\), and give \(\mathbb Q(\sqrt{-d})\subset\mathbb Q(\zeta_d)\) from the quadratic Gauss sum.
   polya-vinogradov:
     summary: For a non-principal character \(\chi\) modulo \(q\) and every \(X\ge0\), \(|\sum_{1\le v\le X}\chi(v)|\le2\sqrt q(1+\log q)\) (without the factor \(2\) for primitive \(\chi\), \(q\ge2\)); fully proved from \(|\tau(\chi)|=\sqrt q\), a chord inequality for geometric sums and a Möbius sieve, it is the only character-sum bound used in the choice of \(d\).
   jacobi-sum:
     summary: \(J(\chi_1,\chi_2)=\sum_a \chi_1(a)\chi_2(1-a)\) can be expressed through Gauss sums and is a basic tool for counting over finite fields and for estimating character sums.
-    plan: Define Jacobi sums with \(J = \tau(\chi1)\tau(\chi2)/\tau(\chi1\chi2)\), and explain what the “Jacobi sums over primes” used by the development when choosing the auxiliary prime pair refer to.
+    plan: Define Jacobi sums with \(J=\tau(\chi_1)\tau(\chi_2)/\tau(\chi_1\chi_2)\), and use them to count points of curves over finite fields.
   dirichlet-l-function:
     summary: \(L(s,\chi)=\sum \chi(n)n^{-s}\) converges for \(\operatorname{Re} s > 1\); for non-trivial \(\chi\) it continues to an entire function, and for trivial \(\chi\) it has a simple pole at \(s=1\); Mathlib does not require \(\chi\) to be primitive.
-    plan: Give the definition, Euler product and continuation, stress that Mathlib's LFunction removes the Euler factors at primes dividing N for imprimitive characters, and note that L(s, 1) \(= \zeta(s)\) for modulus 1 (M5).
   l-function-imprimitive-factors:
     summary: If \(\chi\) is induced by \(\chi'\), then \(L(s,\chi)=L(s,\chi')\prod_{p|N}(1-\chi'(p)p^{-s})\), and the extra factors do not vanish for \(\operatorname{Re} s > 0\).
-    plan: Derive the relation (M6) from Euler products, and show that the extra factors vanish only on \(\operatorname{Re} s = 0\), so zeros in the critical strip are those of the primitive character.
   completed-dirichlet-l-function:
     summary: \(\Lambda(s,\chi)=\gamma_{\chi}(s)L(s,\chi)\), where \(\gamma_{\chi}(s)=\Gamma_{\mathbb{R}}(s)\) for even characters and \(\Gamma_{\mathbb{R}}(s+1)\) for odd characters; \(\gamma_{\chi}(s)\ne0\) for \(\operatorname{Re} s > 0\).
-    plan: Define the Gamma factor and the completed L-function, state the condition in (M7) for \(L = \Lambda/\gamma_{\chi}\), and “Gamma factors do not vanish on the right half-plane” (the Gamma factor does not vanish on the right half-plane).
   functional-equation-dirichlet:
     summary: For a primitive character modulo N, \(\Lambda(1-s,\chi)=\varepsilon(\chi)N^{s-1/2}\Lambda(s,\bar{\chi})\), where the root number \(\varepsilon(\chi)\) is given by a Gauss sum and has modulus 1.
-    plan: Prove the functional equation with theta functions, give the root number formula, and note that the endgame uses it only as “a zero gives a zero” (`RHAudit.prim_reflect`), never needing the root number to be non-zero or of modulus 1.
   l-nonvanishing-re-one:
     summary: For every Dirichlet character, \(L(s,\chi)\ne0\) holds for \(\operatorname{Re} s \ge 1\) (except at \(s=1\) for the trivial character), where \(L(1,\chi)\ne0\) is the heart of Dirichlet's theorem.
-    plan: Prove \(L(1,\chi) \ne 0\) (complex and real characters separately), and explain its role in making \(L'/L(1,\chi)\) meaningful in the smoothed Chebyshev functions.
+    plan: Prove \(L(1,\chi)\ne0\) (complex and real characters separately) and non-vanishing on \(\operatorname{Re}s=1\), and explain that it makes the constant \(c_q\) of the prime remainder meaningful.
   twisted-chebyshev:
     summary: \(\psi(x,\chi)=\sum_{n\le x}\Lambda(n)\chi(n)\) is o(x) for non-trivial \(\chi\), and GRH for \(\chi\) is equivalent to \(\psi(x,\chi)=O(x^{1/2+\varepsilon})\).
-    plan: Define \(\psi(x,\chi)\), relate it to primes in progressions by orthogonality, and explain the partial-summation relation between \(G_{\chi}\) and \(\psi(u,\chi)\).
   grh-dirichlet:
-    summary: The Generalised Riemann Hypothesis asserts that every zero of every Dirichlet L-function in the critical strip lies on \(\operatorname{Re} s=1/2\); the development claims to prove it, and this book has verified only the final deduction.
-    plan: State GRH in its primitive and imprimitive forms and its equivalence with “no zeros in \(\operatorname{Re} s > 1/2\)”, and explain that the scope of the development excludes Dedekind zeta functions and Hecke L-functions.
+    summary: The Generalised Riemann Hypothesis asserts that every zero of every Dirichlet L-function in the critical strip lies on \(\operatorname{Re}s=1/2\), equivalently that none vanishes on \(\operatorname{Re}s>1/2\); the route claims the latter form, for all characters.
+    plan: State GRH in its primitive and imprimitive forms and its equivalence with “no zeros in \(\operatorname{Re}s>1/2\)”, and say that the route claims the half-plane form for all characters.
   extended-riemann-hypothesis:
-    summary: The Extended Riemann Hypothesis generalises the same assertion to Dedekind \(\zeta\)-functions and Hecke L-functions of number fields, and even to general automorphic L-functions, none of which lies within the scope of the development's statements.
-    plan: State ERH and GRH for automorphic L-functions, and explain that the announcement claims the method “easily extends” while the development states only the Dirichlet case.
+    summary: The Extended Riemann Hypothesis generalises the same assertion to Dedekind \(\zeta\)-functions and Hecke L-functions of number fields, and even to general automorphic L-functions; the route neither uses nor claims it.
+    plan: State ERH and GRH for automorphic L-functions, and relate them to the Dirichlet case through the factorisation for abelian fields.
   dirichlet-theorem-primes-ap:
     summary: If \((a,q)=1\), there are infinitely many primes congruent to a modulo q, and the sum of their reciprocals diverges.
-    plan: Prove Dirichlet's theorem from orthogonality and \(L(1,\chi) \ne 0\), preparing the prime number theorem in progressions and Linnik's theorem.
   pnt-arithmetic-progressions:
     summary: For \((a,q)=1, \psi(x;q,a)\sim x/\varphi(q)\), where the error term depends on the zero-free region of \(L(s,\chi)\) and a possible exceptional zero has to be treated separately.
-    plan: State the form with an error term and the Siegel–Walfisz range, and explain the secondary main term \(-x^{\beta}/(\beta\varphi(q))\) coming from an exceptional zero.
   zero-free-region-dirichlet:
     summary: There is \(c>0\) such that \(L(s,\chi)\) modulo q has no zeros in \(\sigma\ge1-c/\log(q(|t|+2))\), the only possible exception being one real zero of a real character.
-    plan: State and prove the zero-free region with its possible exception, and compare with the development's formal version and its form across moduli.
+    plan: State and prove the zero-free region with its possible exception, and compare it with the crude region \(\operatorname{Re}s\ge1-l^{-25}\) that the route uses.
   exceptional-zero-landau-page:
     summary: Within a given range there is at most one modulus with a real character having a real zero close to 1 (an exceptional or Siegel zero), the most stubborn obstacle in analytic number theory.
-    plan: State the Landau–Page theorem and the uniqueness of the exceptional zero, explain how the development uses uniqueness across moduli to tolerate exactly one exception in the mean square, and its relation to GRH.
+    plan: State the Landau–Page theorem and the uniqueness of the exceptional zero, and explain why the moduli \(M_0^k\) of the route never meet one.
   siegel-theorem:
     summary: For every \(\varepsilon>0, L(1,\chi)\gg_{\varepsilon} q^{-\varepsilon}\) (real non-principal characters), so that real zeros satisfy \(\beta\le1-c(\varepsilon)q^{-\varepsilon}\), but the constant is not effective.
-    plan: State Siegel's theorem and its ineffectivity, explain that the development uses it only in the weak form \(\varepsilon' = 1\) (effective, elementary in strength), and relate it to lower bounds for class numbers.
+    plan: State Siegel's theorem and its ineffectivity, relate it to lower bounds for class numbers, and say that the route does not need it.
   deuring-heilbronn:
     summary: The existence of an exceptional zero pushes the zeros of other L-functions away from \(\operatorname{Re} s=1\), and the closer the exceptional zero is to 1, the stronger the repulsion.
-    plan: State the quantitative repulsion, explain its role in Gallagher's prime number theorem and Linnik's theorem, and the record that the development proves it through Turán's method.
+    plan: State the quantitative repulsion and explain its role in Gallagher's prime number theorem and Linnik's theorem.
   siegel-walfisz:
     summary: For any A, \(\psi(x;q,a)=x/\varphi(q)+O(x e^{-c\sqrt{\log x}})\) when \(q\le(\log x)^A\), with a constant that cannot be effectively computed.
-    plan: State the theorem and the source of its ineffectivity (Siegel's theorem), and contrast with the development's use of only a weak form of Siegel's theorem.
+    plan: State the theorem and the source of its ineffectivity (Siegel's theorem), and compare with Newman's proof of the primes in logarithmic windows.
   linnik-theorem:
     summary: There is a constant L such that the least prime congruent to a modulo q does not exceed \(Cq^L\); the proof combines zero-free regions, zero density and the Deuring–Heilbronn phenomenon.
-    plan: State Linnik's theorem with known values of L, outline its three inputs, and compare with the formal literature input (L23).
   gallagher-pnt-progressions:
     summary: For very large moduli \((x\ge M^c), \psi(x;M,b)\) equals the main term minus the possible exceptional zero term, with relative error \(e^{-c \log x/\log M}\).
-    plan: State Gallagher's 1970 relative-error form, explain the shape of the development's “prime number theorem in progressions with relative error” and its three dependencies (smoothed explicit formula, zero density, Deuring–Heilbronn), and mark that its formal proof was not checked.
+    plan: State Gallagher's 1970 relative-error form and its three inputs (smoothed explicit formula, log-free zero density, Deuring–Heilbronn).
   curves-over-finite-fields:
     summary: Smooth projective curves over a finite field \(F_q\) and their function fields are analogues of number fields, and the number of rational points \(\#C(F_{q^n})\) is encoded in the \(\zeta\)-function of the curve.
-    plan: Introduce curves, function fields, genus and rational points, and explain Weil's Rosetta-stone analogy and the announcement's association with a “field with one element”.
+    plan: Introduce curves, function fields, genus and rational points, and explain Weil's Rosetta-stone analogy.
   riemann-roch-curves:
     summary: For a divisor D on a smooth projective curve of genus g, \(\ell(D)-\ell(K-D)=\deg D+1-g\); in particular \(\ell(D)\ge \deg D+1-g\), which guarantees enough auxiliary functions with prescribed orders of poles.
-    plan: State the theorem and its corollary \(\ell(D)\ge \deg D+1-g\), check it on the projective line and on an elliptic curve, and explain how Stepanov's method uses it to count the dimension of the space of auxiliary functions, so that zeros of high order can be imposed under a given order of poles.
   zeta-function-of-curve:
     summary: \(Z(C,T)=\exp(\Sigma\#C(F_{q^n})T^n/n)\) is a rational function \(P(T)/((1-T)(1-qT))\) of T, where P has degree 2g.
-    plan: Define the zeta function of a curve, prove rationality and the functional equation (Riemann–Roch), and explain that its RH says the roots of P have absolute value \(q^{-1/2}\).
   hasse-weil-bound:
     summary: A curve of genus g satisfies \(|\#C(F_q)-q-1|\le2g\sqrt{q}\), which is equivalent to the Riemann hypothesis for the \(\zeta\)-function of the curve.
-    plan: State the Hasse–Weil bound and its equivalence with RH for curves, and recall the proofs of Hasse (elliptic curves) and Weil (general curves).
   weil-bound-character-sums:
     summary: From the RH for curves one obtains square-root bounds for polynomial character sums and Kloosterman sums over finite fields, for example \(|\sum_x\chi(f(x))|\le(\deg f-1)\sqrt{q}\).
-    plan: State several forms of Weil's bound, and explain the announcement's mention of character sums along a “path” quadric and “iterated Parseval in place of Gauss-sum cancellation”.
+    plan: State several forms of Weil's bound, and derive the bound for quadratic character sums from the square-root bound for point counts.
   etale-cohomology-basics:
     summary: \(\ell\)-adic étale cohomology attaches to an algebraic variety finite-dimensional vector spaces with a Galois action, and is the geometric source of the Weil conjectures and of Galois representations.
-    plan: Introduce étale sheaves, \(\ell\)-adic cohomology, Tate twists and comparison theorems, preparing the Lefschetz trace formula, the cohomology of Shimura varieties and the construction of Galois representations in Part VI.
   grothendieck-lefschetz-trace:
     summary: \(\#X(F_q)=\sum_i(-1)^i \operatorname{tr}(\operatorname{Frob}|H^i_c)\), which writes the point count as an alternating sum of traces of Frobenius on cohomology.
-    plan: State the trace formula and deduce the rationality of zeta functions, and explain its connection with the Eichler–Shimura relation for Hecke correspondences.
   weil-conjectures:
     summary: The \(\zeta\)-function of a smooth projective variety over a finite field is rational and satisfies a functional equation, and the eigenvalues of Frobenius on \(H^i\) have absolute value \(q^{i/2}\) (Deligne).
-    plan: State the four parts of the Weil conjectures and Deligne's theory of weights (Weil I and II), and explain the announcement's analogy with a “sign-only proof of Weil and Deligne” (not verified here).
+    plan: State the four parts of the Weil conjectures and Deligne's theory of weights (Weil I and II).
   katz-equidistribution:
     summary: The Deligne–Katz equidistribution theorem describes the angle distribution of a family of character sums by a geometric monodromy group, and Katz's method is often combined with Bertini-type and Gabber-type hypersurface arguments.
-    plan: State Deligne's equidistribution theorem, explain the background of the announcement's mention of Katz, Gabber's hypersurface and the sign from middle cohomology via Bertini, and note that these ideas were not located in the code.
+    plan: State Deligne's equidistribution theorem and explain the distribution of the angles of character sums through the monodromy group.
   approaches-overview:
     summary: 'The main lines of attack on the Riemann Hypothesis: analytic methods (zero-free regions, zero density, proportion on the line), the arithmetic analogy (the proof over finite fields), spectral ideas, positivity criteria and geometric methods; how far each went and where it stopped.'
   hilbert-polya-idea:
@@ -407,301 +353,227 @@ concepts:
     summary: The set \(\{1,\dots,N\}\) contains a subset of size at least \(N\exp(-c\sqrt{\log N})\) without three-term progressions, built from lattice points on a sphere; a strengthened form, which avoids all weighted means with total weight at most \(B\) at once, gives the sparse \(b\)-places in the proof of the one-sided bound.
   adeles-ideles:
     summary: The adele ring \(\mathbb A_K\) is the restricted direct product of all completions, the idele group \(\mathbb A_K^\times\) is its unit group, and \(K\) embeds diagonally as a discrete subgroup.
-    plan: Define adeles and ideles, prove that K is discrete and cocompact in \(A_K\), and explain the finite adeles \(A_f\) and their role in the domain of automorphic forms.
   global-class-field-theory:
     summary: The abelian extensions of a number field \(K\) correspond bijectively to the open subgroups of finite index of \(C_K\), the correspondence being realised by the global Artin map \(C_K\to\operatorname{Gal}(K^{ab}/K)\).
-    plan: State the existence theorem and the reciprocity law, explain the four characterising properties of the global Artin map, and its form as the literature input (L2) in the development.
   hecke-characters:
     summary: A Hecke character is a continuous character of the idele class group, or equivalently a ray class character with an infinite part, and generalises Dirichlet characters.
-    plan: Define Hecke characters, conductors and unitarity, and note that the development's definition of “Hecke characters and polarised pairs” agrees with this.
   absolute-galois-group:
     summary: \(G_K=\operatorname{Gal}(\bar{K}/K)\) and its quotient \(G_{K,S}\) (the Galois group of the maximal extension unramified outside S) are the domains of definition of Galois representations and of Galois cohomology.
-    plan: Define \(G_K\) and \(G_{K,S}\), and explain that the development defines \(G_S\) as the quotient by the closed normal subgroup generated by inertia groups outside S.
   elliptic-curves:
     summary: An elliptic curve is a smooth projective curve of genus 1 with a rational point, its points form an abelian group, and the Weierstrass equation gives a concrete model.
-    plan: Introduce Weierstrass equations, the group law, isogenies and torsion points, and point counts over finite fields (Hasse's bound).
   modular-forms:
     summary: A modular form of weight \(k\) and level \(N\) is a function on the upper half-plane satisfying \(f(\gamma z)=(cz+d)^kf(z)\) and holomorphic at the cusps; the coefficients of its \(q\)-expansion encode arithmetic information.
-    plan: Define modular forms and q-expansions, give Eisenstein series and the discriminant \(\Delta\) as examples, and note finite-dimensionality.
   theta-series:
     summary: The theta series \(\sum_x q^{Q(x)}\) of a positive definite quadratic form Q is a modular form, the simplest instance of the Weil representation and of the theta correspondence.
-    plan: Prove modularity of theta series by Poisson summation, give examples such as Jacobi's four-square theorem, and lead to the Siegel–Weil formula (the genus average of theta series is an Eisenstein series).
   complex-multiplication:
     summary: If the endomorphism ring of an elliptic curve is larger than \(\mathbb{Z}\), it is a curve with complex multiplication by an imaginary quadratic order, for example \(\mathbb{C}/\mathbb{Z}[i]\) and \(\mathbb{C}/\mathbb{Z}[\omega]\).
-    plan: Define CM curves with the examples \(C/\mathfrak{a}\), and explain the background of the announcement's “CM curve \(C/Z[\omega]\)” and “\(D_p \equiv 0\) at inert p” (not verified here).
   main-theorem-cm:
     summary: For an imaginary quadratic field \(K\), \(K(j(\mathcal O_K))\) is the Hilbert class field, the Galois group acts on \(j(\mathfrak a)\) through the Artin map, and \(j\) together with the values of the Weber function at torsion points generates the ray class fields.
-    plan: State the main theorem of complex multiplication (Shimura's form), show how it gives explicit class field theory over imaginary quadratic fields, and compare with the literature inputs (L1), (L4), (L25).
   cm-hecke-characters:
     summary: The L-function of a CM elliptic curve is the L-function of an algebraic Hecke character over an imaginary quadratic field (Deuring), and its Galois representation is an induced representation.
-    plan: State Deuring's theorem, and connect the Galois representations and Hecke characters of the CM case with the results of Kato and Rubin on Selmer groups in the CM case.
   formal-groups-height:
     summary: The local expansion of an elliptic curve at the origin gives a one-dimensional formal group; at an inert prime p a CM elliptic curve has supersingular reduction, its formal group has height two, and its logarithm looks like \(X+X^{p^{2}}/p+X^{p^{4}}/p^{2}+\cdots\).
-    plan: Define formal group laws, the [p]-series and the height, with the examples of the multiplicative group (height one) and of a supersingular elliptic curve (height two); use the logarithm \(X+X^{p^{2}}/p+\cdots\) to explain that the inverse series loses about \(a/(p^{2}-1)\) in valuation, which subtracted from the valuation \(a/(p-1)\) of a! gives the credit \(ap/(p^{2}-1)\); illustrate numerically on the Taylor coefficients of the lemniscate sine (a computation).
   chowla-selberg-formula:
-    summary: For a fundamental discriminant \(-D\), \(\prod_Qy_Q|\eta(\tau_Q)|^4=(4\pi\sqrt D)^{-h}\prod_{m=1}^{D-1}\Gamma(m/D)^{w\chi(m)/2}\). It combines Kronecker's limit formula averaged over the classes (the computation of the cancellation of the main terms) with Lerch's formula; as a corollary, the periods of a CM elliptic curve are algebraic multiples of \(\sqrt\pi\prod_m\Gamma(m/D)^{w\chi(m)/4h}\).
-    plan: State the formula with examples, explain that the announcement mentions it for divisibility of norms of theta lifts, and that the five-part CM statement (L19) of the development may be related (the connection is uncertain).
+    summary: For a fundamental discriminant \(-D\), \(\prod_Qy_Q|\eta(\tau_Q)|^4=(4\pi\sqrt D)^{-h}\prod_{m=1}^{D-1}\Gamma(m/D)^{w\chi(m)/2}\). It combines Kronecker's limit formula averaged over the ideal classes with Lerch's formula; as a corollary, the periods of a CM elliptic curve are algebraic multiples of \(\sqrt\pi\prod_m\Gamma(m/D)^{w\chi(m)/4h}\). The main line uses only the class mean, read as a statement on the areas of conjugate CM lattices.
   cm-mean-period:
-    summary: The constant of the route, \(\log\Omega=\gamma+\log(\pi/v)-\frac{L'}L(1,\chi_{-d})\) with \(v=\tfrac12\operatorname{rd}_E\), equals the mean over the ideal classes of \(\log(4\pi y|\eta(\tau)|^4)\) minus \(\log(\operatorname{rd}_E/\sqrt d)\), and also \(\frac1h\sum_m\chi(m)\log\Gamma(m/d)-\log\operatorname{rd}_E\); its term \(\frac{L'}L(1,\chi_{-d})\) cancels the same term of the inert-prime identity. The code states it as a mean period over embeddings, which is a theorem in the code.
-    plan: Derive the formula for the mean period from Kronecker's limit formula and check it numerically for \(d=3\), 4, 7 (a computation); explain that it is the linear term of the size side and coincides with the linear term of the divisibility side (the inert-prime identity), which is why the main terms cancel.
+    summary: The constant \(\Omega=\exp\bigl(\gamma-\frac{L'}L(1,\chi_{-d})\bigr)\,2\pi/\operatorname{rd}_E\) of the main line is the inverse of the squared modulus of the scale of the Taylor series of theta functions; it equals the geometric mean over the ideal classes of \(4\pi y|\eta(\tau)|^4\) divided by \(\operatorname{rd}_E/\sqrt d\), and also \(\operatorname{rd}_E^{-1}\prod_m\Gamma(m/d)^{\chi(m)/h}\).
   hensel-lemma:
     summary: If \(|f(a)|<|f'(a)|^2\), Newton's iteration converges to the unique root with \(|\alpha-a|<|f'(a)|\); in particular a simple root modulo \(p\) lifts uniquely to \(\mathbb Z_p\). For example \(i\equiv\pm7\pmod{25}\) in \(\mathbb Z_5\).
-    plan: State Hensel's lemma with the Newton iteration proof, and show its use in the local classification of Hermitian forms and in detecting roots of unity.
   weyl-character-branching:
     summary: The irreducible representations of the compact group U(n) are parametrised by highest weights, and on restriction to \(U(n-1)\) they decompose multiplicity-freely according to interlacing highest weights.
-    plan: State the Weyl character formula and the Gelfand–Tsetlin branching law, and explain the background of the announcement's “interlacing weights” and the development's Harish-Chandra parameters with interlacing half-integers and integers.
   hermitian-spaces:
     summary: The tensor product of a Hermitian space \((V,h)\) and a skew-Hermitian space over a CM field \(E\) is a symplectic space, which is the source of unitary dual pairs; the isometry group of \(V\) is the unitary group.
-    plan: Define Hermitian and skew-Hermitian spaces, discriminants and local invariants, and explain the symplectic structure on \(X \otimes W\) and the development's skew-Hermitian spaces with Gram matrix \(\delta\cdot1\).
   hermitian-forms-local-global:
     summary: A non-degenerate Hermitian form over a quadratic extension \(E/F\) is determined by its dimension, its discriminant (modulo norms) and its signature at each real place (Landherr); the local classification is due to Jacobowitz.
-    plan: State Landherr's theorem and Jacobowitz's local classification, and explain how the development derives from them the statement (HR) that totally positive a, b, n admit a s \(\bar{s} + b t \bar{t} = n\).
   definite-unitary-groups:
     summary: A unitary group that is compact at every infinite place is called totally definite, its automorphic forms are functions on finitely many genus classes, and theta integrals reduce to finite sums.
-    plan: 'Define totally definite unitary groups, explain the conditions for their existence (\(E/E^+\) unramified, the parity of [\(E^+\): Q]), and why on them all convergence issues move to the Eisenstein side.'
   genus-and-class:
     summary: Lattices that are locally isomorphic everywhere form a genus, a genus contains finitely many global isomorphism classes, and for definite unitary groups the automorphic forms are just the functions on the set of classes of the genus.
-    plan: Define genera and classes, prove finiteness of the class number, and explain why automorphic forms on definite unitary groups are functions on finite class sets, the meaning of the class sets \(\mathrm{cls}_i\) in the column chain.
   siegel-mass-formula:
     summary: The sum over the classes in a genus weighted by \(1/|\mathrm{Aut}|\) (the mass) equals an explicit product of local densities and \(L\)-values.
-    plan: State the mass formula for definite quadratic and Hermitian forms, explain the announcement's mention of the Siegel mass for divisibility, and the roles of the mass-ratio (MV) and genus-mass (GM) statements of the development.
   automorphic-forms-definite-unitary:
     summary: The automorphic forms of a definite unitary group are functions on the finite set \(U(F)\backslash U(\mathbb{A}_f)/K\), the Hecke operators are given by the neighbour correspondence, and the weight is given by a finite-dimensional representation of the compact group.
-    plan: Explain the concrete model of automorphic forms, weights and Hecke operators on definite unitary groups, and compare with the class sets and stabilisers of the development's column chain.
   hecke-operators:
     summary: The Hecke operator \(T_p\) is a correspondence on the modular curve, the operators commute with one another, and the eigenvalues of a simultaneous eigen cusp form are its q-expansion coefficients.
-    plan: Define \(T_p\) and the Hecke algebra, explain eigenforms and multiplicativity of coefficients, and prepare Satake parameters and Galois representations.
   green-characters:
-    summary: Brauer induction in degree zero, cuspidal representations and the mirabolic subgroup, Green's parametrisation, Green's regular characters and Green series (for prime \(q\) only), induced modules in the lowest alcove and Weyl's branching law (L99–L105).
+    summary: For a label \(c\) over a finite field \(\mathbb k\) (a monic squarefree polynomial with non-zero constant term), the parabolic induction product \(\Xi_c\) of Green's cuspidal characters over the irreducible factors of \(c\) is an irreducible character of \(\mathrm{GL}_r(\mathbb k)\), these characters are orthonormal, their idempotents are orthogonal, and multiplying by \(\chi\circ\det\) multiplies the roots of \(c\) by \(x_\chi\).
   weil-representation:
     summary: The Weil representation is a unitary representation of the metaplectic group on the space of Schwartz functions, and its restriction to a dual pair \(G\times G'\) gives the theta correspondence.
-    plan: Define the Weil (oscillator) representation and its formulas with \(\mathrm{SL}_2\) as example, relate it to the modularity of theta series, and compare with (L127), (L131), (L136).
   reductive-dual-pairs:
     summary: A reductive dual pair \((G,G')\) is a pair of reductive subgroups of the symplectic group that are each other's centralisers, for example the unitary dual pair (U(X),U(W)) and (O(V),Sp(W)).
-    plan: Define dual pairs and Howe's classification, and explain that unitary dual pairs arise from the symplectic structure on \(X \otimes W\).
   local-theta-correspondence:
     summary: For an irreducible smooth representation \(\pi\) of \(G\), the largest \(\pi\)-isotypic quotient of the Weil representation is \(\pi\otimes\Theta(\pi)\); the unique irreducible quotient of \(\Theta(\pi)\), when it exists, is \(\theta(\pi)\), and Howe duality says that \(\pi\mapsto\theta(\pi)\) is injective.
-    plan: Define big and small theta with the example \(\mathrm{GL}_n \times \mathrm{GL}_d\) at split places, and explain that the development's local condition “a non-zero intertwiner exists” is weaker than Howe duality.
   global-theta-lift:
     summary: The global theta lift sends a cusp form \(f\) on \(G\) to \(\theta(f,\varphi)(h)=\int_{G(F)\backslash G(\mathbb A)}\theta_\varphi(g,h)\overline{f(g)}\,dg\), which in the definite case is a finite weighted sum over the set of classes.
-    plan: Define the theta kernel and the global lift, and explain that on definite unitary groups it is a finite sum weighted by 1/|Aut|, the same shape as the one-step operator \(K_i\) of the development's column chain (one reading).
   theta-towers-stable-range:
-    summary: Adding hyperbolic planes successively along a Witt tower, the theta lift eventually becomes non-zero (Rallis); over a \(p\)-adic field every irreducible representation occurs in the stable range. A totally definite pair satisfies the stable condition at the finite places and is a compact pair at the real places, where only representations satisfying a weight condition occur.
-    plan: State Rallis' tower property and conservation relations, and explain the step relations in the development's input \(h_A\) (agreement of theta integrals in towers), obtained by removing hyperbolic planes.
+    summary: 'Adding hyperbolic planes successively along a Witt tower, the theta lift eventually becomes non-zero and the first non-zero lift is cuspidal (Rallis); over a \(p\)-adic field every irreducible representation occurs in the stable range. The main line uses two variants: the constant term along an isotropic line with ramified data, and the injectivity of the lift when the target rank exceeds twice the source rank.'
   iterated-theta-lifts:
-    summary: Compose the lifts between totally definite unitary groups \(m\) times along a tower of increasing ranks; each lift is a matrix whose entries are derivatives at the origin of theta functions of pairs of lattices, the chain is the product of these matrices, and the exponents of divisibility add up along it. Reading these lifts as theta lifts of the Weil representation needs an identification of kernels that the code does not write out, so the corresponding statements are conditional.
-    plan: Explain the effect of iterated lifting on Arthur parameters, \(\pi \mapsto \pi \boxplus \mu_j[t]\), compare with the abstract model of the development's column chain, and stress that the reading “each lift wins multiplicity” is not verified.
+    summary: Compose theta lifts \(m\) times along a sequence of spaces of increasing rank. The main line has two such chains, the lower chain \(Y_0\to\dots\to Y_m\), which starts at the indefinite space \(Y_0\), and the composite lift through the definite spaces \(X_0\to\dots\to X_m\); each step of the latter is a finite sum over classes of lattices whose entries are derivatives of theta functions at the origin, and exponents of divisibility add up along it.
   seesaw-duality:
-    summary: 'If \((G,G'')\) and \((H,H'')\) are reductive dual pairs with \(H\subset G\) and \(G''\subset H''\) (a “seesaw”), then \(\langle\theta(f)|_{G''},g\rangle_{G''}=\langle f|_H,\theta(g)\rangle_H\): the periods of the two theta lifts are exchanged.'
-    plan: Give the seesaw diagram and identity, and explain that item 12 of the announcement claims “the period of the iterated lift is a Bessel period”, whereas a preliminary reading found no such formal statement.
+    summary: 'If \((G,G'')\) and \((H,H'')\) are reductive dual pairs with \(H\subset G\) and \(G''\subset H''\) (a “seesaw”), then for cusp forms \(f\) on \(G''\) and \(g\) on \(H\), \(\langle\theta(f)|_H,g\rangle_H=\langle f,\theta(g)|_{G''}\rangle_{G''}\): the period of one lift along a subgroup equals the period of the other lift along a subgroup.'
   seesaw-identity:
-    summary: 'The Bessel period of the \(m\)-fold iterated lift equals an iterated integral of column periods, up to an explicit constant \(c_V(j)\) at every double step. The identity enters the dependency closure of the final theorems in two forms: the iterated-integral form through the construction of the rows on the records side, and the relation-transport form (derived from a family of laws) through the theta-integral identity and hence the Bessel identity.'
+    summary: For every ramified source form, the image of its Poincaré series under the lower chain equals a non-zero constant, independent of the twist, times a composite lift of the form whose chain datum is integral away from the conductor of the twist; the theorem does not assert that the composite lift is non-zero.
   automorphic-forms-adelic:
     summary: An automorphic form is a smooth, K-finite, \(Z(\mathfrak{g})\)-finite function of moderate growth on \(G(F)\backslash G(\mathbb{A})\) (Borel–Jacquet), and a cusp form is an automorphic form all of whose constant terms vanish.
-    plan: Give the Borel–Jacquet definition and the cuspidality condition, and note that the development's definition (spaces of smooth cusp forms of moderate growth) agrees with it.
   bessel-periods:
     summary: A Bessel period is the integral of an automorphic form against a character along a Bessel subgroup (the semidirect product of a unipotent radical and a smaller unitary group), and is the general form of GGP periods.
-    plan: Define Bessel subgroups and Bessel periods, and explain the development's Bessel identity (BI), requiring the stored functionals to agree with the base Bessel functionals up to isometries and non-zero scalars.
   unitary-groups-upq:
-    summary: The group of a Hermitian form of signature \((p,q)\); its maximal compact subgroup is \(\mathrm U(p)\times\mathrm U(q)\), it has a compact Cartan subgroup, and \(G/K\) is a Hermitian symmetric domain of complex dimension \(pq\). For \(1\le j\le m\) the seesaw space \(W_j\) has signature \((k+j-1,m-j)\) at every real place of the totally real subfield.
-    plan: Define U(p,q) and its maximal compact subgroup \(U(p) \times U(q)\), and explain the appearance of signatures “sig \(W_j =\) \((k+j-1, m-j)\)” in the development.
+    summary: The group of a Hermitian form of signature \((p,q)\); its maximal compact subgroup is \(\mathrm U(p)\times\mathrm U(q)\), it has a compact Cartan subgroup, and \(G/K\) is a Hermitian symmetric domain of complex dimension \(pq\). In the main line the spaces \(W_j\) of rank \(r\) (\(1\le j\le m\)) have signature \((k+j-1,m-j)\) at every infinite place, and \(Y_0\) has signature \((k+\tfrac m2-1,\tfrac m2)\).
   discrete-series:
-    summary: Irreducible unitary representations with square-integrable matrix coefficients. \(G\) has them exactly when it has a compact Cartan subgroup; they are classified by Harish-Chandra parameters and determined by their lowest \(K\)-type, and their formal degrees are given by Harish-Chandra's formula. The archimedean components of the forms of the route are discrete series of unitary groups, and the words of the accounting are their parameters.
-    plan: State Harish-Chandra's existence and classification theorem with \(\mathrm{SL}_2(R)\) as example, and explain the development's formalisation (L107)–(L113) for U(p,q).
+    summary: Irreducible unitary representations with square-integrable matrix coefficients. \(G\) has them exactly when it has a compact Cartan subgroup; they are classified by Harish-Chandra parameters and determined by their lowest \(K\)-type, and their formal degrees are given by Harish-Chandra's formula. The forms of the main line on its indefinite spaces have discrete series of \(\mathrm U(p,q)\) with parameters of large gap as components at infinity, and the idempotents of their coefficients are cusp kernels.
   pretrace-formula:
-    summary: 'Inner products of Poincaré series are unfolded over double cosets: the identity coset gives the main term and the other cosets give orbital integrals. The classical case is Petersson''s formula on \(\mathrm{SL}_2(\mathbb Z)\); the general forms are the pre-trace formula, the trace formulas of Selberg and Arthur and the relative trace formula of Jacquet. The Gram operators of the words on the archimedean side are computed this way and can be read as a relative trace formula of Jacquet type.'
-    plan: Write the pre-trace formula on the upper half-plane with the Selberg/Harish-Chandra transform, explain how the Gram matrix of Poincaré series expands over orbits and how the coefficients of discrete series are controlled by transforms of Bessel type; background for the near-orthogonality argument of the chapter on the frame theorem.
+    summary: Inner products of Poincaré series are unfolded over double cosets; the identity coset gives the main term and the other cosets give orbital integrals. The classical case is Petersson's formula on \(\mathrm{SL}_2(\mathbb Z)\); the general forms are the pre-trace formula, the trace formulas of Selberg and Arthur and the relative trace formula of Jacquet. The main line unfolds the second moment of Theorem B in this way and counts the dimension of the target by comparing simple trace formulas.
   hilbert-schmidt-frames:
-    summary: 'The frame operator \(Q=\sum_i\gamma_iB_iB_i^*\) of a family of weighted maps; its distance from a tight frame is measured by the Hilbert–Schmidt distance \(e\) of the Gram blocks from the identity and by the trace ratio \(\eta\). The rank lemma: if subspaces \(U_i\) miss a share \(\alpha\) in total, then \(\sum_iB_iU_i\) has codimension at most \((\eta+4\alpha+4\sqrt e)D\). This is the language of the frame theorem.'
-    plan: Define the Hilbert–Schmidt norm, the frame deviation and the trace-ratio condition, and explain the geometric meaning of the two hypotheses of the development's frame theorem.
+    summary: The frame operator \(Q=\sum_i\gamma_iB_iB_i^*\) of a family of linear maps and the Hilbert–Schmidt norm; Cauchy–Schwarz gives the trace-ratio bound \(\operatorname{tr}(Q^2)\ge(\operatorname{tr}Q)^2/D\), with equality only for tight frames, and the rank lemma bounds the codimension of the image by the deviations of the Gram blocks and of the trace ratio; the second-moment condition of Theorem B is the trace-ratio condition for a family of translates.
   siegel-eisenstein-series:
     summary: The Eisenstein series induced from the Siegel parabolic subgroup of the doubled unitary group \(U(V\oplus-V)\) is the central object of the Siegel–Weil formula and of the doubling method.
-    plan: Define Siegel Eisenstein series and degenerate principal series, state their continuation and poles (Kudla–Rallis, Tan), and note that the “simple pole” slot of the development is the trivial proposition.
   siegel-weil-formula:
     summary: The Siegel–Weil formula asserts that the integral of the theta function over O(V) or U(V) equals the value of a Siegel Eisenstein series at a specific point, generalising the genus-average formula for \(\theta\)-series.
-    plan: State the Siegel–Weil formula in the convergent range and regularised (Kudla–Rallis, Ichino), and explain the different versions (L128), (L138), (L140), (L142) of the development and the factor 1 or 2 in the definite case.
   rallis-inner-product-formula:
     summary: The Petersson norm of a theta lift equals the value of the doubling zeta integral at a specific point, so the lift is non-zero if and only if some L-value (and local factors) is non-zero.
-    plan: Derive the Rallis inner product formula from the seesaw and Siegel–Weil, explain that in the stable range it gives non-vanishing of theta lifts, and relate it to the development's (L130) and item 12 (“Rallis”) of the announcement.
   theta-lift-nonvanishing:
-    summary: For CM fields with \(E/E^+\) unramified at all finite places, containing an imaginary quadratic field, and such that every inert place \(v\) of \(E^+\) satisfies \(v\nmid2\) and \(Nv>3\) (with the additive character unramified at \(v\)), every automorphic representation of large enough weight of the standard definite \(\mathrm U(n)\) lifts, for \(d\ge d_0\), to an automorphic representation of \(\mathrm U(d)\), with weights changing by the formula for compact dual pairs and local components at split places linked by a non-zero map from the Weil representation. In the code it is derived from a package of tools and the compactness of stabilisers, and nothing lower has been traced; the route uses it only to build the two odd-rank enlargements of the subtraction principle.
+    summary: Over a CM field containing the roots of unity of order \(5040\), when the rank of the target space exceeds twice that of the source, the theta lift by an edge and finite data sharp at a level is injective, with norm given by a coset series; in particular a non-zero form on a definite \(\mathrm U(n)\) lifts to a non-zero form on \(\mathrm U(n+s)\) (\(s>n\)) whose Hecke polynomials at split places gain a string of roots determined by a character of \(\mathrm U(1)\).
   continuous-group-cohomology:
-    summary: The cohomology of a profinite group with coefficients in a discrete module is defined by continuous cochains; the \(\ell\)-adic cyclotomic character gives the Tate twists \(M(n)\), and the coefficients of this part are \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) and its dual \(\mathbb Z_\ell(i+1)\). Inflation–restriction, restriction–corestriction, Shapiro's lemma and the decomposition by characters bring the groups over the host field down to character components over \(\mathbb Q\), and Kummer theory gives \(H^1(G_K,\mu_n)\cong K^\times/K^{\times n}\).
-    plan: Define continuous cochains and \(H^{0}, H^{1}, H^{2}\), and explain the difference between the development's continuous cochain cohomology and Mathlib's group cohomology of discrete groups.
+    summary: The cohomology of a profinite group with coefficients in a discrete module is defined by continuous cochains, and the \(\ell\)-adic cyclotomic character gives the Tate twists \(M(n)\); inflation–restriction, restriction–corestriction, Shapiro's lemma, the decomposition by characters and Kummer theory \(H^1(G_K,\mu_n)\cong K^\times/K^{\times n}\) are the basic tools of the congruence part for cocycles in the Tate twists \(\mathcal O/\ell^\nu(-e)\).
   poitou-tate-duality:
     summary: 'Over a local field there are Tate duality, the Euler characteristic \(\#H^0\#H^2/\#H^1=|\#M|_F\), and unramified orthogonality, which follows from them; over a number field there are Tate''s global finiteness and Euler characteristic formula, and Poitou–Tate duality: \(\text{Ш}^1(M)\) and \(\text{Ш}^2(M^\vee(1))\) are dual, within a nine-term exact sequence. In the limit, for odd \(\ell\) or a totally imaginary field, \(\text{Ш}^1\) of \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) and \(\text{Ш}^2\) of \(\mathbb Z_\ell(i+1)\) are dual.'
-    plan: State the Poitou–Tate nine-term sequence and \(\text{Ш}\) duality, derive the inequality \(s_D(e) \le h_D(e)\) used by the development, and explain the condition PTCase on real places when \(\ell = 2\).
   tate-shafarevich-groups:
     summary: '\(\text{Ш}^n(K,M)\) consists of the global cohomology classes that are locally trivial everywhere and measures the failure of the local–global principle; with trivial coefficients \(\text{Ш}^1\) is dual to the class group modulo the classes of the primes in \(S\), and the groups with Tate twists are higher analogues of class groups. For odd \(\ell\) and \((\ell-1)\nmid i\), \(\text{Ш}^1_\ell(\mathbb Q,i)\ne0\) if and only if the \(\omega^{-i}\)-component of the class group of \(\mathbb Q(\zeta_\ell)\) is non-zero: odd twists are controlled by Bernoulli numbers, and even twists are the plus parts that Vandiver''s conjecture is about.'
-    plan: Define \(\text{Ш}^{1}\) and \(\text{Ш}^{2}\), recall the classical example of \(\text{Ш}\) of an elliptic curve, and explain why the development's \(\text{Ш}_D(e)\), with local conditions only at places above \(\ell\) and none at infinity, loses nothing over totally imaginary fields.
   selmer-groups:
-    summary: Selmer groups with local conditions and the Greenberg–Wiles formula (derived from Poitou–Tate, with an example checked on the page), and the Bloch–Kato \(H^1_f\) with its local dimension formula; the Bloch–Kato conjecture is stated as a remark, proved for \(\mathbb Q_p(r)\) over abelian fields and a conjecture in general. The character Selmer lengths of the counts of the plus part, (Ka) and the first-order deformation bounds use this page.
-    plan: Define Selmer structures and dual Selmer groups, and explain the development's Selmer lengths \(V_n(e,\eta)\) (“unramified everywhere and trivial at n”).
+    summary: Selmer groups with local conditions and the Greenberg–Wiles formula (derived from Poitou–Tate, with an example checked on the page), the Bloch–Kato \(H^1_f\) with its local dimension formula, and the Bloch–Kato conjecture as a remark; the tied Selmer groups of the main line are finite-level variants of these, and the Greenberg–Wiles formula is used only as an inequality.
   euler-systems:
-    summary: Euler systems and Kolyvagin's derivative construction give upper bounds for Selmer groups; the Herbrand–Ribet theorem, the main conjecture of Mazur–Wiles and its Euler system proofs with Gauss sums and cyclotomic units, Rubin's main conjecture for imaginary quadratic fields, and Kato's Euler system built from Beilinson elements (finiteness of Bloch–Kato Selmer groups at non-central critical values). The Bernoulli bound for the minus parts is obtained in the code by a Gauss-sum Euler system argument, and (Ka) is the form of Kato's theorem at the edge of the critical strip.
-    plan: Introduce the axioms of Euler systems and Kolyvagin derivative classes, and explain how a non-zero bottom class bounds the dual Selmer group.
+    summary: Euler systems and Kolyvagin's derivative construction give upper bounds for Selmer groups; the Herbrand–Ribet theorem, the main conjecture of Mazur–Wiles and its Euler-system proofs with Gauss sums and cyclotomic units, Rubin's main conjecture for imaginary quadratic fields, and Kato's Euler system. The main line uses the Euler system of Gauss sums for an explicit finite-level upper bound on the length of the odd classes.
   minkowski-finite-subgroups:
     summary: The order of every finite subgroup of \(\mathrm{GL}_n(\mathbb{Q})\) divides an explicit Minkowski number M(n), whose logarithm is O(n log n).
-    plan: State Minkowski's theorem with the formula for M(n), and explain the condition (MD) in the development's design choices that the stabiliser exponent \(D_{\Gamma}(u)\) be divisible by the Minkowski number.
-  regular-algebraic-representations:
-    summary: 'Automorphic representations of \(\mathrm{GL}_n\): Harish-Chandra finiteness, the cuspidal spectrum and (strong) multiplicity one, isobaric sums and the Speh residual spectrum, standard and Rankin–Selberg \(L\)-functions, regular algebraic representations (Clozel: cohomological, purity, conjugation), Borel''s injectivity, and conjugate self-dual representations and polarised pairs over CM fields. The objects of (LG), the rigidity in (BC) and the number of automorphic forms in the counts of the plus part rest on these.'
-    plan: Define regular algebraicity (Clozel), and explain “regular algebraic implies cohomological” and Clozel purity (L60), (L61), (L69).
   weil-deligne-representations:
     summary: A Weil–Deligne representation is a representation of the Weil group together with a nilpotent operator \(N\) satisfying \(r(w)Nr(w)^{-1}=|w|N\); by Grothendieck's monodromy theorem, for \(\ell\ne p\) every continuous \(\ell\)-adic representation of a \(p\)-adic field gives one, \(N\) recording the unipotent action of an open subgroup of inertia.
-    plan: Define Weil–Deligne representations, Frobenius semisimplification and Sp(n), and explain the development's conditions “abelian, tame, squarefree” and the junk defaults outside the domain.
   l-adic-galois-representations:
     summary: An \(\ell\)-adic Galois representation is a continuous homomorphism \(G_K\to\mathrm{GL}_n(\bar{\mathbb Q}_\ell)\). By the Chebotarev and Brauer–Nesbitt theorems a semisimple representation is determined by its Frobenius characteristic polynomials on a set of places of density \(1\); the semisimplified reduction does not depend on the lattice; and limits of pseudo-characters are realised by semisimple representations.
-    plan: Define \(\ell\)-adic representations, unramifiedness and Frobenius characteristic polynomials, with the cyclotomic character and Tate modules of elliptic curves as examples.
   de-rham-crystalline-semistable:
     summary: Fontaine's period rings \(B_{\mathrm{dR}}\), \(B_{\mathrm{cris}}\), \(B_{\mathrm{st}}\) define de Rham, crystalline and semistable \(p\)-adic representations and their Hodge–Tate weights; crystalline representations are equivalent to weakly admissible filtered \(\varphi\)-modules, and de Rham representations are potentially semistable.
-    plan: Define the three classes and their inclusions, give Tate modules and Hecke characters as examples, and explain that (LG) asserts crystallinity where \(\pi\) is spherical.
   kisin-modules:
-    summary: \(\mathbb Z_p\)-lattices in crystalline representations are described by Wach modules over an unramified base and by prismatic \(F\)-crystals over any finite extension, and \(p\)-divisible groups are classified by Dieudonné theory. The route uses Wach modules in the loss bound at the twisted places, where removing the \(k\)-th power of \(\pi\) in the descent along a cyclotomic generator costs \(\chi(\gamma)^k-1\).
+    summary: \(\mathbb Z_p\)-lattices in crystalline representations are described by Wach modules over an unramified base and by Breuil–Kisin modules and prismatic \(F\)-crystals over any finite extension, and \(p\)-divisible groups are classified by Dieudonné theory; for the local loss above \(\ell\) the main line uses a substitute form of Breuil–Kisin modules (Kisin modules over Kummer charts and a frame theorem).
   local-langlands-gln:
     summary: There is a unique family of bijections \(\operatorname{rec}_F\) from irreducible smooth representations of \(\mathrm{GL}_n(F)\) to \(n\)-dimensional Frobenius-semisimple Weil–Deligne representations, preserving \(L\)- and \(\varepsilon\)-factors of pairs, central characters, duals and twists. A segment corresponds to \(\operatorname{rec}(\rho)\otimes\mathrm{Sp}(k)\), and a depth-zero cuspidal representation to the tame parameter induced from a regular character.
-    plan: State the correspondence and its characterising properties, outline the proofs of Harris–Taylor and Henniart, and explain that the development's laws (R1)–(R8) are a strict weakening of this characterisation.
   galois-reps-automorphic:
     summary: 'A regular algebraic polarised cuspidal representation \(\pi\) over a CM field has a continuous semisimple \(\ell\)-adic representation \(r_{\ell,\iota}(\pi)\): it is polarised, fully compatible with \(\operatorname{rec}(\pi_w\otimes|\det|^{(1-n)/2})\) at \(w\nmid\ell\) (monodromy included), potentially semistable above \(\ell\) with Hodge–Tate weights given by \(\pi_\infty\), and its local components are tempered.'
-    plan: State the full theorem of the literature (polarisation, WD matching at w \(\nmid \ell\), de Rham and crystalline at \(\ell\)) as the benchmark against which the development's (LG) is compared.
   r-equals-t:
     summary: Deformations of a residual representation are represented by a universal deformation ring, and local conditions give quotient rings; an \(R=\mathbb T\) theorem identifies the deformation ring with a Hecke algebra, so that every lift satisfying the local conditions is automorphic; the heart of the proof is Taylor–Wiles patching, which gives the automorphy lifting theorems under big-image conditions.
-    plan: State the shape of \(R = T\) and Taylor–Wiles–Kisin patching, and explain that the development's (RT3) is an \(R = T\) statement for three-dimensional residually Eisenstein representations over an imaginary quadratic field.
   residually-reducible-automorphy:
-    summary: 'When the residual representation is reducible, congruences between automorphic forms and Eisenstein series are linked to classes in Galois cohomology: Ribet''s method constructs Selmer classes from congruences and proves the converse of Herbrand''s theorem. Residually reducible automorphy lifting and the Galois representations of \(\mathrm{GSp}_4\) are the classical prototypes of the inputs needed for the plus parts of \(\text{Ш}\).'
-    plan: State the known theorems for the residually reducible case and their hypotheses, and explain why a preliminary reading considers the uniform U(3) and \(\mathrm{GSp}_4\) versions needed for the plus part of \(\text{Ш}\) to be the most critical unchecked mathematics.
+    summary: 'When the residual representation is reducible, congruences between automorphic forms and Eisenstein series are linked to classes in Galois cohomology: Ribet''s method constructs Selmer classes from congruences and proves the converse of Herbrand''s theorem; there are also residually reducible automorphy lifting and the Galois representations of \(\mathrm{GSp}_4\). The main line uses Ribet''s method to first order in any rank, in the opposite direction, to bound congruences.'
   lit-hermitian-hasse-principle:
-    summary: The Hasse principle for Hermitian forms, the classification of local Hermitian forms by the discriminant modulo norms and the local–global classification over CM fields, and Landherr's theorem (L6, L7, L9); L7 and L9 are stated only for CM fields and are special cases.
+    summary: The Hasse principle for Hermitian forms, the classification of local Hermitian forms by the discriminant modulo norms and by signatures, and Landherr's theorem; the main line uses only the special case that over a CM field containing the roots of unity of order \(5040\), spaces standard at the finite places are determined by their signatures at the infinite places, proved by Hasse's norm theorem and strong approximation.
   lit-rapid-decay-cusp-forms:
-    summary: Rapid decay, boundedness and two uniform decay estimates for cuspidal functions of uniform moderate growth on unitary groups \(\mathrm U(V)\), the trace class property of smooth compactly supported functions on the cuspidal spectrum, Harish-Chandra finiteness and reduction theory for \(\mathrm U(J)\) (L149–L153, L158, L161), and boundedness of cusp forms on \(\mathrm{GL}_a\) over totally complex fields (L146), all special cases of classical theorems for general reductive groups.
+    summary: Rapid decay of cusp forms, Harish-Chandra finiteness, the trace class property of the cuspidal spectrum and reduction theory; the main line takes as forms the bounded functions fixed by a cusp kernel and proves for them cuspidality, an oscillation bound with explicit depth, rapid decay and finite dimension at a fixed level.
+  simple-trace-formula:
+    summary: For two unitary groups that differ only at the real places, the Hecke traces at the split places agree on good forms; this form has no published counterpart to compare with, and Theorem B.29 in Appendix B of the main text states the difference in its note on sources, namely that integrable idempotent kernels of discrete series with a large gap replace pseudo-coefficients, with neither truncation nor endoscopy.
+    plan: State the precise form of this comparison and its use in Theorem B, and how it differs from the published comparisons of trace formulas, namely integrable idempotent kernels instead of pseudo-coefficients, no truncation and no endoscopy.
   lit-main-theorem-cm-j:
-    summary: The Hilbert class field generated by \(j(\mathcal O_K)\), the class group acting by \(j(\mathfrak a)\mapsto j(\mathfrak b^{-1}\mathfrak a)\), ray class fields from the Weber function (for \(d_K<-4\) only), the main theorem of complex multiplication for elliptic curves, and Gross's curves \(A(p)\) (L1, L4, L8, L13, L25, L26).
+    summary: 'The classical theorems of complex multiplication for imaginary quadratic fields: \(K(j(\mathcal O_K))\) is the Hilbert class field, the class group acts by \(j(\mathfrak a)\mapsto j(\mathfrak b^{-1}\mathfrak a)\), Weber functions give the ray class fields (\(d_K<-4\)), the main theorem of complex multiplication, and Gross''s curves \(A(p)\); the main line uses only the correspondence between lattices and ideal classes and a soft form of the main theorem without the reciprocity law.'
   bernoulli-numbers:
-    summary: Bernoulli numbers and generalised Bernoulli numbers give \(\zeta(1-n)=-B_n/n\) and \(L(1-n,\chi)=-B_{n,\chi}/n\); they satisfy the von Staudt–Clausen theorem and the Kummer congruences, a shadow of the Kubota–Leopoldt \(p\)-adic L-function. \(N\prod_{p\le n+1}p\cdot B_{n,\chi}\) is an algebraic integer of absolute value at most \(16N^{n+1}n!\), and the minus-part bound uses exactly its valuations.
-    plan: Define Bernoulli numbers, prove \(\zeta(1-k) = -B_k/k\), and give the definition of regular primes and Kummer's criterion.
+    summary: Bernoulli numbers and generalised Bernoulli numbers give \(\zeta(1-n)=-B_n/n\) and \(L(1-n,\chi)=-B_{n,\chi}/n\) and satisfy the von Staudt–Clausen theorem and the Kummer congruences; the main line uses generalised Bernoulli numbers and Voronoi's congruence to build one explicit integer \(X\) such that \(4X^2\) kills each odd character component of the classes of a Tate twist.
   cyclotomic-class-groups-plus-minus:
     summary: Complex conjugation splits the \(p\)-part (\(p\) odd) of the class group of an abelian CM field into a plus part, which is the class group of the real subfield, and a minus part. Stickelberger elements annihilate the class group, which gives Herbrand's theorem, \(A(\omega^i)\ne0\Rightarrow p\mid B_{p-i}\) for odd components, with Ribet's converse; by the reflection theorem a non-zero plus part forces a non-zero minus part.
-    plan: Explain the plus–minus decomposition, eigenspaces and the reflection theorem, and compare with the development's sign decomposition \(\text{Ш}^{\pm}\) of \(\text{Ш}^{1}\).
-  vandiver-conjecture:
-    summary: Vandiver's conjecture asserts that \(p\) does not divide the class number of \(\mathbb Q(\zeta_p)^+\); it is equivalent to the index of the cyclotomic units in the units of the real subfield being prime to \(p\), and to \(\text{Ш}^1_p(\mathbb Q,i)=0\) for all even \(i\) with \((p-1)\nmid i\), and it has a K-theoretic form. It has been verified for \(p<2^{31}\) and is unproved; no implication is known in either direction between it and the \(\text{Ш}\) window bound (V).
-    plan: State the Vandiver conjecture and its K-theoretic formulation, and explain the meaning of the announcement's “significant weakening of Vandiver” and the shape of the development's plus-part bound (P) (not verified here).
-  zp-extensions:
-    summary: The inverse limit of the class groups of the layers of a \(\mathbb Z_p\)-extension is a finitely generated torsion module over \(\Lambda=\mathbb Z_p\llbracket T\rrbracket\); the structure theorem defines \(\mu\) and \(\lambda\), Iwasawa's theorem gives \(\#A_n=p^{\mu p^n+\lambda n+\nu}\), and control theorems and Kida's formula describe the coinvariants and the behaviour in extensions. When \(\mu=0\) the length of twisted coinvariants is a constant plus \(\sum_jv_p(i-s_j)\), with \(s_j\) finitely many “centres”, which is the shape of the Iwasawa bound \((\mathrm{Iw})\) and of the exceptional twists.
-    plan: Define \(Z_p-\mathrm{extensions}\) and the cyclotomic tower, and explain the development's “layers \(L_1/L_0\) of degree \(\ell^j\) in the cyclotomic \(Z_{\ell}\)-tower”.
   lit-global-artin-reciprocity:
-    summary: Global Artin reciprocity, Chevalley's unit theorem, Hasse's norm theorem for quadratic extensions (a special case), quadratic class field theory, ray class characters and the existence of ray class fields (L2, L3, L5, L10, L11, L12), proved outright in the code; L2 is also a discarded hypothesis of the lemma producing L85.
+    summary: Global Artin reciprocity, Chevalley's unit theorem, Hasse's norm theorem, class field theory of quadratic extensions and ray class fields; the main line does class field theory on finite ideles only, without a Weil group, with the existence theorem only for totally complex fields and Hasse's norm theorem only for totally positive elements in cyclic extensions.
   lit-hecke-tate-functional-equation:
-    summary: The difference between \(\frac{L'}{L}(1,\chi)\) and the sum over zeros is \(O(\log q)\) (only at \(s=1\), a special case), the functional equation of Hecke characters of CM fields (a special case), the functional equation of partial \(\zeta\)-functions of totally real fields, and Hecke \(L\)-functions being entire and non-zero on \(\operatorname{Re}s\ge1\) (L14, L15, L16, L21, L22).
+    summary: 'Continuation, functional equation and non-vanishing on \(\operatorname{Re}s\ge1\) of Hecke L-functions, the functional equation of partial zeta functions of totally real fields, and the expansion of \(L''/L(1,\chi)\) over zeros; the main line uses Hecke L-functions only at real \(s\): continuation to \(s=1\), non-vanishing for \(\psi^2\ne1\) and densities over primes of degree one, and a real functional equation for base changes of characters of \(\mathrm U(1)\).'
   lit-chebotarev-degree-one:
-    summary: Two forms of Chebotarev's theorem asserting one prime of residue degree 1 (weaker, L20, L24) and Linnik's theorem (L23); the full density form is proved separately in the code's foundations.
+    summary: Chebotarev's density theorem and Linnik's theorem; the main line proves and uses only the existence form of Chebotarev's theorem (Frobenius elements at primes of degree one are dense in the Galois group, with no value of the density) and does not use Linnik's theorem.
   lit-poitou-tate-normalised:
-    summary: Local Bloch–Kato, Poitou–Tate, global and local finiteness, duality and Euler characteristics, the Greenberg–Wiles formula and unramified orthogonality (L44–L55), which make up exactly the Galois cohomology bundle; L45–L55 are stated only for modules killed by \(\ell^r\) and are special cases.
+    summary: 'Local and global finiteness and Euler characteristics, local Tate duality, the Poitou–Tate sequence, the Greenberg–Wiles formula and local Bloch–Kato; the main line uses only inequalities and counts: the inequality half of local duality, a count of cocycles with relations at split primes in place of the dual Selmer group, and the rank formula for crystalline cocycles.'
   lit-hecke-l-adic-characters:
-    summary: The number of Hodge–Tate weights (L56, a special case with a complete proof in the book), the \(\ell\)-adic characters of Hecke characters and their de Rham, crystalline and Weil–Deligne compatibilities (L57, L58, L63, L64, L65, L66).
+    summary: The \(\ell\)-adic realisation of an algebraic Hecke character, its de Rham and crystalline behaviour above \(\ell\) and Weil–Deligne compatibility, and the number of Hodge–Tate weights of a de Rham representation (with a complete proof in the book); the main line uses them over CM fields containing the \(5040\)-th roots of unity, reads the local behaviour from Galois representations of rank-one eigenforms, and builds no Weil–Deligne representation.
   lit-discrete-series-classification:
-    summary: Classification, parametrisation and existence of discrete series of \(\mathrm U(p,q)\), Hermitian uniqueness, lowest \(K\)-types, formal degrees and holomorphic discrete series (L107–L113, L115, L119), all special cases stated only for \(\mathrm U(p,q)\); L107 is also weaker in its bound on the other \(K\)-types.
+    summary: 'Classification, lowest \(K\)-types, formal degrees and holomorphic discrete series of \(\mathrm U(p,q)\); the main line works only with their coefficients, for parameters with a gap: square integrability of Flensted-Jensen''s function, rigidity by lowest \(K\)-type and Casimir value, the formal degree in the compact-dual normalisation, and the theta correspondence of discrete series.'
   smooth-representations:
-    summary: Smooth and admissible representations of \(p\)-adic \(\mathrm{GL}_n\), normalised parabolic induction and Jacquet modules, cuspidal representations and cuspidal support (Bernstein–Zelevinsky), the geometric lemma, and unramified representations with the Satake isomorphism. The route uses them in the local group of the rank-\(n\) literature hypothesis, in the laws of the partial local Langlands statement, and through Satake parameters in global comparisons.
-    plan: Define smoothness and admissibility, note that irreducible smooth representations are automatically admissible (Jacquet, Bernstein, (L86)), and prepare all of local representation theory.
-  zelevinsky-segments:
-    summary: Segments and the Zelevinsky classification (the Grothendieck ring is a polynomial ring on segments), the Langlands classification (the unique irreducible quotient of a standard module), tempered representations, generic representations as those with irreducible standard module, Speh representations, and Rankin–Selberg local factors with the local converse theorem. They are the language of the local inputs of the route and of the partial local Langlands statement; the data of (BC) use Speh ascents.
-    plan: Define segments, linkage and multisegments, state Zelevinsky's classification and the ring structure, and compare with (L76), (L79), (L80).
+    summary: Smooth and admissible representations of \(p\)-adic \(\mathrm{GL}_n\), normalised parabolic induction and Jacquet modules, cuspidal representations and cuspidal support, the geometric lemma, and unramified representations with the Satake isomorphism; the main line uses only, at split places, the Hecke operators and Hecke polynomials of spherical vectors, the \(U\)-operators at pro-\(p\) Iwahori level, and the chains of Satake roots of unitary unramified representations.
   depth-zero-supercuspidals:
-    summary: Characters of finite groups and Brauer's induction theorem, cuspidal characters of \(\mathrm{GL}_n(\mathbb F_q)\) (Green) and Deligne–Lusztig theory, Moy–Prasad depth and depth-zero cuspidal representations (compact inductions of cuspidal representations of finite groups), and simplicity of induced modules in the lowest alcove. Green's parametrisation enters the hypothesis (G) and the type law of \((\mathrm{LLC}^{-})\); the two statements on depth zero and Brauer's theorem are local items of the rank-\(n\) literature hypothesis.
-    plan: Explain the construction and parameters of depth-zero supercuspidals, and how the development's “type law” (R8) prescribes inertial characteristic polynomials via Green's character formula.
-  lit-unitary-products-irreducible:
-    summary: Products of unitary representations are irreducible (Bernstein), tempered representations are products of square-integrable ones, the generic unitary dual (L70, L88, L91).
+    summary: Characters of finite groups and Brauer's induction theorem, cuspidal characters of \(\mathrm{GL}_n(\mathbb F_q)\) (Green) and Deligne–Lusztig theory, Moy–Prasad depth and depth-zero cuspidal representations, and simplicity of induced modules in the lowest alcove; the main line uses only Green's cuspidal class functions (defined directly by Green's formula), as labels, cuspidal test functions and depth-zero types at split places.
   base-change-unitary-gl:
-    summary: The principle of functoriality; the twisted trace formula and Arthur–Clozel cyclic base change of prime degree; weak base change from unitary groups to \(\mathrm{GL}_n\) (Labesse, Mok) and its descent. In the code (BC), (Desc), cyclic and quadratic base change and descent in rank two have their own forms and are proved there; they enter the rank-\(n\) literature hypothesis and the extended hypothesis list \(H'\).
-    plan: State Labesse's weak base change and Mok's endoscopic classification, and compare with the three weakenings of the development's isobaric base change statement (BC) (no information at ramified inert places, etc.).
+    summary: The principle of functoriality; the twisted trace formula and Arthur–Clozel cyclic base change of prime degree; weak base change from unitary groups to \(\mathrm{GL}_n\) (Labesse, Mok) and its descent; the main line uses only weak base change between definite unitary groups along cyclic extensions of prime degree, from a twisted trace identity, without stabilisation and without passing to \(\mathrm{GL}_n\).
   lit-galois-reps-polarised-pairs:
-    summary: Galois representations of polarised pairs and polarised representations, local–global compatibility at \(\ell\) (deduced from (LG), weaker), Clozel's cohomologicity and purity and regular algebraic purity (L59–L62, L67–L69).
+    summary: 'Purity and cohomologicity of algebraic cuspidal representations over CM fields (Clozel), Galois representations of polarised representations and local–global compatibility; the main line does not use them for \(\mathrm{GL}_a\) but proves a weak form for eigenforms on definite unitary groups: attached representations match the Hecke polynomials only for most Frobenii, and the local polynomials kill but need not be characteristic.'
   lit-de-rham-pst:
-    summary: De Rham representations are potentially semistable, the integral forms and crystalline lattices of Bhatt–Scholze, properties of \(B_{\mathrm{cris}}\), prismatic Dieudonné theory (weaker, asserting only that the functors exist) and Fargues exactness (an integral form, equivalent to exactness over \(C\)) (L38–L43).
+    summary: De Rham representations are potentially semistable (Berger), crystalline lattices and prismatic \(F\)-crystals (Bhatt–Scholze), properties of \(B_{\mathrm{cris}}\), and Dieudonné theory and the Hodge–Tate sequence of \(p\)-divisible groups; the main line takes potentially crystalline representations as its basic objects, uses Colmez's \(B_{\max}\) and Kisin modules on Kummer charts, and does not use Berger's theorem or the theory of \(p\)-divisible groups.
   abelian-varieties:
-    summary: Abelian varieties and abelian schemes (the Hodge bundle, the Hodge filtration of de Rham cohomology), CM abelian varieties (Shimura–Taniyama), Grothendieck–Messing deformation theory and the crystalline comparison. Unitary Shimura varieties are moduli spaces of abelian varieties with an action of \(\mathcal O_E\); the exact local identity of the covolume bound compares, at a good prime, the de Rham lattices of the universal abelian scheme (its Lie algebra and cotangent space) with the corresponding Hodge–Tate lattices.
-    plan: Introduce abelian varieties, torsion points and Tate modules, and compare with (L27).
+    summary: Abelian varieties and abelian schemes (the Hodge bundle, the Hodge filtration of de Rham cohomology), CM abelian varieties (Shimura–Taniyama), Grothendieck–Messing deformation theory and the crystalline comparison; to construct the Galois representations of eigenforms on definite unitary groups, the main line uses PEL abelian varieties of signature \((1,n-1)\), their complex uniformisation and good reduction, and a family of abelian schemes over the closure of the theta-null points.
   shimura-varieties:
-    summary: Shimura data and Shimura varieties, the Siegel moduli space and its Hodge bundle, unitary Shimura varieties, and toroidal compactifications. The unitary spaces of the route have signature \((p,q)\) at every real place, so their Shimura varieties have dimension \(fpq\) and, in rank at least \(3\), are not compact; the lattices of forms on the archimedean side are lattices of integral forms on unitary Shimura varieties of deep level, with the Petersson metric.
-    plan: Introduce Shimura data, canonical models and PEL type, with modular curves and Siegel moduli spaces as examples.
+    summary: Shimura data and Shimura varieties, the Siegel moduli space and its Hodge bundle, unitary Shimura varieties, and toroidal compactifications; the main line uses only projective unitary Shimura varieties of signature \((1,n-1)\), definite at the other real places, as the geometric source of the Galois representations of eigenforms on definite unitary groups, without representing a moduli functor and without compactifications.
   kuga-sato-varieties:
     summary: Kuga–Sato varieties realise the cohomology of local systems of non-trivial weight as a piece of the constant-coefficient cohomology of smooth projective varieties, Hecke correspondences cut out eigenpieces, and the Eichler–Shimura congruence relation makes Frobenius satisfy the Hecke polynomial; the holomorphic Lefschetz formula computes traces of correspondences by fixed points.
-    plan: Define Kuga–Sato varieties and recall Deligne's use of them for Galois representations of higher-weight modular forms, and compare with the development's proof that its Kuga–Sato towers are “nice” (smooth projective, finite étale correspondences).
   lit-grothendieck-deformation:
-    summary: Torsion of abelian varieties, de Rham cohomology of abelian schemes, lifting, Grothendieck's deformation theory, Grothendieck–Messing theory and sections of principal polarisations (L27–L32).
+    summary: Torsion of abelian varieties, de Rham cohomology of abelian schemes, Grothendieck–Messing deformation theory and sections of principal polarisations; the main line uses neither de Rham cohomology nor Grothendieck–Messing theory, only the count of torsion points under complex uniformisation, Frobenius's dimension formula and a bound for the tangent space of a PEL object.
   lit-siegel-weil-convergent:
-    summary: Continuation of Siegel Eisenstein series, the doubling method (with a trivial conjunct) and the unramified doubling integral, several forms of the Siegel–Weil formula, convergence of theta integrals, the Rallis inner product formula, the trivial slot L132, and the bespoke statement L141 read directly by the final implication (L98, L122, L123, L128–L130, L132, L133, L138–L142).
+    summary: The Siegel–Weil formula in the convergent range (with the Eisenstein series written as a sum of zero terms along Lagrangians), doubling and the Rallis inner product formula, Siegel's formula for Hermitian forms and ratios of masses, and the tower property with ramified data; the main line proves them only in the convergent range and for spaces unimodular at the finite places, without continuation or regularisation of Eisenstein series.
   lit-metaplectic-representation:
-    summary: Polynomial Howe duality, Kudla's splitting, the metaplectic and real metaplectic representations, the Stone–von Neumann theorem, global Weil representations and the Weil datum of a unitary dual pair; archimedean Howe duality L125 is a special case, at the trivial representation, whose written argument is not yet complete, and rational invariance of theta functions L135 is a bespoke statement (L124–L127, L131, L134–L137).
+    summary: The Stone–von Neumann theorem, the metaplectic representation, the splitting over unitary dual pairs, the global Weil representation and the theta distribution, and polynomial Howe duality; the main line chooses no polarisation and builds the adelic Weil representation and the theta functional of unitary dual pairs over a CM field from a Heisenberg cocycle and a vacuum.
   claimed-theorem:
-    summary: The development claims to prove that all non-trivial zeros of \(\zeta\) lie on \(\operatorname{Re} s = 1/2\), that every Dirichlet L-function is non-zero for \(\operatorname{Re} s > 1/2\), and that its zeros in the critical strip all lie on the critical line.
+    summary: The formalisation ends with five theorems claiming the Riemann Hypothesis (S1) and the half-plane form (S2) and critical-line forms (S3), (S4) of the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions, all following from (S2) by the functional equation; it has passed machine checks run by others, and the mathematical argument has no peer-reviewed written proof yet.
   what-a-build-establishes:
-    summary: A successful build together with the axiom check can establish the five final statements, provided the Lean kernel is sound, but it cannot show that intermediate statements named after classical theorems are those theorems, cannot compress the argument into a proof a human can check, and cannot show which of the 17 million lines are necessary.
+    summary: Build and axiom check, kernel replay, export to independent checkers and statement comparison establish, assuming a sound kernel, that the written statements have proofs using only the three standard axioms and that exactly the statements of the challenge file are proved; none of them establishes that the statements are the intended mathematics, that intermediate names are faithful, that the argument is readable, or which mathematics is new.
   no-human-proof:
-    summary: There is at present no complete natural-language proof reviewed by humans, all the guides were drafted or assisted by AI, and the author released only the Lean code, which is the focus of the “checkable but unreadable” dispute in the discussion.
+    summary: As of 2026-11-30 the claimed theorem has no complete peer-reviewed written proof; the announcement published only Lean, the README of the rewriting says that no mathematician has read it through, and the main text, the outline read first, the workbook and the detailed exposition are all unrefereed and each has gaps.
   buzzard-four-questions:
-    summary: 'The four questions for checking an announcement of a formal proof are: does the statement match, does it compile, does it prove the stated theorem (lake comparator), and does it exploit a kernel bug (--paranoid).'
-    plan: Explain the four questions and their tools, and compare which questions this book's checks and the third-party checks cover.
+    summary: The four questions for a formal proof are whether the statement matches, whether it compiles, whether it proves the stated theorem (the statement-comparison tool) and whether it exploits a kernel bug (the paranoid mode with several kernels); for the readable edition, which record answers which question is listed with the community's checks.
+  community-checks:
+    summary: Other people's machine checks of this formalisation, as their records state them; for the readable edition, the authors' own reports in its README and in Appendix E of the main text, and the MIT record of a build and a per-module replay of all 803 modules; for the compact edition, its own README and the Waterloo record of a build of its 794 modules, an axiom check, a kernel replay and a statement comparison in paranoid mode with six kernels, run without a sandbox; the many checks of the original archive do not apply to the code of the readable edition, with which it shares only the text of the statements.
   final-statement-rh:
-    summary: 'The types of the theorems riemannHypothesis and `riemannZeta_eq_zero_re` are Mathlib''s RiemannHypothesis and its written-out form RiemannZetaZerosOnLine, which are the same proposition (S1) after unfolding: the non-trivial zeros of \(\zeta\) lie on the critical line; the statement touches a conventional value only at \(s=1\), which the condition \(s\ne1\) makes irrelevant.'
+    summary: The Riemann Hypothesis is given by two theorems, whose types are Mathlib's RiemannHypothesis and its written-out form in Statements.lean, equal by definition and both (S1), that the zeros of \(\zeta\) other than the trivial zeros and \(s=1\) lie on \(\operatorname{Re}s=\tfrac12\); it follows from (S2) by the functional equation.
   final-statement-nonvanishing:
-    summary: For every \(N \ge 1\), every Dirichlet character \(\chi\) modulo N (not required to be primitive) and \(\operatorname{Re} s > 1/2\), if \(\chi \ne 1\) or \(s \ne 1\) then \(L(s,\chi) \ne 0\); this is literally the deep statement (ZF*).
+    summary: For every \(N\ge1\), every character \(\chi\) modulo \(N\) (primitive or not) and \(\operatorname{Re}s>\tfrac12\), if \(\chi\) is non-principal or \(s\neq1\), then \(L(s,\chi)\neq0\); the proof term New.grh is Corollary 3 of the one-sided criterion, and the other three final statements follow from it.
   final-statement-critical-line-all:
-    summary: For every Dirichlet character, primitive or not, if \(0<\operatorname{Re} s<1\) and \(L(s,\chi)=0\) then \(\operatorname{Re} s=1/2\); it speaks of zeros in the open strip so as to exclude the zeros of the Euler factors of imprimitive characters on \(\operatorname{Re} s=0\), and it is therefore equivalent to the statement for primitive characters; the proof term is Claim.strip applied to (S2).
-  final-statement-critical-line-primitive:
-    summary: For primitive Dirichlet characters (conductor equal to the modulus; the trivial character modulo 1 included), if \(0<\operatorname{Re} s<1\) and \(L(s,\chi)=0\) then \(\operatorname{Re} s=1/2\); this is the standard form of GRH for Dirichlet L-functions, and the proof term critAll obtains it from (S2) and the functional equation through Formalism.VW.critLine.
+    summary: (S3) for all characters and (S4) for primitive characters assert that the zeros of \(L(s,\chi)\) in the open strip \(0<\operatorname{Re}s<1\) lie on the critical line; the open strip excludes the zeros on \(\operatorname{Re}s=0\) of the Euler factors of imprimitive characters, so the two are equivalent; (S3) follows from (S2) by the functional equation, and (S4) is a special case.
   main-file:
-    summary: Statements.lean imports only Mathlib and defines four propositions; Main.lean imports only it and one collecting module, has no open and no namespace, and states the five theorems; the types of the proof terms are internal copies with the same text, equal after unfolding; the four small-class-number files imported in addition by the collecting module are not in the import closure of the proof terms and only enlarge the build.
+    summary: Statements.lean imports only Mathlib and defines four propositions; Main.lean imports only New.Main, has no open and no namespace, and its five proof terms use only New.grh and the two lemmas of New/Main.lean; the challenge file Challenge.lean and the comparison configuration let a tool check that exactly these statements are proved.
   statement-conventions:
-    summary: 'The five final statements touch Mathlib''s conventional values in two places only: \(\zeta(1)\) (non-zero, so the condition \(s\ne1\) of (S1) is redundant) and the value of the trivial character''s L-function at \(s=1\) (excluded by the condition of (S2)); modulus 0 is excluded by NeZero, modulus 1 gives \(\zeta\), and the Euler factors of imprimitive characters vanish only on \(\operatorname{Re} s=0\); the development''s internal (ZF) does not exclude \(s=1\) and so relies on \(\zeta(1)\neq0\).'
+    summary: The four final statements touch Mathlib's conventional values only at two places, both at \(s=1\); \(\zeta(1)\) is non-zero, so the condition \(s\neq1\) of (S1) is redundant; the value of the principal character's \(L\)-function at \(s=1\) is excluded by the condition of (S2); modulus \(0\) is excluded by NeZero, modulus \(1\) gives \(\zeta\), and the Euler factors of imprimitive characters vanish only on \(\operatorname{Re}s=0\).
   toolchain-mathlib-pin:
-    summary: The archive pins Lean v4.33.1 and the Mathlib commit of tag v4.33.1 (one commit on v4.33.0 changing only the toolchain file), with all transitive dependencies on the official repositories; the Mathlib files built agree byte for byte with the official cache. The checking tools span two versions; the export tool is compiled with v4.33.1, while lake comparator and its bundled checkers belong to v4.36.0.
+    summary: The readable and compact editions pin Lean v4.35.0 and one official Mathlib commit, so build, export and statement comparison can use one version; the original archive pinned v4.33.1, the community then checked its export with the tools of v4.36.0, and later moved the code as a whole to v4.36.0.
+  three-editions:
+    summary: The original archive (about 17.37 million lines, 175,187 files, v4.33.1), the compact edition (about 76,000 lines) and the readable edition (about 300,000 lines, 803 files, with a reading guide and file heads) prove the same five theorems; the book explains the readable edition, from which the main text was also written.
+  community-repo-drift:
+    summary: The community repository started from the original archive, was pruned and moved to v4.36.0, and after 25 November switched to the layout of the rewriting and keeps changing; the same object often has different names in different versions, and the book cites only the names at the pinned commit.
   dependent-type-theory:
-    summary: The logic of Lean is dependent type theory with inductive types and universe levels (a variant of the calculus of constructions); proofs are terms and propositions are types.
-    plan: Introduce dependent function types, inductive types, universes and proof irrelevance of Prop, and explain how they carry mathematical statements.
+    summary: Lean's logic is a dependent type theory with inductive types and universes (a variant of the calculus of constructions), in which proofs are terms and propositions are types; the final statements are terms of type Prop, and the type of characters in them depends on the modulus.
   propositions-as-types:
-    summary: In Lean, proving a theorem means constructing a term whose type is that proposition, and checking the proof means checking the type of that term.
-    plan: Using a lemma of the endgame as example, explain the relation between a theorem declaration, its proof term and type checking.
+    summary: In Lean, proving a theorem means constructing a term whose type is the proposition, and checking the proof means checking the type of the term; a lemma with a hypothesis is a function, and a lemma of the code turns a proof of (S2) into a proof of (S3).
   lean-4:
-    summary: Lean 4 is a theorem prover and programming language, consisting of a small trusted kernel, an elaborator, a tactic framework and a compiler.
-    plan: Outline the architecture of Lean 4 and toolchain versions, and note that the development's pinned version v4.33.1 is the one used in this book's check.
+    summary: Lean 4 is a theorem prover and programming language made of a small trusted kernel, an elaborator, a tactic framework, a compiler and the build tool Lake; only the kernel and the axioms are trusted, and the code explained here is pinned to v4.35.0.
   lean-kernel:
-    summary: The kernel is a small program that checks whether the proof term of each declaration is well typed; only declarations accepted by the kernel enter the environment, and it is the trusted basis of formal proofs.
-    plan: Explain what the kernel checks (types, definitional unfolding, rules of inductive types) and what it does not (the meaning of statements), and the difference between “accepted by the kernel” and “faithful statement”.
+    summary: The kernel is the small program that checks that the proof term of each declaration is well typed, and only declarations it accepts enter the environment; it checks types and definitional equality, not the meaning of statements, intermediate names or its own correctness.
   standard-axioms:
-    summary: 'Lean mathematics usually depends on only three axioms: propositional extensionality propext, the axiom of choice `Classical.choice`, and the soundness of quotients `Quot.sound`; any other axiom should be regarded as an additional assumption.'
-    plan: Explain the mathematical meaning of each of the three axioms, and why theorems depending only on them are regarded as having no extra assumptions.
+    summary: Lean mathematics usually depends on three axioms only, propositional extensionality propext, the axiom of choice Classical.choice and soundness of quotients Quot.sound; any other axiom (sorryAx, the authors' own axioms, the axiom used when a decision is made by compiled code) is an extra hypothesis, and the comparison configuration of the code explained here permits only these three.
   mathlib:
-    summary: Mathlib is the unified mathematics library maintained by the Lean community; the development is pinned to the commit corresponding to the v4.33.1 tag and builds only its own definitions on top of it.
-    plan: Introduce the organisation, versions and review process of Mathlib, and explain the commit used by the development and the third-party check that `its.olean` files match the official cache byte for byte.
+    summary: Mathlib, the unified mathematical library maintained by the Lean community, is the public vocabulary of statements; the code explained here is pinned to one of its official commits, the final statements use only its definitions, and it defines the Riemann Hypothesis but not the Generalized Riemann Hypothesis.
   mathlib-junk-values:
-    summary: Functions in Mathlib also take some value where they are mathematically undefined (such as \(1/0 = 0\) and \(\zeta(1) =\) \((\gamma-\log 4\pi)/2\)), and the additional conditions in a statement determine whether these values are touched.
-    plan: Explain the convention of total functions, and check for each of the five final statements whether conditions such as \(s \ne 1\) make the conventional values harmless.
+    summary: Mathlib's functions take some value where the mathematics is undefined (such as \(1/0=0\) and \(\zeta(1)=(\gamma-\log 4\pi)/2\)), and the extra conditions of a statement decide whether these values are touched; they are bookkeeping and make no false proposition provable, and the danger lies only on the reader's side.
   mathlib-riemann-zeta:
-    summary: Mathlib's riemannZeta is a function \(\mathbb{C}\to\mathbb{C}\) given by the Hurwitz \(\zeta\) continuation, and it takes the non-zero conventional value \((\gamma-\log 4\pi)/2\) at \(s = 1\).
-    plan: Give Mathlib's chain of definitions and key lemmas (functional equation, Euler product, non-vanishing for \(\operatorname{Re} s \ge 1\)), and explain that the condition \(s \ne 1\) in (S1) is in fact vacuous.
-  mathlib-riemann-hypothesis:
-    summary: 'Mathlib defines RiemannHypothesis as: for all s, if \(\zeta(s) = 0\), s is not \(-2(n+1)\) and \(s \ne 1\), then \(\operatorname{Re} s = 1/2\).'
-    plan: Give Mathlib's definition verbatim and compare it with the classical statement, and explain that in the development's `Main.lean` it resolves to _root_.RiemannHypothesis with no shadowing.
+    summary: Mathlib's riemannZeta is the total function \(\mathbb{C}\to\mathbb{C}\) given by the Hurwitz zeta function, defined as the continuation directly through the Mellin transform of a theta function, with the non-zero conventional value \((\gamma-\log 4\pi)/2\) at \(s=1\) and the true value \(-\tfrac12\) set by hand at \(s=0\).
   mathlib-dirichlet-l-function:
-    summary: For an arbitrary Dirichlet character modulo N, Mathlib defines the L-function as the continuation of the Dirichlet series; for imprimitive characters the Euler factors are not restored, and for modulus 1 it equals riemannZeta.
-    plan: Give the definition and basic lemmas, and explain what it means that the final statements (S2), (S3) include trivial and imprimitive characters.
+    summary: Mathlib defines the \(L\)-function of any Dirichlet character modulo \(N\ge1\) as a linear combination of Hurwitz zeta functions, the continuation of the Dirichlet series; imprimitive characters do not get their Euler factors back, modulus 1 gives riemannZeta, and it differs from LSeries, which is 0 on \(\operatorname{Re}s\le1\).
   mathlib-dirichlet-continuation:
-    summary: Mathlib proves the continuation of Dirichlet L-functions, the completed L-function, the functional equation for primitive characters and non-vanishing for \(\operatorname{Re} s \ge 1\), and the end of the development uses only these facts.
-    plan: List the Mathlib facts (M1)–(M10) used in the endgame with the corresponding Mathlib files, and note that the community version of `Statements.lean` imports only `LSeries.DirichletContinuation`.
+    summary: Mathlib proves the differentiability of Dirichlet \(L\)-functions, the change-of-level formula, the completed \(L\)-function, the functional equation for primitive characters and non-vanishing on \(\operatorname{Re} s\ge1\); the symmetry of zeros and New.grh use only these facts.
   statement-faithfulness:
-    summary: The kernel only guarantees that “what is written has been proved”; whether the statement is the mathematical proposition one intends requires human review of the definitions, conditions and conventional values.
-    plan: List the questions to ask when auditing final statements (whose definitions are used, any shadowing, whether side conditions change the meaning), and explain that misleadingly named intermediate definitions do not affect the correctness of the final theorems.
+    summary: The kernel guarantees only that the written statement is proved; whether the statement is the intended mathematical proposition must be reviewed by a person with six questions, namely whose definitions, whether names are swapped, the conditions, conventional values, equivalence with the classical statement, and whether only the standard axioms are used.
   print-axioms:
-    summary: '#print axioms lists all axioms a theorem depends on; it sees sorry, custom axioms and native decide, but not the meaning of a statement nor declarations added without the kernel, which need a static scan and independent checkers. The five final theorems depend only on propext, Classical.choice and Quot.sound (reported by third parties), and so do the four endgame theorems certified by the book.'
-    plan: Explain how the command works and its limits (it reports axioms depended on, not the meaning of statements), and give the third-party output for the development's five theorems and this book's output for the four endgame theorems.
+    summary: '#print axioms lists every axiom a theorem depends on; it sees sorry, the authors'' own axioms and decisions made by compiled code, but not the meaning of the statement or declarations added without the kernel, which need reading the source, kernel replay and independent checkers; the code explained here ships a file that runs it on the five theorems.'
   global-settings:
-    summary: maxHeartbeats, the limits of instance search, autoImplicit, allowUnsafeReducibility, hygiene, quotPrecheck and the pp options change only elaboration or display, not the rules of the kernel; the only option that lets unchecked declarations into the environment is debug.skipKernelTC. The archive uses 33 options; the unusual ones are allowUnsafeReducibility 37 times, hygiene false 31 times and quotPrecheck false 7 times; there is no debug option, and none touches the kernel.
+    summary: Options and attributes change only the resources or the behaviour of elaboration, not the rules of the kernel; the build file of the code explained here raises maxHeartbeats twentyfold, and Lib/Speed changes the simp set and instance priorities, none of which adds an axiom or enters the imports of Statements.lean.
+  reading-conventions:
+    summary: 'The conventions needed to read the intermediate statements of grh/src: the namespace New, the fixed letters P and D, objects extracted by choose, doubled Harish-Chandra parameters, classes as data, coercions, auto-parameters and recurring letters.'
+  library-conventions:
+    summary: The library src/Lib (495 files) holds known results that Mathlib lacks, often only in a weak form or variant that suffices and with its own definitions, with sources in the file heads; REFERENCES.md compared only part of the citations.
+  symbol-table:
+    summary: 'A table of the letters used in Chapters 11–25: their meaning, their name in the Lean code, their size for admissible data, and the page that defines them, with the places where the book''s notation differs from the code and the main-line text.'
   lean-correspondence:
     summary: The data file content/lean-links.jsonl records line by line, in the literature-links format (version 1.0.2), the correspondence between statements of this book and Lean declarations of the original code, with the relations exactMatch, closeMatch and this book's extension misnamed (in name only); as of 2026-11-24 it has 171 annotations on 91 pages and 165 declarations.
   mainline-text:
-    summary: A 67-page end-to-end reconstruction covers all five results and the load-bearing points, proves the analytic framework in the text, reconstructs the geometric core from the Lean text with declaration names, and lists seven internal packages not yet read through; drafted by AI under the author's direction, not externally reviewed, released under CC BY 4.0.
+    summary: The main text, The Rhythm of Primes 1.0.0, is written from the pinned readable edition, 677 rows of anchors tie its statements to declarations of the code, and its top-level chain agrees with the code item by item; §2 and Part I (the reduction) are complete proofs, Parts II–VI are often outlines in the vocabulary of the code, and the book does not adopt its claims that it proves the second part in full and that the formal verification establishes its correctness.
   divergence-table:
-    summary: 'All divergences between the manuscript, the public reconstructions and the code recorded while writing the proof route: 74 in batches 1–5 and 6 so far in batch 6. Each row records where it is, the declaration it rests on, who found it, whether it was checked in the code, the verdict from the code, and whether the manuscript was changed and in which commit; of the first 74 the manuscript was corrected for 69, item 5 of batch 3 (the partner map) was withdrawn, and batch 6 is not yet taken up. Verdicts on whether something is on the route are traces of callers by name, not computed dependency closures.'
+    summary: The 29 places where a text says something different from the pinned code, or where the book does not follow a text (19 in the main text, 4 in the outline read first, 1 in the workbook, 5 in the detailed exposition), each with what the text says, what the code or the book says, the consequence and the page where the book treats it, and the declarations compared in the Sources; among them, the target space is not definite, the claim to prove the second part in full does not hold, the reason given for \(m\) near \(\sqrt x\) does not yield \(\sqrt x\), the outline presents the \(m^2\) turns of the auxiliary forms as the factorisation of the chain, and the stronger bound of the detailed exposition has no support in the code.
+  comparison-texts:
+    summary: 'What each of the three comparison texts on the same code covers, how it relates to the pinned code and where it diverges: the outline read first gives complete steps for the reduction and the deduction of the main inequality and is the first reading; the workbook has the statements closest to the code, toy models and a list of inputs taken on trust; the detailed exposition is another derivation with changed parameters whose stronger bound has no support in the code, but whose references to the code are all accurate, so it serves as an index by topic; the reconstruction of the original archive is used only on the original route.'
   choice-of-d:
     summary: 'For an invertible class modulo \(N\) whose primes are \(\equiv7\pmod8\), some prime \(d\) of the class has no twist \(L(s,\xi\chi_d)\) vanishing in the box \(\operatorname{Re}s\ge\beta\), \(|\operatorname{Im}s|\le H\); fully proved: a zero forces a theta integral \(J\) to be large (three lines), the sum of \(J\) over the family is small (mean square and Pólya–Vinogradov), so bad primes number \(O(X^{1-\delta/2})\), against the divergence of \(\sum\log p/p\).'
   main-inequality:
@@ -713,7 +585,6 @@ concepts:
 sources:
   Lean 官方文档: Lean documentation
   Mathlib 文档: Mathlib documentation
-  待补出处: Sources to be added
   标准教材: Standard textbooks
 source_prefixes:
   Adriazola 仓库: Adriazola repository
@@ -740,3 +611,4 @@ source_prefixes:
   Rubinstein 提纲: Rubinstein outline
   Nelson 习题: Nelson workbook
   Li 讲解: Li exposition
+  Liu 附录: Liu, Appendix

@@ -68,16 +68,17 @@ G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x
 
 \(\gamma\) 是 \(\zeta\) 在极点处 Laurent 展开的常数项，所以凡是把 \(s=1\) 处的主部减干净的公式里都有它：显式公式、Hadamard 乘积中的常数 \(B=-\tfrac\gamma2-1+\tfrac12\log4\pi\)（[[hadamard-product]]）、素数和的常数项。
 
-在[证明路线](#/book/part-statement)中，\(\gamma\) 决定了平滑 Chebyshev 函数 \(G\) 的归一化（[[smoothed-chebyshev-functions]]）。由上面的展开，\(G\) 的 Mellin 变换
+在主线中，\(\gamma\) 出现在素数余项 \(R_1\) 的常数里。由 \(-\frac{\zeta'}{\zeta}(s)=\frac1{s-1}-\gamma+O(s-1)\)，斜坡和满足 \(\sum_{n\le x}\Lambda(n)\bigl(\frac1n-\frac1x\bigr)=\log x-1-\gamma+o(1)\)；对模奇素数 \(d\) 的 Legendre 符号 \(\chi_d\)，\(\sum_{n\le x}\Lambda(n)\chi_d(n)\bigl(\frac1n-\frac1x\bigr)\to-\frac{L'}{L}(1,\chi_d)\)。相减，\(q=1\) 时余项中的常数是
 \[
-F(s)=-\frac{\zeta'}{\zeta}(s)\frac1{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1}
+c_1=-1-\gamma+\frac{L'}{L}(1,\chi_d)
 \]
-在 \(s=1\) 处解析（[[mellin-transform-chebyshev]]）。这是必要的：[[windowed-landau-criterion]] 要求 Mellin 变换在 \(\operatorname{Re}s>\theta\) 中的每个极点实部都小于 1。由 Mertens 估计得到的 \(|G(x)|\le Bx\) 是判据对被积函数的增长假设，Lipschitz 界则用于判据的取样形式（[[windowed-landau-criterion]]）。同一个线性项 \(-1-\gamma\) 也出现在 [[inert-prime-identity]] 的主项 \(a\bigl(\log\tfrac aw-1-\gamma+\tfrac{L'}{L}(1,\chi)\bigr)\) 中，在链的记账里与另一侧的主项相抵（[[main-term-cancellation]]）。
+（[[one-sided-criterion]]）。同一个组合 \(\gamma-\frac{L'}{L}(1,\chi_d)\) 是 Chowla–Selberg 公式给出的 CM 椭圆曲线周期的指数（[[chowla-selberg-formula]]），它出现在周期 \(\Omega=\exp\bigl(\gamma-\frac{L'}{L}(1,\chi_d)\bigr)\frac{2\pi}{\mathrm{rd}_E}\) 中（[[sizes-of-data]]）。所以 \(\log(M/\Omega)=1+c_1+\log(M\mathrm{rd}_E/2\pi)\)：一个导数的大小与素数和的期望值都含 \(c_1\)，两者相减时 \(c_1\) 恰好消去，\(\gamma\) 也随之消去（[[total-remainder]]）。
 
 ## 出处
 
 - Titchmarsh 1986：\(\zeta(s)=\tfrac1{s-1}+\gamma+O(s-1)\)。
 - Davenport 2000：Euler 常数与 \(\zeta\) 在 1 附近的行为。
 - Montgomery–Vaughan 2007：Mertens 的估计与乘积公式；\(\sum_{n\le x}\Lambda(n)/n\) 的常数项与素数定理。
-- paper-adriazola-route §2.1：\(G\) 的定义 (2.1)、Mellin 变换 (2.3)–(2.4)、\(s=1\) 处的展开、界 (2.6)–(2.7)；§1.1 Result 3：惰性素数恒等式。
+- Liu，*The Rhythm of Primes*，§8.2（第 30 页），§13.2（第 60 页），命题 20.3（第 139 页），定理 B.21（第 466 页）。
+- Lean，commit `72fead10`：`New.re_logDerivMean_one_eq_add_re_logDeriv`、`New.re_logDerivMean_one`（`New/Reduction/Zeros/PrimeError.lean`）；`New.chowlaSelbergConst`（`Lib/General/NumberTheory/ImaginaryQuadraticField.lean`）；`New.Parameters.bigOmega`（`New/Reduction/Data/FieldsAndPlaces.lean`）；`New.Data.jetSize_sub_mainPrimeSum_le`（`New/UpperBound/Size/ArchimedeanSize.lean`）；Mathlib 的 `Real.eulerMascheroniConstant`。
 - \(\sum\Lambda(n)/n\)、Mertens 乘积与 \(G(10)\) 的数值：用 Python 直接计算。

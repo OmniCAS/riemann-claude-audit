@@ -20,7 +20,7 @@ G(x)=\log2\pi+\sum_\rho\frac{x^\rho}{\rho(1-\rho)}-\sum_{k\ge1}\frac{x^{-2k}}{2k
 \]
 零点和绝对收敛。
 
-对模 \(q>1\) 的本原特征 \(\chi\)，\(\psi(x,\chi)\)（[[twisted-chebyshev]]）有同样形状的公式，零点和遍历 \(L(s,\chi)\) 的非平凡零点。主项 \(x\) 不出现，因为 \(L(s,\chi)\) 在 \(s=1\) 没有极点；\(s=0\) 与平凡零点给出的项随 \(\chi\) 的奇偶性（[[character-parity]]）而变。对偶特征，\(s=0\) 是 \(L(s,\chi)\) 的零点，它与核 \(1/s\) 的极点合成二阶极点，多出一项 \(-\log x\)。同样的原因使 \(G_\chi\) 的公式中零点以外的部分是 \(O(\log x)\)，而不是常数加 \(O(x^{-2})\)。
+对模 \(q>1\) 的本原特征 \(\chi\)，\(\psi(x,\chi)\)（[[twisted-chebyshev]]）有同样形状的公式，零点和遍历 \(L(s,\chi)\) 的非平凡零点。主项 \(x\) 不出现，因为 \(L(s,\chi)\) 在 \(s=1\) 没有极点；\(s=0\) 与平凡零点给出的项随 \(\chi\) 的奇偶性（[[character-parity]]）而变。对偶特征，\(s=0\) 是 \(L(s,\chi)\) 的零点，它与核 \(1/s\) 的极点合成二阶极点，多出一项 \(-\log x\)。同样的原因使 \(\sum_{n\le x}\Lambda(n)\chi(n)(x/n-1)+\frac{L'}{L}(1,\chi)\,x\) 的公式中零点以外的部分是 \(O(\log x)\)，而不是常数加 \(O(x^{-2})\)。
 
 ## 证明
 
@@ -67,22 +67,23 @@ R(x)=\frac{G(x)-\log2\pi+T(x)}{\sqrt x}=\sum_{\gamma_\rho>0}\frac{2\cos(\gamma_\
 
 ![归一化的平滑 Chebyshev 函数与黎曼猜想下的界](figures/g-normalised.svg)
 
-*图：\(R(x)=(G(x)-\log2\pi+T(x))/\sqrt x\) 在 \(10\le x\le10^7\) 上（对数横轴），虚线是黎曼猜想下的界 \(\pm(2+\gamma-\log4\pi)\)。在 \(2\le x\le10^7\) 上，最大值是 \(R(3100)\approx0.01867\)（界的 40%），最小值是 \(R(319439)\approx-0.02268\)（界的 49%）。计算见[计算一栏](#/computations?at=g-function-bound)。*
+*图：\(R(x)=(G(x)-\log2\pi+T(x))/\sqrt x\) 在 \(10\le x\le10^7\) 上（对数横轴），虚线是黎曼猜想下的界 \(\pm(2+\gamma-\log4\pi)\)。在 \(2\le x\le10^7\) 上，最大值是 \(R(3100)\approx0.01867\)（界的 40%），最小值是 \(R(319439)\approx-0.02268\)（界的 49%）。*
 
 ## 在本问题中的作用
 
-显式公式是“零点控制素数”的精确形式。在定理 2 中取 \(T=\sqrt x\)：若黎曼猜想成立，则 \(\sum_{|\operatorname{Im}\rho|<T}|x^\rho/\rho|\ll\sqrt x\log^2T\)，于是 \(\psi(x)=x+O(\sqrt x\log^2x)\)；反过来，这样的误差界使 \(-\zeta'/\zeta\) 在 \(\operatorname{Re}s>\tfrac12\) 上除 \(s=1\) 外没有极点。所以黎曼猜想等价于 \(\psi(x)=x+O(x^{1/2+\varepsilon})\)（[[rh-and-prime-error]]）。带显式常数的形式是 \(|\psi(x)-x|<\sqrt x\log^2x/(8\pi)\)（\(x\ge73.2\)，[[schoenfeld-bounds]]），它在 \(10^7\) 以内的数值检验见[计算一栏](#/computations?at=psi-bound)。无条件地，把[[zero-free-region-zeta]]代入定理 2 给出带误差项的 [[prime-number-theorem]]；对特征的公式给出 [[pnt-arithmetic-progressions]]，并把 [[grh-dirichlet]] 与 \(\psi(x,\chi)\) 的误差联系起来。下一节的 [[guinand-weil-explicit-formula]] 把检验函数推广到一整类。
+显式公式是“零点控制素数”的精确形式。在定理 2 中取 \(T=\sqrt x\)：若黎曼猜想成立，则 \(\sum_{|\operatorname{Im}\rho|<T}|x^\rho/\rho|\ll\sqrt x\log^2T\)，于是 \(\psi(x)=x+O(\sqrt x\log^2x)\)；反过来，这样的误差界使 \(-\zeta'/\zeta\) 在 \(\operatorname{Re}s>\tfrac12\) 上除 \(s=1\) 外没有极点。所以黎曼猜想等价于 \(\psi(x)=x+O(x^{1/2+\varepsilon})\)（[[rh-and-prime-error]]）。带显式常数的形式是 \(|\psi(x)-x|<\sqrt x\log^2x/(8\pi)\)（\(x\ge73.2\)，[[schoenfeld-bounds]]），它在 \(10^7\) 以内的数值检验见[计算一栏](#/computations?at=psi-bound)。无条件地，把[[zero-free-region-zeta]]代入定理 2 给出带误差项的 [[prime-number-theorem]]；对特征的公式给出 [[pnt-arithmetic-progressions]]，并把 [[grh-dirichlet]] 与 \(\psi(x,\chi)\) 的误差联系起来。[[guinand-weil-explicit-formula]] 把检验函数推广到一整类。
 
-证明路线中的 [[windowed-landau-criterion]] 不用显式公式，只用 \(G\) 的 Mellin 变换：它的极点在哪里，留数是什么（[[mellin-transform-chebyshev]]）。定理 3 说明了目标中指数 \(\tfrac12\) 的来历：在黎曼猜想下 \(G=O(\sqrt x)\)，在广义黎曼猜想下 \(G_\chi=O(\sqrt x)\)（[[chebyshev-normalisation-heuristic]]），所以窗口上的界 \(G_\Lambda(x)\le x^{1/2+\varepsilon}\) 与相应特征的广义黎曼猜想一样强（[[window-inequality]]）。选取辅助素数时（[宿主域与辅助素数](#/book/part-host)），\(\psi(u,\chi)\) 的截断显式公式是经典输入之一：若 \(L(s,\chi)\) 在方盒 \(\operatorname{Re}s>1-\delta\)、\(|\operatorname{Im}s|\le Q\) 内没有零点，截断高度 \(T\le Q\) 以下的每个零点项至多是 \(u^{1-\delta}/|\rho|\)，于是除去截断误差 \(\frac uT\log^2(qu)\)，\(\psi(u,\chi)\) 比 \(u\) 小一个幂次。在形式化中，\(\psi\) 与 \(\psi(x,\chi)\) 的截断显式公式是作为引自文献的陈述出现的（[形式化的文献](#/book/part-literature)）。
+代码不用显式公式。本书对 [[existence-of-data]] 的定理 3（对数窗口中的素数）的证明经由 [[siegel-walfisz|Siegel–Walfisz 定理]]用到它，后者的证明从 \(\psi(x,\chi)\) 的截断公式出发；代码则用 Newman 的围道方法证明这条定理。单侧判据只用素数余项的变换：它在哪里有极点、留数是什么（[[one-sided-criterion]]，命题 7）。若写出余项的显式公式，零点 \(\rho\) 对应的项是 \(r_q(\rho)x^{\rho-1}\)，其中留数 \(r_q\) 在 \((0,1)\) 的实点处对 \(L(s,\psi)\) 的零点为正、对扭 \(L(s,\psi\chi_d)\) 的零点为负。判据不需要显式公式所要的零点计数与截断估计，而是用 Landau 引理，直接从余项的上界推出这些极点不存在。
 
 ## 常见误区
 
-两个公式的常数项符号相反：\(\psi\) 的公式里是 \(-\log2\pi\)，\(G\) 的公式里是 \(+\log2\pi\)，差别来自核 \(\frac1{s(s-1)}\) 在 \(s=0\) 的留数 \(-1\)。定理 1 中平凡零点的贡献 \(-\tfrac12\log(1-x^{-2})\) 是正的。定理 1 的零点和要成对地、对称地求和，重排可能改变它的值。最后，证明路线的组装中有一步带着“显式公式”的名字，它只是一行改写，不含显式公式的解析内容（[[fourier-dictionary]]）。
+两个公式的常数项符号相反：\(\psi\) 的公式里是 \(-\log2\pi\)，\(G\) 的公式里是 \(+\log2\pi\)，差别来自核 \(\frac1{s(s-1)}\) 在 \(s=0\) 的留数 \(-1\)。定理 1 中平凡零点的贡献 \(-\tfrac12\log(1-x^{-2})\) 是正的。定理 1 的零点和要成对地、对称地求和，重排可能改变它的值。
 
 ## 出处
 
 - Riemann 1859（素数个数的显式公式）；von Mangoldt 1895（\(\psi\) 的显式公式的证明）。
 - Davenport 2000：\(\psi\) 与 \(\psi(x,\chi)\) 的显式公式、截断形式及其证明。
 - Ingham 1932；Montgomery–Vaughan 2007：平滑形式与 \(\sum_\rho1/(\rho(1-\rho))\) 的值。
-- paper-adriazola-route §2.1，式 (2.3)–(2.5)；§2.6（\(G\) 的显式公式与 Figure 1）；§8.1 的 (C4)，Lemma 8.1。
+- Liu，*The Rhythm of Primes*，命题 4.9（第 18 页），命题 5.5（第 20 页）。
+- Lean，commit `72fead10`：代码中没有陈述显式公式的声明；[[existence-of-data]] 的定理 3 是 `New.exists_prime_modEq_one_log_mem`（`Lib/Analytic/Primes.lean`），用 Newman 的方法证明。
 - 数值：前 2000 个零点由 mpmath 计算，\(G\) 与 \(\psi\) 由筛法直接累加。

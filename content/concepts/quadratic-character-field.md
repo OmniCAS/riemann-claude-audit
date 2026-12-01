@@ -12,7 +12,7 @@
 1. \(\chi_D\) 是导子为 \(|D|\) 的实本原 [[dirichlet-character|Dirichlet 特征]]，\(\chi_D(-1)=\operatorname{sgn}D\)。反之，每个非主的实本原特征都恰是一个基本判别式的 \(\chi_D\)。
 2. 素数 \(p\) 在 \(K\) 中分裂、惯性或分歧，分别当且仅当 \(\chi_D(p)=1,-1,0\)（[[prime-splitting-ramification]]）。
 3. 对 \(\operatorname{Re}s>1\)，\(K\) 的 Dedekind zeta 函数满足 \(\zeta_K(s)=\zeta(s)L(s,\chi_D)\)。
-4. 设 \(h\) 是 \(K\) 的类数，\(w\) 是 \(K\) 中单位根的个数，\(D>0\) 时 \(\varepsilon_D>1\) 是基本单位。则（[[quadratic-character-field]]）
+4. 设 \(h\) 是 \(K\) 的类数，\(w\) 是 \(K\) 中单位根的个数，\(D>0\) 时 \(\varepsilon_D>1\) 是基本单位。则
 \[
 L(1,\chi_D)=\frac{2\pi h}{w\sqrt{|D|}}\quad(D<0),\qquad L(1,\chi_D)=\frac{2h\log\varepsilon_D}{\sqrt D}\quad(D>0).
 \]
@@ -27,15 +27,13 @@ L(1,\chi_D)=\frac{2\pi h}{w\sqrt{|D|}}\quad(D<0),\qquad L(1,\chi_D)=\frac{2h\log
 
 ## 例子
 
-\(K=\mathbb Q(\sqrt{-7})\)，\(D=-7\)。由互反律，\(\chi_{-7}(n)=(n/7)\)，在 \(n=1,\dots,6\) 上依次取 \(1,1,-1,1,-1,-1\)。整数环是 \(\mathbb Z[\alpha]\)，\(\alpha=\tfrac{1+\sqrt{-7}}2\)，极小多项式为 \(x^2-x+2\)。素数 \(2\)：\(-7\equiv1\pmod8\)，\(\chi_{-7}(2)=1\)，\(2\) 分裂为 \(\alpha\bar\alpha\)，\(\alpha\) 的范数是 \(\tfrac{1+7}4=2\)。素数 \(3\)：\((3/7)=-1\)，\(3\) 惯性；\(x^2-x+2\) 在 \(x=0,1,2\) 处模 \(3\) 取 \(2,2,1\)，没有根。素数 \(11\)：\((11/7)=(4/7)=1\)，\(11=(2+\sqrt{-7})(2-\sqrt{-7})\)。素数 \(7\) 分歧：\(7=-(\sqrt{-7})^2\)。\(\chi_{-7}(-1)=\chi_{-7}(6)=-1\)，与 \(D<0\) 一致。类数 \(h=1\)，\(w=2\)，类数公式给出 \(L(1,\chi_{-7})=\pi/\sqrt7\approx1.187410\)。在惰性素数恒等式中出现的常数是 \(\tfrac{L'}{L}(1,\chi_{-7})\approx0.015636\)，由 Hurwitz zeta 函数在 \(s=1\) 的 Laurent 展开计算，见[计算一栏](#/computations?at=class-number-formula)。
+\(K=\mathbb Q(\sqrt{-7})\)，\(D=-7\)。由互反律，\(\chi_{-7}(n)=(n/7)\)，在 \(n=1,\dots,6\) 上依次取 \(1,1,-1,1,-1,-1\)。整数环是 \(\mathbb Z[\alpha]\)，\(\alpha=\tfrac{1+\sqrt{-7}}2\)，极小多项式为 \(x^2-x+2\)。素数 \(2\)：\(-7\equiv1\pmod8\)，\(\chi_{-7}(2)=1\)，\(2\) 分裂为 \(\alpha\bar\alpha\)，\(\alpha\) 的范数是 \(\tfrac{1+7}4=2\)。素数 \(3\)：\((3/7)=-1\)，\(3\) 惯性；\(x^2-x+2\) 在 \(x=0,1,2\) 处模 \(3\) 取 \(2,2,1\)，没有根。素数 \(11\)：\((11/7)=(4/7)=1\)，\(11=(2+\sqrt{-7})(2-\sqrt{-7})\)。素数 \(7\) 分歧：\(7=-(\sqrt{-7})^2\)。\(\chi_{-7}(-1)=\chi_{-7}(6)=-1\)，与 \(D<0\) 一致。类数 \(h=1\)，\(w=2\)，类数公式给出 \(L(1,\chi_{-7})=\pi/\sqrt7\approx1.187410\)。数 \(\tfrac{L'}{L}(1,\chi_{-7})\approx0.015636\) 由 Hurwitz zeta 函数在 \(s=1\) 的 Laurent 展开计算，见[计算一栏](#/computations?at=class-number-formula)；对 \(d=7\)、\(q=1\)，素数余项的常数是 \(c_1=\tfrac{L'}{L}(1,\chi_{-7})-\gamma-1\approx-1.561580\)（[[one-sided-criterion]]）。
 
 \(K=\mathbb Q(\sqrt5)\)，\(D=5\)。因为 \(5\equiv1\pmod4\)，互反律给出 \((5/p)=(p/5)\)，所以 \(\chi_5(n)=(n/5)\)，它是偶的，与 \(D>0\) 一致。\(5\equiv5\pmod8\)，所以 \(\chi_5(2)=-1\)，\(2\) 惯性：\(x^2-x-1\) 模 \(2\) 没有根。\(\chi_5(11)=(11/5)=1\)，\(11\) 分裂：\(11=\tfrac{7+\sqrt5}2\cdot\tfrac{7-\sqrt5}2\)。基本单位 \(\varepsilon_5=\tfrac{1+\sqrt5}2\)，类数为 \(1\)，类数公式给出 \(L(1,\chi_5)=2\log\varepsilon_5/\sqrt5\approx0.430409\)。
 
 ## 在本问题中的作用
 
-证明路线中的惰性素数恒等式在虚二次域 \(\mathbb Q(\sqrt{-d})\) 上工作，\(d>3\) 是 \(\equiv3\pmod4\) 的素数。这时 \(-d\) 是基本判别式，并且对一切整数 \(n\) 有 \(\chi_{-d}(n)=(n/d)\)：奇素数处由互反律，\(n=2\) 处由第二补充律（\(d\equiv7\pmod8\) 时两边都是 \(1\)，\(d\equiv3\pmod8\) 时都是 \(-1\)），\(n=-1\) 处两边都是 \(-1\)。恒等式只用到 \(1-\chi(p^i)\) 的值：\(p\) 惯性且 \(i\) 为奇数时是 \(2\)，\(p\) 惯性且 \(i\) 为偶数时是 \(0\)，\(p\) 分裂时是 \(0\)，\(p=d\) 时是 \(1\)。它把惯性素数上的和写成主项 \(a\bigl(\log\tfrac aw-1-\gamma+\tfrac{L'}{L}(1,\chi)\bigr)\) 加上平滑 Chebyshev 函数之差，其中常数 \(\tfrac{L'}{L}(1,\chi)\) 有意义，是因为 \(L(1,\chi)\neq0\)（[[inert-prime-identity]]、[[l-nonvanishing-re-one]]）。
-
-辅助素数的选取要应付实特征可能的例外零点：素数上的 Legendre 符号和至多有一个例外，它来自 Landau–Page 定理（[[jacobi-sums-over-primes]]、[[exceptional-zero-landau-page]]）。
+主线在 \(K=\mathbb Q(\sqrt{-d})\) 上工作，\(d\) 是 \(\equiv7\pmod8\) 的素数。这时 \(-d\) 是基本判别式，并且对一切整数 \(n\) 有 \(\chi_{-d}(n)=(n/d)\)：在奇素数处由互反律，在 \(2\) 处两边都是 \(1\)，在 \(-1\) 处两边都是 \(-1\)。第 2 条决定了素数余项的权 \(\lambda_q(n)=\Lambda(n)(1-\chi_d(n))\)：\(1-\chi_d(p^i)\) 在惰性素数的奇次幂处为 \(2\)，在惰性素数的偶次幂与分裂素数的一切幂处为 \(0\)，在 \(d\) 的幂处为 \(1\)（[[one-sided-criterion]]）。惰性素数正是以 \(K\) 为复乘的椭圆曲线超奇异约化的素数，构造中的可除性就来自那里（[[argument-architecture]]）。第 3 条在代码中对这些域证明，连同类数是奇数这一事实。由于 \(L(1,\chi_d)\ne0\)（[[l-nonvanishing-re-one]]），\(\tfrac{L'}{L}(1,\chi_d)\) 是有限数；它进入素数余项的常数，\(q=1\) 时 \(c_1=\tfrac{L'}{L}(1,\chi_d)-\gamma-1\)，也进入 CM 曲线的周期 \(\Omega=\exp\bigl(\gamma-\tfrac{L'}{L}(1,\chi_d)\bigr)\cdot2\pi/\mathrm{rd}_E\)（[[sizes-of-data]]）。
 
 ## 常见误区
 
@@ -45,4 +43,4 @@ L(1,\chi_D)=\frac{2\pi h}{w\sqrt{|D|}}\quad(D<0),\qquad L(1,\chi_D)=\frac{2h\log
 
 - Davenport 2000：Kronecker 符号、实本原特征与类数公式，Siegel 定理。
 - Ireland–Rosen 1990：二次域中素数的分解。
-- paper-adriazola-route Result 3 与 §5.1 Proposition 5.1 与图 7（惰性素数恒等式，\(d=7\) 时 \(L'(1,\chi)/L(1,\chi)\approx0.01564\)）。
+- Lean，commit `72fead10`：`Lib/General/NumberTheory/ImaginaryQuadraticField.lean` 中的 `New.chiK`（Legendre 符号作为 \(K\) 的特征）、`New.QuadField.q_eq_iff_chiK_ne_neg_one` 与 `New.QuadField.span_eq_or_exists_span_eq_mul`（\(p\ne d\) 时的第 2 条）、`New.chowlaSelbergConst`（\(\gamma-\operatorname{Re}\tfrac{L'}{L}(1,\chi_d)\)）；`Lib/CM/ChowlaSelberg.lean` 中的 `New.QuadField.eulerProd_one_eq_zeta_mul`（实数 \(s>1\) 时的第 3 条）与 `New.QuadField.classGroup_sq_bijective`（类数是奇数）；`New/Reduction/Zeros/PrimeError.lean` 中的 `New.re_logDerivMean_one`（\(c_1\)）。

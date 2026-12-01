@@ -24,15 +24,15 @@ Harish-Chandra 证明了：不可约酉表示的 \(K\) 有限向量构成一个�
 \]
 （先对 \(x\) 积分，再用 Beta 积分与倍元公式），所以 \(d_{D_k}=\frac{k-1}{4\pi}\)，与 (d) 一致地正比于 \(|\langle\lambda,\alpha\rangle|=k-1\)。\(k=6\) 时积分值是 \(2.5132741=4\pi/5\)。
 
-对 \(\mathrm U(n)\) 型的根系，(d) 中的乘积是 \(\lambda\) 各分量的 Vandermonde 积，所以把一个分量 \(\lambda_s\) 加 \(1\)，形式维数乘以 \(\prod_{s'\neq s}\bigl|\frac{\lambda_s+1-\lambda_{s'}}{\lambda_s-\lambda_{s'}}\bigr|\)；代码中用的就是这个形式的形式维数之比。
+对 \(\mathrm U(n)\) 型的根系，(d) 中的乘积是 \(\lambda\) 各分量的 Vandermonde 积，所以把一个分量 \(\lambda_s\) 加 \(1\)，形式维数乘以 \(\prod_{s'\neq s}\bigl|\frac{\lambda_s+1-\lambda_{s'}}{\lambda_s-\lambda_{s'}}\bigr|\)。若用紧对偶 \(\mathrm U(n)\) 的 Haar 测度（总体积为 \(1\)）规范化 \(\mathrm U(p,q)\) 的 Haar 测度，则 \(d_{\pi_\lambda}=\prod_{a<b}|\lambda_a-\lambda_b|\big/\prod_{a<b}(b-a)\)：这就是 Weyl 维数公式给出的、紧对偶中最高权为 \(\lambda-\rho\) 的不可约表示的维数。
 
 ## 在本问题中的作用
 
-路线所用形式的阿基米德分量是酉群的离散序列。记账中的词就是秩向量的 Harish-Chandra 参数，即带大间隙的交错序列（[[words-and-codes]]）。[[near-orthogonality-theorem-s]] 中的 Poincaré 级数由顶权离散序列的矩阵系数构造，因为间隙大，这些矩阵系数可积；期望维数 \(D_*\) 含有它们的形式维数；在 Gram 块的主项中，局部质量与形式维数恰好相消。Theorem S 的维数一款是一个带速率的极限重数陈述：所有间隙至少为 \(Cr^{19}f^5\log(b\operatorname{rd}_E)\) 的离散序列，其重数在因子 \(1+O(e^{-crf\log r})\) 之内等于 \(D_*\)（[[pretrace-formula]]）。
+主线中不定号空间上的形式，在每个无穷位处的分量都是 \(\mathrm U(p,q)\) 的离散序列，参数带大间隙。目标形式的类型由目标参数给出，它是一个阶梯，较低的台阶彼此至少相隔间隙 \(h\)；间隙大时最低 \(K\) 型的系数 \(c_\lambda\) 可积并且衰减，幂等元 \(e_\lambda=d_{\pi_\lambda}\overline{c_\lambda}\) 是尖核：被它固定的有界函数是速降的尖形式，固定水平时空间有限维（[[target-forms]]、[[lit-rapid-decay-cusp-forms]]）。定理 B 中实位处的 Bessel 函数由离散序列的系数构造，Schur 正交关系 (d) 与形式维数进入 Poincaré 级数的二阶矩；目标的维数以有限群的阶、各无穷位处形式维数之积与质量三者之积为上界（[[bessel-systems]]、[[proof-of-theorem-b]]）。比较 \(W_j\) 与 \(Y_0\) 的简单迹公式时，间隙至少为 \(500n^3+10n^5\) 的离散序列幂等元代替了伪系数（[[equal-multiplicities]]）。单次提升 \(W_j\to V_j\) 两边的参数按离散序列的 theta 对应相配（[[descent-pairs]]、[[local-theta-correspondence]]），大间隙离散序列的周期由 Laplace 方法从下方估计（[[periods-laplace]]）。主线只对 \(\mathrm U(p,q)\) 与带间隙的参数证明它用到的部分：系数 \(c_\lambda\) 的平方可积与衰减、最低 \(K\) 型与 Casimir 值决定系数，以及上例中以紧对偶测度规范化的形式维数；它不假设离散序列的存在，也不用一般的分类定理（[[lit-discrete-series-classification]]）。
 
 ## 出处
 
-- Harish-Chandra 1965、1966（离散序列）；Schmid 1975、Hecht–Schmid 1975（最低 \(K\) 型与 Blattner 公式）；Knapp 1986（带例子的概观；\(\mathrm{SL}_2(\mathbb R)\)）；Wallach 1988（Harish-Chandra 模）；Lang 1975（\(\mathrm{SL}_2(\mathbb R)\)）。
-- paper-jaswal-zenodo §4.1（\(D_*\) 是体积、指标与形式维数之积）；paper-rubinstein-zeta §III.8 的 (R3)（带速率的极限重数与间隙条件）；paper-adriazola-route §4.6（预迹公式中离散序列矩阵系数的平方可积与带权可积）。
-- alpoge-lean-archive：`Formalism/SharpRestriction/CuspSpanNormBounds/OnePlaceEstimates.lean`（`FormalDegreeRatioAlt`，形式维数之比）。
+- Harish-Chandra 1965、1966（离散序列）；Schmid 1975、Hecht–Schmid 1975（最低 \(K\) 型与 Blattner 公式）；Knapp 1986（带例子的概观；\(\mathrm{SL}_2(\mathbb R)\)）；Wallach 1988（Harish-Chandra 模）；Lang 1975（\(\mathrm{SL}_2(\mathbb R)\)）；Flensted-Jensen 1980（系数 \(c_\lambda\)）。
+- Lean（提交 `72fead10`）：`Lib/DiscreteSeries/Character/FormalDegree.lean`（`New.Orbital.formalDegree_eq_weylDimensionPoly`：间隙至少 \(500n^3+10n^5\) 时形式维数等于 Weyl 维数多项式）；`Lib/DiscreteSeries/FlenstedJensen/PsiKTypes.lean` 与 `Lib/DiscreteSeries/FlenstedJensen/SquareIntegrability.lean`（Flensted-Jensen 的函数 \(c_\lambda\) 及其平方可积）；`Lib/DiscreteSeries/Rigidity/HighestVectorsAndFiltration.lean`（最低 \(K\) 型与 Casimir 值决定系数）；`Lib/Adelic/AutomorphicForms/RealConvolution.lean`（`New.isCuspKernel_typeKernel`）；`New/Spanning/Bessel/FillingData.lean`（形式维数进入 Bessel 系统）；`New/Spanning/SecondMoment/SpanningTheorem.lean`（`New.Data.targetDim_le_card_mul_besselDegree_mul_mass`）。
+- Liu，*The Rhythm of Primes*，附录 B.12，第 468 页；附录 A（大间隙的离散序列），第 451–457 页；§24.1，第 162 页。
 - 数值：直接计算。

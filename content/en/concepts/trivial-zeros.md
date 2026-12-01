@@ -51,14 +51,15 @@ In the formula for \(\psi\), the total contribution of the trivial zeros at \(x=
 
 ## Role in this problem
 
-The Riemann Hypothesis speaks only of the non-trivial zeros, so every statement of it must exclude the trivial zeros; otherwise it fails because \(\zeta(-2)=0\). The first final statement of the Lean proof of 2026 is written exactly this way: if \(\zeta(s)=0\), \(s\) is not one of \(-2,-4,\dots\) and \(s\neq1\), then \(\operatorname{Re}s=\tfrac12\) ([[final-statement-rh]]). The point \(s=0\) need not be excluded, since \(\zeta(0)=-\tfrac12\).
+The Riemann Hypothesis speaks only of the non-trivial zeros, so every statement of it must exclude the trivial zeros; otherwise it fails because \(\zeta(-2)=0\). The first final statement of the Lean proof explained in this book is written exactly this way: if \(\zeta(s)=0\), \(s\) is not one of \(-2,-4,\dots\) and \(s\neq1\), then \(\operatorname{Re}s=\tfrac12\) ([[final-statement-rh]]). The point \(s=0\) need not be excluded, since \(\zeta(0)=-\tfrac12\).
 
-In the endgame of [the proof route](#/book/part-statement), the trivial zeros are exactly the case left by the zeros of the cosine factor ([[endgame-reduction]]): when a zero \(s\) with \(\operatorname{Re}s<\tfrac12\) is reflected to \(t=1-s\) and \(\cos(\pi t/2)=0\), then \(s=-2k\); the case \(k>0\) is a trivial zero, excluded by the hypothesis of the statement, and \(k=0\) is excluded by \(\zeta(0)=-\tfrac12\). The final statements about Dirichlet \(L\)-functions concern only zeros in \(0<\operatorname{Re}s<1\), which contains no trivial zeros, so these need not be excluded one by one.
+In the last step of the main line ([[endgame-reduction]]), the trivial zeros are exactly the poles of \(\Gamma_{\mathbb R}\) at which \(\Lambda\) is finite: at \(s=-2k\) (\(k\ge1\)), \(\Lambda(s)=\Lambda(1+2k)\) is finite and non-zero, so \(\zeta(s)=\Lambda(s)/\Gamma_{\mathbb R}(s)=0\), and the functional equation does not reflect it to a zero in the right half-plane. The derivation is therefore run only for \(s\) that are not trivial zeros. The critical-line statements for Dirichlet \(L\)-functions concern only zeros in \(0<\operatorname{Re}s<1\), where there are no trivial zeros, so nothing has to be excluded there.
 
 ## Sources
 
 - Titchmarsh 1986: the trivial zeros and the functional equation; the formula for \(\zeta'(-2n)\).
 - Davenport 2000: the explicit formula for \(\psi\) with the term \(-\tfrac12\log(1-x^{-2})\).
 - Washington 1997: \(\zeta(1-n)=-B_n/n\).
-- paper-adriazola-route §2.6: the explicit formula for the smoothed Chebyshev function and the terms of the trivial zeros.
+- Liu, *The Rhythm of Primes*, §1.1 (p. 3) and Theorem 9.8 (p. 38).
+- Lean, commit `72fead10`: `riemannHypothesis` (`Main.lean`) and `New.zeta_zeros_on_line` (`New/Main.lean`); Mathlib's `riemannZeta_neg_two_mul_nat_add_one`.
 - The values of \(\zeta'(-2)\) and \(\zeta'(-4)\): computed with mpmath; the check of the values at negative integers: the computation functional-equations.

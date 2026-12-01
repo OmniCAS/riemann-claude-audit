@@ -4,7 +4,7 @@
 
 由[[critical-strip-line]]中的命题 1 与上一节的定理，非平凡零点都在开带 \(0<\operatorname{Re}s<1\) 中，带外的零点只有平凡零点 \(-2,-4,-6,\dots\)。所以 RH 也可以写成不提临界带的形式：对一切 \(s\in\mathbb C\)，若 \(\zeta(s)=0\) 且 \(s\notin\{-2,-4,-6,\dots\}\)，则 \(\operatorname{Re}s=\tfrac12\)。
 
-猜想提出于 1859 年，是 Hilbert 第八问题与 Clay 千禧年问题的一部分。在经典文献中它是公开问题；2026 年公布的一份 Lean 形式化声称给出了证明，这一声称与它的核验见[核验与代码](#/book/part-event)。
+猜想提出于 1859 年，是 Hilbert 第八问题与 Clay 千禧年问题的一部分。在经典文献中它是公开问题；2026 年公布的一份 Lean 形式化声称给出了证明，这一声称以及他人对它的机器检查见[这份形式化](#/book/part-formalization)。
 
 ### 等价形式
 
@@ -62,7 +62,7 @@ M(x) & -1 & 1 & 2 & -23 & -48 & 212\\
 \sqrt x & 3.2 & 10 & 31.6 & 100 & 316 & 1000
 \end{array}
 \]
-部分和一直小于 \(\sqrt x\)，符号没有规律。
+表中的部分和都小于 \(\sqrt x\)，符号没有规律。
 
 有限域上的类比可以完全算出来。\(\mathbb F_5\) 上的椭圆曲线 \(E:y^2=x^3+x+1\)：代入 \(x=0,1,2,3,4\)，右边模 \(5\) 是 \(1,3,1,1,4\)；模 \(5\) 的非零平方是 \(1,4\)，所以 \(1\) 与 \(4\) 各给出两个 \(y\)，\(3\) 给出零个。仿射点 \(8\) 个，加上无穷远点共 \(N=9\) 个。令 \(a=5+1-N=-3\)，\(E\) 的 zeta 函数的分子是 \(1-aT+5T^2=1+3T+5T^2\)，两根为 \(T=\frac{-3\pm i\sqrt{11}}{10}\)，\(|T|^2=\frac{9+11}{100}=\frac15\)。令 \(T=5^{-s}\)，这正是 \(\operatorname{Re}s=\tfrac12\)。曲线情形的“黎曼猜想”等价于 \(|N-q-1|\le2\sqrt q\)，这里 \(3\le2\sqrt5\approx4.47\)（[[hasse-weil-bound]]）。
 
@@ -72,7 +72,7 @@ M(x) & -1 & 1 & 2 & -23 & -48 & 212\\
 
 RH 是解析数论里大量结果的前提。它推出 [[lindelof-hypothesis]] \(\zeta(\tfrac12+it)\ll|t|^\varepsilon\)，推出相邻素数之差 \(p_{n+1}-p_n=O(\sqrt{p_n}\log p_n)\)，并把零点计数公式中的余项 \(S(T)\) 改进到 \(O(\log T/\log\log T)\)。已知的无条件结果离它还很远：无零点区域的宽度随高度趋于零（[[zero-free-region-zeta]]），临界线上的零点占全部零点的比例已知超过五分之二（[[critical-line-zeros-proportion]]），虚部不超过 \(3\cdot10^{12}\) 的零点已被严格验证都在线上（[[numerical-verification-rh]]）。对 Dirichlet L 函数的推广是 [[grh-dirichlet]]；有限域上曲线与簇的类比已是定理（[[weil-conjectures]]）。
 
-在主线中，RH 是第一条最终陈述，写成上面不提临界带的形式（[[final-statement-rh]]、[[mathlib-riemann-hypothesis]]）。主线要证明的是：对每个 Dirichlet 特征 \(\chi\)，\(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 中没有零点（\(\chi\) 是主特征时除去 \(s=1\)）。取模 \(1\) 的特征就得到形式 (ii)，再用函数方程把零点反射过去就得到 RH（[[endgame-reduction]]）。这个半平面陈述本身经由[[windowed-landau-criterion]]归结为一个单侧不等式：平滑的素数和 \(G(x)+\sum_iw_iG_{\chi_i}(x)\) 在一列窗口 \([Y,Y^\lambda]\) 上不超过 \(x^{1/2+C\varepsilon}\)（[[main-theorem-analytic]]、[[window-inequality]]）。这一组合总含 \(\zeta\) 对应的项 \(G\)，所以每一次应用都同时排除 \(\zeta\) 的零点。这个方向正是上面 (iv)\(\Rightarrow\)(ii) 的论证，只是只需上界、只需在窗口上成立。窗口不等式是证明路线后面的各章的内容；这条路线各环节的核验现状见[核验与代码](#/book/part-event)。
+这本书讲的 Lean 证明的第一条最终陈述就是 RH，写成上面不提临界带的形式（[[final-statement-rh]]）。论证要证明的是：对每个 Dirichlet 特征 \(\chi\)，\(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 中没有零点（\(\chi\) 是主特征时除去 \(s=1\)）。取模 \(1\) 的特征就得到形式 (ii)，再用函数方程把零点反射过去就得到 RH（[[endgame-reduction]]）。这个半平面陈述又归结为一个单侧不等式：对 \(18480\) 的每个倍数 \(q_0\) 与每个素数 \(d\equiv q_0/2-1\pmod{q_0}\)，只计入 \(\mathbb Q(\sqrt{-d})\) 中不分裂的素数（即惰性的素数与 \(d\)）、并限于模 \(q_0\) 余 \(1\) 的类的素数余项满足 \(R_{q_0}(x)\le x^{-1/2+\varepsilon}\)（\(x\) 充分大）（[[one-sided-criterion]]、[[one-sided-bound]]）。这个方向是上面 (iv)\(\Rightarrow\)(ii) 的论证的变形：只需上界，代价是对一类素数 \(d\) 都要成立。
 
 ## 常见误区
 
@@ -88,5 +88,6 @@ RH 不给出 \(\psi(x)-x=O(\sqrt x)\)：无条件地，\(\psi(x)-x\) 无穷多�
 - Titchmarsh 1986；Davenport 2000；Edwards 1974：等价形式、截断显式公式、RH 的推论。
 - von Koch（1901）：RH 下 \(\pi(x)=\operatorname{li}(x)+O(\sqrt x\log x)\)。Littlewood（1912）：形式 (v)；Littlewood（1914）：\(\pi(x)-\operatorname{li}(x)\) 与 \(\psi(x)-x\) 的振荡。Cramér（1920）：RH 下的素数间隔。Schoenfeld（1976）：RH 下的显式界。
 - 已知结果：Conrey（1989，比例超过五分之二）；Platt–Trudgian（2021，高度 \(3\cdot10^{12}\) 以下的验证）。
-- paper-adriazola-route §1.1 Result 1、§2.4 Corollary 2.5（窗口判据）、§2.6（\(G\) 的显式公式与数值图）。
+- Liu，*The Rhythm of Primes*，§1.1（第 3 页），定理 5.7 与 9.7（第 21、38 页）。
+- Lean，commit `72fead10`：`riemannHypothesis`（`Main.lean`），其类型是 Mathlib 的 `RiemannHypothesis`。
 - \(\psi\)、\(M(x)\) 与椭圆曲线点数的数值用 Python 计算；高度 1000 以下的零点见计算一栏。

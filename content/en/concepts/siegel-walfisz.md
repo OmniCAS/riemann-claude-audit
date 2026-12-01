@@ -28,8 +28,8 @@ Keep this modulus fixed and raise \(\log x\) from \(100\) to \(200\). The expone
 
 ## Role in this problem
 
-This gives uniform distribution without [[grh-dirichlet|GRH]] in the logarithmic-power range, where the error relative to the main term tends to zero. When [the proof route](#/book/part-statement) chooses auxiliary primes, the product of many congruence conditions gives a larger modulus, and an exception can change the relative main term. The tool there is the [[gallagher-pnt-progressions|relative estimate retaining the exceptional term]]. The logarithmic-power range explains why the term can be absorbed for smaller moduli.
+This gives uniform distribution without [[grh-dirichlet|GRH]] for moduli up to a power of \(\log x\), where the error relative to the main term tends to zero. It is the form in which Theorem 3 of [[existence-of-data]], primes in logarithmic windows, is proved there, with the modulus \(M_0^k\le W^A\le(\log Y)^A\). The Lean proof goes another way: the real characters modulo \(M_0^k\) come from the fixed modulus \(M_0^2\), so the zero-free region gives a disc about \(s=1\) without zeros, uniformly in \(k\), and Newman's contour argument on its boundary yields the prime. The prime number theorem for the remainder \(R_q\) in Theorem 4 of [[one-sided-bound]] is the case of a single fixed modulus.
 
 ## Sources
 
-Siegel 1935. Walfisz 1936. Davenport 2000. Montgomery–Vaughan 2007.
+Siegel 1935. Walfisz 1936. Davenport 2000. Montgomery–Vaughan 2007. Lean, commit `72fead10`: `New.exists_prime_modEq_one_log_mem` in `Lib/Analytic/Primes.lean` (the primes in windows, by Newman's method); `New.eventually_abs_primeRemainder_le` in `New/Reduction/Zeros/PrimeNumberTheorem.lean`.

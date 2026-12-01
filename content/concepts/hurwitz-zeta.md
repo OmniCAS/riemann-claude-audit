@@ -72,12 +72,13 @@ L(1,\chi_4)=-\tfrac14\bigl(\psi(\tfrac14)-\psi(\tfrac34)\bigr)=\tfrac14\,\pi\cot
 
 上面的分解给出每个 Dirichlet \(L\) 函数的延拓，包括非本原特征的 \(L\) 函数，并给出 \(L(1,\chi)\) 的闭合公式。广义黎曼猜想谈论的正是这些延拓的零点。
 
-[证明路线](#/book/part-statement)用到共轭关系 \(L(\bar s,\bar\chi)=\overline{L(s,\chi)}\)。平滑 Chebyshev 函数 \(G_\chi\) 是复函数 \(\widehat G_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n)(x/n-1)+\tfrac{L'}{L}(1,\chi)\,x\) 的实部。由共轭关系，\(\overline{\tfrac{L'}{L}(1,\chi)}=\tfrac{L'}{L}(1,\bar\chi)\)，所以 \(\overline{\widehat G_\chi}=\widehat G_{\bar\chi}\)，\(G_\chi=\tfrac12(\widehat G_\chi+\widehat G_{\bar\chi})\)；于是 \(G_\chi\) 的 Mellin 变换是两个特征的 Mellin 变换的平均，它的极点落在 \(L(s,\chi)\) 与 \(L(s,\bar\chi)\) 的零点上（[[smoothed-chebyshev-functions]]）。[[windowed-landau-criterion]] 排除这些极点，也就同时排除了 \(\chi\) 与 \(\bar\chi\) 的零点。
+这本书讲的 Lean 证明的最终陈述对一切 Dirichlet 特征（本原与否）陈述，其中的 \(L(s,\chi)\) 就是用这种分解定义的延拓（[[endgame-reduction]]）。主线还用到 Hurwitz zeta 函数延拓时所用的 theta 函数：\(\chi\) 的 theta 级数是这些 theta 函数在 \(a/q\) 处的组合，它在 \(u\mapsto1/u\) 下的变换公式由 Poisson 求和得到。[[choice-of-d]] 用这个公式把 \(\int|\theta_\chi(u)|\,du/u\) 在 \(u<q^{-1/2}\) 上的部分对折到 \(u>q^{-1/2}\) 上（[[dirichlet-theta-series]]）。
 
 ## 出处
 
 - Apostol 1976（T. M. Apostol, *Introduction to Analytic Number Theory*）：Hurwitz zeta 函数的延拓、\(\zeta(-k,a)\) 与 Hurwitz 公式。
 - Davenport 2000：Hurwitz zeta 与 \(L(s,\chi)\) 的分解，本原特征的函数方程。
 - Davenport–Heilbronn 1936（H. Davenport, H. Heilbronn, J. London Math. Soc. 11）：\(a\) 为有理数（\(a\neq\tfrac12,1\)）或超越数时 \(\zeta(s,a)\) 在 \(\operatorname{Re}s>1\) 中有无穷多个零点。
-- paper-adriazola-route §2.1：\(G_\chi\) 的定义 (2.2) 与 Mellin 变换 (2.3)。
+- Liu，*The Rhythm of Primes*，引理 B.10（第 461 页）。
+- Lean，commit `72fead10`：`New.hasMellin_thetaSeries_char`、`New.norm_thetaSeries_inv`（`Lib/Analytic/DirichletTheta.lean`，用 Mathlib 的 `HurwitzZeta.evenKernel_functional_equation` 与 `HurwitzZeta.oddKernel_functional_equation`）；Mathlib 的 `DirichletCharacter.LFunction` 通过 Hurwitz zeta 函数定义。
 - Catalan 常数与 \(L(2,\chi_4)\) 的数值：mpmath 计算。

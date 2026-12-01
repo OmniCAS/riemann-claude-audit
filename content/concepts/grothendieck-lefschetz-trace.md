@@ -30,8 +30,9 @@ H_c^i(\bar X,\mathbb Q_\ell)\bigr).
 
 ## 在本问题中的作用
 
-迹公式在有限域上把几何点数转成线性算子的谱数据。证明路线[解析框架](#/book/part-statement)的[[windowed-landau-criterion|窗口判据]]也从计数与零点的关系出发，使用的是整数情形的显式公式。在[思想来源](#/book/part-origins)中，[[stepanov-method|有限域类比]]解释了为什么计数误差会捕捉谱的位置。
+迹公式在有限域上把几何点数转成一个线性算子的谱数据，是[[explicit-formula|显式公式]]在有限域上的形式。主线不用它，而是用一个 Lefschetz 型的不动点公式：Atiyah 与 Bott 的 Woods Hole 公式（全纯 Lefschetz 公式）的一半，用于背景库在它自己的 \(\ell\) 进上同调之外并列构造的 Hodge 上同调（[[woods-hole-fixed-point]]，[[etale-cohomology-basics]]）。在酉群的 Kuga–Sato 型整模型上，Hecke 对应的各不动点（重合点）处的局部项按标记对分组，公式就变成一个只涉及 Hecke 函数的和为零。定理 C 的[同余部分](#/book/part-congruences)所用的 Galois 表示要经过这一步：由此证明定酉群上一个形式的 Hecke 特征值出现在上同调中。
 
 ## 出处
 
-Grothendieck 1977（《Cohomologie \(\ell\)-adique et fonctions \(L\)》，SGA 5）。Milne 1980（《Étale Cohomology》）。Deligne 1977（SGA \(4\frac12\)）。
+- Grothendieck 1977（《Cohomologie \(\ell\)-adique et fonctions \(L\)》，SGA 5）。Milne 1980（《Étale Cohomology》）。Deligne 1977（SGA \(4\frac12\)）。
+- Lean，commit `72fead10`：`New.Variety.ellAdicCohom.woods_hole`（`Lib/Cohomology/WoodsHole.lean`）；`New.Variety.Model.isNullHecke_of_isNullFamily`（`Lib/Shimura/Transfer/Lefschetz.lean`），它把局部项的消失变成按标记对求和的消失；`New.Variety.exists_isCoefficientSystem`（`Lib/Shimura/Transfer/WeightOccurs.lean`），特征值系统的出现。全纯 Lefschetz 公式见 Atiyah–Bott 1967–1968。

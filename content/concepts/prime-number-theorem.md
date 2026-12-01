@@ -57,11 +57,15 @@
 
 ## 在本问题中的作用
 
-素数定理是“\(\zeta\) 的零点控制素数”的第一个定量结果：误差由零点离 \(\operatorname{Re}s=1\) 的距离决定。已知的零点区域都随高度收缩到直线 \(\operatorname{Re}s=1\)，所以无条件的误差永远达不到 \(x\) 的负幂；黎曼猜想要求整个半平面 \(\operatorname{Re}s>\tfrac12\) 中没有零点，等价于误差 \(O(x^{1/2+\varepsilon})\)（[[rh-and-prime-error]]、[[riemann-hypothesis]]）。素数定理也决定了 Mertens 和 \(\sum_{n\le x}\Lambda(n)/n=\log x-\gamma+o(1)\) 中的常数（[[mertens-estimates]]），进而决定平滑和 \(G\) 中减去的 \((1+\gamma)x\)：由素数定理 \(G(x)=o(x)\)，而 \(G(x)=O(x^{1/2+\varepsilon})\) 等价于黎曼猜想（[[smoothed-chebyshev-functions]]）。对 Dirichlet 特征的同样论证给出[[pnt-arithmetic-progressions]]，其中需要单独处理可能的例外零点。[证明路线](#/book/part-statement)在选取辅助素数时用到带相对误差的算术级数素数定理（[宿主域与辅助素数](#/book/part-host)、[[dev-pnt-relative-error]]）。
+素数定理是“\(\zeta\) 的零点控制素数”的第一个定量结果：误差由零点离 \(\operatorname{Re}s=1\) 的距离决定。已知的零点区域都随高度收缩到直线 \(\operatorname{Re}s=1\)，所以无条件的误差永远达不到 \(x\) 的负幂；黎曼猜想要求整个半平面 \(\operatorname{Re}s>\tfrac12\) 中没有零点，等价于误差 \(O(x^{1/2+\varepsilon})\)（[[rh-and-prime-error]]、[[riemann-hypothesis]]）。素数定理也决定了 Mertens 和 \(\sum_{n\le x}\Lambda(n)/n=\log x-\gamma+o(1)\) 中的常数（[[mertens-estimates]]）。对 Dirichlet 特征的同样论证给出[[pnt-arithmetic-progressions]]，其中需要单独处理可能的例外零点。
+
+主线在两处用到它。余项的素数定理（[[one-sided-bound]]，定理 4）说：对每个 \(B\)，当 \(y\) 充分大时 \(|R_q(y)|\le(\log y)^{-B}\)。这是模 \(q\) 与模 \(qd\) 的特征的素数定理，带经典的误差项，由 \(\operatorname{Re}s=1\) 附近的无零点区域与一个 Tauber 型定理得到。它确定了余项定义中的常数 \(c_q\)，即使 \(R_q(x)\to0\) 的那个常数；它还使第二个截断 \(x_1\) 处的项可以忽略：单侧界中 \(R_{q_0}(x)\) 由 \(R_{q_0}(x_1)\) 与 \(R_1(x_1)\) 修正，而 \(x_1\ge x^{10^6}\)。另外，[[existence-of-data]] 需要算术级数中的素数：对 \(4\) 的倍数 \(M_0\) 与模 \(M_0^k\)，存在 \(p\equiv1\pmod{M_0^k}\)，使 \(\log p\) 落在一个长度为 \(W\) 的给定区间中；这由 Siegel–Walfisz 定理得到（[[siegel-walfisz]]）。
 
 ## 出处
 
 - Hadamard 1896；de la Vallée Poussin 1896、1899（误差项 \(e^{-c\sqrt{\log x}}\)）。
-- Davenport 2000（零点区域、截断的显式公式与带误差项的素数定理）；Montgomery–Vaughan 2007；Ingham 1932。
+- Davenport 2000（零点区域、截断的显式公式与带误差项的素数定理）；Montgomery–Vaughan 2007，推论 11.19；Ingham 1932。
 - Korobov 1958；Vinogradov 1958（更宽的零点区域与误差项）；Newman 1980（短的围道积分证明）。
+- Liu，*The Rhythm of Primes*，定理 6.3、6.5、6.6 与引理 6.4（第 22–23 页），定理 8.11（第 33 页）。
+- Lean，commit `72fead10`：`New.eventually_abs_primeRemainder_le`、`New.tendsto_primeRemainder`（`New/Reduction/Zeros/PrimeNumberTheorem.lean`）；`New.eventually_abs_le_inv_pow_of_transform`（`Lib/Analytic/PrimeNumberTheorem/Tauberian.lean`）；`New.exists_prime_modEq_one_log_mem`（`Lib/Analytic/Primes.lean`，代码用 Newman 的围道论证证明它）。
 - 表中数值由筛法到 \(10^8\) 直接计算，\(\operatorname{li}\) 由 mpmath 计算。

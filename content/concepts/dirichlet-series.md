@@ -60,7 +60,7 @@ Dirichlet 级数对乘法的作用，相当于幂级数对加法的作用：幂�
 
 ## 例子
 
-对模 4 的非主特征 \(\chi_4\)（\(\chi_4(n)=1,-1,0\) 分别对应 \(n\equiv1,3\) 与偶数 \(n\)），\(s=\tfrac12\) 处的级数 \(1-\tfrac1{\sqrt3}+\tfrac1{\sqrt5}-\tfrac1{\sqrt7}+\cdots\) 的项交错、递减并趋于 0，所以收敛；而 \(\sum n^{-1/2}\) 发散，所以不绝对收敛。这正是 \(\sigma_c=0<1=\sigma_a\)。在 \(s=1\) 处级数收敛到 \(\pi/4\)。
+对模 4 的非主特征 \(\chi_4\)（\(\chi_4(n)=1,-1,0\) 分别对应 \(n\equiv1,3\) 与偶数 \(n\)），\(s=\tfrac12\) 处的级数 \(1-\tfrac1{\sqrt3}+\tfrac1{\sqrt5}-\tfrac1{\sqrt7}+\cdots\) 的项交错、递减并趋于 0，所以收敛；而 \(\sum_{n\ \text{odd}}n^{-1/2}\) 发散，所以不绝对收敛。这正是 \(\sigma_c=0<1=\sigma_a\)。在 \(s=1\) 处级数收敛到 \(\pi/4\)。
 
 由 \((1*1)(n)=\sum_{d\mid n}1=d(n)\) 得 \(\zeta(s)^2=\sum_nd(n)n^{-s}\)，\(d(n)\) 是除数个数。取 \(n=12\)：分解 \(12=dm\) 有 \((1,12),(2,6),(3,4),(4,3),(6,2),(12,1)\) 六种，\(d(12)=6\)。同样，\(12\) 的因子 \(1,2,3,4,6,12\) 中只有 \(2,3,4\) 是素数幂，所以
 \[
@@ -78,11 +78,16 @@ Dirichlet 级数对乘法的作用，相当于幂级数对加法的作用：幂�
 
 \(\zeta(s)\) 与 \(L(s,\chi)\) 只在 \(\operatorname{Re}s>1\) 上由绝对收敛的 Dirichlet 级数给出。黎曼猜想谈论的零点全在 \(\zeta\) 的级数发散的地方，那里的值由 [[analytic-continuation]] 定义；对非主特征，\(L(s,\chi)\) 的级数在临界带里虽然条件收敛，零点的位置也无法从级数直接看出。级数在这一问题里的主要用处是对数导数：\(-\zeta'/\zeta=\sum_n\Lambda(n)n^{-s}\) 把素数编成系数，把零点变成极点，[[explicit-formula]] 就是由此得到的。
 
-[证明路线](#/book/part-statement)的解析框架正是建立在上面的斜坡积分上。[[smoothed-chebyshev-functions]] 是带斜坡权重的素数和，它们的 Mellin 变换是 \(-\tfrac{L'}{L}(s,\chi)\big/\bigl(s(s-1)\bigr)\) 加上抵消 \(s=1\) 处主部的项（[[mellin-transform-chebyshev]]）。[[windowed-landau-criterion]] 是 Landau 定理的一个变形：它不要求系数非负，而是从这些函数在一列窗口上的单侧上界推出 Mellin 变换在某个半平面里没有极点，也就是 \(L\) 函数没有零点。
+主线的出发点是这样一个级数恒等式。设 \(d\) 是不整除 \(q\) 的奇素数，\(\chi_d\) 是模 \(d\) 的 Legendre 符号；当 \(n\equiv1\pmod q\) 时令 \(\lambda_q(n)=\Lambda(n)\bigl(1-\chi_d(n)\bigr)\)，其余令 \(\lambda_q(n)=0\)。由特征的正交性，\(\lambda_q(n)=\varphi(q)^{-1}\sum_{\psi\bmod q}\bigl(\psi(n)-\psi\chi_d(n)\bigr)\Lambda(n)\)，再由 \(-\frac{L'}{L}(s,\chi)=\sum\chi(n)\Lambda(n)n^{-s}\)（[[log-derivative-l]]），当 \(\operatorname{Re}s>1\) 时
+\[
+\sum_{n\ge1}\lambda_q(n)n^{-s}=\frac{s}{\varphi(q)(s-1)}+G_q(s),
+\]
+其中 \(G_q\) 是对模 \(q\) 的特征 \(\psi\) 取平均的、扭 \(L(s,\psi\chi_d)\) 与 \(L(s,\psi)\) 的对数导数之差（主特征时 \(L(s,\psi)\) 换成 \((s-1)L(s,\psi)\)），再减去 \(1/\varphi(q)\)（[[one-sided-criterion]]，引理 4）。左边只在 \(\operatorname{Re}s>1\) 上有意义，右边在 \(\mathbb C\) 上亚纯，它的极点记下了这些 \(L\) 函数的零点；单侧判据从素数一侧的界读出这些极点不存在。
 
 ## 出处
 
 - Davenport 2000：特征的 \(L\) 级数及其收敛性。
 - Montgomery–Vaughan 2007：Dirichlet 级数的收敛横坐标、唯一性、Dirichlet 卷积与 Perron 公式。
 - landau-1905：系数非负的 Dirichlet 级数在实的收敛横坐标处有奇点。
-- paper-adriazola-route §2.1：斜坡的 Mellin 积分与式 (2.3)–(2.4)。
+- Liu，*The Rhythm of Primes*，定义 4.1 与引理 4.4（第 15–16 页）。
+- Lean，commit `72fead10`：`New.LSeries_lambdaKResidueClass_eq_add_logDerivMean`（`New/Reduction/Zeros/PrimeError.lean`）；Mathlib 的 `LSeries`。

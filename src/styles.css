@@ -3663,3 +3663,41 @@ a.wiki.stub { border-bottom-style: dotted; }
 .book-sections h2 > small {
   display: none;
 }
+
+/* ---------- the statement graph (#/statement-graph, src/statement-graph.js) ---------- */
+body[data-route="statement-graph"] .app {
+  height: calc(100vh - var(--topbar-h));
+}
+.sg-toolbar { justify-content: space-between; }
+.sg-title { margin: 0; font-size: 16px; font-weight: 600; }
+.sg-title small { margin-left: 6px; color: var(--muted); font-size: 13px; font-weight: 400; }
+.legend-item i.sg-swatch { border-color: var(--c); background: color-mix(in srgb, var(--c) 24%, var(--surface)); }
+.legend-item i.sg-edge { width: 22px; height: 0; border: 0; border-top: 2px solid var(--edge, #94a3b8); border-radius: 0; }
+.legend-item i.sg-edge-model { border-top-style: dashed; }
+.sg-info h3 { margin: 4px 0 8px; font-size: 17px; line-height: 1.35; }
+.sg-info .reader-concept-bar { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 13px; }
+.sg-info .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sg-step { color: var(--muted); font-size: 12.5px; }
+.sg-info p.sg-statement { margin: 10px 0; font-size: 14.5px; line-height: 1.65; }
+.sg-info p.sg-rests { padding: 6px 8px; border-radius: 6px; background: color-mix(in srgb, #b45309 8%, var(--surface)); font-size: 13px; }
+.sg-info .sg-page-link { padding: 0; font: inherit; text-align: left; }
+.sg-info .sg-see { margin-top: 2px; }
+.sg-info .sources { margin: 4px 0; padding-left: 18px; font-size: 13px; }
+.sg-info .sources li + li { margin-top: 3px; }
+.sg-lean code { overflow-wrap: anywhere; font-size: 12px; }
+.sg-info .sg-chip { display: inline-flex; align-items: center; gap: 5px; }
+.sg-info .sg-chip-model { border-style: dashed; }
+.sg-info .sg-prose { font-size: 14px; }
+.sg-info .sg-prose h2 { font-size: 15.5px; }
+.sg-info .sg-prose .math-display, .sg-info .sg-prose table { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 900px) {
+  body[data-route="statement-graph"] .app { height: auto; }
+  .sg-page .graph-body { grid-template-rows: 58vh auto; }
+  .sg-page .graph-info { max-height: none; overflow: visible; }
+}
+@media (max-width: 520px) {
+  .sg-toolbar, .sg-legend { padding-left: 12px; padding-right: 12px; }
+  .sg-title small { display: block; margin: 2px 0 0; }
+}
+.sg-info .sg-chip { text-align: left; }
+.sg-info p.sg-note { padding: 6px 8px; border-left: 3px solid var(--line); color: var(--muted); font-size: 13px; }

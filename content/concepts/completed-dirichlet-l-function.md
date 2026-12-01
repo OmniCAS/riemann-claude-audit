@@ -50,9 +50,9 @@
 
 ## 在本问题中的作用
 
-证明路线的末端推导在临界带中使用完全 L 函数。设 \(\psi\) 本原，\(0<\operatorname{Re}s<1\)，\(L(s,\psi)=0\)。由第二条 \(\Lambda(s,\psi)=0\)；函数方程给出 \(\Lambda(1-s,\bar\psi)=0\)；\(1-s\) 也在右半平面中，再用一次第二条得 \(L(1-s,\bar\psi)=0\)。若 \(\operatorname{Re}s<\tfrac12\)，则 \(\operatorname{Re}(1-s)>\tfrac12\)，这与半平面 \(\operatorname{Re}s>\tfrac12\) 上的非零性矛盾。所以半平面上的非零性推出临界带中的零点都在临界线上（[[endgame-reduction]]）。这里只用到 \(\Gamma\) 因子在右半平面不为零，不涉及左半平面中的抵消。
+从半平面过渡到临界线时（[[endgame-reduction]]），主线在临界带中使用完全 L 函数。设 \(\psi\) 本原，\(0<\operatorname{Re}s<1\)，\(L(s,\psi)=0\)。由第二条 \(\Lambda(s,\psi)=0\)；函数方程给出 \(\Lambda(1-s,\bar\psi)=0\)；\(1-s\) 也在右半平面中，再用一次第二条得 \(L(1-s,\bar\psi)=0\)。若 \(\operatorname{Re}s<\tfrac12\)，则 \(\operatorname{Re}(1-s)>\tfrac12\)，这与半平面 \(\operatorname{Re}s>\tfrac12\) 上的非零性矛盾。所以半平面上的非零性推出临界带中的零点都在临界线上。这里只用到 \(\Gamma\) 因子在右半平面不为零，不涉及左半平面中的抵消。
 
-平滑 Chebyshev 函数的 Mellin 变换用的是普通的对数导数 \(L'/L\)，而不是完全 L 函数；它在 \(\operatorname{Re}s>0\) 中的极点直接来自 \(L(s,\chi)\) 与 \(L(s,\bar\chi)\) 的零点（[[dirichlet-l-function]]、[[smoothed-chebyshev-functions]]）。
+在[[choice-of-d]]中，完全 L 函数以 \(\Gamma_j(s)L(s,\chi)\) 的形式出现，\(\Gamma_j(s)=\tfrac12\Gamma_{\mathbb R}(s+j)\)，它是本原扭的 theta 级数的 Mellin 变换（[[dirichlet-theta-series]]）。那里需要 \(\Gamma\) 因子在 \(\tfrac12\le\operatorname{Re}s\le1\) 中的一个矩形上有正的下界；这成立，因为 \(\Gamma_{\mathbb R}(s+j)\) 在 \(\operatorname{Re}s>0\) 中既无零点也无极点。
 
 ## 常见误区
 
@@ -65,3 +65,4 @@
 - Davenport 2000：\(\Gamma\) 因子、\(\xi(s,\chi)\) 与 \(\theta\) 级数，平凡零点。
 - Iwaniec–Kowalski 2004：完全 L 函数与无穷处的局部因子。
 - Tate 1967：局部 zeta 积分。
+- Lean，commit `72fead10`：Mathlib 的 `DirichletCharacter.gammaFactor`、`DirichletCharacter.completedLFunction` 与 `DirichletCharacter.LFunction_eq_completed_div_gammaFactor`；`Lib/Analytic/ZeroSymmetry.lean` 中的 `New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero`；`Lib/Analytic/DirichletTheta.lean` 中的 `New.gaussianMellin_eq`（\(\Gamma_j(s)=\Gamma_{\mathbb R}(s+j)/2\)）与 `New.hasMellin_thetaSeries_char`。

@@ -64,13 +64,7 @@ The first non-trivial zero is approximately \(\tfrac12+14.134725\,i\), followed 
 
 The Riemann Hypothesis is a statement about the non-trivial zeros of this function, and its significance comes from the explicit formula above: the real parts of the zeros control the error in counting primes. The equivalent forms, the known zero-free regions and the zeros on the critical line treated in later chapters are all statements about \(\zeta\).
 
-The first final statement of the claimed Lean proof of 2026 is the Riemann Hypothesis for this \(\zeta\) ([[final-statement-rh]]). The endgame of [the proof route](#/book/part-statement) reduces it to one deep statement: for every Dirichlet character \(\chi\) and \(\operatorname{Re}s>\tfrac12\), \(L(s,\chi)\neq0\), where \(s=1\) is excluded when \(\chi\) is principal ([[endgame-reduction]]). The \(L\)-function of the only character modulo 1 is \(\zeta\), so this statement contains "\(\zeta(s)\neq0\) for \(\operatorname{Re}s>\tfrac12\), \(s\neq1\)"; reflecting a zero \(\rho\) with \(\operatorname{Re}\rho<\tfrac12\) to \(1-\rho\) by the functional equation then gives the Riemann Hypothesis ([[endgame-reduction]]). This step is a short classical deduction; all the difficulty of the proof lies in the deep statement, whose verification status is described in [verification and code](#/book/part-event).
-
-The argument for the deep statement enters \(\zeta\) from the other side. The Mellin transform of the smoothed Chebyshev function
-\[
-G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x
-\]
-is \(-\tfrac{\zeta'}{\zeta}(s)\tfrac1{s(s-1)}-\tfrac1{(s-1)^2}+\tfrac{1+\gamma}{s-1}\) ([[smoothed-chebyshev-functions]], [[mellin-transform-chebyshev]]). By the Laurent expansion above it is analytic at \(s=1\); in \(\operatorname{Re}s>0\) its poles are exactly the zeros \(\rho\) of \(\zeta\), with residues \(-m_\rho/(\rho(\rho-1))\). At \(s=0\) it has one more pole, with residue \(\log2\pi\), which is the source of the constant term \(\log2\pi\) of the explicit formula. The [[windowed-landau-criterion]] derives the absence of these poles from upper bounds for \(G\).
+The first final statement of the Lean proof explained in this book is the Riemann Hypothesis for this \(\zeta\) ([[final-statement-rh]]). In the proof, \(\zeta\) is the \(L\)-function of the character modulo \(1\). The argument claims to show, for every Dirichlet character \(\chi\), that \(L(s,\chi)\) does not vanish on \(\operatorname{Re}s>\tfrac12\) (except at \(s=1\) when \(\chi\) is principal); for the character modulo \(1\) this says that \(\zeta\) has no zeros there (at \(s=1\) it has a pole), and the functional equation, which reflects a zero \(\rho\) with \(\operatorname{Re}\rho<\tfrac12\) to \(1-\rho\), then gives the Riemann Hypothesis ([[endgame-reduction]]). In the one-sided criterion the \(L\)-function of a principal character enters as \((s-1)L(s,\psi)\), which removes the pole of \(\zeta\) at \(s=1\) ([[one-sided-criterion]]).
 
 ## Common pitfalls
 
@@ -84,5 +78,6 @@ That there are no zeros on the boundary lines \(\operatorname{Re}s=0\) and \(\op
 - Davenport 2000: the theta function and the functional equation, the explicit formula, the asymptotic formula for \(N(T)\).
 - Edwards 1974 (H. M. Edwards, *Riemann's Zeta Function*): the continuation and the formula for \(\psi(x)\) in Riemann's paper.
 - Washington 1997: \(\zeta(1-n)\) and Bernoulli numbers.
-- paper-adriazola-route §2.1: the definition (2.1) of \(G\), its Mellin transform (2.3)–(2.4), the residues (2.5) and the classical facts used; §2.6: the explicit formula.
+- Liu, *The Rhythm of Primes*, §1.1 (p. 3) and Theorem 9.8 (p. 38).
+- Lean, commit `72fead10`: `riemannHypothesis` (`Main.lean`); Mathlib's `riemannZeta`.
 - Numerical values of zeros: the computation zeta-zeros-1000 (mpmath).

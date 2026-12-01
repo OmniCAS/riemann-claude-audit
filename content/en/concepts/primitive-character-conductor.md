@@ -51,9 +51,7 @@ For \(N\le30\) the number of primitive characters agrees with the formula in eve
 
 ## Role in this problem
 
-The statement (ZF) that the proof route claims to prove concerns only primitive characters: for every primitive character \(\psi\) and \(\operatorname{Re}s>\tfrac12\), \(L(s,\psi)\neq0\), where for \(\psi=\mathbf 1_1\) the pole \(s=1\) is excluded ([[endgame-reduction]]). Through \(\chi\mapsto\chi^*\) and a comparison of Euler factors it implies the same statement for all characters, with \(s=1\) excluded for the principal characters \(\mathbf 1_N\) ([[endgame-reduction]]). That the exceptions on the two sides match is exactly the third property: \(\chi\neq\mathbf 1_N\) implies \(\chi^*\neq\mathbf 1_1\).
-
-The endgame uses the functional equation to reflect a zero in the strip from \(L(s,\psi)\) to \(L(1-s,\bar\psi)\); this requires \(\bar\psi\) to be primitive as well, which is the fourth property ([[endgame-reduction]]).
+Every character is induced by a primitive one, and the main line uses this in three places. In the passage from (S2) to the critical-line statements, a zero of \(L(s,\chi)\) in the critical strip is a zero of \(L(s,\psi)\) for the primitive \(\psi\) inducing \(\chi\); the functional equation of \(\psi\), stated for primitive characters, reflects it to a zero of \(L(1-s,\bar\psi)\), and \(\bar\psi\) is primitive by the fourth property (Lemma 4 and Proposition 6 of [[endgame-reduction]]). In the [[choice-of-d]], Proposition 4 is proved for primitive characters, and the twists are primitive by the fifth property: if \(\psi\) is primitive modulo \(M\) and \(d\nmid M\) is a prime, then \(\psi\chi_d\) is primitive modulo \(Md\) (Lemma 7 there); the [[polya-vinogradov|Pólya–Vinogradov inequality]] is likewise proved first for primitive characters. In the [[sizes-of-data]], the number \(P(2^j)=2^{j-2}\) of primitive characters modulo \(2^j\) (\(j\ge3\)), with the conductor–discriminant formula, gives the root discriminant \(2^{u-1}\) of \(\mathbb Q(\zeta_{2^u})\).
 
 ## Common pitfalls
 
@@ -65,3 +63,4 @@ An imprimitive character and the primitive character inducing it are different f
 
 - Davenport 2000: primitive characters and the conductor.
 - Montgomery–Vaughan 2007: the number of primitive characters and properties of the conductor.
+- Lean, commit `72fead10`: `New.exists_isPrimitive_changeLevel_eq` in `Lib/Analytic/ZeroSymmetry.lean`; `New.isPrimitive_quadTwist` in `Lib/Analytic/QuadraticTwist.lean`; `New.norm_sum_le_of_isPrimitive` and `New.polya_vinogradov` in `Lib/Analytic/PolyaVinogradov.lean`; Mathlib's `DirichletCharacter.conductor_inv` (\(\bar\psi\) is primitive).

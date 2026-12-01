@@ -32,11 +32,12 @@
 
 ## 在本问题中的作用
 
-这一页的三件事在路线的 Galois 侧各用一次。Chebotarev 与 Brauer–Nesbitt 是减法原理的工具：两个奇秩扩张的 Galois 表示在密度为 \(1\) 的位上有相同的 Frobenius 特征多项式（差一组已知特征），由此剥出所求的表示（[[lg-construction-architecture]]）。伪特征是极限陈述 (Lim) 的工具：缺项权种子形式的表示的迹 \(\ell\) 进收敛，极限由半单表示实现（[[limit-statement-lim]]）。剩余可约表示是 \(\text{Ш}\) 加部的出发点：Tate 扭的 Selmer 类给出剩余为 \(1\oplus\Psi\oplus\Psi^{-1}\) 型的三维表示（[[residually-reducible-automorphy]]、[[load-bearing-d-sha-plus]]）。弱局部–整体陈述 (LG) 断言存在的 \(r\) 是这一页意义下的连续半单表示（[[weak-local-global-lg]]）。
+主线的 Galois 表示是这一页意义下的 \(\ell\) 进表示，有两处改动：“半单”换成迹形式在像的张成上非退化；与 Hecke 多项式的相容只对“大多数 Frobenius”要求，并且只到任意小的误差，即对每个 \(\varepsilon>0\)，\(\det(X-r(s))\) 的系数与 \(\iota(P_w)\) 相差小于 \(\varepsilon\)（[[galois-reps-definite-unitary]]）。定理 (a) 在这种形式下给出“迹由 Hecke 多项式决定”。定理 (b) 是构造的关键：表示先对奇秩、带尖型的形式从上同调中切出，再对一切形式取 \(\ell\) 进极限；所用的形式是“连续表示的迹的极限（按一致的线性组合逼近）仍是一个连续表示的迹”，以及“满足全部迹的多项式恒等式的函数是一个表示的迹”，这里假设的是全部恒等式，不只是上面的那一条。格与剩余表示出现在一阶的 Ribet 方法中：对一族在格上作用的矩阵表示构造一个公共的 Ribet 元（[[ribet-lemma-dvr]]、[[ribet-element]]）。
 
 ## 出处
 
 - Chebotarev 密度定理与 Brauer–Nesbitt：Serre 1968（\(\ell\) 进表示的讲义）。
 - 伪特征：Taylor 1991（Duke Math. J.）；Rouquier 1996；Chenevier 2014（行列式的推广）。
 - Ramanujan 同余与 \(\Delta\) 的剩余表示：Swinnerton-Dyer 1973。
-- alpoge-lean-archive：`src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TraceLimits/LimFinOddOf.lean`（`limFinOdd_of`：由迹的极限得到表示）；`src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/CoreAtQIffRowQ.lean`（`SubtractQ`、`subtractQ_of`：减法原理）；`src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/TwoUpOKOfSteps.lean`（`twoUpOK_of_k`）。
+- Lean（提交 `72fead10`）：`Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean`（`New.exists_rep_of_trace_identities`、`New.GaloisRep.exists_continuous_isTraceNondeg_of_tendsto_trace`：迹的恒等式与迹的极限）；`Lib/GaloisRep/Main/AttachedRepresentations.lean`（`New.GaloisRep.Attached`、`New.GaloisRep.Attached.trace_eq`）；`New/Congruences/FirstOrder/RibetLemma.lean`（`New.Selmer.exists_isCommonRibetElement_addVal_le`）。
+- Liu，*The Rhythm of Primes*，附录 B.23，定理 B.36，第 480 页；§38，第 369 页。

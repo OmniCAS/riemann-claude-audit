@@ -4,7 +4,7 @@
 
 ### 有限群的特征
 
-有限群 \(\Gamma\) 的复表示由特征决定，不可约特征构成类函数空间的标准正交基。Brauer 诱导定理：每个虚特征是从初等子群的一维特征诱导出的特征的整系数组合；路线所用的零次形式是：对每个表示 \(\rho\)，\(\chi_\rho-\dim\rho=\sum_ic_i\bigl(\operatorname{Ind}_{H_i}^\Gamma\chi_i-\operatorname{Ind}_{H_i}^\Gamma1\bigr)\)，\(c_i\in\mathbb Z\)，\(\chi_i\) 是子群 \(H_i\) 的一维特征。
+有限群 \(\Gamma\) 的复表示由特征决定，不可约特征构成类函数空间的标准正交基。Brauer 诱导定理：每个虚特征是从初等子群的一维特征诱导出的特征的整系数组合；它的一个零次形式是：对每个表示 \(\rho\)，\(\chi_\rho-\dim\rho=\sum_ic_i\bigl(\operatorname{Ind}_{H_i}^\Gamma\chi_i-\operatorname{Ind}_{H_i}^\Gamma1\bigr)\)，\(c_i\in\mathbb Z\)，\(\chi_i\) 是子群 \(H_i\) 的一维特征。
 
 ### Green 的尖特征与 Deligne–Lusztig 理论
 
@@ -16,7 +16,7 @@ Deligne–Lusztig 用 Deligne–Lusztig 簇的 \(\ell\) 进上同调构造虚特
 
 ### 深度零
 
-Moy–Prasad 滤链给每个不可约表示一个**深度**；对 \(\mathrm{GL}_n\)，\(\pi\) 的深度为零当且仅当 \(\pi^{K(1)}\ne0\)。深度零的尖表示都形如 \(\operatorname{c-Ind}_{F^\times K}^{G}\Lambda\)，\(\Lambda|_K\) 由 \(\mathrm{GL}_n(k)\) 的尖表示膨胀而来；反过来这样的紧诱导不可约且是尖的（Moy–Prasad，Morris）。路线所用的两条深度零陈述：(i) 若 \(\pi\) 的尖支集中每个表示的深度为零，则 \(\pi\) 的深度为零；(ii) 对标准抛物子群 \(P=MU\)，被 \(K(1)(U\cap K)\) 固定的向量双射地映到 Jacquet 模中被 \(M\) 的相应子群固定的向量（Moy–Prasad 的 Jacquet 模同构）。深度零尖表示的 Langlands 参数是不分歧扩张上驯特征的诱导，在惯性上为 \(\bigoplus_i\theta^{q^i}\)（[[local-langlands-gln]]）。
+Moy–Prasad 滤链给每个不可约表示一个**深度**；对 \(\mathrm{GL}_n\)，\(\pi\) 的深度为零当且仅当 \(\pi^{K(1)}\ne0\)。深度零的尖表示都形如 \(\operatorname{c-Ind}_{F^\times K}^{G}\Lambda\)，\(\Lambda|_K\) 由 \(\mathrm{GL}_n(k)\) 的尖表示膨胀而来；反过来这样的紧诱导不可约且是尖的（Moy–Prasad，Morris）。关于深度零还有两条事实：(i) 若 \(\pi\) 的尖支集中每个表示的深度为零，则 \(\pi\) 的深度为零；(ii) 对标准抛物子群 \(P=MU\)，被 \(K(1)(U\cap K)\) 固定的向量双射地映到 Jacquet 模中被 \(M\) 的相应子群固定的向量（Moy–Prasad 的 Jacquet 模同构）。深度零尖表示的 Langlands 参数是不分歧扩张上驯特征的诱导，在惯性上为 \(\bigoplus_i\theta^{q^i}\)（[[local-langlands-gln]]）。
 
 ### 代数群的模表示
 
@@ -30,9 +30,10 @@ Moy–Prasad 滤链给每个不可约表示一个**深度**；对 \(\mathrm{GL}_
 
 ## 在本问题中的作用
 
-Green 的参数化是最终组装的三个顶层假设之一 (G)，用于不可约性的联系条件（[[statement-g-green]]）；它也是部分局部 Langlands 陈述 \((\mathrm{LLC}^{-})\) 中深度零的类型律的来源：\(\mathbb Q_p\) 上扭过的深度零尖表示属于“好”的表示，它们的参数在惯性上由 Green 的正则特征给出（[[partial-llc]]）。深度零的诱导、Moy–Prasad 的 Jacquet 模同构、Brauer 诱导定理的零次形式与 Green 的正则特征都是秩 \(n\) 文献假设局部组中的项（[[lg-to-counting-chain]]、[[lit-depth-zero-induction]]、[[lit-green-parametrisation]]）；同组还有一条不属于表示论的项，Chevalley 关于单位同余子群的定理（[[lit-global-artin-reciprocity]]）。最低 alcove 的单性用于比较多项式表示中的整格，在整结构的论证中使用（[[lit-green-parametrisation]]）。Deligne–Lusztig 理论本身不进入路线，它说明 Green 的特征在一般约化群中的位置。
+主线只用 Green 理论的一部分，并且不经 Deligne–Lusztig 理论与 Brauer 诱导定理：Green 的尖类函数直接由 Green 的公式定义，它是尖的，由 Möbius 函数在非半单类上为零（Crapo 互补定理的一半）得到。它用在三处。第一，标签：剩余域上次数为 \(r\)、常数项非零、无平方因子的首一多项式命名 \(\mathrm{GL}_r\) 的一个 Green 特征及其幂等元，好形式是好的标签族的幂等元的像（[[labels-good-forms]]、[[green-characters]]）；这些幂等元也用于有界缺陷形式的计数（[[defect-count]]）。第二，一个不可约标签的幂等元膨胀到有限阿代尔群上，是在那个位处尖的检验函数，用于简单迹公式的比较（[[simple-trace-formula]]）。第三，分裂位处由标签给出的深度零型：主线不用 Moy–Prasad 的深度理论与紧诱导，而直接证明，带这种型的特征形式所附的 Galois 表示，在那个位处的惯性经由标签多项式的根给出的驯特征作用；这是上面“参数在惯性上为 \(\bigoplus_i\theta^{q^i}\)”的类比（[[lift-settings]]、[[galois-reps-definite-unitary]]）。最低 alcove 的单性不用。
 
 ## 出处
 
-- Serre 1977（有限群的线性表示，Brauer 定理）；Green 1955；Deligne–Lusztig 1976；Digne–Michel 1991；Moy–Prasad 1994, 1996；Morris 1999；Bushnell–Henniart 2005（深度零的驯对应）；Jantzen 2003（代数群的表示，连接原理与最低 alcove）。
-- alpoge-lean-archive，以下路径都在 `src/Development/AbelianVarietyTheory/PublishedTheorems/` 之下：`GaloisCohomology₂/BrauerDegreeZero.lean`（`BrauerDegreeZero`）；`GaloisCohomology₂/GreenRegularCharacters.lean`（`GreenRegularCharacters`）；`GaloisCohomology₂/DepthZeroInduction.lean`（`DepthZeroInduction`）；`GaloisGeometry₂/MoyPrasadJacquetIsoTrivial.lean`（`MoyPrasadJacquetIso`）；`GaloisCohomology₂/ChevalleyUnits.lean`（`ChevalleyUnits`）；`GlobalTheta/WeylDualWeylLatticesAgreeOfLowestAlcove.lean`（`InducedSimpleLowestAlcove`、`weylDualWeylLatticesAgree_of_lowest_alcove`）。
+- Serre 1977（有限群的线性表示，Brauer 定理）；Green 1955；Deligne–Lusztig 1976；Digne–Michel 1991；Springer 1974（Sém. Bourbaki 441）；Carter 1985；Moy–Prasad 1994, 1996；Morris 1999；Bushnell–Henniart 2005（深度零的驯对应）；Jantzen 2003（代数群的表示，连接原理与最低 alcove）。
+- Lean（提交 `72fead10`）：`Lib/LocalGL/Green/CuspidalFunctions.lean`（`New.Hall.isCuspidal_greenCuspidal`：Green 的类函数是尖的；`New.Hall.crapo_complementation`）；`Lib/LocalGL/Green/TauFunctions.lean`、`Lib/LocalGL/Green/LabelCharacters.lean`（标签的特征与幂等元）；`Lib/Adelic/TraceFormula/CuspidalType.lean`（尖的检验函数）；`Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean`（`New.GaloisRep.Attached.isLabelledAt`：带标签的形式在分裂位处的局部–整体相容）。
+- Liu，*The Rhythm of Primes*，附录 B.13，定理 B.25，第 469 页；§15.4，第 85 页；附录 B.23，定理 B.36，第 480 页。

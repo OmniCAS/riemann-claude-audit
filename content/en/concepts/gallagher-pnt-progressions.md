@@ -1,6 +1,6 @@
 ## Statement
 
-A least-prime bound needs only positive prime weight somewhere in a prescribed range. Obtaining many candidate primes in one progression requires comparing the error with the actual main term. Let \(q\) be a positive multiple of \(8\) and \(\gcd(a,q)=1\). Induce any exceptional character of conductor dividing \(q\) to modulus \(q\) and denote it by \(\chi_E\), with real zero \(\beta_E\). A candidate consists of a real non-principal character and a real zero with \(1-1/(8\log q)<\beta_E<1\). If there are candidates, the estimate below holds with one fixed choice of the pair. Define
+A least-prime bound needs only positive prime weight somewhere in a prescribed range. Obtaining many candidate primes in one progression requires comparing the error with the actual main term. Let \(q\ge3\) and \(\gcd(a,q)=1\). Induce any exceptional character of conductor dividing \(q\) to modulus \(q\) and denote it by \(\chi_E\), with real zero \(\beta_E\). A candidate consists of a real non-principal character and a real zero with \(1-1/(8\log q)<\beta_E<1\). If there are candidates, the estimate below holds with one fixed choice of the pair. Define
 \[
 M(x;q,a)=\frac{\operatorname{Li}(x)-\chi_E(a)\operatorname{Li}(x^{\beta_E})}{\varphi(q)},
 \]
@@ -40,8 +40,8 @@ The example's two main terms sum to \(2x/\varphi(q)\), but their difference is a
 
 ## Role in this problem
 
-The relative estimate incorporates exceptional bias into the main term. The [part on host fields and auxiliary primes](#/book/part-host) of the proof route uses it to [[dev-pnt-relative-error|count candidates subject to combined congruences]] and to track exceptional terms in quadratic character averages. Under [[grh-dirichlet|GRH]] there would be no real zero near \(1\). The unconditional input here allows for one. The chapter began with a conjecture about individual functions and ends with a prime count for varying moduli. Over finite fields, the setting of the next chapter, the corresponding square-root bound is a theorem.
+The relative estimate puts the bias caused by an exceptional zero into the main term. Under [[grh-dirichlet|GRH]] there would be no real zero near \(1\); the unconditional input here allows for one. The main line does not use it: its prime counts concern a fixed modulus or the moduli \(M_0^k\), where no exceptional zero occurs ([[exceptional-zero-landau-page]]).
 
 ## Sources
 
-Gallagher 1970 (*A large sieve density estimate near \(\sigma=1\)*, Theorem 7). Iwaniec–Kowalski 2004. For the relative form used in the proof route and its partial summation, see paper-adriazola-route §8.1. The version stated here uses the ranges given in the proof route, which differ from those of the original theorem.
+Gallagher 1970 (*A large sieve density estimate near \(\sigma=1\)*, Theorem 7). Iwaniec–Kowalski 2004. The ranges and the threshold for the exceptional zero stated here differ from those of the original theorem.

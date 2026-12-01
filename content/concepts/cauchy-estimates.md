@@ -44,10 +44,10 @@ Q(s)=\zeta(s)-\frac1{s-1}
 
 ## 在本问题中的作用
 
-在[[mellin-transform-chebyshev|平滑和的 Mellin 变换]]中，已消去 \(s=1\) 处的主部，因而剩下的极点反映 \(L\) 函数的零点。[证明路线](#/book/part-statement)的[[windowed-landau-pole-data|高阶系数估计]]选取实展开点，使最近的极点是一个实极点或一对共轭极点。去掉这些主部后，Cauchy 估计把其他部分的贡献压到更小的指数尺度。实极点给出的主项由留数的符号决定。共轭对给出的主项随 \(k\) 振荡，需要选取它为正且足够大的阶数，才能和窗口上的单侧上界比较。这个比较用在[[windowed-landau-criterion|窗口判据]]中。
-
-实际选择半径时，除了要避开下一层极点，还要保证闭圆盘位于变换的亚纯延拓域中。只要余项全纯，圆周上的模就有有限上界，这个上界可以依赖圆心和半径，但与系数的阶数无关。于是当阶数趋于无穷时，半径之间的严格差距就足以决定两项的相对大小。
+主线在余项的素数定理（[[one-sided-bound]]，定理 4）中两次用到 Cauchy 估计。第一次在直线 \(\operatorname{Re}s=1\) 附近界定 \(L\) 函数的导数：对充分大的 \(l\)（模不超过 \(e^l\)），在 \(\operatorname{Re}s\ge1-1/l\)、\(|s|\le3e^l\) 上有 \(|L(s,\chi)|\le l^2\)（主特征时乘以 \((s-1)/s\)），半径 \(1/(2l)\) 的圆盘上的 Cauchy 估计给出导数至多 \(2l^3\)。这个导数界把 3–4–1 不等式在 \(\operatorname{Re}s>1\) 给出的下界越过直线 \(\operatorname{Re}s=1\)，得到无零点区域 \(\operatorname{Re}s\ge1-l^{-25}\)（\(|s|\le e^l\)）以及那里的 \(|L'/L|\le2l^{25}\)（去掉极点之后）。第二次在 Tauber 型定理中：变换在远处实点的一个 Taylor 系数，一方面接近余项在给定点的值（[[laplace-transform]]），另一方面由伸到 \(\operatorname{Re}s=1\) 左侧的圆盘上的 Cauchy 估计而很小；两者比较就给出 \(|R_q(y)|\le(\log y)^{-B}\)。
 
 ## 出处
 
-Ahlfors 1979，*Complex Analysis*，导数的积分公式与 Cauchy 估计。Titchmarsh 1986，*The Theory of the Riemann Zeta-Function*，减去极点后的积分表示。paper-adriazola-route §2.3，最近极点的主部与高阶系数。
+- Ahlfors 1979，*Complex Analysis*：导数的积分公式与 Cauchy 估计。Titchmarsh 1986，*The Theory of the Riemann Zeta-Function*：减去极点后的积分表示。
+- Liu，*The Rhythm of Primes*，定理 6.3 与 6.5（第 22–23 页），引理 B.4–B.6（第 458–459 页），§B.3（第 459 页）。
+- Lean，commit `72fead10`：`New.norm_deriv_regularL_le`（`Lib/Analytic/PrimeNumberTheorem/LFunctionGrowth.lean`）；`New.norm_logDeriv_regularL_le`、`New.eventually_norm_logDeriv_entireL_le`（`Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean`）；`New.norm_iteratedDeriv_dslope_le`、`New.eventually_abs_le_inv_pow_of_transform`（`Lib/Analytic/PrimeNumberTheorem/Tauberian.lean`）。

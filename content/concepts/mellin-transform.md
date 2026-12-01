@@ -46,10 +46,16 @@ S_\zeta(x)=\sum_{n\le x}\Lambda(n)(x/n-1)
 
 ## 在本问题中的作用
 
-从 \(S_\zeta(x)\) 中减去 \(x\log x-(1+\gamma)x\)，其中 \(\gamma\) 为 Euler 常数，便得到[[smoothed-chebyshev-functions|平滑 Chebyshev 误差]] \(G(x)\)。这两项的变换恰好消去 \(s=1\) 处的整个主部。于是 \(\zeta\) 的非平凡零点表现为 \(G\) 的变换的极点。若对每个 \(\varepsilon>0\) 有 \(G(x)=O_\varepsilon(x^{1/2+\varepsilon})\)，积分便在 \(\operatorname{Re}s>1/2\) 内给出全纯函数，从而排除该半平面内的零点。
+上面例子中的斜坡和正是主线所用的权。设 \(d\) 是不整除 \(q\) 的奇素数，\(\chi_d\) 是模 \(d\) 的 Legendre 符号；当 \(n\equiv1\pmod q\) 时令 \(\lambda_q(n)=\Lambda(n)\bigl(1-\chi_d(n)\bigr)\)，其余令 \(\lambda_q(n)=0\)（[[one-sided-criterion]]）。和 \(\sum_{n\le x}\lambda_q(n)(\frac1n-\frac1x)\) 是以 \(\lambda_q\) 为系数的斜坡和除以 \(x\)，所以由例子中的计算，
+\[
+\int_1^\infty\sum_{n\le x}\lambda_q(n)\Bigl(\frac1n-\frac1x\Bigr)x^{-s}\,dx=\frac{D(s)}{s(s-1)},\qquad D(s)=\sum_{n\ge1}\lambda_q(n)n^{-s}\qquad(\operatorname{Re}s>1).
+\]
+再减去主项 \(\log x/\varphi(q)+c_q\) 的变换，就是判据的引理 5：素数余项 \(R_q\) 的变换是 \(\Phi(s)=\bigl(G_q(s)/s-c_q\bigr)/(s-1)\)。其中 \(G_q\) 由模 \(q\) 的 \(L(s,\psi)\) 与扭 \(L(s,\psi\chi_d)\) 的对数导数组成，所以 \(\Phi\) 在 \(\operatorname{Re}s>0\) 中的极点只可能位于这些 \(L\) 函数的零点处。判据随后在 \(x=e^v\) 下把它当作 Laplace 变换使用（[[laplace-transform]]）。
 
-[证明路线](#/book/part-statement)先在[[mellin-transform-chebyshev]]中算出 \(G\) 和带特征的同类函数的变换，再把它们的正权组合交给[[windowed-landau-criterion|窗口判据]]。要从窗口上的上界读出极点的位置，需要估计变换的高阶系数。代换 \(x=e^u\) 后，这些系数写成带指数权的矩，见下一节的[[laplace-transform|单侧 Laplace 变换]]。
+Mellin 变换在主线中还出现于 [[choice-of-d]]：\(\Gamma_j(s)L(s,\chi)\) 是 \(\chi\) 的 theta 级数的 Mellin 变换，软化子是 \(\chi\mu\) 的 theta 级数截断后的 Mellin 变换，二者的乘积在一个零点处被三线定理控制。
 
 ## 出处
 
-Titchmarsh 1948，*Introduction to the Theory of Fourier Integrals*，Mellin 反演。Davenport 2000，*Multiplicative Number Theory*，对数导数的 Dirichlet 级数。paper-adriazola-route §2.1，平滑素数幂和的变换。
+- Titchmarsh 1948，*Introduction to the Theory of Fourier Integrals*：Mellin 反演。Davenport 2000，*Multiplicative Number Theory*：对数导数的 Dirichlet 级数。
+- Liu，*The Rhythm of Primes*，引理 4.4–4.5（第 16–17 页）：\(\lambda_q\) 的 Dirichlet 级数与 \(R_q\) 的变换；§B.5 与引理 B.10（第 461 页）：theta 级数的 Mellin 变换。
+- Lean，commit `72fead10`：`New.integral_primeRemainder`（`New/Reduction/Zeros/PrimeError.lean`，代码把它写成 \(v\mapsto R_q(e^v)\) 的 Laplace 变换）；`New.gaussianMellin`、`New.hasMellin_thetaSeries_char`（`Lib/Analytic/DirichletTheta.lean`）。

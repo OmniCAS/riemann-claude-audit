@@ -10,7 +10,7 @@
 
 定理（尖谱的离散性）。固定中心特征 \(\omega\)。尖形式是速降的；它们在 \(L^2\) 中的闭包 \(L^2_{\mathrm{cusp}}(G,\omega)\) 分解为 \(G(\mathbb A)\) 的不可约酉表示的 Hilbert 直和，每个重数有限。
 
-出现在其中的不可约表示 \(\pi\) 称为**尖自守表示**（cuspidal automorphic representation）。由 Flath 定理，\(\pi\cong\bigotimes'_v\pi_v\) 是局部不可约表示的限制张量积，几乎所有 \(\pi_v\) 是不分歧的（[[lit-flath-theorem]]）。一般的**自守表示**是自守形式空间作为 \((\mathfrak g,K_\infty)\times G(\mathbb A_f)\) 模的不可约子商。若 \(G\) 在 \(F\) 上没有真抛物子群（例如全定号酉群，它是各向异性的），常数项条件是空的，每个自守形式都是尖形式；当 \(G(F_\infty)\) 紧时，固定水平 \(K_f\) 与 \(G(F_\infty)\) 的一个不可约表示作为权，自守形式空间是有限维的（[[automorphic-forms-definite-unitary]]）。
+出现在其中的不可约表示 \(\pi\) 称为**尖自守表示**（cuspidal automorphic representation）。由 Flath 定理，\(\pi\cong\bigotimes'_v\pi_v\) 是局部不可约表示的限制张量积，几乎所有 \(\pi_v\) 是不分歧的。一般的**自守表示**是自守形式空间作为 \((\mathfrak g,K_\infty)\times G(\mathbb A_f)\) 模的不可约子商。若 \(G\) 在 \(F\) 上没有真抛物子群（例如全定号酉群，它是各向异性的），常数项条件是空的，每个自守形式都是尖形式；当 \(G(F_\infty)\) 紧时，固定水平 \(K_f\) 与 \(G(F_\infty)\) 的一个不可约表示作为权，自守形式空间是有限维的（[[automorphic-forms-definite-unitary]]）。
 
 ## 例子
 
@@ -22,12 +22,14 @@
 
 ## 在本问题中的作用
 
-自守表示的 \(L\) 函数推广了 \(\zeta\) 与 Dirichlet \(L\) 函数，对它们的广义黎曼猜想是本问题最一般的形式（[[extended-riemann-hypothesis]]、[[regular-algebraic-representations]]）。
+自守表示的 \(L\) 函数推广了 \(\zeta\) 与 Dirichlet \(L\) 函数，对它们的广义黎曼猜想是本问题最一般的形式（[[extended-riemann-hypothesis]]）。
 
-在证明路线里，自守形式在三处出现。在[链的记账](#/book/part-chain)中，链在全定号酉群之间进行，自守形式是有限个格类上的取值于紧群表示的函数，theta 提升把一个群上的形式送到另一个群上（[[automorphic-forms-definite-unitary]]、[[global-theta-lift]]）。在[阿基米德侧](#/book/part-archimedean)，非定号酉群上的 Poincaré 级数是尖形式，它们的 Petersson 内积控制周期配对的大小（[[pretrace-formula]]、[[frame-theorem]]）。在 [Galois 侧](#/book/part-galois)，用到 CM 域上 \(\mathrm{GL}_n\) 的正则代数尖自守表示的 Galois 表示，以及定号酉群到 \(\mathrm{GL}_n\) 的基变换（[[weak-local-global-lg]]、[[base-change-unitary-gl]]）。
+主线中的自守形式都在 CM 域 \(E\) 上 Hermite 空间的酉群上，用的是上面定义的一个变体。取实位上的一个尖核 \(e\)：各无穷位处离散序列系数的幂等元之积，它可积、多项式衰减，是极小的卷积幂等元（[[discrete-series]]）。\(e\) 型的形式是 \([G]\) 上有界、连续、有水平、并被 \(e\) 的右卷积固定的函数：不要求 \(K_\infty\) 有限与 \(\mathfrak z\) 有限，中等增长换成了有界。对这种形式，主线证明了上面两条定理中它需要的部分：尖性、速降，以及固定水平时形式空间有限维（[[lit-rapid-decay-cusp-forms]]）。定号空间 \(X_j\)、\(V_j\) 上的形式是代数模形式，即有限个双陪集上取值于 Weyl 模的函数（[[source-forms]]、[[automorphic-forms-definite-unitary]]）；不定号空间 \(Y_0\) 上的目标形式是目标参数的离散序列给出的 \(e\) 型形式（[[target-forms]]），沿 Bessel 子群的 Poincaré 级数逐项投影后就是这样的形式（[[poincare-map]]、[[unfolding-second-moment]]）。Galois 一侧用到的是定号酉群上 Hecke 特征形式的 Galois 表示（[[galois-reps-definite-unitary]]）。
 
 ## 出处
 
 - Borel–Jacquet 1979（自守形式的定义与尖形式）；Borel 1963（类数有限）；Borel–Harish-Chandra 1962（算术商的体积有限）；Gelfand–Graev–Piatetski-Shapiro 1969（尖谱的离散分解）；Flath 1979（限制张量积）。
 - Bump 1997（模形式与 \(\mathrm{GL}_2(\mathbb A)\) 上的自守形式、强逼近）；Gelbart 1975；Gross 1999（在无穷处紧的群上的自守形式是有限集上的函数）；Deligne 1974（Ramanujan 猜想）。
+- Lean（提交 `72fead10`）：`Lib/Adelic/AutomorphicForms/Basic.lean`（`New.Space.IsAutomorphic`、`New.Space.IsForm`：\(e\) 型的形式，`New.Space.petersson`）；`Lib/Adelic/AutomorphicForms/RealConvolution.lean`（`New.IsCuspKernel`、`New.isCuspKernel_typeKernel`、`New.Space.exists_form_eq_tsum`）；`Lib/Adelic/AutomorphicForms/Cuspidality.lean`（`New.Space.IsForm.isCuspidal`、`New.Space.IsForm.mem_rapidFunctions`、`New.Space.finite_levelSpace`）；`Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean`（`New.AlgForm`：权为 \((\kappa,e)\) 的代数模形式）；`New/UpperBound/Objects/Rows.lean`（`New.Data.goodForms`、`New.Data.isCuspKernel_typeKernel_paramW`）。
+- Liu，*The Rhythm of Primes*，附录 B.12，第 468 页；附录 B.14，定理 B.26，第 469 页；§16.5，第 97 页。
 - 数值：Satake 参数的角度由 \(\tau(2)=-24\)、\(\tau(3)=252\) 计算。

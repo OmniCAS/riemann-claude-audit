@@ -64,13 +64,7 @@
 
 黎曼猜想是关于这个函数的非平凡零点的命题，它的意义在于上面的显式公式：零点的实部控制素数计数的误差。后面各章讲的等价形式、已知的零点区域与临界线上的零点，都是关于 \(\zeta\) 的陈述。
 
-2026 年那份声称的 Lean 证明，其第一条最终陈述就是关于这个 \(\zeta\) 的黎曼猜想（[[final-statement-rh]]）。[证明路线](#/book/part-statement)的末端推导把它归结为一条深部陈述：对每个 Dirichlet 特征 \(\chi\) 与 \(\operatorname{Re}s>\tfrac12\)，\(L(s,\chi)\neq0\)，其中 \(\chi\) 为主特征时排除 \(s=1\)（[[endgame-reduction]]）。模 1 的唯一特征的 \(L\) 函数就是 \(\zeta\)，所以这条陈述包含“\(\zeta(s)\neq0\)，\(\operatorname{Re}s>\tfrac12\)，\(s\neq1\)”；再用函数方程把 \(\operatorname{Re}s<\tfrac12\) 的零点 \(\rho\) 反射为 \(1-\rho\)，就得到黎曼猜想（[[endgame-reduction]]）。这一步是经典的短推导；证明的全部困难都在深部陈述上，它的核验情况见[核验与代码](#/book/part-event)。
-
-深部陈述的论证从 \(\zeta\) 的另一侧进入：平滑 Chebyshev 函数
-\[
-G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x
-\]
-的 Mellin 变换是 \(-\tfrac{\zeta'}{\zeta}(s)\tfrac1{s(s-1)}-\tfrac1{(s-1)^2}+\tfrac{1+\gamma}{s-1}\)（[[smoothed-chebyshev-functions]]、[[mellin-transform-chebyshev]]）。由上面的 Laurent 展开，它在 \(s=1\) 处解析；在 \(\operatorname{Re}s>0\) 中，它的极点恰好是 \(\zeta\) 的零点 \(\rho\)，留数为 \(-m_\rho/(\rho(\rho-1))\)。在 \(s=0\) 处它还有一个留数为 \(\log2\pi\) 的极点，这是显式公式中常数项 \(\log2\pi\) 的来源。[[windowed-landau-criterion]] 正是从 \(G\) 的上界推出这些极点不存在。
+这本书讲的 Lean 证明的第一条最终陈述就是关于这个 \(\zeta\) 的黎曼猜想（[[final-statement-rh]]）。在证明中，\(\zeta\) 是模 \(1\) 的特征的 \(L\) 函数。论证声称对每个 Dirichlet 特征 \(\chi\) 证明 \(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 上不为零（\(\chi\) 为主特征时除去 \(s=1\)）；取模 \(1\) 的特征，就是 \(\zeta\) 在那里没有零点（\(s=1\) 是极点），再用函数方程把 \(\operatorname{Re}s<\tfrac12\) 的零点 \(\rho\) 反射为 \(1-\rho\)，就得到黎曼猜想（[[endgame-reduction]]）。在单侧判据中，主特征的 \(L\) 函数以 \((s-1)L(s,\psi)\) 的形式进入，\(\zeta\) 在 \(s=1\) 处的极点就这样被消去（[[one-sided-criterion]]）。
 
 ## 常见误区
 
@@ -84,5 +78,6 @@ G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x
 - Davenport 2000：\(\theta\) 函数与函数方程、显式公式、\(N(T)\) 的渐近式。
 - Edwards 1974（H. M. Edwards, *Riemann's Zeta Function*）：Riemann 原文中的延拓与 \(\psi(x)\) 的公式。
 - Washington 1997：\(\zeta(1-n)\) 与 Bernoulli 数。
-- paper-adriazola-route §2.1：\(G\) 的定义 (2.1)、Mellin 变换 (2.3)–(2.4)、留数 (2.5) 与所用的经典事实；§2.6：显式公式。
+- Liu，*The Rhythm of Primes*，§1.1（第 3 页）与定理 9.8（第 38 页）。
+- Lean，commit `72fead10`：`riemannHypothesis`（`Main.lean`）；Mathlib 的 `riemannZeta`。
 - 零点的数值：计算一栏 zeta-zeros-1000（mpmath）。

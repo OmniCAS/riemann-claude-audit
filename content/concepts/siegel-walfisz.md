@@ -28,8 +28,8 @@ x^{\beta_E}=x\exp(-(1-\beta_E)\log x)
 
 ## 在本问题中的作用
 
-这是无需[[grh-dirichlet|GRH]]而能得到的一致分布结论。它覆盖对数幂模数，且在此范围内误差相对于主项趋于零。[证明路线](#/book/part-statement)选择辅助素数时，需要处理由许多同余条件积成的模数，并保留可能改变相对主项的例外贡献。对应工具是[[gallagher-pnt-progressions|带例外项的相对估计]]。对数幂范围解释了为何在较小模数下可以直接省去该项。
+这是无需[[grh-dirichlet|GRH]]而能得到的一致分布结论，覆盖不超过 \(\log x\) 的某个幂的模数，在此范围内误差相对于主项趋于零。[[existence-of-data]]的定理 3（对数窗口中的素数）就以这种形式证明，模数 \(M_0^k\le W^A\le(\log Y)^A\)。Lean 证明走另一条路：模 \(M_0^k\) 的实特征都来自固定的模数 \(M_0^2\)，所以零点区域给出 \(s=1\) 附近一个对 \(k\) 一致的无零点圆盘，再在圆周上用 Newman 的围道论证得到素数。[[one-sided-bound]]定理 4 中余项 \(R_q\) 的素数定理是单个固定模数的情形。
 
 ## 出处
 
-Siegel 1935。Walfisz 1936。Davenport 2000。Montgomery–Vaughan 2007。
+Siegel 1935。Walfisz 1936。Davenport 2000。Montgomery–Vaughan 2007。Lean，commit `72fead10`：`Lib/Analytic/Primes.lean` 中的 `New.exists_prime_modEq_one_log_mem`（窗口中的素数，用 Newman 的方法）；`New/Reduction/Zeros/PrimeNumberTheorem.lean` 中的 `New.eventually_abs_primeRemainder_le`。

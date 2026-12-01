@@ -32,9 +32,10 @@ U(V)=\{g\in\mathrm{GL}_E(V):\ h(gx,gy)=h(x,y)\},
 
 ## 在本问题中的作用
 
-这条路线中的 theta 提升是 CM 扩张 \(E/F\) 上 Hermite 空间的酉群之间的提升（[[iterated-theta-lifts]]）。路线用五族空间：提升链用全定的 \(X_j\)，\(\dim X_j=k+j(t+1)\)；记录的 Weil 数据用 \(Y_j\)（在每个实位上的符号差为 \((r+jt-\lfloor\tfrac{m-j}2\rfloor,\lfloor\tfrac{m-j}2\rfloor)\)，\(r=k+m-1\)）、\(W_j\)（秩 \(r\)，符号差 \((k+j-1,m-j)\)）、全定的 \(V_j\)（秩 \(r+t\)）与 \(\widetilde X\)（秩 \(r+mt\)）；每个空间都带一个幺模格（[[hermitian-lattices]]）。Weil 表示作用在 (b) 中辛空间的极化上，对偶对是 \((Y_j,Y_{j+1})\)、\((Y_{m-1},\widetilde X)\) 与 \((V_j,W_j)\)（[[reductive-dual-pairs]]、[[weil-representation]]）。分裂位处 \(U\cong\mathrm{GL}_n\) 是 Satake 参数与 Hecke 算子所在之处（[[smooth-representations]]）；实位处的符号差决定实群是紧的 \(U(n)\) 还是 \(U(p,q)\)，前者给出[[definite-unitary-groups|全定酉群]]。
+主线的一切空间都是 CM 域 \(E=K(\zeta)\) 在 \(E^+\) 上的 Hermite 空间，带一个点，即在有限位处取定的标准格（[[spaces-x-y-w-v]]）。全定的空间有：源形式所在的 \(X_0\)（秩 \(k\)），复合提升经过的 \(X_1,\dots,X_m\)（秩 \(k+j(t+1)\)），下降对中的 \(V_j\)（秩 \(r+t\)），没有负号的 \(W_m\)（秩 \(r\)），以及链的最后两个空间：\(Y_{m-1}\) 与链顶的 \(Y_m\subset X_m\)（余维 \(1\)）。不定的空间有：\(Y_0\)，即 \(X_0\) 加上 \(\varrho\) 个双曲平面与一条范数为 \(-N\) 的直线（\(m=2\varrho+2\)，秩 \(r=k+m-1\)）；链上 \(j\le m-2\) 的 \(Y_j\)（秩 \(r+jt\)，有 \(\lfloor(m-j)/2\rfloor\) 个负号）；以及 \(j<m\) 的 \(W_j\)（秩 \(r\)，与 \(Y_0\) 只在实位处的符号不同，有 \(m-j\) 个负号）。命题 (a) 的三种局部结构都用到：在分裂位处 \(U\cong\mathrm{GL}_n\)，选定位上的标签、Hecke 算子与 Satake 参数都在这里（[[labels-good-forms]]、[[hecke-operators]]）；在实位处符号决定实群是紧群 \(U(n)\) 还是 \(U(p,q)\)，后者的离散序列给出 \(Y_0\) 上目标形式的类型（[[target-forms]]）。命题 (b) 是 theta 提升的起点：Weil 表示作用在 (b) 中辛空间的一个极化上，主线的每一次提升都是一对这样的 Hermite 空间之间的 theta 提升（[[weil-representation]]、[[lift-chain]]）。
 
 ## 出处
 
 - Shimura 1964；Scharlau 1985（Hermite 空间、斜 Hermite 空间、酉群的局部结构）；Kudla 1994（酉对偶对、\(V\otimes_EW\) 上的辛型与分裂）。
-- alpoge-lean-archive：`src/Formalism/LocalRingCardinality/DataSpaces.lean`（`CMData`、`HSpace`、`HSpace.IsDefinite`、`sigYD`、`Spaces`）。
+- Lean（提交 `72fead10`）：`Lib/Adelic/Unitary/Defs.lean`（`New.Space`：带点的 Hermite 空间，即 \(E\) 上的矩阵 \(J\) 与 \(x\in\mathrm{GL}_n(\mathbb A)\)，\(x^{\mathsf H}Jx\) 在无穷位是符号的对角阵、在有限位是 \(1\)）；`New/UpperBound/Objects/Rows.lean`（`New.Data.spaceY`、`New.Data.spaceY_gram_eq`、`New.Data.spaceW`、`New.Data.negCount_signsW`：\(W_j\) 有 \(m-j\) 个负号）；`New/UpperBound/Objects/Parameters.lean`（`New.Data.negCount_gridSigns`：\(Y_j\) 有 \(\lfloor(m-j)/2\rfloor\) 个负号）；`Lib/Weil/DualPair/Defs.lean`（`New.pairWeil`：一对空间的 Weil 表示）。
+- Liu，*The Rhythm of Primes*，§15，第 79–85 页；附录 B.10，第 467 页。

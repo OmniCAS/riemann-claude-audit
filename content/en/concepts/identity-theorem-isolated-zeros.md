@@ -32,10 +32,10 @@ For discreteness, consider the entire function \((s-1)\zeta(s)\). It has value \
 
 ## Role in this problem
 
-Zeros enter the [[explicit-formula|explicit formula]] with multiplicity because the contour shift picks up poles of the logarithmic derivative. In the [[mellin-transform-chebyshev|transforms of the smoothed sums]] in [the proof route](#/book/part-statement), a zero \(\rho\) of multiplicity \(m\) gives the residue \(-m/[\rho(\rho-1)]\). For a real zero \(0<\rho<1\) this is positive. In a positively weighted combination of transforms, residues at a shared zero add without cancellation, as in [[windowed-landau-criterion]].
-
-Isolation is also used in [[windowed-landau-pole-data|choosing the nearest pole]]. Once a closed disc inside the domain contains a pole, the poles nearest to its centre can be selected from a finite set. This allows the disc to be enlarged slightly after their principal parts have been removed, as needed for the estimates in the next section.
+The main line uses this page three times in [[one-sided-criterion]]. The residues of Proposition 7 come from the fact proved here: for an entire function \(f\not\equiv0\), \((s-\rho)f'(s)/f(s)\to\operatorname{ord}_\rho f\); so the transform \(\Phi\) of the prime remainder has at most simple poles, and its residue \(r_q(\rho)\) is given by the orders of the zeros of the \(L\)-functions at \(\rho\), counted with multiplicity. Lemma 6 uses the identity theorem to show that \(G_q(1)\) is real: the imaginary part of \(G_q(x)/x-c_q\) is real-analytic on \([1,\infty)\) and vanishes on \((2,\infty)\), hence also at \(x=1\). Proposition 9 uses it to identify the Laplace integral on its half-plane of convergence with \(K/(s-\beta)-\Phi(s)\), so that Landau's lemma applies to the continuation of the latter.
 
 ## Sources
 
-Ahlfors 1979, *Complex Analysis*, for the identity theorem and multiplicities. Titchmarsh 1986, *The Theory of the Riemann Zeta-Function*, for the functional equation. paper-adriazola-route §2.1–§2.2 for the poles of the smoothed transforms and the choice of a nearest pole.
+- Ahlfors 1979, *Complex Analysis*, for the identity theorem and multiplicities. Titchmarsh 1986, *The Theory of the Riemann Zeta-Function*, for the functional equation.
+- Liu, *The Rhythm of Primes*, Lemmas 4.6–4.7 (p. 17), Proposition 4.9 (p. 18), Proposition 5.5 (p. 20).
+- Lean, commit `72fead10`: `New.tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt` (`Lib/Analytic/EntireLFunction.lean`); `New.ofReal_re_logDerivMean_one` (`New/Reduction/Zeros/PrimeError.lean`, Lemma 6); `New.eventuallyEq_of_eq_far_right` (`Lib/Analytic/Landau.lean`).

@@ -70,6 +70,13 @@ const RETIRED_ROUTES = {
   "verification-status": "#/book/g-claim", timeline: "#/book/g-claim", "open-questions": "#/book/ap-comparison",
   "deep-statement": "#/book/r-criterion", "community-version": "#/provenance", "expert-hexagon": "#/book/ap-comparison",
   "ideas-family": "#/ideas-primes-zeros", lean: "#/book/ap-original", item: "#/book/ap-original",
+  // Retired on 2026-11-30 with the rewrite of the Key ideas column (batch B5).
+  "ideas-chain-slopes": "#/ideas-cancellation", "ideas-explorations": "#/expert-questions",
+  "expert-criterion": "#/expert-analytic", "expert-stepanov": "#/ideas-stepanov", "expert-bost": "#/ideas-chebyshev",
+  "expert-integer": "#/expert-cm", "expert-chain": "#/expert-unitary-theta", "expert-accounting": "#/ideas-cancellation",
+  "expert-inputs": "#/expert-galois", "expert-gives": "#/expert-questions",
+  // Retired on 2026-12-01 (batch B4): the short guide to the endgame; its proof is the page endgame-reduction.
+  endgame: "#/c/endgame-reduction",
 };
 // The Lean code the book explains: grh/src of lsernau/grh-lean at a fixed commit (registry field `code`).
 const GRH_SOURCE = "https://github.com/lsernau/grh-lean";
@@ -97,26 +104,24 @@ function siteNav() {
     { id: "home", href: "#/", label: tr("总览", "Home"), route: "home" },
     { id: "book", href: "#/book", label: tr("正文", "Text"), route: "book" },
     { id: "ideas", label: tr("核心思路", "Key ideas"), groups: [
-      { heading: tr("八篇短文", "Eight short essays"), items: [
-        { route: "ideas-primes-zeros", href: "#/ideas-primes-zeros", label: tr("1. 素数的误差与零点", "1. The error in counting primes, and the zeros"), hint: tr("误差的大小就是零点的实部；平滑的素数和与一侧的界", "The size of the error is the real part of the zeros; the smoothed prime sum and a one-sided bound") },
-        { route: "ideas-why-hard", href: "#/ideas-why-hard", label: tr("2. 为什么难，以及函数域里为什么能做", "2. Why it is hard, and why it can be done over function fields"), hint: tr("已知结果离二分之一有多远；函数域上的证明", "How far the known results are from one half; the proof over function fields") },
-        { route: "ideas-stepanov", href: "#/ideas-stepanov", label: tr("3. Stepanov：用重数换精度", "3. Stepanov: precision bought with multiplicity"), hint: tr("辅助多项式、重数与平方根处的平衡", "The auxiliary polynomial, multiplicity and the balance at the square root") },
-        { route: "ideas-chebyshev", href: "#/ideas-chebyshev", label: tr("4. Chebyshev：可除性对大小", "4. Chebyshev: divisibility against size"), hint: tr("二项式系数的可除性与大小，以及为什么只给常数", "Divisibility and size of binomial coefficients, and why they give only constants") },
-        { route: "ideas-cm-integers", href: "#/ideas-cm-integers", label: tr("5. 新的“整数”：CM 曲线与惰性素数", "5. New “integers”: CM curves and inert primes"), hint: tr("惰性素数处的可除性正是平滑素数和的核", "Divisibility at inert primes is exactly the kernel of the smoothed prime sum") },
-        { route: "ideas-chain-slopes", href: "#/ideas-chain-slopes", label: tr("6. 用 theta 提升链代替重数", "6. A chain of theta lifts in place of multiplicity"), hint: tr("链长代替重数，斜率不等式代替零点计数，平衡给出二分之一", "Chain length for multiplicity, the slope inequality for counting zeros, the balance that gives one half") },
-        { route: "ideas-novelty", href: "#/ideas-novelty", label: tr("7. 什么是新的，专家怎么看", "7. What is new, and how experts see it"), hint: tr("新的、标准的与有争议的成分，以及专家的态度", "The new, the standard and the disputed ingredients, and how experts see them") },
-        { route: "ideas-explorations", href: "#/ideas-explorations", label: tr("8. 由此往下：玩具模型、副产品与推广", "8. Further: toy models, by-products and generalisations"), hint: tr("有限域玩具、K 理论副产品、Robin 型判据与推广（均未经审阅）", "The finite-field toy, a K-theory by-product, a Robin-type criterion and generalisations (none reviewed)") },
+      { heading: tr("七篇短文：证明的宏观读法", "Seven short essays: the proof from above"), items: [
+        { route: "ideas-primes-zeros", href: "#/ideas-primes-zeros", label: tr("1. 素数的余项与零点", "1. The prime remainder and the zeros"), hint: tr("形式化声称的结论；一个加权素数和；为什么一侧的上界就够", "What the formalisation claims; a weighted prime sum; why an upper bound on one side suffices") },
+        { route: "ideas-why-hard", href: "#/ideas-why-hard", label: tr("2. 为什么难，以及函数域里为什么能做", "2. Why it is hard, and why it can be done over function fields"), hint: tr("已知结果离二分之一有多远；函数域上的证明与这条证明借用的形状", "How far the known results are from one half; the proof over function fields and the shape this proof borrows") },
+        { route: "ideas-stepanov", href: "#/ideas-stepanov", label: tr("3. Stepanov：用重数换精度", "3. Stepanov: precision bought with multiplicity"), hint: tr("辅助多项式、平方根处的平衡；整数上由提升链代替重数", "The auxiliary polynomial and the balance at the square root; over the integers a chain of lifts replaces multiplicity") },
+        { route: "ideas-chebyshev", href: "#/ideas-chebyshev", label: tr("4. Chebyshev：可除性对大小", "4. Chebyshev: divisibility against size"), hint: tr("一个整数只给常数；一族向量的 Gram 行列式从两侧界定", "One integer gives only constants; the Gram determinant of a family bounded from both sides") },
+        { route: "ideas-cm-integers", href: "#/ideas-cm-integers", label: tr("5. 新的“整数”：CM 曲线与不分裂的素数", "5. New “integers”: CM curves and non-split primes"), hint: tr("超奇异约化给出的可除指数，按位求和就是素数和", "Exponents of divisibility from supersingular reduction, summed over the places, are the prime sum") },
+        { route: "ideas-cancellation", href: "#/ideas-cancellation", label: tr("6. 三条定理：相消与二分之一", "6. Three theorems: what cancels, and one half"), hint: tr("定理 A、B、C，主量的相消，主不等式与指数二分之一", "Theorems A, B and C, the cancellation of the main amount, the main inequality and the exponent one half") },
+        { route: "ideas-novelty", href: "#/ideas-novelty", label: tr("7. 什么是经典的，什么看起来是新的", "7. What is classical, and what looks new"), hint: tr("按代码自己的分类；背景库的较弱形式；社区的反应", "Following the code's own classification; weaker forms in the library; how it has been received") },
       ] },
-      { heading: tr("给专家：核心构造与收获", "For experts: the core constructions and what they give"), compact: true, items: [
-        { route: "expert-intro", href: "#/expert-intro", label: tr("0. 导言：读法与状态", "0. Introduction: how to read it, and the status tags") },
-        { route: "expert-criterion", href: "#/expert-criterion", label: tr("1. 要证明的不等式", "1. The inequality to prove") },
-        { route: "expert-stepanov", href: "#/expert-stepanov", label: tr("2. 模板：Stepanov 方法", "2. The template: Stepanov's method") },
-        { route: "expert-bost", href: "#/expert-bost", label: tr("3. 数域上的零点对极点", "3. Zeros against poles over a number field") },
-        { route: "expert-integer", href: "#/expert-integer", label: tr("4. 新的整数", "4. The new integer") },
-        { route: "expert-chain", href: "#/expert-chain", label: tr("5. 提升链给出的重数", "5. Multiplicity from a chain of lifts") },
-        { route: "expert-accounting", href: "#/expert-accounting", label: tr("6. 记账与指数二分之一", "6. The accounting and the exponent one half") },
-        { route: "expert-inputs", href: "#/expert-inputs", label: tr("7. 控制损失的输入", "7. The inputs that control the losses") },
-        { route: "expert-gives", href: "#/expert-gives", label: tr("8. 这一机制给出什么", "8. What the mechanism gives") },
+      { heading: tr("给专家：按方向的入口", "For experts: entries by field"), compact: true, items: [
+        { route: "expert-intro", href: "#/expert-intro", label: tr("0. 导言：读法与状态", "0. Introduction: how to read it, and the statuses") },
+        { route: "expert-analytic", href: "#/expert-analytic", label: tr("1. 解析数论", "1. Analytic number theory") },
+        { route: "expert-cm", href: "#/expert-cm", label: tr("2. 复乘与形式群", "2. Complex multiplication and formal groups") },
+        { route: "expert-unitary-theta", href: "#/expert-unitary-theta", label: tr("3. 酉群与 theta 对应", "3. Unitary groups and the theta correspondence") },
+        { route: "expert-automorphic", href: "#/expert-automorphic", label: tr("4. 自守形式与 Poincaré 级数", "4. Automorphic forms and Poincaré series") },
+        { route: "expert-galois", href: "#/expert-galois", label: tr("5. Galois 表示与 p 进 Hodge 理论", "5. Galois representations and p-adic Hodge theory") },
+        { route: "expert-questions", href: "#/expert-questions", label: tr("待读清单与给专家的问题", "Reading list and questions for experts") },
+        { route: "statement-graph", href: "#/statement-graph", label: tr("陈述依赖图：第 11–25 章", "Statement graph: chapters 11–25") },
       ] },
     ] },
     { id: "concepts", label: tr("概念", "Concepts"), items: [
@@ -185,54 +190,46 @@ document.addEventListener("keydown", event => { if (event.key === "Escape") clos
  */
 const guide = (file, title, subtitle, other, concepts = []) => ({ file, get title() { return tr(...title); }, get crumb() { return tr(...title); }, get subtitle() { return tr(...subtitle); }, get other() { return other.map(([route, label]) => [route, tr(...label)]); }, concepts: [...new Set(concepts)] });
 const L = {
-  "ideas-primes-zeros": ["素数的误差与零点", "The error in counting primes, and the zeros"],
+  "ideas-primes-zeros": ["素数的余项与零点", "The prime remainder and the zeros"],
   "ideas-why-hard": ["为什么难，以及函数域里为什么能做", "Why it is hard, and why it can be done over function fields"],
   "ideas-stepanov": ["Stepanov：用重数换精度", "Stepanov: precision bought with multiplicity"],
   "ideas-chebyshev": ["Chebyshev：可除性对大小", "Chebyshev: divisibility against size"],
-  "ideas-cm-integers": ["新的“整数”：CM 曲线与惰性素数", "New “integers”: CM curves and inert primes"],
-  "ideas-chain-slopes": ["用 theta 提升链代替重数", "A chain of theta lifts in place of multiplicity"],
-  "ideas-novelty": ["什么是新的，专家怎么看", "What is new, and how experts see it"],
-  "ideas-explorations": ["由此往下：玩具模型、副产品与推广", "Further: toy models, by-products and generalisations"],
-  "expert-intro": ["导言：读法与状态", "Introduction: how to read it, and the status tags"],
-  "expert-criterion": ["要证明的不等式", "The inequality to prove"],
-  "expert-stepanov": ["模板：Stepanov 方法", "The template: Stepanov's method"],
-  "expert-bost": ["数域上的零点对极点", "Zeros against poles over a number field"],
-  "expert-integer": ["新的整数：theta 函数在 CM 点的 Taylor 系数", "The new integer: Taylor coefficients of theta at CM points"],
-  "expert-chain": ["提升链给出的重数", "Multiplicity from a chain of lifts"],
-  "expert-accounting": ["记账与指数二分之一", "The accounting and the exponent one half"],
-  "expert-inputs": ["控制损失的输入", "The inputs that control the losses"],
-  "expert-gives": ["这一机制给出什么", "What the mechanism gives"],
+  "ideas-cm-integers": ["新的“整数”：CM 曲线与不分裂的素数", "New “integers”: CM curves and non-split primes"],
+  "ideas-cancellation": ["三条定理：相消与二分之一", "Three theorems: what cancels, and one half"],
+  "ideas-novelty": ["什么是经典的，什么看起来是新的", "What is classical, and what looks new"],
+  "expert-intro": ["导言：读法与状态", "Introduction: how to read the column, and the statuses"],
+  "expert-analytic": ["解析数论：判据、d 的选取与素数和", "Analytic number theory: the criterion, the choice of d and the prime sums"],
+  "expert-cm": ["复乘与形式群：theta 函数的导数", "Complex multiplication and formal groups: derivatives of theta functions"],
+  "expert-unitary-theta": ["酉群与 theta 对应：提升链与定理 A、C", "Unitary groups and the theta correspondence: chains of lifts and Theorems A and C"],
+  "expert-automorphic": ["自守形式与 Poincaré 级数：张成定理", "Automorphic forms and Poincaré series: the spanning theorem"],
+  "expert-galois": ["Galois 表示与 p 进 Hodge 理论：同余与扭", "Galois representations and p-adic Hodge theory: congruences and twists"],
+  "expert-questions": ["待读清单与给专家的问题", "Reading list and questions for experts"],
   statuses: ["状态标签与读法", "Status labels and how to read the site"],
   final: ["五个最终定理", "The five final statements"],
-  endgame: ["末端推导", "The endgame"],
   provenance: ["来源、版本与哈希", "Sources, versions and hashes"],
   code: ["代码图", "The code graph"],
   reading: ["怎么读 Lean 陈述", "How to read the Lean statements"],
 };
 const OVERVIEW_DOCS = {
-  "ideas-primes-zeros": guide("ideas-primes-zeros", L["ideas-primes-zeros"], ["误差的大小就是零点的实部；平滑的素数和与一侧的界", "The size of the error is the real part of the zeros; the smoothed prime sum and a one-sided bound"], [["ideas-why-hard", L["ideas-why-hard"]]], ["explicit-formula", "smoothed-chebyshev-functions", "windowed-landau-criterion"]),
-  "ideas-why-hard": guide("ideas-why-hard", L["ideas-why-hard"], ["已知结果离二分之一有多远；函数域上的证明", "How far the known results are from one half; the proof over function fields"], [["ideas-primes-zeros", L["ideas-primes-zeros"]], ["ideas-stepanov", L["ideas-stepanov"]]], ["zero-free-region-zeta", "weil-conjectures", "hasse-weil-bound"]),
-  "ideas-stepanov": guide("ideas-stepanov", L["ideas-stepanov"], ["辅助多项式、重数与平方根处的平衡", "The auxiliary polynomial, multiplicity and the balance at the square root"], [["ideas-why-hard", L["ideas-why-hard"]], ["ideas-chebyshev", L["ideas-chebyshev"]]], ["stepanov-method", "hasse-weil-bound"]),
-  "ideas-chebyshev": guide("ideas-chebyshev", L["ideas-chebyshev"], ["二项式系数的可除性与大小，以及为什么只给常数", "Divisibility and size of binomial coefficients, and why they give only constants"], [["ideas-stepanov", L["ideas-stepanov"]], ["ideas-cm-integers", L["ideas-cm-integers"]]], ["chebyshev-erdos-divisibility", "chebyshev-functions"]),
-  "ideas-cm-integers": guide("ideas-cm-integers", L["ideas-cm-integers"], ["惰性素数处的可除性正是平滑素数和的核", "Divisibility at inert primes is exactly the kernel of the smoothed prime sum"], [["ideas-chebyshev", L["ideas-chebyshev"]], ["ideas-chain-slopes", L["ideas-chain-slopes"]]], ["inert-prime-identity", "inert-prime-credit", "complex-multiplication"]),
-  "ideas-chain-slopes": guide("ideas-chain-slopes", L["ideas-chain-slopes"], ["链长代替重数，斜率不等式代替零点计数，平衡给出二分之一", "Chain length for multiplicity, the slope inequality for counting zeros, the balance that gives one half"], [["ideas-cm-integers", L["ideas-cm-integers"]], ["ideas-novelty", L["ideas-novelty"]]], ["iterated-theta-lifts", "bost-slope-inequality", "three-error-shapes"]),
-  "ideas-novelty": guide("ideas-novelty", L["ideas-novelty"], ["新的、标准的与有争议的成分，以及专家的态度", "The new, the standard and the disputed ingredients, and how experts see them"], [["ideas-chain-slopes", L["ideas-chain-slopes"]], ["ideas-explorations", L["ideas-explorations"]]], ["iterated-lifts-multiplicity-idea", "vandiver-weakening-idea"]),
-  "ideas-explorations": guide("ideas-explorations", L["ideas-explorations"], ["有限域玩具、K 理论副产品、Robin 型判据与推广（均未经审阅）", "The finite-field toy, a K-theory by-product, a Robin-type criterion and generalisations (none reviewed)"], [["ideas-novelty", L["ideas-novelty"]]], ["stepanov-method", "robin-criterion"]),
-  "expert-intro": guide("expert-intro", L["expert-intro"], ["为已有背景的读者讲这条路线的设计：要证明什么、重数从哪里来、二分之一从哪里来；四类状态标签", "The design of the route for readers who know the background: what is to be proved, where the multiplicity and the one half come from; four status tags"], [["expert-criterion", L["expert-criterion"]]], ["windowed-landau-criterion", "window-inequality"]),
-  "expert-criterion": guide("expert-criterion", L["expert-criterion"], ["窗口上的单侧界与积分窗口假设；循环层级与指数 1/2+9ε", "One-sided bounds on windows and the integrated window hypothesis; the cyclotomic level and the exponent 1/2+9ε"], [["expert-intro", L["expert-intro"]], ["expert-stepanov", L["expert-stepanov"]]], ["windowed-landau-pole-data", "windowed-landau-criterion", "window-inequality", "level"]),
-  "expert-stepanov": guide("expert-stepanov", L["expert-stepanov"], ["高阶消失、零点对极点与 M≈√q 处的平衡", "Vanishing to high order, zeros against poles and the balance at M≈√q"], [["expert-criterion", L["expert-criterion"]], ["expert-bost", L["expert-bost"]]], ["stepanov-method"]),
-  "expert-bost": guide("expert-bost", L["expert-bost"], ["可除性对大小在格上的形式：Bost 斜率不等式", "Divisibility against size for lattices: Bost's slope inequality"], [["expert-stepanov", L["expert-stepanov"]], ["expert-integer", L["expert-integer"]]], ["bost-slope-inequality", "normalised-slopes"]),
-  "expert-integer": guide("expert-integer", L["expert-integer"], ["惰性素数处的平滑指数从何而来，用到的是什么", "Where the smooth exponents at inert primes come from, and what is used"], [["expert-bost", L["expert-bost"]], ["expert-chain", L["expert-chain"]]], ["inert-prime-identity", "balance-identity"]),
-  "expert-chain": guide("expert-chain", L["expert-chain"], ["为什么一个对象不够；提升链、周期配对与 seesaw；什么是新的、什么还没写出", "Why one object is not enough; the chain, the period pairing and the seesaw; what is new and what is not written"], [["expert-integer", L["expert-integer"]], ["expert-accounting", L["expert-accounting"]]], ["iterated-theta-lifts"]),
-  "expert-accounting": guide("expert-accounting", L["expert-accounting"], ["七个不等式、误差的四种形状与 m≈√x 的平衡；三分之二的指数", "The seven inequalities, the four error shapes and the balance at m≈√x; the exponent two thirds"], [["expert-chain", L["expert-chain"]], ["expert-inputs", L["expert-inputs"]]], ["seven-inequalities", "three-error-shapes"]),
-  "expert-inputs": guide("expert-inputs", L["expert-inputs"], ["宿主域、辅助素数、扭位处的 Ш 窗口界与阿基米德输入：各控制什么、要多大、状态如何", "Host fields, auxiliary primes, the Ш window bound at twisted places and the archimedean inputs: what each controls, how large it may be, its status"], [["expert-accounting", L["expert-accounting"]], ["expert-gives", L["expert-gives"]]], ["sha-window-bound-v"]),
-  "expert-gives": guide("expert-gives", L["expert-gives"], ["有限域上的情形、其他 L 函数、K 理论的副产品、一般原理与未解决的问题", "The finite-field case, other L-functions, a by-product in K-theory, a general principle and open questions"], [["expert-inputs", L["expert-inputs"]]], []),
+  "ideas-primes-zeros": guide("ideas-primes-zeros", L["ideas-primes-zeros"], ["形式化声称的结论；一个加权素数和的余项；为什么一侧的上界就够", "What the formalisation claims; the remainder of a weighted prime sum; why an upper bound on one side suffices"], [["ideas-why-hard", L["ideas-why-hard"]], ["ideas-cancellation", L["ideas-cancellation"]]], ["one-sided-criterion", "choice-of-d", "explicit-formula", "landau-nonnegative-coefficients", "endgame-reduction"]),
+  "ideas-why-hard": guide("ideas-why-hard", L["ideas-why-hard"], ["已知结果离二分之一有多远；函数域上的证明，以及这条证明借用了什么", "How far the known results are from one half; the proof over function fields, and what this proof borrows"], [["ideas-primes-zeros", L["ideas-primes-zeros"]], ["ideas-stepanov", L["ideas-stepanov"]]], ["zero-free-region-zeta", "weil-conjectures", "hasse-weil-bound", "stepanov-method"]),
+  "ideas-stepanov": guide("ideas-stepanov", L["ideas-stepanov"], ["辅助多项式、重数与平方根处的平衡；整数上的对应", "The auxiliary polynomial, multiplicity and the balance at the square root; the counterpart over the integers"], [["ideas-why-hard", L["ideas-why-hard"]], ["ideas-chebyshev", L["ideas-chebyshev"]]], ["stepanov-method", "hasse-weil-bound", "main-inequality", "one-sided-bound"]),
+  "ideas-chebyshev": guide("ideas-chebyshev", L["ideas-chebyshev"], ["一个整数为什么只给常数；一族向量的 Gram 行列式从两侧界定", "Why one integer gives only constants; the Gram determinant of a family bounded from both sides"], [["ideas-stepanov", L["ideas-stepanov"]], ["ideas-cm-integers", L["ideas-cm-integers"]]], ["chebyshev-erdos-divisibility", "gram-determinant-squeeze", "twist-for-each-prime", "bost-slope-inequality"]),
+  "ideas-cm-integers": guide("ideas-cm-integers", L["ideas-cm-integers"], ["不分裂的素数处的可除指数，按位求和恰是素数和", "The exponents of divisibility at the non-split primes, summed over the places, are exactly the prime sum"], [["ideas-chebyshev", L["ideas-chebyshev"]], ["ideas-cancellation", L["ideas-cancellation"]]], ["complex-multiplication", "formal-groups-height", "derivative-count", "total-remainder", "cm-mean-period"]),
+  "ideas-cancellation": guide("ideas-cancellation", L["ideas-cancellation"], ["主量、余项与三条定理；主量在比较中相消；指数二分之一来自链长", "The main amount, the remainder and the three theorems; the main amount cancels in the comparison; the exponent one half comes from the length of the chain"], [["ideas-cm-integers", L["ideas-cm-integers"]], ["ideas-novelty", L["ideas-novelty"]]], ["main-inequality", "one-sided-bound", "total-remainder", "sizes-of-data", "argument-architecture"]),
+  "ideas-novelty": guide("ideas-novelty", L["ideas-novelty"], ["按代码自己的分类：经典的、已知技术用在新场合的与看起来新的；社区的反应", "Following the code's own classification: the classical, known techniques in a new setting, and what looks new; how it has been received"], [["ideas-cancellation", L["ideas-cancellation"]], ["expert-intro", L["expert-intro"]]], ["argument-architecture", "no-human-proof", "comparison-texts", "seesaw-identity", "fit-twists-exist"]),
+  "expert-intro": guide("expert-intro", L["expert-intro"], ["给各方向的数学家：五个入口页与一份待读清单；状态标签在这一栏中的含义", "For mathematicians by field: five entry pages and a reading list; what the status labels mean in this column"], [["expert-analytic", L["expert-analytic"]], ["expert-questions", L["expert-questions"]]], ["argument-architecture", "main-inequality", "sizes-of-data", "symbol-table"]),
+  "expert-analytic": guide("expert-analytic", L["expert-analytic"], ["约化的全部陈述与完整证明：单侧判据、d 的选取、余项的素数定理、数据的存在与指数二分之一", "All statements of the reduction, with complete proofs: the one-sided criterion, the choice of d, the prime number theorem for the remainder, the existence of the data and the exponent one half"], [["expert-intro", L["expert-intro"]], ["expert-cm", L["expert-cm"]]], ["one-sided-criterion", "choice-of-d", "existence-of-data", "total-remainder", "one-sided-bound"]),
+  "expert-cm": guide("expert-cm", L["expert-cm"], ["Frobenius 同余、一条曲线上的指数、多变量的计数与可达（只读了陈述）", "The Frobenius congruence, the exponent on one curve, the count in many variables and its attainment (statements only)"], [["expert-analytic", L["expert-analytic"]], ["expert-unitary-theta", L["expert-unitary-theta"]]], ["frobenius-congruence-theta", "exponent-on-one-curve", "derivative-count", "bound-attained", "cm-mean-period"]),
+  "expert-unitary-theta": guide("expert-unitary-theta", L["expert-unitary-theta"], ["seesaw 恒等式、复合提升的可除性与大小、一次提升的范数与代价（只读了陈述）", "The seesaw identity, divisibility and size of the composite lift, the norm and the cost of one lift (statements only)"], [["expert-cm", L["expert-cm"]], ["expert-automorphic", L["expert-automorphic"]]], ["seesaw-identity", "local-divisibility", "archimedean-size", "proof-of-theorem-a", "cost-of-one-lift", "proof-of-theorem-c"]),
+  "expert-automorphic": guide("expert-automorphic", L["expert-automorphic"], ["二阶矩、近等距与少数平移；重数相等与迹公式的比较（只读了陈述）", "The second moment, near isometry and few translates; equal multiplicities and the comparison of trace formulas (statements only)"], [["expert-unitary-theta", L["expert-unitary-theta"]], ["expert-galois", L["expert-galois"]]], ["second-moment", "few-translates-fill", "equal-multiplicities", "proof-of-theorem-b", "simple-trace-formula"]),
+  "expert-galois": guide("expert-galois", L["expert-galois"], ["正则扭族的存在：分母的界、局部损失与扭化定理（只读了陈述）", "The existence of regular families of twists: the bound for denominators, the local loss and the twisting theorem (statements only)"], [["expert-automorphic", L["expert-automorphic"]], ["expert-questions", L["expert-questions"]]], ["fit-twists-exist", "denominator-bound", "twisting-theorem", "local-loss", "galois-reps-definite-unitary"]),
+  "expert-questions": guide("expert-questions", L["expert-questions"], ["没有一份文本给出可读证明的 4 条（背景结果中的 2 个缺口与 2 处只被断言的步骤），代码中没有算出的常数，以及七个问题", "The 4 items for which no text gives a readable proof (2 gaps in the background results and 2 places with steps only asserted), the constants the code does not compute, and seven questions"], [["expert-intro", L["expert-intro"]], ["expert-galois", L["expert-galois"]]], ["no-human-proof", "divergence-table", "mainline-text", "comparison-texts"]),
   statuses: guide("statuses", L.statuses, ["七个状态标签、它们的次序、出处的写法与尚未写成的页面", "The seven status labels, their order, how sources are cited, and pages not yet written"], [["provenance", L.provenance], ["lean-reading", L.reading]], ["final-statement-rh", "one-sided-criterion", "main-inequality"]),
-  "final-statements": guide("final-statements", L.final, ["Main.lean 的五个定理读成数学：只用 Mathlib 的定义，没有偷换名字", "The five theorems of Main.lean as mathematics: Mathlib's definitions only, no name swapped"], [["endgame", L.endgame], ["lean-reading", L.reading]], ["final-statement-rh", "final-statement-nonvanishing", "mathlib-riemann-hypothesis", "riemann-zeta-function", "dirichlet-character", "dirichlet-l-function"]),
-  endgame: guide("endgame", L.endgame, ["从半平面非零推出五个最终陈述：完整的短证明", "The five final statements from half-plane non-vanishing: a complete short proof"], [["final-statements", L.final], ["lean-reading", L.reading]], ["endgame-reduction", "functional-equation-zeta", "dirichlet-l-function"]),
+  "final-statements": guide("final-statements", L.final, ["Main.lean 的五个定理读成数学：只用 Mathlib 的定义，没有偷换名字", "The five theorems of Main.lean as mathematics: Mathlib's definitions only, no name swapped"], [["lean-reading", L.reading], ["provenance", L.provenance]], ["final-statement-rh", "final-statement-nonvanishing", "final-statement-critical-line-all", "endgame-reduction", "riemann-zeta-function", "dirichlet-l-function"]),
   provenance: guide("provenance", L.provenance, ["取得与固定源码的步骤；全部网址与哈希在本页出处", "How the source was obtained and pinned; all addresses and hashes are in the sources of this page"], [["code-graph", L.code], ["final-statements", L.final]]),
   "code-graph": guide("code-graph", L.code, ["grh/src 的模块图：按新的基线重建中", "The module graph of grh/src: being rebuilt for the new baseline"], [["provenance", L.provenance], ["lean-reading", L.reading]]),
-  "lean-reading": guide("lean-reading", L.reading, ["写给不读 Lean 的读者：五个最终陈述、三个 Mathlib 定义与要人来读的文件", "For readers who do not read Lean: the five final statements, three Mathlib definitions and the files a human reads"], [["final-statements", L.final], ["provenance", L.provenance]], ["mathlib-riemann-hypothesis", "riemann-zeta-function", "dirichlet-character", "dirichlet-l-function", "lean-kernel", "comparator-tool"]),
+  "lean-reading": guide("lean-reading", L.reading, ["写给不读 Lean 的读者：五个最终陈述、三个 Mathlib 定义与要人来读的文件", "For readers who do not read Lean: the five final statements, three Mathlib definitions and the files a human reads"], [["final-statements", L.final], ["provenance", L.provenance]], ["final-statement-rh", "mathlib-riemann-zeta", "mathlib-dirichlet-l-function", "lean-kernel", "print-axioms", "community-checks"]),
 };
 
 const app = document.querySelector("#app");
@@ -573,7 +570,7 @@ function viewHome() {
       </section>
 
       <section>
-        <h2 class="home-title">${tr("论证的五步", "The argument in five steps")}</h2>
+        <h2 class="home-title">${tr("论证的六步", "The argument in six steps")}</h2>
         <ol class="home-steps">${steps}</ol>
       </section>
 
@@ -1579,6 +1576,22 @@ async function viewGraph(params) {
   teardown = () => graph.destroy();
 }
 
+/**
+ * The statement graph of chapters 11–25 (#/statement-graph, src/statement-graph.js, loaded on
+ * demand with cytoscape). `?node=<id>` opens a statement in the side panel.
+ */
+async function viewStatementGraph(params) {
+  app.innerHTML = `<div class="graph-page"><div class="graph-loading">${tr("布局中…", "Laying out…")}</div></div>`;
+  const token = renderToken;
+  const { mountStatementGraph } = await import("./statement-graph.js");
+  if (token !== renderToken) return;
+  const view = mountStatementGraph(app, {
+    selected: params.get("node"),
+    onSelect: id => history.replaceState(null, "", `#/statement-graph${id ? `?node=${encodeURIComponent(id)}` : ""}`),
+  });
+  teardown = () => view.destroy();
+}
+
 /* ---------------------------------------------------------------- routing */
 
 function render() {
@@ -1598,6 +1611,7 @@ function render() {
     book: () => (route.arg ? viewBookChapter(route.arg) : viewBookIntro()),
     path: () => viewPath(),
     graph: () => viewGraph(route.params),
+    "statement-graph": () => viewStatementGraph(route.params),
     papers: () => viewPapers(route.params),
     computations: () => viewComputations(route.params),
     paper: () => viewPaper(route.arg, route.params),
@@ -1623,7 +1637,7 @@ function render() {
       : OVERVIEW_DOCS[name] ? pageOfGuide(name)?.title ?? OVERVIEW_DOCS[name].crumb
       : name === "book" ? (route.arg ? (pageOfChapter(route.arg) ?? pageOfPart(route.arg))?.title : introPage.title) ?? tr("正文", "Text")
       : name === "path" ? tr("阅读路径", "Reading path")
-      : { list: tr("概念检索", "Concepts"), results: tr("结论总表", "Results"), graph: tr("依赖图", "Dependency graph"), papers: tr("文献", "Papers"), computations: tr("计算", "Computations") }[name] ?? null;
+      : { list: tr("概念检索", "Concepts"), results: tr("结论总表", "Results"), graph: tr("依赖图", "Dependency graph"), "statement-graph": tr("陈述依赖图", "Statement graph"), papers: tr("文献", "Papers"), computations: tr("计算", "Computations") }[name] ?? null;
   document.title = title ? `${plainMath(title)} · ${siteName()}` : tr(`${siteName()} · 问题、历史与 2026 年的一条 Lean 证明路线`, `${siteName()} · the problem, its history, and a 2026 Lean proof route`);
   // An outline page has no discussion thread (scripts/comment-pages.mjs).
   const outline = name === "c" && byId.get(route.arg) && !byId.get(route.arg).written;

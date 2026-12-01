@@ -34,7 +34,7 @@ For a character \(\psi\) modulo \(q\) let \(\psi\chi_d\) be the character \(n\ma
 \[
 E_\psi(s)=\begin{cases}L(s,\psi),&\psi\text{ not principal},\\(s-1)L(s,\psi),&\psi\text{ principal}.\end{cases}
 \]
-Each \(E_\psi\) is entire and has no zero in \(\operatorname{Re}s\ge1\) ([[zeta-nonvanishing-re-one]], [[dirichlet-theorem-primes-ap]]). No \(\psi\chi_d\) is principal: choose \(n\equiv1\pmod q\) that is a non-residue modulo \(d\); then \(\psi\chi_d(n)=-1\). Define
+Each \(E_\psi\) is entire and has no zero in \(\operatorname{Re}s\ge1\) ([[l-nonvanishing-re-one]], [[dirichlet-theorem-primes-ap]]). No \(\psi\chi_d\) is principal: choose \(n\equiv1\pmod q\) that is a non-residue modulo \(d\); then \(\psi\chi_d(n)=-1\). Define
 \[
 G_q(s)=\frac1{\varphi(q)}\Bigl(\sum_{\psi\bmod q}\Bigl(\frac{E'_{\psi\chi_d}}{E_{\psi\chi_d}}(s)-\frac{E'_\psi}{E_\psi}(s)\Bigr)-1\Bigr),\qquad c_q=\operatorname{Re}G_q(1).
 \]

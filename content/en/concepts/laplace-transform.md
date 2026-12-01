@@ -4,7 +4,7 @@ Under \(x=e^u\), dilation in the preceding [[mellin-transform|Mellin integral]] 
 \[
 F(s)=\lim_{V\to\infty}\int_0^V g(u)e^{-su}\,du.
 \]
-With \(g(u)=H(e^u)\), this equals \(\int_1^\infty H(x)x^{-s-1}\,dx\). The interval \([Y,Y^\lambda]\) becomes \([\log Y,\lambda\log Y]\), and the power \(x^\theta\) becomes the exponential \(e^{\theta u}\).
+With \(g(u)=H(e^u)\), this equals \(\int_1^\infty H(x)x^{-s-1}\,dx\). The interval \([a,b]\) (\(1\le a<b\)) becomes \([\log a,\log b]\), and the power \(x^\beta\) becomes the exponential \(e^{\beta u}\).
 
 If the integral converges at \(s_0\), it converges for \(\operatorname{Re}s>\operatorname{Re}s_0\). The infimum of the real parts of the points of convergence is the **abscissa of convergence** \(\sigma_c\), which may be infinite. Absolute convergence has its own abscissa \(\sigma_a\ge\sigma_c\). For instance, \(g(u)=O(e^{au})\) implies \(\sigma_a\le a\). Convergence on either boundary is a separate question.
 
@@ -39,12 +39,12 @@ Subtracting \(e^u\) cancels the pole at \(s=1\). The remaining poles in the righ
 
 ## Role in this problem
 
-A bound \(\psi(x)-x=O(x^\theta)\) makes the integral above holomorphic for \(\operatorname{Re}s>\theta\). This is the direction from a prime-counting error bound to a zero-free half-plane in [[rh-and-prime-error]].
+The one-sided criterion writes the transform of the prime remainder as a Laplace transform: with \(E(v)=R_q(e^v)\), \(\Phi(s)=\int_0^\infty E(v)e^{(1-s)v}\,dv\) for \(\operatorname{Re}s>2\), which is the transform of [[mellin-transform]] in the variable \(x=e^v\). Lemma 8 of [[one-sided-criterion]] is Landau's lemma in Laplace form: the Laplace transform of a positive measure cannot be continued holomorphically to the real point at its abscissa of convergence ([[landau-nonnegative-coefficients]]). Proposition 9 applies it to the measure with density \(Ke^{\beta v}-E(v)e^v\ge0\). Besides a growth condition on \(E\), its hypotheses are that \(\Phi\) continues meromorphically to \(\operatorname{Re}s>0\) with at most simple poles, that the residue \(r(x)\) of \(\Phi\) is \(\ge0\) at every real \(x>\beta\), and the one-sided bound \(E(v)\le e^{(\beta-1)v}\) for large \(v\); it deduces that \(\Phi\) is holomorphic on \(\operatorname{Re}s>\beta\). Without the condition on the residues at real points the conclusion fails, since a pole with negative residue at a real point is compatible with the one-sided bound.
 
-The [[windowed-landau-pole-data|window estimates]] of [the proof route](#/book/part-statement) take \(g(u)=H(e^u)\), with \(H\) a combination of smoothed prime-power sums. The \(k\)-th Taylor coefficient at a real point \(\sigma\), multiplied by \((-1)^k\), is the integral of \(g(u)e^{-\sigma u}u^k/k!\). If \(|g(u)|\le B e^{au}\) and \(\sigma>a\), the kernel used to control the tails is \(e^{-(\sigma-a)u}u^k/k!\). Normalised to a density, it has mean \((k+1)/(\sigma-a)\) and standard deviation \(\sqrt{k+1}/(\sigma-a)\). One can therefore select a range of orders for which most of the mass lies in a given logarithmic window. The [[windowed-landau-criterion|windowed criterion]] then compares the bounds from these integrals with the contributions from the poles.
-
-The location and width can be calculated directly. For \(\lambda>0\), repeated integration by parts gives \(\int_0^\infty u^ke^{-\lambda u}\,du=k!/\lambda^{k+1}\). Increasing the exponent by one and by two gives the first two moments after normalisation. For example, when \(\sigma-a=2\) and \(k=99\), the mean is \(50\) and the standard deviation is \(5\). A window from \(35\) to \(65\) contains at least \(8/9\) of the resulting density by the variance bound.
+The same transform is used for the prime number theorem for the remainders ([[one-sided-bound]], Theorem 4). The Tauberian theorem there reads one Taylor coefficient of the transform at a far real point: by the differentiation formula above it is a mean of \(E\) against a Gamma density concentrated at a given point, and so close to the value of \(E\) there.
 
 ## Sources
 
-Widder 1941, *The Laplace Transform*, for the abscissa of convergence and differentiation formula. Davenport 2000, *Multiplicative Number Theory*, for the integral of the Chebyshev function. paper-adriazola-route §2.2–§2.3 for the Taylor coefficients and the window estimates.
+- Widder 1941, *The Laplace Transform*, for the abscissa of convergence and the differentiation formula. Davenport 2000, *Multiplicative Number Theory*, for the integral of the Chebyshev function.
+- Liu, *The Rhythm of Primes*, Lemma 4.5 (p. 17), Lemmas 5.1–5.4 and Proposition 5.5 (pp. 19–20), §B.3 (p. 459).
+- Lean, commit `72fead10`: `New.IsPolar` (`Lib/Analytic/EntireLFunction.lean`); `New.exists_Ioi_subset_integrableExpSet_of_analyticAt`, `New.IsPolar.landau` (`Lib/Analytic/Landau.lean`); `New.iteratedDeriv_transform`, `New.eventually_abs_le_inv_pow_of_transform` (`Lib/Analytic/PrimeNumberTheorem/Tauberian.lean`).

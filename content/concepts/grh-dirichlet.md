@@ -1,6 +1,6 @@
 ## 陈述
 
-上一章把[[riemann-hypothesis|黎曼猜想]]表述为关于一个函数的零点的命题。要区分不同剩余类中的素数，就要把这个函数换成一族函数。给定模数 \(q\ge 1\)，取模 \(q\) 的[[dirichlet-character|Dirichlet 特征]] \(\chi\)。在 \(\operatorname{Re}s>1\) 上，它的[[dirichlet-l-function|Dirichlet \(L\) 函数]]由
+[[riemann-hypothesis|黎曼猜想]]是关于一个函数的零点的命题。要区分不同剩余类中的素数，就要把这个函数换成一族函数。给定模数 \(q\ge 1\)，取模 \(q\) 的[[dirichlet-character|Dirichlet 特征]] \(\chi\)。在 \(\operatorname{Re}s>1\) 上，它的[[dirichlet-l-function|Dirichlet \(L\) 函数]]由
 \[
 L(s,\chi)=\sum_{n\ge 1}\frac{\chi(n)}{n^s}
 =\prod_p(1-\chi(p)p^{-s})^{-1}
@@ -33,10 +33,10 @@ s=\frac{(2k+1)\pi i}{\log 5},\qquad k\in\mathbb Z .
 
 ## 在本问题中的作用
 
-通过[[twisted-chebyshev|扭曲素数和]]的显式公式，实部为 \(\beta\) 的零点会产生含 \(x^\beta\) 的振荡。GRH 把这一幂次定在 \(\tfrac12\)。经特征正交关系，这给出[[pnt-arithmetic-progressions|算术级数素数定理]]中的平方根型误差。对任意特征作这样的估计，需要控制整族函数的零点，普通黎曼猜想只处理其中的模 \(1\) 情形。
+在[[twisted-chebyshev|带特征的素数和]]的显式公式中，实部为 \(\beta\) 的零点贡献一个含 \(x^\beta\) 的振荡项。GRH 把这个指数固定为 \(\tfrac12\)，再由特征的正交关系得到[[pnt-arithmetic-progressions|算术级数中素数定理]]的平方根型误差。这需要控制一族函数；通常的黎曼猜想只涉及其中模为 \(1\) 的那一个。
 
-[证明路线](#/book/part-statement)以[[endgame-reduction|右半平面非零性的归结]]连接两种猜想的陈述。对固定的本原特征，[[windowed-landau-criterion|带窗口的判据]]把其各次幂所诱导的本原函数连同 \(\zeta\) 的非零性归结为一列窗口上的单侧上界。上界是这条路线要解决的实质问题。下一节考察另一个方向，即把底域从有理数域换成一般数域。
+主线声称的定理是 Dirichlet \(L\) 函数的 GRH 的半平面形式，对每个模数的每个特征成立（[[endgame-reduction]] 中的 (S2)）；它用上面证明中的论证推出对一切特征的临界线形式 (S3)、对本原特征的 (S4) 与黎曼猜想 (S1)。半平面形式本身由[[one-sided-criterion]]归结为一个素数和的上界，即[[one-sided-bound]]；证明这个上界是主线的实质部分。
 
 ## 出处
 
-Davenport 2000（《Multiplicative Number Theory》）。Montgomery–Vaughan 2007（《Multiplicative Number Theory I》）。Iwaniec–Kowalski 2004（《Analytic Number Theory》）。证明路线的解析归结见 paper-adriazola-route。
+Davenport 2000（《Multiplicative Number Theory》）。Montgomery–Vaughan 2007（《Multiplicative Number Theory I》）。Iwaniec–Kowalski 2004（《Analytic Number Theory》）。Lean，commit `72fead10`：`Statements.lean` 中的 `DirichletLNonvanishingRightOfHalf`、`DirichletLZerosOnLine` 与 `PrimitiveDirichletLZerosOnLine`（上面的半平面形式与两种临界线形式）；`New/Main.lean` 中的 `New.zeros_on_line`（等价性的论证）。

@@ -30,10 +30,11 @@ CM 点处的值。\(E_6(-1/\tau)=\tau^6E_6(\tau)\) 在 \(\tau=i\) 给出 \(E_6(i
 
 模形式是 \(\mathrm{GL}_2\) 上的自守形式（[[automorphic-forms-adelic]]）。Riemann 用权 \(\tfrac12\) 的 theta 函数证明 \(\zeta\) 的函数方程（[[functional-equation-zeta]]），这是它们与本问题最早的联系。
 
-在证明路线里，模形式以三种方式出现。第一，格的 theta 级数是模形式，这是 theta 提升最简单的情形；路线中的提升有同样的有限和形状，是否就是 theta 提升见 [[global-theta-lift]]（[[theta-series]]）。第二，它们是检验可除性的例子：对 \(E_4\) 在 CM 点 \(i\) 处直到 \(a=220\) 阶的导数，数值上观察到 \(a\) 阶导数在惰性素数 \(p\) 处的可除性增长速率约为 \(2a/(p^2-1)\)，远小于惰性素数处的信用 \(ap/(p^2-1)\)；这一速率没有在文献中找到，只是计算的观察。所以单个模形式在一个 CM 点的导数看来给不出路线需要的增益（[[invariant-derivation-cm-idea]]、[[inert-prime-credit]]）。第三，尖形式、Hecke 算子与 Petersson 内积是有限位与阿基米德侧所用工具的原型（[[hecke-operators]]、[[pretrace-formula]]）。
+主线不用 \(\mathrm{SL}_2(\mathbb Z)\) 上模形式的理论本身（模形式环与维数公式）；它用到的是格与 CM 点上的几个模函数。其一，\(g_2=60G_4\)、\(g_3=140G_6\) 与判别式 \(g_2^3-27g_3^2\) 作为格的函数，用于单值化与共轭格：以 \((\sigma g_2,\sigma g_3)\) 为不变量的格就是共轭的 CM 格（[[main-theorem-cm]]）。其二，Kronecker 第一极限公式：格的 Epstein zeta 函数在 \(s=1\) 处的常数项用面积与判别式写出，其中出现 \(\log\bigl|q\prod_{n\ge1}(1-q^n)^{24}\bigr|\)，即 \(\Delta\) 的乘积展开；对理想类求和就是 Chowla–Selberg 公式的对数形式（[[chowla-selberg-formula]]）。主线只在实的 \(s\in(1,2)\) 上与 \(s=1\) 处的右导数证明它。其三，模单位：在挠点 \(u\) 处，Klein 形式的十二次幂乘以判别式是代数整数，若 \(u\) 的零化理想被 \(K\) 的两个不同素理想整除，它是单位；这些数在相差符号下是 Weber 函数的 \(24\) 次幂。主线在二阶点 \(t\) 处用它（零化理想 \((2)\) 在 \(K\) 中分裂），得到 \(a_1^4-64\) 是单位（[[complex-multiplication]]）。
 
 ## 出处
 
-- Serre 1973（模形式环、价公式与维数公式）；Diamond–Shurman 2005（同余子群、尖点与带特征的模形式）；Zagier 2008（CM 点处的值、导数与 Chowla–Selberg 公式）；Deligne 1974（\(|\tau(p)|\le2p^{11/2}\)）。
-- paper-adriazola-route §4.4（\(E_4\) 在 \(i\) 处 \(r\le110\) 阶 Taylor 系数的计算，数值上观察到的可除性速率 \(2a/(p^2-1)\)，没有找到文献中的陈述）。
+- Serre 1973（模形式环、价公式与维数公式）；Diamond–Shurman 2005（同余子群、尖点与带特征的模形式）；Zagier 2008（CM 点处的值、导数与 Chowla–Selberg 公式）；Deligne 1974（\(|\tau(p)|\le2p^{11/2}\)）；Kubert–Lang 1981（模单位）；Birch 1969（Weber 类不变量）；Siegel 1961（Kronecker 极限公式）。
+- Lean（提交 `72fead10`）：`Lib/CM/KroneckerLimit.lean`（`New.kronecker_limit`）；`Lib/CM/GoodReduction.lean`（`New.CMLattice.norm_scaledDisc_le_one`、`New.CMLattice.prod_scaledDisc_t`、`New.CMLattice.norm_disc_eq_one`：二阶点处的判别式是单位）；`Lib/CM/ConjugateCurve.lean`（`New.CMLattice.exists_galConjugate_of_g₂_g₃`）。
+- Liu，*The Rhythm of Primes*，附录 B.9，第 465 页；定理 B.21，第 466 页。
 - 数值：\(E_4(i)\) 由 \(q\) 展开计算；\(\sigma_7\) 的恒等式对 \(n\le5\) 逐项核对。

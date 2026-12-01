@@ -65,15 +65,13 @@ The cosine factor vanishes at the odd integers. \(s=3,5,7,\dots\) give the trivi
 
 The functional equation confines the non-trivial zeros to the critical strip and makes them symmetric about the critical line; therefore "\(\zeta\) has no zeros in \(\operatorname{Re}s>\tfrac12\)" is equivalent to the Riemann Hypothesis. But the functional equation alone does not imply the Riemann Hypothesis: the function constructed by Davenport and Heilbronn, a linear combination of two \(L\)-functions, satisfies a functional equation of the same kind but has no Euler product; it has infinitely many zeros in \(\operatorname{Re}s>1\), and numerical computation has found zeros of it in \(\tfrac12<\operatorname{Re}s<1\) as well.
 
-The endgame of [the proof route](#/book/part-statement) uses the asymmetric form as follows ([[endgame-reduction]]). Assume that \(\zeta\) does not vanish for \(\operatorname{Re}s>\tfrac12\), \(s\neq1\), and let \(\zeta(s)=0\) with \(\operatorname{Re}s<\tfrac12\) and \(s\) not a trivial zero. Since \(\zeta(0)=-\tfrac12\), \(s\neq0\). Put \(t=1-s\). Using the asymmetric form at \(t\) requires two checks: \(\operatorname{Re}t>\tfrac12\), so \(t\) is not a non-positive integer; and \(s\neq0\), so \(t\neq1\). Then
-\[
-0=\zeta(s)=2(2\pi)^{-t}\,\Gamma(t)\cos\Bigl(\frac{\pi t}2\Bigr)\zeta(t),
-\]
-where \(\Gamma(t)\neq0\) and \(\zeta(t)\neq0\). So \(\cos(\pi t/2)=0\), \(t=2k+1\) and \(s=-2k\): \(k<0\) contradicts \(\operatorname{Re}s<\tfrac12\), \(k=0\) contradicts \(s\neq0\), and \(k>0\) gives a trivial zero, again a contradiction. The [[functional-equation-dirichlet]] of a primitive Dirichlet character is used in the same way, except that \(s\mapsto1-s\) exchanges \(\chi\) and \(\bar\chi\) ([[endgame-reduction]]).
+The last step of the main line uses the symmetric form ([[endgame-reduction]], Theorem 5 with \(M=1\)). Let \(\zeta(s)=0\) with \(s\ne1\) and \(s\) not a trivial zero. Since \(\zeta(0)=-\tfrac12\), also \(s\ne0\), so \(\Gamma_{\mathbb R}(s)\) is finite, \(\Lambda(s)=\Gamma_{\mathbb R}(s)\zeta(s)=0\), and hence \(\Lambda(1-s)=0\); as \(1-s\ne0,1\) and \(1/\Gamma_{\mathbb R}\) is entire, \(\zeta(1-s)=0\). Applying "\(\zeta\) has no zeros on \(\operatorname{Re}s>\tfrac12\) other than at \(s=1\)" at \(s\) and at \(1-s\) gives \(\operatorname{Re}s=\tfrac12\). The derivation is not confined to the critical strip: a zero in \(\operatorname{Re}s\le0\) other than a trivial zero would be reflected to \(\operatorname{Re}s\ge1\) and is excluded too. For Dirichlet \(L\)-functions the derivation uses the [[functional-equation-dirichlet]] of primitive characters, which replaces \(\chi\) by \(\bar\chi\).
 
 ## Sources
 
 - Riemann 1859: the functional equation and the theta function proof.
 - Titchmarsh 1986: the theta function proof and both forms of the functional equation; growth in the vertical direction, the convexity bound and the Lindelöf hypothesis; the example of Davenport and Heilbronn.
 - Davenport 2000: the theta function and Poisson summation.
+- Liu, *The Rhythm of Primes*, Theorem 9.8 (p. 38).
+- Lean, commit `72fead10`: `New.zeta_zeros_on_line` (`New/Main.lean`); Mathlib's `completedRiemannZeta_one_sub`, `riemannZeta_one_sub`.
 - The numerical values for the growth in the left half-plane: computed with mpmath; the numerical check of the functional equations: the computation functional-equations.

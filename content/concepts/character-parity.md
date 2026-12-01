@@ -4,7 +4,6 @@
 \[
 \chi(-n)=(-1)^{\mathfrak a}\chi(n).
 \]
-本章其余各页都用这个记号。
 
 奇偶性是特征群到 \(\{\pm1\}\) 的同态 \(\chi\mapsto\chi(-1)\)：\((\chi\psi)(-1)=\chi(-1)\psi(-1)\)，\(\bar\chi\) 与 \(\chi\) 同奇偶，主特征是偶的。对 \(N\ge3\)，\(-1\not\equiv1\pmod N\)，由[[character-orthogonality|正交关系]] \(\sum_\chi\chi(-1)=0\)，所以奇特征与偶特征各有 \(\varphi(N)/2\) 个；\(N=1,2\) 时只有一个特征，它是偶的。若 \(\chi\) 的阶 \(o\) 是奇数，则 \(\chi(-1)^o=\chi^o(-1)=1\)，与 \(\chi(-1)=\pm1\) 合起来得 \(\chi(-1)=1\)：奇数阶的特征总是偶的。因为 \(-1\) 与每个模数互素，[[induced-character|诱导特征]]与诱导它的本原特征同奇偶。
 
@@ -33,9 +32,9 @@
 
 ## 在本问题中的作用
 
-对 \(\operatorname{Re}s>0\)，\(\Gamma_{\mathbb R}(s+\mathfrak a)\) 的自变量 \((s+\mathfrak a)/2\) 实部为正，不是 \(\Gamma\) 的极点，而 \(\Gamma\) 没有零点，所以 \(\gamma_\chi(s)\) 有限且不为零（[[endgame-reduction]]）。因此在临界带中 \(L(s,\chi)\) 与完全 \(L\) 函数的零点相同，可以用函数方程把 \(\operatorname{Re}s<\tfrac12\) 的零点反射到 \(\operatorname{Re}s>\tfrac12\)；证明路线的末端推导正是这样从半平面上的非零性得到临界线上的结论（[[endgame-reduction]]）。
+对 \(\operatorname{Re}s>0\)，\(\Gamma_{\mathbb R}(s+\mathfrak a)\) 的自变量 \((s+\mathfrak a)/2\) 实部为正，不是 \(\Gamma\) 的极点，而 \(\Gamma\) 没有零点，所以 \(\gamma_\chi(s)\) 有限且不为零（[[endgame-reduction]] 的引理 2）。因此在临界带中 \(L(s,\chi)\) 与完全 \(L\) 函数的零点相同，可以用函数方程把 \(\operatorname{Re}s<\tfrac12\) 的零点反射到 \(\operatorname{Re}s>\tfrac12\)；主线正是这样从半平面上的非零性 (S2) 得到临界线上的陈述（[[endgame-reduction]] 的命题 6），其中引理 4 还用到诱导特征与诱导它的本原特征奇偶性相同。
 
-奇偶性还在证明路线的其他地方出现。层级允许至多一个权重为 \(1\) 的特殊特征，它必须是奇的实特征（[[level]]）。惰性素数恒等式所用的虚二次域 \(\mathbb Q(\sqrt{-d})\)（\(d\equiv3\pmod4\) 为素数）的特征 \((\cdot/d)\) 是奇的（[[inert-prime-identity]]）。Galois 一侧按复共轭的特征值把模分成两部分，每部分由相应奇偶的特征控制（[[sign-decomposition]]、[[plus-part-to-characters]]）。
+奇偶性还决定[[choice-of-d]]中 theta 级数的权。\(K=\mathbb Q(\sqrt{-d})\)（\(d\equiv3\pmod4\)）的特征 \(\chi_d=(\cdot/d)\) 是奇的，因为 \((-1/d)=-1\)；所以特征 \(\psi\) 的扭 \(\psi\chi_d\) 的奇偶性与 \(\psi\) 相反，表示 \(\Gamma_j(s)L(s,\psi\chi_d)\) 的是权为 \(z^je^{-\pi z^2}\) 的 theta 级数，\(j\) 是扭的奇偶性（[[dirichlet-theta-series]]，[[choice-of-d]] 的引理 7）。每个 \(\psi\) 对所有 \(d\) 确定同一个奇偶性，所以只出现 \(j\) 的两个值。
 
 ## 常见误区
 
@@ -45,4 +44,4 @@
 
 - Davenport 2000：奇偶性、\(\theta\) 级数与函数方程中的 \(\mathfrak a\)。
 - Washington 1997：\(L(0,\chi)\) 与广义 Bernoulli 数，偶特征与实交换域。
-- paper-adriazola-route §7.4（(7.9) 中至多一个奇实特征的权重为 \(1\)）。
+- Lean，commit `72fead10`：`Lib/Analytic/ZeroSymmetry.lean` 中的 `New.gammaFactor_changeLevel`（Mathlib 的 `DirichletCharacter.gammaFactor` 对偶特征是 \(\Gamma_{\mathbb R}(s)\)，对奇特征是 \(\Gamma_{\mathbb R}(s+1)\)）；`Lib/Analytic/DirichletTheta.lean` 中的 `New.gaussianMonomial` 与 `New.hasMellin_thetaSeries_char`（带假设 \(\chi(-1)=(-1)^j\)）。

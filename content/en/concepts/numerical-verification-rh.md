@@ -5,7 +5,7 @@ At finite height the numerical question is whether every nontrivial zero in a sp
 0<\operatorname{Im}\rho\le 3\cdot10^{12}
  \quad\Longrightarrow\quad \operatorname{Re}\rho=\tfrac12
 \]
-for every nontrivial zero \(\rho\). Conjugation gives the corresponding negative height range. This concerns each zero up to a fixed height. The preceding section gives a proportion as \(T\to\infty\).
+for every nontrivial zero \(\rho\). Conjugation gives the corresponding negative height range. This concerns each zero up to a fixed height. A [[critical-line-zeros-proportion|proportion theorem]] instead gives a fraction as \(T\to\infty\).
 
 ## Proof
 
@@ -27,7 +27,7 @@ Take \(T=1000\). Here \(\vartheta(T)\approx2034.54643\), giving \(1+\vartheta(T)
 
 ## Role in this problem
 
-A finite-height verification accounts for every zero in its range by matching the line count to the count across the strip. A uniform argument is still required for higher ordinates. The [[endgame-reduction|zero-free goal]] of [the proof route](#/book/part-statement) has no height restriction in the right half-plane, and the [[endgame-reduction|functional-equation reflection]] handles the left half of the strip.
+A finite-height verification accounts for every zero in its range by matching the count on the line with the count in the strip; it says nothing above that height. The main line uses no numerical computation: the statements it claims ((S1) and (S2) of [[endgame-reduction]]) have no height restriction.
 
 ## Sources
 

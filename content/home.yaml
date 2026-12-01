@@ -2,6 +2,8 @@
 # links and site links [text](#/…); zh and en. The page is short and is written for a mathematician
 # who arrives for the first time: what the hypothesis says, what this book is, where the claim
 # stands, where to start, the argument in a few steps, the contents.
+# Rewritten on 2026-11-30 (batch B4) for the baseline lsernau/grh-lean@72fead10 (grh/) and the
+# main-line text; the six steps are those of chapter 11 (argument-architecture).
 #
 #   statement   the hypothesis, in one sentence and one display.
 #   about       what the book is, one paragraph.
@@ -12,6 +14,9 @@
 #               label of the status of the chapter's pages, content/registry.yaml `statuses`).
 #   sources     what the book is written from, a short list.
 #   parts       one paragraph per part of the book (shown in the contents and on chapter pages).
+#
+# These texts have no section "出处": personal names, hashes and addresses may not appear in them
+# (scripts/content-rules.mjs); texts are named by their titles and linked to #/paper/<id>.
 
 statement:
   zh: |-
@@ -27,19 +32,19 @@ statement:
 
 about:
   zh: |-
-    这是一本写给数学家的关于黎曼猜想的书。第 1–10 章按教材讲问题本身：zeta 函数与 Dirichlet L 函数、素数定理与显式公式、等价形式、已知的结果，以及有限域上已经证明的类比。其余各章讲 2026 年 11 月公布的一份 Lean 4 形式化的论证，它声称证明了黎曼猜想及其对 Dirichlet L 函数的推广：证明了什么，论证怎样组织，哪些步骤是经典的、哪些是新的，哪些步骤已有可读的书面证明。
+    这是一本写给数学家的关于黎曼猜想的书。第 1 章是复分析与积分变换的预备知识；第 2–10 章按教材讲问题本身：zeta 函数与 Dirichlet L 函数、素数定理与显式公式、等价形式、已知的结果，以及有限域上已是定理的类比。其余各章讲 2026 年 11 月公布的一份 Lean 4 证明的论证，它声称证明了黎曼猜想及其对 Dirichlet L 函数的推广。本书讲的是这份证明约 30 万行的可读展开版，沿一份逐节对应这个版本的主线文本来讲：第 11 章用六步讲完整条论证；第 14–25 章从最终陈述一直证到主不等式与指数 \(\tfrac12\)，只以定理 A、B、C 与各页引用的经典结果为前提；第 26–68 章陈述这三条定理及其证明的各步，目前这里的大多数页面还只是提纲；第 69–80 章是代码归为已知、自己证明的结果；第 81–84 章讲这份形式化本身。
   en: |-
-    This is a book about the Riemann Hypothesis, written for mathematicians. Chapters 1–10 treat the problem itself as a textbook would: the zeta function and Dirichlet L-functions, the prime number theorem and the explicit formula, equivalent forms, what is known, and the analogue over finite fields, which is a theorem. The remaining chapters follow the argument of a Lean 4 formalisation published in November 2026, which claims a proof of the hypothesis and of its generalisation to Dirichlet L-functions: what is proved, how the argument is organised, which steps are classical and which are new, and which steps have a written proof one can read.
+    This is a book about the Riemann Hypothesis, written for mathematicians. Chapter 1 gives the preliminaries from complex analysis and integral transforms; Chapters 2–10 treat the problem itself as a textbook would: the zeta function and Dirichlet L-functions, the prime number theorem and the explicit formula, equivalent forms, what is known, and the analogue over finite fields, which is a theorem. The remaining chapters explain the argument of a Lean 4 proof published in November 2026, which claims the hypothesis and its generalisation to Dirichlet L-functions. The book follows the readable edition of that proof, about 300,000 lines, along a main-line text written section by section for this edition. Chapter 11 gives the whole argument in six steps; Chapters 14–25 prove everything from the final statements down to the main inequality and the exponent \(\tfrac12\), taking as given only Theorems A, B, C and the classical results cited on each page; Chapters 26–68 state these three theorems and the steps of their proofs, though most of their pages are still outlines; Chapters 69–80 give the results that the code classes as known and proves for itself; Chapters 81–84 are about the formalisation itself.
 
 standing:
   zh: |-
-    这份形式化通过了几组人各自独立运行的机器检查；它的数学论证还没有经同行审阅的书面证明，本书不把这个猜想当作已经证明的定理。对论证的每一步，本书写明它是在书中给出了完整证明、依据某份文本重构、只写出了论证的形状，还是只读了陈述。详见[这份形式化与社区的核验](#/book/g-claim)。
+    这份 Lean 证明声称五条定理，用 Mathlib 的定义写出：黎曼猜想，以及每个 Dirichlet L 函数在 \(\operatorname{Re}s>\tfrac12\) 上没有零点、临界带内的零点都在临界线上。据他人的记录，Lean 接受这份证明。本书所讲版本的作者报告：它在钉住的 Lean 与 Mathlib 下编译通过，只依赖 Lean 的三条标准公理，导出被三个独立检查器接受；比对工具 Comparator 也接受了这些证明。MIT 的一份记录报告了这个版本的构建与全部模块的逐模块重放；主线文本记录了它自己对这个版本的重建与内核重放。这个版本改写自一份更早的归档，那份归档由 MIT、Waterloo 等几组人分别编译、检查公理并逐模块重放过；那些检查针对的是另一份代码，不适用于本书所讲的版本。这些都是机器检查：论证本身还没有经同行审阅的书面证明，解释它的各份文本（主线文本在内）都未经审阅，本书也不把这个猜想当作已经证明的定理。各项检查的出处见[这份形式化与社区的核验](#/book/g-claim)；本书把每一步讲到哪一层，写在每页页头的状态里。
   en: |-
-    The formalisation has passed machine checks run independently by several groups. Its mathematical argument has no refereed written proof, and this book does not say that the hypothesis is proved. For each step of the argument the book records whether a complete proof is given here, whether the step is reconstructed from another text, whether only the shape of the argument is written out, or whether only the statement has been read. See [this formalisation and the community's checks](#/book/g-claim).
+    The Lean proof claims five theorems, stated with Mathlib's definitions: the Riemann Hypothesis, and for every Dirichlet L-function no zero in \(\operatorname{Re}s>\tfrac12\) and all zeros of the critical strip on the critical line. According to the records of others, Lean accepts the proof. The authors of the edition this book follows report that it compiles with the pinned Lean and Mathlib, that it depends only on Lean's three standard axioms, that its export is accepted by three independent checkers, and that the comparison tool Comparator also accepted the proofs. A record at MIT reports a build of this edition and a replay of all its modules; the main-line text records its own rebuild and kernel replay of this edition. The earlier archive from which this edition was rewritten was compiled, checked for axioms and replayed module by module by several groups, among them at MIT and at Waterloo; those checks concern other code and do not apply to the edition this book explains. These are machine checks: the argument has no refereed written proof, the texts that explain it, the main-line text included, are unreviewed, and this book does not say that the hypothesis is proved. The records of these checks are cited in [this formalisation and the community's checks](#/book/g-claim); how far the book explains each step is given by the status in the header of each page.
 
 doors:
   - href: "#/book/part-problem"
-    label: { zh: "第 1–10 章", en: "Chapters 1–10" }
+    label: { zh: "第 2–10 章", en: "Chapters 2–10" }
     title: { zh: "问题本身", en: "The problem itself" }
     text:
       zh: "zeta 函数、零点与素数、等价形式、已知的结果、Dirichlet L 函数与广义黎曼猜想、有限域上的类比。按教材写，带证明与例子。"
@@ -48,111 +53,123 @@ doors:
     label: { zh: "第 11 章", en: "Chapter 11" }
     title: { zh: "证明的全貌", en: "The proof at a glance" }
     text:
-      zh: "一页讲完整条论证：单侧判据、主不等式与三条定理、什么与什么相消，以及指数 \\(\\tfrac12\\) 从哪里来。"
-      en: "The whole argument on one page: the one-sided criterion, the main inequality and the three theorems, what cancels against what, and where the exponent \\(\\tfrac12\\) comes from."
-  - href: "#/ideas-primes-zeros"
-    label: { zh: "九篇短文", en: "Nine short essays" }
-    title: { zh: "核心思路", en: "Key ideas" }
+      zh: "六步讲完整条论证：单侧判据、要证的不等式、大小对可除性、可除性从哪里来、一个行列式从两边界定、指数 \\(\\tfrac12\\)。每一步注明在哪一章证明。"
+      en: "The whole argument in six steps: the one-sided criterion, the inequality to prove, size against divisibility, where the divisibility comes from, one determinant bounded from both sides, the exponent \\(\\tfrac12\\). Each step names the chapter that proves it."
+  - href: "#/book/l-main"
+    label: { zh: "第 24 章", en: "Chapter 24" }
+    title: { zh: "三条定理与主不等式", en: "The three theorems and the main inequality" }
     text:
-      zh: "单侧的界为什么够用；Stepanov 的方法；Chebyshev 的可除性论证；CM 点上的值；提升链怎样代替重数。"
-      en: "Why a one-sided bound suffices; Stepanov's method; Chebyshev's divisibility argument; values at CM points; how a chain of lifts replaces multiplicity."
-  - href: "#/expert-intro"
-    label: { zh: "给专家", en: "For specialists" }
-    title: { zh: "设计与构造", en: "The design of the argument" }
+      zh: "定理 A、B、C 的精确陈述，以及由它们推出 \\(m\\,\\mathrm{rem}\\le f\\,a\\log^5b\\) 的完整证明：主量在两边相消。"
+      en: "The exact statements of Theorems A, B, C, and the complete proof that they give \\(m\\,\\mathrm{rem}\\le f\\,a\\log^5b\\): the main amount cancels between the two sides."
+  - href: "#/path"
+    label: { zh: "阅读路径", en: "A reading path" }
+    title: { zh: "先读哪些页", en: "Which pages first" }
     text:
-      zh: "给已有背景、能直接读证明的读者：只讲核心的设计与构造，以及这个机制还能给出什么。"
-      en: "For readers who have the background and read proofs directly: the core constructions only, and what else the mechanism yields."
+      zh: "从 zeta 函数到单侧界，按顺序列出初读者要读的三十来页，每页写明为什么此时读它。"
+      en: "From the zeta function to the one-sided bound: some thirty pages for a first reader, in order, each with the reason to read it at that point."
 
 steps:
-  - chapter: s-endgame
-    title: { zh: "归结到右半平面", en: "Reduction to the right half-plane" }
-    text:
-      zh: "由函数方程，以及本原与非本原特征的 L 函数之间的 Euler 因子关系，五条最终陈述归结为一条：对每个本原 Dirichlet 特征 \\(\\chi\\)，\\(L(s,\\chi)\\) 在 \\(\\operatorname{Re}s>\\tfrac12\\) 上没有零点（\\(\\chi\\) 平凡时除去 \\(s=1\\)）。"
-      en: "By the functional equations and the Euler-factor relation between the L-functions of primitive and imprimitive characters, the five final statements reduce to one: for every primitive Dirichlet character \\(\\chi\\), \\(L(s,\\chi)\\) has no zero with \\(\\operatorname{Re}s>\\tfrac12\\) (apart from \\(s=1\\) when \\(\\chi\\) is trivial)."
-    account: { zh: "只读了陈述", en: "Statement only" }
   - chapter: r-criterion
-    title: { zh: "单侧判据", en: "The one-sided criterion" }
+    title: { zh: "单侧判据：一个素数和的上界就够", en: "The one-sided criterion: an upper bound for one prime sum" }
     text:
       zh: |-
-        取 \(q_0\) 为 18480 的倍数、素数 \(d\equiv q_0/2-1\pmod{q_0}\)、\(\chi_d=(\cdot/d)\)。素数余项 \(R_{q_0}(x)\) 是 \(\Lambda(n)(1-\chi_d(n))(1/n-1/x)\) 在 \(n\le x\)、\(n\equiv1\pmod{q_0}\) 上的和，减去 \(\log x/\varphi(q_0)\) 与一个常数。若对这一类中的每个素数 \(d\)，\(x\) 充分大时都有 \(R_{q_0}(x)\le x^{\beta-1}\)，则模 \(q_0\) 的每个 \(L(s,\psi)\) 在 \(\operatorname{Re}s>\beta\) 上没有零点。只要上界就够：这些 \(L(s,\psi)\) 的零点在余项的变换里以同一个符号出现；二次扭 \(L(s,\psi\chi_d)\) 的零点符号相反，靠在给定的点之后选取 \(d\) 避开。
+        取 \(q_0\) 为 \(18480\) 的倍数、素数 \(d\equiv q_0/2-1\pmod{q_0}\)、\(\chi_d=(\cdot/d)\)。素数余项 \(R_{q_0}(x)\) 是 \(\Lambda(n)(1-\chi_d(n))(1/n-1/x)\) 在 \(n\le x\)、\(n\equiv1\pmod{q_0}\) 上的和，减去 \(\log x/\varphi(q_0)\) 与一个常数；它只数 \(K=\mathbb Q(\sqrt{-d})\) 中不分裂的素数，即惰性的素数与 \(d\)。若对这一类中的每个素数 \(d\)，\(x\) 充分大时都有 \(R_{q_0}(x)\le x^{\beta-1}\)，则模 \(q_0\) 的每个 \(L(s,\psi)\) 在 \(\operatorname{Re}s>\beta\) 上没有零点：这些零点在余项的变换里以同一个符号出现，Landau 引理用单侧的界排除它们。二次扭 \(L(s,\psi\chi_d)\) 的零点符号相反，在取定点 \(s\) 之后借零点密度计数选取 \(d\) 避开（[第 17 章](#/book/r-twist)）。
       en: |-
-        Take \(q_0\) a multiple of 18480, a prime \(d\equiv q_0/2-1\pmod{q_0}\) and \(\chi_d=(\cdot/d)\). The prime remainder \(R_{q_0}(x)\) is the sum of \(\Lambda(n)(1-\chi_d(n))(1/n-1/x)\) over \(n\le x\), \(n\equiv1\pmod{q_0}\), minus \(\log x/\varphi(q_0)\) and a constant. If \(R_{q_0}(x)\le x^{\beta-1}\) for all large \(x\) and every prime \(d\) of the class, then no \(L(s,\psi)\) with \(\psi\) modulo \(q_0\) vanishes in \(\operatorname{Re}s>\beta\). An upper bound is enough: the zeros of these \(L(s,\psi)\) all enter the transform of the remainder with the same sign, while the zeros of the quadratic twists \(L(s,\psi\chi_d)\) enter with the opposite sign and are avoided by choosing \(d\) after the point.
-    account: { zh: "书中给出完整证明", en: "Complete proof in the book" }
+        Take \(q_0\) a multiple of \(18480\), a prime \(d\equiv q_0/2-1\pmod{q_0}\) and \(\chi_d=(\cdot/d)\). The prime remainder \(R_{q_0}(x)\) is the sum of \(\Lambda(n)(1-\chi_d(n))(1/n-1/x)\) over \(n\le x\), \(n\equiv1\pmod{q_0}\), minus \(\log x/\varphi(q_0)\) and a constant; it counts only the primes that do not split in \(K=\mathbb Q(\sqrt{-d})\), that is, the inert primes and \(d\). If \(R_{q_0}(x)\le x^{\beta-1}\) for all large \(x\) and every prime \(d\) of the class, then no \(L(s,\psi)\) with \(\psi\) modulo \(q_0\) vanishes in \(\operatorname{Re}s>\beta\): these zeros all enter the transform of the remainder with the same sign, and Landau's lemma excludes them by a bound from one side. The zeros of the quadratic twists \(L(s,\psi\chi_d)\) enter with the opposite sign and are avoided by choosing \(d\), after the point \(s\), by a zero-density count ([Chapter 17](#/book/r-twist)).
+    account: { zh: "书中给出完整证明", en: "Proved in the book" }
+  - chapter: l-data
+    title: { zh: "要证的不等式与数据", en: "The inequality to prove, and the data" }
+    text:
+      zh: |-
+        要证的是：对每个 \(\varepsilon>0\)，\(x\) 充分大时 \(R_{q_0}(x)\le x^{-1/2+\varepsilon}\)。此后的一切都针对一个固定的 \(d\) 与一个大整数 \(x\)：证明固定一组可容许数据，其中有尺度 \(x\le x_1\le b\)、求导的阶 \(a=xb\)、提升的个数 \(m\in[\sqrt x,2\sqrt x]\)、秩 \(r\in[x^5,3x^5]\)，以及 CM 域 \(E=K(\zeta)\) 的 \(f\ge x^{11}\) 个无穷位和它们上面的权。对充分大的 \(x\) 这样的数据存在，并且可以取 \(\log b\) 约为 \(x^{\eta}\)，\(\eta>0\) 任意小。
+      en: |-
+        What has to be proved is that for every \(\varepsilon>0\), \(R_{q_0}(x)\le x^{-1/2+\varepsilon}\) for all large \(x\). Everything from here on is about one fixed \(d\) and one large integer \(x\): the proof fixes admissible data, among them scales \(x\le x_1\le b\), the order of differentiation \(a=xb\), the number of lifts \(m\in[\sqrt x,2\sqrt x]\), a rank \(r\in[x^5,3x^5]\), and the \(f\ge x^{11}\) infinite places of the CM field \(E=K(\zeta)\) with weights on them. Such data exist for all large \(x\), with \(\log b\) about \(x^{\eta}\) for any small \(\eta>0\).
+    account: { zh: "书中给出完整证明", en: "Proved in the book" }
+  - chapter: l-twisted
+    title: { zh: "大小对可除性", en: "Size against divisibility" }
+    text:
+      zh: |-
+        Chebyshev 用一个整数界定 \(n\) 与 \(2n\) 之间的素数：\(\binom{2n}{n}\) 被其中每个素数整除，又至多是 \(4^n\)，所以 \(\sum_{n<p\le2n}\log p\le n\log4\)。这里把整数换成许多代数坐标向量的 Gram 行列式（[第 12 章](#/book/g-size)）：Hadamard 不等式用向量的大小从上方界定它；向量是整的时，乘积公式从下方界定它，结论是协体积加两倍指标不小于零。第 21 章把这一点推广到扭转格：整性通过一族扭同时读出，每个素位可以取自己的扭，代价是体积之比的高度。
+      en: |-
+        Chebyshev bounded the primes between \(n\) and \(2n\) by one integer: \(\binom{2n}{n}\) is divisible by each of them and is at most \(4^n\), so \(\sum_{n<p\le2n}\log p\le n\log4\). Here the integer is replaced by the Gram determinant of many vectors with algebraic coordinates ([Chapter 12](#/book/g-size)): Hadamard's inequality bounds it from above by the sizes of the vectors, and when the vectors are integral the product formula bounds it from below, so that covolume plus twice the index is non-negative. Chapter 21 extends this to twisted lattices: integrality is read through a family of twists at once, and each prime place may take its own twist, at the price of the height of a ratio of volumes.
+    account: { zh: "书中给出完整证明", en: "Proved in the book" }
+  - chapter: d-count
+    title: { zh: "可除性从哪里来", en: "Where the divisibility comes from" }
+    text:
+      zh: |-
+        向量的坐标是以 \(K\) 为复乘的椭圆曲线的 theta 函数的导数。在 \(K\) 中惰性的素数 \(p\) 处，这样的曲线有超奇异约化，高阶导数被 \(p\) 的高次幂整除；模型是双纽线正弦，它的 \(z^n/n!\) 的系数被每个满足 \(p\le n\) 的素数 \(p\equiv3\pmod4\) 整除。把 \(y\) 阶导数在位 \(\tau\) 处的可除性以 \(\log p\) 为权对 \(p\) 求和，得到素数和 \(s_{\mathrm{fin}}(y,\tau)\)：它就是第 1 步的和，截断编码在权 \(\kappa\) 里。
+      en: |-
+        The coordinates are derivatives of theta functions of elliptic curves with complex multiplication by \(K\). At a prime \(p\) inert in \(K\) such a curve has supersingular reduction, and derivatives of high order are divisible by high powers of \(p\); the model is the lemniscate sine, whose coefficient of \(z^n/n!\) is divisible by every prime \(p\equiv3\pmod4\) with \(p\le n\). The divisibility of a derivative of order \(y\) at a place \(\tau\), weighted by \(\log p\) and summed over \(p\), is the prime sum \(s_{\mathrm{fin}}(y,\tau)\): the sum of step 1, with the cut-off encoded in the weights \(\kappa\).
+    account: { zh: "只读了陈述", en: "Statement only" }
   - chapter: l-main
-    title: { zh: "主不等式：一个行列式的两边", en: "The main inequality: one determinant, two bounds" }
+    title: { zh: "一个行列式，从两边界定", en: "One determinant, bounded from both sides" }
     text:
       zh: |-
-        一族向量的 Gram 行列式（经指标修正的协体积）被从两边夹住；这些向量是目标形式在 \(m\) 次 theta 提升组成的链下的像。定理 A（短形式）与定理 B（足够多的形式）给出上界，其中主量 \(h\) 带着减去的 \(m\cdot\mathrm{rem}\)；定理 C（整形式是长的）给出下界，其中只有主量。两边相比，主量相消，剩下主不等式 \(m\cdot\mathrm{rem}\le f\,a\log^5b\)。
+        这些向量是定酉群上的目标形式在 \(m\) 次 theta 提升组成的链下的像。定理 A（短形式）与定理 B（足够多的形式）给出协体积的上界，主量 \(h\) 在其中带着减去的 \(m\,\mathrm{rem}\)；定理 C（整形式是长的）给出协体积加两倍指标的下界 \(D\,(h-\text{误差})\)，\(D\) 是目标空间的维数。两边相比，主量相消，剩下主不等式 \(m\,\mathrm{rem}\le f\,a\log^5b\)。主量至少是 \(x^4fa\)，从来不必算出来。
       en: |-
-        The Gram determinant of a family of vectors (a covolume corrected by an index) is bounded from both sides; the vectors are the images of target forms under a chain of \(m\) theta lifts. Theorems A (short forms) and B (enough forms) give the upper bound, in which the main amount \(h\) appears with \(m\cdot\mathrm{rem}\) subtracted; Theorem C (integral forms are long) gives the lower bound, in which the main amount appears alone. Comparing the two, the main amount cancels, and what is left is the main inequality \(m\cdot\mathrm{rem}\le f\,a\log^5b\).
-    account: { zh: "书中给出完整证明（定理 A、B、C 在后面各部）", en: "Complete proof in the book, given Theorems A, B, C" }
+        The vectors are the images of target forms on a definite unitary group under a chain of \(m\) theta lifts. Theorems A (short forms) and B (enough forms) give an upper bound for the covolume, in which the main amount \(h\) appears with \(m\,\mathrm{rem}\) subtracted; Theorem C (integral forms are long) gives the lower bound \(D\,(h-\text{error})\) for covolume plus twice the index, where \(D\) is the dimension of the target. Comparing the two, the main amount cancels, and what is left is the main inequality \(m\,\mathrm{rem}\le f\,a\log^5b\). The main amount is at least \(x^4fa\) and never has to be evaluated.
+    account: { zh: "推导：书中给出完整证明；定理 A、B、C：只读了陈述", en: "The deduction: proved in the book; Theorems A, B, C: statement only" }
   - chapter: l-onesided
     title: { zh: "指数 \\(\\tfrac12\\)", en: "The exponent \\(\\tfrac12\\)" }
     text:
       zh: |-
-        权的安排使 \(\mathrm{rem}\) 等于 \(a\,\#\Phi_b\,R_{q_0}(x)\) 加上第二个截断 \(x_1\) 处的项，而 \(x_1\) 处的素数定理使这些项可以忽略。主不等式除以 \(m\)，得到 \(R_{q_0}(x)\le\varphi(q_0)\log^6b/m\) 加上可以忽略的项；数据满足 \(m\ge\sqrt x\)、\(\log b\le2x^{\delta}\)，所以 \(R_{q_0}(x)\le(64\varphi(q_0)+3)\,x^{-1/2+6\delta}\)。余项在 \(m\) 次提升中每一次都赚回一次，这就是提升链的作用。
+        权的安排使 \(\mathrm{rem}=a\,\#\Phi_b\,\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)+a\,\#\Phi_a\,R_1(x_1)\)，而第二个截断 \(x_1\) 处的素数定理使 \(x_1\) 处的两项可以忽略。主不等式除以 \(m\)，得到 \(R_{q_0}(x)\le\varphi(q_0)\log^6b/m\) 加上可以忽略的项；数据满足 \(m\ge\sqrt x\) 与 \(\log b\le2x^{\eta}\)，所以 \(R_{q_0}(x)\le\bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\eta}\)。余项在 \(m\) 次提升中每一次都赚回一次，这就是提升链的作用；\(m\) 取得比 \(\sqrt x\) 大一个幂，会迫使 \(\log b\) 随之增大，界反而变差。
       en: |-
-        The weights are arranged so that \(\mathrm{rem}\) equals \(a\,\#\Phi_b\,R_{q_0}(x)\) plus terms at a second cut-off \(x_1\), which the prime number theorem at \(x_1\) makes negligible. Dividing the main inequality by \(m\) gives \(R_{q_0}(x)\le\varphi(q_0)\log^6b/m\) up to negligible terms; the data have \(m\ge\sqrt x\) and \(\log b\le2x^{\delta}\), so \(R_{q_0}(x)\le(64\varphi(q_0)+3)\,x^{-1/2+6\delta}\). The remainder is gained once for each of the \(m\) lifts; that is the role of the chain.
-    account: { zh: "书中给出完整证明", en: "Complete proof in the book" }
-  - chapter: u-size
-    title: { zh: "三条定理", en: "The three theorems" }
-    text:
-      zh: |-
-        定理 A：复乘椭圆曲线的 theta 函数在惰性素数处的高阶导数被这个素数的高次幂整除；经定酉群之间 \(m\) 次 theta 提升的复合与 seesaw 恒等式，归一化 Poincaré 映射的像有短的提升与小的指标。[定理 B](#/book/b-moment)：Poincaré 级数的二阶矩说明少数几个平移张成目标空间中除去比例 \(4/b^2\) 以外的部分。[定理 C](#/book/c-theorem)：每个素数一个扭的乘积公式、theta 提升的范数（Rallis 内积公式与交换恒等式）以及控制分母的同余论证，给出协体积加两倍指标的下界。
-      en: |-
-        Theorem A: high derivatives of theta functions of elliptic curves with complex multiplication are divisible by high powers of each inert prime; through the composition of \(m\) theta lifts between definite unitary groups and the seesaw identity, the images of the normalised Poincaré map have short lifts and small index. [Theorem B](#/book/b-moment): the second moment of Poincaré series shows that a few translates span all of the target space but a fraction \(4/b^2\). [Theorem C](#/book/c-theorem): the product formula with one twist for each prime, the norms of theta lifts (the Rallis inner product formula and the exchange identity) and a congruence argument that controls the denominators give the lower bound for covolume plus twice the index.
-    account: { zh: "只读了陈述", en: "Statements only" }
+        The weights are arranged so that \(\mathrm{rem}=a\,\#\Phi_b\,\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)+a\,\#\Phi_a\,R_1(x_1)\), and the prime number theorem at the second cut-off \(x_1\) makes the two terms at \(x_1\) negligible. Dividing the main inequality by \(m\) gives \(R_{q_0}(x)\le\varphi(q_0)\log^6b/m\) up to negligible terms; the data have \(m\ge\sqrt x\) and \(\log b\le2x^{\eta}\), so \(R_{q_0}(x)\le\bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\eta}\). The remainder is gained once for each of the \(m\) lifts; that is the role of the chain. Taking \(m\) larger than \(\sqrt x\) by a power forces \(\log b\) to grow with it, and the bound gets worse.
+    account: { zh: "书中给出完整证明", en: "Proved in the book" }
 
 sources:
   zh: |-
-    - 代码：2026 年 11 月这份形式化的重写版（展开版 `grh/`，约 30 万行），钉在一个固定的提交上；书中的说法以它为准。它与原来约 1,737 万行的归档的关系见[两个版本与原始路线](#/book/f-versions)。
-    - 主线文本与其余的讲义：见[文献](#/papers)；各文本与代码不一致之处记在[分歧记录](#/c/divergence-table)。
+    - 代码：这份 Lean 证明的可读展开版 `grh/`（803 个文件，约 30 万行），钉在一个固定的提交上（[书目](#/paper/repo-grh-lean)）；文本与代码不一致时以代码为准。它是对一份约 1,737 万行的原始归档的较短重写，沿用同一方法，许多步骤换了别的论证；原始归档不再是本书讲的对象（[版本与所钉的提交](#/book/f-versions)）。
+    - 主线文本：*The Rhythm of Primes*（1.0.0 版），逐节对应这个版本，原样副本可在站内[阅读](#/paper/paper-liu-rhythm)。它的第一部分（约化）完整；第二到第六部分常常只是概要，那里本书直接读代码。
+    - 首读：*An outline of the shortened proof of the Riemann Hypothesis*，约化与主不等式的推导各步完整（[阅读](#/paper/paper-rubinstein-outline)）。另有一份习题讲义与一份详细讲解；各文本覆盖什么、与代码在哪里不一致，见[各文本的对照与分歧](#/book/ap-comparison)，全部文献见[文献](#/papers)。
     - 经典结果按标准文献引用，出处在每页末尾。
   en: |-
-    - The code: the rewritten edition of this formalisation (the expanded `grh/`, about 300,000 lines), pinned at a fixed commit; where texts disagree, the code decides. Its relation to the original archive of about 17.37 million lines is explained in [two editions and the original route](#/book/f-versions).
-    - The main-line text and the other notes: see [the literature](#/papers); the places where a text and the code disagree are listed in [the record of discrepancies](#/c/divergence-table).
+    - The code: the readable edition `grh/` of this Lean proof (803 files, about 300,000 lines), pinned at a fixed commit ([bibliographic entry](#/paper/repo-grh-lean)); where a text and the code disagree, the code decides. It is a shorter rewriting, by the same method, of an original archive of about 17.37 million lines, with many steps proved by other arguments; the original archive is no longer the subject of the book ([versions and pins](#/book/f-versions)).
+    - The main-line text: *The Rhythm of Primes* (version 1.0.0), which follows this edition section by section; an unaltered copy can be [read here](#/paper/paper-liu-rhythm). Its Part I (the reduction) is complete; Parts II–VI are often outlines, and there the book reads the code directly.
+    - The first read: *An outline of the shortened proof of the Riemann Hypothesis*, complete in every step of the reduction and of the derivation of the main inequality ([read it](#/paper/paper-rubinstein-outline)). There are also a workbook of exercises and a detailed exposition; what each text covers and where it differs from the code is in [the texts compared, and where they differ](#/book/ap-comparison), and the whole literature in [the papers](#/papers).
     - Classical results are cited from the standard literature, with sources at the end of each page.
 
 parts:
   part-guide:
-    zh: 黎曼猜想说什么，全书怎样组织，不同背景的读者从哪里读起。
-    en: What the hypothesis says, how the book is organised, and where readers of different backgrounds should start.
+    zh: 黎曼猜想说什么，全书怎样围绕这份 Lean 证明与它的主线文本组织，不同背景的读者从哪里读起。
+    en: What the hypothesis says, how the book is organised around the Lean proof and its main-line text, and where readers of different backgrounds should start.
   part-prelim:
-    zh: 后面各章用到的复分析与积分变换：Mellin 与 Laplace 变换、Perron 公式、留数、孤立零点与 Cauchy 估计。
-    en: 'The complex analysis and integral transforms used later: Mellin and Laplace transforms, Perron''s formula, residues, isolated zeros and Cauchy''s estimates.'
+    zh: 后面各章用到的复分析与积分变换：Mellin 与 Laplace 变换、Perron 公式、留数、孤立零点与 Cauchy 估计，以及单侧判据所依赖的非负系数 Dirichlet 级数的 Landau 定理。
+    en: 'The complex analysis and integral transforms used later: Mellin and Laplace transforms, Perron''s formula, residues, isolated zeros and Cauchy''s estimates, and Landau''s theorem on Dirichlet series with non-negative coefficients, on which the one-sided criterion rests.'
   part-problem:
-    zh: 按教材讲问题本身：zeta 函数与 Dirichlet L 函数，素数定理与显式公式，猜想的等价形式与已知的结果，有限域上的类比，以及历史上的主要思路。
-    en: 'The problem itself, written as a textbook: the zeta function and Dirichlet L-functions, the prime number theorem and the explicit formula, equivalent forms of the hypothesis and what is known, the analogue over finite fields and the main historical approaches.'
+    zh: 按教材讲问题本身：zeta 函数与 Dirichlet L 函数，素数定理与显式公式，猜想的等价形式与已知的结果，有限域上的类比，以及历史上的主要思路。这几章不依赖后面讲证明的各章。
+    en: 'The problem itself, written as a textbook: the zeta function and Dirichlet L-functions, the prime number theorem and the explicit formula, equivalent forms of the hypothesis and what is known, the analogue over finite fields and the main historical approaches. These chapters do not depend on the later chapters on the proof.'
   part-idea:
-    zh: 证明的全貌：要证的不等式、三条定理各管什么、什么与什么相消、二分之一从哪里来；大小对可除性的传统；相关工作。
-    en: 'The proof at a glance: the inequality to prove, what each of the three theorems controls, what cancels against what, where one half comes from; size against divisibility; related work.'
+    zh: 证明的全貌，分六步：单侧判据、要证的不等式、大小对可除性、可除性从哪里来、一个行列式从两边界定、指数 \(\tfrac12\)。然后是这条论证所接续的传统：Chebyshev 的二项式系数、Stepanov 的方法、夹在 Hadamard 不等式与乘积公式之间的 Gram 行列式，以及论证并不依赖的斜率不等式。
+    en: 'The proof at a glance, in six steps: the one-sided criterion, the inequality to prove, size against divisibility, where the divisibility comes from, one determinant bounded from both sides, and the exponent \(\tfrac12\). Then the tradition the argument continues: Chebyshev''s binomial coefficients, Stepanov''s method, a Gram determinant squeezed between Hadamard''s inequality and the product formula, and the slope inequality, on which the argument does not depend.'
   part-reduction:
-    zh: 特征和与二次扭族；最终陈述及其推导；素数余项与单侧判据；二次扭、\(d\) 的选取与为什么不循环。
-    en: Character sums and families of quadratic twists; the final statements and their derivation; the prime remainder and the one-sided criterion; quadratic twists, the choice of d, and why it is not circular.
+    zh: 从最终陈述到一个素数和的上界：由函数方程完成的末端推导，素数余项 \(R_q\) 及其变换，单侧判据（Landau 引理），以及借二次扭的零点密度计数选取 \(d\)。对应主线文本第 1 节与第 4–6 节，全部给出完整证明。
+    en: 'From the final statements to an upper bound for one prime sum: the endgame by the functional equation, the prime remainder \(R_q\) and its transform, the one-sided criterion (Landau''s lemma), and the choice of \(d\) by a zero-density count for quadratic twists. Sections 1 and 4–6 of the main-line text, with complete proofs.'
   part-lattices:
-    zh: 数域与 CM 域、格与协体积；高度与乘积公式；扭转格；数据与各量的大小；素数和、主量与余项；三条定理与主不等式；第二个截断与单侧界。
-    en: Number fields and CM fields, lattices and covolumes; heights and the product formula; twisted lattices; the data and the sizes; prime sums, the main amount and the remainder; the three theorems and the main inequality; the second cut-off and the one-sided bound.
+    zh: 从三条定理到指数 \(\tfrac12\)：高度与乘积公式，每个素数一个扭的扭转格，可容许数据及其大小，素数和、主量与余项，定理 A、B、C 的精确陈述与主不等式 \(m\,\mathrm{rem}\le f\,a\log^5b\) 的推导，以及把它变成单侧界的第二个截断。对应主线文本第 7–9 节；以定理 A、B、C 为前提，全部给出完整证明。
+    en: 'From the three theorems to the exponent \(\tfrac12\): heights and the product formula, twisted lattices with a twist for each prime, the admissible data and their sizes, prime sums with the main amount and the remainder, the exact statements of Theorems A, B, C and the derivation of the main inequality \(m\,\mathrm{rem}\le f\,a\log^5b\), and the second cut-off that turns it into the one-sided bound. Sections 7–9 of the main-line text; complete proofs, given Theorems A, B, C.'
   part-derivatives:
-    zh: 类域论与 Hecke 特征、复乘与 theta 函数；域 \(E\) 在一个素数处；CM 曲线的 theta 函数；耦合与计数；整真空；可除性是紧的。
-    en: Class field theory and Hecke characters, complex multiplication and theta functions; the field E at a prime; the theta function of a CM curve; couplings and the count; the integral vacuum; the divisibility is attained.
+    zh: 定理 A 的可除性的来源：在 \(K\) 中惰性的素数处，以 \(K\) 为复乘的椭圆曲线的 theta 函数的导数被这个素数的高次幂整除；把这种可除性计数，得到的正是素数和，并且首项精确，这个界也确实达到。对应主线文本第二部分（第 10–14 节）；目前只写出陈述，类域论与复乘的背景章大多已写成。
+    en: 'The source of the divisibility in Theorem A: at a prime inert in \(K\), the derivatives of theta functions of elliptic curves with complex multiplication by \(K\) are divisible by high powers of that prime; counting this divisibility gives exactly the prime sum, to leading order, and the bound is attained. Part II of the main-line text (Sections 10–14); statements only so far, the background chapters on class field theory and complex multiplication mostly written.'
   part-upper:
-    zh: Hermite 空间与定酉群、Weil 表示与 seesaw；空间与形式；提升链与 Poincaré 映射；theta 核；seesaw 恒等式；可除性；大小与定理 A；Hecke 算子的初等因子。
-    en: Hermitian spaces and definite unitary groups, the Weil representation and seesaws; spaces and forms; chains of lifts and the Poincaré map; theta kernels; the seesaw identity; divisibility; size and Theorem A; elementary divisors of a Hecke operator.
+    zh: 定理 A（短形式）：定酉群之间 \(m\) 次 theta 提升的链、复合提升与归一化 Poincaré 映射，theta 核，seesaw 恒等式，复合提升的可除性与大小，以及一个 Hecke 算子的初等因子。对应主线文本第三部分（第 15–21 节）；目前只写出陈述，Hermite 空间、定酉群、Weil 表示与 seesaw 的背景章大多已写成。
+    en: 'Theorem A (short forms): the chain of \(m\) theta lifts between definite unitary groups, the composite lift and the normalised Poincaré map, theta kernels, the seesaw identity, the divisibility and the size of the composite lift, and the elementary divisors of a Hecke operator. Part III of the main-line text (Sections 15–21); statements only so far, the background chapters on hermitian spaces, definite unitary groups, the Weil representation and seesaws mostly written.'
   part-spanning:
-    zh: U(p,q)、离散序列与 Poincaré 级数；二阶矩与张成定理；重数相等；Bessel 函数；展开；余项；主项；两个标架；大间隙的离散序列。
-    en: U(p,q), the discrete series and Poincaré series; the second moment and the spanning theorem; equal multiplicities; Bessel functions; unfolding; the remaining terms; the main term; two frames; discrete series with a large gap.
+    zh: 定理 B（足够多的形式）：Poincaré 级数的二阶矩说明少数几个平移张成目标空间中除去比例 \(4/b^2\) 以外的部分；重数相等，实位处的 Bessel 函数，展开，主项与余项，局部的带限，大间隙的离散序列。对应主线文本第四部分（第 22–29 节）与附录 A；目前只写出陈述。
+    en: 'Theorem B (enough forms): the second moment of Poincaré series shows that a few translates span all but a fraction \(4/b^2\) of the target; equal multiplicities, Bessel functions at a real place, the unfolding, the main and the remaining terms, local band limits, discrete series with a large gap. Part IV (Sections 22–29) and Appendix A of the main-line text; statements only so far.'
   part-determinant:
-    zh: Siegel–Weil 公式与 Rallis 内积公式；一次提升的范数；交换恒等式；链的范数；辅助形式；比较算子；伪提升与 Hecke 值；定理 C 的证明。
-    en: The Siegel–Weil formula and the Rallis inner product formula; the norm of one lift; the exchange identity; the norm of the chain; auxiliary forms; the comparison operator; false lifts and Hecke values; the proof of Theorem C.
+    zh: 定理 C（整形式是长的）的前半：由 Rallis 内积公式与交换恒等式得到 theta 提升的范数，链的范数，辅助形式，比较算子，伪提升与 Hecke 值，以及由一次提升的代价证明定理 C。对应主线文本第五部分（第 30–36 节）；目前只写出陈述。
+    en: 'Theorem C (integral forms are long), first half: norms of theta lifts from the Rallis inner product formula and the exchange identity, the norm of the chain, auxiliary forms, the comparison operator, false lifts and Hecke values, and the proof of Theorem C from the cost of one lift. Part V of the main-line text (Sections 30–36); statements only so far.'
   part-congruences:
-    zh: Galois 上同调、Galois 表示与 \(p\) 进 Hodge 理论；提升的 Galois 表示；一阶的 Ribet 方法；偶类与三角；分母的界；局部损失；晶体类的提升；Selmer 数据；扭化定理。
-    en: Galois cohomology, Galois representations and p-adic Hodge theory; Galois representations of lifts; Ribet's method to first order; even classes and triangles; the bound for denominators; the local loss; lifting crystalline classes; Selmer data; the twisting theorem.
+    zh: 定理 C 的后半：投影的分母由同余控制。提升的 Galois 表示，一阶的 Ribet 方法，偶类与辅助位的三角，分母的界，\(\ell\) 之上的局部损失，晶体类的杯积，Selmer 数据与下降，扭化定理。对应主线文本第六部分（第 37–45 节）；目前只写出陈述。
+    en: 'Theorem C, second half: the denominators of the projections are controlled by congruences. Galois representations of lifts, Ribet''s method to first order, even classes and triangles of auxiliary places, the bound for denominators, the local loss above \(\ell\), cup products of crystalline classes, Selmer data and the descent, the twisting theorem. Part VI of the main-line text (Sections 37–45); statements only so far.'
   part-library:
-    zh: 代码背景库的十六个主题目录合成十二章：每章写陈述、出处，以及代码用的是哪一种形式。
-    en: 'The sixteen topic folders of the code''s background library in twelve chapters: each gives the statements, their sources, and the form the code uses.'
+    zh: 代码归为已知、为自己证明的结果（主线文本附录 B），十六个主题目录合成十二章：每章写陈述、出处，以及代码用的是原结果、弱形式还是变体。
+    en: 'The results that the code classes as known and proves for itself (Appendix B of the main-line text), its sixteen topic folders in twelve chapters: each gives the statements, their sources, and whether the code uses the published result, a weaker form or a variant.'
   part-formalization:
-    zh: 这份形式化与社区的核验；五条最终陈述；两个版本与原始路线；读 Lean 陈述所需的最少知识。
-    en: This formalisation and the community's checks; the five final statements; two editions and the original route; the least one needs to read a Lean statement.
+    zh: 这份形式化本身：声称了什么，社区做了哪些检查；五条最终陈述；原始归档、紧凑版与展开版；读 Lean 陈述所需的最少知识。
+    en: 'The formalisation itself: what it claims and which checks the community has made; the five final statements; the original archive, the compact and the readable edition; the least one needs to read a Lean statement.'
   part-appendix:
-    zh: 符号与 Lean 名；陈述与声明的对应表；各文本的对照与分歧；原始路线。
-    en: Symbols and Lean names; statements and declarations; the texts compared and where they differ; the original route.
+    zh: 符号与 Lean 名；书中陈述与 Lean 声明的对应；主线文本与其余各文本的对照与分歧；本书较早版本所讲的原始路线。
+    en: Symbols and Lean names; the statements of the book and the Lean declarations; the main-line text and the other texts compared, and where they differ; the original route of the earlier version of this book.

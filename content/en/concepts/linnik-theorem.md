@@ -4,7 +4,7 @@ A uniform prime number theorem guarantees that each invertible class eventually 
 \[
 p(q,a)\le Cq^L.
 \]
-This is the **least prime theorem for arithmetic progressions**. The same exponent works for all moduli and invertible classes. For a fixed modulus the infinitude theorem from earlier in the chapter already gives existence.
+This is the **least prime theorem for arithmetic progressions**. The same exponent works for all moduli and invertible classes. For a fixed modulus [[dirichlet-theorem-primes-ap|Dirichlet's theorem]] already gives existence.
 
 ## Proof
 
@@ -22,7 +22,7 @@ Enumeration gives the maximum exactly for this modulus. The exponent in the theo
 
 ## Role in this problem
 
-The [[pnt-arithmetic-progressions|conditional error under GRH]] also gives a polynomial bound for the least prime and yields an exponent close to \(2\). The unconditional theorem gives control of the first prime while an exceptional zero remains possible. The [part on host fields and auxiliary primes](#/book/part-host) in the proof route needs many candidates in a specified interval and therefore uses a [[gallagher-pnt-progressions|relative prime count]]. The density and repulsion ideas behind existence also enter that estimate.
+The [[pnt-arithmetic-progressions|conditional error term under GRH]] also gives a polynomial bound for the least prime, with an exponent close to \(2\); the unconditional theorem controls the first prime while an exceptional zero remains possible. The main line does not use it: the primes it needs lie in long logarithmic windows and are \(\equiv1\) modulo powers of one fixed modulus ([[existence-of-data]]).
 
 ## Sources
 

@@ -28,11 +28,15 @@ Corollary (periods). Let \(\mathcal C\) be an elliptic curve over \(\overline{\m
 
 ## Proof
 
-Step 1, the class mean (KLF). This is the computation in the proof of Proposition 2 on [[main-term-cancellation]], which is written there for a prime \(d\) with \(w=2\); nothing in it depends on that choice. A reduced form satisfies \(ax^2-bxy+cy^2=a|x+y\tau_Q|^2\) and \(ay_Q=\frac{\sqrt D}2\); the forms correspond to the ideal classes, and the non-zero values of the form of a class count each integral ideal of the inverse class \(w\) times. Hence
+Step 1, the class mean (KLF). A reduced form satisfies \(ax^2-bxy+cy^2=a|x+y\tau_Q|^2\) and \(ay_Q=\frac{\sqrt D}2\); the forms correspond to the ideal classes, and the non-zero values of the form of a class count each integral ideal of the inverse class \(w\) times. Hence
 \[
 \zeta_K(s)=\frac1w\sum_Q\ \sum_{(x,y)\ne(0,0)}\bigl(ax^2-bxy+cy^2\bigr)^{-s}=\frac1w\Bigl(\frac2{\sqrt D}\Bigr)^{s}\sum_QE(\tau_Q,s),\qquad E(\tau,s)=\sum_{(m,n)\ne(0,0)}\frac{(\operatorname{Im}\tau)^s}{|m\tau+n|^{2s}} .
 \]
-Kronecker's first limit formula gives \(E(\tau,s)=\frac\pi{s-1}+2\pi\bigl(\gamma-\log2-\log(\sqrt{\operatorname{Im}\tau}\,|\eta(\tau)|^2)\bigr)+O(s-1)\), and \(\zeta(s)L(s,\chi)=\frac{L(1,\chi)}{s-1}+\gamma L(1,\chi)+L'(1,\chi)+O(s-1)\). The residues give the class number formula \(L(1,\chi)=\frac{2\pi h}{w\sqrt D}\). The constant terms carry the same factor \(\frac1w\frac2{\sqrt D}\), so after division by \(L(1,\chi)\) the number \(w\) disappears and the comparison is word for word the one on [[main-term-cancellation]]: it gives (KLF).
+Kronecker's first limit formula gives \(E(\tau,s)=\frac\pi{s-1}+2\pi\bigl(\gamma-\log2-\log(\sqrt{\operatorname{Im}\tau}\,|\eta(\tau)|^2)\bigr)+O(s-1)\), and \(\zeta(s)L(s,\chi)=\frac{L(1,\chi)}{s-1}+\gamma L(1,\chi)+L'(1,\chi)+O(s-1)\). The residues give the class number formula \(L(1,\chi)=\frac{2\pi h}{w\sqrt D}\). Next compare the constant terms. Since \(\bigl(\frac2{\sqrt D}\bigr)^s=\frac2{\sqrt D}\bigl(1+(s-1)\log\frac2{\sqrt D}+\cdots\bigr)\), the constant term on the left is \(\frac1w\frac2{\sqrt D}\bigl(h\pi\log\frac2{\sqrt D}+2\pi\sum_Q(\gamma-\log2-\log(\sqrt{y_Q}|\eta(\tau_Q)|^2))\bigr)\); dividing by \(L(1,\chi)=\frac1w\frac2{\sqrt D}h\pi\), the number \(w\) disappears and
+\[
+\log\frac2{\sqrt D}+2\gamma-2\log2-\frac1h\sum_Q\log\bigl(y_Q|\eta(\tau_Q)|^4\bigr)=\gamma+\frac{L'}L(1,\chi).
+\]
+Adding \(\log4\pi\) to both sides and rearranging gives (KLF).
 
 Step 2, Lerch's formula and (L). For \(a>0\) let \(\zeta(s,a)=\sum_{n\ge0}(n+a)^{-s}\) be the Hurwitz zeta function ([[hurwitz-zeta]]).
 
@@ -66,11 +70,15 @@ These and twelve further cases, among them \(D=8,20,24,56,84\) and \(420\) (\(h=
 
 ## Role in this problem
 
-The formula expresses the transcendental part of the periods of CM elliptic curves through values of \(\Gamma\) at rational points. Its logarithmic form (KLF) contains \(-\frac{L'}L(1,\chi)\), and this is the form the proof route uses: the constant \(\log\Omega\) of the size side is the class mean of (KLF), corrected by the root discriminant of the host field ([[cm-mean-period]]), and its term \(\frac{L'}L(1,\chi)\) cancels against the same term in the [[inert-prime-identity]] ([[main-term-cancellation]]). The code proves the class mean (KLF) for the discriminants of the route; the evaluation (L) by values of \(\Gamma\) is classical and not needed by the route.
+The formula expresses the transcendental part of the periods of CM elliptic curves through values of \(\Gamma\) at rational points. The main line uses only its logarithmic form (KLF), not the evaluation (L) by values of \(\Gamma\), and proves it only for \(D=d\) with \(d\equiv7\pmod8\) prime (so \(w=2\) and \(2\) splits in \(K\)); Kronecker's limit formula in it is proved only for real \(s\to1^+\). It is read as a statement on areas of CM lattices: if the CM lattice \(\mathcal E_0\) has lattice \(\Omega_0\mathcal O_K\), there is a number \(u\), a unit at every \(p\)-adic place, such that for every automorphism \(\sigma\) over \(K\)
+\[
+\operatorname{area}(\mathcal E_0^\sigma)\,|\sigma(u)|^2=\pi e^{c_K}\,\frac{2\pi}{\sqrt d},\qquad c_K=\gamma-\operatorname{Re}\frac{L'}L(1,\chi).
+\]
+The conjugate lattices run through the ideal classes ([[main-theorem-cm]]), and the integrality of isogenies gives \(u\), whose conjugates scale all conjugate lattices at once to the mean area given by (KLF). Hence the squared modulus of the scale of the Taylor series of theta functions is \(\Omega^{-1}\) with \(\Omega=e^{c_K}\cdot2\pi/\operatorname{rd}_E\) ([[cm-mean-period]], [[tight-frames]]), and a derivative of order \(j\) is charged the size \(\log j!+j\log(M/\Omega)\). The term \(\frac{L'}L(1,\chi)\) of \(\Omega\) also occurs in the constant \(c_1\) of the prime remainder \(R_1\): \(\log(M/\Omega)=1+c_1+\log(M\operatorname{rd}_E/2\pi)\), so it cancels in the main amount ([[total-remainder]]).
 
 ## Sources
 
-- Chowla–Selberg 1967, §12 (the class sum and its expression by values of \(\Gamma\)); Whittaker–Watson 1927 (the Hurwitz zeta function and Lerch's formula for its derivative at \(0\)); Siegel 1961 and Lang 1987 (Kronecker's limit formulas); Weil 1976 (the formula in the language of Eisenstein series); Gross 1978 and Schappacher 1988 (periods of CM abelian varieties, the corollary); Davenport 2000 (the functional equation and the sign of the quadratic Gauss sum).
-- paper-jaswal-zenodo §4.1 (the archive proves the class mean through Kronecker's first limit formula; the evaluation by values of \(\Gamma\) is not proved), Table 3 step 9.
-- alpoge-lean-archive: `Development/AbelianVarietyTheory/Proofs/DivisorProofs/ClassMeanLogNormDiscChowlaSelbergStatement.lean` (`classMean_log_norm_disc_chowlaSelberg`).
-- Numbers: computed with mpmath to 40 digits; the method is described in [the computations](#/computations?at=chowla-selberg).
+- Chowla–Selberg 1967, §12 (the class sum and its expression by values of \(\Gamma\)); Whittaker–Watson 1927 (the Hurwitz zeta function and Lerch's formula for its derivative at \(0\)); Siegel 1961, Lang 1987 (Kronecker's limit formula); Weil 1976 (in the language of Eisenstein series); Gross 1978, Schappacher 1988 (periods of CM abelian varieties, the corollary); Davenport 2000 (the functional equation and the sign of the quadratic Gauss sum).
+- Lean (commit `72fead10`): `Lib/CM/KroneckerLimit.lean` (`New.kronecker_limit`: real \(s\to1^+\)); `Lib/CM/ChowlaSelberg.lean` (`New.CMLattice.sum_kronecker_terms`: Kronecker's limit formula summed over the classes; `New.CMLattice.chowla_selberg`); `Lib/General/NumberTheory/ImaginaryQuadraticField.lean` (`New.chowlaSelbergConst`: \(c_K\)); `New/Derivatives/Vacuum/Scale.lean` (`New.Parameters.norm_jetScale_sq`).
+- Liu, *The Rhythm of Primes*, Appendix B.9, Theorem B.21, p. 466; §13.2, Proposition 13.1, p. 60.
+- Numerical values: computed with mpmath to 40 digits; the method is in [the computations](#/computations?at=chowla-selberg).

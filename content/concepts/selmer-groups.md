@@ -30,10 +30,11 @@ Bloch–Kato 的一个已知情形。由 Kummer 理论，\(H^1_f(F,\mathbb Q_p(1
 
 ## 在本问题中的作用
 
-加部计数的基本对象 \(V(i,\eta)\) 是一个 Selmer 群：\(p=\ell\)，\(\ell\) 之外取不分歧条件，\(\ell\) 处取 \(L_\ell=0\)（[[plus-part-to-characters]]）；\(\text{Ш}^1\) 本身也是（[[sha-of-tate-twist]]）。Greenberg–Wiles 公式是秩 \(n\) 文献假设上同调组的一项（[[lit-poitou-tate-normalised]]），用于秩三陈述中一阶形变的界（[[r-equals-t-rt3]]）；形变环的切空间就是伴随表示的 Selmer 群（[[r-equals-t]]）。Bloch–Kato Selmer 群出现在 Kato 消失陈述 (Ka) 中（[[one-character-congruence-oc]]）；局部 Bloch–Kato 定理也在上同调组中（[[lit-poitou-tate-normalised]]），并用于扭位处晶体扩张的挠界（[[wach-modules]]、[[loss-at-twisted-places]]）。Bloch–Kato 猜想本身不被路线使用，路线也没有证明它的任何情形。
+主线的 Selmer 群是这一页的有限层变体，并且只证明上界。设 \(E\) 是 CM 域，\(T\cong\mathcal O^n\) 是 Galois 格，在有限集 \(S\) 外不分歧。\(\ell\) 上方的局部条件由一组局部余循环模给出，主线取它们满足的线性关系；这些余循环是晶体余循环，即 Bloch–Kato 的 \(H^1_f\) 在余循环层面的形式。类用在一个以标量作用的元素处为零的余循环代表。在辅助素数处再加上**联系** \(z(\gamma)=s\,z(\varphi)\)，得到有联系的 Selmer 群（[[selmer-data-tied]]）。Greenberg–Wiles 公式只以不等式的形式出现：对偶 Selmer 群换成分裂素数处的线性关系，计数给出“有联系的群不长于它的对偶，差 \(S\) 中与 \(\ell\) 互素的位处的局部项”（[[selmer-count]]）；逐个加入辅助素数，直到没有素数能再缩短它，就得到 Selmer 群的界（[[descent]]）。扭化定理用这些界选出一个扭，使各主求和项扭过之后的 Selmer 群都短（[[twisting-theorem]]），分母的界由此而来（[[denominator-bound]]）。局部的 Bloch–Kato 维数公式以晶体余循环的秩的形式证明：\(Z_f(T)\) 的秩是 \(\operatorname{rk}T\) 加上指标乘以负 Hodge–Tate 跳跃的个数，这与 \(\dim H^1_f=\dim H^0+\dim D_{\mathrm{dR}}/\operatorname{Fil}^0\) 相当（[[local-loss]]）。Bloch–Kato 猜想本身不进入主线。
 
 ## 出处
 
 - Washington 1997（Galois cohomology，载 Cornell–Silverman–Stevens 编 Modular Forms and Fermat's Last Theorem，Greenberg–Wiles 公式）；Darmon–Diamond–Taylor 1997（Fermat's Last Theorem，Selmer 群与 Greenberg–Wiles 公式）；Neukirch–Schmidt–Wingberg 2008（Poitou–Tate）。
 - Bloch–Kato 1990（Grothendieck Festschrift，\(H^1_f\)、维数公式与 Tamagawa 数猜想）；Fontaine–Perrin-Riou 1994；Huber–Kings 2003；Burns–Greither 2003；Kato 2004。
-- paper-rubinstein-zeta §III.9.4（上同调组 LitCoh 收集 Poitou–Tate、局部对偶与 Euler 示性数、Greenberg–Wiles 公式与局部 Bloch–Kato 定理）；paper-adriazola-route §4.6（一阶形变由 Greenberg–Wiles 公式界住）。
+- Lean（提交 `72fead10`）：`New/Congruences/Selmer/SelmerData.lean`（`New.Selmer.SelmerDatum`、`New.Selmer.SelmerDatum.tiedSelmer`：Selmer 数据与有联系的 Selmer 群）；`New/Congruences/Selmer/Count.lean`（`New.Selmer.SelmerDatum.dualSelmer`、`New.Selmer.SelmerDatum.exists_length_tiedSelmer_le`）；`New/Congruences/Selmer/Descent.lean`（`New.Selmer.exists_isTiedPrimes_card_le_and_length_le`）；`Lib/ClassField/GreenbergWiles/CocycleCounts.lean`（`New.IsLargeLevel.SplitPlaces.hasFewCocycles_of_central`）；`Lib/PadicHodge/Crystalline/Basic.lean`（`New.Period.crysCocycles`：晶体余循环 \(Z_f(T)\)）；`Lib/PadicHodge/BlochKato.lean`（`New.Period.crysCocycles.finrank_eq`：秩公式）。
+- Liu，*The Rhythm of Primes*，§43，第 423 页；附录 B.24，定理 B.37、B.38，第 480–481 页；附录 B.25，定理 B.39 (a)，第 482 页。

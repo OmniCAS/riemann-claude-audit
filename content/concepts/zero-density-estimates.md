@@ -34,10 +34,11 @@ N(\sigma,T)\ll_\varepsilon T^{30(1-\sigma)/13+\varepsilon}.
 
 ## 在本问题中的作用
 
-对固定的 \(\sigma>1/2\)，取足够小的 \(\varepsilon\)，就能用适当的密度界证明靠右的零点只占总数中趋于零的一部分。[[zero-free-region-zeta|无零点区域]]排除右端最靠外的零点，密度估计则能控制范围更宽的零点和。下一节讨论靠近 \(1\) 时不能忽略的对数损失。[证明路线](#/book/part-statement)的 [[windowed-landau-criterion|窗口判据]] 需要排除任意单个偏右零点。即使一个密度上界是总数中趋于零的一部分，只要上界仍会随高度增长，就不能由此排除其中有一个这样的零点。
+对固定的\(\sigma>1/2\)，取足够小的\(\varepsilon\)，适当的密度界说明这样靠右的零点只占全部零点中趋于零的一部分，但它排除不了任何单个零点；[[zero-free-region-zeta|无零点区域]]排除最靠右的零点，密度估计则控制范围更宽的零点和。主线需要的是另一种密度估计：不是一个 \(L\) 函数在高度增长时的估计，而是一个固定模数的各特征\(\xi\)的二次扭\(L(s,\xi\chi_d)\)在一个固定的有界方盒中、随素数\(d\)变化时的估计。使某个扭在\(\operatorname{Re}s\ge\tfrac12+9\delta\)、\(|\operatorname{Im}s|\le H\)中有零点的素数\(d\le X\)只有\(O(X^{1-\delta/2})\)个（[[choice-of-d]]，定理 2）；证明用软化子、theta 级数与 Pólya–Vinogradov 不等式（[[mollifier-method]]，[[polya-vinogradov]]）。这保证有一个素数\(d\)，它的各个扭在方盒中都没有零点，而[[one-sided-criterion]]需要的正是这一点。
 
 ## 出处
 
 - Ingham 1940，经典的 zeta 零点密度估计。
 - Titchmarsh 1986；Ivić 1985：零点检测与密度估计。
 - Guth 与 Maynard 2024，《New large value estimates for Dirichlet polynomials》：大值估计及其零点密度推论。
+- Lean，commit `72fead10`：`Lib/Analytic/QuadraticTwist.lean` 中的 `New.zero_density_quadTwist` 与 `New.exists_entireL_quadTwist_ne_zero`（主线所用的二次扭密度界）。

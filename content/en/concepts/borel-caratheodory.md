@@ -35,12 +35,9 @@ The zero count in unit intervals gives \(N=O(\log(2+|t|))\). The inequality for 
 
 ## Role in this problem
 
-For \(\zeta\) or a Dirichlet \(L\)-function, removing the known zeros and poles in a disc leaves a zero-free holomorphic factor to which one can apply a holomorphic logarithm. Given an upper bound for its modulus and its value at the centre, the inequality and the derivative estimate bound its logarithmic derivative. Restoring the removed factors gives a simple fraction for each zero. This local analysis is used for the [[zero-free-region-zeta|classical zero-free region]] and for estimates in shifting contours for explicit formulas.
-
-For instance, the prime-power expansion of the logarithmic derivative and the non-negative trigonometric polynomial \(3+4\cos v+\cos(2v)=2(1+\cos v)^2\) combine the estimates at \(\sigma>1\), \(\sigma+it\), and \(\sigma+2it\). If \(\beta+it\) is a zero close to \(\operatorname{Re}s=1\), the pole and the zero contribute \(3/(\sigma-1)\) and \(-4/(\sigma-\beta)\), respectively, and the remaining zero terms are non-positive. Thus \(4/(\sigma-\beta)\le3/(\sigma-1)+C\log|t|\) for some \(C>0\). Taking \(\sigma-1\) to be a sufficiently small positive multiple of \(1/\log|t|\) so that \(C(\sigma-1)\log|t|\le1/2\) gives a positive lower bound on \(1-\beta\) of order \(1/\log|t|\).
-
-[the proof route](#/book/part-statement) takes [[l-nonvanishing-re-one|non-vanishing on the boundary line]] as a classical input. The [[mellin-transform-chebyshev|transforms of the smoothed sums]] use the meromorphic decomposition of \(L'/L\). The disc estimate in the window argument applies directly to the Mellin transform after removing its nearest poles, as in [[windowed-landau-pole-data]]. For an analytic logarithm, the inequality here supplies the modulus bound needed for a derivative estimate from an upper bound on the real part.
+The main line does not use this lemma. The bound for \(L'/L\) near \(\operatorname{Re}s=1\) that it needs ([[one-sided-bound]], Theorem 4) is obtained another way: partial summation and the three-lines theorem bound \(|L(s,\chi)|\), Cauchy's estimate bounds the derivative ([[cauchy-estimates]]), and the 3–4–1 inequality bounds \(|L|\) from below. This page is background for the classical zero-free region and for the estimates of logarithmic derivatives in the explicit formula ([[zero-free-region-zeta]]).
 
 ## Sources
 
-Titchmarsh 1939, *The Theory of Functions*, for the Borel–Carathéodory inequality. Titchmarsh 1986, *The Theory of the Riemann Zeta-Function*, for local logarithmic derivative estimates and the classical zero-free region.
+- Titchmarsh 1939, *The Theory of Functions*, for the Borel–Carathéodory inequality. Titchmarsh 1986, *The Theory of the Riemann Zeta-Function*, for local logarithmic derivative estimates and the classical zero-free region.
+- Lean, commit `72fead10`: the bounds near \(\operatorname{Re}s=1\) in the code are in `Lib/Analytic/PrimeNumberTheorem/LFunctionGrowth.lean` and `ZeroFreeRegion.lean` (Liu, Lemmas B.1–B.6, pp. 458–459); neither uses this lemma.

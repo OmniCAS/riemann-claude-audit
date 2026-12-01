@@ -4,7 +4,7 @@
 
 在特征 \(p\) 下选素数 \(\ell\ne p\)。先取常值层 \(\mathbb Z/\ell^n\mathbb Z\) 的上同调，对 \(n\) 取逆极限，再张量 \(\mathbb Q_\ell\)，得到有限维的 \(\ell\) 进上同调。对非固有簇，点数公式使用带紧支撑的版本，记作 \(H_c^i\)。例如将簇嵌入一个固有簇，可以把系数层沿开嵌入作零延拓，再取上同调。固有情形下紧支撑与通常上同调一致。
 
-若 \(X\) 定义在 \(\mathbb F_q\) 上，则在几何纤维 \(\bar X=X\times_{\mathbb F_q}\overline{\mathbb F}_q\) 的上同调上有 Galois 作用。把有限域 Galois 群中 \(u\mapsto u^q\) 的逆元称为几何弗罗贝尼乌斯，记为 \(F\)。它在各个 \(H_c^i\) 上是线性算子。在曲线情形，先前由点数导出的倒根就出现在第一上同调上，下一节的迹公式说明这个对应。这里选 \(\ell\ne p\) 是为了保留像取幂这样的无分歧覆盖。例如取 \(\ell^n\) 次幂的映射在乘法群上是有限 étale 覆盖，而取 \(p\) 次幂的映射在特征 \(p\) 下微分为零。
+若 \(X\) 定义在 \(\mathbb F_q\) 上，则在几何纤维 \(\bar X=X\times_{\mathbb F_q}\overline{\mathbb F}_q\) 的上同调上有 Galois 作用。把有限域 Galois 群中 \(u\mapsto u^q\) 的逆元称为几何弗罗贝尼乌斯，记为 \(F\)。它在各个 \(H_c^i\) 上是线性算子。在曲线情形，先前由点数导出的倒根就出现在第一上同调上，[[grothendieck-lefschetz-trace|迹公式]]说明这个对应。这里选 \(\ell\ne p\) 是为了保留像取幂这样的无分歧覆盖。例如取 \(\ell^n\) 次幂的映射在乘法群上是有限 étale 覆盖，而取 \(p\) 次幂的映射在特征 \(p\) 下微分为零。
 
 ## 例子
 
@@ -16,8 +16,11 @@
 
 ## 在本问题中的作用
 
-上同调提供了一个产生有限维谱的几何机制，为曲线乃至高维簇的零点解释了整数重数与权重。在[证明路线](#/book/part-statement)中，[[stepanov-method|有限域的辅助函数模型]]使用函数空间与消失阶数。另有[Galois 上同调](#/book/part-galois)用于数域上的局部与整体条件，问题和系数对象与这里的点数公式不同。
+上同调提供了一个产生有限维谱的几何机制，为曲线乃至高维簇的零点解释了整数重数与权（[[weil-conjectures]]）。
+
+主线用一种自己构造的 \(\ell\) 进上同调给 Hecke 特征值系统配上 Galois 表示。它建立在背景库中（[[cohomology-in-lib]]）。对环 \(R\) 上的概形 \(X\) 与 \(R\) 代数 \(\Omega\)，它是 \(\mathbb Q_\ell\otimes H^n(X\times_R\Omega,\mathbb Z_\ell)\)，\(\Omega\) 在 \(R\) 上的一个自同构群作用在上面。这里 \(H^n\) 是一个检验环范畴上的函子之间的 Ext 群，系数 \(\mathbb Z_\ell\) 由局部常值的 \(\mathbb F_\ell\) 值函数的 Witt 向量给出。背景库没有把这种上同调一般地等同于平展上同调。对它，背景库证明了在 \(\ell\) 可逆的赋值环上系数为 \(\mathbb F_\ell\) 的固有基变换与光滑基变换，以及 Eichler–Shimura 同余关系；对与它并列构造的 Hodge 上同调，背景库证明了 Woods Hole 不动点公式的一半（[[woods-hole-fixed-point]]）。把这些结果用于符号差为 \((1,n-1)\) 的酉相似群的 Kuga–Sato 型整模型（[[kuga-sato-varieties]]），就得到定理 C 的[同余部分](#/book/part-congruences)所用的 Galois 表示。
 
 ## 出处
 
-Artin–Grothendieck–Verdier 1972–1973（《Théorie des topos et cohomologie étale des schémas》）。Milne 1980（《Étale Cohomology》）。
+- Artin–Grothendieck–Verdier 1972–1973（《Théorie des topos et cohomologie étale des schémas》）。Milne 1980（《Étale Cohomology》）。
+- Lean，commit `72fead10`：这种上同调是 `Lib/Cohomology/Etale/EllAdicCohomology.lean` 中的 `New.Variety.ellAdicCohom`，定义为检验环上的 Ext；`Lib/Cohomology/WoodsHole.lean` 的文件头说明没有陈述与平展上同调或凝聚上同调的比较。固有基变换：`New.Variety.IsProperOver.proper_base_change`（`Lib/Cohomology/ProperBaseChange/Theorem.lean`）；光滑基变换：`New.Variety.isTestCohomEquiv_baseChangeTransition`（`Lib/Cohomology/SmoothBaseChange.lean`）；同余关系：`New.Variety.ellAdicCohom.congruence_relation`（`Lib/Shimura/CongruenceRelation/EichlerShimura.lean`）；Woods Hole：`New.Variety.ellAdicCohom.woods_hole`（`Lib/Cohomology/WoodsHole.lean`）。`Lib/Shimura/Eigenspace.lean` 直接或经由其他文件引入这四者，其中的 `New.Variety.Model.exists_galois_rep` 给出一个 Hecke 特征值系统的 Galois 表示；`Lib/GaloisRep/Main/SeedRepresentation.lean` 用到它，而同余部分（`New/Congruences/`）引入这个库。

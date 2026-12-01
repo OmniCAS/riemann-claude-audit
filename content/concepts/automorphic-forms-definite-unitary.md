@@ -35,14 +35,10 @@
 
 ## 在本问题中的作用
 
-这条路线的提升链在全定酉群 \(U(X_j)\) 之间进行。由 (a)，\(U(X_j)\) 上的自守形式是按格类编号的有限个向量，在路线中这些向量是矩阵变量的多项式，权由紧群的最高权表示给出（[[weyl-character-branching]]）。由 (b)，一次提升的积分变成有限和
-\[
-(K\varphi)(L')=\sum_i\frac1{|\mathrm{Aut}(L_i)|}\,\rho\cdot\bigl(P_{\varphi(L_i)}(\partial)\,\Theta_{L_i,L'}\bigr)(0),
-\]
-其中 \(\rho=\rho(L_i,L')\) 是模为 \(1\) 的标量，\(P_{\varphi(L_i)}(\partial)\) 是多项式 \(\varphi(L_i)\) 对应的微分算子，\(\Theta_{L_i,L'}\) 是格对 \((L_i,L')\) 的 theta 函数。这是一个矩阵，矩阵元是格对的 theta 函数在原点的导数（[[column-chain]]、[[iterated-theta-lifts]]）。两次提升之间可以插入 Hecke 算子，代价是它们的分母；在惯性素数处的可除性论证里，Hecke 算子的非退化是损失一侧的一部分。Galois 一侧把这些自守形式看作定酉群的自守表示，在分裂位处读出 Satake 参数（[[lg-construction-architecture]]）。
+主线的源形式是 \(U(X_0)\) 上的代数模形式，在 a-位处权为 \((a,0,\dots,0)\)、在其余无穷位处平凡，层由选定位处的主同余条件与 \(\pi_N\) 处最后一行的条件给出（[[source-forms]]）；定空间 \(X_j\)、\(V_j\)、\(Y_m\) 上的形式都是这里的有限维向量空间。由 (b)，定空间之间的 theta 提升是类和：第 \(j\) 步把 \(\varphi\) 送到 \(g'\mapsto\sum_g\mathrm{jet}\bigl(\omega(g,g')\Phi\bigr)\varphi(g)\)，和取遍层的双陪集，\(\mathrm{jet}\) 把一个数据送到两个 Weyl 模之间的线性映射，它的矩阵元是 theta 函数的 Taylor 系数与 Schur 多项式的配对（[[definite-theta-kernels]]、[[composite-lift]]）。主线证明，以联合调和多项式为实数据的解析 theta 提升，等于一个常数（可能为零）除以层的指标再乘以这个代数提升，所以这些类和就是 theta 提升。(c) 中的邻格算子是分裂位处 Hecke 算子的最简单的一个；主线用到源形式上一个标度 Hecke 算子的初等因子（[[scaled-hecke-operator]]），Hecke 多项式穿过 theta 提升的规律（[[hecke-operators]]），以及 Galois 一侧给定酉群上代数模形式的 Hecke 本征系附上的 Galois 表示（[[galois-reps-automorphic]]）。
 
 ## 出处
 
 - Gross 1999（定号群上的代数模形式：类集上的函数、内积、Hecke 算子）；Kneser 1957（邻格方法）；Shimura 1964。
-- paper-adriazola-route §4.7（定号群上的自守形式是框架上多项式函数的有限向量，周期积分化为对类的有限和）。
-- alpoge-lean-archive：`src/Formalism/HermitianLattices/StatementLat.lean`（`IsNeighbour`、`NeighbourBasic`）；`src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/FiniteDcOfCover.lean`（`GlobalTheory.UnimodMass.mass`、`stabCard`：双陪集按稳定子的阶加权）；`src/Formalism/LocalRingCardinality/DataKernels.lean`（`Formalism.BasicNotions.ColumnChain`：按 \(1/|\mathrm{stab}|\) 加权的一步算子）。
+- Lean（提交 `72fead10`）：`Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean`（`New.AlgForm`：定酉群上的代数模形式）；`Lib/Weil/CompactLift/ThetaKernelDefs.lean`（`New.Kernel`、`New.Kernel.lift`、`New.thetaKernel`：类和形式的提升与 jet 的核）；`Lib/Weil/CompactLift/DefiniteThetaLift.lean`（`New.exists_lift_ofAlgForm_eq_smul`、`New.isThetaLift_thetaKernel`）；`New/UpperBound/Objects/LiftChains.lean`（`New.chain`）。
+- Liu，*The Rhythm of Primes*，附录 B.14，第 469 页；§16.1，命题 16.1，第 90 页；§17，第 98 页。

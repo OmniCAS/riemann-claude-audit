@@ -4,7 +4,7 @@
 \[
 p(q,a)\le Cq^L .
 \]
-这一陈述称为**最小素数定理**（least prime theorem for arithmetic progressions）。有界的是所有可逆类所需的同一个幂次。对单独固定的模数，有限性由本章开头的无穷性定理就已给出。
+这一陈述称为**最小素数定理**（least prime theorem for arithmetic progressions）。有界的是所有可逆类所需的同一个幂次。对单独固定的模数，[[dirichlet-theorem-primes-ap|Dirichlet 定理]]已给出存在性。
 
 ## 证明
 
@@ -22,7 +22,7 @@ p(q,a)\le Cq^L .
 
 ## 在本问题中的作用
 
-用[[pnt-arithmetic-progressions|GRH 条件下的素数误差界]]也可推出最小素数的多项式界，并使指数接近 \(2\)。无条件定理说明，即使在例外零点尚不能排除时，仍能控制第一个素数。证明路线[宿主域与辅助素数](#/book/part-host)要在指定区间选到许多候选素数，因而使用[[gallagher-pnt-progressions|相对素数计数]]。存在一个素数所需的零密度与排斥思路，也属于后一工具的证明。
+用[[pnt-arithmetic-progressions|GRH 条件下的误差项]]也能推出最小素数的多项式界，指数接近 \(2\)；无条件的定理在例外零点尚不能排除时控制第一个素数。主线不用它：它需要的素数落在很长的对数窗口中，并且模一个固定模数的幂同余于 \(1\)（[[existence-of-data]]）。
 
 ## 出处
 

@@ -32,10 +32,11 @@
 
 黎曼猜想是关于延拓的命题：非平凡零点全在 \(0<\operatorname{Re}s<1\) 中，那里 \(\zeta\) 的级数发散。函数方程、Euler 乘积给出的恒等式、共轭对称之所以能在整个平面上使用，都依靠延拓的唯一性。
 
-[证明路线](#/book/part-statement)在三处用到这一点。最终陈述谈论的是延拓后的 \(\zeta\) 与 \(L(s,\chi)\)（[[final-statement-rh]]）。末端推导用在整个平面上成立的函数方程把零点从 \(\operatorname{Re}s<\tfrac12\) 反射到 \(\operatorname{Re}s>\tfrac12\)（[[endgame-reduction]]）。[[windowed-landau-criterion]] 假设一个 Mellin 变换延拓为 \(\mathbb C\) 上的亚纯函数，结论是关于这个延拓的极点的；经典的 [[landau-nonnegative-coefficients]] 说的则是系数非负时延拓在收敛横坐标处必然受阻。此外，用上面同样的论证可以得到 \(L(\bar s,\bar\chi)=\overline{L(s,\chi)}\)，证明路线借此把特征 \(\chi\) 与 \(\bar\chi\) 配成实函数（[[smoothed-chebyshev-functions]]）。
+主线在三处用到这一点。最终陈述谈论的是延拓后的 \(\zeta\) 与 \(L(s,\chi)\)（[[final-statement-rh]]）。[[endgame-reduction]] 的引理 4 在 \(\operatorname{Re}s>1\) 上用 Euler 乘积比较 \(L(s,\chi)\) 与诱导它的本原特征的 \(L\) 函数，再由唯一性把等式推广到整个平面。在 [[one-sided-criterion]] 中，\(G_q\) 由对数导数组成，在 \(\mathbb C\) 上亚纯，而素数余项的变换 \(\Phi\) 起初只在 \(\operatorname{Re}s>2\) 上由积分定义；判据的结论是关于 \(\Phi\) 的延拓的极点的，引理 6 与命题 9 都靠唯一性，把积分在收敛域里满足的恒等式搬到延拓上。
 
 ## 出处
 
 - Ahlfors 1979（L. V. Ahlfors, *Complex Analysis*, 3rd ed.）：恒等定理、解析延拓、对数的多值性。
 - Titchmarsh 1986：\(\zeta\) 的各种延拓与 \(\eta\) 函数。
-- paper-adriazola-route §2.3 Theorem 2.4：窗口定理中 Mellin 变换延拓为 \(\mathbb C\) 上亚纯函数的假设。
+- Liu，*The Rhythm of Primes*，引理 4.5–4.6（第 17 页），命题 5.5（第 20 页），引理 B.16（第 463 页）。
+- Lean，commit `72fead10`：`New.ofReal_re_logDerivMean_one`（`New/Reduction/Zeros/PrimeError.lean`）；`New.eventuallyEq_of_eq_far_right`（`Lib/Analytic/Landau.lean`）；Mathlib 的 `DirichletCharacter.LFunction_changeLevel`。

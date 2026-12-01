@@ -64,7 +64,7 @@ L(-2,\chi_{-4})=4^{5/2}\cdot2(2\pi)^{-3}\cdot\Gamma(3)\cos\pi\cdot L(3,\chi_{-4}
 
 函数方程使广义黎曼猜想可以写成半平面上的非零性：对每个特征，\(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 上没有零点（主特征除去 \(s=1\)），等价于全部非平凡零点在临界线上（[[grh-dirichlet]]）。
 
-[证明路线](#/book/part-statement)的末端推导正是这样使用它（[[endgame-reduction]]）。设 \(\psi\) 本原，\(0<\operatorname{Re}s<\tfrac12\)，\(L(s,\psi)=0\)。\(\bar\psi\) 与 \(\psi\) 导子相同，也是本原的；由上面的反射，\(L(1-s,\bar\psi)=0\)，而 \(\operatorname{Re}(1-s)>\tfrac12\)，与半平面上的非零性矛盾。这一步只用到“一边为零推出另一边为零”，根数的值、它不为零或模为 \(1\) 都用不到。非本原特征先换成诱导它的本原特征，因为两者在临界带中零点相同（[[l-function-imprimitive-factors]]、[[endgame-reduction]]）。同一个反射也用来比较不同写法的广义黎曼猜想：只对临界带陈述的形式，加上函数方程对 \(\operatorname{Re}s\le0\) 的描述，等价于对全部非平凡零点陈述的形式（[[formal-conjectures-statements]]）。
+主线正是这样使用它，对一切特征，从半平面上的陈述 (S2) 过渡到临界线上的陈述（[[endgame-reduction]] 的定理 5 与命题 6）。设 \(\chi\) 是特征，\(0<\operatorname{Re}s<\tfrac12\)，\(L(s,\chi)=0\)。诱导 \(\chi\) 的本原特征 \(\psi\) 也有 \(L(s,\psi)=0\)（[[l-function-imprimitive-factors]]）；\(\bar\psi\) 与 \(\psi\) 导子相同，也是本原的；由上面的反射，\(L(1-s,\bar\psi)=0\)，因而 \(L(1-s,\bar\chi)=0\)，而 \(\operatorname{Re}(1-s)>\tfrac12\)，与半平面上的非零性矛盾。这一步只用到“一边为零推出另一边为零”，根数的值、它不为零或模为 \(1\) 都用不到。在[[choice-of-d]]中，函数方程只以绝对值的形式出现，即本原扭的 \(|\theta_\chi|\) 的变换公式，代码证明的也正是这个形式（[[dirichlet-theta-series]]）。同一个反射也用来比较不同写法的广义黎曼猜想：只对临界带陈述的形式，加上函数方程对 \(\operatorname{Re}s\le0\) 的描述，等价于对全部非平凡零点陈述的形式。
 
 ## 常见误区
 
@@ -76,5 +76,5 @@ L(-2,\chi_{-4})=4^{5/2}\cdot2(2\pi)^{-3}\cdot\Gamma(3)\cos\pi\cdot L(3,\chi_{-4}
 
 - Davenport 2000：\(\theta\) 级数、Poisson 求和与本原特征的函数方程，二次 Gauss 和的符号，\(N(T,\chi)\) 的渐近式。
 - Washington 1997：\(L(1-n,\chi)=-B_{n,\chi}/n\)。
-- repo-community-issue34：只对临界带陈述的本原特征形式与独立写成的广义黎曼猜想陈述的等价。
 - 中心值与根数的数值：mpmath 计算；函数方程的核对：计算一栏 functional-equations。
+- Lean，commit `72fead10`：Mathlib 的 `DirichletCharacter.IsPrimitive.completedLFunction_one_sub` 与 `DirichletCharacter.rootNumber`，用于 `Lib/Analytic/ZeroSymmetry.lean` 的 `New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero`；`Lib/Analytic/DirichletTheta.lean` 中的 `New.norm_thetaSeries_inv`（取绝对值的变换公式）。

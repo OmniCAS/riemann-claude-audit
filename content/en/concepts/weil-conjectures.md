@@ -16,7 +16,7 @@ Every inverse root of \(P_i\) is an algebraic integer with absolute value \(q^{i
 
 ## Proof
 
-The [[grothendieck-lefschetz-trace|trace formula]] of the preceding section turns rationality into linear algebra. For \(V_i=H^i(\bar X,\mathbb Q_\ell)\), the identity
+The [[grothendieck-lefschetz-trace|trace formula]] turns rationality into linear algebra. For \(V_i=H^i(\bar X,\mathbb Q_\ell)\), the identity
 \[
 -\log\det(1-TF\mid V_i)=
 \sum_{r\ge1}\operatorname{Tr}(F^r\mid V_i)\frac{T^r}{r}
@@ -41,7 +41,7 @@ The inverse roots of weights \(0,2,4\) are \(1,5,25\), with \(5\) occurring twic
 
 ## Role in this problem
 
-The critical-line theorem over finite fields comes from a weighted spectrum constructed geometrically. It is a successful model for the spectral idea in [the chapter on historical approaches](#/book/p-approaches). The [part on the sources of the argument](#/book/part-origins) in the proof route draws on the balance between dimension and order of vanishing in the [[stepanov-method|auxiliary-function method]]. The next section keeps the angles of the Frobenius eigenvalues and asks how they are distributed across a family.
+The critical-line theorem over finite fields comes from a weighted spectrum constructed geometrically, a successful model for the [[hilbert-polya-idea|spectral idea]]. The main line does not use it; for curves, the model it follows is the elementary proof by [[stepanov-method|Stepanov's method]] and Bombieri's extension.
 
 ## Sources
 

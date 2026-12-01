@@ -32,10 +32,10 @@ f(s)=(s-\rho)^m h(s),\qquad h(\rho)\ne0,
 
 ## 在本问题中的作用
 
-[[explicit-formula|显式公式]]的零点项按重数计入，因为移线时遇到的是对数导数的极点。在[证明路线](#/book/part-statement)的[[mellin-transform-chebyshev|平滑和变换]]中，零点 \(\rho\) 的重数 \(m\) 变成留数 \(-m/[\rho(\rho-1)]\)。当 \(0<\rho<1\) 为实数时，这个值为正。对各变换取正权组合，共有零点的留数也按同号相加，见[[windowed-landau-criterion]]。
-
-极点的孤立性还用于[[windowed-landau-pole-data|选择最近的极点]]。在解析域内部，只要找到一个含有极点的闭圆盘，其中距离圆心最近的极点就可从有限集合中选出。这给下一节估计去掉主部后的 Taylor 系数留出了增大圆盘的余地。
+主线在 [[one-sided-criterion]] 中三次用到本页。命题 7 的留数来自这里的事实：对不恒为零的整函数 \(f\)，\((s-\rho)f'(s)/f(s)\to\operatorname{ord}_\rho f\)；所以素数余项的变换 \(\Phi\) 在每个点至多有单极点，留数 \(r_q(\rho)\) 由各 \(L\) 函数在 \(\rho\) 处零点的阶数给出，零点按重数计入。引理 6 用恒等定理说明 \(G_q(1)\) 是实数：\(G_q(x)/x-c_q\) 的虚部在 \([1,\infty)\) 上实解析，在 \((2,\infty)\) 上为零，所以在 \(x=1\) 处也为零。命题 9 用它把收敛半平面上的 Laplace 积分与 \(K/(s-\beta)-\Phi(s)\) 等同起来，Landau 引理因此可以作用于后者的延拓。
 
 ## 出处
 
-Ahlfors 1979，*Complex Analysis*，恒等定理与零点的重数。Titchmarsh 1986，*The Theory of the Riemann Zeta-Function*，函数方程。paper-adriazola-route §2.1–§2.2，平滑和变换的极点与最近极点。
+- Ahlfors 1979，*Complex Analysis*：恒等定理与零点的重数。Titchmarsh 1986，*The Theory of the Riemann Zeta-Function*：函数方程。
+- Liu，*The Rhythm of Primes*，引理 4.6–4.7（第 17 页），命题 4.9（第 18 页），命题 5.5（第 20 页）。
+- Lean，commit `72fead10`：`New.tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt`（`Lib/Analytic/EntireLFunction.lean`）；`New.ofReal_re_logDerivMean_one`（`New/Reduction/Zeros/PrimeError.lean`，引理 6）；`New.eventuallyEq_of_eq_far_right`（`Lib/Analytic/Landau.lean`）。

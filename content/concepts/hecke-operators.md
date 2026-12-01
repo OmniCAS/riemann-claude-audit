@@ -34,10 +34,10 @@ T_pf=\sum_{n\ge0}\bigl(a_{np}+p^{k-1}a_{n/p}\bigr)q^n,
 
 ## 在本问题中的作用
 
-Hecke 本征值是自守形式、Satake 参数与 Galois 表示中 Frobenius 的迹之间的桥（[[galois-reps-automorphic]]）。在这条路线中，定号酉群上的自守形式是有限类集合上的函数，局部 Hecke 算子就是对邻近格求和。在惰性位处，与 Frobenius 轨道相伴的 Hecke 算子控制可除性所在子格的余长度（[[hecke-nondegeneracy]]）；在被服务的轨道上，一次提升的目标上的 Hecke 算子是源上 Hecke 算子的提升的三角组合，系数由离散赋值环上格的计数（Gauss 二项式系数）给出，这使增益可以在付出一个显式代价之后改进（[[valuation-estimate-inert]]）。在水平 \(T_u\) 之上的位处，Hecke 算子与提升交换时带来 \(T_u\) 的幂，代码用与 [[column-chain]] 命题 1 同形的一个引理界住列映射在那里的分母；惰性位处复合的可除性则在整条链的一个模型上一次得到（[[divisibility-link-condition]]）。
+主线中的 Hecke 算子都在酉群的分裂位处（对 \(E/E^+\) 分裂），那里 \(U\cong\mathrm{GL}_n\)。对 \(j\le n\)，\(T_{w,j}\) 是 \(\operatorname{diag}(\varpi1_j,1_{n-j})\) 的双陪集给出的算子，作用在 \(w\) 处球形的向量上，\(T_{w,1}\) 就是上面有限类集合上的邻格求和；不同分裂位的算子交换，\(T_{\bar w,j}\) 是 \(T_{w,j}\) 的伴随，酉表示中有限维的稳定子空间由公共本征向量张成。主线用到四件事。其一，不分歧的 theta 对应写成算子的形式：Hecke 多项式 \(H_w(X)=\sum_{j\le n}(-X)^jq^{\binom j2}T_{w,j}\) 在真空向量上满足 \(H^T_w(X)=\prod_{l<k}(1-q^lcX)\,H^S_{\bar w}(cX)\)，所以球形式的 theta 提升的 Hecke 多项式是原形式的 Hecke 多项式重新标度后再乘以一个 \(q\)-Pochhammer 因子；这用于下降对与伪提升（[[descent-pairs]]、[[false-lifts]]）。其二，一个标度的 Hecke 算子在整的源形式上的初等因子控制非分裂素数处复合提升的可除性所在子模的余长度（[[scaled-hecke-operator]]、[[elementary-divisor-theorem]]）。其三，分裂位处 Hecke 本征系的重数在 \(W_j\) 与 \(Y_0\) 上的好形式中相等（[[hecke-eigensystems-away]]）。其四，酉不分歧表示的 Satake 根成链，用于辅助位处的联系（[[ties]]）；Galois 表示与 Hecke 多项式在大多数 Frobenius 处相合（[[galois-reps-automorphic]]）。
 
 ## 出处
 
 - Serre 1973（\(T_p\) 的格的写法与 \(q\) 展开）；Diamond–Shurman 2005（Hecke 算子的交换性、自伴性与本征形式）；Gross 1999（有限类集合上的代数模形式与 Hecke 算子）；Cox 1989（\(\mathbb Q(\sqrt{-23})\) 的 Hilbert 类域）。
-- paper-adriazola-route §4.5（与 Frobenius 轨道相伴的 Hecke 算子 \(y_o\)；目标上的 Hecke 算子是源上 Hecke 算子的提升的三角组合）。
-- alpoge-lean-archive：`Formalism/SharpRestriction/GrowthBounds/MultisetValuation/HeckeConditionOfAdm.lean`（`hk_point`）；`Formalism/SharpRestriction/GrowthBounds/MultisetValuation/SmulPsiGUp.lean`（`countLoc`）；`Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/LevelChainSharpColumnValuationOfStability.lean`（`Uprod_comm`、`chain_into`：水平之上的位处 Hecke 算子与提升的交换及分母的界）。
+- Lean（提交 `72fead10`）：`Lib/Weil/Unramified/SplitHecke.lean`（`New.heckeSplit`、`New.heckePolyOp`）；`Lib/Weil/Unramified/HeckeTransfer.lean`（`New.SiegelWeil.hecke_transfer_of_pairing`、`New.SiegelWeil.hasHeckePolynomial_formLift`）；`Lib/LocalGL/SphericalChainLemma.lean`（`New.Patching.chain_lemma`）；`New/UpperBound/Divisibility/MarkOperator.lean`（`New.Data.IsMarked.isOntoUpToColength_scaledHeckeOperator`）。
+- Liu，*The Rhythm of Primes*，附录 B.16，定理 B.28，第 471–472 页；§19，引理 19.6，第 128 页；§23，命题 23.1，第 160 页。

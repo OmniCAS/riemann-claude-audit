@@ -66,9 +66,9 @@ The lower bound for \(|\zeta|\) does not depend on the imaginary part: for \(\si
 
 ## Role in this problem
 
-That \(\zeta\) does not vanish for \(\operatorname{Re}s>1\) is the trivial part of the problem of the zeros; it comes straight from the convergence of the product. The product still matters in two deeper places. First, the series of \(\log\zeta\) has non-negative coefficients, and the resulting argument with \(3+4\cos\theta+\cos2\theta\ge0\) shows that \(\zeta\) does not vanish on \(\operatorname{Re}s=1\) ([[zeta-nonvanishing-re-one]]). Second, the logarithmic derivative \(-\zeta'/\zeta=\sum\Lambda(n)n^{-s}\) links sums over primes to the zeros ([[log-derivative-l]], [[explicit-formula]]).
+That \(\zeta\) does not vanish for \(\operatorname{Re}s>1\) is the trivial part of the problem of the zeros; it comes straight from the convergence of the product. The product still matters in two deeper places. First, the series of \(\log\zeta\) has non-negative coefficients, and the resulting argument with \(3+4\cos t+\cos2t\ge0\) shows that \(\zeta\) does not vanish on \(\operatorname{Re}s=1\) ([[zeta-nonvanishing-re-one]]). Second, the logarithmic derivative \(-\zeta'/\zeta=\sum\Lambda(n)n^{-s}\) links sums over primes to the zeros ([[log-derivative-l]], [[explicit-formula]]).
 
-[the proof route](#/book/part-statement) uses the local factors in two places. The Mellin transforms of the prime sums with the ramp weight are given by \(-\tfrac{L'}{L}(s,\chi)=\sum\Lambda(n)\chi(n)n^{-s}\) ([[mellin-transform-chebyshev]]). The \(L\)-function of an imprimitive character modulo \(N\) differs from that of the primitive character \(\chi^*\) inducing it by finitely many factors \(1-\chi^*(p)p^{-s}\) with \(p\mid N\), see [[l-function-imprimitive-factors]]; these factors do not vanish for \(\operatorname{Re}s>0\) ([[endgame-reduction]]), so zeros in the critical strip can be moved back and forth between primitive and imprimitive characters ([[endgame-reduction]]).
+The main line uses the local factors in three places. Lemma 4 of the one-sided criterion comes from \(-\frac{L'}{L}(s,\chi)=\sum\chi(n)\Lambda(n)n^{-s}\), the logarithmic derivative of the Euler product ([[one-sided-criterion]]). If a character \(\chi\) modulo \(N\) is induced by a primitive character \(\psi\), comparing the two Euler products on \(\operatorname{Re}s>1\) gives \(L(s,\chi)=L(s,\psi)\prod_{p\mid N}\bigl(1-\psi(p)p^{-s}\bigr)\), which extends to the whole plane by continuation ([[endgame-reduction]], Lemma 4). These factors do not vanish for \(\operatorname{Re}s\ne0\) (Lemma 3 there), so zeros in \(0<\operatorname{Re}s<1\) pass back and forth between \(\chi\) and \(\psi\): the last step of the derivation uses this to extend the critical-line statement to imprimitive characters, and [[choice-of-d]] uses it to move a zero of a twist to the primitive character that induces it.
 
 ## Sources
 
@@ -76,4 +76,6 @@ That \(\zeta\) does not vanish for \(\operatorname{Re}s>1\) is the trivial part 
 - Titchmarsh 1986: the Euler product and non-vanishing for \(\operatorname{Re}s>1\).
 - Montgomery–Vaughan 2007: Euler products of multiplicative functions; abscissae of convergence of Dirichlet series.
 - Hardy–Wright 2008 (G. H. Hardy, E. M. Wright, *An Introduction to the Theory of Numbers*, 6th ed.): the density \(6/\pi^2\) of coprime pairs.
+- Liu, *The Rhythm of Primes*, Lemma B.16 (p. 463).
+- Lean, commit `72fead10`: `New.prod_euler_factor_ne_zero` (`Lib/Analytic/ZeroSymmetry.lean`); Mathlib's `DirichletCharacter.LFunction_changeLevel`.
 - The number of coprime pairs and the values of partial products: computed directly in Python.

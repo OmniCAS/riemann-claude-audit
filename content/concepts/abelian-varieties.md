@@ -31,11 +31,11 @@
 
 ## 在本问题中的作用
 
-阿基米德侧的酉 Shimura 簇是带有宿主域整数环作用、极化与水平结构的阿贝尔簇的模空间（[[shimura-varieties]]）；它们的 Hodge 丛承载自守形式，这些形式的格在 [[cusp-form-covolume-bound]] 中被界定。那个界之所以对水平一致，靠的是一个精确的局部恒等式，它在好素数处比较万有阿贝尔概形的 de Rham 格（它的 Lie 代数与余切空间）与相应的 Hodge–Tate 格；那里用到的包含 \(\operatorname{Lie}\subseteq W\subseteq(\zeta_p-1)^{-1}\operatorname{Lie}\) 就是上面的整 Hodge–Tate 陈述，它在代码中的证明属于未读的 PC-1 包（[[package-pc1-local-hodge-tate]]）。Zarhin 技巧与 Dieudonné 理论的一个棱柱形式也在有名字的协体积输入之中。CM 椭圆曲线及其周期经由 [[cm-mean-period]] 进入大小一侧，晶体表示则在 Galois 侧再次出现（[Tate–Shafarevich 群与 Galois 表示](#/book/part-galois)）。
+主线在构造定酉群特征形式的 Galois 表示的几何部分用阿贝尔簇（[[shimura-in-lib]]、[[galois-reps-definite-unitary]]）：带 \(\mathcal O_E\) 作用、签名 \((1,n-1)\) 的 PEL 型阿贝尔簇，它们的复一致化（Appell–Humbert 定理与 theta 函数），沿 \(\mathbb C\) 的赋值环的好约化（CM 情形按 Serre–Tate），阿贝尔概形之间拟有限满同态的有限平坦性，以及 theta-null 点的闭包上的阿贝尔概形族。这里不表示模函子，而用 Mumford 的 theta-null 嵌入代替，Kuga–Sato 型的整模型建在这个族上（[[kuga-sato-varieties]]、[[shimura-varieties]]）。形变只用一个切空间的界（[[lit-grothendieck-deformation]]）。上面的晶体比较以真射光滑簇的 \(p\) 进比较定理的形式出现（[[padic-comparison-in-lib]]）；整的 Hodge–Tate 序列不用。
 
 ## 出处
 
-- Mumford 1970（阿贝尔簇、Riemann 型、挠点）；Milne 1986（阿贝尔簇）；Shimura–Taniyama 1961、Shimura 1998（阿贝尔簇的复乘）；Grothendieck 1974、Messing 1972（\(p\) 可除群与晶体的形变）；Katz 1981（Serre–Tate 定理）；Fontaine–Messing 1987、Faltings 1989（晶体比较）；Fargues 的整 Hodge–Tate 序列按 paper-adriazola-route §4.6 的引用。
-- paper-adriazola-route §4.6（格 \(\mathrm{Lie}_\tau\)、\(W_\tau\)、\(\omega_\tau\)、\(\omega^{\mathrm{HT}}_\tau\) 与夹逼），§1.3（PC-1）。
-- paper-jaswal-zenodo §4.6 与 §6（协体积的输入：Dieudonné 理论的一个棱柱形式、Zarhin 技巧）。
+- Mumford 1970（阿贝尔簇、Riemann 型、挠点）；Milne 1986（阿贝尔簇）；Shimura–Taniyama 1961、Shimura 1998（阿贝尔簇的复乘）；Serre–Tate 1968（好约化）；Grothendieck 1974、Messing 1972（\(p\) 可除群与晶体的形变）；Katz 1981（Serre–Tate 定理）；Fontaine–Messing 1987、Faltings 1989（晶体比较）；Fargues（整的 Hodge–Tate 序列）；Bosch–Lütkebohmert–Raynaud 1990（Néron 模型）。
+- Lean（提交 `72fead10`）：`Lib/Shimura/IntegralModel/TowerExistence.lean`（`New.Variety.exists_model`：签名 \((1,n-1)\) 的 Kuga–Sato 型整模型，带水平覆盖与同余关系）；`Lib/Shimura/Eigenspace.lean`（`New.Variety.Model.exists_galois_rep`：由 Hecke 特征系统切出的 Galois 表示）；`Lib/Shimura/CongruenceRelation/EichlerShimura.lean`（`New.Variety.ellAdicCohom.congruence_relation`）；`Lib/Shimura/Uniformisation/AppellHumbert.lean`（Appell–Humbert 定理）；`Lib/Shimura/GoodReduction/MultiplicativeNorm.lean`（PEL 阿贝尔簇的好约化）；`Lib/Shimura/AbelianScheme/IsogenyFlatness.lean`（有限平坦性）。
+- Liu，*The Rhythm of Primes*，附录 B.23，定理 B.36 及其出处说明，第 480 页。
 - 数值：直接计算。

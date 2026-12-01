@@ -56,7 +56,7 @@ Stirling 公式描述 \(\Gamma\) 的大小。在实轴上 \(\Gamma(x)\sim\sqrt{2
 
 在 \(s=-1\) 附近 \(\Gamma(s)=\Gamma(s+2)/\bigl(s(s+1)\bigr)\)，所以 \((s+1)\Gamma(s)\to\Gamma(1)/(-1)=-1=(-1)^1/1!\)。在 \(s=0\) 附近 \(s\Gamma_{\mathbb R}(s)=2\pi^{-s/2}\cdot\tfrac s2\Gamma(\tfrac s2)\to2\)。
 
-Stirling 公式在 \(x=5\) 给出 \(\sqrt{2\pi/5}\,(5/e)^5\approx1.1210\times21.055\approx23.604\)，而 \(\Gamma(5)=4!=24\)。比值 \(24/23.604\approx1.0168\) 与下一阶修正因子 \(1+\tfrac1{12x}\approx1.0167\) 相符。
+Stirling 公式在 \(x=5\) 给出 \(\sqrt{2\pi/5}\,(5/e)^5\approx1.1210\times21.056\approx23.604\)，而 \(\Gamma(5)=4!=24\)。比值 \(24/23.604\approx1.0168\) 与下一阶修正因子 \(1+\tfrac1{12x}\approx1.0167\) 相符。
 
 在临界线上，\(|\Gamma(\tfrac12+i)|^2=\pi/\cosh\pi\approx3.1416/11.592\approx0.2710\)。\(t\) 每增加 1，\(\cosh\pi t\) 大约乘以 \(e^\pi\approx23\)，这就是竖直方向的指数衰减。
 
@@ -66,7 +66,7 @@ Stirling 公式在 \(x=5\) 给出 \(\sqrt{2\pi/5}\,(5/e)^5\approx1.1210\times21.
 
 \(\Gamma_{\mathbb R}\) 把 \(\zeta\) 补成完全 zeta 函数 \(\Lambda(s)=\Gamma_{\mathbb R}(s)\zeta(s)\)，使函数方程成为对称的形式。它的极点 \(-2,-4,\dots\) 造成 \(\zeta\) 的 [[trivial-zeros]]；它没有零点，并且在 \(\operatorname{Re}s>0\) 上全纯，所以在临界带中 \(\zeta\) 与 \(\Lambda\) 的零点相同，重数也相同。
 
-[证明路线](#/book/part-statement)的末端推导需要的正是“\(\operatorname{Re}s>0\) 时 \(\Gamma(s)\)、\(\Gamma_{\mathbb R}(s)\) 有限且不为零”（[[endgame-reduction]]）。把 \(\operatorname{Re}s<\tfrac12\) 的零点 \(s\) 反射到 \(1-s\) 时，函数方程两边的 \(\Gamma\) 因子都取在实部为正的点上，所以零点被原样搬过去（[[endgame-reduction]]）。[[windowed-landau-criterion]] 的证明也用到 \(\Gamma\) 积分：它看 Mellin 变换在实点 \(\sigma\) 处的第 \(k\) 个 Taylor 系数，核是 \(e^{-\sigma u}u^k/k!\)，而 \(\int_0^\infty e^{-\sigma u}u^k\,du/k!=\sigma^{-k-1}\)；这个积分的尾部估计是判据证明所用的引理之一（[[windowed-landau-pole-data]]）。
+主线在两处用到 \(\Gamma\)。[[endgame-reduction]] 的引理 2 说 \(\Gamma_{\mathbb R}\) 没有零点、极点恰是 \(0,-2,-4,\dots\)，所以 \(1/\Gamma_{\mathbb R}\) 是整函数，并且 \(\operatorname{Re}s>0\) 时 \(\Gamma_{\mathbb R}(s+\mathfrak a)\) 有限且不为零（\(\mathfrak a\in\{0,1\}\)）；由此，函数方程把 \(L(s,\chi)\) 在临界带中的零点原样反射成 \(L(1-s,\bar\chi)\) 的零点。[[choice-of-d]] 用 \(\Gamma_j(s)=\tfrac12\pi^{-(s+j)/2}\Gamma(\frac{s+j}2)\)：它是权 \(z^je^{-\pi z^2}\) 的 Mellin 变换，在矩形 \(\tfrac12\le\operatorname{Re}s\le1\)、\(|\operatorname{Im}s|\le H\) 上有正的下界；在一个零点处，三线定理把 \(|\Gamma_j(s)|^2\) 压到这个下界以下，矛盾，从而迫使 theta 积分变大。
 
 ## 出处
 
@@ -74,4 +74,5 @@ Stirling 公式在 \(x=5\) 给出 \(\sqrt{2\pi/5}\,(5/e)^5\approx1.1210\times21.
 - Artin 1964（E. Artin, *The Gamma Function*）：Bohr–Mollerup 刻画。
 - tate-1967：阿基米德位与 \(p\) 进位上的局部积分。
 - Davenport 2000：\(\Gamma\) 函数在函数方程中的作用。
-- paper-adriazola-route §2.2 Lemma 2.1：\(\Gamma\) 积分的尾部估计。
+- Liu，*The Rhythm of Primes*，引理 B.16 与命题 B.17（第 463 页），§B.5（第 461 页），命题 B.12（第 462 页）。
+- Lean，commit `72fead10`：`New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero`（`Lib/Analytic/ZeroSymmetry.lean`）；`New.gaussianMellin`、`New.exists_pos_le_norm_gaussianMellin`（`Lib/Analytic/DirichletTheta.lean`）；Mathlib 的 `Complex.Gammaℝ_eq_zero_iff`、`Complex.Gammaℝ_ne_zero_of_re_pos`。

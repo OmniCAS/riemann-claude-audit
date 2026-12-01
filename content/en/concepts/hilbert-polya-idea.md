@@ -12,7 +12,7 @@ One precise goal is to construct a self-adjoint operator with compact resolvent 
 \]
 the product converges locally uniformly and is nonzero away from the factor zeros. The reality of the spectrum given by self-adjointness is then exactly the required reality of the zeros of \(\Xi\). A suitable trace identity could also identify the spectrum, provided its test functions detect every zero and its spectral multiplicities agree with the zero multiplicities.
 
-There are two difficulties. For an unbounded operator, a formal inner-product symmetry shows only that it is symmetric on the stated domain. Self-adjointness requires control of the adjoint domain or a proof that the chosen closure is self-adjoint. Even with a self-adjoint operator, identifying its full spectrum with the zeros of \(\Xi\) requires an identity involving primes or the function itself. Putting the ordinates of the zeros on a diagonal would give real numbers while discarding the coordinate \(\tfrac12-\beta\). The Frobenius spectrum of the preceding chapter is informative precisely because a trace formula links the entire spectrum to the point count.
+There are two difficulties. For an unbounded operator, a formal inner-product symmetry shows only that it is symmetric on the stated domain. Self-adjointness requires control of the adjoint domain or a proof that the chosen closure is self-adjoint. Even with a self-adjoint operator, identifying its full spectrum with the zeros of \(\Xi\) requires an identity involving primes or the function itself. Putting the ordinates of the zeros on a diagonal would give real numbers while discarding the coordinate \(\tfrac12-\beta\). The Frobenius spectrum of a curve over a finite field ([[weil-conjectures]]) is informative precisely because a trace formula links the entire spectrum to the point count.
 
 ## Examples
 
@@ -30,7 +30,7 @@ The domain issue can be calculated with a differential operator. On \([0,1]\), i
 
 ## Role in this problem
 
-The hope of placing primes and eigenvalues on opposite sides of a trace identity echoes the [[explicit-formula|explicit formula]]. The next section considers the local spacings expected of such a spectrum. The [[windowed-landau-criterion|windowed criterion]] in the [analytic framework](#/book/part-statement) of the proof route also seeks to exclude off-line zeros from the prime side, using a one-sided bound on a sequence of windows.
+The hope of placing primes and eigenvalues on the two sides of a trace identity echoes the [[explicit-formula]]; [[pair-correlation-random-matrices|pair correlation]] describes the local spacings such a spectrum should have. The main line has no operator: it excludes zeros off the line from the side of the primes, by a one-sided bound for one prime sum ([[one-sided-criterion]]).
 
 ## Sources
 

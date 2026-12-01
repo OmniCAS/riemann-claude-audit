@@ -1,25 +1,20 @@
 ## 陈述
 
-这一束是 \(p\) 进 Hodge 理论的六条：Fontaine 周期环 \(B_{\mathrm{cris}}\) 的基本性质、de Rham 表示的潜半稳定性、晶体表示的格与棱镜 \(F\) 晶体，以及 \(\mathcal O_C\) 上 \(p\) 可除群的 Dieudonné 理论与 Hodge–Tate 序列（[[de-rham-crystalline-semistable]]）。记 \(K/\mathbb Q_p\) 有限，\(C=\widehat{\bar K}\)，\(A_{\mathrm{inf}}=W(\mathcal O_{C^\flat})\)，\(\theta\colon A_{\mathrm{inf}}\to\mathcal O_C\)，\(\xi\) 生成 \(\ker\theta\)。
+\(p\) 进 Hodge 理论有下面几条基本定理：de Rham 表示的潜半稳定性，晶体表示的格与棱镜 \(F\) 晶体，Fontaine 周期环 \(B_{\mathrm{cris}}\) 的性质，以及 \(\mathcal O_C\) 上 \(p\) 可除群的 Dieudonné 理论与 Hodge–Tate 序列（[[de-rham-crystalline-semistable]]）。记 \(K/\mathbb Q_p\) 有限，\(C=\widehat{\bar K}\)，\(A_{\mathrm{inf}}=W(\mathcal O_{C^\flat})\)，\(\theta\colon A_{\mathrm{inf}}\to\mathcal O_C\)，\(\xi\) 生成 \(\ker\theta\)。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
-|---|---|---|---|---|
-| L38 de Rham 推出潜半稳定 | 对与 Fontaine 的 \(B_{\mathrm{cris}}\)、\(B_{\mathrm{dR}}\) 相联系的周期环：\(G_K\) 的每个 de Rham 表示都是潜半稳定的 | B2、B7；经 L58、L64、L65 | 忠实；概念未展开 | {{status:classical}} |
-| L39 Bhatt–Scholze（整形式） | \(G_K\) 的晶体表示中每个稳定的 \(\mathbb Z_p\) 格 \(T\) 都由 \((\mathcal O_K)_{\Delta}\) 上的一个棱镜 \(F\) 晶体 \(\mathcal E\) 实现：\(\mathcal E(A_{\mathrm{inf}})\otimes W(C^\flat)\cong W(C^\flat)\otimes T\)，与 \(\varphi\) 和 \(G_K\) 相容；格之间的 \(G_K\) 同态唯一地来自 \(F\) 晶体的同态 | B6；经 L40 | 忠实 | {{status:classical}} |
-| L40 Bhatt–Scholze（格变体） | L39 对系数在有限扩张 \(L/\mathbb Q_p\) 的整数环中的格 | B7 | 忠实 | {{status:classical}} |
-| L41 \(B_{\mathrm{cris}}\) 的性质 | 张量映射、\(\varphi\) 与 \(B_{\mathrm{cris}}\to B_{\mathrm{dR}}\) 都是单射；基本正合序列 \(0\to\mathbb Q_p\to B_{\mathrm{cris}}^{\varphi=1}\to B_{\mathrm{dR}}/B_{\mathrm{dR}}^+\to0\)；\(\varphi-1\) 在 \(\operatorname{Fil}^0\) 上满；\(B_{\mathrm{cris}}\) 是 \((\mathbb Q_p,G_K)\) 正则的 | B6 | 忠实；概念未展开 | {{status:classical}} |
-| L42 棱镜 Dieudonné 理论 | 存在 \(\mathcal O_C\) 上 \(p\) 可除群 \(G\) 的函子 \(M(G)\)（自由 \(A_{\mathrm{inf}}\) 模，秩为高）与 \(D(G)\)：\(\varphi(\xi)M\subset\varphi(M)\)，\(M\to D\) 是 \(\theta\) 线性满射、核为 \(\xi M\)，并有正合列 \(0\to\omega_G\to D(G)\to\operatorname{Lie}G^\vee\to0\) | B9 | 较弱 | {{status:classical}} |
-| L43 Fargues 正合性 | 对 \(\mathcal O_C\) 上的 \(p\) 可除群 \(G\) 与 Weil 配对 \(B\)：\(x\in T_pG\otimes\mathcal O_C\) 在 Hodge–Tate 映射 \(T_pG\otimes\mathcal O_C\to\omega_{G^\vee}\) 下为零，当且仅当 \(x\) 与 \(T_pG^\vee\otimes\mathcal O_C\to\omega_G\) 的核正交 | 协体积界 | 忠实 | {{status:classical}} |
+**定理 1**（Berger）。\(G_K\) 的每个 de Rham 表示都是潜半稳定的。
 
-### 与原陈述的差别
+**定理 2**（Bhatt–Scholze）。\(G_K\) 的晶体表示中每个稳定的 \(\mathbb Z_p\) 格 \(T\) 都由 \((\mathcal O_K)_{\Delta}\) 上的一个棱镜 \(F\) 晶体 \(\mathcal E\) 实现：\(\mathcal E(A_{\mathrm{inf}})\otimes W(C^\flat)\cong W(C^\flat)\otimes T\)，与 \(\varphi\) 和 \(G_K\) 相容；格之间的 \(G_K\) 同态唯一地来自 \(F\) 晶体的同态。系数在 \(\mathbb Q_p\) 的有限扩张的整数环中的格也是如此。
 
-L38、L41 写在代码自己构造的周期环上。L38 对一族抽象的周期数据陈述，假设它们经环同构与代码中具体的 \(B_{\mathrm{cris}}\)、\(B_{\mathrm{dR}}\) 相联系；在这一联系下它就是 Berger 的 \(p\) 进单值定理。这类陈述是否忠实取决于周期环的定义，本页没有把它们展开，判定栏标“概念未展开”（[[bespoke-notions-caveat]]）。
+**定理 3**（\(B_{\mathrm{cris}}\) 的性质）。张量映射、\(\varphi\) 与 \(B_{\mathrm{cris}}\to B_{\mathrm{dR}}\) 都是单射；基本正合序列 \(0\to\mathbb Q_p\to B_{\mathrm{cris}}^{\varphi=1}\to B_{\mathrm{dR}}/B_{\mathrm{dR}}^+\to0\) 正合；\(\varphi-1\) 在 \(\operatorname{Fil}^0\) 上满；\(B_{\mathrm{cris}}\) 是 \((\mathbb Q_p,G_K)\) 正则的。
 
-L39 是 Bhatt–Scholze 定理的两半：晶体格到棱镜 \(F\) 晶体的本质满射与完全忠实，写成在 \(A_{\mathrm{inf}}\) 上取值、再与 \(W(C^\flat)\) 作张量的形式。
+**定理 4**（\(p\) 可除群的 Dieudonné 理论）。\(\mathcal O_C\) 上的 \(p\) 可除群 \(G\) 有函子性的 \(M(G)\)（秩为 \(G\) 的高的自由 \(A_{\mathrm{inf}}\) 模，带 Frobenius，\(\varphi(\xi)M\subset\varphi(M)\)）与 \(D(G)\)：\(M\to D\) 是 \(\theta\) 线性满射，核为 \(\xi M\)，并有正合列 \(0\to\omega_G\to D(G)\to\operatorname{Lie}G^\vee\to0\)。更强地，\(G\mapsto M(G)\) 是 \(p\) 可除群到 Breuil–Kisin–Fargues 模的范畴等价。
 
-L42 只断言存在满足这些性质的一对函子；\(p\) 可除群的分类定理更强，给出 \(p\) 可除群与 Breuil–Kisin–Fargues 模的范畴等价。所以是较弱的形式。
+**定理 5**（Fargues）。设 \(G\) 是 \(\mathcal O_C\) 上的 \(p\) 可除群，带 Weil 配对。\(x\in T_pG\otimes\mathcal O_C\) 在 Hodge–Tate 映射 \(T_pG\otimes\mathcal O_C\to\omega_{G^\vee}\) 下为零，当且仅当 \(x\) 与 \(T_pG^\vee\otimes\mathcal O_C\to\omega_G\) 的核正交。这是 Hodge–Tate 序列在 \(C\) 上的正合性的整的形式。两者等价：两边都是自由 \(\mathcal O_C\) 模 \(T_pG\otimes\mathcal O_C\) 中的饱和子模（映到无挠模的核、任意集合的零化子都饱和），而 \(\mathcal O_C\) 是赋值环，两个饱和子模在 \(\otimes C\) 后相等就相等；\(\otimes C\) 后的等式正是 Hodge–Tate 序列中间的正合性。
 
-L43 是整的形式，经典的形式是 Hodge–Tate 序列在 \(C\) 上的正合性。二者等价：两边都是自由 \(\mathcal O_C\) 模 \(T_pG\otimes\mathcal O_C\) 中的饱和子模（映到无挠模的核、任意集合的零化子都饱和），而 \(\mathcal O_C\) 是赋值环，两个饱和子模在 \(\otimes C\) 后相等就相等；\(\otimes C\) 后的等式正是 Hodge–Tate 序列中间的正合性。
+### 主线所用的形式
+
+主线的基本对象是潜晶体表示，而不是 de Rham 或半稳定表示；定理 1 与定理 4 不用。定理 3 以 Colmez 的 \(B_{\max}\) 代替 \(B_{\mathrm{cris}}\)，周期 \(t\) 不经对数构造，记 \(B=B^+[1/\mu]\)（\(\mu=[\varepsilon]-1\)），用到的是基本正合序列中的满射 \((\varphi-1,\text{包含})\colon B\to B\times B_{\mathrm{dR}}/B_{\mathrm{dR}}^+\) 与 Fontaine 正则性中的一部分（\(B\) 的分式域的不变元已在 \(B\) 中）。定理 2 只以一个代用的形式出现：对 Kummer 图（\(A_{\mathrm{inf}}\) 中把 \(X\) 送到一个 Teichmüller 提升、把某个 \(X^eV+p\) 送到 \(\ker\theta\) 的生成元的映射），晶体格有一个 Kisin 模，由周期矩阵的“标架”构造；范畴等价与 \(E^nN\subseteq S\varphi N\) 都不陈述。定理 5 不以 \(p\) 可除群的形式出现；主线用的是真射光滑簇的原始比较定理与 Hodge–Tate 映射（[[padic-comparison-in-lib]]）。另外，权有界的晶体表示的极限仍是晶体的（[[trace-limit]]）。
 
 ## 例子
 
@@ -27,22 +22,16 @@ L43 是整的形式，经典的形式是 Hodge–Tate 序列在 \(C\) 上的正�
 \[
 D_{\mathrm{cris}}(V)=K_0\cdot t^{-1}\otimes e,\qquad \varphi(t^{-1}\otimes e)=p^{-1}\,t^{-1}\otimes e ,
 \]
-滤过在 \(-1\) 处跳跃。\(\dim D_{\mathrm{cris}}=1=\dim V\)，所以 \(V\) 是晶体的，因而 de Rham 且（不必扩域）半稳定，L38 在这里是平凡的。弱容许性：Newton 斜率 \(v_p(p^{-1})=-1\) 等于 Hodge 跳跃 \(-1\)。
+滤过在 \(-1\) 处跳跃。\(\dim D_{\mathrm{cris}}=1=\dim V\)，所以 \(V\) 是晶体的，因而 de Rham 且（不必扩域）半稳定，定理 1 在这里是平凡的。弱容许性：Newton 斜率 \(v_p(p^{-1})=-1\) 等于 Hodge 跳跃 \(-1\)。
 
-L43 的一个极端情形：\(G=\mu_{p^\infty}\)，\(G^\vee=\mathbb Q_p/\mathbb Z_p\) 是平展的，\(\omega_{G^\vee}=0\)，所以 Hodge–Tate 映射为零，左边是全体；右边，\(T_pG^\vee\otimes C\to\omega_G\otimes C\) 是同构，核为零，零化子也是全体。
+定理 5 的一个极端情形：\(G=\mu_{p^\infty}\)，\(G^\vee=\mathbb Q_p/\mathbb Z_p\) 是平展的，\(\omega_{G^\vee}=0\)，所以 Hodge–Tate 映射为零，左边是全体；右边，\(T_pG^\vee\otimes C\to\omega_G\otimes C\) 是同构，核为零，零化子也是全体。
 
 ## 在本问题中的作用
 
-路线在扭位处把上闭链提升到整的晶体格上，并用 Galois 表示在 \(\ell\) 处的 de Rham 与晶体性质；这一层计算属于 Galois 侧，见 [[loss-at-twisted-places]] 与 [[wach-modules]]。L38 是自守性与 Galois 束 B2 与酉群假设束 B7 的字段，又用于 Hecke 特征 \(\ell\) 进实现的三条（[[lit-hecke-l-adic-characters]]）；L39、L41 在局部束 B6 中，L40 在 B7 中；L42 在算术几何束 B9 中；L43 是协体积界的十五个输入之一（[[open-literature-statements]]）。六条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:statement}}。
+主线在定理 C 的 Galois 一侧用这些形式。Kummer 图上的 Kisin 模用来提升大权的晶体扩张类，并界住晶体类的杯积与低跳跃的个数（[[kummer-charts]]、[[safe-moves]]、[[few-low-jumps]]、[[cup-product-bound]]）；晶体余循环与周期环界住 \(\ell\) 之上的局部损失（[[local-loss]]）。定酉群特征形式的 Galois 表示经 \(\ell\) 进极限构造，晶体性靠权有界的晶体表示的极限仍是晶体的这一事实传过去（[[trace-limit]]、[[galois-reps-definite-unitary]]）。
 
 ## 出处
 
-- Fontaine 1994（\(B_{\mathrm{cris}}\)、\(B_{\mathrm{dR}}\)、基本正合序列）；Berger 2002（\(p\) 进单值定理）；Bhatt–Scholze 2023（棱镜 \(F\) 晶体与晶体 Galois 表示）；Scholze–Weinstein 2013（\(\mathcal O_C\) 上 \(p\) 可除群的分类）；Anschütz–Le Bras 2023（棱镜 Dieudonné 理论）；Fargues 2008（Hodge–Tate 序列）。
-- alpoge-lean-archive，文献模块（`src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean`）：
-  - L38 `de_rham_pot_semistable_of_literature`；`GlobalTheory.Published.DeRhamPotSemistable`（`src/Development/AbelianVarietyTheory/PublishedTheorems/AutomorphicForms₂/DeRhamPotSemistable.lean`），周期数据 `LocPrime`、`LocAinf`（`src/Formalism/SharpRestriction/LevelLetterCocycles/DataNLoc.lean`）与联系 `LocTied`（`src/Formalism/LocalRingCardinality/AdicCompletionLocal/LocTied.lean`）。
-  - L39 `bhatt_scholze_integral_of_literature`；`GlobalTheory.Published.BhattScholzeIntegral`（`…/PublishedTheorems/GaloisCohomology₂/BhattScholzeIntegral.lean`）。
-  - L40 `bhatt_scholze_crystalline_lattices_of_literature`，由 L39 经 `GlobalTheory.bhattScholze_coeff` 推出；`GlobalTheory.Published.BhattScholzeCrystallineLattices`（`…/GaloisCohomology₂/BhattScholzeCrystallineLattices.lean`）。
-  - L41 `fontaine_bcris_of_literature`；`GlobalTheory.Published.FontaineBcris`（`…/GaloisCohomology₂/OneSubPhiOntoOfFilZero.lean`）。
-  - L42 `prismatic_dieudonne_hodge_of_literature`；`Published.PrismaticDieudonneHodge` 与 `PrismaticDieudonneHodgeAt`（`…/PublishedTheorems/Divisors₂/InjectiveOfSmulMemRange.lean`）。
-  - L43 `fargues_exact_of_literature`；`GlobalTheory.CompanionTheory.Ar.HT.FarguesExact`（`src/Development/AutomorphicSpectrum/PublishedTheorems/Algebra₂/FarguesExact.lean`），`hodgeTateLinear`、`dlogLinear`（`…/Definitions/Divisors/ToSpanSingletonConstGenInjective.lean`）。
-- paper-rubinstein-zeta §III.9（Bhatt–Scholze 的整形式：Thms. 1.2、5.6）；paper-adriazola-route `EXTERNAL_THEOREMS.md` V12（Fargues 正合性是协体积分支的叶子之一）。
+- Fontaine 1994（Astérisque 223，周期环与 \(p\) 进表示）；Colmez 1998（Ann. of Math. 148，\(B_{\max}\)，III.2–III.3）；Berger 2002（\(p\) 进单值定理）；Kisin 2006（晶体表示与 \(F\) 晶体）；Bhatt–Morrow–Scholze 2018（Publ. IHÉS 128）；Bhatt–Scholze 2023（棱镜 \(F\) 晶体与晶体 Galois 表示）；Scholze–Weinstein 2013（\(p\) 可除群的分类）；Fargues 2008（Hodge–Tate 序列）；Brinon–Conrad 2009（CMI 讲义）。
+- Lean（提交 `72fead10`）：`Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean`（`New.Period.exists_tPeriod`、`New.Period.Bmax.fundamental_sequence_surjective`）；`Lib/PadicHodge/Crystalline/Regularity.lean`（`New.Period.fontaine_regularity`）；`Lib/PadicHodge/Kisin/FrameTheorem.lean`（`New.Lift.KummerChart.JumpLattice.frame_theorem`：Kummer 图上的 Kisin 模）；`Lib/PadicHodge/Limit/TraceLimit.lean`（权有界的晶体表示的极限）。
+- Liu，*The Rhythm of Primes*，附录 B.25，定理 B.40，第 483 页；§42.1，第 398 页。

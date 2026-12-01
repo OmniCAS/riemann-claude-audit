@@ -18,7 +18,7 @@
 
 ## 直观理解
 
-特征是 \((\mathbb Z/N\mathbb Z)^\times\) 上的 Fourier 分析的基本函数。下一节的[[character-orthogonality|正交关系]]表明，任何只依赖于 \(n\bmod N\)、并在与 \(N\) 不互素处为零的函数都是诸 \(\chi\) 的线性组合；特别地，对 \(\gcd(a,N)=1\)，“\(n\equiv a\pmod N\)”的指示函数是 \(\varphi(N)^{-1}\sum_\chi\bar\chi(a)\chi(n)\)。与加法群上的 Fourier 分析不同，这些基本函数是完全积性的，所以 \(\sum_n\chi(n)n^{-s}\) 有 Euler 乘积。这两点合在一起，就把算术级数中的素数问题变成了一族 [[dirichlet-l-function|L 函数]]的问题。
+特征是 \((\mathbb Z/N\mathbb Z)^\times\) 上的 Fourier 分析的基本函数。[[character-orthogonality|正交关系]]表明，任何只依赖于 \(n\bmod N\)、并在与 \(N\) 不互素处为零的函数都是诸 \(\chi\) 的线性组合；特别地，对 \(\gcd(a,N)=1\)，“\(n\equiv a\pmod N\)”的指示函数是 \(\varphi(N)^{-1}\sum_\chi\bar\chi(a)\chi(n)\)。与加法群上的 Fourier 分析不同，这些基本函数是完全积性的，所以 \(\sum_n\chi(n)n^{-s}\) 有 Euler 乘积。这两点合在一起，就把算术级数中的素数问题变成了一族 [[dirichlet-l-function|L 函数]]的问题。
 
 特征还有一个 Galois 的解释。分圆域 \(\mathbb Q(\zeta_N)\) 的 Galois 群同构于 \((\mathbb Z/N\mathbb Z)^\times\)，素数 \(p\nmid N\) 的 Frobenius 元对应 \(p\bmod N\)（[[cyclotomic-fields]]）。所以模 \(N\) 的 Dirichlet 特征就是这个 Galois 群的一维表示，\(\chi(p)\) 是它在 Frobenius 元上的值；\(\chi\) 的核的固定域是 \(\mathbb Q(\zeta_N)\) 的一个子域，\(\chi\) 记录素数在这个交换域中的分解（[[cyclotomic-fields]]）。
 
@@ -48,7 +48,7 @@
 
 ## 在本问题中的作用
 
-广义黎曼猜想对一切 Dirichlet 特征的 \(L\) 函数断言非平凡零点在临界线上（[[grh-dirichlet]]）；取 \(N=1\) 就回到黎曼猜想本身，因为 \(L(s,\mathbf 1_1)=\zeta(s)\)。证明路线声称证明的陈述 (ZF) 只涉及本原特征（[[endgame-reduction]]、[[primitive-character-conductor]]），再推到一切特征（[[endgame-reduction]]）。路线的后半部分在宿主域的 Galois 群上工作，那里的特征通过上面的 Galois 解释变成具体的 Dirichlet 特征（[[cyclotomic-fields]]、[[host-field-existence]]）。
+广义黎曼猜想对一切 Dirichlet 特征的\(L\)函数断言非平凡零点在临界线上（[[grh-dirichlet]]）；取\(N=1\)就回到黎曼猜想本身，因为\(L(s,\mathbf 1_1)=\zeta(s)\)。主线声称的陈述是对每个\(N\ge1\)与每个模\(N\)的特征\(\chi\)（本原与否）的半平面形式（[[endgame-reduction]] 中的 (S2)）。它的证明处理模\(q_0=18480N\)的各特征\(\psi\)（其中包括\(\chi\)诱导的特征），以及它们被 Legendre 符号\(\chi_d=(\cdot/d)\)扭过的特征\(\psi\chi_d\)，后者是模\(q_0d\)的特征（[[one-sided-criterion]]）。对模\(q_0\)的全部\(\psi\)求平均，就挑出剩余类\(n\equiv1\pmod{q_0}\)（[[character-orthogonality]]）。
 
 ## 常见误区
 
@@ -61,3 +61,4 @@
 - Davenport 2000：Dirichlet 特征与 \((\mathbb Z/N\mathbb Z)^\times\) 的结构。
 - Ireland–Rosen 1990：\((\mathbb Z/p^k\mathbb Z)^\times\) 的结构与模 \(8\) 的特征。
 - Washington 1997：Dirichlet 特征作为分圆域 Galois 群的特征。
+- Lean，commit `72fead10`：`Statements.lean` 中的最终陈述对任意 \(N\ge1\) 的 `DirichletCharacter ℂ N` 陈述；`Lib/General/NumberTheory/ImaginaryQuadraticField.lean` 中的 `New.quadTwist` 是扭 \(\psi\chi_d\)。

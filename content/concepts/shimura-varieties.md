@@ -22,14 +22,14 @@
 
 模曲线。对 \(G=\mathrm{GL}_2\)、\(K=\mathrm{GL}_2(\widehat{\mathbb Z})\)，\(\operatorname{Sh}_K(\mathbb C)=\mathrm{SL}_2(\mathbb Z)\backslash\mathbb H\)，即 Siegel 空间 \(g=1\) 的情形。\(\omega^{\otimes k}\) 的截面就是权 \(k\) 的模形式；\(\Delta\) 是 \(\omega^{\otimes12}\) 的截面，在 \(\mathrm{SL}_2(\mathbb Z)\backslash\mathbb H\) 上没有零点，在紧化的尖点处有单零点。
 
-路线中的维数。对 \(1\le j\le m\)，seesaw 空间 \(W_j\) 在每个实位处的签名都是 \((k+j-1,\,m-j)\)，所以它的 Shimura 簇维数是 \(f(k+j-1)(m-j)\)，\(j<m\) 时不紧。对最小的秩向量 \(k=6\)、\(m=2\)，第 \(1\) 层维数是 \(6f\)；在路线的尺度 \(k\approx x^{9/2}\)、\(m\approx x^{1/2}\)、\(f=2n\approx2x^{2+8\varepsilon}\) 下，第 \(1\) 层的维数约为 \(x^7\)。
+主线中的情形。构造定酉群特征形式的 Galois 表示时，主线取一个真包含 \(K_0=\mathbb Q(\sqrt{-d})\) 的 CM 域 \(E\)，用酉相似群在一个基实位 \(v_0\) 处签名为 \((1,n-1)\)、在其余实位处定号的 Shimura 资料。由上面的公式，它的 Shimura 簇维数是 \(1\cdot(n-1)=n-1\)；\(E^+\neq\mathbb Q\)，并且群在其余实位处定号，所以它在 \(\mathbb Q\) 上各向异性，簇是射影的。\(n=2\) 时它是一条紧的 Shimura 曲线。
 
 ## 在本问题中的作用
 
-阿基米德侧的形式格，即中间的格 \(M_j\) 与链的目标格，是深水平酉 Shimura 簇上整自守形式的格，用 Petersson 度量成为 Hermitian 格。它们的斜率经由整模型上的算术相交理论来界（[[arithmetic-hilbert-samuel]]、[[cusp-form-covolume-bound]]）：好的深覆盖上的有效 Hilbert–Samuel 不等式，以及按素数截断编号的整模型塔上的平均体积斜率。路线中的酉空间在每个实位处都不定，秩至少为 \(3\)，所以它们的 Shimura 簇不紧，环面紧化与半负性也在有名字的协体积输入之中；代码怎样构造整的环面模型没有追踪。链的 theta 核在这类簇的 CM 点处取值（[[cm-point-theta-kernels]]）。
+主线只用一种酉 Shimura 簇，即上面例子中签名 \((1,n-1)\) 的情形，作为定酉群特征形式的 Galois 表示的几何来源（[[shimura-in-lib]]、[[galois-reps-definite-unitary]]）。它不表示模函子，也不用典范模型与环面紧化：底是 PEL 阿贝尔簇的 theta-null 点的闭包，在 \(\mathcal O_E\) 的一个局部化上光滑射影，上面是阿贝尔概形族与水平覆盖构成的 Kuga–Sato 型整模型，在好的分裂位处有同余关系（[[kuga-sato-varieties]]、[[congruence-relation]]）。定号酉群上的特征系统经一个只在实位处不同的内形式转移到这个簇的上同调中，用的是两个简单迹公式的比较，不经 \(\mathrm{GL}_n\)（[[simple-trace-formula]]）。主线的其他部分（定理 B 中的 \(\mathrm U(p,q)\)）只把对称域与自守形式当作分析的对象，不用 Shimura 簇（[[unitary-groups-upq]]）。
 
 ## 出处
 
 - Deligne 1971、1979（Shimura 资料与典范模型）；Landherr 1936、Serre 1973（数域上的 Hermite 型与二次型，Hasse–Minkowski 定理）；Milne 2005（Shimura 簇导引）；Baily–Borel 1966；Kottwitz 1992（PEL 型的簇及其整模型）；Harris–Taylor 2001（酉 Shimura 簇）；Ash–Mumford–Rapoport–Tai 1975；Mumford 1977（自守丛的延拓）；Faltings–Chai 1990；Lan 2013。
-- paper-adriazola-route §4.6（按截断编号的整模型塔，好的深覆盖）；paper-jaswal-zenodo §4.6（深水平的整环面模型），§6（协体积的输入，其中有环面紧化与半负性）。
-- alpoge-lean-archive：`Formalism/LocalRingCardinality/DataSpaces.lean`（`Spaces`，字段 `W_sigval` 与 `baseSpace_signature_eq`：每个嵌入处的签名）；`Formalism/LocalRingCardinality/Params.lean`（`sigW`、`sigY0`）；`Development/AbelianVarietyTheory/BlockTheory/CMModuli/HostConjugateIdeal.lean`（`Datum`，CM 型的所有嵌入共用一个签名 \((p,q)\)）。
+- Lean（提交 `72fead10`）：`Lib/Shimura/IntegralModel/TowerExistence.lean`（`New.Variety.exists_model`：签名 \((1,n-1)\) 的 Kuga–Sato 型整模型，带水平覆盖与同余关系）；`Lib/Shimura/Eigenspace.lean`（`New.Variety.Model.exists_galois_rep`：由 Hecke 特征系统切出的 Galois 表示）；`Lib/Shimura/CongruenceRelation/EichlerShimura.lean`（`New.Variety.ellAdicCohom.congruence_relation`）；`Lib/Shimura/Transfer/WeightOccurs.lean`（在实位处不同的酉内形式之间特征系统的转移）。
+- Liu，*The Rhythm of Primes*，附录 B.23，定理 B.36 及其出处说明，第 480 页。

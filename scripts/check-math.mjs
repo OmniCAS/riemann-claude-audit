@@ -1,7 +1,7 @@
 // Mathematics outside TeX: every formula shown on the site must be written as \( … \) or \[ … \]
 // (rendered by KaTeX), never as bare Unicode or ASCII mathematics. Checks every text the site
 // displays — the registry (titles, summaries, plans), the book (part and chapter titles and
-// introductions), the home page, the reading path, the computations, the guides
+// introductions), the home page, the reading path, the computations, the statement graph, the guides
 // and the concept pages, in both languages — after removing code, TeX, links and status marks.
 //
 // Flags: mathematical Unicode symbols (Σ ≤ ≠ ≈ → ↦ ∈ ⊗ √ ∞ ℂ ℓ − …), Greek letters and Ш used as
@@ -82,7 +82,7 @@ function walk(where, value, key = "") {
 }
 const loadYaml = (file) => yaml.load(fs.readFileSync(path.join(content, file), "utf8")) ?? {};
 
-for (const file of ["registry.yaml", "en/registry.yaml", "home.yaml", "reading-path.yaml", "computations.yaml", "en/computations.yaml"]) {
+for (const file of ["registry.yaml", "en/registry.yaml", "home.yaml", "reading-path.yaml", "computations.yaml", "en/computations.yaml", "statement-graph.yaml", "en/statement-graph.yaml"]) {
   if (fs.existsSync(path.join(content, file))) walk(file, loadYaml(file));
 }
 // The book: titles and introductions of parts and chapters (the section lists are ids).

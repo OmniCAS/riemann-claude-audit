@@ -14,7 +14,7 @@
 \]
 得到完备函数 \(\Lambda_K(s)\)。它亚纯延拓到全平面，在 \(s=0,1\) 处有单极点，并满足 \(\Lambda_K(s)=\Lambda_K(1-s)\)。其零点就是 \(\zeta_K\) 的非平凡零点，位于 \(0<\operatorname{Re}s<1\)。
 
-**扩展黎曼猜想**（extended Riemann hypothesis，简称 ERH）在数域的泽塔函数这一层次上断言，每个数域 \(K\) 的上述零点都满足 \(\operatorname{Re}s=\tfrac12\)。还可以对 \(K\) 的酉[[hecke-characters|赫克 \(L\) 函数]]提出同样的猜想。平凡特征对应 \(\zeta_K\)。再往外一层，可以对一般线性群上的酉尖[[regular-algebraic-representations|自守 \(L\) 函数]]的标准非平凡零点提出临界线猜想。各层次的名称在文献中有不同用法，具体的函数族决定了陈述的范围。
+**扩展黎曼猜想**（extended Riemann hypothesis，简称 ERH）在数域的泽塔函数这一层次上断言，每个数域 \(K\) 的上述零点都满足 \(\operatorname{Re}s=\tfrac12\)。还可以对 \(K\) 的酉[[hecke-characters|赫克 \(L\) 函数]]提出同样的猜想。平凡特征对应 \(\zeta_K\)。再往外一层，可以对一般线性群上的酉尖[[automorphic-forms-adelic|自守 \(L\) 函数]]的标准非平凡零点提出临界线猜想。各层次的名称在文献中有不同用法，具体的函数族决定了陈述的范围。
 
 ## 证明
 
@@ -40,8 +40,8 @@ X^3-2\equiv(X-3)(X^2+3X+4)\pmod5 .
 
 ## 在本问题中的作用
 
-阿贝尔分解说明上一节的猜想同时约束一批数域的素理想分布。一般数域的分解中会出现高维表示的因子，需要相应的零点信息来控制[[global-class-field-theory|素理想的分解类型]]。在[证明路线](#/book/part-statement)的末端，[[endgame-reduction]]处理的是 Dirichlet 函数。路线内部用到数域上的赫克函数，例如[[lit-hecke-tate-functional-equation|整性与在一点的非零性]]，使用的是经典解析性质。
+阿贝尔分解说明 Dirichlet \(L\) 函数的 GRH 同时约束交换数域的素理想；一般数域的分解中会出现高维表示的因子，需要它们的零点信息来控制[[global-class-field-theory|素数的分解型]]。主线既不用也不声称 ERH：它的定理只涉及 Dirichlet \(L\) 函数（[[endgame-reduction]]）。数域上的 Hecke \(L\) 函数只通过它们的值与在 \(s=1\) 处的性质进入证明：延拓到 \(s=1\)、在那里不为零以及由此得到的素数密度，还有 theta 提升的范数中整数点处的 Hecke \(L\) 值（[定理 C](#/book/part-determinant)），从不涉及它们在临界带中的零点。
 
 ## 出处
 
-Neukirch 1999（《Algebraic Number Theory》）。Iwaniec–Kowalski 2004（《Analytic Number Theory》）。有效素数分解估计见 Lagarias–Odlyzko 1977。
+Neukirch 1999（《Algebraic Number Theory》）。Iwaniec–Kowalski 2004（《Analytic Number Theory》）。有效素数分解估计见 Lagarias–Odlyzko 1977。Lean，commit `72fead10`：`Lib/ClassField/HeckeL/ContinuationAtOne.lean`（Hecke \(L\) 函数在 \(s=1\) 的延拓、素数密度与不为零）；theta 提升的 Hecke \(L\) 值在 `New/OneLift/HeckeValues` 中。

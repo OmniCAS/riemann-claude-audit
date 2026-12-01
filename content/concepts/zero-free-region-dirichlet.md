@@ -37,8 +37,8 @@
 
 ## 在本问题中的作用
 
-无零区域是黎曼猜想的一条无条件近似，控制的是右边界附近随高度和导子缩窄的带。它给出素数定理的有效误差，保留下来的实零点由[[exceptional-zero-landau-page|跨模数唯一性]]进一步限制。证明路线[宿主域与辅助素数](#/book/part-host)用经典区域估计很大尺度的扭曲和，并用[[good-pair-of-primes|方盒条件]]控制所选特征。区域的宽度由对数给出，方盒的固定宽度还依赖对辅助素数的选择。
+这个区域无条件地用一条随高度与导子变窄的带逼近零点集合的右边界，给出算术级数中素数定理的误差项；可能的实零点则受[[exceptional-zero-landau-page|跨模数的唯一性]]约束。代码用的是一个粗糙得多的区域，同一个三角不等式直接给出它：对模 \(N\) 的特征 \(\chi\) 与充分大的 \(l\)（\(N\le e^l\)），\(L(s,\chi)\)（去掉极点后）在 \(\operatorname{Re}s\ge1-l^{-25}\)、\(|s|\le e^l\) 中没有零点，对数导数在那里至多 \(2l^{25}\)；对实特征，\(1\) 附近的点由 \(L(1,\chi)\ne0\) 与连续性处理，所以 \(l\) 要多大取决于 \(\chi\)。这对固定的模数够用（[[one-sided-bound]] 的定理 4），对[[existence-of-data]]定理 3 中的模数 \(M_0^k\) 也够用，因为它们的实特征都来自同一个模数 \(M_0^2\)；代码用 Newman 的围道方法证明这条定理。本书对同一定理的证明则经由 [[siegel-walfisz|Siegel–Walfisz 定理]]，它用上面的经典区域与 [[siegel-theorem|Siegel 定理]]。
 
 ## 出处
 
-Davenport 2000。Montgomery–Vaughan 2007。Iwaniec–Kowalski 2004。路线中的大尺度估计见 paper-adriazola-route。
+Davenport 2000。Montgomery–Vaughan 2007。Iwaniec–Kowalski 2004。Lean，commit `72fead10`：`Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean` 中的 `New.norm_logDeriv_entireL_le` 与 `New.eventually_norm_logDeriv_entireL_le`，用到 `Lib/Analytic/PrimeNumberTheorem/LFunctionGrowth.lean` 的增长界 `New.norm_regularL_le_sq`；`Lib/Analytic/Primes.lean` 中的 `New.eventually_norm_logDeriv_entireL_le_near_one`（对模数 \(M_0^k\) 一致的形式）。

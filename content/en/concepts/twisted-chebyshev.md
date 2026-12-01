@@ -30,7 +30,7 @@ For a non-principal character \(\chi\), the series \(\sum_n\Lambda(n)\chi(n)/n\)
 \[
 \widehat G_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n)\Bigl(\frac xn-1\Bigr)+\frac{L'}{L}(1,\chi)\,x .
 \]
-Since \(\overline{\widehat G_\chi}=\widehat G_{\bar\chi}\), its real part is \(G_\chi=\tfrac12(\widehat G_\chi+\widehat G_{\bar\chi})\), the [[smoothed-chebyshev-functions|smoothed Chebyshev function]]. Writing \(\tfrac{L'}{L}(1,\chi)\) as \(-\sum_n\Lambda(n)\chi(n)/n\) and applying partial summation to the tail gives
+Since \(\overline{\widehat G_\chi}=\widehat G_{\bar\chi}\), its real part is \(G_\chi=\tfrac12(\widehat G_\chi+\widehat G_{\bar\chi})\). Writing \(\tfrac{L'}{L}(1,\chi)\) as \(-\sum_n\Lambda(n)\chi(n)/n\) and applying partial summation to the tail gives
 \[
 \widehat G_\chi(x)=-x\sum_{n>x}\frac{\Lambda(n)\chi(n)}n-\psi(x,\chi)=-x\int_x^\infty\frac{\psi(u,\chi)}{u^2}\,du .
 \]
@@ -68,19 +68,27 @@ Large \(x\) and Chebyshev's bias. Write \(\theta(x,\chi)=\sum_{p\le x}\chi(p)\lo
 
 In the theory of the Riemann Hypothesis, \(\psi(x,\chi)\) is the arithmetic form of the generalised Riemann Hypothesis: combining all characters modulo \(N\), the generalised hypothesis gives \(\psi(x;N,a)=x/\varphi(N)+O\bigl(\sqrt x\log^2(Nx)\bigr)\), uniformly for \(N\le x\). Without it, uniformity in the modulus is known only in the range where \(N\) is at most a power of \(\log x\) ([[siegel-walfisz]]), and the obstruction is a possible real zero of a real character ([[exceptional-zero-landau-page]]).
 
-[The proof route](#/book/part-statement) uses it through the integral formula above. \(G_\chi\) enters the level function \(G_\Lambda=G+\sum_{\xi\neq1}w(\xi)G_\xi\) ([[level]]) and then the [[windowed-landau-criterion]]. Between consecutive integers the derivative of \(G_\chi\) is \(\operatorname{Re}\sum_{n\le x}\Lambda(n)\chi(n)/n+\operatorname{Re}\tfrac{L'}{L}(1,\chi)\), which is bounded for non-principal characters ([[mertens-estimates]]); this gives the bound \(|G_\chi(x)|\le Bx\) that the criterion requires. In the choice of the auxiliary primes ([host fields and auxiliary primes](#/book/part-host)), the argument estimates \(\psi(u,\chi)\) directly: the classical inputs are the prime number theorem for characters, with a possible exceptional zero, and the truncated explicit formula; they bound \(\psi(u,\chi)\) under a box free of zeros, and the integral formula above then controls the tail of \(\widehat G_\chi\) ([[tail-and-log-derivative]]).
+In the main line the prime sums enter in the smoothed form of this page, divided by \(x\). For a character \(\chi\) put
+\[
+g_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n)\Bigl(\frac1n-\frac1x\Bigr)+\frac{E_\chi'}{E_\chi}(1)-\delta_\chi(\log x-1),
+\]
+where \(E_\chi=L(s,\chi)\) and \(\delta_\chi=0\) for non-principal \(\chi\), and \(E_\chi=(s-1)L(s,\chi)\) and \(\delta_\chi=1\) for principal \(\chi\); for non-principal \(\chi\), \(g_\chi=\widehat G_\chi/x\). By orthogonality the prime remainder of the [[one-sided-criterion]] is
+\[
+R_q(x)=\frac1{\varphi(q)}\sum_{\psi\bmod q}\bigl(g_\psi(x)-g_{\psi\chi_d}(x)\bigr),
+\]
+where no twist \(\psi\chi_d\) is principal. So \(R_q\) is the mean of the smoothed functions of the characters modulo \(q\) minus the mean of those of their twists, and the weight \(1/n-1/x\) of the criterion is the weight \(x/n-1\) of this page divided by \(x\).
 
 ## Common pitfalls
 
 The principal character does not cancel: \(\psi(x,\mathbf 1_N)\sim x\). Only non-principal characters give \(o(x)\).
 
-The real part is taken so that an upper bound makes sense. For a complex character \(\widehat G_\chi\) is complex-valued, and “\(\le Cx^\theta\)” has no meaning for it; the real part \(G_\chi=\tfrac12(\widehat G_\chi+\widehat G_{\bar\chi})\) sees the zeros of both \(L(s,\chi)\) and \(L(s,\bar\chi)\), and accordingly the sets of characters of the levels in the proof route are taken closed under \(\xi\mapsto\bar\xi\) ([[level]]).
+The real part is taken so that an upper bound makes sense. For a complex character \(\widehat G_\chi\) is complex-valued, and “\(\le Cx^\theta\)” has no meaning for it; the real part \(G_\chi=\tfrac12(\widehat G_\chi+\widehat G_{\bar\chi})\) sees the zeros of both \(L(s,\chi)\) and \(L(s,\bar\chi)\); accordingly the prime remainder of the [[one-sided-criterion]], which sums over all characters modulo \(q\), is real.
 
-Watch the direction of a one-sided bound. What is equivalent to the generalised Riemann Hypothesis is the two-sided bound \(|\psi(x,\chi)|\ll x^{1/2+\varepsilon}\). A one-sided upper bound \(\psi(x,\chi)\le Cx^\theta\) cannot exclude a real zero \(\beta>\theta\): its contribution \(-x^\beta/\beta\) is negative. After smoothing to \(\widehat G_\chi\), a zero \(\rho\) contributes \(x^\rho/\bigl(\rho(1-\rho)\bigr)\), so a real zero contributes the positive quantity \(x^\beta/\bigl(\beta(1-\beta)\bigr)\), and only then can an upper bound exclude it ([[windowed-landau-criterion]]).
+Watch the direction of a one-sided bound. What is equivalent to the generalised Riemann Hypothesis is the two-sided bound \(|\psi(x,\chi)|\ll x^{1/2+\varepsilon}\). A one-sided upper bound \(\psi(x,\chi)\le Cx^\theta\) cannot exclude a real zero \(\beta>\theta\): its contribution \(-x^\beta/\beta\) is negative. After smoothing to \(\widehat G_\chi\), a zero \(\rho\) contributes \(x^\rho/\bigl(\rho(1-\rho)\bigr)\), so a real zero contributes the positive quantity \(x^\beta/\bigl(\beta(1-\beta)\bigr)\), and only then can an upper bound exclude it ([[one-sided-criterion]]).
 
 ## Sources
 
 - Davenport 2000: \(\psi(x,\chi)\), orthogonality, the prime number theorem in arithmetic progressions, the truncated explicit formula, the error term under the generalised Riemann Hypothesis, the Siegel–Walfisz theorem.
 - Montgomery–Vaughan 2007: \(\psi(x,\chi)\) and the zeros.
-- paper-adriazola-route §2.1 (2.2), (2.6): \(G_\chi\) and its Lipschitz bound; the opening of §8 (the complex-valued \(G^*_\chi\), here \(\widehat G_\chi\)), §8.1 (C2), (C4), Lemma 8.1, Lemma 8.2 (8.1).
 - Numerical values: direct computation (sieving the primes up to \(10^6\)).
+- Lean, commit `72fead10`: `New.lambdaKResidueClass`, `New.logDerivMean` and `New.primeRemainder` in `New/Reduction/Zeros/PrimeError.lean` (\(\lambda_q\), \(G_q\) and \(R_q\), with \(c_q=\operatorname{Re}G_q(1)\)). The expression of \(R_q\) above is derived on this page from these definitions; the code has no separate declaration for it.

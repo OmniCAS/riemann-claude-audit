@@ -55,13 +55,14 @@
 
 素数分布的问题，在解析数论里几乎总是以 \(\Lambda\) 为权来问。命题 2 是关键：\(\sum_{n\le x}\Lambda(n)\) 的 Mellin 变换就是 \(-\zeta'/\zeta\) 除以 \(s\)，它的极点在 \(\zeta\) 的零点处，误差 \(\sum_{n\le x}\Lambda(n)-x\) 的大小因此由零点的实部决定（[[explicit-formula]]）。黎曼猜想等价于这个误差是 \(O(x^{1/2+\varepsilon})\)（[[rh-and-prime-error]]）。对 Dirichlet 特征 \(\chi\)，以 \(\Lambda(n)\chi(n)\) 为系数的级数是 \(-L'/L(s,\chi)\)，起同样的作用。
 
-证明路线从[[smoothed-chebyshev-functions|平滑 Chebyshev 函数]] \(G\) 与 \(G_\chi\) 出发，它们是以 \(\Lambda(n)\) 与 \(\Lambda(n)\operatorname{Re}\chi(n)\) 为系数的光滑和；由命题 2，它们的 Mellin 变换的极点恰在零点处（[[mellin-transform-chebyshev]]），这是[[windowed-landau-criterion]]的出发点。路线最后要证明的[[window-inequality]]，控制的是这类和的一个系数非负的组合（[[level]]）。命题 3 后面“整数对大小”的论证，是讲思想来源的各章 Chebyshev 一章的原型（[[chebyshev-erdos-divisibility]]）。
+主线的算术都以 \(\Lambda\) 的一个变形为权。设 \(d\) 是素数，\(\chi_d\) 是模 \(d\) 的 Legendre 符号；素数余项用的权是 \(\lambda_q(n)=\Lambda(n)\bigl(1-\chi_d(n)\bigr)\)（\(n\equiv1\pmod q\)，其余为 \(0\)）（[[one-sided-criterion]]）。当 \(d\equiv3\pmod4\) 时，\(1-\chi_d(p^k)\) 在 \(\mathbb Q(\sqrt{-d})\) 中分裂的素数处为 \(0\)，在惰性素数的奇次幂处为 \(2\)、偶次幂处为 \(0\)，在 \(d\) 的幂处为 \(1\)，所以 \(\lambda_q\) 只计入不分裂的素数，即惰性的素数与 \(d\)。由命题 2 与特征的正交性，\(\lambda_q\) 的 Dirichlet 级数是模 \(q\) 的 \(L(s,\psi)\) 与扭 \(L(s,\psi\chi_d)\) 的对数导数的组合，它的极点在这些 \(L\) 函数的零点处。同一个权在另一侧以整除性出现：CM 椭圆曲线的 theta 函数的高阶导数在不分裂的素数 \(p\) 处被 \(p\) 的高次幂整除。对 \(y\) 阶导数，构造保证的指数乘以 \(\log p\) 求和，得到素数和 \(\sum_{\nu\le a}\Lambda(\nu)\bigl(1-\chi_d(\nu)\bigr)\bigl(y/\nu-\kappa\bigr)_+\)，其中权 \(\kappa\) 依赖于位（[[total-remainder]]，[[derivative-count]]）。这是构造所保证的可除性，不是精确的指数。
 
 ## 常见误区
 
-\(\Lambda\) 在本书中还表示完全 zeta 函数 \(\Lambda(s)\)（[[completed-zeta]]），以及证明路线里的层级（\(G_\Lambda\) 的下标）；靠自变量与上下文区分。另外 \(\sum_n\Lambda(n)/n\) 发散，部分和约为 \(\log x\)（[[mertens-estimates]]），对应 \(-\zeta'/\zeta\) 在 \(s=1\) 处的极点。
+\(\Lambda\) 在本书中还表示完全 zeta 函数 \(\Lambda(s)\)（[[completed-zeta]]），靠自变量区分。另外 \(\sum_n\Lambda(n)/n\) 发散，部分和约为 \(\log x\)（[[mertens-estimates]]），对应 \(-\zeta'/\zeta\) 在 \(s=1\) 处的极点。
 
 ## 出处
 
 - Davenport 2000；Apostol 1976：定义、\(\Lambda*1=\log\) 与对数导数。
-- paper-adriazola-route §2.1，式 (2.1)、(2.2)（\(G\) 与 \(G_\chi\) 的定义）；§3.3（由整数行列式得到素数的下界）。
+- Liu，*The Rhythm of Primes*，定义 4.1（第 15 页），§9.1（第 35 页）。
+- Lean，commit `72fead10`：`New.lambdaKResidueClass`、`New.lambdaKResidueClass_le_two_mul_vonMangoldt`（`New/Reduction/Zeros/PrimeError.lean`）；Mathlib 的 `ArithmeticFunction.vonMangoldt`。

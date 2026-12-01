@@ -16,7 +16,7 @@ Z\!\left(X,\frac1{q^dT}\right)
 
 ## 证明
 
-上一节的[[grothendieck-lefschetz-trace|迹公式]]使有理性化为线性代数。对每个次数的上同调空间 \(V_i=H^i(\bar X,\mathbb Q_\ell)\)，恒等式
+[[grothendieck-lefschetz-trace|迹公式]]使有理性化为线性代数。对每个次数的上同调空间 \(V_i=H^i(\bar X,\mathbb Q_\ell)\)，恒等式
 \[
 -\log\det(1-TF\mid V_i)=
 \sum_{r\ge1}\operatorname{Tr}(F^r\mid V_i)\frac{T^r}{r}
@@ -41,7 +41,7 @@ Z(X,T)=\frac1{(1-T)(1-5T)^2(1-25T)} .
 
 ## 在本问题中的作用
 
-有限域的临界线结论来自一个带权重的谱，并且谱本身由几何构造。它为[历史上的主要思路](#/book/p-approaches)中的谱设想提供了一个成功的模型。[证明路线的思想来源](#/book/part-origins)从同一有限域理论中取用的是[[stepanov-method|辅助函数法]]所体现的维数与消失阶平衡。下一节保留弗罗贝尼乌斯特征值的角度，转而问这些角在曲线族中怎样分布。
+有限域上的临界线定理来自一个由几何构造的带权重的谱，是[[hilbert-polya-idea|谱设想]]的一个成功的模型。主线不用它；对曲线，主线所循的模型是初等的 [[stepanov-method|Stepanov 方法]] 与 Bombieri 的推广。
 
 ## 出处
 

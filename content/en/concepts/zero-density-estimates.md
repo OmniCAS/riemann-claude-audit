@@ -34,10 +34,11 @@ Take \(\sigma=3/4\). The classical exponent is \(3(1/4)/(5/4)=3/5\), and the oth
 
 ## Role in this problem
 
-For fixed \(\sigma>1/2\), a suitable density bound with sufficiently small \(\varepsilon\) shows that zeros this far right form a vanishing fraction of the total. The [[zero-free-region-zeta|zero-free region]] excludes the rightmost zeros, while density estimates control zero sums over wider regions. The next section considers logarithmic losses, which matter near \(1\). The [[windowed-landau-criterion|window criterion]] in [the proof route](#/book/part-statement) must exclude even a single zero to the right of its threshold. Even a density bound that is a vanishing fraction of the total leaves room for a single zero if the bound itself grows with height.
+For fixed \(\sigma>1/2\), a suitable density bound with sufficiently small \(\varepsilon\) shows that zeros this far to the right form a vanishing fraction of all zeros, but it excludes no single zero; the [[zero-free-region-zeta|zero-free region]] excludes the rightmost zeros, and density estimates control zero sums over wider regions. The main line needs a density estimate of another kind: not for one L-function as the height grows, but for the quadratic twists \(L(s,\xi\chi_d)\) of the characters \(\xi\) of one fixed modulus, in a fixed bounded box, as the prime \(d\) varies. The primes \(d\le X\) for which some twist has a zero with \(\operatorname{Re}s\ge\tfrac12+9\delta\), \(|\operatorname{Im}s|\le H\) number \(O(X^{1-\delta/2})\) ([[choice-of-d]], Theorem 2); the proof uses a mollifier, theta series and the Pólya–Vinogradov inequality ([[mollifier-method]], [[polya-vinogradov]]). This guarantees one prime \(d\) whose twists have no zero in the box, which is what the [[one-sided-criterion]] needs.
 
 ## Sources
 
 - Ingham 1940 for the classical density estimate for the zeta function.
 - Titchmarsh 1986 and Ivić 1985 for zero detection and density estimates.
 - Guth and Maynard 2024, *New large value estimates for Dirichlet polynomials*, for large values and the density corollary.
+- Lean, commit `72fead10`: `New.zero_density_quadTwist` and `New.exists_entireL_quadTwist_ne_zero` in `Lib/Analytic/QuadraticTwist.lean` (the density bound for quadratic twists that the main line uses).

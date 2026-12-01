@@ -1,6 +1,6 @@
 ## 定义
 
-这一页讲 Galois 表示怎样出现在代数簇的上同调里：Kuga–Sato 簇提供载体，Hecke 对应切出本征块，Eichler–Shimura 同余关系把 Frobenius 与 Hecke 特征值联系起来。另附全纯 Lefschetz 公式，它在路线的几何陈述中用来计算对应的迹。
+这一页讲 Galois 表示怎样出现在代数簇的上同调里：Kuga–Sato 簇提供载体，Hecke 对应切出本征块，Eichler–Shimura 同余关系把 Frobenius 与 Hecke 特征值联系起来。另附全纯 Lefschetz 公式，它用不动点计算对应的迹。
 
 ### Kuga–Sato 簇
 
@@ -42,11 +42,12 @@ H[\theta]=\bigcap_g\bigcup_{m\ge1}\ker\bigl(T_g-\theta(g)\bigr)^m
 
 ## 在本问题中的作用
 
-几何陈述 (Geo) 是构造弱局部–整体陈述 (LG) 的第一步（[[geometric-statement-geo]]）。它的语言就是这一页的：一个光滑射影概形连同一族有限平展的 Hecke 对应（代码称之为 Hecke 塔），对应在 \(\ell\) 进上同调上实现的算子 \(T_g\)，本征块 \(H[\theta]\)，以及在其上实现的表示；结论包括分裂位处的 Eichler–Shimura 关系（Frobenius 被 Satake 多项式零化）、\(\ell\) 上方的晶体性与 Hodge–Tate 跳跃。代码对“对应不存在”的情形约定 \(T_g=0\)，本征块取广义特征子空间；这类约定值可能让陈述变空，所以 (Geo) 的结论里另有一个 Hodge–Tate 丰富性条件来排除平凡的表示 {{status:statement}}。代码对 (Geo) 的证明以全纯 Lefschetz 公式为输入，并证明了这一公式；我们没有在 (Geo) 的陈述中找到“Kuga–Sato”这个名字，所用的概形是不是 Kuga–Sato 型的簇，要读证明才能确定。
+主线构造定酉群特征形式的 Galois 表示时，用的正是这一页的机制（[[galois-reps-definite-unitary]]、[[shimura-in-lib]]）：签名 \((1,n-1)\) 的 PEL 阿贝尔概形族的纤维幂上 Kuga–Sato 型的整模型，带水平覆盖；Hecke 元放在群环里，以对应作用；在好的分裂位处有同余关系，Eichler–Shimura 的论证把它变成 \(\ell\) 进上同调上 Frobenius 与 Hecke 算子之间的关系，光滑真约化使惯性作用平凡（[[congruence-relation]]）。表示是由 Hecke 特征系统切出的整个上同调的一个商，不是同型分量；不陈述维数与半单性，只陈述好约化、被 Hecke 多项式零化与给定 Hodge–Tate 权的出现。Hodge 上同调上的不动点公式（Woods Hole 公式的一半）用于计算对应的迹（[[woods-hole-fixed-point]]）。
 
 ## 出处
 
-- Kuga–Sato 簇与高权模形式的 Galois 表示：Deligne 1969（Bourbaki 报告）；Scholl 1990（Invent. Math.，Kuga–Sato 簇的动机）。
-- Eichler–Shimura 关系：Shimura 1971；Diamond–Shurman 2005。同余关系的推广：Faltings–Chai 1990；Bültel–Wedhorn 2006；Koskivirta 2014。
+- Kuga–Sato 簇与高权模形式的 Galois 表示：Deligne 1969（Bourbaki 报告，定理 4.9）；Scholl 1990（Invent. Math.，Kuga–Sato 簇的动机）。
+- Eichler–Shimura 关系：Shimura 1971；Diamond–Shurman 2005。同余关系的推广：Faltings–Chai 1990；Wedhorn 2000；Bültel–Wedhorn 2006；Koskivirta 2014；Harris–Taylor 2001（第 III、VII 章）。
 - 全纯 Lefschetz 公式：Atiyah–Bott 1967，1968（Ann. of Math.）。
-- alpoge-lean-archive：`src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/IsGrRefl.lean`（`Nice`：塔光滑、射影、对应有限平展）；`src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/HodgeTrAt.lean`（`IsPiece`、`RepEx`）；`src/Development/AbelianVarietyTheory/Definitions/Divisors/IdTower.lean`（`HTower`、`hop`：对应给出的算子，不存在时取 \(0\)）；`src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/GeometricRealizationOfWeightOne.lean`（`geometric_realization_of_weight_one`：以全纯 Lefschetz 公式为输入）；`src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/WeightOneGeometricRealization.lean`（`weight_one_geometric_realization`：全纯 Lefschetz 公式）。
+- Lean（提交 `72fead10`）：`Lib/Shimura/IntegralModel/TowerExistence.lean`（`New.Variety.exists_model`：签名 \((1,n-1)\) 的 Kuga–Sato 型整模型，带水平覆盖与同余关系）；`Lib/Shimura/Eigenspace.lean`（`New.Variety.Model.exists_galois_rep`：由 Hecke 特征系统切出的 Galois 表示）；`Lib/Shimura/CongruenceRelation/EichlerShimura.lean`（`New.Variety.ellAdicCohom.congruence_relation`）；`Lib/Shimura/HeckeTower/HeckeData.lean`（群环中的 Hecke 元与不动点的计数）；`Lib/Cohomology/WoodsHole.lean`（`New.Variety.ellAdicCohom.woods_hole`）。
+- Liu，*The Rhythm of Primes*，附录 B.23，定理 B.36 及其出处说明，第 480 页。

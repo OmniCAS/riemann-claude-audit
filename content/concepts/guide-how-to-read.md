@@ -4,37 +4,35 @@
 
 全书假定读者熟悉复分析与基础代数，但不一定熟悉解析数论。按读者想知道什么，可以走三条路径。
 
-第一条路径是为想了解问题本身的读者准备的，它只用到[问题本身](#/book/part-problem)与[预备知识](#/book/part-prelim)。“核心思路”一栏中的[素数的误差与零点](#/ideas-primes-zeros)一页用很短的篇幅讲零点怎样决定素数、问题难在哪里，可以作为这条路径的开头。核心是问题本身的开头三章：[黎曼 zeta 函数](#/book/p-zeta)、[黎曼猜想与临界线](#/book/p-statement)、[素数定理与显式公式](#/book/p-primes)，读完它们就知道猜想说什么、为什么它控制素数的分布。接着读[等价形式与推论](#/book/p-equivalents)与[已知的部分结果](#/book/p-known)，它们回答猜想推出什么、离它还有多远。[Dirichlet 特征与 \(L\) 函数](#/book/p-dirichlet)与[广义黎曼猜想](#/book/p-grh)两章把问题推广到算术级数，[有限域上的类比](#/book/p-function-field)与[历史上的主要思路](#/book/p-approaches)两章讲已经成功的类比与各条进攻路线。预备知识中[复分析与积分变换](#/book/p-tools)一章的工具在需要时查阅即可。熟悉 \(\zeta\) 函数的读者可以从[[riemann-hypothesis]]读起，遇到不熟悉的概念再沿页面右栏的依赖往回找。
+第一条路径是为想了解问题本身的读者准备的，它只用到[问题本身](#/book/part-problem)与[预备知识](#/book/part-prelim)。“核心思路”一栏中的[素数的余项与零点](#/ideas-primes-zeros)一页用很短的篇幅讲零点怎样决定素数计数的误差，以及为什么一个加权素数和在一侧的上界就够，可以作为这条路径的开头。核心是问题本身的开头三章：[黎曼 zeta 函数](#/book/p-zeta)、[黎曼猜想与临界线](#/book/p-statement)、[素数定理与显式公式](#/book/p-primes)，读完它们就知道猜想说什么、为什么它控制素数的分布。接着读[等价形式与推论](#/book/p-equivalents)与[已知的部分结果](#/book/p-known)，它们回答猜想推出什么、离它还有多远。[Dirichlet 特征与 \(L\) 函数](#/book/p-dirichlet)与[广义黎曼猜想](#/book/p-grh)两章把问题推广到算术级数，[有限域上的类比](#/book/p-function-field)与[历史上的主要思路](#/book/p-approaches)两章讲已经成功的类比与各条进攻路线。预备知识中[复分析与积分变换](#/book/p-tools)一章的工具在需要时查阅即可。熟悉 \(\zeta\) 函数的读者可以从[[riemann-hypothesis]]读起，遇到不熟悉的概念再沿页面右栏的依赖往回找。
 
-第二条路径是为想弄清 2026 年那份声称的证明及其核验的读者准备的。数学上只需要知道黎曼猜想与 Dirichlet L 函数的广义黎曼猜想的陈述，即[[riemann-hypothesis]]与[[grh-dirichlet]]两页。然后读[核验与代码](#/book/part-event)的前三章：[发生了什么](#/book/g-claim)、[最终的五条陈述](#/book/s-statements)与[核验现状](#/book/ap-status)，其中核验现状一章跟踪他人所做的各项检查进行到哪里，并链接到它们的记录；再读附录中的[时间线](#/book/ap-timeline)、[核验状态的约定](#/book/g-reading)、[第三方的机器核验](#/book/ap-third-party)与[本书的 comparator 核验](#/book/ap-ours)。不读 Lean 的读者要判断最终陈述是否忠实，需要核验与代码最后一章[Lean、Mathlib 与陈述的忠实性](#/book/s-bg-lean)中的几页，最少是[[mathlib-riemann-hypothesis]]与[[statement-faithfulness]]。
+第二条路径是为想弄清这条证明的读者准备的。先读[证明的全貌](#/book/g-idea)一章，即[[argument-architecture]]：它用六步讲完整个论证，并列出各量的大小。然后读证明直接用到的几页：问题本身中的[[riemann-zeta-function]]、[[functional-equation-zeta]]、[[dirichlet-l-function]]、[[functional-equation-dirichlet]]、[[log-derivative-l]]与[[smoothed-prime-sums]]，以及预备知识中的[[landau-nonnegative-coefficients]]。接着读[约化](#/book/part-reduction)一部中最终陈述的推导（[[endgame-reduction]]）、单侧判据（[[one-sided-criterion]]）与 \(d\) 的选取（[[choice-of-d]]），再读[格与主不等式](#/book/part-lattices)一部中的主不等式（[[main-inequality]]）与单侧界（[[one-sided-bound]]）。这两部有完整的证明，除经典结果（第 1–10 章与背景库）外，只把定理 A、B、C 当作输入；三条定理的证明在其后五部，每部开头先讲需要的背景。[阅读路径](#/path)按顺序列出读懂这条证明所需的最少概念，每一步写明为什么此时读它。
 
-第三条路径是为想了解证明路线的读者准备的。[核心思路](#/ideas-chain-slopes)一栏中的“这条路线的核心洞见”一页概括这条路线的主要想法，每一条都链接到详细讲它的章，可以在这条路径之前读。先读问题本身中路线直接用到的部分：[[riemann-zeta-function]]、[[functional-equation-zeta]]、[[explicit-formula]]、[[smoothed-prime-sums]]、[[dirichlet-character]]、[[dirichlet-l-function]]与[[functional-equation-dirichlet]]。然后读[证明路线](#/book/part-statement)的第一组，解析框架：[证明的想法](#/book/g-idea)一章用一章的篇幅讲完整个论证，接着是[末端推导](#/book/s-endgame)、[平滑 Chebyshev 函数](#/book/s-chebyshev)、[带窗口的 Landau 判据](#/book/s-landau)与[剩下要证的陈述](#/book/s-reduction)。[思想来源](#/book/part-origins)中的[Stepanov 方法](#/book/o-stepanov)与[Chebyshev 的整除论证](#/book/o-chebyshev)是算术引擎的模型，应当在[链的记账](#/book/part-chain)之前读。从[有限位](#/book/part-inert)到[记录与 seesaw](#/book/part-seesaw)的四组需要自守形式、Shimura 簇与 Galois 表示，每一组开头的背景章节提供了这些知识。[阅读路径](#/path)按阅读顺序列出了读懂这条路线所需的最少概念，每一步写明为什么此时读它。
+第三条路径是为想知道这份形式化声称了什么、陈述是否忠实的读者准备的。数学上只需要黎曼猜想与 Dirichlet L 函数的广义黎曼猜想的陈述，即[[riemann-hypothesis]]与[[grh-dirichlet]]两页。然后读[这份形式化](#/book/part-formalization)一部：[这份形式化与社区的核验](#/book/g-claim)一章引用他人所做的机器检查，[五条最终陈述](#/book/s-statements)一章把最终陈述逐条读成数学，[读 Lean 陈述所需的最少知识](#/book/s-bg-lean)一章给出判断陈述是否忠实所需的背景，最少要读[[final-statement-rh]]与[[statement-faithfulness]]。
 
-已经熟悉显式公式、Landau 定理、Stepanov 方法、Hermite 格的 Arakelov 次数、theta 对应与 Galois 上同调的读者，可以不走这三条路径，直接读“核心思路”一栏中的“给专家：核心构造与收获”一组，从[这一组的开篇](#/expert-intro)读起。这一组十页按论证的顺序讲这条路线的设计：要证明的不等式、Stepanov 的模板、数域上的零点对极点、新的整数、提升链给出的重数、记账与指数二分之一、控制损失的输入，以及这一机制还能给出什么，最后一页检查一份有限域上的短证明。每页末尾指出正文中完整讲述同一内容的章节。
+已经熟悉显式公式、Landau 定理、theta 对应与 Galois 表示的读者，可以直接读“核心思路”一栏中给专家的一组，从[这一组的开篇](#/expert-intro)读起；每页末尾指出正文中完整讲述同一内容的章。
 
 ### 页头的状态标签
 
-每个概念页的页头有一个状态标签，说明这一页的主要内容核验到什么程度。标签共有八个值。其中三个与 2026 年的形式化无关：“经典结果”表示标准文献中已发表并被接受的定理，问题本身的大部分页面属于这一类；“Mathlib 中已形式化”表示这个定义或定理已经在 Mathlib 中形式化；“开发中的定义”用于 Lean 代码里引入的定义，定义无所谓真假，要问的只是它是否忠实于它的名字所指的经典对象。
+每个概念页的页头有一个状态标签，说明这一页把数学讲到了什么程度。标签只取七个值。前四个讲论证的深度：“书中给出完整证明”表示本页给出完整的论证，并与代码的陈述和证明步骤对过；“文字重构”表示照一份讲解文本写出论证，页面写明依据哪份文本；“文字重构（概要）”只写出论证的形状，即主要步骤与它们怎样衔接；“只读了陈述”只给出代码证明了什么，不给论证。后三个不在这条线上：“经典”是标准文献中的结果，出处写在页末；“猜想”是未解决的猜想，黎曼猜想与广义黎曼猜想的页面标这个标签；“定义”是标准的定义或代码中的定义，本身无所谓真假，只问它是否忠实于所指的对象。各标签的完整说明见[状态标签与读法](#/statuses)。
 
-另外五个标签描述关于 2026 年形式化的说法，分属两条轴，各自比较：机器检查一轴上，认证强于第三方机器核验；书面证明与追踪一轴上，文字重构强于代码审查，代码审查强于未追踪。“认证”表示本书自己运行 comparator 通过：Lean 内核接受证明，陈述与一份只导入 Mathlib 的挑战文件一致，用到的公理只有 Lean 的三条标准公理。“第三方机器核验”表示他人报告的机器检查，例如构建、内核重放、独立检查器与陈述比对，本书没有复现。“代码审查”表示本书对源码的静态阅读，没有编译，也没有运行。“文字重构”表示有一份或几份自然语言的重构给出了这一步的论证，页末的出处写明是哪几份；这些重构由 AI 协助写成，没有经过审阅。“未追踪”表示还没有哪一份重构把这一步追踪到代码，或者各份说法不一致而代码还没有判定；尚未完成的检查与公开问题也用这个标签，所以[[riemann-hypothesis]]一页标的是“未追踪”。一条结论在每条轴上取它所依赖的各步中最弱的一个。
-
-这些标签有确定的含义，也有确定的界限。第一，标签描述证据，不描述真假：“未追踪”不表示错误，只表示还没有人把这一步的数学读到代码。第二，机器检查与数学上的理解分开记录。最终定理依赖闭包中的每一条陈述都在归档之内，而整个归档已由他人做过机器检查：据一份公开的核验记录（截至 2026-11-22），全部 175,187 个模块由 Lean 官方内核（leanchecker）与 lean4lean 逐模块重放并接受，完整导出被独立检查器 nanoda 与 con-leche 接受；官方内核对完整导出的检查仍在运行，这些检查本书都没有复现。所以页头的标签记录的是这一步有没有可读的书面证明、追踪到了哪里，而不是它有没有被检查。“未追踪”不表示没有人检查过：一条深部陈述只要还没有完整的书面证明，就标“未追踪”。第三，“认证”的范围很窄：它只用于本书自己的运行，目前只覆盖末端推导，而末端推导把深部陈述当作假设，所以它不认证黎曼猜想。第四，没有任何一个标签表示黎曼猜想有了经过审阅的证明。导读各页的页头标“经典结果”，指的是其中的数学内容；其中关于 2026 年形式化的叙述是概括，各自的标签在核验与代码一组与附录的相应页面上。
+这些标签描述的是书中对数学的讲解，不是机器检查：这份形式化通过了他人的哪些检查，只在[这份形式化与社区的核验](#/book/g-claim)一章集中交代。标签也不表示真假：一步标“只读了陈述”，只说明书中还没有写出它的论证。没有任何一个标签表示黎曼猜想有了经过审阅的证明。
 
 还没有写成正文的概念显示为提纲页：页头、摘要、计划要写的小节与依赖，并标“待展开”。
 
 ## 例子
 
-以最终定理中的黎曼猜想为例，看标签怎样逐层组合。第一层是陈述：Lean 中的最终定理用的是 Mathlib 对黎曼猜想的定义，它与经典陈述等价，这一点来自对源码的阅读，标“代码审查”。第二层是末端推导：从“每个 Dirichlet 特征（本原与否）的 \(L(s,\chi)\) 在 \(\operatorname{Re}s>\tfrac12\) 上不为零”推出最终定理，本书的 comparator 运行通过，标“认证”。第三层是深部陈述本身在 Lean 内核下成立，这来自第三方对整个形式化的检查，标“第三方机器核验”。于是最终定理作为一个 Lean 定理，在机器检查一轴上取后两层中较弱的一个，是“第三方机器核验”；第一层的代码审查是对陈述的阅读，不在这条轴上。数学上的理解是另一条线：把深部陈述归结为窗口不等式的那一步有文字论证，标“文字重构”；而 Tate–Shafarevich 群的窗口界这一步还没有人追踪到代码，标“未追踪”。所以就“被人读懂的证明”而言，整条链目前的状态是“未追踪”。
+以第一条最终陈述为例，看各页的标签怎样组合。陈述本身是黎曼猜想，[[riemann-hypothesis]]一页标“猜想”。从“每个 Dirichlet \(L\) 函数在 \(\operatorname{Re}s>\tfrac12\) 上不为零”推出它的那一步，[[endgame-reduction]]给出完整的证明，标“书中给出完整证明”；从素数余项的上界推出这种非零性的单侧判据（[[one-sided-criterion]]），以及由定理 A、B、C 推出主不等式（[[main-inequality]]）与单侧界（[[one-sided-bound]]）的两页，也标这个标签。定理 A、B、C 的各页则标各自讲到的深度。一条结论用到的前置各页可以停在不同的深度；依赖图与每页的“完整前置依赖”给出这些前置。这些都与机器检查无关。
 
-再给一个具体的阅读顺序。一位熟悉复分析、想在一周内弄清猜想与这次事件的读者，可以依次读[[riemann-zeta-function]]、[[functional-equation-zeta]]、[[critical-strip-line]]、[[riemann-hypothesis]]、[[explicit-formula]]、[[rh-and-prime-error]]、[[critical-line-zeros-proportion]]，然后读核验与代码一组中的[[claimed-theorem]]、[[three-state-summary]]与[[no-human-proof]]。前七页属于第一条路径，后三页属于第二条路径。
+再给一个具体的阅读顺序。一位熟悉复分析、想在一周内弄清猜想与这条证明的读者，可以依次读[[riemann-zeta-function]]、[[functional-equation-zeta]]、[[critical-strip-line]]、[[riemann-hypothesis]]、[[explicit-formula]]、[[rh-and-prime-error]]、[[critical-line-zeros-proportion]]，然后读[[argument-architecture]]、[[one-sided-criterion]]与[[main-inequality]]。前七页属于第一条路径，后三页属于第二条路径。
 
 ## 在本问题中的作用
 
-黎曼猜想的现状正是这些标签要表达的东西。经典文献里它是公开问题；2026 年的形式化给出了一个陈述忠实、多项机器检查报告通过的 Lean 证明，但它的数学还没有经过审阅。只用“已证”或“未证”两个词无法准确描述这种局面，状态标签把“经典定理”“机器检查”“被人读懂的论证”分开记录，读者在每一页都能看到这一页的内容属于哪一种。各标签的完整定义与使用规则见[核验状态的约定](#/book/g-reading)，证明路线五步的状态见[[guide-book-plan]]。
+黎曼猜想的现状正是这些标签要表达的东西。经典文献里它是公开问题；2026 年的形式化通过了他人的机器检查，但它的数学论证尚无经同行审阅的书面证明。只用“已证”或“未证”两个词无法准确描述这种局面；状态标签把“经典结果”“猜想”与书中讲到的论证深度分开记录，读者在每一页都能看到这一页的内容属于哪一种。全书的组织见[[guide-book-plan]]。
 
 ## 出处
 
-- 状态标签的定义、强弱顺序与“取最弱”的规则：[状态标签与读法](#/statuses)。
-- 机器检查的范围与时间：MIT 的核验记录（verify-mit-sutherland）2026-11-22 16:20 UTC 的状态，逐项细节见[第三方核验](#/third-party)；末端推导的认证：[本书的 comparator 核验](#/our-check)。
-- 文字重构所依据的文本：Adriazola 的端到端重构（paper-adriazola-route）及[文献](#/papers)中“重构与导读”一组。
+- 状态标签的定义与次序：[状态标签与读法](#/statuses)。
+- 他人的机器检查：[这份形式化与社区的核验](#/book/g-claim)。
+- 讲解文本：[文献](#/papers)中讲解这份形式化的各份文本；本书照着讲的是 Liu，*The Rhythm of Primes*（paper-liu-rhythm），首读的提纲是 Rubinstein，*An outline of the shortened proof*（paper-rubinstein-outline）。
 - 阅读路径：本书的目录与[阅读路径](#/path)。

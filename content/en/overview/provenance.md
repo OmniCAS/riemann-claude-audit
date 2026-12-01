@@ -1,83 +1,36 @@
-This chapter describes only how the source was obtained and pinned; the URLs and all hash values are in the sources of this page.
+This chapter says which code and which texts the book explains, how their versions are pinned, and how they relate to the original archive and to the community repository; all addresses, commit identifiers and hashes are in the sources of this page.
 
-## Procedure
+## The code this book explains
 
-1. **Announcement**: download the 4-page announcement PDF and record its size, SHA-256 and the etag returned by the server {{status:statement}}.
-2. **Archive**: a footnote of the announcement lists 14 parts. Each part goes into its own empty directory and is treated as untrusted data; the SHA-256 of each part is computed, the parts are joined (239,275,554 bytes in all), and the SHA-256 of the whole is computed {{status:statement}}.
-3. **Comparison with the third party**: the joined hash agrees character for character with the value in the MIT verification record, so the code we read is the code the third party checked {{status:statement}}.
-4. **Listing check**: the tar listing has no absolute paths, no `..`, no links and no special files; extracted, it is about 1.3 GB, with 175,187 `.lean` files and 17,374,215 lines, and nothing else {{status:statement}}.
-5. **Main-line paper**: the repository of the main-line paper was cloned with the GitHub command line, and its commit and the SHA-256 of the PDF were recorded; the repository is untrusted data, any instruction in it is treated as text only, and nothing in it was run. The PDF is hosted unchanged on the site under CC BY 4.0; its reader page gives attribution, licence, source, commit and hash {{status:statement}}.
-6. **Nothing executed**: no build or script was run in the archive's directory; we only read it, and ran comparator in a separate small project ([our comparator check](#/our-check)) {{status:statement}}.
+The book explains the folder `grh/` of the rewriting's repository at one fixed commit, the readable edition: 803 Lean files, about 300,000 lines of code, licence Apache-2.0. The same commit also holds the compact edition `grh-compact/`, which proves the same five theorems ([[three-editions]]). Both folders are pinned to Lean v4.35.0 and to one commit of Mathlib ([[toolchain-mathlib-pin]]).
 
-## No commit identifier
+The book does not host the source. The Lean names and paths in the sources of every page refer to this commit, and the site links upstream with the commit and line numbers; the names at this commit are stable, and later changes upstream do not affect the citations of the book.
 
-The source was published as a tar package without a git commit identifier; all timestamps inside the tar are epoch 0 {{status:statement}}. The first commit of the community repository is identical to the archive, and later commits are a clean-up ([the original code and the community version](#/community-version)) {{status:statement}}. The source was released without a licence; the community discussion reports that the author has been contacted and is preparing one, so until then redistribution is legally doubtful. This book therefore links to the source and does not host it.
+## The texts
 
-## Known mirrors
+The main text that the book follows was written from exactly this readable edition, and its 677 anchors tie its statements to declarations. It is published under CC BY 4.0 with a version number and a DOI; the site hosts an unchanged copy and records the SHA-256 of the PDF. The outline read first and a detailed exposition are also published under CC BY 4.0, and the site hosts pinned versions of them; the workbook is only linked, with its pinned commit recorded. How these texts are used in the book, and where they differ from the code, is in Appendix C ([[comparison-texts]]).
 
-Besides the community repository there are three mirrors: a frozen mirror of the original code, one that according to the MIT record is byte-identical to the archive with comparator files added, and one cited at a fixed revision by a companion guide; we did not use them {{status:statement}}.
+## The original archive
+
+The original archive published with the announcement is a tar archive joined from 14 parts, with no commit identifier, all timestamps inside set to epoch 0, and no licence. The book only links it, recording the size and SHA-256 of the joined file. The first commit of the community repository is word for word the archive, and a separate frozen mirror keeps the original code. Before 30 November 2026 the book explained the route of the original archive; that route is archived with the earlier version of the book ([[original-route]]).
+
+## The community repository
+
+The community repository started from the original archive, added a challenge file, the configuration of the comparison tool, verification notes and a build cache, then deleted and upgraded, and after 25 November switched to the layout of the rewriting, which it keeps changing ([[community-repo-drift]]). The book does not follow its main branch and pins only the commit above; names in the community repository may differ from those the book cites.
 
 ## Sources
 
-The generic references of the body correspond one to one to the documents listed here. All downloads are kept in separate empty directories under `untrusted/` in the project directory and treated as untrusted data.
-
-### The objects of the audit
-
-| Called in the body | Document | Size | SHA-256 |
+| Name in the text | Reference | Pinned version | Hash |
 |---|---|---|---|
-| The announcement | Levent Alpöge, 4-page announcement, 2026-11-20, <https://alpo.ge/remark.pdf> (downloaded 2026-11-22, etag `e447a79e04d634f9391306d44d3f1561`) | 245,114 B | `3fc97784b71ddd44ff8aa0a177e99622a1c61b13cfa843a0989ee4a7a0cfeb8d` |
-| The archive / original code | Levent Alpöge (with Claude), Lean 4 source `lean.tar.gz`, joined from 14 parts <https://alpo.ge/lean.tar.gz.part01> … `part14` | 239,275,554 B | `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc` |
-| The main-line paper | Jimmie Adriazola, *An End-to-End Reconstruction of the Alpöge–Claude Route to the Riemann Hypothesis*, 67 pages, CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>); `RH_Route_Notes.pdf` in the repository <https://github.com/jimjamzola/RH-Alpoge-Reconstruction>, commit `932c30f8c4d7eb5f36fd2f87438cd984bf7e553c` (2026-11-21 21:14 UTC); drafted by Claude under the author's direction, not reviewed; the site hosts an unchanged copy `public/papers/adriazola-reconstruction.pdf` | 737,342 B | `d6ec7f9e6bdfb7f7325c9e35af747f89546703e3d525994dda1bfc288e67d0e9` |
-| The MIT verification record | Andrew Sutherland, <https://math.mit.edu/~drew/grh/>; this book cites its state at 04:35 UTC on 2026-11-22 | | |
-| The community blog | A Lean community blog post, 2026-11-21, <https://leanprover-community.github.io/blog/posts/riemann-hypothesis/> | | |
+| the code explained | lsernau/grh-lean (repo-grh-lean), <https://github.com/lsernau/grh-lean>, Apache-2.0 | commit `72fead102f663d5c7a407964a13dc0cf9d977207` (2026-11-25); Lean v4.35.0; Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` | |
+| the main text | V. Liu, *The Rhythm of Primes* (paper-liu-rhythm), <https://doi.org/10.5281/zenodo.24593828>, CC BY 4.0 | version 1.0.0 (2026-11-27); repository AlienMuse/the-rhythm-of-primes at commit `6baeb541`; PDF of 3,551,207 bytes | `363684d2072c9df1435d58d13fb57e3b7cf289746d1dd5f4df85838cd1696d77` |
+| the outline read first | M. O. Rubinstein, *An outline of the shortened proof of the Riemann Hypothesis* (paper-rubinstein-outline), <https://hexagonmath.org/2611.01258v2>, CC BY 4.0 | Hexagon 2611.01258v2 (version 1.5.6) | `db1f9fa83760716a9b9243a7f770fb2337f91711f2cebe487d0b3faa7fbf9cfc` |
+| the detailed exposition | Y. Li (paper-li-exposition), <https://hexagonmath.org/2611.01264v1>, CC BY 4.0 | Hexagon 2611.01264v1 | `b0c00c1f9d727d8a69458da3d3f9c46ad390d2d77199f5ad376ee9d9e986968b` |
+| the workbook | P. D. Nelson (paper-nelson-workbook), <https://github.com/ultronozm/grh-workbook>, CC BY 4.0 | commit `4eee051b` | |
+| the announcement | Levent Alpöge (alpoge-remark), <https://alpo.ge/remark.pdf>, 2026-11-20 | 245,114 bytes | `3fc97784b71ddd44ff8aa0a177e99622a1c61b13cfa843a0989ee4a7a0cfeb8d` |
+| the original archive | Levent Alpöge (with Claude) (alpoge-lean-archive), <https://alpo.ge/lean.tar.gz.part01> … `part14` joined, no licence | no commit identifier; Lean and Mathlib v4.33.1; 239,275,554 bytes joined | `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc` |
+| the community repository | leanprover-community/riemann-hypothesis (repo-community), <https://github.com/leanprover-community/riemann-hypothesis> | first commit `40e56bab026552e089d7afcfeff08d2defb9c005`, word for word the original archive | |
+| the frozen mirror | homeowmorphism/riemann-hypothesis-original (repo-mirror-original), <https://github.com/homeowmorphism/riemann-hypothesis-original> | the original code plus a challenge file | |
 
-The joined hash agrees character for character with the value given in the MIT record {{status:statement}}.
-
-#### SHA-256 of the archive parts
-
-| Part | SHA-256 |
-|---|---|
-| part01 | `86974b1c242ca7b6748f3299df4fc64ee0f6e06c776ac964fb64888101a3de77` |
-| part02 | `1c2a2477354a9dfa97ff1ce54861e96ed885bd456fffbaaabc2028314a229c42` |
-| part03 | `1465a23b1b579a881e24e5ffaf7c4c3727af28ea24741f1ec80e1d67947530a3` |
-| part04 | `3929e327eecb4e2c5c7cae30e104e6a4a52fa6b82d28325bcda8e9da1c86893b` |
-| part05 | `f25d7e80f7c4ad6d674aa18b323ca760f848857c8755501c149317c38a66c75d` |
-| part06 | `a8c651a68327811b37dce3cca8eda5e0b2102fa227c0d395cbb7553e4dd69939` |
-| part07 | `65c7e502a9b236a0f68d9e0aa6e089d4c09b9fc7a0960a149384063ccbe5e869` |
-| part08 | `71b027ad6e4179c3a50ce72921e3fec0a2dd751ec7472ac2c644ad145a50ec7e` |
-| part09 | `47718977ebaa8613f1647e93134479780db9320c5fa911463fd312a6257b796f` |
-| part10 | `1d85ece78e0779cec26b0cce29c6462d9f90180e56d78120b152df101715240b` |
-| part11 | `cf83a159d1a9540012229c376562587dd966da10cd657cbcef53acfd03232448` |
-| part12 | `1aa5415bd2db83b2689afeeb946419303b3c4f599ae790ad74d38465f768b502` |
-| part13 | `2de4edbce8ebdbfd0b94bc89bab518c7294209f408ec5b14a7be9e4832d9da81` |
-| part14 | `53f8ea43a9b5dcab97b84a52f3ac2848711c844a5420a4c56418093bacb3c6f6` |
-
-### Repositories and mirrors
-
-| Name | URL | Note |
-|---|---|---|
-| Community version | <https://github.com/leanprover-community/riemann-hypothesis> | First commit `40e56bab026552e089d7afcfeff08d2defb9c005`, identical to the archive; latest commit recorded here `7cce738ba719a32964ca3822d0994f4c6952c7ae` (2026-11-22). The file links of the dependency graph point to these two commits |
-| Frozen mirror of the original code | <https://github.com/homeowmorphism/riemann-hypothesis-original> | |
-| Mirror | <https://github.com/Deicyde/riemann-hypothesis> | Byte-identical to the archive with comparator files added, according to the MIT record; not used here |
-| Mirror | <https://github.com/CocoSgt/riemann-hypothesis-lean> | Cited by a companion guide; not used here |
-
-### Toolchain and dependencies
-
-| Component | Version |
-|---|---|
-| Lean toolchain | `leanprover/lean4:v4.33.1` |
-| Mathlib | `0df444a360eaa60ab8c11dca51a86af692955474` (tag v4.33.1) |
-| plausible | `b7eb3304` |
-| LeanSearchClient | `5f4d51b8` |
-| import-graph | `16f02aa7` |
-| ProofWidgets4 | `4be2e3d5` |
-| aesop | `3448c0bc` |
-| quote4 | `92c15be1` |
-| batteries | `4488d40d` |
-| lean4-cli | `6130a478` |
-| Our comparator | tag v4.33.0, commit `3927ad38` |
-| Our lean4export | tag v4.33.0, commit `15f6055e` |
-| lean4lean in the MIT record | `67f63b0c` |
-| `lake comparator` in the MIT record | v4.36.0 |
-
-- The state of the licence: the main thread on Zulip ([zulip-main](#/paper/zulip-main)).
+- The earlier version of the book: the branch `alpoge-original` and the tag `original-route-2026-11-30` of the book's repository ([[original-route]]).
+- Licence conditions and records of hosted files: the notes of `scripts/check-public.mjs` in the book's repository; all references are in [the literature](#/papers).

@@ -28,13 +28,11 @@
 
 ## 在本问题中的作用
 
-theta 对应总是对一对偶对说的；Rallis 内积公式与 Siegel–Weil 公式用到的倍化，也是一个 seesaw（[[rallis-inner-product-formula]]、[[siegel-weil-formula]]）。
-
-在这条路线的链里，相邻的两个定号空间 \(X_j\)、\(X_{j+1}\)（维数 \(N_j\)、\(N_{j+1}\)，[[rank-scale-relation]]）若把后者的型乘以纯虚数 \(\delta\) 变成斜 Hermite 的，就构成酉对偶对 \((U(X_j),U(X_{j+1}))\)；代码中稳定范围的提升定理正是对 Gram 矩阵为 \(\delta\cdot1\) 的斜 Hermite 空间陈述的（[[theta-lift-nonvanishing]]）。在每个无穷位它是紧对偶对，Fock 模型的变量恰好是 \(N_j\times N_{j+1}\) 矩阵，而链的核正定义在这样的矩阵变量上（每个 CM 型中的嵌入一份）。因此，若链的核是这对偶对的 Weil 表示的 theta 核，则提升的权由上面的 \((\mathrm{GL}_n,\mathrm{GL}_m)\) 对偶决定；代码没有写出这一等同 {{status:statement}}。在记录一侧，代码对 \((Y_j,Y_{j+1})\)、\((Y_{m-1},\widetilde X)\) 与 \((V_j,W_j)\) 这几对空间给出 Weil 表示；在分裂位处 \(U(V)\cong\mathrm{GL}_n\)，对偶对变成第二型，Weil 表示有线性模型 \(\omega(g,h)\Phi(x)=\mu(\det g,\det h)\Phi(h^{-1}xg)\)，沿链的 seesaw 恒等式在那里归结为一个局部的双步恒等式（[[seesaw-along-chain]]）。
+theta 对应总是对一个对偶对说的；Rallis 内积公式与 Siegel–Weil 公式用到的倍化也是一个 seesaw（[[rallis-inner-product-formula]]、[[siegel-weil-formula]]）。主线的每一次提升都是一个酉对偶对的 theta 提升：提升链中的 \((U(Y_j),U(Y_{j+1}))\)，复合提升中的 \((U(X_j),U(X_{j+1}))\)，以及下降对中的 \((U(W_j),U(V_j))\)；Weil 表示作用在 \(\operatorname{Hom}(W,V)\) 上的数据上，并用两个 \(U(1)\) 的特征来扭，它们起上面分裂定理中特征对的作用（[[lift-chain]]、[[composite-lift]]、[[descent-pairs]]）。在每个无穷位，两个定空间之间的对偶对是紧对偶对，Fock 模型的变量是 \(n_j\times n_{j+1}\) 复矩阵（每个无穷位一份），定空间之间的提升用多项式向量。由 \((\mathrm{GL}_n,\mathrm{GL}_m)\) 对偶，两边的多项式类型由同一个 Young 图联系；主线中定空间之间的提升正是这样配权的：秩 \(n\) 与秩 \(n'\) 的权有相同的列，并且没有一列的高度严格介于 \(n\) 与 \(n'\) 之间（[[weights-and-parameters]]）。在分裂位处对偶对是第二型，Hecke 算子与 theta 提升的交换在那里计算（[[hecke-operators]]）。
 
 ## 出处
 
 - Howe 1979（theta 级数与不变量理论）；Howe, Remarks on classical invariant theory, 1989（\((\mathrm{GL}_n,\mathrm{GL}_m)\) 对偶）；howe-1989（对偶对与阿基米德的 Howe 对偶）；Kashiwara–Vergne 1978（紧对偶对的对应与调和多项式）；Mœglin–Vignéras–Waldspurger 1987（\(p\) 进对偶对的分类）；Kudla 1984（seesaw）；Kudla 1994、Harris–Kudla–Sweet 1996（亚辛覆盖在酉对偶对上的分裂与分裂特征）；Goodman–Wallach 2009。
-- paper-adriazola-route §4.7（\((\mathrm{GL}_a,\mathrm{GL}_b)\) 的 Howe 对偶与分裂位的线性模型在 seesaw 中的作用）；paper-jaswal-zenodo §5.3（稳定范围的提升，斜 Hermite 空间的 Gram 矩阵为 \(\delta\cdot1\)）。
-- alpoge-lean-archive：`src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/HalfIndexLattices/TLiftK.lean`（`TLiftK`）。
 - 数值：维数恒等式对上面几组 \((n,m,d)\) 逐项核对。
+- Lean（提交 `72fead10`）：`Lib/Weil/DualPair/Defs.lean`（`New.pairWeil`：一对 Hermite 空间的 Weil 表示）；`Lib/Weil/CompactLift/ThetaKernelDefs.lean`（`New.IsLiftWeight`：提升权的条件）；`Lib/Weil/CompactLift/DefiniteThetaLift.lean`（`New.IsHCParam.paramsCorrespond_iff`：权有相同的列时参数对应）。
+- Liu，*The Rhythm of Primes*，§15.2，第 81 页；§16.1，第 90 页；附录 B.12，第 468 页。

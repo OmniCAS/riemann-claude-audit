@@ -1,42 +1,36 @@
 ## Content
 
-A methodological article published eight days before the announcement proposed four questions to be answered, in order, about any claim that “the proof is checked in Lean”. They later became the checklist used by the public and by journalists to test this development.
+A methodological article published eight days before the announcement proposed, for any claim that "the proof is checked in Lean", four questions to be answered in order. They later became the common checklist in discussions of this formalisation.
 
 1. **The statement question**: does the Lean statement match the informal one? Only a person can answer this: read the type of the final theorem and the definitions it uses, and make sure that no name has been swapped, no extra hypothesis added and no conventional value touched ([[statement-faithfulness]]).
 2. **The compilation question**: does the code compile? That is, does the build finish without errors, and does `#print axioms` list only the standard axioms ([[standard-axioms]])?
-3. **The what-is-proved question**: does the code prove the stated theorem? Untrusted code can use metaprogramming, redefinitions or rewritten notation so that the theorem that compiles differs from the statement one sees. The tool named in the article is `lake comparator`: write the statement in a trusted file that imports only Mathlib, and compare the solution with it verbatim ([[comparator-tool]]).
-4. **The kernel question**: does the proof exploit a bug in the official kernel? The tool is the comparator's paranoid mode: check with several independently implemented kernels, at least one of which has a formal correctness proof down to the level of machine code.
+3. **The what-is-proved question**: does the code prove the stated theorem? Untrusted code can use metaprogramming, redefinitions or rewritten notation so that the theorem that compiles differs from the statement one sees. The tool named in the article is the comparison tool `lake comparator`: write the statement in a trusted file that imports only Mathlib, and compare the solution with it, theorem by theorem.
+4. **The kernel question**: does the proof exploit a bug in the official kernel? The tool is the `--paranoid` mode of the comparison tool: check with several independently implemented kernels, at least one of which has a correctness proof down to the level of machine code.
 
-The order matters. A positive answer to the second question does not answer the third: a successful build shows that some theorems were proved, not which sentence was proved. A positive answer to the third does not answer the first: the comparator guarantees only that the solution proves the statements of the challenge, and whether the challenge says the intended mathematics must still be read by a person. All four questions ask whether a formal proof is correct; none asks whether the mathematics has been understood by anyone.
+The order matters. A positive answer to the second question does not answer the third: a successful build shows that some theorems were proved, not which sentence was proved. A positive answer to the third does not answer the first: the comparison tool guarantees only that the solution proves the statements of the challenge file, and whether the challenge says the intended mathematics must still be read by a person. All four questions ask whether a formal proof is correct; none asks whether the mathematics has been understood by anyone ([[no-human-proof]]).
 
 ## Example
 
-The four questions applied to this development, according to the verification records and our own reading, as of 2026-11-22:
+For the readable edition explained in this book, the table says which record answers which question; the details of the records are in [[community-checks]].
 
-| Question | What was done | State |
+| Question | What to read or run | Records |
 |---|---|---|
-| 1 statement | the five final statements use only Mathlib's definitions, have been read one by one, and are equivalent to the classical RH and Dirichlet GRH; the equivalence of the primitive-character statement with an independently written GRH statement has a machine proof | human reading (the community's verification notes, the verification record, this book); the equivalence is a third-party machine proof |
-| 2 compilation | all 175,187 modules compile without errors; `#print axioms` for the five theorems lists only the three standard axioms | third-party, reported by many |
-| 3 what is proved | the `--compare` of con-leche and con-ron passed; the statement comparison and axiom check of `lake comparator` passed in one run | third-party; the kernel stage of `lake comparator` is still running |
-| 4 kernel | the full export was accepted by independent kernels such as nanoda, con-leche and con-ron, and a reduced export by con-agua; the official kernel's per-module replay passed throughout | third-party; the official default and paranoid kernels on the full export are still running |
+| 1 statement | the four definitions of `Statements.lean`, the five types of `Main.lean` and the Mathlib definitions they use | human reading: [the five final statements](#/book/s-statements); the machine proof that (S4) is equivalent to an independently written GRH statement of another library was made for the same text in the original archive |
+| 2 compilation | build with the pinned Lean and Mathlib; `#print axioms` | the README of the readable edition (the authors' own report); the MIT record (a build, and a per-module replay of all 803 modules); Appendix E of the main text (the author's own report); for the compact edition only, the Waterloo record of 26 November (all 794 modules compiled, three axioms) |
+| 3 what is proved | `Challenge.lean` and `comparator.json` | the README of the readable edition (the authors' own report: the comparison tool accepts the proofs, with a stand-in for the sandbox) |
+| 4 kernel | `--paranoid` or independent checkers | the README of the readable edition (the authors' own report: nanoda, con-leche, con-ron accept the export); the MIT record: in `--paranoid`, lean4lean peaks at 332 GB of memory, and for the readable edition this step did not finish on a 128 GB machine; for the compact edition only, the Waterloo record of 26 November (794 of 794 modules replayed; `comparator --paranoid` accepted by six kernels, run without the sandbox) |
 
-This book has answered the four questions only for the endgame: the first by reading the challenge file, the second and third by our comparator run; that run did not enable a second kernel, so the fourth is answered only by Lean's default kernel ([[endgame-reduction]]).
-
-On the night of the announcement the view in the discussion was that the first, second and fourth questions were settled and that the third awaited the comparator; by 22 November the third had been answered by comparisons in two independent implementations, and only `lake comparator`, which packages everything into one command, had not finished.
+For the original archive, by 22 November 2026 there were records of the build, the axioms and several independent checkers, the third question had been answered by statement comparisons in two independent implementations, and only `lake comparator`, which packages everything into one command, had not finished ([[community-checks]]).
 
 ## Role in this problem
 
-The four questions are the common frame for discussing this development. The joint statement reports the checks question by question, and whether, “since the four questions are the gold standard”, the statement should have waited for `lake comparator` to finish became a debate ([[joint-statement]]). The book's status labels correspond to the four questions as follows: the first is our code review, the second to fourth are third-party checks, and we have certified only the endgame ourselves; the question outside the four, whether the argument has a readable written proof, is recorded on the other axis ([[three-state-summary]]).
-
-## Common pitfalls
-
-- **Thinking a successful build answers the what-is-proved question.** A build shows that some theorems were proved; whether the one proved is the intended sentence needs a statement comparison.
-- **Thinking that passing all four questions means the mathematics is understood.** The four questions concern only the formal proof; there is still no complete written proof reviewed by a person ([[no-human-proof]]).
-- **Thinking the fourth question requires the official kernel to be bug-free.** It requires that the proof does not exploit a bug; acceptance by several independent kernels is evidence of that.
+The four questions are the common frame for discussing this formalisation, and the checks of the original archive were reported question by question. This book answers the machine part of none of the questions and cites other people's records instead ([[community-checks]]); the half of the first question that asks whether the statements say the intended mathematics is read out statement by statement in the chapter [the five final statements](#/book/s-statements).
 
 ## Sources
 
-- The methodological article: blog-xena-checked-in-lean (2026-11-12).
-- The state of the four questions on 11-20: zm-buzzard-q-status (2026-11-20 23:25 UTC); zm-buzzard-await (2026-11-20 18:44 UTC).
-- The results for each question: the MIT verification record (verify-mit-sutherland), its state of 2026-11-22 16:20 UTC; the community's verification notes (repo-community-notes); repo-community-issue34 (machine proof of the equivalence with an independent GRH statement); verify-tezewski-checkers, verify-sbp-con-ron.
-- Our check: this repository's `lean/comparator/endgame.json` (`enable_nanoda: false`), `lean/comparator/endgame-axioms.txt`.
+- The methodological article: Buzzard, blog-xena-checked-in-lean (2026-11-12).
+- The four questions on the original archive: on the night of the announcement the discussion held the first, second and fourth settled and the third awaiting the comparison tool, see zm-buzzard-q-status (2026-11-20 23:25 UTC) and zm-buzzard-await (2026-11-20 18:44 UTC); the joint statement of 21 November reported question by question, see blog-lean-joint-statement; on the debate over whether it should have waited for `lake comparator`, see zm-brasca-gold-standard, zm-breitner-best-abilities, zm-sutherland-cultural; the state on 22 November, see verify-mit-sutherland.
+- Checks of the readable edition: repo-grh-lean (`grh/README.md`, `grh/Challenge.lean`, `grh/comparator.json`, commit `72fead10`); verify-mit-shortgrh (the state read by this project on 2026-11-30); Liu, *The Rhythm of Primes*, Appendix E (pages 490–491).
+- Checks of the compact edition only (rows 2 and 4 of the table): verify-rubinstein-compact (Waterloo, last updated 2026-11-26 05:36 UTC, the state read by this project on 2026-11-30).
+- The independent GRH statement and the proof of equivalence: repo-formal-conjectures-grh, repo-community-issue34.
+- Several independent kernels: blog-demoura-verified-kernels.

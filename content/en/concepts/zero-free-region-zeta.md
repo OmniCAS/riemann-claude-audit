@@ -38,10 +38,11 @@ At height \(t=10^{12}\), the two denominators are about \(27.63\) and \(13.63\),
 
 ## Role in this problem
 
-When the zero sum in the [[explicit-formula|explicit formula]] is truncated, a zero-free region bounds the real parts of the zeros that occur. This is an input to estimates for the error in the prime number theorem. The next section counts zeros in regions that may contain them. The [[endgame-reduction|right-half-plane goal]] of [the proof route](#/book/part-statement) is to exclude zeros from all of \(\operatorname{Re}s>1/2\). The [[windowed-landau-criterion|window criterion]] reduces that problem to a bound for smoothed prime sums.
+When the zero sum in the [[explicit-formula|explicit formula]] is truncated, a zero-free region bounds the real parts of the zeros that occur; this is how the error term of the prime number theorem is obtained. The main line uses the method, not the result for \(\zeta\): the same trigonometric inequality, applied to \(L(\sigma,\mathbf 1)^3L(\sigma+it,\chi)^4L(\sigma+2it,\chi^2)\) for a Dirichlet character \(\chi\) of fixed modulus, gives a crude region for large \(l\): \(L(s,\chi)\), with the pole removed, has no zero with \(\operatorname{Re}s\ge1-l^{-25}\), \(|s|\le e^l\), and its logarithmic derivative is at most \(2l^{25}\) there ([[zero-free-region-dirichlet]]). This region yields the prime number theorem for the prime remainder at the second cut-off \(x_1\) ([[one-sided-bound]], Theorem 4). It is far from excluding zeros in a fixed half-plane \(\operatorname{Re}s>\beta\), which the [[one-sided-criterion]] does by other means.
 
 ## Sources
 
 - de la Vallée Poussin 1899 and Davenport 2000 for the classical region and trigonometric-polynomial argument.
 - Korobov 1958 and Vinogradov 1958 for the wider zero-free region.
 - Ford 2002, *Zero-free regions for the Riemann zeta function*, for the quantitative argument from growth estimates in the strip.
+- Lean, commit `72fead10`: `New.eventually_norm_logDeriv_entireL_le` in `Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean` (the crude region from the trigonometric inequality); it is used in `New.eventually_abs_primeRemainder_le` in `New/Reduction/Zeros/PrimeNumberTheorem.lean`.

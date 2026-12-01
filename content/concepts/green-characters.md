@@ -1,39 +1,41 @@
 ## 陈述
 
-这一束是有限群与紧群的七条：度为零的 Brauer 诱导、有限一般线性群的尖表示与 mirabolic 子群、Green 对尖表示的参数化及其级数、特征 \(p\) 中最低 alcove 的诱导模，以及 Weyl 的分支律（[[depth-zero-supercuspidals]]、[[weyl-character-branching]]）。记 \(G_d=\mathrm{GL}_d(\mathbb F_q)\)，\(\mathbb F_{q^d}^\times\) 的特征 \(\theta\) 称为**正则的**，如果 \(\theta,\theta^q,\dots,\theta^{q^{d-1}}\) 两两不同。
+设 \(\mathbb k\) 是有 \(q\) 个元素的有限域，\(\bar{\mathbb k}\) 是它的代数闭包，\(T\colon\bar{\mathbb k}^\times\to\mathbb C^\times\) 是一个单射的乘法特征。对 \(\mathbb k\) 的有限扩张 \(\mathbb F_{q^d}\)，\(T\) 给出同构 \(x\mapsto\theta_x\)，从 \(\mathbb F_{q^d}^\times\) 到它的特征群。\(\theta\) 称为**正则的**，如果 \(\theta,\theta^q,\dots,\theta^{q^{d-1}}\) 两两不同；\(\theta_x\) 正则当且仅当 \(x\) 生成 \(\mathbb F_{q^d}\)，即 \(x\) 的极小多项式 \(P\) 的次数是 \(d\)。
 
-| 条目 | 代码中的陈述 | 进入路线 | 判定 | 状态 |
-|---|---|---|---|---|
-| L99 度为零的 Brauer 诱导 | 有限群 \(G\) 的表示 \(\rho\)：\(\chi_\rho-\dim\rho=\sum_ic_i\bigl(\operatorname{Ind}_{H_i}^G\chi_i-\operatorname{Ind}_{H_i}^G\mathbf 1\bigr)\)，\(c_i\in\mathbb Z\)，\(\chi_i\) 为子群 \(H_i\) 的一维特征 | B1；L85（被丢弃） | 忠实 | {{status:classical}} |
-| L100 尖表示与 mirabolic 子群 | \(G_d\) 有尖表示，且尖表示在 mirabolic 子群上的限制同构于由非退化特征诱导的 Gelfand–Graev 表示 | B8 | 忠实 | {{status:classical}} |
-| L101 Green 参数化 | 对素数 \(q\)：正则特征的 Frobenius 轨道与 \(G_d\) 的尖表示一一对应（组装中的陈述 (G)） | B7 | 特殊情形（\(q\) 为素数） | {{status:classical}} |
-| L102 Green 正则特征 | 对素数 \(q\)：存在 \(\theta\mapsto\tau_\theta\)，正则 \(\theta\) 给出尖特征标，\(\tau_\theta(1)=\prod_{i=1}^{d-1}(q^i-1)\)，在特征多项式不可约、有根 \(z\) 的元素上 \(\tau_\theta=(-1)^{d-1}\sum_{i<d}\theta(z^{q^i})\)；\(\tau_\theta=\tau_{\theta'}\) 当且仅当 \(\theta'=\theta^{q^i}\)；每个尖特征标都是某个 \(\tau_\theta\) | B1、B7 | 特殊情形（\(q\) 为素数） | {{status:classical}} |
-| L103 Green 级数 | 对素数 \(q\) 与 \(N\)：存在以 \(\mathbb F_q[X]\) 的多项式为指标、满足 Green 级数关系的一族类函数 | B8、B9 | 特殊情形（\(q\) 为素数） | {{status:classical}} |
-| L104 最低 alcove 中的诱导模 | \(k\) 特征 \(p\)，\(\lambda\) 为 \(\mathrm{GL}_N\) 的支配权，满足 \(\lambda_i-\lambda_j+j-i\le p\)（\(i<j\)）：诱导模 \(\nabla(\lambda)\) 非零且单 | B9 | 忠实 | {{status:classical}} |
-| L105 Weyl 分支律 | \(N=n+1\)：\(\mathrm{GL}_N(\mathbb C)\) 的不可约表示 \(V_\lambda\) 限制到 \(\mathrm{GL}_n(\mathbb C)\)（以及 \(\mathrm U(n)\)）上是 \(\bigoplus V_\mu\)，\(\mu\) 取遍与 \(\lambda\) 交错的 \(\lambda_1\ge\mu_1\ge\lambda_2\ge\cdots\ge\mu_n\ge\lambda_N\)，各一次 | B8 | 忠实 | {{status:classical}} |
+**定义**。度为 \(r\) 的**标签**（label）是 \(\mathbb k[X]\) 中首一、无平方因子、常数项不为零的 \(r\) 次多项式 \(c\)。对 \(d\) 次首一不可约的 \(P\neq X\)，\(\tau_P\) 是 \(\mathrm{GL}_d(\mathbb k)\) 的由正则特征 \(\theta_x\)（\(x\) 是 \(P\) 的一个根）给出的 Green 尖特征；在特征多项式不可约、有根 \(z\in\mathbb F_{q^d}\) 的元素 \(g\) 上，
+\[
+\tau_P(g)=(-1)^{d-1}\sum_{i=0}^{d-1}\theta_x\bigl(z^{q^i}\bigr),\qquad \tau_P(1)=\prod_{i=1}^{d-1}(q^i-1).
+\]
+对标签 \(c=P_1\cdots P_s\)，\(\Xi_c\) 是 \(\tau_{P_1},\dots,\tau_{P_s}\) 的抛物诱导乘积，是 \(\mathrm{GL}_r(\mathbb k)\) 上的类函数；\(e_c\in\mathbb C[\mathrm{GL}_r(\mathbb k)]\) 是由 \(\Xi_c\) 按通常的公式 \(e_c=\tfrac{\Xi_c(1)}{|\mathrm{GL}_r(\mathbb k)|}\sum_g\overline{\Xi_c(g)}\,g\) 构成的元素。乘法特征 \(\chi\) 由 \(\mathbb k^\times\) 中的一个元素 \(x_\chi\) 命名，即 \(\chi=\theta_{x_\chi}|_{\mathbb k^\times}\)。
 
-### 与原陈述的差别
+定理（Green）。(a) 每个 \(\tau_P\) 是尖的不可约特征，只依赖于 \(P\)，不依赖于根的选取；\(\Xi_c\)（\(c\) 取遍度为 \(r\) 的标签）是 \(\mathrm{GL}_r(\mathbb k)\) 的两两不同的不可约特征，关于类函数的内积标准正交。
 
-Green 的三条只对素数 \(q\)（即素域 \(\mathbb F_p\)）形式化；Green 的参数化及其级数对一切有限域成立，所以是特殊情形。路线只在素域上用到它们：深度零的 \(p\) 进表示的约化是 \(\mathrm{GL}_d(\mathbb F_p)\)，因为路线的好表示只在 \(E_w\cong\mathbb Q_p\) 处出现（[[partial-llc]]）。L99 是 Brauer 诱导定理的度为零的推论；L100 是 Gelfand–Graev 表示的经典性质；L104 是最低 alcove 闭包内诱导模为单的经典结论；L105 是 Weyl 的交错律。
+(b) 诸 \(e_c\) 是两两正交的中心幂等元；对一族有限域 \(\mathbb k_w\) 与每个域上的一个标签 \(c_w\)，张量积 \(\bigotimes_we_{c_w}\) 是 \(\prod_w\mathrm{GL}_r(\mathbb k_w)\) 的群代数中两两正交的中心幂等元。
+
+(c) \(\Xi_c\cdot(\chi\circ\det)=\Xi_{c'}\)，其中 \(c'\) 的根是 \(c\) 的根乘以 \(x_\chi\)。
+
+(d) 设 \(l\in\mathbb k^r\) 非零，\(x_\chi\) 不是 \(c\) 的根。则 \(e_c\) 消灭 \(\sum_h\chi(\det h)^{-1}h\)，和取遍形如 \(h=1+ul^{\mathsf T}\)（\(u\in\mathbb k^r\)）的可逆矩阵。
+
+(e) \(\operatorname{Re}\Xi_c(1)\ge0\)，并且 \(|\Xi_c(1)|^2/|\mathrm{GL}_r(\mathbb k)|\ge(1-r/q)/q^r\)。
+
+这是 Green 对 \(\mathrm{GL}_r(\mathbb k)\) 的特征理论中只涉及尖特征及其在无平方因子多项式上的乘积的部分：经典定理给出全部不可约特征（由 \(\mathbb k[X]\) 上的分拆值函数编号），这里只用标签给出的那些。
+
+## 证明
+
+(a) 是 Green 的定理：\(\tau_P\) 由从 Coxeter 环面诱导的特征与 Steinberg 特征得到，内积在 Hall 代数中计算，乘积 \(\Xi_c\) 的正交性来自各因子两两不同。(b) 是 (a) 与特征标的正交关系的推论：不可约特征 \(\chi\) 的元素 \(\tfrac{\chi(1)}{|G|}\sum_g\overline{\chi(g)}g\) 是中心幂等元，不同的不可约特征给出的两两正交；直积群上的张量积同理。(c)：\(\chi\circ\det\) 在 Coxeter 环面上是 \(\chi\circ N_{\mathbb F_{q^d}/\mathbb k}=\theta_{x_\chi}\circ N\)，乘以它就是把正则特征 \(\theta_x\) 换成 \(\theta_{x_\chi x}\)。(d)：这些 \(h\) 的和张成从逐点固定超平面 \(\ker l\) 的群诱导的表示，取特征 \(\chi\circ\det\)（\(\det h\) 就是 \(h\) 在 \(\mathbb k^r/\ker l\) 上的作用），它的不可约成分的标签都以 \(x_\chi\) 为根，所以与 \(e_c\) 正交。(e) 来自 \(\tau_P(1)\) 的公式与抛物诱导的次数。完整的证明见出处。∎
 
 ## 例子
 
-Green（L102）在 \(d=2\)：尖表示的维数是 \(q-1\)；正则特征有 \((q^2-1)-(q-1)=q^2-q\) 个，按 \(\theta\sim\theta^q\) 成对，所以 \(G_2\) 有 \((q^2-q)/2\) 个尖表示。\(q=2\) 时 \(G_2=\mathrm{GL}_2(\mathbb F_2)\cong S_3\)，只有一个尖表示，维数 \(1\)：它是符号特征。验证特征标公式：三阶元的特征多项式 \(x^2+x+1\) 不可约，根 \(z\in\mathbb F_4\) 是三次本原单位根；\(\theta\) 是 \(\mathbb F_4^\times\) 的三阶特征，\(\tau_\theta=-(\theta(z)+\theta(z^2))=-(\omega+\omega^2)=1\)，正是三轮换的符号。
+\(d=2\)：尖表示的维数是 \(q-1\)；正则特征有 \((q^2-1)-(q-1)=q^2-q\) 个，按 \(\theta\sim\theta^q\) 成对，所以 \(\mathrm{GL}_2(\mathbb F_q)\) 有 \((q^2-q)/2\) 个尖表示。\(q=2\) 时 \(\mathrm{GL}_2(\mathbb F_2)\cong S_3\)，只有一个尖表示，维数 \(1\)：它是符号特征。验证特征标公式：三阶元的特征多项式 \(x^2+x+1\) 不可约，根 \(z\in\mathbb F_4\) 是三次本原单位根；\(\theta\) 是 \(\mathbb F_4^\times\) 的三阶特征，\(\tau=-(\theta(z)+\theta(z^2))=-(\omega+\omega^2)=1\)，正是三轮换的符号。\(\mathbb F_2\) 上度为 \(2\) 的标签只有 \(X^2+X+1\)，因为 \(X+1\) 是唯一常数项非零的一次多项式，而 \((X+1)^2\) 有平方因子。
 
-Weyl 分支律（L105）在 \(\lambda=(2,1,0)\)：交错的 \(\mu\) 是 \((2,1),(2,0),(1,1),(1,0)\)，维数 \(2+3+1+2=8=\dim V_{(2,1,0)}\)（\(\mathrm{GL}_3\) 的伴随表示）。
+\(q=3\)、\(r=2\)。度为 \(2\) 的标签有四个：\((X-1)(X+1)=X^2-1\)，以及三个不可约的 \(X^2+1\)、\(X^2+X+2\)、\(X^2+2X+2\)。第一个给出主序列 \(\operatorname{Ind}_B^G(\theta_1\otimes\theta_{-1})\)，维数 \(q+1=4\)；后三个给出尖表示，维数 \(q-1=2\)。\(|\mathrm{GL}_2(\mathbb F_3)|=48\)，(e) 的下界是 \((1-\tfrac23)/9=\tfrac1{27}\)，而 \(2^2/48=\tfrac1{12}\)、\(4^2/48=\tfrac13\) 都不小于它。\(X^2+X+2\) 与 \(X^2+2X+2\) 的根是 \(\mathbb F_9^\times\) 的 \(8\) 阶元（例如 \(1\pm i\)，\(i^2=-1\)），即本原多项式；\(X^2+1\) 的根 \(\pm i\) 只有 \(4\) 阶。取 \(\chi\) 为 \(\mathbb F_3^\times\) 的符号特征，\(x_\chi=-1\)：由 (c)，乘以 \(\chi\circ\det\) 把 \(X^2+X+2\) 换成根乘以 \(-1\) 的 \(X^2+2X+2\)，而 \(X^2+1\) 与 \(X^2-1\) 不变。
 
 ## 在本问题中的作用
 
-Green 的参数化是路线组装中的陈述 (G)：最终蕴含的消费引理正是从酉群假设束 \(P\) 中的 L102 得到 (G)（[[statement-g-green]]、[[open-literature-statements]]）。它也给出 \((\mathrm{LLC}^{-})\) 的深度零型律（[[partial-llc]]）。L99、L102 在局部表示论束 B1 中，L101、L102 在酉群假设束 B7 中，L100、L103、L105 在 theta 局部输入束 B8 中，L103、L104 在算术几何束 B9 中。七条都在代码中无条件地证明，不用 \(O\)（[[literature-module]]）{{status:statement}}。
+主线在选定位上用这些特征来取出目标形式（[[labels-good-forms]]）。在 \(p_0\)、\(p_1\) 之上的每个选定位 \(w\)，层是主同余子群，它的商是 \(\mathrm{GL}_r(\mathbb k_w)\)；一族标签称为好的，如果没有标签以 \(q_2\) 次单位根为根，并且在 \(p_0\) 与 \(p_1\) 之上各至少有一个本原标签。由 (b)，好族的幂等元 \(\bigotimes_we_{c_w}\) 之和 \(e_0\) 是中心投影，它在主层形式上的像就是目标形式（[[target-forms]]）。(d) 用于伪提升的周期（[[false-lifts]]），(e) 用于定理 B 主项中“坏份额”的估计（[[energy-estimate]]），(b) 中幂等元的正交性用于链的范数与分母的界（[[chain-norm-factorisation]]、[[denominator-bound]]），中心投影也用于把 Galois 表示与标签对齐（[[lift-settings]]）。Hall 代数中尖类函数的计算另外用于 Hecke 算子初等因子的缺陷计数（[[defect-count]]）。
 
 ## 出处
 
-- Brauer 1947；Serre 1977（Brauer 定理及其推论）；Gelfand–Graev 1962；Green 1955（有限一般线性群的特征标）；Jantzen 2003（代数群的表示，最低 alcove）；Weyl 1939（分支律）；Fulton–Harris 1991（分支律的例子）。
-- alpoge-lean-archive，文献模块（`src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean`）；陈述在 `src/Development/AbelianVarietyTheory/PublishedTheorems/` 下：
-  - L99 `brauer_degree_zero_of_literature`；`GlobalTheory.Published.BrauerDegreeZero`（`GaloisCohomology₂/BrauerDegreeZero.lean`）。
-  - L100 `cuspidal_mirabolic_of_literature`；`GlobalTheory.Published.CuspidalMirabolic := CuspidalExists ∧ CuspidalRestrictsToInduced`（`PublishedFoundations/BlockTriangularOfSubOne.lean`）。
-  - L101 `green_cuspidal_of_literature`；`GlobalTheory.Published.GreenCuspidal := GlobalTheory.GLq.Green`（`GaloisCohomology₂/GreenCuspidalIff.lean`）。
-  - L102 `green_regular_characters_of_literature`；`GlobalTheory.Published.GreenRegularCharacters`（`GaloisCohomology₂/GreenRegularCharacters.lean`）；消费引理中 `GlobalTheory.GreenBridge.green_of_regular P.greenRegularCharacters`。
-  - L103 `green_series_st_of_literature`，由 Green 参数化推出；`GlobalTheory.Published.GreenSeriesSt`（`PublishedFoundations/GreenSeriesSt.lean`）。
-  - L104 `induced_simple_lowest_alcove_of_literature`；`GlobalTheory.Published.InducedSimpleLowestAlcove`（`GlobalTheta/WeylDualWeylLatticesAgreeOfLowestAlcove.lean`）。
-  - L105 `weyl_branching_of_literature`；`GlobalTheory.Published.WeylBranching`（`PublishedFoundations/FiniteIntertwining.lean`）。
+- Green 1955（有限一般线性群的特征标）；Springer 1974；Carter 1985（有限 Lie 型群）；Serre 1977（特征标的正交关系与中心幂等元）。
+- Lean（提交 `72fead10`）：`Lib/LocalGL/Green/TauFunctions.lean`（`New.greenTau`、`New.labelChar`、`New.IsLabel`、`New.charName`、`New.rankInner_greenTau`、`New.labelChar_degree_bounds`）；`Lib/LocalGL/Green/LabelCharacters.lean`（`New.IsLabel.isIrreducibleChar_labelChar`、`New.labelIdem_orthogonal`、`New.isCentralProj_tupleIdem`、`New.tupleIdem_orthogonal`、`New.evalGL_labelChar_mul_det`、`New.hyperplaneSum_mul_labelIdem`）；`Lib/LocalGL/Green/CuspidalFunctions.lean`（`New.Hall.isCuspidal_greenCuspidal`）；`New/UpperBound/Objects/LabelsAndIndexTypes.lean`（`New.IsPrimitivePolynomial`、好族的幂等元）。
+- Liu，*The Rhythm of Primes*，附录 B.13，定理 B.25，第 469 页；§15.4，命题 15.6，第 85 页。

@@ -24,7 +24,7 @@ Euler 判别法说 \((a/p)\equiv a^{(p-1)/2}\pmod p\)。\((\mathbb Z/p\mathbb Z)
 
 Legendre 符号是最简单的非主实特征，记录 \(a\) 是不是模 \(p\) 的平方。Jacobi 符号放弃了这个含义（见下面的例子），换来的是计算上的便利：用互反律可以像辗转相除那样计算 \((a/n)\)，既不必分解 \(a\)，也不必分解 \(n\)。每一步先把分子对分母取余，再用第二补充律提出分子中 \(2\) 的幂，最后用互反律交换分子与分母，直到分子变成 \(1\)。
 
-互反律的另一面更重要：固定 \(a\)，把 \(n\) 看成变量。设 \(a\neq0\) 不是平方数，\(D\) 是二次域 \(\mathbb Q(\sqrt a)\) 的判别式，则 \(4a/D\) 是整数的平方，由互反律，对与 \(2a\) 互素的正奇数 \(n\) 有 \((a/n)=(D/n)\)，而 \(n\mapsto(D/n)\) 只依赖于 \(n\bmod|D|\)。所以在正奇数上，\(n\mapsto(a/n)\) 与一个 Dirichlet 特征一致，这个特征诱导自[[quadratic-character-field|二次域的特征]] \(\chi_D\)；\(a\) 的平方因子只在额外的素数处添上零值。若 \(a\) 是平方数，\(n\mapsto(a/n)\) 在与 \(a\) 互素的 \(n\) 上恒为 \(1\)，是主特征。把这个函数延拓到全部整数（包括偶数与负数）就是 Kronecker 符号，下一节定义。
+互反律的另一面更重要：固定 \(a\)，把 \(n\) 看成变量。设 \(a\neq0\) 不是平方数，\(D\) 是二次域 \(\mathbb Q(\sqrt a)\) 的判别式，则 \(4a/D\) 是整数的平方，由互反律，对与 \(2a\) 互素的正奇数 \(n\) 有 \((a/n)=(D/n)\)，而 \(n\mapsto(D/n)\) 只依赖于 \(n\bmod|D|\)。所以在正奇数上，\(n\mapsto(a/n)\) 与一个 Dirichlet 特征一致，这个特征诱导自[[quadratic-character-field|二次域的特征]] \(\chi_D\)；\(a\) 的平方因子只在额外的素数处添上零值。若 \(a\) 是平方数，\(n\mapsto(a/n)\) 在与 \(a\) 互素的 \(n\) 上恒为 \(1\)，是主特征。把这个函数延拓到全部整数（包括偶数与负数）就是 Kronecker 符号（[[quadratic-character-field]]）。
 
 ## 例子
 
@@ -40,9 +40,7 @@ Jacobi 符号为 \(1\) 不意味着是平方。\((2/15)=(2/3)(2/5)=(-1)(-1)=1\)�
 
 ## 在本问题中的作用
 
-证明路线选取辅助素数时，要估计 Legendre 符号 \((s/q)\) 在一组候选素数 \(q\equiv3\pmod8\) 上的和。这里 \(q\) 在分母上，所以要先用互反律把它变成分子：写 \(s=2^es_1\)，\(s_1\) 为奇数，则 \((2/q)=-1\)，\((s_1/q)=(-1)^{(s_1-1)/2}(q/s_1)\)；再用模 \(8\) 的特征检测 \(q\) 的剩余类，这个和就成为非主实特征在素数上的和，由相应 \(L\) 函数的零点控制（[[jacobi-sums-over-primes]]、[[character-orthogonality]]）。
-
-惰性素数恒等式在虚二次域 \(\mathbb Q(\sqrt{-d})\) 上工作，\(d\equiv3\pmod4\) 是素数。素数 \(\ell\nmid2d\) 在其中惯性当且仅当 \((-d/\ell)=-1\)，由互反律这等价于 \((\ell/d)=-1\)，所以恒等式中出现的是模 \(d\) 的二次特征 \((\cdot/d)\)（[[inert-prime-identity]]）。宿主域给出的扭 \(\xi\,(\cdot/q)^i(\cdot/d)^j\) 也是用 Legendre 符号写出的（[[good-pair-of-primes]]）。
+主线在域 \(K=\mathbb Q(\sqrt{-d})\) 上用到这两个符号，\(d\) 是 \(\equiv7\pmod8\) 的素数。素数 \(\ell\nmid2d\) 在 \(K\) 中惯性当且仅当 \((-d/\ell)=-1\)，由互反律（\(d\equiv3\pmod4\)）这等价于 \((\ell/d)=-1\)；所以 \(K\) 的特征就是 Legendre 符号 \(\chi_d=(\cdot/d)\)（[[quadratic-character-field]]），第二补充律给出 \((2/d)=1\)，\(2\) 分裂。同一个互反律说明整除 \(q_1\) 的每个素数 \(p\) 在 \(K\) 中分裂：\(p\) 整除 \(d+1\)，所以 \((p/d)=(-1/p)(d/p)=(-d/p)=(1/p)=1\)（[[sizes-of-data]] 的引理 5）。在[[choice-of-d]]中，\(d\) 要从分母移到分子：对 \(d\equiv7\pmod8\) 与每个 \(n\ge1\)，\((n/d)=(-d/n^\circ)\)，\(n^\circ\) 是 \(n\) 的奇部分（那里的引理 7）；于是一个模数的各特征被 \((\cdot/d)\) 扭过之后，构成 Jacobi 符号 \(n\mapsto(-v/n^\circ)\)（\(v\le T^2\)）的族，它的均方用 Pólya–Vinogradov 不等式界住（[[quadratic-twist-families]]，[[polya-vinogradov]]）。
 
 ## 常见误区
 
@@ -52,4 +50,4 @@ Jacobi 符号为 \(1\) 不意味着是平方。\((2/15)=(2/3)(2/5)=(-1)(-1)=1\)�
 
 - Ireland–Rosen 1990：Legendre 符号、Jacobi 符号与二次互反律。
 - Davenport 2000：Jacobi 符号与实特征。
-- paper-adriazola-route §8.6 Proposition 8.7 的证明（候选素数上的 Legendre 符号之和）。
+- Lean，commit `72fead10`：`Lib/General/NumberTheory/ImaginaryQuadraticField.lean` 中的 `New.chiK`、`New.QuadField.chiK_two` 与 `New.QuadField.q_eq_iff_chiK_ne_neg_one`；`New/Reduction/Data/FieldsAndPlaces.lean` 中的 `New.Parameters.chiK_eq_one_of_dvd`；`Lib/Analytic/QuadraticTwist.lean` 中的 `New.legendreSym_eq_jacobiSym_ordCompl`。

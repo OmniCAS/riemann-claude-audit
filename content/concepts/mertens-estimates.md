@@ -54,7 +54,7 @@
 
 Mertens 估计是素数和的初等上界，在解析数论中随处可用；第三个估计的常数 \(e^{\gamma}\) 也出现在黎曼猜想的等价形式里，例如 Robin 的除数和不等式（[[robin-criterion]]）。
 
-在证明路线中，(1) 是[[smoothed-chebyshev-functions]]所用的四条经典事实之一。在相邻两个整数之间，\(G'(x)=\sum_{n\le x}\Lambda(n)/n-\log x+\gamma\)，由 (1) 有界，所以 \(|G(x)-G(y)|\le K|x-y|\)，并与 Chebyshev 估计一起给出 \(|G(x)|\le Bx\)。对 \(G_\chi\) 用的是特征版本的有界性。前者是[[windowed-landau-criterion]]的假设 \(|H(x)|\le Bx\) 的来源，后者让窗口上的上界可以只在稀疏的采样点上检验（[[windowed-landau-criterion]]）。同一个导数公式还说明 \(G\) 在每个区间 \([n,n+1)\) 上是凹函数，若有内部极大点就在 \(x=e^{A(n)+\gamma}\)，\(A(n)=\sum_{m\le n}\Lambda(m)/m\)；[计算一栏](#/computations?at=g-function-bound)正是用这一点把 \(G\) 的极值算到 \(10^7\)。
+主线用 (1) 的一个粗糙而显式的形式：对整数 \(N\ge1\)，\(\sum_{n\le N}\Lambda(n)/n\le2\log N\)。它的证明只用 \(\sum_{n\le N}\Lambda(n)\lfloor N/n\rfloor=\log N!\le N\log N\) 与 \(N/n\le2\lfloor N/n\rfloor\)。它界定 theta 函数的一个 \(y\) 阶导数在一个位上得到的素数和：权 \(\Lambda(\nu)(1-\chi_d(\nu))\) 至多 \(2\Lambda(\nu)\)，求和只到第二个截断 \(x_1\)，所以这个素数和至多 \(4y\log x_1\)，而 \(4\log x_1\le\log b\)（[[total-remainder]]，引理与 (a)）。
 
 ## 常见误区
 
@@ -64,5 +64,6 @@ Mertens 估计是素数和的初等上界，在解析数论中随处可用；第
 
 - Mertens 1874：三个估计。
 - Montgomery–Vaughan 2007；Apostol 1976：三个估计的证明与常数。
-- paper-adriazola-route §2.1（四条经典事实与 (2.6)、(2.7)）；§4.6（阿基米德侧常数中的 Mertens 型和）。
+- Liu，*The Rhythm of Primes*，引理 4.2（第 15 页），引理 9.3 (a)（第 35 页）。
+- Lean，commit `72fead10`：`New.sum_vonMangoldt_div_le`（`New/Reduction/Zeros/PrimeError.lean`）；`New.Data.primeSum_le`（`New/Reduction/PrimeSums.lean`）。
 - 表中数值由筛法直接计算。

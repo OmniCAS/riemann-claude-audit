@@ -32,9 +32,7 @@ Zeros of principal characters at \(s=0\). \(L(s,\mathbf 1_6)=\zeta(s)(1-2^{-s})(
 
 ## Role in this problem
 
-The statement (ZF) that the proof route claims to prove is: for every primitive character \(\psi\) and \(\operatorname{Re}s>\tfrac12\), \(L(s,\psi)\neq0\), where \(s=1\) is excluded for \(\psi=\mathbf 1_1\) ([[endgame-reduction]]). By the identity of this page it implies the statement (ZF*) for all characters: for every character \(\chi\) modulo \(N\) and \(\operatorname{Re}s>\tfrac12\), \(L(s,\chi)\neq0\), where \(s=1\) is excluded for \(\chi=\mathbf 1_N\). The deduction uses two facts: the correction factors do not vanish for \(\operatorname{Re}s>0\), and \(\chi\neq\mathbf 1_N\) implies \(\chi^*\neq\mathbf 1_1\), so the exceptions at the pole match on both sides ([[endgame-reduction]]).
-
-The same identity serves for the critical line. If \(0<\operatorname{Re}s<1\) and \(L(s,\chi)=0\), then \(L(s,\chi^*)=0\); so the question of zeros in the critical strip for all characters reduces to primitive characters, which are then handled by their functional equation ([[endgame-reduction]]).
+The main line uses the identity in both directions. In Corollary 3 of the [[one-sided-criterion]], a character \(\chi\) modulo \(N\) is compared with the character \(\psi\) modulo \(q_0=18480N\) that it induces: for \(\rho\ne1\), \(L(\rho,\psi)=L(\rho,\chi)\prod_{p\mid q_0}(1-\chi(p)p^{-\rho})\), so a zero of \(L(s,\chi)\) is a zero of \(L(s,\psi)\); here the factors need not be non-zero. In the passage from (S2) to the critical-line statement (S3) for every character, and in the count of bad primes in the [[choice-of-d]], a zero of \(L(s,\chi)\) with \(\operatorname{Re}s\ne0\), \(s\ne1\), is moved to the primitive character \(\chi^*\), and there the correction factors must not vanish, which holds off the imaginary axis (Lemmas 3 and 4 of [[endgame-reduction]]).
 
 ## Common pitfalls
 
@@ -44,3 +42,4 @@ The same identity serves for the critical line. If \(0<\operatorname{Re}s<1\) an
 
 - Davenport 2000: the \(L\)-functions of induced characters.
 - Montgomery–Vaughan 2007: \(L\)-functions of primitive and imprimitive characters.
+- Lean, commit `72fead10`: Mathlib's `DirichletCharacter.LFunction_changeLevel` (the identity, when the inducing character is non-trivial or \(s\ne1\)), used in `New.grh` (`New/Reduction/OneSidedBound.lean`) and in `New.zero_density_quadTwist` (`Lib/Analytic/QuadraticTwist.lean`); `New.prod_euler_factor_ne_zero` in `Lib/Analytic/ZeroSymmetry.lean` (the correction factors do not vanish for \(\operatorname{Re}s\ne0\)).

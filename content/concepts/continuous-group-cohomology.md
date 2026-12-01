@@ -8,7 +8,7 @@
 
 ### 分圆特征与 Tate 扭
 
-设 \(K\) 是特征 \(0\) 的域，\(\ell\) 是素数。\(G_K\) 作用在 \(\ell\) 幂次单位根上，\(\sigma(\zeta)=\zeta^{\chi_{\mathrm{cyc}}(\sigma)}\)，这定义了连续同态 \(\chi_{\mathrm{cyc}}\colon G_K\to\mathbb Z_\ell^\times\)，称为 \(\ell\) 进**分圆特征**。对 \(n\in\mathbb Z\)，\(\mathbb Z_\ell(n)\) 是 \(\mathbb Z_\ell\) 带上作用 \(\sigma\cdot x=\chi_{\mathrm{cyc}}(\sigma)^nx\)；对 \(\mathbb Z_\ell\) 模 \(M\)，\(M(n)=M\otimes_{\mathbb Z_\ell}\mathbb Z_\ell(n)\) 称为 \(M\) 的 \(n\) 次 **Tate 扭**。于是 \(\mathbb Z/\ell^r(1)=\mu_{\ell^r}\)，\(\mathbb Q_\ell/\mathbb Z_\ell(1)=\mu_{\ell^\infty}\)，而这一部反复出现的离散模是 \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\)：\(\sigma\) 作用为乘以 \(\chi_{\mathrm{cyc}}(\sigma)^{-i}\)。它的 Pontryagin 对偶的 Tate 扭是 \(\operatorname{Hom}(\mathbb Q_\ell/\mathbb Z_\ell(-i),\mu_{\ell^\infty})=\mathbb Z_\ell(i+1)\)。
+设 \(K\) 是特征 \(0\) 的域，\(\ell\) 是素数。\(G_K\) 作用在 \(\ell\) 幂次单位根上，\(\sigma(\zeta)=\zeta^{\chi_{\mathrm{cyc}}(\sigma)}\)，这定义了连续同态 \(\chi_{\mathrm{cyc}}\colon G_K\to\mathbb Z_\ell^\times\)，称为 \(\ell\) 进**分圆特征**。对 \(n\in\mathbb Z\)，\(\mathbb Z_\ell(n)\) 是 \(\mathbb Z_\ell\) 带上作用 \(\sigma\cdot x=\chi_{\mathrm{cyc}}(\sigma)^nx\)；对 \(\mathbb Z_\ell\) 模 \(M\)，\(M(n)=M\otimes_{\mathbb Z_\ell}\mathbb Z_\ell(n)\) 称为 \(M\) 的 \(n\) 次 **Tate 扭**。于是 \(\mathbb Z/\ell^r(1)=\mu_{\ell^r}\)，\(\mathbb Q_\ell/\mathbb Z_\ell(1)=\mu_{\ell^\infty}\)，而这一部反复出现的离散模是 \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\)（\(\sigma\) 作用为乘以 \(\chi_{\mathrm{cyc}}(\sigma)^{-i}\)）与它的有限层 \(\mathcal O/\ell^\nu(-e)\)，其中 \(\mathcal O\) 是 \(\mathbb Q_\ell\) 的有限扩张的整数环。它的 Pontryagin 对偶的 Tate 扭是 \(\operatorname{Hom}(\mathbb Q_\ell/\mathbb Z_\ell(-i),\mu_{\ell^\infty})=\mathbb Z_\ell(i+1)\)。
 
 ### 这一部用到的性质
 
@@ -36,10 +36,11 @@ Kummer 理论的一个例子：\(H^1(G_{\mathbb Q},\mu_2)=\mathbb Q^\times/\math
 
 ## 在本问题中的作用
 
-[Tate–Shafarevich 群的窗口界](#/book/gal-sha)一章的对象是数域 \(F\) 在 \(\ell\) 之外不分歧的 Galois 群 \(G_{F,S_\ell}\) 系数在 \(\mathbb Q_\ell/\mathbb Z_\ell(-i)\) 中的连续上同调（[[sha-of-tate-twist]]）；这条路线的代码也用连续上链定义上同调。(b) 用来把 \(\mathbb Q\) 上的类单射地送到宿主域上，(d) 与 (c) 把宿主域上的群分解成 \(\operatorname{Gal}(E/\mathbb Q)\) 的特征分量并化到 \(\mathbb Q\) 上（[[sign-decomposition]]、[[plus-part-bound-p]]），对偶 \(\mathbb Z_\ell(i+1)\) 是 Poitou–Tate 对偶的另一侧（[[poitou-tate-duality]]）。减部界的证明用到 Kummer 理论（[[minus-part-bound-m]]）。
+主线的同余部分（[第 61–68 章](#/book/cg-lifts)）处理的都是 CM 域 \(E\) 的绝对 Galois 群的连续上同调，系数是离散模：Tate 扭 \(\mathcal O/\ell^\nu(-e)\)，以及 \(\ell\) 进格 \(T\) 的约化 \(T/aT\)。它用的是这一页的显式形式：只用连续余循环，度数只到 \(2\)，一个类常常就用它的一个余循环代表，例如在一个以标量作用的元素处为零的那个余循环（[[selmer-data-tied]]）。命题的各条以这样的形式出现。Shapiro 引理 (c) 只用它在 \(H^0\)、\(H^1\) 上的部分与 \(H^2\) 上的单射性；(b) 的论证，即经过指标与模的阶互素的开子群，用来下降局部对偶的不等式（[[poitou-tate-duality]]）。Hilbert 定理 90 与 Kummer 余循环 (e) 给出 Kummer 映射及其互反律，用来在辅助位处逐个消去偶类（[[kummer-maps]]、[[triangle-primes]]）。按特征分解 (d) 把奇类分成 Dirichlet 特征的分量，各分量由 Gauss 和的 Euler 系界住（[[odd-class-bound]]）。偶类与奇类本身是 \(\mathcal O/\ell^\nu(-e)\) 的余循环在 \(z\mapsto z(c\,\cdot\,c)\) 下的两个本征部分，\(c\) 是复共轭（[[even-odd-classes]]）。
 
 ## 出处
 
 - 连续上同调、膨胀–限制、Shapiro 引理、限制–余限制、Hochschild–Serre 谱序列：Neukirch–Schmidt–Wingberg 2008，第一、二章；Serre 1979（*Local Fields*）；Milne 2006（*Arithmetic Duality Theorems*）第 0 章。
-- Kummer 理论与 Hilbert 定理 90：Neukirch–Schmidt–Wingberg 2008；Serre 1979。
-- 代码中连续上链的定义与 Tate 扭的模：paper-rubinstein-zeta §III.9（式 (III.251) 及其后的说明）；alpoge-lean-archive：`src/Formalism/GaloisCohomology/Statement.lean`（`QZ`、`qzTw`、`zlTw`）。
+- Kummer 理论与 Hilbert 定理 90：Neukirch–Schmidt–Wingberg 2008；Serre 1979；Serre 1997（*Galois Cohomology*）。
+- Lean（提交 `72fead10`）：`Lib/ClassField/GaloisCohomology/ContinuousCocycles.lean`（`New.DiscreteModule`、`New.Z2`、`New.H2`：离散模、连续 \(2\) 余循环与 \(H^2\)）；`Lib/ClassField/GaloisCohomology/ShapiroCorestriction.lean`（`New.DiscreteModule.shapiro_H0`、`New.DiscreteModule.shapiro_H1`、`New.DiscreteModule.shapiroH2_injective`：所用的 Shapiro 引理的部分）；`Lib/ClassField/GaloisCohomology/KummerCyclicClasses.lean`（`New.hilbert90_unitsRep`、`New.exists_kummer_cocycle`）；`Lib/Cyclotomic/OddSha.lean`（`New.exists_character_components`：按特征分解）；`Lib/GaloisRep/Main/SelmerModules.lean`（`New.Selmer.tateTwist`：\(\mathcal O(-e)\)）；`New/Congruences/FirstOrder/EvenClasses.lean`（`New.Selmer.evenClasses`）；`New/Congruences/FirstOrder/TateTwistCocycles.lean`（`New.Selmer.add_conjGal_mem_evenClasses`：余循环的偶部分是偶类）。
+- Liu，*The Rhythm of Primes*，§39.1，第 379 页；§43.1，第 423 页；附录 B.24，第 480–481 页。

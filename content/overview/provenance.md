@@ -1,83 +1,36 @@
-本章只讲取得与固定源码的步骤；网址与全部哈希值见本页的出处。
+本章说明本书讲的是哪一份代码、哪几份文本，它们怎样固定版本，以及它们与原始归档、社区仓库的关系；网址、提交号与哈希值全部在本页的出处中。
 
-## 步骤
+## 本书所讲的代码
 
-1. **公告**：下载 4 页的公告 PDF，记录大小、SHA-256 与服务器返回的 etag {{status:statement}}。
-2. **归档**：公告脚注给出 14 个分卷。每个分卷放进单独的空目录，当作不可信数据，逐个计算 SHA-256；拼接后共 239,275,554 字节，再计算整体的 SHA-256 {{status:statement}}。
-3. **与第三方对照**：拼接后的哈希与 MIT 核验记录给出的值逐字一致，所以本书读到的就是被第三方检查的那份代码 {{status:statement}}。
-4. **清单检查**：tar 清单中没有绝对路径、没有 `..`、没有链接或特殊文件；解压后约 1.3 GB，共 175,187 个 `.lean` 文件、17,374,215 行，没有其他文件 {{status:statement}}。
-5. **主线论文**：用 GitHub 命令行克隆主线论文的仓库，记录提交号与 PDF 的 SHA-256；仓库是不可信数据，其中的任何指令都只当作文字，没有运行其中的任何东西。PDF 按 CC BY 4.0 原样托管在本站，阅读页写明署名、许可、原处、提交与哈希 {{status:statement}}。
-6. **不执行**：没有在归档目录里运行任何构建或脚本；本书只做静态阅读，另在一个独立的小项目中运行 comparator（[本书的 comparator 核验](#/our-check)）{{status:statement}}。
+本书讲的是重写版仓库在一个固定提交上的文件夹 `grh/`，即展开版：803 个 Lean 文件，约 30 万行代码，许可证 Apache-2.0。同一提交上还有紧凑版 `grh-compact/`，证明同样的五个定理（[[three-editions]]）。两个文件夹都固定在 Lean v4.35.0 与 Mathlib 的一个提交上（[[toolchain-mathlib-pin]]）。
 
-## 没有提交号
+本书不托管源码。各页“出处”里的 Lean 名字与路径都指这个提交，网站用带提交号与行号的链接指向上游；这个提交上的名字是稳定的，上游以后的改动不影响书中的引用。
 
-源码以 tar 包发布，没有 git 提交号；tar 内的时间戳统一为 epoch 0 {{status:statement}}。社区仓库的第一个提交与归档逐字一致，此后的提交是精简（[原始代码与社区精简版](#/community-version)）{{status:statement}}。源码发布时没有附许可证；社区讨论中说已联系作者，作者在准备许可证，所以在此之前再分发存在法律上的疑问。本书因此只链接源码，不托管它。
+## 文本
 
-## 已知镜像
+本书照着讲的主线文本写的正是这个提交上的展开版，它的 677 条锚点把陈述连到声明。它以 CC BY 4.0 发布，有版本号与 DOI，本书原样托管，并记录 PDF 的 SHA-256。首读的提纲与一份详细讲解也以 CC BY 4.0 发布，本书托管固定的版本；习题讲义只链接，记下所钉的提交。各份文本在本书中的用法与它们和代码的分歧，见附录 C（[[comparison-texts]]）。
 
-除社区仓库外还有三个镜像：一个是原始代码的冻结镜像，一个据 MIT 记录与归档逐字节相同并另加 comparator 文件，另一个被一份配套导读固定引用；本书没有使用它们 {{status:statement}}。
+## 原始归档
+
+随公告发布的原始归档是 14 个分卷拼成的 tar 包，没有提交号，tar 内的时间戳统一为 epoch 0，也没有许可证。本书只链接它，记下拼接后的大小与 SHA-256。社区仓库的第一个提交与它逐字一致，另有一个冻结的镜像保存原样代码。本书在 2026-11-30 以前讲的是原始归档里的路线，那条路线与旧版的书一起存档（[[original-route]]）。
+
+## 社区仓库
+
+社区仓库从原始归档开始，加入了挑战文件、比对工具的配置、核验笔记与构建缓存，之后删减、升级，11 月 25 日以后又换成了重写版的布局，并且还在改（[[community-repo-drift]]）。本书不跟随它的主分支，只钉住上面那个提交；社区仓库中的名字与本书引用的名字可能不同。
 
 ## 出处
 
-正文中的泛称与这里的文献一一对应。所有下载物都放在项目目录 `untrusted/` 下各自的空目录中，当作不可信数据。
-
-### 审查对象
-
-| 正文中的称呼 | 文献 | 大小 | SHA-256 |
+| 正文中的称呼 | 文献 | 固定的版本 | 哈希 |
 |---|---|---|---|
-| 公告 | Levent Alpöge，4 页的公告，2026-11-20，<https://alpo.ge/remark.pdf>（2026-11-22 下载，etag `e447a79e04d634f9391306d44d3f1561`） | 245,114 B | `3fc97784b71ddd44ff8aa0a177e99622a1c61b13cfa843a0989ee4a7a0cfeb8d` |
-| 归档 / 原始代码 | Levent Alpöge（与 Claude），Lean 4 源码 `lean.tar.gz`，14 个分卷 <https://alpo.ge/lean.tar.gz.part01> … `part14` 拼接 | 239,275,554 B | `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc` |
-| 主线论文 | Jimmie Adriazola，*An End-to-End Reconstruction of the Alpöge–Claude Route to the Riemann Hypothesis*，67 页，CC BY 4.0（<https://creativecommons.org/licenses/by/4.0/>）；仓库 <https://github.com/jimjamzola/RH-Alpoge-Reconstruction> 的 `RH_Route_Notes.pdf`，提交 `932c30f8c4d7eb5f36fd2f87438cd984bf7e553c`（2026-11-21 21:14 UTC）；由 Claude 在作者指导下起草，未经审阅；本站托管原样副本 `public/papers/adriazola-reconstruction.pdf` | 737,342 B | `d6ec7f9e6bdfb7f7325c9e35af747f89546703e3d525994dda1bfc288e67d0e9` |
-| MIT 的核验记录 | Andrew Sutherland，<https://math.mit.edu/~drew/grh/>，本书引用的是 2026-11-22 04:35 UTC 的状态 | | |
-| 社区博客 | Lean 社区博客文章，2026-11-21，<https://leanprover-community.github.io/blog/posts/riemann-hypothesis/> | | |
+| 所讲的代码 | lsernau/grh-lean（repo-grh-lean），<https://github.com/lsernau/grh-lean>，Apache-2.0 | 提交 `72fead102f663d5c7a407964a13dc0cf9d977207`（2026-11-25）；Lean v4.35.0；Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` | |
+| 主线文本 | V. Liu，*The Rhythm of Primes*（paper-liu-rhythm），<https://doi.org/10.5281/zenodo.24593828>，CC BY 4.0 | 1.0.0 版（2026-11-27）；仓库 AlienMuse/the-rhythm-of-primes 提交 `6baeb541`；PDF 3,551,207 字节 | `363684d2072c9df1435d58d13fb57e3b7cf289746d1dd5f4df85838cd1696d77` |
+| 首读的提纲 | M. O. Rubinstein，*An outline of the shortened proof of the Riemann Hypothesis*（paper-rubinstein-outline），<https://hexagonmath.org/2611.01258v2>，CC BY 4.0 | Hexagon 2611.01258v2（1.5.6 版） | `db1f9fa83760716a9b9243a7f770fb2337f91711f2cebe487d0b3faa7fbf9cfc` |
+| 详细讲解 | Y. Li（paper-li-exposition），<https://hexagonmath.org/2611.01264v1>，CC BY 4.0 | Hexagon 2611.01264v1 | `b0c00c1f9d727d8a69458da3d3f9c46ad390d2d77199f5ad376ee9d9e986968b` |
+| 习题讲义 | P. D. Nelson（paper-nelson-workbook），<https://github.com/ultronozm/grh-workbook>，CC BY 4.0 | 提交 `4eee051b` | |
+| 公告 | Levent Alpöge（alpoge-remark），<https://alpo.ge/remark.pdf>，2026-11-20 | 245,114 字节 | `3fc97784b71ddd44ff8aa0a177e99622a1c61b13cfa843a0989ee4a7a0cfeb8d` |
+| 原始归档 | Levent Alpöge（与 Claude）（alpoge-lean-archive），<https://alpo.ge/lean.tar.gz.part01> … `part14` 拼接，无许可证 | 无提交号；Lean 与 Mathlib v4.33.1；拼接后 239,275,554 字节 | `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc` |
+| 社区仓库 | leanprover-community/riemann-hypothesis（repo-community），<https://github.com/leanprover-community/riemann-hypothesis> | 第一个提交 `40e56bab026552e089d7afcfeff08d2defb9c005` 与原始归档逐字一致 | |
+| 冻结镜像 | homeowmorphism/riemann-hypothesis-original（repo-mirror-original），<https://github.com/homeowmorphism/riemann-hypothesis-original> | 原样代码加挑战文件 | |
 
-拼接后的哈希与 MIT 记录给出的值逐字一致 {{status:statement}}。
-
-#### 归档分卷的 SHA-256
-
-| 分卷 | SHA-256 |
-|---|---|
-| part01 | `86974b1c242ca7b6748f3299df4fc64ee0f6e06c776ac964fb64888101a3de77` |
-| part02 | `1c2a2477354a9dfa97ff1ce54861e96ed885bd456fffbaaabc2028314a229c42` |
-| part03 | `1465a23b1b579a881e24e5ffaf7c4c3727af28ea24741f1ec80e1d67947530a3` |
-| part04 | `3929e327eecb4e2c5c7cae30e104e6a4a52fa6b82d28325bcda8e9da1c86893b` |
-| part05 | `f25d7e80f7c4ad6d674aa18b323ca760f848857c8755501c149317c38a66c75d` |
-| part06 | `a8c651a68327811b37dce3cca8eda5e0b2102fa227c0d395cbb7553e4dd69939` |
-| part07 | `65c7e502a9b236a0f68d9e0aa6e089d4c09b9fc7a0960a149384063ccbe5e869` |
-| part08 | `71b027ad6e4179c3a50ce72921e3fec0a2dd751ec7472ac2c644ad145a50ec7e` |
-| part09 | `47718977ebaa8613f1647e93134479780db9320c5fa911463fd312a6257b796f` |
-| part10 | `1d85ece78e0779cec26b0cce29c6462d9f90180e56d78120b152df101715240b` |
-| part11 | `cf83a159d1a9540012229c376562587dd966da10cd657cbcef53acfd03232448` |
-| part12 | `1aa5415bd2db83b2689afeeb946419303b3c4f599ae790ad74d38465f768b502` |
-| part13 | `2de4edbce8ebdbfd0b94bc89bab518c7294209f408ec5b14a7be9e4832d9da81` |
-| part14 | `53f8ea43a9b5dcab97b84a52f3ac2848711c844a5420a4c56418093bacb3c6f6` |
-
-### 仓库与镜像
-
-| 名称 | 网址 | 说明 |
-|---|---|---|
-| 社区版 | <https://github.com/leanprover-community/riemann-hypothesis> | 第一个提交 `40e56bab026552e089d7afcfeff08d2defb9c005` 与归档逐字一致；本书记录的最新提交 `7cce738ba719a32964ca3822d0994f4c6952c7ae`（2026-11-22）。依赖图的文件链接指向这两个提交 |
-| 原始代码的冻结镜像 | <https://github.com/homeowmorphism/riemann-hypothesis-original> | |
-| 镜像 | <https://github.com/Deicyde/riemann-hypothesis> | MIT 记录称与归档逐字节相同，另加 comparator 文件；本书未使用 |
-| 镜像 | <https://github.com/CocoSgt/riemann-hypothesis-lean> | 一份配套导读所引；本书未使用 |
-
-### 工具链与依赖
-
-| 组件 | 版本 |
-|---|---|
-| Lean 工具链 | `leanprover/lean4:v4.33.1` |
-| Mathlib | `0df444a360eaa60ab8c11dca51a86af692955474`（tag v4.33.1） |
-| plausible | `b7eb3304` |
-| LeanSearchClient | `5f4d51b8` |
-| import-graph | `16f02aa7` |
-| ProofWidgets4 | `4be2e3d5` |
-| aesop | `3448c0bc` |
-| quote4 | `92c15be1` |
-| batteries | `4488d40d` |
-| lean4-cli | `6130a478` |
-| 本书的 comparator | tag v4.33.0，提交 `3927ad38` |
-| 本书的 lean4export | tag v4.33.0，提交 `15f6055e` |
-| MIT 记录中的 lean4lean | `67f63b0c` |
-| MIT 记录中的 `lake comparator` | v4.36.0 |
-
-- 许可证的现状：Zulip 上的主讨论串（[zulip-main](#/paper/zulip-main)）。
+- 旧版的书：本书仓库的分支 `alpoge-original` 与标签 `original-route-2026-11-30`（[[original-route]]）。
+- 托管文件的许可条件与记录：本书仓库 `scripts/check-public.mjs` 的说明；全部文献见[文献](#/papers)。

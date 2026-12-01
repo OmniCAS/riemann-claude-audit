@@ -28,9 +28,10 @@ A_E=A_E^+\oplus A_E^-,\qquad A_E^\pm=\tfrac{1\pm J}2A_E ,
 
 ## 在本问题中的作用
 
-宿主域上 Tate 扭的 \(\text{Ш}\) 也按复共轭分成加部与减部（[[sign-decomposition]]），这是这里的分解的带扭版本：减部由 Bernoulli 数控制，路线中用广义 Bernoulli 数界住减部的特征分量，在 \(\ell\) 整除域的次数时改用高阶 Stickelberger 元给出较粗的界（[[minus-part-bound-m]]）；加部是 Vandiver 猜想所说的部分（[[vandiver-conjecture]]），路线用自守形式的同余界住它（[[plus-part-bound-p]]）。
+主线把同样的分解用在 Galois 余循环上：CM 域上 Tate 扭 \(O/\ell^\nu(-e)\) 中的余循环按复共轭分成偶类与奇类（[[even-odd-classes]]），奇类是这里的减部的带扭类比。奇类由一个 Stickelberger 型的零化结果控制：Gauss 和的 Stickelberger 分解（只对素域上的 Gauss 和）给出一族 Jacobi 型的单位，经 Kolyvagin 的导出类与互反律，一个显式的整数 \(4X^2\) 零化每个奇特征分量，\(X\) 由广义 Bernoulli 数构造，\(4\varphi(N)\cdot4X^2\) 零化奇类（[[odd-class-bound]]、[[bernoulli-numbers]]）。这是定理 2 的类比，并且代替了定理 4：主线只要有限层上一个显式的长度上界，不要特征理想的等式。偶类是加部的类比，主线不界住它们的阶，而用三角中的辅助位绕开它们（[[triangle-primes]]）；分母的界里只出现奇类（[[denominator-bound]]）。定理 3 与定理 5 不用。
 
 ## 出处
 
-- Washington 1997（加减部、Stickelberger 定理、Herbrand 定理、反射定理、\(\mathbb Q(\zeta_{37})\) 的类数）；Stickelberger 1890；Herbrand 1932；Ribet 1976；Mazur–Wiles 1984；Leopoldt 1958。
-- 定理 3 与 \(\text{Ш}\) 的对照：paper-rubinstein-zeta §III.9.5。高阶 Stickelberger 元在路线中的用法：paper-zhang-ihes §5.4；paper-jaswal-zenodo §5.2。
+- Washington 1997（加减部、Stickelberger 定理、Herbrand 定理、反射定理、\(\mathbb Q(\zeta_{37})\) 的类数）；Stickelberger 1890；Herbrand 1932；Ribet 1976；Mazur–Wiles 1984；Leopoldt 1958；Greither 1992（有限层上的界）。
+- Lean（提交 `72fead10`）：`Lib/Cyclotomic/Stickelberger.lean`（`New.OddPart.stickelberger`：Gauss 和在 \(p\) 上方的位处的阶；`New.OddPart.exists_isJacobiFamily`：Jacobi 型的单位族）；`Lib/Cyclotomic/Kolyvagin/ReciprocityComponentBounds.lean`（`New.OddPart.nsmul_component_eq_zero`：\(4X^2\) 零化奇分量）；`Lib/Cyclotomic/OddSha.lean`（`New.OddPart.nsmul_shaOdd_eq_zero_of_isStickelbergerBound`：\(4\varphi(N)\cdot4X^2\) 零化奇类；`New.exists_length_shaOdd_le`）；`New/Congruences/FirstOrder/EvenClasses.lean`（`New.Selmer.evenClasses`）。
+- Liu，*The Rhythm of Primes*，附录 B.25，定理 B.41，第 484 页；§39.1，第 379 页。
