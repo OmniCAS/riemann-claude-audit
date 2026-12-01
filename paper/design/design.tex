@@ -7,18 +7,21 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage[shortlabels]{enumitem}
-\usepackage{xcolor}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 \emergencystretch=2em
 \raggedbottom
 \urlstyle{tt}
 \DeclareUrlCommand\lean{\urlstyle{tt}}
+\def\UrlBreaks{\do\.\do\/\do\_}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A (short forms)}
+\newtheorem*{theoremB}{Theorem B (enough forms)}
+\newtheorem*{theoremC}{Theorem C (integral forms are long)}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
@@ -29,618 +32,377 @@
 \newcommand{\C}{\mathbb C}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\F}{\mathbb F}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\U}{\mathrm U}
-\newcommand{\ph}{\mathrm{ph}}
-\newcommand{\cyc}{\mathrm{cyc}}
 \renewcommand{\Re}{\operatorname{Re}}
 \renewcommand{\Im}{\operatorname{Im}}
-\newcommand{\Tr}{\operatorname{Tr}}
-\newcommand{\Gal}{\operatorname{Gal}}
-\newcommand{\GSp}{\mathrm{GSp}}
-% Tate--Shafarevich group
-\DeclareFontFamily{U}{wncy}{}
-\DeclareFontShape{U}{wncy}{m}{n}{<->wncyr10}{}
-\DeclareSymbolFont{mcy}{U}{wncy}{m}{n}
-\DeclareMathSymbol{\Sha}{\mathord}{mcy}{"58}
-\newcommand{\hdeg}{\widehat{\deg}}
-\newcommand{\hmu}{\widehat\mu}
-
-\newcommand{\stagbox}[2]{\textsf{\footnotesize\colorbox{#1!13}{\strut #2}}}
-\newcommand{\stag}[2]{\ \stagbox{#1}{#2}}
-\newcommand{\etag}[2]{\unskip\nobreak\hfil\penalty50\hskip0.6em\hbox{}\nobreak\hfil\stagbox{#1}{#2}}
-\newcommand{\Ecl}{\etag{gray}{classical}}
-\newcommand{\Ebk}{\etag{green!60!black}{full proof (book or here)}}
-\newcommand{\Ecd}{\etag{orange}{in the code; reconstruction incomplete}}
-\newcommand{\Eex}{\etag{red!70!black}{explanation only}}
-\newcommand{\Scl}{\stag{gray}{classical}}
-\newcommand{\Sbk}{\stag{green!60!black}{full proof (book or here)}}
-\newcommand{\Scd}{\stag{orange}{in the code; reconstruction incomplete}}
-\newcommand{\Sex}{\stag{red!70!black}{explanation only}}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\rem}{\mathrm{rem}}
+\newcommand{\sfin}{s_{\mathrm{fin}}}
+\newcommand{\sinf}{s_\infty}
+\newcommand{\smain}{s_{\mathrm{main}}}
+\newcommand{\hdir}{h_{\mathrm{dir}}}
+\newcommand{\Nm}{\mathrm{Nm}}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cO}{\mathcal O}
 \newcommand{\Book}[1]{\par\smallskip\noindent{\footnotesize\textit{In the book:} #1.}\par}
+\newcommand{\NoBasis}{\textup{(a question; it has no basis in the code or the written accounts)}}
+\newcommand{\Quest}[1]{\par\smallskip\noindent\emph{Question.} #1 \NoBasis.\par\smallskip}
 
-\title[The design of the route]{The design of the Alp\"oge--Claude route to the Riemann hypothesis:\\ lattices, theta lifts and the exponent one half}
-\date{24 November 2026. Draft for review.}
+\title[One determinant from both sides]{One determinant from both sides:\\ the design of a 2026 Lean proof route to GRH\\ for Dirichlet $L$-functions}
+\date{30 November 2026. Draft for review.}
 
 \begin{document}
 
 \begin{abstract}
-A Lean development released on 20 November 2026 states the Riemann hypothesis and the generalised Riemann hypothesis for Dirichlet $L$-functions as its final theorems. Its geometric core exists as Lean code and as several written reconstructions, none of them complete, and no human-reviewed proof exists. This note is for readers who can read proofs in analytic number theory or arithmetic geometry and want the \emph{design} of the route. We cover the inequality that has to be proved and why a one-sided bound on sparse windows suffices. We cover the template, Stepanov's method, and its number-field form, Bost's slope inequality. We identify the new arithmetic object, Taylor coefficients of theta functions at CM points, whose divisibility at inert primes against its size is exactly $G-G_\chi$. We explain how a chain of theta lifts supplies the multiplicity that the integers lack, and how the accounting of seven lattice inequalities balances at chain length $\sqrt x$ and gives the exponent $\frac12$. We then list the inputs that only control losses, and ask what the mechanism gives beyond the theorem: over finite fields, for other $L$-functions and in $K$-theory. Every construction is marked with where it stands. An appendix checks, step by step, a recent AI-generated short proof of Deligne's bound that follows the finite-field form of the same idea.
+The Lean development \texttt{grh/} (repository \texttt{lsernau/grh-lean}, commit \texttt{72fead10}) states as its final theorem that no Dirichlet $L$-function vanishes in $\Re s>\frac12$, the pole at $s=1$ excepted. The formalisation has been checked by machine by others. There is no peer-reviewed written proof of the mathematical argument, and this note is not one. It describes the design for readers in number theory and automorphic forms. A one-sided criterion reduces the theorem to an upper bound for a prime sum over the primes inert in an imaginary quadratic field. The bound comes from one determinant, the covolume of a family of theta lifts corrected by an index, which is bounded from above by the sizes of the lifts and from below by the product formula, read at each prime through a twist allowed there. Both bounds contain the same main amount, which cancels, and what is left is the main inequality $m\cdot\rem\le f\,a\log^5b$. The remainder is gained once for each of the $m\approx\sqrt x$ lifts of a chain, and dividing by $m$ gives the exponent $\frac12$. We say which steps the code relates to the literature and which it does not, and we ask, as questions, what the design might extend to.
 \end{abstract}
 
 \maketitle
 
-\section*{What this note is}
+\section{The result and its status}\label{sec:status}
 
-\emph{The claim and its status.} The development states, as Lean theorems, that $\zeta(s)\neq0$ for $\Re s>\frac12$, $s\ne1$, and that $L(s,\chi)\ne0$ for $\Re s>\frac12$ for every Dirichlet character $\chi$. Third parties report that the archive compiles with the standard axioms. Write (ZF) for the statement that $L(s,\psi)\ne0$ for $\Re s>\frac12$ and every primitive $\psi$, with $s=1$ excluded for $\psi=1$, and (ZF$^*$) for the same statement for every Dirichlet character, primitive or not, with $s=1$ excluded for principal characters. We have certified with a comparator only the analytic endgame. Its starting point is (ZF$^*$), which is itself one of the final statements, and it deduces the other final statements from it. The construction is claimed to prove (ZF); the passage from (ZF) to (ZF$^*$) is classical and proved in the code, but our certification does not cover it. The rest of the argument exists as about $175{,}000$ Lean files and as written reconstructions by Adriazola \cite{adriazola}, Rubinstein \cite{rubinstein}, Jaswal \cite{jaswal}, Kramer \cite{kramer}, Zhang \cite{zhang} and Naskr\k{e}cki \cite{naskrecki}. Each of them reads part of the code, and none reads all of it. Nothing in this note should be read as saying that the Riemann hypothesis has been proved.
+\begin{theorem}\label{thm:main}
+Let $\chi$ be a Dirichlet character modulo $N\ge1$ and let $\Re s>\frac12$. Then $L(s,\chi)\ne0$, unless $\chi$ is principal and $s=1$.
+\end{theorem}
 
-\emph{What is here.} The reader is assumed to know the explicit formula, Landau's theorem, Stepanov's method, Arakelov degrees of Hermitian lattices, the theta correspondence and Galois cohomology. We do not explain these. We explain the \emph{design}: the shape of the inequality to be proved; which construction supplies the multiplicity; where the exponent $\frac12$ comes from; which inputs only control losses; and what the mechanism might give elsewhere. A companion book \cite{book} gives the full account for graduate students. We use its notation, and each section ends with a pointer to its chapters.
+This is \lean{New.grh} in \lean{New/Reduction/OneSidedBound.lean} of \texttt{grh/} \cite{grh-lean}. \lean{Main.lean} derives from it the five final statements, which \lean{Statements.lean} states in Mathlib's terms; among them are the Riemann hypothesis and, by the functional equation, the critical-line statements for Dirichlet $L$-functions.
 
-\emph{Where each construction stands.} Every statement carries one of four tags:
-\begin{itemize}[nosep]
-\item[\Scl] a classical result, cited;
-\item[\Sbk] proved in full from classical inputs, in the book or in this note;
-\item[\Scd] stated and used in the Lean code; a written reconstruction exists but does not reach classical inputs everywhere, or the proof has not been read;
-\item[\Sex] an explanation or heuristic, not a statement of the code.
-\end{itemize}
+\emph{Status.} The formalisation has been checked by machine by others; the companion book \cite{book} is to cite their reports in its Chapter~81. There is no peer-reviewed written proof of the mathematical argument, and this note is not one. Nothing here asserts that the Riemann hypothesis has been proved. The note reports no verification of its own. The code is the final authority on what is stated. The main written account compared with it is Liu's \emph{The Rhythm of Primes} \cite{liu2026}, and Rubinstein's outline \cite{rubinstein-outline} is the first comparison for the overall reading. The book proves the criterion, the deduction of the main inequality from Theorems A, B and C, and the deduction of the one-sided bound from the main inequality (its Chapters~11--25). Its chapters on the derivatives of theta functions and on Theorems A, B and C (Chapters~26--68), on the background library (Chapters~69--80) and on the formalisation and the community's checks (Chapters~81--84) are not yet written.
 
-\emph{Plan.} Section~\ref{sec:criterion} is the analytic target. Sections~\ref{sec:stepanov}--\ref{sec:bost} are the template: Stepanov over a finite field, and Bost over a number field. Section~\ref{sec:integer} is the new object, Section~\ref{sec:chain} the source of multiplicity, and Section~\ref{sec:accounting} the accounting and the exponent. Section~\ref{sec:inputs} lists the inputs that only control losses. Section~\ref{sec:gives} asks what the mechanism gives beyond the theorem. Appendix~\ref{app:hexagon} checks a recent short proof of Deligne's bound that follows the finite-field form of the idea.
+\emph{The route in one line.} Theorem~\ref{thm:main} follows from a one-sided bound $R_{q_0}(x)\le x^{-1/2+\varepsilon}$ for a prime remainder (Section~\ref{sec:criterion}); that bound follows, through two cut-offs, from the main inequality $m\,\rem\le fa\log^5b$ (Section~\ref{sec:half}); and the main inequality is the comparison of an upper and a lower bound for one determinant, given by three theorems A, B and C (Section~\ref{sec:centre}). Section~\ref{sec:size} explains why a determinant, and Section~\ref{sec:divisibility} where its divisibility comes from.
 
-\section{The inequality to prove}\label{sec:criterion}
+\emph{Notation.} As in the book: $\eta$ is the small parameter of the data (the code's $\varepsilon$); $\theta$ is the exponent in $m=x^{1/2+\theta}$; a \emph{prime place} is a pair $\iota=(\ell,j)$ of a prime $\ell$ and a field isomorphism $j\colon\C\to\overline\Q_\ell$, with $|z|_\iota=|j(z)|_\ell$; and $B$, $E_0$, $I_0$ are the quantities of the derivation in Section~\ref{sec:derivation}. References of the form ``Ch.~$n$'' are to the book.
 
-For $x\ge1$ and a non-principal Dirichlet character $\chi$ put
+\Book{Ch.~11 (the proof at a glance), Ch.~15 (the final statements), Ch.~81 (the claim and the community's checks), to be written}
+
+\section{The inequality to be proved}\label{sec:criterion}
+
+Fix a positive multiple $q_0$ of $18480=2^4\cdot3\cdot5\cdot7\cdot11$ and a prime $d\equiv q_0/2-1\pmod{q_0}$. Put $K=\Q(\sqrt{-d})$ and $\chi_d=(\cdot/d)$. Then $d\equiv7\pmod8$, and every prime dividing $q_0$ splits in $K$. For $q\ge1$ put $\lambda_q(n)=\Lambda(n)(1-\chi_d(n))$ if $n\equiv1\pmod q$ and $\lambda_q(n)=0$ otherwise, and
 \[
-G(x)=\sum_{n\le x}\Lambda(n)\Bigl(\frac xn-1\Bigr)-x\log x+(1+\gamma)x,\qquad
-G_\chi(x)=\sum_{n\le x}\Lambda(n)\Re\chi(n)\Bigl(\frac xn-1\Bigr)+\Re\frac{L'}{L}(1,\chi)\,x .
+R_q(x)=\sum_{n\le x}\lambda_q(n)\Bigl(\frac1n-\frac1x\Bigr)-\frac{\log x}{\varphi(q)}-c_q ,
 \]
-So $G(x)=x\int_1^x(\psi(t)-t)t^{-2}\,dt+(1+\gamma)x$ is the Chebyshev error integrated once, and the linear terms are chosen so that the Mellin transforms are holomorphic at $s=1$. For $\Re s>1$,
-\begin{equation}\label{eq:mellin}
-\int_1^\infty G(x)x^{-s-1}dx=-\frac{\zeta'}{\zeta}(s)\frac1{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1},
+where $c_q$ is the constant for which $R_q(x)\to0$. The weight is non-negative; on the class $n\equiv1\pmod q$ it is $2\log p$ at the odd powers of the primes $p$ inert in $K$, $\log d$ at the powers of $d$, and $0$ elsewhere.
+
+\begin{theorem}[one-sided criterion]\label{thm:criterion}
+Let $8\mid q_0$, let $d_0\equiv7\pmod8$ be prime to $q_0$, and let $\beta>\frac12$. Suppose that for every prime $d\equiv d_0\pmod{q_0}$ the remainder formed with $\chi_d$ satisfies $R_{q_0}(x)\le x^{\beta-1}$ for all large $x$. Then $L(\rho,\psi)\ne0$ for every character $\psi$ modulo $q_0$ and every $\rho\ne1$ with $\Re\rho>\beta$.
+\end{theorem}
+
+\begin{theorem}[one-sided bound]\label{thm:onesided}
+Let $18480\mid q_0$, let $d\equiv q_0/2-1\pmod{q_0}$ be prime, and let $\varepsilon>0$. Then $R_{q_0}(x)\le x^{-1/2+\varepsilon}$ for all large $x$.
+\end{theorem}
+
+Theorem~\ref{thm:main} follows from Theorems~\ref{thm:criterion} and~\ref{thm:onesided} with $q_0=18480N$, $d_0=q_0/2-1$ and $\varepsilon=\beta-\frac12$, since $L(\rho,\psi)=L(\rho,\chi)\prod_{p\mid q_0}(1-\chi(p)p^{-\rho})$ for the character $\psi$ modulo $q_0$ induced by $\chi$. In the code these are \lean{New.LFunction_ne_zero_of_primeRemainder_le} and \lean{New.eventually_primeRemainder_le_rpow}.
+
+\emph{Why only an upper bound.} For $\Re s>2$, $\int_1^\infty R_q(y)y^{-s}\,dy=\Phi(s)=(G_q(s)/s-c_q)/(s-1)$, where $G_q$ is built from the logarithmic derivatives of the entire functions $E_\psi$ and $E_{\psi\chi_d}$, $\psi$ modulo $q$ (here $E_\psi=L(s,\psi)$, or $(s-1)L(s,\psi)$ for $\psi$ principal). At $\rho\ne1$ with $\Re\rho>0$, $\Phi$ has at most a simple pole, with residue
+\[
+r_q(\rho)=\frac1{\varphi(q)\,\rho(1-\rho)}\sum_{\psi\bmod q}\bigl(\operatorname{ord}_\rho E_\psi-\operatorname{ord}_\rho E_{\psi\chi_d}\bigr).
+\]
+Landau's lemma, for the positive measure with density $Ke^{\beta v}-R_q(e^v)e^v$, shows that a bound from one side excludes the poles to the right of $\beta$, provided the residues at real points $x\in(\beta,1)$ are non-negative.
+
+\emph{Why no hypothesis on real zeros.} Usually a one-sided criterion assumes that there are no real zeros, since a real zero of the wrong sign stops Landau's argument. Here the first sum has the right sign whatever the zeros are: the sum is restricted to the single class $n\equiv1\pmod{q_0}$, so all characters modulo $q_0$ enter with the same weight and their zeros add. Only the twisted functions $L(s,\psi\chi_d)$ enter with the wrong sign, through the factor $1-\chi_d(n)$. They are removed by choosing $d$ after the point $\rho$.
+
+\begin{theorem}[choice of $d$]\label{thm:choice}
+Let $N\ge1$, $\beta>\frac12$, $H\ge0$, and let $a$ be an invertible class modulo $N$ whose primes are $\equiv7\pmod8$ and prime to $N$. Then there is a prime $d\equiv a\pmod N$ such that $L(s,\xi\chi_d)\ne0$ for every character $\xi$ modulo $N$ and every $s$ with $\Re s\ge\beta$, $|\Im s|\le H$.
+\end{theorem}
+
+It follows from a zero-density count: for $\beta=\frac12+9\delta$, the primes $d\le X$ of the class for which some twist vanishes in the box number $O(X^{1-\delta/2})$, while $\sum\log p/p$ over the class diverges. The count uses a mollifier built from theta series, Hadamard's three-lines theorem, and a mean square of theta series of Jacobi symbols, bounded by the P\'olya--Vinogradov inequality; reciprocity $(n/d)=(-d/n^\circ)$ needs $d\equiv7\pmod8$. This is why Theorem~\ref{thm:criterion} asks for a bound for every prime $d$ of a class: $d$ is chosen after $\rho$, and no property of $d$ other than its class is used in Theorem~\ref{thm:onesided}.
+
+Apart from the final reflection by the functional equation, this is the only place where zeros of $L$-functions enter. Everything after it is a statement about sums over primes, for one fixed $d$ and one large $x$. The weight $\frac1n-\frac1x$, the restriction to $n\equiv1\pmod{q_0}$ and the constant $18480$ come from the construction (Section~\ref{sec:half}); the criterion needs only $8\mid q_0$.
+
+\Book{Ch.~16 (the prime remainder and the one-sided criterion), Ch.~17 (quadratic twists and the choice of $d$)}
+
+\section{Size against divisibility}\label{sec:size}
+
+\subsection{One integer}
+Chebyshev bounded the primes in $(n,2n]$ by one integer: $\binom{2n}n$ is divisible by each of them and is less than $4^n$, so $\theta(2n)-\theta(n)<n\log4$. In general a non-zero integer of absolute value at most $e^S$ divisible by $\prod p^{e_p}$ gives $\sum e_p\log p\le S$. The lower bound has the same shape: $d_{2n-1}^{\,n}\det H_n$, with $H_n$ the Hilbert matrix and $d_N=\operatorname{lcm}(1,\dots,N)$, is a positive integer, and $\det H_n\le4^{-(n-1)^2}$, so $\psi(2n-1)\ge\frac{(n-1)^2}n\log4$. Both give the right order of magnitude and the wrong constant. One source of the loss is visible in Legendre's identity $\log n!=\sum_{r\le n}\Lambda(r)\lfloor n/r\rfloor$: the floors cost $\sum_{r\le n}\Lambda(r)\{n/r\}=(1-\gamma+o(1))n$, of the order of the sum being estimated. The book calls the conclusion that a fixed combination of factorials cannot give the constant $1$ a heuristic, not a theorem. The other source is that one integer is never made of the right primes alone: in the lemniscate model of Section~\ref{sec:divisibility} the inert primes account for about half of $\log|A_a|$, and ``a non-zero integer is at least $1$'' says nothing about the cofactor.
+
+\subsection{Multiplicity: Stepanov}
+Stepanov's method bounds the number of points of $y^2=f(x)$ over $\F_p$ by one auxiliary polynomial $F$ that vanishes to order $M$ at each point of the set $S_f$ to be counted: $M\cdot\#S_f\le\deg F$. Dividing by $M$, the part of $\deg F$ that does not grow with the number of blocks contributes about $(d+1)p/(2M)$, which decreases with $M$, while the conditions that impose vanishing contribute about $dM/2$, which grows; the two balance at $M\asymp\sqrt p$, where the error is of order $d\sqrt p$. Multiplicity is affordable because of the Frobenius: on $\F_p$, $X^{jp}$ agrees with $X^j$ and the formal derivative kills $X^{jp}$, so the derivatives of the large polynomial $F$ on $S_f$ are governed by much smaller ones. Over $\Z$ there is neither a derivative of integers nor a Frobenius, and multiplicity has to be produced otherwise. The correspondence that guides the design is the following (adapted in the book from Liu \cite[\S1.3]{liu2026}).
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.54\linewidth}@{}}
+\toprule
+Stepanov's method over $\F_p$ & the one-sided bound over $\Q$\\
+\midrule
+auxiliary polynomial $F$ & a chain of $m$ theta lifts between definite unitary groups, $m\in[\sqrt x,2\sqrt x]$\\
+vanishing to order $M$ at the points of $S_f$ & divisibility of derivatives of theta functions at each non-split prime below $x_1$\\
+degree of $F$ & size at the archimedean places and height at the finite places: covolume and index of a lattice\\
+upper bound for $\#S_f$ & upper bound for the prime remainder\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{A Gram determinant from both sides}\label{sec:gram}
+Let $F\subset\C$ be a number field on which complex conjugation commutes with every embedding $\sigma$, let $G\in M_N(\Z)$ be symmetric positive definite, and $\langle v,w\rangle={}^t\bar v\,G\,w$. A family $v_1,\dots,v_n\in F^N$ has \emph{covolume at most $c$} if $\Gram(\sigma v)\le e^c$ for every $\sigma$, and \emph{index at most $\delta$} if there are $\delta_\ell\ge0$ with $\sum_\ell\delta_\ell\log\ell\le\delta$ and, at each prime $\mathfrak p\mid\ell$, a matrix $u\in M_n(\cO_{\mathfrak p})$ with $|\det u|_{\mathfrak p}\ge\ell^{-\delta_\ell}$ that makes the vectors $\sum_ku_{ik}v_k$ integral at $\mathfrak p$.
+
+\begin{theorem}\label{thm:gram}
+Let $v_1,\dots,v_n\in F^N$ be linearly independent.
+\begin{enumerate}[(a),nosep]
+\item If $\langle\sigma v_i,\sigma v_i\rangle\le e^\beta$ for all $i$ and $\sigma$, the family has covolume at most $n\beta$.
+\item If it has covolume at most $c$ and index at most $\delta$, then $c+2\delta\ge0$.
+\end{enumerate}
+\end{theorem}
+
+Part (a) is Hadamard's inequality; part (b) is the product formula for the non-zero number $\Gram(v)$, whose $\mathfrak p$-adic absolute value is at most $\ell^{2\delta_\ell}$ because a change of the family multiplies the Gram determinant by $\det u$ and by the conjugate of a second such determinant; hence the factor $2$. If the hypothesis of (a) holds and $v_1/Q,\dots,v_n/Q$ has index at most $\delta$ for an integer $Q\ge1$, the two parts give $\log Q\le\beta/2+\delta/n$: Chebyshev's principle for a family. The lower bound (b) sees only ``the cofactor is at least $1$''. The proof replaces its right side $0$ by $D(h-3fa\log^4b)$, where $h$ is the main amount and $D$ the dimension of the target (Theorem~C in Section~\ref{sec:centre}); that is the whole difference between a family and one integer.
+
+\subsection{Related work: slopes and interpolation determinants}
+Theorem~C is a size-against-divisibility inequality for a determinant, in the tradition of Bost's slope inequality \cite{bost1996,bost2001} and Laurent's interpolation determinants \cite{laurent1994}. The book names three differences. The upper bound comes from Hadamard's inequality applied to vectors known to be short, not from a Schwarz lemma. The integral structure at each prime $\ell$ is read through a twist allowed at $\ell$, which a single hermitian vector bundle does not have (Section~\ref{sec:twisted}). And there is no zero estimate: the determinant is non-zero because the lifts of linearly independent target forms are linearly independent. The code names Bost's paper of 2001 and Laurent's as related work, not as sources.
+
+\Book{Ch.~12 (size against divisibility: Chebyshev, Stepanov, a Gram determinant from both sides), Ch.~13 (the slope inequality and interpolation determinants)}
+
+\section{Where the divisibility comes from}\label{sec:divisibility}
+
+\subsection{The model: the lemniscate}
+Let $A_n=\operatorname{sl}^{(n)}(0)$ for the lemniscate sine,
+\[
+\operatorname{sl}(z)=z-\frac{12}{5!}z^5+\frac{3024}{9!}z^9-\frac{4390848}{13!}z^{13}+\cdots,\qquad\operatorname{sl}''=-2\operatorname{sl}^3 .
+\]
+The curve $y^2=1-x^4$ has complex multiplication by $\Z[i]$, and the inert primes are the $p\equiv3\pmod4$. The book proves that $A_n\in\Z$, that $A_{a+p-1}\equiv A_pA_a\pmod p$, and that $A_p\equiv0\pmod p$ for $p\equiv3\pmod4$; so every such $p$ divides $A_n$ for $n\ge p$. It states, without proof, the exponent: $p^{\lfloor ap/(p^2-1)\rfloor}$ divides $A_a$ for $p\equiv3\pmod4$. The heuristic is supersingular reduction: the formal group with exponential $\operatorname{sl}$ has height $2$ at these $p$, the factor $a!$ contributes about $a/(p-1)$ to the valuation, the coefficient of a height-$2$ exponential loses about $a/(p^2-1)$, and the difference is
+\[
+\frac{ap}{p^2-1}=a\Bigl(\frac1p+\frac1{p^3}+\frac1{p^5}+\cdots\Bigr).
+\]
+Only odd powers of $p$ occur: exactly the prime powers on which $1-\chi_{-4}(p^h)$ is $2$ and not $0$. For $\Q(i)$ this is the weight of the prime remainder.
+
+\subsection{In the construction}
+The coordinates of the vectors in the determinant are derivatives (jets) of theta functions of elliptic curves with complex multiplication by $K$. At a prime inert in $K$ such a curve has supersingular reduction, and derivatives of high order are divisible by powers of $p$. The field is $E=K(\zeta)$, with $\zeta$ a root of unity of order $q_1=q_0T$; its $f=T\varphi(q_0)$ infinite places form the group $\Phi\cong(\Z/q_1)^\times$, the \emph{$a$-places} $\Phi_a$ are the $T$ places $\equiv1\pmod{q_0}$, and the \emph{$b$-places} $\Phi_b$ are a sparse set of places $\equiv-1\pmod{q_0}$ with $\#\Phi_a\le\#\Phi_b\log b$. A place $\tau$ carries a weight $\kappa(\tau)$, equal to $b$ on $\Phi_b$ and to $a/x_1$ elsewhere, where $x\le x_1$ are the two cut-offs, $b\ge x_1$ is a third scale, and $a=xb$. The divisibility of a derivative of order $y$ at the place $\tau$, weighted by $\log p$ and summed over $p$, is the \emph{prime sum}
+\[
+\sfin(y,\tau)=\sum_{1\le\nu\le a}\Lambda_K(\nu)\Bigl(\frac y\nu-\kappa(-\nu\tau)\Bigr)_+,\qquad\Lambda_K=\Lambda\,(1-\chi_d),
+\]
+and its archimedean size is charged $\sinf(j)=\log j!+j\log(M/\Omega)$ for an order $j$, with $20\log b\le\log(M/\Omega)\le23\log b$. Since every weight is at least $a/x_1$, for orders $0\le y\le a$ the terms with $\nu>x_1$ vanish and $0\le\sfin(y,\tau)\le4y\log x_1\le y\log b$; so every derivative costs more than its divisibility repays, $\sinf(\kappa)-\sfin(\kappa,\tau)\ge\kappa\log b$.
+
+\emph{Ramps instead of floors.} The divisibility is measured by ramps $(y/\nu-\kappa)_+$, piecewise linear in the order $y$, with no floor in them. The exponent asked of each prime $\ell$ is rounded once, to $g_\ell=\lfloor\mathrm{gain}_\ell-\mathrm{err}_\ell\rfloor$ (\lean{New.Data.gainExponent}), and the total loss from rounding is at most $\sum\log\ell$ over the non-split primes $\ell<x_1$ and the level $N$, which is at most $b$. The errors of the argument are counted in the unit $fa\log^3b$, so the rounding costs less than a fraction $1/x$ of the unit. A factorial rounds once for each prime power; here the rounding happens once for each prime, and this is what lets the count be exact to leading order.
+
+\emph{The prime sum is the prime remainder.} For an integer $A$ and $0<z\le A$,
+\begin{equation}\label{eq:ramp}
+\sum_{n\le A}\lambda_q(n)\Bigl(\frac An-\frac Az\Bigr)_+=A\Bigl(R_q(z)+\frac{\log z}{\varphi(q)}+c_q\Bigr).
 \end{equation}
-and $\int_1^\infty G_\chi(x)x^{-s-1}dx=\frac12\bigl(F_\chi(s)+F_{\bar\chi}(s)\bigr)$ with
-\[
-F_\chi(s)=-\frac{L'}L(s,\chi)\frac1{s(s-1)}+\frac{L'}L(1,\chi)\frac1{s-1}.
-\]
-These continue meromorphically to $\C$. In $\Re s>0$ the poles are simple, at the zeros $\rho$, with residue $-m(\rho)/(\rho(\rho-1))$. Under RH, $G(x)=O(x^{1/2})$ by the explicit formula. The route proves bounds of this kind only from above, and only on sparse windows. The following criterion shows that this suffices.
+A ramp with a constant cut-off $\kappa=A/z$ is $A$ times the sum that defines $R_q(z)$: the weight $\frac1n-\frac1z$ of the remainder is the ramp. Section~\ref{sec:half} shows which remainders the prime sums at the $a$-places produce.
 
-\begin{theorem}[one-sided bound on windows]\label{thm:landau}\Sbk
-Let $H\colon[1,\infty)\to\R$ be measurable with $|H(x)|\le Bx$, and suppose that $A(s)=\int_1^\infty H(x)x^{-s-1}dx$ extends from $\Re s>1$ to a meromorphic function on $\C$. Let $0\le\theta<1$. Suppose every pole of $A$ in $\Re s>\theta$ is simple with real part $<1$, and every real pole $p>\theta$ has positive residue. If for some $\lambda>1$, $C>0$ and arbitrarily large $Y$
+The divisibility of the derivatives is proved in the code in \lean{New/Derivatives} (derivatives that count primes, the field and its characters, the formal group, the integral vacuum, sharpness of the bound). The book will treat it in Chapters~26--32, which are not yet written.
+
+\Book{Ch.~11 (step 4), Ch.~12 (the lemniscate), Ch.~23 (prime sums, the main amount and the remainder); Ch.~26--32 to be written}
+
+\section{One determinant from both sides}\label{sec:centre}
+
+This is the centre of the design. One quantity, the covolume of a family of target forms plus twice its index, is bounded from above (Theorems A and B) and from below (Theorem C). Both bounds contain the same main amount $h$, which is never evaluated and cancels.
+
+\subsection{The quantities compared}
+Put
 \[
-H(x)\le Cx^\theta\qquad(x\in[Y,Y^\lambda]),
+\hdir=\sum_{\tau\in\Phi}\Bigl(\sinf\bigl(\kappa(\tau)\bigr)-\sfin\bigl(\kappa(\tau),\tau\bigr)\Bigr),\qquad h=mk\,\hdir,
 \]
-then $A$ has no pole in $\Re s>\theta$.
+\[
+\smain=a\Bigl(\log\frac a{\bar\kappa}+c_1\Bigr),\qquad\rem=\sum_{\tau\in\Phi_a}\bigl(\sfin(a,\tau)-\smain\bigr),
+\]
+where $m$ is the number of lifts, $k$ the rank of the source, $\log\bar\kappa$ the mean of $\log\kappa$ over $\Phi$, and $c_1$ the constant of $R_1$. The cost $\hdir$ of one direction is the size of a derivative of order $\kappa(\tau)$ at each place less its guaranteed divisibility; the code calls it an idle direction, one of the about $k$ further directions in which a lift differentiates. The \emph{main amount} $h$ charges it once for each of the $m$ lifts and $k$ directions. It satisfies $b\,\#\Phi_a\le\hdir\le25fb\log b$, hence $h\ge x^4fa$ and $h\ge0$. The \emph{remainder} $\rem$ is the prime sums at the $a$-places less their expected value $\smain$.
+
+\subsection{The target as a twisted lattice}\label{sec:twisted}
+The \emph{target} $\cT$ is the space of good forms of principal level on a definite unitary group $\mathrm U(Y_0)$ over $E$, of dimension $D$. A \emph{twist} is an anticyclotomic character $\xi$ of $\mathrm U(1)(\mathbb A_E)$ of weight $0$, tamely ramified on a finite set $Q(\xi)$ of places prime to $MN$ and disjoint from its conjugate; it is \emph{$m$-fold} if its first $m$ powers still ramify at every place of $Q(\xi)$. For each $m$-fold twist $\xi$, $\Theta_\xi$ is the chain $Y_0\to Y_1\to\dots\to Y_m$ of $m$ theta lifts, the $j$-th twisted by $\xi^j$. The twist $\xi$ is \emph{allowed} at $\ell$ if $\ell\nmid\Nm Q(\xi)$; the trivial twist is allowed everywhere. A form $y\in\cT$ is integral at a prime place $\iota\mid\ell$ if $\Theta_\xi y$ is integral at $\iota$ for every $\xi$ allowed at $\ell$. A family $y=(y_i)$ has
+\begin{itemize}[nosep]
+\item \emph{index at most $\delta$} if there are $\delta_\ell\ge0$ with $\sum\delta_\ell\log\ell\le\delta$ and, at each $\iota\mid\ell$, one matrix $u$ integral at $\iota$, the same for all twists allowed at $\ell$, with $|\det u|_\iota\ge\ell^{-\delta_\ell}$ and every $\sum_ku_{ik}y_k$ integral at $\iota$;
+\item \emph{covolume at most $c$} if $|\det(\langle\sigma\Theta_1y_i,\sigma\Theta_1y_k\rangle)|\le e^c$ for every automorphism $\sigma$ of $\C$, where $\sigma$ acts on coordinates in which the inner product has a rational positive definite matrix.
+\end{itemize}
+Sizes are read through the untwisted chain $\Theta_1$ alone; integrality at $\ell$ through all twists allowed at $\ell$. The \emph{volume} of a twist is $Z(\xi)=\det(\Theta_\xi^*\Theta_\xi)$, so that $\Gram(\Theta_\xi w)=Z(\xi)\Gram(w)$ for every basis $w$ of $\cT$.
+
+\begin{theorem}[a twist for each prime]\label{thm:twist}
+Let $y_1,\dots,y_n,z_1,\dots,z_{n'}$ be a basis of the space of a twisted lattice whose maps $\Theta_\xi$ are injective, choose for each prime place $\iota$ a twist $\xi_\iota$ allowed at the prime of $\iota$, and let $\gamma(\xi)\ne0$ be scalars with $\gamma(\xi)\Theta_\xi z_i$ integral wherever $\xi$ is allowed. If $y$ has covolume at most $c$ and index at most $\delta$, $\|\Theta_1z_i\|_\sigma^2\le e^{b_{\mathrm{short}}}$ for all $i$ and $\sigma$, and the families $\iota\mapsto|\gamma(\xi_\iota)|^{-2}$ and $\iota\mapsto Z(1)/Z(\xi_\iota)$ have heights at most $b_{\mathrm{den}}$ and $b_{\mathrm{vol}}$, then
+\[
+c+2\delta+n'\bigl(b_{\mathrm{short}}+b_{\mathrm{den}}\bigr)+b_{\mathrm{vol}}\ge0 .
+\]
 \end{theorem}
 
-\begin{proof}
-Suppose $\rho_0=\beta_0+i\gamma_0$ is a pole with $\beta_0>\theta$, and put $\theta'=\frac12(\theta+\beta_0)$. The set $P$ of poles is closed under conjugation, since $H$ is real.
-
-\emph{Base point.} For real $\sigma_1>1+(|\rho_0|^2+\gamma_0^2)/(\beta_0-\theta)$, a direct computation shows two things. Every pole with real part $\le\theta'$ is farther from $\sigma_1$ than $\rho_0$, and the distance $r$ from $\sigma_1$ to $P$ satisfies $r<\sigma_1-\theta'$. Avoiding countably many values of $\sigma_1$, the nearest poles are a single real pole $p_1$ or a conjugate pair $p_1,\bar p_1$, with $\theta'<\Re p_1<1$. Put $a=\sigma_1-1$; since $r/a\to1$ as $\sigma_1\to\infty$, we may assume $r/a$ is as close to $1$ as we like.
-
-\emph{Lower bound for one Taylor coefficient.} Let $T_k=\frac{(-1)^k}{k!}A^{(k)}(\sigma_1)=\int_0^\infty H(e^u)e^{-\sigma_1u}\frac{u^k}{k!}\,du$. Subtract the principal parts at the nearest poles and apply Cauchy's estimate to the rest on a slightly larger disc. In the real case $T_k=R_1r^{-k-1}+o(r^{-k-1})$ with $R_1>0$. In the conjugate case $T_k=2|R_1|r^{-k-1}\cos(\alpha+(k+1)\varphi)+o(r^{-k-1})$ with $0<\varphi<\pi/2$. Because the angle advances by $\varphi<2\pi/3$ at each step, every block of $\lceil2\pi/\varphi\rceil$ consecutive $k$ contains one with $\cos\ge\frac12$. So $T_k\ge\frac12|R_1|r^{-k-1}$ for all large ``good'' $k$, and good $k$ occur with bounded gaps.
-
-\emph{Upper bound from one window.} Let $L=\log Y$ and split $\int_0^\infty$ at $L$ and $\lambda L$. On $[L,\lambda L]$, $H(e^u)\le Ce^{\theta u}$, so the middle part is at most $C(\sigma_1-\theta)^{-k-1}\le C\kappa^{-k-1}r^{-k-1}$ with $\kappa=(\sigma_1-\theta)/(\sigma_1-\theta')>1$. On the outer ranges $|H(e^u)|e^{-\sigma_1u}\le Be^{-au}$, and the kernel $e^{-au}u^k/k!$ is concentrated near $u=(k+1)/a$ with relative width $k^{-1/2}$. Precisely, $\int_0^Le^{-au}u^k/k!\le e^{(b-a)L}b^{-k-1}$ for $b>a$, and $\int_{\lambda L}^\infty\le e^{-(a-b)\lambda L}b^{-k-1}$ for $b<a$. With $b=(1+\mu)r$ and $b=(1-\nu)a$ for small fixed $\mu,\nu$, both outer parts are at most $Br^{-k-1}e^{-\delta L}$ for some $\delta>0$ and all $k$ with $\xi_1L\le k+1\le\xi_2L$, where $a<\xi_1<\xi_2<\lambda a$ are fixed. This range is non-empty because $r/a$ is close to $1$ and $\lambda>1$.
-
-\emph{Contradiction.} For large $L$ the range $[\xi_1L,\xi_2L]$ contains a good $k$, and then $\frac12|R_1|\le2Be^{-\delta L}+C\kappa^{-\xi_1L}\to0$.
-\end{proof}
-
-\begin{corollary}[positive combinations]\label{cor:positive}\Sbk
-Let $\chi_1,\dots,\chi_N$ be non-principal characters and $w_i>0$. If $G+\sum_iw_iG_{\chi_i}\le Cx^\theta$ on windows $[Y,Y^\lambda]$ with $Y$ arbitrarily large, then $\zeta(s)\ne0$ ($s\ne1$) and $L(s,\chi_i)\ne0$ for $\Re s>\theta$.
-\end{corollary}
-\begin{proof}
-By \eqref{eq:mellin} the residue of the transform at a zero $\rho$ is $-c_\rho/(\rho(\rho-1))$ with $c_\rho=m_\zeta(\rho)+\frac12\sum_iw_i(m_{\chi_i}(\rho)+m_{\bar\chi_i}(\rho))\ge0$. At a real $\rho\in(\theta,1)$, $\rho(\rho-1)<0$, so the residue is positive. Theorem~\ref{thm:landau} gives $c_\rho=0$, and every term of $c_\rho$ vanishes.
-\end{proof}
-
-\emph{Why one side is enough.} A zero to the right of $\theta$ produces oscillation of size $x^{\Re\rho}$ in both directions. An upper bound alone cannot be beaten by cancellation between zeros, because in a positive combination the residues of shared zeros add with non-negative multiplicities. At real zeros the sign of the residue is the dangerous one, $-1/(\rho(\rho-1))>0$, and it is exactly the sign that the criterion assumes. So a possible Siegel zero is covered without extra work. A \emph{difference} $G-G_\chi$, which is what a single inert-prime computation produces (Section~\ref{sec:integer}), would need real zeros excluded separately; this is why the route works with positive combinations.
-
-\emph{Why windows are enough.} One high Taylor coefficient of the Mellin transform at a real point sees the function on a single logarithmic window, and its size is governed by the nearest singularity. So one window $[Y,Y^\lambda]$, with $Y$ large enough for the base point, already contradicts a zero. The route needs this because its arithmetic data exist only at scales $x$ in windows, of the form $[Y,Y^{3/2}]$ in the final assembly (Section~\ref{sec:inputs}).
-
-\emph{The target.} For a primitive $\psi$ of order $o$, let $K_\psi$ be the set of primitive characters inducing the powers $\psi^j$. Put
+Heights of families indexed by prime places are defined with one archimedean multiplier for all $\iota$ and numbers $y_\iota$ that may vary with $\iota$; they add under products, and the constant family $1$ has non-negative height. The proof writes, for each $\iota$,
 \[
-G_{\cyc\psi}=G+\frac1{3o+1}\sum_{1\ne\xi\in K_\psi}G_\xi .
+\Gram(1)=\Bigl(|\gamma(\xi_\iota)|^{2n'}\Gram(\xi_\iota)\Bigr)\cdot\Bigl(|\gamma(\xi_\iota)|^{-2}\Bigr)^{n'}\cdot\frac{Z(1)}{Z(\xi_\iota)},
 \]
-The weight $\frac1{3o+1}$ is what averaging over a host field produces (Section~\ref{sec:inputs}).
+bounds the heights of the three factors by $2\delta$, $n'b_{\mathrm{den}}$ and $b_{\mathrm{vol}}$, and applies the product formula to the constant family $\Gram(1)$, whose conjugates are bounded by $e^{c+n'b_{\mathrm{short}}}$, the covolume of the completed family. Each prime place may thus read valuations through its own twist, while the archimedean size is read once. When $b_{\mathrm{vol}}$ is negative, the twists see a divisibility that the untwisted integral structure does not, and the lower bound rises. A divisibility at $\ell$ is invisible to a twist not allowed at $\ell$; with the trivial twist alone the theorem gives only $c+2\delta\ge0$, as in Theorem~\ref{thm:gram}. In the code this is \lean{New.TwistedLattice.covolume_add_index_nonneg}.
 
-\begin{theorem}[what remains to prove]\label{thm:target}\Scd
-Let $\psi$ be primitive. There are $\lambda>1$ and $\eps_1>0$ such that for every $\eps\in(0,\eps_1)$ there are windows $[Y,Y^\lambda]$ with $Y$ arbitrarily large on which $G_{\cyc\psi}(x)\le x^{1/2+9\eps}$ for all large $x$.
+\subsection{The three theorems}
+The \emph{source} $\cS$ is a space of algebraic modular forms on a definite unitary group, with integral forms $\cS^{\mathrm{int}}$; $\bar G$ is a finite group, and $\mathfrak p_g\colon\cS\to\cT$ is the translate by $g\in\bar G$ of a normalised Poincar\'e map.
+
+\begin{theoremA}
+\textup{(a)} $\cS$ is spanned by the forms $\varphi\in\cS^{\mathrm{int}}$ with $\|\Theta_1\mathfrak p_g\varphi\|_\sigma^2\le\exp\bigl(h-m\,\rem+fa\log^4b\bigr)$ for all $g\in\bar G$ and all $\sigma$. \textup{(b)} For finite $\Sigma\subset\bar G$, every finite family of forms each in some $\mathfrak p_g(\cS^{\mathrm{int}})$, $g\in\Sigma$, has index at most $\#\Sigma\cdot\dim\cS\cdot2fa\log^3b$.
+\end{theoremA}
+
+\begin{theoremB}
+There is $\Sigma\subset\bar G$ with $\#\Sigma\cdot\dim\cS\le5D\log(1+2b^2)$ and $\dim\sum_{g\in\Sigma}\mathfrak p_g(\cS)\ge(1-4/b^2)D$.
+\end{theoremB}
+
+\begin{theoremC}
+If $y_1,\dots,y_n\in\cT$ are linearly independent, $n\ge(1-4/b^2)D$, and the family has index at most $\delta$ and covolume at most $c$, then $c+2\delta\ge D\bigl(h-3fa\log^4b\bigr)$.
+\end{theoremC}
+
+In the code: \lean{New.Data.span_short_integralRamified_eq_top} and \lean{New.Data.indexLe_normalizedPoincare} (A), \lean{New.Data.enough_forms} (B), \lean{New.Data.integral_forms_long} (C). Theorem~A is an upper bound in which the main amount appears with the remainder subtracted; Theorem~C a lower bound in which it appears alone.
+
+\emph{Where $h$ enters each side.} In Theorem~A the forms are normalised by $c_B=\prod_\ell\ell^{-g_\ell}$, which divides out the divisibility asked of the chain at each non-split prime below $x_1$ (and at $N$), as $Q$ is divided out in Section~\ref{sec:gram}. What survives in the size is the main amount less the remainder, once for each of the $m$ lifts. The head of \lean{New/Reduction/MainInequality.lean} lists what cancels on the way: the gains $\sum\mathrm{gain}_\ell\log\ell$ against $\log c_B$; the constant $c_1$ between the period and the expected value, since $\log(M/\Omega)=1+c_1+\log(M\mathrm{rd}_E/2\pi)$; the excesses of the $m$ lifts against the level, $m(\sinf(a)-\smain)-a\log N\le32\,a\log b$; the main terms $\log x$, $\log x_1$, $c_1$ of the prime sums against $\smain$; and the constant $c_{q_0}$ between the two cut-offs (Section~\ref{sec:half}). Theorem~C is Theorem~\ref{thm:twist} for the target with
+\[
+b_{\mathrm{short}}=2x_1^2b^2,\qquad b_{\mathrm{den}}=b,\qquad b_{\mathrm{vol}}=D\bigl(b+E_0-h\bigr),\qquad E_0=fa\log^4b ;
+\]
+the completion costs $n'(2x_1^2b^2+b)\le Db$, and $b\le E_0$, so $c+2\delta\ge D(h-3E_0)$. The volume of the chain factors into volumes of one-step lifts. Per dimension of the target, the ratio $Z_j(1)/Z_j(\xi^j)$ of the determinants of the $j$-th single lift $W_j\to V_j$ is allowed the height $k(\beta_0\log b-\hdir)$, with $\beta_0=fa\log^3b/(mk)$: each of the $m$ lifts repays $k\,\hdir$ of the main amount, and the share $fa\log^4b$ of the chain is divided equally among them. These three bounds, and the injectivity of every $\Theta_\xi$, are inputs of Theorem~C that the book states and does not yet prove; the height of $Z(1)/Z(\xi_\iota)$ is obtained in the code with Hecke $L$-values and Galois representations.
+
+\subsection{The main inequality}\label{sec:derivation}
+\begin{theorem}[main inequality]\label{thm:star}
+$m\,\rem\le fa\log^5b$.
 \end{theorem}
 
-In the code this is stated in two parts. The conditional part holds for every $\lambda>1$: if host fields with the data of the construction exist at the scales of windows $[Y,Y^\lambda]$ and satisfy the window bound for Tate--Shafarevich groups, the inequality holds for all $\eps$ below some unspecified $\eps_1$ (\lean{TopG}). The supply part provides the host fields on windows $[Y,Y^{3/2}]$ for every $0<\eps<\frac1{52}$ (\lean{HostExW}). So $\frac32$ appears only in the final assembly, and $\frac1{52}$ only in the lemmas of the construction.
-
-By Corollary~\ref{cor:positive}, Theorem~\ref{thm:target} for every $\psi$ and every small $\eps$ gives (ZF), and so GRH for Dirichlet $L$-functions: the passage from primitive characters to all characters, (ZF)$\Rightarrow$(ZF$^*$), is classical, and the deduction of the final statements from (ZF$^*$) is the endgame. In the code the exponent is $\frac12+(e_D+e_L+7)\eps$, with $e_D,e_L$ parameters of the final estimate (\lean{core_gm}); some instances take $(e_D,e_L)=(2,0)$, the size model takes $e_D\le1$ and $e_L\le1$, and in both cases $e_D+e_L=2$. Theorem~\ref{thm:landau} is the pointwise variant that the book proves. The code proves a more general integrated form, \lean{landau_window}. Its hypotheses are $|H(x)|\le Cx^2$, a Mellin integral for $\Re s>2$, poles anywhere in $\Re s>0$, and, for every $\eta>0$, windows $[Y,Y^{1+\delta}]$ with a majorant $R\ge H$ satisfying $\int_Y^{Y^{1+\delta}}R(x)x^{-\theta-1}dx\le Y^\eta$. Its conclusion is that all poles have real part $\le\theta$, for $0<\theta<1$. The proof uses a positive-part inequality and a vertical shift of the base point. In its positive combinations the weights are arbitrary and positive, and the trivial character is optional \cite[Ch.~14]{book}. Jaswal knows no reference for the derivation as a whole \cite[\S3]{jaswal}, and Zhang places it in the tradition of Landau, Guinand, Turán and Weil \cite[\S2]{zhang}.
-
-\Book{Ch.~13 (the functions $G,G_\chi$), Ch.~14 (the criterion, with all constants), Ch.~15 (the reduction)}
-
-\section{The template: Stepanov's method}\label{sec:stepanov}
-
-The announcement calls the argument a descendant of Stepanov's method \cite{alpoge-remark}. We write Bombieri's form \cite{bombieri1974} so that its parts can be named.
-
-\begin{theorem}[Stepanov, Bombieri]\label{thm:stepanov}\Scl
-Let $X/\F_q$ be a smooth projective geometrically irreducible curve of genus $g$, with $q=q_0^2$ and $q_0>(g+1)^2$. Then $\#X(\F_q)\le q+(2g+1)\sqrt q$.
-\end{theorem}
-
-\begin{proof}
-Assume $N=\#X(\F_q)>0$ and fix $P_0\in X(\F_q)$. Let $L(j)$ be the functions with poles only at $P_0$, of order $\le j$. Take a power $M\le q$ of $p$ and integers $\ell,n$ with $\ell M<q$, and a basis $a_1,\dots,a_r$ of $L(\ell)$ with distinct pole orders. Such a basis exists, since $\dim L(j)/L(j-1)\le1$. Let $V=\{\sum_ia_i^Mb_i^q:b_i\in L(n)\}$. Two non-zero terms of such a sum have different pole orders, since $M(\mathrm{ord}\,a_i-\mathrm{ord}\,a_j)$ is a non-zero integer of absolute value $<q$. So $\dim V=\dim L(\ell)\dim L(n)\ge(\ell+1-g)(n+1-g)$.
-
-\emph{Comparison map.} $\delta(\sum a_i^Mb_i^q)=\sum a_i^Mb_i\in L(\ell M+n)$ is well defined, and it has a non-zero kernel element $f$ once $(\ell+1-g)(n+1-g)>\ell M+n+1-g$.
-
-\emph{Multiplicity.} At a rational $P\ne P_0$, $b_i(P)^q=b_i(P)$, so $f(P)=\delta(f)(P)=0$. Moreover $f=(\sum a_ib_i^{q/M})^M$, so $f$ vanishes to order $\ge M$ at $P$.
-
-\emph{Zeros against poles.} $f$ has at most $\ell M+nq$ poles, so $M(N-1)\le\ell M+nq$.
-
-\emph{Balance.} Take $n=M+2g$, $\ell=\lfloor gM/(g+1)\rfloor+g+1$ and $M=q_0$. Then $N-1\le q+\ell+2gq/M<q+(2g+1)q_0$.
+\begin{proof}[Derivation from Theorems A, B, C]
+Write $E_0=fa\log^4b$, $B=h-m\,\rem+E_0$ and $I_0=10\log(1+2b^2)\,fa\log^3b$. Take $\Sigma$ as in Theorem~B. By Theorem~A(a) the forms $\varphi\in\cS^{\mathrm{int}}$ with $\|\Theta_1\mathfrak p_g\varphi\|^2_\sigma\le e^B$ span $\cS$, so their images under the $\mathfrak p_g$, $g\in\Sigma$, span $\sum_{g\in\Sigma}\mathfrak p_g(\cS)$; choose among them a basis $y_1,\dots,y_n$ of this span. Then $(1-4/b^2)D\le n\le D$. By Hadamard's inequality the family has covolume at most $nB$. By Theorem~A(b) and the bound for $\#\Sigma$ in Theorem~B, it has index at most $\#\Sigma\dim\cS\cdot2fa\log^3b\le DI_0$. Theorem~C gives
+\[
+D(h-3E_0)\le n\,(h-m\,\rem+E_0)+2DI_0 .
+\]
+Since $h+E_0\ge0$ and $n\le D$, $n(h+E_0)\le D(h+E_0)$; subtracting, the main amount disappears:
+\[
+n\,m\,\rem\le D\,(4E_0+2I_0).
+\]
+Finally $D\le2n$, because $4/b^2\le\frac12$, so $m\,\rem\le2(4E_0+2I_0)=8fa\log^4b+40\log(1+2b^2)\,fa\log^3b\le fa\log^5b$.
 \end{proof}
 
-Three ingredients carry the proof, and each has a counterpart later.
-\begin{enumerate}[nosep,label=(\roman*)]
-\item \emph{Zeros with multiplicity.} The auxiliary function vanishes to order $M$ at every rational point.
-\item \emph{A global count.} A non-zero function has as many zeros as poles, so the total order of vanishing is bounded by a degree.
-\item \emph{Cheap multiplicity.} The Frobenius makes $f$ agree with the much smaller $\delta(f)$ at rational points. So the order $M$ is paid for by $\dim L(\ell M+n)$, not by the degree of $f$.
-\end{enumerate}
-Before the final choice the error is $\ell+2gq/M$ with $\ell\approx M$. One term grows with the multiplicity and the other decreases, and they balance at $M=\sqrt q$: this balance gives the square-root error. With $M=1$ one gets only $N\lesssim(2g+1)q$. Section~\ref{sec:accounting} has the same balance with the chain length $m$ in the role of $M$ and the scale $x$ in the role of $q$.
+The inequality is \lean{New.star_inequality}. The main amount enters the upper bound with coefficient $n$ and the lower bound with coefficient $D$, and $n$ is within a factor $1-4/b^2$ of $D$ by Theorem~B. What survives is the errors, smaller than $h$ by a factor of at least $x^4/\log^5b$. So each theorem has to be accurate to a relative error of about $\log^4b/x^4$: Theorem~A must capture the divisibility of the lifts almost exactly, Theorem~B may lose only the fraction $4/b^2$ of the dimension, and Theorem~C may lose nothing of the main amount.
 
-\begin{center}
-\small
-\begin{tabular}{@{}p{0.42\linewidth}p{0.5\linewidth}@{}}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
 \toprule
-Stepanov--Bombieri & the route\\
+error, per dimension of the target & from & amount\\
 \midrule
-rational points of $X$ & primes inert in $\Q(\sqrt{-d})$ up to the scale $x$\\
-auxiliary space $V$ & lattices $N_u$ of automorphic forms (Section~\ref{sec:chain})\\
-vanishing to order $M$ & divisibility of the composite of $m$ lifts at inert primes\\
-zeros $\le$ poles & Bost's slope inequality, averaged by the frame theorem\\
-pole order at $P_0$ & heights of the period maps and covolumes\\
-balance at $M=\sqrt q$ & balance at $m=\sqrt x$\\
+size of the lifts & Theorem A(a) & $fa\log^4b$\\
+index, counted twice & Theorems A(b) and B & $20\log(1+2b^2)\,fa\log^3b$\\
+covolume & Theorem C & $3fa\log^4b$\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\Book{Ch.~18; the computed comparison for $y^2=x^3+x+1$ is in \cite[Fig.~2]{adriazola}}
+\subsection{The sizes}
+All quantities depend on the large integer $x$ and on $\eta\in(0,\frac1{100})$; the data exist at every large $x$ with these sizes (\lean{New.eventually_exists_data}). They exist only for enormous $x$: for the smallest parameters $q_0=18480$, $d=9239$, the conditions on the data force $x\ge\exp(3.6\cdot10^{18})$. The argument is asymptotic.
 
-\section{Zeros against poles over a number field}\label{sec:bost}
-
-Over $\Z$ the counterpart of ``zeros $\le$ poles'' is the product formula: if an integer $\Delta\neq0$ is divisible by $p^{e_p}$ for every $p$, then $\sum_pe_p\log p\le\log|\Delta|$. The lattice form is Bost's slope inequality. We use the notation of Hermitian vector bundles $\overline E$ over the ring of integers $\mathcal O_k$ of a number field $k$: $\hdeg$ and $\hmu=\hdeg/\mathrm{rk}$ normalised by $[k:\Q]$, maximal slope $\hmu_{\max}$, and the height $h(\varphi)=[k:\Q]^{-1}\sum_vn_v\log\|\varphi\|_v$ of a $k$-linear map.
-
-\begin{theorem}[Bost]\label{thm:bost}\Scl
-Let $\varphi\colon E_k\to F_k$ be injective. Then $\hmu_{\max}(\overline E)\le\hmu_{\max}(\overline F)+h(\varphi)$. More generally, let $F_k=F_0\supset F_1\supset\dots\supset F_J$ be subspaces with $\varphi^{-1}(F_J)=0$, $E_i=E\cap\varphi^{-1}(F_i)$ saturated, and $\varphi_i\colon E_i/E_{i+1}\to F_i/F_{i+1}$ the induced maps with quotient metrics. Then
-\[
-\hdeg\,\overline E\le\sum_{i:\,E_i\ne E_{i+1}}\mathrm{rk}(E_i/E_{i+1})\bigl(\hmu_{\max}(\overline{F_i/F_{i+1}})+h(\varphi_i)\bigr).
-\]
-\end{theorem}
-
-The filtration is the filtration by order of vanishing. So the second form is ``zeros against poles'': the number of zeros counted with multiplicity is bounded by the slopes and the heights \cite{bost1996}. The form that the route uses compares divisibility with size directly.
-
-\begin{corollary}[divisibility against size]\label{cor:div-size}\Sbk
-Let $T\colon L\to M$ be an injective map of Hermitian lattices of the same rank with $T(L)\subset\prod_pp^{e_p}M$. Then
-\[
-\sum_pe_p\log p\le\log\|T\|+\hmu_{\max}(\overline M)-\hmu(\overline L).
-\]
-\end{corollary}
-\begin{proof}
-Put $D=\prod_pp^{e_p}$. Then $T$ maps the larger lattice $D^{-1}L$ into $M$, so the finite part of its height is $\le0$, and $\hmu(D^{-1}L)=\hmu(L)+\log D$. Theorem~\ref{thm:bost} for $T\colon D^{-1}L\to M$, with $h(T)\le\log\|T\|$, and $\hmu\le\hmu_{\max}$ give $\hmu(L)+\log D\le\hmu_{\max}(\overline M)+\log\|T\|$.
-\end{proof}
-
-\emph{The form in the code.} Theorem~\ref{thm:bost} is used here as the classical theorem. The code proves a form with a weaker height, \lean{SlopeIneqMean} (\lean{slope_inequality_mean}). It is stated over a totally complex field, with slopes $\mu=2\hmu$ (the code divides by the number of places, not of embeddings) and with the doubled archimedean height $2h_\infty(\varphi)=\frac2{[k:\Q]}\sum_{v\mid\infty}n_v\log\|\varphi\|_v$ (\lean{htMap}), and it requires $\varphi(A)\subseteq B$ for the lattices $A$, $B$ in source and target. For $\varphi$ injective on $A$ it gives $\mu_{\max}(A)\le\mu_{\max}(B)+2h_\infty(\varphi)$, together with two inequalities for minimal slopes. Since $\varphi(A)\subseteq B$, the finite part of $h(\varphi)$ is $\le0$, and the code drops it. So divisibility never enters through the height of a map. It enters by changing the lattice, as in the proof above: if $\varphi(A)\subseteq IB$ for an ideal $I$, then $\varphi$ maps $I^{-1}A$ into $B$, and $\mu(I^{-1}A)=\mu(A)+2\log N(I)/[k:\Q]$ (\lean{IdealScale}). A sublattice $A'\subseteq A$ of the same rank $r$ costs $\mu(A')=\mu(A)-\frac2r\sum_w\ell_w\,\mathrm{len}_w(A/A')$, with $\ell_w=\log N(w)/[k:\Q]$ and $\mathrm{len}_w$ the length over the local ring at $w$ (\lean{IndexMu}). The divided lattices of Section~\ref{sec:chain} are of this kind, $N_u=\prod_w\mathfrak p_w^{-\lfloor e_ws_u(w)\rfloor}\Lambda_u$, where $s_u(w)$ is the exponent of $p$ in the divisibility at $w$ and $\Lambda_u$ has finite colength in a base lattice, and their slopes are computed by these two formulas. In the reconstruction the length term carries an extra factor $e_w$ \cite[(4.15)]{adriazola}; the code has none \cite[Ch.~29]{book}.
-
-For $L=M=\Z$ and $T=\Delta$ this is the product formula. Chebyshev's bound is this case. Every prime of $(n,2n]$ divides $\binom{2n}n\le4^n$, so $\sum_{n<p\le2n}\log p\le2n\log2$. The same mechanism in rank $n$ gives a lower bound: if $d=\mathrm{lcm}(1,\dots,2n-1)$, then $dH_n$ is an integer matrix for the Hilbert matrix $H_n$, and $d^n\det H_n\ge1$ gives $\psi(2n-1)\ge2n\log2-\log2\pi+o(1)$. This is Corollary~\ref{cor:div-size} for the lattice of integer polynomials in $L^2(0,1)$.
-
-\emph{Why the comparison must be exact to the linear term.} Legendre's formula gives $\log n!=\sum_{r\le n}\Lambda(r)\lfloor n/r\rfloor$. The left side is $n\log n-n+O(\log n)$. The right side without floors is $n\sum_{r\le n}\Lambda(r)/r$, which carries $G$; the fractional parts contribute $\sum_r\Lambda(r)\{n/r\}$, which lies in $[0,\psi(n)]$ and is genuinely of size $n$. So a single integer determines $\psi(n)-n$ only up to $O(n)$, and the information sits in the fractional parts. The comparison therefore needs three things.
-\begin{enumerate}[nosep,label=(W\arabic*)]
-\item \emph{Smooth exponents.} The divisibility must be measured by ramps $(a/n-w)_+$ rather than floors, so that nothing is lost to rounding.
-\item \emph{A size exact to its linear term.} On both sides the main term is $a\log a$ plus a linear term $ca$. An error $\delta$ in the constant $c$ costs $\delta a$, which swamps the defect $G(a)=O(a^{1/2+\eps})$ that is to be detected. So the archimedean size must be computed with its linear coefficient exact, and the error must be $o(a)$, eventually $O(a^{1/2+\eps})$.
-\item \emph{All primes.} The inert primes of one quadratic field are half of the primes, and their sum detects only $G-G_\chi$. The divisibility must occur at sets of primes whose weighted sums combine to a positive combination of the $G_\xi$ (Sections~\ref{sec:accounting} and~\ref{sec:inputs}).
-\end{enumerate}
-Rounding is the reason that the objects must be maps between lattices, whose exponents and sizes are averaged, and not single integers.
-
-\emph{Powers are not multiplicity.} The naive substitute for order of vanishing over $\Z$ is a power of the auxiliary polynomial. Selberg's integrals $I_{n,m}=\int_{[0,1]^n}\prod_{i<j}(x_i-x_j)^{2m}dx$ give $n\,\psi(2m(n-1)+1)\ge\log(1/I_{n,m})$. Plotted against $N=2m(n-1)+1$, the curves for $m=1,2,4,8$ approach $\log2$ from below, a larger power lying slightly lower \cite[Fig.~5]{adriazola}. A power raises the degree in the same proportion as the order of vanishing, so the decisive ratio does not move. Stepanov escapes this through the Frobenius, ingredient (iii). Over $\Z$ a substitute must raise the order of vanishing at a cost smaller than the cost of raising the degree. Section~\ref{sec:chain} explains why a chain of theta lifts does this.
-
-\Book{Ch.~19 (Chebyshev, Hilbert, Selberg), Ch.~20 (slopes and Bost)}
-
-\section{The new integer: Taylor coefficients of theta at a CM point}\label{sec:integer}
-
-This is the centre of the design. The analytic quantity to be bounded, $G-G_\chi$, is \emph{exactly} the defect of a product-formula inequality for Taylor coefficients of theta functions at CM points.
-
-\subsection{The identity}
-Let $d>3$ be a prime, $d\equiv3\pmod4$, $\chi=\chi_{-d}$ the quadratic character, and call $p$ inert if $\chi(p)=-1$. For $a\ge1$ put
-\[
-D(a)=\sum_{n\le a}\Lambda(n)\bigl(1-\chi(n)\bigr)\Bigl(\frac an-1\Bigr),\qquad M(a)=a\Bigl(\log a-1-\gamma+\frac{L'}L(1,\chi)\Bigr).
-\]
-For a prime power $n=p^i$, $1-\chi(n)$ is $2$ if $p$ is inert and $i$ is odd, $1$ if $p=d$, and $0$ otherwise. So
-\[
-D(a)=2\sum_{p\ \mathrm{inert}}\log p\sum_{i\ \mathrm{odd}}\Bigl(\frac a{p^i}-1\Bigr)_++\log d\sum_{i\ge1}\Bigl(\frac a{d^i}-1\Bigr)_+ .
-\]
-
-\begin{proposition}[the inert-prime identity]\label{prop:inert}\Sbk
-For all real $a\ge w>0$,
-\[
-2\sum_{p\ \mathrm{inert}}\sum_{i\ \mathrm{odd}}\log p\Bigl(\frac a{p^i}-w\Bigr)_++\log d\sum_{i\ge1}\Bigl(\frac a{d^i}-w\Bigr)_+=a\Bigl(\log\frac aw-1-\gamma+\frac{L'}L(1,\chi)\Bigr)+w\Bigl(G\bigl(\tfrac aw\bigr)-G_\chi\bigl(\tfrac aw\bigr)\Bigr).
-\]
-In particular $D(a)-M(a)=G(a)-G_\chi(a)$.
-\end{proposition}
-\begin{proof}
-The left side is $\sum_{n\le y}\Lambda(n)(1-\chi(n))(a/n-w)$ with $y=a/w$, that is $w\sum_{n\le y}\Lambda(n)(y/n-1)-w\sum_{n\le y}\Lambda(n)\chi(n)(y/n-1)$. By the definitions this is $w(G(y)+y\log y-(1+\gamma)y)-w(G_\chi(y)-\frac{L'}L(1,\chi)y)$, which is the right side.
-\end{proof}
-
-The proof is two lines, and the content is in the reading. The left side is a sum of $p$-adic exponents, the divisibility side. The main term is $a\log a$ minus a linear term, the size side. The defect is the error of the prime number theorem and of its twist by $\chi$, integrated once. A bound $D(a)\le M(a)+O(a^{1/2+\eps})$ for a family of $a$ is a bound for $G-G_\chi$ from above. Table~\ref{tab:inert} shows the sizes; the identity itself is exact, and both columns agree to every printed digit.
-
-\begin{table}[ht]
-\small
-\centering
-\begin{tabular}{@{}rrrrrr@{}}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}@{}}
 \toprule
-$d$ & $a$ & $D(a)$ & $M(a)$ & $D(a)-M(a)=G(a)-G_\chi(a)$ & $\sqrt a$\\
+quantity & role & size\\
 \midrule
-7 & $10^4$ & 76493.871 & 76487.604 & 6.267 & 100\\
-7 & $10^6$ & 12253853.518 & 12253930.583 & $-77.065$ & 1000\\
-11 & $10^6$ & 12154354.601 & 12154076.589 & 278.012 & 1000\\
-19 & $10^5$ & 985004.059 & 985079.612 & $-75.553$ & 316\\
-23 & $10^6$ & 11816282.803 & 11816173.945 & 108.858 & 1000\\
-31 & $10^6$ & 11787702.582 & 11787137.741 & 564.841 & 1000\\
+$m$ & number of theta lifts, a power of $2$ & $\sqrt x\le m\le2\sqrt x$\\
+$r$, $k$ & ranks of the hermitian spaces & $x^5\le r\le3x^5$, $r/2\le k\le r$\\
+$x_1$ & second cut-off & $\lfloor\exp(x^{\eta/6})\rfloor$, so $x^{10^6}\le x_1$\\
+$b$ & weight at the $b$-places & $x^\eta\le\log b\le x^\eta+1$, and $x_1^{10^6}\le b$\\
+$a$ & order of differentiation at the $a$-places & $a=xb$\\
+$f$ & number of infinite places of $E=K(\zeta)$ & $f=T\varphi(q_0)\ge x^{11}$\\
+$M$, $N$ & levels & $b^{20}\le M\le b^{22}$; $m\log b\le\log N\le30\,m\log b$\\
+$h$ & main amount & $h\ge x^4fa$\\
+errors & in Theorems A, B, C & at most $fa\log^5b$ in all\\
 \bottomrule
 \end{tabular}
-\caption{The two sides of Proposition~\ref{prop:inert} for $w=1$ (computed, not a proof). The values of $\frac{L'}L(1,\chi_{-d})$ come from Hurwitz zeta values at $25$ digits; for $d=7$ it is $0.015636\ldots$. The defect is of the size $\sqrt a$ that RH predicts, against main terms of size $a\log a$.}\label{tab:inert}
-\end{table}
+\end{center}
 
-\subsection{Where the divisibility comes from}
-Let $C$ have complex multiplication by $\mathcal O_K$, $K=\Q(\sqrt{-d})$, and let $p\ge5$ be inert. Then $C$ has supersingular reduction at $p$, and its formal group is a Lubin--Tate group of height two over $\Z_{p^2}$, with logarithm $\ell(X)=\sum_{j\ge0}X^{p^{2j}}/p^j$ in a suitable parameter.
+\Book{Ch.~21 (a twist for each prime), Ch.~22 (the data and their sizes), Ch.~23 (the twisted lattice of target forms), Ch.~24 (the three theorems and the main inequality); Theorems A, B, C in Ch.~33--41, 42--50 and 51--68, to be written}
 
-\begin{lemma}[the credit]\label{lem:credit}\Sbk
-Let $F(X)\in\Z_{p^2}[[X]]$ and write $F(\ell^{-1}(z))=\sum_ac_az^a$. Then
+\section{Iteration and the exponent one half}\label{sec:half}
+
+\subsection{Two cut-offs}
+The prime sums at the $a$-places are prime remainders at two scales. For every $n\ge1$,
 \[
-v_p\bigl(a!\,c_a\bigr)\ \ge\ \frac{a-s_p(a)}{p-1}-\frac{a-1}{p^2-1}\ =\ \frac{ap}{p^2-1}-O(\log a),
+\sum_{\tau\in\Phi_a}\Lambda_K(n)\Bigl(\frac an-\kappa(-n\tau)\Bigr)_+=\#\Phi_a\,\Lambda_K(n)\Bigl(\frac an-\frac a{x_1}\Bigr)_+ +\#\Phi_b\,\lambda_{q_0}(n)\Bigl[\Bigl(\frac an-\frac ax\Bigr)_+-\Bigl(\frac an-\frac a{x_1}\Bigr)_+\Bigr].
 \]
-where $s_p(a)$ is the sum of the base-$p$ digits. At a split prime, where the logarithm is $\sum_jX^{p^j}/p^j$, the same computation gives no gain.
-\end{lemma}
-\begin{proof}
-Let $\varpi^{p^2-1}=p$. Then $\varpi^{-1}\ell(\varpi Y)=\sum_jp^{e_j}Y^{p^{2j}}$ with $e_j=\frac{p^{2j}-1}{p^2-1}-j=\sum_{i<j}p^{2i}-j\ge0$. So it is an integral series in $Y$ with linear term $Y$, and its compositional inverse $\epsilon(z)$ is integral. Hence $\ell^{-1}(z)=\varpi\,\epsilon(z/\varpi)$, the coefficient of $z^a$ in any integral series in $\ell^{-1}(z)$ has valuation $\ge-(a-1)v_p(\varpi)\ge-(a-1)/(p^2-1)$, and $v_p(a!)=(a-s_p(a))/(p-1)$ by Legendre's formula. At a split prime, $\varpi^{p-1}=p$, the loss is $(a-1)/(p-1)$, and the net bound is $(1-s_p(a))/(p-1)$: no gain.
-\end{proof}
-
-The credit $ap/(p^2-1)=\sum_{i\ \mathrm{odd}}a/p^i$ is the smooth form of the odd half of $v_p(a!)$. Weighted by $\log Np=2\log p$, it is the inert part of $D(a)$, with the node $w$ subtracted and the floors removed. This explains why inert primes and odd powers occur: the credit is the gap between the valuation of a factorial and the cost of rescaling the parameter of a height-two formal group. For one curve and one variable there is a classical divisibility with this exponent, due to Katz \cite{katz1981}. In the form that Jaswal recalls from Bannai and Kobayashi \cite[\S4.4]{jaswal}: for $p$ inert and prime to the discriminant of an integral Weierstrass model and $b\in\mathcal O_K$ prime to $p$, the $n$-th derivative at $0$ of $\wp(z)-z^{-2}$, times $(1-b^{n+2})(1-p^n)$, is divisible by $p^{\lfloor np/(p^2-1)\rfloor}$. We have not compared this form with Katz's article.\Ecl
-
-\subsection{The model, and what is used}
-The announcement's model object is $(D^a\vartheta)(0)/\Omega^a$, for the normalised sigma function $\vartheta$ of the CM curve, an invariant derivation $D$ and the CM period $\Omega$ \cite{alpoge-remark}. Suppose it were an algebraic integer, integral in the formal parameter at every inert prime, and of archimedean size $\exp(\frac12\ph(a)-\frac a2\log\Omega+O(a^{1/2+\eps}))$ at every embedding, as the Fock bound $|F^{(a)}(0)|\le S\,a!\,(e/a)^{a/2}$ suggests. Here $\Omega$ is the CM period in its class-mean normalisation: for the reduced forms of discriminant $-d$, with roots $\tau_{\mathfrak a}$ in the upper half-plane,
+Only $n$ prime to $q_1$ contribute, since the primes dividing $q_1$ split in $K$. For such $n$ and $\tau\in\Phi_a$ the place $-n\tau$ has class $-n$ modulo $q_0$, so it is a $b$-place, of weight $a/x$, only if $n\equiv1\pmod{q_0}$, and then for exactly $\#\Phi_b$ of the $\tau$. So every prime power is counted at the far cut-off $x_1$ by all $a$-places, and the prime powers $n\equiv1\pmod{q_0}$ are counted in addition between $x$ and $x_1$ by the sparse set of $b$-places. This is where the congruence condition and the smoothing weight of the prime remainder come from. Summing over $n\le a$ with \eqref{eq:ramp},
 \[
-\log\Omega:=\frac1h\sum_{[\mathfrak a]}\log\bigl(4\pi\,\Im\tau_{\mathfrak a}\,|\eta(\tau_{\mathfrak a})|^4\bigr)=\gamma+\log\frac{2\pi}{\sqrt d}-\frac{L'}L(1,\chi),
+\rem=a\Bigl(\#\Phi_b\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)+\#\Phi_a\,R_1(x_1)\Bigr)
 \]
-the second equality being Kronecker's first limit formula summed over the class group (the Chowla--Selberg formula in Kronecker's form). The code uses the period of the curve over the host field $E$, normalised by the relative different: $\log\Omega_E=\gamma+\log(2\pi/\mathrm{rd}_E)-\Re\frac{L'}L(1,\chi)$, with $\mathrm{rd}_E=|\mathrm{disc}\,E|^{1/[E:\Q]}$. The two differ by $\log(\mathrm{rd}_E/\sqrt d)=[E:\Q]^{-1}\log N_{E/\Q}\mathfrak D_{E/K}$, the contribution of the relative different of $E$ over $K$. Both identities are theorems of the code (\lean{logOmVal_eq}, \lean{meanLogPeriod_chowlaSelberg}), and we checked the class-mean identity numerically for eight values of $d$ \cite[Ch.~34 and App.~B]{book}. Then the product formula over $K$, with Lemma~\ref{lem:credit} at the inert primes, would bound the inert part of $D(a)$ by $\ph(a)-a\log\Omega$ plus linear terms fixed by the normalisations of $D$ and $\Omega$, plus errors. The terms $a\log a$ and $a\frac{L'}L(1,\chi)$ are those of $M(a)$. In the accounting the remaining linear terms cancel exactly, once the period is normalised by the root discriminant of the host field (Section~\ref{sec:accounting}). For one object the result would be a bound for a \emph{difference} $G-G_\chi$, which the criterion of Section~\ref{sec:criterion} does not accept without excluding real zeros, and its errors could not be made smaller than $O(a)$ (Section~\ref{sec:bost}).\Eex
+(\lean{New.Data.totalRemainder_eq}); the main terms $\log x$, $\log x_1$ and $c_1$ are removed exactly by $\smain$, and $c_{q_0}$ cancels between the cut-offs.
 
-Three facts qualify the model.
-\begin{itemize}[nosep]
-\item It fails as stated in the simplest cases. For the theta series of $\Z[i]$ the exponent of $3$ in $r_{30}$ is $14$ against $45$ predicted, and for derivatives of a Weierstrass sigma function Rubinstein computes the exponent of $3$ as $13$ at $n=101$, against $37.9$ \cite{rubinstein}. A single Taylor coefficient of $E_4$ at $i$ has only the rate $2n/(p^2-1)$ \cite[\S4.4, Fig.~6]{adriazola}.
-\item The theta function itself is not integral at a supersingular prime: its power series has radius of convergence less than one (Bannai--Kobayashi, as reported in \cite[\S4.4]{jaswal}). In the code the integral object is a \emph{corrected} kernel: the Taylor expansion at $0$ of a theta function of a lattice pair is $\exp(-\Upsilon)\cdot U$ with $U$ integral, where $\Upsilon$ is a sum of coboundaries of $-\log(\vartheta(z(t))/z'(0)t)$ for the formal group law, semilinear for the Frobenius of $\Q_{p^2}$ (\lean{first_kernel_law_global_small}, \lean{lubin_tate_transfer_integral}).\Ecd
-\item In the code the credit comes from large weights $\alpha_s$ at the tops of a chain through a valuation estimate with caps and losses (\lean{kernel_bounds_generic}), not from one derivative at one CM point.\Ecd
-\end{itemize}
-
-So Proposition~\ref{prop:inert} is the exact bridge, Lemma~\ref{lem:credit} is the mechanism, and the integrality of the corrected kernels is the deep local input. Rubinstein treats that input as a hypothesis (B), tests it to total degree $84$ at $\ell=3$, and proves his divisibility theorem under it for orbits of length two \cite[\S III.5]{rubinstein}. Adriazola reconstructs it from the code \cite[\S4.5]{adriazola}. Jaswal knows no reference \cite[\S4.4]{jaswal}.
-
-\Book{Ch.~26 (the identity), Chs.~28--29 (formal groups, kernels, the valuation estimate), Ch.~34 (the CM period)}
-
-\section{Multiplicity on the integers: the chain of theta lifts}\label{sec:chain}
-
-\subsection{Why one object is not enough}
-One object, one lattice map or one integer, gives a Chebyshev-type bound. Its errors are of order $x$: rounding (Section~\ref{sec:bost}), and the one-time cost of the sizes of the lattices at its two ends. Stepanov removes the corresponding error by vanishing to order $M$ at a cost of order $M$ in dimension rather than in degree. The route imitates this by composing many lifts.
-
-\subsection{The chain}
-Let $E/F$ be a CM field and $X_0\subset X_1\subset\dots\subset X_m$ totally definite Hermitian spaces with $\dim X_j=k+j(t+1)$. A \emph{chain} is a sequence of lifts $\Theta_j$ from automorphic forms on $\U(X_{j-1})$ to forms on $\U(X_j)$, the $j$-th of weight $\kappa_j=\frac12(k+(2j-1)(t+1))$. Since the groups are definite, forms are finite vectors of polynomials on frames. A lift is then a finite matrix, whose entries are values of polynomial differential operators at $0$ of the corrected theta kernels of Section~\ref{sec:integer}. In the code:
+\subsection{The bound}
+With the main inequality and $\#\Phi_a\le\#\Phi_b\log b$ this gives
 \[
-\Theta_j\varphi(c')=\sum_c|\mathrm{Stab}(c)|^{-1}\,(\text{det factors})\cdot P(\partial)\,\Theta^{\mathrm{ker}}_{c,c'}(0)\cdot\varphi(c)
+R_{q_0}(x)\le\frac{\varphi(q_0)\log^6b}{m}+|R_{q_0}(x_1)|+\log b\cdot|R_1(x_1)| .
 \]
-(\lean{lift_formula}, \lean{kerOpM}, \lean{chainOpM}).\Ecd
-
-\emph{Exponents add.} Suppose $\Theta_j(\Lambda_{j-1})\subset p^{e_j}\Lambda_j$ at an inert $p$, where the target lattice of each step is the source lattice of the next. Then the composite maps $\Lambda_0$ into $p^{e_1+\dots+e_m}\Lambda_m$, less the denominators of any Hecke operators inserted between the steps. With the credit of Lemma~\ref{lem:credit} at each step, the composite of $m$ lifts is divisible to $m$ times the credit. This is the analogue of vanishing to order $m$.\Ecl
-
-The code does not compose one-step inclusions at an inert prime. Its lemma \lean{chain_into} does this only for powers of the level prime $T_u$, to bound denominators. The divisibility at an inert place comes from a model of the whole chain at $w$, whose exponent is the sum of the terms of the single lifts minus a correction for each step (\lean{sum_over_primes_service}, \lean{SysTw}, \lean{CmpV}). This divisibility does not enter the gain side of the accounting. On the final route the link condition \lean{LinkG} behind (A1) and (A2) is proved with all kernel maps set to zero (\lean{admissible_family_no_kernel}), so these inequalities use no valuation estimate. The divisibility enters only through the integrality $B_u(N_u)\subset R^\vee$, the hypothesis of (A3) (Section~\ref{sec:accounting}).\Ecd
-
-\emph{The cost is additive.} At each archimedean place the norm of the composite is at most the product of the norms, so its logarithm, the height, grows additively along the chain. Each step contributes $\sum_i(\ph(\nu_i)-\nu_i\log\Omega)$, with $\nu_i$ the kernel degrees, and the total compares with $\sum_tm\,(\ph(a_t)-a_t\log\Omega)$ (\lean{height_chain_atR}). The divisibility and the size both scale with $m$, as in Stepanov's comparison map. What does \emph{not} scale with $m$ is the one-time cost at the two ends of the chain. Divided by $m$ it gives the error $x/m$ of Section~\ref{sec:accounting}. The budget of each step, which accumulates, gives the error $m$.\Ecd
-
-\subsection{The period pairing and the seesaw}
-For each word $u$ in a large finite set $W$ there is a Hermitian lattice $N_u$ of forms at the bottom, and a pairing $B_u$ of $N_u\otimes\mathbb L$ with a lattice $R\otimes\mathbb L$ of forms at the top on a second unitary group. Here $\mathbb L$ is a Galois CM field containing the host field (not the quadratic field $K$ of Section~\ref{sec:integer}). $B_u$ is the composite of the $m$ lifts of the chain of $u$ followed by a period pairing. The divisibility is proved at the bottom and the pairing is taken at the top. If the lifts are theta lifts in the sense of the Weil representation (hypothesis~(W) below), Kudla's seesaw principle expresses the Bessel period of the iterated lift as an iterated integral of the periods of the columns \cite{kudla1984}, so relations between periods pass along the chain.\Ecl
-
-In the code the corresponding statement is the Bessel identity \lean{BesselId}, derived from the theta-integral identity \lean{MIstar2}; Section~\ref{sec:chain-new} says what that does and does not identify.\Ecd
-
-\subsection{What is new, and what is not written}\label{sec:chain-new}
-\emph{New.} The texts we compared report no precedent for the chain. The nearest classical device is Rallis's tower of theta lifts of one form to groups of growing rank, used for non-vanishing \cite{rallis1984}; here the composite of the lifts is used for divisibility. Jaswal marks the kernel integrality, the near-orthogonality and the seesaw identities among the statements for which he knows no reference \cite[Table~1]{jaswal}.\Eex
-
-\emph{Not written: the identification of the kernels.} On the side of the divisibility the kernels are explicit Taylor expansions of theta functions of lattice pairs. The only structure of Weil type there is the Heisenberg action. On the side of the records the code has an axiomatic Weil representation (\lean{IsWeilDatumO}), proved to exist, with theta kernels, theta integrals and Bessel periods. We traced in the code how the two sides are tied on the route of the final theorem.
-\begin{itemize}[nosep]
-\item The chain's abstract unfolding map equals the theta-derivative operator of the kernel (\lean{UnfAll}) \emph{by construction}: the map is defined as the jet operator of the same theta function (\lean{objOf_unf}).
-\item The tie of the period on the divisibility side to the column pairing of the records side (\lean{DcPtG}) is \emph{proved from the construction} (\lean{exists_readC}, with the field \lean{pt} proved by \lean{face_pt}). We did not read the proof of \lean{face_pt}.
-\item The Bessel identity, $B_u=a_u\langle s(VF),P_u(U_u\varphi)\rangle$ with a Poincaré series $P_u$, is derived (\lean{besselId_of_joins}) from a theta-integral identity \lean{MIstar2}, which is proved (\lean{miStar2_at_realisation_alt}).
-\item No statement of the code identifies the kernels or the pairing with theta kernels of the Weil representation.
-\end{itemize}
-Call this identification hypothesis~(W): \emph{the kernels of the chain are theta kernels of the Weil representation.} The code states only the three ties above, not (W). Every reading that rests on (W) is conditional: a description of the kernels in a model of the Weil representation, the lifts as classical theta lifts and their forms through Arthur parameters and Gan--Gross--Prasad branching, and the pairing in (A3) as a Bessel period of an iterated theta lift.
-So ``theta lift'' is a reading, and an apt one. The texts agree on the shape: Rubinstein describes a lift as a matrix of derivatives of theta series attached to pairs of lattices, and Jaswal as derivatives of theta functions. But the code does not prove that the chain is a chain of theta lifts in the sense of the Weil representation.\Ecd
-
-\Book{Ch.~25 (the chain and its data), Ch.~29 (the divisibility of the chain), Ch.~34 (heights), Ch.~47 (seesaw, and the trace above)}
-
-\section{The accounting and the exponent one half}\label{sec:accounting}
-
-\subsection{Seven inequalities}
-Put $\ph(y)=y\log y-y$. The integer $m$ is the chain length, and $f$ is the number of nodes that one lift contributes.
-
-\begin{theorem}[accounting]\label{thm:accounting}\Sbk
-Let $a_1,\dots,a_{N_T}>0$ with $A=\sum_ta_t$, $w_{j\rho}>0$ ($1\le j\le m$, $1\le\rho\le f$), $v>0$, $\lambda_1,g\in\R$, and $\log\Omega=\gamma+\log(\pi/v)-\lambda_1$. For $u$ in a finite set $W$ let $d_u,T_u>0$ and $\mu^N_u,\mu^M_u,h_u,E_u\in\R$. Let $\mu_C,\Phi,\Gamma,S\in\R$ and $e_1,\dots,e_7\ge0$, and suppose that for every $u$:
-\begin{align*}
-&\text{(A1)}&S&\le\Gamma+e_1,\\
-&\text{(A2)}&\mu^M_u+\Gamma+\Phi-E_u-e_2&\le\mu^N_u,\\
-&\text{(A3)}&\textstyle\frac{\sum_{u'}d_{u'}(\mu^N_{u'}-h_{u'})}{\sum_{u'}d_{u'}}-e_3&\le\mu_C,\\
-&\text{(A4)}&\mu_C+h_u-\Phi&\le\textstyle\sum_t\bigl(m\,\ph(a_t)-m\,a_t\log\Omega-a_t\log T_u\bigr)+e_4,\\
-&\text{(A5)}&E_u&\le mAg+e_5,\\
-&\text{(A6)}&\log T_u&\ge\textstyle\sum_{j}\frac1f\sum_{\rho}\log\frac{w_{j\rho}v}\pi+mg-e_6,\\
-&\text{(A7)}&\mu^M_u&\ge-e_7.
-\end{align*}
-Then
+The prime number theorem for the remainders, $|R_q(y)|\le(\log y)^{-B'}$ for every $B'$ and large $y$ (classical; Montgomery--Vaughan \cite[Cor.~11.19]{montgomery-vaughan2007}), makes the terms at $x_1$ at most $x^{-2}$, because $\log x_1\ge x^{\eta/12}$. The data have $m\ge\sqrt x$ and $\log b\le2x^\eta$, so
 \[
-S\le\sum_{j=1}^m\sum_{t}a_t\Bigl(\log a_t-1-\gamma+\lambda_1-\frac1f\sum_{\rho}\log w_{j\rho}\Bigr)+e_1+e_2+e_3+e_4+e_5+Ae_6+e_7 .
+R_{q_0}(x)\le\bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\eta}
 \]
-\end{theorem}
-\begin{proof}
-Write $\langle X\rangle$ for the $d$-weighted mean over $W$. By (A2) and (A7), $\Gamma\le\mu^N_u-\Phi+E_u+e_2+e_7$; average and use (A3) to get $\Gamma\le\mu_C-\Phi+\langle h+E\rangle+e_2+e_3+e_7$. Averaging (A4) gives $\mu_C-\Phi\le\langle R-h\rangle$, where $R_u$ is its right side, so the heights cancel: $\Gamma\le\langle R+E\rangle+e_2+e_3+e_7$. By (A5) and (A6) the terms $mAg$ cancel in $R_u+E_u$, and $-\log\Omega-\log(v/\pi)=-\gamma+\lambda_1$. Finally (A1).
-\end{proof}
+for large integers $x$ (\lean{New.eventually_primeRemainder_natCast_le}), and $R_{q_0}(y)\le y^{-1/2+7\eta}$ for large real $y$. As $\eta$ is arbitrary, this is Theorem~\ref{thm:onesided}. The factor $\log^6b$ is the whole cost of the construction after the main amount has cancelled: $\log^5b$ from the main inequality and one more $\log b$ from $\#\Phi_a/\#\Phi_b$. The factor $1/m$ is the gain: the remainder enters the upper bound of Theorem~A once for each of the $m$ lifts. That is the role of the chain.
 
-The reading: $S$ is the sampled sum over inert primes, a sum of ramps $2\log p\,(a/p^i-w)_+$ at nodes $w=w_{j\rho}$. $\Gamma$ is the gain, a number given by a closed formula from local data. (A2) says that the divided lattices $N_u$ have slope raised by the gain. On the final route (A1) and (A2) are proved without any valuation estimate. (A3) is the frame theorem, an averaged form of Bost's inequality for the pairings $B_u\colon N_u\to R^\vee$; its hypothesis is the integrality $B_u(N_u)\subset R^\vee$, which is the only place where the divisibility of the chain enters. (A4) bounds the height of $B_u$, computed along the chain, together with the slope of the target. In the code the integrality and (A4) are clauses of one condition, \lean{LinkDIV}. (A5)--(A7) are bookkeeping for the local terms. By Proposition~\ref{prop:inert} with $w=w_{j\rho}$, the right side is the main term of $S$: the terms $a_t\log a_t$, the linear terms and the terms in $\lambda_1=\Re\frac{L'}L(1,\chi)$ all cancel exactly. What remains is a sampled sum of $w(G-G_\chi)(a/w)$ over the nodes, bounded by the errors. This is a \emph{difference}, which the criterion of Section~\ref{sec:criterion} does not accept as it stands. The averaging over the characters of a host field turns the sum over the inert primes of all its quadratic subfields into the positive combination $G_{\cyc\psi}$ plus auxiliary twists (Section~\ref{sec:inputs}). This is the precision to the linear term that Section~\ref{sec:bost} asked for, and it is why the CM period must be the Chowla--Selberg mean and not just some period.
-
-In the code the bookkeeping is a bundle of eleven conjuncts, ten inequalities and a positivity clause, proved to imply the bound for the sum over primes (\lean{SizeData}$_2$, conclusion \lean{PointwiseBoundVariant}). The seven above are Adriazola's condensation \cite[\S4.1]{adriazola}: (A3) and (A4) are \lean{SlopeIneq} and \lean{DIV}, and the other five are one half each of \lean{LossBounds}, \lean{QuotientSlopeBoundsWith}, \lean{EComp5}, \lean{Count5} and \lean{Slopes}, whose other halves bound $e_2$ and $e_3$ \cite[Ch.~27]{book}.
-
-\subsection{The errors and the balance}
-After the sizes of the construction are inserted, the code bounds all errors by one bracket,
-\[
-e_1+\dots+e_5+Ae_6+e_7\le x^{(e_D+e_L+3)\eps}\Bigl(N_Ta\bigl(1+\tfrac{m^2}k\bigr)+m(B_0+N_c)\Bigr),
-\]
-with $B_0=fmb\,x^\eps$ and $N_c=|T_2|\,k\,b\,x^{2\eps}/n^2$. Here $a\le2xb$ is the weight, $b=e^L$ with $L=x^\eps$ the node, $k$ the rank of the base group, $n$ the number of columns and $T_2$ the thick set.\Ecd
-
-Dividing by the weight $N_Tmb$ of the samples is elementary once the parameter conditions of the construction are used. These are $a\le2xb$; $f\le2n$, so that $B_0\le2nmb\,x^\eps$; $N_T\ge\frac12x^{-\eps/8}n$, so that $f/N_T\le4x^{\eps/8}$; $|T_2|\le n$; and $xm\le k\le n^2x^{1/2-\eps}$. They are stated in the code (\lean{BNBounds}, \lean{RestSize}) and assembled in \cite[Ch.~25, ``ranks and sizes''; Ch.~51, ``the data at a scale''; Ch.~53, ``the arithmetic of the sizes''; Ch.~27]{book}. With them the four terms of the bracket become
-\[
-\frac{N_Ta}{N_Tmb}\le\frac{2x}m,\qquad\frac{N_Tam^2}{kN_Tmb}\le\frac{2xm}k,\qquad\frac{mB_0}{N_Tmb}\le4m\,x^{9\eps/8},\qquad\frac{mN_c}{N_Tmb}\le\frac{k\,x^{2\eps}}{nN_T}.
-\]
-The bracket and the parameter conditions are those of the code.\Ecd
-\begin{itemize}[nosep]
-\item The first is the one-time cost at the ends of the chain, divided by the $m$ collections of the gain.
-\item The third is the budget of each step, accumulated over $m$ steps; it is linear in $m$ because $f/N_T$ is bounded up to $x^{O(\eps)}$.
-\item The second is $O(1)$ because $k\ge xm$.
-\item The fourth is $O(x^{1/2+O(\eps)})$ because $|T_2|\le n$, $k\le n^2x^{1/2-\eps}$ and $N_T\ge\frac12x^{-\eps/8}n$.
-\end{itemize}
-The bracket itself is read from the code; the division is ours and the book's.
-The first and third balance at
-\[
-m\approx\sqrt x,
-\]
-where both are $x^{1/2}$ up to $x^{O(\eps)}$. The code takes $\sqrt{x\delta_1}\le m\le2\sqrt{x\delta_1}$ with $\delta_1=x^{-\eps/8}$, and the exponent ledger ends at $\frac12+9\eps$. This is the balance $\ell+2gq/M$ of Section~\ref{sec:stepanov}, with $m$ for $M$ and $x$ for $q$. One subtlety: Stepanov's multiplicity costs almost nothing per unit, while each lift costs $x^{O(\eps)}$. This is why the exponent is $\frac12+O(\eps)$ for each $\eps$ and not $\frac12$ outright, and why the windowed criterion must allow every $\eps>0$.
-
-The texts agree on $x/m$ and $m$ and differ on the third term. Rubinstein quotes $x/m+xm/k+m+k/n^2$ \cite[\S I.8]{rubinstein}. Jaswal gives $x/m+m+\sqrt x$ \cite[\S3.5]{jaswal}, with the $\sqrt x$ coming from the twisted ramps and the averaged prime-number estimates. Adriazola has $x\ell/m$, $mx^{c\eps}$ and $x\ell m/k$ with $\ell$ a power of $\log x$ \cite[(4.10)]{adriazola}. We follow the code's bracket above.
-
-\subsection{The exponent two thirds}
-The announcement says that a first accounting, which charged the cost of each lift separately, would stop at the exponent $\frac23$ a priori, and that one must ``divide'' \cite{alpoge-remark}. Three explanations circulate, and they are mutually incompatible.
+\subsection{Why $m$ is not larger}
+The data fix $m\in[\sqrt x,2\sqrt x]$ from the start, and the proof bounds the costs that depend on $m$ by means of $m^2\le4x$. Three inequalities of the proof involve $m^2$:
 \begin{enumerate}[nosep]
-\item If each lift cost $x^\delta$ instead of $x^{c\eps}$, the errors $x/m$ and $mx^\delta$ would balance at $m=x^{(1-\delta)/2}$, giving $\frac{1+\delta}2$; then $\delta=\frac13$ gives $\frac23$. Adriazola calls this his own arithmetic \cite[\S4.1]{adriazola}.
-\item If the second error were $m^2$ rather than $m$, the balance would be at $m=x^{1/3}$, giving $\frac23$ \cite[\S I.8]{rubinstein}.
-\item An AI-assisted reading on the Lean Zulip attributes it to charging the integrality cost of each lift separately, the remedy being a common integral lattice for all columns with controlled cross terms. The declarations it cites were checked by another participant and are not used by the proof.
+\item the cost of one lift in Theorem~C: $3m^2\le x\log^2b$;
+\item the denominators of the twists in Theorem~C: $m^2\le x\log^2b/C$, with $C=4\cdot10^6e^{180}$;
+\item the loss at the level $N$ in Theorem~A, where $\log N\ge m\log b$: $m^2\le2x\log b\log x_1$.
 \end{enumerate}
-None of the readings of the code finds the first accounting in the code \cite[Table~3]{jaswal}. We use the number only as an illustration of one point, which all three share: the exponent is decided by how the total cost of the chain grows with $m$. It is $\frac12$ because that cost is linear in $m$ with a constant $x^{O(\eps)}$, and Section~\ref{sec:chain} explains why it is linear.\Eex
 
-\Book{Ch.~27 (the accounting, the ledger, the two-thirds heuristic), Chs.~53--55 (from the accounting to the window inequality)}
-
-\section{The inputs that control the losses}\label{sec:inputs}
-
-Sections~\ref{sec:integer}--\ref{sec:accounting} leave three things open. The accounting bounds a \emph{difference} $G-G_\chi$ for one quadratic field and must be turned into a positive combination for an arbitrary $\psi$. The divisibility fails at the places where the local type of the forms is twisted. The slopes in (A3) and (A4) must be controlled at the archimedean places. Each is handled by an input whose only job is to keep a loss below $x^{1/2+O(\eps)}$. We say what each controls and how large it may be, give its status, and do not reproduce the proofs.
-
-\subsection{Host fields: from a difference to a positive combination}
-Let $\psi$ be primitive of conductor $M$ and order $o$. The construction works over an abelian CM \emph{host} field $E\subset\Q(\zeta_N)$, $N=\mathrm{lcm}(2^{e+2},M)\,q\,d$, with $\Gal(E/\Q)=(\Z/2)^2\times H$, $[E:\Q]=4n$ and $n\approx x^{2+8\eps}$, containing $\sqrt{-q}$ and $\sqrt{-d}$. The characters of $H$ trivial on the image $A_0$ of $\ker\psi$, a subgroup of index $o$, are exactly the powers of $\psi$.\Ebk
-
-The inert-prime identity of Proposition~\ref{prop:inert} generalises to an exact identity over $\mathcal G=\Gal(E/\Q)=(\Z/2)^2\times H$. Write $g=(e_1,e_2,h)$, let $\Phi=\{e_1=0\}$ (the CM type, $f=|\Phi|=2|H|$) and $p_t(e_1,e_2,h)=(e_1+1,e_2+1,h+t)$ for $t\in H$, a bijection from $\mathcal G\setminus\Phi$ onto $\Phi$. For each prime $p$ let $\sigma_p$ be its Frobenius and $I_p$ its inertia group, and for a character $\xi$ put $\xi(p^i)=|I_p|^{-1}\sum_{h\in I_p}\xi(i\sigma_p+h)$. For $\xi\ne1$ let $G_\xi(y)=\sum_{n\le y}\Lambda(n)\xi(n)(y/n-1)+\ell_\xi y$ with constants $\ell_\xi$ (in the route $\ell_\xi=\frac{L'}L(1,\xi)$), and $G_1=G$.
-
-\begin{theorem}[excess identity]\label{thm:excess}\Sbk
-Suppose $I_p=0$ outside a finite set $S\cup\{d\}$, with $I_p\subseteq\Phi$ and $\sigma_p\in\Phi$ for $p\in S$, and $I_d=\{0,(1,0,0)\}$. For $a>0$, $t\in H$ and $w\colon\Phi\to(0,\infty)$,
-\begin{multline*}
-2\!\!\sum_{\substack{p\notin S\cup\{d\}\\ \sigma_p\notin\Phi}}\log p\sum_{i\ \mathrm{odd}}\Bigl(\frac a{p^i}-w(p_t(i\sigma_p))\Bigr)_++\log d\sum_{i\ge1}\Bigl(\frac a{d^i}-w(p_tg_i)\Bigr)_+\\
-=a\Bigl(\log a-1-\gamma+\ell_{\chi_1}-\frac1f\sum_{\rho\in\Phi}\log w(\rho)\Bigr)+\frac1f\sum_{g\notin\Phi}\sum_\xi\overline{\xi(g)}\,w(p_tg)\,G_\xi\Bigl(\frac a{w(p_tg)}\Bigr),
-\end{multline*}
-where $\chi_1(g)=(-1)^{e_1}$, $g_i$ is the element of $i\sigma_d+I_d$ outside $\Phi$, and $\xi$ runs over all characters of $\mathcal G$. The last term is the \emph{excess} $\mathrm{De}(a,t,w)$.
-\end{theorem}
-\begin{proof}
-For $g\notin\Phi$ put $w_g=w(p_tg)$ and $c_g(n)=|\mathcal G|^{-1}\sum_\xi\overline{\xi(g)}\xi(n)$. By orthogonality $c_g(p^i)=|I_p|^{-1}$ if $g\in i\sigma_p+I_p$ and $0$ otherwise. For $p\in S$ the coset lies in $\Phi$. For other unramified $p$ it is the point $i\sigma_p$, outside $\Phi$ exactly when $\sigma_p\notin\Phi$ and $i$ is odd, since $\Phi$ has index two. For $p=d$ one of its two elements, $g_i$, lies outside $\Phi$, with weight $\frac12$. So the left side is $2\sum_{g\notin\Phi}\sum_n\Lambda(n)c_g(n)(a/n-w_g)_+$. Expanding $c_g$ and using the definitions of $G_\xi$ and $G$, the term of $g$ is $\frac1f\sum_\xi\overline{\xi(g)}w_gG_\xi(a/w_g)+\frac af(\log\frac a{w_g}-1-\gamma)-\frac af\sum_{\xi\ne1}\overline{\xi(g)}\ell_\xi$. Sum over $g\notin\Phi$. Since $p_t$ is a bijection onto $\Phi$, the second terms give $a(\log a-1-\gamma)-\frac af\sum_\rho\log w(\rho)$. The sum $\sum_{g\notin\Phi}\overline{\xi(g)}$ vanishes unless $\xi$ is trivial on $\Phi$, and equals $-f$ for $\xi=\chi_1$, so the third terms give $a\ell_{\chi_1}$.
-\end{proof}
-
-For $H$ trivial this is Proposition~\ref{prop:inert}. The left side is the sum over primes that the chain controls, the first term on the right is the main term of Theorem~\ref{thm:accounting} for one lift, and the excess carries every $G_\xi$ \cite[Ch.~53]{book}.
-
-Two averages turn the excess into a positive combination. The mean over translations $u_0\in A_0$ of the thick places kills every character that is not trivial on $A_0$. The sum over a set $T$ of tops then weights each remaining character $\xi$ by $\frac1{N_T}\sum_{t\in T}\xi(t)$. If $T$ has the \emph{shares} $\frac4{3o+1}$ in $A_0$ and $\frac3{3o+1}$ in each other coset, a non-trivial character of $H/A_0$ gets the weight
+\begin{proposition}\label{prop:m}
+Let $m=x^{1/2+\theta}$ with $\theta\ge0$, and suppose that inequalities 1--3 hold and $\log x_1\le(\log b)^{1/6}$. Then $\log b\ge\sqrt3\,x^\theta$, $\log b\ge(x^{2\theta}/2)^{6/7}$, and
 \[
-\frac4{3o+1}+\frac3{3o+1}\sum_{\gamma\notin A_0}\xi(\gamma)=\frac4{3o+1}-\frac3{3o+1}=\frac1{3o+1},
+\frac{\varphi(q_0)\log^6b}{m}\ge27\,\varphi(q_0)\,x^{-1/2+5\theta}.
 \]
-because the values of $\xi$ on the $o$ cosets sum to zero.\Ebk
+\end{proposition}
 
-So the averaged accounting bounds $G_{\cyc\psi}(x)$, with the weights of Section~\ref{sec:criterion}, plus the absolute values of a few auxiliary twists $\xi\,(\cdot/q)^a(\cdot/d)^b$. The tops must also be spread along Frobenius orbits like a random set (the condition \lean{BadOK}); this is read in the code (\lean{TopsChoice}) and not yet proved in writing.\Ecd
+So a larger $m$ makes the bound worse: in terms of $\eta$, inequalities 1, 2 and 3 require $\eta\ge\theta$, $\eta\ge\theta$ and $\eta\ge12\theta/7$, and the exponent $-\frac12-\theta+6\eta$ is at least $-\frac12+5\theta$. The book stresses that the three inequalities are necessary for this proof only; they do not show that no other construction could use a larger $m$. Two further conditions are quadratic in $m$ and not limiting: the heights of the main pairs in Theorem~C, whose bound is generous, and $2m^2t\,x_1\le b$ for the scalars that complete a basis. The condition on the gap between the weights of consecutive lifts, $(4m+1)\Delta/2\le x^{42}$ with $\Delta=2r^8$, allows $m$ up to about $x^2/4$. The book adds a heuristic reading, which it marks as not a statement of the proof: if the costs quadratic in $m$ were kept instead of being bounded by $m^2\le4x$, the main inequality would read $m\,\rem\lesssim fa\log^5b+fm^2b\log^2b$, and $R_{q_0}(x)\lesssim\varphi(q_0)\bigl(\log^6b/m+m\log^3b/x\bigr)$, smallest at $m\approx\sqrt x$ up to powers of $\log b$. In that reading the exponent $\frac12$ is where the quadratic cost $fm^2b$ of the $m$ lifts meets the share $fa=fxb$.
 
-\subsection{The auxiliary primes $(q,d)$}
-The twists must be bounded by $x^{1/2+\eps}$ at the scale $x$. For one character this is as strong as GRH. But $q$ and $d$ are ours to choose, from primes with $\log q\approx z=Y^{\eps/5}$ and $\log d\approx z\log^2Y$. These are enormously larger than the scales $Y\le y\le Y^K$ at which the bounds are needed. A pair is \emph{good} if three conditions hold.
-\begin{itemize}[nosep]
-\item \emph{Congruences.} $q\equiv3\pmod8$; $d\equiv7\pmod{16}$; and $d\equiv-1$ modulo $q$ and modulo every odd $p\le z$. By reciprocity the primes $2$, $q$ and all small primes then split in $\Q(\sqrt{-d})$, so they carry no ramp, and the symbols $(s/d)$ are fixed for all $s$ built from primes up to $z$. This uses $d\equiv7\pmod8$; the condition modulo $16$ is a hypothesis of the code's statements on CM theta series. In the code (\lean{WinPair}) $\log d$ lies in $(\frac12z',z']$ with $z'=z\log^2Y$ fixed.
-\item \emph{Square-root bounds.} For every twist $\chi=\xi(\cdot/q)^a(\cdot/d)^b$, $(a,b)\ne(0,0)$, with $\xi$ any character modulo $M$: $|G^*_\chi(y)|\le y^{1/2+\eps/2}$ and $|\frac{L'}L(1,\chi)|\le4\log y$ for $Y\le y\le Y^K$ (\lean{PairGood}).
-\item \emph{Zero-free boxes.} For the twists of the real characters of conductor dividing $8M$, $L(s,\chi)\ne0$ for $\Re s>1-\frac1{400}$ up to height $8Me^{z+z'}$ (or $8Me^z$ without $d$); these control the tails of the sums beyond $y^{400}$.
-\end{itemize}
+\subsection{The analogy with Stepanov}
+In Stepanov's method the order of vanishing $M\approx\sqrt p$ is forced by the balance of a decreasing and an increasing term. Here the length $m$ of the chain plays the part of the order of vanishing: in $M\cdot\#S_f\le\deg F$ each point is counted $M$ times, and in $m\,\rem\le fa\log^5b$ the remainder is counted $m$ times. The analogy stops at the choice of the multiplicity: $m$ is fixed in the data, and its upper limit comes from costs quadratic in $m$ that must fit into shares fixed by the unit of error.
 
-\begin{theorem}[good pairs exist]\label{thm:goodpairs}\Sbk
-For large $Y$, all but a proportion $Y^{-\tau}$ of the candidates $q$ are good, and for each of them all but a proportion $Y^{-\tau}$ of the candidates $d$.
-\end{theorem}
+\Book{Ch.~22 (why $m$ is about $\sqrt x$), Ch.~25 (the second cut-off and the one-sided bound; Proposition~5)}
 
-The square root comes from a mean square over the family of quadratic twists. A large-sieve type estimate shows that for most moduli the sums up to $y$ are about as small as random sums. It does not come from any hypothesis on zeros near the critical line. The inputs are the classical zero-free region, Siegel's theorem for the possible exceptional zero (used with $\eps=1$, $1-\beta\ge c/M$), a crude count of the candidates without a zero-free box ($CQ^{1/4}$), and a relative prime number theorem in progressions to large moduli. The code proves all of them itself; both stages of the choice run through the same mean-square engine, with one exceptional squarefree $n^*$. So the argument is not circular \cite[Ch.~50]{book}.
+\section{What is classical and what is new}\label{sec:new}
 
-\subsection{Twisted places and the window bound for Tate--Shafarevich groups}
-At a place where the local type of the forms is twisted, the lattices lose integrality. The loss $\eta_j(w)$ of the $j$-th lift is the length of a congruence module. In the code it is bounded by the weighted total length of Tate--Shafarevich groups of Tate twists over the host:
-\[
-\sum_w\ell_w\,e_w\,\eta_j(w)\le d_{Z,0}(j)\Bigl(C\bigl(f\,m\,b\,L^2+N_c\log^2x\bigr)+V\Bigr),\qquad V=\sum_\ell\log\ell\sum_{1\le e<t}\mathrm{len}\,\Sha^1_\ell(E,e),
-\]
-where $w$ runs over the twisted places of $\mathbb L$, $\ell_w=\log N(w)/[\mathbb L:\Q]$, $e_w$ is the ramification index, $\Sha^1_\ell(E,e)$ is the kernel of localisation on $H^1(G_{E,S_\ell},\Q_\ell/\Z_\ell(-e))$ and $t=\lfloor x^{401}\rfloor$ (\lean{LinkN}).\Ecd
+The code sorts its files into \lean{Lib}, results classed as known in the literature and missing from Mathlib, and \lean{New}, the set-up, the steps of the argument, and known results stated on the data; \lean{Lib} imports nothing from \lean{New}. The guide calls this sorting a working classification, and the names of the folder and the namespace make no claim of novelty. \lean{Lib} proves parts of standard theories, often in a weaker form that suffices here: for example, Galois representations match the Hecke polynomials for most Frobenii only, local polynomials only kill and need not be characteristic, and no Weil--Deligne representation is built. Most file heads have a section ``Relation to the literature'', with sources for known results and related work for the steps; \lean{INDEX.md} collects them. We go through the steps in the order of the argument and give, for each, the literature the code names and the form used here.
 
-\begin{theorem}[window bound]\label{thm:sha}\Scd
-For every primitive $\psi$ and $0<\eps<\frac1{52}$ there are $J$ and $X_0$ such that for $X\ge X_0$ and every good pair at the scale $X^{1/J}$, there is a window $[Y,Y^2]\subset[X^{1/J},X]$ on which $V\le\exp(\frac12x^\eps)=\sqrt b$ at every scale $x$, where $b=e^L$ and $L=x^\eps$ are the node and the scale parameter of Section~\ref{sec:accounting}.
-\end{theorem}
+\emph{The one-sided criterion.} The head of \lean{New/Reduction/Zeros/Criterion} names as related work Landau \cite{landau1905}, Montgomery--Vaughan \cite[\S\S15.1--15.2]{montgomery-vaughan2007}, Suzuki \cite{suzuki2024}. In the literature a one-sided bound for a weighted sum over primes $\equiv1\pmod q$ gives a zero-free half-plane if there are no real zeros. Form here: the hypotheses concern only the remainders, for all primes $d$ of a class, and not the real zeros. Landau's lemma itself is in \lean{Lib}, with source Montgomery--Vaughan, Lemma~15.1.
 
-The hypothesis $\eps<\frac1{52}$ is the code's: it is part of \lean{VWinAt}, which also fixes the exponent $401$ of the twists and the size $x^{2+8\eps}\le2^e\le2x^{2+8\eps}$ of the $2$-power $2^{e+2}$ in the conductor of the host, which fixes its degree.
+\emph{The zero-density count for quadratic twists.} The file \lean{Lib/Analytic/QuadraticTwist} classes it as known, with sources Jutila \cite{jutila1975} and Heath-Brown \cite{heathbrown1995}. Form here: a weak density bound for the twists of the characters of a fixed modulus, by a smoothed mean square of Jacobi symbol sums; the P\'olya--Vinogradov inequality is also in \lean{Lib}. The book proves this form in Chapter~17.
 
-This is the announcement's ``weakening of Vandiver's conjecture''. It is a bound for a total length weighted by $\log\ell$, not a vanishing statement, and it is large in absolute terms. It is strong in another way: $[E:\Q]$ is of order $x^{2+8\eps}$ and the twists go up to $x^{401}$. The mechanism has three parts.
-\begin{itemize}[nosep]
-\item For odd $\ell$, complex conjugation splits each group into a minus part, bounded through Bernoulli numbers in the manner of the main conjecture, and a plus part.
-\item The plus part is bounded through automorphic congruences. A Selmer class gives a residually reducible Galois representation, and its length is bounded by valuations of $\mathrm{tr}\rho(\sigma)-t_\sigma$ over the automorphic points of a deformation ring. The sum of those valuations is the logarithm of one non-zero integer. Congruences between forms on $\U(3)$ and a $\GSp_4$ deformation problem supply the points; Bellaïche and Chenevier used such congruences to construct Selmer classes, and here they bound them.
-\item At $\ell=2$ and a few small primes, an effective finiteness statement (Lemma~K, outside the range of Soulé's bounds) and Ferrero--Washington show that the lengths are large only for twists close to finitely many $\ell$-adic centres. A window lemma then finds windows of scales that avoid them.
-\end{itemize}
-The window exponent $\frac32$ of Theorem~\ref{thm:target} comes from here, through a rescaling of $[Y,Y^2]$. The input is used in two places: its windows give the supply of hosts, and the bound itself is the budget for the loss at the twisted places, which enters \lean{LinkDIV}. It is the only input from Galois cohomology. Its status is mixed. Jaswal knows no reference for the bound, for its counts, for Lemma~K or for the loss bound; Rubinstein quotes the statement; Adriazola reconstructs the generic part, and the Wach-module layer (package PC-3) and the rank-four and patching leaves are unread \cite[Chs.~42--45]{book}.
+\emph{Size against divisibility for a determinant.} That bounds of this kind for a determinant are known is said in the head of the file on twisted lattices, \lean{New/Reduction/Lattices/TwistedLattice}, which names Bost \cite{bost2001} and Laurent \cite{laurent1994} as related work; the file on heights names Bombieri--Gubler \cite[Ch.~1]{bombieri-gubler2006}. The head of the main inequality names earlier bounds for sums over primes by size against divisibility: Pritsker \cite{pritsker2005}, Granville--Stark \cite{granville-stark2000}, Bombieri \cite{bombieri1974}, van Frankenhuijsen \cite{vanfrankenhuijsen2008}. Form here, compared with Theorem~\ref{thm:gram}(b): complex coordinates, with automorphisms of $\C$ and prime places in place of the embeddings and prime ideals of one number field; integrality read through several twisted maps at once; and a twist chosen for each prime place (Theorem~\ref{thm:twist}). The code gives related work for it, not a source.
 
-\subsection{Archimedean inputs}
-Two statements control the slopes.
-\begin{itemize}[nosep]
-\item \emph{Covolumes.} For the lattices $M_j$ of forms on unitary Shimura varieties of signature $(k+j-1,m-j)$,
-\[
--\mu(M_j)\le\sum_\rho(p_j-q_j)e_j(\rho)\log\Omega+Cfmb\,x^\eps\log\log x .
-\]
-It rests on an effective arithmetic Hilbert--Samuel inequality on good deep covers and a lower bound for mean volume slopes uniform in the level (\lean{VolumeTheoremX}). The uniformity comes from an exact local identity at good primes that survives a prime cut-off tending to infinity. The lattice-theoretic part is reconstructed; the local Hodge--Tate package PC-1 and the tower package PC-2 are unread.\Ecd
-\item \emph{Frame and near-orthogonality.} The frame theorem (A3) is slope theory and linear algebra at one place, $\mathrm{rank}\,Q\ge(\mathrm{tr}\,Q)^2/\mathrm{tr}(Q^2)$ plus a layer-cake integration.\Ebk\par Its hypothesis is a Hilbert--Schmidt near-orthogonality of the Gram operators of Poincaré series of different words, $\|K_{uu'}\|_{\mathrm{HS}}^2\le(1+\eta_0)d_ud_{u'}/D_*$ with $\eta_0\le\exp(-x^{\eps/8})$ (\lean{LinkS}). It is proved by unfolding over double cosets and a pre-trace formula, with the lattice counting in package PC-5, which is unread.\Ecd
-\end{itemize}
+\emph{Divisibility of derivatives of CM theta functions.} That one- and two-variable divisibility at inert $p$ over an imaginary quadratic field is known is said in the head of \lean{New/Derivatives/Divisibility/Count}, which names Katz \cite{katz1981}, Chellali \cite{chellali1990}, Fujiwara \cite{fujiwara1988} and Bannai--Kobayashi--Yasuda \cite{bky2017}. That of \lean{New/Derivatives/Sharpness/BoundAttained} says that sharpness for one curve, the slope $p/(p^2-1)$ attained in infinitely many degrees, is known. Form here, in the words of the file's title: divisibility of the jets of a series with the normal form along products of minors. Among the inputs in \lean{Lib}: integral expansions of CM theta functions at ordinary primes $p\ge5$ (Bannai--Kobayashi \cite{bannai-kobayashi2010}), and the formula of Lerch and of Chowla and Selberg \cite{chowla-selberg} for the geometric mean over the ideal classes, which governs the period $\Omega$.
 
-\begin{center}
-\small
-\begin{tabular}{@{}>{\raggedright}p{0.2\linewidth}>{\raggedright}p{0.3\linewidth}>{\raggedright}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
-\toprule
-input & controls & size needed & status\\
-\midrule
-host field, shares & the difference becomes $G_{\cyc\psi}$ & weights exact & full proof, except \lean{BadOK}\\
-auxiliary primes & the twists $\xi(\cdot/q)^a(\cdot/d)^b$ & $y^{1/2+\tau}$ on $[Y,Y^K]$ & full proof\\
-window bound $V$ & denominators at twisted places & $V\le\sqrt b$ & code; partly unread\\[2pt]
-covolume & slopes of $M_j$, target slope & $x^{O(\eps)}$ per lift & code; PC-1, PC-2 unread\\
-near-orthogonality & frame theorem (A3) & $\exp(-x^{\eps/8})$ & code; PC-5 unread\\
-\bottomrule
-\end{tabular}
-\end{center}
+\emph{The Rallis inner product formula.} The files \lean{Lib/SiegelWeil/RallisInner/Doubling} and \lean{Lib/SiegelWeil/RallisInner/SharpData} give as sources Rallis \cite{rallis1987} and Li \cite{li1992}. Form here: only Weil's range, with forms that are rapidly decreasing rather than cuspidal, the boundary orbits removed by the test datum, and the unramified integrals left as a convergent sum over cosets. The second file also treats the non-vanishing of theta lifts when the target rank exceeds twice the source rank, for finite data sharp at a level and without $L$-functions (sources Rallis \cite{rallis1984inj}, Li \cite{li1992}), and critical Hecke $L$-values of CM fields at integers $k\ge2$ as squared norms of theta lifts from $\mathrm U(1)$ to a definite $\mathrm U(2k)$, whose norm formula is proved in \lean{New} (source Shimura \cite{shimura1975}; method Yang \cite{yang1997}, Harris--Li--Skinner \cite{hls2005}). The chain itself lies mostly outside the range of Rallis's formula: the head of \lean{New/Determinant/Chain/ChainNorms} says that the chain is injective at the level used and that on target forms its Gram form is that of a product of $m$ Hecke operators times a scalar whose modulus is a product of ratios of Hecke values; the norm and injectivity of a single cuspidal lift are known, and it names Gan--Qiu--Takeda \cite{gqt2014} as related work.
 
-\Book{Ch.~50 (primes), Ch.~51 (hosts), Ch.~53 (the excess), Chs.~35--36 (covolumes, frame), Chs.~42--45 (Galois side)}
+\emph{Ribet's method.} The head of \lean{New/Congruences/FirstOrder/RibetElement} says that Ribet's method in any rank, with congruent summands and tied primes, gives a Hecke element, polynomial in the tie parameters, that kills all determinants $\det(1-ug)$ modulo the ties, and whose coefficient of the product of all parameters has bounded valuation on lifts; Fitting-ideal forms of the method are known for distinct summands in any rank and for congruent characters in rank $2$. Related work: Dasgupta--Kakde--Silliman--Wang \cite{dksw2023}, Bella\"iche--Chenevier \cite{bellaiche-chenevier2009}, Urban \cite{urban2001}. That of \lean{New/Congruences/FitTwistsExist} states the use: for each prime place there is a twist whose first $m$ powers have few congruences, so that the denominators of projections to theta lifts and the divisibility of ratios of Hecke values sum over all $\ell$ to a total that the heights afford. It is known that denominators of projections to lifts give Selmer classes and that twisting lowers Selmer ranks; related work: Prasanna \cite{prasanna2006} (after Ribet, 1976, and Wiles), Klosin \cite{klosin2009}, Mazur--Rubin \cite{mazur-rubin2010}.
 
-\section{What the mechanism gives}\label{sec:gives}
+\emph{What has no source.} The chain of lifts and Theorems A, B and C have no source in the literature. The code names related work for their steps, and no paper accompanies it. For the main inequality, too, its head names only earlier bounds of the same kind.
 
-\subsection{Over a finite field}
-Footnote~3 of the announcement sketches a ``sign-only'' proof of the theorems of Weil and Deligne \cite{alpoge-remark}. Count the zeros of $x_1x_2+\dots+x_{k-1}x_k$ with weights by additive characters, $qN=M^k+R$, where $M^k$ is the term of the trivial character. Bound $R$ by Parseval applied along the path. A sign from middle cohomology prevents the inverse roots from cancelling. Two written versions exist; both are AI-generated and neither has been reviewed by a human.
-\begin{itemize}[nosep]
-\item Watson's version for $y^2=f(x)$ \cite{watson} has an elementary half in Lean: the identity, $|R|<q^{(k+3)/2}$ and the no-cancellation step, which give $|\alpha|\le q^{1/2+3/(2k)}$, for instance $q^{7/8}$ at $k=4$. The remaining input is a sign statement $(S_k)$, concentration of a compactly supported cohomology in one degree. It is false for some coefficients ($k=4$ with $c_1+c_2+c_3=0$), and its known proofs use purity.
-\item The Hexagon preprint \cite{hexagon} avoids $(S_k)$. It uses a generic hypersurface of the right shape in $U^k$, weak Lefschetz for generic hyperplanes, and the observation that the remainder is the trace of Frobenius on an actual space. Our check (Appendix~\ref{app:hexagon}) finds that it holds, conditional on the cited weak Lefschetz theorem, with no use of weights.
-\end{itemize}
-The comparison with the integers is instructive. In the finite-field proof the $k$-fold product plays the chain. The one-time cost is $c_k=d/2+1$, independent of $k$, and there is no per-step cost, so the exponent becomes exact as $k\to\infty$. On the integers each lift costs $x^{O(\eps)}$, and the balance at $m\approx\sqrt x$ is what remains of the limit $k\to\infty$.\Ebk
+\Book{Ch.~11 (what is classical in it), Ch.~13 (related work); the background library in Ch.~69--80, to be written}
 
-\subsection{Other $L$-functions}\label{sec:gives-other}
-The verified statements concern $\zeta$ and Dirichlet $L$-functions only. Nobody has published an attempt for Dedekind zeta functions of non-abelian fields, Hecke $L$-functions or $L$-functions of elliptic curves. The design shows what such an extension would need.\Eex
-\begin{enumerate}[nosep,label=(\roman*)]
-\item \emph{The characters must be Fourier modes of an abelian host.} The averaging of Section~\ref{sec:inputs} extracts $L(s,\xi)$ for characters $\xi$ of $\Gal(E/\Q)$. Dedekind zeta functions of abelian fields are products of these and are covered. For a non-abelian Galois field the factors are Artin $L$-functions of higher dimension, and the averaging over a group of translations has no analogue.
-\item \emph{The divisibility must be indexed by the coefficients.} The inert-prime mechanism produces $\Lambda(n)(1-\chi(n))$ for a quadratic $\chi$: whether a prime divides is decided by its splitting in a CM field. For an elliptic curve one would need an object whose $p$-adic divisibility is weighted by $a_p$. Neither the code nor any of the texts suggests one. We expect this to be the first step to fail.
-\item \emph{The auxiliary primes must be free.} The square-root bounds for the twists come from averaging over a family of moduli. For Hecke characters of a fixed field this family must be replaced by one adapted to that field.
-\item \emph{The Galois-cohomological control is cyclotomic.} The window bound is a statement about Tate twists over abelian fields; a different $L$-function would need its own version.
+\section{What the design might extend to}\label{sec:extend}
+
+We separate what the code and the book say from questions. Every question below is marked; none is a conclusion.
+
+\subsection{What is specific to Dirichlet $L$-functions}
+Four features of the argument are tied to the quadratic field $K$ and its character $\chi_d$.
+\begin{enumerate}[nosep]
+\item \emph{The sign.} The criterion needs the residues at real points to be non-negative. The orders of the $L(s,\psi)$ have the right sign because all characters modulo $q_0$ enter with one weight; the twists $L(s,\psi\chi_d)$ have the wrong sign and are removed by the choice of $d$, through a zero-density count over the quadratic characters $\chi_d$, $d$ in a class with $d\equiv7\pmod8$.
+\item \emph{The weight.} The weight $1-\chi_d$ vanishes at the split primes, and the divisibility comes from supersingular reduction at the inert primes; in the lemniscate model the exponent $ap/(p^2-1)$ contains only odd powers of $p$, exactly where $1-\chi_{-4}(p^h)=2$.
+\item \emph{The period.} The archimedean size uses $\Omega=\exp\bigl(\gamma-\Re\frac{L'}L(1,\chi_d)\bigr)\,2\pi/\mathrm{rd}_E$, the period of CM elliptic curves (Chowla--Selberg), and $\log(M/\Omega)=1+c_1+\log(M\mathrm{rd}_E/2\pi)$, so the constant $c_1$ of the prime remainder $R_1$ cancels between the size and the expected value of the prime sums.
+\item \emph{The field and the twists.} $E=K(\zeta)$ is a CM field, at whose infinite places the derivatives are taken; every prime dividing $q_1$ splits in $K$, so every non-split prime is at least $13$. The twists are anticyclotomic characters of $\mathrm U(1)$ over $E$.
 \end{enumerate}
 
-\subsection{A by-product in $K$-theory}
-The plus-part bound specialises, for the imaginary quadratic field $\Q(\sqrt{-3})$, the modulus $2$ and the trivial twist, to a polynomial bound for weighted Selmer lengths over $\Q$. For even $e>0$, $\ell\ge5$ and $\ell-1\nmid2e$, $\sum_\ell\log\ell\cdot\mathrm{len}\,S_\ell(e)\le C(e+1)^A$ (\lean{UpperTheory.V.SmallClassNumbers.bound}). Here $S_\ell(e)$ is the code's Selmer group with coefficients $\Q_\ell/\Z_\ell(-e)$, as Rubinstein reads it \cite[\S III.9]{rubinstein}. Two consequences have been drawn from it.
-\begin{itemize}[nosep]
-\item If the Selmer groups of the code agree with the classical ones, the sum bounds $\log|K_{4m}(\Z)|$ polynomially in $m$; the note that observes this says that the bounds in the literature are exponential \cite{salmons}. A Lean development proves the bound for $K_{4m}(\Z)$ under explicit comparison hypotheses, with the archive's statement entered as an unproved input \cite{gross-k4m}.
-\item The $\omega^{-e}$-eigenspace of the class group of $\Q(\zeta_\ell)$ vanishes modulo $\ell$ once $\log\ell>C(e+1)^A$. Since $C$ is not explicit, this says nothing at a given prime \cite[\S5.4]{jaswal}.
-\end{itemize}
-The convention behind the second item is the following. Let $\Delta=\Gal(\Q(\zeta_\ell)/\Q)$, let $\omega\colon\Delta\to\Z_\ell^\times$ be the Teichmüller character, and for a $\Z_\ell[\Delta]$-module $A$ let $A(\omega^i)$ be the part on which $\delta$ acts by $\omega(\delta)^i$. Take a non-zero class of $\Sha^1_\ell(\Q,e)$ killed by $\ell$ and restrict it to $\Q(\zeta_\ell)$; the restriction is injective because $\ell\nmid|\Delta|$. The result is a $\Delta$-equivariant homomorphism to $\mu_\ell^{\otimes(-e)}$, on which $\Delta$ acts by $\omega^{-e}$. Its source is the Galois group of the maximal unramified abelian $\ell$-extension in which the prime above $\ell$ splits; that prime, generated by $1-\zeta_\ell$, is principal, so this group is the $\ell$-class group $A$. An equivariant map to $\mu_\ell^{\otimes(-e)}$ factors through $A(\omega^{-e})$. For even $e$ the character $\omega^{-e}$ is even, so $A(\omega^{-e})$ lies in the plus part, the part that Vandiver's conjecture concerns.
+\subsection{Other $L$-functions}
+The following questions concern these features.
+\Quest{Is there a family of numbers, arising as derivatives of automorphic objects, whose divisibility at a prime $p$ is measured by a weighted Hecke eigenvalue at $p$, in the way that the divisibility of CM theta derivatives is measured by $1-\chi_d(p)$?}
+\Quest{What would play the part of the period $\Omega$ and of the Chowla--Selberg formula, so that the constant of the prime sum cancels between the archimedean size and the expected value?}
+\Quest{Which family of twists would replace the quadratic characters $\chi_d$ in the criterion, with a zero-density count strong enough to choose a twist after the point $\rho$?}
 
-The announcement's footnote~6 expresses the belief that some $K$-groups of $\Z$ vanish. A check of imports on the Lean Zulip found that the declaration is used only by files outside the dependency closure of the five main theorems \cite{zulip-imports}. So no verification of the main theorems covers it.\Ecd
+\subsection{Function fields}
+Over a finite field the multiplicity comes from the Frobenius. Stepanov's method \cite{stepanov1969} and Bombieri's form of it for a general curve \cite{bombieri1974} give, with the rationality of the zeta function and a lower bound from a Galois cover, the Riemann hypothesis for curves over finite fields. The head of the main inequality names Bombieri's expos\'e \cite{bombieri1974} and van Frankenhuijsen's \emph{The Riemann hypothesis for function fields over a finite field} \cite{vanfrankenhuijsen2008} among earlier size-against-divisibility bounds. The book compares the two only through the table of Section~\ref{sec:size}.
+\Quest{Does the chain of lifts have a counterpart over a function field in which the length of the chain, rather than the order of vanishing, carries the multiplicity?}
+\Quest{If so, would the exponent $\frac12$ come there from a balance of costs quadratic in the length, as in the heuristic reading of Section~\ref{sec:half}?}
 
-\subsection{A general principle}
-The design can be stated abstractly.\Eex
-\begin{enumerate}[nosep,label=(\arabic*)]
-\item \emph{Realise the analytic error as the defect of a product-formula inequality.} Find objects whose divisibility, summed over primes, is the prime sum, and whose archimedean size is its main term. Here these are the Taylor coefficients of theta functions at CM points, the inert primes and the Chowla--Selberg period.
-\item \emph{Make the comparison exact to the linear term.} Use smooth exponents and an exact period, so that $a\log a$ and the linear terms cancel and only the defect remains.
-\item \emph{Supply multiplicity by iterating a correspondence.} Exponents add along the iteration and sizes grow additively.
-\item \emph{Use positivity rather than cancellation.} A one-sided bound for a positive combination suffices, on sparse windows.
-\end{enumerate}
-The exponent is then decided by a balance. If the problem has size $x$, the one-time cost is $C_0\approx x$, and each iteration costs $c_1$, the error is about $C_0/m+mc_1$, minimal at $m=\sqrt{C_0/c_1}$, where it is $2\sqrt{C_0c_1}$. Stepanov has $C_0\approx gq$ and $c_1\approx1$, which gives $\sqrt q$. The route has $C_0\approx x$ and $c_1=x^{O(\eps)}$, which gives $x^{1/2+O(\eps)}$. The finite-field proof of Appendix~\ref{app:hexagon} has no per-step cost and an exact exponent. A per-step cost $x^\delta$ would give $\frac{1+\delta}2$, the arithmetic behind one explanation of the exponent $\frac23$.
+\subsection{The role of the quadratic twist}
+The argument uses the class of $d$ in three ways: $d\equiv7\pmod8$ for reciprocity and to make $2$ split in $K$; the congruence $d\equiv q_0/2-1\pmod{q_0}$, which makes every prime dividing $q_1$ split in $K$; and the freedom to choose $d$ in its class after $\rho$.
+\Quest{Could a single fixed $d$ serve, if the twisted zeros were handled by another device than the choice of $d$?}
 
-\subsection{Open questions}
-\begin{enumerate}[nosep,label=(\arabic*)]
-\item \emph{The kernels.} Are the corrected kernels of the code theta kernels of the Weil representation, so that the chain is a chain of theta lifts in the classical sense? The code ties the two sides through \lean{MIstar2} and does not prove the identification (Section~\ref{sec:chain-new}).
-\item \emph{The integrality of the corrected kernels} (hypothesis (B)). This is the deep local input of the divisibility. It is tested numerically, reconstructed from the code, and has no published proof.
-\item \emph{The exponent $\frac23$.} What was the first accounting? None of the readings of the code finds it, and the three explanations in circulation disagree.
-\item \emph{Simplification.} Which inputs are necessary? The window bound for Tate--Shafarevich groups, the covolume bound and the near-orthogonality each control one loss. Is there a version of the chain for which some of these losses vanish, as the per-step cost vanishes over a finite field?
-\item \emph{Other $L$-functions.} Is there a source of divisibility weighted by Hecke eigenvalues (Section~\ref{sec:gives-other})?
-\item \emph{Over finite fields.} Does the Hexagon proof survive a human reading, in particular its use of the cited weak Lefschetz theorem? Its estimate is elementary, but it is not a Stepanov-type proof of the point count for hypersurfaces, which Scholl, after reducing the Riemann hypothesis for smooth projective varieties to hypersurfaces, called of great interest \cite{scholl}; we take this description from the preprint and have not read Scholl's article.
-\end{enumerate}
+\section{Open problems}\label{sec:open}
 
-\Book{Ch.~18 (Stepanov), Ch.~27 (the balance), Ch.~43 (the plus parts and the specialisation), Ch.~47 (the kernels)}
+\emph{Written proofs of Theorems A, B and C.} The status of Section~\ref{sec:status} applies here first: there is no peer-reviewed written proof of the three theorems. The book will treat them in Chapters~33--68, which are not yet written.
 
-\appendix
+\emph{Inputs that the book has so far only stated.} The injectivity of every chain $\Theta_\xi$, on which the volumes $Z(\xi)$ and Theorem~\ref{thm:twist} rest, is stated and not proved in the book; Liu \cite[Prop.~20.6]{liu2026} argues through the norm factorisation of the chain. The three bounds $b_{\mathrm{short}}=2x_1^2b^2$, $b_{\mathrm{den}}=b$ and $b_{\mathrm{vol}}=D(b+E_0-h)$ of Theorem~C are stated and not proved there. In the lemniscate model, the exact exponent $\lfloor ap/(p^2-1)\rfloor$ is stated and not proved; the book proves the case in which it is $1$. The zero-density count for quadratic twists is proved in Chapter~17, and the existence of the data in Chapter~22.
 
-\section{A check of the Hexagon preprint 2611.00789}\label{app:hexagon}
+\emph{Known results in weaker forms.} \lean{Lib} proves known results in the forms the argument needs, often weaker than the published ones. A written account has to state each such form and check that it is the one used. The book's Chapters~69--80, on the background library, are not yet written.
 
-\emph{What was checked.} The preprint \cite{hexagon} writes out the ``sign-only'' proof that footnote~3 of the announcement sketches for the theorems of Weil and Deligne. The site and the preprint label the text as primarily AI-generated, with no part checked by a human. We read the LaTeX source of version~1 (file \texttt{deligne\_sign\_only\_v5.tex}, 38~KiB, SHA-256 beginning \texttt{52d5e171cf7ec01d}, CC0~1.0), and checked every step. Our check is itself the work of an AI model; no human has checked it either. We did not re-read Katz's article.
+\emph{The upper limit for $m$.} By Proposition~\ref{prop:m}, a chain longer than $\sqrt x$ by a power of $x$ makes this proof's bound worse.
+\Quest{Is there a reason inside the construction why the costs of the chain must grow quadratically in its length, or is this a feature of the present arrangement of shares?}
 
-\emph{The claim.} Let $X/\F_q$ be separated of finite type and $\mathcal F$ a constructible $\overline\Q_\ell$-sheaf whose Frobenius eigenvalues at each closed point $x$ have absolute value $\le|\kappa(x)|^{w/2}$ (for one fixed $\iota\colon\overline\Q_\ell\to\C$).
-\begin{enumerate}[nosep,label=(\alph*)]
-\item Every eigenvalue of $F$ on $H^i_c(X,\mathcal F)$ has absolute value $\le q^{(w+i)/2}$.
-\item If $X$ is smooth and proper and $\mathcal F$ is lisse and pure of weight $w$, equality holds on $H^i$.
-\end{enumerate}
-The claimed inputs are the trace formula, Künneth, Poincaré duality, Artin vanishing, the excision sequence, and a weak Lefschetz theorem for generic hyperplane sections, taken from Deligne's proof in the appendix of \cite{katz1993}.
+\emph{The chain of lifts.}
+\Quest{Is there a version of the argument without a chain of theta lifts, in which the multiplicity $m$ comes from another source?}
 
-\emph{The question we were asked.} Does the step that obtains a definite sign from middle-dimensional cohomology and weak Lefschetz use weights, which would make the argument circular? Watson's elementary version of the same footnote needs a sign statement $(S_k)$: concentration of the compactly supported cohomology of a quadric cone in one degree. That statement is false for some coefficients, and its known proofs use purity \cite{watson}.
-
-\subsection{Step by step}
-
-\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.}]
-\item \emph{Power sums of an actual module} (Lemma~2). Suppose $\varepsilon_kR_{k,n}=\Tr(F^{e_kn}\mid V^{\otimes k})+\Tr(\Phi_k^n\mid K_k)$ with $|R_{k,n}|\le C_kq^{e_kn(ka+c_k)}$ and $c_k/k\to0$. Then every eigenvalue of $F$ on $V$ has absolute value $\le q^a$. The generating function $\sum_n\varepsilon_kR_{k,n}z^n$ converges for $|z|<q^{-e_k(ka+c_k)}$ and equals $\sum_jm_j\mu_jz/(1-\mu_jz)$, with distinct $\mu_j$ and multiplicities $m_j\ge1$. Partial fractions with distinct poles cannot cancel, so no $1/\mu_j$ lies in the disc, and $\alpha^{ke_k}$ is one of the $\mu_j$. \textbf{Correct.} The ``sign'' is exactly here. The right side must be the trace on a genuine space, a direct sum, not a virtual one. If a difference of traces were allowed, eigenvalues could cancel and nothing would follow.
-
-\item \emph{The character sum} (Lemma~3). For nondegenerate bilinear $b_i$ on $A=E^d$, $|t_i|\le T$ and $h\ne0$, the path sum is at most $T^kQ^{d(k+1)/2}$. The matrices $K_i=(\psi(hb_i(x,y)))$ satisfy $K_iK_i^*=Q^d$, and the sum is $\psi(hc)\,t_1^{\mathsf T}K_1D_2K_2\cdots D_{k-1}K_{k-1}t_k$; Cauchy--Schwarz gives the bound. \textbf{Correct.}
-
-\item \emph{The remainder identity} (Proposition~4). Let $U$ be smooth affine of pure dimension $d$, $X=U^k$, $D=kd$, and $Y\subset X$ smooth of pure dimension $D-1$. Assume restriction $H^a(X,\mathcal F_k^\vee)\to H^a(Y,\mathcal F_k^\vee)$ is bijective for $a<D-1$ and injective for $a=D-1$. Then
-\[
-(-1)^{D-1}(r^nN_n-M_n^k)=\Tr\bigl(F^n\mid H^d_c(U,\mathcal F)^{\otimes k}\bigr)+\Tr(F^n\mid K),
-\]
-with $K$ the kernel of the Gysin map $H^{D-1}_c(Y,\mathcal F_k)(-1)\to H^{D+1}_c(X,\mathcal F_k)$. We checked the following.
-\begin{itemize}[nosep]
-\item Poincaré duality transposes the restriction hypothesis into ``Gysin bijective for $j>D-1$, surjective for $j=D-1$''.
-\item Artin vanishing and duality give $H^j_c(X)=0$ for $j<D$ and $H^j_c(Y)=0$ for $j<D-1$ ($Y$ is affine).
-\item In the alternating sums of the trace formula, the $Y$-term in degree $D-1+a$ enters with sign $(-1)^a$ and the $X$-term in degree $D+b$ with $(-1)^b$, so the terms matched by the Gysin isomorphisms cancel.
-\item What remains is $\Tr(H^{D-1}_c(Y)(-1))-\Tr(H^{D+1}_c(X))+\Tr(H^D_c(X))$, and the first two give $\Tr(K)$ because the Gysin map is onto.
-\item Künneth and the vanishing below $d$ give $H^D_c(X)=H^d_c(U)^{\otimes k}$.
-\end{itemize}
-The example $U=\mathbb A^1$, $k=2$, $Y$ the conic $(x+b)(y+a)=ab-c$, gives $R_n=-r^n$ and $K=H^1_c(\mathbb G_m)(-1)$ of dimension one with eigenvalue $r$, as claimed. \textbf{Correct.} Nothing about the higher cohomology of $U$ or $Y$ is assumed, and nothing about the size of $K$: its eigenvalues are bounded \emph{by} the argument, not used in it.
-
-\item \emph{Weak Lefschetz} (Theorem~7, Deligne). Let $\varphi\colon Z\to\mathbf P^N$ be quasi-finite and $\mathcal K$ perverse. Then for a dense open set of hyperplanes, restriction $H^a(Z,\mathcal K)\to H^a(\varphi^{-1}H,\mathcal K)$ is bijective for $a<-1$ and injective for $a=-1$. This is cited, not proved. The preprint's summary of the proof is as follows: the statement is equivalent to $H^a(Z,\alpha_!\alpha^*\mathcal K)=0$ for $a<0$, where $\alpha$ is the inclusion of $Z\smallsetminus\varphi^{-1}H$; generic base change over the space of hyperplanes reduces this to compactly supported cohomology of the affine $\mathbf P^N\smallsetminus H$, where duality and Artin vanishing apply. That summary uses no weights. Generic base change and Artin vanishing are in SGA~4 and SGA~4$\frac12$, which precede \cite{deligne1974}. \textbf{Accepted as cited; not re-read by us.} This is the one input on which the verdict depends.
-
-\item \emph{Hypersurfaces with the weak Lefschetz property} (Lemma~8). Let $\Gamma\colon V\to\mathbb A^M$ be a closed immersion of a smooth affine $V$. For generic hyperplanes, and also generically among those with coefficient $1$ on the last coordinate, $V\cap H$ is smooth, of pure dimension $D-1$ or empty, and has the restriction property. The restriction property comes from item~4, since a closed immersion is quasi-finite. Smoothness follows from the dimension count: pairs (point, tangent hyperplane) have dimension $\le M-1$. This is valid in every characteristic because $\Gamma$ is an immersion. The dense open set of all good hyperplanes meets the dense open set where the last coefficient is non-zero, and scaling brings that coefficient to $1$. \textbf{Correct.}
-
-\item \emph{The lowest degree} (Theorem~9). Let $U$ be smooth affine of dimension $d$, with $|\Tr(F_{u,n})|\le Cq^{nw/2}$. Then the eigenvalues on $H^d_c(U,\mathcal F)$ are $\le q^{(w+d)/2}$. We checked the following.
-\begin{itemize}[nosep]
-\item Choose a finite $\pi\colon U\to\mathbb A^d$ (fibres have $\le B$ points) and a closed immersion $z\colon U\to\mathbb A^s$. The hypersurface is $\sum_ib(\pi(u_i),\pi(u_{i+1}))+\sum_{i,j}a_{ij}z_j(u_i)+c=0$.
-\item The map $\Gamma=(z(u_1),\dots,z(u_k),\sum_ib(\pi u_i,\pi u_{i+1}))$ is a closed immersion, so item~5 gives smooth $Y$ with the restriction property, over some finite field $\F_r$.
-\item Counting with additive characters, the term $h=0$ is exactly $M_n^k$. For $h\ne0$, the linear terms $a_{ij}z_j(u_i)$ depend on one $u_i$ at a time, so they are absorbed into weights $t_{i,h}(x)$ with $|t_{i,h}|\le BCQ^{w/2}$, and item~2 applies to the bilinear coupling.
-\item This gives $|R_n|\le(BC)^kQ^{k(w+d)/2+d/2+1}$, and item~3 with item~1 gives the bound, with $c_k=d/2+1$ independent of $k$.
-\end{itemize}
-\textbf{Correct.} This is where the preprint avoids Watson's $(S_k)$. It does not need the cohomology of $Y$ to be concentrated in one degree. It needs only weak Lefschetz for a \emph{generic} hyperplane of the right shape, and the generic perturbation costs nothing in the character sum.
-
-\item \emph{Proof of the theorem} (the preprint's Section~8).
-\begin{itemize}[nosep]
-\item Smooth affine $X$, lisse $\mathcal F$, induction on $d$: degrees $<d$ vanish; degree $d$ is item~6, with $C$ the rank of $\mathcal F$.
-\item Degrees $>d$: a generic hyperplane section $Y$ gives Gysin maps $H^{i-2}_c(Y)(-1)\to H^i_c(X)$, surjective for $i=d+1$ and bijective above, and the twist raises the bound by $q$.
-\item General $X$: a dense smooth affine open $U$ on which $\mathcal F$ is lisse, induction on dimension, and the exact sequence $H^i_c(U)\to H^i_c(X)\to H^i_c(Z)$.
-\item Part (b): Poincaré duality with $\mathcal F^\vee$, pure of weight $-w$.
-\end{itemize}
-\textbf{Correct.}
-\end{enumerate}
-
-\subsection{Verdict}
-\textbf{Holds} (of the three outcomes holds / has a gap / circular), conditional on the cited weak Lefschetz theorem of item~4. The sign does not come from weights. It is the statement that $(-1)^{D-1}R_n$ is the trace of Frobenius on an actual space, $H^d_c(U,\mathcal F)^{\otimes k}\oplus K$. It follows from four weight-free facts: vanishing below the middle for compactly supported cohomology of smooth affine schemes (Artin vanishing and Poincaré duality), Künneth, generic weak Lefschetz, and the exactness that leaves a kernel at the border. The weights of $K$ are never used; they come out bounded by the same lemma. We found no use of purity, of the weight filtration, of Lefschetz pencils or of monodromy, and no circularity. The proof yields the absolute-value statements of \cite[Thm.~1.6]{deligne1974} and of \cite[Thm.~3.3.1]{deligne1980} for one embedding $\iota$. It says nothing about integrality, independence of $\ell$, the weight filtration or hard Lefschetz, and the preprint says so.
-
-\emph{Minor points}, none affecting the verdict.
-\begin{itemize}[nosep]
-\item The parameters $(a,c)$, the field $\F_r$ and the space $K$ depend on $k$. Lemma~2 is stated to allow this.
-\item The constant $c_k=d/2+1$ does not depend on $k$. Hence the loss disappears completely as $k\to\infty$.
-\item The text says the proof's ``only estimate'' is Cauchy--Schwarz. This is accurate for the inequalities, but the depth sits in the cited weak Lefschetz theorem and in the formalism, as the text also says.
-\end{itemize}
-
-\emph{Relation to the route.} The finite-field proof has the shape of the number-field design, and it shows the one difference that matters.
-\begin{itemize}[nosep]
-\item The count identity $QN=M^k+R$ is the product-formula comparison.
-\item The bound for $R$ by Parseval along a path is the size side.
-\item The non-virtuality of $H^{\otimes k}\oplus K$ is the positivity of Corollary~\ref{cor:positive}.
-\item The $k$-fold product is the chain.
-\end{itemize}
-Here the one-time cost $c_k=d/2+1$ does not grow with $k$, so there is no balance and the exponent is exact in the limit. On the integers each lift has a cost, and the balance of Section~\ref{sec:accounting} at $m\approx\sqrt x$ is what remains of this limit.
+\Book{Ch.~21 and 23 (the inputs of Theorem~C), Ch.~33--80 (to be written)}
 
 \bibliographystyle{amsplain}
 \bibliography{refs}
