@@ -44,6 +44,8 @@
 
 这份形式化通过了他人的机器检查，经过见[这份形式化与社区的核验](#/book/g-claim)一章。Lean 与 Mathlib 社区的联合声明表示对形式化的信心；社区的一位成员说明，这份声明是关于形式化的，不是关于数学整体的。一位数学家在博客中把它称为只有 Lean 的巨大证明，消化需要时间。至今没有配套的论文。
 
+2026 年 11 月 24 日，数位解析数论与自守形式专家在博客客座文中发起了公开协作的 GRH Polymath 项目，并开设免注册可浏览的公开 Zulip 平台，以审计论证、简化证明并提取人类可读文本为目标。在该平台的讨论中，参与者实际较多对照使用的是首读的提纲与习题讲义，并按定理 A、B、C 讨论拆分阅读与文献核对；这类社区采用提供的是阅读与协作线索，不构成对任何一份自然语言文本的同行审阅。
+
 现有的几份文本对照见附录 C（[[comparison-texts]]）。其中一份详细讲解改了参数，声称更强的误差界，即余项至多 \(y^{-1/2}\exp\bigl(C\sqrt{\log y\log\log y}\bigr)\)；它所依据的几个深层输入的大小比代码证明的更强，代码不支持这个更强的界。
 
 ## 出处
@@ -52,4 +54,5 @@
 - Liu，*The Rhythm of Primes*（[paper-liu-rhythm](#/paper/paper-liu-rhythm)），§1.3–1.4（Stepanov 的后裔、所用的正性、背景库的规模）与附录 B（背景结果的所用形式）。
 - 相关工作：M. Suzuki，*On variants of Chebyshev's conjecture*，arXiv 2411.07436（2024）；J.-B. Bost 2001；M. Laurent 1994；N. Katz 1981；S. Kudla 1984；S. Rallis 1984、1987；K. Ribet 1976；B. Mazur 与 K. Rubin 2010、2018；各步的完整清单见 `INDEX.md`。
 - 联合声明：[blog-lean-joint-statement](#/paper/blog-lean-joint-statement)；个人意见：D. Loeffler，[zm-loeffler-statement-scope](#/paper/zm-loeffler-statement-scope)；博客：T. Tao，[blog-tao](#/paper/blog-tao)。
+- GRH Polymath：A. Sahay、W. Sawin 与 L. Silberman，[blog-tao-polymath](#/paper/blog-tao-polymath)（2026-11-24）；公开讨论平台 [zulip-rh-polymath](#/paper/zulip-rh-polymath)；社区导读与汇总另见 [paper-nelson-overview](#/paper/paper-nelson-overview)、[paper-gargava-summary](#/paper/paper-gargava-summary) 与 [web-mathandcobb-rh](#/paper/web-mathandcobb-rh)。
 - 详细讲解：Y. Li，[paper-li-exposition](#/paper/paper-li-exposition)，Prop 7.5 与定理 7.4；它与代码的分歧见附录 C 的 [[comparison-texts]]。

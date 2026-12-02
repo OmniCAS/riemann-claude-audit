@@ -5,7 +5,7 @@
 | 文本 | 版本与形式 | 讲哪份代码 | 覆盖什么 | 适合做什么 |
 |---|---|---|---|---|
 | 首读提纲 | 48 页，15 步加四个算例；本书托管 1.5.6 版，最新为 1.5.7 版 | 所钉的展开版 | 约化与由定理 A、B、C 推出主不等式与单侧界，各步有完整证明；A、B、C 只有提纲 | 第一遍读：全局图像与每个设计的理由 |
-| 习题讲义 | 92 张习题单，分九部分，只给链接 | 第六到第九部分照所钉的展开版写 | 由 A、B、C 推出定理，再由各自的输入推出 A、B、C；许多玩具模型；“照录未证”的输入清单 | 精确的陈述、玩具模型、各文本都没有证明的输入 |
+| 习题讲义 | 92 张习题单，分九部分；整部仓库只给链接，9 页总览已托管 | 第六到第九部分照所钉的展开版写 | 由 A、B、C 推出定理，再由各自的输入推出 A、B、C；9 页总览集中给出四处核心难点、六条提升恒等式总表与“照录未证”清单 | 精确的陈述、玩具模型、各文本都没有证明的输入 |
 | 详细讲解 | 约 660 页；本书托管 Hexagon 第 1 版 | 所钉的代码，但改了推导 | 第一、二部分（约 25 页）是另一条完整的推导；其余约 630 页是“检查点”引理 | 按主题查代码的索引；几处更简洁的论证 |
 | 原始归档的重构 | 67 页，只给链接 | 原始归档（另一份代码） | 原始路线的五步与承重点 | 只用于原始路线 |
 
@@ -27,7 +27,7 @@
 
 它与代码不一致的地方是[[divergence-table]]第 24 行：总览的恒等式表把方格恒等式记在“交换”名下。另有两处无害的差别：一道条件性的习题用 \(q_0=8M\)、\(d_0=8M-1\)，而代码用 18480 的倍数；素数和的一个上界用了另一个成立的常数。
 
-本书用讲义的精确陈述核对自己的陈述；它的玩具模型（例如一个 CM 行列式与模 4 的 Mertens 估计）用来充实各页的“例子”；它的照录清单是给专家的[待读清单](#/expert-questions)的起点：清单上的每一步再与主线文本的证明、代码的文件头、首读提纲与详细讲解逐条对照，只有没有一份文本给出可读证明的才留下。
+本书用讲义的精确陈述核对自己的陈述；它的玩具模型（例如一个 CM 行列式与模 4 的 Mertens 估计）用来充实各页的“例子”；它的 9 页总览已原样托管，集中给出四处核心难点与六条提升恒等式总表，其照录清单则是给专家的[待读清单](#/expert-questions)的起点：清单上的每一步再与主线文本的证明、代码的文件头、首读提纲与详细讲解逐条对照，只有没有一份文本给出可读证明的才留下。在公开的 GRH Polymath 讨论中，首读提纲与这份习题讲义也是社区最常对照代码使用的两份文本。
 
 ### 详细讲解
 
@@ -43,7 +43,7 @@
 
 ### 没有采用的文本
 
-讲所钉代码的文本还有几份，本书不拿来作对照：一份三千多页的手册，没有人核对过；一份由一个语言模型生成的短讲解；原始归档重构作者的一份新稿，自称结论仍有条件；一份没有许可证的文本；以及几份锚在紧凑版而不是展开版上的导读。讲原始归档的导读与笔记列在文献页，只与原始路线有关。
+讲所钉代码的文本还有几份，本书不拿来作对照：一份三千多页的手册，没有人核对过；一份由一个语言模型生成的短讲解；原始归档重构作者的一份新稿，自称结论仍有条件；一份没有许可证的文本；以及几份锚在紧凑版而不是展开版上的导读。另外，有一份 1 页极简摘要用线性映射、Gram 行列式与酉群提升链勾勒全局骨架，适合初看时先建立几何直观；讲原始归档的 76 页文献归属笔记在社区中仍常用来检索经典文献出处与约定。这些连同社区汇总导航页一并列在[文献](#/papers)。
 
 ## 证据与范围
 
@@ -60,9 +60,9 @@
 ## 出处
 
 - 首读提纲：M. O. Rubinstein，*An outline of the shortened proof of the Riemann Hypothesis*，Hexagon 2611.01258v2（1.5.6 版，2026-11-29，48 页，CC BY 4.0，paper-rubinstein-outline）；1.5.7 版（2026-11-29）没有声明许可，只链接。引用的位置：§0 的十五步清单与 “Background and status”（作者说明与状态标签）；§1–§10；§11–§14；§15；附录 A.1–A.4；§9 “The cancellation” 与 §14 末段（\(m\) 的代价）；§10 中从整数到实数的一段（\(12/y\)）。
-- 习题讲义：P. D. Nelson 编，*GRH via exercises*（paper-nelson-workbook），仓库 `ultronozm/grh-workbook`，对照的提交 `4eee051b`；指南（guide.org）中的说明与各部分目录；总览（overview）中的 “What is taken on trust” 一节与恒等式表；习题单 1、3、14、36、38、49、67，以及 seesaw 恒等式与交换恒等式两单的定理。
+- 习题讲义：P. D. Nelson 编，*GRH via exercises*（paper-nelson-workbook），仓库 `ultronozm/grh-workbook`，对照的提交 `4eee051b`；以及站内原样托管的 9 页总览（paper-nelson-overview，CC BY 4.0，构建自提交 `8d4b305a`），§7（四处核心难点与六条提升恒等式总表）与 §8（“What is taken on trust”）；指南（guide.org）中的说明与各部分目录；习题单 1、3、14、36、38、49、67，以及 seesaw 恒等式与交换恒等式两单的定理。
 - 详细讲解：Yutian Li，*Alpöge's proof of the generalized Riemann hypothesis for Dirichlet L-functions: a detailed exposition*，Hexagon 2611.01264v1（CC BY 4.0，paper-li-exposition），对照的源码提交 `7aec823f`；仓库说明（README，660 页，623 个证明各以一处代码引用结尾）；第 1–7 节；命题 5.2、7.3、7.5，定理 7.4；附录 A；作者关于 AI 协助的说明。
 - 原始归档的重构：J. Adriazola，*An End-to-End Reconstruction of the Alpöge–Claude Route to the Riemann Hypothesis*（paper-adriazola-route），仓库 `jimjamzola/RH-Alpoge-Reconstruction` 提交 `932c30f8`，2026-11-21，67 页，CC BY 4.0。
-- 没有采用的文本：本书 2026-11-30 选定主线文本时的记录（未公开）。讲原始归档的导读与笔记见文献页（例如 paper-jaswal-zenodo、paper-kramer-unpacking、paper-zhang-ihes）。
+- 其他辅助入口与社区讨论：1 页摘要（N. P. Gargava，paper-gargava-summary）；76 页文献归属笔记（Robin Zhang，paper-zhang-ihes）；社区汇总导航页（Á. Lozano-Robledo，web-mathandcobb-rh）；GRH Polymath 发起公告（blog-tao-polymath）与公开讨论平台（zulip-rh-polymath）；其余原始归档导读见文献页（例如 paper-jaswal-zenodo、paper-kramer-unpacking）。
 - 代码：`lsernau/grh-lean`，提交 `72fead102f663d5c7a407964a13dc0cf9d977207`，目录 `grh/`；对照所用的声明见[[divergence-table]]的出处。
 - 对照的依据：本书 2026-11-30 对四份文本与代码的对照记录（未公开）。

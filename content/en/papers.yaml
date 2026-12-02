@@ -95,6 +95,8 @@ venues:
   zc-clary-dedup: 2026-11-22 11:49 UTC · Zulip message
   zm-commelin-nielsen: 2026-11-21 08:22 UTC · Zulip message
   blog-tao: 2026-11-20 · blog
+  blog-tao-polymath: 2026-11-24 · guest post on Terence Tao's blog
+  zulip-rh-polymath: from 2026-11-24 · public Zulip (browsable without login)
   blog-aaronson: 2026-11-20, updated 11-21 · blog
   forum-hn-announcement: 2026-11-20 14:16 UTC · forum
   forum-hn-blog: 2026-11-21 14:36 UTC · forum
@@ -121,7 +123,7 @@ venues:
   paper-rubinstein-zeta: 2026-11-21 · manuscript
   paper-jaswal-zenodo: 2026-11-21 (Zenodo v1) · manuscript
   paper-kramer-unpacking: 2026-11-21/22 (v1.1-review) · manuscript
-  paper-zhang-ihes: 2026-11-21 (file updated 11-22) · manuscript
+  paper-zhang-ihes: from 2026-11-21 · IHÉS manuscript (linked only, no licence stated)
   paper-naskrecki-guide: 2026-11-20 22:33 (+01:00) · manuscript
   data-naskrecki-atlas: 2026-11-21 · data and tools
   data-merten-blueprint: 2026-11-21 · data and tools
@@ -140,7 +142,10 @@ venues:
   paper-hexagon-deligne: 2026-11-21 (v1) · preprint
   paper-liu-rhythm: 497 pages; Zenodo 10.5281/zenodo.24593828, version 1.0.0; repository AlienMuse/the-rhythm-of-primes at commit 6baeb541; the site hosts an unchanged copy
   paper-rubinstein-outline: 48 pages; Hexagon 2611.01258v2 (version 1.5.6); the site hosts an unchanged copy; the newer version 1.5.7 states no licence and is only linked
-  paper-nelson-workbook: Exercise sheets (org and tex); repository ultronozm/grh-workbook at commit 4eee051b
+  paper-nelson-workbook: Exercise sheets (org, tex, and compiled web/PDF collection); repository ultronozm/grh-workbook at commit 4eee051b (latest 578-page collection built from 8d4b305)
+  paper-nelson-overview: 9 pages; compiled PDF from ultronozm/grh-workbook at commit 8d4b305a6c3c2b24e5038718d778ec5f2d6c4bfc; the site hosts an unchanged copy
+  paper-gargava-summary: 1 page; posted on GRH Polymath Zulip (no licence stated, linked only)
+  web-mathandcobb-rh: from 2026-11-20 · curated web index (University of Connecticut)
   paper-li-exposition: 665 pages; Hexagon 2611.01264v1; commit 7aec823f compared here; the site hosts an unchanged copy of Hexagon v1
   repo-grh-lean: lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207; grh/ is the readable edition (803 files), grh-compact/ the compact one; Lean v4.35.0; Apache-2.0
 titles:
@@ -198,6 +203,7 @@ titles:
   data-tanclary-blueprint: riemann-blueprint (a sketch in six acts)
   data-ai-informalizations: AI-generated informalisations (collection)
   alpoge-unreleased-text: The text of about 250,000 pages mentioned in the announcement (unreleased)
+  zulip-rh-polymath: GRH Polymath Zulip (public discussion forum)
 notes:
   verify-rubinstein-compact: 'A check of the compact edition of the rewriting (grh-compact, commit 72fead10, about 76,000 lines): all 794 modules compile; the five theorems depend only on the three standard axioms; all 794 modules are accepted on kernel replay; lake comparator --paranoid compares with six kernels and accepts (“Your solution is okay!”), run without the comparison tool''s sandbox, which the cluster does not allow. It checks the compact edition, not the readable edition this book explains. State as read by this project on 2026-11-30.'
   book-manuscript: 'The PDF manuscript of this book: the same main line and the same chapter numbers as the website, written as one continuous text.'
@@ -290,6 +296,8 @@ notes:
   zc-clary-dedup: About 241,000 theorems repeat the type of an earlier one; after deduplication the export is about 20% smaller and con-ron --compare still passes.
   zm-commelin-nielsen: 'Reply to a claimed rebuttal: it can safely be ignored and is wrong.'
   blog-tao: Ranks three results by how far they are digested and calls GRH an (enormous) Lean-only proof; digestion will take time.
+  blog-tao-polymath: Launches the collaborative GRH Polymath project to audit, simplify and extract a human-readable, understandable proof, coordinated on a public Zulip forum.
+  zulip-rh-polymath: Dedicated public Zulip forum for GRH Polymath, browsable without login; since 11-24 number theorists and automorphic-forms specialists have used it to dissect the route, discuss the outline and workbook, check literature and coordinate reading.
   blog-aaronson: Bets that the proof holds; the update words it more strongly than the Lean developers themselves.
   forum-hn-announcement: About 2,900 points and over 2,000 comments, mostly general (AI risk, credit, timing).
   forum-hn-blog: On exploiting kernel bugs, earlier cases that fooled checkers, and the verified checkers since.
@@ -316,7 +324,7 @@ notes:
   paper-rubinstein-zeta: 'A 164-page working draft for ζ only: the window Landau lemma and two character estimates are proved, most of the main inequality (M) is quoted from Lean; checks the 20 steps of the announcement one by one.'
   paper-jaswal-zenodo: A 54-page reader's guide with files and lines at every step; complete proofs only for the elementary links; Table 1 lists ten statements on the chain with no known reference; points out two inputs weaker than the literature.
   paper-kramer-unpacking: A 137-page exposition in four parts following the mathematics; elementary derivations proved in the text, deep construction theorems only located in the source; a draft for review.
-  paper-zhang-ihes: 'A 73-page attribution note: the five parts in classical language with four attribution diagrams; says most of it was written by AI and it cannot guarantee faithfulness to the Lean code.'
+  paper-zhang-ihes: 'A 76-page attribution note (mainly for the original archive): presents the five parts in classical language with attribution diagrams and is widely consulted for classical literature sources and conventions; drafted mostly by AI and revised by the author, without guaranteeing line-by-line faithfulness to Lean.'
   paper-naskrecki-guide: An 11-page guide to the architecture; the same repository has a chaptered book/ and an atlas blueprint; 0BSD.
   data-naskrecki-atlas: A semantic map of the declarations (against arXiv categories); not read by us.
   data-merten-blueprint: A reading blueprint of 461 statements in four chapters, each node with its Lean name; the author says some edges are wrong; not read by us.
@@ -335,7 +343,11 @@ notes:
   paper-hexagon-deligne: A short proof of Deligne's bound over finite fields along the route of footnote 3 of the announcement, generated by AI and not checked by a human; not part of the development.
   paper-liu-rhythm: 'A complete text written for the grh/ readable edition (72fead10), the main line of this book; its top-level chain agrees with the code item by item. Limits: Parts II–VI are often only outlines; two statements each omit a hypothesis; the notation for β_ℓ and N is inconsistent; the Chowla–Selberg constant is not derived; single author, drafted with AI help, not reviewed.'
   paper-rubinstein-outline: 'First reading: the best text for the overall picture; the reduction and the derivation of the main inequality are complete step by step, and a review found no error. One misattribution: the m² step of the auxiliary forms is called the factorisation of the chain (in the code the chain factors into m(m−1)/2 pairwise ratios).'
-  paper-nelson-workbook: Statements closest to the code (10 of 12 sampled verbatim); its toy models feed examples and computations; its list of inputs taken as given marks what no text proves. Linked only.
+  paper-nelson-workbook: Statements closest to the code (10 of 12 sampled verbatim); its toy models feed examples and computations; its list of inputs taken as given marks what no text proves. The full repository is linked; its 9-page overview is hosted as paper-nelson-overview.
+  paper-nelson-overview: 'Nine-page overview of the workbook: the four core difficulties and six-identity lift table on page 6, together with the “What is taken on trust” list on pages 6–8, make it a concise entry point to Theorems A, B and C; CC BY 4.0, hosted unchanged.'
+  paper-gargava-summary: 'One-page minimal overview: sets out the linear map θ, the Gram determinant and the chain of lifts from indefinite to definite unitary groups on a single page; useful for an immediate geometric picture, with no proof details.'
+  web-mathandcobb-rh: Continuously updated index of claims, guides, simplified expositions and interactive visualisations around the Riemann Hypothesis; useful as a directory, not a referee endorsement of the listed texts.
+  polymath8b-2014: 'Polymath8b paper: generalises the multidimensional Selberg sieve to lower the unconditional bound on prime gaps to 246 (6 under generalised Elliott–Halberstam); both a classical prime-distribution milestone and a precedent for Polymath collaborative digestion of major breakthroughs.'
   paper-li-exposition: 'Not an exposition of this version: its stronger bound has no support in the code and is mentioned only as an unchecked extension in the key ideas; all 339 declarations and 1,843 line numbers it cites check out. The site hosts an unchanged copy of Hexagon v1.'
   repo-grh-lean: 'The code this book explains: a shorter rewriting of the original archive (about 17.37 million lines) by the same method, with many steps proved by other arguments; it has a readable edition grh/ (about 300,000 lines) and a compact edition (about 76,000 lines); the repository calls itself a research artifact, not maintained.'
 covers:
@@ -358,6 +370,9 @@ covers:
   paper-liu-rhythm: 'The whole text: the reduction (Part I) is complete; Parts II–VI are often only outlines; Appendix B lists the classical results of the background library, Appendix C matches statements with Lean declarations.'
   paper-rubinstein-outline: The reduction, and the main inequality from Theorems A, B and C, each step with a complete proof; A, B and C only in outline; three small numerical models.
   paper-nelson-workbook: GRH from Theorems A, B and C, and each theorem from its inputs; with a list of inputs taken as given and toy models.
+  paper-nelson-overview: 'Nine-page overview: one-paragraph summary, reduction, size against divisibility, chain, three theorems and two-line squeeze, four core difficulties, table of six lift identities, and part-by-part list of inputs taken on trust.'
+  paper-gargava-summary: 'One-page skeleton: linear map θ: V → W, Gram matrix G(θ), Hadamard''s inequality, and the chain of lifts U(Y_0) → … → U(Y_m) from indefinite to definite unitary groups.'
+  web-mathandcobb-rh: 'Directory: the Alpöge–Claude route, the Masullo manuscript, community checks, guides, blueprints and visualisations.'
   paper-li-exposition: 'A different derivation: other parameters (log b ≍ (log x)⁶), other error sizes and another final bound; the declarations and line numbers it cites serve as an index of the code by topic.'
 dates:
   verify-rubinstein-compact: '2026-11-26 05:36 UTC (last update)'
@@ -386,14 +401,19 @@ dates:
   news-tomshardware: 2026-11-20 or 21 (not checked)
   news-science: not checked
   social-tao-video: about 2026-10 (not checked)
-  paper-zhang-ihes: 2026-11-21 (file updated 11-22)
+  paper-zhang-ihes: 2026-11-21 (IHÉS edition updated 11-25, 76 pages)
   paper-tamnd-written-proof: from 2026-11-20, updated since
   blog-vakil-masullo: 2026-11-20; updated about 8 hours later
   alpoge-unreleased-text: unreleased
   paper-liu-rhythm: 2026-11-27 (version 1.0.0)
   paper-rubinstein-outline: 2026-11-29 (v2, version 1.5.6)
   paper-nelson-workbook: from 2026-11-25; commit 4eee051b compared here
+  paper-nelson-overview: 2026-11-27 (built from commit 8d4b305)
+  zulip-rh-polymath: from 2026-11-24
+  web-mathandcobb-rh: from 2026-11-20, updated since
   repo-grh-lean: 2026-11-25; pinned commit 72fead10
 changes:
   paper-liu-rhythm: hosted unchanged
   paper-rubinstein-outline: hosted unchanged
+  paper-nelson-overview: hosted unchanged
+  paper-li-exposition: hosted unchanged

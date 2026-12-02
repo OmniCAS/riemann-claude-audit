@@ -44,6 +44,8 @@ Apart from the derivation in item 1, the frame of proof for item 3 and the produ
 
 The formalisation has passed machine checks by others; see the chapter [This formalisation and the community's checks](#/book/g-claim). A joint statement of the Lean and Mathlib communities expressed confidence in the formalisation; a member of the community explained that the statement is about the formalisation, not about the mathematics as a whole. A mathematician called it, on his blog, a huge proof that exists only in Lean, which will take time to digest. No paper accompanies it.
 
+On 24 November 2026 several specialists in analytic number theory and automorphic forms launched the collaborative GRH Polymath project in a guest blog post, together with a public Zulip forum browsable without login, aiming to audit, simplify and extract a human-readable proof. In those discussions, participants have most actively worked from the short first-read outline and the exercise workbook alongside the code, organising reading and literature checks around Theorems A, B and C; such practical adoption is a guide to reading and collaboration, not a peer-reviewed endorsement of any written exposition.
+
 The existing texts are compared in Appendix C ([[comparison-texts]]). One detailed exposition changes the parameters and claims a stronger error bound, a remainder of at most \(y^{-1/2}\exp\bigl(C\sqrt{\log y\log\log y}\bigr)\); several deep inputs it rests on are stronger than what the code proves, and the code does not support the stronger bound.
 
 ## Sources
@@ -52,4 +54,5 @@ The existing texts are compared in Appendix C ([[comparison-texts]]). One detail
 - Liu, *The Rhythm of Primes* ([paper-liu-rhythm](#/paper/paper-liu-rhythm)), §1.3–1.4 (a descendant of Stepanov, the positivity used, the size of the library) and Appendix B (the forms in which background results are used).
 - Related work: M. Suzuki, *On variants of Chebyshev's conjecture*, arXiv 2411.07436 (2024); J.-B. Bost 2001; M. Laurent 1994; N. Katz 1981; S. Kudla 1984; S. Rallis 1984, 1987; K. Ribet 1976; B. Mazur and K. Rubin 2010, 2018; the full list by step is in `INDEX.md`.
 - The joint statement: [blog-lean-joint-statement](#/paper/blog-lean-joint-statement); a personal view: D. Loeffler, [zm-loeffler-statement-scope](#/paper/zm-loeffler-statement-scope); the blog: T. Tao, [blog-tao](#/paper/blog-tao).
+- GRH Polymath: A. Sahay, W. Sawin and L. Silberman, [blog-tao-polymath](#/paper/blog-tao-polymath) (2026-11-24); public forum [zulip-rh-polymath](#/paper/zulip-rh-polymath); community guides and directory: [paper-nelson-overview](#/paper/paper-nelson-overview), [paper-gargava-summary](#/paper/paper-gargava-summary) and [web-mathandcobb-rh](#/paper/web-mathandcobb-rh).
 - The detailed exposition: Y. Li, [paper-li-exposition](#/paper/paper-li-exposition), Prop. 7.5 and Theorem 7.4; for its divergences from the code see [[comparison-texts]] in Appendix C.

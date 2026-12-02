@@ -40,10 +40,11 @@ The parameters are a multiple \(q_0\) of \(18480\) and a prime \(d\equiv q_0/2-1
 
 ## Discussion
 
-Please write discussion in the comment thread of the chapter concerned: comments on a concept page go to the thread of its chapter.
+Please write discussion in the comment thread of the chapter concerned: comments on a concept page go to the thread of its chapter. Wider collaborative digestion and dissection by the mathematical community take place on the public GRH Polymath Zulip forum (see Sources).
 
 ## Sources
 
 - The statements of the direction pages are taken from `INDEX.md`, `GUIDE.md` and the file heads of repo-grh-lean at commit `72fead10`, and from Liu, *The Rhythm of Primes* ([paper-liu-rhythm](#/paper/paper-liu-rhythm)), §2 and Parts II–VI; the parts marked “statement only” have not been checked against proofs.
-- The first-read outline: Rubinstein, *An outline of the shortened proof* ([paper-rubinstein-outline](#/paper/paper-rubinstein-outline)); the workbook: Nelson, *GRH via exercises* ([paper-nelson-workbook](#/paper/paper-nelson-workbook)).
+- The first-read outline: Rubinstein, *An outline of the shortened proof* ([paper-rubinstein-outline](#/paper/paper-rubinstein-outline)); the workbook: Nelson, *GRH via exercises* ([paper-nelson-workbook](#/paper/paper-nelson-workbook)) and its hosted 9-page overview ([paper-nelson-overview](#/paper/paper-nelson-overview)).
+- Public community discussion: the GRH Polymath launch post ([blog-tao-polymath](#/paper/blog-tao-polymath)) and public forum ([zulip-rh-polymath](#/paper/zulip-rh-polymath)).
 - The definition and order of the statuses: [Status labels and how to read the site](#/statuses).

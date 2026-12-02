@@ -8,7 +8,7 @@
 
 ## 文本
 
-本书照着讲的主线文本写的正是这个提交上的展开版，它的 677 条锚点把陈述连到声明。它以 CC BY 4.0 发布，有版本号与 DOI，本书原样托管，并记录 PDF 的 SHA-256。首读的提纲与一份详细讲解也以 CC BY 4.0 发布，本书托管固定的版本；习题讲义只链接，记下所钉的提交。各份文本在本书中的用法与它们和代码的分歧，见附录 C（[[comparison-texts]]）。
+本书照着讲的主线文本写的正是这个提交上的展开版，它的 677 条锚点把陈述连到声明。它以 CC BY 4.0 发布，有版本号与 DOI，本书原样托管，并记录 PDF 的 SHA-256。首读的提纲、习题讲义的 9 页总览与一份详细讲解也以 CC BY 4.0 发布，本书托管固定的版本；习题讲义的整部仓库只链接，记下所钉的提交。各份文本在本书中的用法与它们和代码的分歧，见附录 C（[[comparison-texts]]）。
 
 ## 原始归档
 
@@ -26,7 +26,8 @@
 | 主线文本 | V. Liu，*The Rhythm of Primes*（paper-liu-rhythm），<https://doi.org/10.5281/zenodo.24593828>，CC BY 4.0 | 1.0.0 版（2026-11-27）；仓库 AlienMuse/the-rhythm-of-primes 提交 `6baeb541`；PDF 3,551,207 字节 | `363684d2072c9df1435d58d13fb57e3b7cf289746d1dd5f4df85838cd1696d77` |
 | 首读的提纲 | M. O. Rubinstein，*An outline of the shortened proof of the Riemann Hypothesis*（paper-rubinstein-outline），<https://hexagonmath.org/2611.01258v2>，CC BY 4.0 | Hexagon 2611.01258v2（1.5.6 版） | `db1f9fa83760716a9b9243a7f770fb2337f91711f2cebe487d0b3faa7fbf9cfc` |
 | 详细讲解 | Y. Li（paper-li-exposition），<https://hexagonmath.org/2611.01264v1>，CC BY 4.0 | Hexagon 2611.01264v1 | `b0c00c1f9d727d8a69458da3d3f9c46ad390d2d77199f5ad376ee9d9e986968b` |
-| 习题讲义 | P. D. Nelson（paper-nelson-workbook），<https://github.com/ultronozm/grh-workbook>，CC BY 4.0 | 提交 `4eee051b` | |
+| 习题讲义总览 | P. D. Nelson 编，*GRH via exercises — Overview*（paper-nelson-overview），<https://ultronozm.github.io/grh-workbook/20261127T100000--overview__workbook.pdf>，CC BY 4.0 | 提交 `8d4b305a6c3c2b24e5038718d778ec5f2d6c4bfc`（9 页，350,549 字节） | `2cb49db3280e25b1544fd61e9cc0c6aed1a1fc56ffbd60d0ff2f6425d568ebd4` |
+| 习题讲义（仓库） | P. D. Nelson（paper-nelson-workbook），<https://github.com/ultronozm/grh-workbook>，CC BY 4.0 | 对照提交 `4eee051b` | |
 | 公告 | Levent Alpöge（alpoge-remark），<https://alpo.ge/remark.pdf>，2026-11-20 | 245,114 字节 | `3fc97784b71ddd44ff8aa0a177e99622a1c61b13cfa843a0989ee4a7a0cfeb8d` |
 | 原始归档 | Levent Alpöge（与 Claude）（alpoge-lean-archive），<https://alpo.ge/lean.tar.gz.part01> … `part14` 拼接，无许可证 | 无提交号；Lean 与 Mathlib v4.33.1；拼接后 239,275,554 字节 | `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc` |
 | 社区仓库 | leanprover-community/riemann-hypothesis（repo-community），<https://github.com/leanprover-community/riemann-hypothesis> | 第一个提交 `40e56bab026552e089d7afcfeff08d2defb9c005` 与原始归档逐字一致 | |

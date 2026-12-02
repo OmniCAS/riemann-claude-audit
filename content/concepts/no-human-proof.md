@@ -14,7 +14,7 @@
 
 先比较规模。展开版约有 30 万行代码，主线文本 497 页，平均每页对应约 600 行代码；首读的提纲 48 页。
 
-再看一处具体的差距。主线文本说它完整证明了论证的部分、只陈述背景库的结果；它的附录 B 把背景库的各条结果列成文献，给出所用的形式与出处。按代码文件头的说明，其中迹公式的比较与奇类的界是文献结果的变体：前者用可积的幂等核代替伪系数，没有截断，也没有内窥；后者只证明有限层上由一个显式整数给出的长度上界。主线文本把它们当作现成的文献结果列出。Chowla–Selberg 公式中的常数在文中也没有推导。这些地方，读者只能回到代码（[[library-conventions]]）。
+再看一处具体的差距。主线文本说它完整证明了论证的部分、只陈述背景库的结果；它的附录 B 列出背景库的各条结果，给出所用的形式与出处，但不重述证明。按代码文件头的说明，其中迹公式的比较与奇类的界是文献结果的变体：前者用可积的幂等核代替伪系数，没有截断，也没有内窥；后者只证明有限层上由一个显式整数给出的长度上界。主线文本在附录 B 的出处说明里注明了这些差别，但只作陈述、不给证明；Chowla–Selberg 公式中的常数在文中也没有推导。这些地方，读者只能回到代码（[[library-conventions]]）。
 
 ## 证据与范围
 
@@ -24,10 +24,10 @@
 |---|---|---|---|
 | 主线文本 | 497 页 | 全部，照所钉的展开版写；约化（第一部分）完整 | 第二到第六部分常常只是概要，贴着代码的词汇；两条陈述各少写一个假设；\(\beta_\ell\) 与 \(N\) 的记号前后不一；单人署名，AI 协助起草 |
 | 首读的提纲 | 48 页 | 约化，以及由定理 A、B、C 推出主不等式，各步有完整证明；三个数值小模型 | A、B、C 只有提纲；一处把辅助形式的一步说成链的分解 |
-| 习题讲义 | 习题集 | 由 A、B、C 推出广义黎曼猜想，并从各自的输入证明三条定理 | 附有各文本都没有证明、只是照录的输入清单；由 AI 起草与审读 |
+| 习题讲义 | 习题集（9 页总览已托管） | 由 A、B、C 推出广义黎曼猜想，并从各自的输入证明三条定理 | 附有各文本都没有证明、只是照录的输入清单；由 AI 起草与审读 |
 | 详细讲解 | 665 页 | 另一条推导 | 改了参数、误差的大小与最终的界，其中更强的估计没有代码支持 |
 
-这几份文本在本书中的用法与它们和代码的分歧，见附录 C 的[[comparison-texts]]。
+这几份文本在本书中的用法与它们和代码的分歧，见附录 C 的[[comparison-texts]]。2026 年 11 月 24 日，数学界也发起了协同消化这项形式化的公开 Polymath 讨论项目，以梳理、简化并提取人类可读且可理解的证明为目标，但目前尚未产出经同行审阅的完整论文。
 
 ## 在本问题中的作用
 
@@ -40,6 +40,6 @@
 - 主线文本：Liu，*The Rhythm of Primes*（paper-liu-rhythm），§1.4（第 6 页）、附录 B（第 457 页起）；它的局限见 paper-liu-rhythm 条目的说明。
 - 代码的文件头（提交 `72fead10`）：`Lib/Adelic/TraceFormula/TraceComparison.lean` 与 `Lib/Cyclotomic/OddSha.lean` 的“Relation to the literature”。
 - 首读的提纲：Rubinstein，*An outline of the shortened proof*（paper-rubinstein-outline），Hexagon 2611.01258v2。
-- 习题讲义：Nelson，*GRH via exercises*（paper-nelson-workbook）。
+- 习题讲义：Nelson，*GRH via exercises*（paper-nelson-workbook）及其 9 页总览（paper-nelson-overview）。
 - 详细讲解：Li，*Alpöge's proof of the generalized Riemann hypothesis for Dirichlet L-functions: a detailed exposition*（paper-li-exposition），Hexagon 2611.01264v1。
-- 讨论：zm-loeffler-statement-scope（联合声明只关乎形式化）；blog-tao（只有 Lean 的证明，消化需要时间）。
+- 讨论：zm-loeffler-statement-scope（联合声明只关乎形式化）；blog-tao（只有 Lean 的证明，消化需要时间）；GRH Polymath 发起公告（blog-tao-polymath，2026-11-24）与公开讨论区（zulip-rh-polymath）。

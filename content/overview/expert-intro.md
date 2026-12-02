@@ -40,10 +40,11 @@
 
 ## 讨论
 
-讨论请写在所在章的评论串里：每个概念页的留言都归到它所在的章。
+讨论请写在所在章的评论串里：每个概念页的留言都归到它所在的章。更广泛的社区协同消化与拆解讨论，主要在公开的 GRH Polymath Zulip 平台上进行（见出处）。
 
 ## 出处
 
 - 各方向页的陈述取自 repo-grh-lean 提交 `72fead10` 的 `INDEX.md`、`GUIDE.md` 与各文件头，以及 Liu，*The Rhythm of Primes*（[paper-liu-rhythm](#/paper/paper-liu-rhythm)）§2 与第二到第六部分；“只读了陈述”的部分没有与证明对过。
-- 首读的提纲：Rubinstein，*An outline of the shortened proof*（[paper-rubinstein-outline](#/paper/paper-rubinstein-outline)）；习题讲义：Nelson，*GRH via exercises*（[paper-nelson-workbook](#/paper/paper-nelson-workbook)）。
+- 首读的提纲：Rubinstein，*An outline of the shortened proof*（[paper-rubinstein-outline](#/paper/paper-rubinstein-outline)）；习题讲义：Nelson，*GRH via exercises*（[paper-nelson-workbook](#/paper/paper-nelson-workbook)）及其站内托管的 9 页总览（[paper-nelson-overview](#/paper/paper-nelson-overview)）。
+- 公开社区讨论：GRH Polymath 发起公告（[blog-tao-polymath](#/paper/blog-tao-polymath)）与公开平台（[zulip-rh-polymath](#/paper/zulip-rh-polymath)）。
 - 状态的定义与次序：[状态标签与读法](#/statuses)。

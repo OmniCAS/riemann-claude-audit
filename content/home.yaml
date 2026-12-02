@@ -105,9 +105,9 @@ steps:
     title: { zh: "一个行列式，从两边界定", en: "One determinant, bounded from both sides" }
     text:
       zh: |-
-        这些向量是定酉群上的目标形式在 \(m\) 次 theta 提升组成的链下的像。定理 A（短形式）与定理 B（足够多的形式）给出协体积的上界，主量 \(h\) 在其中带着减去的 \(m\,\mathrm{rem}\)；定理 C（整形式是长的）给出协体积加两倍指标的下界 \(D\,(h-\text{误差})\)，\(D\) 是目标空间的维数。两边相比，主量相消，剩下主不等式 \(m\,\mathrm{rem}\le f\,a\log^5b\)。主量至少是 \(x^4fa\)，从来不必算出来。
+        这些向量是不定酉群上的目标形式在 \(m\) 次 theta 提升组成的链下的像，整性在链末端的定酉群上读出。定理 A（短形式）与定理 B（足够多的形式）给出协体积的上界，主量 \(h\) 在其中带着减去的 \(m\,\mathrm{rem}\)；定理 C（整形式是长的）给出协体积加两倍指标的下界 \(D\,(h-\text{误差})\)，\(D\) 是目标空间的维数。两边相比，主量相消，剩下主不等式 \(m\,\mathrm{rem}\le f\,a\log^5b\)。主量至少是 \(x^4fa\)，从来不必算出来。
       en: |-
-        The vectors are the images of target forms on a definite unitary group under a chain of \(m\) theta lifts. Theorems A (short forms) and B (enough forms) give an upper bound for the covolume, in which the main amount \(h\) appears with \(m\,\mathrm{rem}\) subtracted; Theorem C (integral forms are long) gives the lower bound \(D\,(h-\text{error})\) for covolume plus twice the index, where \(D\) is the dimension of the target. Comparing the two, the main amount cancels, and what is left is the main inequality \(m\,\mathrm{rem}\le f\,a\log^5b\). The main amount is at least \(x^4fa\) and never has to be evaluated.
+        The vectors are the images of target forms on an indefinite unitary group under a chain of \(m\) theta lifts, with integrality read on the definite unitary group at the end of the chain. Theorems A (short forms) and B (enough forms) give an upper bound for the covolume, in which the main amount \(h\) appears with \(m\,\mathrm{rem}\) subtracted; Theorem C (integral forms are long) gives the lower bound \(D\,(h-\text{error})\) for covolume plus twice the index, where \(D\) is the dimension of the target. Comparing the two, the main amount cancels, and what is left is the main inequality \(m\,\mathrm{rem}\le f\,a\log^5b\). The main amount is at least \(x^4fa\) and never has to be evaluated.
     account: { zh: "推导：书中给出完整证明；定理 A、B、C：只读了陈述", en: "The deduction: proved in the book; Theorems A, B, C: statement only" }
   - chapter: l-onesided
     title: { zh: "指数 \\(\\tfrac12\\)", en: "The exponent \\(\\tfrac12\\)" }
@@ -122,12 +122,12 @@ sources:
   zh: |-
     - 代码：这份 Lean 证明的可读展开版 `grh/`（803 个文件，约 30 万行），钉在一个固定的提交上（[书目](#/paper/repo-grh-lean)）；文本与代码不一致时以代码为准。它是对一份约 1,737 万行的原始归档的较短重写，沿用同一方法，许多步骤换了别的论证；原始归档不再是本书讲的对象（[版本与所钉的提交](#/book/f-versions)）。
     - 主线文本：*The Rhythm of Primes*（1.0.0 版），逐节对应这个版本，原样副本可在站内[阅读](#/paper/paper-liu-rhythm)。它的第一部分（约化）完整；第二到第六部分常常只是概要，那里本书直接读代码。
-    - 首读：*An outline of the shortened proof of the Riemann Hypothesis*，约化与主不等式的推导各步完整（[阅读](#/paper/paper-rubinstein-outline)）。另有一份习题讲义与一份详细讲解；各文本覆盖什么、与代码在哪里不一致，见[各文本的对照与分歧](#/book/ap-comparison)，全部文献见[文献](#/papers)。
+    - 首读：*An outline of the shortened proof of the Riemann Hypothesis*，约化与主不等式的推导各步完整（[阅读](#/paper/paper-rubinstein-outline)）。另有习题讲义的 9 页总览（[阅读](#/paper/paper-nelson-overview)）与一份详细讲解；各文本覆盖什么、与代码在哪里不一致，见[各文本的对照与分歧](#/book/ap-comparison)，全部文献见[文献](#/papers)。
     - 经典结果按标准文献引用，出处在每页末尾。
   en: |-
     - The code: the readable edition `grh/` of this Lean proof (803 files, about 300,000 lines), pinned at a fixed commit ([bibliographic entry](#/paper/repo-grh-lean)); where a text and the code disagree, the code decides. It is a shorter rewriting, by the same method, of an original archive of about 17.37 million lines, with many steps proved by other arguments; the original archive is no longer the subject of the book ([versions and pins](#/book/f-versions)).
     - The main-line text: *The Rhythm of Primes* (version 1.0.0), which follows this edition section by section; an unaltered copy can be [read here](#/paper/paper-liu-rhythm). Its Part I (the reduction) is complete; Parts II–VI are often outlines, and there the book reads the code directly.
-    - The first read: *An outline of the shortened proof of the Riemann Hypothesis*, complete in every step of the reduction and of the derivation of the main inequality ([read it](#/paper/paper-rubinstein-outline)). There are also a workbook of exercises and a detailed exposition; what each text covers and where it differs from the code is in [the texts compared, and where they differ](#/book/ap-comparison), and the whole literature in [the papers](#/papers).
+    - The first read: *An outline of the shortened proof of the Riemann Hypothesis*, complete in every step of the reduction and of the derivation of the main inequality ([read it](#/paper/paper-rubinstein-outline)). There are also a nine-page overview of the workbook of exercises ([read it](#/paper/paper-nelson-overview)) and a detailed exposition; what each text covers and where it differs from the code is in [the texts compared, and where they differ](#/book/ap-comparison), and the whole literature in [the papers](#/papers).
     - Classical results are cited from the standard literature, with sources at the end of each page.
 
 parts:

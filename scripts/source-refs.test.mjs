@@ -60,7 +60,9 @@ test('papers carry a group; the main line is the hosted, licensed text of Liu; t
   assert.match(mainline.sha256, /^[0-9a-f]{64}$/);
   const first = papers.find(paper => paper.id === 'paper-rubinstein-outline');
   assert.ok(first.guide && first.file && first.license === 'CC BY 4.0');
-  assert.equal(papers.filter(paper => paper.file && !paper.own).length, 3, 'three hosted PDFs of others (Liu, Rubinstein, Li)');
+  const nelsonOverview = papers.find(paper => paper.id === 'paper-nelson-overview');
+  assert.ok(nelsonOverview.guide && nelsonOverview.file === 'nelson-overview.pdf' && nelsonOverview.license === 'CC BY 4.0');
+  assert.equal(papers.filter(paper => paper.file && !paper.own).length, 4, 'four hosted PDFs of others (Liu, Rubinstein, Nelson overview, Li)');
   assert.deepEqual(papers.filter(paper => paper.own).map(paper => paper.id), ['book-manuscript', 'book-design'], "this book's own PDFs come first");
   assert.ok(!papers.find(paper => paper.id === 'paper-adriazola-route').file, 'the old main-line paper is linked only');
   for (const paper of papers.filter(p => p.group === 'guides' && p.id !== mainlineId)) assert.ok(paper.guide && paper.covers, `${paper.id}: a guide says what it covers`);

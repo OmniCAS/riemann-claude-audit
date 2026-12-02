@@ -19,7 +19,7 @@ So "known in the literature" has to be read case by case: a result may be the sa
 
 ## Role in this problem
 
-These conventions fix how to read the results of the library, and the part [known results in the library](#/book/part-library). An intermediate statement that does not live up to its name does not affect the correctness of the final theorems in the kernel's sense ([[what-a-build-establishes]]), but it determines what the argument says mathematically: a reader who takes a weak form for the classical theorem overestimates what it provides ([[statement-faithfulness]]). The expositions treat the library differently too; the main text lists some of the variants as ready-made results of the literature ([[no-human-proof]]).
+These conventions fix how to read the results of the library, and the part [known results in the library](#/book/part-library). An intermediate statement that does not live up to its name does not affect the correctness of the final theorems in the kernel's sense ([[what-a-build-establishes]]), but it determines what the argument says mathematically: a reader who takes a weak form for the classical theorem overestimates what it provides ([[statement-faithfulness]]). The expositions treat the library differently too; the main text states these variants in Appendix B without proof, noting in its source remarks how they differ from the literature ([[no-human-proof]]).
 
 ## Sources
 

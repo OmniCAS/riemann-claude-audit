@@ -57,6 +57,8 @@
 1. **迹公式的比较。** 设两个酉群只在实位处不同。在好形式上，离开层的分裂位处的 Hecke 算子在两边有相同的迹，从而每个本征系统有相同的重数。代码用非常正则的离散序列的可积幂等核代替伪系数，要求 \(E\) 含 \(5040\) 次单位根且无穷位个数为偶数，没有截断，也没有内窥；它是文献中一个定理的变体（见出处）。它用于定理 B 中的重数相等（[[simple-trace-formula]]，[[equal-multiplicities]]，[第 44 章](#/book/b-multiplicities)）。
 2. **奇类的界。** 一个显式整数 \(X\le2^{4(N+t+3)^{27}}h_E\) 对每个素数 \(\ell\)（包括 \(2\)）界定奇余圈模的长度。对大的 \(\ell\)，这样的界由 Mazur–Wiles 的主猜想推出；代码只证明有限层上这个显式的上界，不证明主猜想。它用于正则性中关于分母的条款，从而用于定理 C（[[odd-class-bound]]，[[regular-families]]，[第 58 章](#/book/c-theorem)）。
 
+另作边界说明：代码的结果索引还把背景库中另外六组模块放在“论证步骤”表而非“已知结果”表里，尽管它们的文件头都给出了文献出处——分别是一次提升下周期的展开、尖点形式的有限维性、\(\mathrm{GL}(n+1)\to\mathrm{GL}(n)\) 整分歧映射、Rallis 内积公式的加倍法与锐数据、弱形式的强逼近，以及代替 Greenberg–Wiles 公式的余圈计数上界。本清单只把文件头明言形式与文献不同的上述两条列为缺口；若按索引分表从严审查，这六组模块也值得对照原始文献逐一核实。
+
 ## 主线文本只断言的步骤
 
 下面两条，主线文本给出了证明的组织，其中几步只用一句话断言。首读的提纲对定理 A、C 只有提纲，习题讲义照录而不证，详细讲解换了参数，所以没有一份文本给出这几步的可读证明；代码证明了它们。
@@ -81,7 +83,8 @@
 
 ## 出处
 
-- 照录而未证的清单：Nelson，*GRH via exercises*（[paper-nelson-workbook](#/paper/paper-nelson-workbook)），总览“What is taken on trust”一节（第一、第六到第九部分）。
+- 照录而未证的清单：Nelson，*GRH via exercises*（[paper-nelson-workbook](#/paper/paper-nelson-workbook)）及其站内托管的 9 页总览（[paper-nelson-overview](#/paper/paper-nelson-overview)），§7（四处核心难点与六条提升恒等式总表）与 §8“What is taken on trust”（第一、第六到第九部分）。
+- 公开社区讨论：GRH Polymath 发起公告（[blog-tao-polymath](#/paper/blog-tao-polymath)）与公开讨论平台（[zulip-rh-polymath](#/paper/zulip-rh-polymath)）。
 - 主线文本：Liu，*The Rhythm of Primes*（[paper-liu-rhythm](#/paper/paper-liu-rhythm)）。§1.4 说本文完整证明代码中论证的部分，背景结果只在附录 B 中写明所用的形式与出处。各块的证明：导数，§§11–14（Frobenius 同余与一条曲线上的指数是定理 11.4 与 11.8，计数是定理 12.12，可达是定理 14.11，六份与十二份拷贝是命题 14.3 与定理 14.9）；定理 A，§§15–21（seesaw 恒等式是定理 18.15，初等因子在 §21）；定理 B，§§22–29 与附录 A；定理 C，§§30–36（伪提升没有周期是定理 35.7）与 §§37–45（主被加项的存在是定理 37.7）。所引的背景结果在附录 B：一次提升下周期的展开（命题 B.27），整的分歧映射（定理 B.23），尖点形式（定理 B.26），Siegel 公式（定理 B.31），Rallis 内积公式（定理 B.34），附随的 Galois 表示（定理 B.36）。各条的节与页码另见五个方向页的出处。
 - 代码的分类：repo-grh-lean 提交 `72fead10` 的 `INDEX.md`（`Lib` 放文献中已知的结果，`New` 放论证的步骤；它自称这是工作性的分类）与各文件头的“Relation to the literature”。上面提到的背景结果的文件头：`Lib/Weil/Periods/Unfolding.lean`，`Lib/GLn/Branching/IntegralMap.lean`，`Lib/Adelic/AutomorphicForms/Cuspidality.lean`，`Lib/SiegelWeil/RallisInner/Doubling.lean`，`Lib/SiegelWeil/RallisInner/SharpData.lean`，`Lib/SiegelWeil/Formula/StrongApproximation.lean`，`Lib/ClassField/GreenbergWiles/CocycleCounts.lean`，`Lib/GaloisRep/Main/OddRank.lean`（较弱的形式；出处 Chenevier–Harris 2013，定理 3.2.3）；特征的提升：`New/OneLift/HeckeValues/CharacterLift.lean`（“Known”）。
 - 首读的提纲：Rubinstein，*An outline of the shortened proof*（[paper-rubinstein-outline](#/paper/paper-rubinstein-outline)）。

@@ -1143,6 +1143,28 @@ papers:
   url: https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/
   note: 按“消化程度”排列三项结果，称 GRH 是只有 Lean 的（巨大）证明；消化需要时间。
   checked: direct
+- id: blog-tao-polymath
+  group: discussion
+  type: blog
+  cite: [GRH Polymath 公告, GRH Polymath launch, blog-tao-polymath]
+  authors: Anurag Sahay, Will Sawin, Lior Silberman (guest post on Terence Tao's blog)
+  title: G.R.H. Polymath
+  date: '2026-11-24'
+  venue: 2026-11-24 · Terence Tao 博客客座文
+  url: https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/
+  note: 发起 GRH Polymath 协作消化项目：以审计、简化并提取人类可读且可理解的证明为目标，依托公开 Zulip 平台组织讨论。
+  checked: direct
+- id: zulip-rh-polymath
+  group: discussion
+  type: zulip-thread
+  cite: [GRH Polymath Zulip, zulip-rh-polymath]
+  authors: GRH Polymath participants
+  title: GRH Polymath Zulip（公开讨论平台）
+  date: 2026-11-24 起
+  venue: 2026-11-24 起 · 公开 Zulip（免注册可浏览）
+  url: https://rh-polymath.zulipchat.com/
+  note: GRH Polymath 的独立公开讨论区，无需注册即可浏览；11-24 之后数论与自守形式专家在此拆解路线、讨论提纲与习题讲义、核对文献与分工。
+  checked: direct
 - id: blog-aaronson
   group: discussion
   type: blog
@@ -1456,13 +1478,63 @@ papers:
   authors: P. D. Nelson (compiler); drafted and refereed by AI agents
   title: GRH via exercises
   date: 2026-11-25 起；本书对照的提交 4eee051b
-  venue: 习题讲义（org 与 tex）；仓库 ultronozm/grh-workbook，提交 4eee051b
+  venue: 习题讲义（org、tex 与网页/合订本 PDF）；仓库 ultronozm/grh-workbook，提交 4eee051b（最新合订本 578 页构建自 8d4b305）
   url: https://github.com/ultronozm/grh-workbook
   guide: true
   covers: 由定理 A、B、C 推出 GRH，并从各自的输入证明三条定理；附“未证、照录”的输入清单与玩具模型。
   license: CC BY 4.0
   license_url: https://creativecommons.org/licenses/by/4.0/
-  note: 陈述与代码最贴（抽查 12 条，10 条逐字）；玩具模型用来充实例子与计算；“未证、照录”清单标出各文本都没有证明的输入。只链接。
+  note: 陈述与代码最贴（抽查 12 条，10 条逐字）；玩具模型用来充实例子与计算；“未证、照录”清单标出各文本都没有证明的输入。整部仓库只链接，其 9 页总览另见 paper-nelson-overview。
+  checked: direct
+- id: paper-nelson-overview
+  group: guides
+  type: paper
+  cite: [Nelson 总览, Nelson overview, paper-nelson-overview]
+  authors: P. D. Nelson (compiler); drafted and refereed by AI agents
+  title: 'GRH via exercises — Overview'
+  date: 2026-11-27（构建自提交 8d4b305）
+  venue: 9 页；仓库 ultronozm/grh-workbook 提交 8d4b305a6c3c2b24e5038718d778ec5f2d6c4bfc 编译的 PDF；本站托管原样副本
+  url: https://ultronozm.github.io/grh-workbook/20261127T100000--overview__workbook.pdf
+  guide: true
+  covers: 全篇 9 页压缩总览：一段话主线、约化、大小对可除性、提升链、三条定理与两行夹逼、四处核心难点、六条提升恒等式总表，以及逐部分“未证、照录”清单。
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  file: nelson-overview.pdf
+  commit: 8d4b305a6c3c2b24e5038718d778ec5f2d6c4bfc
+  bytes: 350549
+  sha256: 2cb49db3280e25b1544fd61e9cc0c6aed1a1fc56ffbd60d0ff2f6425d568ebd4
+  attribution: 'P. D. Nelson (compiler), GRH via exercises — Overview, commit 8d4b305a (2026), CC BY 4.0'
+  changes: 原样托管，未作改动
+  note: 习题讲义的 9 页总览：第 6 页的四处难点与六条提升恒等式总表、第 6–8 页的“照录未证”清单，是快速定位 A、B、C 核心困难的极佳入口；CC BY 4.0，本站原样托管。
+  checked: direct
+- id: paper-gargava-summary
+  group: guides
+  type: paper
+  cite: [Gargava 摘要, Gargava summary, paper-gargava-summary]
+  authors: Nihar Prakash Gargava
+  title: A one-page summary of the RH proof
+  date: 2026-11
+  venue: 1 页；发于 GRH Polymath Zulip（无许可声明，只链接）
+  url: https://rh-polymath.zulipchat.com/user_uploads/99625/IHDhKiDYgY2DGvMgHbi02_xw/nihar_notes_clean.pdf
+  guide: true
+  covers: '1 页骨架：线性映射 θ: V → W、Gram 矩阵 G(θ)、Hadamard 不等式与由不定到定酉群的提升链 U(Y_0) → … → U(Y_m)。'
+  license: none
+  bytes: 122778
+  sha256: 92fc2a4717e956efb4d1226ccaaa25d2c21634d1df74c9ab0bea3fc216bd381c
+  note: 1 页极简总览：用一页纸给出线性映射 θ、Gram 行列式与酉群提升链的定义；适合先立直观图像，不含证明细节。
+  checked: direct
+- id: web-mathandcobb-rh
+  group: guides
+  type: page
+  cite: [MathAndCobb 汇总, MathAndCobb hub, web-mathandcobb-rh]
+  authors: Álvaro Lozano-Robledo (MathAndCobb)
+  title: Updates on the claims about the Riemann Hypothesis
+  date: 2026-11-20 起，持续更新
+  venue: 2026-11-20 起 · 网页索引（康涅狄格大学数学系教授维护）
+  url: https://mathandcobb.org/rh-claims/
+  guide: true
+  covers: 导航汇总：Alpöge–Claude 路线、Masullo 文稿、社区核验、各类解读与简化版本及可视化资源。
+  note: 持续维护的黎曼猜想证明声称与解读链接汇总页；便于追踪社区新增导读与背景材料，不代表对所列文稿的审稿认可。
   checked: direct
 - id: paper-li-exposition
   group: guides
@@ -1560,13 +1632,15 @@ papers:
   cite: [文献归属笔记, Attribution note, Robin Zhang]
   authors: Robin Zhang (IHES); drafted by GPT 6 Pro, revised by the author
   title: A preliminary note on Alpöge's proposed proof of the generalized Riemann hypothesis
-  date: 2026-11-21（文件 11-22 更新）
-  venue: 2026-11-21（文件 11-22 更新） · 文稿
+  date: 2026-11-21（IHÉS 本人版 11-25 更新，76 页）
+  venue: 2026-11-21 起 · IHÉS 文稿（只链接，无许可声明）
   url: https://www.ihes.fr/~rzhang/files/GRH%20note.pdf
   guide: true
-  covers: 文献来源与归属：各部分的想法来自哪些已有文献。
+  covers: 文献来源与归属：原始归档各部分的想法来自哪些已有文献与经典约定。
   license: none
-  note: 73 页文献归属笔记：用经典语言叙述五个部分并附四张归属图；自述大部分由 AI 写成，不能保证忠实于 Lean。
+  bytes: 872585
+  sha256: 3bd82fa3d242fe473cb371cbab0a8d211cb7dd05f72ba2db1b4c4ef8f27478a3
+  note: 76 页文献归属笔记（主要对应原始归档）：用经典语言叙述五个部分并附归属图，社区常用来查背景定理出处与约定；自述大部分由 AI 起草后经作者修订，不保证逐条忠实于 Lean。
   checked: direct
 - id: paper-naskrecki-guide
   group: guides
@@ -1884,3 +1958,14 @@ papers:
   venue: Math. Ann. 61 (1905), 527–550
   date: '1905'
   url: null
+- id: polymath8b-2014
+  group: classical
+  type: article
+  cite: [Polymath8b 2014, polymath8b-2014]
+  authors: D. H. J. Polymath
+  title: Variants of the Selberg sieve, and bounded intervals containing many primes
+  venue: Research in the Mathematical Sciences 1 (2014), Art. 12; arXiv:1407.4897
+  date: '2014'
+  url: https://arxiv.org/abs/1407.4897
+  note: Polymath8b 论文：推广多维 Selberg 筛法，将相邻素数间隔上界无条件压至 246（广义 Elliott–Halberstam 下为 6）；既为素数分布经典进展，也是 Polymath 协作消化与优化重大数论突破的先例。
+  checked: indirect
