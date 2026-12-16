@@ -1,5 +1,7 @@
 ## 陈述
 
+**2026 年 12 月补记。** 第 384 组把这条断言放在所有数域中。取有理数域即可得到这里的命题。 [阅读数域专题](#/openai/start)
+
 **黎曼猜想**（Riemann Hypothesis，简称 RH）断言：[[riemann-zeta-function]]的每个非平凡零点 \(\rho\) 都满足 \(\operatorname{Re}\rho=\tfrac12\)。
 
 由[[critical-strip-line]]中的命题 1 与上一节的定理，非平凡零点都在开带 \(0<\operatorname{Re}s<1\) 中，带外的零点只有平凡零点 \(-2,-4,-6,\dots\)。所以 RH 也可以写成不提临界带的形式：对一切 \(s\in\mathbb C\)，若 \(\zeta(s)=0\) 且 \(s\notin\{-2,-4,-6,\dots\}\)，则 \(\operatorname{Re}s=\tfrac12\)。

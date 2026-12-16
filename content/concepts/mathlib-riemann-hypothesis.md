@@ -1,5 +1,7 @@
 ## 定义
 
+**2026 年 12 月补记。** 第 384 组也回到同一个 Mathlib 命题。注意区分两份代码的命名空间。 [阅读数域专题](#/openai/lean)
+
 在本书固定的 Mathlib 版本（与归档所用的版本相同，见出处）中，文件 `Mathlib/NumberTheory/LSeries/RiemannZeta.lean` 逐字给出：
 
 ```lean

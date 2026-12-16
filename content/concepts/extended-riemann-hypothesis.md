@@ -1,5 +1,7 @@
 ## 陈述
 
+**2026 年 12 月补记。** 第 384 组的定理 1.1 以这里的数域版本为目标。其推论中的 Hecke 特征限于有限阶。 [阅读数域专题](#/openai/proof)
+
 把有理数域换成数域 \(K\) 时，素理想取代素数。记 \(\mathcal O_K\) 为整数环，\(N\mathfrak a=|\mathcal O_K/\mathfrak a|\) 为非零整理想的范数。**数域的泽塔函数**（Dedekind zeta function）在 \(\operatorname{Re}s>1\) 上可写成理想和或素理想乘积。
 \[
 \zeta_K(s)=\sum_{\mathfrak a\ne0}(N\mathfrak a)^{-s}

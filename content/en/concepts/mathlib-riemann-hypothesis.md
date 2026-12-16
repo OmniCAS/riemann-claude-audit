@@ -1,5 +1,7 @@
 ## Definition
 
+**December 2026.** Family 384 reaches the same Mathlib statement. Keep the namespaces of the two developments separate. [Number-field guide](#/openai/lean)
+
 In the Mathlib version pinned by this book (the same version the archive uses, see Sources), the file `Mathlib/NumberTheory/LSeries/RiemannZeta.lean` reads, verbatim:
 
 ```lean

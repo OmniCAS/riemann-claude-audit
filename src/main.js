@@ -1,5 +1,6 @@
 import "katex/dist/katex.min.css";
 import "./styles.css";
+import {erhHome, erhTitle, erhPage, erhResults, erhNotice} from "./erh.js";
 import yaml from "js-yaml";
 import { setupComments } from "./comments.js";
 import { setCommentChapters } from "./comment-routing.js";
@@ -89,9 +90,16 @@ localizeChrome();
 function siteNav() {
   return [
     { id: "home", href: "#/", label: tr("总览", "Home"), route: "home" },
-    { id: "book", href: "#/book", label: tr("正文", "Text"), route: "book" },
-    { id: "ideas", label: tr("核心思路", "Key ideas"), groups: [
-      { heading: tr("九篇短文", "Nine short essays"), items: [
+    { id: "openai", href: "#/openai/start", label: "OpenAI · ERH", route: "openai" },
+    { id: "book", href: "#/book", label: tr("原书", "Book"), route: "book" },
+    { id: "ideas", label: tr("证明思路", "Proof ideas"), groups: [
+      { heading: "OpenAI · 384", items: [
+        { route: "openai-proof", href: "#/openai/proof", label: tr("从素数偏差到张量矛盾", "From prime excess to a tensor contradiction") },
+        { route: "openai-lean", href: "#/openai/lean", label: tr("核对五个 Lean 命题", "Check the five Lean statements") },
+        { route: "openai-compare", href: "#/openai/compare", label: tr("两条路线对读", "Compare the approaches") },
+        { route: "november", href: "#/november", label: tr("十一月原书总览", "November book overview") },
+      ] },
+      { heading: tr("十一月路线 · 九篇短文", "November · Nine short essays"), items: [
         { route: "ideas-primes-zeros", href: "#/ideas-primes-zeros", label: tr("1. 素数的误差与零点", "1. The error in counting primes, and the zeros"), hint: tr("误差的大小就是零点的实部；平滑的素数和与一侧的界", "The size of the error is the real part of the zeros; the smoothed prime sum and a one-sided bound") },
         { route: "ideas-why-hard", href: "#/ideas-why-hard", label: tr("2. 为什么难，以及函数域里为什么能做", "2. Why it is hard, and why it can be done over function fields"), hint: tr("已知结果离二分之一有多远；函数域上的证明", "How far the known results are from one half; the proof over function fields") },
         { route: "ideas-stepanov", href: "#/ideas-stepanov", label: tr("3. Stepanov：用重数换精度", "3. Stepanov: precision bought with multiplicity"), hint: tr("辅助多项式、重数与平方根处的平衡", "The auxiliary polynomial, multiplicity and the balance at the square root") },
@@ -122,16 +130,19 @@ function siteNav() {
       { route: "graph", href: "#/graph", label: tr("依赖图", "Dependency graph"), hint: tr("按部、章折叠的概念依赖图；可展开、聚焦一个概念的邻域", "The concept graph folded by part and chapter; expand it, or focus on the neighbourhood of a concept") },
     ] },
     { id: "computations", href: "#/computations", label: tr("计算", "Computations"), route: "computations" },
-    ...(loadFormalization ? [{ id: "lean", href: "#/lean", label: tr("形式化", "Lean"), route: "lean" }] : []),
+    ...(loadFormalization ? [{ id: "lean", label: tr("形式化", "Lean"), items: [
+      {route: "openai-lean", href: "#/openai/lean", label: tr("OpenAI 的五个命题", "OpenAI’s five statements")},
+      {route: "lean", href: "#/lean", label: tr("十一月 Lean 代码与声明", "November Lean code and statements")},
+    ] }] : []),
     { id: "papers", href: "#/papers", label: tr("文献", "Papers"), route: "papers" },
-    { id: "repository", href: "https://github.com/OmniCAS/riemann-claude-audit", label: tr("仓库", "Repository"), route: "repository" },
+
   ];
 }
 
 /** The text of the page frame outside #app (brand, search box, buttons) in the current language. */
 function localizeChrome() {
   document.querySelector(".brand-text strong").textContent = tr("黎曼猜想", "The Riemann Hypothesis");
-  document.querySelector(".brand-text small").textContent = tr("问题、历史与 2026 年的一条 Lean 证明路线", "the problem, its history, and a 2026 Lean proof route");
+  document.querySelector(".brand-text small").textContent = tr("OpenAI 扩展黎曼猜想与十一月路线", "OpenAI’s ERH proof and the November approach");
   searchInput.placeholder = tr("搜索概念、条目、正文…", "Search concepts, items, text…");
   themeButton.title = tr("切换明暗主题", "Light / dark theme");
   const langButton = document.querySelector("#lang");
@@ -526,7 +537,7 @@ function inlineMath(source) {
 
 /* ---------------------------------------------------------------- home */
 
-function viewHome() {
+function viewNovember() {
   const block = value => renderMarkdown(text(value), resolve).html;
   const doors = (home.doors ?? []).map(door => `
         <a class="home-door" href="${door.href}">
@@ -561,8 +572,9 @@ function viewHome() {
 
   app.innerHTML = `
     <div class="page home">
+      ${erhNotice("compare",true)}
       <section class="home-hero">
-        <p class="home-kicker">${tr("一本写给数学家的书", "A book for mathematicians")}</p>
+        <p class="home-kicker">${tr("十一月原书 · 历史版本", "November book · Historical edition")}</p>
         <h1>${escapeHTML(siteName())}</h1>
         <div class="home-statement">${block(home.statement)}</div>
         <div class="home-about prose">${block(home.about)}</div>
@@ -683,6 +695,7 @@ function viewBookIntro() {
   const main = `
       <article class="article">
         ${crumbsHTML(introPage)}
+        ${erhNotice("start")}
         <h1>${pageHeading(introPage)}</h1>
         <div class="prose">${html}</div>
         ${pagerHTML(introPage)}
@@ -800,6 +813,7 @@ function viewPath() {
   const written = steps.filter(step => step.concept.written).length;
   app.innerHTML = `
     <div class="page narrow path-page">
+      ${erhNotice("start")}
       <div class="crumbs"><a href="#/">${tr("总览", "Home")}</a> › <a href="#/book">${tr("正文", "Text")}</a> › ${tr("阅读路径", "Reading path")}</div>
       <h1>${tr("从这里读起：初读者的阅读路径", "Start here: the beginner's reading path")}</h1>
       <p class="part-stats">${tr(`${steps.length} 步，其中 ${written} 步已写成正文，其余是提纲页`, `${steps.length} steps; ${written} have a written page, the others are outline pages`)}</p>
@@ -876,6 +890,7 @@ function viewList(params) {
   const kind = params.get("kind") ?? "";
   const status = params.get("status") ?? "";
   const written = params.get("written") ?? "";
+  const newGuideHits = !layer && !kind && !status && !written ? erhResults(query) : "";
   const results = search(query, concepts).filter((concept) =>
     (!layer || concept.layer === layer) && (!kind || concept.kind === kind) && (!status || statusOf(concept) === status)
     && (!written || (written === "yes") === concept.written));
@@ -899,6 +914,7 @@ function viewList(params) {
           <span class="result-count">${tr(`${results.length} / ${concepts.length} 个概念`, `${results.length} / ${concepts.length} concepts`)}${leanResults.length ? tr(`，${leanResults.length} 个 Lean 条目`, `, ${leanResults.length} Lean items`) : ""}${query ? tr(`，关键词“${escapeHTML(query)}”`, `, search “${escapeHTML(query)}”`) : ""}</span>
         </div>
       </div>
+      ${newGuideHits}
       ${results.length ? groupByLayer(results).map(({ layer: group, items }) => `
             <section class="list-group">
               <h2 class="group-title" style="--c:${layerColor(group.id)}">${escapeHTML(group.title)} <small>${items.length}</small></h2>
@@ -906,7 +922,7 @@ function viewList(params) {
                 ? `<div class="module-rows">${items.map(item => `<a class="row${item.written ? "" : " stub"}" href="#/c/${item.id}"><span class="row-title">${statusDot(item)}${renderMathText(item.title)}</span><span class="row-tags"><span class="tag">${escapeHTML(kinds[item.kind] ?? item.kind)}</span></span><span class="row-sum">${summaryHTML(item)}</span></a>`).join("")}</div>`
                 : `<div class="grid cards">${items.map(conceptCard).join("")}</div>`}
             </section>`).join("")
-        : `<p class="empty">${tr("没有匹配的概念。", "No matching concepts.")}</p>`}
+        : newGuideHits ? "" : `<p class="empty">${tr("没有匹配的概念。", "No matching concepts.")}</p>`}
       ${leanResults.length ? `
         <section class="list-group">
           <h2 class="group-title" style="--c:#2563eb">${tr("Lean 形式化条目", "Lean formalization items")} <small>${leanResults.length}</small></h2>
@@ -1252,7 +1268,7 @@ const licenseLabel = paper => (!paper.license ? "" : paper.license === "none" ? 
 
 function paperRoleBadges(paper) {
   return [
-    paper.mainline ? `<span class="badge kind">${tr("主线论文", "Main-line paper")}</span>` : "",
+    paper.mainline ? `<span class="badge kind">${tr("十一月主线", "November paper")}</span>` : "",
     paper.guide ? `<span class="badge kind guide-badge" title="${escapeHTML(paper.noteText)}">${tr("导读，不是主线论文", "Guide, not the main-line paper")}</span>` : "",
     paper.group === "other" ? `<span class="badge kind guide-badge">${tr("不是这份开发的导读", "Not a guide to this development")}</span>` : "",
     paper.file && paper.license ? `<span class="badge kind">${tr("本站托管", "Hosted here")} · ${escapeHTML(licenseLabel(paper))}</span>` : "",
@@ -1352,8 +1368,11 @@ function viewPapers() {
     <div class="page">
       <div class="page-head">
         <h1>${tr("文献", "Papers")}</h1>
+        ${erhNotice("sources")}
+        <div class="actions"><a href="#/openai/proof">${tr("OpenAI 证明导读","Guide to the OpenAI proof")}</a> · <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">${tr("OpenAI 论文 PDF","OpenAI paper PDF")}</a> · <a href="https://github.com/OmniCAS/riemann-claude-audit">${tr("本站仓库","Site repository")}</a></div>
+        <h2>${tr("十一月原书与参考文献","November manuscript and references")}</h2>
         <p class="section-note">${tr(`本书引用的全部 ${papers.length} 份来源：公告与源码、核验记录、讨论、新闻、重构与导读、其他尝试与经典文献。只有许可允许的文件才托管在本书（署名、许可、原处、提交与哈希写在它的阅读页上）；其余只给书目信息与原处链接。每份文献都有按章节排列的索引：哪些概念引用了哪一节。`, `All ${papers.length} sources cited on this site: the announcement and the source, verification records, discussions, news, reconstructions and guides, other attempts and classical literature. Only files whose licence allows it are hosted here (attribution, licence, source, commit and hash on its reader page); the others get the bibliographic entry and a link to the source. Every document has an index by section: which concepts cite which section.`)}</p>
-        <p class="section-note">${mainline ? tr(`主线论文：<a href="#/paper/${mainline.id}">${escapeHTML(mainline.titleText)}</a>（${escapeHTML(mainline.authors.split(";")[0])}）。它由 AI 起草，未经审阅，七个内部包未读完；不是经人审阅的完整证明。`, `Main-line paper: <a href="#/paper/${mainline.id}">${escapeHTML(mainline.titleText)}</a> (${escapeHTML(mainline.authors.split(";")[0])}). It was drafted by AI, has not been reviewed, and seven internal packages are not yet read; it is not a human-reviewed complete proof.`) : tr("主线论文还没有设定。", "No main-line paper is set yet.")}</p>
+        <p class="section-note">${mainline ? tr(`十一月路线的论文 <a href="#/paper/${mainline.id}">${escapeHTML(mainline.titleText)}</a>（${escapeHTML(mainline.authors.split(";")[0])}）。它由 AI 起草，未经审阅，七个内部包未读完；不是经人审阅的完整证明。`, `November paper <a href="#/paper/${mainline.id}">${escapeHTML(mainline.titleText)}</a> (${escapeHTML(mainline.authors.split(";")[0])}). It was drafted by AI, has not been reviewed, and seven internal packages are not yet read; it is not a human-reviewed complete proof.`) : tr("主线论文还没有设定。", "No main-line paper is set yet.")}</p>
       </div>
       ${PAPER_GROUPS.map(group => {
         const items = papers.filter(paper => paper.group === group);
@@ -1741,7 +1760,9 @@ function render() {
   }
   const route = parseRoute();
   const routes = {
-    home: () => viewHome(),
+    home: () => erhHome(app),
+    november: () => viewNovember(),
+    openai: () => erhPage(app, route.arg, resolve),
     ...Object.fromEntries(Object.keys(OVERVIEW_DOCS).map(name => [name, () => viewOverviewDoc(name)])),
     results: () => viewResults(route.params),
     list: () => viewList(route.params),
@@ -1762,6 +1783,10 @@ function render() {
           isCurrent: () => token === renderToken,
           redirect: hash => navigate(hash, true),
         });
+        if (token === renderToken) {
+          const parent=app.querySelector(".page, .article") ?? app;
+          parent.insertAdjacentHTML("afterbegin",erhNotice("lean",true));
+        }
         if (token === renderToken && cleanup) teardown = cleanup; else cleanup?.();
       },
     } : {}),
@@ -1780,15 +1805,20 @@ function render() {
   routes[name]();
   loadPaperReaders();
   loadPdfFrames();
+  if (OVERVIEW_DOCS[name] || ["results","graph","computations"].includes(name)) {
+    const parent=app.querySelector(".article, .page-head, .page");
+    if(parent)parent.insertAdjacentHTML("afterbegin",erhNotice(name === "graph" ? "proof" : "compare",true));
+  }
   const title =
-    name === "lean" ? tr("Lean 形式化", "Lean formalization")
+    name === "openai" ? erhTitle(route.arg) : name === "november" ? tr("十一月原书", "November book") :
+    name === "lean" ? tr("十一月 Lean 形式化", "November Lean formalization")
       : name === "c" && byId.get(route.arg) ? plainMath(byId.get(route.arg).title)
       : name === "paper" && paperById.get(route.arg) ? paperById.get(route.arg).titleText
       : OVERVIEW_DOCS[name] ? pageOfGuide(name)?.title ?? OVERVIEW_DOCS[name].crumb
       : name === "book" ? (route.arg ? (pageOfChapter(route.arg) ?? pageOfPart(route.arg))?.title : introPage.title) ?? tr("正文", "Text")
       : name === "path" ? tr("阅读路径", "Reading path")
       : { list: tr("概念检索", "Concepts"), results: tr("结论总表", "Results"), graph: tr("依赖图", "Dependency graph"), papers: tr("文献", "Papers"), computations: tr("计算", "Computations") }[name] ?? null;
-  document.title = title ? `${plainMath(title)} · ${siteName()}` : tr(`${siteName()} · 问题、历史与 2026 年的一条 Lean 证明路线`, `${siteName()} · the problem, its history, and a 2026 Lean proof route`);
+  document.title = title ? `${plainMath(title)} · ${siteName()}` : tr(`${siteName()} · OpenAI 扩展黎曼猜想与十一月路线`, `${siteName()} · OpenAI’s ERH proof and the November approach`);
   // An outline page has no discussion thread (scripts/comment-pages.mjs).
   const outline = name === "c" && byId.get(route.arg) && !byId.get(route.arg).written;
   void renderComments(outline ? null : location.hash, lang);

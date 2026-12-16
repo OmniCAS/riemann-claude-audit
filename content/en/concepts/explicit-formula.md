@@ -1,5 +1,7 @@
 ## Statement
 
+**December 2026.** Family 384 also needs to turn oscillations from zeros into simultaneous deviations at several scales. [Number-field guide](#/openai/proof)
+
 An **explicit formula** is an identity that writes a sum over primes exactly as a sum over the zeros of \(\zeta\). Below, \(\rho\) runs over the non-trivial zeros of \(\zeta\), counted with multiplicity, and \(\psi_0(x)=\tfrac12\bigl(\psi(x^+)+\psi(x^-)\bigr)\) is the [[chebyshev-functions|Chebyshev function]] with the average of the left and right limits taken at the jumps.
 
 Theorem 1 (Riemann–von Mangoldt). For \(x>1\),

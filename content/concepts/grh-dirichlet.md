@@ -1,5 +1,7 @@
 ## 陈述
 
+**2026 年 12 月补记。** 用一个三次多项式可以看出一维特征遗漏了哪些分解信息。 [阅读数域专题](#/openai/compare)
+
 上一章把[[riemann-hypothesis|黎曼猜想]]表述为关于一个函数的零点的命题。要区分不同剩余类中的素数，就要把这个函数换成一族函数。给定模数 \(q\ge 1\)，取模 \(q\) 的[[dirichlet-character|Dirichlet 特征]] \(\chi\)。在 \(\operatorname{Re}s>1\) 上，它的[[dirichlet-l-function|Dirichlet \(L\) 函数]]由
 \[
 L(s,\chi)=\sum_{n\ge 1}\frac{\chi(n)}{n^s}

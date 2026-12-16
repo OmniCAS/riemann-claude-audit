@@ -1,5 +1,7 @@
 ## 陈述
 
+**2026 年 12 月补记。** 第 384 组还需要把零点产生的振荡转化成多个尺度同时可用的偏差。 [阅读数域专题](#/openai/proof)
+
 **显式公式**（explicit formula）是把素数上的和精确地写成 \(\zeta\) 的零点上的和的恒等式。下面 \(\rho\) 遍历 \(\zeta\) 的非平凡零点，按重数计；\(\psi_0(x)=\tfrac12\bigl(\psi(x^+)+\psi(x^-)\bigr)\) 是在跳点处取左右极限平均值的 [[chebyshev-functions|Chebyshev 函数]]。
 
 定理 1（Riemann–von Mangoldt）。对 \(x>1\)，

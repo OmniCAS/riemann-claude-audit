@@ -1,5 +1,7 @@
 ## Statement
 
+**December 2026.** A cubic polynomial shows what splitting information one-dimensional characters can miss. [Number-field guide](#/openai/compare)
+
 The [[riemann-hypothesis|Riemann Hypothesis]] concerns the zeros of a single function. To distinguish primes in different residue classes, one needs a family of functions. Given a modulus \(q\ge1\), take a [[dirichlet-character|Dirichlet character]] \(\chi\) modulo \(q\). Its [[dirichlet-l-function|Dirichlet \(L\)-function]] is given on \(\operatorname{Re}s>1\) by
 \[
 L(s,\chi)=\sum_{n\ge1}\frac{\chi(n)}{n^s}

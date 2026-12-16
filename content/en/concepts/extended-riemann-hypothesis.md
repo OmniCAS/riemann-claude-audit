@@ -1,5 +1,7 @@
 ## Statement
 
+**December 2026.** Theorem 1.1 of family 384 targets this number-field statement. The Hecke characters in its corollary have finite order. [Number-field guide](#/openai/proof)
+
 Over a number field \(K\), prime ideals take the place of rational primes. Let \(\mathcal O_K\) be the ring of integers and \(N\mathfrak a=|\mathcal O_K/\mathfrak a|\) the norm of a nonzero integral ideal. The **Dedekind zeta function** of \(K\) is given for \(\operatorname{Re}s>1\) by
 \[
 \zeta_K(s)=\sum_{\mathfrak a\ne0}(N\mathfrak a)^{-s}

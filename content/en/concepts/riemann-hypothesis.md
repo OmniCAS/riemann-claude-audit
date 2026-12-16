@@ -1,5 +1,7 @@
 ## Statement
 
+**December 2026.** Family 384 studies the statement over all number fields. Specializing to the rationals recovers this assertion. [Number-field guide](#/openai/start)
+
 The **Riemann Hypothesis** (RH) asserts that every non-trivial zero \(\rho\) of the [[riemann-zeta-function]] satisfies \(\operatorname{Re}\rho=\tfrac12\).
 
 By Proposition 1 of [[critical-strip-line]] and the theorem of the previous section, the non-trivial zeros all lie in the open strip \(0<\operatorname{Re}s<1\), and the only zeros outside it are the trivial zeros \(-2,-4,-6,\dots\). So RH can also be written without mentioning the critical strip: for every \(s\in\mathbb C\), if \(\zeta(s)=0\) and \(s\notin\{-2,-4,-6,\dots\}\), then \(\operatorname{Re}s=\tfrac12\).

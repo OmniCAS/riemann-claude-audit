@@ -1,5 +1,5 @@
 // Stable thread identifiers; view filters and reading positions are not new discussions.
-const sections = new Set(['statuses','final-statements','endgame','deep-statement','provenance','build-config','risk-scan','code-graph','community-version','third-party','our-check','timeline','open-questions','lean-reading','results','list','graph','papers','book','computations','ideas-primes-zeros','ideas-why-hard','ideas-stepanov','ideas-chebyshev','ideas-cm-integers','ideas-chain-slopes','ideas-family','ideas-novelty','ideas-explorations','verification-status','expert-intro','expert-criterion','expert-stepanov','expert-bost','expert-integer','expert-chain','expert-accounting','expert-inputs','expert-gives','expert-hexagon']);
+const sections = new Set(['openai','statuses','final-statements','endgame','deep-statement','provenance','build-config','risk-scan','code-graph','community-version','third-party','our-check','timeline','open-questions','lean-reading','results','list','graph','papers','book','computations','ideas-primes-zeros','ideas-why-hard','ideas-stepanov','ideas-chebyshev','ideas-cm-integers','ideas-chain-slopes','ideas-family','ideas-novelty','ideas-explorations','verification-status','expert-intro','expert-criterion','expert-stepanov','expert-bost','expert-integer','expert-chain','expert-accounting','expert-inputs','expert-gives','expert-hexagon']);
 // Concept pages share the thread of their chapter (2026-11-24): the chapter's guide page when it has
 // one, otherwise #/book/<chapter>. The comment service allows at most 500 paths, and the book is
 // read chapter by chapter. To give every concept page its own thread again, make conceptThread
@@ -26,6 +26,8 @@ export function commentPage(hash = '') {
   try { for (let i=0;i<parts.length;i++) parts[i]=decodeURIComponent(parts[i]); } catch { return null; }
   if(parts[0]==='lean' && parts[1]==='src') parts.splice(2,parts.length-2,...parts.slice(2).join('/').split('/'));
   if (parts.some(p=>!p || p==='.' || p==='..' || !/^[A-Za-z0-9._-]+$/.test(p))) return null;
+  if (parts.length===2 && parts[0]==='openai' && ['start','proof','lean','compare','sources'].includes(parts[1])) return '/openai';
+  if (path==='/november') return '/';
   if (parts.length===1 && sections.has(parts[0])) return '/'+parts[0];
   // A source has no thread of its own: its page shares the thread of the literature list (the
   // comment service allows at most 500 paths, and the discussion belongs to the concept pages).
