@@ -90,3 +90,11 @@
 @media(min-width:861px) and (max-width:1350px){.topbar .brand-text small{display:none}.topbar .nav-top{padding:6px 8px}.topbar{gap:12px;padding-inline:15px}}
 @media(min-width:861px) and (max-width:1160px){.topbar .brand-text{display:none}.topbar .nav-top{font-size:14px;padding-inline:6px}}
 @media(min-width:861px) and (max-width:980px){.topbar .nav-top{font-size:13px;padding-inline:4px}.topbar .tools{gap:4px}.topbar #search{min-width:75px}.topbar{gap:8px;padding-inline:10px}}
+/* The live header includes a fourth control for discussions. */
+@media (min-width:1161px) and (max-width:1240px) {
+  html:lang(en) .topbar .brand-text {display:none}
+}
+@media (min-width:1351px) and (max-width:1440px) {
+  html:lang(en) .topbar .brand-text small {display:none}
+  html:lang(en) .topbar .nav-top {padding-inline:8px}
+}
