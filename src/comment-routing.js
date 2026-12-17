@@ -26,7 +26,7 @@ export function commentPage(hash = '') {
   try { for (let i=0;i<parts.length;i++) parts[i]=decodeURIComponent(parts[i]); } catch { return null; }
   if(parts[0]==='lean' && parts[1]==='src') parts.splice(2,parts.length-2,...parts.slice(2).join('/').split('/'));
   if (parts.some(p=>!p || p==='.' || p==='..' || !/^[A-Za-z0-9._-]+$/.test(p))) return null;
-  if (parts.length===2 && parts[0]==='openai' && ['start','proof','lean','compare','sources'].includes(parts[1])) return '/openai';
+  if (parts.length===2 && parts[0]==='openai' && ['start','proof','lean','compare','sources','zeros','bands','tensors','pressure','digits','assembly','consequences'].includes(parts[1])) return '/openai';
   if (path==='/november') return '/';
   if (parts.length===1 && sections.has(parts[0])) return '/'+parts[0];
   // A source has no thread of its own: its page shares the thread of the literature list (the

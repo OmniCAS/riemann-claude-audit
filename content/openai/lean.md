@@ -22,6 +22,18 @@ g(1)\ne0,\qquad g(s)=(s-1)\zeta_K(s)\quad(\operatorname{Re}s>1).
 
 接下来读 [`nontrivial_zero_in_strip` 和 `CriticalLine.riemannHypothesis`](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Rational.lean#L62-L91)。右侧用 \(\operatorname{Re}s\ge1\) 无零点，等号尤其重要。左侧先排除 \(\zeta(0)=-1/2\)，去掉负偶数，再通过完备 ζ 的函数方程把假想零点映到 \(1-s\)，它落在已经排除的右侧。至此所有目标零点都落在开带内，主定理才接得上。这也解释了为什么经典 RH 可以单独检查，无需把 Artin 情形先升级到全纯。
 
+## 四个输入怎样合成最后一行
+
+打开 [Main 第 21 行](#/code-graph?m=OAI.NumberTheory.ExtendedRiemannHypothesis.Main&L=21)，可以看到四个实参。前两个负责分析与选素数，后两个提供一上一下两道界。
+
+1. [primeTarget](#/code-graph?m=OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Theorem&L=123) 从反设给出数域，以及在合适参数下反复出现的偏多条件。
+2. [hasDigitPrimes](#/code-graph?m=OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Digit.Exists&L=128) 负责选辅助素数。代码给出的阈值是一百万。它是构造需要的下限，无须逐个验证一百万个素数。
+3. [arithmeticBound](#/code-graph?m=OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Theorem&L=109) 固定一对可用的泛函，交出对所有合格构造有效的上界。把这同一对泛函交给 [gainLowerBound](#/code-graph?m=OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.UnboundedGain&L=32) 做构造。
+
+[合并引理第 26–36 行](#/code-graph?m=OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.CriticalLine&L=26)值得逐行读。先从下界获得构造的统一参数 \(C\)，用它取得上界 \(B\)，然后才选 \(R>B\)。在足够远、同时满足偏多的尺度上，构造给出一个实例，增量至少为 \(R\)，上界却要求它至多为 \(B\)。末行将两条不等式传递相接，和 \(R>B\) 矛盾。
+
+对照[论文第 36–37 页](#/paper/384?p=36)，这里有个有用的差别。人读版本展示衰减到零的上界和随 \(A\) 增长的下界。Lean 的合并引理只索取有界性和超过任意阈值的能力。这已经足够完成反证。不能仅凭这个引理认定论文中每个渐近误差都有逐字对应的 Lean 定理。
+
 ## 两份独立检查，各自在数什么
 
 [Andrew Sutherland 的核验记录](https://math.mit.edu/~drew/erh/)锁定提交 `0a7d702ba75d`，Lean 4.34.1，Mathlib `d13f23b7`。解答与仓库内依赖共 1,081 个模块。记录里的 2,008 个逐模块回放还包括同期 abc 工作的 927 个模块。[Michael Rubinstein 的复核](https://mrubinst.github.io/openai-erh-lean-check/)把两份题面也计入，得到 1,083。题面里的 `sorry` 是留给解答填充的位置，比较器检查解答确实满足这些目标。[五条定理的公理清单](https://math.mit.edu/~drew/erh/logs/axioms.log)只列出 `propext`、`Classical.choice` 和 `Quot.sound`。Sutherland 还记录了新版 lean4lean 读取旧导出文件的兼容问题，同版逐模块回放通过。

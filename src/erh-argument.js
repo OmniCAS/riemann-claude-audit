@@ -5,7 +5,7 @@ const stages=()=>[
   [tr("反设","Hypothesis"),tr("一个零点偏离中线","An off-line zero"),
     tr("函数方程允许把零点移到中线右边。显式公式给出振荡项。需要控制相消，才能让偏差在许多取样区间同时保留下来。","The functional equation lets us work to the right of the line. The explicit formula gives oscillations. The next step controls cancellation across a family of sampling intervals."),2],
   ["3.3",tr("共用的频带","Common bands"),
-    tr("固定一个充分大的完全分裂素数 q。对每个充分大的 X，选出一套频带。在这套频带上，所需的各个缩放参数都看到同一个共轭类中的素数偏多。","Fix a sufficiently large completely split prime q. For every sufficiently large X there is a band system in which all the required dilations see an excess of primes in the same conjugacy class."),2],
+    tr("选定一个充分大、完全分裂且上方素理想为主理想的素数 q。对每个充分大的 X，选出一套频带。在这套频带上，所需的各个缩放参数都看到同一个共轭类中的素数偏多。","Choose a sufficiently large completely split prime q with principal primes above it. For every sufficiently large X there is a band system in which all the required dilations see an excess of primes in the same conjugacy class."),2],
   ["4.2 → 5.5",tr("每一族的上界","Upper bound for every family"),
     tr("在变化的素数处得到的同余约束越多，留给输出精确值的增量就越小。用阿代尔比较把局部约束合在一起，得到每一个合格构造的净增量 e(T) 都至多为 o(1)。","Congruences at varying primes reduce the room for additional exact information. Adelic comparison combines the local constraints. The gain e(T) of every admissible construction is at most o(1)."),4],
   ["5.6",tr("构造一族的下界","Lower bound for one family"),

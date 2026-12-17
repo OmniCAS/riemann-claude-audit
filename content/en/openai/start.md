@@ -25,9 +25,9 @@ Let \(K=\mathbb Q(i)\), with ring of integers \(\mathbb Z[i]\). Since \(i^2=-1\)
 
 {{SPLIT}}
 
-For example, \(5=(2+i)(2-i)\) gives two distinct prime ideals of norm 5. The factor occurs twice. By contrast, 3 gives one prime ideal of norm 9. Match the three cases with the nontrivial character \(\chi_{-4}\) modulo 4 to obtain \(\zeta_{\mathbb Q(i)}(s)=\zeta(s)L(s,\chi_{-4})\). Both factors are holomorphic in the open strip. A zero of either survives in the product. See [where the two approaches overlap](#/openai/compare).
+For example, \(5=(2+i)(2-i)\) gives two distinct prime ideals of norm 5. The factor occurs twice. By contrast, 3 gives one prime ideal of norm 9. Match the three cases with the nontrivial character \(\chi_{-4}\) modulo 4 to obtain \(\zeta_{\mathbb Q(i)}(s)=\zeta(s)L(s,\chi_{-4})\). Both factors are holomorphic in the open strip. A zero of either survives in the product. See [the passage to Artin functions](#/openai/consequences).
 
-**Why is the converse harder?** Some fields require higher-dimensional representations to describe the splitting of primes. Statements about all Dirichlet characters alone leave a gap here. This distinguishes the Dirichlet GRH in the earlier book from the scope of ERH.
+**Why is the converse harder?** Some fields require higher-dimensional representations to describe the splitting of primes. Statements about all Dirichlet characters alone leave a gap here. This is an extra issue when passing from Dirichlet GRH to ERH over number fields.
 
 ## How zeros affect prime counts
 

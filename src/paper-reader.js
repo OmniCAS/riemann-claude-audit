@@ -1,4 +1,4 @@
-// Continuous PDF reader for the papers stored with the site (public/papers/): all pages in one
+// Continuous PDF reader for the papers stored with the site (static/research/): all pages in one
 // scrolling column, drawn with pdf.js as they come into view, with a selectable text layer (so
 // the browser's find works on drawn pages) and a layer with the PDF's own links: links inside the
 // document scroll the reader to their target (a "back" button returns), links to web pages open in

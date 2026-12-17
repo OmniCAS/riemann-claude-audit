@@ -1,0 +1,137 @@
+[
+  {
+    "id": "start",
+    "question": [
+      "在高斯整数环中，有多少个范数为 \\(17^2\\) 的整理想？把 17 换成 19，答案是否相同？",
+      "In the ring of Gaussian integers, how many integral ideals have norm \\(17^2\\)? Does the count change if 17 is replaced by 19?"
+    ],
+    "hint": [
+      "考察 \\(t^2+1\\) 在两个有限域上的根，再比较欧拉因子中 \\(p^{-2s}\\) 的系数。",
+      "Find the roots of \\(t^2+1\\) over the two finite fields and compare the coefficients of \\(p^{-2s}\\) in the Euler factors."
+    ],
+    "solution": [
+      "答案分别是三个和一个。模 17 时，4 与 13 都是根，两个不同素理想的范数均为 17。范数达到 \\(17^2\\) 时，两者的指数可取 \\((2,0),(1,1),(0,2)\\)，由理想的唯一分解得到三个不同理想。模 19 时没有根，因为 \\(19\\equiv3\\pmod4\\)。该素数惰性，唯一的上方素理想本身的范数已经是 \\(19^2\\)，所以只有它符合条件。计数的对象始终是理想，每个理想只计一次。",
+      "The counts are three and one. Modulo 17 the roots are 4 and 13, so two different prime ideals have norm 17. The exponent pairs \\((2,0),(1,1),(0,2)\\) give three distinct ideals of norm \\(17^2\\) by unique factorization of ideals. There are no roots modulo 19 since \\(19\\equiv3\\pmod4\\). This prime is inert. The unique prime ideal above it already has norm \\(19^2\\), so only that ideal qualifies. Each ideal is counted just once."
+    ]
+  },
+  {
+    "id": "proof",
+    "question": [
+      "设一个简化模型中 \\(A\\) 是正整数，每个合格构造满足 \\(e(T)\\le6/A\\)，又总能找到一个合格构造满足 \\(e(T)\\ge A/3-1\\)。两句话第一次冲突时 \\(A\\) 等于多少？",
+      "In a simplified model with positive integer \\(A\\), every admissible construction satisfies \\(e(T)\\le6/A\\), and there always exists an admissible construction satisfying \\(e(T)\\ge A/3-1\\). At what smallest \\(A\\) are these claims incompatible?"
+    ],
+    "hint": [
+      "先把上界用于下界所给的那个构造。等号是否足够产生矛盾？",
+      "Apply the upper bound to the construction supplied by the lower bound. Is equality enough for a contradiction?"
+    ],
+    "solution": [
+      "最小值是 7。因为上界适用于每一个合格构造，它也约束下界挑出的那个构造。两界若能同时成立，就有 \\(A/3-1\\le6/A\\)，同乘正数 \\(3A\\) 得 \\((A-6)(A+3)\\le0\\)。在 \\(A=6\\) 时两边都允许净增量等于一。从七开始，下界严格高于上界。若上界也只保证某个构造满足条件，两处选出的对象可能不同，便无法这样推理。",
+      "The smallest value is 7. The universal upper bound applies to the particular construction supplied by the lower bound. Compatibility requires \\(A/3-1\\le6/A\\). Multiplying by \\(3A>0\\) gives \\((A-6)(A+3)\\le0\\). At \\(A=6\\) both bounds allow a gain of one. From seven onward the lower bound strictly exceeds the upper bound. If the upper bound were also merely existential, the two choices could differ and this argument would fail."
+    ]
+  },
+  {
+    "id": "zeros",
+    "question": [
+      "设有理数域上某个有限伽罗瓦扩张的群为 \\(S_4\\)，令 \\(C\\) 为四循环的共轭类。对一个 Frobenius 属于该类的未分歧素数，权重 \\(F_C\\) 是多少？按素数密度平均又是多少？",
+      "Suppose a finite Galois extension of the rationals has group \\(S_4\\), and let \\(C\\) be the class of four-cycles. What is the weight \\(F_C\\) at an unramified prime with Frobenius in this class? What is its average by prime density?"
+    ],
+    "hint": [
+      "同一个四循环可以从四个不同位置写起。区分类的大小、类的密度、类内单个素数的权重。",
+      "The same four-cycle can be written starting at four different positions. Distinguish class size, prime density and the weight of a prime in the class."
+    ],
+    "solution": [
+      "四个符号的排列有 \\(4!=24\\) 个，每个四循环恰好被四种循环移位重复计算，所以该类有六个元素。类内素数的权重是 \\(1/6\\)，其余未分歧素数的权重是零。由切博塔廖夫密度定理，这一类素数的密度是 \\(6/24=1/4\\)。平均权重为 \\((1/4)(1/6)=1/24\\)。若只用类的指示函数，得到的平均值会大六倍。这也检验了类函数的归一化。",
+      "There are \\(4!=24\\) orderings, and each four-cycle is counted four times by cyclic rotation. The class therefore has six elements. A prime in the class has weight \\(1/6\\), and all other unramified primes have weight zero. By Chebotarev the density is \\(6/24=1/4\\). The average weight is \\((1/4)(1/6)=1/24\\). Using the class indicator alone would give an average six times larger. This checks the normalization of the class function."
+    ]
+  },
+  {
+    "id": "bands",
+    "question": [
+      "取 \\(\\delta=1/2000\\)、\\(\\xi=\\delta/1000\\)、\\(m\\asymp X^{1/2-\\delta}\\)。误差上界中的量 \\(X^{-1/2}m^\\xi\\log^2 X\\) 是否为 \\(D=m^{-1+\\xi}\\) 的小量？若改取 \\(m\\asymp\\sqrt X\\) 呢？",
+      "Take \\(\\delta=1/2000\\), \\(\\xi=\\delta/1000\\) and \\(m\\asymp X^{1/2-\\delta}\\). Is the error scale \\(X^{-1/2}m^\\xi\\log^2 X\\) little-oh of \\(D=m^{-1+\\xi}\\)? What if \\(m\\asymp\\sqrt X\\) instead?"
+    ],
+    "hint": [
+      "先除以 \\(D\\)，然后再代入 \\(m\\) 的增长率。",
+      "Divide by \\(D\\) before substituting the growth rate of \\(m\\)."
+    ],
+    "solution": [
+      "两者之比为 \\((m/\\sqrt X)\\log^2 X\\)，其中含 \\(\\xi\\) 的因子已经消掉。第一种情形下，比值与 \\(X^{-1/2000}\\log^2 X\\) 同阶，趋于零，因为任意固定正次幂最终都胜过对数的固定次幂。第二种情形下，比值与 \\(\\log^2 X\\) 同阶，反而发散。这只能说明此项上界不足以保证误差小于目标，实际误差仍可能更小。判断量级时，保留这一点指数差很重要。",
+      "The ratio is \\((m/\\sqrt X)\\log^2 X\\), with the factors involving \\(\\xi\\) canceled. In the first case it has order \\(X^{-1/2000}\\log^2 X\\), tending to zero because a fixed positive power eventually dominates every fixed power of the logarithm. In the second it has order \\(\\log^2 X\\), which diverges. This shows only that the bound no longer guarantees a sufficiently small error. The actual error may still be smaller. Even this small gap in exponents matters in comparing the scales."
+    ]
+  },
+  {
+    "id": "tensors",
+    "question": [
+      "取 \\(T=\\operatorname{diag}(1,3,9)\\)，行列两点相距 1，\\(\\lambda=1\\)。求几何值 \\(H(T)\\)、3 进局部值 \\(\\mathcal P_3(T)\\) 和模 3 后的 \\(J(\\bar T)\\)。",
+      "Let \\(T=\\operatorname{diag}(1,3,9)\\), with the row and column points one unit apart and \\(\\lambda=1\\). Compute \\(H(T)\\), the 3-adic value \\(\\mathcal P_3(T)\\), and \\(J(\\bar T)\\) after reduction modulo 3."
+    ],
+    "hint": [
+      "把对角矩阵拆成三个标量的直和。局部绝对值归一化为 \\(|3|_3=1/3\\)。",
+      "Write the diagonal matrix as a direct sum of three scalars. Normalize the local absolute value by \\(|3|_3=1/3\\)."
+    ],
+    "solution": [
+      "特征零中三个对角元都非零，矩阵的秩为三，所以 \\(H(T)=\\log3\\)。取三进局部值时，三个标量的绝对值依次是 \\(1,1/3,1/9\\)。由宽度为一的直和律，先把它们相加再取对数，得到 \\(\\mathcal P_3(T)=\\log(13/9)\\)。模三后仅剩左上角的单位，秩降为一，故 \\(J(\\bar T)=0\\)。这三个数在约化引理的两处比较中都给出严格不等式。中间的局部值仍然记录了整除深度。",
+      "In characteristic zero all three diagonal entries are nonzero. The rank is three, so \\(H(T)=\\log3\\). The local absolute values of the scalars are \\(1,1/3,1/9\\). The width-one direct sum rule adds these values before taking the logarithm, giving \\(\\mathcal P_3(T)=\\log(13/9)\\). Modulo three only the first entry survives. The rank is one, so \\(J(\\bar T)=0\\). Both comparisons in the reduction lemma are strict here. The intermediate local value still records the depth of divisibility."
+    ]
+  },
+  {
+    "id": "pressure",
+    "question": [
+      "只有一个新增测量，没有旧测量。设 \\(\\overline{D_f}=24\\)，所有有效段的增益都至少为 \\(h_z+1+\\log 8\\)。由激活不等式可推出 \\(\\bar k\\) 的什么数值上界？",
+      "There is one new sensor and no previous sensors. Suppose \\(\\overline{D_f}=24\\) and every active facet has gain at least \\(h_z+1+\\log 8\\). What numerical upper bound on \\(\\bar k\\) follows from the activation inequality?"
+    ],
+    "hint": [
+      "若 \\(\\bar k>0\\)，先把两边除以它。注意二项式项中有一个因子 \\(e\\)。",
+      "If \\(\\bar k>0\\), divide both sides by it. Keep the factor \\(e\\) in the binomial term."
+    ],
+    "solution": [
+      "上界是 3。若平均次数为零，结论已经成立。否则，有效段的非负导数之和等于 \\(\\bar k\\)，所以左端至少为 \\(\\bar k(h_z+1+\\log8)\\)。右端只有这一个测量的成本。两边除以 \\(\\bar k\\) 并消去高度，得到 \\(1+\\log8\\le\\log(24e/\\bar k)\\)。取指数并约去 \\(e\\)，得到上界三。这里限制的是归一化后的平均次数，不能据此断定每份至多用了三次幂。推导也不要求平均值是整数。",
+      "The upper bound is 3. If \\(\\bar k=0\\) this already holds. Otherwise the nonnegative derivatives on active facets sum to \\(\\bar k\\), making the left side at least \\(\\bar k(h_z+1+\\log8)\\). Only one sensor contributes on the right. Dividing by \\(\\bar k\\) and canceling the height gives \\(1+\\log8\\le\\log(24e/\\bar k)\\). Exponentiating and canceling \\(e\\) yields \\(\\bar k\\le3\\). This bounds a normalized average degree. Individual copies may use higher powers. The derivation does not require an integral average."
+    ]
+  },
+  {
+    "id": "digits",
+    "question": [
+      "只检验整数进位。令 \\(q=2,\\ m=4,\\ N=5,\\ \\beta_j=2^j\\)，取 \\(Y_0=7,Y_1=1,z_4=80\\)。三份为 \\(17,15,7\\)。恢复 \\(w=y-z_4\\) 的整体进位是多少？在模 5 的检验中能否省掉它？",
+      "Check just the integer carry identity. Set \\(q=2,\\ m=4,\\ N=5,\\ \\beta_j=2^j\\), with \\(Y_0=7,Y_1=1,z_4=80\\). The three shares are \\(17,15,7\\). What global carry recovers \\(w=y-z_4\\)? Can it be omitted when checking modulo 5?"
+    ],
+    "hint": [
+      "分别算出 \\(y=Y_0+\\beta_m Y_1\\) 与三份之和，再看它们和 \\(z_4\\) 的关系。",
+      "Compute \\(y=Y_0+\\beta_m Y_1\\) and the sum of the three shares separately. Then account for \\(z_4\\)."
+    ],
+    "solution": [
+      "有 \\(y=7+16=23\\)，于是 \\(w=23-80=-57\\)。三份之和是 39，与差值模 32 同余。把整体进位记为 \\(C\\)，精确等式为 \\(-57=39+32C\\)，所以 \\(C=-3\\)。若略掉进位项，两端相差 \\(-96\\)，它模五非零。因此在固定素数的幂模下能正确读出余数，仍不足以保证换到另一个素数时保留原等式。这个小例子只检验进位运算。没有用到渐近构造的大素数条件。",
+      "We have \\(y=7+16=23\\), so \\(w=23-80=-57\\). The shares sum to 39, congruent to the difference modulo 32. Writing the global carry as \\(C\\), the exact equality is \\(-57=39+32C\\), so \\(C=-3\\). Omitting the carry term leaves a difference of \\(-96\\), nonzero modulo five. Correct residues at powers of a fixed prime therefore need not preserve equality at another prime. This small example checks only the carry arithmetic. It does not use the large-prime conditions of the asymptotic construction."
+    ]
+  },
+  {
+    "id": "assembly",
+    "question": [
+      "两个向量的横坐标 \\(s_x,s_y\\) 都为正，斜率分别是 \\(-1,3\\)。若和向量的斜率落在 \\([1.9,2.1]\\)，第一项的横向占比 \\(s_x/(s_x+s_y)\\) 落在哪个最小闭区间？",
+      "Two vectors have positive horizontal components \\(s_x,s_y\\) and slopes \\(-1,3\\), respectively. If their sum has slope in \\([1.9,2.1]\\), what is the smallest closed interval containing the possible shares \\(s_x/(s_x+s_y)\\)?"
+    ],
+    "hint": [
+      "把和向量的斜率写成两个输入斜率的加权平均，权重取横向占比。",
+      "Express the slope of the sum as a weighted average of the input slopes, with weights given by the horizontal shares."
+    ],
+    "solution": [
+      "记第一项的占比为 \\(u\\)。和向量的纵坐标为 \\(-s_x+3s_y\\)，除以总横坐标可得斜率 \\(3-4u\\)。因此 \\(1.9\\le3-4u\\le2.1\\)，解得 \\(9/40\\le u\\le11/40\\)。占比越大，斜率越低，两端的对应顺序正好倒过来。取总横坐标为四十，让第一项分别为九和十一都能达到端点，所以这个区间不能再缩小。这里用到两项的横坐标都严格为正，权重才落在零和一之间。",
+      "Write the first share as \\(u\\). The vertical component of the sum is \\(-s_x+3s_y\\). Dividing by the total horizontal component gives slope \\(3-4u\\). Thus \\(1.9\\le3-4u\\le2.1\\), or \\(9/40\\le u\\le11/40\\). Increasing the share decreases the slope, reversing the order of the endpoints. Both endpoints occur by fixing the total horizontal component at forty and choosing the first vector’s horizontal component as nine or eleven. Hence the interval cannot be narrowed. Positivity of both horizontal components ensures the weights lie strictly between zero and one."
+    ]
+  },
+  {
+    "id": "consequences",
+    "question": [
+      "在命题 3.4 中，设顶域 \\(K\\) 的 \\(\\zeta_K\\) 在开带内的 \\(\\rho\\) 处有简单零点。各不可约特征标对应的 Artin 函数在该点的整数阶 \\(n_\\psi\\) 中有几项非零？确定其符号和对应表示的维数。",
+      "In Proposition 3.4, suppose the Dedekind zeta function \\(\\zeta_K\\) of the top field has a simple zero at \\(\\rho\\) in the open strip. How many integer orders \\(n_\\psi\\) of the Artin \\(L\\)-functions attached to irreducible characters are nonzero? Determine the sign and the dimension of the corresponding representation."
+    ],
+    "hint": [
+      "同时使用 \\(\\sum_\\psi n_\\psi^2\\le1\\) 和 \\(\\Theta(1)=\\sum_\\psi n_\\psi\\psi(1)=1\\)。",
+      "Use both \\(\\sum_\\psi n_\\psi^2\\le1\\) and \\(\\Theta(1)=\\sum_\\psi n_\\psi\\psi(1)=1\\)."
+    ],
+    "solution": [
+      "每个非零整数的平方至少为一，平方和上界只容许至多一项非零，且只能取正一或负一。又因 \\(\\Theta(1)=1\\)，全部为零不可能。因此恰有一项非零，记为 \\(n_\\psi\\)。它满足 \\(n_\\psi\\psi(1)=1\\)。表示的维数 \\(\\psi(1)\\) 是正整数，故该系数为正一，维数也为一。仅凭这两条关系还无法断定这个一维特征标就是平凡特征标。",
+      "Each nonzero integer has square at least one, so at most one coefficient can be nonzero, and its value must be plus or minus one. Since \\(\\Theta(1)=1\\), they cannot all vanish. The unique nonzero coefficient satisfies \\(n_\\psi\\psi(1)=1\\). The dimension \\(\\psi(1)\\) is a positive integer, forcing both the coefficient and the dimension to equal one. These two relations alone do not imply that the one-dimensional character is trivial."
+    ]
+  }
+]

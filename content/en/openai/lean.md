@@ -22,6 +22,18 @@ In \(\mathbb Z\), the only nonzero ideal of norm \(6\) is \((6)\), since its quo
 
 Read [`nontrivial_zero_in_strip` and `CriticalLine.riemannHypothesis`](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Rational.lean#L62-L91) next. On the right the proof uses nonvanishing for \(\operatorname{Re}s\ge1\), crucially including equality. On the left it handles \(\zeta(0)=-1/2\) separately, removes the negative even integers, then applies the functional equation of the completed zeta function to carry a hypothetical zero to \(1-s\) on the excluded right side. All zeros of interest now lie in the open strip, so the main theorem applies. The classical RH statement can thus be checked without having to establish holomorphy in the Artin case.
 
+## How four inputs yield the final line
+
+[Line 21 of Main](#/code-graph?m=OAI.NumberTheory.ExtendedRiemannHypothesis.Main&L=21) supplies four arguments. Two provide prime data. The other two control the gain from above and below.
+
+1. [primeTarget](#/code-graph?m=OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Theorem&L=123) starts with a counterexample. It supplies a field and a recurring excess condition for suitable parameters.
+2. [hasDigitPrimes](#/code-graph?m=OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Digit.Exists&L=128) supplies an auxiliary prime. The code asks for a lower threshold of one million. This does not call for testing one million primes.
+3. [arithmeticBound](#/code-graph?m=OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Theorem&L=109) supplies a pair of functionals and a bound for every admissible configuration. The same pair goes into [gainLowerBound](#/code-graph?m=OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.UnboundedGain&L=32).
+
+Read [lines 26–36 of the comparison](#/code-graph?m=OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.CriticalLine&L=26) in order. The lower bound first supplies a uniform construction parameter \(C\). With it the upper bound supplies \(B\). Only now choose \(R>B\). At a sufficiently late scale with prime excess, a single configuration has gain at least \(R\) and at most \(B\). The last line chains the inequalities to contradict \(R>B\).
+
+Compare [pages 36–37 of the paper](#/paper/384?p=36). The manuscript exhibits an upper bound decaying to zero and a lower bound growing with \(A\). The Lean comparison lemma only asks for boundedness and the ability to exceed every threshold. That suffices for contradiction. The lemma alone does not certify a verbatim counterpart of every asymptotic error in the manuscript.
+
 ## What did the two independent checks count?
 
 [Andrew Sutherland's verification](https://math.mit.edu/~drew/erh/) pins commit `0a7d702ba75d`, Lean 4.34.1 and Mathlib `d13f23b7`. The solutions and their dependencies within the repository cover 1,081 modules. The 2,008 modules replayed also include 927 from the concurrent abc check. [Michael Rubinstein's audit](https://mrubinst.github.io/openai-erh-lean-check/) counts the two challenge files as well, giving 1,083. A `sorry` in a challenge reserves a place for a solution. The comparator checks that the solutions meet those targets. The [axiom log for all five theorems](https://math.mit.edu/~drew/erh/logs/axioms.log) lists only `propext`, `Classical.choice` and `Quot.sound`. Sutherland also reports a compatibility issue when a newer lean4lean read older exports. Per-module replay with a matching version passed.

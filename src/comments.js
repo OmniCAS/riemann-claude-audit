@@ -46,7 +46,7 @@ function createShell(page,language,retry) {
   function setLocale(next) {
     locale=next;const en=locale==='en';
     title.textContent=en?'Comments & discussion':'留言与讨论';
-    note.textContent=en?'This page has its own discussion. Comments are public and saved on the server; email is not public.':'每个页面有独立的讨论。留言公开并保存在服务器；邮箱不会公开。';
+    note.textContent=en?'Comments are public. Chapters of the guide share a discussion. Your email stays private.':'导读各章共用讨论区。留言公开，邮箱不公开。';
     button.textContent=en?'Retry loading comments':'重试加载留言';
     if(failed) status.textContent=en?'Comments could not be loaded. The article is still available.':'留言暂时无法加载，不影响正文阅读。';
   }
